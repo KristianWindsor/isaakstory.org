@@ -9,6 +9,7 @@ IsaakStory.org researches the German Lutheran Isaak family’s migration from Pr
 - `research/` holds the sources, organized by the era the family lived in each place. Its rules are in `research/CLAUDE.md`.
 - `website/story/chapterNN-slug.md` holds the novel's chapters. `website/index.php` publishes every `chapter*.md` there, and each filename is a public URL, so renaming a chapter needs an entry in `website/redirects.php`.
 - Drafts and outlines sit beside the chapters under git-ignored names, like `chapter10-outline-v2.md` or `chapter10-the-contract--v2--notes.md`. Don't add a trailing `_` to new files' names.
+- `.claude/skills/` holds the project's skills.
 - To run the site locally: `php -S localhost:8000 -t website`.
 
 ## Git
@@ -22,7 +23,7 @@ IsaakStory.org researches the German Lutheran Isaak family’s migration from Pr
 
 ## Git-ignored files: don't read them
 
-The repo is full of git-ignored clutter: old drafts, PDFs, and scratch copies. These files are stale or superseded, so keep them out of your context.
+The repo is full of git-ignored clutter: old drafts, PDFs, and scratch copies. Most of these files are stale or superseded, so keep them out of your context.
 
 - Decide whether a file is ignored by asking Git, not by its filename. Run `git check-ignore -v <path>` if unsure. Ignored paths include anything ending in `_` (e.g. `compiled_notes_/`), `delme/`, and chapter outlines and drafts like `chapter10-outline-v2.md` and `chapter10-the-contract--v2--opus55-decisions.md`.
 - Leave ignored files out of searches and reading. Use searches that respect `.gitignore`, or `git ls-files` and `git grep`. Don't break this rule just because a filename looks relevant.

@@ -1,5 +1,4 @@
 .DS_Store
-.claude
 psd
 delme
 TODO.md
@@ -13,3 +12,6 @@ research/**/*.pdf
 # Chapter drafts and outlines (e.g. chapter06-black-earth--v2--notes.md, chapter10-outline-v2.md)
 website/story/*--v[0-9]*
 website/story/chapter*-outline*
+
+# Chapter research dossiers
+research/chapter*-dossier*
