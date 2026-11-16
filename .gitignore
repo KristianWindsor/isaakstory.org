@@ -3,11 +3,13 @@
 psd
 delme
 TODO.md
+WORKSPACE.md
 
 # Files and folders ending with _ are drafts/scratch work
 **/*_
 
 research/**/*.pdf
 
-# Versioned chapter drafts (e.g. chapter06-black-earth--v2--notes.md)
+# Chapter drafts and outlines (e.g. chapter06-black-earth--v2--notes.md, chapter10-outline-v2.md)
 website/story/*--v[0-9]*
+website/story/chapter*-outline*
