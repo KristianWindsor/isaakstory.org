@@ -54,7 +54,7 @@ Step 2 covers the mechanical fixes. Do **not** silently resolve: uncertain names
 ### Translation rules
 
 - Preserve meaning, tone, names, dates, measurements, and institutional terminology. Avoid unnecessary modernization or paraphrase.
-- Retain important original-language terms with no exact English equivalent, followed by a concise gloss on first use.
+- Retain important original-language terms with no exact English equivalent, followed by a concise gloss on first use. Gloss unfamiliar units and measures the same way, in the text rather than the front matter.
 - Do not translate a proper name into a different historical person or place merely because the names resemble each other.
 - When a term has multiple plausible translations, choose one consistently and document the choice if it matters.
 - Clearly distinguish an existing published translation from a new unofficial AI-assisted translation, and disclose the method in the `translation` field without presenting the result as a perfect scholarly edition.
@@ -86,21 +86,21 @@ Step 2 covers the mechanical fixes. Do **not** silently resolve: uncertain names
 
 Every file starts with a YAML front-matter block. Fields aren't rigidly enforced, but aim for consistency with this schema. Use `snake_case` keys, spaces not tabs, and quote text values containing punctuation. This is the target schema; some older files predate it and are being normalized toward it.
 
-**Keep it short.** The front matter is metadata, not commentary. Each field value should be a phrase or a sentence — not a paragraph. Don't restate what the source text already says, don't repeat repo conventions, and don't explain the obvious. If the frontmatter is approaching the length of the source text, something has gone wrong. Omit fields with no useful information, including `null` values and placeholders such as "Not given in the translation" or "No reuse license stated." Very large documents may bend this rule, though it is heavily discouraged (see "Large documents" below).
+**Keep it short.** The front matter is metadata, not commentary. Each field value should be a phrase or a sentence — not a paragraph. Don't restate what the source text already says, don't repeat repo conventions, and don't explain the obvious. If the frontmatter is approaching the length of the source text, something has gone wrong. Omit fields with no useful information, including `null` values and placeholders such as "Not given in the translation" or "No reuse license stated." Very large documents may bend this rule, though it is heavily discouraged (see "Large documents" below). Before finishing, read the block as someone deciding whether to open the file: keep what helps that decision or helps check the text, and cut the rest.
 
 **Formatting values.** Keep the YAML simple: a value is a string or a block-style list of strings (one item per line, never an inline list), not a nested structure. For multi-paragraph text, use a folded block scalar (`>`): one paragraph per line, with a blank line between paragraphs.
 
 ### Required (every file)
 - `title` — the document's title, in the language of this file's text. For a non-English file, add `title_en` with the English title alongside it.
 - `source_type` — e.g. `book`, `article`, `journal_article`, `translated_article`, `primary_source`, `translated_primary_source`, `video_transcript`, `family_memoir`, `published_memoir`, `obituary`, `wikipedia`, `webpage`, `website`. Add a new `snake_case` value if none fits.
-- `source_url` — canonical link to **the version actually used** to prepare the file. Do not label an independently hosted copy as the source if it was not used; record useful alternates as `html_edition`, `alternate_url`, or `archive_url`, with a companion note (e.g. `html_edition_note`) if the alternate may differ in wording or pagination. (If the source is offline-only, use a `source:` prose field describing it instead.)
+- `source_url` — canonical link to **the version actually used** to prepare the file. Do not label an independently hosted copy as the source if it was not used; record useful alternates as `html_edition`, `alternate_url`, or `archive_url` (not a page the DOI or `source_url` already leads to), with a companion note (e.g. `html_edition_note`) if the alternate may differ in wording or pagination. (If the source is offline-only, use a `source:` prose field describing it instead.)
 - `language` — ISO code of *this file's* text: `en`, `de`, `ru`, `pl`. (Use the code, not "English".)
 
 ### Required when applicable
 - `copyright` — known rights status or explicit reuse terms; omit if unknown or unstated. Use `copyright`, not `license`, and never imply the repository grants reuse permission.
 - `author` and/or `compiler`
-- `transcription` — how the text was captured and cleaned (OCR, tool, caveats).
-- `translation` — by whom/how, if the file is translated.
+- `transcription` — how the text was captured and checked (OCR or text layer, tool, compared against what), and anything left out. Not the routine cleanup steps listed under "Preparing a new research document".
+- `translation` — by whom and how, if the file is translated, and whether a fluent reader checked it. Not routine conventions such as brackets or transliteration.
 - `original_title` and `original_language` — if translated and known. Omit unknown values; use `original_title`, not language-specific keys like `original_title_de`.
 - `related` — other files in this repo that overlap with this one (a full text and its extracts, a translation, or the same source obtained elsewhere), as a list of `"path: description."` strings. Paths are relative to this file, with same-directory files first and the rest alphabetical; no backticks. When two files share an underlying source, note what one has that the other lacks.
 
@@ -109,9 +109,9 @@ Put method notes in `transcription` and `translation` rather than dumping them i
 ### Recommended
 - `place` — geographic scope of the content.
 - `period` — the time span the *content* covers. **This is what decides which subdirectory the file belongs in** (see below).
-- `scope` — 1–2 sentences on what's inside. (Use `scope`, not `extract_scope`.)
-- `relevance` — why it's here / how it ties to the Isaak line.
-- `note` — only when something genuinely needs flagging (a normalization you made, a quirk you preserved). A sentence or two. Omit if there's nothing important or highly relevant to say.
+- `scope` — one sentence on what's inside, plus what it's based on if that affects its reliability. Not a list of every topic. (Use `scope`, not `extract_scope`.)
+- `relevance` — why it's here: in a sentence or two, the concrete thing it gives the Isaak story (an event, a fact, a parallel), the reason someone would open the file. Don't summarize the source again, rank it against other sources ("the only", "the nearest"), or make connections that need their own evidence; those belong in a research dossier.
+- `note` — only when something genuinely needs flagging (a normalization you made, a quirk you preserved). A sentence or two. Flag what a later editor might "fix" by mistake or what would mislead a reader; minor slips in the source can go unmentioned. Omit if there's nothing important or highly relevant to say.
 
 ### Optional / source-specific
 Not a closed list — add what the source needs. Commonly used: `publisher`, `year_published`, `isbn`, `series`, `written`, `published`, `translated_by`, `translation_date`, `original_publication`, `original_printer`, `source_pdf`, `source_site`, `html_edition`, `internet_location`, `people`, `do_not_confuse`, `narrator`, `shared_by`, `ref`.

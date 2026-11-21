@@ -64,7 +64,8 @@ Follow `research/CLAUDE.md` for transcription, translation, front matter, filena
 - **Transcribe the whole work** unless it is huge, such as a 300-page scanned book or a text over about 100 KB. Then consider a coherent extract of the parts that bear on the family, with enough surrounding context and its exact extent stated in the front matter. Follow any explicit request for the full text. Link extracts and full texts through `related`, and never present an extract as the whole work.
 - **For a non-English source,** keep the original-language file and add an English translation beside it, as the existing `-ru`/`-en` and `-de`/`-en` pairs do.
 - **Verify against the source pages,** not just another rendering of the same OCR. Never present a downloaded PDF, an OCR draft or a partial transcription as a finished addition, and say in the front matter what's missing.
-- **Stage each new file** as you finish it, as the root `CLAUDE.md` describes.
+- **Check the front matter last.** When a file is finished, reread its front matter against the rules in `research/CLAUDE.md`. Cut summaries of the source, comparisons with other sources, and arguments; they go in the dossier and the report.
+- **Stage only for review.** Don't stage new files as you add them. Once every new file is added and verified, rank the sources by importance and relevance to the question (the ranking in step 7). Then stage only the top source and the files that belong to it: its original or translation, and its images. The user reviews one source at a time and asks for the next one to be staged. For research sessions this replaces the root `CLAUDE.md`'s rule of staging files you create.
 
 ## 6. Write the dossier (when preparing a chapter)
 
@@ -82,7 +83,7 @@ Open with short answers to the user's questions and their limits, cited to files
 |---|--------|--------------|----------|--------|
 | 1 | [sofiental-births-deaths-1862-1885.md](research/bessarabia/sofiental-births-deaths-1862-1885.md), BSGR, 1862–1885 | Son Daniel's birth in Sofiental, indexed 11 May 1862, puts the family there by that date: a latest date for the move, not the move itself | Direct family, index | An index, not the original register; dates not calendar-converted; some years missing |
 
-Rank by how directly a source answers the central question, then by its reliability and fit to the place and period. Let the "What it adds" column carry the reasoning, with locators. Treat an original and its translation as one source, mark updates to existing files, and say plainly if nothing was added.
+Rank by how directly a source answers the central question, then by its reliability and fit to the place and period. Let the "What it adds" column carry the reasoning, with locators. Treat an original and its translation as one source, mark updates to existing files, and say plainly if nothing was added. Say which source you staged for review first.
 
 Then, where they apply:
 
