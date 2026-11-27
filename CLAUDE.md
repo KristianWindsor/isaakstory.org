@@ -18,7 +18,7 @@ IsaakStory.org researches the German Lutheran Isaak family’s migration from Pr
 - Never discard, unstage, or rewrite existing work (`git checkout -- <path>`, `restore`, `reset`, `stash`, `clean`, `rebase`, `add -f`) without explicit permission.
 - Before editing a file, check `git status --short` for it. After editing, stage it with `git add -- <path>` **only if it was clean before your edit, or you created it**. If it already had changes (staged or unstaged), leave the index alone, so the user can still diff your changes against their version.
 - Recheck the status right before staging, in case the user staged something in the meantime. Stage files individually. Never use `git add .` or `git add -A`.
-- When a piece of work is wrapping up and there are staged changes, review them (`git diff --cached`) and suggest a commit message: 3 options for the title, then one body. Each title is at most 50 characters, and shorter is better: it names the change as a whole. The body is a handful of brief bullets covering only the changes that matter. Leave out minor changes and implementation details.
+- When a piece of work is wrapping up and there are staged changes, review them (`git diff --cached`) and suggest a commit message: 3 options for the title, then one body. Each title is at most 50 characters, and shorter is better: it names the change as a whole. The body is a handful of brief bullets covering only the changes that matter, usually one bullet point per file. Leave out minor changes and implementation details.
 - Commits and their messages must look written by the user alone. Never add a `Co-Authored-By` line or any other mention of Claude or AI.
 
 ## Git-ignored files: don't read them
