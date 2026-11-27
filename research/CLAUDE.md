@@ -43,7 +43,7 @@ Preserve the source first, then curate its images for the research collection. T
 
 ### Page markers for long transcriptions
 
-- For a transcription spanning more than four source pages, add hidden page markers to make comparison with the original easier.
+- For a transcription spanning more than four source pages, add hidden page markers to make comparison with the original easier. The pages are those of the source you transcribed from, not of a work it reproduces or cites: a one-page web article (e.g. Wikipedia or Wikisource) gets no markers, even if it shows a printed edition's page numbers.
 - Use `<!-- source_page: N -->` immediately before the first content from each page, including page 1. If a page changes mid-paragraph, put the marker inline so the paragraph remains one line. Do not use visible page headings or split paragraphs merely to show a page boundary.
 - Keep tables and rosters in continuous code blocks. Omit page markers within them; never close and reopen a block just to mark a page boundary.
 
