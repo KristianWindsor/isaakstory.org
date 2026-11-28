@@ -5,9 +5,10 @@ return [
     'chapter06-black-earth' => 'chapter06-give-us-this-day',
     'chapter07-black-earth' => 'chapter06-give-us-this-day',
 
-    'chapter07-the-contract' => 'chapter10-the-contract',
-    'chapter08-the-contract' => 'chapter10-the-contract',
-    'chapter09-the-contract' => 'chapter10-the-contract',
+    'chapter07-the-contract' => 'chapter10-it-has-been-decided',
+    'chapter08-the-contract' => 'chapter10-it-has-been-decided',
+    'chapter09-the-contract' => 'chapter10-it-has-been-decided',
+    'chapter10-the-contract' => 'chapter10-it-has-been-decided',
 
     'chapter08-the-crossing' => 'chapter11-the-crossing',
     'chapter09-the-crossing' => 'chapter11-the-crossing',
