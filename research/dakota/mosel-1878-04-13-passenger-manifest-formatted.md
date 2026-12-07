@@ -2,13 +2,12 @@
 title: "S.S. Mosel passenger manifest (readable table)"
 source_type: primary_source_index
 source: "S.S. Mosel, New York customs passenger list 334, 13 April 1878. NARA, RG 36, M237, roll 412."
-source_url:
-  ancestry: "https://www.ancestry.com/search/collections/7488/records/14544619"
-  microfilm-pdf: "https://archive.org/download/passengerlistsof0412unit/passengerlistsof0412unit.pdf#page=195"
-  microfilm-scans: "https://archive.org/details/passengerlistsof0412unit/page/n194/mode/1up"
+source_url: "https://archive.org/download/passengerlistsof0412unit/passengerlistsof0412unit.pdf#page=195"
+source_url_scans: "https://archive.org/details/passengerlistsof0412unit/page/n194/mode/1up"
+source_url_ancestry: "https://www.ancestry.com/search/collections/7488/records/14544619"
 language: en
 period: "13 April 1878"
-place: "Bremen to New York (via Southampton)"
+place: "New York (arrival from Bremen via Southampton)"
 relevance: "Lists Gottlieb and Louise Isaak and their nine children arriving in New York on 13 April 1878 aboard the Mosel, along with Wilhelm Schulz's household and the elder Johann and Christine Schulz."
 transcription: "Derived from the transcription in mosel-1878-04-13-passenger-manifest.md, with ditto marks expanded, sex and accommodation written out, and the intended-country column left out (every passenger gave the United States). Groß is written Gross, and the Leuschner family appears as Leischner, the spelling in the Kulm parish index; other names follow the manifest."
 related:

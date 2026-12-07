@@ -2,28 +2,35 @@
 title: "S.S. Mosel passenger manifest"
 source_type: primary_source
 source: "S.S. Mosel, New York customs passenger list 334, 13 April 1878. NARA, RG 36, M237, roll 412."
-source_url:
-  ancestry: "https://www.ancestry.com/search/collections/7488/records/14544619"
-  microfilm-pdf: "https://archive.org/download/passengerlistsof0412unit/passengerlistsof0412unit.pdf#page=195"
-  microfilm-scans: "https://archive.org/details/passengerlistsof0412unit/page/n194/mode/1up"
+source_url: "https://archive.org/download/passengerlistsof0412unit/passengerlistsof0412unit.pdf#page=195"
+source_url_scans: "https://archive.org/details/passengerlistsof0412unit/page/n194/mode/1up"
+source_url_ancestry: "https://www.ancestry.com/search/collections/7488/records/14544619"
 language: en
 period: "13 April 1878"
-place: "Bremen to New York (via Southampton)"
+place: "New York (arrival from Bremen via Southampton)"
 relevance: "Lists Gottlieb and Louise Isaak and their nine children arriving in New York on 13 April 1878 aboard the Mosel, along with Wilhelm Schulz's household and the elder Johann and Christine Schulz."
 transcription: "AI-assisted transcription from Ancestry’s index, checked line by line against the microfilm. The name, age, sex and occupation of every row were then rechecked against the full-resolution scans, which corrected many of Ancestry’s readings. Brackets mark the few readings that remain uncertain."
+pages:
+  - "Cover: reel PDF p. 195 (viewer n194)"
+  - "Oath and Nos. 1–38: reel PDF p. 196 (viewer n195)"
+  - "Nos. 39–88: reel PDF p. 197 (viewer n196)"
+  - "Nos. 89–138: reel PDF p. 198 (viewer n197)"
+  - "Nos. 139–188: reel PDF p. 199 (viewer n198)"
+  - "Nos. 189–238: reel PDF p. 200 (viewer n199)"
+  - "Nos. 239–288: reel PDF p. 201 (viewer n200)"
+  - "Nos. 289–338: reel PDF p. 202 (viewer n201)"
+  - "Nos. 339–388: reel PDF p. 203 (viewer n202)"
+  - "Nos. 389–438: reel PDF p. 204 (viewer n203)"
+  - "Nos. 439–472 and recapitulation: reel PDF p. 205 (viewer n204)"
 related:
   - "mosel-1878-04-13-passenger-manifest-formatted.md: the same list as a readable table, with ditto marks expanded and some surnames normalized."
 ---
-
-<!-- source_page: 195 -->
 
 # S.S. Mosel.
 
 Bremen  
 April 13, 1878  
 334
-
-<!-- source_page: 196 -->
 
 DISTRICT OF NEW-YORK—PORT OF NEW-YORK.
 
@@ -77,11 +84,6 @@ List or Manifest of all the Passengers taken on board the North German Lloyd SS 
 | 36 | Anton Vogt | 30 |  | m | workman | Pittsburg<br>U. S. of A. | 〃 |  | Steerage |
 | 37 | Adolph Schröder | 33 |  | m | workman | Germany<br>Prussia | 〃 |  | 〃 |
 | 38 | Henriette 〃 | 66 |  | f | none | 〃 | 〃 |  | 〃 |
-
-<!-- source_page: 197 -->
-
-|  |  |  |  |  |  |  |  |  |  |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 39 | Henriette Schröder | 35 |  | f | none | Germany<br>Prussia | U. St. of America |  | Steerage |
 | 40 | Wilhelmine 〃 | 45 |  | f | 〃 | 〃 | 〃 |  | 〃 |
 | 41 | Charles Wolpers | 15 |  | m | farmer | 〃 | 〃 |  | 〃 |
@@ -132,11 +134,6 @@ List or Manifest of all the Passengers taken on board the North German Lloyd SS 
 | 86 | August Pieper | 37 |  | m | 〃 | 〃 | 〃 |  | 〃 |
 | 87 | Wilhelmine 〃 | 36 |  | f | wife | 〃 | 〃 |  | 〃 |
 | 88 | Marie 〃 | 6 |  | f | child | 〃 | 〃 |  | 〃 |
-
-<!-- source_page: 198 -->
-
-|  |  |  |  |  |  |  |  |  |  |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 89 | Julius Pieper | 4 |  | m | child | Germany<br>Prussia | U. St. of America |  | Steerage |
 | 90 | Martha 〃 | 3 |  | f | 〃 | 〃 | 〃 |  | 〃 |
 | 91 | Daniel Kottke | 57 |  | m | farmer | 〃 | 〃 |  | 〃 |
@@ -187,11 +184,6 @@ List or Manifest of all the Passengers taken on board the North German Lloyd SS 
 | 136 | Charlotte Kasten | 60 |  | f | none | Germany<br>Prussia | 〃 |  | 〃 |
 | 137 | Charles Roedel | 24 |  | m | barber | 〃 | 〃 |  | 〃 |
 | 138 | Heinrich Labs | 37 |  | m | workman | 〃 | 〃 |  | 〃 |
-
-<!-- source_page: 199 -->
-
-|  |  |  |  |  |  |  |  |  |  |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 139 | Albertine Labs | 24 |  | f | wife | Germany<br>Prussia | U. St. of America |  | Steerage |
 | 140 | Bertha 〃 | 9 |  | f | child | 〃 | 〃 |  | 〃 |
 | 141 | Henriette Franse | 60 |  | f | none | 〃 | 〃 |  | 〃 |
@@ -242,11 +234,6 @@ List or Manifest of all the Passengers taken on board the North German Lloyd SS 
 | 186 | Helene 〃 | 〃 | 11 | f | child | 〃 | 〃 |  | 〃 |
 | 187 | Wilh. Bodemann | 49 |  | m | merchant | New York<br>U. S. of A. | 〃 |  | 〃 |
 | 188 | Max Weiss | 40 |  | m | farmer | Missouri | 〃 |  | 〃 |
-
-<!-- source_page: 200 -->
-
-|  |  |  |  |  |  |  |  |  |  |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 189 | Fritz Blathgen | 26 |  | m | workman | Germany<br>Prussia | U. St. of America |  | Steerage |
 | 190 | John Sauser | 22 |  | m | mechanic | 〃 | 〃 |  | 〃 |
 | 191 | Abraham Krafft | 22 |  | m | watchmaker | 〃 | 〃 |  | 〃 |
@@ -297,11 +284,6 @@ List or Manifest of all the Passengers taken on board the North German Lloyd SS 
 | 236 | Louise 〃 | 40 |  | f | wife | 〃 | 〃 |  | 〃 |
 | 237 | Jacob 〃 | 19 |  | m | farmer | 〃 | 〃 |  | 〃 |
 | 238 | David 〃 | 18 |  | m | 〃 | 〃 | 〃 |  | 〃 |
-
-<!-- source_page: 201 -->
-
-|  |  |  |  |  |  |  |  |  |  |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 239 | Salomon Isaak | 12½ |  | m | child | Russia | U. St. of America |  | Steerage |
 | 240 | Daniel 〃 | 16 |  | m | farmer | 〃 | 〃 |  | 〃 |
 | 241 | Regina 〃 | 22 |  | f | none | 〃 | 〃 |  | 〃 |
@@ -352,11 +334,6 @@ List or Manifest of all the Passengers taken on board the North German Lloyd SS 
 | 286 | Christine 〃 | 16 |  | f | none | 〃 | 〃 |  | 〃 |
 | 287 | Friedrich Koth | 63 |  | m | farmer | 〃 | 〃 |  | 〃 |
 | 288 | Christine 〃 | 57 |  | f | wife | 〃 | 〃 |  | 〃 |
-
-<!-- source_page: 202 -->
-
-|  |  |  |  |  |  |  |  |  |  |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 289 | Maria Koth | 20 |  | f | none | Russia | U. St. of America |  | Steerage |
 | 290 | Gottlieb 〃 | 21 |  | m | farmer | 〃 | 〃 |  | 〃 |
 | 291 | Daniel 〃 | 19 |  | m | 〃 | 〃 | 〃 |  | 〃 |
@@ -407,11 +384,6 @@ List or Manifest of all the Passengers taken on board the North German Lloyd SS 
 | 336 | Elisabeth 〃 | 47 |  | f | wife | 〃 | 〃 |  | 〃 |
 | 337 | Wilhelm 〃 | 17 |  | m | farmer | 〃 | 〃 |  | 〃 |
 | 338 | Wilhelm Breitkreuz | 22 |  | m | farmer | 〃 | 〃 |  | 〃 |
-
-<!-- source_page: 203 -->
-
-|  |  |  |  |  |  |  |  |  |  |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 339 | Justina Breitkreuz | 20 |  | f | wife | Russia | U. St. of America |  | Steerage |
 | 340 | Michael Abele | 26 |  | m | smith | Germany<br>Prussia | 〃 |  | 〃 |
 | 341 | Gabriel Backner | 16 |  | m | miller | 〃 | 〃 |  | 〃 |
@@ -462,11 +434,6 @@ List or Manifest of all the Passengers taken on board the North German Lloyd SS 
 | 386 | Elisabeth 〃 | 〃 | 6 | f | child | 〃 | 〃 |  | 〃 |
 | 387 | Friedrich Halen | 27 |  | m | baker | Germany<br>Prussia | 〃 |  | 〃 |
 | 388 | Julius Wustefeld | 30 |  | m | shoemaker | San Francisco<br>U. S. of A. | 〃 |  | 〃 |
-
-<!-- source_page: 204 -->
-
-|  |  |  |  |  |  |  |  |  |  |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 389 | Hermann Wustefeld | 30 |  | m | shoemaker | San Francisco<br>U. S. of A. | U. St. of America |  | Steerage |
 | 390 | Friedrich Köhler | 33 |  | m | farmer | 〃 | 〃 |  | 〃 |
 | 391 | Joseph 〃 | 25 |  | m | miner | Germany<br>Prussia | 〃 |  | 〃 |
@@ -517,11 +484,6 @@ List or Manifest of all the Passengers taken on board the North German Lloyd SS 
 | 436 | Ernst Kinte | 25 |  | m | farmer | 〃 | 〃 |  | 〃 |
 | 437 | Eduard Schaub | 38 |  | m | 〃 | 〃 | 〃 |  | 〃 |
 | 438 | Anton Horstmann | 44 |  | m | 〃 | 〃 | 〃 |  | 〃 |
-
-<!-- source_page: 205 -->
-
-|  |  |  |  |  |  |  |  |  |  |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 439 | Heinrich Weits | 29 |  | m | painter | Germany<br>Prussia | U. St. of America |  | Steerage |
 | 440 | Heinrich Sextro | 16 |  | m | 〃 | 〃 | 〃 |  | 〃 |
 | 441 | Elisabeth Sprecher | 58 |  | f | none | 〃 | 〃 |  | 〃 |
