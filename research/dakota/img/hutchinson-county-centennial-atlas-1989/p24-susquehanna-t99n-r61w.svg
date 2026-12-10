@@ -1,0 +1,289 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1248" height="1401" viewBox="0 0 1248 1401" role="img" aria-labelledby="title description">
+  <title id="title">Susquehanna · Homestead Township Map (redrawn)</title>
+  <desc id="description">Township 99 North, Range 61 West, Hutchinson County, South Dakota. Schematic redraw with simplified geometry; parcel labels and divisions transcribed from PDF p. 24 of the county reproduction.</desc>
+  <metadata>1989 Centennial Atlas of Hutchinson County, South Dakota. Copyright © 1990 Centennial Atlas Limited. September 2007 reproduction, PDF p. 24.</metadata>
+  <style>
+    text { fill: #191919; font-family: Arial, Helvetica, sans-serif; }
+    .owner, .water-name { font-family: Georgia, "Times New Roman", serif; text-anchor: middle; }
+    .owner { font-size: 16px; }
+    .water-name { font-size: 13px; font-style: italic; }
+    .number { font-size: 17px; font-weight: bold; text-anchor: middle; paint-order: stroke; stroke: white; stroke-width: 2px; }
+    .parcel, .section, .edge, .water, .leader { stroke: #242424; fill: none; stroke-linejoin: round; }
+    .parcel, .leader { stroke-width: 1.05; }
+    .section { stroke-width: 1.45; } .edge { stroke-width: 2; } .water { stroke-width: 2.5; }
+    .source { font-size: 14px; fill: #444; }
+  </style>
+  <rect width="1248" height="1401" fill="white"/>
+  <g transform="translate(48 30)">
+    <text y="29" font-size="32">SUSQUEHANNA</text>
+    <text y="61" font-size="19" font-weight="bold" letter-spacing="1.3">HOMESTEAD TOWNSHIP MAP</text>
+    <text x="40" y="97" font-size="18">TOWNSHIP: <tspan x="155">99 N.</tspan></text>
+    <text x="470" y="97" font-size="18">RANGE: <tspan x="557">61 W.</tspan></text>
+    <path class="parcel" d="M152 101H340 M554 101H744"/>
+  </g>
+  <g id="township" transform="translate(48 155)">
+    <path class="parcel" d="M0 48H96 M96 96H1152 M0 144H96 M96 288H1152 M0 480H384 M576 480H1152 M0 672H1152 M0 864H384 M480 864H1152 M0 1056H960 M48 192V384 M96 0V1152 M288 0V1152 M432 96V288 M432 768V960 M480 0V384 M480 576V1152 M672 0V1152 M816 480V672 M864 0V1152 M1008 480V864 M1056 0V960 M1104 480V672"/>
+    <path class="section" d="M0 192H1152 M0 384H1152 M0 576H1152 M0 768H1152 M0 960H1152 M192 0V1152 M384 0V1152 M576 0V1152 M768 0V1152 M960 0V1152"/>
+    <path class="edge" d="M0 0H1152 M0 1152H1152 M0 0V1152 M1152 0V1152"/>
+    <g id="section-6">
+      <text class="owner" x="48" y="29.1">Levi Arnett</text>
+      <text class="owner" x="48" y="92.3">John <tspan x="48" dy="17.6">Parfitt</tspan></text>
+      <text class="owner" x="48" y="173.1">Alvin Kizer</text>
+      <text class="owner" x="144" y="44.3">Charles <tspan x="144" dy="17.6">Morgan</tspan></text>
+      <text class="owner" x="144" y="149.1">Geo. Baum</text>
+      <text class="number" x="96" y="101.5">6</text>
+    </g>
+    <g id="section-5">
+      <text class="owner" x="240" y="44.3">Joseph <tspan x="240" dy="17.6">Harding</tspan></text>
+      <text class="owner" x="336" y="44.3">Sarah <tspan x="336" dy="17.6">Harding</tspan></text>
+      <text class="owner" x="240" y="140.3">Nicolas <tspan x="240" dy="17.6">Griepe</tspan></text>
+      <text class="owner" x="336" y="149.1">Floyd Gage</text>
+      <text class="number" x="288" y="101.5">5</text>
+    </g>
+    <g id="section-4">
+      <text class="owner" x="432" y="44.3">Louisa <tspan x="432" dy="17.6">Emery</tspan></text>
+      <text class="owner" x="528" y="44.3">Joseph <tspan x="528" dy="17.6">Emery</tspan></text>
+      <text class="owner" x="408" y="140.3" transform="rotate(-90 408 144)">Joseph <tspan x="408" dy="17.6">Harding</tspan></text>
+      <text class="owner" x="456" y="149.1" transform="rotate(-90 456 144)">Julia Emery</text>
+      <text class="owner" x="528" y="140.3">Wm. <tspan x="528" dy="17.6">McDonald</tspan></text>
+      <text class="number" x="480" y="101.5">4</text>
+    </g>
+    <g id="section-3">
+      <text class="owner" x="624" y="44.3">Wm. <tspan x="624" dy="17.6">Harding</tspan></text>
+      <text class="owner" x="720" y="44.3">Thomas <tspan x="720" dy="17.6">Harding</tspan></text>
+      <text class="owner" x="624" y="149.1">David Fear</text>
+      <text class="owner" x="720" y="149.1">John Parfitt</text>
+      <text class="number" x="672" y="101.5">3</text>
+    </g>
+    <g id="section-2">
+      <text class="owner" x="816" y="44.4" style="font-size:15.5px">Harman <tspan x="816" dy="17.1">Henry Miller</tspan></text>
+      <text class="owner" x="912" y="53.1">Wm. Smith</text>
+      <text class="owner" x="816" y="140.3">James <tspan x="816" dy="17.6">Manwaring</tspan></text>
+      <text class="owner" x="912" y="140.3">Harman <tspan x="912" dy="17.6">Miller</tspan></text>
+      <text class="number" x="864" y="101.5">2</text>
+    </g>
+    <g id="section-1">
+      <text class="owner" x="1008" y="44.3">Frederick <tspan x="1008" dy="17.6">Meiser</tspan></text>
+      <text class="owner" x="1104" y="44.3">Frederic <tspan x="1104" dy="17.6">Meiser</tspan></text>
+      <text class="owner" x="1008" y="149.1">Philip Glenn</text>
+      <text class="owner" x="1104" y="140.3">Mathaus <tspan x="1104" dy="17.6">Roth</tspan></text>
+      <text class="number" x="1056" y="101.5">1</text>
+    </g>
+    <g id="section-7">
+      <text class="owner" x="24" y="293.1" transform="rotate(-90 24 288)">Charles Fossette</text>
+      <text class="owner" x="72" y="293.1" transform="rotate(-90 72 288)">Wm. Clifton</text>
+      <text class="owner" x="144" y="236.3">Enos <tspan x="144" dy="17.6">Harding</tspan></text>
+      <text class="owner" x="144" y="332.3">Wm. <tspan x="144" dy="17.6">Harding</tspan></text>
+      <text class="number" x="96" y="293.5">7</text>
+    </g>
+    <g id="section-8">
+      <text class="owner" x="240" y="236.3">Lewis <tspan x="240" dy="17.6">Heidner</tspan></text>
+      <text class="owner" x="336" y="245.1">Floyd Gage</text>
+      <text class="owner" x="240" y="332.3">Wm. <tspan x="240" dy="17.6">Harding</tspan></text>
+      <text class="owner" x="336" y="341.1">Fannie Gage</text>
+      <text class="number" x="288" y="293.5">8</text>
+    </g>
+    <g id="section-9">
+      <text class="owner" x="408" y="236.3" transform="rotate(-90 408 240)">Joseph <tspan x="408" dy="17.6">Harding</tspan></text>
+      <text class="owner" x="456" y="245.1" transform="rotate(-90 456 240)">Julia Emery</text>
+      <text class="owner" x="528" y="236.3">Wm. <tspan x="528" dy="17.6">McDonald</tspan></text>
+      <text class="owner" x="432" y="341.1">John Goble</text>
+      <text class="owner" x="528" y="341.1">Mark Emery</text>
+      <text class="number" x="480" y="293.5">9</text>
+    </g>
+    <g id="section-10">
+      <text class="owner" x="624" y="245.1">Josiah Fear</text>
+      <text class="owner" x="720" y="245.1">Isaac Clifton</text>
+      <text class="owner" x="624" y="341.1">Mark Emery</text>
+      <text class="owner" x="720" y="332.3">Henry <tspan x="720" dy="17.6">Dunwold</tspan></text>
+      <text class="number" x="672" y="293.5">10</text>
+    </g>
+    <g id="section-11">
+      <text class="owner" x="816" y="245.1">John Wood</text>
+      <text class="owner" x="912" y="236.3">Joseph <tspan x="912" dy="17.6">Clifton</tspan></text>
+      <text class="owner" x="816" y="332.3">Gerhard <tspan x="816" dy="17.6">Dunwald</tspan></text>
+      <text class="owner" x="912" y="341.1">Karl Radcha</text>
+      <text class="number" x="864" y="293.5">11</text>
+    </g>
+    <g id="section-12">
+      <text class="owner" x="1008" y="245.1">Wm. Glenn</text>
+      <text class="owner" x="1104" y="245.1">Eli Glenn</text>
+      <text class="owner" x="1008" y="341.1">Peter Pope</text>
+      <text class="owner" x="1104" y="332.3">Titus <tspan x="1104" dy="17.6">Heisenger</tspan></text>
+      <text class="number" x="1056" y="293.5">12</text>
+    </g>
+    <g id="section-18">
+      <text class="owner" x="48" y="437.1">Karl Moller</text>
+      <text class="owner" x="144" y="437.1">Robert Nix</text>
+      <text class="owner" x="48" y="524.3">Josef <tspan x="48" dy="17.6">Zimmel</tspan></text>
+      <text class="owner" x="144" y="524.3">Theresia <tspan x="144" dy="17.6">Schoenauer</tspan></text>
+      <text class="number" x="96" y="485.5">18</text>
+    </g>
+    <g id="section-17">
+      <text class="owner" x="240" y="437.1">Peter Faust</text>
+      <text class="owner" x="336" y="428.3">Ludwig <tspan x="336" dy="17.6">Sommers</tspan></text>
+      <text class="owner" x="240" y="524.3">Paul <tspan x="240" dy="17.6">Sommer</tspan></text>
+      <text class="owner" x="336" y="524.3">Ludwig <tspan x="336" dy="17.6">Sommer</tspan></text>
+      <text class="number" x="288" y="485.5">17</text>
+    </g>
+    <g id="section-16">
+      <text class="owner" x="480" y="463.4" style="font-size:20px">School <tspan x="480" dy="46">Land</tspan></text>
+      <text class="number" x="480" y="485.5">16</text>
+    </g>
+    <g id="section-15">
+      <text class="owner" x="624" y="428.3">Michael <tspan x="624" dy="17.6">Patzer</tspan></text>
+      <text class="owner" x="720" y="437" style="font-size:15.5px">John Cremer</text>
+      <text class="owner" x="624" y="524.3">Hubert <tspan x="624" dy="17.6">Bores</tspan></text>
+      <text class="owner" x="720" y="524.3">Christian <tspan x="720" dy="17.6">Raug</tspan></text>
+      <text class="number" x="672" y="485.5">15</text>
+    </g>
+    <g id="section-14">
+      <text class="owner" x="816" y="437" style="font-size:15.5px">Mathias Helt</text>
+      <text class="owner" x="912" y="428.3">Ferdinand <tspan x="912" dy="17.6">Page</tspan></text>
+      <text class="owner" x="792" y="524.3" transform="rotate(-90 792 528)">Christian <tspan x="792" dy="17.6">Barker</tspan></text>
+      <text class="owner" x="840" y="533" transform="rotate(-90 840 528)" style="font-size:15.5px">Martin Grosz</text>
+      <text class="owner" x="912" y="524.3">Frank <tspan x="912" dy="17.6">Rausher</tspan></text>
+      <text class="number" x="864" y="485.5">14</text>
+    </g>
+    <g id="section-13">
+      <text class="owner" x="1008" y="428.3">Ludwig <tspan x="1008" dy="17.6">Doring</tspan></text>
+      <text class="owner" x="1104" y="428.3">Patrick <tspan x="1104" dy="17.6">Neary</tspan></text>
+      <text class="owner" x="984" y="533.1" transform="rotate(-90 984 528)">Daniel Gross</text>
+      <text class="owner" x="1032" y="524.3">John <tspan x="1032" dy="17.6">Peple</tspan></text>
+      <text class="owner" x="1080" y="533.1" transform="rotate(-90 1080 528)">Karl Radtke</text>
+      <text class="owner" x="1128" y="533.1" transform="rotate(-90 1128 528)">August Kroll</text>
+      <text class="number" x="1056" y="485.5">13</text>
+    </g>
+    <g id="section-19">
+      <text class="owner" x="48" y="620.3">Mary <tspan x="48" dy="17.6">Kreplin</tspan></text>
+      <text class="owner" x="144" y="629" style="font-size:15.5px">John Kreplin</text>
+      <text class="owner" x="48" y="725.1">Johan Meier</text>
+      <text class="owner" x="144" y="716.3">Michael <tspan x="144" dy="17.6">Weiss</tspan></text>
+      <text class="number" x="96" y="677.5">19</text>
+    </g>
+    <g id="section-20">
+      <text class="owner" x="240" y="629" style="font-size:15.5px">John Kreplin</text>
+      <text class="owner" x="336" y="620.3">Peter <tspan x="336" dy="17.6">Schafer</tspan></text>
+      <text class="owner" x="240" y="716.3">Florien <tspan x="240" dy="17.6">Weisc</tspan></text>
+      <text class="owner" x="336" y="725.1">Frank Laber</text>
+      <text class="number" x="288" y="677.5">20</text>
+    </g>
+    <g id="section-21">
+      <text class="owner" x="432" y="620.3">Frank <tspan x="432" dy="17.6">Heirigs</tspan></text>
+      <text class="owner" x="528" y="620.3">Hermann <tspan x="528" dy="17.6">Marking</tspan></text>
+      <text class="owner" x="432" y="716.3">Elizabeth <tspan x="432" dy="17.6">William</tspan></text>
+      <text class="owner" x="528" y="716.3">Wilhelm <tspan x="528" dy="17.6">Ruttgers</tspan></text>
+      <text class="number" x="480" y="677.5">21</text>
+    </g>
+    <g id="section-22">
+      <text class="owner" x="624" y="629.1">Peter Faust</text>
+      <text class="owner" x="720" y="620.3">Christyan <tspan x="720" dy="17.6">Raugust</tspan></text>
+      <text class="owner" x="624" y="716.3">Mathias <tspan x="624" dy="17.6">Martin</tspan></text>
+      <text class="owner" x="720" y="716.3">August <tspan x="720" dy="17.6">Gross</tspan></text>
+      <text class="number" x="672" y="677.5">22</text>
+    </g>
+    <g id="section-23">
+      <text class="owner" x="792" y="620.3" transform="rotate(-90 792 624)">Christian <tspan x="792" dy="17.6">Barker</tspan></text>
+      <text class="owner" x="840" y="629" transform="rotate(-90 840 624)" style="font-size:15.5px">Martin Grosz</text>
+      <text class="owner" x="912" y="620.3">Gottlieb <tspan x="912" dy="17.6">Patzer</tspan></text>
+      <text class="owner" x="816" y="725.1">Aaron Kline</text>
+      <text class="owner" x="912" y="716.3">Christian <tspan x="912" dy="17.6">Fisher</tspan></text>
+      <text class="number" x="864" y="677.5">23</text>
+    </g>
+    <g id="section-24">
+      <text class="owner" x="984" y="629.1" transform="rotate(-90 984 624)">Daniel Gross</text>
+      <text class="owner" x="1032" y="620.3">John <tspan x="1032" dy="17.6">Peple</tspan></text>
+      <text class="owner" x="1080" y="629.1" transform="rotate(-90 1080 624)">Karl Radtke</text>
+      <text class="owner" x="1128" y="629.1" transform="rotate(-90 1128 624)">August Kroll</text>
+      <text class="owner" x="984" y="716.3" transform="rotate(-90 984 720)">Gottlieb <tspan x="984" dy="17.6">Winter</tspan></text>
+      <text class="owner" x="1032" y="716.3" transform="rotate(-90 1032 720)">Louise <tspan x="1032" dy="17.6">Winter</tspan></text>
+      <text class="owner" x="1104" y="716.4" style="font-size:15.5px">Gottlieb <tspan x="1104" dy="17.1">Hilderbrandt</tspan></text>
+      <text class="number" x="1056" y="677.5">24</text>
+    </g>
+    <g id="section-30">
+      <text class="owner" x="48" y="812.3">Andreas <tspan x="48" dy="17.6">Thuringer</tspan></text>
+      <text class="owner" x="144" y="812.3">Andreas <tspan x="144" dy="17.6">Lang</tspan></text>
+      <text class="owner" x="48" y="908.3">Andreas <tspan x="48" dy="17.6">Loos</tspan></text>
+      <text class="owner" x="144" y="908.3">Fredric <tspan x="144" dy="17.6">Beers</tspan></text>
+      <text class="number" x="96" y="869.5">30</text>
+    </g>
+    <g id="section-29">
+      <text class="owner" x="240" y="812.3">Florian <tspan x="240" dy="17.6">Weisz</tspan></text>
+      <text class="owner" x="336" y="812.3">James <tspan x="336" dy="17.6">Kinyon</tspan></text>
+      <text class="owner" x="240" y="908.3">Frederick <tspan x="240" dy="17.6">Beers</tspan></text>
+      <text class="owner" x="336" y="908.3">James <tspan x="336" dy="17.6">Kinyon</tspan></text>
+      <text class="number" x="288" y="869.5">29</text>
+    </g>
+    <g id="section-28">
+      <text class="owner" x="408" y="869.1" transform="rotate(-90 408 864)">David Lynch</text>
+      <text class="owner" x="456" y="869.1" transform="rotate(-90 456 864)">August Isaak</text>
+      <text class="owner" x="528" y="821.1">Johan Isaak</text>
+      <text class="owner" x="528" y="917" style="font-size:15.5px">August Isaak</text>
+      <text class="number" x="480" y="869.5">28</text>
+    </g>
+    <g id="section-27">
+      <text class="owner" x="624" y="812.3">Friedrick <tspan x="624" dy="17.6">Isaak</tspan></text>
+      <text class="owner" x="720" y="812.3">Heinrick <tspan x="720" dy="17.6">Pepke</tspan></text>
+      <text class="owner" x="624" y="908.3">Christian <tspan x="624" dy="17.6">Isaak</tspan></text>
+      <text class="owner" x="720" y="908.3">Gottlieb <tspan x="720" dy="17.6">Graumann</tspan></text>
+      <text class="number" x="672" y="869.5">27</text>
+    </g>
+    <g id="section-26">
+      <text class="owner" x="816" y="812.3">August <tspan x="816" dy="17.6">Grosz</tspan></text>
+      <text class="owner" x="912" y="812.3">Christian <tspan x="912" dy="17.6">Winter</tspan></text>
+      <text class="owner" x="816" y="908.3">Gottlieb <tspan x="816" dy="17.6">Graumann</tspan></text>
+      <text class="owner" x="912" y="908.3">Henry <tspan x="912" dy="17.6">Church</tspan></text>
+      <text class="number" x="864" y="869.5">26</text>
+    </g>
+    <g id="section-25">
+      <text class="owner" x="984" y="812.3" transform="rotate(-90 984 816)">Gottlieb <tspan x="984" dy="17.6">Winter</tspan></text>
+      <text class="owner" x="1032" y="812.3" transform="rotate(-90 1032 816)">Louise <tspan x="1032" dy="17.6">Winter</tspan></text>
+      <text class="owner" x="1104" y="812.3">Christian <tspan x="1104" dy="17.6">Fischer</tspan></text>
+      <text class="owner" x="1008" y="908.3">Ludwig <tspan x="1008" dy="17.6">Winter</tspan></text>
+      <text class="owner" x="1104" y="908.3">Nathanall <tspan x="1104" dy="17.6">Hins</tspan></text>
+      <text class="number" x="1056" y="869.5">25</text>
+    </g>
+    <g id="section-31">
+      <text class="owner" x="48" y="1004.3">Frank <tspan x="48" dy="17.6">Thuringer</tspan></text>
+      <text class="owner" x="144" y="1004.3">Frederick <tspan x="144" dy="17.6">Beers</tspan></text>
+      <text class="owner" x="48" y="1100.3">Charles <tspan x="48" dy="17.6">Franklin</tspan></text>
+      <text class="owner" x="144" y="1109.1">Clark West</text>
+      <text class="number" x="96" y="1061.5">31</text>
+    </g>
+    <g id="section-32">
+      <text class="owner" x="240" y="1004.3">Henry <tspan x="240" dy="17.6">Esmay</tspan></text>
+      <text class="owner" x="336" y="1013.1">Geo. Lang</text>
+      <text class="owner" x="240" y="1109.1">Clark West</text>
+      <text class="owner" x="336" y="1100.3">Bessie <tspan x="336" dy="17.6">Woodard</tspan></text>
+      <text class="number" x="288" y="1061.5">32</text>
+    </g>
+    <g id="section-33">
+      <text class="owner" x="432" y="1013.1">Aaron Lewis</text>
+      <text class="owner" x="528" y="1004.3">Heinrich <tspan x="528" dy="17.6">Bertsch</tspan></text>
+      <text class="owner" x="432" y="1100.3">Nellie <tspan x="432" dy="17.6">Wallace</tspan></text>
+      <text class="owner" x="528" y="1100.3">Heinrich <tspan x="528" dy="17.6">Bertsch</tspan></text>
+      <text class="number" x="480" y="1061.5">33</text>
+    </g>
+    <g id="section-34">
+      <text class="owner" x="624" y="1004.3">Christian <tspan x="624" dy="17.6">Isaak</tspan></text>
+      <text class="owner" x="720" y="1004.3">Daniel <tspan x="720" dy="17.6">Geitzel</tspan></text>
+      <text class="owner" x="624" y="1100.3">Jakob <tspan x="624" dy="17.6">Winter</tspan></text>
+      <text class="owner" x="720" y="1109.1">Cyrus House</text>
+      <text class="number" x="672" y="1061.5">34</text>
+    </g>
+    <g id="section-35">
+      <text class="owner" x="816" y="1004.3">Martin <tspan x="816" dy="17.6">Winter</tspan></text>
+      <text class="owner" x="912" y="1004.3">Gottlieb <tspan x="912" dy="17.6">Winter</tspan></text>
+      <text class="owner" x="816" y="1100.3">Martin <tspan x="816" dy="17.6">Winter</tspan></text>
+      <text class="owner" x="912" y="1100.3">Martin <tspan x="912" dy="17.6">Winter</tspan></text>
+      <text class="number" x="864" y="1061.5">35</text>
+    </g>
+    <g id="section-36">
+      <text class="owner" x="1056" y="1039.4" style="font-size:20px">School <tspan x="1056" dy="46">Land</tspan></text>
+      <text class="number" x="1056" y="1061.5">36</text>
+    </g>
+    <text x="1151" y="1171" font-size="13" text-anchor="end">D. N.</text>
+  </g>
+  <text class="source" x="48" y="1376">Schematic redraw · 1989 Centennial Atlas of Hutchinson County, South Dakota</text>
+  <a xlink:href="https://webgen1files1.revize.com/hutchinsoncntysd/Register%20of%20Deeds/Hutchinson%20County%201989%20Centennial%20Atlas.pdf#page=24"><text class="source" x="1200" y="1376" text-anchor="end" text-decoration="underline">Original scan · PDF p. 24</text></a>
+</svg>

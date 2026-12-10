@@ -1,0 +1,361 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1280" height="1432" viewBox="0 0 1280 1432" role="img" aria-labelledby="title description">
+  <title id="title">Milltown homestead township map · Township 99 N., Range 59 W. (redrawn)</title>
+  <desc id="description">Schematic redraw of the Milltown map, Township 99 North, Range 59 West, from PDF p. 17 of the county reproduction. Parcel labels, divisions, and the James River are transcribed with simplified geometry; brackets mark uncertain readings.</desc>
+  <metadata>1989 Centennial Atlas of Hutchinson County, South Dakota. Copyright © 1990 Centennial Atlas Limited. September 2007 reproduction, PDF p. 17.</metadata>
+  <style>
+    #township { font-family: Georgia, 'Times New Roman', serif; }
+    .parcel, .grid, .edge, .river, .leader { fill: none; stroke-linejoin: round; }
+    .parcel { stroke: #444; stroke-width: 1.1; }
+    .grid { stroke: #222; stroke-width: 1.8; }
+    .edge { stroke: #171717; stroke-width: 2.2; }
+    .river { stroke: #171717; stroke-width: 3; stroke-linecap: round; }
+    .river-name { font-size: 15px; font-style: italic; paint-order: stroke; stroke: white; stroke-width: 2.5; }
+    .leader { stroke: #444; stroke-width: 1.1; }
+    .num { font: bold 17px Arial, sans-serif; paint-order: stroke; stroke: white; stroke-width: 2.5; }
+    .source { font: 16px Arial, sans-serif; fill: #444; }
+  </style>
+  <rect width="1280" height="1432" fill="white"/>
+  <g transform="translate(40 32)" fill="#171717">
+    <g font-family="Arial, sans-serif">
+      <text x="0" y="28" font-size="34">MILLTOWN</text>
+      <text x="0" y="65" font-size="20" font-weight="bold" letter-spacing="1.4">HOMESTEAD TOWNSHIP MAP</text>
+      <g font-size="19">
+        <text x="50" y="100">TOWNSHIP: <tspan x="169">99 N.</tspan></text>
+        <text x="509" y="100">RANGE: <tspan x="593">59 W.</tspan></text>
+        <path d="M167 103H366 M591 103H794" fill="none" stroke="#333"/>
+      </g>
+    </g>
+    <g id="township" transform="translate(0 140)" text-anchor="middle" font-size="16">
+      <g id="section-6" transform="translate(0 0)">
+        <path class="parcel" d="M100 0V200 M0 100H200"/>
+        <text x="50" y="45.8">Virgil <tspan x="50" dy="18.6">Barker</tspan></text>
+        <text x="150" y="45.8">Jethro <tspan x="150" dy="18.6">Kelly</tspan></text>
+        <text x="50" y="145.8">Geo. <tspan x="50" dy="18.6">Jones</tspan></text>
+        <text x="150" y="145.8">James <tspan x="150" dy="18.6">Flanagan</tspan></text>
+        <text class="num" x="100" y="104.5">6</text>
+      </g>
+      <g id="section-5" transform="translate(200 0)">
+        <path class="parcel" d="M100 0V200 M0 100H200 M50 0V100"/>
+        <text x="25" y="46.4" font-size="14" transform="rotate(-90 25 50)">Lorin <tspan x="25" dy="16.2">Bashnell</tspan></text>
+        <text x="75" y="46.4" font-size="14" transform="rotate(-90 75 50)">Hannah <tspan x="75" dy="16.2">Williams</tspan></text>
+        <text x="150" y="45.8">Thomas <tspan x="150" dy="18.6">Eldridge</tspan></text>
+        <text x="50" y="145.8">John <tspan x="50" dy="18.6">Steel</tspan></text>
+        <text x="150" y="145.8">James <tspan x="150" dy="18.6">Nolan</tspan></text>
+        <text class="num" x="100" y="104.5">5</text>
+      </g>
+      <g id="section-4" transform="translate(400 0)">
+        <path class="parcel" d="M100 0V200 M0 100H200 M150 100V200"/>
+        <text x="50" y="45.8">Henry <tspan x="50" dy="18.6">Mowrey</tspan></text>
+        <text x="150" y="45.8">Asa <tspan x="150" dy="18.6">Brink</tspan></text>
+        <text x="50" y="145.8">Ebenezer <tspan x="50" dy="18.6">Powers</tspan></text>
+        <text x="125" y="146.4" font-size="14" transform="rotate(-90 125 150)">Joseph <tspan x="125" dy="16.2">Barber</tspan></text>
+        <text x="175" y="146.4" font-size="14" transform="rotate(-90 175 150)">James <tspan x="175" dy="16.2">Fitzgibbon</tspan></text>
+        <text class="num" x="100" y="104.5">4</text>
+      </g>
+      <g id="section-3" transform="translate(600 0)">
+        <path class="parcel" d="M100 0V200 M0 100H100 M0 150H100 M100 50H200 M150 50V200 M150 150H200"/>
+        <text x="50" y="45.8">Daniel <tspan x="50" dy="18.6">Shearer</tspan></text>
+        <text x="150" y="21.4" font-size="14">Daniel <tspan x="150" dy="16.2">Shearer</tspan></text>
+        <text x="125" y="121.4" font-size="14" transform="rotate(-90 125 125)">Geo. <tspan x="125" dy="16.2">Shearer</tspan></text>
+        <text x="175" y="96.4" font-size="14" transform="rotate(-90 175 100)">Lucinda <tspan x="175" dy="16.2">Blair</tspan></text>
+        <text x="50" y="121.6" font-size="13">James <tspan x="50" dy="15.1">Fitzgibbon</tspan></text>
+        <text x="50" y="172.1" font-size="11">Heirs of Joseph <tspan x="50" dy="12.8">Baker (Deceased)</tspan></text>
+        <text x="175" y="172.4" font-size="10">Columbus <tspan x="175" dy="11.6">Rardin</tspan></text>
+        <text class="num" x="100" y="104.5">3</text>
+      </g>
+      <g id="section-2" transform="translate(800 0)">
+        <path class="parcel" d="M100 0V100H200 M53 50H100 M0 100H65 M0 150H100V123"/>
+        <text x="24" y="48.6" font-size="13" transform="rotate(-90 24 52)">Daniel <tspan x="24" dy="15.1">Shearer</tspan></text>
+        <text x="76" y="22.7" font-size="9">John <tspan x="76" dy="10.4">Stainbrook</tspan></text>
+        <text x="150" y="45.8">Joseph <tspan x="150" dy="18.6">Stahl</tspan></text>
+        <text x="42" y="121.4" font-size="14">Lucinda <tspan x="42" dy="16.2">Blair</tspan></text>
+        <text x="154" y="118.4" font-size="14">Charles <tspan x="154" dy="16.2">Rardin</tspan></text>
+        <text x="79" y="170.8">Colombus <tspan x="79" dy="18.6">Rardin</tspan></text>
+        <text class="num" x="100" y="104.5">2</text>
+      </g>
+      <g id="section-1" transform="translate(1000 0)">
+        <path class="parcel" d="M100 0V200 M0 100H200 M50 100V150H0 M150 100V200 M100 150H200"/>
+        <text x="50" y="45.8">John <tspan x="50" dy="18.6">Uhrich</tspan></text>
+        <text x="150" y="46.1" font-size="15">James <tspan x="150" dy="17.4">[Craveus?]</tspan></text>
+        <text x="25" y="121.9" font-size="12">Charles <tspan x="25" dy="13.9">Rardin</tspan></text>
+        <text x="52" y="170.8">Owen <tspan x="52" dy="18.6">Bartlett</tspan></text>
+        <text x="125" y="122.3" font-size="10.5">Albertus <tspan x="125" dy="12.2">Michael</tspan></text>
+        <text x="175" y="121.9" font-size="12">James <tspan x="175" dy="13.9">Peters</tspan></text>
+        <text x="175" y="171.9" font-size="12">Victor <tspan x="175" dy="13.9">Uhrich</tspan></text>
+        <text class="num" x="100" y="104.5">1</text>
+      </g>
+      <g id="section-7" transform="translate(0 200)">
+        <path class="parcel" d="M100 0V200 M0 100H200"/>
+        <text x="50" y="45.8">Peter <tspan x="50" dy="18.6">Flanagan</tspan></text>
+        <text x="150" y="45.8">Homer <tspan x="150" dy="18.6">Stickney</tspan></text>
+        <text x="50" y="145.8">Thomas <tspan x="50" dy="18.6">Stirling</tspan></text>
+        <text x="150" y="145.8">Thomas <tspan x="150" dy="18.6">Stirling</tspan></text>
+        <text class="num" x="100" y="104.5">7</text>
+      </g>
+      <g id="section-8" transform="translate(200 200)">
+        <path class="parcel" d="M100 0V200 M0 100H200"/>
+        <text x="50" y="45.8">Homer <tspan x="50" dy="18.6">Stickney</tspan></text>
+        <text x="150" y="45.8">Fred <tspan x="150" dy="18.6">Powers</tspan></text>
+        <text x="50" y="145.8">Edwin <tspan x="50" dy="18.6">Dings</tspan></text>
+        <text x="150" y="145.8">John <tspan x="150" dy="18.6">Anderson</tspan></text>
+        <text class="num" x="100" y="104.5">8</text>
+      </g>
+      <g id="section-9" transform="translate(400 200)">
+        <path class="parcel" d="M0 100H150V0 M100 0V200 M100 150H200"/>
+        <text x="50" y="45.8">Ebenezer <tspan x="50" dy="18.6">Powers</tspan></text>
+        <text x="125" y="46.4" font-size="14" transform="rotate(-90 125 50)">Joseph <tspan x="125" dy="16.2">Barber</tspan></text>
+        <text x="152" y="121.4" font-size="14">Wilson <tspan x="152" dy="16.2">Shearer</tspan></text>
+        <text x="50" y="145.8">Geo. <tspan x="50" dy="18.6">Scarrit</tspan></text>
+        <text x="150" y="171.4" font-size="14">Millard <tspan x="150" dy="16.2">Meyers</tspan></text>
+        <text class="num" x="100" y="104.5">9</text>
+      </g>
+      <g id="section-10" transform="translate(600 200)">
+        <path class="parcel" d="M100 0V200 M0 100H150V200 M100 50H200 M150 0V50"/>
+        <text x="50" y="45.8">Orrin <tspan x="50" dy="18.6">Hays</tspan></text>
+        <text x="125" y="22.0" font-size="11.5">Geo. <tspan x="125" dy="13.3">Shearer</tspan></text>
+        <text x="175" y="21.9" font-size="12">Cecil <tspan x="175" dy="13.9">Brink</tspan></text>
+        <text x="175" y="120.1" font-size="15" transform="rotate(-90 175 124)">Wm. <tspan x="175" dy="17.4">Varney</tspan></text>
+        <text x="50" y="145.8">Mathew <tspan x="50" dy="18.6">Bender</tspan></text>
+        <text x="125" y="146.4" font-size="14" transform="rotate(-90 125 150)">Curtis <tspan x="125" dy="16.2">Bliss</tspan></text>
+        <text class="num" x="100" y="104.5">10</text>
+      </g>
+      <g id="section-11" transform="translate(800 200)">
+        <path class="parcel" d="M100 0V200 M0 100H100 M50 100V200 M100 50H150V150H200"/>
+        <text x="50" y="45.8">Thomas <tspan x="50" dy="18.6">Kelly</tspan></text>
+        <text x="175" y="74.1" font-size="15" transform="rotate(-90 175 78)">Wm. <tspan x="175" dy="17.4">Wufling</tspan></text>
+        <text x="25" y="146.4" font-size="14" transform="rotate(-90 25 150)">Wm. <tspan x="25" dy="16.2">Varney</tspan></text>
+        <text x="75" y="146.4" font-size="14" transform="rotate(-90 75 150)">Georg <tspan x="75" dy="16.2">Schwarz</tspan></text>
+        <text x="150" y="170.8">James <tspan x="150" dy="18.6">Kelly</tspan></text>
+        <text class="num" x="100" y="104.5">11</text>
+      </g>
+      <g id="section-12" transform="translate(1000 200)">
+        <path class="parcel" d="M0 50H26 M50 0V107 M150 0V50H100V200 M150 127V200"/>
+        <text x="12" y="33.4" font-size="6.3">C. [J.?] <tspan x="12" dy="7.3">Rardin</tspan></text>
+        <text font-size="9.5"><tspan x="100" y="13">Joseph Barker</tspan> <tspan x="100" y="26">Guardian of</tspan> <tspan x="100" y="39">minor child of</tspan> <tspan x="75" y="57">Fred</tspan> <tspan x="75" y="70">Brasse</tspan> <tspan x="75" y="83">(Deceased)</tspan></text>
+        <text x="219" y="37.7" font-size="9" transform="rotate(-90 219 40)">Francis <tspan x="219" dy="10.4">Waetzel</tspan></text>
+        <text x="150" y="80.8">John <tspan x="150" dy="18.6">Uhrich</tspan></text>
+        <text x="50" y="155.8">Joel <tspan x="50" dy="18.6">Long</tspan></text>
+        <text x="125" y="159.6" font-size="13" transform="rotate(-90 125 163)">Jacob <tspan x="125" dy="15.1">Reiszwig</tspan></text>
+        <text x="175" y="160.6" font-size="13" transform="rotate(-90 175 164)">Conrad <tspan x="175" dy="15.1">Reiswig</tspan></text>
+        <text class="num" x="100" y="104.5">12</text>
+      </g>
+      <g id="section-18" transform="translate(0 400)">
+        <path class="parcel" d="M100 0V200 M0 100H200"/>
+        <text x="50" y="45.8">David <tspan x="50" dy="18.6">Stirling</tspan></text>
+        <text x="150" y="45.8">Alexander <tspan x="150" dy="18.6">Stirling</tspan></text>
+        <text x="50" y="145.8">Sarah <tspan x="50" dy="18.6">Walsh</tspan></text>
+        <text x="150" y="145.8">Michel <tspan x="150" dy="18.6">Nickolson</tspan></text>
+        <text class="num" x="100" y="104.5">18</text>
+      </g>
+      <g id="section-17" transform="translate(200 400)">
+        <path class="parcel" d="M100 0V200 M0 100H200"/>
+        <text x="50" y="45.8">Alfred <tspan x="50" dy="18.6">Aurand</tspan></text>
+        <text x="150" y="45.8">Etta <tspan x="150" dy="18.6">Smith</tspan></text>
+        <text x="50" y="145.8">Thomas <tspan x="50" dy="18.6">Campbell</tspan></text>
+        <text x="150" y="145.8">Wm. <tspan x="150" dy="18.6">Bailey</tspan></text>
+        <text class="num" x="100" y="104.5">17</text>
+      </g>
+      <g id="section-16" transform="translate(400 400)">
+        <text x="100" y="78.5" font-size="22">School <tspan x="100" dy="57.0">Land</tspan></text>
+        <text class="num" x="100" y="104.5">16</text>
+      </g>
+      <g id="section-15" transform="translate(600 400)">
+        <path class="parcel" d="M0 100H200 M100 0V150H0 M150 100V200"/>
+        <text x="50" y="45.8">Eliza <tspan x="50" dy="18.6">Brennard</tspan></text>
+        <text x="150" y="45.8">Wm. <tspan x="150" dy="18.6">Rardin</tspan></text>
+        <text x="50" y="121.4" font-size="14">Heinrich <tspan x="50" dy="16.2">Konig</tspan></text>
+        <text x="78" y="170.8">John <tspan x="78" dy="18.6">Dunwoody</tspan></text>
+        <text x="175" y="146.4" font-size="14" transform="rotate(-90 175 150)">Henry <tspan x="175" dy="16.2">Bennett</tspan></text>
+        <text class="num" x="100" y="104.5">15</text>
+      </g>
+      <g id="section-14" transform="translate(800 400)">
+        <path class="parcel" d="M0 100H200 M50 0V100 M150 0V100 M100 100V200"/>
+        <text x="25" y="46.4" font-size="14" transform="rotate(-90 25 50)">Wm. <tspan x="25" dy="16.2">Varney</tspan></text>
+        <text x="100" y="45.8">Curtis <tspan x="100" dy="18.6">Bliss</tspan></text>
+        <text x="175" y="46.4" font-size="14" transform="rotate(-90 175 50)">Johann <tspan x="175" dy="16.2">Werner</tspan></text>
+        <text x="50" y="145.8">Harriet <tspan x="50" dy="18.6">Wee</tspan></text>
+        <text x="150" y="145.8">Thomas <tspan x="150" dy="18.6">Kelly</tspan></text>
+        <text class="num" x="100" y="104.5">14</text>
+      </g>
+      <g id="section-13" transform="translate(1000 400)">
+        <path class="parcel" d="M50 0V200 M0 100H150 M150 0V200 M100 0V50H50 M150 150H200"/>
+        <text x="25" y="46.4" font-size="14" transform="rotate(-90 25 50)">Johann <tspan x="25" dy="16.2">Werner</tspan></text>
+        <text x="75" y="22.1" font-size="11">Peter <tspan x="75" dy="12.8">Werner</tspan></text>
+        <text x="125" y="51.4" font-size="14" transform="rotate(-90 125 55)">Jacob <tspan x="125" dy="16.2">Reiszwig</tspan></text>
+        <text x="175" y="71.1" font-size="15" transform="rotate(-90 175 75)">Conrad <tspan x="175" dy="17.4">Reiswig</tspan></text>
+        <text x="25" y="146.4" font-size="14" transform="rotate(-90 25 150)">John <tspan x="25" dy="16.2">Fanslow</tspan></text>
+        <text x="100" y="147.8">Valentine <tspan x="100" dy="18.6">Leer</tspan></text>
+        <text x="175" y="172.3" font-size="10.5">Abraham <tspan x="175" dy="12.2">Buller</tspan></text>
+        <text class="num" x="100" y="104.5">13</text>
+      </g>
+      <g id="section-19" transform="translate(0 600)">
+        <path class="parcel" d="M100 0V200 M0 100H200"/>
+        <text x="50" y="45.8">Anthony <tspan x="50" dy="18.6">Walsh</tspan></text>
+        <text x="150" y="45.8">Michael <tspan x="150" dy="18.6">Nicholson</tspan></text>
+        <text x="50" y="145.8">Wm. <tspan x="50" dy="18.6">Nicholson</tspan></text>
+        <text x="150" y="145.8">Daniel <tspan x="150" dy="18.6">Bottcher</tspan></text>
+        <text class="num" x="100" y="104.5">19</text>
+      </g>
+      <g id="section-20" transform="translate(200 600)">
+        <path class="parcel" d="M100 0V200 M0 100H200"/>
+        <text x="50" y="45.8">Daniel <tspan x="50" dy="18.6">Bottcher</tspan></text>
+        <text x="150" y="45.8">Johan <tspan x="150" dy="18.6">Grosz</tspan></text>
+        <text x="50" y="145.8">Daniel <tspan x="50" dy="18.6">Leischner</tspan></text>
+        <text x="150" y="145.8">Louisa <tspan x="150" dy="18.6">Hasz</tspan></text>
+        <text class="num" x="100" y="104.5">20</text>
+      </g>
+      <g id="section-21" transform="translate(400 600)">
+        <path class="parcel" d="M100 0V200 M150 0V200 M0 100H100"/>
+        <text x="50" y="45.8">Johan <tspan x="50" dy="18.6">Vogel</tspan></text>
+        <text x="125" y="105.1" transform="rotate(-90 125 100)">Martin Leischner</text>
+        <text x="175" y="105.1" transform="rotate(-90 175 100)">Simon Schulz</text>
+        <text x="50" y="145.8">Martin <tspan x="50" dy="18.6">Leischner</tspan></text>
+        <text class="num" x="100" y="104.5">21</text>
+      </g>
+      <g id="section-22" transform="translate(600 600)">
+        <path class="parcel" d="M100 0V200 M0 100H200"/>
+        <text x="50" y="45.8">Ludwig <tspan x="50" dy="18.6">Bartel</tspan></text>
+        <text x="150" y="45.8">Orville <tspan x="150" dy="18.6">Whaling</tspan></text>
+        <text x="50" y="145.8">Gottlieb <tspan x="50" dy="18.6">Kroll</tspan></text>
+        <text x="150" y="145.8">David <tspan x="150" dy="18.6">Honke</tspan></text>
+        <text class="num" x="100" y="104.5">22</text>
+      </g>
+      <g id="section-23" transform="translate(800 600)">
+        <path class="parcel" d="M100 0V200 M0 100H200"/>
+        <text x="50" y="45.8">Orville <tspan x="50" dy="18.6">Whaling</tspan></text>
+        <text x="150" y="45.8">Joseph <tspan x="150" dy="18.6">Haussler</tspan></text>
+        <text x="50" y="145.8">Maria <tspan x="50" dy="18.6">Bartel</tspan></text>
+        <text x="150" y="145.8">Gottlieb <tspan x="150" dy="18.6">Reutter</tspan></text>
+        <text class="num" x="100" y="104.5">23</text>
+      </g>
+      <g id="section-24" transform="translate(1000 600)">
+        <path class="parcel" d="M100 0V200 M0 100H200"/>
+        <text x="50" y="45.8">Abraham <tspan x="50" dy="18.6">Meyer</tspan></text>
+        <text x="150" y="45.8">Conrad <tspan x="150" dy="18.6">Reiswig</tspan></text>
+        <text x="50" y="145.8">Mathias <tspan x="50" dy="18.6">Wuertzer</tspan></text>
+        <text x="150" y="145.8">Georg <tspan x="150" dy="18.6">Reiswig</tspan></text>
+        <text class="num" x="100" y="104.5">24</text>
+      </g>
+      <g id="section-30" transform="translate(0 800)">
+        <path class="parcel" d="M100 0V200 M150 0V200 M0 100H100"/>
+        <text x="50" y="45.8">Gottlieb <tspan x="50" dy="18.6">Doring</tspan></text>
+        <text x="125" y="105.1" transform="rotate(-90 125 100)">David Schultz</text>
+        <text x="175" y="105.1" transform="rotate(-90 175 100)">David Schulz</text>
+        <text x="50" y="145.8">Gottlieb <tspan x="50" dy="18.6">Doring</tspan></text>
+        <text class="num" x="100" y="104.5">30</text>
+      </g>
+      <g id="section-29" transform="translate(200 800)">
+        <path class="parcel" d="M100 0V200 M0 100H200"/>
+        <text x="50" y="45.8">John <tspan x="50" dy="18.6">Leischner</tspan></text>
+        <text x="150" y="45.8">David <tspan x="150" dy="18.6">Hass</tspan></text>
+        <text x="50" y="145.8">Simon <tspan x="50" dy="18.6">Ratke</tspan></text>
+        <text x="150" y="145.8">Christian <tspan x="150" dy="18.6">Brost</tspan></text>
+        <text class="num" x="100" y="104.5">29</text>
+      </g>
+      <g id="section-28" transform="translate(400 800)">
+        <path class="parcel" d="M100 0V200 M0 100H200"/>
+        <text x="50" y="45.8">Daniel <tspan x="50" dy="18.6">Leischner</tspan></text>
+        <text x="150" y="45.8">John <tspan x="150" dy="18.6">Leischner</tspan></text>
+        <text x="50" y="145.8">August <tspan x="50" dy="18.6">Ratke</tspan></text>
+        <text x="150" y="145.8">August <tspan x="150" dy="18.6">Ratke</tspan></text>
+        <text class="num" x="100" y="104.5">28</text>
+      </g>
+      <g id="section-27" transform="translate(600 800)">
+        <path class="parcel" d="M100 0V100 M0 100H200 M50 100V200 M50 150H200"/>
+        <text x="50" y="45.8">Martin <tspan x="50" dy="18.6">Hoenke</tspan></text>
+        <text x="150" y="45.8">Martin <tspan x="150" dy="18.6">Henke</tspan></text>
+        <text x="25" y="146.5" font-size="13.5" transform="rotate(-90 25 150)">August <tspan x="25" dy="15.7">Isaak</tspan></text>
+        <text x="125" y="130.1">Johann Isaac</text>
+        <text x="125" y="180.1">Johann Gotz</text>
+        <text class="num" x="100" y="104.5">27</text>
+      </g>
+      <g id="section-26" transform="translate(800 800)">
+        <path class="parcel" d="M0 100H200 M100 0V150H150V200 M50 100V200 M0 150H50"/>
+        <text x="50" y="45.8">Maria <tspan x="50" dy="18.6">Bartel</tspan></text>
+        <text x="150" y="45.8">John <tspan x="150" dy="18.6">Barny</tspan></text>
+        <text x="25" y="122.1" font-size="11">No <tspan x="25" dy="12.8">Remark</tspan></text>
+        <text x="100" y="171.6" font-size="13">Christoph <tspan x="100" dy="15.1">Janke Jr.</tspan></text>
+        <text x="153" y="121.4" font-size="14">Johan <tspan x="153" dy="16.2">Isaak</tspan></text>
+        <text x="25" y="172.0" font-size="11.5">Johann <tspan x="25" dy="13.3">Gotz</tspan></text>
+        <text class="num" x="100" y="104.5">26</text>
+      </g>
+      <g id="section-25" transform="translate(1000 800)">
+        <path class="parcel" d="M0 100H200 M100 0V100 M50 100V200 M150 100V200 M0 150H50"/>
+        <text x="50" y="45.8">Georg <tspan x="50" dy="18.6">Reisswig</tspan></text>
+        <text x="150" y="45.8">Georg <tspan x="150" dy="18.6">Reiswig</tspan></text>
+        <text x="25" y="122.0" font-size="11.5">Anton <tspan x="25" dy="13.3">Wentz</tspan></text>
+        <text x="100" y="146.1" font-size="15">Heinrich <tspan x="100" dy="17.4">[Becthold?]</tspan></text>
+        <text x="175" y="146.6" font-size="13" transform="rotate(-90 175 150)">Geo. <tspan x="175" dy="15.1">[Becthold?]</tspan></text>
+        <text x="25" y="171.9" font-size="12">Johan <tspan x="25" dy="13.9">Isaak</tspan></text>
+        <text class="num" x="100" y="104.5">25</text>
+      </g>
+      <g id="section-31" transform="translate(0 1000)">
+        <path class="parcel" d="M100 0V200 M0 100H200 M150 100V200"/>
+        <text x="50" y="45.8">Martin <tspan x="50" dy="18.6">Stickel</tspan></text>
+        <text x="150" y="45.8">Gottlieb <tspan x="150" dy="18.6">Reimann</tspan></text>
+        <text x="50" y="145.8">Andreas <tspan x="50" dy="18.6">Riemann</tspan></text>
+        <text x="125" y="146.4" font-size="14" transform="rotate(-90 125 150)">Daniel <tspan x="125" dy="16.2">Reimann</tspan></text>
+        <text x="175" y="146.4" font-size="14" transform="rotate(-90 175 150)">Gottlieb <tspan x="175" dy="16.2">Reimann</tspan></text>
+        <text class="num" x="100" y="104.5">31</text>
+      </g>
+      <g id="section-32" transform="translate(200 1000)">
+        <path class="parcel" d="M0 50H200 M0 100H200 M0 150H200 M50 150V200 M150 150V200"/>
+        <text x="100" y="30.4" font-size="17">Johann Schulz</text>
+        <text x="100" y="80.4" font-size="17">Wilhelm Schulz</text>
+        <text x="100" y="130.4" font-size="17">Simon Schultz</text>
+        <text x="25" y="172.0" font-size="11.5">Louisa <tspan x="25" dy="13.3">Quast</tspan></text>
+        <text x="100" y="171.4" font-size="14">Johan <tspan x="100" dy="16.2">Reimann</tspan></text>
+        <text x="175" y="172.3" font-size="10.5">Christian <tspan x="175" dy="12.2">Sprecher</tspan></text>
+        <text class="num" x="100" y="104.5">32</text>
+      </g>
+      <g id="section-33" transform="translate(400 1000)">
+        <path class="parcel" d="M150 0V50H50V100 M0 100H200 M100 100V200"/>
+        <text x="75" y="30.3" font-size="16.5">David Isaak</text>
+        <text x="125" y="80.3" font-size="16.5">Gottlieb Isaak</text>
+        <text x="50" y="145.6" font-size="17">Jakob <tspan x="50" dy="19.7">Isaak</tspan></text>
+        <text x="150" y="145.8">Michael <tspan x="150" dy="18.6">Kroll</tspan></text>
+        <text class="num" x="100" y="104.5">33</text>
+      </g>
+      <g id="section-34" transform="translate(600 1000)">
+        <path class="parcel" d="M100 0V200 M0 100H200 M150 0V50H100"/>
+        <text x="50" y="45.6" font-size="17">August <tspan x="50" dy="19.7">Isaak</tspan></text>
+        <text x="125" y="22.6" font-size="9.4">Wm. <tspan x="125" dy="10.9">Strohecker</tspan></text>
+        <text x="151" y="71.6" font-size="13">Christoph <tspan x="151" dy="15.1">Janke Jr.</tspan></text>
+        <text x="50" y="145.6" font-size="17">Wilhelm <tspan x="50" dy="19.7">Isaak</tspan></text>
+        <text x="150" y="145.8">Christoph <tspan x="150" dy="18.6">Janke Sr.</tspan></text>
+        <text class="num" x="100" y="104.5">34</text>
+      </g>
+      <g id="section-35" transform="translate(800 1000)">
+        <path class="parcel" d="M100 0V200 M0 50H100 M0 150H100 M100 100H200"/>
+        <text x="50" y="21.6" font-size="13">Christoph <tspan x="50" dy="15.1">Janke Jr.</tspan></text>
+        <text x="150" y="45.8">Ludwig <tspan x="150" dy="18.6">Klauss</tspan></text>
+        <text x="50" y="95.8">John <tspan x="50" dy="18.6">Engle</tspan></text>
+        <text x="50" y="171.6" font-size="13">Christoph <tspan x="50" dy="15.1">Janke Sr.</tspan></text>
+        <text x="150" y="145.8">Ludwig <tspan x="150" dy="18.6">Klauss</tspan></text>
+        <text class="num" x="100" y="104.5">35</text>
+      </g>
+      <g id="section-36" transform="translate(1000 1000)">
+        <text x="100" y="78.5" font-size="22">School <tspan x="100" dy="57.0">Land</tspan></text>
+        <text class="num" x="100" y="104.5">36</text>
+      </g>
+      <path class="grid" d="M200 0V1200 M400 0V1200 M600 0V1200 M800 0V1200 M1000 0V1200
+                            M0 200H1200 M0 400H1200 M0 600H1200 M0 800H1200 M0 1000H1200"/>
+      <rect width="1200" height="1200" class="edge"/>
+      <path class="river" d="M843 0 C837 15 848 27 853 50 L865 100
+        C870 113 883 117 900 123 C925 132 950 150 974 174 C985 185 986 203 1000 212
+        C1012 218 1027 214 1026 238 C1024 261 1027 280 1033 296 Q1037 302 1050 307
+        C1072 314 1074 321 1100 324 Q1155 332 1186 326 Q1198 324 1202 317
+        C1213 304 1224 298 1220 281 C1218 271 1210 267 1200 261
+        C1190 257 1188 254 1189 247 C1188 233 1193 221 1200 216"/>
+      <text class="river-name" x="956" y="158" transform="rotate(41 956 158)">James</text>
+      <text class="river-name" x="1155" y="325">River</text>
+      <path class="leader" d="M1033 189L1030 217 M1029 192L1033 189L1034 194 M1029 212L1030 217L1034 214
+                              M1111 189L1106 207 M1107 192L1111 189L1112 194 M1105 203L1106 207L1110 204
+                              M1209 233L1194 243 M1196 238L1194 243L1199 242"/>
+    </g>
+    <text x="1200" y="1357" text-anchor="end" font-family="Arial, sans-serif" font-size="13">D. N.</text>
+    <text x="0" y="1376" class="source">Schematic redraw · 1989 Centennial Atlas of Hutchinson County, South Dakota</text>
+    <a xlink:href="https://webgen1files1.revize.com/hutchinsoncntysd/Register%20of%20Deeds/Hutchinson%20County%201989%20Centennial%20Atlas.pdf#page=17"><text x="1200" y="1376" text-anchor="end" class="source" text-decoration="underline">Original scan · PDF p. 17</text></a>
+  </g>
+</svg>
