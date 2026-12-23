@@ -3,6 +3,7 @@ psd
 delme
 TODO.md
 WORKSPACE.md
+/.claude/worktrees/
 
 # Files and folders ending with _ are drafts/scratch work
 **/*_

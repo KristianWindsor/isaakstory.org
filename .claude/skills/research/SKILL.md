@@ -65,11 +65,11 @@ Follow `research/AGENTS.md` for transcription, translation, front matter, filena
 - **For a non-English source,** keep the original-language file and add an English translation beside it, as the existing `-ru`/`-en` and `-de`/`-en` pairs do.
 - **Verify against the source pages,** not just another rendering of the same OCR. Never present a downloaded PDF, an OCR draft or a partial transcription as a finished addition, and say in the front matter what's missing.
 - **Check the front matter last.** When a file is finished, reread its front matter against the rules in `research/AGENTS.md`. Cut summaries of the source, comparisons with other sources, and arguments; they go in the dossier and the report.
-- **Stage only for review.** Don't stage new files as you add them. Once every new file is added and verified, rank the sources by importance and relevance to the question (the ranking in step 7). Then stage only the top source and the files that belong to it: its original or translation, and its images. The user reviews one source at a time and asks for the next one to be staged. For research sessions this replaces the root `CLAUDE.md`'s rule of staging files you create.
+- **Submit everything together.** Put all of the session's related, verified, public-safe changes in one pull request, as the root `AGENTS.md` describes.
 
 ## 6. Write the dossier (when preparing a chapter)
 
-If the session prepares a chapter, write the synthesis to `research/chapterNN-<topic>-research-dossier.md`, where a later writing session can find it. Dossiers are git-ignored working documents, like the chapter outlines; confirm the name with `git check-ignore`. Source files carry no synthesis beyond their brief front matter; it belongs here and in the report.
+If the session prepares a chapter, write the synthesis to `research/chapterNN-<topic>-research-dossier.md`, where a later writing session can find it. Dossiers are git-ignored working documents, like the chapter outlines; confirm the name with `git check-ignore`. A new worktree doesn't contain existing ones, so look in the original checkout first, and follow the root `AGENTS.md` on git-ignored files. Source files carry no synthesis beyond their brief front matter; it belongs here and in the report.
 
 If a dossier for that chapter already exists, add a dated section to it rather than rewriting it. Open the section with the earlier conclusions it revises or overturns, and put a short marker beside each of them in the earlier text, such as `[Superseded 2026-11-15: see "Land tenure" below]`, so a later session doesn't treat both as current.
 
@@ -77,13 +77,15 @@ Organize the dossier by question. Cite each finding to a file and section, and m
 
 ## 7. Report
 
+If the session produces a pull request, put this report in its review comment, along with what the root `AGENTS.md` asks for there, and use full GitHub URLs instead of the relative links below. Otherwise, give it in the conversation.
+
 Open with short answers to the user's questions and their limits, cited to files and sections. Then rank the sources you added by usefulness to the question:
 
 | # | Source | What it adds | Evidence | Limits |
 |---|--------|--------------|----------|--------|
 | 1 | [sofiental-births-deaths-1862-1885.md](research/bessarabia/sofiental-births-deaths-1862-1885.md), BSGR, 1862–1885 | Son Daniel's birth in Sofiental, indexed 11 May 1862, puts the family there by that date: a latest date for the move, not the move itself | Direct family, index | An index, not the original register; dates not calendar-converted; some years missing |
 
-Rank by how directly a source answers the central question, then by its reliability and fit to the place and period. Let the "What it adds" column carry the reasoning, with locators. Treat an original and its translation as one source, mark updates to existing files, and say plainly if nothing was added. Say which source you staged for review first.
+Rank by how directly a source answers the central question, then by its reliability and fit to the place and period. Let the "What it adds" column carry the reasoning, with locators. Treat an original and its translation as one source, mark updates to existing files, and say plainly if nothing was added.
 
 Then, where they apply:
 

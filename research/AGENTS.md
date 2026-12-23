@@ -1,4 +1,4 @@
-# CLAUDE.md — Working in `research/`
+# AGENTS.md — Working in `research/`
 
 Instructions for creating, editing, and using documents in this research directory.
 
@@ -37,7 +37,7 @@ These files exist to preserve real source material faithfully. Preserving the or
 Preserve the source first, then curate its images for the research collection. The user makes the final selection.
 
 - **Capture all initially.** Extract/save every image belonging to the source and insert it at its original position in the Markdown, preserving captions. Do not preselect by apparent relevance; report any images that cannot be captured.
-- **Review automatically.** After preparing and verifying the document, inspect each image itself carefully alongside its source context. Present a table in the conversation, in document appearance order: number, filename, **Keep/Delete** recommendation, concise reasoning, and **High/Medium/Low** confidence in the recommendation. Keep this assessment out of the source document.
+- **Review automatically.** After preparing and verifying the document, inspect each image itself carefully alongside its source context. Present a table in the PR's review comment (or in the conversation if there is no PR), in document appearance order: number, filename, **Keep/Delete** recommendation, concise reasoning, and **High/Medium/Low** confidence in the recommendation. Keep this assessment out of the source document. Pushing publishes images: until the user decides, leave any with doubtful rights uncommitted, put the omitted-image marker in their place, and say so in the table.
 - **Judge research value.** Consider relevance to the family's places and periods, future research and visual reconstruction, evidence beyond the text, redundancy, legibility, and storage cost. Do not judge solely by usefulness to the current chapter or file count. Distinguish direct evidence from illustration; flag uncertain dates, locations, and attribution.
 - **Apply the user's choices.** Keep images until the user decides. For approved omissions, use the omitted-image convention below, update original and translated versions consistently, and remove an image file only if no retained document references it.
 
