@@ -1,6 +1,6 @@
 name: Pull request
 
-# Runs for every pull request, with no path filter: a required check that never starts blocks the merge.
+# No path filter: a required check that never starts blocks the merge
 on:
   pull_request:
     branches: [main]
@@ -10,12 +10,9 @@ permissions:
 
 jobs:
   check:
-    name: PR check # the name that main's ruleset requires; see docs/deployment.md before changing it
-    runs-on: ubuntu-24.04 # comes with PHP 8.3, the Dockerfile's version
+    name: PR check
+    runs-on: ubuntu-24.04 # comes with PHP 8.3, like the Dockerfile
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
-        with:
-          fetch-depth: 2 # the pull request merged into main, and main itself (HEAD^1)
-          persist-credentials: false
-      - run: scripts/check.sh HEAD^1
+      - run: scripts/check.sh
