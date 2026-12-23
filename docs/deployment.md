@@ -2,7 +2,7 @@
 
 ## Checks
 
-Every pull request against `main`, even one that only touches docs, runs `.github/workflows/pull-request.yml`. Its one check is named **`PR check`**. It never deploys and has no access to secrets. It runs the same command you can run yourself:
+Every pull request against `main`, even one that only touches docs, runs `.github/workflows/pull-request.yml`. Its one check is named **`PR check`**. It never deploys, uses no secrets, and can only read the repository. It runs the same command you can run yourself:
 
 ```sh
 scripts/check.sh
@@ -12,7 +12,7 @@ The command needs Bash, Git, PHP and curl. It checks:
 
 - the syntax of every tracked PHP file
 - whitespace in the changed lines, leaving Markdown's trailing spaces alone because they can be line breaks
-- the main routes, on a temporary local server: the home page, both galleries, a chapter, the stylesheet, a redirect and a removed chapter
+- the main routes, on a temporary local server: the home page, both galleries, a chapter, the stylesheet, a redirect and a removed chapter, with no PHP errors along the way
 
 It doesn't build the Docker image, and it can't show that a chapter is readable: a script from a CDN renders the text in the browser.
 
@@ -48,4 +48,4 @@ A one-time setup for a single maintainer, in the repository's **Settings**:
    - **Require status checks to pass**, with `PR check` from GitHub Actions. Leave "Require branches to be up to date before merging" off, unless you want to update every open pull request after each merge.
 3. Under **General → Pull Requests**, allow squash merging with **Pull request title and description** as the default message.
 
-From then on GitHub rejects direct pushes to `main`, including yours. If you ever rename the check, update the ruleset too, or every pull request will wait for a check that no longer exists.
+From then on GitHub rejects direct pushes to `main`, including yours. If you ever rename the check, update the ruleset too, or every pull request will wait for a check that no longer exists. A pull request first opened against another branch gets its check only after a new push, or after you close and reopen it.

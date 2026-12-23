@@ -24,6 +24,7 @@ cleanup() {
 trap cleanup EXIT
 trap 'exit 129' HUP
 trap 'exit 130' INT
+trap 'exit 131' QUIT
 trap 'exit 143' TERM
 
 pass() { echo "  ok    $1"; }
@@ -104,6 +105,13 @@ route /style.css 200 ""
 cmp -s "$tmp/body" website/style.css || fail "/style.css" "the response isn't website/style.css"
 route /chapter10-the-crossing 301 "/$crossing"
 route /chapter06-what-the-summer-took 410 "" 'This chapter has been removed.'
+
+# A page can break after the text above was sent, still with its original status
+if out=$(grep -iE 'PHP ([a-z]+ )?(fatal error|parse error|warning|notice):' "$tmp/server.log"); then
+    fail "PHP errors while serving these pages" "$out"
+else
+    pass "no PHP errors while serving these pages"
+fi
 echo "  note  Chapter and gallery text is rendered in the browser by a script from a CDN."
 echo "        These checks prove that the page carries its Markdown, not that it displays."
 
