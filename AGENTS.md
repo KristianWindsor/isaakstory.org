@@ -8,10 +8,10 @@ The guiding rule in this repo is **never lose the user's data**, and that includ
 
 IsaakStory.org researches the German Lutheran Isaak family’s migration from Prussia through Poland and Bessarabia to the Dakotas, focusing on the lineage from Karl Isaak (born 1796) to Allegra McBirney (born 1927). The repository contains transcribed historical sources and a historical novel based on that research.
 
-- `research/` holds the sources, organized by the era the family lived in each place. **Before any research work, read `research/AGENTS.md` in full.** For a research session or report, also follow `.claude/skills/research/SKILL.md`.
+- `research/` holds the sources, organized by the era the family lived in each place. **Before any research work, read `research/AGENTS.md` in full.** For a research session or report, also follow `research/PROCEDURE.md`.
 - `website/story/chapterNN-slug.md` holds the novel's chapters. `website/index.php` publishes every `chapter*.md` there, and each filename is a public URL, so renaming a chapter needs an entry in `website/redirects.php`.
 - Drafts and outlines sit beside the chapters under git-ignored names, like `chapter10-outline-v2.md` or `chapter10-the-contract--v2--notes.md`. Don't add a trailing `_` to new files' names.
-- `.claude/skills/` holds the project's skills.
+- `.claude/skills/` holds the project's skills for Claude Code, and `.agents/skills/` those for Codex. The `research` skill in each is the same short pointer to `research/PROCEDURE.md`, so keep the two files identical.
 - To run the site locally: `php -S localhost:8000 -t website`.
 
 ## Workflow
