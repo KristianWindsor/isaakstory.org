@@ -48,11 +48,13 @@ aliases:
 
 - **{{Question}}** {{The record most likely to answer it, where it is, and the page or number to start from.}}
 
+<!-- Keep these brief. They save the next researcher time. -->
 ## Research notes
 
 Last researched: {{date}}.
 
 - **Searched without result:** {{Where, for what, and what the search could not cover.}}
+- **Didn't fit:** {{Promising sources that turned out not to help, and why.}}
 - **Couldn't open:** {{The source, why, and the page or number to try next.}}
 
 ## Sources

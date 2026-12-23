@@ -23,7 +23,7 @@ The table says how each event is known:
 - **recorded:** someone wrote it down at or near the time
 - **recollected:** someone remembered it later
 - **inferred:** we worked it out from other evidence, and the article explains how
-- **disputed:** credible sources disagree, and the article explains how
+- **disputed:** credible sources disagree and nothing settles it yet, so the article sets out each account
 
 [An invented example](templates/article-example.md) shows what a finished report looks like. [`PROCEDURE.md`](PROCEDURE.md) explains how the research is done, and [`templates/article.md`](templates/article.md) is the starting point for a new one.
 

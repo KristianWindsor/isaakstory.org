@@ -56,7 +56,7 @@ Give each dated fact its place, source and exact locator when you find it. Gaps 
 ### Go beyond the collection
 
 - **Look for original records:** parish registers, revision lists, leases and estate papers, land entries, court and administrative records, censuses, contemporary maps, newspapers and laws. Subscription sites such as Ancestry need the user's account, so ask.
-- **Use whatever gets you there fastest.** A village history (*Heimatbuch*), memoir or scholarly study often names the archive, landlord, statute or date you need. Follow its footnotes and trace its claims to the strongest evidence you can reach.
+- **Use whatever gets you there fastest.** A village history (*Heimatbuch*), memoir or study often names the archive, landlord or date you need. Follow its footnotes, and trace its claims to the strongest evidence you can reach.
 - **Search in the languages the sources were written in,** with historical and modern names. Much of the best material on German colonists is in German, Russian, Ukrainian, Polish or Romanian and has never been translated. Start with the sites the collection already uses (the `source_url` fields), then try archives, libraries and journals it doesn't.
 - **Open the actual source,** and read around the passage, including its footnotes and any other parts of the work. Search snippets, catalog entries and titles are leads, not evidence of what a source says.
 - **Read scans yourself.** Download PDFs to a temporary folder outside the repository. If the text comes out garbled, read the page images, and check important passages against them either way.
@@ -100,7 +100,7 @@ If you find a transcription error in an existing source file, correct it under t
 
 ## 6. Write the article
 
-Copy [`templates/article.md`](templates/article.md) into place. [An invented example](templates/article-example.md) shows the finished form.
+Copy [`templates/article.md`](templates/article.md) into place. It sets the sections, their order and what goes in each. [An invented example](templates/article-example.md) shows the finished form.
 
 ### ID and path
 
@@ -116,7 +116,7 @@ The file is `research/dossiers/<folder>/<id>.md`, for example `research/dossiers
 For people:
 
 - **A married woman** has both surnames, birth name first, as in our source files: `hanna-hetzler-isaak-1861`.
-- **An uncertain birth year:** use the likelier one if sources differ, and put `c` before an approximate one (`c1840`). With none to go by, use the earliest dated event: `maria-jeske-isaak-married-1825`.
+- **An uncertain birth year:** use the likelier one if sources differ, and put `c` before an approximate one (`c1840`). With none to go by, use the marriage year (`maria-jeske-isaak-married-1825`) or, failing that, the earliest record of the person (`…-recorded-1824`).
 - **A namesake born the same year:** add the death year. The memoirist is `gottlieb-isaak-1860-1947`, because another Gottlieb Isaak was born and died in Kulm in 1860. If the death year isn't known, add the father: `johann-isaak-1828-son-of-christian`.
 
 ### Front matter
@@ -125,20 +125,11 @@ For people:
 
 ### Sections
 
-Keep this order, and drop any section with nothing to say:
-
-1. **The opening answer,** without a heading. In a paragraph or two that stand on their own: who or what this is, what is best established, and the biggest uncertainty. Name any namesake a reader could confuse with the subject.
-2. **The story:** `## Life` for a person, `## History` for a place, `## What happened` for an event, `## What we know` for a topic. Use subheadings for periods or themes.
-3. **`## Chronology`**
-4. **`## Others with this name`:** the namesakes, and what separates them.
-5. **`## Where the sources disagree`**
-6. **`## Open questions`:** what nobody knows yet, each with the record most likely to answer it and where that is.
-7. **`## Research notes`:** the date of the latest research, the useful searches that found nothing, and the leads that couldn't be opened. Keep it brief.
-8. **`## Sources`,** always last, because GitHub prints the numbered notes at the end of the page.
+Keep the template's order, and drop any section with nothing to say. Sources come last because GitHub prints the numbered notes at the end of the page.
 
 An update revises the whole article into one current account. Git keeps the history, so don't append dated sections.
 
-When a question belongs to several articles, treat it fully in the one it matters to most. The others give the conclusion in a sentence or two, with their own citations, and link there. Such a link helps the reader, but it isn't evidence.
+When a question belongs to several articles, treat it fully in the one it matters to most, or in yours if that one doesn't exist yet. The others give the conclusion in a sentence or two, with their own citations, and link there. Such a link helps the reader, but it isn't evidence.
 
 ### Citations
 
@@ -208,7 +199,7 @@ Use one only where it helps the reader. Link to the file in the source's `img/` 
 **Then have it reviewed,** as the root `AGENTS.md` describes. Give the reviewer the assignment, the article and the diff, but not your reasoning, along with this brief:
 
 > 1. Reopen the critical sources themselves: those behind the opening answer, every identity decision and every disagreement. The article's own quotations don't count.
-> 2. Check that each cited passage says what the article claims: names, dates, places, figures and who is speaking.
+> 2. Check that each cited passage says what the article claims: names, dates, places, figures and who is speaking. Check that the opening, the story and the chronology agree.
 > 3. Look for identity errors. Could this record belong to a namesake, or this place be another of the same name?
 > 4. Look for plausible inventions: motives, routes, feelings, weather or links between facts that no source states, or that the article states more firmly than its source.
 > 5. Search for accounts that contradict the article and that it misses or smooths over.
@@ -221,7 +212,7 @@ Fix what the review finds, and never claim a check that wasn't made.
 
 **Deliver it** in one pull request through the workflow in the root `AGENTS.md`. In its review comment, give the answer in a few lines, the identity decisions, the disagreements and how you read them, what couldn't be reopened, and any records that need the user's account or a visit.
 
-**Everything pushed or posted is public and stays public,** including earlier commits on the branch, logs and review comments. Leave out details about living people and anything from the user's uncommitted or git-ignored files. Cite, but don't copy, text or images that a license, a subscription or the family restricts.
+**Everything pushed or posted is public and stays public,** including earlier commits, logs and review comments, so keep to the root `AGENTS.md` on what stays private. Cite, but don't copy, text or images that a license, a subscription or the family restricts.
 
 ## 8. Preservation tasks
 
@@ -233,13 +224,7 @@ Fix what the review finds, and never claim a check that wasn't made.
 - **Languages:** keep the original-language file and put an English translation beside it, like the existing `-de`/`-en` and `-ru`/`-en` pairs.
 - **Verification:** check against the source pages, not another rendering of the same OCR, and say in the front matter what's missing. Reread the front matter last.
 
-In the review comment, list the sources added or updated, ranked by how directly each answers the question, then by reliability. If there are none, say so.
-
-| # | Source | What it adds | Evidence | Limits |
-|---|--------|--------------|----------|--------|
-| 1 | `sofiental-births-deaths-1862-1885.md`, 1862–1885 | Son Daniel's birth in Sofiental, indexed 11 May 1862, puts the family there by that date: a latest date for the move, not the move itself | Direct family, index | Not the original register; dates not calendar-converted; some years missing |
-
-Treat an original and its translation as one source. Add leads that are still blocked or unread, notable sources you rejected and why, and the image table that `research/AGENTS.md` requires.
+In the review comment, rank the sources added or updated by how directly each answers the question, then by reliability. Use a table: source, what it adds, kind of evidence, limits. If there are none, say so. Treat an original and its translation as one source. Add leads that are still blocked or unread, notable sources you rejected and why, and the image table that `research/AGENTS.md` requires.
 
 ## 9. Chapter dossiers
 
