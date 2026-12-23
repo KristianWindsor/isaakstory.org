@@ -20,10 +20,10 @@ Questions, brainstorming, planning and review requests are read-only by default:
 
 An explicit assignment (to implement something, run a research session or write a report) follows the steps below. It also authorizes you to commit, push its task branch, and open and update its pull request, so don't ask about each step. Narrower instructions such as "local only" or "no push" win.
 
-1. Work in a clean worktree and branch made for this assignment from the current `origin/main`. The original checkout, which `git worktree list` shows first, is the user's: change nothing in it. If you were started there, create the worktree yourself.
-2. Understand the assignment and the existing work it touches.
+1. Work in a clean worktree and branch made for this assignment from the current `origin/main`. The original checkout, which `git worktree list` shows first, is the user's: change nothing in it. If you were started there, run `git status --short` to see the user's uncommitted work, then create the worktree yourself and follow its `AGENTS.md`, which may be newer.
+2. Understand the assignment and the existing work it touches. Any uncommitted work of the user's exists only in the original checkout, so look there too, read-only. If something there matters, tell the user in your reply, but keep it out of the PR unless asked.
 3. Implement the complete assignment.
-4. Test the result. Then have a fresh subagent, one that hasn't seen your reasoning, review the full diff, including new files, against the assignment. Fix what it finds.
+4. Test the result, then review the full diff, including new files, against the assignment. For substantial changes, historical research and anything that could lose or corrupt data, have a fresh subagent that hasn't seen your reasoning do it, if one is available. Otherwise do it yourself and say so in the review comment. Fix what the review finds.
 5. Stage only the changes that belong to the assignment.
 6. Make meaningful commits.
 7. Push the task branch.
@@ -38,30 +38,27 @@ The user merges. Never push to `main`, force-push, merge a pull request, enable 
 
 ### Starting, listing and resuming tasks
 
-Run these from the original checkout. Give every assignment a new `<task>` name, such as `gottlieb-isaak-report`; reusing an old one can overwrite its branch.
+Start `claude` or `codex` in the original checkout as usual and give it the assignment. No flags are needed: the agent creates the worktree. Run these commands there too, with a new `<task>` name for every assignment.
 
 ```sh
-# Start with Claude Code
-git fetch origin && claude --worktree <task>
-
-# Start with Codex
+# Create a worktree (agents do this themselves)
 git fetch origin
 git worktree add --no-track -b worktree-<task> .claude/worktrees/<task> origin/main
-cd .claude/worktrees/<task> && codex
 
 # List tasks and their PRs
 git worktree list
 gh pr list
 
-# Resume, with the tool that started it
-cd .claude/worktrees/<task>
-claude --continue    # or: codex resume --last
+# Resume a session
+claude --resume    # Ctrl+W shows sessions from every worktree
+codex resume       # add --all if the session isn't listed
 
-# Clean up once the PR is merged (this also deletes the worktree's git-ignored files)
+# Once the PR is merged: check, then remove
+git -C .claude/worktrees/<task> status --porcelain --ignored --untracked-files=all
 git worktree remove .claude/worktrees/<task>
 ```
 
-Before exiting, copy out any git-ignored files the agent listed: Claude Code removes a worktree without asking if it has no commits or visible changes. If it does ask, keep the worktree until the PR is merged.
+Always run that check before removing a worktree: it lists staged, unstaged, untracked and ignored files. If any may be worth keeping and the original checkout has no identical copy, leave the worktree in place and tell the user. Otherwise delete `KEEP.md`, if there is one, and remove the worktree without `--force`. If Claude Code offers to remove a worktree on exit, always keep it and clean up later with the commands above.
 
 ## Git
 
@@ -82,7 +79,7 @@ Before exiting, copy out any git-ignored files the agent listed: Claude Code rem
   - what the user needs to decide before merging
 - When the PR changes, update its description and edit that same comment. Find it by its heading, not with `gh pr comment --edit-last`: you post from the user's account, so the last comment may be the user's own. Link files by full GitHub URL, because relative links break in comments.
 - Never invent test results, provenance or review findings.
-- The repository is public, and so is everything you push or post, including intermediate commits. Before pushing, read every outgoing commit (`git log -p origin/main..HEAD`) for unrelated changes, credentials, private details (especially about living people) and anything that may not be published.
+- The repository is public, and so is everything you push or post: every commit, PR description, comment, research report, screenshot and attachment. Before each push or post, check all of it (for commits, `git log -p origin/main..HEAD`) for unrelated changes, credentials, private details (especially about living people), local file paths and anything that may not be published. Keep sensitive findings, local paths and any mention of the user's uncommitted or git-ignored files in the private conversation.
 
 ## Git-ignored files: don't read them
 
@@ -92,7 +89,7 @@ The repo is full of git-ignored clutter: old drafts, PDFs, and scratch copies. M
 - Leave ignored files out of searches and reading. Use searches that respect `.gitignore`, or `git ls-files` and `git grep`. Don't break this rule just because a filename looks relevant.
 - Exceptions: a file the user names, a file a skill or instruction points you to, or a file you created in this session. If an ignored file still looks important, ask before reading it. This should be rare.
 - **Untracked** (but not ignored) files are fine to read. Treat them as new and unconfirmed, not final.
-- **A new worktree has none of the ignored files.** They stay in the original checkout. When an exception applies, read the file there; to change it, edit a copy in your worktree. Ignored files never reach a PR, and removing a worktree deletes them without warning. If you leave any in one, end your reply with their full paths and a command that copies them to the original checkout, under a new name where one is already taken.
+- **A new worktree has none of the ignored files.** They stay in the original checkout. When an exception applies, read the file there; to change it, edit a copy in your worktree. Ignored files never reach a PR, and removing a worktree deletes them without warning. As soon as you create one worth keeping, list it in an untracked `KEEP.md` in the worktree, so that Git refuses to remove the worktree and Claude Code asks first. End your reply with the files' full paths and a command that copies them to the original checkout, under a new name where one is already taken.
 
 ## Deleting, renaming, overwriting
 

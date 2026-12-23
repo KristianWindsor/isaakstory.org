@@ -11,7 +11,7 @@ The book has to be meticulously accurate, but the family's own records are thin.
 
 - **Read `research/AGENTS.md` first.** Its evidence rules guide the whole session, and its preparation rules govern every file you add.
 - **Read the anchor source in full,** before you interpret the event or search for explanations. For Gottlieb Isaak (1834–1921) it is `research/dakota/gottlieb-isaak-1834-1921-autobiography.md`; its folder doesn't limit its relevance. Separate the narrator's own words from later introductions, editorial brackets and translation choices. It is the starting point, not an infallible account: where its dates disagree with other evidence, investigate the discrepancy instead of quietly picking one.
-- **Survey the collection.** List its documents with `git ls-files 'research/*.md'`; add `--others --exclude-standard` for untracked ones. Search it for the people and places involved, with their spelling variants: `git grep -il --untracked -e sophiental -e sofiental -- research`. Read the front matter (`title`, `place`, `period`, `scope`, `related`) of what turns up, then the relevant sections. That keeps you from re-finding what the collection has and shows you the gaps. If the user supplies files or an inventory, work through it systematically.
+- **Survey the collection.** List its documents with `git ls-files 'research/*.md'`; add `--others --exclude-standard` for untracked ones. Any uncommitted research of the user's exists only in the original checkout, so survey its `research/` folder too, read-only: `rg --files -t md <folder>` lists it and `rg -il -t md 'sophiental|sofiental' <folder>` searches it. (`-t md` skips git-ignored files; `-g '*.md'` doesn't.) Search the collection for the people and places involved, with their spelling variants: `git grep -il --untracked -e sophiental -e sofiental -- research`. Read the front matter (`title`, `place`, `period`, `scope`, `related`) of what turns up, then the relevant sections. That keeps you from re-finding what the collection has and shows you the gaps. If the user supplies files or an inventory, work through it systematically.
 - **Skim the published chapters** in `website/story/` that cover the period, as narrative context only, never as historical proof.
 
 Then state the working scope in a few lines: the seed, what the sources already establish, what the user proposes, and the main open questions. Carry on without waiting for approval. Ask only when an ambiguity would change the whole investigation, and keep working on other threads while you wait for an answer or a blocked source.
@@ -77,7 +77,7 @@ Organize the dossier by question. Cite each finding to a file and section, and m
 
 ## 7. Report
 
-If the session produces a pull request, put this report in its review comment, along with what the root `AGENTS.md` asks for there, and use full GitHub URLs instead of the relative links below. Otherwise, give it in the conversation.
+If the session produces a pull request, put this report in its review comment, along with what the root `AGENTS.md` asks for there, and use full GitHub URLs instead of the relative links below. That comment is public: check the report first as `AGENTS.md` requires, and keep sensitive findings in the conversation. If there is no pull request, give it in the conversation.
 
 Open with short answers to the user's questions and their limits, cited to files and sections. Then rank the sources you added by usefulness to the question:
 
@@ -89,7 +89,7 @@ Rank by how directly a source answers the central question, then by its reliabil
 
 Then, where they apply:
 
-- **Already in the collection:** the most useful existing files for this question.
+- **Already in the collection:** the most useful existing files for this question; name uncommitted ones only in the conversation.
 - **Leads not yet added:** a separately ranked table of blocked, unfinished or uninspected sources, with the link, why each looks relevant (marked provisional if judged from a title or catalog), the blocker, and the next step.
 - **Considered and rejected:** notable sources and why (wrong era, place or group), so they aren't chased again.
 - **Unresolved:** gaps and contradictions, the records most likely to settle them, and the limits of what this session searched.
