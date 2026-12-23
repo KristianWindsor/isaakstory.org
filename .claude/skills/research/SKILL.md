@@ -9,9 +9,9 @@ The book has to be meticulously accurate, but the family's own records are thin.
 
 ## 1. Understand the seed
 
-- **Read `research/CLAUDE.md` first.** Its evidence rules guide the whole session, and its preparation rules govern every file you add.
+- **Read `research/AGENTS.md` first.** Its evidence rules guide the whole session, and its preparation rules govern every file you add.
 - **Read the anchor source in full,** before you interpret the event or search for explanations. For Gottlieb Isaak (1834–1921) it is `research/dakota/gottlieb-isaak-1834-1921-autobiography.md`; its folder doesn't limit its relevance. Separate the narrator's own words from later introductions, editorial brackets and translation choices. It is the starting point, not an infallible account: where its dates disagree with other evidence, investigate the discrepancy instead of quietly picking one.
-- **Survey the collection.** List its documents with `git ls-files 'research/*.md'`; add `--others --exclude-standard` for untracked ones. Search it for the people and places involved, with their spelling variants: `git grep -il --untracked -e sophiental -e sofiental -- research`. Read the front matter (`title`, `place`, `period`, `scope`, `related`) of what turns up, then the relevant sections. That keeps you from re-finding what the collection has and shows you the gaps. If the user supplies files or an inventory, work through it systematically.
+- **Survey the collection.** List its documents with `git ls-files 'research/*.md'`; add `--others --exclude-standard` for untracked ones. Any uncommitted research of the user's exists only in the original checkout, so survey its `research/` folder too, read-only: `rg --files -t md <folder>` lists it and `rg -il -t md 'sophiental|sofiental' <folder>` searches it. (`-t md` skips git-ignored files; `-g '*.md'` doesn't.) Search the collection for the people and places involved, with their spelling variants: `git grep -il --untracked -e sophiental -e sofiental -- research`. Read the front matter (`title`, `place`, `period`, `scope`, `related`) of what turns up, then the relevant sections. That keeps you from re-finding what the collection has and shows you the gaps. If the user supplies files or an inventory, work through it systematically.
 - **Skim the published chapters** in `website/story/` that cover the period, as narrative context only, never as historical proof.
 
 Then state the working scope in a few lines: the seed, what the sources already establish, what the user proposes, and the main open questions. Carry on without waiting for approval. Ask only when an ambiguity would change the whole investigation, and keep working on other threads while you wait for an answer or a blocked source.
@@ -49,7 +49,7 @@ For every serious candidate, pin down:
 - **Contribution:** the exact passage, page or entry that answers a question, and what it adds beyond the collection.
 - **Limits:** uncertainty, contradictions, translation problems, hindsight, and dependence on another source.
 
-Apply the evidence rules in `research/CLAUDE.md`, and also these:
+Apply the evidence rules in `research/AGENTS.md`, and also these:
 
 - An index is not the original register. Several websites or translations repeating one account are not independent corroboration.
 - A statute's text doesn't prove it was enforced locally. Check its edition, effective dates, jurisdiction and the people it covered.
@@ -58,18 +58,18 @@ Apply the evidence rules in `research/CLAUDE.md`, and also these:
 
 ## 5. Add sources to the collection
 
-Follow `research/CLAUDE.md` for transcription, translation, front matter, filenames, folders, images and verification, rather than older files or memory. Points specific to a session:
+Follow `research/AGENTS.md` for transcription, translation, front matter, filenames, folders, images and verification, rather than older files or memory. Points specific to a session:
 
 - **Lean toward adding.** Add any source that contributes concretely to this question or to the family's places, people and times; a source that may serve a later chapter earns its place if you can say how. Leave out only duplicates of what the collection already holds and material with no bearing on the family. Add another edition or translation of an existing source when its extra evidence or wording matters.
 - **Transcribe the whole work** unless it is huge, such as a 300-page scanned book or a text over about 100 KB. Then consider a coherent extract of the parts that bear on the family, with enough surrounding context and its exact extent stated in the front matter. Follow any explicit request for the full text. Link extracts and full texts through `related`, and never present an extract as the whole work.
 - **For a non-English source,** keep the original-language file and add an English translation beside it, as the existing `-ru`/`-en` and `-de`/`-en` pairs do.
 - **Verify against the source pages,** not just another rendering of the same OCR. Never present a downloaded PDF, an OCR draft or a partial transcription as a finished addition, and say in the front matter what's missing.
-- **Check the front matter last.** When a file is finished, reread its front matter against the rules in `research/CLAUDE.md`. Cut summaries of the source, comparisons with other sources, and arguments; they go in the dossier and the report.
-- **Stage only for review.** Don't stage new files as you add them. Once every new file is added and verified, rank the sources by importance and relevance to the question (the ranking in step 7). Then stage only the top source and the files that belong to it: its original or translation, and its images. The user reviews one source at a time and asks for the next one to be staged. For research sessions this replaces the root `CLAUDE.md`'s rule of staging files you create.
+- **Check the front matter last.** When a file is finished, reread its front matter against the rules in `research/AGENTS.md`. Cut summaries of the source, comparisons with other sources, and arguments; they go in the dossier and the report.
+- **Submit everything together.** Put all of the session's related, verified, public-safe changes in one pull request, as the root `AGENTS.md` describes.
 
 ## 6. Write the dossier (when preparing a chapter)
 
-If the session prepares a chapter, write the synthesis to `research/chapterNN-<topic>-research-dossier.md`, where a later writing session can find it. Dossiers are git-ignored working documents, like the chapter outlines; confirm the name with `git check-ignore`. Source files carry no synthesis beyond their brief front matter; it belongs here and in the report.
+If the session prepares a chapter, write the synthesis to `research/chapterNN-<topic>-research-dossier.md`, where a later writing session can find it. Dossiers are git-ignored working documents, like the chapter outlines; confirm the name with `git check-ignore`. A new worktree doesn't contain existing ones, so look in the original checkout first, and follow the root `AGENTS.md` on git-ignored files. Source files carry no synthesis beyond their brief front matter; it belongs here and in the report.
 
 If a dossier for that chapter already exists, add a dated section to it rather than rewriting it. Open the section with the earlier conclusions it revises or overturns, and put a short marker beside each of them in the earlier text, such as `[Superseded 2026-11-15: see "Land tenure" below]`, so a later session doesn't treat both as current.
 
@@ -77,20 +77,22 @@ Organize the dossier by question. Cite each finding to a file and section, and m
 
 ## 7. Report
 
+If the session produces a pull request, put this report in its review comment, along with what the root `AGENTS.md` asks for there, and use full GitHub URLs instead of the relative links below. That comment is public: check the report first as `AGENTS.md` requires, and keep sensitive findings in the conversation. If there is no pull request, give it in the conversation.
+
 Open with short answers to the user's questions and their limits, cited to files and sections. Then rank the sources you added by usefulness to the question:
 
 | # | Source | What it adds | Evidence | Limits |
 |---|--------|--------------|----------|--------|
 | 1 | [sofiental-births-deaths-1862-1885.md](research/bessarabia/sofiental-births-deaths-1862-1885.md), BSGR, 1862–1885 | Son Daniel's birth in Sofiental, indexed 11 May 1862, puts the family there by that date: a latest date for the move, not the move itself | Direct family, index | An index, not the original register; dates not calendar-converted; some years missing |
 
-Rank by how directly a source answers the central question, then by its reliability and fit to the place and period. Let the "What it adds" column carry the reasoning, with locators. Treat an original and its translation as one source, mark updates to existing files, and say plainly if nothing was added. Say which source you staged for review first.
+Rank by how directly a source answers the central question, then by its reliability and fit to the place and period. Let the "What it adds" column carry the reasoning, with locators. Treat an original and its translation as one source, mark updates to existing files, and say plainly if nothing was added.
 
 Then, where they apply:
 
-- **Already in the collection:** the most useful existing files for this question.
+- **Already in the collection:** the most useful existing files for this question; name uncommitted ones only in the conversation.
 - **Leads not yet added:** a separately ranked table of blocked, unfinished or uninspected sources, with the link, why each looks relevant (marked provisional if judged from a title or catalog), the blocker, and the next step.
 - **Considered and rejected:** notable sources and why (wrong era, place or group), so they aren't chased again.
 - **Unresolved:** gaps and contradictions, the records most likely to settle them, and the limits of what this session searched.
-- **Images:** the image-selection table that `research/CLAUDE.md` requires.
+- **Images:** the image-selection table that `research/AGENTS.md` requires.
 
 Keep the report selective even after extensive research. Absence from the sources searched never proves something didn't happen.
