@@ -20,16 +20,17 @@ until url=$(grep -o 'http://[0-9.:]*' "$log"); do
     sleep 0.1
 done
 
-# An unknown URL gets the home page, so each page must differ from it and be
-# at least as long as its Markdown. This can't tell whether the text displays:
-# a script renders it in the browser.
-home=$(curl -fsS "$url/")
-[[ $(curl -fsS "$url/style.css") != "$home" ]] || fail "/style.css isn't served"
+[[ $(curl -fsS "$url/style.css") == "$(cat website/style.css)" ]] || fail "/style.css isn't served"
+
+# Each page must carry its file's Markdown. This can't tell whether the text
+# displays: a script renders it in the browser.
+home=$(curl -fsS "$url/") || fail "the home page isn't served"
 for file in $(git ls-files 'website/story/chapter*.md' 'website/img/*.md'); do
     path=/$(basename "$file" .md)
-    page=$(curl -fsS "$url$path")
+    json=$(php -r 'echo json_encode(file_get_contents($argv[1]));' "$file")
+    page=$(curl -fsS "$url$path") || fail "$path isn't served"
     [[ $home == *"$path"* ]] || fail "the home page doesn't link to $path"
-    [[ $page != "$home" && ${#page} -ge $(wc -c <"$file") ]] || fail "$path doesn't show $file"
+    [[ -s $file && -n $json && $page == *"$json"* ]] || fail "$path doesn't show $file"
 done
 
 # Each old URL must lead straight to an existing chapter, or be 410 Gone
