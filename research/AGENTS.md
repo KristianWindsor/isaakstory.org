@@ -2,9 +2,16 @@
 
 Instructions for creating, editing, and using documents in this research directory.
 
+Two kinds of document live here, and they stay separate:
+
+- **Sources,** in the regional folders and `full-texts/`, preserve what someone else wrote. The standards below are for them.
+- **Articles,** in `dossiers/`, are the project's own cited research reports. Of the rules below, only "Using the research" applies to them.
+
+**Start any research assignment with [`PROCEDURE.md`](PROCEDURE.md).** It says which kind of work a request calls for and how to write an article. The default is an article that cites its sources, not a transcription of them.
+
 ## Prime directive: authenticity
 
-These files exist to preserve real source material faithfully. Preserving the original wins over polishing it.
+Source files exist to preserve real source material faithfully. Preserving the original wins over polishing it.
 
 - **Do not** add AI-generated summaries, analysis, paraphrase, or commentary into the body of a source. The source text should be the source text.
 - **Do not** silently "fix" the source: keep its wording, spellings, names, dates, and even its internal inconsistencies. Flag problems; don't edit them away.
@@ -112,7 +119,7 @@ Put method notes in `transcription` and `translation` rather than dumping them i
 - `place` — geographic scope of the content.
 - `period` — the time span the *content* covers. **This is what decides which subdirectory the file belongs in** (see below).
 - `scope` — one sentence on what's inside, plus what it's based on if that affects its reliability. Not a list of every topic. (Use `scope`, not `extract_scope`.)
-- `relevance` — why it's here: in a sentence or two, the concrete thing it gives the Isaak story (an event, a fact, a parallel), the reason someone would open the file. Don't summarize the source again, rank it against other sources ("the only", "the nearest"), or make connections that need their own evidence; those belong in a research dossier.
+- `relevance` — why it's here: in a sentence or two, the concrete thing it gives the Isaak story (an event, a fact, a parallel), the reason someone would open the file. Don't summarize the source again, rank it against other sources ("the only", "the nearest"), or make connections that need their own evidence; those belong in an article.
 - `note` — only when something genuinely needs flagging (a normalization you made, a quirk you preserved). A sentence or two. Flag what a later editor might "fix" by mistake or what would mislead a reader; minor slips in the source can go unmentioned. Omit if there's nothing important or highly relevant to say.
 
 ### Optional / source-specific
@@ -140,3 +147,5 @@ The regional subdirectories are keyed to the **era of the family's life in that 
 Keep a full text there even when an era folder holds an extract of it, and link each to the other through `related` rather than duplicating.
 
 A source that straddles a boundary belongs with the era it illuminates: material on the pressures that drove the 1870s emigration, for instance, can sit in `dakota/` even though it begins well before 1878. State the temporal reach in `period` either way.
+
+Two folders hold no sources. `dossiers/` holds the articles, sorted into `people/`, `places/`, `events/` and `topics/`. `templates/` holds the article template and an invented example.
