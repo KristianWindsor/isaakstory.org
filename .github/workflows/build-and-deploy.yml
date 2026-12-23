@@ -3,8 +3,13 @@ name: Build and Deploy
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - 'research/**'
+    # Everything the image is built from, and this workflow. See docs/deployment.md.
+    paths:
+      - 'website/**'
+      - 'Dockerfile'
+      - 'Dockerfile.dockerignore'
+      - '.dockerignore'
+      - '.github/workflows/build-and-deploy.yml'
 
 jobs:
   build:
