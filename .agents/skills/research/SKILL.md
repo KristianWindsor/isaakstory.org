@@ -10,4 +10,4 @@ The procedure is shared by every agent and kept with the research, not here:
 1. Read [`research/AGENTS.md`](../../../research/AGENTS.md), the rules for evidence and source files.
 2. Follow [`research/PROCEDURE.md`](../../../research/PROCEDURE.md). It starts by sorting the request into a report (the default), a focused investigation, a preservation task or a casual question.
 
-Read both in full, from your task's worktree if you have one. The original checkout may hold older copies.
+Read both in full, from your task's worktree if you have one, because the original checkout may hold older copies.

@@ -5,7 +5,7 @@ Instructions for creating, editing, and using documents in this research directo
 Two kinds of document live here, and they stay separate:
 
 - **Sources,** in the regional folders and `full-texts/`, preserve what someone else wrote. The standards below are for them.
-- **Articles,** in `dossiers/`, are the project's own cited research reports. Of the rules below, only "Using the research" applies to them.
+- **Articles,** in `dossiers/`, are the project's own cited research reports. Of the rules below, only "Using the research" applies to them. `PROCEDURE.md` has the rest.
 
 **Start any research assignment with [`PROCEDURE.md`](PROCEDURE.md).** It says which kind of work a request calls for and how to write an article. The default is an article that cites its sources, not a transcription of them.
 

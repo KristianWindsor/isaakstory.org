@@ -1,14 +1,14 @@
 ---
-id: given-surname-1840
-type: person
-title: "Given Surname (1840–1912)"
+id: "{{id}}"
+type: "{{person, place, event or topic}}"
+title: "{{Given Surname (birth–death)}}"
 aliases:
-  - "Another spelling in the sources"
+  - "{{Another name or spelling in the sources}}"
 ---
 
 <!-- Copy this file to research/dossiers/<people|places|events|topics>/<id>.md. The rules are in research/PROCEDURE.md, section 6. Replace every {{placeholder}}, then delete the comments and any section with nothing to say. -->
 
-# Given Surname (1840–1912)
+# {{The same title}}
 
 {{In a paragraph or two that stand on their own: who or what this is, what is best established, and the biggest uncertainty.}}[^record]
 
@@ -25,9 +25,9 @@ aliases:
 
 | Date | Place | Event | Evidence | Source |
 |---|---|---|---|---|
-| 1840-05-03 | {{Settlement, region}} | {{Event}} | recorded | [^record] |
-| c. 1860 | {{Settlement, region}} | {{Event}} | recollected | [^memoir] |
-| 1870 or 1871 | {{Settlement, region}} | {{Event}} | [disputed](#the-disputed-question) | [^record] [^memoir] |
+| {{1840-05-03}} | {{Settlement, region}} | {{Event}} | recorded | [^record] |
+| {{c. 1860}} | {{Settlement, region}} | {{Event}} | recollected | [^memoir] |
+| {{1870 or 1871}} | {{Settlement, region}} | {{Event}} | [disputed](#the-disputed-question) | [^record] [^memoir] |
 
 ## Others with this name
 
@@ -37,10 +37,10 @@ aliases:
 
 ## Where the sources disagree
 
-### The disputed question
+### {{The disputed question}}
 
 - **{{First account.}}** {{What it says, who is speaking and how long after the event.}}[^record]
-- **{{Second account.}}** {{The same, and whether it is independent of the first.}}[^memoir]
+- **{{Second account.}}** {{As above, and whether it is independent of the first.}}[^memoir]
 
 {{Which is more likely and why, or that it can't be settled yet, and the record that would settle it.}}
 
