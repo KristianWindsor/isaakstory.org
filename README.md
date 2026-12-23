@@ -6,40 +6,44 @@ On December 17, 1904, Gottlieb and Louise Isaak celebrated fifty years of marria
 
 Years later, according to a note from Erma and Otto Wenzel, the couple’s daughter Magdalena found [Gottlieb’s handwritten account of his life](research/dakota/gottlieb-isaak-1834-1921-autobiography.md) inside that Bible.
 
-How did a family of German-speaking Lutherans from a village in Bessarabia end up running a hardware store in South Dakota? Gottlieb’s account is a good place to start.
+My grandmother, Allegra McBirney, grew up above the family’s hardware store in Eureka. How did her great-grandparents, German-speaking Lutherans from a village in Bessarabia, end up there?
 
-## Follow the family
+## From Kulm to Eureka
 
-Gottlieb was Allegra McBirney’s great-grandfather. His son David went into business in Eureka. David’s son Albert worked in the store and built an apartment upstairs. That’s where his daughter Allegra grew up.
+Gottlieb wrote his account in German. The [church register in Kulm, Bessarabia](research/bessarabia/kulm-death-register-1853-p287-entries-11-21-en.md) gives Poland as the birthplace of his father Karl. On the [passenger list of the *Mosel*](research/dakota/mosel-1878-04-13-passenger-manifest-formatted.md), Gottlieb is a farmer from Russia.
 
-IsaakStory traces the family’s path from Prussia through Poland and Bessarabia to the Dakotas. You can follow Gottlieb’s father Karl through the parish records in Kulm. The records also tell us about the people who married into the family, sailed with them, settled nearby and built the towns they called home.
+Tsar Alexander I of Russia offered land in Bessarabia to German farmers living in Poland. He promised that they and their descendants would be exempt from military service. According to the [history of Kulm](research/bessarabia/kulm-community-homeland-book.md), about 124 families, including the Isaaks, came to settle the village in the spring of 1815. There was enough land for 108.
 
-If you’re looking for a relative, try a name or a place you recognize.
+Gottlieb and Louise married in Kulm in 1854. Five years later, short of land, they left to rent a farm in Sophiental.
 
-- **Kulm, Bessarabia.** Search the [parish index](research/bessarabia/kulm-parish-records-1824-1885.md) for Isaak, Schulz or another surname. Check the Sponsors column, too. You might find a relative listed as a godparent at a neighbor’s baptism.
-- **New York, April 13, 1878.** On the [passenger list of the *Mosel*](research/dakota/mosel-1878-04-13-passenger-manifest-formatted.md), entries 235–245 list Gottlieb, Louise and nine children. David is passenger 238. Look a little further up for the Schulz families at 209–220.
-- **Eureka, South Dakota.** Look closely at the [hardware store photograph](website/img/photos/1892-eureka-hardware-store.jpg). Can you see the people gathered at the top of the outside stairs? Then look for Albert in the front row of the [1922 city band](website/img/photos/1922-eureka-band.jpg).
-- **The Roesch farm.** [A photograph from around 1930](website/img/photos/1930-allegra-roesch-grandparents.jpg) shows little Allegra with her mother’s parents, a new lamb and a watchful ewe. This is the other side of Allegra’s family.
+By 1873 Gottlieb was mayor of Sophiental. That year the harvest failed. He recalled asking the court in Akkerman to read the village lease aloud. He stopped the reading at the paragraph that gave the tenants more time to pay after a crop failure. The judges still insisted that the villagers pay or leave.
 
-## Reading the evidence
+Russia ended the military exemption the following year. Gottlieb gave both the court ruling and the draft as reasons for leaving. On April 13, 1878, the *Mosel* arrived in New York with Gottlieb, Louise and their nine children aboard. Antonie, the youngest, was a year old.
 
-[David’s obituary](research/dakota/david-isaak-1860-1917-obituary.md) says he came to America in 1877. The [ship’s passenger list](research/dakota/mosel-1878-04-13-passenger-manifest.md) puts him in New York with his family in April 1878. You can check the entry yourself on the [microfilm, page 200 of the reel PDF](https://archive.org/download/passengerlistsof0412unit/passengerlistsof0412unit.pdf#page=200).
+The family farmed in Dakota Territory. In [Mercer County](research/dakota/gottlieb-isaak-1834-1921-obituary.md) they hauled grain sixty miles by ox team to the nearest railroad station. In 1892 Gottlieb moved to Eureka to join his son David and Charles Mewing in the hardware business.
 
-Disagreements like this are worth keeping visible. The [research collection](research/README.md) includes transcriptions, translations, indexes, family recollections, newspapers and regional histories. Many files begin with notes on where the material came from and how it was prepared. Some transcriptions and translations were made with AI assistance. Check the original record when a reading matters.
+David came to America in steerage. During World War I, his son Albert crossed the Atlantic in the other direction as a machine gunner in the U.S. Army. Back in Eureka, Albert ran the store and built an apartment upstairs.
 
-## The story and the archive
+His daughter [Allegra McBirney](https://allegramcbirney.com/) grew up in that apartment. She went on to write more than fifty books and host a radio program called *A Time for Sharing*. You can still [hear her tell some of her stories](https://allegramcbirney.com/audio/).
 
-I began collecting much of this material to write a historical novel. The chapters on the website are an unfinished work of fiction. [*The Crossing*](https://isaakstory.org/chapter11-the-crossing) imagines the journey behind those eleven entries on the passenger list. Dialogue, private thoughts and some scenes are inventions.
+## About this project
 
-I’m now working toward a public history of the family. I want to tell the story from Michael Isaak in Prussia to Allegra in South Dakota, with illustrated pages for people, places and events linked to the records behind them. I’d like a reader to follow an ancestor across a globe, walk through a reconstruction of Eureka around 1892, or watch a family photograph come to life while keeping the original in view.
+I started collecting these records to write a historical novel about my grandmother’s family. The chapters on the website are an unfinished work of fiction. The passenger list tells me David was on the *Mosel*. In [*The Crossing*](https://isaakstory.org/chapter11-the-crossing), he asks a deckhand how the ship’s engine works. I made that part up.
 
-I’d love for a kid to find someone on the *Mosel* who was their age and discover what happened to them next.
+I’m now putting together an illustrated history of the family’s journey from Prussia through Poland and Bessarabia to the Dakotas. I want each page to link back to the records, photographs and maps I used to write it.
 
-## Corrections and contributions
+## Reading the records
 
-If you recognize a face, have another spelling of a name or can point to a record we’ve missed, [open an issue](https://github.com/KristianWindsor/isaakstory.org/issues/new). Include the page, the detail you’d change and how you know. Issues are public, so please leave out private information about living people and material you don’t have permission to share.
+[David’s obituary](research/dakota/david-isaak-1860-1917-obituary.md) says he came to America in 1877. The [ship’s passenger list](research/dakota/mosel-1878-04-13-passenger-manifest.md) puts him in New York with his family in April 1878. He’s passenger 238, the last entry on [page 200 of the microfilm reel PDF](https://archive.org/download/passengerlistsof0412unit/passengerlistsof0412unit.pdf#page=200).
 
-When citing a record, include its creator, title, date and page or entry number, plus a link to the original when available. Credit any transcription or translation you use. Check the rights information for each item before reusing it.
+- **Kulm.** The [parish index](research/bessarabia/kulm-parish-records-1824-1885.md) lists Gottlieb’s birth in 1834 and David’s in 1860. If you’re tracing a family, check the Sponsors column, too. A relative may turn up as a godparent at a neighbor’s baptism.
+- **New York.** The Isaaks are passengers 235–245 on the *Mosel*. Look a little further up for the Schulz families at 209–220.
+- **Eureka.** Look for the men at the top of the outside stairs in the [1892 photograph of the store](website/img/photos/1892-eureka-hardware-store.jpg) and for Albert in the front row of the [1922 city band](website/img/photos/1922-eureka-band.jpg).
+- **The Roesch farm.** [A photograph from around 1930](website/img/photos/1930-allegra-roesch-grandparents.jpg) shows my grandmother with her mother’s parents, a new lamb and a watchful ewe.
+
+The [research collection](research/README.md) includes parish records, newspapers, family recollections and regional histories. Many files begin with notes on where the material came from and how it was prepared. Some transcriptions and translations were made with AI assistance. When a reading matters, check the original record. Check each item’s rights information before reusing it.
+
+If you spot a mistake, you can [let me know on GitHub](https://github.com/KristianWindsor/isaakstory.org/issues/new). Issues are public, so please leave out private information about living people.
 
 ## Run the website locally
 
