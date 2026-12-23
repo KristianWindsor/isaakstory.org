@@ -10,7 +10,7 @@ Sources are organized by place and topic, spanning the regions and eras the fami
 
 The folders follow the family's migration — `poland/` up to about 1815, `bessarabia/` from 1815 to 1878, and `dakota/` from 1878 onward — each holding sources from the years the family actually lived there. `full-texts/` keeps the complete books and transcripts that span more than one era.
 
-Every file opens with a short block recording where it came from and how it was transcribed or translated, so any detail can be traced back to its source; the conventions behind that live in [`CLAUDE.md`](CLAUDE.md).
+Every file opens with a short block recording where it came from and how it was transcribed or translated, so any detail can be traced back to its source; the conventions behind that live in [`AGENTS.md`](AGENTS.md).
 
 Whether you're an AI parsing context for a scene or a human history buff browsing the repo, feel free to explore.
 

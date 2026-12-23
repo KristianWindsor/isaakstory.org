@@ -9,7 +9,7 @@ The book has to be meticulously accurate, but the family's own records are thin.
 
 ## 1. Understand the seed
 
-- **Read `research/CLAUDE.md` first.** Its evidence rules guide the whole session, and its preparation rules govern every file you add.
+- **Read `research/AGENTS.md` first.** Its evidence rules guide the whole session, and its preparation rules govern every file you add.
 - **Read the anchor source in full,** before you interpret the event or search for explanations. For Gottlieb Isaak (1834–1921) it is `research/dakota/gottlieb-isaak-1834-1921-autobiography.md`; its folder doesn't limit its relevance. Separate the narrator's own words from later introductions, editorial brackets and translation choices. It is the starting point, not an infallible account: where its dates disagree with other evidence, investigate the discrepancy instead of quietly picking one.
 - **Survey the collection.** List its documents with `git ls-files 'research/*.md'`; add `--others --exclude-standard` for untracked ones. Search it for the people and places involved, with their spelling variants: `git grep -il --untracked -e sophiental -e sofiental -- research`. Read the front matter (`title`, `place`, `period`, `scope`, `related`) of what turns up, then the relevant sections. That keeps you from re-finding what the collection has and shows you the gaps. If the user supplies files or an inventory, work through it systematically.
 - **Skim the published chapters** in `website/story/` that cover the period, as narrative context only, never as historical proof.
@@ -49,7 +49,7 @@ For every serious candidate, pin down:
 - **Contribution:** the exact passage, page or entry that answers a question, and what it adds beyond the collection.
 - **Limits:** uncertainty, contradictions, translation problems, hindsight, and dependence on another source.
 
-Apply the evidence rules in `research/CLAUDE.md`, and also these:
+Apply the evidence rules in `research/AGENTS.md`, and also these:
 
 - An index is not the original register. Several websites or translations repeating one account are not independent corroboration.
 - A statute's text doesn't prove it was enforced locally. Check its edition, effective dates, jurisdiction and the people it covered.
@@ -58,13 +58,13 @@ Apply the evidence rules in `research/CLAUDE.md`, and also these:
 
 ## 5. Add sources to the collection
 
-Follow `research/CLAUDE.md` for transcription, translation, front matter, filenames, folders, images and verification, rather than older files or memory. Points specific to a session:
+Follow `research/AGENTS.md` for transcription, translation, front matter, filenames, folders, images and verification, rather than older files or memory. Points specific to a session:
 
 - **Lean toward adding.** Add any source that contributes concretely to this question or to the family's places, people and times; a source that may serve a later chapter earns its place if you can say how. Leave out only duplicates of what the collection already holds and material with no bearing on the family. Add another edition or translation of an existing source when its extra evidence or wording matters.
 - **Transcribe the whole work** unless it is huge, such as a 300-page scanned book or a text over about 100 KB. Then consider a coherent extract of the parts that bear on the family, with enough surrounding context and its exact extent stated in the front matter. Follow any explicit request for the full text. Link extracts and full texts through `related`, and never present an extract as the whole work.
 - **For a non-English source,** keep the original-language file and add an English translation beside it, as the existing `-ru`/`-en` and `-de`/`-en` pairs do.
 - **Verify against the source pages,** not just another rendering of the same OCR. Never present a downloaded PDF, an OCR draft or a partial transcription as a finished addition, and say in the front matter what's missing.
-- **Check the front matter last.** When a file is finished, reread its front matter against the rules in `research/CLAUDE.md`. Cut summaries of the source, comparisons with other sources, and arguments; they go in the dossier and the report.
+- **Check the front matter last.** When a file is finished, reread its front matter against the rules in `research/AGENTS.md`. Cut summaries of the source, comparisons with other sources, and arguments; they go in the dossier and the report.
 - **Stage only for review.** Don't stage new files as you add them. Once every new file is added and verified, rank the sources by importance and relevance to the question (the ranking in step 7). Then stage only the top source and the files that belong to it: its original or translation, and its images. The user reviews one source at a time and asks for the next one to be staged. For research sessions this replaces the root `CLAUDE.md`'s rule of staging files you create.
 
 ## 6. Write the dossier (when preparing a chapter)
@@ -91,6 +91,6 @@ Then, where they apply:
 - **Leads not yet added:** a separately ranked table of blocked, unfinished or uninspected sources, with the link, why each looks relevant (marked provisional if judged from a title or catalog), the blocker, and the next step.
 - **Considered and rejected:** notable sources and why (wrong era, place or group), so they aren't chased again.
 - **Unresolved:** gaps and contradictions, the records most likely to settle them, and the limits of what this session searched.
-- **Images:** the image-selection table that `research/CLAUDE.md` requires.
+- **Images:** the image-selection table that `research/AGENTS.md` requires.
 
 Keep the report selective even after extensive research. Absence from the sources searched never proves something didn't happen.
