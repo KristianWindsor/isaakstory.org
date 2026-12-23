@@ -22,25 +22,26 @@ done
 
 [[ $(curl -fsS "$url/style.css") == "$(cat website/style.css)" ]] || fail "/style.css isn't served"
 
-# The words of a Markdown file, or of a page as it reads without JavaScript.
-# Link and image addresses and list numbers are left out.
-words() {
-    php -r '
-        $text = preg_replace(
-            ["~^ *\d+[.)] ~m", "~<script.*?</script>~s", "~<img[^>]* alt=\"(.*?)\"[^>]*>~",
-                "~</?[a-z][^>]*>~i", "~\]\((?:[^()]|\([^()]*\))*\)~"],
-            ["", "", " $1 ", " ", " "], stream_get_contents(STDIN));
-        echo trim(preg_replace("~[^\pL\pN]+~u", " ", html_entity_decode($text)));'
+render() {
+    php -r 'require "website/lib/Parsedown.php"; $text = stream_get_contents(STDIN);
+        echo mb_check_encoding($text, "UTF-8") ? (new Parsedown)->text($text) : "";'
 }
 
-# Each page must show its file's text as HTML
+# The pages below are compared with Parsedown's own output, so check that first
+# against HTML written by hand
+markdown=$'# One\n\n---\n\n*Two* **three** [four](/4)\\!\n\n![Five](/5.jpg)'
+html=$'<h1>One</h1>\n<hr />\n<p><em>Two</em> <strong>three</strong> <a href="/4">four</a>!</p>\n<p><img src="/5.jpg" alt="Five" /></p>'
+[[ $(render <<<"$markdown") == "$html" ]] || fail "Parsedown doesn't render basic Markdown correctly"
+
+# Each page must hold exactly its file's text, as HTML. The class that
+# marks the drop cap is left out.
 home=$(curl -fsS "$url/") || fail "the home page isn't served"
 for file in $(git ls-files 'website/story/chapter*.md' 'website/img/*.md'); do
     path=/$(basename "$file" .md)
-    text=$(words <"$file")
-    page=$(curl -fsS "$url$path") || fail "$path isn't served"
+    html=$(render <"$file")
+    page=$(curl -fsS "$url$path" | sed 's/<p class="drop-cap">/<p>/') || fail "$path isn't served"
     [[ $home == *"$path"* ]] || fail "the home page doesn't link to $path"
-    [[ -n $text && $page == *"<h1>"* && $(words <<<"$page") == *"$text"* ]] || fail "$path doesn't show the text of $file"
+    [[ -n $html && $page == *"<div id=\"content\">$html</div>"* ]] || fail "$path doesn't show $file as HTML"
 done
 
 # Each old URL must lead straight to an existing chapter, or be 410 Gone

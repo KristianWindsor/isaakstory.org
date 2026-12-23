@@ -66,10 +66,12 @@ function renderMarkdown(string $file): string {
 }
 
 // Adds a drop cap to the first paragraph after the title block's divider,
-// unless the paragraph's only markup is a single italic phrase.
+// skipping any quotes and lists that come before it. A paragraph whose only
+// markup is a single italic phrase gets none.
 function addDropCap(string $html): string {
-    return preg_replace_callback('~(<hr />.*?)<p>(.*?)</p>~s', function ($match) {
-        [$original, $before, $paragraph] = $match;
+    $opening = '~(<hr />(?:\n<(blockquote|[ou]l)\b.*?\n</\2>)*+.*?)<p>(.*?)</p>~s';
+    return preg_replace_callback($opening, function ($match) {
+        [$original, $before, , $paragraph] = $match;
         preg_match_all('~<[a-z]+~', $paragraph, $tags);
         return $tags[0] === ['<em'] ? $original : $before . '<p class="drop-cap">' . $paragraph . '</p>';
     }, $html, 1);
