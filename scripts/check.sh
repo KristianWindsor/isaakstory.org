@@ -22,15 +22,25 @@ done
 
 [[ $(curl -fsS "$url/style.css") == "$(cat website/style.css)" ]] || fail "/style.css isn't served"
 
-# Each page must carry its file's Markdown. This can't tell whether the text
-# displays: a script renders it in the browser.
+# The words of a Markdown file, or of a page as it reads without JavaScript.
+# Link and image addresses and list numbers are left out.
+words() {
+    php -r '
+        $text = preg_replace(
+            ["~^ *\d+[.)] ~m", "~<script.*?</script>~s", "~<img[^>]* alt=\"(.*?)\"[^>]*>~",
+                "~</?[a-z][^>]*>~i", "~\]\((?:[^()]|\([^()]*\))*\)~"],
+            ["", "", " $1 ", " ", " "], stream_get_contents(STDIN));
+        echo trim(preg_replace("~[^\pL\pN]+~u", " ", html_entity_decode($text)));'
+}
+
+# Each page must show its file's text as HTML
 home=$(curl -fsS "$url/") || fail "the home page isn't served"
 for file in $(git ls-files 'website/story/chapter*.md' 'website/img/*.md'); do
     path=/$(basename "$file" .md)
-    json=$(php -r 'echo json_encode(file_get_contents($argv[1]));' "$file")
+    text=$(words <"$file")
     page=$(curl -fsS "$url$path") || fail "$path isn't served"
     [[ $home == *"$path"* ]] || fail "the home page doesn't link to $path"
-    [[ -s $file && -n $json && $page == *"$json"* ]] || fail "$path doesn't show $file"
+    [[ -n $text && $page == *"<h1>"* && $(words <<<"$page") == *"$text"* ]] || fail "$path doesn't show the text of $file"
 done
 
 # Each old URL must lead straight to an existing chapter, or be 410 Gone
