@@ -11,7 +11,7 @@ scope: "Complete eight-page issue with international and national news, serializ
 relevance: "Includes the obituary of Gottlieb Isaak's wife, Salomon Isaak's election to the school board, and Immanuel Isaak's arrival for his mother's funeral."
 transcription: "AI-assisted transcription from the Library of Congress page scans (Fraktur), cleaned and re-paragraphed; illegible readings are marked [unleserlich]."
 pages: 8
-note: "Page 8 is heavily faded and affected by bleed-through."
+note: "On p. 4 the funeral notice prints 3 April, despite reporting a death on 1 May. See the Klein notice on 10 May, p. 5. Page 8 is heavily faded and affected by bleed-through."
 ---
 
 <!-- source_page: 1 -->
@@ -966,7 +966,7 @@ apr26–mai10.
 
 Am Montag, den 1. Mai, morgens um 8 Uhr, starb die Ehefrau von Gottlieb Isaak [unleserlich]. Sie wurde geboren im Jahre 1838, den 12. Mai, in Kulm, Süd-Rußland, und verheirathete sich mit Gottlieb Isaak im Jahre 1855. Sie wanderten dann nach Amerika aus im Jahre 1878, und wohnten 8 Jahre lang in Parkston, S. D., und 6 Jahre in Mercer Co., N. D., wo sie sich dann in Eureka niederließen, und 13 Jahre ununterbrochen hier wohnten.
 
-Die Beerdigung fand am Mittwoch, den 3. Mai, Nachmittags 2 Uhr statt. Pastor H. Reinhardt von der ev.-luth. Gemeinde hielt die Leichenpredigt. Sie brachte ihr Alter auf 67 Jahr, und hinterläßt 9 verheirathete Kinder, eine Anzahl Enkelkinder und 2 Urenkel, sammt ihrem trauernden Gatten. Ruhe ihrer Asche!
+Die Beerdigung fand am Mittwoch, den 3. April, Nachmittags 2 Uhr statt. Pastor H. Reinhardt von der ev.-luth. Gemeinde hielt die Leichenpredigt. Sie brachte ihr Alter auf 67 Jahr, und hinterläßt 9 verheirathete Kinder, eine Anzahl Enkelkinder und 2 Urenkel, sammt ihrem trauernden Gatten. Ruhe ihrer Asche!
 
 Geliebte, wenn mein Geist geschieden,  
 So weint mir keine Thränen nach.  
