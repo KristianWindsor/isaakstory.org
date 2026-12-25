@@ -20,7 +20,7 @@ The farm came apart over three weeks. The spinning wheel and the loom went to th
 
 The milk cow went to the same neighbor. Karl had called her Marta in his own head since he was small, though no one else had bothered to name her. He stood at the gate while she was led away. Once she stopped to crop the grass, and for a moment he thought she would turn back.
 
-Her price helped pay for two shaggy horses from the Lask market. They needed a team to pull the wagon; the Warsaw hospitals had never sent back the old one.
+Her price helped pay for two shaggy horses from the Lask market. Two years had gone by since the sled went out of the gate with the old team. Karl still looked for them at market.
 
 In the kitchen, Mother packed the things they were taking. The wooden bowls. The new iron pot—the old one had left in a deserter's sack. The good knife. Dorothea, eleven and serious, received each object with both hands, one eye on little Maria, waddling toward every open crate.
 

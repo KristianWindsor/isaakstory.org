@@ -1,0 +1,98 @@
+---
+title: "Federal land patents to Isaak, Schulz, Hetzler and Sailer grantees in the Dakotas, 1880–1913"
+source_type: land_patent_abstracts
+source_url: "https://glorecords.blm.gov/"
+language: en
+copyright: "U.S. public domain."
+period: "1880–1913"
+place: "North and South Dakota, Fifth Principal Meridian"
+scope: "70 BLM records found under Isaak in both Dakotas, Isaac and Schulz in Hutchinson County, Henry Hetzler in South Dakota and Adam Sailer in Mercer County, North Dakota."
+relevance: "The first group, T99N R59W, includes Gottlieb, David and Jakob Isaak in section 33 of Milltown Township."
+transcription: "Selected fields abstracted from the patent images with AI assistance and checked against the Bureau of Land Management index. Printed conditions, reservations and signatures are omitted."
+notation: "Numbers give the final certificate followed by the application where shown, or a serial number. E½NE¼ means east half of the northeast quarter."
+note: "Certificate 3983 names the heirs of a Schulz whose given name could read Johana or Johann. BLM indexes Johana."
+record_status:
+  - "Johan Isaak, 439. The form gives 1880 but lacks a day, month and signatures. BLM shows “PATENT RECORD INCOMPLETE” and “No” under Cancelled."
+  - "Adam Sailer, 7418. The page replaces a cancelled patent to Adam Seiler. BLM shows “CANCELED DOCUMENT” in General Remarks and “No” under Cancelled."
+related:
+  - "hutchinson-county-centennial-atlas-1989.md: maps the Hutchinson County parcels under their first owners’ names, without dates or document numbers."
+---
+
+# Federal land patents to Isaak, Schulz, Hetzler and Sailer grantees in the Dakotas, 1880–1913
+
+![Gottlieb Isaak’s homestead patent of 8 August 1888, page 132 of the Yankton patent book, with the handwritten description of his land in section 33.](img/gottlieb-isaak-milltown-homestead-patent-1888-p132.webp)
+
+![David Isaak’s homestead patent of 20 August 1888, page 290 of the same volume, covering the rest of the north half of section 33.](img/david-isaak-milltown-homestead-patent-1888-p290.webp)
+
+| Date | Grantee | County | Land office | Entry and numbers | Land | Acres | BLM record |
+|---|---|---|---|---|---|---:|---|
+| 10 Nov 1882 | August Isaak | Hutchinson Co., S.D. | Yankton | Cash 1081 | T99N R59W §34 E½NW¼ | 80 | [STA-SD1950__.010](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D8522543980437807516) |
+| 10 Nov 1882 | David Schulz | Hutchinson Co., S.D. | Yankton | Cash 1096 | T99N R59W §30 W½SE¼, W½NE¼ | 160 | [STA-SD1950__.018](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D17017103746183308828) |
+| 30 Jun 1884 | Johann Isaac | Hutchinson Co., S.D. | Yankton | Cash 1804 | T99N R59W §27 NE¼SW¼, N½SE¼ · §26 NW¼SW¼ | 160 | [STA-SD1960__.011](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D11259737162822034814) |
+| 26 Jan 1887 | Simon Schulz | Hutchinson Co., S.D. | Yankton | Homestead 3473 / 1971 | T99N R59W §21 E½NE¼, E½SE¼ | 160 | [STA-SD2110__.005](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D6335329796644960705) |
+| 3 Aug 1888 | Heirs of Johan[a?] Schulz, deceased | Hutchinson Co., S.D. | Yankton | Homestead 3983 / 4883 | T99N R59W §32 N½NW¼, N½NE¼ | 160 | [STA-SD2120__.111](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D13422142275090057038) |
+| 3 Aug 1888 | Jakob Isaak | Hutchinson Co., S.D. | Yankton | Homestead 3970 / 4625 | T99N R59W §33 SW¼ | 160 | [STA-SD2120__.100](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D16096458033998715289) |
+| 3 Aug 1888 | Wilhelm Schulz | Hutchinson Co., S.D. | Yankton | Homestead 3990 / 4832 | T99N R59W §32 S½NW¼, S½NE¼ | 160 | [STA-SD2120__.118](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D3697218151823612354) |
+| 8 Aug 1888 | August Isaak | Hutchinson Co., S.D. | Yankton | Homestead 4118 / 4929 | T99N R59W §34 W½NW¼ · §27 W½SW¼ | 160 | [STA-SD2120__.192](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D9499577179069922023) |
+| 8 Aug 1888 | Gottlieb Isaak | Hutchinson Co., S.D. | Yankton | Homestead 4056 / 4898 | T99N R59W §33 E½NE¼, SW¼NE¼, SE¼NW¼ | 160 | [STA-SD2120__.132](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D1657931066370212501) |
+| 20 Aug 1888 | David Isaak | Hutchinson Co., S.D. | Yankton | Homestead 4231 / 5058 | T99N R59W §33 N½NW¼, SW¼NW¼, NW¼NE¼ | 160 | [STA-SD2120__.290](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D4989614267130798539) |
+| 22 Sep 1888 | Justina Schulz, widow of David Schulz, deceased | Hutchinson Co., S.D. | Yankton | Homestead 4655 / 4936 | T99N R59W §30 E½NE¼, E½SE¼ | 160 | [STA-SD2130__.148](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D11208778547426900222) |
+| 1 Jun 1889 | Simon Schulz | Hutchinson Co., S.D. | Yankton | Cash 4537 | T99N R59W §32 N½SW¼, N½SE¼ | 160 | [STA-SD2000__.453](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D17053415640223398558) |
+| 26 Aug 1889 | Wilhelm Isaak | Hutchinson Co., S.D. | Yankton | Cash 4677 | T99N R59W §34 SW¼ | 160 | [STA-SD2010__.136](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D4364076966721272468) |
+| 25 Jul 1890 | Johann Isaak | Hutchinson Co., S.D. | Yankton | Homestead 5553 / 8038 | T99N R59W §26 N½SE¼, SE¼SE¼ · §25 SW¼SW¼ | 160 | [STA-SD2150__.150](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D6178418962672809582) |
+| [blank] 1880 | Johan Isaak | Hutchinson Co., S.D. | Springfield | Cash 439, unsigned | T97N R60W §12 E½SE¼ · T97N R59W §7 W½SW¼ | 153.40 | [STA-SD1500__.104](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D7402627569952334201) |
+| 10 Apr 1882 | Magdalena Schulz | Hutchinson Co., S.D. | Yankton | Cash 1246 | T97N R57W §18 W½SE¼ | 80 | [STA-SD1940__.375](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D12830430654816553612) |
+| 1 Jun 1882 | Johann Isaak | Hutchinson Co., S.D. | Yankton | Homestead 1633 / 786 | T97N R58W §18 E½NE¼, E½SE¼ | 160 | [STA-SD2070__.173](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D5768637138360996294) |
+| 7 Jun 1883 | Daniel Schulz | Hutchinson Co., S.D. | Yankton | Homestead 1805 / 1426 | T97N R57W §19 NE¼ | 160 | [STA-SD2080__.055](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D12041935021940695401) |
+| 10 Jul 1883 | August Schulz | Hutchinson Co., S.D. | Yankton | Homestead 2172 / 1399 | T97N R59W §17 SW¼ | 160 | [STA-SD2080__.158](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D2864071291836003375) |
+| 17 Feb 1885 | Fredrich Isaak | Hutchinson Co., S.D. | Yankton | Cash 3229 | T99N R61W §27 NW¼ | 160 | [CDI-1164443](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D3150758454636781640) |
+| 26 Jan 1887 | John Isaak | Hutchinson Co., S.D. | Yankton | Homestead 3653 / 1737 | T99N R61W §28 NE¼ | 160 | [STA-SD2110__.163](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D9527512680992771838) |
+| 8 Feb 1887 | Friedrich Schulz | Hutchinson Co., S.D. | Yankton | Homestead 3468 / 5222 | T99N R60W §19 E½SE¼ · §30 E½NE¼ | 160 | [STA-SD2100__.500](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D14132867389847012381) |
+| 30 Jun 1887 | Daniel Schulz | Hutchinson Co., S.D. | Yankton | Cash 3107 | T98N R59W §5 S½NE¼ | 80 | [STA-SD1970__.365](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D7350170219624166560) |
+| 11 Feb 1888 | Friedrich Schulz | Hutchinson Co., S.D. | Yankton | Timber culture 439 / 218 | T99N R60W §19 NE¼ | 160 | [TC-0138-259](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D13754619352587101714) |
+| 4 May 1888 | Johan Isaak | Hutchinson Co., S.D. | Yankton | Cash 2978 | T98N R61W §13 NE¼ | 160 | [STA-SD1970__.496](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D8435390159840184148) |
+| 31 Jul 1888 | Friedrich Schulz | Hutchinson Co., S.D. | Yankton | Cash 3585 | T100N R58W §34 W½NE¼, E½NW¼ | 160 | [STA-SD1980__.477](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D9297481784763692645) |
+| 3 Aug 1888 | August Isaak | Hutchinson Co., S.D. | Yankton | Homestead 3939 / 1726 | T99N R61W §28 SE¼ | 160 | [STA-SD2120__.089](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D8822396825677116214) |
+| 3 Aug 1888 | Christian Isaak | Hutchinson Co., S.D. | Yankton | Homestead 3937 / 1727 | T99N R61W §27 SW¼ | 160 | [STA-SD2120__.087](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D6032502638207172509) |
+| 22 Sep 1888 | Johann Isaak | Hutchinson Co., S.D. | Yankton | Homestead 4651 / 5897 | T98N R61W §8 NE¼ | 160 | [STA-SD2130__.144](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D11646098932787890404) |
+| 13 Dec 1889 | Daniel Schulz | Hutchinson Co., S.D. | Yankton | Timber culture 628 / 518 | T97N R57W §18 W½NE¼ | 80 | [TC-0139-247](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D6172428035609130816) |
+| 13 Dec 1889 | Johann Isaak | Hutchinson Co., S.D. | Yankton | Timber culture 579 / 420 | T97N R58W §7 SE¼ | 160 | [TC-0139-212](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D8306384714691230752) |
+| 21 May 1890 | Christian Isaak | Hutchinson Co., S.D. | Yankton | Timber culture 479 / 1229 | T99N R61W §34 NW¼ | 160 | [TC-0139-399](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D6318174761375390297) |
+| 15 Dec 1890 | August Isaak | Hutchinson Co., S.D. | Yankton | Timber culture 859 / 1228 | T99N R61W §28 E½NW¼, E½SW¼ | 160 | [TC-0141-129](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D9992537956713069708) |
+| 8 Oct 1892 | Johann Isaak | Hutchinson Co., S.D. | Yankton | Timber culture 1091 / 4638 | T98N R61W §9 NW¼ | 160 | [TC-0150-132](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D1158183198122159894) |
+| 23 Oct 1894 | Wilhelm Isaak | Hutchinson Co., S.D. | Yankton | Timber culture 1809 / 5863 | T98N R59W §3 lot 3, lot 4, S½NW¼ | 153.57 | [TC-0158-077](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D957582121858054009) |
+| 20 Jun 1881 | Johann Isaak | Bon Homme Co., S.D. | Yankton | Homestead 1210 / 1062 | T95N R59W §2 SE¼ | 160 | [STA-SD2060__.249](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D1661360746380405827) |
+| 20 Jun 1881 | Christian Isaak | Bon Homme Co., S.D. | Yankton | Homestead 1211 / 1063 | T95N R59W §11 NW¼ | 160 | [STA-SD2060__.250](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D5186441612342800417) |
+| 30 Jun 1884 | Christian Isaak | Bon Homme Co., S.D. | Yankton | Homestead 2452 / 1112 | T95N R59W §11 NE¼ | 160 | [STA-SD2090__.187](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D5330931363792388595) |
+| 8 Feb 1887 | Henry Hetzler | Bon Homme Co., S.D. | Yankton | Homestead 3402 / 7089 | T95N R59W §9 SE¼ | 160 | [STA-SD2100__.444](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D3913512486049164996) |
+| 1 Jun 1889 | Daniel Isaak | Douglas Co., S.D. | Yankton | Cash 3233 | T98N R62W §5 NE¼ | 161.04 | [STA-SD2000__.257](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D6376712308225062626) |
+| 3 Oct 1889 | Henry Hetzler | McPherson Co., S.D. | Aberdeen | Cash 6932 | T127N R73W §2 SE¼ | 160 | [STA-SD0130__.251](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D16509010895206835794) |
+| 26 Dec 1889 | Henry Hetzler | McPherson Co., S.D. | Aberdeen | Cash 9049 | T127N R73W §11 SE¼ | 160 | [STA-SD0150__.398](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D3373942822076330741) |
+| 26 Dec 1889 | Jacob Isaak | McPherson Co., S.D. | Aberdeen | Cash 8682 | T127N R73W §6 NE¼ | 160.31 | [STA-SD0150__.196](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D12074631914143866805) |
+| 21 May 1895 | Jakob Isaak | McPherson Co., S.D. | Aberdeen | Timber culture 1030 / 4946 | T127N R73W §6 lot 3, lot 4, lot 5, SE¼NW¼ | 155.60 | [TC-0166-136](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D4700769378303216852) |
+| 6 Oct 1910 | Adolph O. Isaak | Campbell Co., S.D. | Aberdeen | Cash, serial SDA 0000937 | T128N R79W §13 SE¼ | 160 | [SER-155875](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D1719350317888620183) |
+| 3 Mar 1893 | Daniel Isaak | Mercer Co., N.D. | Bismarck | Homestead 2528 / 4796 | T145N R86W §12 NE¼ | 160 | [STA-ND0130__.373](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D2275320110076964471) |
+| 26 Dec 1893 | Solomon Isaak | Mercer Co., N.D. | Bismarck | Homestead 2735 / 6141 | T145N R85W §6 SE¼ | 160 | [STA-ND0120__.110](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D10389023248847292341) |
+| 28 Jun 1899 | Adam Sailer | Mercer Co., N.D. | Bismarck | Timber culture 1475 / 4848 | T146N R85W §18 SE¼ | 160 | [STA-ND1190__.429](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D8327585994147378939) |
+| 23 Mar 1901 | Adam Sailer | Mercer Co., N.D. | Bismarck | Homestead 4751 / 8004 | T146N R86W §14 E½SW¼, E½NW¼ | 160 | [STA-ND1270__.145](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D10315019726972525514) |
+| 2 Dec 1901 | Salomon Isaak | Mercer Co., N.D. | Bismarck | Timber culture 1367 / 4327 | T145N R85W §6 E½SW¼, lot 6, lot 7 | 153.72 | [STA-ND1310__.261](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D12928121021501816916) |
+| 11 Oct 1902 | August Isaak, Junior | Mercer Co., N.D. | Bismarck | Homestead 5319 / 7883 | T145N R86W §30 E½SW¼, lot 3, lot 4 | 158.28 | [STA-ND1460__.033](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D14504912764825408237) |
+| 19 Nov 1906 | Adam Sailer | Mercer Co., N.D. | Bismarck | Cash 7418 | T146N R85W §18 lot 1 | 34.17 | [STA-ND2190__.235](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D5265607019023770279) |
+| 5 Apr 1907 | Adam Sailer | Mercer Co., N.D. | Bismarck | Cash 7507 | T145N R85W §12 SW¼SE¼ | 40 | [STA-ND2190__.369](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D13909746128670726592) |
+| 5 Apr 1907 | Adam Sailer | Mercer Co., N.D. | Bismarck | Cash 7508 | T145N R86W §4 SE¼SE¼ | 40 | [STA-ND2190__.370](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D8146054578806016721) |
+| 5 May 1910 | Dora Isaak | Mercer Co., N.D. | Bismarck | Homestead, serial NDBIS 0005692 | T145N R90W §26 N½SE¼, S½NE¼ | 160 | [SER-128351](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D4489186696680443603) |
+| 18 May 1911 | Gottlieb Isaak | Mercer Co., N.D. | Bismarck | Homestead, serial NDBIS 0006273 | T145N R90W §8 W½NW¼, SE¼NW¼, NE¼SW¼ | 160 | [SER-199104](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D16703759734164237022) |
+| 9 Oct 1913 | Gotthilf Isaak | Mercer Co., N.D. | Bismarck | Homestead, serial NDBIS 0011856 | T145N R90W §24 SE¼ | 160 | [SER-359326](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D17265891315304566414) |
+| 15 Mar 1898 | Gottlieb Isaak | McIntosh Co., N.D. | Bismarck | Homestead 3669 / 6670 | T131N R67W §12 E½NE¼, E½SE¼ | 160 | [STA-ND0150__.237](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D118777027934575403) |
+| 20 Jan 1903 | Gottfried Isaak | McIntosh Co., N.D. | Bismarck | Timber culture 1826 / 4474 | T130N R67W §1 S½NW¼, N½SW¼ | 160 | [STA-ND1310__.470](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D724550770913390701) |
+| 21 Jun 1906 | Gottfried Isaak | McIntosh Co., N.D. | Bismarck | Homestead 7870 / 12066 | T130N R67W §12 S½NW¼, NW¼NW¼ · §1 SW¼SW¼ | 160 | [STA-ND2100__.479](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D3013671276413973351) |
+| 4 May 1891 | Christian Isaak | Dickey Co., N.D. | Fargo | Cash 11562 | T131N R66W §6 SE¼ | 160 | [STA-ND0510__.365](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D6770364713389635752) |
+| 16 Nov 1898 | Gottlieb Isaak | Dickey Co., N.D. | Fargo | Timber culture 1843 / 11895 | T131N R66W §6 lot 5, lot 6 | 116.32 | [STA-ND1150__.340](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D8232985238496375699) |
+| 1 Oct 1903 | David Isaak | Dickey Co., N.D. | Fargo | Homestead 10720 / 22357 | T130N R66W §17 SW¼SW¼ · §18 SE¼SE¼ · §19 N½NE¼ | 160 | [STA-ND1500__.397](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D11139102370962139054) |
+| 28 Jan 1910 | Otto Isaak | Dickey Co., N.D. | Fargo | Cash, serial NDFGO 0000676 | T131N R66W §28 W½SW¼, W½NW¼ | 160 | [SER-107925](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D12264683642039985886) |
+| 7 May 1904 | Fred Isaak | Sheridan Co., N.D. | Devils Lake | Cash 12067 | T149N R76W §11 NE¼ | 160 | [STA-ND1650__.344](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D11837464051971888886) |
+| 9 Dec 1907 | Jacob M. Isaak | Sheridan Co., N.D. | Devils Lake | Homestead 13497 / 27017 | T149N R76W §10 SE¼NE¼, NE¼SE¼ · §11 N½SW¼ | 160 | [MV-0698-187](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D8085366749267143016) |
+| 9 Dec 1907 | Solomon Isaak | Sheridan Co., N.D. | Devils Lake | Homestead 13498 / 27648 | T149N R76W §14 S½NE¼, N½SE¼ | 160 | [MV-0698-188](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D2964823107771567578) |
+| 22 Jun 1908 | Martin Isaak | Sheridan Co., N.D. | Devils Lake | Homestead 14292 / 33596 | T149N R76W §13 SW¼SW¼ · §14 S½SE¼ · §23 NW¼NE¼ | 160 | [MV-0792-373](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D2622943039914768324) |
+| 5 May 1904 | Diedrich Isaak | Cavalier Co., N.D. | Grand Forks | Homestead 7304 / 17058 | T160N R63W §32 SW¼ | 160 | [STA-ND1680__.034](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D17388670359720173733) |
+| 3 Apr 1913 | Friedrich Isaak | Dunn Co., N.D. | Dickinson | Homestead, serial 04613 | T145N R91W §12 S½NE¼, N½SE¼ | 160 | [SER-323441](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D15458284865374253553) |

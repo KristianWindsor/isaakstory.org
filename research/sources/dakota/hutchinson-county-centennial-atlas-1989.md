@@ -15,6 +15,7 @@ note: "The township key on PDF p. 2 labels Milltown (T99N R59W) and Molan (T97N 
 relevance: "Locates Isaak and Schulz holdings and neighboring families in Milltown."
 related:
   - "1880-census-armstrong-county-ed-93.md: Isaak and Schultz households in the same survey township."
+  - "federal-land-patents-isaak-schulz-1880-1913.md: the federal patents behind the Isaak and Schulz parcels, with dates and legal descriptions."
   - "mosel-1878-04-13-passenger-manifest.md: Isaak and Schulz passenger entries."
 ---
 
