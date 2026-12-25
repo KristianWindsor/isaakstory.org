@@ -170,8 +170,16 @@ if ($contentFile !== null) {
 <?php elseif ($pageType === 'novel'): ?>
     <header class="site-header">
         <h1 class="site-title">The Novel</h1>
-        <p>This unfinished work of historical fiction draws on the Isaak family’s
-            documented history. Some scenes and dialogue are fictionalized.</p>
+        <p>This historical novel begins in 1812 with Karl Isaak, Allegra McBirney’s
+            great-great-grandfather, and follows several generations of the Isaak
+            family from Poland through Bessarabia to America. It remains a work in progress.</p>
+        <p>A family tree tells us when our ancestors were born, whom they married, and
+            when they died. I wanted to know what it was like to live alongside them.
+            What did they eat? Who were their closest friends? What persuaded them to
+            leave everything they knew for a country they had never seen? This novel
+            is my attempt to answer those questions, drawing as closely as possible
+            on the historical record while imagining some of the scenes and
+            conversations in between.</p>
     </header>
     <ul>
     <?php foreach ($chapters as $name):
