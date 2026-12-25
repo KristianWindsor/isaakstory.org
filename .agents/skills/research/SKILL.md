@@ -1,13 +1,13 @@
 ---
 name: research
-description: "Research the Isaak family's history for IsaakStory.org. By default this produces a research report: one cited, tracked Markdown article in research/dossiers/ about a person, place, event or topic. It also covers focused investigations of a single question, and transcribing, translating or adding sources. Use whenever the user asks for a research report, wants something about the family or its world researched or looked into, wants sources found or preserved, or is preparing research for a chapter, even if they don't mention this skill."
+description: "Research the Isaak family's history and its wider context. Use for research sessions, reports, focused investigations, finding sources, chapter research, transcription, translation and preservation. Research assignments extend a tracked working dossier in research/dossiers/. Ordinary questions stay in chat."
 ---
 
 # Research
 
-The procedure is shared by every agent and kept with the research, not here:
+Read these files in full, one at a time, from the task's worktree.
 
-1. Read [`research/AGENTS.md`](../../../research/AGENTS.md), the rules for evidence and source files.
-2. Follow [`research/PROCEDURE.md`](../../../research/PROCEDURE.md). It starts by sorting the request into a report (the default), a focused investigation, a preservation task or a casual question.
+1. [Evidence and source rules](../../../research/AGENTS.md)
+2. [Shared research procedure](../../../research/PROCEDURE.md)
 
-Read both in full, from your task's worktree if you have one, because the original checkout may hold older copies.
+For a research assignment, find existing dossiers first. Check the underlying records, update the relevant findings in place and leave a clear next step. Follow the procedure's separate instructions for an explicit request to preserve a source.
