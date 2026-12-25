@@ -14,6 +14,18 @@ The editable files are in [website/eureka/data](../website/eureka/data/). To cha
 - `town.json` holds the street grid, alleys and park. `since` is the first survey using a segment in the model. `today` is an approximate modern alignment. `terrain.json` uses smoothed modern USGS elevation data from Terrain Tiles. The model infers fields, wheel tracks, trees, traffic, weather and lighting.
 - `looks.json` specifies individual visual decisions, with reasons. The renderer supplies period finishes and a small set of custom structures, including the store in [landmarks.js](../website/eureka/js/landmarks.js).
 
+## Match a photograph
+
+Open [the 1892 wheat market beside the 1893 survey](http://localhost:8000/eureka/#1893/photo/wheat). Drag across the granary at left. Check the door, roof ridge and post line against the [camera notes](../research/dossiers/places/eureka-south-dakota.md#photographs-and-camera-positions). In the town, look for a field camera or use **Photos**. The album changes surveys only if the current one is outside a view’s `years`.
+
+Each record in [views.json](../website/eureka/data/views.json) links a photograph to a `place`, a `source` and one or more comparison surveys. Keep the photograph’s date and the confidence of the match separate. Use the same `src` as the place panel. The largest available scan opens from **Full photograph**.
+
+- `position` is east, south, then height above local grade in feet. `bearing` is clockwise from north. `pitch` is positive up and `roll` rotates about the camera’s local Z axis. All angles are in degrees.
+- `fov` covers the height of the entire scan. `center` (default 0.5) and `shift` give the optical center as fractions from the left and top. Optional `print` bounds give left, top, width and height as fractions of that same scan. Adjust these to exclude a mount from the comparison without altering the source.
+- `inside` and `elevated` views have no street photographer. The visit button goes to the associated site. For an exterior, check the photographer on foot in every linked survey.
+- An optional `building` ID adds a comparison link to a specific mapped building, such as the raised granary in the wheat market photograph.
+- Use `spots` in `places.json` for a year-specific alternative to a site’s `spot`. The 1893 wheat pin marks the probable yard in the photograph. The wagon groups in `looks.json` model that view.
+
 ## Read a plan
 
 Plan points are feet east and south of the centre of Main and Second. In 3D these become X and Z, with Y up. At Second, the north edge of 100-foot Main is at −50 and the west edge of 66-foot Second at −33. Check against the plats, especially across the railroad and where the grid shifts.

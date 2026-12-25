@@ -20,6 +20,7 @@ export class Markers {
     const { list, townData, year, survey } = this.guide;
     this.last = '';
     this.pins = [];
+    this.cameras = [];
     this.streets = [];
     const root = $('markers');
     root.replaceChildren();
@@ -34,6 +35,16 @@ export class Markers {
       this.pins.push({ el, spot, target: t });
     }
     if (selection?.place) this.pins.sort((a, b) => Number(b.target === selection) - Number(a.target === selection));
+    for (const v of this.guide.photos) {
+      if (v.elevated || v.inside) continue;
+      const el = button(null, () => this.guide.album.open(v), 'pin camera-pin');
+      el.dataset.view = v.id;
+      el.title = 'See photograph · ' + v.title;
+      el.setAttribute('aria-label', el.title);
+      el.append($('photos').querySelector('svg').cloneNode(true));
+      root.append(el);
+      this.cameras.push({ el, target: v });
+    }
     for (const road of townData.streets) {
       if (road.since > year) continue;
       const name = year < 1913 && road.older ? road.older : road.name;
@@ -53,7 +64,7 @@ export class Markers {
         this.streets.push({ el, samples });
       }
     }
-    for (const item of [...this.pins, ...this.streets]) item.width = item.el.offsetWidth;
+    for (const item of [...this.pins, ...this.cameras, ...this.streets]) item.width = item.el.offsetWidth;
   }
 
   project(x, z, y) {
@@ -93,6 +104,19 @@ export class Markers {
       if (!pos) continue;
       const x = pos[0] - pin.width / 2, y = pos[1] - 48;
       if (fits(x, y, pin.width, 32)) { place(pin, x, y, pin.width, 32); count++; }
+    }
+    for (const pin of this.cameras) {
+      pin.el.hidden = true;
+      if (target || (!c.map && !this.visible)) continue;
+      const [x, z, lens] = pin.target.position, h = c.terrain.height(x, z) + lens + 1.25;
+      const pos = this.project(x, z, h);
+      if (!pos || !fits(pos[0] - pin.width / 2, pos[1] - 48, pin.width, 32)) continue;
+      if (!c.map) {
+        const distance = c.camera.position.distanceTo(point.set(x, h, z));
+        if (distance > (c.walking ? 125 : 1100)) continue;
+        if (this.town.pick(c.rayAt(...pos))?.t < distance - 1) continue;
+      }
+      place(pin, pos[0] - pin.width / 2, pos[1] - 48, pin.width, 32);
     }
     let roads = 0;
     const shown = new Set();

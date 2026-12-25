@@ -89,7 +89,7 @@ function wheel(m, r, z, { spokes = 12, wide = 0.2, tyre = IRONWORK, wood = WOOD,
 }
 
 /** Someone in everyday clothes of the time. coat is tinted per person. */
-export function person(m, x, y, z, { woman = false, child = false, seated = false, riding = false, alarmed = false, turn = 0, hat = 0, tint = OWN, phase = 0 } = {}) {
+export function person(m, x, y, z, { woman = false, child = false, seated = false, riding = false, alarmed = false, focusing = false, turn = 0, hat = 0, tint = OWN, phase = 0 } = {}) {
   const k = child ? 0.68 : woman ? 0.94 : 1, first = m.n, c = HIDE, dk = rgb(0x2f2b28), R = (r) => r.map(([a, b, d, w, h]) => [a * k, b * k, d * k, w * k, (h ?? w) * k]);
   if (riding) {
     for (const s of [-1, 1]) {
@@ -103,7 +103,13 @@ export function person(m, x, y, z, { woman = false, child = false, seated = fals
   else for (const s of [-1, 1]) { loft(m, R([[0, 2.9, s * 0.27, 0.27, 0.3], [0, 1.6, s * 0.28, 0.21, 0.23], [0, 0.3, s * 0.3, 0.17, 0.19]]), 7, P, dk, KEEP, { tag: [0.8, 2.9 * k, (s > 0 ? 1 : 0) + phase] }); loft(m, R([[-0.12, 0.3, s * 0.3, 0.16, 0.14], [0.05, 0.12, s * 0.3, 0.17, 0.14], [0.45, 0.06, s * 0.32, 0.15, 0.1], [0.55, 0.05, s * 0.32, 0.05, 0.05]]), 6, P, HOOF, KEEP, { tag: [0.8, 2.9 * k, (s > 0 ? 1 : 0) + phase] }); }
   const b = seated ? -2.75 : 0, coat = woman ? [[0, 3.1, 0, 0.62, 0.5], [0, 3.5, 0, 0.47, 0.36], [0, 4.1, 0, 0.6, 0.45], [0, 4.6, 0, 0.66, 0.4], [0, 4.86, 0, 0.36, 0.28], [0, 4.95, 0, 0.15, 0.16]] : [[0, 2.45, 0, 0.6, 0.44], [0, 3.2, 0, 0.55, 0.4], [0, 4, 0, 0.66, 0.44], [0, 4.6, 0, 0.7, 0.38], [0, 4.86, 0, 0.42, 0.28], [0, 4.98, 0, 0.17, 0.17]];
   loft(m, R(coat.map((r) => [r[0], r[1] + b, r[2], r[3], r[4]])), 10, P, c, tint);
-  if (alarmed) {
+  if (focusing) {
+    for (const s of [-1, 1]) {
+      loft(m, [[0, 4.57, s * .59, .2], [.19, 3.87, s * .92, .19],
+        [.91, 4.56, s * .81, .145]], 8, P, c, tint);
+      loft(m, [[.91, 4.56, s * .81, .14], [1.1, 4.78, s * .63, .11]], 7, P, SKIN, KEEP);
+    }
+  } else if (alarmed) {
     for (const s of [-1, 1]) {
       const tag = [.52, 6.35, s > 0 ? 0 : 1];
       loft(m, R([[0, 4.58, s * .56, .19], [.2, 5.12, s * 1.18, .17],

@@ -13,6 +13,7 @@ import { $, Guide, dimensions, covered } from './guide.js';
 import { Atlas } from './atlas.js';
 import { Markers } from './markers.js';
 import { Riding } from './riding.js';
+import { Album, addPhotographers, photograph, pickPhoto } from './photographs.js';
 
 async function load(name) {
   const r = await fetch('/eureka/data/' + name + '.json');
@@ -30,9 +31,10 @@ function hint(text, duration = 5000) {
 }
 
 async function start() {
-  const [index, townData, terrainData, looks, { places }, { sources }] = await Promise.all(
-    ['surveys', 'town', 'terrain', 'looks', 'places', 'sources'].map(load));
+  const [index, townData, terrainData, looks, { places }, { sources }, { views }] = await Promise.all(
+    ['surveys', 'town', 'terrain', 'looks', 'places', 'sources', 'views'].map(load));
   townData.looks = looks.buildings;
+  townData.wheatYard = looks.wheatYard;
   const canvas = $('view'), atlas = new Atlas($('atlas'));
   const camera = new THREE.PerspectiveCamera(45, 1, 1, 90000);
   const terrain = new Terrain(terrainData), controls = new Controls(camera, canvas, terrain);
@@ -45,6 +47,51 @@ async function start() {
   const guide = new Guide({ places, sources, controls, townData, select, go, walk, map, chooseYear, close, clearSelection });
   const markers = new Markers(guide);
   const riding = new Riding(controls, townData.streets, () => { sun.shadow.needsUpdate = true; });
+  const album = new Album({
+    views, sources, controls,
+    async present(view) {
+      riding.stopFollowing();
+      close();
+      clearHover();
+      $('hint').hidden = true;
+      const year = view.years.includes(shown.year) ? shown.year : view.years[0];
+      await show(year);
+      if (album.dialog.open && album.view === view && shown.year === year) {
+        transition = null;
+        season?.set(year, year, 1);
+        history.replaceState(null, '', location.pathname + location.search + '#' + year + '/photo/' + view.id);
+      }
+      return year;
+    },
+    render(view, width, height) {
+      if (renderer) ground.u.uAlt.value = view.position[2];
+      return photograph(renderer, scene, shown.life, sun, view, width, height);
+    },
+    restore() {
+      request++; // Cancel a pending survey if the visitor closed the album during loading.
+      mark(shown.year);
+      $('status').hidden = true;
+      permalink();
+      resize();
+    },
+    visit(view) {
+      if (controls.map) map(false);
+      if (view.inside || view.elevated) {
+        select(guide.list.find(t => t.place.id === view.place), true);
+        return;
+      }
+      const [x, z] = view.position, yaw = -view.bearing * Math.PI / 180;
+      const dist = view.position[2] > 6.5 ? 20 : 16;
+      const [a, b] = controls.clear(x + dist * Math.sin(yaw + 1.17), z + dist * Math.cos(yaw + 1.17));
+      controls.walkTo(a, b, Math.atan2(a - x, b - z), 1.2, -.11);
+      hint('Tap the photographer or the camera label to see the photograph.');
+    },
+  });
+  guide.album = album;
+  $('photos').onclick = () => {
+    const preferred = target?.place?.id || 'store';
+    album.open(guide.photos.find(v => v.place === preferred) || guide.photos[0]);
+  };
 
   const compact = () => innerWidth <= 700 && !(innerHeight <= 600 && innerWidth > innerHeight);
 
@@ -72,9 +119,17 @@ async function start() {
   }
   async function visitLink() {
     riding.leave();
-    const [year, id] = location.hash.slice(1).split('/');
+    const [year, id, photo] = location.hash.slice(1).split('/');
+    if (album.dialog.open) {
+      await new Promise(resolve => {
+        album.dialog.addEventListener('close', resolve, { once: true });
+        album.dialog.close();
+      });
+    }
     close();
     await show(index.surveys.some(s => s.year === +year) ? +year : index.start);
+    const view = id === 'photo' && guide.photos.find(v => v.id === photo);
+    if (view) return album.open(view);
     const match = guide.list.find(t => t.place.id === id);
     if (match) select(match, true);
   }
@@ -210,6 +265,8 @@ async function start() {
   }
   controls.addEventListener('tap', ({ detail: { x, y, type } }) => {
     if (!shown || controls.riding) return;
+    const photo = !controls.map && pickPhoto(shown.life, shown.town, controls.rayAt(x, y));
+    if (photo) { album.open(photo); return; }
     if (controls.walking && !guide.page && riding.approach(shown.life, shown.town, x, y)) return;
     const t = pick(x, y, type === 'touch');
     if (t) { select(t, false); return; }
@@ -220,7 +277,8 @@ async function start() {
   });
   controls.addEventListener('hover', ({ detail: { x, y } }) => {
     if (!shown || controls.flight || controls.riding) return;
-    const t = pick(x, y);
+    const photo = !controls.map && pickPhoto(shown.life, shown.town, controls.rayAt(x, y));
+    const t = photo ? { pin: 'See photograph · ' + photo.title } : pick(x, y);
     if (!t) { clearHover(); return; }
     if (!hover || hover.building !== t.building) highlight('hover', t);
     canvas.classList.add('point');
@@ -295,11 +353,13 @@ async function start() {
     }
     if (token !== request) return;
     const previous = shown;
+    const photos = views.filter(v => v.years.includes(year));
     let town, life, masks;
     if (renderer) {
       town = new Town(survey, townData, terrain, walls);
       masks = paintMasks(survey, townData, small ? .5 : 1);
       life = new Life(survey, townData, terrain, town, walls, { density: small ? .5 : 1 });
+      addPhotographers(life, photos);
       season.prepare(year);
       if (previous) {
         riding.reset();
@@ -332,6 +392,8 @@ async function start() {
     const old = target;
     target = null;
     shown = { year, town, life, masks };
+    guide.photos = photos;
+    markers.town = town;
     guide.update(survey, index.surveys.find(s => s.year === year));
     if (controls.map) atlas.load(survey);
     $('hint').hidden = true;
@@ -381,7 +443,7 @@ async function start() {
   if (!renderer) {
     map(true);
     hint('3D needs WebGL 2. You can still explore the historical maps.', 12000);
-  } else if (!target) {
+  } else if (!target && !album.dialog.open) {
     hint(small ? 'Tap a building to explore. Pinch to zoom.' : 'Choose a building to explore. Drag to move, scroll to zoom, right-drag to turn.', 7500);
   }
 
@@ -389,6 +451,10 @@ async function start() {
   function draw(now) {
     const dt = clamp((now - last) / 1000, 0, .1);
     last = now;
+    if (album.dialog.open) {
+      requestAnimationFrame(draw);
+      return;
+    }
     riding.update(dt, shown.life, guide.page);
     if (controls.map) {
       atlas.draw(controls, target?.building, hover?.building);
@@ -411,7 +477,7 @@ async function start() {
     requestAnimationFrame(draw);
   }
   requestAnimationFrame(draw);
-  window.eureka = { controls, renderer, show, get shown() { return shown; } };
+  globalThis.eureka = { controls, renderer, show, get shown() { return shown; } };
 }
 
 start().catch(error => {
