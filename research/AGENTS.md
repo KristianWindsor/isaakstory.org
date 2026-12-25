@@ -5,7 +5,7 @@ Instructions for creating, editing, and using documents in this research directo
 Follow [the research procedure](PROCEDURE.md) to start or resume an assignment.
 
 - **Dossiers** in `dossiers/` hold our working findings, sources consulted, failed searches and next steps. Use them to locate evidence. The [evidence rules](#using-the-research-evidence-rules) below apply to every investigation. The procedure and [dossier template](templates/dossier.md) cover the rest.
-- **Source files** in the regional folders and `full-texts/` preserve what someone else wrote. The transcription, formatting and front matter rules below apply to those files alone.
+- **Source files** in `sources/` preserve what someone else wrote. The transcription, formatting and front matter rules below apply to those files alone.
 
 ## Prime directive: authenticity
 
@@ -71,7 +71,7 @@ Step 2 covers the mechanical fixes. Do **not** silently resolve: uncertain names
 - **Lists** only when the underlying content is a list (rosters, enumerations, a document index). Genealogical descents and family trees are fine as lists or as ASCII trees in a code fence.
 - **Tables and rosters** with column alignment go in ```` ```text ```` code fences so the alignment survives. Preserve meaningful table structure rather than flattening it into ambiguous prose.
 - **Blockquotes** for quoted passages, not for general commentary. Preserve footnotes with standard Markdown footnote syntax when possible.
-- **Images** extracted from a source live in an `img/` subdirectory beside the document (e.g. `full-texts/img/`), with the source page number in the filename. Every image, retained or not, is a two-line unit: a description line, then the source's own printed caption as its own italic line below it. End the description line with two trailing spaces (a hard line break) so the caption renders on its own line — a single newline alone collapses into one run-on paragraph in rendered Markdown.
+- **Images** extracted from a source live in an `img/` subdirectory beside the document (e.g. `sources/full-texts/img/`), with the source page number in the filename. Every image, retained or not, is a two-line unit: a description line, then the source's own printed caption as its own italic line below it. End the description line with two trailing spaces (a hard line break) so the caption renders on its own line — a single newline alone collapses into one run-on paragraph in rendered Markdown.
   - **Retained photograph:**
     ```md
     ![One-sentence visual description.](img/file-p03.jpg)  
@@ -135,15 +135,15 @@ The following fields are allowed but heavily discouraged. Use them only for very
 
 ## Directory scope (what goes where)
 
-The regional subdirectories are keyed to the **era of the family's life in that place**, so a document's usefulness is judged by whether its content falls in that window — not merely by the region it names. A document about Bessarabia in 1920 is not useful to `bessarabia/`, because the family had already left.
+The regional subdirectories of `sources/` are keyed to the **era of the family's life in that place**, so a document's usefulness is judged by whether its content falls in that window — not merely by the region it names. A document about Bessarabia in 1920 is not useful to `bessarabia/`, because the family had already left.
 
-- `poland/` — the Poland years (origin through emigration, ~1815).
-- `bessarabia/` — the Bessarabia years (1815–1878).
-- `dakota/` — the Dakota/America years (1878 onward).
-- `full-texts/` — complete unabridged works, not keyed to a single era.
+- `sources/poland/` — the Poland years (origin through emigration, ~1815).
+- `sources/bessarabia/` — the Bessarabia years (1815–1878).
+- `sources/dakota/` — the Dakota/America years (1878 onward).
+- `sources/full-texts/` — complete unabridged works, not keyed to a single era.
 
 Keep a full text there even when an era folder holds an extract of it, and link each to the other through `related` rather than duplicating.
 
 A source that straddles a boundary belongs with the era it illuminates: material on the pressures that drove the 1870s emigration, for instance, can sit in `dakota/` even though it begins well before 1878. State the temporal reach in `period` either way.
 
-Keep working dossiers under `dossiers/`, sorted into `people/`, `places/`, `events/` and `topics/`. Exclude `templates/` from historical searches. Its example is fictional.
+Keep working dossiers under `dossiers/`, never under `sources/`, sorted into `people/`, `places/`, `events/` and `topics/`. Exclude `templates/` from historical searches. Its example is fictional.

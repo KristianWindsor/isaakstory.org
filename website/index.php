@@ -5,18 +5,37 @@ if (is_file(__DIR__ . $uri)) {
     return false;
 }
 
-$storyDir = __DIR__ . '/story/';
+$novelDir = __DIR__ . '/novel/';
 $imgDir   = __DIR__ . '/img/';
 $slug     = trim($uri, '/');
 
+if ($uri === '/novel') {
+    header('Location: /novel/', true, 301);
+    exit;
+}
+
+$files = glob($novelDir . 'chapter*.md');
+usort($files, function ($a, $b) {
+    preg_match('/(\d+)/', basename($a), $ma);
+    preg_match('/(\d+)/', basename($b), $mb);
+    return (int) $ma[1] - (int) $mb[1];
+});
+$chapters = array_map(fn($f) => basename($f, '.md'), $files);
+
+// Keep direct links to the original Markdown files working.
+if (preg_match('~^story/([^/]+)\.md$~', $slug, $match) && in_array($match[1], $chapters, true)) {
+    header('Location: /novel/' . $match[1] . '.md', true, 301);
+    exit;
+}
+
 $redirects = require __DIR__ . '/redirects.php';
-if (array_key_exists($slug, $redirects)) {
-    if ($redirects[$slug] === null) {
-        http_response_code(410);
-        echo '<!DOCTYPE html><html><head><title>Gone</title></head><body><h1>This chapter has been removed.</h1><p><a href="/">Return to home</a></p></body></html>';
-        exit;
-    }
-    header('Location: /' . $redirects[$slug], true, 301);
+if (array_key_exists($slug, $redirects) && $redirects[$slug] === null) {
+    http_response_code(410);
+    echo '<!DOCTYPE html><html><head><title>Gone</title></head><body><h1>This chapter has been removed.</h1><p><a href="/">Return to home</a></p></body></html>';
+    exit;
+}
+if (isset($redirects[$slug]) || in_array($slug, $chapters, true)) {
+    header('Location: /novel/' . ($redirects[$slug] ?? $slug), true, 301);
     exit;
 }
 
@@ -30,21 +49,13 @@ if ($slug === 'photo-gallery') {
 } elseif ($slug === 'map-gallery') {
     $pageType    = 'gallery';
     $contentFile = $imgDir . 'map-gallery.md';
-} elseif ($slug !== '') {
-    if (preg_match('/^chapter\d+(-[a-z0-9]+)*$/', $slug) && file_exists($storyDir . $slug . '.md')) {
-        $chapter     = $slug;
-        $pageType    = 'chapter';
-        $contentFile = $storyDir . $slug . '.md';
-    }
+} elseif ($slug === 'novel') {
+    $pageType = 'novel';
+} elseif (preg_match('~^novel/(chapter\d+(?:-[a-z0-9]+)*)$~', $slug, $match) && in_array($match[1], $chapters, true)) {
+    $chapter     = $match[1];
+    $pageType    = 'chapter';
+    $contentFile = $novelDir . $chapter . '.md';
 }
-
-$files = glob($storyDir . 'chapter*.md');
-usort($files, function ($a, $b) {
-    preg_match('/(\d+)/', basename($a), $ma);
-    preg_match('/(\d+)/', basename($b), $mb);
-    return (int) $ma[1] - (int) $mb[1];
-});
-$chapters = array_map(fn($f) => basename($f, '.md'), $files);
 
 function chapterInfo(string $file): array {
     $lines = file($file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
@@ -81,17 +92,19 @@ $prevChapter = $nextChapter = null;
 $prevTitle   = $nextTitle   = '';
 $pageTitle   = 'IsaakStory.org';
 if ($chapter !== null) {
-    $info      = chapterInfo($storyDir . $chapter . '.md');
+    $info      = chapterInfo($novelDir . $chapter . '.md');
     $pageTitle = $info['title'] . ' | IsaakStory.org';
     $idx = array_search($chapter, $chapters);
     if ($idx > 0) {
         $prevChapter = $chapters[$idx - 1];
-        $prevTitle   = chapterInfo($storyDir . $prevChapter . '.md')['title'];
+        $prevTitle   = chapterInfo($novelDir . $prevChapter . '.md')['title'];
     }
     if ($idx < count($chapters) - 1) {
         $nextChapter = $chapters[$idx + 1];
-        $nextTitle   = chapterInfo($storyDir . $nextChapter . '.md')['title'];
+        $nextTitle   = chapterInfo($novelDir . $nextChapter . '.md')['title'];
     }
+} elseif ($pageType === 'novel') {
+    $pageTitle = 'The Novel | IsaakStory.org';
 } elseif ($slug === 'photo-gallery') {
     $pageTitle = 'Photo Gallery | IsaakStory.org';
 } elseif ($slug === 'map-gallery') {
@@ -118,35 +131,70 @@ if ($contentFile !== null) {
 <?php if ($pageType !== 'home'): ?>
     <nav class="top-nav">
         <a class="home-link" href="/">IsaakStory.org</a>
+        <?php if ($pageType === 'chapter'): ?>
+            <a class="home-link" href="/novel/">The Novel</a>
+        <?php endif; ?>
     </nav>
+<?php endif; ?>
+<?php if ($contentFile !== null): ?>
     <div id="content"><?= $content ?></div>
     <?php if ($pageType === 'chapter'): ?>
     <nav class="bottom-nav">
         <?php if ($prevChapter): ?>
-            <a class="nav-btn prev" href="/<?= $prevChapter ?>">
+            <a class="nav-btn prev" href="/novel/<?= $prevChapter ?>">
                 <span class="nav-label">Previous chapter</span>
                 <span class="nav-title"><?= htmlspecialchars($prevTitle) ?></span>
             </a>
         <?php endif; ?>
+        <a class="home-link" href="/novel/">All chapters</a>
         <?php if ($nextChapter): ?>
-            <a class="nav-btn next" href="/<?= $nextChapter ?>">
+            <a class="nav-btn next" href="/novel/<?= $nextChapter ?>">
                 <span class="nav-label">Next chapter</span>
                 <span class="nav-title"><?= htmlspecialchars($nextTitle) ?></span>
             </a>
         <?php endif; ?>
     </nav>
     <?php endif; ?>
-<?php else: ?>
+<?php elseif ($pageType === 'home'): ?>
     <header class="site-header">
         <h1 class="site-title">IsaakStory.org</h1>
         <p class="subtitle">The Ancestral Journey of Allegra McBirney and the Isaak Family</p>
     </header>
+    <p>My grandmother, Allegra McBirney, grew up above her family’s hardware store
+        in the small town of Eureka, South Dakota. The story of how her family came
+        to be there stretches back more than two centuries, to the German countryside
+        of eighteenth-century Prussia.</p>
+    <p>IsaakStory is my ongoing effort to reconstruct and preserve that history.
+        It follows generations of the Isaak family through Poland during the Napoleonic
+        Wars, the German colonies of Bessarabia in the Russian Empire, and the
+        settlement of the American Dakotas.</p>
+    <nav aria-label="Explore IsaakStory">
+        <ul>
+            <li><a href="/novel/">The Novel</a></li>
+            <li><a href="/photo-gallery">Photo Gallery</a></li>
+            <li><a href="/map-gallery">Map Gallery</a></li>
+        </ul>
+    </nav>
+<?php elseif ($pageType === 'novel'): ?>
+    <header class="site-header">
+        <h1 class="site-title">The Novel</h1>
+        <p>This historical novel begins in 1812 with Karl Isaak, Allegra McBirney’s
+            great-great-grandfather, and follows several generations of the Isaak
+            family from Poland through Bessarabia to America. It remains a work in progress.</p>
+        <p>A family tree tells us when our ancestors were born, whom they married, and
+            when they died. I wanted to know what it was like to live alongside them.
+            What did they eat? Who were their closest friends? What persuaded them to
+            leave everything they knew for a country they had never seen? This novel
+            is my attempt to answer those questions, drawing as closely as possible
+            on the historical record while imagining some of the scenes and
+            conversations in between.</p>
+    </header>
     <ul>
     <?php foreach ($chapters as $name):
-        $info = chapterInfo($storyDir . $name . '.md');
+        $info = chapterInfo($novelDir . $name . '.md');
     ?>
         <li>
-            <a href="/<?= $name ?>">
+            <a href="/novel/<?= $name ?>">
                 <span class="chapter-label"><?= htmlspecialchars($info['label']) ?></span>
                 <span class="chapter-title"><?= htmlspecialchars($info['title']) ?></span>
                 <?php if ($info['location']): ?>
@@ -155,15 +203,6 @@ if ($contentFile !== null) {
             </a>
         </li>
     <?php endforeach; ?>
-    </ul>
-    <hr class="gallery-divider">
-    <ul>
-        <li><a href="/photo-gallery">
-            <span class="chapter-title">Photo Gallery</span>
-        </a></li>
-        <li><a href="/map-gallery">
-            <span class="chapter-title">Map Gallery</span>
-        </a></li>
     </ul>
 <?php endif; ?>
 </body>

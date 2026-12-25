@@ -14,7 +14,7 @@ The goal of this project is to reconstruct and preserve that history, understand
 |---|---|
 | [`research/`](research/) | Historical research, genealogical records, transcriptions, translations, and source material. |
 | [`website/`](website/) | Source code and content for IsaakStory.org. |
-| [`website/story/`](website/story/) | An unfinished historical fiction novel based on the family's history. |
+| [`website/novel/`](website/novel/) | An unfinished historical fiction novel based on the family's history. |
 | [`website/img/`](website/img/) | Family photographs, historical maps, and illustrations. |
 
 ## Research
@@ -23,9 +23,9 @@ The research collection is organized geographically, following the family's migr
 
 | Period | Region |
 |---|---|
-| Before 1815 | [Prussia and Poland](research/poland/) |
-| 1815–1878 | [Bessarabia, Russian Empire](research/bessarabia/) |
-| 1878 onward | [Dakota Territory, North Dakota, and South Dakota](research/dakota/) |
+| Before 1815 | [Prussia and Poland](research/sources/poland/) |
+| 1815–1878 | [Bessarabia, Russian Empire](research/sources/bessarabia/) |
+| 1878 onward | [Dakota Territory, North Dakota, and South Dakota](research/sources/dakota/) |
 
 The collection includes church registers, passenger manifests, census records, newspapers, autobiographies, family recollections, village histories, and research into everyday life during each period.
 
@@ -45,7 +45,7 @@ Part of the project is experimenting with how to conduct historical research mor
 
 This project began as a historical novel about my grandmother's family. As the research grew, documenting the family's actual history became a project in its own right.
 
-The [novel](website/story/) draws heavily on that research, taking creative liberties with dialogue, characters, and events to tell the family's story. It remains a work in progress.
+The [novel](website/novel/) draws heavily on that research, taking creative liberties with dialogue, characters, and events to tell the family's story. It remains a work in progress.
 
 ## Running the website locally
 
