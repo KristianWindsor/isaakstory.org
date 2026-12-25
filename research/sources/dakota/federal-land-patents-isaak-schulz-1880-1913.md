@@ -6,10 +6,10 @@ language: en
 copyright: "U.S. public domain."
 period: "1880–1913"
 place: "Hutchinson, Bon Homme, Douglas, McPherson and Campbell counties, South Dakota; Mercer, McIntosh, Dickey, Sheridan, Cavalier and Dunn counties, North Dakota."
-scope: "69 federal land patents: all those the Bureau of Land Management (BLM) indexes under Isaak in the two Dakotas and under Isaac or Schulz in Hutchinson County, with three to Henry Hetzler and four to Adam Sailer."
+scope: "70 federal land patents: all those the Bureau of Land Management (BLM) indexes under Isaak in the two Dakotas and under Isaac or Schulz in Hutchinson County, with three to Henry Hetzler and five to Adam Sailer."
 relevance: "Gives the dates and legal descriptions of the adjoining 1888 homesteads of Gottlieb, David and Jakob Isaak in section 33 of T99N R59W, and of later grants under family names in McPherson and Mercer counties."
 transcription: "Abstracted with AI assistance from the BLM patent images, one row per patent, keeping only what was written into each printed form, and checked against the BLM index. Numbers are the final certificate and, for homestead and timber-culture entries, the application. Land is abbreviated (E½NE¼ = east half of the northeast quarter) and acreage given in figures. Brackets mark uncertain readings."
-note: "T99N R59W is Milltown Township; its rows come first. Grantees appear as the patents name them; the file does not establish which belong to the Isaak family. The 1880 Springfield patent to Johan Isaak was never signed, and BLM marks it cancelled. On certificate 3983 the claimant’s name could be Johana or Johann. BLM indexes Johana."
+note: "T99N R59W is Milltown Township; its rows come first. Grantees appear as the patents name them; the file does not establish which belong to the Isaak family. BLM marks two records cancelled: the 1880 Springfield patent to Johan Isaak, which was never signed, and Adam Sailer’s certificate 7418, which says it replaces a cancelled patent to “Adam Seiler.” On certificate 3983 the claimant’s name could be Johana or Johann. BLM indexes Johana."
 related:
   - "hutchinson-county-centennial-atlas-1989.md: maps the Hutchinson County parcels under their first owners’ names, without dates or document numbers."
 ---
@@ -73,6 +73,7 @@ related:
 | 23 Mar 1901 | Adam Sailer | Mercer Co., N.D. | Bismarck | Homestead 4751 / 8004 | T146N R86W §14 E½SW¼, E½NW¼ | 160 | [STA-ND1270__.145](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D10315019726972525514) |
 | 2 Dec 1901 | Salomon Isaak | Mercer Co., N.D. | Bismarck | Timber culture 1367 / 4327 | T145N R85W §6 E½SW¼, lot 6, lot 7 | 153.72 | [STA-ND1310__.261](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D12928121021501816916) |
 | 11 Oct 1902 | August Isaak, Junior | Mercer Co., N.D. | Bismarck | Homestead 5319 / 7883 | T145N R86W §30 E½SW¼, lot 3, lot 4 | 158.28 | [STA-ND1460__.033](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D14504912764825408237) |
+| 19 Nov 1906 | Adam Sailer | Mercer Co., N.D. | Bismarck | Cash 7418 | T146N R85W §18 lot 1 | 34.17 | [STA-ND2190__.235](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D5265607019023770279) |
 | 5 Apr 1907 | Adam Sailer | Mercer Co., N.D. | Bismarck | Cash 7507 | T145N R85W §12 SW¼SE¼ | 40 | [STA-ND2190__.369](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D13909746128670726592) |
 | 5 Apr 1907 | Adam Sailer | Mercer Co., N.D. | Bismarck | Cash 7508 | T145N R86W §4 SE¼SE¼ | 40 | [STA-ND2190__.370](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D8146054578806016721) |
 | 5 May 1910 | Dora Isaak | Mercer Co., N.D. | Bismarck | Homestead, serial NDBIS 0005692 | T145N R90W §26 N½SE¼, S½NE¼ | 160 | [SER-128351](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D4489186696680443603) |
