@@ -164,3 +164,95 @@ summary { padding: 12px 0 5px; cursor: pointer; font-weight: 600; font-size: 14p
   @keyframes reveal { from { opacity: .4; transform: translateY(6px); } }
 }
 .map-only #map, .map-only #actions button:first-child, .map-only #actions .primary { display: none; }
+
+/* The normal map has no controls or hints for this mode. */
+#experience:has(#ride:not([hidden])) > :not(#ride, #view) { display: none; }
+#ride {
+  --control: clamp(58px, 6vw, 76px);
+  --rim: #c99952;
+  position: fixed; inset: 0; pointer-events: none; user-select: none; -webkit-user-select: none;
+  background: linear-gradient(0deg, #15191454, transparent 24%);
+}
+#ride > * { position: absolute; }
+#ride button { pointer-events: auto; touch-action: none; -webkit-touch-callout: none; }
+#ride kbd { font: 11px system-ui; border: 1px solid; padding: 1px 4px; border-radius: 4px; opacity: .8; }
+#dismount, #ride-tools { top: var(--head); }
+#dismount { left: var(--gap); padding: 0 16px; }
+#ride-tools { right: var(--gap); display: flex; overflow: hidden; }
+#ride-tools button + button { border-left: 1px solid var(--line); }
+#sound[aria-pressed=true] { color: var(--ink); background: none; }
+#sound[aria-pressed=true] .muted, #sound[aria-pressed=false] .waves { display: none; }
+#route, #ride-message, #instruments { left: 50%; transform: translateX(-50%); text-align: center; }
+#route { top: calc(var(--head) + 7px); }
+#route span, #ride-message {
+  color: var(--paper); background: #142f2be6; border-radius: 18px; padding: 7px 16px;
+  font: 16px var(--serif); box-shadow: var(--shadow); display: block;
+}
+#ride-message { top: calc(var(--head) + 56px); font: 14px/1.4 system-ui; width: max-content; max-width: 94vw; }
+#ride-message:empty { display: none; }
+#play { display: flex; gap: 5px; left: 50%; transform: translateX(-50%); bottom: var(--foot); }
+#play button { font-size: 13px; border-radius: 12px; color: var(--paper); background: #142f2bee; border: 1px solid var(--rim); white-space: nowrap; }
+#play button:hover, #play button[aria-pressed=true] { color: var(--ink); background: #f2c786; }
+@media (max-width: 779px), (max-height: 559px) {
+  #play { bottom: auto; top: calc(var(--head) + 131px); }
+  #play button { min-height: 38px; padding: 0 9px; font-size: 12px; }
+  #play kbd { display: none; }
+}
+@media (max-height: 559px) and (orientation: landscape) {
+  #play { top: calc(var(--head) + 44px); }
+  #ride:has(#play:not([hidden])) #ride-message { display: none; }
+}
+#instruments, #pedals, #reins { bottom: var(--foot); }
+#instruments { display: grid; justify-items: center; gap: 6px; }
+#dial {
+  position: relative; width: 136px; aspect-ratio: 1; color: var(--paper);
+  border: 3px solid var(--rim); border-radius: 50%; font: 700 10px/1 system-ui;
+  background: radial-gradient(ellipse at 45% 23%, #315750, #142d29 66%, #051815);
+  box-shadow: inset 0 0 0 2px #523816, inset 0 0 0 3px #f8d08d, 0 2px 8px #21130475;
+}
+#dial svg { position: absolute; inset: 0; width: 100%; height: 100%; stroke-width: 1; stroke: #f6deb2; }
+#needle { fill: #ff7845; stroke: none; transform-origin: 60px 60px; }
+#speed { display: block; margin-top: 52%; font: 25px/1 var(--serif); font-variant-numeric: tabular-nums; }
+#dial span, #gear { text-transform: uppercase; letter-spacing: .12em; }
+#gear { margin-top: 6px; color: #f3ca86; }
+#reins, #pedals { display: flex; gap: 9px; align-items: end; }
+#reins { left: var(--gap); }
+#pedals { right: var(--gap); }
+#boost, [data-control] {
+  border: 1px solid #e5c184bb; color: var(--paper); background: #14332fea;
+  border-radius: 14px; box-shadow: 0 3px 0 #08201cc9, var(--shadow);
+}
+#boost { min-width: 114px; text-transform: uppercase; letter-spacing: .1em; font-size: 12px; border-radius: 22px; }
+[data-control] { width: var(--control); height: var(--control); flex-direction: column; font: 28px/1 system-ui; gap: 4px; }
+[data-control] span { font: 600 11px/1 system-ui; text-transform: uppercase; letter-spacing: .08em; }
+[data-control=go] { height: calc(var(--control) * 1.32); }
+#ride [data-control]:hover, #ride #boost:hover { background: #2f514a; }
+#ride [data-control].down, #ride #boost[aria-pressed=true] { background: #f2c786; color: #22271d; transform: translateY(2px); box-shadow: var(--shadow); }
+@media (pointer:coarse), (max-width:700px) {
+  #ride kbd { display: none; }
+}
+@media (max-width:600px), (max-height:540px) {
+  #ride { --control: clamp(44px, 14vw, 58px); }
+  #dial { width: 100px; font-size: 8px; }
+  #speed { font-size: 17px; margin-top: 51%; }
+  #gear { margin-top: 2px; }
+  #reins, #pedals { gap: 4px; }
+  #boost { min-width: 86px; padding: 0 8px; font-size: 11px; }
+  [data-control] { font-size: 23px; }
+  [data-control] span { font-size: 9px; }
+  #route { top: calc(var(--head) + 52px); width: max-content; }
+  #route span { font-size: 13px; }
+  #ride-message { top: calc(var(--head) + 88px); font-size: 12px; }
+}
+@media (max-height:540px) and (orientation:landscape) {
+  #route { top: calc(var(--head) + 7px); }
+  #ride-message { top: calc(var(--head) + 48px); }
+  #instruments { display: flex; align-items: end; gap: 10px; }
+  #dial { width: 94px; }
+}
+#experience:has(#ride:not([hidden])) #view:focus-visible { outline: none; }
+@media (min-width: 780px) and (min-height: 560px) {
+  #instruments { width: 100%; bottom: calc(var(--foot) + var(--control) * 1.32 + 15px); }
+  #dial { position: absolute; left: var(--gap); bottom: 0; }
+  #boost { position: absolute; right: var(--gap); bottom: 0; }
+}

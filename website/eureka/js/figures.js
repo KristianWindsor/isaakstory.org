@@ -22,7 +22,7 @@ export function loft(m, rings, sides, layer, c, ao = OWN, { across = null, tag =
   for (const [i, dir] of [[0, 1], [rings.length - 1, 0]]) { const o = first + i * q; for (let k = 1; k + 1 < sides; k++) dir ? m.t(o, o + k + 1, o + k) : m.t(o, o + k, o + k + 1); }
 }
 /** A mesher that also records how each vertex swings when the figure walks. */
-class Figure extends Mesher {
+export class Figure extends Mesher {
   constructor() { super(6000); this.gait = []; }
   v(...a) { const n = super.v(...a); return n; }
   fill() { while (this.gait.length < this.n * 3) this.gait.push(0, 0, 0); }
@@ -44,13 +44,37 @@ const OX = {
   neck: [[1.6, 4, 0.6, 0.95], [2.3, 4.25, 0.46, 0.75], [2.85, 4.4, 0.36, 0.5]], head: [[2.7, 4.75, 0.2, 0.2], [2.9, 4.6, 0.38, 0.38], [3.3, 4.15, 0.32, 0.36], [3.8, 3.6, 0.24, 0.24], [3.95, 3.45, 0.14, 0.12]],
   fore: [[1.4, 2.9, 0.32, 0.4], [1.4, 1.9, 0.2, 0.22], [1.4, 1.1, 0.13, 0.15], [1.42, 0.45, 0.14, 0.15], [1.5, 0.02, 0.21, 0.24]], hind: [[-2.1, 3.1, 0.38, 0.6], [-2.05, 2.1, 0.24, 0.3], [-2.3, 1.5, 0.15, 0.2], [-2.2, 0.6, 0.13, 0.15], [-2.1, 0.02, 0.21, 0.24]], tail: [[-2.85, 4.5, 0.06, 0.06], [-3.02, 3.6, 0.06, 0.06], [-3, 2, 0.14, 0.14], [-3, 1.6, 0.04, 0.04]],
 };
-function animal(m, ox, x, z, { yoke = false, phase = 0 } = {}) {
-  const K = ox ? OX : HORSE, at = (r, dz = 0) => r.map(([a, b, w, h]) => [a + x, b, z + dz, w, h]); loft(m, at(K.body), 10, P, HIDE); loft(m, at(K.neck), 8, P, HIDE); loft(m, at(K.head), 8, P, HIDE);
+function animal(m, ox, x, z, { yoke = false, phase = 0, saddle = false } = {}) {
+  if (!ox && m.unhitched?.has(z)) return;
+  const parts = m.parts = {};
+  const K = ox ? OX : HORSE, at = (r, dz = 0) => r.map(([a, b, w, h]) => [a + x, b, z + dz, w, h]); loft(m, at(K.body), 10, P, HIDE);
+  parts.neck = m.n;
+  loft(m, at(K.neck), 8, P, HIDE); loft(m, at(K.head), 8, P, HIDE);
+  parts.tail = m.n;
   loft(m, at(K.tail), 5, P, ox ? HIDE : MANE, ox ? OWN : KEEP);
-  [[K.fore, 0.42, 0], [K.fore, -0.42, 1], [K.hind, 0.44, 1], [K.hind, -0.44, 0]].forEach(([r, dz, ph]) => { const low = r.length - 2; loft(m, at(r.slice(0, low + 1), dz), 6, P, HIDE, OWN, { tag: [1, 3.4, ph + phase] }); loft(m, at(r.slice(low), dz), 6, P, HOOF, KEEP, { tag: [1, 3.4, ph + phase] }); });
+  parts.legs = [];
+  [[K.fore, 0.42, 0], [K.fore, -0.42, 1], [K.hind, 0.44, 1], [K.hind, -0.44, 0]].forEach(([r, dz, ph]) => { parts.legs.push(m.n); const low = r.length - 2; loft(m, at(r.slice(0, low + 1), dz), 6, P, HIDE, OWN, { tag: [1, 3.4, ph + phase] }); loft(m, at(r.slice(low), dz), 6, P, HOOF, KEEP, { tag: [1, 3.4, ph + phase] }); });
+  parts.ears = m.n;
   if (ox) { for (const s of [-1, 1]) loft(m, [[x + 2.8, 4.85, z + s * 0.3, 0.09], [x + 2.85, 5, z + s * 0.75, 0.075], [x + 3.05, 5.35, z + s * 0.95, 0.03]], 5, P, rgb(0xd8ccb0), KEEP, { across: [1, 0, 0] }); if (yoke) return; return; }
   for (const s of [-1, 1]) loft(m, [[x + 2.62, 6.7, z + s * 0.14, 0.07, 0.09], [x + 2.6, 7.02, z + s * 0.17, 0.015, 0.02]], 4, P, HIDE, OWN, { across: [0, 0, 1] });
   loft(m, [[x + 1.35, 5.5, z, 0.05, 0.12], [x + 1.75, 5.95, z, 0.06, 0.18], [x + 2.3, 6.5, z, 0.06, 0.16], [x + 2.62, 6.82, z, 0.04, 0.05]], 4, P, MANE, KEEP);
+  // Bridle, eyes and browband
+  for (const side of [-1, 1]) {
+    const cheek = z + side * .29;
+    loft(m, [[x + 2.98, 6.24, cheek, .08], [x + 3.05, 6.25, cheek, .06]], 6, P, MANE, KEEP);
+    bar(m, [x + 2.59, 6.68, cheek], [x + 3.57, 5.23, z + side * .22], .055, LEATHER);
+  }
+  bar(m, [x + 3.67, 5.61, z - .22], [x + 3.67, 5.61, z + .22], .075, LEATHER);
+  parts.back = m.n;
+  if (saddle) {
+    loft(m, [[x - 1.26, 4.85, z, .82, .3], [x - .92, 4.95, z, .94, .36],
+      [x + .1, 4.85, z, .9, .31], [x + .68, 5.04, z, .78, .36]], 10, P, LEATHER, KEEP);
+    for (const side of [-1, 1]) {
+      bar(m, [x - .4, 4.95, z + side * .74], [x + .06, 3.15, z + side * 1.1], .12, LEATHER);
+      bar(m, [x - .2, 3.15, z + side * 1.1], [x + .35, 3.15, z + side * 1.1], .09, IRONWORK);
+    }
+    return;
+  }
   // harness: collar, back strap, traces
   loft(m, [[x + 1.28, 4.42, z, 0.62, 1.14], [x + 1.42, 4.5, z, 0.8, 1.22], [x + 1.56, 4.58, z, 0.62, 1.1]], 10, P, LEATHER, KEEP);
   for (const s of [-1, 1]) { bar(m, [x + 1.4, 4.15, z + s * 0.92], [x - 2.7, 3.5, z + s * 0.95], 0.09, LEATHER, 0.13); bar(m, [x + 0.1, 4.96, z + s * 0.12], [x + 0.1, 3.6, z + s * 0.97], 0.1, LEATHER, 0.05); } bar(m, [x + 1.3, 5.2, z], [x - 2.4, 4.95, z], 0.12, LEATHER, 0.05);
@@ -65,14 +89,28 @@ function wheel(m, r, z, { spokes = 12, wide = 0.2, tyre = IRONWORK, wood = WOOD,
 }
 
 /** Someone in everyday clothes of the time. coat is tinted per person. */
-export function person(m, x, y, z, { woman = false, child = false, seated = false, turn = 0, hat = 0, tint = OWN, phase = 0 } = {}) {
+export function person(m, x, y, z, { woman = false, child = false, seated = false, riding = false, alarmed = false, turn = 0, hat = 0, tint = OWN, phase = 0 } = {}) {
   const k = child ? 0.68 : woman ? 0.94 : 1, first = m.n, c = HIDE, dk = rgb(0x2f2b28), R = (r) => r.map(([a, b, d, w, h]) => [a * k, b * k, d * k, w * k, (h ?? w) * k]);
-  if (seated) { for (const s of [-1, 1]) { loft(m, R([[0, 0.25, s * 0.3, 0.28], [1.4, 0.35, s * 0.32, 0.24], [1.5, 0.3, s * 0.32, 0.2], [1.55, -1.3, s * 0.32, 0.17]]), 6, P, dk, KEEP); } }
+  if (riding) {
+    for (const s of [-1, 1]) {
+      loft(m, [[0, .25, s * .3, .31], [.28, .02, s * .83, .26], [.74, -.62, s * 1.06, .22],
+        [.42, -1.1, s * 1.13, .18], [.33, -1.87, s * 1.1, .14]], 8, P, dk, KEEP);
+      loft(m, [[.19, -1.85, s * 1.1, .18], [.43, -1.89, s * 1.1, .18],
+        [.88, -1.88, s * 1.1, .12]], 7, P, LEATHER, KEEP);
+    }
+  } else if (seated) { for (const s of [-1, 1]) { loft(m, R([[0, 0.25, s * 0.3, 0.28], [1.4, 0.35, s * 0.32, 0.24], [1.5, 0.3, s * 0.32, 0.2], [1.55, -1.3, s * 0.32, 0.17]]), 6, P, dk, KEEP); } }
   else if (woman) loft(m, R([[0, 0.02, 0, 1.02, 0.98], [0, 0.5, 0, 0.95, 0.9], [0, 1.7, 0, 0.7, 0.64], [0, 2.9, 0, 0.5, 0.42], [0, 3.45, 0, 0.42, 0.32]]), 12, P, rgb(0x4a4048), KEEP);
   else for (const s of [-1, 1]) { loft(m, R([[0, 2.9, s * 0.27, 0.27, 0.3], [0, 1.6, s * 0.28, 0.21, 0.23], [0, 0.3, s * 0.3, 0.17, 0.19]]), 7, P, dk, KEEP, { tag: [0.8, 2.9 * k, (s > 0 ? 1 : 0) + phase] }); loft(m, R([[-0.12, 0.3, s * 0.3, 0.16, 0.14], [0.05, 0.12, s * 0.3, 0.17, 0.14], [0.45, 0.06, s * 0.32, 0.15, 0.1], [0.55, 0.05, s * 0.32, 0.05, 0.05]]), 6, P, HOOF, KEEP, { tag: [0.8, 2.9 * k, (s > 0 ? 1 : 0) + phase] }); }
   const b = seated ? -2.75 : 0, coat = woman ? [[0, 3.1, 0, 0.62, 0.5], [0, 3.5, 0, 0.47, 0.36], [0, 4.1, 0, 0.6, 0.45], [0, 4.6, 0, 0.66, 0.4], [0, 4.86, 0, 0.36, 0.28], [0, 4.95, 0, 0.15, 0.16]] : [[0, 2.45, 0, 0.6, 0.44], [0, 3.2, 0, 0.55, 0.4], [0, 4, 0, 0.66, 0.44], [0, 4.6, 0, 0.7, 0.38], [0, 4.86, 0, 0.42, 0.28], [0, 4.98, 0, 0.17, 0.17]];
   loft(m, R(coat.map((r) => [r[0], r[1] + b, r[2], r[3], r[4]])), 10, P, c, tint);
-  for (const s of [-1, 1]) { const f = seated ? 0.8 : 0.12, tag = seated ? null : [0.45, 4.6 * k, (s > 0 ? 0 : 1) + phase]; loft(m, R([[0, 4.62 + b, s * 0.68, 0.17, 0.19], [seated ? 0.15 : -0.05, 3.75 + b, s * 0.82, 0.15, 0.17], [f, 2.95 + b, s * (seated ? 0.55 : 0.78), 0.11, 0.12]]), 6, P, c, tint, { tag }); loft(m, R([[f, 2.95 + b, s * (seated ? 0.55 : 0.78), 0.1], [f + 0.06, 2.65 + b, s * (seated ? 0.5 : 0.78), 0.05]]), 5, P, SKIN, KEEP, { tag }); }
+  if (alarmed) {
+    for (const s of [-1, 1]) {
+      const tag = [.52, 6.35, s > 0 ? 0 : 1];
+      loft(m, R([[0, 4.58, s * .56, .19], [.2, 5.12, s * 1.18, .17],
+        [.02, 5.98, s * 1.41, .12]]), 7, P, c, tint, { tag });
+      loft(m, R([[.02, 5.98, s * 1.41, .14], [.04, 6.26, s * 1.45, .1]]), 6, P, SKIN, KEEP, { tag });
+    }
+  } else for (const s of [-1, 1]) { const f = riding ? 1.15 : seated ? 1.28 : 0.12, tag = seated ? null : [0.45, 4.6 * k, (s > 0 ? 0 : 1) + phase]; loft(m, R([[0, 4.62 + b, s * 0.68, 0.17, 0.19], [seated ? 0.15 : -0.05, 3.75 + b, s * 0.82, 0.15, 0.17], [f, (seated ? 3.69 : 2.95) + b, s * (seated ? 0.46 : 0.78), 0.11, 0.12]]), 6, P, c, tint, { tag }); loft(m, R([[f, (seated ? 3.69 : 2.95) + b, s * (seated ? 0.46 : 0.78), 0.1], [f + (seated ? .2 : .06), (seated ? 3.66 : 2.65) + b, s * (seated ? 0.5 : 0.78), 0.05]]), 5, P, SKIN, KEEP, { tag }); }
   loft(m, R([[0, 4.92 + b, 0, 0.16], [0.02, 5.1 + b, 0, 0.17], [0.05, 5.2 + b, 0, 0.26, 0.29], [0.05, 5.45 + b, 0, 0.31, 0.35], [0.02, 5.68 + b, 0, 0.27, 0.31], [0, 5.8 + b, 0, 0.1, 0.12]]), 9, P, SKIN, KEEP);
   if (woman) loft(m, R([[-0.08, 5 + b, 0, 0.3, 0.32], [-0.1, 5.3 + b, 0, 0.37, 0.36], [-0.06, 5.62 + b, 0, 0.34, 0.36], [-0.04, 5.86 + b, 0, 0.13, 0.15]]), 9, P, hat ? rgb(0x5c4a3c) : rgb(0x39363a), KEEP);
   else { const h = hat ? rgb(0x2b2725) : rgb(0x6b5a46); loft(m, R([[0, 5.6 + b, 0, hat ? 0.52 : 0.62, hat ? 0.58 : 0.68], [0, 5.64 + b, 0, hat ? 0.52 : 0.62, hat ? 0.58 : 0.68], [0, 5.66 + b, 0, 0.33, 0.37], [0, 6.05 + b, 0, 0.3, 0.33], [0, 6.12 + b, 0, 0.16, 0.18]]), 10, P, h, KEEP); }
@@ -106,7 +144,7 @@ function auto(m) {
   const b = rgb(0x1e1d1e), glossy = P;
   loft(m, [[-4.7, 2.7, 0, 1.6, 0.5], [-4.6, 2.75, 0, 1.95, 0.85], [-3, 2.8, 0, 2.05, 0.98], [0, 2.8, 0, 2.05, 0.95], [1.6, 2.8, 0, 1.9, 0.92], [2.4, 2.85, 0, 1.35, 0.9]], 14, glossy, b, KEEP); // tub
   loft(m, [[2.3, 2.85, 0, 1.15, 0.92], [3.6, 2.85, 0, 1, 0.86], [4.95, 2.8, 0, 0.95, 0.84]], 12, glossy, b, KEEP); box(m, 4.9, 5.1, 1.9, 3.75, -0.98, 0.98, P, rgb(0x3a3734)); box(m, 5.1, 5.13, 2.05, 3.55, -0.84, 0.84, P, rgb(0x55504a));
-  box(m, -4.4, 2.2, 3.5, 3.62, -1.55, 1.55, P, rgb(0x2a2422)); for (const x of [-3.6, -0.4]) { loft(m, [[x, 3.75, -1.6, 0.8, 0.35], [x, 3.75, 1.6, 0.8, 0.35]], 7, P, rgb(0x342b28), KEEP, { across: [1, 0, 0] }); bar(m, [x - 0.75, 3.7, 0], [x - 1, 5, 0], 3.3, rgb(0x342b28), 0.4); }
+  box(m, -4.4, 2.2, 3.5, 3.62, -1.55, 1.55, P, rgb(0x2a2422)); for (const x of [-3.6, -0.4]) { loft(m, [[x, 3.75, -1.6, 0.8, 0.35], [x, 3.75, 1.6, 0.8, 0.35]], 7, P, rgb(0x342b28), KEEP, { across: [1, 0, 0] }); box(m, x - 1, x - .7, 3.64, 4.83, -1.65, 1.65, P, rgb(0x342b28)); }
   for (const s of [-1, 1]) { // fenders, running board, lamps
     const f = [[-5.6, 2.1], [-5, 2.95], [-4, 3.2], [-3, 2.9], [-2.4, 1.5], [2, 1.5], [2.9, 2.7], [3.8, 3.15], [4.8, 3], [5.6, 2.3]]; for (let i = 0; i + 1 < f.length; i++) bar(m, [f[i][0], f[i][1], s * 2.35], [f[i + 1][0], f[i + 1][1], s * 2.35], 0.95, b, 0.08);
     loft(m, [[4.75, 3.2, s * 1.35, 0.2, 0.2], [5.05, 3.2, s * 1.35, 0.42, 0.42], [5.35, 3.2, s * 1.35, 0.42, 0.42]], 10, P, rgb(0x5d564b), KEEP, { across: [0, 0, 1] }); loft(m, [[5.35, 3.2, s * 1.35, 0.37, 0.37], [5.37, 3.2, s * 1.35, 0.37, 0.37]], 10, P, rgb(0xd9d4c4), KEEP, { across: [0, 0, 1] });
@@ -114,7 +152,39 @@ function auto(m) {
   }
   for (const h of [3.75, 4.7, 5.68]) bar(m, [2.05 - (h - 3.7) * 0.075, h, -1.75], [2.05 - (h - 3.7) * 0.075, h, 1.75], 0.09, IRONWORK); // windscreen frame
   { const r = [[-5, 6.05], [-4.6, 6.35], [-2, 6.55], [0.6, 6.5], [1.3, 6.3]], uv = [[0, 0], [1, 0], [1, 1], [0, 1]]; for (let i = 0; i + 1 < r.length; i++) { const [a, p] = r[i], [c, q] = r[i + 1], f = [[a, p, 1.95], [c, q, 1.95], [c, q, -1.95], [a, p, -1.95]]; m.face(f, uv, P, rgb(0x2c2a28), KEEP); m.face(f.map(([u, v, w]) => [u, v - 0.06, w]).reverse(), uv, P, rgb(0x4a443c), KEEP); for (const s of [-1.95, 1.95]) { const g = [[a, p - 0.35, s], [c, q - 0.35, s], [c, q, s], [a, p, s]]; m.face(g, uv, P, rgb(0x2c2a28), KEEP); m.face(g.slice().reverse(), uv, P, rgb(0x2c2a28), KEEP); } } }
-  loft(m, [[1.15, 4.15, -0.9, 0.62, 0.62], [1.2, 4.2, -0.9, 0.62, 0.62]], 12, P, rgb(0x3a2a1e), KEEP, { across: [0, 0, 1] }); bar(m, [-3.6, 1.3, 0], [4, 1.3, 0], 0.4, IRONWORK, 0.3);
+  // Rear axle, differential, canvas back with a narrow window and a spare.
+  for (const axle of [-4.15, 4.15]) bar(m, [axle, 1.25, -2.34], [axle, 1.25, 2.34], .19, IRONWORK);
+  loft(m, [[-4.15, 1.25, -.52, .13], [-4.15, 1.25, -.22, .4], [-4.15, 1.25, .22, .4],
+    [-4.15, 1.25, .52, .13]], 10, P, IRONWORK, KEEP, { across: [1, 0, 0] });
+  box(m, -4.92, -4.68, 3.14, 4.87, -1.86, 1.86, P, rgb(0x302e2c));
+  box(m, -4.92, -4.68, 5.62, 6.07, -1.86, 1.86, P, rgb(0x302e2c));
+  for (const s of [-1, 1]) {
+    box(m, -4.92, -4.68, 4.87, 5.62, s * 1.5 - .36, s * 1.5 + .36, P, rgb(0x302e2c));
+    loft(m, [[-5.46, 2.63, s * 1.69, .17], [-5.14, 2.63, s * 1.69, .22]],
+      10, P, rgb(0xb88a45), KEEP);
+    loft(m, [[-5.49, 2.63, s * 1.69, .14], [-5.46, 2.63, s * 1.69, .14]],
+      10, P, rgb(0x970e08), KEEP);
+  }
+  bar(m, [-5.57, 1.32, -2.32], [-5.57, 1.32, 2.32], .13, rgb(0x79746a), .19);
+  const first = m.n;
+  wheel(m, 1.25, 0, { y: 0, wide: .34, tyre: rgb(0xb9b2a4), wood: rgb(0x493b2d) });
+  for (let i = first; i < m.n; i++) {
+    const j = i * 3, k = i * 4, x = m.pos[j], nx = m.nor[k];
+    m.pos[j] = -5.18 - m.pos[j + 2];
+    m.pos[j + 1] += 3.17;
+    m.pos[j + 2] = x;
+    m.nor[k] = -m.nor[k + 2];
+    m.nor[k + 2] = nx;
+  }
+  // Wooden dash and brass instrument bezels behind the windscreen.
+  box(m, 1.74, 2.08, 3.44, 4.1, -1.75, 1.75, L.plank, WOOD);
+  for (const [z, r] of [[-.15, .26], [.51, .17], [.98, .13]]) {
+    loft(m, [[1.71, 3.82, z, r], [1.75, 3.82, z, r]], 14, P, rgb(0xbc9352), KEEP);
+    loft(m, [[1.69, 3.82, z, r * .82], [1.71, 3.82, z, r * .82]], 14, P, MANE, KEEP);
+    bar(m, [1.68, 3.82, z], [1.68, 3.82 + r * .55, z - r * .5], .022, HIDE);
+  }
+  bar(m, [1.12, 4.12, -.87], [1.65, 3.44, -.87], .13, IRONWORK);
+  bar(m, [-3.6, 1.3, 0], [4, 1.3, 0], 0.4, IRONWORK, 0.3);
 }
 
 const RAIL_RED = rgb(0x7a3f30), RAIL_IRON = rgb(0x2a2827);
@@ -151,18 +221,20 @@ function engine(m) {
 }
 
 const TEAM = 9.4;
+const pair = [[TEAM, 1.55], [TEAM, -1.55]];
 /** Ready-made rigs. `wheels` lists the wheels that turn when the rig moves: [x, radius]. */
 export const RIGS = {
-  grain: { build(m) { wagon(m, { load: 'sacks', seed: 'a' }); fixed(m, 0); animal(m, false, TEAM, 1.55); animal(m, false, TEAM, -1.55, { phase: 0.4 }); person(m, 3, 6.6, 0.6, { seated: true, tint: KEEP }); }, wheels: [[3.3, 1.9], [-3.4, 2.2]], track: 2.45, long: 20 },
+  saddle: { horses: [[0, 0]], build(m) { animal(m, false, 0, 0, { saddle: true }); }, wheels: [], long: 7 },
+  grain: { horses: pair, build(m) { wagon(m, { load: 'sacks', seed: 'a' }); fixed(m, 0); animal(m, false, TEAM, 1.55); animal(m, false, TEAM, -1.55, { phase: 0.4 }); person(m, 3, 6.6, 0.6, { seated: true, tint: KEEP }); }, wheels: [[3.3, 1.9], [-3.4, 2.2]], track: 2.45, long: 20 },
   heaped: { build(m) { wagon(m, { load: 'sacks', seed: 'k' }); fixed(m, 0); animal(m, true, TEAM - 0.4, 1.6); animal(m, true, TEAM - 0.4, -1.6, { phase: 0.5 }); person(m, 9, 0, 4.4, { hat: 0, tint: KEEP, turn: -0.4 }); }, wheels: [[3.3, 1.9], [-3.4, 2.2]], track: 2.45, long: 20 },
-  empty: { build(m) { wagon(m, { load: 'none' }); fixed(m, 0); animal(m, false, TEAM, 1.55); animal(m, false, TEAM, -1.55, { phase: 0.3 }); person(m, 3, 6.6, -0.5, { seated: true, hat: 1, tint: KEEP }); }, wheels: [[3.3, 1.9], [-3.4, 2.2]], track: 2.45, long: 20 },
-  sled: { build(m) { wagon(m, { load: 'none', sled: true }); fixed(m, 0); animal(m, false, TEAM, 1.55); animal(m, false, TEAM, -1.55, { phase: 0.4 }); person(m, 3, 5.35, 0.5, { seated: true, hat: 1, tint: KEEP }); person(m, 3, 5.35, -0.6, { seated: true, woman: true, tint: KEEP }); }, wheels: [], track: 2.45, long: 20 },
-  buggy: { build(m) { buggy(m); fixed(m, 0); animal(m, false, 6.4, 0); }, wheels: [[2.3, 1.85], [-2.3, 2.05]], track: 2.2, long: 13 },
+  empty: { horses: pair, build(m) { wagon(m, { load: 'none' }); fixed(m, 0); animal(m, false, TEAM, 1.55); animal(m, false, TEAM, -1.55, { phase: 0.3 }); person(m, 3, 6.6, -0.5, { seated: true, hat: 1, tint: KEEP }); }, wheels: [[3.3, 1.9], [-3.4, 2.2]], track: 2.45, long: 20 },
+  sled: { horses: pair, build(m) { wagon(m, { load: 'none', sled: true }); fixed(m, 0); animal(m, false, TEAM, 1.55); animal(m, false, TEAM, -1.55, { phase: 0.4 }); person(m, 3, 5.35, 0.5, { seated: true, hat: 1, tint: KEEP }); person(m, 3, 5.35, -0.6, { seated: true, woman: true, tint: KEEP }); }, wheels: [], track: 2.45, long: 20 },
+  buggy: { horses: [[6.4, 0]], build(m) { buggy(m); fixed(m, 0); animal(m, false, 6.4, 0); }, wheels: [[2.3, 1.85], [-2.3, 2.05]], track: 2.2, long: 13 },
   auto: { build(m) { auto(m); fixed(m, 0); }, wheels: [[4.15, 1.25], [-4.15, 1.25]], track: 2.34, long: 11, rubber: true },
   boxcar: { build(m) { boxcar(m); }, wheels: [], long: 34 }, coach: { build(m) { coach(m); }, wheels: [], long: 52 }, engine: { build(m) { engine(m); }, wheels: [], long: 54 },
   man: { build(m) { person(m, 0, 0, 0, { hat: 1 }); }, wheels: [], long: 1 }, farmer: { build(m) { person(m, 0, 0, 0, { hat: 0 }); }, wheels: [], long: 1 }, woman: { build(m) { person(m, 0, 0, 0, { woman: true }); }, wheels: [], long: 1 }, child: { build(m) { person(m, 0, 0, 0, { child: true, hat: 0 }); }, wheels: [], long: 1 },
 };
-export function figure(name, still = true) {
-  const m = new Figure(), r = RIGS[name]; r.build(m); m.fill(); if (still) for (const [x, q] of r.wheels) for (const s of [-1, 1]) { wheel(m, q, s * r.track, r.rubber ? { x, spokes: 12, wide: 0.34, tyre: rgb(0xb9b2a4), wood: rgb(0x2b2a29) } : { x }); m.fill(); } return m;
+export function figure(name, still = true, unhitched) {
+  const m = new Figure(), r = RIGS[name]; m.unhitched = unhitched; r.build(m); m.fill(); if (still) for (const [x, q] of r.wheels) for (const s of [-1, 1]) { wheel(m, q, s * r.track, r.rubber ? { x, spokes: 12, wide: 0.34, tyre: rgb(0xb9b2a4), wood: rgb(0x2b2a29) } : { x }); m.fill(); } return m;
 }
 export function wheelFigure(rubber) { const m = new Figure(); wheel(m, 1, 0, rubber ? { spokes: 12, wide: 0.27, tyre: rgb(0xb9b2a4), wood: rgb(0x2b2a29), y: 0 } : { wide: 0.1, y: 0 }); m.fill(); return m; }

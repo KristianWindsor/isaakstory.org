@@ -20,8 +20,13 @@ const dummy = new THREE.Object3D(), M = new THREE.Matrix4(), Q = new THREE.Matri
 export class Life extends THREE.Group {
   constructor(survey, town, terrain, builtTown, skins, { density = 1 } = {}) {
     super(); const day = DAYS[survey.year]; Object.assign(this, { survey, terrain, site: builtTown.site, day, density });
+    this.town = builtTown;
     this.rnd = seeded('life' + survey.year); this.placed = []; this.lists = new Map(); this.movers = []; this.state = stateTexture(0);
     this.signs = new Signs(512); this.material = new TownMaterial(skins, this.state, this.signs.texture, true); this.plain = new TownMaterial(skins, this.state, this.signs.texture);
+    // Leave a ride at the Main Street curb in every survey. Like the rest
+    // of the traffic these are illustrative, independent of the traced plans.
+    this.put(survey.year >= 1913 ? 'auto' : 'saddle', -55, -31, Math.cos(.105), Math.sin(.105), { color: 0x995435 });
+    this.put('saddle', 63, 31, -1, 0, { color: 0x75422c });
     this.market(day); this.streets(day); this.railway(day); this.crowd(day); this.traffic(day, town);
     const extra = new Mesher(12000); this.poles(extra, survey, town); this.trees(extra, town); if (extra.m) { const mesh = new THREE.Mesh(extra.geometry(), this.plain); mesh.castShadow = mesh.receiveShadow = true; this.add(mesh); }
     this.signs.texture.needsUpdate = true; this.build(); this.smoke = new Smoke(this.stacks(builtTown, day)); this.add(this.smoke);
@@ -78,9 +83,25 @@ export class Life extends THREE.Group {
   build() {
     const color = (hex, v) => C.set(hex).multiplyScalar(v), stride = (g, list) => g.setAttribute('stride', new THREE.InstancedBufferAttribute(new Float32Array(list), 2));
     this.people = [];
-    const instanced = (name, list, still, moving) => { const m = figure(name, still), g = m.geometry(); g.setAttribute('gait', new THREE.BufferAttribute(new Float32Array(m.gait.slice(0, m.n * 3)), 3)); stride(g, list.flatMap((q) => (moving ? [q.name === 'auto' ? 0 : q.name === 'buggy' ? 8 : 5.6, this.rnd() * 6] : [0, 0]))); const mesh = new THREE.InstancedMesh(g, this.material, list.length); mesh.castShadow = !moving; mesh.receiveShadow = true; mesh.frustumCulled = false; list.forEach((q, i) => mesh.setColorAt(i, color(q.own, this.rnd.range(0.88, 1.12)))); this.add(mesh); if (/^(man|farmer|woman|child)$/.test(name)) this.people.push(mesh); return mesh; };
+    const instanced = (name, list, still, moving) => {
+      const m = figure(name, still), g = m.geometry();
+      g.setAttribute('gait', new THREE.BufferAttribute(new Float32Array(m.gait.slice(0, m.n * 3)), 3));
+      stride(g, list.flatMap(q => moving ? [q.name === 'auto' ? 0 : q.name === 'buggy' ? 8 : 5.6, this.rnd() * 6] : [0, 0]));
+      const mesh = new THREE.InstancedMesh(g, this.material, list.length);
+      mesh.castShadow = !moving;
+      mesh.receiveShadow = true;
+      mesh.frustumCulled = false;
+      list.forEach((q, i) => {
+        mesh.setColorAt(i, color(q.own, this.rnd.range(0.88, 1.12)));
+        Object.assign(q, { name, mesh, index: i });
+      });
+      this.add(mesh);
+      if (/^(man|farmer|woman|child)$/.test(name)) this.people.push(mesh);
+      return mesh;
+    };
     for (const [name, list] of this.lists) { const mesh = instanced(name, list, true, false); list.forEach((q, i) => mesh.setMatrixAt(i, this.pose(q.x, q.z, q.dx, q.dz, RIGS[name].long, q.lift, /^(man|farmer|woman|child)$/.test(name) ? this.rnd.range(0.94, 1.05) : 1))); }
     const kinds = [...new Set(this.movers.map((q) => q.name))]; this.fleet = kinds.map((name) => { const list = this.movers.filter((q) => q.name === name); return { name, list, mesh: instanced(name, list, false, true), rubber: RIGS[name].rubber }; });
+    this.actors = [...this.lists.values()].flat().concat(this.movers);
     this.wheels = [false, true].map((rubber) => { const list = this.movers.filter((q) => !!RIGS[q.name].rubber === rubber && RIGS[q.name].wheels.length); if (!list.length) return null; const m = wheelFigure(rubber), g = m.geometry(); g.setAttribute('gait', new THREE.BufferAttribute(new Float32Array(m.n * 3), 3)); stride(g, new Array(list.length * 8).fill(0)); const mesh = new THREE.InstancedMesh(g, this.material, list.length * 4); for (let i = 0; i < list.length * 4; i++) mesh.setColorAt(i, C.set(0xffffff)); mesh.frustumCulled = false; mesh.receiveShadow = true; this.add(mesh); return { mesh, list }; }).filter(Boolean);
     // soft shadows under whatever moves; standing things are in the shadow map
     const g = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2); this.blobs = new THREE.InstancedMesh(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4, vertexShader: 'varying vec2 vUv; void main() { vUv = uv * 2.0 - 1.0; gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4( position, 1.0 ); }', fragmentShader: 'varying vec2 vUv; void main() { vec2 q = abs( vUv ); float d = length( max( q - 0.35, 0.0 ) ) / 0.65; gl_FragColor = vec4( 0.05, 0.05, 0.08, 0.5 * ( 1.0 - smoothstep( 0.0, 1.0, d ) ) ); }' }), this.movers.length); this.blobs.frustumCulled = false; this.add(this.blobs); this.update(0, 0);
@@ -88,7 +109,28 @@ export class Life extends THREE.Group {
   pose(x, z, dx, dz, long, lift = 0, scale = 1) { const a = this.h(x + (dx * long) / 3, z + (dz * long) / 3), b = this.h(x - (dx * long) / 3, z - (dz * long) / 3); dummy.position.set(x, this.h(x, z) + lift, z); dummy.rotation.set(0, Math.atan2(-dz, dx), long > 3 ? Math.atan2(a - b, (long * 2) / 3) : 0, 'YZX'); dummy.scale.setScalar(scale); dummy.updateMatrix(); return dummy.matrix; }
   where(q, s) { s = ((s % q.total) + q.total) % q.total; let i = 1; while (q.ds[i] < s) i++; const t = (s - q.ds[i - 1]) / (q.ds[i] - q.ds[i - 1] || 1), a = q.path[i - 1], b = q.path[i]; return [lerp(a[0], b[0], t), lerp(a[1], b[1], t)]; }
   update(dt, high) {
-    let k = 0; for (const f of this.fleet) { f.list.forEach((q, i) => { q.s += q.speed * dt; const r = RIGS[q.name], front = this.where(q, q.s + r.long * 0.4), back = this.where(q, q.s - r.long * 0.25), l = Math.hypot(front[0] - back[0], front[1] - back[1]) || 1, dx = (front[0] - back[0]) / l, dz = (front[1] - back[1]) / l, [x, z] = this.where(q, q.s); q.m = this.pose(x, z, dx, dz, r.long).clone(); f.mesh.setMatrixAt(i, q.m); const off = r.long > 12 ? 3.5 : 0; dummy.position.set(x + dx * off - air.uSun.value.x * 2.4, this.h(x, z) + 0.22, z + dz * off - air.uSun.value.z * 2.4); dummy.scale.set(r.long + 5, 1, 8.5); dummy.updateMatrix(); this.blobs.setMatrixAt(k++, dummy.matrix); }); f.mesh.instanceMatrix.needsUpdate = true; }
+    let k = 0;
+    for (const f of this.fleet) {
+      f.list.forEach((q, i) => {
+        if (q.claimed) {
+          this.blobs.setMatrixAt(k++, q.m);
+          return;
+        }
+        if (!q.waiting) q.s += q.speed * dt;
+        const r = RIGS[q.name], front = this.where(q, q.s + r.long * .4), back = this.where(q, q.s - r.long * .25);
+        const l = Math.hypot(front[0] - back[0], front[1] - back[1]) || 1;
+        const dx = (front[0] - back[0]) / l, dz = (front[1] - back[1]) / l, [x, z] = this.where(q, q.s);
+        Object.assign(q, { x, z, dx, dz });
+        q.m = this.pose(x, z, dx, dz, r.long).clone();
+        f.mesh.setMatrixAt(i, q.m);
+        const off = r.long > 12 ? 3.5 : 0;
+        dummy.position.set(x + dx * off - air.uSun.value.x * 2.4, this.h(x, z) + .22, z + dz * off - air.uSun.value.z * 2.4);
+        dummy.scale.set(r.long + 5, 1, 8.5);
+        dummy.updateMatrix();
+        this.blobs.setMatrixAt(k++, dummy.matrix);
+      });
+      f.mesh.instanceMatrix.needsUpdate = true;
+    }
     this.blobs.instanceMatrix.needsUpdate = true;
     for (const w of this.wheels) { let i = 0; for (const q of w.list) for (const [x, r] of RIGS[q.name].wheels) for (const s of [-1, 1]) { M.makeRotationZ(-q.s / r).premultiply(Q.makeTranslation(x, r, s * RIGS[q.name].track)).scale(dummy.scale.set(r, r, 1)); w.mesh.setMatrixAt(i++, M.premultiply(q.m)); } w.mesh.instanceMatrix.needsUpdate = true; }
     for (const p of this.people) p.visible = high < 1100;

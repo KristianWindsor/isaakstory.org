@@ -54,6 +54,15 @@ check_redirect novel novel/
 [[ $(curl -fsS "$url/eureka/") == "$(cat website/eureka/index.html)" ]] || fail "/eureka/ isn't served"
 check_redirect eureka eureka/
 php scripts/check-eureka.php
+if command -v deno >/dev/null; then
+    deno run --no-config --no-lock scripts/check-rides.mjs
+elif command -v node >/dev/null && [[ $(node -p 'parseInt(process.versions.node)') -ge 23 ]]; then
+    node scripts/check-rides.mjs
+elif command -v node >/dev/null && node --experimental-default-type=module --version >/dev/null 2>&1; then
+    node --experimental-default-type=module scripts/check-rides.mjs
+else
+    echo "Skipping ride motion tests (requires Deno or Node with ES module support)"
+fi
 for file in website/eureka/{js/*.js,data/*.json,vendor/*.js}; do
     curl --compressed -fsS "$url/${file#website/}" | cmp -s - "$file" || fail "incorrect response for $file"
 done
