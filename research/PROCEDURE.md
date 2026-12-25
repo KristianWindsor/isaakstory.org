@@ -1,16 +1,21 @@
 # Research procedure
 
-Apply the [evidence rules](AGENTS.md#using-the-research-evidence-rules) throughout. Paths in commands start at the repository root.
+Read [the evidence and source rules](AGENTS.md) first. Paths in commands start at the repository root.
 
 A **dossier** is the working memory for a subject. A researcher starting with a fresh context should be able to find the strongest evidence, understand how we reached a conclusion and continue an unfinished search. Keep the opening short. The rest can run as long as the research warrants. Rough notes, tables, calculations and partial answers are welcome. Put the same care into citations and uncertainty throughout.
 
 ## 1. Decide what to deliver
 
-Follow the [repository workflow](../AGENTS.md#workflow) to decide whether to save the work.
+| Request | Default result |
+|---|---|
+| “Research Gottlieb Isaak.” “Write a report on Hebron.” | Create or update the subject's tracked dossier. |
+| “Can you investigate how the family got to Hebron?” | Add the investigation to the most relevant dossier. Start a focused one if needed. |
+| “Find sources on Sofiental.” | Record the findings, annotated sources and leads in a dossier. Select sources for preservation separately. |
+| “Prepare the research for Chapter 11.” | Save the historical findings in a subject dossier, creating one if needed. Keep [chapter planning](#8-chapter-work) private. |
+| “Transcribe this obituary.” “Translate these pages.” | Deliver the requested [source files](#6-preserve-selected-sources). No separate dossier is needed for transcription or translation alone. |
+| “When did Gottlieb die?” Brainstorming or reviewing existing work | Answer in chat. Leave files alone. |
 
-- **Chat.** Answer quick questions briefly from existing research. For investigations, search further as needed. Cite the evidence and flag gaps.
-- **Dossier.** Create or update the subject dossier using sections 2–7. When documenting earlier findings, reuse the searches and verify any outstanding claims.
-- **Source only.** Follow [sections 6–7](#6-preserve-selected-sources) for the requested source files. Skip the dossier.
+Follow the requested scope. An explicit research assignment counts even when phrased as a question. A simple lookup stays read-only even if it takes some searching. Honor narrower instructions such as “just tell me” or “local only.” Draft or revise the novel only when asked.
 
 ## 2. Pick up existing work
 
@@ -148,15 +153,13 @@ Apply the [root review workflow](../AGENTS.md#workflow) to the requested files. 
 
 **Delivery**
 
-Unless the user limited delivery, submit the verified, shareable changes together in one PR. Keep the research findings and source inventory in the dossier. Summarize discoveries, changed conclusions, unresolved issues and access needs in the review guide. For preservation alone, submit just the source changes and rank the sources added or updated in the review guide with their contributions, limits and any blocked or rejected leads. Include the image review table when applicable.
+Submit the verified, shareable changes together in one PR. Keep the research findings and source inventory in the dossier. Summarize discoveries, changed conclusions, unresolved issues and access needs in the review guide. For preservation alone, submit just the source changes and rank the sources added or updated in the review guide with their contributions, limits and any blocked or rejected leads. Include the image review table when applicable.
 
 Everything pushed or posted is public, including earlier commits. Keep sensitive information and restricted material out of the entire history. Dossiers under `research/` are outside the website.
 
 ## 8. Chapter work
 
-Draft or revise the novel only when asked.
-
-For a chapter research session, create or update the relevant **tracked subject dossier**. Preserve verified historical context, including details such as distances, prices, weather and procedures. Distinguish regional conditions from documented family experiences. Skim published chapters only for narrative context.
+When preparing chapter research, create or update the relevant **tracked subject dossier** using the same procedure. Preserve verified historical context, including details such as distances, prices, weather and procedures. Distinguish regional conditions from documented family experiences. Skim published chapters only for narrative context.
 
 Keep scene choices, plot ideas and other writing notes in the private, ignored `research/chapterNN-<topic>-research-dossier.md`. Open such a file only if the user names it, asks for that chapter's preparation or invokes a skill pointing to it. This grants the corresponding exception under the [root rules](../AGENTS.md#git-ignored-files-dont-read-them). Treat any historical claims there as leads. Verify them independently before recording findings in a tracked dossier. Never cite, quote or mention private notes in public work.
 

@@ -2,7 +2,7 @@
 
 Instructions for creating, editing, and using documents in this research directory.
 
-Use the [research procedure](PROCEDURE.md#1-decide-what-to-deliver) to distinguish a chat answer from a request to save research.
+Follow [the research procedure](PROCEDURE.md) to start or resume an assignment.
 
 - **Dossiers** in `dossiers/` hold our working findings, sources consulted, failed searches and next steps. Use them to locate evidence. The [evidence rules](#using-the-research-evidence-rules) below apply to every investigation. The procedure and [dossier template](templates/dossier.md) cover the rest.
 - **Source files** in the regional folders and `full-texts/` preserve what someone else wrote. The transcription, formatting and front matter rules below apply to those files alone.

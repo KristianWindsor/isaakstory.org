@@ -8,8 +8,8 @@ The guiding rule in this repo is **never lose the user's data**, and that includ
 
 IsaakStory.org researches the German Lutheran Isaak family’s migration from Prussia through Poland and Bessarabia to the Dakotas, focusing on the lineage from Karl Isaak (born 1796) to Allegra McBirney (born 1927). The historical research is the main project. The novel draws on it.
 
-- For historical questions, start with the relevant dossiers and cited records. Follow the [evidence rules](research/AGENTS.md#using-the-research-evidence-rules) and [research procedure](research/PROCEDURE.md#1-decide-what-to-deliver).
-- **Research sessions** create or extend a working dossier in `research/dossiers/`. Verify the underlying records, update the findings in place and leave enough detail to resume. Preserve selected sources separately. Before dossier work or source preparation, read [the source guide](research/AGENTS.md) and [the procedure](research/PROCEDURE.md) in full, one at a time. The website doesn't publish dossiers, but everything pushed to GitHub is public.
+- **Before research work**, including source preparation, read [the evidence rules](research/AGENTS.md) and [the procedure](research/PROCEDURE.md) in full. Open them separately to avoid truncated output.
+- **Research assignments** create or extend a tracked working dossier in `research/dossiers/`, even for a single question or a chapter. Start with related dossiers, verify findings against the sources and leave enough detail to resume. Preserve selected sources separately. The website doesn't publish dossiers, but everything pushed to GitHub is public.
 - `website/story/chapterNN-slug.md` holds the novel's chapters. `website/index.php` publishes every `chapter*.md` there, and each filename is a public URL, so renaming a chapter needs an entry in `website/redirects.php`.
 - Drafts and outlines sit beside the chapters under git-ignored names, like `chapter10-outline-v2.md` or `chapter10-the-contract--v2--notes.md`. Don't add a trailing `_` to new files' names.
 - `.claude/skills/` holds the project's skills for Claude Code, and `.agents/skills/` those for Codex. The `research` skill in each is the same short pointer to `research/PROCEDURE.md`, so keep the two files identical.
@@ -18,9 +18,9 @@ IsaakStory.org researches the German Lutheran Isaak family’s migration from Pr
 
 ## Workflow
 
-Answer questions and investigate in chat by default. Start the workflow below only when explicitly asked to run a research session, document findings, preserve a source or otherwise change the repository.
+Ordinary questions, brainstorming, planning and review requests are read-only by default. A request to investigate, find sources or run a research session is an assignment even when phrased as a question. Honor requests for a chat-only answer.
 
-That request covers committing, pushing and opening a PR without further confirmation. Respect limits such as “chat only”, “local only” or “no push”.
+An explicit assignment (to implement something, conduct research or preserve a source) follows the steps below. It also authorizes you to commit, push its task branch, and open and update its pull request, so don't ask about each step. Narrower instructions such as "local only" or "no push" win.
 
 1. Work in a clean worktree and branch made for this assignment from the current `origin/main`. The original checkout, which `git worktree list` shows first, is the user's: change nothing in it. If you were started there, run `git status --short` to see the user's uncommitted work, then create the worktree yourself and follow its `AGENTS.md`, which may be newer.
 2. Understand the assignment and the existing work it touches. Any uncommitted work of the user's exists only in the original checkout, so look there too, read-only. If something there matters, tell the user in your reply, but keep it out of the PR unless asked.
