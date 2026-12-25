@@ -1,0 +1,6 @@
+{
+  "about": "Appearances set by hand, by building. The fire maps give wall material, roof covering and size but no colours; anything not listed here gets a plausible period finish from the drawing code. siding is one of clapboard, weathered, batten, pressed, corrugated, stucco. Say why under \"why\", and cite a photograph where there is one.",
+  "buildings": {
+    "main-412-413": { "siding": "batten", "paint": "#a3957e", "trim": "#cfc6b2", "why": "The largest building in town in 1898. No photograph of it is known, so it gets a quiet, unpainted-looking finish instead of a striking one." }
+  }
+}
