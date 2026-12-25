@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1740 1980" width="1740" height="1980" role="img" aria-labelledby="title desc">
+  <title id="title">Isaak properties in central Eureka, South Dakota</title>
+  <desc id="desc">Research drawing across several dates. The store was northwest of Main and Second. David’s lot was northeast of Third and Pfeffer. Gottlieb’s was the second lot west of Third on the south side of Pfeffer. Solid and striped fills distinguish deeds from county index entries. Only three 1898 buildings are outlined.</desc>
+  <defs>
+    <pattern id="index" patternUnits="userSpaceOnUse" width="12" height="12">
+      <rect width="12" height="12" fill="#f7ddb0"/>
+      <path d="M-1 1L1 -1M0 12L12 0M11 13L13 11" stroke="#bb7326" stroke-width="2"/>
+    </pattern>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #1b3741 }
+      .headline { font-family: Georgia, serif; font-size: 60px; font-weight: bold }
+      .caption { font-size: 24px }
+      .kicker { font-size: 21px; letter-spacing: 3px; font-weight: bold; fill: #24645e }
+      .block { fill: #e6e5da; stroke: #999f97; stroke-width: 2 }
+      .divide { stroke: #adb1a7; fill: none; stroke-width: 1.5 }
+      .alley { fill: #fffdf5; stroke: #adb1a7; stroke-width: 1.5 }
+      .deed { fill: #a2d8cb; stroke: #14665f; stroke-width: 3 }
+      .entry { fill: url(#index); stroke: #955918; stroke-width: 2.5 }
+      .building { fill: #19494d }
+      .road { text-anchor: middle; font-size: 24px; letter-spacing: 1px; font-weight: bold }
+      .note { font-size: 21px; fill: #435b60 }
+      .number { font-size: 19px; fill: #29413e; text-anchor: middle; font-weight: bold }
+      .name { font-size: 27px; font-weight: bold }
+      .leader { stroke: #304a51; stroke-width: 2; fill: none }
+      .rail { stroke: #747778; stroke-width: 3; fill: none }
+    </style>
+  </defs>
+  <rect width="1740" height="1980" fill="#fffdf5"/>
+  <text x="52" y="54" class="kicker">EUREKA  /  SOUTH DAKOTA     •     1891–1943</text>
+  <text x="49" y="129" class="headline">The Isaak lots</text>
+  <text x="1690" y="62" text-anchor="end" class="caption">Research drawing across several dates</text>
+  <text x="1690" y="102" text-anchor="end" class="note">Selected lots only  ·  Approximate geometry  ·  Diagram only</text>
+  <rect x="52" y="165" width="38" height="25" class="deed"/>
+  <text x="105" y="187" class="caption">Recorded deed</text>
+  <rect x="368" y="165" width="38" height="25" class="entry"/>
+  <text x="423" y="187" class="caption">Index only</text>
+  <rect x="633" y="165" width="24" height="25" class="building"/>
+  <text x="672" y="187" class="caption">1898 building</text>
+  <circle cx="967" cy="178" r="12" fill="#9b463b"/>
+  <text x="995" y="187" class="caption">1913 elevator</text>
+  <path d="M50 215H1690" stroke="#365659" stroke-width="2"/>
+
+  <!-- Origin at Main and Second. One map unit = one foot, east and south positive. -->
+  <g transform="translate(1050 1038)">
+    <g class="block">
+      <path d="M-699 -750h300v300h-300z M-333 -750h300v300h-300z M33 -750H212L296 -450H33Z"/>
+      <path d="M-699 -350h300v300h-300z M-333 -350h300v300h-300z M33 -350h300v300h-300z"/>
+      <path d="M-699 50h300v300h-300z M-333 50h300v300h-300z M33 50h300v300h-300z"/>
+      <path d="M-699 416h300v300h-300z M-333 416h300v300h-300z M33 416h300v300h-300z"/>
+      <path d="M399 50H469L552 350H399Z"/>
+    </g>
+    <path class="alley" d="M-699 -608h300v16h-300z M-333 -608h300v16h-300z
+      M-333 -208h300v16h-300z M33 -208h300v16h-300z
+      M-699 192h300v16h-300z M-333 192h300v16h-300z M33 192h142v16H33Z
+      M175 50h16v300h-16z M-699 558h300v16h-300z M-333 558h300v16h-300z M33 558h142v16h-142z M175 416h16v300h-16z"/>
+    <g class="divide">
+      <path d="M-699 -200h300 M-549 -350v300 M-283 -750v142 M-233 -750v142 M-183 -750v142 M-133 -750v142 M-83 -750v142"/>
+      <path d="M-283 -192v142 M-233 -192v142 M-183 -192v142 M-133 -192v142 M-83 -192v142"/>
+      <path d="M-283 208v142 M-233 208v142 M-183 208v142 M-133 208v142 M-83 208v142"/>
+      <path d="M-649 416v142 M-599 416v142 M-549 416v142 M-499 416v142 M-449 416v142
+               M-649 574v142 M-599 574v142 M-549 574v142 M-499 574v142 M-449 574v142"/>
+      <path d="M191 75h142 M191 100h142 M191 125h142 M191 150h142 M191 175h142 M191 200h142
+               M191 225h142 M191 250h142 M191 275h142 M191 300h142 M191 325h142"/>
+      <path d="M399 75h77 M399 100h84 M399 125h91 M399 150h98 M399 175h105 M399 200h112
+               M399 225h118 M399 250h125 M399 275h132 M399 300h139 M399 325h146"/>
+    </g>
+    <!-- West of Fourth. Block 10 lots 5 and 6 face Fourth and extend to the quarter-section line. -->
+    <path class="block" d="M-921 -50H-765V716H-922Z"/>
+    <path class="divide" d="M-921 0H-765 M-921 50H-765 M-921 100H-765 M-921 300H-765
+        M-922 350H-765 M-922 383H-765 M-922 416H-765 M-922 466H-765 M-922 516H-765
+        M-922 566H-765 M-922 616H-765 M-922 666H-765"/>
+    <path class="entry" d="M-921 150H-765V250H-921Z"/>
+    <path d="M-921 200H-765" stroke="#905416" stroke-width="2"/>
+    <text class="number" x="-844" y="181">5</text>
+    <text class="number" x="-844" y="232">6</text>
+    <text class="name" x="-902" y="-246">R. H. Isaak</text>
+    <text class="note" x="-902" y="-208">1940 entry</text>
+    <text class="note" x="-902" y="-174">Third Addition</text>
+    <text class="note" x="-902" y="-143">Block 10</text>
+    <path class="leader" d="M-844 -120V157"/>
+    <text class="note" transform="translate(-960 449) rotate(-90)">Quarter-section line</text>
+    <g class="rail">
+      <path d="M379 -763L669 282 M392 -763L682 282"/>
+      <path d="M386 -763L676 282" stroke-width="26" stroke-dasharray="3 11"/>
+    </g>
+    <text class="road" x="-183" y="-775">FIRST AVE.  /  E</text>
+    <text class="road" x="-183" y="-391">McPHERSON  /  F</text>
+    <text class="road" x="-183" y="9">MAIN  /  G</text>
+    <text class="road" x="-183" y="391">PFEFFER  /  H</text>
+    <text class="road" x="-183" y="758">DAKOTA  /  I</text>
+    <g transform="rotate(-90)" class="road">
+      <text x="-200" y="-724">FOURTH  /  10TH</text>
+      <text x="-200" y="-358">THIRD  /  9TH</text>
+      <text x="-200" y="8">SECOND  /  8TH</text>
+      <text x="-200" y="374">MARKET  /  7TH</text>
+      <text x="200" y="-358">THIRD</text>
+      <text x="200" y="8">SECOND</text>
+      <text x="200" y="374">MARKET</text>
+    </g>
+    <text class="note" transform="translate(474 -610) rotate(74.5)">C. M. &amp; St. P. Railway</text>
+    <path fill="#1b3741" d="M573 -709L592 -640L573 -654L554 -640Z"/>
+    <text x="573" y="-726" class="road">N</text>
+
+    <g class="deed">
+      <rect id="store" x="-83" y="-192" width="50" height="142"/>
+      <rect id="david" x="-333" y="208" width="50" height="142"/>
+      <rect id="gottlieb" x="-499" y="416" width="50" height="142"/>
+    </g>
+    <g class="entry">
+      <rect x="-333" y="-750" width="50" height="142"/>
+      <rect x="-258" y="-750" width="25" height="142"/>
+      <rect x="-133" y="-192" width="50" height="142"/>
+      <rect x="191" y="50" width="42" height="50"/>
+      <path d="M399 100H483L511 200H399Z"/>
+    </g>
+    <path class="divide" d="M191 75h42 M399 125h91 M399 150h98 M399 175h105" style="stroke:#905416"/>
+    <!-- Approximate main masses measured on the 1898 sheets, omitting projections. -->
+    <g class="building">
+      <rect x="-58" y="-120" width="22" height="70"/>
+      <rect x="-330" y="310" width="28" height="35"/>
+      <rect x="-496" y="424" width="22" height="25"/>
+    </g>
+    <g class="number">
+      <text x="-308" y="-711">6</text><text x="-245" y="-711">5</text>
+      <text x="-108" y="-148">2</text><text x="-58" y="-148">1</text>
+      <text x="-308" y="241">7</text><text x="-474" y="528">2</text><text x="-424" y="528">1</text>
+      <text x="-574" y="695">9</text>
+      <text x="277" y="70">1</text><text x="277" y="95">2</text>
+      <text x="415" y="120">3</text><text x="415" y="145">4</text>
+      <text x="415" y="170">5</text><text x="415" y="195">6</text>
+    </g>
+    <g text-anchor="middle">
+      <text x="-183" y="-542" class="name">Solomon</text>
+      <text x="-183" y="-506" class="note">Possible home on lot 6</text>
+      <text x="-183" y="-473" class="note">Second Addition · 2</text>
+      <text x="-549" y="-290" class="name">Water tower</text>
+      <text x="-549" y="-255" class="note">Main near Fourth</text>
+      <path d="M-638 -245H-681V-14H-645" class="leader"/>
+      <circle cx="-634" cy="-14" r="11" fill="none" stroke="#435b60" stroke-width="3"/>
+      <text x="-183" y="-287" class="name">Mewing &amp; Isaak</text>
+      <text x="-183" y="-252" class="note">Store · Original Plat 2</text>
+      <path d="M-122 -238L-58 -211V-184" class="leader"/>
+      <text x="-549" y="110" class="name">Lutheran church</text>
+      <text x="-549" y="145" class="note">Main at Fourth</text>
+      <path d="M-651 88L-675 65" class="leader"/>
+      <text x="-183" y="110" class="name">David</text>
+      <text x="-183" y="145" class="note">House · Original Plat 3</text>
+      <path d="M-238 156L-308 182V214" class="leader"/>
+      <text x="-549" y="618" class="name">Gottlieb</text>
+      <text x="-549" y="653" class="note">House · Third Addition 11</text>
+      <path d="M-511 589L-474 572V550" class="leader"/>
+      <text x="-183" y="474" class="name">Presbyterian</text>
+      <text x="-183" y="509" class="note">Church in 1898</text>
+      <path d="M-290 487H-424V441" class="leader"/>
+      <text x="183" y="-291" class="name">Isaak elevator</text>
+      <text x="183" y="-256" class="note">Railway grounds</text>
+      <path d="M299 -302H472" class="leader"/>
+      <circle cx="479" cy="-306" r="13" fill="#9b463b" stroke="#fffdf5" stroke-width="3"/>
+      <text x="183" y="474" class="name">Flour &amp; feed</text>
+      <text x="183" y="509" class="note">Lots 3–4 · firm uncertain</text>
+      <text x="183" y="542" class="note">Second Addition · 4</text>
+      <path d="M292 467L457 395V136" class="leader"/>
+      <circle cx="457" cy="136" r="4" fill="#304a51"/>
+    </g>
+    <text x="54" y="138" class="name">R. H.</text>
+    <text x="54" y="169" class="note">West 42 ft</text>
+    <path d="M121 127L211 76" class="leader"/>
+    <text x="50" y="258" class="note">Original</text>
+    <text x="50" y="289" class="note">Plat · 4</text>
+    <g transform="translate(35 650)">
+      <path d="M0 0H200M0 -9V9M100 -9V9M200 -9V9" stroke="#1b3741" stroke-width="4"/>
+      <text class="note" y="38">0</text>
+      <text class="note" x="100" y="38" text-anchor="middle">100</text>
+      <text class="note" x="200" y="38" text-anchor="middle">200 ft</text>
+    </g>
+  </g>
+  <path d="M50 1834H1690" stroke="#365659" stroke-width="2"/>
+  <text x="52" y="1881" class="caption">Street labels pair historical names with modern alignments. The railway and building outlines are simplified.</text>
+  <text x="52" y="1921" class="note">McPherson County deeds and index · Plats 6A-16B, 6A-16A and 50A-108B · Sanborn, 1898 sheets 2–3, 1904 sheets 1–3, 1913 sheet 1</text>
+  <text x="52" y="1955" class="note">Blocks 10–13 follow the western sheet of the Third Addition. The extent of the adjoining Reagan’s Addition interest remains uncertain.</text>
+</svg>
