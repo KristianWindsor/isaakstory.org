@@ -154,12 +154,14 @@ if ($contentFile !== null) {
         <h1 class="site-title">IsaakStory.org</h1>
         <p class="subtitle">The Ancestral Journey of Allegra McBirney and the Isaak Family</p>
     </header>
-    <p>IsaakStory traces more than two centuries of family history, beginning with
-        Michael Isaak in eighteenth-century Brandenburg, Prussia. His descendants
-        lived in Poland during the Napoleonic Wars and later settled in the German
-        colonies of Bessarabia, then part of the Russian Empire.</p>
-    <p>In 1878, the family left Bessarabia for Dakota Territory. Generations later,
-        Allegra McBirney grew up above her family’s hardware store in Eureka, South Dakota.</p>
+    <p>My grandmother, Allegra McBirney, grew up above her family’s hardware store
+        in the small town of Eureka, South Dakota. The story of how her family came
+        to be there stretches back more than two centuries, to the German countryside
+        of eighteenth-century Prussia.</p>
+    <p>IsaakStory is my ongoing effort to reconstruct and preserve that history.
+        It follows generations of the Isaak family through Poland during the Napoleonic
+        Wars, the German colonies of Bessarabia in the Russian Empire, and the
+        settlement of the American Dakotas.</p>
     <nav aria-label="Explore IsaakStory">
         <ul>
             <li><a href="/novel/">The Novel</a></li>
