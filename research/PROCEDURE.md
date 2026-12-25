@@ -6,17 +6,11 @@ A **dossier** is the working memory for a subject. A researcher starting with a 
 
 ## 1. Decide what to deliver
 
-| Request | What to do |
-|---|---|
-| **Quick question** · “What do we know about Gottlieb’s journey to Hebron?” | Read the relevant dossier sections and check cited passages as needed. If there's no dossier, look in the existing records. Answer briefly in chat with the evidence and any gaps. Stop there. |
-| **Investigation** · “Can you investigate whether he went by train?” “Find sources on Sofiental.” | Start with the collection and search outside it as needed. Use the relevant parts of sections 2–4 to answer the question. Report findings, citations and uncertainty in chat. |
-| **Research session** · “Run a research session on the journey to Hebron.” “Update Gottlieb’s dossier.” | Follow the [repository workflow](../AGENTS.md#workflow) and sections 2–7 below. Create or extend the tracked subject dossier. For a chapter session, see [chapter work](#8-chapter-work). |
+Follow the [repository workflow](../AGENTS.md#workflow) to decide whether to save the work.
 
-For both chat cases, skip the worktree, file changes and PR. “Research Gottlieb” and “Write a report on Hebron” also stay in chat unless the user asks for a research session or for the work to be saved. Finding an important record or spending more time on a question never changes that choice. The user’s [delivery limits](../AGENTS.md#workflow) always take precedence.
-
-**“Let’s document these findings”** starts the dossier workflow from the work already done. Reuse the search history and sources, check any unverified claims against the records and fill gaps as needed. Avoid repeating completed searches.
-
-**Source preservation alone.** For “Add a transcription of this obituary to the collection” or “Save a translation of these pages,” follow the repository workflow and [sections 6–7](#6-preserve-selected-sources) for just the requested source files. If the user only asks what a passage says, answer in chat.
+- **Chat.** Answer quick questions briefly from existing research. For investigations, search further as needed. Cite the evidence and flag gaps.
+- **Dossier.** Create or update the subject dossier using sections 2–7. When documenting earlier findings, reuse the searches and verify any outstanding claims.
+- **Source only.** Follow [sections 6–7](#6-preserve-selected-sources) for the requested source files. Skip the dossier.
 
 ## 2. Pick up existing work
 
@@ -160,7 +154,7 @@ Everything pushed or posted is public, including earlier commits. Keep sensitive
 
 ## 8. Chapter work
 
-Apply the same [choice of deliverable](#1-decide-what-to-deliver) to chapters. Answer chapter questions and fact-checks in chat by default. Draft or revise the novel only when asked.
+Draft or revise the novel only when asked.
 
 For a chapter research session, create or update the relevant **tracked subject dossier**. Preserve verified historical context, including details such as distances, prices, weather and procedures. Distinguish regional conditions from documented family experiences. Skim published chapters only for narrative context.
 
