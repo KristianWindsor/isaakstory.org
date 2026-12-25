@@ -368,7 +368,7 @@ She had always known that. She had not known until Cedar Falls that she was allo
 
 Edith was confirmed at St. John Lutheran Church on the sixth of April, 1941.
 
-She was thirteen. She stood before the congregation in a white dress Eva had sewn for her in the evenings at the kitchen table on West Seventh Street, with the small embroidered handkerchief that had belonged to Tante Frieda folded into the pocket. She recited the catechism in English. The questions were the same questions her great-great-grandfather Gottlieb had answered in German in a country church in Kulm in 1848, and the answers were the same answers, and the God on the other end of the questions was the same God. Albert sat in the pew beside Eva and watched his younger daughter stand in the white dress at the altar rail and thought about the small Bible his father had given him at the kitchen table in Eureka in 1917, which was still in the top drawer of his dresser at home.
+She was thirteen. She stood before the congregation in a white dress Eva had sewn for her in the evenings at the kitchen table on West Seventh Street, with the small embroidered handkerchief that had belonged to Tante Frieda folded into the pocket. She recited the catechism in English. The questions were the same questions her great-grandfather Gottlieb had answered in German as a boy in Bessarabia, and the answers were the same answers, and the God on the other end of the questions was the same God. Albert sat in the pew beside Eva and watched his younger daughter stand in the white dress at the altar rail and thought about the small Bible his father had given him at the kitchen table in Eureka in 1917, which was still in the top drawer of his dresser at home.
 
 Two years later she was the church organist.
 

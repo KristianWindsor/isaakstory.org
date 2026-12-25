@@ -72,7 +72,7 @@ Her needle stopped halfway through the cloth.
 
 “Where do we take them?”
 
-He had known she would ask, and he had no answer ready. Her father's house at Kulm had two old people in it and one warm room. Wilhelm's was full to the walls with Wilhelm's own children. Gottfried had the farm their father had left, where seven sons had once sat at one table, and the land had not grown since. Her brother Daniel and Dorothea had gone back to Kulm three years ago with less than they had brought, and left four small graves in the hollow for Louise to keep.
+He had known she would ask, and he had no answer ready. Her father's house at Kulm had two old people in it and one warm room. Wilhelm's was full to the walls with Wilhelm's own children. Gottfried was still working their father's farm, where seven sons had once sat at one table, and the land had not grown since. Her brother Daniel and Dorothea had gone back to Kulm three years ago with less than they had brought, and left four small graves in the hollow for Louise to keep.
 
 “Your father would take the little ones,” he said.
 

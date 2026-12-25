@@ -92,7 +92,7 @@ Albert was eighteen that winter. He was working in the store full-time now, lear
 
 Gottlieb thought about this for a moment.
 
-"Sometimes. Not the country. The people. My mother. My father, who I never properly knew because I was eighteen when he died. My brothers who stayed. They are all dead now. Daniel in 1883. Gottfried in 1890. The cousins who never came over. I think about them sometimes — not as they were when I left, but as they would have been if they had come with me. What kind of farm Daniel would have built next to mine in Mercer County. What kind of grandchildren Gottfried would have had. The phantom families. The lives that did not happen. That is what you miss when you leave a place, Albert. Not the place. The lives that did not happen."
+"Sometimes. Not the country. The people. My mother. My father. I was eighteen when he died. I wish I'd asked him more about Poland. My brothers who stayed. Daniel and Gottfried. The cousins who never came over. I think about them sometimes — not as they were when I left, but as they would have been if they had come with me. What kind of farm Daniel would have built next to mine in Mercer County. What kind of grandchildren Gottfried would have had. The phantom families. The lives that did not happen. That is what you miss when you leave a place, Albert. Not the place. The lives that did not happen."
 
 Albert was quiet for a long moment. Then he said: "I am not going to leave Eureka."
 
@@ -102,7 +102,7 @@ Gottlieb almost smiled.
 
 "What do you mean?"
 
-"I mean that you are the first one in this family in six generations to be born in a place your father chose to stay in. Your father is not going to leave Eureka. Your mother is not going to leave Eureka. The store is here and the church is here and the cemetery where your grandmother is buried is here, and you are going to grow up in this town and you are going to marry a girl from this town and you are going to die in this town, and you will never know what it is like to walk away from a place where everyone you love is buried, because you will not have to. That is the gift, Albert. That is the entire gift. Everything I did, everything my father did, everything my grandfather did — all of it was so that you would not have to do it."
+"I mean you may get to stay in the town you grew up in. When we buried my father in Kulm I thought they'd bury me there too. Your father is not going to leave Eureka. Your mother is not going to leave Eureka. The store is here and the church is here and the cemetery where your grandmother is buried is here, and you are going to grow up in this town and you are going to marry a girl from this town and you are going to die in this town, and you will never know what it is like to walk away from a place where everyone you love is buried, because you will not have to. That is the gift, Albert. That is the entire gift. Everything I did, everything my father did, everything my grandfather did — all of it was so that you would not have to do it."
 
 Albert thought about this.
 
@@ -202,7 +202,7 @@ Emanuel set down his own coffee.
 
 "I lack the patience to remain."
 
-He said it slowly, and he said it looking down at his coffee cup, and he said it with the small dry shame of a man who had just admitted the most personal thing he was ever going to admit out loud. *I lack the patience to remain.* Not *I cannot stay*. Not *the damp is killing me*. Not *I miss the Dakotas*. *I lack the patience to remain.* It was a confession about his own character — a confession that the same restlessness that had driven him from Kulm to Sophiental to America to Hebron to Mercer County to Eureka had not been ground out of him by seventy-eight years of moving, that it was still in him, that it would not let him sit still in a warm house with a son who loved him because sitting still in a warm house was the one thing his blood had been refusing to do since 1857.
+He said it slowly, and he said it looking down at his coffee cup, and he said it with the small dry shame of a man who had just admitted the most personal thing he was ever going to admit out loud. *I lack the patience to remain.* Not *I cannot stay*. Not *the damp is killing me*. Not *I miss the Dakotas*. *I lack the patience to remain.* It was a confession about his own character — a confession that the same restlessness that had driven him from Kulm to Sophiental to America to Hebron to Mercer County to Eureka had not been ground out of him by seventy-eight years of moving, that it was still in him, that it would not let him sit still in a warm house with a son who loved him because sitting still in a warm house was the one thing his blood had been refusing to do since he and Louisa first began looking for land.
 
 Emanuel looked at his father across the kitchen table for a long moment.
 
@@ -212,7 +212,7 @@ Emanuel looked at his father across the kitchen table for a long moment.
 
 "I know. I knew before you said it. I have known since you got off the train in September. I was hoping I would be wrong, and I was not." He stood up from the table. "I will get the buggy ready. We can be at the depot by noon."
 
-He went to get the buggy ready. Gottlieb sat at the kitchen table with the coffee cup in front of him that he could not lift, and he looked out the window at Emanuel's small Wisconsin yard with the maple trees beginning to turn red at the edges, and he understood that he had just done the thing he was going to regret most in his life — that he had walked away from his youngest son's table for the same reason he had walked away from every other table in his life, which was that he did not know how to stay. He understood it completely, in the moment, with no protection from the understanding, the way some old men understand things at the end. And he did it anyway, because the alternative was to stay, and he did not know how to stay, and he had not known how to stay since he was twenty years old in a kitchen in Kulm watching his brothers fight over their father's sixty-six hectares.
+He went to get the buggy ready. Gottlieb sat at the kitchen table with the coffee cup in front of him that he could not lift, and he looked out the window at Emanuel's small Wisconsin yard with the maple trees beginning to turn red at the edges, and he understood that he had just done the thing he was going to regret most in his life — that he had walked away from his youngest son's table for the same reason he had walked away from every other table in his life, which was that he did not know how to stay. He understood it completely, in the moment, with no protection from the understanding, the way some old men understand things at the end. And he did it anyway, because the alternative was to stay, and he did not know how to stay, and he had not known how to stay since he was twenty years old at the kitchen table in Kulm, counting how many families would have to live off his father's one farm.
 
 He boarded the train for South Dakota that afternoon. Emanuel stood on the depot platform in his coat and watched the train pull out, and Gottlieb watched his youngest son grow smaller and smaller through the window of the rail car until the train rounded a curve and the platform was gone.
 
@@ -226,7 +226,7 @@ He had been back at David and Hanna's for the two weeks since Wisconsin, in his 
 
 At midnight he got out of bed.
 
-He did not light the lamp. He moved by feel, slowly, in the dark, the way an old man moves through a familiar room when his joints are bad. He made it to the small wooden chair in the corner — not the rocking chair by the stove downstairs, but a smaller hard-backed chair he had been using to sit in when he wanted to put his boots on — and he sat down. The chair was cold. He folded his hands in his lap, slowly, knuckle by knuckle, until both hands were folded together over his heart in the old position he had been folding his hands in for prayer since he was four years old in a kitchen in Kulm.
+He did not light the lamp. He moved by feel, slowly, in the dark, the way an old man moves through a familiar room when his joints are bad. He found the arm of the rocking chair and held it steady while he lowered himself into the seat. The chair was cold. He folded his hands in his lap, slowly, knuckle by knuckle, until both hands were folded together over his heart in the old position he had been folding his hands in for prayer since he was four years old in a kitchen in Kulm.
 
 He spoke aloud, in German. The words were not loud. They were the kind of words a man speaks when he is alone in a room in the dark and there is no one to hear him except the one he is speaking to.
 

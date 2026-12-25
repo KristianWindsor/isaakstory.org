@@ -270,7 +270,7 @@ Daniel almost smiled. He looked out through the gate at the long street and the 
 
 “Fifty-four on each side,” he said. “I've counted them too.”
 
-Gottlieb had counted them in every season. Behind every one of those gates was a farm the Crown had given out forty-five years ago, to be held, the paper had said, *in perpetual and hereditary possession*. A farm passed to one heir. Seven sons had sat at his father's table. For six years Gottlieb had bid for strips of orphans' land at the yearly leasing and lost them to men with more money. He had hired himself out at twenty-five kopecks a day. He had watched for a farm to fall vacant, and none had.
+Gottlieb had counted them in every season. His father's farm was number ninety-three. He knew the words of the promise his father had brought from Poland. *In perpetual and hereditary possession.* Seven sons had sat at his father's table. There was still only the one farm. For six years Gottlieb had bid for strips of orphans' land at the yearly leasing and lost them to men with more money. He had hired himself out at twenty-five kopecks a day. He had watched for a farm to fall vacant, and none had.
 
 Wilhelm was pestering his sister. “So what's in Sophiental that isn't here?”
 

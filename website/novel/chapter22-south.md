@@ -152,7 +152,7 @@ And then the Isaaks did what the Isaaks had always done. They moved.
 
 In 1963, Jack and Allegra packed all five children into a van and drove across the continent to Newfoundland for missionary work.
 
-It was the farthest east any Isaak had gone since Johann Michel Andreas Isaak left Brandenburg in 1760. The family that had spent two centuries moving west was now moving east — not fleeing, not seeking land or water or escape from a draft, but answering a call. Allegra's faith, the same faith that had carried the family from Brandenburg to California, had pointed her to the rocky coast of Canada's easternmost province, and she had followed it the way Gottlieb had followed Johann's letter to Dakota: completely, without reservation, with five children in the back seat.
+Karl Isaak had gone east in a wagon, from Poland to Bessarabia. His son Gottlieb had turned west and crossed the Atlantic. Now here was Allegra, driving back toward that ocean with five children in the back seat. The same faith that had carried her family all the way to California was calling her to the rocky coast of Canada's easternmost province.
 
 They went for a year. When the year was over, they drove all the way home to Santa Barbara. Then they decided they wanted to go back.
 
@@ -172,8 +172,8 @@ Kim was always a little love bug — affectionate and fearless and a tomboy who 
 
 In 1970, the family moved back to California.
 
-Not Santa Barbara this time but Daly City — a suburb just south of San Francisco, perched on the fog-swept hills above the Pacific, a place of identical pastel houses and supermarkets and the particular suburban normalcy of post-war America. It was not glamorous. It was not the stone houses on the prairie or the chrome-and-glass elegance of Apparel Art or the rocky coast of Newfoundland. But it was California, and it was close to the family, and the children needed schools, and schools needed a permanent address, and the Isaaks — who had been moving for two centuries — were, at last, ready to stop.
+Not Santa Barbara this time but Daly City — a suburb just south of San Francisco, perched on the fog-swept hills above the Pacific, a place of identical pastel houses and supermarkets and the particular suburban normalcy of post-war America. It was not glamorous. It was not the stone houses on the prairie or the chrome-and-glass elegance of Apparel Art or the rocky coast of Newfoundland. But it was California, and it was close to the family, and the children needed schools, and schools needed a permanent address, and the Isaaks — who had been moving for generations — were, at last, ready to stop.
 
-Allegra was forty-three. She had six children. She had a degree from Stanford and a husband who made her laugh and a faith that had carried her from the apartment above the 5&10¢ store to the edge of the Atlantic and back. She had her mother's stubbornness and her father's inventiveness and her great-great-grandfather's conviction that the most important thing a person can do is write down what happened, so that the people who come after will know.
+Allegra was forty-three. She had six children. She had a degree from Stanford and a husband who made her laugh and a faith that had carried her from the apartment above the 5&10¢ store to the edge of the Atlantic and back. She had her mother's stubbornness and her father's inventiveness and her great-grandfather Gottlieb's conviction that the most important thing a person can do is write down what happened, so that the people who come after will know.
 
 She was home. The story was not over. But the moving was done.

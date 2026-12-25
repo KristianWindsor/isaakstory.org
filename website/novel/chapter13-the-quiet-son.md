@@ -8,7 +8,7 @@ Parkston, Dakota Territory — 1880 to 1887
 
 David broke his own ground in the autumn of 1880, on a corner of his father's quarter section that nobody else had gotten around to.
 
-He was twenty years old. He had been working his father's land for two years and his father's father's land for as long as he could remember before that, and he had decided, sometime in the late summer after Emanuel was born, that he wanted a piece of earth that nobody else had a claim on. Not legally — he was too young yet to file his own homestead, and the corner he picked was still officially Gottlieb's. But Gottlieb had said yes when he asked. Gottlieb had said yes the way he said most things to David, which was without making a speech about it.
+He was twenty years old. He had been working his father's land for two years and the rented fields at Sophiental for as long as he could remember before that, and he had decided, sometime in the late summer after Emanuel was born, that he wanted a piece of earth that nobody else had a claim on. Not legally — he was too young yet to file his own homestead, and the corner he picked was still officially Gottlieb's. But Gottlieb had said yes when he asked. Gottlieb had said yes the way he said most things to David, which was without making a speech about it.
 
 The corner was three quarters of an acre on the western edge of the section, where the grass grew slightly taller because of how the rain ran off the rise. David walked it once at sunrise to see what he was dealing with, and then he went back to the barn and took down the old plow — not the borrowed one, the one Gottlieb had bought in July with the *Baschtam* money — and he hitched up the team and walked them out to the corner alone.
 
@@ -60,11 +60,11 @@ It was thinner than most letters from the old country, and the handwriting on th
 
 David sat down across from him.
 
-"Two months ago. June twelfth. She was eighty-three." Gottlieb folded the letter in half and then in half again and laid it flat on the table and put his palm on it. "She was eighty-three and she had been ill since the winter and she went in her sleep, my brother says. He says she did not suffer at the end." He looked up at David. His eyes were dry, but the muscles around them were doing something David had not seen before. "I was not there."
+"Last month. June twelfth. She was eighty-three." Gottlieb folded the letter in half and then in half again and laid it flat on the table and put his palm on it. "She was eighty-three and she had been ill since the winter and she went in her sleep, my brother says. He says she did not suffer at the end." He looked up at David. His eyes were dry, but the muscles around them were doing something David had not seen before. "I was not there."
 
 "No."
 
-"I was not there for my father either, but I was nineteen then, and a boy, and the choice was not mine. This time the choice was mine. I made it in 1878. I made it the day I sent her a letter saying we had arrived in America and we were not coming back, and she wrote back and said she was glad for us, and she did not say the other thing because she was the kind of woman who did not say the other thing." His hand was still flat on the letter. "She died in the same village she walked into when she was a girl. She is in the ground next to my father, on the hill where the wind never stops. I will never see that hill again."
+"I was eighteen when my father died. I was there. I knelt beside Mother and got as far as *who art in heaven*. Gottfried had to go on for me." He looked down at the letter. "I could have gone back to see her. The choice was mine. I made it in 1878. I made it the day I sent her a letter saying we had arrived in America and we were not coming back, and she wrote back and said she was glad for us, and she did not say the other thing because she was the kind of woman who did not say the other thing." His hand was still flat on the letter. "She died in the same village she walked into when she was a girl. She is in the ground next to my father, on the hill where the wind never stops. I will never see that hill again."
 
 David did not say anything. He was twenty-two years old, and he had not yet lost anyone the way his father had just lost his mother, and he understood that the right thing to do at this moment was to be in the room and to be quiet and to let his father say the next thing if there was a next thing.
 

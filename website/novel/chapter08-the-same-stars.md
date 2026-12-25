@@ -136,7 +136,7 @@ His father was quiet. Gottlieb could hear him breathing.
 
 “Then we'll have to see.”
 
-Gottlieb turned his head. “What did your father do when the French came?”
+Gottlieb turned his head. “What did your father do when Napoleon’s men came?”
 
 “Hid what he could. Gave them what they found.”
 
@@ -290,11 +290,11 @@ During the hymn, the lid was lifted into place. Gottlieb watched the strip of hi
 
 At the cemetery they passed the children's rows. Elisabeth looked toward Justine and Louisa's crosses but kept hold of Gottlieb's arm.
 
-Farther along were his uncle Michael's grave and Aunt Dorothea's. His grandfather Michel's cross had weathered gray. He knew his grandparents only from stories, from his father's way of saying *my mother* or *my father* and expecting the boys to understand.
+Farther along were his uncle Michael's grave and Aunt Dorothea's. His grandfather's cross had weathered gray. He knew his grandparents only from stories, from his father's way of saying *my mother* or *my father* and expecting the boys to understand.
 
 Uncle Johann stood beside him at the open grave, his cap in both hands.
 
-They set the coffin down. The schoolmaster read Christ's promise of resurrection. Gottlieb heard his mother's voice answering the prayer, and found the words with her.
+They set the coffin down. The sexton read Christ's promise of resurrection. Gottlieb heard his mother's voice answering the prayer, and found the words with her.
 
 When the hymn began, his uncle's voice was so like his father's that Gottlieb turned toward him. The ropes tightened and the coffin descended. When the first earth struck the lid, his mother caught Gottlieb's wrist.
 
