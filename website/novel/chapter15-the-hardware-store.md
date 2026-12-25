@@ -138,9 +138,9 @@ Albert closed the cash drawer and went to sweep up the nails he had spilled on t
 
 ---
 
-Wilhelmina was in her early thirties in the autumn of 1898, and she still lived with her parents in the larger house Gottlieb had bought when the family first moved to Eureka.
+Wilhelmina was thirty-three years old in the autumn of 1898, and she still lived with her parents in the larger house Gottlieb had bought when the family first moved to Eureka.
 
-She was the quiet daughter. She had been the quiet daughter since the day she was born in Bessarabia — the second of Louisa's surviving girls, the one who looked most like her mother, the one who had carried the wooden doll across the Atlantic and had not let go of it until she was twelve. She had never married. There had been opportunities — a Schulz cousin had hovered around the door for a year when she was twenty, and a young Hannoveraner farmer had paid serious court when she was twenty-five — but Wilhelmina had said no to both of them in the dry quiet voice she had inherited from Louisa, and her mother had not pressed her, and her father had not pressed her, and after a while the village had stopped expecting her to marry and had begun to think of her as the daughter who would stay.
+She was the quiet daughter. She had been the quiet daughter since the day she was born in Bessarabia, thirty years before — the second-to-youngest of Louisa's surviving girls, the one who looked most like her mother, the one who had carried the wooden doll across the Atlantic and had not let go of it until she was twelve. She had never married. There had been opportunities — a Schulz cousin had hovered around the door for a year when she was twenty, and a young Hannoveraner farmer had paid serious court when she was twenty-five — but Wilhelmina had said no to both of them in the dry quiet voice she had inherited from Louisa, and her mother had not pressed her, and her father had not pressed her, and after a while the village had stopped expecting her to marry and had begun to think of her as the daughter who would stay.
 
 She did stay. She was indispensable. Louisa was sixty now, and her hands hurt in the cold, and her back was beginning to give her trouble, and Wilhelmina did the things a daughter does for an aging mother without anyone having to ask. She kneaded the bread in the mornings. She mended the clothes. She walked to the butcher and to the post office. She read aloud from the German newspaper in the evenings while Louisa sat in the chair by the stove with her hands folded, because Louisa had begun to find reading hard in the lamplight and she would not admit it.
 
@@ -170,7 +170,7 @@ Louisa was quiet for a moment.
 
 "I know."
 
-"Your father and I are not so old that we cannot manage without you. If you wanted to go to Bismarck, or to the Sailers in Krem, or to start your own house here in Eureka — if there were a man you wanted, even now, after all this time —"
+"Your father and I are not so old that we cannot manage without you. If you wanted to go to Bismarck, or to the Sailers in Krem, or to start your own house here in Eureka — if there were a man you wanted, even now, even at thirty-three —"
 
 "Mother."
 
@@ -230,7 +230,7 @@ Hanna listened to all of it without changing her expression. Then she said:
 
 "*Vater* —"
 
-"Hanna." He looked at her. His face was very tired. "I have spent my life arguing with men about contracts and signatures and what is owed to whom. I stood in a stone courtroom in Akkerman and asked what the contract was for, and the judge told me it was so I would know how to behave myself, and I have never forgotten it, and I am not going to spend my last years in another courtroom in another country fighting for a few hundred dollars I do not need. David and Hanna will keep the store. David will run it alone, with you, and you will make it work because you are the one who can. The store is yours now. I am going home and I am going to sit on the porch and think about what kind of small house I am going to buy."
+"Hanna." He looked at her. His face was very tired. "I have spent my life arguing with men about contracts and signatures and what is owed to whom. I argued in a stone courtroom in Akkerman in 1874 and the judge told me I was arguing so I would know how to behave myself, and I have never forgotten it, and I am not going to spend my last years in another courtroom in another country fighting for a few hundred dollars I do not need. David and Hanna will keep the store. David will run it alone, with you, and you will make it work because you are the one who can. The store is yours now. I am going home and I am going to sit on the porch and think about what kind of small house I am going to buy."
 
 Hanna was quiet for a long moment.
 
@@ -334,7 +334,7 @@ He took it down. He carried it to the small writing desk by the window. He sat d
 
 The two entries were there in his careful schoolmaster's hand:
 
-*Die russische Schuld bezahlt.*
+*Den 14. September 1878. Die russische Schuld bezahlt.*
 
 *Den 12. Juni 1882. Meine Mutter ist gestorben in Kulm. Anna Elisabeth Luise Strümpske Isaak. Sie war 83 Jahre alt.*
 

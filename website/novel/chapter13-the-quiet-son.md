@@ -8,7 +8,7 @@ Parkston, Dakota Territory — 1880 to 1887
 
 David broke his own ground in the autumn of 1880, on a corner of his father's quarter section that nobody else had gotten around to.
 
-He was twenty years old. He had been working his father's land for two years and the fields his father rented in Sophiental for as long as he could remember before that, and he had decided, sometime in the late summer after Emanuel was born, that he wanted a piece of earth that nobody else had a claim on. Not legally — he was too young yet to file his own homestead, and the corner he picked was still officially Gottlieb's. But Gottlieb had said yes when he asked. Gottlieb had said yes the way he said most things to David, which was without making a speech about it.
+He was twenty years old. He had been working his father's land for two years and his father's father's land for as long as he could remember before that, and he had decided, sometime in the late summer after Emanuel was born, that he wanted a piece of earth that nobody else had a claim on. Not legally — he was too young yet to file his own homestead, and the corner he picked was still officially Gottlieb's. But Gottlieb had said yes when he asked. Gottlieb had said yes the way he said most things to David, which was without making a speech about it.
 
 The corner was three quarters of an acre on the western edge of the section, where the grass grew slightly taller because of how the rain ran off the rise. David walked it once at sunrise to see what he was dealing with, and then he went back to the barn and took down the old plow — not the borrowed one, the one Gottlieb had bought in July with the *Baschtam* money — and he hitched up the team and walked them out to the corner alone.
 
@@ -26,7 +26,7 @@ He stood there for a long minute, breathing.
 
 Then he went back to the start and cut the second furrow, and the third, and he kept cutting until the sun was directly overhead and Louisa rang the bell on the porch for dinner, and he drove the team back across the prairie toward the house with his hands shaking from the work and his mouth set in something that was not quite a smile.
 
-He did not say anything about it at dinner. Magdalena, who was eleven and noticed everything, watched him eat and watched him not talk, and after the meal she followed him out to the yard and stood beside him while he washed his hands at the pump.
+He did not say anything about it at dinner. Magdalena, who was twelve and noticed everything, watched him eat and watched him not talk, and after the meal she followed him out to the yard and stood beside him while he washed his hands at the pump.
 
 "You broke ground today," she said.
 
@@ -34,7 +34,7 @@ He did not say anything about it at dinner. Magdalena, who was eleven and notice
 
 "Your boots. There's prairie dirt on them, not the dirt from Father's field."
 
-He looked at her. She was eleven years old and she had her mother's eyes and her father's stubbornness and a way of standing very still while she figured something out.
+He looked at her. She was twelve years old and she had her mother's eyes and her father's stubbornness and a way of standing very still while she figured something out.
 
 "Don't tell anyone," he said.
 
@@ -72,7 +72,7 @@ After a long minute his father got up. He went to the shelf where the family Bib
 
 The flyleaf already had one line on it, in his careful schoolmaster's hand:
 
-*Die russische Schuld bezahlt.*
+*Den 14. September 1878. Die russische Schuld bezahlt.*
 
 Below it, Gottlieb wrote a second line:
 
@@ -128,7 +128,7 @@ David did not know what to say to this, because it was true, and because nobody 
 
 "Where did you learn English?" he asked, after he had swallowed.
 
-"I was born in it. I was born in Illinois. My parents came over from Württemberg in the fifties and they spoke German to me at home but English on the porch and English at the store and English to the neighbors, and so I have always had both. It is not unusual where I come from." She paused. "It is unusual here. Most of the people here speak German all day and English only when they have to, and badly."
+"I was born in it. I was born in Missouri. My parents came over from Württemberg in the fifties and they spoke German to me at home but English on the porch and English at the store and English to the neighbors, and so I have always had both. It is not unusual where I come from." She paused. "It is unusual here. Most of the people here speak German all day and English only when they have to, and badly."
 
 "My English is bad."
 

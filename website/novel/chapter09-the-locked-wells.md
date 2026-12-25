@@ -32,7 +32,7 @@ She thought about that. “Then how do we get in?”
 
 “Out of what?”
 
-He didn't answer. He had seen Sophiental once, in June: a long slope of grass running down to a hollow, a few low roofs along the bottom, the estate's sheep pens up on the rise, and not one tree between there and the sky.
+He didn't answer. He had seen Sophiental once, in June: a long slope of grass running down to a hollow, the estate's sheep pens up on the rise, and not one tree between there and the sky.
 
 Regina went to look at the door they were leaving, as though to decide whether it would mind.
 
@@ -370,7 +370,7 @@ On the third afternoon the breeze came round from the south, cool against Gottli
 
 They came down into the hollow as the sun was going.
 
-A girl was driving the geese in between the houses. Beyond the last yard, where he had tethered his horse in June, there were four humps of earth along the valley side, with smoke coming up out of the ground, and a few wagons standing about with their shafts down. Up on the rise were the estate's long sheep pens and its haystacks and the steward's house.
+Beyond the last house there were four humps of earth along the valley side, with smoke coming up out of the ground, and a few wagons standing about with their shafts down. Up on the rise were the estate's long sheep pens and its haystacks and the steward's house.
 
 A woman climbed up out of one of the humps, wiping her hands on her apron, and called to them. She had come from the Swabian villages beyond the Dniester, they learned later, and her German was so different from theirs that Gottlieb caught one word in three. The word was *water*. She pointed down the hollow. Daniel answered her slowly and loudly, as if she were deaf, and she answered him slowly and loudly back.
 
@@ -380,7 +380,7 @@ Then she began untying the shawl. “The wagon there,” she said, “with its b
 
 Gottlieb did what she said.
 
-The nearest well stood at the bottom of the hollow, a long pole balanced on a forked post, with a bucket hanging from one end.
+The well stood at the bottom of the hollow, a long pole balanced on a forked post, with a bucket hanging from one end.
 
 “Is it locked?” asked Regina, who had followed him down.
 
@@ -400,7 +400,7 @@ Before the light went, he climbed out of the hollow to the land the estate's man
 
 He knew what he was looking for. On the hill at Kulm the best fields were black, and a handful squeezed hard would keep the print of your fingers. This was paler. It was still warm from the day, and when he squeezed it, it held for a moment and then crumbled. He dug down with his knife to see how deep the dark went. A hand's depth, perhaps. Then paler still.
 
-Two horses could pull a plow through that all day, and there was more of it than he could see the end of. Whether it would hold water through a dry summer, he did not know. He would have to ask the people down by the well what they had taken off their fields this summer.
+Two horses could pull a plow through that all day, and there was more of it than he could see the end of. Whether it would hold water through a dry summer, he did not know.
 
 He stayed on his knees. Five people would have to live on what came out of this ground. He pressed the loose handful together once more, trying to make it hold.
 

@@ -38,7 +38,7 @@ She did not say anything for a long moment. The wind moved her shawl. Behind the
 
 "In this place we do not want to die."
 
-He looked at her. She was looking straight out across the broken country. Her face had the particular expression he had only seen on it twice before in thirty-two years of marriage — once in Sophiental when she asked where they would take the children, and once in the steerage bunk on the *Mosel* when she had reached down for his hand in the dark.
+He looked at her. She was looking straight out across the broken country. Her face had the particular expression he had only seen on it twice before in thirty-two years of marriage — once at the kitchen table in Sophiental when she had said *yes* without turning around, and once in the steerage bunk on the *Mosel* when she had reached down for his hand in the dark.
 
 "No," he said. "We do not."
 
@@ -264,7 +264,7 @@ Magdalena married Adam Sailer on the twenty-seventh of October, 1889, in the Kre
 
 Adam was a Bessarabian German from a family that had come over in 1882 and settled near Bismarck, and he had met Magdalena at a harvest gathering in September of '88 and had been writing her letters every two weeks since, and in August of '89 he had ridden up from Bismarck on a borrowed horse and asked Gottlieb's permission in the formal old-country way that nobody in Mercer County still bothered with except the most serious young men, and Gottlieb had said yes because Adam was steady and quiet and obviously in love with his daughter and because Magdalena, when asked, had said yes herself in the dry matter-of-fact voice she had inherited from her mother.
 
-She was twenty. She had grown into a tall, serious woman with the wide watching eyes she had carried since the *Mosel*, and on the morning of her wedding she sat very still on a kitchen chair in the middle of Hanna's small frame house in Krem while Hanna did her hair.
+She was twenty-one. She had grown into a tall, serious woman with the wide watching eyes she had carried since the *Mosel*, and on the morning of her wedding she sat very still on a kitchen chair in the middle of Hanna's small frame house in Krem while Hanna did her hair.
 
 Hanna had decided weeks ago what the hair was going to look like. Magdalena had not been consulted. Magdalena had not needed to be consulted, because Hanna was the only person in Mercer County who knew how to do the new style, and the new style was what Magdalena was having, and that was the end of the discussion.
 
@@ -306,7 +306,7 @@ Every German family within twenty miles had come — Isaaks, Schulzes, Kleins, H
 
 Magdalena walked down the center aisle on her father's arm.
 
-Gottlieb was fifty-five. He had walked his daughter down the center of a room that was not a church to give her to a man she had chosen, and he had done it in a state that had been a state for two days, in a country he had been a citizen of for ten years, in a county that had not existed when he arrived in America, and he was wearing the same coat he had worn to court in Akkerman the year the harvest failed, because it was still his best coat and he was not the kind of man who bought a new coat for a wedding when the old one fit.
+Gottlieb was fifty-five. He had walked his daughter down the center of a room that was not a church to give her to a man she had chosen, and he had done it in a state that had been a state for two days, in a country he had been a citizen of for ten years, in a county that had not existed when he arrived in America, and he was wearing the same coat he had worn to court in Akkerman in 1874, because it was still his best coat and he was not the kind of man who bought a new coat for a wedding when the old one fit.
 
 The pastor performed the ceremony. The vows were the same vows. The Bible reading was Genesis, the same Genesis that had been read at Gottlieb and Louisa's wedding in Kulm in 1854, the same words in the same German, threading backward through the family like a rope tied to a place that no longer existed.
 
@@ -356,7 +356,7 @@ She thought about it for a long time. The fiddler started a new tune. Magdalena 
 
 "Are you happy, Louisa?"
 
-She turned her head and looked at him. Her eyes, in the long October light, were the same eyes that had looked at him at the stove in Kulm on the morning after Simon died, the same eyes that had gone down the column of figures in Sophiental and seen what they owed, the same eyes that had watched her mother take a drink of water in steerage on the *Mosel*.
+She turned her head and looked at him. Her eyes, in the long October light, were the same eyes that had looked at him at the stove in Sophiental on the morning after Simon died, the same eyes that had said *yes* without turning around, the same eyes that had said *I will not die on this ship* in a Bessarabian whisper to her own mother in steerage on the *Mosel*.
 
 "I am content," she said. "Which is better."
 

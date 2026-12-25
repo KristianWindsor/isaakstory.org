@@ -8,9 +8,9 @@ Sophiental, Bessarabia — September 1873
 
 Louise drew the bread out of the oven on the long wooden paddle and tipped the loaves onto the table to cool. They were yellower than bread should be. Since the threshing she had been stretching the flour with cornmeal, half and half, and the crust split as it cooled.
 
-It was her own oven. She had wanted one at Kulm more than she had wanted anything, and in thirteen years in the hollow she had got it, and a house around it, and a door she could shut. Ten of them sat down to supper, counting Emilie on her mother's knee. Regina and Jacob took the ends of the benches, where there was hardly room, so the little ones could have the middle.
+It was her own oven. She had wanted one at Kulm more than she had wanted anything, and in thirteen years in the hollow she had got it, and a house around it, and a door she could shut. Ten of them sat down to supper. Regina and Jacob took the ends of the benches, where there was hardly room, so the little ones could have the middle.
 
-Wilhelmine and Solomon had spent the afternoon on their knees on the threshing floor, picking grains out of the cracks, and Wilhelmine had kept the count.
+The little ones had spent the afternoon on their knees on the threshing floor, picking grains out of the cracks, and Wilhelmine had kept the count.
 
 “A hundred and four,” she said. “Solomon has nine.”
 

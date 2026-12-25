@@ -2,21 +2,21 @@
 
 # The Crossing
 
-The Road to Odessa — March 1878
+The Road to Odessa — February 1878
 
 ---
 
 August came with the cart at dawn.
 
-He had been on the road from Kulm for days and had driven the last stretch by moonlight, the horse picking its way along frozen ruts, because August was the kind of man who would rather lose a night of sleep than risk being late for something that mattered. He pulled up in front of Gottlieb's house just as the sky was going grey in the east, and he sat on the bench and waited without knocking, because the lamp was already lit inside and he could hear the family moving.
+He had driven the last fifteen miles of the road from Kulm in the dark, the horse picking its way along frozen ruts by moonlight, because August was the kind of man who would rather lose a night of sleep than risk being late for something that mattered. He pulled up in front of Gottlieb's house just as the sky was going grey in the east, and he sat on the bench and waited without knocking, because the lamp was already lit inside and he could hear the family moving.
 
-They had been packing since before the sun went down. Louisa had not slept. She had spent the final hours walking through the empty rooms of the house — the house they were leaving on the landlord's ground, now that the tools and the livestock had been sold and everything they meant to keep was in two trunks — touching the walls, the doorframe, the window ledge where she had set a candle every Christmas since they put the window in. She did not cry. She had cried earlier, in private, and she was finished with it now.
+They had been packing since before the sun went down. Louisa had not slept. She had spent the final hours walking through the empty rooms of the house — the house that was no longer hers, that had been sold to a family from Tarutino along with the tools and the livestock and everything else that would not fit in two trunks — touching the walls, the doorframe, the window ledge where she had set a candle every Christmas for eighteen years. She did not cry. She had cried earlier, in private, and she was finished with it now.
 
 Gottlieb carried the trunks out. Jacob helped. David helped. Daniel, who was fifteen and furious at being treated like a child, carried the smaller bags with an exaggerated display of strength that fooled no one. Regina, twenty-two, moved through the house behind her mother, checking the rooms one last time, closing doors that would never need to be closed again.
 
-Solomon stood in the yard, watching everything. He had just turned thirteen, and he had not stopped talking since the previous afternoon. "Where does the ship leave from? How big is the ship? How long does it take to cross the ocean? What language do they speak in America? Will there be Indians?" David, who had appointed himself Solomon's handler, answered each question with the patience of an older brother who has long since accepted that silence is not an option.
+Solomon stood in the yard, watching everything. He was twelve, and he had not stopped talking since the previous afternoon. "Where does the ship leave from? How big is the ship? How long does it take to cross the ocean? What language do they speak in America? Will there be Indians?" David, who had appointed himself Solomon's handler, answered each question with the patience of an older brother who has long since accepted that silence is not an option.
 
-Magdalena came out next. She was nine, holding her younger sister Emilie by the hand — Emilie was five and had been crying since she woke up, not because she understood what was happening but because the house was empty and empty houses frightened her. Wilhelmina, eleven, walked behind them, carrying a cloth bag with the hymnal and a wooden doll that had been hers since infancy and that she had refused, absolutely and without negotiation, to leave behind.
+Magdalena came out last. She was nine, holding her younger sister Emilie by the hand — Emilie was five and had been crying since she woke up, not because she understood what was happening but because the house was empty and empty houses frightened her. Wilhelmina, ten, walked behind them, carrying a cloth bag with the hymnal and a wooden doll that had been hers since infancy and that she had refused, absolutely and without negotiation, to leave behind.
 
 Louisa carried Antonie. The baby — not quite two — slept against her mother's shoulder, oblivious to the fact that she was leaving the only country she would never remember.
 
@@ -26,11 +26,11 @@ Eleven Isaaks. Two trunks. One Bible, one hymnal, and the clothes on their backs
 
 The Schulzes arrived while August was still loading.
 
-They came down the lane in two carts — Louisa's father Johann on the bench of the first one, her brother Wilhelm on the bench of the second, and riding with them were Louisa's mother Christiana, Wilhelm's wife Susanne, and Wilhelm's eight children ranging from Friedrich, who was eighteen and already as tall as his father, to Christian, the baby, wrapped in three layers of wool against his mother's chest.
+They came down the lane in two carts — Louisa's father Johann on the bench of the first one, her brother Wilhelm on the bench of the second, and between them the entire remainder of the Schulz family in Sophiental: Louisa's mother Christiana, Wilhelm's wife Susanne, and Wilhelm's eight children ranging from Friedrich, who was eighteen and already as tall as his father, to Christian, who was six months old and wrapped in three layers of wool against his mother's chest.
 
 Louisa came out of the house and stopped on the step.
 
-Her father climbed down from the cart. He was seventy-eight now, and the climb down was slower than it had been even six months ago, and when his boots hit the frozen ground he stood for a moment with one hand on the cart's rail before he let go. On the bed of the cart behind him, lashed down with rope, was the wooden trunk from Poland. She had watched him pack it a week ago. She had not expected to see it again until Bremen.
+Her father climbed down from the cart. He was seventy-nine now, and the climb down was slower than it had been even six months ago, and when his boots hit the frozen ground he stood for a moment with one hand on the cart's rail before he let go. On the bed of the cart behind him, lashed down with rope, was the wooden trunk from Poland. She had watched him pack it a week ago. She had not expected to see it again until Bremen.
 
 "I thought you were going to meet us at the station," she said.
 
@@ -72,7 +72,7 @@ He walked over to his father-in-law and extended his hand. Johann Schulz took it
 
 ---
 
-They finished loading the three carts in the grey light. August and Wilhelm working together on the heavier bags, the older boys pitching in, the younger children finding places among the trunks the way children always find places, by argument and negotiation and the occasional sharp elbow. Louisa climbed onto the bench beside August with Antonie in her arms. Christiana rode in Wilhelm's cart, wrapped in a blanket, with little Louise in her lap. Gottlieb walked. Jacob and David walked. Daniel walked, though he made it clear through the particular angle of his shoulders that he would have preferred to ride.
+They loaded both carts in the grey light. August and Wilhelm working together on the heavier bags, the older boys pitching in, the younger children finding places among the trunks the way children always find places, by argument and negotiation and the occasional sharp elbow. Louisa climbed onto the bench of August's cart next to her husband. Christiana rode in Wilhelm's cart, wrapped in a blanket, with little Louise in her lap. Gottlieb walked. Jacob and David walked. Daniel walked, though he made it clear through the particular angle of his shoulders that he would have preferred to ride.
 
 The carts turned north toward Akkerman, and Sophiental fell behind them, house by house, until it was just a line of low rooftops against the steppe sky, and then it was nothing at all.
 
@@ -80,47 +80,43 @@ The carts turned north toward Akkerman, and Sophiental fell behind them, house b
 
 They reached Akkerman by midday.
 
-The road came down from the steppe into the town along the shore of the Dniester estuary — a broad, flat arm of water, grey-green and still — and as they descended, the fortress appeared.
+The road came down from the steppe into the town along the shore of the Dniester estuary — a broad, flat arm of water, grey-green and still, stretching east toward the Black Sea — and as they descended, the fortress appeared.
 
 Solomon Isaak saw it first. "What is *that*?"
 
-It rose from the rocky shore like something out of a story that no one in the family had ever been told — massive walls of pale stone stretching for what seemed like miles along the water's edge. Towers — round ones, square ones, some intact and some half-crumbled — punctuated the walls at intervals, and behind the walls the citadel loomed, its own towers rising above the rest like a castle within a castle. The whole structure was enormous and ancient and utterly unlike anything in the German colonies, where the tallest building was the church steeple and the oldest thing was a fifty-year-old acacia tree.
+It rose from the rocky shore like something out of a story that no one in the family had ever been told — massive walls of white limestone, fifteen meters high in places, stretching for what seemed like miles along the water's edge. Towers — round ones, square ones, some intact and some half-crumbled — punctuated the walls at intervals, and behind the walls the citadel loomed, its own towers rising above the rest like a castle within a castle. The whole structure was enormous and ancient and utterly unlike anything in the German colonies, where the tallest building was the church steeple and the oldest thing was a fifty-year-old acacia tree.
 
 "It's the fortress," Gottlieb said. "Akkerman. It's been here since before the Turks."
 
 He did not say more, because Akkerman held other memories for him — the stone courtroom, the judges, the contract — and he did not want to think about those things on this morning, on this road, heading in this direction. But Solomon could not stop staring, and Magdalena could not stop staring, and even Daniel, who was pretending not to be impressed by anything, turned his head as they passed and watched the walls slide by with the involuntary attention of a boy seeing something that is simply too large to ignore.
 
-At the landing there was a line of grain carts ahead of them. By the time it was their turn to go aboard, Solomon had counted the towers three times and come out different every time.
+They did not stop. They did not enter the town. The carts rolled south along the coast road, and the fortress receded behind them — first the towers, then the walls, then just a pale smear of limestone against the grey sky.
 
 ---
 
-The horse balked at the planks. August got down and put his coat over her eyes and led her onto the barge. She stood trembling between the shafts until he took the coat off again, and by then the steamer had them in tow for Ovidiopol.
+South of Akkerman, the road followed the coast, and for a few miles they could see the Black Sea.
 
-Solomon and Daniel scrambled to the back of the cart to watch the fortress grow small. Even Emilie stopped crying and stared, her small mouth open, at the flat grey expanse stretching to the horizon. A little way off a fishing boat was coming about. They could see a man standing up in it, hauling on a rope.
+The children had never seen it. Solomon and Daniel scrambled to the back of the cart to look. Even Emilie stopped crying and stared, her small mouth open, at the flat grey expanse stretching to the horizon. It was the biggest thing any of them had ever seen — bigger than the steppe, bigger than the sky, bigger than anything they had been taught to imagine.
 
-"Is this the Black Sea?" Solomon asked. He was gripping the side of the cart with both hands.
+"That's the Black Sea," David said to Solomon, who was gripping the side of the cart with both hands.
 
-"The liman," David said. "The river runs into the sea down there."
+"It doesn't look black."
 
-"Where?"
+"It's the name."
 
-David pointed south.
+"Why is it called that if it's not black?"
 
-"Can you see it?"
+David did not know. Nobody knew. The sea was grey and green and silver, and it moved in slow, flat swells that caught the light and scattered it, and the wind coming off it smelled like salt and fish and distance, and the gulls wheeled above it, crying in voices that sounded nothing like the hawks of the steppe.
 
-"No."
-
-For once Solomon had no more questions. He stood looking where David had pointed, into the long glitter of the water. A gull hung in the air beside them, keeping up with the barge without moving its wings.
-
-Louisa looked at the water and then looked away. She had never been comfortable with large things she could not understand, and the liman was both. Gottlieb watched her face and said nothing, but he thought about the ocean — the real ocean, the Atlantic, the one they would cross in a few weeks — and he thought, quite clearly, that he could not swim. He had never learned. There had been nowhere on the steppe to learn. He was forty-three years old and he was about to put his wife, his nine children, his wife's elderly parents, and his wife's brother's entire family on a ship, and if that ship went down he would not be able to save any of them, not one. He looked at Louisa's profile against the grey water and did not say any of this out loud.
+Louisa looked at the water and then looked away. She had never been comfortable with large things she could not understand, and the sea was both. Gottlieb watched her face and said nothing, but he thought about the ocean — the real ocean, the Atlantic, the one they would cross in a few weeks — and he thought, quite clearly, that he could not swim. He had never learned. There had been nowhere on the steppe to learn. He was forty-three years old and he was about to put his wife, his nine children, his wife's elderly parents, and his wife's brother's entire family on a ship, and if that ship went down he would not be able to save any of them, not one. He looked at Louisa's profile against the grey water and did not say any of this out loud.
 
 ---
 
 **Odessa**
 
-They spent the night on the far bank. The next day they took the post road through Grossliebental to Odessa. When the carts pulled up at the railway station, August climbed down and stood in the street and looked at his brother.
+They reached Odessa in the late afternoon — sixty-five miles from Sophiental — and the carts pulled up at the railway station, and August climbed down and stood in the street and looked at his brother.
 
-This was where they parted. August would drive the cart back to Kulm, sell the horse, settle his own affairs, and follow in the autumn. Gottlieb would board a train heading west, toward Bremen, toward a ship, toward the other side of the world.
+This was where they parted. August would drive the cart back to Kulm, sell the horse, settle his own affairs, and follow in six months. Gottlieb would board a train heading west, toward Bremen, toward a ship, toward the other side of the world.
 
 The brothers did not embrace. They stood facing each other in the noise and dust of the Odessa street — two middle-aged farmers from the steppe, sunburned and rough-handed, dressed in their church clothes because they owned nothing better — and they said the things men say when they are trying not to say the thing that matters.
 
@@ -138,11 +134,11 @@ August looked at the children in the cart — at Solomon, who was already asking
 
 "I always have."
 
-August climbed back onto the cart. He picked up the reins. He looked at Gottlieb one more time, and then he turned the horse and drove back the way they had come, toward the crossing and the long road to Kulm.
+August climbed back onto the cart. He picked up the reins. He looked at Gottlieb one more time, and then he turned the horse and drove north, back toward the steppe, back toward Kulm, back toward the life he had six more months of living before he would stand in this same street and board this same train and follow his brothers west.
 
 Gottlieb watched him go. Then he turned to his family — to Louisa, to Regina, to Jacob and David and Daniel and Solomon and Magdalena and Wilhelmina and Emilie and Antonie, and to the Schulzes gathered with their own trunks a few yards away — and he said, in a voice that was not loud but that carried: "Let's pray."
 
-They bowed their heads right there on the platform, twenty-three people standing among their trunks while the crowd of a Russian port city flowed around them like water around stones. Gottlieb prayed in German — the plain, direct German of the Lutheran colonies, without flourish, without poetry, just a man asking God to protect his family on a journey that was too big for any man to manage alone. He asked for safe passage. He asked for strength. He asked for the courage to keep walking when the road got dark, and he asked — this last part quietly, almost to himself — for forgiveness for leaving the country where his father and little Simon were buried, and for the faith to believe that the place he was going would be worth what it cost to get there.
+They bowed their heads right there on the platform, twenty-one people standing among their trunks while the crowd of a Russian port city flowed around them like water around stones. Gottlieb prayed in German — the plain, direct German of the Lutheran colonies, without flourish, without poetry, just a man asking God to protect his family on a journey that was too big for any man to manage alone. He asked for safe passage. He asked for strength. He asked for the courage to keep walking when the road got dark, and he asked — this last part quietly, almost to himself — for forgiveness for leaving the place where his parents were buried, and for the faith to believe that the place he was going would be worth what it cost to get there.
 
 Louisa said *Amen*. The children said *Amen*. Johann Schulz said *Amen* in a voice that was older than any of theirs, and Wilhelm said *Amen* beside him, and Solomon Isaak said *Amen* slightly too loud, the way he did everything.
 
@@ -154,9 +150,9 @@ They boarded the train.
 
 The railway connected Odessa to the European network, and the journey that had taken Gottlieb's grandfather four months by wagon would now take days. The children pressed their faces to the windows. Most of them had never been on a train. Solomon Isaak kept asking how fast they were going, and Daniel Isaak kept inventing numbers, until Louisa told them both, in the voice, to sit down and be quiet.
 
-They crossed the border out of the Russian Empire. No ceremony. No farewell. Just a change in the uniforms of the officials and a stamp on the passport and a line on a map. For the first time Gottlieb could believe that Russia was finished with them and they with it. Gottlieb felt the moment pass through him like a shudder, though he said nothing about it and no one noticed.
+They crossed the border out of the Russian Empire. No ceremony. No farewell. Just a change in the uniforms of the officials and a stamp on the passport and a line on a map that meant they were no longer subjects of the Tsar — that Russia was finished with them and they with it. Gottlieb felt the moment pass through him like a shudder, though he said nothing about it and no one noticed.
 
-Johann Schulz noticed. He was sitting across the aisle with Christiana asleep against his shoulder, and when he saw Gottlieb's face he reached across and tapped his son-in-law's knee once, and then left his hand there for a moment before withdrawing it. It was the closest thing to an embrace that had passed between the two men in the twenty-three years since Gottlieb had married Louisa, and Gottlieb would remember it for the rest of his life.
+Johann Schulz noticed. He was sitting across the aisle with Christiana asleep against his shoulder, and when he saw Gottlieb's face he reached across and tapped his son-in-law's knee once, and then left his hand there for a moment before withdrawing it. It was the closest thing to an embrace that had passed between the two men in eighteen years of marriage, and Gottlieb would remember it for the rest of his life.
 
 Austria-Hungary. The bread tasted different. The language on the platform signs changed. The officials wore different uniforms but looked at them with the same indifference.
 
@@ -178,13 +174,13 @@ The Norddeutscher Lloyd operated out of Bremerhaven, where passengers were proce
 
 They were housed in emigrant barracks near the quay — long, clean, institutional rooms where families slept in rows, waiting for their ship. The barracks smelled like carbolic soap and boiled potatoes and the particular anxiety of people who have sold everything they own and are now waiting for the next thing to happen. Solomon Isaak made friends with a boy from a Swabian family headed for Nebraska. Emilie cried most of the first night and would not be consoled until Regina took her outside and showed her the ships in the harbor — enormous iron-hulled vessels with smokestacks and masts, the largest things any of them had ever seen.
 
-The city itself, the part of Bremen they had walked through on the way to the barracks, was a shock to noses that had spent their lives on a steppe where the wind carried everything away. Bremen in March smelled like horses — thousands of them, pulling cabs and drays and private carriages through streets that had not been cleaned since the last good rain — and like coal smoke and river mud and the sour, closed-up smell of too many people living on top of each other. Solomon Isaak held his nose theatrically for the first half-mile and then gave up because his arm got tired. Little Louise Schulz, walking between her mother and her aunt, asked in a whisper whether the whole city smelled like this, and Susanne said yes, and Louise said she wanted to go home, and Susanne picked her up and did not answer.
+The city itself, the part of Bremen they had walked through on the way to the barracks, was a shock to noses that had spent their lives on a steppe where the wind carried everything away. Bremen in February smelled like horses — thousands of them, pulling cabs and drays and private carriages through streets that had not been cleaned since the last good rain — and like coal smoke and river mud and the sour, closed-up smell of too many people living on top of each other. Solomon Isaak held his nose theatrically for the first half-mile and then gave up because his arm got tired. Little Louise Schulz, walking between her mother and her aunt, asked in a whisper whether the whole city smelled like this, and Susanne said yes, and Louise said she wanted to go home, and Susanne picked her up and did not answer.
 
-On the second evening, Gottlieb gathered both families in their corner of the barracks — the Isaaks and the Schulzes together, twenty-three people in a cluster of bunks — and read from the Bible. He chose Psalm 107: *Those who go down to the sea in ships, who do business on great waters; they see the works of the Lord, and His wonders in the deep.* His voice, reading the familiar German words in this unfamiliar place, drew the attention of the families in the neighboring bunks, who stopped what they were doing and listened, because the words were the same words they all knew, and the fear was the same fear they all carried, and for a few minutes the barracks was not a holding pen for emigrants but a church without walls.
+On the second evening, Gottlieb gathered both families in their corner of the barracks — the Isaaks and the Schulzes together, twenty-one people in a cluster of bunks — and read from the Bible. He chose Psalm 107: *Those who go down to the sea in ships, who do business on great waters; they see the works of the Lord, and His wonders in the deep.* His voice, reading the familiar German words in this unfamiliar place, drew the attention of the families in the neighboring bunks, who stopped what they were doing and listened, because the words were the same words they all knew, and the fear was the same fear they all carried, and for a few minutes the barracks was not a holding pen for emigrants but a church without walls.
 
 Johann Schulz sat on the edge of a bunk with his hands folded over his knees and his eyes closed and his lips moving silently along with the German.
 
-The ship was the SS *Mosel*. The Isaaks and the Schulzes were in steerage, with more than four hundred others.
+The ship was the SS *Mosel*. The Isaaks and the Schulzes were in steerage, with six hundred others.
 
 ---
 
@@ -192,25 +188,25 @@ The ship was the SS *Mosel*. The Isaaks and the Schulzes were in steerage, with 
 
 The *Mosel* departed Bremerhaven and steamed down the coast to Southampton, where she took on English passengers and coal.
 
-Solomon stood at the rail as the ship entered the English Channel and watched the water with an expression that shifted, over the course of an hour, from excitement to awe to something that looked very much like fear. On the barge he had been able to look back and count the towers. Now there was no bottom he could see and no shore he could reach and the water stretched in every direction without end. He gripped the rail and did not let go until David came and stood beside him and put a hand on his shoulder and said, very calmly, "It's just water."
+Solomon stood at the rail as the ship entered the English Channel and watched the water with an expression that shifted, over the course of an hour, from excitement to awe to something that looked very much like fear. He had seen the Black Sea from the road — flat and grey and far away — but this was different. This was beneath him. The ship was *on* it, and it was moving, and there was no bottom he could see and no shore he could reach and the water stretched in every direction without end. He gripped the rail and did not let go until David came and stood beside him and put a hand on his shoulder and said, very calmly, "It's just water."
 
 "It's not just water," Solomon said. "It's all the water."
 
 David looked at the Channel — the grey-green chop, the distant smudge of the English coast, the sails and smokestacks of other ships — and he could not argue with this.
 
-Steerage was below the waterline, in compartments fitted with rows of narrow wooden bunks stacked three high. The air was close — a permanent fog of body heat, damp wool, engine grease, and the sweetish stench of seasickness. The engines throbbed through the iron hull day and night, a vibration you felt in your teeth. More than four hundred people in a space designed for efficiency, not comfort, rolling west across the Atlantic at thirteen knots.
+Steerage was below the waterline, in compartments fitted with rows of narrow wooden bunks stacked three high. The air was close — a permanent fog of body heat, damp wool, engine grease, and the sweetish stench of seasickness. The engines throbbed through the iron hull day and night, a vibration you felt in your teeth. Six hundred people in a space designed for efficiency, not comfort, rolling west across the Atlantic at thirteen knots.
 
-The Isaaks and Schulzes had claimed adjacent bunks in one corner of the compartment, which meant that twenty-three people slept and ate and were seasick within arm's reach of each other for ten days. Christiana Schulz got sick first — on the second day, hard, and did not get up for four days. Louisa moved between her own bunk and her mother's, sponging her mother's forehead with water from a tin cup, holding the cup to her lips, murmuring in the quiet voice of a daughter who had decided, without discussion, that this was her job now. She herself was sick — a steady, grinding nausea — but she refused to be in her bunk while her mother was in hers, and so she worked through it with her jaw set, the way she had worked through every hard thing in her life.
+The Isaaks and Schulzes had claimed adjacent bunks in one corner of the compartment, which meant that twenty-one people slept and ate and were seasick within arm's reach of each other for ten days. Christiana Schulz got sick first — on the second day, hard, and did not get up for four days. Louisa moved between her own bunk and her mother's, sponging her mother's forehead with water from a tin cup, holding the cup to her lips, murmuring in the quiet voice of a daughter who had decided, without discussion, that this was her job now. She herself was sick — a steady, grinding nausea — but she refused to be in her bunk while her mother was in hers, and so she worked through it with her jaw set, the way she had worked through every hard thing in her life.
 
 On the fourth day Christiana opened her eyes and whispered *Wasser*, and Louisa held the cup, and her mother drank, and then her mother said, in a voice too thin to carry: "I will not die on this ship, *Liebchen*. I have decided." And Louisa, who had been awake for most of four nights, put her face down against the edge of her mother's bunk and wept silently for about thirty seconds, and then she lifted her head and wiped her face on her sleeve and went to check on Antonie.
 
-Regina took over the younger children. She had been her mother's deputy for years, and she moved through the compartment with quiet competence — feeding Emilie, keeping Solomon from climbing the bunk ladders, making sure Wilhelmina ate something even when the ship rolled and the smell made eating feel like an act of defiance. Susanne Schulz did the same on her side of the bunks, with Lydia and her own Wilhelmina helping, and between the two older women the younger children were kept alive and reasonably clean through a week that none of them would ever fully remember.
+Regina took over the younger children. She had been her mother's deputy for years, and she moved through the compartment with quiet competence — feeding Emilie, keeping Solomon from climbing the bunk ladders, making sure Wilhelmina ate something even when the ship rolled and the smell made eating feel like an act of defiance. Susanne Schulz did the same on her side of the bunks, with Lydia and her own Wilhelmina helping, and between the two older women the twelve younger children were kept alive and reasonably clean through a week that none of them would ever fully remember.
 
 Jacob helped without being asked and never mentioned it. David studied the rigging, asked a deckhand in broken gestures how the engine worked, and came back with information that no one had requested but that Solomon, at least, found fascinating. Friedrich Schulz, eighteen and the oldest of Wilhelm's children, appointed himself the runner between the two family groups, carrying messages and cups of water and occasional small bundles of food from one set of bunks to the other.
 
 Gottlieb spent hours on deck, which was technically reserved for the higher classes, but the crew did not enforce the boundaries strictly, and Gottlieb was the kind of man whose quiet persistence made people step aside rather than argue.
 
-On the crossing to Ovidiopol he had kept his eyes on the far bank. Even out in the middle of the liman, with the wind worrying the water to little white points, he could make out the line of the bluff and a cart going along the top of it. There had been an edge to the water. The Atlantic had no edges. It moved without reference to anything human — calm one hour and violent the next, the water heaving in long, slow swells that lifted the bow and dropped it and lifted it again, endlessly, day after day, as though the ocean were breathing and the ship were a thing caught in its throat.
+The Atlantic was not the Black Sea. He had known this in theory, but knowing it and standing in the middle of it were different things entirely. The Black Sea had been large but comprehensible — you could stand on the shore at Akkerman and see the curve of the coast, the line of the estuary, the fishing boats coming in at evening. It was a sea with edges. The Atlantic had no edges. It moved without reference to anything human — calm one hour and violent the next, the water heaving in long, slow swells that lifted the bow and dropped it and lifted it again, endlessly, day after day, as though the ocean were breathing and the ship were a thing caught in its throat.
 
 It was beautiful. It was terrifying. It was both at once.
 
@@ -260,7 +256,7 @@ Pennsylvania — green, rolling country, thick with forests and rivers. Gottlieb
 
 Pittsburgh at night. The furnaces glowing orange against the dark sky, the rivers reflecting the fires of the steel mills so that the water itself seemed to burn. Solomon pressed his face to the glass and whispered, "Is it always on fire?" and nobody answered because nobody knew.
 
-Chicago. The platform swarming with more people than lived in all of Sophiental. A man selling sausages from a cart called out in German — Bavarian German, not the Bessarabian kind — and Gottlieb bought sausages for everyone, Isaaks and Schulzes both, and divided them out on the platform while the train took on coal, and for a moment, standing in the middle of the largest railroad hub in the world, they were just two families eating sausages.
+Chicago. The platform swarming with more people than lived in the entire Akkerman district. A man selling sausages from a cart called out in German — Bavarian German, not the Bessarabian kind — and Gottlieb bought sausages for everyone, Isaaks and Schulzes both, and divided them out on the platform while the train took on coal, and for a moment, standing in the middle of the largest railroad hub in the world, they were just two families eating sausages.
 
 West of Chicago, the country changed.
 
@@ -316,9 +312,9 @@ Louisa looked at the prairie — the flat, treeless, wind-scoured, limitless pra
 
 Johann turned and saw the Schulzes coming down the platform behind her, and his eyes widened just perceptibly, and then he recovered and walked over and took Johann Schulz's hand with both of his.
 
-"Herr Schulz."
+"Father-in-law."
 
-"Herr Isaak."
+"Son-in-law."
 
 "I did not know you were coming."
 

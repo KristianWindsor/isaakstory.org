@@ -2,13 +2,13 @@
 
 # Wide Open Spaces
 
-Near the future town of Parkston, Dakota Territory — April 1878 to June 1880
+Parkston, Dakota Territory — April 1878 to June 1880
 
 ---
 
 Johann's wife had made *Bierocks*.
 
-Gottlieb ate three of them before he said a word, because he had been eating train food and ship food and emigrant-hall food for six weeks and his body recognized this meal the way a man recognizes his own language after months of listening to someone else's. The Schulzes were at the next table over, because Caroline's house was not big enough to seat them all at one table and so she had set two and pushed them close together.
+Gottlieb ate three of them before he said a word, because he had been eating train food and ship food and emigrant-hall food for six weeks and his body recognized this meal the way a man recognizes his own language after months of listening to someone else's. The Schulzes were at the next table over, because Caroline's house was not big enough to seat twenty-one people at one table and so she had set two and pushed them close together.
 
 "The soil," Gottlieb said finally. "Tell me about the soil."
 
@@ -40,7 +40,7 @@ Wilhelm thought about this for a moment. "Then we file next to each other. As cl
 
 "That was already my plan," Johann said. "I have spoken to the man at the land office in Yankton. He has promised to hold four quarter sections together along the section line west of mine. He thinks I am insane. He has never met a German before."
 
-Old Johann Schulz set down his fork. He was seventy-eight years old and he had not, in all that time, been the kind of man who made speeches at the table.
+Old Johann Schulz set down his fork. He was eighty years old and he had not, in all that time, been the kind of man who made speeches at the table.
 
 "In Pabianice," he said, "my father's farm and his brother's farm were separated by a wagon road. You could shout from one porch to the other and be heard. A half-mile is not a wagon road. But it is closer than an ocean."
 
@@ -52,7 +52,7 @@ Caroline brought more *Bierocks*.
 
 They broke ground three weeks later.
 
-It was the second week of May. Gottlieb stood at the edge of his quarter section with his sons behind him — Jacob, nineteen, David, eighteen, and Daniel, nearly sixteen — and Wilhelm Schulz beside him with his own oldest sons, and behind all of them the borrowed plow and the team of oxen Johann had loaned them until they could buy their own.
+It was the second week of May. Gottlieb stood at the edge of his quarter section with his sons behind him — Jacob, twenty; David, eighteen; Daniel, fifteen — and Wilhelm Schulz beside him with his own oldest sons, and behind all of them the borrowed plow and the team of oxen Johann had loaned them until they could buy their own.
 
 Nobody had said anything for a few minutes. They were looking at the grass.
 
@@ -70,7 +70,7 @@ So they prayed, six men and three boys standing in a line at the edge of a quart
 
 Then Gottlieb took the handles of the plow.
 
-The first furrow was the hardest thing he had done with his body in twenty years. The prairie sod was not soil in the way Bessarabian soil was soil. It was a living mat of roots that had been knitting itself together since the last ice age, and the plow share went in two inches and stuck. He leaned. The oxen leaned. He and Wilhelm together put their weight on the handles and shouted at the team and the share moved an inch, then another, and then with a sound like cloth tearing the sod gave way and a long curl of black earth turned up behind them, glistening, alive, smelling of something Gottlieb had almost forgotten.
+The first furrow was the hardest thing he had done with his body in twenty years. The prairie sod was not soil in the way Bessarabian soil was soil. It was a living mat of roots that had been knitting itself together since the last ice age, and the plow share went in two inches and stuck. He leaned. The oxen leaned. He and Wilhelm together put their weight on the handles and shouted at the team and the share moved an inch, then another, and then with a sound like cloth tearing the sod gave way and a long curl of black earth turned up behind them, glistening, alive, smelling of something Gottlieb had not smelled in nineteen years.
 
 He let go of the handles. He walked around to the open furrow. He knelt down.
 
@@ -92,19 +92,19 @@ They cut the second furrow.
 
 That first summer's *Baschtam* was extraordinary.
 
-*The likes of which we never again had,* Gottlieb would write thirty-six years later, and the sentence trembles with remembered abundance. The kitchen garden Louisa had planted in May went into ground that had never been asked for anything, and when she asked, it gave back with a generosity that bordered on the absurd. Melons the size of a man's head. Cucumbers longer than a child's arm. Pumpkins so heavy that Solomon, who was thirteen and determined to be useful, dropped one on his foot and limped for a week.
+*The likes of which we never again had,* Gottlieb would write thirty-six years later, and the sentence trembles with remembered abundance. The kitchen garden Louisa had planted in May went into ground that had never been asked for anything, and when she asked, it gave back with a generosity that bordered on the absurd. Melons the size of a man's head. Cucumbers longer than a child's arm. Pumpkins so heavy that Solomon, who was twelve and determined to be useful, dropped one on his foot and limped for a week.
 
 Everyone hired out at the harvest. American wages came back in dollars and silver, paid in full on the day the work was done, and Gottlieb counted the money at the kitchen table by lamplight at the end of every week, carefully, suspiciously, the way he had once counted rubles. The first time he wrote down a week's total he had to recount it twice because he could not believe the number.
 
-He did one sum in rubles still. Three hundred and thirty, for the bad year in Sophiental, and the interest on top of it. He kept the figure on a scrap of paper folded small in the pocket of his coat. Every Saturday night he took it out and did the sum again.
+In September he walked into the post office in Parkston and mailed a money order for the equivalent of three hundred and thirty rubles to a man in Sophiental. It was the old debt — the money he had borrowed to pay the rent the Akkerman court had told him he owed. He had carried it across an ocean. He walked out into the September sunshine and stood on the boardwalk and felt something inside his chest unlock that he had not known was locked.
 
-The night he finally paid it off, he would sit for a long time at the table with the worn scrap of paper in front of him. Then he would open the family Bible — the one they had carried from Sophiental — and write in the margin of the front flyleaf in his careful schoolmaster's hand:
+That night he opened the family Bible — the one they had carried from Sophiental — and wrote in the margin of the front flyleaf in his careful schoolmaster's hand:
 
-*Die russische Schuld bezahlt.*
+*Den 14. September 1878. Die russische Schuld bezahlt.*
 
-*The Russian debt paid.*
+*September 14, 1878. The Russian debt paid.*
 
-That first autumn he was still folding the paper up on Saturday nights and putting it back in his pocket.
+He closed the Bible and went to bed.
 
 ---
 
@@ -136,7 +136,7 @@ It was not the wind. The wind was a continuous low howl that you stopped hearing
 
 "Maybe."
 
-They sat in the dark and listened. The sound came and went. Gottlieb did not know what was making it and he did not know how far away it was and he did not know whether the chickens were going to live until morning and he did not know whether old Johann Schulz, frail as he was, was alive at this moment in his bed four hundred yards away in the dark.
+They sat in the dark and listened. The sound came and went. Gottlieb did not know what was making it and he did not know how far away it was and he did not know whether the chickens were going to live until morning and he did not know whether old Johann Schulz, eighty years old and frail, was alive at this moment in his bed four hundred yards away in the dark.
 
 Toward morning the wind dropped. The sound outside stopped. Gottlieb got up and went to the door and opened it.
 
@@ -150,15 +150,15 @@ He shut the door and went to wake the children for breakfast.
 
 Emanuel was born on the eighth of May, 1880, in the sod house Gottlieb and David had finished re-chinking the previous October.
 
-It was a long labor. This was the first of Louisa's children to be born in America. Caroline came from Johann's house with her midwife's bag. Susanne came from the Schulz house with hot water and clean linen. Regina sat at her mother's head and held her hand. The younger girls were sent over to the Schulz house to be out of the way.
+It was a long labor. Louisa was forty-two and this was her tenth child and the first one to be born in America. Caroline came from Johann's house with her midwife's bag. Susanne came from the Schulz house with hot water and clean linen. Regina sat at her mother's head and held her hand. The younger girls were sent over to the Schulz house to be out of the way.
 
 Gottlieb sat on the bench outside.
 
 Wilhelm came over from the Schulz farm at midmorning and sat with him for an hour without speaking, which was the kind of company a man needed at a time like this, and then went back to his own work. Old Johann Schulz came over in the afternoon, slowly, on a cane, and sat down on the bench beside his son-in-law and put a hand on his shoulder and left it there.
 
-"You would think I was waiting for my first," Gottlieb said.
+"I have done this nine times," Gottlieb said.
 
-"Christiana did it eleven times. She said the waiting never got any easier."
+"Christiana did it eleven times. It is no easier the tenth time than the first."
 
 In the late afternoon Caroline came to the door of the sod house and lifted both her hands and clapped them together once, softly, in the gesture that meant *come*. Gottlieb stood up.
 
@@ -186,7 +186,7 @@ A month later, the families gathered at Gottlieb's house for the noon meal on a 
 
 They came in from the section road in twos and threes — Johann and Caroline and their five from the east; August and his Louisa and their four from the north (August had arrived in November and built his house through the winter, and his youngest, Nathaniel, was now seven months old and the size of a small turnip); the other Johann, the cousin from Kulm, who had stepped off the train in Yankton three weeks earlier with his wife and a single trunk and had filed his claim before he had unpacked it; Wilhelm and Susanne and the eight Schulz children walking the four hundred yards from the next quarter section; old Johann Schulz on his cane with Christiana on his arm, carrying their grandchildren's youngest between them.
 
-There were so many of them that old Johann had to wait for the children at the far end to see him take off his hat. Five sod houses on a half-mile of section road, all of them within shouting distance, none of them more than a brisk walk from the next.
+Twenty-nine people. Eleven of them under the age of twelve. Five sod houses on a half-mile of section road, all of them within shouting distance, none of them more than a brisk walk from the next.
 
 Old Johann Schulz said the grace. He said it slowly, in the German of Pabianice, which was almost but not quite the German of Kulm, and the differences in his pronunciation reminded Gottlieb that this old man had been born in another century in another country and had carried his trunk down from the loft and had crossed an ocean at seventy-eight years of age in order to be sitting at this table on this Sunday saying grace over his daughter's husband's new son.
 
