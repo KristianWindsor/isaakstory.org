@@ -146,7 +146,7 @@ Her full name made Karl look at her. She stood with her hands together, the thum
 
 “Yes,” she answered, quiet and clear.
 
-In his coat pocket Karl’s thumb found the worn French sou. He rubbed it once, let it lie, and reached into his vest for the iron ring. It was warm from being carried against his chest.
+In his coat pocket Karl’s thumb found the worn copper coin. He rubbed it once, let it lie, and reached into his vest for the iron ring. It was warm from being carried against his chest.
 
 Flegel turned to him. “Karl Isaak, will you take Elisabeth as your wife?”
 
