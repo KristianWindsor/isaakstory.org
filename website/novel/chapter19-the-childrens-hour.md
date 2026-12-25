@@ -58,7 +58,7 @@ The door at the bottom of the stairs opened. Boots on the wooden steps. Ed came 
 
 "Albert."
 
-"Edmund."
+"Edward."
 
 Ed crossed the kitchen in three steps and pulled him up out of the chair, and the hug was the hug of a brother who had stayed and a brother who had gone, and it lasted a long time. When Ed let go his eyes moved to Albert's chest and then back to his face.
 

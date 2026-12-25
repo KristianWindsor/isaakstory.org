@@ -8,7 +8,7 @@ Hebron and Mercer County, Dakota Territory — 1886 to 1889
 
 The train pulled into Hebron at four o'clock on an afternoon in May, and Gottlieb and Louisa stepped down onto the wooden platform together and stopped.
 
-The rest of the family was still in the car. David had stayed behind to start handing the trunks down — Hanna with two-year-old Josephine on her hip and Albert, eleven months old, asleep against her shoulder; Daniel and Solomon arguing about which trunk was whose; Magdalena helping Emilie and Antonie with the smaller bundles. The conductor was waiting for the trunks to come off so he could close the car. Nobody had noticed yet that Gottlieb and Louisa had walked to the end of the platform and were not coming back.
+The rest of the family was still in the car. David had stayed behind to start handing the trunks down — Hanna with Josephine asleep against her shoulder; Daniel and Solomon arguing about which trunk was whose; Magdalena helping Emilie and Antonie with the smaller bundles. The conductor was waiting for the trunks to come off so he could close the car. Nobody had noticed yet that Gottlieb and Louisa had walked to the end of the platform and were not coming back.
 
 They were looking at the country.
 
@@ -82,7 +82,7 @@ David was quiet. He was twenty-six. He had spent every summer of his life watchi
 
 "No," he said.
 
-Hanna shifted Albert to her other hip. The baby was awake now and squinting at the sun. Josephine, two and a half, was crouched down in the dirt at her mother's feet picking up pebbles and putting them in a small pile.
+Hanna shaded her eyes with her hand. Josephine was crouched down in the dirt at her mother's feet picking up pebbles and putting them in a small pile.
 
 "David."
 
@@ -96,7 +96,7 @@ Hanna shifted Albert to her other hip. The baby was awake now and squinting at t
 
 He waited.
 
-"I cannot raise these children in another sod house in another empty country sixty miles from a town. I did it once. I am doing it now. I am not going to do it a third time. The next place we go has to be a town. A real town, with a school and a church and a store I can walk to in less than an hour. I do not care if the land is as good as Kulm or as bad as Hebron — I am not raising Josephine and Albert as prairie children. They will speak English. They will read books. They will not grow up knowing only the inside of a sod house and the smell of buffalo chips burning. Do you understand me?"
+"I cannot raise this child in another sod house in another empty country sixty miles from a town. I did it once. I am doing it now. I am not going to do it a third time. The next place we go has to be a town. A real town, with a school and a church and a store I can walk to in less than an hour. I do not care if the land is as good as Kulm or as bad as Hebron — I am not raising Josephine as a prairie child. She will speak English. She will read books. She will not grow up knowing only the inside of a sod house and the smell of buffalo chips burning. Do you understand me?"
 
 "Yes."
 
@@ -202,7 +202,7 @@ They sold the Hebron house for almost nothing — there were no buyers for a sod
 
 David and Hanna filed on a quarter section a mile from Gottlieb's, near the small settlement at the edge of the new county that was already being called Krem after a family of early settlers. There was a schoolhouse going up. There was talk of a church. There was a road, of a kind, to a railhead twenty miles south. It was not yet a town. It was the beginning of one.
 
-Hanna did not say anything when David showed her the spot. She walked the boundary of the quarter section with Albert on her hip and Josephine running ahead of her in the grass, and when she came back to where David was waiting with the wagon, she said:
+Hanna did not say anything when David showed her the spot. She walked the boundary of the quarter section with Josephine on her hip, and when she came back to where David was waiting with the wagon, she said:
 
 "There will be a town here."
 

@@ -8,7 +8,7 @@ Eureka, South Dakota and the Western Front — 1917 to 1918
 
 The night before Albert and Ed went to register for the draft, Hanna burned the bread.
 
-She had not burned bread in twenty years. She had not burned bread since the year Anna died. She was at the stove with her back to her two grown sons, and the loaves were in the oven, and she had been standing at the stove for so long without moving that the smell of the baking had passed through done and into the next thing, and Albert at the kitchen table noticed it before she did.
+She had not burned bread since the year Anna died. She was at the stove with her back to her two grown sons, and the loaves were in the oven, and she had been standing at the stove for so long without moving that the smell of the baking had passed through done and into the next thing, and Albert at the kitchen table noticed it before she did.
 
 "*Mutter.*"
 
@@ -186,9 +186,9 @@ He had not told Hanna because Hanna had known before he had. He had not told Alb
 
 David closed his eyes.
 
-He died on the morning of the twenty-first of December, 1917. Albert had been at Camp Funston for three months. Hanna sat beside the bed with David's hand in hers, and after his breathing had stopped she stayed there for a long time, and then she went downstairs and wrote a letter to her son about the weather and about the store and about the snow that had come early that year, and she did not mention David, because Albert was at Camp Funston and was about to be sent to France, and a son about to be sent to France did not need to know that his father had died.
+He died on the morning of the twenty-first of December, 1917. Albert had been at Camp Funston for three months. Hanna sat beside the bed with David's hand in hers, and after his breathing had stopped she stayed there for a long time. Then she went downstairs to tell Ed to send word to his brother.
 
-She would write to Albert every few weeks for the next year and she would not mention David in any of those letters. She read Psalm 91 every night for both of them — the same Psalm she had told Albert to read, the same words about the shadow of the Almighty and the terror by night — and she folded each of Albert's letters into the wooden box on her bedside table where she kept them, and she lived through the war one letter at a time and one Psalm at a time, and she did not tell her son.
+The funeral was on Sunday, two days before Christmas. The army gave Albert leave for it. On New Year's Day he set out again for Camp Funston.
 
 ---
 
@@ -222,7 +222,7 @@ He walked on. He never said anything else about the violin. Albert kept playing.
 
 He read the Bible his father had given him in the evenings before he played. He read the Psalms. Every now and then he stopped on a verse and looked at it for a long time and thought about his father in the suit at the kitchen table on the morning he had left, and then he went back to reading. The Bible stayed in the inside pocket of his coat when he was not reading it. The leather of the cover began to soften from being held against his body, and the brass clasp began to dull from the same.
 
-Hanna's letters reached him every few weeks. They were full of the small news of Eureka — the weather, the store, Hank's cornet practice, the Schmidt brothers, the price of wheat. She did not mention his father. Albert noticed at some point that she had stopped mentioning his father, and he thought about asking her about it, and he did not ask, because his mother was the kind of woman who left things out of letters when leaving them out was the kindest thing to do, and Albert was his mother's son and trusted her to know what to leave out.
+After he went back to camp, Hanna's letters reached him every few weeks. They were full of the small news of Eureka — the weather, the store, Hank's cornet practice, the Schmidt brothers, the price of wheat. She read Psalm 91 every night for both of them, she said, and she kept his letters in the wooden box on her bedside table. There was one thing Albert had meant to ask her when he was home, and every time he sat down to write he got as far as *Dear Mother* and decided to leave it for the next letter.
 
 ---
 
@@ -382,7 +382,7 @@ The armistice happened in the middle of his fifth week. The guns had been audibl
 
 The men in the tent heard it. One by one they turned their heads toward the canvas wall. Nobody said anything. A young English nurse came in through the entrance flap a minute later and she was crying, and she said, in English, *it's over, they've signed it, it's over*, and the men in the tent did not respond. Some of them closed their eyes. One of them, in a cot at the far end, said the word *Mutter* very quietly. Albert lay on his cot and listened to the silence outside the tent and thought it was the loudest silence he had ever heard.
 
-He did not yet know that his father had been dead for almost a year.
+He wanted to know whether his father had been afraid.
 
 ---
 
@@ -402,23 +402,23 @@ She opened the letter. She read it through once silently, the way she read Engli
 
 *Dear Albert.*
 
-*I am writing to tell you what Mother could not. Father died on the morning of December twenty-first, last year. It was his heart. He had been failing since before you went to Camp Funston, and the doctor told us in November that it would not be long, and we did not tell you because Mother could not bear to and I agreed with her. I am telling you now because the war is over and you are coming home and you should not walk in the door without knowing.*
+*Mother has been down to the store three times this morning to ask me how long it takes a letter to get to France now that the war is over. She has one started for you upstairs. She has been starting that letter every day since we heard you were hurt.*
 
 *Mother has been reading Psalm 91 every night. She will be glad to see you.*
 
-*Father's last words were to Mother and they were in German and they were about you. I will tell you what he said when you come home.*
+*There is something about Father she wanted to tell you last Christmas. She thought she could do it before you went back to camp and then she thought she could put it in a letter. His last words were to her and they were in German and they were about you. She wants to tell you herself.*
 
 *Come home, Albert.*
 
 *Your brother,*
 
-*Edmund*
+*Edward*
 
 Madame Levert folded the letter and laid it on the cot beside Albert's bandaged hand.
 
 Albert did not move for a long time.
 
-His father had been dead for almost a year. His father had been dead the entire time he had been in France. His father had been dead when he had stood at the rail of the *Khyber* and thought about him at seventeen looking at the tall city. His father had been dead when he had read the Psalms in his bunk at Camp Funston by the light of a lamp on a wooden crate. His father had been dead when he had written the postcard about the prisoners at Saint-Mihiel. His father had been dead when the gas had come in the shell hole. His father had been dead the whole time, and his mother had not told him, and his mother had written him every few weeks for a year and had filled the letters with the weather, and Albert understood — slowly, the way he understood most things — that she had not told him because she had been keeping him alive. A man in a trench in the Argonne did not need to know his father was dead. A man in a trench in the Argonne needed to believe there was a father waiting at home, and Hanna had given him that for as long as she could.
+His father had been dead for almost a year. All that time Albert had been trying to ask his mother a question and his mother had been trying to answer it. He had sat across the kitchen table from her every morning between Christmas and New Year's and they had talked about the store, and about the weather, and about how much snow there was in Kansas.
 
 He thought about his father in the suit and the polka-dot tie at the kitchen table on the morning he had left.
 

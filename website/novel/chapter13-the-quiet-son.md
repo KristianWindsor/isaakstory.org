@@ -2,7 +2,7 @@
 
 # The Quiet Son
 
-Parkston, Dakota Territory — 1880 to 1887
+Dakota Territory — 1880 to 1887
 
 ---
 
@@ -102,7 +102,7 @@ David looked at her.
 
 She was about his height. Brown hair pinned up under a small dark hat. A face that was not quite pretty in the way the Bessarabian girls were pretty — sharper, more angular, with a small line between her eyebrows that suggested she was used to thinking about things — and grey eyes that were looking at him directly, the way girls in the colonies almost never looked at men.
 
-"I was going to eat it," he said. In English. He had learned some English in the four years since they arrived, mostly from buying tools at the general store in Parkston, and his English was slow and careful.
+"I was going to eat it," he said. In English. He had learned some English in the five years since they arrived, mostly from buying tools at the general store in Parkston, and his English was slow and careful.
 
 "You were going to eat it about ten minutes ago. Now you are just standing there with it. People are starting to wonder."
 
@@ -114,11 +114,11 @@ David looked down at the bread in his hand. He looked back at her. He could not 
 
 "Who are you?" he said, in German now, because he wanted to see what she would do.
 
-"Hanna Hetzler," she said, in German that was perfectly fluent and slightly different from the German he spoke — softer in the consonants, no Bessarabian flatness in the vowels, a German that had grown up in a different country. "My father is Friedrich Hetzler. He is talking to your father over there about pigs. We came over from Eureka for the wedding because my mother knows the bride's mother from before."
+"Hanna Hetzler," she said, in German that was perfectly fluent and slightly different from the German he spoke — softer in the consonants, no Bessarabian flatness in the vowels, a German that had grown up in a different country. "My father is Henry Hetzler. He is talking to your father over there about pigs. My mother knows the bride's mother from before."
 
-"Eureka?"
+"And you know my father?"
 
-"Eureka, Dakota Territory. About thirty miles north." She tilted her head slightly. "You are one of the Isaaks. Gottlieb's son."
+She tilted her head slightly. "You are one of the Isaaks. Gottlieb's son."
 
 "I am David."
 
@@ -168,21 +168,21 @@ Gottlieb looked.
 
 He watched his second-eldest son trying to dance with a girl he had clearly just met, and he watched the girl laughing at him without a trace of meanness in it, and he watched David — David, who never laughed in public — laughing back, and he understood, the way fathers understand these things, that something had just happened that he was going to have to make room for.
 
-He turned to Friedrich Hetzler, who was standing beside him with a beer in his hand, and he said: "Tell me about your daughter."
+He turned to Henry Hetzler, who was standing beside him with a beer in his hand, and he said: "Tell me about your daughter."
 
-Friedrich Hetzler grinned. "Which one? I have four."
+Henry Hetzler grinned. "Which one? I have four."
 
 "The one who is currently embarrassing my son."
 
-"Ah. Hanna." Friedrich took a long pull on the beer. "Stubborn as her mother. Sharper than is good for her. Reads everything she can get her hands on. She has been waiting two years for someone to ask her to dance who was not afraid of her, and I was beginning to think nobody would." He looked at Gottlieb sideways. "Your boy does not look afraid."
+"Ah. Hanna." Henry took a long pull on the beer. "Stubborn as her mother. Sharper than is good for her. Reads everything she can get her hands on. She has been waiting two years for someone to ask her to dance who was not afraid of her, and I was beginning to think nobody would." He looked at Gottlieb sideways. "Your boy does not look afraid."
 
 "My boy does not know what he is in for."
 
-"None of us do," Friedrich said cheerfully. "It is the only way the species continues."
+"None of us do," Henry said cheerfully. "It is the only way the species continues."
 
 ---
 
-David and Hanna were married on the thirtieth of August, 1883, in the prayer house in Eureka, by a circuit-riding Lutheran pastor who served three congregations and arrived dusty from forty miles of road. David was twenty-three. Hanna was twenty-two.
+David and Hanna were married on the thirtieth of August, 1883, in Scotland, by a circuit-riding Lutheran pastor who served three congregations and arrived dusty from forty miles of road. David was twenty-three. Hanna was twenty-two.
 
 Gottlieb gave a short speech at the meal afterward. It was the longest speech he had ever given in his life, which was not saying much — it was four sentences — and the third sentence was: "I do not know how this happened, but I am very glad it did." Hanna laughed at this, and David laughed at this, and Louisa, who was sitting next to Gottlieb, reached under the table and squeezed his hand once, hard, the way she had been squeezing his hand at decisive moments for twenty-nine years.
 
@@ -210,9 +210,9 @@ David looked at her standing in the middle of the small room with her hands on h
 
 ---
 
-Their first child was a girl, Josephine, born in October of 1885. Their second was a boy.
+Their first child was a girl, Josephine, born on the thirtieth of March, 1885. Their second would be a boy.
 
-He came on the thirteenth of June, 1887, after a long quiet labor at home — Hanna had refused to go anywhere, refused to let Gottlieb send for the midwife from Parkston until the very end, and then had delivered the baby in her own bed in the small frame house on the corner that David had broken, with Louisa and Caroline on either side of her and David in the kitchen with Josephine on his lap because Hanna had told him to stay out and not come in until she said so.
+He came on the thirteenth of June, 1887, after a long quiet labor — Hanna had refused to let Gottlieb send for the midwife until the very end, and then had delivered the baby with Louisa and Caroline on either side of her and David in the kitchen with Josephine on his lap because Hanna had told him to stay out and not come in until she said so.
 
 She said so at sunset.
 
@@ -226,7 +226,7 @@ David came in. The baby was in Hanna's arms, wrapped in the linen Susanne had ma
 
 "What shall we call him?"
 
-"Albert. Albert Friedrich, after my father. Friedrich for the second name."
+"Albert. And Friedrich for the second name."
 
 "Albert Friedrich Isaak."
 
@@ -234,7 +234,7 @@ David came in. The baby was in Hanna's arms, wrapped in the linen Susanne had ma
 
 David sat down on the edge of the bed and looked at his son. Josephine, two years old, climbed up beside him and looked at the baby with the suspicious interest of a small child meeting her replacement, and Hanna laughed, the small tired laugh of a woman who had just done the hardest thing she would ever do and was already on the other side of it.
 
-That evening Gottlieb came to see the baby. He walked the half-mile from his own house in the long June twilight, and when he came in, Hanna held the bundle out to him without ceremony.
+That evening Gottlieb came to see the baby. When he came in out of the long June twilight, Hanna held the bundle out to him without ceremony.
 
 "Your grandson, *Vater*."
 
@@ -246,19 +246,19 @@ The baby, who had been about to start crying, decided not to. He looked up at hi
 
 ---
 
-That autumn, after the harvest was in and the wheat was sold and the year's work was as finished as it ever got, the brothers started to talk.
+The talk about going north had started when Josephine was six months old and Albert was still nearly two years away. The harvest was in and the wheat was sold and the year's work was as finished as it ever got.
 
 It happened at supper at Gottlieb's house on a Sunday in October, with Jacob and David and Daniel and Solomon all there, and Magdalena clearing dishes, and Louisa at the head of the table refilling everyone's coffee. The conversation started with prices — wheat had been good that year — and moved to the question of next year's planting, and from there to the question of where next year's planting was going to happen, because the answer was no longer obvious.
 
-"There is no land left around Parkston," Jacob said. He was twenty-nine now and had a wife of his own and two children and his own claim half a mile north, and he had been thinking about this for a year. "Every quarter section is filed on. The boys coming over from Bessarabia next spring will have to go somewhere else, and the boys after them, and our own sons in another fifteen years, and there is nowhere for them to go from here."
+"There is no land left around Parkston," Jacob said. He had a wife of his own and two children and his own claim half a mile north, and he had been thinking about this for a year. "Every quarter section is filed on. The boys coming over from Bessarabia next spring will have to go somewhere else, and the boys after them, and our own sons in another fifteen years, and there is nowhere for them to go from here."
 
-"There is land north," Daniel said. He was twenty-four. "The railroad is pushing into McIntosh and Logan and Emmons. They say the soil is good. Not as good as here, maybe, but good enough. And there is space."
+"There is land north," Daniel said. "The railroad is pushing into McIntosh and Logan and Emmons. They say the soil is good. Not as good as here, maybe, but good enough. And there is space."
 
 "How much space?"
 
 "All of it. Nobody is up there yet except Norwegians and a few cousins from Tarutino. We could start a new colony. Real land, real claims, our own quarter sections. Not farming on a corner of Father's section."
 
-He said this last part without looking at David, but David heard it anyway, and Hanna, who was sitting next to David with Albert asleep against her shoulder, felt David's hand tighten very slightly on his coffee cup.
+He said this last part without looking at David, but David heard it anyway, and Hanna, who was sitting next to David with Josephine asleep against her shoulder, felt David's hand tighten very slightly on his coffee cup.
 
 Gottlieb was at the other end of the table. He had been listening without saying anything, the way he listened to most things, with his coffee cup in both hands and his eyes on the middle distance.
 
@@ -276,7 +276,7 @@ Gottlieb set down his coffee. He looked around the table at his sons — Jacob, 
 
 David looked up sharply. "Father —"
 
-"I am fifty-three years old. I am not too old to break new ground. I broke this ground at forty-three and I am stronger now than I was then, because the food is better and the work is mine. If you are going north, I am going north."
+"I am past fifty. I am not too old to break new ground. I broke this ground at forty-three and I am stronger now than I was then, because the food is better and the work is mine. If you are going north, I am going north."
 
 "You have the best farm of your life here."
 
@@ -292,9 +292,9 @@ Louisa was refilling Solomon's coffee. She did not look up from the pot.
 
 That settled it.
 
-The conversation went on for another hour — practical questions, train schedules, who would go first, what to take, what to sell, when to leave. Hanna listened with Albert asleep on her shoulder and watched her father-in-law and her mother-in-law and her husband and his brothers begin to plan a third move that would take them all to a place none of them had seen, and she understood that she had married into a family that was not going to stop moving, and that this was the price of the man she had chosen and that she had known the price when she chose him.
+The conversation went on for another hour — practical questions, train schedules, who would go first, what to take, what to sell, when to leave. Hanna listened with Josephine asleep on her shoulder and watched her father-in-law and her mother-in-law and her husband and his brothers begin to plan a third move that would take them all to a place none of them had seen, and she understood that she had married into a family that was not going to stop moving, and that this was the price of the man she had chosen and that she had known the price when she chose him.
 
-Later, walking back to the small frame house in the cold October dark with David, she shifted Albert to her other shoulder and said: "How far is Hebron from a town with a school?"
+Later, walking back to the small frame house in the cold October dark with David, she shifted Josephine to her other shoulder and said: "How far is Hebron from a town with a school?"
 
 "I don't know."
 
@@ -308,4 +308,4 @@ Later, walking back to the small frame house in the cold October dark with David
 
 "We are going to need a bigger window than the one in the bedroom. The light up there is going to be different."
 
-David, walking beside her under the cold prairie stars, with his sleeping son's small foot just visible against his wife's coat, smiled in the dark where she could not see him, and said: "All right, Hanna. A bigger window."
+David, walking beside her under the cold prairie stars, with his sleeping daughter's small foot just visible against his wife's coat, smiled in the dark where she could not see him, and said: "All right, Hanna. A bigger window."
