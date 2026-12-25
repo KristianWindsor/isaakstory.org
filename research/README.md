@@ -1,19 +1,32 @@
-# Research & Historical Context
+# Isaak family research
 
-This directory houses the primary and secondary sources used to build the world of this story.
+We trace the German Lutheran Isaak family from Prussia through Poland and Bessarabia to the Dakotas. A single line in a memoir can lead to years of parish entries, a village's lease terms or the names of families traveling together. We keep the findings alongside the evidence so the next researcher can pick up where the last one stopped.
 
-These documents preserve the real-world history of the Isaak ancestors, detailing what daily life, work, faith, and migration actually looked like for German Lutheran colonists in Poland, Bessarabia, and the American Dakotas. Everything is formatted in Markdown to serve a dual purpose: it is easily readable for humans browsing the repository, and it provides clean, factual grounding for AI models assisting with the drafting process.
+## Finding your way around
 
-## What You'll Find Here
+Start with a working dossier if one exists. Search `dossiers/` by name, spelling variant, place or question. Dossiers are grouped under `people/`, `places/`, `events/` and `topics/` as research accumulates.
 
-Sources are organized by place and topic, spanning the regions and eras the family lived through. They include translated regional histories, genealogical records, obituaries, personal recollections, and general cultural context — drawn from books, archival documents, websites, and video transcriptions.
+- Read the opening for the current answer, the main uncertainty and where to resume.
+- Use the headings to jump to a particular question. The notes may be long, unfinished or organized differently from one subject to the next.
+- Use the source inventory to decide what to open. Follow the citations to check the evidence yourself. The search notes explain what has already been tried and where gaps remain.
 
-The folders follow the family's migration — `poland/` up to about 1815, `bessarabia/` from 1815 to 1878, and `dakota/` from 1878 onward — each holding sources from the years the family actually lived there. `full-texts/` keeps the complete books and transcripts that span more than one era.
+Dossiers are public in this repository. The website currently publishes the novel and galleries. The format of any future research pages is still open.
 
-Every file opens with a short block recording where it came from and how it was transcribed or translated, so any detail can be traced back to its source; the conventions behind that live in [`AGENTS.md`](AGENTS.md).
+## Where the records are
 
-Whether you're an AI parsing context for a scene or a human history buff browsing the repo, feel free to explore.
+Many sources can be consulted directly using the edition, link, page and access instructions in a dossier. We also preserve records of lasting value, especially when reading, transcribing, translating or indexing them took substantial work.
 
-## A Note on Sources & Copyright
+| Folder | Coverage |
+|---|---|
+| [Poland](poland/) | Family origins through emigration around 1815 |
+| [Bessarabia](bessarabia/) | Settlement and life there, about 1815–1878 |
+| [Dakota and America](dakota/) | Emigration and American life from 1878 onward |
+| [Full texts](full-texts/) | Complete works, including those spanning several periods |
 
-This is a research collection, not a republication. While some items (like Wikipedia articles) are openly licensed, others are translations or books that remain under their authors' copyright and are kept here strictly as reference material for the novel. Please do not treat their presence here as permission to reuse them — always follow the original source's terms, which are recorded in each file's front matter.
+Check the front matter for the edition, transcription method, omissions and related versions. A source in one folder may illuminate another period. For instance, [Gottlieb's autobiography](dakota/gottlieb-isaak-1834-1921-autobiography.md) also describes village life in Bessarabia.
+
+For the next investigation, see the [procedure](PROCEDURE.md), [dossier template](templates/dossier.md), [fictional example](templates/dossier-example.md) and [source preparation rules](AGENTS.md).
+
+## Reuse
+
+Some records, translations and images have restrictions. Check the original terms and any rights information in the source file before reusing material. Inclusion here grants no additional permission.
