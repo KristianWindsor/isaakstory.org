@@ -1,0 +1,17 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #cbd4d6; font-family: Georgia, 'Times New Roman', serif; color: #2c2c2c; }
+#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+#view:active { cursor: grabbing; }
+#view:focus-visible { outline: 2px solid #7a4e2d; outline-offset: -4px; }
+header, nav, #hint, #status { position: fixed; background: rgba(250, 248, 244, .88); }
+header { top: 0; left: 0; padding: .6rem 1rem .7rem; }
+header a { color: #7a4e2d; font-size: .85rem; }
+h1 { font-size: 1.15rem; font-weight: normal; margin: .1rem 0 0; }
+#label { color: #555; font-style: italic; margin: 0; font-size: .95rem; }
+#years { left: 50%; bottom: max(1rem, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; }
+#years button { font: inherit; border: 0; background: none; color: inherit; padding: .7rem .9rem; min-height: 44px; cursor: pointer; border-bottom: 3px solid transparent; }
+#years button:hover { background: #f3efe8; }
+#years button[aria-pressed='true'] { border-bottom-color: #7a4e2d; font-weight: bold; }
+#hint { right: 0; top: 0; margin: 0; padding: .6rem 1rem; font-size: .85rem; max-width: 19rem; }
+#status { top: 50%; left: 50%; transform: translate(-50%, -50%); margin: 0; padding: 1rem 1.4rem; }
+@media (max-width: 700px) { #hint { display: none; } }

@@ -50,6 +50,10 @@ novel=$(curl -fsS "$url/novel/") || fail "the novel index isn't served"
 [[ $novel == *'href="/"'* ]] || fail "the novel index doesn't link home"
 check_redirect novel novel/
 
+[[ $home == *'href="/eureka/"'* ]] || fail "the home page doesn't link to /eureka/"
+[[ $(curl -fsS "$url/eureka/") == "$(cat website/eureka/index.html)" ]] || fail "/eureka/ isn't served"
+check_redirect eureka eureka/
+
 # Each page must hold exactly its file's text, as HTML. The class that
 # marks the drop cap is left out.
 check_page() {

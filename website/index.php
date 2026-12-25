@@ -14,6 +14,16 @@ if ($uri === '/novel') {
     exit;
 }
 
+// The 3D town is a page of its own, without the site's layout.
+if ($uri === '/eureka') {
+    header('Location: /eureka/', true, 301);
+    exit;
+}
+if ($uri === '/eureka/') {
+    readfile(__DIR__ . '/eureka/index.html');
+    exit;
+}
+
 $files = glob($novelDir . 'chapter*.md');
 usort($files, function ($a, $b) {
     preg_match('/(\d+)/', basename($a), $ma);
@@ -171,6 +181,7 @@ if ($contentFile !== null) {
     <nav aria-label="Explore IsaakStory">
         <ul>
             <li><a href="/novel/">The Novel</a></li>
+            <li><a href="/eureka/">Eureka in 3D</a></li>
             <li><a href="/photo-gallery">Photo Gallery</a></li>
             <li><a href="/map-gallery">Map Gallery</a></li>
         </ul>
