@@ -104,7 +104,7 @@ Gottlieb stepped into the yard. A little wooden box stood on two stools in the s
 
 There were people in the yard already, speaking quietly. Gottlieb stood near the gate until his parents arrived. Then he went with them to look.
 
-The baby's name was August, the same as Gottlieb's little brother.
+Carl's baby was about five months old. The baby's name was August—the same as Gottlieb's little brother.
 
 The baby lay in a white shirt, a cloth drawn up to the chest and the small hands resting on top. The cheeks were gray-white and waxy. A purple patch showed below one ear, disappearing beneath the collar. The baby's mouth was slightly open, the lips dark and shriveled at the edges. One eye showed through a slit between the lids, dull and filmed over.
 

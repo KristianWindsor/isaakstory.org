@@ -12,7 +12,7 @@ There was no bell to call them over the snowdrifts. Father broke the trail. The 
 
 Mother walked slower than usual. Beneath her thick shawl, held against her chest to share her body heat, was tiny Anna Maria—just weeks old and the newest Isaak. Mother carried her hymnal tucked awkwardly under her arm. They marched in silence through the frozen, snow-crusted ruts.
 
-Karl read the fields by their silhouettes the way he read faces. The Flegels' roofline heavy with snow. He looked for smoke at the Hille and Banko households, and at the Kisons' small farm near the tree line. The first Cossacks had appeared the March after the retreat. The Russians had held the country ever since. The war had moved west, but the empty houses along their road were still empty.
+Karl read the fields by their silhouettes the way he read faces. The Leischners' chimney smoking. The Flegels' roofline heavy with snow. He looked for smoke at the Hille and Banko households, and at the Kisons' small farm near the tree line. The first Cossacks had appeared the March after the retreat. The Russians had held the country ever since. The war had moved west, but the empty houses along their road were still empty.
 
 The straggling line emerged from the dark pine forests, and the thatched roofs of Pabianice came into view along the frozen Dobrzynka River. Above them stood the Zamek, the old fortified manor of the Kraków Chapter—government property now—with its whitewashed walls and the single hall the Lutherans used as a chapel.
 
@@ -26,7 +26,7 @@ They shuffled through the heavy wooden doors on the south wall, out of the wind 
 
 Inside, the chill rose through the soles of their boots. The men sat on the right and the women on the left in the old way, crowding onto rough, backless wooden benches the colonists had dragged in themselves. Dark wooden beams crossed the ceiling. Winter light fell through five tall windows onto the heads of the congregation. The room smelled of old plaster and cold dust, and the ornate fireplace in the corner stood unlit. Nothing about the hall had been made for them except the little table at its end, covered with a linen cloth. Karl sat beside Father, opposite Mother across the aisle. There was room to spare on benches that had been full before the typhus.
 
-It was Mr. Flegel's turn to read that Sunday. Near the end of the service he stood behind the table, his breath white in the freezing air. He opened his heavy Bible to the Book of Genesis, looked out over the shivering families, and read a single verse.
+Near the end of the service, Pastor Schramm, his face raw from the cold of the long ride from Piotrków, stood behind the table. His breath plumed in the freezing air. He opened his heavy Bible to the Book of Genesis, looked out over his shivering congregation, and read a single verse.
 
 *"Now the Lord had said unto Abram, Get thee out of thy country, and from thy kindred, and from thy father's house, unto a land that I will shew thee."*
 
@@ -42,7 +42,7 @@ He spoke of a vast, untouched steppe on the Black Sea. A region the Tsar's men c
 
 First, the land. Sixty *dessiatines* to every full family—more than a hundred and sixty acres—granted, the paper said, *in perpetual and hereditary possession*. A murmur ran down the men's side of the aisle. Karl tried to picture that much ground with no neighbor's boundary running through it. The agent waited for the room to quiet before he went on.
 
-Then the Crown’s provision. "To needy families," the agent read, "a loan for your establishment—two hundred and seventy rubles." There would also be bread money for those without provisions: five kopecks a day for each person, until the first harvest. Karl caught the clause the man read a little faster than the rest: *from the day of arrival in Russia*.
+Then the Crown’s provision. "To needy families," the agent read, "a loan for your establishment—two hundred and seventy paper rubles." There would also be bread money for those without provisions: five kopecks a day for each person, until the first harvest. Karl caught the clause the man read a little faster than the rest: *from the day of arrival in Russia*.
 
 "And until we reach Russia?" Karl asked.
 
@@ -62,11 +62,11 @@ Father bent forward.
 
 Ten harvests. Karl tried to imagine even one without Father setting aside what the collectors would take. Grain for their own bread, for the next sowing. Enough to keep another cow through winter.
 
-The agent made one exception for a payment to the man who collected the taxes in Bessarabia, then passed to the next promise.
+The agent mentioned a small payment to the local leaseholders, then passed to the next promise.
 
 "You may build your own churches, keep your own pastors, and worship according to your faith."
 
-Karl looked at Mr. Flegel, still holding the Bible against his chest. A pastor of their own. A church they would not have to share with government offices.
+Karl looked toward Pastor Schramm, whose journey from Piotrków had been longer than theirs. A pastor who lived among them. A church they would not have to share with government offices.
 
 Father settled back, his big scarred hands on his knees. Karl knew the story of the journey from Brandenburg: the land, the free years, the promises that had brought Father and Mother east. They had broken their backs turning scrub into fields. Now they were being offered another place to begin.
 
@@ -158,7 +158,7 @@ Karl and Johann fell behind. By twenty paces, then thirty.
 
 Johann looked at the rutted tracks beneath his boots, his pace fast and restless. He kept glancing ahead to see whether Father could hear. "Karl," he said, his voice low but fierce. "Did you hear him? Two hundred and fifty Morgen. Silver for the road, horses, cows. Money to build a house. It’s an estate, Karl. We could go too. As soon as the snow melts."
 
-"Not for the road," Karl said. "The bread money starts when we reach Russia. And did you see when he put the paper down? Before he said silver."
+"Not for the road," Karl said. "The bread money starts when we reach Russia. And he read out paper rubles. He only spoke of silver afterward."
 
 "Two hundred and fifty Morgen," Johann said again.
 
