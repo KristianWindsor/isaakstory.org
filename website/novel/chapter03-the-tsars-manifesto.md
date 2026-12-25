@@ -170,7 +170,7 @@ Johann looked at the rutted tracks beneath his boots, his pace fast and restless
 
 "There's no war there," Johann insisted, refusing to let the dream die.
 
-Karl didn't answer. In his pocket, his numb fingers closed around the French sou. Napoleon's profile was worn almost smooth. The man who had given it to him had been on his way to Russia.
+Karl didn't answer. In his pocket, his numb fingers closed around the copper coin. Napoleon's profile was worn almost smooth. The man who had given it to him had been on his way to Russia.
 
 They reached the farmyard.
 

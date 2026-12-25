@@ -2,7 +2,7 @@
 
 # Frozen Ghosts
 
-Pabianice, Duchy of Warsaw — January–February 1813
+Near Pabianice, Duchy of Warsaw — January–February 1813
 
 ---
 
@@ -12,17 +12,17 @@ It was a horse.
 
 It was the third week of January. The smell had been on the wind for two days, and Karl had to know. He and Johann walked across the yard and along the cart-track in the early morning dark, dressed in everything they owned — two shirts, coats, scarves to the eyes — and it made no difference. The air was not air; it was a weight, a biting thing that froze the inside of the nose. The snow didn't crunch — it squeaked like grinding glass, packed so hard it took no footprints. They climbed the rise at the edge of the rye field and stood behind the hedge and waited.
 
-The horse came from the east at a slow walk, alone, down the middle of the ice-rutted road, the bridle dragging behind it. A cavalry horse — a bay with good lines, the kind of animal Karl had watched the French officers ride past in June and privately admired. Now its coat was rimed white with frost. No rider. No saddle. Someone had opened it along the haunch: a long ragged cut, not clean work — sawed, back and forth, by something inadequate for the purpose. The wound was dark against the grey morning. The blood was freezing into black icicles down the animal's leg before it could reach the ground. The horse was still walking. Still bleeding, in the slow way of things that have lost so much blood the body has nearly stopped noticing. Its breath came in weak, ragged clouds that vanished into ice dust.
+The horse came from the east at a slow walk, alone, down the middle of the ice-rutted road, the bridle dragging behind it. A cavalry horse — a bay with good lines, the kind of animal Karl had watched the officers ride past in April and privately admired. Now its coat was rimed white with frost. No rider. No saddle. Someone had opened it along the haunch: a long ragged cut, not clean work — sawed, back and forth, by something inadequate for the purpose. The wound was dark against the grey morning. The blood was freezing into black icicles down the animal's leg before it could reach the ground. The horse was still walking. Still bleeding, in the slow way of things that have lost so much blood the body has nearly stopped noticing. Its breath came in weak, ragged clouds that vanished into ice dust.
 
-It passed below them and went around the bend toward Lask.
+It passed below them and went around the western bend.
 
 Johann did not speak. Karl did not speak. They stood at the hedge a long time after it was gone, looking at the empty road.
 
 Karl began the Vater unser inside his coat, the way a hand reaches for a tool in the dark. He got as far as the daily bread and stopped.
 
-They knew, more or less, what the horse meant. Word had come up from town at Christmas: the Emperor had gone back through Warsaw in the middle of December — in a plain sleigh, wrapped in furs, under a false name, running for Paris. And behind him, nothing. The army that had taken all summer to go east past the rye field was lost somewhere in the snow. No one at the market had quite believed it.
+At Christmas a carter had brought word that the Emperor had been in Warsaw on the tenth of December, on his way home. He had come ahead of his men. At market people spoke of regiments lost on the road from Moscow. Karl had been waiting for news of the men in white coats. No one could tell him where they were.
 
-The horse was the first proof.
+At the byre that morning Karl ran a hand down each of their horses’ legs.
 
 Karl went up to the rise every day after that, before the younger children woke and again at dusk, after the well ice was broken and the byre was done. Johann had come once and would not come again, and Karl did not blame him. The road was empty for an hour, for half a morning — long enough to believe it was finished — and then it was not. Two officers came by on one horse. The horse went down in front of the gate, slowly, folding at the knees first, and one of them shot it in the head, and they walked on. By nightfall it was stripped to bone — Karl watched from the loft as strangers came with bayonets and bare hands and ate some of it raw, their faces black with frozen blood to the eyes.
 
@@ -34,7 +34,7 @@ The boy at the door was the size of Christian.
 
 It was a baking day. The oven had been fired since before light, and the smell of bread must have carried to the road — that, or the smoke. Something had pulled him off the road and up the track to their door.
 
-He was perhaps fourteen. He wore a French drummer's coat that reached his knees, so faded and fouled it was barely a color anymore, and there was nothing under it that Mother could see. His feet were wrapped in strips of blanket frozen solid around them. His face was the color of tallow — not a cold child's pale, but the waxy yellow of a candle.
+He was perhaps fourteen. He wore a drummer's coat that reached his knees, so faded and fouled it was barely a color anymore, and there was nothing under it that Mother could see. His feet were wrapped in strips of blanket frozen solid around them. His face was the color of tallow — not a cold child's pale, but the waxy yellow of a candle.
 
 He could not speak any language they knew. Karl — who had German and Polish and a little French from listening to soldiers — could not find a language in his sounds. Maybe sound was simply what remained.
 
@@ -94,7 +94,7 @@ The steward looked at Father for a long moment.
 
 Then he wrote something small in the margin of the order and said the office would find its own driver. The horses would come regardless. At the door he stopped and said: tell your son in Cremzow that the office will be counting heads when the thaw comes.
 
-The two men harnessed the team in the byre. Father did not help them and did not stop them. Karl stood in the doorway and watched the sled go out of the gate behind the horses Michael had walked into the forest in June. There had been no forest this time. Foragers passed through; the steward knew the farm, knew the byre, knew the count. On the table he left a paper: Polish words, a number, a signature. No one picked it up.
+The two men harnessed the team in the byre. Father did not help them and did not stop them. Karl stood in the doorway and watched the sled go out of the gate behind the horses Michael had walked into the forest in April. There had been no forest this time. Foragers passed through; the steward knew the farm, knew the byre, knew the count. On the table he left a paper: Polish words, a number, a signature. No one picked it up.
 
 When Michael came up out of the cellar an hour later, blinking, with dirt in his hair, he stood in the middle of the Stube and could not look at his father. He had heard every word through the floorboards. He had heard his father lie for him — this man who had not lied, who had bent but not broken through the French and the taxes and the foraging parties — and he stood in the warm room and the weight of it was visible on him, the shame of being the thing your father has staked his good name on.
 
@@ -106,7 +106,7 @@ The door came in four nights later.
 
 Not a knock. The door itself — frame and all, kicked in by men who were past knocking, who had reached the far side of hunger where ordinary behavior becomes a kind of luxury that can no longer be afforded. Six of them, perhaps seven — Karl was never sure, because they were never all in his sight at once. The warmth of the Stube was sucked out in a single breath. The freezing wind poured through the shattered frame, instantly chilling the sweat on Karl's neck.
 
-Deserters, Karl thought — from some unit that had broken somewhere east of Smolensk, men who had been on the road longer than the others and had survived by becoming something the road required of them. There was blood on two of them that was not their own.
+Deserters, Karl thought. He looked for a coat or a cap he knew from the spring. One man wore a woman's shawl across his shoulders. Karl could have passed him ten times on the road and never known him.
 
 Father stood up from the bench with his hands open at his sides.
 
@@ -122,7 +122,7 @@ They slept on the floor. All of them, around the stove, their weapons under thei
 
 Karl climbed to the loft. He lay on his stomach and looked down through the gap in the boards at the men sleeping below, and he counted their breathing — the uneven breathing of men past exhaustion — and he counted the knives on their belts. Hexe came up into the loft without a sound and pressed herself against his side, and he let her. Somewhere under the counting the Vater unser was running, not because he had decided to pray but because the words went by themselves, like water moving under ice. And forgive us our trespasses, as we forgive those who trespass against us. He watched the man who had killed Tasso, and he did not forgive him, and he did not stop praying. He lay in the loft for six hours and he thought, at some point in those six hours, that he could get down the ladder and across the room in the dark and cut the man's throat with the kitchen knife before the others woke.
 
-He was fifteen years old. He was thinking clearly about killing a man and he knew it and the knowing did not make him feel young. He would never feel entirely young again after that night. He lay in the loft and watched and counted until the counting became familiar and the familiar became manageable, and somewhere in that process he slept without meaning to, and in the morning the men were gone.
+He was thinking clearly about killing a man and he knew it and the knowing did not make him feel young. He would never feel entirely young again after that night. He lay in the loft and watched and counted until the counting became familiar and the familiar became manageable, and somewhere in that process he slept without meaning to, and in the morning the men were gone.
 
 The seed grain under the byre floor was safe. The candlesticks and the locket were safe behind the chimney stone. The iron pot was gone, and the food, and Tasso was on the floor of the Stube.
 
@@ -134,29 +134,29 @@ That night, through the wall, Karl heard his father weep for the first time in h
 
 ---
 
-Three days after the door, a man came to the gate alone, on foot — thirty, maybe, starved down to wire, in a soldier's coat that was just a coat now. When Mother spoke to him in the German of the household — the rounded vowels of Brandenburg — he stopped as if struck, and answered in the same speech. He had not heard it in eight months.
+Three days after the door, a man came to the gate alone, on foot — thirty, maybe, starved down to wire, in a soldier's coat that was just a coat now. When Mother spoke to him in the German of the household — the rounded vowels of Brandenburg — he stopped as if struck, and answered in the same speech. He asked Mother to say it again.
 
-He sat at the Isaak table and ate what was put in front of him. He was a colonist himself, from a village two days west. The army had taken him with his wagon in the spring — a driver, not a soldier. He had been at the Berezina.
+He sat at the Isaak table and ate what was put in front of him. He was a colonist himself, from a village two days west. The army had taken him with his wagon in the spring. He had carted flour as far as Smolensk. Coming back, he had been at the Berezina.
 
 Michael did not take his eyes off him.
 
 Father asked him about it. Once, quietly.
 
-The man looked up from his bowl and said he would tell them about the noise, and then he would not speak of it again. He spoke for perhaps three minutes. He described sound only — not the river, not what was in the river or what happened at the banks or how many or any of it. He described the sound of the bridge collapsing under the weight of the men on it, and the sound of the men in the water, which he said was a sound he had not known human beings could make, and which went on for two hours, and stopped not because the men were saved but because they froze. Then he stopped, and did not speak of it again, and no one asked him to.
+The man looked up from his bowl and said he would tell them about the noise, and then he would not speak of it again. There had been two bridges. From where he stood with the wagons he could hear the men hammering at theirs. Every time the wheels started up, the team ahead of him would lean into its collars. Then the wheels would stop again. All that night he had heard a man in the press calling for someone by name. He could still say the name. He went back to his bowl, and no one asked him to.
 
 In the morning Mother filled his pockets with what could be spared, and he walked west, toward home, and the road took him around the bend the way it took everything.
 
 ---
 
-In the first week of February the road filled again.
+In the second week of February the road filled again.
 
-Karl woke before dawn to sound — thin and far off, carried the way sound carries over snow in hard frost. Nothing like June, when the road had come up through the ground itself. Smaller. But coming. Father and Christian took the cow and the hens into the forest before first light. Karl went up to the rise, and Johann came with him, which Karl had not asked for and did not remark on.
+Karl woke before dawn to sound — thin and far off, carried the way sound carries over snow in hard frost. Nothing like April, when the road had come up through the ground itself. Smaller. But coming. Father and Christian took the cow and the hens into the forest before first light. Karl went up to the rise, and Johann came with him, which Karl had not asked for and did not remark on.
 
-There was no dust this time, and no music. The column came out of the east in the grey light with almost no sound — runners and axles, the blowing of horses, boots by the thousand squeaking on the packed snow — and went past the foot of the rise all morning, going west. Not stragglers this time — an army still shaped like an army, what was left of one, pulling itself out of Poland. Wagons with the canvas gone, heaped with men instead. Guns crusted white with frost, behind teams of four where there had been six. And walking, between everything and behind everything, the infantry: files of men wrapped to the eyes in whatever would wrap, heads down, muskets slung, keeping order the way exhausted men keep order — by being unable to imagine anything else.
+There was no singing this time. The column came out of the east in the grey light with almost no sound — runners and axles, the blowing of horses, boots by the thousand squeaking on the packed snow — and went past the foot of the rise all morning, going west. Not stragglers this time — an army still shaped like an army, what was left of one, pulling itself out of Poland. Wagons with the canvas gone, heaped with men instead. Guns crusted white with frost, behind teams of four where there had been six. And walking, between everything and behind everything, the infantry: files of men wrapped to the eyes in whatever would wrap, heads down, muskets slung, keeping order the way exhausted men keep order — by being unable to imagine anything else.
 
-They were speaking German. Not threaded through the column, the way it had been in June. All of it — low and constant, a whole river of it. Somewhere a driver roared "Vorwärts! Vorwärts!" at a team that had nothing left: the same word, on the same road, going the other way.
+For a while the men below him were too tired to talk. Then a driver roared "Vorwärts! Vorwärts!" at a team that had nothing left: the same word, on the same road, going the other way.
 
-"Some of them talk like us," Johann said. He had said it in June, on this rise, as a discovery. He said it now the way a man says that water runs downhill.
+"Some of them talk like us," Johann said. He had said it in April, on this rise, as a discovery. He said it now the way a man says that water runs downhill.
 
 "Where are they going?" he said, after a while.
 
@@ -166,8 +166,8 @@ They were speaking German. Not threaded through the column, the way it had been 
 
 Karl watched a wagon go by, heaped with men who did not move. "Some of them."
 
-It went on until dark, began again before light, and by the second evening had thinned to the limpers and the led horses. Then the road was empty — not empty the way a road is empty, but the way a table is cleared between one sitting and the next.
+By dusk the last wagons had gone round the bend toward Szadek. A few men limped after them, and a boy leading a pair of horses. Then the road was empty — not empty the way a road is empty, but the way a table is cleared between one sitting and the next.
 
-Karl came down off the rise in the blue dusk, shut up the byre, and went in. That night, on the bench by the big stove with Johann's back warm against his, he listened the way he had learned to listen in June — through the bench, through the boards, through the packed earth — for the feel of an army in the ground.
+Karl came down off the rise in the blue dusk, shut up the byre, and went in. That night, on the bench by the big stove with Johann's back warm against his, he listened the way he had learned to listen in April — through the bench, through the boards, through the packed earth — for the feel of an army in the ground.
 
 There was nothing at all.
