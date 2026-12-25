@@ -23,9 +23,9 @@ if (str_starts_with($uri, '/eureka/archive/')) {
     exit;
 }
 
-// Compress the town data and the bundled Three.js module on the PHP server.
-if (preg_match('~^/eureka/(data|vendor|js)/[a-z0-9.-]+\.(js|json)$~D', $uri, $asset) && is_file(__DIR__ . $uri)) {
-    header('Content-Type: ' . ($asset[2] === 'js' ? 'text/javascript' : 'application/json'));
+// Compress the town and border data and the bundled Three.js module on the PHP server.
+if (preg_match('~^/(?:eureka|borders)/(?:data|vendor|js)/[a-z0-9.-]+\.(js|json)$~D', $uri, $asset) && is_file(__DIR__ . $uri)) {
+    header('Content-Type: ' . ($asset[1] === 'js' ? 'text/javascript' : 'application/json'));
     header('Vary: Accept-Encoding');
     if (function_exists('ob_gzhandler')) {
         ob_start('ob_gzhandler');
@@ -47,13 +47,13 @@ if ($uri === '/novel') {
     exit;
 }
 
-// The 3D town is a page of its own, without the site's layout.
-if ($uri === '/eureka') {
-    header('Location: /eureka/', true, 301);
+// The 3D town and the border map are pages of their own, without the site's layout.
+if ($uri === '/eureka' || $uri === '/borders') {
+    header("Location: $uri/", true, 301);
     exit;
 }
-if ($uri === '/eureka/') {
-    readfile(__DIR__ . '/eureka/index.html');
+if ($uri === '/eureka/' || $uri === '/borders/') {
+    readfile(__DIR__ . $uri . 'index.html');
     exit;
 }
 
@@ -215,6 +215,7 @@ if ($contentFile !== null) {
         <ul>
             <li><a href="/novel/">The Novel</a></li>
             <li><a href="/eureka/">Eureka in 3D</a></li>
+            <li><a href="/borders/">Borders of Europe, 1700–2000</a></li>
             <li><a href="/photo-gallery">Photo Gallery</a></li>
             <li><a href="/map-gallery">Map Gallery</a></li>
         </ul>

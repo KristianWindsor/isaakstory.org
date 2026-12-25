@@ -1,0 +1,318 @@
+:root {
+    --ink: #2c2c2c;
+    --quiet: #6b625a;
+    --paper: #faf8f4;
+    --rule: #d8cfc4;
+    --accent: #7a4e2d;
+    --dark: #4a2e10;
+    --sea: #d3e0e3;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--paper); }
+
+body {
+    margin: 0;
+    color: var(--ink);
+    font: 16px/1.5 Georgia, 'Times New Roman', serif;
+    -webkit-text-size-adjust: 100%;
+}
+
+a { color: var(--accent); }
+a:hover { color: var(--dark); }
+
+button, select {
+    color: var(--dark);
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    font: inherit;
+    cursor: pointer;
+}
+
+button:hover { background: #f1eae0; }
+button[aria-disabled=true] { opacity: .4; cursor: default; }
+:focus-visible { outline: 3px solid #2f6fc0; outline-offset: 2px; }
+
+header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 1.2rem;
+    padding: .55rem 1rem;
+    border-bottom: 1px solid var(--rule);
+}
+
+header a { font-size: .9rem; }
+
+h1 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: normal;
+}
+
+h2 {
+    margin: 0 0 .4rem;
+    font-size: 1.05rem;
+}
+
+/* The map */
+#stage {
+    position: relative;
+    height: 56vh;
+    height: 56svh;
+    min-height: 300px;
+    background: var(--sea);
+    overflow: hidden;
+}
+
+#map {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+    touch-action: none;
+}
+
+#map.dragging { cursor: grabbing; }
+#map:focus-visible { outline-offset: -3px; }
+
+#loading {
+    position: absolute;
+    inset: 45% 0 auto;
+    margin: 0;
+    text-align: center;
+}
+
+#views {
+    position: absolute;
+    top: .6rem;
+    left: .6rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+}
+
+#views button { min-height: 36px; padding: .2rem .65rem; font-size: .85rem; }
+
+#zoom {
+    position: absolute;
+    right: .6rem;
+    bottom: .6rem;
+    display: grid;
+    gap: .35rem;
+}
+
+#zoom button { width: 40px; height: 40px; font-size: 1.4rem; line-height: 1; }
+
+#tip {
+    position: absolute;
+    z-index: 1;
+    max-width: 260px;
+    padding: .35rem .6rem;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgb(60 40 20 / 18%);
+    font-size: .85rem;
+    line-height: 1.35;
+    pointer-events: none;
+}
+
+#tip b { display: block; }
+#tip button { min-height: 36px; margin: .35rem 0 .15rem; padding: 0 .7rem; pointer-events: auto; }
+
+/* The years */
+#time {
+    display: grid;
+    grid-template-columns: 44px auto 44px 1fr;
+    align-items: center;
+    gap: .1rem .5rem;
+    padding: .6rem 1rem .4rem;
+    border: solid var(--rule);
+    border-width: 1px 0;
+}
+
+#time > button { height: 44px; padding: 0; font-size: 1.5rem; line-height: 1; }
+#time #play { justify-self: end; padding: 0 1rem; font-size: .95rem; }
+
+#year {
+    min-width: 4.6rem;
+    font-size: 2.1rem;
+    line-height: 1;
+    text-align: center;
+    font-variant-numeric: lining-nums tabular-nums;
+}
+
+#track { --thumb: 26px; position: relative; grid-column: 1 / -1; padding-bottom: 1.6rem; }
+
+#slider {
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 40px;
+    margin: 0;
+    background: none;
+    cursor: pointer;
+}
+
+#slider:focus-visible { outline: 0; }
+#slider:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px #2f6fc0; }
+#slider:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px #2f6fc0; }
+
+#slider::-webkit-slider-runnable-track { height: 6px; background: var(--rule); border-radius: 3px; }
+#slider::-moz-range-track { height: 6px; background: var(--rule); border-radius: 3px; }
+
+#slider::-webkit-slider-thumb {
+    appearance: none;
+    width: var(--thumb);
+    height: var(--thumb);
+    margin-top: -10px;
+    background: var(--accent);
+    border: 3px solid var(--paper);
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px var(--accent);
+}
+
+#slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    background: var(--accent);
+    border: 3px solid var(--paper);
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px var(--accent);
+}
+
+/* Marks sit under the middle of the thumb, which stops half its width short of each end */
+#marks { position: absolute; inset: 29px calc(var(--thumb) / 2) auto; height: 0; }
+
+#marks i {
+    position: absolute;
+    left: calc(var(--at) * 100%);
+    width: 1px;
+    height: 7px;
+    background: #a08c78;
+}
+
+#marks button {
+    position: absolute;
+    left: calc(var(--at) * 100%);
+    top: 0;
+    min-width: 26px;
+    padding: 9px 2px 3px;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    color: var(--quiet);
+    font-size: .75rem;
+    line-height: 1.1;
+    transform: translateX(-50%);
+    white-space: nowrap;
+}
+
+#marks button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 1px;
+    height: 9px;
+    background: var(--accent);
+}
+
+#marks button:hover, #marks button.now { color: var(--dark); text-decoration: underline; }
+#marks span { display: none; }
+#marks .crowded { z-index: 1; width: 5px; min-width: 5px; height: 9px; padding: 0; overflow: hidden; color: transparent; }
+
+/* The text */
+#panel { padding: 0 1rem 2rem; }
+#panel section { padding: 1rem 0; border-top: 1px solid var(--rule); }
+#panel section:first-child { border-top: 0; }
+#panel p { margin: 0 0 .7rem; }
+#events { float: right; width: 6.6rem; min-height: 32px; margin-top: -.3rem; font-size: .85rem; }
+#story #when { margin: 0; color: var(--quiet); font-size: .9rem; }
+#story h2 { clear: both; font-size: 1.3rem; line-height: 1.25; }
+
+#titles { margin: 0; }
+#titles div { padding: .4rem 0 .4rem 1.5rem; position: relative; }
+#titles dt { color: var(--quiet); font-size: .8rem; }
+#titles dd { margin: 0; line-height: 1.35; }
+#titles .ruler { color: var(--quiet); font-size: .9rem; }
+#titles .gone { font-style: italic; }
+
+.chip {
+    display: inline-block;
+    width: 1rem;
+    height: 1rem;
+    border: 1px solid rgb(40 30 20 / 45%);
+    border-radius: 2px;
+    vertical-align: -2px;
+}
+
+#titles .chip { position: absolute; left: 0; top: .6rem; }
+
+#places { width: 100%; min-height: 44px; padding: 0 .5rem; }
+#place h3 { margin: 1rem 0 .3rem; font-size: 1.05rem; }
+#place ol { margin: 0; padding: 0; list-style: none; }
+
+#place li button {
+    display: grid;
+    grid-template-columns: 5.6rem 1fr;
+    gap: .5rem;
+    width: 100%;
+    padding: .35rem .4rem;
+    background: none;
+    border: 0;
+    border-top: 1px solid #ede8e0;
+    border-radius: 0;
+    font-size: .92rem;
+    line-height: 1.35;
+    text-align: left;
+}
+
+#place li button:hover { background: #f1eae0; }
+#place li button[aria-current] { background: #efe4d3; box-shadow: inset 3px 0 var(--accent); }
+#place small { display: block; color: var(--quiet); font-size: .85rem; }
+
+#key { margin: 0; padding: 0; list-style: none; }
+#key li { display: flex; gap: .6rem; padding: .2rem 0; line-height: 1.35; }
+#key .chip { flex: none; width: 1.6rem; margin-top: .15rem; }
+#key canvas.chip { height: 1rem; }
+
+#about p, #place > p { font-size: .92rem; }
+
+@media (min-width: 620px) {
+    #time { grid-template-columns: 44px auto 44px auto 1fr; }
+    #track { grid-column: auto; }
+    #time #play { margin-right: .6rem; }
+}
+
+@media (min-width: 900px) {
+    body { height: 100vh; display: flex; flex-direction: column; }
+
+    main {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) 360px;
+    }
+
+    #stage { height: auto; min-height: 0; }
+    #time { border-width: 1px 0 0; }
+    #panel { grid-area: 1 / 2 / 3; overflow-y: auto; padding: 0 1.2rem 2rem; border-left: 1px solid var(--rule); }
+    #marks span { display: inline; }
+    #marks button { white-space: normal; width: 5.2rem; }
+    #track { padding-bottom: 2.6rem; }
+}
+
+@media (min-width: 900px) and (max-width: 1360px) {
+    #marks span { display: none; }
+    #marks button { width: auto; }
+    #track { padding-bottom: 1.6rem; }
+}
+
+/* High-contrast modes replace colors, but these carry meaning */
+@media (forced-colors: active) {
+    .chip, #slider, #marks i, #marks button::before { forced-color-adjust: none; }
+}

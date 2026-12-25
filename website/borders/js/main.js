@@ -1,0 +1,236 @@
+import { Atlas } from './atlas.js';
+import { inYear, project } from './geo.js';
+import { MapView, color, stripes } from './map.js';
+
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...children) => {
+    const node = Object.assign(document.createElement(tag), props);
+    node.append(...children);
+    return node;
+};
+const load = async file => {
+    const response = await fetch(`/borders/data/${file}.json`);
+    if (!response.ok) throw new Error(`${file}.json: ${response.status}`);
+    return response.json();
+};
+const VIEWS = {
+    // Upright screens get the tall view, which keeps Kulm and Sofiental clear of the zoom buttons
+    center: [[7, 57], [33, 45.5]], tall: [[13, 57], [32, 43.4]],
+    bessarabia: [[23, 50], [34, 44.2]], europe: [[-9, 62], [42, 36]],
+};
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const wide = matchMedia('(min-width: 900px)'); // the panel is beside the map, as in borders.css
+
+const [data, story] = await Promise.all([load('map'), load('story')]).catch(error => {
+    $('loading').textContent = 'The map could not be loaded. Reload the page to try again.';
+    throw error;
+});
+const atlas = new Atlas(data, story), map = new MapView($('map'), atlas, story), slider = $('slider');
+const events = story.events, eventYears = events.map(e => e.year);
+// What the box on the map describes: the point under the mouse, or else the spot last tapped
+let hovered = null, tapped = null;
+let year = 1793, place = null, playing = 0, settle = 0;
+$('loading').remove();
+
+function show(name) {
+    const [[west, north], [east, south]] = VIEWS[name === 'center' && map.w < map.h ? 'tall' : name];
+    const a = project(west, north), b = project(east, north);
+    const c = project(west, south), d = project(east, south);
+    map.fit([Math.min(a[0], c[0]), Math.min(a[1], b[1]), Math.max(b[0], d[0]), Math.max(c[1], d[1])]);
+}
+
+function setYear(next, { quiet = false } = {}) {
+    year = Math.min(2000, Math.max(1700, Math.round(next)));
+    slider.value = year;
+    $('year').textContent = year;
+    slider.setAttribute('aria-valuetext', `${year}`);
+    map.show(year, !quiet && !still.matches);
+    // Not "disabled", which would drop the keyboard focus
+    $('earlier').setAttribute('aria-disabled', year <= eventYears[0]);
+    $('later').setAttribute('aria-disabled', year >= eventYears.at(-1));
+    for (const mark of $('marks').querySelectorAll('button')) mark.classList.toggle('now', +mark.dataset.year === year);
+    write();
+    remember();
+}
+
+// Keep the year and the place in the address, for links and bookmarks
+function remember() {
+    clearTimeout(settle);
+    settle = setTimeout(() => history.replaceState(null, '', `#${year}${place?.id ? `/${place.id}` : ''}`), 250);
+}
+
+function write() {
+    const event = events.findLast(e => e.year <= year);
+    $('when').textContent = event.year === year ? `${year}` : `Most recent event: ${event.year}`;
+    if ($('title').textContent !== event.title) {
+        $('title').textContent = event.title;
+        $('text').textContent = event.text;
+    }
+    $('titles').replaceChildren(...story.countries.map(country => {
+        const title = inYear(country.titles, year), ruler = inYear(country.rulers, year), chip = el('span', { className: 'chip' });
+        chip.style.background = color(country.id);
+        const name = el('dd', { textContent: title, className: title.startsWith('No ') ? 'gone' : '' });
+        return el('div', {}, chip, el('dt', { textContent: country.name }), name, ...ruler ? [el('dd', { className: 'ruler', textContent: ruler })] : []);
+    }));
+    for (const row of $('place').querySelectorAll('li button')) {
+        const now = +row.dataset.from <= year && +row.dataset.to >= year;
+        if (now) row.setAttribute('aria-current', 'true'); else row.removeAttribute('aria-current');
+    }
+}
+
+function choose(next) {
+    place = next;
+    tapped = null;
+    map.spot = place?.at ?? null;
+    const [x, y] = place ? map.toScreen(place.at) : [0, 0];
+    if (x < 0 || y < 0 || x > map.w || y > map.h) map.look(...place.at); else map.draw();
+    $('places').value = place?.id ?? '';
+    remember();
+    const region = place ? map.region(place.at) : -1;
+    if (!place) return $('place').replaceChildren();
+    if (region < 0) {
+        $('place').replaceChildren(el('p', { textContent: 'That spot is outside the mapped land.' }));
+        return;
+    }
+    const rows = atlas.history(region).map(row => {
+        const years = row.from === row.to ? `${row.from}` : `${row.from}–${row.to}`;
+        const notes = [row.territory, row.how].filter(Boolean).join('. ');
+        const button = el('button', { onclick: () => { stop(); setYear(row.from); } }, el('span', { textContent: years }),
+            el('span', {}, row.name, ...notes ? [el('small', { textContent: notes })] : []));
+        Object.assign(button.dataset, { from: row.from, to: row.to });
+        return el('li', {}, button);
+    });
+    $('place').replaceChildren(el('h3', { textContent: place.name ?? 'The spot you picked' }),
+        ...place.note ? [el('p', { textContent: place.note })] : [], el('ol', {}, ...rows));
+    write();
+}
+
+function stop() {
+    clearInterval(playing);
+    playing = 0;
+    $('play').textContent = 'Play';
+    $('event').setAttribute('aria-live', 'polite');
+}
+
+function jump(direction) {
+    stop();
+    const next = direction > 0 ? eventYears.find(y => y > year) : eventYears.findLast(y => y < year);
+    if (next) setYear(next);
+}
+
+// The slider's marks
+for (const { year: y, mark, title } of events) {
+    const at = (y - 1700) / 300;
+    const node = mark
+        ? el('button', { title, onclick: () => { stop(); setYear(y); } }, `${y}`, el('span', { textContent: ` ${mark}` }))
+        : el('i', { title });
+    node.style.setProperty('--at', at);
+    if (mark) node.dataset.year = y;
+    $('marks').append(node);
+}
+// Label the marks that have room, the most important first
+new ResizeObserver(() => {
+    const marks = [...$('marks').querySelectorAll('button')], shown = [];
+    const order = [1772, 1815, 1871, 1918, 1945, 1991, 1721, 1795, 1793, 1807, 1939, 1812];
+    const rank = mark => (order.indexOf(+mark.dataset.year) + 1) || order.length + 1;
+    marks.sort((a, b) => rank(a) - rank(b));
+    for (const mark of marks) {
+        mark.classList.remove('crowded');
+        const { left, right } = mark.getBoundingClientRect();
+        if (shown.some(m => left < m.right + 4 && right > m.left - 4)) mark.classList.add('crowded');
+        else shown.push({ left, right });
+    }
+}).observe($('marks'));
+
+// The list of events
+$('events').append(...events.map(e => el('option', { value: e.year, textContent: `${e.year}  ${e.title}` })));
+$('events').onchange = e => {
+    stop();
+    setYear(+e.target.value);
+    e.target.value = '';
+};
+
+// The key
+const sample = (own, by) => {
+    const c = el('canvas', { width: 52, height: 32, className: 'chip' }), ctx = c.getContext('2d');
+    ctx.fillStyle = color(own);
+    ctx.fillRect(0, 0, 52, 32);
+    if (by) { ctx.fillStyle = stripes(ctx, by, 2); ctx.fillRect(0, 0, 52, 32); }
+    return c;
+};
+const key = [
+    ...[['de', 'Prussia, then Germany'], ['dd', 'East Germany'], ['pl', 'Poland'], ['ru', 'Russia and the Soviet Union'], ['at', 'Austria'],
+        ['tr', 'Ottoman Empire, then Turkey'], ['ro', 'Moldavia, Wallachia and Romania'], ['', 'Other countries']]
+        .map(([own, text]) => [sample(own), text]),
+    [sample('pl', 'ru'), 'Stripes: occupied by, or dependent on, the country in the stripe color. Gray stripes stand for any other country.'],
+    [sample('cz0', 'cz0'), 'Contested, with no agreed border'],
+];
+$('key').append(...key.map(([chip, text]) => el('li', {}, chip, el('span', { textContent: text }))),
+    el('li', {}, el('span', { textContent: '★ Isaak family places, solid red for the years the family was probably there' })));
+
+// The list of places
+const option = p => el('option', { value: p.id, textContent: p.name });
+const cities = story.cities.map(city => {
+    const now = city.names.at(-1)[1], others = new Set(city.names.map(n => n[1]).filter(n => n !== now));
+    return { ...city, id: now.toLowerCase().replaceAll('ł', 'l').normalize('NFD').replace(/[^a-z]+/g, ''),
+        name: others.size ? `${now} (${[...others].join(', ')})` : now };
+});
+const choices = [...story.places, ...cities].map(p => ({ ...p, at: project(p.lon, p.lat) }));
+$('places').append(el('optgroup', { label: 'Isaak family places' }, ...choices.slice(0, story.places.length).map(option)),
+    el('optgroup', { label: 'Cities' }, ...choices.slice(story.places.length).sort((a, b) => a.name.localeCompare(b.name)).map(option)));
+$('places').onchange = e => choose(choices.find(p => p.id === e.target.value) ?? null);
+
+const showPlace = () => $('place').parentElement.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth' });
+map.onpick = (point, pointer) => {
+    const at = map.toMap(...point);
+    const near = choices.find(p => { const s = map.toScreen(p.at); return Math.hypot(s[0] - point[0], s[1] - point[1]) < 14 && (p.from || p.rank <= map.rank); });
+    choose(near ?? { at });
+    const mouse = pointer === 'mouse';
+    if (mouse) hovered = point; else tapped = place.at;
+    // A finger gets its answer on the map, so on a narrow screen the page stays where it is
+    if (mouse || wide.matches) showPlace();
+};
+map.onhover = point => { hovered = point; tell(); };
+map.onpaint = tell;
+
+function tell() {
+    const tip = $('tip'), point = hovered ?? (tapped && map.toScreen(tapped));
+    const region = point && Math.min(...point, map.w - point[0], map.h - point[1]) >= 0 ? map.region(map.toMap(...point)) : -1;
+    const d = region < 0 ? null : atlas.describe(region, year), lines = d ? [d.name, d.territory, d.how].filter(Boolean) : [];
+    tip.hidden = !d;
+    if (!d) return;
+    const shown = [...lines, hovered ? 'mouse' : 'finger'].join('\n');
+    if (tip.dataset.shown !== shown) {
+        tip.dataset.shown = shown;
+        tip.replaceChildren(...lines.map((line, i) => el(i ? 'div' : 'b', { textContent: line })),
+            ...hovered ? [] : [el('button', { textContent: 'All years', onclick: showPlace })]);
+    }
+    const x = Math.min(point[0] + 14, map.w - tip.offsetWidth - 6), y = point[1] + 18 + tip.offsetHeight > map.h ? point[1] - tip.offsetHeight - 10 : point[1] + 18;
+    tip.style.left = `${Math.max(6, x)}px`;
+    tip.style.top = `${Math.max(6, y)}px`;
+}
+
+slider.oninput = () => { stop(); setYear(+slider.value, { quiet: true }); };
+slider.onchange = () => { if (!still.matches) map.startFlash(); };
+$('earlier').onclick = () => jump(-1);
+$('later').onclick = () => jump(1);
+$('closer').onclick = () => map.zoom(1.5);
+$('farther').onclick = () => map.zoom(1 / 1.5);
+for (const button of $('views').children) button.onclick = () => show(button.dataset.view);
+$('play').onclick = () => {
+    if (playing) return stop();
+    if (year >= 2000) setYear(1700, { quiet: true });
+    playing = setInterval(() => { if (year >= 2000) stop(); else setYear(year + 1, { quiet: true }); }, 280);
+    $('play').textContent = 'Pause';
+    $('event').setAttribute('aria-live', 'off'); // too fast to read out
+};
+
+function follow() {
+    const [, y, id] = location.hash.toLowerCase().match(/^#(\d{4})(?:\/([a-z]*))?$/) ?? [];
+    stop();
+    setYear(+y || 1793, { quiet: true });
+    choose(choices.find(p => p.id === id) ?? null);
+}
+addEventListener('hashchange', follow);
+show('center');
+follow();
