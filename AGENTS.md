@@ -10,9 +10,11 @@ IsaakStory.org researches the German Lutheran Isaak family’s migration from Pr
 
 - **Before research work**, including source preparation, read [the evidence rules](research/AGENTS.md) and [the procedure](research/PROCEDURE.md) in full. Open them separately to avoid truncated output.
 - **Research assignments** create or extend a tracked working dossier in `research/dossiers/`, even for a single question or a chapter. Start with related dossiers, verify findings against the sources and leave enough detail to resume. Preserve selected sources separately in `research/sources/`. The website doesn't publish dossiers, but everything pushed to GitHub is public.
-- `website/novel/chapterNN-slug.md` holds the novel's chapters. `website/index.php` publishes every `chapter*.md` there at `/novel/<slug>` using the filename without `.md`. Renaming a chapter needs an entry in `website/redirects.php`.
+- For [novel work](docs/novel.md), use `outline-chapter` to plan and `write-chapter` to draft, revise, review or finalize a chapter. Use the [revision guide](docs/revising-chapters.md) when planning or editing scenes. Chapter research follows the research procedure above.
+- “Write this new chapter” means [write the whole chapter and open a PR](docs/novel.md#write-a-new-chapter). Make the editorial choices and proceed without waiting for approval unless the user asks for it. For insertion, replacement, renaming or renumbering alone, go straight to [Finalize a chapter](docs/novel.md#finalize-a-chapter).
+- `website/novel/chapterNN-slug.md` holds the novel's chapters. `website/index.php` lists every `chapter*.md` there, even ignored files when serving locally. Published chapters appear at `/novel/<slug>` using the filename without `.md`. Renaming a chapter needs entries in `website/redirects.php`.
 - Drafts and outlines sit beside the chapters under git-ignored names, like `chapter10-outline-v2.md` or `chapter10-the-contract--v2--notes.md`. Don't add a trailing `_` to new files' names.
-- `.claude/skills/` holds the project's skills for Claude Code, and `.agents/skills/` those for Codex. The `research` skill in each is the same short pointer to `research/PROCEDURE.md`, so keep the two files identical.
+- Keep each shared `SKILL.md` identical in `.claude/skills/` (Claude Code) and `.agents/skills/` (Codex). Both sets point to the same [research](research/PROCEDURE.md) and [novel](docs/novel.md) instructions.
 - To run the site locally: `php -S localhost:8000 -t website website/index.php`.
 - To check it: `scripts/check.sh`. Every pull request runs the same command as `PR check`.
 
@@ -20,7 +22,7 @@ IsaakStory.org researches the German Lutheran Isaak family’s migration from Pr
 
 Ordinary questions, brainstorming, planning and review requests are read-only by default. Keep investigations and source searches in chat unless the user explicitly asks to run a research session or save the findings. Honor requests for a chat-only answer.
 
-An explicit assignment (to implement something, conduct research or preserve a source) follows the steps below. It also authorizes you to commit, push its task branch, and open and update its pull request, so don't ask about each step. Narrower instructions such as "local only" or "no push" win.
+An explicit assignment (to implement something, write a new chapter, conduct research or preserve a source) follows the steps below. It also authorizes you to commit, push its task branch, and open and update its pull request, so don't ask about each step. Narrower instructions such as "local only" or "no push" win.
 
 1. Work in a clean worktree and branch made for this assignment from the current `origin/main`. The original checkout, which `git worktree list` shows first, is the user's: change nothing in it. If you were started there, run `git status --short` to see the user's uncommitted work, then create the worktree yourself and follow its `AGENTS.md`, which may be newer.
 2. Understand the assignment and the existing work it touches. Any uncommitted work of the user's exists only in the original checkout, so look there too, read-only. If something there matters, tell the user in your reply, but keep it out of the PR unless asked.
