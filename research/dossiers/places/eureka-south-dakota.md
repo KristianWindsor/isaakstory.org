@@ -19,7 +19,7 @@ In 1898 a person standing at Third and Pfeffer could see David Isaak’s house o
 
 The **Mewing & Isaak store** stood at Main and Second, on the corner corresponding to today’s G Avenue and 8th Street. The strongest evidence combines an exterior photograph, five fire maps and two transfers of shares in the corner lot.[^photo-store][^sb-1893][^deed-1920][^deed-1942] Solomon Isaak’s elevator stood separately beside the railway.[^sb-1913-1]
 
-The [1892 wheat market](#photographs-and-camera-positions) probably shows the yard east of Market Street from high on the elevator row. A granary on posts is the strongest clue. Photographs of the Isaak corner also show a change from the early name panel to a plain cornice over the variety store.[^yard][^photo-store][^views]
+The [1892 wheat market](#photographs-and-camera-positions) probably shows the yard east of Market Street from high on the elevator row. A granary on posts is the strongest clue. The roof of Jno. Ell & Co.’s elevator fits best for the camera. Photographs of the Isaak corner also show a change from the early name panel to a plain cornice over the variety store.[^yard][^photo-store][^views]
 
 **Resume with the smaller house.** Search the county’s 1905 indexes for [the two sales reported in May](#gottliebs-two-houses), starting with the last reported buyer, Georg Klipfel. The September deed to Jacob Stegmeier concerns a different transaction.
 
@@ -200,11 +200,11 @@ Start with **October 1898** for the family’s neighborhood. It includes both ho
 3. Use the edition’s own key. In 1893 yellow means frame, red brick, blue stone, grey iron, brown adobe and green “specials”. An X **across the whole building** marks a stable. Small roof marks distinguish shingles (x), slate or tin (open circle) and composition (dot). The large numeral gives storeys. Read feet separately from storeys. A later sample key illustrates metal cladding on frame, but its colors cannot safely be carried back wholesale.[^sb-1893][^key]
 4. Use photographs for the façade, roof profile and exterior stairs. Preserve alternative roof materials where the symbol permits either. Census dwelling numbers enumerate visits. A stretch of a street helps narrow a search, but some lots held tenants or multiple structures.[^photo-store][^c1900-g]
 
-The three dark shapes on the plan are **approximate rectangles**, measured against neighboring lot lines. In the linked 597 × 720 pixel detail of 310 Main, the store spans about 83 of the lot’s 186 pixels across and 259 of 522 front to back. Scaling each axis separately gives 50 × 83/186 by 142 × 259/522, about 22 × 70 feet. Counting the wall edges differently gives the earlier estimate of about 24 feet wide. Keep the 1913 west section, about 23½ × 58 feet, out of 1898.[^sb-1898-3][^sb-1913-2]
+The three dark shapes on the plan are **approximate rectangles**, measured against neighboring lot lines. In the linked 597 × 720 pixel detail of 310 Main, the store spans about 83 of the lot’s 186 pixels across and 259 of 522 front to back. Scaling each axis separately gives 50 × 83/186 by 142 × 259/522, about 22 × 70 feet. Counting the wall edges differently gives the earlier estimate of about 24 feet wide. If the depth is 71 feet on every sheet, the same section measures about 25 feet across in 1893, 22 in 1898 and 1904, 24 in 1913 and 25 in 1921. That looks like drafting rather than rebuilding. The early store print slightly favors the wider figure, so the town model uses 24½ × 71½ feet throughout. Keep the 1913 west section, about 23½ × 58 feet, out of 1898.[^sb-1898-3][^sb-1913-2]
 
 | 1898 building | Approximate main mass | Placement and detail |
 |---|---|---|
-| [310 Main](https://tile.loc.gov/image-services/iiif/service:gmd:gmd418m:g4184m:g4184em:g082301898:08230_1898-0003/4910,4760,1150,955/720,/90/default.jpg) | 22–24 × 70 ft | Front on Main, near east edge of lot. Two storeys, small rear projection, platform to west. |
+| [310 Main](https://tile.loc.gov/image-services/iiif/service:gmd:gmd418m:g4184m:g4184em:g082301898:08230_1898-0003/4910,4760,1150,955/720,/90/default.jpg) | 22–25 × 70 ft | Front on Main, near east edge of lot. Two storeys, small rear projection, platform to west. |
 | [501 Pfeffer](https://tile.loc.gov/image-services/iiif/service:gmd:gmd418m:g4184m:g4184em:g082301898:08230_1898-0002/1600,3670,2340,1570/880,/90/default.jpg) | 28 × 35 ft | One storey, shingles, near the west boundary at Third. Trace subdivisions from the sheet. |
 | [408 Pfeffer](https://tile.loc.gov/image-services/iiif/service:gmd:gmd418m:g4184m:g4184em:g082301898:08230_1898-0002/2840,4770,1550,970/570,/90/default.jpg) | 21–22 × 25 ft | 1½ storeys, shingles, about 3 ft from the west line and 8 ft from the front. Small projection on east. |
 
@@ -220,15 +220,21 @@ On the [October 1898 mill inset](../../sources/dakota/img/eureka-sanborn-fire-in
 
 The [1913 college inset](../../sources/dakota/img/eureka-sanborn-fire-insurance-maps-1893-1921/1913-sheet-5.jpg) places the main building 275 feet north of First Avenue and labels the dining room and kitchen. The [revised sheet](../../sources/dakota/img/eureka-sanborn-fire-insurance-maps-1893-1921/1921-sheet-1.jpg) shows the former college under a later use. Compare the long wings and central projections. The position of this detached inset relative to town remains approximate. The 1939 label cannot establish the 1921 use.[^sb-1921-1] Wartburg dates the merger of Eureka Lutheran College with St. Paul-Luther to **1933**.[^wartburg]
 
+**Why 1893 looked larger.** Every outline was laid back over its own sheet. The town was not generally larger in 1893 than in 1904. Twenty-four buildings that look unchanged measure the same in both. The livery on Pfeffer really did shrink, from about 120 feet deep in 1893 and 1898 to 74 in 1904. The 1893 sheets give few heights, and earlier estimates ran tall. The model now borrows a later printed height where the plan matches. The tracing had also drawn the blocks north of Main about 4% too small. Correcting that moved 44 buildings by more than 5 feet, including the house on First Avenue that may be Solomon and Maria’s by 23 feet. The 1893 elevators carry printed tops of 80, 40, 60 and 75 feet. Their eaves are estimates.[^sb-1893][^sb-1893-2][^sb-1904-2]
+
+**Where the sheets disagree.** The 1893 sheets draw the main track 13–20 feet west of the later surveys. The model moves the 17 buildings beside it to agree with the later ones. It also moves blocks west of Fourth in 1921 by 16–19 feet and lots along Schnuerle Avenue in 1913 by up to 18. Each building’s panel gives the distance. Elsewhere a building that looks unchanged keeps one outline through the surveys. That leaves 47 of 2,203 outlines 4–8 feet from where their own sheet draws them, among them 423 Dakota in 1893 and the school at 102 Fourth in 1913. Neither choice settles which survey was right.
+
 For a better check, seek an uncorrected 1921 sheet 1. Until then, keep the tentative readings of covered buildings distinct from details visible on the other five sheets. The [data guide](../../../docs/eureka.md) describes the tracing conventions and map overlay.
 
 ## Photographs and camera positions
 
 **Start with the [1892 wheat market](../../../website/img/photos/1892-eureka-wheat-market.jpg).** The wagons probably stand in the railway yard **east of Market and south of Main**. Look for the X braces under the gabled granary left of centre. Turn [1893 sheet 2](../../sources/dakota/img/eureka-sanborn-fire-insurance-maps-1893-1921/1893-sheet-2.jpg) clockwise to put north at the top. The granary at 207½ Market stands behind the shops and is marked on posts. It is about 51 by 25 feet, with its long axis east–west. The long, low building just beyond it fits 203 Market. Across Main, [sheet 1](../../sources/dakota/img/eureka-sanborn-fire-insurance-maps-1893-1921/1893-sheet-1.jpg) puts City Hall in the position of the large building under scaffolding.[^photo-store][^yard]
 
-A view south along Market could also put the hall on the left of the street, but loses the raised granary and puts the trackside roofs on the wrong side. Looking **northwest from the vicinity of Jno. Ell & Co.** puts the granary, long building and hall in order, with roofs along the right edge and a smaller stable in the left foreground. The corner of the hall falls a little right of centre. The fit supports the location more strongly than the camera height. The photograph predates the survey. We have no record of the photographer climbing this particular elevator.[^yard]
+A view south along Market could also put the hall on the left of the street, but loses the raised granary and puts the trackside roofs on the wrong side. Looking **northwest from the roof of Jno. Ell & Co.’s elevator** puts the granary, long building and hall in order, with roofs along the right edge and a smaller stable in the left foreground. The corner of the hall falls a little right of centre. The dark gable at lower right is a nearer roof, not a shadow. Its left slope runs on past the light roof beside it and hides part of a wagon. It fits the low north section of Ell’s own elevator within about 3 feet, which would put the camera on the higher roof just behind. The photograph predates the survey. No record names the photographer or the building.[^yard]
 
-To repeat the check, scale the whole print to 1,470 × 932. The near eave of the granary runs roughly from (388, 300) to (597, 306), the east gable peaks near (628, 250), the long building behind peaks near (809, 187) and the small opening on the hall roof is near (934, 74). Test these against the traced corners, allowing for the sloping horizon. At the Ell end a fit with assumed roof heights calls for a lens roughly 70 feet up. Sheet 2 prints 75 feet, but the town model draws a lower elevator based on the later survey. Positions farther northwest yield a lower camera with a wider lens. Keep the height question open. The simulated teams follow clusters in the photograph projected onto level ground. Their individual positions, loads and drivers are illustrative.[^yard]
+To repeat the check, scale the whole print to 1,470 × 932. The near eave of the granary runs roughly from (388, 300) to (597, 306), the east gable peaks near (628, 250), the long building behind peaks near (809, 187), the small opening on the hall roof is near (934, 74) and the dark gable peaks near (1225, 787). Test these against the traced corners, allowing for the sloping horizon. The best fit puts the lens about 48 feet up and 3 feet east of the ridge, near the north end of the main roof. The typical miss is 0.7% of the print’s width and the worst 1.7%. An earlier fit with other assumed roof heights called for roughly 70 feet.
+
+Keep the height question open. Sheet 2 prints 75 feet for the top of this elevator and nothing for its eaves. The model’s 38-foot eaves were chosen so that the roof meets the camera, so they cannot confirm it. Nor can the photograph settle where the railway buildings stood. Leaving them where the sheet draws them, or moving them part or all of the way, changes the fit very little and returns the lens to the same roof.[^yard]
 
 ### From Main and Second
 
@@ -263,16 +269,29 @@ Open [the camera records](../../../website/eureka/data/views.json) beside the [d
 
 | View | Survey | East, south, up | Bearing | What constrains it |
 |---|---|---|---|---|
-| Hardware | 1893, 1898, 1904 | 16, 2, 6 | 320° | Corner, cornice, staircase and rear edge |
-| Inside | 1893, 1898, 1904 | −47, −56, 6 | 0° | Arrangement of stock only |
-| Wheat market | 1893 | 713, 467, 69 | 326° | Raised granary, long building, hall and elevator row |
-| Railway yard | 1898, 1904 | 862, 868, 7 | 332° | Tentative view up the track, long row at left, isolated elevator at right. The photograph has no compass direction.[^miller] |
-| College | 1913, 1921 | 1,115, −1,065, 5 | 62° | Front and south end, approximate campus inset |
-| Variety store | 1921 | 18, 36, 7 | 326° | Same corner at a greater distance |
-| Main | 1921 | −204, 17, 6 | 80° | Canopy end, posts and upstairs window pairs |
-| Hunters | 1921 | −116, −40, 7 | 93° | Sign and canopy edge behind the car |
+| Hardware | 1893, 1898, 1904 | 5, −14, 5 | 317° | Corner, cornice, staircase and rear edge |
+| Inside | 1893, 1898, 1904 | −45, −58, 6 | 0° | Arrangement of stock only |
+| Wheat market | 1893 | 721, 459, 48 | 323° | Raised granary, long building, hall, elevator row and wagon wheels |
+| Railway yard | 1898, 1904 | 917, 901, 8 | 334° | Tentative view up the track, long row at left, isolated elevator at right. The photograph has no compass direction.[^miller] One elevator in the row looks about 70 feet tall. At that spot the 1893 sheet prints 75 and the 1898 sheet 32, so the picture may be older than October 1898.[^yard] |
+| College | 1913, 1921 | 1,082, −1,058, 5 | 72° | Front and south end, approximate campus inset |
+| Variety store | 1921 | 22, 31, 6 | 323° | Same corner at a greater distance |
+| Main | 1921 | −186, 4, 5 | 81° | Canopy end, posts and upstairs window pairs |
+| Hunters | 1921 | −146, −37, 5 | 90° | Sign and canopy edge behind the car |
 
-For the corner fits, start with the traced 21 by 71 foot east section, the printed 28 feet and the stair. Forward-project corners and openings onto the full scan. Vary position, bearing, tilt, focal length and centre to reduce squared differences, then check the rendered outlines. In a 1,130 × 938 copy of the hardware scan the near corner is at about x 445 between y 296 and 796. The far east wall ends near x 965. Some projected points still differ by tens of pixels. Lens and crop are unknown, so even a good fit cannot identify one exact spot. The operators and field cameras are guides. They have no documented identity.[^sb-1898-3][^photo-store]
+For the corner fits, start with an east section of 24½ by 71½ feet, the printed 28 feet and the stair. Forward-project corners and openings onto the full scan. Vary position, bearing, tilt, focal length and centre to reduce squared differences, then check the rendered outlines. In a 1,130 × 938 copy of the hardware scan the near corner is at about x 445 between y 296 and 796. The far east wall ends near x 965. The fitted points miss by about 3 pixels at that size. Lens and crop are unknown, so even a good fit cannot identify one exact spot. The operators and field cameras are guides. They have no documented identity.[^sb-1898-3][^photo-store]
+
+### People and things in the pictures
+
+The model gives each photographer a figure and stands people where the pictures show them. Follow the line of sight through someone’s feet, or a wagon’s wheels, down to level ground. The results depend on the estimated camera and can be a few feet off. **Nobody is identified.** The mount of Museum 328 names David Isaak and Mewing without saying which men they are.[^views]
+
+| View | Placed from the photograph | Limits |
+|---|---|---|
+| Hardware | Six adults and two boys on the walk, five men on the outside stair or at its foot, and a boy on a farm wagon with a brown and a white horse | Clothing follows the print. Colors and faces do not.[^photo-store] |
+| Inside | Eight people in the aisle | The room is a reconstruction, so the spacing is too.[^views] |
+| Wheat market | Thirteen people and thirty teams or wagons near the camera | Fourteen more teams stand for the dense crowd farther up the yard.[^photo-store] |
+| Hunters | Two men with shotguns, their car and 23 ducks, and two blurred figures under the awning | We don’t know who they were or whose car it was.[^photo-store] |
+
+The other four views have no figures clear enough to place.
 
 ### Image inventory and leads
 
