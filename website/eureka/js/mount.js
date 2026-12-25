@@ -119,7 +119,7 @@ export class Mount extends THREE.Group {
       uniforms: {
         sun: air.uSun,
         surface: { value: new THREE.Vector3() },
-        origin: { value: this.position },
+        origin: { value: new THREE.Vector3() },
       },
       transparent: true, depthWrite: false,
       vertexShader: `
@@ -193,6 +193,8 @@ export class Mount extends THREE.Group {
     const front = h(half, 0), rear = h(-half, 0);
     this.slope = (front - rear) / (half * 2);
     this.position.set(x, (front + rear) / 2, z);
+    // Anchor the projected shadow to the ground even during a somersault.
+    this.shadow.uniforms.origin.value.copy(this.position);
     this.rotation.set(Math.atan2(h(0, -2) - h(0, 2), 4), yaw + Math.PI / 2, Math.atan(this.slope), 'YZX');
     this.shadow.uniforms.surface.value.set(0, 1, 0).applyQuaternion(this.quaternion);
     this.rider.visible = !firstPerson;

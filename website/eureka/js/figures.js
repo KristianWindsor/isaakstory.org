@@ -89,7 +89,7 @@ function wheel(m, r, z, { spokes = 12, wide = 0.2, tyre = IRONWORK, wood = WOOD,
 }
 
 /** Someone in everyday clothes of the time. coat is tinted per person. */
-export function person(m, x, y, z, { woman = false, child = false, seated = false, riding = false, turn = 0, hat = 0, tint = OWN, phase = 0 } = {}) {
+export function person(m, x, y, z, { woman = false, child = false, seated = false, riding = false, alarmed = false, turn = 0, hat = 0, tint = OWN, phase = 0 } = {}) {
   const k = child ? 0.68 : woman ? 0.94 : 1, first = m.n, c = HIDE, dk = rgb(0x2f2b28), R = (r) => r.map(([a, b, d, w, h]) => [a * k, b * k, d * k, w * k, (h ?? w) * k]);
   if (riding) {
     for (const s of [-1, 1]) {
@@ -103,7 +103,14 @@ export function person(m, x, y, z, { woman = false, child = false, seated = fals
   else for (const s of [-1, 1]) { loft(m, R([[0, 2.9, s * 0.27, 0.27, 0.3], [0, 1.6, s * 0.28, 0.21, 0.23], [0, 0.3, s * 0.3, 0.17, 0.19]]), 7, P, dk, KEEP, { tag: [0.8, 2.9 * k, (s > 0 ? 1 : 0) + phase] }); loft(m, R([[-0.12, 0.3, s * 0.3, 0.16, 0.14], [0.05, 0.12, s * 0.3, 0.17, 0.14], [0.45, 0.06, s * 0.32, 0.15, 0.1], [0.55, 0.05, s * 0.32, 0.05, 0.05]]), 6, P, HOOF, KEEP, { tag: [0.8, 2.9 * k, (s > 0 ? 1 : 0) + phase] }); }
   const b = seated ? -2.75 : 0, coat = woman ? [[0, 3.1, 0, 0.62, 0.5], [0, 3.5, 0, 0.47, 0.36], [0, 4.1, 0, 0.6, 0.45], [0, 4.6, 0, 0.66, 0.4], [0, 4.86, 0, 0.36, 0.28], [0, 4.95, 0, 0.15, 0.16]] : [[0, 2.45, 0, 0.6, 0.44], [0, 3.2, 0, 0.55, 0.4], [0, 4, 0, 0.66, 0.44], [0, 4.6, 0, 0.7, 0.38], [0, 4.86, 0, 0.42, 0.28], [0, 4.98, 0, 0.17, 0.17]];
   loft(m, R(coat.map((r) => [r[0], r[1] + b, r[2], r[3], r[4]])), 10, P, c, tint);
-  for (const s of [-1, 1]) { const f = riding ? 1.15 : seated ? 1.28 : 0.12, tag = seated ? null : [0.45, 4.6 * k, (s > 0 ? 0 : 1) + phase]; loft(m, R([[0, 4.62 + b, s * 0.68, 0.17, 0.19], [seated ? 0.15 : -0.05, 3.75 + b, s * 0.82, 0.15, 0.17], [f, (seated ? 3.69 : 2.95) + b, s * (seated ? 0.46 : 0.78), 0.11, 0.12]]), 6, P, c, tint, { tag }); loft(m, R([[f, (seated ? 3.69 : 2.95) + b, s * (seated ? 0.46 : 0.78), 0.1], [f + (seated ? .2 : .06), (seated ? 3.66 : 2.65) + b, s * (seated ? 0.5 : 0.78), 0.05]]), 5, P, SKIN, KEEP, { tag }); }
+  if (alarmed) {
+    for (const s of [-1, 1]) {
+      const tag = [.52, 6.35, s > 0 ? 0 : 1];
+      loft(m, R([[0, 4.58, s * .56, .19], [.2, 5.12, s * 1.18, .17],
+        [.02, 5.98, s * 1.41, .12]]), 7, P, c, tint, { tag });
+      loft(m, R([[.02, 5.98, s * 1.41, .14], [.04, 6.26, s * 1.45, .1]]), 6, P, SKIN, KEEP, { tag });
+    }
+  } else for (const s of [-1, 1]) { const f = riding ? 1.15 : seated ? 1.28 : 0.12, tag = seated ? null : [0.45, 4.6 * k, (s > 0 ? 0 : 1) + phase]; loft(m, R([[0, 4.62 + b, s * 0.68, 0.17, 0.19], [seated ? 0.15 : -0.05, 3.75 + b, s * 0.82, 0.15, 0.17], [f, (seated ? 3.69 : 2.95) + b, s * (seated ? 0.46 : 0.78), 0.11, 0.12]]), 6, P, c, tint, { tag }); loft(m, R([[f, (seated ? 3.69 : 2.95) + b, s * (seated ? 0.46 : 0.78), 0.1], [f + (seated ? .2 : .06), (seated ? 3.66 : 2.65) + b, s * (seated ? 0.5 : 0.78), 0.05]]), 5, P, SKIN, KEEP, { tag }); }
   loft(m, R([[0, 4.92 + b, 0, 0.16], [0.02, 5.1 + b, 0, 0.17], [0.05, 5.2 + b, 0, 0.26, 0.29], [0.05, 5.45 + b, 0, 0.31, 0.35], [0.02, 5.68 + b, 0, 0.27, 0.31], [0, 5.8 + b, 0, 0.1, 0.12]]), 9, P, SKIN, KEEP);
   if (woman) loft(m, R([[-0.08, 5 + b, 0, 0.3, 0.32], [-0.1, 5.3 + b, 0, 0.37, 0.36], [-0.06, 5.62 + b, 0, 0.34, 0.36], [-0.04, 5.86 + b, 0, 0.13, 0.15]]), 9, P, hat ? rgb(0x5c4a3c) : rgb(0x39363a), KEEP);
   else { const h = hat ? rgb(0x2b2725) : rgb(0x6b5a46); loft(m, R([[0, 5.6 + b, 0, hat ? 0.52 : 0.62, hat ? 0.58 : 0.68], [0, 5.64 + b, 0, hat ? 0.52 : 0.62, hat ? 0.58 : 0.68], [0, 5.66 + b, 0, 0.33, 0.37], [0, 6.05 + b, 0, 0.3, 0.33], [0, 6.12 + b, 0, 0.16, 0.18]]), 10, P, h, KEEP); }

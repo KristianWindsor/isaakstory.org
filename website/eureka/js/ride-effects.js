@@ -71,6 +71,7 @@ export class RideSound {
     this.out.gain.value = .23;
     this.out.connect(ctx.destination);
     const noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+    this.noise = noise;
     const data = noise.getChannelData(0);
     for (let i = 0; i < data.length; i++) data[i] = 2 * Math.random() - 1;
     const wind = ctx.createBufferSource(), filter = ctx.createBiquadFilter();
@@ -97,7 +98,7 @@ export class RideSound {
     this.bump = this.lastHorn = -1;
   }
 
-  pulse(a, b, duration, volume, delay = 0, type = 'sine') {
+  pulse(a, b, duration, volume, delay = 0, type = 'sine', destination = this.out) {
     const ctx = this.ctx, osc = ctx.createOscillator(), gain = ctx.createGain();
     const t = ctx.currentTime + delay;
     osc.type = type;
@@ -106,7 +107,7 @@ export class RideSound {
     gain.gain.setValueAtTime(0, t);
     gain.gain.linearRampToValueAtTime(volume, t + .008);
     gain.gain.exponentialRampToValueAtTime(.001, t + duration);
-    osc.connect(gain).connect(this.out);
+    osc.connect(gain).connect(destination);
     osc.start(t);
     osc.stop(t + duration);
   }
@@ -123,6 +124,58 @@ export class RideSound {
       this.pulse(485, 1030, .34, .32, 0, 'triangle');
       for (let i = 0; i < 7; i++) this.pulse(935 - i * 63, 660 - i * 57, .19, .27 - .024 * i, .14 + i * .085, 'triangle');
     }
+  }
+
+  crash(car, short) {
+    if (!this.ctx) return;
+    this.pulse(car ? 165 : 95, 31, .54, 1.3, 0, 'triangle');
+    if (short) return;
+    const ctx = this.ctx;
+    // Fade scheduled whistles and voices together when the driver skips
+    // the landing, leaving the motor and user-operated horn alone.
+    this.crowd = ctx.createGain();
+    this.crowd.connect(this.out);
+    if (car) {
+      const blast = ctx.createBufferSource(), filter = ctx.createBiquadFilter(), gain = ctx.createGain();
+      blast.buffer = this.noise;
+      filter.frequency.setValueAtTime(2900, ctx.currentTime);
+      filter.frequency.exponentialRampToValueAtTime(130, ctx.currentTime + .64);
+      gain.gain.setValueAtTime(1.2, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + .85);
+      blast.connect(filter).connect(gain).connect(this.out);
+      blast.start();
+    } else this.call(false);
+    this.pulse(155, 980, .87, .38, .14, 'sine', this.crowd);
+    this.pulse(1050, 105, .94, .23, 1.12, 'sine', this.crowd);
+    // Staggered, vowel-filtered yelps from the neighbors.
+    for (let i = 0; i < 11; i++) {
+      const voice = ctx.createOscillator(), throat = ctx.createBiquadFilter(), envelope = ctx.createGain();
+      const t = ctx.currentTime + .34 + i * .22, f = 210 + (i * 137 % 280);
+      voice.type = 'sawtooth';
+      voice.frequency.setValueAtTime(f, t);
+      voice.frequency.exponentialRampToValueAtTime(f * 1.62, t + .14);
+      voice.frequency.exponentialRampToValueAtTime(f * .89, t + .62);
+      throat.type = 'bandpass';
+      throat.frequency.value = 820 + (i % 3) * 185;
+      throat.Q.value = 2.6;
+      envelope.gain.setValueAtTime(0, t);
+      envelope.gain.linearRampToValueAtTime(.23, t + .095);
+      envelope.gain.exponentialRampToValueAtTime(.001, t + .65);
+      voice.connect(throat).connect(envelope).connect(this.crowd);
+      voice.start(t);
+      voice.stop(t + .68);
+    }
+  }
+
+  land(i) {
+    if (!this.ctx) return;
+    this.pulse(120, 32, .35, .94 / (i + 1), 0, 'sine', this.crowd);
+    this.pulse(92 + 75 * i, 427 + i * 150, .32, .4 / (i + 1), .034, 'triangle', this.crowd);
+  }
+
+  endCrash() {
+    this.crowd?.gain.setTargetAtTime(0, this.ctx.currentTime, .012);
+    this.crowd = undefined;
   }
 
   update(m, throttle) {
@@ -148,7 +201,9 @@ export class RideSound {
   }
 
   stop() {
+    this.endCrash();
     this.ctx?.close();
     this.ctx = null;
+    this.noise = null;
   }
 }

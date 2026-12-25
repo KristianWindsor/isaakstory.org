@@ -3,6 +3,7 @@ import { rides, aimedAt, obstacles, roadAt, clearStart } from './traffic.js';
 import { Motion, approached, mph } from './motion.js';
 import { Mount, park, take } from './mount.js';
 import { RideSound, Trail } from './ride-effects.js';
+import { Crash } from './crash.js';
 
 const $ = id => document.getElementById(id);
 const angle = a => Math.atan2(Math.sin(a), Math.cos(a));
@@ -176,6 +177,8 @@ export class Riding {
   leave() {
     const m = this.motion;
     if (!m) return;
+    this.crash?.dispose();
+    this.crash = null;
     const c = this.c, dx = -Math.sin(m.yaw), dz = -Math.cos(m.yaw);
     const actor = { name: m.car ? 'auto' : 'saddle', own: this.chosen.actor.own,
       x: m.x, z: m.z, dx, dz, claimed: true };
@@ -228,8 +231,17 @@ export class Riding {
     const drive = Number(pressed.go) - Number(pressed.back);
     const steer = Number(pressed.left) - Number(pressed.right);
     const brake = c.keys.has(' ') || (pressed.go && pressed.back);
-    const clear = obstacles(life, m, c.box);
-    m.update(dt, { drive, steer, brake, boost }, clear, this.model.slope || 0);
+    // Reverse or brake to get right back to driving after the initial hit.
+    if (this.crash?.t > .95 && (brake || pressed.back)) this.endCrash();
+    if (!this.crash || this.crash.short) {
+      const clear = obstacles(life, m, c.box);
+      m.update(dt, { drive, steer, brake, boost }, clear, this.model.slope || 0);
+      if (m.crash && !this.crash) {
+        this.crash = new Crash(this, clear);
+        m.impact = 0;
+      }
+    }
+    this.crash?.advance(dt, this);
     for (const q of life.movers) {
       const x = m.x - q.x, z = m.z - q.z;
       q.waiting = !q.claimed && x * q.dx + z * q.dz > 0 && Math.hypot(x, z) < (q.name === 'auto' ? 16 : 24);
@@ -237,9 +249,19 @@ export class Riding {
     const road = roadAt(this.roads, m.x, m.z);
     this.model.update(m, road ? .55 : 1.5, this.first, c.still);
     this.trail?.update(dt, m, life);
-    this.sound.update(m, drive && !brake);
+    this.sound.update(m, !this.crash && drive && !brake);
     this.camera(dt);
+    this.crash?.frame(this);
+    if (this.crash?.done) this.endCrash();
     this.display(road, boost);
+  }
+
+  endCrash() {
+    this.sound.endCrash();
+    this.crash.dispose();
+    this.crash = null;
+    this.invalidateShadow();
+    $('ride-message').textContent = '';
   }
 
   camera(dt) {
@@ -297,7 +319,8 @@ export class Riding {
   display(road, boost) {
     const m = this.motion;
     const put = (id, value) => { if ($(id).textContent !== value) $(id).textContent = value; };
-    if (this.time > 5) put('ride-message', '');
+    if (this.crash) put('ride-message', this.crash.message);
+    else if (this.time > 5) put('ride-message', '');
     put('street', road ? (this.life.survey.year < 1913 && road.older) || road.name : 'Open ground');
     put('speed', String(Math.round(mph(m.speed))));
     put('gear', m.speed < -.1 ? 'Reverse' : Math.abs(m.speed) < .1 ? (m.car ? 'Idle' : 'Whoa') :

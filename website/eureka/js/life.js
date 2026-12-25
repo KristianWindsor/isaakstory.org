@@ -20,6 +20,7 @@ const dummy = new THREE.Object3D(), M = new THREE.Matrix4(), Q = new THREE.Matri
 export class Life extends THREE.Group {
   constructor(survey, town, terrain, builtTown, skins, { density = 1 } = {}) {
     super(); const day = DAYS[survey.year]; Object.assign(this, { survey, terrain, site: builtTown.site, day, density });
+    this.town = builtTown;
     this.rnd = seeded('life' + survey.year); this.placed = []; this.lists = new Map(); this.movers = []; this.state = stateTexture(0);
     this.signs = new Signs(512); this.material = new TownMaterial(skins, this.state, this.signs.texture, true); this.plain = new TownMaterial(skins, this.state, this.signs.texture);
     // Leave a ride at the Main Street curb in every survey. Like the rest

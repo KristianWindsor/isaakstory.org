@@ -42,6 +42,30 @@ for (const ride of [east, horse]) {
   check(wall.x < 260 && wall.x > 258 && wall.speed === 0, 'Do not skip thin walls');
   step(wall, 1, { drive: -1 });
   check(wall.x < 258, 'Allow reversing away from an obstruction');
+
+  // Index zero is a valid building. Capture contact on the first blocked
+  // substep even if the throttle was released just before the impact.
+  const building = (x, z, _yaw, contact) => {
+    if (x <= .4) return true;
+    if (contact) Object.assign(contact, { building: 0, x, z });
+    return false;
+  };
+  for (const fps of [10, 60, 144]) {
+    const hit = start();
+    hit.speed = ride.car ? 132 : 64;
+    hit.update(1 / fps, { drive: 0, steer: 0 }, building, 0);
+    check(hit.crash?.building === 0 && hit.speed === 0, 'Register a full-speed building crash');
+    hit.update(1 / fps, full, building, 0);
+    check(!hit.crash, 'Do not repeat a crash while stopped against a wall');
+    const fence = start();
+    fence.speed = ride.car ? 132 : 64;
+    fence.update(1 / fps, full, x => x < .4, 0);
+    check(!fence.crash && fence.impact > 0, 'Keep normal collisions with non-buildings');
+  }
+  const bump = start();
+  bump.speed = normal.speed;
+  bump.update(.1, { drive: 1, steer: 0 }, building, 0);
+  check(!bump.crash && bump.impact > 0, 'A normal-speed bump must leave the building alone');
 }
 const car = new Motion(east), pony = new Motion(horse);
 step(car, .5, { steer: 1 });

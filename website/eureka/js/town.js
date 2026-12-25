@@ -13,9 +13,13 @@ export class Town extends THREE.Group {
     this.survey = survey; this.year = survey.year; this.state = stateTexture(n);
     const mesher = (x, z) => { const k = Math.floor((x + 2000) / 700) * 100 + Math.floor((z + 2000) / 700); if (!cells.has(k)) cells.set(k, new Mesher(40000)); return cells.get(k); };
     const builder = new Builder(null, survey, ground, signs, town.looks); builder.streets = town.streets.filter((s) => s.since <= survey.year).flatMap((s) => s.lines.map((line) => ({ line })));
+    // Preserve the contiguous vertex range of each building in the batch.
+    this.ranges = [];
     survey.buildings.forEach((b, i) => {
       const [x, z] = centroid(b.parts[0].poly); builder.m = mesher(x, z); builder.m.id = i + 1; builder.index = i;
+      const start = builder.m.n;
       try { builder.raise(b); } catch (e) { console.error('Could not raise', b.id, e); }
+      this.ranges.push({ cell: builder.m, start, count: builder.m.n - start });
       const top = Math.max(...b.parts.map((p) => (p.porch ? 9 : wallHeight(b, p)))) + (b.tower ? b.tower.top - b.eaves : 7);
       this.state.image.data[(i + 1) * 4 + 3] = ground(x, z) - 1; b.spot = { x, z, y: ground(x, z), top };
     });
@@ -24,7 +28,20 @@ export class Town extends THREE.Group {
     const extra = new Mesher(60000); works(extra, survey, ground, builder.site); cells.set('works', extra);
     signs.texture.needsUpdate = true; this.state.needsUpdate = true; this.site = builder.site; this.smoke = builder.smoke;
     this.material = new TownMaterial(skins, this.state, signs.texture); this.depth = depthMaterial(this.state); this.triangles = 0;
-    for (const m of cells.values()) { if (!m.m) continue; const mesh = new THREE.Mesh(m.geometry(), this.material); mesh.customDepthMaterial = this.depth; mesh.castShadow = mesh.receiveShadow = true; mesh.geometry.computeBoundingSphere(); this.triangles += m.m / 3; this.add(mesh); }
+    for (const m of cells.values()) {
+      if (!m.m) continue;
+      const mesh = new THREE.Mesh(m.geometry(), this.material);
+      mesh.customDepthMaterial = this.depth;
+      mesh.castShadow = mesh.receiveShadow = true;
+      mesh.geometry.computeBoundingSphere();
+      this.triangles += m.m / 3;
+      this.add(mesh);
+      m.mesh = mesh;
+    }
+    for (const range of this.ranges) {
+      range.mesh = range.cell.mesh;
+      delete range.cell;
+    }
   }
   set(i, key, value) { const d = this.state.image.data, k = (i + 1) * 4 + { rise: 0, glow: 1, fade: 2 }[key]; if (d[k] !== value) { d[k] = value; this.state.needsUpdate = true; } }
   /** First building hit by a ray; tested against the mapped plans, not the triangles. */

@@ -3,6 +3,7 @@
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const follow = (v, to, rate, dt) => v + (to - v) * (1 - Math.exp(-rate * dt));
 export const mph = fps => Math.abs(fps) * 3600 / 5280;
+const flatOut = car => car ? 132 : 64;
 
 // Each hoof has its own instant of contact in a stride. Pairs cross at a trot,
 // then separate into an asymmetric gallop. Both sound and animation use this.
@@ -30,15 +31,16 @@ export class Motion {
 
   update(dt, input, clear, slope) {
     this.impact = 0;
+    this.crash = null;
     // A car at full throttle should never skip a wall on a slow frame.
     const steps = Math.max(1, Math.ceil(dt * 120));
-    for (let i = 0; i < steps; i++) this.step(dt / steps, input, clear, slope);
+    for (let i = 0; i < steps && !this.crash; i++) this.step(dt / steps, input, clear, slope);
   }
 
   step(dt, { drive, steer, brake, boost }, clear, slope) {
     const car = this.car, speed = this.speed, v = Math.abs(speed);
     const grip = this.snow ? .74 : 1;
-    const max = car ? (boost ? 132 : 56) : (boost ? 64 : 41);
+    const max = boost ? flatOut(car) : car ? 56 : 41;
     const reverse = car ? 15 : 5;
     const slowing = drive * speed < 0;
     const drag = car ? 5 + v * .06 : 12 + v * .18;
@@ -66,10 +68,22 @@ export class Motion {
     const vx = (dx * this.speed - dz * lean) * dt, vz = (dz * this.speed + dx * lean) * dt;
     const x = this.x + vx, z = this.z + vz;
 
-    if (clear(x, z, yaw)) {
+    // Record only the original sweep. The lateral probes below are for
+    // sliding along a wall and mustn't trigger another impact.
+    const contact = speed >= flatOut(car) * .85 ? {} : null;
+    if (clear(x, z, yaw, contact)) {
       this.x = x;
       this.z = z;
       this.yaw = yaw;
+    } else if (contact?.building != null) {
+      this.crash = contact;
+      this.impact = v;
+      this.speed = this.side = this.turn = this.steer = 0;
+      this.pitch = this.roll = this.wheelAngle = 0;
+      this.gear = 1;
+      this.revs = 390;
+      this.gait = gaits[0];
+      return;
     } else {
       // Slide along a fence or storefront. Keep reverse usable at a dead end.
       const moved = Math.hypot(vx, vz);

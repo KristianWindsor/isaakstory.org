@@ -74,15 +74,20 @@ export function obstacles(life, motion, bounds) {
     if (f.type === 'fence') return distanceToEdge(f.line, x, z, false) < 25;
     return f.type === 'pile' || f.type === 'watertower' || f.type === 'reservoir';
   });
-  return (a, b, yaw) => {
+  function wall(x, z, contact) {
+    const part = life.site.at(x, z, true);
+    if (part && contact) Object.assign(contact, { building: part.index, x, z });
+    return part;
+  }
+  return (a, b, yaw, contact) => {
     const dx = -Math.sin(yaw), dz = -Math.cos(yaw);
     if (a < bounds.x0 || a > bounds.x1 || b < bounds.z0 || b > bounds.z1) return false;
     for (const u of discs) {
       const cx = a + dx * u, cz = b + dz * u;
       for (const side of [-radius, 0, radius]) {
         const px = cx - dz * side, pz = cz + dx * side;
-        if (life.site.at(px, pz, true)) return false;
-        if (u && life.site.at(px + Math.sign(u) * dx * radius, pz + Math.sign(u) * dz * radius, true)) return false;
+        if (wall(px, pz, contact)) return false;
+        if (u && wall(px + Math.sign(u) * dx * radius, pz + Math.sign(u) * dz * radius, contact)) return false;
       }
       for (const { q, half, width } of blocks) {
         const along = Math.abs((cx - q.x) * q.dx + (cz - q.z) * q.dz);
