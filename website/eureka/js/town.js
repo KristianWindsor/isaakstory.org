@@ -17,9 +17,9 @@ export class Town extends THREE.Group {
     this.ranges = [];
     survey.buildings.forEach((b, i) => {
       const [x, z] = centroid(b.parts[0].poly); builder.m = mesher(x, z); builder.m.id = i + 1; builder.index = i;
-      const start = builder.m.n;
+      const start = builder.m.n, firstIndex = builder.m.m;
       try { builder.raise(b); } catch (e) { console.error('Could not raise', b.id, e); }
-      this.ranges.push({ cell: builder.m, start, count: builder.m.n - start });
+      this.ranges.push({ cell: builder.m, start, count: builder.m.n - start, firstIndex, indices: builder.m.m - firstIndex });
       const top = Math.max(...b.parts.map((p) => (p.porch ? 9 : wallHeight(b, p)))) + (b.tower ? b.tower.top - b.eaves : 7);
       this.state.image.data[(i + 1) * 4 + 3] = ground(x, z) - 1; b.spot = { x, z, y: ground(x, z), top };
     });

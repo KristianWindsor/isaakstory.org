@@ -85,19 +85,19 @@ export class Neighbors extends THREE.Group {
 }
 
 // A burst of flame and soot from the engine, or a cloud of dirt and
-// straw at the horse's feet. A second ring of dust follows the landing.
+// straw at the horse's feet. Emit separate dust rings at actual contacts.
 export class Burst extends THREE.Mesh {
-  constructor(life, x, z, car, landing) {
+  constructor(life, x, y, z, car, ring = false) {
     const random = seeded('blast'), g = new THREE.InstancedBufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute([-1,-1,0, 1,-1,0, 1,1,0, -1,1,0], 3));
     g.setIndex([0, 1, 2, 0, 2, 3]);
     const velocity = [], params = [];
-    for (let i = 0; i < 134; i++) {
-      const ring = i >= 94, spark = !ring && i < 45, a = random() * Math.PI * 2;
+    for (let i = 0; i < (ring ? 40 : 94); i++) {
+      const spark = !ring && i < 45, a = random() * Math.PI * 2;
       const radius = ring ? 25 : spark ? 42 : 17;
       const v = radius * random.range(.25, 1);
       velocity.push(Math.cos(a) * v, ring ? 3 : spark ? random.range(12, 44) : random.range(4, 21), Math.sin(a) * v);
-      params.push((ring ? landing : 0) + random() * .18, spark ? 1 : random.range(.85, 1.58),
+      params.push(random() * .18, spark ? 1 : random.range(.85, 1.58),
         spark ? .37 : random.range(3.2, 6.4), car && !ring ? 1 : 0);
     }
     g.instanceCount = params.length / 4;
@@ -145,7 +145,7 @@ export class Burst extends THREE.Mesh {
         }`,
     });
     super(g, material);
-    this.position.set(x, life.h(x, z) + (car ? 3 : 1.3), z);
+    this.position.set(x, y + (car ? 3 : 1.3), z);
     this.frustumCulled = false;
     this.renderOrder = 9;
     life.add(this);

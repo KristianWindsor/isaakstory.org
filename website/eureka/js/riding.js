@@ -32,8 +32,17 @@ export class Riding {
       b.onlostpointercapture = b.onpointerup = b.onpointercancel = e => this.pointers.delete(e.pointerId);
     }
     $('dismount').onclick = () => this.leave();
+    $('town-reset').onclick = () => this.endCrash();
+    $('jump').onclick = () => this.crash?.jump(this.motion);
+    $('follow-house').onclick = () => {
+      if (!this.crash) return;
+      this.crash.tracking = !this.crash.tracking;
+      if (this.crash.tracking) this.first = false;
+      $('seat').setAttribute('aria-pressed', this.first);
+    };
     $('boost').onclick = () => { this.flatOut = !this.flatOut; };
     $('seat').onclick = () => {
+      if (this.crash) this.crash.tracking = false;
       this.first = !this.first;
       this.look = this.tilt = 0;
       $('seat').setAttribute('aria-pressed', this.first);
@@ -51,7 +60,8 @@ export class Riding {
       const key = e.key.toLowerCase();
       if (key === ' ' && e.target.tagName === 'BUTTON') return;
       if (!e.repeat) this.enableAudio();
-      const action = { escape: 'dismount', e: 'dismount', c: 'seat', h: 'call', m: 'sound' }[key];
+      const action = { escape: 'dismount', e: 'dismount', c: 'seat', h: 'call', m: 'sound' }[key]
+        || (this.crash && { f: 'follow-house', j: 'jump', r: 'town-reset' }[key]);
       if (action || [' ', '/', '-', '+', '='].includes(key)) {
         e.preventDefault();
         e.stopImmediatePropagation();
@@ -143,6 +153,7 @@ export class Riding {
     this.stopFollowing();
     this.blocked = null;
     this.flatOut = this.first = false;
+    this.quietHit = -Infinity;
     this.look = this.tilt = 0;
     this.time = 0;
     this.clearance = 0;
@@ -177,8 +188,7 @@ export class Riding {
   leave() {
     const m = this.motion;
     if (!m) return;
-    this.crash?.dispose();
-    this.crash = null;
+    this.endCrash();
     const c = this.c, dx = -Math.sin(m.yaw), dz = -Math.cos(m.yaw);
     const actor = { name: m.car ? 'auto' : 'saddle', own: this.chosen.actor.own,
       x: m.x, z: m.z, dx, dz, claimed: true };
@@ -231,15 +241,20 @@ export class Riding {
     const drive = Number(pressed.go) - Number(pressed.back);
     const steer = Number(pressed.left) - Number(pressed.right);
     const brake = c.keys.has(' ') || (pressed.go && pressed.back);
-    // Reverse or brake to get right back to driving after the initial hit.
-    if (this.crash?.t > .95 && (brake || pressed.back)) this.endCrash();
-    if (!this.crash || this.crash.short) {
-      const clear = obstacles(life, m, c.box);
-      m.update(dt, { drive, steer, brake, boost }, clear, this.model.slope || 0);
-      if (m.crash && !this.crash) {
-        this.crash = new Crash(this, clear);
-        m.impact = 0;
+    const clear = obstacles(life, m, c.box);
+    m.update(dt, { drive, steer, brake, boost, playing: !!this.crash }, clear, this.model.slope || 0);
+    if (m.crash && !c.still) {
+      if (!this.crash) {
+        this.crash = new Crash(this);
+        this.first = false;
+        $('seat').setAttribute('aria-pressed', false);
+        $('play').hidden = false;
       }
+      this.crash.launch(this);
+    } else if (m.crash) {
+      this.quietHit = this.time;
+      this.sound.crash(m.car, true);
+      m.impact = 0;
     }
     this.crash?.advance(dt, this);
     for (const q of life.movers) {
@@ -249,18 +264,25 @@ export class Riding {
     const road = roadAt(this.roads, m.x, m.z);
     this.model.update(m, road ? .55 : 1.5, this.first, c.still);
     this.trail?.update(dt, m, life);
-    this.sound.update(m, !this.crash && drive && !brake);
+    this.sound.update(m, drive && !brake);
     this.camera(dt);
-    this.crash?.frame(this);
-    if (this.crash?.done) this.endCrash();
+    this.crash?.frame(this, dt);
     this.display(road, boost);
   }
 
   endCrash() {
+    if (!this.crash) return;
     this.sound.endCrash();
     this.crash.dispose();
+    const m = this.motion;
+    if (!this.crash.canRestore(m)) {
+      Object.assign(m, this.crash.lastClear);
+      m.speed = m.side = 0;
+    }
+    m.lift = m.vy = 0;
     this.crash = null;
     this.invalidateShadow();
+    $('play').hidden = true;
     $('ride-message').textContent = '';
   }
 
@@ -281,7 +303,7 @@ export class Riding {
       const forward = m.car ? -.32 : .4;
       x = m.x - Math.cos(m.yaw) * left - Math.sin(m.yaw) * forward;
       z = m.z + Math.sin(m.yaw) * left - Math.cos(m.yaw) * forward;
-      y = ground + (m.car ? 5.24 : 7.62);
+      y = ground + (m.lift || 0) + (m.car ? 5.24 : 7.62);
       pitch = (m.car ? -.165 : -.16) - this.tilt + this.model.slope;
       if (!c.still) y += m.car ? this.model.body.position.y * .5 : (this.model.rider.position.y - 5.18) * .36;
     } else {
@@ -300,8 +322,8 @@ export class Riding {
       const lift = clamp((range - d) / range, 0, 1) * 7 + this.clearance;
       x = m.x - dx * d;
       z = m.z - dz * d;
-      y = Math.max(ground + 10.4 + lift + this.tilt * d * .7, this.life.h(x, z) + 4);
-      pitch = -Math.atan2(y - ground - (m.car ? 3.3 : 4.8), d * 1.3);
+      y = Math.max(ground + 10.4 + lift + this.tilt * d * .7 + (m.lift || 0) * .72, this.life.h(x, z) + 4);
+      pitch = -Math.atan2(y - ground - (m.lift || 0) - (m.car ? 3.3 : 4.8), d * 1.3);
     }
     const t = c.still ? 1 : smooth(0, .48, this.time);
     c.camera.fov = (innerWidth < innerHeight ? 70 : this.first ? 71 : 55) + (c.still ? 0 : fast * 12);
@@ -319,7 +341,13 @@ export class Riding {
   display(road, boost) {
     const m = this.motion;
     const put = (id, value) => { if ($(id).textContent !== value) $(id).textContent = value; };
-    if (this.crash) put('ride-message', this.crash.message);
+    if (this.crash) {
+      put('ride-message', this.crash.message);
+      if ($('follow-house').getAttribute('aria-pressed') !== String(this.crash.tracking)) {
+        $('follow-house').setAttribute('aria-pressed', this.crash.tracking);
+      }
+    }
+    else if (this.time - this.quietHit < 1.5) put('ride-message', 'The building has filed a complaint.');
     else if (this.time > 5) put('ride-message', '');
     put('street', road ? (this.life.survey.year < 1913 && road.older) || road.name : 'Open ground');
     put('speed', String(Math.round(mph(m.speed))));

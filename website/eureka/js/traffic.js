@@ -44,12 +44,32 @@ export function aimedAt(life, list, ray, limit) {
   return result;
 }
 
+const carSamples = [-3.1, 0, 3.1], horseSamples = [-1.7, 0, 1.9];
+
+// Use exactly the same footprint for driving and restoring the original
+// lots. A jump can deflect a loose house, but standing walls stay solid.
+export function touchesWall(site, car, x, z, yaw, contact, original = false) {
+  const dx = -Math.sin(yaw), dz = -Math.cos(yaw), radius = car ? 2.65 : 1;
+  function wall(px, pz) {
+    const part = site.at(px, pz, true, original);
+    if (part && contact) Object.assign(contact, { building: part.index, x: px, z: pz });
+    return part;
+  }
+  for (const u of car ? carSamples : horseSamples) {
+    for (const side of [-radius, 0, radius]) {
+      const px = x + dx * u - dz * side, pz = z + dz * u + dx * side;
+      if (wall(px, pz) || (u && wall(px + Math.sign(u) * dx * radius, pz + Math.sign(u) * dz * radius))) return true;
+    }
+  }
+  return false;
+}
+
 // Nearby obstacles only. Sample an oriented footprint for the walls and
 // porches. Other actors use circles along the length of each vehicle.
 export function obstacles(life, motion, bounds) {
   const { car, x, z } = motion, blocks = [];
   const radius = car ? 2.65 : 1;
-  const discs = car ? [-3.1, 0, 3.1] : [-1.7, 0, 1.9];
+  const discs = car ? carSamples : horseSamples;
   for (const q of life.actors) {
     if (q.claimed && !q.parked) continue;
     if (Math.abs(q.x - x) > 54 || Math.abs(q.z - z) > 54) continue;
@@ -74,21 +94,12 @@ export function obstacles(life, motion, bounds) {
     if (f.type === 'fence') return distanceToEdge(f.line, x, z, false) < 25;
     return f.type === 'pile' || f.type === 'watertower' || f.type === 'reservoir';
   });
-  function wall(x, z, contact) {
-    const part = life.site.at(x, z, true);
-    if (part && contact) Object.assign(contact, { building: part.index, x, z });
-    return part;
-  }
   return (a, b, yaw, contact) => {
     const dx = -Math.sin(yaw), dz = -Math.cos(yaw);
     if (a < bounds.x0 || a > bounds.x1 || b < bounds.z0 || b > bounds.z1) return false;
+    if (touchesWall(life.site, car, a, b, yaw, contact)) return false;
     for (const u of discs) {
       const cx = a + dx * u, cz = b + dz * u;
-      for (const side of [-radius, 0, radius]) {
-        const px = cx - dz * side, pz = cz + dx * side;
-        if (wall(px, pz, contact)) return false;
-        if (u && wall(px + Math.sign(u) * dx * radius, pz + Math.sign(u) * dz * radius, contact)) return false;
-      }
       for (const { q, half, width } of blocks) {
         const along = Math.abs((cx - q.x) * q.dx + (cz - q.z) * q.dz);
         const cross = Math.abs((cz - q.z) * q.dx - (cx - q.x) * q.dz);

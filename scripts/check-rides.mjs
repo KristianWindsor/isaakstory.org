@@ -1,4 +1,5 @@
 // Deterministic checks for the part of the Eureka ride that runs without WebGL.
+import { HousePhysics } from '../website/eureka/js/house-physics.js';
 import { approached, Motion, mph } from '../website/eureka/js/motion.js';
 
 function check(pass, message) {
@@ -72,3 +73,47 @@ step(car, .5, { steer: 1 });
 step(pony, .5, { steer: 1 });
 check(car.yaw === -Math.PI / 2 && pony.yaw > car.yaw, 'Only a horse can turn in place');
 console.log('Checked Eureka ride controls and motion.');
+
+// Play the same shot at different frame rates on an otherwise empty field.
+const field = { x0: -700, x1: 700, z0: -700, z1: 700 };
+function house(x, index) {
+  const box = { x, y: 10, z: 0, angle: 0, w: 20, h: 20, d: 20 };
+  return { index, x, y: 10, z: 0, h: 20, mass: 1, radius: 18, boxes: [box] };
+}
+const flat = () => 0;
+const parked = { x: -75, z: 0, yaw: -Math.PI / 2 };
+const shot = { building: 0, car: true, vx: 124, vz: 0, x: -10, z: 0 };
+function shoot(hit, fps) {
+  const physics = new HousePhysics([house(0, 0)], flat, true, field);
+  const body = physics.launch(hit);
+  for (let i = 0; i < fps; i++) physics.advance(1 / fps, parked);
+  return body;
+}
+const high = shoot(shot, 60), low = shoot(shot, 10);
+check(high.position.distanceTo(low.position) < .001, 'Fixed physics timestep independent of display rate');
+check(high.position.y > shoot({ ...shot, vx: 113 }, 60).position.y, 'Speed determines launch height');
+const left = shoot({ ...shot, z: -5 }, 60), right = shoot({ ...shot, z: 5 }, 60);
+check(left.angularVelocity.y * right.angularVelocity.y < 0, 'Opposite corner hits reverse the spin');
+
+const physics = new HousePhysics([house(0, 0)], flat, true, field);
+const body = physics.launch(shot);
+let impacts = 0;
+for (let i = 0; i < 1800; i++) {
+  physics.advance(1 / 60, parked);
+  if (physics.events.splice(0).some(e => e.type === 'bounce') && body.velocity.y > 12) impacts++;
+}
+check(impacts >= 2, 'The ground must produce successive rebounds');
+check(body.position.length() > 100 && body.velocity.length() < 2, 'A house comes to rest away from its original lot');
+// Drive into the stopped house after the engine has had time to put it to sleep.
+const chase = { ...parked, x: body.position.x - 55, z: body.position.z };
+for (let i = 0; i < 80; i++) {
+  physics.advance(1 / 60, chase);
+  chase.x += 1.2;
+}
+check(physics.events.some(e => e.type === 'hit') && body.position.y > 18, 'The bumper can launch the same house again');
+
+const street = new HousePhysics([0, 130, 165, 198].map(house), flat, true, field);
+street.launch(shot);
+for (let i = 0; i < 300; i++) street.advance(1 / 60, parked);
+check(street.loose.size > 1, 'A flying house can knock another building loose');
+console.log('Checked building launches, spin, rebounds, repeat hits and chain reactions.');

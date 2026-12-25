@@ -37,7 +37,7 @@ export class Motion {
     for (let i = 0; i < steps && !this.crash; i++) this.step(dt / steps, input, clear, slope);
   }
 
-  step(dt, { drive, steer, brake, boost }, clear, slope) {
+  step(dt, { drive, steer, brake, boost, playing }, clear, slope) {
     const car = this.car, speed = this.speed, v = Math.abs(speed);
     const grip = this.snow ? .74 : 1;
     const max = boost ? flatOut(car) : car ? 56 : 41;
@@ -70,13 +70,17 @@ export class Motion {
 
     // Record only the original sweep. The lateral probes below are for
     // sliding along a wall and mustn't trigger another impact.
-    const contact = speed >= flatOut(car) * .85 ? {} : null;
+    // Only the first hit requires a full-speed run. Let a player who has
+    // discovered the game keep a rally going on a shorter stretch of road.
+    const contact = speed >= flatOut(car) * (playing && drive > 0 ? .38 : .85) ? {} : null;
     if (clear(x, z, yaw, contact)) {
       this.x = x;
       this.z = z;
       this.yaw = yaw;
     } else if (contact?.building != null) {
-      this.crash = contact;
+      // Keep the velocity at contact, including a sideways skid, before
+      // resetting the controller. A glancing hit can send the house wide.
+      this.crash = { ...contact, car, vx: dx * speed - dz * lean, vz: dz * speed + dx * lean };
       this.impact = v;
       this.speed = this.side = this.turn = this.steer = 0;
       this.pitch = this.roll = this.wheelAngle = 0;

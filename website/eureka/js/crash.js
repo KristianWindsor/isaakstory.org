@@ -1,209 +1,295 @@
 import * as THREE from 'three';
-import { clamp, smooth, lerp } from './kit.js';
+import { Frame, bounds, clamp, gridAngle, lerp, smooth } from './kit.js';
+import { touchesWall } from './traffic.js';
+import { wallHeight } from './buildings.js';
 import { Neighbors, Burst } from './commotion.js';
+import { HousePhysics } from './house-physics.js';
 
-const TAU = 2 * Math.PI;
-const launch = .14, flight = 1.94;
-const landings = [launch + flight, launch + flight * 1.5, launch + flight * 1.75];
-const duration = 4.85;
+const turn = a => Math.atan2(Math.sin(a), Math.cos(a));
 
-// Sample three ballistic arcs. Halving the rebound velocity quarters the
-// height at each landing. Always start from the original vertex positions.
-function bounce(t) {
-  let start = launch, height = 1;
-  for (const end of landings) {
-    if (t <= end) {
-      const f = clamp((t - start) / (end - start), 0, 1);
-      return height * 4 * f * (1 - f);
-    }
-    start = end;
-    height *= .25;
-  }
-  return 0;
+// Use a separate oriented collision box for each wing. Include the roof
+// in the effective height, but leave small details like steps to the mesh.
+export function collisionPlan(b, index) {
+  let volume = 0, x = 0, y = 0, z = 0;
+  const boxes = b.parts.map(part => {
+    const angle = gridAngle(part.poly), frame = new Frame(angle);
+    const [left, near, right, far] = bounds(frame.poly(part.poly));
+    const [cx, cz] = frame.from((left + right) / 2, (near + far) / 2);
+    const h = part.porch ? 9 : wallHeight(b, part) + 2;
+    const box = { x: cx, y: b.spot.y + h / 2, z: cz, w: right - left, d: far - near, h, angle };
+    const weight = Math.max(1, box.w * box.d * h);
+    volume += weight;
+    x += weight * cx;
+    z += weight * cz;
+    y += weight * box.y;
+    return box;
+  });
+  x /= volume;
+  y /= volume;
+  z /= volume;
+  const radius = Math.max(...boxes.map(q => Math.hypot(q.x - x, q.z - z) + Math.hypot(q.w, q.d, q.h) / 2));
+  const mass = clamp(Math.cbrt(volume / 14000), .72, 1.62);
+  return { x, y, z, index, mass, radius, boxes, h: 2 * (y - b.spot.y) };
 }
 
-class FlyingBuilding {
-  constructor(town, index) {
-    const { mesh, start, count } = town.ranges[index];
-    this.mesh = mesh;
-    this.start = start;
-    this.culling = mesh.frustumCulled;
-    mesh.frustumCulled = false;
-    this.attributes = ['position', 'normal'].map(name => {
-      const attribute = mesh.geometry.getAttribute(name);
-      const begin = start * attribute.itemSize, length = count * attribute.itemSize;
-      const original = new THREE.BufferAttribute(attribute.array.slice(begin, begin + length),
-        attribute.itemSize, attribute.normalized);
-      return { attribute, begin, length, original };
-    });
-    const box = new THREE.Box3().setFromBufferAttribute(this.attributes[0].original);
-    this.center = box.getCenter(new THREE.Vector3());
-    this.size = box.getSize(new THREE.Vector3());
-    this.scale = Math.max(this.size.x, this.size.z);
-    const building = town.survey.buildings[index];
-    this.floor = building.spot.y;
-    this.peak = clamp(33 + this.scale * .27, 40, 65);
-    // The street models are open underneath. Close the actual plans of
-    // the main building and its wings while the foundations are exposed.
-    const plans = building.parts.map(part => new THREE.Shape(part.poly.map(([x, z]) => new THREE.Vector2(x, z))));
-    const joists = new THREE.ExtrudeGeometry(plans, { depth: .55, bevelEnabled: false });
-    joists.rotateX(Math.PI / 2).translate(0, this.floor - .16, 0);
-    this.base = new THREE.Mesh(joists, new THREE.MeshStandardMaterial({ color: 0x926949 }));
-    this.base.matrixAutoUpdate = false;
-    mesh.parent.add(this.base);
+// Detach just this building from its block. Only the index range changes
+// in the static mesh. All positions, normals and survey data stay intact.
+class FlyingBuilding extends THREE.Group {
+  constructor(town, body) {
+    super();
+    this.body = body;
+    const { index, x, y, z } = body.plan;
+    const { mesh, start, count, firstIndex, indices } = town.ranges[index];
+    const source = mesh.geometry, g = new THREE.BufferGeometry();
+    for (const [name, a] of Object.entries(source.attributes)) {
+      const values = a.array.slice(start * a.itemSize, (start + count) * a.itemSize);
+      g.setAttribute(name, new THREE.BufferAttribute(values, a.itemSize, a.normalized));
+    }
+    this.batch = source.index;
+    this.offset = firstIndex;
+    this.original = this.batch.array.slice(firstIndex, firstIndex + indices);
+    g.setIndex(new THREE.BufferAttribute(this.original.map(i => i - start), 1));
+    g.translate(-x, -y, -z);
+    const walls = new THREE.Mesh(g, mesh.material);
+    walls.customDepthMaterial = mesh.customDepthMaterial;
+    walls.castShadow = walls.receiveShadow = true;
+    this.add(walls);
+    const b = town.survey.buildings[index];
+    const plans = b.parts.map(p => new THREE.Shape(p.poly.map(([u, v]) => new THREE.Vector2(u, v))));
+    const floor = new THREE.ExtrudeGeometry(plans, { depth: .55, bevelEnabled: false });
+    floor.rotateX(Math.PI / 2).translate(-x, b.spot.y - y - .16, -z);
+    this.base = new THREE.Mesh(floor, new THREE.MeshStandardMaterial({ color: 0x926949 }));
+    this.add(this.base);
+    this.batch.array.fill(0, firstIndex, firstIndex + indices);
+    this.batch.addUpdateRange(firstIndex, indices);
+    this.batch.needsUpdate = true;
+    town.site.displaced.add(index);
+    town.add(this);
+    this.update();
   }
 
-  move(t, dx, dz) {
-    const arc = bounce(t);
-    const squash = .32 * Math.sin(Math.PI * clamp(t / launch, 0, 1)) +
-      landings.reduce((sum, time, i) => sum + .24 * (1 - smooth(0, .13, Math.abs(t - time))) / (1 + i), 0);
-    const yaw = this.scale < 76 ? TAU * smooth(launch, landings[0], t) : arc * .36;
-    const tilt = Math.min(.47, 24 / this.scale) * Math.sin((t - launch) * 3.8) * arc;
-    const matrix = new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(-dz * tilt, yaw, dx * tilt, 'XZY'));
-    matrix.scale(new THREE.Vector3(1 + squash * .48, 1 - squash, 1 + squash * .48));
-    const normalMatrix = new THREE.Matrix3().getNormalMatrix(matrix);
-    const { x, z } = this.center;
-    const base = new THREE.Vector3(x, this.floor, z);
-    const moved = new THREE.Vector3(x + dx * arc * 6, this.floor + this.peak * arc, z + dz * arc * 6);
-    this.base.matrix.copy(matrix).setPosition(moved.clone().sub(base.clone().applyMatrix4(matrix)));
-    this.base.matrixWorldNeedsUpdate = true;
-    const v = new THREE.Vector3();
-    for (const { attribute, begin, length, original } of this.attributes) {
-      for (let i = 0; i < original.count; i++) {
-        v.fromBufferAttribute(original, i);
-        if (attribute.normalized) v.applyNormalMatrix(normalMatrix);
-        else v.sub(base).applyMatrix4(matrix).add(moved);
-        attribute.setXYZ(this.start + i, v.x, v.y, v.z);
-      }
-      attribute.addUpdateRange(begin, length);
-      attribute.needsUpdate = true;
-    }
+  update() {
+    this.position.copy(this.body.position);
+    this.quaternion.copy(this.body.quaternion);
   }
 
   restore() {
-    for (const { attribute, begin, length, original } of this.attributes) {
-      attribute.array.set(original.array, begin);
-      attribute.addUpdateRange(begin, length);
-      attribute.needsUpdate = true;
-    }
-    this.mesh.frustumCulled = this.culling;
-    this.base.removeFromParent();
-    this.base.geometry.dispose();
+    this.parent.site.displaced.delete(this.body.plan.index);
+    this.removeFromParent();
+    this.batch.array.set(this.original, this.offset);
+    this.batch.addUpdateRange(this.offset, this.original.length);
+    this.batch.needsUpdate = true;
+    for (const mesh of this.children) mesh.geometry.dispose();
     this.base.material.dispose();
   }
 }
 
 export class Crash {
-  constructor(ride, clear) {
-    const { motion: m, life, c, sound } = ride;
-    const hit = m.crash;
-    this.t = 0;
-    this.dx = -Math.sin(m.yaw);
-    this.dz = -Math.cos(m.yaw);
-    this.x = m.x;
-    this.z = m.z;
-    this.back = 0;
-    this.landed = 0;
-    this.nextShadow = 0;
-    this.short = c.still;
-    sound.crash(m.car, this.short);
-    if (this.short) return;
+  constructor(ride) {
+    const { life, motion } = ride;
+    this.life = life;
+    this.physics = new HousePhysics(life.survey.buildings.map(collisionPlan), (x, z) => life.h(x, z), motion.car, ride.c.box);
+    this.tracking = true;
+    this.cameraYaw = ride.cameraYaw;
+    this.hidden = new Set();
+    this.houses = [];
+    this.effects = [];
+    this.t = this.nextShadow = this.peak = this.hits = 0;
+    this.dustAt = 0;
+    this.lastClear = { x: motion.x, z: motion.z, yaw: motion.yaw };
+    this.ring = new THREE.Mesh(new THREE.RingGeometry(.94, 1, 48),
+      new THREE.MeshBasicMaterial({ color: 0xffcf66, transparent: true, opacity: .93, depthWrite: false }));
+    this.ring.rotation.x = -Math.PI / 2;
+    life.add(this.ring);
+  }
 
-    this.house = new FlyingBuilding(life.town, hit.building);
-    this.burst = new Burst(life, hit.x, hit.z, m.car, landings[0]);
-    // Recoil along the road we came in on. Never bounce through another wall.
-    while (this.back < 13) {
-      const d = this.back + 1;
-      if (!clear(this.x - d * this.dx, this.z - d * this.dz, m.yaw)) break;
-      this.back = d;
+  launch(ride) {
+    const { motion: m, life, sound } = ride;
+    const hit = m.crash;
+    this.focus = this.physics.launch(hit);
+    this.lastShot = this.t;
+    this.hits++;
+    // Carry through the open lot. The rebound lifts the car or rears the
+    // horse, but the player can steer, brake or pursue the building throughout.
+    m.speed = m.impact * .51;
+    m.impact = 0;
+    m.vy = m.car ? 37 : 18;
+    m.lift = 0;
+    this.effects.push(new Burst(life, hit.x, life.h(hit.x, hit.z), hit.z, m.car),
+      new Neighbors(life, hit.x, hit.z));
+    sound.endCrash();
+    sound.crash(m.car, false);
+  }
+
+  jump(m) {
+    if (m.lift <= 0) {
+      m.vy = m.car ? 50 : 32;
+      this.lastShot = -10;
     }
-    this.crowd = new Neighbors(life, this.x - this.dx * this.back, this.z - this.dz * this.back);
-    const home = this.house.center;
-    this.focus = new THREE.Vector3(lerp(hit.x, home.x, .65), this.house.floor, lerp(hit.z, home.z, .65));
-    // The view follows the line of approach, looking over any intervening roofs.
-    const far = clamp(65 + this.house.scale * .36 + this.house.size.y * .45, 78, 160);
-    this.eye = new THREE.Vector3(this.x - this.dx * far, this.focus.y + 27, this.z - this.dz * far);
-    this.close = new THREE.Vector3(this.x - this.dx * 49, this.focus.y + 12, this.z - this.dz * 49);
-    for (let d = 16; d <= far; d += 3) {
-      const part = life.site.at(this.x - d * this.dx, this.z - d * this.dz);
-      if (part) this.eye.y = Math.max(this.eye.y, this.focus.y + Math.min(115, (part.top + 5) * far / d));
-      if (part && d <= 49) this.close.y = Math.max(this.close.y, this.focus.y + (part.top + 4) * 49 / d);
-    }
-    this.shot = c.pose();
-    this.fov = c.camera.fov;
   }
 
   advance(dt, ride) {
+    const { motion: m, sound, life } = ride;
     this.t += dt;
-    if (this.short) return;
-    const { motion: m, sound } = ride, t = this.t;
-    const recoil = 1 - (1 - clamp(t / .91, 0, 1)) ** 2;
-    m.x = this.x - this.dx * this.back * recoil;
-    m.z = this.z - this.dz * this.back * recoil;
-    this.house.move(t, this.dx, this.dz);
-    this.crowd.update(t);
-    this.burst.update(t);
-    if (this.landed < landings.length && t >= landings[this.landed]) {
-      sound.land(this.landed++);
+    const elapsed = this.t - this.lastShot;
+    // Some browsers issue a zero-time frame on a focus change. It must
+    // not consume a jump before the next positive integration step.
+    if (dt > 0 && (m.lift > 0 || m.vy > 0)) {
+      m.lift = Math.max(0, m.lift + dt * (m.vy - 40 * dt));
+      m.vy = m.lift > 0 ? m.vy - 80 * dt : 0;
     }
-    if (t >= this.nextShadow && t < landings[2] + .32) {
+    this.physics.advance(dt, m);
+    for (const event of this.physics.events.splice(0)) {
+      const { body, point, speed, type } = event;
+      if (type === 'release') {
+        this.houses.push(new FlyingBuilding(life.town, body));
+        this.nextShadow = 0;
+      } else if (type === 'hit') {
+        this.focus = body;
+        this.hits++;
+        sound.land(0);
+      } else if (this.t >= this.dustAt && speed > 16) {
+        this.dustAt = this.t + .12;
+        sound.land(speed > 45 ? 0 : speed > 28 ? 1 : 2);
+        this.effects.push(new Burst(life, point.x, point.y, point.z, false, true));
+      }
+    }
+    let moving = false;
+    for (const house of this.houses) {
+      house.update();
+      if (house.body.velocity.lengthSquared() > .01) moving = true;
+    }
+    if (this.t >= this.nextShadow && (moving || !this.nextShadow)) {
       ride.invalidateShadow();
-      this.nextShadow = t + .10;
+      this.nextShadow = this.t + .10;
+    }
+    this.effects = this.effects.filter(effect => {
+      effect.age = (effect.age || 0) + dt;
+      if (effect.age < (effect instanceof Burst ? 1.8 : 4.92)) {
+        effect.update(effect.age);
+        return true;
+      }
+      effect.dispose();
+      return false;
+    });
+    const p = this.focus.position;
+    const ground = life.h(p.x, p.z);
+    this.ring.position.set(p.x, ground + .28, p.z);
+    this.ring.scale.setScalar(clamp(this.focus.boundingRadius * .65, 7, 32));
+    this.ring.visible = p.y - ground > this.focus.plan.h * .5 + 4;
+    this.peak = Math.max(this.peak, p.y - ground - this.focus.plan.h / 2);
+    this.flip = elapsed < .925 ? elapsed / .925 : 0;
+    if (this.canRestore(m)) this.lastClear = { x: m.x, z: m.z, yaw: m.yaw };
+  }
+
+  // Keep a safe parking position in case the visitor restores the town
+  // while driving through what used to be a shop.
+  canRestore(m) {
+    return !touchesWall(this.life.site, m.car, m.x, m.z, m.yaw, null, true);
+  }
+
+  // Cut away foreground roofs only if they would hide the player.
+  // This is a material flag, independent of the collision grid.
+  clearView(m, c) {
+    const camera = c.camera.position, blocked = new Set();
+    const count = Math.ceil(Math.hypot(camera.x - m.x, camera.z - m.z) / 2);
+    const ground = this.life.h(m.x, m.z);
+    for (let i = 1; i <= count; i++) {
+      const u = i / count, x = lerp(m.x, camera.x, u), z = lerp(m.z, camera.z, u);
+      const q = this.life.site.at(x, z, true);
+      if (q && lerp(ground + 1, camera.y, u) < this.life.h(x, z) + q.top) blocked.add(q.index);
+    }
+    for (const index of this.hidden) if (!blocked.has(index)) this.life.town.set(index, 'fade', 0);
+    for (const index of blocked) if (!this.hidden.has(index)) this.life.town.set(index, 'fade', -1);
+    this.hidden = blocked;
+    // A loose building can pass between the player and the camera too.
+    // Test the sight line against its boxes in the rotated body's frame.
+    const start = new THREE.Vector3(m.x, ground + m.lift + 3, m.z);
+    const end = new THREE.Vector3(), box = new THREE.Box3();
+    const ray = new THREE.Ray(), point = new THREE.Vector3(), inverse = new THREE.Quaternion();
+    for (const house of this.houses) {
+      inverse.copy(house.quaternion).invert();
+      const plan = house.body.plan;
+      house.visible = true;
+      for (const part of plan.boxes) {
+        const local = v => v.sub(house.position).applyQuaternion(inverse)
+          .sub(point.set(part.x - plan.x, part.y - plan.y, part.z - plan.z))
+          .applyAxisAngle(THREE.Object3D.DEFAULT_UP, part.angle);
+        local(ray.origin.copy(camera));
+        local(end.copy(start));
+        ray.direction.subVectors(end, ray.origin);
+        const distance = ray.direction.length();
+        ray.direction.normalize();
+        box.max.set(part.w / 2, part.h / 2, part.d / 2);
+        box.min.copy(box.max).negate();
+        if (box.containsPoint(ray.origin) || (ray.intersectBox(box, point) && point.distanceTo(ray.origin) < distance - 2)) {
+          house.visible = false;
+          break;
+        }
+      }
     }
   }
 
-  // Apply after the normal suspension and camera. Both are recomputed from
-  // scratch next frame, so changing view or leaving early can't strand them.
-  frame(ride) {
-    if (this.short) return;
-    const { c, model, motion: m } = ride, t = this.t;
-    const f = clamp(t / 1.03, 0, 1);
-    if (m.car) {
-      const spin = -TAU * smooth(0, 1, f);
-      model.position.y += 4 * f * (1 - f) * 8 + 3 * (1 - Math.cos(spin));
-      model.position.x += this.dx * 3 * Math.sin(spin);
-      model.position.z += this.dz * 3 * Math.sin(spin);
+  frame(ride, dt) {
+    const { c, model, motion: m } = ride;
+    model.position.y += m.lift;
+    if (this.flip && m.car && !ride.first) {
+      const spin = -Math.PI * 2 * smooth(0, 1, this.flip);
+      model.position.y += 3 * (1 - Math.cos(spin));
+      model.position.x -= Math.sin(m.yaw) * 3 * Math.sin(spin);
+      model.position.z -= Math.cos(m.yaw) * 3 * Math.sin(spin);
       model.rotation.z += spin;
-    } else {
-      // Rear around the hind hooves, then put all four feet back down.
-      const rear = Math.sin(Math.PI * f) * .79;
-      model.position.y += 1.85 * Math.sin(rear);
+    } else if (!m.car) {
+      const rear = clamp(m.lift / 5, 0, 1) * .78;
       model.rotation.z += rear;
       model.rider.rotation.z -= rear * .65;
     }
 
-    const enter = smooth(0, .52, t), exit = smooth(3.84, duration, t);
-    const lift = bounce(t);
-    const target = this.focus;
-    const camera = c.pose();
-    const close = smooth(1.85, 2.84, t);
-    const eye = this.eye.clone().lerp(this.close, close);
-    eye.y += lift * 12;
-    const lookY = target.y + 5 + this.house.size.y * (.37 - .25 * close) + lift * this.house.peak * .62;
-    const pitch = Math.atan2(lookY - eye.y, Math.hypot(target.x - eye.x, target.z - eye.z));
-    const yaw = Math.atan2(eye.x - target.x, eye.z - target.z);
-    const from = exit ? camera : this.shot;
-    const amount = enter * (1 - exit);
-    const twist = Math.atan2(Math.sin(yaw - from.yaw), Math.cos(yaw - from.yaw));
-    const position = from.p.map((v, i) => lerp(v, eye.getComponent(i), amount));
-    c.camera.fov = lerp(exit ? c.camera.fov : this.fov, innerWidth < innerHeight ? 74 : 60, amount);
-    c.set(position, from.yaw + twist * amount, lerp(from.look, pitch, amount));
-    model.rider.visible = !ride.first || amount > .18;
-    if (model.hands) model.hands.visible = ride.first && amount <= .18;
+    // Frame both the driver and the live target. The follow camera can be
+    // switched off or overridden by dragging without stopping the simulation.
+    const p = this.focus.position;
+    const distance = Math.hypot(p.x - m.x, p.z - m.z);
+    const height = Math.max(0, p.y - this.life.h(m.x, m.z));
+    const yaw = Math.atan2(m.x - p.x, m.z - p.z);
+    const track = this.tracking && !c.touches.size;
+    this.mix = lerp(this.mix || 0, track ? 1 : 0, 1 - Math.exp(-dt * 5));
+    if (this.mix < .001) {
+      this.clearView(m, c);
+      return;
+    }
+    const spin = turn(yaw - this.cameraYaw);
+    if (distance > 6) this.cameraYaw += clamp(spin * 5, -3.1, 3.1) * dt;
+    const range = clamp(31 + height * .53 + this.focus.boundingRadius * .28, 35, 108);
+    const cam = c.pose();
+    const x = m.x + Math.sin(this.cameraYaw) * range;
+    const z = m.z + Math.cos(this.cameraYaw) * range;
+    const y = this.life.h(m.x, m.z) + 19 + height * .48 + smooth(45, 175, distance) * 17;
+    this.eyeHeight = lerp(this.eyeHeight ?? y, y, 1 - Math.exp(-dt * 7));
+    const near = Math.atan2(model.position.y + 3 - this.eyeHeight, range);
+    const far = Math.atan2(p.y - this.eyeHeight, range + distance);
+    c.camera.fov = lerp(c.camera.fov, innerWidth < innerHeight ? 78 : 69, this.mix);
+    const position = [x, this.eyeHeight, z];
+    c.set(cam.p.map((v, i) => lerp(v, position[i], this.mix)),
+      cam.yaw + turn(this.cameraYaw - cam.yaw) * this.mix, lerp(cam.look, lerp(near, far, .46), this.mix));
+    this.clearView(m, c);
+    if (this.mix > .17) {
+      model.rider.visible = true;
+      if (model.hands) model.hands.visible = false;
+    }
   }
 
   get message() {
-    if (this.short) return 'The building has filed a complaint.';
-    if (this.t < .75) return '';
-    if (this.t < 2.4) return 'Property values are up ' + Math.round(this.house.peak) + ' feet.';
-    return this.t > 3.55 && this.t < 4.7 ? 'The matter has settled.' : '';
+    const n = this.houses.length;
+    return n + (n === 1 ? ' building' : ' buildings') + ' · ' + this.hits + (this.hits === 1 ? ' hit' : ' hits') +
+      ' · Peak ' + Math.round(this.peak) + ' ft';
   }
 
-  get done() { return this.t >= (this.short ? 1.5 : duration); }
-
   dispose() {
-    this.house?.restore();
-    this.burst?.dispose();
-    this.crowd?.dispose();
+    for (const i of this.hidden) this.life.town.set(i, 'fade', 0);
+    for (const house of this.houses) house.restore();
+    for (const effect of this.effects) effect.dispose();
+    this.ring.removeFromParent();
+    this.ring.geometry.dispose();
+    this.ring.material.dispose();
   }
 }

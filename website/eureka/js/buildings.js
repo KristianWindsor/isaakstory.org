@@ -23,6 +23,7 @@ const RAIL = Math.atan2(0.2698, 0.9629);
 export class Site {
   constructor(buildings) {
     this.cell = 24; this.map = new Map(); this.items = [];
+    this.displaced = new Set();
     buildings.forEach((b, index) => b.parts.forEach((part) => {
       const item = { index, part, poly: part.poly, box: bounds(part.poly) }, k = this.items.push(item) - 1;
       for (let i = Math.floor(item.box[0] / this.cell); i <= Math.floor(item.box[2] / this.cell); i++) for (let j = Math.floor(item.box[1] / this.cell); j <= Math.floor(item.box[3] / this.cell); j++) {
@@ -32,8 +33,12 @@ export class Site {
   }
   near(x, z) { return this.map.get(Math.floor(x / this.cell) * 4096 + Math.floor(z / this.cell)) || []; }
   /** The enclosed part standing at a point, if any. */
-  at(x, z, porches = false) {
-    for (const k of this.near(x, z)) { const q = this.items[k]; if ((porches || !q.part.porch) && x >= q.box[0] && x <= q.box[2] && z >= q.box[1] && z <= q.box[3] && inside(q.poly, x, z)) return q; }
+  at(x, z, porches = false, original = false) {
+    for (const k of this.near(x, z)) {
+      const q = this.items[k];
+      if (!original && this.displaced.has(q.index)) continue;
+      if ((porches || !q.part.porch) && x >= q.box[0] && x <= q.box[2] && z >= q.box[1] && z <= q.box[3] && inside(q.poly, x, z)) return q;
+    }
     return null;
   }
 }

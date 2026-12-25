@@ -190,6 +190,18 @@ summary { padding: 12px 0 5px; cursor: pointer; font-weight: 600; font-size: 14p
 }
 #ride-message { top: calc(var(--head) + 56px); font: 14px/1.4 system-ui; width: max-content; max-width: 94vw; }
 #ride-message:empty { display: none; }
+#play { display: flex; gap: 5px; left: 50%; transform: translateX(-50%); bottom: var(--foot); }
+#play button { font-size: 13px; border-radius: 12px; color: var(--paper); background: #142f2bee; border: 1px solid var(--rim); white-space: nowrap; }
+#play button:hover, #play button[aria-pressed=true] { color: var(--ink); background: #f2c786; }
+@media (max-width: 779px), (max-height: 559px) {
+  #play { bottom: auto; top: calc(var(--head) + 131px); }
+  #play button { min-height: 38px; padding: 0 9px; font-size: 12px; }
+  #play kbd { display: none; }
+}
+@media (max-height: 559px) and (orientation: landscape) {
+  #play { top: calc(var(--head) + 44px); }
+  #ride:has(#play:not([hidden])) #ride-message { display: none; }
+}
 #instruments, #pedals, #reins { bottom: var(--foot); }
 #instruments { display: grid; justify-items: center; gap: 6px; }
 #dial {
