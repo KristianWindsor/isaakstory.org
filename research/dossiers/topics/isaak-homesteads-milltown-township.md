@@ -22,7 +22,7 @@ places:
 
 # The Isaak homesteads in Milltown Township, Hutchinson County
 
-Last researched 2026-12-24.
+Last researched 2026-12-25.
 
 The 1888 patents to Gottlieb Isaak and David Isaak fit together exactly. Each man received **160 acres**, and their two L-shaped tracts fill the **north half of section 33, Township 99 North, Range 59 West, Fifth Principal Meridian**, Dakota Territory.[^gottlieb][^david] The land is now in Milltown Township, Hutchinson County, South Dakota, about 8½ miles east-southeast of Parkston.[^atlas][^distances]
 
@@ -41,14 +41,18 @@ David held the northwest corner and most of the strip along the north edge. Gott
 | [David Isaak](../../sources/dakota/img/david-isaak-milltown-homestead-patent-1888-p290.webp) | 20 August 1888 | 4231 | 5058 | N½ NW¼, SW¼ NW¼, NW¼ NE¼ |
 | [Gottlieb Isaak](../../sources/dakota/img/gottlieb-isaak-milltown-homestead-patent-1888-p132.webp) | 8 August 1888 | 4056 | 4898 | E½ NE¼, SW¼ NE¼, SE¼ NW¼ |
 
-Read each description from right to left. For example, the last tract in David’s row is the northwest forty acres of the northeast quarter. The map places David’s land in blue and Gottlieb’s in orange on the modern federal survey grid. The outlines are approximate. They do not locate the houses or show present ownership.[^grid] [See the surrounding area on OpenStreetMap.](https://www.openstreetmap.org/?mlat=43.3528&mlon=-97.8269#map=14/43.3528/-97.8269)
+Read each description from right to left. For example, the last tract in David’s row is the northwest forty acres of the northeast quarter.
+
+On the [modern map](https://www.openstreetmap.org/?mlat=43.3528&mlon=-97.8269#map=14/43.3528/-97.8269), the half section lies just south of 278th Street. **David’s land borders 418th Avenue on the west. Gottlieb’s borders 419th Avenue on the east.** The stepped line between them follows the subdivisions in the patents. The outlines are approximate and show neither the houses nor present ownership.[^grid]
 
 ```geojson
 {"type":"FeatureCollection","features":[
-  {"type":"Feature","properties":{"name":"David Isaak","Certificate":4231,"Acres":160,"fill":"#1464ae","fill-opacity":0.42,"stroke":"#1464ae","stroke-width":2},
+  {"type":"Feature","properties":{"name":"David Isaak","Certificate":4231,"Acres":160},
    "geometry":{"type":"Polygon","coordinates":[[[-97.83685,43.35621],[-97.83679,43.35261],[-97.83672,43.349],[-97.8318,43.34906],[-97.83186,43.35267],[-97.82694,43.35274],[-97.82201,43.3528],[-97.82208,43.35642],[-97.827,43.35635],[-97.83193,43.35628],[-97.83685,43.35621]]]}},
-  {"type":"Feature","properties":{"name":"Gottlieb Isaak","Certificate":4056,"Acres":160,"fill":"#b44b0c","fill-opacity":0.42,"stroke":"#b44b0c","stroke-width":2},
-   "geometry":{"type":"Polygon","coordinates":[[[-97.83186,43.35267],[-97.8318,43.34906],[-97.82687,43.34912],[-97.82194,43.34918],[-97.81701,43.34924],[-97.81708,43.35287],[-97.81715,43.35649],[-97.82208,43.35642],[-97.82201,43.3528],[-97.82694,43.35274],[-97.83186,43.35267]]]}}
+  {"type":"Feature","properties":{"name":"Gottlieb Isaak","Certificate":4056,"Acres":160},
+   "geometry":{"type":"Polygon","coordinates":[[[-97.83186,43.35267],[-97.8318,43.34906],[-97.82687,43.34912],[-97.82194,43.34918],[-97.81701,43.34924],[-97.81708,43.35287],[-97.81715,43.35649],[-97.82208,43.35642],[-97.82201,43.3528],[-97.82694,43.35274],[-97.83186,43.35267]]]}},
+  {"type":"Feature","properties":{"name":"Shared boundary"},
+   "geometry":{"type":"LineString","coordinates":[[-97.82208,43.35642],[-97.82201,43.3528],[-97.82694,43.35274],[-97.83186,43.35267],[-97.8318,43.34906]]}}
 ]}
 ```
 
@@ -256,7 +260,7 @@ The [patent table](../../sources/dakota/federal-land-patents-isaak-schulz-1880-1
 [^arrival]: Gottlieb Isaak, [autobiography](../../sources/dakota/gottlieb-isaak-1834-1921-autobiography.md#eureka-sd-march-17-1914), 17 March 1914, paragraph beginning "My brother, Johann (John)". Otto Wenzel's 1977 English version of a 1933 German typescript.
 [^sale]: Same autobiography, paragraph beginning "At that time there were only three land jurisdictions."
 [^mercer]: Same autobiography, paragraphs beginning "Then Solomon (his son)" and "After six years of residence in Mercer County".
-[^grid]: Bureau of Land Management (BLM), [PLSS Intersected, section 33](https://gis.blm.gov/arcgis/rest/services/Cadastral/BLM_Natl_PLSS_CadNSDI/MapServer/3/query?where=FRSTDIVID%3D%27SD050990N0590W0SN330%27&outFields=*&outSR=4326&f=geojson), retrieved 24 December 2026. Of 16 quarter-quarter sections, David’s are NWNW, NENW, SWNW and NWNE in the QQSEC field. Gottlieb’s are NENE, SENE, SWNE and SENW. For each man I joined the four polygons along their shared edges and rounded the longitude and latitude to five decimals. The patents govern the descriptions.
+[^grid]: Bureau of Land Management (BLM), [PLSS Intersected, section 33](https://gis.blm.gov/arcgis/rest/services/Cadastral/BLM_Natl_PLSS_CadNSDI/MapServer/3/query?where=FRSTDIVID%3D%27SD050990N0590W0SN330%27&outFields=*&outSR=4326&f=geojson), retrieved 24 December 2026. Of 16 quarter-quarter sections, David’s are NWNW, NENW, SWNW and NWNE in the QQSEC field. Gottlieb’s are NENE, SENE, SWNE and SENW. For each man I joined the four polygons along their shared edges and rounded the longitude and latitude to five decimals. The line traces their four shared edges. Road names follow the Azure Maps base map displayed by GitHub on 25 December 2026. The patents govern the descriptions.
 [^distances]: Our calculation, straight lines from the center of the north half (43.3528° N, 97.8269° W), taken from BLM's [section map](https://gis.blm.gov/arcgis/rest/services/Cadastral/BLM_Natl_PLSS_CadNSDI/MapServer/2), section SD050990N0590W0SN330. The [2024 Census Bureau gazetteer of South Dakota places](https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_gaz_place_46.txt) gives the town reference points (INTPTLAT and INTPTLONG). The great-circle distances are 5.04 miles to Milltown, 8.48 to Parkston, 10.85 to Olivet and 15.13 to Scotland. The earlier search used these Wikipedia revisions on 24 December 2026 for [Milltown](https://en.wikipedia.org/w/index.php?title=Milltown,_South_Dakota&oldid=1386528452), [Parkston](https://en.wikipedia.org/w/index.php?title=Parkston,_South_Dakota&oldid=1386523181), [Olivet](https://en.wikipedia.org/w/index.php?title=Olivet,_South_Dakota&oldid=1386519370) and [Scotland](https://en.wikipedia.org/w/index.php?title=Scotland,_South_Dakota&oldid=1385533776). Other distances here use the same map.
 [^atlas]: *Centennial Atlas of Hutchinson County* (1989, 2007 reproduction), [PDF p. 17](https://webgen1files1.revize.com/hutchinsoncntysd/Register%20of%20Deeds/Hutchinson%20County%201989%20Centennial%20Atlas.pdf#page=17), section 33, checked on the page image. See also [PDF p. 2](https://webgen1files1.revize.com/hutchinsoncntysd/Register%20of%20Deeds/Hutchinson%20County%201989%20Centennial%20Atlas.pdf#page=2), editor’s second paragraph on first patent holders. [Our redrawn map](../../sources/dakota/hutchinson-county-centennial-atlas-1989.md#milltown).
 [^atlas-history]: Same atlas, [PDF p. 4](https://webgen1files1.revize.com/hutchinsoncntysd/Register%20of%20Deeds/Hutchinson%20County%201989%20Centennial%20Atlas.pdf#page=4), sentence beginning "In 1882 another branch".
