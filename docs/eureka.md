@@ -31,3 +31,13 @@ The Map button loads the preserved quarter-size JPEGs on demand. Each entry in `
 `coverage` marks the approximate limits of detailed plans, independently of the paper edges. Sheet 1 of 1921 includes corrections dated June 1939. Keep `read_through_1939_patch` on tentative readings beneath the paper and `revised_inset` on the separate campus group. The map view displays the later paper intact.
 
 Run `scripts/check.sh` after an edit. Also open the changed site in both views, switch dates with the panel open and test a narrow touchscreen layout. Verify map alignment, legible labels, source links and a clear street-level approach.
+
+## Ride physics
+
+The riding game uses [cannon-es 0.20.0](https://www.npmjs.com/package/cannon-es/v/0.20.0) under its [MIT license](../website/eureka/vendor/cannon-es-LICENSE.txt). The browser loads the local bundle. The simulation starts on the first full-speed impact. Its masses, launch impulses and restitution are game settings. Each moving building gets a separate mesh for the ride. Resetting restores the original triangle indices and collision footprints.
+
+To reproduce the bundle in a scratch directory, extract the release tarball, put the following line in `entry.js` beside the extracted `package/` directory and run `deno bundle --platform browser --no-config --no-lock --minify entry.js --output cannon-es-0.20.0.min.js`. The checked-in copy used Deno 2.9.8.
+
+```js
+export { World, SAPBroadphase, Body, Material, ContactMaterial, Vec3, Quaternion, Box, Heightfield, Plane } from './package/dist/cannon-es.js';
+```
