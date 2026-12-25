@@ -126,7 +126,7 @@ Father looked at his oldest friend. "You are leaving."
 
 Leischner nodded slowly. "I know. We will have to sell the heavy plows. The surplus grain. The extra livestock. Everything we cannot put in the wagon."
 
-"Sell to whom?" Father said. "Half the colonies from here to Łaznów will be selling the same plows in the same week." He looked toward the road. "And you still have horses to pull your wagon. The hospitals in Warsaw have mine."
+"Sell to whom?" Father said. "Half the colonies from here to Łaznów will be selling the same plows in the same week." He looked toward the road. "And you still have horses to pull your wagon. I've got a paper that says how far mine were to go."
 
 Leischner had no answer to that.
 
@@ -170,7 +170,7 @@ Johann looked at the rutted tracks beneath his boots, his pace fast and restless
 
 "There's no war there," Johann insisted, refusing to let the dream die.
 
-Karl didn't answer. In his pocket, his numb fingers closed around the French sou. Napoleon's profile was worn almost smooth. The man who had given it to him had been on his way to Russia.
+Karl didn't answer. In his pocket, his numb fingers closed around the copper coin. Napoleon's profile was worn almost smooth. The man who had given it to him had been on his way to Russia.
 
 They reached the farmyard.
 

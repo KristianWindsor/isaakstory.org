@@ -5,9 +5,10 @@ source: "S.S. Vaderland, New York customs passenger list 404, 17 May 1877. NARA,
 source_url: "https://archive.org/download/passengerlistsof0408unit/passengerlistsof0408unit.pdf#page=640"
 source_url_scans: "https://archive.org/details/passengerlistsof0408unit/page/n639/mode/1up"
 language: en
-period: "17 May 1877"
+period: "16–17 May 1877"
 place: "New York (arrival from Antwerp)"
-relevance: "Records Simon and Caroline Schulz arriving in New York with five children on 17 May 1877 (Simon is presumed to be Gottlieb’s brother-in-law)."
+relevance: "Lists Simon and Carolina Schultz and five children in steerage from Antwerp, eleven months before Gottlieb and Louise Isaak crossed with their children."
+note: "The recapitulation is dated 16 May in New York. The cover and the captain’s oath are dated 17 May, the date used in the filename."
 transcription: "Made from vaderland-1877-05-17-passenger-manifest.md, which was checked against the full-resolution scans. The passenger numbers are added. Ditto marks are written out, the Saloon and Steerage headings become an accommodation column, and the intended-country column is left out because every passenger gave the United States."
 related:
   - "vaderland-1877-05-17-passenger-manifest.md: the line-by-line transcription this table is derived from, with the original columns, the master's oath, the death annotation and the recapitulation."

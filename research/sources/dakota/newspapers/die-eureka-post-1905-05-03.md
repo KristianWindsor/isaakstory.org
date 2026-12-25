@@ -8,10 +8,10 @@ copyright: "Public domain (published 1905 in the United States); digitized by th
 place: "Eureka, McPherson County, South Dakota"
 period: "May 1905"
 scope: "Complete eight-page issue with international and national news, serialized fiction, Eureka-area news, city council proceedings, and advertisements."
-relevance: "Includes the obituary of Gottlieb Isaak's wife, Salomon Isaak's election to the school board, and Immanuel Isaak's arrival for his mother's funeral."
+relevance: "Includes the obituary of Gottlieb Isaak's wife, Salomon Isaak's election to the school board, and Imanuel Isaak's arrival for his mother's funeral."
 transcription: "AI-assisted transcription from the Library of Congress page scans (Fraktur), cleaned and re-paragraphed; illegible readings are marked [unleserlich]."
 pages: 8
-note: "Page 8 is heavily faded and affected by bleed-through."
+note: "The obituary on p. 4 prints “3. April” for the funeral, but the Klein notice on 10 May (p. 5, column 2) points to Wednesday, 3 May 1905. Page 8 is heavily faded and affected by bleed-through."
 ---
 
 <!-- source_page: 1 -->
@@ -966,7 +966,7 @@ apr26–mai10.
 
 Am Montag, den 1. Mai, morgens um 8 Uhr, starb die Ehefrau von Gottlieb Isaak [unleserlich]. Sie wurde geboren im Jahre 1838, den 12. Mai, in Kulm, Süd-Rußland, und verheirathete sich mit Gottlieb Isaak im Jahre 1855. Sie wanderten dann nach Amerika aus im Jahre 1878, und wohnten 8 Jahre lang in Parkston, S. D., und 6 Jahre in Mercer Co., N. D., wo sie sich dann in Eureka niederließen, und 13 Jahre ununterbrochen hier wohnten.
 
-Die Beerdigung fand am Mittwoch, den 3. Mai, Nachmittags 2 Uhr statt. Pastor H. Reinhardt von der ev.-luth. Gemeinde hielt die Leichenpredigt. Sie brachte ihr Alter auf 67 Jahr, und hinterläßt 9 verheirathete Kinder, eine Anzahl Enkelkinder und 2 Urenkel, sammt ihrem trauernden Gatten. Ruhe ihrer Asche!
+Die Beerdigung fand am Mittwoch den 3. April, Nachmittags 2 Uhr statt. Pastor H. Reinhardt, von der luth. Gemeinde hielt die Leichenpredigt. Sie brachte ihr Alter auf 67 Jahr, und hinterläßt 9 verheirathete Kinder, eine Anzahl Enkelkinder und 2 Urenkel, sammt ihrem trauernden Gatten. Ruhe ihrer Asche!
 
 Geliebte, wenn mein Geist geschieden,  
 So weint mir keine Thränen nach.  
@@ -1109,7 +1109,7 @@ Am Sonntag wird die Jagdgesellschaft dann einem Gottesdienste in dem „kleinen 
 
 — Herr und Frau John Stickel waren am Sonntag besuchshalber auf der Farm bei Herrn und Frau Jakob Pfeifle, wo sie ein gemütliches Stündchen verlebten.
 
-— Herr Immanuel Isaak von Sheboygan, Wisconsin, kam am Montag hier an, um an dem Begräbniß seiner Mutter, Frau Gottlieb Isaak, Theil zu nehmen.
+— Herr Imanuel Isaak von Sheboygan, Wisconsin, kam am Montag hier an um an dem Begräbniß seiner Mutter, Frau Gottlieb Isaak Theil zu nehmen.
 
 — Herr John Kraminsky hat die Lot nahe der Creamery von John Klipfel käuflich erworben. Herr Kraminsky hat jetzt 4 Lotten, welche ihm einen großen Hofplatz machen.
 
