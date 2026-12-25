@@ -5,11 +5,13 @@ source_url: "https://glorecords.blm.gov/"
 language: en
 copyright: "U.S. public domain."
 period: "1880–1913"
-place: "Hutchinson, Bon Homme, Douglas, McPherson and Campbell counties, South Dakota; Mercer, McIntosh and Dickey counties, North Dakota."
-scope: "60 federal land patents found by surname searches of the BLM General Land Office Records; not every patent in these townships."
-relevance: "Gives the dates and legal descriptions of the 1888 homesteads of Gottlieb, David and Jakob Isaak in section 33 of T99N R59W, and of later grants in the same names in McPherson and Mercer counties."
-transcription: "Abstracted with AI assistance from the BLM patent images, one row per patent, keeping only what was written into each printed form. Numbers are the final certificate and, for homestead and timber-culture entries, the application. Land is abbreviated (E½NE¼ = east half of the northeast quarter) and acreage given in figures. Brackets mark uncertain readings."
-note: "T99N R59W is Milltown Township; its rows come first. Grantees appear as the patents name them; the file does not establish which belong to the Isaak family. The 1880 Springfield patent to Johan Isaak was never signed, and BLM marks it cancelled."
+place: "Hutchinson, Bon Homme, Douglas, McPherson and Campbell counties, South Dakota; Mercer, McIntosh, Dickey, Sheridan, Cavalier and Dunn counties, North Dakota."
+scope: "69 federal land patents: all those the Bureau of Land Management (BLM) indexes under Isaak in the two Dakotas and under Isaac or Schulz in Hutchinson County, with three to Henry Hetzler and four to Adam Sailer."
+relevance: "Gives the dates and legal descriptions of the adjoining 1888 homesteads of Gottlieb, David and Jakob Isaak in section 33 of T99N R59W, and of later grants under family names in McPherson and Mercer counties."
+transcription: "Abstracted with AI assistance from the BLM patent images, one row per patent, keeping only what was written into each printed form, and checked against the BLM index. Numbers are the final certificate and, for homestead and timber-culture entries, the application. Land is abbreviated (E½NE¼ = east half of the northeast quarter) and acreage given in figures. Brackets mark uncertain readings."
+note: "T99N R59W is Milltown Township; its rows come first. Grantees appear as the patents name them; the file does not establish which belong to the Isaak family. The 1880 Springfield patent to Johan Isaak was never signed, and BLM marks it cancelled. On certificate 3983 the claimant’s name could be Johana or Johann. BLM indexes Johana."
+related:
+  - "hutchinson-county-centennial-atlas-1989.md: maps the Hutchinson County parcels under their first owners’ names, without dates or document numbers."
 ---
 
 # Federal land patents to Isaak, Schulz, Hetzler and Sailer grantees in the Dakotas, 1880–1913
@@ -56,6 +58,8 @@ note: "T99N R59W is Milltown Township; its rows come first. Grantees appear as t
 | 8 Oct 1892 | Johann Isaak | Hutchinson Co., S.D. | Yankton | Timber culture 1091 / 4638 | T98N R61W §9 NW¼ | 160 | [TC-0150-132](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D1158183198122159894) |
 | 23 Oct 1894 | Wilhelm Isaak | Hutchinson Co., S.D. | Yankton | Timber culture 1809 / 5863 | T98N R59W §3 lot 3, lot 4, S½NW¼ | 153.57 | [TC-0158-077](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D957582121858054009) |
 | 20 Jun 1881 | Johann Isaak | Bon Homme Co., S.D. | Yankton | Homestead 1210 / 1062 | T95N R59W §2 SE¼ | 160 | [STA-SD2060__.249](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D1661360746380405827) |
+| 20 Jun 1881 | Christian Isaak | Bon Homme Co., S.D. | Yankton | Homestead 1211 / 1063 | T95N R59W §11 NW¼ | 160 | [STA-SD2060__.250](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D5186441612342800417) |
+| 30 Jun 1884 | Christian Isaak | Bon Homme Co., S.D. | Yankton | Homestead 2452 / 1112 | T95N R59W §11 NE¼ | 160 | [STA-SD2090__.187](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D5330931363792388595) |
 | 8 Feb 1887 | Henry Hetzler | Bon Homme Co., S.D. | Yankton | Homestead 3402 / 7089 | T95N R59W §9 SE¼ | 160 | [STA-SD2100__.444](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D3913512486049164996) |
 | 1 Jun 1889 | Daniel Isaak | Douglas Co., S.D. | Yankton | Cash 3233 | T98N R62W §5 NE¼ | 161.04 | [STA-SD2000__.257](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D6376712308225062626) |
 | 3 Oct 1889 | Henry Hetzler | McPherson Co., S.D. | Aberdeen | Cash 6932 | T127N R73W §2 SE¼ | 160 | [STA-SD0130__.251](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D16509010895206835794) |
@@ -79,4 +83,11 @@ note: "T99N R59W is Milltown Township; its rows come first. Grantees appear as t
 | 21 Jun 1906 | Gottfried Isaak | McIntosh Co., N.D. | Bismarck | Homestead 7870 / 12066 | T130N R67W §12 S½NW¼, NW¼NW¼ · §1 SW¼SW¼ | 160 | [STA-ND2100__.479](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D3013671276413973351) |
 | 4 May 1891 | Christian Isaak | Dickey Co., N.D. | Fargo | Cash 11562 | T131N R66W §6 SE¼ | 160 | [STA-ND0510__.365](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D6770364713389635752) |
 | 16 Nov 1898 | Gottlieb Isaak | Dickey Co., N.D. | Fargo | Timber culture 1843 / 11895 | T131N R66W §6 lot 5, lot 6 | 116.32 | [STA-ND1150__.340](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D8232985238496375699) |
+| 1 Oct 1903 | David Isaak | Dickey Co., N.D. | Fargo | Homestead 10720 / 22357 | T130N R66W §17 SW¼SW¼ · §18 SE¼SE¼ · §19 N½NE¼ | 160 | [STA-ND1500__.397](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D11139102370962139054) |
 | 28 Jan 1910 | Otto Isaak | Dickey Co., N.D. | Fargo | Cash, serial NDFGO 0000676 | T131N R66W §28 W½SW¼, W½NW¼ | 160 | [SER-107925](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D12264683642039985886) |
+| 7 May 1904 | Fred Isaak | Sheridan Co., N.D. | Devils Lake | Cash 12067 | T149N R76W §11 NE¼ | 160 | [STA-ND1650__.344](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D11837464051971888886) |
+| 9 Dec 1907 | Jacob M. Isaak | Sheridan Co., N.D. | Devils Lake | Homestead 13497 / 27017 | T149N R76W §10 SE¼NE¼, NE¼SE¼ · §11 N½SW¼ | 160 | [MV-0698-187](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D8085366749267143016) |
+| 9 Dec 1907 | Solomon Isaak | Sheridan Co., N.D. | Devils Lake | Homestead 13498 / 27648 | T149N R76W §14 S½NE¼, N½SE¼ | 160 | [MV-0698-188](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D2964823107771567578) |
+| 22 Jun 1908 | Martin Isaak | Sheridan Co., N.D. | Devils Lake | Homestead 14292 / 33596 | T149N R76W §13 SW¼SW¼ · §14 S½SE¼ · §23 NW¼NE¼ | 160 | [MV-0792-373](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D2622943039914768324) |
+| 5 May 1904 | Diedrich Isaak | Cavalier Co., N.D. | Grand Forks | Homestead 7304 / 17058 | T160N R63W §32 SW¼ | 160 | [STA-ND1680__.034](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D17388670359720173733) |
+| 3 Apr 1913 | Friedrich Isaak | Dunn Co., N.D. | Dickinson | Homestead, serial 04613 | T145N R91W §12 S½NE¼, N½SE¼ | 160 | [SER-323441](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D15458284865374253553) |
