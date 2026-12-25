@@ -19,9 +19,11 @@ In 1898 a person standing at Third and Pfeffer could see David Isaak’s house o
 
 The **Mewing & Isaak store** stood at Main and Second, on the corner corresponding to today’s G Avenue and 8th Street. The strongest evidence combines an exterior photograph, five fire maps and two transfers of shares in the corner lot.[^photo-store][^sb-1893][^deed-1920][^deed-1942] Solomon Isaak’s elevator stood separately beside the railway.[^sb-1913-1]
 
+The [1892 wheat market](#photographs-and-camera-positions) probably shows the yard east of Market Street from high on the elevator row. A granary on posts is the strongest clue. Photographs of the Isaak corner also show a change from the early name panel to a plain cornice over the variety store.[^yard][^photo-store][^views]
+
 **Resume with the smaller house.** Search the county’s 1905 indexes for [the two sales reported in May](#gottliebs-two-houses), starting with the last reported buyer, Georg Klipfel. The September deed to Jacob Stegmeier concerns a different transaction.
 
-[Lot plan](#where-the-isaaks-lived-and-worked) · [Farms north of town](#five-miles-north-of-eureka) · [Street names](#street-names-then-and-now) · [Model measurements](#reconstructing-the-town) · [Life photographs](#life-magazine-2-august-1937) · [Wheat trade](#how-big-the-wheat-market-was) · [Sources](#source-inventory) · [Open searches](#search-notes-and-open-questions)
+[Lot plan](#where-the-isaaks-lived-and-worked) · [Farms north of town](#five-miles-north-of-eureka) · [Street names](#street-names-then-and-now) · [Model measurements](#reconstructing-the-town) · [Photo locations](#photographs-and-camera-positions) · [Life photographs](#life-magazine-2-august-1937) · [Wheat trade](#how-big-the-wheat-market-was) · [Sources](#source-inventory) · [Open searches](#search-notes-and-open-questions)
 
 ## Where the Isaaks lived and worked
 
@@ -220,6 +222,73 @@ The [1913 college inset](../../sources/dakota/img/eureka-sanborn-fire-insurance-
 
 For a better check, seek an uncorrected 1921 sheet 1. Until then, keep the tentative readings of covered buildings distinct from details visible on the other five sheets. The [data guide](../../../docs/eureka.md) describes the tracing conventions and map overlay.
 
+## Photographs and camera positions
+
+**Start with the [1892 wheat market](../../../website/img/photos/1892-eureka-wheat-market.jpg).** The wagons probably stand in the railway yard **east of Market and south of Main**. Look for the X braces under the gabled granary left of centre. Turn [1893 sheet 2](../../sources/dakota/img/eureka-sanborn-fire-insurance-maps-1893-1921/1893-sheet-2.jpg) clockwise to put north at the top. The granary at 207½ Market stands behind the shops and is marked on posts. It is about 51 by 25 feet, with its long axis east–west. The long, low building just beyond it fits 203 Market. Across Main, [sheet 1](../../sources/dakota/img/eureka-sanborn-fire-insurance-maps-1893-1921/1893-sheet-1.jpg) puts City Hall in the position of the large building under scaffolding.[^photo-store][^yard]
+
+A view south along Market could also put the hall on the left of the street, but loses the raised granary and puts the trackside roofs on the wrong side. Looking **northwest from the vicinity of Jno. Ell & Co.** puts the granary, long building and hall in order, with roofs along the right edge and a smaller stable in the left foreground. The corner of the hall falls a little right of centre. The fit supports the location more strongly than the camera height. The photograph predates the survey. We have no record of the photographer climbing this particular elevator.[^yard]
+
+To repeat the check, scale the whole print to 1,470 × 932. The near eave of the granary runs roughly from (388, 300) to (597, 306), the east gable peaks near (628, 250), the long building behind peaks near (809, 187) and the small opening on the hall roof is near (934, 74). Test these against the traced corners, allowing for the sloping horizon. At the Ell end a fit with assumed roof heights calls for a lens roughly 70 feet up. Sheet 2 prints 75 feet, but the town model draws a lower elevator based on the later survey. Positions farther northwest yield a lower camera with a wider lens. Keep the height question open. The simulated teams follow clusters in the photograph projected onto level ground. Their individual positions, loads and drivers are illustrative.[^yard]
+
+### From Main and Second
+
+- In the [early store print](../../../website/img/photos/1892-eureka-hardware-store.jpg) the street corner, both pairs of upper windows and the stair landing fix the sides of the building. In the [variety-store view](../../sources/dakota/img/eureka-views/p35-variety-store.jpg) the same pairs, corner finials and stair remain. The central name panel has gone. A canopy, poles above the roof and a hanging lamp are visible. The 1921 comparison adopts the later profile. No exposure date fixes the change to that survey.[^photo-store][^views][^sb-1921-4]
+- The [Main Street postcard](../../sources/dakota/img/eureka-views/p31-main-street.jpg) gives the reverse angle. Read the lettering on the **west** end of the canopy and compare the [hunting postcard](../../../website/img/photos/1900s-eureka-duck-hunt.jpg). The shop is on the left in both. The second camera is much nearer the sidewalk. The end sign and roof profile agree better than the other shops. The photographs could be years apart.[^views][^photo-store]
+- [Museum 328](../../sources/dakota/img/eureka-views/p26-hardware-interior.jpg) names David Isaak and Mewing on the mount. It shows pull drawers and a long counter to the left, hanging lamps and chairs over stock at right. The association with the corner store is likely. Looking north from a front entrance, the shop dimensions, display depths and finishes are reconstructions. The [wireless room](../../sources/dakota/img/eureka-views/p30-wireless-room.jpg) has no visible outside landmark. See [the conflicting dates](#news-and-radio).[^views]
+
+### Other buildings
+
+The [college postcard](../../sources/dakota/img/eureka-views/p33-lutheran-college.jpg) shows two main floors over a raised basement, five groups of dormers and a bell cupola. The two flights of stairs correspond to the porches flanking the west projection on the revised plan. The 1920 college picture confirms the silhouette before the revision. We carry the porches back to 1913 provisionally. The light finish of a coloured card gives weak evidence for paint or facing material. No source here establishes a role for David in construction.[^views][^college-plan][^aberdeen]
+
+The 1920 public-school photograph puts a tower over a corner entrance. The brick school on Pfeffer has a clipped southeast corner, the best fit for that tower. The photograph of the old water tower has a caption reporting its destruction by fire in **January 1914**. Keep the tower in December 1913. The 1921 reservoir gives a later observation. Its construction date is still open.[^aberdeen][^sb-1913-3][^sb-1921-3]
+
+Two more comparisons come from photographs reproduced by Gombocz. A Fourth of July crowd stands before a building with a gabled centre, paired windows, chimneys and a belfry. The elevator behind it and the open space in front fit the west face of the hall at Market and Main. Treat the identification and the use of that profile in 1913 and 1921 as estimates. The 1898 crowd beside a train gives the likely depot end with two rows of windows. With the tracks on the right this is probably the south end. The German bank picture has a cutaway corner and a date on the cornice, but in 1893 banks faced one another at 201 and 229 Market. The inscription alone cannot settle the address.[^gombocz][^sb-1893][^yard][^sb-1921-4]
+
+The lower left of the six-church print on reference p. 38 reads **“REFORMED -1913”**. The exposed sides of the square belfry, low entry and gable fit a view from the southeast of **104 Fourth**, on the northeast corner of Pfeffer and Fourth. Compare the two projections on the east wall of [1913 sheet 3](../../sources/dakota/img/eureka-sanborn-fire-insurance-maps-1893-1921/1913-sheet-3.jpg) with the single 30-foot projection on [1921 sheet 3](../../sources/dakota/img/eureka-sanborn-fire-insurance-maps-1893-1921/1921-sheet-3.jpg). In 1913 use the southern two-storey part for the belfry and keep the northern part low. Window sizes and roof peak are estimates. The print crops off the tip. Its label could date the congregation or building rather than the picture. The same corner carries a Presbyterian label in 1904.[^sb-1904-2][^sb-1913-3][^sb-1921-3]
+
+### Four fronts on Market
+
+In the 11 July 1920 Aberdeen feature, compare the photographs on the lead page with [June 1921 sheet 4](../../sources/dakota/img/eureka-sanborn-fire-insurance-maps-1893-1921/1921-sheet-4.jpg). The captions name the businesses. Street numbers below come from the map.[^aberdeen][^sb-1921-4]
+
+| Picture | Proposed site and viewpoint | Evidence and limits |
+|---|---|---|
+| Eureka Creamery Co. | **242 Market**, southwest corner at Pfeffer, probably from the southeast | The two-storey footprint steps back at the sides. The picture gives cross gables, tall upper windows, high service openings below and a sign facing the street. Compare the dance hall on almost the same plan in [1913, sheet 3](../../sources/dakota/img/eureka-sanborn-fire-insurance-maps-1893-1921/1913-sheet-3.jpg). The old creamery site at 16 Market was farther south. |
+| First National Bank | **229 Market**, probably looking southwest from Main | Two storeys, narrow end at left and long exposed side at right. The bank on the southwest corner fits. By 1921 the building across Market at 201 has groceries and meats. |
+| Farmers & Merchants Bank | **113 Market**, possible view west | One storey, brick, narrow frontage. Three arches appear in the photograph. The map identifies a bank here without a business name. Exclude the [similarly named bank at 223 Dewey Avenue](https://npgallery.nps.gov/NRHP/GetAsset/fd3ef73e-d45a-4258-9aaf-7e410580baec), in Eureka, Montana. |
+| Home of Northwest Blade and Eureka Rundschau | **207–208 Market**, possible view east | A concrete block printing office matches the use and general form. The picture shows a door at left and a wide window. Check a business directory before naming the building on the map. |
+
+### Repeating a camera match
+
+Open [the camera records](../../../website/eureka/data/views.json) beside the [data guide](../../../docs/eureka.md#match-a-photograph). East and south are feet from the middle of Main and Second. Heights are above grade. Bearings run clockwise from north. The following rounded values are **model settings**. The years choose a comparison, independently of the exposure date.
+
+| View | Survey | East, south, up | Bearing | What constrains it |
+|---|---|---|---|---|
+| Hardware | 1893, 1898, 1904 | 16, 2, 6 | 320° | Corner, cornice, staircase and rear edge |
+| Inside | 1893, 1898, 1904 | −47, −56, 6 | 0° | Arrangement of stock only |
+| Wheat market | 1893 | 713, 467, 69 | 326° | Raised granary, long building, hall and elevator row |
+| Railway yard | 1898, 1904 | 862, 868, 7 | 332° | Tentative view up the track, long row at left, isolated elevator at right. The photograph has no compass direction.[^miller] |
+| College | 1913, 1921 | 1,115, −1,065, 5 | 62° | Front and south end, approximate campus inset |
+| Variety store | 1921 | 18, 36, 7 | 326° | Same corner at a greater distance |
+| Main | 1921 | −204, 17, 6 | 80° | Canopy end, posts and upstairs window pairs |
+| Hunters | 1921 | −116, −40, 7 | 93° | Sign and canopy edge behind the car |
+
+For the corner fits, start with the traced 21 by 71 foot east section, the printed 28 feet and the stair. Forward-project corners and openings onto the full scan. Vary position, bearing, tilt, focal length and centre to reduce squared differences, then check the rendered outlines. In a 1,130 × 938 copy of the hardware scan the near corner is at about x 445 between y 296 and 796. The far east wall ends near x 965. Some projected points still differ by tens of pixels. Lens and crop are unknown, so even a good fit cannot identify one exact spot. The operators and field cameras are guides. They have no documented identity.[^sb-1898-3][^photo-store]
+
+### Image inventory and leads
+
+Page numbers follow the reference collection. Numbers beside museum entries are catalog leads. The [five retained plates](../../sources/dakota/eureka-views.md) include the supplied links. The gallery already has the large hardware, wheat and band scans.[^views][^photo-store]
+
+| Pages | Image or lead | Use and limits |
+|---|---|---|
+| 23–25 | Museum 86 (1888 lead), 26 (repeated on p. 36), 768 and 70 | Use the 6,523 × 4,136 wheat and 4,657 × 3,865 hardware scans. The electoral map adds no local detail. |
+| 26–27 | Museum 328, possible interiors 313 and 198, map 769, portraits 58 and 32, hunting party | The pictured car and awning match the gallery. An adjacent bank reference cannot identify the scene. Verify the other interiors before combining them. |
+| 28–30 | Aberdeen feature and directory, wireless advertisement and museum 95 | Also shows the banks, newspaper office, creamery, sale barn, a tree-lined part of Main and a retrospective roller-mill picture. The small directory type needs a better scan before quoting the store entry. The retrospective caption alone cannot settle the mill’s construction date.[^aberdeen] |
+| 31–33 | CardCow 434083, [415649](https://www.cardcow.com/415649/view-town-eureka-south-dakota/) and 415650 | The skyline could look east with the tower left of the school. The seller lists an 8 December 1910 postmark for 415649. That dates mailing. Seek a second foreground landmark. |
+| 34–36 | Museum 351, later storefront, parade 26 | The drug-store mount says 1937. The parade is labelled 1920 in the compilation. Check the cars, the covered wagon and the elevator against the 1937 jubilee before dating it or placing a camera.[^life-20] |
+| 37–39 | Band 771, leads 17, 74 and 128, band 334, churches, banks 177 and 777, Scouts 119 | Compare the 1922 band with the gallery. Of the six churches only the Reformed print carries a year before 1921. The others read 1924–50. The 1925 street view, a church lead (201) and the 1933 Scouts need independent locations. |
+
+**To resume.** Ask the [museum collection](https://sdgfr.org/collections/collection-title-5/) for the record and reverse of 768, especially a photographer or elevator attribution. The Northern State links, item and image requests led to a verification screen or failed. The two individual street and college listings yielded no larger open scans. The supplied postcard previews retain their marks. The [CardCow FAQ](https://www.cardcow.com/faq/) describes requests for larger scans with credit for qualifying nonprofit use. See the [terms](https://www.cardcow.com/terms-and-conditions/) and check each image separately. A college nomination search under 90001643 yielded no usable plan or photographs. Next compare the bank cornice with 177 and 777, and obtain a readable 11 July 1920 issue. The caption and advertisement are legible even where the directory is not.
+
 ## Life magazine, 2 August 1937
 
 The four Eureka pages in *Life*, vol. 3, no. 5, form part of a longer feature on wheat. Page 20 is headed “Eureka, S. D. Was Once the World’s Wheat Mart”. The picture credits on p. 68 assign the sequence to Wm. Vandivert except the top of p. 20. Follow the page links or open the [issue](https://books.google.com/books/about/LIFE.html?id=o0UEAAAAMBAJ) and navigate by printed page number. The photographs remain with the publisher.[^life-20][^life-68]
@@ -260,7 +329,7 @@ The adjacent 1904 profiles of Salomon Isaak and John Keim date the partnership t
 
 A useful distinction for local searches is the two editions of the *Post*. Richter describes a four-page English paper and an eight-page German one, with local items on page 5 of his German example. The property notices here are in German. The 1906 household report is in English.[^richter][^stegmeier][^return]
 
-Edward R. Isaak and John A. Gardner also built a wireless station. Wik dates the start to 1912, gives the prewar call as **9TZ** and places **9PI** after the wartime shutdown. A 1917 listing and the November 1923 call book support that order. Wik’s photograph on p. 95 shows the operators. Before placing the station or an aerial on the store, ask the Pioneer Museum for its original catalog description and the date of the mounting inscription. The call signs alone cannot locate the room.[^radio][^calls]
+Edward R. Isaak and John A. Gardner also built a wireless station. Wik dates the start to 1912, gives the prewar call as **9TZ** and places **9PI** after the wartime shutdown. A 1917 listing and the November 1923 call book support that order. Wik’s photograph on p. 95 shows the operators. The [museum mount](../../sources/dakota/img/eureka-views/p30-wireless-room.jpg) associates the station with the Isaak five-and-ten and combines **1914** with **9PI**. An advertisement as late as **11 July 1920** still prints **9TZ**. The advertisement could reuse an older design, or the switch could have come later than the reopening. Neither item securely dates the exposure. Ask for the original record and the date of the writing. The store connection is plausible, but neither the room nor a connection to the roof poles is established.[^radio][^calls][^views][^aberdeen]
 
 ## Chronology
 
@@ -278,6 +347,7 @@ Edward R. Isaak and John A. Gardner also built a wireless station. Wik dates the
 | 28 Sept 1905 | Gottlieb conveys Lot 2, Block 11 to Stegmeier. | November report describes a rental.[^deed-1905][^stegmeier] |
 | 1906 and 1910 | Gottlieb with the Netzer household. | Separate observations, no proof of continuous residence.[^return][^c1910] |
 | 1910 | Construction of the named Isaak elevator. | Dated on 1913 survey.[^sb-1913-1] |
+| January 1914 | Old water tower burns. | Retrospective caption in July 1920.[^aberdeen] |
 | 25 June 1914 | Burial of Gottlieb’s daughter Emilie in the Eureka column. | Surname printed as Metzger.[^emilie] |
 | 21 Dec 1917 | David dies. | Funeral account and sketch.[^funeral][^david] |
 | Sept–Oct 1920 | Gottlieb conveys his share of the store lot to Hannah. David’s 1891 deed is filed. | Separate lots and instruments.[^deed-1920][^deed-1891] |
@@ -304,6 +374,8 @@ The notes below give the individual pages and entries. Web sources checked 24–
 | [Rollins, 1900](../../sources/dakota/eureka-south-dakota-northwestern-miller-1900.md), Robinson, 1904, and [Solomon’s 1937 sketch](../../sources/dakota/solomon-isaak-biography-1937.md) | Trade visit with six pictures, adjoining business profiles and a partly dependent retelling. | *Northwestern Miller*, pp. 393 and 425. [Robinson](https://archive.org/details/historyofsouthda02robi/page/1782/mode/1up), pp. 1782–83. NDGenWeb’s first text only.[^solomon] |
 | [Life, 2 August 1937](#life-magazine-2-august-1937), [museum collection](https://sdgfr.org/collections/collection-title-5/) and [David’s sketch](../../sources/dakota/david-isaak-1860-1917-biographical-sketch.md) | Jubilee photographs, earlier views and a house recollection. Museum catalog and printed sketch could not be independently reopened. | Google Books pp. 20–23 and 68, existing gallery images, jubilee book p. 129.[^photo-store][^david] |
 | City history, church and business directories, Census TIGERweb | Settlement tradition and modern street positions. No cadastral survey. | [City account](https://www.eurekasd.com/our-community), [street matches](#street-names-then-and-now). |
+| [Photographs and camera positions](#photographs-and-camera-positions) | Museum mounts, two street views, college and a later store exterior. | [Selected images](../../sources/dakota/eureka-views.md), captions and catalog leads.[^views] |
+| Aberdeen feature and Gombocz | School, college, water tower, wireless ad, crowd and bank photographs. | 11 July 1920, lead and p. 2, and *South Dakota History* 51, pp. 260–61, 263.[^aberdeen][^gombocz] |
 | Richter, Wik and two radio listings | Local press, operators, photograph and call signs. Station location unresolved. | *South Dakota History*, volumes 10 and 11, 1917 and 1923 listings.[^richter][^radio][^calls] |
 
 ## Search notes and open questions
@@ -393,3 +465,8 @@ The notes below give the individual pages and entries. Web sources checked 24–
 [^calls]: [*Electrical Experimenter*, January 1917](https://www.electronicsandbooks.com/edt/manual/Magazine/E/Electrical%20Experimenter%20US/EE-1917-01%20c20140209%20%5B80%5D.pdf#page=62), PDF p. 62, 9TZ under Gardner and Isaac. [*Citizens Radio Call Book*, November 1923](https://leehite.org/callbooks/Call-Book-1923-Nov.pdf#page=80), p. 116, 9PI, Gardner & Isaak. The 1923 entry was checked on the page image. Only indexed text was accessible for 1917.
 [^watkins]: [*Die Eureka Post*, 21 December 1904](../../sources/dakota/newspapers/die-eureka-post-1904-12-21.md), [p. 5](https://www.loc.gov/resource/sn99062854/1904-12-21/ed-1/?sp=5), far right, “Sehr wichtig für alle”, signed David Isaak.
 [^school]: [*Die Eureka Post*, 3 May 1905](../../sources/dakota/newspapers/die-eureka-post-1905-05-03.md), [p. 4](https://www.loc.gov/resource/sn99062854/1905-05-03/ed-1/?sp=4), column 3, council returns of the 18 April election, “Für Mitglied des Schulraths” and “Auf Antrag wurden”.
+[^views]: [Eureka photographs and postcards](../../sources/dakota/eureka-views.md), reference pp. 26 and 30 (Eureka Pioneer Museum 328 and 95, names on mounts), pp. 31 and 33 (CardCow 434083 and 415650) and p. 35 (photographer unknown, posting attributed in the collection). The catalog links are leads supplied with the reproductions.
+[^yard]: Sanborn, [November 1893, sheet 2](https://www.loc.gov/resource/g4184em.g082301893/?sp=2), east side of Market, Block 4, 203, 205½ and 207½, railway strip opposite Pfeffer and Jno. Ell & Co. Compare [sheet 1](https://www.loc.gov/resource/g4184em.g082301893/?sp=1), City Hall, and [October 1898, sheet 1](https://www.loc.gov/resource/g4184em.g082301898/?sp=1) for later elevator heights.
+[^college-plan]: Sanborn, [1913, sheet 5](https://www.loc.gov/resource/g4184em.g082301913/?sp=5), college inset, and [1921, sheet 1](https://www.loc.gov/resource/g4184em.g082301921/?sp=1), revised inset.
+[^aberdeen]: *The Aberdeen Sunday American*, morning edition, 11 July 1920, “Eureka is Center of Rich Grain and Dairying Region”, college and school in the upper group, directory below. *Aberdeen Daily American*, same date, p. 2, wireless advertisement at upper left and old tower caption below “Eureka City Officials”. Reference reproductions pp. 28–29. [Museum catalog lead 733](https://digitalcollections.northern.edu/digital/collection/Eureka/id/733/rec/9) accompanies the second page.
+[^gombocz]: Istvan Gombocz, [“Whatever our language, we have the same flag”](https://www.sdhspress.com/journal/south-dakota-history-51-3/201cwhatever-our-language-we-have-the-same-flag201d-the-eureka-rundschau-191520131927/5103_gombocz.pdf), *South Dakota History* 51, no. 3 (2021), pp. 260, 261 and 263 (PDF pp. 2, 3 and 5). The captions identify the celebration, the year of the railway scene and the bank. The façade identifications are readings of the pictures.
