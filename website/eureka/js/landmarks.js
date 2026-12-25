@@ -1,4 +1,4 @@
-// Buildings that need their own treatment: the Mewing & Isaak store (from its photograph of about 1893), grain
+// Buildings that need their own treatment: the Mewing & Isaak store (from the early store photograph), grain
 // elevators, the depot, City Hall, the brick school and college, lumber sheds and a house being framed.
 import { LAYER as L, rgb, shade, clamp, lerp, area, centroid, bounds, gridAngle, rectangles, clockwise, Frame, Wall, walls, inside } from './kit.js';
 import { gable, hip, leanTo, sash, door, barnDoor, spaced, post, chimney, cornice } from './carpentry.js';
@@ -44,8 +44,9 @@ function store(t, b, rnd) {
     const n = Math.round(w.len / 1.5); for (let i = 0; i < n; i++) { const s = ((i + 0.5) * w.len) / n; w.block(m, s - 0.42, s + 0.42, eave + 0.25, eave + 1.15, 0.2, P, shade(trim, 0.88)); }
     w.block(m, -0.8, w.len + 0.8, top - 0.95, top - 0.45, 1.15, P, shade(trim, 0.95)); w.block(m, -1.1, w.len + 1.1, top - 0.45, top, 1.5, P, trim);
   }
-  // tin roof falling to the rear behind the cornice
-  m.face([[x0, top - 3.4, z0], [x0, top - 0.6, z1], [x1, top - 0.6, z1], [x1, top - 3.4, z0]], [[0, 0], [0, deep], [wide, deep], [wide, 0]], L.tin, [0.92, 0.92, 0.9]);
+  // The roof symbol changes between surveys. For the open circle we choose tin over slate.
+  const covering = main.roof === 'composition' ? L.composition : L.tin;
+  m.face([[x0, top - 3.4, z0], [x0, top - 0.6, z1], [x1, top - 0.6, z1], [x1, top - 3.4, z0]], [[0, 0], [0, deep], [wide, deep], [wide, 0]], covering, [0.92, 0.92, 0.9]);
   for (const [xx, s] of [[x0 + 0.4, 1], [x1 - 0.4, -1]]) { const q = s > 0 ? [[xx, top - 3.5, z1], [xx, top - 3.5, z0], [xx, top, z0], [xx, top, z1]] : [[xx, top - 3.5, z0], [xx, top - 3.5, z1], [xx, top, z1], [xx, top, z0]]; m.face(q, [[0, 0], [deep, 0], [deep, 3], [0, 3]], L.tin, [0.8, 0.8, 0.78]); }
   // corner pilasters, consoles and ball finials
   const corner = (w, s, balls) => { w.block(m, s - 0.42, s + 0.42, y, top - 1, 0.2, P, trim, 0, { under: false }); for (let i = 0; i < 4; i++) w.block(m, s - 0.42, s + 0.42, eave - 0.6 + i * 0.75, eave + 0.2 + i * 0.75, 0.35 + i * 0.34, P, shade(trim, 0.94 + (i % 2) * 0.05)); if (balls) { const [a, , c] = w.at(s, 0, 1); m.beam([a, top, c], [a, top + 0.9, c], 0.85, P, trim); m.cylinder(a, c, top + 0.9, top + 1.35, 0.16, 0.16, 6, P, trim); m.cylinder(a, c, top + 1.35, top + 1.75, 0.2, 0.42, 8, P, trim, { cap: false }); m.cylinder(a, c, top + 1.75, top + 2.25, 0.42, 0.12, 8, P, trim); } };
@@ -58,7 +59,10 @@ function store(t, b, rnd) {
     m.beam([a[0], a[1], a[2]], p, 0.3, P, shade(trim, 0.95), 0.34); m.beam(c, p, 0.3, P, shade(trim, 0.95), 0.34);
     // fluted quarter-rounds each side of the name
     for (const [c, a0] of [[c1 + 0.05, 0], [c0 - 0.05, Math.PI / 2]]) for (let i = 0; i < 7; i++) { const q = (k, r) => { const a = a0 + (k / 7) * (Math.PI / 2); return south.at(c + Math.cos(a) * r, top + Math.sin(a) * r, 0.42); }, tri = [south.at(c, top, 0.42), q(i, 1.75), q(i + 1, 1.75)], uv = [[0, 0], [1, 0], [1, 1]]; m.face(tri, uv, P, shade(trim, i % 2 ? 0.98 : 0.78)); m.face(tri.slice().reverse(), uv, P, shade(trim, 0.8)); } }
-  if (t.signs) { t.signs.board(m, south, c0 + 0.5, c1 - 0.5, top + 0.75, top + 2.35, pb + 0.95, 'MEWING & ISAAK', null, 'metal'); t.signs.board(m, south, wide / 2 - 1.35, wide / 2 + 1.35, top + 3.42, top + 4.35, pb + 1.24, '1893', null, 'metal'); }
+  if (t.signs) {
+    t.signs.board(m, south, c0 + 0.5, c1 - 0.5, top + 0.75, top + 2.35, pb + 0.95, 'MEWING & ISAAK', null, 'metal');
+    t.signs.board(m, south, wide / 2 - 1.35, wide / 2 + 1.35, top + 3.42, top + 4.35, pb + 1.24, t.looks[b.id].inscription, null, 'metal');
+  }
   // shopfront: 4½ ft window, 8 ft recessed entrance, 4½ ft window (distances from the east corner)
   const E = (s) => wide - s, sill = y + 2.5, head = y + 9.7, inset = 4.2;
   const light = (w, a, c, off) => { const frame = (s0, s1, p, q, d = 0.08) => w.block(m, s0, s1, p, q, d, P, dark, off, { under: false }); goods(w, a, c, sill, head, off); goods(w, a, c, head + 0.35, shopTop, off, [0.05, 0.05, 0.45, 0.2], 1.35); frame(a, c, head, head + 0.35); frame(a, c, sill - 0.12, sill + 0.12); for (const s of [a, (a + c) / 2, c]) frame(s - 0.08, s + 0.08, sill, shopTop); for (const s of [head + 0.55, shopTop - 0.3]) w.quad(m, a, c, s, s + 0.16, off + 0.05, P, rgb(0x8d5a34)); w.block(m, a, c, y, sill, 0.05, P, shade(trim, 0.82), off, { under: false }); w.quad(m, a + 0.3, c - 0.3, y + 0.5, sill - 0.45, off + 0.08, P, shade(trim, 0.72)); };
@@ -95,7 +99,7 @@ function store(t, b, rnd) {
     if (t.signs && year < 1910) t.signs.board(m, east, s1 + 0.4, s1 + 12, y2 + 1, y2 + 2.6, o1 + 0.34, 'ROCK ISLAND PLOWS', null, 'plow'); }
   chimney(m, x0 + 4, z0 + 17, top - 3, top + 2.4, 1.8); t.smoke.push({ x: x0 + 4, y: top + 2.6, z: z0 + 17, size: 1, id: t.index });
   // later additions and the shed at the back keep the general rules
-  const look = { ...t.look(b, main, rnd), wall: W, wallColor: metal, trim, masonry: false, door: dark, roof: L.tin, roofColor: [0.9, 0.9, 0.88], flat: true }, info = { b, look, face: [0, 1], main, lv: { ...lv }, rnd, top: y + 14 };
+  const look = { ...t.look(b, main, rnd), wall: W, wallColor: metal, trim, masonry: false, door: dark, roof: covering, roofColor: [0.9, 0.9, 0.88], flat: true }, info = { b, look, face: [0, 1], main, lv: { ...lv }, rnd, top: y + 14 };
   b._main = main; b._face = [0, 1];
   for (const p of parts) {
     if (p === main) continue;

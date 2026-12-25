@@ -6,46 +6,65 @@
       "year": 1893,
       "label": "November 1893",
       "headline": "Six years after the first train",
-      "text": "The map shows 15 saloons and 20 granaries, and the new hardware store of Mewing & Isaak at Main and Second. The surveyor stopped at Third Street. Empty ground west of it only means that nobody mapped it.",
+      "text": "Find the hardware store on Main. Across town, 20 granaries and 15 saloons appear in the tracing. On Pfeffer the survey stops at Third Street. People could have lived farther west.",
       "people": "552 people lived here at the census of 1890.",
-      "weather": "No record survives from Eureka itself. Aberdeen, Ashley and Huron all report a dry November, mild at first and near zero by the 30th, so the prairie is bare and brown.",
-      "sources": ["map-1893", "census-1910", "noaa"]
+      "weather": "The November scene imagines a dry, cold day with bare grass.",
+      "sources": [
+        "map-1893",
+        "census-1910",
+        "city-history"
+      ]
     },
     {
       "year": 1898,
       "label": "October 1898",
       "headline": "Wheat town at the end of the line",
-      "text": "Farmers haul wheat from as far as 65 miles away, because the railway goes no farther. The water tower is new since 1893. This map also reaches farther west than the first one, so the school, the German Lutheran church and the house on Gottlieb Isaak’s lot appear for the first time. They may already have been there in 1893.",
+      "text": "Farmers haul wheat as far as 65 miles to reach the railway. Compare the granaries along Market with the water tower on Main. The survey now reaches farther west on Pfeffer, bringing the school and the house on Gottlieb Isaak’s lot into view.",
       "people": "961 people lived here at the census of 1900.",
-      "weather": "Eureka's own weather records: a dry October with a trace of snow on the 18th, highs in the 30s that week and 70 °F by the 31st. The prairie grass has cured to gold.",
-      "sources": ["map-1898", "miller-1900", "census-1910", "noaa"]
+      "weather": "The golden grass suggests a dry autumn afternoon at harvest time.",
+      "sources": [
+        "map-1898",
+        "miller-1900",
+        "census-1910"
+      ]
     },
     {
       "year": 1904,
       "label": "February 1904",
-      "headline": "After the railway moved on",
-      "text": "The track was carried on north in 1902, and wheat no longer had to come here. This map covers the same ground as the one of 1898 with 101 fewer buildings on it. There are 4 granaries where there had been 18.",
+      "headline": "The railway goes north",
+      "text": "The railway extended north in 1902. Farmers could take wheat to other stations. Compare Market Street in 1898 and 1904. The tracings show 4 granaries where the earlier survey showed 18.",
       "people": "961 people lived here at the census of 1900.",
-      "weather": "No February record survives from Eureka. Ashley, 22 miles away, had three snowfalls that month, and Ipswich and Huron measured 3 to 5 inches on the ground.",
-      "sources": ["map-1904", "city-history", "census-1910", "noaa"]
+      "weather": "The snow suggests a South Dakota winter. The survey gives only the month.",
+      "sources": [
+        "map-1904",
+        "city-history",
+        "census-1910",
+        "map-1898"
+      ]
     },
     {
       "year": 1913,
       "label": "December 1913",
-      "headline": "Brick, electric light and a college",
-      "text": "Main and Market have brick banks and shops, the school is a brick building with a tower, and a Lutheran college stands east of the tracks. The Isaak store has doubled its front. The streets are still dirt.",
+      "headline": "A wider storefront on Main",
+      "text": "The Isaak store now has a second shop front. Look for brick banks, a school tower and a college east of the tracks. The town has an electric plant, though the streets are still unpaved and without public lights.",
       "people": "961 people lived here at the census of 1910.",
-      "weather": "Eureka's own weather records: an inch of snow on 2 December, melted by the 4th, then a bare and mostly dry month.",
-      "sources": ["map-1913", "census-1910", "noaa"]
+      "weather": "This view imagines a December afternoon between snowfalls.",
+      "sources": [
+        "map-1913",
+        "census-1910"
+      ]
     },
     {
       "year": 1921,
       "label": "June 1921",
-      "headline": "The motor car arrives",
-      "text": "The map marks 67 private auto houses, four garages and a repair shop. A round reservoir has replaced the water tower, and there is a light and power company on Main Street east. The store at Main and Second is now marked “Variety”.",
+      "headline": "A garage behind the store",
+      "text": "The survey labels the Isaak store “Variety” and shows a building for a car behind it. The tracing includes 67 private auto houses. A round reservoir stands near the old water tower site. Parts of sheet 1 carry June 1939 corrections.",
       "people": "1,200 people lived here at the census of 1920.",
-      "weather": "Eureka's own weather records: a warm June with highs from 62 to 103 °F and light rain.",
-      "sources": ["map-1921", "census-1940", "noaa"]
+      "weather": "The green fields and leafy trees suggest early summer.",
+      "sources": [
+        "map-1921",
+        "census-1940"
+      ]
     }
   ]
 }

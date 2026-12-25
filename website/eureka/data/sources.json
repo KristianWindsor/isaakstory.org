@@ -12,6 +12,7 @@
     "deeds": { "title": "McPherson County deeds of the Isaak family, 1891–1942", "repo": "research/sources/dakota/mcpherson-county-isaak-deeds-1891-1942.md" },
     "photo-store": { "title": "Photograph of the hardware store", "note": "Eureka Pioneer Museum, no. 70", "url": "https://digitalcollections.northern.edu/digital/collection/Eureka/id/70" },
     "photo-market": { "title": "Photograph of the wheat market, 1892", "note": "Eureka Pioneer Museum, no. 768", "url": "https://digitalcollections.northern.edu/digital/collection/Eureka/id/768" },
+    "gallery": { "title": "Isaak family photo gallery", "url": "https://isaakstory.org/photo-gallery" },
     "photo-band": { "title": "Photograph of the Eureka band, 1922", "note": "Eureka Pioneer Museum, no. 771", "url": "https://digitalcollections.northern.edu/digital/collection/Eureka/id/771" },
     "memoir": { "title": "Gottlieb Isaak’s autobiography, 1914", "repo": "research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md" },
     "wedding": { "title": "Golden wedding of Gottlieb and Louise Isaak", "note": "Die Eureka Post, 21 December 1904", "repo": "research/sources/dakota/gottlieb-isaak-golden-wedding-1904.md" },
@@ -22,7 +23,7 @@
     "sale-1909": { "title": "David Isaak’s sale advertisement", "note": "Die Eureka Post, 28 October 1909", "repo": "research/sources/dakota/newspapers/die-eureka-post-1909-10-28.md" },
     "gottlieb-obituary": { "title": "Obituary of Gottlieb Isaak, 1921", "repo": "research/sources/dakota/gottlieb-isaak-1834-1921-obituary.md" },
     "louise-obituary": { "title": "Obituary of Louise Isaak, 1905", "repo": "research/sources/dakota/louise-schulz-isaak-1838-1905-obituary.md" },
-    "store-memoir": { "title": "“Grandfather Isaak’s General Store”", "note": "a granddaughter’s memoir", "repo": "research/sources/dakota/grandfather-isaaks-general-store.md" },
+    "watkins": { "title": "Die Eureka Post, 21 December 1904, David Isaak’s advertisement", "repo": "research/sources/dakota/newspapers/die-eureka-post-1904-12-21.md" },
     "census-1900-david": { "title": "1900 census, sheet 6A, dwellings 108 and 110", "url": "https://archive.org/details/12thcensusofpopu1552unit/page/n91/mode/1up" },
     "census-1900-gottlieb": { "title": "1900 census, sheet 5A, dwelling 88", "url": "https://archive.org/details/12thcensusofpopu1552unit/page/n89/mode/1up" },
     "census-1900-solomon": { "title": "1900 census, sheet 10A, dwelling 201", "url": "https://archive.org/details/12thcensusofpopu1552unit/page/n99/mode/1up" },
@@ -33,8 +34,7 @@
     "robinson": { "title": "Doane Robinson, History of South Dakota (1904), pp. 1782–83", "url": "https://archive.org/details/historyofsouthda02robi/page/1782/mode/1up" },
     "city-history": { "title": "City of Eureka, “From the Beginning”", "url": "https://www.eurekasd.com/our-community" },
     "city-churches": { "title": "City of Eureka, churches", "url": "https://www.eurekasd.com/city-of-eureka/services/churches-and-church-info" },
-    "college": { "title": "Eureka Lutheran College", "note": "Wartburg College Archives", "url": "https://knightguides.wartburg.edu/collegearchives/history/eureka" },
-    "noaa": { "title": "Daily weather records for Eureka and nearby stations", "note": "NOAA GHCN-Daily", "url": "https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily" },
+    "college": { "title": "Former locations and consolidations", "note": "Wartburg College", "url": "https://www.wartburg.edu/175-years/locations/" },
     "life-1937": { "title": "Life, 2 August 1937, p. 21", "note": "Solomon and Maria Isaak at home, and the elevator row", "url": "https://books.google.com/books?id=o0UEAAAAMBAJ&pg=PA21" }
   }
 }

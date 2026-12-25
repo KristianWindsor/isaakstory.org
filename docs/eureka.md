@@ -1,0 +1,33 @@
+# Editing the Eureka reconstruction
+
+Run `php -S localhost:8000 -t website website/index.php` and open [the town](http://localhost:8000/eureka/). Start with the [research dossier](../research/dossiers/places/eureka-south-dakota.md#reconstructing-the-town), [Sanborn sheets](../research/sources/dakota/eureka-sanborn-fire-insurance-maps-1893-1921.md) and [town plats](../research/sources/dakota/eureka-town-plats.md). The dates are snapshots. An outline’s first appearance could reflect a newly mapped block.
+
+## Change a place
+
+Visitors can bookmark a named place by year, for example [the store in October 1898](http://localhost:8000/eureka/#1898/store). Keep place IDs stable when editing a title.
+
+The editable files are in [website/eureka/data](../website/eureka/data/). To change a house, locate its entry in `places.json` and follow the year’s building ID into the survey file. For example, in October 1898 Gottlieb’s lot is linked to `pfeffer-408` on sheet 2. November 1893 has no such link. Keep that gap unless you find evidence for it.
+
+- `surveys.json` orders the surveys, sets the initial date and supplies the timeline text. Each year has an independent file of plans, railway lines, features, coverage and sheet alignments.
+- `places.json` links stories to buildings by year. `spot` locates an area or a site beyond coverage. `always` lists years to mark a place without a building, such as the market. `pins` can override the short label by year. `certainty` describes the link to the family. A deed to a parcel alone need not identify a particular occupant. Use `years` for dated details and `model` for specific assumptions.
+- Cite sources by key in `sources.json` with either a URL or a path from the repository root. Give photographs alt text, a caption and a credit. An optional `years` list limits when an image is shown. Check publication rights first.
+- `town.json` holds the street grid, alleys and park. `since` is the first survey using a segment in the model. `today` is an approximate modern alignment. `terrain.json` uses smoothed modern USGS elevation data from Terrain Tiles. The model infers fields, wheel tracks, trees, traffic, weather and lighting.
+- `looks.json` specifies individual visual decisions, with reasons. The renderer supplies period finishes and a small set of custom structures, including the store in [landmarks.js](../website/eureka/js/landmarks.js).
+
+## Read a plan
+
+Plan points are feet east and south of the centre of Main and Second. In 3D these become X and Z, with Y up. At Second, the north edge of 100-foot Main is at −50 and the west edge of 66-foot Second at −33. Check against the plats, especially across the railroad and where the grid shifts.
+
+A `building` has a stable `id`, a descriptive `use`, a rendering `kind`, optional map `address` and `faces`, and a list of `parts`. Sanborn numbers can change. Matching IDs across surveys are working associations, without proof of continuity. The tracings simplify edges, align nearby walls and sometimes reuse a matching plan. Decimal coordinates support drawing and do not indicate survey precision.
+
+Each part has a polygon (`poly`) without a repeated endpoint. Keep projections and porches separate when the map distinguishes them. Use `storeys` for the large numeral, `height` for a printed dimension in feet and `height_from: [year, feet]` for a height borrowed from a comparable plan. The renderer estimates missing heights. Check `note` on elevators where the drawing departs from a printed height. `eaves` and `tower.top` are separate levels.
+
+The default wall and roof readings are frame and shingle. Other wall codes are `iron`, `brick`, `stone`, `concrete` and `tile`. Iron can mean cladding. Roof code `metal` retains the open circle’s slate-or-tin ambiguity in the guide. The model uses tin. `composition` represents a dot. Check the edition’s own key and distinguish an X across a stable from a small roof symbol.
+
+## Compare with the original
+
+The Map button loads the preserved quarter-size JPEGs on demand. Each entry in `sheets` clips to an `area` in town feet. Read `turned` as clockwise degrees, then apply `px_to_ft` to **full-size** rotated pixel coordinates. For coefficients `[a,b,c,d,e,f]`, east is `a·u + b·v + c` and south is `d·u + e·v + f`. Each inset has its own placement. The first matching area wins. Where present, `rms_ft` describes a fit at control points. The linear overlay can differ from the adjusted outlines by several feet.
+
+`coverage` marks the approximate limits of detailed plans, independently of the paper edges. Sheet 1 of 1921 includes corrections dated June 1939. Keep `read_through_1939_patch` on tentative readings beneath the paper and `revised_inset` on the separate campus group. The map view displays the later paper intact.
+
+Run `scripts/check.sh` after an edit. Also open the changed site in both views, switch dates with the panel open and test a narrow touchscreen layout. Verify map alignment, legible labels, source links and a clear street-level approach.
