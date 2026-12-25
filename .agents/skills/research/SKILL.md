@@ -1,13 +1,11 @@
 ---
 name: research
-description: "Research the Isaak family's history and its wider context. Use for research sessions, reports, focused investigations, finding sources, chapter research, transcription, translation and preservation. Research assignments extend a tracked working dossier in research/dossiers/. Ordinary questions stay in chat."
+description: "Research the Isaak family's history and its wider context. Use for historical questions, investigations, source searches, research sessions, dossiers, chapter research, transcription and translation. Answer in chat by default."
 ---
 
 # Research
 
-Read these files in full, one at a time, from the task's worktree.
+Follow the [evidence rules](../../../research/AGENTS.md#using-the-research-evidence-rules) and [choose the deliverable](../../../research/PROCEDURE.md#1-decide-what-to-deliver) before starting a worktree.
 
-1. [Evidence and source rules](../../../research/AGENTS.md)
-2. [Shared research procedure](../../../research/PROCEDURE.md)
-
-For a research assignment, find existing dossiers first. Check the underlying records, update the relevant findings in place and leave a clear next step. Follow the procedure's separate instructions for an explicit request to preserve a source.
+- Answer quick questions from relevant dossier sections and existing records. For investigations and source searches, look further as needed. Both end with a cited answer in chat.
+- For an explicit research session, request to document findings or source preservation task, read [the source guide](../../../research/AGENTS.md) and [the procedure](../../../research/PROCEDURE.md) in full, one at a time. Update the relevant dossier in place or follow the source-only instructions. Respect any limits on delivery.

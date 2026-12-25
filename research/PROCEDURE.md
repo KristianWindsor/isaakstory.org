@@ -1,21 +1,22 @@
 # Research procedure
 
-Read [the evidence and source rules](AGENTS.md) first. Paths in commands start at the repository root.
+Apply the [evidence rules](AGENTS.md#using-the-research-evidence-rules) throughout. Paths in commands start at the repository root.
 
 A **dossier** is the working memory for a subject. A researcher starting with a fresh context should be able to find the strongest evidence, understand how we reached a conclusion and continue an unfinished search. Keep the opening short. The rest can run as long as the research warrants. Rough notes, tables, calculations and partial answers are welcome. Put the same care into citations and uncertainty throughout.
 
 ## 1. Decide what to deliver
 
-| Request | Default result |
+| Request | What to do |
 |---|---|
-| “Research Gottlieb Isaak.” “Write a report on Hebron.” | Create or update the subject's tracked dossier. |
-| “Can you investigate how the family got to Hebron?” | Add the investigation to the most relevant dossier. Start a focused one if needed. |
-| “Find sources on Sofiental.” | Record the findings, annotated sources and leads in a dossier. Select sources for preservation separately. |
-| “Prepare the research for Chapter 11.” | Save the historical findings in a subject dossier, creating one if needed. Keep [chapter planning](#8-chapter-work) private. |
-| “Transcribe this obituary.” “Translate these pages.” | Deliver the requested [source files](#6-preserve-selected-sources). No separate dossier is needed for transcription or translation alone. |
-| “When did Gottlieb die?” Brainstorming or reviewing existing work | Answer in chat. Leave files alone. |
+| **Quick question** · “What do we know about Gottlieb’s journey to Hebron?” | Read the relevant dossier sections and check cited passages as needed. If there's no dossier, look in the existing records. Answer briefly in chat with the evidence and any gaps. Stop there. |
+| **Investigation** · “Can you investigate whether he went by train?” “Find sources on Sofiental.” | Start with the collection and search outside it as needed. Use the relevant parts of sections 2–4 to answer the question. Report findings, citations and uncertainty in chat. |
+| **Research session** · “Run a research session on the journey to Hebron.” “Update Gottlieb’s dossier.” | Follow the [repository workflow](../AGENTS.md#workflow) and sections 2–7 below. Create or extend the tracked subject dossier. For a chapter session, see [chapter work](#8-chapter-work). |
 
-Follow the requested scope. An explicit research assignment counts even when phrased as a question. A simple lookup stays read-only even if it takes some searching. Honor narrower instructions such as “just tell me” or “local only.” Draft or revise the novel only when asked.
+For both chat cases, skip the worktree, file changes and PR. “Research Gottlieb” and “Write a report on Hebron” also stay in chat unless the user asks for a research session or for the work to be saved. Finding an important record or spending more time on a question never changes that choice. The user’s [delivery limits](../AGENTS.md#workflow) always take precedence.
+
+**“Let’s document these findings”** starts the dossier workflow from the work already done. Reuse the search history and sources, check any unverified claims against the records and fill gaps as needed. Avoid repeating completed searches.
+
+**Source preservation alone.** For “Add a transcription of this obituary to the collection” or “Save a translation of these pages,” follow the repository workflow and [sections 6–7](#6-preserve-selected-sources) for just the requested source files. If the user only asks what a passage says, answer in chat.
 
 ## 2. Pick up existing work
 
@@ -153,13 +154,15 @@ Apply the [root review workflow](../AGENTS.md#workflow) to the requested files. 
 
 **Delivery**
 
-Submit the verified, shareable changes together in one PR. Keep the research findings and source inventory in the dossier. Summarize discoveries, changed conclusions, unresolved issues and access needs in the review guide. For preservation alone, submit just the source changes and rank the sources added or updated in the review guide with their contributions, limits and any blocked or rejected leads. Include the image review table when applicable.
+Unless the user limited delivery, submit the verified, shareable changes together in one PR. Keep the research findings and source inventory in the dossier. Summarize discoveries, changed conclusions, unresolved issues and access needs in the review guide. For preservation alone, submit just the source changes and rank the sources added or updated in the review guide with their contributions, limits and any blocked or rejected leads. Include the image review table when applicable.
 
 Everything pushed or posted is public, including earlier commits. Keep sensitive information and restricted material out of the entire history. Dossiers under `research/` are outside the website.
 
 ## 8. Chapter work
 
-When preparing chapter research, create or update the relevant **tracked subject dossier** using the same procedure. Preserve verified historical context, including details such as distances, prices, weather and procedures. Distinguish regional conditions from documented family experiences. Skim published chapters only for narrative context.
+Apply the same [choice of deliverable](#1-decide-what-to-deliver) to chapters. Answer chapter questions and fact-checks in chat by default. Draft or revise the novel only when asked.
+
+For a chapter research session, create or update the relevant **tracked subject dossier**. Preserve verified historical context, including details such as distances, prices, weather and procedures. Distinguish regional conditions from documented family experiences. Skim published chapters only for narrative context.
 
 Keep scene choices, plot ideas and other writing notes in the private, ignored `research/chapterNN-<topic>-research-dossier.md`. Open such a file only if the user names it, asks for that chapter's preparation or invokes a skill pointing to it. This grants the corresponding exception under the [root rules](../AGENTS.md#git-ignored-files-dont-read-them). Treat any historical claims there as leads. Verify them independently before recording findings in a tracked dossier. Never cite, quote or mention private notes in public work.
 
