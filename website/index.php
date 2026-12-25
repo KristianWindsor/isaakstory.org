@@ -5,7 +5,7 @@ if (is_file(__DIR__ . $uri)) {
     return false;
 }
 
-$storyDir = __DIR__ . '/story/';
+$novelDir = __DIR__ . '/novel/';
 $imgDir   = __DIR__ . '/img/';
 $slug     = trim($uri, '/');
 
@@ -14,13 +14,19 @@ if ($uri === '/novel') {
     exit;
 }
 
-$files = glob($storyDir . 'chapter*.md');
+$files = glob($novelDir . 'chapter*.md');
 usort($files, function ($a, $b) {
     preg_match('/(\d+)/', basename($a), $ma);
     preg_match('/(\d+)/', basename($b), $mb);
     return (int) $ma[1] - (int) $mb[1];
 });
 $chapters = array_map(fn($f) => basename($f, '.md'), $files);
+
+// Keep direct links to the original Markdown files working.
+if (preg_match('~^story/([^/]+)\.md$~', $slug, $match) && in_array($match[1], $chapters, true)) {
+    header('Location: /novel/' . $match[1] . '.md', true, 301);
+    exit;
+}
 
 $redirects = require __DIR__ . '/redirects.php';
 if (array_key_exists($slug, $redirects) && $redirects[$slug] === null) {
@@ -48,7 +54,7 @@ if ($slug === 'photo-gallery') {
 } elseif (preg_match('~^novel/(chapter\d+(?:-[a-z0-9]+)*)$~', $slug, $match) && in_array($match[1], $chapters, true)) {
     $chapter     = $match[1];
     $pageType    = 'chapter';
-    $contentFile = $storyDir . $chapter . '.md';
+    $contentFile = $novelDir . $chapter . '.md';
 }
 
 function chapterInfo(string $file): array {
@@ -86,16 +92,16 @@ $prevChapter = $nextChapter = null;
 $prevTitle   = $nextTitle   = '';
 $pageTitle   = 'IsaakStory.org';
 if ($chapter !== null) {
-    $info      = chapterInfo($storyDir . $chapter . '.md');
+    $info      = chapterInfo($novelDir . $chapter . '.md');
     $pageTitle = $info['title'] . ' | IsaakStory.org';
     $idx = array_search($chapter, $chapters);
     if ($idx > 0) {
         $prevChapter = $chapters[$idx - 1];
-        $prevTitle   = chapterInfo($storyDir . $prevChapter . '.md')['title'];
+        $prevTitle   = chapterInfo($novelDir . $prevChapter . '.md')['title'];
     }
     if ($idx < count($chapters) - 1) {
         $nextChapter = $chapters[$idx + 1];
-        $nextTitle   = chapterInfo($storyDir . $nextChapter . '.md')['title'];
+        $nextTitle   = chapterInfo($novelDir . $nextChapter . '.md')['title'];
     }
 } elseif ($pageType === 'novel') {
     $pageTitle = 'The Novel | IsaakStory.org';
@@ -185,7 +191,7 @@ if ($contentFile !== null) {
     </header>
     <ul>
     <?php foreach ($chapters as $name):
-        $info = chapterInfo($storyDir . $name . '.md');
+        $info = chapterInfo($novelDir . $name . '.md');
     ?>
         <li>
             <a href="/novel/<?= $name ?>">

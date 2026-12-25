@@ -68,10 +68,12 @@ done
 
 # Check the index and both directions of chapter navigation in chapter order.
 previous=''
-for file in $(git ls-files 'website/story/chapter*.md' | sort -V); do
+for file in $(git ls-files 'website/novel/chapter*.md' | sort -V); do
     name=$(basename "$file" .md)
     path=/novel/$name
     check_redirect "$name" "novel/$name"
+    check_redirect "story/$name.md" "novel/$name.md"
+    curl -fsS "$url$path.md" | cmp -s - "$file" || fail "$path.md doesn't serve the original Markdown"
     check_page "$file" "$path"
     [[ $novel == *"href=\"$path\""* ]] || fail "the novel index doesn't link to $path"
     [[ $page == *'href="/novel/"'* ]] || fail "$path doesn't link to the novel index"
@@ -87,7 +89,7 @@ done
 # Each old URL must lead straight to an existing chapter, or be 410 Gone
 php -r 'foreach (require "website/redirects.php" as $old => $new) echo "$old $new\n";' |
 while read -r old new; do
-    [[ -z $new || -f website/story/$new.md ]] || fail "/$old redirects to $new, which doesn't exist"
+    [[ -z $new || -f website/novel/$new.md ]] || fail "/$old redirects to $new, which doesn't exist"
     check_redirect "$old" "${new:+novel/$new}"
 done
 
