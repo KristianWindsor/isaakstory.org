@@ -14,16 +14,16 @@ Dossiers are public in this repository. The website currently publishes the nove
 
 ## Where the records are
 
-Many sources can be consulted directly using the edition, link, page and access instructions in a dossier. We also preserve records of lasting value, especially when reading, transcribing, translating or indexing them took substantial work.
+Many sources can be consulted directly using the edition, link, page and access instructions in a dossier. We also preserve records of lasting value, especially when reading, transcribing, translating or indexing them took substantial work. They live in `sources/`, apart from our own findings.
 
 | Folder | Coverage |
 |---|---|
-| [Poland](poland/) | Family origins through emigration around 1815 |
-| [Bessarabia](bessarabia/) | Settlement and life there, about 1815–1878 |
-| [Dakota and America](dakota/) | Emigration and American life from 1878 onward |
-| [Full texts](full-texts/) | Complete works, including those spanning several periods |
+| [Poland](sources/poland/) | Family origins through emigration around 1815 |
+| [Bessarabia](sources/bessarabia/) | Settlement and life there, about 1815–1878 |
+| [Dakota and America](sources/dakota/) | Emigration and American life from 1878 onward |
+| [Full texts](sources/full-texts/) | Complete works, including those spanning several periods |
 
-Check the front matter for the edition, transcription method, omissions and related versions. A source in one folder may illuminate another period. For instance, [Gottlieb's autobiography](dakota/gottlieb-isaak-1834-1921-autobiography.md) also describes village life in Bessarabia.
+Check the front matter for the edition, transcription method, omissions and related versions. A source in one folder may illuminate another period. For instance, [Gottlieb's autobiography](sources/dakota/gottlieb-isaak-1834-1921-autobiography.md) also describes village life in Bessarabia.
 
 For the next investigation, see the [procedure](PROCEDURE.md), [dossier template](templates/dossier.md), [fictional example](templates/dossier-example.md) and [source preparation rules](AGENTS.md).
 
