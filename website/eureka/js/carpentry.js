@@ -1,0 +1,163 @@
+// Reusable pieces of a building: roofs, windows, doors, porches, shopfronts.
+// Everything here is reconstruction; the surveys give plan, storeys, wall and roof covering only.
+import { LAYER, Frame, Wall, walls, clockwise, bounds, shade, rgb, clamp } from './kit.js';
+
+const L = LAYER;
+export const GLASS = { curtains: [0, 0.5], shade: [0.5, 0.5], dark: [0, 0], goods: [0.5, 0] }; // quarter of the window texture
+
+/** Roof slab: top corners anticlockwise from above, eave edge first. `uv` runs across and up the slope. */
+function slab(m, a, b, c, d, layer, color, { thick = 0.32, edge = shade(color, 0.8), soffit = [0.55, 0.52, 0.47], uv = null } = {}) {
+  const run = Math.hypot(b[0] - a[0], b[2] - a[2]), up = Math.hypot(d[0] - a[0], d[1] - a[1], d[2] - a[2]);
+  const off = uv || Math.abs(a[0] * 0.37 + a[2] * 0.73) % 8;
+  // shared texture orientation: v grows up the slope
+  const at = (p) => { const s = ((p[0] - a[0]) * (b[0] - a[0]) + (p[2] - a[2]) * (b[2] - a[2])) / (run || 1); return [off + s, Math.hypot(p[0] - (a[0] + (b[0] - a[0]) * s / run), p[1] - a[1], p[2] - (a[2] + (b[2] - a[2]) * s / run))]; };
+  m.face([a, b, c, d], [a, b, c, d].map(at), layer, color, 1);
+  const low = (p) => [p[0], p[1] - thick, p[2]], A = low(a), B = low(b), C = low(c), D = low(d);
+  m.face([D, C, B, A], [[0, up], [run, up], [run, 0], [0, 0]], L.paint, soffit, 0.55);
+  m.face([A, B, b, a], [[0, 0], [run, 0], [run, thick], [0, thick]], L.paint, edge, 0.95);
+  m.face([B, C, c, b], [[0, 0], [up, 0], [up, thick], [0, thick]], L.paint, edge, 0.95);
+  m.face([D, A, a, d], [[0, 0], [up, 0], [up, thick], [0, thick]], L.paint, edge, 0.95);
+}
+
+/** Pitched roof over a plan rectangle. `along` is the ridge direction in the frame ('u' or 'v'). Returns the ridge height. */
+export function gable(m, f, r, y, along, pitch, look, { over = 1, rake = 0.75, ends = [true, true], cut = [0, 0] } = {}) {
+  let [u0, v0, u1, v1] = r;
+  const swap = along === 'v', P = (a, h, b) => { const q = swap ? f.from(b, a) : f.from(a, b); return [q[0], h, q[1]]; };
+  if (swap) [u0, v0, u1, v1] = [v0, u0, v1, u1];
+  const half = (v1 - v0) / 2, mid = (v0 + v1) / 2, top = y + half * pitch, low = y - over * pitch;
+  const a = u0 - rake + cut[0], b = u1 + rake - cut[1];
+  const flip = swap; // the mirrored frame reverses winding
+  const S = (...p) => (flip ? slab(m, p[1], p[0], p[3], p[2], look.roof, look.roofColor, look) : slab(m, p[0], p[1], p[2], p[3], look.roof, look.roofColor, look));
+  S(P(a, low, v1 + over), P(b, low, v1 + over), P(b, top, mid), P(a, top, mid));
+  S(P(b, low, v0 - over), P(a, low, v0 - over), P(a, top, mid), P(b, top, mid));
+  const tri = (u, sign) => {
+    const p = [P(u, y, sign > 0 ? v1 : v0), P(u, y, sign > 0 ? v0 : v1), P(u, top - 0.05, mid)], w = v1 - v0;
+    const q = flip ? [p[1], p[0], p[2]] : p;
+    m.face(q, [[0, y], [w, y], [w / 2, top]], look.gable ?? look.wall, look.gableColor ?? look.wallColor, 1);
+    if (look.barge) { // verge boards
+      const e = sign > 0 ? rake - 0.12 - cut[1] : -(rake - 0.12 - cut[0]);
+      for (const vv of [v0 - over, v1 + over]) m.beam(P(u + e, low - 0.35, vv), P(u + e, top - 0.35, mid), 0.14, L.paint, look.trim, 0.62);
+    }
+  };
+  if (ends[0]) tri(u0, -1);
+  if (ends[1]) tri(u1, 1);
+  if (look.ridge !== false) m.beam(P(a, top + 0.06, mid), P(b, top + 0.06, mid), 0.34, L.paint, shade(look.roofColor, 0.72), 0.16);
+  return top;
+}
+
+export function hip(m, f, r, y, pitch, look, { over = 1.2, deck = 0 } = {}) {
+  const [u0, v0, u1, v1] = [r[0] - over, r[1] - over, r[2] + over, r[3] + over], low = y - over * pitch;
+  const half = Math.min(u1 - u0, v1 - v0) / 2 - deck, top = low + half * pitch, i = half;
+  const P = (u, v, h) => { const q = f.from(u, v); return [q[0], h, q[1]]; };
+  const A = P(u0, v0, low), B = P(u1, v0, low), C = P(u1, v1, low), D = P(u0, v1, low);
+  const a = P(u0 + i, v0 + i, top), b = P(u1 - i, v0 + i, top), c = P(u1 - i, v1 - i, top), d = P(u0 + i, v1 - i, top);
+  const F = (p, q, s, t) => slab(m, p, q, s, t, look.roof, look.roofColor, look);
+  F(D, C, c, d); F(C, B, b, c); F(B, A, a, b); F(A, D, d, a);
+  if (u1 - u0 - 2 * i > 0.3 && v1 - v0 - 2 * i > 0.3) m.face([d, c, b, a], [d, c, b, a].map((p) => [p[0], p[2]]), look.deck ?? L.composition, [0.9, 0.9, 0.9]);
+  return top;
+}
+
+/** Lean-to roof falling away from `side` ('u-','u+','v-','v+': the high edge). */
+export function leanTo(m, f, r, high, side, pitch, look, { over = 0.8, minLow = 0 } = {}) {
+  let [u0, v0, u1, v1] = r;
+  const depth = side[0] === 'u' ? u1 - u0 : v1 - v0, low = Math.max(high - (depth + over) * pitch, minLow), k = (high - low) / (depth + over);
+  const P = (u, v, h) => { const q = f.from(u, v); return [q[0], h, q[1]]; };
+  const o = 0.55;
+  let c;
+  if (side === 'v-') c = [P(u0 - o, v1 + over, low), P(u1 + o, v1 + over, low), P(u1 + o, v0, high), P(u0 - o, v0, high)];
+  if (side === 'v+') c = [P(u1 + o, v0 - over, low), P(u0 - o, v0 - over, low), P(u0 - o, v1, high), P(u1 + o, v1, high)];
+  if (side === 'u-') c = [P(u1 + over, v1 + o, low), P(u1 + over, v0 - o, low), P(u0, v0 - o, high), P(u0, v1 + o, high)];
+  if (side === 'u+') c = [P(u0 - over, v0 - o, low), P(u0 - over, v1 + o, low), P(u1, v1 + o, high), P(u1, v0 - o, high)];
+  slab(m, ...c, look.roof, look.roofColor, look);
+  // wall wedges that close the ends under the slope; the lower wall stops at `eave`
+  const eave = high - depth * k;
+  const w = (p, q, t) => m.face([p, q, t], [[0, eave], [depth, eave], [depth, high]], look.wall, look.wallColor);
+  if (side === 'v-') { w(P(u1, v1, eave), P(u1, v0, eave), P(u1, v0, high - 0.05)); w(P(u0, v0, eave), P(u0, v1, eave), P(u0, v0, high - 0.05)); }
+  if (side === 'v+') { w(P(u1, v1, eave), P(u1, v0, eave), P(u1, v1, high - 0.05)); w(P(u0, v0, eave), P(u0, v1, eave), P(u0, v1, high - 0.05)); }
+  if (side === 'u-') { w(P(u0, v1, eave), P(u1, v1, eave), P(u0, v1, high - 0.05)); w(P(u1, v0, eave), P(u0, v0, eave), P(u0, v0, high - 0.05)); }
+  if (side === 'u+') { w(P(u0, v1, eave), P(u1, v1, eave), P(u1, v1, high - 0.05)); w(P(u1, v0, eave), P(u0, v0, eave), P(u1, v0, high - 0.05)); }
+  return eave;
+}
+
+/** Double-hung window with casing, sill, meeting rail and glazing bars. */
+export function sash(m, w, s, y, wide, high, { trim, bars = 2, glass = 'curtains', hood = false, off = 0, frame = trim, plain = false } = {}) {
+  const a = s - wide / 2, b = s + wide / 2, t = y + high, [gu, gv] = GLASS[glass];
+  w.quad(m, a, b, y, t, off + 0.03, L.window, [1, 1, 1], 1, [[gu, gv], [gu + 0.5, gv], [gu + 0.5, gv + 0.5], [gu, gv + 0.5]].map(([p, q]) => [p * 8, q * 8]));
+  const e = off + 0.06, q = (s0, s1, y0, y1, o = e, c = frame) => w.quad(m, s0, s1, y0, y1, o, L.paint, c);
+  q(a, b, y + high * 0.485, y + high * 0.525);
+  if (bars > 1) { q(s - 0.05, s + 0.05, y, t); }
+  if (bars > 2) { q(a, b, y + high * 0.24, y + high * 0.265); q(a, b, y + high * 0.74, y + high * 0.765); }
+  q(a, a + 0.12, y, t); q(b - 0.12, b, y, t); q(a, b, t - 0.13, t); q(a, b, y, y + 0.17);
+  if (plain) return;
+  const c = 0.36, d = 0.13;
+  w.block(m, a - c, a, y - 0.05, t, d, L.paint, trim, off, { under: false });
+  w.block(m, b, b + c, y - 0.05, t, d, L.paint, trim, off, { under: false });
+  w.block(m, a - c - 0.08, b + c + 0.08, t, t + 0.46, d + 0.05, L.paint, trim, off);
+  w.block(m, a - c - 0.12, b + c + 0.12, y - 0.24, y - 0.02, d + 0.16, L.paint, trim, off);
+  if (hood) { w.block(m, a - c - 0.25, b + c + 0.25, t + 0.46, t + 0.72, 0.62, L.paint, trim, off); }
+}
+
+export function door(m, w, s, y, wide, high, { trim, color = rgb(0x5a3d2b), light = true, transom = 0, off = 0, double = false } = {}) {
+  const a = s - wide / 2, b = s + wide / 2, t = y + high;
+  w.quad(m, a, b, y, t, off + 0.04, L.paint, color);
+  const pane = (s0, s1, y0, y1) => w.quad(m, s0, s1, y0, y1, off + 0.07, L.window, [1, 1, 1], 1, [[0.1, 0.1], [0.4, 0.1], [0.4, 0.4], [0.1, 0.4]].map(([p, q]) => [p * 8, q * 8]));
+  const leaf = (s0, s1) => {
+    const g = shade(color, 0.72), i = (s1 - s0) * 0.17;
+    if (light) pane(s0 + i, s1 - i, y + high * 0.46, t - high * 0.08); else w.quad(m, s0 + i, s1 - i, y + high * 0.5, t - high * 0.07, off + 0.055, L.paint, g);
+    w.quad(m, s0 + i, s1 - i, y + high * 0.08, y + high * 0.4, off + 0.055, L.paint, g);
+  };
+  if (double) { leaf(a, s); leaf(s, b); w.quad(m, s - 0.03, s + 0.03, y, t, off + 0.06, L.paint, shade(color, 0.4)); } else leaf(a, b);
+  if (transom) { pane(a, b, t + 0.12, t + transom); }
+  const u = t + (transom || 0), c = 0.36, d = 0.13;
+  w.block(m, a - c, a, y, u, d, L.paint, trim, off, { under: false }); w.block(m, b, b + c, y, u, d, L.paint, trim, off, { under: false });
+  w.block(m, a - c - 0.08, b + c + 0.08, u, u + 0.48, d + 0.05, L.paint, trim, off);
+}
+
+/** Boarded barn or freight door, with strap braces. */
+export function barnDoor(m, w, s, y, wide, high, { color, trim, sliding = false, layer = L.batten, off = 0 } = {}) {
+  const a = s - wide / 2, b = s + wide / 2;
+  w.block(m, a, b, y, y + high, 0.12, layer, color, off, { under: false });
+  const e = off + 0.15, leafs = wide > 6 && !sliding ? [[a, s - 0.04], [s + 0.04, b]] : [[a, b]];
+  for (const [p, q] of leafs) {
+    for (const h of [0.03, 0.47, 0.9]) w.quad(m, p + 0.1, q - 0.1, y + high * h, y + high * h + 0.55, e, L.paint, trim);
+    w.quad(m, p, p + 0.42, y, y + high, e + 0.01, L.paint, trim); w.quad(m, q - 0.42, q, y, y + high, e + 0.01, L.paint, trim);
+  }
+  if (sliding) w.block(m, a - 0.4, b + wide * 0.7, y + high + 0.05, y + high + 0.32, 0.34, L.paint, shade(trim, 0.55), off);
+  else w.block(m, a - 0.3, b + 0.3, y + high, y + high + 0.42, 0.2, L.paint, trim, off);
+}
+
+/** Evenly spaced positions along a wall. */
+export function spaced(len, gap, margin) {
+  const n = Math.max(0, Math.round((len - 2 * margin) / gap) + (len > 2 * margin + 1 ? 1 : 0));
+  if (n <= 0) return len > 5 ? [len / 2] : [];
+  if (n === 1) return [len / 2];
+  const out = []; for (let i = 0; i < n; i++) out.push(margin + ((len - 2 * margin) * i) / (n - 1));
+  return out;
+}
+
+/** Turned porch post with a bracketed head. */
+export function post(m, x, z, y0, y1, color, r = 0.2, plain = false) {
+  if (plain) { m.beam([x, y0, z], [x, y1, z], r * 1.9, L.paint, color); return; }
+  m.beam([x, y0, z], [x, y0 + 1.1, z], r * 2.2, L.paint, color);
+  m.cylinder(x, z, y0 + 1.1, y1 - 1.3, r * 1.05, r * 0.8, 6, L.paint, color, { cap: false });
+  m.beam([x, y1 - 1.3, z], [x, y1, z], r * 2.2, L.paint, color);
+}
+
+export function chimney(m, x, z, y0, y1, w = 1.7, color = [1, 1, 1], angle = 0) {
+  const f = new Frame(angle, x, z), h = w / 2;
+  m.prism(f.rect([-h, -h, h, h]), y0, y1, L.brick, color, { topLayer: L.paint, topColor: [0.12, 0.11, 0.1] });
+  m.prism(f.rect([-h - 0.16, -h - 0.16, h + 0.16, h + 0.16]), y1 - 0.75, y1 - 0.25, L.brick, shade(color, 0.92), { topColor: shade(color, 0.6) });
+}
+
+/** Box cornice with brackets across a wall. */
+export function cornice(m, w, s0, s1, y, h, d, color, { brackets = 3, off = 0, accent = shade(color, 0.86), layer = L.paint } = {}) {
+  w.block(m, s0 - d * 0.7, s1 + d * 0.7, y - h * 0.34, y, d, layer, color, off);
+  w.block(m, s0 - d * 0.45, s1 + d * 0.45, y - h * 0.5, y - h * 0.34, d * 0.72, layer, accent, off);
+  w.block(m, s0, s1, y - h, y - h * 0.86, 0.22, layer, color, off);
+  if (brackets) {
+    const n = Math.max(2, Math.round((s1 - s0) / brackets) + 1);
+    for (let i = 0; i < n; i++) { const s = s0 + 0.35 + ((s1 - s0 - 0.7) * i) / (n - 1); w.block(m, s - 0.17, s + 0.17, y - h * 0.94, y - h * 0.48, d * 0.52, layer, accent, off); }
+  }
+}
+
+export { Frame, Wall, walls, clockwise, bounds, clamp };
