@@ -27,7 +27,13 @@ export class Life extends THREE.Group {
     // of the traffic these are illustrative, independent of the traced plans.
     this.put(survey.year >= 1913 ? 'auto' : 'saddle', -55, -31, Math.cos(.105), Math.sin(.105), { color: 0x995435 });
     this.put('saddle', 63, 31, -1, 0, { color: 0x75422c });
-    this.market(day); this.streets(day); this.railway(day); this.crowd(day); this.traffic(day, town);
+    this.market(day, town.wheatYard); this.streets(day); this.railway(day); this.crowd(day); this.traffic(day, town);
+    if (town.looks['main-310'].hardwareInterior.includes(survey.year)) {
+      // The group down the aisle in Museum 328. These figures are illustrative.
+      for (const [x, z, color] of [[-50.5, -73, 0x856850], [-48, -77, 0x3c3532], [-46, -81, 0x595656]]) {
+        this.put('man', x, z, 0, 1, { force: true, color, lift: .9 });
+      }
+    }
     const extra = new Mesher(12000); this.poles(extra, survey, town); this.trees(extra, town); if (extra.m) { const mesh = new THREE.Mesh(extra.geometry(), this.plain); mesh.castShadow = mesh.receiveShadow = true; this.add(mesh); }
     this.signs.texture.needsUpdate = true; this.build(); this.smoke = new Smoke(this.stacks(builtTown, day)); this.add(this.smoke);
   }
@@ -43,7 +49,16 @@ export class Life extends THREE.Group {
     const pick = (l) => l[Math.floor(this.rnd() * l.length)], own = color ?? pick(name === 'woman' ? DRESS : /man|farmer|child/.test(name) ? COATS : name === 'boxcar' ? CARS : HORSES); this.lists.get(name).push({ x, z, dx, dz, own, lift }); return true;
   }
   /** Wagons waiting to sell wheat along Market, as in the 1892 photograph of the wheat market. */
-  market(day) {
+  market(day, yard) {
+    if (yard?.year === this.survey.year) {
+      yard.teams.forEach(([x, z, heading], i) => {
+        if (this.density < 1 && i % 3 === 2) return;
+        const a = heading * Math.PI / 180;
+        if (this.put('grain', x, z, Math.sin(a), -Math.cos(a), { wide: 7 }) && i % 2 === 0) {
+          this.put('farmer', x + 6, z, -1, 0, { wide: 1.5 });
+        }
+      });
+    }
     const a = [360, -225], b = [168, -910], l = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / l, uz = (b[1] - a[1]) / l, rows = [-11, 0.5, 12]; let left = Math.round(day.grain * 0.72 * this.density);
     for (let s = 10; s < l && left > 0; s += 27) for (const o of rows) { if (left <= 0 || this.rnd() < 0.16) continue; const j = this.rnd.range(-4, 4), x = a[0] + ux * (s + j) - uz * o, z = a[1] + uz * (s + j) + ux * o; if (this.put(this.rnd() < 0.24 ? 'heaped' : 'grain', x, z, ux, uz, { wide: 7 })) left--; }
     left = Math.round(day.grain * 0.28 * this.density); const f = [0.2698, 0.9629];
@@ -171,7 +186,21 @@ export class Life extends THREE.Group {
   poles(m, survey, town) {
     const wood = [0.62, 0.52, 0.42], wires = [], pole = (x, z, dx, dz, tall, arms) => { const y = this.h(x, z); m.cylinder(x, z, y - 1, y + tall, 0.42, 0.3, 7, L.weathered, wood); const ends = []; for (let i = 0; i < arms; i++) { const h = y + tall - 1.3 - i * 1.9; m.beam([x - dz * 2.7, h, z + dx * 2.7], [x + dz * 2.7, h, z - dx * 2.7], 0.3, L.weathered, wood, 0.35); for (const s of [-2.4, -1.1, 1.1, 2.4]) { m.cylinder(x - dz * s, z + dx * s, h + 0.18, h + 0.55, 0.11, 0.07, 5, L.paint, rgb(0x9db5a8)); ends.push([x - dz * s, h + 0.5, z + dx * s]); } } return ends; };
     const run = (a, b, gap, tall, arms) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), dx = (b[0] - a[0]) / l, dz = (b[1] - a[1]) / l; let last = null; for (let s = 0; s <= l; s += gap) { let x = a[0] + dx * s, z = a[1] + dz * s; for (const o of [0, 4, -4, 8, -8]) if (!this.site.at(x - dz * o, z + dx * o, true)) { x -= dz * o; z += dx * o; break; } const e = pole(x, z, dx, dz, tall, arms); if (last) e.forEach((p, i) => { const q = last[i]; let prev = q; for (let k = 1; k <= 6; k++) { const t = k / 6, w = [lerp(q[0], p[0], t), lerp(q[1], p[1], t) - Math.sin(Math.PI * t) * gap * 0.012, lerp(q[2], p[2], t)]; wires.push(...prev, ...w); prev = w; } }); last = e; } };
-    const rail = (s, d) => [663 + 0.2698 * s + 0.9629 * d, 0.9629 * s - 0.2698 * d]; run(rail(1500, 74), rail(-1240, 74), 152, 24, 1); if (survey.year >= 1913) { run([-860, 44], [345, 44], 134, 28, 2); run([388, 60], [388, 800], 134, 26, 1); } void town;
+    const rail = (s, d) => [663 + 0.2698 * s + 0.9629 * d, 0.9629 * s - 0.2698 * d]; run(rail(1500, 74), rail(-1240, 74), 152, 24, 1); if (survey.year >= 1913) { run([-860, 44], [345, 44], 134, 28, 2); run([388, 60], [388, 800], 134, 26, 1); }
+    // Hanging street lamp in the later store photograph. The photograph
+    // does not show the supports, so their locations are estimates.
+    const lamp = town.looks['main-310'].streetLamp;
+    if (survey.year === lamp.year) {
+      const [x,z] = lamp.at, h = this.h(x,z) + lamp.height, metal = rgb(0x494943);
+      for (const [px,pz] of lamp.posts) {
+        const y = this.h(px,pz);
+        m.cylinder(px, pz, y - 1, y + 24, .37, .26, 8, L.weathered, wood);
+        wires.push(px, y + 23.7, pz, x, h + 1.8, z);
+      }
+      m.cylinder(x, z, h, h + 1.8, .18, .08, 8, L.paint, metal);
+      m.cylinder(x, z, h, h + .55, .83, .16, 12, L.paint, metal);
+      m.cylinder(x, z, h - .47, h, .21, .35, 10, L.paint, rgb(0xf3ebcb));
+    }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(wires), 3)); this.wires = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0x2b2a28, transparent: true, opacity: 0.4 })); this.add(this.wires);
   }
   stacks(town, day) { const rnd = seeded('smoke' + this.survey.year), out = town.smoke.filter((s) => rnd() < ((s.size || 1) > 1.4 ? 1 : day.smoke)).slice(0, 260); if (this.engineAt) { const [x, z, dx, dz] = this.engineAt; out.push({ x: x - dx * 15, z: z - dz * 15, y: this.h(x, z) + 14.6, size: 2 }); } return out; }
