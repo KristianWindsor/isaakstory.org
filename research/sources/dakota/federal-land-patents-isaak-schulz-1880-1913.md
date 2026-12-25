@@ -5,11 +5,15 @@ source_url: "https://glorecords.blm.gov/"
 language: en
 copyright: "U.S. public domain."
 period: "1880–1913"
-place: "Hutchinson, Bon Homme, Douglas, McPherson and Campbell counties, South Dakota; Mercer, McIntosh, Dickey, Sheridan, Cavalier and Dunn counties, North Dakota."
-scope: "70 federal land patents: all those the Bureau of Land Management (BLM) indexes under Isaak in the two Dakotas and under Isaac or Schulz in Hutchinson County, with three to Henry Hetzler and five to Adam Sailer."
-relevance: "Gives the dates and legal descriptions of the adjoining 1888 homesteads of Gottlieb, David and Jakob Isaak in section 33 of T99N R59W, and of later grants under family names in McPherson and Mercer counties."
-transcription: "Abstracted with AI assistance from the BLM patent images, one row per patent, keeping only what was written into each printed form, and checked against the BLM index. Numbers are the final certificate and, for homestead and timber-culture entries, the application. Land is abbreviated (E½NE¼ = east half of the northeast quarter) and acreage given in figures. Brackets mark uncertain readings."
-note: "T99N R59W is Milltown Township; its rows come first. Grantees appear as the patents name them; the file does not establish which belong to the Isaak family. BLM marks two records cancelled: the 1880 Springfield patent to Johan Isaak, which was never signed, and Adam Sailer’s certificate 7418, which says it replaces a cancelled patent to “Adam Seiler.” On certificate 3983 the claimant’s name could be Johana or Johann. BLM indexes Johana."
+place: "North and South Dakota, Fifth Principal Meridian"
+scope: "70 BLM records found under Isaak in both Dakotas, Isaac and Schulz in Hutchinson County, Henry Hetzler in South Dakota and Adam Sailer in Mercer County, North Dakota."
+relevance: "The first group, T99N R59W, includes Gottlieb, David and Jakob Isaak in section 33 of Milltown Township."
+transcription: "Selected fields abstracted from the patent images with AI assistance and checked against the Bureau of Land Management index. Printed conditions, reservations and signatures are omitted."
+notation: "Numbers give the final certificate followed by the application where shown, or a serial number. E½NE¼ means east half of the northeast quarter."
+note: "Certificate 3983 names the heirs of a Schulz whose given name could read Johana or Johann. BLM indexes Johana."
+record_status:
+  - "Johan Isaak, 439. The form gives 1880 but lacks a day, month and signatures. BLM shows “PATENT RECORD INCOMPLETE” and “No” under Cancelled."
+  - "Adam Sailer, 7418. The page replaces a cancelled patent to Adam Seiler. BLM shows “CANCELED DOCUMENT” in General Remarks and “No” under Cancelled."
 related:
   - "hutchinson-county-centennial-atlas-1989.md: maps the Hutchinson County parcels under their first owners’ names, without dates or document numbers."
 ---
