@@ -126,7 +126,7 @@ Father looked at his oldest friend. "You are leaving."
 
 Leischner nodded slowly. "I know. We will have to sell the heavy plows. The surplus grain. The extra livestock. Everything we cannot put in the wagon."
 
-"Sell to whom?" Father said. "Half the colonies from here to Łaznów will be selling the same plows in the same week." He looked toward the road. "And you still have horses to pull your wagon. The hospitals in Warsaw have mine."
+"Sell to whom?" Father said. "Half the colonies from here to Łaznów will be selling the same plows in the same week." He looked toward the road. "And you still have horses to pull your wagon. I've got a paper that says how far mine were to go."
 
 Leischner had no answer to that.
 

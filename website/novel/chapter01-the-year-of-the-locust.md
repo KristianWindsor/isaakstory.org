@@ -114,11 +114,23 @@ The officer asked to see the grain and fodder. When Father asked how much they w
 
 Father unlocked the granary himself, before any man could put a bayonet to the door. The officer looked at what the lean year had left on the boards — Karl watched his face do the arithmetic and come up short — and said something that was not a compliment. The men carried out the sacks. At a word from the steward, low, in Polish, two sacks of seed rye were set back inside, and the officer wrote in his ledger and did not argue. They forked half the hay down out of the barn loft into the cart. One of them looked into the pigsty, found it empty, and looked at Father; Father looked back at him with a face like a whitewashed wall, and the man moved on.
 
-Then they took the red heifer out of the byre. Tasso came up against the end of his chain roaring, and Christian hung on his collar with both hands and both heels and talked into his ear until the roaring came down to a growl and stayed there, shaking. Mother stood in the kitchen doorway with Ernst on her hip and watched the heifer led out of the gate on a rope — calm, stupid, licking the corporal's sleeve as she went.
+The officer tore a leaf from his ledger, wrote on it, and held it out. Father made him wait while he read it. He counted the sacks on the cart against the figure on the paper. There was a weight given for the hay. Karl wondered how the officer had come by it.
 
-The officer tore a leaf from his ledger, wrote on it, and held it out. Father made him wait while he read it. The grain was there, and the hay, and one head of cattle. “Who will pay me for her?” he asked. The officer looked to the steward. “Keep the paper,” the steward said.
+“Bring it into town tomorrow,” the steward said. “I'll go with you to get it signed. Otherwise they'll come for your share all over again.”
 
-Father took the paper. “Danke,” he said. He folded it twice and put it inside his shirt.
+Tasso came up against the end of his chain roaring. Christian hung on his collar with both hands and both heels and talked into his ear until the roaring came down to a growl and stayed there, shaking. The corporal had the red heifer out of the byre on a rope. Mother stood in the kitchen doorway with Ernst on her hip and watched her go by — calm, stupid, licking the corporal's sleeve as she went.
+
+“You've left off the heifer.”
+
+Father held the paper out to the officer. The officer looked past him at the corporal, who had stopped at the gate. He gave the man a little nod and the corporal went on.
+
+“Write her on there,” Father said.
+
+The officer buckled the strap around his ledger.
+
+“Keep the paper, Michel,” the steward said.
+
+Father folded it twice and put it inside his shirt.
 
 They went back down the track toward the road, the cart groaning, the heifer trotting to keep up. Karl watched from the fence until they were small. Somewhere down there she would join the herd he had seen that morning, the one being driven east with sticks, and the road would eat her the way it was eating everything — a mouthful at a time.
 

@@ -78,23 +78,43 @@ They saw them from a long way off — three dark shapes on the white track, and 
 
 Michael went down with his face like stone, into the hole under the floor where the potatoes wintered — too low to stand in, smelling like the inside of the ground — and Mother pulled the rug over the boards and stood her loom on it and put Dorothea on the bench in front of the loom.
 
-Dorothea was eight. She had been awake in the night when they carried the boy to the woodshed. She folded her hands in her lap and looked at the wall.
+Dorothea was eight. She had been awake the morning they carried the boy to the woodshed. She folded her hands in her lap and looked at the wall.
 
-Father met the steward at the gate and brought him in out of the cold — you did not leave a man you had known a dozen years standing in that wind, whatever he had come for. A dozen years: markets, one change of government, winter pipes at this table. The steward was exhausted and ashamed, and he read the order because he had to.
+Father met the steward at the gate and brought him in out of the cold — you did not leave a man you had known a dozen years standing in that wind, whatever he had come for. The steward took off his mittens with his teeth and unfolded an order from the head of the commune.
 
-A sled. Two horses. A man to drive them to Warsaw, for the army's hospitals. There would be a receipt.
+A sled. Two horses. A man to drive. They were changing teams in Pabianice for a convoy of sick soldiers. From Warsaw, the steward had heard, where the hospitals were full and men were dying of typhus.
 
-He put the order down and told the rest plainly, looking at the table. Warsaw was drowning. The hospitals were full, the courtyards were full, the streets were full of men who had arrived dying and were finishing it in the road. Typhus was in everything. The teams that went in were kept — for the next load, and the next — and the men who drove them were kept with the teams, and after that what came back was word, or nothing. He had taken four teams off this road already.
+"How far?" Father asked.
 
-The man who drove would go into that. Michael was eighteen. Father was fifty-four.
+"One stage. As far as the next change of horses."
+
+"And if there are no horses there?"
+
+The steward laid the order flat on the table. He smoothed the creases with the side of his hand.
+
+"I sent my clerk along on Monday to see that the teams came back. He got home last night."
+
+"Well?"
+
+"On foot, Michel. They let him go. They kept the drivers."
+
+The steward glanced at the pegs behind the door. Michael's coat was hanging there.
+
+"I'll need your Michael," the steward said.
 
 Father said his eldest was gone — three weeks now, north to a cousin in Cremzow, across the Prussian border, before any of this. He said it without blinking. He said it standing two paces from the rag rug, looking at a man who knew he had never told a lie in his life.
 
 The steward looked at Father for a long moment.
 
-Then he wrote something small in the margin of the order and said the office would find its own driver. The horses would come regardless. At the door he stopped and said: tell your son in Cremzow that the office will be counting heads when the thaw comes.
+Then he wrote something small in the margin of the order and said one of the men outside would drive. The horses would come regardless.
 
-The two men harnessed the team in the byre. Father did not help them and did not stop them. Karl stood in the doorway and watched the sled go out of the gate behind the horses Michael had walked into the forest in April. There had been no forest this time. Foragers passed through; the steward knew the farm, knew the byre, knew the count. On the table he left a paper: Polish words, a number, a signature. No one picked it up.
+"When the officer signs for them in town," Father said, "get me my paper. See they put down how far."
+
+"I will."
+
+At the door the steward lifted Michael's coat off its peg, hung it behind Father's and said, "Tell your son in Cremzow the office will be counting heads when the thaw comes."
+
+The two men harnessed the team in the byre. Father did not help them and did not stop them. Karl stood in the doorway and watched the sled go out of the gate behind the horses Michael had walked into the forest in April. The steward knew the farm, knew the byre, knew the count.
 
 When Michael came up out of the cellar an hour later, blinking, with dirt in his hair, he stood in the middle of the Stube and could not look at his father. He had heard every word through the floorboards. He had heard his father lie for him — this man who had not lied, who had bent but not broken through the French and the taxes and the foraging parties — and he stood in the warm room and the weight of it was visible on him, the shame of being the thing your father has staked his good name on.
 
@@ -136,7 +156,11 @@ That night, through the wall, Karl heard his father weep for the first time in h
 
 Three days after the door, a man came to the gate alone, on foot — thirty, maybe, starved down to wire, in a soldier's coat that was just a coat now. When Mother spoke to him in the German of the household — the rounded vowels of Brandenburg — he stopped as if struck, and answered in the same speech. He asked Mother to say it again.
 
-He sat at the Isaak table and ate what was put in front of him. He was a colonist himself, from a village two days west. The army had taken him with his wagon in the spring. He had carted flour as far as Smolensk. Coming back, he had been at the Berezina.
+He sat at the Isaak table and ate what was put in front of him. He was a colonist himself, from a village two days west. In the spring he'd set out with a load of flour for the army storehouse. Soldiers had stopped him short of it and turned his wagon east.
+
+"My wife had put me up a dinner in a cloth," he said. "I was to be home for supper."
+
+He had carted flour as far as Smolensk. Coming back, he had been at the Berezina.
 
 Michael did not take his eyes off him.
 
