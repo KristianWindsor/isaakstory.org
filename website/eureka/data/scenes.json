@@ -1,9 +1,9 @@
 {
-  "about": "People and things in front of each historic camera, one scene per view in views.json. Places are [feet east, feet south] from Main and Second. They come from projecting the photograph onto the ground from its estimated viewpoint, so they can be a few feet off. Headings run clockwise from north. Without a face heading, someone faces the camera. on is feet above grade, or stairs or floor for the store. hands are left then right, each a pose or a point [east, south, feet above grade] to reach. tall leaves out the hat. Clothes follow the photograph. Faces and colors are illustrative, and nobody is named. clear is ground kept free of the everyday town. rigs are [kind, east, south, heading, hide]. A crowd is more of the same, left out on phones.",
+  "about": "People and things in front of each historic camera, one scene per view in views.json. Places are [feet east, feet south] from Main and Second. They come from projecting the photograph onto the ground from its estimated viewpoint, so they can be a few feet off. Headings run clockwise from north. Without a face heading, someone faces the camera. on is feet above grade, or stairs or floor for the store. hands are left then right, each a pose or a point [east, south, feet above grade] to reach. tall leaves out the hat. Clothes follow the photograph. Faces and colors are illustrative. who describes a person, and why gives any name written on the print. clear is ground kept free of the everyday town. rigs are [kind, east, south, heading, hide]. A crowd is more of the same, left out on phones.",
   "scenes": [
     {
       "view": "hardware",
-      "why": "Six adults and two boys on the walk, five men on the stairs and a boy on the wagon, in photo-store. The walk, crossing and wagon follow the same photograph.",
+      "why": "Six adults and two boys on the walk, five men on the stairs and a boy on the wagon, in photo-store. The walk, crossing and wagon follow the same photograph. Later blue writing puts D Isaak below the man in the doorway and Mewing below the man in a bow tie.",
       "clear": [[[13, -5], [13, -22], [-10, -48], [-10, -92], [-24, -96], [-24, -66], [-28, -51], [-60, -51], [-60, -33], [-20, -20]]],
       "people": [
         { "who": "Woman in a pale shawl", "at": [-33.6, -39.6], "on": 0.2, "tall": 5, "woman": true, "legs": "brown skirt", "shirt": "brown", "shawl": "cream", "hair": "black", "hands": ["folded", "folded"], "collar": "none" },
@@ -27,7 +27,7 @@
     },
     {
       "view": "interior",
-      "why": "The group down the aisle in Museum 328 (eureka-views). The room behind them is imagined, so the spacing is too.",
+      "why": "The group down the aisle in Museum 328 (eureka-views). A blue arrow marks the man with a hand on the counter as Mewing, and David Isaak is written below the clerk behind it. The room behind them is imagined, so the spacing is too.",
       "people": [
         { "who": "Clerk behind the counter", "at": [-53.5, -77.5], "on": "floor", "building": "main-310", "face": 125, "tall": 5.5, "shirt": "white", "vest": "charcoal", "tie": "bow", "legs": "charcoal trousers", "hands": [[-52.4, -76.9, 4.25], [-52.4, -78.1, 4.25]] },
         { "who": "Second man behind the counter", "at": [-53.5, -90], "on": "floor", "building": "main-310", "face": 125, "tall": 5.5, "coat": "charcoal jacket", "vest": "charcoal", "legs": "charcoal trousers" },

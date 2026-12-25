@@ -282,7 +282,9 @@ For the corner fits, start with an east section of 24½ by 71½ feet, the printe
 
 ### People and things in the pictures
 
-The model gives each photographer a figure and stands people where the pictures show them. Follow the line of sight through someone’s feet, or a wagon’s wheels, down to level ground. The results depend on the estimated camera and can be a few feet off. **Nobody is identified.** The mount of Museum 328 names David Isaak and Mewing without saying which men they are.[^views]
+The model gives each photographer a figure and stands people where the pictures show them. Follow the line of sight through someone’s feet, or a wagon’s wheels, down to level ground. The results depend on the estimated camera and can be a few feet off.
+
+**Two men are labeled, in an unknown hand.** Blue writing on the early store print puts “D Isaak” below the man in the doorway, and “Mewing” with a short upright stroke below the man in the bow tie. On Museum 328 a blue arrow runs from the man in the pale suit, one hand on the counter, down to “Mewing”. “David Isaak” sits below the man behind the counter. The two labels for Mewing agree on a man in a pale suit. We don’t know who wrote them or when. Compare the faces with a dated portrait before naming anyone.[^photo-store][^views]
 
 | View | Placed from the photograph | Limits |
 |---|---|---|

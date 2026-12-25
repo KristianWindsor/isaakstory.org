@@ -6,7 +6,7 @@
       "title": "Mewing & Isaak Hardware", "date": "Early 1890s", "match": "Corner identified",
       "src": "/img/photos/1892-eureka-hardware-store.jpg", "credit": "Eureka Pioneer Museum · 70", "source": "photo-store",
       "alt": "The two-storey store with a tall name panel above the windows and the outside staircase on the right.",
-      "text": "Stand at Main and Second and look northwest. Match the two pairs of upstairs windows, then follow the steps up the east wall. The mount credits Henry Straub with building the stair. The worn date above the names appears to read 1892. The people, wagon and horses stand where the photograph shows them. Faces and colors are imagined.",
+      "text": "Stand at Main and Second and look northwest. Match the two pairs of upstairs windows, then follow the steps up the east wall. The mount credits Henry Straub with building the stair. The worn date above the names appears to read 1892. Someone later wrote “D Isaak” in blue below the man in the doorway and “Mewing” below the one in a bow tie. Faces and colors in the model are imagined.",
       "position": [4.7, -14.4, 5.22], "bearing": 316.89, "pitch": -0.51, "roll": -1.02, "fov": 48.16, "center": 0.455, "shift": 0.751,
       "print": [0.052, 0.185, 0.917, 0.766]
     },
@@ -15,7 +15,7 @@
       "title": "Inside the hardware store", "date": "Undated photograph", "match": "Room inferred",
       "src": "/eureka/archive/p26-hardware-interior.jpg", "credit": "Eureka Pioneer Museum · 328", "source": "eureka-views",
       "alt": "A long counter at left, many small drawers, hanging lamps and chairs stacked among the goods at right.",
-      "text": "The mount names David Isaak and Mewing. Imagine standing just inside the front door, looking toward the alley. The drawers, glass counter, chair, suspended lamps and the group in the aisle come from this photograph. The aisle widths, spacing and camera position are estimates.",
+      "text": "A blue arrow marks the man in the pale suit as Mewing. “David Isaak” is written below the man behind the counter. Imagine standing just inside the front door, looking toward the alley. The drawers, glass counter, chair, suspended lamps and the group in the aisle come from this photograph. The aisle widths, spacing and camera position are estimates.",
       "position": [-45.45, -57.6, 6.35], "bearing": 0, "pitch": 0, "fov": 74, "shift": 0.47,
       "print": [0.102, 0.174, 0.802, 0.6], "inside": true, "stand": 0.89, "stand_on": "main-310"
     },
@@ -24,7 +24,7 @@
       "title": "Wagons at the wheat market", "date": "1892", "match": "Probable railway yard",
       "src": "/img/photos/1892-eureka-wheat-market.jpg", "credit": "Eureka Pioneer Museum · 768", "source": "photo-market",
       "alt": "An elevated view over wagons and grain sacks toward a large building under scaffolding.",
-      "text": "Look at the timbers under the granary, left of center. The next year’s map marks a granary on posts behind Market Street. The long building behind it and City Hall, where we see scaffolding, line up from a rooftop on the elevator row. Jno. Ell & Co.’s elevator fits best. Its low north end would be the dark gable at lower right. The planks under the photographer are imagined. The nearer wagons and people follow the photograph, and the crowd beyond is approximate.",
+      "text": "Look at the timbers under the granary, left of center. The next year’s map marks a granary on posts behind Market Street. With the long building behind and City Hall under scaffolding, it fits best from the roof of Jno. Ell & Co.’s elevator. The planks up there are imagined. The nearer wagons and people follow the photograph. The crowd beyond is approximate.",
       "position": [720.8, 458.8, 48.49], "bearing": 322.89, "pitch": -13.33, "roll": -4.73, "fov": 30.14, "center": 0.501, "shift": 0.523, "elevated": true, "stand": 43.3, "boards": 344.3, "stand_on": "f6-elevator-1", "overlook": { "from": [-55, 78, 24], "toward": [133, -76], "narrow": { "from": [-104, 100, 40], "toward": [133, -75] } },
       "print": [0.038, 0.014, 0.919, 0.958]
     },
