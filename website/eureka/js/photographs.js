@@ -194,7 +194,7 @@ export class Album {
 export function photograph(renderer, scene, life, sun, view, width, height) {
   if (!renderer) return false;
   const [x, z, above] = view.position, [u, v, w, h] = view.print || [0, 0, 1, 1];
-  const camera = new THREE.PerspectiveCamera(view.fov, width / height, .15, 90000);
+  const camera = new THREE.PerspectiveCamera(view.fov, width / height, view.near ?? .15, 90000);
   camera.position.set(x, life.h(x, z) + above, z);
   camera.rotation.set(view.pitch * radians, -view.bearing * radians, (view.roll || 0) * radians, 'YXZ');
   camera.setViewOffset(width, height, width * (u + .5 - (view.center ?? .5)), height * (v + .5 - view.shift), width * w, height * h);

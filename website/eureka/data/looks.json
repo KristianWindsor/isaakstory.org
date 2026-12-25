@@ -4,14 +4,14 @@
     "year": 1893,
     "why": "Illustrative teams in the open ground west of the elevators. Approximate clusters from photo-market projected onto the ground in the wheat view. Each group gives feet east, feet south and heading clockwise from north.",
     "teams": [
-      [566, 367, 4], [565, 339, 3], [563, 310, 8], [569, 279, 11],
-      [613, 367, 15], [600, 336, 12], [594, 305, 17], [642, 364, 342],
-      [615, 296, 45], [642, 301, 308], [622, 268, 282], [608, 244, 230],
-      [559, 251, 0], [525, 269, 348], [497, 260, 87], [536, 211, 9],
-      [554, 192, 5], [564, 166, 17], [567, 116, 6], [528, 115, 13],
-      [564, 74, 340], [597, 74, 348], [622, 196, 163], [524, 183, 350],
-      [535, 151, 2], [538, 80, 0], [572, 143, 337], [510, 92, 8],
-      [485, 69, 330], [480, 25, 150], [503, 5, 3], [531, 47, 5]
+      [599, 394, 358], [595, 368, 357], [590, 340, 1], [592, 310, 4],
+      [640, 396, 9], [626, 366, 6], [617, 336, 11], [665, 394, 339],
+      [635, 329, 42], [659, 335, 310], [638, 302, 287], [623, 277, 228],
+      [579, 281, 354], [549, 297, 342], [521, 286, 92], [552, 238, 2],
+      [567, 220, 358], [573, 193, 10], [570, 139, 359], [531, 134, 5],
+      [562, 92, 337], [594, 96, 344], [631, 229, 160], [537, 208, 344],
+      [543, 174, 355], [536, 95, 353], [578, 169, 335], [510, 106, 0],
+      [480, 76, 328], [468, 22, 149], [489, 2, 355], [525, 56, 357]
     ]
   },
   "buildings": {
@@ -39,12 +39,20 @@
       "onPosts": [1893],
       "why": "Marked on posts in 1893. The bracing, side door and windows follow the probable match at left in the 1892 wheat market photograph. The 1898 plan shows an extra half storey and wings."
     },
+    "f6-elevator-2": {
+      "evenEaves": [1898, 1904],
+      "why": "A photograph of the elevator row published in February 1900 (miller-1900, p. 425) shows the front section under the same roof line. Only the main section has a printed height."
+    },
+    "f6-elevator-3": {
+      "evenEaves": [1898],
+      "why": "A photograph of the elevator row published in February 1900 (miller-1900, p. 425) shows the front section under the same roof line. Only the main section has a printed height."
+    },
     "main-310": {
       "inscription": "1892",
       "hardwareInterior": [1893, 1898, 1904],
       "plainCornice": [1921],
       "roofPoles": [1921],
-      "streetLamp": { "year": 1921, "at": [-5, 0], "height": 18, "posts": [[-55, 44], [45, -44]] },
+      "streetLamp": { "year": 1921, "at": [0, -2.5], "height": 18, "posts": [[-55, 44], [45, -44]] },
       "why": "The early store photograph (photo-store) shows a name panel and worn date. The later views (main-card and eureka-views, p35) show a plain cornice. Only the latter shows the tall poles clearly. The choice of survey for these details is an estimate."
     },
     "g2-school-1": {

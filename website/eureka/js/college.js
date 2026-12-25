@@ -14,7 +14,7 @@ export function college(t, b) {
     wall: L.stucco, wallColor: rgb(0xe4d4b7), masonry: true, trim,
     edge: trim, soffit: stone, barge: true, roof: L.composition, roofColor: roof,
   };
-  const lv = t.level(plan.poly, 5.1), floor = lv.floor, eave = floor + 24.8;
+  const lv = t.level(plan.poly, 4), floor = lv.floor, eave = floor + 24.8;
   const list = t.shell(plan.poly, lv.foot, floor, eave, look, { base: L.stone });
   const window = (w, s, y, dx = 2.75, dy = 6.5) =>
     sash(m, w, s, y, dx, dy, { trim: stone, frame: rgb(0x524738), bars: 1, glass: 'dark', plain: true, off: y < floor ? .1 : 0 });
@@ -41,7 +41,7 @@ export function college(t, b) {
     }
   }
 
-  const ridge = hip(m, f, [left, north, right, south], eave, .62, look, { over: 1.5 });
+  hip(m, f, [left, north, right, south], eave, .75, look, { over: 1.5 });
   hip(m, f, [west, mid - 11.8, east, mid + 11.8], eave, .75, look, { over: 1.25 });
   for (const distance of detail.dormers) {
     const central = distance === 0, x = central ? west + 1 : left + 1.75;
@@ -66,11 +66,12 @@ export function college(t, b) {
     gable(m, f, [left - 3.2, z - 5, left, z + 5], floor + 10, 'u', .53, look);
   }
 
-  // Open cupola above the central dormer.
-  const deck = [cx - 4.1, mid - 4.1, cx + 4.1, mid + 4.1];
-  m.prism(f.rect(deck), ridge - 3, ridge + 1.3, L.clapboard, look.wallColor);
-  for (const [x, z] of f.rect(deck)) post(m, x, z, ridge + 1.3, ridge + 7.6, trim, .31);
-  m.cylinder(cx, mid, ridge + 2.8, ridge + 6.5, 1.9, .67, 12, L.paint, shade(roof, .53));
-  const tip = hip(m, f, deck, ridge + 7.6, 2.2, look, { over: .7 });
-  m.cylinder(cx, mid, tip, tip + 1.8, .19, .07, 8, L.paint, roof);
+  // Open cupola over the front bay, just behind the central dormer. Measured on the postcard.
+  const ux = west + 10.3, base = floor + 37.4;
+  const deck = [ux - 4.4, mid - 4.4, ux + 4.4, mid + 4.4];
+  m.prism(f.rect(deck), base - 7, base, L.clapboard, look.wallColor);
+  for (const [x, z] of f.rect(deck)) post(m, x, z, base, base + 5, trim, .31);
+  m.cylinder(ux, mid, base + .9, base + 4.3, 1.8, .62, 12, L.paint, shade(roof, .53));
+  const tip = hip(m, f, deck, base + 5, 1.8, look, { over: .7 });
+  m.cylinder(ux, mid, tip, tip + .8, .19, .07, 8, L.paint, roof);
 }
