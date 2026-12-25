@@ -1,0 +1,189 @@
+// People, teams, autos, trains and smoke: the everyday traffic of a prairie market town.
+// None of it is on the fire maps. Where each kind belongs is taken from the photographs and noted below.
+import * as THREE from 'three';
+import { LAYER as L, Mesher, rgb, lerp, clamp, bounds, area, seeded, shade, distanceToEdge, inside } from './kit.js';
+import { figure, wheelFigure, RIGS } from './figures.js';
+import { TownMaterial, stateTexture, air, HAZE } from './materials.js';
+import { Signs } from './signs.js';
+
+const HORSES = [0x6b4226, 0x5a3620, 0x7d4a28, 0x3a2b22, 0x4c3324, 0xa49a8c, 0x8a5a33, 0x2f2622], COATS = [0x3b3a3f, 0x2f3238, 0x4a3b30, 0x5a4a3a, 0x3f4a50, 0x6b5a45, 0x2b2a2a, 0x57504a], DRESS = [0x5b3f45, 0x44525f, 0x6a5648, 0x3e4a42, 0x7a6a58, 0x4b4354, 0x837262], CARS = [0x7c4636, 0x86503c, 0x6b3f33, 0x8a5a44];
+/** How busy each survey month is. Wagons crowd the grain market in the 1892 photograph; autos stand in their own sheds on the maps from 1913. */
+const DAYS = {
+  1893: { grain: 24, hitched: 9, movers: ['grain', 'empty', 'grain', 'heaped', 'buggy'], parked: ['empty', 'grain', 'buggy', 'heaped'], people: 74, cars: 9, smoke: 0.55, trees: 0 },
+  1898: { grain: 30, hitched: 11, movers: ['grain', 'empty', 'heaped', 'grain', 'buggy', 'empty'], parked: ['empty', 'grain', 'buggy', 'empty', 'heaped'], people: 90, cars: 11, smoke: 0.5, trees: 18 },
+  1904: { grain: 4, hitched: 8, movers: ['sled', 'sled', 'sled'], parked: ['sled'], people: 40, cars: 7, smoke: 0.92, trees: 18 },
+  1913: { grain: 5, hitched: 13, movers: ['auto', 'empty', 'buggy', 'auto', 'grain'], parked: ['auto', 'empty', 'buggy', 'auto', 'grain'], people: 64, cars: 8, smoke: 0.85, trees: 90 },
+  1921: { grain: 0, hitched: 26, movers: ['auto', 'auto', 'auto', 'empty', 'auto', 'auto'], parked: ['auto', 'auto', 'auto', 'auto', 'empty'], people: 80, cars: 8, smoke: 0.14, trees: 230 },
+};
+const dummy = new THREE.Object3D(), M = new THREE.Matrix4(), Q = new THREE.Matrix4(), C = new THREE.Color();
+
+export class Life extends THREE.Group {
+  constructor(survey, town, terrain, builtTown, skins, { density = 1 } = {}) {
+    super(); const day = DAYS[survey.year]; Object.assign(this, { survey, terrain, site: builtTown.site, day, density });
+    this.rnd = seeded('life' + survey.year); this.placed = []; this.lists = new Map(); this.movers = []; this.state = stateTexture(0);
+    this.signs = new Signs(512); this.material = new TownMaterial(skins, this.state, this.signs.texture, true); this.plain = new TownMaterial(skins, this.state, this.signs.texture);
+    this.market(day); this.streets(day); this.railway(day); this.crowd(day); this.traffic(day, town);
+    const extra = new Mesher(12000); this.poles(extra, survey, town); this.trees(extra, town); if (extra.m) { const mesh = new THREE.Mesh(extra.geometry(), this.plain); mesh.castShadow = mesh.receiveShadow = true; this.add(mesh); }
+    this.signs.texture.needsUpdate = true; this.build(); this.smoke = new Smoke(this.stacks(builtTown, day)); this.add(this.smoke);
+  }
+  h(x, z) { return this.terrain.height(x, z); }
+  /** Is there room for something `long` by `wide` standing here, clear of buildings and of everything already placed? */
+  room(x, z, dx, dz, long, wide) {
+    for (const a of [-0.5, -0.25, 0, 0.25, 0.5]) for (const b of [-0.5, 0, 0.5]) if (this.site.at(x + dx * long * a - dz * wide * b, z + dz * long * a + dx * wide * b, true)) return false;
+    const r = Math.max(2.5, long / 2); return this.placed.every((p) => { const d = Math.hypot(p.x - x, p.z - z); if (d > r + p.r) return true; const ux = x - p.x, uz = z - p.z, al = Math.abs(ux * p.dx + uz * p.dz), ac = Math.abs(ux * -p.dz + uz * p.dx); return al > (p.long + long) / 2 + 1.5 || ac > (p.wide + wide) / 2 + 1; });
+  }
+  put(name, x, z, dx, dz, { wide = 6.5, force = false, color = null, lift = 0 } = {}) {
+    const r = RIGS[name], off = r.long > 12 && r.long < 30 ? 3.5 : 0, cx = x + dx * off, cz = z + dz * off; if (!force && !this.room(cx, cz, dx, dz, r.long + 2, wide)) return false;
+    this.placed.push({ x: cx, z: cz, dx, dz, long: r.long + 2, wide, r: r.long / 2 + 1 }); if (!this.lists.has(name)) this.lists.set(name, []);
+    const pick = (l) => l[Math.floor(this.rnd() * l.length)], own = color ?? pick(name === 'woman' ? DRESS : /man|farmer|child/.test(name) ? COATS : name === 'boxcar' ? CARS : HORSES); this.lists.get(name).push({ x, z, dx, dz, own, lift }); return true;
+  }
+  /** Wagons waiting to sell wheat along Market, as in the 1892 photograph of the wheat market. */
+  market(day) {
+    const a = [360, -225], b = [168, -910], l = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / l, uz = (b[1] - a[1]) / l, rows = [-11, 0.5, 12]; let left = Math.round(day.grain * 0.72 * this.density);
+    for (let s = 10; s < l && left > 0; s += 27) for (const o of rows) { if (left <= 0 || this.rnd() < 0.16) continue; const j = this.rnd.range(-4, 4), x = a[0] + ux * (s + j) - uz * o, z = a[1] + uz * (s + j) + ux * o; if (this.put(this.rnd() < 0.24 ? 'heaped' : 'grain', x, z, ux, uz, { wide: 7 })) left--; }
+    left = Math.round(day.grain * 0.28 * this.density); const f = [0.2698, 0.9629];
+    for (const e of this.survey.buildings.filter((q) => q.tower || q.kind === 'granary')) { if (left <= 0) break; const c = e.spot, d = this.rnd() < 0.5 ? 1 : -1; for (const gap of [24, 32, 40]) if (this.put('grain', c.x - f[1] * gap, c.z + f[0] * gap, f[0] * d, f[1] * d, { wide: 7 })) { left--; break; } }
+  }
+  /** Rigs and autos standing along the business streets. */
+  streets(day) {
+    let left = Math.round(day.hitched * Math.max(0.6, this.density)); const spots = [];
+    for (let x = -700; x < 330; x += 46) for (const s of [-1, 1]) spots.push([x, s * 31, -s, 0]); for (let z = -170; z < 760; z += 46) for (const s of [-1, 1]) spots.push([366 + s * 19, z, 0, s]);
+    const weight = (x, z) => { let n = 0; for (const b of this.survey.buildings) if (/store|saloon|bank|hotel|office|garage|livery|smithy/.test(b.kind) && Math.hypot(b.spot.x - x, b.spot.z - z) < 80) n++; return n; };
+    const ranked = spots.map((s) => ({ s, w: weight(s[0], s[1]) + this.rnd() * 3 })).sort((p, q) => q.w - p.w); let i = 0;
+    for (const { s, w } of ranked) { if (left <= 0) break; if (w < 2) continue; const [x, z, dx, dz] = s, name = day.parked[i % day.parked.length]; if (this.put(name, x + (dx ? this.rnd.range(-9, 9) : 0), z + (dz ? this.rnd.range(-9, 9) : 0), dx, dz, { wide: 7 })) { left--; i++; } }
+  }
+  /** Cars on the sidings and a mixed train at the depot. */
+  railway(day) {
+    const find = (n) => this.survey.tracks.find((t) => t.name === n), on = (line, s) => { for (let i = 0; i + 1 < line.length; i++) { const [ax, az] = line[i], [bx, bz] = line[i + 1], l = Math.hypot(bx - ax, bz - az); if (s <= l) return [ax + ((bx - ax) * s) / l, az + ((bz - az) * s) / l, (bx - ax) / l, (bz - az) / l]; s -= l; } return null; };
+    const length = (line) => line.reduce((n, p, i) => (i ? n + Math.hypot(p[0] - line[i - 1][0], p[1] - line[i - 1][1]) : 0), 0); this.signs.known.clear();
+    const main = find('main'), len = length(main.line), stop = len * 0.258; let s = stop; for (const [name, long] of [['engine', 54], ['boxcar', 40], ['boxcar', 40], ['coach', 54]]) { const p = on(main.line, s); if (p) this.put(name, p[0], p[1], -p[2], -p[3], { wide: 9, force: true, lift: 0.75 }); s += long / 2 + (name === 'engine' ? 25 : name === 'boxcar' && this.trainNext ? 27 : 21); this.trainNext = name === 'boxcar'; }
+    this.engineAt = on(main.line, stop); let left = day.cars;
+    for (const n of ['west', 'east']) { const t = find(n); if (!t) continue; const l = length(t.line); let at = l * (n === 'west' ? 0.6 : 0.72); for (let i = 0; i < Math.ceil(day.cars * 0.55) && left > 0; i++) { if (this.rnd() < 0.18) at += this.rnd.range(30, 90); const p = on(t.line, at); if (!p) break; const q = on(main.line, 0); if (q && this.clearOfTrain(p)) { this.put('boxcar', p[0], p[1], p[2], p[3], { wide: 9, force: true, lift: 0.75 }); left--; } at += 37.5; } }
+  }
+  clearOfTrain(p) { return this.placed.every((q) => q.long < 34 || Math.hypot(q.x - p[0], q.z - p[1]) > (q.long + 36) / 2 || Math.abs((p[0] - q.x) * -q.dz + (p[1] - q.z) * q.dx) > 10); }
+  /** Townspeople near shop doors, wagons and the depot. */
+  crowd(day) {
+    let left = Math.round(day.people * this.density); const face = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] }, shops = this.survey.buildings.filter((b) => b.faces && /store|saloon|bank|hotel|office|hall|smithy|garage|livery|depot/.test(b.kind)); if (!shops.length) return;
+    const kind = () => { const q = this.rnd(); return q < 0.4 ? 'man' : q < 0.66 ? 'farmer' : q < 0.88 ? 'woman' : 'child'; }, drop = (x, z, lift = 0) => { const a = this.rnd() * 6.283; return this.put(kind(), x, z, Math.cos(a), Math.sin(a), { wide: 1.6, lift }); };
+    const rigs = this.placed.filter((p) => p.long < 30); for (const p of rigs) if (left > 0 && this.rnd() < 0.4) { const s = this.rnd() < 0.5 ? 1 : -1; if (drop(p.x - p.dx * this.rnd.range(-2, 8) - p.dz * s * 6.5, p.z - p.dz * this.rnd.range(-2, 8) + p.dx * s * 6.5)) left--; }
+    for (let k = 0; k < 900 && left > 0; k++) { const b = shops[Math.floor(this.rnd() * shops.length)], n = face[b.faces], main = b.parts.filter((p) => !p.porch).reduce((a, p) => (!a || Math.abs(area(p.poly)) > Math.abs(area(a.poly)) ? p : a), null), q = bounds(main.poly), t = this.rnd.range(-0.5, 0.5), out = this.rnd.range(2.5, 8.5), x = (q[0] + q[2]) / 2 + (n[0] ? n[0] * ((q[2] - q[0]) / 2 + out) : t * (q[2] - q[0])), z = (q[1] + q[3]) / 2 + (n[1] ? n[1] * ((q[3] - q[1]) / 2 + out) : t * (q[3] - q[1]));
+      if (drop(x, z, 0.55)) { left--; if (this.rnd() < 0.5 && left > 0 && drop(x + this.rnd.range(-3, 3), z + this.rnd.range(-3, 3), 0.55)) left--; } }
+  }
+  /** Rigs that keep moving, on loops along the main streets. They keep to the right. */
+  traffic(day, town) {
+    const loop = (a, b, o) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / l, uz = (b[1] - a[1]) / l, P = (p, s) => [p[0] - uz * o * s, p[1] + ux * o * s], pts = [P(a, 1), P(b, 1)]; for (let i = 1; i < 6; i++) { const t = -Math.PI / 2 + (i / 6) * Math.PI; pts.push([b[0] + ux * Math.cos(t) * o + uz * Math.sin(t) * o, b[1] + uz * Math.cos(t) * o - ux * Math.sin(t) * o]); } pts.push(P(b, -1), P(a, -1)); for (let i = 1; i < 6; i++) { const t = -Math.PI / 2 + (i / 6) * Math.PI; pts.push([a[0] - ux * Math.cos(t) * o - uz * Math.sin(t) * o, a[1] - uz * Math.cos(t) * o + ux * Math.sin(t) * o]); } pts.push(pts[0]); return pts; };
+    const loops = [loop([-740, 0], [330, 0], 13), loop([366, 820], [366, -150], 9), loop([-640, 0], [550, 0], 21), loop([0, 780], [0, -900], 10), loop([-366, 700], [-366, -625], 9), loop([-340, 383], [340, 383], 9)]; void town;
+    day.movers.forEach((name, i) => { const path = loops[i % loops.length], ds = [0]; for (let k = 1; k < path.length; k++) ds.push(ds[k - 1] + Math.hypot(path[k][0] - path[k - 1][0], path[k][1] - path[k - 1][1])); this.movers.push({ name, path, ds, total: ds[ds.length - 1], s: this.rnd() * ds[ds.length - 1], speed: name === 'auto' ? 15 : name === 'buggy' ? 8.5 : 5, own: HORSES[Math.floor(this.rnd() * HORSES.length)] }); });
+  }
+  build() {
+    const color = (hex, v) => C.set(hex).multiplyScalar(v), stride = (g, list) => g.setAttribute('stride', new THREE.InstancedBufferAttribute(new Float32Array(list), 2));
+    this.people = [];
+    const instanced = (name, list, still, moving) => { const m = figure(name, still), g = m.geometry(); g.setAttribute('gait', new THREE.BufferAttribute(new Float32Array(m.gait.slice(0, m.n * 3)), 3)); stride(g, list.flatMap((q) => (moving ? [q.name === 'auto' ? 0 : q.name === 'buggy' ? 8 : 5.6, this.rnd() * 6] : [0, 0]))); const mesh = new THREE.InstancedMesh(g, this.material, list.length); mesh.castShadow = !moving; mesh.receiveShadow = true; mesh.frustumCulled = false; list.forEach((q, i) => mesh.setColorAt(i, color(q.own, this.rnd.range(0.88, 1.12)))); this.add(mesh); if (/^(man|farmer|woman|child)$/.test(name)) this.people.push(mesh); return mesh; };
+    for (const [name, list] of this.lists) { const mesh = instanced(name, list, true, false); list.forEach((q, i) => mesh.setMatrixAt(i, this.pose(q.x, q.z, q.dx, q.dz, RIGS[name].long, q.lift, /^(man|farmer|woman|child)$/.test(name) ? this.rnd.range(0.94, 1.05) : 1))); }
+    const kinds = [...new Set(this.movers.map((q) => q.name))]; this.fleet = kinds.map((name) => { const list = this.movers.filter((q) => q.name === name); return { name, list, mesh: instanced(name, list, false, true), rubber: RIGS[name].rubber }; });
+    this.wheels = [false, true].map((rubber) => { const list = this.movers.filter((q) => !!RIGS[q.name].rubber === rubber && RIGS[q.name].wheels.length); if (!list.length) return null; const m = wheelFigure(rubber), g = m.geometry(); g.setAttribute('gait', new THREE.BufferAttribute(new Float32Array(m.n * 3), 3)); stride(g, new Array(list.length * 8).fill(0)); const mesh = new THREE.InstancedMesh(g, this.material, list.length * 4); for (let i = 0; i < list.length * 4; i++) mesh.setColorAt(i, C.set(0xffffff)); mesh.frustumCulled = false; mesh.receiveShadow = true; this.add(mesh); return { mesh, list }; }).filter(Boolean);
+    // soft shadows under whatever moves; standing things are in the shadow map
+    const g = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2); this.blobs = new THREE.InstancedMesh(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4, vertexShader: 'varying vec2 vUv; void main() { vUv = uv * 2.0 - 1.0; gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4( position, 1.0 ); }', fragmentShader: 'varying vec2 vUv; void main() { vec2 q = abs( vUv ); float d = length( max( q - 0.35, 0.0 ) ) / 0.65; gl_FragColor = vec4( 0.05, 0.05, 0.08, 0.5 * ( 1.0 - smoothstep( 0.0, 1.0, d ) ) ); }' }), this.movers.length); this.blobs.frustumCulled = false; this.add(this.blobs); this.update(0, 0);
+  }
+  pose(x, z, dx, dz, long, lift = 0, scale = 1) { const a = this.h(x + (dx * long) / 3, z + (dz * long) / 3), b = this.h(x - (dx * long) / 3, z - (dz * long) / 3); dummy.position.set(x, this.h(x, z) + lift, z); dummy.rotation.set(0, Math.atan2(-dz, dx), long > 3 ? Math.atan2(a - b, (long * 2) / 3) : 0, 'YZX'); dummy.scale.setScalar(scale); dummy.updateMatrix(); return dummy.matrix; }
+  where(q, s) { s = ((s % q.total) + q.total) % q.total; let i = 1; while (q.ds[i] < s) i++; const t = (s - q.ds[i - 1]) / (q.ds[i] - q.ds[i - 1] || 1), a = q.path[i - 1], b = q.path[i]; return [lerp(a[0], b[0], t), lerp(a[1], b[1], t)]; }
+  update(dt, high) {
+    let k = 0; for (const f of this.fleet) { f.list.forEach((q, i) => { q.s += q.speed * dt; const r = RIGS[q.name], front = this.where(q, q.s + r.long * 0.4), back = this.where(q, q.s - r.long * 0.25), l = Math.hypot(front[0] - back[0], front[1] - back[1]) || 1, dx = (front[0] - back[0]) / l, dz = (front[1] - back[1]) / l, [x, z] = this.where(q, q.s); q.m = this.pose(x, z, dx, dz, r.long).clone(); f.mesh.setMatrixAt(i, q.m); const off = r.long > 12 ? 3.5 : 0; dummy.position.set(x + dx * off - air.uSun.value.x * 2.4, this.h(x, z) + 0.22, z + dz * off - air.uSun.value.z * 2.4); dummy.scale.set(r.long + 5, 1, 8.5); dummy.updateMatrix(); this.blobs.setMatrixAt(k++, dummy.matrix); }); f.mesh.instanceMatrix.needsUpdate = true; }
+    this.blobs.instanceMatrix.needsUpdate = true;
+    for (const w of this.wheels) { let i = 0; for (const q of w.list) for (const [x, r] of RIGS[q.name].wheels) for (const s of [-1, 1]) { M.makeRotationZ(-q.s / r).premultiply(Q.makeTranslation(x, r, s * RIGS[q.name].track)).scale(dummy.scale.set(r, r, 1)); w.mesh.setMatrixAt(i++, M.premultiply(q.m)); } w.mesh.instanceMatrix.needsUpdate = true; }
+    for (const p of this.people) p.visible = high < 1100;
+  }
+  // Illustrative plantings only. The early market photographs show very little
+  // foliage. Keep planting to the later park and scattered residential yards.
+  trees(m, town) {
+    const { year, buildings, coverage, tracks } = this.survey;
+    if (!this.day.trees) return;
+    const roads = town.streets.filter(s => s.since <= year);
+    const yards = buildings.filter(b => b.kind === 'dwelling');
+    const planted = [];
+    const plant = (x, z, rnd, height) => {
+      if (!coverage.some(poly => inside(poly, x, z)) ||
+          !this.room(x, z, 1, 0, 17, 17) ||
+          roads.some(road => road.lines.some(line => distanceToEdge(line, x, z, false) < road.width / 2 + 1)) ||
+          tracks.some(t => distanceToEdge(t.line, x, z, false) < 25) ||
+          planted.some(([a, b]) => Math.hypot(a - x, b - z) < 20)) return;
+      planted.push([x, z]);
+      tree(m, rnd, x, this.h(x, z), z, height, year);
+    };
+    if (year >= town.park.since) {
+      const rnd = seeded('park'), [x0, z0, x1, z1] = bounds(town.park.poly);
+      for (let i = 0; i < 28; i++) {
+        const x = rnd.range(x0 + 8, x1 - 8), z = rnd.range(z0 + 8, z1 - 8);
+        if (x > -610 || z < -109) plant(x, z, rnd, rnd.range(17, 28));
+      }
+    }
+    for (const b of yards) {
+      const rnd = seeded('yard-' + b.id);
+      if (rnd() > this.day.trees / yards.length) continue;
+      const a = rnd() * Math.PI * 2, d = rnd.range(24, 45);
+      plant(b.spot.x + d * Math.cos(a), b.spot.z + d * Math.sin(a), rnd,
+        rnd.range(12, 25) * (year < 1913 ? .62 : 1));
+    }
+  }
+  /** Telegraph line beside the railway; poles on Main from 1913, where the postcard of the store shows them. */
+  poles(m, survey, town) {
+    const wood = [0.62, 0.52, 0.42], wires = [], pole = (x, z, dx, dz, tall, arms) => { const y = this.h(x, z); m.cylinder(x, z, y - 1, y + tall, 0.42, 0.3, 7, L.weathered, wood); const ends = []; for (let i = 0; i < arms; i++) { const h = y + tall - 1.3 - i * 1.9; m.beam([x - dz * 2.7, h, z + dx * 2.7], [x + dz * 2.7, h, z - dx * 2.7], 0.3, L.weathered, wood, 0.35); for (const s of [-2.4, -1.1, 1.1, 2.4]) { m.cylinder(x - dz * s, z + dx * s, h + 0.18, h + 0.55, 0.11, 0.07, 5, L.paint, rgb(0x9db5a8)); ends.push([x - dz * s, h + 0.5, z + dx * s]); } } return ends; };
+    const run = (a, b, gap, tall, arms) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), dx = (b[0] - a[0]) / l, dz = (b[1] - a[1]) / l; let last = null; for (let s = 0; s <= l; s += gap) { let x = a[0] + dx * s, z = a[1] + dz * s; for (const o of [0, 4, -4, 8, -8]) if (!this.site.at(x - dz * o, z + dx * o, true)) { x -= dz * o; z += dx * o; break; } const e = pole(x, z, dx, dz, tall, arms); if (last) e.forEach((p, i) => { const q = last[i]; let prev = q; for (let k = 1; k <= 6; k++) { const t = k / 6, w = [lerp(q[0], p[0], t), lerp(q[1], p[1], t) - Math.sin(Math.PI * t) * gap * 0.012, lerp(q[2], p[2], t)]; wires.push(...prev, ...w); prev = w; } }); last = e; } };
+    const rail = (s, d) => [663 + 0.2698 * s + 0.9629 * d, 0.9629 * s - 0.2698 * d]; run(rail(1500, 74), rail(-1240, 74), 152, 24, 1); if (survey.year >= 1913) { run([-860, 44], [345, 44], 134, 28, 2); run([388, 60], [388, 800], 134, 26, 1); } void town;
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(wires), 3)); this.wires = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0x2b2a28, transparent: true, opacity: 0.4 })); this.add(this.wires);
+  }
+  stacks(town, day) { const rnd = seeded('smoke' + this.survey.year), out = town.smoke.filter((s) => rnd() < ((s.size || 1) > 1.4 ? 1 : day.smoke)).slice(0, 260); if (this.engineAt) { const [x, z, dx, dz] = this.engineAt; out.push({ x: x - dx * 15, z: z - dz * 15, y: this.h(x, z) + 14.6, size: 2 }); } return out; }
+  dispose() { this.traverse((o) => { if (o !== this && o.geometry) o.geometry.dispose(); if (o.isInstancedMesh) o.dispose(); }); this.material.dispose(); this.plain.dispose(); this.state.dispose(); this.signs.texture.dispose(); this.smoke.material.dispose(); this.wires.material.dispose(); this.blobs.material.dispose(); }
+}
+
+/** Chimney smoke: puffs that rise, drift with the wind and thin out. */
+class Smoke extends THREE.Mesh {
+  constructor(stacks) {
+    const puffs = 7, n = stacks.length * puffs, g = new THREE.InstancedBufferGeometry(), at = new Float32Array(n * 4), age = new Float32Array(n * 2); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0]), 3)); g.setIndex([0, 1, 2, 0, 2, 3]);
+    stacks.forEach((s, i) => { for (let k = 0; k < puffs; k++) { const j = i * puffs + k; at.set([s.x, s.y, s.z, s.size || 1], j * 4); age.set([k / puffs + ((i * 0.37) % 1) / puffs, (i * 0.618 + k * 0.31) % 1], j * 2); } }); g.setAttribute('at', new THREE.InstancedBufferAttribute(at, 4)); g.setAttribute('age', new THREE.InstancedBufferAttribute(age, 2)); g.instanceCount = n;
+    super(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { ...air, uWind: { value: new THREE.Vector2(5, -2.2) }, uAlpha: { value: 1 } },
+      vertexShader: /* glsl */`attribute vec4 at; attribute vec2 age; uniform float uTime, uAlpha; uniform vec2 uWind; varying vec2 vUv; varying float vA, vS; varying vec3 vWorld;
+        void main() { float t = fract( age.x + uTime * 0.055 ), s = at.w; vec3 p = at.xyz + vec3( uWind.x * t * 9.0, ( 1.0 - exp( - t * 2.4 ) ) * 17.0 * sqrt( s ), uWind.y * t * 9.0 ); p.xz += sin( vec2( 3.1, 4.7 ) * t * 3.0 + age.y * 6.28 ) * t * 3.0; float r = ( 0.55 + t * 5.2 ) * s; vec4 v = viewMatrix * vec4( p, 1.0 ); v.xy += position.xy * r; vUv = position.xy; vS = age.y; vWorld = p; vA = uAlpha * smoothstep( 0.0, 0.06, t ) * pow( 1.0 - t, 1.6 ) * 0.36; gl_Position = projectionMatrix * v; }`,
+      fragmentShader: /* glsl */`varying vec2 vUv; varying float vA, vS; varying vec3 vWorld; uniform sampler2D uNoise; uniform float uTime; ${HAZE}
+        void main() { float n = texture2D( uNoise, vUv * 0.16 + vS * 7.0 ).r, d = length( vUv ) + ( n - 0.5 ) * 0.7, a = vA * smoothstep( 1.0, 0.15, d ); if ( a < 0.004 ) discard; vec3 c = mix( vec3( 0.36, 0.35, 0.35 ), vec3( 0.78, 0.76, 0.74 ), clamp( 0.45 + vUv.y * 0.35 + ( n - 0.5 ), 0.0, 1.0 ) ); gl_FragColor = vec4( haze( c, vWorld ), a );
+          #include <tonemapping_fragment>
+          #include <colorspace_fragment>
+        }` })); this.frustumCulled = false; this.renderOrder = 8;
+  }
+}
+
+
+// Build the limbs and small, uneven clusters of leaves in the existing street mesh.
+function tree(m, rnd, x, y, z, h, year) {
+  const bare = year === 1904 || year === 1913;
+  const bark = rgb(rnd.pick([0x715745, 0x544638, 0x766155]));
+  const leaves = rgb(rnd.pick(year === 1898 ? [0xbc792b, 0xd3a346, 0x9c7438] :
+    [0x697d36, 0x576c37, 0x869044, 0x778446, 0x536635]));
+  m.cylinder(x, z, y - 1, y + h * .72, h * .019, .07, 6, L.paint, bark, { ao0: .48 });
+  for (let j = 0; j < 9; j++) {
+    const a = j * 2.4 + rnd() * .5, t = j / 9;
+    const start = [x, y + h * (.22 + t * .44), z];
+    const r = h * (.22 - .13 * t);
+    const end = [x + Math.sin(a) * r, start[1] + h * rnd.range(.14, .24), z + Math.cos(a) * r];
+    m.beam(start, end, h * .009, L.paint, bark);
+    for (let k = -1; k <= 1; k++) {
+      const b = a + k * 1.25;
+      const tip = [end[0] + Math.sin(b) * h * .08, end[1] + h * rnd.range(.06, .17), end[2] + Math.cos(b) * h * .08];
+      m.beam(end, tip, h * .004, L.paint, bark);
+      if (bare) continue;
+      const color = shade(leaves, rnd.range(.77, 1.18)), radius = h * rnd.range(.08, .15);
+      const ring = [];
+      for (let i = 0; i < 6; i++) {
+        const angle = i * Math.PI / 3, d = radius * rnd.range(.8, 1.2);
+        ring.push([tip[0] + Math.cos(angle) * d, tip[1] + radius * rnd.range(-.4, .4), tip[2] + Math.sin(angle) * d]);
+      }
+      const above = [tip[0], tip[1] + radius * 1.3, tip[2]];
+      const below = [tip[0], tip[1] - radius, tip[2]];
+      for (let i = 0; i < 6; i++) {
+        const p = ring[i], q = ring[(i + 1) % 6], uv = [[0, 0], [3, 0], [1, 3]];
+        m.face([q, p, above], uv, L.paint, color);
+        m.face([p, q, below], uv, L.paint, color, .7);
+      }
+    }
+  }
+}

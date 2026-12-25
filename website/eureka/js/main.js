@@ -1,0 +1,416 @@
+import * as THREE from 'three';
+import { Terrain, Ground, paintMasks } from './ground.js';
+import { skins, noiseTexture, air } from './materials.js';
+import { Sky } from './sky.js';
+import { Sun } from './light.js';
+import { Town } from './town.js';
+import { Site } from './buildings.js';
+import { centroid, clamp } from './kit.js';
+import { Season } from './season.js';
+import { Controls } from './controls.js';
+import { Life } from './life.js';
+import { $, Guide, dimensions, covered } from './guide.js';
+import { Atlas } from './atlas.js';
+import { Markers } from './markers.js';
+
+async function load(name) {
+  const r = await fetch('/eureka/data/' + name + '.json');
+  if (!r.ok) throw new Error('Could not load ' + name + '.json (' + r.status + ')');
+  return r.json();
+}
+const small = matchMedia('(max-width: 800px), (pointer: coarse)').matches;
+const startView = { x: 0, z: -25, dist: 605, yaw: -.83, pitch: .335 };
+let hintTimer;
+function hint(text, duration = 5000) {
+  clearTimeout(hintTimer);
+  $('hint').textContent = text;
+  $('hint').hidden = false;
+  hintTimer = setTimeout(() => { $('hint').hidden = true; }, duration);
+}
+
+async function start() {
+  const [index, townData, terrainData, looks, { places }, { sources }] = await Promise.all(
+    ['surveys', 'town', 'terrain', 'looks', 'places', 'sources'].map(load));
+  townData.looks = looks.buildings;
+  const canvas = $('view'), atlas = new Atlas($('atlas'));
+  const camera = new THREE.PerspectiveCamera(45, 1, 1, 90000);
+  const terrain = new Terrain(terrainData), controls = new Controls(camera, canvas, terrain);
+  controls.view = { ...startView };
+  controls.goal = { ...startView };
+  const scene = new THREE.Scene();
+  let renderer, ground, season, sun, walls, transition, shown, target, hover;
+  let request = 0;
+
+  const guide = new Guide({ places, sources, controls, townData, select, go, walk, map, chooseYear, close, clearSelection });
+  const markers = new Markers(guide);
+
+  const compact = () => innerWidth <= 700 && !(innerHeight <= 600 && innerWidth > innerHeight);
+
+  // Keep the subject centred in the visible part of the view, including on phones.
+  function frame() {
+    const box = $('panel').getBoundingClientRect();
+    controls.offsetX = box.width && !compact() ? Math.round(box.right / 2) : 0;
+    controls.offsetY = box.height && compact() ? Math.round((box.top + 65 - innerHeight) / 2) : 0;
+    camera.setViewOffset(innerWidth, innerHeight, -controls.offsetX, -controls.offsetY, innerWidth, innerHeight);
+    markers.last = '';
+  }
+  function resize() {
+    renderer?.setSize(innerWidth, innerHeight, false);
+    camera.fov = innerWidth < innerHeight ? 58 : 45;
+    frame();
+  }
+  addEventListener('resize', resize);
+  new ResizeObserver(frame).observe($('panel'));
+
+  // Share a survey and a named place, never a visitor's free-text search.
+  function permalink() {
+    const id = target?.place?.id;
+    const hash = id ? '#' + shown.year + '/' + id : shown.year === index.start ? '' : '#' + shown.year;
+    if (location.hash !== hash) history.replaceState(null, '', location.pathname + location.search + hash);
+  }
+  async function visitLink() {
+    const [year, id] = location.hash.slice(1).split('/');
+    close();
+    await show(index.surveys.some(s => s.year === +year) ? +year : index.start);
+    const match = guide.list.find(t => t.place.id === id);
+    if (match) select(match, true);
+  }
+
+  function highlight(which, next) {
+    const before = which === 'hover' ? hover : target;
+    if (before === next) return;
+    if (which === 'hover') hover = next;
+    else target = next;
+    if (!renderer || !shown) return;
+    for (const t of [before, next]) {
+      if (!t?.building) continue;
+      const i = shown.town.survey.buildings.indexOf(t.building);
+      if (i !== -1) shown.town.set(i, 'glow', t === target ? .54 : t === hover ? .85 : 0);
+    }
+  }
+  function clearHover() {
+    highlight('hover', null);
+    canvas.classList.remove('point');
+    $('tooltip').hidden = true;
+  }
+  function clearSelection() {
+    clearHover();
+    if (target) {
+      highlight('target', null);
+      markers.build(null);
+      permalink();
+    }
+  }
+  function close() {
+    if (guide.page) guide.open(null);
+  }
+  function map(enabled) {
+    if (!renderer && !enabled) return;
+    clearHover();
+    controls.setMap(enabled);
+    $('atlas').hidden = !enabled;
+    $('coverage').hidden = enabled;
+    $('map-note').hidden = !enabled;
+    $('map').setAttribute('aria-pressed', enabled);
+    $('map').querySelector('span').textContent = enabled ? '3D' : 'Map';
+    $('north').hidden = enabled;
+    $('walk').hidden = enabled;
+    $('hint').hidden = true;
+    if (enabled) atlas.load(guide.survey);
+    $('labels').hidden = enabled;
+    if (target && guide.page === 'place') {
+      guide.show(target);
+      go(target);
+    }
+    markers.last = '';
+  }
+  function go(t) {
+    const { x, z, top } = t.spot;
+    const size = t.building ? Math.max(...dimensions(t.building._main || t.building.parts[0]), top) : 110;
+    const yaw = { s: .48, w: -1.4, n: Math.PI - .45, e: 1.16 }[t.building?.faces] ?? -.84;
+    const factor = compact() ? 1.55 : 1;
+    const dist = controls.map ? Math.max(225, size * 3) : Math.max(125, size * 2.4);
+    controls.fly({ x, z, dist: dist * factor, pitch: .51, yaw }, 1.1);
+  }
+  function select(t, focus) {
+    clearHover();
+    highlight('target', t);
+    guide.show(t);
+    markers.build(t);
+    permalink();
+    if (focus || (!controls.walking && controls.view.dist > 470)) go(t);
+    else if (!controls.walking) {
+      controls.fly({ x: t.spot.x, z: t.spot.z }, .6);
+    }
+  }
+  function walk(t) {
+    if (!renderer) return;
+    if (controls.map) map(false);
+    close();
+    if (controls.walking && !t) { controls.rise(); return; }
+    if (!t) { controls.land(); return; }
+    const { x, z, top } = t.spot;
+    const angle = { s: 0, n: Math.PI, e: Math.PI / 2, w: -Math.PI / 2 }[t.building?.faces] ?? (t.water ? .95 : -.8);
+    const dist = Math.max(54, top * 1.75);
+    // Seek a clear sight line outside the front, avoiding adjacent buildings.
+    let view;
+    for (const extra of [.45, -.35, 0, .85, -.85, 1.57, -1.57, Math.PI]) {
+      const yaw = angle + extra, dx = Math.sin(yaw), dz = Math.cos(yaw);
+      let step = 0;
+      let blocked = false;
+      while (step < 170 && !controls.free(x + dx * step, z + dz * step, 4)) {
+        const occupied = controls.site.at(x + dx * step, z + dz * step);
+        if (occupied && guide.survey.buildings[occupied.index] !== t.building) {
+          blocked = true;
+          break;
+        }
+        step += 4;
+      }
+      if (blocked || step >= 170) continue;
+      const start = step;
+      while (step < start + dist && controls.free(x + dx * (step + 4), z + dz * (step + 4), 4)) step += 4;
+      if (step - start > 20) { view = [x + dx * step, z + dz * step, yaw]; break; }
+    }
+    const [a, b, yaw] = view || [...controls.clear(x, z), angle];
+    controls.walkTo(a, b, yaw, 1.3, clamp(Math.atan2(top * .38 - 5.6, Math.hypot(x - a, z - b)), 0, .27));
+  }
+
+  // A tower or reservoir is a surveyed feature, separate from the building list.
+  const box = new THREE.Box3(), hit = new THREE.Vector3();
+  function pick(x, y, touch = false) {
+    const water = guide.list.find(t => t.water);
+    const locate = (u, v) => {
+      if (controls.map) {
+        const pt = controls.ground(u, v);
+        if (water && Math.hypot(pt.x - water.spot.x, pt.z - water.spot.z) <= water.radius) return 'water';
+        return controls.site.at(pt.x, pt.z, true)?.index;
+      }
+      const ray = controls.rayAt(u, v), b = shown.town.pick(ray);
+      if (water) {
+        const { spot: s, radius: r } = water;
+        box.min.set(s.x - r, s.y, s.z - r);
+        box.max.set(s.x + r, s.y + s.top, s.z + r);
+        if (ray.intersectBox(box, hit) && (!b || ray.origin.distanceTo(hit) < b.t)) return 'water';
+      }
+      return b?.index;
+    };
+    let i = locate(x, y);
+    if (touch && i === undefined && !controls.walking) {
+      for (const [dx, dy] of [[0, 6], [6, 0], [-6, 0], [0, -6]]) {
+        i = locate(x + dx, y + dy);
+        if (i !== undefined) break;
+      }
+    }
+    if (i === 'water') return water;
+    if (i !== undefined) return guide.forBuilding(guide.survey.buildings[i]);
+    return null;
+  }
+  controls.addEventListener('tap', ({ detail: { x, y, type } }) => {
+    if (!shown) return;
+    const t = pick(x, y, type === 'touch');
+    if (t) { select(t, false); return; }
+    const pt = controls.ground(x, y);
+    if (guide.page) close();
+    else if (pt && controls.walking) controls.stroll(pt.x, pt.z);
+    else if (pt && !covered(guide.survey, pt.x, pt.z)) hint('Outside the survey. Buildings here are unknown.');
+  });
+  controls.addEventListener('hover', ({ detail: { x, y } }) => {
+    if (!shown || controls.flight) return;
+    const t = pick(x, y);
+    if (!t) { clearHover(); return; }
+    if (!hover || hover.building !== t.building) highlight('hover', t);
+    canvas.classList.add('point');
+    const tip = $('tooltip');
+    tip.textContent = t.pin || [t.building.use, t.building.address].filter(Boolean).join(' · ');
+    tip.hidden = false;
+    tip.style.left = Math.max(4, Math.min(x + 12, innerWidth - tip.offsetWidth - 8)) + 'px';
+    tip.style.top = Math.max(4, y - tip.offsetHeight - 12) + 'px';
+  });
+  controls.addEventListener('touch', clearHover);
+  canvas.addEventListener('pointerleave', clearHover);
+  controls.addEventListener('moved', () => { if (hover) clearHover(); });
+  controls.addEventListener('mode', ({ detail: { walking } }) => {
+    const walk = $('walk');
+    walk.querySelector('span').textContent = walking ? 'Rise' : 'Walk';
+    walk.title = walking ? 'Return to the air' : 'Walk here';
+    walk.setAttribute('aria-label', walk.title);
+    if (walking) hint('Drag to look around. Tap the ground or use the arrows to walk.');
+    else $('hint').hidden = true;
+  });
+  $('home').onclick = () => {
+    close();
+    controls.fly(controls.map ? { x: 0, z: 0, dist: Math.max(3450, 3700 * innerHeight / innerWidth) } : startView);
+  };
+  $('north').onclick = () => {
+    if (controls.walking) controls.walkTo(controls.view.x, controls.view.z, 0, .65);
+    else controls.fly({ yaw: 0 }, .75);
+  };
+  $('walk').onclick = () => walk(guide.page === 'place' ? target : null);
+  $('map').onclick = () => map(!controls.map);
+  for (const [id, factor] of [['closer', .64], ['farther', 1.55]]) {
+    $(id).onclick = () => {
+      controls.stop();
+      if (!controls.walking) controls.zoom(factor);
+      else if (factor > 1) controls.rise();
+      else controls.advance = 25;
+    };
+  }
+
+  for (const info of index.surveys) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.dataset.year = info.year;
+    b.textContent = info.year;
+    b.title = info.label;
+    b.onclick = () => chooseYear(info.year);
+    $('years').append(b);
+  }
+  function mark(year) {
+    for (const b of $('years').children) b.setAttribute('aria-pressed', String(+b.dataset.year === year));
+  }
+  function chooseYear(year) {
+    show(year).catch(error => {
+      console.error(error);
+      mark(shown?.year);
+      $('status').hidden = true;
+      hint('Could not load ' + year + '. Choose the year again to retry.');
+    });
+  }
+
+  async function show(year) {
+    const token = ++request;
+    mark(year);
+    if (shown?.year === year) { $('status').hidden = true; return; }
+    $('status').hidden = false;
+    let survey;
+    try {
+      survey = await load(year);
+    } catch (error) {
+      if (token !== request) return;
+      throw error;
+    }
+    if (token !== request) return;
+    const previous = shown;
+    let town, life, masks;
+    if (renderer) {
+      town = new Town(survey, townData, terrain, walls);
+      masks = paintMasks(survey, townData, small ? .5 : 1);
+      life = new Life(survey, townData, terrain, town, walls, { density: small ? .5 : 1 });
+      season.prepare(year);
+      if (previous) {
+        scene.remove(previous.town, previous.life);
+        previous.town.dispose();
+        previous.life.dispose();
+        previous.masks.main.dispose();
+        previous.masks.aux.dispose();
+      }
+      scene.add(town, life);
+      ground.show(masks);
+      transition = previous && !controls.still && !controls.map ? { from: previous.year, elapsed: 0 } : null;
+      season.set(year, year, 1);
+      sun.shadow.needsUpdate = true;
+    } else {
+      for (const b of survey.buildings) {
+        const [x, z] = centroid(b.parts[0].poly);
+        b.spot = { x, z, y: 0, top: 0 };
+      }
+      town = { site: new Site(survey.buildings), survey };
+    }
+    controls.site = town.site;
+    if (controls.walking) {
+      controls.stop();
+      const [x, z] = controls.clear(controls.view.x, controls.view.z);
+      Object.assign(controls.view, { x, z });
+      Object.assign(controls.goal, { x, z });
+    }
+    clearHover();
+    const old = target;
+    target = null;
+    shown = { year, town, life, masks };
+    guide.update(survey, index.surveys.find(s => s.year === year));
+    if (controls.map) atlas.load(survey);
+    $('hint').hidden = true;
+    if (guide.page === 'place') {
+      const same = old.place ? guide.list.find(t => t.place === old.place) : null;
+      if (same) select(same, old.place.id === 'light' || !old.present);
+      else {
+        close();
+        hint('Same view, new survey. Select a building to see its record.');
+      }
+    } else if (guide.page) guide[guide.page]();
+    markers.build(target);
+    permalink();
+    $('status').hidden = true;
+    if (previous && !controls.still) {
+      const el = controls.map ? $('atlas') : canvas;
+      el.animate([{ opacity: .45 }, { opacity: 1 }], { duration: 380, easing: 'ease-out' });
+    }
+  }
+
+  if (canvas.getContext('webgl2', { antialias: true, powerPreference: 'high-performance' })) {
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    const [siding, soil] = await Promise.all([
+      skins('/eureka/textures/walls', 4, 4, small ? 256 : 512, small ? 4 : 8, 2.2),
+      skins('/eureka/textures/ground', 4, 2, small ? 256 : 512, small ? 4 : 8, 1.25),
+    ]);
+    walls = siding;
+    air.uNoise.value = noiseTexture();
+    ground = new Ground(terrain, soil);
+    const sky = new Sky();
+    sun = new Sun(small ? 2048 : 4096);
+    scene.add(sky, ground, sun);
+    season = new Season(renderer, scene, sky, sun, ground);
+  } else {
+    document.body.classList.add('map-only');
+    controls.setMap(true);
+  }
+  resize();
+  controls.place();
+  await visitLink();
+  addEventListener('hashchange', () => visitLink().catch(() => hint('Could not load this survey.')));
+  $('experience').inert = false;
+  if (!renderer) {
+    map(true);
+    hint('3D needs WebGL 2. You can still explore the historical maps.', 12000);
+  } else if (!target) {
+    hint(small ? 'Tap a building to explore. Pinch to zoom.' : 'Choose a building to explore. Drag to move, scroll to zoom, right-drag to turn.', 7500);
+  }
+
+  let last = performance.now();
+  function draw(now) {
+    const dt = clamp((now - last) / 1000, 0, .1);
+    last = now;
+    controls.update(dt);
+    if (controls.map) {
+      atlas.draw(controls, target?.building, hover?.building);
+    } else {
+      if (transition) {
+        transition.elapsed += dt;
+        const t = Math.min(transition.elapsed / .65, 1);
+        season.set(transition.from, shown.year, t);
+        if (t === 1) transition = null;
+      }
+      const elapsed = controls.still ? 0 : dt;
+      air.uTime.value += elapsed;
+      shown.life.update(elapsed, controls.high);
+      ground.u.uAlt.value = controls.high;
+      const f = controls.focus();
+      sun.follow(f.x, f.z, f.reach);
+      renderer.render(scene, camera);
+    }
+    markers.draw(target);
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+  window.eureka = { controls, renderer, show, get shown() { return shown; } };
+}
+
+start().catch(error => {
+  console.error(error);
+  $('status').hidden = false;
+  $('status').textContent = 'The town could not be loaded. Please reload the page.';
+});

@@ -1,0 +1,70 @@
+{
+  "about": "The five fire-insurance surveys, in the order the timeline shows them. 'weather' says what the season in the model rests on. Building data is in <year>.json.",
+  "start": 1898,
+  "surveys": [
+    {
+      "year": 1893,
+      "label": "November 1893",
+      "headline": "Six years after the first train",
+      "text": "Find the hardware store on Main. Across town, 20 granaries and 15 saloons appear in the tracing. On Pfeffer the survey stops at Third Street. People could have lived farther west.",
+      "people": "552 people lived here at the census of 1890.",
+      "weather": "The November scene imagines a dry, cold day with bare grass.",
+      "sources": [
+        "map-1893",
+        "census-1910",
+        "city-history"
+      ]
+    },
+    {
+      "year": 1898,
+      "label": "October 1898",
+      "headline": "Wheat town at the end of the line",
+      "text": "Farmers haul wheat as far as 65 miles to reach the railway. Compare the granaries along Market with the water tower on Main. The survey now reaches farther west on Pfeffer, bringing the school and the house on Gottlieb Isaak’s lot into view.",
+      "people": "961 people lived here at the census of 1900.",
+      "weather": "The golden grass suggests a dry autumn afternoon at harvest time.",
+      "sources": [
+        "map-1898",
+        "miller-1900",
+        "census-1910"
+      ]
+    },
+    {
+      "year": 1904,
+      "label": "February 1904",
+      "headline": "The railway goes north",
+      "text": "The railway extended north in 1902. Farmers could take wheat to other stations. Compare Market Street in 1898 and 1904. The tracings show 4 granaries where the earlier survey showed 18.",
+      "people": "961 people lived here at the census of 1900.",
+      "weather": "The snow suggests a South Dakota winter. The survey gives only the month.",
+      "sources": [
+        "map-1904",
+        "city-history",
+        "census-1910",
+        "map-1898"
+      ]
+    },
+    {
+      "year": 1913,
+      "label": "December 1913",
+      "headline": "A wider storefront on Main",
+      "text": "The Isaak store now has a second shop front. Look for brick banks, a school tower and a college east of the tracks. The town has an electric plant, though the streets are still unpaved and without public lights.",
+      "people": "961 people lived here at the census of 1910.",
+      "weather": "This view imagines a December afternoon between snowfalls.",
+      "sources": [
+        "map-1913",
+        "census-1910"
+      ]
+    },
+    {
+      "year": 1921,
+      "label": "June 1921",
+      "headline": "A garage behind the store",
+      "text": "The survey labels the Isaak store “Variety” and shows a building for a car behind it. The tracing includes 67 private auto houses. A round reservoir stands near the old water tower site. Parts of sheet 1 carry June 1939 corrections.",
+      "people": "1,200 people lived here at the census of 1920.",
+      "weather": "The green fields and leafy trees suggest early summer.",
+      "sources": [
+        "map-1921",
+        "census-1940"
+      ]
+    }
+  ]
+}

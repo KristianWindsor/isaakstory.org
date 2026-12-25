@@ -1,0 +1,168 @@
+// Terrain, streets and countryside. Streets, tracks and yards are painted into a mask from the town and
+// survey data; the shader turns the mask into dirt, grass, ballast and snow.
+import * as THREE from 'three';
+import { air, HAZE } from './materials.js';
+import { bounds, centroid, clamp, lerp, smooth, area } from './kit.js';
+
+export class Terrain {
+  constructor(d) {
+    const make = (g) => ({ e: g.extent, s: g.step, n: g.feet.length, f: g.feet });
+    this.near = make(d.near); this.far = make(d.far);
+  }
+  sample(g, x, z) { // smooth interpolation so slopes have no creases
+    const u = clamp((x + g.e) / g.s, 0, g.n - 1.001), v = clamp((z + g.e) / g.s, 0, g.n - 1.001), i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j, at = (p, q) => g.f[clamp(q, 0, g.n - 1)][clamp(p, 0, g.n - 1)];
+    const c = (p0, p1, p2, p3, t) => p1 + 0.5 * t * (p2 - p0 + t * (2 * p0 - 5 * p1 + 4 * p2 - p3 + t * (3 * (p1 - p2) + p3 - p0)));
+    const row = (q) => c(at(i - 1, q), at(i, q), at(i + 1, q), at(i + 2, q), a);
+    return c(row(j - 1), row(j), row(j + 1), row(j + 2), b);
+  }
+  height(x, z) {
+    const m = Math.max(Math.abs(x), Math.abs(z));
+    if (m < 4800) return this.sample(this.near, x, z);
+    const f = this.sample(this.far, x, z); return m > 5900 ? f : lerp(this.sample(this.near, x, z), f, smooth(4800, 5900, m));
+  }
+}
+
+/** Area covered by the painted masks, in feet. */
+export const MASK = { x: -1920, z: -1720, w: 4096, d: 3584 };
+const SECTION = { x: 1751, z: 862, mile: 5290 }; // section lines of the federal land survey (BLM); two of them are streets of the town
+
+export function paintMasks(survey, town, scale, site) {
+  const year = survey.year, cv = (s) => { const c = document.createElement('canvas'); c.width = MASK.w * s; c.height = MASK.d * s; const g = c.getContext('2d', { alpha: false, willReadFrequently: false }); g.fillStyle = '#000'; g.fillRect(0, 0, c.width, c.height); g.setTransform(s, 0, 0, s, -MASK.x * s, -MASK.z * s); g.lineJoin = g.lineCap = 'round'; g.globalCompositeOperation = 'lighter'; return [c, g]; };
+  const [main, g] = cv(scale), [aux, h] = cv(scale / 2);
+  const line = (q, pts, w, c) => { q.strokeStyle = c; q.lineWidth = w; q.beginPath(); pts.forEach(([x, z], i) => (i ? q.lineTo(x, z) : q.moveTo(x, z))); q.stroke(); };
+  const fill = (q, poly, c) => { q.fillStyle = c; q.beginPath(); poly.forEach(([x, z], i) => (i ? q.lineTo(x, z) : q.moveTo(x, z))); q.closePath(); q.fill(); };
+  // how busy a spot is: counts buildings close by, shops for more
+  const busy = new Map(), cell = 60, key = (x, z) => Math.floor(x / cell) * 1000 + Math.floor(z / cell);
+  for (const b of survey.buildings) { const [x, z] = centroid(b.parts[0].poly), w = b.kind === 'dwelling' || b.kind === 'shed' ? 0.5 : b.kind === 'stable' || b.kind === 'autohouse' ? 0.35 : 1.6; for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) { const k = key(x + i * cell, z + j * cell); busy.set(k, (busy.get(k) || 0) + w / (1 + Math.abs(i) + Math.abs(j))); } }
+  let seed = year; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const road = (pts, width, base) => {
+    for (let i = 0; i + 1 < pts.length; i++) {
+      const [ax, az] = pts[i], [bx, bz] = pts[i + 1], l = Math.hypot(bx - ax, bz - az), n = Math.max(1, Math.round(l / 24)), nx = -(bz - az) / l, nz = (bx - ax) / l;
+      // Parallel wheel tracks. The green yard channel is free on the roadbed.
+      const wander = [0, 1, 2].map(() => [rnd() * 6, 50 + rnd() * 90, (rnd() - 0.5) * 4]);
+      for (let k = 0; k < n; k++) {
+        const t0 = k / n, t1 = (k + 1) / n, p = [lerp(ax, bx, t0), lerp(az, bz, t0)], q = [lerp(ax, bx, t1), lerp(az, bz, t1)], u = clamp((busy.get(key((p[0] + q[0]) / 2, (p[1] + q[1]) / 2)) || 0) / 5 + base, 0, 1);
+        const w = lerp(15, width * 0.84, u);
+        line(g, [p, q], w, `rgb(${70 + 75 * u},0,0)`); line(g, [p, q], w * 0.62, `rgb(${52 + 60 * u},0,0)`);
+        wander.forEach(([ph, len, off], r) => {
+          const shift = t => (r - 1) * width * .16 + off + Math.sin(ph + t * l / len) * 2.4;
+          for (const wheel of [-2.4, 2.4]) {
+            const a = shift(t0) + wheel, b = shift(t1) + wheel;
+            line(g, [[p[0] + nx * a, p[1] + nz * a], [q[0] + nx * b, q[1] + nz * b]], 1.45, 'rgb(44,132,0)');
+          }
+        });
+      }
+    }
+  };
+  for (const s of town.streets) if (s.since <= year) for (const l of s.lines) road(l, s.width, (s.worn || 0) * 0.35);
+  for (const a of town.alleys) if ((a.since || 0) <= year) for (const l of a.lines || [a.line]) for (let i = 0; i + 1 < l.length; i++) { const p = l[i], q = l[i + 1], n = Math.max(1, Math.round(Math.hypot(q[0] - p[0], q[1] - p[1]) / 40)); for (let k = 0; k < n; k++) { const a0 = [lerp(p[0], q[0], k / n), lerp(p[1], q[1], k / n)], a1 = [lerp(p[0], q[0], (k + 1) / n), lerp(p[1], q[1], (k + 1) / n)], u = clamp((busy.get(key((a0[0] + a1[0]) / 2, (a0[1] + a1[1]) / 2)) || 0) / 3.4, 0, 1); if (u > 0.12) line(g, [a0, a1], 6 + 7 * u, `rgb(${50 + 80 * u},0,0)`); } }
+  // open ground round the elevators and tracks, churned by grain wagons
+  const main_ = survey.tracks.find((t) => t.name === 'main'), rail = (s, d) => [663 + 0.2698 * s + 0.9629 * d, 0.9629 * s - 0.2698 * d];
+  for (const [w, c] of [[190, 40], [120, 45]]) line(g, [rail(-770, -105), rail(720, -105)], w, `rgb(${c},0,0)`);
+  line(g, [rail(-760, 62), rail(620, 62)], 90, 'rgb(48,0,0)');
+  for (const b of survey.buildings) {
+    const poly = b.parts[0].poly, trade = !/dwelling|church|school|shed|autohouse/.test(b.kind);
+    for (const p of b.parts) { line(g, [...p.poly, p.poly[0]], trade ? 30 : 34, trade ? 'rgb(58,0,0)' : 'rgb(0,72,0)'); line(g, [...p.poly, p.poly[0]], trade ? 12 : 13, trade ? 'rgb(40,0,0)' : 'rgb(16,66,0)'); }
+    if (b.kind === 'dwelling' && b.faces) { const [x, z] = centroid(poly), q = bounds(poly), o = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] }[b.faces], d = Math.abs(o[0]) ? (q[2] - q[0]) / 2 : (q[3] - q[1]) / 2; line(g, [[x + o[0] * d, z + o[1] * d], [x + o[0] * (d + 34) + (rnd() - 0.5) * 8, z + o[1] * (d + 34) + (rnd() - 0.5) * 8]], 3.4, 'rgb(150,0,0)'); line(g, [[x - o[0] * d, z - o[1] * d], [x - o[0] * (d + 40) + (rnd() - 0.5) * 30, z - o[1] * (d + 40) + (rnd() - 0.5) * 30]], 2.8, 'rgb(95,0,0)'); }
+    for (const p of b.parts) { fill(h, p.poly, 'rgb(150,0,0)'); line(h, [...p.poly, p.poly[0]], 5, 'rgb(75,0,0)'); line(h, [...p.poly, p.poly[0]], 13, 'rgb(38,0,0)'); line(h, [...p.poly, p.poly[0]], 26, 'rgb(20,0,0)'); }
+  }
+  for (const t of survey.tracks) { line(g, t.line, 17, 'rgb(0,0,120)'); line(g, t.line, 11, 'rgb(0,0,135)'); }
+  for (const f of survey.features) { if (f.type === 'pile' || f.type === 'platform') { line(h, [...f.poly, f.poly[0]], 9, 'rgb(60,0,0)'); fill(h, f.poly, 'rgb(130,0,0)'); line(g, [...f.poly, f.poly[0]], 18, 'rgb(70,0,0)'); } if (f.type === 'well' || f.type === 'watertower') { line(g, [f.at, [f.at[0] + 0.1, f.at[1]]], 34, 'rgb(90,0,0)'); } if (f.type === 'fence' && /stock|pen/i.test(f.note || '')) fill(g, f.line, 'rgb(150,0,0)'); }
+  if (town.park && town.park.since <= year) fill(h, town.park.poly, 'rgb(0,0,150)');
+  h.globalCompositeOperation = 'lighter';
+  for (const c of survey.coverage) fill(h, c, 'rgb(0,255,0)');
+  const tex = (c) => { const t = new THREE.CanvasTexture(c); t.flipY = false; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 8; return t; };
+  return { main: tex(main), aux: tex(aux) };
+}
+
+function grid() {
+  const run = (a, b, step) => { const v = []; for (let x = a; x <= b + 0.1; x += step) v.push(x); let s = step, lo = a, hi = b; while (hi < 62000) { s *= 1.17; hi += s; v.push(hi); } s = step; while (lo > -62000) { s *= 1.17; lo -= s; v.unshift(lo); } return v; };
+  return [run(-1900, 2100, 25), run(-1700, 1800, 25)];
+}
+
+export class Ground extends THREE.Mesh {
+  constructor(terrain, skins) {
+    const [xs, zs] = grid(), nx = xs.length, nz = zs.length, pos = new Float32Array(nx * nz * 3), nor = new Float32Array(nx * nz * 3), idx = new Uint32Array((nx - 1) * (nz - 1) * 6), H = (x, z) => terrain.height(x, z);
+    let k = 0; for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++, k += 3) { const x = xs[i], z = zs[j], e = Math.max(12, Math.max(Math.abs(x), Math.abs(z)) * 0.012), y = H(x, z), a = (H(x - e, z) - H(x + e, z)) / (2 * e), b = (H(x, z - e) - H(x, z + e)) / (2 * e), l = Math.hypot(a, 1, b); const far = Math.hypot(x, z), drop = far > 20000 ? -Math.pow((far - 20000) / 5280, 2) * 0.67 : 0; pos[k] = x; pos[k + 1] = y + drop; pos[k + 2] = z; nor[k] = a / l; nor[k + 1] = 1 / l; nor[k + 2] = b / l; }
+    k = 0; for (let j = 0; j + 1 < nz; j++) for (let i = 0; i + 1 < nx; i++) { const a = j * nx + i; idx[k++] = a; idx[k++] = a + nx; idx[k++] = a + 1; idx[k++] = a + 1; idx[k++] = a + nx; idx[k++] = a + nx + 1; }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); geo.setIndex(new THREE.BufferAttribute(idx, 1));
+    const blank = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); blank.needsUpdate = true;
+    const u = {
+      uGround: { value: skins.color }, uMean: { value: skins.mean }, uRelief: { value: skins.relief }, uMainA: { value: blank }, uMainB: { value: blank }, uAuxA: { value: blank }, uAuxB: { value: blank }, uBlend: { value: 0 },
+      uFrame: { value: new THREE.Vector4(MASK.x, MASK.z, MASK.w, MASK.d) }, uSection: { value: new THREE.Vector3(SECTION.x, SECTION.z, SECTION.mile) },
+      uGrassA: { value: new THREE.Color(0xbfa164) }, uGrassB: { value: new THREE.Color(0x97824e) }, uStraw: { value: new THREE.Color(0xd2b571) }, uSoil: { value: new THREE.Color(0x6a5642) }, uDirt: { value: new THREE.Color(0xa89173) }, uGreen: { value: 0 }, uCrop: { value: 0 }, uVeil: { value: 1 }, uAlt: { value: 500 },
+    };
+    const mat = new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0, fog: false });
+    mat.onBeforeCompile = (s) => {
+      Object.assign(s.uniforms, air, u);
+      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWorld;').replace('#include <project_vertex>', 'vWorld = transformed;\n#include <project_vertex>');
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', /* glsl */`#include <common>
+        precision highp sampler2DArray; varying vec3 vWorld; uniform sampler2DArray uGround, uRelief; uniform vec3 uMean[8]; uniform sampler2D uMainA, uMainB, uAuxA, uAuxB, uNoise; uniform vec4 uFrame; uniform vec3 uSection, uGrassA, uGrassB, uStraw, uSoil, uDirt; uniform float uBlend, uGreen, uCrop, uSnow, uCloud, uTime, uVeil, uAlt; ${HAZE}
+        float gAo; vec2 gBump; float gShade;
+        float hash( vec2 p ) { vec3 q = fract( vec3( p.xyx ) * 0.1031 ); q += dot( q, q.yzx + 33.33 ); return fract( ( q.x + q.y ) * q.z ); }
+        float gFar;
+        vec4 pick( float layer, vec2 a, vec2 b, float m, inout vec2 bump, float w ) { vec4 c = mix( texture( uGround, vec3( a, layer ) ), texture( uGround, vec3( b, layer ) ), m ); c.rgb = mix( c.rgb, uMean[ int( layer ) ], gFar ); vec4 r = texture( uRelief, vec3( a, layer ) ); bump += ( r.rg * 2.0 - 1.0 ) * w; c.rgb /= uMean[ int( layer ) ]; return c; }`)
+        .replace('#include <map_fragment>', /* glsl */`
+        vec2 w = vWorld.xz, mk = ( w - uFrame.xy ) / uFrame.zw; float far = length( vWorld - cameraPosition ), inMask = step( 0.0, min( min( mk.x, mk.y ), min( 1.0 - mk.x, 1.0 - mk.y ) ) );
+        vec4 mask = mix( texture2D( uMainA, mk ), texture2D( uMainB, mk ), uBlend ) * inMask, aux = mix( texture2D( uAuxA, mk ), texture2D( uAuxB, mk ), uBlend ) * inMask;
+        vec4 n1 = texture2D( uNoise, w / 2300.0 ), n2 = texture2D( uNoise, w / 310.0 ), n3 = texture2D( uNoise, w / 37.0 );
+        gFar = smoothstep( 500.0, 2600.0, far ) * 0.92; vec2 ta = w / 24.0, tb = mat2( 0.8, 0.6, -0.6, 0.8 ) * w / 57.0; float tm = smoothstep( 0.35, 0.65, n2.b );
+        gBump = vec2( 0.0 ); vec2 none = vec2( 0.0 );
+        // open country: sod, stubble and plowed land in the quarter-sections of the federal survey
+        vec2 sc = ( w - uSection.xy ) / uSection.z, q = sc * 4.0, cell = floor( q ), f = fract( q ); vec2 quarter = floor( sc * 2.0 );
+        float outside = smoothstep( 120.0, 420.0, max( max( -1750.0 - w.x, w.x - 1790.0 ), max( -1560.0 - w.y, w.y - 1640.0 ) ) );
+        float strip = hash( quarter + 3.1 ) < 0.5 ? cell.x * 7.0 + floor( f.x * 2.0 ) : cell.y * 13.0 + floor( f.y * 2.0 );
+        float pickField = hash( quarter * 1.7 + strip * 0.31 + 9.7 ), tilled = step( 0.42, hash( quarter + 17.0 ) ) * outside; vec2 school = step( abs( sc - vec2( 0.5, -0.5 ) ), vec2( 0.5 ) ); tilled *= 1.0 - school.x * school.y;
+        vec2 e = min( f, 1.0 - f ) * uSection.z / 4.0; tilled *= smoothstep( 16.0, 30.0, min( e.x, e.y ) + ( n3.g - 0.5 ) * 9.0 );
+        float isPlow = step( 0.66, pickField ), isStubble = step( pickField, 0.66 ) * step( 0.16, pickField );
+        vec2 toLine = abs( fract( sc + 0.5 ) - 0.5 ) * uSection.z; float lane = min( toLine.x, toLine.y );
+        float track = outside * ( 1.0 - smoothstep( 7.0, 13.0, lane + ( n2.g - 0.5 ) * 7.0 ) ) * 0.62 * smoothstep( 1.5, 4.0, lane + 1.4 );
+        float dirt = max( track, smoothstep( 0.2, 0.62, mask.r + ( n3.r - 0.5 ) * 0.36 + ( n2.r - 0.5 ) * 0.16 ) ), yard = smoothstep( 0.12, 0.5, mask.g + ( n3.g - 0.5 ) * 0.3 ) * ( 1.0 - dirt ), cinder = smoothstep( 0.32, 0.72, mask.b + ( n3.b - 0.5 ) * 0.34 );
+        // grass
+        float dry = clamp( 0.5 + ( n1.r - 0.5 ) * 0.9 + ( n2.g - 0.5 ) * 0.8 + ( n3.a - 0.5 ) * 0.35, 0.0, 1.0 );
+        vec3 sod = mix( uGrassA, uGrassB, dry );
+        vec3 col = mix( pick( 1.0, ta, tb, tm, gBump, 1.0 - uGreen ).rgb, pick( 7.0, ta, tb, tm, gBump, uGreen ).rgb, uGreen ) * sod;
+        if ( tilled > 0.0 ) {
+          vec2 rows = hash( quarter + 3.1 ) < 0.5 ? w.yx : w.xy; vec3 land = mix( pick( 5.0, rows / 24.0, rows / 24.0, 0.0, none, 0.0 ).rgb * mix( uStraw, uGrassA, uCrop * 0.7 ), pick( 6.0, rows / 24.0, rows / 24.0, 0.0, none, 0.0 ).rgb * uSoil, isPlow );
+          col = mix( col, land * ( 0.86 + 0.28 * hash( quarter + strip ) ) * ( 0.88 + 0.24 * n2.a ), tilled * max( isPlow, isStubble ) );
+        }
+        col = mix( col, pick( 2.0, ta, tb, tm, gBump, yard ).rgb * mix( sod, uDirt, 0.45 ), yard * 0.8 );
+        vec2 warp = 0.095 * ( n3.gb - 0.5 );
+        vec3 grit = pick( 0.0, ta + warp, tb * 1.4 - warp, tm, gBump, dirt * 0.38 ).rgb;
+        vec3 earth = mix( vec3(1.0), grit, 0.48 ) * uDirt * vec3(1.08, 1.03, 0.97);
+        float ruts = mask.g * ( 1.0 - smoothstep( 110.0, 670.0, far ) );
+        earth *= ( 0.78 + 0.34 * n2.b + 0.13 * n3.a ) * ( 1.0 - 0.40 * ruts * (0.25 + n3.r) );
+        col = mix( col, earth, dirt ); col = mix( col, pick( 3.0, ta, tb, 0.3, gBump, cinder ).rgb * vec3( 0.17, 0.145, 0.12 ), cinder );
+        col = mix( col, col * vec3( 0.86, 1.02, 0.8 ), aux.b );
+        // finer grain close to the eye
+        float near = 1.0 - smoothstep( 12.0, 90.0, far );
+        if ( near > 0.0 ) {
+          float k = dirt > 0.5 ? 0.0 : cinder > 0.5 ? 3.0 : uGreen > 0.5 ? 7.0 : yard > 0.5 ? 2.0 : 1.0;
+          vec3 g = vec3( tb * 9.7 + 0.37 + warp, k );
+          col *= mix( vec3( 1.0 ), texture( uGround, g ).rgb / uMean[ int( k ) ], near * (0.72 - 0.49 * dirt) );
+          gBump += ( texture( uRelief, g ).rg * 2.0 - 1.0 ) * near * 0.4;
+        }
+        // snow, thinner where traffic wore it down
+        float cover = uSnow * smoothstep( 0.05, 0.5, 1.15 - dirt * 0.62 - cinder * 0.5 - yard * 0.12 - isPlow * tilled * 0.35 + ( n3.r - 0.5 ) * 1.0 + ( n2.a - 0.5 ) * 0.5 - aux.r * 0.5 );
+        vec2 sb = vec2( 0.0 ); vec3 white = mix( vec3( 1.0 ), pick( 4.0, ta, tb, tm, sb, 1.0 ).rgb, 0.8 ) * vec3( 0.84, 0.88, 0.95 ); col = mix( col, white, cover ); gBump = mix( gBump, sb, cover );
+        // land outside the survey: hatched like a blank on the map, fading into open country
+        float known = aux.g, plat = 1.0 - smoothstep( 0.0, 520.0, max( max( -1500.0 - w.x, w.x - 1700.0 ), max( -1320.0 - w.y, w.y - 1400.0 ) ) ), blank = ( 1.0 - smoothstep( 0.35, 0.65, known ) ) * plat * uVeil;
+        // Use screen spacing so the marks stay legible without shimmering on the horizon.
+        float stripe = mod( gl_FragCoord.x - gl_FragCoord.y, 12.0 );
+        float hatch = 1.0 - smoothstep( 0.45, 1.55, abs( stripe - 6.0 ) );
+        vec3 paper = dot( col, vec3( 0.34, 0.5, 0.16 ) ) * vec3( 1.05, 1.0, 0.9 );
+        float veil = blank * ( 0.36 + 0.55 * smoothstep( 10.0, 220.0, uAlt ) );
+        col = mix( col, (paper * 0.68 + vec3(0.22, 0.20, 0.16)) * (1.0 - 0.27 * hatch), veil );
+        gShade = 1.0 - 0.32 * uCloud * smoothstep( 0.5, 0.72, texture2D( uNoise, w / 9000.0 + vec2( uTime * 0.0011, uTime * 0.0004 ) ).r );
+        gAo = 1.0 - 0.72 * clamp( aux.r * 1.25, 0.0, 1.0 ); gBump *= 1.0 - smoothstep( 60.0, 900.0, far );
+        diffuseColor.rgb = col * ( 0.6 + 0.4 * gAo );`)
+        .replace('#include <normal_fragment_maps>', 'normal = normalize( normal + ( viewMatrix * vec4( gBump.x, 0.0, - gBump.y, 0.0 ) ).xyz * 0.75 );')
+        .replace('#include <aomap_fragment>', 'reflectedLight.indirectDiffuse *= gAo; reflectedLight.indirectSpecular *= gAo * 0.5; reflectedLight.directDiffuse *= gShade;')
+        .replace('#include <tonemapping_fragment>', 'gl_FragColor.rgb = haze( gl_FragColor.rgb, vWorld );\n#include <tonemapping_fragment>');
+    };
+    mat.customProgramCacheKey = () => 'ground';
+    super(geo, mat); this.receiveShadow = true; this.frustumCulled = false; this.u = u;
+  }
+  /** Show one survey's streets and yards, or fade between two. */
+  show(a, b = a, blend = 0) { const u = this.u; u.uMainA.value = a.main; u.uAuxA.value = a.aux; u.uMainB.value = b.main; u.uAuxB.value = b.aux; u.uBlend.value = blend; }
+}

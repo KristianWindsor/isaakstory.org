@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Eureka, South Dakota, in 3D | IsaakStory.org</title>
+    <meta name="description" content="Walk the streets of Eureka, South Dakota, from 1893 to 1921. Explore the Isaak family’s neighborhood and compare five Sanborn fire insurance maps.">
+    <link rel="stylesheet" href="/eureka/eureka.css">
+    <script type="importmap">{ "imports": { "three": "/eureka/vendor/three-0.188.0.min.js" } }</script>
+    <script type="module" src="/eureka/js/main.js"></script>
+</head>
+<body>
+    <main id="experience" inert>
+    <canvas id="view" tabindex="0" aria-label="Explore Eureka. Use the arrow keys to move, plus and minus to zoom, or Find to visit a building."></canvas>
+    <canvas id="atlas" aria-hidden="true" hidden></canvas>
+    <div id="markers"></div>
+    <div id="tooltip" hidden></div>
+    <header class="paper">
+        <a href="/" title="Back to IsaakStory.org">IsaakStory.org</a>
+        <h1>Eureka<span>, South Dakota</span></h1>
+    </header>
+    <nav id="tools" aria-label="Explore">
+        <button id="find" class="primary" aria-label="Find a place" aria-controls="panel">
+            <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.7"/><path d="m15 15 6 6"/></svg>
+            <span>Find<span class="wide"> a place</span></span>
+        </button>
+        <button id="map" class="paper" aria-pressed="false" title="Switch between the Sanborn map and the 3D town">
+            <svg viewBox="0 0 24 24"><path d="M2 5 9 2l6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6 3V5"/></svg>
+            <span>Map</span>
+        </button>
+        <button id="help" class="paper" aria-label="Controls and historical evidence" title="Controls and historical evidence">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M9 9a3 3 0 1 1 4.7 2.5c-1.2.7-1.7 1-1.7 2.4m0 3v.1"/></svg>
+        </button>
+    </nav>
+    <nav id="camera" aria-label="View controls">
+        <div class="paper">
+            <button id="home" aria-label="Reset view" title="Reset view">
+                <svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5M7 12l5-4 5 4m-9-1v5h8v-5"/></svg>
+            </button>
+            <button id="north" aria-label="Face north" title="Face north">
+                <svg viewBox="0 0 24 24"><path fill="#ab492d" stroke="none" d="M12 0 6 14l6-2 6 2z"/><path fill="currentColor" stroke="none" d="M12 24 6 14l6-2 6 2z"/></svg>
+            </button>
+            <button id="labels" aria-label="Place and street labels" aria-pressed="true" title="Place and street labels">
+                <svg viewBox="0 0 24 24"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            </button>
+        </div>
+        <div class="paper">
+            <button id="closer" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+            <button id="farther" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+        </div>
+        <button id="walk" class="primary" aria-label="Walk here" title="Walk here">
+            <svg viewBox="0 0 24 24"><circle cx="13.5" cy="3.5" r="1.6"/><path d="m6 13 2-5 5-1 3 5 3 1M13 7l-2 7 4 3 1 5m-6-5-4 5"/></svg>
+            <span>Walk</span>
+        </button>
+    </nav>
+    <div id="caption">
+        <button id="coverage" class="paper" title="About the survey boundary"><i></i><span>Outside survey</span></button>
+        <a id="map-note" class="paper" target="_blank" rel="noopener" hidden></a>
+    </div>
+    <nav id="timeline" class="paper" aria-label="Survey timeline">
+        <button id="overview" aria-controls="panel" title="About this survey">
+            <strong id="label"></strong><span id="headline"></span>
+            <svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg>
+        </button>
+        <div id="years"></div>
+    </nav>
+    <aside id="panel" class="paper" aria-labelledby="heading" data-keys hidden>
+        <div class="bar">
+            <button id="back" hidden>‹ All places</button>
+            <span id="kicker"></span>
+            <button id="close" aria-label="Close panel"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+        </div>
+        <div id="content">
+            <h2 id="heading" tabindex="-1"></h2>
+            <div id="details"></div>
+        </div>
+        <div id="actions" hidden></div>
+    </aside>
+    <p id="hint" class="paper" hidden></p>
+    </main>
+    <p id="status" class="paper" role="status">Building the town…</p>
+    <noscript><style>#status,nav {display:none}</style>Exploring the town requires JavaScript. <a href="/">Return home</a></noscript>
+</body>
+</html>
