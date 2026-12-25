@@ -31,6 +31,8 @@ The collection includes church registers, passenger manifests, census records, n
 
 Research dossiers bring together findings about individual people, places, and events. They are working documents intended to preserve discoveries, document sources, identify conflicting evidence, and help future research pick up where previous investigations left off.
 
+Historical claims should be traceable to their sources, conflicting evidence documented, and established facts clearly distinguished from interpretations and open questions.
+
 See the [research README](research/README.md) for more information about the collection and how to use it.
 
 ## Working with AI
@@ -39,11 +41,11 @@ Much of this research is conducted using AI models from OpenAI and Anthropic. I 
 
 Part of the project is experimenting with how to conduct historical research more effectively with AI, developing custom skills, refining research workflows, and organizing knowledge so that each research session can build on the last.
 
-## Historical accuracy
+## Historical novel
 
-This project began as research for a historical novel and has since grown into a broader effort to document the family's actual history.
+This project began as a historical novel about my grandmother's family. As the research grew, documenting the family's actual history became a project in its own right.
 
-The novel takes creative liberties with dialogue, characters, and events. The research collection is maintained separately and held to a high standard of historical accuracy. Claims should be traceable to their sources, conflicting evidence documented, and established facts clearly distinguished from interpretations and open questions.
+The [novel](website/story/) draws heavily on that research, taking creative liberties with dialogue, characters, and events to tell the family's story. It remains a work in progress.
 
 ## Running the website locally
 
