@@ -294,7 +294,7 @@ Farther along were his uncle Michael's grave and Aunt Dorothea's. His grandfathe
 
 Uncle Johann stood beside him at the open grave, his cap in both hands.
 
-They set the coffin down. The schoolmaster read Christ's promise of resurrection. Gottlieb heard his mother's voice answering the prayer, and found the words with her.
+They set the coffin down. The sexton read Christ's promise of resurrection. Gottlieb heard his mother's voice answering the prayer, and found the words with her.
 
 When the hymn began, his uncle's voice was so like his father's that Gottlieb turned toward him. The ropes tightened and the coffin descended. When the first earth struck the lid, his mother caught Gottlieb's wrist.
 
