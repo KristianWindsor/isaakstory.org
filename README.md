@@ -23,9 +23,9 @@ The research collection is organized geographically, following the family's migr
 
 | Period | Region |
 |---|---|
-| Before 1815 | [Prussia and Poland](research/poland/) |
-| 1815–1878 | [Bessarabia, Russian Empire](research/bessarabia/) |
-| 1878 onward | [Dakota Territory, North Dakota, and South Dakota](research/dakota/) |
+| Before 1815 | [Prussia and Poland](research/sources/poland/) |
+| 1815–1878 | [Bessarabia, Russian Empire](research/sources/bessarabia/) |
+| 1878 onward | [Dakota Territory, North Dakota, and South Dakota](research/sources/dakota/) |
 
 The collection includes church registers, passenger manifests, census records, newspapers, autobiographies, family recollections, village histories, and research into everyday life during each period.
 
