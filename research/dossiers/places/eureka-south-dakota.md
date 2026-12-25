@@ -6,6 +6,8 @@ aliases:
   - "Eureka, McPherson County"
   - "Eureka, Süd-Dakota"
   - "Eureka, Dakota Territory"
+related_ids:
+  - "gottlieb-isaak-1834"
 ---
 
 # Eureka, South Dakota
@@ -101,11 +103,11 @@ A one-storey dwelling is on Lot 7 by 1893. In 1898 its number is 501. In 1900 Da
 
 ### Where Gottlieb stayed after the sale
 
-In April 1906 the English *Eureka Post* said he had returned from Manhaven and was living with his daughter Mrs. Fred Netzer. In 1910 the census lists a widowed father-in-law, Gottlieb Isaak, 75, with Friedrich, Emilie and Ida in the third ward. The surname is hard to read. Compare the First Avenue household in 1900 with Friedrich, Amelia (born May 1872), Edith and Anna. Age, marriage duration and the newspaper relationship favor this household. But Amelia reports five children born and two living in 1900, while the faint 1910 counts appear to be one and one. Edith and Ida could be different children, Anna is absent in 1910, and the immigration years vary.[^return][^c1910][^c1900-s][^mosel]
+In April 1906 the English *Eureka Post* said he had returned from Manhaven and was living with his daughter Mrs. Fred Netzer. In 1910 the census lists a widowed father-in-law, Gottlieb Isaak, 75, with Friedrich, Emilie and Ida in the third ward. The surname is hard to read. Compare the First Avenue household in 1900 with Friedrich, Amelia (born May 1872), Edith and Anna. Age, marriage duration and the newspaper relationship favor this household. But Amelia reports five children born and two living in 1900, while the faint 1910 counts appear to be one and one. Edith and Ida could be different children, and the immigration years vary. Anna fits the Anna R. Netzer whose death was reported in June 1905, as [Gottlieb’s dossier](../people/gottlieb-isaak-1834.md#where-did-he-live-after-louise-died) explains.[^anna][^return][^c1910][^c1900-s][^mosel]
 
 Gottlieb reckoned he spent eight years visiting his children. He recalled leaving Emanuel in Wisconsin and reaching Eureka on 28 October. He dated a night of severe rheumatism there to 13 November 1913, suggesting October of that year. He dated his own account at Eureka on 17 March 1914.[^memoir]
 
-A [1914 Eureka notice](../../sources/dakota/newspapers/deutscher-herold-1914-07-16-emilie-metzger.md) reports a Lutheran burial on **25 June** for Emilie, born at Sophienthal in 1872, daughter of Gottlieb Isaak. It names her husband Friedrich and one surviving daughter, five brothers and three sisters. The newspaper prints **Metzger** twice. The family details make this a strong candidate for Mrs. Netzer. The burial register or death certificate should decide the surname and date of death.[^emilie]
+A [1914 Eureka notice](../../sources/dakota/newspapers/deutscher-herold-1914-07-16-emilie-metzger.md) reports a Lutheran burial on **25 June** for Emilie, born at Sophienthal in 1872, daughter of Gottlieb Isaak. It names her husband Friedrich and one surviving daughter, five brothers and three sisters. The newspaper prints **Metzger** twice. The family details make this a strong candidate for Mrs. Netzer. The number of siblings also matches [the lists in Gottlieb’s dossier](../people/gottlieb-isaak-1834.md#how-many-children). The burial register or death certificate should decide the surname and date of death.[^emilie]
 
 A marriage index gives Frederick Netzer of Eureka, 47, and Margarete Duchla at Kulm, North Dakota, on 6 September 1916. Friedrich in the 1900 census would have been 46. The 1917 deed names Friedrich and Margaretha Netzer as husband and wife. This is consistent with remarriage, but neither record identifies the husband’s first wife.[^marriage][^deed-1917][^c1900-s]
 
@@ -340,8 +342,9 @@ The notes below give the individual pages and entries. Web sources checked 24–
 [^sale]: [*Die Eureka Post*, 28 October 1909](../../sources/dakota/newspapers/die-eureka-post-1909-10-28.md), [p. 2 advertisement](../../sources/dakota/newspapers/img/die-eureka-post-1909-10-28-page-2-david-isaak-ad.jpg), “Schnittwaaren”, “Ueberschuhe” and “Eisenwaaren”, signed David Isaak.
 [^wedding]: [*Die Eureka Post*, 21 December 1904](../../sources/dakota/newspapers/die-eureka-post-1904-12-21.md), [p. 5](https://www.loc.gov/resource/sn99062854/1904-12-21/ed-1/?sp=5), golden wedding and “Danksagung”. [English translation of the same report](../../sources/dakota/gottlieb-isaak-golden-wedding-1904.md).
 [^stegmeier]: *Die Eureka Post*, 1 November 1905, [p. 5](https://www.loc.gov/resource/sn99062854/1905-11-01/ed-1/?sp=5), “Eureka und Umgegend”, foot of column 2, “das Haus von Gottlieb Iſaak alt gemiethet”.
-[^return]: *Eureka Post*, 6 April 1906, [p. 1](https://www.loc.gov/resource/sn99062853/1906-04-06/ed-1/?sp=1), column 2, last item, “Gottlieb Isaak returned”.
-[^c1910]: 1910 U.S. census, McPherson County, Eureka, ED 299, [sheet 8A](https://archive.org/details/13thcensus1910po1483unit/page/n403/mode/1up), lines 3–6, dwelling 154, family 158. NARA T624 roll 1483.
+[^return]: *Eureka Post*, 6 April 1906, [p. 1](https://www.loc.gov/resource/sn99062853/1906-04-06/ed-1/?sp=1), column 2, last item, “Gottlieb Isaak returned”. [Notice](../../sources/dakota/newspapers/eureka-post-1906-04-06-gottlieb-isaak.md).
+[^anna]: *Eureka Post*, 16 June 1905, [p. 1](https://www.loc.gov/resource/sn99062853/1905-06-16/ed-1/?sp=1), “Died”, Anna R. Netzer, daughter of Mr. and Mrs. Fred Netzer.
+[^c1910]: 1910 U.S. census, McPherson County, Eureka, ED 299, [sheet 8A](https://archive.org/details/13thcensus1910po1483unit/page/n403/mode/1up), lines 3–6, dwelling 154, family 158. NARA T624 roll 1483. [Household extract](../../sources/dakota/1910-census-eureka-ed-299-isaak-household.md).
 [^c1910-sons]: 1910 U.S. census, same district and roll, [sheet 2A](https://archive.org/details/13thcensus1910po1483unit/page/n391/mode/1up), lines 31–42, and [sheet 3B](https://archive.org/details/13thcensus1910po1483unit/page/n394/mode/1up), lines 84–88.
 [^emilie]: *Deutscher Herold*, 16 July 1914, [p. 4](https://newspaperarchive.com/deutscher-herold-jul-16-1914-p-4/) (subscription), column 3, McPherson County, second Eureka notice. [German](../../sources/dakota/newspapers/deutscher-herold-1914-07-16-emilie-metzger-de.md) and [English](../../sources/dakota/newspapers/deutscher-herold-1914-07-16-emilie-metzger.md).
 [^marriage]: LaMoure County, North Dakota, marriage 1531, [Konrad transcription by bride](https://www.blackseagr.org/pdfs/konrad/Marriage-LaMoureND-1883-1926-bride.pdf#page=9), Duchla, 6 September 1916. Indexed text inspected. Direct download of the by-certificate list was blocked.
