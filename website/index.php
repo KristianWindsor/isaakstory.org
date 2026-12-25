@@ -60,6 +60,23 @@ function chapterInfo(string $file): array {
     return ['label' => $h2, 'title' => $h1, 'location' => $loc];
 }
 
+function renderMarkdown(string $file): string {
+    require_once __DIR__ . '/lib/Parsedown.php';
+    return (new Parsedown())->text(file_get_contents($file));
+}
+
+// Adds a drop cap to the first paragraph after the title block's divider,
+// skipping any quotes and lists that come before it. A paragraph whose only
+// markup is a single italic phrase gets none.
+function addDropCap(string $html): string {
+    $opening = '~(<hr />(?:\n<(blockquote|[ou]l)\b.*?\n</\2>)*+.*?)<p>(.*?)</p>~s';
+    return preg_replace_callback($opening, function ($match) {
+        [$original, $before, , $paragraph] = $match;
+        preg_match_all('~<[a-z]+~', $paragraph, $tags);
+        return $tags[0] === ['<em'] ? $original : $before . '<p class="drop-cap">' . $paragraph . '</p>';
+    }, $html, 1);
+}
+
 $prevChapter = $nextChapter = null;
 $prevTitle   = $nextTitle   = '';
 $pageTitle   = 'IsaakStory.org';
@@ -80,6 +97,14 @@ if ($chapter !== null) {
 } elseif ($slug === 'map-gallery') {
     $pageTitle = 'Map Gallery | IsaakStory.org';
 }
+
+$content = '';
+if ($contentFile !== null) {
+    $content = renderMarkdown($contentFile);
+    if ($pageType === 'chapter') {
+        $content = addDropCap($content);
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -94,7 +119,7 @@ if ($chapter !== null) {
     <nav class="top-nav">
         <a class="home-link" href="/">IsaakStory.org</a>
     </nav>
-    <div id="content"></div>
+    <div id="content"><?= $content ?></div>
     <?php if ($pageType === 'chapter'): ?>
     <nav class="bottom-nav">
         <?php if ($prevChapter): ?>
@@ -111,21 +136,6 @@ if ($chapter !== null) {
         <?php endif; ?>
     </nav>
     <?php endif; ?>
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-    <script>
-        const md = <?= json_encode(file_get_contents($contentFile)) ?>;
-        document.getElementById('content').innerHTML = marked.parse(md);
-        <?php if ($pageType === 'chapter'): ?>
-        const hr = document.querySelector('#content hr');
-        if (hr) {
-            let el = hr.nextElementSibling;
-            while (el && el.tagName !== 'P') el = el.nextElementSibling;
-            if (el && !(el.children.length === 1 && el.firstElementChild.tagName === 'EM')) {
-                el.classList.add('drop-cap');
-            }
-        }
-        <?php endif; ?>
-    </script>
 <?php else: ?>
     <header class="site-header">
         <h1 class="site-title">IsaakStory.org</h1>
