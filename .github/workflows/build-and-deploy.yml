@@ -6,6 +6,8 @@ on:
     # Everything the image is built from, and this workflow. See docs/deployment.md.
     paths:
       - 'website/**'
+      - 'research/sources/dakota/img/eureka-sanborn-fire-insurance-maps-1893-1921/*.jpg'
+      - 'research/sources/dakota/img/eureka-south-dakota-northwestern-miller-1900/*.jpg'
       - 'Dockerfile'
       - 'Dockerfile.dockerignore'
       - '.dockerignore'

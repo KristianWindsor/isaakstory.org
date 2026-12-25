@@ -1,6 +1,39 @@
 <?php
 $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 
+// Keep a single copy of the historical plates. Only these filenames have public routes.
+if (str_starts_with($uri, '/eureka/archive/')) {
+    $name = substr($uri, strlen('/eureka/archive/'));
+    $dir = __DIR__ . '/../research/sources/dakota/img/';
+    if (preg_match('/^(1893|1898|1904|1913|1921)-sheet-[1-6]\.jpg$/D', $name)) {
+        $dir .= 'eureka-sanborn-fire-insurance-maps-1893-1921/';
+    } elseif (in_array($name, ['p393-farmers-unloading-wheat.jpg', 'p393-street-scene-in-the-fall.jpg', 'p425-grain-warehouses.jpg'], true)) {
+        $dir .= 'eureka-south-dakota-northwestern-miller-1900/';
+    } else {
+        http_response_code(404);
+        exit;
+    }
+    if (!is_file($dir . $name)) {
+        http_response_code(404);
+        exit;
+    }
+    header('Content-Type: image/jpeg');
+    header('Cache-Control: public, max-age=86400');
+    readfile($dir . $name);
+    exit;
+}
+
+// Compress the town data and the bundled Three.js module on the PHP server.
+if (preg_match('~^/eureka/(data|vendor|js)/[a-z0-9.-]+\.(js|json)$~D', $uri, $asset) && is_file(__DIR__ . $uri)) {
+    header('Content-Type: ' . ($asset[2] === 'js' ? 'text/javascript' : 'application/json'));
+    header('Vary: Accept-Encoding');
+    if (function_exists('ob_gzhandler')) {
+        ob_start('ob_gzhandler');
+    }
+    readfile(__DIR__ . $uri);
+    exit;
+}
+
 if (is_file(__DIR__ . $uri)) {
     return false;
 }
