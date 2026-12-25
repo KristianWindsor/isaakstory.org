@@ -12,6 +12,7 @@ import { Life } from './life.js';
 import { $, Guide, dimensions, covered } from './guide.js';
 import { Atlas } from './atlas.js';
 import { Markers } from './markers.js';
+import { Riding } from './riding.js';
 
 async function load(name) {
   const r = await fetch('/eureka/data/' + name + '.json');
@@ -43,6 +44,7 @@ async function start() {
 
   const guide = new Guide({ places, sources, controls, townData, select, go, walk, map, chooseYear, close, clearSelection });
   const markers = new Markers(guide);
+  const riding = new Riding(controls, townData.streets, () => { sun.shadow.needsUpdate = true; });
 
   const compact = () => innerWidth <= 700 && !(innerHeight <= 600 && innerWidth > innerHeight);
 
@@ -69,6 +71,7 @@ async function start() {
     if (location.hash !== hash) history.replaceState(null, '', location.pathname + location.search + hash);
   }
   async function visitLink() {
+    riding.leave();
     const [year, id] = location.hash.slice(1).split('/');
     close();
     await show(index.surveys.some(s => s.year === +year) ? +year : index.start);
@@ -206,7 +209,8 @@ async function start() {
     return null;
   }
   controls.addEventListener('tap', ({ detail: { x, y, type } }) => {
-    if (!shown) return;
+    if (!shown || controls.riding) return;
+    if (controls.walking && !guide.page && riding.approach(shown.life, shown.town, x, y)) return;
     const t = pick(x, y, type === 'touch');
     if (t) { select(t, false); return; }
     const pt = controls.ground(x, y);
@@ -215,7 +219,7 @@ async function start() {
     else if (pt && !covered(guide.survey, pt.x, pt.z)) hint('Outside the survey. Buildings here are unknown.');
   });
   controls.addEventListener('hover', ({ detail: { x, y } }) => {
-    if (!shown || controls.flight) return;
+    if (!shown || controls.flight || controls.riding) return;
     const t = pick(x, y);
     if (!t) { clearHover(); return; }
     if (!hover || hover.building !== t.building) highlight('hover', t);
@@ -298,6 +302,7 @@ async function start() {
       life = new Life(survey, townData, terrain, town, walls, { density: small ? .5 : 1 });
       season.prepare(year);
       if (previous) {
+        riding.reset();
         scene.remove(previous.town, previous.life);
         previous.town.dispose();
         previous.life.dispose();
@@ -384,7 +389,7 @@ async function start() {
   function draw(now) {
     const dt = clamp((now - last) / 1000, 0, .1);
     last = now;
-    controls.update(dt);
+    riding.update(dt, shown.life, guide.page);
     if (controls.map) {
       atlas.draw(controls, target?.building, hover?.building);
     } else {
@@ -402,7 +407,7 @@ async function start() {
       sun.follow(f.x, f.z, f.reach);
       renderer.render(scene, camera);
     }
-    markers.draw(target);
+    if (!controls.riding) markers.draw(target);
     requestAnimationFrame(draw);
   }
   requestAnimationFrame(draw);
