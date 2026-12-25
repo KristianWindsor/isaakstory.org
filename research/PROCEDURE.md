@@ -38,21 +38,21 @@ State the scope in a few lines. Identify the starting clue, what is known, what 
 
 ### Start with the people and the records
 
-Read the anchor record in full before interpreting it. For Gottlieb Isaak (1834–1921), begin with [his autobiography](dakota/gottlieb-isaak-1834-1921-autobiography.md). Separate his words from introductions, editorial brackets and translation choices. Investigate discrepancies. Read long texts in parts. For a register or anthology, locate the relevant entries or work and read them with their headings, neighboring entries and editorial notes.
+Read the anchor record in full before interpreting it. For Gottlieb Isaak (1834–1921), begin with [his autobiography](sources/dakota/gottlieb-isaak-1834-1921-autobiography.md). Separate his words from introductions, editorial brackets and translation choices. Investigate discrepancies. Read long texts in parts. For a register or anthology, locate the relevant entries or work and read them with their headings, neighboring entries and editorial notes.
 
-Names recur. The [Kulm index](bessarabia/kulm-parish-records-1824-1885.md) lists four boys named Gottlieb Isaak, two born in 1860. Compare parents, spouse, age, witnesses, companions and residence. Record which namesakes you excluded and why. Check a place against its jurisdiction, neighbors and geography under both historical and modern names.
+Names recur. The [Kulm index](sources/bessarabia/kulm-parish-records-1824-1885.md) lists four boys named Gottlieb Isaak, two born in 1860. Compare parents, spouse, age, witnesses, companions and residence. Record which namesakes you excluded and why. Check a place against its jurisdiction, neighbors and geography under both historical and modern names.
 
 ### Search the collection independently
 
-Search beyond what earlier dossiers cited. Check source metadata and relevant passages in all four folders, including spelling variants and the languages of the records. Keep templates and dossiers out of this search.
+Search beyond what earlier dossiers cited. Check source metadata and relevant passages in all four folders of `research/sources/`, including spelling variants and the languages of the records. Keep templates and dossiers out of this search.
 
 ```sh
-git ls-files -- 'research/poland/*.md' 'research/bessarabia/*.md' 'research/dakota/*.md' 'research/full-texts/*.md'
-git grep -il -e sofiental -e sophiental -e софиенталь -- research/poland research/bessarabia research/dakota research/full-texts
+git ls-files -- 'research/sources/*.md'
+git grep -il -e sofiental -e sophiental -e софиенталь -- research/sources
 ```
 
-- Read around matches. In the April 1878 [*Mosel* manifest](dakota/mosel-1878-04-13-passenger-manifest.md), a surname search finds two of the eleven Isaaks because of ditto marks. The [searchable table](dakota/mosel-1878-04-13-passenger-manifest-formatted.md) finds all eleven. Check readings against the transcription.
-- Work through any supplied files or inventory systematically. In the original checkout, search the same source folders read-only with `rg -il -t md 'sofiental|sophiental' research/poland research/bessarabia research/dakota research/full-texts`. Respect ignore rules. Treat uncommitted material as private leads. Mention it only in the conversation.
+- Read around matches. In the April 1878 [*Mosel* manifest](sources/dakota/mosel-1878-04-13-passenger-manifest.md), a surname search finds two of the eleven Isaaks because of ditto marks. The [searchable table](sources/dakota/mosel-1878-04-13-passenger-manifest-formatted.md) finds all eleven. Check readings against the transcription.
+- Work through any supplied files or inventory systematically. In the original checkout, search the same folder read-only with `rg -il -t md 'sofiental|sophiental' research/sources`. Respect ignore rules. Treat uncommitted material as private leads. Mention it only in the conversation.
 
 ### Follow the wider story
 
@@ -118,7 +118,7 @@ Cite claims with descriptive Markdown footnotes. Pin each passage to a page, ima
 ```md
 The passenger list places the family in New York on 13 April 1878.[^mosel]
 
-[^mosel]: S.S. *Mosel*, New York customs list 334, nos. 235–245, NARA M237, roll 412. [Transcription](../../dakota/mosel-1878-04-13-passenger-manifest.md). Free scans [n199](https://archive.org/details/passengerlistsof0412unit/page/n199/mode/1up) and [n200](https://archive.org/details/passengerlistsof0412unit/page/n200/mode/1up).
+[^mosel]: S.S. *Mosel*, New York customs list 334, nos. 235–245, NARA M237, roll 412. [Transcription](../../sources/dakota/mosel-1878-04-13-passenger-manifest.md). Free scans [n199](https://archive.org/details/passengerlistsof0412unit/page/n199/mode/1up) and [n200](https://archive.org/details/passengerlistsof0412unit/page/n200/mode/1up).
 ```
 
 ## 6. Preserve selected sources
