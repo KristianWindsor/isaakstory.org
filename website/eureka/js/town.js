@@ -19,6 +19,8 @@ export class Town extends THREE.Group {
       const top = Math.max(...b.parts.map((p) => (p.porch ? 9 : wallHeight(b, p)))) + (b.tower ? b.tower.top - b.eaves : 7);
       this.state.image.data[(i + 1) * 4 + 3] = ground(x, z) - 1; b.spot = { x, z, y: ground(x, z), top };
     });
+    // Low orbits must clear tall elevator heads as well as ordinary rooflines.
+    for (const item of builder.site.items) item.top = survey.buildings[item.index].spot.top;
     const extra = new Mesher(60000); works(extra, survey, ground, builder.site); cells.set('works', extra);
     signs.texture.needsUpdate = true; this.state.needsUpdate = true; this.site = builder.site; this.smoke = builder.smoke;
     this.material = new TownMaterial(skins, this.state, signs.texture); this.depth = depthMaterial(this.state); this.triangles = 0;

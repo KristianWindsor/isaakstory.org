@@ -38,12 +38,19 @@ export function paintMasks(survey, town, scale, site) {
   const road = (pts, width, base) => {
     for (let i = 0; i + 1 < pts.length; i++) {
       const [ax, az] = pts[i], [bx, bz] = pts[i + 1], l = Math.hypot(bx - ax, bz - az), n = Math.max(1, Math.round(l / 24)), nx = -(bz - az) / l, nz = (bx - ax) / l;
-      const wander = [0, 1, 2, 3].map(() => [rnd() * 6, 40 + rnd() * 90, (rnd() - 0.5) * 5]);
+      // Parallel wheel tracks. The green yard channel is free on the roadbed.
+      const wander = [0, 1, 2].map(() => [rnd() * 6, 50 + rnd() * 90, (rnd() - 0.5) * 4]);
       for (let k = 0; k < n; k++) {
         const t0 = k / n, t1 = (k + 1) / n, p = [lerp(ax, bx, t0), lerp(az, bz, t0)], q = [lerp(ax, bx, t1), lerp(az, bz, t1)], u = clamp((busy.get(key((p[0] + q[0]) / 2, (p[1] + q[1]) / 2)) || 0) / 5 + base, 0, 1);
         const w = lerp(15, width * 0.84, u);
         line(g, [p, q], w, `rgb(${70 + 75 * u},0,0)`); line(g, [p, q], w * 0.62, `rgb(${52 + 60 * u},0,0)`);
-        wander.forEach(([ph, len, off], r) => { const o = (t) => (r - 1.5) * lerp(5.4, width * 0.17, u) + off + Math.sin(ph + (t * l) / len) * 2.4; line(g, [[p[0] + nx * o(t0), p[1] + nz * o(t0)], [q[0] + nx * o(t1), q[1] + nz * o(t1)]], 2.6, `rgb(${46 - 18 * u},0,0)`); });
+        wander.forEach(([ph, len, off], r) => {
+          const shift = t => (r - 1) * width * .16 + off + Math.sin(ph + t * l / len) * 2.4;
+          for (const wheel of [-2.4, 2.4]) {
+            const a = shift(t0) + wheel, b = shift(t1) + wheel;
+            line(g, [[p[0] + nx * a, p[1] + nz * a], [q[0] + nx * b, q[1] + nz * b]], 1.45, 'rgb(44,132,0)');
+          }
+        });
       }
     }
   };
@@ -109,7 +116,7 @@ export class Ground extends THREE.Mesh {
         vec2 e = min( f, 1.0 - f ) * uSection.z / 4.0; tilled *= smoothstep( 16.0, 30.0, min( e.x, e.y ) + ( n3.g - 0.5 ) * 9.0 );
         float isPlow = step( 0.66, pickField ), isStubble = step( pickField, 0.66 ) * step( 0.16, pickField );
         vec2 toLine = abs( fract( sc + 0.5 ) - 0.5 ) * uSection.z; float lane = min( toLine.x, toLine.y );
-        float track = outside * ( smoothstep( 13.0, 7.0, lane + ( n2.g - 0.5 ) * 7.0 ) * 0.62 ) * smoothstep( 1.5, 4.0, lane + 1.4 );
+        float track = outside * ( 1.0 - smoothstep( 7.0, 13.0, lane + ( n2.g - 0.5 ) * 7.0 ) ) * 0.62 * smoothstep( 1.5, 4.0, lane + 1.4 );
         float dirt = max( track, smoothstep( 0.2, 0.62, mask.r + ( n3.r - 0.5 ) * 0.36 + ( n2.r - 0.5 ) * 0.16 ) ), yard = smoothstep( 0.12, 0.5, mask.g + ( n3.g - 0.5 ) * 0.3 ) * ( 1.0 - dirt ), cinder = smoothstep( 0.32, 0.72, mask.b + ( n3.b - 0.5 ) * 0.34 );
         // grass
         float dry = clamp( 0.5 + ( n1.r - 0.5 ) * 0.9 + ( n2.g - 0.5 ) * 0.8 + ( n3.a - 0.5 ) * 0.35, 0.0, 1.0 );
@@ -120,19 +127,34 @@ export class Ground extends THREE.Mesh {
           col = mix( col, land * ( 0.86 + 0.28 * hash( quarter + strip ) ) * ( 0.88 + 0.24 * n2.a ), tilled * max( isPlow, isStubble ) );
         }
         col = mix( col, pick( 2.0, ta, tb, tm, gBump, yard ).rgb * mix( sod, uDirt, 0.45 ), yard * 0.8 );
-        vec3 earth = pick( 0.0, ta, tb, tm, gBump, dirt ).rgb * uDirt * ( 0.84 + 0.32 * n2.b ); earth *= 1.0 - 0.3 * smoothstep( 0.62, 1.0, mask.r + ( n3.a - 0.5 ) * 0.5 ) * n2.a;
+        vec2 warp = 0.095 * ( n3.gb - 0.5 );
+        vec3 grit = pick( 0.0, ta + warp, tb * 1.4 - warp, tm, gBump, dirt * 0.38 ).rgb;
+        vec3 earth = mix( vec3(1.0), grit, 0.48 ) * uDirt * vec3(1.08, 1.03, 0.97);
+        float ruts = mask.g * ( 1.0 - smoothstep( 110.0, 670.0, far ) );
+        earth *= ( 0.78 + 0.34 * n2.b + 0.13 * n3.a ) * ( 1.0 - 0.40 * ruts * (0.25 + n3.r) );
         col = mix( col, earth, dirt ); col = mix( col, pick( 3.0, ta, tb, 0.3, gBump, cinder ).rgb * vec3( 0.17, 0.145, 0.12 ), cinder );
         col = mix( col, col * vec3( 0.86, 1.02, 0.8 ), aux.b );
         // finer grain close to the eye
-        float near = smoothstep( 90.0, 12.0, far ); if ( near > 0.0 ) { float k = dirt > 0.5 ? 0.0 : cinder > 0.5 ? 3.0 : uGreen > 0.5 ? 7.0 : yard > 0.5 ? 2.0 : 1.0; vec3 g = vec3( tb * 9.7 + 0.37, k ); col *= mix( vec3( 1.0 ), texture( uGround, g ).rgb / uMean[ int( k ) ], near * 0.75 ); gBump += ( texture( uRelief, g ).rg * 2.0 - 1.0 ) * near * 0.7; }
+        float near = 1.0 - smoothstep( 12.0, 90.0, far );
+        if ( near > 0.0 ) {
+          float k = dirt > 0.5 ? 0.0 : cinder > 0.5 ? 3.0 : uGreen > 0.5 ? 7.0 : yard > 0.5 ? 2.0 : 1.0;
+          vec3 g = vec3( tb * 9.7 + 0.37 + warp, k );
+          col *= mix( vec3( 1.0 ), texture( uGround, g ).rgb / uMean[ int( k ) ], near * (0.72 - 0.49 * dirt) );
+          gBump += ( texture( uRelief, g ).rg * 2.0 - 1.0 ) * near * 0.4;
+        }
         // snow, thinner where traffic wore it down
         float cover = uSnow * smoothstep( 0.05, 0.5, 1.15 - dirt * 0.62 - cinder * 0.5 - yard * 0.12 - isPlow * tilled * 0.35 + ( n3.r - 0.5 ) * 1.0 + ( n2.a - 0.5 ) * 0.5 - aux.r * 0.5 );
         vec2 sb = vec2( 0.0 ); vec3 white = mix( vec3( 1.0 ), pick( 4.0, ta, tb, tm, sb, 1.0 ).rgb, 0.8 ) * vec3( 0.84, 0.88, 0.95 ); col = mix( col, white, cover ); gBump = mix( gBump, sb, cover );
         // land outside the survey: hatched like a blank on the map, fading into open country
         float known = aux.g, plat = 1.0 - smoothstep( 0.0, 520.0, max( max( -1500.0 - w.x, w.x - 1700.0 ), max( -1320.0 - w.y, w.y - 1400.0 ) ) ), blank = ( 1.0 - smoothstep( 0.35, 0.65, known ) ) * plat * uVeil;
-        col = mix( col, vec3( dot( col, vec3( 0.34, 0.5, 0.16 ) ) ) * vec3( 1.08, 1.0, 0.88 ), blank * 0.45 );
+        // Use screen spacing so the marks stay legible without shimmering on the horizon.
+        float stripe = mod( gl_FragCoord.x - gl_FragCoord.y, 12.0 );
+        float hatch = 1.0 - smoothstep( 0.45, 1.55, abs( stripe - 6.0 ) );
+        vec3 paper = dot( col, vec3( 0.34, 0.5, 0.16 ) ) * vec3( 1.05, 1.0, 0.9 );
+        float veil = blank * ( 0.36 + 0.55 * smoothstep( 10.0, 220.0, uAlt ) );
+        col = mix( col, (paper * 0.68 + vec3(0.22, 0.20, 0.16)) * (1.0 - 0.27 * hatch), veil );
         gShade = 1.0 - 0.32 * uCloud * smoothstep( 0.5, 0.72, texture2D( uNoise, w / 9000.0 + vec2( uTime * 0.0011, uTime * 0.0004 ) ).r );
-        gAo = 1.0 - 0.72 * clamp( aux.r * 1.25, 0.0, 1.0 ); gBump *= smoothstep( 900.0, 60.0, far );
+        gAo = 1.0 - 0.72 * clamp( aux.r * 1.25, 0.0, 1.0 ); gBump *= 1.0 - smoothstep( 60.0, 900.0, far );
         diffuseColor.rgb = col * ( 0.6 + 0.4 * gAo );`)
         .replace('#include <normal_fragment_maps>', 'normal = normalize( normal + ( viewMatrix * vec4( gBump.x, 0.0, - gBump.y, 0.0 ) ).xyz * 0.75 );')
         .replace('#include <aomap_fragment>', 'reflectedLight.indirectDiffuse *= gAo; reflectedLight.indirectSpecular *= gAo * 0.5; reflectedLight.directDiffuse *= gShade;')

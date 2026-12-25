@@ -1,7 +1,7 @@
 // People, teams, autos, trains and smoke: the everyday traffic of a prairie market town.
 // None of it is on the fire maps. Where each kind belongs is taken from the photographs and noted below.
 import * as THREE from 'three';
-import { LAYER as L, Mesher, rgb, lerp, clamp, bounds, area, seeded } from './kit.js';
+import { LAYER as L, Mesher, rgb, lerp, clamp, bounds, area, seeded, shade, distanceToEdge, inside } from './kit.js';
 import { figure, wheelFigure, RIGS } from './figures.js';
 import { TownMaterial, stateTexture, air, HAZE } from './materials.js';
 import { Signs } from './signs.js';
@@ -10,8 +10,8 @@ const HORSES = [0x6b4226, 0x5a3620, 0x7d4a28, 0x3a2b22, 0x4c3324, 0xa49a8c, 0x8a
 /** How busy each survey month is. Wagons crowd the grain market in the 1892 photograph; autos stand in their own sheds on the maps from 1913. */
 const DAYS = {
   1893: { grain: 24, hitched: 9, movers: ['grain', 'empty', 'grain', 'heaped', 'buggy'], parked: ['empty', 'grain', 'buggy', 'heaped'], people: 74, cars: 9, smoke: 0.55, trees: 0 },
-  1898: { grain: 30, hitched: 11, movers: ['grain', 'empty', 'heaped', 'grain', 'buggy', 'empty'], parked: ['empty', 'grain', 'buggy', 'empty', 'heaped'], people: 90, cars: 11, smoke: 0.5, trees: 0 },
-  1904: { grain: 4, hitched: 8, movers: ['sled', 'sled', 'sled'], parked: ['sled'], people: 40, cars: 7, smoke: 0.92, trees: 0 },
+  1898: { grain: 30, hitched: 11, movers: ['grain', 'empty', 'heaped', 'grain', 'buggy', 'empty'], parked: ['empty', 'grain', 'buggy', 'empty', 'heaped'], people: 90, cars: 11, smoke: 0.5, trees: 18 },
+  1904: { grain: 4, hitched: 8, movers: ['sled', 'sled', 'sled'], parked: ['sled'], people: 40, cars: 7, smoke: 0.92, trees: 18 },
   1913: { grain: 5, hitched: 13, movers: ['auto', 'empty', 'buggy', 'auto', 'grain'], parked: ['auto', 'empty', 'buggy', 'auto', 'grain'], people: 64, cars: 8, smoke: 0.85, trees: 90 },
   1921: { grain: 0, hitched: 26, movers: ['auto', 'auto', 'auto', 'empty', 'auto', 'auto'], parked: ['auto', 'auto', 'auto', 'auto', 'empty'], people: 80, cars: 8, smoke: 0.14, trees: 230 },
 };
@@ -23,7 +23,7 @@ export class Life extends THREE.Group {
     this.rnd = seeded('life' + survey.year); this.placed = []; this.lists = new Map(); this.movers = []; this.state = stateTexture(0);
     this.signs = new Signs(512); this.material = new TownMaterial(skins, this.state, this.signs.texture, true); this.plain = new TownMaterial(skins, this.state, this.signs.texture);
     this.market(day); this.streets(day); this.railway(day); this.crowd(day); this.traffic(day, town);
-    const extra = new Mesher(12000); this.poles(extra, survey, town); if (extra.m) { const mesh = new THREE.Mesh(extra.geometry(), this.plain); mesh.castShadow = mesh.receiveShadow = true; this.add(mesh); }
+    const extra = new Mesher(12000); this.poles(extra, survey, town); this.trees(extra, town); if (extra.m) { const mesh = new THREE.Mesh(extra.geometry(), this.plain); mesh.castShadow = mesh.receiveShadow = true; this.add(mesh); }
     this.signs.texture.needsUpdate = true; this.build(); this.smoke = new Smoke(this.stacks(builtTown, day)); this.add(this.smoke);
   }
   h(x, z) { return this.terrain.height(x, z); }
@@ -72,7 +72,7 @@ export class Life extends THREE.Group {
   /** Rigs that keep moving, on loops along the main streets. They keep to the right. */
   traffic(day, town) {
     const loop = (a, b, o) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / l, uz = (b[1] - a[1]) / l, P = (p, s) => [p[0] - uz * o * s, p[1] + ux * o * s], pts = [P(a, 1), P(b, 1)]; for (let i = 1; i < 6; i++) { const t = -Math.PI / 2 + (i / 6) * Math.PI; pts.push([b[0] + ux * Math.cos(t) * o + uz * Math.sin(t) * o, b[1] + uz * Math.cos(t) * o - ux * Math.sin(t) * o]); } pts.push(P(b, -1), P(a, -1)); for (let i = 1; i < 6; i++) { const t = -Math.PI / 2 + (i / 6) * Math.PI; pts.push([a[0] - ux * Math.cos(t) * o - uz * Math.sin(t) * o, a[1] - uz * Math.cos(t) * o + ux * Math.sin(t) * o]); } pts.push(pts[0]); return pts; };
-    const loops = [loop([-740, 0], [330, 0], 13), loop([366, 820], [366, -150], 9), loop([-640, 0], [600, 0], 13), loop([0, 780], [0, -900], 10), loop([366, 700], [366, -150], 9), loop([-340, 330], [340, 330], 9)]; void town;
+    const loops = [loop([-740, 0], [330, 0], 13), loop([366, 820], [366, -150], 9), loop([-640, 0], [550, 0], 21), loop([0, 780], [0, -900], 10), loop([-366, 700], [-366, -625], 9), loop([-340, 383], [340, 383], 9)]; void town;
     day.movers.forEach((name, i) => { const path = loops[i % loops.length], ds = [0]; for (let k = 1; k < path.length; k++) ds.push(ds[k - 1] + Math.hypot(path[k][0] - path[k - 1][0], path[k][1] - path[k - 1][1])); this.movers.push({ name, path, ds, total: ds[ds.length - 1], s: this.rnd() * ds[ds.length - 1], speed: name === 'auto' ? 15 : name === 'buggy' ? 8.5 : 5, own: HORSES[Math.floor(this.rnd() * HORSES.length)] }); });
   }
   build() {
@@ -92,6 +92,38 @@ export class Life extends THREE.Group {
     this.blobs.instanceMatrix.needsUpdate = true;
     for (const w of this.wheels) { let i = 0; for (const q of w.list) for (const [x, r] of RIGS[q.name].wheels) for (const s of [-1, 1]) { M.makeRotationZ(-q.s / r).premultiply(Q.makeTranslation(x, r, s * RIGS[q.name].track)).scale(dummy.scale.set(r, r, 1)); w.mesh.setMatrixAt(i++, M.premultiply(q.m)); } w.mesh.instanceMatrix.needsUpdate = true; }
     for (const p of this.people) p.visible = high < 1100;
+  }
+  // Illustrative plantings only. The early market photographs show very little
+  // foliage. Keep planting to the later park and scattered residential yards.
+  trees(m, town) {
+    const { year, buildings, coverage, tracks } = this.survey;
+    if (!this.day.trees) return;
+    const roads = town.streets.filter(s => s.since <= year);
+    const yards = buildings.filter(b => b.kind === 'dwelling');
+    const planted = [];
+    const plant = (x, z, rnd, height) => {
+      if (!coverage.some(poly => inside(poly, x, z)) ||
+          !this.room(x, z, 1, 0, 17, 17) ||
+          roads.some(road => road.lines.some(line => distanceToEdge(line, x, z, false) < road.width / 2 + 1)) ||
+          tracks.some(t => distanceToEdge(t.line, x, z, false) < 25) ||
+          planted.some(([a, b]) => Math.hypot(a - x, b - z) < 20)) return;
+      planted.push([x, z]);
+      tree(m, rnd, x, this.h(x, z), z, height, year);
+    };
+    if (year >= town.park.since) {
+      const rnd = seeded('park'), [x0, z0, x1, z1] = bounds(town.park.poly);
+      for (let i = 0; i < 28; i++) {
+        const x = rnd.range(x0 + 8, x1 - 8), z = rnd.range(z0 + 8, z1 - 8);
+        if (x > -610 || z < -109) plant(x, z, rnd, rnd.range(17, 28));
+      }
+    }
+    for (const b of yards) {
+      const rnd = seeded('yard-' + b.id);
+      if (rnd() > this.day.trees / yards.length) continue;
+      const a = rnd() * Math.PI * 2, d = rnd.range(24, 45);
+      plant(b.spot.x + d * Math.cos(a), b.spot.z + d * Math.sin(a), rnd,
+        rnd.range(12, 25) * (year < 1913 ? .62 : 1));
+    }
   }
   /** Telegraph line beside the railway; poles on Main from 1913, where the postcard of the store shows them. */
   poles(m, survey, town) {
@@ -120,3 +152,38 @@ class Smoke extends THREE.Mesh {
   }
 }
 
+
+// Build the limbs and small, uneven clusters of leaves in the existing street mesh.
+function tree(m, rnd, x, y, z, h, year) {
+  const bare = year === 1904 || year === 1913;
+  const bark = rgb(rnd.pick([0x715745, 0x544638, 0x766155]));
+  const leaves = rgb(rnd.pick(year === 1898 ? [0xbc792b, 0xd3a346, 0x9c7438] :
+    [0x697d36, 0x576c37, 0x869044, 0x778446, 0x536635]));
+  m.cylinder(x, z, y - 1, y + h * .72, h * .019, .07, 6, L.paint, bark, { ao0: .48 });
+  for (let j = 0; j < 9; j++) {
+    const a = j * 2.4 + rnd() * .5, t = j / 9;
+    const start = [x, y + h * (.22 + t * .44), z];
+    const r = h * (.22 - .13 * t);
+    const end = [x + Math.sin(a) * r, start[1] + h * rnd.range(.14, .24), z + Math.cos(a) * r];
+    m.beam(start, end, h * .009, L.paint, bark);
+    for (let k = -1; k <= 1; k++) {
+      const b = a + k * 1.25;
+      const tip = [end[0] + Math.sin(b) * h * .08, end[1] + h * rnd.range(.06, .17), end[2] + Math.cos(b) * h * .08];
+      m.beam(end, tip, h * .004, L.paint, bark);
+      if (bare) continue;
+      const color = shade(leaves, rnd.range(.77, 1.18)), radius = h * rnd.range(.08, .15);
+      const ring = [];
+      for (let i = 0; i < 6; i++) {
+        const angle = i * Math.PI / 3, d = radius * rnd.range(.8, 1.2);
+        ring.push([tip[0] + Math.cos(angle) * d, tip[1] + radius * rnd.range(-.4, .4), tip[2] + Math.sin(angle) * d]);
+      }
+      const above = [tip[0], tip[1] + radius * 1.3, tip[2]];
+      const below = [tip[0], tip[1] - radius, tip[2]];
+      for (let i = 0; i < 6; i++) {
+        const p = ring[i], q = ring[(i + 1) % 6], uv = [[0, 0], [3, 0], [1, 3]];
+        m.face([q, p, above], uv, L.paint, color);
+        m.face([p, q, below], uv, L.paint, color, .7);
+      }
+    }
+  }
+}

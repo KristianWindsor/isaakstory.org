@@ -1,0 +1,123 @@
+// HTML labels stay crisp at every zoom. Lay them out only when the view changes.
+import * as THREE from 'three';
+import { $, node, button, covered } from './guide.js';
+
+const point = new THREE.Vector3();
+
+export class Markers {
+  constructor(guide) {
+    this.guide = guide;
+    this.controls = guide.controls;
+    this.visible = true;
+    $('labels').onclick = () => {
+      this.visible = !this.visible;
+      $('labels').setAttribute('aria-pressed', this.visible);
+      this.last = '';
+    };
+  }
+
+  build(selection) {
+    const { list, townData, year, survey } = this.guide;
+    this.last = '';
+    this.pins = [];
+    this.streets = [];
+    const root = $('markers');
+    root.replaceChildren();
+    for (const t of list) {
+      if (!t.present && t !== selection) continue;
+      const { place, spot } = t;
+      const el = button(t.pin, () => this.guide.select(t, true), 'pin ' + place.kind);
+      el.dataset.place = place.id;
+      if (place.certainty && place.certainty !== 'documented' && !t.pin.endsWith('?')) el.textContent += '?';
+      if (selection === t) el.classList.add('selected');
+      root.append(el);
+      this.pins.push({ el, spot, target: t });
+    }
+    if (selection?.place) this.pins.sort((a, b) => Number(b.target === selection) - Number(a.target === selection));
+    for (const road of townData.streets) {
+      if (road.since > year) continue;
+      const name = year < 1913 && road.older ? road.older : road.name;
+      for (const line of road.lines) {
+        const samples = [];
+        for (let i = 1; i < line.length; i++) {
+          const [x, z] = line[i - 1], dx = line[i][0] - x, dz = line[i][1] - z;
+          const n = Math.ceil(Math.hypot(dx, dz) / 160);
+          for (let j = 0; j < n; j++) {
+            const a = x + dx * (j + .5) / n, b = z + dz * (j + .5) / n;
+            if (covered(survey, a, b)) samples.push([a, b, this.controls.terrain.height(a, b) + 1, dx / n, dz / n]);
+          }
+        }
+        if (!samples.length) continue;
+        const el = node('span', name, 'street');
+        root.append(el);
+        this.streets.push({ el, samples });
+      }
+    }
+    for (const item of [...this.pins, ...this.streets]) item.width = item.el.offsetWidth;
+  }
+
+  project(x, z, y) {
+    const c = this.controls;
+    if (c.map) {
+      const k = c.mapScale();
+      return [innerWidth / 2 + c.offsetX + (x - c.view.x) * k, innerHeight / 2 + c.offsetY + (z - c.view.z) * k];
+    }
+    point.set(x, y, z).project(c.camera);
+    if (Math.abs(point.z) > 1) return null;
+    return [(point.x + 1) * innerWidth / 2, (1 - point.y) * innerHeight / 2];
+  }
+
+  draw(target) {
+    const c = this.controls;
+    const key = [innerWidth, innerHeight, c.offsetX, c.offsetY, c.map, c.view.dist, c.view.x, c.view.z,
+      ...c.camera.position, c.heading, c.tip, this.guide.page].join();
+    if (this.last === key) return;
+    this.last = key;
+    $('north').querySelector('svg').style.transform = 'rotate(' + (c.map ? 0 : c.heading) + 'rad)';
+    const boxes = ['tools', 'camera', 'panel', 'caption', 'timeline'].map(id => $(id).getBoundingClientRect());
+    const fits = (x, y, w, h) => x > 7 && y > 78 && x + w < innerWidth - 7 && y + h < innerHeight - 10 &&
+      boxes.every(q => x + w + 9 < q.left || x > q.right + 9 || y + h + 12 < q.top || y > q.bottom + 12);
+    const place = (item, x, y, w, h, angle = 0) => {
+      item.el.hidden = false;
+      item.el.style.transform = 'translate(' + Math.round(x + (w - item.width) / 2) + 'px,' +
+        Math.round(y + (h - (item.target ? 32 : 16)) / 2) + 'px) rotate(' + angle + 'rad)';
+      boxes.push({ left: x, right: x + w, top: y, bottom: y + h + (item.target ? 14 : 0) });
+    };
+    let count = 0;
+    const small = innerWidth < 700;
+    for (const pin of this.pins) {
+      pin.el.hidden = true;
+      if (!this.visible || c.walking || (c.map && (pin.target.building || pin.target.water)) || count >= (small ? 3 : 5)) continue;
+      if ((target || c.map || c.view.dist < 190) && pin.target !== target) continue;
+      const a = pin.spot, pos = this.project(a.x, a.z, a.y + a.top);
+      if (!pos) continue;
+      const x = pos[0] - pin.width / 2, y = pos[1] - 48;
+      if (fits(x, y, pin.width, 32)) { place(pin, x, y, pin.width, 32); count++; }
+    }
+    let roads = 0;
+    const shown = new Set();
+    for (const street of this.streets) {
+      street.el.hidden = true;
+      if (!this.visible || c.map || c.walking || c.view.dist > 1700 || roads >= (small ? 1 : 3)) continue;
+      if (shown.has(street.el.textContent)) continue;
+      let best, score = Infinity;
+      for (const [x, z, h, dx, dz] of street.samples) {
+        const pos = this.project(x, z, h), end = this.project(x + dx / 3, z + dz / 3, h);
+        if (!pos || !end) continue;
+        const [a, b] = pos, angle = Math.atan((end[1] - b) / (end[0] - a));
+        if (Math.abs(angle) > 1.28 || Math.hypot(end[0] - a, end[1] - b) < 19) continue;
+        const w = street.width * Math.cos(angle) + 12, height = street.width * Math.abs(Math.sin(angle)) + 16;
+        const dist = Math.hypot(a - innerWidth / 2, b - innerHeight / 2);
+        if (dist < score && fits(a - w / 2, b - height / 2, w, height)) {
+          score = dist;
+          best = [a - w / 2, b - height / 2, w, height, angle];
+        }
+      }
+      if (best) {
+        place(street, ...best);
+        shown.add(street.el.textContent);
+        roads++;
+      }
+    }
+  }
+}
