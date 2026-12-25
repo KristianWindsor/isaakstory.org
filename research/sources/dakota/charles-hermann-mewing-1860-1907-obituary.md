@@ -1,11 +1,11 @@
 ---
 title: "Earth to Earth: Obituary of Charles Hermann Mewing (1860–1907)"
 source_type: obituary
-source_url: "https://www.ancestry.com/search/collections/62188"
+source_url: "https://www.loc.gov/resource/sn87096040/1907-12-19/ed-1/?sp=2"
 original_publication: "Emmons County Record (Linton, North Dakota), 19 December 1907, p. 2."
 language: en
 copyright: "Public domain (published 1907)."
-transcription: "Transcribed from photographs of the clipping on FamilySearch; not compared with a scan of the newspaper page."
+transcription: "Transcribed from photographs of a clipping on FamilySearch and checked against the Library of Congress page scan, column 3."
 place: "Big Stone, Eureka, Mound City and Herreid, South Dakota; Linton, North Dakota"
 period: "1860–1907"
 relevance: "Life of David Isaak's partner in the Eureka hardware firm of Mewing & Isaak, with the years he lived in the town."

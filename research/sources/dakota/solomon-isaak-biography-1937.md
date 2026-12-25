@@ -9,7 +9,7 @@ transcription: "Copied from the web page, itself a typed copy, and not compared 
 place: "Odessa region; Hutchinson County, South Dakota; Mercer County, North Dakota; Eureka, South Dakota"
 period: "1865–1937"
 relevance: "Solomon's life as his town told it while he was alive, including the grain, feed and livestock businesses he ran in Eureka."
-note: "The Krim brothers are the Keim brothers of the deeds and newspapers; the misprint is kept."
+note: "The text reads Krim where the county list and newspaper read Keim. The printed origin of the variant is uncertain."
 people:
   - Solomon Isaak
   - Maria Mueller Isaak
@@ -17,7 +17,7 @@ people:
   - Walter J. Isaak
   - Richard Henry Isaak
 related:
-  - "eureka-sanborn-fire-insurance-maps-1893-1921.md: his elevator, implement store and house."
+  - "eureka-sanborn-fire-insurance-maps-1893-1921.md: his elevator, a possible feed store and a possible home."
   - "mcpherson-county-isaak-deeds-1891-1942.md: his entries in the county deed list."
 ---
 
