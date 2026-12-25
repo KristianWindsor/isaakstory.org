@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Checks PHP syntax, every chapter and gallery page, and every redirect.
+# Checks PHP syntax, navigation, every chapter and gallery page, and every redirect.
 # Every pull request runs this too.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -33,23 +33,62 @@ markdown=$'# One\n\n---\n\n*Two* **three** [four](/4)\\!\n\n![Five](/5.jpg)'
 html=$'<h1>One</h1>\n<hr />\n<p><em>Two</em> <strong>three</strong> <a href="/4">four</a>!</p>\n<p><img src="/5.jpg" alt="Five" /></p>'
 [[ $(render <<<"$markdown") == "$html" ]] || fail "Parsedown doesn't render basic Markdown correctly"
 
+check_redirect() {
+    local old=$1 new=$2 got
+    got=$(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' "$url/$old")
+    if [[ -z $new ]]; then
+        [[ $got == "410 " ]] || fail "/$old returned $got instead of 410"
+    else
+        [[ $got == "301 $url/$new" ]] || fail "/$old returned $got instead of 301 /$new"
+    fi
+}
+
+home=$(curl -fsS "$url/") || fail "the home page isn't served"
+novel=$(curl -fsS "$url/novel/") || fail "the novel index isn't served"
+[[ $home == *'href="/novel/"'* ]] || fail "the home page doesn't link to the novel index"
+[[ $home != *'href="/novel/chapter'* && $home != *'href="/chapter'* ]] || fail "the home page still lists chapters"
+[[ $novel == *'href="/"'* ]] || fail "the novel index doesn't link home"
+check_redirect novel novel/
+
 # Each page must hold exactly its file's text, as HTML. The class that
 # marks the drop cap is left out.
-home=$(curl -fsS "$url/") || fail "the home page isn't served"
-for file in $(git ls-files 'website/story/chapter*.md' 'website/img/*.md'); do
-    path=/$(basename "$file" .md)
+check_page() {
+    local file=$1 path=$2 html
     html=$(render <"$file")
     page=$(curl -fsS "$url$path" | sed 's/<p class="drop-cap">/<p>/') || fail "$path isn't served"
-    [[ $home == *"$path"* ]] || fail "the home page doesn't link to $path"
     [[ -n $html && $page == *"<div id=\"content\">$html</div>"* ]] || fail "$path doesn't show $file as HTML"
+    [[ $page == *'href="/"'* ]] || fail "$path doesn't link home"
+}
+
+for file in $(git ls-files 'website/img/*.md'); do
+    path=/$(basename "$file" .md)
+    [[ $home == *"href=\"$path\""* ]] || fail "the home page doesn't link to $path"
+    check_page "$file" "$path"
+done
+
+# Check the index and both directions of chapter navigation in chapter order.
+previous=''
+for file in $(git ls-files 'website/story/chapter*.md' | sort -V); do
+    name=$(basename "$file" .md)
+    path=/novel/$name
+    check_redirect "$name" "novel/$name"
+    check_page "$file" "$path"
+    [[ $novel == *"href=\"$path\""* ]] || fail "the novel index doesn't link to $path"
+    [[ $page == *'href="/novel/"'* ]] || fail "$path doesn't link to the novel index"
+    if [[ -n $previous ]]; then
+        [[ $novel == *"href=\"$previous\""*"href=\"$path\""* ]] || fail "$previous should precede $path"
+        [[ $previous_page == *"href=\"$path\""* ]] || fail "$previous doesn't link forward to $path"
+        [[ $page == *"href=\"$previous\""* ]] || fail "$path doesn't link back to $previous"
+    fi
+    previous=$path
+    previous_page=$page
 done
 
 # Each old URL must lead straight to an existing chapter, or be 410 Gone
 php -r 'foreach (require "website/redirects.php" as $old => $new) echo "$old $new\n";' |
 while read -r old new; do
     [[ -z $new || -f website/story/$new.md ]] || fail "/$old redirects to $new, which doesn't exist"
-    got=$(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' "$url/$old")
-    [[ $got == "${new:+301 $url/$new}" || -z $new && $got == "410 " ]] || fail "/$old returned $got"
+    check_redirect "$old" "${new:+novel/$new}"
 done
 
 ! php_errors >/dev/null || fail "PHP errors while serving the pages above"

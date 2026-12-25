@@ -9,14 +9,27 @@ $storyDir = __DIR__ . '/story/';
 $imgDir   = __DIR__ . '/img/';
 $slug     = trim($uri, '/');
 
+if ($uri === '/novel') {
+    header('Location: /novel/', true, 301);
+    exit;
+}
+
+$files = glob($storyDir . 'chapter*.md');
+usort($files, function ($a, $b) {
+    preg_match('/(\d+)/', basename($a), $ma);
+    preg_match('/(\d+)/', basename($b), $mb);
+    return (int) $ma[1] - (int) $mb[1];
+});
+$chapters = array_map(fn($f) => basename($f, '.md'), $files);
+
 $redirects = require __DIR__ . '/redirects.php';
-if (array_key_exists($slug, $redirects)) {
-    if ($redirects[$slug] === null) {
-        http_response_code(410);
-        echo '<!DOCTYPE html><html><head><title>Gone</title></head><body><h1>This chapter has been removed.</h1><p><a href="/">Return to home</a></p></body></html>';
-        exit;
-    }
-    header('Location: /' . $redirects[$slug], true, 301);
+if (array_key_exists($slug, $redirects) && $redirects[$slug] === null) {
+    http_response_code(410);
+    echo '<!DOCTYPE html><html><head><title>Gone</title></head><body><h1>This chapter has been removed.</h1><p><a href="/">Return to home</a></p></body></html>';
+    exit;
+}
+if (isset($redirects[$slug]) || in_array($slug, $chapters, true)) {
+    header('Location: /novel/' . ($redirects[$slug] ?? $slug), true, 301);
     exit;
 }
 
@@ -30,21 +43,13 @@ if ($slug === 'photo-gallery') {
 } elseif ($slug === 'map-gallery') {
     $pageType    = 'gallery';
     $contentFile = $imgDir . 'map-gallery.md';
-} elseif ($slug !== '') {
-    if (preg_match('/^chapter\d+(-[a-z0-9]+)*$/', $slug) && file_exists($storyDir . $slug . '.md')) {
-        $chapter     = $slug;
-        $pageType    = 'chapter';
-        $contentFile = $storyDir . $slug . '.md';
-    }
+} elseif ($slug === 'novel') {
+    $pageType = 'novel';
+} elseif (preg_match('~^novel/(chapter\d+(?:-[a-z0-9]+)*)$~', $slug, $match) && in_array($match[1], $chapters, true)) {
+    $chapter     = $match[1];
+    $pageType    = 'chapter';
+    $contentFile = $storyDir . $chapter . '.md';
 }
-
-$files = glob($storyDir . 'chapter*.md');
-usort($files, function ($a, $b) {
-    preg_match('/(\d+)/', basename($a), $ma);
-    preg_match('/(\d+)/', basename($b), $mb);
-    return (int) $ma[1] - (int) $mb[1];
-});
-$chapters = array_map(fn($f) => basename($f, '.md'), $files);
 
 function chapterInfo(string $file): array {
     $lines = file($file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
@@ -92,6 +97,8 @@ if ($chapter !== null) {
         $nextChapter = $chapters[$idx + 1];
         $nextTitle   = chapterInfo($storyDir . $nextChapter . '.md')['title'];
     }
+} elseif ($pageType === 'novel') {
+    $pageTitle = 'The Novel | IsaakStory.org';
 } elseif ($slug === 'photo-gallery') {
     $pageTitle = 'Photo Gallery | IsaakStory.org';
 } elseif ($slug === 'map-gallery') {
@@ -118,35 +125,60 @@ if ($contentFile !== null) {
 <?php if ($pageType !== 'home'): ?>
     <nav class="top-nav">
         <a class="home-link" href="/">IsaakStory.org</a>
+        <?php if ($pageType === 'chapter'): ?>
+            <a class="home-link" href="/novel/">The Novel</a>
+        <?php endif; ?>
     </nav>
+<?php endif; ?>
+<?php if ($contentFile !== null): ?>
     <div id="content"><?= $content ?></div>
     <?php if ($pageType === 'chapter'): ?>
     <nav class="bottom-nav">
         <?php if ($prevChapter): ?>
-            <a class="nav-btn prev" href="/<?= $prevChapter ?>">
+            <a class="nav-btn prev" href="/novel/<?= $prevChapter ?>">
                 <span class="nav-label">Previous chapter</span>
                 <span class="nav-title"><?= htmlspecialchars($prevTitle) ?></span>
             </a>
         <?php endif; ?>
+        <a class="home-link" href="/novel/">All chapters</a>
         <?php if ($nextChapter): ?>
-            <a class="nav-btn next" href="/<?= $nextChapter ?>">
+            <a class="nav-btn next" href="/novel/<?= $nextChapter ?>">
                 <span class="nav-label">Next chapter</span>
                 <span class="nav-title"><?= htmlspecialchars($nextTitle) ?></span>
             </a>
         <?php endif; ?>
     </nav>
     <?php endif; ?>
-<?php else: ?>
+<?php elseif ($pageType === 'home'): ?>
     <header class="site-header">
         <h1 class="site-title">IsaakStory.org</h1>
         <p class="subtitle">The Ancestral Journey of Allegra McBirney and the Isaak Family</p>
+    </header>
+    <p>IsaakStory traces more than two centuries of family history, beginning with
+        Michael Isaak in eighteenth-century Brandenburg, Prussia. His descendants
+        lived in Poland during the Napoleonic Wars and later settled in the German
+        colonies of Bessarabia, then part of the Russian Empire.</p>
+    <p>In 1878, the family left Bessarabia for Dakota Territory. Generations later,
+        Allegra McBirney grew up above her family’s hardware store in Eureka, South Dakota.</p>
+    <nav aria-label="Explore IsaakStory">
+        <ul>
+            <li><a href="/novel/">The Novel</a></li>
+            <li><a href="/photo-gallery">Photo Gallery</a></li>
+            <li><a href="/map-gallery">Map Gallery</a></li>
+        </ul>
+    </nav>
+<?php elseif ($pageType === 'novel'): ?>
+    <header class="site-header">
+        <h1 class="site-title">The Novel</h1>
+        <p>This unfinished work of historical fiction draws on the Isaak family’s
+            documented history. Some scenes and dialogue are fictionalized.</p>
     </header>
     <ul>
     <?php foreach ($chapters as $name):
         $info = chapterInfo($storyDir . $name . '.md');
     ?>
         <li>
-            <a href="/<?= $name ?>">
+            <a href="/novel/<?= $name ?>">
                 <span class="chapter-label"><?= htmlspecialchars($info['label']) ?></span>
                 <span class="chapter-title"><?= htmlspecialchars($info['title']) ?></span>
                 <?php if ($info['location']): ?>
@@ -155,15 +187,6 @@ if ($contentFile !== null) {
             </a>
         </li>
     <?php endforeach; ?>
-    </ul>
-    <hr class="gallery-divider">
-    <ul>
-        <li><a href="/photo-gallery">
-            <span class="chapter-title">Photo Gallery</span>
-        </a></li>
-        <li><a href="/map-gallery">
-            <span class="chapter-title">Map Gallery</span>
-        </a></li>
     </ul>
 <?php endif; ?>
 </body>

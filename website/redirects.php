@@ -1,7 +1,9 @@
 <?php
+// Map old paths to the current chapter slug under /novel/, or null for 410 Gone.
+// The router redirects unchanged chapter slugs automatically.
 return [
     'chapter06-what-the-summer-took' => null,
-    
+
     'chapter06-black-earth' => 'chapter06-give-us-this-day',
     'chapter07-black-earth' => 'chapter06-give-us-this-day',
 
