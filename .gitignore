@@ -11,6 +11,10 @@ WORKSPACE.md
 research/**/*.pdf
 
 # Chapter drafts and outlines (e.g. chapter06-black-earth--v2--notes.md, chapter10-outline-v2.md)
+website/novel/*--v[0-9]*
+website/novel/chapter*-outline*
+
+# Git moves tracked chapters only. Keep local drafts in the old directory ignored.
 website/story/*--v[0-9]*
 website/story/chapter*-outline*
 

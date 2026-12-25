@@ -10,10 +10,10 @@ IsaakStory.org researches the German Lutheran Isaak family’s migration from Pr
 
 - **Before research work**, including source preparation, read [the evidence rules](research/AGENTS.md) and [the procedure](research/PROCEDURE.md) in full. Open them separately to avoid truncated output.
 - **Research assignments** create or extend a tracked working dossier in `research/dossiers/`, even for a single question or a chapter. Start with related dossiers, verify findings against the sources and leave enough detail to resume. Preserve selected sources separately in `research/sources/`. The website doesn't publish dossiers, but everything pushed to GitHub is public.
-- `website/story/chapterNN-slug.md` holds the novel's chapters. `website/index.php` publishes every `chapter*.md` there, and each filename is a public URL, so renaming a chapter needs an entry in `website/redirects.php`.
+- `website/novel/chapterNN-slug.md` holds the novel's chapters. `website/index.php` publishes every `chapter*.md` there at `/novel/<slug>` using the filename without `.md`. Renaming a chapter needs an entry in `website/redirects.php`.
 - Drafts and outlines sit beside the chapters under git-ignored names, like `chapter10-outline-v2.md` or `chapter10-the-contract--v2--notes.md`. Don't add a trailing `_` to new files' names.
 - `.claude/skills/` holds the project's skills for Claude Code, and `.agents/skills/` those for Codex. The `research` skill in each is the same short pointer to `research/PROCEDURE.md`, so keep the two files identical.
-- To run the site locally: `php -S localhost:8000 -t website`.
+- To run the site locally: `php -S localhost:8000 -t website website/index.php`.
 - To check it: `scripts/check.sh`. Every pull request runs the same command as `PR check`.
 
 ## Workflow

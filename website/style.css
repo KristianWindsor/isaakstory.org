@@ -23,7 +23,7 @@ body {
 a { color: #7a4e2d; }
 a:hover { color: #4a2e10; }
 
-/* ── Homepage ── */
+/* ── Homepage and novel index ── */
 .site-header { margin-bottom: 2.5rem; }
 
 .site-title {
@@ -85,14 +85,18 @@ li a:hover {
 
 
 /* ── Chapter page ── */
-.top-nav { margin-bottom: 2.5rem; }
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 2.5rem;
+}
 
 .home-link {
     font-size: .78rem;
     text-transform: uppercase;
     letter-spacing: .12em;
     text-decoration: none;
-    color: #aaa;
+    color: #766859;
 }
 
 .home-link:hover { color: #666; }
@@ -183,7 +187,7 @@ li a:hover {
 }
 
 /* Fleuron section dividers */
-#content hr, .gallery-divider {
+#content hr {
     border: none;
     text-align: center;
     margin: 2.5rem 0;
@@ -191,7 +195,7 @@ li a:hover {
     font-size: 1.3rem;
     letter-spacing: .4em;
 }
-#content hr::after, .gallery-divider::after { content: '❦'; }
+#content hr::after { content: '❦'; }
 
 #content img {
     max-width: 100%;
@@ -211,4 +215,4 @@ li a:hover {
     border-top: 1px solid #ede8e0;
 }
 
-.bottom-nav .next { margin-left: auto; }
+.bottom-nav .home-link { margin: auto; }
