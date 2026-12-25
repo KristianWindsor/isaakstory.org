@@ -8,6 +8,7 @@ aliases:
   - "Karl August Isaak"
   - "Isaak, Carl"
 related_ids:
+  - "karl-isaak-parentage"
   - "gottlieb-isaak-1834"
   - "bessarabia-to-dakota-1874"
   - "saxon-marches-through-pabianice-1812"
@@ -95,6 +96,8 @@ German-speaking arrivals are documented under Prussian administration there from
 The 1880 American census gives another warning. In adjacent dwellings August Isaack’s parents are both assigned to Poland, Gotlieb Isaack’s both to Russia. Later schedules and a published sketch give still other answers, discussed with their original locators in [Gottlieb’s dossier](gottlieb-isaak-1834.md#who-was-his-mother). These reports about a previous generation carry less weight than the two competing entries in Kulm.[^dakota]
 
 ### Can we name his parents?
+
+The [parentage investigation](../topics/karl-isaak-parentage.md) identifies the Andreas who died in 1835 as a widower aged **84**, probably born in Berlin. His age appears four images before his name. Stumpp lists two men named Andreas in the Kulm group and gives Michael a birth year of 1790. None of those entries specifies Karl’s father.[^father]
 
 I cannot yet document the proposed parents Johann Michael Andreas Isaak and Anna Elizabeth Wittenborg. The genealogical introduction to the **younger** Gottlieb’s story calls Andreas the father of Michel, Christian’s father, in a different branch. It gives 1751 and 20 September 1835. The diagram tying Karl to that family precedes the published narrative. The birth year 1796 there is not a separate witness.[^other]
 
@@ -192,12 +195,14 @@ The notes below give the precise entries and access routes. Online searches and 
 ## Search notes and open questions
 
 - **Birth and parents.** Start with the 1796 baptisms around 12 August in the Pabianice book on microfilm **587**. The local history gives examples of non-Catholics there. Try *Carolus*, *Carl*, *Karl*, *Karol*, *Isaak*, *Isak*, *Isaack*, *Izaak* and *Izak*. The Łódź archdiocesan inventory jumps from 1797 to 1809 for these birth books. Look for siblings in the indexed 1809–17 volume on **581** and use their residences to choose another parish. The state film list begins Pabianice Lutheran births in 1827. Geneteka’s Łódź-region searches for Isaak, Isak, Izak, Izaak, Isaack, Isaac and related forms in 1785–1816 produced no secure match. Some result totals exceeded the displayed rows. Neither the search nor the catalog gap excludes a birth.[^poland][^polish-books]
-- **Brandenburg.** Seek a better exposure of the birthplace and maiden-name cells, then search a named parish. The birthplace of Michel as reported in the younger branch is insufficient to transfer Karl to Cremzow. Searches for Karl or Carl with Kulm, Pabianice, Fabianitz, Strümpske, Striemske and Schimke did not produce an independent baptism or a contemporary marriage entry. Stumpp’s several Isaaks going to Taurida have other destinations and no demonstrated link here.[^book][^other][^stumpp]
+- **Brandenburg.** Seek a better exposure of the birthplace and maiden-name cells, then search a named parish. The birthplace of Michel as reported in the younger branch is insufficient to transfer Karl to Cremzow. Searches for Karl or Carl with Kulm, Pabianice, Fabianitz, Strümpske, Striemske and Schimke did not produce an independent baptism or a contemporary marriage entry. The Taurida namesakes in Stumpp remain separate. His Black Sea and Bessarabian sections do have relevant [Kulm entries](../topics/karl-isaak-parentage.md#three-different-lists).[^book][^other][^stumpp][^father]
 - **Bessarabia.** Follow the returns above under Culm, Кулм and Кульм. The same finding aid also points to 134-2-689, ff. 40–41 and 48–49 for 1842, 134-2-134, ff. 48–51 for transfers, and 134-2-343, ff. 49–50 for 1858–60. Check for additional returns before treating any as a second witness.[^moldova]
 - **Direct checks.** Reopen the 1853 sheet and compare the digits in 52, the unusual birthplace and any cancellation. In the 1846 volume compare birth 20 with death 12. Seek a father, mother or page number on the 1853 Lobe marriage and the 1854 Schulz marriage. Trace the widow into the next family book and the 1882 burial. The 1847 fire reported by Treichel makes the survival of duplicates particularly important.[^death][^infant][^later-marriages][^films][^leipzig][^school]
 - **Other copies.** Check Hilda Kison’s Kulm family book and the AHSGR chart for sources attached to Karl, his parents and Gottfried. Look for the original 1815 and 1818 lists cited by Treichel, a post-1853 guardianship account and any transfer of holding 93. No such original was located.[^leads][^farms]
 
 ## Citations
+
+[^father]: Tarutino 1835, 828-14/10, [no. 148](../../sources/bessarabia/kulm-death-register-1835-andreas-isaak-de.md), [names](https://www.familysearch.org/ark:/61903/3:1:S3HT-XCQS-MPK) and [ages](https://www.familysearch.org/ark:/61903/3:1:S3HT-XCQS-918), sixth line on each. Stumpp, [electronic edition, PDF p. 703](https://stumpp.foxping.com/docs/Stumpp%20Emigration%20from%20Germany%20to%20Russia%20that%20includes%20comments.pdf#page=703), Kulm, Isaak between Hund and Jeske.
 
 [^roads]: Walenty Szacfajer, [*Nowa jeografiia powszechna* (1824), p. 79](https://bibliotekacyfrowa.ujk.edu.pl/Content/161/PDF/nowa_jeografiia.pdf#page=97), “Powiat szadkowski.” Gmina Janów, [“Historia sołectwa Pabianice”](https://www.janow.pl/historia2/strona_161_nr/5), paragraph beginning “Wieś wzmiankowana.” C. F. X. von Cerrini de Monte Varchi, [*Die Feldzüge der Sachsen* (1821)](https://archive.org/details/diefeldzugedersa00cerr), [German extracts](../../sources/poland/saxon-campaigns-pabianice-route-extracts-de.md), pp. 8 and 120, Warta–Szadek–Pabianice–Brzezyn and return.
 [^cluster]: [Kulm deaths](../../sources/bessarabia/kulm-parish-records-1824-1885.md#deaths), 828-14/63 no. 2, /84 nos. 39, 77 and 54. Compare [the five names and localities](../events/saxon-marches-through-pabianice-1812.md#which-colony-could-have-been-the-isaaks).
