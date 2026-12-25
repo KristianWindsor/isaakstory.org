@@ -1,236 +1,166 @@
 # Research procedure
 
-How research is done for IsaakStory.org, by any agent or person. Read [`AGENTS.md`](AGENTS.md) in this folder first: its evidence rules apply to everything here. Paths and commands start from the repository root.
+Read [the evidence and source rules](AGENTS.md) first. Paths in commands start at the repository root.
 
-The usual result is a **report**: one cited Markdown article about one person, place, event or topic, written in plain English for the family's descendants and ready to become its public page.
+A **dossier** is the working memory for a subject. A researcher starting with a fresh context should be able to find the strongest evidence, understand how we reached a conclusion and continue an unfinished search. Keep the opening short. The rest can run as long as the research warrants. Rough notes, tables, calculations and partial answers are welcome. Put the same care into citations and uncertainty throughout.
 
-## 1. Decide what is being asked
+## 1. Decide what to deliver
 
-| Assignment | Sounds like | Result |
-|---|---|---|
-| **Report** | "Write a research report on Gottlieb Isaak (1834–1921)", "Research Hebron" | One article in `research/dossiers/`, new or updated |
-| **Focused investigation** | "Find out how the family got to Hebron" | A cited answer in the conversation. Files change only if the user asks you to document it: then update the subject's article, or start a short one if it has none |
-| **Preservation task** | "Transcribe this obituary", "Find more sources on Sofiental for the collection" | Source files that meet the detailed standards in `research/AGENTS.md` ([section 8](#8-preservation-tasks)) |
-| **Casual question** | "When did Gottlieb die?" | A short answer from the sources. No files change |
+| Request | Default result |
+|---|---|
+| “Run a research session on Gottlieb Isaak.” “Save these findings in a dossier.” | Create or update the subject's tracked dossier. |
+| “Can you investigate how the family got to Hebron?” | Investigate and answer in chat with citations. |
+| “Find sources on Sofiental.” | List the sources and their relevance in chat. |
+| “Run a research session for Chapter 11.” | Save the historical findings in a subject dossier, creating one if needed. Keep [chapter planning](#8-chapter-work) private. |
+| “Transcribe this obituary.” “Translate these pages.” | Deliver the requested [source files](#6-preserve-selected-sources). No separate dossier is needed for transcription or translation alone. |
+| “When did Gottlieb die?” Brainstorming or reviewing existing work | Answer in chat. Leave files alone. |
 
-A request to research a subject is a report unless it says otherwise. Sections 2 to 7 describe one. A focused investigation uses sections 2 to 4, scaled to its question, and sections 5 to 7 as well if you're asked to document it. Preparing a chapter also involves private notes ([section 9](#9-chapter-dossiers)). None of this drafts or revises the novel unless the user asks.
+Follow the requested scope. An explicit research assignment counts even when phrased as a question. A simple lookup stays read-only even if it takes some searching. Honor narrower instructions such as “just tell me” or “local only.” Draft or revise the novel only when asked.
 
-## 2. Plan around what could change the account
+## 2. Pick up existing work
 
-- **Look for existing work.** `git ls-files research/dossiers` lists the articles, and `gh pr list` shows any still in review. If the subject has an article, update it instead of starting a second.
-- **Pin down the subject** and its permanent ID ([section 6](#6-write-the-article)).
-- **List the questions whose answers could change the account,** and put your effort there. For a person they are usually which records are really theirs, where they were and when, why they moved, and where the accounts differ. Angles worth considering:
-  - **People:** births, marriages, deaths, neighbors, witnesses, and the first and last documented presence in each place.
-  - **Places and movement:** founding, parish, jurisdiction, distance, transport, permissions and season.
-  - **Causes:** land, inheritance, debts, taxes, contracts, estate owners, village government, the church and changes in the law.
-  - **Daily life:** housing, soil, crops, livestock, work, prices, food, weather and customs, where they bear on the subject.
-- **State the scope** in a few lines, then carry on without waiting for approval. Ask only when an ambiguity would change the whole investigation, and work on other threads while you wait.
-
-## 3. Research
-
-### Settle identity first
-
-Names repeat in this family, and so do place names. The [Kulm index](bessarabia/kulm-parish-records-1824-1885.md) lists four boys named Gottlieb Isaak, two of them born in 1860. Kulm itself is a village in Bessarabia, a town in North Dakota and a settlement in Hutchinson County. A name alone never identifies anyone: test every record against the parents, spouse, age, companions and place you already know, and keep a list of the namesakes and what separates them. For a place, learn its names in German, Russian, Ukrainian, Romanian and Polish as well as today's name, and confirm it by its geography, jurisdiction and neighboring villages.
-
-### Read the key records in full
-
-Read the sources closest to the subject from start to finish before you interpret anything. Take long files in parts, because a command's output may be cut in the middle. For Gottlieb Isaak (1834–1921), begin with [his autobiography](dakota/gottlieb-isaak-1834-1921-autobiography.md). Separate the narrator's own words from later introductions, editorial brackets and translation choices. Such an account is a starting point, not an infallible one. Where it disagrees with other evidence, investigate the difference instead of quietly picking a side.
-
-### Search the collection
-
-Search in every language the sources use, with spelling variants, and leave the articles out:
+1. **Find the subject.** Look for work in progress in open PRs and, read-only, in the original checkout. Search dossier titles, aliases, places, dates, headings and linked subjects using historical spellings. If there are no dossiers yet, start with the sources. Avoid duplicating work already in review.
+2. **Read selectively.** Start with the opening, next steps and source inventory. In a long file, scan the headings and open the sections and notes that bear on the question. Check related dossiers for leads and earlier exclusions. Avoid loading the whole collection.
+3. **Reopen the evidence.** Use earlier conclusions as leads. Follow the citations for claims you will rely on or revise. Check the edition, passage and context. If you cannot reopen something, preserve the earlier attribution, flag the gap and say what you actually checked.
+4. **Choose where to work.** Extend the existing subject file across sessions. Give a shared question one full treatment in the most relevant dossier and link to that section from others. Cite the underlying records wherever you repeat a finding. Avoid duplicate accounts or a new file per session.
 
 ```sh
-git ls-files 'research/*.md'
-git grep -il -e sofiental -e sophiental -e софиенталь -- research/{poland,bessarabia,dakota,full-texts}
+git ls-files -- research/dossiers
+gh pr list
+git grep -il -e sofiental -e sophiental -e софиенталь -- research/dossiers
+# For a long match, list its headings before opening sections.
+git grep -n '^#' -- research/dossiers/places/sofiental-bessarabia.md
 ```
 
-- Read the front matter of what turns up, then the relevant sections in context. If the user supplied files or a list, work through all of it.
-- A surname search misses rows with ditto marks. In the April 1878 *Mosel* manifest it finds 2 of the family's 11, so read around each hit or search the `-formatted.md` companion.
-- The user's uncommitted research exists only in the original checkout. Search its `research/` folder too, read-only: `rg -il -t md 'sofiental|sophiental' <folder>`. (`-t md` skips git-ignored files; `-g '*.md'` doesn't.) Treat what you find there as private leads and mention it only in your reply.
+State the scope in a few lines. Identify the starting clue, what is known, what the user proposes, the open questions and where you plan to continue. Carry on without waiting for approval unless an ambiguity matters under the [root guide](../AGENTS.md). Work on other leads while waiting.
 
-### Build the chronology as you go
+## 3. Investigate
 
-Give each dated fact its place, source and exact locator when you find it. Gaps and collisions show you what to look for next.
+### Start with the people and the records
 
-### Go beyond the collection
+Read the anchor record in full before interpreting it. For Gottlieb Isaak (1834–1921), begin with [his autobiography](dakota/gottlieb-isaak-1834-1921-autobiography.md). Separate his words from introductions, editorial brackets and translation choices. Investigate discrepancies. Read long texts in parts. For a register or anthology, locate the relevant entries or work and read them with their headings, neighboring entries and editorial notes.
 
-- **Look for original records:** parish registers, revision lists, leases and estate papers, land entries, court and administrative records, censuses, contemporary maps, newspapers and laws. Subscription sites such as Ancestry need the user's account, so ask.
-- **Use whatever gets you there fastest.** A village history (*Heimatbuch*), memoir or study often names the archive, landlord or date you need. Follow its footnotes, and trace its claims to the strongest evidence you can reach.
-- **Search in the languages the sources were written in,** with historical and modern names. Much of the best material on German colonists is in German, Russian, Ukrainian, Polish or Romanian and has never been translated. Start with the sites the collection already uses (the `source_url` fields), then try archives, libraries and journals it doesn't.
-- **Open the actual source,** and read around the passage, including its footnotes and any other parts of the work. Search snippets, catalog entries and titles are leads, not evidence of what a source says.
-- **Read scans yourself.** Download PDFs to a temporary folder outside the repository. If the text comes out garbled, read the page images, and check important passages against them either way.
-- **When a site blocks automated fetches,** as Black Sea German Research does, try a real browser, another edition, a mirror or an archived copy before giving up. Don't hammer the site or get around logins, paywalls or CAPTCHAs. If nothing works, ask the user for the file: bundle these requests, with exact titles, links and pages, and carry on meanwhile.
+Names recur. The [Kulm index](bessarabia/kulm-parish-records-1824-1885.md) lists four boys named Gottlieb Isaak, two born in 1860. Compare parents, spouse, age, witnesses, companions and residence. Record which namesakes you excluded and why. Check a place against its jurisdiction, neighbors and geography under both historical and modern names.
 
-### Test other explanations
+### Search the collection independently
 
-Don't search only for what confirms the premise. For an inheritance question, for instance, first test whether land was divided at all, separate land from movable property and payouts to heirs, and check that the rule applied to the family's legal status and place.
+Search beyond what earlier dossiers cited. Check source metadata and relevant passages in all four folders, including spelling variants and the languages of the records. Keep templates and dossiers out of this search.
 
-### Know when to stop
+```sh
+git ls-files -- 'research/poland/*.md' 'research/bessarabia/*.md' 'research/dakota/*.md' 'research/full-texts/*.md'
+git grep -il -e sofiental -e sophiental -e софиенталь -- research/poland research/bessarabia research/dakota research/full-texts
+```
 
-Stop when new evidence no longer changes the answer, or when the budget the user agreed runs out. There is no quota of sources, searches or words. Write down what would save the next researcher time: searches that should have found something and didn't, promising sources that turned out not to fit and why, and leads you couldn't open, with the next record, page or call number to try. Say so when you know a lead only from its title or catalog entry.
+- Read around matches. In the April 1878 [*Mosel* manifest](dakota/mosel-1878-04-13-passenger-manifest.md), a surname search finds two of the eleven Isaaks because of ditto marks. The [searchable table](dakota/mosel-1878-04-13-passenger-manifest-formatted.md) finds all eleven. Check readings against the transcription.
+- Work through any supplied files or inventory systematically. In the original checkout, search the same source folders read-only with `rg -il -t md 'sofiental|sophiental' research/poland research/bessarabia research/dakota research/full-texts`. Respect ignore rules. Treat uncommitted material as private leads. Mention it only in the conversation.
+
+### Follow the wider story
+
+A paragraph of family history may cover years of life. Investigate the event and the circumstances that make it intelligible. Choose threads that fit the assignment.
+
+- **People and movement.** Follow relatives, neighbors, witnesses and traveling companions. Establish the first and last documented presence in each place. Check distances, routes, transport, fares, permits and season.
+- **Institutions and motives.** Look into tenancy, inheritance, debts, taxes, contracts, landlords, military service, government, churches and changing laws. Test competing explanations. Before assuming an inheritance split a farm, check whether the land could be divided and how heirs were paid.
+- **Everyday life.** Seek concrete details of housing, water, food, clothing, tools, soil, crops, livestock, work, wages, prices, weather, faith and customs. Distinguish what people nearby did from what this family did.
+
+Search in English and the languages of the records, including German, Russian, Ukrainian, Polish and Romanian as appropriate. Follow footnotes, bibliographies, archive references and companion volumes. Start with familiar collections in `source_url` and go beyond them. A village history, memoir or study may lead to a register, revision list, deed, lease, court file, map, newspaper, travel account, statistical return or law.
+
+Open the source itself. Download PDFs to temporary storage outside the repository, extract text and read scans directly when needed. Check important readings against page images. For blocked material, try a browser, another edition, a mirror or an archived copy. Respect access restrictions. Bundle requests for account access or missing pages with exact titles, links and locators. Continue with other leads.
+
+Follow promising leads while they strengthen the evidence, add meaningful detail or reveal connections, even after the central question has an answer. End a thread when it yields duplicates, weak analogies or diminishing returns. Respect agreed limits and record where you stopped. There is no source quota.
 
 ## 4. Weigh the evidence
 
-For every source that matters, establish:
+- For each source, establish who created it, how they knew, when, which edition or translation you read, what it adds and where its limits lie. Check the place, time, denomination and legal status it describes. Publication and event dates may differ.
+- Dossiers, the novel, reconstructions, family trees, source-file commentary, snippets and catalog entries can suggest leads. Cite the underlying evidence. Describe an index as an index and check the register when possible. Count a translation, reprint or retelling as the same witness for the material it repeats.
+- Check a law's edition, jurisdiction, effective dates and local enforcement. Preserve names, dates, calendars, amounts and measures as recorded. Label conversions, especially between Julian and Gregorian dates.
+- For disputes, set out each account, who is speaking, the time elapsed and any dependence between sources. Explain which reading the evidence favors, what remains unresolved and which record might decide it. Never blend incompatible accounts or invent a motive, route, quotation, citation or link.
 
-- **Provenance:** who made it, when, and how they knew; which edition you used; who translated it; and whether it's an original record, an index, a recollection or a synthesis.
-- **Fit:** the people, place, period, denomination and legal status it covers. The date it was published is not the date it describes.
-- **Contribution:** the exact passage, page or entry that answers a question.
-- **Limits:** uncertainty, contradictions, translation problems, hindsight, and dependence on another source.
+## 5. Maintain the dossier
 
-Then apply these rules along with those in `research/AGENTS.md`:
+Use the [template](templates/dossier.md) as a starting point. The [fictional example](templates/dossier-example.md) shows how a later discovery changes a conclusion. Its length and section order are illustrative. Organize the notes around the questions, periods or themes that fit this subject. A finished narrative or website layout can wait.
 
-- **Copies aren't extra witnesses.** An index, translation, reprint, web copy or retelling adds no support beyond the source it came from. Three websites repeating one memoir are one account.
-- **Never use as evidence:** the novel, AI reconstructions, another article in `research/dossiers/`, or a chapter dossier. The `relevance` and `note` fields in our source files are finding aids, and online family trees are leads. Follow each to its sources and cite those.
-- An index is not the original register. It can misread or leave things out.
-- A statute's text doesn't prove it was enforced locally. Check its edition, effective dates, jurisdiction and the people it covered.
-- Keep names, dates, calendars, currencies and measurements as recorded. Label any conversion, and don't quietly treat Julian and Gregorian dates as equal.
-- Relevance is not reliability. A highly relevant speculation is still speculation.
-- Finding nothing doesn't prove that nothing happened.
-- Never invent quotations, page numbers, archive references or links.
+### Path and identity
 
-## 5. Cite first, preserve rarely
+Keep one Markdown file at `research/dossiers/<folder>/<id>.md`. Use a unique, stable internal ID in lowercase letters, digits and hyphens (`ue` for `ü`). Keep a merged ID even if a date changes. Correct the title and findings. Website addresses can be decided later.
 
-**A reliable citation is usually enough.** It names the record, its page, entry or image number, a stable URL, and how to get in: free, free account, subscription or on site.
-
-**Preserve a verified extract or a whole work only if** it's exceptionally useful, hard to find again or explicitly requested, and may be shared. It then becomes a source file in its regional folder, made to the standards in `research/AGENTS.md`. Keep the original text, any translation and any normalized table in separate files, and keep interpretation in the article.
-
-If you find a transcription error in an existing source file, correct it under those same standards, in a commit of its own. The source's own errors stay.
-
-## 6. Write the article
-
-Copy [`templates/article.md`](templates/article.md) into place. It sets the sections, their order and what goes in each. [An invented example](templates/article-example.md) shows the finished form.
-
-### ID and path
-
-The file is `research/dossiers/<folder>/<id>.md`, for example `research/dossiers/people/gottlieb-isaak-1834.md`. The ID will be the page's address, so it never changes once merged, even if a date is corrected. Use plain lowercase letters (`ue` for `ü`), digits and hyphens.
-
-| `type` | Folder | ID | Example |
+| Type | Folder | Default ID | Example |
 |---|---|---|---|
-| `person` | `people/` | name and birth year | `gottlieb-isaak-1834` |
-| `place` | `places/` | the name the family's records use, and the region or state | `kulm-bessarabia`, `hebron-north-dakota` |
-| `event` | `events/` | what happened, and the year it began | `crop-failure-bessarabia-1873` |
-| `topic` | `topics/` | a plain description | `tenant-farming-sofiental` |
+| `person` | `people/` | Name and birth year | `gottlieb-isaak-1834` |
+| `place` | `places/` | Historical name and region | `kulm-bessarabia` |
+| `event` | `events/` | Event and starting year if known | `crop-failure-bessarabia-1873` |
+| `topic` | `topics/` | Short description | `tenant-farming-sofiental` |
 
-For people:
+For married women use both surnames, birth name first (`hanna-hetzler-isaak-1861`). For an approximate year use `c1840`. With no usable birth year, use `married-1825` or the earliest `recorded-1824`. Distinguish same-year namesakes by death year (`gottlieb-isaak-1860-1947`) or a parent (`johann-isaak-1828-son-of-christian`).
 
-- **A married woman** has both surnames, birth name first, as in our source files: `hanna-hetzler-isaak-1861`.
-- **An uncertain birth year:** use the likelier one if sources differ, and put `c` before an approximate one (`c1840`). With none to go by, use the marriage year (`maria-jeske-isaak-married-1825`) or, failing that, the earliest record of the person (`…-recorded-1824`).
-- **A namesake born the same year:** add the death year. The memoirist is `gottlieb-isaak-1860-1947`, because another Gottlieb Isaak was born and died in Kulm in 1860. If the death year isn't known, add the father: `johann-isaak-1828-son-of-christian`.
+Keep YAML small. Require `id`, `type`, `title` and `aliases` (alternate names and spellings, or `[]`). Add `related_ids` for other existing dossiers, `dates` or `places` when they help discovery. Use strings or block lists of strings. Link related sections in the text.
 
-### Front matter
+### Make the next session easy
 
-`id`, `type`, `title` and `aliases` are required. `aliases` lists the other names and spellings the sources use, or `[]`. When they're useful, add `related_ids` (other articles that exist), `dates` (such as `1834–1921`) or `places` (the main ones, spelled as in the chronology). Values are strings or block lists of strings. Keep every other fact in the body, because one kept in two places drifts apart.
+- **At the top**, identify the subject, last research date, best-supported findings, biggest uncertainty and most promising next action. Link to useful sections in a long dossier. Keep this current even when the rest is rough.
+- **Under descriptive headings**, record the full useful findings, including supporting details, alternate readings, calculations, cultural context and consequential exclusions. Make clear what is established, ruled out, claimed by a source, inferred or unresolved. Explain the reasoning and cite the relevant passage. Labels are optional.
+- **When returning**, edit the relevant passages in place. Preserve earlier evidence, citations, context and useful dead ends. If a conclusion changes, explain briefly what overturned it and update affected summaries, dates, links and next steps. Git holds prior versions. Avoid rewriting unrelated sections or accumulating contradictory session summaries.
+- **For unfinished work**, record coverage and gaps, spellings and date ranges searched, searches without results, rejected sources and why, and blocked or uninspected leads. Distinguish catalog leads from inspected sources. Give the next record, link or call number, where to start and what it might resolve. A failed search alone cannot rule something out.
 
-### Sections
+### Chronology when useful
 
-Keep the template's order, and drop any section with nothing to say. Sources come last because GitHub prints the numbered notes at the end of the page.
+For a sequence of events, capture dates, places and sources as you go. A useful table has columns for date, place, event, evidence and citation. Retain uncertainty (`by 1862-05-11`, `spring 1878`, `1885 or 1886`) and name the calendar where known. Use consistent place names. Two known stops leave the route between them open.
 
-An update revises the whole article into one current account. Git keeps the history, so don't append dated sections.
+Judge each event separately. An obituary may **record** a death and **recollect** a journey. Mark calculated dates or uncertain identifications **inferred** and show the reasoning. Mark unresolved conflicts **disputed** and link to the competing accounts. Where a contemporary record settles a discrepancy, explain the rejected reading.
 
-When a question belongs to several articles, treat it fully in the one it matters to most, or in yours if that one doesn't exist yet. The others give the conclusion in a sentence or two, with their own citations, and link there. Such a link helps the reader, but it isn't evidence.
+### Source inventory and citations
 
-### Citations
+Account for every source consulted, including records already in the collection and those available only elsewhere. Rank the most useful first by contribution, then by reliability and fit. For substantial dossiers use an annotated table. A short investigation can use a list. Group an original with its translations, indexes and searchable copies, indicating which you used. Put unsuccessful searches and rejected or unopened leads in the search notes to avoid duplication.
 
-Cite with Markdown footnotes that have descriptive labels, so that adding a source never renumbers the others. Give each record or passage its own footnote, so that every number leads to one exact place:
+For each source give its identity, contribution, limitations and a reproducible access path. Link our copy where one exists and the original when available. Identify the edition or revision, stable URL or archive and call number, access conditions, and any steps needed to reach the record. Give the access date for changing pages. A link to a search homepage alone is insufficient.
+
+Cite claims with descriptive Markdown footnotes. Pin each passage to a page, image, entry, heading or opening words of a paragraph. Reuse a note for the same passage. Short references should stand on their own. Identify dependencies and translators. Quote briefly and exactly, including original wording where translation affects the conclusion.
 
 ```md
-They landed in New York on 13 April 1878.[^mosel]
+The passenger list places the family in New York on 13 April 1878.[^mosel]
 
-[^mosel]: S.S. *Mosel* passenger list, 13 April 1878, nos. 235–245 (NARA M237, roll 412). [Our transcription](../../dakota/mosel-1878-04-13-passenger-manifest.md); page images [n199](https://archive.org/details/passengerlistsof0412unit/page/n199/mode/1up) and [n200](https://archive.org/details/passengerlistsof0412unit/page/n200/mode/1up), free.
+[^mosel]: S.S. *Mosel*, New York customs list 334, nos. 235–245, NARA M237, roll 412. [Transcription](../../dakota/mosel-1878-04-13-passenger-manifest.md). Free scans [n199](https://archive.org/details/passengerlistsof0412unit/page/n199/mode/1up) and [n200](https://archive.org/details/passengerlistsof0412unit/page/n200/mode/1up).
 ```
 
-- Point to a page, entry or heading in our own files, never a line number. Where there are no pages, quote the first words of the paragraph.
-- When several notes cite one source, give its full details in one, and a short title, the exact place and a link in the others. Avoid "ibid." and "the same": GitHub orders notes by first citation, so they can land under the wrong source.
-- If a source derives from another, say so in its note.
+## 6. Preserve selected sources
 
-### Say what kind of evidence it is
+Decide what merits a source file separately from what merits investigation. Consider enduring value to the family history, risk of loss and the work a future researcher would have to repeat to obtain reliable, searchable text. A freely available scan can take days to transcribe. File size and page count alone tell you little.
 
-Use ordinary words, so that a reader never has to guess:
+| Material | Usual treatment |
+|---|---|
+| Wikipedia or another changing reference | Cite the exact revision (Wikipedia permanent link with `oldid`), section and access date. Follow its references. |
+| Searchable PDF or readily available book | Cite the edition, stable link or DOI and pages. |
+| Direct ancestral letter, memoir or obituary | Favor preserving a verified text, even when a copy is easy to find. |
+| Image-only book, handwriting, poor OCR or difficult translation | Consider a verified transcription or translation. Preserve the full work if its wider contents will be useful. Otherwise take a coherent extract with context. |
+| Registers, censuses, manifests and similar records | Preserve valuable entries and their context. Add a searchable companion when normalization saves substantial work. |
+| Newspaper | Preserve significant articles with surrounding context. Keep full pages or issues when their wider contents justify the work. |
+| Restricted text or image | Record the citation and how to gain access. Keep restricted copies out of Git and PRs. |
 
-- **An original record:** "The passenger list shows…"
-- **A recollection:** "Writing in 1914 about the 1880s, he remembered…"
-- **Context:** "Tenants in the district usually…, but no source says that he did."
-- **Interpretation:** "This suggests…, because…"
-- **Uncertainty:** "The sources disagree", or "No record of it has been found."
+Honor explicit requests for a full source or a particular extract where sharing is allowed. Avoid duplicate copies unless an edition contributes new evidence or wording. Follow [the source rules](AGENTS.md) for every preserved source, including those discovered during research.
 
-Quote exactly and briefly. For a translation, say whose it is, and add the original words when the meaning turns on them.
+- Verify the transcription against the actual pages. Describe the extent and omissions in front matter. A download or unchecked OCR is unfinished work.
+- Keep the original language, English translation and any normalized table in separate, linked files. Keep interpretation in the dossier. Fix a verified transcription error in its own commit and update any affected companion. Preserve errors present in the original.
+- Group related records when useful and retain individual locators. Follow the [image review process](AGENTS.md#image-selection) for illustrated sources, including batches. Judge each image on its evidence and reuse value without a fixed count. When a dossier uses an image, link to the retained copy and note its provenance and any attribution doubts.
 
-### Chronology
+## 7. Check and deliver
 
-One table with these five columns, plain enough to read and regular enough to map. Keep it in date order, with an uncertain date where it fits the sequence best.
+Apply the [root review workflow](../AGENTS.md#workflow) to the requested files. For a standalone preservation task, review the source files against [the preparation rules](AGENTS.md#preparing-a-new-source-file) and skip the dossier checks.
 
-| Date | Place | Event | Evidence | Source |
-|---|---|---|---|---|
-| 1878-04-13 | New York, New York | Lands from the S.S. *Mosel* | recorded | footnote |
+**For a dossier**
 
-- **Date:** `1878-04-13`, `1878-04`, `1878`, `spring 1878` or `c. 1878`. With one limit known: `by 1862-05-11`, `before 1870`, `after 1860`. Once within a span: `between 1860 and 1862`. Lasting throughout: `1886–1892`. Where sources differ: `1885 or 1886`. Add `(Julian)` to a date in the old Russian calendar, and give any conversion in the text. If the source doesn't name its calendar and it matters, say so in the note.
-- **Place:** one per row, with its region, spelled the same way every time (`Kulm, Bessarabia`), or `unknown`. If sources differ, give the likelier one. Give today's name where the story first mentions it.
-- **Evidence:** one of four words, chosen for the least certain part of the row: its date, its place or the event. If `disputed` fits, use it.
-  - **recorded:** written down at or near the time, as in a register, census, deed or news report, or an index to one.
-  - **recollected:** remembered later, as in a memoir or a family history.
-  - **inferred:** worked out. No source says it outright, the date is a calculation, or the record doesn't show which namesake it means. The article explains the reasoning.
-  - **disputed:** credible sources differ, and no record from the time settles it. Link the word to the disagreement. A stop that only one of two competing accounts names is disputed too.
-- **Judge the row, not the document.** An obituary records a death and recollects a life.
-- **A settled question isn't disputed.** David Isaak's obituary has the family arriving in 1877, but the passenger list shows 1878. The row stays `recorded`, and the note mentions the other date.
-- **One row per event,** even a disputed one, and only events that a source ties to the subject. Regional background belongs in the story.
-- **A row is a stop, not a route.** Two stops don't show how anyone traveled between them. Add a stop on the way only if a source names it, and leave the rest open.
+- Confirm the dossier can be tracked with `git check-ignore -v --no-index <path>` (no match). Check YAML, unique ID, filename, type, folder, aliases and any related IDs. Remove template instructions and placeholders.
+- Check citations in both directions, source links and heading links. Record access failures. Check the summary, detailed evidence and any chronology for agreement. Verify that a fresh reader can locate the key sources and resume the next search without the conversation.
+- Give a fresh reviewer the assignment, dossier and diff without your reasoning. Ask them to reopen the evidence behind the main claims, identity decisions, exclusions and disputes, and check the cited passages, dates, places, names and figures. Have them look for missed contradictory accounts, dependent sources, invented details, lost findings and private or restricted material. Report issues with exact passages and list what could not be reopened. Resolve findings and report checks honestly.
 
-### Disagreements
+**Delivery**
 
-Give each disputed question its own `###` heading. Set out every account with its source, who is speaking, how long after the event, and whether it's independent of the others. Then say which is more likely and why, or that it can't be settled yet, and name the record that would settle it. Never blend accounts into a version that no source tells.
+Submit the verified, shareable changes together in one PR. Keep the research findings and source inventory in the dossier. Summarize discoveries, changed conclusions, unresolved issues and access needs in the review guide. For preservation alone, submit just the source changes and rank the sources added or updated in the review guide with their contributions, limits and any blocked or rejected leads. Include the image review table when applicable.
 
-### Images
+Everything pushed or posted is public, including earlier commits. Keep sensitive information and restricted material out of the entire history. Dossiers under `research/` are outside the website.
 
-Use one only where it helps the reader. Link to the file in the source's `img/` folder instead of copying it, and caption it with what it shows, where it comes from and how sure that is. If its rights are in doubt, leave it out and raise it in the review comment.
+## 8. Chapter work
 
-## 7. Check, review and deliver
+When preparing chapter research, create or update the relevant **tracked subject dossier** using the same procedure. Preserve verified historical context, including details such as distances, prices, weather and procedures. Distinguish regional conditions from documented family experiences. Skim published chapters only for narrative context.
 
-**Check it yourself:**
+Keep scene choices, plot ideas and other writing notes in the private, ignored `research/chapterNN-<topic>-research-dossier.md`. Open such a file only if the user names it, asks for that chapter's preparation or invokes a skill pointing to it. This grants the corresponding exception under the [root rules](../AGENTS.md#git-ignored-files-dont-read-them). Treat any historical claims there as leads. Verify them independently before recording findings in a tracked dossier. Never cite, quote or mention private notes in public work.
 
-- The article is at its path and trackable: `git check-ignore -v <path>` prints nothing.
-- The front matter parses, `id` matches the filename, `type` matches the folder, and every `related_ids` entry exists.
-- Every footnote has both a citation and a note. GitHub silently drops a note that nothing cites.
-- The opening, the story and the chronology agree, and every claim has its citation.
-- Every link opens in a browser, including links to headings, or its note says why it can't.
-- No comment or `{{placeholder}}` is left over from the template.
-
-**Then have it reviewed,** as the root `AGENTS.md` describes. Give the reviewer the assignment, the article and the diff, but not your reasoning, along with this brief:
-
-> 1. Reopen the critical sources themselves: those behind the opening answer, every identity decision and every disagreement. The article's own quotations don't count.
-> 2. Check that each cited passage says what the article claims: names, dates, places, figures and who is speaking. Check that the opening, the story and the chronology agree.
-> 3. Look for identity errors. Could this record belong to a namesake, or this place be another of the same name?
-> 4. Look for plausible inventions: motives, routes, feelings, weather or links between facts that no source states, or that the article states more firmly than its source.
-> 5. Search for accounts that contradict the article and that it misses or smooths over.
-> 6. Check that sources treated as independent really are.
-> 7. Look for anything private, restricted or quoted at length.
->
-> Report each problem with the passage, what the source says and where. List what you couldn't reopen.
-
-Fix what the review finds, and never claim a check that wasn't made.
-
-**Deliver it** in one pull request through the workflow in the root `AGENTS.md`. In its review comment, give the answer in a few lines, the identity decisions, the disagreements and how you read them, what couldn't be reopened, and any records that need the user's account or a visit.
-
-**Everything pushed or posted is public and stays public,** including earlier commits, logs and review comments, so keep to the root `AGENTS.md` on what stays private. Cite, but don't copy, text or images that a license, a subscription or the family restricts.
-
-## 8. Preservation tasks
-
-`research/AGENTS.md` sets the standards for transcription, translation, front matter, images and verification. In addition:
-
-- **How much:** transcribe the whole work unless the user says otherwise or it's huge, such as a 300-page scanned book or a text over about 100 KB. Then take a coherent extract of the parts that bear on the family, with enough surrounding context, and state its exact extent in the front matter. Never present an extract as the whole work, or a downloaded PDF or OCR draft as a finished source.
-- **What to add,** when the user asks for sources on a subject: each one that contributes something concrete about the family's places, people or times. Leave out duplicates, unless another edition or translation adds evidence.
-- **Batches:** put a set of similar records, such as land patents, in one file, with a table row for each. Keep images of only the one or two that matter most. This is an exception to capturing every image.
-- **Languages:** keep the original-language file and put an English translation beside it, like the existing `-de`/`-en` and `-ru`/`-en` pairs.
-- **Verification:** check against the source pages, not another rendering of the same OCR, and say in the front matter what's missing. Reread the front matter last.
-
-In the review comment, rank the sources added or updated by how directly each answers the question, then by reliability. Use a table: source, what it adds, kind of evidence, limits. If there are none, say so. Treat an original and its translation as one source. Add leads that are still blocked or unread, notable sources you rejected and why, and the image table that `research/AGENTS.md` requires.
-
-## 9. Chapter dossiers
-
-Chapter dossiers (`research/chapterNN-<topic>-research-dossier.md`) are private working notes for the novel. Git ignores them, so they exist only in the original checkout. They are not the public articles in `research/dossiers/`.
-
-- **Read one only when the user names it, asks you to prepare that chapter, or uses a skill that points to it.** This section is your permission then, under the root `AGENTS.md` rules on git-ignored files. Its findings are leads: check them at their sources, and never cite, quote or mention the dossier in public work.
-- **When preparing a chapter,** write up in the dossier what serves the chapter. Collect the concrete details a scene can use, such as distances, prices, weather and procedures, without turning them into invented family experiences: it's evidence, not chapter prose. Skim the published chapters for context, never as evidence. If a finding belongs in an article that exists, add it there too. Suggest a new article in your reply instead of starting one.
-- **Update a dossier by adding a dated section.** Open it with the earlier conclusions it overturns, and mark each of those in place, such as `[Superseded 2026-11-15: see "Land tenure" below]`. Organize by question, cite each finding to a file and section, and mark it **established**, **ruled out**, **the source's own claim**, **inference** or **unresolved**. Record conflicts with the evidence that could settle them. Recording what's ruled out keeps a disproven detail from creeping back into the chapter.
-- Confirm a new dossier's name with `git check-ignore`. It won't reach the pull request, so follow the root `AGENTS.md` on keeping ignored files.
+For private chapter notes, follow the root rules on the original checkout and keeping ignored files. Confirm new names with `git check-ignore`. Add a dated section to existing notes and mark superseded conclusions where they appear. This append-only convention applies just to private chapter notes.

@@ -6,9 +6,10 @@ The guiding rule in this repo is **never lose the user's data**, and that includ
 
 ## Project
 
-IsaakStory.org researches the German Lutheran Isaak family’s migration from Prussia through Poland and Bessarabia to the Dakotas, focusing on the lineage from Karl Isaak (born 1796) to Allegra McBirney (born 1927). The repository contains transcribed historical sources and a historical novel based on that research.
+IsaakStory.org researches the German Lutheran Isaak family’s migration from Prussia through Poland and Bessarabia to the Dakotas, focusing on the lineage from Karl Isaak (born 1796) to Allegra McBirney (born 1927). The historical research is the main project. The novel draws on it.
 
-- `research/` holds the sources, organized by the era the family lived in each place, and the research reports written from them, in `research/dossiers/`. **Before any research work, including transcribing or adding a source, read `research/AGENTS.md` in full, then follow `research/PROCEDURE.md`.** Open them one at a time: printed together, they can be cut in the middle. A request like "Write a research report on Gottlieb Isaak (1834–1921)" calls for one cited article, at a path like `research/dossiers/people/gottlieb-isaak-1834.md`. That tracked Markdown file is the deliverable, not a chat answer, a document somewhere else or a batch of transcriptions.
+- **Before research work**, including source preparation, read [the evidence rules](research/AGENTS.md) and [the procedure](research/PROCEDURE.md) in full. Open them separately to avoid truncated output.
+- **Research assignments** create or extend a tracked working dossier in `research/dossiers/`, even for a single question or a chapter. Start with related dossiers, verify findings against the sources and leave enough detail to resume. Preserve selected sources separately. The website doesn't publish dossiers, but everything pushed to GitHub is public.
 - `website/story/chapterNN-slug.md` holds the novel's chapters. `website/index.php` publishes every `chapter*.md` there, and each filename is a public URL, so renaming a chapter needs an entry in `website/redirects.php`.
 - Drafts and outlines sit beside the chapters under git-ignored names, like `chapter10-outline-v2.md` or `chapter10-the-contract--v2--notes.md`. Don't add a trailing `_` to new files' names.
 - `.claude/skills/` holds the project's skills for Claude Code, and `.agents/skills/` those for Codex. The `research` skill in each is the same short pointer to `research/PROCEDURE.md`, so keep the two files identical.
@@ -17,9 +18,9 @@ IsaakStory.org researches the German Lutheran Isaak family’s migration from Pr
 
 ## Workflow
 
-Questions (even ones that take research), brainstorming, planning and review requests are read-only by default: answer without changing files.
+Ordinary questions, brainstorming, planning and review requests are read-only by default. Keep investigations and source searches in chat unless the user explicitly asks to run a research session or save the findings. Honor requests for a chat-only answer.
 
-An explicit assignment (to implement something, write a research report or preserve a source) follows the steps below. It also authorizes you to commit, push its task branch, and open and update its pull request, so don't ask about each step. Narrower instructions such as "local only" or "no push" win.
+An explicit assignment (to implement something, conduct research or preserve a source) follows the steps below. It also authorizes you to commit, push its task branch, and open and update its pull request, so don't ask about each step. Narrower instructions such as "local only" or "no push" win.
 
 1. Work in a clean worktree and branch made for this assignment from the current `origin/main`. The original checkout, which `git worktree list` shows first, is the user's: change nothing in it. If you were started there, run `git status --short` to see the user's uncommitted work, then create the worktree yourself and follow its `AGENTS.md`, which may be newer.
 2. Understand the assignment and the existing work it touches. Any uncommitted work of the user's exists only in the original checkout, so look there too, read-only. If something there matters, tell the user in your reply, but keep it out of the PR unless asked.
