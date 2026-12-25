@@ -18,7 +18,7 @@ IsaakStory.org researches the German Lutheran Isaak family’s migration from Pr
 
 ## Workflow
 
-Ordinary questions, brainstorming, planning and review requests are read-only by default. A request to investigate, find sources or run a research session is an assignment even when phrased as a question. Honor requests for a chat-only answer.
+Ordinary questions, brainstorming, planning and review requests are read-only by default. Keep investigations and source searches in chat unless the user explicitly asks to run a research session or save the findings. Honor requests for a chat-only answer.
 
 An explicit assignment (to implement something, conduct research or preserve a source) follows the steps below. It also authorizes you to commit, push its task branch, and open and update its pull request, so don't ask about each step. Narrower instructions such as "local only" or "no push" win.
 

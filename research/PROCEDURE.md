@@ -8,10 +8,10 @@ A **dossier** is the working memory for a subject. A researcher starting with a 
 
 | Request | Default result |
 |---|---|
-| “Research Gottlieb Isaak.” “Write a report on Hebron.” | Create or update the subject's tracked dossier. |
-| “Can you investigate how the family got to Hebron?” | Add the investigation to the most relevant dossier. Start a focused one if needed. |
-| “Find sources on Sofiental.” | Record the findings, annotated sources and leads in a dossier. Select sources for preservation separately. |
-| “Prepare the research for Chapter 11.” | Save the historical findings in a subject dossier, creating one if needed. Keep [chapter planning](#8-chapter-work) private. |
+| “Run a research session on Gottlieb Isaak.” “Save these findings in a dossier.” | Create or update the subject's tracked dossier. |
+| “Can you investigate how the family got to Hebron?” | Investigate and answer in chat with citations. |
+| “Find sources on Sofiental.” | List the sources and their relevance in chat. |
+| “Run a research session for Chapter 11.” | Save the historical findings in a subject dossier, creating one if needed. Keep [chapter planning](#8-chapter-work) private. |
 | “Transcribe this obituary.” “Translate these pages.” | Deliver the requested [source files](#6-preserve-selected-sources). No separate dossier is needed for transcription or translation alone. |
 | “When did Gottlieb die?” Brainstorming or reviewing existing work | Answer in chat. Leave files alone. |
 
