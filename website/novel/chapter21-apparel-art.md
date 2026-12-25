@@ -64,7 +64,7 @@ Albert walked out of the back office and across the floor of the store he had ru
 
 Hanna was at the long wooden table in her kitchen the evening Albert came to say goodbye.
 
-She had made him a supper of *Knoephla* and dark bread and the bitter coffee she had been making since her own mother had taught her in a kitchen in Sophiental in 1864. The lamp on the table was the same lamp she had been lighting every evening for forty years. Her hands on the table were the hands he had known his entire life — the small strong hands that had pinned up her hair in the mornings and kneaded the bread in the afternoons and washed his face when he had come home with a scraped knee in 1895.
+She had made him a supper of *Knoephla* and dark bread and the bitter coffee her own mother had taught her to make. The lamp on the table was the same lamp she had been lighting every evening for forty years. Her hands on the table were the hands he had known his entire life — the small strong hands that had pinned up her hair in the mornings and kneaded the bread in the afternoons and washed his face when he had come home with a scraped knee in 1895.
 
 She was seventy-three.
 
