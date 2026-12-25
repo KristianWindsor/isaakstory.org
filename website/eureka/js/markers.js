@@ -36,14 +36,14 @@ export class Markers {
     }
     if (selection?.place) this.pins.sort((a, b) => Number(b.target === selection) - Number(a.target === selection));
     for (const v of this.guide.photos) {
-      if (v.elevated || v.inside) continue;
+      if (v.inside) continue;
       const el = button(null, () => this.guide.album.open(v), 'pin camera-pin');
       el.dataset.view = v.id;
       el.title = 'See photograph · ' + v.title;
       el.setAttribute('aria-label', el.title);
       el.append($('photos').querySelector('svg').cloneNode(true));
       root.append(el);
-      this.cameras.push({ el, target: v });
+      this.cameras.push({ el, target: v, perch: survey.buildings.findIndex(b => b.id === v.stand_on) });
     }
     for (const road of townData.streets) {
       if (road.since > year) continue;
@@ -114,7 +114,8 @@ export class Markers {
       if (!c.map) {
         const distance = c.camera.position.distanceTo(point.set(x, h, z));
         if (distance > (c.walking ? 125 : 1100)) continue;
-        if (this.town.pick(c.rayAt(...pos))?.t < distance - 1) continue;
+        const wall = this.town.pick(c.rayAt(...pos));
+        if (wall?.t < distance - 1 && wall.index !== pin.perch) continue;
       }
       place(pin, pos[0] - pin.width / 2, pos[1] - 48, pin.width, 32);
     }

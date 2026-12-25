@@ -26,8 +26,8 @@ export class Town extends THREE.Group {
     });
     // Low orbits must clear tall elevator heads as well as ordinary rooflines.
     for (const item of builder.site.items) item.top = survey.buildings[item.index].spot.top;
-    const extra = new Mesher(60000); works(extra, survey, ground, builder.site); cells.set('works', extra);
-    signs.texture.needsUpdate = true; this.state.needsUpdate = true; this.site = builder.site; this.smoke = builder.smoke;
+    const extra = new Mesher(60000); works(extra, survey, ground, builder.site, town.looks); cells.set('works', extra);
+    signs.texture.needsUpdate = true; this.state.needsUpdate = true; this.site = builder.site; this.smoke = builder.smoke; this.levels = builder.levels;
     this.material = new TownMaterial(skins, this.state, signs.texture); this.depth = depthMaterial(this.state); this.triangles = 0;
     for (const m of cells.values()) {
       if (!m.m) continue;

@@ -190,6 +190,10 @@ function store(t, b, rnd) {
     if (t.signs && year < 1910) t.signs.board(m, east, s1 + 0.4, s1 + 11, y2 + 1, y2 + 2.6, o1 + 0.34, 'ROCK ISLAND PLOWS', null, 'plow'); }
   chimney(m, x0 + 4, z0 + 17, top - 3, top + 2.4, 1.8); t.smoke.push({ x: x0 + 4, y: top + 2.6, z: z0 + 17, size: 1, id: t.index });
   if (t.looks[b.id].hardwareInterior.includes(year)) hardwareInterior(m, x0, x1, z0, z1, y);
+  { // Where the people in the photographs stand
+    const g = t.ground(x1 + 2, z1 - 12), foot = year < 1910 ? 15.6 : 12.7, top = 33.4, steps = 20;
+    t.levels = { floor: y, stairs: (z) => { const s = clamp((z1 - z - foot) / (top - foot), 0, .9999); return lerp(g, y + 13.25, (Math.floor(s * steps) + 1) / steps); } };
+  }
   // later additions and the shed at the back keep the general rules
   const look = { ...t.look(b, main, rnd), wall: W, wallColor: metal, trim, masonry: false, door: dark, roof: covering, roofColor: [0.9, 0.9, 0.88], flat: true }, info = { b, look, face: [0, 1], main, lv: { ...lv }, rnd, top: y + 14 };
   b._main = main; b._face = [0, 1];

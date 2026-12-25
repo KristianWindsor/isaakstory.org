@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { Figure, person, loft } from './figures.js';
 import { LAYER, rgb } from './kit.js';
 import { $ } from './guide.js';
+import { reachOf } from './scenes.js';
 
 const radians = Math.PI / 180;
 
@@ -11,7 +12,7 @@ function fieldCamera(view) {
   const m = new Figure(), wood = rgb(0x96532d), leather = rgb(0x312622), brass = rgb(0xc38f49);
   const beam = (a, b, w, color) => m.beam(a, b, w, LAYER.paint, color);
   const box = (x, z, y, w, h, d, color) => m.prism([[x,z-d],[x+w,z-d],[x+w,z+d],[x,z+d]], y, y+h, LAYER.paint, color, { bottom: true });
-  const ground = 5.23 - view.position[2];
+  const ground = 5.23 - (view.position[2] - (view.stand || 0)); // the walk, roof or floor under the tripod
   person(m, -2.07, 0, 0, { hat: 1, focusing: true });
   for (let i = 0; i < m.n; i++) {
     const j = i * 4;
@@ -20,7 +21,22 @@ function fieldCamera(view) {
     m.pos[i*3] += Math.max(0, y - 3) * .21;
     if (ground > 0) m.pos[i*3+1] += ground * Math.max(0, 1 - y / 5);
   }
-  if (ground < 0) {
+  if (view.boards !== undefined) {
+    // Level planks along the slope, propped on the side away from the ridge.
+    // The roof supplies the place, not the footing.
+    const turn = (view.boards - view.bearing) * radians, c = Math.cos(turn), s = Math.sin(turn);
+    const at = (along, out) => [1.02 + along * c - out * s, along * s + out * c];
+    for (const out of [-.55, .42, 1.39, 2.36]) {
+      const end = .12 * Math.sin(out * 9);
+      m.prism([at(-5.2 + end, out), at(1.7 + end, out), at(1.7 + end, out + .92), at(-5.2 + end, out + .92)], ground - .16, ground, LAYER.paint, rgb(out > 1 && out < 2 ? 0x8f7252 : 0x9a7b57), { bottom: true });
+    }
+    for (const along of [-4.6, -1.8, 1.1]) {
+      const [x, z] = at(along, 3.1), [i, k] = at(along, -.4);
+      beam([i, ground - .27, k], [x, ground - .27, z], .13, rgb(0x7b6046));
+      beam([x, ground - .27, z], [x, ground - 2.5, z], .13, rgb(0x7b6046));
+    }
+  }
+  if (ground < -.3) {
     // At the higher viewpoints the operator stands on a wooden box.
     box(-2.83, 0, ground, 1.58, -ground, 1.04, wood);
     for (const y of [ground, -.12]) box(-2.86, 0, y, 1.64, .12, 1.07, leather);
@@ -66,32 +82,35 @@ function fieldCamera(view) {
 export function addPhotographers(life, views) {
   const group = new THREE.Group();
   for (const v of views) {
-    if (v.inside || v.elevated) continue;
     const [x, z] = v.position;
     const model = new THREE.Mesh(fieldCamera(v), life.plain);
-    model.position.set(x, life.h(x, z), z);
+    model.position.set(x, life.h(x, z) + (v.stand || 0), z);
     model.rotation.y = Math.PI / 2 - v.bearing * radians;
     model.receiveShadow = true;
     model.castShadow = true;
-    model.userData.view = v;
-    model.userData.hit = new THREE.Box3().setFromObject(model, true).expandByScalar(.28);
+    model.userData = { view: v, hits: [new THREE.Box3().setFromObject(model, true).expandByScalar(.28)], far: reachOf(v), perch: life.survey.buildings.findIndex(b => b.id === v.stand_on) };
     group.add(model);
   }
   life.photographers = group;
   life.add(group);
 }
 
-// Give the tripod a slightly larger hit area than its thin legs. A
-// photographer behind a wall must never steal that building's click.
+// The photographer and everyone posing open the same picture. Give the tripod
+// a slightly larger hit area than its thin legs. Someone behind a wall must
+// never steal that building's click, but the roof he stands on is no wall.
 export function pickPhoto(life, town, ray) {
   const hit = new THREE.Vector3();
-  let match, best = 125;
-  for (const photographer of life.photographers.children) {
-    if (!ray.intersectBox(photographer.userData.hit, hit)) continue;
-    const d = ray.origin.distanceTo(hit);
-    if (d < best) { best = d; match = photographer.userData.view; }
+  let match, best = Infinity;
+  for (const { visible, userData } of [...life.photographers.children, ...life.staged.children]) {
+    if (!visible) continue;
+    for (const box of userData.hits) {
+      if (!ray.intersectBox(box, hit)) continue;
+      const d = ray.origin.distanceTo(hit);
+      if (d < best && d < userData.far) { best = d; match = userData; }
+    }
   }
-  if (match && (town.pick(ray)?.t ?? Infinity) > best) return match;
+  const wall = match && town.pick(ray);
+  if (match && (!wall || wall.t > best || (match.perch >= 0 && wall.index === match.perch))) return match.view;
 }
 
 export class Album {
@@ -180,7 +199,7 @@ export class Album {
       const model = this.render(view, width, height);
       $('photo-date').textContent = view.date + (model ? ' · ' + year + ' model' : '');
       $('comparison').hidden = $('mix').hidden = $('go-photo').hidden = !model;
-      $('go-photo').textContent = view.inside || view.elevated ? 'Explore this area' : 'Walk to the photographer';
+      $('go-photo').textContent = view.inside ? 'Explore this area' : view.elevated ? 'Find the photographer' : 'Walk to the photographer';
       this.mix(model ? 50 : 100);
       status.textContent = '';
     } catch {
@@ -203,7 +222,13 @@ export function photograph(renderer, scene, life, sun, view, width, height) {
   const scale = Math.min(1.8, 1900 / Math.max(width * w, height * h));
   plate.width = Math.round(width * w * scale);
   plate.height = Math.round(height * h * scale);
-  life.photographers.visible = false;
+  // Show this picture's group, even when the visitor is too high up to see it.
+  // Leave out the photographers, passing traffic and other pictures' groups.
+  const before = new Map(), show = (q, on) => { before.set(q, q.visible); q.visible = on; };
+  show(life.photographers, false);
+  show(life.moving, false);
+  for (const q of life.people) show(q, true);
+  for (const q of life.staged.children) show(q, q.userData.view.id === view.id && !life.site.displaced.has(q.userData.perch));
   try {
     if (view.inside) renderer.toneMappingExposure = exposure * 2.25;
     sun.follow(x, z, 500);
@@ -216,7 +241,7 @@ export function photograph(renderer, scene, life, sun, view, width, height) {
   } finally {
     renderer.toneMappingExposure = exposure;
     renderer.setSize(size.x, size.y, false);
-    life.photographers.visible = true;
+    for (const [q, on] of before) q.visible = on;
     sun.shadow.needsUpdate = true;
   }
 }

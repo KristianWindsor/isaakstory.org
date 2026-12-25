@@ -239,17 +239,22 @@ export class Guide {
       if (place || b.address) d.append(p([b.address, place && b.use].filter(Boolean).join(' · ')));
       d.append(plan(b));
       if (b.note) d.append(note(b.note));
+      if (b.moved) {
+        const [east, south] = b.moved, across = Math.abs(east) > Math.abs(south);
+        d.append(note(`Shown about ${Math.round(Math.hypot(east, south))} feet ${across ? (east > 0 ? 'east' : 'west') : (south > 0 ? 'south' : 'north')} of where this survey draws it, to line up with the other surveys.`));
+      }
       if (b.parts.some(part => part.height_from)) {
         const dates = [...new Set(b.parts.filter(part => part.height_from).map(part => part.height_from[0]))];
         d.append(note('Some heights in this model come from matching outlines in ' + dates.join(' and ') + '.'));
       }
+      if (b.parts.some(part => part.height_photo)) d.append(note('Some wall heights are estimated from a period photograph.'));
       if (b.notes?.length && !place) d.append(note(b.notes.join(' · ')));
     }
     if (water) d.append(note(water.note));
     d.append(section('Reconstructed details'));
     const look = this.townData.looks[b?.id];
     const fromPhoto = look?.marketFront?.[year] || look?.openBelfry?.includes(year) || look?.onPosts?.includes(year);
-    d.append(note(place?.model || (fromPhoto && look.why) || 'The model estimates paint, roof pitch, most doors and windows, and heights absent from the survey. The people, trees and traffic are illustrative.'));
+    d.append(note(place?.model || (fromPhoto && look.why) || 'The model estimates paint, roof pitch, most doors and windows, and heights absent from the survey. The trees, the traffic and most of the people are illustrative.'));
     if (b) d.append(note('Measurements span the main section, including projections. Map numbers were assigned by the surveyor. The outlines alone cannot establish who lived here or when a building went up.'));
     this.sourcesFor([...(place?.sources || []), ...(fromPhoto ? ['photo-notes'] : []), 'maps', 'plats'], sheet);
     const actions = $('actions');

@@ -16,7 +16,7 @@
         "1913": "Now a general store with a second, one-storey shop on the west side and a warehouse at the alley. A 1909 sale advertisement offered flannel, towels, trousers, overshoes, steel shovels and stovepipe.",
         "1921": "Marked “Variety” on the map. David had died in December 1917. The map draws an iron canopy over the sidewalk and a separate building for a car at the back."
       },
-      "model": "The early photo supplies the name panel, window pairs and stair. A later view shows the same corner with a plain cornice and a wide awning. We use that appearance in 1921. The transition date, paint colors and purpose of the roof poles are uncertain. The stair is inferred between the 1893 and 1913 drawings.",
+      "model": "The early photo supplies the name panel, window pairs and stair. A later view shows the same corner with a plain cornice and a wide awning. We use that appearance in 1921. The transition date, paint colors and purpose of the roof poles are uncertain. The stair is inferred between the 1893 and 1913 drawings. Through 1904 the people and wagon out front follow the early photo.",
       "photos": [
         { "src": "/img/photos/1892-eureka-hardware-store.jpg", "alt": "Two-storey metal-fronted store with an outside stair, townspeople standing along both sides", "caption": "Mewing & Isaak, early 1890s", "credit": "Eureka Pioneer Museum", "years": [1893, 1898, 1904, 1913] },
         { "src": "/eureka/archive/p35-variety-store.jpg", "alt": "Wide canopy and plain cornice on the later store", "caption": "The later storefront, undated", "credit": "Photographer unknown", "years": [1921] },
@@ -152,7 +152,7 @@
         "1893": "Behind Market Street, a granary on posts at 207½ and the open ground toward the tracks fit the photograph of the wheat market. Other granaries stood north of Main.",
         "1904": "The railway had gone on north two years earlier. Only a few granaries are left."
       },
-      "model": "The clusters of teams in the 1893 yard follow the 1892 photograph. Individual wagons and their positions are illustrative.",
+      "model": "The nearer teams and people in the 1893 yard stand where the 1892 photograph shows them. The crowd beyond, the faces and the colors are illustrative.",
       "photos": [{ "src": "/img/photos/1892-eureka-wheat-market.jpg", "alt": "Dozens of wagons loaded with grain sacks in a wide dirt street between granaries", "caption": "The wheat market in 1892", "credit": "Eureka Pioneer Museum" }],
       "sources": ["photo-market", "photo-notes", "miller-1900", "city-history"]
     },

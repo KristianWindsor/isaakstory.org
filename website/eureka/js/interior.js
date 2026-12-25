@@ -37,13 +37,14 @@ export function hardwareInterior(m, west, east, rear, front, floor) {
     if (y < 8 || y > 11) continue;
     for (let i = 0; i < 36; i++) can(-8.91, y + .16, 8 + 1.42 * i, random.range(.6, 1.48), .51, random.pick([tin, ivory, iron]));
   }
-  box(-6, 0, 31, 2.95, 2.55, 44, oak, L.plank);
-  box(-6, 2.55, 31, 3.22, .2, 44, walnut);
-  box(-6, 3.8, 31, 3.25, .21, 44, pine);
+  // The counter comes to the hips of the men beside it in the print.
+  box(-6, 0, 31, 2.95, 1.75, 44, oak, L.plank);
+  box(-6, 1.75, 31, 3.22, .2, 44, walnut);
+  box(-6, 3, 31, 3.25, .21, 44, pine);
   for (let i = 0; i < 11; i++) {
     const d = 9 + i * 4;
-    box(-4.6, 2.72, d, .16, 1.08, .16, walnut);
-    for (let j = 1; j < 5; j++) can(-5, 2.75, d + j * .8, .58, .26, random.pick([tin, ivory, brass]));
+    box(-4.6, 1.92, d, .16, 1.08, .16, walnut);
+    for (let j = 1; j < 5; j++) can(-5, 1.95, d + j * .8, .58, .26, random.pick([tin, ivory, brass]));
   }
   for (let d = 11; d <= 22; d += 1.6) {
     for (let i = 0; i < 3; i++) {
@@ -54,8 +55,8 @@ export function hardwareInterior(m, west, east, rear, front, floor) {
   }
   // Display case, brass edges and a rail of goods above the counter.
   for (const x of [-6.8, -5.2]) {
-    for (const d of [12, 15.5, 19]) beam([x,4,d], [x,5.5,d], .07, brass);
-    beam([x,5.5,12], [x,5.5,19], .1, brass);
+    for (const d of [12, 15.5, 19]) beam([x,3.2,d], [x,4.7,d], .07, brass);
+    beam([x,4.7,12], [x,4.7,19], .1, brass);
   }
   for (let d = 13; d <= 33; d += 2.1) {
     const drop = random.range(5.2, 8.4);
@@ -66,16 +67,16 @@ export function hardwareInterior(m, west, east, rear, front, floor) {
   for (const d of [12, 34]) beam([-6.8,10,d], [-6.8,13.6,d], .12, iron);
   // Crates, the high chair on the right and stacks of packed goods.
   for (let d = 10; d < 60; d += 4.9) {
-    for (let i = 0; i < 3; i++) box(5.6, .04 + 1.27 * i, d, 5.1, 1.24, 4.78, shade(ivory, random.range(.72, 1)), L.plank);
-    if (d > 20) box(4.7, 3.85, d, 3.2, random.range(.72, 2.5), 3.6, pine, L.plank);
+    for (let i = 0; i < 2; i++) box(5.6, .04 + 1.27 * i, d, 5.1, 1.24, 4.78, shade(ivory, random.range(.72, 1)), L.plank);
+    if (d > 20) box(4.7, 2.58, d, 3.2, random.range(.72, 2.5), 3.6, pine, L.plank);
   }
   for (const x of [4.6, 6.45]) {
-    for (const d of [15.4, 17.5]) beam([x, 3.87, d], [x, d > 17 ? 9 : 7.2, d], .14, pine);
-    beam([x, 7.2, 15.4], [x, 7.2, 17.5], .16, pine);
+    for (const d of [15.4, 17.5]) beam([x, 2.6, d], [x, d > 17 ? 7.73 : 5.93, d], .14, pine);
+    beam([x, 5.93, 15.4], [x, 5.93, 17.5], .16, pine);
   }
-  box(5.55, 6.34, 16.43, 2.12, .22, 2.39, pine);
-  for (let i = 1; i < 5; i++) beam([4.6 + i * .37, 6.55, 17.5], [4.6 + i * .37, 8.9, 17.5], .09, pine);
-  box(5.55, 8.73, 17.5, 2.12, .36, .16, pine);
+  box(5.55, 5.07, 16.43, 2.12, .22, 2.39, pine);
+  for (let i = 1; i < 5; i++) beam([4.6 + i * .37, 5.28, 17.5], [4.6 + i * .37, 7.63, 17.5], .09, pine);
+  box(5.55, 7.46, 17.5, 2.12, .36, .16, pine);
   for (let d = 15; d < 49; d += 3.5) {
     const loop = a => [8.7, 9.4 + 1.5 * Math.sin(a), d + .82 * Math.cos(a)];
     for (let i = 0; i < 16; i++) beam(loop(i * Math.PI / 8), loop((i + 1) * Math.PI / 8), .16, iron);

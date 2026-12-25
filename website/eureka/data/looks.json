@@ -1,19 +1,5 @@
 {
   "about": "Appearances set by hand, by building. The fire maps give wall material, roof covering and size but no colours; anything not listed here gets a plausible period finish from the drawing code. siding is one of clapboard, weathered, batten, pressed, corrugated, stucco. Say why under \"why\", and cite a photograph where there is one.",
-  "wheatYard": {
-    "year": 1893,
-    "why": "Illustrative teams in the open ground west of the elevators. Approximate clusters from photo-market projected onto the ground in the wheat view. Each group gives feet east, feet south and heading clockwise from north.",
-    "teams": [
-      [599, 394, 358], [595, 368, 357], [590, 340, 1], [592, 310, 4],
-      [640, 396, 9], [626, 366, 6], [617, 336, 11], [665, 394, 339],
-      [635, 329, 42], [659, 335, 310], [638, 302, 287], [623, 277, 228],
-      [579, 281, 354], [549, 297, 342], [521, 286, 92], [552, 238, 2],
-      [567, 220, 358], [573, 193, 10], [570, 139, 359], [531, 134, 5],
-      [562, 92, 337], [594, 96, 344], [631, 229, 160], [537, 208, 344],
-      [543, 174, 355], [536, 95, 353], [578, 169, 335], [510, 106, 0],
-      [480, 76, 328], [468, 22, 149], [489, 2, 355], [525, 56, 357]
-    ]
-  },
   "buildings": {
     "market-242-b": {
       "marketFront": { "1921": "creamery" },
@@ -52,6 +38,15 @@
       "hardwareInterior": [1893, 1898, 1904],
       "plainCornice": [1921],
       "roofPoles": [1921],
+      "walk": {
+        "years": [1893, 1898, 1904],
+        "why": "Measured in photo-store: a plank walk about 6 feet deep that turns the corner to the stairs, and the end of a crossing. Each corner gives feet east, feet south and feet above grade.",
+        "decks": [
+          [[-58.9, -50.25, 0.41], [-23.6, -50.25, 0.41], [-23.6, -44.3, 0.38], [-58.9, -44.1, 0.36]],
+          [[-33.2, -50.25, 0.41], [-23.6, -50.25, 0.41], [-25.2, -67, 0.27], [-33.2, -67, 0.25]],
+          [[-34.4, -44.2, 0.34], [-30.8, -44.3, 0.34], [-30.8, -36, 0.1], [-34.4, -36, 0.1]]
+        ]
+      },
       "streetLamp": { "year": 1921, "at": [0, -2.5], "height": 18, "posts": [[-55, 44], [45, -44]] },
       "why": "The early store photograph (photo-store) shows a name panel and worn date. The later views (main-card and eureka-views, p35) show a plain cornice. Only the latter shows the tall poles clearly. The choice of survey for these details is an estimate."
     },

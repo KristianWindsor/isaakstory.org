@@ -47,6 +47,7 @@ export class Site {
 export function wallHeight(b, p) {
   if (p.height) return p.height;
   if (p.height_from) return p.height_from[1];
+  if (p.height_photo) return p.height_photo[1]; // [source, feet], measured in a photograph
   const n = p.storeys || 1, k = b.kind;
   if (k === 'church') return n >= 2 ? 14 + 7 * n : p.tall_as ? 14 : 11;
   if (k === 'dwelling') return n >= 2 ? 18.5 : n > 1 ? 12.5 : 9.8;

@@ -31,10 +31,10 @@ function hint(text, duration = 5000) {
 }
 
 async function start() {
-  const [index, townData, terrainData, looks, { places }, { sources }, { views }] = await Promise.all(
-    ['surveys', 'town', 'terrain', 'looks', 'places', 'sources', 'views'].map(load));
+  const [index, townData, terrainData, looks, { places }, { sources }, { views }, { scenes }] = await Promise.all(
+    ['surveys', 'town', 'terrain', 'looks', 'places', 'sources', 'views', 'scenes'].map(load));
   townData.looks = looks.buildings;
-  townData.wheatYard = looks.wheatYard;
+  townData.scenes = scenes.map(s => ({ ...s, years: views.find(v => v.id === s.view).years }));
   const canvas = $('view'), atlas = new Atlas($('atlas'));
   const camera = new THREE.PerspectiveCamera(45, 1, 1, 90000);
   const terrain = new Terrain(terrainData), controls = new Controls(camera, canvas, terrain);
@@ -76,15 +76,30 @@ async function start() {
     },
     visit(view) {
       if (controls.map) map(false);
-      if (view.inside || view.elevated) {
+      if (view.inside) {
         select(guide.list.find(t => t.place.id === view.place), true);
         return;
       }
-      const [x, z] = view.position, yaw = -view.bearing * Math.PI / 180;
-      const dist = view.position[2] > 6.5 ? 20 : 16;
-      const [a, b] = controls.clear(x + dist * Math.sin(yaw + 1.17), z + dist * Math.cos(yaw + 1.17));
-      controls.walkTo(a, b, Math.atan2(a - x, b - z), 1.2, -.11);
-      hint('Tap the photographer or the camera label to see the photograph.');
+      const [x, z, lens] = view.position, yaw = -view.bearing * Math.PI / 180;
+      // A place some feet ahead of the lens and to its right.
+      const from = (ahead, right) => [x - Math.sin(yaw) * ahead + Math.cos(yaw) * right, z - Math.cos(yaw) * ahead - Math.sin(yaw) * right];
+      const group = townData.scenes.find(s => s.view === view.id)?.people;
+      if (view.overlook) {
+        // From the air, with the photographer in front of the scene below him.
+        const { from: [ahead, right, up], toward } = compact() && view.overlook.narrow || view.overlook;
+        const [a, b] = from(ahead, right), [c, d] = from(...toward), high = lens + up, along = Math.hypot(a - c, b - d);
+        controls.fly({ x: c, z: d, dist: Math.hypot(along, high), pitch: Math.atan2(high, along), yaw: Math.atan2(a - c, b - d) }, 1.6);
+      } else if (group) {
+        // Behind the photographer, looking past him at the people he has posed.
+        const [a, b] = controls.clear(...(compact() ? from(-22, 7) : from(-11.5, 5))), mean = i => group.reduce((n, q) => n + q.at[i], 0) / group.length;
+        const near = Math.atan2(a - x, b - z), far = Math.atan2(a - mean(0), b - mean(1));
+        controls.walkTo(a, b, near + Math.atan2(Math.sin(far - near), Math.cos(far - near)) * .55, 1.2, -.06);
+      } else {
+        const dist = lens > 6.5 ? 20 : 16;
+        const [a, b] = controls.clear(x + dist * Math.sin(yaw + 1.17), z + dist * Math.cos(yaw + 1.17));
+        controls.walkTo(a, b, Math.atan2(a - x, b - z), 1.2, -.11);
+      }
+      hint('Tap the photographer' + (group ? ' or anyone posing' : ' or the camera label') + ' to see the photograph.');
     },
   });
   guide.album = album;
@@ -358,7 +373,7 @@ async function start() {
     if (renderer) {
       town = new Town(survey, townData, terrain, walls);
       masks = paintMasks(survey, townData, small ? .5 : 1);
-      life = new Life(survey, townData, terrain, town, walls, { density: small ? .5 : 1 });
+      life = new Life(survey, townData, terrain, town, walls, { density: small ? .5 : 1, photos });
       addPhotographers(life, photos);
       season.prepare(year);
       if (previous) {
