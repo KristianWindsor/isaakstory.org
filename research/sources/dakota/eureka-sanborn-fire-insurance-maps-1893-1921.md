@@ -7,15 +7,15 @@ source_url_1904: "https://www.loc.gov/item/sanborn08230_003/"
 source_url_1913: "https://www.loc.gov/item/sanborn08230_004/"
 source_url_1921: "https://www.loc.gov/item/sanborn08230_005/"
 full_size_images: "https://tile.loc.gov/image-services/iiif/service:gmd:gmd418m:g4184m:g4184em:g08230YYYY:08230_YYYY-000N/full/full/0/default.jpg, with YYYY the year and N the sheet. Ask for pct:25 in place of the second full to get the copies kept here."
-master_files: "https://tile.loc.gov/storage-services/service/gmd/gmd418m/g4184m/g4184em/g08230YYYY/08230_YYYY-000N.jp2, about 8 to 10 MB a sheet. The server sometimes returns error 520; try again."
+master_files: "https://tile.loc.gov/storage-services/service/gmd/gmd418m/g4184m/g4184em/g08230YYYY/08230_YYYY-000N.jp2, about 8 to 10 MB a sheet. Each map below links to its Library of Congress viewer, with download options."
 publisher: "Sanborn-Perris Map Co., Limited (1893, 1898); Sanborn Map Company (1904, 1913, 1921)"
 language: en
-copyright: "Public domain. The Library of Congress calls its online Sanborn collection free to use and reuse (https://data.labs.loc.gov/sanborn/README.html)."
+copyright: "Public domain. Library of Congress, Geography and Map Division, Sanborn Maps Collection. See Rights & Access in the item records."
 transcription: "Title blocks, notes and indexes transcribed from the full-size scans. Labels, street numbers and dimensions drawn on the maps are left to the images. Images are the Library's own quarter-size JPEGs."
 place: "Eureka, McPherson County, South Dakota"
 period: "1893–1921, with 1939 corrections to sheet 1 of the 1921 edition"
-scope: "All 19 sheets of the five editions, drawn at 50 feet to the inch. They show each building's outline, storeys, material, use and street number."
-relevance: "Shows the Isaak store, houses, implement business and elevator building by building, and gives the measurements for a model of the town."
+scope: "All 19 sheets of the five editions. The main plans are at 50 feet to the inch. Key maps and some insets have their own scales."
+relevance: "Names the Isaak elevator and shows building footprints that can be matched to the deeds."
 note: "Sheet 1 of 1921 carries slips pasted on in 1946 with corrections of June 1939. Sheets 2–6 show the town of 1921. North is not always up. Consecutive street numbers are the mapmaker's own."
 related:
   - "eureka-town-plats.md: the recorded lots and blocks beneath the buildings."
@@ -49,10 +49,10 @@ I FIND THIS SURVEY CORRECT & COMPLETE.
 Frank H Hooper
 ```
 
-![Map sheet of the railway yard, depot, granaries and the blocks between Market, Third, First Avenue and Main, with an inset of Main Street east of the tracks.](img/eureka-sanborn-fire-insurance-maps-1893-1921/1893-sheet-1.jpg)  
+[![Map sheet of the railway yard, depot, granaries and the blocks between Market, Third, First Avenue and Main, with an inset of Main Street east of the tracks.](img/eureka-sanborn-fire-insurance-maps-1893-1921/1893-sheet-1.jpg)](https://www.loc.gov/resource/g4184em.g082301893/?sp=1)  
 *Eureka. McPherson Co. S. Dak. Nov. 1893.*
 
-![Map sheet of the granary row along the railway and the blocks south of Main Street from Market to Third.](img/eureka-sanborn-fire-insurance-maps-1893-1921/1893-sheet-2.jpg)  
+[![Map sheet of the granary row along the railway and the blocks south of Main Street from Market to Third.](img/eureka-sanborn-fire-insurance-maps-1893-1921/1893-sheet-2.jpg)](https://www.loc.gov/resource/g4184em.g082301893/?sp=2)  
 *Nov. 1893 Eureka S.D.*
 
 ## October 1898
@@ -123,13 +123,13 @@ Sullivan, D. C., Lumber Yard                3
 Vorlanders, C., Grain Elevator              1
 ```
 
-![Map sheet of the elevators along the railway, the east side of Market Street and the blocks east of the tracks, with the index and a key map of the additions.](img/eureka-sanborn-fire-insurance-maps-1893-1921/1898-sheet-1.jpg)  
+[![Map sheet of the elevators along the railway, the east side of Market Street and the blocks east of the tracks, with the index and a key map of the additions.](img/eureka-sanborn-fire-insurance-maps-1893-1921/1898-sheet-1.jpg)](https://www.loc.gov/resource/g4184em.g082301898/?sp=1)  
 *Eureka McPherson, Co. S. Dak. Oct. 1898*
 
-![Map sheet of the blocks south of Main Street from Market to Fourth, with the churches, public school and water tower.](img/eureka-sanborn-fire-insurance-maps-1893-1921/1898-sheet-2.jpg)  
+[![Map sheet of the blocks south of Main Street from Market to Fourth, with the churches, public school and water tower.](img/eureka-sanborn-fire-insurance-maps-1893-1921/1898-sheet-2.jpg)](https://www.loc.gov/resource/g4184em.g082301898/?sp=2)  
 *Oct. 1898 Eureka S. Dak.*
 
-![Map sheet of the depot, City Hall and the blocks north of Main Street from Market to Third, with insets of the roller mill and creamery.](img/eureka-sanborn-fire-insurance-maps-1893-1921/1898-sheet-3.jpg)  
+[![Map sheet of the depot, City Hall and the blocks north of Main Street from Market to Third, with insets of the roller mill and creamery.](img/eureka-sanborn-fire-insurance-maps-1893-1921/1898-sheet-3.jpg)](https://www.loc.gov/resource/g4184em.g082301898/?sp=3)  
 *Oct. 1898 Eureka S. Dak.*
 
 ## February 1904
@@ -195,13 +195,13 @@ Public School Buildings                     2
 Redwing Butter & Egg Co., Creamery          3
 ```
 
-![Map sheet of the elevators along the railway, the east side of Market Street and the blocks east of the tracks, with the index and a key map of the additions.](img/eureka-sanborn-fire-insurance-maps-1893-1921/1904-sheet-1.jpg)  
+[![Map sheet of the elevators along the railway, the east side of Market Street and the blocks east of the tracks, with the index and a key map of the additions.](img/eureka-sanborn-fire-insurance-maps-1893-1921/1904-sheet-1.jpg)](https://www.loc.gov/resource/g4184em.g082301904/?sp=1)  
 *Eureka McPherson County South Dakota February 1904*
 
-![Map sheet of the blocks south of Main Street from Market to Fourth, with the churches, public school and water tower.](img/eureka-sanborn-fire-insurance-maps-1893-1921/1904-sheet-2.jpg)  
+[![Map sheet of the blocks south of Main Street from Market to Fourth, with the churches, public school and water tower.](img/eureka-sanborn-fire-insurance-maps-1893-1921/1904-sheet-2.jpg)](https://www.loc.gov/resource/g4184em.g082301904/?sp=2)  
 *Feb. 1904 Eureka S.D.*
 
-![Map sheet of the depot, City Hall and the blocks north of Main Street from Market to Third, with insets of the roller mill and creamery.](img/eureka-sanborn-fire-insurance-maps-1893-1921/1904-sheet-3.jpg)  
+[![Map sheet of the depot, City Hall and the blocks north of Main Street from Market to Third, with insets of the roller mill and creamery.](img/eureka-sanborn-fire-insurance-maps-1893-1921/1904-sheet-3.jpg)](https://www.loc.gov/resource/g4184em.g082301904/?sp=3)  
 *Feb. 1904 Eureka S.D.*
 
 ## December 1913
@@ -334,19 +334,19 @@ Strobel Bros., Coal Sheds                   1
 NOTE.—House Numbers given are arbitrary.
 ```
 
-![Map sheet of the west side of town, the depot and the Eureka and Solomon Isaak elevators, with the index and a key map of the additions.](img/eureka-sanborn-fire-insurance-maps-1893-1921/1913-sheet-1.jpg)  
+[![Map sheet of the west side of town, the depot and the Eureka and Solomon Isaak elevators, with the index and a key map of the additions.](img/eureka-sanborn-fire-insurance-maps-1893-1921/1913-sheet-1.jpg)](https://www.loc.gov/resource/g4184em.g082301913/?sp=1)  
 *Eureka McPherson County South Dakota December 1913*
 
-![Map sheet of the blocks north of Main Street from Market to Fourth.](img/eureka-sanborn-fire-insurance-maps-1893-1921/1913-sheet-2.jpg)  
+[![Map sheet of the blocks north of Main Street from Market to Fourth.](img/eureka-sanborn-fire-insurance-maps-1893-1921/1913-sheet-2.jpg)](https://www.loc.gov/resource/g4184em.g082301913/?sp=2)  
 *Dec. 1913. Eureka S.D.*
 
-![Map sheet of the blocks south of Main Street from Market to Fourth, with the churches, brick public school and water tower.](img/eureka-sanborn-fire-insurance-maps-1893-1921/1913-sheet-3.jpg)  
+[![Map sheet of the blocks south of Main Street from Market to Fourth, with the churches, brick public school and water tower.](img/eureka-sanborn-fire-insurance-maps-1893-1921/1913-sheet-3.jpg)](https://www.loc.gov/resource/g4184em.g082301913/?sp=3)  
 *Dec. 1913. Eureka S.D.*
 
-![Map sheet of the south side of town, the east side of Market Street, the southern elevators and the roller mill.](img/eureka-sanborn-fire-insurance-maps-1893-1921/1913-sheet-4.jpg)  
+[![Map sheet of the south side of town, the east side of Market Street, the southern elevators and the roller mill.](img/eureka-sanborn-fire-insurance-maps-1893-1921/1913-sheet-4.jpg)](https://www.loc.gov/resource/g4184em.g082301913/?sp=4)  
 *Dec. 1913. Eureka S.D.*
 
-![Map sheet of the blocks east of the railway, with an inset of the Lutheran College.](img/eureka-sanborn-fire-insurance-maps-1893-1921/1913-sheet-5.jpg)  
+[![Map sheet of the blocks east of the railway, with an inset of the Lutheran College.](img/eureka-sanborn-fire-insurance-maps-1893-1921/1913-sheet-5.jpg)](https://www.loc.gov/resource/g4184em.g082301913/?sp=5)  
 *Dec. 1913. Eureka S.D.*
 
 ## June 1921
@@ -524,20 +524,20 @@ Zion Lutheran Church                        3
 * Indicates only one side of Street shown.
 ```
 
-![Map sheet with a colored key map of the town and its lake, the pasted 1939 notes and street index, the north end of the railway yard and the blocks around the old college campus.](img/eureka-sanborn-fire-insurance-maps-1893-1921/1921-sheet-1.jpg)  
+[![Map sheet with a colored key map of the town and its lake, the pasted 1939 notes and street index, the north end of the railway yard and the blocks around the old college campus.](img/eureka-sanborn-fire-insurance-maps-1893-1921/1921-sheet-1.jpg)](https://www.loc.gov/resource/g4184em.g082301921/?sp=1)  
 *Eureka McPherson County South Dakota June 1921*
 
-![Map sheet of the north side of town from Market to Fourth above McPherson Street.](img/eureka-sanborn-fire-insurance-maps-1893-1921/1921-sheet-2.jpg)  
+[![Map sheet of the north side of town from Market to Fourth above McPherson Street.](img/eureka-sanborn-fire-insurance-maps-1893-1921/1921-sheet-2.jpg)](https://www.loc.gov/resource/g4184em.g082301921/?sp=2)  
 *June 1921 Eureka S.D.*
 
-![Map sheet of the west side of town from Third to Fifth, with the park, reservoir, fire department, public school and Zion Lutheran Church.](img/eureka-sanborn-fire-insurance-maps-1893-1921/1921-sheet-3.jpg)  
+[![Map sheet of the west side of town from Third to Fifth, with the park, reservoir, fire department, public school and Zion Lutheran Church.](img/eureka-sanborn-fire-insurance-maps-1893-1921/1921-sheet-3.jpg)](https://www.loc.gov/resource/g4184em.g082301921/?sp=3)  
 *June 1921 Eureka S.D.*
 
-![Map sheet of the business district on Main and Market streets and the elevators along the railway.](img/eureka-sanborn-fire-insurance-maps-1893-1921/1921-sheet-4.jpg)  
+[![Map sheet of the business district on Main and Market streets and the elevators along the railway.](img/eureka-sanborn-fire-insurance-maps-1893-1921/1921-sheet-4.jpg)](https://www.loc.gov/resource/g4184em.g082301921/?sp=4)  
 *June 1921 Eureka S.D.*
 
-![Map sheet of the blocks east of the railway, with the power plant and Catholic church.](img/eureka-sanborn-fire-insurance-maps-1893-1921/1921-sheet-5.jpg)  
+[![Map sheet of the blocks east of the railway, with the power plant and Catholic church.](img/eureka-sanborn-fire-insurance-maps-1893-1921/1921-sheet-5.jpg)](https://www.loc.gov/resource/g4184em.g082301921/?sp=5)  
 *June 1921 Eureka S.D.*
 
-![Map sheet of the south side of town below Harrison Street, with the roller mill.](img/eureka-sanborn-fire-insurance-maps-1893-1921/1921-sheet-6.jpg)  
+[![Map sheet of the south side of town below Harrison Street, with the roller mill.](img/eureka-sanborn-fire-insurance-maps-1893-1921/1921-sheet-6.jpg)](https://www.loc.gov/resource/g4184em.g082301921/?sp=6)  
 *June 1921 Eureka S.D.*
