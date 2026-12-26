@@ -9,6 +9,7 @@ aliases:
   - "Isaak, Carl"
 related_ids:
   - "andreas-isaak-c1751"
+  - "isaak-family-tree"
   - "gottlieb-isaak-1834"
   - "bessarabia-to-dakota-1874"
   - "saxon-marches-through-pabianice-1812"
@@ -116,6 +117,8 @@ The 1880 American census gives another warning. In adjacent dwellings August Isa
 
 My leading candidate is [Andreas Isaak, about 1751–1835](andreas-isaak-c1751.md#the-case-for-andreas-as-karls-father), a widower aged **84** at death, probably born in Berlin. His age appears four images before his name. Stumpp lists two men named Andreas in the Kulm group and gives Michael a birth year of 1790. None of those entries specifies Karl’s father.[^father]
 
+In [Richard A. Isaak’s 1952 tree](../topics/isaak-family-tree.md#two-candidates-for-karls-father), the line to Karl starts at Johann Michel, born about 1758. That is an explicit family claim with no supporting record given for this generation.[^chart]
+
 I cannot yet document the proposed parents Johann Michael Andreas Isaak and Anna Elizabeth Wittenborg. The genealogical introduction to the **younger** Gottlieb’s story calls Andreas the father of Michel, Christian’s father, in a different branch. It gives 1751 and 20 September 1835. The diagram tying Karl to that family precedes the published narrative. The birth year 1796 there is not a separate witness.[^other]
 
 A published ancestry gives Johann Michael (Andreas) 1758–**1853** with the same September day. The 1835 Kulm index actually has **Andreas Isaak**, colonist, 20 September, without an age or relatives. On the 1853 sheet the clerk goes straight from Jacob Bich on 27 August to Louise Henke on 23 September. The evidence favors the 1835 event for Andreas. Whether he was Karl’s father, and whether the longer name belongs to him, require a relationship record.[^pedigree][^thirties][^death]
@@ -219,6 +222,8 @@ The notes below give the precise entries and access routes. Online searches and 
 - **Other copies.** Check Hilda Kison’s Kulm family book and the AHSGR chart for sources attached to Karl, his parents and Gottfried. Look for the original 1815 and 1818 lists cited by Treichel, a post-1853 guardianship account and any transfer of holding 93. No such original was located.[^leads][^farms]
 
 ## Citations
+
+[^chart]: Richard A. Isaak, *Isaak Familytree*, March 8, 1952, family copy, root inscription and “Second Son” line.
 
 [^fs-karl]: FamilySearch [9Z6F-WL2, Sources](https://www.familysearch.org/en/tree/person/sources/9Z6F-WL2), header and all 15 expanded attachments, 25 December 2026. Compared displayed fields and the image identifiers in the record links. Dates paired in the table are birth and baptism. Image links identify targets, not a fresh reading of the scans. The live viewer and [memorial](https://www.findagrave.com/memorial/121159555/karl_august-isaak) did not open here.
 

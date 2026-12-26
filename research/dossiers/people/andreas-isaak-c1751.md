@@ -9,6 +9,7 @@ aliases:
 dates: "about 1751 – 20 September 1835"
 related_ids:
   - karl-isaak-1796
+  - isaak-family-tree
   - saxon-marches-through-pabianice-1812
 places:
   - "Kulm (Culm, Madar), Bessarabia"
@@ -46,7 +47,7 @@ The most plausible earlier trace is Stumpp’s **Andreas from Lublin**, said to 
 | Andreas → younger Michel | The genealogy preceding the younger Gottlieb’s story explicitly names Andreas as Michel’s father. The account gives Elisabeth Thum the same death date as the Kulm death index gives Anna Elisabeth Roloff née Thumm.[^memoir][^widow] | This is the best direct *claim* of descent. The church evidence supports the identification of the widow. It does not independently give her first husband’s father. |
 | Younger Michel ↔ Karl | Georg Roloff appears as sponsor for Carl of the Struempske household in 1832. The two households may have exchanged sponsors in 1837. In 1844 Gottfried and Christian Isaak stood together for the son of a younger Karl whose father was Michael. Stumpp groups Karl and Michael under Pabianitz.[^widow][^sponsors][^grooms][^kulm] | The repeated names could reflect relatives, including cousins, or close neighbors. The sponsors lack ages. Stumpp’s Michael of 1790 might differ from the Michel dated 1794 or 1797 elsewhere. |
 | Andreas → Karl | The editorial diagram in our copy of the younger Gottlieb’s story explicitly joins them. The FamilySearch timeline also places Karl under Andreas. Andreas would have been about 45 at Karl’s probable birth.[^memoir][^fs-profile][^carl] | The diagram gives no source for the link. The online tree mixes families. Neither identifies a primary source for this particular link. |
-| Elder Johann Michel → Karl | The 1758 tradition survives in August Sr.’s branch. The first-cousin claim about August and Gottlieb gives a plausible link between their fathers Johann and Karl.[^travel][^richard][^august] | This requires both a paternal cousin relationship and evidence that the earliest Michel was Johann’s father. The account does not name Karl as his son. |
+| Elder Johann Michel → Karl | Richard A. Isaak’s 1952 chart explicitly puts Karl second and Johann third among Johann Michel’s sons. This fits the first-cousin claim for Gottlieb and August Sr.[^chart][^travel][^richard][^august] | The chart cites no record for the links. The later account credits Richard’s work and cannot independently verify it. |
 
 Thus **Andreas has the stronger circumstantial case**. It rests in part on a named descent in an adjacent branch, alongside a close association with Karl’s family. The 1758 tradition has a real provenance of its own. I would keep the two men separate and leave Karl’s mother and grandparents open.[^memoir][^travel][^fs-profile][^cards]
 
@@ -223,6 +224,8 @@ In 1847 the two Karls appear in consecutive birth entries. No. 29 is Martin, son
 
 In “The Travelers” a descendant of August Sr. recalls **Johann Michel**, born in Brandenburg in **1758**, and a family move to western Poland about 1790. The writer credits Richard Isaak’s early 1950s research. A *Hazen Jubilee* family sketch says Richard spent two years on the tree and that his father had letters covering family history back to 1758. That account leaves the dates on the letters themselves open. The AHSGR Kulm chart O2 credits “Richard Issac.” Check whether it is the same work and whether the earliest generation cites a letter, register or recollection.[^travel][^richard]
 
+The [family copy of the 1952 chart](../topics/isaak-family-tree.md#two-candidates-for-karls-father) gives about 1758, western Poland and the move to Kulm in 1815. Its base names Johann Michel alone. The branch labeled “Second Son” runs directly to Karl. This establishes what Richard drew. It leaves the source of the parentage open.[^chart]
+
 Johnson calls the older man **Johann Michael (Andreas)**, gives Brandenburg, 1758, a purported 1760 christening at “Sankt Peter Evan, Solst, Westfalen, Prussia,” and 20 September **1853** at Kulm. She flags a possible generational problem at Anna Elizabeth Wittenborg. The 1853 local return passes from 27 August to 23 September. It is the **1835** death of Andreas that fits the day and month. I have no baptism or marriage connecting that Westphalian reference or Wittenborg to Karl. Combining the names, dates and wife would conceal the conflict.[^johnson][^carl][^death]
 
 ### Were Andreas and Michael brothers?
@@ -292,7 +295,7 @@ Online checks on 25 December 2026. Footnotes give the exact passages. Register r
 | FamilySearch profiles and linked indexes[^fs-profile][^fs-west][^fs-burial][^fs-karl] | Give the origin of the Soest link and a cross-check on the displaced burial fields. | Four Westphalian entries, the same Russian death and one memorial on Andreas’s profile. Source cards and timelines differ. |
 | Ancestry search runs and German comparisons[^cards][^fritzlar][^rubino][^german-books] | Separate recurring claims from events that can be checked. | No underlying tree citations supplied. Fritzlar and the Westphalian marriage are separate leads. |
 | GRHS, Moldova inventory and Dale Wahl[^rev][^moldova][^wahl][^films] | Identify returns and later register pages for testing the families. | Public finding aids. Access to the underlying returns remains outstanding. |
-| Family accounts, chart catalog and pedigree[^memoir][^travel][^richard][^johnson][^august] | Trace rival claims to particular branches. | Family knowledge can pass between writers. Neither chart nor letters inspected. |
+| Family accounts, chart, catalog and pedigree[^chart][^memoir][^travel][^richard][^johnson][^august] | Trace rival claims to particular branches. | Family knowledge can pass between writers. Family copy inspected. Letters and the cataloged copy remain unchecked. |
 | Parish and place aids[^berlin][^parish][^broberg][^crem][^search] | Distinguish possible localities and register coverage. | A place-name match or an unsuccessful index search cannot settle an identity. |
 
 ## Search notes and open questions
@@ -324,6 +327,7 @@ Online checks on 25 December 2026. Footnotes give the exact passages. Register r
 [^pair]: [BSGR, Kulm 1840s births](https://www.blackseagr.org/pdfs/st-petes/kulm-births-184x.pdf#page=5), p. 5, 828-14/50 p. 195 nos. 29–30. Compare [Drefs](https://www.odessa3.org/collections/stpete/bess/link/bes184xb.txt), 1882639/1 p. 195, variant readings of the mothers’ names.
 [^memoir]: The [opening editorial note and diagram](../../sources/dakota/gottlieb-isaak-1860-1947-from-russia-to-america.md) above the title supply the Karl link. Compare [Gottlieb Isaak (1860–1947), “From Russia to America”](../../sources/dakota/gottlieb-isaak-1860-1947-from-russia-to-america.md#ancestry), “Ancestry” and “Early life,” before the first-person account. Repository text attributed to *The Way It Was*, book 4 (1999), pp. 33–40. The printed edition and origin of the genealogical introduction have not been verified.
 [^travel]: Tom M., [“The Travelers”](https://travelingwithtom.com/the-travelers-a-story-and-a-reunion/), repost of a 2018 account, “The story starts,” “So some of the Isaak family” and PS 1. No supporting record for 1758 shown.
+[^chart]: Richard A. Isaak, *Isaak Familytree*, March 8, 1952, family copy, base inscription and branches 1–5. See the [sheet comparison](../topics/isaak-family-tree.md).
 [^richard]: [Richard & Katherina Isaak](https://ndgenweb.com/mercer/Isaak/RichardIsaakHistoryMercerCounty.htm), *Hazen Jubilee 1913–1988* via NDGenWeb, paragraph on Richard’s hobbies. [American Historical Society of Germans from Russia](https://ahsgr.org/research/surname-charts/list/village/2212/), Kulm, Isaak O2, available for purchase.
 [^johnson]: Diane Johnson, [“My Ahnentafel,” 2009](https://diane-johnson.blogspot.com/2009/01/my-ahnentafel-21-generations.html), nos. 30, 60, 120, 240–241, including warning at 241.
 [^dor]: BSGR, [Alt-Elft deaths 1820–41, p. 18](https://www.blackseagr.org/pdfs/alt-elft-deaths-1820-1841.pdf#page=18), film 1198671 p. 32 no. 5, versus [1840–42 deaths, p. 2](https://www.blackseagr.org/pdfs/st-petes/alt-elft-deaths-1840-1842.pdf#page=2), 828-14/25 image 45 p. 44 no. 5. Compare Karoline and Friederike, nos. 3 and 9.
