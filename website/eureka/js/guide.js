@@ -199,8 +199,8 @@ export class Guide {
     this.open('place', place?.title || b.use);
     if (place?.certainty) d.append(node('p', titleCase(place.certainty) + ' family connection to this site', 'byline'));
     if (place?.where) d.append(note(place.where));
-    const view = this.photos.find(v => v.place === place?.id || (b && v.building === b.id));
-    if (view) d.append(button('Compare with a photograph', () => this.album.open(view), 'inline'));
+    const views = this.photos.filter(v => (place && v.place === place.id) || (b && v.building === b.id));
+    for (const view of views) d.append(button(views.length > 1 ? 'Compare: ' + view.title : 'Compare with a photograph', () => this.album.open(view), 'inline'));
     if (sheet === 1 && year === 1921 && !b?.read_through_1939_patch && !b?.revised_inset) {
       d.append(warning('Parts of this sheet show corrections dated June 1939.'));
     }

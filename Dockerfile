@@ -6,5 +6,17 @@ COPY website/ website/
 COPY research/sources/dakota/img/eureka-sanborn-fire-insurance-maps-1893-1921/*.jpg research/sources/dakota/img/eureka-sanborn-fire-insurance-maps-1893-1921/
 COPY research/sources/dakota/img/eureka-south-dakota-northwestern-miller-1900/*.jpg research/sources/dakota/img/eureka-south-dakota-northwestern-miller-1900/
 COPY research/sources/dakota/img/eureka-views/*.jpg research/sources/dakota/img/eureka-views/
+COPY research/sources/dakota/img/eureka-1887-1937/p022-main-street-west.jpg \
+     research/sources/dakota/img/eureka-1887-1937/p034-straub-store.jpg \
+     research/sources/dakota/img/eureka-1887-1937/p071-knickerbocker-hotel.jpg \
+     research/sources/dakota/img/eureka-1887-1937/p113-bank-of-eureka.jpg \
+     research/sources/dakota/img/eureka-1887-1937/p113-roller-mill.jpg \
+     research/sources/dakota/img/eureka-1887-1937/p193-first-lutheran.jpg \
+     research/sources/dakota/img/eureka-1887-1937/p195-pioneer-zion.jpg \
+     research/sources/dakota/img/eureka-1887-1937/p199-reformed-church.jpg \
+     research/sources/dakota/img/eureka-1887-1937/p200-baptist-church.jpg \
+     research/sources/dakota/img/eureka-1887-1937/p203-congregational-church.jpg \
+     research/sources/dakota/img/eureka-1887-1937/p204-catholic-church.jpg \
+     research/sources/dakota/img/eureka-1887-1937/
 
 CMD ["php", "-S", "0.0.0.0:8000", "-t", "website", "website/index.php"]

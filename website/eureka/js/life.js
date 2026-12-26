@@ -162,12 +162,36 @@ export class Life extends THREE.Group {
   }
   // Illustrative plantings only. The early market photographs show very little
   // foliage. Keep planting to the later park and scattered residential yards.
+  /** Trees, poles and lamps placed from photographs. town.json gives the source of each. */
+  pictured(m, town) {
+    const { year } = this.survey, trees = [];
+    for (const { kind, at: [x, z], height, bare, guard } of town.pictured) {
+      const size = height[year], y = this.h(x, z);
+      if (!size) continue;
+      if (kind === 'tree') {
+        tree(m, seeded('pictured-' + x + z), x, y, z, size, bare ? 1904 : year);
+        trees.push([x, z]);
+        if (guard) for (const [dx, dz] of [[1, 0], [0, 1], [-1, 0], [0, -1]]) for (let h = .5; h < guard; h += .62) {
+          m.beam([x + (dx - dz) * .8, y + h, z + (dz + dx) * .8], [x + (dx + dz) * .8, y + h, z + (dz - dx) * .8], .1, L.paint, rgb(0xe9e5da), .3);
+        }
+      } else if (kind === 'pole') {
+        m.cylinder(x, z, y - 1, y + size, .55, .4, 9, L.weathered, [.9, .82, .7]);
+      } else {
+        const iron = rgb(0x262624), glass = rgb(0x8d938c);
+        m.cylinder(x, z, y - 1, y + size - 3, .16, .1, 8, L.paint, iron);
+        for (const [a, b, r, s, color] of [[3, 2.6, .2, .42, iron], [2.6, 1.5, .42, .8, glass], [1.5, 1.35, .86, .86, iron], [1.35, .4, .8, .3, iron], [.4, 0, .3, .12, iron]]) {
+          m.cylinder(x, z, y + size - a, y + size - b, r, s, 6, L.paint, color);
+        }
+      }
+    }
+    return trees;
+  }
   trees(m, town) {
     const { year, buildings, coverage, tracks } = this.survey;
+    const planted = this.pictured(m, town);
     if (!this.day.trees) return;
     const roads = town.streets.filter(s => s.since <= year);
     const yards = buildings.filter(b => b.kind === 'dwelling');
-    const planted = [];
     const plant = (x, z, rnd, height, curb = false) => {
       const size = curb ? 6 : 17;
       if (!coverage.some(poly => inside(poly, x, z)) ||
@@ -178,16 +202,10 @@ export class Life extends THREE.Group {
       planted.push([x, z]);
       tree(m, rnd, x, this.h(x, z), z, height, year);
     };
-    // Market Street, west curb. The hotel portrait and the view west
-    // from the tracks show foliage by the porch (Jubilee pp. 71, 22).
-    // The 1922 street photograph suggests a longer row for June 1921.
+    // The 1922 street photograph shows a longer row on Market's west curb.
     const market = seeded('market-trees');
-    const row = year === 1921 ? [-185, -151, -121, -89, -59] : [-89, -59];
-    for (const z of row) plant(338, z, market, market.range(19, 26) * (year === 1898 ? .7 : 1), true);
-    if (year === 1898 || year === 1904) {
-      plant(342, 67, market, 13, true); // Bank of Eureka, p. 113.
-      plant(404, 41, market, 16, true); // Opposite corner, German Bank portrait.
-    }
+    if (year === 1921) for (const z of [-185, -151, -121, -89, -59]) plant(338, z, market, market.range(19, 26), true);
+    if (year === 1898 || year === 1904) plant(404, 41, market, 16, true); // German Bank portrait
     // A sample of the college's 1912 planting (p. 241). Leave the west
     // approach and both flights of steps clear in the postcard view.
     const college = buildings.find(b => b.id === 'g2-school-1');
@@ -219,7 +237,7 @@ export class Life extends THREE.Group {
   poles(m, survey, town) {
     const wood = [0.62, 0.52, 0.42], wires = [], pole = (x, z, dx, dz, tall, arms) => { const y = this.h(x, z); m.cylinder(x, z, y - 1, y + tall, 0.42, 0.3, 7, L.weathered, wood); const ends = []; for (let i = 0; i < arms; i++) { const h = y + tall - 1.3 - i * 1.9; m.beam([x - dz * 2.7, h, z + dx * 2.7], [x + dz * 2.7, h, z - dx * 2.7], 0.3, L.weathered, wood, 0.35); for (const s of [-2.4, -1.1, 1.1, 2.4]) { m.cylinder(x - dz * s, z + dx * s, h + 0.18, h + 0.55, 0.11, 0.07, 5, L.paint, rgb(0x9db5a8)); ends.push([x - dz * s, h + 0.5, z + dx * s]); } } return ends; };
     const run = (a, b, gap, tall, arms) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), dx = (b[0] - a[0]) / l, dz = (b[1] - a[1]) / l; let last = null; for (let s = 0; s <= l; s += gap) { let x = a[0] + dx * s, z = a[1] + dz * s; for (const o of [0, 4, -4, 8, -8]) if (!this.site.at(x - dz * o, z + dx * o, true)) { x -= dz * o; z += dx * o; break; } const e = pole(x, z, dx, dz, tall, arms); if (last) e.forEach((p, i) => { const q = last[i]; let prev = q; for (let k = 1; k <= 6; k++) { const t = k / 6, w = [lerp(q[0], p[0], t), lerp(q[1], p[1], t) - Math.sin(Math.PI * t) * gap * 0.012, lerp(q[2], p[2], t)]; wires.push(...prev, ...w); prev = w; } }); last = e; } };
-    const rail = (s, d) => [663 + 0.2698 * s + 0.9629 * d, 0.9629 * s - 0.2698 * d]; run(rail(1500, 74), rail(-1240, 74), 152, 24, 1); if (survey.year >= 1913) { run([-860, 44], [345, 44], 134, 28, 2); run([388, 60], [388, 800], 134, 26, 1); }
+    const rail = (s, d) => [663 + 0.2698 * s + 0.9629 * d, 0.9629 * s - 0.2698 * d]; run(rail(1500, 74), rail(-1240, 74), 152, 24, 1); if (survey.year >= 1913) { if (survey.year === 1913) run([286.6, -36.8], [174.6, -40.4], 111.9, 26.5, 1); else run([-860, 44], [345, 44], 134, 28, 2); run([388, 60], [388, 800], 134, 26, 1); }
     // Hanging street lamp in the later store photograph. The photograph
     // does not show the supports, so their locations are estimates.
     const lamp = town.looks['main-310'].streetLamp;

@@ -91,15 +91,19 @@ foreach ($places as $place) {
         checkPhoto($photo);
     }
 }
+foreach (townData('town')['pictured'] as $item) {
+    checkEureka(in_array($item['kind'], ['tree', 'pole', 'lamp'], true) && numbers($item['at'], 2) && !empty($item['why'])
+        && !array_diff(array_keys($item['height']), $years) && min($item['height']) > 0, 'Invalid tree, pole or lamp from a photograph');
+}
 $views = townData('views')['views'];
 foreach ($views as $view) {
     $id = $view['id'];
     checkEureka(!empty($id) && !isset($ids[$id]) && !empty($view['years']), "Duplicate or empty view $id");
     $ids[$id] = true;
-    checkEureka(isset($sources[$view['source']], $seen[$view['place']]), "Missing source or place for $id");
-    $place = $seen[$view['place']];
+    $place = isset($view['place']) ? $seen[$view['place']] ?? null : null;
+    checkEureka(isset($sources[$view['source']]) && ($place || (!isset($view['place']) && isset($view['building']))), "Missing source, place or building for $id");
     foreach ($view['years'] as $year) {
-        checkEureka(in_array($year, $years, true) && (isset($place['buildings'][$year])
+        checkEureka(in_array($year, $years, true) && (!$place || isset($place['buildings'][$year])
             || in_array($year, $place['always'] ?? [], true)), "Invalid $year comparison for $id");
         foreach (['building', 'stand_on'] as $key) {
             checkEureka(!isset($view[$key]) || isset($buildings[$year][$view[$key]]), "Missing $year $key for $id");
@@ -128,6 +132,7 @@ foreach ($views as $view) {
 }
 $views = array_column($views, null, 'id');
 $posed = 0;
+$poses = file_get_contents(__DIR__ . '/../website/eureka/js/posed.js');
 foreach (townData('scenes')['scenes'] as $scene) {
     $id = $scene['view'];
     checkEureka(isset($views[$id]) && !isset($staged[$id]) && !empty($scene['why']), "Unknown, repeated or unexplained scene $id");
@@ -147,6 +152,9 @@ foreach (townData('scenes')['scenes'] as $scene) {
         $who = $person['who'] ?? '';
         $on = $person['on'] ?? 0;
         checkEureka($who !== '' && numbers($person['at'], 2), "Invalid person in $id");
+        foreach ($person['hands'] ?? [] as $hand) {
+            checkEureka(is_string($hand) ? preg_match('/\b' . preg_quote($hand, '/') . ': \[/', $poses) : numbers($hand, 3), "Unknown pose for $who in $id");
+        }
         checkEureka(is_numeric($on) || (in_array($on, ['stairs', 'floor'], true) && ($person['building'] ?? '') === 'main-310'), "Invalid height for $who in $id");
         foreach (isset($person['building']) ? $views[$id]['years'] : [] as $year) {
             checkEureka(isset($buildings[$year][$person['building']]), "Missing $year building under $who in $id");

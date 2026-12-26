@@ -336,13 +336,13 @@ The date printed under a building can be years earlier than the photograph. The 
 
 ### Cameras matched to the jubilee book
 
-Seventeen pictures in the [jubilee book](../../sources/dakota/eureka-1887-1937.md) were placed by fitting a camera to building corners on the fire maps. “Map” is the survey used. The settings follow `views.json` and apply to the whole printed picture. Position is east, south and height above the ground in feet. Dates are inferences from what each picture shows. These cameras are not in the album yet.
+Seventeen pictures in the [jubilee book](../../sources/dakota/eureka-1887-1937.md) were placed by fitting a camera to building corners on the fire maps. “Map” is the survey used. The settings follow `views.json` and apply to the whole printed picture. Position is east, south and height above the ground in feet. Dates are inferences from what each picture shows. Pages 22, 34, 71, 113 (both), 193, 195, 199, 200, 203 and 204 are in the site’s photo album.
 
 | Page | Subject | Map | Position | Bearing | Pitch | Roll | Field of view | Center, shift | Date |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 193 | Zion from the northwest | 1898 | -712.0, -22.7, 4.28 | 154.91 | 12.60 | 0.45 | 41.92 | 0.5, 0.5 | No side wings, so before 1907–08 |
 | 195 | Zion from the northeast | 1898 | -580.4, -26.1, 4.66 | 227.77 | 8.22 | -0.43 | 27.74 | 0.5, 0.6 | No side wings, so before 1907–08 |
-| 199 | Reformed church, with Zion behind | 1904 | -740.8, 487.4, 4.53 | 18.12 | 4.05 | 0.36 | 17.25 | 0.5, 0.5 | Before 1907–08, while still Presbyterian |
+| 199 | Reformed church, with Zion behind | 1904 | -740.8, 487.4, 4.53 | 18.12 | 4.05 | 0.36 | 17.25 | 0.5, 0.5 | Probably before the February 1904 map, which shows a building behind Zion that is missing here |
 | 71 | Knickerbocker Hotel | 1893 | 375.5, -40.7, 5.30 | 296.99 | 2.76 | -0.52 | 33.09 | 0.5, 0.65 | Between the 1893 and 1898 maps. The one-storey wing stands in line with the front |
 | 22 | Main Street, looking west | 1913 | 448.6, 14.7, 4.95 | 283.94 | -0.24 | -0.06 | 16.04 | 0.496, 0.716 | About 1911–12. An arc lamp hangs at Market (franchise November 1910) and Straub’s 1912 store is missing |
 | 113 | Bank of Eureka | 1898 | 371.1, 26.0, 5.58 | 237.89 | 6.18 | 0.71 | 38.82 | 0.5, 0.5 | About 1899–1903, from the street lamp |

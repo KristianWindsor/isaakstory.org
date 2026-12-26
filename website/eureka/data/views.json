@@ -37,6 +37,94 @@
       "position": [916.9, 924.4, 4.96], "bearing": 335.66, "pitch": -1.37, "roll": 1.56, "fov": 21.11, "center": 0.514, "shift": 0.813
     },
     {
+      "id": "hotel", "place": "hotel", "building": "main-320-321", "years": [1893, 1898],
+      "title": "At the Knickerbocker Hotel", "date": "Between 1893 and 1898", "match": "Camera matched to the map",
+      "src": "/eureka/archive/p071-knickerbocker-hotel.jpg", "credit": "Eureka 1887–1937 · p. 71", "source": "jubilee-book",
+      "alt": "People sit and stand under leafy trees in front of a two-storey hotel.",
+      "text": "Follow the roof from the chimney past the sign, which still ends in BOCKER. The low wing at left comes right up to Main Street. On the 1893 map it stands back, and by 1898 it has a second storey, so the photograph falls between the two.",
+      "position": [375.5, -40.7, 5.3], "bearing": 296.99, "pitch": 2.76, "roll": -0.52, "fov": 33.09, "center": 0.5, "shift": 0.65
+    },
+    {
+      "id": "bank", "building": "market-229", "years": [1898],
+      "title": "The Bank of Eureka", "date": "About 1900", "match": "Camera matched to the map",
+      "src": "/eureka/archive/p113-bank-of-eureka.jpg", "credit": "Eureka 1887–1937 · p. 113", "source": "jubilee-book",
+      "alt": "Men stand outside a corner bank with an angled entrance and a pole braced on its roof.",
+      "text": "The door faces the crossing of Main and Market. Match the white lettering, the deep cornice and the pole braced on the roof. The street lamp suggests a date around 1900. We don’t know who the men were. Faces and colors are imagined.",
+      "position": [371.1, 26.0, 5.58], "bearing": 237.89, "pitch": 6.18, "roll": 0.71, "fov": 38.82, "center": 0.5, "shift": 0.5
+    },
+    {
+      "id": "mill", "place": "mill", "building": "highway-538", "years": [1898],
+      "title": "Wagons at the roller mill", "date": "Between October 1898 and February 1904", "match": "Camera matched to the map",
+      "src": "/eureka/archive/p113-roller-mill.jpg", "credit": "Eureka 1887–1937 · p. 113", "source": "jubilee-book",
+      "alt": "A crowd of loaded farm wagons waits in front of a mill and a long warehouse.",
+      "text": "Find the sign under the gable, the spout running down to the far warehouse and the tall smokestacks. The book dates this 1888, but the warehouse and open porch in front appear only on the 1898 map. The model leaves out the crowd of wagons.",
+      "position": [347.5, 823.6, 8.42], "bearing": 128.87, "pitch": -2.33, "roll": -0.38, "fov": 27.48, "center": 0.5, "shift": 0.5
+    },
+    {
+      "id": "straub", "building": "pfeffer-533", "years": [1893],
+      "title": "Frey and Straub’s store", "date": "Undated photograph", "match": "Camera matched to the map",
+      "src": "/eureka/archive/p034-straub-store.jpg", "credit": "Eureka 1887–1937 · p. 34", "source": "jubilee-book",
+      "alt": "A two-storey store with German lettering along its porch and people outside.",
+      "text": "The German sign along the porch advertises furniture and joinery. Match the two shop entrances, the doors that open onto the porch roof and the pair of crests above the cornice.",
+      "position": [-108.3, 323.1, 5.26], "bearing": 179.83, "pitch": 4.25, "roll": -0.31, "fov": 17.37, "center": 0.5, "shift": 0.5
+    },
+    {
+      "id": "zion", "place": "zion", "building": "main-201", "years": [1898, 1904],
+      "title": "Zion Lutheran Church", "date": "Before 1907", "match": "Camera matched to the map",
+      "src": "/eureka/archive/p193-first-lutheran.jpg", "credit": "Eureka 1887–1937 · p. 193", "source": "jubilee-book",
+      "alt": "A wooden church with a tall steeple, an open belfry and pointed windows.",
+      "text": "David Isaak was on the committee that raised money for this church in 1891. Match the open belfry, the small window over the doors and the pointed windows down the side. The wings of 1907–08 haven’t been built yet.",
+      "position": [-712.0, -22.7, 4.28], "bearing": 154.91, "pitch": 12.6, "roll": 0.45, "fov": 41.92, "center": 0.5, "shift": 0.5
+    },
+    {
+      "id": "zion-east", "place": "zion", "building": "main-201", "years": [1898, 1904],
+      "title": "Zion from the northeast", "date": "Before 1907", "match": "Camera matched to the map",
+      "src": "/eureka/archive/p195-pioneer-zion.jpg", "credit": "Eureka 1887–1937 · p. 195", "source": "jubilee-book",
+      "alt": "A long line of people stands in front of the same wooden church.",
+      "text": "A large crowd has gathered outside. This is the same church from the other side of its front door, again without the side wings. Follow the roof back to the chimney. The model leaves out the crowd.",
+      "position": [-580.4, -26.1, 4.66], "bearing": 227.77, "pitch": 8.22, "roll": -0.43, "fov": 27.74, "center": 0.5, "shift": 0.6
+    },
+    {
+      "id": "reformed", "building": "pfeffer-400", "years": [1898],
+      "title": "The church behind Zion", "date": "Probably before 1904", "match": "Camera matched to the map",
+      "src": "/eureka/archive/p199-reformed-church.jpg", "credit": "Eureka 1887–1937 · p. 199", "source": "jubilee-book",
+      "alt": "A small wooden church with a square belfry. Another steeple and a water tower stand behind it.",
+      "text": "Look past this church for the back of Zion and the town water tower. The 1904 map shows a small building behind Zion. It isn’t here yet, so the photograph is probably older. The Reformed congregation bought this church from the Presbyterians in 1913.",
+      "position": [-740.8, 487.4, 4.53], "bearing": 18.12, "pitch": 4.05, "roll": 0.36, "fov": 17.25, "center": 0.5, "shift": 0.5
+    },
+    {
+      "id": "catholic", "building": "main-526", "years": [1898, 1904],
+      "title": "The Catholic church", "date": "1897 or later", "match": "Camera matched to the map",
+      "src": "/eureka/archive/p204-catholic-church.jpg", "credit": "Eureka 1887–1937 · p. 204", "source": "jubilee-book",
+      "alt": "A white wooden church with a round window, an open belfry and a cross.",
+      "text": "Match the round window, the open belfry and the cross. The book labels the photograph 1893, but its history of the church dates the steeple to 1897.",
+      "position": [911.6, 19.2, 5.4], "bearing": 43.64, "pitch": 10.98, "roll": 0.3, "fov": 25.16, "center": 0.5, "shift": 0.5
+    },
+    {
+      "id": "congregational", "building": "harrison-108", "years": [1921],
+      "title": "The Congregational church", "date": "Undated photograph", "match": "Camera matched to the map",
+      "src": "/eureka/archive/p203-congregational-church.jpg", "credit": "Eureka 1887–1937 · p. 203", "source": "jubilee-book",
+      "alt": "A white church with an arched belfry and a cross stands behind a bare tree in snow.",
+      "text": "This church began as a store. The congregation bought it from Jacob Isaak, moved it here and dedicated it in October 1904. Match the arched belfry and the ball below the cross.",
+      "position": [-679.5, 842.0, 4.5], "bearing": 280.67, "pitch": 9.01, "roll": -0.58, "fov": 25.33, "center": 0.5, "shift": 0.572
+    },
+    {
+      "id": "baptist", "building": "pfeffer-534", "years": [1921],
+      "title": "The Baptist church", "date": "Undated photograph", "match": "Camera matched to the map",
+      "src": "/eureka/archive/p200-baptist-church.jpg", "credit": "Eureka 1887–1937 · p. 200", "source": "jubilee-book",
+      "alt": "A low white church with a small gable over the door, in melting snow.",
+      "text": "The tall gable at far left belongs to Frey and Straub’s old store next door. Match the little gable over the entrance, the steps and the chimney.",
+      "position": [13.2, 482.8, 5.31], "bearing": 306.6, "pitch": 0.5, "roll": 0.59, "fov": 19.69, "center": 0.5, "shift": 0.767
+    },
+    {
+      "id": "main-west", "place": "hotel", "building": "main-320-321", "years": [1913],
+      "title": "West along Main Street", "date": "About 1911", "match": "Camera matched to the map",
+      "src": "/eureka/archive/p022-main-street-west.jpg", "credit": "Eureka 1887–1937 · p. 22", "source": "jubilee-book",
+      "alt": "A wide dirt street with a white hotel on the right and a water tower in the distance.",
+      "text": "The Knickerbocker is on the right and the water tower stands at the far end. Match the hotel’s windows, front door and two chimneys. The 1913 map shows Straub’s new furniture store, which isn’t in the photograph yet. The smaller shopfronts are approximate.",
+      "position": [448.6, 14.7, 4.95], "bearing": 283.94, "pitch": -0.24, "roll": -0.06, "fov": 16.04, "center": 0.496, "shift": 0.716
+    },
+    {
       "id": "college", "place": "college", "years": [1913, 1921],
       "title": "Eureka Lutheran College", "date": "Undated postcard", "match": "Façade identified",
       "src": "/eureka/archive/p33-lutheran-college.jpg", "credit": "CardCow · 415650", "source": "college-card",
