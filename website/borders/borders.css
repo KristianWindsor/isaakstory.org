@@ -279,6 +279,7 @@ h2 {
 #key li { display: flex; gap: .6rem; padding: .2rem 0; line-height: 1.35; }
 #key .chip { flex: none; width: 1.6rem; margin-top: .15rem; }
 #key canvas.chip { height: 1rem; }
+#key .sign { flex: none; width: 1.6rem; }
 
 #about p, #place > p { font-size: .92rem; }
 

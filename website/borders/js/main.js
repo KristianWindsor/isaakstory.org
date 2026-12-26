@@ -1,6 +1,6 @@
 import { Atlas } from './atlas.js';
 import { inYear, project } from './geo.js';
-import { MapView, color, stripes } from './map.js';
+import { MapView, color, marker, stripes } from './map.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...children) => {
@@ -158,15 +158,22 @@ const sample = (own, by) => {
     if (by) { ctx.fillStyle = stripes(ctx, by, 2); ctx.fillRect(0, 0, 52, 32); }
     return c;
 };
+const sign = home => {
+    const c = el('canvas', { width: 52, height: home ? 70 : 46, className: 'sign' }), ctx = c.getContext('2d');
+    ctx.scale(2, 2);
+    marker(ctx, 13, home ? 33 : 11.5, home ? 9.5 : 8, home);
+    return c;
+};
 const key = [
+    [sign(true), 'Where the Isaak family probably lived that year'],
+    [sign(false), 'The family’s places in other years'],
     ...[['de', 'Prussia, then Germany'], ['dd', 'East Germany'], ['pl', 'Poland'], ['ru', 'Russia and the Soviet Union'], ['at', 'Austria'],
         ['tr', 'Ottoman Empire, then Turkey'], ['ro', 'Moldavia, Wallachia and Romania'], ['', 'Other countries']]
         .map(([own, text]) => [sample(own), text]),
     [sample('pl', 'ru'), 'Stripes: occupied by, or dependent on, the country in the stripe color. Gray stripes stand for any other country.'],
     [sample('cz0', 'cz0'), 'Contested, with no agreed border'],
 ];
-$('key').append(...key.map(([chip, text]) => el('li', {}, chip, el('span', { textContent: text }))),
-    el('li', {}, el('span', { textContent: '★ Isaak family places, solid red for the years the family was probably there' })));
+$('key').append(...key.map(([chip, text]) => el('li', {}, chip, el('span', { textContent: text }))));
 
 // The list of places
 const option = p => el('option', { value: p.id, textContent: p.name });
@@ -183,7 +190,7 @@ $('places').onchange = e => choose(choices.find(p => p.id === e.target.value) ??
 const showPlace = () => $('place').parentElement.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth' });
 map.onpick = (point, pointer) => {
     const at = map.toMap(...point);
-    const near = choices.find(p => { const s = map.toScreen(p.at); return Math.hypot(s[0] - point[0], s[1] - point[1]) < 14 && (p.from || p.rank <= map.rank); });
+    const near = map.markerAt(point) ?? choices.find(p => { const s = map.toScreen(p.at); return Math.hypot(s[0] - point[0], s[1] - point[1]) < 14 && (p.from || p.rank <= map.rank); });
     choose(near ?? { at });
     const mouse = pointer === 'mouse';
     if (mouse) hovered = point; else tapped = place.at;
@@ -195,7 +202,9 @@ map.onpaint = tell;
 
 function tell() {
     const tip = $('tip'), point = hovered ?? (tapped && map.toScreen(tapped));
-    const region = point && Math.min(...point, map.w - point[0], map.h - point[1]) >= 0 ? map.region(map.toMap(...point)) : -1;
+    // The head of a pin stands over other land, but it belongs to its town
+    const at = point && ((hovered && map.markerAt(hovered)?.at) ?? map.toMap(...point));
+    const region = point && Math.min(...point, map.w - point[0], map.h - point[1]) >= 0 ? map.region(at) : -1;
     const d = region < 0 ? null : atlas.describe(region, year), lines = d ? [d.name, d.territory, d.how].filter(Boolean) : [];
     tip.hidden = !d;
     if (!d) return;

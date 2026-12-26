@@ -8,7 +8,7 @@ export const COLORS = {
     at: '#cbb74d', tr: '#b06d2e', ro: '#8872bd',
 };
 const NEUTRAL = '#e6dfd2', OUTSIDE = '#f1ede4', SEA = '#d3e0e3', INK = '#2a211a', HALO = 'rgba(255, 252, 246, .82)';
-const GRAY = '#968c7e';
+const GRAY = '#968c7e', RED = '#8c1c13', PAPER = '#fffdf8';
 // Labels for groups of small states. An empty one leaves them unnamed
 const SHORT = { hre: 'Holy Roman Empire', ds: 'German states', is: '', ge: 'Georgia', ci: 'North Caucasus', ad: '', sm: '', li: '' };
 // The mapped area in map kilometers: west, north, east, south
@@ -35,6 +35,31 @@ export function stripes(ctx, own, scale = 1) {
     return ctx.createPattern(tile, 'repeat');
 }
 
+// Marks a family place with a star in a circle of radius r. Where they lived that year it's a solid pin with its tip on the town
+const NECK = 2.1; // from the tip to the middle of the pin's head, in radii
+export function marker(ctx, x, y, r, home) {
+    const head = home ? y - NECK * r : y, side = home ? Math.acos(1 / NECK) : 0, star = new Path2D();
+    ctx.beginPath();
+    ctx.arc(x, head, r, Math.PI / 2 + side, Math.PI * 2.5 - side);
+    if (home) ctx.lineTo(x, y);
+    ctx.closePath();
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 5;
+    ctx.strokeStyle = HALO;
+    ctx.stroke();
+    ctx.fillStyle = home ? RED : PAPER;
+    ctx.fill();
+    ctx.lineWidth = 1.6;
+    ctx.strokeStyle = RED;
+    ctx.stroke();
+    for (let i = 0; i < 10; i++) {
+        const a = Math.PI * (i / 5 - .5), d = r * (i % 2 ? .3 : .68);
+        star.lineTo(x + d * Math.cos(a), head + d * Math.sin(a));
+    }
+    ctx.fillStyle = home ? PAPER : RED;
+    ctx.fill(star);
+}
+
 export class MapView {
     constructor(canvas, atlas, story) {
         Object.assign(this, { canvas, atlas, year: 1793, spot: null, flash: 0, patterns: new Map() });
@@ -42,7 +67,7 @@ export class MapView {
         this.small = new OffscreenCanvas(1, 1).getContext('2d', { willReadFrequently: true });
         const place = item => ({ ...item, at: project(item.lon, item.lat) });
         this.cities = story.cities.map(place).sort((a, b) => a.rank - b.rank);
-        this.places = story.places.map(place);
+        this.places = story.places.map(place).map(p => ({ ...p, region: this.region(p.at) }));
         this.x = 0;
         this.y = 0;
         this.scale = .4; // pixels per kilometer
@@ -274,7 +299,7 @@ export class MapView {
         // A ring around the chosen spot. A name beside it moves out a little
         const [sx, sy] = this.spot ? this.toScreen(this.spot) : [-99, -99];
         const gap = (x, y, usual) => Math.hypot(x - sx, y - sy) < 4 ? 15 : usual;
-        for (const [width, style] of [[5, HALO], [2.2, '#8c1c13']]) {
+        for (const [width, style] of [[5, HALO], [2.2, RED]]) {
             ctx.beginPath();
             ctx.arc(sx, sy, 11, 0, 7);
             ctx.lineWidth = width;
@@ -282,12 +307,19 @@ export class MapView {
             ctx.stroke();
         }
         const within = ([x, y], edge) => x > -edge && y > -edge && x < this.w + edge && y < this.h + edge;
-        const places = this.places.map(place => ({ ...place, home: year >= place.from && year <= place.to, spot: this.toScreen(place.at) }))
-            .filter(({ spot }) => within(spot, 20)).sort((a, b) => b.home - a.home);
-        for (const { spot: [x, y], home } of places) {
-            this.star(x, y, home ? 7.5 : 5.5, home);
-            taken.add(x - 7, y - 7, x + 7, y + 7);
+        // The family's places, a little smaller when zoomed out. The pin comes last, so that it's on top
+        const size = Math.min(1, Math.max(.8, .55 + this.scale * .8));
+        this.markers = this.places.map(place => {
+            const home = year >= place.from && year <= place.to, r = (home ? 11 : 8) * size, [x, y] = this.toScreen(place.at);
+            return { ...place, home, r, x, y, head: home ? y - NECK * r : y };
+        }).filter(({ x, y }) => within([x, y], 40)).sort((a, b) => a.home - b.home);
+        for (const { x, y, r, head, home } of this.markers) {
+            marker(ctx, x, y, r, home);
+            taken.add(x - r, head - r, x + r, head + r);
+            const foot = gap(x, y, 6) - 3; // to clear the tip, or the ring around it
+            taken.add(x - foot, Math.min(head, y - foot), x + foot, y + foot);
         }
+        this.markers.reverse();
         const towns = this.cities.map(city => ({ rank: city.rank, name: inYear(city.names, year), spot: this.toScreen(city.at) }))
             .filter(({ name, rank, spot }) => name && rank <= this.rank && within(spot, 0));
         // Country names keep clear of the main towns if the map is wide enough
@@ -301,15 +333,18 @@ export class MapView {
         };
         const main = new Map();
         for (const i of view) { const n = nameOf(i); if (n) main.set(n, Boolean(COLORS[atlas.units[state[i][0]].own]) || main.get(n)); }
-        this.names(view, nameOf, name => main.get(name) ? { max: 25, min: 10, style: 'bold' } : { max: 15, min: 9.5, style: '' }, taken, mark, 0);
-        for (const { name, spot: [x, y], home } of places) this.beside(name, x, y, gap(x, y, 9), 13, home ? 'bold' : '', taken, true);
+        const named = this.names(view, nameOf, name => main.get(name) ? { max: 25, min: 10, style: 'bold' } : { max: 15, min: 9.5, style: '' }, taken, mark, 0);
+        for (const m of this.markers) {
+            const land = m.home ? nameOf(m.region) : null;
+            this.nameMarker(m, gap(m.x, m.y, m.home ? 6 : m.r + 4), named.includes(land) ? null : land, taken);
+        }
         // Towns, unless there is no room for the name
         for (const town of towns) {
             const { name, spot: [x, y] } = town;
             if (!kept.includes(town) && !taken.free(x - 3, y - 3, x + 3, y + 3) || !this.beside(name, x, y, gap(x, y, 6), 12, '', taken)) continue;
             ctx.beginPath();
             ctx.arc(x, y, 2.6, 0, 7);
-            ctx.fillStyle = '#fffdf8';
+            ctx.fillStyle = PAPER;
             ctx.fill();
             ctx.lineWidth = 1.4;
             ctx.strokeStyle = INK;
@@ -323,6 +358,7 @@ export class MapView {
         }, () => ({ max: 13, min: 9.5, style: 'italic' }), taken, mark, 1);
     }
 
+    // Write the names of areas where they fit, and return those names
     names(view, keyOf, looks, taken, mark, pass) {
         const { cells, keys, w, h } = this.cells(view, keyOf), wanted = new Map();
         // leave the space already used for other names free
@@ -330,43 +366,52 @@ export class MapView {
             for (let y = Math.max(0, Math.floor(y0 / CELL)); y <= Math.min(h - 1, Math.floor(y1 / CELL)); y++)
                 for (let x = Math.max(0, Math.floor(x0 / CELL)); x <= Math.min(w - 1, Math.floor(x1 / CELL)); x++) cells[y * w + x] = USED;
         keys.forEach((key, id) => { const look = looks(key); wanted.set(id, { ...this.measure(key, look.style), ...look }); });
-        for (const [id, { x, y, size }] of findRoom(cells, w, h, wanted)) {
+        const found = findRoom(cells, w, h, wanted);
+        for (const [id, { x, y, size }] of found) {
             const m = wanted.get(id);
             this.write(m.lines, x, y, size, m.style, pass ? 'rgba(42, 33, 26, .85)' : INK);
             mark(x, y, size, m);
         }
+        return [...found.keys()].map(id => keys[id]);
     }
 
     // Write a name next to its point. Returns false if there is no room
-    beside(text, x, y, gap, size, style, taken, always) {
+    beside(text, x, y, gap, size, style, taken) {
         const { ctx } = this;
         ctx.font = `${style} ${size}px ${FAMILIES}`;
         const w = ctx.measureText(text).width, h = size * .62;
         const spots = [[x + gap + w / 2, y], [x - gap - w / 2, y], [x, y - gap - h], [x, y + gap + h], [x + gap, y - gap - h], [x - gap, y - gap - h], [x + gap, y + gap + h], [x - gap, y + gap + h]];
-        const at = spots.find(([cx, cy]) => cx - w / 2 > 0 && cx + w / 2 < this.w && taken.free(cx - w / 2 - 1, cy - h, cx + w / 2 + 1, cy + h)) ?? (always ? spots[0] : null);
+        const at = spots.find(([cx, cy]) => cx - w / 2 > 0 && cx + w / 2 < this.w && taken.free(cx - w / 2 - 1, cy - h, cx + w / 2 + 1, cy + h));
         if (!at) return false;
         this.write([text], at[0], at[1], size, style);
         taken.add(at[0] - w / 2 - 2, at[1] - h, at[0] + w / 2 + 2, at[1] + h);
         return true;
     }
 
-    star(x, y, r, solid) {
-        const { ctx } = this;
-        ctx.beginPath();
-        for (let i = 0; i < 10; i++) {
-            const a = Math.PI * (i / 5 - .5), d = i % 2 ? r * .45 : r;
-            ctx.lineTo(x + d * Math.cos(a), y + d * Math.sin(a));
-        }
-        ctx.closePath();
-        ctx.lineJoin = 'round';
-        ctx.lineWidth = 4;
-        ctx.strokeStyle = HALO;
-        ctx.stroke();
-        ctx.fillStyle = solid ? '#8c1c13' : '#fffdf8';
-        ctx.fill();
-        ctx.lineWidth = 1.3;
-        ctx.strokeStyle = '#8c1c13';
-        ctx.stroke();
+    // Write the name of a family place in the clearest spot around its marker. If the country they lived in
+    // had no room for its own name, that goes underneath
+    nameMarker({ name, x, y, r, head, home }, gap, land, taken) {
+        const { ctx } = this, size = home ? 16 : 13, width = (text, px) => {
+            ctx.font = `bold ${px}px ${FAMILIES}`;
+            return ctx.measureText(text).width;
+        };
+        const w = Math.max(width(name, size), land ? width(land, 12) : 0) / 2, h = size * .62 + (land ? 7 : 0);
+        // Beside the town, but clear of the pin's head
+        const foot = home ? Math.max(y, head + r + h + .5) : y, out = r + 5 + w, above = head - r - 2 - h, below = y + gap - 2 + h;
+        const spots = [[x + gap + w, foot], [x - gap - w, foot],
+            ...home ? [[x + out, head], [x - out, head], [x, below], [x, above]] : [[x, above], [x, below]],
+            [x + gap, above], [x - gap, above], [x + gap, below], [x - gap, below]];
+        const covered = ([cx, cy]) => taken.covered(cx - w - 1, cy - h, cx + w + 1, cy + h);
+        const seen = spots.filter(([cx]) => cx - w > 0 && cx + w < this.w);
+        const [cx, cy] = seen.find(s => !covered(s)) ?? seen.sort((a, b) => covered(a) - covered(b))[0] ?? spots[0];
+        this.write([name], cx, land ? cy - 7 : cy, size, 'bold', home ? RED : INK);
+        if (land) this.write([land], cx, cy + size * .6, 12, 'bold');
+        taken.add(cx - w - 2, cy - h, cx + w + 2, cy + h);
+    }
+
+    // The family place whose marker is at a point on the screen
+    markerAt([px, py]) {
+        return this.markers?.find(({ x, head, r }) => Math.hypot(px - x, py - head) < r + 3);
     }
 
     controls() {

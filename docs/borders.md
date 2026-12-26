@@ -11,7 +11,7 @@ Everything readable is in [story.json](../website/borders/data/story.json). A li
 - `names` holds the label of each state on the map, by its code.
 - `countries` holds the titles and rulers in the panel.
 - `events` holds the timeline. An event with a `mark` also gets a label under the slider. If the labels don’t all fit, `order` in [main.js](../website/borders/js/main.js) decides which ones stay.
-- `places` holds the family’s places. `from` and `to` are the years the family lived there.
+- `places` holds the family’s places. `from` and `to` are the years the family lived there, when the place gets the large pin.
 - `cities` holds the towns. A lower `rank` appears earlier when zooming in.
 
 ## Change a border

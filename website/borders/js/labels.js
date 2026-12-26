@@ -1,7 +1,7 @@
 // Find room for names. A small copy of the map holds a number per cell for the area it
 // belongs to. For each area, the best cell has the most free space around it for its text.
 export const CELL = 6;
-// Cells that already hold a name, a star or a button
+// Cells that already hold a name, a marker or a button
 export const USED = -2;
 
 // The color that stands for an area on the small map. Where pieces of one area meet, the canvas leaves a faint
@@ -70,6 +70,11 @@ export class Taken {
 
     free(x0, y0, x1, y1) {
         return !this.boxes.some(b => x0 < b[2] && x1 > b[0] && y0 < b[3] && y1 > b[1]);
+    }
+
+    // How much of a box is taken
+    covered(x0, y0, x1, y1) {
+        return this.boxes.reduce((sum, b) => sum + Math.max(0, Math.min(x1, b[2]) - Math.max(x0, b[0])) * Math.max(0, Math.min(y1, b[3]) - Math.max(y0, b[1])), 0);
     }
 
     add(x0, y0, x1, y1) {
