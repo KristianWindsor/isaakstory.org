@@ -68,31 +68,59 @@ const make = {
   hydrant(m, f, ground) { const [x, z] = f.at, y = ground(x, z), c = rgb(0x8e2f22); m.cylinder(x, z, y - 0.2, y + 0.25, 0.62, 0.62, 10, L.paint, c); m.cylinder(x, z, y + 0.25, y + 2.3, 0.36, 0.33, 10, L.paint, c); m.cylinder(x, z, y + 2.3, y + 2.75, 0.44, 0.16, 10, L.paint, c); for (const s of [-1, 1]) m.beam([x + s * 0.3, y + 1.7, z], [x + s * 0.72, y + 1.7, z], 0.32, L.paint, shade(c, 0.8)); },
   well(m, f, ground) { const [x, z] = f.at, y = ground(x, z); m.prism([[x - 2.4, z - 2.4], [x + 2.4, z - 2.4], [x + 2.4, z + 2.4], [x - 2.4, z + 2.4]], y - 0.5, y + 0.7, L.plank, [0.9, 0.86, 0.8]); m.cylinder(x, z, y + 0.7, y + 3.6, 0.32, 0.28, 8, L.paint, rgb(0x4b5a4e)); m.beam([x, y + 3.3, z], [x + 1.9, y + 4.6, z + 0.2], 0.16, L.paint, rgb(0x4b5a4e)); m.beam([x, y + 2.6, z], [x - 0.9, y + 2.3, z], 0.2, L.paint, rgb(0x4b5a4e)); },
   turntable(m, f, ground) { const [x, z] = f.at, y = ground(x, z), r = f.across / 2; m.cylinder(x, z, y - 0.6, y + 0.42, r + 0.7, r + 0.5, 40, L.weathered, shade(RAW, 0.62), { cap: false }); const d = [0.2698, 0.9629], P = (s, e, h) => [x + d[0] * s - d[1] * e, h, z + d[1] * s + d[0] * e]; const c = []; for (let i = 39; i >= 0; i--) { const a = (i / 40) * Math.PI * 2; c.push([x + Math.cos(a) * r, y + 0.06, z + Math.sin(a) * r]); } m.face(c, c.map((p) => [p[0], p[2]]), L.stucco, [0.36, 0.3, 0.25]); for (const e of [-3.2, 3.2]) m.beam(P(-r + 0.6, e, y + 0.4), P(r - 0.6, e, y + 0.4), 1, L.weathered, shade(RAW, 0.7), 0.7); for (let s = -r + 1; s < r; s += 1.7) m.beam(P(s, -4.6, y + 0.82), P(s, 4.6, y + 0.82), 0.7, L.weathered, shade(TIE, 1.1), 0.3); for (const e of [-GAUGE / 2, GAUGE / 2]) m.beam(P(-r + 0.5, e, y + 1.15), P(r - 0.5, e, y + 1.15), 0.24, L.tin, STEEL, 0.4); for (const s of [-1, 1]) { m.beam(P(s * (r - 1), 2.6, y + 1.3), P(s * (r + 6), 2.6, y + 2.6), 0.4, L.weathered, RAW); } },
-  watertower(m, f, ground, rnd, survey) { tower(m, f, ground, survey.year); },
-  windmill(m, f, ground) { mill(m, f.at[0], f.at[1], ground(...f.at), f.height || 40, 5); },
+  watertower(m, f, ground) { tower(m, f, ground); },
+  windmill(m, f, ground) { mill(m, f.at[0], f.at[1], ground(...f.at), f.height || 40, 5.3); },
   reservoir(m, f, ground) { const [x, z] = f.at, y = ground(x, z), r = f.across / 2; m.cylinder(x, z, y - 1, y + 2.2, r, r, 40, L.concrete, [1, 0.99, 0.96], { cap: false, ao0: 0.6 }); m.cylinder(x, z, y + 2.2, y + 2.7, r + 0.5, r + 0.5, 40, L.concrete, [1, 1, 0.98], { cap: false }); m.cylinder(x, z, y + 2.7, y + 6.4, r + 0.5, 0.6, 40, L.composition, [1.0, 0.97, 0.92]); m.cylinder(x, z, y + 6.3, y + 7.6, 0.9, 0.9, 10, L.tin, [0.8, 0.8, 0.78]); },
   tank(m, f, ground) { const [x, z] = f.at, y = ground(x, z), r = f.across / 2, h = f.height || r * 2.4, c = rgb(0xa9adab); m.cylinder(x, z, y - 0.4, y + 0.6, r + 0.4, r + 0.4, 20, L.concrete, [0.9, 0.9, 0.88]); m.cylinder(x, z, y + 0.6, y + 0.6 + h, r, r, 24, L.tin, c, { ao0: 0.8 }); m.cylinder(x, z, y + 0.6 + h, y + 0.9 + h + r * 0.25, r + 0.1, 0.3, 24, L.tin, shade(c, 0.95)); for (let i = 1; i < 3; i++) m.cylinder(x, z, y + 0.6 + (h * i) / 3 - 0.08, y + 0.6 + (h * i) / 3 + 0.08, r + 0.05, r + 0.05, 24, L.paint, shade(c, 0.8), { cap: false }); },
 };
 
-/** Water tower: timber trestle, round wooden tank and, on the surveys that note one, a wind pump. */
-function tower(m, f, ground, year) {
-  const [x, z] = f.at, y = ground(x, z), h = f.tower, [across, tall] = f.tank, r = across / 2, wood = shade(RAW, 0.62), foot = r + 6.5, headR = r * 0.78, deck = y + h;
-  const legs = 8, at = (i, t) => { const a = ((i + 0.5) / legs) * Math.PI * 2, q = lerp(foot, headR, t); return [x + Math.cos(a) * q, y + h * t - 1.4, z + Math.sin(a) * q]; };
-  for (let i = 0; i < legs; i++) {
-    m.beam(at(i, 0), at(i, 1), 0.95, L.weathered, wood); const [cx, , cz] = at(i, 0); m.prism([[cx - 1.4, cz - 1.4], [cx + 1.4, cz - 1.4], [cx + 1.4, cz + 1.4], [cx - 1.4, cz + 1.4]], y - 1, y + 0.8, L.stone, [0.9, 0.88, 0.85]);
-    for (let k = 0; k < 4; k++) { const t0 = k / 4, t1 = (k + 1) / 4; m.beam(at(i, t1), at((i + 1) % legs, t1), 0.55, L.weathered, wood); m.beam(at(i, t0 + 0.01), at((i + 1) % legs, t1), 0.18, L.paint, [0.25, 0.22, 0.2]); m.beam(at((i + 1) % legs, t0 + 0.01), at(i, t1), 0.18, L.paint, [0.25, 0.22, 0.2]); }
+/**
+ * The water tower of the 1890s to 1914. The surveys draw its trestle as a cross. Photographs from the east (1896) and the south
+ * (about 1900) give the rest: upright posts in pairs, a slanting pair outside each arm, a boxed pipe and a tank cased in shingles.
+ */
+function tower(m, f, ground) {
+  const [x, z] = f.at, y = ground(x, z), h = f.tower, [across, tall] = f.tank, r = across / 2, wood = shade(RAW, 0.5), dark = shade(RAW, 0.36), side = 3.9, post = 10.4, foot = 19, cap = h - 3.2, tiers = 6;
+  const level = (k) => 3.6 + ((cap - 3.6) * k) / tiers, rake = (u) => lerp(foot, 11.2, clamp(u / cap, 0, 1));
+  const arms = [[1, 0], [0, 1], [-1, 0], [0, -1]], at = ([c, s], out, across, up) => [x + c * out - s * across, y + up, z + s * out + c * across];
+  const block = (p) => m.prism([[p[0] - 1.1, p[2] - 1.1], [p[0] + 1.1, p[2] - 1.1], [p[0] + 1.1, p[2] + 1.1], [p[0] - 1.1, p[2] + 1.1]], ground(p[0], p[2]) - 1, ground(p[0], p[2]) + 0.7, L.stone, [0.9, 0.88, 0.85]);
+  for (const a of arms) {
+    m.beam(at(a, side, side, -1), at(a, side, side, cap), 0.9, L.weathered, wood); block(at(a, side, side, 0));
+    for (const e of [-side, side]) {
+      m.beam(at(a, post, e, -1), at(a, post, e, cap), 0.9, L.weathered, wood); m.beam(at(a, foot, e, -1), at(a, 11.2, e, cap), 0.8, L.weathered, wood);
+      block(at(a, post, e, 0)); block(at(a, foot, e, 0));
+      for (let k = 0; k <= tiers; k++) {
+        const u = level(k); if (k < tiers) m.beam(at(a, post, e, u), at(a, rake(u), e, u), 0.4, L.weathered, wood);
+        if (k < tiers) for (const [p, q] of [[side, post], [post, side]]) m.beam(at(a, p, e, u), at(a, q, e, level(k + 1)), 0.3, L.weathered, wood);
+      }
+    }
+    for (let k = 0; k < tiers; k++) for (const e of [-side, side]) m.beam(at(a, post, e, level(k)), at(a, post, -e, level(k + 1)), 0.26, L.weathered, wood);
   }
-  for (let i = -3; i <= 3; i++) m.beam([x - r - 1.4, deck - 0.8, z + i * (r / 3.2)], [x + r + 1.4, deck - 0.8, z + i * (r / 3.2)], 0.7, L.weathered, wood, 1.1);
-  m.cylinder(x, z, deck - 0.2, deck + 0.25, r + 1.9, r + 1.9, 24, L.plank, [0.85, 0.8, 0.74]);
-  m.cylinder(x, z, deck + 0.25, deck + 0.25 + tall, r, r * 0.96, 28, L.batten, shade([0.62, 0.42, 0.32], 1.1), { ao0: 0.85 }); for (let i = 0; i < 7; i++) { const hy = deck + 1.4 + Math.pow(i / 7, 1.25) * tall; m.cylinder(x, z, hy, hy + 0.2, r + 0.09, r + 0.07, 28, L.paint, [0.22, 0.2, 0.19], { cap: false }); }
-  const top = deck + 0.25 + tall; m.cylinder(x, z, top, top + r * 0.62, r + 0.9, 0.4, 28, L.shingle, rgb(0x83715f)); m.cylinder(x, z, y, deck, 0.55, 0.55, 10, L.tin, [0.5, 0.48, 0.45], { cap: false });
-  const a = 0.4, lx = x + Math.cos(a) * (r + 0.4), lz = z + Math.sin(a) * (r + 0.4); for (const e of [-0.6, 0.6]) m.beam([lx + e, y, lz], [lx + e, top, lz], 0.16, L.paint, wood); for (let q = 1; q < h + tall; q += 1.5) m.beam([lx - 0.6, y + q, lz], [lx + 0.6, y + q, lz], 0.12, L.paint, wood);
-  if (f.windmill) { const wx = x - foot - 9, wz = z + 6; mill(m, wx, wz, y, 46, 7); m.prism([[wx + 5, wz - 6], [wx + 15, wz - 6], [wx + 15, wz + 4], [wx + 5, wz + 4]], y - 0.5, y + 8, L.batten, rgb(0x8b5a45)); }
+  for (const e of [-side, side]) { m.beam([x - 11.6, y + cap + 0.5, z + e], [x + 11.6, y + cap + 0.5, z + e], 0.95, L.weathered, dark, 1); m.beam([x + e, y + cap + 0.5, z - 11.6], [x + e, y + cap + 0.5, z + 11.6], 0.95, L.weathered, dark, 1); }
+  const base = y + h - 0.8, top = y + h - 0.4 + tall, shingle = rgb(0x5a4438), ring = (q) => Array.from({ length: 36 }, (_, i) => [x + Math.cos((i / 36) * Math.PI * 2) * q, z + Math.sin((i / 36) * Math.PI * 2) * q]);
+  m.prism(ring(r - 0.3), y + cap + 1, base, L.batten, dark, { top: false, bottom: true, ao0: 0.7 });
+  m.prism(ring(r + 0.45), base, base + 0.5, L.plank, dark, { bottom: true });
+  m.cylinder(x, z, base + 0.4, top, r + 0.1, r - 0.5, 36, L.shingle, shingle, { ao0: 0.85, cap: false });
+  m.prism(ring(r + 1.1), top - 0.25, top + 0.15, L.plank, dark, { bottom: true });
+  m.cylinder(x, z, top + 0.15, top + 9, r + 1.15, 0.25, 36, L.shingle, rgb(0x8d8070));
+  m.cylinder(x, z, top + 8.8, top + 25, 0.17, 0.08, 6, L.paint, shade(RAW, 0.8));
+  m.prism([[x - 1.4, z - 1.4], [x + 1.4, z - 1.4], [x + 1.4, z + 1.4], [x - 1.4, z + 1.4]], y - 0.5, y + cap, L.batten, shade([0.5, 0.42, 0.36], 0.8));
+  // a white gauge board faces the town; the ladder leans beside it
+  m.beam([x + r + 0.12, base + 1.2, z - 2.1], [x + r - 0.42, top - 0.4, z - 2.1], 0.9, L.paint, [0.93, 0.92, 0.88], 0.25);
+  const rung = (u, e) => [x + lerp(19.3, r + 1.35, u / (h + tall)), y + u, z - side + e];
+  for (const e of [-0.75, 0.75]) m.beam(rung(0, e), rung(h + tall + 1, e), 0.32, L.weathered, wood);
+  for (let u = 1; u < h + tall; u += 1.25) m.beam(rung(u, -0.75), rung(u, 0.75), 0.14, L.weathered, wood);
+  for (let k = 1; k < tiers; k++) m.beam(at([1, 0], rake(level(k)), -side, level(k)), rung(level(k), 0), 0.24, L.weathered, wood);
 }
-/** Steel wheel on a braced tower. */
+/** Steel wheel on a braced tower that narrows quickly, with a small deck below the wheel, as in the 1896 photograph. */
 function mill(m, x, z, y, h, r) {
-  const c = shade(RAW, 0.7), foot = h * 0.13, at = (i, t) => { const a = Math.PI / 4 + (i * Math.PI) / 2, q = lerp(foot, 0.5, t); return [x + Math.cos(a) * q, y + h * t - 0.3, z + Math.sin(a) * q]; };
-  for (let i = 0; i < 4; i++) { m.beam(at(i, 0), at(i, 1), 0.36, L.weathered, c); for (let k = 0; k < 4; k++) { m.beam(at(i, (k + 1) / 4 - 0.02), at((i + 1) % 4, (k + 1) / 4 - 0.02), 0.2, L.weathered, c); m.beam(at(i, k / 4), at((i + 1) % 4, (k + 1) / 4 - 0.02), 0.12, L.weathered, c); } }
+  const c = shade(RAW, 0.55), form = [[0, 5.5], [0.5, 1.85], [0.66, 1.2], [0.82, 0.65], [1, 0.5]], tiers = [0, 0.16, 0.32, 0.48, 0.64, 0.8, 0.98];
+  const wide = (t) => { const i = Math.max(0, form.findIndex(([q]) => q >= t) - 1), [a, p] = form[i], [b, q] = form[i + 1]; return lerp(p, q, (t - a) / (b - a)); };
+  const at = (i, t) => { const q = wide(t); return [x + [q, -q, -q, q][i % 4], y + h * t - (t ? 0 : 0.5), z + [q, q, -q, -q][i % 4]]; };
+  for (let i = 0; i < 4; i++) for (let k = 0; k + 1 < tiers.length; k++) {
+    const [a, b] = [tiers[k], tiers[k + 1]]; m.beam(at(i, a), at(i, b), 0.36, L.weathered, c); m.beam(at(i, b), at(i + 1, b), 0.2, L.weathered, c);
+    m.beam(at(i, a), at(i + 1, b), 0.16, L.weathered, c); m.beam(at(i + 1, a), at(i, b), 0.16, L.weathered, c);
+  }
+  const deck = y + h * 0.66; m.prism([[x - 4.5, z - 1.6], [x + 4.5, z - 1.6], [x + 4.5, z + 1.6], [x - 4.5, z + 1.6]], deck, deck + 0.25, L.plank, shade(RAW, 0.6)); m.prism([[x - 1.6, z - 4.5], [x + 1.6, z - 4.5], [x + 1.6, z + 4.5], [x - 1.6, z + 4.5]], deck + 0.01, deck + 0.26, L.plank, shade(RAW, 0.6));
   const hy = y + h + 0.6, w = [0.85, 0.53], n = [-w[1], w[0]], P = (a, q, o) => [x + n[0] * Math.cos(a) * q + w[0] * o, hy + Math.sin(a) * q, z + n[1] * Math.cos(a) * q + w[1] * o], blade = [0.72, 0.7, 0.66], count = 18;
   for (let i = 0; i < count; i++) { const a = (i / count) * Math.PI * 2, b = a + (0.72 * Math.PI * 2) / count, pts = [P(a, r * 0.34, 1.7), P(b, r * 0.34, 2), P(b, r, 2.1), P(a, r, 1.6)], uv = [[0, 0], [1, 0], [2, 4], [0, 4]]; m.face(pts, uv, L.paint, blade); m.face(pts.slice().reverse(), uv, L.paint, shade(blade, 0.8)); }
   m.beam([x, hy, z], [x + w[0] * 2, hy, z + w[1] * 2], 0.4, L.paint, [0.3, 0.28, 0.26]); m.beam([x, hy, z], [x - w[0] * r * 0.9, hy, z - w[1] * r * 0.9], 0.16, L.paint, [0.4, 0.38, 0.35]);

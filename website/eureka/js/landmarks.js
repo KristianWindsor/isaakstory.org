@@ -1,7 +1,7 @@
 // Buildings that need their own treatment: the Mewing & Isaak store (from the early store photograph), grain
 // elevators, the depot, City Hall, the brick school and college, lumber sheds and a house being framed.
 import { LAYER as L, rgb, shade, clamp, lerp, area, centroid, bounds, gridAngle, rectangles, clockwise, Frame, Wall, walls, inside } from './kit.js';
-import { bank, hotel, rollerMill } from './businesses.js';
+import { bank, eurekaBank, hotel, rollerMill, straub } from './businesses.js';
 import { church } from './churches.js';
 import { brickSchool, frameSchool } from './schools.js';
 import { college } from './college.js';
@@ -12,8 +12,8 @@ import { gable, hip, leanTo, sash, door, barnDoor, spaced, post, chimney, cornic
 const CREAM = rgb(0xe9e4d3), IRON = rgb(0xdedbcb), RAW = [1, 0.97, 0.92];
 
 const jubileeForms = {
-  hotel, bank, mill: rollerMill, brickSchool, frameSchool,
-  zion: church, catholic: church, congregational: church, reformed: church,
+  hotel, bank, eurekaBank, straub, mill: rollerMill, brickSchool, frameSchool,
+  zion: church, catholic: church, congregational: church, baptist: church, reformed: church,
 };
 
 /** Returns true when the building was drawn here. */

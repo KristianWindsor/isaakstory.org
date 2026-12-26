@@ -4,19 +4,23 @@
     "main-320-321": {
       "jubilee": {
         "form": "hotel", "viewFrom": 124, "years": [1893, 1898, 1904, 1913],
-        "why": "Look along the porch on Market. The hotel portrait on p. 71 of Eureka 1887–1937 shows a sign above the ridge and trees in front. The pale gable and long wing on p. 22 probably show the same corner. The dates, paint and tree sizes are estimates."
+        "why": "We matched the cameras of two pictures in Eureka 1887–1937 to the maps and measured the hotel from them. The portrait on p. 71 shows a one-storey wing in line with the front, so it is later than the 1893 map and earlier than the 1898 one. Page 22, from about 1911, gives the windows, door and chimneys on Main. The 1904 map’s 28 feet is the height of the ridge. The paint colors are guesses."
       }
     },
     "highway-538": {
       "jubilee": {
-        "form": "mill", "viewFrom": 323, "years": [1893, 1898, 1904],
-        "why": "The mill on p. 113 of Eureka 1887–1937 has a high window over its name and two stacks behind it. The picture is labeled 1888. We put the sign on the north gable and estimate the colors and heights. The maps suggest a grain spout in 1898 and a single stack by 1904."
+        "form": "mill", "viewFrom": 309, "years": [1893, 1898, 1904],
+        "why": "Eureka 1887–1937 labels its mill photograph 1888 (p. 113). The iron-clad warehouse and open porch in front are on the 1898 map only, and a house that map marks “to be removed” is already gone. The picture must be from between October 1898 and February 1904. We matched its camera to the map and measured the roofs, sign, window, chimneys and spout. The colors are guesses."
       }
+    },
+    "highway-541": {
+      "pitch": 0.28,
+      "why": "The mill photograph on p. 113 of Eureka 1887–1937 shows this warehouse behind the wagons. Its walls and roof were measured there. The maps give the iron walls and metal roof."
     },
     "main-201": {
       "jubilee": {
         "form": "zion", "viewFrom": 333, "years": [1898, 1904, 1913, 1921],
-        "why": "Two views in Eureka 1887–1937 (pp. 193, 195) show three pointed windows down each side, a small window above the doors and a bell visible through the arches. We keep the pale tower when the side wings appear. The colors and spire height are estimates."
+        "why": "David Isaak was on the committee that raised money for this church in 1891. We matched the cameras of two photographs in Eureka 1887–1937 (pp. 193, 195) to the maps and measured the walls, windows, steeple and bell from them. Neither shows the side wings of 1907–08. The paint colors are guesses."
       }
     },
     "main-326": {
@@ -28,13 +32,13 @@
     "main-526": {
       "jubilee": {
         "form": "catholic", "viewFrom": 153, "years": [1898, 1904, 1913, 1921],
-        "why": "The round window, cross and open belfry follow p. 204 of Eureka 1887–1937. The account dates the steeple to 1897. We place it within the gable, using the 1921 plan as a guide. Its earlier dimensions and the paint are estimates."
+        "why": "The photograph on p. 204 of Eureka 1887–1937 was matched to the map, so the round window, cross, open belfry and spire are measured from it. The book dates the picture 1893 and the steeple 1897. The paint colors are guesses."
       }
     },
     "harrison-108": {
       "jubilee": {
         "form": "congregational", "viewFrom": 110, "years": [1913, 1921],
-        "why": "The entrance faces east toward Fourth, where the maps put the tower. The rectangular windows, arched belfry and ball below the cross follow p. 203 of Eureka 1887–1937. The colors and date of the photograph are uncertain."
+        "why": "The undated photograph on p. 203 of Eureka 1887–1937 was matched to the 1921 map. The windows, arched belfry, spire and ball below the cross are measured from it. Its 14-foot walls agree with the height printed on the map. The paint colors are guesses."
       }
     },
     "pfeffer-403-c": {
@@ -71,8 +75,8 @@
         ]
       },
       "jubilee": {
-        "form": "bank", "viewFrom": 46, "years": [1893, 1898, 1904],
-        "why": "The pioneer plat and key in Eureka 1887–1937 (pp. 14–15, B1) put the Bank of Eureka on this corner. The angled doorway, dark cornice and braced pole follow the photograph on p. 113. Its date and colors are uncertain. The 1904 map still shows a cutaway corner but calls the building an office."
+        "form": "eurekaBank", "viewFrom": 46, "years": [1893, 1898, 1904],
+        "why": "The pioneer plat and key in Eureka 1887–1937 (pp. 14–15, B1) put the Bank of Eureka on this corner. We matched the camera of the undated photograph on p. 113, so the angled doorway, windows, dark cornice, lettering and braced pole are measured from it. They make the walls about 16 feet high, where the 1904 map prints 12 and calls the building an office. The paint colors are guesses."
       },
       "marketFront": { "1921": "cornerBank" },
       "why": "The 1920 First National Bank photograph shows a long two-storey corner building, a good fit for this bank at Main. The identification and spacing of the windows are estimates."
@@ -85,10 +89,28 @@
       "marketFront": { "1921": "print" },
       "why": "This concrete block printing office may be the home of the Northwest Blade and Eureka Rundschau pictured in July 1920. The off-center entrance and wide window follow that picture."
     },
+    "pfeffer-533": {
+      "jubilee": {
+        "form": "straub", "viewFrom": 2, "years": [1893, 1898, 1904, 1913, 1921],
+        "why": "Frey and Straub’s furniture store is on p. 34 of Eureka 1887–1937, and the pioneer plat (pp. 14–15, F5) puts it here. We matched its camera to the 1893 map and measured the doors, windows, cornice and porch from the picture. The later maps call the building vacant and then a dwelling. Its tall east gable shows behind the Baptist church on p. 200. The paint colors are guesses."
+      }
+    },
+    "pfeffer-533-b": {
+      "jubilee": {
+        "form": "straub", "viewFrom": 2, "years": [1898],
+        "why": "This is the east half of Frey and Straub’s old furniture store, shown whole on p. 34 of Eureka 1887–1937. The 1898 map numbers the halves separately and sets this one four feet back. The picture and the other maps show one straight front, which we keep."
+      }
+    },
+    "pfeffer-534": {
+      "jubilee": {
+        "form": "baptist", "viewFrom": 126, "years": [1898, 1904, 1913, 1921],
+        "why": "The undated photograph on p. 200 of Eureka 1887–1937 was matched to the 1921 map, and the walls, windows and roofs are measured from it. We don’t know how the church looked on the earlier dates. The paint colors are guesses."
+      }
+    },
     "pfeffer-400": {
       "jubilee": {
         "form": "reformed", "viewFrom": 197, "years": [1898, 1904, 1913, 1921],
-        "why": "The Reformed congregation bought the Presbyterian church here in 1913. Page 199 of Eureka 1887–1937 shows the water tower behind it, a broad window under the gable and crossed boards below the bell. We estimate how early that trim appeared and what colors it was."
+        "why": "The Reformed congregation bought the Presbyterian church here in 1913. The photograph on p. 199 of Eureka 1887–1937 was matched to the 1898 map. Zion still has no wings in it, so it was taken before 1907–08, while this was the Presbyterian church. The paint colors are guesses."
       }
     },
     "market-207-half": {

@@ -20,23 +20,28 @@ function slab(m, a, b, c, d, layer, color, { thick = 0.32, edge = shade(color, 0
 }
 
 /** Pitched roof over a plan rectangle. `along` is the ridge direction in the frame ('u' or 'v'). Returns the ridge height. */
-export function gable(m, f, r, y, along, pitch, look, { over = 1, rake = 0.75, ends = [true, true], cut = [0, 0] } = {}) {
+export function gable(m, f, r, y, along, pitch, look, { over = 1, rake = 0.75, ends = [true, true], cut = [0, 0], gap = null } = {}) {
   let [u0, v0, u1, v1] = r;
   const swap = along === 'v', P = (a, h, b) => { const q = swap ? f.from(b, a) : f.from(a, b); return [q[0], h, q[1]]; };
   if (swap) [u0, v0, u1, v1] = [v0, u0, v1, u1];
   const half = (v1 - v0) / 2, mid = (v0 + v1) / 2, top = y + half * pitch, low = y - over * pitch;
-  const a = u0 - rake + cut[0], b = u1 + rake - cut[1];
+  const a = u0 - rake + cut[0], b = gap ? u1 : u1 + rake - cut[1];
   const flip = swap; // the mirrored frame reverses winding
   const S = (...p) => (flip ? slab(m, p[1], p[0], p[3], p[2], look.roof, look.roofColor, look) : slab(m, p[0], p[1], p[2], p[3], look.roof, look.roofColor, look));
   S(P(a, low, v1 + over), P(b, low, v1 + over), P(b, top, mid), P(a, top, mid));
   S(P(b, low, v0 - over), P(a, low, v0 - over), P(a, top, mid), P(b, top, mid));
+  if (gap) { // a tower in the far gable interrupts its overhang
+    const o = u1 + rake, [g, h] = gap, yg = top - (mid - g) * pitch, yh = top - (h - mid) * pitch;
+    S(P(b, low, v1 + over), P(o, low, v1 + over), P(o, yh, h), P(b, yh, h));
+    S(P(o, low, v0 - over), P(b, low, v0 - over), P(b, yg, g), P(o, yg, g));
+  }
   const tri = (u, sign) => {
     const p = [P(u, y, sign > 0 ? v1 : v0), P(u, y, sign > 0 ? v0 : v1), P(u, top - 0.05, mid)], w = v1 - v0;
     const q = flip ? [p[1], p[0], p[2]] : p;
     m.face(q, [[0, y], [w, y], [w / 2, top]], look.gable ?? look.wall, look.gableColor ?? look.wallColor, 1);
     if (look.barge) { // verge boards
       const e = sign > 0 ? rake - 0.12 - cut[1] : -(rake - 0.12 - cut[0]);
-      for (const vv of [v0 - over, v1 + over]) m.beam(P(u + e, low - 0.35, vv), P(u + e, top - 0.35, mid), 0.14, L.paint, look.trim, 0.62);
+      for (const [k, vv] of [v0 - over, v1 + over].entries()) { const to = gap && sign > 0 ? gap[k] : mid; m.beam(P(u + e, low - 0.35, vv), P(u + e, top - Math.abs(mid - to) * pitch - 0.35, to), 0.14, L.paint, look.trim, 0.62); }
     }
   };
   if (ends[0]) tri(u0, -1);
@@ -58,7 +63,7 @@ export function hip(m, f, r, y, pitch, look, { over = 1.2, deck = 0 } = {}) {
 }
 
 /** Lean-to roof falling away from `side` ('u-','u+','v-','v+': the high edge). */
-export function leanTo(m, f, r, high, side, pitch, look, { over = 0.8, minLow = 0 } = {}) {
+export function leanTo(m, f, r, high, side, pitch, look, { over = 0.8, minLow = -Infinity } = {}) {
   let [u0, v0, u1, v1] = r;
   const depth = side[0] === 'u' ? u1 - u0 : v1 - v0, low = Math.max(high - (depth + over) * pitch, minLow), k = (high - low) / (depth + over);
   const P = (u, v, h) => { const q = f.from(u, v); return [q[0], h, q[1]]; };
@@ -149,6 +154,90 @@ export function chimney(m, x, z, y0, y1, w = 1.7, color = [1, 1, 1], angle = 0) 
   m.prism(f.rect([-h - 0.16, -h - 0.16, h + 0.16, h + 0.16]), y1 - 0.75, y1 - 0.25, L.brick, shade(color, 0.92), { topColor: shade(color, 0.6) });
 }
 
+/** Pointed church window measured over its casing. The bars part in a Y under the head. */
+export function lancet(m, w, s, y, wide, high, { trim, bars = trim, casing = .38, rise = wide * .68, sill = true } = {}) {
+  const spring = y + high - rise;
+  // Each side of the head is an arc centred on the spring line.
+  const side = (half, up) => {
+    const r = (half * half + up * up) / (2 * half), end = Math.asin(Math.min(1, up / r));
+    return Array.from({ length: 7 }, (_, i) => [half - r + r * Math.cos(end * i / 6), spring + r * Math.sin(end * i / 6)]);
+  };
+  const half = wide / 2 - casing, inner = side(half, rise - casing * 1.25), outer = side(wide / 2, rise);
+  const glass = [[-half, y], [half, y], ...inner, ...inner.slice(0, -1).reverse().map(([u, v]) => [-u, v])];
+  m.face(glass.map(([u, v]) => w.at(s + u, v, .03)), glass.map(([u, v]) => [(u / wide + .5) * 3.6 + .2, (v - y) / high * 3.6 + .2]), L.window, [1, .97, .9]);
+  for (const k of [-1, 1]) {
+    for (let i = 0; i < 6; i++) {
+      const q = [outer[i], outer[i + 1], inner[i + 1], inner[i]].map(([u, v]) => [s + k * u, v]);
+      if (k < 0) q.reverse();
+      m.face(q.map(([u, v]) => w.at(u, v, .12)), q, L.paint, trim);
+    }
+    const a = k < 0 ? -wide / 2 : half;
+    w.block(m, s + a, s + a + casing, y, spring, .12, L.paint, trim, 0, { under: false });
+    m.beam(w.at(s, spring - .1, .06), w.at(s + k * half * .62, spring + (rise - casing) * .5, .06), .11, L.paint, bars, .05);
+  }
+  w.quad(m, s - .06, s + .06, y, spring, .06, L.paint, bars);
+  for (const h of [spring - .08, (y + spring) / 2]) w.quad(m, s - half, s + half, h, h + .1, .06, L.paint, bars);
+  if (sill) w.block(m, s - wide / 2 - .1, s + wide / 2 + .1, y - .22, y, .26, L.paint, trim);
+}
+
+/** One side of an open bell stage: a thin wall with a round or flattened arch cut through it. */
+export function archway(m, w, y0, y1, { wide, sill, spring, rise = wide / 2, thick = .45, center = w.len / 2, layer, color, lining = shade(color, .8), trim = null }) {
+  const a = center - wide / 2, b = center + wide / 2, n = 10;
+  const arc = Array.from({ length: n + 1 }, (_, i) => [center - wide / 2 * Math.cos(Math.PI * i / n), spring + rise * Math.sin(Math.PI * i / n)]);
+  const panel = p => {
+    m.face(p.map(([s, y]) => w.at(s, y)), p, layer, color);
+    m.face(p.map(([s, y]) => w.at(s, y, -thick)).reverse(), p.slice().reverse(), L.paint, lining, .6);
+  };
+  panel([[0, y0], [a, y0], [a, y1], [0, y1]]);
+  panel([[b, y0], [w.len, y0], [w.len, y1], [b, y1]]);
+  if (sill > y0) panel([[a, y0], [b, y0], [b, sill], [a, sill]]);
+  for (let i = 0; i < n; i++) panel([arc[i], arc[i + 1], [arc[i + 1][0], y1], [arc[i][0], y1]]);
+  const edge = [[a, sill], ...arc, [b, sill], [a, sill]];
+  for (let i = 0; i + 1 < edge.length; i++) {
+    const [p, q] = [edge[i], edge[i + 1]];
+    m.face([w.at(...p), w.at(...p, -thick), w.at(...q, -thick), w.at(...q)], [[0, p[1]], [thick, p[1]], [thick, q[1]], [0, q[1]]], L.paint, trim || color, .8);
+    if (trim && i + 2 < edge.length) m.beam(w.at(...p, .05), w.at(...q, .05), .2, L.paint, trim, .12);
+  }
+}
+
+/** Projecting eave around a tower: a pale edge, a shaded soffit and a shallow cap where a wall continues above. */
+export function eave(m, f, r, y, out, look, { cap = out * .5, thick = .3 } = {}) {
+  const ring = (by, h) => f.rect([r[0] - by, r[1] - by, r[2] + by, r[3] + by]).map(([x, z]) => [x, h, z]);
+  const lip = ring(out, y), low = ring(out, y - thick), top = ring(0, y + cap), wall = ring(0, y - thick);
+  for (let i = 0; i < 4; i++) {
+    const j = (i + 1) % 4, long = Math.hypot(lip[j][0] - lip[i][0], lip[j][2] - lip[i][2]), uv = h => [[long, 0], [0, 0], [0, h], [long, h]];
+    m.face([low[j], low[i], lip[i], lip[j]], uv(thick), L.paint, look.edge || look.trim);
+    if (cap) m.face([lip[j], lip[i], top[i], top[j]], uv(out), look.roof, look.roofColor);
+    m.face([wall[j], wall[i], low[i], low[j]], uv(out), L.paint, shade(look.soffit || look.trim, .7), .5);
+  }
+}
+
+/** Eight-sided spire growing out of a square eave. Rings are [height, half width, corner], where a corner of 1
+ *  is square and .414 a regular octagon. `split` turns the octagon to put an edge up the middle of each side. */
+export function spire(m, x, z, rings, look, split = false) {
+  const at = ([y, a, k]) => (split
+    ? [[1, 0], [k, k], [0, 1], [-k, k], [-1, 0], [-k, -k], [0, -1], [k, -k]]
+    : [[1, -k], [1, k], [k, 1], [-k, 1], [-1, k], [-1, -k], [-k, -1], [k, -1]]).map(([u, v]) => [x + u * a, y, z + v * a]);
+  let low = at(rings[0]), up = 0;
+  for (const ring of rings.slice(1)) {
+    const top = at(ring), rise = Math.hypot(top[0][1] - low[0][1], top[0][0] - low[0][0]);
+    for (let i = 0; i < 8; i++) {
+      const j = (i + 1) % 8, wide = (p, q) => Math.hypot(p[0] - q[0], p[2] - q[2]), a = wide(low[i], low[j]) / 2, b = wide(top[i], top[j]) / 2;
+      const p = a < .01 ? [[low[i], 0, up], [top[i], b, up + rise], [top[j], -b, up + rise]] : [[low[j], -a, up], [low[i], a, up], [top[i], b, up + rise], [top[j], -b, up + rise]];
+      m.face(p.map(q => q[0]), p.map(q => [q[1] + i * 3, q[2]]), look.roof, look.roofColor);
+    }
+    low = top; up += rise;
+  }
+}
+
+/** Ball on a spire. */
+export function ball(m, x, z, y, r, color) {
+  for (let i = 0; i < 6; i++) {
+    const [a, b] = [i, i + 1].map(k => (k / 6 - .5) * Math.PI);
+    m.cylinder(x, z, y + r * Math.sin(a), y + r * Math.sin(b), r * Math.cos(a), r * Math.cos(b), 12, L.paint, color, { cap: false });
+  }
+}
+
 /** A hanging bell, with a flared lip and a clapper visible underneath. */
 export function bell(m, x, z, lip, radius, beam) {
   const metal = rgb(0x594932);
@@ -156,6 +245,16 @@ export function bell(m, x, z, lip, radius, beam) {
   for (const [a, b, r, s] of [[0, .14, 1, .97], [.14, .45, .97, .68], [.45, 1.25, .68, .48], [1.25, 1.45, .48, .17]]) {
     m.cylinder(x, z, lip + radius * a, lip + radius * b, r * radius, s * radius, 16, L.paint, metal, { cap: false });
   }
+}
+
+/** Moulding that runs along neighbouring walls, from left to right, and meets in a mitre at each corner. */
+export function ledge(m, list, y0, y1, out, layer, color, { back = 0, under = true } = {}) {
+  const line = d => [...list, null].map((w, i) => {
+    const p = list[i - 1], one = w || p, two = p || w, [x, z] = w ? w.q : p.plan(p.len, 0), k = d / (1 + one.n[0] * two.n[0] + one.n[1] * two.n[1]);
+    return [x + (one.n[0] + two.n[0]) * k, z + (one.n[1] + two.n[1]) * k];
+  });
+  const front = line(out), rear = line(back);
+  for (let i = 0; i < list.length; i++) m.prism([front[i], front[i + 1], rear[i + 1], rear[i]], y0, y1, layer, color, { bottom: under });
 }
 
 /** Box cornice with brackets across a wall. */
