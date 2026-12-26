@@ -9,6 +9,7 @@ aliases:
   - "S. Isaak"
 related_ids:
   - "gottlieb-isaak-1834"
+  - "david-isaak-1860"
   - "eureka-south-dakota"
   - "bessarabia-to-dakota-1874"
   - "isaak-homesteads-milltown-township"
@@ -22,7 +23,7 @@ places:
 
 # Solomon Isaak and his family
 
-Last researched 2026-12-25.
+Last researched 2026-12-26.
 
 Solomon Isaak was about thirteen when he crossed the Atlantic in 1878 with his parents, [Gottlieb Isaak](gottlieb-isaak-1834.md) and Louise Schulz. In Dakota Territory he helped find the family’s next farm. Later, his willingness to leave it helped Gottlieb decide to join Solomon’s older brother David in Eureka. Solomon invested in the family store that David’s son **Albert** would one day manage.[^ship][^kin][^scouts][^business][^allegra][^albert30]
 
@@ -76,11 +77,11 @@ Two patents in **section 6, T145N R85W**, Fifth Principal Meridian, are good can
 
 Solomon and David were sons of **Gottlieb Isaak and Louise Schulz**. David’s obituary names both his brother Solomon and his son Albert. The state birth index names David and **Hanna Hetzler** as Albert’s parents. That makes Solomon Albert’s **paternal uncle** and a great-uncle of Albert and Eva’s daughter Allegra. David also had a son called Richard, reported to have died in infancy. Keep him separate from Solomon’s son Richard Henry.[^kin][^statebirth][^davidsketch][^allegra]
 
-The accounts disagree on whether David traveled north with the rest of the family. Albert’s birth was recorded as 13 June 1887 in McPherson County. David’s sketch puts his family at the Hetzlers’ farm near the future Eureka until summer 1887. That sequence could accommodate Albert’s birth. But the state entries for Albert and Edward were both filed on **24 January 1939**, more than half a century later in Albert’s case. Edward’s index entry gives 13 December 1889. The 1900 census gives December 1888. Neither birth can date Solomon’s move north. See the [different accounts of the journey](gottlieb-isaak-1834.md#when-did-they-head-north).[^statebirth][^albert00][^davidsketch]
+The accounts disagree on whether David traveled north with the rest of the family. Albert’s birth was recorded as 13 June 1887 in McPherson County. David’s sketch puts his family at the Hetzlers’ farm near the future Eureka until summer 1887. That sequence could accommodate Albert’s birth. But the state entries for Albert and Edward were both filed on **24 January 1939**, more than half a century later in Albert’s case. Edward’s index entry gives 13 December 1889. The 1900 census gives December 1888. Neither birth can date Solomon’s move north. See [David’s route and the two birth filings](david-isaak-1860.md#which-way-to-mercer-county) and the [different accounts of the journey](gottlieb-isaak-1834.md#when-did-they-head-north).[^statebirth][^albert00][^davidsketch]
 
 Gottlieb recalled that he, Solomon and Adam Sailer left the family business to David. Customers moved away before unpaid accounts could be collected. Solomon and Sailer recovered only a little of their investment, partly in notes. The translated account then puts Solomon in business with “Raab.” Robinson’s 1904 profile describes four years of clerking, two of livestock trading, grain buying and a **purchase** of William **Robb’s** feed store in 1902. It does not name the clerk’s employer. A transaction with Robb and a partnership with him are different claims.[^business][^profiles]
 
-David’s obituary says he ran the store with his sons. By 1910 David was a general merchant and Edward a clerk in a merchant’s store. Albert was teaching music. His daughter Allegra recalled that he had helped in the store as a teenager and took responsibility for it, his widowed mother and his sister after military service. In 1930 the enumerator found Albert managing a five-and-ten, with Eva and two daughters at home. The census gives the kind of store but no firm name. Allegra remembered growing up in the apartment above the shop, then moving to Iowa. By the 1937 jubilee account Albert was in business in Cedar Falls and Edward in Eureka.[^kin][^albert10][^allegra][^albert30][^davidsketch]
+David’s obituary says he ran the store with his sons. The 1910 census lists David as a general merchant, Josephine as a music teacher and Albert and Edward as store clerks. It names no employer for either son. Albert’s daughter Allegra recalled that he helped in the family store and taught school as a teenager. She also described how he took responsibility for the store, his widowed mother and his sister after military service. In 1930 the enumerator found Albert managing a five-and-ten, with Eva and two daughters at home. The census gives the kind of store but no firm name. Allegra remembered growing up in the apartment above the shop, then moving to Iowa. By the 1937 jubilee account Albert was in business in Cedar Falls and Edward in Eureka.[^kin][^albert10][^allegra][^albert30][^davidsketch]
 
 There was still a property tie between the generations. In 1920 Gottlieb conveyed his interest in the store corner to David’s widow. In 1942 she, Albert, Eva and Josephine conveyed their interests to Edward. Solomon’s own entries concern the lot **next door**. His father’s history is the evidence for Solomon’s investment in the business.[^corner][^index][^business]
 
@@ -90,7 +91,7 @@ On **25 August 1897**, four weeks after their son Edwin was born, Solomon and Ma
 
 Pauline’s indexed age, six years, ten months and fifteen days, gives **10 October 1890** by subtraction from her death date. That is an estimate. It puts her birth in the family’s Mercer County years and makes her the likely Paulina in Robinson’s list. The seventeen-year-old Paulina Isaak who married Christian Liedle in 1902 was someone else.[^ed][^profiles][^em][^account]
 
-In 1900 the census credited both Heinrich, eight, and Walter, six, with nine months at school. Their cousin Albert, twelve, had nine months too. Ten years later Albert was teaching music in the second ward while Henry, eighteen, worked in a drugstore and still lived with Solomon and Maria in the first ward. Walter, Lydia, Edwin, Matilda and Otto were marked as having attended school. The youngest in the house, Erna, was three months old. The language column records English for Solomon and the older children and German for Maria. It cannot tell us what they spoke around the table.[^c00][^albert00][^c10][^albert10][^statebirth]
+In 1900 the census credited both Heinrich, eight, and Walter, six, with nine months at school. Their cousin Albert, twelve, had nine months too. Ten years later Albert, a store clerk, lived with his parents in the second ward. Henry, eighteen, worked in a drugstore and still lived with Solomon and Maria in the first ward. Walter, Lydia, Edwin, Matilda and Otto were marked as having attended school. The youngest in the house, Erna, was three months old. The language column records English for Solomon and the older children and German for Maria. It cannot tell us what they spoke around the table.[^c00][^albert00][^c10][^albert10][^statebirth]
 
 Music connected the two households with the town. Zion’s anniversary history places David on the committee looking into a church building in 1891. In 1948 the congregation honored its organist Josephine Isaak for 45 years of service. The name, place and dates fit Albert’s sister. The anniversary account gives no parents.[^zionhistory][^albert00][^kin]
 
@@ -418,7 +419,7 @@ Accessed 25 December 2026. The notes give exact images, rows and access routes. 
 
 [^albert00]: 1900, Eureka, second ward, ED 232, [sheet 6A, lines 13–18](https://archive.org/details/12thcensusofpopu1552unit/page/n91/mode/1up), T623 roll 1552, family 114. Compare the school months in column 21 on sheet 10A for Solomon’s sons.
 
-[^albert10]: 1910, Eureka, second ward, ED 299, [sheet 3B, lines 84–88](https://archive.org/details/13thcensus1910po1483unit/page/n394/mode/1up), T624 roll 1483, David’s household. Albert’s occupation and industry columns read “Music” and “Teacher.” The schedule gives no employer for Edward.
+[^albert10]: 1910, Eureka, second ward, ED 299, [sheet 3B, lines 84–88](https://archive.org/details/13thcensus1910po1483unit/page/n394/mode/1up), T624 roll 1483, [David’s household](../../sources/dakota/1910-census-eureka-david-isaak.md). The ruled lines slope down to the right. Following line 86 from Josephine’s name to columns 18–19 corrects the earlier attribution of “music teacher” to Albert. Lines 87 and 88 give “Clerk” for Albert and Edward.
 
 [^albert30]: 1930, Eureka, first ward, ED 45-2, [sheet 2B, lines 66–69](https://archive.org/details/15thcensus2227unit/page/n11/mode/1up), T626 roll 2227, household 48. Compare the parents’ names in the [South Dakota birth index](https://apps.sd.gov/PH14Over100BirthRec/index.aspx), State File Number 206780, McPherson County, filed in 1921.
 
