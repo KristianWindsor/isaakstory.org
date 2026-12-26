@@ -50,7 +50,7 @@ function patch(material, state) {
       varying vec4 vTint; varying vec2 vSkin; varying vec3 vWorld; varying vec3 vUp; flat varying float vLayer; flat varying vec4 vState; float gSnow; vec4 gRelief; int gLayer; ${HAZE}`)
       .replace('#include <map_fragment>', /* glsl */`
       if (vState.z < 0.0) discard;
-      gLayer = int( vLayer + 0.5 ); vec3 skin = vec3( vSkin, float( gLayer ) ); vec4 tex = texture( uWalls, skin ); gRelief = texture( uRelief, skin ); if ( gLayer == 16 ) tex = texture2D( uSigns, vSkin );
+      gLayer = int( vLayer + 0.5 ); vec3 skin = vec3( vSkin, float( gLayer ) ); vec4 tex = texture( uWalls, skin ); gRelief = texture( uRelief, skin ); if ( gLayer == 16 ) { tex = texture2D( uSigns, vSkin ); if ( tex.a < 0.4 ) discard; tex.rgb /= tex.a; }
       float grime = texture2D( uNoise, vWorld.xz * 0.011 + vWorld.y * 0.017 ).r;
       diffuseColor.rgb = tex.rgb * vTint.rgb * ( gLayer == 15 ? 1.0 : 0.86 + 0.28 * grime );
       gSnow = uSnow * uMatter[ gLayer ].w * smoothstep( 0.28, 0.62, normalize( vUp ).y + ( grime - 0.5 ) * 0.5 ) * smoothstep( 0.55, 0.8, vTint.a );

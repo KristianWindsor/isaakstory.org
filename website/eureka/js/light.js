@@ -41,7 +41,7 @@ class TownShadow extends THREE.LightShadow {
     X.crossVectors(UP, dir).normalize(); Y.crossVectors(dir, X);
     this.cams.forEach((cam, i) => {
       const r = this.regions[i]; let u0 = 1e9, u1 = -1e9, v0 = 1e9, v1 = -1e9;
-      for (const x of [-r.w, r.w]) for (const z of [-r.d, r.d]) for (const y of [-12, r.top]) { P.set(r.x + x, y, r.z + z); const u = P.dot(X), v = P.dot(Y); u0 = Math.min(u0, u); u1 = Math.max(u1, u); v0 = Math.min(v0, v); v1 = Math.max(v1, v); }
+      for (const x of [-r.w, r.w]) for (const z of [-r.d, r.d]) for (const y of [-30, r.top]) { P.set(r.x + x, y, r.z + z); const u = P.dot(X), v = P.dot(Y); u0 = Math.min(u0, u); u1 = Math.max(u1, u); v0 = Math.min(v0, v); v1 = Math.max(v1, v); }
       const hu = (u1 - u0) / 2, hv = (v1 - v0) / 2, tu = (2 * hu) / this.mapSize.x, tv = (2 * hv) / this.mapSize.y; // snap to whole texels so edges stay still
       const cu = Math.round((u0 + hu) / tu) * tu, cv = Math.round((v0 + hv) / tv) * tv;
       cam.left = -hu; cam.right = hu; cam.top = hv; cam.bottom = -hv; cam.near = 1; cam.far = 9000;

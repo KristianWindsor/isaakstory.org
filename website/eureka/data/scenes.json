@@ -102,6 +102,11 @@
       "view": "main",
       "why": "The people on the postcard (main-card) are too small to place.",
       "clear": [[[-194, -4], [-194, 11], [-130, 16], [-130, -18]]]
-    }
+    },
+    {"view": "bank", "why": "Seven men in the bank photograph, p. 113, placed by their feet. Two distant figures are left out.", "clear": [[[370, 28], [337, 77], [310, 35], [369, 26]]], "people": [{"who": "Man in a long coat", "at": [341.0, 56.6], "tall": 5.6, "hat": "black cap", "coat": "black overcoat", "hem": 1.6, "hands": ["hip", "hip"], "legs": "charcoal trousers", "on": 0.15}, {"who": "Man behind the tree", "at": [333.8, 56.8], "tall": 5.6, "hat": "black cap", "coat": "charcoal jacket", "vest": "charcoal", "hands": ["down", "down"], "legs": "charcoal trousers", "on": 0.15}, {"who": "Man in a cap", "at": [340.8, 49.7], "tall": 5.6, "hat": "black cap", "coat": "black jacket", "hands": ["pocket", "down"], "face": 150, "legs": "charcoal trousers", "on": 0.15}, {"who": "Man beside him", "at": [335.5, 52.9], "tall": 5.6, "hat": "black brim", "coat": "charcoal jacket", "hands": ["down", "down"], "legs": "charcoal trousers", "on": 0.15}, {"who": "White-haired man at the door", "at": [333.1, 50.7], "tall": 5.6, "hair": "white", "coat": "black jacket", "vest": "black", "hands": ["folded", "folded"], "legs": "charcoal trousers", "on": 0.15}, {"who": "Man with a mustache", "at": [332.2, 47.2], "tall": 5.6, "hat": "black brim", "coat": "charcoal jacket", "vest": "charcoal", "hands": ["down", "down"], "legs": "charcoal trousers", "on": 0.15}, {"who": "Man by the street lamp", "at": [334.7, 41.1], "tall": 5.6, "hat": "black brim", "coat": "black jacket", "hands": ["pocket", "pocket"], "legs": "charcoal trousers", "on": 0.15}]},
+    {"view": "hotel", "why": "About twenty people sit and stand under the trees, p. 71. Leaves and shadow hide many of them, so the model leaves the porch empty.", "clear": [[[374, -41], [326, -43], [344, -80], [374, -42]]]},
+    {"view": "mill", "why": "The wagons and crowd on p. 113 are too dense to count, so the model leaves the yard open.", "clear": [[[349, 824], [531, 872], [434, 993], [348, 825]]]},
+    {"view": "straub", "why": "The people on the porch, p. 34, are too small to place.", "clear": [[[-108, 325], [-72, 411], [-144, 411], [-109, 325]]]},
+    {"view": "main-west", "why": "The street on p. 22 is empty.", "clear": [[[447, 15], [119, 9], [154, -135], [447, 14]]]}
   ]
 }

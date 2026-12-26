@@ -172,9 +172,9 @@
       "where": "beside the track, north of McPherson Street",
       "buildings": { "1893": "f3-depot-1", "1898": "f3-depot-1", "1904": "f3-depot-1", "1913": "f3-depot-1", "1921": "f3-depot-1" },
       "story": ["The city’s history dates the first train to 27 July 1887. The Chicago, Milwaukee & St. Paul brought settlers, lumber and coal in and carried wheat out. Eureka stayed the end of the line until 1902."],
-      "model": "The maps give the depot’s outline. The end windows and roof follow a station photograph from 1898. The train is an example of the type used on such lines.",
+      "model": "The station view on p. 257 of Eureka 1887–1937 shows the deep eaves and light caps over two pairs of windows. The book dates the arrival to 13 November 1892. South Dakota History (2021, p. 261) dates the same photograph to 1898. The date remains uncertain. Paint colors and the train are illustrative.",
       "photos": [{ "src": "/eureka/archive/p425-grain-warehouses.jpg", "alt": "Grain warehouses and elevators beside the tracks at Eureka", "caption": "The railway yard, published in 1900", "credit": "The Northwestern Miller, p. 425" }],
-      "sources": ["city-history", "miller-1900", "photo-notes"]
+      "sources": ["city-history", "miller-1900", "photo-notes", "jubilee"]
     },
     {
       "id": "mill", "kind": "town", "pin": "Flour mill", "title": "Eureka Roller Mills", "spot": [470, 966],
@@ -203,7 +203,6 @@
       "where": "Pfeffer Street, between Third and Fourth",
       "buildings": { "1898": "pfeffer-403-c", "1904": "pfeffer-403-c", "1913": "pfeffer-403-b", "1921": "pfeffer-403-b" },
       "story": ["Children went to school in a cluster of small wooden buildings, across the street from Gottlieb Isaak and a few steps from David’s house. By 1913 there was a brick school with steam heat and a 70-foot tower."],
-      "model": "A 1920 newspaper photograph shows a corner tower. We place it at the clipped southeast entrance in the brick school plans.",
       "sources": ["map-1898", "map-1913", "photo-notes"]
     },
     {
@@ -239,8 +238,8 @@
       "where": "east of the railway, on the north edge of town",
       "buildings": { "1913": "g2-school-1", "1921": "g2-school-1" },
       "story": ["The 1913 map puts the college in a separate inset. Look for the long three-storey building with a dining room and kitchen. In 1933 Eureka Lutheran College merged with St. Paul-Luther in Minnesota."],
-      "model": "The postcard shows two full floors above a raised basement, with dormers lighting the third level. The west entrance porches are clear on the 1921 inset. Their use in 1913 is an estimate.",
-      "sources": ["college", "map-1913", "college-card", "photo-notes"]
+      "model": "The postcard shows two full floors above a raised basement, with dormers lighting the third level. We carry the west porches back from the later plan. Eureka 1887–1937 (p. 241) reports 1,500 trees planted in 1912. The model shows a sample, with spacing and growth estimated.",
+      "sources": ["college", "map-1913", "college-card", "photo-notes", "jubilee"]
     }
   ]
 }

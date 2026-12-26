@@ -9,6 +9,11 @@ function eurekaPlate(string $name): ?string {
     } elseif (in_array($name, ['p26-hardware-interior.jpg', 'p30-wireless-room.jpg', 'p31-main-street.jpg',
         'p33-lutheran-college.jpg', 'p35-variety-store.jpg'], true)) {
         $dir .= 'eureka-views/';
+    } elseif (in_array($name, ['p071-knickerbocker-hotel.jpg', 'p113-bank-of-eureka.jpg', 'p113-roller-mill.jpg',
+        'p034-straub-store.jpg', 'p193-first-lutheran.jpg', 'p195-pioneer-zion.jpg',
+        'p199-reformed-church.jpg', 'p204-catholic-church.jpg', 'p203-congregational-church.jpg',
+        'p200-baptist-church.jpg', 'p022-main-street-west.jpg'], true)) {
+        $dir .= 'eureka-1887-1937/';
     } else {
         return null;
     }

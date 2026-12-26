@@ -169,7 +169,7 @@ export class Builder {
     const h = wallHeight(b, p), top = lv.floor + h, f = new Frame(gridAngle(p.poly), ...p.poly[0]), local = f.poly(p.poly), rects = rectangles(local);
     const list = this.shell(p.poly, lv.foot, lv.floor, top, look, { corners: k !== 'shed' || Math.abs(area(p.poly)) > 120 });
     const n = p.storeys || 1, pitch = k === 'dwelling' ? (n === 1.5 ? 0.86 : n >= 2 ? 0.62 : 0.62) : k === 'church' ? 0.95 : k === 'school' ? 0.55 : n === 1.5 ? 0.75 : 0.52;
-    const slant = look.low ? Math.min(pitch, 0.36) : pitch, style = { ...look, barge: k === 'dwelling' || k === 'church' || k === 'school', soffit: look.masonry ? rgb(0xcfc3a8) : shade(look.trim, 0.92), edge: look.trim };
+    const slant = this.looks[b.id]?.pitch || (look.low ? Math.min(pitch, 0.36) : pitch), style = { ...look, barge: k === 'dwelling' || k === 'church' || k === 'school', soffit: look.masonry ? rgb(0xcfc3a8) : shade(look.trim, 0.92), edge: look.trim };
     if (k === 'shed' || k === 'stable' || k === 'autohouse') { style.edge = shade(look.wallColor, 0.8); style.soffit = [0.42, 0.38, 0.33]; }
     const ridge = this.roof(f, rects, top, slant, style, info, p, h);
     if (k === 'dwelling' && principal) this.stack(f, rects[0], ridge, info);
@@ -323,9 +323,9 @@ export class Builder {
     this.ridge = null;
   }
 
-  steps(w, s, lv) {
+  steps(w, s, lv, half = 1.9) {
     const g = this.ground(...w.plan(s, 2)), n = Math.max(1, Math.round((lv.floor - g) / 0.62));
-    for (let i = 0; i < n; i++) { const y = lv.floor - 0.12 - i * ((lv.floor - g) / n); w.block(this.m, s - 1.9, s + 1.9, g - 0.6, y, 0.95 * (i + 1), L.plank, [0.86, 0.84, 0.8], 0, { under: false, ao: 0.85 }); }
+    for (let i = 0; i < n; i++) { const y = lv.floor - 0.12 - i * ((lv.floor - g) / n); w.block(this.m, s - half, s + half, g - 0.6, y, 0.95 * (i + 1), L.plank, [0.86, 0.84, 0.8], 0, { under: false, ao: 0.85 }); }
   }
 
   /** Churches: tall windows down the sides, double doors to the street. */

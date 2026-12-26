@@ -4,21 +4,23 @@ import * as THREE from 'three';
 import { air, HAZE } from './materials.js';
 import { bounds, centroid, clamp, lerp, smooth, area } from './kit.js';
 
+/** Ground heights from three nested grids: the town, its township and the country out to the horizon. */
 export class Terrain {
   constructor(d) {
-    const make = (g) => ({ e: g.extent, s: g.step, n: g.feet.length, f: g.feet });
-    this.near = make(d.near); this.far = make(d.far);
+    const make = (g) => ({ x: g.x ?? -g.extent, z: g.z ?? -g.extent, s: g.step, f: g.feet });
+    this.town = make(d.town); this.near = make(d.near); this.far = make(d.far);
   }
   sample(g, x, z) { // smooth interpolation so slopes have no creases
-    const u = clamp((x + g.e) / g.s, 0, g.n - 1.001), v = clamp((z + g.e) / g.s, 0, g.n - 1.001), i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j, at = (p, q) => g.f[clamp(q, 0, g.n - 1)][clamp(p, 0, g.n - 1)];
+    const nx = g.f[0].length, nz = g.f.length, u = clamp((x - g.x) / g.s, 0, nx - 1.001), v = clamp((z - g.z) / g.s, 0, nz - 1.001), i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j, at = (p, q) => g.f[clamp(q, 0, nz - 1)][clamp(p, 0, nx - 1)];
     const c = (p0, p1, p2, p3, t) => p1 + 0.5 * t * (p2 - p0 + t * (2 * p0 - 5 * p1 + 4 * p2 - p3 + t * (3 * (p1 - p2) + p3 - p0)));
     const row = (q) => c(at(i - 1, q), at(i, q), at(i + 1, q), at(i + 2, q), a);
     return c(row(j - 1), row(j), row(j + 1), row(j + 2), b);
   }
+  /** Feet from a point to the edge of a grid; negative outside it. */
+  edge(g, x, z) { return Math.min(x - g.x, g.x + (g.f[0].length - 1) * g.s - x, z - g.z, g.z + (g.f.length - 1) * g.s - z); }
   height(x, z) {
-    const m = Math.max(Math.abs(x), Math.abs(z));
-    if (m < 4800) return this.sample(this.near, x, z);
-    const f = this.sample(this.far, x, z); return m > 5900 ? f : lerp(this.sample(this.near, x, z), f, smooth(4800, 5900, m));
+    const mix = (g, wider, band) => { const e = this.edge(g, x, z); return e >= band ? this.sample(g, x, z) : e <= 0 ? wider() : lerp(wider(), this.sample(g, x, z), smooth(0, band, e)); };
+    return mix(this.town, () => mix(this.near, () => this.sample(this.far, x, z), 1100), 300);
   }
 }
 
@@ -81,19 +83,29 @@ export function paintMasks(survey, town, scale, site) {
   return { main: tex(main), aux: tex(aux) };
 }
 
+/** The lake painted once: water in red, wet shore in green. */
+function paintLake(lake) {
+  const [x0, z0, x1, z1] = bounds(lake.shore), pad = 60, box = [x0 - pad, z0 - pad, x1 - x0 + 2 * pad, z1 - z0 + 2 * pad], c = document.createElement('canvas'), g = c.getContext('2d', { alpha: false });
+  c.width = c.height = 1024; g.fillStyle = '#000'; g.fillRect(0, 0, 1024, 1024); g.setTransform(1024 / box[2], 0, 0, 1024 / box[3], -box[0] * 1024 / box[2], -box[1] * 1024 / box[3]); g.lineJoin = 'round';
+  const trace = (list) => { g.beginPath(); for (const p of list) { p.forEach(([x, z], i) => (i ? g.lineTo(x, z) : g.moveTo(x, z))); g.closePath(); } }, rings = [lake.shore, ...lake.islands];
+  g.globalCompositeOperation = 'lighter'; trace(rings); g.fillStyle = 'rgb(255,0,0)'; g.fill('evenodd'); for (const w of [70, 40, 18]) { g.lineWidth = w; g.strokeStyle = 'rgb(0,60,0)'; g.stroke(); }
+  const t = new THREE.CanvasTexture(c); t.flipY = false; t.anisotropy = 8; return { box, t };
+}
+
 function grid() {
   const run = (a, b, step) => { const v = []; for (let x = a; x <= b + 0.1; x += step) v.push(x); let s = step, lo = a, hi = b; while (hi < 62000) { s *= 1.17; hi += s; v.push(hi); } s = step; while (lo > -62000) { s *= 1.17; lo -= s; v.unshift(lo); } return v; };
   return [run(-1900, 2100, 25), run(-1700, 1800, 25)];
 }
 
 export class Ground extends THREE.Mesh {
-  constructor(terrain, skins) {
+  constructor(terrain, skins, lake) {
     const [xs, zs] = grid(), nx = xs.length, nz = zs.length, pos = new Float32Array(nx * nz * 3), nor = new Float32Array(nx * nz * 3), idx = new Uint32Array((nx - 1) * (nz - 1) * 6), H = (x, z) => terrain.height(x, z);
     let k = 0; for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++, k += 3) { const x = xs[i], z = zs[j], e = Math.max(12, Math.max(Math.abs(x), Math.abs(z)) * 0.012), y = H(x, z), a = (H(x - e, z) - H(x + e, z)) / (2 * e), b = (H(x, z - e) - H(x, z + e)) / (2 * e), l = Math.hypot(a, 1, b); const far = Math.hypot(x, z), drop = far > 20000 ? -Math.pow((far - 20000) / 5280, 2) * 0.67 : 0; pos[k] = x; pos[k + 1] = y + drop; pos[k + 2] = z; nor[k] = a / l; nor[k + 1] = 1 / l; nor[k + 2] = b / l; }
     k = 0; for (let j = 0; j + 1 < nz; j++) for (let i = 0; i + 1 < nx; i++) { const a = j * nx + i; idx[k++] = a; idx[k++] = a + nx; idx[k++] = a + 1; idx[k++] = a + 1; idx[k++] = a + nx; idx[k++] = a + nx + 1; }
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); geo.setIndex(new THREE.BufferAttribute(idx, 1));
     const blank = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); blank.needsUpdate = true;
-    const u = {
+    const shore = paintLake(lake), u = {
+      uLake: { value: shore.t }, uLakeBox: { value: new THREE.Vector4(...shore.box) },
       uGround: { value: skins.color }, uMean: { value: skins.mean }, uRelief: { value: skins.relief }, uMainA: { value: blank }, uMainB: { value: blank }, uAuxA: { value: blank }, uAuxB: { value: blank }, uBlend: { value: 0 },
       uFrame: { value: new THREE.Vector4(MASK.x, MASK.z, MASK.w, MASK.d) }, uSection: { value: new THREE.Vector3(SECTION.x, SECTION.z, SECTION.mile) },
       uGrassA: { value: new THREE.Color(0xbfa164) }, uGrassB: { value: new THREE.Color(0x97824e) }, uStraw: { value: new THREE.Color(0xd2b571) }, uSoil: { value: new THREE.Color(0x6a5642) }, uDirt: { value: new THREE.Color(0xa89173) }, uGreen: { value: 0 }, uCrop: { value: 0 }, uVeil: { value: 1 }, uAlt: { value: 500 },
@@ -103,8 +115,8 @@ export class Ground extends THREE.Mesh {
       Object.assign(s.uniforms, air, u);
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWorld;').replace('#include <project_vertex>', 'vWorld = transformed;\n#include <project_vertex>');
       s.fragmentShader = s.fragmentShader.replace('#include <common>', /* glsl */`#include <common>
-        precision highp sampler2DArray; varying vec3 vWorld; uniform sampler2DArray uGround, uRelief; uniform vec3 uMean[8]; uniform sampler2D uMainA, uMainB, uAuxA, uAuxB, uNoise; uniform vec4 uFrame; uniform vec3 uSection, uGrassA, uGrassB, uStraw, uSoil, uDirt; uniform float uBlend, uGreen, uCrop, uSnow, uCloud, uTime, uVeil, uAlt; ${HAZE}
-        float gAo; vec2 gBump; float gShade;
+        precision highp sampler2DArray; varying vec3 vWorld; uniform sampler2DArray uGround, uRelief; uniform vec3 uMean[8]; uniform sampler2D uMainA, uMainB, uAuxA, uAuxB, uNoise; uniform vec4 uFrame, uLakeBox; uniform sampler2D uLake; uniform vec3 uSection, uGrassA, uGrassB, uStraw, uSoil, uDirt; uniform float uBlend, uGreen, uCrop, uSnow, uCloud, uTime, uVeil, uAlt; ${HAZE}
+        float gAo; vec2 gBump; float gShade; float gWater;
         float hash( vec2 p ) { vec3 q = fract( vec3( p.xyx ) * 0.1031 ); q += dot( q, q.yzx + 33.33 ); return fract( ( q.x + q.y ) * q.z ); }
         float gFar;
         vec4 pick( float layer, vec2 a, vec2 b, float m, inout vec2 bump, float w ) { vec4 c = mix( texture( uGround, vec3( a, layer ) ), texture( uGround, vec3( b, layer ) ), m ); c.rgb = mix( c.rgb, uMean[ int( layer ) ], gFar ); vec4 r = texture( uRelief, vec3( a, layer ) ); bump += ( r.rg * 2.0 - 1.0 ) * w; c.rgb /= uMean[ int( layer ) ]; return c; }`)
@@ -148,23 +160,36 @@ export class Ground extends THREE.Mesh {
           col *= mix( vec3( 1.0 ), texture( uGround, g ).rgb / uMean[ int( k ) ], near * (0.72 - 0.49 * dirt) );
           gBump += ( texture( uRelief, g ).rg * 2.0 - 1.0 ) * near * 0.4;
         }
+        // Eureka Lake: open water, or ice under the winter's snow
+        vec2 lk = ( w - uLakeBox.xy ) / uLakeBox.zw; vec4 lake = texture2D( uLake, lk ) * step( 0.0, min( min( lk.x, lk.y ), min( 1.0 - lk.x, 1.0 - lk.y ) ) );
+        gWater = smoothstep( 0.42, 0.58, lake.r + ( n3.r - 0.5 ) * 0.1 );
+        col = mix( col, uSoil * ( 0.7 + 0.5 * n3.g ), lake.g * 0.75 * ( 1.0 - gWater ) );
         // snow, thinner where traffic wore it down
         float cover = uSnow * smoothstep( 0.05, 0.5, 1.15 - dirt * 0.62 - cinder * 0.5 - yard * 0.12 - isPlow * tilled * 0.35 + ( n3.r - 0.5 ) * 1.0 + ( n2.a - 0.5 ) * 0.5 - aux.r * 0.5 );
         vec2 sb = vec2( 0.0 ); vec3 white = mix( vec3( 1.0 ), pick( 4.0, ta, tb, tm, sb, 1.0 ).rgb, 0.8 ) * vec3( 0.84, 0.88, 0.95 ); col = mix( col, white, cover ); gBump = mix( gBump, sb, cover );
+        vec3 ice = mix( vec3( 0.34, 0.41, 0.46 ), white, smoothstep( 0.38, 0.66, n2.r * 0.6 + n3.g * 0.4 ) );
+        col = mix( col, mix( vec3( 0.035, 0.05, 0.05 ), ice, uSnow ), gWater ); gBump *= 1.0 - gWater; gWater *= 1.0 - uSnow;
         // land outside the survey: hatched like a blank on the map, fading into open country
         float known = aux.g, plat = 1.0 - smoothstep( 0.0, 520.0, max( max( -1500.0 - w.x, w.x - 1700.0 ), max( -1320.0 - w.y, w.y - 1400.0 ) ) ), blank = ( 1.0 - smoothstep( 0.35, 0.65, known ) ) * plat * uVeil;
         // Use screen spacing so the marks stay legible without shimmering on the horizon.
         float stripe = mod( gl_FragCoord.x - gl_FragCoord.y, 12.0 );
         float hatch = 1.0 - smoothstep( 0.45, 1.55, abs( stripe - 6.0 ) );
         vec3 paper = dot( col, vec3( 0.34, 0.5, 0.16 ) ) * vec3( 1.05, 1.0, 0.9 );
-        float veil = blank * ( 0.36 + 0.55 * smoothstep( 10.0, 220.0, uAlt ) );
+        float veil = blank * ( 1.0 - lake.r ) * ( 0.36 + 0.55 * smoothstep( 10.0, 220.0, uAlt ) );
         col = mix( col, (paper * 0.68 + vec3(0.22, 0.20, 0.16)) * (1.0 - 0.27 * hatch), veil );
         gShade = 1.0 - 0.32 * uCloud * smoothstep( 0.5, 0.72, texture2D( uNoise, w / 9000.0 + vec2( uTime * 0.0011, uTime * 0.0004 ) ).r );
         gAo = 1.0 - 0.72 * clamp( aux.r * 1.25, 0.0, 1.0 ); gBump *= 1.0 - smoothstep( 60.0, 900.0, far );
         diffuseColor.rgb = col * ( 0.6 + 0.4 * gAo );`)
         .replace('#include <normal_fragment_maps>', 'normal = normalize( normal + ( viewMatrix * vec4( gBump.x, 0.0, - gBump.y, 0.0 ) ).xyz * 0.75 );')
         .replace('#include <aomap_fragment>', 'reflectedLight.indirectDiffuse *= gAo; reflectedLight.indirectSpecular *= gAo * 0.5; reflectedLight.directDiffuse *= gShade;')
-        .replace('#include <tonemapping_fragment>', 'gl_FragColor.rgb = haze( gl_FragColor.rgb, vWorld );\n#include <tonemapping_fragment>');
+        .replace('#include <tonemapping_fragment>', /* glsl */`
+        if ( gWater > 0.0 ) { // the lake mirrors the sky, more so at a low angle
+          vec3 eye = normalize( vWorld - cameraPosition ); float dip = clamp( - eye.y + ( texture2D( uNoise, vWorld.xz / 90.0 + uTime * 0.004 ).r - 0.5 ) * 0.05, 0.0, 1.0 );
+          vec3 sky = uHaze * mix( vec3( 0.95 ), vec3( 0.40, 0.56, 0.78 ), smoothstep( 0.0, 0.55, dip ) );
+          gl_FragColor.rgb = mix( gl_FragColor.rgb, sky, gWater * ( 0.06 + 0.94 * pow( 1.0 - dip, 4.0 ) ) );
+        }
+        gl_FragColor.rgb = haze( gl_FragColor.rgb, vWorld );
+        #include <tonemapping_fragment>`);
     };
     mat.customProgramCacheKey = () => 'ground';
     super(geo, mat); this.receiveShadow = true; this.frustumCulled = false; this.u = u;
