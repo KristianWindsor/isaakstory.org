@@ -224,7 +224,7 @@ He walked on. He never said anything else about the violin. Albert kept playing.
 
 He read the Bible his father had given him in the evenings before he played. He read the Psalms. Every now and then he stopped on a verse and looked at it for a long time and thought about his father in the suit at the kitchen table on the morning he had left, and then he went back to reading. The Bible stayed in the inside pocket of his coat when he was not reading it. The leather of the cover began to soften from being held against his body, and the brass clasp began to dull from the same.
 
-Hanna's letters reached him every few weeks. They were full of the small news of Eureka — the weather, the store, Hank's cornet practice, the Schmidt brothers, the price of wheat. She did not mention his father. Albert noticed at some point that she had stopped mentioning his father, and he thought about asking her about it, and he did not ask, because his mother was the kind of woman who left things out of letters when leaving them out was the kindest thing to do, and Albert was his mother's son and trusted her to know what to leave out.
+Hanna's letters reached him every few weeks. They were full of the small news of Eureka — the weather, the store, Hank's cornet practice, the Schmidt brothers, the price of wheat. In every letter after New Year's he looked for his father's name. It was never there. He did not ask her to write about him, because his mother was the kind of woman who left things out of letters when leaving them out was the kindest thing to do, and Albert was his mother's son and trusted her to know what to leave out.
 
 ---
 
