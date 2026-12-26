@@ -5,6 +5,40 @@ const $ = id => document.getElementById(id);
 const panel = $('panel'), content = $('content');
 const compact = matchMedia('(max-width: 700px)');
 let tree, view, first, current, lastGeneration, history = [], rotating = false;
+let sectionView, sectorView;
+
+function onTurn(sector,scope) {
+    if (sectionView===scope && sectorView===sector) return;
+    sectionView=scope;
+    sectorView=sector;
+    const name=sector.person.name.replace(/ Isaak$/,'');
+    $('branchName').textContent=name+'’s branch';
+    $('branchBar').style.setProperty('--sector',sector.color);
+    $('isolate').setAttribute('aria-label','Focus on '+name+'’s branch');
+    for (const id of ['previousBranch','nextBranch','isolate']) $(id).hidden=!!scope;
+    $('whole').hidden=$('directory').hidden=!scope;
+    if (scope) {
+        $('directory').textContent=scope.root.name.replace(/ Isaak$/,'')+' · Browse '+scope.members.size;
+        $('directory').title='Browse this family';
+    }
+}
+function isolate(person) {
+    if (person===tree.root) person=view.currentBranch();
+    close();
+    showThrough(tree.generations);
+    view.isolate(person);
+}
+function directory() {
+    openPanel('Branch directory');
+    content.append(node('h2',sectionView.root.name,'person'));
+    for (let i=1;i<=tree.generations;i++) {
+        const family=[...sectionView.members].filter(p=>p.generation===i);
+        if (!family.length) continue;
+        section('Generation '+i);
+        for (const p of family) content.append(row(p,context(p),()=>choose(p)));
+    }
+}
+
 
 function node(tag, text, className) {
     const el = document.createElement(tag);
@@ -77,6 +111,10 @@ function navigate(next,back=false) {
     current = next;
     first = null;
     if (next.type==='person') profile(next.p);
+    else if (next.type==='branch') {
+        if (sectionView?.root!==next.p) view.isolate(next.p);
+        directory();
+    }
     else if (next.type==='path') showPath(next.a,next.b,true);
     else search(next.type,next.p,next.query);
 }
@@ -152,6 +190,9 @@ function profile(p) {
         content.append(a,node('small',desc+' Open photograph ↗','caption'));
     }
     content.append(node('h2',p.name,'person'));
+    if (p!==tree.root) {
+        content.append(button('Focus on this branch',()=>isolate(p),'branchAction'));
+    }
     for (const [title,date,place] of [['Born',p.born,p.birthplace],['Died',p.died,p.deathplace]]) {
         if (date || place) {
             const fact = node('div',null,'fact');
@@ -217,7 +258,17 @@ function showPath(a,b,revisit=false) {
         content.append(node('p','No route between these people has been established.','note'));
         view.trace([a,b],[]);
     } else {
-        view.trace([a,...steps.map(s=>s.person)],steps.map(s=>s.edge));
+        const people=[a,...steps.map(s=>s.person)];
+        const edges=steps.map(s=>s.edge);
+        view.trace(people,edges);
+        if (a.branch!==b.branch && a!==tree.root && b!==tree.root) {
+            const flip=button('Turn toward '+b.name,()=>{
+                people.reverse();
+                view.trace(people,edges);
+                flip.textContent='Turn toward '+people.at(-1).name;
+            },'branchAction');
+            content.append(flip);
+        }
         const disputed = steps.some(s=>s.edge.status==='possible');
         const chart = steps.some(s=>!s.edge.status);
         content.append(node('h3',(disputed ? 'Possible · ' : '') + kinship(steps)));
@@ -239,10 +290,12 @@ function guide() {
     history = [];
     first = current = null;
     openPanel('About this tree');
-    content.append(node('h2','Following Allegra’s line','person'),
+    content.append(node('h2','Explore a family','person'),
+        node('p','Spin the tree sideways or use the arrows beside the branch name. Names appear as their branches turn toward you. Pale dots mark relatives coming into view.'),
+        node('p','Double-click a limb or double-tap a name to focus on that family. Use the family name to browse everyone in the branch, and Whole tree to return.'),
         node('p','Start at the roots. Each dot marks a person. Follow a branch upward to the next generation. Select the count under the title to grow the tree one generation at a time.'),
         node('p','Pick a name or dot to light the path from Michael Andreas to that person. Zoom for more names, or use Find connection to trace the path between any two people.'),
-        node('p','Use the leaf button to switch between neon blue and natural bark. Drag to turn the tree. Use the orbit or pan button to choose what dragging does. Hold Shift for the other mode. Scroll or pinch to zoom. Use the arrow keys to move, + and − to zoom and Home to start over.'));
+        node('p','Use the leaf button to switch between neon blue and natural bark. Drag sideways to turn the tree. Use the turn or pan button to choose what dragging does. Hold Shift for the other mode. Scroll or pinch to zoom. Use the arrow keys to move, + and − to zoom and Home to start over.'));
     section('Reading the lines');
     content.append(node('p','Amber traces Allegra’s branch. Each numbered level represents one generation. Lilac lines join spouses. The highlighted route between two people is mint green.'),
         node('p','Dashed lines mark uncertain links. Michael Andreas is a single root in this view. The 1952 chart names Johann Michel as Karl’s father. Another account names Andreas as the younger Michel’s father. Their identities and Karl’s parentage remain open questions.','note'),
@@ -257,7 +310,7 @@ function setRotate(on) {
     view.rotate(on);
     $('rotate').setAttribute('aria-pressed',String(on));
     $('pan').setAttribute('aria-pressed',String(!on));
-    $('hint').textContent = on ? 'Drag to rotate   ·   Scroll to zoom   ·   Shift + drag to pan' : compact.matches ?
+    $('hint').textContent = on ? 'Drag to turn   ·   Scroll to zoom   ·   Shift + drag to pan' : compact.matches ?
         'Pinch to zoom · Drag to pan' : 'Drag to pan   ·   Scroll to zoom   ·   Shift + drag to rotate';
 }
 function reset() {
@@ -271,13 +324,14 @@ function showThrough(generation) {
     lastGeneration = generation;
     view.limit(generation);
     const count = tree.people.filter(p=>p.generation<=generation).length;
+    $('branchBar').hidden=generation<2;
     $('count').textContent = count+(count===1 ? ' person' : ' people')+'  ·  '+generation+(generation===1 ? ' generation' : ' generations');
     Array.from($('levels').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i+1===generation)));
 }
 
 function start(data) {
     tree = familyTree(data);
-    view = scene(tree,choose);
+    view = scene(tree,choose,isolate,onTurn);
     for (let g=1;g<=tree.generations;g++) {
         const level = button(String(g),()=>{
             if (!panel.hidden) close();
@@ -306,6 +360,18 @@ $('compare').onclick = ()=>navigate({type:'pair'});
 $('back').onclick = ()=>navigate(history.pop(),true);
 $('close').onclick = close;
 $('guide').onclick = guide;
+$('isolate').onclick = ()=>isolate(view.currentBranch());
+$('directory').onclick = ()=>navigate({type:'branch',p:sectionView.root});
+$('whole').onclick = ()=>{
+    close();
+    view.whole();
+};
+for (const [id,step] of [['previousBranch',-1],['nextBranch',1]]) {
+    $(id).onclick=()=>{
+        close();
+        view.adjacent(step);
+    };
+}
 $('skin').onclick = ()=>{
     const neon=$('skin').getAttribute('aria-pressed')!=='true';
     $('skin').setAttribute('aria-pressed',String(neon));
@@ -324,6 +390,7 @@ document.addEventListener('pointerdown',e=>{
 document.addEventListener('keydown',e=>{
     if (e.key==='Escape') {
         if ($('generations').open) $('generations').open = false;
+        else if (panel.hidden && sectionView) view.whole();
         else close();
         return;
     }

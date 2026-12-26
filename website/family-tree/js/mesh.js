@@ -1,9 +1,9 @@
 import {
-    BufferGeometry, DoubleSide, Float32BufferAttribute, Mesh, OrthographicCamera,
+    BufferGeometry, DataTexture, DoubleSide, Float32BufferAttribute, Mesh, PerspectiveCamera,
     Scene, ShaderMaterial, Vector3, WebGLRenderer
 } from '../../eureka/vendor/three-0.188.0.min.js';
 import {barkTexture} from './bark.js';
-import {turn} from './layout.js';
+import {turn, distance, eyeHeight} from './layout.js';
 
 // Build one indexed surface per material per generation, rather than
 // submitting thousands of separate twig and leaf objects on every orbit.
@@ -29,9 +29,10 @@ function roundEnds(part) {
 }
 
 function timber(parts) {
-    const positions=[], grain=[], axes=[], indices=[], seams=[];
+    const positions=[], grain=[], axes=[], indices=[], seams=[], groups=[], slots=[];
     for (const [index,part] of parts.entries()) {
-        const {trunk,main} = part;
+        const {trunk,main,owner} = part;
+        const first=indices.length;
         const {points,radii}=roundEnds(part);
         const base=Math.max(...part.radii);
         const sides=trunk ? 64 : base>12 ? 24 : base>2 ? 10 : 5;
@@ -58,6 +59,7 @@ function timber(parts) {
                 const p=center.clone().addScaledVector(right,Math.cos(phi)*radius).addScaledVector(up,Math.sin(phi)*radius);
                 positions.push(p.x,p.y,p.z);
                 axes.push(tangent.x,tangent.y,tangent.z);
+                slots.push(owner?.slot || 0);
                 grain.push(repeats*(j/sides+0.048*t)+seed, distance/156+seed,main ? 1 : 0);
                 if (i && j) {
                     const b=start+j, a=b-sides-1;
@@ -65,8 +67,10 @@ function timber(parts) {
                 }
             }
         }
+        groups.push({start:first,end:indices.length,owner,trunk,radius:base});
     }
     const geometry=new BufferGeometry();
+    geometry.setAttribute('slot',new Float32BufferAttribute(slots,1));
     geometry.setAttribute('position',new Float32BufferAttribute(positions,3));
     geometry.setAttribute('grain',new Float32BufferAttribute(grain,3));
     geometry.setAttribute('axis',new Float32BufferAttribute(axes,3));
@@ -79,12 +83,16 @@ function timber(parts) {
         normals.setXYZ(a,n.x,n.y,n.z);
         normals.setXYZ(b,n.x,n.y,n.z);
     }
-    return geometry;
+    return {geometry,groups};
 }
 
 function foliage(leaves) {
-    const positions=[], colors=[], indices=[];
-    for (const {center,length,tilt,angle,main,shade,tip} of leaves) {
+    const positions=[], colors=[], indices=[], groups=[], slots=[];
+    for (const {center,length,tilt,angle,main,shade,tip,owner} of leaves) {
+        const prior=groups.at(-1);
+        if (!prior || prior.owner!==owner || indices.length-prior.start>=96) {
+            groups.push({start:indices.length,owner,leaf:true});
+        }
         const start=positions.length/3;
         const base=new Vector3().copy(center);
         const direction=new Vector3(Math.cos(angle),tilt,Math.sin(angle)).normalize();
@@ -97,35 +105,51 @@ function foliage(leaves) {
         for (let i=0;i<points.length;i++) {
             const p=points[i];
             positions.push(p.x,p.y,p.z);
+            slots.push(owner.slot);
             colors.push(shade,main ? 1 : 0,(i===0 ? 0.45 : i===3 ? 1.25 : 0.92)*(tip ? 1.17 : 1));
         }
         for (const j of [0,4,1,1,4,3,3,4,2,2,4,0]) indices.push(start+j);
+        groups.at(-1).end=indices.length;
     }
     const geometry=new BufferGeometry();
+    geometry.setAttribute('slot',new Float32BufferAttribute(slots,1));
     geometry.setAttribute('position',new Float32BufferAttribute(positions,3));
     geometry.setAttribute('pigment',new Float32BufferAttribute(colors,3));
     geometry.setIndex(indices);
     geometry.computeVertexNormals();
-    return geometry;
+    return {geometry,groups};
 }
 
-function woodMaterial() {
+// One texel per piece of the family graph. A zero alpha removes the
+// entire piece in branch view. All rendered fragments remain opaque.
+const lighting=`
+    uniform sampler2D tones;
+    attribute float slot;
+    varying vec3 illumination;
+    void frame(vec4 p) {
+        vec4 tone=texelFetch(tones,ivec2(int(slot),0),0);
+        illumination=tone.rgb*2.;
+        gl_Position=tone.a==0. ? vec4(2.,2.,2.,1.) : projectionMatrix*p;
+    }`;
+
+function woodMaterial(tones) {
     return new ShaderMaterial({
-        uniforms:{bark:{value:barkTexture()},neon:{value:true}},
-        vertexShader:`
+        uniforms:{tones:{value:tones},bark:{value:barkTexture()},neon:{value:true}},
+        vertexShader:`${lighting}
             attribute vec3 grain,axis;
             varying vec3 N,T,uvs;
             varying float altitude,depth;
             void main(){
                 vec4 p=modelViewMatrix*vec4(position,1.);
-                gl_Position=projectionMatrix*p;
+                frame(p);
                 altitude=position.y;
-                depth=p.z+3600.;
+                depth=p.z+${distance}.;
                 N=normalMatrix*normal;
                 T=normalMatrix*axis;
                 uvs=grain;
             }`,
         fragmentShader:`
+            varying vec3 illumination;
             uniform sampler2D bark;
             uniform bool neon;
             varying vec3 N,T,uvs;
@@ -155,23 +179,23 @@ function woodMaterial() {
                     color+=vec3(.14,.07,.015)*uvs.z;
                 }
                 color*=.70+.30*smoothstep(-80.,120.,altitude);
-                color=mix(color,vec3(.055,.14,.19),clamp(-depth/1400.,0.,.48));
-                gl_FragColor=vec4(color,1.);
+                color=mix(color,vec3(.036,.085,.145),clamp(-depth/1300.,0.,.55));
+                gl_FragColor=vec4(color*illumination,1.);
             }`
     });
 }
 
-function leafMaterial() {
+function leafMaterial(tones) {
     return new ShaderMaterial({
         side:DoubleSide,
-        uniforms:{neon:{value:true}},
-        vertexShader:`
+        uniforms:{tones:{value:tones},neon:{value:true}},
+        vertexShader:`${lighting}
             attribute vec3 pigment;
             uniform bool neon;
             varying vec3 tint;
             void main(){
                 vec4 p=modelViewMatrix*vec4(position,1.);
-                gl_Position=projectionMatrix*p;
+                frame(p);
                 vec3 n=normalize(normalMatrix*normal);
                 float face=abs(dot(n,normalize(vec3(-.43,.83,.56))));
                 float shine=pow(face,6.)*pigment.x;
@@ -182,48 +206,52 @@ function leafMaterial() {
                 }
                 base=mix(base,vec3(.85,.52,.19),pigment.y*.7);
                 tint=base*(.3+.72*face)*pigment.z+shine*vec3(.17,.27,.24);
-                tint=mix(tint,vec3(.04,.13,.19),clamp(-(p.z+3600.)/1200.,0.,.6));
+                tint=mix(tint,vec3(.04,.13,.19),clamp(-(p.z+${distance}.)/1200.,0.,.6));
             }`,
         fragmentShader:`
-            varying vec3 tint;
-            void main(){gl_FragColor=vec4(tint,1.);}`
+            varying vec3 tint,illumination;
+            void main(){gl_FragColor=vec4(tint*illumination,1.);}`
     });
 }
 
-export function createModel(canvas,model,levels) {
+export function buildSurfaces(model,levels) {
+    const surfaces=[];
+    for (let level=1;level<=levels;level++) {
+        const parts=model.wood.filter(p=>p.level===level);
+        const leaves=model.leaves.filter(p=>p.level===level);
+        if (parts.length) surfaces.push({level,...timber(parts)});
+        if (leaves.length) surfaces.push({level,leaf:true,...foliage(leaves)});
+    }
+    return surfaces;
+}
+
+export function createModel(canvas,surfaces,lightingData) {
     const gl=canvas.getContext('webgl2',{antialias:true,alpha:true});
     if (!gl) return null;
     const renderer=new WebGLRenderer({canvas,context:gl,alpha:true,antialias:true});
     renderer.setClearColor(0,0);
-    const camera=new OrthographicCamera(-1,1,1,-1,1,8000);
+    const camera=new PerspectiveCamera(30,1,100,8000);
     const scene=new Scene();
-    const bark=woodMaterial(), leaf=leafMaterial();
-    for (let level=1;level<=levels;level++) {
-        const parts=model.wood.filter(p=>p.level===level);
-        const leaves=model.leaves.filter(p=>p.level===level);
-        for (const [geometry,material] of [[parts.length && timber(parts),bark],[leaves.length && foliage(leaves),leaf]]) {
-            if (!geometry) continue;
-            const mesh=new Mesh(geometry,material);
-            mesh.userData.level=level;
-            scene.add(mesh);
-        }
+    const tones=new DataTexture(lightingData,lightingData.length/4,1);
+    const bark=woodMaterial(tones), leaf=leafMaterial(tones);
+    for (const surface of surfaces) {
+        const mesh=new Mesh(surface.geometry,surface.leaf ? leaf : bark);
+        mesh.userData.level=surface.level;
+        scene.add(mesh);
     }
     return {
         resize(width,height,ratio) {
             renderer.setPixelRatio(ratio);
             renderer.setSize(width,height,false);
         },
-        draw(center,{eye,cx,cy,scale,radial},width,height,generation,neon) {
+        draw({eye,ox,oy,scale,radial},width,height,generation,neon) {
+            tones.needsUpdate=true;
             bark.uniforms.neon.value=leaf.uniforms.neon.value=neon;
             scene.scale.set(radial,1,radial);
-            const pivot=new Vector3().copy(center).multiply(scene.scale);
-            camera.position.copy(eye).multiplyScalar(3600).add(pivot);
-            camera.lookAt(pivot);
-            camera.left=-cx/scale;
-            camera.right=(width-cx)/scale;
-            camera.top=cy/scale;
-            camera.bottom=(cy-height)/scale;
-            camera.updateProjectionMatrix();
+            camera.position.copy(eye).multiply(scene.scale);
+            camera.lookAt(0,eyeHeight,0);
+            camera.fov=2*Math.atan(height/(2*distance*scale))*180/Math.PI;
+            camera.setViewOffset(width,height,width/2-ox,height/2-oy,width,height);
             for (const mesh of scene.children) mesh.visible=mesh.userData.level<=generation;
             renderer.render(scene,camera);
         }

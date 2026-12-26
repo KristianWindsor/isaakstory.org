@@ -1,7 +1,10 @@
 import {readFileSync} from 'node:fs';
 import {strict as assert} from 'node:assert';
 import {familyTree, connection, rootPath, kinship, searchFamily, years} from '../website/family-tree/js/family.js';
-import {initial, layout, levelHeight, projection, turn} from '../website/family-tree/js/layout.js';
+import {initial, layout, levelHeight, projection, turn, angleDelta, facing} from '../website/family-tree/js/layout.js';
+import {allowedView, bearing, branchDepth, exposure, familyBranch, frame} from '../website/family-tree/js/branches.js';
+import {buildSurfaces} from '../website/family-tree/js/mesh.js';
+import {sightlines} from '../website/family-tree/js/sight.js';
 import {specimens} from '../website/family-tree/js/wood.js';
 import {routePoints} from '../website/family-tree/js/trail.js';
 
@@ -123,16 +126,72 @@ for (const part of model.wood) {
 for (const {center,angle,length,tilt} of model.leaves) {
     assert.ok([center.x,center.y,center.z,angle,length,tilt].every(Number.isFinite));
 }
+// The camera stays upright. Perspective makes a near point larger while
+// preserving the 3D elevation of each generation through a complete turn.
 for (const radial of [0.57,1,1.16]) {
+    const view={...viewport,radial};
+    const front=projection(initial,view);
     for (let i=0;i<=12;i++) {
-        const eye=projection({...initial,yaw:initial.yaw+turn*i/12},{...viewport,radial});
+        const eye=projection({...initial,yaw:initial.yaw+turn*i/12},view);
+        assert.equal(eye.eye.y,front.eye.y);
         for (const p of tree.people) {
             const point=eye.project(p.pos);
-            assert.equal(point.y,lens.project(p.pos).y);
-            if (i===12) assert.ok(Math.abs(point.x-lens.project(p.pos).x*radial-viewport.cx*(1-radial))<1e-8);
+            if (i===12) {
+                assert.ok(Math.abs(point.x-front.project(p.pos).x)<1e-8);
+                assert.ok(Math.abs(point.y-front.project(p.pos).y)<1e-8);
+            }
         }
     }
+    const close=front.project({x:0,y:700,z:500});
+    const far=front.project({x:0,y:700,z:-500});
+    assert.ok(close.perspective>far.perspective && close.y<far.y);
 }
+const surfaces=buildSurfaces(model,tree.generations);
+const sight=sightlines(surfaces);
+const view={...allowedView(tree,7),...viewport,right:1280,top:110,bottom:710};
+assert.ok(Math.abs(tree.sectors.reduce((n,s)=>n+s.span,0)-turn)<1e-8);
+const assigned=new Set();
+for (const [i,sector] of tree.sectors.entries()) {
+    const branch=familyBranch(tree,sector.person);
+    assert.equal(facing(tree,sector.yaw),i);
+    assert.equal(facing(tree,sector.yaw+turn),i);
+    assert.equal(exposure(tree,sector.person,sector.yaw).label,1);
+    const local=branchDepth(branch,projection({...initial,yaw:sector.yaw+Math.PI},view));
+    assert.ok([...branch.members].some(p=>local(p).label===1));
+    for (const p of branch.members) {
+        assert.ok(!assigned.has(p),p.id+' appears in multiple families');
+        assigned.add(p);
+        assert.equal(p.branch,i);
+        assert.ok(Math.abs(angleDelta(bearing(p),sector.yaw))<=sector.span/2);
+        const back=exposure(tree,p,sector.yaw+Math.PI);
+        assert.equal(back.pin,0);
+        assert.equal(back.label,0);
+    }
+    for (const b of tree.branches) assert.equal(branch.branches.has(b),b.sector===i);
+}
+assert.equal(assigned.size,tree.people.length-1);
+assert.equal(familyBranch(tree,get('c211')).root,get('c210'));
+assert.ok(familyBranch(tree,get('c778')).members.has(get('c825')));
+
+// A point behind the trunk is hidden even when there's no other label.
+assert.equal(sight.visible(lens.eye,{x:0,y:77,z:-400},view,null),false);
+assert.equal(sight.visible(lens.eye,{x:0,y:77,z:350},view,null),true);
+let blocked=0;
+for (const p of tree.people) {
+    if (exposure(tree,p,initial.yaw).label && !sight.visible(lens.eye,p.pos,view,p)) blocked++;
+    const route=[tree.root,...rootPath(tree,p).map(s=>s.person)];
+    const tablet={...view,unit:0.70,radial:0.65,right:438,cx:219,top:135,bottom:912,cy:523.5};
+    const household=p.edges.map(e=>e.person);
+    const target=frame(tree,tablet,sight,route,[p,...route],[],initial.yaw,household);
+    const shot=projection(target,tablet);
+    const projected=shot.project(p.pos);
+    assert.ok(projected.x>0 && projected.x<tablet.right && projected.y>tablet.top && projected.y<tablet.bottom,
+        p.id+' hidden by the profile panel or header');
+    assert.ok(exposure(tree,p,target.yaw).label>0.4,p.id+' faces away after selection');
+    assert.ok(sight.visible(shot.eye,p.pos,tablet,p),p.id+' obstructed after selection');
+    if (p!==tree.root) assert.equal(facing(tree,target.yaw),p.branch,p.id+' wrong branch after search');
+}
+assert.ok(blocked>0,'The canopy should obscure some forward-facing markers');
 const first = lens.project(get('c319').pos);
 const rotated = projection({...camera,yaw:0.8},viewport).project(get('c319').pos);
 assert.notEqual(first.depth,rotated.depth);

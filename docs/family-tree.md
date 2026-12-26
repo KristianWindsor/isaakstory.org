@@ -24,10 +24,20 @@ The numeric part of a `c` ID locates a line in the original transcription. Suffi
 
 The first ID in `line` is the root. The remaining IDs follow Karl’s branch to Allegra. The tree presents Michael Andreas Isaak as one person. His profile retains the differing accounts of Johann Michel and Andreas. The five links upward from this root are tentative.
 
-The [layout](../website/family-tree/js/layout.js) gives each generation a fixed height. The five main limbs occupy sectors around the trunk. Siblings share a branch and their placement is deterministic. Any overlapping branches in a particular view can be separated by rotating. Use the count below the title to limit visible generations. Reset view restores them all.
+## Turning and focusing the tree
 
-[Wood geometry](../website/family-tree/js/wood.js) follows the same paths as the relationship graph. Additional forks, roots and leaves are decorative. The [WebGL renderer](../website/family-tree/js/mesh.js) uses the existing Three.js module and [procedural bark](../website/family-tree/js/bark.js). The leaf button changes the material without moving anyone. A [Canvas renderer](../website/family-tree/js/paint.js) uses the same positions when WebGL 2 is unavailable.
+Drag sideways to spin the tree on its vertical axis. A quick drag coasts briefly. The arrows beside the current branch name turn to the next of the five families. Hold Shift or choose the pan tool to move across the tree. Zoom with the wheel, pinch gesture or + and − buttons.
 
-Selecting a person lights their route from the root. For a spouse the last step is a marriage. A dotted path through an omitted parent spans two generations. The [pulse](../website/family-tree/js/trail.js) moves along the highlighted route twice and stays off when the browser requests reduced motion.
+The branch name opens a focused view. Double-click a limb, double-tap a name or use **Focus on this branch** in a profile to isolate a smaller family. A person without descendants opens the nearest parent’s branch. **Browse** lists the whole group by generation, including people on the far side. **Whole tree** returns to the overview. Search still covers all families and leaves focus mode when necessary.
 
-Run `scripts/check.sh` after changes. The [tree tests](../scripts/check-family-tree.mjs) cover the publication cutoff, reachability, heights, radial distribution, roots, routes and geometry. Check rotation, pan, pinch, labels, the two materials and path highlighting on desktop and phone layouts after changing rendering code.
+Selecting a person turns the relevant branch toward the viewer. The camera considers sight lines to the person and their immediate family while framing the route from the root. For a spouse the final step is a marriage. The [pulse](../website/family-tree/js/trail.js) follows the visible sections twice. Reduced motion skips the pulse, glide and camera animation. When two relatives are on opposite sides of the trunk, use **Turn toward** in the connection panel to change sides. The panel lists every step even when the tree hides part of the route.
+
+## How visibility works
+
+The [layout](../website/family-tree/js/layout.js) assigns each generation a fixed height and divides the circumference among the five branches. Each gets a minimum span and a share of the remaining angle based on family size. The camera uses perspective, so relatives at the same height can appear a little higher or lower on screen. The generation guides follow the visible groups.
+
+The [wood and leaves](../website/family-tree/js/wood.js) share their positions with the family graph. Decorative twigs do not add generations. The [WebGL renderer](../website/family-tree/js/mesh.js) uses the existing Three.js module and [procedural bark](../website/family-tree/js/bark.js). Turning the tree changes illumination. The wood stays opaque. The leaf button switches between blue and natural bark. The [Canvas fallback](../website/family-tree/js/paint.js) uses simpler shading and approximate depth ordering.
+
+The [sight-line test](../website/family-tree/js/sight.js) intersects the camera ray with the model triangles. A marker may sit on its own fork. Intervening branches and foliage block the marker, label and click target. The [view rules](../website/family-tree/js/branches.js) show names on the near side of the current family, dots in the middle distance and neither at the back. The same visibility checks apply after a search.
+
+Run `scripts/check.sh` after changes. The [tree tests](../scripts/check-family-tree.mjs) cover the publication cutoff, reachability, heights, sector boundaries, occlusion and the viewing angle for every person. Check both renderers, a complete turn, touch controls, branch isolation and search on desktop and phone layouts after changing the camera or geometry.

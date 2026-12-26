@@ -1,6 +1,8 @@
 // Y is up. Positions belong to the tree, never to a particular camera view.
 export const clamp = (v,lo,hi) => Math.min(hi,Math.max(lo,v));
-export const initial = {x:0, y:500, z:0, yaw:0.35, pitch:0, zoom:1};
+export const initial = {pan:0, lift:0, yaw:0, zoom:1};
+export const eyeHeight=500;
+export const distance=4300;
 export const turn = Math.PI*2;
 export const levelHeight = generation => 205 + (generation-1)*129;
 
@@ -19,26 +21,29 @@ export function blend(a,b,t) {
     return {x:a.x+(b.x-a.x)*t, y:a.y+(b.y-a.y)*t, z:a.z+(b.z-a.z)*t};
 }
 
-// Compute the two axes of an orthographic camera. Wood, labels, picking,
-// panning and pointer-anchored zoom all use this same frame.
+export function angleDelta(to,from) {
+    return Math.atan2(Math.sin(to-from),Math.cos(to-from));
+}
+
+// The eye travels on a horizontal circle around the trunk. Off-axis framing
+// keeps the verticals upright and the point under the pointer fixed at zoom.
 export function projection(camera,{cx,cy,unit,radial=1}) {
-    const {yaw,pitch,zoom,x,y,z} = camera;
-    const c = Math.cos(yaw), s = Math.sin(yaw), a = Math.cos(pitch), b = Math.sin(pitch);
-    const scale = unit*zoom;
+    const {pan,lift,yaw,zoom}=camera;
+    const c=Math.cos(yaw), s=Math.sin(yaw);
+    const scale=unit*zoom;
+    const ox=cx-pan*scale, oy=cy+lift*scale;
     return {
-        cx,cy,scale,radial,
-        eye:{x:s*a,y:b,z:c*a},
+        ox,oy,scale,radial,yaw,
+        eye:{x:distance*s/radial,y:eyeHeight,z:distance*c/radial},
         project(pos) {
-            const dx = (pos.x-x)*radial, dy = pos.y-y, dz = (pos.z-z)*radial;
-            const horizontal = dz*c+dx*s;
-            const depth = dy*b+horizontal*a;
-            return {x:cx+(dx*c-dz*s)*scale, y:cy-(dy*a-horizontal*b)*scale,
-                depth,perspective:clamp(1+depth/1350,0.5,1.55)};
+            const depth=(pos.z*c+pos.x*s)*radial;
+            const perspective=distance/(distance-depth);
+            return {x:ox+(pos.x*c-pos.z*s)*radial*scale*perspective,
+                y:oy-(pos.y-eyeHeight)*scale*perspective,depth,perspective};
         },
         move(dx,dy) {
-            camera.x += (dx*c+dy*b*s)/(scale*radial);
-            camera.y -= dy*a/scale;
-            camera.z += (-dx*s+dy*b*c)/(scale*radial);
+            camera.pan+=dx/scale;
+            camera.lift-=dy/scale;
         }
     };
 }
@@ -50,61 +55,60 @@ function measure(p) {
     return p.mass;
 }
 
-// The five chart branches depart around the bole. Long limbs have room
-// to expand into the upper crown above the two shorter, lower limbs.
-// Each row gives the takeoff angle, radius and span in degrees.
-const primary = [
-    [172,200,105],
-    [251,121,143],
-    [29,177,157],
-    [111,182,63],
-    [321,207,68]
-];
+// Reserve a readable minimum angle for each of the five sons. Larger
+// families share the remaining circumference according to their size.
+const colors=['#67def6','#69adff','#919dff','#8de5d9','#b09cff'];
+export function sectors(root) {
+    const total=root.limbs.reduce((n,p)=>n+Math.sqrt(p.mass),0);
+    const widths=root.limbs.map(p=>turn*(0.62/root.limbs.length+0.38*Math.sqrt(p.mass)/total));
+    const first=root.limbs.findIndex(p=>p.direct);
+    let start=-widths.slice(0,first).reduce((a,b)=>a+b,0)-widths[first]/2;
+    return root.limbs.map((person,i)=>{
+        const span=widths[i];
+        const sector={person,span,yaw:start+span/2,color:colors[i%colors.length]};
+        start+=span;
+        return sector;
+    });
+}
+
+export function facing(tree,yaw) {
+    return tree.sectors.findIndex(s=>Math.abs(angleDelta(yaw,s.yaw))<=s.span/2+1e-8);
+}
 
 function grow(parent,angle,span,placed,random) {
-    const weight = p=>Math.pow(p.mass,0.61);
-    const total = parent.limbs.reduce((n,c)=>n+weight(c),0);
-    let left = angle-span/2;
+    const weight=p=>Math.pow(p.mass,0.62);
+    const total=parent.limbs.reduce((n,p)=>n+weight(p),0);
+    const reach=Math.hypot(parent.pos.x,parent.pos.z);
+    let left=angle-span/2;
     for (const [i,p] of parent.limbs.entries()) {
-        const arc = span*weight(p)/total;
-        const azimuth = left+arc/2;
-        left += arc;
-        const g = p.generation;
-        p.branch = g===2 ? i : parent.branch;
+        const arc=span*weight(p)/total;
+        const center=left+arc/2;
+        left+=arc;
+        p.branch=parent.branch;
+        const g=p.generation;
         const y=levelHeight(g);
-        if (g===2) {
-            const [degrees,radius] = primary[i];
-            p.pos = polar(degrees*turn/360,radius,y);
-        } else {
-            // Vary radial reach and angle within the family sector. Prefer space in
-            // the volume, using the first view only as a secondary tie breaker.
-            const reach = Math.hypot(parent.pos.x,parent.pos.z);
-            let best = -Infinity;
-            for (let k=0;k<36;k++) {
-                const theta = azimuth+(random()-0.5)*0.42;
-                const drift = (random()-0.5)*(p.mass>4 ? 145 : 270);
-                const upright = Math.sin(angle+2.4*i)<-0.68;
-                const extension = upright ? -reach*0.19 : g===3 ? 136 : g===4 ? 125 : 73;
-                const r = clamp(reach+drift+extension,52,700);
-                const pos = polar(theta,r,y);
-                let space = p.mass>4 ? 105*105 : 61*61;
-                for (const q of placed) {
-                    const dx=pos.x-q.x, dy=pos.y-q.y, dz=pos.z-q.z;
-                    const screenX=dx*Math.cos(initial.yaw)-dz*Math.sin(initial.yaw);
-                    space = Math.min(space,dx*dx+dy*dy+dz*dz,
-                        3*(screenX*screenX+dy*dy));
-                }
-                const score = Math.sqrt(space)-0.02*Math.abs(drift)-4*Math.abs(theta-azimuth);
-                if (score>best) {
-                    p.pos = pos;
-                    best = score;
-                }
+        const upright=Math.sin(angle+2.4*i)<-0.68;
+        const extension=upright ? -reach*0.22 : g===3 ? 148 : g===4 ? 145 : 100;
+        let best=-Infinity;
+        for (let k=0;k<36;k++) {
+            const theta=center+(random()-0.5)*arc*0.64;
+            const drift=(random()-0.5)*(p.mass>4 ? 180 : 360);
+            const r=clamp(reach+drift+extension,95,760);
+            const pos=polar(Math.PI/2-theta,r,y);
+            let space=p.mass>4 ? 105**2 : 72**2;
+            for (const q of placed) {
+                if (q.y!==y) continue;
+                const dx=pos.x-q.x, dz=pos.z-q.z;
+                space=Math.min(space,dx*dx+dz*dz);
+            }
+            const score=Math.sqrt(space)-0.016*Math.abs(drift);
+            if (score>best) {
+                p.pos=pos;
+                best=score;
             }
         }
         placed.push(p.pos);
-        const direction = g===2 ? primary[i][0]*turn/360 : azimuth;
-        const sector = g===2 ? primary[i][2]*turn/360 : clamp(arc*1.12,0.28,1.98);
-        grow(p,direction,sector,placed,random);
+        grow(p,center,arc,placed,random);
     }
 }
 
@@ -161,25 +165,33 @@ function cluster(start,items,random,branches,parent) {
 
 export function layout(tree) {
     const {root} = tree;
-    root.pos = {x:22,y:levelHeight(1),z:12};
+    root.pos={x:0,y:levelHeight(1),z:0};
     measure(root);
-    const random = sequence(815);
-    const placed = [root.pos];
-    grow(root,0,turn,placed,random);
-    // Broaden the crown in both horizontal directions, including away
-    // from the opening camera. Never stretch it just in screen space.
-    for (const point of placed) {
-        point.x*=1.14;
-        point.z*=1.14;
-    }
+    tree.sectors=sectors(root);
+    const random=sequence(815);
+    const placed=[];
+    tree.sectors.forEach(({person,yaw,span},i)=>{
+        person.branch=i;
+        const r=190+Math.sqrt(person.mass)*3;
+        person.pos=polar(Math.PI/2-yaw,r,levelHeight(2));
+        placed.push(person.pos);
+        grow(person,yaw,span*0.97,placed,random);
+    });
     for (const p of tree.people) {
-        if (p.partner) continue;
-        const theta = Math.atan2(p.pos.z,p.pos.x);
+        if (!p.partners.length || p.partner) continue;
+        const sector=tree.sectors[p.branch];
+        const theta=angleDelta(Math.atan2(p.pos.x,p.pos.z),sector.yaw);
+        const r=Math.hypot(p.pos.x,p.pos.z);
         for (const [i,partner] of p.partners.entries()) {
-            const delta = polar(theta+(i ? -1 : 1)*Math.PI/2,50,0);
-            partner.pos = {x:p.pos.x+delta.x,y:p.pos.y+delta.y,z:p.pos.z+delta.z};
-            partner.mass = 1;
-            partner.branch = p.branch;
+            // Allow for the collar at a thick fork. Avoid letting a rounding
+            // difference at the centerline flip spouses across the branch.
+            const sign=(theta>1e-6 ? -1 : 1)*(i ? -1 : 1);
+            const clearance=Math.max(54,10*Math.sqrt(p.mass));
+            const delta=Math.min(clearance/r,sector.span*0.38);
+            const angle=clamp(theta+sign*delta,-sector.span*0.49,sector.span*0.49);
+            partner.pos=polar(Math.PI/2-sector.yaw-angle,r,p.pos.y);
+            partner.mass=1;
+            partner.branch=p.branch;
         }
     }
 
@@ -204,5 +216,9 @@ export function layout(tree) {
         branches.push({parent:a,child:b,edges,weight:1,level:b.generation,
             points:[a.pos,b.pos],partner:true});
     }
-    tree.branches = branches;
+    branches.forEach((b,i)=>{
+        b.slot=i+1;
+        b.sector=b.parent===root ? b.child.branch : b.parent.branch;
+    });
+    tree.branches=branches;
 }

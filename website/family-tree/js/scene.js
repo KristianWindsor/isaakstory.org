@@ -1,15 +1,17 @@
-import {clamp, layout, projection, initial, levelHeight, turn} from './layout.js';
+import {clamp, layout, projection, initial, levelHeight, eyeHeight, angleDelta, facing, turn} from './layout.js';
 import {sky, halo} from './sky.js';
 import {years, rootPath} from './family.js';
 import {energy,routePoints} from './trail.js';
 import {specimens} from './wood.js';
-import {createModel} from './mesh.js';
+import {createModel, buildSurfaces} from './mesh.js';
+import {sightlines} from './sight.js';
+import {allowedView, branchDepth, exposure, familyBranch, frame, illuminate} from './branches.js';
 import {paintModel} from './paint.js';
 
 const warm = '#ffce85', cold = '#aee5ee', pathColor = '#9fffe0';
 const goldGlow = halo('#ffc36b'), blueGlow = halo('#60dafa');
 
-export function scene(tree, onSelect) {
+export function scene(tree, onSelect, onBranch, onTurn) {
     layout(tree);
     const element = document.querySelector('#scene');
     const canvas = document.querySelector('#pins');
@@ -19,15 +21,19 @@ export function scene(tree, onSelect) {
     const pulseLayer = document.querySelector('#energy');
     const trail = energy(pulseLayer);
     const model = specimens(tree);
-    const renderer = createModel(wood,model,tree.generations) || paintModel(wood,model);
+    const surfaces=buildSurfaces(model,tree.generations);
+    const sight=sightlines(surfaces);
+    const tones=new Uint8Array(4*(tree.branches.length+1));
+    const renderer=createModel(wood,surfaces,tones) || paintModel(wood,model,tones);
     const labels = element.querySelector('#labels');
-    const controls = ['.brand','nav','.legend','.controls','#hint'].map(s=>document.querySelector(s));
+    const controls = ['.brand','nav','.legend','.controls','#hint','#branchBar'].map(s=>document.querySelector(s));
     const camera = {...initial};
     const events = new AbortController();
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
     let width, height, ratio, unit, radial, cx, cy, mobile;
     let lastGeneration = tree.generations, neon = true;
-    let animation, frame, selected, hover, route, active = new Set(), focus = new Set();
+    let animation, frameId, momentum, scope, savedCamera;
+    let selected, hover, route, active = new Set(), focus = new Set();
     let labelBoxes = [], visible = [], rotating = true;
 
     function viewport() {
@@ -36,10 +42,10 @@ export function scene(tree, onSelect) {
         const headerBottom = controls[0].getBoundingClientRect().bottom;
         const top = bounds.width ? Math.max(height<510 ? 55 : 94,headerBottom+9)
             : height<510 ? 55 : mobile ? 94 : 83;
-        const bottom = mobile && bounds.height ? bounds.top : height - (mobile ? 104 : height<510 ? 59 : 92);
+        const bottom = mobile && bounds.height ? bounds.top : height - (height<520 ? 68 : mobile ? 152 : 110);
         cx = right/2;
         cy = (top+bottom)/2;
-        return {right,bottom,top,cx,cy,unit,radial};
+        return {right,bottom,top,cx,cy,unit,radial,mobile,...allowedView(tree,lastGeneration,scope)};
     }
 
     function resize() {
@@ -51,7 +57,7 @@ export function scene(tree, onSelect) {
             layer.width=Math.ceil(width*ratio);
             layer.height=Math.ceil(height*ratio);
         }
-        const base = height-(mobile ? 198 : height<510 ? 114 : 175);
+        const base = height-(height<520 ? 125 : mobile ? 246 : 193);
         // Narrow the whole crown in both horizontal axes on a tall screen.
         // Its cross section stays round through a complete orbit.
         radial = clamp((width-24)/base*0.75,0.57,1.16);
@@ -62,21 +68,37 @@ export function scene(tree, onSelect) {
         space.getContext('2d').drawImage(sky(width,height,ratio),0,0);
         renderer.resize(width,height,ratio);
         if (route) fitRoute(false);
+        else if (scope) frameBranch(false);
         request();
     }
 
     // Draw only the annotations on top of the wood. The geometry, orbital
     // camera and projected positions remain identical with or without labels.
-    function annotate(branch,lens) {
+    function annotate(branch,lens,view,litPoints) {
         const {edges,partner,main,uncertain,gap} = branch;
         const hot = route && edges.some(e=>route.edges.has(e));
         const lit = edges.some(e=>e.a===selected || e.b===selected || e.a===hover || e.b===hover);
         if (!hot && !lit && !main && !uncertain && !gap && !partner) return;
         if (partner && !lit && !hot && camera.zoom<1.35) return;
-        const path = branch.points.map(lens.project);
+        const bearing=tree.sectors[branch.sector].yaw;
+        if (!scope && Math.cos(camera.yaw-bearing)<0 && !hot) return;
         ctx.globalAlpha = hot || lit ? 1 : route || selected ? 0.15 : main ? 0.87 : 0.65;
         ctx.beginPath();
-        for (const p of path) ctx.lineTo(p.x,p.y);
+        let connected=false;
+        for (const pos of branch.points) {
+            const endpoint=pos===branch.parent.pos ? branch.parent :
+                pos===branch.child?.pos ? branch.child : null;
+            const front=scope || pos===tree.root.pos || pos.z*Math.cos(camera.yaw)+pos.x*Math.sin(camera.yaw)>0;
+            if (!front || !sight.visible(lens.eye,pos,view,endpoint,branch)) {
+                connected=false;
+                continue;
+            }
+            if (hot) litPoints.add(pos);
+            const p=lens.project(pos);
+            if (connected) ctx.lineTo(p.x,p.y);
+            else ctx.moveTo(p.x,p.y);
+            connected=true;
+        }
         if (gap) ctx.setLineDash([1,6]);
         else if (uncertain) ctx.setLineDash([4,5]);
         ctx.strokeStyle = '#0a0e18aa';
@@ -92,12 +114,13 @@ export function scene(tree, onSelect) {
         const {x,y,perspective} = p.screen;
         const hot = active.has(p);
         const lit = p===hover || p===selected || hot;
-        const ink = hot ? pathColor : p.direct ? warm : p.partner ? '#e1bdfa' : cold;
+        const ink = hot ? pathColor : p.direct ? warm : p.partner ? '#e1bdfa' : tree.sectors[p.branch].color;
         const near = focus.has(p);
         const visible = marked || lit || near;
         const r = visible ? 3.1 : clamp(1.7*perspective*Math.sqrt(camera.zoom),1.1,3);
         ctx.globalAlpha = lit || near ? 1 : route || selected ? 0.19 : visible ? 1 :
             clamp((camera.zoom-0.18)*0.56*perspective,0.26,0.87);
+        ctx.globalAlpha*=p.screen.pin;
         if (visible) ctx.drawImage(p.direct ? goldGlow : blueGlow,x-13,y-13,26,26);
         ctx.fillStyle = ink;
         ctx.strokeStyle = '#081520';
@@ -116,22 +139,23 @@ export function scene(tree, onSelect) {
 
     function label(p,view,used,reveal=false) {
         const {x,y,perspective} = p.screen;
+        if (p.screen.label<0.08) return;
         const priority = p===selected || active.has(p);
         const relative = focus.has(p);
         const detail = camera.zoom*perspective;
         if (!priority && !relative && !reveal) {
             if (route || (selected && detail<4)) return;
-            const threshold = (p.generation<=2 && !p.partner) || p.direct || p.mass>=9 || p.generation===tree.generations ? 0.44 :
+            const early=p===tree.root || tree.sectors[p.branch].person.mass<=4;
+            const threshold = early || (p.generation<=2 && !p.partner) || p.direct || p.mass>=9 || p.generation===tree.generations ? 0.44 :
                 p.generation===lastGeneration && lastGeneration<tree.generations ? 0.65 :
                 p.partner ? 1.52 : p.mass>1 ? 1.26 : 2.15;
-            if (detail<threshold) return;
+            if (!scope && detail<threshold) return;
         }
         const size = mobile || height<510 ? 14 : 15;
         const compact = (camera.zoom<1.5 || lastGeneration===2) && !priority && !relative && !reveal;
         const name = compact && p.generation>1 ? p.name.replace(/ Isaak(?= Jr\.| Sr\.|$)/,'') : p.name;
-        const tilted = Math.abs(camera.pitch)>0.12;
-        const subtitle = tilted ? 'Gen '+p.generation :
-            compact || height<460 || (route && mobile) ? '' : years(p);
+        const repeated=visible.some(q=>q!==p && q.screen.label>0.4 && q.name===p.name);
+        const subtitle = (compact && !repeated) || height<460 || (route && mobile) ? '' : years(p);
         ctx.font = size+'px Georgia, serif';
         const w = Math.ceil(Math.max(ctx.measureText(name).width,subtitle.length*6.35))+14;
         const h = size+(subtitle ? 24 : 10);
@@ -144,7 +168,7 @@ export function scene(tree, onSelect) {
         if (priority || relative || reveal || p.mass>8 || p.generation===2) {
             for (const dy of [-h,h]) choices.push(side(left,dy),side(!left,dy));
         }
-        if (priority && p===tree.root) {
+        if (priority) {
             choices.push([clamp(x-w/2,8,view.right-w-8),y+11,'below']);
         }
         const floor = mobile && !document.querySelector('#panel').hidden ? view.bottom-2 : height-10;
@@ -170,6 +194,7 @@ export function scene(tree, onSelect) {
         line.hidden=!subtitle;
         button.className='label '+sideName+(p.direct ? ' line' : '')+(priority ? ' bright' : '')+(active.has(p) ? ' traced' : '');
         button.style.cssText='transform:translate('+Math.round(l)+'px,'+Math.round(t)+'px);font-size:'+size+'px;width:'+w+'px;height:'+h+'px';
+        button.style.opacity=p.screen.label;
         if (!button.parentNode) labels.append(button);
         labelBoxes.push({p,l,t,w,h});
         used.add(button);
@@ -179,19 +204,24 @@ export function scene(tree, onSelect) {
         const g=guides.getContext('2d');
         g.setTransform(ratio,0,0,ratio,0,0);
         g.clearRect(0,0,width,height);
-        if (Math.abs(camera.pitch)>0.12) return;
+
         const inset=mobile ? 7 : 22;
         const edge=mobile ? 39 : 84;
         g.font=(mobile ? '10px' : '11px')+' system-ui,sans-serif';
         g.textBaseline='middle';
         for (let i=1;i<=lastGeneration;i++) {
-            const y=lens.project({x:camera.x,y:levelHeight(i),z:camera.z}).y;
+            const members=visible.filter(p=>p.generation===i && p.screen.label>0.1);
+            const important=members.filter(p=>active.has(p));
+            const anchors=important.length ? important : members;
+            if (scope && !anchors.length) continue;
+            const y=anchors.length ? anchors.reduce((sum,p)=>sum+p.screen.y,0)/anchors.length :
+                lens.project({x:0,y:levelHeight(i),z:0}).y;
             if (y<view.top || y>view.bottom) continue;
             const right=view.blocks.some(b=>b.width && b.left<edge && y>=b.top-5 && y<=b.bottom+5);
             if (right && view.blocks.some(b=>b.width && b.right>view.right-edge && y>=b.top-9 && y<=b.bottom+9)) continue;
             const x=right ? view.right-edge : 0;
-            const bright=Array.from(active).some(p=>p.generation===i);
-            g.globalAlpha=clamp(1-Math.abs(camera.pitch)*2.2,0,1);
+            const bright=important.length>0;
+            g.globalAlpha=1;
             g.fillStyle=bright ? pathColor : '#96bbd0';
             g.fillText((mobile ? 'G' : 'GEN  ')+i,x+(right ? 0 : inset),y);
             g.beginPath();
@@ -207,42 +237,53 @@ export function scene(tree, onSelect) {
 
     function draw() {
         const view=viewport();
+        const lens=projection(camera,view);
+        const sector=tree.sectors[facing(tree,camera.yaw)];
+        onTurn(sector,scope);
         view.blocks=controls.map(c=>c.getBoundingClientRect());
         if (document.querySelector('#generations').open) view.blocks.push(document.querySelector('.generationPicker').getBoundingClientRect());
-        const lens=projection(camera,view);
-        wood.style.opacity=route ? (selected ? 0.60 : 0.35) : 1;
-        renderer.draw(camera,lens,width,height,lastGeneration,neon);
-        tiers(lens,view);
-        if (route?.trail) trail.project(route.trail,lens,ratio);
+        illuminate(tree,lens,view,scope,route,focus,neon,tones);
+        renderer.draw(lens,width,height,lastGeneration,neon);
         ctx.setTransform(ratio,0,0,ratio,0,0);
         ctx.clearRect(0,0,width,height);
         visible=[];
+        const local=scope && !route && branchDepth(scope,lens);
         for (const p of tree.people) {
-            if (p.generation>lastGeneration) continue;
+            if (p.generation>lastGeneration || (scope && !scope.members.has(p))) continue;
             const s=p.screen=lens.project(p.pos);
-            if (s.x<-15 || s.x>view.right+15 || s.y<-15 || s.y>height+15) continue;
+            if (s.x<0 || s.x>view.right || s.y<0 || s.y>height) continue;
+            const zone=local ? local(p) : exposure(tree,p,camera.yaw);
+            // No exceptions for a search result, hovered label, or direct
+            // ancestor. Only these visible points can participate in picking.
+            if (!zone.pin || !sight.visible(lens.eye,p.pos,view,p)) continue;
+            s.pin=zone.pin;
+            s.label=zone.label;
             visible.push(p);
-            // Follow the bulk of each branch and show closer names first.
-            // The lineage receives color, never a larger font or marker.
             s.rank = p===selected ? 120 : active.has(p) ? (p===tree.root ? 110 : 100) : focus.has(p) ? 80 :
-                (p===tree.root ? 21 : p.generation===2 && !p.partner ? 11 : p.direct ? 11 : p.generation===tree.generations ? 9 : 0)
-                + Math.log(p.mass+1)*2 + s.perspective*3 - Math.hypot(s.x-cx,s.y-cy)/200;
+                (p===tree.root ? 21 : p.generation===2 && !p.partner ? 11 : p.direct ? 9 : 0)
+                + Math.log(p.mass+1)*2 + zone.label*5 + s.depth/160 - Math.hypot(s.x-cx,s.y-cy)/200;
         }
+        tiers(lens,view);
+        if (!visible.includes(hover)) hover=null;
         ctx.lineCap='round';
-        for (const b of tree.branches) if (b.level<=lastGeneration) annotate(b,lens);
+        const litPoints=new Set();
+        for (const b of tree.branches) {
+            if (b.level<=lastGeneration && view.allowed(b)) annotate(b,lens,view,litPoints);
+        }
+        if (route?.trail) trail.project(route.trail,lens,ratio,litPoints);
         visible.sort((a,b)=>b.screen.rank-a.screen.rank);
         labelBoxes=[];
         const used=new Set();
-        const maxLabels = (mobile ? 11 : 18)*Math.min(2,camera.zoom);
+        const maxLabels = (mobile ? 9 : 15)*Math.min(1.7,scope ? Math.max(1,camera.zoom/1.65) : camera.zoom);
         for (const p of visible) {
             if (used.size>=maxLabels && !active.has(p)) break;
             label(p,view,used);
         }
-        if (hover && visible.includes(hover) && !used.has(hover.label)) label(hover,view,used,true);
+        if (hover && !used.has(hover.label)) label(hover,view,used,true);
         for (const old of Array.from(labels.children)) if (!used.has(old)) old.remove();
-        ctx.globalAlpha=0.65;
         ctx.lineWidth=1;
         for (const {p,l,t,w,h} of labelBoxes) {
+            ctx.globalAlpha=0.65*p.screen.label;
             ctx.strokeStyle=p.direct ? warm : cold;
             ctx.beginPath();
             ctx.moveTo(p.screen.x,p.screen.y);
@@ -253,135 +294,201 @@ export function scene(tree, onSelect) {
     }
 
     function request() {
-        if (!frame) frame = requestAnimationFrame(tick);
+        if (!frameId) frameId=requestAnimationFrame(tick);
     }
     function tick(now) {
-        frame = null;
+        frameId=null;
         if (animation) {
-            const {start,from,to,duration} = animation;
-            const t = clamp((now-start)/duration,0,1);
-            const eased = t*t*(3-2*t);
-            for (const key in camera) camera[key] = from[key]+(to[key]-from[key])*eased;
-            // Pull back on long journeys before settling on the new branch.
-            camera.zoom /= 1+Math.sin(Math.PI*eased)*Math.min(2,Math.hypot(to.x-from.x,to.y-from.y)/400);
+            const {start,from,to,duration,arrive}=animation;
+            const t=clamp((now-start)/duration,0,1);
+            for (const key in camera) {
+                // Turn the selected branch forward before moving in.
+                const u=key==='yaw' ? Math.min(1,t*1.22) : t;
+                camera[key]=from[key]+(to[key]-from[key])*u*u*(3-2*u);
+            }
             if (t<1) request();
-            else animation = null;
+            else {
+                animation=null;
+                arrive?.();
+            }
+        } else if (momentum) {
+            const dt=clamp(now-momentum.time,0,60);
+            momentum.time=now;
+            spin(momentum.speed*dt);
+            momentum.speed*=Math.exp(-dt/185);
+            if (Math.abs(momentum.speed)>0.00006 && !reduceMotion.matches) request();
+            else momentum=null;
         }
         draw();
     }
-    function fly(to, animate=true) {
-        hover = null;
-        animation = null;
-        if (!animate || reduceMotion.matches) Object.assign(camera,to);
-        else {
-            camera.yaw = to.yaw+(camera.yaw-to.yaw)%turn;
-            if (Math.abs(camera.yaw-to.yaw)>Math.PI) camera.yaw -= Math.sign(camera.yaw-to.yaw)*turn;
-            animation = {start:performance.now(),duration:630,from:{...camera},to};
+    function stop() {
+        animation=momentum=hover=null;
+    }
+    function fly(to,animate=true,arrive) {
+        stop();
+        if (!animate || reduceMotion.matches) {
+            Object.assign(camera,to);
+            arrive?.();
+        } else {
+            const delta=angleDelta(to.yaw,camera.yaw);
+            camera.yaw=to.yaw-delta;
+            animation={start:performance.now(),duration:540+Math.abs(delta)*140,from:{...camera},to,arrive};
         }
         request();
     }
-    function focusOn(p, animate=true) {
+
+    function clearSelection() {
         trail.clear();
-        selected=p;
+        selected=route=null;
+        if (animation) animation.arrive=null;
         active.clear();
         focus.clear();
-        route=null;
+    }
+
+    function fitRoute(animate=true) {
+        const people=[...active];
+        const points=tree.branches.filter(b=>b.edges.some(e=>route.edges.has(e))).flatMap(b=>b.points);
+        const targets=selected ? [selected,...focus,...people] : [people[0],people.at(-1),...people];
+        const household=selected ? selected.edges.map(e=>e.person).filter(p=>!scope || scope.members.has(p)) : [];
+        const target=frame(tree,viewport(),sight,people,[...new Set(targets)],points,camera.yaw,household,!selected);
+        fly(target,animate,()=>{
+            if (route?.trail) trail.play();
+        });
+    }
+
+    function focusOn(p,animate=true) {
+        clearSelection();
         if (!p) {
             request();
             return;
         }
+        if (scope && !scope.members.has(p)) setScope(null);
+        selected=p;
+        focus=new Set(p.edges.map(e=>e.person));
+        for (const parent of p.parents) for (const sibling of parent.children) focus.add(sibling);
+        focus.delete(p);
         const steps=rootPath(tree,p);
         active=new Set([tree.root,...steps.map(step=>step.person)]);
+        if (scope) {
+            active=new Set([...active].filter(q=>scope.members.has(q)));
+            focus=new Set([...focus].filter(q=>scope.members.has(q)));
+        }
         if (!steps.length) {
-            focus=new Set(p.children);
-            fly({...initial,...p.pos,zoom:1.75},animate);
+            const group=[p,...p.children];
+            fly(frame(tree,viewport(),sight,group,group,[],camera.yaw),animate);
             return;
         }
         route={edges:new Set(steps.map(s=>s.edge)),trail:routePoints(tree,steps)};
         fitRoute(animate);
-        trail.play();
     }
-    function fitRoute(animate=true) {
-        const view=viewport();
-        const {top,bottom,right}=view;
-        const points=Array.from(active,p=>p.pos);
-        const path=tree.branches.filter(b=>b.edges.some(e=>route.edges.has(e))).flatMap(b=>b.points);
-        let best, bestScore=-Infinity;
-        // Pick an angle where the highlighted relatives separate. Include
-        // the wood between them so bends never run outside the frame.
-        for (let i=-8;i<8;i++) {
-            const target={...initial,yaw:camera.yaw+i*turn/16,pitch:0};
-            const lens=projection(target,view);
-            const dots=points.map(lens.project);
-            const bounds=dots.concat(path.map(lens.project));
-            const xs=bounds.map(p=>p.x), ys=bounds.map(p=>p.y);
-            const l=Math.min(...xs), r=Math.max(...xs), t=Math.min(...ys), b=Math.max(...ys);
-            const verticalRoom=Math.max(25,bottom-top-72);
-            // Leave a gutter beside the generation numbers on the left.
-            const gutter=mobile ? 24 : 80;
-            const zoom=clamp(Math.min((right-100-gutter)/(r-l+1),verticalRoom/(b-t+1)),0.06,4);
-            let spacing=98;
-            for (const a of dots) for (const b of dots) {
-                if (a!==b) spacing=Math.min(spacing,Math.hypot(a.x-b.x,a.y-b.y)*zoom);
-            }
-            const score=spacing+zoom-1.5*Math.abs(i);
-            if (score>bestScore) {
-                lens.move((l+r)/2-cx-gutter/2,(t+b)/2-cy+6);
-                bestScore=score;
-                best={...target,zoom};
-            }
-        }
-        fly(best,animate);
-    }
-
-    function trace(people,edges, animate=true) {
-        trail.clear();
-        selected = null;
-        focus.clear();
-        active = new Set(people);
-        route = {edges:new Set(edges)};
+    function trace(people,edges,animate=true) {
+        clearSelection();
+        if (scope && people.some(p=>!scope.members.has(p))) setScope(null);
+        active=new Set(people);
+        route={edges:new Set(edges)};
         fitRoute(animate);
     }
+
+    function setScope(next) {
+        if (next && !scope) savedCamera={...initial,yaw:camera.yaw};
+        scope=next;
+        onTurn(tree.sectors[facing(tree,camera.yaw)],scope);
+    }
+    function frameBranch(animate=true) {
+        const people=[...scope.members].filter(p=>p.generation<=lastGeneration);
+        const points=[scope.root.pos,...people.map(p=>p.pos)];
+        const target=frame(tree,viewport(),sight,people,[scope.root,...scope.root.limbs],points,camera.yaw);
+        fly(target,animate);
+    }
+    function isolate(p) {
+        const family=familyBranch(tree,p);
+        if (!family) return;
+        clearSelection();
+        setScope(family);
+        frameBranch();
+    }
+    function whole() {
+        clearSelection();
+        setScope(null);
+        fly(savedCamera || initial);
+    }
+    function adjacent(direction) {
+        clearSelection();
+        const i=facing(tree,animation?.to.yaw ?? camera.yaw);
+        const sector=tree.sectors[(i+direction+tree.sectors.length)%tree.sectors.length];
+        fly({...initial,yaw:sector.yaw});
+    }
+
     function pick(x,y) {
-        const box = labelBoxes.find(b=>x>=b.l && x<=b.l+b.w && y>=b.t && y<=b.t+b.h);
+        const box=labelBoxes.find(b=>x>=b.l && x<=b.l+b.w && y>=b.t && y<=b.t+b.h);
         if (box) return box.p;
-        let limit = mobile ? 19 : 13, best = null;
+        let limit=mobile ? 19 : 13, best=null;
         for (const p of visible) {
-            const distance = Math.hypot(x-p.screen.x,y-p.screen.y);
+            if (p.screen.pin<0.1) continue;
+            const distance=Math.hypot(x-p.screen.x,y-p.screen.y);
             if (distance<limit) {
-                limit = distance;
-                best = p;
+                limit=distance;
+                best=p;
             }
         }
         return best;
     }
+    function pickBranch(x,y) {
+        const view=viewport();
+        const lens=projection(camera,view);
+        const point={x:(x-lens.ox)/lens.scale, y:eyeHeight-(y-lens.oy)/lens.scale,z:0};
+        const c=Math.cos(camera.yaw),s=Math.sin(camera.yaw);
+        const hit=sight.first(lens.eye,{x:point.x*c/radial,y:point.y,z:-point.x*s/radial},view,true);
+        const b=hit?.owner;
+        if (!b) return null;
+        const p=b.child || b.parent;
+        if (scope && !scope.members.has(p)) return null;
+        const zone=scope ? branchDepth(scope,lens)(p) : exposure(tree,p,camera.yaw);
+        return zone.pin>0.1 ? p : null;
+    }
     function zoom(factor,x=cx,y=cy) {
-        animation = hover = null;
-        const before = camera.zoom;
-        camera.zoom = clamp(before*factor,0.15,48);
-        const change = camera.zoom/before-1;
+        stop();
+        const before=camera.zoom;
+        camera.zoom=clamp(before*factor,0.15,48);
+        const change=camera.zoom/before-1;
         projection(camera,viewport()).move((x-cx)*change,(y-cy)*change);
         request();
     }
+    function spin(delta) {
+        const before=scope && projection(camera,viewport());
+        camera.yaw+=delta;
+        if (scope) {
+            const after=projection(camera,viewport());
+            const a=before.project(scope.center), b=after.project(scope.center);
+            after.move(b.x-a.x,b.y-a.y);
+        }
+    }
     function drag(dx,dy,orbit) {
-        animation = hover = null;
-        if (orbit) {
-            camera.yaw += dx*0.006;
-            camera.pitch = clamp(camera.pitch-dy*0.004,-1.42,1.42);
-        } else projection(camera,viewport()).move(-dx,-dy);
+        stop();
+        if (orbit) spin(-dx*0.006);
+        else projection(camera,viewport()).move(-dx,-dy);
         request();
     }
 
     const pointers = new Map();
-    let tap;
+    let tap, lastTap, speed=0;
     const listen = (where,type,fn) => where.addEventListener(type,fn,{signal:events.signal,passive:false});
     const distance = () => {
         const [a,b] = pointers.values();
         return Math.max(1,Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY));
     };
+    listen(document,'pointerdown',e=>{
+        if (lastTap && !element.contains(e.target)) {
+            clearTimeout(lastTap.timer);
+            lastTap=null;
+        }
+    });
     listen(element,'pointerdown',e=>{
+        stop();
+        speed=0;
         element.setPointerCapture(e.pointerId);
         pointers.set(e.pointerId,e);
+        if (pointers.size>1) {clearTimeout(lastTap?.timer);lastTap=null;}
         tap = pointers.size===1 ? e : null;
         element.classList.add('moving');
     });
@@ -399,6 +506,8 @@ export function scene(tree, onSelect) {
         }
         if (tap && Math.hypot(e.clientX-tap.clientX,e.clientY-tap.clientY)<5) return;
         tap = null;
+        clearTimeout(lastTap?.timer);
+        lastTap=null;
         const dx = e.clientX-old.clientX, dy = e.clientY-old.clientY;
         if (pointers.size===2) {
             const before = distance();
@@ -408,17 +517,37 @@ export function scene(tree, onSelect) {
             drag(dx/2,dy/2,false);
         } else {
             pointers.set(e.pointerId,e);
-            drag(dx,dy,rotating !== !!(e.shiftKey || (e.buttons&2)));
+            const spin=rotating !== !!(e.shiftKey || (e.buttons&2));
+            const dt=Math.max(8,e.timeStamp-old.timeStamp);
+            speed=spin ? 0.45*speed-0.55*dx*0.006/dt : 0;
+            drag(dx,dy,spin);
         }
     });
     function finish(e) {
+        const old=pointers.get(e.pointerId);
         pointers.delete(e.pointerId);
         if (!pointers.size) element.classList.remove('moving');
         if (tap && e.type==='pointerup') {
-            const p = pick(e.clientX,e.clientY);
-            if (p) onSelect(p);
+            const x=e.clientX, y=e.clientY;
+            const p=pick(x,y);
+            if (lastTap && Math.hypot(lastTap.x-x,lastTap.y-y)<20) {
+                clearTimeout(lastTap.timer);
+                const owner=p || pickBranch(x,y);
+                lastTap=null;
+                if (owner) onBranch(owner);
+            } else {
+                clearTimeout(lastTap?.timer);
+                lastTap={x,y,timer:setTimeout(()=>{
+                    lastTap=null;
+                    if (p && visible.includes(p)) onSelect(p);
+                },260)};
+            }
+        } else if (!pointers.size && old && e.type==='pointerup' && e.timeStamp-old.timeStamp<75 &&
+                   Math.abs(speed)>0.0005 && !reduceMotion.matches) {
+            momentum={speed:clamp(speed,-0.006,0.006),time:performance.now()};
+            request();
         }
-        tap = null;
+        tap=null;
     }
     listen(element,'pointerup',finish);
     listen(element,'pointercancel',finish);
@@ -437,7 +566,7 @@ export function scene(tree, onSelect) {
         const dirs = {ArrowLeft:[50,0],ArrowRight:[-50,0],ArrowUp:[0,50],ArrowDown:[0,-50]};
         if (dirs[e.key]) {
             e.preventDefault();
-            drag(...dirs[e.key],rotating !== e.shiftKey);
+            drag(...dirs[e.key],!!dirs[e.key][0] && rotating !== e.shiftKey);
         }
     });
     listen(wood,'webglcontextrestored',request);
@@ -446,6 +575,7 @@ export function scene(tree, onSelect) {
 
     function zoomButton(factor) {
         const target = animation?.button ? animation.to : camera;
+        momentum=null;
         const to = {...target,zoom:clamp(target.zoom*factor,0.15,48)};
         hover = null;
         if (reduceMotion.matches) zoom(factor);
@@ -454,18 +584,20 @@ export function scene(tree, onSelect) {
             request();
         }
     }
-    return {focusOn, trace, zoom:zoomButton, redraw:request,
+    return {focusOn, trace, zoom:zoomButton, redraw:request, isolate, whole, adjacent,
+        currentBranch() {return tree.sectors[facing(tree,camera.yaw)].person;},
         skin(value) {neon=value; request();},
         limit(generation) {lastGeneration=generation; request();},
         rotate(value) {rotating=value; element.classList.toggle('rotating',value);},
         reset() {
-            focusOn(null);
+            clearSelection();
+            if (scope) setScope(null);
             // Reframe a short tree without rearranging any branches.
             if (lastGeneration<6) {
                 const top = Math.max(...tree.people.filter(p=>p.generation<=lastGeneration).map(p=>p.pos.y));
-                fly({...initial,y:top/2,zoom:Math.min(2.45,930/(top+230))});
+                fly({...initial,lift:top/2-eyeHeight,zoom:Math.min(2.45,930/(top+230))});
             } else fly(initial);
         },
-        destroy() {trail.clear(); events.abort(); cancelAnimationFrame(frame);}
+        destroy() {trail.clear(); clearTimeout(lastTap?.timer); events.abort(); cancelAnimationFrame(frameId);}
     };
 }

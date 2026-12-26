@@ -14,13 +14,13 @@ function limb(branch) {
         const t = i/(points.length-1);
         return base*(1-(1-end)*t + 0.04*Math.exp(-14*t) + 0.06*t**8);
     });
-    return {points:branch.points,radii,level:branch.level,main:branch.main};
+    return {points:branch.points,radii,level:branch.level,main:branch.main,owner:branch};
 }
 
-function taper(controls,width,level,steps=9) {
+function taper(controls,width,level,steps=9,owner=null) {
     const points = path(controls,steps);
     const radii = points.map((_,i)=>width*(1-0.96*i/steps)**1.15);
-    return {points,radii,level};
+    return {points,radii,level,owner};
 }
 
 function trunk(top) {
@@ -74,16 +74,16 @@ function foliage(p,branch,wood,leaves,random) {
         const joint = blend(point,top,0.53);
         joint.y -= random()*13;
         joint.x += (random()-0.5)*13;
-        wood.push(taper([point,joint,top],1.6,level,5));
+        wood.push(taper([point,joint,top],1.6,level,5,branch));
         for (let j=0;j<3;j++) {
             const side = polar(a+(j-1)*1.5,14+random()*25,height*random()*21);
             const end = {x:top.x+side.x,y:top.y+side.y,z:top.z+side.z};
             const from = j===1 ? top : joint;
-            wood.push(taper([from,blend(from,end,0.5),end],0.73,level,3));
+            wood.push(taper([from,blend(from,end,0.5),end],0.73,level,3,branch));
             for (let k=0;k<8;k++) {
                 const center = blend(from,end,0.18+0.82*random());
                 const angle = a+k*2.4;
-                leaves.push({center,angle,level,length:8+random()*12,
+                leaves.push({center,angle,level,owner:branch,length:8+random()*12,
                     tilt:random()*1.9-0.8,shade:random(),tip:k>4,main:p.direct});
             }
         }

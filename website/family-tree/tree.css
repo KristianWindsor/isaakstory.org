@@ -37,7 +37,7 @@ main, #scene, canvas, #labels { position: absolute; inset: 0; width: 100%; heigh
 main { overflow: hidden }
 #scene { cursor: all-scroll; touch-action: none; outline: none; user-select: none; -webkit-user-select: none }
 #scene.rotating { cursor: grab }
-#wood { transition: opacity .3s }
+#wood { pointer-events: none }
 #scene.over { cursor: pointer }
 #scene.moving, #scene.moving button { cursor: grabbing }
 .label {
@@ -126,7 +126,7 @@ footer {
 }
 .legend .gold { background: var(--gold); color: var(--gold) }
 .legend .dash { background: repeating-linear-gradient(to right,#d3c4a9 0 5px,transparent 5px 9px) }
-#hint { position: absolute; width: 100%; left: 0; text-align: center; font-size: 13px; letter-spacing: .02em; white-space: pre; pointer-events: none }
+#hint { bottom: 10px; position: absolute; width: 100%; left: 0; text-align: center; font-size: 13px; letter-spacing: .02em; white-space: pre; pointer-events: none }
 .controls { overflow: hidden; color: #f2ece2; padding-inline: 4px }
 .controls button { border-radius: 23px }
 .controls #pan { margin-right: 3px }
@@ -208,7 +208,7 @@ input::placeholder { color: var(--faint) }
     #content { padding-top: 14px }
     .open footer { visibility: hidden }
     .open:has(input[type=search]) #panel { height: calc(100% - 104px) }
-    .open:has(input[type=search]) #scene { opacity: .2 }
+    .open:has(input[type=search]) #labels { visibility: hidden }
 }
 @media (max-height:580px) {
     .brand p, #hint { display: none }
@@ -274,4 +274,60 @@ input::placeholder { color: var(--faint) }
     #count { letter-spacing: .04em }
     .controls { padding-inline: 1px }
     #reset { padding-inline: 10px }
+}
+#branchBar {
+    pointer-events: auto;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    border: var(--border);
+    background: var(--glass);
+    border-radius: 24px;
+    overflow: hidden;
+    color: #deebee;
+}
+#branchBar button { height: 43px; font-size: 13px }
+#branchBar .icon { width: 42px }
+#branchBar svg { width: 17px }
+#nextBranch svg { transform: rotate(180deg) }
+#isolate { padding: 0 10px; gap: 8px }
+#isolate i { width: 7px; height: 7px; background: var(--sector); border-radius: 50%; box-shadow: 0 0 9px var(--sector) }
+#branchName { font: 16px Georgia,serif }
+.focusText, #directory, .branchAction { color: var(--gold) }
+.focusText, #directory { border-left: var(--border); padding-left: 12px }
+.branchAction { border: var(--border); margin-bottom: 8px; border-radius: 9px; min-height: 40px }
+@media(max-width:1120px) {
+    #branchBar { position: static; transform: none }
+    .legend { font-size: 12px }
+}
+@media(min-width:701px) and (max-width:890px) {
+    #branchBar button { padding-inline: 8px; font-size: 12px }
+    #branchName { font-size: 14px }
+    #branchBar .icon { width: 34px }
+    .focusText { display: none }
+    .controls button { padding-inline: 9px }
+    .controls .icon { width: 36px }
+}
+@media(max-width:700px) {
+    footer { gap: 9px }
+    #branchBar { max-width: 100% }
+    #branchName { font-size: 15px }
+    #branchBar button { padding-inline: 10px; font-size: 12px }
+    #branchBar .icon { width: 38px }
+    #directory { overflow: hidden; text-overflow: ellipsis }
+    .open footer { visibility: hidden }
+}
+@media(max-height:520px) {
+    #hint, .legend { display: none }
+    #branchBar { position: static; transform: none }
+    footer { flex-direction: row; gap: 4px }
+}
+@media(max-height:520px) and (max-width:700px) {
+    :root { --inset: 10px }
+    .focusText { display: none }
+    #branchBar button { padding-inline: 6px }
+    #branchBar .icon { width: 32px }
+    .controls .icon { width: 32px }
 }
