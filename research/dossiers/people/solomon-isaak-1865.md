@@ -4,6 +4,7 @@ type: person
 title: "Solomon Isaak and his family"
 aliases:
   - "Salomon Isaak"
+  - "Salmon Isaak"
   - "Solomon Isaack"
   - "Soloman Isaak"
   - "S. Isaak"
@@ -29,7 +30,7 @@ Solomon Isaak was about thirteen when he crossed the Atlantic in 1878 with his p
 
 Solomon married **Maria Mueller** in December 1889. They had **fourteen children**. Thirteen can be named. Their sons and daughters worked in grain, pharmacy, optometry, dentistry, nursing and sewing. The [Eureka City Band roster](#growing-up-in-solomon-and-marias-house) places several of their sons alongside Albert. Which Henry played with them is less certain. The family continued to gather for reunions long after the children scattered.[^profiles][^sketch][^home][^maria][^band][^namesakes][^lydia][^hulda]
 
-[Page 21 of the 2 August 1937 issue of *Life*](https://books.google.com/books?id=o0UEAAAAMBAJ&pg=PA21) shows Solomon and Maria together. By then he had retired from the business that made him a familiar figure in Eureka. The magazine credits him with owning several grain elevators. Three carried his firm’s name on the 1904 maps, one marked out of use. A burial compilation places the couple and three sons at Zion Lutheran Cemetery. Solomon’s reported death in 1941 still needs confirmation.[^life][^home][^profiles][^maps04][^polk][^burial]
+[Page 21 of the 2 August 1937 issue of *Life*](https://books.google.com/books?id=o0UEAAAAMBAJ&pg=PA21) shows Solomon and Maria together. By then he had retired from the business that made him a familiar figure in Eureka. The magazine credits him with owning several grain elevators. Three carried his firm’s name on the 1904 maps, one marked out of use. A burial compilation places the couple and three sons at Zion Lutheran Cemetery. The family chart also gives **1941** for Solomon’s death. The year still needs confirmation.[^tree-1952][^life][^home][^profiles][^maps04][^polk][^burial]
 
 **Resume here.** Look for the missing child in the years before June 1900. Check Zion’s burial register and the 1941 *McPherson County Herald* on roll 3192 for Solomon. The best leads for the story of [Albert and Eva’s introduction](#did-henry-introduce-albert-and-eva) are two family folders in Aberdeen.[^rolls][^larson]
 
@@ -102,6 +103,8 @@ According to the 1937 sketch, Solomon and Maria’s family formed an orchestra. 
 **At least one child is missing from the published list if the censuses are right.** Maria’s entries give seven born and five living in 1900, then twelve born and ten living in 1910. Both imply two deaths. In between, Robinson names eight children, seven living and only Paulina dead. His list adds Otto and Anna to the five living in 1900, which would bring the number born to at least nine. A birth, baptism or burial entry is needed before supplying another name.[^profiles][^c00][^c10]
 
 The 1937 sketch lists eleven survivors of fourteen. Paulina, the unidentified child and Walter would account for the three deaths. Maria’s obituary says “four of whom preceded their mother in death” and lists ten survivors in 1952, three sons and seven daughters. Theodore is the one name on the 1937 list absent from the later one. The reported 1943 death fits that change.[^home][^maria][^burial]
+
+The [1952 family tree](../../sources/dakota/isaak-family-tree-1952.md#salmon-isaak-and-maria-mueller) calls him **Salmon**. The 1865 birth year, wife Maria Mueller, grain business in Eureka and sons in optometry and dentistry identify him with Solomon. Its twelve lines match the eleven survivors in the 1937 sketch plus Walter. Pauline is missing, and the chart offers no name for the other child.[^tree-1952][^sketch][^home][^ed]
 
 The [South Dakota birth index](../../sources/dakota/mcpherson-county-isaak-birth-index-1887-1915.md) supplies ten dates. Searching the father’s name as **Solomon** gives four entries, **Salomon** another six. Maria appears as Maria or Marie, under Mueller, Muller or Miller. The same children appear in the household schedules. The five entries for 1895–1903 were filed decades later. The five for 1906–15 were filed within months. Richard’s birth was in North Dakota. Zion’s index supplies a day for Walter and agrees on all ten state birth dates. The index gives eleven baptisms for children of this couple from 1894 through 1915. The church and state lists could share a source if baptism records were used for delayed registration.[^eb][^statebirth][^richard][^c00][^c10][^c30]
 
@@ -177,7 +180,7 @@ The *Life* portrait shows the couple alone. In 1940 the household included three
 
 ### Last records
 
-Solomon was still living at the 1940 enumeration. **1941** and Zion Lutheran Cemetery in Eureka are the leads from a burial compilation under daughter Matilda. Her parents’ names and years, the link to Maria Mueller and Matilda’s married name fit the family. I could not verify the stone, a burial register or a death certificate. If the widow on Kafer Street in 1950 is Maria, Solomon died between the two census dates. A note appended to Maria’s obituary dates her own death at Eureka to 21 May 1952. The obituary itself gives 24 May for the service at Zion.[^c40][^burial][^c50][^maria]
+Solomon was still living at the 1940 enumeration. **1941** and Zion Lutheran Cemetery in Eureka are the leads from a burial compilation under daughter Matilda. Her parents’ names and years, the link to Maria Mueller and Matilda’s married name fit the family. The chart gives the same year without a burial place or a source for the date. The two accounts could share a source.[^tree-1952] I could not verify the stone, a burial register or a death certificate. If the widow on Kafer Street in 1950 is Maria, Solomon died between the two census dates. A note appended to Maria’s obituary dates her own death at Eureka to 21 May 1952. The obituary itself gives 24 May for the service at Zion.[^c40][^burial][^c50][^maria]
 
 Maria had been a charter member of the Lutheran Ladies Aid. At her funeral the women attended together and served supper to 150 people. All ten surviving children came. The family had been holding reunions almost every year. Before leaving, the children arranged the next one.[^maria]
 
@@ -274,6 +277,7 @@ Accessed 25 December 2026. The notes give exact images, rows and access routes. 
 
 | Record | Contribution and limits | Access |
 |---|---|---|
+| Richard A. Isaak’s 1952 chart | Twelve children and a reported death year for Solomon. The sheet includes later additions. | [Salmon and Maria Mueller](../../sources/dakota/isaak-family-tree-1952.md#salmon-isaak-and-maria-mueller).[^tree-1952] |
 | Zion Lutheran registers as indexed by Dale Lee Wahl | Eleven baptisms, Pauline’s death and burial, and several marriages. Includes another Heinrich born in 1892. No plot information. | Odessa Digital Library, 1999. The indexes end in 1920. Wahl describes two films held in Pierre and at GRHS in Bismarck. No film images examined.[^eb][^ed][^em][^namesakes] |
 | Bessarabian births, Drefs compilation | Strong candidate for Maria’s birth. No coverage of Solomon’s likely birth year. | [1998 edition](https://odessa3.org/collections/stpete/bess/link/bes186xb.txt), film and entry numbers below.[^drefs] |
 | South Dakota Department of Health, [twelve birth entries](../../sources/dakota/mcpherson-county-isaak-birth-index-1887-1915.md) | Ten of Solomon’s children and two of David’s. File dates distinguish delayed registrations. | Public index for births over 100 years ago. Search by state file number.[^statebirth] |
@@ -369,11 +373,13 @@ Accessed 25 December 2026. The notes give exact images, rows and access routes. 
 
 [^profiles]: Doane Robinson, *History of South Dakota*, II (1904), [p. 1782](https://archive.org/details/historyofsouthda02robi/page/1782/mode/1up), “Salomon Isaak,” lower left and right columns. Continue on [p. 1783](https://archive.org/details/historyofsouthda02robi/page/1783/mode/1up) for Main Street, Washington, politics, marriage and children. Compare “John Keim,” right column, “In 1901 Mr. Keim.” Informants unidentified.
 
+[^tree-1952]: Richard A. Isaak, [*Isaak Familytree (Stammbaum-Ahenurkunde)*](../../sources/dakota/isaak-family-tree-1952.md#salmon-isaak-and-maria-mueller), Bismarck, 8 March 1952. [Annotated sheet](../../sources/dakota/img/isaak-family-tree-1952.png), Second Son Karl → Gottlieb → Salmon, from Dr. R.H. Isaak through Elaine Luxford. Compare the [other children of Gottlieb and Louise](gottlieb-isaak-1834.md#the-ten-children-on-the-chart).
+
 [^sketch]: [1937 sketch](../../sources/dakota/solomon-isaak-biography-1937.md), [NDGenWeb version](https://ndgenweb.com/mercer/Biographies/IsaakSolomon.htm), first article from “Solomon Isaak, one of” through “She was the daughter.” The credit reads “HISTORY 1937—from a Eureka, S.D. publication.” The separate portrait pair at the top differs from the *Life* photograph.
 
 [^home]: Same [1937 sketch](../../sources/dakota/solomon-isaak-biography-1937.md), paragraphs beginning “The Isaaks were the parents,” “In 1920,” “Nearly all,” “Tragedy” and “The father.” The account of Walter’s death is retrospective.
 
-[^account]: [Mercer County NDGenWeb](https://ndgenweb.com/mercer/Biographies/IsaakSolomon.htm), second text, “Autobiography of Solomon Isaak,” opening through “One of the first means” and final paragraph “It took a two or three-day trip.” Submitted by Fred S. Isaak and typed by Linda Ziemann. The site gives no original date.
+[^account]: [Mercer County NDGenWeb](https://ndgenweb.com/mercer/Biographies/IsaakSolomon.htm), second text, “Autobiography of Solomon Isaak,” opening through “One of the first means” and final paragraph “It took a two or three-day trip.” The site gives no original date for this transcription.
 
 [^council]: *Die Eureka Post*, 13 April 1904, [p. 4](https://www.loc.gov/resource/sn99062854/1904-04-13/ed-1/?sp=4), col. 4. “Notiz für Stadtwahl,” first alderman, and “Stadtrath-Verhandlungen,” roll call and second ward judges. [German](../../sources/dakota/newspapers/die-eureka-post-1904-04-13-city-council-de.md) and [English translation](../../sources/dakota/newspapers/die-eureka-post-1904-04-13-city-council.md).
 
@@ -453,7 +459,7 @@ Accessed 25 December 2026. The notes give exact images, rows and access routes. 
 
 [^luxford]: 1950, Sioux Falls, Minnehaha County, South Dakota, ED 50-34, [sheet corrected to 31, lines 9–10](https://1950census.archives.gov/iiif/2/1950census%2F43290879-South_Dakota%2F43290879-South_Dakota-106390%2F43290879-South_Dakota-106390-0032.jpg/full/2850,/0/default.jpg), image 0032, Jesse and Elaine M. Luxford.
 
-[^cover]: [Gottlieb’s autobiography](../../sources/dakota/gottlieb-isaak-1834-1921-autobiography.md), Fred S. Isaak’s introduction, “TO Isaak Descendants,” account of the 1933 typescript and 1976 copy, and translator’s afterword signed Otto Wenzel. These statements come from the people who transmitted the text.
+[^cover]: [Gottlieb’s autobiography](../../sources/dakota/gottlieb-isaak-1834-1921-autobiography.md), the 2003 NDGenWeb introduction, “TO Isaak Descendants,” account of the 1933 typescript and 1976 copy, and translator’s afterword signed Otto Wenzel. These statements come from the people who transmitted the text.
 
 [^zion]: McPherson County SDGenWeb, [cemetery list](https://sdgenweb.atwebpages.com/mcpherson/mcpherson_co_cemeteries.html), Zion Lutheran row, and [site page](https://sdgenweb.atwebpages.com/mcpherson/Cemetery_Photos/zion_lutheran_cemetery.html), Bauer Township, section 2. The distance and location refer to the cemetery, not the church building.
 
