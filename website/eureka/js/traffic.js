@@ -90,6 +90,10 @@ export function obstacles(life, motion, bounds) {
       blocks.push({ q, half: long / 2, width: long > 24 ? 4.7 : long <= 2 ? .7 : 2.65 });
     }
   }
+  // People and rigs posed for a photograph hold still, so ride around them.
+  for (const q of life.fixtures) {
+    if (Math.abs(q.x - x) < 54 && Math.abs(q.z - z) < 54) blocks.push({ q, half: q.half, width: q.width });
+  }
   const features = life.survey.features.filter(f => {
     if (f.type === 'fence') return distanceToEdge(f.line, x, z, false) < 25;
     return f.type === 'pile' || f.type === 'watertower' || f.type === 'reservoir';

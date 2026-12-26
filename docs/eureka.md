@@ -14,19 +14,44 @@ The editable files are in [website/eureka/data](../website/eureka/data/). To cha
 - `town.json` holds the street grid, alleys and park. `since` is the first survey using a segment in the model. `today` is an approximate modern alignment. `terrain.json` uses smoothed modern USGS elevation data from Terrain Tiles. The model infers fields, wheel tracks, trees, traffic, weather and lighting.
 - `looks.json` specifies individual visual decisions, with reasons. The renderer supplies period finishes and a small set of custom structures, including the store in [landmarks.js](../website/eureka/js/landmarks.js).
 
+## Match a photograph
+
+Open [the 1892 wheat market beside the 1893 survey](http://localhost:8000/eureka/#1893/photo/wheat). Drag across the granary at left. Check the door, roof ridge and post line against the [camera notes](../research/dossiers/places/eureka-south-dakota.md#photographs-and-camera-positions). In the town, look for a field camera or use **Photos**. The album changes surveys only if the current one is outside a view’s `years`.
+
+Each record in [views.json](../website/eureka/data/views.json) links a photograph to a `place`, a `source` and one or more comparison surveys. Keep the photograph’s date and the confidence of the match separate. Use the same `src` as the place panel. The largest available scan opens from **Full photograph**.
+
+- `position` is east, south, then height above local grade in feet. `bearing` is clockwise from north. `pitch` is positive up and `roll` rotates about the camera’s local Z axis. All angles are in degrees.
+- `fov` covers the height of the entire scan. `center` (default 0.5) and `shift` give the optical center as fractions from the left and top. Optional `print` bounds give left, top, width and height as fractions of that same scan. Adjust these to exclude a mount from the comparison without altering the source.
+- Every view gets a photographer. For one indoors (`inside`) or on a roof (`elevated`), `stand` is the height of the footing in feet and `stand_on` the building underneath. `boards` is the compass direction of planks laid level on a sloping roof.
+- The visit button arrives just behind the photographer. On a roof it uses `overlook` instead: a point in feet ahead, right and up from the lens (`from`), and the spot to look toward, in feet ahead and right. `narrow` does the same for a phone held upright. Check the arrival in every linked survey.
+- An optional `building` ID adds a comparison link to a specific mapped building, such as the raised granary in the wheat market photograph.
+- Use `spots` in `places.json` for a year-specific alternative to a site’s `spot`. The 1893 wheat pin marks the probable yard in the photograph.
+
+### People and things in a photograph
+
+[scenes.json](../website/eureka/data/scenes.json) sets out who and what stood in front of each camera, one scene per view. Its `about` line explains the vocabulary, and `why` says what each group is based on. To place someone, find where their feet touch the ground in the photograph and follow that line of sight from the estimated viewpoint down to the street. Place wagons by their wheels. Then compare the figures with the picture, since moving a camera shifts everyone in front of it.
+
+- Keep `who` a description (“Man in a bow tie”). A name needs a source that says which person it is.
+- Pose and dress people from the photograph. Faces and colors are imagined, and the captions say so.
+- `crowd` fills in teams that are too dense to count. Phones leave it out.
+- `clear` keeps the everyday town out of the picture. `building` ties someone to a roof or stair, so they disappear if the ride knocks it over.
+- A person’s `on` is feet above grade, or `stairs` or `floor` at the store. The measured walk in front of the store is `walk` in `looks.json`.
+
 ## Read a plan
 
 Plan points are feet east and south of the centre of Main and Second. In 3D these become X and Z, with Y up. At Second, the north edge of 100-foot Main is at −50 and the west edge of 66-foot Second at −33. Check against the plats, especially across the railroad and where the grid shifts.
 
 A `building` has a stable `id`, a descriptive `use`, a rendering `kind`, optional map `address` and `faces`, and a list of `parts`. Sanborn numbers can change. Matching IDs across surveys are working associations, without proof of continuity. The tracings simplify edges, align nearby walls and sometimes reuse a matching plan. Decimal coordinates support drawing and do not indicate survey precision.
 
-Each part has a polygon (`poly`) without a repeated endpoint. Keep projections and porches separate when the map distinguishes them. Use `storeys` for the large numeral, `height` for a printed dimension in feet and `height_from: [year, feet]` for a height borrowed from a comparable plan. The renderer estimates missing heights. Check `note` on elevators where the drawing departs from a printed height. `eaves` and `tower.top` are separate levels.
+Each part has a polygon (`poly`) without a repeated endpoint. Keep projections and porches separate when the map distinguishes them. Use `storeys` for the large numeral, `height` for a printed dimension in feet, `height_from: [year, feet]` for a height borrowed from a comparable plan and `height_photo: [source, feet]` for one estimated from a photograph. The renderer estimates missing heights. Check `note` on elevators where the drawing departs from a printed height. `eaves` and `tower.top` are separate levels.
 
 The default wall and roof readings are frame and shingle. Other wall codes are `iron`, `brick`, `stone`, `concrete` and `tile`. Iron can mean cladding. Roof code `metal` retains the open circle’s slate-or-tin ambiguity in the guide. The model uses tin. `composition` represents a dot. Check the edition’s own key and distinguish an X across a stable from a small roof symbol.
 
 ## Compare with the original
 
 The Map button loads the preserved quarter-size JPEGs on demand. Each entry in `sheets` clips to an `area` in town feet. Read `turned` as clockwise degrees, then apply `px_to_ft` to **full-size** rotated pixel coordinates. For coefficients `[a,b,c,d,e,f]`, east is `a·u + b·v + c` and south is `d·u + e·v + f`. Each inset has its own placement. The first matching area wins. Where present, `rms_ft` describes a fit at control points. The linear overlay can differ from the adjusted outlines by several feet.
+
+`moved: [east, south]` marks an outline placed away from its own sheet to agree with other surveys, in feet. The 1893 sheets draw the main track 13–20 feet west of where later ones do, so the buildings beside it moved east. In 1921 the blocks west of Fourth moved 16–19 feet west. In 1913 the lots along Schnuerle Avenue moved up to 18 feet north. The building’s panel says so. Remove it if you return an outline to its sheet. An unmarked outline can still sit up to 8 feet from its sheet where an unchanged building keeps one plan.
 
 `coverage` marks the approximate limits of detailed plans, independently of the paper edges. Sheet 1 of 1921 includes corrections dated June 1939. Keep `read_through_1939_patch` on tentative readings beneath the paper and `revised_inset` on the separate campus group. The map view displays the later paper intact.
 

@@ -18,8 +18,8 @@ export function loft(m, rings, sides, layer, c, ao = OWN, { across = null, tag =
       m.v(r[0] + s[0] * ca * w + u[0] * sa * h, r[1] + s[1] * ca * w + u[1] * sa * h, r[2] + s[2] * ca * w + u[2] * sa * h, nx / nl, ny / nl, nz / nl, (k / sides) * 0.6, (i / rings.length) * 0.6, layer, c, ao); if (tag) m.gait.push(...tag); else if (m.gait) m.gait.push(0, 0, 0);
     }
   });
-  const q = sides + 1; for (let i = 0; i + 1 < rings.length; i++) for (let k = 0; k < sides; k++) { const a = first + i * q + k, b = a + q; m.t(a, a + 1, b); m.t(b, a + 1, b + 1); }
-  for (const [i, dir] of [[0, 1], [rings.length - 1, 0]]) { const o = first + i * q; for (let k = 1; k + 1 < sides; k++) dir ? m.t(o, o + k + 1, o + k) : m.t(o, o + k, o + k + 1); }
+  const q = sides + 1; for (let i = 0; i + 1 < rings.length; i++) for (let k = 0; k < sides; k++) { const a = first + i * q + k, b = a + q; m.t(a, b, a + 1); m.t(b, b + 1, a + 1); }
+  for (const [i, dir] of [[0, 1], [rings.length - 1, 0]]) { const o = first + i * q; for (let k = 1; k + 1 < sides; k++) dir ? m.t(o, o + k, o + k + 1) : m.t(o, o + k + 1, o + k); }
 }
 /** A mesher that also records how each vertex swings when the figure walks. */
 export class Figure extends Mesher {
@@ -44,7 +44,7 @@ const OX = {
   neck: [[1.6, 4, 0.6, 0.95], [2.3, 4.25, 0.46, 0.75], [2.85, 4.4, 0.36, 0.5]], head: [[2.7, 4.75, 0.2, 0.2], [2.9, 4.6, 0.38, 0.38], [3.3, 4.15, 0.32, 0.36], [3.8, 3.6, 0.24, 0.24], [3.95, 3.45, 0.14, 0.12]],
   fore: [[1.4, 2.9, 0.32, 0.4], [1.4, 1.9, 0.2, 0.22], [1.4, 1.1, 0.13, 0.15], [1.42, 0.45, 0.14, 0.15], [1.5, 0.02, 0.21, 0.24]], hind: [[-2.1, 3.1, 0.38, 0.6], [-2.05, 2.1, 0.24, 0.3], [-2.3, 1.5, 0.15, 0.2], [-2.2, 0.6, 0.13, 0.15], [-2.1, 0.02, 0.21, 0.24]], tail: [[-2.85, 4.5, 0.06, 0.06], [-3.02, 3.6, 0.06, 0.06], [-3, 2, 0.14, 0.14], [-3, 1.6, 0.04, 0.04]],
 };
-function animal(m, ox, x, z, { yoke = false, phase = 0, saddle = false } = {}) {
+export function animal(m, ox, x, z, { yoke = false, phase = 0, saddle = false } = {}) {
   if (!ox && m.unhitched?.has(z)) return;
   const parts = m.parts = {};
   const K = ox ? OX : HORSE, at = (r, dz = 0) => r.map(([a, b, w, h]) => [a + x, b, z + dz, w, h]); loft(m, at(K.body), 10, P, HIDE);
@@ -81,16 +81,20 @@ function animal(m, ox, x, z, { yoke = false, phase = 0, saddle = false } = {}) {
 }
 
 /** A spoked wheel standing in the x-y plane, centred on the origin. */
-function wheel(m, r, z, { spokes = 12, wide = 0.2, tyre = IRONWORK, wood = WOOD, x = 0, y = r } = {}) {
-  const n = 20, ring = (q, o) => Array.from({ length: n + 1 }, (_, i) => [x + Math.cos((i / n) * Math.PI * 2) * q, y + Math.sin((i / n) * Math.PI * 2) * q, z + o]), ro = ring(r, wide / 2), ri = ring(r - 0.22, wide / 2), so = ring(r, -wide / 2), si = ring(r - 0.22, -wide / 2), uv = [[0, 0], [1, 0], [1, 1], [0, 1]];
-  for (let i = 0; i < n; i++) { m.face([ro[i], ro[i + 1], ri[i + 1], ri[i]], uv, P, wood, KEEP); m.face([si[i], si[i + 1], so[i + 1], so[i]], uv, P, wood, KEEP); m.face([so[i], so[i + 1], ro[i + 1], ro[i]], uv, P, tyre, KEEP); m.face([ri[i], ri[i + 1], si[i + 1], si[i]], uv, P, shade(wood, 0.7), KEEP); }
+export function wheel(m, r, z, { spokes = 12, wide = 0.2, tyre = IRONWORK, wood = WOOD, rubber = false, x = 0, y = r } = {}) {
+  const n = 20, ring = (q, o) => Array.from({ length: n + 1 }, (_, i) => [x + Math.cos((i / n) * Math.PI * 2) * q, y + Math.sin((i / n) * Math.PI * 2) * q, z + o]), uv = [[0, 0], [1, 0], [1, 1], [0, 1]];
+  // An iron tire is a band round the wooden rim. A rubber one shows its side as well.
+  for (const [outer, inner, side, w] of rubber ? [[1, 1 - 0.19 / r, tyre, wide], [1 - 0.19 / r, 1 - 0.27 / r, wood, wide * 0.8]] : [[1, 1 - 0.22 / r, wood, wide]]) {
+    const ro = ring(r * outer, w / 2), ri = ring(r * inner, w / 2), so = ring(r * outer, -w / 2), si = ring(r * inner, -w / 2);
+    for (let i = 0; i < n; i++) { m.face([ro[i], ro[i + 1], ri[i + 1], ri[i]], uv, P, side, KEEP); m.face([si[i], si[i + 1], so[i + 1], so[i]], uv, P, side, KEEP); if (outer === 1) m.face([so[i], so[i + 1], ro[i + 1], ro[i]], uv, P, tyre, KEEP); m.face([ri[i], ri[i + 1], si[i + 1], si[i]], uv, P, shade(side, 0.7), KEEP); }
+  }
   for (let i = 0; i < spokes; i++) { const a = (i / spokes) * Math.PI * 2, c = Math.cos(a), s = Math.sin(a), w = 0.055; for (const f of [1, -1]) m.face([[x + c * 0.2 + s * w, y + s * 0.2 - c * w, z + 0.05 * f], [x + c * (r - 0.2) + s * w, y + s * (r - 0.2) - c * w, z + 0.03 * f], [x + c * (r - 0.2) - s * w, y + s * (r - 0.2) + c * w, z + 0.03 * f], [x + c * 0.2 - s * w, y + s * 0.2 + c * w, z + 0.05 * f]][f > 0 ? 'slice' : 'reverse'](), uv, P, wood, KEEP); }
   m.fill(); loft(m, [[x, y, z - 0.24, 0.17, 0.17], [x, y, z + 0.24, 0.17, 0.17]], 8, P, shade(wood, 0.8), KEEP, { across: [1, 0, 0] });
 }
 
 /** Someone in everyday clothes of the time. coat is tinted per person. */
-export function person(m, x, y, z, { woman = false, child = false, seated = false, riding = false, alarmed = false, turn = 0, hat = 0, tint = OWN, phase = 0 } = {}) {
-  const k = child ? 0.68 : woman ? 0.94 : 1, first = m.n, c = HIDE, dk = rgb(0x2f2b28), R = (r) => r.map(([a, b, d, w, h]) => [a * k, b * k, d * k, w * k, (h ?? w) * k]);
+export function person(m, x, y, z, { woman = false, child = false, seated = false, riding = false, alarmed = false, focusing = false, turn = 0, hat = 0, tint = OWN, phase = 0 } = {}) {
+  const k = child ? 0.68 : woman ? 0.94 : 1, first = m.n, c = tint === KEEP ? rgb(0x4d4740) : HIDE, dk = rgb(0x2f2b28), R = (r) => r.map(([a, b, d, w, h]) => [a * k, b * k, d * k, w * k, (h ?? w) * k]);
   if (riding) {
     for (const s of [-1, 1]) {
       loft(m, [[0, .25, s * .3, .31], [.28, .02, s * .83, .26], [.74, -.62, s * 1.06, .22],
@@ -103,7 +107,13 @@ export function person(m, x, y, z, { woman = false, child = false, seated = fals
   else for (const s of [-1, 1]) { loft(m, R([[0, 2.9, s * 0.27, 0.27, 0.3], [0, 1.6, s * 0.28, 0.21, 0.23], [0, 0.3, s * 0.3, 0.17, 0.19]]), 7, P, dk, KEEP, { tag: [0.8, 2.9 * k, (s > 0 ? 1 : 0) + phase] }); loft(m, R([[-0.12, 0.3, s * 0.3, 0.16, 0.14], [0.05, 0.12, s * 0.3, 0.17, 0.14], [0.45, 0.06, s * 0.32, 0.15, 0.1], [0.55, 0.05, s * 0.32, 0.05, 0.05]]), 6, P, HOOF, KEEP, { tag: [0.8, 2.9 * k, (s > 0 ? 1 : 0) + phase] }); }
   const b = seated ? -2.75 : 0, coat = woman ? [[0, 3.1, 0, 0.62, 0.5], [0, 3.5, 0, 0.47, 0.36], [0, 4.1, 0, 0.6, 0.45], [0, 4.6, 0, 0.66, 0.4], [0, 4.86, 0, 0.36, 0.28], [0, 4.95, 0, 0.15, 0.16]] : [[0, 2.45, 0, 0.6, 0.44], [0, 3.2, 0, 0.55, 0.4], [0, 4, 0, 0.66, 0.44], [0, 4.6, 0, 0.7, 0.38], [0, 4.86, 0, 0.42, 0.28], [0, 4.98, 0, 0.17, 0.17]];
   loft(m, R(coat.map((r) => [r[0], r[1] + b, r[2], r[3], r[4]])), 10, P, c, tint);
-  if (alarmed) {
+  if (focusing) {
+    for (const s of [-1, 1]) {
+      loft(m, [[0, 4.57, s * .59, .2], [.19, 3.87, s * .92, .19],
+        [.91, 4.56, s * .81, .145]], 8, P, c, tint);
+      loft(m, [[.91, 4.56, s * .81, .14], [1.1, 4.78, s * .63, .11]], 7, P, SKIN, KEEP);
+    }
+  } else if (alarmed) {
     for (const s of [-1, 1]) {
       const tag = [.52, 6.35, s > 0 ? 0 : 1];
       loft(m, R([[0, 4.58, s * .56, .19], [.2, 5.12, s * 1.18, .17],
@@ -119,18 +129,20 @@ export function person(m, x, y, z, { woman = false, child = false, seated = fals
   m.fill();
 }
 
-function sack(m, x, y, z, long, turn, tone) { const c = Math.cos(turn) * long, s = Math.sin(turn) * long; loft(m, [[x - c, y, z - s, 0.18, 0.12], [x - c * 0.85, y, z - s * 0.85, 0.5, 0.34], [x, y, z, 0.58, 0.4], [x + c * 0.85, y, z + s * 0.85, 0.5, 0.34], [x + c, y, z + s, 0.18, 0.12]], 7, L.stucco, shade(rgb(0xcbb58c), tone), KEEP, { across: [-Math.sin(turn), 0, Math.cos(turn)] }); }
+function sack(m, x, y, z, long, turn, tone, cloth = 0xcbb58c) { const c = Math.cos(turn) * long, s = Math.sin(turn) * long; loft(m, [[x - c, y, z - s, 0.18, 0.12], [x - c * 0.85, y, z - s * 0.85, 0.5, 0.34], [x, y, z, 0.58, 0.4], [x + c * 0.85, y, z + s * 0.85, 0.5, 0.34], [x + c, y, z + s, 0.18, 0.12]], 7, L.stucco, shade(rgb(cloth), tone), KEEP, { across: [-Math.sin(turn), 0, Math.cos(turn)] }); }
 
-/** Farm wagon with a double box; sacks of grain or empty. `sled` puts the box on bobs for the snow. */
-function wagon(m, { load = 'sacks', sled = false, seed = 'a' } = {}) {
-  const rnd = seeded('wagon' + seed), y = sled ? 1.9 : 3.15, green = rgb(0x4b5e46), red = rgb(0x8a3a2a), h = 2.3;
+/** Farm wagon with a double box; sacks of grain or empty. `sled` puts the box on bobs for the snow, `low` leaves off the upper box and `idle` rests the pole on the ground. */
+export function wagon(m, { load = 'sacks', sled = false, seed = 'a', low = false, idle = false, green = rgb(0x4b5e46), red = rgb(0x8a3a2a), cloth } = {}) {
+  const rnd = seeded('wagon' + seed), y = sled ? 1.9 : 3.15, h = low ? 1.2 : 2.3;
   for (const s of [-1, 1]) { m.prism([[-5.2, s * 1.75 - 0.07], [5.2, s * 1.75 - 0.07], [5.2, s * 1.75 + 0.07], [-5.2, s * 1.75 + 0.07]], y, y + h, P, green, { bottom: true }); for (const x of [-4.9, -1.7, 1.7, 4.9]) bar(m, [x, y - 0.1, s * 1.87], [x, y + h + 0.05, s * 1.87], 0.2, shade(green, 0.8)); }
   for (const x of [-5.2, 5.2]) m.prism([[x - 0.07, -1.8], [x + 0.07, -1.8], [x + 0.07, 1.8], [x - 0.07, 1.8]], y, y + h, P, green, { bottom: true }); m.prism([[-5.2, -1.75], [5.2, -1.75], [5.2, 1.75], [-5.2, 1.75]], y - 0.15, y + 0.08, L.plank, WOOD, { bottom: true });
   if (sled) for (const x of [-3, 3]) { for (const s of [-1, 1]) { bar(m, [x - 2.4, 0.2, s * 1.85], [x + 1.7, 0.2, s * 1.85], 0.26, WOOD, 0.36); bar(m, [x + 1.7, 0.2, s * 1.85], [x + 2.5, 0.95, s * 1.85], 0.26, WOOD, 0.3); bar(m, [x, 0.3, s * 1.85], [x, 1.7, s * 1.85], 0.4, WOOD, 0.4); } bar(m, [x, 1.5, -2.1], [x, 1.5, 2.1], 0.5, WOOD, 0.5); }
   else { for (const x of [-3.4, 3.3]) { bar(m, [x, x < 0 ? 2.2 : 1.95, -2.3], [x, x < 0 ? 2.2 : 1.95, 2.3], 0.34, red, 0.34); bar(m, [x, 2.75, -1.9], [x, 2.75, 1.9], 0.5, red, 0.5); } bar(m, [-3.6, 2.35, 0], [3.5, 2.35, 0], 0.32, red, 0.36); }
-  const hitch = sled ? 1.4 : 2.1; bar(m, [3.4, hitch, 0], [13.2, 3.1, 0], 0.26, red, 0.3); bar(m, [5.6, hitch + 0.2, -1.9], [5.6, hitch + 0.2, 1.9], 0.24, WOOD, 0.3); bar(m, [13, 3.15, -1.6], [13, 3.15, 1.6], 0.2, WOOD, 0.24);
-  bar(m, [3.2, y + h + 0.45, -1.7], [3.2, y + h + 0.45, 1.7], 1.2, WOOD, 0.14); for (const s of [-1.5, 1.5]) bar(m, [3.2, y + h, s], [3.2, y + h + 0.45, s], 0.7, IRONWORK, 0.12);
-  if (load === 'sacks') for (let l = 0; l < 4; l++) for (let i = 0; i < (l < 3 ? 4 : 3); i++) for (const s of l < 3 ? [-0.88, 0, 0.88] : [-0.5, 0.5]) { if (l > 1 && rnd() < 0.12) continue; sack(m, -4 + i * 2 + (l === 3 ? 0.9 : 0) + rnd.range(-0.12, 0.12), y + 0.5 + l * 0.68, s + rnd.range(-0.08, 0.08), 0.98, rnd.range(-0.14, 0.14), rnd.range(0.85, 1.1)); }
+  const hitch = sled ? 1.4 : 2.1; if (idle) bar(m, [3.4, hitch, 0], [12.6, 0.25, 0], 0.26, red, 0.3); else { bar(m, [3.4, hitch, 0], [13.2, 3.1, 0], 0.26, red, 0.3); bar(m, [5.6, hitch + 0.2, -1.9], [5.6, hitch + 0.2, 1.9], 0.24, WOOD, 0.3); bar(m, [13, 3.15, -1.6], [13, 3.15, 1.6], 0.2, WOOD, 0.24); }
+  const heaped = low && load === 'sacks'; // no seat: the men sit or stand on the grain
+  if (!heaped) { bar(m, [3.2, y + h + 0.45, -1.7], [3.2, y + h + 0.45, 1.7], 1.2, WOOD, 0.14); for (const s of [-1.5, 1.5]) bar(m, [3.2, y + h, s], [3.2, y + h + 0.45, s], 0.7, IRONWORK, 0.12); }
+  if (heaped) m.prism([[-5, -1.65], [5, -1.65], [5, 1.65], [-5, 1.65]], y + 0.1, y + 0.8, L.stucco, shade(rgb(cloth), 0.7));
+  if (load === 'sacks') for (let l = 0; l < 4; l++) for (let i = 0; i < (l < 3 ? 4 : 3); i++) for (const s of l < 3 ? [-0.88, 0, 0.88] : [-0.5, 0.5]) { if (l > 1 && rnd() < 0.12) continue; if (heaped && (!l || l > 2 || (l === 2 && Math.abs(s) > 0.5 && rnd() < 0.4))) continue; sack(m, -4 + i * 2 + (l === 3 ? 0.9 : 0) + rnd.range(-0.12, 0.12), y + 0.5 + l * 0.68, s + rnd.range(-0.08, 0.08), 0.98, rnd.range(-0.14, 0.14), rnd.range(0.85, 1.1), cloth); }
   if (load === 'loose') { loft(m, [[-5, y + h - 0.7, 0, 1.2, 0.5], [-3.6, y + h - 0.5, 0, 1.66, 0.8], [0, y + h - 0.45, 0, 1.68, 0.95], [2, y + h - 0.5, 0, 1.6, 0.7], [2.5, y + h - 0.7, 0, 1.1, 0.3]], 10, L.stucco, rgb(0xc9a254), KEEP); }
 }
 function buggy(m) {
@@ -223,11 +235,18 @@ function engine(m) {
 const TEAM = 9.4;
 const pair = [[TEAM, 1.55], [TEAM, -1.55]];
 /** Ready-made rigs. `wheels` lists the wheels that turn when the rig moves: [x, radius]. */
+const MARKET = { load: 'sacks', low: true, green: rgb(0x5c5848), red: rgb(0x77503f), cloth: 0xddd4bd };
 export const RIGS = {
   saddle: { horses: [[0, 0]], build(m) { animal(m, false, 0, 0, { saddle: true }); }, wheels: [], long: 7 },
-  grain: { horses: pair, build(m) { wagon(m, { load: 'sacks', seed: 'a' }); fixed(m, 0); animal(m, false, TEAM, 1.55); animal(m, false, TEAM, -1.55, { phase: 0.4 }); person(m, 3, 6.6, 0.6, { seated: true, tint: KEEP }); }, wheels: [[3.3, 1.9], [-3.4, 2.2]], track: 2.45, long: 20 },
+  grain: { horses: pair, build(m) { wagon(m, { load: 'sacks', seed: 'a' }); fixed(m, 0); animal(m, false, TEAM, 1.55); animal(m, false, TEAM, -1.55, { phase: 0.4 }); person(m, 3, 6.3, 0.6, { seated: true, tint: KEEP }); }, wheels: [[3.3, 1.9], [-3.4, 2.2]], track: 2.45, long: 20 },
+  // The low, heaped wagons of the wheat market photograph, and wagons left there without a team.
+  load: { horses: pair, build(m) { wagon(m, { ...MARKET, seed: 'l' }); fixed(m, 0); animal(m, false, TEAM, 1.55); animal(m, false, TEAM, -1.55, { phase: 0.4 }); }, wheels: [[3.3, 1.9], [-3.4, 2.2]], track: 2.45, long: 20 },
+  driven: { horses: pair, build(m) { wagon(m, { ...MARKET, seed: 'd' }); fixed(m, 0); animal(m, false, TEAM, 1.55); animal(m, false, TEAM, -1.55, { phase: 0.4 }); person(m, 2.1, 5.65, 0.2, { seated: true, hat: 1, tint: KEEP }); }, wheels: [[3.3, 1.9], [-3.4, 2.2]], track: 2.45, long: 20 },
+  bare: { horses: pair, build(m) { wagon(m, { ...MARKET, load: 'none' }); fixed(m, 0); animal(m, false, TEAM, 1.55); animal(m, false, TEAM, -1.55, { phase: 0.3 }); person(m, 3, 5.2, -0.5, { seated: true, hat: 1, tint: KEEP }); }, wheels: [[3.3, 1.9], [-3.4, 2.2]], track: 2.45, long: 20 },
+  oxen: { build(m) { wagon(m, { ...MARKET, seed: 'o' }); fixed(m, 0); animal(m, true, TEAM - 0.4, 1.6); animal(m, true, TEAM - 0.4, -1.6, { phase: 0.5 }); }, wheels: [[3.3, 1.9], [-3.4, 2.2]], track: 2.45, long: 20 },
+  idle: { build(m) { wagon(m, { load: 'none', low: true, idle: true, green: MARKET.green }); fixed(m, 0); }, wheels: [[3.3, 1.9], [-3.4, 2.2]], track: 2.45, long: 11 },
   heaped: { build(m) { wagon(m, { load: 'sacks', seed: 'k' }); fixed(m, 0); animal(m, true, TEAM - 0.4, 1.6); animal(m, true, TEAM - 0.4, -1.6, { phase: 0.5 }); person(m, 9, 0, 4.4, { hat: 0, tint: KEEP, turn: -0.4 }); }, wheels: [[3.3, 1.9], [-3.4, 2.2]], track: 2.45, long: 20 },
-  empty: { horses: pair, build(m) { wagon(m, { load: 'none' }); fixed(m, 0); animal(m, false, TEAM, 1.55); animal(m, false, TEAM, -1.55, { phase: 0.3 }); person(m, 3, 6.6, -0.5, { seated: true, hat: 1, tint: KEEP }); }, wheels: [[3.3, 1.9], [-3.4, 2.2]], track: 2.45, long: 20 },
+  empty: { horses: pair, build(m) { wagon(m, { load: 'none' }); fixed(m, 0); animal(m, false, TEAM, 1.55); animal(m, false, TEAM, -1.55, { phase: 0.3 }); person(m, 3, 6.3, -0.5, { seated: true, hat: 1, tint: KEEP }); }, wheels: [[3.3, 1.9], [-3.4, 2.2]], track: 2.45, long: 20 },
   sled: { horses: pair, build(m) { wagon(m, { load: 'none', sled: true }); fixed(m, 0); animal(m, false, TEAM, 1.55); animal(m, false, TEAM, -1.55, { phase: 0.4 }); person(m, 3, 5.35, 0.5, { seated: true, hat: 1, tint: KEEP }); person(m, 3, 5.35, -0.6, { seated: true, woman: true, tint: KEEP }); }, wheels: [], track: 2.45, long: 20 },
   buggy: { horses: [[6.4, 0]], build(m) { buggy(m); fixed(m, 0); animal(m, false, 6.4, 0); }, wheels: [[2.3, 1.85], [-2.3, 2.05]], track: 2.2, long: 13 },
   auto: { build(m) { auto(m); fixed(m, 0); }, wheels: [[4.15, 1.25], [-4.15, 1.25]], track: 2.34, long: 11, rubber: true },
@@ -237,4 +256,4 @@ export const RIGS = {
 export function figure(name, still = true, unhitched) {
   const m = new Figure(), r = RIGS[name]; m.unhitched = unhitched; r.build(m); m.fill(); if (still) for (const [x, q] of r.wheels) for (const s of [-1, 1]) { wheel(m, q, s * r.track, r.rubber ? { x, spokes: 12, wide: 0.34, tyre: rgb(0xb9b2a4), wood: rgb(0x2b2a29) } : { x }); m.fill(); } return m;
 }
-export function wheelFigure(rubber) { const m = new Figure(); wheel(m, 1, 0, rubber ? { spokes: 12, wide: 0.27, tyre: rgb(0xb9b2a4), wood: rgb(0x2b2a29), y: 0 } : { wide: 0.1, y: 0 }); m.fill(); return m; }
+export function wheelFigure(rubber) { const m = new Figure(); wheel(m, 1, 0, rubber ? { spokes: 12, rubber: true, wide: 0.27, tyre: rgb(0xb9b2a4), wood: rgb(0x2b2a29), y: 0 } : { wide: 0.1, y: 0 }); m.fill(); return m; }

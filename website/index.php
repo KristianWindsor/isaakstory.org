@@ -4,22 +4,15 @@ $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 // Keep a single copy of the historical plates. Only these filenames have public routes.
 if (str_starts_with($uri, '/eureka/archive/')) {
     $name = substr($uri, strlen('/eureka/archive/'));
-    $dir = __DIR__ . '/../research/sources/dakota/img/';
-    if (preg_match('/^(1893|1898|1904|1913|1921)-sheet-[1-6]\.jpg$/D', $name)) {
-        $dir .= 'eureka-sanborn-fire-insurance-maps-1893-1921/';
-    } elseif (in_array($name, ['p393-farmers-unloading-wheat.jpg', 'p393-street-scene-in-the-fall.jpg', 'p425-grain-warehouses.jpg'], true)) {
-        $dir .= 'eureka-south-dakota-northwestern-miller-1900/';
-    } else {
-        http_response_code(404);
-        exit;
-    }
-    if (!is_file($dir . $name)) {
+    require __DIR__ . '/lib/eureka-archive.php';
+    $plate = eurekaPlate($name);
+    if ($plate === null) {
         http_response_code(404);
         exit;
     }
     header('Content-Type: image/jpeg');
     header('Cache-Control: public, max-age=86400');
-    readfile($dir . $name);
+    readfile($plate);
     exit;
 }
 

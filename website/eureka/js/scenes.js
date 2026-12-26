@@ -1,0 +1,202 @@
+// Set out the people and things in front of each historic camera. The places come
+// from data/scenes.json. The models are period types, not portraits.
+import * as THREE from 'three';
+import { Figure, RIGS, animal, loft, wagon, wheel } from './figures.js';
+import { place, sitter } from './posed.js';
+import { LAYER as L, rgb, shade, lerp, seeded } from './kit.js';
+
+const KEEP = .985, P = L.paint, BLACK = rgb(0x211f1f), LEATHER = rgb(0x3b2f29), METAL = rgb(0x6c6a66);
+const HIDES = { bay: 0x5a3620, brown: 0x3f2a1d, black: 0x2a2320, white: 0xe4ded2, grey: 0x9d958a, chestnut: 0x7d4a28 };
+
+/** Compass heading to the angle a model turns from +x. */
+export const turned = heading => Math.atan2(-Math.cos(heading * Math.PI / 180), Math.sin(heading * Math.PI / 180));
+const fixed = (m, first) => { for (let i = first; i < m.n; i++) if (m.col[i * 4 + 3] === 255) m.col[i * 4 + 3] = 251; m.fill(); };
+const bar = (m, a, b, w, color, h = w, layer = P) => { const n = m.n; m.beam(a, b, w, layer, color, h); fixed(m, n); };
+const tube = (m, points, r, color, layer = P) => { for (let i = 0; i + 1 < points.length; i++) bar(m, points[i], points[i + 1], r, color, r, layer); };
+
+/** Standing walls of a car body, painted outside and trimmed in leather within. */
+function tub(m, plan, y0, y1, color, lining) {
+  for (let i = 0; i < plan.length; i++) {
+    const [ax, az] = plan[i], [bx, bz] = plan[(i + 1) % plan.length], uv = [[0, 0], [1, 0], [1, 1], [0, 1]];
+    const wall = [[bx, y0, bz], [ax, y0, az], [ax, y1, az], [bx, y1, bz]], within = wall.map(([x, y, z]) => [x * .985, y, z * .96]).reverse();
+    m.face(wall, uv, P, color, KEEP); m.face(within, uv, P, lining, KEEP);
+    bar(m, [ax, y1, az], [bx, y1, bz], .09, color, .07);
+  }
+}
+
+/** Open five-passenger car of the 1910s with its top folded back. */
+function touring(m) {
+  const plan = [[-4.95, -1.2], [-4.55, -1.72], [.85, -1.72], [1.75, -1.2], [1.75, 1.2], [.85, 1.72], [-4.55, 1.72], [-4.95, 1.2]];
+  tub(m, plan, 1.95, 3.82, BLACK, LEATHER);
+  m.prism([[-4.8, -1.6], [1.7, -1.6], [1.7, 1.6], [-4.8, 1.6]], 1.9, 2.1, P, shade(BLACK, 1.3), { bottom: true });
+  // Doors, seats and the folded top, which overhangs the back of the body.
+  for (const s of [-1, 1]) for (const x of [-3.1, -1.35, -.85, .7]) bar(m, [x, 2.1, s * 1.745], [x, 3.75, s * 1.745], .035, shade(BLACK, 1.7), .02);
+  for (const [x, top] of [[-1.35, 4.55], [-4.3, 4.45]]) {
+    loft(m, [[x + 1.05, 3.05, -1.55, .85, .3], [x + 1.05, 3.05, 1.55, .85, .3]], 10, P, LEATHER, KEEP, { across: [1, 0, 0] });
+    loft(m, [[x, 2.9, 0, 1.56, .2], [x - .12, 3.7, 0, 1.6, .24], [x - .24, top - .2, 0, 1.55, .19], [x - .27, top, 0, 1.4, .06]], 14, P, LEATHER, KEEP);
+    for (let i = -6; i <= 6; i++) bar(m, [x + .19, 3.35, i * .23], [x - .06, top - .14, i * .21], .022, shade(LEATHER, .55));
+  }
+  const canvas = rgb(0x2d2a28);
+  loft(m, [[-6.55, 4.5, 0, 1.9, .42], [-6.35, 4.5, 0, 1.95, .5], [-5.4, 4.45, 0, 1.92, .33], [-4.2, 4.4, 0, 1.88, .16], [-3.5, 4.36, 0, 1.8, .05]], 12, L.stucco, canvas, KEEP, { across: [0, 0, 1] });
+  for (const s of [-1, 1]) { bar(m, [-3.4, 3.8, s * 1.8], [-6.2, 4.75, s * 1.93], .07, METAL); bar(m, [-3.4, 4.45, s * 1.86], [-5.9, 4.85, s * 1.93], .05, METAL); }
+  // Scuttle, hood, radiator, screen and wheel. The driver sits on the left.
+  loft(m, [[1.6, 2.9, 0, 1.3, .92], [2, 2.88, 0, .96, .82], [3.8, 2.84, 0, .8, .74]], 14, P, BLACK, KEEP);
+  m.prism([[3.8, -.86], [3.98, -.86], [3.98, .86], [3.8, .86]], 1.95, 3.55, P, shade(METAL, .8), { bottom: true });
+  loft(m, [[3.89, 3.55, 0, .14, .14], [3.89, 3.72, 0, .16, .16], [3.89, 3.8, 0, .06, .06]], 8, P, METAL, KEEP);
+  for (let i = 0; i < 6; i++) for (const s of [-1, 1]) bar(m, [2.35 + i * .2, 2.65, s * .92], [2.35 + i * .2, 3.05, s * .92], .03, shade(BLACK, 1.8));
+  for (const s of [-1, 1]) bar(m, [1.55, 3.6, s * 1.62], [1.5, 5.92, s * 1.62], .075, BLACK);
+  for (const y of [3.86, 4.86, 5.9]) bar(m, [1.545 - (y - 3.8) * .02, y, -1.62], [1.545 - (y - 3.8) * .02, y, 1.62], .06, shade(METAL, .7));
+  const rim = i => { const a = i * Math.PI / 8; return [-.02 + .33 * Math.sin(a), 4.55 + .52 * Math.sin(a), -.82 + .62 * Math.cos(a)]; };
+  for (let i = 0; i < 16; i++) bar(m, rim(i), rim(i + 1), .085, rgb(0x3b2a20));
+  for (const i of [0, 4, 8, 12]) bar(m, [-.02, 4.55, -.82], rim(i), .05, METAL);
+  bar(m, [-.02, 4.55, -.82], [1.7, 3.2, -.82], .1, METAL);
+  // Fenders, running boards, springs, lamps and light-colored tires.
+  for (const s of [-1, 1]) {
+    const back = [[-5.6, 1.9], [-5.15, 2.75], [-4.2, 3.02], [-3.3, 2.75], [-2.75, 1.45]], front = [[2.25, 1.45], [3, 2.6], [3.9, 2.98], [4.9, 2.85], [5.55, 2.4]];
+    for (const line of [back, front]) for (let i = 0; i + 1 < line.length; i++) bar(m, [...line[i], s * 2.33], [...line[i + 1], s * 2.33], .86, BLACK, .07);
+    bar(m, [-2.8, 1.42, s * 2.15], [2.3, 1.42, s * 2.15], .95, shade(BLACK, 1.35), .09);
+    m.prism([[-2.7, s * 1.72 - .02], [2.2, s * 1.72 - .02], [2.2, s * 1.72 + .02], [-2.7, s * 1.72 + .02]], 1.45, 1.96, P, BLACK);
+    loft(m, [[4, 3.05, s * .98, .16, .16], [4.2, 3.05, s * .98, .34, .34], [4.5, 3.05, s * .98, .36, .36]], 12, P, BLACK, KEEP);
+    loft(m, [[4.5, 3.05, s * .98, .32, .32], [4.53, 3.05, s * .98, .3, .3]], 12, P, rgb(0xd8d3c4), KEEP);
+    for (const x of [-4.15, 4.15]) wheel(m, 1.25, s * 2.33, { x, spokes: 12, rubber: true, wide: .3, tyre: rgb(0xc9c2b3), wood: rgb(0x2a2725) });
+  }
+  for (const x of [-4.15, 4.15]) bar(m, [x, 1.25, -2.3], [x, 1.25, 2.3], .17, METAL);
+  bar(m, [-4.7, 1.72, 0], [3.9, 1.72, 0], 1.9, shade(BLACK, 1.2), .16);
+}
+
+/** A duck hung by the neck, with its wings half open, feet out and tail down. */
+function duck(m, random, x, y, z, spin) {
+  const first = m.n, breast = rgb(random.pick([0xc6bca6, 0xb0a084, 0x7d6850, 0x6d5a46, 0x8d7f6c, 0xcdc4b0])), back = rgb(random.pick([0x4f4236, 0x443a32, 0x5f5040]));
+  const crown = rgb(random.pick([0x2f3b30, 0x5b4636, 0x4a3a2e])), foot = rgb(0xb4682f), size = random.range(.84, 1.06), lean = random.range(-.06, .14);
+  loft(m, [[lean, -1.72, 0, .02, .02], [lean * .9, -1.52, 0, .1, .05], [lean * .7, -1.28, 0, .185, .14], [lean * .4, -.98, 0, .225, .2], [lean * .2, -.68, 0, .185, .165], [.01, -.46, 0, .095, .09], [0, -.2, 0, .058, .055], [0, 0, 0, .052, .052]], 9, L.stucco, breast, KEEP);
+  loft(m, [[-.08, -1.3, 0, .15, .1], [-.13, -.95, 0, .19, .12], [-.08, -.6, 0, .13, .1], [-.02, -.38, 0, .06, .05]], 7, L.stucco, back, KEEP);
+  loft(m, [[.02, -.02, 0, .06, .06], [.06, .1, 0, .095, .11], [.02, .22, 0, .06, .08]], 7, P, crown, KEEP);
+  loft(m, [[.12, .08, 0, .045, .03], [.32, -.06, 0, .055, .012]], 5, P, rgb(0xa08a4c), KEEP);
+  for (const s of [-1, 1]) {
+    const open = random() < .3 ? random.range(.42, .62) : random.range(.2, .32), tip = random.range(-1.75, -1.5);
+    loft(m, [[-.04, -.52, s * .12, .05, .09], [-.05, -.85, s * lerp(.16, open, .7), .05, .19], [-.05, -1.2, s * open, .03, .15], [-.03, tip, s * open * .92, .012, .05]], 6, L.stucco, back, KEEP);
+    loft(m, [[.005, -1.02, s * lerp(.16, open, .86), .022, .13], [.005, -1.14, s * lerp(.16, open, .95), .022, .12]], 5, P, random() < .5 ? rgb(0xd5d0c4) : rgb(0x3b4a63), KEEP);
+    bar(m, [lean * .7 + .1, -1.18, s * .08], [lean * .7 + .3, -1.42, s * .12], .035, foot); bar(m, [lean * .7 + .3, -1.42, s * .12], [lean * .7 + .33, -1.6, s * .13], .13, foot, .025);
+  }
+  place(m, first, { x, y, z, turn: spin, scale: size });
+}
+
+/** Ducks along a cord. Points are in the model's own frame. */
+function ducks(m, line, count) {
+  const random = seeded('ducks');
+  tube(m, line, .03, rgb(0x8f7d5c));
+  const run = [0]; for (let i = 1; i < line.length; i++) run.push(run[i - 1] + Math.hypot(...line[i].map((q, k) => q - line[i - 1][k])));
+  for (let n = 0; n < count; n++) {
+    const s = (n + .5) / count * run.at(-1), i = Math.max(1, run.findIndex(q => q >= s)), t = (s - run[i - 1]) / (run[i] - run[i - 1]), [x, y, z] = line[i].map((q, k) => lerp(line[i - 1][k], q, t));
+    duck(m, random, x + random.range(-.1, .1), y - random.range(0, .16), z + random.range(-.05, .05), random.range(0, Math.PI * 2));
+  }
+}
+
+/** Butt at the origin, muzzle at `to`. */
+function shotgun(m, to) {
+  const at = t => to.map(q => q * t), wood = rgb(0x5b3621), steel = rgb(0x3a3b3d);
+  loft(m, [[...at(.0), .1, .045], [...at(.12), .085, .05], [...at(.24), .05, .045], [...at(.3), .055, .045]], 8, P, wood, KEEP, { across: [0, 0, 1] });
+  bar(m, at(.28), at(.42), .1, steel, .13); bar(m, at(.42), at(.58), .1, wood, .1); bar(m, at(.4), at(1), .06, steel);
+}
+
+function can(m, x, y, z, r, tall) {
+  const n = m.n, tin = rgb(0xb9b3a5); m.cylinder(x, z, y, y + tall, r * .9, r, 12, P, tin, { cap: false }); m.cylinder(x, z, y + tall - .05, y + tall, r * 1.05, r * 1.05, 12, P, shade(tin, 1.12)); fixed(m, n);
+}
+
+/** A standing team drawn in one piece, for a photograph that shows its wagon and horses clearly. */
+function team(m, o) {
+  wagon(m, { load: 'none', low: true, green: rgb(0x8c8571), red: rgb(0x77503f) }); fixed(m, 0);
+  for (const [x, r] of RIGS.empty.wheels) for (const s of [-1, 1]) wheel(m, r, s * RIGS.empty.track, { x });
+  o.horses.forEach((name, i) => {
+    const first = m.n, hide = rgb(HIDES[name]), z = i ? -1.55 : 1.55;
+    animal(m, false, 9.4, z);
+    for (let k = first; k < m.n; k++) if (m.col[k * 4 + 3] === 255) for (let j = 0; j < 3; j++) m.col[k * 4 + j] *= hide[j];
+    for (const s of [-1, 1]) loft(m, [[12.32, 6.3, z + s * .37, .05, .16], [12.36, 6.28, z + s * .39, .02, .14]], 6, P, LEATHER, KEEP, { across: [1, 0, 0] }); // blinkers
+  });
+  for (let i = 0; i < (o.cans || 0); i++) can(m, 1.2 - i * 1.05, 3.25, (i % 2 ? .35 : -.45), .42, 1.55);
+}
+
+const THINGS = {
+  'touring car': m => touring(m),
+  'farm wagon': (m, o) => team(m, o),
+  ducks: (m, o, local) => ducks(m, o.line.map(local), o.count),
+  shotgun: (m, o, local) => shotgun(m, local(o.muzzle)),
+};
+
+/** How far away someone in a picture still answers a tap. A roof is seen from the air. */
+export const reachOf = view => view.elevated ? 300 : 125;
+
+/** Reserve the ground in front of each camera before the everyday town fills it. */
+export function reserve(life, scenes, views) {
+  life.clearings = scenes.flatMap(s => s.clear || []);
+  life.posts = [];
+  for (const v of views) if (!v.inside && !v.elevated) {
+    const [x, z] = v.position, a = turned(v.bearing), dx = Math.cos(a), dz = Math.sin(a);
+    life.placed.push({ x: x - dx * 1.6, z: z - dz * 1.6, dx, dz, long: 7, wide: 4, r: 4.5 });
+    life.posts.push([x, z], [x - dx * 3.3, z - dz * 3.3]);
+  }
+  for (const s of scenes) for (const [kind, x, z, heading, hide] of [...(s.rigs || []), ...(life.density < 1 ? [] : s.crowd || [])]) {
+    const a = turned(heading);
+    life.put(kind, x, z, Math.cos(a), Math.sin(a), { force: true, photo: s.view, color: HIDES[hide] ?? null });
+  }
+}
+
+/** Build the posed figures. Everyone standing on a building leaves the scene with it. */
+export function stage(life, scenes, views) {
+  const group = new THREE.Group(), levels = life.town.levels || {};
+  life.fixtures = [];
+  for (const s of scenes) {
+    const view = views.find(v => v.id === s.view), [lensX, lensZ, above] = view.position, lens = life.h(lensX, lensZ) + above, layers = new Map();
+    const layer = on => { if (!layers.has(on)) layers.set(on, { m: new Figure(), hits: [] }); return layers.get(on); };
+    const add = (o, draw, reach) => {
+      const { m, hits } = layer(o.building || ''), first = m.n, [x, z] = o.at;
+      const y = o.on === 'stairs' ? levels.stairs(z) : o.on === 'floor' ? levels.floor : life.h(x, z) + (o.on || 0);
+      draw(m, x, y, z);
+      const box = new THREE.Box3(), p = new THREE.Vector3();
+      for (let i = first; i < m.n; i++) box.expandByPoint(p.fromArray(m.pos, i * 3));
+      hits.push(box.expandByScalar(.15));
+      if (reach && !o.building && o.on !== 'floor') life.fixtures.push({ x, z, ...reach });
+    };
+    for (const o of s.things || []) {
+      const a = turned(o.heading ?? 90), c = Math.cos(a), d = Math.sin(a), size = { 'touring car': [5.6, 2.7], 'farm wagon': [5.2, 2.65] }[o.kind];
+      add(o, (m, x, y, z) => {
+        const first = m.n, from = new Figure(); // A fresh figure keeps shared builders away from what is already drawn.
+        THINGS[o.kind](from, o, ([px, pz, up]) => [(px - x) * c + (pz - z) * d, life.h(px, pz) + up - y, (pz - z) * c - (px - x) * d]);
+        from.fill();
+        append(m, from); place(m, first, { x, y, z, turn: a });
+      }, size && { dx: c, dz: d, half: size[0], width: size[1] });
+      if (o.horses) life.fixtures.push({ x: o.at[0] + c * 9.4, z: o.at[1] + d * 9.4, dx: c, dz: d, half: 2.75, width: 2.6 });
+    }
+    for (const o of s.people || []) add(o, (m, x, y, z) => {
+      const face = o.face === undefined ? Math.atan2(lensZ - z, lensX - x) : turned(o.face), c = Math.cos(face), d = Math.sin(face), first = m.n;
+      // Most people look at the camera. Otherwise `look` gives the compass heading of the face.
+      const aim = o.look === undefined ? Math.atan2(lensZ - z, lensX - x) : turned(o.look), look = Math.max(-1.25, Math.min(1.25, Math.atan2(Math.sin(aim - face), Math.cos(aim - face))));
+      const tall = o.tall || 5.6, k = tall / (4.94 + .77 * (tall < 3.9 ? 1.24 : tall < 4.9 ? 1.1 : 1));
+      const hands = (o.hands || ['down', 'down']).map(q => Array.isArray(q) ? [((q[0] - x) * c + (q[1] - z) * d) / k, (life.h(q[0], q[1]) + q[2] - y) / k, ((q[1] - z) * c - (q[0] - x) * d) / k] : q);
+      sitter(m, o, hands, look);
+      place(m, first, { x, y, z, turn: face });
+    }, { dx: 1, dz: 0, half: .6, width: .6 });
+    if (s.rigs) {
+      const { hits } = layer('');
+      for (const list of life.lists.values()) for (const q of list) if (q.photo === s.view) {
+        const y = life.h(q.x, q.z), reach = RIGS[q.name].long > 12 ? 13 : 5.5, r = 2.6;
+        hits.push(new THREE.Box3().setFromPoints([-5.3, reach].flatMap(u => [-r, r].map(v => new THREE.Vector3(q.x + q.dx * u - q.dz * v, y, q.z + q.dz * u + q.dx * v)))).expandByPoint(new THREE.Vector3(q.x, y + 7, q.z)));
+      }
+    }
+    for (const [on, { m, hits }] of layers) {
+      const mesh = new THREE.Mesh(m.geometry(), life.plain);
+      mesh.castShadow = mesh.receiveShadow = true;
+      mesh.userData = { view, hits, far: reachOf(view), perch: on ? life.survey.buildings.findIndex(b => b.id === on) : -1 };
+      group.add(mesh);
+    }
+  }
+  life.staged = group;
+  life.add(group);
+}
+
+function append(m, from) {
+  const base = m.n;
+  for (let i = 0; i < from.n; i++) m.v(...from.pos.subarray(i * 3, i * 3 + 3), ...[0, 1, 2].map(k => from.nor[i * 4 + k] / 127), from.uv[i * 2], from.uv[i * 2 + 1], from.meta[i * 2], [0, 1, 2].map(k => from.col[i * 4 + k] / 255), from.col[i * 4 + 3] / 255);
+  for (let i = 0; i < from.m; i += 3) m.t(from.idx[i] + base, from.idx[i + 1] + base, from.idx[i + 2] + base);
+  m.fill();
+}

@@ -65,6 +65,7 @@ export class Guide {
     }
     $('coverage').onclick = () => this.help();
     addEventListener('keydown', e => {
+      if ($('album').open) return;
       if (e.key === 'Escape' && this.page) close();
       if (e.key === '/' && !e.metaKey && !e.ctrlKey && e.target.tagName !== 'INPUT') {
         e.preventDefault();
@@ -81,7 +82,7 @@ export class Guide {
       const building = survey.buildings.find(b => b.id === place.buildings?.[this.year]);
       const present = !!building || !!place.always?.includes(this.year);
       const water = place.id === 'water' && survey.features.find(f => ['watertower', 'reservoir'].includes(f.type));
-      const [x, z] = water ? water.at : place.spot;
+      const [x, z] = water ? water.at : place.spots?.[this.year] || place.spot;
       const top = water?.tank ? water.tower + water.tank[1] : water ? 7 : 0;
       const radius = water ? (water.across || water.tank[0]) / 2 : 0;
       const spot = building?.spot || { x, z, y: this.controls.terrain.height(x, z), top };
@@ -198,6 +199,8 @@ export class Guide {
     this.open('place', place?.title || b.use);
     if (place?.certainty) d.append(node('p', titleCase(place.certainty) + ' family connection to this site', 'byline'));
     if (place?.where) d.append(note(place.where));
+    const view = this.photos.find(v => v.place === place?.id || (b && v.building === b.id));
+    if (view) d.append(button('Compare with a photograph', () => this.album.open(view), 'inline'));
     if (sheet === 1 && year === 1921 && !b?.read_through_1939_patch && !b?.revised_inset) {
       d.append(warning('Parts of this sheet show corrections dated June 1939.'));
     }
@@ -224,6 +227,8 @@ export class Guide {
         img.src = photo.src;
         a.append(img);
         fig.append(a, node('figcaption', photo.caption + ' · ' + photo.credit));
+        const match = this.photos.find(v => v.src === photo.src);
+        if (match && match !== view) fig.append(button('Compare this view', () => this.album.open(match), 'inline'));
         d.append(fig);
       }
       for (const text of place.story.slice(1)) d.append(p(text));
@@ -234,17 +239,24 @@ export class Guide {
       if (place || b.address) d.append(p([b.address, place && b.use].filter(Boolean).join(' · ')));
       d.append(plan(b));
       if (b.note) d.append(note(b.note));
+      if (b.moved) {
+        const [east, south] = b.moved, across = Math.abs(east) > Math.abs(south);
+        d.append(note(`Shown about ${Math.round(Math.hypot(east, south))} feet ${across ? (east > 0 ? 'east' : 'west') : (south > 0 ? 'south' : 'north')} of where this survey draws it, to line up with the other surveys.`));
+      }
       if (b.parts.some(part => part.height_from)) {
         const dates = [...new Set(b.parts.filter(part => part.height_from).map(part => part.height_from[0]))];
         d.append(note('Some heights in this model come from matching outlines in ' + dates.join(' and ') + '.'));
       }
+      if (b.parts.some(part => part.height_photo)) d.append(note('Some wall heights are estimated from a period photograph.'));
       if (b.notes?.length && !place) d.append(note(b.notes.join(' · ')));
     }
     if (water) d.append(note(water.note));
     d.append(section('Reconstructed details'));
-    d.append(note(place?.model || 'The model estimates paint, roof pitch, most doors and windows, and heights absent from the survey. The people, trees and traffic are illustrative.'));
+    const look = this.townData.looks[b?.id];
+    const fromPhoto = look?.marketFront?.[year] || look?.openBelfry?.includes(year) || look?.onPosts?.includes(year);
+    d.append(note(place?.model || (fromPhoto && look.why) || 'The model estimates paint, roof pitch, most doors and windows, and heights absent from the survey. The trees, the traffic and most of the people are illustrative.'));
     if (b) d.append(note('Measurements span the main section, including projections. Map numbers were assigned by the surveyor. The outlines alone cannot establish who lived here or when a building went up.'));
-    this.sourcesFor([...(place?.sources || []), 'maps', 'plats'], sheet);
+    this.sourcesFor([...(place?.sources || []), ...(fromPhoto ? ['photo-notes'] : []), 'maps', 'plats'], sheet);
     const actions = $('actions');
     actions.hidden = false;
     actions.append(button(this.controls.map ? 'See in 3D' : 'See on map', () => this.map(!this.controls.map)),
@@ -271,6 +283,8 @@ export class Guide {
     this.open('help', 'Exploring Eureka', 'Visitor guide');
     this.content.append(p('Choose a building or search for an ancestor, trade or street. Try the Isaak store, then change the year to see how the shop grew.'),
       button('Visit the store', () => this.select(this.list[0], true), 'inline'),
+      section('Photographs'),
+      p('Choose Photos or a photographer in the street. Drag the divider to compare the print with the town. The camera positions are estimates from the maps and pictures. Some views switch to a different survey.'),
       section('Moving around'),
       p('Drag to move. Scroll or pinch to zoom. In 3D, right-drag or use two fingers to turn and tilt. Choose Walk to step into the street. Drag to look around and tap the ground to walk.'),
       note('Arrow keys or W A S D move. Q and E turn, R and F tilt, + and − zoom. Use / to search and Escape to close. The corner brackets return to the starting view.'),

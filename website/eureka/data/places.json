@@ -16,11 +16,14 @@
         "1913": "Now a general store with a second, one-storey shop on the west side and a warehouse at the alley. A 1909 sale advertisement offered flannel, towels, trousers, overshoes, steel shovels and stovepipe.",
         "1921": "Marked “Variety” on the map. David had died in December 1917. The map draws an iron canopy over the sidewalk and a separate building for a car at the back."
       },
-      "model": "The early photograph guides the shopfront, cornice, stairs and signs. Paint colors are estimates. We kept the names on the pediment after Mewing left, though we don’t know how long they remained. The worn inscription looks like 1892. It cannot tell us exactly when the store was built or when the picture was taken. The canopy lettering shown in 1921 follows an undated view and may belong to a different year. The outside stair is missing from the 1898 and 1904 drawings. We kept it because the maps before and after show it.",
+      "model": "The early photo supplies the name panel, window pairs and stair. A later view shows the same corner with a plain cornice and a wide awning. We use that appearance in 1921. The transition date, paint colors and purpose of the roof poles are uncertain. The stair is inferred between the 1893 and 1913 drawings. Through 1904 the people and wagon out front follow the early photo.",
       "photos": [
-        { "src": "/img/photos/1892-eureka-hardware-store.jpg", "alt": "Two-storey metal-fronted store with an outside stair, townspeople standing along both sides", "caption": "Mewing & Isaak, early 1890s", "credit": "Eureka Pioneer Museum" }
+        { "src": "/img/photos/1892-eureka-hardware-store.jpg", "alt": "Two-storey metal-fronted store with an outside stair, townspeople standing along both sides", "caption": "Mewing & Isaak, early 1890s", "credit": "Eureka Pioneer Museum", "years": [1893, 1898, 1904, 1913] },
+        { "src": "/eureka/archive/p35-variety-store.jpg", "alt": "Wide canopy and plain cornice on the later store", "caption": "The later storefront, undated", "credit": "Photographer unknown", "years": [1921] },
+        { "src": "/eureka/archive/p26-hardware-interior.jpg", "alt": "A long glass counter, drawers, lamps, chairs and harnesses inside the hardware store.", "caption": "The mount names David Isaak and Mewing. Look at the goods stacked right up to the ceiling.", "credit": "Eureka Pioneer Museum · 328" },
+        { "src": "/eureka/archive/p30-wireless-room.jpg", "alt": "Four men at a wireless set beneath a Eureka pennant.", "caption": "The mount associates the wireless room with the five-and-ten and says 1914 and 9PI. The call sign conflicts with the prewar record. Its exact room is unconfirmed.", "credit": "Eureka Pioneer Museum · 95", "years": [1913, 1921] }
       ],
-      "sources": ["photo-store", "deeds", "memoir", "mewing", "sale-1909", "david-obituary", "watkins", "dossier"]
+      "sources": ["photo-store", "eureka-views", "photo-notes", "deeds", "memoir", "mewing", "sale-1909", "david-obituary", "watkins", "dossier"]
     },
     {
       "id": "david", "kind": "family", "pin": "David & Hannah Isaak", "title": "David and Hannah Isaak’s house", "spot": [-316, 318], "certainty": "documented",
@@ -85,7 +88,8 @@
         { "src": "/img/photos/1892-eureka-wheat-market.jpg", "alt": "Dozens of wagons loaded with grain sacks in a wide dirt street between granaries", "caption": "The wheat market in 1892. The building under scaffolding may be the hall.", "credit": "Eureka Pioneer Museum", "years": [1893] },
         { "src": "/img/photos/1922-eureka-band.jpg", "alt": "Three rows of Eureka musicians in white, with brass instruments and drums", "caption": "The Eureka City Band in 1922, a year after this survey. The family gallery identifies Albert Isaak at the far left of the front row. This is a later group than the one at the wedding.", "credit": "Eureka Pioneer Museum", "years": [1921] }
       ],
-      "sources": ["wedding", "photo-market", "photo-band", "gallery", "dossier"]
+      "model": "The later front gable, belfry and paired windows follow a probable view of the hall at a Fourth of July gathering. The date of the change is unknown.",
+      "sources": ["wedding", "photo-market", "photo-band", "gallery", "photo-notes", "dossier"]
     },
     {
       "id": "elevator", "kind": "family", "pin": "Solomon Isaak elevator", "title": "Solomon Isaak’s grain elevator", "spot": [499, -310], "certainty": "documented",
@@ -138,25 +142,26 @@
     },
     {
       "id": "wheat", "kind": "town", "pin": "Wheat market", "title": "The wheat market", "spot": [268, -470], "always": [1893, 1898, 1904],
-      "where": "Market Street, north of Main",
+      "spots": { "1893": [565, 242] },
+      "where": "Market Street and the railway grounds",
       "story": [
         "After harvest this street filled with wagons. Farmers came from as far as 60 or 65 miles northwest, two days on the road, because Eureka was the end of the railway. Buyers climbed onto the wagons to look at the wheat and bid for it.",
         "Between September and December 1899, 999 railway cars of wheat left Eureka, and that was a poor year."
       ],
       "years": {
-        "1893": "The map shows granaries on both sides of the street, many of them standing on posts.",
+        "1893": "Behind Market Street, a granary on posts at 207½ and the open ground toward the tracks fit the photograph of the wheat market. Other granaries stood north of Main.",
         "1904": "The railway had gone on north two years earlier. Only a few granaries are left."
       },
-      "model": "The wagons and teams copy the kinds in the 1892 photograph. Their number and places are ours.",
+      "model": "The nearer teams and people in the 1893 yard stand where the 1892 photograph shows them. The crowd beyond, the faces and the colors are illustrative.",
       "photos": [{ "src": "/img/photos/1892-eureka-wheat-market.jpg", "alt": "Dozens of wagons loaded with grain sacks in a wide dirt street between granaries", "caption": "The wheat market in 1892", "credit": "Eureka Pioneer Museum" }],
-      "sources": ["photo-market", "miller-1900", "city-history"]
+      "sources": ["photo-market", "photo-notes", "miller-1900", "city-history"]
     },
     {
       "id": "fire", "kind": "town", "pin": "Fire of July 1898", "pins": { "1893": "Three granaries" }, "title": "Three granaries burn", "spot": [165, -650], "always": [1893, 1898],
       "where": "Market Street, at First Avenue",
       "story": ["On 5 July 1898 fire destroyed three grain warehouses here. The surveyor who came that October wrote it on the map."],
       "years": {
-        "1893": "Three granaries stand here, belonging to W. T. Lightner, E. Bach and F. W. Wilson. The 1898 note doesn’t name the ones that burned.",
+        "1893": "Three granaries stand here, belonging to M. T. Lightner, E. Bach and F. W. Wilson. The 1898 note doesn’t name the ones that burned.",
         "1898": "The ground is empty. The surveyor’s note reads “3 grain w. ho’s destroyed by fire July 5th 1898”."
       },
       "photos": [{ "src": "/eureka/archive/p393-farmers-unloading-wheat.jpg", "alt": "Farmers and teams outside a grain warehouse", "caption": "Unloading wheat in Eureka, published in 1900. The warehouse is unidentified.", "credit": "The Northwestern Miller, p. 393" }],
@@ -167,9 +172,9 @@
       "where": "beside the track, north of McPherson Street",
       "buildings": { "1893": "f3-depot-1", "1898": "f3-depot-1", "1904": "f3-depot-1", "1913": "f3-depot-1", "1921": "f3-depot-1" },
       "story": ["The city’s history dates the first train to 27 July 1887. The Chicago, Milwaukee & St. Paul brought settlers, lumber and coal in and carried wheat out. Eureka stayed the end of the line until 1902."],
-      "model": "The maps give the depot’s outline. The train is ours, a type common on such lines.",
+      "model": "The maps give the depot’s outline. The end windows and roof follow a station photograph from 1898. The train is an example of the type used on such lines.",
       "photos": [{ "src": "/eureka/archive/p425-grain-warehouses.jpg", "alt": "Grain warehouses and elevators beside the tracks at Eureka", "caption": "The railway yard, published in 1900", "credit": "The Northwestern Miller, p. 425" }],
-      "sources": ["city-history", "miller-1900"]
+      "sources": ["city-history", "miller-1900", "photo-notes"]
     },
     {
       "id": "mill", "kind": "town", "pin": "Flour mill", "title": "Eureka Roller Mills", "spot": [470, 966],
@@ -198,7 +203,8 @@
       "where": "Pfeffer Street, between Third and Fourth",
       "buildings": { "1898": "pfeffer-403-c", "1904": "pfeffer-403-c", "1913": "pfeffer-403-b", "1921": "pfeffer-403-b" },
       "story": ["Children went to school in a cluster of small wooden buildings, across the street from Gottlieb Isaak and a few steps from David’s house. By 1913 there was a brick school with steam heat and a 70-foot tower."],
-      "sources": ["map-1898", "map-1913"]
+      "model": "A 1920 newspaper photograph shows a corner tower. We place it at the clipped southeast entrance in the brick school plans.",
+      "sources": ["map-1898", "map-1913", "photo-notes"]
     },
     {
       "id": "water", "kind": "town", "pin": "Water works", "title": "Water for fires", "spot": [-635, -50], "always": [1898, 1904, 1913, 1921],
@@ -207,9 +213,9 @@
       "years": {
         "1893": "No water works yet, and the survey didn’t reach this block.",
         "1913": "The tank holds 67,000 gallons, and a gasoline engine helps the windmill.",
-        "1921": "A round reservoir of 120,000 gallons stands beside a brick fire station."
+        "1921": "A 1920 newspaper caption reports that the old tower burned in January 1914. This survey shows a round reservoir of 120,000 gallons beside a brick fire station."
       },
-      "sources": ["map-1893", "map-1898", "map-1913", "map-1921"]
+      "sources": ["map-1893", "map-1898", "map-1913", "map-1921", "photo-notes"]
     },
     {
       "id": "hotel", "kind": "town", "pin": "Knickerbocker Hotel", "pins": { "1921": "Hotel" }, "title": "The Knickerbocker Hotel", "spot": [310, -76],
@@ -233,7 +239,8 @@
       "where": "east of the railway, on the north edge of town",
       "buildings": { "1913": "g2-school-1", "1921": "g2-school-1" },
       "story": ["The 1913 map puts the college in a separate inset. Look for the long three-storey building with a dining room and kitchen. In 1933 Eureka Lutheran College merged with St. Paul-Luther in Minnesota."],
-      "sources": ["college", "map-1913"]
+      "model": "The postcard shows two full floors above a raised basement, with dormers lighting the third level. The west entrance porches are clear on the 1921 inset. Their use in 1913 is an estimate.",
+      "sources": ["college", "map-1913", "college-card", "photo-notes"]
     }
   ]
 }

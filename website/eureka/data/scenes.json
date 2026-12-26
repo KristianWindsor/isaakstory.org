@@ -1,0 +1,107 @@
+{
+  "about": "People and things in front of each historic camera, one scene per view in views.json. Places are [feet east, feet south] from Main and Second. They come from projecting the photograph onto the ground from its estimated viewpoint, so they can be a few feet off. Headings run clockwise from north. Without a face heading, someone faces the camera. on is feet above grade, or stairs or floor for the store. hands are left then right, each a pose or a point [east, south, feet above grade] to reach. tall leaves out the hat. Clothes follow the photograph. Faces and colors are illustrative. who describes a person, and why gives any name written on the print. clear is ground kept free of the everyday town. rigs are [kind, east, south, heading, hide]. A crowd is more of the same, left out on phones.",
+  "scenes": [
+    {
+      "view": "hardware",
+      "why": "Six adults and two boys on the walk, five men on the stairs and a boy on the wagon, in photo-store. The walk, crossing and wagon follow the same photograph. Later blue writing puts D Isaak below the man in the doorway and Mewing below the man in a bow tie.",
+      "clear": [[[13, -5], [13, -22], [-10, -48], [-10, -92], [-24, -96], [-24, -66], [-28, -51], [-60, -51], [-60, -33], [-20, -20]]],
+      "people": [
+        { "who": "Woman in a pale shawl", "at": [-33.6, -39.6], "on": 0.2, "tall": 5, "woman": true, "legs": "brown skirt", "shirt": "brown", "shawl": "cream", "hair": "black", "hands": ["folded", "folded"], "collar": "none" },
+        { "who": "Man in the doorway", "at": [-41.9, -49.1], "on": 0.41, "tall": 5.45, "hat": "black cap", "coat": "charcoal jacket", "vest": "charcoal", "tie": "black", "legs": "charcoal trousers" },
+        { "who": "Man with his hands on his hips", "at": [-37.3, -48.2], "on": 0.41, "tall": 5.6, "hat": "black visor", "coat": "charcoal jacket", "buttoned": true, "beard": "moustache", "legs": "charcoal trousers", "hands": ["hip", "hip"], "feet": 0.5 },
+        { "who": "Man in a bow tie", "at": [-35, -48.9], "on": 0.41, "tall": 5.5, "hat": "brown bowler", "coat": "grey jacket", "open": 0.55, "vest": "pale", "tie": "bow", "legs": "grey trousers", "step": -0.2 },
+        { "who": "Man with a watch chain", "at": [-32.1, -51], "on": 0.41, "tall": 5.6, "hat": "black brim", "coat": "charcoal jacket", "open": 0.6, "vest": "charcoal", "chain": true, "beard": "moustache", "legs": "charcoal trousers", "hands": ["hip", "down"] },
+        { "who": "Man in overalls", "at": [-31.1, -55.4], "on": 0.35, "tall": 5.95, "hat": "brown bowler", "shirt": "blue", "legs": "denim overalls", "beard": "goatee", "collar": "none", "hands": ["hip", "hip"], "feet": 0.42 },
+        { "who": "Boy in a pale round hat", "at": [-30.8, -58.6], "on": 0.33, "tall": 3.65, "hat": "cream sailor", "coat": "navy blouse", "legs": "denim overalls", "hands": ["pocket", "pocket"] },
+        { "who": "Boy in a dark hat", "at": [-31.6, -62.9], "on": 0.29, "tall": 4.5, "hat": "black brim", "coat": "charcoal jacket", "vest": "charcoal", "legs": "charcoal trousers" },
+        { "who": "Man at the foot of the stairs", "at": [-29.9, -65.2], "on": 0.28, "building": "main-310", "tall": 5.6, "hat": "charcoal brim", "coat": "charcoal jacket", "legs": "charcoal trousers" },
+        { "who": "Man on the lower steps", "at": [-30.7, -72.7], "on": "stairs", "building": "main-310", "tall": 5.5, "hat": "charcoal brim", "shirt": "olive", "beard": "moustache", "collar": "none", "legs": "charcoal trousers", "hands": [[-29.1, -72.2, 8.9], "down"] },
+        { "who": "Bearded man by the upper door", "at": [-32.1, -81.9], "on": "stairs", "building": "main-310", "tall": 5.6, "hat": "brown brim", "coat": "brown jacket", "vest": "charcoal", "beard": "full", "legs": "tan trousers", "hands": ["down", "chin"] },
+        { "who": "Man in a wide hat", "at": [-30, -82.6], "on": "stairs", "building": "main-310", "face": 205, "tall": 5.5, "hat": "black wide", "coat": "black jacket", "buttoned": true, "legs": "black trousers" },
+        { "who": "Man on the landing", "at": [-30.5, -89.5], "on": "stairs", "building": "main-310", "tall": 5.6, "hat": "charcoal cap", "shirt": "charcoal", "braces": true, "collar": "none", "legs": "charcoal trousers", "hands": ["hip", "down"] },
+        { "who": "Boy driving the wagon", "at": [-20.7, -68.1], "on": 4.9, "face": 188, "seated": true, "tall": 4.95, "hat": "black bowler", "coat": "charcoal jacket", "robe": "charcoal", "legs": "charcoal trousers", "hands": ["lap", "lap"] }
+      ],
+      "things": [
+        { "kind": "farm wagon", "at": [-21, -71.4], "heading": 188, "horses": ["brown", "white"], "cans": 5 }
+      ]
+    },
+    {
+      "view": "interior",
+      "why": "The group down the aisle in Museum 328 (eureka-views). A blue arrow marks the man with a hand on the counter as Mewing, and David Isaak is written below the man behind it. The room behind them is imagined, so the spacing is too.",
+      "people": [
+        { "who": "Man behind the counter", "at": [-53.5, -77.5], "on": "floor", "building": "main-310", "face": 125, "tall": 5.5, "hat": "charcoal cap", "coat": "charcoal jacket", "buttoned": true, "legs": "charcoal trousers", "hands": [[-52.4, -76.9, 4.25], [-52.4, -78.1, 4.25]] },
+        { "who": "Second man behind the counter", "at": [-53.5, -90], "on": "floor", "building": "main-310", "face": 125, "tall": 5.5, "hat": "black cap", "coat": "charcoal jacket", "vest": "charcoal", "legs": "charcoal trousers" },
+        { "who": "Man with a hand on the counter", "at": [-48.4, -78.5], "on": "floor", "building": "main-310", "tall": 5.6, "hat": "charcoal cap", "coat": "grey jacket", "vest": "grey", "tie": "bow", "legs": "grey trousers", "hands": ["down", [-50.1, -78.2, 4.3]] },
+        { "who": "Man in the aisle", "at": [-46.2, -87], "on": "floor", "building": "main-310", "tall": 5.6, "hat": "black brim", "coat": "brown jacket", "vest": "brown", "legs": "charcoal trousers" },
+        { "who": "Man in a dark suit", "at": [-44.9, -92], "on": "floor", "building": "main-310", "tall": 5.6, "hat": "black bowler", "coat": "black jacket", "buttoned": true, "legs": "black trousers" },
+        { "who": "Man at the back", "at": [-43.4, -98], "on": "floor", "building": "main-310", "tall": 5.5, "coat": "charcoal jacket", "legs": "charcoal trousers", "hands": ["hip", "down"] },
+        { "who": "Man in a fur cap behind the stock", "at": [-36.3, -82], "on": "floor", "building": "main-310", "tall": 5.6, "hat": "black fur", "tie": "black", "coat": "charcoal jacket", "legs": "charcoal trousers" },
+        { "who": "Another man behind the stock", "at": [-36.3, -92], "on": "floor", "building": "main-310", "tall": 5.5, "hat": "black brim", "coat": "brown jacket", "legs": "charcoal trousers" },
+        { "who": "Figure half hidden by a lampshade", "at": [-36.3, -99.5], "on": "floor", "building": "main-310", "tall": 5.4, "hat": "black brim", "coat": "charcoal jacket", "legs": "charcoal trousers" }
+      ]
+    },
+    {
+      "view": "wheat",
+      "why": "Wagons and people in photo-market. The rigs were placed by their wheels. The crowd stands for the teams farther up the yard, which are too dense to count.",
+      "clear": [[[600, 405], [690, 405], [655, 235], [612, 60], [565, -75], [470, -80], [490, 60], [505, 200], [552, 300], [560, 345]]],
+      "rigs": [
+        ["driven", 600.9, 373.6, 196, "brown"], ["oxen", 597, 356.8, 354, "brown"], ["oxen", 622, 354.3, 11, "black"], ["driven", 631.4, 362.7, 14, "brown"],
+        ["load", 637, 374.1, 14, "bay"], ["load", 636.9, 386, 118, "black"], ["load", 655.8, 380.7, 149, "brown"], ["driven", 647.9, 358.7, 145, "black"],
+        ["load", 636.6, 329.7, 65, "bay"], ["load", 655.7, 329.2, 126, "brown"], ["load", 633, 302.2, 109, "bay"], ["load", 622.7, 291.5, 110, "black"],
+        ["driven", 608.2, 268.7, 125, "brown"], ["load", 613.5, 263.5, 123, "bay"], ["idle", 638.2, 280.4, 3], ["oxen", 630.3, 267, 41, "brown"],
+        ["bare", 597.4, 277.2, 54, "bay"], ["idle", 575.4, 280.4, 16], ["load", 532.1, 233, 179, "bay"], ["load", 537.3, 204.8, 208, "brown"],
+        ["load", 581.7, 193.9, 33, "black"], ["driven", 583.5, 314.7, 55, "bay"], ["bare", 575.4, 332.5, 312, "brown"], ["bare", 559.2, 316.4, 312, "black"],
+        ["bare", 560.1, 155.5, 318, "bay"], ["driven", 526.1, 134, 60, "black"], ["driven", 521, 45.2, 191, "brown"], ["driven", 574.2, 92.5, 54, "white"],
+        ["bare", 543.5, 40.4, 344, "bay"], ["driven", 560.1, 38.5, 55, "brown"]
+      ],
+      "crowd": [
+        ["load", 534.1, -16.5, 51, "black"], ["load", 527, 4, 51, "bay"], ["load", 544.1, -45.7, 51, "brown"], ["load", 495.4, -53.8, 60, "bay"],
+        ["load", 510.4, -8, 330, "white"], ["load", 493.5, 13.5, 150, "black"], ["load", 503.5, 20, 150, "brown"], ["load", 445.3, -142.7, 60, "bay"],
+        ["load", 406.6, -212.7, 70, "brown"], ["load", 440, -201.6, 55, "black"], ["load", 382.7, -316.6, 60, "bay"], ["load", 395.9, -344.4, 60, "brown"],
+        ["load", 508.6, -130, 51, "bay"], ["load", 464.9, -58.9, 75, "grey"]
+      ],
+      "people": [
+        { "who": "Boy watching the wagons", "at": [571.5, 364.4], "tall": 3.9, "hat": "charcoal cap", "coat": "charcoal jacket", "buttoned": true, "legs": "charcoal trousers", "hands": ["pocket", "pocket"] },
+        { "who": "Man with the oxen", "at": [600.2, 343.6], "tall": 5.4, "hat": "black brim", "coat": "charcoal jacket", "legs": "charcoal trousers", "hands": ["hip", [598.7, 344.0, 4.9]] },
+        { "who": "Man in a white collar", "at": [636.3, 397.3], "tall": 5.7, "hat": "charcoal brim", "coat": "black jacket", "vest": "black", "legs": "black trousers" },
+        { "who": "Man in a pale hat by the team", "at": [644.5, 397.7], "face": 60, "look": 150, "tall": 5.6, "hat": "tan brim", "coat": "brown jacket", "legs": "charcoal trousers" },
+        { "who": "Man standing on the grain", "at": [638.6, 387], "on": 5.35, "tall": 5.5, "hat": "black brim", "coat": "charcoal jacket", "vest": "charcoal", "legs": "charcoal trousers", "feet": 0.4 },
+        { "who": "Man in a long coat on the grain", "at": [656.9, 382.4], "on": 5.35, "tall": 5.6, "hat": "charcoal cap", "coat": "charcoal overcoat", "hem": 1.3, "legs": "charcoal trousers" },
+        { "who": "Man in a fur hat among the sacks", "at": [622, 356.4], "on": 5.35, "face": 60, "seated": true, "tall": 5.5, "hat": "brown fur", "coat": "brown jacket", "buttoned": true, "legs": "charcoal trousers", "hands": ["lap", "lap"] },
+        { "who": "Man by the long granary", "at": [658.7, 316], "tall": 5.4, "hat": "charcoal cap", "coat": "charcoal jacket", "legs": "charcoal trousers", "hands": ["down", "hip"] },
+        { "who": "Man crossing the yard", "at": [571, 291.2], "face": 100, "tall": 5.5, "hat": "black brim", "coat": "charcoal jacket", "legs": "charcoal trousers", "step": 0.35 },
+        { "who": "Man by a loaded wagon", "at": [526.5, 216.1], "tall": 5.4, "hat": "charcoal brim", "coat": "charcoal jacket", "legs": "charcoal trousers" },
+        { "who": "Man in the distance", "at": [529.8, 107.4], "tall": 5.6, "hat": "black brim", "coat": "black jacket", "legs": "black trousers" },
+        { "who": "Man in the distance", "at": [556.5, 128.4], "face": 250, "tall": 5.6, "hat": "black brim", "coat": "charcoal jacket", "legs": "charcoal trousers" },
+        { "who": "Carpenter on the stable roof", "at": [542.6, 329.5], "on": 18, "building": "f5-stable-4", "tall": 5.6, "hat": "charcoal brim", "shirt": "white", "vest": "charcoal", "legs": "charcoal trousers", "hands": ["hip", "hip"], "feet": 0.35 }
+      ]
+    },
+    {
+      "view": "hunters",
+      "why": "Two men, a car, a line of ducks and two shotguns in the postcard in our photo gallery. The two dark figures under the awning are blurred in the original.",
+      "clear": [[[-156, -30], [-156, -45], [-134, -50], [-28, -50], [-28, -22], [-118, -20]]],
+      "people": [
+        { "who": "Hunter in a pale cap", "at": [-130.1, -41.4], "tall": 5.6, "hat": "cream cap", "coat": "brown overcoat", "fleece": true, "hem": 0.4, "legs": "brown trousers", "hands": [[-129.95, -39.3, 4.15], "fist"], "gloves": "brown" },
+        { "who": "Hunter in a cap with ear flaps", "at": [-130.4, -33.2], "tall": 5.75, "hat": "charcoal flaps", "coat": "olive overcoat", "fleece": true, "hem": 1.05, "legs": "olive trousers", "shoes": "brown", "hands": ["fist", [-130.2, -35, 3.75]] },
+        { "who": "Figure under the awning", "at": [-77, -46.8], "on": 0.55, "face": 200, "tall": 5.5, "hat": "black brim", "coat": "charcoal jacket", "legs": "charcoal trousers" },
+        { "who": "Figure under the awning", "at": [-72.6, -45.9], "on": 0.55, "face": 300, "tall": 5.4, "hat": "black cap", "coat": "black jacket", "legs": "black trousers" }
+      ],
+      "things": [
+        { "kind": "touring car", "at": [-127.8, -35.8], "heading": 184 },
+        { "kind": "ducks", "at": [-129.9, -37.1], "count": 23, "line": [[-129.8, -39.45, 4.05], [-129.75, -38.7, 3.55], [-129.8, -37.7, 3.3], [-129.85, -36.9, 3.85], [-129.9, -36.1, 3.3], [-130, -35, 3.65]] },
+        { "kind": "shotgun", "at": [-130.7, -38.75], "muzzle": [-129.75, -38.65, 3.7] },
+        { "kind": "shotgun", "at": [-131, -35.25], "muzzle": [-130.05, -35.1, 4.15] }
+      ]
+    },
+    {
+      "view": "variety",
+      "why": "No clear figures in the photograph (eureka-views, p35).",
+      "clear": [[[28, 37], [17, 37], [-62, -36], [-62, -51], [-20, -51], [-18, -30]]]
+    },
+    {
+      "view": "main",
+      "why": "The people on the postcard (main-card) are too small to place.",
+      "clear": [[[-194, -4], [-194, 11], [-130, 16], [-130, -18]]]
+    }
+  ]
+}
