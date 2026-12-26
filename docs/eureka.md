@@ -14,6 +14,10 @@ The editable files are in [website/eureka/data](../website/eureka/data/). To cha
 - `town.json` holds the street grid, alleys and park. `since` is the first survey using a segment in the model. `today` is an approximate modern alignment. `terrain.json` uses smoothed modern USGS elevation data from Terrain Tiles. The model infers fields, wheel tracks, trees, traffic, weather and lighting.
 - `looks.json` specifies individual visual decisions, with reasons. The renderer supplies period finishes and a small set of custom structures, including the store in [landmarks.js](../website/eureka/js/landmarks.js).
 
+For [buildings in the jubilee book](../research/dossiers/places/eureka-south-dakota.md#golden-jubilee-photographs), `jubilee.years` limits the model and its guide note to the matching surveys. The same ID can refer to different structures. Try the [wooden school](http://localhost:8000/eureka/#1898/school), then select 1913. The brick school uses the ID of an earlier wooden building next door.
+
+`form` selects a function through `jubileeForms` in [landmarks.js](../website/eureka/js/landmarks.js). Set `viewFrom` to the bearing **from the building to the viewer**, clockwise from north in degrees. Both the initial view and **Walk here** use it. Give the book page and any uncertainty in `why`. A plate may carry the date of the building or the congregation. Check the surrounding text and the footprint before assigning a survey.
+
 ## Match a photograph
 
 Open [the 1892 wheat market beside the 1893 survey](http://localhost:8000/eureka/#1893/photo/wheat). Drag across the granary at left. Check the door, roof ridge and post line against the [camera notes](../research/dossiers/places/eureka-south-dakota.md#photographs-and-camera-positions). In the town, look for a field camera or use **Photos**. The album changes surveys only if the current one is outside a view’s `years`.

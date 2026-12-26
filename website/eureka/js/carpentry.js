@@ -149,6 +149,15 @@ export function chimney(m, x, z, y0, y1, w = 1.7, color = [1, 1, 1], angle = 0) 
   m.prism(f.rect([-h - 0.16, -h - 0.16, h + 0.16, h + 0.16]), y1 - 0.75, y1 - 0.25, L.brick, shade(color, 0.92), { topColor: shade(color, 0.6) });
 }
 
+/** A hanging bell, with a flared lip and a clapper visible underneath. */
+export function bell(m, x, z, lip, radius, beam) {
+  const metal = rgb(0x594932);
+  m.cylinder(x, z, lip - .32 * radius, beam, .16, .16, 8, L.paint, metal);
+  for (const [a, b, r, s] of [[0, .14, 1, .97], [.14, .45, .97, .68], [.45, 1.25, .68, .48], [1.25, 1.45, .48, .17]]) {
+    m.cylinder(x, z, lip + radius * a, lip + radius * b, r * radius, s * radius, 16, L.paint, metal, { cap: false });
+  }
+}
+
 /** Box cornice with brackets across a wall. */
 export function cornice(m, w, s0, s1, y, h, d, color, { brackets = 3, off = 0, accent = shade(color, 0.86), layer = L.paint } = {}) {
   w.block(m, s0 - d * 0.7, s1 + d * 0.7, y - h * 0.34, y, d, layer, color, off);

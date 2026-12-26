@@ -168,15 +168,38 @@ export class Life extends THREE.Group {
     const roads = town.streets.filter(s => s.since <= year);
     const yards = buildings.filter(b => b.kind === 'dwelling');
     const planted = [];
-    const plant = (x, z, rnd, height) => {
+    const plant = (x, z, rnd, height, curb = false) => {
+      const size = curb ? 6 : 17;
       if (!coverage.some(poly => inside(poly, x, z)) ||
-          !this.room(x, z, 1, 0, 17, 17) ||
-          roads.some(road => road.lines.some(line => distanceToEdge(line, x, z, false) < road.width / 2 + 1)) ||
+          !this.room(x, z, 1, 0, size, size) ||
+          (!curb && roads.some(road => road.lines.some(line => distanceToEdge(line, x, z, false) < road.width / 2 + 1))) ||
           tracks.some(t => distanceToEdge(t.line, x, z, false) < 25) ||
           planted.some(([a, b]) => Math.hypot(a - x, b - z) < 20)) return;
       planted.push([x, z]);
       tree(m, rnd, x, this.h(x, z), z, height, year);
     };
+    // Market Street, west curb. The hotel portrait and the view west
+    // from the tracks show foliage by the porch (Jubilee pp. 71, 22).
+    // The 1922 street photograph suggests a longer row for June 1921.
+    const market = seeded('market-trees');
+    const row = year === 1921 ? [-185, -151, -121, -89, -59] : [-89, -59];
+    for (const z of row) plant(338, z, market, market.range(19, 26) * (year === 1898 ? .7 : 1), true);
+    if (year === 1898 || year === 1904) {
+      plant(342, 67, market, 13, true); // Bank of Eureka, p. 113.
+      plant(404, 41, market, 16, true); // Opposite corner, German Bank portrait.
+    }
+    // A sample of the college's 1912 planting (p. 241). Leave the west
+    // approach and both flights of steps clear in the postcard view.
+    const college = buildings.find(b => b.id === 'g2-school-1');
+    if (college) {
+      const [x0, z0, x1, z1] = bounds(college.parts[0].poly);
+      const sapling = (x, z) => {
+        const rnd = seeded('campus-' + x + '-' + z);
+        plant(x + rnd.range(-2, 2), z + rnd.range(-2, 2), rnd, rnd.range(13, 21) * (year === 1913 ? .32 : 1));
+      };
+      for (const z of [z0 - 28, z1 + 28]) for (let x = x0 - 24; x <= x1 + 32; x += 26) sapling(x, z);
+      for (let z = z0; z <= z1; z += 26) sapling(x1 + 24, z);
+    }
     if (year >= town.park.since) {
       const rnd = seeded('park'), [x0, z0, x1, z1] = bounds(town.park.poly);
       for (let i = 0; i < 28; i++) {

@@ -31,7 +31,8 @@ $places = townData('places')['places'];
 $sources = townData('sources')['sources'];
 $years = array_column($index['surveys'], 'year');
 checkEureka($years === [1893, 1898, 1904, 1913, 1921] && $index['start'] === 1898, 'Survey order or starting year');
-foreach (['looks', 'town', 'terrain'] as $file) {
+$looks = townData('looks')['buildings'];
+foreach (['town', 'terrain'] as $file) {
     townData($file);
 }
 foreach ($sources as $key => $source) {
@@ -66,6 +67,17 @@ foreach ($index['surveys'] as $info) {
                 checkEureka(count($pt) === 2 && is_numeric($pt[0]) && is_numeric($pt[1]), "Invalid $year point for $id");
             }
         }
+    }
+}
+foreach ($looks as $id => $look) {
+    if (!isset($look['jubilee'])) {
+        continue;
+    }
+    $detail = $look['jubilee'];
+    checkEureka(!empty($detail['form']) && !empty($detail['years']) && is_array($detail['years']) && !empty($detail['why']), "Incomplete Jubilee details for $id");
+    checkEureka(is_numeric($detail['viewFrom'] ?? null) && $detail['viewFrom'] >= 0 && $detail['viewFrom'] < 360, "Invalid approach to $id");
+    foreach ($detail['years'] as $year) {
+        checkEureka(in_array($year, $years, true) && isset($buildings[$year][$id]), "Missing $year Jubilee building $id");
     }
 }
 foreach ($places as $place) {

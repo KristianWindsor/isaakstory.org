@@ -200,9 +200,9 @@ async function start() {
   function go(t) {
     const { x, z, top } = t.spot;
     const size = t.building ? Math.max(...dimensions(t.building._main || t.building.parts[0]), top) : 110;
-    const yaw = { s: .48, w: -1.4, n: Math.PI - .45, e: 1.16 }[t.building?.faces] ?? -.84;
+    const yaw = t.spot.yaw ?? { s: .48, w: -1.4, n: Math.PI - .45, e: 1.16 }[t.building?.faces] ?? -.84;
     const factor = compact() ? 1.55 : 1;
-    const dist = controls.map ? Math.max(225, size * 3) : Math.max(125, size * 2.4);
+    const dist = controls.map ? Math.max(225, size * 3) : Math.max(125, size * 2.4, t.spot.yaw == null ? 0 : top * 3.15);
     controls.fly({ x, z, dist: dist * factor, pitch: .51, yaw }, 1.1);
   }
   function select(t, focus) {
@@ -223,11 +223,12 @@ async function start() {
     if (controls.walking && !t) { controls.rise(); return; }
     if (!t) { controls.land(); return; }
     const { x, z, top } = t.spot;
-    const angle = { s: 0, n: Math.PI, e: Math.PI / 2, w: -Math.PI / 2 }[t.building?.faces] ?? (t.water ? .95 : -.8);
+    const angle = t.spot.yaw ?? { s: 0, n: Math.PI, e: Math.PI / 2, w: -Math.PI / 2 }[t.building?.faces] ?? (t.water ? .95 : -.8);
     const dist = Math.max(54, top * 1.75);
     // Seek a clear sight line outside the front, avoiding adjacent buildings.
     let view;
-    for (const extra of [.45, -.35, 0, .85, -.85, 1.57, -1.57, Math.PI]) {
+    const approaches = t.spot.yaw == null ? [.45, -.35, 0] : [0, .45, -.35];
+    for (const extra of [...approaches, .85, -.85, 1.57, -1.57, Math.PI]) {
       const yaw = angle + extra, dx = Math.sin(yaw), dz = Math.cos(yaw);
       let step = 0;
       let blocked = false;
@@ -414,7 +415,7 @@ async function start() {
     $('hint').hidden = true;
     if (guide.page === 'place') {
       const same = old.place ? guide.list.find(t => t.place === old.place) : null;
-      if (same) select(same, old.place.id === 'light' || !old.present);
+      if (same) select(same, old.building?.id !== same.building?.id || !old.present);
       else {
         close();
         hint('Same view, new survey. Select a building to see its record.');

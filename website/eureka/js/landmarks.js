@@ -1,6 +1,9 @@
 // Buildings that need their own treatment: the Mewing & Isaak store (from the early store photograph), grain
 // elevators, the depot, City Hall, the brick school and college, lumber sheds and a house being framed.
 import { LAYER as L, rgb, shade, clamp, lerp, area, centroid, bounds, gridAngle, rectangles, clockwise, Frame, Wall, walls, inside } from './kit.js';
+import { bank, hotel, rollerMill } from './businesses.js';
+import { church } from './churches.js';
+import { brickSchool, frameSchool } from './schools.js';
 import { college } from './college.js';
 import { hardwareInterior } from './interior.js';
 import { marketBuilding } from './market.js';
@@ -8,64 +11,30 @@ import { gable, hip, leanTo, sash, door, barnDoor, spaced, post, chimney, cornic
 
 const CREAM = rgb(0xe9e4d3), IRON = rgb(0xdedbcb), RAW = [1, 0.97, 0.92];
 
+const jubileeForms = {
+  hotel, bank, mill: rollerMill, brickSchool, frameSchool,
+  zion: church, catholic: church, congregational: church, reformed: church,
+};
+
 /** Returns true when the building was drawn here. */
 export function landmark(t, b, rnd) {
+  const detail = t.looks[b.id]?.jubilee;
+  if (detail?.years.includes(t.year)) {
+    jubileeForms[detail.form](t, b, rnd, detail.form);
+    return true;
+  }
   const front = t.looks[b.id]?.marketFront?.[t.year];
   if (front) { marketBuilding(t, b, rnd, front); return true; }
   if (b.id === 'main-310') { store(t, b, rnd); return true; }
   if (t.looks[b.id]?.onPosts?.includes(t.year)) { raisedGranary(t, b, rnd); return true; }
-  if (t.looks[b.id]?.openBelfry?.includes(t.year)) { reformedChurch(t, b, rnd); return true; }
   if (b.tower) { elevator(t, b, rnd); return true; }
   if (b.kind === 'depot') { depot(t, b, rnd); return true; }
   if (b.id === 'market-130-131') { cityHall(t, b, rnd); return true; }
   if (b.id === 'g2-school-1') { college(t, b); return true; }
-  if (b.kind === 'school' && b.parts[0].wall === 'brick') { brickSchool(t, b, rnd); return true; }
   if (b.kind === 'bandstand') { bandstand(t, b); return true; }
   if (b.kind === 'construction' && /erected/.test(b.use)) { framing(t, b); return true; }
   if (b.kind === 'lumber' && /shed/i.test(b.use)) { lumberShed(t, b, rnd); return true; }
   return false;
-}
-
-// The small Reformed Church print shows a square opening on each visible
-// side of the bell stage. The top of the roof is cropped out of the print.
-function reformedChurch(t, b, rnd) {
-  const m = t.m, f = new Frame(), [main, rear, ...side] = b.parts;
-  const look = t.look(b, main, rnd), { floor, foot } = t.level(main.poly, 1.5);
-  Object.assign(look, { wallColor: CREAM, trim: CREAM, edge: CREAM, soffit: CREAM, barge: true });
-  for (const p of [main, rear]) {
-    const rect = bounds(p.poly), top = floor + (p.height || 11);
-    const [, east, south, west] = t.shell(f.rect(rect), foot, floor, top, look);
-    gable(m, f, rect, top, 'v', .74, look);
-    if (p === rear) {
-      chimney(m, rect[2] - 2, (rect[1] + rect[3]) / 2, top, top + 10);
-      continue;
-    }
-    for (const w of [east, west]) for (const s of [7, 17, 27]) {
-      if (t.open(w, s)) t.pointed(w, s, floor + 2, 3.4, 8.2, look);
-    }
-    for (const s of [-3.2, 0, 3.2]) {
-      t.pointed(south, south.len / 2 + s, floor + 2.2, 2.45, s === 0 ? 10 : 8.2, look);
-    }
-    for (const s of [-2, 2]) sash(m, south, south.len / 2 + s, top + 1, 1.35, 2, { trim: CREAM, plain: true });
-  }
-  for (const p of side) {
-    const rect = bounds(p.poly), tower = p.storeys === 2 || p.height === 30;
-    const top = floor + (tower ? (p.height || 28) : 10);
-    const [, , south] = t.shell(f.rect(rect), foot, floor, top - (tower ? 5.2 : 0), look);
-    if (!tower) {
-      leanTo(m, f, rect, top + 1, 'u-', .18, look);
-      continue;
-    }
-    door(m, south, south.len / 2, floor, 4.2, 7.2, { trim: CREAM, double: true, light: false });
-    t.steps(south, south.len / 2, { foot, floor });
-    const frame = [rect[0] + .78, rect[1] + .78, rect[2] - .78, rect[3] - .78];
-    for (const [x, z] of f.rect(frame)) post(m, x, z, top - 5.3, top - .15, CREAM, .77, true);
-    m.prism(f.rect(rect), top - 5.46, top - 5.12, L.paint, CREAM);
-    m.prism(f.rect(rect), top - .6, top, L.paint, CREAM, { bottom: true });
-    const x = (rect[0] + rect[2]) / 2, z = (rect[1] + rect[3]) / 2;
-    m.cylinder(x, z, top - 3.7, top - .6, 1.6, .64, 12, L.paint, rgb(0x50493a));
-    hip(m, f, rect, top, 1.85, look, { over: .62 });
-  }
 }
 
 // The probable granary on posts in the wheat market photograph. Its
@@ -267,13 +236,16 @@ function depot(t, b, rnd) {
     if (over > 2) for (const w of list) { if (Math.abs(w.n[0] * face[0] + w.n[1] * face[1]) < 0.7) continue; for (const s of spaced(w.len, 8, 1)) { m.beam(w.at(s, lv.floor + h - 3.6, 0.1), w.at(s, lv.floor + h - 1.7, over - 0.5), 0.3, L.paint, trim); m.beam(w.at(s, lv.floor + h - 3.8, 0.12), w.at(s, lv.floor + h - 0.6, 0.12), 0.3, L.paint, trim); } }
     return { list, y, f, q, along };
   };
-  const A = body(tall, 19.5, 1.5, 0.43), B = low && body(low, 12, 3.4, 0.42);
+  const A = body(tall, 19.5, 2.8, 0.4), B = low && body(low, 12, 3.4, 0.42);
   for (const w of A.list) {
     const track = w.n[0] * face[0] + w.n[1] * face[1];
-    // Two vertical pairs on the south gable in the 1898 station photograph.
+    // The station view on p. 257 has light hoods standing out from the siding.
     if (w.n[0] * .2698 + w.n[1] * .9629 > .9) {
       for (const s of [w.len * .31, w.len * .72]) {
-        for (const y of [3, 12]) sash(m, w, s, lv.floor + y, 2.6, 4.8, { trim, bars: 2, glass: 'curtains', hood: true });
+        for (const y of [3, 12]) {
+          sash(m, w, s, lv.floor + y, 2.8, 5, { trim, bars: 1, glass: 'curtains' });
+          w.block(m, s - 1.95, s + 1.95, lv.floor + y + 5, lv.floor + y + 5.5, .55, L.paint, CREAM);
+        }
       }
       continue;
     }
@@ -334,30 +306,6 @@ function cityHall(t, b, rnd) {
   if (t.signs && !later) { const w = list.find((q) => q.n[0] < -0.8); t.signs.board(m, w, w.len / 2 - 8, w.len / 2 + 8, lv.floor + 11.2, lv.floor + 12.9, 0.2, t.year >= 1898 && t.year < 1920 ? 'OPERA HOUSE' : t.year < 1898 ? 'CITY HALL' : 'TOWN HALL', rnd, 'white'); }
   if (!later) chimney(m, u[2] - 6, u[3] - 8, top, top + 11, 2);
   t.smoke.push({ x: later ? u[0] + 10 : u[2] - 6, y: top + (later ? 12.2 : 11.2), z: u[3] - (later ? 10 : 8), size: 1.1, id: t.index });
-}
-
-/** Public school. The corner entrance and belfry appear in the July 1920 newspaper. */
-function brickSchool(t, b, rnd) {
-  const m = t.m, p = b.parts[0], h = p.height || 32, f = new Frame(gridAngle(p.poly), ...p.poly[0]), rects = rectangles(f.poly(p.poly)), lv = t.level(p.poly, 3.6), top = lv.floor + h - 2.5;
-  const look = { ...t.look(b, p, rnd), wall: L.brick, wallColor: [1, 0.96, 0.92], trim: rgb(0xd9cfb8), masonry: true, roof: L.shingle, roofColor: rgb(0x7d6c5e), edge: rgb(0xe6dfce), soffit: rgb(0xcfc6b2), barge: false };
-  const list = t.shell(p.poly, lv.foot, lv.floor, top, look, { base: L.stone }), n = Math.floor(p.storeys), per = (top - lv.floor) / n, face = t.facing(b);
-  hip(m, f, rects[0], top, 0.55, look, { over: 2 }); for (const r of rects.slice(1)) hip(m, f, r, top, 0.55, look, { over: 2 });
-  const corner = t.looks[b.id]?.towerCorner === 'se' && list.find(w => w.n[0] > .5 && w.n[1] > .5 && w.len > 10);
-  const front = corner || list.filter((w) => w.n[0] * face[0] + w.n[1] * face[1] > 0.8).reduce((a, w) => (!a || w.len > a.len ? w : a), null);
-  for (const w of list) {
-    w.block(m, 0, w.len, lv.floor - 0.7, lv.floor - 0.2, 0.25, L.paint, look.trim); w.block(m, 0, w.len, top - 1.1, top - 0.1, 0.5, L.paint, look.trim);
-    if (w.len < 6) continue;
-    for (let s = 0; s < n; s++) for (const q of spaced(w.len, 6.6, Math.min(4.4, w.len * 0.3))) { if (!t.open(w, q)) continue; if (w === front && s === 0 && Math.abs(q - w.len / 2) < 4.4) continue; sash(m, w, q, lv.floor + s * per + 2.7, 3.1, Math.min(7, per - 4), { trim: look.trim, bars: 1, glass: rnd.pick(['shade', 'shade', 'dark']), hood: false }); }
-    if (w === front) { door(m, w, w.len / 2, lv.floor, 6, 8, { trim: look.trim, color: rgb(0x5a3d2b), double: true, transom: 2.2 }); t.steps(w, w.len / 2, lv); }
-  }
-  { // The survey prints 70 feet. The choice of the clipped entrance is inferred.
-    const w = front, c = w.len / 2, o = 5.4, tp = clockwise([w.plan(c - o, 0.4), w.plan(c - o, -2 * o + 0.4), w.plan(c + o, -2 * o + 0.4), w.plan(c + o, 0.4)]), tf = new Frame(gridAngle(tp), ...tp[0]), tr = bounds(tf.poly(tp)), tTop = lv.floor + 60; const tl = walls(tp);
-    for (const v of tl) { v.quad(m, 0, v.len, top - 0.6, tTop, 0, L.brick, look.wallColor); v.block(m, 0, v.len, tTop - 9.6, tTop - 9.1, 0.3, L.paint, look.trim); for (const s of [v.len * 0.3, v.len * 0.7]) { v.quad(m, s - 1.1, s + 1.1, tTop - 8.4, tTop - 2.6, 0.05, L.paint, [0.15, 0.14, 0.13]); for (let i = 0; i < 6; i++) v.block(m, s - 1.1, s + 1.1, tTop - 8.2 + i * 0.95, tTop - 7.9 + i * 0.95, 0.2, L.paint, look.trim); } cornice(m, v, 0, v.len, tTop + 0.2, 1.6, 1, look.trim, { brackets: 0 }); }
-    hip(m, tf, tr, tTop + 0.2, 1.05, look, { over: 1.2 });
-  }
-  const [cx, cz] = f.from(lerp(rects[0][0], rects[0][2], 0.72), lerp(rects[0][1], rects[0][3], 0.3)); chimney(m, cx, cz, top, top + 16, 3); t.smoke.push({ x: cx, y: top + 17, z: cz, size: 1.6, id: t.index });
-  const info = { b, look, face, main: p, lv, rnd, top }; for (const q of b.parts.slice(1)) if (q.porch) t.porch({ ...info, b: { ...b, kind: 'school' } }, q); else t.wing(info, q);
-  t.ridge = null;
 }
 
 function bandstand(t, b) {
