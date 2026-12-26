@@ -644,7 +644,7 @@ August Isaak Jr. Descendants
   - ⑦ **Pamela R. Schafer** — Born June 18, 1954.
   - ⑦ **Jennifer Sielbach** — Born Sept. 14, 1956.
   - ⑦ **Roxanne M.** — Born Aug. 7-1959.
-  - ⑦ **William H.** — Born Aug. 21, 1966.
+  - ⑦ **William H.** — Born Aug. 31, 1966.
 - ⑥ **Raymond A. Guenthner** — March 17-1929. Married to [blank].
   - ⑦ **Pricillia M.[?]** — Born July 13-1951.
   - ⑦ **Raymond Scott** — Born Sept. 26-1953.
