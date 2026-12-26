@@ -48,8 +48,7 @@ function close() {
 function context(p) {
     const parent = p.parents[0];
     const spouse = p.partners[0];
-    const relation = p.alternative ? 'Possible fathers — '+p.parents.map(a=>a.name).join(' or ')
-        : p.grandparents.length ? 'Grandchild of '+p.grandparents[0].name
+    const relation = p===tree.root ? 'Root of the tree' : p.grandparents.length ? 'Grandchild of '+p.grandparents[0].name
         : parent ? (p.link==='possible' ? 'Possible child of ' : 'Child of ')+parent.name
         : spouse ? 'Spouse of '+spouse.name : p.birthplace;
     return [years(p),relation,p.id.toUpperCase()].filter(Boolean).join(' · ');
@@ -98,7 +97,7 @@ function search(type, from, query='') {
     function render() {
         const text = field.value.trim();
         current.query = text;
-        const featured = [...tree.candidates,...tree.line,...tree.candidates[0].children,
+        const featured = [...tree.line,...tree.root.children,
             ...tree.people.filter(p=>p.children.length>=8 && !p.partner)];
         const matches = (text ? searchFamily(tree.people,text) : [...new Set(featured)]).filter(p=>p!==from);
         heading.textContent = text ? matches.length+(matches.length===1 ? ' result' : ' results') : 'Start exploring';
@@ -162,17 +161,22 @@ function profile(p) {
     }
     if (p.bio) content.append(node('p',p.bio));
     if (p.note) content.append(node('p',p.note,'note'));
+    for (const account of p.accounts || []) {
+        section(account.name);
+        content.append(node('p',[account.born,account.birthplace].join(' · ')));
+        if (account.died) content.append(node('p','Died '+account.died+' · '+account.deathplace));
+        content.append(node('p',account.detail));
+    }
     if (p.mark) content.append(node('p','The chart marks generation '+p.mark+'. Following the connecting lines gives generation '+p.generation+'.','note'));
     if (p.portrait) content.append(link('See the family photographs on NDGenWeb',p.portrait));
     content.append(button('Find connection to…',()=>navigate({type:'pair',p}),'action'));
-    for (const [role,title] of [['Parent',p.alternative ? 'Possible fathers' : 'Parents'],['Partner','Spouses'],['Child','Children'],
+    for (const [role,title] of [['Parent',p.link==='possible' ? 'Possible parents' : 'Parents'],['Partner','Spouses'],['Child','Children'],
         ['Grandparent','Grandparents · parent omitted'],['Grandchild','Grandchildren · parent omitted']]) {
         const relatives = p.edges.filter(s=>s.role===role);
         if (!relatives.length) continue;
         section(title);
         for (const {person,edge} of relatives) {
-            let type = evidence(edge);
-            if (p.alternative && role==='Parent') type = edge.kind==='alternative' ? 'Research candidate' : '1952 chart';
+            const type = evidence(edge);
             content.append(row(person,[years(person),type].filter(Boolean).join(' · '),()=>choose(person),
                 edge.status==='possible' ? 'possible' : ''));
         }
@@ -210,7 +214,7 @@ function showPath(a,b,revisit=false) {
     if (highest>lastGeneration) showThrough(highest);
     content.append(node('h2',a.name+' → '+b.name,'person'));
     if (!steps) {
-        content.append(node('p','No supported route joins these entries. It would require treating both candidates for the same father as parents together.','note'));
+        content.append(node('p','No route between these people has been established.','note'));
         view.trace([a,b],[]);
     } else {
         view.trace([a,...steps.map(s=>s.person)],steps.map(s=>s.edge));
@@ -236,12 +240,12 @@ function guide() {
     first = current = null;
     openPanel('About this tree');
     content.append(node('h2','Following Allegra’s line','person'),
-        node('p','Start at the base. Each star is a person. Follow a branch upward to the next generation. Select the count under the title to grow the tree one generation at a time.'),
-        node('p','Select a star to meet someone. Zoom closer for more names or search the entire tree. Find connection traces the path between two people.'),
-        node('p','Drag to pan. Pinch or scroll to zoom. Turn on the orbit button and drag to rotate. On a keyboard, use the arrow keys, Shift to rotate, + and − to zoom and Home to start over.'));
+        node('p','Start at the roots. Each dot marks a person. Follow a branch upward to the next generation. Select the count under the title to grow the tree one generation at a time.'),
+        node('p','Pick a name or dot to light the path from Michael Andreas to that person. Zoom for more names, or use Find connection to trace the path between any two people.'),
+        node('p','Use the leaf button to switch between neon blue and natural bark. Drag to turn the tree. Use the orbit or pan button to choose what dragging does. Hold Shift for the other mode. Scroll or pinch to zoom. Use the arrow keys to move, + and − to zoom and Home to start over.'));
     section('Reading the lines');
-    content.append(node('p','Gold follows Allegra’s ancestry. Blue branches lead to other relatives. Lilac lines join spouses. The highlighted route between two people is mint green.'),
-        node('p','Dashed lines mark uncertain links. Richard A. Isaak’s 1952 chart names Johann Michel as Karl’s father. Research favors Andreas. No known record settles the question.','note'),
+    content.append(node('p','Amber traces Allegra’s branch. Each numbered level represents one generation. Lilac lines join spouses. The highlighted route between two people is mint green.'),
+        node('p','Dashed lines mark uncertain links. Michael Andreas is a single root in this view. The 1952 chart names Johann Michel as Karl’s father. Another account names Andreas as the younger Michel’s father. Their identities and Karl’s parentage remain open questions.','note'),
         node('p','The chart and its handwritten additions supply the branches. A solid link can still rest on the chart alone. Profiles distinguish these links from those supported by other records. A question mark flags an uncertain reading or date.'),
         link('Read the source comparisons','https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/topics/isaak-family-tree.md'));
     section('Who is shown');
@@ -252,21 +256,22 @@ function setRotate(on) {
     rotating = on;
     view.rotate(on);
     $('rotate').setAttribute('aria-pressed',String(on));
-    $('hint').textContent = on ? 'Drag to rotate · Tap orbit again to pan' : compact.matches ?
+    $('pan').setAttribute('aria-pressed',String(!on));
+    $('hint').textContent = on ? 'Drag to rotate   ·   Scroll to zoom   ·   Shift + drag to pan' : compact.matches ?
         'Pinch to zoom · Drag to pan' : 'Drag to pan   ·   Scroll to zoom   ·   Shift + drag to rotate';
 }
 function reset() {
     close();
     $('generations').open = false;
     showThrough(tree.generations);
-    setRotate(false);
+    setRotate(true);
     view.reset();
 }
 function showThrough(generation) {
     lastGeneration = generation;
     view.limit(generation);
     const count = tree.people.filter(p=>p.generation<=generation).length;
-    $('count').textContent = count+' people  ·  '+generation+(generation===1 ? ' generation' : ' generations');
+    $('count').textContent = count+(count===1 ? ' person' : ' people')+'  ·  '+generation+(generation===1 ? ' generation' : ' generations');
     Array.from($('levels').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i+1===generation)));
 }
 
@@ -284,7 +289,7 @@ function start(data) {
     }
     $('generations').ontoggle = ()=>view.redraw();
     showThrough(tree.generations);
-    setRotate(false);
+    setRotate(true);
 }
 
 try {
@@ -301,9 +306,16 @@ $('compare').onclick = ()=>navigate({type:'pair'});
 $('back').onclick = ()=>navigate(history.pop(),true);
 $('close').onclick = close;
 $('guide').onclick = guide;
+$('skin').onclick = ()=>{
+    const neon=$('skin').getAttribute('aria-pressed')!=='true';
+    $('skin').setAttribute('aria-pressed',String(neon));
+    $('skin').title=neon ? 'Switch to natural bark' : 'Switch to neon blue';
+    view.skin(neon);
+};
 $('in').onclick = ()=>view.zoom(1.45);
 $('out').onclick = ()=>view.zoom(1/1.45);
-$('rotate').onclick = ()=>setRotate(!rotating);
+$('rotate').onclick = ()=>setRotate(true);
+$('pan').onclick = ()=>setRotate(false);
 $('reset').onclick = reset;
 compact.addEventListener('change',()=>setRotate(rotating));
 document.addEventListener('pointerdown',e=>{

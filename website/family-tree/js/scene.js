@@ -1,307 +1,255 @@
-import {clamp, layout, projection, initial, height as treeHeight, radius as crownRadius} from './layout.js';
+import {clamp, layout, projection, initial, levelHeight, turn} from './layout.js';
 import {sky, halo} from './sky.js';
-import {years} from './family.js';
+import {years, rootPath} from './family.js';
+import {energy,routePoints} from './trail.js';
+import {specimens} from './wood.js';
+import {createModel} from './mesh.js';
+import {paintModel} from './paint.js';
 
-
-const turn = Math.PI*2;
-const warm = '#ffda94', cold = '#98e1ed', pathColor = '#bbffdd';
-const goldGlow = halo('#ffc36b'), blueGlow = halo('#60dafa'), pathGlow = halo('#67ffc6');
+const warm = '#ffce85', cold = '#aee5ee', pathColor = '#9fffe0';
+const goldGlow = halo('#ffc36b'), blueGlow = halo('#60dafa');
 
 export function scene(tree, onSelect) {
     layout(tree);
     const element = document.querySelector('#scene');
-    const canvas = element.querySelector('canvas');
-    const ctx = canvas.getContext('2d', {alpha:false});
+    const canvas = document.querySelector('#pins');
+    const ctx = canvas.getContext('2d');
+    const wood = document.querySelector('#wood');
+    const guides = document.querySelector('#guides');
+    const pulseLayer = document.querySelector('#energy');
+    const trail = energy(pulseLayer);
+    const model = specimens(tree);
+    const renderer = createModel(wood,model,tree.generations) || paintModel(wood,model);
     const labels = element.querySelector('#labels');
-    const fork = document.querySelector('#fork');
     const controls = ['.brand','nav','.legend','.controls','#hint'].map(s=>document.querySelector(s));
-    labels.replaceChildren();
     const camera = {...initial};
     const events = new AbortController();
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-    let width, height, ratio, background, unit, spread, cx, cy, mobile;
-    let lastGeneration = tree.generations;
+    let width, height, ratio, unit, radial, cx, cy, mobile;
+    let lastGeneration = tree.generations, neon = true;
     let animation, frame, selected, hover, route, active = new Set(), focus = new Set();
-    let labelBoxes = [], visible = [], rotating = false;
+    let labelBoxes = [], visible = [], rotating = true;
 
     function viewport() {
-        const panel = document.querySelector('#panel');
-        const bounds = panel.getBoundingClientRect();
+        const bounds = document.querySelector('#panel').getBoundingClientRect();
         const right = mobile || !bounds.width ? width : bounds.left;
-        const top = height<510 ? 51 : mobile ? 94 : 88;
-        const bottom = mobile && bounds.height ? bounds.top : height - (height<510 ? (mobile ? 104 : 52) : mobile ? 160 : 151);
+        const headerBottom = controls[0].getBoundingClientRect().bottom;
+        const top = bounds.width ? Math.max(height<510 ? 55 : 94,headerBottom+9)
+            : height<510 ? 55 : mobile ? 94 : 83;
+        const bottom = mobile && bounds.height ? bounds.top : height - (mobile ? 104 : height<510 ? 59 : 92);
         cx = right/2;
         cy = (top+bottom)/2;
-        return {right,bottom,top,cx,cy,unit,spread};
+        return {right,bottom,top,cx,cy,unit,radial};
     }
 
     function resize() {
         width = element.clientWidth;
         height = element.clientHeight;
         mobile = matchMedia('(max-width: 700px)').matches;
-        ratio = Math.min(2, globalThis.devicePixelRatio || 1);
-        canvas.width = Math.ceil(width*ratio);
-        canvas.height = Math.ceil(height*ratio);
-        const available = height - (height<510 ? (mobile ? 155 : 103) : mobile ? 254 : 239);
-        unit = Math.max(0.19,(available-(height<510 ? 45 : 69))/treeHeight);
-        spread = clamp((width-(mobile ? 28 : 96))/(2*crownRadius*unit),0.15,2.1);
-        background = sky(width,height,ratio);
+        ratio = Math.min(2,globalThis.devicePixelRatio || 1);
+        for (const layer of [canvas,guides,pulseLayer]) {
+            layer.width=Math.ceil(width*ratio);
+            layer.height=Math.ceil(height*ratio);
+        }
+        const base = height-(mobile ? 198 : height<510 ? 114 : 175);
+        // Narrow the whole crown in both horizontal axes on a tall screen.
+        // Its cross section stays round through a complete orbit.
+        radial = clamp((width-24)/base*0.75,0.57,1.16);
+        unit = Math.max(0.14,Math.min(base/1210,(width-14)/(1790*radial)));
+        const space = document.querySelector('#space');
+        space.width=canvas.width;
+        space.height=canvas.height;
+        space.getContext('2d').drawImage(sky(width,height,ratio),0,0);
+        renderer.resize(width,height,ratio);
         if (route) fitRoute(false);
         request();
     }
 
-    function glow(image,x,y,r) {
-        ctx.drawImage(image,x-r,y-r,r*2,r*2);
-    }
-
-    function circle(x,y,r,fill) {
-        ctx.beginPath();
-        ctx.arc(x,y,r,0,turn);
-        if (fill) ctx.fill();
-        else ctx.stroke();
-    }
-
-    function star(x,y,size) {
-        ctx.beginPath();
-        ctx.moveTo(x,y-size);
-        for (let i=0;i<4;i++) {
-            const t = Math.PI*i/2;
-            ctx.quadraticCurveTo(x+Math.sin(t+0.785)*size*0.18,y-Math.cos(t+0.785)*size*0.18,
-                x+Math.cos(t)*size,y+Math.sin(t)*size);
-        }
-        ctx.fill();
-    }
-
-    const colors = ['#87d9fa','#8de8da','#92c9ff','#c1aff9','#b1d8ff'];
-    function drawNode(p) {
-        const {x,y,perspective,depth} = p.screen;
-        const main = p.direct || p.candidate;
-        const hot = active.has(p), lit = focus.has(p);
-        const near = p === hover || p === selected;
-        const zoom = camera.zoom;
-        const size = main ? clamp(12*unit,8,15)*(p.candidate ? 0.8 : 1)*(route && mobile ? 0.67 : 1)
-            : clamp((p.mass>1 ? 2.6+Math.log(p.mass)*0.65 : p.partner ? 1.35 : 1.95)*perspective*Math.sqrt(unit*zoom),1.25,8);
-        const bright = main || hot || near;
-        const ink = hot ? pathColor : main ? warm : p.partner ? '#e5bfff' : colors[p.branch] || cold;
-        const light = hot ? pathGlow : main ? goldGlow : blueGlow;
-        ctx.globalAlpha = bright ? 1 : lit ? 0.99 : route ? 0.14 : selected ? 0.35 :
-            clamp(0.75+depth/950+zoom*0.045-(p.partner && zoom<1.5 ? 0.32 : 0),0.30,1);
-        glow(light,x,y,main ? 62 : near ? 40 : size*7.5);
-        ctx.fillStyle = ink;
-        ctx.strokeStyle = ink;
-        if (main) {
-            ctx.lineWidth = 0.9;
-            ctx.globalAlpha = 0.56;
-            circle(x,y,size+4,false);
-            ctx.globalAlpha = 1;
-            ctx.fillStyle = '#17202a';
-            circle(x,y,size,true);
-            circle(x,y,size,false);
-            glow(light,x,y,size*1.5);
-            ctx.fillStyle = '#fff2cc';
-            star(x,y,size*0.86);
-        } else {
-            if (p.mass>1 || p.partner || hot || near) {
-                ctx.fillStyle = '#091b2c';
-                ctx.lineWidth = hot || near ? 2 : 1;
-                circle(x,y,size+0.8,true);
-                circle(x,y,size+0.8,false);
-                ctx.fillStyle = ink;
-            }
-            if (p.mass>4 || hot) star(x,y,size);
-            else circle(x,y,hot ? Math.max(4,size) : p.partner ? size*0.52 : size*0.85,true);
-        }
-        if (near || hot) {
-            ctx.lineWidth = 1.3;
-            circle(x,y,Math.max(9,size+(route && mobile ? 3 : 7)),false);
-        }
-    }
-
-    // A lit bough is wide at the fork and tapers toward the tip. Project
-    // its complete 3D spine, then offset along the screen-space normals.
-    function branchPath(points, base, tip, filled, offset=0) {
-        const pointsLeft = [], pointsRight = [];
-        ctx.beginPath();
-        for (let i=0; i<points.length; i++) {
-            const p = points[i], prev = points[i-1] || p, next = points[i+1] || p;
-            const dx = next.x-prev.x, dy = next.y-prev.y;
-            const r = (base+(tip-base)*i/(points.length-1))/Math.max(0.001,Math.hypot(dx,dy));
-            const x = p.x + dy*r*offset, y = p.y-dx*r*offset;
-            if (!filled) ctx.lineTo(x,y);
-            else {
-                pointsLeft.push([x-dy*r,y+dx*r]);
-                pointsRight.push([x+dy*r,y-dx*r]);
-            }
-        }
-        if (filled) {
-            for (const [x,y] of pointsLeft) ctx.lineTo(x,y);
-            for (const [x,y] of pointsRight.reverse()) ctx.lineTo(x,y);
-            ctx.closePath();
-            ctx.fill();
-        } else ctx.stroke();
-    }
-
-    function drawBranch(branch, lens) {
-        const {points,weight,partner,main,stem,uncertain,gap,edges} = branch;
+    // Draw only the annotations on top of the wood. The geometry, orbital
+    // camera and projected positions remain identical with or without labels.
+    function annotate(branch,lens) {
+        const {edges,partner,main,uncertain,gap} = branch;
         const hot = route && edges.some(e=>route.edges.has(e));
         const lit = edges.some(e=>e.a===selected || e.b===selected || e.a===hover || e.b===hover);
-        if (branch.alternative && !main && !lit && !hot) return;
-        const path = points.map(lens.project);
-        if (path.every(p=>p.x<-20) || path.every(p=>p.x>width+20) ||
-            path.every(p=>p.y<-20) || path.every(p=>p.y>height+20)) return;
-        const depth = (path[0].depth+path.at(-1).depth)/2;
-        const color = hot ? pathColor : main ? warm : partner ? '#daaefa' :
-            lit ? '#d8faff' : colors[branch.branch] || cold;
-        const strength = hot || main ? 1 : lit ? 0.95 : route ? 0.08 : selected ? 0.16 :
-            clamp(0.78+depth/1800+0.04*camera.zoom,0.32,0.92);
-        const magnitude = Math.sqrt(unit*camera.zoom);
-        const base = Math.max(hot ? 1.8 : main ? 1.65 : lit ? 1.1 : 0.48,
-            Math.sqrt(weight)*0.51*magnitude);
-        const tip = stem ? base*0.8 : Math.max(hot ? 1.35 : main ? 1 : 0.36,base*0.56);
-        ctx.strokeStyle = ctx.fillStyle = color;
-        ctx.globalAlpha = strength;
-        if (uncertain && base>1.5) {
-            ctx.globalAlpha = strength*0.19;
-            branchPath(path,base*1.6,tip*1.6,true);
-            ctx.globalAlpha = strength*0.28;
-            branchPath(path,base,tip,true);
-            ctx.globalAlpha = strength;
-        }
-        if (partner || gap || uncertain || base<0.82) {
-            if (gap) ctx.setLineDash([1,6]);
-            else if (uncertain) ctx.setLineDash([5,5]);
-            ctx.lineWidth = partner && !hot && !lit ? 0.85 : Math.min(2*base,main || hot || weight>10 ? 2.8 : 1.5);
-            branchPath(path,base,tip,false);
-            ctx.setLineDash([]);
-        } else {
-            ctx.globalAlpha = strength*0.10;
-            branchPath(path,base*2.9,tip*2.9,true);
-            ctx.globalAlpha = strength*0.68;
-            branchPath(path,base,tip,true);
-            ctx.strokeStyle = main ? '#ffefbe' : '#d7faff';
-            ctx.lineWidth = clamp(base*0.32,0.5,1.8);
-            ctx.globalAlpha = strength*0.94;
-            branchPath(path,base,tip,false,0.26);
+        if (!hot && !lit && !main && !uncertain && !gap && !partner) return;
+        if (partner && !lit && !hot && camera.zoom<1.35) return;
+        const path = branch.points.map(lens.project);
+        ctx.globalAlpha = hot || lit ? 1 : route || selected ? 0.15 : main ? 0.87 : 0.65;
+        ctx.beginPath();
+        for (const p of path) ctx.lineTo(p.x,p.y);
+        if (gap) ctx.setLineDash([1,6]);
+        else if (uncertain) ctx.setLineDash([4,5]);
+        ctx.strokeStyle = '#0a0e18aa';
+        ctx.lineWidth = hot ? 5 : 2.6;
+        ctx.stroke();
+        ctx.lineWidth = hot ? 2.5 : lit ? 1.7 : main ? 1.3 : 0.9;
+        ctx.strokeStyle = hot ? pathColor : partner ? '#e1bdfa' : main ? warm : cold;
+        ctx.stroke();
+        ctx.setLineDash([]);
+    }
+
+    function dot(p,marked) {
+        const {x,y,perspective} = p.screen;
+        const hot = active.has(p);
+        const lit = p===hover || p===selected || hot;
+        const ink = hot ? pathColor : p.direct ? warm : p.partner ? '#e1bdfa' : cold;
+        const near = focus.has(p);
+        const visible = marked || lit || near;
+        const r = visible ? 3.1 : clamp(1.7*perspective*Math.sqrt(camera.zoom),1.1,3);
+        ctx.globalAlpha = lit || near ? 1 : route || selected ? 0.19 : visible ? 1 :
+            clamp((camera.zoom-0.18)*0.56*perspective,0.26,0.87);
+        if (visible) ctx.drawImage(p.direct ? goldGlow : blueGlow,x-13,y-13,26,26);
+        ctx.fillStyle = ink;
+        ctx.strokeStyle = '#081520';
+        ctx.lineWidth = 1.15;
+        ctx.beginPath();
+        ctx.arc(x,y,r,0,turn);
+        ctx.fill();
+        ctx.stroke();
+        if (lit) {
+            ctx.strokeStyle = ink;
+            ctx.beginPath();
+            ctx.arc(x,y,7.5,0,turn);
+            ctx.stroke();
         }
     }
 
-
-    function label(p, view, used, reveal=false) {
+    function label(p,view,used,reveal=false) {
         const {x,y,perspective} = p.screen;
-        const main = p.direct || p.candidate;
-        const second = p.generation===2 && !p.partner;
         const priority = p===selected || active.has(p);
+        const relative = focus.has(p);
         const detail = camera.zoom*perspective;
-        const compact = width<810 || height<585;
-        const narrow = width<370;
-        const short = height<510;
-        if (!main && !priority && !reveal && !focus.has(p)) {
-            const threshold = second && !mobile && !short ? 0.75 :
-                lastGeneration<tree.generations && p.generation===lastGeneration ? 0.75 :
-                p.partners.some(q=>q.direct) ? 1.13 :
-                p.parents.some(q=>q.direct) ? 1.32 : p.children.length ? 1.7 : 2.55;
-            if (detail<threshold || route || (selected && detail<4)) return;
+        if (!priority && !relative && !reveal) {
+            if (route || (selected && detail<4)) return;
+            const threshold = (p.generation<=2 && !p.partner) || p.direct || p.mass>=9 || p.generation===tree.generations ? 0.44 :
+                p.generation===lastGeneration && lastGeneration<tree.generations ? 0.65 :
+                p.partner ? 1.52 : p.mass>1 ? 1.26 : 2.15;
+            if (detail<threshold) return;
         }
-        const shortName = second && !main && (camera.zoom<1.22 || lastGeneration===2) && !priority;
-        const name = shortName ? p.name.replace(/ Isaak$/, '') : p.name;
-        const year = shortName || (short && p.candidate && mobile) || (height<365 && !priority) ? '' : years(p);
-        const size = short && p.candidate && width<820 ? 13 :
-            main && !route ? (short || narrow ? 15 : compact ? 17 : clamp(19+unit*4,20,26)) : priority && !mobile ? 17 : 15;
+        const size = mobile || height<510 ? 14 : 15;
+        const compact = (camera.zoom<1.5 || lastGeneration===2) && !priority && !relative && !reveal;
+        const name = compact && p.generation>1 ? p.name.replace(/ Isaak(?= Jr\.| Sr\.|$)/,'') : p.name;
+        const tilted = Math.abs(camera.pitch)>0.12;
+        const subtitle = tilted ? 'Gen '+p.generation :
+            compact || height<460 || (route && mobile) ? '' : years(p);
         ctx.font = size+'px Georgia, serif';
-        const w = Math.ceil(ctx.measureText(name).width)+12;
-        const h = year ? size+(short ? 15 : 25) : size+(short ? 5 : 10);
-        const gap = main ? (compact ? 17 : 31) : 12;
-        const preferLeft = p.candidate ? p===tree.candidates[1] :
-            p.direct ? p.generation%2===1 : x<cx;
-        const side = left => [left ? x-w-gap : x+gap, y-h/2, left ? 'left' : 'right'];
-        const choices = [side(preferLeft),side(!preferLeft),[x-w/2,y+gap,'below'],[x-w/2,y-h-gap,'above']];
-        const floor = mobile ? (document.body.classList.contains('open') ? view.bottom-1 : height-70) : height-17;
-        const ceiling = mobile ? (short ? 55 : 92) : 37;
-        if (mobile && lastGeneration===2 && p.direct) choices.unshift([x-w/2,y-h-40,'above']);
-        if (shortName) {
-            choices.unshift(side(p.branch===0));
-            if (mobile || lastGeneration===2) choices.unshift([clamp(x-w/2,4,view.right-w-4),y-h-12,'above']);
+        const w = Math.ceil(Math.max(ctx.measureText(name).width,subtitle.length*6.35))+14;
+        const h = size+(subtitle ? 24 : 10);
+        const left = x<cx;
+        const side = (l,dy=0)=>[l ? x-w-11 : x+11, y-h/2+dy,l ? 'left' : 'right'];
+        const choices = [side(left),side(!left),[x-w/2,y-h-11,'above'],[x-w/2,y+11,'below']];
+        if (lastGeneration===2 && p.generation===2 && !p.partner) {
+            choices.unshift([clamp(x-w/2,6,view.right-w-6), y-h-12,'above']);
         }
-        if (p.candidate && short && !route && camera.zoom < 1.25) {
-            const middle = mobile ? cx : Math.min(cx,view.controlsLeft-(width<820 ? 148 : 170));
-            choices.unshift([middle+(preferLeft ? -w-5 : 5),y+13,'below']);
+        if (priority || relative || reveal || p.mass>8 || p.generation===2) {
+            for (const dy of [-h,h]) choices.push(side(left,dy),side(!left,dy));
         }
-        if (p.candidate && !short && !route && camera.zoom < 1.25) {
-            const offset = mobile ? width*0.19 : 65;
-            choices.unshift([clamp(x-w/2+(preferLeft ? -offset : offset),3,width-w-3),y+(mobile ? 20 : 19),'below']);
+        if (priority && p===tree.root) {
+            choices.push([clamp(x-w/2,8,view.right-w-8),y+11,'below']);
         }
-        const fits = ([l,t]) => l>=3 && l+w<=view.right-3 && t>=ceiling && t+h<=floor
-            && !view.blocks.some(b=>b.width && l < b.right+4 && l+w+4>b.left && t<b.bottom+6 && t+h+6>b.top)
-            && !labelBoxes.some(b=> l < b.l+b.w+5 && l+w+5>b.l && t<b.t+b.h+4 && t+h+4>b.t)
-            && !visible.some(q=> q!==p && (q.direct || q.candidate || active.has(q) || q===selected)
-                && Math.abs(q.screen.x-l-w/2)<w/2+10 && Math.abs(q.screen.y-t-h/2)<h/2+9);
-        const place = choices.find(fits);
+        const floor = mobile && !document.querySelector('#panel').hidden ? view.bottom-2 : height-10;
+        const fits = ([l,t]) => l>=5 && l+w<=view.right-5 && t>=9 && t+h<=floor
+            && !view.blocks.some(b=>b.width && l<b.right+5 && l+w+5>b.left && t<b.bottom+6 && t+h+6>b.top)
+            && !labelBoxes.some(b=>l<b.l+b.w+5 && l+w+5>b.l && t<b.t+b.h+4 && t+h+4>b.t)
+            && !visible.some(q=>q!==p && (q===selected || active.has(q) || used.has(q.label) || (!q.partner && q.generation===2 && !route))
+                && Math.abs(q.screen.x-l-w/2)<w/2+6 && Math.abs(q.screen.y-t-h/2)<h/2+6);
+        const place=choices.find(fits);
         if (!place) return;
-        const [l,t,sideName] = place;
-        let button = p.label;
+        const [l,t,sideName]=place;
+        let button=p.label;
         if (!button) {
-            p.label = button = document.createElement('button');
-            button.type = 'button';
-            button.textContent = name;
+            p.label=button=document.createElement('button');
+            button.type='button';
+            button.dataset.person=p.id;
             button.setAttribute('aria-label',p.name+' · Generation '+p.generation);
-            button.dataset.person = p.id;
-            if (years(p)) {
-                const date = document.createElement('small');
-                date.textContent = years(p);
-                button.append(date);
-            }
+            button.append(document.createTextNode(name),document.createElement('small'));
         }
-        if (button.firstChild.nodeValue!==name) button.firstChild.nodeValue = name;
-        if (button.firstElementChild) button.firstElementChild.hidden = !year;
-        button.className = 'label '+sideName+(main ? ' line' : '')+(priority ? ' bright' : '')+(active.has(p) ? ' traced' : '');
-        button.style.cssText = 'transform:translate('+Math.round(l)+'px,'+Math.round(t)+'px);font-size:'+size+'px;width:'+w+'px;height:'+h+'px';
+        if (button.firstChild.nodeValue!==name) button.firstChild.nodeValue=name;
+        const line=button.lastChild;
+        if (line.textContent!==subtitle) line.textContent=subtitle;
+        line.hidden=!subtitle;
+        button.className='label '+sideName+(p.direct ? ' line' : '')+(priority ? ' bright' : '')+(active.has(p) ? ' traced' : '');
+        button.style.cssText='transform:translate('+Math.round(l)+'px,'+Math.round(t)+'px);font-size:'+size+'px;width:'+w+'px;height:'+h+'px';
         if (!button.parentNode) labels.append(button);
         labelBoxes.push({p,l,t,w,h});
         used.add(button);
     }
 
+    function tiers(lens,view) {
+        const g=guides.getContext('2d');
+        g.setTransform(ratio,0,0,ratio,0,0);
+        g.clearRect(0,0,width,height);
+        if (Math.abs(camera.pitch)>0.12) return;
+        const inset=mobile ? 7 : 22;
+        const edge=mobile ? 39 : 84;
+        g.font=(mobile ? '10px' : '11px')+' system-ui,sans-serif';
+        g.textBaseline='middle';
+        for (let i=1;i<=lastGeneration;i++) {
+            const y=lens.project({x:camera.x,y:levelHeight(i),z:camera.z}).y;
+            if (y<view.top || y>view.bottom) continue;
+            const right=view.blocks.some(b=>b.width && b.left<edge && y>=b.top-5 && y<=b.bottom+5);
+            if (right && view.blocks.some(b=>b.width && b.right>view.right-edge && y>=b.top-9 && y<=b.bottom+9)) continue;
+            const x=right ? view.right-edge : 0;
+            const bright=Array.from(active).some(p=>p.generation===i);
+            g.globalAlpha=clamp(1-Math.abs(camera.pitch)*2.2,0,1);
+            g.fillStyle=bright ? pathColor : '#96bbd0';
+            g.fillText((mobile ? 'G' : 'GEN  ')+i,x+(right ? 0 : inset),y);
+            g.beginPath();
+            g.setLineDash([2,6]);
+            g.strokeStyle=bright ? '#8affda57' : '#76c9ed3b';
+            g.moveTo(right ? inset : edge,y);
+            g.lineTo(view.right-(right ? edge+8 : inset),y);
+            g.stroke();
+            g.setLineDash([]);
+            view.blocks.push({left:x,top:y-10,right:x+edge,bottom:y+10,width:edge});
+        }
+    }
+
     function draw() {
-        const view = viewport();
-        view.blocks = controls.map(c=>c.getBoundingClientRect());
-        view.controlsLeft = document.querySelector('.controls').getBoundingClientRect().left;
+        const view=viewport();
+        view.blocks=controls.map(c=>c.getBoundingClientRect());
         if (document.querySelector('#generations').open) view.blocks.push(document.querySelector('.generationPicker').getBoundingClientRect());
-        const lens = projection(camera,view);
-        ctx.resetTransform();
-        ctx.globalAlpha = 1;
-        ctx.drawImage(background,0,0);
-        ctx.scale(ratio,ratio);
-        visible = [];
-        const radius = Math.min(width,height)*0.48;
+        const lens=projection(camera,view);
+        wood.style.opacity=route ? (selected ? 0.60 : 0.35) : 1;
+        renderer.draw(camera,lens,width,height,lastGeneration,neon);
+        tiers(lens,view);
+        if (route?.trail) trail.project(route.trail,lens,ratio);
+        ctx.setTransform(ratio,0,0,ratio,0,0);
+        ctx.clearRect(0,0,width,height);
+        visible=[];
         for (const p of tree.people) {
-            const s = p.screen = lens.project(p.pos);
             if (p.generation>lastGeneration) continue;
-            if (s.x<-45 || s.x>width+45 || s.y<-45 || s.y>height+45) continue;
+            const s=p.screen=lens.project(p.pos);
+            if (s.x<-15 || s.x>view.right+15 || s.y<-15 || s.y>height+15) continue;
             visible.push(p);
-            s.rank = p===selected ? 120 : active.has(p) ? 100 : p.direct || p.candidate ? 90 :
-                (focus.has(p) ? 50 : 0) + (p.generation===2 && !p.partner ? 16 : 0) + (p.children.length ? 4 : 0)
-                - Math.hypot(s.x-cx,s.y-cy)/radius + s.perspective;
+            // Follow the bulk of each branch and show closer names first.
+            // The lineage receives color, never a larger font or marker.
+            s.rank = p===selected ? 120 : active.has(p) ? (p===tree.root ? 110 : 100) : focus.has(p) ? 80 :
+                (p===tree.root ? 21 : p.generation===2 && !p.partner ? 11 : p.direct ? 11 : p.generation===tree.generations ? 9 : 0)
+                + Math.log(p.mass+1)*2 + s.perspective*3 - Math.hypot(s.x-cx,s.y-cy)/200;
         }
-        ctx.lineCap = 'round';
-        const ordered = tree.branches.slice().sort((a,b)=>a.parent.screen.depth-b.parent.screen.depth);
-        for (const branch of ordered) {
-            const level = branch.child?.generation ?? branch.level;
-            if (level<=lastGeneration) drawBranch(branch,lens);
-        }
+        ctx.lineCap='round';
+        for (const b of tree.branches) if (b.level<=lastGeneration) annotate(b,lens);
         visible.sort((a,b)=>b.screen.rank-a.screen.rank);
-        for (let i=visible.length-1;i>=0;i--) drawNode(visible[i]);
-        labelBoxes = [];
-        const used = new Set();
+        labelBoxes=[];
+        const used=new Set();
+        const maxLabels = (mobile ? 11 : 18)*Math.min(2,camera.zoom);
         for (const p of visible) {
+            if (used.size>=maxLabels && !active.has(p)) break;
             label(p,view,used);
-            if (used.size>(mobile ? 18 : 43)) break;
         }
-        // A hover must never displace the button under the pointer.
         if (hover && visible.includes(hover) && !used.has(hover.label)) label(hover,view,used,true);
         for (const old of Array.from(labels.children)) if (!used.has(old)) old.remove();
-        const top = tree.candidates[0].screen.y;
-        fork.hidden = !!route || !!selected || camera.zoom>1.16 || Math.abs(camera.yaw)>0.01 ||
-            Math.abs(camera.pitch)>0.01 || height<510 || top>height-106 || top<110 || Math.abs(camera.x)>5;
-        fork.style.top = (top+(mobile ? 66 : 72))+'px';
+        ctx.globalAlpha=0.65;
+        ctx.lineWidth=1;
+        for (const {p,l,t,w,h} of labelBoxes) {
+            ctx.strokeStyle=p.direct ? warm : cold;
+            ctx.beginPath();
+            ctx.moveTo(p.screen.x,p.screen.y);
+            ctx.lineTo(clamp(p.screen.x,l,l+w),clamp(p.screen.y,t,t+h));
+            ctx.stroke();
+        }
+        for (let i=visible.length-1;i>=0;i--) dot(visible[i],used.has(visible[i].label));
     }
 
     function request() {
@@ -326,30 +274,68 @@ export function scene(tree, onSelect) {
         animation = null;
         if (!animate || reduceMotion.matches) Object.assign(camera,to);
         else {
-            camera.yaw %= turn;
-            if (Math.abs(camera.yaw)>Math.PI) camera.yaw -= Math.sign(camera.yaw)*turn;
+            camera.yaw = to.yaw+(camera.yaw-to.yaw)%turn;
+            if (Math.abs(camera.yaw-to.yaw)>Math.PI) camera.yaw -= Math.sign(camera.yaw-to.yaw)*turn;
             animation = {start:performance.now(),duration:630,from:{...camera},to};
         }
         request();
     }
     function focusOn(p, animate=true) {
-        selected = p;
-        focus = new Set(p ? p.edges.map(e=>e.person) : []);
+        trail.clear();
+        selected=p;
         active.clear();
-        route = null;
-        if (p) fly({...initial,...p.pos,zoom:mobile ? 3.1 : 2.54},animate);
-        else request();
+        focus.clear();
+        route=null;
+        if (!p) {
+            request();
+            return;
+        }
+        const steps=rootPath(tree,p);
+        active=new Set([tree.root,...steps.map(step=>step.person)]);
+        if (!steps.length) {
+            focus=new Set(p.children);
+            fly({...initial,...p.pos,zoom:1.75},animate);
+            return;
+        }
+        route={edges:new Set(steps.map(s=>s.edge)),trail:routePoints(tree,steps)};
+        fitRoute(animate);
+        trail.play();
     }
     function fitRoute(animate=true) {
-        const {top,bottom,right} = viewport();
-        const x = Array.from(active,p=>p.pos.x);
-        const y = Array.from(active,p=>p.pos.y);
-        const middle = values => (Math.min(...values)+Math.max(...values))/2;
-        const range = values => Math.max(...values)-Math.min(...values);
-        const zoom = Math.min((right-95)/(range(x)*spread+1),(bottom-top-50)/(range(y)+1))*0.86/unit;
-        fly({...initial,x:middle(x),y:middle(y),zoom:clamp(zoom,0.15,3.4)},animate);
+        const view=viewport();
+        const {top,bottom,right}=view;
+        const points=Array.from(active,p=>p.pos);
+        const path=tree.branches.filter(b=>b.edges.some(e=>route.edges.has(e))).flatMap(b=>b.points);
+        let best, bestScore=-Infinity;
+        // Pick an angle where the highlighted relatives separate. Include
+        // the wood between them so bends never run outside the frame.
+        for (let i=-8;i<8;i++) {
+            const target={...initial,yaw:camera.yaw+i*turn/16,pitch:0};
+            const lens=projection(target,view);
+            const dots=points.map(lens.project);
+            const bounds=dots.concat(path.map(lens.project));
+            const xs=bounds.map(p=>p.x), ys=bounds.map(p=>p.y);
+            const l=Math.min(...xs), r=Math.max(...xs), t=Math.min(...ys), b=Math.max(...ys);
+            const verticalRoom=Math.max(25,bottom-top-72);
+            // Leave a gutter beside the generation numbers on the left.
+            const gutter=mobile ? 24 : 80;
+            const zoom=clamp(Math.min((right-100-gutter)/(r-l+1),verticalRoom/(b-t+1)),0.06,4);
+            let spacing=98;
+            for (const a of dots) for (const b of dots) {
+                if (a!==b) spacing=Math.min(spacing,Math.hypot(a.x-b.x,a.y-b.y)*zoom);
+            }
+            const score=spacing+zoom-1.5*Math.abs(i);
+            if (score>bestScore) {
+                lens.move((l+r)/2-cx-gutter/2,(t+b)/2-cy+6);
+                bestScore=score;
+                best={...target,zoom};
+            }
+        }
+        fly(best,animate);
     }
+
     function trace(people,edges, animate=true) {
+        trail.clear();
         selected = null;
         focus.clear();
         active = new Set(people);
@@ -359,9 +345,9 @@ export function scene(tree, onSelect) {
     function pick(x,y) {
         const box = labelBoxes.find(b=>x>=b.l && x<=b.l+b.w && y>=b.t && y<=b.t+b.h);
         if (box) return box.p;
-        let limit = mobile ? 22 : 14, best = null;
+        let limit = mobile ? 19 : 13, best = null;
         for (const p of visible) {
-            const distance = Math.hypot(x-p.screen.x,y-p.screen.y) - (p.direct || p.candidate ? 7 : 0);
+            const distance = Math.hypot(x-p.screen.x,y-p.screen.y);
             if (distance<limit) {
                 limit = distance;
                 best = p;
@@ -381,7 +367,7 @@ export function scene(tree, onSelect) {
         animation = hover = null;
         if (orbit) {
             camera.yaw += dx*0.006;
-            camera.pitch = clamp(camera.pitch-dy*0.006,-1.42,1.42);
+            camera.pitch = clamp(camera.pitch-dy*0.004,-1.42,1.42);
         } else projection(camera,viewport()).move(-dx,-dy);
         request();
     }
@@ -422,7 +408,7 @@ export function scene(tree, onSelect) {
             drag(dx/2,dy/2,false);
         } else {
             pointers.set(e.pointerId,e);
-            drag(dx,dy,rotating || e.shiftKey || !!(e.buttons&2));
+            drag(dx,dy,rotating !== !!(e.shiftKey || (e.buttons&2)));
         }
     });
     function finish(e) {
@@ -451,9 +437,10 @@ export function scene(tree, onSelect) {
         const dirs = {ArrowLeft:[50,0],ArrowRight:[-50,0],ArrowUp:[0,50],ArrowDown:[0,-50]};
         if (dirs[e.key]) {
             e.preventDefault();
-            drag(...dirs[e.key],rotating || e.shiftKey);
+            drag(...dirs[e.key],rotating !== e.shiftKey);
         }
     });
+    listen(wood,'webglcontextrestored',request);
     listen(globalThis,'resize',resize);
     resize();
 
@@ -468,16 +455,17 @@ export function scene(tree, onSelect) {
         }
     }
     return {focusOn, trace, zoom:zoomButton, redraw:request,
+        skin(value) {neon=value; request();},
         limit(generation) {lastGeneration=generation; request();},
         rotate(value) {rotating=value; element.classList.toggle('rotating',value);},
         reset() {
             focusOn(null);
             // Reframe a short tree without rearranging any branches.
             if (lastGeneration<6) {
-                const top = Math.min(...tree.people.filter(p=>p.generation<=lastGeneration).map(p=>p.pos.y));
-                fly({...initial,y:top/2+(mobile ? 51 : 20)/unit,zoom:lastGeneration===1 ? 1.6 : 1});
+                const top = Math.max(...tree.people.filter(p=>p.generation<=lastGeneration).map(p=>p.pos.y));
+                fly({...initial,y:top/2,zoom:Math.min(2.45,930/(top+230))});
             } else fly(initial);
         },
-        destroy() {events.abort(); cancelAnimationFrame(frame);}
+        destroy() {trail.clear(); events.abort(); cancelAnimationFrame(frame);}
     };
 }

@@ -35,8 +35,9 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .icon { width: 44px; padding: 0; flex: none }
 main, #scene, canvas, #labels { position: absolute; inset: 0; width: 100%; height: 100% }
 main { overflow: hidden }
-#scene { cursor: grab; touch-action: none; outline: none; user-select: none; -webkit-user-select: none }
-#scene.rotating { cursor: all-scroll }
+#scene { cursor: all-scroll; touch-action: none; outline: none; user-select: none; -webkit-user-select: none }
+#scene.rotating { cursor: grab }
+#wood { transition: opacity .3s }
 #scene.over { cursor: pointer }
 #scene.moving, #scene.moving button { cursor: grabbing }
 .label {
@@ -44,7 +45,7 @@ main { overflow: hidden }
     position: absolute;
     top: 0;
     left: 0;
-    color: #c7e3ef;
+    color: #f2f4f1;
     display: flex;
     flex-direction: column;
     gap: 3px;
@@ -56,16 +57,16 @@ main { overflow: hidden }
 .label::before {
     content: "";
     position: absolute;
-    inset: -9px -16px;
+    inset: -6px -9px;
     z-index: -1;
     pointer-events: none;
-    background: radial-gradient(ellipse, #081420f5 20%, #08142090 55%, transparent 72%);
+    background: radial-gradient(ellipse, #040f19bb 15%, #040f1977 45%, transparent 72%);
 }
 .label.left { align-items: flex-end }
 .label.right { align-items: flex-start }
-.label small { font: 12px/1.3 system-ui,sans-serif; color: var(--faint); letter-spacing: .06em }
-.label.line { color: #fff3d8; gap: 5px }
-.label.line small { color: #efc88c; font-size: 13px; letter-spacing: .12em }
+.label small { font: 11px/1.3 system-ui,sans-serif; color: #c0cfd3; letter-spacing: .015em }
+.label.line { color: #ffdb99 }
+.label.line small { color: #efc88c }
 .label.bright, .label:hover { color: white; background: #112431ee; box-shadow: 0 0 0 1px #add9ef55 }
 .label.traced { color: #bcffdf }
 header, footer {
@@ -128,7 +129,8 @@ footer {
 #hint { position: absolute; width: 100%; left: 0; text-align: center; font-size: 13px; letter-spacing: .02em; white-space: pre; pointer-events: none }
 .controls { overflow: hidden; color: #f2ece2; padding-inline: 4px }
 .controls button { border-radius: 23px }
-.controls #rotate { margin-right: 3px }
+.controls #pan { margin-right: 3px }
+.controls button[aria-pressed=true] { background: #334353; color: var(--gold) }
 #reset { padding-left: 14px; position: relative; gap: 7px }
 #reset::before { content: ""; position: absolute; left: 0; height: 21px; border-left: var(--border) }
 button[aria-pressed=true] { background: var(--gold); color: #08121c }
@@ -180,7 +182,7 @@ input::placeholder { color: var(--faint) }
     button:not(.label,[aria-pressed=true]):hover { color: #fff3db; background: #193343 }
     a:hover { color: white }
 }
-@media (max-width:1050px) {
+@media (max-width:1150px) {
     #hint { bottom: 7px; font-size: 12px }
     #search { min-width: unset }
     kbd { display: none }
@@ -194,15 +196,14 @@ input::placeholder { color: var(--faint) }
     nav { gap: 4px }
     nav button, #search { width: 41px; height: 41px; padding: 0; justify-content: center }
     nav span, #hint { display: none }
-    .label.line small { font-size: 11px; letter-spacing: .08em }
-    .label.line { gap: 2px }
+    .label small { font-size: 11px }
     .label { padding-inline: 2px }
     footer { flex-direction: column; gap: 13px; padding-bottom: max(14px,env(safe-area-inset-bottom)) }
     .legend { flex-direction: row; font-size: 11px; gap: 14px }
     .legend span { gap: 6px }
     .legend i { width: 17px }
     .legend i:not(.dash)::before { left: 6px }
-    .controls .icon { width: 49px }
+    .controls .icon { width: clamp(39px,11.4vw,49px) }
     #panel { inset: auto 0 0; width: 100%; height: min(49%,470px); border-radius: 20px 20px 0 0; padding-bottom: env(safe-area-inset-bottom) }
     #content { padding-top: 14px }
     .open footer { visibility: hidden }
@@ -226,22 +227,6 @@ input::placeholder { color: var(--faint) }
 @keyframes appear { from {opacity:0} to {opacity:1} }
 @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition: none !important }
-}
-#fork {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 10px;
-    color: #e6c38b;
-    letter-spacing: .18em;
-    text-transform: uppercase;
-    white-space: nowrap;
-    pointer-events: none;
-}
-.open #fork { display: none }
-@media (max-height:509px) {
-    .label.line { gap: 0 }
-    .label.line small { font-size: 10px }
 }
 @media (max-width:369px) {
     nav button, #search { width: 36px; height: 36px }
@@ -274,4 +259,19 @@ input::placeholder { color: var(--faint) }
 #levels button { padding: 0; height: 36px; width: 13%; border-radius: 8px; border: var(--border) }
 @media (max-height:580px) {
     #count { font-size: 9px; min-height: 19px }
+}
+#skin[aria-pressed=true] { background: #123147; color: #8ae4ff; border-color: #5398b4 }
+@media(max-width:400px) {
+    nav { gap: 3px }
+    nav button, #search { width: 36px; height: 36px }
+    h1 { font-size: 5.75vw }
+    #count { gap: 4px; font-size: 8px }
+}
+@media (max-width:350px) {
+    :root { --inset: 10px }
+    header nav { gap: 2px }
+    header nav button.icon, #search { width: 34px }
+    #count { letter-spacing: .04em }
+    .controls { padding-inline: 1px }
+    #reset { padding-inline: 10px }
 }

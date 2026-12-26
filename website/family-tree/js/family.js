@@ -9,7 +9,7 @@ export function familyTree(data) {
     const edges = [];
 
     function link(a, b, kind, status) {
-        const edge = {a, b, kind, status, direct: b.direct && (a.direct || a.candidate)};
+        const edge = {a, b, kind, status, direct: b.direct && a.direct};
         edges.push(edge);
         const [down,up] = kind === 'partner' ? ['Partner','Partner'] :
             kind === 'gap' ? ['Grandchild','Grandparent'] : ['Child','Parent'];
@@ -29,14 +29,7 @@ export function familyTree(data) {
     for (const row of data.people) {
         const person = byId.get(row.id);
         for (const id of row.parents || []) {
-            const parent = byId.get(id);
-            if (row.alternative && person.direct) parent.candidate = true;
-            link(parent, person, 'parent', row.link);
-        }
-        if (row.alternative) {
-            const other = byId.get(row.alternative);
-            if (person.direct) other.candidate = true;
-            link(other, person, 'alternative', 'possible');
+            link(byId.get(id), person, 'parent', row.link);
         }
         for (const id of row.grandparents || []) link(byId.get(id), person, 'gap', row.link);
         if (row.partner) link(byId.get(row.partner), person, 'partner', row.link);
@@ -57,13 +50,24 @@ export function familyTree(data) {
     }
     people.forEach(generation);
     const line = data.line.map(id => byId.get(id));
-    const candidates = line[0].parents;
+    const root = line[0];
     const generations = Math.max(...people.map(p=>p.generation));
-    return {people, edges, byId, line, candidates, generations, sources: data.sources};
+    return {people, edges, byId, line, root, generations, sources: data.sources};
 }
 
-// Breadth first, with mutually exclusive fathers tested one at a time. They
-// cannot be connected to one another through a child as if they were a couple.
+// Follow the chart branch up to the common root. Enter a spouse’s
+// branch through the marriage and preserve any skipped parent as a gap.
+export function rootPath(tree,p) {
+    const steps=[];
+    while (p!==tree.root) {
+        const origin = p.parents[0] || p.grandparents[0] || tree.byId.get(p.partner);
+        const step = origin.edges.find(s=>s.person===p);
+        steps.unshift(step);
+        p=origin;
+    }
+    return steps;
+}
+
 export function connection(start, end) {
     const queue = [{person: start, steps: []}];
     const seen = new Set([start]);
@@ -71,7 +75,6 @@ export function connection(start, end) {
         if (person === end) return steps;
         for (const step of person.edges) {
             if (seen.has(step.person)) continue;
-            if (person.alternative && step.role === 'Parent' && steps.at(-1)?.role === 'Child') continue;
             seen.add(step.person);
             queue.push({person: step.person, steps: [...steps, step]});
         }

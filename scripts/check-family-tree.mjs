@@ -1,7 +1,9 @@
 import {readFileSync} from 'node:fs';
 import {strict as assert} from 'node:assert';
-import {familyTree, connection, kinship, searchFamily, years} from '../website/family-tree/js/family.js';
-import {initial, layout, projection} from '../website/family-tree/js/layout.js';
+import {familyTree, connection, rootPath, kinship, searchFamily, years} from '../website/family-tree/js/family.js';
+import {initial, layout, levelHeight, projection, turn} from '../website/family-tree/js/layout.js';
+import {specimens} from '../website/family-tree/js/wood.js';
+import {routePoints} from '../website/family-tree/js/trail.js';
 
 const data = JSON.parse(readFileSync('website/family-tree/data/family.json','utf8'));
 const ids = new Set(data.people.map(p=>p.id));
@@ -15,23 +17,20 @@ for (const p of data.people) {
         assert.ok(p.sources?.length || /^c\d+$/.test(p.id),'Missing source for death');
     }
     if (p.grandparents) assert.ok(!p.parents,'Use a gap only for an omitted parent');
-    const relatives = [...(p.parents || []),...(p.grandparents || []),p.partner,p.alternative].filter(Boolean);
+    const relatives = [...(p.parents || []),...(p.grandparents || []),p.partner].filter(Boolean);
     assert.equal(new Set(relatives).size,relatives.length,p.id);
     for (const id of relatives) assert.ok(ids.has(id) && id!==p.id,p.id+' → '+id);
     for (const key of p.sources || []) assert.ok(data.sources[key],p.id+' source '+key);
-    if (p.alternative) assert.equal(p.link,'possible');
     if (p.link==='record') assert.ok(p.sources?.length,p.id+' needs a citation');
 }
 
 const tree = familyTree(data);
 const get = id=>tree.byId.get(id);
 const route = (a,b)=>connection(get(a),get(b));
-assert.deepEqual(tree.line.map(p=>p.name),['Karl Isaak','Gottlieb Isaak','David Isaak','Albert Isaak','Allegra McBirney']);
-assert.equal(tree.candidates.length,2);
-assert.equal(route('andreas','c46'),null,'Do not join competing fathers through their child');
-for (const p of tree.candidates) {
-    assert.equal(route(p.id,'c211')[0].edge.status,'possible');
-}
+assert.deepEqual(tree.line.map(p=>p.name),['Michael Andreas Isaak','Karl Isaak','Gottlieb Isaak','David Isaak','Albert Isaak','Allegra McBirney']);
+assert.deepEqual(tree.root.accounts.map(a=>a.name),['Johann Michel Isaak','Andreas Isaak']);
+assert.deepEqual(tree.people.filter(p=>p.generation===1),[tree.root]);
+assert.ok(tree.root.children.every(child=>child.link==='possible'));
 assert.deepEqual(route('c117','c211').map(s=>s.edge.status),Array(4).fill('record'));
 assert.equal(route('c152s','c211').length,3);
 assert.equal(route('c276s','c276t').length,2);
@@ -61,7 +60,7 @@ for (const [id,children] of Object.entries(data.chartOrder)) {
     const arranged = get(id).children.map(p=>p.id).filter(key=>children.includes(key));
     assert.deepEqual(arranged,children);
 }
-assert.equal(searchFamily(tree.people,'Michael Andreas').length,2);
+assert.equal(searchFamily(tree.people,'Michael Andreas').length,1);
 assert.equal(searchFamily(tree.people,'46')[0].id,'c46');
 assert.equal(searchFamily(tree.people,'c58')[0].id,'c58');
 assert.equal(searchFamily(tree.people,'David Isaak 1860')[0].id,'c207');
@@ -70,7 +69,7 @@ assert.equal(searchFamily(tree.people,'salmon isaak').length,2);
 
 layout(tree);
 const camera = initial;
-const viewport = {cx:640,cy:420,unit:1,spread:1};
+const viewport = {cx:640,cy:420,unit:1,radial:1};
 const lens = projection(camera,viewport);
 const copy = familyTree(data);
 layout(copy);
@@ -79,42 +78,59 @@ for (const p of tree.people) {
     assert.deepEqual(p.pos,copy.byId.get(p.id).pos,'Unstable layout '+p.id);
     assert.ok(Object.values(lens.project(p.pos)).every(Number.isFinite),p.id);
 }
-// Every visible parent precedes its children in the upward projection.
-// Every family has one set of twigs, including families with two parents.
+// A level orbit must preserve all seven heights, including spouses and
+// people whose parents do not appear on the public tree.
 for (const p of tree.people) {
+    assert.equal(p.pos.y,levelHeight(p.generation));
     for (const child of [...p.children,...p.grandchildren]) {
-        assert.ok(p.pos.y>child.pos.y,p.id+' should be below '+child.id);
+        assert.ok(p.pos.y<child.pos.y,p.id+' should be below '+child.id);
     }
-    for (const partner of p.partners) assert.equal(partner.generation,p.generation);
+    const steps=rootPath(tree,p);
+    if (p===tree.root) {
+        assert.equal(steps.length,0);
+        continue;
+    }
+    assert.equal(steps.at(-1).person,p);
+    assert.equal(steps[0].edge.status,'possible');
+    const trail=routePoints(tree,steps);
+    assert.equal(trail[0],tree.root.pos);
+    assert.equal(trail.at(-1),p.pos);
+    // Every joint is contiguous and the pulse visits each named ancestor
+    // in order, including the final connector when following a marriage.
+    let index=0;
+    for (const step of steps) {
+        index=trail.indexOf(step.person.pos,index);
+        assert.ok(index>=0,p.id+' disconnected from '+step.person.id);
+    }
 }
-assert.equal(tree.branches.filter(b=>b.child && !b.partner && !b.alternative).length,
+assert.equal(tree.branches.filter(b=>b.child && !b.partner).length,
     tree.people.filter(p=>p.parents.length || p.grandparents.length).length);
 
-// Keep close spouses distinct even in the densest generation.
-const projected = tree.people.map(p=>lens.project(p.pos));
-for (const [i,p] of projected.entries()) {
-    for (let j=0;j<i;j++) {
-        const q = projected[j];
-        assert.ok(Math.hypot(p.x-q.x,p.y-q.y)>2,tree.people[i].id+' overlaps '+tree.people[j].id);
-    }
+// The principal limbs must surround the trunk, not share a plane.
+const angles=tree.root.children.map(p=>Math.atan2(p.pos.z-tree.root.pos.z,
+    p.pos.x-tree.root.pos.x)).sort((a,b)=>a-b);
+const gaps=angles.map((a,i)=>(angles[i+1] ?? angles[0]+turn)-a);
+assert.ok(Math.min(...gaps)>0.55 && Math.max(...gaps)<Math.PI*0.72);
+const model=specimens(tree);
+const bole=model.wood.find(p=>p.trunk);
+assert.ok(Math.max(...bole.radii)>80);
+assert.ok(model.leaves.length>1000);
+for (const part of model.wood) {
+    assert.equal(part.points.length,part.radii.length);
+    assert.ok(part.radii.every(r=>Number.isFinite(r) && r>0));
+    assert.ok(part.points.every(p=>[p.x,p.y,p.z].every(Number.isFinite)));
 }
-
-// A view from the side may have foreshortening. In the opening view, no
-// two segments should cross away from their shared junctions.
-const side = (a,b,c)=>(b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);
-const segments = [];
-for (const branch of tree.branches) {
-    if (branch.alternative && !branch.main) continue;
-    const points = branch.points.map(lens.project);
-    for (let i=1;i<points.length;i++) {
-        const a=points[i-1], b=points[i];
-        for (const {c,d,owner} of segments) {
-            if (Math.max(a.x,b.x)<Math.min(c.x,d.x) || Math.min(a.x,b.x)>Math.max(c.x,d.x)) continue;
-            if (side(a,b,c)*side(a,b,d)<-1e-6 && side(c,d,a)*side(c,d,b)<-1e-6) {
-                assert.fail('Crossing branches from '+owner+' and '+branch.parent.id);
-            }
+for (const {center,angle,length,tilt} of model.leaves) {
+    assert.ok([center.x,center.y,center.z,angle,length,tilt].every(Number.isFinite));
+}
+for (const radial of [0.57,1,1.16]) {
+    for (let i=0;i<=12;i++) {
+        const eye=projection({...initial,yaw:initial.yaw+turn*i/12},{...viewport,radial});
+        for (const p of tree.people) {
+            const point=eye.project(p.pos);
+            assert.equal(point.y,lens.project(p.pos).y);
+            if (i===12) assert.ok(Math.abs(point.x-lens.project(p.pos).x*radial-viewport.cx*(1-radial))<1e-8);
         }
-        segments.push({c:a,d:b,owner:branch.parent.id});
     }
 }
 const first = lens.project(get('c319').pos);
