@@ -22,7 +22,10 @@ export class RideSound {
     this.out = ctx.createDynamicsCompressor();
     this.out.threshold.value = -9;
     this.out.knee.value = 5;
-    this.out.connect(ctx.destination);
+    // Lower the whole mix by 6 dB without changing how the compressor responds.
+    const master = ctx.createGain();
+    master.gain.value = .5;
+    this.out.connect(master).connect(ctx.destination);
     this.effects = ctx.createGain();
     this.effects.connect(this.out);
     this.lastCall = this.bump = this.lastLanding = -Infinity;
