@@ -1,0 +1,259 @@
+import {
+    BufferGeometry, DataTexture, DoubleSide, Float32BufferAttribute, Mesh, PerspectiveCamera,
+    Scene, ShaderMaterial, Vector3, WebGLRenderer
+} from '../../eureka/vendor/three-0.188.0.min.js';
+import {barkTexture} from './bark.js';
+import {turn, distance, eyeHeight} from './layout.js';
+
+// Build one indexed surface per material per generation, rather than
+// submitting thousands of separate twig and leaf objects on every orbit.
+function roundEnds(part) {
+    const points=part.points.slice(), radii=part.radii.slice();
+    // Continue the grain over the shoulders. Capping with a flat disc
+    // leaves a sawn end visible on the outside of a wide fork.
+    for (const start of [true,false]) {
+        const i=start ? 0 : radii.length-1;
+        if (radii[i]<1) continue;
+        const end=new Vector3().copy(points[i]);
+        const axis=end.clone().sub(points[i+(start ? 1 : -1)]).normalize();
+        const radius=radii[i];
+        for (let k=1;k<=4;k++) {
+            const t=k*0.39;
+            const pos=end.clone().addScaledVector(axis,Math.sin(t)*radius);
+            const r=Math.cos(t)*radius;
+            if (start) { points.unshift(pos); radii.unshift(r); }
+            else { points.push(pos); radii.push(r); }
+        }
+    }
+    return {points,radii};
+}
+
+function timber(parts) {
+    const positions=[], grain=[], axes=[], indices=[], seams=[], groups=[], slots=[];
+    for (const [index,part] of parts.entries()) {
+        const {trunk,main,owner} = part;
+        const first=indices.length;
+        const {points,radii}=roundEnds(part);
+        const base=Math.max(...part.radii);
+        const sides=trunk ? 64 : base>12 ? 24 : base>2 ? 10 : 5;
+        const repeats=Math.max(1,Math.round(turn*base/116));
+        const seed=index*2.4;
+        let right, distance=0;
+        for (let i=0;i<points.length;i++) {
+            const center=new Vector3().copy(points[i]);
+            const prev=points[i-1] || points[i], next=points[i+1] || points[i];
+            const tangent=new Vector3().subVectors(next,prev).normalize();
+            if (i) distance+=center.distanceTo(prev);
+            // Parallel transport keeps the grain continuous around a bend.
+            if (!right) right=Math.abs(tangent.z)<0.9 ? new Vector3(0,0,1) : new Vector3(1,0,0);
+            right.addScaledVector(tangent,-right.dot(tangent)).normalize();
+            const up=new Vector3().crossVectors(tangent,right);
+            const start=positions.length/3, t=i/(points.length-1);
+            if (sides>=10) seams.push(start,start+sides);
+            for (let j=0;j<=sides;j++) {
+                const phi=turn*j/sides;
+                const a=phi+0.54*t+0.06*Math.sin(9*t+seed)+seed;
+                const ripple=0.09*Math.sin(5*a+1.3*t)+0.052*Math.sin(9*a-2*t)+0.027*Math.sin(17*a);
+                const flute=trunk ? 0.13*Math.cos(7*a)*(1-t)+0.032*Math.sin(23*a+3*t) : 0;
+                const radius=radii[i]*(1+ripple+flute);
+                const p=center.clone().addScaledVector(right,Math.cos(phi)*radius).addScaledVector(up,Math.sin(phi)*radius);
+                positions.push(p.x,p.y,p.z);
+                axes.push(tangent.x,tangent.y,tangent.z);
+                slots.push(owner?.slot || 0);
+                grain.push(repeats*(j/sides+0.048*t)+seed, distance/156+seed,main ? 1 : 0);
+                if (i && j) {
+                    const b=start+j, a=b-sides-1;
+                    indices.push(a-1,a,b,b,b-1,a-1);
+                }
+            }
+        }
+        groups.push({start:first,end:indices.length,owner,trunk,radius:base});
+    }
+    const geometry=new BufferGeometry();
+    geometry.setAttribute('slot',new Float32BufferAttribute(slots,1));
+    geometry.setAttribute('position',new Float32BufferAttribute(positions,3));
+    geometry.setAttribute('grain',new Float32BufferAttribute(grain,3));
+    geometry.setAttribute('axis',new Float32BufferAttribute(axes,3));
+    geometry.setIndex(indices);
+    geometry.computeVertexNormals();
+    const normals=geometry.getAttribute('normal');
+    for (let i=0;i<seams.length;i+=2) {
+        const a=seams[i], b=seams[i+1];
+        const n=new Vector3().fromBufferAttribute(normals,a).add(new Vector3().fromBufferAttribute(normals,b)).normalize();
+        normals.setXYZ(a,n.x,n.y,n.z);
+        normals.setXYZ(b,n.x,n.y,n.z);
+    }
+    return {geometry,groups};
+}
+
+function foliage(leaves) {
+    const positions=[], colors=[], indices=[], groups=[], slots=[];
+    for (const {center,length,tilt,angle,main,shade,tip,owner} of leaves) {
+        const prior=groups.at(-1);
+        if (!prior || prior.owner!==owner || indices.length-prior.start>=96) {
+            groups.push({start:indices.length,owner,leaf:true});
+        }
+        const start=positions.length/3;
+        const base=new Vector3().copy(center);
+        const direction=new Vector3(Math.cos(angle),tilt,Math.sin(angle)).normalize();
+        const side=new Vector3(-Math.sin(angle),0,Math.cos(angle)).multiplyScalar(length*0.225);
+        side.y=(shade-0.5)*length*0.34;
+        const middle=base.clone().addScaledVector(direction,length*0.47);
+        const points=[base,middle.clone().add(side),middle.clone().sub(side),
+            base.clone().addScaledVector(direction,length),middle];
+        middle.y+=length*0.09;
+        for (let i=0;i<points.length;i++) {
+            const p=points[i];
+            positions.push(p.x,p.y,p.z);
+            slots.push(owner.slot);
+            colors.push(shade,main ? 1 : 0,(i===0 ? 0.45 : i===3 ? 1.25 : 0.92)*(tip ? 1.17 : 1));
+        }
+        for (const j of [0,4,1,1,4,3,3,4,2,2,4,0]) indices.push(start+j);
+        groups.at(-1).end=indices.length;
+    }
+    const geometry=new BufferGeometry();
+    geometry.setAttribute('slot',new Float32BufferAttribute(slots,1));
+    geometry.setAttribute('position',new Float32BufferAttribute(positions,3));
+    geometry.setAttribute('pigment',new Float32BufferAttribute(colors,3));
+    geometry.setIndex(indices);
+    geometry.computeVertexNormals();
+    return {geometry,groups};
+}
+
+// One texel per piece of the family graph. A zero alpha removes the
+// entire piece in branch view. All rendered fragments remain opaque.
+const lighting=`
+    uniform sampler2D tones;
+    attribute float slot;
+    varying vec3 illumination;
+    void frame(vec4 p) {
+        vec4 tone=texelFetch(tones,ivec2(int(slot),0),0);
+        illumination=tone.rgb*2.;
+        gl_Position=tone.a==0. ? vec4(2.,2.,2.,1.) : projectionMatrix*p;
+    }`;
+
+function woodMaterial(tones) {
+    return new ShaderMaterial({
+        uniforms:{tones:{value:tones},bark:{value:barkTexture()},neon:{value:true}},
+        vertexShader:`${lighting}
+            attribute vec3 grain,axis;
+            varying vec3 N,T,uvs;
+            varying float altitude,depth;
+            void main(){
+                vec4 p=modelViewMatrix*vec4(position,1.);
+                frame(p);
+                altitude=position.y;
+                depth=p.z+${distance}.;
+                N=normalMatrix*normal;
+                T=normalMatrix*axis;
+                uvs=grain;
+            }`,
+        fragmentShader:`
+            varying vec3 illumination;
+            uniform sampler2D bark;
+            uniform bool neon;
+            varying vec3 N,T,uvs;
+            varying float altitude,depth;
+            void main(){
+                vec3 tex=texture2D(bark,uvs.xy).rgb;
+                vec3 n=normalize(N);
+                vec3 t=normalize(T);
+                vec3 relief=normalize(n+cross(t,n)*(tex.g-.5)*1.2+t*(tex.b-.5)*.86);
+                float grain=smoothstep(.22,.82,tex.r);
+                float light=max(0.,dot(relief,normalize(vec3(-.67,.77,.54))));
+                float edge=pow(1.-max(0.,n.z),2.);
+                float dusk=max(0.,dot(relief,normalize(vec3(.7,.32,-.46))));
+                vec3 base=mix(vec3(.105,.062,.05),vec3(.64,.423,.275),grain);
+                vec3 color=vec3(.040,.048,.068)+base*(.36+.84*light);
+                color+=dusk*vec3(.20,.38,.47)*(.38+.68*grain);
+                color+=edge*vec3(.18,.32,.38)*(.3+.7*grain);
+                color+=uvs.z*vec3(.095,.05,.012)*(.6+grain);
+                if (neon) {
+                    // The same bark normal map catches cool light. Illuminate
+                    // fine fissures and an occasional filament along the grain.
+                    float seam=1.-smoothstep(.14,.36,tex.r);
+                    float fiber=pow(.5+.5*cos(uvs.x*150.8+sin(uvs.y*16.)),24.);
+                    vec3 blue=mix(vec3(.009,.038,.115),vec3(.074,.37,.71),grain);
+                    color=blue*(.43+.87*light)+vec3(.025,.27,.46)*dusk;
+                    color+=vec3(.08,.56,.78)*(edge+seam*.9+fiber*.38*grain);
+                    color+=vec3(.14,.07,.015)*uvs.z;
+                }
+                color*=.70+.30*smoothstep(-80.,120.,altitude);
+                color=mix(color,vec3(.036,.085,.145),clamp(-depth/1300.,0.,.55));
+                gl_FragColor=vec4(color*illumination,1.);
+            }`
+    });
+}
+
+function leafMaterial(tones) {
+    return new ShaderMaterial({
+        side:DoubleSide,
+        uniforms:{tones:{value:tones},neon:{value:true}},
+        vertexShader:`${lighting}
+            attribute vec3 pigment;
+            uniform bool neon;
+            varying vec3 tint;
+            void main(){
+                vec4 p=modelViewMatrix*vec4(position,1.);
+                frame(p);
+                vec3 n=normalize(normalMatrix*normal);
+                float face=abs(dot(n,normalize(vec3(-.43,.83,.56))));
+                float shine=pow(face,6.)*pigment.x;
+                vec3 base=mix(vec3(.039,.145,.18),vec3(.27,.59,.49),pigment.x);
+                if (neon) {
+                    base=mix(vec3(.016,.054,.22),vec3(.072,.53,.81),pigment.x);
+                    base+=vec3(.2,.46,.5)*pow(pigment.x,12.);
+                }
+                base=mix(base,vec3(.85,.52,.19),pigment.y*.7);
+                tint=base*(.3+.72*face)*pigment.z+shine*vec3(.17,.27,.24);
+                tint=mix(tint,vec3(.04,.13,.19),clamp(-(p.z+${distance}.)/1200.,0.,.6));
+            }`,
+        fragmentShader:`
+            varying vec3 tint,illumination;
+            void main(){gl_FragColor=vec4(tint*illumination,1.);}`
+    });
+}
+
+export function buildSurfaces(model,levels) {
+    const surfaces=[];
+    for (let level=1;level<=levels;level++) {
+        const parts=model.wood.filter(p=>p.level===level);
+        const leaves=model.leaves.filter(p=>p.level===level);
+        if (parts.length) surfaces.push({level,...timber(parts)});
+        if (leaves.length) surfaces.push({level,leaf:true,...foliage(leaves)});
+    }
+    return surfaces;
+}
+
+export function createModel(canvas,surfaces,lightingData) {
+    const gl=canvas.getContext('webgl2',{antialias:true,alpha:true});
+    if (!gl) return null;
+    const renderer=new WebGLRenderer({canvas,context:gl,alpha:true,antialias:true});
+    renderer.setClearColor(0,0);
+    const camera=new PerspectiveCamera(30,1,100,8000);
+    const scene=new Scene();
+    const tones=new DataTexture(lightingData,lightingData.length/4,1);
+    const bark=woodMaterial(tones), leaf=leafMaterial(tones);
+    for (const surface of surfaces) {
+        const mesh=new Mesh(surface.geometry,surface.leaf ? leaf : bark);
+        mesh.userData.level=surface.level;
+        scene.add(mesh);
+    }
+    return {
+        resize(width,height,ratio) {
+            renderer.setPixelRatio(ratio);
+            renderer.setSize(width,height,false);
+        },
+        draw({eye,ox,oy,scale,radial},width,height,generation,neon) {
+            tones.needsUpdate=true;
+            bark.uniforms.neon.value=leaf.uniforms.neon.value=neon;
+            scene.scale.set(radial,1,radial);
+            camera.position.copy(eye).multiply(scene.scale);
+            camera.lookAt(0,eyeHeight,0);
+            camera.fov=2*Math.atan(height/(2*distance*scale))*180/Math.PI;
+            camera.setViewOffset(width,height,width/2-ox,height/2-oy,width,height);
+            for (const mesh of scene.children) mesh.visible=mesh.userData.level<=generation;
+            renderer.render(scene,camera);
+        }
+    };
+}

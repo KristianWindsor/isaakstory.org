@@ -9,6 +9,7 @@ aliases:
 dates: "about 1751 – 20 September 1835"
 related_ids:
   - karl-isaak-1796
+  - isaak-family-tree
   - saxon-marches-through-pabianice-1812
 places:
   - "Kulm (Culm, Madar), Bessarabia"
@@ -221,7 +222,7 @@ In 1847 the two Karls appear in consecutive birth entries. No. 29 is Martin, son
 
 ### What supports 1758?
 
-**[The chart itself](../../sources/dakota/isaak-family-tree-1952.md).** The [title block](../../sources/dakota/img/isaak-family-tree-1952.png) gives Richard A. Isaak, Bismarck, 8 March 1952. The root says **about** 1758 in Brandenburg, a few years in western Poland, then Kulm in 1815. There is no wife, death date, middle name Andreas or citation to a letter at the root. The first two Johann Michels are father and son in the drawing. The [second son’s household](karl-isaak-1796.md#the-eight-sons-on-the-chart) identifies Karl of no. 93 unusually well.[^isaak-1952][^carl]
+**[The chart itself](../../sources/dakota/isaak-family-tree-1952.md).** The [title block](../../sources/dakota/img/isaak-family-tree-1952.png) gives Richard A. Isaak, Bismarck, 8 March 1952. The root says **about** 1758 in Brandenburg, a few years in western Poland, then Kulm in 1815. There is no wife, death date, middle name Andreas or citation to a letter at the root. The first two Johann Michels are father and son in the drawing. Compare the [two accounts of Karl’s father](../topics/isaak-family-tree.md#two-candidates-for-karls-father). The [second son’s household](karl-isaak-1796.md#the-eight-sons-on-the-chart) identifies Karl of no. 93 unusually well.[^isaak-1952][^carl]
 
 **Which Richard?** Follow the third son Johann through August Sr. and August Jr. to Richard A. The 1894 Parkston birth, Buchfink marriage in 1917 and businesses at Hazen and Bismarck match the *Hazen Jubilee* sketch. It reports two years of work on the tree, letters held by his father covering history back to 1758, and Richard’s death in 1977. Entries dated 1979 in the copy therefore belong to a later layer. The sheet gives no individual credits for those additions. AHSGR’s Kulm O2 credits “Richard Issac” and matches the house number and street despite errors in the place. It likely describes the same work. Compare the sheets before assuming the annotations match.[^isaak-1952][^richard]
 

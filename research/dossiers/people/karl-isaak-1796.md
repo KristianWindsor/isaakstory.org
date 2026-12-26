@@ -9,6 +9,7 @@ aliases:
   - "Isaak, Carl"
 related_ids:
   - "andreas-isaak-c1751"
+  - "isaak-family-tree"
   - "gottlieb-isaak-1834"
   - "bessarabia-to-dakota-1874"
   - "saxon-marches-through-pabianice-1812"
@@ -118,7 +119,7 @@ The 1880 American census gives another warning. In adjacent dwellings August Isa
 
 My leading candidate is [Andreas Isaak, about 1751–1835](andreas-isaak-c1751.md#the-case-for-andreas-as-karls-father), a widower aged **84** at death, probably born in Berlin. His age appears four images before his name. Stumpp lists two men named Andreas in the Kulm group and gives Michael a birth year of 1790. None of those entries specifies Karl’s father.[^father]
 
-Richard A. Isaak gives a different answer. His chart runs from **Johann Michel Isaak**, born about 1758 in Brandenburg, to **Karl**, then to **Gottlieb**, born 24 October 1834, husband of Louise Schulz. The Brandenburg birthplace at the root belongs to Johann Michel. Richard gives Karl no dates, birthplace, second name, wife or mother. The chart supplies the proposed father by its connecting line. It cites no baptism or household return for that line.[^isaak-1952][^births][^autobio]
+[Richard A. Isaak’s 1952 tree](../topics/isaak-family-tree.md#two-candidates-for-karls-father) gives a different answer. His chart runs from **Johann Michel Isaak**, born about 1758 in Brandenburg, to **Karl**, then to **Gottlieb**, born 24 October 1834, husband of Louise Schulz. The Brandenburg birthplace at the root belongs to Johann Michel. Richard gives Karl no dates, birthplace, second name, wife or mother. The chart supplies the proposed father by its connecting line. It cites no baptism or household return for that line.[^isaak-1952][^births][^autobio]
 
 The chart makes the younger Johann Michel the **first** son and Johann, husband of Louisa Mueller, the **third**. That would explain why the later introduction calls August Sr. and Gottlieb first cousins. They are on different branches here. The [two family accounts](andreas-isaak-c1751.md#what-supports-1758) could share information. Test the three men’s fathers independently in Kulm and Tarutino.[^isaak-1952][^intro][^father]
 
