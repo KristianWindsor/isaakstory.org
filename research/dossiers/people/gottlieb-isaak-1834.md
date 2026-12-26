@@ -9,6 +9,7 @@ aliases:
 related_ids:
   - "karl-isaak-1796"
   - "david-isaak-1860"
+  - "solomon-isaak-1865"
   - "bessarabia-to-dakota-1874"
   - "eureka-south-dakota"
   - "isaak-homesteads-milltown-township"
@@ -28,7 +29,7 @@ places:
 
 # Gottlieb Isaak (1834–1921)
 
-Last researched 25 December 2026.
+Last researched 26 December 2026.
 
 Gottlieb Isaak was born in Kulm, Bessarabia, on 24 October 1834. As village head at Sofiental, he was summoned to court over the rent after the failed harvest of 1873. He remembered the judges’ demand for payment as one reason he wanted to emigrate.[^birth][^lease][^court][^leave] He crossed on the *Mosel* with Louise Schulz and nine children in 1878. He and his son David homesteaded [a half section near Parkston](#who-owned-the-half-section) and later sold hardware in Eureka.[^mosel][^david][^gottlieb-land][^david-land][^eureka][^david-shop][^division] From 1892 to 1905 he owned [a lot on Pfeffer](../places/eureka-south-dakota.md#gottliebs-two-houses) there.[^lot-deed][^lot-sale][^lot-plat] After [Louise’s death in May 1905](#when-was-louises-funeral), he lived with [more than one daughter](#where-did-he-live-after-louise-died). He died on 20 January 1921, probably in Tripp.[^tree][^louise][^netzer-news][^netzer-census][^tripp][^last][^intro-2003]
 
@@ -201,7 +202,7 @@ Gottlieb reckoned that he spent eight years going from child to child. While sta
 
 The translation supplies Oshkosh in parentheses. Emanuel had been teaching at St. Andrews school in Sheboygan in 1904. As late as July 1910 the German paper described him, his wife and two children as visitors from Sheboygan. These reports narrow the search for a change of address. Neither puts Gottlieb in a particular Wisconsin town in 1913.[^emanuel][^prayer]
 
-The chart helps identify the Sheboygan teacher. It pairs Emanuel and “Louisa Pittschler[?]” on **5-18-1905**, only two weeks after Louise’s funeral. The county marriage index transcription pairs Emanuel Isaak with **Louise W. Pitzschler** on 18 May 1905. The index has no parents in that row. Ask for volume 8, page field 359-2148. Keep the overlapping digits on the chart’s birth and death lines tentative.[^tree][^sheboygan][^imanuel-visit]
+The chart helps identify the Sheboygan teacher. It pairs Emanuel and “Louisa Pittschler” on **5-18-1905**, only two weeks after Louise’s funeral. The county marriage index transcription pairs Emanuel Isaak with **Louise W. Pitzschler** on 18 May 1905. The index has no parents in that row. Ask for volume 8, page field 359-2148. The transcription reads **5-8-1880** for Emanuel’s birth and **4-3-49** for his death. A circled ④ overlaps the ends of both dates. The 1880 census supports May 1880. Check the exact dates against the original records.[^tree][^sheboygan][^imanuel-visit][^census]
 
 When David died in December 1917, his funeral account listed his elderly father among the survivors. In January 1920, in Tripp, South Dakota, a census taker recorded Gottlieb, 85 and widowed, in the home of Magdalena Sailer. She was the head of the household. He was entered as her father and Daniel Isaak as her brother.[^david-end][^tripp]
 
@@ -359,9 +360,9 @@ A Sprecher genealogy gives **19 October 1866** in Leipzig and **24 February 1886
 
 **The other married daughters.** The church index pairs Franz Bruntsch and Antonie Isaak on 14 November 1897. Hilda Ottilie’s 1898 entry gives Otto and Antonie Isaak. Compare the copyist’s names **Franz Otto** with the chart’s *Brunsch*. Three Sailer entries in 1893–95 give Adam and Magdalene or Magdalena Isaak. For Regina see [the Klein evidence](../events/bessarabia-to-dakota-1874.md#the-eleven-in-april).[^zion-marriages][^zion-births][^tree][^translator][^david-end]
 
-**Jacob.** The chart calls him a farmer near Pollock, South Dakota. Among his children it gives Pauline Liedle, Henry with a wife whose surname looks like Albrecht, Eugenia, and three marked dead, “Bejoda”, Johanna and Anna. The [Eureka indexes](../places/eureka-south-dakota.md#jacobs-family) point to Jakob and Katharina Almer and three deaths in eight days in 1898. That family is a good candidate. Neither a Pollock address nor the identity of the §33 patentee follows from the church entries.[^tree][^hoff][^zion-births][^zion-marriages][^jakob-land]
+**Jacob.** The chart calls him a farmer near Pollock, South Dakota. Among his children it gives Pauline Liedle, Henry with his wife Minnie Albrecht, Eugenia, and three marked dead, “Bejoda”, Johanna and Anna. The [Eureka indexes](../places/eureka-south-dakota.md#jacobs-family) point to Jakob and Katharina Almer and three deaths in eight days in 1898. That family is a good candidate. Neither a Pollock address nor the identity of the §33 patentee follows from the church entries.[^tree][^hoff][^zion-births][^zion-marriages][^jakob-land]
 
-**David and “Salmon.”** David’s three lines match the children named at his funeral. He also lost [two children omitted here](david-isaak-1860.md#hanna-and-the-five-children). “Salmon” fits Solomon by the 1865 birth year, marriage to Maria Mueller, grain business in Eureka and children including the optometrist Richard and dentist Otto. The chart gives 1941 for his death. Its twelve named children include Walter but omit Pauline, whose 1897 death is indexed. The 1937 sketch gives fourteen in all. Check the death record and the remaining child separately.[^tree][^david-end][^children][^zion-deaths][^mosel]
+**David and “Salmon.”** David’s three lines match the children named at his funeral. He also lost [two children omitted here](david-isaak-1860.md#hanna-and-the-five-children). “Salmon” fits [Solomon](solomon-isaak-1865.md#how-many-can-we-name) by the 1865 birth year, marriage to Maria Mueller, grain business in Eureka and children including the optometrist Richard and dentist Otto. The chart gives 1941 for his death. Its twelve named children include Walter but omit Pauline, whose 1897 death is indexed. The 1937 sketch gives fourteen in all. Check the death record and the remaining child separately.[^tree][^david-end][^children][^zion-deaths][^mosel]
 
 ### When did they head north?
 

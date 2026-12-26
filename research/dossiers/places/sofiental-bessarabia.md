@@ -29,7 +29,7 @@ related_ids:
 
 # Sophiental, Akkerman district, Bessarabia
 
-Last researched 2026-12-25.
+Last researched 2026-12-26.
 
 **There was a settlement at the wells before the Isaaks came.** The imperial list compiled from 1859 returns calls it Karpenko, gives it a second name very close to Sophiental and counts 18 yards and 72 people. Its alphabetical index explicitly sends the reader from *Софіенталь* to that same entry. The official comparison of 1870 and 1875 puts the village 18 versts from Akkerman, with 36 houses in the first year and 42 in the second.[^early][^returns]
 
@@ -128,7 +128,9 @@ Dates below retain the readings in the sources. I have not converted the church 
 
 At the foot of column 3, after the Christian Diede item, the 16 July 1914 *Deutscher Herold* says **“1872 in Sophienthal, Bessarabien, geboren”**. It reports burial on 25 June, a living father, one daughter, five brothers and three sisters. It spells the surname **Metzger** for both Emilie and Friedrich. That is evidence for a place, a year and a burial, with no day of birth or date of death given.[^emilie]
 
-In 1906 the *Eureka Post* called Mrs. Fred **Netzer** Gottlieb's daughter. In 1910 the census places the widower Gottlieb as father-in-law with Friedrich, an apparent Emilie and a daughter. The surname is hard to read there. The combination makes one family likely. The [Eureka dossier](eureka-south-dakota.md) follows the household in town. Check the Zion burial register for June 1914 and the marriage before normalizing the name. The German notice and the ship and census ages favor 1872 even if the surname proves to be a reporting error.[^netzer][^ship][^dakota]
+In 1906 the *Eureka Post* called Mrs. Fred **Netzer** Gottlieb's daughter. In 1910 the census places the widower Gottlieb as father-in-law with Friedrich, an apparent Emilie and a daughter. The surname is hard to read there. The combination makes one family likely. The [Eureka dossier](eureka-south-dakota.md#where-gottlieb-stayed-after-the-sale) follows the household in town. The German notice and the ship and census ages favor 1872.[^netzer][^ship][^dakota]
+
+The [family chart](../../sources/dakota/isaak-family-tree-1952.md#gottlieb-and-louise-schulz) names **Emilie Netzer** but leaves her dates blank. Zion’s index lists Emilie Netzer’s death on 23 June 1914 and burial on the 25th, the day in the notice. Her age points back to **May 1872**. The matching burial day and the [evidence for her daughter Anna](../people/gottlieb-isaak-1834.md#where-did-he-live-after-louise-died) favor Netzer. The newspaper remains the source for Sophienthal as her birthplace.[^emilie][^chart][^zion]
 
 ## Who lived beside them
 
@@ -232,7 +234,7 @@ The notes give the editions, access paths and exact passages. Changing pages che
 | Lutheran register abstracts for Arzis, Grossliebental and Benkendorf[^arzis][^gross][^benk][^deaths][^series] | Families and overlapping registration, 1860–85 | Birth, baptism and residence can be conflated. Same event can appear twice |
 | Gottlieb's account and the *Tripp Ledger*[^memoir][^court][^ledger] | Motives, experience of debt, emigration and family losses | Late recollections, translation and editorial interventions |
 | Egunov's preface[^rent][^crisis] | Leases, improvements, drought, relief, litigation | Same book as the statistics. Geographic scale varies |
-| *Deutscher Herold*, *Eureka Post*, 1910 household[^emilie][^netzer] | Names a daughter from a missing year | Metzger and Netzer remain different readings |
+| *Deutscher Herold*, *Eureka Post*, 1910 household, family tree and Zion index[^emilie][^netzer][^chart][^zion] | Identify a daughter from a missing year and narrow her likely birth month | The notice prints Metzger. The chart and index give Netzer. |
 | Kulm and Tarutino, the two *Parkston Advance* obituaries and the sketches of David and Solomon[^david][^kulm][^family][^lydia][^solomon] | Separates brothers, generations and birthplaces | Conflicting marriage dates and varying geographic precision |
 | Four passenger lists, arrival report, 1880 households and Kulm, North Dakota, history[^ship][^sailing][^vader][^lydia][^dakota][^menno] | Tests ages, sequence, kin and earlier emigrants | Travel together alone proves no kinship |
 | Odessa calendars, Izmail guide, Odesa catalogue and Lutheran duplicate collection[^road][^bench][^izmail][^odarchive][^access] | Contemporary offices, transport, finding aids | No record of the family's hearing or crossing |
@@ -245,7 +247,7 @@ The notes give the editions, access paths and exact passages. Changing pages che
 1. **Church books first.** In [FamilySearch collection 1469151](https://www.familysearch.org/en/search/collection/1469151), seek Akkermann → Arzis → Alt Arzis → 1862, images 30 and 49. Pair them with Grossliebental, pp. 109–113, especially nos. 89 and 97. Check the end of May and first July entries for a hand change, retrospective list or transfer note. Inspect 1861 p. 298 next. The collection page and a separate catalogue were reachable. I could not open the scans.[^access]
 2. **The first settlement.** Look in the 1857–61 Grossliebental outstations and deaths for Schöpp/Schoepp, Ahner, Schulz and Patzer. The BSGR 1850s Grossliebental volume gives Maria Margaretha to Gottlieb Schoepp and Christina Jundt at Alexanderhilf in 1857. I found no matching Johannes there on the two Schoepp pages. A record keyed to *Karpenko* might precede a heading under *Sophiental*.[^earlier] Obtain Mayer's founding chapters, list of sources and any contracts or maps from the Bessarabiendeutscher Verein, **HB-B22-Sofi, inventory 3771**. Its catalogue is evidence of a holding only.[^catalogue]
 3. **Property and court.** Ask for the Akkerman notarial indexes for 1857–63, renewal about 1870–75, the 1875 succession and 1899 sale. Start with Карпенко, Рылѣева дача, Рылеева дача, Софіенталь, Софіевталь, Будаки, Бенкендорф, Демидова, Кочубей, then the 1873 notaries Gubkin and Gertsenshtein. The Izmail guide's appendix no. 30 groups 44 notarial fonds. Verify current holdings. No. 19, fond 813, lists only 1908 and 1917 and no. 20 concerns **Izmail**. Request separate inventories for the Akkerman congress, sections 1, 2 and 4 and the Kishinev circuit court. No lease, assignment or judgment was located.[^bench][^izmail]
-4. **Family and village continuity.** For Emilie look in Benkendorf for 1872, allowing entries copied in the next year, and in the Eureka burial book under both surnames. For 1899 compare the two tenant and buyer lists to State Archive of Odesa Oblast **894/1/1**, Benkendorf, Sophiental births 490–496 and deaths 531–534. A catalogue entry alone does not show who stayed.[^odarchive][^buyers]
+4. **Family and village continuity.** For Emilie start in Benkendorf around May 1872, allowing for calendar differences and entries copied the next year. Compare Zion death 339 on p. 367 with the marriage record before settling the surname.[^zion] For 1899 compare the two tenant and buyer lists to State Archive of Odesa Oblast **894/1/1**, Benkendorf, Sophiental births 490–496 and deaths 531–534. A catalogue entry alone does not show who stayed.[^odarchive][^buyers]
 5. **Scope.** Searched the Poland, Bessarabia, Dakota and full-text collections separately from dossiers. Used the spellings above plus Sophienthal, Großliebental/Grossliebenthal, Arzis/Artsyz, Benckendorf, Akkermann, Akerman, Cetatea-Albă, Posttal, Schabolat, Neu-Posttal, Шабо and Софієнталь. Checked independent German, Russian, Ukrainian, Romanian and English material. No specific wedding at Sophiental emerged from the Benkendorf marriage indexes for the 1860s and 1870s. These are incomplete and organized by marriage place. Their silence cannot exclude a resident.[^marriages]
 
 ## Citations
@@ -260,7 +262,7 @@ The notes give the editions, access paths and exact passages. Changing pages che
 
 [^crisis]: Egunov, preface pp. 6–7 (PDF 14–15), grain series ending with the 1875 line, p. 7 on relief expenditures and prices, notarial comparison and paragraph beginning “Въ параллель”. Read the image. Its OCR misplaces numbers.
 
-[^memoir]: Gottlieb Isaak, Eureka, 17 March 1914, [autobiography](../../sources/dakota/gottlieb-isaak-1834-1921-autobiography.md), from “I desire to dedicate” through “everything had to be sold”. Also the Wenzels' covering note, the 1904 anniversary and Wenzel's closing explanation. [NDGenWeb](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), Fred S. Isaak's 2003 edition of Otto Wenzel's 1977 translation of Bruntsch's German typescript.
+[^memoir]: Gottlieb Isaak, Eureka, 17 March 1914, [autobiography](../../sources/dakota/gottlieb-isaak-1834-1921-autobiography.md), from “I desire to dedicate” through “everything had to be sold”. Also the Wenzels' covering note, the 1904 anniversary and Wenzel's closing explanation. [NDGenWeb](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 2003 edition of Otto Wenzel's 1977 translation of Bruntsch's German typescript.
 
 [^court]: [Gottlieb's account](../../sources/dakota/gottlieb-isaak-1834-1921-autobiography.md), successive paragraphs “In addition to these troubles”, “Oh, how this gave me”, “Luckily we arrived”, “The debts I had made” and “The favorable exchange rate”. The claim about administrators representing the government is parenthetical.
 
@@ -292,7 +294,11 @@ The notes give the editions, access paths and exact passages. Changing pages che
 
 [^netzer]: [*Eureka Post* notice](../../sources/dakota/newspapers/eureka-post-1906-04-06-gottlieb-isaak.md), [6 April 1906 p. 1](https://www.loc.gov/resource/sn99062853/1906-04-06/ed-1/?sp=1), foot of column 2. [1910 Eureka census](../../sources/dakota/1910-census-eureka-ed-299-isaak-household.md), ED 299 sheet 8A lines 3–6, [T624 roll 1483 image 403](https://archive.org/details/13thcensus1910po1483unit/page/n403/mode/1up).
 
-[^ledger]: [*Tripp Ledger*, 27 January 1921](../../sources/dakota/gottlieb-isaak-1834-1921-obituary.md), Gottlieb's obituary, opening paragraph. The paper's count differs from Fred S. Isaak's introduction to the memoir.
+[^chart]: Richard A. Isaak, [*Isaak Familytree*](../../sources/dakota/isaak-family-tree-1952.md#gottlieb-and-louise-schulz), Bismarck, 8 March 1952, [annotated sheet](../../sources/dakota/img/isaak-family-tree-1952.png). Second Son Karl → Gottlieb, Emilie between Magdalene and Antonia.
+
+[^zion]: Dale Lee Wahl, [*Eureka SD Lutheran Death Records*](https://odessa3.org/collections/churches/link/eurekad.txt), Odessa Digital Library, 20 February 1999. Netzer, Emilie, no. 339 p. 367, aged 42 years, 1 month and 13 days. Compare Anna Rosalia, no. 220 p. 356, parents Friedrich Netzer and Emilie Isaak. Index checked 26 December 2026, register unseen.
+
+[^ledger]: [*Tripp Ledger*, 27 January 1921](../../sources/dakota/gottlieb-isaak-1834-1921-obituary.md), Gottlieb's obituary, opening paragraph. The paper's count differs from the 2003 introduction to the memoir.
 
 [^david]: [David Isaak's 1917 obituary](../../sources/dakota/david-isaak-1860-1917-obituary.md), opening paragraph, [AHSGR collection at Ancestry](https://www.ancestry.com/search/collections/62188/records/4999509), subscription. Compare [1937 sketch](../../sources/dakota/david-isaak-1860-1917-biographical-sketch.md), opening sentence, [*Eureka, 1887–1937*](https://www.familysearch.org/library/books/records/item/1068754-eureka-1887-1937), p. 129. Used both transcriptions.
 

@@ -114,7 +114,7 @@ By December 1913 the map calls 309–310 a general store. Both fronts fit within
 
 The strongest link between the censuses is the entire household. David’s age advances from 40 to 50, the marriage from 17 to 26 years and the same three older children appear in order. **Hannah** in 1900 and **Johanna** in 1910 are very probably Hanna Hetzler. The returns disagree on her birthplace (Missouri and Iowa), and her own obituary gives LaGrange, Illinois, 24 February 1861. The 1910 arrival year for David looks like 1887. The passenger list and 1880 household rule that out as his first crossing.[^zero][^ten][^hanna][^ship][^arm]
 
-Richard A. Isaak gives David **three** lines, Josephine, Albert and Edward. They match the survivors in 1917. David’s own dates are blank. The chart leaves out both younger children. The line at Albert’s name appears to continue to Allegra, consistent with the [family memoir](../../sources/dakota/grandfather-isaaks-general-store.md) and the military service reported for Albert. The drawing leaves the date and writer of that addition open.[^chart][^life][^allegra][^jubilee]
+Richard A. Isaak gives David **three** lines, Josephine, Albert and Edward. They match the survivors in 1917. David’s own dates are blank. The chart leaves out both younger children. Allegra’s name continues Albert’s line. Her [family memoir](../../sources/dakota/grandfather-isaaks-general-store.md) describes her father’s military service, which the funeral account also reports for Albert. The drawing leaves the date and writer of that addition open.[^chart][^life][^allegra][^jubilee]
 
 | Child | How to identify them |
 |---|---|

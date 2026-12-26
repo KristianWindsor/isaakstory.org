@@ -15,7 +15,7 @@ related_ids:
 
 # Eureka, South Dakota
 
-Last researched 2026-12-25.
+Last researched 2026-12-26.
 
 In 1898 a person standing at Third and Pfeffer could see David Isaak’s house on the northeast corner, the German Presbyterian church on the southwest corner and a smaller house beside the church. That last dwelling, **408 on the fire map**, stood on the lot deeded to Gottlieb Isaak (1834–1921). The 1900 census puts both men on Pfeffer. The deeds identify the parcels more securely than we can identify who slept in each house in a given year.[^sb-1898-2][^deed-1891][^deed-1905q][^c1900-g][^c1900-d]
 
@@ -126,7 +126,7 @@ Richard’s chart calls David’s brother Jacob a farmer near **Pollock**. It gi
 
 | Under Jacob on the chart | What the church indexes add |
 |---|---|
-| Mrs. Ch. (Pauline) Liedle and Henry, whose wife’s surname is partly overwritten | Christian Liedle married Paulina Isaak on 17 February 1902. Heinrich Isaak married Wilhelmina Albrecht on 9 December 1915. Neither marriage index row supplies parents. |
+| Mrs. Ch. (Pauline) Liedle and Henry, husband of Minnie Albrecht | Christian Liedle married Paulina Isaak on 17 February 1902. Heinrich Isaak married Wilhelmina Albrecht on 9 December 1915. Neither marriage index row supplies parents. |
 | Elizabeth, Henry, Amanda, Rudolph and Eugenia | Elisabeth, Heinrich, Amanda, Rudolph Gottlieb and Eugenie Magdalena occur in that order in the 1890–1903 births of Jakob Isaak and Katharine Almer. |
 | “Bejoda”, Johanna and Anna, each marked dead | Hoffnungstal lists **Beate and Anna** dying on **17 July 1898**, buried on the 18th, and **Johanna** dying on **24 July**, buried on the 25th. All three have parents Jakob Isaac and Katharina Almer. The identification of Bejoda with Beate is tentative. |
 
