@@ -1,22 +1,22 @@
 ---
 title: "Isaak Familytree (Stammbaum-Ahenurkunde)"
 source_type: family_tree
-compiler: "Richard A. Isaak"
-written: "March 8, 1952, Bismarck, North Dakota"
+compiler: "Richard A. Isaak (original chart)"
+dated: "March 8, 1952, Bismarck, North Dakota"
 language: en
-period: "About 1758 through a handwritten entry dated 9/30/80"
-shared_by: "Fred Isaak, the compiler’s great-nephew"
-source: "Paper copy mailed January 13, 2026, and received by Kristian Windsor on January 21, 2026."
-provenance: "Fred described family Bibles, telephone calls, visits and interviews with older relatives as sources for the tree."
-annotations: "The estimate of 500 names is in pencil. Family members added entries after 1952, including a ninth generation."
-markings: "Fred marked the Karl–Gottlieb and Johann–August lines in green on the paper copy. The PNG is black and white."
-transcription: "Kristian Windsor assembled the PNG from iPhone photographs and transcribed the chart and later additions. The transcription was checked against the PNG by branch."
-note: "The index, headings and bracketed notes are editorial. Indentation follows the connecting lines even where circled generation numbers disagree."
+period: "c. 1758–1980"
+shared_by: "Fred Isaak, Richard’s great-nephew"
+source: "Paper copy mailed to Kristian Windsor in January 2026."
+provenance: "According to Fred, the tree draws on family Bibles, telephone calls, personal visits and interviews with older relatives."
+annotations: "Other family members added many branches by hand after 1952, extending the tree to nine generations."
+transcription: "Kristian Windsor digitized the chart from iPhone photographs and transcribed it, including the handwritten additions."
+note: "The index, headings and bracketed notes are editorial. Links in the notes identify readings supplied by other records. Indentation follows the connecting lines even where circled generation numbers disagree."
 related:
   - "img/isaak-family-tree-1952.png: Reconstructed sheet showing the original layout and handwriting."
   - "gottlieb-isaak-1834-1921-autobiography.md: Gottlieb’s account of his family’s migrations."
   - "gottlieb-isaak-1860-1947-from-russia-to-america.md: The ancestry section gives a different father for the younger Johann Michel."
 ---
+
 # Isaak Familytree (Stammbaum-Ahenurkunde)
 
 By Richard A Isaak<br>610. 9th Street. Bismarck. N.Dak.<br>March 8, 1952
@@ -37,7 +37,7 @@ Approx 500 names
 
 - **[Gottlieb and Louise Schulz](#gottlieb-and-louise-schulz)** · [Jacob of Pollock](#jacob-isaak-of-pollock) · [David of Eureka](#david-isaak-of-eureka) · [Salmon](#salmon-isaak-and-maria-mueller) · [Emanuel](#emanuel-isaak-of-sheboygan)
 - **[August Sr. and Christine Ziegler](#august-sr-and-christine-ziegler)** · [John](#john-and-elizabeth-mueller) · [Christian](#christian-and-katharina-weisz) · [Fred](#fred-and-magdalina-hildebrand) · [Christina](#christina-and-henry-bertsch) · [Katharina](#katharina-and-david-hildebrand) · [August Jr.](#august-jr-and-katharina-breitling) · [Wilhelm](#wilhelm-and-marie-hildebrand)
-- **[August Jr. and Katharina Breitling](#august-jr-and-katharina-breitling)** · [David](#david-and-rose-guenthner) · [Richard A.](#richard-a-and-katharine-buchfink) · [Elizabeth](#elizabeth-guenthner) · [Arthur H.](#arthur-h-isaak-and-hertha-wiedrich) · [Fred P.](#fred-p-and-emma) · [Emma](#emma-guenthner) · [Herb R.](#herb-r-and-lea) · [Anna L.](#anna-l-and-theo-h-huber) · [Esther P.](#esther-p-and-rein-schmoll) · [Hilda B.](#hilda-b-and-eldor-bohrer) · [Four who died young](#august-jr-and-katharina-breitling)
+- **[August Jr. and Katharina Breitling](#august-jr-and-katharina-breitling)** · [David](#david-and-rose-guenthner) · [Richard A.](#richard-a-and-katharine-buchfink) · [Elizabeth](#elizabeth-guenthner) · [Arthur H.](#arthur-h-isaak-and-martha-wiedrick) · [Fred P.](#fred-p-and-emma) · [Emma](#emma-guenthner) · [Herb R.](#herb-r-and-lea) · [Anna L.](#anna-l-and-theo-h-huber) · [Esther P.](#esther-p-and-rein-schmoll) · [Hilda B.](#hilda-b-and-eldor-bohrer) · [Four who died young](#august-jr-and-katharina-breitling)
 
 ① Generation · ② Generation · ③ Generation · ④ Generation · ⑤ Generation · ⑥ Generation · ⑦ Generation · ⑧ Generation
 
@@ -49,7 +49,7 @@ Approx 500 names
 
 > Please note. Dates in the first part of this familytree may differ from 10 to 13 days on account of difference of old Julian calendar used in Russia and the new Gregorian calendar used here.
 
-> Bessarabia. A level and fertile area between the Dnjestr[?] and Prut rivers and the Black Sea. Was taken from Turkey, about 1810, by Russia, who incouraged german colonist to settle there by promising them, a free homestead, freedom from taxation for 10 years, a long term, low interest rate loan, and freedom from military duty. This last promise was kept until 1871, when the first german colonists were drafted.
+> Bessarabia. A level and fertile area between the Dniestr and Prut rivers and the Black Sea. Was taken from Turkey, about 1810, by Russia, who incouraged german colonist to settle there by promising them, a free homestead, freedom from taxation for 10 years, a long term, low interest rate loan, and freedom from military duty. This last promise was kept until 1871, when the first german colonists were drafted.
 
 ## First son Johann Michel
 
@@ -172,8 +172,8 @@ Approx 500 names
 - ⑤ **Mrs. Ch. (Pauline) Liedle**
 - ⑤ **Bejoda** — Dead.
 - ⑤ **Johanna** — Dead.
-- ⑤ **Mrs. Phil (Elizabeth) Pfeifer[?]**
-- ⑤ **Henry** — Wife Minnie Albrecht[?]. *[Part of his wife’s name is overwritten.]*
+- ⑤ **Mrs. Phil (Elizabeth) Pfeifer**
+- ⑤ **Henry** — Wife Minnie Albrecht.
   - ⑥ **Henry, Jr.**
   - ⑥ **Arlene**
   - ⑥ **Violet** — Mrs. Roland Lutz.
@@ -194,7 +194,7 @@ Approx 500 names
 - ⑤ **Rudolph** — Married Gladys Sierwald[?].
 - ⑤ **Mrs. Eugenia Offt**
   - ⑥ **Donna**
-  - ⑥ **Vern** — Wife Jeraldine[?].
+  - ⑥ **Vern** — Wife Jeraldine.
     - ⑦ **David**
     - ⑦ **Diana**
 - ⑤ **Mrs. Paul (Ernstine) Kluckman**
@@ -208,7 +208,7 @@ Approx 500 names
 
 - ⑤ **Josephine Isaak** — Music Teacher, Eureka, S.D.
 - ⑤ **Albert**
-  - **Allegra** — Mrs. Jack McBirney. She was born at Eureka, S.Dak. and lives in Santa Barbara, Calif. *[The end of Albert’s line appears to show Allegra as his daughter. The chart identifies Mike and Mark as her sons.]*
+  - **Allegra** — Mrs. Jack McBirney. She was born at Eureka, S.Dak. and lives in Santa Barbara, Calif. *[Allegra’s name continues Albert’s line. The chart identifies Mike and Mark as her sons.]*
     - **Mike McBirney** — Born 1952.
     - **Mark McBirney** — Born 1954.
 - ⑤ **Edward** — Merchant in Eureka for many years. Now in McAllen, Texas.
@@ -249,11 +249,11 @@ Approx 500 names
     - **Brenda**
     - **Kenny** *[A heavy ink mark runs down the bracket from Brenda to Sherry. Kenny and Sherry appear to be grouped with Debbie and Brenda.]*
     - **Sherry**
-  - ⑦ **Warren**
-    - ⑧ **Julie** *[Warren’s line continues to Julie and Steven. Ink partly obscures the junction with the next group.]*
+  - ⑦ **Warren** *[The line from Julie and Steven runs toward Warren. Black ink obscures the junction with Judy Price’s bracket, so they may be Judy’s children.]*
+    - ⑧ **Julie**
     - **Steven**
   - ⑦ **Judy Price**
-    - **Rainey[?]** *[This name and the next appear to have been crossed out.]*
+    - **Rainey[?]** *[This name and the next are crossed out.]*
     - **Rorey[?]**
     - **Lori**
   - ⑦ **Rodney**
@@ -273,7 +273,7 @@ Approx 500 names
 
 *Son of [Gottlieb and Louise Schulz](#gottlieb-and-louise-schulz) · [Family index](#finding-a-family)*
 
-④ **Emanuel Isaak** — Born 5-8[?]-1880[?]. Died 4-3-49[?]. Was born at Parkston, S.D. Died in Sheboygan, Wis. Was married Louisa Pittschler[?] 5-18-1905. Dead. On 8-29-34 He married Elfriede Reichmann. He was a Parochial Schoolteacher in Iowa for many years. *[The generation number overlaps the ends of the birth and death dates.]*
+④ **Emanuel Isaak** — Born 5-8-1880. Died 4-3-49. Was born at Parkston, S.D. Died in Sheboygan, Wis. Was married Louisa Pittschler 5-18-1905. Dead. On 8-29-34 He married Elfriede Reichmann. He was a Parochial Schoolteacher in Iowa for many years. *[The [Sheboygan marriage index](https://usgenwebsites.org/WISheboygan/genealogy_html/fempe.htm) lists Emanuel’s first wife as Louise W. Pitzschler.]*
 
 - ⑤ **Mrs. Chester (Hildegard) Sheton** — Born 4-30-1906. No descendants.
 - ⑤ **Mrs. Frank (Edna) Barts** — Born 8-10-1909.
@@ -333,13 +333,13 @@ August Sr. was survived by 159 direct descendents, all of them members of the Lu
 
 *Son of [August Sr. and Christine Ziegler](#august-sr-and-christine-ziegler) · [Family index](#finding-a-family)*
 
-④ **John** — Was born in Dennewitz, Bess. 4[?]-2-1856. Died at Arthur, N.D. 8-16-1938. Was married at Parkston, S.D. to Elizabeth Mueller 1-8-1883. Moved to N.D. and homesteaded 5 mi. N.W. of Hazen, N.D. Came out here by covered wagon.
+④ **John** — Was born in Dennewitz, Bess. 4-2-1856. Died at Arthur, N.D. 8-16-1938. Was married at Parkston, S.D. to Elizabeth Mueller 1-8-1883. Moved to N.D. and homesteaded 5 mi. N.W. of Hazen, N.D. Came out here by covered wagon. *[The birth month looks like a 4. [Fred S. Isaak’s family notes](https://ndgenweb.com/mercer/Isaak/JohannIsaakhistory.htm) give July 2 and help confirm Karolina’s and Emilie’s birth years below.]*
 
 - ⑤ **Fred** — Born Parkston, S.D. (Nov. 1-1883). Died Nov. 14-1915. Farm north of Dodge, N.D. No descendants.
-- ⑤ **Karolina Weisz** — Born Parkston, S.D. Feb. 2-188[?]. Farm north of Dodge, N.D.
-- ⑤ **Emilie Riedlinger** — Born Parkston, S.D. Apr. 23-1886[?]. Old Peoples Home, Beulah, N.D. No descendants.
+- ⑤ **Karolina Weisz** — Born Parkston, S.D. Feb. 2-1885. Farm north of Dodge, N.D.
+- ⑤ **Emilie Riedlinger** — Born Parkston, S.D. Apr. 23-1886. Old Peoples Home, Beulah, N.D. No descendants.
 - ⑤ **Magdalina** — Born Parkston, S.D. Oct. 1-1887. State School, Grafton, N.D. No descendants.
-- ⑤ **Edward** — Born Parkston, S.D. 11-18-1889. Died April 31-1956. Married to [blank] Nesler[?]. Formerly of Zap, N.D., now Wash. *[The surname may also read “Wessler.” The chart gives the death date as “April 31.” Three additional ⑥ lines are blank.]*
+- ⑤ **Edward** — Born Parkston, S.D. 11-18-1889. Died April 21-1956. Married to [blank] Nesler. Formerly of Zap, N.D., now Wash. *[Three additional ⑥ lines are blank.]*
   - ⑥ **Henry** — Mont.
   - ⑥ **Reinhold** — Montana.
 - ⑤ **Henry** — Born Parkston, S.D. 7-11-1891. Farmer, Dodge, N.D.
@@ -360,9 +360,9 @@ August Sr. was survived by 159 direct descendents, all of them members of the Lu
   - ⑥ **Erwin** — Farmer, Dodge, N.D. Married to [blank] Mohl.
     - ⑦ **Leslie**
     - **Debra**
-- ⑤ **Emanuel** — Born Hazen, N.D. 11-1[?]-[illegible]. No descendants.
-- ⑤ **Ida** — Born Hazen, N.D. 3-23-1900[?]. California. No descendants.
-- ⑤ **Helen** — 5-5-1902[?]. Grafton, N.D. No descendants.
+- ⑤ **Emanuel** — Born Hazen, N.D. 11-1[?]-[illegible]. No descendants. *[An ink blot covers the end of the date. [Family notes](https://ndgenweb.com/mercer/Isaak/JohannIsaakhistory.htm) give 1895.]*
+- ⑤ **Ida** — Born Hazen, N.D. 3-23-1900. California. No descendants.
+- ⑤ **Helen** — 5-5-1902. Grafton, N.D. No descendants.
 
 #### Christian and Katharina Weisz
 
@@ -375,17 +375,17 @@ August Sr. was survived by 159 direct descendents, all of them members of the Lu
   - ⑥ **Raymond** — Born June 16, 1928. In Partership with his father. Married Jeanette C. Helvick, Jan. 29, 1948. Born March 5, 1928. *[The second birth date appears below Jeanette’s name. One more line after Karen is blank.]*
     - ⑦ **Richard A.** — Born Dec. 28, 1948.
     - ⑦ **David W.** — Born Apr. 16, 1950.
-    - ⑦ **Thomas J.** — Born March 30, 1952[?].
+    - ⑦ **Thomas J.** — Born March 30, 1952. *[The year overlaps a circled ⑦.]*
     - ⑦ **Mary Jean** — July 29-1953.
     - **Janet C.** — May 13-1956.
     - **Laura R.** — Born Feb. 12, 1958.
     - **Steven L.** — Born Aug. 22, 1960.
-    - **Karen** — Born Oct. 28, 1961[?].
-- ⑤ **Jacob (Jalie[?])** — Golden Valley, N.D. Merchant for many years. Died 1944.
+    - **Karen** — Born Oct. 28, 1961.
+- ⑤ **Jacob (Jakie)** — Golden Valley, N.D. Merchant for many years. Died 1944.
   - ⑥ **Paul** — Stockton, Calif.
-  - ⑥ **Dorothy** — Bismarck, N.D. Dorothy married to Richard Stockman[?] of Williston[?], N.D.
-    - **Lyndon Paul** — Born at Williston, Jan. 22, 1950[?].
-    - **Bruce Richard** — Born in Pierre, S.D. July 24, 1951[?].
+  - ⑥ **Dorothy** — Bismarck, N.D. Dorothy married to Richard Stockman of Williston, N.D.
+    - **Lyndon Paul** — Born at Williston, Jan. 22, 1950.
+    - **Bruce Richard** — Born in Pierre, S.D. July 24, 1951.
 - ⑤ **Pauline Brecht** — Golden Valley, N.D.
 - ⑤ **Lydia Tschaikofski** — Halliday, N.D.
 - ⑤ **Gotthilf** — Farmer, 5 mi. N. of Golden Valley, N.D.
@@ -398,7 +398,7 @@ August Sr. was survived by 159 direct descendents, all of them members of the Lu
     - ⑦ **Dale**
   - ⑥ **Hulda Weigum** — Golden Valley, N.D. Husband operates filling station.
   - ⑥ **Adolf** — With father. Twin. Crippled in Auto Accident.
-  - ⑥ **Gilbert[?]** — Twin. Farms home place.
+  - ⑥ **Gilbert** — Twin. Farms home place.
     - ⑦ **Ronald**
     - ⑦ **Katherine**
     - ⑦ **Michael F.**
@@ -425,11 +425,11 @@ August Sr. was survived by 159 direct descendents, all of them members of the Lu
 - ⑤ **Mary** — Died many years ago.
 - ⑤ **Hettwich** — Died as a child at Hazen, N.Dak.
 - ⑤ **William** — Mgr. of Lbr. Co. at Freeman, S.D.
-  - ⑥ **John Wm.** — Born 2-11-1927. Teacher. Married 1952[?] to Neoma Anderson. *[One more descendant line is blank.]*
+  - ⑥ **John Wm.** — Born 2-11-1927. Teacher. Married 1952 to Neoma Anderson. *[One more descendant line is blank.]*
     - ⑦ **Janlouise**
-  - ⑥ **Geo. James** — Born 3-10-1929[?].
+  - ⑥ **Geo. James** — Born 3-1[?]-1930. *[The day and year are overwritten. The [Freeman census index](https://ldsgenealogy.com/SD/1940-Census-Freeman-SD.htm) supports a birth year of about 1930.]*
 - ⑤ **Bernhard** — Lincoln, Nebr.
-- ⑤ **Lenora Frey** — Canterville[?], S.D.
+- ⑤ **Lenora Frey** — Canterville, S.D.
 - ⑤ **Gertrude Welch** — Clark, S.D.
 
 #### Christina and Henry Bertsch
@@ -441,7 +441,7 @@ August Sr. was survived by 159 direct descendents, all of them members of the Lu
 - ⑤ **Christina Fischer** — Born Parkston, S.D. Died Oct. 20-[blank]. Lived on farm near Parkston, S.D. No descendants.
 - ⑤ **Sophia Wudel** — Born Parkston, S.D. Roscoe, S.D.
 - ⑤ **Fred** — Born Parkston, S.D. Died Kaylor, S.D. Nov. 16-1947. Married to [blank] Pietz.
-- ⑤ **William** — Born Parkston, S.D. Died 9-17-1949[?]. Ipswich, S.Dak.
+- ⑤ **William** — Born Parkston, S.D. Died 9-17-194[?]. Ipswich, S.Dak. *[The last digit may be 7 or 9.]*
 - ⑤ **Adina Sonderman** — Born Parkston, S.D. Now at Scotland, S.D. Her mother lives with her.
 - ⑤ **Otto** — Born [blank]. Pine Ridge, S.D.
 - ⑤ **Bernhard** — Born Aug. 8-1905. Harrison, Nebr. Died June 6-1953. Buried at Harrison, Nebr.
@@ -461,8 +461,8 @@ August Sr. was survived by 159 direct descendents, all of them members of the Lu
 - ⑤ **Anna Lowrie** — Born 3-17-1897. Married 8-9-1922. San Antonio, Tex. Husband, Railroadman. 2 Daughters.
 - ⑤ **David Jr.** — Born 4-9-99. Married 12-5-1920. Died 1952. Groceryman, Sturgis, S. Dak.
 - ⑤ **Albert** — Born 2-17-1901. Married 9-27-25. Fruitfarmer, Mission, Tex.
-- ⑤ **Bertha Johnson** — Born 11-4-1902. Married 9-16-1933. Husband, Policeman. San Antonio, Tex.
-- ⑤ **Leo** — Born 12-3-1903. Married 6-17-193[?]. Chicago, Ill.
+- ⑥ **Bertha Johnson** — Born 11-4-1902. Married 9-16-1933. Husband, Policeman. San Antonio, Tex. *[Bertha’s circle reads ⑥. The line groups her with Katharina and David’s other children, marked ⑤.]*
+- ⑤ **Leo** — Born 12-3-1913. Married 6-17-193[blank]. Chicago, Ill. *[The [Hutchinson County birth index](https://genealogytrails.com/sdak/hutchinson/birthsH.html) lists Leo Hildebrand, son of David Hildebrand and Katharine Isaak, under Dec. 1, 1903.]*
 - ⑤ **Elsie Sager** — Born 1-17-1906. Married 11-12-31.
 - ⑤ **Clara Bradford** — Born 12-22-1907. Married 4-7-32. San Antonio, Tex.
 - ⑤ **Marie Watts** — Born 2-15-1907. Married 9-18-31. Husband, Contractor. San Antonio, Tex.
@@ -472,16 +472,16 @@ August Sr. was survived by 159 direct descendents, all of them members of the Lu
 
 *Son of [August Sr. and Christine Ziegler](#august-sr-and-christine-ziegler) · [Family index](#finding-a-family)*
 
-④ **August Jr.** — Born in Michaelfeld, Georgia 12-2-1870. Died at Compton, Calif. 3-6[?]-33. Married 4-30-1892 to Katharina Breitling at Parkston, S.D. Arrived at Hazen, N.D. on Oct. 20-1894, and settled on homestead 5 mi. N.W. of Hazen. Came the 445 mi. by covered wagon followed by 20 head of cattle. See Obituary.
+④ **August Jr.** — Born in Michaelfeld, Georgia 12-2-1870. Died at Compton, Calif. 3-6-33. Married 4-30-1892 to Katharina Breitling at Parkston, S.D. Arrived at Hazen, N.D. on Oct. 20-1894, and settled on homestead 5 mi. N.W. of Hazen. Came the 445 mi. by covered wagon followed by 20 head of cattle. See Obituary.
 
 **[Children and families]**<br>
-[David](#david-and-rose-guenthner) · [Richard A.](#richard-a-and-katharine-buchfink) · [Elizabeth](#elizabeth-guenthner) · [Arthur H.](#arthur-h-isaak-and-hertha-wiedrich) · [Fred P.](#fred-p-and-emma) · [Emma](#emma-guenthner) · [Herb R.](#herb-r-and-lea) · [Anna L.](#anna-l-and-theo-h-huber) · [Esther P.](#esther-p-and-rein-schmoll) · [Hilda B.](#hilda-b-and-eldor-bohrer)
+[David](#david-and-rose-guenthner) · [Richard A.](#richard-a-and-katharine-buchfink) · [Elizabeth](#elizabeth-guenthner) · [Arthur H.](#arthur-h-isaak-and-martha-wiedrick) · [Fred P.](#fred-p-and-emma) · [Emma](#emma-guenthner) · [Herb R.](#herb-r-and-lea) · [Anna L.](#anna-l-and-theo-h-huber) · [Esther P.](#esther-p-and-rein-schmoll) · [Hilda B.](#hilda-b-and-eldor-bohrer)
 
 August Isaak Jr. Descendants
 
 - **Benj.** — Died at age 17.
 - **Emma** — Died at age 6.
-- **Reinhold[?]** — Died at age 2.
+- **Reinhold** — Died at age 2.
 - **Lorentina** — Died as a baby.
 
 > Mannhaven. River town near big Garrison Dam. (Note)
@@ -493,10 +493,10 @@ August Isaak Jr. Descendants
 ⑤ **David** — Born at Parkston, S.D. 2-10-1893. Farmer all his life, 21 mi. N. of Hazen, N.D. Married to Rose Guenthner, 12-5-1915. *[The branch is labeled “Descendants of Dave Isaak.”]*
 
 - ⑥ **Elsie Sailer** — Stanton, N.D. *[“Tobias” is written above Sailer.]*
-  - ⑦ **Glen** — Born March 24, 1935.
+  - ⑦ **Glen** — Born March 21, 1935.
     - ⑧ **Gwendolyn C.** — Born Apr. 23, 1957.
       - ⑨ **Eric D.** — Born Nov. 16-1976.
-    - **Monte A.** — Born Oct. 1-1959.
+    - **Monte G.** — Born Oct. 7-1959.
     - **Warren D.** — Born May 24, 1962.
     - **Julie Fay** — Born Sept. 23-1965.
     - ⑧ **Morris Allan** — Born Feb. 25-1968.
@@ -517,12 +517,12 @@ August Isaak Jr. Descendants
   - **Jack** — Born Nov. 5, 1946. *[Jack Sailer on the connecting line.]*
     - ⑧ **Jacob Adam** — Born July 22-1968.
     - ⑧ **Wyanne** — Born July 30-1969.
-  - **Judith Steward[?]** — Born Sept. 13, 1948.
+  - **Judith Steward** — Born Sept. 13, 1948.
     - ⑧ **Tye Lee** — Born Sept. 1-1966.
     - ⑧ **Dawn Marie** — Born Apr. 23-1968.
   - ⑦ **Perry Dean** — Born June 25, 1950.
   - **Bruce Tobias** — Born May 21, 1952.
-  - **LeRoy** — Born May 28[?], 1954.
+  - **LeRoy** — Born May 28, 1954.
     - ⑧ **Jami Lee** — Born May 31-1978.
   - **Lavonne Pauline** — Born July 11, 1957.
     - ⑧ **Shannon Ranae** — Born May 22, 1977.
@@ -534,13 +534,13 @@ August Isaak Jr. Descendants
   - ⑦ **T. Jerine Hoffart** — Born May 22, 1939.
     - **Terry** — Born Dec. 10, 1959.
     - **Richy Allan** — Born Jan. 17, 1961.
-    - ⑧ **Mitchell** — Born June 4, 1966.
+    - ⑧ **Mitchell** — Born June 4, 1962.
     - ⑧ **Jacie Jerine** — Born July 30, 1970.
   - **Larry** — Born Dec. 14, 1944.
     - ⑧ **Sherry Lynn** — Born Jan. 9-1967.
     - ⑧ **Robert Loren** — Born Dec. 29, 1969.
     - ⑧ **Allen Troy** — Born May 30-1972.
-    - ⑧ **Jami Suett[?]** — Born Oct. 31-1973.
+    - ⑧ **Jami Scott** — Born Oct. 31-1973.
 - ⑥ **Hildegard Sailer** — Hazen, N.D. Farm.
   - ⑦ **Armond David Sailer** — Pastor. Born Mar. 26-1943.
     - ⑧ **Mark David** — Born Oct. 9-1969.
@@ -548,7 +548,7 @@ August Isaak Jr. Descendants
   - ⑦ **Laura Louise Dietrich** — Born Apr. 17-1949.
     - ⑧ **Jennifer Lynn** — Born Dec. 24-1971.
     - ⑧ **Nathan Ellen** — Born July 8-1976.
-  - ⑦ **Sarah Jane Krath[?]** — Born Feb. 20-1950. *[Her line stops short of the pair below. A curved pencil line also runs from Nathan’s entry around Julie’s name.]*
+  - ⑦ **Sarah Jane Krath** — Born Feb. 20-1950. *[Her line stops short of the pair below. A curved pencil line also runs from Nathan’s entry around Julie’s name.]*
     - ⑧ **Julie Ann** — Born March 23-1974.
     - ⑧ **Michael Bruce** — Born Nov. 16-1976.
   - ⑦ **Mary Margaret Speidel** — Born Oct. 2-1951.
@@ -566,16 +566,16 @@ August Isaak Jr. Descendants
   - ⑦ **Jack Eldor** — Born Mar. 8, 1943.
   - ⑦ **Richard David** — Born July 25, 1947.
     - ⑧ **Wendy Lee** — Born May 29-1976.
-  - ⑦ **Franklin Keith** — Born Dec. 24, 1949.
+  - ⑦ **Franklin Keith** — Born Dec. 27, 1949.
   - ⑦ **Wilbert Emmanuel** — Born Nov. 24, 1957.
-- ⑥ **Selma Unterseher[?]** — Stanton, N.D. *[The ink entry could read “Unterscher.” The pencil line to Joel Bruce, Rose Mary and Millisa Irene appears to read “descendants of Selma Unterseher.”]*
+- ⑥ **Selma Unterseher** — Stanton, N.D. *[The pencil line to Joel Bruce, Rose Mary and Millisa Irene is labeled “descendants of Selma Unterseher.”]*
   - ⑦ **Joel Bruce** — Born Mar. 25-1946.
     - ⑧ **Steven** — Born June 29-1969.
     - ⑧ **Scott** — Born Jan. 14-1971.
   - ⑦ **Rose Mary** — Born Feb. 26-1949.
   - ⑦ **Millisa Irene Richholt** — Born Jan. 6-1955.
-    - ⑧ **Timothy** — Born Dec. 22-1968.
-    - ⑧ **Michael James** — Born Aug. 21-1972.
+    - ⑧ **Timothy** — Born Dec. 22-1968. *[The dates shown would make Millisa 13 when Timothy was born.]*
+    - ⑧ **Michael James** — Born Aug. 21-1972. *[The chart also lists this name and date under Audrey Searle.]*
 - ⑥ **Walter A.** — Wife H. Morast. Born March 6, 1925. Hazen, N.D. Farmer.
   - ⑦ **Sandra Busch** — Born May 23, 1950.
     - ⑧ **Deann Rae** — Born Apr. 15, 1975.
@@ -593,30 +593,30 @@ August Isaak Jr. Descendants
   - ⑦ **Myra M. Sukut** — Born March 3, 1951.
     - ⑧ **Jesse Craig** — Born Mar. 3-1974.
     - ⑧ **Farrah Lynn** — Born Nov. 11-1976.
-  - ⑦ **Terry Lee** — Jan. 16[?], 1953.
+  - ⑦ **Terry Lee** — Jan. 18, 1953.
   - **Carol Rose Rexine** — May 18, 1954.
     - ⑧ **Sheri Christine** — Born Dec. 20-1973.
     - ⑧ **Joey Lee** — Born Apr. 17-1977.
-  - **Timothy** — Sept. 22, 195[?].
-  - **Clyde D.** — Aug. 24[?], 195[?].
-- ⑥ **Elmer D.** — Wife Velva Zeller. Born Oct. 14[?]-1927.
+  - **Timothy** — Sept. 22, 195[?]. *[Two ⑦ circles on the adjoining branch overlap the ends of Timothy’s and Clyde’s birth years.]*
+  - **Clyde D.** — Aug. 24, 195[?].
+- ⑥ **Elmer D.** — Wife Velva Zeller. Born Oct. 14-1927.
   - ⑦ **Audrey Searle** — Born Oct. 26-1948.
     - ⑧ **Colleen Lynn** — Born July 22-1968.
-    - ⑧ **Michael James** — Born Aug. 21-1972. *[The chart also lists Michael James with this date under Millisa Irene Richholt.]*
+    - ⑧ **Michael James** — Born Aug. 21-1972. *[The chart also lists this name and date under Millisa Irene Richholt.]*
   - ⑦ **Lyle E.** — Born Feb. 14, 1951.
   - ⑦ **Wade Arthur** — Born Jan. 27, 1955.
   - **Scott David**
 - ⑥ **Armond F.** — Born Dec. 25, 1929.
   - ⑦ **Pamela Kay Dever** — Born May 22, 1953.
     - ⑧ **Justin Randall** — Born Mar. 3-1979.
-  - **Randall Dean** — Born Feb. 22, 1957.
+  - **Randall Dean** — Born Feb. 22, 1954.
 - **Delores** — Born May 4, 1933.
 - ⑥ **Jeannette Zeller** — Born April 17, 1935.
-  - ⑦ **Neal** — July[?] 19[illegible]. *[Ink covers part of the entry.]*
+  - ⑦ **Neal** — July 19[illegible]. *[Ink covers part of the entry.]*
     - ⑧ **David Neil** — Born Jan. 6-1977.
-  - **Chuck David** — Feb. 14, 1954[?].
+  - **Chuck David** — Feb. 14, 1954.
   - **Barbara** — Dec. 26, 19[illegible].
-  - **Susan** — 3/15, 62[?].
+  - **Susan** — 3/15, 62.
 
 ##### Richard A. and Katharine Buchfink
 
@@ -628,10 +628,10 @@ August Isaak Jr. Descendants
 
 *Daughter of [August Jr. and Katharina Breitling](#august-jr-and-katharina-breitling) · [Family index](#finding-a-family)*
 
-⑤ **Elizabeth Guenthner** — Born at Hazen, 11-3-1895. Married 12-5-1915. Farm N. of Stanton until 1945. Now at Silesia, Mont.
+⑤ **Elizabeth Guenthner** — Born at Hazen, 11-3-1895. Married 12-5-1915. Farm N. of Stanton until 1945. Now at Silesia, Mont. *[The last digit resembles a 6. The [anniversary account](https://ndgenweb.com/mercer/Isaak/ElizabethIsaakGuentherhistory.htm) confirms that Elizabeth and Reinhold married on Dec. 5, 1915, in a double wedding with [David and Rose](#david-and-rose-guenthner).]*
 
-- ⑥ **Frieda S. Wells** — Born Feb. 24-1919. Married Oct. 16-194[?].
-  - ⑦ **Carolyn L. Defender[?]** — Born Nov. 16, 1949. *[Her line begins at Frieda’s circle. The surname may read “Defander.”]*
+- ⑥ **Frieda S. Wells** — Born Feb. 24-1919. Married Oct. 16-194[?]. *[The last digit runs into the circled ⑥.]*
+  - ⑦ **Carolyn L. Defander** — Born Nov. 16, 1949. *[Her line begins at Frieda’s circle.]*
 - ⑥ **Edna K. Arthur** — Born July 10-1921.
 - ⑥ **Alvin A. Guenthner** — Born July 16-1923. Married to Elda Wiedrich.
   - ⑦ **Phyllis E. Bohrer** — Born Dec. 30-1947.
@@ -644,10 +644,10 @@ August Isaak Jr. Descendants
   - ⑦ **Pamela R. Schafer** — Born June 18, 1954.
   - ⑦ **Jennifer Sielbach** — Born Sept. 14, 1956.
   - ⑦ **Roxanne M.** — Born Aug. 7-1959.
-  - ⑦ **William H.** — Born Aug. 31, 1966.
+  - ⑦ **William H.** — Born Aug. 21, 1966.
 - ⑥ **Raymond A. Guenthner** — March 17-1929. Married to [blank].
-  - ⑦ **Pricillia M.[?]** — Born July 13-1951.
-  - ⑦ **Raymond Scott** — Born Sept. 26-1953.
+  - ⑦ **Pricillia M.** — Born July 13-1951.
+  - ⑦ **Raymond Scott** — Born Sept. 26-1952.
   - ⑦ **Karen Bell** — Born Oct. 30-1956.
   - ⑦ **Robert L.** — Born Dec. 5, 1958.
   - ⑦ **Matthew J.** — Born Oct. 21, 1961.
@@ -670,17 +670,17 @@ August Isaak Jr. Descendants
   - ⑦ **Neal W.** — Born July 23-1965.
   - ⑦ **Stuart E.** — Born June 19-1969.
 - ⑥ **John E. Guenthner** — Born Jan. 7-1940.
-  - ⑦ **Sherry A.[?]** — Born Nov. 15, 1961.
+  - ⑦ **Sherry A.** — Born Nov. 15, 1961.
   - ⑦ **Kevin J.** — Born Sept. 24-1963.
   - ⑦ **Beverly J.** — Born May 14-1965.
   - ⑦ **Marc W.** — Born Feb. 14-1967.
   - ⑦ **Ronda L.** — Born Feb. 17-1971.
 
-##### Arthur H. Isaak and Hertha Wiedrich
+##### Arthur H. Isaak and Martha Wiedrick
 
 *Son of [August Jr. and Katharina Breitling](#august-jr-and-katharina-breitling) · [Family index](#finding-a-family)*
 
-⑤ **Arthur H. Isaak** — Born at Hazen, N.Dak. 8-20-1900. Married to Hertha Wiedrich. Mail carrier 17 yrs. Later merchant at Center, N.D.
+⑤ **Arthur H. Isaak** — Born at Hazen, N.Dak. 8-20-1900. Married to Martha Wiedrick. Mail carrier 17 yrs. Later merchant at Center, N.D. *[The chart spells Martha’s surname “Wiedrick.” The [family history](https://ndgenweb.com/mercer/Isaak/ArtIsaakhistory.htm) spells it “Wiedrich” and helps confirm the birth years for Paul and Marlene.]*
 
 - ⑥ **Vera Mastin** — Detroit Lakes. Born 20, 1926. *[No month is visible. The later line reads “Vera Mastin descendants.”]*
   - ⑦ **Sheryl Maki** — Born Oct. 7-1949.
@@ -698,9 +698,9 @@ August Isaak Jr. Descendants
   - ⑦ **Dennis** — Born Aug. 12-1956.
   - ⑦ **Luann** — Born Sept. 17-1959.
     - ⑧ **Nicole** — Born Oct. 3-1977.
-- ⑥ **Paul** — Wife Lucella Weigum[?]. Born Jan. 4, 1928[?].
+- ⑥ **Paul** — Wife Luella Weigum. Born Jan. 4, 1928.
   - ⑦ **Bruce Paul** — Born Sept. 30, 1951.
-  - ⑦ **Byron Ray** — Born May 22-1953[?].
+  - ⑦ **Byron Ray** — Born May 22-1953.
   - ⑦ **Burton** — Born Feb. 7, 1955.
   - **Brent** — Born Sept. 15, 1960.
 - ⑥ **Calvin F.** — Born Dec. 2, 1930.
@@ -712,25 +712,25 @@ August Isaak Jr. Descendants
   - ⑦ **Jeffrey** — Born June 16-1955.
   - ⑦ **Janice** — Born Aug. 11-1959.
 - ⑥ **Reuben R.** — Born Jan. 16, 1934.
-- ⑥ **James M.** — Born Apr. 13, 1937[?]. *[James Isaak on the connecting line.]*
+- ⑥ **James M.** — Born Apr. 13, 1937. *[James Isaak on the connecting line.]*
   - ⑦ **Brenda** — Born Dec. 19-1963.
   - ⑦ **Kathy** — Born Aug. 12-1967.
   - ⑦ **Ann** — Born Jan. 15, 1975.
 - ⑥ **MaryAnn** — Born March 3, 1940.
-- ⑥ **Marlene M.** — Born Aug. 2, 194[?]. *[Marlene Price on the connecting line.]*
+- ⑥ **Marlene M.** — Born Aug. 2, 1943. *[Marlene Price on the connecting line.]*
   - ⑦ **Dawn** — Born Mar. 12-1963.
   - ⑦ **Clark** — Born Mar. 20-1965.
   - ⑦ **Lewis** — Born Feb. 22-1967.
   - ⑦ **Clay** — Born Mar. 12, 1969.
   - ⑦ **Trail** — Born Mar. 26, 1972.
-- ⑥ **Betty Lou** — Born July 25, 1942. *[Betty Lou Norquist[?] on the connecting line.]*
+- ⑥ **Betty Lou** — Born July 25, 1942. *[The connecting line says Betty Lou Davenport. The chart gives 1942 and the [family history](https://ndgenweb.com/mercer/Isaak/ArtIsaakhistory.htm) gives 1944.]*
   - ⑦ **Pamela** — Born June 8-1969.
   - ⑦ **Troy** — Born Oct. 23-1971.
   - ⑦ **Dee Ann** — Born Aug. 7-1975.
 - ⑥ **Judith R.** — Born Nov. 26, 1945. *[Judith Johnson on the connecting line.]*
   - ⑦ **Jody** — Born May 24-1964.
   - ⑦ **Jeri** — Born Apr. 11, 1965.
-- ⑥ **Donna J.** — Born Jan. 24, 1947[?]. *[Donna Miller on the connecting line.]*
+- ⑥ **Donna J.** — Born Jan. 24, 1947. *[Donna Miller on the connecting line.]*
   - ⑦ **Chad** — Born June 2-1969.
   - ⑦ **Brett** — Born Dec. 15-1972.
 
@@ -738,7 +738,7 @@ August Isaak Jr. Descendants
 
 *Son of [August Jr. and Katharina Breitling](#august-jr-and-katharina-breitling) · [Family index](#finding-a-family)*
 
-⑤ **Fred P.** — Born at Hazen, 8-29-1902. Married to Emma Mauchau[?] Nov. 27-1927. Farmer 20 mi. N. of Hazen, N.D.
+⑤ **Fred P.** — Born at Hazen, 8-28-1902. Married to Emma Mauchau Nov. 27-1927. Farmer 20 mi. N. of Hazen, N.D. *[The [family history](https://ndgenweb.com/mercer/Isaak/FredPIsaakhistory.htm) confirms Fred’s birth date and spells Emma’s surname “Machau.”]*
 
 - ⑥ **Margie Miller** — Born [blank].
   - ⑦ **Thomas** — Born May 20-1950.
@@ -746,25 +746,25 @@ August Isaak Jr. Descendants
   - ⑦ **Janet Louise** — Born May 2-1954.
   - ⑦ **Timothy John** — Born June 11-1959.
   - ⑦ **Laural Jane** — Born Oct. 27, 1965.
-- ⑥ **Wilma Lang** — Born Nov. 11[?], [illegible].
+- ⑥ **Wilma Lang** — Born Aug. 11. *[The chart leaves the year blank. The [family history](https://ndgenweb.com/mercer/Isaak/FredPIsaakhistory.htm) gives 1931.]*
   - ⑦ **Marcus James** — Born Dec. 11-1951.
   - ⑦ **Virginia Lee Deibert** — Born Mar. 12-1953.
   - ⑦ **Susan Kay Schutt** — Born May 27-1955.
-    - ⑧ **James Philip[?]** — Born May 26-1977.
+    - ⑧ **James Philip** — Born May 26-1977.
   - ⑦ **Cynthia DyAnn Zahn** — Born Nov. 14-1956.
     - ⑧ **Thadeus Steven** — Born Apr. 30-1974.
     - ⑧ **Tamara Kae** — Born Sept. 26-1976.
     - ⑧ **Thomas John** — Born Dec. 1-1978.
-- ⑥ **Gordon** — Wife Clara Vogel. Born June 20, 1936[?].
+- ⑥ **Gordon** — Wife Clara Vogel. Born June 20, 1936.
   - **Frederich Simon** — Born Apr. 4, 1957.
   - ⑦ **Gordon Dale** — Born May 10, 1958.
   - ⑦ **James Edwin** — Born May 5, 1960. Killed Feb. 14-1976.
   - ⑦ **Bruce Allan** — Born [blank].
   - ⑦ **Debra Kay** — Born Nov. 5-1963.
-  - ⑦ **Lisa** — Born Aug. 9-1965. *[The line for Lisa, Todd Michael, Millisa Dawn and Cari Lee meets Gordon’s branch where it touches Wilma’s line. These four are tentatively listed under Gordon.]*
+  - ⑦ **Lisa** — Born Aug. 9-1965.
   - ⑦ **Todd Michael** — Born June 3-1967.
   - ⑦ **Millisa Dawn** — Born June 11-1970.
-  - ⑦ **Cari Lee** — Born July 20-1974[?].
+  - ⑦ **Cari Lee** — Born July 20-1974.
 - ⑥ **DyAnn Ellwein** — Born Dec. 21, 1941.
   - ⑦ **Jeffrey James** — Born July 13-1961.
   - ⑦ **Marie Magdalena** — Born Aug. 11-1964.
@@ -775,12 +775,12 @@ August Isaak Jr. Descendants
 
 *Daughter of [August Jr. and Katharina Breitling](#august-jr-and-katharina-breitling) · [Family index](#finding-a-family)*
 
-⑤ **Emma Guenthner** — Born at Mannhaven, N.D. 9-12-04. Married 1-25-23[?]. Farm 18 mi. N. of Stanton, N.D. Widow.
+⑤ **Emma Guenthner** — Born at Mannhaven, N.D. 9-12-04. Married 6-25-23. Farm 18 mi. N. of Stanton, N.D. Widow. *[The last digit looks like a 3. The [Guenthner family history](https://ndgenweb.com/mercer/CountyFamilies/AdamEmmaGuenthnerhistory.htm) gives June 25, 1922.]*
 
 - ⑥ **Florence G. Baeszler** — Born Aug. 1-1923.
   - ⑦ **Nadine N.** — Born Feb. 20-1943.
     - ⑧ **Todd Olson** — Born Dec. 29-1964. *[The 8 is uncircled on the chart.]*
-  - ⑦ **Charrolette Fay[?]** — Born July 6-1948.
+  - ⑦ **Charrolette Fay** — Born July 6-1948.
     - ⑧ **Krista Messmore** — Born Feb. 12, 1971.
   - **Lori Renee** — Born June 11-1960.
 - ⑥ **Evelyn W. Wiedrich** — Born July 31-1925.
@@ -794,10 +794,10 @@ August Isaak Jr. Descendants
   - ⑦ **Harla P.** — Born May 16-1950.
   - ⑦ **Mark L.** — Born Jan. 4-1952.
   - ⑦ **Edith Eliz.** — Born Jan. 5, 1956.
-- ⑥ **Marvin T. Guenthner** — Born Feb. 1-1930. Married to Kruckenbein[?].
+- ⑥ **Marvin T. Guenthner** — Born Feb. 1-1930. Married to Kruckenberg.
   - ⑦ **Brett** — Born Sept. 20-1968.
 - ⑥ **Bernice Irene Richter** — Born Jan. 28-1932.
-  - ⑦ **Keith U.[?]** — Born Dec. 21-1948.
+  - ⑦ **Keith U.** — Born Dec. 21-1948.
     - ⑧ **Effie Dawn** — Born Sept. 30-1971.
     - ⑧ **Troy Everett** — Born Sept. 27, 1974.
   - ⑦ **Merrill J.** — Born Nov. 2-1950.
@@ -809,35 +809,35 @@ August Isaak Jr. Descendants
     - ⑧ **Michael Ryan** — Born Sept. 20-1974.
     - ⑧ **Amanda Hope** — Born Jan. 20-1978.
 - ⑥ **Luther L. Guenthner** — Born Dec. 11-1933. Married to Zeller.
-  - ⑦ **Cara Lynn[?]** — Born Sept. 30, 1958[?].
+  - ⑦ **Cara Lynn** — Born Sept. 30, 195[?]. *[The overwritten year could read 1953 or 1958.]*
     - ⑧ **Kimberly Marie** — Born Jan. 26-1978.
   - ⑦ **Deborah Ann** — Born Aug. 21-1952.
     - ⑧ **Stacy Mae** — Born May 15-1971.
     - ⑧ **Travis Allen** — Born Aug. 17-1977.
 - ⑥ **Max R. Guenthner** — Born Aug. 31-1935.
-  - ⑦ **Marcia Carolyn** — Born May 24, 196[?].
+  - ⑦ **Marcia Carolyn** — Born May 24, 1961[?]. *[The last digit touches the bracket.]*
   - ⑦ **Mary Rae** — Born May 14, 1966.
   - ⑦ **Michael Max** — Born Dec. 30-1970.
 - ⑥ **Dorothy D. Bauer** — Born Sept. 21-1936.
   - ⑦ **Kirk Wayne** — Born July 27, 1955.
     - ⑧ **Kirk Wayne Jr.** — Born May 28, 1977.
-  - **Karen Ann** — Born Jan. 10, 1956.
+  - **Karen Ann** — Born Jan. 10, 1958.
   - ⑦ **Karla Jean** — Born Jan. 29, 1962. Died Oct. 8, 1975.
 
 ##### Herb R. and Lea
 
 *Son of [August Jr. and Katharina Breitling](#august-jr-and-katharina-breitling) · [Family index](#finding-a-family)*
 
-⑤ **Herb R.** — Born at Mannhaven, N.D. 12-23-1908. Married to Lea Wergala[?] 8-30-35. Farmer 10 mi. N. of Hazen. Now with Huber Bros. Hazen, N.D.
+⑤ **Herb R.** — Born at Mannhaven, N.D. 12-23-1908. Married to Lea Wergala 6-30-35. Farmer 10 mi. N. of Hazen. Now with Huber Bros. Hazen, N.D. *[The chart appears to say “Wergala.” [Lea’s obituary](https://www.legacy.com/us/obituaries/bismarcktribune/name/lea-isaak-obituary?id=51221678) gives Wegerle and confirms June 30, 1935.]*
 
-- ⑥ **Eileen** — Born July 5, 1939. *[The later heading reads “descendants of Eileen Shiels[?].”]*
+- ⑥ **Eileen** — Born July 5, 1939. *[The penciled heading reads “descendants of Eileen Shilts.” The [family history](https://ndgenweb.com/mercer/Isaak/HerbertIsaakhistory.htm) confirms the surname.]*
   - ⑦ **Rose Marie Compeau** — Born May 24-1953.
   - ⑦ **John A.** — Born June 11-1961.
   - ⑦ **Victoria Ann** — Born Apr. 19-1963.
   - ⑦ **Annette Fay** — Born July 15-1964.
 - ⑥ **Arlys** — Born Dec. 13, 1941. *[The later heading reads “descendants of Arly Carnes.”]*
   - ⑦ **Joseph E. Carnes** — Born Aug. 13-1962.
-  - ⑦ **Carolyn J.** — Born Sept. 17-1963.
+  - ⑦ **Carolyn J.** — Born Sept. 14-1963.
   - ⑦ **Robert Carnes** — Born Apr. 19-1963.
 - ⑥ **Kenneth** — Born June 13, 1946.
 
@@ -890,18 +890,18 @@ August Isaak Jr. Descendants
 ⑤ **Hilda B.** — Born at Mannhaven, N.D. June 28-1917. Married to Eldor Bohrer 9-17-39. Farm covered by Garrison Dam. Farming now at Valley City, N.D.
 
 - ⑥ **Kathleen Ida** — Born June 23-1941.
-  - ⑦ **Lori Ann** — Born Nov. 29 ’55.
+  - ⑦ **Kari Ann** — Born May 29 ’58.
   - ⑦ **Johnnie J.** — B. July 19, 1959.
-  - ⑦ **Scott Allen** — B. Sept. 15, 1961.
+  - ⑦ **Scott Allen** — B. Sept. 18, 1961.
   - ⑦ **Mark Wayne** — B. Oct. 19, 1963.
 - ⑥ **Herbert Aug. Bohrer** — Born Oct. 12-1943.
-  - ⑦ **Steven Elder** — Born June 17-1971.
+  - ⑦ **Steven Eldor** — Born June 17-1971.
   - ⑦ **Jason Witney** — Born July 11-1973.
-  - ⑦ **Daniel Chandler** — Born May 28-1977[?].
-- ⑥ **Nancy Carol** — Born May 6-1946.
+  - ⑦ **Daniel Chandler** — Born May 28-1977.
+- ⑥ **Nancy Carol** — Born May 6-1948. *[Only the bottom of the last digit is visible. The year comes from the [Bohrer family history](https://ndgenweb.com/mercer/Isaak/EldorHildaBohrerhistory.htm).]*
   - ⑦ **Elizabeth Carol** — Born Aug. 28-1973.
 - ⑥ **Paul Henry** — Born Nov. 1, 1950.
-- **Randy Ray** — Born Dec. 13, 195[blank].
+- **Randy Ray** — Born Dec. 13, 195[blank]. *[The chart stops at 195. The same family history gives 1956.]*
 
 #### Wilhelm and Marie Hildebrand
 
@@ -909,7 +909,7 @@ August Isaak Jr. Descendants
 
 ④ **Wilhelm** — Born in Michaelsfeld, Georgia, 2-6-1876. Died at Parkston, S.D. July 17-1949. Married to Marie Hildebrand 2-23-1896. Lived on the old homestead until 1940 when he retired. His parents lived with him for over 30 yrs. See Obituary. *[The death date is in heavier ink.]*
 
-- ⑤ **Richard** — Parkston, S.D. Married to Hattie Wudel. No descendants. Mgr. Farmers Elev. for many years. Died Feb 19[?] 1959. *[The elevator and death notes sit between Richard and Daniel. The day is overwritten.]*
+- ⑤ **Richard** — Parkston, S.D. Married to Hattie Wudel. No descendants. Mgr. Farmers Elev. for many years. Died Feb. 19, 1959. *[The elevator and death notes sit between Richard and Daniel.]*
 - ⑤ **Daniel** — Mankato, Minn. Married. No descendants.
 - ⑤ **Dr. Edw.** — Parkston, S.D. Chiroprator. Married to [blank].
   - ⑥ **Vernon L.** — Burlington, Ia.
