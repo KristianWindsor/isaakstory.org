@@ -138,7 +138,7 @@ He left Antonie's in the autumn of 1906 and went back to David and Hanna's for t
 
 He went to Solomon's in the summer of 1907. He went to David's for the winter. He went to Magdalena's in the spring of 1908. He went to Antonie's in the autumn of 1908. He went to David's for the winter of 1908 and 1909.
 
-The years began to telescope. He could not always remember, in the third week of a stay at one of his children's houses, which year it was or how long he had been there. The grandchildren grew. The babies he had held at one visit were walking at the next and reading at the one after. One little granddaughter had been an infant when Gottlieb began his visits in 1905, and by the winter of 1910 she was five years old and she would climb into his lap in the rocking chair by the stove and ask him to tell her about the camel.
+The years began to telescope. He could not always remember, in the third week of a stay at one of his children's houses, which year it was or how long he had been there. The grandchildren grew. The babies he had held at one visit were walking at the next and reading at the one after. Marie had been an infant when Gottlieb first arrived at David's in November of 1905, and by the winter of 1910 she was five years old and she would climb into his lap in the rocking chair by the stove and ask him to tell her about the camel.
 
 "What camel, *Großvater*?"
 
@@ -148,7 +148,7 @@ The years began to telescope. He could not always remember, in the third week of
 
 "It looked like God had made it on the seventh day, after He was already tired."
 
-The little girl laughed. She made him tell her the camel story every time he visited. She would ask him for it the way other children asked for fairy tales, and Gottlieb would tell it the same way every time — the green saliva, the long eyelashes, the contemptuous brown eye, the *Pfannkuchen* on the cobblestones — and she would laugh in the same places every time, and the camel, which had been dead for seventy years and a continent away, would walk through the kitchen of a house in Eureka, South Dakota one more time on its long ridiculous knees.
+Marie laughed. She made him tell her the camel story every time he visited. She would ask him for it the way other children asked for fairy tales, and Gottlieb would tell it the same way every time — the green saliva, the long eyelashes, the contemptuous brown eye, the *Pfannkuchen* on the cobblestones — and Marie would laugh in the same places every time, and the camel, which had been dead for seventy years and a continent away, would walk through the kitchen of a house in Eureka, South Dakota one more time on its long ridiculous knees.
 
 ---
 

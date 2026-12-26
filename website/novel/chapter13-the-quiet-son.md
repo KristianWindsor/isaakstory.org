@@ -2,7 +2,7 @@
 
 # The Quiet Son
 
-Dakota Territory — 1880 to 1887
+Parkston, Dakota Territory — 1880 to 1887
 
 ---
 
@@ -114,11 +114,11 @@ David looked down at the bread in his hand. He looked back at her. He could not 
 
 "Who are you?" he said, in German now, because he wanted to see what she would do.
 
-"Hanna Hetzler," she said, in German that was perfectly fluent and slightly different from the German he spoke — softer in the consonants, no Bessarabian flatness in the vowels, a German that had grown up in a different country. "My father is Henry Hetzler. He is talking to your father over there about pigs. My mother knows the bride's mother from before."
+"Hanna Hetzler," she said, in German that was perfectly fluent and slightly different from the German he spoke — softer in the consonants, no Bessarabian flatness in the vowels, a German that had grown up in a different country. "My father is Henry Hetzler. He is talking to your father over there about pigs. We came over from Scotland for the wedding because my mother knows the bride's mother from before."
 
-"And you know my father?"
+"Scotland?"
 
-She tilted her head slightly. "You are one of the Isaaks. Gottlieb's son."
+"Scotland, Dakota Territory." She tilted her head slightly. "You are one of the Isaaks. Gottlieb's son."
 
 "I am David."
 
@@ -182,7 +182,7 @@ Henry Hetzler grinned. "Which one? I have four."
 
 ---
 
-David and Hanna were married on the thirtieth of August, 1883, in Scotland, by a circuit-riding Lutheran pastor who served three congregations and arrived dusty from forty miles of road. David was twenty-three. Hanna was twenty-two.
+David and Hanna were married on the thirtieth of August, 1883, in the prayer house in Scotland, by a circuit-riding Lutheran pastor who served three congregations and arrived dusty from forty miles of road. David was twenty-three. Hanna was twenty-two.
 
 Gottlieb gave a short speech at the meal afterward. It was the longest speech he had ever given in his life, which was not saying much — it was four sentences — and the third sentence was: "I do not know how this happened, but I am very glad it did." Hanna laughed at this, and David laughed at this, and Louisa, who was sitting next to Gottlieb, reached under the table and squeezed his hand once, hard, the way she had been squeezing his hand at decisive moments for twenty-nine years.
 
@@ -210,9 +210,9 @@ David looked at her standing in the middle of the small room with her hands on h
 
 ---
 
-Their first child was a girl, Josephine, born on the thirtieth of March, 1885. Their second would be a boy.
+Their first child was a girl, Josephine, born in March of 1885. Their second was a boy.
 
-He came on the thirteenth of June, 1887, after a long quiet labor — Hanna had refused to let Gottlieb send for the midwife until the very end, and then had delivered the baby with Louisa and Caroline on either side of her and David in the kitchen with Josephine on his lap because Hanna had told him to stay out and not come in until she said so.
+He came on the thirteenth of June, 1887, after a long quiet labor at home — Hanna had refused to go anywhere, refused to let Gottlieb send for the midwife from Parkston until the very end, and then had delivered the baby in her own bed in the small frame house on the corner that David had broken, with Louisa and Caroline on either side of her and David in the kitchen with Josephine on his lap because Hanna had told him to stay out and not come in until she said so.
 
 She said so at sunset.
 
@@ -226,7 +226,7 @@ David came in. The baby was in Hanna's arms, wrapped in the linen Susanne had ma
 
 "What shall we call him?"
 
-"Albert. And Friedrich for the second name."
+"Albert. Albert Friedrich. Friedrich for the second name."
 
 "Albert Friedrich Isaak."
 
@@ -234,7 +234,7 @@ David came in. The baby was in Hanna's arms, wrapped in the linen Susanne had ma
 
 David sat down on the edge of the bed and looked at his son. Josephine, two years old, climbed up beside him and looked at the baby with the suspicious interest of a small child meeting her replacement, and Hanna laughed, the small tired laugh of a woman who had just done the hardest thing she would ever do and was already on the other side of it.
 
-That evening Gottlieb came to see the baby. When he came in out of the long June twilight, Hanna held the bundle out to him without ceremony.
+That evening Gottlieb came to see the baby. He walked the half-mile from his own house in the long June twilight, and when he came in, Hanna held the bundle out to him without ceremony.
 
 "Your grandson, *Vater*."
 
@@ -246,13 +246,13 @@ The baby, who had been about to start crying, decided not to. He looked up at hi
 
 ---
 
-The talk about going north had started when Josephine was six months old and Albert was still nearly two years away. The harvest was in and the wheat was sold and the year's work was as finished as it ever got.
+Two autumns earlier, after the harvest was in and the wheat was sold and the year's work was as finished as it ever got, the brothers started to talk.
 
 It happened at supper at Gottlieb's house on a Sunday in October, with Jacob and David and Daniel and Solomon all there, and Magdalena clearing dishes, and Louisa at the head of the table refilling everyone's coffee. The conversation started with prices — wheat had been good that year — and moved to the question of next year's planting, and from there to the question of where next year's planting was going to happen, because the answer was no longer obvious.
 
-"There is no land left around Parkston," Jacob said. He had a wife of his own and two children and his own claim half a mile north, and he had been thinking about this for a year. "Every quarter section is filed on. The boys coming over from Bessarabia next spring will have to go somewhere else, and the boys after them, and our own sons in another fifteen years, and there is nowhere for them to go from here."
+"There is no land left around Parkston," Jacob said. He was twenty-six now and had a wife of his own and two children and his own claim half a mile north, and he had been thinking about this for a year. "Every quarter section is filed on. The boys coming over from Bessarabia next spring will have to go somewhere else, and the boys after them, and our own sons in another fifteen years, and there is nowhere for them to go from here."
 
-"There is land north," Daniel said. "The railroad is pushing into McIntosh and Logan and Emmons. They say the soil is good. Not as good as here, maybe, but good enough. And there is space."
+"There is land north," Daniel said. He was twenty-three. "The railroad is pushing into McIntosh and Logan and Emmons. They say the soil is good. Not as good as here, maybe, but good enough. And there is space."
 
 "How much space?"
 

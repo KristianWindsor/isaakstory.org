@@ -8,21 +8,21 @@ Eureka, South Dakota — 1892 to 1899
 
 David came to his father in February of 1892, in the dead of a Mercer County winter, with a proposition.
 
-He and Hanna had come up from Eureka. They had left Josephine and Albert and Edward with one of the Schulz girls for the afternoon, because what David had to say to his father was not going to be said in front of children.
+He drove the mile from his own claim to Gottlieb's in a wagon that should have been a sled, because the snow was old and packed and the runners would have caught on the bare patches. Hanna was with him. They had left Josephine and Albert and the baby, Edward, with one of the Schulz girls for the afternoon, because what David had to say to his father was not going to be said in front of children.
 
 They sat at Gottlieb's kitchen table. Louisa poured coffee and then sat down at the end of the table without saying anything, which was Louisa's way of indicating that she intended to listen to every word and that she would speak when she had decided what she wanted to say.
 
-"Mewing and I have been talking," David said. "We want you to come into the hardware business with us."
+"There is a man named Mewing in Eureka," David said. "He is in the hardware business. He wants partners."
 
 Gottlieb wrapped both hands around his coffee cup.
 
 "Hardware."
 
-"Nails, plowshares, axe heads, stove parts. Everything a settler needs that is not food. We have the building and the inventory and a year of accounts. We need capital and we need men we can trust. He thinks four of us together — you, me, Solomon, and him — could make a real business of it."
+"Nails, plowshares, axe heads, stove parts. Everything a settler needs that is not food. Mewing has the building and the inventory and a year of accounts. He needs capital and he needs men he can trust. He has approached me because he knows the family. He thinks four of us together — you, me, Solomon, and him — could make a real business of it."
 
 "In Eureka."
 
-"In Eureka. McPherson County. There is a railroad. There are German families pouring in from every direction — Bessarabians, Hannoveraners, Württembergers, all of them needing tools. There is a church already. There is a school. It is a town, Father. A real town, the kind of town you have been trying to live next to for fourteen years."
+"In Eureka. McPherson County. There is a railroad. There are German families pouring in from every direction — Bessarabians, Hannoveraners, Württembergers, all of them needing tools. There is a church already. There is a school. It is a town, Father. A real town, the kind of town we have been trying to live next to for fourteen years and have never quite managed."
 
 Gottlieb did not say anything for a moment. He looked into his coffee.
 
@@ -60,11 +60,11 @@ Gottlieb was quiet for a long moment.
 
 David looked at Hanna. Hanna had not said a word during the entire conversation, which was unusual enough that even Gottlieb had noticed.
 
-"My wife," David said, "made me promise her in a potato field that the next house we lived in would be a house in a town. Ask her how she likes it."
+"My wife," David said, "told me in 1886 that the next house we lived in would be a house in a town."
 
 Hanna allowed herself a small dry smile.
 
-"It is a town, *Vater*," she said. "It has streets and a school and a doctor. I can walk to the doctor in less than ten minutes. I can send Albert to a school where he will learn to read English. I can buy flour at a store instead of grinding it from grain that we have threshed by hand. I am not asking you to do this for me. But I am telling you that David and I are staying, and the question on the table is whether you and Mother are coming to join us."
+"It is a town, *Vater*," she said. "It has streets and a school and a doctor. I can walk to the doctor in less than ten minutes. I can send Albert to a school where he will learn to read English. I can buy flour at a store instead of grinding it from grain that we have threshed by hand. I am not asking you to do this for me. But I am telling you that David and I are going back to Eureka, and the question on the table is whether you and Mother are coming with us."
 
 Gottlieb looked at Louisa.
 
@@ -100,7 +100,7 @@ Behind them, Louisa kept stacking the plates.
 
 Albert was seven years old when he counted his first wrong change.
 
-It was a morning late in June of 1894, two years after Gottlieb and Louisa had moved to Eureka. The hardware store stood on the main street between the grain elevator and the land office, and the bell above the door rang from seven in the morning until six at night, all day, every day, except Sundays and the high holidays. The store smelled like metal and oil and fresh sawdust from the lumber stacked against the back wall, and the shelves were stacked with nails and hinges and rope and chain and plowshares and axe heads and saw blades and stove parts and the hundred other small iron necessities that held a prairie life together.
+It was a morning in the spring of 1894, two years after Gottlieb and Louisa had moved to Eureka. The hardware store stood on the main street between the grain elevator and the land office, and the bell above the door rang from seven in the morning until six at night, all day, every day, except Sundays and the high holidays. The store smelled like metal and oil and fresh sawdust from the lumber stacked against the back wall, and the shelves were stacked with nails and hinges and rope and chain and plowshares and axe heads and saw blades and stove parts and the hundred other small iron necessities that held a prairie life together.
 
 Albert had grown up behind the counter the way other boys grew up behind a plow. He swept floors. He stacked shelves. He restocked the small wooden bins of nails when they got low — six-penny in this bin, eight-penny in this bin, ten-penny in this bin — and he had learned the difference between a horseshoe nail and a roofing nail before he had learned to read English. His father had let him handle the cash drawer for the first time on his seventh birthday, with the solemn understanding that handling the drawer was a privilege, not a right, and that if he made a mistake he was to tell his mother immediately.
 
@@ -132,7 +132,7 @@ Years later, when Albert was grown — when he was twenty and clerking for his f
 
 He understood then. He sat in the attic with the ledger in his lap for a long time, and he understood.
 
-But that was thirty years away. On the morning of the wrong nickel, Albert was seven years old, and the bell above the door was ringing for the next customer, and his father was reaching for a length of chain on the back shelf, and his mother was at the small desk by the window writing in the ledger, and the June sun was coming through the front window and falling across the wooden floor in a long bright rectangle that smelled, faintly, of sawdust and oil.
+But that was thirty years away. On the morning of the wrong nickel, Albert was seven years old, and the bell above the door was ringing for the next customer, and his father was reaching for a length of chain on the back shelf, and his mother was at the small desk by the window writing in the ledger, and the spring sun was coming through the front window and falling across the wooden floor in a long bright rectangle that smelled, faintly, of sawdust and oil.
 
 Albert closed the cash drawer and went to sweep up the nails he had spilled on the floor that morning before the store opened.
 
@@ -210,7 +210,7 @@ Gottlieb came home from the store on a Tuesday evening in the second week of Dec
 
 Louisa did not turn around from the stove. Wilhelmina did not look up from the shirt. Hanna folded her hands on the table and waited.
 
-"Sailer is leaving for Mannhaven — he has the chance to start his own store there, and I told him to take it because he has earned it. Solomon and Raab are going to start their own implement business; they have been planning it for six months. The four of us cannot keep the partnership together because the partnership has nothing left to keep together. The notes are uncollectable. The cash is gone. We are dissolving the company."
+"Mewing wants out. Sailer is leaving for Mannhaven — he has the chance to start his own store there, and I told him to take it because he has earned it. Solomon and Raab are going to start their own implement business; they have been planning it for six months. The four of us cannot keep the partnership together because the partnership has nothing left to keep together. The notes are uncollectable. The cash is gone. We are dissolving the company."
 
 Hanna looked at him very steadily.
 
