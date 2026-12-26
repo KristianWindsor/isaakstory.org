@@ -442,7 +442,7 @@ async function start() {
     ]);
     walls = siding;
     air.uNoise.value = noiseTexture();
-    ground = new Ground(terrain, soil);
+    ground = new Ground(terrain, soil, townData.lake);
     const sky = new Sky();
     sun = new Sun(small ? 2048 : 4096);
     scene.add(sky, ground, sun);
