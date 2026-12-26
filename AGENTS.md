@@ -22,17 +22,17 @@ Ordinary questions, brainstorming, planning and review requests are read-only by
 
 An explicit assignment (to implement something, conduct research or preserve a source) follows the steps below. It also authorizes you to commit, push its task branch, and open and update its pull request, so don't ask about each step. Narrower instructions such as "local only" or "no push" win.
 
-1. Work in a clean worktree and branch made for this assignment from the current `origin/main`. The original checkout, which `git worktree list` shows first, is the user's: change nothing in it. If you were started there, run `git status --short` to see the user's uncommitted work, then create the worktree yourself and follow its `AGENTS.md`, which may be newer.
+**One task, one pull request.** When the user asks for feedback or improvements on a task that already has an open PR, iterate on that PR, however big the change is and whichever session opened it. Never open a second PR for the same task. Open a new one only for an independent assignment, or for a follow-up after the user has merged the old PR.
+
+1. Run `gh pr list`. If the task already has an open PR, continue from the latest commit on its branch, in that branch's worktree if it has one. Otherwise, make a clean worktree and branch for the assignment from the current `origin/main`. The original checkout, which `git worktree list` shows first, is the user's: change nothing in it. If you were started there, run `git status --short` to see the user's uncommitted work, then go to the worktree, creating it yourself if needed, and follow its `AGENTS.md`, which may be newer.
 2. Understand the assignment and the existing work it touches. Any uncommitted work of the user's exists only in the original checkout, so look there too, read-only. If something there matters, tell the user in your reply, but keep it out of the PR unless asked.
 3. Implement the complete assignment.
 4. Test the result, including with `scripts/check.sh`, then review the full diff, including new files, against the assignment. For substantial changes, historical research and anything that could lose or corrupt data, have a fresh subagent that hasn't seen your reasoning do it, if one is available. Otherwise do it yourself and say so in the review comment. Fix what the review finds.
 5. Stage only the changes that belong to the assignment.
 6. Make meaningful commits.
 7. Push the task branch.
-8. Open a pull request against `main` and post its review comment.
+8. If the task already has a PR, update its description and review comment. Otherwise, open one against `main` and post its review comment.
 9. Reply with the PR link and a concise summary.
-
-Follow-up changes reuse the same worktree, branch and PR until the user merges it; after that, start a new one. Independent assignments each get their own.
 
 Handle routine Git decisions yourself. Ask only when a genuine ambiguity affects the outcome, a historical identity, privacy, publication rights or the safety of existing work.
 
@@ -46,6 +46,9 @@ Start `claude` or `codex` in the original checkout as usual and give it the assi
 # Create a worktree (agents do this themselves)
 git fetch origin
 git worktree add --no-track -b worktree-<task> .claude/worktrees/<task> origin/main
+
+# Continue an open PR whose branch has no worktree yet
+git worktree add .claude/worktrees/<task> <branch>
 
 # List tasks and their PRs
 git worktree list
