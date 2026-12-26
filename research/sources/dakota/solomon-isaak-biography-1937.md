@@ -2,14 +2,14 @@
 title: "Solomon Isaak (1937 biography)"
 source_type: biographical_sketch
 source_url: "https://ndgenweb.com/mercer/Biographies/IsaakSolomon.htm"
-original_publication: "Named on the web page only as \"HISTORY 1937—from a Eureka, S.D. publication\"."
+original_publication: "Credited to a 1937 Eureka publication. The same sketch appears in Eureka 1887–1937, p. 89."
 language: en
 copyright: "Out of copyright in the United States if it comes from the 1937 jubilee book: no renewal appears in the 1963–1966 copyright catalogs."
-transcription: "Copied from the web page, itself a typed copy, and not compared with the printed original. A second text on the page, an undated \"Autobiography of Solomon Isaak\", is left out."
+transcription: "Typed web version preserved as posted, including differences from the 1985 second printing. The separate undated autobiography is omitted."
 place: "Odessa region; Hutchinson County, South Dakota; Mercer County, North Dakota; Eureka, South Dakota"
 period: "1865–1937"
 relevance: "Solomon's life as his town told it while he was alive, including the grain, feed and livestock businesses he ran in Eureka."
-note: "The text reads Krim where the county list and newspaper read Keim. The printed origin of the variant is uncertain."
+note: "This copy has Krim, 22 December and bedridden since 1931 where the second printing has Keim, 23 December and 1934."
 people:
   - Solomon Isaak
   - Maria Mueller Isaak
@@ -17,6 +17,7 @@ people:
   - Walter J. Isaak
   - Richard Henry Isaak
 related:
+  - "eureka-1887-1937.md: p. 89 has the printed version and paired portraits."
   - "eureka-sanborn-fire-insurance-maps-1893-1921.md: his elevator, a possible feed store and a possible home."
   - "mcpherson-county-isaak-deeds-1891-1942.md: his entries in the county deed list."
 ---

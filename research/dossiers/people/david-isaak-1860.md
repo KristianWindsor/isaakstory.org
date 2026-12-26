@@ -23,13 +23,15 @@ places:
 
 Last researched 2026-12-26.
 
-David Isaak, son of Gottlieb Isaak and Louise Schulz, was born at Kulm on 17 April 1860. He reached New York on 13 April 1878, married Hanna Hetzler in 1883 and went from farming in Dakota Territory to selling hardware in Eureka. **David was there before his father.** Zion’s later history puts him on a building committee in summer 1891.[^history] A deed calls him “of Eureka” that November.[^house] Gottlieb recalled accepting an invitation from David and Mewing and coming in 1892.[^kulm][^ship][^life][^partners]
+David Isaak, son of Gottlieb Isaak and Louise Schulz, was born at Kulm on 17 April 1860. He reached New York on 13 April 1878, married Hanna Hetzler in 1883 and went from farming in Dakota Territory to selling hardware in Eureka. **David was there before his father.** Two church histories put him on a building committee in summer 1891, with the earlier one specifying 23 August.[^history][^zion-book] A deed calls him “of Eureka” that November.[^house] Gottlieb recalled accepting an invitation from David and Mewing and coming in 1892.[^kulm][^ship][^life][^partners]
+
+**The business came first.** The [store history](../../sources/dakota/eureka-1887-1937.md#isaaks-variety-store) puts David and C. H. Mewing in business in **1890**, the two-storey shop in **1892** and its west half in **1913**. The opening year agrees with a 1918 newspaper account. The last two fit the fire maps. The [partners’ dates](#who-owned-the-hardware-business) are harder to reconcile.[^shop-history][^herold][^store]
 
 In 1910 David’s sons Albert and Edward clerked in a store and their sister Josephine taught music. David died on 21 December 1917. An item about [Albert’s return to camp](#the-funeral-and-the-return-to-camp) shows he knew by New Year’s Day.[^ten][^herold][^jubilee]
 
 The hardest gap is [where David and Hanna lived between 1886 and 1891](#which-way-to-mercer-county). Two birth records filed in 1939 place Albert’s birth in McPherson County in June 1887 and Edward’s there in December 1889. The family could have farmed near Stanton between those dates.[^births][^jubilee]
 
-**Resume with Hanna and Josephine.** The South Dakota State Archives index lists **two** McPherson entries for Mrs. David Isaak under Hetzler and one for Josephine. Obtain all three from [Pioneer Daughters, H97-056](#where-to-look-next). Look for exact birthplaces, the winter with the Hetzlers and a date for opening the store. Check whether any text repeats the 1937 town history.[^pioneer]
+**Resume with Hanna and Josephine.** The South Dakota State Archives index lists **two** McPherson entries for Mrs. David Isaak under Hetzler and one for Josephine. Obtain all three from [Pioneer Daughters, H97-056](#where-to-look-next). Look for exact birthplaces, the winter with the Hetzlers and the store’s first premises. Compare the wording with pp. 129 and 271 of the town history.[^jubilee][^shop-history][^pioneer]
 
 ## From Kulm to the *Mosel*
 
@@ -80,6 +82,8 @@ Albert’s birth on **13 June 1887** fits the account of a winter and spring wit
 
 The [two Henry Hetzler tracts](../places/eureka-south-dakota.md#five-miles-north-of-eureka) provide a test. The SE¼ of §2 lies about five miles north of the town and the SE¼ of §11 a mile closer. Both grants date to **1889**. Neither identifies the grantee as Hanna’s father or puts a house there in 1886. The patent collection has Mercer entries for Solomon and Daniel but no comparable David entry. The 1903 David Isaak patent is in **Dickey County**. Leave it unassigned.[^otherland]
 
+Three other sketches suggest where to look. The account of Fred W. Schamber names Matilda Hetzler as a daughter of Rev. and Mrs. Henry Hetzler of Scotland and dates her wedding to 13 December 1885. Johann Strobel’s sketch names Rev. Henry Hetzler as the minister at an 1888 wedding. Fred G. Mehlhaff’s sketch says a couple looking for Rev. Hetzler in Eureka were sent out to his claim and finally married by Justice White. That account gives neither a first name for the minister nor a section number. Look for Mehlhaff and Margaretha Bochee’s license at Leola to date the story. None of the three places Hanna at the claim.[^hetzlers][^hanna]
+
 ## Home and store in Eureka
 
 David’s funeral account says farming was too hard on his health. The *Herold* gives much the same explanation in much the same sequence, then dates his arrival and the opening of his business to **1890**. The jubilee sketch says that in **fall 1889** David “decided to locate” in Eureka and entered the hardware business shortly after arriving. The distinction matters. He could have made the decision in 1889 and both moved and opened in 1890. The sketch and the *Herold* share enough wording and sequence with the funeral account to suggest a common source for much of the story.[^life][^herold][^jubilee]
@@ -94,12 +98,37 @@ Charles Hermann Mewing lived in Eureka from 1889 to 1897 according to his obitua
 
 Gottlieb describes two different moments. David and Mewing made him the offer. At the dissolution **Gottlieb, Solomon and Adam Sailer** left the business to David. Customers bought on credit and sometimes left the district years before the partners found out. Solomon and Sailer recovered a little capital and some notes. Gottlieb says he left empty-handed. He calls the first year difficult but gives no year for the dissolution or account of Mewing’s exit.[^partners]
 
+The town’s business history supplies a sequence that the memoir lacks. The entry has no byline. Its opening agrees with the *Herold*, but both accounts were written long after the first sale. The jubilee editor expressly warns about reliance on hearsay.[^shop-history][^herold][^book-method]
+
+| When | What the business history says | What can be checked |
+|---|---|---|
+| 1890–92 | David and C. H. Mewing started with farm machinery and hardware in 1890. They erected the two-storey building in 1892. | The [pioneer directory](../../sources/dakota/eureka-1887-1937.md#block-c) puts the firm at C1. The photograph and the 1893 plan fit. The first premises in 1890 remain unknown.[^shop-history][^corner-book][^store] |
+| 1893–94 | Adam Sailer joined in 1893, Solomon and Gottlieb the next year. | Gottlieb accepted the offer before moving in 1892. He puts Sailer’s arrival that fall and Solomon’s in 1893. Arrival and formal admission might differ. No agreement establishes either admission date.[^shop-history][^partners] |
+| 1898–1901 | Sailer withdrew in 1898, followed by Solomon, Mewing and then Gottlieb. David briefly owned the business alone. J. E. Hetzler joined and groceries followed. | “In September of that year” most likely means September 1898 because Hetzler left “Three years later, in 1901”. Mewing’s obituary puts his departure from town in 1897. He could have retained an interest. No relationship between J. E. and Hanna is given.[^shop-history][^mewing] |
+| About 1901–13 | Josephine, Albert and Edward began helping. They bought cream at the rear. Dry goods followed. The entry calls the firm **David Isaak and Sons** at the 1913 expansion. The [advertisement](#what-the-store-called-itself) puts that name in 1908.[^store-ad] | The 1905 buying station and David’s own 1909 offer below support the cream trade. Neither locates the counter inside the building. The censuses do not date the children’s first work.[^shop-history][^fair][^sale][^zero][^ten] |
+
 In 1900 the enumerator still gave both Gottlieb and David hardware occupations in separate households. In 1910 [Solomon was a grain dealer at an elevator](solomon-isaak-1865.md#who-took-over), David a general merchant. There is no basis for transferring Solomon’s elevator to David. The 1900 trade press describes farmers traveling as far as 60 to 65 miles to sell grain and buy supplies. Its story of a merchant letting families sleep on his shop floor leaves that merchant unnamed.[^zero][^ten][^trades][^market]
+
+### What the store called itself
+
+The store’s [advertisement on p. 198](../../sources/dakota/eureka-1887-1937.md#evangelical-lutheran-zion-church-ladies-aid) puts five earlier names beside the photograph and a sixth below it. The list begins in **1890**. The **1892** beneath the photograph is separate from the names. The dates below are the store’s retrospective claims.[^store-ad]
+
+| Year | Printed name | What the date helps test |
+|---|---|---|
+| 1890 | Mewing and Isaak | The business history also starts here. The local notice published after David’s death gives 1890.[^shop-history][^herold] |
+| 1898 | David Isaak and Co. | Fits the changes around Sailer’s departure. “Co.” names no one.[^shop-history] |
+| 1908 | David Isaak and Sons | The list puts this name five years before the west addition. The October 1909 sale is signed simply “David Isaak”. Look for the firm’s letterhead or partnership notice around 1908.[^sale][^shop-history] |
+| 1918 | David Isaak’s Sons | The January paper reports Albert returning to camp. The business entry says Edward ran the store alone during this period.[^life][^herold][^shop-history] |
+| 1923 | Isaaks Variety Store | The 1921 map had already described the trade as “Variety”. A map label need not be a trading name.[^variety] |
+| 1937 | Isaak’s Variety Store | The apostrophe appears in the line below the photograph. The book places Edward and his wife in charge after 1935.[^shop-history] |
+
+The [family’s later division of work](albert-isaak-1887.md#two-couples-in-one-store) and the [property transfers](#what-passed-to-the-family) have their own dates. Neither the advertisement nor the business history records the partners’ legal shares.[^store-ad][^shop-history][^shares]
 
 ### What the neighbors saw
 
 | Date | Evidence |
 |---|---|
+| 1893 | The city history assigns Frank Ell the short second ward term and David the long one after Lutgen’s resignation. Look for the election return and roll calls. The 1904 appointment below concerned a different election.[^public] |
 | 9 April 1904 | The council named David one of three second ward election judges. The notice on the same page names **Solomon** in connection with the first ward alderman’s seat. David’s appointment does not make him the alderman.[^council] |
 | 5 December 1904 | The council allowed David’s **$5 gasoline bill** and directed that warrants be issued. His name was also drawn for the county jury list. There is no record here of his sitting on a jury.[^citybill] |
 | 21 December 1904 | Writing to his friends and customers in German, David offered Watkins medicines and livestock feed.[^watkins] |
@@ -108,6 +137,14 @@ In 1900 the enumerator still gave both Gottlieb and David hardware occupations i
 | 28 October 1909 | His own sale offered steel shovels at 68¢, stovepipes at 13¢ and children’s mittens at 2¢. Customers buying $50 worth of goods could have a wool rug. The closing paragraph offered to buy cream, eggs and butter, the same three products advertised in his building four years earlier.[^sale] |
 
 By December 1913 the map calls 309–310 a general store. Both fronts fit within **Lot 1, Block 2**. Allegra McBirney, David’s granddaughter through Albert, recalled growing up above the store and described Albert expanding the business before his 1919 marriage. The advertisement and plan show that the family had already broadened the stock and added a second frontage during David’s lifetime. Albert could have altered it again. His daughter’s memory of the apartment cannot date its construction.[^store][^sale][^allegra]
+
+### Who ran the store after David died?
+
+According to the store history, Edward ran the shop alone from David’s death in **December 1917** until Albert returned from France in **1919**. Allegra connects her father’s return with the war ending in 1918. Keep the end of the war separate from the date he resumed work. The book next mentions a change to variety stock. The June 1921 map already labels the premises “Variety”. Who managed the store between Albert’s return and 1925 remains unclear.[^shop-history][^allegra][^variety]
+
+The [wireless account](../../sources/dakota/eureka-1887-1937.md#the-eureka-radio-station9pi) reports that Edward Isaak moved to Chicago after the station reopened following the war. The store connection and the initials in Wik’s history favor David’s son. The passage gives no year or length of absence. The 1937 jubilee committee lists Edward R. Isaak as chairman for decorating and signs. The caption of his portrait on p. 11 reads “DECORATING”.[^chairs] Check Eureka and Chicago directories for Edward R. between 1919 and 1930 before assuming continuous work in Eureka.[^wireless][^shares]
+
+The store history credits **Albert and his wife** with managing the shop from 1925 to 1930. In 1930 Edward and his wife took over home goods while Albert and his wife ran dry goods and added women’s ready-to-wear. In **1935** Albert and his wife bought a store in Cedar Falls, Iowa. Edward and his wife managed the remodeled Eureka store thereafter. That division helps explain Allegra’s memory of both parents working downstairs and the family’s later move into women’s clothing. The town sketch places each brother in the corresponding city in 1937. The [1942 deed](#what-passed-to-the-family) concerns title to the land.[^shop-history][^jubilee][^allegra][^shares]
 
 ## Hanna and the five children
 
@@ -119,9 +156,9 @@ Richard A. Isaak gives David **three** lines, Josephine, Albert and Edward. They
 
 | Child | How to identify them |
 |---|---|
-| Josephine | Born March 1885. Both the county transcription and the GRHS index give the 30th. She was 15 and at school in 1900. The 1910 age looks like 22, about three years short. The occupation reads across two columns as “music teacher.” Richard gives her the same occupation. Zion honored her in 1948 for 45 years as organist.[^chart][^history][^zero][^ten][^josephine][^grhs] |
+| Josephine | Born March 1885. Both the county transcription and the GRHS index give the 30th. She was 15 and at school in 1900. The 1910 age looks like 22, about three years short. The occupation reads across two columns as “music teacher.” Richard gives her the same occupation. Zion’s 1937 roster names her as organist. The church honored her in 1948 for 45 years of service.[^zion-book][^chart][^history][^zero][^ten][^josephine][^grhs] |
 | Albert | June 1887, 12 and at school on 11 June 1900. The index gives an Albert Frederick born **13 June**. The 1910 age of 21 is about a year low. A clerk, later in military service and identified as Albert F. in the family conveyance.[^zero][^ten][^grhs][^life][^shares] |
-| Edward | December 1888, 11 in 1900. Age 20 in April 1910 fits December 1889 better. The FamilySearch profile gives 1889 and an Edward R. in the obituary index has 1890. Keep all three years in view. The 1900 schedule, funeral account and deed all support **Edward**, with the deed adding R.[^zero][^ten][^tree][^grhs][^life][^shares] |
+| Edward | December 1888, 11 in 1900. Age 20 in April 1910 fits December 1889 better. The FamilySearch profile gives 1889 and an Edward R. in the obituary index has 1890. Keep all three years in view. The school history names Edward Isaak as the only tenth-grade graduate on 31 May 1906, speaking on Niagara Falls. The age fits this son, though the entry omits his parents.[^public] The 1900 schedule, funeral account and deed all support **Edward**, with the deed adding R.[^zero][^ten][^tree][^grhs][^life][^shares] |
 | Richard | Named by the jubilee sketch. Probably the one already lost by June 1900. Zion has **Richard Arthur** born **15 November 1892**, baptized 12 December, died **12 January 1893**, buried the 13th. Compare the age problem below.[^children] The Mercer County Richard born 9 April 1892 has a Mueller mother. That exact birth date appears in the index for Richard Henry, who lived to 1957. Solomon’s sketch names his surviving son Richard Henry. Keep that birth out of David’s household.[^jubilee][^zero][^tree][^richard][^grhs] |
 | Anna or Annie | The 1900 return shows a daughter Anna born January 1897 and still alive at three. This contradicts a literal reading of the sketch’s “dying in infancy” for both younger children. Zion gives **Anna Rosette** a birth on **19 January 1897**, baptism on 16 March, death on **20 July 1900** and burial on the 21st. David Isaak and Hanna Hetzler appear in both entries. The indexed death agrees with the tree lead.[^children][^zero][^jubilee][^tree] |
 
@@ -133,7 +170,11 @@ The census counts independently narrow the interval in which Anna died. In 1900 
 
 Rev. L. Seehase read a life of David at the funeral. It remembers a quiet man who attended communion regularly, says there was no Lutheran congregation when he came and calls him a founder. The jubilee sketch names Zion. Selected entries attributed to Zion include a September 1888 baptism and March 1889 confirmation at Eureka. The parish served several congregations.[^life][^jubilee][^zion][^history]
 
-**Founding the congregation and building the church were separate events.** Zion’s 1964 history dates the founding vote to **3 February 1889**. David appears neither among the named officers nor on the first building committee. The money fell short and worship continued in the school. The history names him on a new committee in **summer 1891**. Construction began in spring 1892. The vote predates the reported decision to move in fall 1889. The committee service could help explain the family’s memory of a founder. The named lists cannot settle whether he was among those present in February.[^history][^jubilee][^life]
+**The town history lists David among Zion’s charter members.** A. W. Schumacher places his name between Christoph Hezel and Michael Schaeffer after the account of **3 February 1889**. That predates the fall decision to move in David’s sketch and the 1890 arrival in the *Herold*. The list strengthens the founder tradition, but it is a retrospective roster, without signatures or individual admission dates. It cannot establish attendance that evening or move the family to Eureka by February.[^zion-book][^jubilee][^herold][^life]
+
+**The two committees are distinguishable.** Schumacher and Zion’s 1964 history both describe the founding vote and list the first building committee. David is absent from the officers and that committee. Money fell short and services continued at school. The later history places David on the summer 1891 committee. Schumacher dates the election to **23 August 1891** and specifies fundraising. The same seven men recur with variants in names and order. Shared minutes or copying could explain the agreement. On 7 February 1892 the committee reported $774.91 collected. Construction began that spring and the church was dedicated on **26 June 1892**.[^zion-book][^history]
+
+In December 1894, Schumacher says, David, Christian Wentz and Christian Doering approached Charles Pfeffer about a road to the new cemetery. This was a separate assignment from laying out the plots. The account also dates Seehase’s arrival to 1913, long after the founding he described at David’s funeral.[^zion-book][^life]
 
 **Friday morning, 21 December 1917.** The obituary transcription reports 1916 in an image header. The text gives Friday the 21st and a Sunday service on the 23rd. Those weekdays fit 1917. In 1916 they were Thursday and Saturday. The January 1918 newspaper and the 1937 sketch agree with 1917. The funeral account describes heart trouble following a serious illness about five years earlier and calls the death sudden. The sketch says heart failure. Neither “in midst of duty” nor the collection header establishes the room, town of death or a certified cause.[^life][^herold][^jubilee] Zion’s death index also gives 21 December 1917, burial the 23rd, age 57 years, 8 months and 4 days, with a widow and three children. That age fits the indexed Kulm birth exactly by calendar subtraction. The index gives no cemetery.[^children][^kulm]
 
@@ -147,7 +188,7 @@ On 26 September 1920 Gottlieb conveyed his undivided interest in the **store lot
 
 ## Source inventory
 
-The most useful sources come first. The notes below link the records and give the exact passages. Online material checked 25 December 2026. Where an original was unavailable, the note identifies the copy or index used.
+The most useful sources come first. The notes below link the records and give the exact passages. Online material checked 25–26 December 2026. Where an original was unavailable, the note identifies the copy or index used.
 
 | Source | What it contributes | Limits and access |
 |---|---|---|
@@ -159,7 +200,7 @@ The most useful sources come first. The notes below link the records and give th
 | 4. McPherson deeds, plat, Sanborn plans and photograph[^house][^sites][^store][^shares] | Separates the farm, residence, store and later shares | Record-book copies and dated surveys. The original business agreement is missing. |
 | 5. Gottlieb’s account of 1914[^rent][^wages][^north][^partners] | Family economy, who made the offer, what the partners lost | A participant’s recollections in Otto Wenzel’s partly paraphrased English, with later insertions. |
 | 6. *Die Eureka Post*, 1904–10[^council][^citybill][^watkins][^fair][^sale][^paint] | Public service, travel, purchases, merchandise and house | Checked page images for the council, trip, buying station, sale and painting. An ad alone cannot prove a sale. |
-| 7. Jubilee biographies, 1937, and Allegra’s recollections[^jubilee][^richard][^allegra] | The winter stop, house, lost children and later family business | Later versions. Allegra knew the apartment firsthand and David through family accounts. |
+| 7. [Eureka 1887–1937](../../sources/dakota/eureka-1887-1937.md), the two sketches and Allegra’s memoir[^book-method][^jubilee][^shop-history][^zion-book][^richard][^allegra] | Route, portraits, partners, church work, advertised names and the families managing the store[^store-ad][^chairs] | Photographed 1985 printing. Accounts within one volume can differ. Allegra knew the apartment firsthand and David through family stories. |
 | 8. Hanna’s, Louise’s, Gottlieb’s and Mewing’s obituaries[^hanna][^parents][^mewing] | Scotland, duration of stays and name of firm | Separate subjects, unknown informants, conflicting dates. |
 | 9. Land and naturalization indexes and patents[^land][^papers][^otherland] | Claim numbers, land boundaries and citizenship dates | Original applications, testimony and later conveyances still needed. |
 | 10. Mercer and Stanton histories[^wagons][^loy] | Distinguish the two journeys and the disputed lists | One retells the other. Loy’s note survives here in reported form. |
@@ -169,16 +210,16 @@ The most useful sources come first. The notes below link the records and give th
 ## Where to look next
 
 1. **The women’s accounts.** In the [digital collection](https://histsd.access.preservica.com/portal/en-US/collection/sdb%3ASO%7C3f7700ca-04a0-4e89-85fd-f1ad770c02dc) request McPherson County, Hetzler, Hanna and Hannah, married name Isaak, Mrs. David, and Isaak, Josephine. The state’s indexes opened. The viewer returned a browser check. The two spellings could index the same text.[^pioneer]
-2. **Edward, Richard, Anna and David.** Start with the two Zion films described by Wahl. In the volume identified in the selections as 1883–1936, check pp. 33–41 for Edward around 1888–90. For Richard Arthur and Anna Rosette compare births 359 and 705 with deaths 55 and 169. Check David’s no. 376 against his state death certificate for place of death and burial. Ask [Zion](https://www.eurekasd.com/city-of-eureka/services/churches-and-church-info) for the 3 February 1889 membership list and summer 1891 minutes.[^children][^zion][^history][^tree]
+2. **Edward, Richard, Anna and David.** Start with the two Zion films described by Wahl. In the volume identified in the selections as 1883–1936, check pp. 33–41 for Edward around 1888–90. For Richard Arthur and Anna Rosette compare births 359 and 705 with deaths 55 and 169. Check David’s no. 376 against his state death certificate for place of death and burial. Ask [Zion](https://www.eurekasd.com/city-of-eureka/services/churches-and-church-info) for the signed 3 February 1889 roll, later admissions and minutes of 23 August 1891 and 7 February 1892.[^zion-book][^children][^zion][^history][^tree]
 3. **The two homelands.** In [FamilySearch 1469151](https://www.familysearch.org/en/search/collection/1469151), browse Bessarabia, Akkerman, Tarutino (Wittenberg), 1860, 828-14/107, no. 34. Compare both dates and sponsors. In Dakota, look for the 30 August 1883 marriage return at Scotland, Bon Homme County, and check Hutchinson County too. The [South Dakota birth](https://apps.sd.gov/ph14over100birthrec/index.aspx) and [cemetery](https://apps.sd.gov/dt58cemetery/) forms opened but the Isaak/Hetzler and Isaak/McPherson searches returned access errors. Pre-1905 births can be late filings. Search the three older children separately and record filing dates and informants.[^kulm][^josephine]
    - **Index searches.** Only Josephine’s search remains open. Look for Isaak in Hutchinson County on 30 March 1885. The county transcription gives no filing date.[^josephine]
    - **Albert and Edward.** Separate searches by file number found both entries, each filed on 24 January 1939. Request the full records for **487058** and **487059** to compare the informants, exact birthplaces and any supporting evidence.[^births]
-4. **Residence and trade.** Request [NARA land-entry case files](https://www.archives.gov/research/land/accessing-land-entry-files) for Yankton homestead 4231 and Aberdeen cash entries 6932 and 9049. Compare improvements, residence and witnesses. Ask the [McPherson Register of Deeds](https://mcpherson.sdcounty.gov/directory/register-of-deeds/) for both sides of Lot 1, Block 2, Original Plat, under Mewing, Isaak, Isaac and Sailer from 1887 through 1920. Check the Milwaukee Land Company lot ledger for 3 December 1889, deed 3541, **Block 3**. Look for probate under David in 1917–20.[^house][^otherland]
+4. **Residence and trade.** Request [NARA land-entry case files](https://www.archives.gov/research/land/accessing-land-entry-files) for Yankton homestead 4231 and Aberdeen cash entries 6932 and 9049. Compare improvements, residence and witnesses. Ask the [McPherson Register of Deeds](https://mcpherson.sdcounty.gov/directory/register-of-deeds/) for both sides of Lot 1, Block 2, Original Plat, under Mewing, Isaak, Isaac, Sailer and Hetzler from 1887 through 1920. Check partnership and dissolution notices around September 1898 and in 1901. For changes of name try 1908, 1918 and 1923 under both Isaaks and Isaak’s.[^store-ad][^shop-history] Check the Milwaukee Land Company lot ledger for 3 December 1889, deed 3541, **Block 3**. Look for probate under David in 1917–20.[^house][^otherland]
 5. **The first death notice.** The *Herold* explicitly refers to a preceding report. Try 3 January 1918, then the 26 December 1917 and 2 January 1918 *Eureka Rundschau* on North Dakota rolls 13221++ and 13222++. The often-listed roll 11996++ skips the crucial weeks. The letter index has no “Isaak, David” or “Hetzler” match and is limited to correspondence.[^herold][^press]
 
 ### Search coverage
 
-Searched all four source directories, related family, migration, land and Eureka work, and English and German newspaper material under David, Dawid, Dauphet, Isaak, Isaac, Isaack, Hetzler, Mewing, Kulm and Sofiental/Sophiental. Russian and Ukrainian searches for Кульм, Тарутино/Тарутине and 828-14/107 led back to indexes. The 1860 index PDF was checked against the saved table. The parish scan, the jubilee book page and the original American marriage return remain unseen. Searches for an 1889–92 business listing or a partnership agreement did not resolve the opening date.
+Searched all four source directories, related family, migration, land and Eureka work, and English and German newspaper material under David, Dawid, Dauphet, Isaak, Isaac, Isaack, Hetzler, Mewing, Kulm and Sofiental/Sophiental. Russian and Ukrainian searches for Кульм, Тарутино/Тарутине and 828-14/107 led back to indexes. The 1860 index PDF was checked against the saved table. The parish scan and original American marriage return remain unseen. The 1985 printing now supplies both p. 129 and the separate store entry on p. 271. Searches for an 1889–92 listing or partnership agreement yielded no contemporary proof of the opening date.[^jubilee][^shop-history]
 
 The Library of Congress viewer and some direct downloads returned access checks. The newspaper frame numbers below identify the page scans used. The first April manifest image download stopped mid-page, so I checked the last four rows on a separate copy of the scan. No conclusion here depends on a failed search.
 
@@ -188,7 +229,27 @@ The Library of Congress viewer and some direct downloads returned access checks.
 
 [^herold]: [*Deutscher Herold*, Sioux Falls, 10 January 1918, p. 2](https://newspaperarchive.com/deutscher-herold-jan-10-1918-p-2/) (subscription), column 3, “McPherson County,” first two Eureka paragraphs, especially “Albert Isaak hat sich am Neujahrstage”. [German](../../sources/dakota/newspapers/deutscher-herold-1918-01-10-eureka-news-de.md) and [unofficial translation](../../sources/dakota/newspapers/deutscher-herold-1918-01-10-eureka-news.md) checked against the page image.
 
-[^jubilee]: South Dakota Federal Writers’ Project, [“David Isaak”](../../sources/dakota/david-isaak-1860-1917-biographical-sketch.md), *Eureka, 1887–1937*, p. 129, especially “He made the trip”, “In the fall of 1889”, the children and the final paragraph. [FamilySearch catalog](https://www.familysearch.org/library/books/records/item/1068754-eureka-1887-1937). Used the transcription, possibly from a reprint.
+[^jubilee]: Eureka’s Golden Jubilee Organization, *Eureka 1887–1937*, second printing (1985), [“David Isaak”](../../sources/dakota/eureka-1887-1937.md#david-isaak), p. 129, right column, including the [portrait pair](../../sources/dakota/img/eureka-1887-1937/p129-david-isaak.jpg). The [earlier extract](../../sources/dakota/david-isaak-1860-1917-biographical-sketch.md) is the same sketch. [FamilySearch catalog](https://www.familysearch.org/library/books/records/item/1068754-eureka-1887-1937). The photograph used for the extract did not identify its edition.
+
+[^book-method]: *Eureka 1887–1937*, [title page and foreword](../../sources/dakota/eureka-1887-1937.md#foreword), pp. 5, 7, especially F. J. Homeyer’s “The sources of information”. The second printing was checked on page photographs.
+
+[^shop-history]: *Eureka 1887–1937*, [“Isaak’s Variety Store”](../../sources/dakota/eureka-1887-1937.md#isaaks-variety-store), p. 271, right column. First two paragraphs through “David Isaak and Sons” for the partners and stock, final three from “In December, 1917” for the two households.
+
+[^store-ad]: *Eureka 1887–1937*, [Isaak’s Variety Store advertisement](../../sources/dakota/eureka-1887-1937.md#evangelical-lutheran-zion-church-ladies-aid), p. 198, below the Ladies Aid officers. Compare the left column with the two dates below the [store exterior](../../sources/dakota/img/eureka-1887-1937/p198-isaaks-variety-store.jpg). The book’s p. 271 entry may share its informants.
+
+[^chairs]: *Eureka 1887–1937*, [jubilee committees](../../sources/dakota/eureka-1887-1937.md#committees), p. 9, “Decorating and Signs Committee”, p. 11, lower left portrait. The p. 12 group key lists E. R. Isaak on its third line.
+
+[^corner-book]: *Eureka 1887–1937*, [pioneer plan](../../sources/dakota/img/eureka-1887-1937/p014-pioneer-business-plat.jpg), pp. 14–15, Block C, no. 1, and [store photograph](../../sources/dakota/img/eureka-1887-1937/p198-isaaks-variety-store.jpg), p. 198. Compare the [same exposure and building phases](../places/eureka-south-dakota.md#the-store).
+
+[^wireless]: *Eureka 1887–1937*, [“The Eureka Radio Station—9PI”](../../sources/dakota/eureka-1887-1937.md#the-eureka-radio-station9pi), p. 247, “The work shop” and “After the war”. Compare Reynold M. Wik, [“Radio in the 1920s”](https://www.sdhspress.com/journal/south-dakota-history-11-2/radio-in-the-1920s-a-social-force-in-south-dakota/vol-11-no-2-radio-in-the-1920s.pdf), *South Dakota History* 11 (1981), pp. 94–95, Edward R. Isaak, and [the disputed start and call signs](../places/eureka-south-dakota.md#news-and-radio).
+
+[^variety]: Sanborn, Eureka, [June 1921, sheet 4](../../sources/dakota/img/eureka-sanborn-fire-insurance-maps-1893-1921/1921-sheet-4.jpg), Main at Second, 309–310. [Library of Congress](https://www.loc.gov/item/sanborn08230_005/).
+
+[^public]: *Eureka 1887–1937*, [city history](../../sources/dakota/eureka-1887-1937.md#history-of-the-city-of-eureka), p. 20, “The election of 1893”, and [school history](../../sources/dakota/eureka-1887-1937.md#history-of-eureka-public-schools), p. 183, “The closing of the school on May 31, 1906”.
+
+[^hetzlers]: *Eureka 1887–1937*, [Johann Strobel](../../sources/dakota/eureka-1887-1937.md#johann-strobel), p. 58, “In the year 1888”, [Fred W. Schamber](../../sources/dakota/eureka-1887-1937.md#fred-w-schamber), p. 70, “Mr. Schamber was married”, and [Fred G. Mehlhaff](../../sources/dakota/eureka-1887-1937.md#fred-g-mehlhaff), p. 73, “Even matrimony”.
+
+[^zion-book]: A. W. Schumacher, [“Evangelical Lutheran Zion Church”](../../sources/dakota/eureka-1887-1937.md#evangelical-lutheran-zion-church), *Eureka 1887–1937*, pp. 193–94, “Again on February 3”, charter roll, “At a meeting held on August 23”, dedication and cemetery road. See p. 195 for Seehase and p. 196 for “The present church board”.
 
 [^kulm]: Black Sea German Research (BSGR), [186x Kulm Village Births/Baptisms, Tarutino parish, PDF p. 9](https://www.blackseagr.org/pdfs/st-petes/kulm-births-186x.pdf#page=9), David, Gottlieb, Schulz Louise, 828-14/107, image 22, entry 34, church book p. 358. [Kulm index](../../sources/bessarabia/kulm-parish-records-1824-1885.md#births).
 
