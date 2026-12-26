@@ -20,21 +20,59 @@ places:
 
 # Andreas Isaak (about 1751–1835)
 
-Last researched 25 December 2026.
+Last researched 26 December 2026.
 
 **Andreas Isaak died at Kulm on 20 September 1835, a widower aged 84.** His birthplace looks like **Berlin**. His name and his age are four images apart in the register. The [reconstructed entry](#the-september-death-and-the-displaced-ages) supports a birth about **1750–51**. The four-year-old on the facing leaf appears to be **Friedrich Hehr of Wittenberg**.[^death][^ages][^hehr]
+
+**[Did he use Johann?](#where-johann-appears)** The death entry says **Andreas Isaak**. I found no *Johann Andreas Isaak* for this man. The evidence for *Johann* in the older generation comes with *Michel* or *Michael*. Two Kulm birth entries name a father **Johann Michael**. His family fits the younger generation.[^death][^isaak-1952][^johnson][^bapt]
 
 **Two pedigrees disagree over [Karl’s father](karl-isaak-1796.md#can-we-name-his-parents).** I still favor Andreas, provisionally. His age and death fit the ancestry given for the younger Michel’s family. [Richard A. Isaak’s chart](#what-supports-1758) explicitly puts **both** Michel and Karl under a Johann Michel born about 1758. Neither line has a contemporary record naming Karl’s father. The two older men’s brotherhood is unproved. The 1760 wedding on Andreas’s FamilySearch profile would have made him about nine.[^death][^ages][^memoir][^isaak-1952][^fs-west][^fs-burial]
 
 **Resume with the [1835 households](#which-households-to-open)** at 136 for Karl and 32 for a possible stepfamily. Check 7 and 171 before concluding who belonged together. Compare Tarutino 73 and Neu-Elft 28 for the fathers of the chart’s Johann and Ernst.[^rev][^isaak-1952] Then look for Karl’s baptism in [Pabianice film 587](#where-to-look-before-kulm).[^rev][^parish]
 
-[Case for Andreas](#the-case-for-andreas-as-karls-father) · [FamilySearch](#the-familysearch-profile) · [Tree inventory](#what-the-ancestry-trees-repeat) · [Settlers](#three-different-lists) · [Michael](#which-karl-was-michaels-son) · [Two brothers?](#were-andreas-and-michael-brothers) · [Dorothea](#dorothea-in-alt-elft) · [Other possible siblings](#test-the-other-branches-separately) · [Places](#where-to-look-before-kulm) · [Sources](#source-inventory)
+[Case for Andreas](#the-case-for-andreas-as-karls-father) · [FamilySearch](#the-familysearch-profile) · [Name counts](#names-on-the-cards) · [Naming customs](#how-kulm-families-used-given-names) · [Tree inventory](#what-the-ancestry-trees-repeat) · [Settlers](#three-different-lists) · [Michael](#which-karl-was-michaels-son) · [Two brothers?](#were-andreas-and-michael-brothers) · [Dorothea](#dorothea-in-alt-elft) · [Other possible siblings](#test-the-other-branches-separately) · [Places](#where-to-look-before-kulm) · [Sources](#source-inventory)
 
 ## Andreas’s life in the records
 
 The parish return describes him as a colonist at Kulm. He died at about five in the evening on 20 September 1835, apparently of wasting and the infirmity of old age. He had outlived a wife whose name the return does not give. Burial followed on the evening of the 22nd.[^death][^ages]
 
 The most plausible earlier trace is Stumpp’s **Andreas from Lublin**, said to have come to Kulm in 1815. If these entries describe the same man, he was about 64 when he arrived. Berlin as a birthplace and Lublin as a point of departure could coexist. We have no account of the years between them. A father named Andreas appears in the area by December 1816, but the [infant’s two records](#test-the-other-branches-separately) give no age for that father. The Andreas dated 1789 in the Kulm list would have been about 27.[^alpha][^kulm][^early]
+
+## Where Johann appears
+
+**Of the sources I could check, only Richard’s 1952 chart explicitly makes Karl a son of Johann Michel.** The spelling on the sheet is *Michel*. A later writer repeats the ancestor’s name. A separate pedigree gives Johann Michael with Andreas in parentheses. I found no account calling Karl’s father *Johann Andreas*.[^isaak-1952][^travel][^johnson][^cards]
+
+| Evidence | Name in the source | Whom it identifies |
+|---|---|---|
+| Kulm, September 1835, no. 148 | **Andreas Isaak** | The widower. The entry may omit other given names. The Russian index and the German extract refer to this same death.[^death][^fs-burial] |
+| Richard A. Isaak, 1952 | **Johann Michel Isaak** | Written at the root of the sheet. The first son is also Johann Michel, the second Karl and the third Johann. The chart gives the proposed father a name but cites no baptism for him.[^isaak-1952] |
+| “The Travelers” | **Johann Michel** | The 1758 ancestor again. The author credits Richard’s research, so I count these together. The retelling does not independently establish the link to Karl.[^travel] |
+| Diane Johnson, no. 240 | **Johann Michael (Andreas) ISAAK Sr.** | Father of her no. 120, Johann Michael II. The parentheses leave open how the names relate. This is the clearest published example I found of combining them. It supplies no record of all three names being used together in Kulm.[^johnson] |
+| Genealogical introduction to the younger Gottlieb’s story | **Andreas Isaak** → **Michel / Johann Michael Isaak** | Two generations. Only the editorial diagram in our copy adds Karl to that descent.[^memoir] |
+| Kulm birth indexes, 24 July 1828 and 12 December 1830 | **Johann Michael Isaak** | Father of Johann with Anna Elisabeth Tumm and of Gottlieb with Anna Luise Thum. These are two events, repeated across indexes. Neither names the babies’ paternal grandfather.[^bapt][^early] |
+
+I would keep **Andreas** for the man buried in 1835 and **Johann Michel** when quoting Richard’s account of Karl’s father. Both traditions could describe one man. For example, the younger Michel’s name could have passed back a generation in a family account. We would still need an entry linking both names to the same adult before treating *Johann Michael Andreas* as his baptismal name.[^death][^isaak-1952][^memoir]
+
+### How Kulm families used given names
+
+*Michel* is a form of *Michael*. *Johann* and *Andreas* are distinct given names. In German families the *Rufname*, the name used in daily life, could be the second given name. This makes it reasonable to look for **Michael** under **Johann Michael**. It supplies no general rule for replacing Johann with Andreas.[^names]
+
+**A local example ties two short forms together.** Georg Marks married Dorothea Stellter in 1826. With Dorothea Stelter as mother, the father appears as Johann Georg at Catharine’s birth in 1827, Georg at Georg Adam’s in 1829 and Johann at August’s on 7 February 1842. At August’s death on 12 August 1850 the father is Georg. The recorded age, eight years, six months and five days, takes us back to the exact birthday. That last detail makes this a particularly good match. For the Isaaks we lack the equivalent entry giving both names for the older man.[^marks]
+
+**How common was Johann?** In the consolidated Kulm index I counted 461 boys with identifiable given names in 1824–43. Of these, 62 appear as Johann alone and 29 as Johann followed by another name. Only two are Johann Michael. None is Johann Andreas. Four are simply Andreas. These are the names that reached the index, several decades after Karl’s birth. Short entries could hide additional baptismal names.[^kulm-count]
+
+Across families in Drefs’s 1815–32 birth file, I counted **49** rows with the child’s given names exactly *Johann Michael* and **four** with *Johann Andreas*. The latter include Buerst in Borodino in 1821 and Faas in Teplitz in 1822. None of those 53 rows is an Isaak child. In the Brandenburg Projekt marriage index I also found **Andreas Michael** as a groom’s name, including Andreas Michael Richter in Brück in 1804. No connection to the Isaaks emerged.[^regional-names]
+
+**A first son need not repeat his father’s name.** Johann Kroll and Luise Radke married in 1827. Christoph, Daniel and August appear before a Johann in 1838. Andreas Wudel married Charlotte Sumpf in 1829. Their son born 9 September 1830 was **Johann Michael**. A Johann Michael in Kulm could have a father recorded simply as Andreas.[^kulm-count]
+
+<details>
+<summary>How I checked the first recorded sons</summary>
+
+I compared the 1815–32 Odessa marriage and birth indexes. I matched the village, groom’s surname and given names, bride’s maiden name and given names exactly. I skipped dates without a day and excluded marriages with a blank or question mark in the couple’s names, any mention of widowhood or a tie for earliest matching birth. For weddings from 1816 onward, I selected couples whose earliest matching birth in the file was a named boy 240–548 days after the wedding.[^early][^first-sons]
+
+Of **33** such boys, **two** had the same complete given name as their father. Two more included it among their given names. This small comparison is enough to question a supposed rule. It cannot estimate the frequency among true firstborn sons. Missing births and name changes can make a later son appear first, and only two pairs came from Kulm.
+
+</details>
 
 ## The case for Andreas as Karl’s father
 
@@ -95,6 +133,36 @@ I inventoried **305 search-result cards** in four runs. Counts below refer to ap
 
 The clearest pattern is the way **one death follows several different births**. Of the 40 A cards with Berlin and 1751, 33 give 20 September 1835 and seven give no death. That fits the register, including the age calculation. The 1759 group carries exactly the same death. In J, all 30 cards dated 1835 give that September day as well. I find evidence for one elderly man dying on that date. Assigning that event to both proposed brothers would double-count him.[^cards][^ages][^fs-burial]
 
+### Names on the cards
+
+I counted the subject heading once per card, ignoring capitalization and extra spaces. The name of the search, names in the relative fields and record counts do not enter this tally. The columns use the four runs above.[^cards]
+
+| Heading | J | A | C | X | Total |
+|---|---:|---:|---:|---:|---:|
+| Johann Michael Isaak, exactly | 120 | 0 | 0 | 7 | **127** |
+| Johann Andreas Isaak, exactly | 0 | 0 | 0 | 0 | **0** |
+| Andreas Isaak, exactly | 0 | 63 | 3 | 1 | **67** |
+| Starts with the three words Johann Michael Andreas, including surname variants | 84 | 6 | 0 | 6 | **96** |
+| Three names with a spelling change, initials or quotation marks | 7 | 1 | 0 | 0 | 8 |
+| Explicit alternatives or a question mark | 1 | 2 | 0 | 1 | 4 |
+| Remaining headings | 2 | 0 | 0 | 1 | 3 |
+| **Cards** | **214** | **72** | **3** | **16** | **305** |
+
+**The birth year matters.** Of the 66 cards giving 1751, **58** say Andreas Isaak. Two say Johann Michael Isaak, four include both Michael and Andreas and two explicitly offer alternatives. Among the four cards giving 1759, three say Andreas Isaak and one says Johann Michael Isaak. These are competing labels for proposed ancestors. No heading in any run puts *Johann* immediately before *Andreas*.[^cards]
+
+<details>
+<summary>Counting decisions and exceptions</summary>
+
+Of the 96 starting with the three words, 69 read exactly *Johann Michael Andreas Isaak*. The eight variants are five with quoted “Andreas” (J1.9, J4.3, J17.9, J18.1, A1.5), *Johann Michel Andreas* (J4.5), *Johan Michael Andreas* (J14.9) and *Joh. M. Andreas* (J18.4). The four alternatives are J22.1, A6.9, A7.1 and X2.6. The remainder are *Johann M Isaak*, *Johann Michael* without a displayed surname, and *Johann Isaak* (J15.5–6 and X2.5).
+
+Counting every heading beginning with the whole word *Johann* gives **234**, including **231** beginning *Johann Michael*. Of the latter, only 127 give the full heading *Johann Michael Isaak* without qualifications. The two given names alone occur on 128 cards if we include the one missing surname. All four searches selected for these names. Repeated results can descend from a single family account.
+
+To check the largest count, the exact *Johann Michael Isaak* totals on J pages 1–22 in order are 7, 3, 4, 5, 7, 4, 5, 4, 8, 10, 2, 3, 7, 1, 7, 5, 7, 7, 5, 6, 10 and 3. X adds three on page 1 and four on page 2.
+
+For 1751 the eight exceptions to plain Andreas are J22.2–3, A1.5, A2.3, A4.6, A5.4, A6.9 and A7.1. The 1759 cards are J11.4 and C1.1–3.[^cards]
+
+</details>
+
 ### Birthplaces and names
 
 | Group | Variants and useful differences |
@@ -154,7 +222,9 @@ The apparent mismatch depends on who was being counted.
 
 Stumpp explains that he lacked census lists for Bessarabia and compiled these sections from various records and individual references. He describes working with teachers on mother-colony church books in 1922–33. The electronic table of contents calls the section “Revision Lists.” Reading that label as a census taken in 1815 would give his list a precision he expressly disclaims. In the same section the Hirschmann entry uses *K.* for children. The Isaak entry gives no such relationships.[^method][^kulm]
 
-**The same book gives a different account.** The Black Sea alphabetical list sends Andreas Isaak from **Lublin** to Kulm in **1815**. The electronic edition actually displays `+ 1751, + 1835`. Its key uses a star for birth and a plus for death. A birth in 1751 is a plausible intended reading, now supported by the age in the register, but two death signs are printed in this rendering. The next line sends **Johann Isak** from **Blaka** to Kulm in 1815. No Johann appears by name in the five-person entry. One cannot add the rows together and count seven settlers.[^ages][^alpha][^method][^memoir]
+**The same book gives a different account.** The Black Sea alphabetical list sends Andreas Isaak from **Lublin** to Kulm in **1815**. The electronic edition actually displays `+ 1751, + 1835`. Its key uses a star for birth and a plus for death. A birth in 1751 is a plausible intended reading, now supported by the age in the register, but two death signs are printed in this rendering. The next line sends **Johann Isak** from **Blaka** to Kulm in 1815. No Johann appears by name in the five-person entry. The Johann from Blaka is a separate line with no birth year. Reading his given name backward into the preceding Andreas entry would change the source. One cannot add the rows together and count seven settlers.[^ages][^alpha][^method][^memoir]
+
+The **1759** beside Andreas is close to Richard’s **about 1758** beside Johann Michel. Neither source gives the older man both names. The electronic text has a useful comparison one page earlier. It gives Eva Glantz née Krumrich two death signs, 1790 and 1837. The likely matching death for Eva Glass née Krumrich in 1837 gives 47 years. That supports reading the first year as an intended birth estimate there, just as 84 years supports 1751 for Andreas. It does not explain the 1759 entry.[^kulm][^isaak-1952][^symbols][^ages]
 
 The Kulm origin tradition also puts Flegel, Hille, Kison and Banko with Isaak around Fabianitz. This is a useful cluster for searching registers. The published lists may draw on the same local knowledge or records. None says the Lublin man was born there, nor does the list explain how Lublin relates to Pabianitz.[^alpha][^origins][^kulm]
 
@@ -259,6 +329,8 @@ Stumpp’s Dorothea of 1803 is close in age. The Kulm list and the Alt-Elft deat
 
 The last identification can be tested another way. In 1872 widower Friedrich Fueller married widow **Maria Krone**, 57, birthplace Poland, maiden name omitted. In 1885 **Maria Fueller née Isaak**, wife of Friedrich, died at Borodino aged 71 years 8 months, birthplace **Kulm**. This points to January 1814, earlier than the reported founding. The combination of spouses suggests the 1832 bride, but check the intervening death of Kron and the two marriage originals before merging them. A retrospective village name, an inaccurate age or a different woman could explain the difficulty.[^fueller][^report]
 
+**Why the trail goes cold.** In Drefs’s 1815–32 death file, the place column gives Kulm for 14 entries in 1817 and three in 1818, then none in 1819–23. It resumes in 1824, with five entries in 1830 and none in 1831–32. Gottfried’s death at five weeks tells us nothing about his father’s survival. The Andreas who died aged seven in 1825 was a child. I found no death or departure I could assign to the man born about 1789. [Karl’s son Andreas, born in 1829](karl-isaak-1796.md#andreas-born-in-1829), has a separate trail into the 1860s.[^early][^bapt][^wahl]
+
 ## Which households to open
 
 The useful distinction in the revision indexes is that **Roloff and Isaak share the same number twice**. This supplies a test of the widow’s household independent of farm 93. These are surname indexes. None of the following assignments has been read in the full returns.[^rev][^widow]
@@ -279,13 +351,15 @@ The useful distinction in the revision indexes is that **Roloff and Isaak share 
 
 **Coverage changes the Polish search.** The broad dates in the Geneteka parish selector hide gaps. The actual coverage bars start Biała births and marriages in 1799. Błaszki births jump from 1632 to 1840, marriages from 1729 to 1808. St Matthew’s Pabianice marriages jump from 1711 to 1817, and births start in 1817. Empty searches here tell us nothing about a Biała birth in 1789, a Błaszki marriage in 1788–91 or a Pabianice marriage in 1783. Ask first for the older parish copies. The Pabianice diocesan microfilm is a separate resource.[^polish-gaps][^parish]
 
+**Blaka.** A short list of first settlers explicitly puts *Blaka* in the *Herkunftsort* (place of origin) column for Johann Isak. Richard calls *Blacka* a village. Compare how Stumpp actually records a birth during travel, *auf der Reise*, for Anna Pelz. I would search for a locality. The short list may repeat Stumpp, and *from* a place need not mean *born* there. Błaszki is only a spelling lead. Despite the indexing gap, its Catholic baptism book for 1783–1806 survives. Start around Richard’s 14 August 1798 and look for a Johann or Joannes with named parents. A negative result in this parish alone would settle little for a Lutheran family.[^blaka][^isaak-1952][^alpha][^polish-gaps]
+
 **Berlin and Brandenburg.** Start with Berlin baptisms in 1750–51 for Andreas, preserving the place exactly if the local burial copy clarifies it. Then check the same parents for Michael in 1758 and Andreas in 1759. An earlier burial of a namesake would matter. No parish has yet been identified. The Sankt Marien name index covers all three years, making it an efficient starting point. Sankt Nikolai has separate volumes covering both periods.[^berlin] *Broberg* is worth retaining as a search term. There is a historical form *Broberg* for Bromberg (Bydgoszcz), attested in 1386, centuries before this family. Stumpp associates other Kulm surnames with the Bromberg area. Neither fact locates an Isaak there.[^ages][^broberg][^kulm]
 
 **Cremzow.** The younger Michael’s reported birthplace varies between Pomerania and Brandenburg. Separate Cremzow in the Uckermark from Kremzow in Kreis Pyritz. The Krepcewo of J9.4 corresponds to the latter, now Krępcewo. I previously attributed the 1743–93 baptisms on the Kremzow catalog page to Kremzow. The heading over those dates actually reads **Repplin: Blumberg**. The Kremzow duplicate listed there starts in 1824. It cannot test either the 1758 birth or the 1790 wedding. For the Brandenburg claim, check the village headings in Carmzow’s 1786–1833 volume before looking for Christian around 1800. Cremzow has its own marriage index from 1786.[^memoir][^johnson][^crem][^cards][^fs-profile]
 
 ## Source inventory
 
-Online checks on 25 December 2026. Footnotes give the exact passages. Register references below distinguish photographed pages from indexes and transcriptions.
+Online checks on 25–26 December 2026. Footnotes give the exact passages. Register references below distinguish photographed pages from indexes and transcriptions.
 
 | Source | Main contribution | Limits and access |
 |---|---|---|
@@ -294,7 +368,8 @@ Online checks on 25 December 2026. Footnotes give the exact passages. Register r
 | Early Bessarabian extracts from Leipzig holdings, Drefs and Black Sea German Research (BSGR)[^early][^hehr][^bapt][^widow] | Andreas with a child by 1816, Michael’s possible widow and sponsors. | Indexes. Alternate films and repeated rows can represent one event. |
 | Tarutino marriages and Kulm births[^grooms][^sponsors][^pair][^selcho] | Separate the Karls and connect the Roloff and Selcho families. | The marriage index supplies the groom’s father. Sponsorship alone gives no kinship degree. |
 | Alt-Elft, Borodino and neighboring colonies[^alt][^dor][^kron][^fueller][^later] | Trace Dorothea and Anna Maria across married names. | Compare parish books and duplicates for disputed ages and father columns. |
-| Stumpp and the Kulm histories[^method][^kulm][^alpha][^farms][^report][^origins] | Recover distinct names, origins and a farm number. | Retrospective compilations. Only the electronic Stumpp text was available for the two key entries. |
+| Naming comparisons in Kulm and neighboring colonies[^names][^marks][^kulm-count][^regional-names][^first-sons] | Test abbreviated names and father-to-son repetition. | The indexes preserve only the names entered by clerks and transcribers. |
+| Stumpp and the Kulm histories[^method][^kulm][^alpha][^farms][^report][^origins][^symbols][^blaka] | Recover distinct names, origins and a farm number. | Retrospective compilations. Only the electronic Stumpp text was available for the two key entries. |
 | FamilySearch profiles and linked indexes[^fs-profile][^fs-west][^fs-burial][^fs-karl] | Give the origin of the Soest link and a cross-check on the displaced burial fields. | Four Westphalian entries, the same Russian death and one memorial on Andreas’s profile. Source cards and timelines differ. |
 | Ancestry search runs and German comparisons[^cards][^fritzlar][^rubino][^german-books] | Separate recurring claims from events that can be checked. | No underlying tree citations supplied. Fritzlar and the Westphalian marriage are separate leads. |
 | GRHS, Moldova inventory and Dale Wahl[^rev][^moldova][^wahl][^films] | Identify returns and later register pages for testing the families. | Public finding aids. Access to the underlying returns remains outstanding. |
@@ -304,6 +379,7 @@ Online checks on 25 December 2026. Footnotes give the exact passages. Register r
 
 ## Search notes and open questions
 
+- **Given names.** On 26 December 2026 I searched the collection and the web for Johann Andreas Isaak or Isak, Andreas Michael and Johann Michel or Michael with Kulm, Pabianice, Pabianitz, Bessarabien, 1751 and 1758. I found no record putting Johann before Andreas for the widower. In the returns look for a father’s given name in full, compare the names used for each son’s father and check the original column headings before interpreting a patronymic.[^moldova]
 - **Richard’s sources.** Seek the family record August Jr. mentioned in 1926 and the letters described in the jubilee sketch. Look first for the names of the writer and recipient, dates, and whether anyone calls Karl a son or brother. Compare the O2 root, the five numbered lines and the generation key. A second copy of the same drawing would help date additions without supplying a second witness.[^junior][^richard][^isaak-1952]
 - In the [Odessa library index](https://www.odessa3.org/collections/libindex.html) the Kulm history and [Koblenz extraction](https://www.odessa3.org/collections/bess/koblenz/link/kulm.txt) did not yield an original 1815 household roll. The [Tarutino land index](https://www.odessa3.org/collections/refs/link/tarutino.txt) supplied no matching Isaak. The most productive list was Stumpp’s. The Mennonite section, including namesakes going to Taurida, is a separate migration.[^method]
 - Searched the four source regions and early Odessa files for Isaak, Isaac, Isak, Isack, Izaak and related spellings. Russian searches for Кульм and ревизские сказки located the Moldova finding aid. The FamilySearch viewers did not expose the returns. The [Kulm village bibliography](https://www.grhs.org/pages/kulm-bess) lists Hilda Kison’s *Ortsfamilienbuch Kulm, Bessarabien 1815–1940*. Check the source keys on every Isaak entry in that book ([Stuttgart inventory 7369](https://www.dobrudscha.eu/bibliothek.html)) against Stumpp and the burial register. Catalogs only.
@@ -363,9 +439,16 @@ Online checks on 25 December 2026. Footnotes give the exact passages. Register r
 [^fs-west]: [K4FC-TFT sources](https://www.familysearch.org/en/tree/person/sources/K4FC-TFT), *Deutschland Heiraten, 1558–1929*, JHDZ-CHF, note on origin and modification 6 November 2014, and J4JJ-DH9, 5 November 2018. *Germany, Births and Baptisms, 1558–1898*, NZWG-M79 and NZWG-M4G, 31 August 2020. Record links in table. All four display “Image Unavailable.”
 [^fs-burial]: Same source list, [Russia, Deaths and Burials, XTX5-88D](https://www.familysearch.org/ark:/61903/1:1:XTX5-88D), modified 31 August 2020, burial date, age and status. “View Original Document” points to [image 344](https://www.familysearch.org/ark:/61903/3:1:S3HT-XCQS-MPK). Compare [Find a Grave Index QVGC-HW53](https://www.familysearch.org/ark:/61903/1:1:QVGC-HW53), 3 November 2018, [memorial 121159475](https://www.findagrave.com/memorial/121159475/andreas-isaak). The memorial page itself was inaccessible.
 [^fs-karl]: FamilySearch [Karl August Isaak Sr 9Z6F-WL2](https://www.familysearch.org/en/tree/person/sources/9Z6F-WL2), header and 15 expanded cards checked 25 December 2026. See [grouped index and image links](karl-isaak-1796.md#the-familysearch-birth-date), especially QVGC-HW54.
-[^cards]: Ancestry member-tree search results, four sets of displayed summaries supplied 25 December 2026. J = “Johann Michael Isaak” (22 pages), A = “Andreas Isaak” (8), C = second “Andreas Isaak” group (1), X = “Johann Michael Andreas Isaak” (2). J11.2 means page 11, second result, counting repeated entries. I tallied dates, places, marriage, parent and spouse fields and displayed record counts in order. I grouped spelling and capitalization variants, distinguished blanks from negative evidence and kept repeated cards to measure repetition. The search snippets contain no stable per-tree links or list of the underlying citations. Rankings can change. Labels identify leads in this sample only.
+[^cards]: Ancestry member-tree search results, four sets of displayed summaries supplied 25 December 2026. J = “Johann Michael Isaak” (22 pages), A = “Andreas Isaak” (8), C = second “Andreas Isaak” group (1), X = “Johann Michael Andreas Isaak” (2). J11.2 means page 11, second result, counting repeated entries. I recorded dates, places, marriage, parent and spouse fields and displayed record counts in order. On 26 December I tallied the displayed subject headings by page and row, ignoring capitalization. I retained repeated cards and counted spelling variants separately where indicated. The search snippets contain no stable per-tree links or list of the underlying citations. Rankings can change. Labels identify leads in this sample only.
 [^fritzlar]: Landesgeschichtliches Informationssystem Hessen, [Fritzlar, Jüdischer Friedhof, Gräberliste](https://www.lagis-hessen.de/de/help/custom/sn/jfh?name=Fritzlar%2C+J%C3%BCdischer+Friedhof&okz=63400502054), nos. 51–53, “Minkel, Frau des Ruben” and “Ruben, Sohn des Isaak.” Catalog readings, no independent transcription of the stones.
 [^rubino]: Kultur-Büro AHB, [Fritzlar list of 1812](https://www.a-h-b.de/en/projects/genealogy/name-adoption-lists/fritzlar), Hessisches Staatsarchiv Marburg 76a no. 28, old name and new name (1808), rows 8 and 10–12. Row 9 has another Ruben Moses, born 1803. Compare the later [April 17 chronology](https://thisdayinjewishhistory.blogspot.com/2026/04/this-day-april-17-in-jewish-history-by.html), entry for 1801, which calls Minkel’s husband Ruben Moses Rubino and gives his age as 51. That would suggest about 1750 rather than the trees’ 1740. Its basis for that age is unclear.
 [^german-books]: Stadtarchiv Soest, [*Veröffentlichungen*, vol. 5, updated 2017, p. 4](https://www.soest.de/fileadmin/user_upload/Dokumente/Bildung_und_Kultur/Stadtarchiv/Kirchenbuecher_Abt._Gen.pdf#page=4), N a Petri 2, Stadt and Land. ARCHION [Soest St. Petri](https://www.archion.de/de/alle-archive/nordrhein-westfalen/landeskirchliches-archiv-der-evangelischen-kirche-von-westfalen/kirchenkreis-soest/soest-st-petri/), 1683–1765, [Meiningsen](https://www.archion.de/de/alle-archive/nordrhein-westfalen/landeskirchliches-archiv-der-evangelischen-kirche-von-westfalen/kirchenkreis-soest/meiningsen/), Band 1, 1692–1779, [Eppingen](https://www.archion.de/de/alle-archive/baden-wuerttemberg/evangelisches-archiv-baden-und-wuerttemberg-baden/eppingen/), Mischbuch 1745–1793 and separate baptism and marriage indexes, [Siegen](https://www.archion.de/de/alle-archive/nordrhein-westfalen/landeskirchliches-archiv-der-evangelischen-kirche-von-westfalen/kirchenkreis-siegen/siegen/), Band 49, 1776–1795. [Frankfurt city archive](https://www.isgfrankfurt.de/de/archivbesuch/archivnutzung/familienforschung), “Tauf-, Proklamations-, Heirats- und Totenbücher,” [H.13.52](https://arcinsys.hessen.de/arcinsys/showFondsDetails.action?fondsId=11564). Catalogs only. Arcinsys returned an error for the item list.
 [^wife]: [Kulm deaths](../../sources/bessarabia/kulm-parish-records-1824-1885.md#deaths), BSGR [1833–39 index](https://www.blackseagr.org/pdfs/st-petes/kulm-deaths-183x.pdf), 1834 rows, 828-14/32 p. 130 nos. 1–11. An incomplete parish series or a death elsewhere remains possible.
 [^polish-gaps]: Geneteka, Łódzkie, coverage bars for [Biała, Wieluń births](https://geneteka.genealodzy.pl/index.php?op=gt&lang=eng&w=05ld&rid=3059&bdm=B), [marriages](https://geneteka.genealodzy.pl/index.php?op=gt&lang=eng&w=05ld&rid=3060&bdm=S), [Błaszki births](https://geneteka.genealodzy.pl/index.php?op=gt&lang=eng&w=05ld&rid=1230&bdm=B), [marriages](https://geneteka.genealodzy.pl/index.php?op=gt&lang=eng&w=05ld&rid=1231&bdm=S), [Pabianice St Matthew births](https://geneteka.genealodzy.pl/index.php?op=gt&lang=eng&w=05ld&rid=2863&bdm=B) and [marriages](https://geneteka.genealodzy.pl/index.php?op=gt&lang=eng&w=05ld&rid=270&bdm=S). Compare [Skanoteka, Wieluń, 1405d](https://metryki.genealodzy.pl/pow-349) and [Biała parish guide](https://genealogia.mrog.org/Biala-LD-parafia.html), civil series from 1808.
+[^names]: Society for German Genealogy in Eastern Europe, [*German Spellings of Given Names*](https://www.sggee.org/research/AlternateChristianNames.pdf), 2 August 2022, pp. 4, 9, 11, entries for Andreas, Johann and Michael. FamilySearch, [German names](https://www.familysearch.org/en/blog/german-names), paragraph beginning “Have you looked at your German ancestry lines” on the *Rufname*. General usage, no claim that a particular family followed it.
+[^marks]: [Kulm marriages](../../sources/bessarabia/kulm-parish-records-1824-1885.md#marriages), Marks–Stellter, 21 January 1826, film 1766535-2 p. 32. [BSGR births p. 25](https://www.blackseagr.org/pdfs/kulm-births-1824-1843.pdf#page=25), Marks rows for Catharine, Georg Adam and August, manuscript pp. 42, 64 and 273. [Elli Wise, Kulm deaths p. 6](https://www.blackseagr.org/pdfs/st-petes/kulm-deaths-185x.pdf#page=6), 828-14/59 p. 256 no. 34, August Marks.
+[^kulm-count]: [Consolidated Kulm births](../../sources/bessarabia/kulm-parish-records-1824-1885.md#births), 922 rows with place Kulm and years 1824–43. Count each merged row once. Classify by the first given name, omitting six unnamed rows. Count Johann as a whole word, keeping Johannes separate. [BSGR birth index](https://www.blackseagr.org/pdfs/st-petes/kulm-births-1824-1843.pdf), Kroll pp. 54, 245, 252, 261, Wudel p. 85 and Schelske p. 266 on 1766535-2. Compare [marriages](https://www.blackseagr.org/pdfs/st-petes/kulm-marr-1824-1832.pdf), Kroll (Krull)–Radke 21 November 1827 and Wudel–Sumpf 4 August 1829, manuscript pp. 43, 65.
+[^regional-names]: Drefs, [early births](https://www.odessa3.org/collections/bess/early/link/births.txt), child field after the surname, counting index rows across all places. See Buerst, 7 October 1821, 1198710 p. 20 and Faas, 24 June 1822, 1768299-2 p. 6. Also Hess (Hoess?), Borodino, 22 January 1823, 1198710 p. 27, and Zacher, Odessa, 29 September 1826, 1768299-2 p. 10, Teplitz colonist. [Brandenburg Projekt](https://trauregister.eu/index.php), groom’s given names *Andreas Michael*, all districts, 1740–1815, Richter–Deharin, 24 August 1804. A comparison, no Isaak identification.
+[^first-sons]: Drefs, [marriages](https://www.odessa3.org/collections/bess/early/link/marriage.txt) and [births](https://www.odessa3.org/collections/bess/early/link/births.txt), 21 August 2015 editions. Search Kulm, Tarutino, Leipzig, Alt Elft, Beresina, Kloestitz, Borodino, Wittenberg, Paris, Katzbach and Neu Elft. The 33 boys came from Kloestitz (11), Alt Elft, Beresina, Borodino and Leipzig (4 each), Kulm and Tarutino (2 each), Katzbach and Wittenberg (1 each). Exact matches were Gottlieb Schock (18 October 1825, surname smudged) and Johann Gerling (3 March 1827). Christian Friedrich Bertsch (20 October 1832) and Johann Michael Kessel (4 June 1823) contain their fathers’ names.
+[^symbols]: Stumpp, [p. 702](https://stumpp.foxping.com/docs/Stumpp%20Emigration%20from%20Germany%20to%20Russia%20that%20includes%20comments.pdf#page=702), Glantz, Eva, near Gellert. Compare [Kulm deaths](../../sources/bessarabia/kulm-parish-records-1824-1885.md#deaths), Eva Glass, 17 March 1837, birthplace Neudorf, Poland, 828-14/16 p. 118 no. 39.
+[^blaka]: Bessarabiendeutscher Verein, [*Erste Kolonisten*, Kulm](https://alt.bessarabien.de/upload/kulm.pdf), Johann Isak row between Heske and Schelske. Stumpp, [p. 434](https://stumpp.foxping.com/docs/Stumpp%20Emigration%20from%20Germany%20to%20Russia%20that%20includes%20comments.pdf#page=434), Wilhelm Koth’s wife Anna Pelz. [Włocławek diocesan archive](https://archiwumwloclawek.pl/akta-dekanalne-i-parafialne/622-2/), Błaszki, *Księgi ochrzczonych* no. 2, 511101/2, copies 8014 and 81162, Latin, no index. Catalog only.
