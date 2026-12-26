@@ -16,7 +16,7 @@ Edit [family.json](../website/family-tree/data/family.json). Search the page for
 
 ## Who appears
 
-Exclude anyone born in 1930 or later unless a source documents their death. Keep uncertain recent cases out when the chart lacks a reliable birth year. An early household may have enough evidence to identify a person as historical without a precise date. Review the evidence for each spouse separately. Keep omitted people out of the JSON, including anonymous placeholders, and out of profile text.
+The current public tree ends with generation six. It omits the two seventh-generation entries who died in adolescence to protect their close relatives. Exclude anyone born in 1930 or later unless a source documents their death. Keep uncertain recent cases out when the chart lacks a reliable birth year. An early household may have enough evidence to identify a person as historical without a precise date. Review the evidence for each spouse separately. Keep omitted people out of the JSON, including anonymous placeholders, and out of profile text.
 
 The numeric part of a `c` ID points to the line in the [1952 chart transcription](../research/sources/dakota/isaak-family-tree-1952.md) as preserved in [the original revision](https://github.com/KristianWindsor/isaakstory.org/blob/dff1c2c69b42d3ec13a23697f604b2600c8bab98/research/sources/dakota/isaak-family-tree-1952.md). Keep the IDs stable if the Markdown changes. Suffixes `a` and `b` split unnamed groups, `s` and `t` indicate spouses and `r` marks a spouse added from research.
 

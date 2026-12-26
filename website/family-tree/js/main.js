@@ -302,7 +302,7 @@ function guide() {
         node('p','The chart and its handwritten additions supply the branches. A solid link can still rest on the chart alone. Profiles distinguish these links from those supported by other records. A question mark flags an uncertain reading or date.'),
         link('Read the source comparisons','https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/topics/isaak-family-tree.md'));
     section('Who is shown');
-    content.append(node('p','People born after 1929 appear only when there is evidence of their death. Recent entries with no reliable date are also omitted. A dotted link spanning two generations connects a grandchild to a grandparent when the parent is omitted.'));
+    content.append(node('p','This tree ends with Allegra’s generation. To protect relatives’ privacy, some branches end earlier. People born after 1929 appear only when there is evidence of their death. Recent entries with no reliable date are also omitted.'));
 }
 
 function setRotate(on) {

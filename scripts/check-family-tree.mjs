@@ -49,7 +49,21 @@ assert.equal(get('c207').children.length,5);
 assert.equal(get('c46').children.length,5);
 assert.equal(get('c46').children.map(p=>p.id).join(','),'c58,c117,c297,c948,c957');
 assert.equal(get('c461').children.length,0,'Do not add placeholders for undated recent descendants');
-assert.equal(tree.generations,7);
+assert.equal(tree.generations,6);
+assert.ok(!get('c761') && !get('c825'),'Keep the two seventh-generation profiles out of the public tree');
+assert.equal(get('c210').died,'April 16, 1975');
+assert.equal(years(get('c210')),'1887–1975');
+const alice=get('alice1921');
+assert.equal(alice.name,'Alice Isaak');
+assert.equal(alice.born,'May 8, 1921');
+assert.equal(alice.generation,6);
+assert.equal(alice.direct,false);
+assert.deepEqual(alice.parents.map(p=>p.id),['c210','c210r']);
+for (const parent of alice.parents) {
+    assert.deepEqual(parent.children.map(p=>p.id),['alice1921','c211']);
+}
+assert.equal(kinship(route('alice1921','c211')),'Shared parent');
+assert.equal(searchFamily(tree.people,'Alice Lamson')[0],alice);
 assert.equal(years(get('c609')),'b. 1929');
 assert.ok(!get('c430'),'The revised birth year puts this entry beyond the publication cutoff');
 assert.equal(get('c743').born,'December 24, 1928');
@@ -60,17 +74,9 @@ for (const [id,year,source] of [['c714',2003,'isaakIndex'],['c799',1975,'richter
 for (const parent of ['c631','c778']) {
     assert.deepEqual(get(parent+'s').children.map(p=>p.id),get(parent).children.map(p=>p.id));
 }
-assert.equal(route('c825','c778s')[0].role,'Grandparent');
 assert.equal(get('c464').generation,5);
 assert.equal(get('c464').mark,6);
-for (const [id,grandparent] of [['c761','c741'],['c825','c778']]) {
-    assert.equal(get(id).generation,7);
-    assert.equal(get(id).parents.length,0);
-    assert.ok(!get(grandparent).children.includes(get(id)));
-    assert.equal(route(id,grandparent)[0].role,'Grandparent');
-    assert.equal(kinship(route(grandparent,id)),'Grandparent and grandchild');
-}
-assert.equal(kinship(route('c761','c825')),'Second cousins');
+assert.equal(kinship(route('c207','alice1921')),'Grandparent and grandchild');
 for (const [id,children] of Object.entries(data.chartOrder)) {
     const arranged = get(id).children.map(p=>p.id).filter(key=>children.includes(key));
     assert.deepEqual(arranged,children);
@@ -103,6 +109,9 @@ layout(tree);
 const camera = initial;
 const viewport = {cx:640,cy:420,unit:1,radial:1};
 const lens = projection(camera,viewport);
+// At the narrowest phone layout the sisters used to project onto one dot.
+const phone = projection(camera,{cx:160,cy:270,unit:0.26,radial:0.57});
+assert.ok(Math.abs(phone.project(alice.pos).x-phone.project(get('c211').pos).x)>20);
 const copy = familyTree(data);
 layout(copy);
 for (const p of tree.people) {
@@ -116,8 +125,7 @@ for (const p of tree.people) {
     }
     assert.ok(Object.values(lens.project(p.pos)).every(Number.isFinite),p.id);
 }
-// A level orbit must preserve all seven heights, including spouses and
-// people whose parents do not appear on the public tree.
+// A level orbit must preserve each generation’s height, including spouses.
 for (const p of tree.people) {
     assert.equal(p.pos.y,levelHeight(p.generation));
     for (const child of [...p.children,...p.grandchildren]) {
@@ -183,7 +191,7 @@ for (const radial of [0.57,1,1.16]) {
 }
 const surfaces=buildSurfaces(model,tree.generations);
 const sight=sightlines(surfaces);
-const view={...allowedView(tree,7),...viewport,right:1280,top:110,bottom:710};
+const view={...allowedView(tree,tree.generations),...viewport,right:1280,top:110,bottom:710};
 assert.ok(Math.abs(tree.sectors.reduce((n,s)=>n+s.span,0)-turn)<1e-8);
 const assigned=new Set();
 for (const [i,sector] of tree.sectors.entries()) {
@@ -206,7 +214,7 @@ for (const [i,sector] of tree.sectors.entries()) {
 }
 assert.equal(assigned.size,tree.people.length-1);
 assert.equal(familyBranch(tree,get('c211')).root,get('c210'));
-assert.ok(familyBranch(tree,get('c778')).members.has(get('c825')));
+assert.ok(familyBranch(tree,get('c211')).members.has(alice));
 
 // A point behind the trunk is hidden even when there's no other label.
 assert.equal(sight.visible(lens.eye,{x:0,y:77,z:-400},view,null),false);

@@ -142,6 +142,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         if (p.screen.label<0.08) return;
         const priority = p===selected || active.has(p);
         const relative = focus.has(p);
+        const smallBranch = scope && scope.members.size<=9;
         const detail = camera.zoom*perspective;
         if (!priority && !relative && !reveal) {
             if (route || (selected && detail<4)) return;
@@ -165,19 +166,22 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         if (lastGeneration===2 && p.generation===2 && !p.partner) {
             choices.unshift([clamp(x-w/2,6,view.right-w-6), y-h-12,'above']);
         }
-        if (priority || relative || reveal || p.mass>8 || p.generation===2) {
-            for (const dy of [-h,h]) choices.push(side(left,dy),side(!left,dy));
+        if (priority || relative || smallBranch || reveal || p.mass>8 || p.generation===2) {
+            for (const dy of [-h-8,h+8]) choices.push(side(left,dy),side(!left,dy));
         }
-        if (priority) {
-            choices.push([clamp(x-w/2,8,view.right-w-8),y+11,'below']);
+        if (priority || relative || smallBranch) {
+            const centered=clamp(x-w/2,8,view.right-w-8);
+            choices.push([centered,y+11,'below'],[centered,y-h-11,'above']);
         }
         const floor = mobile && !document.querySelector('#panel').hidden ? view.bottom-2 : height-10;
-        const fits = ([l,t]) => l>=5 && l+w<=view.right-5 && t>=9 && t+h<=floor
+        const fits = ([l,t],protectFamily) => l>=5 && l+w<=view.right-5 && t>=9 && t+h<=floor
             && !view.blocks.some(b=>b.width && l<b.right+5 && l+w+5>b.left && t<b.bottom+6 && t+h+6>b.top)
             && !labelBoxes.some(b=>l<b.l+b.w+5 && l+w+5>b.l && t<b.t+b.h+4 && t+h+4>b.t)
-            && !visible.some(q=>q!==p && (q===selected || active.has(q) || used.has(q.label) || (!q.partner && q.generation===2 && !route))
+            && !visible.some(q=>q!==p && (q===selected || active.has(q) || used.has(q.label) || (!q.partner && q.generation===2 && !route)
+                || (protectFamily && (smallBranch || focus.has(q)) && q.screen.label>0.4))
                 && Math.abs(q.screen.x-l-w/2)<w/2+6 && Math.abs(q.screen.y-t-h/2)<h/2+6);
-        const place=choices.find(fits);
+        // Avoid covering a relative's pin, but keep the selected path legible on small screens.
+        const place=choices.find(box=>fits(box,true)) || (priority && choices.find(box=>fits(box,false)));
         if (!place) return;
         const [l,t,sideName]=place;
         let button=p.label;
@@ -259,7 +263,8 @@ export function scene(tree, onSelect, onBranch, onTurn) {
             s.pin=zone.pin;
             s.label=zone.label;
             visible.push(p);
-            s.rank = p===selected ? 120 : active.has(p) ? (p===tree.root ? 110 : 100) : focus.has(p) ? 80 :
+            const household = selected && (selected.children.includes(p) || selected.partners.includes(p));
+            s.rank = p===selected ? 120 : active.has(p) ? (p===tree.root ? 110 : 100) : household ? 90 : focus.has(p) ? 80 :
                 (p===tree.root ? 21 : p.generation===2 && !p.partner ? 11 : p.direct ? 9 : 0)
                 + Math.log(p.mass+1)*2 + zone.label*5 + s.depth/160 - Math.hypot(s.x-cx,s.y-cy)/200;
         }

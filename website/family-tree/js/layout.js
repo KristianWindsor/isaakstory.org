@@ -108,7 +108,10 @@ function grow(parent,angle,span,placed,random) {
             }
         }
         placed.push(p.pos);
-        grow(p,center,arc,placed,random);
+        // The last fork on the highlighted line faces the opening camera.
+        // Give siblings room across the screen even in a narrow family sector.
+        const lastFork=p.direct && p.limbs.length>1 && p.limbs.every(child=>!child.limbs.length);
+        grow(p,center,lastFork ? Math.max(arc,0.36) : arc,placed,random);
     }
 }
 
