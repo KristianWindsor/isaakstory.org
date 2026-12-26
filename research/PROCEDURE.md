@@ -159,6 +159,8 @@ Everything pushed or posted is public, including earlier commits. Keep sensitive
 
 ## 8. Chapter work
 
+For an outline, prose or an editorial review, follow the [novel guide](../docs/novel.md). A chapter research assignment alone ends with the research. If the user also requests [historical corrections](../docs/novel.md#correct-a-historical-error), distinguish a direct contradiction from a detail the sources leave open. Preserve the latter in the novel.
+
 When preparing chapter research, create or update the relevant **tracked subject dossier** using the same procedure. Preserve verified historical context, including details such as distances, prices, weather and procedures. Distinguish regional conditions from documented family experiences. Skim published chapters only for narrative context.
 
 Keep scene choices, plot ideas and other writing notes in the private, ignored `research/chapterNN-<topic>-research-dossier.md`. Open such a file only if the user names it, asks for that chapter's preparation or invokes a skill pointing to it. This grants the corresponding exception under the [root rules](../AGENTS.md#git-ignored-files-dont-read-them). Treat any historical claims there as leads. Verify them independently before recording findings in a tracked dossier. Never cite, quote or mention private notes in public work.

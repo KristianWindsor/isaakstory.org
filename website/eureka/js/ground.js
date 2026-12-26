@@ -60,6 +60,12 @@ export function paintMasks(survey, town, scale, site) {
   const main_ = survey.tracks.find((t) => t.name === 'main'), rail = (s, d) => [663 + 0.2698 * s + 0.9629 * d, 0.9629 * s - 0.2698 * d];
   for (const [w, c] of [[190, 40], [120, 45]]) line(g, [rail(-770, -105), rail(720, -105)], w, `rgb(${c},0,0)`);
   line(g, [rail(-760, 62), rail(620, 62)], 90, 'rgb(48,0,0)');
+  for (const scene of town.scenes.filter((s) => s.years.includes(year))) {
+    for (const [, x, z, bearing] of [...(scene.rigs || []), ...(scene.crowd || [])]) {
+      const a = bearing * Math.PI / 180;
+      line(g, [[x, z], [x + Math.sin(a) * 37, z - Math.cos(a) * 37]], 34, 'rgb(70,0,0)');
+    }
+  }
   for (const b of survey.buildings) {
     const poly = b.parts[0].poly, trade = !/dwelling|church|school|shed|autohouse/.test(b.kind);
     for (const p of b.parts) { line(g, [...p.poly, p.poly[0]], trade ? 30 : 34, trade ? 'rgb(58,0,0)' : 'rgb(0,72,0)'); line(g, [...p.poly, p.poly[0]], trade ? 12 : 13, trade ? 'rgb(40,0,0)' : 'rgb(16,66,0)'); }

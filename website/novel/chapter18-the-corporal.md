@@ -8,7 +8,7 @@ Eureka, South Dakota and the Western Front — 1917 to 1918
 
 The night before Albert and Ed went to register for the draft, Hanna burned the bread.
 
-She had not burned bread in twenty years. She had not burned bread since the year Anna died. She was at the stove with her back to her two grown sons, and the loaves were in the oven, and she had been standing at the stove for so long without moving that the smell of the baking had passed through done and into the next thing, and Albert at the kitchen table noticed it before she did.
+She had not burned bread in nearly twenty years. She had not burned bread since the year Anna died. She was at the stove with her back to her two grown sons, and the loaves were in the oven, and she had been standing at the stove for so long without moving that the smell of the baking had passed through done and into the next thing, and Albert at the kitchen table noticed it before she did.
 
 "*Mutter.*"
 
@@ -189,6 +189,8 @@ David closed his eyes.
 He died on the morning of the twenty-first of December, 1917. Albert had been at Camp Funston for three months. Hanna sat beside the bed with David's hand in hers, and after his breathing had stopped she stayed there for a long time, and then she went downstairs and wrote a letter to her son about the weather and about the store and about the snow that had come early that year, and she did not mention David, because Albert was at Camp Funston and was about to be sent to France, and a son about to be sent to France did not need to know that his father had died.
 
 She would write to Albert every few weeks for the next year and she would not mention David in any of those letters. She read Psalm 91 every night for both of them — the same Psalm she had told Albert to read, the same words about the shadow of the Almighty and the terror by night — and she folded each of Albert's letters into the wooden box on her bedside table where she kept them, and she lived through the war one letter at a time and one Psalm at a time, and she did not tell her son.
+
+Word reached Albert all the same. The army gave him leave for the funeral. On New Year's Day he set out again for Camp Funston.
 
 ---
 
@@ -382,7 +384,7 @@ The armistice happened in the middle of his fifth week. The guns had been audibl
 
 The men in the tent heard it. One by one they turned their heads toward the canvas wall. Nobody said anything. A young English nurse came in through the entrance flap a minute later and she was crying, and she said, in English, *it's over, they've signed it, it's over*, and the men in the tent did not respond. Some of them closed their eyes. One of them, in a cot at the far end, said the word *Mutter* very quietly. Albert lay on his cot and listened to the silence outside the tent and thought it was the loudest silence he had ever heard.
 
-He did not yet know that his father had been dead for almost a year.
+He had known for almost a year that his father was dead.
 
 ---
 
@@ -412,7 +414,7 @@ She opened the letter. She read it through once silently, the way she read Engli
 
 *Your brother,*
 
-*Edmund*
+*Edward*
 
 Madame Levert folded the letter and laid it on the cot beside Albert's bandaged hand.
 

@@ -58,6 +58,10 @@ export class Controls extends EventTarget {
     const p = this.touches.get(e.pointerId);
     if (!p) { if (e.pointerType === 'mouse') this.say('hover', { x: e.clientX, y: e.clientY }); return; }
     const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY; p.moved += Math.abs(dx) + Math.abs(dy);
+    if (this.riding) {
+      if (this.touches.size === 1) this.riding.drag(dx, dy);
+      return;
+    }
     if (this.touches.size === 1) {
       if (p.moved < (p.type === 'mouse' ? 4 : 9)) return;
       if (this.walking) { this.goal.yaw += dx * 0.0042; this.lookGoal = clamp(this.lookGoal + dy * 0.0036, -1.1, 1.2); }
@@ -93,7 +97,10 @@ export class Controls extends EventTarget {
     if (p.moved < (p.type === 'mouse' ? 4 : 9) && performance.now() - p.t < 700 && !p.turn) this.say('tap', { x: e.clientX, y: e.clientY, type: p.type });
     if (!this.last || performance.now() - this.last > 60 || p.turn) this.slide.x = this.slide.z = 0;
   }
-  wheel(e) { this.stop(); const s = e.deltaMode === 1 ? 18 : 1, k = Math.exp(clamp(e.deltaY * s, -140, 140) * (e.ctrlKey ? 0.009 : 0.0021)); if (this.walking) { if (k > 1) this.wound = (this.wound || 0) + Math.log(k); else this.advance = Math.min(60, (this.advance || 0) - Math.log(k) * 70); if (this.wound > 0.32) { this.wound = 0; this.rise(); } return; } this.zoom(k, e.clientX, e.clientY); this.say('moved'); }
+  wheel(e) {
+    if (this.riding) return;
+    this.stop(); const s = e.deltaMode === 1 ? 18 : 1, k = Math.exp(clamp(e.deltaY * s, -140, 140) * (e.ctrlKey ? 0.009 : 0.0021)); if (this.walking) { if (k > 1) this.wound = (this.wound || 0) + Math.log(k); else this.advance = Math.min(60, (this.advance || 0) - Math.log(k) * 70); if (this.wound > 0.32) { this.wound = 0; this.rise(); } return; } this.zoom(k, e.clientX, e.clientY); this.say('moved');
+  }
   /** Zoom toward the point under the pointer. */
   zoom(k, cx, cy, now = false) {
     const g = this.goal, was = g.dist; if (!this.map && k < 1 && was <= LOW * 1.02) { if (!now || k < 0.985) this.land(cx, cy); return; }

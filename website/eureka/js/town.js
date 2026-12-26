@@ -10,21 +10,39 @@ export class Town extends THREE.Group {
   constructor(survey, town, terrain, skins) {
     super();
     const ground = (x, z) => terrain.height(x, z), n = survey.buildings.length, cells = new Map(), signs = new Signs();
+    for (const b of survey.buildings) b.year = survey.year;
     this.survey = survey; this.year = survey.year; this.state = stateTexture(n);
     const mesher = (x, z) => { const k = Math.floor((x + 2000) / 700) * 100 + Math.floor((z + 2000) / 700); if (!cells.has(k)) cells.set(k, new Mesher(40000)); return cells.get(k); };
     const builder = new Builder(null, survey, ground, signs, town.looks); builder.streets = town.streets.filter((s) => s.since <= survey.year).flatMap((s) => s.lines.map((line) => ({ line })));
+    // Preserve the contiguous vertex range of each building in the batch.
+    this.ranges = [];
     survey.buildings.forEach((b, i) => {
       const [x, z] = centroid(b.parts[0].poly); builder.m = mesher(x, z); builder.m.id = i + 1; builder.index = i;
+      const start = builder.m.n, firstIndex = builder.m.m;
       try { builder.raise(b); } catch (e) { console.error('Could not raise', b.id, e); }
+      this.ranges.push({ cell: builder.m, start, count: builder.m.n - start, firstIndex, indices: builder.m.m - firstIndex });
       const top = Math.max(...b.parts.map((p) => (p.porch ? 9 : wallHeight(b, p)))) + (b.tower ? b.tower.top - b.eaves : 7);
       this.state.image.data[(i + 1) * 4 + 3] = ground(x, z) - 1; b.spot = { x, z, y: ground(x, z), top };
     });
     // Low orbits must clear tall elevator heads as well as ordinary rooflines.
     for (const item of builder.site.items) item.top = survey.buildings[item.index].spot.top;
-    const extra = new Mesher(60000); works(extra, survey, ground, builder.site); cells.set('works', extra);
-    signs.texture.needsUpdate = true; this.state.needsUpdate = true; this.site = builder.site; this.smoke = builder.smoke;
+    const extra = new Mesher(60000); works(extra, survey, ground, builder.site, town.looks); cells.set('works', extra);
+    signs.texture.needsUpdate = true; this.state.needsUpdate = true; this.site = builder.site; this.smoke = builder.smoke; this.levels = builder.levels;
     this.material = new TownMaterial(skins, this.state, signs.texture); this.depth = depthMaterial(this.state); this.triangles = 0;
-    for (const m of cells.values()) { if (!m.m) continue; const mesh = new THREE.Mesh(m.geometry(), this.material); mesh.customDepthMaterial = this.depth; mesh.castShadow = mesh.receiveShadow = true; mesh.geometry.computeBoundingSphere(); this.triangles += m.m / 3; this.add(mesh); }
+    for (const m of cells.values()) {
+      if (!m.m) continue;
+      const mesh = new THREE.Mesh(m.geometry(), this.material);
+      mesh.customDepthMaterial = this.depth;
+      mesh.castShadow = mesh.receiveShadow = true;
+      mesh.geometry.computeBoundingSphere();
+      this.triangles += m.m / 3;
+      this.add(mesh);
+      m.mesh = mesh;
+    }
+    for (const range of this.ranges) {
+      range.mesh = range.cell.mesh;
+      delete range.cell;
+    }
   }
   set(i, key, value) { const d = this.state.image.data, k = (i + 1) * 4 + { rise: 0, glow: 1, fade: 2 }[key]; if (d[k] !== value) { d[k] = value; this.state.needsUpdate = true; } }
   /** First building hit by a ray; tested against the mapped plans, not the triangles. */
@@ -34,7 +52,7 @@ export class Town extends THREE.Group {
       const b = this.survey.buildings[q.index], y0 = b.spot.y - 1, tall = q.part.porch ? 9 : wallHeight(b, q.part) + 4, y1 = b.spot.y + (b.tower && q.part === b.parts[0] ? b.tower.top : tall), [x0, z0, x1, z1] = q.box;
       let t0 = 0, t1 = 1e9; for (const [a, v, lo, hi] of [[o.x, d.x, x0, x1], [o.y, d.y, y0, y1], [o.z, d.z, z0, z1]]) { if (Math.abs(v) < 1e-9) { if (a < lo || a > hi) return; continue; } let p = (lo - a) / v, r = (hi - a) / v; if (p > r) [p, r] = [r, p]; t0 = Math.max(t0, p); t1 = Math.min(t1, r); if (t0 > t1) return; }
       if (best && t0 > best.t) return;
-      for (let i = 0; i <= 12; i++) { const t = t0 + ((t1 - t0) * i) / 12; if (inside(q.poly, o.x + d.x * t, o.z + d.z * t)) { if (!best || t < best.t) best = { t, index: q.index }; return; } }
+      for (let i = 0; i <= 12; i++) { const t = t0 + ((t1 - t0) * i) / 12; if (inside(q.poly, o.x + d.x * t, o.z + d.z * t)) { if (!best || t < best.t) best = { t, index: q.index, part: q.part }; return; } }
     });
     return best;
   }

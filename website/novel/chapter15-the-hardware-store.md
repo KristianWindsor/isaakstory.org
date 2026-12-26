@@ -8,7 +8,7 @@ Eureka, South Dakota — 1892 to 1899
 
 David came to his father in February of 1892, in the dead of a Mercer County winter, with a proposition.
 
-He drove the mile from his own claim to Gottlieb's in a wagon that should have been a sled, because the snow was old and packed and the runners would have caught on the bare patches. Hanna was with him. They had left Josephine and Albert and the new baby, Edward, with one of the Schulz girls for the afternoon, because what David had to say to his father was not going to be said in front of children.
+He drove the mile from his own claim to Gottlieb's in a wagon that should have been a sled, because the snow was old and packed and the runners would have caught on the bare patches. Hanna was with him. They had left Josephine and Albert and the baby, Edward, with one of the Schulz girls for the afternoon, because what David had to say to his father was not going to be said in front of children.
 
 They sat at Gottlieb's kitchen table. Louisa poured coffee and then sat down at the end of the table without saying anything, which was Louisa's way of indicating that she intended to listen to every word and that she would speak when she had decided what she wanted to say.
 
@@ -60,7 +60,7 @@ Gottlieb was quiet for a long moment.
 
 David looked at Hanna. Hanna had not said a word during the entire conversation, which was unusual enough that even Gottlieb had noticed.
 
-"My wife," David said, "told me in 1886 that the next house we lived in would be a house in a town. She has been waiting six years."
+"My wife," David said, "told me in 1886 that the next house we lived in would be a house in a town."
 
 Hanna allowed herself a small dry smile.
 
@@ -100,7 +100,7 @@ Behind them, Louisa kept stacking the plates.
 
 Albert was seven years old when he counted his first wrong change.
 
-It was a morning in the spring of 1894, two years after the family had moved to Eureka. The hardware store stood on the main street between the grain elevator and the land office, and the bell above the door rang from seven in the morning until six at night, all day, every day, except Sundays and the high holidays. The store smelled like metal and oil and fresh sawdust from the lumber stacked against the back wall, and the shelves were stacked with nails and hinges and rope and chain and plowshares and axe heads and saw blades and stove parts and the hundred other small iron necessities that held a prairie life together.
+It was a morning in the spring of 1894, two years after Gottlieb and Louisa had moved to Eureka. The hardware store stood on the main street between the grain elevator and the land office, and the bell above the door rang from seven in the morning until six at night, all day, every day, except Sundays and the high holidays. The store smelled like metal and oil and fresh sawdust from the lumber stacked against the back wall, and the shelves were stacked with nails and hinges and rope and chain and plowshares and axe heads and saw blades and stove parts and the hundred other small iron necessities that held a prairie life together.
 
 Albert had grown up behind the counter the way other boys grew up behind a plow. He swept floors. He stacked shelves. He restocked the small wooden bins of nails when they got low — six-penny in this bin, eight-penny in this bin, ten-penny in this bin — and he had learned the difference between a horseshoe nail and a roofing nail before he had learned to read English. His father had let him handle the cash drawer for the first time on his seventh birthday, with the solemn understanding that handling the drawer was a privilege, not a right, and that if he made a mistake he was to tell his mother immediately.
 
@@ -128,7 +128,7 @@ He thought about it for a long time afterward — whether to correct it, whether
 
 So David said nothing.
 
-Years later, when Albert was grown — when he was twenty and clerking for his father at the same counter, then twenty-two and about to ship out to France in a uniform — he would sometimes remember the morning of the wrong nickel. He never knew, until much later, that he had gotten the change wrong. By then Mueller had been dead for ten years and David had never mentioned it once, and the only reason Albert ever found out was that he was going through his father's old account books in the attic of the store and saw, in David's careful hand on a slip from April of 1894, the figures *43¢ paid 50¢ change due 7¢* with a small notation beside it: *boy gave 5. Mueller said nothing. Let it stand.*
+Years later, when Albert was grown — when he was twenty and clerking for his father at the same counter, then thirty and about to ship out to France in a uniform — he would sometimes remember the morning of the wrong nickel. He never knew, until much later, that he had gotten the change wrong. By then Mueller had been dead for ten years and David had never mentioned it once, and the only reason Albert ever found out was that he was going through his father's old account books in the attic of the store and saw, in David's careful hand on a slip from June of 1894, the figures *43¢ paid 50¢ change due 7¢* with a small notation beside it: *boy gave 5. Mueller said nothing. Let it stand.*
 
 He understood then. He sat in the attic with the ledger in his lap for a long time, and he understood.
 
@@ -222,7 +222,7 @@ Hanna listened to all of it without changing her expression. Then she said:
 
 "What is your share when it dissolves?"
 
-"My share is nothing. Mewing and Solomon will each get back a few notes receivable and a small portion of their original investment. I am the senior partner and I am the one who put in the most capital and I am the one who is going to walk away with the loss. That is how it falls. I am not arguing about it."
+"My share is nothing. Sailer and Solomon will each get back a few notes receivable and a small portion of their original investment. I am the senior partner and I am the one who put in the most capital and I am the one who is going to walk away with the loss. That is how it falls. I am not arguing about it."
 
 "You should argue about it."
 

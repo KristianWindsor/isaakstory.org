@@ -1,0 +1,72 @@
+{
+  "about": "Each pose is a reconstruction. Position is [feet east, feet south, camera height above grade] from Main and Second. Bearing is clockwise from north, pitch positive up, fov vertical, shift the fractional height of the optical center in the uncropped scan. Stand is the height of the floor or roof under the tripod, on the building named by stand_on. Boards is the compass direction of planks laid level on a sloping roof. Overlook is where a visitor hovers to find the photographer, in feet ahead, right and up from the lens, and the point on the ground to look toward, in feet ahead and right. Narrow does the same for a phone held upright. Survey dates are comparison choices.",
+  "views": [
+    {
+      "id": "hardware", "place": "store", "years": [1893, 1898, 1904],
+      "title": "Mewing & Isaak Hardware", "date": "Early 1890s", "match": "Corner identified",
+      "src": "/img/photos/1892-eureka-hardware-store.jpg", "credit": "Eureka Pioneer Museum · 70", "source": "photo-store",
+      "alt": "The two-storey store with a tall name panel above the windows and the outside staircase on the right.",
+      "text": "At Main and Second, match the two pairs of upstairs windows, then follow the steps up the east wall. The mount credits Henry Straub with building the stair. The worn date above the names could be 1892 or 1893. Someone later wrote “D Isaak” in blue below the man in the doorway and “Mewing” below the one in a bow tie. Faces and colors in the model are imagined.",
+      "position": [4.7, -14.4, 5.22], "bearing": 316.89, "pitch": -0.51, "roll": -1.02, "fov": 48.16, "center": 0.455, "shift": 0.751,
+      "print": [0.052, 0.185, 0.917, 0.766]
+    },
+    {
+      "id": "interior", "place": "store", "years": [1893, 1898, 1904],
+      "title": "Inside the hardware store", "date": "Undated photograph", "match": "Room inferred",
+      "src": "/eureka/archive/p26-hardware-interior.jpg", "credit": "Eureka Pioneer Museum · 328", "source": "eureka-views",
+      "alt": "A long counter at left, many small drawers, hanging lamps and chairs stacked among the goods at right.",
+      "text": "A blue arrow marks the man in the pale suit as Mewing. “David Isaak” is written below the man behind the counter. Imagine standing just inside the front door, looking toward the alley. The drawers, glass counter, chair, suspended lamps and the group in the aisle come from this photograph. The aisle widths, spacing and camera position are estimates.",
+      "position": [-45.45, -57.6, 6.35], "bearing": 0, "pitch": 0, "fov": 74, "shift": 0.47,
+      "print": [0.102, 0.174, 0.802, 0.6], "inside": true, "stand": 0.89, "stand_on": "main-310"
+    },
+    {
+      "id": "wheat", "place": "wheat", "building": "market-207-half", "years": [1893],
+      "title": "Wagons at the wheat market", "date": "1892", "match": "Probable railway yard",
+      "src": "/img/photos/1892-eureka-wheat-market.jpg", "credit": "Eureka Pioneer Museum · 768", "source": "photo-market",
+      "alt": "An elevated view over wagons and grain sacks toward a large building under scaffolding.",
+      "text": "Look at the timbers under the granary, left of center. The next year’s map marks a granary on posts behind Market Street. The view, with City Hall under scaffolding, fits best from the roof of Jno. Ell & Co.’s elevator, but no record confirms it. The planks up there are imagined. The nearer wagons and people follow the photograph. The crowd beyond is approximate.",
+      "position": [720.8, 458.8, 48.49], "bearing": 322.89, "pitch": -13.33, "roll": -4.73, "fov": 30.14, "center": 0.501, "shift": 0.523, "elevated": true, "stand": 43.3, "boards": 344.3, "stand_on": "f6-elevator-1", "overlook": { "from": [-55, 78, 24], "toward": [133, -76], "narrow": { "from": [-104, 100, 40], "toward": [133, -75] } },
+      "print": [0.038, 0.014, 0.919, 0.958]
+    },
+    {
+      "id": "rail", "place": "depot", "years": [1898, 1904],
+      "title": "Along the elevator row", "date": "Published February 1900", "match": "Tentative direction",
+      "src": "/eureka/archive/p425-grain-warehouses.jpg", "credit": "The Northwestern Miller · p. 425", "source": "miller-1900",
+      "alt": "Freight cars, switches and a row of gabled grain buildings with taller elevators behind them.",
+      "text": "The long row on the left and isolated elevator on the right suggest a view northwest along the railway. Compare the sidings and the sequence of roof heights. One elevator in the row looks about 70 feet tall. The 1893 map marks 75 feet there and the 1898 map 32, so the picture may be older than the 1898 survey. The caption gives no camera position or exposure date.",
+      "position": [917.2, 901.0, 7.99], "bearing": 333.5, "pitch": 2.18, "roll": -1.18, "fov": 23.93, "center": 0.514, "shift": 0.645
+    },
+    {
+      "id": "college", "place": "college", "years": [1913, 1921],
+      "title": "Eureka Lutheran College", "date": "Undated postcard", "match": "Façade identified",
+      "src": "/eureka/archive/p33-lutheran-college.jpg", "credit": "CardCow · 415650", "source": "college-card",
+      "alt": "A color postcard of the long college front with two stairways, dormers and a pointed cupola.",
+      "text": "Look northeast from the campus lawn. The two flights of steps flank the projecting center of the west front. The third level is tucked into the roof. A separate newspaper picture shows the cupola in 1920. The map places the campus in an inset.",
+      "position": [1082.1, -1057.8, 4.55], "bearing": 71.57, "pitch": -1.42, "roll": -2.34, "fov": 29.88, "center": 0.664, "shift": 0.734
+    },
+    {
+      "id": "variety", "place": "store", "years": [1921],
+      "title": "The variety store", "date": "Undated photograph", "match": "Corner identified",
+      "src": "/eureka/archive/p35-variety-store.jpg", "credit": "Isaak family reference collection · photographer unknown", "source": "eureka-views",
+      "alt": "A wide awning across two storefronts, an outside staircase, poles on the roof and a suspended lamp.",
+      "text": "From across Main the big name panel is gone. The east stair remains, and a canopy shelters both storefronts. Notice the poles rising above the roof. The photograph alone cannot tell us when the changes were made or what the wires carried.",
+      "position": [22.1, 30.7, 5.67], "bearing": 323.28, "pitch": 25.09, "roll": 0.26, "fov": 43.57, "center": 0.468, "shift": 0.15
+    },
+    {
+      "id": "main", "place": "store", "years": [1921],
+      "title": "East along Main Street", "date": "Undated postcard", "match": "Street identified",
+      "src": "/eureka/archive/p31-main-street.jpg", "credit": "CardCow · 434083", "source": "main-card",
+      "alt": "The side of the Isaak awning at left and a view down the broad business street lined by shops.",
+      "text": "The edge of the awning gives away the location. Put the store on the left and follow the street east toward the railroad. The angle and distance are estimates. Other shops may have changed between the survey and the picture.",
+      "position": [-186.1, 3.7, 5.41], "bearing": 80.99, "pitch": -2.12, "roll": 1.16, "fov": 25.46, "center": 0.499, "shift": 0.633
+    },
+    {
+      "id": "hunters", "place": "store", "years": [1921],
+      "title": "The sign behind the hunters", "date": "Undated postcard", "match": "Awning identified",
+      "src": "/img/photos/1900s-eureka-duck-hunt.jpg", "credit": "IsaakStory photo gallery · original owner unknown", "source": "gallery",
+      "alt": "Two men and a touring car hung with ducks. Isaak’s store sign is visible above the car at left.",
+      "text": "Look past the hunting party. The white letters on the west end of the canopy identify the five-and-ten-cent store. This view is much closer to the sidewalk than the Main Street postcard. The two hunters, the car and the ducks stand where the postcard shows them. We don’t know who the men were. Faces and colors are imagined.",
+      "position": [-145.5, -37.0, 5.07], "bearing": 90.11, "pitch": -1.75, "roll": -2.62, "fov": 29.75, "center": 0.451, "shift": 0.375
+    }
+  ]
+}

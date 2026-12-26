@@ -138,7 +138,7 @@ He left Antonie's in the autumn of 1906 and went back to David and Hanna's for t
 
 He went to Solomon's in the summer of 1907. He went to David's for the winter. He went to Magdalena's in the spring of 1908. He went to Antonie's in the autumn of 1908. He went to David's for the winter of 1908 and 1909.
 
-The years began to telescope. He could not always remember, in the third week of a stay at one of his children's houses, which year it was or how long he had been there. The grandchildren grew. The babies he had held at one visit were walking at the next and reading at the one after. Hanna's youngest, Marie, had been an infant when Gottlieb first arrived at David's in November of 1905, and by the winter of 1910 she was five years old and she would climb into his lap in the rocking chair by the stove and ask him to tell her about the camel.
+The years began to telescope. He could not always remember, in the third week of a stay at one of his children's houses, which year it was or how long he had been there. The grandchildren grew. The babies he had held at one visit were walking at the next and reading at the one after. Marie had been an infant when Gottlieb first arrived at David's in November of 1905, and by the winter of 1910 she was five years old and she would climb into his lap in the rocking chair by the stove and ask him to tell her about the camel.
 
 "What camel, *Großvater*?"
 
