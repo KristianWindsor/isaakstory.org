@@ -1,4 +1,9 @@
-import {randomSequence} from './layout.js';
+function randomSequence(seed) {
+    return () => {
+        seed = (Math.imul(seed,1664525)+1013904223) >>> 0;
+        return seed / 4294967296;
+    };
+}
 
 // Paint the deep field once per resize. Only the nearby stars and the family
 // move with the camera. The background never adds relationship lines.

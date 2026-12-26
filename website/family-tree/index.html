@@ -19,19 +19,24 @@
     <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
     <symbol id="orbit" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="5" ry="10" transform="rotate(45 12 12)"/><ellipse cx="12" cy="12" rx="5" ry="10" transform="rotate(-45 12 12)"/></symbol>
     <symbol id="resetView" viewBox="0 0 24 24"><path d="M4 4v6h6M4.5 10a8 8 0 1 1 .7 6"/></symbol>
-    <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0C13.7 10 14 10.5 24 12 14 13.5 13.7 14 12 24 10.3 14 10 13.5 0 12 10 10.5 10.3 10 12 0"/></symbol>
 </svg>
 <main>
     <div id="scene" tabindex="0" role="region" aria-label="Interactive family tree. Use arrow keys to pan, Shift and arrows to rotate, plus and minus to zoom, and slash to search.">
         <canvas aria-hidden="true"></canvas>
         <div id="labels"></div>
-        <span id="fork" hidden>Possible fathers</span>
+        <span id="fork" hidden>Karl’s possible fathers</span>
     </div>
     <header>
         <div class="brand">
             <a href="/"><svg><use href="#arrow"/></svg>IsaakStory.org</a>
             <h1>Isaak Family Tree</h1>
-            <p id="count"></p>
+            <details id="generations">
+                <summary id="count" title="Choose how many generations to show">Generations</summary>
+                <div class="generationPicker">
+                    <span>Show through generation</span>
+                    <div id="levels" role="group" aria-label="Last generation shown"></div>
+                </div>
+            </details>
         </div>
         <nav aria-label="Explore the tree">
             <button type="button" id="search" aria-label="Search family" title="Search family (/)"><svg><use href="#glass"/></svg><span>Search family</span><kbd>/</kbd></button>

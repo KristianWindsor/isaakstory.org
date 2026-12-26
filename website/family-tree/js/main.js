@@ -1,10 +1,10 @@
-import {familyTree, connection, kinship, searchFamily, withFamilyCopy, years} from './family.js';
+import {familyTree, connection, kinship, searchFamily, years} from './family.js';
 import {scene} from './scene.js';
 
 const $ = id => document.getElementById(id);
 const panel = $('panel'), content = $('content');
 const compact = matchMedia('(max-width: 700px)');
-let original, tree, view, first, current, history = [], rotating = false;
+let tree, view, first, current, lastGeneration, history = [], rotating = false;
 
 function node(tag, text, className) {
     const el = document.createElement(tag);
@@ -27,6 +27,7 @@ function link(text,url) {
 }
 
 function openPanel(title) {
+    $('generations').open = false;
     panel.hidden = false;
     document.body.classList.add('open');
     $('panelTitle').textContent = title;
@@ -48,6 +49,7 @@ function context(p) {
     const parent = p.parents[0];
     const spouse = p.partners[0];
     const relation = p.alternative ? 'Possible fathers — '+p.parents.map(a=>a.name).join(' or ')
+        : p.grandparents.length ? 'Grandchild of '+p.grandparents[0].name
         : parent ? (p.link==='possible' ? 'Possible child of ' : 'Child of ')+parent.name
         : spouse ? 'Spouse of '+spouse.name : p.birthplace;
     return [years(p),relation,p.id.toUpperCase()].filter(Boolean).join(' · ');
@@ -113,11 +115,14 @@ function search(type, from, query='') {
             }
         }
         more();
-        if (!matches.length) results.append(node('p','Try a shorter name, a different spelling or an entry number. Some names are private.'));
+        if (!matches.length) results.append(node('p','Try a shorter name, a different spelling or an entry number. People born after 1929 are omitted unless their death is documented.'));
     }
     field.oninput = render;
     field.onkeydown = e=>{
-        if (e.key==='Enter' && !e.isComposing) results.querySelector('button')?.click();
+        if (e.key==='Enter' && !e.isComposing) {
+            e.preventDefault();
+            results.querySelector('button')?.click();
+        }
         if (e.key==='ArrowDown') {
             e.preventDefault();
             results.querySelector('button')?.focus();
@@ -130,12 +135,12 @@ function search(type, from, query='') {
 const photos = {
     store: ['1892-eureka-hardware-store','David’s hardware store, Eureka, 1892. The handwritten D. Isaak marks the man at the left.'],
     band: ['1922-eureka-band','Albert sits at the far left of the front row in the Eureka City Band, 1922.'],
-    allegra: ['1955-jack-allegra-mike-mcbirney','Allegra at the Luther League convention in Texas, 1955.'],
-    jack: ['1955-jack-allegra-mike-mcbirney','Jack at the Luther League convention in Texas, 1955.']
+    allegra: ['1930-allegra-roesch-grandparents','Allegra with her Roesch grandparents near Eureka, 1930.']
 };
 
 function profile(p) {
     openPanel('Generation '+p.generation+'  ·  '+p.id.toUpperCase());
+    if (p.generation>lastGeneration) showThrough(p.generation);
     view.focusOn(p);
     if (p.photo) {
         const [file,desc] = photos[p.photo];
@@ -155,16 +160,13 @@ function profile(p) {
             content.append(fact);
         }
     }
-    if (p.private) {
-        content.append(node('p','This entry may refer to a living person. The chart position is preserved without identifying details.'),
-            button('Open a family copy',()=>{guide();content.scrollTop=content.scrollHeight;},'action'));
-    }
     if (p.bio) content.append(node('p',p.bio));
     if (p.note) content.append(node('p',p.note,'note'));
     if (p.mark) content.append(node('p','The chart marks generation '+p.mark+'. Following the connecting lines gives generation '+p.generation+'.','note'));
     if (p.portrait) content.append(link('See the family photographs on NDGenWeb',p.portrait));
     content.append(button('Find connection to…',()=>navigate({type:'pair',p}),'action'));
-    for (const [role,title] of [['Parent',p.alternative ? 'Possible fathers' : 'Parents'],['Partner','Spouses'],['Child','Children']]) {
+    for (const [role,title] of [['Parent',p.alternative ? 'Possible fathers' : 'Parents'],['Partner','Spouses'],['Child','Children'],
+        ['Grandparent','Grandparents · parent omitted'],['Grandchild','Grandchildren · parent omitted']]) {
         const relatives = p.edges.filter(s=>s.role===role);
         if (!relatives.length) continue;
         section(title);
@@ -190,13 +192,10 @@ function profile(p) {
         const {title,url} = tree.sources[key];
         content.append(url ? link(title,url) : node('p',title));
     }
-    if (p.reading) {
-        section('From your family copy');
-        content.append(node('p',p.reading));
-    }
 }
 
 function evidence(edge) {
+    if (edge.kind==='gap') return 'Parent omitted';
     return edge.status==='possible' ? 'Uncertain' : edge.status==='record' ? 'Record supported' : 'Family chart';
 }
 function showPath(a,b,revisit=false) {
@@ -207,6 +206,8 @@ function showPath(a,b,revisit=false) {
     first = null;
     openPanel('Family connection');
     const steps = connection(a,b);
+    const highest = Math.max(a.generation,b.generation,...(steps || []).map(s=>s.person.generation));
+    if (highest>lastGeneration) showThrough(highest);
     content.append(node('h2',a.name+' → '+b.name,'person'));
     if (!steps) {
         content.append(node('p','No supported route joins these entries. It would require treating both candidates for the same father as parents together.','note'));
@@ -223,7 +224,7 @@ function showPath(a,b,revisit=false) {
     content.append(row(a,years(a) || 'Starting person',()=>choose(a)));
     for (const {person,edge,role} of steps || []) {
         const direction = role==='Partner' ? 'Spouse' : role;
-        const previous = role==='Parent' ? edge.b : role==='Child' ? edge.a : edge.a===person ? edge.b : edge.a;
+        const previous = edge.a===person ? edge.b : edge.a;
         content.append(row(person,direction+' of '+previous.name+' · '+evidence(edge),()=>choose(person),edge.status==='possible' ? 'possible' : ''));
     }
     if (!steps) content.append(row(b,context(b),()=>choose(b)));
@@ -235,30 +236,16 @@ function guide() {
     first = current = null;
     openPanel('About this tree');
     content.append(node('h2','Following Allegra’s line','person'),
-        node('p','Select a star to meet someone. Zoom closer for more names, or search for a person and follow their relatives. Find connection traces a route between two people.'),
+        node('p','Start at the base. Each star is a person. Follow a branch upward to the next generation. Select the count under the title to grow the tree one generation at a time.'),
+        node('p','Select a star to meet someone. Zoom closer for more names or search the entire tree. Find connection traces the path between two people.'),
         node('p','Drag to pan. Pinch or scroll to zoom. Turn on the orbit button and drag to rotate. On a keyboard, use the arrow keys, Shift to rotate, + and − to zoom and Home to start over.'));
     section('Reading the lines');
     content.append(node('p','Gold follows Allegra’s ancestry. Blue branches lead to other relatives. Lilac lines join spouses. The highlighted route between two people is mint green.'),
         node('p','Dashed lines mark uncertain links. Richard A. Isaak’s 1952 chart names Johann Michel as Karl’s father. Research favors Andreas. No known record settles the question.','note'),
         node('p','The chart and its handwritten additions supply the branches. A solid link can still rest on the chart alone. Profiles distinguish these links from those supported by other records. A question mark flags an uncertain reading or date.'),
         link('Read the source comparisons','https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/topics/isaak-family-tree.md'));
-    section('Family copy');
-    content.append(node('p','Some names are private. If you have the original Markdown transcription, you can reveal entries in this tab. The file stays on your device. Reload to clear it.'));
-    const file = node('input');
-    file.type = 'file';
-    file.accept = '.md,text/markdown';
-    file.setAttribute('aria-label','Open family transcription');
-    const feedback = node('p');
-    feedback.setAttribute('role','alert');
-    file.onchange = async ()=>{
-        if (!file.files.length) return;
-        try {
-            const data = withFamilyCopy(original,await file.files[0].text());
-            start(data,true);
-            close();
-        } catch (error) {feedback.textContent = error.message;}
-    };
-    content.append(file,feedback);
+    section('Who is shown');
+    content.append(node('p','People born after 1929 appear only when there is evidence of their death. Recent entries with no reliable date are also omitted. A dotted link spanning two generations connects a grandchild to a grandparent when the parent is omitted.'));
 }
 
 function setRotate(on) {
@@ -270,23 +257,40 @@ function setRotate(on) {
 }
 function reset() {
     close();
+    $('generations').open = false;
+    showThrough(tree.generations);
     setRotate(false);
     view.reset();
 }
-function start(data,local=false) {
-    view?.destroy();
+function showThrough(generation) {
+    lastGeneration = generation;
+    view.limit(generation);
+    const count = tree.people.filter(p=>p.generation<=generation).length;
+    $('count').textContent = count+' people  ·  '+generation+(generation===1 ? ' generation' : ' generations');
+    Array.from($('levels').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i+1===generation)));
+}
+
+function start(data) {
     tree = familyTree(data);
     view = scene(tree,choose);
-    const generations = Math.max(...tree.people.map(p=>p.generation));
-    $('count').textContent = tree.people.length+' entries  ·  '+generations+' generations'+(local ? '  ·  Local copy' : '');
+    for (let g=1;g<=tree.generations;g++) {
+        const level = button(String(g),()=>{
+            if (!panel.hidden) close();
+            showThrough(g);
+            view.reset();
+        });
+        level.setAttribute('aria-label','Through generation '+g);
+        $('levels').append(level);
+    }
+    $('generations').ontoggle = ()=>view.redraw();
+    showThrough(tree.generations);
     setRotate(false);
 }
 
 try {
     const response = await fetch('./data/family.json');
     if (!response.ok) throw new Error('Chart unavailable');
-    original = await response.json();
-    start(original);
+    start(await response.json());
     $('status').hidden = true;
 } catch (error) {
     $('status').textContent = 'The tree could not load. Reload the page to try again.';
@@ -302,8 +306,15 @@ $('out').onclick = ()=>view.zoom(1/1.45);
 $('rotate').onclick = ()=>setRotate(!rotating);
 $('reset').onclick = reset;
 compact.addEventListener('change',()=>setRotate(rotating));
+document.addEventListener('pointerdown',e=>{
+    if (!e.target.closest('#generations')) $('generations').open = false;
+});
 document.addEventListener('keydown',e=>{
-    if (e.key==='Escape') {close();return;}
+    if (e.key==='Escape') {
+        if ($('generations').open) $('generations').open = false;
+        else close();
+        return;
+    }
     if (e.target.tagName==='INPUT' || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key==='/') {e.preventDefault();$('search').click();}
     if (e.key==='Home') reset();

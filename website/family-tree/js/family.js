@@ -2,7 +2,7 @@
 export function familyTree(data) {
     const byId = new Map(data.people.map(row => [row.id, {
         ...row, parents: [], children: [], partners: [], edges: [],
-        name: row.name || 'Private · ' + row.id.slice(1),
+        grandparents: [], grandchildren: [],
         direct: data.line.includes(row.id)
     }]));
     const people = [...byId.values()];
@@ -11,11 +11,16 @@ export function familyTree(data) {
     function link(a, b, kind, status) {
         const edge = {a, b, kind, status, direct: b.direct && (a.direct || a.candidate)};
         edges.push(edge);
-        a.edges.push({person: b, edge, role: kind === 'partner' ? 'Partner' : 'Child'});
-        b.edges.push({person: a, edge, role: kind === 'partner' ? 'Partner' : 'Parent'});
+        const [down,up] = kind === 'partner' ? ['Partner','Partner'] :
+            kind === 'gap' ? ['Grandchild','Grandparent'] : ['Child','Parent'];
+        a.edges.push({person:b,edge,role:down});
+        b.edges.push({person:a,edge,role:up});
         if (kind === 'partner') {
             a.partners.push(b);
             b.partners.push(a);
+        } else if (kind === 'gap') {
+            a.grandchildren.push(b);
+            b.grandparents.push(a);
         } else {
             a.children.push(b);
             b.parents.push(a);
@@ -33,19 +38,28 @@ export function familyTree(data) {
             if (person.direct) other.candidate = true;
             link(other, person, 'alternative', 'possible');
         }
+        for (const id of row.grandparents || []) link(byId.get(id), person, 'gap', row.link);
         if (row.partner) link(byId.get(row.partner), person, 'partner', row.link);
     }
     function generation(p) {
         if (!p.generation) {
             p.generation = p.partner ? generation(byId.get(p.partner))
+                : p.grandparents.length ? generation(p.grandparents[0]) + 2
                 : p.parents.length ? generation(p.parents[0]) + 1 : 1;
         }
         return p.generation;
     }
+    // The sheet sends several branches to separate sections of the
+    // transcription. Restore the order at the original junction.
+    for (const [id,order] of Object.entries(data.chartOrder || {})) {
+        const person = byId.get(id);
+        person.children.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));
+    }
     people.forEach(generation);
     const line = data.line.map(id => byId.get(id));
     const candidates = line[0].parents;
-    return {people, edges, byId, line, candidates, sources: data.sources};
+    const generations = Math.max(...people.map(p=>p.generation));
+    return {people, edges, byId, line, candidates, generations, sources: data.sources};
 }
 
 // Breadth first, with mutually exclusive fathers tested one at a time. They
@@ -96,52 +110,18 @@ export function searchFamily(people, value) {
         .map(result => result.p);
 }
 
-// Match the original numbered transcription only. Changes stay in this tab.
-// Never use values from the file as URLs, HTML, selectors or graph structure.
-export function withFamilyCopy(data, text) {
-    const lines = text.split(/\r?\n/);
-    const check = {46:'Johann Michel Isaak', 117:'Karl', 211:'Allegra', 475:'August Jr.',
-        625:'Richard A.', 910:'Wilhelm', 959:'Christian'};
-    if (Object.entries(check).some(([i,name]) => !lines[i-1]?.includes('**' + name + '**'))) {
-        throw new Error('Choose the matching Isaak family tree Markdown transcription.');
-    }
-    const people = data.people.map(p => {
-        const match = /^c(\d+)([st]?)$/.exec(p.id);
-        if (!match) return p;
-        const [,index,suffix] = match;
-        const row = lines[index - 1];
-        const entry = row.match(/\*\*(.+?)\*\*/)?.[1];
-        if (!entry) throw new Error('The transcription differs at entry ' + index + '.');
-        const copy = {...p, reading: row.replace(/^[\s-]*[①-⑨]?\s*/, '').replaceAll('*','')};
-        if (!p.private) return copy;
-        const wife = row.match(/(?:Wife |[Mm]arried (?:\d{4}\[\?\] )?(?:to )?)(.+?)(?=,| of | \d|\. (?:Born|\*)|\.$)/)?.[1];
-        const husband = row.match(/Mrs\. (.+?) \(.+?\) (.+?)\*\*|Mrs\. (.+?)\.(?: |$)/);
-        const partner = wife || (husband?.[1] ? husband[1] + ' ' + husband[2] : husband?.[3]);
-        const name = suffix ? (!partner || /^(Oct\.|\[blank\])$/.test(partner)
-            ? 'Unnamed spouse' : partner.replace('[blank]', '…')) : entry;
-        if (name) {
-            copy.name = name.replace('[?]', '?').replace(' & 2 Daughters','');
-            delete copy.private;
-        }
-        if (!suffix) {
-            copy.born = row.split(/Died|Married|\*\[/)[0].replace('[?]', '?').match(/19\d\d\??/)?.[0];
-            const extra = row.match(/\*\[(.+?) on the connecting line/)?.[1];
-            if (extra && extra.length<40) copy.aliases = extra;
-        }
-        return copy;
-    });
-    return {...data, people};
-}
-
 // Summarize the selected route. A shortest path through a spouse cannot
 // establish a blood relationship. A shared parent does not imply two.
 export function kinship(steps) {
     if (!steps.length) return '';
     if (steps.some(s=>s.role==='Partner')) return steps.length===1 ? 'Spouses' : 'Connected by marriage';
+    // A privacy gap still represents two generations.
+    const roles = steps.flatMap(s=>s.role==='Grandchild' ? ['Child','Child'] :
+        s.role==='Grandparent' ? ['Parent','Parent'] : [s.role]);
     let up = 0;
-    while (steps[up]?.role==='Parent') up++;
-    if (steps.slice(up).some(s=>s.role!=='Child')) return 'Connected through a child';
-    const down = steps.length-up;
+    while (roles[up]==='Parent') up++;
+    if (roles.slice(up).some(role=>role!=='Child')) return 'Connected through a child';
+    const down = roles.length-up;
     if (!up || !down) {
         const generations = Math.max(up,down);
         if (generations===1) return 'Parent and child';

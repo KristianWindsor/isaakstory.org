@@ -163,7 +163,7 @@ button[aria-pressed=true] { background: var(--gold); color: #08121c }
 #content .photo { display: block; margin: 0; border-radius: 10px; overflow: hidden; max-height: 185px; background: #0d2130 }
 .photo img { display: block; width: 100%; height: 185px; object-fit: cover; object-position: 50% 64% }
 .photo.store img { object-position: 50% 95% }
-.photo.allegra img, .photo.jack img { object-position: 50% 6% }
+.photo.allegra img { object-position: 50% 6% }
 .caption { display: block; margin: 8px 0 17px; font-size: 12px; color: var(--faint) }
 .fact { display: grid; grid-template-columns: 50px 1fr; font-size: 14px; margin: 6px 0 }
 .fact span { color: var(--faint) }
@@ -250,4 +250,28 @@ input::placeholder { color: var(--faint) }
 #scene:focus-visible { outline: 1px solid #edc17999; outline-offset: -3px }
 @media (max-width:345px) {
     .legend { font-size: 10px; gap: 8px; white-space: nowrap }
+}
+#generations { position: relative; width: fit-content; pointer-events: auto }
+#count { white-space: nowrap; list-style: none; display: flex; align-items: center; cursor: pointer; gap: 10px; min-height: 25px }
+#count::-webkit-details-marker { display: none }
+#count::after { content: ""; width: 6px; height: 6px; margin-top: -3px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg) }
+#generations[open] #count::after { transform: rotate(225deg); margin-top: 2px }
+#generations[open] summary, summary:hover { color: var(--gold) }
+.generationPicker {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    border: var(--border);
+    border-radius: 14px;
+    background: #0a1927fa;
+    box-shadow: 0 7px 25px #0005;
+    padding: 12px;
+    font-size: 13px;
+    color: var(--faint);
+    width: min(322px, calc(100vw - 32px));
+}
+#levels { display: flex; justify-content: space-between; margin-top: 9px }
+#levels button { padding: 0; height: 36px; width: 13%; border-radius: 8px; border: var(--border) }
+@media (max-height:580px) {
+    #count { font-size: 9px; min-height: 19px }
 }
