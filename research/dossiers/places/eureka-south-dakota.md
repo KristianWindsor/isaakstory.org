@@ -334,6 +334,49 @@ The date printed under a building can be years earlier than the photograph. The 
 
 **Next check.** Check the original depot mount and the local papers for the week of 13 November 1892 for the arrival of seven coaches. Look for an original print of the mill with a date and a view of the east warehouse. It could distinguish the founding date from the date of the pictured equipment. For the hotel, compare a dated view of the Market porch with the different west wings in 1893 and 1898.
 
+### Cameras matched to the jubilee book
+
+Seventeen pictures in the [jubilee book](../../sources/dakota/eureka-1887-1937.md) were placed by fitting a camera to building corners on the fire maps. “Map” is the survey used. The settings follow `views.json` and apply to the whole printed picture. Position is east, south and height above the ground in feet. Dates are inferences from what each picture shows. These cameras are not in the album yet.
+
+| Page | Subject | Map | Position | Bearing | Pitch | Roll | Field of view | Center, shift | Date |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 193 | Zion from the northwest | 1898 | -712.0, -22.7, 4.28 | 154.91 | 12.60 | 0.45 | 41.92 | 0.5, 0.5 | No side wings, so before 1907–08 |
+| 195 | Zion from the northeast | 1898 | -580.4, -26.1, 4.66 | 227.77 | 8.22 | -0.43 | 27.74 | 0.5, 0.6 | No side wings, so before 1907–08 |
+| 199 | Reformed church, with Zion behind | 1904 | -740.8, 487.4, 4.53 | 18.12 | 4.05 | 0.36 | 17.25 | 0.5, 0.5 | Before 1907–08, while still Presbyterian |
+| 71 | Knickerbocker Hotel | 1893 | 375.5, -40.7, 5.30 | 296.99 | 2.76 | -0.52 | 33.09 | 0.5, 0.65 | Between the 1893 and 1898 maps. The one-storey wing stands in line with the front |
+| 22 | Main Street, looking west | 1913 | 448.6, 14.7, 4.95 | 283.94 | -0.24 | -0.06 | 16.04 | 0.496, 0.716 | About 1911–12. An arc lamp hangs at Market (franchise November 1910) and Straub’s 1912 store is missing |
+| 113 | Bank of Eureka | 1898 | 371.1, 26.0, 5.58 | 237.89 | 6.18 | 0.71 | 38.82 | 0.5, 0.5 | About 1899–1903, from the street lamp |
+| 257 | Railway station | 1893 | 518.9, -326.5, 14.74 | 0.89 | -4.35 | 0.61 | 18.42 | 0.5, 0.5 | Captioned 13 November 1892. Distance along the track is uncertain |
+| 182 | Wooden school | 1898 | -359.9, 384.4, 5.60 | 320.73 | 7.80 | 1.71 | 26.30 | 0.5, 0.5 | Captioned 1894 |
+| 183 | Brick school | 1913 | -355.4, 336.8, 5.31 | 308.00 | 14.04 | -0.46 | 37.42 | 0.5, 0.5 | Captioned 1909 |
+| 204 | Catholic church | 1898 | 911.6, 19.2, 5.40 | 43.64 | 10.98 | 0.30 | 25.16 | 0.5, 0.5 | Captioned 1893, but the steeple dates from 1897 |
+| 203 | Congregational church | 1921 | -679.5, 842.0, 4.50 | 280.67 | 9.01 | -0.58 | 25.33 | 0.5, 0.572 | Undated |
+| 200 | Baptist church | 1921 | 13.2, 482.8, 5.31 | 306.60 | 0.50 | 0.59 | 19.69 | 0.5, 0.767 | Undated |
+| 34 | Frey and Straub’s store | 1893 | -108.3, 323.1, 5.26 | 179.83 | 4.25 | -0.31 | 17.37 | 0.5, 0.5 | Undated. Distance is uncertain |
+| 113 | Roller mill | 1898 | 347.5, 823.6, 8.42 | 128.87 | -2.33 | -0.38 | 27.48 | 0.5, 0.5 | Between October 1898 and February 1904, not 1888 |
+| 33 | Fire department | 1898 | -412.2, -79.5, 4.80 | 275.39 | 8.64 | 0.86 | 39.99 | 0.5, 0.5 | Captioned 1896. Distance is uncertain |
+| 27 | Town from an airplane | 1921 | -1627.9, 1749.6, 467 | 51.34 | -18.51 | 5.16 | 25.74 | 0.5, 0.5 | 1931. Solved on the earlier terrain, to about 20 feet |
+| 20 | Panorama from the water tower | 1904 | -631.2, -32.7, 73.6 | 90 | | | | | A curved panorama, probably October 1898 to 1903 rather than 1894. Buildings first mapped in 1904 are present |
+
+What the matches changed:
+
+- **Ground.** The first terrain was up to 11 feet wrong at the mill. It is replaced by 2022 USGS 3DEP lidar, with later earthworks filled, the railway smoothed lengthwise and corrections of a few feet where photographs disagreed. Heights near the photographs are therefore partly inferred. The lake outline comes from the November 1935 plat, after the work of 1933–34. Earlier water levels are unknown.
+- **Hotel.** Three windows, the door and the wide window on Main stand in the same places on pp. 71 and 22. The 1893 map draws the front block about 2 feet too narrow. The 28 feet printed in 1904 is the ridge.
+- **Elevator row.** The *Northwestern Miller* picture published in February 1900 shows John Ell’s elevator at its 1893 height. The October 1898 map has it cut down, so the picture is older than that map.[^miller]
+- **Heights.** Measured walls agree with the printed ones at Zion (16 feet) and the Congregational church (14 feet). The Bank of Eureka’s are about 16 feet, where the 1904 map prints 12.
+
+Measured but not built yet, in feet:
+
+- **Station:** the two-storey part is the south end, about 23 to the eaves, and stands about 3 too low in the model.
+- **Wooden school, 1898:** eaves 25.8 and ridge 32.4. The long school beside it has a bell tower on its south gable. The small one is a single storey, although the map says two.
+- **Brick school:** eaves 31.3, with a cupola 8.5 square from 52.7 to 60.5 and its roof to 71.9.
+- **Main Street, about 1911:** cornices at about 14–18 on 311, 313, 318 and 319 Main, white canvas awnings and two poles with one crossarm on the north curb. In the 1921 postcard, 311 Main has a blank white west wall.
+- **Trees and lamps:** hotel trees along Market from the 1890s, a guarded young tree at the bank (345 east, 49 south), a street lamp there (335 east, 39 south) and another at Zion’s northeast corner, trees beside the Congregational (−774, 825) and Baptist (−43, 452) churches, and dark trees by the water tower on p. 22.
+
+Not placed: pp. 18, 24, 99, 107, 117, 153, 167, 181, 219, 241, 245, 263, 265 and 267. They predate the maps, show too few mapped corners, conflict with the map or fit several places equally well. Pages 170, 186, 196, 201 and 205 show buildings later than the 1921 map.
+
+The bank where Eva worked is still unnamed. The [memoir](../../sources/dakota/grandfather-isaaks-general-store.md) says only “a bank in Eureka”. She married in November 1919, too early for the Eureka State Bank of 1931. The First National Bank (probably 229 Market) and the Farmers & Merchants State Bank (possibly 113 Market) were both open then. A directory, payroll or 1919–20 newspaper would settle it.
+
 ### Four fronts on Market
 
 In the 11 July 1920 Aberdeen feature, compare the photographs on the lead page with [June 1921 sheet 4](../../sources/dakota/img/eureka-sanborn-fire-insurance-maps-1893-1921/1921-sheet-4.jpg). The captions name the businesses. Street numbers below come from the map.[^aberdeen][^sb-1921-4]
