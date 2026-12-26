@@ -23,6 +23,15 @@ export class Town extends THREE.Group {
       this.ranges.push({ cell: builder.m, start, count: builder.m.n - start, firstIndex, indices: builder.m.m - firstIndex });
       const top = Math.max(...b.parts.map((p) => (p.porch ? 9 : wallHeight(b, p)))) + (b.tower ? b.tower.top - b.eaves : 7);
       this.state.image.data[(i + 1) * 4 + 3] = ground(x, z) - 1; b.spot = { x, z, y: ground(x, z), top };
+      // Frame the photographed elevation, including spires and stacks
+      // above the survey's wall height. Leave the plan coordinates alone.
+      const detail = town.looks[b.id]?.jubilee;
+      if (detail?.years.includes(survey.year)) {
+        b.spot.yaw = Math.PI * (1 - detail.viewFrom / 180);
+        for (let v = start; v < builder.m.n; v++) {
+          b.spot.top = Math.max(b.spot.top, builder.m.pos[v * 3 + 1] - b.spot.y);
+        }
+      }
     });
     // Low orbits must clear tall elevator heads as well as ordinary rooflines.
     for (const item of builder.site.items) item.top = survey.buildings[item.index].spot.top;

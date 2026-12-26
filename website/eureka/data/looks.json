@@ -1,11 +1,79 @@
 {
   "about": "Appearances set by hand, by building. The fire maps give wall material, roof covering and size but no colours; anything not listed here gets a plausible period finish from the drawing code. siding is one of clapboard, weathered, batten, pressed, corrugated, stucco. Say why under \"why\", and cite a photograph where there is one.",
   "buildings": {
+    "main-320-321": {
+      "jubilee": {
+        "form": "hotel", "viewFrom": 124, "years": [1893, 1898, 1904, 1913],
+        "why": "Look along the porch on Market. The hotel portrait on p. 71 of Eureka 1887–1937 shows a sign above the ridge and trees in front. The pale gable and long wing on p. 22 probably show the same corner. The dates, paint and tree sizes are estimates."
+      }
+    },
+    "highway-538": {
+      "jubilee": {
+        "form": "mill", "viewFrom": 323, "years": [1893, 1898, 1904],
+        "why": "The mill on p. 113 of Eureka 1887–1937 has a high window over its name and two stacks behind it. The picture is labeled 1888. We put the sign on the north gable and estimate the colors and heights. The maps suggest a grain spout in 1898 and a single stack by 1904."
+      }
+    },
+    "main-201": {
+      "jubilee": {
+        "form": "zion", "viewFrom": 333, "years": [1898, 1904, 1913, 1921],
+        "why": "Two views in Eureka 1887–1937 (pp. 193, 195) show three pointed windows down each side, a small window above the doors and a bell visible through the arches. We keep the pale tower when the side wings appear. The colors and spire height are estimates."
+      }
+    },
+    "main-326": {
+      "jubilee": {
+        "form": "catholic", "viewFrom": 153, "years": [1893],
+        "why": "The photograph on p. 204 of Eureka 1887–1937 says 1893. The account beside it dates the steeple to 1897. Until then the bell stood outside. The timber support, window spacing and colors are estimates."
+      }
+    },
+    "main-526": {
+      "jubilee": {
+        "form": "catholic", "viewFrom": 153, "years": [1898, 1904, 1913, 1921],
+        "why": "The round window, cross and open belfry follow p. 204 of Eureka 1887–1937. The account dates the steeple to 1897. We place it within the gable, using the 1921 plan as a guide. Its earlier dimensions and the paint are estimates."
+      }
+    },
+    "harrison-108": {
+      "jubilee": {
+        "form": "congregational", "viewFrom": 110, "years": [1913, 1921],
+        "why": "The entrance faces east toward Fourth, where the maps put the tower. The rectangular windows, arched belfry and ball below the cross follow p. 203 of Eureka 1887–1937. The colors and date of the photograph are uncertain."
+      }
+    },
+    "pfeffer-403-c": {
+      "jubilee": {
+        "form": "frameSchool", "viewFrom": 135, "years": [1898, 1904],
+        "why": "The photograph labeled 1894 on p. 182 of Eureka 1887–1937 shows two gables and an open bell tower. The smaller school at left helps place the entrance on Third Street. The heights and pale paint are estimates."
+      }
+    },
     "market-242-b": {
       "marketFront": { "1921": "creamery" },
       "why": "The Eureka Creamery Co. picture in the July 1920 Aberdeen feature fits the two-storey creamery on this corner. The cross gables, sign and upper windows follow the picture. The 1913 plan labels a dance hall here."
     },
+    "market-201": {
+      "walk": {
+        "years": [1893, 1898, 1904],
+        "why": "The German Bank photograph shows the boards meeting at the entrance. The dimensions are estimates.",
+        "decks": [
+          [[391, 42, 0.6], [438.6, 42, 0.6], [438.6, 50.3, 0.6], [391, 50.3, 0.6]],
+          [[399.6, 73.5, 0.6], [391, 73.5, 0.6], [391, 50.3, 0.6], [405.6, 50.3, 0.6], [399.6, 56.3, 0.6]]
+        ]
+      },
+      "jubilee": {
+        "form": "bank", "viewFrom": 311, "years": [1893, 1898, 1904],
+        "why": "The pioneer plat in Eureka 1887–1937 (pp. 14–15, I4) puts the German Bank here. The angled doorway fits the portrait in South Dakota History (2021, p. 263). The small pediment and corner boards follow the picture. The date, colors and window spacing are estimates."
+      }
+    },
     "market-229": {
+      "walk": {
+        "years": [1893, 1898, 1904],
+        "why": "The walk turns the corner at the entrance in the bank portrait on p. 113. Its extent and height are estimates.",
+        "decks": [
+          [[285, 42, 0.6], [341, 42, 0.6], [341, 50.3, 0.6], [285, 50.3, 0.6]],
+          [[327.5, 50.3, 0.6], [341, 50.3, 0.6], [341, 74, 0.6], [333, 74, 0.6], [333, 55.8, 0.6]]
+        ]
+      },
+      "jubilee": {
+        "form": "bank", "viewFrom": 46, "years": [1893, 1898, 1904],
+        "why": "The pioneer plat and key in Eureka 1887–1937 (pp. 14–15, B1) put the Bank of Eureka on this corner. The angled doorway, dark cornice and braced pole follow the photograph on p. 113. Its date and colors are uncertain. The 1904 map still shows a cutaway corner but calls the building an office."
+      },
       "marketFront": { "1921": "cornerBank" },
       "why": "The 1920 First National Bank photograph shows a long two-storey corner building, a good fit for this bank at Main. The identification and spacing of the windows are estimates."
     },
@@ -18,8 +86,10 @@
       "why": "This concrete block printing office may be the home of the Northwest Blade and Eureka Rundschau pictured in July 1920. The off-center entrance and wide window follow that picture."
     },
     "pfeffer-400": {
-      "openBelfry": [1913, 1921],
-      "why": "A small photograph labeled “REFORMED -1913” shows an open square belfry and a low entry beside the tower. The projections match the southeast corner on sheet 3. The exposure date is unknown."
+      "jubilee": {
+        "form": "reformed", "viewFrom": 197, "years": [1898, 1904, 1913, 1921],
+        "why": "The Reformed congregation bought the Presbyterian church here in 1913. Page 199 of Eureka 1887–1937 shows the water tower behind it, a broad window under the gable and crossed boards below the bell. We estimate how early that trim appeared and what colors it was."
+      }
     },
     "market-207-half": {
       "onPosts": [1893],
@@ -55,7 +125,12 @@
       "porches": [-17, 17],
       "why": "Offsets in feet from the center on the long west front. The college postcard (college-card) shows five dormer groups under a cupola and stairs to doors on each side of the central projection. The 1921 inset places both porches."
     },
-    "pfeffer-403-b": { "towerCorner": "se", "why": "The 1920 Public School picture shows a tower over a corner entrance. The 1913 and 1921 plans clip the southeast corner. See photo-notes." },
+    "pfeffer-403-b": {
+      "jubilee": {
+        "form": "brickSchool", "viewFrom": 135, "years": [1913, 1921],
+        "why": "The brick school replaced the wooden one in 1909. The photograph on p. 183 of Eureka 1887–1937 shows five windows on each side of a corner entrance. We put the entrance and tower on the clipped southeast corner, with a dark roof and light trim. The colors are estimates."
+      }
+    },
     "market-130-131": { "belfry": [1913, 1921], "why": "The Fourth of July photograph reproduced in South Dakota History 51 (2021), p. 260, appears to show this building. The upper openings, front gable and belfry are inferred for the later surveys. See photo-notes." },
     "main-412-413": { "siding": "batten", "paint": "#a3957e", "trim": "#cfc6b2", "why": "The largest building in town in 1898. No photograph of it is known, so it gets a quiet, unpainted-looking finish instead of a striking one." }
   }

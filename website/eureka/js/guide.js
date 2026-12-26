@@ -253,10 +253,11 @@ export class Guide {
     if (water) d.append(note(water.note));
     d.append(section('Reconstructed details'));
     const look = this.townData.looks[b?.id];
-    const fromPhoto = look?.marketFront?.[year] || look?.openBelfry?.includes(year) || look?.onPosts?.includes(year);
-    d.append(note(place?.model || (fromPhoto && look.why) || 'The model estimates paint, roof pitch, most doors and windows, and heights absent from the survey. The trees, the traffic and most of the people are illustrative.'));
+    const jubilee = look?.jubilee?.years.includes(year);
+    const fromPhoto = look?.marketFront?.[year] || look?.onPosts?.includes(year);
+    d.append(note((jubilee && look.jubilee.why) || place?.model || (fromPhoto && look.why) || 'The model estimates paint, roof pitch, most doors and windows, and heights absent from the survey. The trees, the traffic and most of the people are illustrative.'));
     if (b) d.append(note('Measurements span the main section, including projections. Map numbers were assigned by the surveyor. The outlines alone cannot establish who lived here or when a building went up.'));
-    this.sourcesFor([...(place?.sources || []), ...(fromPhoto ? ['photo-notes'] : []), 'maps', 'plats'], sheet);
+    this.sourcesFor([...(place?.sources || []), ...(jubilee ? ['jubilee'] : []), ...(fromPhoto ? ['photo-notes'] : []), 'maps', 'plats'], sheet);
     const actions = $('actions');
     actions.hidden = false;
     actions.append(button(this.controls.map ? 'See in 3D' : 'See on map', () => this.map(!this.controls.map)),
