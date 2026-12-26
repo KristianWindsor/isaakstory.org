@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#070f17">
+    <title>Isaak Family Tree | IsaakStory.org</title>
+    <link rel="stylesheet" href="./tree.css">
+    <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="glass" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="connect" viewBox="0 0 24 24"><circle cx="5" cy="17" r="2.7"/><circle cx="19" cy="6" r="2.7"/><path d="M8 17h8a2.75 2.75 0 1 0 0-5.5H8A2.75 2.75 0 1 1 8 6h8"/></symbol>
+    <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.4 9a2.65 2.65 0 1 1 4.35 2.18Q12 12.4 12 13.6M12 16.6v.1"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="orbit" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="5" ry="10" transform="rotate(45 12 12)"/><ellipse cx="12" cy="12" rx="5" ry="10" transform="rotate(-45 12 12)"/></symbol>
+    <symbol id="resetView" viewBox="0 0 24 24"><path d="M4 4v6h6M4.5 10a8 8 0 1 1 .7 6"/></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0C13.7 10 14 10.5 24 12 14 13.5 13.7 14 12 24 10.3 14 10 13.5 0 12 10 10.5 10.3 10 12 0"/></symbol>
+</svg>
+<main>
+    <div id="scene" tabindex="0" role="region" aria-label="Interactive family tree. Use arrow keys to pan, Shift and arrows to rotate, plus and minus to zoom, and slash to search.">
+        <canvas aria-hidden="true"></canvas>
+        <div id="labels"></div>
+        <span id="fork" hidden>Possible fathers</span>
+    </div>
+    <header>
+        <div class="brand">
+            <a href="/"><svg><use href="#arrow"/></svg>IsaakStory.org</a>
+            <h1>Isaak Family Tree</h1>
+            <p id="count"></p>
+        </div>
+        <nav aria-label="Explore the tree">
+            <button type="button" id="search" aria-label="Search family" title="Search family (/)"><svg><use href="#glass"/></svg><span>Search family</span><kbd>/</kbd></button>
+            <button type="button" id="compare" aria-label="Find connection" title="Find a connection"><svg><use href="#connect"/></svg><span>Find connection</span></button>
+            <button type="button" class="icon" id="guide" aria-label="How to explore and sources" title="How to explore and sources"><svg><use href="#help"/></svg></button>
+        </nav>
+    </header>
+    <aside id="panel" hidden aria-labelledby="panelTitle">
+        <div class="panelBar">
+            <button type="button" class="icon" id="back" aria-label="Back" hidden><svg><use href="#arrow"/></svg></button>
+            <h2 id="panelTitle"></h2>
+            <button type="button" class="icon" id="close" aria-label="Close panel"><svg><use href="#cross"/></svg></button>
+        </div>
+        <div id="content"></div>
+    </aside>
+    <footer>
+        <div class="legend">
+            <span><i class="gold"></i>Allegra’s line</span>
+            <span><i></i>Family branches</span>
+            <span><i class="dash"></i>Uncertain</span>
+        </div>
+        <div class="controls" role="group" aria-label="View controls">
+            <button type="button" class="icon" id="out" title="Zoom out (−)" aria-label="Zoom out"><svg><use href="#minus"/></svg></button>
+            <button type="button" class="icon" id="in" title="Zoom in (+)" aria-label="Zoom in"><svg><use href="#plus"/></svg></button>
+            <button type="button" class="icon" id="rotate" aria-pressed="false" title="Drag to rotate" aria-label="Drag to rotate"><svg><use href="#orbit"/></svg></button>
+            <button type="button" id="reset" title="Return to the original view (Home)"><svg><use href="#resetView"/></svg>Reset view</button>
+        </div>
+        <p id="hint"></p>
+    </footer>
+    <div role="status" id="status">Drawing the family tree…</div>
+    <noscript>This interactive tree needs JavaScript. <a href="/">Return to IsaakStory.org</a></noscript>
+</main>
+</body>
+</html>
