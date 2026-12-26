@@ -8,6 +8,7 @@ aliases:
 related_ids:
   - gottlieb-isaak-1834
   - solomon-isaak-1865
+  - albert-isaak-1887
   - bessarabia-to-dakota-1874
   - isaak-homesteads-milltown-township
   - eureka-south-dakota
@@ -138,7 +139,7 @@ Rev. L. Seehase read a life of David at the funeral. It remembers a quiet man wh
 
 The widow, Josephine, Edward, Albert and David’s father survived him. His brothers are listed as Jacob, Daniel, Solomon and Immanuel, his sisters as Regina Klein, Magdalena Sailer and “Mrs. Antonio Bruntsch.” The account places Josephine and Edward at home and Albert in service.[^life]
 
-**Albert knew by New Year’s Day.** Allegra’s family account has him receiving word in an army hospital after a gas injury. The second Eureka item in the 10 January 1918 *Herold* says he left again for Camp Funston, Kansas, on New Year’s Day. He had been granted leave **“um der Beerdigung seines Vaters beiwohnen zu können”** (so he could attend his father’s funeral). This separate piece of local news outweighs the later recollection for the timing. It establishes the purpose of the leave and the reported return. It does not say how Albert learned the news or whether he reached the service in time.[^allegra][^herold]
+**Albert knew by New Year’s Day.** Allegra’s family account has him receiving word in an army hospital after a [gas injury](albert-isaak-1887.md#what-happened-to-albert-in-france). The second Eureka item in the 10 January 1918 *Herold* says he left again for Camp Funston, Kansas, on New Year’s Day. He had been granted leave **“um der Beerdigung seines Vaters beiwohnen zu können”** (so he could attend his father’s funeral). This separate piece of local news outweighs the later recollection for the timing. It establishes the purpose of the leave and the reported return. It does not say how Albert learned the news or whether he reached the service in time.[^allegra][^herold]
 
 ### What passed to the family
 
