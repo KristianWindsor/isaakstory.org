@@ -11,6 +11,12 @@ Follow the [root workflow](../AGENTS.md#workflow). Match the request to the work
 | Research a chapter or check the history | Follow the [research procedure](../research/PROCEDURE.md). Save findings in a subject dossier only for a research assignment. |
 | Put a selected version in the book, insert, rename or renumber | [Finalize the chapter](#finalize-a-chapter) through the usual PR workflow. The user merges. |
 
+## Correct a historical error
+
+When the user asks for historical corrections, start with the exact claim in the existing prose. Identify the record and passage that rule it out. A gap in the records, a plausible alternative or an unresolved disagreement between sources is a reason to leave the passage alone. Flag material uncertainties outside the novel.
+
+Make the smallest correction that works. If a marriage record gives a different town, change the town and keep the prayer house, the weather and the dialogue unless the evidence rules them out too. Follow the correction into other lines only where leaving them would create a contradiction. In a PR, compare the result with `main`, undo incidental rewrites from the task and point to the evidence in the review guide. Save broader revisions for an explicit writing request.
+
 ## Write a new chapter
 
 “Write this new chapter” authorizes the whole job, from planning through a public pull request. Honor narrower instructions first. “In chat” means no files. “Private draft only” or “no PR” means keep the work local. Stop at an outline or wait for feedback only if the user asks for that.
@@ -28,8 +34,8 @@ For a narrow edit or critique, start with the passage and just enough surroundin
 
 - **Find the right text.** Use the user's chosen version and feedback first. For continuity, read the current chapter if there is one, the nearest two or three earlier chapters closely, and the next one for what belongs there. Look farther back for returning people, promises, possessions and phrases. Check what was actually said, to whom and where. A scene in an earlier chapter establishes continuity, never historical proof.
 - **Use the evidence.** Before research, read the [evidence rules](../research/AGENTS.md) and [procedure](../research/PROCEDURE.md) in full, separately. Look under [research/dossiers/](../research/dossiers/) by person, place, event and topic. Trace important details and quotations to the [records](../research/sources/). Read the family's own account for the period in full, including [Gottlieb's autobiography](../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md) for his chapters. Separate recollection from contemporary records, and the writer's words from a translator's or editor's additions. Preserve the ancestor's wording where the scene depends on it.
-- **Protect real people.** Check generations, namesakes, ages, relationships and who was alive and present. A local custom establishes a possibility. A name in a register gives no license to invent a relative, a death, a betrayal or a villain. Prefer an unnamed or clearly invented minor character for an invented role. Check proposed names against the collection. Keep conflicting accounts visible in the notes and leave the prose no more definite than the evidence allows.
-- **Fill gaps as you go.** Honor the user's decisions and any keep-out list. If a dossier is missing or incomplete, check the underlying records directly. Use supported events as the basis for scenes. Omit uncertain specifics or let the limits of the character's knowledge show. Record uncertainties and inventions privately. A separate research assignment is unnecessary for routine fact-checking.
+- **Protect real people.** Check generations, namesakes, ages, relationships and who was alive and present. A local custom establishes a possibility. A name in a register gives no license to invent a relative, a death, a betrayal or a villain. Prefer an unnamed or clearly invented minor character for an invented role. Check proposed names against the collection. Keep conflicting accounts visible in the notes.
+- **Fill gaps as you go.** Honor the user's decisions and any keep-out list. If a dossier is missing or incomplete, check the underlying records directly. Use supported events as the basis for scenes. Dialogue, thoughts, gestures and everyday details can be imagined where the records leave room. Record uncertainties and inventions privately. A separate research assignment is unnecessary for routine fact-checking.
 
 ### Private inputs
 

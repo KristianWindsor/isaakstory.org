@@ -159,7 +159,7 @@ Everything pushed or posted is public, including earlier commits. Keep sensitive
 
 ## 8. Chapter work
 
-For an outline, prose or an editorial review, follow the [novel guide](../docs/novel.md). A chapter research assignment alone ends with the research.
+For an outline, prose or an editorial review, follow the [novel guide](../docs/novel.md). A chapter research assignment alone ends with the research. If the user also requests [historical corrections](../docs/novel.md#correct-a-historical-error), distinguish a direct contradiction from a detail the sources leave open. Preserve the latter in the novel.
 
 When preparing chapter research, create or update the relevant **tracked subject dossier** using the same procedure. Preserve verified historical context, including details such as distances, prices, weather and procedures. Distinguish regional conditions from documented family experiences. Skim published chapters only for narrative context.
 
