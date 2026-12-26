@@ -64,7 +64,7 @@ David looked at Hanna. Hanna had not said a word during the entire conversation,
 
 Hanna allowed herself a small dry smile.
 
-"It is a town, *Vater*," she said. "It has streets and a school and a doctor. I can walk to the doctor in less than ten minutes. I can send Albert to a school where he will learn to read English. I can buy flour at a store instead of grinding it from grain that we have threshed by hand. I am not asking you to do this for me. But I am telling you that David and I are going back to Eureka, and the question on the table is whether you and Mother are coming with us."
+"It is a town, *Vater*," she said. "It has streets and a school and a doctor. I can walk to the doctor in less than ten minutes. I can send Albert to a school where he will learn to read English. I can buy flour at a store instead of grinding it from grain that we have threshed by hand. I am not asking you to do this for me. But I am telling you that David and I are going, and the question on the table is whether you and Mother are coming with us."
 
 Gottlieb looked at Louisa.
 
