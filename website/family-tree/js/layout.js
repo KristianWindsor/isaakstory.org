@@ -188,8 +188,27 @@ export function layout(tree) {
             const sign=(theta>1e-6 ? -1 : 1)*(i ? -1 : 1);
             const clearance=Math.max(54,10*Math.sqrt(p.mass));
             const delta=Math.min(clearance/r,sector.span*0.38);
-            const angle=clamp(theta+sign*delta,-sector.span*0.49,sector.span*0.49);
-            partner.pos=polar(Math.PI/2-sector.yaw-angle,r,p.pos.y);
+            // A spouse can otherwise land inside a neighboring fork when
+            // a family gains or loses a member. Try both sides at this level.
+            const gap=24;
+            let best=-1;
+            for (const side of [sign,-sign]) {
+                const angle=clamp(theta+side*delta,-sector.span*0.49,sector.span*0.49);
+                for (const spread of [0,gap,-gap,2*gap,-2*gap]) {
+                    const pos=polar(Math.PI/2-sector.yaw-angle,r+spread,p.pos.y);
+                    let space=gap;
+                    for (const q of placed) {
+                        if (pos.y===q.y) space=Math.min(space,Math.hypot(pos.x-q.x,pos.z-q.z));
+                    }
+                    if (space>best) {
+                        best=space;
+                        partner.pos=pos;
+                        if (best===gap) break;
+                    }
+                }
+                if (best===gap) break;
+            }
+            placed.push(partner.pos);
             partner.mass=1;
             partner.branch=p.branch;
         }

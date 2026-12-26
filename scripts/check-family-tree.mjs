@@ -51,6 +51,18 @@ assert.equal(get('c46').children.map(p=>p.id).join(','),'c58,c117,c297,c948,c957
 assert.equal(get('c461').children.length,0,'Do not add placeholders for undated recent descendants');
 assert.equal(tree.generations,7);
 assert.equal(years(get('c609')),'b. 1929');
+assert.ok(!get('c430'),'The revised birth year puts this entry beyond the publication cutoff');
+assert.equal(get('c743').born,'December 24, 1928');
+for (const [id,year,source] of [['c714',2003,'isaakIndex'],['c799',1975,'richterIndex']]) {
+    assert.ok(get(id).died.endsWith(String(year)));
+    assert.ok(get(id).sources.includes(source));
+}
+for (const parent of ['c631','c778']) {
+    assert.deepEqual(get(parent+'s').children.map(p=>p.id),get(parent).children.map(p=>p.id));
+}
+assert.equal(route('c825','c778s')[0].role,'Grandparent');
+assert.equal(get('c464').generation,5);
+assert.equal(get('c464').mark,6);
 for (const [id,grandparent] of [['c761','c741'],['c825','c778']]) {
     assert.equal(get(id).generation,7);
     assert.equal(get(id).parents.length,0);
@@ -70,6 +82,23 @@ assert.equal(searchFamily(tree.people,'David Isaak 1860')[0].id,'c207');
 assert.equal(searchFamily(tree.people,'SOPHIA WUDEL').length,2);
 assert.equal(searchFamily(tree.people,'salmon isaak').length,2);
 
+// Keep chart readings and documented variants searchable on the same profile.
+for (const [id,name,variant] of [
+    ['c175','Elizabeth Pfeifer'], ['c175s','Phil Pfeifer'], ['c176s','Minnie Albrecht'],
+    ['c276s','Louisa Pittschler','Louise W. Pitzschler'], ['c342s','… Nesler'],
+    ['c384','Jacob (Jakie) Isaak','Jakie'], ['c484','Reinhold Isaak','Reinhold L. Isaak'],
+    ['c683s','Martha Wiedrick','Martha Wiedrich'], ['c741s','Emma Mauchau','Emma Machau'],
+    ['c831s','Lea Wergala','Lea Wegerle'], ['c631s','Reinhold Guenthner','Reinhold Guenther'],
+    ['c778s','Adam Guenthner','Adam Guenther']
+]) {
+    assert.equal(get(id).name,name);
+    if (variant) assert.equal(searchFamily(tree.people,variant)[0].id,id);
+}
+for (const name of ['Maria Mueller','Marie Mueller','Maria Muller','Marie Miller','Maria Miller']) {
+    assert.equal(searchFamily(tree.people,name)[0].id,'c220s');
+}
+assert.equal(get('c194s').name,'Gladys Sierwald?','Preserve the unresolved chart reading');
+
 layout(tree);
 const camera = initial;
 const viewport = {cx:640,cy:420,unit:1,radial:1};
@@ -79,6 +108,12 @@ layout(copy);
 for (const p of tree.people) {
     assert.ok(route('c211',p.id),'Unreachable '+p.id);
     assert.deepEqual(p.pos,copy.byId.get(p.id).pos,'Unstable layout '+p.id);
+    if (p.partner) {
+        for (const q of tree.people) {
+            if (p===q || p.generation!==q.generation) continue;
+            assert.ok(Math.hypot(p.pos.x-q.pos.x,p.pos.z-q.pos.z)>=24,p.id+' too close to '+q.id);
+        }
+    }
     assert.ok(Object.values(lens.project(p.pos)).every(Number.isFinite),p.id);
 }
 // A level orbit must preserve all seven heights, including spouses and
