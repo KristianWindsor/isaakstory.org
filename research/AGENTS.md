@@ -13,7 +13,7 @@ Source files exist to preserve real source material faithfully. Preserving the o
 
 - **Do not** add AI-generated summaries, analysis, paraphrase, or commentary into the body of a source. The source text should be the source text.
 - **Do not** silently "fix" the source: keep its wording, spellings, names, dates, and even its internal inconsistencies. Flag problems; don't edit them away.
-- Permitted additions are limited to the **front matter** (plus the hidden page markers described below). Editor's notes, extract descriptions, and other context go there, not in a body section. Keep them minimal.
+- Permitted additions are limited to the **front matter** and the hidden page, advertisement and image markers below. Editor's notes, extract descriptions, and other context go there, not in a body section. Keep them minimal.
 - When a passage is corrected, glossed, or inserted by a translator or by you, mark it — e.g. words in `[square brackets]` are the translator's/editor's.
 
 ## Using the research (evidence rules)
@@ -46,6 +46,22 @@ Preserve the source first, then curate its images for the research collection. T
 - **Judge research value.** Consider relevance to the family's places and periods, future research and visual reconstruction, evidence beyond the text, redundancy, legibility, and storage cost. Do not judge solely by usefulness to the current chapter or file count. Distinguish direct evidence from illustration; flag uncertain dates, locations, and attribution.
 - **Apply the user's choices.** Keep images until the user decides. For approved omissions, use the omitted-image convention below, update original and translated versions consistently, and remove an image file only if no retained document references it.
 
+### Illustrated books and advertisements
+
+For a book with selected ads or illustrations, account for each page and item within the agreed scope. Keep the reading text free of visible omission labels. Describe the selection in the front matter so readers know to search the raw Markdown for these comments. Respect any selection the user has already made.
+
+- Transcribe ads that document the family, local premises, business names, ownership, goods, prices or other useful details. Keep the wording, spellings and dates as printed. Separate the ad from surrounding prose with a thematic break. Enclose it between `<!-- Advertisement: p. 28 -->` and `<!-- End advertisement -->`, using the actual page number.
+- For each omitted ad, leave a searchable comment in its place. Include the printed business or sponsor name, and the trade or location when available. Mark a repeated ad at each appearance. A list of advertisers at the back cannot locate the individual ads.
+- Give each omitted illustration its own comment, including illustrations in ads. Use the printed name or caption when available. Separate individually labeled portraits on a plate. A group photograph or pair under one caption can share a marker. Preserve useful caption text and rosters even when omitting an image. Repeated page decorations can be described once in the front matter.
+- Mark each page in sequence, including pages of omissions and verified blanks. Flag missing pages separately. If an ad page interrupts a paragraph, keep the page markers inline. Place the retained ad just after the completed paragraph with its own printed page reference.
+- HTML comments are public in the file. Keep interpretation, sensitive details and restricted content out of them.
+
+```md
+<!-- source_page: 108 -->
+<!-- Advertisement omitted: Mobridge Creamery Co., Mobridge, S. D. Blatz products. -->
+<!-- Image omitted: Blatz beer and a glass. -->
+```
+
 ### Page markers for long transcriptions
 
 - For a transcription spanning more than four source pages, add hidden page markers to make comparison with the original easier. The pages are those of the source you transcribed from, not of a work it reproduces or cites: a one-page web article (e.g. Wikipedia or Wikisource) gets no markers, even if it shows a printed edition's page numbers.
@@ -71,14 +87,14 @@ Step 2 covers the mechanical fixes. Do **not** silently resolve: uncertain names
 - **Lists** only when the underlying content is a list (rosters, enumerations, a document index). Genealogical descents and family trees are fine as lists or as ASCII trees in a code fence.
 - **Tables and rosters** with column alignment go in ```` ```text ```` code fences so the alignment survives. Preserve meaningful table structure rather than flattening it into ambiguous prose.
 - **Blockquotes** for quoted passages, not for general commentary. Preserve footnotes with standard Markdown footnote syntax when possible.
-- **Images** extracted from a source live in an `img/` subdirectory beside the document (e.g. `sources/full-texts/img/`), with the source page number in the filename. Every image, retained or not, is a two-line unit: a description line, then the source's own printed caption as its own italic line below it. End the description line with two trailing spaces (a hard line break) so the caption renders on its own line — a single newline alone collapses into one run-on paragraph in rendered Markdown.
+- **Images** extracted from a source live in an `img/` subdirectory beside the document (e.g. `sources/full-texts/img/`), with the source page number in the filename. When a retained image has a printed caption, put it in italics below the image. End the image line with two spaces to force a line break in rendered Markdown.
   - **Retained photograph:**
     ```md
     ![One-sentence visual description.](img/file-p03.jpg)  
     *Source's own printed caption*
     ```
     The one-sentence description goes in the **alt text**, not visible body prose — that keeps AI-written description out of the body.
-  - **Omitted photograph:** don't describe it in visible prose either. Use a `*[Image omitted]*` marker with the description tucked into a hidden HTML comment on the same line, then the caption below, same shape as a retained photo:
+  - **Omitted photograph in a book.** Use the hidden marker above. For other sources, keep the existing visible placeholder with a hidden description and any printed caption below it.
     ```md
     *[Image omitted]* <!-- Image description: One-sentence visual description. -->  
     *Source's own printed caption*
@@ -86,7 +102,7 @@ Step 2 covers the mechanical fixes. Do **not** silently resolve: uncertain names
 - **Filenames:** lowercase, hyphenated, and based on the English title. Expand short or vague titles with useful details such as names, dates, or source type; simplify overly long titles. If the original source is not in English, append its language code before `.md` (e.g. `colonist-laws-of-1854-de.md`, `david-isaak-1860-1917-obituary.md`).
 - **Dates in prose:** keep the source's format; don't normalize.
 - **Place/personal names:** preserve the source spelling. Normalize only unambiguous, well-known names (e.g. Brandenburg), and note in the front matter's `note` field that you did so. Leave uncertain village names as written.
-- **Editorial notes** belong in the front matter (`note`, `do_not_confuse`, `relevance`, or another appropriate field), never in the document body. Apart from the hidden page markers permitted for long transcriptions, the body after the YAML block is the source text; do not insert blockquotes, sections, footnotes, or any other AI-written commentary into it.
+- **Editorial notes** belong in the front matter (`note`, `do_not_confuse`, `relevance`, or another appropriate field), never in the document body. Apart from the markers described above, the body after the YAML block is the source text. Do not insert editorial blockquotes, sections, footnotes or commentary into it.
 - **Readable tables.** A source that is hard to scan, such as a passenger list full of ditto marks, may also get a companion `<name>-formatted.md`: one plain Markdown table with ditto marks expanded and spellings normalized, much as a translation sits beside an original. The transcription stays the authority, and a correction goes into both files. Link the pair through `related`, and say in the companion's `transcription` what was normalized.
 
 ## Front-matter specification

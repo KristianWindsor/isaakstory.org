@@ -56,12 +56,15 @@ check_redirect eureka eureka/
 php scripts/check-eureka.php
 if command -v deno >/dev/null; then
     deno run --no-config --no-lock scripts/check-rides.mjs
+    deno run --no-config --no-lock --allow-read=website/family-tree/data scripts/check-family-tree.mjs
 elif command -v node >/dev/null && [[ $(node -p 'parseInt(process.versions.node)') -ge 23 ]]; then
     node scripts/check-rides.mjs
+    node scripts/check-family-tree.mjs
 elif command -v node >/dev/null && node --experimental-default-type=module --version >/dev/null 2>&1; then
     node --experimental-default-type=module scripts/check-rides.mjs
+    node --experimental-default-type=module scripts/check-family-tree.mjs
 else
-    echo "Skipping ride motion tests (requires Deno or Node with ES module support)"
+    echo "Skipping ride motion and family tree tests (requires Deno or Node with ES module support)"
 fi
 for file in website/eureka/{js/*.js,data/*.json,vendor/*.js,audio/*.mp3}; do
     curl --compressed -fsS "$url/${file#website/}" | cmp -s - "$file" || fail "incorrect response for $file"
@@ -78,6 +81,13 @@ done
 check_redirect borders borders/
 php scripts/check-borders.php
 for file in website/borders/{borders.css,js/*.js,data/*.json}; do
+    curl --compressed -fsS "$url/${file#website/}" | cmp -s - "$file" || fail "incorrect response for $file"
+done
+
+[[ $home == *'href="/family-tree/"'* ]] || fail "the home page doesn't link to /family-tree/"
+[[ $(curl -fsS "$url/family-tree/") == "$(cat website/family-tree/index.html)" ]] || fail "/family-tree/ isn't served"
+check_redirect family-tree family-tree/
+for file in website/family-tree/{tree.css,js/*.js,data/*.json}; do
     curl --compressed -fsS "$url/${file#website/}" | cmp -s - "$file" || fail "incorrect response for $file"
 done
 

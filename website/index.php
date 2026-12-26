@@ -16,8 +16,8 @@ if (str_starts_with($uri, '/eureka/archive/')) {
     exit;
 }
 
-// Compress the town and border data and the bundled Three.js module on the PHP server.
-if (preg_match('~^/(?:eureka|borders)/(?:data|vendor|js)/[a-z0-9.-]+\.(js|json)$~D', $uri, $asset) && is_file(__DIR__ . $uri)) {
+// Compress interactive data and JavaScript on the PHP server.
+if (preg_match('~^/(?:eureka|borders|family-tree)/(?:data|vendor|js)/[a-z0-9.-]+\.(js|json)$~D', $uri, $asset) && is_file(__DIR__ . $uri)) {
     header('Content-Type: ' . ($asset[1] === 'js' ? 'text/javascript' : 'application/json'));
     header('Vary: Accept-Encoding');
     if (function_exists('ob_gzhandler')) {
@@ -40,12 +40,12 @@ if ($uri === '/novel') {
     exit;
 }
 
-// The 3D town and the border map are pages of their own, without the site's layout.
-if ($uri === '/eureka' || $uri === '/borders') {
+// Interactive pages have their own full-screen layout.
+if ($uri === '/eureka' || $uri === '/borders' || $uri === '/family-tree') {
     header("Location: $uri/", true, 301);
     exit;
 }
-if ($uri === '/eureka/' || $uri === '/borders/') {
+if ($uri === '/eureka/' || $uri === '/borders/' || $uri === '/family-tree/') {
     readfile(__DIR__ . $uri . 'index.html');
     exit;
 }
@@ -207,6 +207,7 @@ if ($contentFile !== null) {
     <nav aria-label="Explore IsaakStory">
         <ul>
             <li><a href="/novel/">The Novel</a></li>
+            <li><a href="/family-tree/">Isaak Family Tree</a></li>
             <li><a href="/eureka/">Eureka in 3D</a></li>
             <li><a href="/borders/">Borders of Europe, 1700–2000</a></li>
             <li><a href="/photo-gallery">Photo Gallery</a></li>

@@ -202,19 +202,21 @@ Hanna sat in the front pew on the groom's side in the same dark blue dress she h
 
 In the middle of the vows Albert glanced across. Her hand was on the wood. She was looking at him. The look between them was the look of two people who had been carrying David between them for two years. Then Albert turned back to Eva and said *I will*, and the ceremony continued.
 
-Hank played the cornet for the recessional. *Nun danket alle Gott.* Now thank we all our God. He had been telling Albert he was going to play the cornet at his wedding since the morning of the fifth of June, 1917, and two and a half years later, in the choir loft of the Lutheran church in Eureka, he kept it. His eyes were wet by the end of the hymn.
+Hank played the cornet for the recessional. *Nun danket alle Gott.* Now thank we all our God. He had been telling Albert he was going to play the cornet at his wedding since the morning of the fifth of June, 1917, and two and a half years later, in the choir loft of the Lutheran church in Hosmer, he kept it. His eyes were wet by the end of the hymn.
 
 ---
 
-They lived at Hanna's house that first winter. Eva took Josie's old room and made it theirs, and in the evenings she helped Hanna with the supper dishes, and in the mornings she went down to the store to help Ed on the floor while Albert did the ledgers in the back office. The store was already doing better than it had done before the war. The wheat prices were climbing. Men came in with money in their pockets and wanted things they had never wanted before.
+They started out at Hanna's house. Eva took Josie's old room and made it theirs. By January they were living in the apartment on the second floor above the store.
 
-By spring Albert had started the expansion.
+Albert had built it for Eva. Three rooms — a kitchen, a small sitting room, a bedroom — with electric light from the town line and a new linoleum floor in the kitchen in a pattern of blue and white squares and a small porcelain stove by the window.
 
-He bought the lot next door from the widow Mueller for eight hundred dollars and hired two carpenters from Aberdeen and knocked out the east wall of the store. The new half went up in six weeks. When it was finished the store was twice as wide and had new shelves that ran from floor to ceiling, and Albert stocked the new shelves with the things he had seen selling in the Aberdeen department stores — ready-made dresses from a catalog house in Chicago, men's shoes in cardboard boxes, linens and towels in neat stacks, bottles of ink and fountain pens and writing paper in small glass cases. The sign on the front of the building was repainted. ISAAKS VARIETY STORE, it said now, in dark green letters with gold trim.
+The day they moved in, Eva unpacked her clothes into the new wardrobe and hung her red geraniums in the window and stood in the kitchen looking at her blue and white linoleum, and Albert came up the inside stairs from the store that evening with a new cash register on his back because the old cash register had finally given up and the new cash register was electric and rang a bell when the drawer opened, and Eva laughed for the first time in Albert's hearing in their own apartment above their own store, and that was the beginning.
 
-Above the expanded store, on the second floor, Albert built the apartment.
+In the evenings Eva still helped Hanna with the supper dishes, and in the mornings she went down to the store to help Ed on the floor while Albert did the ledgers in the back office. The store was already doing better than it had done before the war. The wheat prices were climbing. Men came in with money in their pockets and wanted things they had never wanted before.
 
-He built it for Eva. Three rooms — a kitchen, a small sitting room, a bedroom — with electric light from the town line Eureka had put in the year before and a new linoleum floor in the kitchen in a pattern of blue and white squares and a small porcelain stove by the window where Eva set the pot of red geraniums. They moved in on the first of September, 1920. Eva unpacked her clothes into the new wardrobe and hung the geraniums in the window and stood in the kitchen looking at her blue and white linoleum, and Albert came up the inside stairs from the store that evening with a new cash register on his back because the old cash register had finally given up and the new cash register was electric and rang a bell when the drawer opened, and Eva laughed for the first time in Albert's hearing in their own apartment above their own store, and that was the beginning.
+By spring Albert had started work on the store.
+
+He hired two carpenters from Aberdeen to refit the west half of the store, the half that had gone up in 1913. When they finished six weeks later, the store had new shelves that ran from floor to ceiling, and Albert stocked the new shelves with the things he had seen selling in the Aberdeen department stores — ready-made dresses from a catalog house in Chicago, men's shoes in cardboard boxes, linens and towels in neat stacks, bottles of ink and fountain pens and writing paper in small glass cases. The sign on the front of the building was repainted. ISAAKS VARIETY STORE, it said now, in dark green letters with gold trim.
 
 ---
 

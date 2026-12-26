@@ -1,0 +1,242 @@
+import {readFileSync} from 'node:fs';
+import {strict as assert} from 'node:assert';
+import {familyTree, connection, rootPath, kinship, searchFamily, years} from '../website/family-tree/js/family.js';
+import {initial, layout, levelHeight, projection, turn, angleDelta, facing} from '../website/family-tree/js/layout.js';
+import {allowedView, bearing, branchDepth, exposure, familyBranch, frame} from '../website/family-tree/js/branches.js';
+import {buildSurfaces} from '../website/family-tree/js/mesh.js';
+import {sightlines} from '../website/family-tree/js/sight.js';
+import {specimens} from '../website/family-tree/js/wood.js';
+import {routePoints} from '../website/family-tree/js/trail.js';
+
+const data = JSON.parse(readFileSync('website/family-tree/data/family.json','utf8'));
+const ids = new Set(data.people.map(p=>p.id));
+assert.equal(ids.size, data.people.length, 'Duplicate person ID');
+for (const p of data.people) {
+    assert.ok(p.name && !('private' in p), 'Omit private entries entirely');
+    const birthYears = p.born?.match(/\d{4}/g) || [];
+    if (birthYears.some(y=>Number(y)>=1930)) {
+        const deathYear = Number(p.died?.match(/\d{4}/)?.[0]);
+        assert.ok(deathYear>=Math.max(...birthYears),p.id+' needs death evidence');
+        assert.ok(p.sources?.length || /^c\d+$/.test(p.id),'Missing source for death');
+    }
+    if (p.grandparents) assert.ok(!p.parents,'Use a gap only for an omitted parent');
+    const relatives = [...(p.parents || []),...(p.grandparents || []),p.partner].filter(Boolean);
+    assert.equal(new Set(relatives).size,relatives.length,p.id);
+    for (const id of relatives) assert.ok(ids.has(id) && id!==p.id,p.id+' → '+id);
+    for (const key of p.sources || []) assert.ok(data.sources[key],p.id+' source '+key);
+    if (p.link==='record') assert.ok(p.sources?.length,p.id+' needs a citation');
+}
+
+const tree = familyTree(data);
+const get = id=>tree.byId.get(id);
+const route = (a,b)=>connection(get(a),get(b));
+assert.deepEqual(tree.line.map(p=>p.name),['Michael Andreas Isaak','Karl Isaak','Gottlieb Isaak','David Isaak','Albert Isaak','Allegra McBirney']);
+assert.deepEqual(tree.root.accounts.map(a=>a.name),['Johann Michel Isaak','Andreas Isaak']);
+assert.deepEqual(tree.people.filter(p=>p.generation===1),[tree.root]);
+assert.ok(tree.root.children.every(child=>child.link==='possible'));
+assert.deepEqual(route('c117','c211').map(s=>s.edge.status),Array(4).fill('record'));
+assert.equal(route('c152s','c211').length,3);
+assert.equal(route('c276s','c276t').length,2);
+assert.equal(kinship(route('c152','c211')),'Great-grandparent and descendant');
+assert.equal(kinship(route('c209','c210')),'Shared parent');
+assert.equal(kinship(route('c210','c222')),'First cousins');
+assert.equal(kinship(route('c222','c211')),'First cousins once removed');
+assert.equal(kinship(route('c276s','c276t')),'Connected by marriage');
+assert.equal(get('c319').children.length,11);
+assert.equal(get('gottlieb1872').parents[0].id,'c319');
+assert.equal(get('c475').children.length,14);
+assert.equal(get('c207').children.length,5);
+assert.equal(get('c46').children.length,5);
+assert.equal(get('c46').children.map(p=>p.id).join(','),'c58,c117,c297,c948,c957');
+assert.equal(get('c461').children.length,0,'Do not add placeholders for undated recent descendants');
+assert.equal(tree.generations,6);
+assert.ok(!get('c761') && !get('c825'),'Keep the two seventh-generation profiles out of the public tree');
+assert.equal(get('c210').died,'April 16, 1975');
+assert.equal(years(get('c210')),'1887–1975');
+const alice=get('alice1921');
+assert.equal(alice.name,'Alice Isaak');
+assert.equal(alice.born,'May 8, 1921');
+assert.equal(alice.generation,6);
+assert.equal(alice.direct,false);
+assert.deepEqual(alice.parents.map(p=>p.id),['c210','c210r']);
+for (const parent of alice.parents) {
+    assert.deepEqual(parent.children.map(p=>p.id),['alice1921','c211']);
+}
+assert.equal(kinship(route('alice1921','c211')),'Shared parent');
+assert.equal(searchFamily(tree.people,'Alice Lamson')[0],alice);
+assert.equal(years(get('c609')),'b. 1929');
+assert.ok(!get('c430'),'The revised birth year puts this entry beyond the publication cutoff');
+assert.equal(get('c743').born,'December 24, 1928');
+for (const [id,year,source] of [['c714',2003,'isaakIndex'],['c799',1975,'richterIndex']]) {
+    assert.ok(get(id).died.endsWith(String(year)));
+    assert.ok(get(id).sources.includes(source));
+}
+for (const parent of ['c631','c778']) {
+    assert.deepEqual(get(parent+'s').children.map(p=>p.id),get(parent).children.map(p=>p.id));
+}
+assert.equal(get('c464').generation,5);
+assert.equal(get('c464').mark,6);
+assert.equal(kinship(route('c207','alice1921')),'Grandparent and grandchild');
+for (const [id,children] of Object.entries(data.chartOrder)) {
+    const arranged = get(id).children.map(p=>p.id).filter(key=>children.includes(key));
+    assert.deepEqual(arranged,children);
+}
+assert.equal(searchFamily(tree.people,'Michael Andreas').length,1);
+assert.equal(searchFamily(tree.people,'46')[0].id,'c46');
+assert.equal(searchFamily(tree.people,'c58')[0].id,'c58');
+assert.equal(searchFamily(tree.people,'David Isaak 1860')[0].id,'c207');
+assert.equal(searchFamily(tree.people,'SOPHIA WUDEL').length,2);
+assert.equal(searchFamily(tree.people,'salmon isaak').length,2);
+
+// Keep chart readings and documented variants searchable on the same profile.
+for (const [id,name,variant] of [
+    ['c175','Elizabeth Pfeifer'], ['c175s','Phil Pfeifer'], ['c176s','Minnie Albrecht'],
+    ['c276s','Louisa Pittschler','Louise W. Pitzschler'], ['c342s','… Nesler'],
+    ['c384','Jacob (Jakie) Isaak','Jakie'], ['c484','Reinhold Isaak','Reinhold L. Isaak'],
+    ['c683s','Martha Wiedrick','Martha Wiedrich'], ['c741s','Emma Mauchau','Emma Machau'],
+    ['c831s','Lea Wergala','Lea Wegerle'], ['c631s','Reinhold Guenthner','Reinhold Guenther'],
+    ['c778s','Adam Guenthner','Adam Guenther']
+]) {
+    assert.equal(get(id).name,name);
+    if (variant) assert.equal(searchFamily(tree.people,variant)[0].id,id);
+}
+for (const name of ['Maria Mueller','Marie Mueller','Maria Muller','Marie Miller','Maria Miller']) {
+    assert.equal(searchFamily(tree.people,name)[0].id,'c220s');
+}
+assert.equal(get('c194s').name,'Gladys Sierwald?','Preserve the unresolved chart reading');
+
+layout(tree);
+const camera = initial;
+const viewport = {cx:640,cy:420,unit:1,radial:1};
+const lens = projection(camera,viewport);
+// At the narrowest phone layout the sisters used to project onto one dot.
+const phone = projection(camera,{cx:160,cy:270,unit:0.26,radial:0.57});
+assert.ok(Math.abs(phone.project(alice.pos).x-phone.project(get('c211').pos).x)>20);
+const copy = familyTree(data);
+layout(copy);
+for (const p of tree.people) {
+    assert.ok(route('c211',p.id),'Unreachable '+p.id);
+    assert.deepEqual(p.pos,copy.byId.get(p.id).pos,'Unstable layout '+p.id);
+    if (p.partner) {
+        for (const q of tree.people) {
+            if (p===q || p.generation!==q.generation) continue;
+            assert.ok(Math.hypot(p.pos.x-q.pos.x,p.pos.z-q.pos.z)>=24,p.id+' too close to '+q.id);
+        }
+    }
+    assert.ok(Object.values(lens.project(p.pos)).every(Number.isFinite),p.id);
+}
+// A level orbit must preserve each generation’s height, including spouses.
+for (const p of tree.people) {
+    assert.equal(p.pos.y,levelHeight(p.generation));
+    for (const child of [...p.children,...p.grandchildren]) {
+        assert.ok(p.pos.y<child.pos.y,p.id+' should be below '+child.id);
+    }
+    const steps=rootPath(tree,p);
+    if (p===tree.root) {
+        assert.equal(steps.length,0);
+        continue;
+    }
+    assert.equal(steps.at(-1).person,p);
+    assert.equal(steps[0].edge.status,'possible');
+    const trail=routePoints(tree,steps);
+    assert.equal(trail[0],tree.root.pos);
+    assert.equal(trail.at(-1),p.pos);
+    // Every joint is contiguous and the pulse visits each named ancestor
+    // in order, including the final connector when following a marriage.
+    let index=0;
+    for (const step of steps) {
+        index=trail.indexOf(step.person.pos,index);
+        assert.ok(index>=0,p.id+' disconnected from '+step.person.id);
+    }
+}
+assert.equal(tree.branches.filter(b=>b.child && !b.partner).length,
+    tree.people.filter(p=>p.parents.length || p.grandparents.length).length);
+
+// The principal limbs must surround the trunk, not share a plane.
+const angles=tree.root.children.map(p=>Math.atan2(p.pos.z-tree.root.pos.z,
+    p.pos.x-tree.root.pos.x)).sort((a,b)=>a-b);
+const gaps=angles.map((a,i)=>(angles[i+1] ?? angles[0]+turn)-a);
+assert.ok(Math.min(...gaps)>0.55 && Math.max(...gaps)<Math.PI*0.72);
+const model=specimens(tree);
+const bole=model.wood.find(p=>p.trunk);
+assert.ok(Math.max(...bole.radii)>80);
+assert.ok(model.leaves.length>1000);
+for (const part of model.wood) {
+    assert.equal(part.points.length,part.radii.length);
+    assert.ok(part.radii.every(r=>Number.isFinite(r) && r>0));
+    assert.ok(part.points.every(p=>[p.x,p.y,p.z].every(Number.isFinite)));
+}
+for (const {center,angle,length,tilt} of model.leaves) {
+    assert.ok([center.x,center.y,center.z,angle,length,tilt].every(Number.isFinite));
+}
+// The camera stays upright. Perspective makes a near point larger while
+// preserving the 3D elevation of each generation through a complete turn.
+for (const radial of [0.57,1,1.16]) {
+    const view={...viewport,radial};
+    const front=projection(initial,view);
+    for (let i=0;i<=12;i++) {
+        const eye=projection({...initial,yaw:initial.yaw+turn*i/12},view);
+        assert.equal(eye.eye.y,front.eye.y);
+        for (const p of tree.people) {
+            const point=eye.project(p.pos);
+            if (i===12) {
+                assert.ok(Math.abs(point.x-front.project(p.pos).x)<1e-8);
+                assert.ok(Math.abs(point.y-front.project(p.pos).y)<1e-8);
+            }
+        }
+    }
+    const close=front.project({x:0,y:700,z:500});
+    const far=front.project({x:0,y:700,z:-500});
+    assert.ok(close.perspective>far.perspective && close.y<far.y);
+}
+const surfaces=buildSurfaces(model,tree.generations);
+const sight=sightlines(surfaces);
+const view={...allowedView(tree,tree.generations),...viewport,right:1280,top:110,bottom:710};
+assert.ok(Math.abs(tree.sectors.reduce((n,s)=>n+s.span,0)-turn)<1e-8);
+const assigned=new Set();
+for (const [i,sector] of tree.sectors.entries()) {
+    const branch=familyBranch(tree,sector.person);
+    assert.equal(facing(tree,sector.yaw),i);
+    assert.equal(facing(tree,sector.yaw+turn),i);
+    assert.equal(exposure(tree,sector.person,sector.yaw).label,1);
+    const local=branchDepth(branch,projection({...initial,yaw:sector.yaw+Math.PI},view));
+    assert.ok([...branch.members].some(p=>local(p).label===1));
+    for (const p of branch.members) {
+        assert.ok(!assigned.has(p),p.id+' appears in multiple families');
+        assigned.add(p);
+        assert.equal(p.branch,i);
+        assert.ok(Math.abs(angleDelta(bearing(p),sector.yaw))<=sector.span/2);
+        const back=exposure(tree,p,sector.yaw+Math.PI);
+        assert.equal(back.pin,0);
+        assert.equal(back.label,0);
+    }
+    for (const b of tree.branches) assert.equal(branch.branches.has(b),b.sector===i);
+}
+assert.equal(assigned.size,tree.people.length-1);
+assert.equal(familyBranch(tree,get('c211')).root,get('c210'));
+assert.ok(familyBranch(tree,get('c211')).members.has(alice));
+
+// A point behind the trunk is hidden even when there's no other label.
+assert.equal(sight.visible(lens.eye,{x:0,y:77,z:-400},view,null),false);
+assert.equal(sight.visible(lens.eye,{x:0,y:77,z:350},view,null),true);
+let blocked=0;
+for (const p of tree.people) {
+    if (exposure(tree,p,initial.yaw).label && !sight.visible(lens.eye,p.pos,view,p)) blocked++;
+    const route=[tree.root,...rootPath(tree,p).map(s=>s.person)];
+    const tablet={...view,unit:0.70,radial:0.65,right:438,cx:219,top:135,bottom:912,cy:523.5};
+    const household=p.edges.map(e=>e.person);
+    const target=frame(tree,tablet,sight,route,[p,...route],[],initial.yaw,household);
+    const shot=projection(target,tablet);
+    const projected=shot.project(p.pos);
+    assert.ok(projected.x>0 && projected.x<tablet.right && projected.y>tablet.top && projected.y<tablet.bottom,
+        p.id+' hidden by the profile panel or header');
+    assert.ok(exposure(tree,p,target.yaw).label>0.4,p.id+' faces away after selection');
+    assert.ok(sight.visible(shot.eye,p.pos,tablet,p),p.id+' obstructed after selection');
+    if (p!==tree.root) assert.equal(facing(tree,target.yaw),p.branch,p.id+' wrong branch after search');
+}
+assert.ok(blocked>0,'The canopy should obscure some forward-facing markers');
+const first = lens.project(get('c319').pos);
+const rotated = projection({...camera,yaw:0.8},viewport).project(get('c319').pos);
+assert.notEqual(first.depth,rotated.depth);
+assert.notEqual(first.x,rotated.x);
+console.log('Family tree checked',tree.people.length,'entries and',tree.edges.length,'links');

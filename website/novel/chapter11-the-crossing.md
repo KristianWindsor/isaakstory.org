@@ -8,7 +8,7 @@ The Road to Odessa — February 1878
 
 August came with the cart at dawn.
 
-He had driven through the night from Kulm — fifteen miles in the dark, the horse picking its way along frozen ruts by moonlight — because August was the kind of man who would rather lose a night of sleep than risk being late for something that mattered. He pulled up in front of Gottlieb's house just as the sky was going grey in the east, and he sat on the bench and waited without knocking, because the lamp was already lit inside and he could hear the family moving.
+He had driven the last fifteen miles of the road from Kulm in the dark, the horse picking its way along frozen ruts by moonlight, because August was the kind of man who would rather lose a night of sleep than risk being late for something that mattered. He pulled up in front of Gottlieb's house just as the sky was going grey in the east, and he sat on the bench and waited without knocking, because the lamp was already lit inside and he could hear the family moving.
 
 They had been packing since before the sun went down. Louisa had not slept. She had spent the final hours walking through the empty rooms of the house — the house that was no longer hers, that had been sold to a family from Tarutino along with the tools and the livestock and everything else that would not fit in two trunks — touching the walls, the doorframe, the window ledge where she had set a candle every Christmas for eighteen years. She did not cry. She had cried earlier, in private, and she was finished with it now.
 
@@ -16,11 +16,11 @@ Gottlieb carried the trunks out. Jacob helped. David helped. Daniel, who was fif
 
 Solomon stood in the yard, watching everything. He was twelve, and he had not stopped talking since the previous afternoon. "Where does the ship leave from? How big is the ship? How long does it take to cross the ocean? What language do they speak in America? Will there be Indians?" David, who had appointed himself Solomon's handler, answered each question with the patience of an older brother who has long since accepted that silence is not an option.
 
-Magdalena came out last. She was nine, holding her younger sister Emilie by the hand — Emilie was three and had been crying since she woke up, not because she understood what was happening but because the house was empty and empty houses frightened her. Wilhelmina, ten, walked behind them, carrying a cloth bag with the hymnal and a wooden doll that had been hers since infancy and that she had refused, absolutely and without negotiation, to leave behind.
+Magdalena came out last. She was nine, holding her younger sister Emilie by the hand — Emilie was five and had been crying since she woke up, not because she understood what was happening but because the house was empty and empty houses frightened her. Wilhelmina, ten, walked behind them, carrying a cloth bag with the hymnal and a wooden doll that had been hers since infancy and that she had refused, absolutely and without negotiation, to leave behind.
 
 Louisa carried Antonie. The baby — not quite two — slept against her mother's shoulder, oblivious to the fact that she was leaving the only country she would never remember.
 
-Ten Isaaks. Two trunks. One Bible, one hymnal, and the clothes on their backs.
+Eleven Isaaks. Two trunks. One Bible, one hymnal, and the clothes on their backs.
 
 ---
 
@@ -74,7 +74,7 @@ He walked over to his father-in-law and extended his hand. Johann Schulz took it
 
 They loaded both carts in the grey light. August and Wilhelm working together on the heavier bags, the older boys pitching in, the younger children finding places among the trunks the way children always find places, by argument and negotiation and the occasional sharp elbow. Louisa climbed onto the bench of August's cart next to her husband. Christiana rode in Wilhelm's cart, wrapped in a blanket, with little Louise in her lap. Gottlieb walked. Jacob and David walked. Daniel walked, though he made it clear through the particular angle of his shoulders that he would have preferred to ride.
 
-The carts turned south toward Akkerman, and Sophiental fell behind them, house by house, until it was just a line of low rooftops against the steppe sky, and then it was nothing at all.
+The carts turned north toward Akkerman, and Sophiental fell behind them, house by house, until it was just a line of low rooftops against the steppe sky, and then it was nothing at all.
 
 ---
 
