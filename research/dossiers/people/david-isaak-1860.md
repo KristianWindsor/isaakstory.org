@@ -7,6 +7,7 @@ aliases:
   - "Davids Isaak"
 related_ids:
   - gottlieb-isaak-1834
+  - solomon-isaak-1865
   - bessarabia-to-dakota-1874
   - isaak-homesteads-milltown-township
   - eureka-south-dakota
@@ -19,13 +20,15 @@ places:
 
 # David Isaak (1860–1917)
 
-Last researched 2026-12-25.
+Last researched 2026-12-26.
 
 David Isaak, son of Gottlieb Isaak and Louise Schulz, was born at Kulm on 17 April 1860. He reached New York on 13 April 1878, married Hanna Hetzler in 1883 and went from farming in Dakota Territory to selling hardware in Eureka. **David was there before his father.** Zion’s later history puts him on a building committee in summer 1891.[^history] A deed calls him “of Eureka” that November.[^house] Gottlieb recalled accepting an invitation from David and Mewing and coming in 1892.[^kulm][^ship][^life][^partners]
 
-In 1910 David’s sons Albert and Edward clerked in a store and their sister Josephine taught music. David died on 21 December 1917. An item about [Albert’s return to camp](#the-funeral-and-the-return-to-camp) shows he knew by New Year’s Day. The hardest gap is [where David and Hanna lived between 1886 and 1891](#which-way-to-mercer-county).[^ten][^herold][^jubilee]
+In 1910 David’s sons Albert and Edward clerked in a store and their sister Josephine taught music. David died on 21 December 1917. An item about [Albert’s return to camp](#the-funeral-and-the-return-to-camp) shows he knew by New Year’s Day.[^ten][^herold][^jubilee]
 
-**Resume with Hanna and Josephine.** The South Dakota State Archives index lists **two** McPherson entries for Mrs. David Isaak under Hetzler and one for Josephine. Obtain all three from [Pioneer Daughters, H97-056](#where-to-look-next). Look for the children’s birthplaces, the winter with the Hetzlers and a date for opening the store. Check whether any text repeats the 1937 town history.[^pioneer]
+The hardest gap is [where David and Hanna lived between 1886 and 1891](#which-way-to-mercer-county). Two birth records filed in 1939 place Albert’s birth in McPherson County in June 1887 and Edward’s there in December 1889. The family could have farmed near Stanton between those dates.[^births][^jubilee]
+
+**Resume with Hanna and Josephine.** The South Dakota State Archives index lists **two** McPherson entries for Mrs. David Isaak under Hetzler and one for Josephine. Obtain all three from [Pioneer Daughters, H97-056](#where-to-look-next). Look for exact birthplaces, the winter with the Hetzlers and a date for opening the store. Check whether any text repeats the 1937 town history.[^pioneer]
 
 ## From Kulm to the *Mosel*
 
@@ -70,7 +73,9 @@ The family histories agree David farmed in Mercer County. The two most specific 
 | Stanton history, 1982 | Repeats Heinemeyer but reports an annotation by H. C. Loy giving five wagons and naming only Solomon among the Isaaks. Omission leaves David’s participation open. The annotated copy itself has yet to be found.[^loy] |
 | David’s jubilee sketch, 1937 | The couple crossed the future Eureka site, stayed five miles north with Hanna’s parents over winter and spring and continued to a farm near Stanton in **summer 1887**. It repeats 1877 for immigration, so its nine years in Hutchinson cannot independently confirm a departure year.[^jubilee] |
 
-The timing matters because Albert was born in **June 1887**. A winter with the Hetzlers followed by a summer move could accommodate a birth in the southern part of the territory. Two later censuses assign **both** sons to South Dakota, including Edward born in December 1888 according to the earlier one. Even the later proposed move leaves Edward’s birthplace unexplained. A return visit, a different moving date and inaccurate census answers remain possible. Neither census locates a birth on the Hetzler farm.[^zero][^ten][^grhs]
+The 1900 and 1910 censuses give South Dakota as the birthplace of both sons. The [South Dakota birth index](../../sources/dakota/mcpherson-county-isaak-birth-index-1887-1915.md) narrows that to **McPherson County**. The two entries name David Isaak and Hanna Hetzler as the parents. They carry consecutive file numbers and the same filing date, **24 January 1939**, roughly half a century after the births. The index leaves open who supplied the information and whether the two filings relied on the same family record.[^zero][^ten][^births]
+
+Albert’s birth on **13 June 1887** fits the account of a winter and spring with the Hetzlers followed by a summer departure for Stanton. The jubilee sketch dates David’s decision to settle in Eureka to the fall of 1889. Edward’s [more likely birth date](#hanna-and-the-five-children), **13 December 1889**, falls close to that decision. The 1900 census puts his birth a year earlier, in December 1888. A visit to McPherson County could also explain either birth. Neither filing places the family on a particular farm or dates a permanent move.[^births][^jubilee][^zero][^ten]
 
 The [two Henry Hetzler tracts](../places/eureka-south-dakota.md#five-miles-north-of-eureka) provide a test. The SE¼ of §2 lies about five miles north of the town and the SE¼ of §11 a mile closer. Both grants date to **1889**. Neither identifies the grantee as Hanna’s father or puts a house there in 1886. The patent collection has Mercer entries for Solomon and Daniel but no comparable David entry. The 1903 David Isaak patent is in **Dickey County**. Leave it unassigned.[^otherland]
 
@@ -88,7 +93,7 @@ Charles Hermann Mewing lived in Eureka from 1889 to 1897 according to his obitua
 
 Gottlieb describes two different moments. David and Mewing made him the offer. At the dissolution **Gottlieb, Solomon and Adam Sailer** left the business to David. Customers bought on credit and sometimes left the district years before the partners found out. Solomon and Sailer recovered a little capital and some notes. Gottlieb says he left empty-handed. He calls the first year difficult but gives no year for the dissolution or account of Mewing’s exit.[^partners]
 
-In 1900 the enumerator still gave both Gottlieb and David hardware occupations in separate households. In 1910 Solomon was a grain dealer at an elevator, David a general merchant. There is no basis for transferring Solomon’s elevator to David. The 1900 trade press describes farmers traveling as far as 60 to 65 miles to sell grain and buy supplies. Its story of a merchant letting families sleep on his shop floor leaves that merchant unnamed.[^zero][^ten][^trades][^market]
+In 1900 the enumerator still gave both Gottlieb and David hardware occupations in separate households. In 1910 [Solomon was a grain dealer at an elevator](solomon-isaak-1865.md#who-took-over), David a general merchant. There is no basis for transferring Solomon’s elevator to David. The 1900 trade press describes farmers traveling as far as 60 to 65 miles to sell grain and buy supplies. Its story of a merchant letting families sleep on his shop floor leaves that merchant unnamed.[^zero][^ten][^trades][^market]
 
 ### What the neighbors saw
 
@@ -104,6 +109,8 @@ In 1900 the enumerator still gave both Gottlieb and David hardware occupations i
 By December 1913 the map calls 309–310 a general store. Both fronts fit within **Lot 1, Block 2**. Allegra McBirney, David’s granddaughter through Albert, recalled growing up above the store and described Albert expanding the business before his 1919 marriage. The advertisement and plan show that the family had already broadened the stock and added a second frontage during David’s lifetime. Albert could have altered it again. His daughter’s memory of the apartment cannot date its construction.[^store][^sale][^allegra]
 
 ## Hanna and the five children
+
+**The sons’ birth dates.** The table below starts with the 1900 census for the three older children. The [delayed filings](#which-way-to-mercer-county) give **13 June 1887** for Albert, matching the GRHS entry for Albert Frederick, and **13 December 1889** for Edward. The state entry for Edward names both parents and fits his age of twenty in April 1910. That makes 1889 the best working year, though he would have been ten in June 1900 when the enumerator recorded eleven. The GRHS entry for Edward R. gives 1890 without naming his parents.[^births][^grhs][^zero][^ten]
 
 The strongest link between the censuses is the entire household. David’s age advances from 40 to 50, the marriage from 17 to 26 years and the same three older children appear in order. **Hannah** in 1900 and **Johanna** in 1910 are very probably Hanna Hetzler. The returns disagree on her birthplace (Missouri and Iowa), and her own obituary gives LaGrange, Illinois, 24 February 1861. The 1910 arrival year for David looks like 1887. The passenger list and 1880 household rule that out as his first crossing.[^zero][^ten][^hanna][^ship][^arm]
 
@@ -144,6 +151,7 @@ The most useful sources come first. The notes below link the records and give th
 | Source | What it contributes | Limits and access |
 |---|---|---|
 | 1. Funeral account and *Deutscher Herold*[^life][^herold] | Parents, marriage, health, church, survivors and Albert’s furlough | Substantial overlap. The second news item adds the return to camp. Read the German beside the translation. |
+| 1a. South Dakota birth index, files 487058 and 487059[^births] | Both sons’ birth dates, county and parents | Both filed on the same day in 1939. The index identifies no informant or supporting records. |
 | 2. Federal census households, 1880, 1900 and 1910[^arm][^zero][^ten][^trades] | David as a son, then the household as it changed, down to the children’s work | Free scans. The Eureka extracts retain inconsistent dates and place names. |
 | 2a. Richard’s chart, Wahl’s Zion indexes and Zion’s anniversary history[^chart][^children][^history] | Identifies the surviving household, gives dates for the two younger children and distinguishes the two building committees. | The chart omits children. Check Richard Arthur’s age units and the 1889 and 1891 minutes against the originals. |
 | 3. Parish indexes and two *Mosel* lists[^kulm][^sofi][^ship][^autumn][^other] | Identifies the April passenger and excludes namesakes | Parish indexes conflate some headings. The ship’s list has occupations but no relationship column. |
@@ -162,6 +170,8 @@ The most useful sources come first. The notes below link the records and give th
 1. **The women’s accounts.** In the [digital collection](https://histsd.access.preservica.com/portal/en-US/collection/sdb%3ASO%7C3f7700ca-04a0-4e89-85fd-f1ad770c02dc) request McPherson County, Hetzler, Hanna and Hannah, married name Isaak, Mrs. David, and Isaak, Josephine. The state’s indexes opened. The viewer returned a browser check. The two spellings could index the same text.[^pioneer]
 2. **Edward, Richard, Anna and David.** Start with the two Zion films described by Wahl. In the volume identified in the selections as 1883–1936, check pp. 33–41 for Edward around 1888–90. For Richard Arthur and Anna Rosette compare births 359 and 705 with deaths 55 and 169. Check David’s no. 376 against his state death certificate for place of death and burial. Ask [Zion](https://www.eurekasd.com/city-of-eureka/services/churches-and-church-info) for the 3 February 1889 membership list and summer 1891 minutes.[^children][^zion][^history][^tree]
 3. **The two homelands.** In [FamilySearch 1469151](https://www.familysearch.org/en/search/collection/1469151), browse Bessarabia, Akkerman, Tarutino (Wittenberg), 1860, 828-14/107, no. 34. Compare both dates and sponsors. In Dakota, look for the 30 August 1883 marriage return at Scotland, Bon Homme County, and check Hutchinson County too. The [South Dakota birth](https://apps.sd.gov/ph14over100birthrec/index.aspx) and [cemetery](https://apps.sd.gov/dt58cemetery/) forms opened but the Isaak/Hetzler and Isaak/McPherson searches returned access errors. Pre-1905 births can be late filings. Search the three older children separately and record filing dates and informants.[^kulm][^josephine]
+   - **Index searches.** Only Josephine’s search remains open. Look for Isaak in Hutchinson County on 30 March 1885. The county transcription gives no filing date.[^josephine]
+   - **Albert and Edward.** Separate searches by file number found both entries, each filed on 24 January 1939. Request the full records for **487058** and **487059** to compare the informants, exact birthplaces and any supporting evidence.[^births]
 4. **Residence and trade.** Request [NARA land-entry case files](https://www.archives.gov/research/land/accessing-land-entry-files) for Yankton homestead 4231 and Aberdeen cash entries 6932 and 9049. Compare improvements, residence and witnesses. Ask the [McPherson Register of Deeds](https://mcpherson.sdcounty.gov/directory/register-of-deeds/) for both sides of Lot 1, Block 2, Original Plat, under Mewing, Isaak, Isaac and Sailer from 1887 through 1920. Check the Milwaukee Land Company lot ledger for 3 December 1889, deed 3541, **Block 3**. Look for probate under David in 1917–20.[^house][^otherland]
 5. **The first death notice.** The *Herold* explicitly refers to a preceding report. Try 3 January 1918, then the 26 December 1917 and 2 January 1918 *Eureka Rundschau* on North Dakota rolls 13221++ and 13222++. The often-listed roll 11996++ skips the crucial weeks. The letter index has no “Isaak, David” or “Hetzler” match and is limited to correspondence.[^herold][^press]
 
@@ -203,6 +213,8 @@ The Library of Congress viewer and some direct downloads returned access checks.
 
 [^josephine]: Genealogy Trails, [Hutchinson County, Birth Records I–K](https://genealogytrails.com/sdak/hutchinson/birthsIK.html), Josephine Maria Magdalena Isaak, immediately after Mathilda. Anonymous transcription, no certificate or registration date. See [South Dakota’s explanation of coverage](https://apps.sd.gov/ph14over100birthrec/index.aspx), first two paragraphs.
 
+[^births]: South Dakota Department of Health, [Birth Record Search Site](https://apps.sd.gov/PH14Over100BirthRec/index.aspx), checked 25 December 2026. [McPherson County extract](../../sources/dakota/mcpherson-county-isaak-birth-index-1887-1915.md), first two entries. Search Last Name Isaak with State File Number 487058 (Albert) or 487059 (Edward). Open each name to compare Birth Date, File Date, County and both parents.
+
 [^north]: [Gottlieb’s autobiography](../../sources/dakota/gottlieb-isaak-1834-1921-autobiography.md), “At that time there were only three land jurisdictions” through “Then Solomon”. Compare [the wagon accounts](gottlieb-isaak-1834.md#the-wagons-leaving-hebron).
 
 [^parents]: *Die Eureka Post*, [3 May 1905, p. 4](https://www.loc.gov/resource/sn99062854/1905-05-03/ed-1/?sp=4), [“Gestorben”](../../sources/dakota/newspapers/die-eureka-post-1905-05-03.md#gestorben), first paragraph and [translation](../../sources/dakota/louise-schulz-isaak-1838-1905-obituary.md). [*Tripp Ledger*, 27 January 1921](../../sources/dakota/gottlieb-isaak-1834-1921-obituary.md), Gottlieb’s obituary, first paragraph, “In the spring of 1878” onward.
@@ -235,7 +247,7 @@ The Library of Congress viewer and some direct downloads returned access checks.
 
 [^market]: E. S. Rollins, [“Eureka, South Dakota”](../../sources/dakota/eureka-south-dakota-northwestern-miller-1900.md), *The Northwestern Miller*, 28 February 1900, [p. 393](https://books.google.com/books?id=B6HAkaPWybAC&pg=PA393) and [425](https://books.google.com/books?id=B6HAkaPWybAC&pg=PA425), paragraph beginning “Eureka is now a town”.
 
-[^council]: *Die Eureka Post*, [13 April 1904, p. 4](https://www.loc.gov/resource/sn99062854/1904-04-13/ed-1/?sp=4), reel 00279522825, frame 0794, “Notiz für Stadtwahl”, first ward vacancy, and “Stadtrath-Verhandlungen”, 9 April, “Zweite Ward”, last of three Wahlrichter.
+[^council]: *Die Eureka Post*, [13 April 1904, p. 4](https://www.loc.gov/resource/sn99062854/1904-04-13/ed-1/?sp=4), reel 00279522825, frame 0794, “Notiz für Stadtwahl”, first ward vacancy, and “Stadtrath-Verhandlungen”, 9 April, “Zweite Ward”, last of three Wahlrichter. [German notices](../../sources/dakota/newspapers/die-eureka-post-1904-04-13-city-council-de.md) and [unofficial translation](../../sources/dakota/newspapers/die-eureka-post-1904-04-13-city-council.md).
 
 [^citybill]: *Die Eureka Post*, [7 December 1904, p. 4](https://www.loc.gov/resource/sn99062854/1904-12-07/ed-1/?sp=4), same reel, frame 1068, “Stadtrath-Verhandlungen”, 5 December, “David Isaak, Gasolin” and paragraph beginning “Der County Auditor” below the bills.
 
