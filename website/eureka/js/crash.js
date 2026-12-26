@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { Frame, bounds, clamp, gridAngle, lerp, smooth } from './kit.js';
-import { touchesWall } from './traffic.js';
+import { touchesPerson, touchesWall } from './traffic.js';
 import { wallHeight } from './buildings.js';
 import { Neighbors, Burst } from './commotion.js';
 import { HousePhysics } from './house-physics.js';
@@ -32,14 +32,14 @@ export function collisionPlan(b, index) {
   return { x, y, z, index, mass, radius, boxes, h: 2 * (y - b.spot.y) };
 }
 
-// Detach just this building from its block. Only the index range changes
-// in the static mesh. All positions, normals and survey data stay intact.
-class FlyingBuilding extends THREE.Group {
-  constructor(town, body) {
+// Detach a building or one figure from a photograph. Only the index
+// range changes in the original mesh, so the whole scene can be restored.
+class FlyingMesh extends THREE.Group {
+  constructor(parent, body, range) {
     super();
     this.body = body;
-    const { index, x, y, z } = body.plan;
-    const { mesh, start, count, firstIndex, indices } = town.ranges[index];
+    const { x, y, z } = body.plan;
+    const { mesh, start, count, firstIndex, indices } = range;
     const source = mesh.geometry, g = new THREE.BufferGeometry();
     for (const [name, a] of Object.entries(source.attributes)) {
       const values = a.array.slice(start * a.itemSize, (start + count) * a.itemSize);
@@ -50,21 +50,14 @@ class FlyingBuilding extends THREE.Group {
     this.original = this.batch.array.slice(firstIndex, firstIndex + indices);
     g.setIndex(new THREE.BufferAttribute(this.original.map(i => i - start), 1));
     g.translate(-x, -y, -z);
-    const walls = new THREE.Mesh(g, mesh.material);
-    walls.customDepthMaterial = mesh.customDepthMaterial;
-    walls.castShadow = walls.receiveShadow = true;
-    this.add(walls);
-    const b = town.survey.buildings[index];
-    const plans = b.parts.map(p => new THREE.Shape(p.poly.map(([u, v]) => new THREE.Vector2(u, v))));
-    const floor = new THREE.ExtrudeGeometry(plans, { depth: .55, bevelEnabled: false });
-    floor.rotateX(Math.PI / 2).translate(-x, b.spot.y - y - .16, -z);
-    this.base = new THREE.Mesh(floor, new THREE.MeshStandardMaterial({ color: 0x926949 }));
-    this.add(this.base);
+    const model = new THREE.Mesh(g, mesh.material);
+    model.customDepthMaterial = mesh.customDepthMaterial;
+    model.castShadow = model.receiveShadow = true;
+    this.add(model);
     this.batch.array.fill(0, firstIndex, firstIndex + indices);
     this.batch.addUpdateRange(firstIndex, indices);
     this.batch.needsUpdate = true;
-    town.site.displaced.add(index);
-    town.add(this);
+    parent.add(this);
     this.update();
   }
 
@@ -74,14 +67,63 @@ class FlyingBuilding extends THREE.Group {
   }
 
   restore() {
-    this.parent.site.displaced.delete(this.body.plan.index);
     this.removeFromParent();
     this.batch.array.set(this.original, this.offset);
     this.batch.addUpdateRange(this.offset, this.original.length);
     this.batch.needsUpdate = true;
     for (const mesh of this.children) mesh.geometry.dispose();
+  }
+}
+
+class FlyingBuilding extends FlyingMesh {
+  constructor(town, body) {
+    const { index, x, y, z } = body.plan;
+    super(town, body, town.ranges[index]);
+    const b = town.survey.buildings[index];
+    const plans = b.parts.map(p => new THREE.Shape(p.poly.map(([u, v]) => new THREE.Vector2(u, v))));
+    const floor = new THREE.ExtrudeGeometry(plans, { depth: .55, bevelEnabled: false });
+    floor.rotateX(Math.PI / 2).translate(-x, b.spot.y - y - .16, -z);
+    this.base = new THREE.Mesh(floor, new THREE.MeshStandardMaterial({ color: 0x926949 }));
+    this.add(this.base);
+    town.site.displaced.add(index);
+  }
+
+  restore() {
+    this.parent.site.displaced.delete(this.body.plan.index);
+    super.restore();
     this.base.material.dispose();
   }
+}
+
+// Street figures keep their original clothes, size and facing. Move just
+// the struck instance, or the photographer's whole rig, around its center.
+class FlyingPerson {
+  constructor(body) {
+    this.body = body;
+    const { person: { mesh, index }, x, y, z } = body.plan;
+    this.original = new THREE.Matrix4();
+    if (mesh.isInstancedMesh) mesh.getMatrixAt(index, this.original);
+    else this.original.compose(mesh.position, mesh.quaternion, mesh.scale);
+    this.local = new THREE.Matrix4().makeTranslation(-x, -y, -z).multiply(this.original);
+    this.pose = new THREE.Matrix4();
+    this.rotation = new THREE.Quaternion();
+  }
+
+  set(matrix) {
+    const { mesh, index } = this.body.plan.person;
+    if (mesh.isInstancedMesh) {
+      mesh.setMatrixAt(index, matrix);
+      mesh.instanceMatrix.needsUpdate = true;
+    } else matrix.decompose(mesh.position, mesh.quaternion, mesh.scale);
+  }
+
+  update() {
+    this.pose.makeRotationFromQuaternion(this.rotation.copy(this.body.quaternion));
+    const { x, y, z } = this.body.position;
+    this.set(this.pose.setPosition(x, y, z).multiply(this.local));
+  }
+
+  restore() { this.set(this.original); }
 }
 
 export class Crash {
@@ -93,8 +135,10 @@ export class Crash {
     this.cameraYaw = ride.cameraYaw;
     this.hidden = new Set();
     this.houses = [];
+    this.people = [];
     this.effects = [];
     this.t = this.nextShadow = this.peak = this.hits = 0;
+    this.lastShot = -Infinity;
     this.dustAt = 0;
     this.lastClear = { x: motion.x, z: motion.z, yaw: motion.yaw };
     this.ring = new THREE.Mesh(new THREE.RingGeometry(.94, 1, 48),
@@ -107,8 +151,12 @@ export class Crash {
     const { motion: m, life, sound } = ride;
     const hit = m.crash;
     this.focus = this.physics.launch(hit);
-    this.lastShot = this.t;
     this.hits++;
+    if (hit.person) {
+      sound.scream();
+      return;
+    }
+    this.lastShot = this.t;
     // Carry through the open lot. The rebound lifts the car or rears the
     // horse, but the player can steer, brake or pursue the building throughout.
     m.speed = m.impact * .51;
@@ -117,7 +165,6 @@ export class Crash {
     m.lift = 0;
     this.effects.push(new Burst(life, hit.x, life.h(hit.x, hit.z), hit.z, m.car),
       new Neighbors(life, hit.x, hit.z));
-    sound.endCrash();
     sound.crash(m.car, false);
   }
 
@@ -141,13 +188,18 @@ export class Crash {
     this.physics.advance(dt, m);
     for (const event of this.physics.events.splice(0)) {
       const { body, point, speed, type } = event;
+      const person = body.plan.person;
       if (type === 'release') {
-        this.houses.push(new FlyingBuilding(life.town, body));
+        if (person) {
+          person.flying = true;
+          this.people.push(person.range ? new FlyingMesh(life, body, person.range) : new FlyingPerson(body));
+        } else this.houses.push(new FlyingBuilding(life.town, body));
         this.nextShadow = 0;
       } else if (type === 'hit') {
         this.focus = body;
         this.hits++;
-        sound.land(0);
+        if (person) sound.scream();
+        else sound.land(0);
       } else if (this.t >= this.dustAt && speed > 16) {
         this.dustAt = this.t + .12;
         sound.land(speed > 45 ? 0 : speed > 28 ? 1 : 2);
@@ -155,9 +207,9 @@ export class Crash {
       }
     }
     let moving = false;
-    for (const house of this.houses) {
-      house.update();
-      if (house.body.velocity.lengthSquared() > .01) moving = true;
+    for (const model of [...this.houses, ...this.people]) {
+      model.update();
+      if (model.body.velocity.lengthSquared() > .01) moving = true;
     }
     if (this.t >= this.nextShadow && (moving || !this.nextShadow)) {
       ride.invalidateShadow();
@@ -169,23 +221,29 @@ export class Crash {
         effect.update(effect.age);
         return true;
       }
+      // Any launched runner still uses its slot in the crowd mesh.
+      if (effect.runners?.some(q => q.flying)) return true;
       effect.dispose();
       return false;
     });
     const p = this.focus.position;
     const ground = life.h(p.x, p.z);
     this.ring.position.set(p.x, ground + .28, p.z);
-    this.ring.scale.setScalar(clamp(this.focus.boundingRadius * .65, 7, 32));
+    this.ring.scale.setScalar(this.focus.plan.person ? 2.5 : clamp(this.focus.boundingRadius * .65, 7, 32));
     this.ring.visible = p.y - ground > this.focus.plan.h * .5 + 4;
     this.peak = Math.max(this.peak, p.y - ground - this.focus.plan.h / 2);
     this.flip = elapsed < .925 ? elapsed / .925 : 0;
     if (this.canRestore(m)) this.lastClear = { x: m.x, z: m.z, yaw: m.yaw };
   }
 
-  // Keep a safe parking position in case the visitor restores the town
-  // while driving through what used to be a shop.
+  // Park clear of returning walls and pedestrians. Temporary runners
+  // disappear entirely on reset.
   canRestore(m) {
-    return !touchesWall(this.life.site, m.car, m.x, m.z, m.yaw, null, true);
+    if (touchesWall(this.life.site, m.car, m.x, m.z, m.yaw, null, true)) return false;
+    return !this.people.some(({ body }) => {
+      const q = body.plan.person;
+      return !q.path && touchesPerson(m, q);
+    });
   }
 
   // Cut away foreground roofs only if they would hide the player.
@@ -259,10 +317,14 @@ export class Crash {
     }
     const spin = turn(yaw - this.cameraYaw);
     if (distance > 6) this.cameraYaw += clamp(spin * 5, -3.1, 3.1) * dt;
-    const range = clamp(31 + height * .53 + this.focus.boundingRadius * .28, 35, 108);
+    // Keep a small figure below the controls at the top of a phone screen.
+    // Look just past the driver's shoulder so both silhouettes stay legible.
+    const person = this.focus.plan.person;
+    const range = person ? 24 + height * .41 : clamp(31 + height * .53 + this.focus.boundingRadius * .28, 35, 108);
+    const side = person ? Math.min(8, range * .2) : 0;
     const cam = c.pose();
-    const x = m.x + Math.sin(this.cameraYaw) * range;
-    const z = m.z + Math.cos(this.cameraYaw) * range;
+    const x = m.x + Math.sin(this.cameraYaw) * range + Math.cos(this.cameraYaw) * side;
+    const z = m.z + Math.cos(this.cameraYaw) * range - Math.sin(this.cameraYaw) * side;
     const y = this.life.h(m.x, m.z) + 19 + height * .48 + smooth(45, 175, distance) * 17;
     this.eyeHeight = lerp(this.eyeHeight ?? y, y, 1 - Math.exp(-dt * 7));
     const near = Math.atan2(model.position.y + 3 - this.eyeHeight, range);
@@ -270,7 +332,7 @@ export class Crash {
     c.camera.fov = lerp(c.camera.fov, innerWidth < innerHeight ? 78 : 69, this.mix);
     const position = [x, this.eyeHeight, z];
     c.set(cam.p.map((v, i) => lerp(v, position[i], this.mix)),
-      cam.yaw + turn(this.cameraYaw - cam.yaw) * this.mix, lerp(cam.look, lerp(near, far, .46), this.mix));
+      cam.yaw + turn(this.cameraYaw - cam.yaw) * this.mix, lerp(cam.look, lerp(near, far, person ? .65 : .46), this.mix));
     this.clearView(m, c);
     if (this.mix > .17) {
       model.rider.visible = true;
@@ -280,13 +342,17 @@ export class Crash {
 
   get message() {
     const n = this.houses.length;
-    return n + (n === 1 ? ' building' : ' buildings') + ' · ' + this.hits + (this.hits === 1 ? ' hit' : ' hits') +
+    return (n ? n + (n === 1 ? ' building' : ' buildings') + ' · ' : '') + this.hits + (this.hits === 1 ? ' hit' : ' hits') +
       ' · Peak ' + Math.round(this.peak) + ' ft';
   }
 
   dispose() {
     for (const i of this.hidden) this.life.town.set(i, 'fade', 0);
     for (const house of this.houses) house.restore();
+    for (const model of this.people) {
+      model.restore();
+      model.body.plan.person.flying = false;
+    }
     for (const effect of this.effects) effect.dispose();
     this.ring.removeFromParent();
     this.ring.geometry.dispose();

@@ -1,8 +1,9 @@
 import { clamp, lerp, smooth } from './kit.js';
-import { rides, aimedAt, obstacles, roadAt, clearStart } from './traffic.js';
+import { rides, aimedAt, obstacles, roadAt, clearStart, touchesPerson } from './traffic.js';
 import { Motion, approached, mph } from './motion.js';
 import { Mount, park, take } from './mount.js';
-import { RideSound, Trail } from './ride-effects.js';
+import { Trail } from './ride-effects.js';
+import { RideSound } from './ride-sound.js';
 import { Crash } from './crash.js';
 
 const $ = id => document.getElementById(id);
@@ -204,7 +205,7 @@ export class Riding {
     this.sound.stop();
     this.invalidateShadow();
     for (const q of this.life.movers) q.waiting = false;
-    this.model = this.life = this.trail = this.motion = this.chosen = null;
+    this.model = this.life = this.trail = this.motion = this.chosen = this.quietPerson = null;
     this.pointers.clear();
     c.keys.clear();
     c.touches.clear();
@@ -242,7 +243,8 @@ export class Riding {
     const steer = Number(pressed.left) - Number(pressed.right);
     const brake = c.keys.has(' ') || (pressed.go && pressed.back);
     const clear = obstacles(life, m, c.box);
-    m.update(dt, { drive, steer, brake, boost, playing: !!this.crash }, clear, this.model.slope || 0);
+    m.update(dt, { drive, steer, brake, boost, playing: !!this.crash?.houses.length }, clear, this.model.slope || 0);
+    if (this.quietPerson && !touchesPerson(m, this.quietPerson, 1)) this.quietPerson = null;
     if (m.crash && !c.still) {
       if (!this.crash) {
         this.crash = new Crash(this);
@@ -251,6 +253,12 @@ export class Riding {
         $('play').hidden = false;
       }
       this.crash.launch(this);
+    } else if (m.crash?.person) {
+      // Reduced motion keeps the person in place. Holding the throttle
+      // against them should sound only once until the ride pulls away.
+      m.speed = m.side = m.turn = 0;
+      if (this.quietPerson !== m.crash.person) this.sound.scream();
+      this.quietPerson = m.crash.person;
     } else if (m.crash) {
       this.quietHit = this.time;
       this.sound.crash(m.car, true);

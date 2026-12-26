@@ -106,6 +106,7 @@ export class Life extends THREE.Group {
     const color = (hex, v) => C.set(hex).multiplyScalar(v), stride = (g, list) => g.setAttribute('stride', new THREE.InstancedBufferAttribute(new Float32Array(list), 2));
     this.people = [];
     const instanced = (name, list, still, moving) => {
+      const person = /^(man|farmer|woman|child)$/.test(name);
       const m = figure(name, still), g = m.geometry();
       g.setAttribute('gait', new THREE.BufferAttribute(new Float32Array(m.gait.slice(0, m.n * 3)), 3));
       stride(g, list.flatMap(q => moving ? [q.name === 'auto' ? 0 : q.name === 'buggy' ? 8 : 5.6, this.rnd() * 6] : [0, 0]));
@@ -115,13 +116,13 @@ export class Life extends THREE.Group {
       mesh.frustumCulled = false;
       list.forEach((q, i) => {
         mesh.setColorAt(i, color(q.own, this.rnd.range(0.88, 1.12)));
-        Object.assign(q, { name, mesh, index: i });
+        Object.assign(q, { name, mesh, index: i, person });
       });
       (moving ? this.moving : this).add(mesh);
-      if (/^(man|farmer|woman|child)$/.test(name)) this.people.push(mesh);
+      if (person) this.people.push(mesh);
       return mesh;
     };
-    for (const [name, list] of this.lists) { const mesh = instanced(name, list, true, false); list.forEach((q, i) => mesh.setMatrixAt(i, this.pose(q.x, q.z, q.dx, q.dz, RIGS[name].long, q.lift, /^(man|farmer|woman|child)$/.test(name) ? this.rnd.range(0.94, 1.05) : 1))); }
+    for (const [name, list] of this.lists) { const mesh = instanced(name, list, true, false); list.forEach((q, i) => mesh.setMatrixAt(i, this.pose(q.x, q.z, q.dx, q.dz, RIGS[name].long, q.lift, q.person ? this.rnd.range(0.94, 1.05) : 1))); }
     const kinds = [...new Set(this.movers.map((q) => q.name))]; this.fleet = kinds.map((name) => { const list = this.movers.filter((q) => q.name === name); return { name, list, mesh: instanced(name, list, false, true), rubber: RIGS[name].rubber }; });
     this.actors = [...this.lists.values()].flat().concat(this.movers);
     this.wheels = [false, true].map((rubber) => { const list = this.movers.filter((q) => !!RIGS[q.name].rubber === rubber && RIGS[q.name].wheels.length); if (!list.length) return null; const m = wheelFigure(rubber), g = m.geometry(); g.setAttribute('gait', new THREE.BufferAttribute(new Float32Array(m.n * 3), 3)); stride(g, new Array(list.length * 8).fill(0)); const mesh = new THREE.InstancedMesh(g, this.material, list.length * 4); for (let i = 0; i < list.length * 4; i++) mesh.setColorAt(i, C.set(0xffffff)); mesh.frustumCulled = false; mesh.receiveShadow = true; this.moving.add(mesh); return { mesh, list }; }).filter(Boolean);

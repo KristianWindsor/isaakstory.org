@@ -46,6 +46,19 @@ export function aimedAt(life, list, ray, limit) {
 
 const carSamples = [-3.1, 0, 3.1], horseSamples = [-1.7, 0, 1.9];
 
+// Signed clearance from a sample center to an actor's footprint.
+function gap(q, half, width, x, z) {
+  x -= q.x;
+  z -= q.z;
+  return Math.max(Math.abs(x * q.dx + z * q.dz) - half, Math.abs(z * q.dx - x * q.dz) - width);
+}
+
+export function touchesPerson({ car, x, z, yaw }, q, margin = 0) {
+  const dx = -Math.sin(yaw), dz = -Math.cos(yaw);
+  return (car ? carSamples : horseSamples).some(u =>
+    gap(q, q.half ?? .5, q.width ?? .7, x + dx * u, z + dz * u) < (car ? 2.65 : 1) + margin);
+}
+
 // Use exactly the same footprint for driving and restoring the original
 // lots. A jump can deflect a loose house, but standing walls stay solid.
 export function touchesWall(site, car, x, z, yaw, contact, original = false) {
@@ -71,7 +84,7 @@ export function obstacles(life, motion, bounds) {
   const radius = car ? 2.65 : 1;
   const discs = car ? carSamples : horseSamples;
   for (const q of life.actors) {
-    if (q.claimed && !q.parked) continue;
+    if (q.flying || (q.claimed && !q.parked)) continue;
     if (Math.abs(q.x - x) > 54 || Math.abs(q.z - z) > 54) continue;
     const { long, horses } = RIGS[q.name];
     if (horses) {
@@ -90,9 +103,9 @@ export function obstacles(life, motion, bounds) {
       blocks.push({ q, half: long / 2, width: long > 24 ? 4.7 : long <= 2 ? .7 : 2.65 });
     }
   }
-  // People and rigs posed for a photograph hold still, so ride around them.
+  // Include people posing for a photograph and neighbors out in the street.
   for (const q of life.fixtures) {
-    if (Math.abs(q.x - x) < 54 && Math.abs(q.z - z) < 54) blocks.push({ q, half: q.half, width: q.width });
+    if (!q.flying && Math.abs(q.x - x) < 54 && Math.abs(q.z - z) < 54) blocks.push({ q, half: q.half, width: q.width });
   }
   const features = life.survey.features.filter(f => {
     if (f.type === 'fence') return distanceToEdge(f.line, x, z, false) < 25;
@@ -105,15 +118,16 @@ export function obstacles(life, motion, bounds) {
     for (const u of discs) {
       const cx = a + dx * u, cz = b + dz * u;
       for (const { q, half, width } of blocks) {
-        const along = Math.abs((cx - q.x) * q.dx + (cz - q.z) * q.dz);
-        const cross = Math.abs((cz - q.z) * q.dx - (cx - q.x) * q.dz);
-        if (along >= half + radius || cross >= width + radius) continue;
+        if (q.person && motion.lift > (q.lift || 0) + (q.tall || 6)) continue;
+        const distance = gap(q, half, width, cx, cz);
+        if (distance >= radius) continue;
         // Reject a new overlap, but allow separation from passing traffic.
-        const ox = motion.x - Math.sin(motion.yaw) * u - q.x;
-        const oz = motion.z - Math.cos(motion.yaw) * u - q.z;
-        const oldAlong = Math.abs(ox * q.dx + oz * q.dz);
-        const oldCross = Math.abs(oz * q.dx - ox * q.dz);
-        if (Math.max(along - half, cross - width) < Math.max(oldAlong - half, oldCross - width)) return false;
+        const ox = motion.x - Math.sin(motion.yaw) * u;
+        const oz = motion.z - Math.cos(motion.yaw) * u;
+        if (distance < gap(q, half, width, ox, oz)) {
+          if (contact && q.person) contact.person = q;
+          return false;
+        }
       }
       for (const f of features) {
         if (f.type === 'pile' && inside(f.poly, cx, cz)) return false;

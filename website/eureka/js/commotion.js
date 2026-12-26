@@ -53,18 +53,22 @@ export class Neighbors extends THREE.Group {
         const delay = random.range(.1, .8);
         speed[j * 2] = random.range(10, 15);
         speed[j * 2 + 1] = random() * 6;
-        this.runners.push({ mesh, path, j, delay, size: random.range(.91, 1.09) });
+        this.runners.push({ mesh, path, index: j, delay, size: random.range(.91, 1.09),
+          person: true, dx: 1, dz: 0, half: .6, width: .6 });
         mesh.setColorAt(j, new THREE.Color(random.pick([0x934f31, 0x514134, 0x2f4556, 0x777058, 0x624050, 0x31564c])));
       });
       this.add(mesh);
     }
     this.pose = new THREE.Object3D();
+    life.fixtures.push(...this.runners);
     life.add(this);
   }
 
   update(t) {
     const pose = this.pose;
-    for (const { mesh, path, j, delay, size } of this.runners) {
+    for (const runner of this.runners) {
+      if (runner.flying) continue;
+      const { mesh, path, index, delay, size } = runner;
       const start = t - delay, retreat = t - 3.1 - delay * .42;
       const d = Math.min(path.length - 1, Math.max(0, start * 7.4)) * (1 - smooth(0, 1.4, retreat));
       const k = Math.min(Math.floor(d), path.length - 2), a = path[k], b = path[k + 1];
@@ -74,11 +78,15 @@ export class Neighbors extends THREE.Group {
       pose.rotation.x = Math.sin(start * 9) * .13;
       pose.scale.setScalar(size * smooth(0, .15, start) * (1 - smooth(1.22, 1.4, retreat)));
       pose.updateMatrix();
-      mesh.setMatrixAt(j, pose.matrix);
+      mesh.setMatrixAt(index, pose.matrix);
       mesh.instanceMatrix.needsUpdate = true;
+      runner.x = pose.scale.x > .8 ? pose.position.x : Infinity;
+      runner.z = pose.position.z;
+      runner.lift = bounce;
     }
   }
   dispose() {
+    this.parent.fixtures = this.parent.fixtures.filter(q => !this.runners.includes(q));
     this.removeFromParent();
     for (const mesh of this.children) { mesh.geometry.dispose(); mesh.dispose(); }
   }

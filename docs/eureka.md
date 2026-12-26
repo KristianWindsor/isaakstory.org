@@ -59,10 +59,18 @@ Run `scripts/check.sh` after an edit. Also open the changed site in both views, 
 
 ## Ride physics
 
-The riding game uses [cannon-es 0.20.0](https://www.npmjs.com/package/cannon-es/v/0.20.0) under its [MIT license](../website/eureka/vendor/cannon-es-LICENSE.txt). The browser loads the local bundle. The simulation starts on the first full-speed impact. Its masses, launch impulses and restitution are game settings. Each moving building gets a separate mesh for the ride. Resetting restores the original triangle indices and collision footprints.
+The riding game uses [cannon-es 0.20.0](https://www.npmjs.com/package/cannon-es/v/0.20.0) under its [MIT license](../website/eureka/vendor/cannon-es-LICENSE.txt). The browser loads the local bundle. The simulation starts when a ride hits a pedestrian or hits a building at full speed. Its masses, launch impulses and restitution are game settings. Each moving building gets a separate mesh for the ride. Resetting restores the original figures, triangle indices and collision footprints.
 
 To reproduce the bundle in a scratch directory, extract the release tarball, put the following line in `entry.js` beside the extracted `package/` directory and run `deno bundle --platform browser --no-config --no-lock --minify entry.js --output cannon-es-0.20.0.min.js`. The checked-in copy used Deno 2.9.8.
 
 ```js
 export { World, SAPBroadphase, Body, Material, ContactMaterial, Vec3, Quaternion, Box, Heightfield, Plane } from './package/dist/cannon-es.js';
 ```
+
+## Ride sounds
+
+[RideSound](../website/eureka/js/ride-sound.js) loads short [mono MP3s](../website/eureka/audio/) on mounting. The engine joins stretches without speech from 3:45–4:00 of *Model T Driving Instructions*. The first 0.93 seconds include the crank. The loop ends at 5.045 seconds, before the encoder padding. Update both points if replacing that clip.
+
+The gallop runs at about 2.45 strides per second. Slower gaits use four separate 200 ms hoof strikes cut from the same recording. A building hit plays falling debris, with a metal impact for the car. A pedestrian hit plays the Wilhelm scream. **M** mutes the ride and **H** sounds the horn or neigh.
+
+The [old car horn](https://freesound.org/people/craigsmith/sounds/480002/) and [horse whinny](https://freesound.org/people/craigsmith/sounds/437110/) are excerpts from Craig Smith’s CC0 recordings on Freesound.

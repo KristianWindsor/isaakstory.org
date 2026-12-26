@@ -90,6 +90,10 @@ export function addPhotographers(life, views) {
     model.receiveShadow = true;
     model.castShadow = true;
     model.userData = { view: v, hits: [new THREE.Box3().setFromObject(model, true).expandByScalar(.28)], far: reachOf(v), perch: life.survey.buildings.findIndex(b => b.id === v.stand_on) };
+    if (!v.inside && !v.elevated && !v.stand_on) {
+      const dx = Math.sin(v.bearing * radians), dz = -Math.cos(v.bearing * radians);
+      life.fixtures.push({ person: true, mesh: model, x: x - dx * 3, z: z - dz * 3, dx, dz, half: .7, width: .7, lift: v.stand || 0 });
+    }
     group.add(model);
   }
   life.photographers = group;

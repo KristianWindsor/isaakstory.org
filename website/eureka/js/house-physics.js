@@ -78,8 +78,8 @@ export class HousePhysics {
   }
 
   release(body) {
-    const { index, mass } = body.plan;
-    this.loose.set(index, body);
+    const { index, mass, person } = body.plan;
+    this.loose.set(person ?? index, body);
     this.dirty = true;
     body.collisionFilterGroup = LOOSE;
     body.collisionFilterMask = STANDING | LOOSE | BUMPER | GROUND;
@@ -94,6 +94,7 @@ export class HousePhysics {
   }
 
   launch(hit) {
+    if (hit.person) return this.launchPerson(hit);
     const body = this.getBody(hit.building);
     if (!this.loose.has(hit.building)) this.release(body);
     const { vx, vz } = hit;
@@ -119,6 +120,29 @@ export class HousePhysics {
     return body;
   }
 
+  // A pedestrian tumbles about the waist. Start clear of the bumper,
+  // then let the same terrain, walls and moving bumper govern landings.
+  launchPerson({ person, vx, vz, car }) {
+    const { x, z, lift = 0 } = person;
+    const h = person.tall || (person.name === 'child' ? 4 : 5.9);
+    const y = this.height(x, z) + lift + h / 2;
+    const body = new Body({
+      position: new Vec3(x, y, z), shape: new Box(new Vec3(.7, h / 2, .7)),
+      linearDamping: .11, angularDamping: .35, sleepSpeedLimit: 1.7, sleepTimeLimit: .65,
+    });
+    body.plan = { person, x, y, z, h, mass: .06 };
+    this.world.addBody(body);
+    this.release(body);
+    const speed = Math.hypot(vx, vz), dx = vx / speed, dz = vz / speed;
+    const carry = 16 + speed * (car ? .67 : .87);
+    body.velocity.set(dx * carry, 43 + Math.min(36, speed * (car ? .32 : .58)), dz * carry);
+    body.angularVelocity.set(dz * 4.7, 1.6, -dx * 4.7);
+    body.lastHit = this.world.time;
+    body.lifting = true;
+    body.collisionFilterMask = LOOSE;
+    return body;
+  }
+
   limit(body) {
     for (const [vector, max] of [[body.velocity, 178], [body.angularVelocity, 5.2]]) {
       const speed = vector.length();
@@ -127,6 +151,7 @@ export class HousePhysics {
   }
 
   collide(body, { body: other, contact }) {
+    if (body.plan.person || other.plan?.person) return;
     const speed = contact.getImpactVelocityAlongNormal();
     if (speed < 10) return;
     const now = this.world.time;
