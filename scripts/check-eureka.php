@@ -1,6 +1,7 @@
 <?php
 // Validate the links that connect the timeline, source list, place index and plans.
 chdir(dirname(__DIR__));
+require 'website/lib/eureka-archive.php';
 
 function checkEureka(bool $ok, string $message): void {
     if (!$ok) {
@@ -8,8 +9,21 @@ function checkEureka(bool $ok, string $message): void {
     }
 }
 
+function numbers(mixed $value, int $count): bool {
+    return is_array($value) && count($value) === $count && count(array_filter($value, 'is_numeric')) === $count;
+}
+
 function townData(string $name): array {
     return json_decode(file_get_contents("website/eureka/data/$name.json"), true, 512, JSON_THROW_ON_ERROR);
+}
+
+function checkPhoto(array $photo): void {
+    $src = $photo['src'];
+    checkEureka(!empty($photo['alt']) && !empty($photo['credit']), "Missing alt or credit for $src");
+    $path = str_starts_with($src, '/eureka/archive/')
+        ? eurekaPlate(substr($src, strlen('/eureka/archive/')))
+        : 'website' . $src;
+    checkEureka($path !== null && is_file($path) && getimagesize($path) !== false, "Missing or invalid photo $src");
 }
 
 $index = townData('surveys');
@@ -21,7 +35,7 @@ foreach (['looks', 'town', 'terrain'] as $file) {
     townData($file);
 }
 foreach ($sources as $key => $source) {
-    $valid = isset($source['repo']) ? is_file($source['repo']) : filter_var($source['url'], FILTER_VALIDATE_URL);
+    $valid = isset($source['repo']) ? is_file(explode('#', $source['repo'])[0]) : filter_var($source['url'], FILTER_VALIDATE_URL);
     checkEureka((bool)$valid, "Missing source $key");
 }
 foreach (array_merge($places, $index['surveys']) as $entry) {
@@ -42,9 +56,12 @@ foreach ($index['surveys'] as $info) {
     foreach ($survey['buildings'] as $b) {
         $id = $b['id'];
         checkEureka(!isset($buildings[$year][$id]) && !empty($b['parts']), "Duplicate or empty $year building $id");
+        checkEureka(!isset($b['moved']) || numbers($b['moved'], 2), "Invalid $year shift for $id");
         $buildings[$year][$id] = true;
         foreach ($b['parts'] as $part) {
             checkEureka(count($part['poly']) >= 3, "Invalid $year footprint for $id");
+            [$from, $feet] = $part['height_photo'] ?? [null, 1];
+            checkEureka((!$from || isset($sources[$from])) && $feet > 0, "Invalid $year height from a photograph for $id");
             foreach ($part['poly'] as $pt) {
                 checkEureka(count($pt) === 2 && is_numeric($pt[0]) && is_numeric($pt[1]), "Invalid $year point for $id");
             }
@@ -54,17 +71,76 @@ foreach ($index['surveys'] as $info) {
 foreach ($places as $place) {
     $id = $place['id'];
     checkEureka(!isset($seen[$id]) && !empty($place['story']), "Duplicate or empty place $id");
-    $seen[$id] = true;
+    $seen[$id] = $place;
     foreach ($place['buildings'] ?? [] as $year => $building) {
         checkEureka(isset($buildings[$year][$building]), "Missing $year building $building for $id");
     }
     foreach ($place['photos'] ?? [] as $photo) {
-        $src = $photo['src'];
-        checkEureka(!empty($photo['alt']) && !empty($photo['credit']), "Missing alt or credit for $src");
-        $path = str_starts_with($src, '/eureka/archive/')
-            ? 'research/sources/dakota/img/eureka-south-dakota-northwestern-miller-1900/' . basename($src)
-            : 'website' . $src;
-        checkEureka(is_file($path), "Missing photo $src");
+        checkPhoto($photo);
     }
 }
-echo 'Checked Eureka surveys and ' . count($places) . " place histories.\n";
+$views = townData('views')['views'];
+foreach ($views as $view) {
+    $id = $view['id'];
+    checkEureka(!empty($id) && !isset($ids[$id]) && !empty($view['years']), "Duplicate or empty view $id");
+    $ids[$id] = true;
+    checkEureka(isset($sources[$view['source']], $seen[$view['place']]), "Missing source or place for $id");
+    $place = $seen[$view['place']];
+    foreach ($view['years'] as $year) {
+        checkEureka(in_array($year, $years, true) && (isset($place['buildings'][$year])
+            || in_array($year, $place['always'] ?? [], true)), "Invalid $year comparison for $id");
+        foreach (['building', 'stand_on'] as $key) {
+            checkEureka(!isset($view[$key]) || isset($buildings[$year][$view[$key]]), "Missing $year $key for $id");
+        }
+        $available[$year] = true;
+    }
+    checkPhoto($view);
+    checkEureka(count($view['position']) === 3 && $view['position'][2] > 0, "Invalid camera position for $id");
+    $print = $view['print'] ?? [0, 0, 1, 1];
+    foreach (array_merge($view['position'], $print, [$view['fov'], $view['bearing'], $view['pitch'],
+        $view['roll'] ?? 0, $view['shift'], $view['center'] ?? .5]) as $number) {
+        checkEureka(is_numeric($number) && is_finite($number), "Invalid camera value for $id");
+    }
+    checkEureka($view['fov'] > 0 && $view['fov'] < 180 && $view['bearing'] >= 0 && $view['bearing'] < 360, "Invalid lens or bearing for $id");
+    [$x, $y, $w, $h] = $print;
+    checkEureka(count($print) === 4 && $x >= 0 && $y >= 0 && $w > 0 && $h > 0
+        && $x + $w <= 1 && $y + $h <= 1, "Invalid print bounds for $id");
+    $stand = $view['stand'] ?? 0;
+    checkEureka(is_numeric($stand) && $stand >= 0 && $stand < $view['position'][2]
+        && (!$stand || isset($view['stand_on'])), "Invalid footing for $id");
+    checkEureka(is_numeric($view['boards'] ?? 0), "Invalid boards for $id");
+    checkEureka(empty($view['elevated']) || isset($view['overlook']), "Missing overlook for $id");
+    foreach (array_filter([$view['overlook'] ?? null, $view['overlook']['narrow'] ?? null]) as $overlook) {
+        checkEureka(numbers($overlook['from'], 3) && numbers($overlook['toward'], 2), "Invalid overlook for $id");
+    }
+}
+$views = array_column($views, null, 'id');
+$posed = 0;
+foreach (townData('scenes')['scenes'] as $scene) {
+    $id = $scene['view'];
+    checkEureka(isset($views[$id]) && !isset($staged[$id]) && !empty($scene['why']), "Unknown, repeated or unexplained scene $id");
+    $staged[$id] = true;
+    foreach ($scene['clear'] ?? [] as $ground) {
+        checkEureka(count($ground) >= 3, "Invalid clearing for $id");
+    }
+    foreach (array_merge($scene['rigs'] ?? [], $scene['crowd'] ?? []) as $rig) {
+        checkEureka(in_array($rig[0], ['load', 'driven', 'bare', 'oxen', 'idle'], true)
+            && numbers(array_slice($rig, 1, 3), 3), "Invalid wagon in $id");
+    }
+    foreach ($scene['things'] ?? [] as $thing) {
+        checkEureka(in_array($thing['kind'], ['touring car', 'farm wagon', 'ducks', 'shotgun'], true)
+            && numbers($thing['at'], 2), "Invalid object in $id");
+    }
+    foreach ($scene['people'] ?? [] as $person) {
+        $who = $person['who'] ?? '';
+        $on = $person['on'] ?? 0;
+        checkEureka($who !== '' && numbers($person['at'], 2), "Invalid person in $id");
+        checkEureka(is_numeric($on) || (in_array($on, ['stairs', 'floor'], true) && ($person['building'] ?? '') === 'main-310'), "Invalid height for $who in $id");
+        foreach (isset($person['building']) ? $views[$id]['years'] : [] as $year) {
+            checkEureka(isset($buildings[$year][$person['building']]), "Missing $year building under $who in $id");
+        }
+        $posed++;
+    }
+}
+checkEureka(count($available) === count($years), 'Each survey needs an opening photograph');
+echo 'Checked Eureka surveys, ' . count($places) . ' place histories, ' . count($views) . " viewpoints and $posed people posed for them.\n";

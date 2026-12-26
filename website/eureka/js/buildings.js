@@ -47,13 +47,14 @@ export class Site {
 export function wallHeight(b, p) {
   if (p.height) return p.height;
   if (p.height_from) return p.height_from[1];
+  if (p.height_photo) return p.height_photo[1]; // [source, feet], measured in a photograph
   const n = p.storeys || 1, k = b.kind;
   if (k === 'church') return n >= 2 ? 14 + 7 * n : p.tall_as ? 14 : 11;
   if (k === 'dwelling') return n >= 2 ? 18.5 : n > 1 ? 12.5 : 9.8;
   if (k === 'stable' || k === 'livery') return n >= 2 ? 17 : n > 1 ? 12 : p.tall_as ? 12 : k === 'livery' ? 12 : 8.8;
   if (k === 'shed' || k === 'autohouse') return n >= 2 ? 15 : n > 1 ? 11 : 7.8;
   if (k === 'granary' || k === 'elevator' || k === 'warehouse' || k === 'coal' || k === 'lumber' || k === 'ice') return n >= 2 ? 20 : n > 1 ? 14 : p.tall_as ? 14 : 11.5;
-  return n >= 3 ? 34 : n >= 2.5 ? 28 : n >= 2 ? 21.5 : n > 1 ? 15 : p.tall_as === 2 ? 18 : p.tall_as ? 15 : 11.5;
+  return n >= 3 ? 34 : n >= 2.5 ? 28 : n >= 2 ? 21.5 : n > 1 ? 15 : p.tall_as === 2 ? 18 : p.tall_as ? 15 : b.year < 1910 ? 10 : 11.5;
 }
 
 export class Builder {
@@ -443,7 +444,7 @@ export class Builder {
       if (fronts.includes(w) || w.len < 5) continue;
       const rear = w.n[0] * face[0] + w.n[1] * face[1] < -0.8, per = h / n;
       for (let s = 0; s < n; s++) spaced(w.len, rear ? 8 : 12, rear ? 3.6 : 7).forEach((q, i) => {
-        if (!this.open(w, q, 4)) return;
+        if (!this.open(w, q, 4) || !rear && look.plainSides) return;
         if (rear && s === 0 && i === 0) { door(m, w, q, lv.floor, 3, 6.8, { trim: look.trim, color: look.door, light: false }); this.steps(w, q, lv); return; }
         if (s === 0 && !rear && k !== 'hotel' && rnd() < 0.6) return;
         sash(m, w, q, lv.floor + s * per + 2.8, 2.6, Math.min(4.8, per - 4), { trim: look.masonry ? rgb(0xd8ccb2) : look.trim, bars: 2, glass: rnd.pick(['dark', 'shade', 'curtains']), hood: look.masonry });

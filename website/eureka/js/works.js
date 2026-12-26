@@ -5,11 +5,11 @@ import { LAYER as L, rgb, shade, clamp, lerp, centroid, bounds, clockwise, seede
 const RAW = [1, 0.97, 0.92], TIE = [0.5, 0.42, 0.35], RUST = [0.42, 0.3, 0.24], STEEL = [0.62, 0.62, 0.64], GAUGE = 4.708;
 const POSTS = [0.8, 0.77, 0.7];
 
-export function works(m, survey, ground, site) {
+export function works(m, survey, ground, site, looks = {}) {
   const rnd = seeded('works' + survey.year);
   for (const t of survey.tracks) track(m, t.line, ground, rnd);
   for (const f of survey.features) (make[f.type] || (() => {}))(m, f, ground, rnd, survey);
-  walks(m, survey, ground, site);
+  walks(m, survey, ground, site, looks);
 }
 
 /** Points every `gap` feet along a line, with the direction of travel. */
@@ -99,16 +99,25 @@ function mill(m, x, z, y, h, r) {
   const t = [[-r * 0.8, -1.3], [-r * 1.45, -1.9], [-r * 1.45, 1.9], [-r * 0.8, 1.3]].map(([o, e]) => [x + w[0] * o, hy + e, z + w[1] * o]), uv = [[0, 0], [4, 0], [4, 3], [0, 3]]; m.face(t, uv, L.paint, rgb(0x9c4a38)); m.face(t.slice().reverse(), uv, L.paint, rgb(0x9c4a38));
 }
 
-/** Plank walks along business fronts, as in the 1892 photograph. */
-function walks(m, survey, ground, site) {
+/** Plank walks along business fronts, as in the 1892 photograph. That photograph also gives the walk round the store. */
+function walks(m, survey, ground, site, looks) {
   const shops = /store|saloon|bank|hotel|office|hall|garage|fire/, o = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] };
   for (const b of survey.buildings) {
     if (!shops.test(b.kind) || !b.faces) continue;
+    const measured = looks[b.id]?.walk;
+    if (measured?.years.includes(survey.year)) { for (const deck of measured.decks) boards(m, deck, ground); continue; }
     const main = b.parts.filter((p) => !p.porch).reduce((a, p) => (!a || Math.abs(area(p.poly)) > Math.abs(area(a.poly)) ? p : a), null), n = o[b.faces];
     const w = walls(main.poly).filter((q) => q.n[0] * n[0] + q.n[1] * n[1] > 0.8).reduce((a, q) => (!a || (q.p[0] * n[0] + q.p[1] * n[1]) > (a.p[0] * n[0] + a.p[1] * n[1]) + 1 ? q : a), null);
     if (!w || w.len < 6) continue;
     const deep = 9.5, poly = clockwise([w.plan(-1.2, 0.05), w.plan(w.len + 1.2, 0.05), w.plan(w.len + 1.2, deep), w.plan(-1.2, deep)]), y = Math.max(ground(...w.plan(w.len / 2, 1)), ground(...w.plan(w.len / 2, deep)));
     m.prism(poly, y - 1.2, y + 0.55, L.weathered, shade(RAW, 0.6), { topLayer: L.plank, topColor: [0.97, 0.94, 0.89], ao0: 0.6 });
   }
+}
+/** A deck whose corners each stand their own height above the ground. */
+function boards(m, deck, ground) {
+  const p = clockwise(deck).map(([x, z, up]) => [x, ground(x, z) + up, z]), b = bounds(deck), long = b[3] - b[1] > b[2] - b[0];
+  m.face(p.slice().reverse(), p.map(([x, , z]) => long ? [z, x] : [x, z]).reverse(), L.plank, [0.97, 0.94, 0.89]);
+  p.forEach((a, i) => { const c = p[(i + 1) % p.length], l = Math.hypot(c[0] - a[0], c[2] - a[2]);
+    for (const [y0, y1, tone, ao] of [[0, -.17, .85, .9], [-.17, -.75, .5, .5]]) m.face([[c[0], c[1] + y1, c[2]], [a[0], a[1] + y1, a[2]], [a[0], a[1] + y0, a[2]], [c[0], c[1] + y0, c[2]]], [[l, y1], [0, y1], [0, y0], [l, y0]], L.weathered, shade(RAW, tone), ao); });
 }
 export { POSTS };

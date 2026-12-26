@@ -1,7 +1,62 @@
 {
   "about": "Appearances set by hand, by building. The fire maps give wall material, roof covering and size but no colours; anything not listed here gets a plausible period finish from the drawing code. siding is one of clapboard, weathered, batten, pressed, corrugated, stucco. Say why under \"why\", and cite a photograph where there is one.",
   "buildings": {
-    "main-310": { "inscription": "1892", "why": "Best reading of the worn numerals above the names in the early store photograph (photo-store). This does not date construction." },
+    "market-242-b": {
+      "marketFront": { "1921": "creamery" },
+      "why": "The Eureka Creamery Co. picture in the July 1920 Aberdeen feature fits the two-storey creamery on this corner. The cross gables, sign and upper windows follow the picture. The 1913 plan labels a dance hall here."
+    },
+    "market-229": {
+      "marketFront": { "1921": "cornerBank" },
+      "why": "The 1920 First National Bank photograph shows a long two-storey corner building, a good fit for this bank at Main. The identification and spacing of the windows are estimates."
+    },
+    "market-113-b": {
+      "marketFront": { "1921": "arches" },
+      "why": "The Farmers & Merchants Bank photograph in the July 1920 Aberdeen feature shows three arches on a narrow one-storey front. This bank is a possible match."
+    },
+    "market-207-208": {
+      "marketFront": { "1921": "print" },
+      "why": "This concrete block printing office may be the home of the Northwest Blade and Eureka Rundschau pictured in July 1920. The off-center entrance and wide window follow that picture."
+    },
+    "pfeffer-400": {
+      "openBelfry": [1913, 1921],
+      "why": "A small photograph labeled “REFORMED -1913” shows an open square belfry and a low entry beside the tower. The projections match the southeast corner on sheet 3. The exposure date is unknown."
+    },
+    "market-207-half": {
+      "onPosts": [1893],
+      "why": "Marked on posts in 1893. The bracing, side door and windows follow the probable match at left in the 1892 wheat market photograph. The 1898 plan shows an extra half storey and wings."
+    },
+    "f6-elevator-2": {
+      "evenEaves": [1898, 1904],
+      "why": "A photograph of the elevator row published in February 1900 (miller-1900, p. 425) shows the front section under the same roof line. Only the main section has a printed height."
+    },
+    "f6-elevator-3": {
+      "evenEaves": [1898],
+      "why": "A photograph of the elevator row published in February 1900 (miller-1900, p. 425) shows the front section under the same roof line. Only the main section has a printed height."
+    },
+    "main-310": {
+      "inscription": "1892",
+      "hardwareInterior": [1893, 1898, 1904],
+      "plainCornice": [1921],
+      "roofPoles": [1921],
+      "walk": {
+        "years": [1893, 1898, 1904],
+        "why": "Measured in photo-store: a plank walk about 6 feet deep that turns the corner to the stairs, and the end of a crossing. Each corner gives feet east, feet south and feet above grade.",
+        "decks": [
+          [[-58.9, -50.25, 0.41], [-23.6, -50.25, 0.41], [-23.6, -44.3, 0.38], [-58.9, -44.1, 0.36]],
+          [[-33.2, -50.25, 0.41], [-23.6, -50.25, 0.41], [-25.2, -67, 0.27], [-33.2, -67, 0.25]],
+          [[-34.4, -44.2, 0.34], [-30.8, -44.3, 0.34], [-30.8, -36, 0.1], [-34.4, -36, 0.1]]
+        ]
+      },
+      "streetLamp": { "year": 1921, "at": [0, -2.5], "height": 18, "posts": [[-55, 44], [45, -44]] },
+      "why": "The early store photograph (photo-store) shows a name panel and a worn date, either 1892 or 1893. The model shows 1892. The later views (main-card and eureka-views, p35) show a plain cornice. Only the latter shows the tall poles clearly. The choice of survey for these details is an estimate."
+    },
+    "g2-school-1": {
+      "dormers": [-43, -25, 0, 25, 43],
+      "porches": [-17, 17],
+      "why": "Offsets in feet from the center on the long west front. The college postcard (college-card) shows five dormer groups under a cupola and stairs to doors on each side of the central projection. The 1921 inset places both porches."
+    },
+    "pfeffer-403-b": { "towerCorner": "se", "why": "The 1920 Public School picture shows a tower over a corner entrance. The 1913 and 1921 plans clip the southeast corner. See photo-notes." },
+    "market-130-131": { "belfry": [1913, 1921], "why": "The Fourth of July photograph reproduced in South Dakota History 51 (2021), p. 260, appears to show this building. The upper openings, front gable and belfry are inferred for the later surveys. See photo-notes." },
     "main-412-413": { "siding": "batten", "paint": "#a3957e", "trim": "#cfc6b2", "why": "The largest building in town in 1898. No photograph of it is known, so it gets a quiet, unpainted-looking finish instead of a striking one." }
   }
 }

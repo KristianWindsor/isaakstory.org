@@ -24,6 +24,10 @@
             <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.7"/><path d="m15 15 6 6"/></svg>
             <span>Find<span class="wide"> a place</span></span>
         </button>
+        <button id="photos" class="paper" aria-label="Compare historical photographs" aria-haspopup="dialog" title="Compare historical photographs">
+            <svg viewBox="0 0 24 24"><path d="M2 6h5l2-3h6l2 3h5v14H2z"/><circle cx="12" cy="13" r="4"/></svg>
+            <span>Photos</span>
+        </button>
         <button id="map" class="paper" aria-pressed="false" title="Switch between the Sanborn map and the 3D town">
             <svg viewBox="0 0 24 24"><path d="M2 5 9 2l6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6 3V5"/></svg>
             <span>Map</span>
@@ -144,6 +148,43 @@
         </div>
     </section>
     </main>
+    <dialog id="album" aria-labelledby="photo-title" data-keys>
+        <div class="album-layout">
+            <div class="plate-area">
+                <div id="plate">
+                    <canvas id="reconstruction" aria-label="3D reconstruction from the estimated camera position"></canvas>
+                    <div id="exposure"><img id="original" alt=""></div>
+                    <div id="divider" aria-hidden="true"><span>‹ ›</span></div>
+                    <input type="range" id="mix" min="0" max="100" value="50" aria-label="Amount of historical photograph shown">
+                </div>
+                <p id="plate-status" role="status"></p>
+            </div>
+            <aside id="photo-info">
+                <div class="album-head">
+                    <span id="plate-count"></span>
+                    <button id="exit-photo" aria-label="Close photograph" autofocus><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+                </div>
+                <div class="album-body">
+                    <h2 id="photo-title"></h2>
+                    <p id="photo-date"></p>
+                    <div id="comparison">
+                        <button id="show-photo">Photo</button>
+                        <button id="split">Compare</button>
+                        <button id="show-model">3D town</button>
+                    </div>
+                    <p id="position"></p>
+                    <p id="photo-caption"></p>
+                    <p class="credits"><a id="full-size" target="_blank" rel="noopener">Full photograph ↗</a> · <a id="credit" target="_blank" rel="noopener"></a></p>
+                    <button id="go-photo" class="primary">Visit the viewpoint</button>
+                </div>
+                <nav class="album-nav" aria-label="Photograph navigation">
+                    <button id="previous-photo" aria-label="Previous photograph">←</button>
+                    <select id="views" aria-label="Choose photograph"></select>
+                    <button id="next-photo" aria-label="Next photograph">→</button>
+                </nav>
+            </aside>
+        </div>
+    </dialog>
     <p id="status" class="paper" role="status">Building the town…</p>
     <noscript><style>#status,nav {display:none}</style>Exploring the town requires JavaScript. <a href="/">Return home</a></noscript>
 </body>

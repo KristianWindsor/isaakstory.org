@@ -10,6 +10,7 @@ export class Town extends THREE.Group {
   constructor(survey, town, terrain, skins) {
     super();
     const ground = (x, z) => terrain.height(x, z), n = survey.buildings.length, cells = new Map(), signs = new Signs();
+    for (const b of survey.buildings) b.year = survey.year;
     this.survey = survey; this.year = survey.year; this.state = stateTexture(n);
     const mesher = (x, z) => { const k = Math.floor((x + 2000) / 700) * 100 + Math.floor((z + 2000) / 700); if (!cells.has(k)) cells.set(k, new Mesher(40000)); return cells.get(k); };
     const builder = new Builder(null, survey, ground, signs, town.looks); builder.streets = town.streets.filter((s) => s.since <= survey.year).flatMap((s) => s.lines.map((line) => ({ line })));
@@ -25,8 +26,8 @@ export class Town extends THREE.Group {
     });
     // Low orbits must clear tall elevator heads as well as ordinary rooflines.
     for (const item of builder.site.items) item.top = survey.buildings[item.index].spot.top;
-    const extra = new Mesher(60000); works(extra, survey, ground, builder.site); cells.set('works', extra);
-    signs.texture.needsUpdate = true; this.state.needsUpdate = true; this.site = builder.site; this.smoke = builder.smoke;
+    const extra = new Mesher(60000); works(extra, survey, ground, builder.site, town.looks); cells.set('works', extra);
+    signs.texture.needsUpdate = true; this.state.needsUpdate = true; this.site = builder.site; this.smoke = builder.smoke; this.levels = builder.levels;
     this.material = new TownMaterial(skins, this.state, signs.texture); this.depth = depthMaterial(this.state); this.triangles = 0;
     for (const m of cells.values()) {
       if (!m.m) continue;
@@ -51,7 +52,7 @@ export class Town extends THREE.Group {
       const b = this.survey.buildings[q.index], y0 = b.spot.y - 1, tall = q.part.porch ? 9 : wallHeight(b, q.part) + 4, y1 = b.spot.y + (b.tower && q.part === b.parts[0] ? b.tower.top : tall), [x0, z0, x1, z1] = q.box;
       let t0 = 0, t1 = 1e9; for (const [a, v, lo, hi] of [[o.x, d.x, x0, x1], [o.y, d.y, y0, y1], [o.z, d.z, z0, z1]]) { if (Math.abs(v) < 1e-9) { if (a < lo || a > hi) return; continue; } let p = (lo - a) / v, r = (hi - a) / v; if (p > r) [p, r] = [r, p]; t0 = Math.max(t0, p); t1 = Math.min(t1, r); if (t0 > t1) return; }
       if (best && t0 > best.t) return;
-      for (let i = 0; i <= 12; i++) { const t = t0 + ((t1 - t0) * i) / 12; if (inside(q.poly, o.x + d.x * t, o.z + d.z * t)) { if (!best || t < best.t) best = { t, index: q.index }; return; } }
+      for (let i = 0; i <= 12; i++) { const t = t0 + ((t1 - t0) * i) / 12; if (inside(q.poly, o.x + d.x * t, o.z + d.z * t)) { if (!best || t < best.t) best = { t, index: q.index, part: q.part }; return; } }
     });
     return best;
   }

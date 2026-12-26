@@ -67,10 +67,19 @@ for file in website/eureka/{js/*.js,data/*.json,vendor/*.js}; do
     curl --compressed -fsS "$url/${file#website/}" | cmp -s - "$file" || fail "incorrect response for $file"
 done
 for file in research/sources/dakota/img/eureka-sanborn-fire-insurance-maps-1893-1921/*.jpg \
+    research/sources/dakota/img/eureka-views/*.jpg \
     research/sources/dakota/img/eureka-south-dakota-northwestern-miller-1900/{p393-farmers-unloading-wheat,p393-street-scene-in-the-fall,p425-grain-warehouses}.jpg; do
     curl -fsS "$url/eureka/archive/${file##*/}" | cmp -s - "$file" || fail "missing Eureka image $file"
 done
 [[ $(curl -sS -o /dev/null -w '%{http_code}' "$url/eureka/archive/1898-sheet-6.jpg") == 404 ]] || fail "unknown survey sheet should return 404"
+
+[[ $home == *'href="/borders/"'* ]] || fail "the home page doesn't link to /borders/"
+[[ $(curl -fsS "$url/borders/") == "$(cat website/borders/index.html)" ]] || fail "/borders/ isn't served"
+check_redirect borders borders/
+php scripts/check-borders.php
+for file in website/borders/{borders.css,js/*.js,data/*.json}; do
+    curl --compressed -fsS "$url/${file#website/}" | cmp -s - "$file" || fail "incorrect response for $file"
+done
 
 # Each page must hold exactly its file's text, as HTML. The class that
 # marks the drop cap is left out.
