@@ -66,7 +66,21 @@ for (const ride of [east, horse]) {
   const bump = start();
   bump.speed = normal.speed;
   bump.update(.1, { drive: 1, steer: 0 }, building, 0);
-  check(!bump.crash && bump.impact > 0, 'A normal-speed bump must leave the building alone');
+  check(!bump.crash && bump.wall && bump.impact > 0, 'A normal-speed bump must sound without moving the building');
+
+  // The original sweep must identify the actual person, including when
+  // backing up. Do not require boost or a previous building crash.
+  const person = { x: 4, z: 0 };
+  for (const speed of [normal.speed, -5]) {
+    const m = start();
+    m.speed = speed;
+    m.update(1 / 60, { drive: 0, steer: 0 }, (_x, _z, _yaw, contact) => {
+      contact.person = person;
+      return false;
+    }, 0);
+    check(m.crash?.person === person && Math.sign(m.crash.vx) === Math.sign(speed), 'Keep the pedestrian and impact direction');
+    check(m.speed / speed > 0 && m.speed / speed < 1 && !m.impact, 'Carry through a pedestrian hit without a second bump');
+  }
 }
 const car = new Motion(east), pony = new Motion(horse);
 step(car, .5, { steer: 1 });
@@ -84,7 +98,7 @@ const flat = () => 0;
 const parked = { x: -75, z: 0, yaw: -Math.PI / 2 };
 const shot = { building: 0, car: true, vx: 124, vz: 0, x: -10, z: 0 };
 function shoot(hit, fps) {
-  const physics = new HousePhysics([house(0, 0)], flat, true, field);
+  const physics = new HousePhysics(hit.person ? [] : [house(0, 0)], flat, hit.car, field);
   const body = physics.launch(hit);
   for (let i = 0; i < fps; i++) physics.advance(1 / fps, parked);
   return body;
@@ -94,6 +108,21 @@ check(high.position.distanceTo(low.position) < .001, 'Fixed physics timestep ind
 check(high.position.y > shoot({ ...shot, vx: 113 }, 60).position.y, 'Speed determines launch height');
 const left = shoot({ ...shot, z: -5 }, 60), right = shoot({ ...shot, z: 5 }, 60);
 check(left.angularVelocity.y * right.angularVelocity.y < 0, 'Opposite corner hits reverse the spin');
+
+for (const car of [true, false]) {
+  const hit = { car, person: { x: 0, z: 0 }, vx: car ? 45 : 31, vz: 0 };
+  const person = shoot(hit, 60);
+  check(person.position.distanceTo(shoot(hit, 10).position) < .001, 'Pedestrian flight independent of display rate');
+  check(person.position.y > 12 && person.position.x > 10 && person.angularVelocity.length() > 1,
+    'A person tumbles up and away from the ride');
+  const town = new HousePhysics([house(45, 0)], flat, car, field);
+  const first = town.launch(hit);
+  const second = town.launch({ ...hit, person: { x: -15, z: 0 }, vx: -5 });
+  for (let i = 0; i < 300; i++) town.advance(1 / 60, parked);
+  check(first !== second && second.position.x < -15 && town.loose.size === 2 && !town.loose.has(0),
+    'Separate pedestrian hits leave standing buildings in place');
+}
+console.log('Checked pedestrian launches from both rides and contacts with buildings.');
 
 const physics = new HousePhysics([house(0, 0)], flat, true, field);
 const body = physics.launch(shot);

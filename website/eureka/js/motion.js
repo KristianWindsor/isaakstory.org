@@ -22,6 +22,7 @@ export class Motion {
     this.car = car;
     this.snow = snow;
     this.speed = this.side = this.steer = this.turn = 0;
+    this.lift = this.vy = 0;
     this.pitch = this.roll = this.travel = this.phase = this.impact = 0;
     this.gear = 1;
     this.gait = gaits[0];
@@ -31,6 +32,7 @@ export class Motion {
 
   update(dt, input, clear, slope) {
     this.impact = 0;
+    this.wall = false;
     this.crash = null;
     // A car at full throttle should never skip a wall on a slow frame.
     const steps = Math.max(1, Math.ceil(dt * 120));
@@ -70,17 +72,22 @@ export class Motion {
 
     // Record only the original sweep. The lateral probes below are for
     // sliding along a wall and mustn't trigger another impact.
-    // Only the first hit requires a full-speed run. Let a player who has
-    // discovered the game keep a rally going on a shorter stretch of road.
-    const contact = speed >= flatOut(car) * (playing && drive > 0 ? .38 : .85) ? {} : null;
+    // People can be struck at ordinary speeds, including in reverse.
+    // Only the first building requires a full-speed run.
+    const contact = {};
+    const launchSpeed = flatOut(car) * (playing && drive > 0 ? .38 : .85);
     if (clear(x, z, yaw, contact)) {
       this.x = x;
       this.z = z;
       this.yaw = yaw;
-    } else if (contact?.building != null) {
+    } else if ((contact.person && v > 0) || (contact.building != null && speed >= launchSpeed)) {
       // Keep the velocity at contact, including a sideways skid, before
       // resetting the controller. A glancing hit can send the house wide.
       this.crash = { ...contact, car, vx: dx * speed - dz * lean, vz: dz * speed + dx * lean };
+      if (contact.person) {
+        this.speed *= .55;
+        return;
+      }
       this.impact = v;
       this.speed = this.side = this.turn = this.steer = 0;
       this.pitch = this.roll = this.wheelAngle = 0;
@@ -94,6 +101,7 @@ export class Motion {
       if (Math.abs(vx) > moved * .63 && clear(x, this.z, this.yaw)) this.x = x;
       else if (Math.abs(vz) > moved * .63 && clear(this.x, z, this.yaw)) this.z = z;
       else {
+        if (contact.building != null) this.wall = true;
         this.impact = Math.max(this.impact, v);
         this.speed = 0;
       }

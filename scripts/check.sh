@@ -63,7 +63,7 @@ elif command -v node >/dev/null && node --experimental-default-type=module --ver
 else
     echo "Skipping ride motion tests (requires Deno or Node with ES module support)"
 fi
-for file in website/eureka/{js/*.js,data/*.json,vendor/*.js}; do
+for file in website/eureka/{js/*.js,data/*.json,vendor/*.js,audio/*.mp3}; do
     curl --compressed -fsS "$url/${file#website/}" | cmp -s - "$file" || fail "incorrect response for $file"
 done
 for file in research/sources/dakota/img/eureka-sanborn-fire-insurance-maps-1893-1921/*.jpg \

@@ -147,15 +147,25 @@ export function stage(life, scenes, views) {
   life.fixtures = [];
   for (const s of scenes) {
     const view = views.find(v => v.id === s.view), [lensX, lensZ, above] = view.position, lens = life.h(lensX, lensZ) + above, layers = new Map();
-    const layer = on => { if (!layers.has(on)) layers.set(on, { m: new Figure(), hits: [] }); return layers.get(on); };
+    const layer = on => { if (!layers.has(on)) layers.set(on, { m: new Figure(), hits: [], people: [] }); return layers.get(on); };
     const add = (o, draw, reach) => {
-      const { m, hits } = layer(o.building || ''), first = m.n, [x, z] = o.at;
+      const { m, hits, people } = layer(o.building || ''), first = m.n, firstIndex = m.m, [x, z] = o.at;
       const y = o.on === 'stairs' ? levels.stairs(z) : o.on === 'floor' ? levels.floor : life.h(x, z) + (o.on || 0);
       draw(m, x, y, z);
       const box = new THREE.Box3(), p = new THREE.Vector3();
       for (let i = first; i < m.n; i++) box.expandByPoint(p.fromArray(m.pos, i * 3));
       hits.push(box.expandByScalar(.15));
-      if (reach && !o.building && o.on !== 'floor') life.fixtures.push({ x, z, ...reach });
+      if (reach && !o.building && o.on !== 'floor') {
+        const q = { x, z, ...reach };
+        if (q.person) {
+          // Keep the photograph batched until this particular sitter is hit.
+          q.range = { start: first, count: m.n - first, firstIndex, indices: m.m - firstIndex };
+          q.lift = y - life.h(x, z);
+          q.tall = o.tall || 5.6;
+          people.push(q);
+        }
+        life.fixtures.push(q);
+      }
     };
     for (const o of s.things || []) {
       const a = turned(o.heading ?? 90), c = Math.cos(a), d = Math.sin(a), size = { 'touring car': [5.6, 2.7], 'farm wagon': [5.2, 2.65] }[o.kind];
@@ -175,7 +185,7 @@ export function stage(life, scenes, views) {
       const hands = (o.hands || ['down', 'down']).map(q => Array.isArray(q) ? [((q[0] - x) * c + (q[1] - z) * d) / k, (life.h(q[0], q[1]) + q[2] - y) / k, ((q[1] - z) * c - (q[0] - x) * d) / k] : q);
       sitter(m, o, hands, look);
       place(m, first, { x, y, z, turn: face });
-    }, { dx: 1, dz: 0, half: .6, width: .6 });
+    }, { person: true, dx: 1, dz: 0, half: .6, width: .6 });
     if (s.rigs) {
       const { hits } = layer('');
       for (const list of life.lists.values()) for (const q of list) if (q.photo === s.view) {
@@ -183,8 +193,9 @@ export function stage(life, scenes, views) {
         hits.push(new THREE.Box3().setFromPoints([-5.3, reach].flatMap(u => [-r, r].map(v => new THREE.Vector3(q.x + q.dx * u - q.dz * v, y, q.z + q.dz * u + q.dx * v)))).expandByPoint(new THREE.Vector3(q.x, y + 7, q.z)));
       }
     }
-    for (const [on, { m, hits }] of layers) {
+    for (const [on, { m, hits, people }] of layers) {
       const mesh = new THREE.Mesh(m.geometry(), life.plain);
+      for (const q of people) q.range.mesh = mesh;
       mesh.castShadow = mesh.receiveShadow = true;
       mesh.userData = { view, hits, far: reachOf(view), perch: on ? life.survey.buildings.findIndex(b => b.id === on) : -1 };
       group.add(mesh);
