@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" color="#764016">
+  <g fill="none" stroke="currentColor">
+    <circle cx="110" cy="110" r="80"/>
+    <circle cx="110" cy="110" r="76"/>
+    <circle cx="110" cy="110" r="61"/>
+    <circle cx="110" cy="110" r="48"/>
+    <circle cx="110" cy="110" r="73" stroke-width="6" pathLength="72" stroke-dasharray=".16 .84"/>
+    <circle cx="110" cy="110" r="71" stroke-width="10" pathLength="24" stroke-dasharray=".07 .93"/>
+    <g id="wind">
+      <path fill="currentColor" d="M110 110 99 99 110 18Z"/>
+      <path fill="#f6e6be" d="M110 110 121 99 110 18Z"/>
+    </g>
+    <g id="cardinal">
+      <use href="#wind" transform="rotate(90 110 110)"/>
+      <use href="#wind" transform="rotate(180 110 110)"/>
+      <use href="#wind" transform="rotate(270 110 110)"/>
+    </g>
+    <g transform="translate(110 110) rotate(45) scale(.65) translate(-110 -110)">
+      <use href="#wind"/>
+      <use href="#cardinal"/>
+    </g>
+    <circle cx="110" cy="110" r="7" fill="currentColor"/>
+  </g>
+  <text x="110" y="14" fill="currentColor" text-anchor="middle" font-family="serif">N</text>
+</svg>

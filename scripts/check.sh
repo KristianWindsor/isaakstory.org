@@ -46,7 +46,25 @@ check_redirect() {
 home=$(curl -fsS "$url/") || fail "the home page isn't served"
 novel=$(curl -fsS "$url/novel/") || fail "the novel index isn't served"
 [[ $home == *'href="/novel/"'* ]] || fail "the home page doesn't link to the novel index"
-[[ $home != *'href="/novel/chapter'* && $home != *'href="/chapter'* ]] || fail "the home page still lists chapters"
+[[ $home == *"$(cat website/journal/entries.html)"* ]] || fail "the travel journal isn't served at /"
+for file in website/journal/{*.css,*.js,*.svg,fonts/*.woff2,images/*.webp}; do
+    curl -fsS "$url/${file#website/}" | cmp -s - "$file" || fail "incorrect response for $file"
+done
+for stop in pabianice mosel eureka; do
+    [[ $home == *"href=\"#$stop\""* && $home == *"id=\"$stop\""* ]] || fail "missing journal jump to $stop"
+done
+for target in /borders/#1815/kulm /eureka/#1893/store; do
+    [[ $home == *"href=\"$target\""* ]] || fail "missing journal link to $target"
+done
+
+# The journal features three readings. The chapter index belongs only on /novel/.
+[[ $home != *'href="/chapter'* ]] || fail "the journal uses an old chapter URL"
+readings=$(grep -oE 'href="/novel/chapter[^"]+"' <<<"$home" | cut -d '"' -f2 | sort -u)
+[[ $(wc -l <<<"$readings") -eq 3 ]] || fail "expected three featured readings in the journal"
+while IFS= read -r path; do
+    [[ -f website$path.md ]] || fail "missing featured chapter $path"
+done <<<"$readings"
+
 [[ $novel == *'href="/"'* ]] || fail "the novel index doesn't link home"
 check_redirect novel novel/
 

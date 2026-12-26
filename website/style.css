@@ -23,7 +23,7 @@ body {
 a { color: #7a4e2d; }
 a:hover { color: #4a2e10; }
 
-/* ── Homepage and novel index ── */
+/* ── Novel index ── */
 .site-header { margin-bottom: 2.5rem; }
 
 .site-title {
@@ -33,13 +33,6 @@ a:hover { color: #4a2e10; }
     margin: 0 0 .3rem;
     border-bottom: 1px solid #d8cfc4;
     padding-bottom: .6rem;
-}
-
-.subtitle {
-    color: #666;
-    font-style: italic;
-    margin: .4rem 0 2rem;
-    font-size: 1rem;
 }
 
 ul { list-style: none; padding: 0; margin: 0; }

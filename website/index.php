@@ -126,7 +126,7 @@ function addDropCap(string $html): string {
 
 $prevChapter = $nextChapter = null;
 $prevTitle   = $nextTitle   = '';
-$pageTitle   = 'IsaakStory.org';
+$pageTitle   = 'The Isaak Story | IsaakStory.org';
 if ($chapter !== null) {
     $info      = chapterInfo($novelDir . $chapter . '.md');
     $pageTitle = $info['title'] . ' | IsaakStory.org';
@@ -161,7 +161,14 @@ if ($contentFile !== null) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= htmlspecialchars($pageTitle) ?></title>
+<?php if ($pageType === 'home'): ?>
+    <meta name="description" content="Follow Allegra McBirney’s family from Prussia through Poland and Bessarabia to the Dakotas in a historical novel, passenger records, photographs and interactive maps.">
+    <link rel="canonical" href="https://isaakstory.org/">
+    <link rel="stylesheet" href="/journal/journal.css">
+    <script defer src="/journal/journal.js"></script>
+<?php else: ?>
     <link rel="stylesheet" href="/style.css">
+<?php endif; ?>
 </head>
 <body>
 <?php if ($pageType !== 'home'): ?>
@@ -192,27 +199,19 @@ if ($contentFile !== null) {
     </nav>
     <?php endif; ?>
 <?php elseif ($pageType === 'home'): ?>
-    <header class="site-header">
-        <h1 class="site-title">IsaakStory.org</h1>
-        <p class="subtitle">The Ancestral Journey of Allegra McBirney and the Isaak Family</p>
-    </header>
-    <p>My grandmother, Allegra McBirney, grew up above her family’s hardware store
-        in the small town of Eureka, South Dakota. The story of how her family came
-        to be there stretches back more than two centuries, to the German countryside
-        of eighteenth-century Prussia.</p>
-    <p>IsaakStory is my ongoing effort to reconstruct and preserve that history.
-        It follows generations of the Isaak family through Poland during the Napoleonic
-        Wars, the German colonies of Bessarabia in the Russian Empire, and the
-        settlement of the American Dakotas.</p>
-    <nav aria-label="Explore IsaakStory">
-        <ul>
+    <nav id="top" aria-label="Explore IsaakStory">
+        <a class="brand" href="/">IsaakStory</a>
+        <button hidden aria-controls="explore" aria-expanded="false">Explore</button>
+        <ul id="explore">
             <li><a href="/novel/">The Novel</a></li>
             <li><a href="/eureka/">Eureka in 3D</a></li>
-            <li><a href="/borders/">Borders of Europe, 1700–2000</a></li>
-            <li><a href="/photo-gallery">Photo Gallery</a></li>
-            <li><a href="/map-gallery">Map Gallery</a></li>
+            <li><a href="/borders/">Borders of Europe</a></li>
+            <li><a href="/photo-gallery">Photographs</a></li>
+            <li><a href="/map-gallery">Maps</a></li>
+            <li><a class="external" href="https://github.com/KristianWindsor/isaakstory.org/tree/main/research">Research</a></li>
         </ul>
     </nav>
+    <?php readfile(__DIR__ . '/journal/entries.html'); ?>
 <?php elseif ($pageType === 'novel'): ?>
     <header class="site-header">
         <h1 class="site-title">The Novel</h1>
