@@ -19,7 +19,7 @@
         { "who": "Bearded man by the upper door", "at": [-32.1, -81.9], "on": "stairs", "building": "main-310", "tall": 5.6, "hat": "brown brim", "coat": "brown jacket", "vest": "charcoal", "beard": "full", "legs": "tan trousers", "hands": ["down", "chin"] },
         { "who": "Man in a wide hat", "at": [-30, -82.6], "on": "stairs", "building": "main-310", "face": 205, "tall": 5.5, "hat": "black wide", "coat": "black jacket", "buttoned": true, "legs": "black trousers" },
         { "who": "Man on the landing", "at": [-30.5, -89.5], "on": "stairs", "building": "main-310", "tall": 5.6, "hat": "charcoal cap", "shirt": "charcoal", "braces": true, "collar": "none", "legs": "charcoal trousers", "hands": ["hip", "down"] },
-        { "who": "Boy driving the wagon", "at": [-20.7, -68.1], "on": 4.9, "face": 188, "seated": true, "tall": 4.95, "hat": "black bowler", "coat": "charcoal jacket", "robe": "charcoal", "legs": "charcoal trousers", "hands": ["lap", "chin"] }
+        { "who": "Boy driving the wagon", "at": [-20.7, -68.1], "on": 4.9, "face": 188, "seated": true, "tall": 4.95, "hat": "black bowler", "coat": "charcoal jacket", "robe": "charcoal", "legs": "charcoal trousers", "hands": ["lap", "lap"] }
       ],
       "things": [
         { "kind": "farm wagon", "at": [-21, -71.4], "heading": 188, "horses": ["brown", "white"], "cans": 5 }
@@ -27,16 +27,17 @@
     },
     {
       "view": "interior",
-      "why": "The group down the aisle in Museum 328 (eureka-views). A blue arrow marks the man with a hand on the counter as Mewing, and David Isaak is written below the clerk behind it. The room behind them is imagined, so the spacing is too.",
+      "why": "The group down the aisle in Museum 328 (eureka-views). A blue arrow marks the man with a hand on the counter as Mewing, and David Isaak is written below the man behind it. The room behind them is imagined, so the spacing is too.",
       "people": [
-        { "who": "Clerk behind the counter", "at": [-53.5, -77.5], "on": "floor", "building": "main-310", "face": 125, "tall": 5.5, "shirt": "white", "vest": "charcoal", "tie": "bow", "legs": "charcoal trousers", "hands": [[-52.4, -76.9, 4.25], [-52.4, -78.1, 4.25]] },
-        { "who": "Second man behind the counter", "at": [-53.5, -90], "on": "floor", "building": "main-310", "face": 125, "tall": 5.5, "coat": "charcoal jacket", "vest": "charcoal", "legs": "charcoal trousers" },
+        { "who": "Man behind the counter", "at": [-53.5, -77.5], "on": "floor", "building": "main-310", "face": 125, "tall": 5.5, "hat": "charcoal cap", "coat": "charcoal jacket", "buttoned": true, "legs": "charcoal trousers", "hands": [[-52.4, -76.9, 4.25], [-52.4, -78.1, 4.25]] },
+        { "who": "Second man behind the counter", "at": [-53.5, -90], "on": "floor", "building": "main-310", "face": 125, "tall": 5.5, "hat": "black cap", "coat": "charcoal jacket", "vest": "charcoal", "legs": "charcoal trousers" },
         { "who": "Man with a hand on the counter", "at": [-48.4, -78.5], "on": "floor", "building": "main-310", "tall": 5.6, "hat": "charcoal cap", "coat": "grey jacket", "vest": "grey", "tie": "bow", "legs": "grey trousers", "hands": ["down", [-50.1, -78.2, 4.3]] },
-        { "who": "Man in the aisle", "at": [-45.7, -87], "on": "floor", "building": "main-310", "tall": 5.6, "hat": "black brim", "coat": "brown jacket", "vest": "brown", "legs": "charcoal trousers" },
-        { "who": "Man in a dark suit", "at": [-43.9, -92], "on": "floor", "building": "main-310", "tall": 5.6, "hat": "black bowler", "coat": "black jacket", "buttoned": true, "legs": "black trousers" },
-        { "who": "Man at the back", "at": [-43.6, -98], "on": "floor", "building": "main-310", "tall": 5.5, "coat": "charcoal jacket", "legs": "charcoal trousers", "hands": ["hip", "down"] },
-        { "who": "Man behind the stock", "at": [-36.3, -82], "on": "floor", "building": "main-310", "tall": 5.6, "hat": "brown brim", "coat": "charcoal jacket", "legs": "charcoal trousers" },
-        { "who": "Another man behind the stock", "at": [-36.3, -92], "on": "floor", "building": "main-310", "tall": 5.5, "coat": "brown jacket", "legs": "charcoal trousers" }
+        { "who": "Man in the aisle", "at": [-46.2, -87], "on": "floor", "building": "main-310", "tall": 5.6, "hat": "black brim", "coat": "brown jacket", "vest": "brown", "legs": "charcoal trousers" },
+        { "who": "Man in a dark suit", "at": [-44.9, -92], "on": "floor", "building": "main-310", "tall": 5.6, "hat": "black bowler", "coat": "black jacket", "buttoned": true, "legs": "black trousers" },
+        { "who": "Man at the back", "at": [-43.4, -98], "on": "floor", "building": "main-310", "tall": 5.5, "coat": "charcoal jacket", "legs": "charcoal trousers", "hands": ["hip", "down"] },
+        { "who": "Man in a fur cap behind the stock", "at": [-36.3, -82], "on": "floor", "building": "main-310", "tall": 5.6, "hat": "black fur", "tie": "black", "coat": "charcoal jacket", "legs": "charcoal trousers" },
+        { "who": "Another man behind the stock", "at": [-36.3, -92], "on": "floor", "building": "main-310", "tall": 5.5, "hat": "black brim", "coat": "brown jacket", "legs": "charcoal trousers" },
+        { "who": "Figure half hidden by a lampshade", "at": [-36.3, -99.5], "on": "floor", "building": "main-310", "tall": 5.4, "hat": "black brim", "coat": "charcoal jacket", "legs": "charcoal trousers" }
       ]
     },
     {
@@ -77,7 +78,7 @@
     },
     {
       "view": "hunters",
-      "why": "Two men, their car, a line of ducks and two shotguns in the postcard in our photo gallery. The two dark figures under the awning are blurred in the original.",
+      "why": "Two men, a car, a line of ducks and two shotguns in the postcard in our photo gallery. The two dark figures under the awning are blurred in the original.",
       "clear": [[[-156, -30], [-156, -45], [-134, -50], [-28, -50], [-28, -22], [-118, -20]]],
       "people": [
         { "who": "Hunter in a pale cap", "at": [-130.1, -41.4], "tall": 5.6, "hat": "cream cap", "coat": "brown overcoat", "fleece": true, "hem": 0.4, "legs": "brown trousers", "hands": [[-129.95, -39.3, 4.15], "fist"], "gloves": "brown" },

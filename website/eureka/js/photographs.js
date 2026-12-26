@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { Figure, person, loft } from './figures.js';
 import { LAYER, rgb } from './kit.js';
+import { wallHeight } from './buildings.js';
 import { $ } from './guide.js';
 import { reachOf } from './scenes.js';
 
@@ -97,20 +98,26 @@ export function addPhotographers(life, views) {
 
 // The photographer and everyone posing open the same picture. Give the tripod
 // a slightly larger hit area than its thin legs. Someone behind a wall must
-// never steal that building's click, but the roof he stands on is no wall.
+// never steal that building's click. The building they stand on is no obstacle
+// from within its outline, or from anywhere that sees over its eaves.
 export function pickPhoto(life, town, ray) {
   const hit = new THREE.Vector3();
-  let match, best = Infinity;
+  let match, feet, best = Infinity;
   for (const { visible, userData } of [...life.photographers.children, ...life.staged.children]) {
     if (!visible) continue;
     for (const box of userData.hits) {
       if (!ray.intersectBox(box, hit)) continue;
       const d = ray.origin.distanceTo(hit);
-      if (d < best && d < userData.far) { best = d; match = userData; }
+      if (d < best && d < userData.far) { best = d; match = userData; feet = box.min.y; }
     }
   }
-  const wall = match && town.pick(ray);
-  if (match && (!wall || wall.t > best || (match.perch >= 0 && wall.index === match.perch))) return match.view;
+  if (!match) return;
+  const wall = town.pick(ray);
+  if (!wall || wall.t > best) return match.view;
+  if (wall.index !== match.perch) return;
+  const b = town.survey.buildings[wall.index];
+  const eaves = b.spot.y + (wall.part === b.parts[0] && b.eaves || wallHeight(b, wall.part));
+  if (!wall.t || Math.min(feet, ray.at(wall.t, hit).y) > eaves - 1) return match.view;
 }
 
 export class Album {

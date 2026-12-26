@@ -24,7 +24,7 @@
       "title": "Wagons at the wheat market", "date": "1892", "match": "Probable railway yard",
       "src": "/img/photos/1892-eureka-wheat-market.jpg", "credit": "Eureka Pioneer Museum · 768", "source": "photo-market",
       "alt": "An elevated view over wagons and grain sacks toward a large building under scaffolding.",
-      "text": "Look at the timbers under the granary, left of center. The next year’s map marks a granary on posts behind Market Street. With the long building behind and City Hall under scaffolding, it fits best from the roof of Jno. Ell & Co.’s elevator. The planks up there are imagined. The nearer wagons and people follow the photograph. The crowd beyond is approximate.",
+      "text": "Look at the timbers under the granary, left of center. The next year’s map marks a granary on posts behind Market Street. The view, with City Hall under scaffolding, fits best from the roof of Jno. Ell & Co.’s elevator, but no record confirms it. The planks up there are imagined. The nearer wagons and people follow the photograph. The crowd beyond is approximate.",
       "position": [720.8, 458.8, 48.49], "bearing": 322.89, "pitch": -13.33, "roll": -4.73, "fov": 30.14, "center": 0.501, "shift": 0.523, "elevated": true, "stand": 43.3, "boards": 344.3, "stand_on": "f6-elevator-1", "overlook": { "from": [-55, 78, 24], "toward": [133, -76], "narrow": { "from": [-104, 100, 40], "toward": [133, -75] } },
       "print": [0.038, 0.014, 0.919, 0.958]
     },
@@ -65,7 +65,7 @@
       "title": "The sign behind the hunters", "date": "Undated postcard", "match": "Awning identified",
       "src": "/img/photos/1900s-eureka-duck-hunt.jpg", "credit": "IsaakStory photo gallery · original owner unknown", "source": "gallery",
       "alt": "Two men and a touring car hung with ducks. Isaak’s store sign is visible above the car at left.",
-      "text": "Look past the hunting party. The white letters on the west end of the canopy identify the five-and-ten-cent store. This view is much closer to the sidewalk than the Main Street postcard. The two hunters, their car and the ducks stand where the postcard shows them. We don’t know who they were, and the faces and colors are imagined.",
+      "text": "Look past the hunting party. The white letters on the west end of the canopy identify the five-and-ten-cent store. This view is much closer to the sidewalk than the Main Street postcard. The two hunters, the car and the ducks stand where the postcard shows them. We don’t know who the men were. Faces and colors are imagined.",
       "position": [-145.5, -37.0, 5.07], "bearing": 90.11, "pitch": -1.75, "roll": -2.62, "fov": 29.75, "center": 0.451, "shift": 0.375
     }
   ]
