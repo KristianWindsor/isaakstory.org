@@ -118,7 +118,7 @@ He took the violin.
 
 Hanna came up to his room after supper and stood in the doorway and saw the closed trunk and saw which case was on the chair. She did not say anything. She walked over and put her hand on the clarinet case for a moment, and then she went back downstairs.
 
-The clarinet stayed on the chair for nineteen months.
+The clarinet stayed on the chair for seventeen months.
 
 ---
 
@@ -198,11 +198,11 @@ Camp Funston was on a flat plain in eastern Kansas where the wind came from a di
 
 The 340th Machine Gun Battalion was being organized as part of the 89th Division. Most of Albert's fellow soldiers were South Dakota boys — German-Russians like himself, from Eureka and Hosmer and Leola and the small towns up and down the McPherson County line. He recognized half a dozen surnames the first morning at roll call. He nodded at the men who shared them. They nodded back.
 
-The drill sergeants were not from South Dakota. They were from Kansas and Missouri and Iowa, and they pronounced the German names of their recruits the way men pronounce the names of things they intend to break. *Shrye-burr.* *Eye-zack.* *Shmit-y.* They mispronounced them the first time deliberately and then watched to see if the recruit would correct them, and the recruits learned by the second day that the correct response to a deliberately mispronounced name was *yes, sergeant* and nothing else. Albert answered to *Eye-zack* for nineteen months without complaint.
+The drill sergeants were not from South Dakota. They were from Kansas and Missouri and Iowa, and they pronounced the German names of their recruits the way men pronounce the names of things they intend to break. *Shrye-burr.* *Eye-zack.* *Shmit-y.* They mispronounced them the first time deliberately and then watched to see if the recruit would correct them, and the recruits learned by the second day that the correct response to a deliberately mispronounced name was *yes, sergeant* and nothing else. Albert answered to *Eye-zack* for nearly seventeen months without complaint.
 
 The slurs were worse. A man from Kansas urinated on a private's bunk because the private's name was Schreiber. A drill sergeant asked Albert in front of the company whether he planned to shoot the wrong way when they got to France. A boy from Eureka named Hauser was beaten in the latrine one night by men from another company who had decided the war needed a target and Hauser was within reach.
 
-Albert learned the Hotchkiss M1914. Fifty-two pounds without the tripod, strip-fed, air-cooled, eight rounds per second. He learned to strip it and reassemble it in the dark by feel alone. He was promoted to corporal in the second month. He had not asked for the promotion. The captain had given it to him because the captain needed men who could stay calm when the world was exploding, and Albert at twenty-nine had a decade of life on most of the boys in his squad.
+Albert learned the Hotchkiss M1914. Fifty-two pounds without the tripod, strip-fed, air-cooled, eight rounds per second. He learned to strip it and reassemble it in the dark by feel alone. He was promoted to corporal in the second month. He had not asked for the promotion. The captain had given it to him because the captain needed men who could stay calm when the world was exploding, and Albert at thirty had a decade of life on most of the boys in his squad.
 
 In the evenings, after lights-out, he played the violin. Quietly. The barracks was a long wooden building with a row of bunks along each wall, and the sound of a violin in a quiet barracks at ten o'clock at night carried further than Albert had expected. He played German hymns. *Ein feste Burg ist unser Gott.* He played folk songs his mother had taught him as a child. *Shenandoah. Down in the Valley.* He played the way a man plays at three in the morning when he cannot sleep, and the only thing keeping the dark away is the small steady sound of the bow on the strings.
 
@@ -322,7 +322,7 @@ He addressed the card, gave it to a runner, and went back to his squad.
 
 ---
 
-Two weeks later, the 89th Division was redeployed to the Meuse-Argonne.
+In October the 89th Division was redeployed to the Meuse-Argonne.
 
 It had been raining in the Argonne for weeks before the Americans arrived, and it kept raining after they arrived, and it did not stop. The trenches that had been trenches when the war began had become winding rivers — slow brown rivers with sandbag banks, rivers that a man waded along instead of walked through, rivers that smelled like decay and wet wool and the particular sweet rot of standing water covering things that had been alive. The mud between the trenches was worse. It came up to a man's knees in the better places and to his waist in the worse ones, and the worst places swallowed men, horses, even tanks. A pair of British tanks that had tried to cross a clearing on the third day were still there a week later, half-submerged, only their turrets sticking out of the brown.
 
@@ -330,7 +330,7 @@ The mud could swallow tanks. The gas was worse than the mud, but only because th
 
 The men on the other side of the wire spoke German. The shouting at night across no-man's-land — the curses and the prayers and the cries of the wounded — came in the language Albert had grown up with at his father's table. He understood every word. He understood the German prayers. He understood the German pleading of a man in the wire who had been hit in the stomach and wanted his mother. The understanding was a knife that went in with every voice and stayed in.
 
-The gas came on the night of the seventh of October.
+The gas came one night early in November.
 
 He was in a shell hole with three other men — Lucas and two of the younger boys. They had set up the Hotchkiss in the rim of the hole and had been laying down intermittent fire across a clearing for most of the day, and the order had come down at dusk to hold the position overnight. The rain had been falling since noon. The hole was filling with water, and the four of them were sitting on their packs to keep the packs dry.
 
@@ -380,7 +380,7 @@ He was thirsty all the time. The fluid loss through the broken skin was constant
 
 He stopped speaking in the second week. There was nothing to say, and saying anything cost him a breath he could not afford to spend, and Madame Levert — the small dark-haired French nurse who had taken care of him from his first morning in the tent — understood that he had stopped speaking and stopped expecting him to. She asked her questions in French and he answered with his eyes — closed for yes, open for no — and she changed his dressings without small talk and brought him water without small talk, and she sat with him sometimes in the evenings on the small wooden stool beside his cot for a few minutes, not saying anything, just sitting, and her presence beside him in the dark of the tent was the only kindness in his world for those weeks, and he held on to it the way a drowning man holds on to a rope.
 
-The armistice happened in the middle of his fifth week. The guns had been audible from the canvas walls the entire time he had been in the tent — a low continuous rumble from the east that became part of the air the way a heartbeat becomes part of the body. At eleven o'clock in the morning on the eleventh of November, the rumble stopped. It did not fade or taper. It stopped, all at once, the way a clock stops at the end of its winding.
+He had been in the tent only a few days when the armistice came. The guns had been audible from the canvas walls the entire time he had been in the tent — a low continuous rumble from the east that became part of the air the way a heartbeat becomes part of the body. At eleven o'clock in the morning on the eleventh of November, the rumble stopped. It did not fade or taper. It stopped, all at once, the way a clock stops at the end of its winding.
 
 The men in the tent heard it. One by one they turned their heads toward the canvas wall. Nobody said anything. A young English nurse came in through the entrance flap a minute later and she was crying, and she said, in English, *it's over, they've signed it, it's over*, and the men in the tent did not respond. Some of them closed their eyes. One of them, in a cot at the far end, said the word *Mutter* very quietly. Albert lay on his cot and listened to the silence outside the tent and thought it was the loudest silence he had ever heard.
 
@@ -404,7 +404,7 @@ She opened the letter. She read it through once silently, the way she read Engli
 
 *Dear Albert.*
 
-*I am writing to tell you what Mother could not. Father died on the morning of December twenty-first, last year. It was his heart. He had been failing since before you went to Camp Funston, and the doctor told us in November that it would not be long, and we did not tell you because Mother could not bear to and I agreed with her. I am telling you now because the war is over and you are coming home and you should not walk in the door without knowing.*
+*I am writing to tell you what Mother could not. Father had been failing since before you went to Camp Funston, and the doctor told us in November of last year that it would not be long, and we did not tell you because Mother could not bear to and I agreed with her. I am telling you now because the war is over and you are coming home and you should not walk in the door without knowing.*
 
 *Mother has been reading Psalm 91 every night. She will be glad to see you.*
 
@@ -420,7 +420,7 @@ Madame Levert folded the letter and laid it on the cot beside Albert's bandaged 
 
 Albert did not move for a long time.
 
-His father had been dead for almost a year. His father had been dead the entire time he had been in France. His father had been dead when he had stood at the rail of the *Khyber* and thought about him at seventeen looking at the tall city. His father had been dead when he had read the Psalms in his bunk at Camp Funston by the light of a lamp on a wooden crate. His father had been dead when he had written the postcard about the prisoners at Saint-Mihiel. His father had been dead when the gas had come in the shell hole. His father had been dead the whole time, and his mother had not told him, and his mother had written him every few weeks for a year and had filled the letters with the weather, and Albert understood — slowly, the way he understood most things — that she had not told him because she had been keeping him alive. A man in a trench in the Argonne did not need to know his father was dead. A man in a trench in the Argonne needed to believe there was a father waiting at home, and Hanna had given him that for as long as she could.
+His father had been dead for almost a year. His father had been dead the entire time he had been in France. His father had been dead when he had stood at the rail of the *Khyber* and thought about him at seventeen looking at the tall city. His father had been dead when he had read the Psalms in his bunk at Camp Funston by the light of a lamp on a wooden crate. His father had been dead when he had written the postcard about the prisoners at Saint-Mihiel. His father had been dead when the gas had come in the shell hole. His mother had written him every few weeks for a year and had filled the letters with the weather, and until this afternoon Albert had not known that the last words his father had spoken were about him.
 
 He thought about his father in the suit and the polka-dot tie at the kitchen table on the morning he had left.
 
@@ -440,7 +440,7 @@ He did not cry. He held the Bible against his bandaged hand and listened to the 
 
 ---
 
-Six weeks later, in a casual company at Saint-Aignan, Albert found his pack on a wooden shelf in a quartermaster's tent. The violin case was inside it.
+Late in December, in a casual company at Saint-Aignan, Albert found his pack on a wooden shelf in a quartermaster's tent. The violin case was inside it.
 
 He carried it back to his bunk in the long wooden barracks of the casual company and set it on the bed. He sat down beside it and looked at it for a long time. Then he opened it.
 
@@ -452,4 +452,4 @@ He played the first four bars of *Ein feste Burg ist unser Gott.*
 
 A mighty fortress is our God.
 
-He played them once, badly, and stopped. He put the violin back in the case. He closed the lid. He set the case on the floor beside his bunk and lay down, and the small Bible was in the inside pocket of his coat where it had been for nineteen months, and his father was dead, and the silence outside the barracks was the silence that had been there since the eleventh of November, and Albert listened to it until he fell asleep.
+He played them once, badly, and stopped. He put the violin back in the case. He closed the lid. He set the case on the floor beside his bunk and lay down, and the small Bible was in the inside pocket of his coat where it had been for fifteen months, and his father was dead, and the silence outside the barracks was the silence that had been there since the eleventh of November, and Albert listened to it until he fell asleep.
