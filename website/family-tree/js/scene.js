@@ -1,14 +1,15 @@
 import {clamp, layout, projection, initial, levelHeight, angleDelta, facing, nearness, reachAt, turn} from './layout.js';
 import {approach, flight, hub, orbit, place, refocus, rein} from './camera.js';
 import {sky, halo} from './sky.js';
-import {years, rootPath} from './family.js';
+import {years, rootPath, short} from './family.js';
 import {energy,routePoints} from './trail.js';
 import {specimens} from './wood.js';
 import {createModel, buildSurfaces} from './mesh.js';
 import {sightlines} from './sight.js';
-import {allowedView, branchDepth, exposure, familyBranch, frame, illuminate, nearSide} from './branches.js';
+import {allowedView, branchDepth, exposure, familyBranch, frame, illuminate, nearby, nearSide} from './branches.js';
 import {paintModel} from './paint.js';
 import {nameplates} from './labels.js';
+import {closeFamily, gather, relation} from './kin.js';
 
 const warm = '#ffce85', cold = '#aee5ee', pathColor = '#9fffe0';
 const goldGlow = halo('#ffc36b'), blueGlow = halo('#60dafa');
@@ -41,7 +42,12 @@ export function scene(tree, onSelect, onBranch, onTurn) {
     const rest = {zoom:0, turn:0, x:0, y:0}, motion = {...rest};
     // The haze, clearing and center of the view follow a little behind.
     let look, shift = {x:0,y:0}, middle;
+    // What the tree is showing: a person, a path or nothing in particular.
+    let showing;
     let selected, hover, pressed, route, active = new Set(), focus = new Set();
+    // The immediate family on show, how far the rest has faded behind it, and
+    // the relative that the panel is pointing out.
+    let kin, veil = 0, pointed, cramped;
     let labelBoxes = [], visible = [], rotating = true, detailed = false, pause, unblocked;
     let picking = false, picks = 0;
 
@@ -52,7 +58,16 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         const top = bounds.width ? Math.max(height<510 ? 55 : 94,headerBottom+9)
             : height<510 ? 55 : mobile ? 94 : 83;
         const bottom = mobile && bounds.height ? bounds.top : height - (height<520 ? 68 : mobile ? 152 : 110);
-        return {right,bottom,top,cx:right/2,cy:(top+bottom)/2,unit,radial,mobile,...allowedView(tree,lastGeneration,scope)};
+        return {right,bottom,top,cx:right/2,cy:(top+bottom)/2,unit,radial,mobile,...allowedView(tree,lastGeneration,scope),
+            solid:kin && (b=>!b || kin.limbs.has(b))};
+    }
+
+    // Where names may not go.
+    function furnish(view) {
+        cramped=mobile || height<510 || view.right<620;
+        view.blocks=controls.map(c=>c.getBoundingClientRect());
+        view.floor=mobile && !document.querySelector('#panel').hidden ? view.bottom-2 : height-10;
+        return view;
     }
 
     // Frame the family in focus again whenever the space for it changes.
@@ -93,6 +108,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         view.cy=cy=view.cy+shift.y;
         const {reach}=projection(camera,view), near=nearness(reach,reachAt(home().zoom));
         if (!look || reduceMotion.matches) look={reach,near};
+        if (reduceMotion.matches) veil=kin ? 1 : 0;
         // Never lag so far behind a quick move that the subject itself fades.
         look.reach=clamp(look.reach,reach*0.7,reach*1.25);
         return {...view,look};
@@ -103,6 +119,9 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         const u=1-Math.exp(-dt/110);
         look.reach*=(reach/look.reach)**u;
         look.near+=(near-look.near)*u;
+        const goal=kin ? 1 : 0;
+        veil=Math.abs(goal-veil)<0.01 ? goal : veil+(goal-veil)*(1-Math.exp(-dt/160));
+        if (veil!==goal) request();
         shift.x*=1-u;
         shift.y*=1-u;
         if (Math.hypot(shift.x,shift.y)<0.3) shift={x:0,y:0};
@@ -135,6 +154,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         grip=gesture=null;
         motion.zoom=0;
         if (route) fitRoute(false);
+        else if (kin) fitFamily(false);
         else if (scope) frameBranch(false);
         request();
     }
@@ -144,18 +164,19 @@ export function scene(tree, onSelect, onBranch, onTurn) {
     function annotate(branch,lens,view,litPoints) {
         const {edges,partner,main,uncertain,gap} = branch;
         const hot = route && edges.some(e=>route.edges.has(e));
-        const lit = edges.some(e=>e.a===selected || e.b===selected || e.a===hover || e.b===hover);
+        const role = kin?.limbs.get(branch), joins = role && role!=='base';
+        const lit = joins || !kin && edges.some(e=>e.a===selected || e.b===selected || e.a===hover || e.b===hover);
         if (!hot && !lit && !main && !uncertain && !gap && !partner) return;
         if (partner && !lit && !hot && lens.power<1.35) return;
         const bearing=tree.sectors[branch.sector].yaw;
         if (!scope && !lens.near && Math.cos(lens.outlook-bearing)<0 && !hot) return;
-        ctx.globalAlpha = hot || lit ? 1 : route || selected ? 0.15 : main ? 0.87 : 0.65;
+        ctx.globalAlpha = hot || lit ? 1 : role==='base' ? 0.55 : route || kin ? 0.15 : main ? 0.87 : 0.65;
         ctx.beginPath();
         let connected=false;
         for (const pos of branch.points) {
             const endpoint=pos===branch.parent.pos ? branch.parent :
                 pos===branch.child?.pos ? branch.child : null;
-            const front=scope || pos===tree.root.pos || nearSide(lens,pos);
+            const front=scope || role || pos===tree.root.pos || nearSide(lens,pos);
             if (!front || lens.range(pos)<=lens.clear.wood[1] || !sight.visible(lens,pos,view,endpoint,branch)) {
                 connected=false;
                 continue;
@@ -169,10 +190,10 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         if (gap) ctx.setLineDash([1,6]);
         else if (uncertain) ctx.setLineDash([4,5]);
         ctx.strokeStyle = '#0a0e18aa';
-        ctx.lineWidth = hot ? 5 : 2.6;
+        ctx.lineWidth = hot || role==='self' ? 5 : joins ? 4 : 2.6;
         ctx.stroke();
-        ctx.lineWidth = hot ? 2.5 : lit ? 1.7 : main ? 1.3 : 0.9;
-        ctx.strokeStyle = hot ? pathColor : partner ? '#e1bdfa' : main ? warm : cold;
+        ctx.lineWidth = hot || role==='self' ? 2.5 : joins ? 2 : lit ? 1.7 : main ? 1.3 : 0.9;
+        ctx.strokeStyle = hot ? pathColor : joins ? relation[partner ? 'partner' : role][1] : partner ? '#e1bdfa' : main ? warm : cold;
         ctx.stroke();
         ctx.setLineDash([]);
     }
@@ -182,21 +203,32 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         const size = camera.zoom*p.screen.perspective/power;
         const hot = active.has(p);
         const lit = p===hover || p===selected || hot;
-        const ink = hot ? pathColor : p.direct ? warm : p.partner ? '#e1bdfa' : tree.sectors[p.branch].color;
+        const role = kin?.role(p);
+        const ink = hot ? pathColor : role ? relation[role][1] : p.direct ? warm : p.partner ? '#e1bdfa' : tree.sectors[p.branch].color;
         const near = focus.has(p);
         const visible = marked || lit || near;
-        const r = visible ? 3.1 : clamp(1.7*size*Math.sqrt(power),1.1,3);
+        const r = role ? 4 : visible ? 3.1 : clamp(1.7*size*Math.sqrt(power),1.1,3);
         ctx.globalAlpha = lit || near ? 1 : route || selected ? 0.19 : visible ? 1 :
             clamp((power-0.18)*0.56*size,0.26,0.87);
-        ctx.globalAlpha*=p.screen.pin;
+        ctx.globalAlpha*=p.screen.pin*(p.screen.behind ? 0.5 : 1);
         if (visible) ctx.drawImage(p.direct ? goldGlow : blueGlow,x-13,y-13,26,26);
-        ctx.fillStyle = ink;
-        ctx.strokeStyle = '#081520';
-        ctx.lineWidth = 1.15;
+        // An uncertain relative gets a hollow pin.
+        const hollow = kin?.possible(p);
+        ctx.fillStyle = hollow ? '#081520' : ink;
+        ctx.strokeStyle = hollow ? ink : '#081520';
+        ctx.lineWidth = hollow ? 1.6 : 1.15;
         ctx.beginPath();
         ctx.arc(x,y,r,0,turn);
         ctx.fill();
         ctx.stroke();
+        if (p.screen.behind) {
+            ctx.strokeStyle = ink;
+            ctx.setLineDash([2,2.5]);
+            ctx.beginPath();
+            ctx.arc(x,y,r+2.5,0,turn);
+            ctx.stroke();
+            ctx.setLineDash([]);
+        }
         if (lit) {
             ctx.strokeStyle = ink;
             ctx.beginPath();
@@ -205,8 +237,36 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         }
     }
 
-    const standing = p => p===selected || active.has(p) ? 2 : focus.has(p) ? 1 : 0;
-    const landmark = p => p.direct || (p.generation===2 && !p.partner);
+    // Ring the relative that the panel is pointing out. Someone out of sight
+    // gets a dashed ring where they stand or at the nearest edge. Without room
+    // for a name in place, one appears on top for as long as it lasts.
+    const callout=element.appendChild(document.createElement('div'));
+    callout.className='callout';
+    callout.setAttribute('aria-hidden','true');
+    function beacon(view) {
+        callout.hidden=!pointed || names.up(pointed);
+        if (!pointed) return;
+        const {x,y,range}=pointed.screen;
+        const px=clamp(range>1 ? x : view.cx,18,view.right-18), py=clamp(range>1 ? y : view.bottom,view.top+18,view.bottom-14);
+        ctx.globalAlpha=1;
+        ctx.lineWidth=2;
+        ctx.strokeStyle='#fff';
+        if (pointed.screen.behind!==false) ctx.setLineDash([3,4]);
+        ctx.beginPath();
+        ctx.arc(px,py,12,0,turn);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        const {name,subtitle}=text(pointed);
+        callout.textContent=[name,subtitle].filter(Boolean).join(' · ');
+        callout.style.transform='translate('+(px<view.right/2 ? px+18+'px' : 'calc('+(px-18)+'px - 100%)')+','+(py-15)+'px)';
+    }
+
+    // Siblings are what the close view is for. Parents and siblings are named
+    // before partners and children when there isn't room for everyone.
+    const importance = {self:130,sibling:112,parent:118,partner:115,child:92,grandparent:92,grandchild:80};
+    const prominence = {self:3,sibling:2,parent:2,partner:2,child:1,grandparent:1,grandchild:1};
+    const standing = p => kin ? prominence[kin.role(p)] || 0 : p===selected || active.has(p) ? 2 : focus.has(p) ? 1 : 0;
+    const landmark = p => !kin && (p.direct || (p.generation===2 && !p.partner));
     const names = nameplates({standing,landmark,admits,text,clear:p=>unblocked(p)});
 
     // Smaller families are named as the view moves in. A name already up
@@ -215,7 +275,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         if (p.screen.label<0.08) return false;
         if (standing(p)) return true;
         const detail=camera.zoom*p.screen.perspective*(up ? 1.18 : 1);
-        if (route || (selected && detail<4)) return false;
+        if (route || kin) return false;
         if (scope) return true;
         const early=p===tree.root || tree.sectors[p.branch].person.mass<=4;
         const threshold = early || (p.generation<=2 && !p.partner) || p.direct || p.mass>=9 || p.generation===tree.generations ? 0.44 :
@@ -227,15 +287,37 @@ export function scene(tree, onSelect, onBranch, onTurn) {
     // Tell namesakes apart by their dates, or by family when there are none.
     function origin(p) {
         const [parent]=p.parents, [grandparent]=p.grandparents, [spouse]=p.partners;
-        const short=q=>q.name.replace(/ Isaak$/,'');
         return parent ? (p.link==='possible' ? 'Possible child of ' : 'Child of ')+short(parent) :
             grandparent ? 'Grandchild of '+short(grandparent) : spouse ? 'Spouse of '+short(spouse) : '';
     }
+    // The relation to the selected person. A question mark flags a doubtful one,
+    // as it does for a date.
+    function tie(p) {
+        const [word]=relation[kin?.role(p)] || [''];
+        return word && word+(kin.possible(p) ? '?' : '');
+    }
+    function described(p) {
+        const [word]=relation[kin?.role(p)] || [''];
+        return [p.name,years(p) || origin(p),word && (kin.possible(p) ? 'Possible '+word.toLowerCase() : word)+' of '+selected.name,
+            'Generation '+p.generation].filter(Boolean).join(' · ');
+    }
     function text(p,dated) {
+        const kind=tie(p);
+        if (kind) {
+            // A narrow view has room for the names alone. Their color and the
+            // panel give the relation.
+            const size=mobile || height<510 ? 14 : 15;
+            const name=short(p)+(cramped && kin.possible(p) ? '?' : '');
+            const subtitle=(cramped ? [dated && years(p)] : [kind,years(p)]).filter(Boolean).join(' · ');
+            ctx.font='11px system-ui, sans-serif';
+            const line=ctx.measureText(subtitle).width*1.03;
+            ctx.font=size+'px Georgia, serif';
+            return {name,subtitle,size,w:Math.ceil(Math.max(ctx.measureText(name).width,line))+(cramped ? 8 : 14),h:size+(subtitle ? 21 : 8),roomy:true,bare:cramped};
+        }
         const near=standing(p)>0;
         const compact = (!detailed || lastGeneration===2) && !near && admits(p,true);
         const size = mobile || height<510 ? 14 : 15;
-        const name = compact && p.generation>1 ? p.name.replace(/ Isaak(?= Jr\.| Sr\.|$)/,'') : p.name;
+        const name = compact && p.generation>1 ? short(p) : p.name;
         const subtitle = dated ? years(p) || origin(p) : compact || height<460 || (route && mobile) ? '' : years(p);
         ctx.font = size+'px Georgia, serif';
         const w = Math.ceil(Math.max(ctx.measureText(name).width,subtitle.length*6.35))+14;
@@ -250,15 +332,16 @@ export function scene(tree, onSelect, onBranch, onTurn) {
             p.label=button=document.createElement('button');
             button.type='button';
             button.dataset.person=p.id;
-            button.setAttribute('aria-label',[p.name,years(p) || origin(p),'Generation '+p.generation].filter(Boolean).join(' · '));
             button.append(document.createTextNode(''),document.createElement('small'));
         }
         const [name,line]=button.childNodes;
         if (name.nodeValue!==text.name) name.nodeValue=text.name;
         if (line.textContent!==text.subtitle) line.textContent=text.subtitle;
         line.hidden=!text.subtitle;
-        button.className='label '+spot.split(' ')[0]+(p.direct ? ' line' : '')+(standing(p)>1 ? ' bright' : '')+
-            (active.has(p) ? ' traced' : '');
+        const label=described(p);
+        if (button.getAttribute('aria-label')!==label) button.setAttribute('aria-label',label);
+        button.className='label '+spot.split(' ')[0]+(p.direct ? ' line' : '')+(p===selected || active.has(p) ? ' bright' : '')+
+            (active.has(p) ? ' traced' : '')+(kin?.role(p) ? ' '+kin.role(p) : '')+(text.bare ? ' bare' : '');
         button.style.cssText='transform:translate('+Math.round(l)+'px,'+Math.round(t)+'px);font-size:'+text.size+'px;width:'+w+'px;height:'+h+'px';
         button.style.opacity=p.screen.label*alpha;
         // A name on its way out no longer takes a tap or keyboard focus.
@@ -317,14 +400,14 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         const lens=projection(camera,view);
         const sector=tree.sectors[facing(tree,lens.outlook)];
         onTurn(sector,scope);
-        view.blocks=controls.map(c=>c.getBoundingClientRect());
+        furnish(view);
         // Names under the generation picker make way until it closes. Count the
         // closings so that opening it doesn't invite others into their places.
         const open=document.querySelector('#generations').open;
         if (picking && !open) picks++;
         picking=open;
         if (open) view.blocks.push(document.querySelector('.generationPicker').getBoundingClientRect());
-        illuminate(tree,lens,view,scope,route,focus,neon,tones);
+        illuminate(tree,lens,view,scope,route,focus,neon,tones,kin,veil);
         renderer.draw(lens,width,height,lastGeneration,neon);
         ctx.setTransform(ratio,0,0,ratio,0,0);
         ctx.clearRect(0,0,width,height);
@@ -337,18 +420,23 @@ export function scene(tree, onSelect, onBranch, onTurn) {
             s.label=faded;
             if (p.generation>lastGeneration || (scope && !scope.members.has(p))) continue;
             if (s.range<=1 || s.x<0 || s.x>view.right || s.y<0 || s.y>height) continue;
-            const zone=local ? local(p) : exposure(tree,p,lens);
+            // The immediate family is named from any side.
+            const role=kin?.role(p);
+            const zone=role ? nearby(lens,p.pos) : local ? local(p) : exposure(tree,p,lens);
             s.label=zone.label;
             // No exceptions for a search result, hovered label, or direct
             // ancestor. Only these visible points can participate in picking.
             // A named pin yields once its whole marker is covered, so a leaf
             // brushing past the center doesn't make the name blink.
-            if (!zone.pin || !(sight.visible(lens,p.pos,view,p) ||
-                (names.up(p) && sight.around(lens,p,view)))) continue;
+            const open=zone.pin && (sight.visible(lens,p.pos,view,p) || (names.up(p) && sight.around(lens,p,view)));
+            // Only the immediate family shows through its own wood, dimly, so
+            // that nobody goes missing from it.
+            s.behind=!open;
+            if (!zone.pin || !(open || role)) continue;
             s.pin=zone.pin;
             visible.push(p);
             const household = selected && (selected.children.includes(p) || selected.partners.includes(p));
-            s.rank = p===selected ? 120 : active.has(p) ? (p===tree.root ? 110 : 100) : household ? 90 : focus.has(p) ? 80 :
+            s.rank = role ? importance[role]+s.depth/160 : p===selected ? 120 : active.has(p) ? (p===tree.root ? 110 : 100) : household ? 90 : focus.has(p) ? 80 :
                 (p===tree.root ? 21 : p.generation===2 && !p.partner ? 11 : p.direct ? 9 : 0)
                 + Math.log(p.mass+1)*2 + zone.label*5 + s.depth/160 - Math.hypot(s.x-cx,s.y-cy)/200;
         }
@@ -363,14 +451,13 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         if (route?.trail) trail.project(route.trail,lens,ratio,litPoints);
         visible.sort((a,b)=>b.screen.rank-a.screen.rank);
         detailed=lens.power>=(detailed ? 1.38 : 1.5);
-        view.floor=mobile && !document.querySelector('#panel').hidden ? view.bottom-2 : height-10;
         unblocked=p=>sight.around(lens,p,view)>=3;
         // Never move a name out from under the pointer, a finger or the keyboard.
         const focused=labels.contains(document.activeElement) && tree.byId.get(document.activeElement.dataset.person);
         const {list,busy,wait}=names.arrange(visible,view,{now,still:reduceMotion.matches,
             limit:(mobile ? 9 : 15)*Math.min(1.7,scope ? Math.max(1,lens.power/1.65) : lens.power),
-            held:new Set([pressed,hover,focused].filter(Boolean)),
-            stage:[selected,route,scope,lastGeneration,detailed,picks,view.right,view.top,view.bottom,width,height]});
+            held:new Set([pressed,hover,focused,pointed].filter(Boolean)),
+            stage:[selected,kin,route,scope,lastGeneration,detailed,picks,view.right,view.top,view.bottom,width,height]});
         labelBoxes=list.filter(box=>box.up);
         if (focused && !names.up(focused)) element.focus({preventScroll:true});
         const used=new Set(list.map(plate));
@@ -385,6 +472,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
             ctx.stroke();
         }
         for (let i=visible.length-1;i>=0;i--) dot(visible[i],names.up(visible[i]),lens.power);
+        beacon(view);
         clearTimeout(pause);
         if (busy) request();
         else if (wait!==null) pause=setTimeout(request,wait+5);
@@ -476,7 +564,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
 
     function clearSelection() {
         trail.clear();
-        selected=route=null;
+        showing=selected=route=kin=pointed=null;
         if (animation) animation.arrive=null;
         active.clear();
         focus.clear();
@@ -494,36 +582,74 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         subject=selected?.pos;
     }
 
-    function focusOn(p,animate=true) {
+    // Pick out what to show, without moving the camera.
+    function light(what) {
         clearSelection();
-        if (!p) {
-            request();
-            return;
+        showing=what;
+        if (!what) return;
+        let people=what.people;
+        if (what.person) {
+            const p=selected=what.person, family=closeFamily(tree,p);
+            focus=new Set(family.people);
+            focus.delete(p);
+            people=family.people;
+            if (what.line) {
+                const steps=rootPath(tree,p);
+                people=[p,...steps.map(step=>step.person)];
+                active=new Set([tree.root,...people]);
+                route={edges:new Set(steps.map(s=>s.edge)),trail:routePoints(tree,steps)};
+            } else kin=family;
+        } else {
+            active=new Set(people);
+            route={edges:new Set(what.edges)};
         }
-        if (scope && !scope.members.has(p)) setScope(null);
-        selected=p;
-        focus=new Set(p.edges.map(e=>e.person));
-        for (const parent of p.parents) for (const sibling of parent.children) focus.add(sibling);
-        focus.delete(p);
-        const steps=rootPath(tree,p);
-        active=new Set([tree.root,...steps.map(step=>step.person)]);
-        if (scope) {
-            active=new Set([...active].filter(q=>scope.members.has(q)));
-            focus=new Set([...focus].filter(q=>scope.members.has(q)));
-        }
-        if (!steps.length) {
-            const group=[p,...p.children];
-            fly(frame(tree,viewport(),sight,group,group,[],camera.yaw),animate);
-            return;
-        }
-        route={edges:new Set(steps.map(s=>s.edge)),trail:routePoints(tree,steps)};
-        fitRoute(animate);
+        // Leave a branch in focus when the people to show reach beyond it.
+        if (scope && people.some(q=>!scope.members.has(q))) setScope(null);
+    }
+    // Show one person among their immediate family, or on the line that leads
+    // to them from the root.
+    function focusOn(person,line=false) {
+        light(person && {person,line});
+        if (!person) request();
+        else if (line) fitRoute();
+        else fitFamily();
+    }
+    function fitFamily(animate=true) {
+        const view=furnish(viewport());
+        const placed=(lens,people)=>{
+            for (const p of people) {
+                p.screen={...lens.project(p.pos),pin:1,label:1};
+                p.screen.rank=importance[kin.role(p)]+p.screen.depth/160;
+            }
+            const trial=nameplates({standing,landmark,admits:()=>true,text,clear:()=>true});
+            trial.arrange(people,view,{now:0,still:true,limit:99,held:new Set(),stage:[]});
+            return new Set(people.filter(trial.up));
+        };
+        fly(gather(tree,view,sight,kin,camera.yaw,{size:p=>text(p),placed}),animate);
+        subject=selected.pos;
+    }
+    // Everything needed to come back to the present view later.
+    function snapshot() {
+        return {camera:{...initial,...(animation ? animation.to : camera)},scope,showing};
+    }
+    function restore(was) {
+        clearSelection();
+        setScope(was.scope);
+        light(was.showing);
+        if (scope) settle(viewport());
+        fly(was.camera,true,()=>{
+            if (route?.trail) trail.play();
+        });
+        subject=selected?.pos;
+    }
+    // Pick out a relative from the panel, even one behind a limb or off screen.
+    function point(p) {
+        if (p===pointed) return;
+        pointed=p;
+        request();
     }
     function trace(people,edges,animate=true) {
-        clearSelection();
-        if (scope && people.some(p=>!scope.members.has(p))) setScope(null);
-        active=new Set(people);
-        route={edges:new Set(edges)};
+        light({people:[...people],edges});
         fitRoute(animate);
     }
 
@@ -596,7 +722,8 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         const close=box ? seen.find(q=>q.p===box.p) :
             seen.reduce((a,b)=>b.gap<(a?.gap ?? 30) ? b : a,null);
         if (close) return {subject:close.p.pos,point:lens.at(x,y,close.range)};
-        const hit=sight.touch(lens,x,y,view);
+        // Look through wood that has faded behind an immediate family.
+        const hit=sight.touch(lens,x,y,{...view,allowed:view.solid || view.allowed});
         if (hit) {
             // A leaf stands for the person it grows from.
             const point=hit.part.leaf && hit.part.owner.child?.pos || hit.point;
@@ -634,7 +761,8 @@ export function scene(tree, onSelect, onBranch, onTurn) {
     function brace(keyboard) {
         subject=central(keyboard);
         const base=scope ? {...home(),x:scope.center.x,z:scope.center.z} : home();
-        pivot=hub(camera,{cx,cy,unit,radial},base,subject);
+        // Turn a family around its middle, so that nobody swings out of view.
+        pivot=hub(camera,{cx,cy,unit,radial},base,kin && subject===selected.pos ? kin.center : subject);
     }
 
     // A drag in progress takes hold again after a wheel step or key press.
@@ -829,7 +957,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
     listen(globalThis,'resize',resize);
     resize();
 
-    return {focusOn, trace, zoom:zoomButton, redraw:request, isolate, whole, adjacent,
+    return {focusOn, trace, snapshot, restore, point, zoom:zoomButton, redraw:request, isolate, whole, adjacent,
         currentBranch() {return currentSector().person;},
         skin(value) {neon=value; request();},
         limit(generation) {lastGeneration=generation; request();},

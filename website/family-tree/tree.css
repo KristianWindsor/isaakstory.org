@@ -330,3 +330,45 @@ input::placeholder { color: var(--faint) }
     #branchBar .icon { width: 32px }
     .controls .icon { width: 32px }
 }
+/* The immediate family, in the panel and on the tree */
+.family { margin: 0 0 20px }
+.views { display: flex; gap: 3px; padding: 3px; border: var(--border); border-radius: 12px; background: #0f2230 }
+.views button { flex: auto; height: 38px; padding: 0 8px; font-size: 13px; border-radius: 9px }
+#content .group h3 { display: flex; align-items: center; gap: 8px; margin: 15px 0 7px; color: #eef3f2 }
+.group h3::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--tie) }
+.group h3 small { font-size: 11px; letter-spacing: .02em; text-transform: none; color: var(--faint) }
+#content .group p { font-size: 13px; line-height: 1.45; margin: 7px 0 0; color: var(--faint) }
+.chips { display: flex; flex-wrap: wrap; gap: 6px }
+.chip { height: 36px; padding: 0 10px; gap: 6px; border: 1px solid color-mix(in srgb, var(--tie) 45%, transparent); border-radius: 9px; background: #10263470 }
+.chip span { font: 15px Georgia,serif }
+.chip small { font-size: 11px; color: var(--faint) }
+.chip.possible { border-style: dashed }
+.chip[aria-current] { --tie: var(--self); background: #1d4a4a; color: white }
+.chip[aria-current] small { color: inherit }
+.grandparent { --tie: var(--grandparent) }
+.parent { --tie: var(--parent) }
+.sibling { --tie: var(--sibling) }
+.partner { --tie: var(--partner) }
+.child { --tie: var(--child) }
+.grandchild { --tie: var(--grandchild) }
+.callout {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: max-content;
+    padding: 0 9px;
+    font: 14px/30px Georgia,serif;
+    white-space: nowrap;
+    border-radius: 7px;
+    color: #07131d;
+    background: #fff;
+    pointer-events: none;
+}
+.label.parent:not(.bare), .label.sibling:not(.bare) { background: #0a1b29b8 }
+.label.self { box-shadow: 0 0 0 1.5px var(--self) }
+.label.bare { color: var(--tie) }
+.label.parent small, .label.sibling small, .label.partner small, .label.child small, .label.grandparent small, .label.grandchild small { color: var(--tie) }
+@media (pointer: coarse) {
+    .chip { height: 40px }
+    .views button { height: 42px }
+}

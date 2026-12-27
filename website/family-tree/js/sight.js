@@ -113,7 +113,9 @@ export function sightlines(surfaces) {
         close=lens.reach<leafRange+1200;
         bark=(lens.clear.wood[0]+lens.clear.wood[1])/2;
         generation=view.generation;
-        allowed=view.allowed;
+        // Wood faded behind an immediate family hides nobody, but the pointer can
+        // still land on it.
+        allowed=!through && view.solid || view.allowed;
         ({x:ox,y:oy,z:oz}=lens.eye);
         dx=to.x-ox; dy=to.y-oy; dz=to.z-oz;
         const length=Math.hypot(dx,dy,dz);

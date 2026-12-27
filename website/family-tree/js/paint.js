@@ -65,9 +65,12 @@ export function paintModel(canvas,model,tones) {
             // Draw leaf clusters with their own limb instead of laying
             // the entire canopy over the front of the trunk.
             const parts=model.wood.filter(p=>p.level<=level && tones[(p.owner?.slot || 0)*4+3]);
-            for (const part of parts) part.depth=lens.project(part.points[0]).depth;
+            // Wood faded behind an immediate family goes first.
+            const cover=part=>tones[(part.owner?.slot || 0)*4+3]/255;
+            for (const part of parts) part.depth=lens.project(part.points[0]).depth-(cover(part)<0.99 ? 1e5 : 0);
             parts.sort((a,b)=>a.depth-b.depth);
             for (const part of parts) {
+                ctx.globalAlpha=cover(part);
                 limb(part,lens,neon);
                 if (!part.owner || part.points!==part.owner.points) continue;
                 for (const leaf of group.get(part.owner) || []) {

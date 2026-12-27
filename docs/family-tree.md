@@ -4,7 +4,7 @@ Run `php -S localhost:8000 -t website website/index.php` and open [the tree](htt
 
 ## Make a correction
 
-Edit [family.json](../website/family-tree/data/family.json). Search the page for a name or entry ID. The panel heading shows that ID. Keep existing IDs stable. For new people use a unique descriptive ID such as `gottlieb1872`. Each entry is one object in `people`. Sibling order on the page follows the file unless a family has an explicit list in `chartOrder`. The sheet sends several branches to separate sections in the transcription. These lists restore the order at the forks.
+Edit [family.json](../website/family-tree/data/family.json). Search the page for a name or entry ID. The panel heading shows that ID. Keep existing IDs stable. For new people use a unique descriptive ID such as `gottlieb1872`. Each entry is one object in `people`. Children follow the order of the file unless a family has an explicit list in `chartOrder`. The sheet sends several branches to separate sections in the transcription. These lists restore the order at the forks. The immediate family in the panel goes by year of birth instead, with undated people last in that same order.
 
 - `name` gives the display name. Keep distinct entries for namesakes. Use `aliases` for other searchable forms. Preserve the uncertainty of a partial name.
 - `parents` lists the parents identified by the evidence. The first entry anchors the branch in space. List a spouse separately with `partner` referencing the other person. Add the spouse to a child’s parents only where the relationship is supported.
@@ -32,17 +32,29 @@ Drag sideways to spin the tree on its vertical axis. A quick drag coasts briefly
 
 Zooming in walks toward whatever is under the pointer or fingers. Turning then goes around that person or fork, and dragging pans to a neighbor. The + button and key move toward the name with keyboard focus, or else the person nearest the center. Zooming out returns to the whole tree or the family in focus. **Reset view** and the Home key go straight there.
 
-The branch name opens a focused view. Double-click a limb, double-tap a name or use **Focus on this branch** in a profile to isolate a smaller family. A person without descendants opens the nearest parent’s branch. **Browse** lists the whole group by generation, including people on the far side. **Whole tree** returns to the overview. Search still covers all families and leaves focus mode when necessary.
+The branch name opens a focused view. Double-click a limb, double-tap a name or use **Descendants** in a profile to isolate a smaller family. Double-tapping a person without descendants opens the nearest parent’s branch. **Browse** lists the whole group by generation, including people on the far side. **Whole tree** returns to the overview. Search still covers all families and leaves focus mode when necessary.
 
-Selecting a person turns the relevant branch toward the viewer. The camera considers sight lines to the person and their immediate family while framing the route from the root. For a spouse the final step is a marriage. The [pulse](../website/family-tree/js/trail.js) follows the visible sections twice. Reduced motion skips the pulse, glide and camera animation. When two relatives are on opposite sides of the trunk, use **Turn toward** in the connection panel to change sides. The panel lists every step even when the tree hides part of the route.
+Selecting a person moves in on their [immediate family](#the-immediate-family). **Ancestors** in the panel turns the branch toward the viewer and frames the route from the root. For a spouse the final step is a marriage, so the button carries the partner’s name instead. The [pulse](../website/family-tree/js/trail.js) follows the visible sections twice. Reduced motion skips the pulse, glide and camera animation. When two relatives are on opposite sides of the trunk, use **Turn toward** in the connection panel to change sides. The panel lists every step even when the tree hides part of the route.
+
+## The immediate family
+
+Choosing a name, a pin or a search result shows that person’s recorded parents, siblings, partners and children at the fork that joins them. Every name says which it is, and the lines along the limbs repeat it in color. The rest of the tree fades back but keeps its shape. The branches never move.
+
+- `household` in [family.js](../website/family-tree/js/family.js) is the only source of these relations, for the tree and the panel alike. Siblings share at least one recorded parent. Never infer a relation, or the sex of a relative, from a name.
+- A question mark, dashes and a hollow pin mark a link entered as `possible`. The [panel](../website/family-tree/js/card.js) counts those people apart from the known ones and says when only one parent is recorded. It never calls a list complete.
+- [kin.js](../website/family-tree/js/kin.js) decides which limbs belong to the family and where to stand. It tries angles all around at several heights, arranges the names for the best of them with the same code that places them on arrival, and keeps the view that names the most people. Parents count for more than partners, then come siblings and children. Turning costs a little, so moving to a sibling hardly turns the tree.
+- Relatives in one generation stand at one height. The raised eye opens that row into a ring.
+- A narrow view shows the names without the relation. The color and the panel below give it, and screen readers always hear it.
+- The selected person keeps a place among the siblings in the panel, so the row stays the same while a reader moves along it. Pointing at someone there, or reaching them with Tab, rings them in the tree even when they are hidden or off screen.
+- Leaving a panel notes its camera, the people it lit, the branch in focus and the generations. The back arrow brings all of them back, and finally the tree as it was before anyone was selected.
 
 ## How visibility works
 
 The [layout](../website/family-tree/js/layout.js) assigns each generation a fixed height and divides the circumference among the five branches. Each gets a minimum span and a share of the remaining angle based on family size. The camera uses perspective, so relatives at the same height can appear higher or lower on screen. The generation guides follow the visible groups. Up close they mark where each level crosses the subject.
 
-The [wood and leaves](../website/family-tree/js/wood.js) share their positions with the family graph. Decorative twigs do not add generations. The [WebGL renderer](../website/family-tree/js/mesh.js) uses the existing Three.js module and [procedural bark](../website/family-tree/js/bark.js). Turning the tree changes illumination. The wood stays opaque. The leaf button switches between blue and natural bark. The [Canvas fallback](../website/family-tree/js/paint.js) uses simpler shading and approximate depth ordering.
+The [wood and leaves](../website/family-tree/js/wood.js) share their positions with the family graph. Decorative twigs do not add generations. The [WebGL renderer](../website/family-tree/js/mesh.js) uses the existing Three.js module and [procedural bark](../website/family-tree/js/bark.js). Turning the tree changes illumination. The wood is opaque, except for limbs that fade behind an immediate family. Those are drawn at the back so that they never cover a relative. The leaf button switches between blue and natural bark. The [Canvas fallback](../website/family-tree/js/paint.js) uses simpler shading and approximate depth ordering.
 
-The [sight-line test](../website/family-tree/js/sight.js) intersects the camera ray with the model triangles. A marker may sit on its own fork. Intervening branches and foliage block the marker, label and click target. The [view rules](../website/family-tree/js/branches.js) show names on the near side of the current family, dots in the middle distance and neither at the back. Up close they show the people around the subject from any side. The same visibility checks apply after a search.
+The [sight-line test](../website/family-tree/js/sight.js) intersects the camera ray with the model triangles. A marker may sit on its own fork. Intervening branches and foliage block the marker, label and click target. The [view rules](../website/family-tree/js/branches.js) show names on the near side of the current family, dots in the middle distance and neither at the back. Up close they show the people around the subject from any side. The same visibility checks apply after a search. In a close view of an immediate family only that family’s own limbs can hide anyone. A relative behind one keeps their name and gets a faint, dashed pin.
 
 ## How the camera moves
 
@@ -61,7 +73,7 @@ The [sight-line test](../website/family-tree/js/sight.js) intersects the camera 
 
 - New names need more room, a clearer sight line and slightly more zoom than names already showing. The difference keeps a small turn from switching a name on and off.
 - New names wait until the view pauses or the pins have moved a fair distance. Allegra’s line, the five sons and the selected family return as soon as their pins are clear. During a fast spin nobody else arrives. A name that was up earlier has an edge over one of similar rank.
-- The selected path and close family go first. Other names make way for the one under the pointer, a finger or keyboard focus. If that name turns out of view, keyboard focus returns to the tree.
+- The selected person, path and close family go first. Other names make way for the one under the pointer, a finger or keyboard focus. If that name turns out of view, keyboard focus returns to the tree.
 - A flight to a person or a set view ends with a fresh arrangement, so **Reset view** always returns the names to the same places.
 - Two people shown with the same name get their dates. Someone without dates gets a parent or spouse instead. If there is no room beside a name already up, only the new one gets them.
 

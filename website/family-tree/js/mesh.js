@@ -126,8 +126,9 @@ function foliage(leaves) {
     return {geometry,groups};
 }
 
-// One texel per piece of the family graph. A zero alpha removes the
-// entire piece in branch view. All rendered fragments remain opaque.
+// One texel per piece of the family graph. A zero alpha removes the entire
+// piece in branch view. A partial one fades it behind the family in question:
+// it sinks to the back of the depth range, so it can never cover a relative.
 // Distances are measured from the eye along the view.
 const lighting=`
     uniform sampler2D tones;
@@ -135,7 +136,7 @@ const lighting=`
     uniform vec2 leafBand;
     attribute float slot;
     attribute vec3 core;
-    varying vec3 illumination;
+    varying vec4 illumination;
     varying float range;
     // Shrink a leaf toward its stalk, or a twig toward its own center line.
     vec3 slim(vec3 pos) {
@@ -147,12 +148,14 @@ const lighting=`
     void frame(vec4 p) {
         range=-p.z;
         vec4 tone=texelFetch(tones,ivec2(int(slot),0),0);
-        illumination=tone.rgb*2.;
+        illumination=vec4(tone.rgb*2.,tone.a);
         gl_Position=tone.a==0. ? vec4(2.,2.,2.,1.) : projectionMatrix*p;
+        if (tone.a<.99) gl_Position.z=gl_Position.w*.99+gl_Position.z*.01;
     }`;
 
 function woodMaterial(shared) {
     return new ShaderMaterial({
+        transparent:true,
         uniforms:{...shared,bark:{value:barkTexture()}},
         vertexShader:`${lighting}
             attribute vec3 grain,axis;
@@ -169,7 +172,7 @@ function woodMaterial(shared) {
                 uvs=grain;
             }`,
         fragmentShader:`
-            varying vec3 illumination;
+            varying vec4 illumination;
             uniform sampler2D bark;
             uniform bool neon;
             uniform vec2 woodBand,haze;
@@ -207,13 +210,14 @@ function woodMaterial(shared) {
                 }
                 color*=.70+.30*smoothstep(-80.,120.,altitude);
                 color=mix(color,vec3(.036,.085,.145),clamp(-depth/haze.x,0.,haze.y));
-                gl_FragColor=vec4(color*illumination,1.);
+                gl_FragColor=vec4(color*illumination.rgb,illumination.a);
             }`
     });
 }
 
 function leafMaterial(shared) {
     return new ShaderMaterial({
+        transparent:true,
         side:DoubleSide,
         uniforms:shared,
         vertexShader:`${lighting}
@@ -237,8 +241,9 @@ function leafMaterial(shared) {
                 tint=mix(tint,vec3(.04,.13,.19),clamp(-(p.z+focus)/(haze.x*.923),0.,haze.y+.05));
             }`,
         fragmentShader:`
-            varying vec3 tint,illumination;
-            void main(){gl_FragColor=vec4(tint*illumination,1.);}`
+            varying vec3 tint;
+            varying vec4 illumination;
+            void main(){gl_FragColor=vec4(tint*illumination.rgb,illumination.a);}`
     });
 }
 
