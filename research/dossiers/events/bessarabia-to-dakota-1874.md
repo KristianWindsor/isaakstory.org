@@ -13,6 +13,10 @@ related_ids:
   - "sofiental-bessarabia"
   - "gottlieb-isaak-1834"
   - "isaak-homesteads-milltown-township"
+  - "louise-schulz-isaak-1838"
+  - "sofiental-rent-dispute-1873"
+  - "kulm-bessarabia"
+  - "akkerman-bessarabia"
 places:
   - "Kulm"
   - "Sofiental"
@@ -122,7 +126,7 @@ William is the adult son who makes sense of the relationships across the break. 
 
 The birthplace columns also give a reason to hesitate. William’s parents are entered as born in Poland, but the ditto marks for Gottlieb’s wife Louisa carry Russia down from the preceding lines. The same difference appears between August and Gottlieb Isaack. On p. 3 compare lines **25, 31, 32 and 43**, columns 25–26. This page supports the identification of the elders as William’s parents more directly than it supports either proposed sibling relationship.[^arm] For the changes in Gottlieb’s own returns see [the comparison across four censuses](../people/gottlieb-isaak-1834.md#who-was-his-mother).
 
-The best match for the bride is **Louise, born 25 February 1838 to Johann Schulz and Christina Winter**. She would have been 40 at New York, as recorded. Gottlieb recalled 12 March 1837 and Louise's death notice gives 12 May 1838. No calendar conversion alone reconciles these. Peter Schulz and Juliane Bobermin's Louise, born 9 December 1835, would already have been 42.[^kulm][^memory][^louise][^april] The [Zion death index](../people/gottlieb-isaak-1834.md#when-was-louise-born) suggests April 1838 if the blank months mean zero. It names no parents.[^zion]
+The best match for the bride is **Louise, born 25 February 1838 to Johann Schulz and Christina Winter**. She would have been 40 at New York, as recorded. Gottlieb recalled 12 March 1837 and Louise's death notice gives 12 May 1838. No calendar conversion alone reconciles these. Peter Schulz and Juliane Bobermin's Louise, born 9 December 1835, would already have been 42.[^kulm][^memory][^louise][^april] Two other brides named Louise Schulz, married in 1855 and 1857, are weighed in [Louise’s dossier](../people/louise-schulz-isaak-1838.md#which-louise). The [Zion death index](../people/gottlieb-isaak-1834.md#when-was-louise-born) suggests April 1838 if the blank months mean zero. It names no parents.[^zion]
 
 Another Louise would also have been 40, had she lived. Compare the daughters of **Gottlieb Schulz and Susanne Hoenke** with two consecutive deaths at Kulm. Both deaths name Gottlieb as father.[^kulm]
 
@@ -140,7 +144,8 @@ The [Tarutino marriage index and the family dates](../people/gottlieb-isaak-1834
 | Wilhelm | Strongest. Born 21 April 1834 to Johann and Christine Winter. The ship gives Wilhelm as 44, the census William as 43 when the birth would make him 46. Christian, born 3 July 1877 at Kulm to Wilhelm and Susanna Henke, fits the youngest boy, nearly nine months old after calendar conversion, entered as six months in April. This household’s last firm village link is Kulm.[^kulm][^april][^arm] |
 | Simon | Probable. The 20 August 1846 index entry names Johann and Christina Winter. Simon, son of Johann, married Caroline Gross, daughter of Karl, on 16 December 1866. The marriage index gives him 21 where the birth would give 20. The two children born at Sofiental connect this couple to the *Vaderland*. Wilhelm’s son Simon was still 13 on the *Mosel* in 1878.[^gross][^village][^vader][^april] |
 | Friederike | Probable. Born 7 March 1836 to Johann and Christine Winter. Compare the 22 January 1854 marriage to August Radke and Simon's birth on 27 June 1861. Ship ages 42 and 16 fit mother and son. Census dwelling 30 repeats August, Frederica, Simon and Martha but ages the first two to 57 and 55 in two years. Check the register and conflicting death references before adopting terminal dates.[^kulm][^weddings][^april][^arm][^radke] |
-| Karoline | Open. Karl Tiede and Karolina Schulz had Daniel in 1844 and Alwine on 2 June 1864. The latter fits no. 208. The passenger's 53 fits roughly 1824–25. A 1906 obituary index gives 26 May 1824, while a Kulm entry has 12 April 1825 with a doubtful reading of Winter. A proposed 1822 birth also needs an original.[^kulm][^april][^radke] |
+| Maria | Probable. Born 7 June 1844 to Johann Schulz and Christina Winter. Maria Schulz married Martin Leischner on 4 February 1863. The ship gives Maria Leischner, no. 265, as 34. The Neu-Posttal head count of 1875 fits this couple exactly. Martin was a widower by June 1880. See [Louise’s dossier](../people/louise-schulz-isaak-1838.md#sisters-on-the-next-estate).[^kulm][^april][^arm][^neth] |
+| Karoline | Probable. Karl Tiede and Karolina Schulz had Daniel in 1844, Johann on 13 January 1857, Martin on 13 June 1859 and Alwine on 2 June 1864. The last three fit nos. 206–208 to the year, so the couple is right. The passenger's 53 fits the birth on 12 April 1825. A 1906 obituary index gives 26 May 1824, while a Kulm entry has 12 April 1825 with a doubtful reading of Winter. A proposed 1822 birth also needs an original.[^kulm][^april][^radke] |
 
 ## Four passenger lists
 

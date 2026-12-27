@@ -14,6 +14,10 @@ related_ids:
   - "eureka-south-dakota"
   - "isaak-homesteads-milltown-township"
   - "sofiental-bessarabia"
+  - "kulm-bessarabia"
+  - "akkerman-bessarabia"
+  - "louise-schulz-isaak-1838"
+  - "sofiental-rent-dispute-1873"
 dates: "1834–1921"
 places:
   - "Kulm, Bessarabia"
@@ -35,7 +39,7 @@ Gottlieb Isaak was born in Kulm, Bessarabia, on 24 October 1834. As village head
 
 The largest gap is [the move north](#when-did-they-head-north). The evidence favors 1886. The wagon lists first name the Isaaks on the journey **from** Hebron. They leave [Gottlieb’s rail journey](#how-did-they-reach-hebron) in dispute.[^north][^ledger-life][^heinemeyer][^loy] Look first for residence testimony in Yankton homestead file 4056 and the deed for Gottlieb’s part of section 33.[^gottlieb-land][^land-files]
 
-[Chronology](#chronology) · [The ten in America](#the-ten-children-on-the-chart) · [The crossing](../events/bessarabia-to-dakota-1874.md#the-sequence) · [His Eureka lots](../places/eureka-south-dakota.md#where-the-isaaks-lived-and-worked) · [Namesakes](#others-with-this-name) · [Disputed readings](#where-the-sources-disagree) · [Next records](#next-records) · [Source inventory](#source-inventory)
+[Louise’s own dossier](louise-schulz-isaak-1838.md) · [The rent dispute](../events/sofiental-rent-dispute-1873.md) · [Chronology](#chronology) · [The ten in America](#the-ten-children-on-the-chart) · [The crossing](../events/bessarabia-to-dakota-1874.md#the-sequence) · [His Eureka lots](../places/eureka-south-dakota.md#where-the-isaaks-lived-and-worked) · [Namesakes](#others-with-this-name) · [Disputed readings](#where-the-sources-disagree) · [Next records](#next-records) · [Source inventory](#source-inventory)
 
 ## Life
 
@@ -317,7 +321,7 @@ The published index is alphabetical by groom. Sorting the rows for 828-14/84, im
 
 Gottlieb gives **17 December 1854**. The *Ledger* repeats it, possibly from the family. Their fiftieth anniversary celebration in December 1904 and their published thanks show how they marked the marriage. Louise’s obituary gives **1855**, hard to reconcile with both the index and the celebration.[^dedication][^ledger-life][^wedding][^thanks][^louise]
 
-The gap is 21 days. The Julian and Gregorian calendars differed by 12 days in 1854, so conversion alone cannot explain it.[^calendar] Check the headings and both names in entry 80 on p. 591 before assigning one date to a church ceremony and the other to a family celebration. Neither account makes that distinction.[^marriage]
+The gap is 21 days. The Julian and Gregorian calendars differed by 12 days in 1854, so conversion alone cannot explain it.[^calendar] Kulm couples are said to have visited the pastor and had their banns read from three weeks before the wedding. That would produce the same gap. See [two wedding dates](louise-schulz-isaak-1838.md#two-wedding-dates). Check the headings and both names in entry 80 on p. 591 before assigning one date to a church ceremony and the other to a family celebration. Neither account makes that distinction.[^marriage]
 
 ### When was Louise born?
 
@@ -325,7 +329,7 @@ Gottlieb gives **12 March 1837**. The 1900 census looks like **April 1838**, and
 
 A candidate worth testing is the Louise born on 25 February 1838 to Johann Schulz and Christina Winter. The Kulm index also gives a Wilhelm born to Johann and Christine Winter in 1834.[^winter][^wilhelm] On the *Mosel*, Wilhelm Schulz, 44, traveled in a group that included an elderly Johann and Christine Schulz. The 1880 census puts William Schultz’s family next to the Isaaks, with an elderly father and mother appearing over the page. David’s obituary mentions grandparents, but no record here calls these two Louise’s parents.[^companions][^census][^elders][^david-life]
 
-Another Louise, born in 1837 to Gottlieb Schulz and Susanne Hoenke, appears to have died in 1842. A second death the following day fits her older sister Caroline just as closely. Both entries name the father and omit the mother.[^hoenke][^child-death] This strengthens the case for [Johann Schulz and Christina Winter](../events/bessarabia-to-dakota-1874.md#were-the-elder-schulzes-louises-parents). The 1880 census complicates that reading. It gives Russia for Louisa’s parents and Poland for William’s. The marriage entry or a family register could settle the question.[^census][^elders][^winter][^marriage]
+Another Louise, born in 1837 to Gottlieb Schulz and Susanne Hoenke, appears to have died in 1842. A second death the following day fits her older sister Caroline just as closely. Both entries name the father and omit the mother.[^hoenke][^child-death] This strengthens the case for [Johann Schulz and Christina Winter](../events/bessarabia-to-dakota-1874.md#were-the-elder-schulzes-louises-parents). The 1880 census complicates that reading. It gives Russia for Louisa’s parents and Poland for William’s. The marriage entry or a family register could settle the question.[^census][^elders][^winter][^marriage] Louise’s [brothers and sisters](louise-schulz-isaak-1838.md#brothers-and-sisters), several of them on the same ship, add to the case.
 
 ### When were they in Sofiental?
 
