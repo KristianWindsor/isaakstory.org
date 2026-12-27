@@ -23,8 +23,8 @@ if (str_starts_with($uri, '/eureka/archive/')) {
 }
 
 // Compress interactive data and JavaScript on the PHP server.
-if (preg_match('~^/(?:eureka|borders|family-tree)/(?:data|vendor|js)/[a-z0-9.-]+\.(js|json)$~D', $uri, $asset) && is_file(__DIR__ . $uri)) {
-    header('Content-Type: ' . ($asset[1] === 'js' ? 'text/javascript' : 'application/json'));
+if (preg_match('~^/(?:eureka|borders|family-tree|globe)/(?:data|vendor|js)/[a-z0-9.-]+\.(js|json|geojson)$~D', $uri, $asset) && is_file(__DIR__ . $uri)) {
+    header('Content-Type: ' . (['js' => 'text/javascript', 'json' => 'application/json', 'geojson' => 'application/geo+json'][$asset[1]]));
     header('Vary: Accept-Encoding');
     if (function_exists('ob_gzhandler')) {
         ob_start('ob_gzhandler');
@@ -54,11 +54,11 @@ if ($uri === '/novel' || $uri === '/history') {
 }
 
 // Interactive pages have their own full-screen layout.
-if ($uri === '/eureka' || $uri === '/borders' || $uri === '/family-tree') {
+if ($uri === '/eureka' || $uri === '/borders' || $uri === '/family-tree' || $uri === '/globe') {
     header("Location: $uri/", true, 301);
     exit;
 }
-if ($uri === '/eureka/' || $uri === '/borders/' || $uri === '/family-tree/') {
+if ($uri === '/eureka/' || $uri === '/borders/' || $uri === '/family-tree/' || $uri === '/globe/') {
     readfile(__DIR__ . $uri . 'index.html');
     exit;
 }

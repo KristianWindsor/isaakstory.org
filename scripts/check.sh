@@ -66,6 +66,7 @@ if command -v deno >/dev/null; then
     deno run --no-config --no-lock --allow-read=website/eureka/data scripts/check-photographs.mjs
     deno run --no-config --no-lock --allow-read=website/family-tree scripts/check-family-tree.mjs
     deno run --no-config --no-lock --allow-read=website/history scripts/check-links.mjs
+    deno run --no-config --no-lock --allow-read=website,research scripts/check-globe.mjs
 elif command -v node >/dev/null && [[ $(node -p 'parseInt(process.versions.node)') -ge 23 ]]; then
     node scripts/check-rides.mjs
     node scripts/check-crashes.mjs
@@ -73,6 +74,7 @@ elif command -v node >/dev/null && [[ $(node -p 'parseInt(process.versions.node)
     node scripts/check-photographs.mjs
     node scripts/check-family-tree.mjs
     node scripts/check-links.mjs
+    node scripts/check-globe.mjs
 elif command -v node >/dev/null && node --experimental-default-type=module --version >/dev/null 2>&1; then
     node --experimental-default-type=module scripts/check-rides.mjs
     node --experimental-default-type=module scripts/check-crashes.mjs
@@ -80,8 +82,9 @@ elif command -v node >/dev/null && node --experimental-default-type=module --ver
     node --experimental-default-type=module scripts/check-photographs.mjs
     node --experimental-default-type=module scripts/check-family-tree.mjs
     node --experimental-default-type=module scripts/check-links.mjs
+    node --experimental-default-type=module scripts/check-globe.mjs
 else
-    echo "Skipping ride motion, 2026 traffic, photograph, family tree and link tests (requires Deno or Node with ES module support)"
+    echo "Skipping ride motion, 2026 traffic, photograph, family tree, link and globe tests (requires Deno or Node with ES module support)"
 fi
 for file in website/eureka/{js/*.js,js/modern/*.js,data/*.json,vendor/*.js,audio/*.mp3,textures/2026/*.webp}; do
     curl --compressed -fsS "$url/${file#website/}" | cmp -s - "$file" || fail "incorrect response for $file"
@@ -107,6 +110,12 @@ done
 [[ $(curl -fsS "$url/family-tree/") == "$(cat website/family-tree/index.html)" ]] || fail "/family-tree/ isn't served"
 check_redirect family-tree family-tree/
 for file in website/family-tree/{tree.css,js/*.js,data/*.json,img/*.webp}; do
+    curl --compressed -fsS "$url/${file#website/}" | cmp -s - "$file" || fail "incorrect response for $file"
+done
+
+[[ $(curl -fsS "$url/globe/") == "$(cat website/globe/index.html)" ]] || fail "/globe/ isn't served"
+check_redirect globe globe/
+for file in website/globe/{globe.css,js/*.js,data/*,img/*.webp}; do
     curl --compressed -fsS "$url/${file#website/}" | cmp -s - "$file" || fail "incorrect response for $file"
 done
 

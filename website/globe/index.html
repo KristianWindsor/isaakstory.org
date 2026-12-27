@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#efe7d6">
+    <title>From Prussia to Dakota: the Isaak Family’s Journey | IsaakStory.org</title>
+    <meta name="description" content="Follow six generations of the Isaak family around a 3D globe, from Prussia and Poland through Bessarabia and across the Atlantic to Eureka, South Dakota.">
+    <link rel="stylesheet" href="/globe/globe.css">
+    <link rel="preload" href="/globe/data/base.json" as="fetch" crossorigin>
+    <script type="module" src="/globe/js/main.js"></script>
+</head>
+<body class="intro">
+    <header>
+        <a href="/">IsaakStory.org</a>
+        <h1>From Prussia to Dakota</h1>
+        <nav aria-label="Ways to explore">
+            <button type="button" id="to-journey" aria-pressed="false">Journey</button>
+            <button type="button" id="to-people" aria-pressed="false">People</button>
+            <button type="button" id="to-places" aria-pressed="false">Places</button>
+            <button type="button" id="to-years" aria-pressed="false">Years</button>
+        </nav>
+    </header>
+    <main>
+        <div id="stage">
+            <canvas id="globe" tabindex="0" role="application" aria-label="Globe. Arrow keys turn it, plus and minus zoom. Everything on it can also be reached from the panel."></canvas>
+            <div id="labels"></div>
+            <p id="chip" hidden></p>
+            <div id="zoom">
+                <button type="button" id="closer" aria-label="Zoom in" title="Zoom in">+</button>
+                <button type="button" id="farther" aria-label="Zoom out" title="Zoom out">−</button>
+            </div>
+            <ul id="key" aria-label="How sure the routes are">
+                <li class="known">Known</li>
+                <li class="plausible">Plausible</li>
+                <li class="unknown">Unknown</li>
+            </ul>
+        </div>
+        <section id="panel" aria-label="Story">
+            <p id="said" role="status"></p>
+            <p id="flat" hidden>This browser can’t draw the globe, but the whole story is here.</p>
+            <div id="page" tabindex="-1">
+                <p>Loading the globe…</p>
+                <noscript><p>The globe needs JavaScript. You can still read about the family in <a href="/history/">the encyclopedia</a> and look at <a href="/map-gallery">the map gallery</a>.</p></noscript>
+            </div>
+            <div id="steps" hidden>
+                <button type="button" id="back">Back</button>
+                <span id="count"></span>
+                <button type="button" id="next">Next</button>
+            </div>
+        </section>
+        <section id="strip" aria-label="Six lives, 1750 to 1935">
+            <svg aria-hidden="true"></svg>
+            <input type="range" step="1" aria-label="Year">
+        </section>
+    </main>
+</body>
+</html>
