@@ -35,7 +35,7 @@ An explicit assignment (to implement something, write a new chapter, conduct res
 6. Make meaningful commits.
 7. Push the task branch.
 8. If the task already has a PR, update its description and review comment. Otherwise, open one against `main` and post its review comment.
-9. Reply with the PR link and a concise summary.
+9. Reply with the PR link and a concise summary. After a substantial change to the site, start with a [preview link](#previewing-a-change) that the user can click.
 
 Handle routine Git decisions yourself. Ask only when a genuine ambiguity affects the outcome, a historical identity, privacy, publication rights or the safety of existing work.
 
@@ -61,12 +61,26 @@ gh pr list
 claude --resume    # Ctrl+W shows sessions from every worktree
 codex resume       # add --all if the session isn't listed
 
-# Once the PR is merged: check, then remove
+# Once the PR is merged: stop its preview, check, then remove
+pkill -f 'php -S localhost:<port> '
 git -C .claude/worktrees/<task> status --porcelain --ignored --untracked-files=all
 git worktree remove .claude/worktrees/<task>
 ```
 
 Always run that check before removing a worktree: it lists staged, unstaged, untracked and ignored files. If any may be worth keeping and the original checkout has no identical copy, leave the worktree in place and tell the user. Otherwise delete `KEEP.md`, if there is one, and remove the worktree without `--force`. If Claude Code offers to remove a worktree on exit, always keep it and clean up later with the commands above.
+
+### Previewing a change
+
+After a substantial change to the site, leave it running from the task's worktree so that the user can look at it right away. The port is 8000 plus the PR number, so #34 is at `http://localhost:8034/`.
+
+```sh
+lsof -iTCP:<port> -sTCP:LISTEN    # prints nothing if the port is free
+nohup php -S localhost:<port> -t website website/index.php >/dev/null 2>&1 &
+```
+
+- Confirm that the changed pages load, then give the full URL of the page to look at first.
+- Keep the server running when you finish. It serves the worktree's current files, so follow-up changes need only a reload. Start it again if it has stopped.
+- If something else is using the port, leave it alone and pick another free one.
 
 ## Git
 
