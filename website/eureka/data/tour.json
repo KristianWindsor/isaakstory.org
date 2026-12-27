@@ -1,0 +1,77 @@
+{
+  "about": "The guided tour, stop by stop. See “The guided tour” in docs/eureka.md before editing. Places are where the visitor stands: an orbit has x, z, dist, yaw and pitch, and a spot on the street has x, z, yaw and look. medium replaces some of those in a mid-sized window, and narrow on a phone. ring and loupe are fractions of the whole scan.",
+  "minutes": 3,
+  "places": {
+    "above": { "x": 330, "z": 60, "dist": 800, "yaw": 0.66, "pitch": 0.32, "narrow": { "x": 450, "dist": 1050, "yaw": 0.8, "pitch": 0.4 } },
+    "corner": { "x": 16.2, "z": -9.4, "yaw": 0.84, "look": 0.04, "medium": { "x": 58, "z": -6, "yaw": 1.06, "look": 0.03 }, "narrow": { "x": 32, "z": 16, "yaw": 0.7, "look": 0.02 } },
+    "church": { "x": -655, "z": 50, "dist": 260, "yaw": 2.3, "pitch": 0.3, "narrow": { "dist": 330 } },
+    "sidewalk": { "x": -164, "z": -25, "yaw": -1.45, "look": 0.02 }
+  },
+  "stops": [
+    {
+      "id": "town",
+      "title": "The end of the line",
+      "place": "above",
+      "year": 1893,
+      "text": "This is Eureka six years after the first train, at the end of the railroad. Farmers hauled their wheat here, some of them for two days. Look for the tracks on the right and the open ground beside them. That was probably the market. My family’s store is across town on Main Street.",
+      "next": "See the wheat market",
+      "sources": ["miller-1900", "city-history", "map-1893"]
+    },
+    {
+      "id": "wheat",
+      "title": "Wagons full of wheat",
+      "place": "above",
+      "year": 1893,
+      "photo": "wheat",
+      "text": "Here it is in 1892, crowded with wagons and sacks of grain. The photographer was up high, probably on an elevator roof.",
+      "try": "Find the big building wrapped in scaffolding. Then drag across the photograph to uncover the town.",
+      "found": "That’s probably City Hall going up. By the 1893 map it’s finished, so it stands complete in the model.",
+      "when": "model",
+      "ring": [0.565, 0.07, 0.18, 0.165],
+      "next": "Go down to Main Street",
+      "sources": ["photo-market", "photo-notes", "jubilee-book"]
+    },
+    {
+      "id": "store",
+      "title": "“D Isaak”",
+      "place": "corner",
+      "year": 1893,
+      "photo": "hardware",
+      "text": "This is the hardware store of my grandmother Allegra’s grandfather, David Isaak, and his partner, Charles Mewing. Their names are up on the roof. A note on the mount says the stairs on the right were carpenter Henry Straub’s first job.",
+      "try": "Two names were added in blue ink. Can you find “D Isaak”?",
+      "found": "The D is just below the man standing in the doorway. Mewing is marked below the man in the bow tie.",
+      "ring": [0.205, 0.868, 0.1, 0.08],
+      "loupe": [0.66, 0.2, 0.28],
+      "next": "Visit the church",
+      "sources": ["photo-store", "photo-notes"]
+    },
+    {
+      "id": "church",
+      "title": "Everyone at Zion",
+      "place": "church",
+      "year": 1904,
+      "photo": "zion-east",
+      "text": "Now it’s 1904, two blocks west. David had helped raise the money for this church. That December it filled to the last seat for his parents’ golden wedding. This picture was taken some time before 1907. I don’t know what brought out the crowd.",
+      "try": "One person isn’t standing with the others. Look up.",
+      "found": "Somebody is up in the open belfry.",
+      "ring": [0.424, 0.4, 0.04, 0.075],
+      "loupe": [0.13, 0.1, 0.18],
+      "next": "Come back to Main Street",
+      "sources": ["jubilee-book", "wedding", "photo-notes"]
+    },
+    {
+      "id": "hunters",
+      "title": "A good day’s hunting",
+      "place": "sidewalk",
+      "year": 1921,
+      "photo": "hunters",
+      "text": "You’re back on Main Street, and now the town is in 1921. The postcard has no date, so it could be from another year. I don’t know who the two hunters were, or whose car that is. But my grandmother Allegra, born in 1927, grew up in the apartment over the store behind them.",
+      "try": "Look past the ducks. What does the sign on the canopy say?",
+      "found": "“Isaak’s 5 & 10¢ Store.” My family’s hardware store had become a five-and-ten.",
+      "ring": [0.19, 0.085, 0.165, 0.17],
+      "loupe": [0.4, 0.02, 0.29],
+      "next": "Explore on your own",
+      "sources": ["gallery", "photo-notes", "map-1921", "allegra-memoir", "albert"]
+    }
+  ]
+}
