@@ -14,6 +14,8 @@ related_ids:
   - "eureka-south-dakota"
   - "isaak-homesteads-milltown-township"
   - "sofiental-bessarabia"
+  - "zion-lutheran-church-eureka"
+  - "zion-lutheran-cemetery-eureka"
 dates: "1834–1921"
 places:
   - "Kulm, Bessarabia"
@@ -170,7 +172,7 @@ The 1900 schedule marks the house Gottlieb occupied as owned free of mortgage.[^
 
 On Saturday evening, 17 December 1904, Zion Lutheran Church in Eureka filled to the last seat. Louise wore a golden wreath and Gottlieb a golden boutonniere, sent from Wisconsin by their youngest son. Pastor H. Reinhardt gave them a Bible on behalf of the congregation. About two hundred people went on to supper at city hall. In their note to the German-language *Eureka Post*, the couple singled out the band for special thanks.[^gold][^wedding][^thanks]
 
-The English *Eureka Post* specifies who escorted them. Mrs. John Klein walked with her father and John with his mother-in-law. The English paper describes over two hundred places set and $125 in gold. The German account mentions the same sum in cash, nine children living, forty grandchildren and two great-grandchildren. These are overlapping reports of one celebration in the same town.[^gold-english][^wedding]
+The English *Eureka Post* specifies who escorted them. Mrs. John Klein walked with her father and John with his mother-in-law. The English paper describes over two hundred places set and $125 in gold. The German account mentions the same sum in cash, nine children living, forty grandchildren and two great-grandchildren. These are overlapping reports of one celebration in the same town. The two great-grandchildren may be Arthur and Hilda Liedle. Hilda was [baptized on the day of the celebration](../places/zion-lutheran-church-eureka.md#the-golden-wedding).[^gold-english][^wedding]
 
 ### When was Louise’s funeral?
 
@@ -444,7 +446,7 @@ Bruntsch, copying the account about twenty years later, said Gottlieb repeatedly
 - **Which Kulm household?** The 1850 village census surname index points to Isaaks at 4–5, 24, 110 and 135–136. Start at [110, between Leischner and Graumann](karl-isaak-1796.md#finding-the-household-in-the-revision-lists), and compare the sons on personal book page 93.[^personal-book] Check unindexed Arzis and Benkendorf births for 1865 and 1872 and deaths for 1865–66 and 1872–73. Include Kulm and adjacent parishes for the missing son.[^gaps][^revision][^carl-death]
 - **What did the tenants sign?** Look for the Sofiental lease, the transfer notice and an Akkerman proceeding around 1873. The official directory lists several justices and a congress of justices. It supplies no case, and the English wording cannot identify the court.[^court][^bench]
 - **Mercer County.** Compare commission minutes and election returns for 1886–92 with the surviving *Stanton Pilot*, especially November 1888. Check the company deed before calling the seller a railroad. For the wagon list, look for Loy’s annotated Heinemeyer. Request the North Dakota homestead files from the Bismarck office by certificate, Daniel 2528 and Solomon 2735. Compare residence testimony and neighbors with the wagon lists and check Daniel’s proof date against the November 1892 item.[^county][^pilot][^mercer][^loy][^daniel-news][^mercer-patents][^land-files]
-- **Where did he die and where was he buried?** His last home, the chart and the family introduction favor Tripp.[^tree] The *Ledger* gives the destination of the body. Check the South Dakota death certificate for 20 January 1921 and Zion Lutheran’s burial register at Eureka for the following week.[^tripp][^last][^intro-2003][^burial][^vital][^zion]
+- **Where did he die and where was he buried?** His last home, the chart and the family introduction favor Tripp.[^tree] The *Ledger* gives the destination of the body. The owner of this project has seen the grave in [Zion Lutheran Cemetery](../places/zion-lutheran-cemetery-eureka.md#the-isaaks-and-their-relatives), which settles the burial. For the plot and the place of death, check the South Dakota death certificate for 20 January 1921 and Zion Lutheran’s burial register at Eureka for the following week.[^tripp][^last][^intro-2003][^burial][^vital][^zion]
 
 ## Search notes and access
 
