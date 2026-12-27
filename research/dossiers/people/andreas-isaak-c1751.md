@@ -53,23 +53,6 @@ The most plausible earlier trace is Stumpp’s **Andreas from Lublin**, said to 
 
 **Richard explicitly names Johann Michel as Karl’s father.** The reunion account alone had left that generation to infer. I give Andreas a slight edge because the older widower’s reconstructed age, the precise date in the younger branch’s ancestry and the widow Thumm’s death can be checked locally. Those checks identify people far better than they establish descent. If the ancestry was compiled from the same registers, its agreement on dates carries less weight.[^isaak-1952][^travel][^ages][^memoir][^widow] Leave Karl’s mother and grandparents open.[^cards][^fs-profile]
 
-### Flegel’s reconstruction
-
-**Arthur E. Flegel’s 2005 genealogy sides with Andreas.** I know it only through WikiTree, which cites pages 318–22 of *Extended Relationships of the Kulm, Leipzig, Tarutino Communities* for each statement.[^flegel]
-
-| Person | What WikiTree reports from Flegel | Comparison |
-|---|---|---|
-| Andreas | Born Berlin 1751, died Kulm 20 September 1835, wife unknown | Agrees with the paired register halves. An unknown wife leaves Wittenborg out.[^ages] |
-| Andreas | Born 1789 at Blaka, died about 1821 at Kulm, married Mariana (Maria) Kroll | The mother of the 1816 infant is indexed *Kols*. The [infant’s father](#test-the-other-branches-separately) could then be this man.[^early] |
-| Michael | Born 1794 at Blaka, died 3 August 1831, married Anna Elisabeth Thum about 1818. Children Karl (14 March 1819), Christian, Johann and Gottlieb | The day differs from the 31 August given elsewhere. Karl fits the Roloff groom of 1842.[^grooms][^johnson] |
-| **Karl** | Born 12 August 1796 at Blaka, married Anna Elisabeth (Luise) Strinske on 4 February 1816 at Tarutino | Birth and marriage dates match page 93. *Blaka* matches neither *Brandenburg* there nor *Fabianitz* in the death entry.[^carl] |
-| Dorothea | Born about 1803 at Blaka | Stumpp’s fifth name.[^kulm] |
-| Christian | Born about 1808 at Blaka, died before 1840, married Anna Maria Krueger, later Jeske | Fits the Jeske couple of 1836–39.[^later] |
-
-**Flegel keeps Johann apart.** The husband of Louise Mueller, born about 1789 in Lublin and dead at Dennewitz on 30 May 1865, heads a separate line with no father given.[^flegel] That is where Richard’s chart puts a third son of Johann Michel. The two compilers therefore disagree about both Karl’s father and Johann’s place in the family.[^isaak-1952]
-
-Flegel’s list looks like Stumpp’s Kulm entry worked into a family. Andreas, Michael, Karl and Dorothea all appear there, and *Blaka* is Stumpp’s word for Johann.[^kulm][^alpha] If so, the relationships are his inference. This raises Andreas from the choice of one branch’s ancestry to the choice of an experienced regional genealogist. It does not add a contemporary witness.
-
 **A test that could reverse the ranking.** Find Karl with his wife and sons in 1835 or 1850. A clear son-of-Michael designation would move the elder Michel into first place. If Karl and the younger Michael both prove to be sons of Andreas, compare the father’s age, wife and previous residence before treating him as the same Andreas. If their fathers differ, look for a generation further back before calling the sons cousins.[^rev][^moldova]
 
 ## The FamilySearch profile
@@ -161,6 +144,23 @@ The **20 August 1835** version occurs six times in A (6.9–10, 7.1–3 and 7.9)
 J’s 20 September 1853 entries alone scatter over Kul’ in Buryatia (97), Kula in Serbia (19), Pidhirne (9), Moldova (7), Bessarabiya in Primorsky (1) and Tarutino in Bryansk (1). Another four give just the year. The 1835 entries in A also include Podgornoye, Odessa, Russia and Kula in Crimea. Even the index cards for Karl’s children put the same event in competing villages. Keep the parish and colony headings as the geographical evidence. None of these search labels proves a further migration.[^cards][^death][^fs-karl]
 
 **Best records to ask for next.** J9.4 shows zero records and four sources. Check the source titles for the one-year difference in the July wedding. J11.2 should be checked for the 1788 marriage and J12.1 for the Lublin claim. The latter shows eleven records but also an impossible marriage in 1883. A1.2 has two records to inspect for Eppingen. A4.1 has six for the Berlin version. A new citation to an original act would be worth more than another matching tree.[^cards]
+
+### Flegel’s reconstruction
+
+**Arthur E. Flegel’s 2005 genealogy sides with Andreas.** I know it only through WikiTree, which cites pages 318–22 of *Extended Relationships of the Kulm, Leipzig, Tarutino Communities* for each statement.[^flegel]
+
+| Person | What WikiTree reports from Flegel | Comparison |
+|---|---|---|
+| Andreas | Born Berlin 1751, died Kulm 20 September 1835, wife unknown | Agrees with the paired register halves. An unknown wife leaves Wittenborg out.[^ages] |
+| Andreas | Born 1789 at Blaka, died about 1821 at Kulm, married Mariana (Maria) Kroll | The mother of the 1816 infant is indexed *Kols*. The [infant’s father](#test-the-other-branches-separately) could then be this man.[^early] |
+| Michael | Born 1794 at Blaka, died 3 August 1831, married Anna Elisabeth Thum about 1818. Children Karl (14 March 1819), Christian, Johann and Gottlieb | The day differs from the 31 August given elsewhere. Karl fits the Roloff groom of 1842.[^grooms][^johnson] |
+| **Karl** | Born 12 August 1796 at Blaka, married Anna Elisabeth (Luise) Strinske on 4 February 1816 at Tarutino | Birth and marriage dates match page 93. *Blaka* matches neither *Brandenburg* there nor *Fabianitz* in the death entry.[^carl] |
+| Dorothea | Born about 1803 at Blaka | Stumpp’s fifth name.[^kulm] |
+| Christian | Born about 1808 at Blaka, died before 1840, married Anna Maria Krueger, later Jeske | Fits the Jeske couple of 1836–39.[^later] |
+
+**Flegel keeps Johann apart.** The husband of Louise Mueller, born about 1789 in Lublin and dead at Dennewitz on 30 May 1865, heads a separate line with no father given.[^flegel] That is where Richard’s chart puts a third son of Johann Michel. The two compilers therefore disagree about both Karl’s father and Johann’s place in the family.[^isaak-1952]
+
+Flegel’s list looks like Stumpp’s Kulm entry worked into a family. Andreas, Michael, Karl and Dorothea all appear there, and *Blaka* is Stumpp’s word for Johann.[^kulm][^alpha] If so, the relationships are his inference. This raises Andreas from the choice of one branch’s ancestry to the choice of an experienced regional genealogist. It does not add a contemporary witness.
 
 ## Three different lists
 
@@ -279,14 +279,6 @@ Stumpp’s Dorothea of 1803 is close in age. The Kulm list and the Alt-Elft deat
 
 The last identification can be tested another way. In 1872 widower Friedrich Fueller married widow **Maria Krone**, 57, birthplace Poland, maiden name omitted. In 1885 **Maria Fueller née Isaak**, wife of Friedrich, died at Borodino aged 71 years 8 months, birthplace **Kulm**. This points to January 1814, earlier than the reported founding. The combination of spouses suggests the 1832 bride, but check the intervening death of Kron and the two marriage originals before merging them. A retrospective village name, an inaccurate age or a different woman could explain the difficulty.[^fueller][^report]
 
-### Ernst and the Andreas at Leszcze
-
-**One Polish lead names an Andreas as Ernst’s father.** Early queries of Geneteka returned two baptisms in the parish of Białków Kościelny, both from **Leszcze Holendry**. They were **Gottlib Ernest Izaak**, 1808, and Ludwik, 1813, with parents **Andrzej** Izaak and Dorota (once Luiza) Pasyn or Passyn. A Frydrych Izaak married Anna Elżbieta Gerkie there in 1811.[^leszcze]
-
-The names fit an open question. Ernst Isaak of Neu-Elft, called Ernst Gottlieb once, was 37 at his marriage on 12 August 1848 and born at ***Lischo*, Poland**. That points to 1810–11, two or three years after the baptism. *Lischo* could be a German clerk’s *Leszcze*. The village lies in Koło county, roughly 75 km northwest of Pabianice.[^branches][^leszcze]
-
-**Treat this as unverified.** Later in the same session Geneteka began returning rows that made no sense together, apparently to automated queries, and I discarded everything after that point. These rows came earlier and agreed with each other. They still need checking by hand, with the original acts. If they hold, Ernst’s father was an Andreas. Karl’s would not follow from that. A son born in 1808 could belong to the Andreas of 1789 or to another man of the name, as well as to a father of 57.[^leszcze]
-
 ## Which households to open
 
 The useful distinction in the revision indexes is that **Roloff and Isaak share the same number twice**. This supplies a test of the widow’s household independent of farm 93. These are surname indexes. None of the following assignments has been read in the full returns.[^rev][^widow]
@@ -310,6 +302,14 @@ The useful distinction in the revision indexes is that **Roloff and Isaak share 
 **Berlin and Brandenburg.** Start with Berlin baptisms in 1750–51 for Andreas, preserving the place exactly if the local burial copy clarifies it. Then check the same parents for Michael in 1758 and Andreas in 1759. An earlier burial of a namesake would matter. No parish has yet been identified. The Sankt Marien name index covers all three years, making it an efficient starting point. Sankt Nikolai has separate volumes covering both periods.[^berlin] *Broberg* is worth retaining as a search term. There is a historical form *Broberg* for Bromberg (Bydgoszcz), attested in 1386, centuries before this family. Stumpp associates other Kulm surnames with the Bromberg area. Neither fact locates an Isaak there.[^ages][^broberg][^kulm]
 
 **Cremzow.** The younger Michael’s reported birthplace varies between Pomerania and Brandenburg. Separate Cremzow in the Uckermark from Kremzow in Kreis Pyritz. The Krepcewo of J9.4 corresponds to the latter, now Krępcewo. I previously attributed the 1743–93 baptisms on the Kremzow catalog page to Kremzow. The heading over those dates actually reads **Repplin: Blumberg**. The Kremzow duplicate listed there starts in 1824. It cannot test either the 1758 birth or the 1790 wedding. For the Brandenburg claim, check the village headings in Carmzow’s 1786–1833 volume before looking for Christian around 1800. Cremzow has its own marriage index from 1786.[^memoir][^johnson][^crem][^cards][^fs-profile]
+
+### Ernst and the Andreas at Leszcze
+
+**One Polish lead names an Andreas as Ernst’s father.** Early queries of Geneteka returned two baptisms in the parish of Białków Kościelny, both from **Leszcze Holendry**. They were **Gottlib Ernest Izaak**, 1808, and Ludwik, 1813, with parents **Andrzej** Izaak and Dorota (once Luiza) Pasyn or Passyn. A Frydrych Izaak married Anna Elżbieta Gerkie there in 1811.[^leszcze]
+
+The names fit an open question. Ernst Isaak of Neu-Elft, called Ernst Gottlieb once, was 37 at his marriage on 12 August 1848 and born at ***Lischo*, Poland**. That points to 1810–11, two or three years after the baptism. *Lischo* could be a German clerk’s *Leszcze*. The village lies in Koło county, roughly 75 km northwest of Pabianice.[^branches][^leszcze]
+
+**Treat this as unverified.** Later in the same session Geneteka began returning rows that made no sense together, apparently to automated queries, and I discarded everything after that point. These rows came earlier and agreed with each other. They still need checking by hand, with the original acts. If they hold, Ernst’s father was an Andreas. Karl’s would not follow from that. A son born in 1808 could belong to the Andreas of 1789 or to another man of the name, as well as to a father of 57.[^leszcze]
 
 ## Source inventory
 
