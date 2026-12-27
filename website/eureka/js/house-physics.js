@@ -5,9 +5,10 @@ import { Body, Box, Heightfield, Plane, SAPBroadphase, Vec3, World } from '../ve
 const STEP = 1 / 120;
 const STANDING = 1, LOOSE = 2, BUMPER = 4, GROUND = 8;
 
-function landscape(height) {
+function landscape(height, { x0, x1, z0, z1 }) {
   // Cannon heightfields use local Z up. Turn the grid so its rows go north.
-  const half = 96, spacing = 40;
+  // It reaches a little past the ride's limits, which are wider in 2020.
+  const spacing = 40, half = Math.max(96, Math.ceil(Math.max(-x0, x1, -z0, z1) / spacing) + 4);
   const rows = Array.from({ length: 2 * half + 1 }, (_, i) =>
     Array.from({ length: 2 * half + 1 }, (_, j) => height((i - half) * spacing, (half - j) * spacing)));
   const ground = new Body({ mass: 0, collisionFilterGroup: GROUND, collisionFilterMask: LOOSE });
@@ -50,7 +51,7 @@ export class HousePhysics {
     this.world.broadphase.useBoundingBoxes = true;
     this.world.solver.iterations = 12;
     Object.assign(this.world.defaultContactMaterial, { friction: .29, restitution: .89 });
-    this.world.addBody(landscape(height));
+    this.world.addBody(landscape(height, bounds));
     // The ride already has finite travel limits. Keep loose houses in
     // reach by making those same limits elastic for the duration of play.
     const { x0, x1, z0, z1 } = bounds;

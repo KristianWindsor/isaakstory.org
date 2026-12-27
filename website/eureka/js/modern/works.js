@@ -71,8 +71,18 @@ export const make = {
 
 /** Measured from above, a post can come out a few feet off. None stands in the street. */
 const POSTS = new Set(['street_light', 'utility_pole']);
+const settled = (survey, streets) => survey.features.map((f) => (POSTS.has(f.type) ? { ...f, at: streets.aside(...f.at, 2.2) } : f));
+
+/** What stops a car besides walls, trees and tanks: the poles, and the legs and pipe of the water tower. */
+export function posts(survey, streets) {
+  const thick = { street_light: .6, utility_pole: .6, light_mast: 1, mast: 2.4 };
+  return settled(survey, streets).flatMap((f) => {
+    const [x, z] = f.at || [], r = f.legs && f.leg_rings[0][1] + 1.5;
+    return f.legs ? [[x, z, 2.1], ...f.legs.map((d) => [x + Math.sin(d * DEG) * r, z - Math.cos(d * DEG) * r, 2.4])] : thick[f.type] ? [[x, z, thick[f.type]]] : [];
+  }).map(([x, z, r]) => ({ x, z, dx: 1, dz: 0, half: r, width: r }));
+}
 
 export function works(m, survey, ground, signs, streets) {
-  const features = survey.features.map((f) => (POSTS.has(f.type) ? { ...f, at: streets.aside(...f.at, 2.2) } : f));
+  const features = settled(survey, streets);
   for (const f of features) make[f.type]?.(m, f, ground, signs, features);
 }

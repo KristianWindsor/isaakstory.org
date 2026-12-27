@@ -109,7 +109,7 @@ export class Streets {
       if (a === FAR && b === FAR) continue;
       const t = Math.max(r - Math.abs(a - b), 0) / r, d = Math.min(a, b) - t * t * r / 4;
       ew[k] = d;
-      c[k] = 255 * smooth(-3 * K, 3 * K, plain[k] - Math.min(a, b));
+      c[k] = 255 * smooth(0, 3 * K, plain[k] - Math.min(a, b));
     }
     this.d = ew;
     this.a = new Uint8Array(n);
@@ -143,7 +143,16 @@ export class Streets {
     return out.map((line) => simplify(line));
   }
 
-  /** Where the curb is cut, ramp the ground behind it down to the gutter. */
+  /** The nearest spot on the edge of the asphalt. */
+  foot(x, z) {
+    for (let i = 0; i < 3; i++) {
+      const d = this.edge(x, z), r = this.px, u = this.edge(x + r, z) - this.edge(x - r, z), v = this.edge(x, z + r) - this.edge(x, z - r), l = Math.hypot(u, v);
+      if (Math.abs(d) < .05 || !l) break;
+      x -= u / l * d; z -= v / l * d;
+    }
+    return [x, z];
+  }
+  /** Where the curb is cut, ramp the ground behind it down to the gutter. Around a corner too, the ground follows the nearest spot on the curb. */
   cut() {
     this.cuts = [];
     for (const s of this.list) for (const side of ['left', 'right']) for (const [a, b] of s.cuts?.[side] || []) {
@@ -155,8 +164,8 @@ export class Streets {
       const ex = c.x + c.u * c.l, ez = c.z + c.v * c.l, m = APRON + 5;
       const i0 = clamp(Math.floor((Math.min(c.x, ex) - m - FRAME.x) / px), 0, this.w), i1 = clamp(Math.ceil((Math.max(c.x, ex) + m - FRAME.x) / px), 0, this.w), j0 = clamp(Math.floor((Math.min(c.z, ez) - m - FRAME.z) / px), 0, this.h), j1 = clamp(Math.ceil((Math.max(c.z, ez) + m - FRAME.z) / px), 0, this.h);
       for (let j = j0; j < j1; j++) for (let i = i0; i < i1; i++) {
-        const k = j * this.w + i, e = this.d[k] / K, v = 255 * this.open(c, FRAME.x + (i + .5) * px, FRAME.z + (j + .5) * px);
-        if (e < APRON + 1 && e > -2 && v > this.a[k]) this.a[k] = v;
+        const k = j * this.w + i, e = this.d[k] / K; if (e >= APRON + 1 || e <= -2) continue;
+        const v = 255 * this.open(c, ...this.foot(FRAME.x + (i + .5) * px, FRAME.z + (j + .5) * px)); if (v > this.a[k]) this.a[k] = v;
       }
     }
   }

@@ -65,10 +65,10 @@ function broad(seed, h, r, low, near) {
 /** A spruce: whorls of boughs on one straight trunk. */
 function spruce(seed, h, r, near) {
   const g = new Growth(), rnd = seeded(seed), normal = (p) => unit([p[0], Math.hypot(p[0], p[2]) * .7 + .4, p[2]]); g.limb([0, -1.5, 0], [0, h * .96, 0], h * .016 + .15, .05, near ? 6 : 3);
-  const rows = near ? Math.round(h / 1.9) : 8;
+  const rows = near ? Math.round(h / 1.9) : 13, least = near ? 0 : h * .86 / (rows - 1) * .66; // from afar the boughs hang low enough to hide the trunk
   for (let i = 0; i < rows; i++) {
     const t = i / (rows - 1), y = lerp(h * .07, h * .93, t), reach = r * (1 - t) ** .86 * (i % 2 ? .92 : 1.05) + .35, n = near ? Math.round(lerp(9, 4, t)) : 5;
-    for (let j = 0; j < n; j++) { const a = (j + (i % 2) / 2 + rnd() * .35) / n * 6.2832, c = Math.cos(a), s = Math.sin(a), drop = reach * rnd.range(.22, .36), w = reach * (near ? .52 : .8) + .25; g.card([c * reach * .5, y - drop * .4, s * reach * .5], [c * reach * .52, -drop, s * reach * .52], [-s * w, w * .12, c * w], normal, [.52, .99], .3 * (1 - t)); }
+    for (let j = 0; j < n; j++) { const a = (j + (i % 2) / 2 + rnd() * .35) / n * 6.2832, c = Math.cos(a), s = Math.sin(a), drop = Math.max(least, reach * rnd.range(.22, .36)), w = reach * (near ? .52 : .8) + .25; g.card([c * reach * .5, y - drop * .4, s * reach * .5], [c * reach * .52, -drop, s * reach * .52], [-s * w, w * .12, c * w], normal, [.52, .99], .3 * (1 - t)); }
   }
   g.card([0, h * .95, 0], [0, h * .06, 0], [r * .12, 0, 0], normal, [.52, .99], 0);
   return g.geometry();

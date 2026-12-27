@@ -79,8 +79,9 @@ export class ModernBuilder {
       for (let i = 0; i < n; i++) { const o = this.beside(w, w.len * (i + .5) / n); if (!o) continue; if (o.index === this.index) { mine++; if (o.y > eave + .2 || (Math.abs(o.y - eave) <= .2 && this.part(o.part).area > q.area)) tall++; } else other++; if (o.y > heightAt(roof, ...w.plan(w.len * (i + .5) / n)) - .25) cover++; }
       w.joined = mine >= n / 2; w.party = other >= n * .4; w.hidden = cover === n; w.into = w.joined && tall >= mine / 2;
     }
-    const wallBy = edges.map((w) => (w.joined ? (w.into ? .9 : 0) : w.party ? 0 : -Math.min(over, w.len * .2))), roofBy = edges.map((w) => (w.joined ? (w.into ? .9 : 0) : w.party || flush ? 0 : .12)), inner = offset(poly, wallBy), outer = offset(poly, roofBy), floor = Math.max(t.floor, q.hi + .25);
     const parapet = flush && (k !== 'elevator' || !p.top), thick = r.layer === S.seam ? .32 : small ? .36 : .52;
+    // the boards along a roof stand a little in front of the wall below
+    const wallBy = edges.map((w) => (w.joined ? (w.into ? .9 : 0) : w.party ? 0 : -Math.min(over, w.len * .2))), roofBy = edges.map((w) => (w.joined && w.into ? .9 : w.joined || w.party || flush ? (parapet ? 0 : .05) : .12)), inner = offset(poly, wallBy), outer = offset(poly, roofBy), floor = Math.max(t.floor, q.hi + .25);
     // walls
     inner.forEach((a, i) => {
       const e = edges[i], w = new Wall(a, inner[(i + 1) % inner.length]); if (w.len < .4 || w.n[0] * e.n[0] + w.n[1] * e.n[1] < .5) return;

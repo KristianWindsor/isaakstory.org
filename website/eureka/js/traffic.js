@@ -110,7 +110,7 @@ export function obstacles(life, motion, bounds) {
   }
   const features = life.survey.features.filter(f => {
     if (f.type === 'fence') return distanceToEdge(f.line, x, z, false) < 25;
-    return ['pile', 'watertower', 'reservoir', 'lying_tank'].includes(f.type) || (f.type === 'tank' && f.at);
+    return ['pile', 'watertower', 'reservoir', 'lying_tank'].includes(f.type) || (f.type === 'tank' && f.height); // the tanks of 1921 have none, and rides pass them
   });
   return (a, b, yaw, contact) => {
     const dx = -Math.sin(yaw), dz = -Math.cos(yaw);

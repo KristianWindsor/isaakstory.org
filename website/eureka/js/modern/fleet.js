@@ -66,15 +66,19 @@ export class Fleet extends THREE.Group {
   }
   ground(q) { return q.m.elements[13]; }
 
-  /** Drive on. `ahead` lists people and cars the traffic must stop for. */
+  /** Drive on. `ahead` lists the people the traffic must stop for. `ride` is the car the visitor drives, if any. */
   update(dt, eye, ahead = []) {
     if (eye && this.seen.distanceTo(eye) > this.near * .16) this.sort(eye);
     for (const q of this.moving) {
       if (q.claimed) continue;
-      let want = at(q.round, q.s)[2];
-      const stop = (x, z, wide) => { const a = (x - q.x) * q.dx + (z - q.z) * q.dz, b = Math.abs((z - q.z) * q.dx - (x - q.x) * q.dz); if (a > 0 && b < wide && a < 17 + q.v * q.v / 34) want = Math.min(want, Math.max(0, a - 17) * 1.4); };
-      for (const p of ahead) stop(p.x, p.z, 5);
-      for (const o of this.moving) if (o !== q && !o.claimed && (o.dx * q.dx + o.dz * q.dz > .4 || o.order < q.order)) stop(o.x, o.z, 6.2);
+      const front = this.kind(q.name).spec.long[1]; let want = at(q.round, q.s)[2];
+      // brake evenly, at 17 feet per second squared, to stop 4 feet short of whatever is in the way
+      const stop = (p, along, across) => { const x = p.x - q.x, z = p.z - q.z, a = x * q.dx + z * q.dz; if (a > 0 && Math.abs(z * q.dx - x * q.dz) < across + 3.2) want = Math.min(want, Math.sqrt(34 * Math.max(0, a - front - along - 4))); };
+      const car = (p) => { const s = this.kind(p.name).spec, l = Math.max(-s.long[0], s.long[1]), w = s.across / 2, c = Math.abs(p.dx * q.dx + p.dz * q.dz), t = Math.abs(p.dx * q.dz - p.dz * q.dx); stop(p, c * l + t * w, t * l + c * w); };
+      for (const p of ahead) stop(p, 5, 1.8);
+      if (this.ride) car(this.ride);
+      for (const p of this.parked) if (p.left) car(p); // where the visitor got out
+      for (const o of this.moving) if (o !== q && !o.claimed && (o.dx * q.dx + o.dz * q.dz > .4 || o.order < q.order)) car(o);
       if (q.waiting) want = 0;
       q.v += Math.max(-26 * dt, Math.min(8 * dt, want - q.v)); q.v = Math.max(0, q.v); q.s += q.v * dt; q.roll += q.v * dt;
       this.place(q);
@@ -98,7 +102,7 @@ export class Fleet extends THREE.Group {
   }
   /** Take one car out, or put one in, without disturbing the rest. */
   remove(q) { if (q.round) q.claimed = true; this.parked = this.parked.filter((o) => o !== q); this.sort(); }
-  leave(q) { q.m = null; q.claimed = false; if (!this.groups.some((g) => g.name === q.name)) { this.parked.push(q); this.build(); } else { this.parked.push(q); this.sort(); } }
+  leave(q) { q.m = null; q.claimed = false; q.left = true; if (!this.groups.some((g) => g.name === q.name)) { this.parked.push(q); this.build(); } else { this.parked.push(q); this.sort(); } }
   dispose() { this.meshes.forEach((m) => m.dispose()); this.shade.geometry.dispose(); this.shade.material.dispose(); for (const k of this.kinds.values()) k.dispose(); }
 }
 

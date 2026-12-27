@@ -1,7 +1,7 @@
 // What moves and stands about in 2020: cars, trees, people and street signs. The trees are measured; the rest is made up.
 import * as THREE from 'three';
 import { Figure, RIGS } from '../figures.js';
-import { LAYER as L, Mesher, Wall, clamp, inside, rgb, seeded } from '../kit.js';
+import { LAYER as L, Mesher, Wall, clamp, distanceToEdge, inside, rgb, seeded } from '../kit.js';
 import { TownMaterial, stateTexture } from '../materials.js';
 import { MODELS } from './cars.js';
 import { Fleet } from './fleet.js';
@@ -9,30 +9,32 @@ import { Trees } from './trees.js';
 import { ModernSigns } from './signs.js';
 import { OUTFITS, resident } from './people.js';
 import { Driver, form } from './drive.js';
-import { crossings, curbside, drives, hardness, rounds, stalls } from './routes.js';
+import { posts } from './works.js';
+import { apart, crossings, curbside, drives, hardness, rounds, stalls } from './routes.js';
 
 const E = new THREE.Object3D(), C = new THREE.Color();
 for (const [name, spec] of Object.entries(MODELS)) RIGS[name] = { long: spec.long[1] - spec.long[0], wheels: [], car: form(spec) };
 for (const name of Object.keys(OUTFITS)) RIGS['resident-' + name] = { long: 1, wheels: [], build: (m) => resident(m, { outfit: name }) };
 
 const PAINT = [[0xe9eaea, 24], [0x121417, 17], [0x54585d, 17], [0xaeb3b7, 13], [0x7a1218, 9], [0x1f3a5f, 9], [0x3a2c26, 3], [0x8a7c66, 4], [0x24402f, 3], [0x33506e, 3]];
+/** Where people walk: both sides of G Avenue, clear of the two fronts that stand forward, and 7th Street. */
+const STROLLS = [[125, -46, -330, -46], [-135, 46, 320, 46], [338, 60, 338, 360]].map((p) => { const l = Math.hypot(p[2] - p[0], p[3] - p[1]); return { p, x: (p[0] + p[2]) / 2, z: (p[1] + p[3]) / 2, dx: (p[2] - p[0]) / l, dz: (p[3] - p[1]) / l, long: l + 4, wide: 3 }; });
 const SHIRTS = [0xb23b34, 0x2f5d8a, 0xe8e6df, 0x4d6b45, 0xd9a441, 0x6b4a7d, 0x2c3440, 0x7fa9c4, 0xc7634a];
 
 export class Life extends THREE.Group {
   constructor({ streets, ground, small }, survey, town, terrain, built, skins, { density = 1 } = {}) {
     super();
-    Object.assign(this, { survey, terrain, streets, site: built.site, town: built, density, small, actors: [], fixtures: [], people: [], placed: [], posts: [], clearings: [], walkers: [], staged: new THREE.Group(), photographers: new THREE.Group(), moving: new THREE.Group(), dress: resident });
+    Object.assign(this, { survey, terrain, streets, site: built.site, town: built, density, small, actors: [], movers: [], fixtures: [], people: [], placed: [], posts: [], clearings: [], walkers: [], staged: new THREE.Group(), photographers: new THREE.Group(), moving: new THREE.Group(), dress: resident });
     this.rnd = seeded('life2020'); this.state = stateTexture(0); this.signs = new ModernSigns(1024);
     this.material = new TownMaterial(skins, this.state, this.signs.texture, true); this.plain = new TownMaterial(skins, this.state, this.signs.texture);
-    this.hard = hardness(ground.textures[0]);
+    this.hard = hardness(ground.textures[0]); this.loose = hardness(ground.textures[0], 1);
     this.trees = new Trees((x, z) => this.h(x, z), survey.trees.map((t) => this.root(t)), { small, free: (x, z) => !built.site.at(x, z) });
     this.fleet = new Fleet((x, z) => this.h(x, z), { small });
     this.add(this.trees, this.moving, this.staged);
+    this.fixtures.push(...posts(survey, streets), ...this.trees.spots.filter((q) => q.tall > 14).map((q) => ({ x: q.x, z: q.z, dx: 1, dz: 0, half: .6, width: .6 })));
     this.park(); this.drive(); this.furnish(); this.crowd();
     this.fleet.build(); this.moving.add(this.fleet);
-    this.movers = this.fleet.moving;
     this.actors.push(...this.fleet.parked, ...this.fleet.moving, ...this.walkers);
-    this.fixtures.push(...this.trees.spots.filter((q) => q.tall > 14).map((q) => ({ x: q.x, z: q.z, dx: 1, dz: 0, half: .6, width: .6 })));
     this.signs.texture.needsUpdate = true;
   }
   h(x, z) { return this.terrain.height(x, z); }
@@ -45,16 +47,27 @@ export class Life extends THREE.Group {
   /** A new K5 by the store, five cars where the photograph shows them on G Avenue, and some at the houses. */
   park() {
     const put = ({ x, z, dx, dz }, name = this.make(), own = this.paint()) => {
-      const spec = MODELS[name], long = spec.long[1] - spec.long[0];
-      // a car parked along the curb keeps a stall free ahead and behind, so that a visitor can pull out in it
-      if (this.placed.some((p) => { const u = p.x - x, v = p.z - z; return Math.hypot(u, v) < 7.6 || Math.abs(u * dx + v * dz) < 37 && Math.abs(v * dx - u * dz) < 4 && Math.abs(p.dx * dx + p.dz * dz) > .9; })) return false;
-      this.placed.push({ x, z, dx, dz, long, wide: spec.across, r: long / 2 }); this.fleet.parked.push({ name, x, z, dx, dz, own }); return true;
+      const spec = MODELS[name], long = spec.long[1] - spec.long[0], car = { x, z, dx, dz, long, wide: spec.across, r: long / 2 };
+      if (STROLLS.some((q) => !apart(q, car, 1)) || !this.vacant(car)) return false;
+      // a visitor can drive away in it, backward or forward
+      car.way = [-1, 1].map((k) => ({ x: x + dx * k * (long / 2 + 7), z: z + dz * k * (long / 2 + 7), dx, dz, long: 14, wide: spec.across })).find((w) => this.vacant(w) && this.placed.every((p) => apart(p, w, .5)));
+      if (!car.way || this.placed.some((p) => !apart(p.way, car, .5))) return false;
+      // along the curb a stall stays free ahead and behind
+      if (this.placed.some((p) => { const u = p.x - x, v = p.z - z; return !apart(p, car, 1) || Math.abs(u * dx + v * dz) < 37 && Math.abs(v * dx - u * dz) < 4 && Math.abs(p.dx * dx + p.dz * dz) > .9; })) return false;
+      this.placed.push(car); this.fleet.parked.push({ name, x, z, dx, dz, own }); return true;
     };
     const painted = stalls(this.survey), at = (x, z) => painted.reduce((m, q) => { const d = Math.hypot(q.x - x, q.z - z); return !m || d < m.d ? { d, q } : m; }, null)?.q, { rnd, density } = this;
     const by = (x, z, name, own) => { const q = at(x, z); if (q) put(q, name, own); };
     by(-69, 34, 'k5', 0x8c0f18); by(-166, -34, 'suv', 0xe9eaea); by(61, -4, 'sedan', 0x33506e); by(80, 5, 'pickup', 0xe9eaea); by(100, -4, 'suv', 0x121417); by(241, 34, 'sedan', 0x1f4a8f);
     for (const q of drives(this.survey, this.streets, this.site, this.hard)) if (rnd() < (q.garage ? .36 : .3) * density) put(rnd() < .15 ? { ...q, dx: -q.dx, dz: -q.dz } : q);
     for (const q of curbside(this.survey, this.streets)) if (rnd() < .025 * density) put(q);
+  }
+
+  /** Whether a box on the ground touches no wall, pole or tree. */
+  vacant({ x, z, dx, dz, long, wide }) {
+    const box = { x, z, dx, dz, long, wide }, n = Math.ceil(long / 2.2);
+    for (let i = 0; i <= n; i++) for (const b of [-.5, -.25, 0, .25, .5]) { const a = (i / n - .5) * (long + 1), c = b * (wide + 1); if (this.site.at(x + dx * a - dz * c, z + dz * a + dx * c, true)) return false; }
+    return this.fixtures.every((f) => Math.abs(f.x - x) > 20 || Math.abs(f.z - z) > 20 || apart({ ...f, long: f.half * 2, wide: f.width * 2 }, box, .5));
   }
 
   /** The little traffic there is, on its rounds. */
@@ -87,10 +100,9 @@ export class Life extends THREE.Group {
   /** The few people out: some walk along G Avenue and 7th Street, some stand by the shops. */
   crowd() {
     const kinds = Object.keys(OUTFITS), { rnd } = this, lists = new Map(), put = (name, x, z, dx, dz, path) => { const q = { name: 'resident-' + name, x, z, dx, dz, own: rnd.pick(SHIRTS), person: true, size: rnd.range(.95, 1.04), path, s: rnd() * 400, way: 1 }; if (!lists.has(name)) lists.set(name, []); lists.get(name).push(q); this.walkers.push(q); };
-    const strolls = [[125, -46, -330, -46], [-135, 46, 320, 46], [338, 60, 338, 360]]; // clear of the two fronts that stand forward
-    strolls.slice(0, Math.ceil(3 * this.density)).forEach((p, i) => { const l = Math.hypot(p[2] - p[0], p[3] - p[1]); put(['jeans', 'summer', 'elder'][i], p[0], p[1], (p[2] - p[0]) / l, (p[3] - p[1]) / l, p); });
+    STROLLS.slice(0, Math.ceil(3 * this.density)).forEach(({ p, dx, dz }, i) => put(['jeans', 'summer', 'elder'][i], p[0], p[1], dx, dz, p));
     let left = Math.round(2 * this.density); const shops = this.survey.buildings.filter((b) => b.faces && /store|bank|office|hall|hotel/.test(b.kind) && Math.abs(b.spot.x) < 420 && Math.abs(b.spot.z) < 420), face = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] };
-    for (let i = 0; i < 300 && left > 0; i++) { const b = rnd.pick(shops), n = face[b.faces], x = b.spot.x + n[0] * 60 + rnd.range(-26, 26), z = b.spot.z + n[1] * 60 + rnd.range(-8, 8), e = this.streets.edge(x, z); if (e < 2 || e > 11 || this.site.at(x, z) || this.placed.some((p) => Math.hypot(p.x - x, p.z - z) < 7)) continue; const a = rnd() * 6.283; put(rnd.pick(kinds), x, z, Math.cos(a), Math.sin(a)); left--; }
+    for (let i = 0; i < 300 && left > 0; i++) { const b = rnd.pick(shops), n = face[b.faces], x = b.spot.x + n[0] * 60 + rnd.range(-26, 26), z = b.spot.z + n[1] * 60 + rnd.range(-8, 8), e = this.streets.edge(x, z), spot = { x, z, dx: 1, dz: 0, long: 2, wide: 2 }; if (e < 2 || e > 11 || !this.vacant(spot) || [...this.placed, ...STROLLS].some((p) => !apart(p, spot, 1))) continue; const a = rnd() * 6.283; put(rnd.pick(kinds), x, z, Math.cos(a), Math.sin(a)); left--; }
     for (const [name, list] of lists) {
       const f = new Figure(); resident(f, { outfit: name }); f.fill(); const g = f.geometry(); g.setAttribute('gait', new THREE.BufferAttribute(new Float32Array(f.gait.slice(0, f.n * 3)), 3));
       g.setAttribute('stride', new THREE.InstancedBufferAttribute(new Float32Array(list.flatMap((q) => (q.path ? [5.6, rnd() * 6] : [0, 0]))), 2));
@@ -112,8 +124,8 @@ export class Life extends THREE.Group {
     this.trees.update(at); this.fleet.update(dt, at, ahead);
   }
 
-  /** Is this spot paved, so that tires raise no dust? */
-  paved(x, z) { return this.streets.edge(x, z) < 0 ? this.streets.list.some((s) => s.surface === 'asphalt') : this.hard(x, z) > .6; }
+  /** Is this spot paved, so that tires raise no dust? Gravel is hard but loose, and the highways run on past the ground picture. */
+  paved(x, z) { return this.streets.edge(x, z) < 0 || (this.hard(x, z) > .6 && this.loose(x, z) < .5) || this.streets.list.some((s) => s.highway && distanceToEdge(s.line, x, z, false) < s.width / 2); }
   // the visitor's own car
   mount(ride) { return new Driver(this, ride); }
   take({ actor }) { actor.claimed = true; this.fleet.remove(actor); }

@@ -411,7 +411,13 @@ async function start() {
     await finder.rest(() => token === request);
     if (token !== request) return;
     // A modern survey brings its own ground, streets, builder and traffic.
-    const modern = survey.terrain && renderer ? await prepareModern(survey) : null;
+    let modern = null;
+    try {
+      if (survey.terrain && renderer) modern = await prepareModern(survey);
+    } catch (error) {
+      if (token !== request) return;
+      throw error;
+    }
     if (token !== request) { modern?.dispose(); return; }
     const previous = shown, place = modern?.place || townData;
     ready?.();

@@ -116,7 +116,7 @@ export class ModernGround extends THREE.Group {
     }
     k = 0; for (let j = 0; j + 1 < nz; j++) for (let i = 0; i + 1 < nx; i++) { const a = j * nx + i; idx[k++] = a; idx[k++] = a + nx; idx[k++] = a + 1; idx[k++] = a + 1; idx[k++] = a + nx; idx[k++] = a + nx + 1; }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setIndex(new THREE.BufferAttribute(idx, 1));
-    const m = surface('land', this.u, /* glsl */`
+    const many = this.u.uRoads.value.length, m = surface('land' + many, this.u, /* glsl */`
       vec2 mk = ( w - uFrame.xy ) / uFrame.zw; vec2 rim = min( mk, 1.0 - mk ) * uFrame.zw; float inTown = smoothstep( 4.0, 60.0, min( rim.x, rim.y ) );
       vec4 cover = texture2D( uCover, mk ), shade = texture2D( uShade, mk ) * inTown; float d = edgeOf( cover );
       if ( min( rim.x, rim.y ) > 2.0 && ( d < 0.25 || ( cover.a > 0.5 && d < 4.8 ) ) ) discard;
@@ -140,8 +140,8 @@ export class ModernGround extends THREE.Group {
       // grass grows over the edges of the concrete
       col = mix( turf * ( 1.0 - 0.32 * smoothstep( 0.08, 0.42, cover.r ) * ( 1.0 - loose ) * near ), stone, hard );
       // highways beyond the town
-      if ( inTown < 1.0 ) for ( int i = 0; i < 4; i++ ) {
-        vec4 r = uRoads[ i ]; vec2 v = r.zw - r.xy; float l = length( v ); if ( l < 1.0 ) continue; v /= l; float s = dot( w - r.xy, v ), o = dot( w - r.xy, vec2( - v.y, v.x ) ), pw = max( fwidth( o ), 0.03 ), on = step( 0.0, s ) * step( s, l ) * ( 1.0 - inTown ); if ( on * step( abs( o ), 21.0 ) == 0.0 ) continue;
+      if ( inTown < 1.0 ) for ( int i = 0; i < ${many}; i++ ) {
+        vec4 r = uRoads[ i ]; vec2 v = r.zw - r.xy; float l = length( v ); if ( l < 1.0 ) continue; v /= l; float s = dot( w - r.xy, v ), o = dot( w - r.xy, vec2( - v.y, v.x ) ), pw = max( fwidth( o ), 0.03 ), on = step( -0.5, s ) * step( s, l + 0.5 ) * ( 1.0 - inTown ); if ( on * step( abs( o ), 21.0 ) == 0.0 ) continue;
         float lane = ( 1.0 - smoothstep( 12.6, 12.9 + pw, abs( o ) ) ); vec3 tar = asphalt( w, vec3( 0.20 ), far ); float rt = gRough;
         float mark = stripe( abs( abs( o ) - 11.0 ), 0.17, pw ), mid = stripe( abs( o ), 0.17, pw ) * step( fract( s / 40.0 ), 0.25 );
         tar = mix( mix( tar, vec3( 0.62 ), mark * 0.75 ), vec3( 0.62, 0.40, 0.055 ), mid * 0.8 );
@@ -150,7 +150,7 @@ export class ModernGround extends THREE.Group {
       gWater = max( smoothstep( 0.42, 0.58, shade.g ), smoothstep( 0.45, 0.6, texture2D( uWet, wk ).r + ( n3.r - 0.5 ) * 0.12 ) * ( 1.0 - inTown ) );
       col = mix( col, vec3( 0.022, 0.034, 0.028 ), gWater ); gBump *= ( 1.0 - gWater ) * ( 1.0 - smoothstep( 60.0, 900.0, far ) ); gRough = mix( gRough, 1.0, gWater );
       gAo = 1.0 - 0.62 * clamp( shade.r * 1.25, 0.0, 1.0 ) - 0.25 * shade.b; col *= 0.66 + 0.34 * gAo;`, {
-      head: 'uniform vec4 uRoads[ 4 ];',
+      head: `uniform vec4 uRoads[ ${many} ];`,
       finish: /* glsl */`if ( gWater > 0.0 ) { vec3 eye = normalize( vWorld - cameraPosition ); float dip = clamp( - eye.y + ( texture2D( uNoise, vWorld.xz / 90.0 + uTime * 0.004 ).r - 0.5 ) * 0.05, 0.0, 1.0 );
         vec3 sky = uHaze * mix( vec3( 0.95 ), vec3( 0.40, 0.56, 0.78 ), smoothstep( 0.0, 0.55, dip ) ); gl_FragColor.rgb = mix( gl_FragColor.rgb, sky, gWater * ( 0.06 + 0.94 * pow( 1.0 - dip, 4.0 ) ) ); }`,
     });
@@ -159,7 +159,7 @@ export class ModernGround extends THREE.Group {
 
   /** The asphalt itself: a finer mesh that dips to the gutters. */
   paving(size) {
-    const { streets } = this, nx = Math.floor(FRAME.w / size), nz = Math.floor(FRAME.d / size), id = new Int32Array((nx + 1) * (nz + 1)).fill(-1), pos = [], nor = [], idx = [], X = (i) => FRAME.x + i * size, Z = (j) => FRAME.z + j * size;
+    const { streets } = this, nx = Math.ceil(FRAME.w / size), nz = Math.ceil(FRAME.d / size), id = new Int32Array((nx + 1) * (nz + 1)).fill(-1), pos = [], nor = [], idx = [], X = (i) => FRAME.x + i * size, Z = (j) => FRAME.z + j * size;
     const near = new Uint8Array((nx + 1) * (nz + 1)); for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) near[j * (nx + 1) + i] = streets.edge(X(i), Z(j)) < size * 1.05 ? 1 : 0;
     const v = (i, j) => { const k = j * (nx + 1) + i; if (id[k] < 0) { const x = X(i), z = Z(j), e = 3, H = (a, b) => streets.terrain.height(a, b) + streets.lift(a, b), a = (H(x - e, z) - H(x + e, z)) / (2 * e), b = (H(x, z - e) - H(x, z + e)) / (2 * e), l = Math.hypot(a, 1, b), d = streets.edge(x, z); id[k] = pos.length / 3; pos.push(x, streets.base(x, z) + (d < 0 ? streets.lift(x, z) : -.42 * streets.curbed(x, z) - .01), z); if (d < 0) nor.push(a / l, 1 / l, b / l); else nor.push(0, 1, 0); } return id[k]; };
     for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const k = j * (nx + 1) + i; if (near[k] || near[k + 1] || near[k + nx + 1] || near[k + nx + 2]) { const a = v(i, j), b = v(i + 1, j), c = v(i, j + 1), d = v(i + 1, j + 1); idx.push(a, c, b, b, c, d); } }
@@ -197,12 +197,12 @@ export class ModernGround extends THREE.Group {
       if (line[0][0] === end[0] && line[0][1] === end[1] && used.length > 2) { const a = used.at(-2), b = used[1], l = Math.hypot(b.x - a.x, b.z - a.z) || 1; for (const p of [used[0], used.at(-1)]) { p.nx = (b.z - a.z) / l; p.nz = -(b.x - a.x) / l; } }
       let rows = [], ramp = []; const flush = () => { if (rows.length > 1) strip(rows, 1); rows = []; };
       const slope = () => { if (ramp.length > 1) strip(ramp, 0); ramp = []; };
-      for (const p of used) {
+      for (const [i, p] of used.entries()) {
         const { x, z, nx, nz, s: at, low } = p, base = streets.base(x, z), road = base - .47, out = (o) => [x + nx * o, z + nz * o];
-        if (streets.curbed(x + nx * .5, z + nz * .5) < .5) { flush(); slope(); continue; }
+        if (streets.curbed(x + nx * .5, z + nz * .5) < .03) { flush(); slope(); continue; }
         const top = base + .025 - low * .37, [ax, az] = out(.06), [bx, bz] = out(.5), back = streets.base(bx, bz) + .025 - low * .36;
         rows.push([[x, road, z, at, -nx, .1, -nz], [ax, top - .04, az, at, -nx * .8, .6, -nz * .8], [ax + nx * .05, top, az + nz * .05, at, -nx * .15, .98, -nz * .15], [bx, back, bz, at, 0, 1, 0]]);
-        if (low > 0) { let deep = 5.6; while (deep < 11 && streets.edge(...out(deep)) < 5.3) deep += .4; // as far as the lawn is cut away
+        if (Math.max(low, used[i - 1]?.low || 0, used[i + 1]?.low || 0) > 0) { let deep = 5.6; while (deep < 11 && streets.edge(...out(deep)) < 5.3) deep += .4; // as far as the lawn is cut away
           const [cx, cz] = out(deep / 2), [ex, ez] = out(deep), flat = streets.base(ex, ez); ramp.push([[bx, back, bz, at, 0, 1, 0], [cx, (back + flat) / 2 + .01, cz, at, 0, 1, 0], [ex, flat + .012, ez, at, 0, 1, 0]]); } else slope();
       }
       flush(); slope();
@@ -250,13 +250,15 @@ export class ModernGround extends THREE.Group {
 }
 
 const near = (s, x, z) => { let d = 1e9; for (let i = 0; i + 1 < s.line.length; i++) { const [ax, az] = s.line[i], [bx, bz] = s.line[i + 1], vx = bx - ax, vz = bz - az, t = clamp(((x - ax) * vx + (z - az) * vz) / (vx * vx + vz * vz || 1), 0, 1); d = Math.min(d, Math.hypot(x - ax - vx * t, z - az - vz * t)); } return d; };
-/** The highways out of town, straight on from where the survey's lines stop. */
+/** The highways beyond the ground picture, and straight on from where the survey's lines stop. */
 function roads(survey) {
-  const far = 30000, out = [];
-  for (const s of survey.streets.filter((q) => q.highway)) for (const [a, b] of [[s.line[1], s.line[0]], [s.line.at(-2), s.line.at(-1)]]) {
-    const x = b[0], z = b[1], u = b[0] - a[0], v = b[1] - a[1], l = Math.hypot(u, v);
-    if (Math.max(Math.abs(x), Math.abs(z)) > 3400 && out.length < 4 && Math.abs(x) + Math.abs(z) > 3900) out.push(new THREE.Vector4(a[0], a[1], b[0] + u / l * far, b[1] + v / l * far));
+  const far = 30000, out = [], ways = survey.streets.filter((s) => s.highway), outside = ([x, z]) => Math.min(x - FRAME.x, FRAME.x + FRAME.w - x, z - FRAME.z, FRAME.z + FRAME.d - z) < 60;
+  for (const s of ways) for (let i = 1; i < s.line.length; i++) {
+    let a = s.line[i - 1], b = s.line[i]; if (!outside(a) && !outside(b)) continue;
+    const u = b[0] - a[0], v = b[1] - a[1], l = Math.hypot(u, v), open = (p) => ways.every((o) => o === s || near(o, ...p) > 60);
+    if (i === 1 && open(a)) a = [a[0] - u / l * far, a[1] - v / l * far];
+    if (i === s.line.length - 1 && open(b)) b = [b[0] + u / l * far, b[1] + v / l * far];
+    out.push(new THREE.Vector4(...a, ...b));
   }
-  while (out.length < 4) out.push(new THREE.Vector4());
   return out;
 }

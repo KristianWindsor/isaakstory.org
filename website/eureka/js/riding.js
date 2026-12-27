@@ -270,7 +270,7 @@ export class Riding {
     this.crash?.advance(dt, this);
     for (const q of life.movers) {
       const x = m.x - q.x, z = m.z - q.z;
-      q.waiting = !q.claimed && x * q.dx + z * q.dz > 0 && Math.hypot(x, z) < (q.name === 'auto' ? 16 : 24 + (q.v || 0) * .6);
+      q.waiting = !q.claimed && x * q.dx + z * q.dz > 0 && Math.hypot(x, z) < (q.name === 'auto' ? 16 : 24);
     }
     const road = roadAt(this.roads, m.x, m.z);
     this.model.update(m, road ? .55 : 1.5, this.first, c.still);
@@ -359,7 +359,7 @@ export class Riding {
     }
     else if (this.time - this.quietHit < 1.5) put('ride-message', 'The building has filed a complaint.');
     else if (this.time > 5) put('ride-message', '');
-    put('street', road ? (this.life.survey.year < 1913 && road.older) || road.name : 'Open ground');
+    put('street', road ? (this.life.survey.year < 1913 && road.older) || road.name || 'Gravel road' : 'Open ground');
     put('speed', String(Math.round(mph(m.speed))));
     put('gear', m.speed < -.1 ? 'Reverse' : Math.abs(m.speed) < .1 ? (m.form?.modern ? 'Park' : m.car ? 'Idle' : 'Whoa') :
       m.form?.modern ? 'Drive' : m.car ? (m.gear === 1 ? 'Low gear' : 'High gear') : m.gait.name);

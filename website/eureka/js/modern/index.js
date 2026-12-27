@@ -30,7 +30,7 @@ export class Modern {
     const named = new Map();
     for (const s of survey.streets) {
       const key = s.name + s.width;
-      if (!named.has(key)) named.set(key, { name: s.name, width: s.width, since: 0, lines: [] });
+      if (!named.has(key)) named.set(key, { name: s.name === 'unnamed' ? '' : s.name, width: s.width, since: 0, lines: [] });
       named.get(key).lines.push(s.line);
     }
     // as far as the last building, and a little more

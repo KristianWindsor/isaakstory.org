@@ -24,7 +24,7 @@ export class Driver extends THREE.Group {
   constructor(life, { actor }) {
     super();
     const kind = life.fleet.kind(actor.name), s = kind.spec, one = (g, material, n = 1) => { const m = new THREE.InstancedMesh(g, material, n); for (let i = 0; i < n; i++) { m.setMatrixAt(i, M.identity()); m.setColorAt(i, C.set(n > 1 ? 0xffffff : actor.own)); } m.receiveShadow = true; m.frustumCulled = false; return m; };
-    Object.assign(this, { life, spec: s, slope: 0 });
+    Object.assign(this, { life, actor: actor.name, spec: s, slope: 0 });
     this.body = new THREE.Group(); this.add(this.body);
     this.rider = one(kind.body, kind.material); // seen from outside
     this.wheels = one(kind.wheel, kind.material, 4); this.add(this.wheels);
@@ -86,12 +86,12 @@ export class Driver extends THREE.Group {
 
   /** Speed, gear and a small street map on the panel. */
   gauges(motion) {
-    const speed = Math.round(mph(motion.speed)), gear = motion.speed < -.1 ? 'R' : speed ? 'D' : 'P', key = speed + gear; if (key === this.shown) return; this.shown = key;
+    const speed = Math.round(mph(motion.speed)), gear = motion.speed < -.1 ? 'R' : speed ? 'D' : 'P', key = [speed, gear, Math.round(motion.x / 5), Math.round(motion.z / 5), Math.round(motion.yaw * 30)].join(); if (key === this.shown) return; this.shown = key;
     const g = this.canvas.getContext('2d'), arc = (x, share, name) => { g.lineWidth = 13; g.strokeStyle = '#26313d'; g.beginPath(); g.arc(x, 112, 78, Math.PI * .8, Math.PI * 2.2); g.stroke(); g.strokeStyle = '#d9e6f2'; g.beginPath(); g.arc(x, 112, 78, Math.PI * .8, Math.PI * (.8 + 1.4 * clamp(share, .01, 1))); g.stroke(); g.fillStyle = '#7f93a6'; g.font = '500 20px "Helvetica Neue", Arial, sans-serif'; g.fillText(name, x, 178); };
     g.fillStyle = '#080b0f'; g.fillRect(0, 0, 1024, 208); g.textAlign = 'center'; g.textBaseline = 'middle';
     arc(130, speed / 160, 'MPH'); arc(420, (motion.revs || 750) / 6500, 'RPM');
     g.fillStyle = '#f3f7fa'; g.font = '600 66px "Helvetica Neue", Arial, sans-serif'; g.fillText(String(speed), 130, 112); g.font = '600 58px "Helvetica Neue", Arial, sans-serif'; g.fillText(gear, 420, 112);
-    g.fillStyle = '#9fb0bf'; g.font = '500 21px "Helvetica Neue", Arial, sans-serif'; g.fillText('86°F', 275, 40); g.fillText('10:35', 275, 178);
+    g.fillStyle = '#9fb0bf'; g.font = '500 21px "Helvetica Neue", Arial, sans-serif'; g.fillText('86°F', 275, 40); g.fillText('5:20', 275, 178); // when the sun stands where season.js has it
     g.save(); g.beginPath(); g.rect(560, 10, 454, 188); g.clip(); g.fillStyle = '#1b2430'; g.fillRect(560, 10, 454, 188); g.translate(787, 116); g.scale(.17, .17); g.rotate(motion.yaw); g.translate(-motion.x, -motion.z); g.lineCap = 'round';
     for (const s of this.life.streets.list) { g.strokeStyle = s.curb ? '#6f8296' : '#46566a'; g.lineWidth = Math.max(26, s.width * .8); g.beginPath(); s.line.forEach(([x, z], i) => (i ? g.lineTo(x, z) : g.moveTo(x, z))); g.stroke(); }
     g.restore(); g.fillStyle = '#ff5a4d'; g.beginPath(); g.moveTo(787, 98); g.lineTo(800, 130); g.lineTo(787, 122); g.lineTo(774, 130); g.fill();
@@ -113,11 +113,12 @@ export class Driver extends THREE.Group {
     });
     this.wheels.instanceMatrix.needsUpdate = true;
     this.shade.setMatrixAt(0, stance((p, q) => this.life.h(p, q), s, x, z, dx, dz)); this.shade.instanceMatrix.needsUpdate = true;
+    this.life.fleet.ride = { name: this.actor, x, z, dx, dz }; // the traffic stops for it
     if (first) this.gauges(motion);
   }
 
   dispose() {
-    this.removeFromParent(); this.shade.removeFromParent();
+    this.life.fleet.ride = null; this.removeFromParent(); this.shade.removeFromParent();
     this.shade.geometry.dispose(); this.shade.material.dispose(); this.shade.dispose(); this.front.dispose(); this.lining.dispose(); this.screen.dispose();
     for (const m of this.hands.children[1].children) { m.geometry.dispose(); if (m.material.map === this.screen) m.material.dispose(); }
     for (const m of [this.rider, this.wheels, this.hands.children[0]]) m.dispose();
