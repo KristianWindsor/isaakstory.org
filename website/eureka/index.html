@@ -13,6 +13,7 @@
     <main id="experience" inert>
     <canvas id="view" tabindex="0" aria-label="Explore Eureka. Use the arrow keys to move, plus and minus to zoom, or Find to visit a building."></canvas>
     <canvas id="atlas" aria-hidden="true" hidden></canvas>
+    <canvas id="still" aria-hidden="true" hidden></canvas>
     <div id="markers"></div>
     <div id="tooltip" hidden></div>
     <header class="paper">
@@ -148,41 +149,42 @@
         </div>
     </section>
     </main>
-    <dialog id="album" aria-labelledby="photo-title" data-keys>
-        <div class="album-layout">
-            <div class="plate-area">
-                <div id="plate">
-                    <canvas id="reconstruction" aria-label="3D reconstruction from the estimated camera position"></canvas>
-                    <div id="exposure"><img id="original" alt=""></div>
-                    <div id="divider" aria-hidden="true"><span>‹ ›</span></div>
-                    <input type="range" id="mix" min="0" max="100" value="50" aria-label="Amount of historical photograph shown">
-                </div>
-                <p id="plate-status" role="status"></p>
+    <dialog id="album" aria-labelledby="photo-title" tabindex="-1" data-keys>
+        <nav class="album-nav paper" aria-label="Photograph navigation">
+            <button id="previous-photo" aria-label="Previous photograph" title="Previous photograph">←</button>
+            <label id="choose-photo" title="Choose photograph"><span id="plate-count"></span>
+                <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+                <select id="views" aria-label="Choose photograph"></select></label>
+            <button id="next-photo" aria-label="Next photograph" title="Next photograph">→</button>
+        </nav>
+        <button id="exit-photo" class="paper" aria-label="Close photograph" title="Back to where you were (Esc)"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+        <div id="plate-area"></div>
+        <div id="plate" hidden>
+            <div id="exposure"><img id="original" alt=""></div>
+            <div id="divider" aria-hidden="true"><span>‹ ›</span></div>
+            <input type="range" id="mix" min="0" max="100" value="100" aria-label="Amount of historical photograph shown">
+            <p id="plate-tip" hidden>Drag to compare. Press and hold to see the town.</p>
+        </div>
+        <p id="plate-status" role="status"></p>
+        <aside id="photo-info" class="paper" aria-label="About this photograph" hidden>
+            <p id="position"></p>
+            <p id="photo-caption"></p>
+            <p class="credits"><a id="full-size" target="_blank" rel="noopener">Full photograph ↗</a> · <a id="credit" target="_blank" rel="noopener"></a></p>
+        </aside>
+        <div class="album-dock paper">
+            <div class="album-title">
+                <h2 id="photo-title"></h2>
+                <p id="photo-date"></p>
             </div>
-            <aside id="photo-info">
-                <div class="album-head">
-                    <span id="plate-count"></span>
-                    <button id="exit-photo" aria-label="Close photograph" autofocus><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
-                </div>
-                <div class="album-body">
-                    <h2 id="photo-title"></h2>
-                    <p id="photo-date"></p>
-                    <div id="comparison">
-                        <button id="show-photo">Photo</button>
-                        <button id="split">Compare</button>
-                        <button id="show-model">3D town</button>
-                    </div>
-                    <p id="position"></p>
-                    <p id="photo-caption"></p>
-                    <p class="credits"><a id="full-size" target="_blank" rel="noopener">Full photograph ↗</a> · <a id="credit" target="_blank" rel="noopener"></a></p>
-                    <button id="go-photo" class="primary">Visit the viewpoint</button>
-                </div>
-                <nav class="album-nav" aria-label="Photograph navigation">
-                    <button id="previous-photo" aria-label="Previous photograph">←</button>
-                    <select id="views" aria-label="Choose photograph"></select>
-                    <button id="next-photo" aria-label="Next photograph">→</button>
-                </nav>
-            </aside>
+            <div id="comparison" role="group" aria-label="Compare">
+                <button id="show-photo">Photo</button>
+                <button id="split">Compare</button>
+                <button id="show-model">3D town</button>
+            </div>
+            <div class="album-actions">
+                <button id="about-photo" aria-expanded="false" aria-controls="photo-info">About this photograph</button>
+                <button id="go-photo" class="primary">Walk from here</button>
+            </div>
         </div>
     </dialog>
     <p id="status" class="paper" role="status">Building the town…</p>

@@ -13,7 +13,8 @@ import { $, Guide, dimensions, covered } from './guide.js';
 import { Atlas } from './atlas.js';
 import { Markers } from './markers.js';
 import { Riding } from './riding.js';
-import { Album, addPhotographers, photograph, pickPhoto } from './photographs.js';
+import { Album, addPhotographers, pickPhoto } from './photographs.js';
+import { Viewfinder, usualLens } from './viewfinder.js';
 
 async function load(name) {
   const r = await fetch('/eureka/data/' + name + '.json');
@@ -41,67 +42,70 @@ async function start() {
   controls.view = { ...startView };
   controls.goal = { ...startView };
   const scene = new THREE.Scene();
-  let renderer, ground, season, sun, walls, transition, shown, target, hover;
-  let request = 0;
+  let renderer, ground, season, sun, walls, transition, shown, target, hover, came;
+  let request = 0, links = 0;
 
   const guide = new Guide({ places, sources, controls, townData, select, go, walk, map, chooseYear, close, clearSelection });
   const markers = new Markers(guide);
   const riding = new Riding(controls, townData.streets, () => { sun.shadow.needsUpdate = true; });
+  const finder = new Viewfinder({
+    scene, camera, controls, terrain, atlas: $('atlas'), still: $('still'), area: $('plate-area'), plate: $('plate'),
+    overlay: (...frame) => album.overlay(...frame),
+    returned: usual,
+  });
   const album = new Album({
-    views, sources, controls,
-    async present(view) {
+    views, sources, controls, finder,
+    // Bring in a survey the photograph belongs to: the one asked for, or the present one, if it does.
+    async present(view, asked) {
+      $('experience').inert = true; // first, so that closing a panel can't take the focus back
+      riding.leave();
+      controls.stop();
       riding.stopFollowing();
       close();
       clearHover();
       $('hint').hidden = true;
-      const year = view.years.includes(shown.year) ? shown.year : view.years[0];
-      await show(year);
+      came ??= shown.year; // the survey to compare with on leaving
+      links++; // a place link still loading has been overtaken
+      const year = [asked, shown.year].find(y => view.years.includes(y)) || view.years[0];
+      try {
+        // Dissolve from the old town to the new one, however long it takes to build.
+        await show(year, () => { if (!finder.held) finder.hold(); });
+      } catch (error) {
+        mark(shown.year);
+        $('status').hidden = true;
+        throw error;
+      }
       if (album.dialog.open && album.view === view && shown.year === year) {
-        transition = null;
-        season?.set(year, year, 1);
         history.replaceState(null, '', location.pathname + location.search + '#' + year + '/photo/' + view.id);
       }
       return year;
     },
-    render(view, width, height) {
-      if (renderer) ground.u.uAlt.value = view.position[2];
-      return photograph(renderer, scene, shown.life, sun, view, width, height);
-    },
-    restore() {
+    // Stand beside the tripod after walking away, or return to the place from
+    // before. Until the next photograph is ready, the last one's tripod counts.
+    left(how) {
+      const { view } = finder, walked = view && how === 'walk', moved = shown.year !== came;
       request++; // Cancel a pending survey if the visitor closed the album during loading.
       mark(shown.year);
       $('status').hidden = true;
+      $('experience').inert = false;
+      if (walked) {
+        finder.hold();
+        if (controls.map) map(false);
+        if (view.inside || view.elevated) approach(view);
+        else finder.beside(view, shown.life);
+      }
+      finder.leave();
       permalink();
-      resize();
-    },
-    visit(view) {
-      if (controls.map) map(false);
-      if (view.inside) {
-        select(guide.list.find(t => t.place.id === view.place), true);
-        return;
-      }
-      const [x, z, lens] = view.position, yaw = -view.bearing * Math.PI / 180;
-      // A place some feet ahead of the lens and to its right.
-      const from = (ahead, right) => [x - Math.sin(yaw) * ahead + Math.cos(yaw) * right, z - Math.cos(yaw) * ahead - Math.sin(yaw) * right];
-      const group = townData.scenes.find(s => s.view === view.id)?.people;
-      if (view.overlook) {
-        // From the air, with the photographer in front of the scene below him.
-        const { from: [ahead, right, up], toward } = compact() && view.overlook.narrow || view.overlook;
-        const [a, b] = from(ahead, right), [c, d] = from(...toward), high = lens + up, along = Math.hypot(a - c, b - d);
-        controls.fly({ x: c, z: d, dist: Math.hypot(along, high), pitch: Math.atan2(high, along), yaw: Math.atan2(a - c, b - d) }, 1.6);
-      } else if (group) {
-        // Behind the photographer, looking past him at the people he has posed.
-        const [a, b] = controls.clear(...(compact() ? from(-22, 7) : from(-11.5, 5))), mean = i => group.reduce((n, q) => n + q.at[i], 0) / group.length;
-        const near = Math.atan2(a - x, b - z), far = Math.atan2(a - mean(0), b - mean(1));
-        controls.walkTo(a, b, near + Math.atan2(Math.sin(far - near), Math.cos(far - near)) * .55, 1.2, -.06);
-      } else {
-        const dist = lens > 6.5 ? 20 : 16;
-        const [a, b] = controls.clear(x + dist * Math.sin(yaw + 1.17), z + dist * Math.cos(yaw + 1.17));
-        controls.walkTo(a, b, Math.atan2(a - x, b - z), 1.2, -.11);
-      }
-      hint('Tap the photographer' + (group ? ' or anyone posing' : ' or the camera label') + ' to see the photograph.');
+      came = null;
+      if (moved) hint('You’re now in ' + guide.info.label + '. The photograph belongs with this survey.');
+      else if (walked) hint(view.inside ? 'You’re outside the front of the store.' : view.elevated ? 'The photographer is up on the roof. Tap to look again.'
+        : 'You’re beside the photographer. Tap the ground or use the arrows to walk.');
     },
   });
+  // Arrive near a photographer, as if by the street, for a visitor with no place in town yet.
+  function approach(view) {
+    finder.behind(view, { compact: compact(), people: townData.scenes.find(s => s.view === view.id)?.people });
+  }
   guide.album = album;
   $('photos').onclick = () => {
     const preferred = target?.place?.id || 'store';
@@ -115,13 +119,17 @@ async function start() {
     const box = $('panel').getBoundingClientRect();
     controls.offsetX = box.width && !compact() ? Math.round(box.right / 2) : 0;
     controls.offsetY = box.height && compact() ? Math.round((box.top + 65 - innerHeight) / 2) : 0;
-    camera.setViewOffset(innerWidth, innerHeight, -controls.offsetX, -controls.offsetY, innerWidth, innerHeight);
+    if (!finder.active) camera.setViewOffset(innerWidth, innerHeight, -controls.offsetX, -controls.offsetY, innerWidth, innerHeight);
     markers.last = '';
+  }
+  function usual() {
+    camera.fov = usualLens();
+    frame();
   }
   function resize() {
     renderer?.setSize(innerWidth, innerHeight, false);
-    camera.fov = innerWidth < innerHeight ? 58 : 45;
-    frame();
+    usual();
+    finder.resize();
   }
   addEventListener('resize', resize);
   new ResizeObserver(frame).observe($('panel'));
@@ -133,18 +141,26 @@ async function start() {
     if (location.hash !== hash) history.replaceState(null, '', location.pathname + location.search + hash);
   }
   async function visitLink() {
+    const link = ++links;
     riding.leave();
     const [year, id, photo] = location.hash.slice(1).split('/');
-    if (album.dialog.open) {
-      await new Promise(resolve => {
-        album.dialog.addEventListener('close', resolve, { once: true });
-        album.dialog.close();
-      });
+    const view = id === 'photo' && views.find(v => v.id === photo);
+    if (view) {
+      if (!shown) {
+        // Start near the photographer and step up to the lens from there.
+        await show(view.years.includes(+year) ? +year : view.years[0]);
+        if (renderer) {
+          approach(view);
+          controls.update(0);
+        }
+      }
+      album.open(view, +year); // The town keeps going while the photograph loads.
+      return;
     }
+    album.close();
     close();
     await show(index.surveys.some(s => s.year === +year) ? +year : index.start);
-    const view = id === 'photo' && guide.photos.find(v => v.id === photo);
-    if (view) return album.open(view);
+    if (link !== links) return; // another link came first
     const match = guide.list.find(t => t.place.id === id);
     if (match) select(match, true);
   }
@@ -355,7 +371,8 @@ async function start() {
     });
   }
 
-  async function show(year) {
+  /** Change the survey. `ready` runs once it has loaded, just before the town changes. */
+  async function show(year, ready) {
     const token = ++request;
     mark(year);
     if (shown?.year === year) { $('status').hidden = true; return; }
@@ -369,6 +386,7 @@ async function start() {
     }
     if (token !== request) return;
     const previous = shown;
+    ready?.();
     const photos = views.filter(v => v.years.includes(year));
     let town, life, masks;
     if (renderer) {
@@ -387,7 +405,7 @@ async function start() {
       }
       scene.add(town, life);
       ground.show(masks);
-      transition = previous && !controls.still && !controls.map ? { from: previous.year, elapsed: 0 } : null;
+      transition = previous && !controls.still && !controls.map && !finder.held ? { from: previous.year, elapsed: 0 } : null;
       season.set(year, year, 1);
       sun.shadow.needsUpdate = true;
     } else {
@@ -408,6 +426,7 @@ async function start() {
     const old = target;
     target = null;
     shown = { year, town, life, masks };
+    finder.town = town;
     guide.photos = photos;
     markers.town = town;
     guide.update(survey, index.surveys.find(s => s.year === year));
@@ -424,7 +443,7 @@ async function start() {
     markers.build(target);
     permalink();
     $('status').hidden = true;
-    if (previous && !controls.still) {
+    if (previous && !controls.still && !finder.held) {
       const el = controls.map ? $('atlas') : canvas;
       el.animate([{ opacity: .45 }, { opacity: 1 }], { duration: 380, easing: 'ease-out' });
     }
@@ -447,6 +466,7 @@ async function start() {
     sun = new Sun(small ? 2048 : 4096);
     scene.add(sky, ground, sun);
     season = new Season(renderer, scene, sky, sun, ground);
+    Object.assign(finder, { renderer, sun });
   } else {
     document.body.classList.add('map-only');
     controls.setMap(true);
@@ -455,7 +475,7 @@ async function start() {
   controls.place();
   await visitLink();
   addEventListener('hashchange', () => visitLink().catch(() => hint('Could not load this survey.')));
-  $('experience').inert = false;
+  $('experience').inert = album.dialog.open;
   if (!renderer) {
     map(true);
     hint('3D needs WebGL 2. You can still explore the historical maps.', 12000);
@@ -467,12 +487,10 @@ async function start() {
   function draw(now) {
     const dt = clamp((now - last) / 1000, 0, .1);
     last = now;
-    if (album.dialog.open) {
-      requestAnimationFrame(draw);
-      return;
-    }
-    riding.update(dt, shown.life, guide.page);
-    if (controls.map) {
+    // The visitor's own controls keep working while the camera is handed back.
+    if (!album.dialog.open) riding.update(dt, shown.life, guide.page);
+    finder.update(dt);
+    if (controls.map && !finder.active) {
       atlas.draw(controls, target?.building, hover?.building);
     } else {
       if (transition) {
@@ -481,19 +499,20 @@ async function start() {
         season.set(transition.from, shown.year, t);
         if (t === 1) transition = null;
       }
-      const elapsed = controls.still ? 0 : dt;
+      const elapsed = controls.still ? 0 : dt, high = camera.position.y - terrain.height(camera.position.x, camera.position.z);
       air.uTime.value += elapsed;
-      shown.life.update(elapsed, controls.high);
-      ground.u.uAlt.value = controls.high;
-      const f = controls.focus();
+      shown.life.update(elapsed, high);
+      finder.stage(shown.life);
+      ground.u.uAlt.value = high;
+      const f = finder.view ? { x: finder.view.position[0], z: finder.view.position[1], reach: 500 } : controls.focus();
       sun.follow(f.x, f.z, f.reach);
-      renderer.render(scene, camera);
+      finder.paint();
     }
-    if (!controls.riding) markers.draw(target);
+    if (!controls.riding && !finder.view) markers.draw(target);
     requestAnimationFrame(draw);
   }
   requestAnimationFrame(draw);
-  globalThis.eureka = { controls, renderer, show, get shown() { return shown; } };
+  globalThis.eureka = { controls, renderer, show, album, finder, get shown() { return shown; } };
 }
 
 start().catch(error => {

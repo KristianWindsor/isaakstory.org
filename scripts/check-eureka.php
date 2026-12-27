@@ -111,6 +111,9 @@ foreach ($views as $view) {
         $available[$year] = true;
     }
     checkPhoto($view);
+    $src = $view['src'];
+    $path = str_starts_with($src, '/eureka/archive/') ? eurekaPlate(basename($src)) : 'website' . $src;
+    checkEureka(($view['size'] ?? null) === array_slice(getimagesize($path), 0, 2), "Wrong scan size for $id");
     checkEureka(count($view['position']) === 3 && $view['position'][2] > 0, "Invalid camera position for $id");
     $print = $view['print'] ?? [0, 0, 1, 1];
     foreach (array_merge($view['position'], $print, [$view['fov'], $view['bearing'], $view['pitch'],

@@ -47,12 +47,14 @@ export class Controls extends EventTarget {
     for (let i = 0; i < 4; i++) { plane.constant = -h; if (!ray.ray.intersectPlane(plane, hit) || hit.distanceTo(ray.ray.origin) > limit) return null; h = this.terrain.height(hit.x, hit.z); }
     return hit.clone();
   }
+  /** The same from the visitor's own place, while a photograph still has the camera. */
+  under(cx, cy, limit) { return this.lent && !this.map ? this.lent(() => this.ground(cx, cy, limit)) : this.ground(cx, cy, limit); }
   rayAt(cx, cy) { const r = this.el.getBoundingClientRect(); ndc.set(((cx - r.left) / r.width) * 2 - 1, 1 - ((cy - r.top) / r.height) * 2); ray.setFromCamera(ndc, this.camera); return ray.ray; }
 
   down(e) {
     this.el.setPointerCapture?.(e.pointerId); this.el.focus?.({ preventScroll: true }); this.stop();
     this.touches.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t: performance.now(), button: e.button, turn: e.button === 2 || e.button === 1 || e.shiftKey, moved: 0, type: e.pointerType });
-    this.grab = this.walking ? null : this.ground(e.clientX, e.clientY); this.last = null; this.pinch = null; this.say('touch');
+    this.grab = this.walking ? null : this.under(e.clientX, e.clientY); this.last = null; this.pinch = null; this.say('touch');
   }
   move(e) {
     const p = this.touches.get(e.pointerId);
@@ -71,8 +73,8 @@ export class Controls extends EventTarget {
     } else if (this.touches.size === 2) this.two();
   }
   drag(cx, cy) {
-    if (!this.grab) { this.grab = this.ground(cx, cy); return; }
-    const now = this.ground(cx, cy, 12000); if (!now) return;
+    if (!this.grab) { this.grab = this.under(cx, cy); return; }
+    const now = this.under(cx, cy, 12000); if (!now) return;
     let dx = this.grab.x - now.x, dz = this.grab.z - now.z; const most = this.view.dist * 0.35, l = Math.hypot(dx, dz); if (l > most) { dx *= most / l; dz *= most / l; }
     this.view.x += dx; this.view.z += dz; this.keep(this.view); this.goal.x = this.view.x; this.goal.z = this.view.z; const t = performance.now(), dt = this.last ? Math.max(8, t - this.last) / 1000 : 0.016; this.last = t; this.slide.x = lerp(this.slide.x, dx / dt, 0.35); this.slide.z = lerp(this.slide.z, dz / dt, 0.35); this.place();
   }
@@ -93,7 +95,7 @@ export class Controls extends EventTarget {
   }
   up(e) {
     const p = this.touches.get(e.pointerId); this.touches.delete(e.pointerId); if (!p) return; this.pinch = null; this.squeeze = 1;
-    if (this.touches.size === 1) { const [q] = this.touches.values(); this.grab = this.walking ? null : this.ground(q.x, q.y); this.last = null; q.moved = 99; return; }
+    if (this.touches.size === 1) { const [q] = this.touches.values(); this.grab = this.walking ? null : this.under(q.x, q.y); this.last = null; q.moved = 99; return; }
     if (p.moved < (p.type === 'mouse' ? 4 : 9) && performance.now() - p.t < 700 && !p.turn) this.say('tap', { x: e.clientX, y: e.clientY, type: p.type });
     if (!this.last || performance.now() - this.last > 60 || p.turn) this.slide.x = this.slide.z = 0;
   }
@@ -104,7 +106,7 @@ export class Controls extends EventTarget {
   /** Zoom toward the point under the pointer. */
   zoom(k, cx, cy, now = false) {
     const g = this.goal, was = g.dist; if (!this.map && k < 1 && was <= LOW * 1.02) { if (!now || k < 0.985) this.land(cx, cy); return; }
-    g.dist = clamp(g.dist * k, this.map ? 105 : LOW, this.map ? HIGH * Math.max(1, innerHeight / innerWidth) : HIGH); const q = 1 - g.dist / was, p = cx === undefined ? null : this.ground(cx, cy, this.view.dist * 5);
+    g.dist = clamp(g.dist * k, this.map ? 105 : LOW, this.map ? HIGH * Math.max(1, innerHeight / innerWidth) : HIGH); const q = 1 - g.dist / was, p = cx === undefined ? null : this.under(cx, cy, this.view.dist * 5);
     if (p && (k < 1 || this.map)) { g.x += (p.x - g.x) * q; g.z += (p.z - g.z) * q; this.keep(g); } if (!this.map) g.pitch = this.tilt(g.pitch, g.dist, was);
     if (now) { this.view.dist = g.dist; this.view.x = g.x; this.view.z = g.z; }
   }
@@ -118,11 +120,22 @@ export class Controls extends EventTarget {
   clear(x, z) { if (this.free(x, z, 3)) return [x, z]; for (let r = 4; r < 160; r += 4) for (let a = 0; a < 16; a++) { const p = x + Math.cos((a / 16) * TAU) * r, q = z + Math.sin((a / 16) * TAU) * r; if (this.free(p, q, 3)) return [p, q]; } return [x, z]; }
 
   /** Step down into the street. */
-  land(cx, cy) { const p = cx === undefined ? null : this.ground(cx, cy, 900), [x, z] = this.clear(p ? p.x : this.view.x, p ? p.z : this.view.z); this.walkTo(x, z, this.view.yaw); }
+  land(cx, cy) { const p = cx === undefined ? null : this.under(cx, cy, 900), [x, z] = this.clear(p ? p.x : this.view.x, p ? p.z : this.view.z); this.walkTo(x, z, this.view.yaw); }
   walkTo(x, z, yaw = this.view.yaw, seconds = 1.5, look = 0) {
     this.stop(); if (this.still) seconds = 0.01;
     [x, z] = this.clear(x, z); const from = this.pose(), to = { p: [x, this.terrain.height(x, z) + EYE, z], yaw, look }; this.flight = { kind: 'pose', from, to, t: 0, seconds, done: () => { this.view.x = this.goal.x = x; this.view.z = this.goal.z = z; this.view.yaw = this.goal.yaw = yaw; this.look = this.lookGoal = look; } };
     if (!this.walking) { this.walking = true; this.say('mode', { walking: true }); } this.advance = 0; this.wound = 0;
+  }
+  /** Take up a place at once, without a flight. The photographs bring the camera there themselves. */
+  stand(x, z, yaw, look = 0) {
+    this.stop();
+    if (!this.walking) { this.walking = true; this.say('mode', { walking: true }); }
+    Object.assign(this.view, { x, z, yaw }); this.goal = { ...this.view }; this.look = this.lookGoal = look; this.advance = this.wound = 0;
+  }
+  hover(view) {
+    this.stop();
+    if (this.walking) { this.walking = false; this.say('mode', { walking: false }); }
+    this.view = { ...this.view, ...view }; this.keep(this.view); this.goal = { ...this.view };
   }
   /** Leave the street for the air, keeping the same heading. */
   rise(dist = 210) {
@@ -130,7 +143,7 @@ export class Controls extends EventTarget {
     this.flight = { kind: 'pose', from, to: this.orbit(g), t: 0, seconds: this.still ? 0.01 : 1.1, done: () => {} };
   }
   orbit(v) { const y = this.terrain.height(v.x, v.z) + clamp(v.dist * 0.02, 4, 12), c = Math.cos(v.pitch), x = v.x + Math.sin(v.yaw) * c * v.dist, z = v.z + Math.cos(v.yaw) * c * v.dist; let h = y + Math.sin(v.pitch) * v.dist; const floor = this.terrain.height(x, z) + 6, q = this.site && this.site.at(x, z), over = q ? this.terrain.height(x, z) + (q.top || 26) + 5 : floor; if (h < over) h = over; return { p: [x, h, z], yaw: v.yaw, look: -Math.atan2(h - y, c * v.dist) }; }
-  pose() { const p = this.camera.position; return { p: [p.x, p.y, p.z], yaw: this.heading ?? this.view.yaw, look: this.tip ?? 0 }; }
+  pose() { return { p: this.lent ? [...this.at] : this.camera.position.toArray(), yaw: this.heading ?? this.view.yaw, look: this.tip ?? 0 }; }
   /** Fly to a view; long trips climb on the way so the visitor keeps their bearings. */
   fly(to, seconds) {
     const g = { ...this.goal, ...to }; this.keep(g); if (this.walking) { this.walking = false; this.say('mode', { walking: false }); }
@@ -166,8 +179,8 @@ export class Controls extends EventTarget {
   }
   place() { if (this.map) return; const o = this.orbit(this.view); this.set(o.p, o.yaw, o.look); }
   set(p, yaw, look) {
-    const c = this.camera; c.position.set(...p); c.rotation.set(look, yaw, 0, 'YXZ'); this.heading = yaw; this.tip = look; this.high = p[1] - this.terrain.height(p[0], p[2]);
-    c.near = clamp(this.high * 0.05, 0.7, 60); c.updateProjectionMatrix(); c.updateMatrixWorld();
+    const c = this.camera; this.at = p; c.position.set(...p); c.rotation.set(look, yaw, 0, 'YXZ'); this.heading = yaw; this.tip = look; this.high = p[1] - this.terrain.height(p[0], p[2]);
+    c.near = this.near = clamp(this.high * 0.05, 0.7, 60); c.updateProjectionMatrix(); c.updateMatrixWorld();
   }
   /** Spot the visitor is looking at, and how wide an area matters there. */
   focus() { const y = Math.max(this.high, 5), t = Math.max(0.06, -(this.tip ?? 0)), d = Math.min(this.walking ? 190 : 2600, y / Math.tan(t)), yaw = this.heading, p = this.camera.position; return { x: p.x - Math.sin(yaw) * d * (this.walking ? 0.8 : 0.85), z: p.z - Math.cos(yaw) * d * (this.walking ? 0.8 : 0.85), reach: this.walking ? 230 : clamp(Math.hypot(d, y) * 0.62, 190, 2100) }; }
