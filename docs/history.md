@@ -17,6 +17,7 @@ David Isaak (1860–1917) ran a hardware store in [Eureka](eureka-south-dakota.m
 ```
 
 - **Opening:** Start with one `#` title. The first paragraph is also the preview, shown elsewhere as plain text, so it has to make sense alone. Use `##` for sections. An article with four or more gets a list of contents.
+- **Voice:** Write like Wikipedia, in plain statements that flow: “He married Louise Schulz in 1854,” not “He gave 1854 as the year he married.” State the best-supported answer as fact, even when it’s an educated guess. When good sources truly conflict, give both: “on either November 26[^a] or December 17.[^b]” The reasoning and doubts belong in the dossier.
 - **Links:** Write paths relative to the file, so they work on GitHub too. Paths into `research/` open on GitHub. A link to an article that doesn't exist yet appears as ordinary text and starts working once that article is published. Each article lists the others that link to it.
 - **References:** Use footnotes as above, or cite `[1]` from a numbered list under `## References`. The site numbers them and links both ways.
 - **Pictures:** Put the files in `website/img/`. Give each one alt text and, just below it, a caption in italics with its credit.
