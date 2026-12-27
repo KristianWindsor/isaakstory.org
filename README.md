@@ -15,6 +15,7 @@ The goal of this project is to reconstruct and preserve that history, understand
 | [`research/`](research/) | Historical research, genealogical records, transcriptions, translations, and source material. |
 | [`website/`](website/) | Source code and content for IsaakStory.org. |
 | [`website/novel/`](website/novel/) | An unfinished historical fiction novel based on the family's history. |
+| [`website/history/`](website/history/) | The site's encyclopedia of people, places, businesses and events. See [the article format](docs/history.md). |
 | [`website/img/`](website/img/) | Family photographs, historical maps, and illustrations. |
 
 ## Research
