@@ -35,7 +35,7 @@ I favor **12 August 1796** for Karl’s birth. He apparently married on **4 Febr
 
 **Resume with the 1850 return.** Start at Isaak **110** between Leischner and Graumann, then work back to **136** in 1835 and forward to **205–210** in 1859. [Films, opening images and alternative households](#finding-the-household-in-the-revision-lists) are below. Look for Karl’s age before his death and for his father’s name.
 
-[Household](#what-the-book-records) · [Origins](#from-where) · [Children](#children-and-namesakes) · [The farm](#work-and-succession) · [Novel](#historical-checks-on-the-novel) · [Sources](#source-inventory)
+[Household](#what-the-book-records) · [Origins](#from-where) · [Children](#children-and-namesakes) · [Birth spacing](#birth-spacing-in-karls-household) · [The farm](#work-and-succession) · [Novel](#historical-checks-on-the-novel) · [Sources](#source-inventory)
 
 ## Why this Carl
 
@@ -123,15 +123,15 @@ The 1880 American census gives another warning. In adjacent dwellings August Isa
 
 ### Can we name his parents?
 
-My leading candidate is [Andreas Isaak, about 1751–1835](andreas-isaak-c1751.md#the-case-for-andreas-as-karls-father), a widower aged **84** at death, probably born in Berlin. His age appears four images before his name. Stumpp lists two men named Andreas in the Kulm group and gives Michael a birth year of 1790. None of those entries specifies Karl’s father.[^father]
+The [widower Andreas Isaak](andreas-isaak-c1751.md#the-case-for-andreas-as-karls-father) was **84** at death and probably born in Berlin. His age appears four images before his name. Stumpp lists two men named Andreas in the Kulm group and gives Michael a birth year of 1790. None of those entries specifies Karl’s father.[^father]
 
 **A third compiled genealogy also chooses Andreas.** Arthur E. Flegel’s *Extended Relationships of the Kulm, Leipzig, Tarutino Communities* (2005), as cited on WikiTree, makes Karl the third child of Andreas Isaak, born in Berlin in 1751. The others are Andreas (1789), Michael (1794), Dorothea (about 1803) and Christian (about 1808). It gives Karl’s birthplace as *Blaka*, and a wedding at Tarutino on 4 February 1816. I have not seen the book or its sources. It could rest on Stumpp, the parish films and family accounts already used here. It strengthens the case that experienced compilers preferred Andreas. It is not a contemporary record of the relationship. The [Andreas dossier](andreas-isaak-c1751.md#flegels-reconstruction) compares it with the rival chart.[^flegel]
 
 [Richard A. Isaak’s 1952 tree](../topics/isaak-family-tree.md#two-candidates-for-karls-father) gives a different answer. His chart runs from **Johann Michel Isaak**, born about 1758 in Brandenburg, to **Karl**, then to **Gottlieb**, born 24 October 1834, husband of Louise Schulz. The Brandenburg birthplace at the root belongs to Johann Michel. Richard gives Karl no dates, birthplace, second name, wife or mother. The chart supplies the proposed father by its connecting line. It cites no baptism or household return for that line.[^isaak-1952][^births][^autobio]
 
-The chart makes the younger Johann Michel the **first** son and Johann, husband of Louisa Mueller, the **third**. That would explain why the later introduction calls August Sr. and Gottlieb first cousins. They are on different branches here. The [two family accounts](andreas-isaak-c1751.md#what-supports-1758) could share information. Test the three men’s fathers independently in Kulm and Tarutino.[^isaak-1952][^intro][^father]
+It is possible the two accounts refer to one ancestor under different names. The [ages and proposed order of births](andreas-isaak-c1751.md#could-these-children-belong-to-one-family) leave room for either birth year for Karl’s father. The chart makes the younger Johann Michel the **first** son and Johann, husband of Louisa Mueller, the **third**. That would explain why the later introduction calls August Sr. and Gottlieb first cousins. They are on different branches here. The [two family accounts](andreas-isaak-c1751.md#what-supports-1758) could share information. Test the three men’s fathers independently in Kulm and Tarutino.[^isaak-1952][^intro][^father]
 
-I cannot yet document the proposed parents Johann Michael Andreas Isaak and Anna Elizabeth Wittenborg. The genealogical introduction to the **younger** Gottlieb’s story calls Andreas the father of Michel, Christian’s father, in a different branch. It gives 1751 and 20 September 1835. The diagram tying Karl to that family precedes the published narrative. The birth year 1796 there is not a separate witness.[^other]
+I cannot yet document the proposed parents Johann Michael Andreas Isaak and Anna Elizabeth Wittenborg. The [name comparison](andreas-isaak-c1751.md#where-johann-appears) explains why I would keep the names as recorded. Neither the chart nor the burial entry calls the older man Johann Andreas.[^isaak-1952][^father] The genealogical introduction to the **younger** Gottlieb’s story calls Andreas the father of Michel, Christian’s father, in a different branch. It gives 1751 and 20 September 1835. The diagram tying Karl to that family precedes the published narrative. The birth year 1796 there is not a separate witness.[^other]
 
 A published ancestry gives Johann Michael (Andreas) 1758–**1853** with the same September day. The 1835 Kulm index actually has **Andreas Isaak**, colonist, 20 September, without an age or relatives. On the 1853 sheet the clerk goes straight from Jacob Bich on 27 August to Louise Henke on 23 September. The evidence favors the 1835 event for Andreas. Whether he was Karl’s father, and whether the longer name belongs to him, require a relationship record.[^pedigree][^thirties][^death]
 
@@ -145,7 +145,7 @@ Read down the first block of no. 93 before looking at the alphabetical indexes. 
 |---|---|
 | Gottfried, 1820 | The lower group gives July 1820, Culm, and a marriage in 1844. The Drefs index calls the groom at Tarutino on 16 November 1844 **23, son of Karl**, both parties from Kulm. That age would give 1820–21, but a July 1820 birth would make him 24. The marriage field on 93 looks more like 24 November. The index calls the bride Justina Vogel. Kulm births give Rosina Vogel for Louisa in 1846 and Christina Vogel for Rosina in 1848. Probable older son. Check the marriage and both mothers before combining those families.[^book][^grooms][^forties] |
 | Johann Samuel, 23 May 1828 | Karl and Elisabeth Stremsky, with Samuel Stremsky and Joh. Leischner among the sponsors. A boy of this name died 17 July, indexed at one month. The interval is 55 days. A likely early loss, with no father in the death row.[^births][^misc-death] |
-| Andreas, 1 September 1829 | Karl and Luise Struemske. First of the seven on 93. His apparent confirmation year is 1844, further reason to distinguish the 1835 death.[^births][^book][^thirties] |
+| Andreas, 1 September 1829 | Karl and Luise Struemske. First of the seven on 93. His apparent confirmation year is 1844. A [later page reference](#andreas-born-in-1829) probably places him with Wilhelmine Hein in 1864.[^andreas-page][^births][^book][^thirties] |
 | Carl, 6 February 1832 | Carl and Anna Elisabeth Struempske. One indexed boy. The personal book appears to show January in the corresponding row. The disagreement is insufficient reason to add a second Carl.[^births][^book] |
 | Gottlieb, 24 October 1834 | Karl and Louise Struempske. The personal book seems to give **2 February**. I favor October on the two readings of the birth, Gottlieb’s own date and his obituary. The one-year error on the obituary file header belongs to the cataloguing.[^book][^births][^parallel][^autobio][^ledger] |
 | Justine, 30 January 1837 | Karl and Louise Struempske. Justina, daughter of Karl, died 16 March, age six weeks. The dates are 45 days apart.[^births][^parallel][^thirties] |
@@ -155,16 +155,44 @@ Read down the first block of no. 93 before looking at the alphabetical indexes. 
 | Daniel, 24 October 1844 | Karl and Anna Louisa Striemske. The day and month recur on 93. A Kulm-born groom aged twenty, father Karl, married Anna Maria Schuler on 12 February 1865. The age fits this Daniel. Johann Karl and Wilhelmina Roloff’s Daniel was only seventeen.[^book][^drefs][^grooms][^forties] |
 | Martin, 9 August 1847 | The final boy on 93. The separate 1840s birth index gives Karl and Elisabeth Strimske, with *Striemsky* in the remarks. That year falls in a gap in the consolidated birth table.[^book][^forties] |
 
+### Birth spacing in Karl’s household
+
+**The three shortest intervals all follow apparent infant deaths.** I used the ten birth dates from Johann Samuel in 1828 through Martin in 1847 in the table above. This assumes the variants of the mother’s name refer to one woman. I used the birth indexes where the personal book differs and kept the dates on their recorded calendar.[^births][^drefs][^forties][^book]
+
+| Earlier birth | Likely death | Next recorded birth | Days between births |
+|---|---|---|---:|
+| Johann Samuel, 23 May 1828 | 17 July 1828 | Andreas, 1 September 1829 | 466 |
+| Justine, 30 January 1837 | 16 March 1837 | Louise, 9 June 1838 | 495 |
+| Louise, 9 June 1838 | 4 July 1838 | August, 20 August 1839 | 437 |
+
+Those gaps are about **14–16 months**. The two girls’ death entries give Karl as father. Johann Samuel’s gives no father, so his match rests on name, village, age and date. The other six intervals range from **27 to 33½ months**. The pattern helps identify events to check, but it cannot establish why a birth followed sooner or rule out unrecorded children.[^misc-death][^thirties][^spacing]
+
+For comparison, **349 intervals** between recorded births in Kulm in 1824–43 had a median of **827 days**, about **27 months**. About half (178) fell between 18 and 30 months. A two-year gap is plausible, but similar spacing alone is a weak reason to group the [proposed children of the previous generation](andreas-isaak-c1751.md#could-these-children-belong-to-one-family) under one mother.[^spacing]
+
+<details>
+<summary>How the village comparison differs from the family reconstruction</summary>
+
+From 922 birth rows I kept 910 with both parents’ given names and surnames present and no question mark in those fields. I grouped by all four fields exactly as indexed, collapsed same-day births within each group and measured successive dates in the 167 groups with at least two dates. I counted intervals, so larger families contribute more. Spelling changes can split a family and make the apparent gaps longer. Identical names can join different couples. The 167 groups are therefore provisional. The table for Karl explicitly allows spelling changes and extends beyond 1843.[^spacing]
+
+</details>
+
 ### The eight sons on the chart
 
 Read from **Martin** toward **Andreas** on the [lower left of the sheet](../../sources/dakota/img/isaak-family-tree-1952.png). Martin, Daniel, John, August, Gottlieb, Karl and Andreas match the seven sons on page 93 read from the bottom up, allowing for John/Johann, Karl/Carl and faint readings. The chart locates John in Parkston and August at Milltown. Gottlieb’s dates and wife anchor the identification. This is a check on the family group. We do not know what records Richard had.[^isaak-1952][^book][^births][^john][^ledger]
 
 The eighth line gives **Friederich** with “No records”. There is no son of that name in the extract. **Gottfried** appears separately below the seven in the book and is missing by that name on the chart. Nothing in the entry identifies Friederich with Gottfried. The chart also omits Johann Samuel, Justine and Louise. Keep Friederich as a lead outside the count below, where [one baptism](#who-is-missing) may show him. Look for both names among earlier sons, departures and deaths at 136 in 1835 and 110 in 1850.[^isaak-1952][^book][^grooms][^misc-death][^thirties][^revision]
 
-Two further lines offer ways to test the identification.[^isaak-1952]
+**Martin.** The tree runs to Jacob, a restaurant operator at Anamoose, then gives Salmon of Anamoose and Magdalina Siebold, who died in Minot in 1952, as Jacob’s siblings. All three carry ⑤ although Martin has ③. Check a Minot obituary for parents and surviving siblings before attaching this group to Martin born in 1847.[^forties][^isaak-1952]
 
-- **Martin.** The tree runs to Jacob, a restaurant operator at Anamoose, then gives Salmon of Anamoose and Magdalina Siebold, who died in Minot in 1952, as Jacob’s siblings. All three carry ⑤ although Martin has ③. Check a Minot obituary for parents and surviving siblings before attaching this group to Martin born in 1847.[^forties]
-- **Andreas.** Richard gives a son Johann who settled in Turkey in 1890 and died in Rumania, then a Turkey-born John J. who went to the Drake, North Dakota, area in 1910. There are competing Johann entries. The 1855 index gives Kulm, Andreas and Wilhelmina Hein. Two returns for **16 January 1861** point to Dennewitz and Kulm with a similar parent pair. Check both places and the earlier boy’s survival. Look for a Drake naturalization naming a birthplace and last residence, then work back. Neither baptism index proves the link to the Andreas of 1829.[^drake][^births]
+### Andreas born in 1829
+
+**Karl’s son probably married Wilhelmina Heim on 30 November 1850.** The Tarutino marriage index gives no father, but Andreas would have been 21. The link comes from the birth of **Wilhelmine Isaak**, 3 February 1864. The Drefs collection indexes her at Culm, father Andreas, mother Wilhelmine *Hein?*, with the remark **pb 83**. In Dale Wahl’s index to the 1861–80 Kulm family book, page 83, film 1768288 item 1, frame 88, the only Isaak indexed is **Andreas, born 1829**. The house field is a dot. Page 83 gives no evidence of a move from farm 93.[^births][^book][^andreas-page][^andreas-family][^films]
+
+The page interpretation can be tested. Of 65 entries for Culm in 1864, 62 have a number after *pb*. For **52 of the 62**, the same page in Wahl’s index has the father’s surname and given name, ignoring case and extra spaces. These are birth rows, including twins. Spelling differences and other mismatches remain. The other Isaak reference works too. August, born to Karl and Justine Lobe on 13 August, has *pb 87*. That page has Karl Isaak born in 1832, house 93. These are strong leads for both brothers. Check the actual book for wives, children and full birth dates on frames **88 and 92**.[^andreas-page][^book]
+
+**Check both villages.** Dennewitz records Christina in 1851 and Daniel in 1855 with a father from Kulm. Its Justina of 8 May 1853 fits the Justine who died in Kulm on 31 January 1871 aged 17 years 8 months, born at Dennewitz, father Andreas. There is also a boy Andreas with this parent pair dated 28 November 1858 at Dennewitz and 13 January 1859 at Kulm. Check both birth and baptism columns before counting two sons. The same parents’ names recur at Kulm through August’s birth in March 1870.[^andreas-family][^drake]
+
+**Which Johann went to Turkey?** Richard gives Andreas a son Johann who settled there in 1890 and died in Rumania, then a Turkey-born John J. who went to the Drake, North Dakota, area in 1910. An index disagreement weakens the earlier lead. For **12 February 1855** at Kulm, Drefs gives **Johann** but BSGR gives **Daniel** on the same p. 579, no. 13. Compare Daniel at Dennewitz on 30 January. The two returns for **16 January 1861** agree on Johann. The Dennewitz index says his father was from Kulm. I would test this boy first. Neither the 1855 reading nor the later emigration is settled. Look for a Drake naturalization naming a birthplace and last residence, then work back.[^isaak-1952][^drake][^andreas-family]
 
 ### Testing Gottfried’s place in the family
 
@@ -241,15 +269,16 @@ The repeated sequence supplies a search order. The other cluster beside Strimske
 
 ## Source inventory
 
-The notes below give the precise entries and access routes. Online searches and catalog checks were made 25 December 2026. The parish PDFs are indexes. A second index, translation or retelling of the same event counts once.
+The notes below give the precise entries and access routes. Online searches and catalog checks were made 25–26 December 2026. The parish PDFs are indexes. A second index, translation or retelling of the same event counts once.
 
 | Source in order of contribution | Use and limits |
 |---|---|
 | [Culm personal register](../../sources/bessarabia/kulm-family-register-isaak-93-de.md) and [1853 German death sheet](../../sources/bessarabia/kulm-death-register-1853-p287-entries-11-21-de.md) | Direct link through 93. Read the family images, the existing death transcription and its translation. The death image still needs checking.[^book][^neighbours][^death][^death-index] |
 | [Treichel’s 108 farmholders](../../sources/bessarabia/kulm-first-farmholders-1816-1817-de.md) | Original German print checked at Regensburg. Gives an earlier generation of farm numbers and distinguishes the place groups. Earlier manuscript lists unseen.[^origins][^farms][^dai] |
 | [Kulm parish index](../../sources/bessarabia/kulm-parish-records-1824-1885.md), companion birth returns and Tarutino marriages | Household tests, namesakes, sponsors and age discrepancies. The standalone 1840s and 1850s birth indexes fill gaps. Access to some PDFs was limited to their searchable page text.[^births][^parallel][^drefs][^forties][^fifties][^grooms][^later-marriages][^widow] |
+| [Kulm birth intervals](#birth-spacing-in-karls-household)[^spacing] | Compares Karl’s household with the local index. Gaps measure time between recorded dates and can hide missing births. |
 | [Gottlieb’s account](../../sources/dakota/gottlieb-isaak-1834-1921-autobiography.md), [Sofiental index](../../sources/bessarabia/sofiental-births-deaths-1862-1885.md) and Dakota family evidence | Connect the boys to adults, distinguish the family branches and locate the tenants. The introductory genealogy and memoirs need separate attribution.[^intro][^autobio][^ledger][^john][^cousin][^dakota][^descendants][^other][^pedigree] |
-| Richard A. Isaak’s family chart and the Drefs village indexes[^isaak-1952][^drake] | Explicit parentage claim and a close match to the seven boys. The chart gives neither the source of the pedigree nor a date for Friederich. |
+| Richard A. Isaak’s family chart, the Drefs collection and the family book index[^isaak-1952][^drake][^andreas-page][^andreas-family] | Explicit parentage claim and a close match to the seven boys. The 1864 references help identify two of Karl’s sons as fathers. The chart gives neither the source of the pedigree nor a date for Friederich. |
 | [FamilySearch source cards](#the-familysearch-birth-date) | Eleven baptism-related entries, two image references and two later death or memorial entries. No father for Karl on display.[^fs-karl] |
 | Flegel (2005) and the GRHS census translations, through WikiTree[^flegel][^census-1835][^census-1859] | A third pedigree, a widow named Louisa, a birth about 1796 and a daughter Karolina. All secondhand. The printed books are the next step, before paying for new translations of the returns. |
 | GRHS, Moldovan and Saxon finding aids | Identify returns, alternative films and books. No household details taken from a catalog.[^revision][^moldova][^films][^leipzig] |
@@ -266,6 +295,9 @@ The notes below give the precise entries and access routes. Online searches and 
 - **Other copies.** Check Hilda Kison’s Kulm family book for Karl, his parents and Gottfried. Compare AHSGR O2 with the family copy, especially the last son’s name and any marginal sources. The [compiler details](andreas-isaak-c1751.md#what-supports-1758) suggest the same chart.[^isaak-1952] Look for the original 1815 and 1818 lists cited by Treichel, a post-1853 guardianship account and any transfer of holding 93. No such original was located.[^leads][^farms]
 
 ## Citations
+
+[^andreas-page]: [Drefs collection, Bessarabian village births in the 1860s](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt), 1860–64 extracted by Jan and Tom Stangl, film 1884124/2, Culm pp. 371 and 373 nos. 8 and 44. Compare [Kulm index](../../sources/bessarabia/kulm-parish-records-1824-1885.md#births), 828-14/135. For the count, match every 1864 Culm row marked *pb* plus a number against the p# column in Dale Wahl’s [part 1](https://www.odessa3.org/collections/bess/bessind/link/bipart1.txt) and [part 2](https://www.odessa3.org/collections/bess/bessind/link/bipart2.txt), restricting to Kulm 1768288 item 1. Exclude one *pg* and two unmarked rows. See [Wahl’s key](https://www.odessa3.org/collections/bess/bessind/link/biintro.txt), h#, p# and f#. Film frames are not digital image numbers. Indexes checked 26 December 2026.
+[^andreas-family]: BSGR [Tarutino marriages](https://blackseagr.org/pdfs/st-petes/tarutino-marr-185x.pdf#page=10), 828-14/59, no. 40 p. 239. [Dennewitz births](https://www.blackseagr.org/pdfs/st-petes/dennewitz-births-185x.pdf#page=6), pp. 6–7, /63 no. 23b, /78 no. 15, /84 no. 4b and /98 no. 42b. [Kulm births](https://www.blackseagr.org/pdfs/st-petes/kulm-births-185x.pdf#page=9), /84 no. 13 and /98 no. 7. Compare [Dennewitz](https://www.blackseagr.org/pdfs/st-petes/dennewitz-births-186x.pdf#page=7), /116 no. 6b, “father from Kulm,” with [Kulm](https://blackseagr.org/pdfs/st-petes/kulm-births-186x.pdf#page=9), /118 no. 4. [August](https://www.blackseagr.org/pdfs/st-petes/kulm-births-187x.pdf#page=11), /170 no. 10. [Justine](https://www.blackseagr.org/pdfs/st-petes/kulm-deaths-187x.pdf#page=5), /175 no. 4. Index rows checked 26 December 2026.
 
 [^fs-karl]: FamilySearch [9Z6F-WL2, Sources](https://www.familysearch.org/en/tree/person/sources/9Z6F-WL2), header and all 15 expanded attachments, 25 December 2026. Compared displayed fields and the image identifiers in the record links. Dates paired in the table are birth and baptism. Image links identify targets, not a fresh reading of the scans. The live viewer and [memorial](https://www.findagrave.com/memorial/121159555/karl_august-isaak) did not open here.
 
@@ -343,3 +375,4 @@ The notes below give the precise entries and access routes. Online searches and 
 [^leipzig]: Sächsisches Staatsarchiv, Leipzig, 21962, [KB Bessarabien 3542](https://www.archiv.sachsen.de/archiv/bestand.jsp?guid=e75f4ad3-e1e5-4ade-9e8b-6745de8f03fb), Tarutino marriages 1848–55, and [3565-1](https://www.archiv.sachsen.de/archiv/bestand.jsp?guid=23e59441-d30d-4425-b4c2-c86712e6acdc), burials 1848–64. Check which filial books are included. Catalog only.
 [^leads]: [GRHS village bibliography](https://www.grhs.org/pages/kulm-bess), Kison, *Ortsfamilienbuch Kulm, Bessarabien 1815–1940*, also [association library](https://www.dobrudscha.eu/bibliothek.html), inventory 7369. [AHSGR, Kulm surname charts](https://ahsgr.org/research/surname-charts/list/village/2212/), Isaak O2. Catalogs only.
 [^stumpp]: Karl Stumpp, [*The Emigration from Germany to Russia*](https://fliphtml5.com/lecjp/ufvd/StumppBook/), alphabetical Isaak entries, including Abraham and Dietrich to Tiege in 1803. No basis for attaching that migration to the Lutheran family at Kulm.
+[^spacing]: [Kulm parish index, births](../../sources/bessarabia/kulm-parish-records-1824-1885.md#births), place Kulm, years 1824–43 inclusive, columns “Father given” through “Mother maiden.” Use distinct dates per group and divide days by 30.4375 for approximate months. In Karl’s household the nine intervals in birth order are 466, 888, 991, 829, 495, 437, 971, 921 and 1,019 days. Omit the uncertain years before Johann Samuel. Calculations checked 26 December 2026.
