@@ -229,7 +229,7 @@ function historyPlace(array $article, string $source): ?array
     return $place && $match[1] !== '' ? ['year' => $match[1]] + $place : $place;
 }
 
-// The years a visitor can open in the 3D town. A data file alone, like 2020's, isn't enough.
+// The years a visitor can open in the 3D town. A data file alone isn't enough.
 function historySurveyYears(): array
 {
     static $years;

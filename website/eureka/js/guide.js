@@ -46,13 +46,13 @@ function plan(b, measured) {
   const [w, d] = dimensions(main);
   if (measured) {
     const shape = { flat: 'Flat', shed: 'Slopes one way', gable: 'Gabled', hip: 'Hipped', arch: 'Arched' }[main.roof_shape];
-    const cover = { metal: 'metal', composition: 'flat roofing', shingle: 'shingles' }[main.roof];
+    const cover = { metal: 'metal', composition: 'asphalt', shingle: 'shingles' }[main.roof];
     row('Main roof', 'About ' + w + ' × ' + d + ' ft');
     if (main.height) row('Eaves', Math.round(main.height) + ' ft up');
     if (main.top) row('Roof top', Math.round(main.top) + ' ft up');
     if (b.tower) row('Tower top', Math.round(b.tower.top) + ' ft up');
     row('Roof', [shape, cover].filter(Boolean).join(', ') || 'Not known');
-    row('Walls', main.wall ? { frame: 'Wood frame', iron: 'Metal' }[main.wall] || titleCase(main.wall) : 'Not known');
+    row('Walls', main.wall ? { frame: 'Wood frame', iron: 'Metal' }[main.wall] || titleCase(main.wall) : /\bstucco/i.test(b.facade) ? 'Stucco' : 'Not known');
     if (b.built) row('Built', b.built);
     return table;
   }
@@ -265,7 +265,7 @@ export class Guide {
       d.append(plan(b, measured));
       const [old] = b.match_1921 || [];
       if (old && !place) {
-        d.append(p(old[1] < .7 ? 'It loosely fits an outline on the 1921 map. It could be the same building, altered.'
+        d.append(p(old[0] !== b.id ? 'It loosely fits an outline on the 1921 map. It could be the same building, altered.'
           : 'It closely fits an outline on the 1921 map, so it may be the same building.'),
         button('See it in 1921', () => this.chooseYear(1921), 'inline'));
       }
@@ -288,7 +288,7 @@ export class Guide {
     const jubilee = look?.jubilee?.years.includes(year);
     const fromPhoto = look?.marketFront?.[year] || look?.onPosts?.includes(year);
     if (measured) {
-      d.append(note('Doors, windows and signs are imagined unless a record describes them, and so are walls not listed here. The cars and people are imagined too.'));
+      d.append(note('Paint, doors, windows and signs are imagined unless a record describes them, and so are walls not listed here. The cars and people are imagined too.'));
       if (b) d.append(note('Measurements follow the edge of the roof, a foot or two past the walls.'));
     } else d.append(note((jubilee && look.jubilee.why) || place?.model || (fromPhoto && look.why) || 'The model estimates paint, roof pitch, most doors and windows, and heights absent from the survey. The trees, the traffic and most of the people are illustrative.'));
     if (b && !measured) d.append(note('Measurements span the main section, including projections. Map numbers were assigned by the surveyor. The outlines alone cannot establish who lived here or when a building went up.'));
@@ -341,9 +341,9 @@ export class Guide {
       section('What the records tell us'),
       p('Sanborn surveyors recorded fire risks. Their maps give outlines, storeys, materials and some heights. A circle on a roof can mean slate or tin. County plats set the street grid. Main Street is 100 feet wide, Second Street 66.'),
       p('Dark labels mark family connections. Deeds can establish ownership. Identifying a home also takes census and family evidence. A question mark means the connection is uncertain.'),
-      p('The town of 2020 was measured from the air. Federal laser surveys give the outlines, heights and roof shapes of the buildings, the trees and the ground. An aerial photograph taken on July 19, 2020 gives the colors, the pavement and its painted lines. Business names come from directories and other records.'),
+      p('The town of 2020 was measured from the air. Federal laser surveys give the outlines, heights and roof shapes of the buildings, the trees and the ground. An aerial photograph taken on July 19, 2020 gives the pavement, its painted lines and the colors of the roofs and the ground. Business names come from directories and other records.'),
       note('To share a named place, open its panel and copy the address from your browser. The link includes the survey year.'),
-      p('The older years use modern, smoothed terrain from USGS elevation data via Terrain Tiles. Their crop patterns, trees, weather, people and traffic are imagined. Most of their paint, windows and roof shapes are estimates. In 2020 the people, the cars and most doors, windows and signs are imagined.'));
+      p('The older years use modern, smoothed terrain from USGS elevation data via Terrain Tiles. Their crop patterns, trees, weather, people and traffic are imagined. Most of their paint, windows and roof shapes are estimates. In 2020 the people, the cars and most walls, paint, doors, windows and signs are imagined.'));
     this.sourcesFor(['maps', 'plats', 'deeds', 'dossier']);
   }
 }

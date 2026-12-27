@@ -2,7 +2,7 @@
   "about": "Stories attached to places on the maps. 'buildings' names the building record in each survey; 'spot' (feet east and south of Main and Second) locates the site in years without one. The where field gives a historical locator. Sanborn numbers can change between surveys. 'certainty' is documented, probable or possible, and says how sure we are that the family connection belongs to this spot. The order is the order of the list and of the Next button.",
   "places": [
     {
-      "id": "store", "kind": "family", "pin": "Isaak store", "pins": { "2020": "Old Isaak store" }, "title": "The Mewing & Isaak store", "spot": [-47, -86], "certainty": "documented",
+      "id": "store", "kind": "family", "pin": "Isaak store", "pins": { "2020": "Old Isaak store?" }, "title": "The Mewing & Isaak store", "spot": [-47, -86], "certainty": "documented",
       "where": "Main Street, at Second", "today": "northwest corner of G Avenue and 8th Street",
       "buildings": { "1893": "main-310", "1898": "main-310", "1904": "main-310", "1913": "main-310", "1921": "main-310", "2020": "main-310" },
       "story": [
@@ -15,7 +15,7 @@
         "1904": "Hardware, with the implement platform next door. That December David advertised stock medicines and feed in his own name.",
         "1913": "Now a general store with a second, one-storey shop on the west side and a warehouse at the alley. A 1909 sale advertisement offered flannel, towels, trousers, overshoes, steel shovels and stovepipe.",
         "1921": "Marked “Variety” on the map. David had died in December 1917. The map draws an iron canopy over the sidewalk and a separate building for a car at the back.",
-        "2020": "The corner building at 802 G Avenue has the outline of the store on the 1921 and 1939 maps and the height printed in 1898 and 1904. It looks like the same building. The view from above can’t show how much of the original remains."
+        "2020": "The corner building at 802 G Avenue has the outline of the store on the 1921 and 1939 maps and the height printed in 1898 and 1904. The 1939 map prints 20 feet, which doesn’t fit. It looks like the same building, but the view from above can’t show how much of the original remains."
       },
       "model": "The early photo supplies the name panel, window pairs and stair. A later view shows the same corner with a plain cornice and a wide awning. We use that appearance in 1921. The transition date, paint colors and purpose of the roof poles are uncertain. The stair is inferred between the 1893 and 1913 drawings. Through 1904 the people and wagon out front follow the early photo.",
       "photos": [
@@ -109,7 +109,7 @@
         "1904": "An older elevator stands here, run by the Eureka Flour, Feed & Grain Co.",
         "1913": "A gasoline engine lifted the grain. The building rises 66 feet above the ground.",
         "1921": "The elevator now runs on electricity. In 1937 Life magazine published pictures of Solomon and Maria at home and of the row of elevators by the track.",
-        "2020": "An elevator with the slant, crib and cupola of the 1921 and 1939 maps stands on the spot. It appears to be the same one. A visit or a photograph from the street could settle it."
+        "2020": "An elevator with the slant, crib and cupola of the 1921 and 1939 maps stands on the spot and appears to be the same one. The 1939 map gives its year as 1916, so it may have replaced the elevator of 1910. A visit or a photograph from the street could settle it."
       },
       "sources": ["map-1913", "solomon-sketch", "life-1937", "dossier"]
     },
@@ -134,7 +134,7 @@
       "where": "First Avenue, at Third", "today": "southeast corner of E Avenue and 9th Street",
       "buildings": { "1893": "third-103-b", "1898": "third-103", "1904": "third-103", "1913": "third-103", "1921": "third-103", "2020": "third-103" },
       "story": [
-        "In 1900 Solomon and Maria Isaak lived on First Avenue. A county index connects Solomon with this corner lot in 1905, and the maps show a dwelling there. The index does not say whether he bought or sold the lot. We don’t yet know that it was their home."
+        "In 1900 Solomon and Maria Isaak lived on First Avenue. A county index connects Solomon with this corner lot in 1905, and the maps show a dwelling there. The index does not say whether he bought or sold the lot. We don’t yet know that it was already their home then."
       ],
       "years": { "2020": "The house on this lot fits the 1921 outline closely and is still two storeys high. The jubilee book puts Solomon’s home on the lot in 1937." },
       "sources": ["census-1900-solomon", "deeds", "dossier"]
@@ -146,12 +146,12 @@
       "story": [
         "A John Klein of Eureka bought this lot for $75 in October 1894. Gottlieb Isaak had a daughter Regina and a son-in-law named Klein, and the 1900 census lists a blacksmith, Johannes Klein, with Regina on Dakota Street. The names fit, but the deed doesn’t mention a wife or a trade."
       ],
-      "years": { "2020": "A house stands on the lot. The 1921 outline fits loosely." },
+      "years": { "2020": "A house stands on the lot. The 1921 outline fits loosely, but the roof is high for the one storey on the map." },
       "sources": ["deeds", "memoir", "david-obituary", "dossier"]
     },
     {
       "id": "wheat", "kind": "town", "pin": "Wheat market", "title": "The wheat market", "spot": [268, -470], "always": [1893, 1898, 1904],
-      "spots": { "1893": [565, 242] },
+      "spots": { "1893": [565, 242], "2020": [565, 242] },
       "where": "Market Street and the railway grounds",
       "story": [
         "After harvest this street filled with wagons. Farmers came from as far as 60 or 65 miles northwest, two days on the road, because Eureka was the end of the railway. Buyers climbed onto the wagons to look at the wheat and bid for it.",
@@ -160,7 +160,7 @@
       "years": {
         "1893": "Behind Market Street, a granary on posts at 207½ and the open ground toward the tracks fit the photograph of the wheat market. Other granaries stood north of Main.",
         "1904": "The railway had gone on north two years earlier. Only a few granaries are left.",
-        "2020": "A commercial building and open gravel cover the ground where the wagons waited."
+        "2020": "A commercial building and open gravel cover the ground where the wagons of the 1892 photograph probably stood."
       },
       "model": "The nearer teams and people in the 1893 yard stand where the 1892 photograph shows them. The crowd beyond, the faces and the colors are illustrative.",
       "photos": [{ "src": "/img/photos/1892-eureka-wheat-market.jpg", "alt": "Dozens of wagons loaded with grain sacks in a wide dirt street between granaries", "caption": "The wheat market in 1892", "credit": "Eureka Pioneer Museum" }],
@@ -216,7 +216,7 @@
       "where": "Pfeffer Street, between Third and Fourth",
       "buildings": { "1898": "pfeffer-403-c", "1904": "pfeffer-403-c", "1913": "pfeffer-403-b", "1921": "pfeffer-403-b", "2020": "9th-706" },
       "story": ["Children went to school in a cluster of small wooden buildings, across the street from Gottlieb Isaak and a few steps from David’s house. By 1913 there was a brick school with steam heat and a 70-foot tower."],
-      "years": { "2020": "The present school covers the site. Its gymnasium dates from 1955 and its main part from 1965." },
+      "years": { "2020": "The present school covers the site. The state’s survey of 2014 dates its gymnasium to 1955 and its main part to 1965." },
       "sources": ["map-1898", "map-1913", "photo-notes"]
     },
     {

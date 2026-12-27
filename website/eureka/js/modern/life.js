@@ -42,7 +42,7 @@ export class Life extends THREE.Group {
   /** What people in the county drive: many pickups, hardly a new Kia. */
   make() { const q = this.rnd(); return q < .38 ? 'pickup' : q < .69 ? 'suv' : q < .9 ? 'sedan' : q < .99 ? 'van' : 'k5'; }
 
-  /** A new K5 by the store, the five cars that the photograph shows parked on G Avenue, and some at the houses. */
+  /** A new K5 by the store, five cars where the photograph shows them on G Avenue, and some at the houses. */
   park() {
     const put = ({ x, z, dx, dz }, name = this.make(), own = this.paint()) => {
       const spec = MODELS[name], long = spec.long[1] - spec.long[0];

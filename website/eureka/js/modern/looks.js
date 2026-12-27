@@ -1,4 +1,4 @@
-// How the buildings of 2020 are dressed. Records describe the fronts listed in HAND, and KEPT has a clue from 1921. Other walls, windows, doors and lettering are imagined.
+// How the buildings of 2020 are dressed. Records describe the fronts listed in HAND, and KEPT has a clue from 1921. Other walls are imagined, and so are most colors, windows, doors and the look of the lettering.
 import { rgb } from '../kit.js';
 
 /** Layers of textures/2020/walls.webp. They stand where the older years keep similar materials. */
@@ -19,7 +19,7 @@ export const BRICKS = [[rgb(0xcf937c), 38], [rgb(0xbd7f6d), 20], [rgb(0xf0d9b6),
 export const DOORS = [rgb(0xf2f1ec), rgb(0xf2f1ec), rgb(0xf2f1ec), rgb(0x7c2a26), rgb(0x2f4257), rgb(0x54402f), rgb(0x2e4a3b), rgb(0x23262a)];
 
 const BUFF = rgb(0xf3dcb6), RUST = rgb(0xc98672), STUCCO = rgb(0xe6dcc6);
-/** Fronts that a record describes: siding, colors and the few features worth building. */
+/** Fronts that a record describes: siding and the few features worth building. Where it names no color, the color is a guess. */
 export const HAND = {
   'building-3281w-1974n': { wall: 'wide', color: rgb(0x9a3b30), trim: WHITE, roof: 'asphalt', barn: true },
   'garage-1435e-1251n': { wall: 'lap', color: WHITE }, 'house-1555e-1196n': { wall: 'lap', color: CREAM, over: 2.4 },
@@ -33,13 +33,14 @@ export const HAND = {
   'market-107-108': { wall: 'block', color: WHITE, front: 'block' }, 'market-109-b': { wall: 'brick', color: BUFF, front: 'panel', panel: rgb(0xd99a83), arches: true }, '7th-606': { wall: 'brick', color: BUFF, front: 'panel', panel: WHITE, arches: true },
   'market-111': { wall: 'ribbed', color: WHITE, front: 'panel', panel: rgb(0x7f97ac), awning: 'shingle', awningColor: rgb(0x9a3b30) }, 'market-113-b': { wall: 'brick', color: RUST, front: 'bank' },
   'g-804': { wall: 'stucco', color: STUCCO, face: 'brick', faceColor: BUFF, front: 'pair', deco: true }, 'g-805': { wall: 'block', color: rgb(0xd9d6cc), face: 'brick', faceColor: RUST, front: 'solid', band: true },
-  '9th-706': { wall: 'brick', color: rgb(0xc98a74), front: 'school' }, '8th-705': { wall: 'brick', color: rgb(0xbf9079), front: 'tall' }, 'h-703': { wall: 'stucco', color: STUCCO }, 'main-310': { wall: 'ribbed', color: WHITE },
+  '9th-706': { wall: 'brick', color: rgb(0xc98a74), front: 'school' }, '8th-705': { wall: 'brick', color: rgb(0xbf9079), front: 'tall' }, 'h-703': { wall: 'stucco', color: STUCCO },
 };
 
-/** Walls that no record of 2020 gives, for buildings that still fit their outline on the 1921 map: the same kind as that map marks. Hollow tile gets brick, as two of its neighbors have it now. */
+/** Walls that no record of 2020 gives, for buildings that still fit their outline on the 1921 map: the same kind as that map marks. Bare hollow tile gets brick, as two of its neighbors have it now. The store’s white is a guess. */
 export const KEPT = {
-  'market-229': 'brick', 'market-230': 'brick', 'market-201': 'brick', 'market-205-206': 'brick', 'second-302-304': 'brick', 'market-115-116': 'block', 'main-314-315': 'stucco', 'main-e-401': 'block',
-  'schnuerle-605': 'stucco', 'main-316': 'ribbed', 'market-203-204': 'ribbed',
+  'main-310': ['ribbed', WHITE],
+  'market-229': 'brick', 'market-230': 'brick', 'market-201': 'brick', 'market-205-206': 'brick', 'second-302-304': 'brick', 'market-115-116': 'block', 'main-314-315': 'block', 'main-e-401': 'stucco',
+  'schnuerle-605': 'block', 'main-316': 'ribbed', 'market-203-204': 'ribbed',
 };
 
 /** Lettering on buildings whose names the records give. A second line is smaller. `ink` alone means letters fixed to the wall. */
@@ -47,7 +48,7 @@ export const SIGNS = {
   'b-402': ['EUREKA MANUFACTURING'], '327th-11149': ['KAUK’S', 'MEAT MARKET', '#8c1f1f', '#f7f3e8'], 'f-602': ['ART’S BODY SHOP', null, '#f4f2ec', '#1f3350'], 'f-310': ['EUREKA REFORMED CHURCH'], 'f-418': ['EUREKA FIRE DEPT.', null, null, '#a31d1d'],
   'market-107-108': ['EUREKA PLUMBING & HEATING', null, '#f4f2ec', '#1f4a7a'], '2nd-602': ['ST. JOSEPH’S CATHOLIC CHURCH'], 'market-113-b': ['V. F. W.', null, null, '#2b2b2b'], 'main-324-b': ['LES’S STANDARD', 'REPAIR & PARTS', '#f4f2ec', '#1d3f7a'],
   'g-718': ['SENIOR CENTER', null, '#efe9da', '#3a3027'], '7th-613': ['CITY HALL', 'LIBRARY · AMBULANCE', null, '#2c2c2c'], 'g-804': ['EUREKA CHIROPRACTIC CLINIC', null, null, '#2c2c2c'], 'g-709': ['UNITED STATES POST OFFICE', 'EUREKA, SOUTH DAKOTA 57437', null, '#1f2d4d'],
-  'g-707': ['CHAMBER OF COMMERCE', null, '#efe9da', '#24513a'], 'market-229': ['GREAT PLAINS BANK', null, null, '#1f3d36'], 'g-909': ['ZION AMERICAN LUTHERAN CHURCH'], 'g-805': ['LYRIC LANES', 'BOWLING · RESTAURANT', '#1d2b45', '#f5d66b'],
+  'market-229': ['GREAT PLAINS BANK', null, null, '#1f3d36'], 'g-909': ['ZION AMERICAN LUTHERAN CHURCH'], 'g-805': ['LYRIC LANES', 'BOWLING · RESTAURANT', '#1d2b45', '#f5d66b'],
   '8th-702': ['CARLSEN FUNERAL HOME'], 'g-603': ['DAKOTA COUNTRY STORE', null, '#5a3b26', '#f3e6c4'], '7th-712': ['PHARMACY', null, '#f4f2ec', '#0f6a4a'], 'g-503': ['LAKESIDE LUMBER', null, '#f4f2ec', '#1d5a3c'], '7th-719': ['PRIME TIME', 'BAR & RESTAURANT', '#23252a', '#f0b429'],
   '9th-706': ['EUREKA SCHOOL', null, null, '#e9e6dd'], '8th-705': ['NORTHWEST G. F. MUTUAL INSURANCE', null, null, '#2c2c2c'], 'market-240-241': ['KEN’S FOOD FAIR', null, '#b3231f', '#fbf7ec'], '8th-802': ['FIRST BAPTIST CHURCH'], 'j-200': ['EUREKA COMMUNITY HEALTH SERVICES', null, null, '#1f3d66'],
   'j-1708': ['EUREKA PIONEER MUSEUM', null, '#5a3b26', '#f3e6c4'], '8th-808': ['UNITED METHODIST CHURCH'], 'market-220': ['PREMIER EQUIPMENT', null, '#f4f2ec', '#a31d1d'], '7th-813': ['KARY’S 66', 'TIRE SERVICE', '#f4f2ec', '#b3231f'], '10th-818': ['ST. PAUL’S UNITED CHURCH OF CHRIST'],

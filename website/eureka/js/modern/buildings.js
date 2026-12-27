@@ -48,7 +48,7 @@ export class ModernBuilder {
 
   look({ b, rnd, hand, k, main }) {
     const given = b.parts.map((p) => p.wall).find(Boolean), steel = PLAIN.has(k), l = { trim: VINYL, base: CEMENT };
-    let wall = hand.wall || KEPT[b.id], color = hand.color;
+    const [kept, paint] = [KEPT[b.id]].flat(); let wall = hand.wall || kept, color = hand.color || paint;
     if (!wall) {
       if (given === 'brick') wall = 'brick'; else if (given === 'concrete') wall = 'block'; else if (given === 'iron') wall = 'ribbed';
       else if (steel) wall = 'ribbed';
