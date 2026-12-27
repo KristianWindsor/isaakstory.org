@@ -2,6 +2,7 @@
 tree: c46
 dates: c. 1751–1835
 aliases: Andreas Isaac; Андрис Исаак
+novel: the-year-of-the-locust; frozen-ghosts; the-tsars-manifesto; kolonne; the-capping
 facts:
   Born: c. 1751 · Berlin, Prussia
   Died: September 20, 1835 · Kulm, Bessarabia

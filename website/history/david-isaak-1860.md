@@ -1,6 +1,7 @@
 ---
 tree: c207
 eureka: david
+novel: it-has-been-decided; the-crossing; wide-open-spaces; the-quiet-son; in-this-place-we-do-not-want-to-die; the-hardware-store; the-golden-wedding; the-beloved-journeys; the-corporal
 facts:
   Spouse: Hanna Hetzler
   Children: 5

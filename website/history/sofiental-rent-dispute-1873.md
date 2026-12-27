@@ -1,6 +1,7 @@
 ---
 kind: event
 dates: 1873
+novel: it-has-been-decided
 facts:
   Place: Sofiental and Akkerman, Bessarabia
   Parties: The tenants of Sofiental and the holder of their lease

@@ -2,6 +2,7 @@
 kind: business
 aliases: Farmers and Merchants State Bank; Farmers & Merchants Bank; F&M Bank
 dates: 1907–1930
+eureka: 1913/market-112; 1921/market-113-b; 2020/market-113-b
 facts:
   Founded: 1907
   Closed: December 1930

@@ -4,7 +4,7 @@
 
 ![Pabianice Castle, 1814](/img/photos/1814-pabianice-castle.jpg)
 
-*Pabianice Castle, Duchy of Warsaw, 1814.* 
+*[Pabianice](/history/pabianice) Castle, Duchy of Warsaw, 1814.* 
 
 Digital reconstruction based on an [1869 archival photograph](https://www.pabjanice.pl/ten-murek/).
 
@@ -12,7 +12,9 @@ Digital reconstruction based on an [1869 archival photograph](https://www.pabjan
 
 ![Eureka Wheat Market](/img/photos/1892-eureka-wheat-market.jpg)
 
-*Wheat Market, Eureka, South Dakota, 1892.*
+*[Wheat Market](/history/eureka-south-dakota#the-wheat-market), Eureka, South Dakota, 1892.*
+
+See [the same view in 3D](/eureka/#1893/photo/wheat).
 
 Source: Eureka Pioneer Museum Collection, no. 768
 
@@ -20,9 +22,11 @@ Source: Eureka Pioneer Museum Collection, no. 768
 
 ![The Eureka Hardware Store, 1892](/img/photos/1892-eureka-hardware-store.jpg)
 
-*The Hardware Store, Eureka, South Dakota, 1892.*
+*[The Hardware Store](/history/mewing-isaak-hardware), Eureka, South Dakota, 1892.*
 
-The oldest building in Eureka, it was first run by David Isaak and Charles Mewing, then passed to David's sons Albert and Ed. Albert's daughter, Edith Allegra, grew up within these walls.
+The oldest building in Eureka, it was first run by [David Isaak](/history/david-isaak-1860) and [Charles Mewing](/history/charles-mewing), then passed to David's sons Albert and Ed. Albert's daughter, Edith Allegra, grew up within these walls.
+
+See [the same view in 3D](/eureka/#1893/photo/hardware).
 
 Source: Eureka Pioneer Museum Collection, no. 70
 
@@ -30,9 +34,9 @@ Source: Eureka Pioneer Museum Collection, no. 70
 
 ![Eureka Postcard](/img/photos/1900s-eureka-duck-hunt.jpg)
 
-*Isaak's 5&10¢ Store, Eureka, South Dakota, early 1900s.*
+*[Isaak's 5&10¢ Store](/history/mewing-isaak-hardware#the-variety-store), Eureka, South Dakota, early 1900s.*
 
-A photo postcard showing two men with their duck hunt. Isaak's 5&10¢ Store is visible behind them on the left.
+A photo postcard showing two men with their duck hunt. Isaak's 5&10¢ Store is visible behind them on the left. See [the same view in 3D](/eureka/#1921/photo/hunters).
 
 Source: [Facebook](https://www.facebook.com/groups/1666202603460170/permalink/2359951750751915/)
 
@@ -42,7 +46,7 @@ Source: [Facebook](https://www.facebook.com/groups/1666202603460170/permalink/23
 
 *The Eureka City Band, Eureka, South Dakota, 1922.*
 
-Albert and his cousins Otto, Walther, Edwin, and Hank all played in the Eureka City Band.
+[Albert](/family-tree/#person/c210) and his cousins Otto, Walther, Edwin, and Hank all played in the Eureka City Band.
 
 Back Row: Ted Keim, Otto Isaak, George Kelle, F. Schenzenbach, Reinhardt Harr, John P. Kiesz, Walther Isaak. Middle Row: Otellia Kiesz, Esther Homeyer, Lillian Kiesz, E.L. Fischer, Henry Isaak, Rose Liefeld, Maude Gerdes, Ella Schamber, Alice Homeyer. Front Row: Albert Isaak, Lukas Balliet, Herbert Liedle, Jake Kiesz, Emil Schenkenberger, Ervin Siegele, Paul Liefeld, Edwin Isaak, Goat Stuart, -Leader.
 
@@ -52,7 +56,7 @@ Source: Eureka Pioneer Museum Collection, no. 771
 
 ![Edith Allegra Isaak with her Roesch grandparents, 1930](/img/photos/1930-allegra-roesch-grandparents.jpg)
 
-*Allegra with her Roesch grandparents, near Eureka, South Dakota, 1930.*
+*[Allegra](/family-tree/#person/c211) with her [Roesch grandparents](/history/eva-roesch-isaak-1900), near Eureka, South Dakota, 1930.*
 
 Grandma Roesch with little Allegra, Grandpa with a new lamb, and a very nervous mother sheep in the foreground.
 

@@ -6,7 +6,7 @@
       "title": "Mewing & Isaak Hardware", "date": "Early 1890s", "match": "Corner identified",
       "src": "/img/photos/1892-eureka-hardware-store.jpg", "size": [4657, 3865], "credit": "Eureka Pioneer Museum · 70", "source": "photo-store",
       "alt": "The two-storey store with a tall name panel above the windows and the outside staircase on the right.",
-      "text": "At Main and Second, match the two pairs of upstairs windows, then follow the steps up the east wall. The mount credits Henry Straub with building the stair. The worn date above the names could be 1892 or 1893. Someone later wrote “D Isaak” in blue below the man in the doorway and “Mewing” below the one in a bow tie. Faces and colors in the model are imagined.",
+      "text": "At Main and Second, match the two pairs of upstairs windows, then follow the steps up the east wall. The mount credits Henry Straub with building the stair. The worn date above the names could be 1892 or 1893. Someone later wrote “[D Isaak](/family-tree/#person/c207)” in blue below the man in the doorway and “[Mewing](/history/charles-mewing)” below the one in a bow tie. Faces and colors in the model are imagined.",
       "position": [4.7, -14.4, 4.56], "bearing": 316.89, "pitch": -0.51, "roll": -1.02, "fov": 48.16, "center": 0.455, "shift": 0.751,
       "print": [0.052, 0.185, 0.917, 0.766]
     },
@@ -15,7 +15,7 @@
       "title": "Inside the hardware store", "date": "Undated photograph", "match": "Room inferred",
       "src": "/eureka/archive/p26-hardware-interior.jpg", "size": [999, 793], "credit": "Eureka Pioneer Museum · 328", "source": "eureka-views",
       "alt": "A long counter at left, many small drawers, hanging lamps and chairs stacked among the goods at right.",
-      "text": "A blue arrow marks the man in the pale suit as Mewing. “David Isaak” is written below the man behind the counter. Imagine standing just inside the front door, looking toward the alley. The drawers, glass counter, chair, suspended lamps and the group in the aisle come from this photograph. The aisle widths, spacing and camera position are estimates.",
+      "text": "A blue arrow marks the man in the pale suit as [Mewing](/history/charles-mewing). “[David Isaak](/family-tree/#person/c207)” is written below the man behind the counter. Imagine standing just inside the front door, looking toward the alley. The drawers, glass counter, chair, suspended lamps and the group in the aisle come from this photograph. The aisle widths, spacing and camera position are estimates.",
       "position": [-45.45, -57.6, 6.73], "bearing": 0, "pitch": 0, "fov": 74, "shift": 0.47,
       "print": [0.102, 0.174, 0.802, 0.6], "inside": true, "stand": 1.27, "stand_on": "main-310"
     },
@@ -73,7 +73,7 @@
       "title": "Zion Lutheran Church", "date": "Before 1907", "match": "Camera matched to the map",
       "src": "/eureka/archive/p193-first-lutheran.jpg", "size": [1327, 1830], "credit": "Eureka 1887–1937 · p. 193", "source": "jubilee-book",
       "alt": "A wooden church with a tall steeple, an open belfry and pointed windows.",
-      "text": "David Isaak was on the committee that raised money for this church in 1891. Match the open belfry, the small window over the doors and the pointed windows down the side. The wings of 1907–08 haven’t been built yet.",
+      "text": "[David Isaak](/family-tree/#person/c207) was on the committee that raised money for this church in 1891. Match the open belfry, the small window over the doors and the pointed windows down the side. The wings of 1907–08 haven’t been built yet.",
       "position": [-712.0, -22.7, 4.28], "bearing": 154.91, "pitch": 12.6, "roll": 0.45, "fov": 41.92, "center": 0.5, "shift": 0.5
     },
     {

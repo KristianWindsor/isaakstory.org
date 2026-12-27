@@ -1,6 +1,7 @@
 ---
 kind: business
 dates: 1887–early 1900s
+eureka: 1898/market-229; 1893/market-229
 facts:
   Founded: 1887
   Closed: By February 1904
