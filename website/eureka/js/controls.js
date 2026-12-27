@@ -121,9 +121,9 @@ export class Controls extends EventTarget {
 
   /** Step down into the street. */
   land(cx, cy) { const p = cx === undefined ? null : this.under(cx, cy, 900), [x, z] = this.clear(p ? p.x : this.view.x, p ? p.z : this.view.z); this.walkTo(x, z, this.view.yaw); }
-  walkTo(x, z, yaw = this.view.yaw, seconds = 1.5, look = 0, climb = 0) {
+  walkTo(x, z, yaw = this.view.yaw, seconds = 1.5, look = 0) {
     this.stop(); if (this.still) seconds = 0.01;
-    [x, z] = this.clear(x, z); const from = this.pose(), to = { p: [x, this.terrain.height(x, z) + EYE, z], yaw, look }; this.flight = { kind: 'pose', from, to, t: 0, seconds, climb, done: () => { this.view.x = this.goal.x = x; this.view.z = this.goal.z = z; this.view.yaw = this.goal.yaw = yaw; this.look = this.lookGoal = look; } };
+    [x, z] = this.clear(x, z); const from = this.pose(), to = { p: [x, this.terrain.height(x, z) + EYE, z], yaw, look }; this.flight = { kind: 'pose', from, to, t: 0, seconds, done: () => { this.view.x = this.goal.x = x; this.view.z = this.goal.z = z; this.view.yaw = this.goal.yaw = yaw; this.look = this.lookGoal = look; } };
     if (!this.walking) { this.walking = true; this.say('mode', { walking: true }); } this.advance = 0; this.wound = 0;
   }
   /** Take up a place at once, without a flight. The photographs bring the camera there themselves. */
@@ -183,6 +183,6 @@ export class Controls extends EventTarget {
     c.near = this.near = clamp(this.high * 0.05, 0.7, 60); c.updateProjectionMatrix(); c.updateMatrixWorld();
   }
   /** Spot the visitor is looking at, and how wide an area matters there. */
-  focus() { const y = Math.max(this.high, 5), t = Math.max(0.06, -(this.tip ?? 0)), d = Math.min(this.walking ? 190 : 2600, y / Math.tan(t)), yaw = this.heading, p = this.camera.position; return { x: p.x - Math.sin(yaw) * d * (this.walking ? 0.8 : 0.85), z: p.z - Math.cos(yaw) * d * (this.walking ? 0.8 : 0.85), reach: this.walking ? 230 : clamp(Math.hypot(d, y) * 0.62, 190, 2100) }; }
+  focus({ high, tip, heading: yaw, walking } = this) { const y = Math.max(high, 5), t = Math.max(0.06, -(tip ?? 0)), d = Math.min(walking ? 190 : 2600, y / Math.tan(t)), p = this.camera.position; return { x: p.x - Math.sin(yaw) * d * (walking ? 0.8 : 0.85), z: p.z - Math.cos(yaw) * d * (walking ? 0.8 : 0.85), reach: walking ? 230 : clamp(Math.hypot(d, y) * 0.62, 190, 2100) }; }
 }
 export { EYE, LOW, HIGH };

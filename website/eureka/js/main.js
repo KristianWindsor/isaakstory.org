@@ -5,7 +5,7 @@ import { Sky } from './sky.js';
 import { Sun } from './light.js';
 import { Town } from './town.js';
 import { Site } from './buildings.js';
-import { centroid, clamp } from './kit.js';
+import { centroid, clamp, lerp } from './kit.js';
 import { Season } from './season.js';
 import { Controls } from './controls.js';
 import { Life } from './life.js';
@@ -116,19 +116,28 @@ async function start() {
   const compact = () => innerWidth <= 700 && !(innerHeight <= 600 && innerWidth > innerHeight);
 
   // Keep the subject centred in the visible part of the view, including on phones.
+  const aside = { x: 0, y: 0 };
   function frame() {
     const box = $($('tour').hidden ? 'panel' : 'tour').getBoundingClientRect();
-    controls.offsetX = box.width && !compact() ? Math.round(box.right / 2) : 0;
-    controls.offsetY = box.height && compact() ? Math.round((box.top + 65 - innerHeight) / 2) : 0;
+    aside.x = box.width && !compact() ? Math.round(box.right / 2) : 0;
+    aside.y = box.height && compact() ? Math.round((box.top + 65 - innerHeight) / 2) : 0;
+  }
+  // The view slides over when a card comes or goes.
+  function slide(ease) {
+    const step = (a, b) => Math.abs(b - a) < .5 ? b : lerp(a, b, ease);
+    controls.offsetX = step(controls.offsetX, aside.x);
+    controls.offsetY = step(controls.offsetY, aside.y);
     if (!finder.active) camera.setViewOffset(innerWidth, innerHeight, -controls.offsetX, -controls.offsetY, innerWidth, innerHeight);
     markers.last = '';
   }
   function usual() {
     camera.fov = usualLens();
-    frame();
+    slide(0);
   }
   function resize() {
     renderer?.setSize(innerWidth, innerHeight, false);
+    frame();
+    slide(1);
     usual();
     finder.resize();
   }
@@ -493,11 +502,13 @@ async function start() {
     tour: stops, sources, controls, album, finder, compact, say: hint,
     year: () => shown.year,
     label: year => index.surveys.find(s => s.year === year).label,
-    show: year => show(year).catch(error => {
+    // The last frame stays up while the town changes behind it, until the tour moves on.
+    show: year => show(year, () => finder.hold()).catch(error => {
       mark(shown.year);
       $('status').hidden = true;
       throw error;
     }),
+    fetch: year => { load(year).catch(() => {}); },
     clear() {
       riding.leave();
       if (controls.map) map(false);
@@ -512,6 +523,7 @@ async function start() {
     last = now;
     // The visitor's own controls keep working while the camera is handed back.
     if (!album.dialog.open) riding.update(dt, shown.life, guide.page);
+    if (controls.offsetX !== aside.x || controls.offsetY !== aside.y) slide(controls.still ? 1 : 1 - Math.exp(-dt * 8));
     finder.update(dt);
     tour.update();
     if (controls.map && !finder.active) {
@@ -529,7 +541,7 @@ async function start() {
       finder.stage(shown.life);
       if (tour.quiet) shown.life.moving.visible = false;
       ground.u.uAlt.value = high;
-      const f = finder.view ? { x: finder.view.position[0], z: finder.view.position[1], reach: 500 } : controls.focus();
+      const f = finder.focus();
       sun.follow(f.x, f.z, f.reach);
       finder.paint();
     }
