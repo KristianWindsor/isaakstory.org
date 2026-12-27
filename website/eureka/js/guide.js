@@ -56,6 +56,7 @@ function plan(b, measured) {
     if (b.built) row('Built', b.built);
     return table;
   }
+  row('Main section', 'About ' + w + ' × ' + d + ' ft');
   if (main.storeys && !b.tower) row('Storeys', String(main.storeys).replace('.5', '½'));
   if (main.height && !b.note) row('Marked height', main.height + ' ft');
   if (b.tower && !b.note) row('Tower top', b.tower.top + ' ft');
@@ -94,7 +95,7 @@ export class Guide {
     this.list = this.places.map(place => {
       const building = survey.buildings.find(b => b.id === place.buildings?.[this.year]);
       const present = !!building || !!place.always?.includes(this.year);
-      const water = place.id === 'water' && survey.features.find(f => ['watertower', 'steel_watertower', 'reservoir'].includes(f.type));
+      const water = place.id === 'water' && ['steel_watertower', 'watertower', 'reservoir'].map(type => survey.features.find(f => f.type === type)).find(Boolean);
       const [x, z] = water ? water.at : place.spots?.[this.year] || place.spot;
       const top = water?.tank ? water.tower + water.tank[1] : water ? water.height || 7 : 0;
       const radius = water ? (water.across || water.tank[0]) / 2 : 0;
@@ -191,7 +192,7 @@ export class Guide {
         if (group.length) results.append(section(kind === 'family' ? 'Isaak family' : 'Around town'));
         for (const t of group) {
           const { place, building, present } = t;
-          const when = Object.keys(place.buildings || {}).join(', ');
+          const when = Object.keys(place.buildings || {}).filter(y => y < 2020).join(', ');
           const site = this.measured && place.today ? titleCase(place.today) : place.where;
           const detail = present ? (building?.address || site) : 'See ' + (when || place.always.join(', '));
           add(t, t.pin, (place.certainty ? titleCase(place.certainty) + ' · ' : '') + detail);
@@ -266,6 +267,7 @@ export class Guide {
       const [old] = b.match_1921 || [];
       if (old && !place) {
         d.append(p(old[0] !== b.id ? 'It loosely fits an outline on the 1921 map. It could be the same building, altered.'
+          : old[1] < .7 ? 'Two outlines on the 1921 map together fit its front, so it may be the same building.'
           : 'It closely fits an outline on the 1921 map, so it may be the same building.'),
         button('See it in 1921', () => this.chooseYear(1921), 'inline'));
       }

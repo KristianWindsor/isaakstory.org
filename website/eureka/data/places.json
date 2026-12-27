@@ -44,7 +44,7 @@
       "sources": ["deeds", "census-1900-david", "herreid", "david-sketch", "dossier"]
     },
     {
-      "id": "gottlieb", "kind": "family", "pin": "Gottlieb & Louise Isaak", "pins": { "2020": "Gottlieb & Louise’s lot" }, "title": "Gottlieb and Louise Isaak’s house", "spot": [-480, 438], "always": [2020], "certainty": "probable",
+      "id": "gottlieb", "kind": "family", "pin": "Gottlieb & Louise Isaak", "pins": { "2020": "Gottlieb & Louise’s lot?" }, "title": "Gottlieb and Louise Isaak’s house", "spot": [-480, 438], "always": [2020], "certainty": "probable",
       "where": "408 Pfeffer Street", "today": "south side of the line of H Avenue, just west of 9th Street",
       "buildings": { "1898": "pfeffer-408", "1904": "pfeffer-408", "1913": "pfeffer-408", "1921": "pfeffer-408" },
       "story": [
@@ -98,7 +98,7 @@
     },
     {
       "id": "elevator", "kind": "family", "pin": "Solomon Isaak elevator", "pins": { "2020": "Solomon’s elevator?" }, "title": "Solomon Isaak’s grain elevator", "spot": [499, -310], "certainty": "documented",
-      "where": "beside the railway, north of Main Street",
+      "where": "beside the railway, north of Main Street", "today": "south side of F Avenue, just east of 7th Street",
       "buildings": { "1913": "f4-elevator-1", "1921": "f4-elevator-1", "2020": "f4-elevator-1" },
       "story": [
         "Solomon, David’s brother, bought and sold grain. The 1913 fire map names this elevator for him, says it was built in 1910 and gives its capacity as 20,000 bushels. The bin walls were built up of planks laid flat."
@@ -114,7 +114,7 @@
       "sources": ["map-1913", "solomon-sketch", "life-1937", "dossier"]
     },
     {
-      "id": "feed", "kind": "family", "pin": "Flour & feed store", "pins": { "1921": "Farm implements", "2020": "Old feed store" }, "title": "Flour and feed on Market Street", "spot": [430, 123], "certainty": "possible",
+      "id": "feed", "kind": "family", "pin": "Flour & feed store", "pins": { "1921": "Farm implements", "2020": "Old feed store?" }, "title": "Flour and feed on Market Street", "spot": [430, 123], "certainty": "possible",
       "where": "Market Street, south of Main", "today": "east side of 7th Street, south of G Avenue",
       "buildings": { "1893": "market-203", "1898": "market-203", "1904": "market-203-204", "1913": "market-203-204", "1921": "market-203-204", "2020": "market-203-204" },
       "story": [
@@ -152,7 +152,7 @@
     {
       "id": "wheat", "kind": "town", "pin": "Wheat market", "title": "The wheat market", "spot": [268, -470], "always": [1893, 1898, 1904],
       "spots": { "1893": [565, 242], "2020": [565, 242] },
-      "where": "Market Street and the railway grounds",
+      "where": "Market Street and the railway grounds", "today": "7th Street and the open ground to its east, south of G Avenue",
       "story": [
         "After harvest this street filled with wagons. Farmers came from as far as 60 or 65 miles northwest, two days on the road, because Eureka was the end of the railway. Buyers climbed onto the wagons to look at the wheat and bid for it.",
         "Between September and December 1899, 999 railway cars of wheat left Eureka, and that was a poor year."
@@ -168,7 +168,7 @@
     },
     {
       "id": "fire", "kind": "town", "pin": "Fire of July 1898", "pins": { "1893": "Three granaries" }, "title": "Three granaries burn", "spot": [165, -650], "always": [1893, 1898],
-      "where": "Market Street, at First Avenue",
+      "where": "Market Street, at First Avenue", "today": "west side of 7th Street, just south of E Avenue",
       "story": ["On 5 July 1898 fire destroyed three grain warehouses here. The surveyor who came that October wrote it on the map."],
       "years": {
         "1893": "Three granaries stand here, belonging to M. T. Lightner, E. Bach and F. W. Wilson. The 1898 note doesn’t name the ones that burned.",
@@ -180,7 +180,7 @@
     },
     {
       "id": "depot", "kind": "town", "pin": "Depot", "title": "The railway depot", "spot": [490, -508],
-      "where": "beside the track, north of McPherson Street",
+      "where": "beside the track, north of McPherson Street", "today": "north of F Avenue, between 7th and 6th Streets",
       "buildings": { "1893": "f3-depot-1", "1898": "f3-depot-1", "1904": "f3-depot-1", "1913": "f3-depot-1", "1921": "f3-depot-1" },
       "story": ["The city’s history dates the first train to 27 July 1887. The Chicago, Milwaukee & St. Paul brought settlers, lumber and coal in and carried wheat out. Eureka stayed the end of the line until 1902."],
       "model": "The station view on p. 257 of Eureka 1887–1937 shows the deep eaves and light caps over two pairs of windows. The book dates the arrival to 13 November 1892. South Dakota History (2021, p. 261) dates the same photograph to 1898. The date remains uncertain. Paint colors and the train are illustrative.",
@@ -190,7 +190,7 @@
     },
     {
       "id": "mill", "kind": "town", "pin": "Flour mill", "pins": { "2020": "Flour mill site" }, "title": "Eureka Roller Mills", "spot": [470, 966],
-      "where": "south end of Market Street",
+      "where": "south end of Market Street", "today": "southeast corner of J Avenue and 7th Street",
       "buildings": { "1893": "highway-538", "1898": "highway-538", "1904": "highway-538", "1913": "highway-538", "1921": "highway-538", "2020": "7th-901" },
       "story": ["A steam engine drove the machinery. The 1898 map gives the mill a capacity of 100 barrels a day. In 1893 it burned coal and straw. By 1898 the surveyor drew a pile of manure ten feet high beside the mill and marked it as fuel."],
       "years": {
@@ -205,7 +205,7 @@
     },
     {
       "id": "livery", "kind": "town", "pin": "Livery stable", "pins": { "2020": "Livery stable site" }, "title": "The big livery stable", "spot": [-58, 121],
-      "where": "412–413 Main Street",
+      "where": "412–413 Main Street", "today": "southwest corner of G Avenue and 8th Street",
       "buildings": { "1893": "main-412-413", "1898": "main-412-413", "1904": "main-412-413", "1913": "main-412-413", "2020": "8th-702" },
       "story": ["One of the largest buildings on the 1898 map was for horses. It measured 49 by 141 feet and stood across the street from the Isaak store. A livery stable boarded teams and hired out horses and buggies."],
       "years": { "1921": "The stable is gone. Look for garages and an auto repair shop instead.", "2020": "The stable is gone. A funeral home stands on the corner." },
@@ -213,7 +213,7 @@
     },
     {
       "id": "school", "kind": "town", "pin": "Public school", "pins": { "2020": "Eureka School" }, "title": "The public school", "spot": [-445, 262],
-      "where": "Pfeffer Street, between Third and Fourth",
+      "where": "Pfeffer Street, between Third and Fourth", "today": "west side of 9th Street, between G and H Avenues",
       "buildings": { "1898": "pfeffer-403-c", "1904": "pfeffer-403-c", "1913": "pfeffer-403-b", "1921": "pfeffer-403-b", "2020": "9th-706" },
       "story": ["Children went to school in a cluster of small wooden buildings, across the street from Gottlieb Isaak and a few steps from David’s house. By 1913 there was a brick school with steam heat and a 70-foot tower."],
       "years": { "2020": "The present school covers the site. The state’s survey of 2014 dates its gymnasium to 1955 and its main part to 1965." },
@@ -221,7 +221,7 @@
     },
     {
       "id": "water", "kind": "town", "pin": "Water works", "pins": { "2020": "Water tower" }, "title": "Water for fires", "spot": [-635, -50], "always": [1898, 1904, 1913, 1921, 2020],
-      "where": "Main Street, at Fourth",
+      "where": "Main Street, at Fourth", "today": "north side of G Avenue, just east of 10th Street",
       "story": ["In 1893 the surveyor found no water supply at all, in a town of wood. By 1898 a windmill pumped a well into a tank on a 70-foot tower, and pipes under the streets fed eight hydrants."],
       "years": {
         "1893": "No water works yet, and the survey didn’t reach this block.",
@@ -233,7 +233,7 @@
     },
     {
       "id": "hotel", "kind": "town", "pin": "Knickerbocker Hotel", "pins": { "1921": "Hotel", "2020": "Hotel site" }, "title": "The Knickerbocker Hotel", "spot": [310, -76],
-      "where": "Main Street, at Market",
+      "where": "Main Street, at Market", "today": "northwest corner of G Avenue and 7th Street",
       "buildings": { "1893": "main-320-321", "1898": "main-320-321", "1904": "main-320-321", "1913": "main-320-321", "1921": "main-320-321", "2020": "7th-614" },
       "story": ["The first four surveys name the Knickerbocker at Main and Market. By 1913 it had steam heat."],
       "years": { "1921": "The map marks a hotel with a shop for auto supplies. It does not give the hotel’s name.", "2020": "The hotel is gone. A commercial building covers the corner." },
@@ -242,7 +242,7 @@
     },
     {
       "id": "light", "kind": "town", "pin": "Electric light plant", "pins": { "2020": "Old power house?" }, "title": "Electric light", "spot": [298, 1313],
-      "where": "Market Street in 1913, Main Street East in 1921",
+      "where": "Market Street in 1913, Main Street East in 1921", "today": "north side of G Avenue, east of 6th Street (the plant of 1913 was on 7th Street, north of K Avenue)",
       "buildings": { "1913": "market-16", "1921": "main-e-401", "2020": "main-e-401" },
       "story": ["By December 1913 the old creamery site at the south end of Market held an electric light plant with two gas-engine generators. The map notes that men were on duty at all hours. The streets still had no public lights."],
       "years": { "1921": "The Eureka Light & Power Co. now makes the town’s electricity on Main Street, east of the tracks.", "2020": "A building with the outline of the 1921 power house stands on the spot, next to the substation. It could be the same one." },
@@ -250,7 +250,7 @@
     },
     {
       "id": "college", "kind": "town", "pin": "Lutheran College", "pins": { "2020": "College president’s house" }, "title": "Eureka Lutheran College", "spot": [1268, -1140],
-      "where": "east of the railway, on the north edge of town",
+      "where": "east of the railway, on the north edge of town", "today": "east of 4th Street, north of E Avenue",
       "buildings": { "1913": "g2-school-1", "1921": "g2-school-1", "2020": "house-1555e-1196n" },
       "story": ["The 1913 map puts the college in a separate inset. Look for the long three-storey building with a dining room and kitchen. In 1933 Eureka Lutheran College merged with St. Paul-Luther in Minnesota."],
       "model": "The postcard shows two full floors above a raised basement, with dormers lighting the third level. We carry the west porches back from the later plan. Eureka 1887–1937 (p. 241) reports 1,500 trees planted in 1912. The model shows a sample, with spacing and growth estimated.",
