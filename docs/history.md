@@ -1,6 +1,6 @@
 # Writing for the encyclopedia
 
-Each Markdown file in [website/history](../website/history/) is an article. `website/history/david-isaak-1860.md` appears at `/history/david-isaak-1860`, in the index and its search, and in the previews that other pages read. There is no list to update. Merging a file into `main` publishes it, so keep drafts and notes outside `website/`.
+Each Markdown file in [website/history](../website/history/) is an article. `website/history/david-isaak-1860.md` appears at `/history/david-isaak-1860`, in the index and its search, and wherever [the rest of the site](#links-from-the-rest-of-the-site) links to it. There is no list to update. Merging a file into `main` publishes it, so keep drafts and notes outside `website/`.
 
 ```markdown
 # David Isaak
@@ -51,13 +51,36 @@ facts:
 | `dates` | Short dates shown beside the title, such as `1884–1911` |
 | `facts` | Labels and values, indented by two spaces. Values can have links and citations |
 | `tree` | The person's ID in the [family tree](family-tree.md). It supplies `kind`, dates, birth, death and other names, so leave those out unless the article differs |
-| `eureka` | The subject's place ID in the [3D town](eureka.md), with an optional year: `store` or `1893/store`. Use `town` for Eureka itself |
-| `borders` | The subject's place ID on the [border map](borders.md), such as `kulm` or `1835/kulm` |
+| `eureka` | The subject's place ID in the [3D town](eureka.md), with an optional year: `store` or `1893/store`. A building without a place ID goes by its survey and number there, as in `1898/market-229; 1893/market-229`. The article's own link opens the first. Use `town` for Eureka itself |
+| `borders` | The ID of the place or city on the [border map](borders.md), such as `kulm` or `1835/kulm`. It supplies `kind` too |
+| `novel` | The [chapters](novel.md) that draw on the subject, by filename without the number: `the-hardware-store; the-golden-wedding` |
 | `formerly` | Old slugs that should redirect here |
 
-`tree`, `eureka` and `borders` also add a link to that page. Each record belongs to one article. Mention it from others with an ordinary link such as `[the store](/eureka/#1893/store)`.
+`tree`, `eureka`, `borders` and `novel` link both ways: from the article to that page, and from the person, building, place or chapter to the article. Each record belongs to one article, except that a chapter can have many. Mention a record from other articles with an ordinary link such as `[the store](/eureka/#1893/store)` or `[Solomon](/family-tree/#person/c220)`.
 
-Link to a person on the tree with `/family-tree/#person/c207`. In return, the person’s panel on the tree and the place’s panel on the border map link to the article.
+To find a building's number, open it in the town and copy it from the address.
+
+## Links from the rest of the site
+
+The family tree, the 3D town and the border map find articles by themselves. When a visitor opens a person, place or building, [links.js](../website/history/links.js) looks for a published article with that ID and adds a link such as “Read the article on David Isaak.” So a new article needs no change to those pages.
+
+Some of their texts can hold links as well:
+
+| File | Fields |
+|---|---|
+| [family.json](../website/family-tree/data/family.json) | `bio`, `note` |
+| [places.json](../website/eureka/data/places.json) | `story`, `years` |
+| [surveys.json](../website/eureka/data/surveys.json) | `text`, `weather` |
+| [tour.json](../website/eureka/data/tour.json), [views.json](../website/eureka/data/views.json) | `text` |
+| [story.json](../website/borders/data/story.json) | `text` of an event, `note` of a place |
+
+Write them as `[words](address)`, on the first mention only and where a reader would want to know more.
+
+- **A person:** `/family-tree/#person/c220`. This opens the tree until the person has an article, then the article.
+- **Anything else:** `/history/kulm-bessarabia`, with `#section` if it helps. The words stay plain text until the article is published.
+- **Something to look at:** `/eureka/#1893/store`, `/eureka/#1898/photo/bank`, `/borders/#1815/kulm`.
+
+Where someone was born or died on the tree, a place written like an article's title becomes a link by itself. The two galleries are ordinary Markdown, so link them only to published articles.
 
 ## Slugs and namesakes
 
@@ -65,7 +88,7 @@ The filename is permanent. Keep it when a birth year is revised, and change `dat
 
 ## Check an article
 
-Run `php scripts/check-articles.php`. It reports broken links and citations, missing pictures, alt text or captions, and unknown or shared records. It also notes references that link only to our copy of a source that's online, or only to a dossier. It doesn't contact other websites. A file that isn't a complete article, for example one without a title or with an unknown key, never appears on the site. The check explains why.
+Run `php scripts/check-articles.php`. It reports broken links and citations, missing pictures, alt text or captions, and unknown or shared records. It checks the links in the texts and galleries above too. It also notes references that link only to our copy of a source that's online, or only to a dossier. It doesn't contact other websites. A file that isn't a complete article, for example one without a title or with an unknown key, never appears on the site. The check explains why.
 
 To read it, run `php -S localhost:8000 -t website website/index.php` and open `localhost:8000/history/`. [Gottlieb Isaak](../website/history/gottlieb-isaak-1834.md) shows most of the format in use.
 
@@ -77,4 +100,4 @@ To read it, run `php -S localhost:8000 -t website website/index.php` and open `l
 {"david-isaak-1860": {"title": "David Isaak", "summary": "…", "kind": "person", "dates": "1860–1917", "tree": "c207"}}
 ```
 
-A page that knows a record can look for the article with that `tree`, `eureka` or `borders` ID. In PHP, `historyPreviews()` in [history.php](../website/lib/history.php) returns the same array. The site builds it on request, so there is no `index.json` file to read or edit.
+`eureka` is a list, such as `["store"]` or `["1898/market-229", "1893/market-229"]`. In JavaScript, use [links.js](../website/history/links.js) to find the article about a record. In PHP, `historyPreviews()` in [history.php](../website/lib/history.php) returns the same array. The site builds it on request, so there is no `index.json` file to read or edit.
