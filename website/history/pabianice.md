@@ -53,7 +53,7 @@ In April 1812 the Second Division of the Saxon army passed through on its way to
 
 Russian troops occupied the duchy in 1813. That November Tsar Alexander I [invited its German colonists](karl-isaak-1796.md#emigration-to-bessarabia) to settle in Bessarabia, with land, a tax exemption and loans. By August 1814 nearly 1,200 families had permission to go, though the Russian authorities counted only 400 that had arrived.[^emigration] Many families left Effingshausen.[^lodz]
 
-A group from the area of Pabianice helped found [Kulm](/borders/#1815/kulm) in 1815. It included the Flegel, Isaak, Hille, Kison and Banko families.[^treichel] For decades afterward the pastor’s clerks wrote “Fabianitz” as the birthplace of people who had come from there. Eleven such entries survive in the index of Kulm’s deaths, more than for any other named place in Poland. [Karl Isaak](karl-isaak-1796.md) is one of them. The oldest is Andreas Krinke, born about 1779.[^kulm]
+A group from the area of Pabianice helped found [Kulm](kulm-bessarabia.md) in 1815. It included the Flegel, Isaak, Hille, Kison and Banko families.[^treichel] For decades afterward the pastor’s clerks wrote “Fabianitz” as the birthplace of people who had come from there. Eleven such entries survive in the index of Kulm’s deaths, more than for any other named place in Poland. [Karl Isaak](karl-isaak-1796.md) is one of them. The oldest is Andreas Krinke, born about 1779.[^kulm]
 
 ## The cotton town
 

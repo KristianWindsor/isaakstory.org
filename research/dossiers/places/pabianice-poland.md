@@ -15,6 +15,7 @@ related_ids:
   - louise-struempske-isaak-1799
   - saxon-marches-through-pabianice-1812
   - changing-borders-1700-2000
+  - kulm-bessarabia
 places:
   - "Pabianice, Łódź Voivodeship, Poland"
   - "Chechło, Rydzyny, Pawlikowice, Starowa Góra, Markówka and Bukowiec"
@@ -149,7 +150,7 @@ On 22 January 1814 (old style) Alexander I allowed German colonists of the Duchy
 
 That bears on the Kulm homeland book, which says its settlers had suffered under their landlords and the Catholic Church.[^homeland] Treat it as what the descendants remembered.
 
-The group from Fabianitz was at the new colony by 1 September 1815. The [Karl dossier](../people/karl-isaak-1796.md#what-the-book-records) follows the dates.
+The group from Fabianitz was at the new colony by 1 September 1815. The [Karl dossier](../people/karl-isaak-1796.md#what-the-book-records) follows the dates, and the [Kulm dossier](kulm-bessarabia.md#a-valley-then-a-hill) the founding.
 
 ## The factory town
 

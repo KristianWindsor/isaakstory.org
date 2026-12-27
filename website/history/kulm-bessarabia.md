@@ -10,7 +10,7 @@ facts:
 ---
 # Kulm, Bessarabia
 
-Kulm was a German Lutheran farming colony in southern Bessarabia, then part of the Russian Empire and now the village of Pidhirne, Ukraine. Settlers from Poland founded it in 1815 on land granted by the Russian Crown. Three generations of the Isaak family lived there, among them [Gottlieb Isaak](gottlieb-isaak-1834.md) and [Louise Schulz](louise-schulz-isaak-1838.md), who were both born in the village. A growing shortage of land pushed many of its young families to rent farms elsewhere, and later to emigrate to the Dakotas.
+Kulm was a German Lutheran farming colony in southern Bessarabia, then part of the Russian Empire and now the village of Pidhirne, Ukraine. Settlers from Poland founded it in 1815 on land granted by the Russian Crown. Three generations of the Isaak family lived there, among them [Karl Isaak](karl-isaak-1796.md), one of its first farmers. His son [Gottlieb](gottlieb-isaak-1834.md) and [Louise Schulz](louise-schulz-isaak-1838.md), Gottlieb’s wife, were both born in the village. A growing shortage of land pushed many of its young families to rent farms elsewhere, and later to emigrate to the Dakotas.
 
 ![Map of the German colonies in Bessarabia, with a block of villages outlined in red along the Kogilnik river](../img/maps/1855-bessarabia-german-colonies.jpg)
 
@@ -18,7 +18,7 @@ Kulm was a German Lutheran farming colony in southern Bessarabia, then part of t
 
 ## Founding
 
-Russia took Bessarabia from the Ottoman Empire in 1812 and invited German farmers living in Poland to settle its southern steppe. It offered them land, ten years without taxes, cash help, freedom of religion and freedom from military service.[^founding] The families who founded Kulm arrived in the fall of 1814 and spent the winter in Moldavian villages. In the spring of 1815, 124 families, 520 people in all, went out to the land assigned to them. They included Isaaks from the area of Pabianice, near Łódź, along with Winters and Schulzes.[^founding]
+Russia took Bessarabia from the Ottoman Empire in 1812 and invited German farmers living in Poland to settle its southern steppe. It offered them land, ten years without taxes, cash help, freedom of religion and freedom from military service.[^founding] The families who founded Kulm arrived in the fall of 1814 and spent the winter in Moldavian villages. In the spring of 1815, 124 families, 520 people in all, went out to the land assigned to them. They included Isaaks from the area of [Pabianice](pabianice.md), near Łódź, along with Winters and Schulzes.[^founding]
 
 They first built in the valley of the Kogilnik river, where the fog and the steep haul up to the fields soon drove them out. A search party found springs all over the hillside, and the village moved up the slope.[^report] The Crown gave each family flour, salt, seed, tools, a cow, a wagon and a pair of oxen.[^report] The place had been called Madar, and for a year it was Paulsberg. Then the government named it Kulm, after the battle of 1813 in which the Russians and their allies defeated a French army.[^founding]
 
@@ -41,7 +41,7 @@ The Crown granted land to the colony as a whole. It belonged to the community pe
 
 There was too little land almost from the start. A government survey of the 1820s found the colony short by the equivalent of 15 farms.[^survey] The grant never grew, while the population nearly tripled by 1875. By then there were fewer than 3 desyatinas (8 acres) for each person, down from more than 8.[^survey][^egunov] Under the colonial statute a farm passed undivided to one son, normally the youngest.[^statute] His brothers had to learn a trade, work for others or look for land outside the colony.
 
-Karl Isaak held farm no. 93 and had at least seven sons.[^farms] Gottlieb and Louise left about 1861 because of what he called “the shortage of land.”[^memoir]
+[Karl Isaak](karl-isaak-1796.md) held farm no. 93 and had at least seven sons.[^farms] Gottlieb and Louise left about 1861 because of what he called “the shortage of land.”[^memoir]
 
 ## Colony and tenant village
 
