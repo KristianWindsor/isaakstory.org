@@ -86,7 +86,7 @@ Plan feet, `poly`, `kind`, `faces` and `coverage` work as they do for the fire m
 - **Surroundings.** `streets` have a paved `width` in feet, and `water`, `grounds` and `trees` come from the photograph and lidar. A tree is east, south, height and crown radius.
 - **Ground.** `terrain` is the ground as it is now, on the zero of `terrain.json`, with a `town` and a `near` grid. Take the `far` grid from `terrain.json`. The shared `town` and `near` grids [need correcting](../research/dossiers/places/eureka-south-dakota.md#cameras-matched-to-the-jubilee-book), so don’t mix them with these.
 
-The aerial photograph in `sheets` is [kept with the sources](../research/sources/dakota/eureka-aerial-photograph-2020.md). Its `px_to_ft` counts four units to each pixel of the file, as the fire-map scans do. `scripts/check-eureka.php` checks the IDs, shapes, heights, records, places and links to 1921.
+The aerial photograph in `sheets` is [kept with the sources](../research/sources/dakota/eureka-aerial-photograph-2020.md). Its `px_to_ft` counts four units to each pixel of the file, as the fire-map scans do. `scripts/check-eureka.php` checks the IDs, shapes, heights, materials, records, places and links to 1921.
 
 ### To put 2020 on the timeline
 
@@ -94,13 +94,14 @@ In a private trial I added the year and swapped in this file’s ground, streets
 
 - Add the year to `surveys.json`, to `sources.json` as `map-2020`, to `LOOKS` in [season.js](../website/eureka/js/season.js) and to `DAYS` in [life.js](../website/eureka/js/life.js). `railway()` in life.js needs a track named `main`, and 2020 has none. Its `trees()` plants its own instead of reading the file’s.
 - Find a photograph of about 2020 for visitors to arrive at. `scripts/check-eureka.php` requires one for each year on the timeline.
-- Let that script accept the year. It has a fixed list of years, looks for every year’s sheets among the fire maps and insists that 2020 is a data file only.
+- Let that script accept the year. It has a fixed list of years, looks for every year’s sheets among the fire maps and insists that 2020 is a data file only. `scripts/check-history.php` expects an article’s link to 2020 to fail.
 - Move the 2020 `places` into `places.json`.
 - Give [town.js](../website/eureka/js/town.js) and [ground.js](../website/eureka/js/ground.js) this file’s terrain, streets and water. They use one terrain and the streets in `town.json` for every year, and draw all streets unpaved.
+- Widen the two fixed limits around the older town. `MASK` in ground.js bounds the painted streets and yards, and leaves out about 140 of the 1,039 buildings and 40% of the street length. The camera’s `box` in [controls.js](../website/eureka/js/controls.js) leaves out about 60 buildings.
 - Teach [buildings.js](../website/eureka/js/buildings.js) the roof fields, colors and modern fronts.
 - Limit the custom shapes in [landmarks.js](../website/eureka/js/landmarks.js) by year. `main-310` would come out as the store of 1892.
 - Add `lying_tank`, `pier` and `steel_watertower` to [works.js](../website/eureka/js/works.js), which skips features it doesn’t know.
-- Correct the labels in [guide.js](../website/eureka/js/guide.js) and [atlas.js](../website/eureka/js/atlas.js). The guide heads every record “Sanborn map” and calls a missing wall “Wood frame”, a missing roof “Shingles” and any given height “Marked height”. The map view credits every year but 1921 to the Library of Congress.
+- Correct the labels in [guide.js](../website/eureka/js/guide.js) and [atlas.js](../website/eureka/js/atlas.js). The guide heads every record “Sanborn map” and calls a missing wall “Wood frame”, a missing roof “Shingles” and any given height “Marked height”. It leaves out the height of any building with a `note`. The map view credits every year but 1921 to the Library of Congress.
 - Serve the aerial photograph through `eurekaPlate()`, the `Dockerfile`, `scripts/check.sh` and the paths in `.github/workflows/build-and-deploy.yml`.
 
 ## Ride physics

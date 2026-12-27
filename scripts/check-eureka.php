@@ -142,19 +142,24 @@ foreach ($modern['records'] as $key => $record) {
     checkEureka(!empty($record['title']) && $linked, "2020 record $key needs a title and a working link");
 }
 $cited = fn(array $thing): bool => !array_diff($thing['records'] ?? [], array_keys($modern['records']));
+$reach = $modern['terrain']['near']['extent'];
 $shape = fn(array $points, int $least): bool => count($points) >= $least
-    && count(array_filter($points, fn($point) => numbers($point, 2))) === count($points);
+    && count(array_filter($points, fn($point) => numbers($point, 2) && max(abs($point[0]), abs($point[1])) <= $reach)) === count($points);
+$materials = ['wall' => ['frame', 'iron', 'brick', 'tile', 'stone', 'concrete', 'adobe'], 'roof' => ['shingle', 'metal', 'composition']];
 foreach ($modern['buildings'] as $b) {
     $id = $b['id'];
     checkEureka(!isset($now[$id]) && !empty($b['use']) && isset($kinds[$b['kind']]) && !empty($b['parts']), "Duplicate, unnamed or unknown 2020 building $id");
     checkEureka($cited($b), "Unknown record for 2020 building $id");
+    checkEureka(!empty($b['records']) || !array_intersect(['address', 'built', 'facade'], array_keys($b)), "2020 building $id needs a record for its details");
     checkEureka($b['kind'] !== 'dwelling' || !isset($b['address']), "2020 house $id must not carry an address");
     if (isset($b['tower'])) {
         checkEureka($shape($b['tower']['poly'], 4) && $b['tower']['top'] > $b['eaves'], "Invalid 2020 cupola for $id");
     }
     $now[$id] = true;
-    foreach ($b['match_1921'] ?? [] as [$old, $score]) {
-        checkEureka(isset($buildings[1921][$old]) && !isset($matched[$old]) && $score >= .55 && $score <= 1, "Invalid or repeated 1921 match $old for $id");
+    foreach ($b['match_1921'] ?? [] as $match) {
+        [$old, $score] = $match;
+        checkEureka(isset($buildings[1921][$old]) && !isset($matched[$old]) && $score >= .55 && $score <= 1
+            && ($match[2] ?? 'main part') === 'main part', "Invalid or repeated 1921 match $old for $id");
         $matched[$old] = $id;
     }
     // A close match (0.70 up) hands over its 1921 ID. Two buildings have theirs on other evidence.
@@ -165,6 +170,9 @@ foreach ($modern['buildings'] as $b) {
         $height = $part['height'] ?? 1;
         checkEureka($shape($part['poly'], 3) && ($part['storeys'] ?? 1) > 0, "Invalid 2020 footprint for $id");
         checkEureka($height > 0 && ($part['top'] ?? $height) >= $height, "Invalid 2020 height for $id");
+        foreach ($materials as $field => $known) {
+            checkEureka(!isset($part[$field]) || (!empty($b['records']) && in_array($part[$field], $known, true)), "Unknown or unsupported 2020 $field for $id");
+        }
         checkEureka(in_array($part['roof_shape'] ?? 'flat', ['flat', 'shed', 'gable', 'hip', 'arch'], true)
             && (!isset($part['ridge']) || (count($part['ridge']) === 2 && $shape($part['ridge'], 2)))
             && ($part['falls'] ?? 0) >= 0 && ($part['falls'] ?? 0) < 360
