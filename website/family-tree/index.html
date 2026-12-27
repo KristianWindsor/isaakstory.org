@@ -23,7 +23,7 @@
     <symbol id="resetView" viewBox="0 0 24 24"><path d="M4 4v6h6M4.5 10a8 8 0 1 1 .7 6"/></symbol>
 </svg>
 <main>
-    <div id="scene" tabindex="0" role="region" aria-label="Interactive family tree. Drag sideways to turn. Use arrows to turn or pan, hold Shift to pan, use plus and minus to zoom, and slash to search.">
+    <div id="scene" tabindex="0" role="region" aria-label="Interactive family tree. Drag sideways to turn. Use arrows to turn or pan, hold Shift to pan, use plus to move toward the focused name and minus to back out, and slash to search.">
         <canvas id="space" aria-hidden="true"></canvas>
         <canvas id="guides" aria-hidden="true"></canvas>
         <canvas id="wood" aria-hidden="true"></canvas>
@@ -59,9 +59,13 @@
         <div id="content"></div>
     </aside>
     <footer>
-        <div class="legend">
-            <span><i class="gold"></i>Allegra’s line</span>
-            <span><i></i>Nearby relatives</span>
+        <div class="legend" data-view="tree">
+            <span class="tree"><i class="gold"></i>Allegra’s line</span>
+            <span class="tree"><i></i>Nearby relatives</span>
+            <span class="family parent"><i></i>Parents</span>
+            <span class="family sibling"><i></i>Siblings</span>
+            <span class="family partner"><i></i>Spouse</span>
+            <span class="family child"><i></i>Children</span>
             <span><i class="dash"></i>Uncertain</span>
         </div>
         <div id="branchBar" role="group" aria-label="Explore family branches">

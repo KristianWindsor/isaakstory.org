@@ -3,7 +3,7 @@ import {
     Scene, ShaderMaterial, Vector3, WebGLRenderer
 } from '../../eureka/vendor/three-0.188.0.min.js';
 import {barkTexture} from './bark.js';
-import {turn, distance, eyeHeight} from './layout.js';
+import {turn,twigWidth,leafRange} from './layout.js';
 
 // Build one indexed surface per material per generation, rather than
 // submitting thousands of separate twig and leaf objects on every orbit.
@@ -29,7 +29,7 @@ function roundEnds(part) {
 }
 
 function timber(parts) {
-    const positions=[], grain=[], axes=[], indices=[], seams=[], groups=[], slots=[];
+    const positions=[], grain=[], axes=[], indices=[], seams=[], groups=[], slots=[], cores=[], twigs=[];
     for (const [index,part] of parts.entries()) {
         const {trunk,main,owner} = part;
         const first=indices.length;
@@ -60,6 +60,8 @@ function timber(parts) {
                 positions.push(p.x,p.y,p.z);
                 axes.push(tangent.x,tangent.y,tangent.z);
                 slots.push(owner?.slot || 0);
+                cores.push(center.x,center.y,center.z);
+                twigs.push(base<twigWidth ? 1 : 0);
                 grain.push(repeats*(j/sides+0.048*t)+seed, distance/156+seed,main ? 1 : 0);
                 if (i && j) {
                     const b=start+j, a=b-sides-1;
@@ -71,6 +73,8 @@ function timber(parts) {
     }
     const geometry=new BufferGeometry();
     geometry.setAttribute('slot',new Float32BufferAttribute(slots,1));
+    geometry.setAttribute('core',new Float32BufferAttribute(cores,3));
+    geometry.setAttribute('twig',new Float32BufferAttribute(twigs,1));
     geometry.setAttribute('position',new Float32BufferAttribute(positions,3));
     geometry.setAttribute('grain',new Float32BufferAttribute(grain,3));
     geometry.setAttribute('axis',new Float32BufferAttribute(axes,3));
@@ -87,7 +91,7 @@ function timber(parts) {
 }
 
 function foliage(leaves) {
-    const positions=[], colors=[], indices=[], groups=[], slots=[];
+    const positions=[], colors=[], indices=[], groups=[], slots=[], cores=[];
     for (const {center,length,tilt,angle,main,shade,tip,owner} of leaves) {
         const prior=groups.at(-1);
         if (!prior || prior.owner!==owner || indices.length-prior.start>=96) {
@@ -106,6 +110,7 @@ function foliage(leaves) {
             const p=points[i];
             positions.push(p.x,p.y,p.z);
             slots.push(owner.slot);
+            cores.push(base.x,base.y,base.z);
             colors.push(shade,main ? 1 : 0,(i===0 ? 0.45 : i===3 ? 1.25 : 0.92)*(tip ? 1.17 : 1));
         }
         for (const j of [0,4,1,1,4,3,3,4,2,2,4,0]) indices.push(start+j);
@@ -113,6 +118,7 @@ function foliage(leaves) {
     }
     const geometry=new BufferGeometry();
     geometry.setAttribute('slot',new Float32BufferAttribute(slots,1));
+    geometry.setAttribute('core',new Float32BufferAttribute(cores,3));
     geometry.setAttribute('position',new Float32BufferAttribute(positions,3));
     geometry.setAttribute('pigment',new Float32BufferAttribute(colors,3));
     geometry.setIndex(indices);
@@ -120,41 +126,66 @@ function foliage(leaves) {
     return {geometry,groups};
 }
 
-// One texel per piece of the family graph. A zero alpha removes the
-// entire piece in branch view. All rendered fragments remain opaque.
+// One texel per piece of the family graph. A zero alpha removes the entire
+// piece in branch view. A partial one fades it behind the family in question:
+// it sinks to the back of the depth range, so it can never cover a relative.
+// Distances are measured from the eye along the view.
 const lighting=`
     uniform sampler2D tones;
+    uniform float focus,calm;
+    uniform vec2 leafBand;
     attribute float slot;
-    varying vec3 illumination;
-    void frame(vec4 p) {
+    attribute vec3 core;
+    varying vec4 illumination;
+    varying float range;
+    // Shrink a leaf toward its stalk, or a twig toward its own center line.
+    vec3 slim(vec3 pos) {
+        float away=max(0.,-(modelViewMatrix*vec4(core,1.)).z);
+        float size=min(1.,away/${leafRange}.);
+        if (leafBand.y>0.) size*=smoothstep(leafBand.x,leafBand.y,away);
+        return core+(pos-core)*size;
+    }
+    // Leaves and twigs are scenery. They fade furthest around a family.
+    void frame(vec4 p,bool scenery) {
+        range=-p.z;
         vec4 tone=texelFetch(tones,ivec2(int(slot),0),0);
-        illumination=tone.rgb*2.;
+        illumination=vec4(tone.rgb*2.,tone.a*(scenery ? 1.-.86*calm : 1.));
         gl_Position=tone.a==0. ? vec4(2.,2.,2.,1.) : projectionMatrix*p;
+        if (illumination.a<.99) gl_Position.z=gl_Position.w*.99+gl_Position.z*.01;
     }`;
 
-function woodMaterial(tones) {
+function woodMaterial(shared) {
     return new ShaderMaterial({
-        uniforms:{tones:{value:tones},bark:{value:barkTexture()},neon:{value:true}},
+        transparent:true,
+        uniforms:{...shared,bark:{value:barkTexture()}},
         vertexShader:`${lighting}
             attribute vec3 grain,axis;
+            attribute float twig;
             varying vec3 N,T,uvs;
             varying float altitude,depth;
             void main(){
-                vec4 p=modelViewMatrix*vec4(position,1.);
-                frame(p);
+                vec4 p=modelViewMatrix*vec4(twig>.5 ? slim(position) : position,1.);
+                frame(p,twig>.5);
                 altitude=position.y;
-                depth=p.z+${distance}.;
+                depth=p.z+focus;
                 N=normalMatrix*normal;
                 T=normalMatrix*axis;
                 uvs=grain;
             }`,
         fragmentShader:`
-            varying vec3 illumination;
+            varying vec4 illumination;
             uniform sampler2D bark;
             uniform bool neon;
+            uniform vec2 woodBand,haze;
             varying vec3 N,T,uvs;
-            varying float altitude,depth;
+            varying float altitude,depth,range;
             void main(){
+                // Dissolve a limb that is about to brush past the eye instead of
+                // slicing through it. A fine stipple needs no sorting.
+                if (range<woodBand.y) {
+                    float grit=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
+                    if (smoothstep(woodBand.x,woodBand.y,range)<=grit) discard;
+                }
                 vec3 tex=texture2D(bark,uvs.xy).rgb;
                 vec3 n=normalize(N);
                 vec3 t=normalize(T);
@@ -179,23 +210,25 @@ function woodMaterial(tones) {
                     color+=vec3(.14,.07,.015)*uvs.z;
                 }
                 color*=.70+.30*smoothstep(-80.,120.,altitude);
-                color=mix(color,vec3(.036,.085,.145),clamp(-depth/1300.,0.,.55));
-                gl_FragColor=vec4(color*illumination,1.);
+                color=mix(color,vec3(.036,.085,.145),clamp(-depth/haze.x,0.,haze.y));
+                gl_FragColor=vec4(color*illumination.rgb,illumination.a);
             }`
     });
 }
 
-function leafMaterial(tones) {
+function leafMaterial(shared) {
     return new ShaderMaterial({
+        transparent:true,
         side:DoubleSide,
-        uniforms:{tones:{value:tones},neon:{value:true}},
+        uniforms:shared,
         vertexShader:`${lighting}
             attribute vec3 pigment;
             uniform bool neon;
+            uniform vec2 haze;
             varying vec3 tint;
             void main(){
-                vec4 p=modelViewMatrix*vec4(position,1.);
-                frame(p);
+                vec4 p=modelViewMatrix*vec4(slim(position),1.);
+                frame(p,true);
                 vec3 n=normalize(normalMatrix*normal);
                 float face=abs(dot(n,normalize(vec3(-.43,.83,.56))));
                 float shine=pow(face,6.)*pigment.x;
@@ -206,11 +239,12 @@ function leafMaterial(tones) {
                 }
                 base=mix(base,vec3(.85,.52,.19),pigment.y*.7);
                 tint=base*(.3+.72*face)*pigment.z+shine*vec3(.17,.27,.24);
-                tint=mix(tint,vec3(.04,.13,.19),clamp(-(p.z+${distance}.)/1200.,0.,.6));
+                tint=mix(tint,vec3(.04,.13,.19),clamp(-(p.z+focus)/(haze.x*.923),0.,haze.y+.05));
             }`,
         fragmentShader:`
-            varying vec3 tint,illumination;
-            void main(){gl_FragColor=vec4(tint*illumination,1.);}`
+            varying vec3 tint;
+            varying vec4 illumination;
+            void main(){gl_FragColor=vec4(tint*illumination.rgb,illumination.a);}`
     });
 }
 
@@ -233,7 +267,9 @@ export function createModel(canvas,surfaces,lightingData) {
     const camera=new PerspectiveCamera(30,1,100,8000);
     const scene=new Scene();
     const tones=new DataTexture(lightingData,lightingData.length/4,1);
-    const bark=woodMaterial(tones), leaf=leafMaterial(tones);
+    const uniforms={tones:{value:tones},neon:{value:true},focus:{value:1},calm:{value:0},
+        haze:{value:[1,1]},leafBand:{value:[0,0]},woodBand:{value:[0,0]}};
+    const bark=woodMaterial(uniforms), leaf=leafMaterial(uniforms);
     for (const surface of surfaces) {
         const mesh=new Mesh(surface.geometry,surface.leaf ? leaf : bark);
         mesh.userData.level=surface.level;
@@ -244,13 +280,21 @@ export function createModel(canvas,surfaces,lightingData) {
             renderer.setPixelRatio(ratio);
             renderer.setSize(width,height,false);
         },
-        draw({eye,ox,oy,scale,radial},width,height,generation,neon) {
+        draw({eye,yaw,ox,oy,scale,reach,radial,focus,near,clear},width,height,generation,neon,calm=0) {
             tones.needsUpdate=true;
-            bark.uniforms.neon.value=leaf.uniforms.neon.value=neon;
+            uniforms.calm.value=calm;
+            uniforms.neon.value=neon;
+            uniforms.focus.value=focus;
+            // Up close, let the far side of the tree recede sooner.
+            uniforms.haze.value=[1300-650*near,0.55+0.2*near];
+            uniforms.leafBand.value=clear.leaf;
+            uniforms.woodBand.value=clear.wood;
             scene.scale.set(radial,1,radial);
             camera.position.copy(eye).multiply(scene.scale);
-            camera.lookAt(0,eyeHeight,0);
-            camera.fov=2*Math.atan(height/(2*distance*scale))*180/Math.PI;
+            camera.rotation.set(0,yaw,0);
+            camera.near=Math.min(100,reach*0.08);
+            camera.far=reach+3700;
+            camera.fov=2*Math.atan(height/(2*reach*scale))*180/Math.PI;
             camera.setViewOffset(width,height,width/2-ox,height/2-oy,width,height);
             for (const mesh of scene.children) mesh.visible=mesh.userData.level<=generation;
             renderer.render(scene,camera);

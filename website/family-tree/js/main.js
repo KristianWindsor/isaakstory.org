@@ -1,5 +1,7 @@
 import {familyTree, connection, kinship, searchFamily, years} from './family.js';
 import {scene} from './scene.js';
+import {familyCard} from './card.js';
+import {relation} from './kin.js';
 
 const $ = id => document.getElementById(id);
 const panel = $('panel'), content = $('content');
@@ -78,10 +80,15 @@ function openPanel(title) {
     panel.hidden = false;
     document.body.classList.add('open');
     $('panelTitle').textContent = title;
-    $('back').hidden = !history.length;
+    const last = history.at(-1);
+    $('back').hidden = !last;
+    const label = last?.type==='person' ? 'Back to '+last.p.name : last?.type==='tree' ? 'Back to the tree' : 'Back';
+    $('back').setAttribute('aria-label',label);
+    $('back').title = label;
+    view.point(null);
     content.replaceChildren();
     content.scrollTop = 0;
-    $('close').focus({preventScroll:true});
+    if (!last || document.activeElement!==$('back')) $('close').focus({preventScroll:true});
     view.redraw();
 }
 function close() {
@@ -118,15 +125,32 @@ function choose(p) {
         if (p!==first) showPath(first,p);
         return;
     }
+    if (current?.type==='person' && current.p===p) {
+        look('family');
+        return;
+    }
     navigate({type:'person',p});
 }
-function navigate(next,back=false) {
-    if (current && !back) history.push(current);
+// Leaving a panel notes what the tree was showing and from where. Going back
+// brings that view back along with the panel.
+function leave(next) {
+    const spot = {place:view.snapshot(),generation:lastGeneration};
+    if (current) history.push(Object.assign(current,spot));
+    else if (next.type==='person') history.push({type:'tree',...spot});
     current = next;
+}
+function navigate(next,back=false) {
     first = null;
-    if (next.type==='person') profile(next.p);
+    if (back) {
+        if (next.type==='tree') close();
+        else current = next;
+        if (next.generation!==lastGeneration) showThrough(next.generation);
+        view.restore(next.place);
+    } else leave(next);
+    if (next.type==='tree') return;
+    if (next.type==='person') profile(next.p,next.mode,back);
     else if (next.type==='branch') {
-        if (sectionView?.root!==next.p) view.isolate(next.p);
+        if (!back && sectionView?.root!==next.p) view.isolate(next.p);
         directory();
     }
     else if (next.type==='path') showPath(next.a,next.b,true);
@@ -189,11 +213,37 @@ const photos = {
     allegra: ['1930-allegra-roesch-grandparents','Allegra with her Roesch grandparents near Eureka, 1930.']
 };
 
-function profile(p) {
+// Three ways to see the selected person in the tree.
+function show(p,mode) {
+    const highest = mode==='branch' ? tree.generations :
+        Math.max(p.generation,...(mode==='line' ? [] : p.edges.map(s=>s.person.generation)));
+    if (highest>lastGeneration) showThrough(highest);
+    if (mode==='branch') view.isolate(p);
+    else view.focusOn(p,mode==='line');
+}
+function look(mode) {
+    current.mode = mode;
+    for (const b of content.querySelectorAll('.views button')) b.setAttribute('aria-pressed',String(b.dataset.mode===mode));
+    show(current.p,mode);
+}
+
+function profile(p,mode='family',back=false) {
+    const following = content.contains(document.activeElement);
     openPanel('Generation '+p.generation+'  ·  '+p.id.toUpperCase());
     remember(p);
-    if (p.generation>lastGeneration) showThrough(p.generation);
-    view.focusOn(p);
+    if (!back) show(p,mode);
+    const family = familyCard(p,{mode,onChoose:choose,onMode:look,onPoint:view.point});
+    const article = node('div');
+    content.append(node('h2',p.name,'person'),article,family);
+    articles.then(all=>{
+        const [slug,{title}={}] = Object.entries(all).find(([,a])=>a.tree===p.id) || [];
+        if (!slug) return;
+        const a = node('a','Read the article on '+title);
+        a.href = '/history/'+slug;
+        article.append(a);
+    });
+    // Someone moving through the family by keyboard stays in the list.
+    if (following) (family.querySelector('[aria-current]') || family.querySelector('.views button'))?.focus({preventScroll:true});
     if (p.photo) {
         const [file,desc] = photos[p.photo];
         const a = link('', '/img/photos/'+file+'.jpg');
@@ -203,19 +253,6 @@ function profile(p) {
         img.src = a.href;
         a.replaceChildren(img);
         content.append(a,node('small',desc+' Open photograph ↗','caption'));
-    }
-    content.append(node('h2',p.name,'person'));
-    const article = node('div');
-    content.append(article);
-    articles.then(all=>{
-        const [slug,{title}={}] = Object.entries(all).find(([,a])=>a.tree===p.id) || [];
-        if (!slug) return;
-        const a = node('a','Read the article on '+title);
-        a.href = '/history/'+slug;
-        article.append(a);
-    });
-    if (p!==tree.root) {
-        content.append(button('Focus on this branch',()=>isolate(p),'branchAction'));
     }
     for (const [title,date,place] of [['Born',p.born,p.birthplace],['Died',p.died,p.deathplace]]) {
         if (date || place) {
@@ -246,15 +283,6 @@ function profile(p) {
                 edge.status==='possible' ? 'possible' : ''));
         }
     }
-    const siblings = new Set(p.parents.flatMap(q=>q.children));
-    siblings.delete(p);
-    if (siblings.size) {
-        section('Siblings');
-        for (const s of siblings) {
-            const unsure = p.link==='possible' || s.link==='possible';
-            content.append(row(s,unsure ? 'Possible sibling' : context(s),()=>choose(s)));
-        }
-    }
     section('Sources');
     if (/^c\d+[abst]?$/.test(p.id)) content.append(node('p','Richard A. Isaak, Isaak Familytree, March 8, 1952, with later annotations.'));
     for (const key of p.sources || []) {
@@ -268,28 +296,28 @@ function evidence(edge) {
     return edge.status==='possible' ? 'Uncertain' : edge.status==='record' ? 'Record supported' : 'Family chart';
 }
 function showPath(a,b,revisit=false) {
-    if (!revisit) {
-        history.push(current);
-        current = {type:'path',a,b};
-    }
+    if (!revisit) leave({type:'path',a,b});
     first = null;
     openPanel('Family connection');
     const steps = connection(a,b);
     const highest = Math.max(a.generation,b.generation,...(steps || []).map(s=>s.person.generation));
-    if (highest>lastGeneration) showThrough(highest);
+    if (!revisit && highest>lastGeneration) showThrough(highest);
     content.append(node('h2',a.name+' → '+b.name,'person'));
     if (!steps) {
         content.append(node('p','No route between these people has been established.','note'));
-        view.trace([a,b],[]);
+        if (!revisit) view.trace([a,b],[]);
     } else {
         const people=[a,...steps.map(s=>s.person)];
         const edges=steps.map(s=>s.edge);
-        view.trace(people,edges);
+        if (current.turned) people.reverse();
+        if (!revisit) view.trace(people,edges);
         if (a.branch!==b.branch && a!==tree.root && b!==tree.root) {
-            const flip=button('Turn toward '+b.name,()=>{
+            const toward=()=>'Turn toward '+people.at(-1).name;
+            const flip=button(toward(),()=>{
                 people.reverse();
+                current.turned=!current.turned;
                 view.trace(people,edges);
-                flip.textContent='Turn toward '+people.at(-1).name;
+                flip.textContent=toward();
             },'branchAction');
             content.append(flip);
         }
@@ -318,10 +346,13 @@ function guide() {
         node('p','Spin the tree sideways or use the arrows beside the branch name. Names appear as their branches turn toward you. Pale dots mark relatives coming into view.'),
         node('p','Double-click a limb or double-tap a name to focus on that family. Use the family name to browse everyone in the branch, and Whole tree to return.'),
         node('p','Start at the roots. Each dot marks a person. Follow a branch upward to the next generation. Select the count under the title to grow the tree one generation at a time.'),
-        node('p','Pick a name or dot to light the path from Michael Andreas to that person. Zoom for more names, or use Find connection to trace the path between any two people.'),
-        node('p','Use the leaf button to switch between neon blue and natural bark. Drag sideways to turn the tree. Use the turn or pan button to choose what dragging does. Hold Shift for the other mode. Scroll or pinch to zoom. Use the arrow keys to move, + and − to zoom and Home to start over.'));
+        node('p','Scroll or pinch toward a person or fork to move in among the branches. More names appear as they draw apart. Up close, turning goes around the part you moved to. Zoom out to see the whole tree again.'),
+        node('p','Pick a name or dot to move in on that person’s immediate family. The leaves and the rest of the tree fade back, and the color of each name tells parents, siblings, spouse and children apart. The panel lists the same people under the same colors. Choose one to move to their family. With a mouse, point at a name to read the relation and dates, or at someone in the panel to find them in the tree. The back arrow returns to the view you left.'),
+        node('p','In the panel, Ancestors lights the path from Michael Andreas to that person and Descendants sets their branch apart. Use Find connection to trace the path between any two people.'),
+        node('p','Use the leaf button to switch between neon blue and natural bark. Drag sideways to turn the tree. Use the turn or pan button to choose what dragging does. Hold Shift for the other mode. Use the arrow keys to move, + and − to zoom and Home to start over. With a name focused by Tab, + moves toward that person.'));
     section('Reading the lines');
     content.append(node('p','Amber traces Allegra’s branch. Each numbered level represents one generation. Lilac lines join spouses. The highlighted route between two people is mint green.'),
+        node('p','The lists hold the relatives known from the chart and the records, and may be incomplete. Siblings share at least one recorded parent. A dashed outline, a hollow dot or a question mark means that the relationship is uncertain.'),
         node('p','Dashed lines mark uncertain links. Michael Andreas is a single root in this view. The 1952 chart names Johann Michel as Karl’s father. Another account names Andreas as the younger Michel’s father. Their identities and Karl’s parentage remain open questions.','note'),
         node('p','The chart and its handwritten additions supply the branches. A solid link can still rest on the chart alone. Profiles distinguish these links from those supported by other records. A question mark flags an uncertain reading or date.'),
         link('Read the source comparisons','https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/topics/isaak-family-tree.md'));
@@ -334,8 +365,8 @@ function setRotate(on) {
     view.rotate(on);
     $('rotate').setAttribute('aria-pressed',String(on));
     $('pan').setAttribute('aria-pressed',String(!on));
-    $('hint').textContent = on ? 'Drag to turn   ·   Scroll to zoom   ·   Shift + drag to pan' : compact.matches ?
-        'Pinch to zoom · Drag to pan' : 'Drag to pan   ·   Scroll to zoom   ·   Shift + drag to rotate';
+    $('hint').textContent = on ? 'Drag to turn   ·   Scroll to move closer   ·   Shift + drag to pan' : compact.matches ?
+        'Pinch to zoom · Drag to pan' : 'Drag to pan   ·   Scroll to move closer   ·   Shift + drag to rotate';
 }
 function reset() {
     close();
@@ -354,6 +385,7 @@ function showThrough(generation) {
 }
 
 function start(data) {
+    for (const [role,[,color]] of Object.entries(relation)) document.documentElement.style.setProperty('--'+role,color);
     tree = familyTree(data);
     view = scene(tree,choose,isolate,onTurn);
     for (let g=1;g<=tree.generations;g++) {
