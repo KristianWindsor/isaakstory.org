@@ -92,6 +92,15 @@ for file in website/family-tree/{tree.css,js/*.js,data/*.json}; do
     curl --compressed -fsS "$url/${file#website/}" | cmp -s - "$file" || fail "incorrect response for $file"
 done
 
+# The encyclopedia: this site's articles, then its pages with invented ones
+php scripts/check-articles.php
+php scripts/check-history.php
+check_redirect history history/
+[[ $(curl -fsS "$url/history/index.json") == '{'*'}' ]] || fail "/history/index.json isn't served"
+for file in website/history/{history.css,search.js}; do
+    curl -fsS "$url/${file#website/}" | cmp -s - "$file" || fail "incorrect response for $file"
+done
+
 # Each page must hold exactly its file's text, as HTML. The class that
 # marks the drop cap is left out.
 check_page() {
