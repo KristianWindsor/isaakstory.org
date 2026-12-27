@@ -30,9 +30,9 @@ He resigned in April 1913.[^zion] Looking back in 1937, he and Rosa sent “best
 
 ## References
 
-[^memoir]: Henry Reinhardt, [“Reminiscences,”](../../research/sources/dakota/eureka-1887-1937.md#reminiscences) *Eureka 1887–1937*, pp. 249–253.
-[^zion]: A. W. Schumacher, [“Evangelical Lutheran Zion Church,”](../../research/sources/dakota/eureka-1887-1937.md#evangelical-lutheran-zion-church) *Eureka 1887–1937*, pp. 193–197.
+[^memoir]: Henry Reinhardt, “Reminiscences,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), pp. 249–253. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#reminiscences)
+[^zion]: A. W. Schumacher, “Evangelical Lutheran Zion Church,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), pp. 193–197. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#evangelical-lutheran-zion-church)
 [^arthur]: Index of Eureka Lutheran [births](https://odessa3.org/collections/churches/link/eurekab.txt), no. 689, and [deaths](https://odessa3.org/collections/churches/link/eurekad.txt), no. 155, Arthur Reinhardt.
-[^klein]: [“Johannes Klein,”](../../research/sources/dakota/eureka-1887-1937.md#johannes-klein) *Eureka 1887–1937*, p. 162.
+[^klein]: “Johannes Klein,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 162. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#johannes-klein)
 [^school]: [*Die Eureka Post*](https://www.loc.gov/resource/sn99062854/1904-04-27/ed-1/?sp=4), April 27, 1904, p. 4.
 [^college]: [*History of Zion American Lutheran Church*](https://www.odessa3.org/collections/churches/link/zionhist.txt), 1964, and the [Wartburg College Archives](https://knightguides.wartburg.edu/collegearchives/history/eureka).

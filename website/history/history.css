@@ -70,7 +70,14 @@ sup a { padding: .6em .15em; text-decoration: none; }
 sup a:hover { text-decoration: underline; }
 article .references { padding-left: 2.2rem; font-size: .92rem; line-height: 1.6; overflow-wrap: anywhere; }
 .references li { margin-bottom: .5rem; }
-article .references .back { display: inline-block; min-width: 1.6rem; padding: .1rem 0; text-align: center; }
+/* Copies, translations and notes, then the way back: quieter than the citation */
+.references :is(.more, .back) { color: #6d6154; font-size: .87em; }
+.references .more a { color: inherit; text-decoration-color: #b9ab99; white-space: nowrap; }
+article .references .back { padding: .3rem .25rem; font-size: .7em; text-decoration: none; white-space: nowrap; }
+.references :is(.more, .back) a:hover, article .references .back:hover { color: #4a2e10; text-decoration: underline; }
+@media (pointer: coarse) {
+    article .references .back { padding: .5rem .4rem; }
+}
 :is(li, sup):target { background: #f0e4d0; }
 article [id] { scroll-margin-top: 2rem; }
 .mentions { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid #e0d8cf; font-size: .95rem; }

@@ -23,6 +23,6 @@ He was a police judge and justice of the peace, and people called him Judge Harr
 
 ## References
 
-[^sketch]: [“Johann J. Harr,”](../../research/sources/dakota/eureka-1887-1937.md#johann-j-harr) *Eureka 1887–1937*, p. 97, quoting the *Northwest Blade*.
-[^zion]: A. W. Schumacher, [“Evangelical Lutheran Zion Church,”](../../research/sources/dakota/eureka-1887-1937.md#evangelical-lutheran-zion-church) *Eureka 1887–1937*, pp. 193–194.
+[^sketch]: “Johann J. Harr,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 97, quoting the *Northwest Blade*. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#johann-j-harr)
+[^zion]: A. W. Schumacher, “Evangelical Lutheran Zion Church,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), pp. 193–194. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#evangelical-lutheran-zion-church)
 [^grave]: [Johann Jacob Harr](https://www.findagrave.com/memorial/97863316/johann-jacob-harr) on Find a Grave, which gives the year of his death.

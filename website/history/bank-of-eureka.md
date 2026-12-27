@@ -38,12 +38,12 @@ Eureka’s other early bank, the Exchange Bank, was opened by Edgar L. Hopkins w
 
 ## References
 
-[^pfeffer]: [*Eureka 1887–1937*](../../research/sources/dakota/eureka-1887-1937.md#charles-pfeffer), “Charles Pfeffer,” pp. 113–114.
-[^directory]: [Bank directory listings for Eureka](../../research/sources/dakota/eureka-bank-directory-listings-1888-1932.md), 1888–1909.
+[^pfeffer]: “Charles Pfeffer,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), pp. 113–114. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#charles-pfeffer)
+[^directory]: Bank directories, 1888 ([p. 1218](https://archive.org/details/minnesotanorthso63unse/page/n282/mode/1up) and [p. 1219](https://archive.org/details/minnesotanorthso63unse/page/n284/mode/1up)), [1891](https://archive.org/details/bankersdirectory00rand/page/n528/mode/1up), January [1907](https://fraser.stlouisfed.org/files/docs/publications/rmbd/rmbd_190701_07_pennsylvania.pdf#page=89) and January [1909](https://fraser.stlouisfed.org/files/docs/publications/rmbd/rmbd_190901_07_pennsylvania.pdf#page=87). · [Transcriptions](../../research/sources/dakota/eureka-bank-directory-listings-1888-1932.md)
 [^famine]: *Weekly Northwestern Miller*, [February 12, 1892](https://archive.org/details/sim_northwestern-miller_1892-02-12_33_7), letter dated February 2.
-[^bramaier]: [*Eureka 1887–1937*](../../research/sources/dakota/eureka-1887-1937.md#william-bramaier), “William Bramaier,” p. 46.
-[^mayors]: [*Eureka 1887–1937*](../../research/sources/dakota/eureka-1887-1937.md#mayors-of-eureka), p. 16.
+[^bramaier]: “William Bramaier,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 46. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#william-bramaier)
+[^mayors]: “Mayors of Eureka,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 16. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#mayors-of-eureka)
 [^maps]: Sanborn maps of [1893](https://www.loc.gov/item/sanborn08230_001/) and [1898](https://www.loc.gov/item/sanborn08230_002/), 229 Market.
 [^map-1904]: Sanborn map, [February 1904](https://www.loc.gov/item/sanborn08230_003/), 229 Market.
-[^spring-1907]: [*Eureka 1887–1937*](../../research/sources/dakota/eureka-1887-1937.md#history-of-the-city-of-eureka), p. 22. See the [research dossier](../../research/dossiers/topics/eureka-banks-1887-1937.md#where-each-bank-stood).
-[^exchange]: Sanborn maps of [1898](https://www.loc.gov/item/sanborn08230_002/) and [1904](https://www.loc.gov/item/sanborn08230_003/), 117 Market, and the [photograph of the bank](../../research/sources/dakota/img/eureka-1887-1937/p107-exchange-bank.jpg), p. 107.
+[^spring-1907]: “History of the City of Eureka,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 22. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#history-of-the-city-of-eureka) · [Research notes](../../research/dossiers/topics/eureka-banks-1887-1937.md#where-each-bank-stood)
+[^exchange]: Sanborn maps of [1898](https://www.loc.gov/item/sanborn08230_002/) and [1904](https://www.loc.gov/item/sanborn08230_003/), 117 Market, and the [photograph of the bank](../../research/sources/dakota/img/eureka-1887-1937/p107-exchange-bank.jpg) in *Eureka 1887–1937*, p. 107.

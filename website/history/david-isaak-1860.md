@@ -40,19 +40,19 @@ David fell seriously ill about 1912 and never fully recovered. He died suddenly 
 
 ## References
 
-[^birth]: [Kulm parish records](../../research/sources/bessarabia/kulm-parish-records-1824-1885.md), index of births, April 17, 1860.
-[^mosel]: [Passenger list of the *Mosel*](../../research/sources/dakota/mosel-1878-04-13-passenger-manifest.md), New York, April 13, 1878.
-[^hanna]: [“Eureka Woman Dies,”](../../research/sources/dakota/hanna-hetzler-isaak-1861-1944-obituary.md) *Sioux City Journal*, February 13, 1944.
-[^patent]: [Federal land patents](../../research/sources/dakota/federal-land-patents-isaak-schulz-1880-1913.md), homestead certificate 4231, section 33, T99N R59W.
-[^sketch]: [Biographical sketch](../../research/sources/dakota/david-isaak-1860-1917-biographical-sketch.md), *Eureka 1887–1937*, p. 129. The [research dossier](../../research/dossiers/people/david-isaak-1860.md#which-way-to-mercer-county) compares the accounts of the move.
-[^funeral]: [Life of David Isaak](../../research/sources/dakota/david-isaak-1860-1917-obituary.md), read by Rev. L. Seehase at the funeral, December 23, 1917.
-[^store]: [“Isaak’s Variety Store,”](../../research/sources/dakota/eureka-1887-1937.md#isaaks-variety-store) *Eureka 1887–1937*, p. 271.
-[^memoir]: Gottlieb Isaak, [autobiography](../../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md), 1914.
-[^sale]: [Advertisement](../../research/sources/dakota/newspapers/die-eureka-post-1909-10-28.md), *Die Eureka Post*, October 28, 1909.
-[^zion]: A. W. Schumacher, [“Evangelical Lutheran Zion Church,”](../../research/sources/dakota/eureka-1887-1937.md#evangelical-lutheran-zion-church) *Eureka 1887–1937*, pp. 193–194.
+[^birth]: Index of [Bessarabian births, 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt), Odessa Digital Library, “Isaak, David,” Culm, April 17, 1860. · [Parish records](../../research/sources/bessarabia/kulm-parish-records-1824-1885.md)
+[^mosel]: Passenger list of the *Mosel*, New York, April 13, 1878, [no. 238](https://archive.org/details/passengerlistsof0412unit/page/n199/mode/1up). · [Transcription](../../research/sources/dakota/mosel-1878-04-13-passenger-manifest.md)
+[^hanna]: [“Eureka Woman Dies,”](https://www.newspapers.com/article/the-sioux-city-journal-obituary-for-hann/115555953/) *Sioux City Journal*, February 13, 1944, p. 23. · [Transcription](../../research/sources/dakota/hanna-hetzler-isaak-1861-1944-obituary.md)
+[^patent]: [Homestead certificate 4231](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D4989614267130798539), Bureau of Land Management, section 33, T99N R59W. · [Patent register](../../research/sources/dakota/federal-land-patents-isaak-schulz-1880-1913.md)
+[^sketch]: “David Isaak,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 129. · [Transcription](../../research/sources/dakota/david-isaak-1860-1917-biographical-sketch.md) · [Research notes](../../research/dossiers/people/david-isaak-1860.md#which-way-to-mercer-county)
+[^funeral]: [Life of David Isaak](https://www.ancestry.com/search/collections/62188/records/4999509) (subscription required), read by Rev. L. Seehase at the funeral, December 23, 1917. · [Transcription](../../research/sources/dakota/david-isaak-1860-1917-obituary.md)
+[^store]: “Isaak’s Variety Store,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 271. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#isaaks-variety-store)
+[^memoir]: [Autobiography of Gottlieb Isaak](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 1914, translated by Otto Wenzel, 1977. · [Archived copy](../../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)
+[^sale]: [Advertisement](https://www.loc.gov/resource/sn99062854/1909-10-28/ed-1/?sp=2), *Die Eureka Post*, October 28, 1909, p. 2. · [Transcription](../../research/sources/dakota/newspapers/die-eureka-post-1909-10-28.md)
+[^zion]: A. W. Schumacher, “Evangelical Lutheran Zion Church,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), pp. 193–194. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#evangelical-lutheran-zion-church)
 [^organist]: [*History of Zion American Lutheran Church*](https://www.odessa3.org/collections/churches/link/zionhist.txt), 1964, paragraph beginning “Zion honored its organist.”
 [^children]: [Index of Eureka Lutheran deaths](https://odessa3.org/collections/churches/link/eurekad.txt), nos. 55 and 169.
-[^census]: [1910 census, Eureka](../../research/sources/dakota/1910-census-eureka-david-isaak.md), ward 2.
-[^allegra]: Allegra McBirney, [“Grandfather Isaak’s General Store.”](../../research/sources/dakota/grandfather-isaaks-general-store.md)
-[^grave]: The [dossier on the cemetery](../../research/dossiers/places/zion-lutheran-cemetery-eureka.md#the-isaaks-and-their-relatives) gives the evidence for each family grave.
-[^leave]: [*Deutscher Herold*](../../research/sources/dakota/newspapers/deutscher-herold-1918-01-10-eureka-news.md), January 10, 1918.
+[^census]: [1910 census, Eureka](https://archive.org/details/13thcensus1910po1483unit/page/n394/mode/1up), ward 2, sheet 3B. · [Transcription](../../research/sources/dakota/1910-census-eureka-david-isaak.md)
+[^allegra]: Allegra McBirney, [“Grandfather Isaak’s General Store,”](../../research/sources/dakota/grandfather-isaaks-general-store.md) family memoir.
+[^grave]: [David Isaak](https://www.findagrave.com/memorial/75650440/david-isaak) on Find a Grave and the [index of Eureka Lutheran deaths](https://odessa3.org/collections/churches/link/eurekad.txt), no. 376.
+[^leave]: [“McPherson County,”](https://www.loc.gov/resource/sn98069091/1918-01-10/ed-1/?sp=2) *Deutscher Herold*, January 10, 1918, p. 2. · [English translation](../../research/sources/dakota/newspapers/deutscher-herold-1918-01-10-eureka-news.md)
