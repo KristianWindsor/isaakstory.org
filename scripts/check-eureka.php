@@ -30,7 +30,7 @@ $index = townData('surveys');
 $places = townData('places')['places'];
 $sources = townData('sources')['sources'];
 $years = array_column($index['surveys'], 'year');
-checkEureka($years === [1893, 1898, 1904, 1913, 1921, 2020], 'Survey order');
+checkEureka($years === [1893, 1898, 1904, 1913, 1921, 2026], 'Survey order');
 $looks = townData('looks')['buildings'];
 foreach (['town', 'terrain'] as $file) {
     townData($file);
@@ -51,12 +51,12 @@ foreach ($index['surveys'] as $info) {
     checkEureka(!empty($survey['coverage']) && !empty($survey['sheets']), "Missing coverage for $year");
     foreach ($survey['sheets'] as $part) {
         checkEureka(numbers($part['px_to_ft'], 6) && in_array($part['turned'], [0, 90], true), "Invalid $year sheet transform");
-        checkEureka(eurekaPlate($year . '-sheet-' . $part['sheet'] . '.jpg') !== null, "Missing $year sheet");
+        checkEureka(eurekaPlate($part['image'] ?? $year . '-sheet-' . $part['sheet'] . '.jpg') !== null, "Missing $year sheet");
     }
     foreach ($survey['buildings'] as $b) {
         $id = $b['id'];
-        if ($year !== 2020) {
-            $kinds[$b['kind']] = true; // the kinds that 2020 may use too, below
+        if ($year !== 2026) {
+            $kinds[$b['kind']] = true; // the kinds that 2026 may use too, below
         }
         checkEureka(!isset($buildings[$year][$id]) && !empty($b['parts']), "Duplicate or empty $year building $id");
         checkEureka(!isset($b['moved']) || numbers($b['moved'], 2), "Invalid $year shift for $id");
@@ -138,12 +138,12 @@ foreach ($views as $view) {
         checkEureka(numbers($overlook['from'], 3) && numbers($overlook['toward'], 2), "Invalid overlook for $id");
     }
 }
-// The town of 2020 is measured from the air: docs/eureka.md explains its extra fields
-$modern = townData('2020');
-checkEureka($modern['tracks'] === [], 'No railway was left in 2020');
+// The town of 2026 is measured from the air: docs/eureka.md explains its extra fields
+$modern = townData('2026');
+checkEureka($modern['tracks'] === [], 'No railway was left in 2026');
 foreach ($modern['records'] as $key => $record) {
     $linked = isset($record['repo']) ? is_file($record['repo']) : filter_var($record['url'] ?? '', FILTER_VALIDATE_URL);
-    checkEureka(!empty($record['title']) && $linked, "2020 record $key needs a title and a working link");
+    checkEureka(!empty($record['title']) && $linked, "2026 record $key needs a title and a working link");
 }
 $cited = fn(array $thing): bool => !array_diff($thing['records'] ?? [], array_keys($modern['records']));
 $reach = $modern['terrain']['near']['extent'];
@@ -152,12 +152,12 @@ $shape = fn(array $points, int $least): bool => count($points) >= $least
 $materials = ['wall' => ['frame', 'iron', 'brick', 'tile', 'stone', 'concrete', 'adobe'], 'roof' => ['shingle', 'metal', 'composition']];
 foreach ($modern['buildings'] as $b) {
     $id = $b['id'];
-    checkEureka(!isset($now[$id]) && !empty($b['use']) && isset($kinds[$b['kind']]) && !empty($b['parts']), "Duplicate, unnamed or unknown 2020 building $id");
-    checkEureka($cited($b), "Unknown record for 2020 building $id");
-    checkEureka(!empty($b['records']) || !array_intersect(['address', 'built', 'facade'], array_keys($b)), "2020 building $id needs a record for its details");
-    checkEureka($b['kind'] !== 'dwelling' || !isset($b['address']), "2020 house $id must not carry an address");
+    checkEureka(!isset($now[$id]) && !empty($b['use']) && isset($kinds[$b['kind']]) && !empty($b['parts']), "Duplicate, unnamed or unknown 2026 building $id");
+    checkEureka($cited($b), "Unknown record for 2026 building $id");
+    checkEureka(!empty($b['records']) || !array_intersect(['address', 'built', 'facade'], array_keys($b)), "2026 building $id needs a record for its details");
+    checkEureka($b['kind'] !== 'dwelling' || !isset($b['address']), "2026 house $id must not carry an address");
     if (isset($b['tower'])) {
-        checkEureka($shape($b['tower']['poly'], 4) && $b['tower']['top'] > $b['eaves'], "Invalid 2020 cupola for $id");
+        checkEureka($shape($b['tower']['poly'], 4) && $b['tower']['top'] > $b['eaves'], "Invalid 2026 cupola for $id");
     }
     $now[$id] = true;
     foreach ($b['match_1921'] ?? [] as $match) {
@@ -169,65 +169,65 @@ foreach ($modern['buildings'] as $b) {
     // A close match (0.70 up) hands over its 1921 ID. Two buildings have theirs on other evidence.
     [$old, $score] = $b['match_1921'][0] ?? [null, 0];
     $inherits = $score >= .7 || in_array($id, ['f4-elevator-1', 'market-113-b'], true);
-    checkEureka($inherits ? $id === $old : !isset($buildings[1921][$id]), "2020 building $id has the wrong 1921 ID");
+    checkEureka($inherits ? $id === $old : !isset($buildings[1921][$id]), "2026 building $id has the wrong 1921 ID");
     foreach ($b['parts'] as $part) {
         $height = $part['height'] ?? 1;
-        checkEureka($shape($part['poly'], 3) && ($part['storeys'] ?? 1) > 0, "Invalid 2020 footprint for $id");
-        checkEureka($height > 0 && ($part['top'] ?? $height) >= $height, "Invalid 2020 height for $id");
+        checkEureka($shape($part['poly'], 3) && ($part['storeys'] ?? 1) > 0, "Invalid 2026 footprint for $id");
+        checkEureka($height > 0 && ($part['top'] ?? $height) >= $height, "Invalid 2026 height for $id");
         foreach ($materials as $field => $known) {
-            checkEureka(!isset($part[$field]) || (!empty($b['records']) && in_array($part[$field], $known, true)), "Unknown or unsupported 2020 $field for $id");
+            checkEureka(!isset($part[$field]) || (!empty($b['records']) && in_array($part[$field], $known, true)), "Unknown or unsupported 2026 $field for $id");
         }
         checkEureka(in_array($part['roof_shape'] ?? 'flat', ['flat', 'shed', 'gable', 'hip', 'arch'], true)
             && (!isset($part['ridge']) || (count($part['ridge']) === 2 && $shape($part['ridge'], 2)))
             && ($part['falls'] ?? 0) >= 0 && ($part['falls'] ?? 0) < 360
-            && preg_match('/^#[0-9a-f]{6}$/', $part['roof_color'] ?? '#000000'), "Invalid 2020 roof for $id");
+            && preg_match('/^#[0-9a-f]{6}$/', $part['roof_color'] ?? '#000000'), "Invalid 2026 roof for $id");
     }
 }
 foreach ($places as $place) {
-    checkEureka(!empty($place['years'][2020]), "Nothing about {$place['id']} in 2020");
+    checkEureka(!empty($place['years'][2026]), "Nothing about {$place['id']} in 2026");
 }
 // Poles, lights, tanks and towers stand at one point and have a height. A pier has a line.
-$standing = ['tank', 'lying_tank', 'reservoir', 'steel_watertower', 'utility_pole', 'light_mast', 'mast'];
+$standing = ['tank', 'lying_tank', 'reservoir', 'steel_watertower', 'utility_pole', 'light_mast', 'mast', 'flagpole', 'welcome_sign'];
 foreach ($modern['features'] as $feature) {
     $type = $feature['type'];
     checkEureka($type === 'pier' ? $shape($feature['line'], 2) && $feature['width'] > 0
-        : (in_array($type, $standing, true) ? $feature['height'] > 0 : $type === 'street_light') && $shape([$feature['at']], 1), "Invalid 2020 $type");
-    checkEureka($cited($feature) && (!isset($feature['toward']) || ($feature['toward'] >= 0 && $feature['toward'] < 360)), "Unknown record or bearing for a 2020 $type");
+        : (in_array($type, $standing, true) ? $feature['height'] > 0 : $type === 'street_light') && $shape([$feature['at']], 1), "Invalid 2026 $type");
+    checkEureka($cited($feature) && (!isset($feature['toward']) || ($feature['toward'] >= 0 && $feature['toward'] < 360)), "Unknown record or bearing for a 2026 $type");
 }
 foreach ($modern['streets'] as $street) {
     $name = $street['name'];
-    checkEureka($shape($street['line'], 2) && $street['width'] > 0 && in_array($street['surface'], ['asphalt', 'gravel'], true), "Invalid 2020 street $name");
-    checkEureka(in_array($street['curb'] ?? 'both', ['both', 'left', 'right'], true), "Invalid 2020 curb on $name");
+    checkEureka($shape($street['line'], 2) && $street['width'] > 0 && in_array($street['surface'], ['asphalt', 'gravel'], true), "Invalid 2026 street $name");
+    checkEureka(in_array($street['curb'] ?? 'both', ['both', 'left', 'right'], true), "Invalid 2026 curb on $name");
     $length = 0;
     foreach ($street['line'] as $i => [$x, $z]) {
         $length += $i ? hypot($x - $street['line'][$i - 1][0], $z - $street['line'][$i - 1][1]) : 0;
     }
     // Driveways cut the curb between two distances from the start of the line.
     foreach ($street['cuts'] ?? [] as $side => $cuts) {
-        checkEureka(isset($street['curb']) && in_array($side, ['left', 'right'], true), "2020 curb cuts without a curb on $name");
+        checkEureka(isset($street['curb']) && in_array($side, ['left', 'right'], true), "2026 curb cuts without a curb on $name");
         foreach ($cuts as $cut) {
-            checkEureka(numbers($cut, 2) && $cut[0] >= 0 && $cut[0] < $cut[1] && $cut[1] <= $length + 1, "Invalid 2020 curb cut on $name");
+            checkEureka(numbers($cut, 2) && $cut[0] >= 0 && $cut[0] < $cut[1] && $cut[1] <= $length + 1, "Invalid 2026 curb cut on $name");
         }
     }
 }
 foreach ($modern['marks'] as $mark) {
     checkEureka(!empty($mark['what']) && $mark['width'] > 0 && in_array($mark['color'], ['white', 'yellow'], true)
-        && $mark['lines'] === array_filter($mark['lines'], fn($line) => numbers($line, 4)), 'Invalid 2020 pavement marking');
+        && $mark['lines'] === array_filter($mark['lines'], fn($line) => numbers($line, 4)), 'Invalid 2026 pavement marking');
 }
 foreach (array_merge($modern['water'], $modern['grounds']) as $area) {
-    checkEureka($shape($area['poly'], 3), 'Invalid 2020 water or ground');
+    checkEureka($shape($area['poly'], 3), 'Invalid 2026 water or ground');
 }
 foreach ($modern['trees'] as $tree) {
-    checkEureka((numbers($tree, 4) || (numbers($tree, 5) && $tree[4] === 1)) && $shape([array_slice($tree, 0, 2)], 1) && min($tree[2], $tree[3]) > 0, 'Invalid 2020 tree');
+    checkEureka((numbers($tree, 4) || (numbers($tree, 5) && $tree[4] === 1)) && $shape([array_slice($tree, 0, 2)], 1) && min($tree[2], $tree[3]) > 0, 'Invalid 2026 tree');
 }
 foreach (['town', 'near'] as $grid) {
     $rows = $modern['terrain'][$grid]['feet'];
-    checkEureka($modern['terrain'][$grid]['step'] > 0 && count(array_filter($rows, fn($row) => numbers($row, count($rows[0])))) === count($rows), "Uneven 2020 $grid terrain");
+    checkEureka($modern['terrain'][$grid]['step'] > 0 && count(array_filter($rows, fn($row) => numbers($row, count($rows[0])))) === count($rows), "Uneven 2026 $grid terrain");
 }
 foreach (['cover', 'pavement', 'lawns', 'country', 'water', 'walls', 'walls-height'] as $picture) {
-    checkEureka(getimagesize("website/eureka/textures/2020/$picture.webp") !== false, "Missing 2020 texture $picture");
+    checkEureka(getimagesize("website/eureka/textures/2026/$picture.webp") !== false, "Missing 2026 texture $picture");
 }
-echo 'Checked ' . count($now) . " buildings of 2020.\n";
+echo 'Checked ' . count($now) . " buildings of 2026.\n";
 
 $views = array_column($views, null, 'id');
 $posed = 0;
@@ -261,7 +261,7 @@ foreach (townData('scenes')['scenes'] as $scene) {
         $posed++;
     }
 }
-checkEureka(count($available) === count($years) - 1 && !isset($available[2020]), 'Each fire map needs an opening photograph');
+checkEureka(count($available) === count($years) - 1 && !isset($available[2026]), 'Each fire map needs an opening photograph');
 $tour = townData('tour');
 checkEureka($index['start'] === $tour['stops'][0]['year'], 'The town should open in the year the tour starts');
 foreach ($tour['places'] as $name => $spot) {

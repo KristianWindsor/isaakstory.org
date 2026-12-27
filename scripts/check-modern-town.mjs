@@ -1,4 +1,4 @@
-// The town of 2020 without a browser: traffic must stay on the asphalt, parked cars must leave room for each other, for the sidewalks and for whoever drives one away, and the cats round the porch must keep moving without walking through walls or into the street.
+// The town of 2026 without a browser: traffic must stay on the asphalt, parked cars must leave room for each other, for the sidewalks and for whoever drives one away, and the cats round the porch must keep moving without walking through walls or into the street.
 import { data, withScripts } from './town-scripts.mjs';
 
 const check = (pass, message) => { if (!pass) throw new Error(message); };
@@ -7,7 +7,7 @@ await withScripts(async (load) => {
   const [{ distanceToEdge, Mesher, seeded }, { Site }, { FRAME, Streets }, { apart, at, crossings, rounds }, { Life }, { MODELS }, { Fleet }, { works }, { clearStart, obstacles, rides }, { Motion }, { tree }, { Cats }, { hurdles }, { HAND }, { Matrix4 }] = await Promise.all(
     ['kit.js', 'buildings.js', 'modern/streets.js', 'modern/routes.js', 'modern/life.js', 'modern/cars.js', 'modern/fleet.js', 'modern/works.js', 'traffic.js', 'motion.js', 'things.js', 'modern/cats.js', 'modern/household.js', 'modern/looks.js', 'three.js'].map(load));
 
-  const survey = data(2020), streets = new Streets(survey, data('terrain').far), site = new Site(survey.buildings);
+  const survey = data(2026), streets = new Streets(survey, data('terrain').far), site = new Site(survey.buildings);
   const corners = (q, long, wide) => [[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([a, b]) => [q.x + q.dx * long / 2 * a - q.dz * wide / 2 * b, q.z + q.dz * long / 2 * a + q.dx * wide / 2 * b]);
   const inPicture = (x, z) => Math.min(x - FRAME.x, FRAME.x + FRAME.w - x, z - FRAME.z, FRAME.z + FRAME.d - z) > 30;
   const onRoad = (x, z) => (inPicture(x, z) ? streets.edge(x, z) : Math.min(...survey.streets.filter((s) => s.highway).map((s) => distanceToEdge(s.line, x, z, false) - s.width / 2)));
@@ -27,7 +27,7 @@ await withScripts(async (load) => {
   check(crossings(survey.streets).every((c) => c.a.name !== 'unnamed' && c.b.name !== 'unnamed'), 'A crossing without a name');
 
   // the traffic must brake in time for a car left in its lane, along it or across it, for the visitor's own car and for people
-  const traffic = (extra) => { const life = Object.assign(Object.create(Life.prototype), { streets, density: 1, rnd: seeded('life2020'), fleet: { parked: [], moving: [] } }); life.drive(); return Object.assign(Object.create(Fleet.prototype), { h: () => 0, groups: [], shade: { instanceMatrix: {} }, kind: (name) => ({ spec: MODELS[name] }), ...life.fleet, ...extra }); };
+  const traffic = (extra) => { const life = Object.assign(Object.create(Life.prototype), { streets, density: 1, rnd: seeded('life2026'), fleet: { parked: [], moving: [] } }); life.drive(); return Object.assign(Object.create(Fleet.prototype), { h: () => 0, groups: [], shade: { instanceMatrix: {} }, kind: (name) => ({ spec: MODELS[name] }), ...life.fleet, ...extra }); };
   const box = (q) => { const { long: [back, front], across } = MODELS[q.name]; return { ...q, long: front - back, wide: across }; };
   let stops = 0;
   for (const [i, { round, name }] of traffic().moving.entries()) for (let s = 300; s < round.total - 60; s += 450) for (const way of ['left', 'across', 'ride', 'person']) {
@@ -50,7 +50,7 @@ await withScripts(async (load) => {
   const fixtures = [...things, ...trees.map(([x, z, tall, r]) => tree(x, z, .6, tall, r * 1.4))];
   // park as the page does, once for a desktop and once for a phone; the ground picture isn't read, so all ground counts as hard
   const counts = [1, .5].map((density) => {
-    const life = Object.assign(Object.create(Life.prototype), { survey, streets, site, density, hard: () => 1, rnd: seeded('life2020'), placed: [], fleet: { parked: [] }, fixtures });
+    const life = Object.assign(Object.create(Life.prototype), { survey, streets, site, density, hard: () => 1, rnd: seeded('life2026'), placed: [], fleet: { parked: [] }, fixtures });
     life.park();
     const cars = life.placed;
     cars.forEach((c, i) => {
@@ -80,13 +80,13 @@ await withScripts(async (load) => {
   });
   // twenty minutes with the cats: one in the woman's lap most of the time, some on the railing, the porch, the sidewalk and the lawn, and none that stays put
   const porch = { ...HAND['house-313w-321s'].porch, y: 5.6, step: 5.2 }, lap = new Matrix4().makeRotationY(-Math.PI / 2).setPosition(porch.chair[0], porch.y + 2, porch.chair[1] + .5);
-  for (const seed of ['cats2020', 'another day']) {
+  for (const seed of ['cats2026', 'another day']) {
     const cats = new Cats({ porch, h: () => 4.8, solid: hurdles({ site, streets, fixtures }, porch), rnd: seeded(seed) }), walked = cats.list.map(() => 0), aloft = cats.list.map(() => 0), seen = {}, frames = 20 * 60 * 30;
     check(cats.list.length === 12, `${cats.list.length} cats instead of 12`);
     for (let n = 0; n < frames; n++) {
       const was = cats.list.map((c) => [c.x, c.y, c.z]);
       // on the second day a visitor stands on the sidewalk now and then, and a car comes by
-      const time = n / 30, busy = seed !== 'cats2020', eye = busy && time % 150 > 110 ? { x: -311, y: 10.4, z: 358.6 } : null, ride = busy && time % 240 < 14 ? { x: -335 + (time % 240) * 3.5, z: 366 } : null;
+      const time = n / 30, busy = seed !== 'cats2026', eye = busy && time % 150 > 110 ? { x: -311, y: 10.4, z: 358.6 } : null, ride = busy && time % 240 < 14 ? { x: -335 + (time % 240) * 3.5, z: 366 } : null;
       cats.update(1 / 30, { lap, eye, ride });
       cats.list.forEach((c, i) => {
         const at = `Cat ${i + 1} at ${c.x.toFixed(1)}, ${c.z.toFixed(1)}`, far = Math.hypot(c.x - was[i][0], c.z - was[i][2]), where = c.on || (cats.onPorch(c.x, c.z) ? 'porch' : c.x > porch.x1 ? 'lawn' : 'walk');
@@ -102,5 +102,5 @@ await withScripts(async (load) => {
     for (const [where, least] of [['lap', .7], ['rail', 1.5], ['porch', 1.5], ['walk', 1.2], ['lawn', 1]]) check(seen[where] > least, `Only ${(seen[where] || 0).toFixed(1)} cats on average (${where})`);
     check(Math.min(...walked) > 100, 'A cat that hardly moves');
   }
-  console.log(`Checked ${miles.toFixed(1)} miles of traffic, ${stops} stops and ${counts.join(' + ')} parked cars in the town of 2020, and 40 minutes of its cats.`);
+  console.log(`Checked ${miles.toFixed(1)} miles of traffic, ${stops} stops and ${counts.join(' + ')} parked cars in the town of 2026, and 40 minutes of its cats.`);
 });

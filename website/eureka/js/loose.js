@@ -85,7 +85,7 @@ export class FlyingInstance {
   restore() { this.set(this.original); }
 }
 
-/** A car or tree of 2020 on its own. Its geometry and paint stay shared with the ones
+/** A car or tree of 2026 on its own. Its geometry and paint stay shared with the ones
  *  still standing. `parts` lists what to draw: geometry, material, places and color. */
 export class FlyingCopy extends THREE.Group {
   constructor(parent, body, parts) {

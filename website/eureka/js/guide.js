@@ -115,11 +115,11 @@ export class Guide {
     return this.known.get(building) || { building, spot: building.spot, present: true };
   }
 
-  /** The building of this survey that stands for one selected in `year`, across the gap between 1921 and 2020. */
+  /** The building of this survey that stands for one selected in `year`, across the gap between 1921 and 2026. */
   counterpart(old, year) {
     const matches = b => (b.match_1921 || []).map(m => m[0]);
-    const [id] = this.year === 1921 && year === 2020 ? matches(old) : [];
-    const b = this.survey.buildings.find(b => this.year === 2020 && year === 1921 ? matches(b).includes(old.id) : b.id === id);
+    const [id] = this.year === 1921 && year === 2026 ? matches(old) : [];
+    const b = this.survey.buildings.find(b => this.year === 2026 && year === 1921 ? matches(b).includes(old.id) : b.id === id);
     return b && this.forBuilding(b);
   }
 
@@ -195,7 +195,7 @@ export class Guide {
         if (group.length) results.append(section(kind === 'family' ? 'Isaak family' : 'Around town'));
         for (const t of group) {
           const { place, building, present } = t;
-          const when = Object.keys(place.buildings || {}).filter(y => y < 2020).join(', ');
+          const when = Object.keys(place.buildings || {}).filter(y => y < 2026).join(', ');
           const site = this.measured && place.today ? titleCase(place.today) : place.where;
           const detail = present ? (building?.address || site) : 'See ' + (when || place.always.join(', '));
           add(t, t.pin, (place.certainty ? titleCase(place.certainty) + ' · ' : '') + detail);
@@ -367,14 +367,14 @@ export class Guide {
       p('Drag to move. Scroll or pinch to zoom. In 3D, right-drag or use two fingers to turn and tilt. Choose Walk to step into the street. Drag to look around and tap the ground to walk.'),
       note('Arrow keys or W A S D move. Q and E turn, R and F tilt, + and − zoom. Use / to search and Escape to close. The corner brackets return to the starting view.'),
       section('Where the survey stops'),
-      p('Before 2020, diagonal lines mark ground outside the detailed fire maps near town. A street can continue there. The maps cannot tell us which buildings stood along it.'),
+      p('In the older years, diagonal lines mark ground outside the detailed fire maps near town. A street can continue there. The maps cannot tell us which buildings stood along it.'),
       p('The map view joins the original sheets and insets facing north. Small gaps and offsets remain. Sheet 1 of 1921 includes June 1939 corrections pasted on in 1946.'),
       section('What the records tell us'),
       p('Sanborn surveyors recorded fire risks. Their maps give outlines, storeys, materials and some heights. A circle on a roof can mean slate or tin. County plats set the street grid. Main Street is 100 feet wide, Second Street 66.'),
       p('Dark labels mark family connections. Deeds can establish ownership. Identifying a home also takes census and family evidence. A question mark means the connection is uncertain.'),
-      p('The town of 2020 was measured from the air. Federal laser surveys give the outlines, heights and roof shapes of the buildings, the trees and the ground. An aerial photograph taken on July 19, 2020 gives the pavement, its painted lines and the colors of the roofs and the ground. Business names come from directories and other records.'),
+      p('The town of 2026 was measured from the air. A federal laser survey of April 2022 gives the outlines, heights and roof shapes of the buildings, the trees and the ground. An aerial photograph taken on July 14, 2025 gives the pavement, its painted lines and most of the colors. Satellite pictures and the city council’s minutes show what changed up to December 2026. Business names come from the city’s website and other records.'),
       note('To share a place or building, open its panel and copy the address from your browser. The link includes the survey year.'),
-      p('The older years use modern, smoothed terrain from USGS elevation data via Terrain Tiles. Their crop patterns, trees, weather, people and traffic are imagined. Most of their paint, windows and roof shapes are estimates. In 2020 the people, the cars and most walls, paint, doors, windows and signs are imagined.'));
+      p('The older years use modern, smoothed terrain from USGS elevation data via Terrain Tiles. Their crop patterns, trees, weather, people and traffic are imagined. Most of their paint, windows and roof shapes are estimates. In 2026 the people, the cars and most walls, paint, doors, windows and signs are imagined.'));
     this.sourcesFor(['maps', 'plats', 'deeds', 'dossier']);
   }
 }

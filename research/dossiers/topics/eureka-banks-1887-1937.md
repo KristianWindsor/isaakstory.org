@@ -78,7 +78,7 @@ Market Street runs north and south. The numbers are the mapmaker’s, used in ev
 | **117 Market**, beside the Knickerbocker | Office | Bank | Insurance office | Gone | Gone | Exchange Bank |
 | **112–113 Market**, west side, north of Main | Two frame shops | Shops, one vacant | Two vacant shops | **New building.** Brick, one storey, 18–21 ft, about 41 × 55 ft. Office at 112, bank at 113. Vault. Printing office in the basement. | Office and bank, one storey, 18 ft | **Farmers & Merchants from 1907** |
 
-**Both bank buildings of 1907 still seem to stand.** Today 229 Market is 702 7th Street and 112–113 Market is 610 7th Street. The Eureka dossier [compares the maps with the roofs of 2020](../places/eureka-south-dakota.md#two-banks-and-a-drugstore).
+**Both bank buildings of 1907 still seem to stand.** Today 229 Market is 702 7th Street and 112–113 Market is 610 7th Street. The Eureka dossier [compares the maps with the present roofs](../places/eureka-south-dakota.md#two-banks-and-a-drugstore).
 
 ### Why 229 Market is the German Bank building
 

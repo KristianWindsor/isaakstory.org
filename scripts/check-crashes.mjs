@@ -28,7 +28,7 @@ await withScripts(async (load) => {
 
   function open(year) {
     const survey = data(year), terrain = new Terrain(data('terrain'));
-    if (year !== 2020) {
+    if (year !== 2026) {
       const photos = views.filter((v) => v.years.includes(year)), town = new Town(survey, place, terrain, skins), life = new Life(survey, place, terrain, town, skins, { density: 1, photos });
       addPhotographers(life, photos);
       return { survey, town, life };
@@ -63,19 +63,19 @@ await withScripts(async (load) => {
 
   const kinds = new Set(), sound = { scream() {}, crash() {}, land() {} };
   let flown = 0, launched = 0;
-  const asked = process.argv.slice(2).map(Number), years = asked.length ? asked : [1893, 1898, 1904, 1913, 1921, 2020];
+  const asked = process.argv.slice(2).map(Number), years = asked.length ? asked : [1893, 1898, 1904, 1913, 1921, 2026];
   for (const year of years) {
     const { survey, town, life } = open(year), eye = new Vector3(0, 10, 0), height = (x, z) => life.h(x, z), box = { x0: -4000, x1: 4500, z0: -2800, z1: 3200 }, land = landscape(height, box);
     const still = () => { life.update(0, 5, eye); life.update(0, 5, eye); }, things = [...new Set([...life.actors, ...life.fixtures])];
 
-    // each feature of an old survey by itself; check-modern-town.mjs compares those of 2020
-    if (year !== 2020) for (const f of survey.features) if (!['platform', 'ramp', 'turntable'].includes(f.type)) {
+    // each feature of an old survey by itself; check-modern-town.mjs compares those of 2026
+    if (year !== 2026) for (const f of survey.features) if (!['platform', 'ramp', 'turntable'].includes(f.type)) {
       const [x, z] = f.at || (f.poly || f.line)[0], near = f.poly ? (q) => inside(f.poly, q.x, q.z) : (q) => Math.hypot(q.x - x, q.z - z) < (f.at ? 1 : 10);
       check(life.fixtures.some((q) => q.range && near(q)), `The ${f.type} at ${x}, ${z} of ${year} can't be knocked loose`);
     }
 
     still();
-    const before = record(town, life), chosen = year === 2020 ? things.filter((q, i) => !q.model || i % 7 === 0) : things;
+    const before = record(town, life), chosen = year === 2026 ? things.filter((q, i) => !q.model || i % 7 === 0) : things;
     for (let i = 0; i < chosen.length; i += 60) {
       const motion = { x: 9e3, z: 9e3, yaw: 0, car: true, lift: 0, vy: 0, speed: 0 }, crash = new Crash({ life, motion, land, c: { box }, cameraYaw: 0 });
       const ride = { life, motion, sound, invalidateShadow() {} };
@@ -86,7 +86,7 @@ await withScripts(async (load) => {
         crash.launch(ride);
         crash.advance(1e-6, ride);
         check(thing.flying && crash.models.length > known, `The ${name} stays put`);
-        const roots = year === 2020 && thing.toggle && !thing.name; // drawn below the ground
+        const roots = year === 2026 && thing.toggle && !thing.name; // drawn below the ground
         for (const model of crash.models.slice(known)) if (model.isObject3D && !roots) check(gap(model) < 2, `The ${name} is drawn ${gap(model).toFixed(1)} ft from its body`);
         launched++;
       }

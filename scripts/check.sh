@@ -81,13 +81,13 @@ elif command -v node >/dev/null && node --experimental-default-type=module --ver
     node --experimental-default-type=module scripts/check-family-tree.mjs
     node --experimental-default-type=module scripts/check-links.mjs
 else
-    echo "Skipping ride motion, 2020 traffic, photograph, family tree and link tests (requires Deno or Node with ES module support)"
+    echo "Skipping ride motion, 2026 traffic, photograph, family tree and link tests (requires Deno or Node with ES module support)"
 fi
-for file in website/eureka/{js/*.js,js/modern/*.js,data/*.json,vendor/*.js,audio/*.mp3,textures/2020/*.webp}; do
+for file in website/eureka/{js/*.js,js/modern/*.js,data/*.json,vendor/*.js,audio/*.mp3,textures/2026/*.webp}; do
     curl --compressed -fsS "$url/${file#website/}" | cmp -s - "$file" || fail "incorrect response for $file"
 done
 for file in research/sources/dakota/img/eureka-sanborn-fire-insurance-maps-1893-1921/*.jpg \
-    research/sources/dakota/img/eureka-aerial-photograph-2020/*.jpg \
+    research/sources/dakota/img/eureka-aerial-photograph-2025/*.jpg \
     research/sources/dakota/img/eureka-views/*.jpg \
     research/sources/dakota/img/eureka-1887-1937/{p022-main-street-west,p034-straub-store,p071-knickerbocker-hotel,p113-bank-of-eureka,p113-roller-mill,p193-first-lutheran,p195-pioneer-zion,p199-reformed-church,p200-baptist-church,p203-congregational-church,p204-catholic-church}.jpg \
     research/sources/dakota/img/eureka-south-dakota-northwestern-miller-1900/{p393-farmers-unloading-wheat,p393-street-scene-in-the-fall,p425-grain-warehouses}.jpg; do

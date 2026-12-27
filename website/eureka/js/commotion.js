@@ -40,7 +40,7 @@ export class Neighbors extends THREE.Group {
       const group = paths.filter((_, k) => k % 3 === i);
       if (!group.length) continue;
       const m = new Figure();
-      // Neighbors of 2020 come out in the clothes of 2020.
+      // Neighbors of 2026 come out in the clothes of 2026.
       if (life.dress) life.dress(m, { outfit: ['jeans', 'blouse', 'shorts'][i], alarmed: true });
       else person(m, 0, 0, 0, { woman: i === 1, hat: i !== 0, alarmed: true });
       const geometry = m.geometry();
