@@ -25,6 +25,8 @@ export function loft(m, rings, sides, layer, c, ao = OWN, { across = null, tag =
 /** A mesher that also records how each vertex swings when the figure walks. */
 export class Figure extends Mesher {
   constructor() { super(6000); this.gait = []; }
+  /** Note where a horse or a person begins, if anyone wants to know. A crash parts them from their wagon there. */
+  begin(what, u, v) { if (this.pieces) { this.fill(); this.pieces.push({ what, u, v, start: this.n, firstIndex: this.m }); } }
   v(...a) { const n = super.v(...a); return n; }
   fill() { while (this.gait.length < this.n * 3) this.gait.push(0, 0, 0); }
 }
@@ -47,6 +49,7 @@ const OX = {
 };
 export function animal(m, ox, x, z, { yoke = false, phase = 0, saddle = false } = {}) {
   if (!ox && m.unhitched?.has(z)) return;
+  m.begin(ox ? 'ox' : 'horse', x, z);
   const parts = m.parts = {};
   const K = ox ? OX : HORSE, at = (r, dz = 0) => r.map(([a, b, w, h]) => [a + x, b, z + dz, w, h]); loft(m, at(K.body), 10, P, HIDE);
   parts.neck = m.n;
@@ -95,6 +98,7 @@ export function wheel(m, r, z, { spokes = 12, wide = 0.2, tyre = IRONWORK, wood 
 
 /** Someone in everyday clothes of the time. coat is tinted per person. */
 export function person(m, x, y, z, { woman = false, child = false, seated = false, riding = false, alarmed = false, focusing = false, turn = 0, hat = 0, tint = OWN, phase = 0 } = {}) {
+  m.begin('person', x, z);
   const k = child ? 0.68 : woman ? 0.94 : 1, first = m.n, c = tint === KEEP ? rgb(0x4d4740) : HIDE, dk = rgb(0x2f2b28), R = (r) => r.map(([a, b, d, w, h]) => [a * k, b * k, d * k, w * k, (h ?? w) * k]);
   if (riding) {
     for (const s of [-1, 1]) {
@@ -254,7 +258,10 @@ export const RIGS = {
   boxcar: { build(m) { boxcar(m); }, wheels: [], long: 34 }, coach: { build(m) { coach(m); }, wheels: [], long: 52 }, engine: { build(m) { engine(m); }, wheels: [], long: 54 },
   man: { build(m) { person(m, 0, 0, 0, { hat: 1 }); }, wheels: [], long: 1 }, farmer: { build(m) { person(m, 0, 0, 0, { hat: 0 }); }, wheels: [], long: 1 }, woman: { build(m) { person(m, 0, 0, 0, { woman: true }); }, wheels: [], long: 1 }, child: { build(m) { person(m, 0, 0, 0, { child: true, hat: 0 }); }, wheels: [], long: 1 },
 };
-export function figure(name, still = true, unhitched) {
-  const m = new Figure(), r = RIGS[name]; m.unhitched = unhitched; r.build(m); m.fill(); if (still) for (const [x, q] of r.wheels) for (const s of [-1, 1]) { wheel(m, q, s * r.track, r.rubber ? { x, spokes: 12, wide: 0.34, tyre: rgb(0xb9b2a4), wood: rgb(0x2b2a29) } : { x }); m.fill(); } return m;
+export function figure(name, still = true, unhitched, pieces) {
+  const m = new Figure(), r = RIGS[name]; m.unhitched = unhitched; m.pieces = pieces;
+  // The wheels come first: everything before the first horse or person is the wagon.
+  if (still) for (const [x, q] of r.wheels) for (const s of [-1, 1]) wheel(m, q, s * r.track, r.rubber ? { x, spokes: 12, wide: 0.34, tyre: rgb(0xb9b2a4), wood: rgb(0x2b2a29) } : { x });
+  r.build(m); m.fill(); return m;
 }
 export function wheelFigure(rubber) { const m = new Figure(); wheel(m, 1, 0, rubber ? { spokes: 12, rubber: true, wide: 0.27, tyre: rgb(0xb9b2a4), wood: rgb(0x2b2a29), y: 0 } : { wide: 0.1, y: 0 }); m.fill(); return m; }

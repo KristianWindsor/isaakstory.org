@@ -1,141 +1,58 @@
 import * as THREE from 'three';
 import { Frame, bounds, clamp, gridAngle, lerp, smooth } from './kit.js';
-import { touchesPerson, touchesWall } from './traffic.js';
+import { touches, touchesWall } from './traffic.js';
 import { wallHeight } from './buildings.js';
 import { Neighbors, Burst } from './commotion.js';
-import { HousePhysics } from './house-physics.js';
+import { TownPhysics } from './town-physics.js';
+import { FlyingInstance, FlyingMesh } from './loose.js';
+import { LIGHT } from './motion.js';
+import { Surroundings, balance, setLoose } from './things.js';
 
 const turn = a => Math.atan2(Math.sin(a), Math.cos(a));
 
 // Use a separate oriented collision box for each wing. Include the roof
 // in the effective height, but leave small details like steps to the mesh.
 export function collisionPlan(b, index) {
-  let volume = 0, x = 0, y = 0, z = 0;
-  const boxes = b.parts.map(part => {
+  const plan = balance(b.parts.map(part => {
     const angle = gridAngle(part.poly), frame = new Frame(angle);
     const [left, near, right, far] = bounds(frame.poly(part.poly));
-    const [cx, cz] = frame.from((left + right) / 2, (near + far) / 2);
+    const [x, z] = frame.from((left + right) / 2, (near + far) / 2);
     const h = part.porch ? 9 : wallHeight(b, part) + 2;
-    const box = { x: cx, y: b.spot.y + h / 2, z: cz, w: right - left, d: far - near, h, angle };
-    const weight = Math.max(1, box.w * box.d * h);
-    volume += weight;
-    x += weight * cx;
-    z += weight * cz;
-    y += weight * box.y;
-    return box;
-  });
-  x /= volume;
-  y /= volume;
-  z /= volume;
-  const radius = Math.max(...boxes.map(q => Math.hypot(q.x - x, q.z - z) + Math.hypot(q.w, q.d, q.h) / 2));
-  const mass = clamp(Math.cbrt(volume / 14000), .72, 1.62);
-  return { x, y, z, index, mass, radius, boxes, h: 2 * (y - b.spot.y) };
-}
-
-// Detach a building or one figure from a photograph. Only the index
-// range changes in the original mesh, so the whole scene can be restored.
-class FlyingMesh extends THREE.Group {
-  constructor(parent, body, range) {
-    super();
-    this.body = body;
-    const { x, y, z } = body.plan;
-    const { mesh, start, count, firstIndex, indices } = range;
-    const source = mesh.geometry, g = new THREE.BufferGeometry();
-    for (const [name, a] of Object.entries(source.attributes)) {
-      const values = a.array.slice(start * a.itemSize, (start + count) * a.itemSize);
-      g.setAttribute(name, new THREE.BufferAttribute(values, a.itemSize, a.normalized));
-    }
-    this.batch = source.index;
-    this.offset = firstIndex;
-    this.original = this.batch.array.slice(firstIndex, firstIndex + indices);
-    g.setIndex(new THREE.BufferAttribute(this.original.map(i => i - start), 1));
-    g.translate(-x, -y, -z);
-    const model = new THREE.Mesh(g, mesh.material);
-    model.customDepthMaterial = mesh.customDepthMaterial;
-    model.castShadow = model.receiveShadow = true;
-    this.add(model);
-    this.batch.array.fill(0, firstIndex, firstIndex + indices);
-    this.batch.addUpdateRange(firstIndex, indices);
-    this.batch.needsUpdate = true;
-    parent.add(this);
-    this.update();
-  }
-
-  update() {
-    this.position.copy(this.body.position);
-    this.quaternion.copy(this.body.quaternion);
-  }
-
-  restore() {
-    this.removeFromParent();
-    this.batch.array.set(this.original, this.offset);
-    this.batch.addUpdateRange(this.offset, this.original.length);
-    this.batch.needsUpdate = true;
-    for (const mesh of this.children) mesh.geometry.dispose();
-  }
+    return { x, y: b.spot.y + h / 2, z, w: right - left, d: far - near, h, angle };
+  }));
+  const mass = clamp(Math.cbrt(plan.volume / 14000), .72, 1.62);
+  return Object.assign(plan, { index, mass, h: 2 * (plan.y - b.spot.y) });
 }
 
 class FlyingBuilding extends FlyingMesh {
   constructor(town, body) {
-    const { index, x, y, z } = body.plan;
-    super(town, body, town.ranges[index]);
-    const b = town.survey.buildings[index];
-    const plans = b.parts.map(p => new THREE.Shape(p.poly.map(([u, v]) => new THREE.Vector2(u, v))));
-    const floor = new THREE.ExtrudeGeometry(plans, { depth: .55, bevelEnabled: false });
-    floor.rotateX(Math.PI / 2).translate(-x, b.spot.y - y - .16, -z);
-    this.base = new THREE.Mesh(floor, new THREE.MeshStandardMaterial({ color: 0x926949 }));
-    this.add(this.base);
+    const { index } = body.plan;
+    super(town, body, town.ranges[index], town.survey.buildings[index].parts.map(p => p.poly));
     town.site.displaced.add(index);
   }
 
   restore() {
     this.parent.site.displaced.delete(this.body.plan.index);
     super.restore();
-    this.base.material.dispose();
   }
 }
 
-// Street figures keep their original clothes, size and facing. Move just
-// the struck instance, or the photographer's whole rig, around its center.
-class FlyingPerson {
-  constructor(body) {
-    this.body = body;
-    const { person: { mesh, index }, x, y, z } = body.plan;
-    this.original = new THREE.Matrix4();
-    if (mesh.isInstancedMesh) mesh.getMatrixAt(index, this.original);
-    else this.original.compose(mesh.position, mesh.quaternion, mesh.scale);
-    this.local = new THREE.Matrix4().makeTranslation(-x, -y, -z).multiply(this.original);
-    this.pose = new THREE.Matrix4();
-    this.rotation = new THREE.Quaternion();
-  }
-
-  set(matrix) {
-    const { mesh, index } = this.body.plan.person;
-    if (mesh.isInstancedMesh) {
-      mesh.setMatrixAt(index, matrix);
-      mesh.instanceMatrix.needsUpdate = true;
-    } else matrix.decompose(mesh.position, mesh.quaternion, mesh.scale);
-  }
-
-  update() {
-    this.pose.makeRotationFromQuaternion(this.rotation.copy(this.body.quaternion));
-    const { x, y, z } = this.body.position;
-    this.set(this.pose.setPosition(x, y, z).multiply(this.local));
-  }
-
-  restore() { this.set(this.original); }
-}
+/** Does the camera turn to follow it? Signs and saplings fly by the dozen, so only people and larger things do. */
+const worthWatching = ({ plan }) => plan.person || plan.mass > LIGHT;
 
 export class Crash {
   constructor(ride) {
     const { life, motion } = ride;
     this.life = life;
-    this.physics = new HousePhysics(life.survey.buildings.map(collisionPlan), (x, z) => life.h(x, z), motion.car, ride.c.box);
-    this.tracking = true;
+    // A phone gets smaller chain reactions.
+    this.physics = new TownPhysics(life.survey.buildings.map(collisionPlan), (x, z) => life.h(x, z), motion.car, ride.c.box,
+      { land: ride.land, things: new Surroundings(life), most: matchMedia('(pointer: coarse)').matches ? 28 : 56 });
+    this.tracking = true; // until the visitor turns it off
     this.cameraYaw = ride.cameraYaw;
     this.hidden = new Set();
     this.houses = [];
-    this.people = [];
+    this.models = []; // of everything else
+    this.things = new Set();
     this.effects = [];
     this.t = this.nextShadow = this.peak = this.hits = 0;
     this.lastShot = -Infinity;
@@ -147,13 +64,39 @@ export class Crash {
     life.add(this.ring);
   }
 
+  /** Follow a body, unless something heavier is still up in the air. */
+  watch(body) {
+    this.last = body;
+    if (!worthWatching(body)) return;
+    const old = this.focus;
+    if (old && old !== body && old.mass > body.mass * 1.5 && old.velocity.length() > 12) return;
+    this.focus = body;
+    this.passed = this.asked = false;
+  }
+
+  /** Is the camera on what was hit, and not on the road? */
+  get following() { return !!this.focus && this.tracking && !this.passed; }
+
+  /** Turn to what was hit last, even if it lies far behind, or back to the road. */
+  follow() {
+    this.tracking = this.asked = !this.following;
+    if (this.asked) this.focus ??= this.last;
+    this.passed = false;
+  }
+
   launch(ride) {
     const { motion: m, life, sound } = ride;
     const hit = m.crash;
-    this.focus = this.physics.launch(hit);
+    const body = this.physics.launch(hit), { mass } = body.plan;
+    this.watch(body);
     this.hits++;
-    if (hit.person) {
-      sound.scream();
+    if (hit.thing) {
+      if (hit.thing.person) sound.scream();
+      else if (mass <= LIGHT) sound.land(2);
+      else {
+        sound.crash(m.car, mass < .5);
+        this.effects.push(new Burst(life, hit.x, life.h(hit.x, hit.z), hit.z, m.car && mass > .25));
+      }
       return;
     }
     this.lastShot = this.t;
@@ -188,18 +131,16 @@ export class Crash {
     this.physics.advance(dt, m);
     for (const event of this.physics.events.splice(0)) {
       const { body, point, speed, type } = event;
-      const person = body.plan.person;
+      const { person, thing } = body.plan;
       if (type === 'release') {
-        if (person) {
-          person.flying = true;
-          this.people.push(person.range ? new FlyingMesh(life, body, person.range) : new FlyingPerson(body));
-        } else this.houses.push(new FlyingBuilding(life.town, body));
+        if (thing) this.loosen(thing, body);
+        else this.houses.push(new FlyingBuilding(life.town, body));
         this.nextShadow = 0;
       } else if (type === 'hit') {
-        this.focus = body;
+        this.watch(body);
         this.hits++;
         if (person) sound.scream();
-        else sound.land(0);
+        else sound.land(body.mass > LIGHT ? 0 : 2);
       } else if (this.t >= this.dustAt && speed > 16) {
         this.dustAt = this.t + .12;
         sound.land(speed > 45 ? 0 : speed > 28 ? 1 : 2);
@@ -207,7 +148,7 @@ export class Crash {
       }
     }
     let moving = false;
-    for (const model of [...this.houses, ...this.people]) {
+    for (const model of [...this.houses, ...this.models]) {
       model.update();
       if (model.body.velocity.lengthSquared() > .01) moving = true;
     }
@@ -226,24 +167,34 @@ export class Crash {
       effect.dispose();
       return false;
     });
-    const p = this.focus.position;
-    const ground = life.h(p.x, p.z);
-    this.ring.position.set(p.x, ground + .28, p.z);
-    this.ring.scale.setScalar(this.focus.plan.person ? 2.5 : clamp(this.focus.boundingRadius * .65, 7, 32));
-    this.ring.visible = p.y - ground > this.focus.plan.h * .5 + 4;
-    this.peak = Math.max(this.peak, p.y - ground - this.focus.plan.h / 2);
+    this.ring.visible = false;
+    if (this.focus) {
+      const { position: p, plan, boundingRadius } = this.focus, ground = life.h(p.x, p.z);
+      this.ring.position.set(p.x, ground + .28, p.z);
+      this.ring.scale.setScalar(clamp(boundingRadius * .65, 2.5, 32));
+      this.ring.visible = p.y - ground > plan.h * .5 + 4;
+      this.peak = Math.max(this.peak, p.y - ground - plan.h / 2);
+    }
     this.flip = elapsed < .925 ? elapsed / .925 : 0;
     if (this.canRestore(m)) this.lastClear = { x: m.x, z: m.z, yaw: m.yaw };
   }
 
-  // Park clear of returning walls and pedestrians. Temporary runners
-  // disappear entirely on reset.
+  /** Take a piece of something out of the standing town and let it follow its body. */
+  loosen(thing, body) {
+    const { life } = this, { piece } = body.plan;
+    if (!this.things.has(thing)) {
+      this.things.add(thing);
+      setLoose(life, thing, true);
+    }
+    this.models.push(piece.model ? piece.model(life, body) : piece.range ? new FlyingMesh(life, body, piece.range, piece.floor) : new FlyingInstance(body));
+  }
+
+  // Park clear of returning walls, wagons, trees and pedestrians. People who
+  // were walking or running go on their way.
   canRestore(m) {
     if (touchesWall(this.life.site, m.car, m.x, m.z, m.yaw, null, true)) return false;
-    return !this.people.some(({ body }) => {
-      const q = body.plan.person;
-      return !q.path && touchesPerson(m, q);
-    });
+    for (const thing of this.things) if (!(thing.person && thing.path) && touches(m, thing)) return false;
+    return true;
   }
 
   // Cut away foreground roofs only if they would hide the player.
@@ -260,12 +211,13 @@ export class Crash {
     for (const index of this.hidden) if (!blocked.has(index)) this.life.town.set(index, 'fade', 0);
     for (const index of blocked) if (!this.hidden.has(index)) this.life.town.set(index, 'fade', -1);
     this.hidden = blocked;
-    // A loose building can pass between the player and the camera too.
+    // Something large and loose can pass between the player and the camera too.
     // Test the sight line against its boxes in the rotated body's frame.
     const start = new THREE.Vector3(m.x, ground + m.lift + 3, m.z);
     const end = new THREE.Vector3(), box = new THREE.Box3();
     const ray = new THREE.Ray(), point = new THREE.Vector3(), inverse = new THREE.Quaternion();
-    for (const house of this.houses) {
+    for (const house of [...this.houses, ...this.models]) {
+      if (!house.isObject3D || house.body.boundingRadius < 5) continue;
       inverse.copy(house.quaternion).invert();
       const plan = house.body.plan;
       house.visible = true;
@@ -305,13 +257,18 @@ export class Crash {
 
     // Frame both the driver and the live target. The follow camera can be
     // switched off or overridden by dragging without stopping the simulation.
-    const p = this.focus.position;
+    const p = this.focus?.position ?? m;
     const distance = Math.hypot(p.x - m.x, p.z - m.z);
-    const height = Math.max(0, p.y - this.life.h(m.x, m.z));
+    const height = Math.max(0, p.y - this.life.h(m.x, m.z)) || 0;
     const yaw = Math.atan2(m.x - p.x, m.z - p.z);
-    const track = this.tracking && !c.touches.size;
+    // The ride goes on through a tree or a wagon. Once it has left them behind,
+    // look at the road again, unless the visitor asked for them.
+    const ahead = (m.x - p.x) * Math.sin(m.yaw) + (m.z - p.z) * Math.cos(m.yaw);
+    if (this.focus?.plan.thing && !this.asked && m.speed > 8 && ahead < -6) this.passed = true;
+    const track = this.following && !c.touches.size;
     this.mix = lerp(this.mix || 0, track ? 1 : 0, 1 - Math.exp(-dt * 5));
-    if (this.mix < .001) {
+    if (this.mix < .001 || !this.focus) {
+      this.cameraYaw = ride.cameraYaw;
       this.clearView(m, c);
       return;
     }
@@ -319,9 +276,9 @@ export class Crash {
     if (distance > 6) this.cameraYaw += clamp(spin * 5, -3.1, 3.1) * dt;
     // Keep a small figure below the controls at the top of a phone screen.
     // Look just past the driver's shoulder so both silhouettes stay legible.
-    const person = this.focus.plan.person;
-    const range = person ? 24 + height * .41 : clamp(31 + height * .53 + this.focus.boundingRadius * .28, 35, 108);
-    const side = person ? Math.min(8, range * .2) : 0;
+    const small = this.focus.boundingRadius < 4.5;
+    const range = small ? 24 + height * .41 : clamp(31 + height * .53 + this.focus.boundingRadius * .28, 35, 108);
+    const side = small ? Math.min(8, range * .2) : 0;
     const cam = c.pose();
     const x = m.x + Math.sin(this.cameraYaw) * range + Math.cos(this.cameraYaw) * side;
     const z = m.z + Math.cos(this.cameraYaw) * range - Math.sin(this.cameraYaw) * side;
@@ -332,7 +289,7 @@ export class Crash {
     c.camera.fov = lerp(c.camera.fov, innerWidth < innerHeight ? 78 : 69, this.mix);
     const position = [x, this.eyeHeight, z];
     c.set(cam.p.map((v, i) => lerp(v, position[i], this.mix)),
-      cam.yaw + turn(this.cameraYaw - cam.yaw) * this.mix, lerp(cam.look, lerp(near, far, person ? .65 : .46), this.mix));
+      cam.yaw + turn(this.cameraYaw - cam.yaw) * this.mix, lerp(cam.look, lerp(near, far, small ? .65 : .46), this.mix));
     this.clearView(m, c);
     if (this.mix > .17) {
       model.rider.visible = true;
@@ -341,18 +298,15 @@ export class Crash {
   }
 
   get message() {
-    const n = this.houses.length;
-    return (n ? n + (n === 1 ? ' building' : ' buildings') + ' · ' : '') + this.hits + (this.hits === 1 ? ' hit' : ' hits') +
+    return this.houses.length + this.things.size + ' knocked loose · ' + this.hits + (this.hits === 1 ? ' hit' : ' hits') +
       ' · Peak ' + Math.round(this.peak) + ' ft';
   }
 
   dispose() {
     for (const i of this.hidden) this.life.town.set(i, 'fade', 0);
     for (const house of this.houses) house.restore();
-    for (const model of this.people) {
-      model.restore();
-      model.body.plan.person.flying = false;
-    }
+    for (const model of this.models) model.restore();
+    for (const thing of this.things) setLoose(this.life, thing, false);
     for (const effect of this.effects) effect.dispose();
     this.ring.removeFromParent();
     this.ring.geometry.dispose();

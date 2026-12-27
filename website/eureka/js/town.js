@@ -35,7 +35,7 @@ export class Town extends THREE.Group {
     });
     // Low orbits must clear tall elevator heads as well as ordinary rooflines.
     for (const item of builder.site.items) item.top = survey.buildings[item.index].spot.top;
-    const extra = new Mesher(60000); trades.works(extra, survey, ground, builder.site, town.looks, signs); cells.set('works', extra);
+    const extra = new Mesher(60000), cuts = trades.works(extra, survey, ground, builder.site, town.looks, signs); cells.set('works', extra);
     signs.texture.needsUpdate = true; this.state.needsUpdate = true; this.site = builder.site; this.smoke = builder.smoke; this.levels = builder.levels;
     this.material = new TownMaterial(trades.skins || skins, this.state, signs.texture, false, trades.matter); this.depth = depthMaterial(this.state); this.triangles = 0;
     for (const m of cells.values()) {
@@ -48,6 +48,7 @@ export class Town extends THREE.Group {
       this.add(mesh);
       m.mesh = mesh;
     }
+    this.things = cuts.on(extra.mesh); // what stands about and can be knocked loose
     for (const range of this.ranges) {
       range.mesh = range.cell.mesh;
       delete range.cell;
