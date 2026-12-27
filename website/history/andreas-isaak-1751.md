@@ -36,7 +36,7 @@ Two family traditions begin with different men.
 
 The first comes from the descendants of Michel. It names Andreas as Michel’s father, born in Brandenburg in 1751.[^younger] The date it gives for his death, September 20, 1835, matches the Kulm register.[^death] Flegel’s genealogy of the Kulm families, published in 2005, also makes Andreas the father of both Michel and Karl.[^flegel]
 
-The second is a [family tree](../../research/sources/dakota/isaak-family-tree-1952.md) drawn in 1952 by Richard A. Isaak of Bismarck, North Dakota. It begins with Johann Michel Isaak, born about 1758 in Brandenburg, who lived for some years in western Poland and moved to Kulm in 1815. It gives him five sons: Johann Michel, Karl, Johann, Christian and Ernst.[^chart]
+The second is a [family tree](../../research/sources/dakota/isaak-family-tree-1952.md) drawn in 1952 by [Richard A. Isaak](richard-isaak-1894.md) of Bismarck, North Dakota. It begins with Johann Michel Isaak, born about 1758 in Brandenburg, who lived for some years in western Poland and moved to Kulm in 1815. It gives him five sons: Johann Michel, Karl, Johann, Christian and Ernst.[^chart]
 
 Both begin in Brandenburg, the province around Berlin, and Flegel and Richard Isaak agree on three of the sons: Michel, Karl and Christian. The two names may be different memories of one man. No record made during Karl’s lifetime is known to name his father. The [family tree](/family-tree/#person/c46) on this site joins the traditions under the name Michael Andreas Isaak.
 
