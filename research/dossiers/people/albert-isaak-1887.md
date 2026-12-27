@@ -10,6 +10,7 @@ aliases:
 related_ids:
   - david-isaak-1860
   - eva-roesch-isaak-1900
+  - eureka-banks-1887-1937
   - gottlieb-isaak-1834
   - solomon-isaak-1865
   - eureka-south-dakota
@@ -116,6 +117,10 @@ Eureka town itself was enumerated in **McPherson** two months later. Preserve th
 The wedding ages agree with the later birth filings for **13 June 1887** and **10 July 1900**. That agreement outweighs the **29 and 22** on the January 1920 census and the **31 and 18** given for first marriage in 1930. Allegra recalled the anniversary of the armistice and said Eva had been working in [a Eureka bank](eva-roesch-isaak-1900.md#which-banks-were-open) when the couple met. Where she received mail at marriage cannot settle where they met or [who introduced them](solomon-isaak-1865.md#did-henry-introduce-albert-and-eva).[^births][^family20][^family30][^memoir][^marriage]
 
 The 1920 clerk and his wife are a strong match despite those ages. The same schedule also assigns Russia to Albert’s mother. The 1930 entry gives Missouri, as did Hanna’s own line in 1900. The 1910 household has Iowa for her. Her [obituary](../../sources/dakota/hanna-hetzler-isaak-1861-1944-obituary.md) gives Illinois. The paired names, town, timing, store occupation and the deed later that year outweigh this inconsistent field. See [Hanna and the five children](david-isaak-1860.md#hanna-and-the-five-children).[^family20][^family30][^family00][^family10][^hanna][^farm]
+
+### Vice president of a bank
+
+**A. F. Isaak** is vice president of the **Guaranty State Bank** of Eureka in the bankers’ directories of January 1922, July 1923, January 1925 and July 1930. The “A. F. Isook” of July 1921 is evidently the same man. The 1920 census of the town has no other adult Isaak with that initial, so this is very probably Albert. Guaranty opened in the autumn of 1920 in place of the failed First National Bank and closed in December 1930. The title need not mean daily work at the bank. Both censuses put Albert in the store. See [the bank’s history](../topics/eureka-banks-1887-1937.md#guaranty-state-bank-and-the-second-eureka-state-bank).[^guaranty][^family20][^family30]
 
 ## Two couples in one store
 
@@ -272,6 +277,8 @@ The source search covered all four regional and full-text folders, including Alb
 [^education]: U.S. Bureau of the Census, [1940 instructions, paragraph 446](https://www.archives.gov/files/research/census/1940/complete-instructions.pdf#page=51) on identifying the informant, [467–68](https://www.archives.gov/files/research/census/1940/complete-instructions.pdf#page=53) and [grade table](https://www.archives.gov/files/research/census/1940/complete-instructions.pdf#page=55), including equivalents.
 
 [^band]: [1922 Eureka City Band image](../../../website/img/photos/1922-eureka-band.jpg) and [gallery](../../../website/img/photo-gallery.md), “The Eureka City Band,” front row. The identifications belong to the caption. [Eureka Pioneer Museum, Northern State University, item 771](https://digitalcollections.northern.edu/digital/collection/Eureka/id/771/rec/1) returned a browser challenge.
+
+[^guaranty]: [Bank directory listings for Eureka, 1888–1932](../../sources/dakota/eureka-bank-directory-listings-1888-1932.md), July 1921 through July 1930, Guaranty State Bank, vice-president column.
 
 [^civic]: *Eureka, 1887–1937*, second printing, [city history](../../sources/dakota/eureka-1887-1937.md#history-of-the-city-of-eureka), p. 24, first column, Hennecke’s resignation, the 1913 vacancies and the election of 1914. P. 269, “Civic Organization,” second paragraph, 12 July 1920 and the one-year directors.
 
