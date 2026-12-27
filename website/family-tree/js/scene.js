@@ -36,6 +36,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
     let animation, frameId, momentum, scope, savedCamera;
     let selected, hover, pressed, route, active = new Set(), focus = new Set();
     let labelBoxes = [], visible = [], rotating = true, detailed = false, pause, unblocked;
+    let picking = false, picks = 0;
 
     function viewport() {
         const bounds = document.querySelector('#panel').getBoundingClientRect();
@@ -243,13 +244,18 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         }
     }
 
-    function draw(now=performance.now()) {
+    function draw(now) {
         const view=viewport();
         const lens=projection(camera,view);
         const sector=tree.sectors[facing(tree,camera.yaw)];
         onTurn(sector,scope);
         view.blocks=controls.map(c=>c.getBoundingClientRect());
-        if (document.querySelector('#generations').open) view.blocks.push(document.querySelector('.generationPicker').getBoundingClientRect());
+        // Names under the generation picker make way until it closes. Count the
+        // closings so that opening it doesn't invite others into their places.
+        const open=document.querySelector('#generations').open;
+        if (picking && !open) picks++;
+        picking=open;
+        if (open) view.blocks.push(document.querySelector('.generationPicker').getBoundingClientRect());
         illuminate(tree,lens,view,scope,route,focus,neon,tones);
         renderer.draw(lens,width,height,lastGeneration,neon);
         ctx.setTransform(ratio,0,0,ratio,0,0);
@@ -296,7 +302,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         const {list,busy,wait}=names.arrange(visible,view,{now,still:reduceMotion.matches,
             limit:(mobile ? 9 : 15)*Math.min(1.7,scope ? Math.max(1,camera.zoom/1.65) : camera.zoom),
             held:new Set([pressed,hover,focused].filter(Boolean)),
-            stage:[selected,route,scope,lastGeneration,detailed,view.right,view.top,view.bottom,width,height]});
+            stage:[selected,route,scope,lastGeneration,detailed,picks,view.right,view.top,view.bottom,width,height]});
         labelBoxes=list.filter(box=>box.up);
         if (focused && !names.up(focused)) element.focus({preventScroll:true});
         const used=new Set(list.map(plate));
@@ -565,7 +571,8 @@ export function scene(tree, onSelect, onBranch, onTurn) {
             } else {
                 clearTimeout(lastTap?.timer);
                 lastTap={x,y,timer:setTimeout(()=>{
-                    lastTap=pressed=null;
+                    lastTap=null;
+                    if (!pointers.size) pressed=null;
                     if (p && visible.includes(p)) onSelect(p);
                 },260)};
                 tap=null;

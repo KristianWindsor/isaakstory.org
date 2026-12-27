@@ -79,6 +79,8 @@ export function nameplates(rules) {
         const resting=fresh || now-movedAt>=pause;
 
         const present=new Set(people);
+        // A pin facing away has no name to hold on to, only a dot.
+        held=new Set([...held].filter(p=>present.has(p) && p.screen.label>=0.08));
         const rank=plate=>held.has(plate.p) ? 1000 : plate.p.screen.rank;
         const pins=people.filter(p=>p.screen.pin>0.1);
         const up=()=>[...plates.values()].filter(plate=>plate.up);
@@ -117,8 +119,9 @@ export function nameplates(rules) {
                     const box=boxAt(plate,spot,view);
                     if (obstructed(plate,box,others,named,false,family)) continue;
                     const count=covered(plate,box,3);
-                    // A name already up takes the shortest way out of trouble.
-                    const cost=count+(/above|below/.test(spot) ? upright : / (high|low)/.test(spot) ? 0.6 : / /.test(spot) ? 0.3 : 0)-
+                    // A name already up takes the shortest way out of trouble. The
+                    // selected path stays compact so that all of it can be named.
+                    const cost=(rules.standing(plate.p)>1 ? 0 : count)+(/above|below/.test(spot) ? upright : / (high|low)/.test(spot) ? 0.6 : / /.test(spot) ? 0.3 : 0)-
                         (spot===plate.spot && plate.known ? 0.4 : 0)+
                         (plate.up ? Math.hypot(box.l-plate.box.l,box.t-plate.box.t)/60 : 0);
                     if (count<=most && cost<least) {
@@ -162,7 +165,9 @@ export function nameplates(rules) {
         // Take a free spot, or one held by names that matter much less.
         function place(plate,most=Infinity) {
             const {p}=plate;
-            const loyal=other=>held.has(other.p) || p.screen.rank<other.p.screen.rank+outrank;
+            // Others make way for a held name, but hovering over a dot moves nobody.
+            const bid=plate.up ? rank(plate) : p.screen.rank;
+            const loyal=other=>held.has(other.p) || bid<other.p.screen.rank+outrank;
             const buried=kept.filter(other=>over(p.screen,other.box,2));
             let found=buried.length ? null : search(plate,kept,most), losers=[];
             if (!found && !buried.some(loyal)) {
@@ -174,6 +179,16 @@ export function nameplates(rules) {
                 const least=kept.reduce((a,b)=>rank(b)<rank(a) ? b : a);
                 if (loyal(least)) found=null;
                 else losers=[least];
+            }
+            // On a crowded path, one neighbor steps aside for the next name.
+            if (!found && rules.standing(p)>1) for (const other of kept) {
+                const rest=kept.filter(q=>q!==other);
+                const mine=!rest.some(q=>over(p.screen,q.box,2)) && search(plate,rest);
+                const theirs=mine && !over(other.p.screen,mine.box,6) && search(other,[...rest,{p,box:mine.box}]);
+                if (!theirs || over(p.screen,theirs.box,6)) continue;
+                settle(other,theirs);
+                found=mine;
+                break;
             }
             if (!found) {
                 plate.up=false;
@@ -203,9 +218,24 @@ export function nameplates(rules) {
             plate.dated=namesakes.length>0;
             plate.text=rules.text(p,plate.dated);
             if (!place(plate,most)) return false;
-            for (const other of namesakes) other.dated=true;
+            for (const other of namesakes) if (!other.dated && other.up) date(other);
             return true;
         }
+        // Add the dates to a name already up, if there is room for them.
+        function date(plate) {
+            const {text}=plate;
+            const others=kept.filter(other=>other!==plate);
+            plate.text=rules.text(plate.p,true);
+            const box=boxAt(plate,plate.spot,view);
+            const spot=obstructed(plate,box,others,new Set(others.map(other=>other.p)),true) ?
+                search(plate,others) : {spot:plate.spot,box};
+            if (spot) {
+                plate.dated=true;
+                settle(plate,spot);
+            } else plate.text=text;
+        }
+        // Names already seen since the last flight go before others of similar rank.
+        const claim=p=>p.screen.rank+(plates.get(p)?.known ? outrank : 0);
         // In mid-turn, people on the main lines and in the selected family can
         // return as soon as their pins are clear. Everyone else waits.
         function review(room,everyone=true) {
@@ -221,7 +251,7 @@ export function nameplates(rules) {
             }
             const waiting=people.filter(p=>!plates.get(p)?.up && (held.has(p) || (rules.admits(p,false) &&
                 p.screen.label>(rules.standing(p) ? 0.08 : 0.35) && (everyone || rules.standing(p) || rules.landmark(p)))))
-                .sort((a,b)=>b.screen.rank-a.screen.rank);
+                .sort((a,b)=>claim(b)-claim(a));
             for (const p of waiting) {
                 if (count>=room) break;
                 const wanted=rules.standing(p) || held.has(p);
@@ -248,7 +278,7 @@ export function nameplates(rules) {
             if (far) reviewed=previous;
             reviewedAt=now;
         } else {
-            for (const p of held) if (present.has(p) && !plates.get(p)?.up) admit(p,Infinity);
+            for (const p of held) if (!plates.get(p)?.up) admit(p,Infinity);
         }
 
         // The first frame after a rest starts a fade instead of jumping ahead.

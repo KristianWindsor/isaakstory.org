@@ -243,26 +243,27 @@ assert.notEqual(first.x,rotated.x);
 // Names keep their places. Drag the real tree one pixel at a time through a
 // simulated clock and count each name that arrives, leaves or changes spots.
 const landmark=p=>p.direct || (p.generation===2 && !p.partner);
-function drag(start) {
-    const stage={...view,unit:0.58,cx:720,cy:420,right:1440,floor:890,
-        blocks:[{left:43,top:27,right:323,bottom:140,width:280},{left:1081,top:813,right:1397,bottom:859,width:316}]};
+function drag(start,path=new Set(),shape={}) {
+    const stage={...view,unit:0.58,cx:720,cy:420,right:1440,floor:890,...shape,
+        blocks:shape.blocks || [{left:43,top:27,right:323,bottom:140,width:280},{left:1081,top:813,right:1397,bottom:859,width:316}]};
     const target={...initial,...start};
-    let now=1000, eye, held=new Set(), last=new Map();
+    let now=1000, eye, held=new Set(), last=new Map(), visible;
     const names=nameplates({
-        landmark, standing:()=>0,
-        admits:(p,up)=>p.screen.label>=0.08 && target.zoom*p.screen.perspective*(up ? 1.18 : 1)>=
-            (landmark(p) || p.mass>=9 || p.generation===6 ? 0.44 : p.partner ? 1.52 : p.mass>1 ? 1.26 : 2.15),
-        text:p=>({w:Math.ceil(p.name.length*7.2)+14,h:39,roomy:p.mass>8 || p.generation===2,through:p.direct}),
+        landmark, standing:p=>path.has(p) ? 2 : 0,
+        admits:(p,up)=>p.screen.label>=0.08 && (path.size ? path.has(p) : target.zoom*p.screen.perspective*(up ? 1.18 : 1)>=
+            (landmark(p) || p.mass>=9 || p.generation===6 ? 0.44 : p.partner ? 1.52 : p.mass>1 ? 1.26 : 2.15)),
+        text:(p,dated)=>({w:Math.ceil(p.name.length*6.9)+14,h:path.size && !dated ? 24 : 39,dated,roomy:p.mass>8 || p.generation===2,through:p.direct}),
         clear:p=>sight.around(eye,p,stage)>=3
     });
     function show() {
         eye=projection(target,stage);
         const people=tree.people.filter(p=>{
             const zone=exposure(tree,p,target.yaw), s=p.screen=eye.project(p.pos);
-            Object.assign(s,zone,{rank:(landmark(p) ? 11 : 0)+Math.log(p.mass+1)*2+zone.label*5+s.depth/160});
-            return s.x>=0 && s.x<=1440 && s.y>=0 && s.y<=900 && zone.pin &&
+            Object.assign(s,zone,{rank:(path.has(p) ? 100 : landmark(p) ? 11 : 0)+Math.log(p.mass+1)*2+zone.label*5+s.depth/160});
+            return s.x>=0 && s.x<=stage.right && s.y>=0 && s.y<=900 && zone.pin &&
                 (sight.visible(eye.eye,p.pos,stage,p) || (names.up(p) && sight.around(eye,p,stage)));
         });
+        visible=people;
         const {list}=names.arrange(people,stage,{now,held,still:true,stage:[],limit:15*Math.min(1.7,target.zoom)});
         const current=new Map(list.map(box=>[box.p,box]));
         let changes=0;
@@ -279,7 +280,7 @@ function drag(start) {
     }
     show();
     return {
-        names, held, show, get shown() {return last;},
+        names, held, show, get shown() {return last;}, get visible() {return visible;},
         turn(pixels,wait=16) {
             target.yaw-=pixels*0.006;
             now+=wait;
@@ -315,6 +316,32 @@ for (const start of [{},crowded]) {
         hand.turn(1);
         assert.ok(hand.shown.has(followed.p) || !sight.around(projection({...initial,...crowded,yaw:crowded.yaw-(i+1)*0.006},
             {...view,unit:0.58,cx:720,cy:420}),followed.p,view),'The followed name should stay up');
+    }
+    // Hovering over a dot that faces away must not create an invisible name.
+    const still=drag({}), away=still.visible.filter(p=>p.screen.label<0.08);
+    assert.ok(away.length>10);
+    for (const p of away) {
+        still.held.add(p);
+        still.show();
+        assert.ok(!still.shown.has(p),p.id+' has an invisible name');
+        still.held.clear();
+    }
+    // Once two namesakes are up, at least one of them is told apart.
+    const twins=[...still.shown.values()].filter((a,i,all)=>all.some(b=>b!==a && b.p.name===a.p.name));
+    assert.ok(twins.length>1 && twins.some(box=>box.text.dated),'Namesakes should differ');
+
+    // On a phone above the open panel, everyone on a selected path who can
+    // be seen has a name.
+    const phone={unit:0.3685,radial:0.57,right:390,cx:195,cy:262,top:94,bottom:430,floor:428,mobile:true,
+        blocks:[{left:16,top:14,right:182,bottom:92,width:166},{left:205,top:14,right:374,bottom:50,width:169}]};
+    for (const p of tree.people.filter((p,i)=>p.direct || i%12===0)) {
+        if (p===tree.root) continue;
+        const steps=rootPath(tree,p), route=[tree.root,...steps.map(s=>s.person)];
+        const household=p.edges.map(e=>e.person);
+        const shot=drag(frame(tree,{...view,...phone},sight,route,[p,...household,...route],routePoints(tree,steps),
+            initial.yaw,household),new Set(route),phone);
+        for (const q of route) assert.ok(shot.shown.has(q) || !shot.visible.includes(q) || q.screen.label<0.08,
+            q.id+' on the path to '+p.id+' has no name');
     }
     // A long turn brings in the other families, even without a pause.
     const orbit=drag({}), met=new Set();
