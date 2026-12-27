@@ -33,7 +33,7 @@ Philip Schamber came to Eureka in 1889 to sell hardware and machinery with his f
 
 Wartime prosperity lifted deposits from $107,000 in 1915 to $687,760 in January 1921. The farm depression that followed cut them in half by 1923.[^directory]
 
-August W. Schumacher joined as assistant cashier by January 1919 and rose to cashier by 1925.[^directory] His wife, Rose, was the sister of [Eva Roesch Isaak](eva-roesch-isaak-1900.md), who had worked in one of the town’s two banks before her marriage in 1919.[^schumacher] He was elected mayor of Eureka in 1936.[^mayor]
+August W. Schumacher joined as assistant cashier by January 1919 and rose to cashier by 1925.[^directory] His wife, [Rose Roesch](rose-roesch-schumacher-1896.md), was the sister of [Eva Roesch Isaak](eva-roesch-isaak-1900.md), who had worked in one of the town’s two banks before her marriage in 1919.[^schumacher] He was elected mayor of Eureka in 1936.[^mayor]
 
 The bank also owned land north of the fairgrounds, which it leased to the town’s golf club.[^golf]
 

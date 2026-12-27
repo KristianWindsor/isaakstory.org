@@ -19,7 +19,16 @@ export const BRICKS = [[rgb(0xcf937c), 38], [rgb(0xbd7f6d), 20], [rgb(0xf0d9b6),
 export const DOORS = [rgb(0xf2f1ec), rgb(0xf2f1ec), rgb(0xf2f1ec), rgb(0x7c2a26), rgb(0x2f4257), rgb(0x54402f), rgb(0x2e4a3b), rgb(0x23262a)];
 
 const BUFF = rgb(0xf3dcb6), RUST = rgb(0xc98672), STUCCO = rgb(0xe6dcc6);
-/** Fronts that a record describes: siding and the few features worth building. Where it names no color, the color is a guess. */
+/** The covered porch where David Isaak’s house stood (porch.js), imagined under the measured roof. Plan feet; `rail` and `up` are heights above its floor. */
+const PORCH = {
+  x0: -323.4, x1: -304.75, back: 339.4, front: 346.65, tread: 1.05,
+  steps: [-322.2, -317], door: -319.5, window: -309.4, rail: 2.3, up: 6.75,
+  chair: [-310.6, 342.1], posts: [-322.95, -316.75, -305.05],
+  bowls: [[-306.0, 340.3], [-306.75, 340.2]], pots: [[-323.0, 347.6, 1], [-316.2, 347.75, .8]], table: [-313.1, 341.2],
+  view: { x: -312.5, z: 343, dist: 50, yaw: .1, pitch: .17, stand: [-311, 358.6, 0] }, // from over the street, clear of the trees on its far side, and on the sidewalk
+};
+
+/** Fronts that a record describes: siding and the few features worth building. Where it names no color, the color is a guess. The porch is the one exception. */
 export const HAND = {
   'building-3281w-1974n': { wall: 'wide', color: rgb(0x9a3b30), trim: WHITE, roof: 'asphalt', barn: true },
   'garage-1435e-1251n': { wall: 'lap', color: WHITE }, 'house-1555e-1196n': { wall: 'lap', color: CREAM, over: 2.4 },
@@ -29,6 +38,7 @@ export const HAND = {
   'house-1824e-263n': { wall: 'lap', color: WHITE }, 'main-540': { wall: 'lap', color: WHITE }, 'house-59w-314s': { wall: 'stucco', color: STUCCO, trim: rgb(0x5b4030), brace: true, hood: 'gable' },
   'pfeffer-565': { wall: 'lap', color: WHITE }, 'house-1416e-947s': { wall: 'stucco', color: STUCCO, trim: rgb(0x6b4a36), brace: true, hood: 'gable' }, 'house-423w-1191s': { wall: 'lap', color: WHITE, hood: 'gable' },
   'house-627w-1320s': { wall: 'lap', color: GRAY, hood: 'gable' }, 'house-348e-1458s': { wall: 'stucco', color: STUCCO, trim: rgb(0x6b4a36), brace: true, hood: 'gable', over: 2.2 },
+  'house-313w-321s': { porch: PORCH },
   '9th-410': { wall: 'brick', color: RUST }, 'f-310': { wall: 'brick', color: rgb(0xbd7b68) }, 'g-909': { wall: 'brick', color: rgb(0xc27a66), spire: [-665.2, 107.1, 27] },
   'market-107-108': { wall: 'block', color: WHITE, front: 'block' }, 'market-109-b': { wall: 'brick', color: BUFF, front: 'panel', panel: rgb(0xd99a83), arches: true }, '7th-606': { wall: 'brick', color: BUFF, front: 'panel', panel: WHITE, arches: true },
   'market-111': { wall: 'ribbed', color: WHITE, front: 'panel', panel: rgb(0x7f97ac), awning: 'shingle', awningColor: rgb(0x9a3b30) }, 'market-113-b': { wall: 'brick', color: RUST, front: 'bank' },

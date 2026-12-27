@@ -8,6 +8,7 @@ aliases:
   - "Andreas Isaac"
 dates: "about 1751 – 20 September 1835"
 related_ids:
+  - founding-of-kulm-1815
   - karl-isaak-1796
   - isaak-family-tree
   - saxon-marches-through-pabianice-1812
@@ -23,7 +24,7 @@ places:
 
 # Andreas Isaak (about 1751–1835)
 
-Last researched 26 December 2026.
+Last researched 27 December 2026.
 
 **Andreas Isaak died at Kulm on 20 September 1835, a widower aged 84.** His birthplace looks like **Berlin**. His name and his age are four images apart in the register. The [reconstructed entry](#the-september-death-and-the-displaced-ages) supports a birth about **1750–51**. The four-year-old on the facing leaf appears to be **Friedrich Hehr of Wittenberg**.[^death][^ages][^hehr]
 
@@ -381,7 +382,7 @@ Stumpp’s Dorothea of 1803 is close in age. The Kulm list and the Alt-Elft deat
 
 | Person to trace | Evidence and consequence |
 |---|---|
-| **Andreas**, possibly the man born 1789 | Gottfried was born 11 December 1816 to Andreas and Anna Maria Kols, indexed under Tarutino with *Mardor* in the remarks. On 14 January 1817 a Gottfried Isaak died at Kulm, five weeks old, father Andreas. The **34 days** and father’s name make a strong match. Compare the old name Madar. The death does not identify the mother. Either adult Andreas could have fathered a child in 1816. Neither can be attached by age alone. This child cannot be Karl’s Gottfried born about 1820.[^early][^origins][^carl] |
+| **Andreas**, possibly the man born 1789 | Gottfried was born 11 December 1816 to Andreas and Anna Maria Kols, indexed under Tarutino with *Mardor* in the remarks. On 14 January 1817 a Gottfried Isaak died at Kulm, five weeks old, father Andreas. The **34 days** and father’s name make a strong match. The old place identification now looks strong. The [settlers’ office table](https://www.academia.edu/176518072/Southern_Bessarabia_and_Budjak_in_the_1808_1820s_Sources_on_Archaeology_History_and_Cartography_Південна_Бессарабія_та_Буджак_у_1808_1820_х_роках_джерела_з_археології_історії_картографії_2026), p. 54, gives *Мардарская* for Kulm, and [other births](../events/founding-of-kulm-1815.md#children-and-parents-before-the-main-kulm-index) repeatedly match Kulm couples. The death does not identify the mother. Either adult Andreas could have fathered a child in 1816. Neither can be attached by age alone. This child cannot be Karl’s Gottfried born about 1820.[^early][^origins][^carl] |
 | **Johann** with Luise Mueller | In 1828 distinguish Johann born to this couple at Tarutino on **25 January** from Johann born to Christian and Maria Jesky at Kulm on **1 May**, Johann Samuel to Karl and Elisabeth Stremsky there on **23 May**, and Johann to Johann Michael and Tumm there on **24 July**. Johann and Mueller reappear for August in Tarutino in 1833 and Justine in Dennewitz in 1835. The Alt-Elft marriage index gives August’s father as Johann in 1855. The 2003 NDGenWeb introduction calls August Sr. and Karl’s Gottlieb first cousins. That suggests Johann and Karl might be brothers, though the cousin claim alone cannot identify which parents were related. Richard’s *Blacka*, the settlement list’s *Blaka* and Wahl’s **1798** Johann on the same Dennewitz page as Christian of **1830** give a test. Look there for both spouses’ full dates, then compare the book indexing Johann as about 1800. The 1830s birth index also has a daughter **Wilhelmina** in 1839 absent from this branch of the chart. Avoid choosing a modern village on spelling alone.[^isaak-1952][^early][^later][^august][^wahl][^alpha][^branches] |
 | **Christian** with Maria Jeske | Karoline Wilhelmine’s birth in 1824 precedes the indexed Isak–Jeske marriage of 7 May 1825. Recheck the dates. The pair appear in Kulm in 1836 and at Tarutino in 1839. Keep separate the Christian born about 1821 associated with Wilhelmine Selcho, married in 1845. A child in 1824 excludes that Christian as the father. The chart’s fourth son, a blacksmith in Bucharest with two unnamed children, has no wife or dates given. The town history calls **the younger Michel’s son** Christian a blacksmith too. The trade cannot identify the Bucharest man.[^isaak-1952][^kulm-nd][^bapt][^early][^later][^selcho][^memoir][^wahl] |
 | **Ernst Gottlieb** | Two entries for Johann on 20 September 1832 in Neu-Elft give Ernst and Gottlieb respectively with Barbara Richter. In 1835 the name appears as Ernst Gottlieb with Friedrike Richter. The 1831 marriage gives Friederika. Compare the 1848 groom Ernst, 37, born in *Lischo* in Poland. Richard’s fifth son Ernst has a son Christian near Scotland, South Dakota. A Christian was born in Neu-Elft on **8 March 1834** to Ernst Isaack and Friederique Richter. That is a specific candidate to trace across the ocean. Wahl puts Ernst and a Christian on the same page at different house numbers, 41 and 42. Only the 1835 entry here combines Ernst and Gottlieb.[^isaak-1952][^branches][^wahl] The mother’s differing names and any relationship to Karl still need checking.[^early][^later][^august] |

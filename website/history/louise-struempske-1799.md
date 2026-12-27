@@ -20,7 +20,7 @@ The church records of Kulm call her Louise, Louisa, Elisabeth, Anna Elisabeth an
 
 ## Early life
 
-Louise was born in Poland[^death] on April 10, 1799, and confirmed in the Lutheran church in 1814, soon after her fifteenth birthday.[^book] Few Lutheran pastors served the Germans of central Poland, and in most of their villages a schoolmaster led the services.[^worship] That fall the first German settlers from the Duchy of Warsaw reached Bessarabia. They wintered in Moldavian villages and founded [Kulm](kulm-bessarabia.md) in the spring of 1815.[^treichel]
+Louise was born in Poland[^death] on April 10, 1799, and confirmed in the Lutheran church in 1814, soon after her fifteenth birthday.[^book] Few Lutheran pastors served the Germans of central Poland, and in most of their villages a schoolmaster led the services.[^worship] The families who [founded Kulm](founding-of-kulm-1815.md) reached Bessarabia that fall. They wintered in Moldavian villages and moved onto the steppe in the spring of 1815.[^treichel]
 
 Two other Struempskes of her generation lived in the colony. Samuel (1807–1880) was godfather to her son Johann Samuel. Anna Rosina, the wife of Christian Stelter, was godmother to Gottlieb and August, and Karl was godfather to one of the Stelters’ sons.[^births] They may have been her brother and sister.
 

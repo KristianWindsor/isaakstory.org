@@ -1,13 +1,13 @@
 ---
 borders: kulm
-aliases: Culm; Madar; Paulsberg; Pidhirne; Підгірне; Кульм
+aliases: Culm; Madar; Mardar; Paulsberg; Pidhirne; Підгірне; Кульм; Мардарская; Павловская; Кульмская
 novel: kolonne; the-capping; give-us-this-day; a-wolf-in-the-hollow; the-same-stars; the-locked-wells
 facts:
   Founded: 1815
   Today: Pidhirne, Odesa region, Ukraine
   Colonists: German Lutherans, mostly from Poland
   Land: About 6,360 desyatinas (17,200 acres), granted by the Crown
-  Population: 762 (1827) · 1,454 (1859) · 2,202 (1875)
+  Population: 624 (1818) · 762 (1827) · 1,454 (1859) · 2,202 (1875)
 ---
 # Kulm, Bessarabia
 
@@ -19,28 +19,31 @@ Kulm was a German Lutheran farming colony in southern Bessarabia, then part of t
 
 ## Founding
 
-Russia took Bessarabia from the Ottoman Empire in 1812 and invited German farmers living in Poland to settle its southern steppe. It offered them land, ten years without taxes, cash help, freedom of religion and freedom from military service.[^founding] The families who founded Kulm arrived in the fall of 1814 and spent the winter in Moldavian villages. In the spring of 1815, 124 families, 520 people in all, went out to the land assigned to them. They included Isaaks from the area of [Pabianice](pabianice.md), near Łódź, along with Winters and Schulzes.[^founding]
+Most of the families who [founded Kulm](founding-of-kulm-1815.md) traveled from Poland to Bessarabia in 1814 under the leadership of [Gottfried Radach](gottfried-radach.md). They spent the winter in Moldavian villages. In the spring they went out to the land the Russian government had set aside for them. Among them were the Isaaks, Flegels, Hilles, Kisons and Bankos from around [Pabianice](pabianice.md), near Łódź.[^report][^treichel]
 
-They first built in the valley of the Kogilnik river, where the fog and the steep haul up to the fields soon drove them out. A search party found springs all over the hillside, and the village moved up the slope.[^report] The Crown gave each family flour, salt, seed, tools, a cow, a wagon and a pair of oxen.[^report] The place had been called Madar, and for a year it was Paulsberg. Then the government named it Kulm, after the battle of 1813 in which the Russians and their allies defeated a French army.[^founding]
+Their first huts stood in the valley of the Kogilnik River. Fog gathered there, and bringing the harvest down the slope by wagon would have been difficult. Twelve men found springs on the hillside, and the authorities approved a new site closer to the fields. The settlers began building houses there in the fall.[^report]
+
+The early settlement went by the names Madar and Paulsberg. By 1818 the government had named it Kulm after the battle fought in Bohemia in 1813.[^names]
 
 ## The village
 
-Kulm lay along a single street more than a mile long and about 330 feet wide. Each farmyard was 130 feet across and ran back 820 feet from the road.[^founding] By 1827 it had 107 houses, most of them of stone, with 120 wells, two windmills and a new vineyard or orchard for every farm.[^survey]
+Kulm lay along a single street more than a mile long and about 330 feet wide. Each farmyard was 130 feet across and ran back 820 feet from the road.[^founding] By 1827 it had 107 houses, most of them of stone, with 120 wells, two windmills and 108 new vineyards and orchards.[^survey]
 
 | Year | Houses | People | Horses | Cattle | Sheep |
 |---|---:|---:|---:|---:|---:|
+| 1818 | 75 finished, 33 nearly ready | 624 | 140 | 1,288 | 200 |
 | 1827 | 107 | 762 | 357 | 1,714 | 987 |
 | 1859 | 137 | 1,454 | | | |
 | 1870 | 198 | 2,002 | 986 | 1,381 | 2,065 |
 | 1875 | 201 | 2,202 | 780 | 1,467 | 2,760 |
 
-*Figures from Russian surveys and official lists.[^survey][^list][^egunov] The 1859 list counts farmyards.*
+*Figures from Russian surveys and official lists.[^first][^survey][^list][^egunov] The 1859 list counts farmyards.*
 
 ## Land
 
-The Crown granted land to the colony as a whole. It belonged to the community permanently and couldn’t be sold or mortgaged without the consent of the community and the authorities.[^statute] The settlers divided it into 108 farms of about 60 desyatinas (160 acres) each. Families without a farm lived in the village as laborers and craftsmen and had no vote in its assembly.[^founding]
+The Crown granted land to the colony as a whole. It belonged to the community permanently and couldn’t be sold or mortgaged without the consent of the community and the authorities.[^statute] In 1818 the village had 108 farm households, and the fields were still undivided. The colonial office rented out unused land and used the proceeds to build mills, schools and bridges.[^first] Families without a farm lived in the village as laborers and craftsmen and had no vote in its assembly.[^founding]
 
-There was too little land almost from the start. A government survey of the 1820s found the colony short by the equivalent of 15 farms.[^survey] The grant never grew, while the population nearly tripled by 1875. By then there were fewer than 3 desyatinas (8 acres) for each person, down from more than 8.[^survey][^egunov] Under the colonial statute a farm passed undivided to one son, normally the youngest.[^statute] His brothers had to learn a trade, work for others or look for land outside the colony.
+There was too little land almost from the start. In 1818 the settlers already had less than the promised 60 desyatinas per family.[^first] By 1827 surveyors reckoned the shortage at the equivalent of 15 farms.[^survey] Between 1827 and 1875 the population nearly tripled while the original grant stayed the same. By then there were fewer than 3 desyatinas (8 acres) for each person, down from more than 8.[^survey][^egunov] Under the colonial statute a farm passed undivided to one son, normally the youngest.[^statute] His brothers had to learn a trade, work for others or look for land outside the colony.
 
 [Karl Isaak](karl-isaak-1796.md) held farm no. 93 and had at least seven sons.[^farms] Gottlieb and Louise left about 1861 because of what he called “the shortage of land.”[^memoir]
 
@@ -59,13 +62,15 @@ Many of those who left became tenants on the estates of Russian nobles nearer th
 
 ## Government
 
-The farm owners elected a mayor, or *Schulz*, and two assistants. The mayor could fine or jail offenders. Until 1871 the colonies answered to a special committee for foreign settlers in Odessa and corresponded with it in German. That year Russia abolished their separate status, and in 1872 Kulm became a township of its own, with its own court.[^administration][^law]
+[Martin Wegner](martin-wegner.md) served as Kulm’s first headman from 1815 to 1818. Karl Schütze was the first clerk.[^treichel] The farm owners elected a headman, or *Schulz*, and two assistants. The headman could fine or jail offenders. The colonies later answered to a special committee for foreign settlers in Odessa and corresponded with it in German until 1871. That year Russia abolished their separate status, and in 1872 Kulm became a township of its own, with its own court.[^administration][^law]
 
 The village kept a grain store from 1833, which lent seed and food after bad harvests, and a fire insurance fund from 1849. An orphans’ fund invested children’s inheritances by lending to villagers at 6 percent.[^administration]
 
 ## Church and school
 
-Kulm belonged to the Lutheran parish of Tarutino, seven miles away, and the pastor came about twelve times a year.[^parish] On other Sundays the schoolteacher read a sermon. He also baptized most of the children and buried most of the dead. Services were held in a stone prayer house from 1831 until a church was dedicated in 1868.[^church]
+Kulm belonged to the Lutheran parish of Tarutino, seven miles away. Its first pastor, [Friedrich Schnabel](friedrich-schnabel.md), was arrested during the [uprising at Tarutino](tarutino-uprising-1815.md) in 1815. He probably returned to the parish before his death in 1820.[^pastor]
+
+By the 1860s the pastor came about twelve times a year.[^parish] On other Sundays the schoolteacher read a sermon. He also baptized most of the children and buried most of the dead. Services were held in a stone prayer house from 1831 until a church was dedicated in 1868.[^church]
 
 Children went to school from mid-November to mid-February, when there was no work in the fields. Until 1846 the teachers were villagers. That year Johann Straub came from Klöstitz and found 250 pupils in his classroom. Eighty could read and sixty could write.[^church]
 
@@ -84,6 +89,11 @@ Cholera killed twenty people in July 1831, and an earthquake in 1839 dried up so
 From the 1870s many families left for Dakota Territory, where settlers gave the name Kulm to a town in what is now North Dakota. Bessarabia became Romanian in 1918 and Soviet in June 1940. That fall the remaining Germans were resettled under an agreement between Germany and the Soviet Union. The last service in the church was held on September 29, 1940.[^resettlement]
 
 ## References
+
+[^treichel]: David Treichel, “Kurze Geschichte der Gemeinde Kulm,” *Deutscher Volkskalender für Bessarabien*, 1932, [p. 81](https://nbn-resolving.org/urn:nbn:de:bvb:355-ubr13933-0085-1) and [p. 91](https://nbn-resolving.org/urn:nbn:de:bvb:355-ubr13933-0095-0) (in German).
+[^names]: Bessarabian Foreign Settlers’ Office, Odesa 6/1/1245, leaves 10–10v, in I. Sapozhnykov et al., [*Southern Bessarabia and Budjak*](https://www.academia.edu/176518072/Southern_Bessarabia_and_Budjak_in_the_1808_1820s_Sources_on_Archaeology_History_and_Cartography_Південна_Бессарабія_та_Буджак_у_1808_1820_х_роках_джерела_з_археології_історії_картографії_2026), 2026, pp. 53–54. [*Сынъ Отечества*](https://upload.wikimedia.org/wikipedia/commons/0/0a/%D0%A1%D1%8B%D0%BD_%D0%9E%D1%82%D0%B5%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%B0_1823_%D0%A2%D0%BE%D0%BC_087_688_%D1%81..pdf#page=302), 1823, pp. 296–297. Treichel, [p. 89](https://nbn-resolving.org/urn:nbn:de:bvb:355-ubr13933-0093-8). · [Research notes](../../research/dossiers/events/founding-of-kulm-1815.md#the-early-names)
+[^first]: “Statistics of the Warsaw Colonies,” [*Сынъ Отечества*](https://upload.wikimedia.org/wikipedia/commons/0/0a/%D0%A1%D1%8B%D0%BD_%D0%9E%D1%82%D0%B5%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%B0_1823_%D0%A2%D0%BE%D0%BC_087_688_%D1%81..pdf#page=314), 1823, no. 33, pp. 308–310 and [p. 302](https://upload.wikimedia.org/wikipedia/commons/0/0a/%D0%A1%D1%8B%D0%BD_%D0%9E%D1%82%D0%B5%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%B0_1823_%D0%A2%D0%BE%D0%BC_087_688_%D1%81..pdf#page=308) (in Russian). · [Transcription](../../research/sources/bessarabia/kulm-1818-survey-ru.md) · [English translation](../../research/sources/bessarabia/kulm-1818-survey-en.md)
+[^pastor]: E. I. Druzhinina, [*Southern Ukraine in 1800–1825*](https://files.znu.edu.ua/files/Bibliobooks/Dotsenko/0013216.pdf#page=73), 1970, pp. 142–143. Bessarabian Foreign Settlers’ Office, [parish proposal, 1819](https://www.academia.edu/176518072/Southern_Bessarabia_and_Budjak_in_the_1808_1820s_Sources_on_Archaeology_History_and_Cartography_Південна_Бессарабія_та_Буджак_у_1808_1820_х_роках_джерела_з_археології_історії_картографії_2026), p. 54. R. Drefs, [Tarutino deaths](https://www.odessa3.org/collections/bess/early/link/deaths.txt), Friedrich Schnabel, 1768270/3 p. 6. · [Research notes](../../research/dossiers/events/tarutino-uprising-1815.md#was-he-still-a-prisoner)
 
 [^founding]: “The Establishment of the Village of Kulm,” [*Kulm Community Homeland Book*](https://www.blackseagr.org/pdfs/konrad/Kulm%20Community%20Homeland%20Book.pdf), 1968, translated by Allen E. Konrad. · [Transcription](../../research/sources/bessarabia/kulm-community-homeland-book.md#the-establishment-of-the-village-of-kulm)
 [^report]: “Community Report of 1848,” [*Kulm Community Homeland Book*](https://www.blackseagr.org/pdfs/konrad/Kulm%20Community%20Homeland%20Book.pdf), 1968, translated by Allen E. Konrad. · [Transcription](../../research/sources/bessarabia/kulm-community-homeland-book.md#community-report-of-1848)

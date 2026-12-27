@@ -9,6 +9,9 @@ aliases:
   - "Mrs. Albert Isaak"
   - "Mrs. A. F. Isaak"
 related_ids:
+  - friedrich-roesch-1867
+  - rosina-trefz-roesch-1869
+  - roesch-family
   - albert-isaak-1887
   - eureka-banks-1887-1937
   - eureka-south-dakota
@@ -24,9 +27,11 @@ places:
 
 # Eva Roesch Isaak (1900–1978)
 
-Last researched 2026-12-26.
+Last researched 2026-12-27.
 
 Eva, daughter of **Frederick Roesch and Rosina Trefz**, was born **10 July 1900** in Edmunds County, South Dakota. She married [Albert F. Isaak](albert-isaak-1887.md) at **Hosmer on 11 November 1919**. They later managed a store together in Eureka and bought another in Cedar Falls.[^birth][^wedding][^store]
+
+**Her family.** [Friedrich’s family](friedrich-roesch-1867.md) and [Rosina’s](rosina-trefz-roesch-1869.md) lead to the Lutheran books of Glückstal in Kherson province. The strongest collateral identifications are the Grosz and Jutzy households. See [the family dossier](../topics/roesch-family.md) for all nine surviving children and the evidence about Christina’s adoption and the family story about Friedrich’s.[^parents]
 
 **Which bank?** Their daughter Allegra recalled a bank in **Eureka**. Only two were open: the **German Bank** at 229 Market and the **Farmers & Merchants State Bank** at 112–113 Market. No record names Eva at either. [The evidence now points both ways](#weighing-the-two-banks). Farmers & Merchants had the assistant cashier who later married her sister. The German Bank stood beside the drugstore of Albert’s cousin Henry, and Albert became vice president of the bank that replaced it. See [the banks’ own dossier](../topics/eureka-banks-1887-1937.md).[^memoir][^banks][^listings][^sisters]
 
@@ -70,6 +75,8 @@ Guaranty’s vice president was **A. F. Isaak** in January 1922, July 1923, Janu
 | **Size** | Reported deposits of $1,000,000 in 1919, from false books. The directories list a cashier and no assistant, but a court later heard that Martin Pufahl had been assistant cashier. Another opinion mentions “other officers and employés.” | $539,550. Cashier and assistant cashier listed. |
 | **Weakness** | Neighbors and later business dealings do not show where Eva worked. | Rose could have met August through any introduction in a small town. |
 
+**The cashier’s grandmother.** H. J. Liedle was very likely Herbert Johann, son of John and Elizabeth. The Glückstal entry matching John names his mother as Catharina Roesch. This adds a second officer with a Roesch connection to the 1919 staff. Her precise kinship to Eva’s father remains unknown. [Follow the chain through the baptisms and census](../topics/roesch-family.md#before-the-isaak-wedding).[^liedle]
+
 The sister’s marriage is the closest tie to Eva herself. The German Bank’s ties are mostly to Albert, which fits a story about how *he* met *her*. Neither is proof. Search both with equal care. An earlier version of this dossier put Farmers & Merchants first on the strength of the Schumacher marriage alone.[^listings][^workers][^sisters][^drugwall][^courts]
 
 **Who had her job?** Every page of the January 1920 census of Eureka has now been read. Eight people worked in banks and all were men. No woman teller, bookkeeper or stenographer was at either bank two months after the wedding. That fits Eva’s having left and not been replaced by a woman. It does not tell us which bank lost her.[^workers]
@@ -100,7 +107,7 @@ The biographical note in the Anne Roesch Larson finding aid places the family at
 
 The state entries put Frederick in **1902**, Marie in **1904**, Jacob in **1906**, Martha in **1907**, Edward in **1909** and Anna in **1913**. The tree puts Frederick, Mary, Edward and Annie about a year later. The first five records fit the 1910 ages, down to Edward’s 11 months. Edward’s filing, made five days after birth, gives **Rose Treptz** and **Fred Roesch**. His identification depends on the household as well as the names. Six of these seven Roesch entries, including Eva’s, were filed on the same day in 1939. Treat that cluster as potentially dependent.[^school][^birth][^tree]
 
-**How many children?** The mother’s census entries report six births and two children living in 1900, then twelve and eight in 1910. Allegra remembered fourteen births and five childhood losses, three in Russia and two in America. The censuses precede Anna’s birth. The counts refer to different points in time and the finding aid gives no full birth sequence. Check the family documents and baptism and burial registers before assigning the missing births or deaths.[^before][^school][^birth][^sundays][^larson]
+**How many children?** The mother’s census entries report six births and two children living in 1900, then twelve and eight in 1910. Allegra remembered fourteen births and five childhood losses, three in Russia and two in America. The censuses precede Anna’s birth. Melvin Roesch and Sally Roesch Wagner also remembered a boy called Frederick who died in Russia. They hesitated over the total. [Reconciling the counts](../topics/roesch-family.md#how-many-children) would require a loss before Eva’s birth in America and another birth besides Anna after 1910, if every loss was counted the same way.[^cousins] The counts refer to different points in time and the finding aid gives no full birth sequence. Check the family documents and baptism and burial registers before assigning the missing births or deaths.[^before][^school][^birth][^sundays][^larson]
 
 **11 November 1919.** Eva was 19. Albert, 32, gave Eureka as his post office. The clerk entered Edmunds for both residence counties, though Eureka town was in McPherson. Keep the return’s distinction between the couple’s post offices and [Hosmer, where they married](albert-isaak-1887.md#marriage-at-hosmer). The parents’ continued presence in Sangamon and later correspondence under Roscoe help explain why that address was available to Eva. Whether she boarded in Eureka, traveled from home or had already left the job is open.[^wedding][^home20][^letters][^eureka20]
 
@@ -121,12 +128,12 @@ Two details help interpret the move. The **R** for residence on 1 April 1935 was
 
 - **Wedding week.** Start with the issues immediately after Tuesday, 11 November 1919, then one issue on either side. In Pierre ask for the *McPherson County Herald* (3188) and *Eureka Rundschau* (13683). Check the *Ipswich Tribune* (775), *Edmunds County Democrat* (4349) and *Bowdle Pioneer* (4223) for Roscoe and Hosmer correspondence. Look for the bride’s former position, resignations, replacements, lodgings and wedding attendants. Search “Miss” or “Fräulein” Roesch, Rösch, Rosch, Roesh, Eva or Ava, Isaak or Isaac, *Hochzeit*, *Trauung*, *Bank*, *Buchhalterin* and *Stenographin*. Read local columns even if OCR misses the names.[^papers]
 - **Roesch papers.** At Northern State University request **box 1, FF 50** for Eva and Albert, **FF 56** for Allegra’s Roesch memories and **box 5, FF 7** for 1918–21 financial papers. Look for an employer’s letter, pay stub or endorsed salary check. A family deposit or ordinary check would identify a customer’s bank. For the timing of the Schumacher connection, check **box 1, FF 47 and 55**, **box 4, FF 5** and the backs of photographs in **box 7**. Compare any Allegra account with the two memoirs before counting another witness.[^folders]
-- **The collapse, August 1920.** In the *Herald* and *Rundschau* rolls above, read 11–31 August 1920 and the weeks that followed. A failed bank’s staff were interviewed, thanked or laid off in print. The former employee Mrs. Albert Isaak could appear.
+- **The collapse, August 1920.** In the *Herald* and *Rundschau* rolls above, read 11–31 August 1920 and the weeks that followed. Look for interviews with bank staff and notices of departures, including any reference to Mrs. Albert Isaak.
 - **Bank files.** Ask about surviving employee bonds, salary books or minutes for both banks. Every officer of the German Bank was bonded, according to its 1909 advertisement. For German Bank give the successor’s charter **11527** and the receivership date. The National Archives guide identifies receivers’ correspondence and reports in RG 101. It does not establish that a 1919 staff list survives. For Farmers & Merchants give the archive Schamber, Liedle and Schumacher and the number **78-167**.[^charter][^banks][^receiver]
 
 ## Source inventory
 
-Web pages and catalogs checked 26 December 2026. The notes give the editions, scans and access limits.
+Web pages and catalogs checked 26 December 2026. On 27 December rechecked the Sangamon scans, birth details, marriage image, Schumacher household, directory and Larson inventory. The [family source inventory](../topics/roesch-family.md#source-inventory) covers the additional parish, interview and Liedle evidence.[^parents][^cousins][^liedle] The notes give the editions, scans and access limits.
 
 | Source | What to use it for | Limit |
 |---|---|---|
@@ -159,6 +166,12 @@ Web pages and catalogs checked 26 December 2026. The notes give the editions, sc
 - **Death.** Seek the *Santa Barbara News-Press*, 9–16 March 1978, via [Santa Barbara Public Library](https://library.santabarbaraca.gov/books-more/digital-library/santa-barbara-newspapers), in-library access or obituary lookup. Also try the [county genealogical society’s clipping index](https://sbgen.org/obituary/). The [Eureka paper](https://history.sd.gov/archives/NewspaperInfo.aspx?ID=99062850) covers that week on roll **7995**. A hometown notice or a 50th anniversary item around 11 November 1969 could revisit the courtship.
 
 ## Citations
+
+[^parents]: BSGR, *Glueckstal Births & Marriages*, [Rösch group 3668](https://blackseagr.org/pdfs/st-petes/Glueckstal_bm%20-%20Q-Z.pdf#page=62), 1867 no. 99, and [Trefz group 4515](https://www.blackseagr.org/pdfs/st-petes/Glueckstal_bm%20-%20Q-Z.pdf#page=267), 1869 no. 6. [State birth entries](../../sources/dakota/grosz-jutzy-roesch-birth-index-1890-1925.md) for the Grosz and Jutzy households.
+
+[^cousins]: [Northern State interview](https://digitalcollections.northern.edu/digital/api/collection/oralhistories/id/3618/download), RB-100_0185 near 01:00 and RB-100_0186 at 22:00–26:00. The lost child and the 1902 namesake are separate.
+
+[^liedle]: [Eureka 1920, lines 70–73](https://archive.org/details/14thcensusofpopu1718unit/page/n482/mode/1up), [Herbert Johann’s baptismal index entry 909](https://www.odessa3.org/collections/churches/link/eurekab.txt), [John Liedle](../../sources/dakota/eureka-1887-1937.md#john-liedle), p. 50, and [Glückstal returns, Liedle/Roesch](https://www.odessa3.org/collections/stpete/gluc/link/glueckbm.txt), 1864 no. 100.
 
 [^memoir]: [“Grandfather Isaak’s General Store”](../../sources/dakota/grandfather-isaaks-general-store.md), paragraphs beginning “So, when the war,” “He met my mother,” “In preparation,” “A dear middle-aged,” “Our family’s move” and “And with the creation.” The transcription attributes this undated recollection to Allegra (Isaak) McBirney. The printed copy had no byline and the introductory identifications are editorial.
 
