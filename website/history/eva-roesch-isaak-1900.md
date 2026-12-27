@@ -13,7 +13,7 @@ facts:
 ---
 # Eva Roesch Isaak
 
-Eva Roesch Isaak (1900–1978) was a farmer’s daughter from Edmunds County, South Dakota, who worked in a bank in [Eureka](eureka-south-dakota.md) before she married [Albert Isaak](albert-isaak-1887.md) in 1919. The couple ran the Isaak family’s store in Eureka and then opened Apparel Art, a women’s clothing store in Cedar Falls, Iowa. Their younger daughter was the writer Allegra McBirney.
+Eva Roesch Isaak (1900–1978) was a farmer’s daughter from Edmunds County, South Dakota, who worked in a bank in [Eureka](eureka-south-dakota.md) before she married [Albert Isaak](albert-isaak-1887.md) in 1919. The couple ran the Isaak family’s store in Eureka and then opened Apparel Art, a women’s clothing store in Cedar Falls, Iowa. They were the parents of Allegra McBirney.
 
 ## Early life
 
@@ -41,7 +41,7 @@ Eva helped start several of the town’s organizations. She was the first treasu
 
 ## Cedar Falls and Santa Barbara
 
-In 1935 the Isaaks bought a store in Cedar Falls, Iowa.[^store-book] They named it Apparel Art and hired an architect, who gave it chrome and glass fixtures, rose-tinted mirrors and lighted display boxes. The family lived in a house for the first time, a mile from the shop. Allegra remembered her parents working “literally day and night,” partly to send her to the university education they had never had.[^store-memoir] Eva worked all 52 weeks of 1939.[^census-1940]
+In 1935 the Isaaks bought a store in Cedar Falls, Iowa.[^store-book] They named it Apparel Art and hired an architect, who gave it chrome and glass fixtures, rose-tinted mirrors and lighted display boxes. The family lived in a house for the first time, a mile from the shop. Allegra remembered her parents working “literally day and night,” partly to give her the university education they had never had.[^store-memoir] Eva worked all 52 weeks of 1939.[^census-1940]
 
 The couple later moved to Santa Barbara, California. Albert died on April 16, 1975, and four days later Eva applied for the military marker for his grave.[^marker] She died in Santa Barbara on March 9, 1978, aged 77.[^death]
 
@@ -51,7 +51,7 @@ The couple later moved to Santa Barbara, California. Albert died on April 16, 19
 [^larson]: Northern State University, *The Anne Roesch Larson Collection*, [finding aid](https://nsudigital.org/wp-content/uploads/Anne_Roesch_Larson.pdf#page=2), biographical note.
 [^sundays]: Allegra McBirney, [“Grandma’s and Grandpa’s Sunday Events”](../../research/sources/dakota/grandmas-and-grandpas-sunday-events.md), 2002.
 [^census-1910]: [1910 census, Sangamon Township](../../research/sources/dakota/1910-census-sangamon-fred-roesch.md), Edmunds County, sheet 9B.
-[^census-1940]: [1940 census, Cedar Falls, Iowa](../../research/sources/dakota/1940-census-cedar-falls-albert-isaak.md), sheet 61B.
+[^census-1940]: [1940 census, Cedar Falls, Iowa](../../research/sources/dakota/1940-census-cedar-falls-albert-isaak.md), sheet 61B, and the [census page](https://nara-1940-census.s3.amazonaws.com/population-schedules/ia/black-hawk-county/ed/7-11/m-t0627-01139-00340.jpg).
 [^store-memoir]: Allegra McBirney, [“Grandfather Isaak’s General Store”](../../research/sources/dakota/grandfather-isaaks-general-store.md).
 [^directory]: *Rand McNally Bankers Directory*, January and July 1919, in [bank directory listings for Eureka](../../research/sources/dakota/eureka-bank-directory-listings-1888-1932.md#january-1919).
 [^store-book]: [*Eureka 1887–1937*](../../research/sources/dakota/eureka-1887-1937.md#isaaks-variety-store), “Isaak’s Variety Store,” p. 271.
@@ -60,4 +60,4 @@ The couple later moved to Santa Barbara, California. Albert died on April 16, 19
 [^daughters]: [South Dakota birth records](../../research/sources/dakota/roesch-family-birth-index-1900-1924.md), no. 206780, and the [1930 census, Eureka](../../research/sources/dakota/1930-census-eureka-albert-isaak.md).
 [^clubs]: *Eureka 1887–1937*, pp. [209](../../research/sources/dakota/eureka-1887-1937.md#american-legion-auxiliary), [211](../../research/sources/dakota/eureka-1887-1937.md#the-eureka-parent-teacher-association) and [207](../../research/sources/dakota/eureka-1887-1937.md#the-eureka-community-hospital-auxiliary).
 [^marker]: Application for the headstone of [Albert Frederick Isaak](https://www.ancestry.com/imageviewer/collections/2375/images/2375_08_01052-02407), April 20, 1975.
-[^death]: Germans from Russia Heritage Society, [obituary index](https://www.grhs.org/Documents/Uploads/obit_i_1_may_2024.pdf#page=38), Eva (Roesch) Isaak.
+[^death]: Germans from Russia Heritage Society, [obituary index](https://www.grhs.org/Documents/Uploads/obit_i_1_may_2024.pdf#page=38), Eva (Roesch) Isaak. The place is from the family tree.

@@ -28,7 +28,7 @@ Last researched 2026-12-26.
 
 Seven banks did business, or announced that they would, in Eureka’s first fifty years. **Only two were open in 1918–19**, when [Eva Roesch](../people/eva-roesch-isaak-1900.md) could have worked in one: the **German Bank** at 229 Market and the **Farmers & Merchants State Bank** at 112–113 Market. The German Bank took the name **First National Bank** one to two and a half weeks *after* her wedding. The Bank of Eureka, the one in the jubilee photograph, had gone before she was four.[^directories][^charter][^sb-1904]
 
-Both buildings are now fixed by several independent records. See [Where each bank stood](#where-each-bank-stood). The biggest gap is **who worked behind the counter**. The directories stop at assistant cashier, and the only complete list of bank workers we have, the January 1920 census, was made two months after Eva married.[^census]
+Both buildings are now fixed by several independent records. See [Where each bank stood](#where-each-bank-stood). The biggest gap is **who worked behind the counter**. The directories stop at assistant cashier and leave people out. A federal court heard that Martin Pufahl had been the German Bank’s assistant cashier, then vice president, then cashier, yet no directory we read has him in the first post. The only complete list of bank workers we have, the January 1920 census, was made two months after Eva married.[^census]
 
 **Resume here.** Look at the museum’s two German Bank pictures, **Eureka 177 and 777**, and read the *Eureka Rundschau* (roll 13683) and *McPherson County Herald* (roll 3188) for 11–31 August 1920. The Vorlander scandal was the town’s biggest banking story, and the reporting may name the staff.[^museum][^rolls]
 
@@ -36,8 +36,8 @@ Both buildings are now fixed by several independent records. See [Where each ban
 
 | Bank | Opened | Closed | Main people | What followed |
 |---|---|---|---|---|
-| [Bank of Eureka](#bank-of-eureka) | 1887 or 1888 | Between November 1898 and February 1904 | Charles Pfeffer, president. William Bramaier, cashier. | No successor found |
-| [Exchange Bank](#exchange-bank) | 1887 or 1888 | Between November 1898 and February 1904 | Edgar L. Hopkins, then Reagan & Hooper | Perhaps the 1907 Eureka State Bank |
+| [Bank of Eureka](#bank-of-eureka) | 1887 or 1888 | Between October 1898 and February 1904 | Charles Pfeffer, president. William Bramaier, cashier. | No successor found |
+| [Exchange Bank](#exchange-bank) | 1887 or 1888 | Between October 1898 and February 1904 | Edgar L. Hopkins, then Reagan & Hooper | Perhaps the 1907 Eureka State Bank |
 | [German Bank](#german-bank-and-first-national-bank) | 1888 | Renamed 18–28 November 1919 | F. W. Boettcher, then Christian Vorlander | First National Bank |
 | First National Bank | 28 November 1919 | 11 August 1920 | Christian Vorlander | Receiver, 1920–32. Guaranty State Bank took its place. |
 | [Farmers & Merchants State Bank](#farmers--merchants-state-bank) | 1907 | December 1930 | John Stoller, then Philip Schamber | None. Eureka State Bank took over the building. |
@@ -83,13 +83,16 @@ Market Street runs north and south. The numbers are the mapmaker’s, used in ev
 1. **The date.** The town history says the German Bank put up “the present Farmers Investment building” in the spring of 1907. The 1904 map shows the old frame corner and the 1913 map the brick one.[^spring-1907][^sb-1904][^sb-1913]
 2. **The doctor.** In 1904 and 1905 Dr. Gerdes advertised his office *gegenüber*, across from, the German Bank. By October 1909 he was *im Gebäude der Deutschen Bank*, in its building. In 1913 the map prints “Drs. Off.” at the back of 229 Market.[^gerdes][^sb-1913]
 3. **The barber.** J. D. Harr was apprenticed in April 1912 to W. O. Davis, whose shop was in the basement of the Farmers Investment Building. The 1913 map has “Barber B.” under this bank and no other.[^harr][^sb-1913]
-4. **The drawing.** In July 1920 the Aberdeen paper drew First National as a two-storey corner building. Its narrow front is at the left and its long side runs away to the right. Only the southwest corner looks like that. The map gives the other bank building one storey.[^aberdeen-1920][^sb-1921]
+4. **The dentist.** Dr. Snow had moved by October 1909 to new offices *über der Deutschen Bank*, above it. Dr. P. W. Treick took over an office in “the German Bank building” on 5 July 1919 and was in the Farmers Investment building in 1937.[^snow][^treick]
+5. **The drawing.** In July 1920 the Aberdeen paper drew First National as a two-storey corner building. Its narrow front is at the left and its long side runs away to the right. Only the southwest corner looks like that. The map gives the other bank building one storey.[^aberdeen-1920][^sb-1921]
 
-The dentist P. W. Treick took over an office in “the German Bank building” on 5 July 1919. The telephone exchange was upstairs by 1937. In the 1930s the name was **Farmers Investment building**.[^treick][^telephone]
+In the 1930s it was the **Farmers Investment building**, with the telephone exchange upstairs and a tin shop and a plumber’s office in the basement.[^telephone][^fi-tenants]
 
 ### Why 201 Market is the first German Bank
 
-The key to the pioneer plat puts the German Bank, with Fred Boettcher’s name, on the corner opposite the Bank of Eureka. The maps mark a bank there in 1893, 1898 and February 1904. In 1904 it was the only one left, and the 1906 state gazetteer counts “a bank” in the town. The bank sold a building used as a meat market to F. G. Mehlhaff in 1910. The 1913 map shows a brick meat market here, but the history does not give an address, and the brick building replaced the frame bank.[^plat][^sb-1904][^directories][^mehlhaff]
+The key to the pioneer plat puts the German Bank, with Fred Boettcher’s name, on the corner opposite the Bank of Eureka. The maps mark a bank there in 1893, 1898 and February 1904. In 1904 it was the only one left, and the 1906 state gazetteer counts “a bank” in the town. Dr. Snow, a dentist, advertised in May 1905 from the Herreid building “east of the German Bank.” The plat key puts Herreid’s office at I1 in the same block.[^plat][^sb-1904][^directories][^snow]
+
+The frame bank was gone two years after the move. Emil Dierenfeldt built a brick meat market on “the corner of Main and Market Streets” in 1909, and the 1913 map shows one at 201. The other three corners held the new bank, the hotel and the town hall. Do not confuse it with Mehlhaff’s Market, which F. G. Mehlhaff bought from the German Bank in 1910. That was the old Hatz store, D3 on the plat, on Main between Second and Third.[^dierenfeldt][^sb-1913][^mehlhaff]
 
 ### Why 112–113 Market is Farmers & Merchants
 
@@ -99,7 +102,7 @@ In 1937 the second Eureka State Bank occupied the building. A lawyer, a barber a
 
 ### Next door to an Isaak
 
-The shop sharing a wall with the German Bank, **230 Market**, is marked “Drugs” in 1913 and 1921. No other drugstore appears on either map. John and Edward Maag put up the Eureka Drug Company’s building in 1907, the same year as the bank’s, and **E. Maag was the bank’s assistant cashier** in 1907–10. Albert’s cousin **R. H. (Henry) Isaak** bought half the drug company in 1915 and the rest in 1916. In 1919 Albert therefore had a cousin in business on the other side of the German Bank’s wall. The match of company to address is by elimination. A lease, a deed or a street photograph would confirm it.[^drug][^sb-1913][^sb-1921][^directories]
+The shop sharing a wall with the German Bank, **230 Market**, is marked “Drugs” in 1913 and 1921. No other drugstore appears on either map. John and Edward Maag put up the Eureka Drug Company’s building in 1907, the same year as the bank’s, and **E. Maag was the bank’s assistant cashier** in 1907–10. Albert’s cousin **R. H. (Henry) Isaak** bought half the drug company in 1915 and the rest in 1916. In 1919 Albert therefore had a cousin in business on the other side of the German Bank’s wall. The match of company to address is by elimination, and the deed index supports it. On 10 January 1916, the year Henry became sole owner, Solomon and R. H. Isaak are parties to a deed for part of **Lot 2, Block 4** of the Original Plat. The 1913 map prints lot 1 behind 229 Market and lot 2 behind 230. The entry does not say which part of the lot, so read the deed itself, book 38, page 364.[^drug][^sb-1913][^sb-1921][^directories][^lot2]
 
 ## Bank of Eureka
 
@@ -109,7 +112,7 @@ Pfeffer and Bramaier also owned the roller mill. On 2 February 1892 Pfeffer wrot
 
 Bramaier was elected city treasurer in 1892 and 1894, sat in the first state legislature and died in 1894. The spelling varies: Brameier in both directories, Bramaier in the jubilee history. Pfeffer left for the Pacific coast shortly after 1900. A newspaper of October 1909 places him in Tacoma and calls him a former president of the Bank of Leola.[^bramaier][^pfeffer][^pfeffer-1909]
 
-**When did it close?** The corner was still a bank in November 1898 and an office in February 1904. The street lamp in the [photograph on p. 113](../../sources/dakota/img/eureka-1887-1937/p113-bank-of-eureka.jpg) suggests about 1899–1903, which would keep it open past 1898. See the [camera study](../places/eureka-south-dakota.md). Nothing explains the closing. Pfeffer’s departure is the obvious occasion, but no source says so.[^sb-1898][^sb-1904][^p113]
+**When did it close?** The corner was still a bank in October 1898 and an office in February 1904. The street lamp in the [photograph on p. 113](../../sources/dakota/img/eureka-1887-1937/p113-bank-of-eureka.jpg) suggests about 1899–1903, which would keep it open past 1898. See the [camera study](../places/eureka-south-dakota.md). Nothing explains the closing. Pfeffer’s departure is the obvious occasion, but no source says so.[^sb-1898][^sb-1904][^p113]
 
 ## Exchange Bank
 
@@ -141,13 +144,13 @@ Three federal court opinions and the receiver’s statements agree on the main f
 - In March 1919 he bought life insurance for his wife and four children, paying half the first premium and all of the second with the bank’s money.[^insurance-case]
 - The judges did not accuse the staff. The false credits were not known, “apparently, to any one except Vorlander.” The directors were “seemingly mere dummies.”[^strasburg-case]
 
-On **11 August 1920** he shot himself in the cemetery on his daughter’s grave. The receiver, Paul C. Keyes, was appointed on 20 August and paid a **30 per cent** dividend in February 1921, reported as over $250,000 and later as $270,000. Aberdeen banks were said to have lost something like $125,000. Creditors eventually recovered **59.1 per cent** and the receivership ended on 1 June 1932.[^leader-1921][^leader-1922][^finhist][^charter]
+On **11 August 1920** he shot himself in the cemetery on his daughter’s grave. The receiver, Paul C. Keyes, was appointed on 20 August and paid a **30 per cent** dividend in February 1921, reported as over $250,000 and later as $270,000. Aberdeen banks were said to have lost something like $125,000. The depositor recovery rate was finally **59.1 per cent** and the receivership ended on 1 June 1932.[^leader-1921][^leader-1922][^finhist][^charter]
 
 The jubilee history tells none of this. It calls him “able, conscientious and philanthropic” and his death “untimely.”[^vorlander]
 
 **Conflicts to keep.** The *Leader* gives $30,000 of insurance for the widow. The 1924 opinion concerns five policies bought on 5 March 1919, one of $8,000 for her and four of $5,000 for the children. There were probably other policies on her account. The history makes him slightly over 59. From its own birth date, 2 December 1862, he was 57, as in the census.[^leader-1922][^insurance-case][^vorlander][^census]
 
-**Sprick left before the failure.** The July 1920 trade paper reports that “A. Spreck,” cashier of First National, had bought shares in the Chamberlain State Bank and become its president. That month’s directory has **Carl Vorlander**, a son’s name, as cashier.[^nwb-1920][^directories][^vorlander]
+**Sprick left before the failure.** The July 1920 trade paper reports that “A. Spreck,” cashier of First National, had bought shares in the Chamberlain State Bank and become its president. That month’s directory has **Carl Vorlander**, a son’s name, as cashier. Pufahl testified that he himself had been cashier after serving as vice president. Either the directory is wrong or the post changed hands again that summer.[^nwb-1920][^directories][^vorlander][^strasburg-case]
 
 ## Farmers & Merchants State Bank
 
@@ -167,7 +170,7 @@ Organized in 1907. By April it had $10,000 paid in, with **John Stoller** presid
 
 A. Kopperud of Webster sought a charter for a “Guarantee State Bank” to replace First National, and the state had authorized it by October 1920. **Fred Hepperle**, once head of the state land department, was among the officers. The capital was announced as $25,000. The January 1921 directory prints $50,000 and later ones $25,000.[^nwb-1920][^pioneer][^directories]
 
-**A. F. Isaak** is vice president in January 1922, July 1923, January 1925 and July 1930, and the “Isook” of July 1921 is evidently the same entry. I read every page of the town in the 1920 census. The only adult Isaak with that initial is Albert, Eva’s husband. The marriage return has the same initials. On 12 July 1920 the new Commercial Club elected A. F. Isaak, Fred Hepperle, Carl Vorlander and Philip Schamber to one board of directors, a few weeks before the failure. This is now a **strong identification**, short of a signature. The title did not make him a banker by trade. The 1920 and 1930 censuses put him in the store.[^directories][^census][^club][^eureka30]
+**A. F. Isaak** is vice president in January 1922, July 1923, January 1925 and July 1930, and the “Isook” of July 1921 is evidently the same entry. The only adult Isaak with that initial in the 1920 census of the town is Albert, Eva’s husband. The marriage return has the same initials. On 12 July 1920 the new Commercial Club elected A. F. Isaak, Fred Hepperle, Carl Vorlander and Philip Schamber to one board of directors, a few weeks before the failure. He is **very probably** the vice president. A signature would settle it. The title did not make him a banker by trade. The 1920 and 1930 censuses put him in the store.[^directories][^census][^club][^eureka30]
 
 Guaranty closed with the others in December 1930. The new Eureka State Bank opened on 2 March 1931 with **$145,044.40** in assets and liabilities taken over from it. Dr. Gerdes held the majority. Time deposits were frozen and paid out in stages, then released in full in January 1934. By 1937 it was in the old Farmers & Merchants building.[^closed][^esb][^spring-1907]
 
@@ -186,7 +189,7 @@ The [census extract](../../sources/dakota/1920-census-eureka-bank-workers.md) co
 | Christ Vorlander, 57 | President, 1st National | First National |
 | Fred Schaefer, 48 | Vice president | First National |
 | Albert Sprick, 31 | Cashier | First National |
-| Martin Pufahl, 28 | Cashier | First National, as vice president M. J. Pufahl. The M. P. Pufahl of 1914 may be someone else. |
+| Martin Pufahl, 28 | Cashier | First National, as vice president M. J. Pufahl. The court also calls him cashier, and the July 1920 directory gives that title to Carl Vorlander. The M. P. Pufahl of 1914 may be someone else.[^strasburg-case] |
 
 Clerical women in town worked elsewhere: a lawyer’s stenographer, Martha Thurn, and bookkeepers for the light plant and the heating company, Katherine Mehlhaff and Olga Deuschle. If Eva’s old post had been filled by a woman, she is not visible here.
 
@@ -240,13 +243,13 @@ Checked 26 December 2026.
 
 [^census]: [Bank workers in the 1920 census of Eureka](../../sources/dakota/1920-census-eureka-bank-workers.md), from T625, roll 1718, ED 220, [images n479–n502](https://archive.org/details/14thcensusofpopu1718unit/page/n479/mode/1up). All 24 sheet sides read.
 
-[^sb-1893]: Sanborn-Perris, November 1893, [sheet 2](https://www.loc.gov/item/sanborn08230_001/), Market and Main.
+[^sb-1893]: Sanborn-Perris, November 1893, [sheets 1–2](https://www.loc.gov/item/sanborn08230_001/): 112–117 Market on sheet 1, 201 and 229 on sheet 2.
 
-[^sb-1898]: Sanborn-Perris, November 1898, [sheet 3](https://www.loc.gov/item/sanborn08230_002/), Market and Main.
+[^sb-1898]: Sanborn-Perris, October 1898, [sheets 1–3](https://www.loc.gov/item/sanborn08230_002/): 201 Market on sheet 1, 229 on sheet 2, 112–117 on sheet 3.
 
-[^sb-1904]: Sanborn, February 1904, [Market and Main](https://www.loc.gov/item/sanborn08230_003/).
+[^sb-1904]: Sanborn, February 1904, [sheets 1–3](https://www.loc.gov/item/sanborn08230_003/), divided as in 1898.
 
-[^sb-1913]: Sanborn, 1913, [sheets 2 and 3](https://www.loc.gov/item/sanborn08230_004/). Full-size [sheet 3 detail of 229–230 Market](https://tile.loc.gov/image-services/iiif/service:gmd:gmd418m:g4184m:g4184em:g082301913:08230_1913-0003/971,613,443,659/full/90/default.jpg).
+[^sb-1913]: Sanborn, 1913, [sheets 2–4](https://www.loc.gov/item/sanborn08230_004/): 112–113 Market on sheet 2, 229 on sheet 3, 201 on sheet 4. Full-size [sheet 3 detail of 229–230 Market](https://tile.loc.gov/image-services/iiif/service:gmd:gmd418m:g4184m:g4184em:g082301913:08230_1913-0003/971,613,443,659/full/90/default.jpg).
 
 [^sb-1921]: Sanborn, June 1921, [sheet 4](https://www.loc.gov/item/sanborn08230_005/), both banks.
 
@@ -264,7 +267,15 @@ Checked 26 December 2026.
 
 [^plat]: *Eureka 1887–1937*, pp. 14–15, “Plat of Pioneer Business Firms of Eureka” and [key](../../sources/dakota/eureka-1887-1937.md), A10, A12, A13, B1 and I4.
 
-[^mehlhaff]: *Eureka 1887–1937*, [Mehlhaff’s Market](../../sources/dakota/eureka-1887-1937.md#mehlhaffs-market), “In 1910, it was purchased by F. G. Mehlhaff from the German Bank.”
+[^mehlhaff]: *Eureka 1887–1937*, [Mehlhaff’s Market](../../sources/dakota/eureka-1887-1937.md#mehlhaffs-market), “In 1910, it was purchased by F. G. Mehlhaff from the German Bank.” Compare [Fred G. Mehlhaff](../../sources/dakota/eureka-1887-1937.md#fred-g-mehlhaff), “known as the Hatz Store.”
+
+[^snow]: *Die Eureka Post*, [10 May 1905](../../sources/dakota/newspapers/die-eureka-post-1905-05-10.md), Dr. E. E. Snow, “Office im Herreid Gebäude, Ost von der Deutschen Bank,” and [28 October 1909](../../sources/dakota/newspapers/die-eureka-post-1909-10-28.md), “in seinen neuen Officen über der Deutschen Bank.”
+
+[^dierenfeldt]: *Eureka 1887–1937*, [business sketches](../../sources/dakota/eureka-1887-1937.md), “In 1909, after having moved about.”
+
+[^fi-tenants]: *Eureka 1887–1937*, [business sketches](../../sources/dakota/eureka-1887-1937.md), “Fred’s Tin Shop” and Emil Schulkoski, “better known as ‘Slim.’”
+
+[^lot2]: McPherson County, [office’s list of Isaak entries](../../sources/dakota/mcpherson-county-isaak-deeds-1891-1942.md#the-offices-list-of-isaak-entries), 38/364, with the [Eureka dossier’s caution](../places/eureka-south-dakota.md#where-the-isaaks-lived-and-worked) about parts of these lots.
 
 [^kurle]: *Eureka 1887–1937*, [Christian Kurle, Sr.](../../sources/dakota/eureka-1887-1937.md#christian-kurle-sr), pp. 79–80, “located on the lot where the Farmers and Merchants Bank building now stands.”
 

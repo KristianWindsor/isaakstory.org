@@ -14,7 +14,7 @@ The Farmers & Merchants State Bank was one of two banks in [Eureka, South Dakota
 
 ## Founding
 
-The bank was organized in early 1907 with $10,000 in capital. John Stoller was president, John Keim vice president and G. G. Klein cashier.[^directory][^dun] Keim was a partner of Solomon Isaak in the Eureka Flour, Feed & Grain Company.[^flour-feed] Until then the German Bank, as First National was first called, had been the only bank in town.[^directory]
+The bank was organized in early 1907 with $10,000 in capital. John Stoller was president, John Keim vice president and G. G. Klein cashier.[^directory][^dun] Keim was a partner of Solomon Isaak in the Eureka Flour, Feed & Grain Company.[^flour-feed] Since the early 1900s the German Bank, as First National was first called, had been the only bank in town.[^directory]
 
 It grew slowly at first, with $64,610 in deposits after two years against the German Bank’s $250,000.[^directory] In 1909 it bought the $9,300 bond issue that helped pay for Eureka’s new brick school.[^school]
 
@@ -32,7 +32,7 @@ Philip Schamber came to Eureka in 1889 to sell hardware and machinery with his f
 
 Wartime prosperity lifted deposits from $107,000 in 1915 to $687,760 in January 1921. The farm depression that followed cut them in half by 1923.[^directory]
 
-August W. Schumacher joined as assistant cashier by January 1919 and rose to cashier by 1925.[^directory] His wife, Rose, was the sister of [Eva Roesch Isaak](eva-roesch-isaak-1900.md).[^schumacher] He was elected mayor of Eureka in 1936.[^mayor]
+August W. Schumacher joined as assistant cashier by January 1919 and rose to cashier by 1925.[^directory] His wife, Rose, was the sister of [Eva Roesch Isaak](eva-roesch-isaak-1900.md), who had worked in one of the town’s two banks before her marriage in 1919.[^schumacher] He was elected mayor of Eureka in 1936.[^mayor]
 
 The bank also owned land north of the fairgrounds, which it leased to the town’s golf club.[^golf]
 

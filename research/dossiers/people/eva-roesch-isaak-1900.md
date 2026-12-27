@@ -55,7 +55,7 @@ The January and July 1919 editions of the *Rand McNally Bankers Directory* list 
 
 **Two later names can mislead.** The Comptroller reports a receiver for First National on 20 August 1920. The January 1921 directory dates **Guaranty State Bank** to 1920. Its later listings carry the same 78-166 transit number as German Bank. **Eureka State Bank** dated its own opening to 2 March 1931. Both banks came too late for the courtship.[^banks][^charter][^later][^club]
 
-Guaranty’s vice president was **A. F. Isaak** in January 1922, July 1923, January 1925 and July 1930. The July 1921 printing looks like “A. F. Isook.” This is almost certainly Albert. He is the only adult Isaak with that initial in the 1920 census of the town, and the initials match his marriage return. On 12 July 1920 the Commercial Club elected A. F. Isaak, Fred Hepperle, Philip Schamber and Carl Vorlander to the same board. Hepperle was then among Guaranty’s first officers. Organizing papers with a signature would settle it.[^listings][^workers][^wedding][^club]
+Guaranty’s vice president was **A. F. Isaak** in January 1922, July 1923, January 1925 and July 1930. The July 1921 printing looks like “A. F. Isook.” This is very probably Albert. He is the only adult Isaak with that initial in the 1920 census of the town, and the initials match his marriage return. On 12 July 1920 the Commercial Club elected A. F. Isaak, Fred Hepperle, Philip Schamber and Carl Vorlander to the same board. Hepperle became one of Guaranty’s first officers that autumn. Organizing papers with a signature would settle it.[^listings][^workers][^wedding][^club]
 
 **Outside Eureka.** The same July 1919 directory gives **Farmers State Bank** and **First State Bank** at Roscoe and **Hosmer State Bank** at Hosmer, all in Edmunds County. C. Vorlander’s name appears at both Hosmer State and German Bank. None of the material examined places her at work in either town.[^nearby][^wedding][^banks]
 
@@ -63,12 +63,12 @@ Guaranty’s vice president was **A. F. Isaak** in January 1922, July 1923, Janu
 
 | | German Bank | Farmers & Merchants |
 |---|---|---|
-| **Family ties before the wedding** | The town’s only mapped drugstore shared its wall. Albert’s cousin **R. H. (Henry) Isaak** had owned the Eureka Drug Company since 1916. | President Schamber lived next door to **Solomon Isaak** in the census order. John Keim, the bank’s first vice president, was Solomon’s partner. |
+| **Family ties before the wedding** | The town’s only mapped drugstore shared its wall. Albert’s cousin **R. H. (Henry) Isaak** had owned the Eureka Drug Company since 1916. | President Schamber was listed next to **Solomon Isaak** in the January 1920 census. John Keim, the bank’s first vice president, was Solomon’s partner. |
 | **Family ties afterward** | Albert was vice president of its successor, Guaranty, by 1921. Cashier **Albert Sprick** is listed directly before Albert’s mother in January 1920. | Assistant cashier **August Schumacher** married Eva’s sister about 1920–21. Schamber’s daughter married Henry Isaak in June 1920. |
-| **Size** | Reported deposits of $1,000,000 in 1919, from false books. One cashier and no assistant is listed, so other staff are likely. | $539,550. Cashier and assistant cashier listed. |
+| **Size** | Reported deposits of $1,000,000 in 1919, from false books. The directories list a cashier and no assistant, but a court later heard that Martin Pufahl had been assistant cashier. Another opinion mentions “other officers and employés.” | $539,550. Cashier and assistant cashier listed. |
 | **Weakness** | Neighbors and later business dealings do not show where Eva worked. | Rose could have met August through any introduction in a small town. |
 
-The sister’s marriage is the closest tie to Eva herself. The German Bank’s ties are mostly to Albert, which fits a story about how *he* met *her*. Neither is proof. Search both with equal care. My earlier advice to try Farmers & Merchants first rested on the Schumacher marriage alone.[^listings][^workers][^sisters][^drugwall]
+The sister’s marriage is the closest tie to Eva herself. The German Bank’s ties are mostly to Albert, which fits a story about how *he* met *her*. Neither is proof. Search both with equal care. An earlier version of this dossier put Farmers & Merchants first on the strength of the Schumacher marriage alone.[^listings][^workers][^sisters][^drugwall][^courts]
 
 **Who had her job?** Every page of the January 1920 census of Eureka has now been read. Eight people worked in banks and all were men. No woman teller, bookkeeper or stenographer was at either bank two months after the wedding. That fits Eva’s having left and not been replaced by a woman. It does not tell us which bank lost her.[^workers]
 
@@ -166,7 +166,9 @@ Web pages and catalogs checked 26 December 2026. The notes give the editions, sc
 
 [^workers]: [Bank workers in the 1920 census of Eureka](../../sources/dakota/1920-census-eureka-bank-workers.md), eight rows and sheet 7A, lines 46–50. All of ED 220 read, [images n479–n502](https://archive.org/details/14thcensusofpopu1718unit/page/n479/mode/1up).
 
-[^drugwall]: Sanborn maps of [1913](https://www.loc.gov/item/sanborn08230_004/), sheet 3, and [1921](https://www.loc.gov/item/sanborn08230_005/), sheet 4, 229–230 Market, with [“The Eureka Drug Company”](../../sources/dakota/eureka-1887-1937.md#the-eureka-drug-company), p. 278. The address is by elimination. See [the reasoning](../topics/eureka-banks-1887-1937.md#next-door-to-an-isaak).
+[^drugwall]: Sanborn maps of [1913](https://www.loc.gov/item/sanborn08230_004/), sheet 3, and [1921](https://www.loc.gov/item/sanborn08230_005/), sheet 4, 229–230 Market, with [“The Eureka Drug Company”](../../sources/dakota/eureka-1887-1937.md#the-eureka-drug-company), p. 278. The address is by elimination, supported by a 1916 deed entry for part of the same lot. See [the reasoning](../topics/eureka-banks-1887-1937.md#next-door-to-an-isaak).
+
+[^courts]: *Keyes v. Security State Bank of Strasburg*, 300 F. 897, and *Keyes v. First Nat. Bank of Aberdeen*, 25 F.2d 684. See [the fraud](../topics/eureka-banks-1887-1937.md#the-fraud).
 
 [^closedbank]: Sanborn map, [February 1904](https://www.loc.gov/item/sanborn08230_003/), 229 Market, “Off.” See [the bank’s history](../topics/eureka-banks-1887-1937.md#bank-of-eureka).
 

@@ -120,7 +120,7 @@ The 1920 clerk and his wife are a strong match despite those ages. The same sche
 
 ### Vice president of a bank
 
-**A. F. Isaak** is vice president of the **Guaranty State Bank** of Eureka in the bankers’ directories of January 1922, July 1923, January 1925 and July 1930. The “A. F. Isook” of July 1921 is evidently the same man. The 1920 census of the town has no other adult Isaak with that initial, so this is very probably Albert. Guaranty opened in the autumn of 1920 in place of the failed First National Bank and closed in December 1930. The title marks a shareholder or director. Both censuses put Albert in the store. See [the bank’s history](../topics/eureka-banks-1887-1937.md#guaranty-state-bank-and-the-second-eureka-state-bank).[^guaranty][^family20][^family30]
+**A. F. Isaak** is vice president of the **Guaranty State Bank** of Eureka in the bankers’ directories of January 1922, July 1923, January 1925 and July 1930. The “A. F. Isook” of July 1921 is evidently the same man. The 1920 census of the town has no other adult Isaak with that initial, so this is very probably Albert. Guaranty opened in the autumn of 1920 in place of the failed First National Bank and closed in December 1930. The title need not mean daily work at the bank. Both censuses put Albert in the store. See [the bank’s history](../topics/eureka-banks-1887-1937.md#guaranty-state-bank-and-the-second-eureka-state-bank).[^guaranty][^family20][^family30]
 
 ## Two couples in one store
 

@@ -20,7 +20,7 @@ Fred W. Boettcher opened the German Bank in 1888, a year after the railroad reac
 
 It served the Black Sea Germans who farmed the surrounding country and advertised to them in their own language. It paid interest on deposits, lent money on land, wrote fire insurance and rented safe-deposit boxes for a dollar a year.[^ad-1904][^boxes] In October 1909, after a man was condemned in Aberdeen for murdering a family for the cash in their house, the bank ran an advertisement headed “Sentenced to death!” It told farmers to show any robber their bankbook and say, “There, go and get it if you can.”[^ad-1909]
 
-Christian Vorlander, born in Hessen-Nassau in 1862, began his career in Eureka as assistant cashier of the Bank of Eureka. He was the German Bank’s cashier by 1904 and its president by 1909.[^directory][^ad-1904] He was also mayor in 1906–08 and 1916–18.[^vorlander] Under him the bank’s reported deposits grew from $250,000 in 1909 to $1 million in 1919.[^directory]
+Christian Vorlander, born in Hessen-Nassau, Germany, in 1862,[^vorlander] was assistant cashier of the Bank of Eureka in 1891. He was the German Bank’s cashier by 1904 and its president by 1909.[^directory][^ad-1904] He was also mayor in 1906–08 and 1916–18.[^vorlander] Under him the bank’s reported deposits grew from $250,000 in 1909 to $1 million in 1919.[^directory]
 
 ## The 1907 building
 
@@ -32,21 +32,21 @@ In the spring of 1907 the bank put up a two-story brick building on the southwes
 
 ## A new name
 
-In November 1919 the German Bank, “one of a very few by that name in the northwest,” became the First National Bank of Eureka.[^banker] It converted from a state to a national bank on November 18 and received federal charter 11527 ten days later.[^charter][^aberdeen] Its officers were Vorlander, vice presidents M. J. Pufahl and F. G. Schaefer, and cashier Albert Sprick.[^directory]
+In November 1919 the German Bank, “one of a very few by that name in the northwest,” became the First National Bank of Eureka.[^banker] It converted from a state to a national bank on November 18 and received federal charter 11527 ten days later.[^charter][^aberdeen] Its officers were Vorlander, vice presidents M. J. Pufahl and F. G. Schaefer, and cashier Albert Sprick.[^directory] That same month [Eva Roesch](eva-roesch-isaak-1900.md), who had worked in one of the town’s two banks, married the storekeeper Albert Isaak.[^wedding]
 
 ## Embezzlement and collapse
 
-Vorlander ran the bank alone. The directors were “seemingly mere dummies,” a federal court later found, and apparently no one else knew that the credits in his account were false.[^strasburg] He was heavily overdrawn and hid it with fictitious entries. To keep the bank supplied with cash he borrowed from other banks on his own and his officers’ signatures, leaving the loans off its books. “We do not want to show the loan on our books,” he explained to an Aberdeen bank in 1917.[^aberdeen]
+Vorlander ran the bank alone. The directors were “seemingly mere dummies,” a federal court later found, and apparently no one else knew that the credits in his account were false.[^strasburg] He was heavily overdrawn and hid it with fictitious entries. To keep the bank supplied with cash he borrowed from other banks on personal notes signed by himself and his officers. They did so, he told an Aberdeen bank in 1917, “because we do not want to show the loan on our books as bills payable.”[^aberdeen]
 
-On August 11, 1920, Vorlander shot himself in the cemetery on the grave of his daughter. The bank never reopened. Aberdeen’s banks were reported to have lost about $125,000.[^leader-1921]
+On August 11, 1920, Vorlander shot himself in the cemetery on the grave of his daughter.[^leader-1921][^leader-1922] The bank never reopened. Aberdeen’s banks were reported to have lost about $125,000.[^leader-1921]
 
-The receiver, Paul C. Keyes, paid creditors 30 percent of their claims in February 1921.[^leader-1921] He then sued several banks and the Vorlander family. In March 1919 Vorlander had bought insurance on his life for his wife and children, paying part of the premiums with the bank’s money, and the courts awarded the receiver three-quarters of the proceeds.[^insurance] By the time the receivership ended in 1932, creditors had recovered 59.1 percent.[^recovery]
+The receiver, Paul C. Keyes, paid creditors 30 percent of their claims in February 1921.[^leader-1921] He then sued several banks and the Vorlander family. In March 1919 Vorlander had bought insurance on his life for his wife and children, paying part of the premiums with the bank’s money, and the courts awarded the receiver three-quarters of the proceeds.[^insurance] By the time the receivership ended in 1932, depositors had recovered 59.1 percent.[^recovery]
 
 ## Successors
 
-The Guaranty State Bank took First National’s place in the autumn of 1920. Its vice president throughout the decade was A. F. Isaak, the storekeeper [Albert Isaak](albert-isaak-1887.md).[^directory] It closed in December 1930, along with the [Farmers & Merchants State Bank](farmers-merchants-state-bank-eureka.md).[^closed] The new Eureka State Bank took over its remaining accounts and opened on March 2, 1931.[^eureka-state]
+The Guaranty State Bank took First National’s place in the autumn of 1920. [Albert Isaak](albert-isaak-1887.md) was its vice president throughout the decade.[^directory] It closed in December 1930, along with the [Farmers & Merchants State Bank](farmers-merchants-state-bank-eureka.md).[^closed] The new Eureka State Bank took over its remaining accounts and opened on March 2, 1931.[^eureka-state]
 
-By the 1930s the brick corner was called the Farmers Investment building. It housed the telephone exchange, a dentist, a barber and R. H. Isaak’s optometry office.[^tenants]
+By the 1930s the brick corner was called the Farmers Investment building. It housed the telephone exchange, a dentist, a tin shop and R. H. Isaak’s optometry office.[^tenants]
 
 ## References
 
@@ -64,8 +64,10 @@ By the 1930s the brick corner was called the Farmers Investment building. It hou
 [^banker]: *Northwestern Banker*, [February 1920](https://fraser.stlouisfed.org/files/docs/publications/nfr/nwbanker/nwbanker_192002.pdf#page=62), South Dakota news.
 [^charter]: *Annual Report of the Comptroller of the Currency*, 1920, vol. 1, [p. 180](https://fraser.stlouisfed.org/files/docs/publications/comp/1920s/compcurr_1920_Vol1.pdf#page=191).
 [^aberdeen]: [*Keyes v. First National Bank of Aberdeen*](https://law.justia.com/cases/federal/appellate-courts/F2/25/684/1548595/), 25 F.2d 684 (8th Cir. 1928).
+[^wedding]: South Dakota [Record of Marriage 71412](https://www.ancestry.com/imageviewer/collections/8561/images/SDVR_M_6-3165), November 11, 1919, and Allegra McBirney, [“Grandfather Isaak’s General Store”](../../research/sources/dakota/grandfather-isaaks-general-store.md).
 [^strasburg]: [*Keyes v. Security State Bank of Strasburg*](https://www.courtlistener.com/opinion/8850738/keyes-v-security-state-bank/), 300 F. 897 (8th Cir. 1924).
 [^leader-1921]: [*Madison Daily Leader*](../../research/sources/dakota/newspapers/madison-daily-leader-1921-1922-eureka-bank-failure.md#5-february-1921), February 5, 1921.
+[^leader-1922]: [*Madison Daily Leader*](../../research/sources/dakota/newspapers/madison-daily-leader-1921-1922-eureka-bank-failure.md#20-march-1922), March 20, 1922.
 [^insurance]: [*Vorlander v. Keyes*](https://law.justia.com/cases/federal/appellate-courts/F2/1/67/1506988/), 1 F.2d 67 (8th Cir. 1924).
 [^recovery]: Historical Bank Runs database, [First National Bank, Eureka](https://finhist.com/bank-runs/episodes/1152701448.html).
 [^closed]: [*Eureka 1887–1937*](../../research/sources/dakota/eureka-1887-1937.md#september-1925may-1930-ferdinand-hochhalter-supt), history of the public schools, p. 187.

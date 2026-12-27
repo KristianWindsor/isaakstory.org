@@ -11,7 +11,7 @@ place: "Eureka, McPherson County, Dakota Territory and South Dakota"
 period: "1888–1932"
 scope: "Every bank entry found for Eureka in 20 editions. Editions not opened are not listed, so a gap between years is not evidence."
 relevance: "Names the officers of the two banks open when Eva Roesch worked in one, and lists A. F. Isaak as a bank vice president."
-transcription: "Read from the page images. The 1888 and 1906 entries are extracts from longer town listings. Ditto marks expanded; leader dots, column rules and the 1930–32 par-value notes omitted."
+transcription: "Read from the page images. The 1888 and 1906 entries are extracts from longer town listings. Ditto marks expanded. The correspondent banks from 1907 on, the par-value notes from 1923 on, leader dots and column rules are omitted."
 note: "Spellings are as printed, including Isook and Johrans. Signs before the founding year: ● member of the American Bankers' Association, ‡ of the state association, § state bank."
 pages:
   - "1888: Minnesota, North and South Dakota and Montana Gazetteer, vol. 6, pp. 1218–19 (scans n282 and n284)"
