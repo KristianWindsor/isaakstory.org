@@ -8,11 +8,13 @@ const el = (tag, props = {}, ...children) => {
     node.append(...children);
     return node;
 };
-const load = async file => {
-    const response = await fetch(`/borders/data/${file}.json`);
-    if (!response.ok) throw new Error(`${file}.json: ${response.status}`);
+const load = async path => {
+    const response = await fetch(path);
+    if (!response.ok) throw new Error(`${path}: ${response.status}`);
     return response.json();
 };
+// Encyclopedia articles about places on the map. It works without them.
+const articles = load('/history/index.json').catch(() => ({}));
 const VIEWS = {
     // Upright screens get the tall view, which keeps Kulm and Sofiental clear of the zoom buttons
     center: [[7, 57], [33, 45.5]], tall: [[13, 57], [32, 43.4]],
@@ -21,7 +23,7 @@ const VIEWS = {
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const wide = matchMedia('(min-width: 900px)'); // the panel is beside the map, as in borders.css
 
-const [data, story] = await Promise.all([load('map'), load('story')]).catch(error => {
+const [data, story] = await Promise.all([load('/borders/data/map.json'), load('/borders/data/story.json')]).catch(error => {
     $('loading').textContent = 'The map could not be loaded. Reload the page to try again.';
     throw error;
 });
@@ -100,8 +102,13 @@ function choose(next) {
         Object.assign(button.dataset, { from: row.from, to: row.to });
         return el('li', {}, button);
     });
+    const more = el('div');
     $('place').replaceChildren(el('h3', { textContent: place.name ?? 'The spot you picked' }),
-        ...place.note ? [el('p', { textContent: place.note })] : [], el('ol', {}, ...rows));
+        ...place.note ? [el('p', { textContent: place.note })] : [], more, el('ol', {}, ...rows));
+    if (place.id) articles.then(all => {
+        const [slug, article] = Object.entries(all).find(([, a]) => a.borders === next.id) ?? [];
+        if (slug) more.append(el('p', {}, el('a', { href: `/history/${slug}`, textContent: `Read the history of ${article.title}` })));
+    });
     write();
 }
 

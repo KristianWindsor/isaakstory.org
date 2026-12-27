@@ -188,7 +188,7 @@ function historyFacts(array $article): array
     return array_filter($facts, fn($fact) => $fact !== '');
 }
 
-// Links to a person work only once the tree reads #person/<id> from its address
+// Links to a person work only if the tree reads #person/<id> from its address
 function historyTreeOpensPeople(): bool
 {
     static $opens;

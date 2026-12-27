@@ -2,7 +2,7 @@
 
 Run `php -S localhost:8000 -t website website/index.php` and open [the map](http://localhost:8000/borders/). The [research dossier](../research/dossiers/topics/changing-borders-1700-2000.md#how-the-map-was-made) gives the sources, the lines that were corrected and the known gaps.
 
-A year on the slider means the situation on **31 December**. Visitors can bookmark a year and a place, such as [Kulm in 1856](http://localhost:8000/borders/#1856/kulm). Keep the `id` of a place stable.
+A year on the slider means the situation on **31 December**. Visitors can bookmark a year and a place, such as [Kulm in 1856](http://localhost:8000/borders/#1856/kulm). Keep the `id` of a place stable. If an [encyclopedia article](history.md) names that `id` under `borders`, the place’s panel links to it.
 
 ## Change the text
 
