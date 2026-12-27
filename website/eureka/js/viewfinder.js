@@ -2,15 +2,17 @@
 // borrows the visitor's camera, lines it up with a photograph and hands it
 // back. It never changes the visitor's own place, which stays in Controls.
 import * as THREE from 'three';
-import { clamp, inside, lerp } from './kit.js';
+import { clamp, inside, lerp, smooth } from './kit.js';
 import { wallHeight } from './buildings.js';
 import { aim, fitPrint, lensOn } from './lens.js';
 
 const radians = Math.PI / 180;
 const REACH = 900;  // Feet. Anything farther dissolves.
 const TURN = 2;     // Radians. Spinning farther than this loses the visitor.
+const NEAR = 60;    // Feet. Closer than this, people coming and going would catch the eye.
 const glide = t => t * t * t * (t * (t * 6 - 15) + 10);
 const settle = t => 1 - (1 - t) ** 3;
+const sway = t => (1 - Math.cos(Math.PI * t)) / 2;
 const blend = (a, b, t) => a * (b / a) ** t;
 
 /** The visitor's usual lens, as a vertical field of view. */
@@ -30,6 +32,7 @@ export class Viewfinder {
     this.operator = null; // the photographer who has stepped out of the way
     this.cover = 0;       // how much of the last frame still shows
     this.pace = 0;
+    this.touring = false; // the guided tour flies the whole way, at its own pace
     this.lent = work => this.asVisitor(work);
   }
 
@@ -111,17 +114,18 @@ export class Viewfinder {
     this.fit(view, true);
     if (!this.renderer) return Promise.resolve(true);
     if (!this.held) this.hold();
-    const { from } = this, to = this.pose(view), path = this.hidden ? null : this.route(from, to, view);
+    const { from } = this, to = this.pose(view), path = this.hidden ? null : this.route(from, to, view, this.view);
+    if (!path && !this.cover) this.freeze();
     this.view = view;
     this.operator = view.id;
     this.atlas.style.visibility = 'hidden';
     // From farther away, dissolve to a step behind the lens and settle into it.
     const back = new THREE.Vector3(0, 0, 4).applyQuaternion(to.q).add(to.p);
     const step = !path && !view.inside && !view.elevated && this.route({ ...to, p: back }, to, view);
-    this.move = path ? { from, ...path, ease: glide } : step ? { from: { ...to, p: back }, ...step, seconds: .75, ease: settle } : null;
-    if (this.move) this.apply(this.move.from);
+    this.move = path ? { from, to, ease: glide, ...path } : step ? { from: { ...to, p: back }, to, ...step, seconds: .75, ease: settle } : null;
+    if (this.move) this.apply(this.advance(this.move, 0));
     else this.apply(to);
-    this.reveal(path ? .24 : this.controls.still ? .2 : .45);
+    this.reveal(path ? path.dissolve ?? .24 : this.controls.still ? .2 : .45);
     return new Promise(resolve => { this.arrive = resolve; });
   }
 
@@ -131,21 +135,21 @@ export class Viewfinder {
     this.framed = null;
     if (!this.renderer) return;
     if (!this.held) {
-      if (!this.view) return;
+      if (!this.view && !this.touring) return;
       this.hold();
     }
     const c = this.controls, { view } = this;
-    this.view = this.move = null;
-    this.atlas.style.visibility = '';
-    if (!c.map) {
-      c.update(0); // sets the camera to the visitor's own place
-      const to = this.own(), path = this.hidden || !view ? null : this.route(this.from, to, view);
-      if (path) {
-        this.move = { from: this.from, ...path, ease: glide };
-        this.apply(this.from);
-      }
+    if (!c.map) c.update(0); // sets the camera to the visitor's own place
+    const to = !c.map && this.own(), path = !to || this.hidden || !(view || this.touring) ? null : this.route(this.from, to, view);
+    if (!path && !this.cover) {
+      this.apply(this.from);
+      this.freeze();
     }
-    this.reveal(this.move ? .24 : this.controls.still ? .2 : .45);
+    this.view = null;
+    this.atlas.style.visibility = '';
+    this.move = path ? { from: this.from, to, ease: glide, ...path } : null;
+    if (path) this.apply(this.advance(this.move, 0));
+    this.reveal(this.move ? this.move.dissolve ?? .24 : this.controls.still ? .2 : .45);
     if (!this.move) this.finish();
   }
 
@@ -165,21 +169,60 @@ export class Viewfinder {
    * A short path through open air: straight if possible, otherwise dropping
    * more steeply over the roofs. Without one, the views dissolve instead.
    */
-  route(a, b, view) {
+  route(a, b, view, last) {
+    if (this.touring) return this.flight(a, b, [view, last]);
     const far = a.p.distanceTo(b.p), turn = a.q.angleTo(b.q);
     if (this.controls.still || far > REACH || turn > TURN) return null;
-    const [low, high] = a.p.y < b.p.y ? [a.p, b.p] : [b.p, a.p];
-    for (const [along, up] of [[.5, .5], [.35, .75], [.15, .9], [.02, .96]]) {
-      const bend = new THREE.Vector3(lerp(low.x, high.x, along), lerp(low.y, high.y, up), lerp(low.z, high.z, along));
-      if (this.open(a.p, bend, b.p, view)) return { bend, seconds: clamp(.65 + far * .011 + turn * .3, .7, 1.9) };
-      if (high.y - low.y < 8) return null;
+    for (const [part, up] of [[.5, .5], [.35, .75], [.15, .9], [.02, .96]]) {
+      const bend = this.bend(a.p, b.p, part, up);
+      if (this.open(a.p, bend, b.p, [view])) return { bend, seconds: clamp(.65 + far * .011 + turn * .3, .7, 1.9) };
+      if (Math.abs(a.p.y - b.p.y) < 8) return null;
     }
     return null;
   }
 
-  open(a, bend, b, view) {
+  /** Where a path bends: `part` of the way along from its lower end, and `up` of the way to its higher one. */
+  bend(a, b, part, up) {
+    const [low, high] = a.y < b.y ? [a, b] : [b, a];
+    return new THREE.Vector3(lerp(low.x, high.x, part), lerp(low.y, high.y, up), lerp(low.z, high.z, part));
+  }
+
+  /**
+   * One flight all the way, for the guided tour: up over the roofs, turning as
+   * it goes, and down again. The camera only ever moves through the live town.
+   * Whatever has to fade, such as a photograph or the last survey, does so
+   * before it sets off: update() waits for that.
+   */
+  flight(a, b, views) {
+    if (this.controls.still) return null;
+    const { passing: before } = this, aged = this.was !== this.town;
+    // In mid-flight, leave from a little farther along the old course. Setting off from here would pull the camera back.
+    if (before) a = this.ahead(before, .5);
+    const far = a.p.distanceTo(b.p), turn = a.q.angleTo(b.q);
+    const rise = Math.max(0, clamp((far - 80) * .2, 0, 170) - Math.abs(a.p.y - b.p.y) / 2);
+    const seconds = far + turn < .1 ? .3 : clamp(Math.max(1 + Math.sqrt(far) * .105, .5 + turn * 1.35), 1.4, 4.8);
+    // Swing round what the camera faces on the way, instead of passing over it.
+    const e = facing(a.q), way = b.p.clone().sub(a.p).setY(0).normalize(), yaw = e.y + around(e.y, facing(b.q).y) / 2;
+    const out = new THREE.Vector3(Math.sin(yaw), 0, Math.cos(yaw)).projectOnPlane(way).multiplyScalar(Math.min(far * .4, 120) * smooth(0, 1.5, turn));
+    // Failing that, higher, or dropping more steeply at the lower end.
+    for (const [part, up, more, swing] of [[.5, .5, 0, 1], [.5, .5, 15, 1], [.5, .5, 0, 0], [.5, .5, 15, 0], [.35, .75, 0, 0], [.15, .9, 0, 0], [.02, .96, 0, 0], [.5, .5, 40, 0], [.5, .5, 80, 0], [.5, .5, 140, 0]]) {
+      const bend = this.bend(a.p, b.p, part, up).addScaledVector(out, swing);
+      bend.y += 2 * (rise + more);
+      if (this.open(a.p, bend, b.p, views)) {
+        // From afar nobody sees the people of a photograph come and go, so let them change halfway there.
+        // Nearby they change under the fade, or on landing if the camera is moving already.
+        const swap = aged ? 0 : far > NEAR ? .5 : before ? 1 : 0;
+        if (swap && this.plain) this.uncover();
+        const dissolve = aged ? .6 : this.cover ? .3 : 0;
+        return { from: a, bend, seconds, ease: sway, dissolve, swap, set: this.set,
+          tour: true, dip: Math.min(.22, 1.2 * (rise + more) / Math.max(far, 1)), lit: this.lit, before, rate: before?.rate };
+      }
+    }
+    return null;
+  }
+
+  open(a, bend, b, views) {
     const { site, terrain } = this.controls, { survey } = this.town, p = new THREE.Vector3();
-    const lens = terrain.height(...view.position) + view.position[2];
     const n = Math.ceil((a.distanceTo(bend) + bend.distanceTo(b)) / 1.5) || 1;
     for (let i = 0; i <= n; i++) {
       along(p, a, bend, b, i / n);
@@ -189,9 +232,10 @@ export class Viewfinder {
       const building = survey.buildings[wall.index], up = p.y - building.spot.y;
       if (wall.part.porch) {
         if (up > 7.5 && up < 14) return false; // the canopy itself
-      } else if (building.id === view.stand_on && !view.inside) {
+      } else if (views.some(v => v?.stand_on === building.id && !v.inside)) {
         // Keep above the roof under the tripod, and out of a cupola beside it.
-        if (p.y < lens - 2.5) return false;
+        const { position } = views.find(v => v?.stand_on === building.id);
+        if (p.y < terrain.height(...position) + position[2] - 2.5) return false;
         const { top, poly } = building.tower || {};
         if (poly && up < top + 3 && [[0, 0], [2, 0], [-2, 0], [0, 2], [0, -2]].some(([x, z]) => inside(poly, p.x + x, p.z + z))) return false;
       } else if (up < Math.max(building.spot.top, wallHeight(building, wall.part) + 6) + 3) return false;
@@ -201,11 +245,23 @@ export class Viewfinder {
 
   // ---- Dissolving ---------------------------------------------------------
 
-  /** Keep the present frame on the screen, photograph included, while the town changes behind it. */
+  /** Note where the camera is and keep the present frame on the screen, photograph included, while the town changes behind it. */
   hold() {
     if (!this.renderer) return;
-    const { still, renderer, controls } = this, { width, height } = renderer.domElement;
+    const { move } = this, flying = this.touring && move?.tour && !this.resting;
     this.from = this.last || this.own();
+    this.passing = flying ? move : null; // caught in mid-flight
+    this.set = this.cast;
+    if (!this.held) {
+      this.was = this.town;
+      this.plain = !this.cover && !this.view; // no photograph on the screen, nor another frame
+    }
+    this.held = true;
+    if (!flying) this.freeze(); // a flight carries on through the live town
+  }
+
+  freeze() {
+    const { still, renderer, controls } = this, { width, height } = renderer.domElement;
     this.hidden = controls.map && !this.active; // coming from the paper map
     if (still.width !== width || still.height !== height) {
       Object.assign(still, { width, height });
@@ -223,7 +279,6 @@ export class Viewfinder {
     if (this.view) this.overlay(g, width / this.screen().width, this.rect);
     this.cover = 1;
     this.pace = 0;
-    this.held = true;
     still.style.opacity = 1;
     still.hidden = false;
   }
@@ -278,17 +333,20 @@ export class Viewfinder {
       c.update(0);
     }
     if (move) {
-      move.t = Math.min(1, (move.t || 0) + dt / move.seconds);
-      const s = move.ease(move.t), a = move.from, b = this.view ? this.pose(this.view) : this.own();
-      this.apply({
-        p: along(new THREE.Vector3(), a.p, move.bend, b.p, s), q: a.q.clone().slerp(b.q, s),
-        focal: blend(a.focal, b.focal, s), near: blend(a.near, b.near, s), cx: lerp(a.cx, b.cx, s), cy: lerp(a.cy, b.cy, s),
-      });
+      // The tour's camera never moves under an old frame.
+      const step = move.tour && this.cover ? 0 : dt;
+      // Taking hold of the town brings a long flight in sooner.
+      if (move.tour && (c.touches.size || c.keys.size)) move.rush = true;
+      move.rate = lerp(move.rate ?? 1, move.brake ? 0 : move.rush ? 3 : 1, 1 - Math.exp(-step * 6));
+      move.to = this.view ? this.pose(this.view) : this.own();
+      this.apply(this.advance(move, step * move.rate));
+      if (!this.view && move.swap === .5 && move.t >= .5) this.operator = null;
       if (move.t === 1) {
         if (this.view) this.move = null;
+        else if (!this.operator) this.finish();
         else {
           // The photographer comes back once the camera is out of the way.
-          this.hold();
+          this.freeze();
           this.finish();
           this.reveal(.24);
         }
@@ -306,15 +364,72 @@ export class Viewfinder {
     }
   }
 
+  /** The camera a moment further along a move. */
+  advance(move, dt) {
+    move.t = Math.min(1, (move.t || 0) + dt / move.seconds);
+    const { from: a, to: b, bend, before } = move, s = move.ease(move.t), pose = mix(a, b, s);
+    along(pose.p, a.p, bend, b.p, s);
+    if (!move.tour) return pose;
+    // Turn like someone looking round, level and never head over heels, and look down a little from the top.
+    const e = facing(a.q), f = facing(b.q);
+    pose.q.setFromEuler(new THREE.Euler(lerp(e.x, f.x, s) - move.dip * Math.sin(Math.PI * s), e.y + around(e.y, f.y) * s, lerp(e.z, f.z, s), 'YXZ'));
+    pose.near = Math.max(pose.near, (pose.p.y - this.terrain.height(pose.p.x, pose.p.z) - 8) * .04);
+    if (!before) return pose;
+    // Another stop was chosen in mid-flight. Bend from the old course into the new one.
+    move.age = (move.age || 0) + dt;
+    if (move.age >= 1) move.before = null;
+    return mix(this.advance(before, dt), pose, smooth(0, 1, move.age));
+  }
+
+  /** Where a move will be in a moment, without moving it. */
+  ahead(move, dt) {
+    const copy = m => m && { ...m, before: copy(m.before) };
+    return this.advance(copy(move), dt * (move.rate ?? 1));
+  }
+
+  /** Where the sharpest shadows belong: at the photograph or the visitor, and below the camera on a long flight. */
+  focus() {
+    const { view, move, last, controls } = this;
+    const rest = view ? { x: view.position[0], z: view.position[1], reach: 500 } : controls.focus();
+    if (!move?.tour) return this.lit = rest;
+    const { x: tip, y: heading } = facing(last.q), high = last.p.y - this.terrain.height(last.p.x, last.p.z);
+    const now = controls.focus({ high, tip, heading, walking: high < 10 }), s = move.t;
+    const [a, b, t] = s < .5 && move.lit ? [move.lit, now, smooth(0, .5, s)] : [now, rest, smooth(.5, 1, s)];
+    return this.lit = { x: lerp(a.x, b.x, t), z: lerp(a.z, b.z, t), reach: lerp(a.reach, b.reach, t) };
+  }
+
+  /** Is the camera standing still? */
+  get resting() {
+    const { move } = this;
+    return !move || !!this.cover || move.rate < .02 || !move.t && !move.before;
+  }
+
+  /** Bring a flight of the tour to rest in the air, as long as that is `wanted`. Then it carries on. */
+  async rest(wanted) {
+    while (this.move?.tour && !this.resting && wanted()) {
+      this.move.brake = true;
+      await new Promise(requestAnimationFrame);
+    }
+    if (!this.move?.tour) return;
+    this.move.brake = false;
+    if (wanted()) this.fresh = true; // the new town will stall the next frame
+  }
+
+  /** The photograph whose people are in the street just now, if any, and the photographer out of the way. */
+  get cast() {
+    const { move, view, operator } = this;
+    return move?.t < move?.swap ? move.set : { view, operator };
+  }
+
   /**
    * Set the scene after the town's own update. In the viewfinder are the
    * people of this photograph, without photographers, passing traffic or
    * other pictures' groups. Deciding afresh each frame leaves nobody missing.
    */
   stage(life) {
-    const { view } = this;
+    const { view, operator } = this.cast;
     life.moving.visible = !view;
-    for (const q of life.photographers.children) if (view || q.userData.view.id === this.operator) q.visible = false;
+    for (const q of life.photographers.children) if (view || q.userData.view.id === operator) q.visible = false;
     if (!view) return;
     for (const q of life.people) q.visible = true;
     for (const q of life.staged.children) q.visible = q.userData.view.id === view.id && !life.site.displaced.has(q.userData.perch);
@@ -373,6 +488,19 @@ export class Viewfinder {
 function offset(view) {
   const [x, z] = view.position, yaw = -view.bearing * radians;
   return (ahead, right) => [x - Math.sin(yaw) * ahead + Math.cos(yaw) * right, z - Math.cos(yaw) * ahead - Math.sin(yaw) * right];
+}
+
+/** Turn, tilt and roll. */
+const facing = q => new THREE.Euler().setFromQuaternion(q, 'YXZ');
+/** The shorter way round from one heading to another. */
+const around = (a, b) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
+
+/** A camera part of the way from one to another. */
+function mix(a, b, s) {
+  return {
+    p: a.p.clone().lerp(b.p, s), q: a.q.clone().slerp(b.q, s),
+    focal: blend(a.focal, b.focal, s), near: blend(a.near, b.near, s), cx: lerp(a.cx, b.cx, s), cy: lerp(a.cy, b.cy, s),
+  };
 }
 
 function along(p, a, bend, b, t) {

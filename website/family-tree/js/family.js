@@ -55,6 +55,34 @@ export function familyTree(data) {
     return {people, edges, byId, line, root, generations, sources: data.sources};
 }
 
+const birth=p=>Number(p.born?.match(/\d{4}/)?.[0]) || Infinity;
+export const eldest=list=>list.map((k,i)=>({k,i,year:birth(k.person)}))
+    .sort((a,b)=>(a.year===b.year ? 0 : a.year-b.year) || a.i-b.i).map(({k})=>k);
+
+// Isaak goes without saying on this tree.
+export const short=p=>p.name.replace(/ Isaak(?= Jr\.| Sr\.|$)/,'');
+
+// A person's immediate family, in reading order. Siblings share a recorded
+// parent, and `shared` names which. Anyone without a birth year follows in the order of the chart.
+export function household(p) {
+    const step=(role,name)=>p.edges.filter(s=>s.role===name)
+        .map(({person,edge})=>({person,role,possible:edge.status==='possible'}));
+    const siblings=new Map();
+    for (const parent of p.parents) for (const person of parent.children) {
+        if (person===p) continue;
+        const shared=[...(siblings.get(person)?.shared || []),parent];
+        siblings.set(person,{person,role:'sibling',shared,possible:p.link==='possible' || person.link==='possible'});
+    }
+    return {
+        grandparents:step('grandparent','Grandparent'),
+        parents:step('parent','Parent'),
+        siblings:eldest([...siblings.values()]),
+        partners:step('partner','Partner'),
+        children:eldest(step('child','Child')),
+        grandchildren:eldest(step('grandchild','Grandchild'))
+    };
+}
+
 // Follow the chart branch up to the common root. Enter a spouse’s
 // branch through the marriage and preserve any skipped parent as a gap.
 export function rootPath(tree,p) {

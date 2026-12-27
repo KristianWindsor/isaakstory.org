@@ -21,11 +21,16 @@ export function exposure(tree,p,lens) {
 // the people brushing past the eye drop out.
 export function closeUp(lens,pos,zone) {
     if (!lens.near) return zone;
-    const away=lens.range(pos), behind=(away-lens.focus)/lens.radial;
-    const [lo]=lens.clear.wood, [hi]=lens.clear.leaf;
-    const clear=fade(away,lo,hi);
+    const behind=(lens.range(pos)-lens.focus)/lens.radial, clear=nearby(lens,pos).pin;
     const mix=(far,close)=>far+(close-far)*lens.near;
     return {pin:clear*mix(zone.pin,1-fade(behind,300,560)),label:clear*mix(zone.label,1-fade(behind,170,390))};
+}
+
+// Someone in front of everything but a hair’s breadth from the eye.
+export function nearby(lens,pos) {
+    const [lo]=lens.clear.wood, [hi]=lens.clear.leaf;
+    const clear=lens.near ? fade(lens.range(pos),lo,hi) : 1;
+    return {pin:clear,label:clear};
 }
 
 // Whether a marked line belongs to the near side of the view.
@@ -77,11 +82,12 @@ export function allowedView(tree,generation,scope) {
 }
 
 // Store RGB light levels separately from visibility. A dim limb still
-// writes depth and blocks every object behind it.
-export function illuminate(tree,lens,view,scope,route,relatives,neon,tones) {
+// writes depth and blocks every object behind it, unless it fades to give
+// an immediate family the stage. The veil says how far that has gone.
+export function illuminate(tree,lens,view,scope,route,relatives,neon,tones,kin,veil=0) {
     const accents=[[0.90,1.19,1.05],[1,1,1],[1.32,0.85,1.06],[0.83,1.34,0.92],[1.43,0.85,1.09]];
     const plain=[1,1,1];
-    const base=route ? 0.58 : scope ? 0.43 : 1;
+    const base=route ? 0.58 : scope ? 0.43 : 1-0.42*veil;
     tones.set([127*base,127*base,127*base,255]);
     for (const b of tree.branches) {
         const side=tree.sectors[b.sector];
@@ -89,14 +95,16 @@ export function illuminate(tree,lens,view,scope,route,relatives,neon,tones) {
         const hot=route && b.edges.some(e=>route.edges.has(e));
         const family=relatives.has(b.child) || relatives.has(b.parent);
         const depth=0.21+0.79*fade(toward,-0.9,0.85);
-        const strength=hot ? 1.18*depth : family ? depth : route ? 0.48*depth :
+        const usual=hot ? 1.18*depth : family ? depth : route ? 0.48*depth :
             scope ? scope.members.has(b.parent) ? 1 : 0.37 : depth;
+        const role=kin?.limbs.get(b);
+        const strength=kin ? usual+((!role ? 0.45 : role==='self' ? 1.15 : role==='base' ? 0.62 : 0.72)-usual)*veil : usual;
         const color=neon ? accents[b.sector] : plain;
         const i=b.slot*4;
         tones[i]=127*strength*color[0];
         tones[i+1]=127*strength*color[1];
         tones[i+2]=127*strength*color[2];
-        tones[i+3]=view.allowed(b) ? 255 : 0;
+        tones[i+3]=!view.allowed(b) ? 0 : kin && !kin.limbs.has(b) ? 255*(1-0.72*veil) : 255;
     }
 }
 

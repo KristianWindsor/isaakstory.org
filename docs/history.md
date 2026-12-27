@@ -13,13 +13,19 @@ David Isaak (1860–1917) ran a hardware store in [Eureka](eureka-south-dakota.m
 
 ## References
 
-[^sketch]: [Biographical sketch](../../research/sources/dakota/david-isaak-1860-1917-biographical-sketch.md), 1937.
+[^sketch]: “David Isaak,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 129. · [Transcription](../../research/sources/dakota/david-isaak-1860-1917-biographical-sketch.md)
 ```
 
 - **Opening:** Start with one `#` title. The first paragraph is also the preview, shown elsewhere as plain text, so it has to make sense alone. Use `##` for sections. An article with four or more gets a list of contents.
 - **Voice:** Write like Wikipedia, in plain statements that flow: “He married Louise Schulz in 1854,” not “He gave 1854 as the year he married.” State the best-supported answer as fact, even when it’s an educated guess. When good sources truly conflict, give both: “on either November 26[^a] or December 17.[^b]” The reasoning and doubts belong in the dossier.
 - **Links:** Write paths relative to the file, so they work on GitHub too. Paths into `research/` open on GitHub. A link to an article that doesn't exist yet appears as ordinary text and starts working once that article is published. Each article lists the others that link to it.
 - **References:** Use footnotes as above, or cite `[1]` from a numbered list under `## References`. The site numbers them and links both ways.
+- **Sources:** Link each reference to the source itself, as close to the exact page as you can: the scan, newspaper page, record or online book. Write it as a plain citation, without explaining the research.
+  - After the citation, add ` · ` and links to the copies, translations and notes that help the reader. The site shows these smaller. Label them `Transcription`, `English translation`, `Archived copy`, `Clipping`, `Summaries`, `Parish records`, `Patent register` or `Research notes`, and use the plural for several.
+  - The source file's front matter usually has the address. If it has none, or the site needs a subscription, search for a free copy.
+  - Give more than one link when you can, since websites disappear. Put “(subscription required)” after a link that needs one.
+  - If our copy is the only one online, link the title to it.
+  - A dossier is our own reasoning, not a source. Link it last, as `Research notes`, and only where the answer comes from weighing several records.
 - **Pictures:** Put the files in `website/img/`. Give each one alt text and, just below it, a caption in italics with its credit.
 
 HTML isn't supported. An HTML comment keeps the whole article off the site.
@@ -59,7 +65,7 @@ The filename is permanent. Keep it when a birth year is revised, and change `dat
 
 ## Check an article
 
-Run `php scripts/check-articles.php`. It reports broken links and citations, missing pictures, alt text or captions, and unknown or shared records. It doesn't contact other websites. A file that isn't a complete article, for example one without a title or with an unknown key, never appears on the site. The check explains why.
+Run `php scripts/check-articles.php`. It reports broken links and citations, missing pictures, alt text or captions, and unknown or shared records. It also notes references that link only to our copy of a source that's online, or only to a dossier. It doesn't contact other websites. A file that isn't a complete article, for example one without a title or with an unknown key, never appears on the site. The check explains why.
 
 To read it, run `php -S localhost:8000 -t website website/index.php` and open `localhost:8000/history/`. [Gottlieb Isaak](../website/history/gottlieb-isaak-1834.md) shows most of the format in use.
 

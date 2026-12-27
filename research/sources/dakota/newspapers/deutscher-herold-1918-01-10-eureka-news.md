@@ -2,6 +2,7 @@
 title: "Deutscher Herold, January 10, 1918: News from Eureka"
 source_type: translated_primary_source
 source_url: "https://newspaperarchive.com/deutscher-herold-jan-10-1918-p-2/"
+alternate_url: "https://www.loc.gov/resource/sn98069091/1918-01-10/ed-1/?sp=2"
 original_title: "McPherson County."
 original_language: de
 original_publication: "Deutscher Herold (Sioux Falls, South Dakota), 10 January 1918, p. 2."
