@@ -36,7 +36,7 @@ const lane = (s) => (s.width > 76 && s.name === 'G Avenue' ? 19.5 : s.width > 56
 // Two rounds of the town by street, and through traffic on the highways. A pair of numbers is a place outside the grid.
 const ROUNDS = [
   { by: ['G Avenue', '7th Street', 'J Avenue', '10th Street'] },
-  { by: ['H Avenue', '4th Street', 'G Avenue', '9th Street'] },
+  { by: ['F Avenue', '7th Street', 'G Avenue', '4th Street'] },
   { by: [[5900, 870], 'J Avenue', [-4500, 863]] },
   { by: [[-3551, 5900], 'State Highway 47', 'J Avenue', 'State Highway 47', [1734, -5900]] },
 ];

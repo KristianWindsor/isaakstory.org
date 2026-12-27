@@ -87,7 +87,7 @@ export class Life extends THREE.Group {
   /** The few people out: some walk along G Avenue and 7th Street, some stand by the shops. */
   crowd() {
     const kinds = Object.keys(OUTFITS), { rnd } = this, lists = new Map(), put = (name, x, z, dx, dz, path) => { const q = { name: 'resident-' + name, x, z, dx, dz, own: rnd.pick(SHIRTS), person: true, size: rnd.range(.95, 1.04), path, s: rnd() * 400, way: 1 }; if (!lists.has(name)) lists.set(name, []); lists.get(name).push(q); this.walkers.push(q); };
-    const strolls = [[330, -46, -330, -46], [-330, 46, 320, 46], [340, 60, 340, 360]];
+    const strolls = [[125, -46, -330, -46], [-135, 46, 320, 46], [338, 60, 338, 360]]; // clear of the two fronts that stand forward
     strolls.slice(0, Math.ceil(3 * this.density)).forEach((p, i) => { const l = Math.hypot(p[2] - p[0], p[3] - p[1]); put(['jeans', 'summer', 'elder'][i], p[0], p[1], (p[2] - p[0]) / l, (p[3] - p[1]) / l, p); });
     let left = Math.round(2 * this.density); const shops = this.survey.buildings.filter((b) => b.faces && /store|bank|office|hall|hotel/.test(b.kind) && Math.abs(b.spot.x) < 420 && Math.abs(b.spot.z) < 420), face = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] };
     for (let i = 0; i < 300 && left > 0; i++) { const b = rnd.pick(shops), n = face[b.faces], x = b.spot.x + n[0] * 60 + rnd.range(-26, 26), z = b.spot.z + n[1] * 60 + rnd.range(-8, 8), e = this.streets.edge(x, z); if (e < 2 || e > 11 || this.site.at(x, z) || this.placed.some((p) => Math.hypot(p.x - x, p.z - z) < 7)) continue; const a = rnd() * 6.283; put(rnd.pick(kinds), x, z, Math.cos(a), Math.sin(a)); left--; }
