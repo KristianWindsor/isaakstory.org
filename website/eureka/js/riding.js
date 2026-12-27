@@ -165,7 +165,7 @@ export class Riding {
     this.motion = new Motion(ride, snow);
     this.enableAudio();
     this.cameraYaw = this.motion.yaw;
-    // The cars of 2020 bring their own model. Their traffic takes them in and out.
+    // The cars of 2026 bring their own model. Their traffic takes them in and out.
     this.model = life.mount?.(ride) ?? new Mount(life, ride);
     if (!c.still) {
       this.trail = new Trail(life, snow);

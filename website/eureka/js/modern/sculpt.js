@@ -1,4 +1,4 @@
-// Living figures for 2020. Round shapes are melted into one skin, as in clay, and the skin follows a set of joints.
+// Living figures for 2026. Round shapes are melted into one skin, as in clay, and the skin follows a set of joints.
 // Every copy of a figure is drawn in one call, with its joints read from a small texture.
 import * as THREE from 'three';
 import { air, HAZE } from '../materials.js';

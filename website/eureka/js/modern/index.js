@@ -1,4 +1,4 @@
-// Everything the town of 2020 has that the fire-map years don't: measured ground, paved streets, modern houses and traffic.
+// Everything the town of 2026 has that the fire-map years don't: measured ground, paved streets, modern houses and traffic.
 import { Streets } from './streets.js';
 import { ModernGround, pictures } from './ground.js';
 import { ModernBuilder } from './buildings.js';
@@ -11,7 +11,7 @@ import { skins as cut } from '../materials.js';
 
 export class Modern {
   static async load(survey, { townData, far, skins, small }) {
-    const [pics, walls] = await Promise.all([pictures(), cut('/eureka/textures/2020/walls', 4, 4, 512, 8)]);
+    const [pics, walls] = await Promise.all([pictures(), cut('/eureka/textures/2026/walls', 4, 4, 512, 8)]);
     return new Modern(survey, { townData, far, skins, small, pics, walls });
   }
   constructor(survey, { townData, far, skins, small, pics, walls }) {

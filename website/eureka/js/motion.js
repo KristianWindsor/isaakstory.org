@@ -5,7 +5,7 @@ const follow = (v, to, rate, dt) => v + (to - v) * (1 - Math.exp(-rate * dt));
 export const mph = fps => Math.abs(fps) * 3600 / 5280;
 
 // How a car takes up room and handles, in feet and seconds. This is the
-// Model T of the older surveys. The cars of 2020 bring their own figures.
+// Model T of the older surveys. The cars of 2026 bring their own figures.
 export const FORD = {
   reach: 5.6, side: 2.9, step: [5.4, 2.7], discs: [-3.1, 0, 3.1], radius: 2.65, base: 8.3, rear: 4.15, track: 2.34, sway: 1,
   cruise: 56, flat: 132, hit: 132, back: 15, power: 23, boost: 47, brake: 46, dial: 90, range: 25,

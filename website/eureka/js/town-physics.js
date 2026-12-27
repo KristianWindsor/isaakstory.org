@@ -10,7 +10,7 @@ const STEP = 1 / 120;
 const STANDING = 1, LOOSE = 2, BUMPER = 4, GROUND = 8, WALL = 16; // a wall belongs to a standing building
 const ALL = STANDING | LOOSE | BUMPER | GROUND | WALL;
 
-/** The ground within a ride's limits, and a little past them. It takes a moment in 2020, so
+/** The ground within a ride's limits, and a little past them. It takes a moment in 2026, so
  *  Riding prepares it on mounting and every crash of that ride shares it. */
 export function landscape(height, { x0, x1, z0, z1 }) {
   // Cannon heightfields use local Z up. Turn the grid so its rows go north. The

@@ -1,4 +1,4 @@
-// Windows, doors and shopfronts of 2020. Walls are flat, and these pieces stand a few inches proud of them.
+// Windows, doors and shopfronts of 2026. Walls are flat, and these pieces stand a few inches proud of them.
 import { shade, rgb } from '../kit.js';
 import { SKIN as S } from './looks.js';
 
