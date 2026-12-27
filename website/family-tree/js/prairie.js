@@ -233,9 +233,8 @@ export function prairie(renderer,small,changed) {
         grain:{value:noise()}, wind:{value:new Vector2()}, pixel:{value:1},
         wide:{value:new Vector3(1,0,0)}, cloudy:{value:0}, surveyed:{value:0}
     };
-    const large=!small && renderer.capabilities.maxTextureSize>=5632;
+    const large=!small && renderer.capabilities.maxTextureSize>=8192;
     uniforms.clouds={value:picture(large ? 'sky.webp' : 'sky-small.webp',()=>{uniforms.cloudy.value=1; changed();})};
-    uniforms.clouds.value.columns=large ? 5632 : 2816;
     uniforms.fields={value:picture('fields.webp',()=>{uniforms.surveyed.value=1; changed();})};
     const material=(vertexShader,fragmentShader,more={})=>new ShaderMaterial({uniforms,
         vertexShader:'varying vec3 world,N;\n'+vertexShader,

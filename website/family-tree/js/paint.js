@@ -42,6 +42,9 @@ export function paintModel(canvas,model,tones,changed) {
                 const at=((opening/360-lens.yaw/turn+Math.atan(s)/turn)%1+1)%1;
                 const wide=Math.max(1,step/(k*long*long)/turn*w);
                 ctx.drawImage(clouds,Math.min(w-wide,at*w),0,wide,h,x,level-top*long*k,step+0.5,(top-bottom)*long*k);
+                // Close to the crown the view can reach above the picture.
+                const above=level-top*long*k;
+                if (above>0) ctx.drawImage(clouds,Math.min(w-wide,at*w),0,wide,2,x,0,step+0.5,above+1);
             }
         }
         // Follow the swells of the horizon across the view.

@@ -305,7 +305,7 @@ function guide() {
         link('Read the source comparisons','https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/topics/isaak-family-tree.md'));
     section('The place');
     content.append(node('p','The tree stands on the hill of Zion Lutheran Cemetery, just south of Eureka, South Dakota, where David and Gottlieb Isaak are buried. The opening view looks north-northeast toward the town.'),
-        node('p','The sky was filmed at the edge of Eureka on an August evening. The land, the lakes and the town’s trees and buildings follow aerial surveys. The hill is a little steeper here than in life. The tree is a symbol, and the cemetery’s stones and evergreens are left out.','note'),
+        node('p','The sky was filmed at the edge of Eureka on an August evening. The land, the lakes and the town’s trees and buildings follow aerial surveys. In life the town lies slightly higher than the hill. Here the ground slopes away on every side, so that the names stand against the sky. The tree is a symbol, and the cemetery’s stones and evergreens are left out.','note'),
         link('Read about the cemetery','/history/zion-lutheran-cemetery-eureka'));
     section('Who is shown');
     content.append(node('p','This tree ends with Allegra’s generation. To protect relatives’ privacy, some branches end earlier. People born after 1929 appear only when there is evidence of their death. Recent entries with no reliable date are also omitted.'));
@@ -383,7 +383,7 @@ $('skin').onclick = ()=>{
     $('skin').setAttribute('aria-pressed',String(neon));
     $('skin').title=neon ? 'Switch to evening light and natural bark' : 'Switch to nightfall and a blue tree';
     document.documentElement.classList.toggle('night',neon);
-    document.querySelector('meta[name=theme-color]').content=neon ? '#070f17' : '#f0dfbd';
+    document.querySelector('meta[name=theme-color]').content=neon ? '#070f17' : '#4f5254';
     view.skin(neon);
 };
 $('in').onclick = ()=>view.zoom(1.45);

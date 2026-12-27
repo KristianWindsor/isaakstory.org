@@ -10,7 +10,8 @@ import {sightlines} from '../website/family-tree/js/sight.js';
 import {specimens} from '../website/family-tree/js/wood.js';
 import {routePoints} from '../website/family-tree/js/trail.js';
 import {nameplates} from '../website/family-tree/js/labels.js';
-import {buildings, height, landmarks, meter, survey, toward, trees} from '../website/family-tree/js/place.js';
+import {buildings, height, landmarks, meter, radii, survey, toward, trees} from '../website/family-tree/js/place.js';
+import {bottom, top} from '../website/family-tree/js/air.js';
 
 const data = JSON.parse(readFileSync('website/family-tree/data/family.json','utf8'));
 const ids = new Set(data.people.map(p=>p.id));
@@ -207,12 +208,30 @@ for (const radial of [0.57,1,1.16]) {
 // a bank along the east side. The camera circles above all of it.
 assert.ok(survey(270,1000)<-8 && survey(270,1000)>-16);
 assert.ok(survey(90,108)-survey(90,96)>0.8,'The road bank is missing');
+// Readings from the cemetery dossier's own elevation table and its road to
+// town, in feet. The knoll under the tree is at 1,866.
+for (const [north,west,feet] of [[45.7655,99.6247,1875],[45.7635,99.6247,1867],[45.7610,99.6247,1872],
+    [45.7581,99.6266,1853.4],[45.7577,99.6251,1854.7],[45.7573,99.6242,1868.5],[45.7569,99.6260,1865.7],[45.7569,99.6254,1858.8],
+    [45.7566,99.6266,1856.9],[45.7562,99.6263,1859.5],[45.7558,99.6266,1866.5],[45.7558,99.6242,1867.3]]) {
+    const y=(north-45.75693)*111150, x=(99.62615-west)*77750;
+    const rise=survey((Math.atan2(x,y)*180/Math.PI+360)%360,Math.hypot(x,y));
+    assert.ok(Math.abs(rise-(feet-1866)*0.3048)<1.2,'Wrong height at '+north+', '+west+': '+rise);
+}
 for (let bearing=0;bearing<360;bearing+=5) {
     const {x,z}=toward(bearing,distance);
     assert.ok(height(x,z)<260,'The hill reaches the camera');
-    for (const r of [1,2,146.9,147,148,999,14600,14999,15000,15001]) {
-        assert.ok(Math.abs(survey(bearing,r)-survey(bearing+359.99,r))<0.2 && Math.abs(survey(bearing,r))<60,'A gap in the survey');
+    for (const r of radii.slice(1)) {
+        const here=survey(bearing,r);
+        for (const near of [survey(bearing+359.99,r),survey(bearing,r*0.9999),survey(bearing,r*1.0001)]) {
+            assert.ok(Math.abs(here-near)<0.2 && Math.abs(here)<60,'A gap in the survey');
+        }
     }
+}
+// The pictures of the sky cover the heights that the shader expects.
+for (const name of ['sky','sky-small']) {
+    const file=readFileSync('website/family-tree/img/'+name+'.webp');
+    const [w,h]=[file.readUInt16LE(26),file.readUInt16LE(28)];
+    assert.ok(Math.abs(h/w*turn-(top-bottom))<0.005,name+' has the wrong shape');
 }
 assert.ok(trees.length>1000 && buildings.length>100);
 for (const t of [...trees,...buildings,...landmarks]) {

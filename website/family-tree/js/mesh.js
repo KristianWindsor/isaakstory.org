@@ -259,7 +259,7 @@ function leafMaterial(shared) {
                     tint*=illumination;
                     return;
                 }
-                // September leaves, just turning. Allegra's are already gold.
+                // Late summer leaves, the first ones turning. Allegra's are already gold.
                 vec3 world=(modelMatrix*vec4(position,1.)).xyz;
                 vec3 way=normalize(world-cameraPosition);
                 float face=abs(dot(normalize((vec4(n,0.)*viewMatrix).xyz),sun));
@@ -326,7 +326,7 @@ export function createModel(canvas,surfaces,lightingData,small,changed) {
     scene.add(hill.group,wood);
     const pace=pacer(hill.thin);
     let baked, ratio=1;
-    canvas.addEventListener('webglcontextrestored',()=>{baked=null;});
+    canvas.addEventListener('webglcontextrestored',()=>{baked=null; changed();});
     return {
         resize(width,height,density) {
             ratio=density;
@@ -343,7 +343,7 @@ export function createModel(canvas,surfaces,lightingData,small,changed) {
             // About as much sky as a phone held upright would show, at any zoom.
             const lens=height*0.9;
             uniforms.wide.value.set(reach*scale/lens,(opening*Math.PI/180-yaw)/turn,
-                Math.max(0,Math.log2(uniforms.clouds.value.columns/turn/(lens*ratio))));
+                Math.max(0,Math.log2((uniforms.clouds.value.image?.width || 1)/turn/(lens*ratio))));
             // Up close, let the far side of the tree recede sooner.
             uniforms.haze.value=[1300-650*near,0.55+0.2*near];
             uniforms.leafBand.value=clear.leaf;

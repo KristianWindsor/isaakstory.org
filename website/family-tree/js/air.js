@@ -23,6 +23,8 @@ export const air=`
         return vec2(wide.y+atan(s.x)*.1591549,s.y/sqrt(1.+s.x*s.x));
     }
     vec3 cloud(vec2 at,float blur){
+        // Above the picture, fold back into it.
+        at.y=min(at.y,${(2*top).toFixed(2)}-at.y);
         return textureLod(clouds,vec2(at.x,(${top}-clamp(at.y,${bottom},${top-0.004}))/${top-bottom}),blur).rgb;
     }
     // Without the picture: gold at the horizon, slate above it.
