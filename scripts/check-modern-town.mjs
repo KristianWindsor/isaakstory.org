@@ -1,11 +1,11 @@
-// The town of 2020 without a browser: traffic must stay on the asphalt, and parked cars must leave room for each other, for the sidewalks and for whoever drives one away.
+// The town of 2020 without a browser: traffic must stay on the asphalt, parked cars must leave room for each other, for the sidewalks and for whoever drives one away, and the cats round the porch must keep moving without walking through walls or into the street.
 import { data, withScripts } from './town-scripts.mjs';
 
 const check = (pass, message) => { if (!pass) throw new Error(message); };
 
 await withScripts(async (load) => {
-  const [{ distanceToEdge, Mesher, seeded }, { Site }, { FRAME, Streets }, { apart, at, crossings, rounds }, { Life }, { MODELS }, { Fleet }, { works }, { clearStart, obstacles, rides }, { Motion }, { tree }] = await Promise.all(
-    ['kit.js', 'buildings.js', 'modern/streets.js', 'modern/routes.js', 'modern/life.js', 'modern/cars.js', 'modern/fleet.js', 'modern/works.js', 'traffic.js', 'motion.js', 'things.js'].map(load));
+  const [{ distanceToEdge, Mesher, seeded }, { Site }, { FRAME, Streets }, { apart, at, crossings, rounds }, { Life }, { MODELS }, { Fleet }, { works }, { clearStart, obstacles, rides }, { Motion }, { tree }, { Cats }, { hurdles }, { HAND }, { Matrix4 }] = await Promise.all(
+    ['kit.js', 'buildings.js', 'modern/streets.js', 'modern/routes.js', 'modern/life.js', 'modern/cars.js', 'modern/fleet.js', 'modern/works.js', 'traffic.js', 'motion.js', 'things.js', 'modern/cats.js', 'modern/household.js', 'modern/looks.js', 'three.js'].map(load));
 
   const survey = data(2020), streets = new Streets(survey, data('terrain').far), site = new Site(survey.buildings);
   const corners = (q, long, wide) => [[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([a, b]) => [q.x + q.dx * long / 2 * a - q.dz * wide / 2 * b, q.z + q.dz * long / 2 * a + q.dx * wide / 2 * b]);
@@ -78,5 +78,29 @@ await withScripts(async (load) => {
     }
     return cars.length;
   });
-  console.log(`Checked ${miles.toFixed(1)} miles of traffic, ${stops} stops and ${counts.join(' + ')} parked cars in the town of 2020.`);
+  // twenty minutes with the cats: one in the woman's lap most of the time, some on the railing, the porch, the sidewalk and the lawn, and none that stays put
+  const porch = { ...HAND['house-313w-321s'].porch, y: 5.6, step: 5.2 }, lap = new Matrix4().makeRotationY(-Math.PI / 2).setPosition(porch.chair[0], porch.y + 2, porch.chair[1] + .5);
+  for (const seed of ['cats2020', 'another day']) {
+    const cats = new Cats({ porch, h: () => 4.8, solid: hurdles({ site, streets, fixtures }, porch), rnd: seeded(seed) }), walked = cats.list.map(() => 0), aloft = cats.list.map(() => 0), seen = {}, frames = 20 * 60 * 30;
+    check(cats.list.length === 12, `${cats.list.length} cats instead of 12`);
+    for (let n = 0; n < frames; n++) {
+      const was = cats.list.map((c) => [c.x, c.y, c.z]);
+      // on the second day a visitor stands on the sidewalk now and then, and a car comes by
+      const time = n / 30, busy = seed !== 'cats2020', eye = busy && time % 150 > 110 ? { x: -311, y: 10.4, z: 358.6 } : null, ride = busy && time % 240 < 14 ? { x: -335 + (time % 240) * 3.5, z: 366 } : null;
+      cats.update(1 / 30, { lap, eye, ride });
+      cats.list.forEach((c, i) => {
+        const at = `Cat ${i + 1} at ${c.x.toFixed(1)}, ${c.z.toFixed(1)}`, far = Math.hypot(c.x - was[i][0], c.z - was[i][2]), where = c.on || (cats.onPorch(c.x, c.z) ? 'porch' : c.x > porch.x1 ? 'lawn' : 'walk');
+        check([c.x, c.y, c.z, c.yaw, ...Object.values(c.p)].every(Number.isFinite), `${at} has lost its place`);
+        check(!n || (far < .9 && Math.abs(c.y - was[i][1]) < .7), `${at} jumps ${far.toFixed(1)} ft in one frame`);
+        check(streets.edge(c.x, c.z) > .8, `${at} is in the street`);
+        check(c.on || c.air || [[0, 0], [.4, 0], [-.4, 0], [0, .4], [0, -.4]].some(([a, b]) => cats.open(c.x + a, c.z + b)), `${at} walks through something`);
+        aloft[i] = c.air ? aloft[i] + 1 / 30 : 0; check(aloft[i] < 2, `${at} hangs in the air`);
+        check(c.on !== 'rail' || c.air || cats.perches.some((p) => Math.abs(c.y - p.y) < .1 && (p.run ? Math.abs(c.x - p.x) < .1 && c.z > porch.back && c.z < porch.front : Math.abs(c.z - p.z) < .1 && c.x > porch.posts[1] && c.x < porch.x1)), `${at} walks at the height of the railing`);
+        walked[i] += far; seen[where] = (seen[where] || 0) + 1 / frames;
+      });
+    }
+    for (const [where, least] of [['lap', .7], ['rail', 1.5], ['porch', 1.5], ['walk', 1.2], ['lawn', 1]]) check(seen[where] > least, `Only ${(seen[where] || 0).toFixed(1)} cats on average (${where})`);
+    check(Math.min(...walked) > 100, 'A cat that hardly moves');
+  }
+  console.log(`Checked ${miles.toFixed(1)} miles of traffic, ${stops} stops and ${counts.join(' + ')} parked cars in the town of 2020, and 40 minutes of its cats.`);
 });

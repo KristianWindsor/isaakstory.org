@@ -22,7 +22,7 @@ export class Town extends THREE.Group {
       try { builder.raise(b); } catch (e) { console.error('Could not raise', b.id, e); }
       this.ranges.push({ cell: builder.m, start, count: builder.m.n - start, firstIndex, indices: builder.m.m - firstIndex });
       const top = Math.max(...b.parts.map((p) => (p.porch ? 9 : wallHeight(b, p)))) + (b.tower ? b.tower.top - b.eaves : 7);
-      this.state.image.data[(i + 1) * 4 + 3] = ground(x, z) - 1; b.spot = { x, z, y: ground(x, z), top };
+      this.state.image.data[(i + 1) * 4 + 3] = ground(x, z) - 1; b.spot = { x, z, y: ground(x, z), top }; if (b._porch) b.spot.view = b._porch.view;
       // Frame the photographed elevation, including spires and stacks
       // above the survey's wall height. Leave the plan coordinates alone.
       const detail = town.looks[b.id]?.jubilee;
