@@ -313,7 +313,7 @@ The Library of Congress viewer and some direct downloads returned access checks.
 
 [^zero]: 1900 U.S. census, McPherson County, Eureka, ward 2, ED 232, dwelling 110, family 114. [Household](../../sources/dakota/1900-census-eureka-david-isaak.md) and [sheet 6A, lines 13–18](https://archive.org/details/12thcensusofpopu1552unit/page/n91/mode/1up), NARA T623, roll 1552. Birth months, children and occupation, columns 7–13 and 19.
 
-[^ten]: 1910 U.S. census, same city and ward, ED 299, family 66. [Household](../../sources/dakota/1910-census-eureka-david-isaak.md) and [sheet 3B, lines 84–88](https://archive.org/details/13thcensus1910po1483unit/page/n394/mode/1up), NARA T624, roll 1483. Columns 7–12, 15 and 18–19. Read across the rule between trade and industry.
+[^ten]: 1910 U.S. census, same city and ward, ED 299, dwelling 66, family 68. [Household](../../sources/dakota/1910-census-eureka-david-isaak.md) and [sheet 3B, lines 84–88](https://archive.org/details/13thcensus1910po1483unit/page/n394/mode/1up), NARA T624, roll 1483. Columns 7–12, 15 and 18–19. Read across the rule between trade and industry.
 
 [^trades]: Eureka census, [1900 ED 232, sheet 5A](https://archive.org/details/12thcensusofpopu1552unit/page/n89/mode/1up), lines 33–34, Gottlieb, hardware, T623 roll 1552. [1910 ED 299, sheet 2A](https://archive.org/details/13thcensus1910po1483unit/page/n391/mode/1up), lines 31–33, Solomon, Marie and son, T624 roll 1483.
 
