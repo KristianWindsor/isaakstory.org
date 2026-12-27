@@ -4,17 +4,17 @@ aliases: Karl Isak
 facts:
   Born: August 12, 1796 · Brandenburg or Pabianice, Poland
   Spouse: "[Louise Struempske](louise-struempske-1799.md)"
-  Children: At least 13
+  Children: Probably 13
   Occupation: Farmer
   Family: Great-great-grandfather of Allegra McBirney
 ---
 # Karl Isaak
 
-Karl Isaak (1796–1853) was a German farmer who emigrated from Poland to Bessarabia and became one of the first landholders of the colony of Kulm. He and his wife, [Louise Struempske](louise-struempske-1799.md), had at least thirteen children. Four of their sons, including [Gottlieb Isaak](gottlieb-isaak-1834.md), later emigrated to America.
+Karl Isaak (1796–1853) was a German farmer who emigrated from Poland to Bessarabia and became one of the first landholders of the colony of Kulm. He and his wife, [Louise Struempske](louise-struempske-1799.md), probably had thirteen children. Four of their sons, including [Gottlieb Isaak](gottlieb-isaak-1834.md), later emigrated to America.
 
 ## Early life
 
-Karl was born on August 12, 1796, in either Brandenburg[^book] or [Pabianice](pabianice.md), a small town near Łódź.[^death] Pabianice had been in Poland until 1793 and was then [ruled by Prussia](/borders/#1796/pabianice). He was the son of either [Andreas Isaak](andreas-isaak-1751.md)[^flegel] or Johann Michel Isaak.[^chart] He was confirmed in the Lutheran church in 1810.[^book]
+Karl was born on August 12, 1796, in either Brandenburg[^book] or [Pabianice](pabianice.md), a small town near Łódź.[^death] Pabianice had been in Poland until 1793 and was then [ruled by Prussia](/borders/#1796/pabianice). He was the son of either [Andreas Isaak](andreas-isaak-1751.md)[^flegel] or Johann Michel Isaak.[^chart] He was confirmed in the Lutheran church in 1810.[^book] Pabianice had no Lutheran parish until 1818. In most German villages of the region the schoolmaster, or cantor, led the services, and a pastor seldom came.[^worship]
 
 Karl grew up in the area of Pabianice during the Napoleonic Wars.[^treichel] He was ten when French troops ended Prussian rule and the region became part of the Duchy of Warsaw. In April 1812, when he was fifteen, a Saxon division marched through Pabianice on its way to join Napoleon’s invasion of Russia. The retreating corps came back by the same road the next February.[^saxon] Army requisitions took many colonists’ draft animals and wagons.[^wozniak]
 
@@ -24,11 +24,11 @@ On November 29, 1813, Tsar Alexander I invited the Germans of the Duchy of Warsa
 
 The settlers reached Bessarabia in the fall of 1814 and spent the winter in Moldavian villages. In the spring of 1815, 124 families moved onto the open steppe of the Kogälnik valley. A list from that September names the Isaaks with the Flegels, Hilles, Kisons and Bankos, all from the area of Pabianice.[^treichel] The new village was called Madar and Paulsberg before it was named [Kulm](/borders/#1815/kulm).[^names] It is now Pidhirne, Ukraine.
 
-Karl married Louise Struempske on February 4, 1816. He was nineteen and she was sixteen.[^book]
+Karl married Louise Struempske on February 4, 1816. He was nineteen and she was sixteen.[^book] Arthur Flegel’s genealogy of the Kulm families places the wedding in the colony of Tarutino.[^flegel]
 
 ## Farm 93
 
-The land at Kulm was enough for 108 farms, and Karl received no. 93.[^farms] The colonists moved the village from the damp valley floor to the slope above it, where there were springs. The government gave each household a wagon, a plow, a pair of oxen and a cow, and supplied rye flour and salt until the first harvests.[^report]
+The land at Kulm was enough for 108 farms, and Karl received no. 93.[^farms] The colonists moved the village from the damp valley floor to the slope above it, where there were springs. The government gave each household a wagon, a plow, a pair of oxen and a cow, and issued rye flour and salt every month at first.[^report]
 
 Johann Leischner farmed no. 92 and Gottfried Graumann no. 94.[^farms] Both were godfathers to Gottlieb and August Isaak, and Karl’s family stood as godparents for the Leischners’ and Graumanns’ children in turn.[^births] In July 1831 cholera killed twenty people in the village in one month.[^report]
 
@@ -36,7 +36,7 @@ Johann Leischner farmed no. 92 and Gottfried Graumann no. 94.[^farms] Both were 
 
 | Child | Born | Later life |
 |---|---|---|
-| Gottfried | July 10, 1820 | Married Christina Vogel in 1844 |
+| Gottfried | July 1820 | Married Christina Vogel in 1844 |
 | Karolina | c. 1823 | Living at home in 1835 |
 | Karl Ludwig | March 15, 1826 | Died May 7, 1829 |
 | Johann Samuel | May 23, 1828 | Died July 17, 1828 |
@@ -54,7 +54,7 @@ The births and early deaths are in the Kulm church records.[^births][^martin] Go
 
 ## Death
 
-Karl died of consumption at four in the afternoon on August 25, 1853, aged 57. The village sexton buried him at Kulm on the evening of August 27.[^death] Four of his sons were under fifteen, and the youngest, Martin, had just turned six. Louise stayed on at no. 93, where Gottfried, Carl and Daniel also had their households.[^wahl] She outlived him by almost 29 years.[^widow]
+Karl died of consumption at four in the afternoon on August 25, 1853. He was 57, though the register gives his age as 52. The village sexton buried him at Kulm on the evening of August 27.[^death] Four of his sons were under fifteen, and the youngest, Martin, had just turned six. Louise stayed on at no. 93, where Gottfried, Carl and Daniel also had their households.[^wahl] She outlived him by almost 29 years.[^widow]
 
 Land in Kulm grew scarce for the next generation. Gottlieb moved to the tenant village of Sofiental about 1861, and in the 1870s the family’s emigration to Dakota began.[^memoir] Allegra McBirney (born 1927) descended from Karl through Gottlieb, [David](david-isaak-1860.md) and Albert Isaak.
 
@@ -66,7 +66,8 @@ Land in Kulm grew scarce for the next generation. Gottlieb moved to the tenant v
 [^chart]: Richard A. Isaak, [Isaak family tree](../../research/sources/dakota/isaak-family-tree-1952.md), Bismarck, March 8, 1952.
 [^treichel]: David Treichel, “Kurze Geschichte der Gemeinde Kulm,” *Deutscher Volkskalender für Bessarabien* (1932), [p. 81](https://nbn-resolving.org/urn:nbn:de:bvb:355-ubr13933-0085-1), and the [*Kulm Community Homeland Book*](../../research/sources/bessarabia/kulm-community-homeland-book.md#the-establishment-of-the-village-of-kulm).
 [^saxon]: Research dossier on the [Saxon marches through Pabianice](../../research/dossiers/events/saxon-marches-through-pabianice-1812.md#the-two-itineraries), from Cerrini’s history of the campaign.
-[^wozniak]: Krzysztof Woźniak, [*German Rural Settlement*](../../research/sources/poland/wozniak-german-rural-settlement.md#chapter-iii-a-difficult-legacy-german-colonists-in-the-duchy-of-warsaw) (2013), chapter III.
+[^wozniak]: Woźniak, [*German Rural Settlement*](../../research/sources/poland/wozniak-german-rural-settlement.md#chapter-iii-a-difficult-legacy-german-colonists-in-the-duchy-of-warsaw) (2013), chapter III.
+[^worship]: Krzysztof Woźniak, *German Rural Settlement* (2013), [chapter V](../../research/sources/poland/wozniak-german-rural-settlement.md#chapter-v-religious-life-and-education-in-the-lives-of-german-colonists), on the parish of Pabianice and the cantors.
 [^appeal]: [Invitation of Alexander I](https://bessarabien-expo.info/Dokumentation_Wanderausstellung_Fromme_und_tuechtige_Leute.pdf#page=6) to the Germans in the Duchy of Warsaw, November 29, 1813.
 [^names]: Treichel (1932), p. 81, for Madar, and the village report of 1848 for Paulsberg.
 [^farms]: Treichel (1932), pp. 82–83, [list of the first farms, 1816–17](../../research/sources/bessarabia/kulm-first-farmholders-1816-1817-de.md).

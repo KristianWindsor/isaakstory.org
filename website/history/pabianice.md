@@ -11,7 +11,7 @@ facts:
 ---
 # Pabianice
 
-Pabianice is a city in central Poland, just southwest of Łódź. For seven centuries it belonged to the cathedral canons of Kraków. It passed to Prussia in 1793 and to Napoleon’s Duchy of Warsaw in 1807, and grew into a center of the cotton industry after 1824. German Protestants settled in the villages around it from the 1780s. Some of them, including the family of [Karl Isaak](karl-isaak-1796.md), left for Bessarabia in 1814.
+Pabianice is a city in central Poland, just southwest of Łódź. For seven centuries it belonged to the cathedral canons of Kraków. It passed to Prussia in 1793 and to Napoleon’s Duchy of Warsaw in 1807, and grew into a center of the cotton industry after 1824. German farmers settled in the villages around it from the 1780s. Some of them, including the family of [Karl Isaak](karl-isaak-1796.md), left for Bessarabia in 1814.
 
 ![Brick manor house with arched recesses and a high, ornamental parapet, standing in snow](../img/photos/1814-pabianice-castle.jpg)
 
@@ -19,15 +19,15 @@ Pabianice is a city in central Poland, just southwest of Łódź. For seven cent
 
 ## The canons’ town
 
-A settlement on the Dobrzynka River existed by the 11th century. Judith, the wife of Duke Władysław Herman, gave the district to the cathedral chapter of Kraków in about 1086. The canons received permission to found a town in 1297, and Pabianice had its charter by the middle of the 14th century.[^history] It became the seat of an estate with two towns, Pabianice and Rzgów, and about fifty villages.[^urbanczyk]
+A settlement on the Dobrzynka River existed by the 11th century. Judith, the wife of Duke Władysław Herman, gave the district to the cathedral chapter of Kraków in about 1086. Permission to found a town was granted in 1297, and Pabianice had its charter by the middle of the 14th century.[^history] It became the seat of an estate with two towns, Pabianice and Rzgów, and about fifty villages.[^urbanczyk]
 
 The canons’ administrator lived in a brick Renaissance manor, known as the castle, built between 1565 and 1571.[^manor] St. Matthew’s Church followed in 1583–88. The town had craft guilds, a wooden town hall and two market days a week. About 1,100 people lived there around 1600.[^history]
 
-War and fire undid much of this. Most of the town burned in 1532, 1639 and 1760.[^fires] Swedish, Russian, Prussian and Polish troops marched through again and again and lived off the estate. Between 1645 and 1737 the amount of occupied farmland fell by more than half.[^troops] Kraków wits proposed renaming the town *Przechód Woysk*, “the Passage of Armies.”[^urbanczyk]
+War and fire undid much of this. Fire destroyed the town in 1532 and 1760 and much of it in 1639.[^fires] Swedish, Russian, Prussian and Polish troops marched through again and again and lived off the estate. Between 1645 and 1737 the amount of occupied farmland fell by more than half.[^troops] Kraków wits proposed renaming the town *Przechód Woysk*, “the Passage of Armies.”[^urbanczyk]
 
 ## Prussian rule
 
-Prussia annexed the region in the second partition of Poland in 1793 and called it [South Prussia](/borders/#1793/pabianice). Its officials found a farming town of 482 people. It had 75 houses, 48 of them thatched, and 39 empty lots. The 29 craftsmen included eight shoemakers and three clothmakers. There were three inns, a brewery, a school and a wooden jail.[^survey] Berlin asked whether such a place should count as a village.[^trades]
+Prussia annexed the region in the second partition of Poland in 1793 and called it [South Prussia](/borders/#1793/pabianice). Its officials found a farming town of 482 people. It had 75 houses, 48 of them thatched, and 39 empty lots. There were three inns, a brewery, a school and a wooden jail.[^survey] The 29 craftsmen included eight shoemakers and three clothmakers. Berlin asked whether such a place should count as a village.[^trades]
 
 In 1796 the Prussian crown took over the canons’ estate. It paid them 30,000 złoty in 1803 for the property they had left behind.[^prussia] A fire on the night of April 17, 1797, destroyed fourteen houses, eight barns and the paupers’ hospital.[^fires]
 
@@ -35,11 +35,11 @@ With the new government came German officials, brewers, tanners and craftsmen. T
 
 ## German settlement
 
-Most of the Germans lived outside the town. The first colonies were founded on the canons’ estate, at Chechło in about 1784 and Rydzyny in 1791. Paweł Olechowski, the last leaseholder of the estate, brought 21 settlers to clear the forest at Rydzyny.[^colonies] They were *Olęders*, free tenants with written contracts. At Chechło they had eight years without rent, three years to put up their buildings and the right to graze cattle in the woods. In return they paid a fixed rent and owed five days of labor.[^contracts]
+Most of the Germans lived outside the town. The first colonies were founded on the canons’ estate, at Chechło in about 1784 and Rydzyny in 1791. The canons brought 21 settlers to clear the forest at Rydzyny.[^colonies] These farmers were *Olęders*, free tenants with written contracts. Chechło was open to colonists of any religion, and Catholics were among those who came. Its settlers had eight years without rent, three years to put up their buildings and the right to graze cattle in the woods. In return they paid a fixed rent and owed five days of labor.[^contracts]
 
 The Prussian state added its own colonies between 1800 and 1803: Effingshausen (now Starowa Góra), Hochweiler (Markówka) and Königsbach (Bukowiec). Many of their settlers came from southwestern Germany.[^lodz]
 
-The colonies were poor in schools and clergy. In about 1800 the settlers of Rydzyny asked for a teacher because their children were growing up like wild animals.[^school] From 1804 a military chaplain from Piotrków held Lutheran services in a hall of the castle.[^chapel] The mayor, Georg Mattner, planned a church for the area’s thousand Protestants, and Berlin approved it in 1804. It was never built.[^parish]
+The colonies were poor in schools and clergy. In about 1800 the settlers of Rydzyny asked for a teacher because their children were growing up like wild animals.[^school] From about 1803 a military chaplain stationed at Piotrków held Lutheran services in a hall of the castle.[^chapel] The mayor, Georg Mattner, planned a church for the area’s thousand Protestants, and Berlin approved it in 1804. It was never built.[^parish]
 
 ## The Napoleonic Wars
 
@@ -47,13 +47,13 @@ Napoleon’s victory over Prussia in 1806 ended Prussian rule. In January 1807 t
 
 That summer the town became part of the [Duchy of Warsaw](/borders/#1807/pabianice), ruled by the king of Saxony. It had 844 people in 1808 and 893 in 1810. Only thirteen of its 142 voters were recent German settlers.[^voters] The authorities reported that “progress in industry and crafts does not exist.”[^duchy]
 
-In April 1812 the Second Division of the Saxon army passed through on its way to the invasion of Russia. In February 1813 what was left of its corps came back along the same road, in retreat toward Kalisz.[^saxon] Franciszek Nowicki, a Polish soldier from Pabianice, was wounded in both legs and captured at the Berezina River in November 1812. He returned in 1817 and worked as a potter and farmer.[^nowicki] In the countryside the armies requisitioned grain, fodder, draft animals and wagons, which left many colonists unable to work their land.[^emigration]
+In April 1812 the Second Division of the Saxon army passed through on its way to the invasion of Russia. In February 1813 what was left of its corps came back along the same road, in retreat toward Kalisz.[^saxon] Franciszek Nowicki, a Polish soldier from Pabianice, was wounded in both legs and captured at the Berezina River in November 1812. He returned in 1817 and worked as a potter and farmer.[^nowicki] In the countryside the armies requisitioned most of the colonists’ draft animals and wagons, and undisciplined soldiers pillaged the villages.[^emigration]
 
 ## Emigration to Bessarabia
 
-Russian troops occupied the duchy in 1813. That November Tsar Alexander I [invited its German colonists](karl-isaak-1796.md#emigration-to-bessarabia) to settle in Bessarabia, with land, a tax exemption and loans. By August 1814 nearly 1,200 families had permission to go.[^emigration] Effingshausen lost almost all of its people.[^lodz]
+Russian troops occupied the duchy in 1813. That November Tsar Alexander I [invited its German colonists](karl-isaak-1796.md#emigration-to-bessarabia) to settle in Bessarabia, with land, a tax exemption and loans. By August 1814 nearly 1,200 families had permission to go, though the Russian authorities counted only 400 that had arrived.[^emigration] Many families left Effingshausen.[^lodz]
 
-A group from the area of Pabianice helped found [Kulm](/borders/#1815/kulm) in 1815. It included the Flegel, Isaak, Hille, Kison and Banko families.[^treichel] For decades afterward the pastor’s clerks wrote “Fabianitz” as the birthplace of old settlers. Eleven such entries survive in the index of Kulm’s deaths, more than for any other place in Poland. [Karl Isaak](karl-isaak-1796.md) is one of them. The oldest is Andreas Krinke, born about 1779.[^kulm]
+A group from the area of Pabianice helped found [Kulm](/borders/#1815/kulm) in 1815. It included the Flegel, Isaak, Hille, Kison and Banko families.[^treichel] For decades afterward the pastor’s clerks wrote “Fabianitz” as the birthplace of people who had come from there. Eleven such entries survive in the index of Kulm’s deaths, more than for any other named place in Poland. [Karl Isaak](karl-isaak-1796.md) is one of them. The oldest is Andreas Krinke, born about 1779.[^kulm]
 
 ## The cotton town
 
@@ -94,10 +94,10 @@ Many of the textile works closed after the end of communism. Pharmaceuticals and
 [^prussia]: Saładaj, [“South Prussia”](../../research/sources/poland/pabianice-south-prussia.md#the-newcomers), “The Newcomers” and “The End of the ‘Pabian State.’”
 [^french]: Saładaj, [“Francuzi i Prusacy”](https://um.pabianice.pl/artykul/110/201/francuzi-i-prusacy), on Wymysłów.
 [^colonies]: Krzysztof Woźniak, [*German Rural Settlement*](../../research/sources/poland/wozniak-german-rural-settlement.md) (2013), chapter I, and Saładaj, [“Südpreussen”](https://um.pabianice.pl/artykul/110/4241/sdpreussen), on Rydzyny.
-[^contracts]: Woźniak, chapter I, on the contract of Chechło.
+[^contracts]: Woźniak, chapter I, on the contract and settlers of Chechło.
 [^lodz]: [“Germans in the Łódź Area”](../../research/sources/poland/germans-in-the-lodz-area-wikipedia.md), German Wikipedia, on the Prussian colonies and the migration to Bessarabia.
 [^school]: Woźniak, [chapter V](../../research/sources/poland/wozniak-german-rural-settlement.md#chapter-v-religious-life-and-education-in-the-lives-of-german-colonists), on the schools of the colonies.
-[^chapel]: [“Evangelical-Augsburg parish in Pabianice”](../../research/sources/poland/evangelical-augsburg-parish-in-pabianice-wikipedia-pl.md), Polish Wikipedia.
+[^chapel]: [“Germans in Pabianice”](../../research/sources/poland/germans-in-pabianice-wikipedia.md), German Wikipedia. The Polish Wikipedia article on the [parish](../../research/sources/poland/evangelical-augsburg-parish-in-pabianice-wikipedia-pl.md) gives 1804.
 [^parish]: Woźniak, chapter V, on the Lutheran parish of Pabianice.
 [^letters]: [Letters of January 3 and 5, 1807](../../research/sources/poland/pabianice-cavalry-volunteer-letters-1807-en.md).
 [^voters]: Saładaj, [“Francuzi i Prusacy”](https://um.pabianice.pl/artykul/110/201/francuzi-i-prusacy), on the voters of 1808, and [“Duché de Varsovie”](https://um.pabianice.pl/artykul/110/4563/duch-de-varsovie), on the population.

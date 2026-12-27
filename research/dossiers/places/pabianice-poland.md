@@ -26,7 +26,7 @@ Last researched 26 December 2026.
 
 **The Isaaks knew a farming town of 500 to 900 people.** Pabianice belonged to the cathedral chapter of Kraków until Prussia took it in 1793. It passed to the Duchy of Warsaw in 1807 and the Russian-ruled Kingdom of Poland in 1815. The textile city came afterwards. Its New Town was laid out in 1824, about ten years after the family left.[^industry][^survey]
 
-**Kulm’s death registers support the family’s link to the area better than any Polish record found so far.** Fabianitz is the most common named Polish birthplace in them, with [eleven entries](#fabianitz-in-the-kulm-registers). At least two of the eleven were born before Prussian rule. That points toward the German farming settlements the chapter had started around the town in the 1780s.[^kulm-deaths][^wozniak-contracts]
+**Kulm’s death registers support the family’s link to the area better than any Polish record found so far.** Fabianitz is the most common named Polish birthplace in them, with [eleven entries](#fabianitz-in-the-kulm-registers). Two of the eleven were born in 1779 and 1787, before Prussian rule. That points toward the older German settlement on the chapter’s estate. The first birth is earlier than the first known colony, Chechło, of 1783–84.[^kulm-deaths][^wozniak-contracts]
 
 **No Isaak has been found in Pabianice.** The published voter list of 1808, the officials and townspeople drawn from the Catholic registers, and the 21 founders of Rydzyny do not include the name. “From Fabianitz” could mean the town, the parish, the royal estate office or a village on its land.[^voters][^prussia][^rydzyny]
 
@@ -82,16 +82,18 @@ German Wikipedia says that “over 200 German householders” with more than 1,0
 
 | Village | Founded | What is known |
 |---|---|---|
-| **Chechło** | 1783 or 1784, by the chapter | Olęder contract. Three years to build, eight rent-free years, grazing in the woods and five days’ labor with tools. Woźniak gives rents of both 27 and 76 złoty a *łan*.[^wozniak-contracts] |
+| **Chechło** | 1783 or 1784, by the chapter | Olęder contract. Three years to build, eight rent-free years, grazing in the woods and five days’ labor with tools. Woźniak gives rents of both 27 and 76 złoty a *łan*. The contract admitted colonists “of any religion,” and he calls the settlers **Catholic**.[^chechlo] |
 | **Rydzyny** | 1791, by the chapter | 21 named founders, most with 35 *morgen*, on cleared forest. Contract obliged them to quarter troops. About 1800 they asked for a school, as there was neither school nor church nearby and their children were growing up like wild animals.[^rydzyny][^wozniak-contracts][^wozniak-school] |
 | **Pawlikowice** (*Pawłowice-Olędry*) | Before or under Prussian rule | 31 Lutheran families in 1827.[^rydzyny][^wozniak-parish] |
-| **Effingshausen** (Starowa Góra) | 1800 | State colony, largely South German. Almost emptied by emigration to Bessarabia.[^lodz-germans] |
+| **Effingshausen** (Starowa Góra) | 1800 | State colony, largely South German. German Wikipedia says that emigration to Bessarabia almost emptied it. Woźniak says that several colonists left before 1816, for Württemberg, and counts 24 farms in 1816. New settlers could have taken over the farms, so both may be right.[^lodz-germans][^effingshausen] |
 | **Hochweiler** (Markówka) | About 1800 | Thirteen farms in 1808. The teacher’s promised pay was more than the village could afford.[^wozniak-school] |
 | **Königsbach** (Bukowiec) | 1803 | 64 Lutheran families in 1827, the largest group in the parish.[^lodz-germans][^wozniak-parish] |
 
-*Olęder* was a legal status. These were free tenants with a written contract who cleared forest or marsh for a fixed rent. Most here were German-speaking Protestants from Greater Poland, Pomerania and the Netze district. The state colonies of 1800–06 recruited mainly in southwestern Germany.[^wozniak-contracts][^marszal]
+*Olęder* was a legal status. These were free tenants with a written contract who cleared forest or marsh for a fixed rent. Most in the region were German-speaking Protestants from Greater Poland, Pomerania and the Netze district. Chechło was an exception, at least in part.[^chechlo] The state colonies of 1800–06 recruited mainly in southwestern Germany.[^wozniak-contracts][^marszal]
 
-**Which kind of village fits the Isaaks?** The chapter’s older villages fit better. The Brandenburg and Berlin birthplaces are northern. Krinke, Hinz and Roesske in the Kulm registers were born at Fabianitz before the state colonies existed. The Kulm settlers were later called *Kashubians*, after the northern dialect group, unlike the Swabians of neighboring colonies.[^kashubians] None of this names a village. If the family was at Chechło or Rydzyny when Karl was born, its rent-free years ended in 1791–92 or 1799.
+**Which kind of village fits the Isaaks?** The chapter’s older villages fit better. The Brandenburg and Berlin birthplaces are northern. Krinke, Hinz and Roesske in the Kulm registers were born at Fabianitz before the state colonies existed. Bessarabians from Poland with no roots in Württemberg or Bavaria were nicknamed *Kashubians*. Woźniak traces the settlers of that name in Kujawy to Pomerania, the Netze district and the New March of Brandenburg, with no tie to the ethnic Kashubians.[^kashubians] None of this names a village.
+
+**Rydzyny and Pawlikowice are better leads than Chechło** for a Lutheran family. Rydzyny’s settlers asked for a school of their own about 1800, and Pawlikowice had 31 Lutheran families in 1827. Chechło belonged to the Catholic parish of Dobroń and had Catholic settlers. A mixed village is possible, so it stays on the list. If the family was at Rydzyny when Karl was born, its rent-free years ended in 1799.[^chechlo][^wozniak-school][^wozniak-parish]
 
 ## Lutherans without a church
 
@@ -117,7 +119,7 @@ Karl was probably confirmed in 1810 and Louise in 1814, between Schramm and Jaek
 
 ## Fabianitz in the Kulm registers
 
-The indexed deaths at Kulm name a Polish birthplace in 153 entries. Fabianitz is the most frequent with eleven.
+The indexed deaths at Kulm give a birthplace in Poland in 153 entries. Eighty say only *Poland*. Of the 73 that name a place, eleven say Fabianitz. Semlin is next with six.
 
 | Person | Death | Age | Born about |
 |---|---|---|---|
@@ -143,7 +145,7 @@ These are birthplaces reported by survivors decades later. A cluster of eleven i
 
 ## Leaving
 
-On 22 January 1814 (old style) Alexander I allowed German colonists of the Duchy to settle in Bessarabia. The printed invitation is dated 29 November 1813. By August 1814 nearly 1,200 families, about 6,000 people, had permission to leave. Woźniak attributes the departures to war losses, the end of rent-free years and a shortage of capital. He finds no evidence of the religious pressure described in later memoirs.[^wozniak-1813][^ukase]
+On 22 January 1814 (old style) Alexander I allowed German colonists of the Duchy to settle in Bessarabia. The printed invitation is dated 29 November 1813. By August 1814 nearly 1,200 families, about 6,000 people, had permission to leave. The Russian authorities acknowledged the arrival of 400 families. Woźniak attributes the departures to war losses, the end of rent-free years and a shortage of capital. He finds no evidence of the religious pressure described in later memoirs.[^wozniak-1813][^ukase]
 
 That bears on the Kulm homeland book, which says its settlers had suffered under their landlords and the Catholic Church.[^homeland] Treat it as what the descendants remembered.
 
@@ -209,17 +211,19 @@ The early settlers of the 1820s were mostly local. Only 14 weavers, two stocking
 [^plwiki-town]: Polish Wikipedia, [“Pabianice”](https://pl.wikipedia.org/wiki/Pabianice), sections on the occupation, railways and trams, and the population figure from Statistics Poland, read 26 December 2026.
 [^dewiki]: [“Germans in Pabianice”](../../sources/poland/germans-in-pabianice-wikipedia.md), beginnings, Krusche and the Evangelical parish.
 [^wozniak-contracts]: Woźniak, [*German Rural Settlement*](../../sources/poland/wozniak-german-rural-settlement.md), chapter on the Olęder contracts, passages on Chechło (1783 or 1784) and Rydzyny (1791), building land, grazing, rent, labor and quartering.
+[^chechlo]: Woźniak, chapter I, notes 103 (*Kolonisten jeglicher Religion*, 1784) and 167 (“Catholic Olders (Chechlo, Kiki)”), both after E. O. Kossmann, *Die Anfänge*, pp. 109 and 28. For the parish see the [march dossier](../events/saxon-marches-through-pabianice-1812.md#which-colony-could-have-been-the-isaaks).
+[^effingshausen]: Woźniak, chapter II, on Starowa Góra, note 307.
 [^wozniak-parish]: Woźniak, [chapter V](../../sources/poland/wozniak-german-rural-settlement.md#chapter-v-religious-life-and-education-in-the-lives-of-german-colonists), Mattner’s plan, Sinell’s count, the parish of 1818 and the families of 1827, notes 694–700, and unauthorized baptisms, note 706.
 [^wozniak-school]: Woźniak, chapter V, notes 765 (Rydzyny) and 831 (Hochweiler).
 [^wozniak-1813]: Woźniak, chapter III, requisitions and the move to Bessarabia, notes 399–409.
-[^kashubians]: Woźniak, on the names settlers used for one another, notes 876–77, for emigrants from the kingdom to Bessarabia in general. The application to Kulm is mine.
+[^kashubians]: [“Early settlement of Bessarabia”](../../sources/bessarabia/early-settlement-of-bessarabia.md), on “Swabians” and “Kashubians,” and Woźniak, notes 876–78, on where the settlers of that name came from. Neither names Kulm. Applying the term to its settlers is my inference.
 [^marszal]: Tadeusz Marszał, [“German Immigrants in Central Poland”](../../sources/poland/german-immigrants-central-poland.md), Prussian period and Duchy.
 [^lodz-germans]: [“Germans in the Łódź Area”](../../sources/poland/germans-in-the-lodz-area-wikipedia.md), list of Prussian colonies and “1807 to 1815: Migration to Bessarabia.”
 [^chapel]: Anna Kruś, [“Społeczno-religijna rola luteranów,” p. 159](https://czasopisma.uni.lodz.pl/fgsoe/article/download/1210/879#page=5), and [the parish article](../../sources/poland/evangelical-augsburg-parish-in-pabianice-wikipedia-pl.md). The first gives about 1803, the second 1804.
 [^klimek]: Anna Klimek, “Aktywność społeczna oraz relikty dziedzictwa materialnego ewangelików augsburskich w Pabianicach,” *Studia z Geografii Politycznej i Historycznej* 1 (2012), pp. 200–201, [doi:10.18778/2300-0562.01.10](https://doi.org/10.18778/2300-0562.01.10).
 [^rykala]: Andrzej Rykała, “Działalność społeczno-kulturalna mniejszości narodowych i religijnych w przestrzeni miejskiej Pabianic do drugiej wojny światowej,” *Studia z Geografii Politycznej i Historycznej* 2 (2013), pp. 263–302, especially 263–68, [doi:10.18778/2300-0562.02.12](https://doi.org/10.18778/2300-0562.02.12).
 [^saxon]: [Saxon marches dossier](../events/saxon-marches-through-pabianice-1812.md#the-two-itineraries), Cerrini’s itinerary and Nowicki’s biography.
-[^kulm-deaths]: [Kulm deaths, 1824–85](../../sources/bessarabia/kulm-parish-records-1824-1885.md#deaths), birthplace column. Count of all rows naming a place in Poland, 26 December 2026. Zeller is in the [Drefs index, 1850s](https://www.odessa3.org/collections/stpete/bess/link/bes185xd.txt), Alt-Posttal, 16 June 1855.
+[^kulm-deaths]: [Kulm deaths, 1824–85](../../sources/bessarabia/kulm-parish-records-1824-1885.md#deaths), birthplace column. Count of all rows with *Poland* in that column, including one *Polan*, 26 December 2026. Zeller is in the [Drefs index, 1850s](https://www.odessa3.org/collections/stpete/bess/link/bes185xd.txt), Alt-Posttal, 16 June 1855.
 [^kulm-marriages]: [Kulm marriages](../../sources/bessarabia/kulm-parish-records-1824-1885.md#marriages), Teschner, 26 October 1824 and 16 August 1830.
 [^book]: [Kulm personal book, no. 93](../../sources/bessarabia/kulm-family-register-isaak-93-de.md).
 [^flegel]: Flegel (2005), p. 319, as cited on [WikiTree](https://www.wikitree.com/wiki/Isaak-174). Discussed in the [Andreas dossier](../people/andreas-isaak-c1751.md#flegels-reconstruction).
