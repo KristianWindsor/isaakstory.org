@@ -74,7 +74,7 @@ $examples = [
         ## References
 
         [^register]: Parish register, 1850.
-        [^letter]: Letter of 1884. See [the example dossier](../../research/templates/dossier-example.md).
+        [^letter]: [Letter](https://example.com) of 1884. · [Transcription](../../research/templates/dossier-example.md) · Notes: [one](https://example.com/1), [two](https://example.com/2)
         MD,
     'anna-muster-1881' => "---\nkind: person\ndates: 1881–1950\n---\n# Anna Muster\n\nAnna Muster (1881–1950) was the niece of [the shopkeeper](anna-muster-1850.md).\n",
     'muster-beispiel-store' => "---\nkind: business\neureka: 1893/store\n---\n# Muster & Beispiel\n\nMuster & Beispiel was a store opened by [Anna Muster](anna-muster-1850.md) [1].\n\n"
@@ -147,7 +147,7 @@ contains('/history/anna-muster-1850', '<title>Anna Muster (1850–c. 1921) | Isa
     'Other articles with this name: <a href="/history/anna-muster-1881">Anna Muster (1881–1950)</a>',
     'her cousin Otto.<sup', '<a href="/history/muster-beispiel-store">Muster &amp; Beispiel store</a>',
     '<figcaption><em>The wheat market. Museum.</em></figcaption>', '<h2 id="early-life">', '<a href="#early-life">Early life</a>',
-    '<sup id="cite-1"><a href="#ref-1" aria-label="Reference 1">[1]</a></sup>', '<li id="ref-2">Letter of 1884',
+    '<sup id="cite-1"><a href="#ref-1" aria-label="Reference 1">[1]</a></sup>', '<li id="ref-2"><a href="https://example.com">Letter</a> of 1884. <span class="more">·&nbsp;<a ', '>Transcription</a> ·&nbsp;Notes: <a href="https://example.com/1">one</a>, <a href="https://example.com/2">two</a></span>&nbsp;<a class="back"',
     'href="https://github.com/KristianWindsor/isaakstory.org/blob/main/research/templates/dossier-example.md"',
     '<dt>Occupation</dt><dd>Shopkeeper in <a href="/history/musterdorf">Musterdorf</a><sup', '<dd>Anna Beispiel, Änne Mustar</dd>');
 // A short one, with a numbered list of references and a way into the town
