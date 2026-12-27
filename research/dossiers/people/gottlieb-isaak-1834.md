@@ -13,6 +13,7 @@ related_ids:
   - "solomon-isaak-1865"
   - "bessarabia-to-dakota-1874"
   - "eureka-south-dakota"
+  - "mewing-isaak-hardware"
   - "isaak-homesteads-milltown-township"
   - "sofiental-bessarabia"
   - "kulm-bessarabia"
@@ -161,7 +162,7 @@ The patent in Daniel’s name came less than four months after the November repo
 
 ### A hardware business in Eureka
 
-David and a man named Mewing asked Gottlieb to go into business with them. Before accepting, he consulted Solomon and Klein. Both told him they too would leave the farm country at the first opportunity. Gottlieb dates his move to Eureka to 1892. Charles Hermann Mewing’s obituary identifies the hardware firm there as Mewing & Isaak.[^offer][^eureka-move][^mewing]
+David and a man named Mewing asked Gottlieb to go into business with them. Before accepting, he consulted Solomon and Klein. Both told him they too would leave the farm country at the first opportunity. Gottlieb dates his move to Eureka to 1892. Charles Hermann Mewing’s obituary identifies the hardware firm there as Mewing & Isaak. The [store’s own dossier](../places/mewing-isaak-hardware.md#the-firm) sets the partners’ dates side by side.[^offer][^eureka-move][^mewing]
 
 Gottlieb puts the Sailers’ arrival in the same fall and Solomon, Klein and Netzer in 1893. Robinson’s profile starts Solomon farming independently in 1888 and gives him seven years there, which would run to about 1895. Robinson says Solomon leased out his farm when he left and later exchanged North Dakota land for land in Franklin County, Washington. The sketch gives no legal description tying either transaction to the 1893 grant.[^john-keim][^mercer-patents] A lease or a dated business notice could distinguish a visit from a move. One check comes from the Netzer household in 1900. A daughter born in May 1893 is listed under North Dakota and the next, born in April 1895, under South Dakota.[^eureka-move][^grain][^netzer-1900]
 

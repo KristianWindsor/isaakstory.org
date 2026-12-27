@@ -14,7 +14,7 @@ Digital reconstruction based on an [1869 archival photograph](https://www.pabjan
 
 *Wheat Market, Eureka, South Dakota, 1892.*
 
-Source: [Eureka Pioneer Museum Collection](https://digitalcollections.northern.edu/digital/collection/Eureka/id/768/rec/12)
+Source: Eureka Pioneer Museum Collection, no. 768
 
 ---
 
@@ -24,7 +24,7 @@ Source: [Eureka Pioneer Museum Collection](https://digitalcollections.northern.e
 
 The oldest building in Eureka, it was first run by David Isaak and Charles Mewing, then passed to David's sons Albert and Ed. Albert's daughter, Edith Allegra, grew up within these walls.
 
-Source: [Eureka Pioneer Museum Collection](https://digitalcollections.northern.edu/digital/collection/Eureka/id/70/rec/3)
+Source: Eureka Pioneer Museum Collection, no. 70
 
 ---
 
@@ -46,7 +46,7 @@ Albert and his cousins Otto, Walther, Edwin, and Hank all played in the Eureka C
 
 Back Row: Ted Keim, Otto Isaak, George Kelle, F. Schenzenbach, Reinhardt Harr, John P. Kiesz, Walther Isaak. Middle Row: Otellia Kiesz, Esther Homeyer, Lillian Kiesz, E.L. Fischer, Henry Isaak, Rose Liefeld, Maude Gerdes, Ella Schamber, Alice Homeyer. Front Row: Albert Isaak, Lukas Balliet, Herbert Liedle, Jake Kiesz, Emil Schenkenberger, Ervin Siegele, Paul Liefeld, Edwin Isaak, Goat Stuart, -Leader.
 
-Source: [Eureka Pioneer Museum Collection](https://digitalcollections.northern.edu/digital/collection/Eureka/id/771/rec/1)
+Source: Eureka Pioneer Museum Collection, no. 771
 
 ---
 

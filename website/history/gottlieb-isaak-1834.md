@@ -3,7 +3,7 @@ tree: c152
 eureka: gottlieb
 facts:
   Died: January 20, 1921 · Tripp, South Dakota
-  Spouse: Louise Schulz
+  Spouse: "[Louise Schulz](louise-schulz-isaak-1838.md)"
   Children: 12
   Occupation: Farmer, hardware merchant
   Family: Great-grandfather of Allegra McBirney
@@ -11,6 +11,10 @@ facts:
 # Gottlieb Isaak
 
 Gottlieb Isaak (1834–1921) was a Black Sea German farmer and merchant who emigrated from Bessarabia to Dakota Territory in 1878. He homesteaded near Parkston, South Dakota, farmed in Mercer County, North Dakota, and became a partner in his son [David](david-isaak-1860.md)’s hardware store in [Eureka, South Dakota](eureka-south-dakota.md). His autobiography, written in 1914, describes the family’s life in Russia and their first years in America.
+
+![Studio portrait of an older couple seated, the man with a short beard and a dark suit, with a boy and a young woman standing behind them](../img/photos/1890-gottlieb-louise-isaak-family.jpg)
+
+*Gottlieb, left, with Louise and their two youngest children, Emanuel and Antonia, about 1890. [NDGenWeb](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm).*
 
 ## Early life
 
@@ -22,13 +26,13 @@ Land was scarce in Kulm. About 1861 the couple moved to [Sofiental](sofiental-be
 
 In 1873 the crop failed completely, leaving the village without food, feed or seed. Gottlieb was the village head, so it fell to him to answer for the rent. The tenants’ contract allowed them to postpone payment after a crop failure. Instead, the contract was sold, and in the [dispute that followed](sofiental-rent-dispute-1873.md) they were given thirty days to agree to pay or be cleared out by fall.
 
-Summoned to court in Akkerman, Gottlieb had the contract read aloud, stopped the reader at the clause on crop failures and asked what the contract was for. “So you will know how to behave yourselves,” he was told, “and that settles the matters.” He had to borrow the money from the whole community. His own debts from that year came to 330 rubles.
+Summoned to court in Akkerman, Gottlieb had the contract read aloud, stopped the reader at the clause on crop failures and asked what the contract was for. “So you will know how to behave yourselves,” he was told, “and that settles the matters.” What he thought he “did not dare to say,” for fear of being sent to prison. He had to borrow the money from the whole community. His own debts from that year came to 330 rubles.
 
 The hearing made him want to emigrate. So did the tsar’s army, which was “taking one young man after another into war.”[^memoir]
 
 ## Emigration to Dakota
 
-Gottlieb, Louise and nine of their children arrived in New York on the steamship *Mosel* on April 13, 1878.[^mosel] His younger brother Johann, who had emigrated two years earlier,[^johann] met them in Yankton, Dakota Territory, and gave them shelter. The family had no money, so Gottlieb and the children hired themselves out for wages. A favorable exchange rate helped him repay his Russian debts with interest, and within four years the family owed nothing.[^memoir]
+“In the year of 1878 this slavery ended,” Gottlieb wrote of his life as a tenant.[^memoir] He, Louise and nine of their children arrived in New York on the steamship *Mosel* on April 13.[^mosel] His younger brother Johann, who had emigrated two years earlier,[^johann] met them in Yankton, Dakota Territory, and gave them shelter. The family had no money, so Gottlieb and the children hired themselves out for wages. In a patch of newly broken ground they raised cucumbers, pumpkins and watermelons “the likes of which we never again had.” A favorable exchange rate helped him repay his Russian debts with interest, and within four years the family owed nothing. They had a house and a barn of their own.[^memoir]
 
 They settled in Milltown Township, near what became Parkston. Their youngest child, Emanuel, was born there in May 1880.[^census-1880] Gottlieb and David claimed neighboring homesteads of 160 acres each and received the patents in 1888.[^patents]
 
@@ -36,27 +40,52 @@ They settled in Milltown Township, near what became Parkston. Their youngest chi
 
 When the younger sons were ready to homestead, no land was left nearby. Gottlieb sold the farm and moved north with them in either 1885[^obituary] or 1886.[^memoir] They traveled by way of St. Paul on the Northern Pacific Railroad to Hebron, in present-day North Dakota. He and Louise took one look at the hills and agreed: “In this place we do not want to die.” They built a sod house and planted fifty acres, but drought ruined the crop.
 
-His son Solomon and son-in-law Johann Klein found better land sixty miles away in Mercer County, near the Knife and Missouri rivers, and the family settled there that fall. Gottlieb bought his land from a company, while his children claimed homesteads. He became a county commissioner, the only German among the five, and regularly voted against the bills that were driving the county into debt.[^memoir]
+His son Solomon and son-in-law Johannes Klein found better land sixty miles away in Mercer County, near the Knife and Missouri rivers, and the family settled there that fall. Gottlieb bought his land from a company, while his children claimed homesteads. So many visitors came that first fall that every meal had to be served twice, and the guests slept on hay spread over the floor.
+
+He became a county commissioner, the only German among the five. “Oh, what a time I had,” he wrote. The county was badly in debt, but the commissioners approved one bill after another. It was always yes, he remembered, “but most of the time I said ‘no.’”[^memoir]
 
 ## Eureka
 
-![A two-story storefront with Mewing and Isaak’s names above the windows, and townspeople standing along both sides](../img/photos/1892-eureka-hardware-store.jpg)
+David and his partner, [Charles Mewing](charles-mewing.md), asked Gottlieb to join [their hardware business](mewing-isaak-hardware.md) in Eureka. He had misgivings and put the offer to Solomon and Klein. “Do you think we want to remain here?” they answered. They meant to leave at the first opportunity. In 1892 he and Louise moved to town, and much of the family soon followed.[^memoir]
 
-*The Mewing & Isaak store in the early 1890s. [Eureka Pioneer Museum](https://digitalcollections.northern.edu/digital/collection/Eureka/id/70).*
+The store [couldn’t support so many partners](mewing-isaak-hardware.md#the-partners). Gottlieb left it around 1900,[^census-1900] by his own account “empty handed.”[^memoir] He still owned a share of the store’s lot, which he sold to David’s widow, Hanna, for $90 in 1920.[^deeds]
 
-In 1892 Gottlieb and Louise moved to Eureka, where he joined [the hardware business](mewing-isaak-hardware.md) run by David and [Charles Mewing](charles-mewing.md). Solomon and another son-in-law, Adam Sailer, also became partners. The store sold on credit, and many customers moved away without paying. It couldn’t support so many partners, and one by one they withdrew until David was the sole owner.[^memoir][^store] Gottlieb retired around 1900 without recovering his investment.[^census-1900] He still owned a share of the store’s lot, which he sold to David’s widow, Hanna, for $90 in 1920.[^deeds]
+![German newspaper headline and summary in heavy Gothic type](../img/photos/1904-isaak-golden-wedding-notice.jpg)
 
-In retirement the couple lived on the rent from the larger of their two houses, with help from their sons-in-law.[^memoir] On December 17, 1904, they celebrated the first golden wedding in Eureka. [Zion Lutheran Church](zion-lutheran-church-eureka.md) was filled to the last seat. Louise wore a golden wreath and Gottlieb a golden boutonniere, both sent by Emanuel, and the congregation gave them a Bible. About two hundred guests went on to supper, music and dancing at the city hall.[^wedding]
+*“The first golden wedding in Eureka. Mr. and Mrs. Gottlieb Isaak celebrated their golden wedding on Saturday evening in the family circle and in the presence of many relatives, acquaintances and friends.” _Die Eureka Post_, December 21, 1904. [Library of Congress](https://www.loc.gov/resource/sn99062854/1904-12-21/ed-1/?sp=5).*
+
+In retirement the couple lived on the rent from the larger of their two houses, with help from their sons-in-law.[^memoir] On December 17, 1904, the congregation held [their golden wedding](zion-lutheran-church-eureka.md#the-golden-wedding) at Zion Lutheran Church and gave them a Bible. About two hundred guests went on to supper, music and dancing at the city hall.[^wedding]
 
 ## Later life
 
-Louise died on May 1, 1905.[^louise] Gottlieb sold both houses that year[^deeds] and spent the next eight years living with one child after another. He suffered from severe rheumatism. On the night of November 13, 1913, he sat in a rocking chair and prayed for relief, went back to bed and woke without pain.[^memoir]
+Louise died on May 1, 1905.[^louise] Gottlieb sold both houses that year.[^deeds] “Every one of the children wanted me to live with them,” he wrote, and for eight years he moved from one to another. He suffered from severe rheumatism. On the night of November 13, 1913, he sat in a rocking chair and prayed for relief, went back to bed and woke without pain.[^memoir]
 
 From about 1915 he lived with his daughter Magdalena Sailer in Tripp, South Dakota. He had a stroke on January 12, 1921, and died on January 20, aged 86. He was buried in Eureka, in [Zion Lutheran Cemetery](zion-lutheran-cemetery-eureka.md).[^grave] Six of his children survived him.[^obituary]
 
+## Family
+
+Two of the twelve children, both boys, died in Russia.[^obituary] Simon was thirteen months old.[^simon] The other’s name isn’t known. The other ten grew up.[^children]
+
+| Child | Life |
+|---|---|
+| Regina | Born February 7, 1856. Married Johannes Klein, a blacksmith and the organist of Zion Lutheran Church |
+| Jacob | Born December 7, 1858. Farmed near Pollock, South Dakota |
+| [David](david-isaak-1860.md) | April 17, 1860 – December 21, 1917. Kept the store in Eureka |
+| Daniel | Born May 11, 1862. Homesteaded in Mercer County |
+| Solomon | 1865–1941. Farmed in Mercer County, then dealt in grain in Eureka |
+| Wilhelmine | Born about 1866, died January 9, 1899. Married Samuel Sprecher |
+| Magdalena | Born February 9, 1869. Married Adam Sailer, a partner in the store |
+| Emilie | Born 1872, died June 23, 1914. Married Friedrich Netzer |
+| Antonia | Born May 17, 1876. Married Otto Bruntsch, a Lutheran pastor |
+| Emanuel | May 8, 1880 – April 3, 1949. Taught in church schools in Wisconsin and Iowa |
+
+When Gottlieb died he had 54 living grandchildren and 45 great-grandchildren.[^obituary]
+
 ## Autobiography
 
-Gottlieb wrote his autobiography in German in March 1914. It ends with his prayer in the rocking chair. Magdalena found the manuscript in the golden wedding Bible, and in 1933 her brother-in-law, Pastor Otto Bruntsch, typed a copy for the surviving children. Otto Wenzel [translated it into English](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm) in 1977.[^memoir]
+Gottlieb wrote his autobiography in German in March 1914. It ends with his prayer in the rocking chair. Magdalena found the manuscript in the golden wedding Bible, and in 1933 her brother-in-law, Pastor Otto Bruntsch, typed a copy for the surviving children. Otto Wenzel [translated it into English](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm) in 1977, paraphrasing some passages to make the meaning clearer.[^memoir]
+
+It isn’t the only memoir by a Gottlieb Isaak from Kulm. Another man of that name (1860–1947), the son of Christian and Wilhelmine Isaak, came to Dakota in 1886 and left an account that was published in 1999.[^younger] A third, Gottlieb Isaak of Dodge (1883–1961), served in the North Dakota legislature.[^legislator]
 
 ## References
 
@@ -70,8 +99,11 @@ Gottlieb wrote his autobiography in German in March 1914. It ends with his praye
 [^johann]: Passenger list of the *Mosel*, New York, May 1, 1876, [no. 194](https://archive.org/details/passengerlistsof0403unit/page/n8/mode/1up). · [Transcription](../../research/sources/dakota/mosel-1876-05-01-passenger-manifest.md)
 [^census-1880]: [1880 census, Armstrong County, Dakota Territory](https://archive.org/details/10thcensus0112unit/page/n738/mode/1up), page 3, dwelling 22. · [Transcription](../../research/sources/dakota/1880-census-armstrong-county-ed-93.md#page-no-3)
 [^patents]: Homestead certificates [4056](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D1657931066370212501) (Gottlieb) and [4231](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D4989614267130798539) (David), Bureau of Land Management, section 33, T99N R59W. · [Patent register](../../research/sources/dakota/federal-land-patents-isaak-schulz-1880-1913.md)
-[^store]: “Isaak’s Variety Store,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 271. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#isaaks-variety-store)
-[^census-1900]: He was still listed as a hardware merchant in the [1900 census](https://archive.org/details/12thcensusofpopu1552unit/page/n89/mode/1up), Eureka, ward 3, sheet 5A, dwelling 88.
+[^census-1900]: The [1900 census](https://archive.org/details/12thcensusofpopu1552unit/page/n89/mode/1up), Eureka, ward 3, sheet 5A, dwelling 88, still lists him as a hardware merchant. [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 271, has him leaving in 1898. · Transcription: [town history](../../research/sources/dakota/eureka-1887-1937.md#isaaks-variety-store)
 [^deeds]: McPherson County deeds, [book 25, p. 43](../../research/sources/dakota/img/mcpherson-county-isaak-deeds-1891-1942/book-25-p43.png) (1905) and [book 45, p. 103](../../research/sources/dakota/img/mcpherson-county-isaak-deeds-1891-1942/book-45-p103.png) (1920). For the other house, *Die Eureka Post*, [May 10, 1905](https://www.loc.gov/resource/sn99062854/1905-05-10/ed-1/?sp=5), p. 5. · [Summaries](../../research/sources/dakota/mcpherson-county-isaak-deeds-1891-1942.md) · [Transcription](../../research/sources/dakota/newspapers/die-eureka-post-1905-05-10.md)
 [^wedding]: [“Die erste goldene Hochzeit in Eureka”](https://www.loc.gov/resource/sn99062854/1904-12-21/ed-1/?sp=5&r=0.284,0.116,0.234,0.153,0) (“The First Golden Wedding in Eureka”), *Die Eureka Post*, December 21, 1904, p. 5. · [English translation](../../research/sources/dakota/gottlieb-isaak-golden-wedding-1904.md)
+[^simon]: Index of [Bessarabian deaths, 1850–59](https://www.odessa3.org/collections/stpete/bess/link/bes185xd.txt), Odessa Digital Library, “Isaak, Simon,” Kulm, August 24, 1858. · [Parish records](../../research/sources/bessarabia/kulm-parish-records-1824-1885.md#deaths)
+[^children]: Indexes of Bessarabian births, [1850–59](https://www.odessa3.org/collections/stpete/bess/link/bes185xb.txt), [1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt) and [1870–79](https://www.odessa3.org/collections/stpete/bess/link/bes187xb.txt), and of [Eureka Lutheran deaths](https://odessa3.org/collections/churches/link/eurekad.txt), nos. 153 and 339, Odessa Digital Library, and the [family tree of 1952](../../research/sources/dakota/isaak-family-tree-1952.md#gottlieb-and-louise-schulz). · [Research notes](../../research/dossiers/people/gottlieb-isaak-1834.md#how-many-children)
+[^younger]: “From Bessarabia to Northern Dakota,” in Everett C. Albers and D. Jerome Tweton, eds., *The Way It Was: The North Dakota Frontier Experience*, book 4 (1999), pp. 33–40. For his parents, see the index of [Bessarabian births, 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt), Odessa Digital Library, “Isaak, Gottlieb,” June 22, 1860.
+[^legislator]: *North Dakota Blue Book*, 1942, [p. 45](https://digitalhorizonsonline.org/digital/api/collection/ndbb/id/20724/download#page=49), and [Gottlieb Isaak, born 1883](https://ndgenweb.com/mercer/Isaak/GottliebIsaak1883history.htm), NDGenWeb. · [Research notes](../../research/dossiers/people/gottlieb-isaak-1834.md#others-with-this-name)
 [^louise]: [“Gestorben,”](https://www.loc.gov/resource/sn99062854/1905-05-03/ed-1/?sp=4&st=image&r=0.445,0.111,0.254,0.166,0) obituary of Louise Isaak, *Die Eureka Post*, May 3, 1905, p. 4. · [English translation](../../research/sources/dakota/louise-schulz-isaak-1838-1905-obituary.md)

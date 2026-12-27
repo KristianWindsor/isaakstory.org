@@ -13,6 +13,7 @@ transcription: "Read and checked against both scans. Only the advertisement and 
 relevance: "Names Solomon Isaak and both Keims under the name printed on three elevators in 1904. Eureka Grain Co. has its own entry."
 related:
   - "eureka-sanborn-fire-insurance-maps-1893-1921.md: the firm's elevators in February 1904, sheets 1 and 3."
+  - "polk-gazetteer-eureka-1888-1906.md: the town’s other entries in the same edition."
   - "solomon-isaak-biography-1937.md: a later account naming the partners as Krim."
   - "newspapers/die-eureka-post-1905-05-10.md: an implement advertisement signed by Isaak and the Keim brothers."
 ---
