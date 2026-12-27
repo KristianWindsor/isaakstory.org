@@ -10,7 +10,7 @@ Start with a working dossier if one exists. Search `dossiers/` by name, spelling
 - Use the headings to jump to a particular question. The notes may be long, unfinished or organized differently from one subject to the next.
 - Use the source inventory to decide what to open. Follow the citations to check the evidence yourself. The search notes explain what has already been tried and where gaps remain.
 
-Dossiers are public in this repository. The website currently publishes the novel and galleries. The format of any future research pages is still open.
+Dossiers are public in this repository. The website never shows them. Its [encyclopedia](../docs/history.md) has separately written and reviewed articles.
 
 ## Where the records are
 

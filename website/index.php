@@ -1,6 +1,12 @@
 <?php
 $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 
+// A path with // or .. could reach a file past the rules below, such as an unpublished article
+if (!is_string($uri) || preg_match('~//|/\.\.?(/|$)~', $uri)) {
+    http_response_code(404);
+    exit;
+}
+
 // Keep a single copy of the historical plates. Only these filenames have public routes.
 if (str_starts_with($uri, '/eureka/archive/')) {
     $name = substr($uri, strlen('/eureka/archive/'));
@@ -27,6 +33,13 @@ if (preg_match('~^/(?:eureka|borders|family-tree)/(?:data|vendor|js)/[a-z0-9.-]+
     exit;
 }
 
+// Articles are only served as checked pages, never as files
+if (preg_match('~^/history/(?!history\.css$|search\.js$)~i', $uri)) {
+    require __DIR__ . '/lib/history-pages.php';
+    serveHistory($uri);
+    exit;
+}
+
 if (is_file(__DIR__ . $uri)) {
     return false;
 }
@@ -35,8 +48,8 @@ $novelDir = __DIR__ . '/novel/';
 $imgDir   = __DIR__ . '/img/';
 $slug     = trim($uri, '/');
 
-if ($uri === '/novel') {
-    header('Location: /novel/', true, 301);
+if ($uri === '/novel' || $uri === '/history') {
+    header("Location: $uri/", true, 301);
     exit;
 }
 
@@ -147,13 +160,11 @@ if ($chapter !== null) {
     $pageTitle = 'Map Gallery | IsaakStory.org';
 }
 
-// The homepage shows the encyclopedia once its index, keyed by slug, has articles.
+// The homepage lists a few of the encyclopedia's articles
 $articleTitles = [];
-$historyIndex  = __DIR__ . '/history/index.json';
-if ($pageType === 'home' && is_file($historyIndex)) {
-    foreach (json_decode(file_get_contents($historyIndex), true) ?: [] as $name => $article) {
-        $articleTitles[] = $article['title'] ?? ucfirst(str_replace('-', ' ', $name));
-    }
+if ($pageType === 'home') {
+    require_once __DIR__ . '/lib/history.php';
+    $articleTitles = array_column(historyPreviews(), 'title');
 }
 
 $content = '';
@@ -236,7 +247,6 @@ if ($contentFile !== null) {
                     and see how they are connected.</p>
             </div>
         </section>
-<?php if ($articleTitles): ?>
         <section class="entry">
             <ul class="titles" aria-label="Some of the articles">
             <?php foreach (array_slice($articleTitles, 0, 5) as $title): ?>
@@ -248,7 +258,6 @@ if ($contentFile !== null) {
                 <p>Look up the people, places and events behind the family’s story.</p>
             </div>
         </section>
-<?php endif; ?>
         <section class="entry">
             <figure>
                 <img src="/home/novel.webp" width="960" height="720" loading="lazy"
