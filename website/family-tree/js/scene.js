@@ -7,6 +7,7 @@ import {createModel, buildSurfaces} from './mesh.js';
 import {sightlines} from './sight.js';
 import {allowedView, branchDepth, exposure, familyBranch, frame, illuminate} from './branches.js';
 import {paintModel} from './paint.js';
+import {nameplates} from './labels.js';
 
 const warm = '#ffce85', cold = '#aee5ee', pathColor = '#9fffe0';
 const goldGlow = halo('#ffc36b'), blueGlow = halo('#60dafa');
@@ -33,8 +34,9 @@ export function scene(tree, onSelect, onBranch, onTurn) {
     let width, height, ratio, unit, radial, cx, cy, mobile;
     let lastGeneration = tree.generations, neon = true;
     let animation, frameId, momentum, scope, savedCamera;
-    let selected, hover, route, active = new Set(), focus = new Set();
-    let labelBoxes = [], visible = [], rotating = true;
+    let selected, hover, pressed, route, active = new Set(), focus = new Set();
+    let labelBoxes = [], visible = [], rotating = true, detailed = false, pause, unblocked;
+    let picking = false, picks = 0;
 
     function viewport() {
         const bounds = document.querySelector('#panel').getBoundingClientRect();
@@ -137,71 +139,74 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         }
     }
 
-    function label(p,view,used,reveal=false) {
-        const {x,y,perspective} = p.screen;
-        if (p.screen.label<0.08) return;
-        const priority = p===selected || active.has(p);
-        const relative = focus.has(p);
-        const smallBranch = scope && scope.members.size<=9;
-        const detail = camera.zoom*perspective;
-        if (!priority && !relative && !reveal) {
-            if (route || (selected && detail<4)) return;
-            const early=p===tree.root || tree.sectors[p.branch].person.mass<=4;
-            const threshold = early || (p.generation<=2 && !p.partner) || p.direct || p.mass>=9 || p.generation===tree.generations ? 0.44 :
-                p.generation===lastGeneration && lastGeneration<tree.generations ? 0.65 :
-                p.partner ? 1.52 : p.mass>1 ? 1.26 : 2.15;
-            if (!scope && detail<threshold) return;
-        }
+    const standing = p => p===selected || active.has(p) ? 2 : focus.has(p) ? 1 : 0;
+    const landmark = p => p.direct || (p.generation===2 && !p.partner);
+    const names = nameplates({standing,landmark,admits,text,clear:p=>unblocked(p)});
+
+    // Smaller families are named as the view moves in. A name already up
+    // stays a little past the zoom where it would first appear.
+    function admits(p,up) {
+        if (p.screen.label<0.08) return false;
+        if (standing(p)) return true;
+        const detail=camera.zoom*p.screen.perspective*(up ? 1.18 : 1);
+        if (route || (selected && detail<4)) return false;
+        if (scope) return true;
+        const early=p===tree.root || tree.sectors[p.branch].person.mass<=4;
+        const threshold = early || (p.generation<=2 && !p.partner) || p.direct || p.mass>=9 || p.generation===tree.generations ? 0.44 :
+            p.generation===lastGeneration && lastGeneration<tree.generations ? 0.65 :
+            p.partner ? 1.52 : p.mass>1 ? 1.26 : 2.15;
+        return detail>=threshold;
+    }
+
+    // Tell namesakes apart by their dates, or by family when there are none.
+    function origin(p) {
+        const [parent]=p.parents, [grandparent]=p.grandparents, [spouse]=p.partners;
+        const short=q=>q.name.replace(/ Isaak$/,'');
+        return parent ? (p.link==='possible' ? 'Possible child of ' : 'Child of ')+short(parent) :
+            grandparent ? 'Grandchild of '+short(grandparent) : spouse ? 'Spouse of '+short(spouse) : '';
+    }
+    function text(p,dated) {
+        const near=standing(p)>0;
+        const compact = (!detailed || lastGeneration===2) && !near && admits(p,true);
         const size = mobile || height<510 ? 14 : 15;
-        const compact = (camera.zoom<1.5 || lastGeneration===2) && !priority && !relative && !reveal;
         const name = compact && p.generation>1 ? p.name.replace(/ Isaak(?= Jr\.| Sr\.|$)/,'') : p.name;
-        const repeated=visible.some(q=>q!==p && q.screen.label>0.4 && q.name===p.name);
-        const subtitle = (compact && !repeated) || height<460 || (route && mobile) ? '' : years(p);
+        const subtitle = dated ? years(p) || origin(p) : compact || height<460 || (route && mobile) ? '' : years(p);
         ctx.font = size+'px Georgia, serif';
         const w = Math.ceil(Math.max(ctx.measureText(name).width,subtitle.length*6.35))+14;
         const h = size+(subtitle ? 24 : 10);
-        const left = x<cx;
-        const side = (l,dy=0)=>[l ? x-w-11 : x+11, y-h/2+dy,l ? 'left' : 'right'];
-        const choices = [side(left),side(!left),[x-w/2,y-h-11,'above'],[x-w/2,y+11,'below']];
-        if (lastGeneration===2 && p.generation===2 && !p.partner) {
-            choices.unshift([clamp(x-w/2,6,view.right-w-6), y-h-12,'above']);
-        }
-        if (priority || relative || smallBranch || reveal || p.mass>8 || p.generation===2) {
-            for (const dy of [-h-8,h+8]) choices.push(side(left,dy),side(!left,dy));
-        }
-        if (priority || relative || smallBranch) {
-            const centered=clamp(x-w/2,8,view.right-w-8);
-            choices.push([centered,y+11,'below'],[centered,y-h-11,'above']);
-        }
-        const floor = mobile && !document.querySelector('#panel').hidden ? view.bottom-2 : height-10;
-        const fits = ([l,t],protectFamily) => l>=5 && l+w<=view.right-5 && t>=9 && t+h<=floor
-            && !view.blocks.some(b=>b.width && l<b.right+5 && l+w+5>b.left && t<b.bottom+6 && t+h+6>b.top)
-            && !labelBoxes.some(b=>l<b.l+b.w+5 && l+w+5>b.l && t<b.t+b.h+4 && t+h+4>b.t)
-            && !visible.some(q=>q!==p && (q===selected || active.has(q) || used.has(q.label) || (!q.partner && q.generation===2 && !route)
-                || (protectFamily && (smallBranch || focus.has(q)) && q.screen.label>0.4))
-                && Math.abs(q.screen.x-l-w/2)<w/2+6 && Math.abs(q.screen.y-t-h/2)<h/2+6);
-        // Avoid covering a relative's pin, but keep the selected path legible on small screens.
-        const place=choices.find(box=>fits(box,true)) || (priority && choices.find(box=>fits(box,false)));
-        if (!place) return;
-        const [l,t,sideName]=place;
+        const roomy = near || !compact || (scope && scope.members.size<=9) || p.mass>8 || p.generation===2;
+        return {name,subtitle,size,w,h,roomy,through:p.direct || active.has(p),crown:lastGeneration===2 && p.generation===2 && !p.partner};
+    }
+
+    function plate({p,l,t,w,h,spot,text,alpha,up}) {
         let button=p.label;
         if (!button) {
             p.label=button=document.createElement('button');
             button.type='button';
             button.dataset.person=p.id;
-            button.setAttribute('aria-label',p.name+' · Generation '+p.generation);
-            button.append(document.createTextNode(name),document.createElement('small'));
+            button.setAttribute('aria-label',[p.name,years(p) || origin(p),'Generation '+p.generation].filter(Boolean).join(' · '));
+            button.append(document.createTextNode(''),document.createElement('small'));
         }
-        if (button.firstChild.nodeValue!==name) button.firstChild.nodeValue=name;
-        const line=button.lastChild;
-        if (line.textContent!==subtitle) line.textContent=subtitle;
-        line.hidden=!subtitle;
-        button.className='label '+sideName+(p.direct ? ' line' : '')+(priority ? ' bright' : '')+(active.has(p) ? ' traced' : '');
-        button.style.cssText='transform:translate('+Math.round(l)+'px,'+Math.round(t)+'px);font-size:'+size+'px;width:'+w+'px;height:'+h+'px';
-        button.style.opacity=p.screen.label;
-        if (!button.parentNode) labels.append(button);
-        labelBoxes.push({p,l,t,w,h});
-        used.add(button);
+        const [name,line]=button.childNodes;
+        if (name.nodeValue!==text.name) name.nodeValue=text.name;
+        if (line.textContent!==text.subtitle) line.textContent=text.subtitle;
+        line.hidden=!text.subtitle;
+        button.className='label '+spot.split(' ')[0]+(p.direct ? ' line' : '')+(standing(p)>1 ? ' bright' : '')+
+            (active.has(p) ? ' traced' : '');
+        button.style.cssText='transform:translate('+Math.round(l)+'px,'+Math.round(t)+'px);font-size:'+text.size+'px;width:'+w+'px;height:'+h+'px';
+        button.style.opacity=p.screen.label*alpha;
+        // A name on its way out no longer takes a tap or keyboard focus.
+        button.inert=!up;
+        if (!button.parentNode) {
+            // Tab through the names from the root up, whatever order they arrive in.
+            const order=tree.people.indexOf(p);
+            const next=Array.from(labels.children).find(b=>{
+                const q=tree.byId.get(b.dataset.person);
+                return q.generation>p.generation || (q.generation===p.generation && tree.people.indexOf(q)>order);
+            });
+            labels.insertBefore(button,next || null);
+        }
+        return button;
     }
 
     function tiers(lens,view) {
@@ -239,13 +244,18 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         }
     }
 
-    function draw() {
+    function draw(now) {
         const view=viewport();
         const lens=projection(camera,view);
         const sector=tree.sectors[facing(tree,camera.yaw)];
         onTurn(sector,scope);
         view.blocks=controls.map(c=>c.getBoundingClientRect());
-        if (document.querySelector('#generations').open) view.blocks.push(document.querySelector('.generationPicker').getBoundingClientRect());
+        // Names under the generation picker make way until it closes. Count the
+        // closings so that opening it doesn't invite others into their places.
+        const open=document.querySelector('#generations').open;
+        if (picking && !open) picks++;
+        picking=open;
+        if (open) view.blocks.push(document.querySelector('.generationPicker').getBoundingClientRect());
         illuminate(tree,lens,view,scope,route,focus,neon,tones);
         renderer.draw(lens,width,height,lastGeneration,neon);
         ctx.setTransform(ratio,0,0,ratio,0,0);
@@ -253,15 +263,21 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         visible=[];
         const local=scope && !route && branchDepth(scope,lens);
         for (const p of tree.people) {
-            if (p.generation>lastGeneration || (scope && !scope.members.has(p))) continue;
+            const faded=p.screen?.label || 0;
             const s=p.screen=lens.project(p.pos);
+            s.pin=0;
+            s.label=faded;
+            if (p.generation>lastGeneration || (scope && !scope.members.has(p))) continue;
             if (s.x<0 || s.x>view.right || s.y<0 || s.y>height) continue;
             const zone=local ? local(p) : exposure(tree,p,camera.yaw);
+            s.label=zone.label;
             // No exceptions for a search result, hovered label, or direct
             // ancestor. Only these visible points can participate in picking.
-            if (!zone.pin || !sight.visible(lens.eye,p.pos,view,p)) continue;
+            // A named pin yields once its whole marker is covered, so a leaf
+            // brushing past the center doesn't make the name blink.
+            if (!zone.pin || !(sight.visible(lens.eye,p.pos,view,p) ||
+                (names.up(p) && sight.around(lens,p,view)))) continue;
             s.pin=zone.pin;
-            s.label=zone.label;
             visible.push(p);
             const household = selected && (selected.children.includes(p) || selected.partners.includes(p));
             s.rank = p===selected ? 120 : active.has(p) ? (p===tree.root ? 110 : 100) : household ? 90 : focus.has(p) ? 80 :
@@ -270,6 +286,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         }
         tiers(lens,view);
         if (!visible.includes(hover)) hover=null;
+        if (!visible.includes(pressed)) pressed=null;
         ctx.lineCap='round';
         const litPoints=new Set();
         for (const b of tree.branches) {
@@ -277,25 +294,32 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         }
         if (route?.trail) trail.project(route.trail,lens,ratio,litPoints);
         visible.sort((a,b)=>b.screen.rank-a.screen.rank);
-        labelBoxes=[];
-        const used=new Set();
-        const maxLabels = (mobile ? 9 : 15)*Math.min(1.7,scope ? Math.max(1,camera.zoom/1.65) : camera.zoom);
-        for (const p of visible) {
-            if (used.size>=maxLabels && !active.has(p)) break;
-            label(p,view,used);
-        }
-        if (hover && !used.has(hover.label)) label(hover,view,used,true);
+        detailed=camera.zoom>=(detailed ? 1.38 : 1.5);
+        view.floor=mobile && !document.querySelector('#panel').hidden ? view.bottom-2 : height-10;
+        unblocked=p=>sight.around(lens,p,view)>=3;
+        // Never move a name out from under the pointer, a finger or the keyboard.
+        const focused=labels.contains(document.activeElement) && tree.byId.get(document.activeElement.dataset.person);
+        const {list,busy,wait}=names.arrange(visible,view,{now,still:reduceMotion.matches,
+            limit:(mobile ? 9 : 15)*Math.min(1.7,scope ? Math.max(1,camera.zoom/1.65) : camera.zoom),
+            held:new Set([pressed,hover,focused].filter(Boolean)),
+            stage:[selected,route,scope,lastGeneration,detailed,picks,view.right,view.top,view.bottom,width,height]});
+        labelBoxes=list.filter(box=>box.up);
+        if (focused && !names.up(focused)) element.focus({preventScroll:true});
+        const used=new Set(list.map(plate));
         for (const old of Array.from(labels.children)) if (!used.has(old)) old.remove();
         ctx.lineWidth=1;
-        for (const {p,l,t,w,h} of labelBoxes) {
-            ctx.globalAlpha=0.65*p.screen.label;
+        for (const {p,l,t,w,h,alpha} of list) {
+            ctx.globalAlpha=0.65*p.screen.label*alpha;
             ctx.strokeStyle=p.direct ? warm : cold;
             ctx.beginPath();
             ctx.moveTo(p.screen.x,p.screen.y);
             ctx.lineTo(clamp(p.screen.x,l,l+w),clamp(p.screen.y,t,t+h));
             ctx.stroke();
         }
-        for (let i=visible.length-1;i>=0;i--) dot(visible[i],used.has(visible[i].label));
+        for (let i=visible.length-1;i>=0;i--) dot(visible[i],names.up(visible[i]));
+        clearTimeout(pause);
+        if (busy) request();
+        else if (wait!==null) pause=setTimeout(request,wait+5);
     }
 
     function request() {
@@ -313,6 +337,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
             }
             if (t<1) request();
             else {
+                if (!animation.button) names.refresh();
                 animation=null;
                 arrive?.();
             }
@@ -324,7 +349,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
             if (Math.abs(momentum.speed)>0.00006 && !reduceMotion.matches) request();
             else momentum=null;
         }
-        draw();
+        draw(now);
     }
     function stop() {
         animation=momentum=hover=null;
@@ -333,6 +358,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         stop();
         if (!animate || reduceMotion.matches) {
             Object.assign(camera,to);
+            names.refresh();
             arrive?.();
         } else {
             const delta=angleDelta(to.yaw,camera.yaw);
@@ -485,7 +511,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
     listen(document,'pointerdown',e=>{
         if (lastTap && !element.contains(e.target)) {
             clearTimeout(lastTap.timer);
-            lastTap=null;
+            lastTap=pressed=null;
         }
     });
     listen(element,'pointerdown',e=>{
@@ -495,6 +521,8 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         pointers.set(e.pointerId,e);
         if (pointers.size>1) {clearTimeout(lastTap?.timer);lastTap=null;}
         tap = pointers.size===1 ? e : null;
+        // Settle on the person under the finger now, before anything moves.
+        pressed = tap && pick(e.clientX,e.clientY);
         element.classList.add('moving');
     });
     listen(element,'pointermove',e=>{
@@ -534,7 +562,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         if (!pointers.size) element.classList.remove('moving');
         if (tap && e.type==='pointerup') {
             const x=e.clientX, y=e.clientY;
-            const p=pick(x,y);
+            const p=pressed;
             if (lastTap && Math.hypot(lastTap.x-x,lastTap.y-y)<20) {
                 clearTimeout(lastTap.timer);
                 const owner=p || pickBranch(x,y);
@@ -544,8 +572,11 @@ export function scene(tree, onSelect, onBranch, onTurn) {
                 clearTimeout(lastTap?.timer);
                 lastTap={x,y,timer:setTimeout(()=>{
                     lastTap=null;
+                    if (!pointers.size) pressed=null;
                     if (p && visible.includes(p)) onSelect(p);
                 },260)};
+                tap=null;
+                return;
             }
         } else if (!pointers.size && old && e.type==='pointerup' && e.timeStamp-old.timeStamp<75 &&
                    Math.abs(speed)>0.0005 && !reduceMotion.matches) {
@@ -553,6 +584,8 @@ export function scene(tree, onSelect, onBranch, onTurn) {
             request();
         }
         tap=null;
+        if (!pointers.size) pressed=null;
+        request();
     }
     listen(element,'pointerup',finish);
     listen(element,'pointercancel',finish);
@@ -564,7 +597,9 @@ export function scene(tree, onSelect, onBranch, onTurn) {
     });
     listen(element,'wheel',e=>{
         e.preventDefault();
+        const under=hover;
         zoom(Math.exp(-clamp(e.deltaY*(e.deltaMode ? 0.04 : e.ctrlKey ? 0.009 : 0.002),-0.43,0.43)),e.clientX,e.clientY);
+        hover=under;
     });
     listen(document,'keydown',e=>{
         if (e.target.closest('#panel') || e.ctrlKey || e.altKey || e.metaKey) return;
@@ -603,6 +638,6 @@ export function scene(tree, onSelect, onBranch, onTurn) {
                 fly({...initial,lift:top/2-eyeHeight,zoom:Math.min(2.45,930/(top+230))});
             } else fly(initial);
         },
-        destroy() {trail.clear(); clearTimeout(lastTap?.timer); events.abort(); cancelAnimationFrame(frameId);}
+        destroy() {trail.clear(); clearTimeout(lastTap?.timer); events.abort(); clearTimeout(pause); cancelAnimationFrame(frameId);}
     };
 }

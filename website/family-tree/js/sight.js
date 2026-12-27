@@ -77,5 +77,12 @@ export function sightlines(surfaces) {
         }
         return false;
     }
-    return {first,visible};
+    // How many of four lines just beside a pin are open, 5 px from its center.
+    function around(lens,person,view) {
+        const {pos,screen}=person, s=Math.sin(lens.yaw), c=Math.cos(lens.yaw);
+        const up=5/(lens.scale*screen.perspective), across=up/lens.radial;
+        return [[across,0],[-across,0],[0,up],[0,-up]].filter(([a,b])=>
+            visible(lens.eye,{x:pos.x+a*c,y:pos.y+b,z:pos.z-a*s},view,person)).length;
+    }
+    return {first,visible,around};
 }

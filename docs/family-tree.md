@@ -42,4 +42,16 @@ The [wood and leaves](../website/family-tree/js/wood.js) share their positions w
 
 The [sight-line test](../website/family-tree/js/sight.js) intersects the camera ray with the model triangles. A marker may sit on its own fork. Intervening branches and foliage block the marker, label and click target. The [view rules](../website/family-tree/js/branches.js) show names on the near side of the current family, dots in the middle distance and neither at the back. The same visibility checks apply after a search.
 
-Run `scripts/check.sh` after changes. The [tree tests](../scripts/check-family-tree.mjs) cover the publication cutoff, reachability, heights, sector boundaries, occlusion and the viewing angle for every person. Check both renderers, a complete turn, touch controls, branch isolation and search on desktop and phone layouts after changing the camera or geometry.
+## How names keep their places
+
+[Name placement](../website/family-tree/js/labels.js) remembers where each name sits beside its pin. A name stays there while the tree turns and moves when it runs into another name, a named person’s pin, a control or the edge of the view. It then takes the nearest free spot. Once the view rests, a name may also step off an unrelated pin. Names that lose their space or go behind a limb fade out.
+
+- New names need more room, a clearer sight line and slightly more zoom than names already showing. The difference keeps a small turn from switching a name on and off.
+- New names wait until the view pauses or the pins have moved a fair distance. Allegra’s line, the five sons and the selected family return as soon as their pins are clear. During a fast spin nobody else arrives. A name that was up earlier has an edge over one of similar rank.
+- The selected path and close family go first. Other names make way for the one under the pointer, a finger or keyboard focus. If that name turns out of view, keyboard focus returns to the tree.
+- A flight to a person or a set view ends with a fresh arrangement, so **Reset view** always returns the names to the same places.
+- Two people shown with the same name get their dates. Someone without dates gets a parent or spouse instead. If there is no room beside a name already up, only the new one gets them.
+
+[The scene](../website/family-tree/js/scene.js) decides who can be named, their rank and their wording. The placement code works from positions on screen and has no knowledge of the camera. The constants at the top of the file set the timing and margins.
+
+Run `scripts/check.sh` after changes. The [tree tests](../scripts/check-family-tree.mjs) cover the publication cutoff, reachability, heights, sector boundaries, occlusion, the viewing angle for every person and how often names change during a slow drag. Check both renderers, a complete turn, touch controls, branch isolation and search on desktop and phone layouts after changing the camera or geometry.
