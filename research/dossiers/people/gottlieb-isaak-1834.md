@@ -37,7 +37,7 @@ places:
 
 # Gottlieb Isaak (1834–1921)
 
-Last researched 26 December 2026.
+Last researched 27 December 2026.
 
 Gottlieb Isaak was born in Kulm, Bessarabia, on 24 October 1834. As village head at Sofiental, he was summoned to court over the rent after the failed harvest of 1873. He remembered the judges’ demand for payment as one reason he wanted to emigrate.[^birth][^lease][^court][^leave] He crossed on the *Mosel* with Louise Schulz and nine children in 1878. He and his son David homesteaded [a half section near Parkston](#who-owned-the-half-section) and later sold hardware in Eureka.[^mosel][^david][^gottlieb-land][^david-land][^eureka][^david-shop][^division] From 1892 to 1905 he owned [a lot on Pfeffer](../places/eureka-south-dakota.md#gottliebs-two-houses) there.[^lot-deed][^lot-sale][^lot-plat] After [Louise’s death in May 1905](#when-was-louises-funeral), he lived with [more than one daughter](#where-did-he-live-after-louise-died). He died on 20 January 1921, probably in Tripp.[^tree][^louise][^netzer-news][^netzer-census][^tripp][^last][^intro-2003]
 
@@ -73,7 +73,7 @@ A village history gives an annual rate of **1 ruble 50 kopeks per desyatina** in
 
 Gottlieb traced his desire to emigrate to that hearing. He also wrote of sons too far away to help and of the tsar taking young men to war. In 1874 Russia required men of draft age among former colonists on state land to declare an intention to emigrate before 1 September of their draft year if they wanted to leave.[^service] The Isaaks rented on what was apparently a private estate, yet the children’s records still mentioned Kulm.[^estate] Which rules the authorities applied to these sons, and whether any received a call-up, remain open.[^leave][^magdalena][^antonia]
 
-By the time Louise gave birth to Antonia in Sofiental on 17 May 1876, Johann and Caroline had already reached New York. Their *Mosel* list is dated 1 May.[^antonia][^john-ship]
+By the time Louise gave birth to Antonia in Sofiental on 17 May 1876, Johann and Caroline had already reached New York. The New York dispatch puts their ship in port on 30 April. The *Mosel* list is dated 1 May, the day of the oath.[^antonia][^john-arrival][^john-ship]
 
 The same page that records Antonia’s birth also lists Augusta, daughter of Simon Schulz and Karolina Gross. [Simon’s family](../events/bessarabia-to-dakota-1874.md#simon-and-the-herrmanns-in-1877) appears to have crossed on the *Vaderland* in May 1877. In 1880 the census puts the two girls in the same Dakota township.[^antonia][^augusta][^vaderland][^schultz-home][^census]
 
@@ -245,7 +245,7 @@ Dates from the Russian Empire are as given. The parish indexes and family histor
 | 1872 | Sophiental, Bessarabia | Birth of Emilie | reported in 1914 | [^emilie-burial] |
 | 1873 | Sofiental, Bessarabia | Loses the crop and incurs debt | recollected | [^lease] [^debt] |
 | c. 1873 | Akkerman, Bessarabia | As village head challenges the demand for rent | inferred | [^court] |
-| 1876-05-01 | New York, New York | Johann and Caroline arrive on the *Mosel* | recorded | [^john-ship] [^john-obit] |
+| 1876-04-30 | New York, New York | [Johann and Caroline’s ship](johann-isaak-1842.md#the-first-crossing) arrives. The captain affirms the list the next day. | reported | [^john-arrival] [^john-ship] [^john-obit] |
 | 1876-05-17 | Sofiental, Bessarabia | Birth of Antonia | recorded | [^antonia] |
 | 1878-03-31 and 1878-04-03 | Bremen and Southampton | Departures of the *Mosel*. The family’s boarding port is unknown | recorded for the ship | [^herald] [^oath] |
 | 1878-04-13 | New York, New York | Arrives on the *Mosel* with Louise and nine children | recorded | [^oath] [^mosel] |
@@ -571,6 +571,8 @@ Ranked by what each group resolves for this family. Follow the notes for the loc
 [^david-life]: [David Isaak’s funeral account](../../sources/dakota/david-isaak-1860-1917-obituary.md), “David Isaak was a respected son,” read by Rev. L. Seehase. American Historical Society of Germans from Russia obituary collection, [Ancestry 62188, record 4999509](https://www.ancestry.com/search/collections/62188/records/4999509), subscription, image not reopened. It says 1877 and Scotland. The dated manifest settles the year. Scotland may describe the wider area or a stop, but we have no itinerary placing Gottlieb there.
 [^yankton]: [Autobiography](../../sources/dakota/gottlieb-isaak-1834-1921-autobiography.md), “My brother, Johann,” shelter, half section and Parkston. April is inferred from arrival and first papers.
 [^john-birth]: [Kulm births](../../sources/bessarabia/kulm-parish-records-1824-1885.md#births), Johann Isaak, 17 April 1842, film 1766535, item 2, p. 274.
+[^john-arrival]: [*Hamburgischer Correspondent*, 2 May 1876, p. 6](https://img.sub.uni-hamburg.de/kitodo/PPN689065124_18760502/PDF/PPN689065124_18760502.pdf#page=7), New York, 1 May, “gestern Morgen um 8 Uhr”. [German](../../sources/dakota/newspapers/hamburgischer-correspondent-1876-05-02-mosel-de.md) · [English translation](../../sources/dakota/newspapers/hamburgischer-correspondent-1876-05-02-mosel.md).
+
 [^john-ship]: [1876 *Mosel* list](../../sources/dakota/mosel-1876-05-01-passenger-manifest.md), [nos. 194–201](https://archive.org/details/passengerlistsof0403unit/page/n8/mode/1up), Johann, 34, Caroline and children. This age also separates him from John, 28, in dwelling 17 in 1880.
 [^john-obit]: [*Parkston Advance*, 29 April 1926](../../sources/dakota/newspapers/parkston-advance-1926-04-29.md), p. 3, “John Isaak, Octogenarian,” paragraphs beginning “Deceased was one” and “He leaves to mourn”. [Library viewer](https://parkstonsd.historyarchives.online/viewer?fn=parkston_advance_usa_south_dakota_parkston_19260429_english_1&df=1&dt=5&cid=3064), verification screen here.
 [^nieces]: [*Parkston Advance*, 6 May 1926](../../sources/dakota/newspapers/parkston-advance-1926-05-06.md#tripp), p. 1, “Rev. Bruntsch and wife,” Mrs. Bruntsch and Mrs. Sailer. [Library viewer](https://parkstonsd.historyarchives.online/viewer?fn=parkston_advance_usa_south_dakota_parkston_19260506_english_1&df=1&dt=5&cid=3064), verification screen here.
