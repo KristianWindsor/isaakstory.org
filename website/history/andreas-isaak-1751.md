@@ -38,7 +38,7 @@ The first comes from the descendants of Michel. It names Andreas as Michel’s f
 
 The second is a [family tree](../../research/sources/dakota/isaak-family-tree-1952.md) drawn in 1952 by Richard A. Isaak of Bismarck, North Dakota. It begins with Johann Michel Isaak, born about 1758 in Brandenburg, who lived for some years in western Poland and moved to Kulm in 1815. It gives him five sons: Johann Michel, Karl, Johann, Christian and Ernst.[^chart]
 
-Both begin in Brandenburg, the province around Berlin, and Flegel and Richard Isaak agree on three of the sons: Michel, Karl and Christian. No record made during Karl’s lifetime is known to name his father. The [family tree](/family-tree/#person/c46) on this site joins the traditions under the name Michael Andreas Isaak.
+Both begin in Brandenburg, the province around Berlin, and Flegel and Richard Isaak agree on three of the sons: Michel, Karl and Christian. The two names may be different memories of one man. No record made during Karl’s lifetime is known to name his father. The [family tree](/family-tree/#person/c46) on this site joins the traditions under the name Michael Andreas Isaak.
 
 ## References
 

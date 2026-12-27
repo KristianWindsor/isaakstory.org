@@ -182,7 +182,7 @@ Read from **Martin** toward **Andreas** on the [lower left of the sheet](../../s
 
 The eighth line gives **Friederich** with “No records”. There is no son of that name in the extract. **Gottfried** appears separately below the seven in the book and is missing by that name on the chart. Nothing in the entry identifies Friederich with Gottfried. The chart also omits Johann Samuel, Justine and Louise. Keep Friederich as a lead outside the count below, where [one baptism](#who-is-missing) may show him. Look for both names among earlier sons, departures and deaths at 136 in 1835 and 110 in 1850.[^isaak-1952][^book][^grooms][^misc-death][^thirties][^revision]
 
-**Martin.** The tree runs to Jacob, a restaurant operator at Anamoose, then gives Salmon of Anamoose and Magdalina Siebold, who died in Minot in 1952, as Jacob’s siblings. All three carry ⑤ although Martin has ③. Check a Minot obituary for parents and surviving siblings before attaching this group to Martin born in 1847.[^forties][^isaak-1952]
+**Martin.** The tree runs to Jacob, a restaurant operator at Anamoose, then gives Salmon of Anamoose and Magdalina Siebold, who died in Minot in 1952, as Jacob’s siblings. All three carry ⑤ although Martin has ③. The baptisms and censuses [now identify this group](#martin-in-dakota) as his children. A Minot obituary for Magdalina would still help.[^forties][^isaak-1952]
 
 ### Andreas born in 1829
 
