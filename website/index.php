@@ -240,7 +240,7 @@ if ($contentFile !== null) {
         </section>
         <section class="entry">
             <img src="/home/family-tree.webp" width="960" height="720" loading="lazy"
-                 alt="A glowing blue tree, with a gold line climbing through Karl, Gottlieb, David and Albert to Allegra McBirney.">
+                 alt="A tree in tall green grass beneath a sunlit storm cloud. A gold line climbs through Karl, Gottlieb, David and Albert to Allegra McBirney.">
             <div>
                 <h2><a href="/family-tree/">The Family Tree</a></h2>
                 <p>Follow the gold line from Karl Isaak up to Allegra, or pick any two relatives

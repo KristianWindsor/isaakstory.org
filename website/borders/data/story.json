@@ -108,7 +108,7 @@
     {"year": 2000, "title": "After three centuries", "text": "Pabianice began in Poland and is back there, after Prussian, Russian and German rule. Kulm has been Ottoman, Russian, Romanian, Soviet and Ukrainian."}
   ],
   "places": [
-    {"id": "pabianice", "name": "Pabianice", "lon": 19.3581, "lat": 51.6642, "from": 1796, "to": 1815, "note": "Probably the “Fabianitz” in Poland named as Karl Isaak’s birthplace in his death entry. A family register seems to say Brandenburg."},
+    {"id": "pabianice", "name": "Pabianice", "lon": 19.3581, "lat": 51.6642, "from": 1796, "to": 1815, "note": "The Isaaks came to Bessarabia from this area, which German records call Fabianitz. Karl Isaak’s death entry gives it as his birthplace. A family register seems to say Brandenburg."},
     {"id": "kulm", "name": "Kulm", "lon": 29.0464, "lat": 46.25, "from": 1815, "to": 1861, "note": "A German colony founded in 1815. Karl Isaak farmed here, and Gottlieb Isaak was born here in 1834. Today it is Pidhirne, Ukraine."},
     {"id": "sofiental", "name": "Sofiental", "lon": 30.2894, "lat": 46.0492, "from": 1861, "to": 1877, "note": "Gottlieb’s family moved here between 1860 and 1862 and left for America in 1878. Today it is Sofiivka, Ukraine."}
   ],

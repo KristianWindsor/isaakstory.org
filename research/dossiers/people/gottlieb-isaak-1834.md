@@ -8,6 +8,7 @@ aliases:
   - "Isaak Gottlieb"
 related_ids:
   - "karl-isaak-1796"
+  - "louise-struempske-isaak-1799"
   - "david-isaak-1860"
   - "solomon-isaak-1865"
   - "bessarabia-to-dakota-1874"
@@ -304,6 +305,8 @@ Dates from the Russian Empire are as given. The parish indexes and family histor
 ## Where the sources disagree
 
 ### Who was his mother?
+
+The [Louise Struempske dossier](louise-struempske-isaak-1799.md) collects what is known about her.
 
 The Kulm index names **Louise Struempske**.[^birth] A second index to the parish returns gives **Louisa Strimske**, with a note that the spelling in the record is **Striemske**. These are two readings of the same birth.[^duplicate] The 2003 NDGenWeb introduction gives **Anna Elizabeth L. Schimke** in brackets, with no source. Gottlieb himself names neither parent in this account.[^intro-2003][^dedication]
 

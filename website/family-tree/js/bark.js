@@ -34,13 +34,16 @@ export function barkTexture() {
     for (let y=0;y<height;y++) {
         for (let x=0;x<width;x++) {
             const u=x/width, v=y/height;
-            const drift=noise(u,v,4,4)*0.095+noise(u,v,16,8)*0.027+noise(u,v,64,32)*0.008;
-            const s=u+drift, t=v+noise(u,v,16,8)*0.025;
-            const groove=plate(s,t,16,4);
-            const split=plate(s,t,32,16);
-            field[y*width+x]=0.24*noise(s,t,16,4)+0.16*noise(s,t,64,16)
-                +0.33*Math.min(1,groove*4.5)+0.15*Math.min(1,split*6)
-                +0.09*noise(s,t,128,64)+0.05*random();
+            // Long winding furrows with finer fibers running along each
+            // ridge. Break up the rims so a crack can close and reopen.
+            const drift=noise(u,v,4,4)*0.112+noise(u,v,16,8)*0.028+noise(u,v,64,32)*0.009;
+            const s=u+drift, t=v+noise(u,v,16,8)*0.032;
+            const groove=plate(s,t,16,4), split=plate(s,t,32,8);
+            const rim=noise(s,t,32,16), fiber=noise(s,t,128,16);
+            const ridge=smooth(Math.min(1,groove*(2.4+4*rim)));
+            field[y*width+x]=0.20*noise(s,t,16,4)+0.14*rim+0.13*fiber
+                +0.34*ridge+0.13*Math.min(1,split*6)
+                +0.08*noise(s,t,128,64)+0.045*random();
         }
     }
     const sample=(x,y)=>field[(y&(height-1))*width+(x&(width-1))];

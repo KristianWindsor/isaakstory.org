@@ -8,6 +8,7 @@ const panel = $('panel'), content = $('content');
 const compact = matchMedia('(max-width: 700px)');
 let tree, view, first, current, lastGeneration, history = [], rotating = false;
 let sectionView, sectorView;
+const articles = fetch('/history/index.json').then(r=>r.ok ? r.json() : {}).catch(()=>({}));
 
 function onTurn(sector,scope) {
     if (sectionView===scope && sectorView===sector) return;
@@ -16,6 +17,7 @@ function onTurn(sector,scope) {
     const name=sector.person.name.replace(/ Isaak$/,'');
     $('branchName').textContent=name+'’s branch';
     $('branchBar').style.setProperty('--sector',sector.color);
+    $('branchBar').style.setProperty('--sector-day',sector.earth);
     $('isolate').setAttribute('aria-label','Focus on '+name+'’s branch');
     for (const id of ['previousBranch','nextBranch','isolate']) $(id).hidden=!!scope;
     $('whole').hidden=$('directory').hidden=!scope;
@@ -62,7 +64,19 @@ function link(text,url) {
     return a;
 }
 
+// Keeps the address on the open person. This file has its own history, so name the browser's.
+function remember(p) {
+    window.history.replaceState(null,'',p ? '#person/'+p.id : location.pathname+location.search);
+}
+// /family-tree/#person/c207 opens David
+function follow() {
+    const [,id] = location.hash.match(/^#person\/([\w-]+)$/) || [];
+    const person = tree.people.find(p=>p.id===id);
+    if (person) navigate({type:'person',p:person});
+}
+
 function openPanel(title) {
+    remember();
     $('generations').open = false;
     panel.hidden = false;
     document.body.classList.add('open');
@@ -79,6 +93,7 @@ function openPanel(title) {
     view.redraw();
 }
 function close() {
+    remember();
     panel.hidden = true;
     document.body.classList.remove('open');
     first = current = null;
@@ -216,9 +231,18 @@ function look(mode) {
 function profile(p,mode='family',back=false) {
     const following = content.contains(document.activeElement);
     openPanel('Generation '+p.generation+'  ·  '+p.id.toUpperCase());
+    remember(p);
     if (!back) show(p,mode);
     const family = familyCard(p,{mode,onChoose:choose,onMode:look,onPoint:view.point});
-    content.append(node('h2',p.name,'person'),family);
+    const article = node('div');
+    content.append(node('h2',p.name,'person'),article,family);
+    articles.then(all=>{
+        const [slug,{title}={}] = Object.entries(all).find(([,a])=>a.tree===p.id) || [];
+        if (!slug) return;
+        const a = node('a','Read the article on '+title);
+        a.href = '/history/'+slug;
+        article.append(a);
+    });
     // Someone moving through the family by keyboard stays in the list.
     if (following) (family.querySelector('[aria-current]') || family.querySelector('.views button'))?.focus({preventScroll:true});
     if (p.photo) {
@@ -326,13 +350,17 @@ function guide() {
         node('p','Scroll or pinch toward a person or fork to move in among the branches. More names appear as they draw apart. Up close, turning goes around the part you moved to. Zoom out to see the whole tree again.'),
         node('p','Pick a name or dot to move in on that person’s immediate family. The leaves and the rest of the tree fade back, and the color of each name tells parents, siblings, spouse and children apart. The panel lists the same people under the same colors. Choose one to move to their family. With a mouse, point at a name to read the relation and dates, or at someone in the panel to find them in the tree. The back arrow returns to the view you left.'),
         node('p','In the panel, Ancestors lights the path from Michael Andreas to that person and Descendants sets their branch apart. Use Find connection to trace the path between any two people.'),
-        node('p','Use the leaf button to switch between neon blue and natural bark. Drag sideways to turn the tree. Use the turn or pan button to choose what dragging does. Hold Shift for the other mode. Use the arrow keys to move, + and − to zoom and Home to start over. With a name focused by Tab, + moves toward that person.'));
+        node('p','Use the leaf button to switch between evening light and a blue tree at nightfall. Drag sideways to turn the tree. Use the turn or pan button to choose what dragging does. Hold Shift for the other mode. Use the arrow keys to move, + and − to zoom and Home to start over. With a name focused by Tab, + moves toward that person.'));
     section('Reading the lines');
     content.append(node('p','Amber traces Allegra’s branch. Each numbered level represents one generation. Lilac lines join spouses. The highlighted route between two people is mint green.'),
         node('p','The lists hold the relatives known from the chart and the records, and may be incomplete. Siblings share at least one recorded parent. A dashed outline, a hollow dot or a question mark means that the relationship is uncertain.'),
         node('p','Dashed lines mark uncertain links. Michael Andreas is a single root in this view. The 1952 chart names Johann Michel as Karl’s father. Another account names Andreas as the younger Michel’s father. Their identities and Karl’s parentage remain open questions.','note'),
         node('p','The chart and its handwritten additions supply the branches. A solid link can still rest on the chart alone. Profiles distinguish these links from those supported by other records. A question mark flags an uncertain reading or date.'),
         link('Read the source comparisons','https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/topics/isaak-family-tree.md'));
+    section('The place');
+    content.append(node('p','The tree stands on the hill of Zion Lutheran Cemetery, just south of Eureka, South Dakota, where David and Gottlieb Isaak are buried. The opening view looks north-northeast, toward Eureka.'),
+        node('p','The hills and lakes follow aerial surveys. The town, roads, fields and the cemetery’s stones and evergreens are left out, as if nobody had settled here yet. The ground also slopes away on every side, more than in life, so that the names stand against the sky. The sky, the grass and the tree are imagined.','note'),
+        link('Read about the cemetery','/history/zion-lutheran-cemetery-eureka'));
     section('Who is shown');
     content.append(node('p','This tree ends with Allegra’s generation. To protect relatives’ privacy, some branches end earlier. People born after 1929 appear only when there is evidence of their death. Recent entries with no reliable date are also omitted.'));
 }
@@ -377,6 +405,7 @@ function start(data) {
     $('generations').ontoggle = ()=>view.redraw();
     showThrough(tree.generations);
     setRotate(true);
+    follow();
 }
 
 try {
@@ -408,7 +437,9 @@ for (const [id,step] of [['previousBranch',-1],['nextBranch',1]]) {
 $('skin').onclick = ()=>{
     const neon=$('skin').getAttribute('aria-pressed')!=='true';
     $('skin').setAttribute('aria-pressed',String(neon));
-    $('skin').title=neon ? 'Switch to natural bark' : 'Switch to neon blue';
+    $('skin').title=neon ? 'Switch to evening light and natural bark' : 'Switch to nightfall and a blue tree';
+    document.documentElement.classList.toggle('night',neon);
+    document.querySelector('meta[name=theme-color]').content=neon ? '#070f17' : '#4f5254';
     view.skin(neon);
 };
 $('in').onclick = ()=>view.zoom(1.45);
@@ -416,6 +447,7 @@ $('out').onclick = ()=>view.zoom(1/1.45);
 $('rotate').onclick = ()=>setRotate(true);
 $('pan').onclick = ()=>setRotate(false);
 $('reset').onclick = reset;
+addEventListener('hashchange',follow);
 compact.addEventListener('change',()=>setRotate(rotating));
 document.addEventListener('pointerdown',e=>{
     if (!e.target.closest('#generations')) $('generations').open = false;
