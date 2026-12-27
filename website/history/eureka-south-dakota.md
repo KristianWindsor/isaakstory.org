@@ -81,7 +81,7 @@ In 1937, the year of the town’s golden jubilee, *Life* magazine printed four p
 
 ## Finding the old town
 
-The streets have been renamed since. These links open the places in a 3D model of the town in 1898.
+The streets have been renamed since. These links open the places in a 3D model of the town in 1898, which also has [a guided tour](/eureka/).
 
 | Place | Then | Now |
 |---|---|---|
@@ -93,26 +93,26 @@ The streets have been renamed since. These links open the places in a 3D model o
 
 ## References
 
-[^train-1892]: The picture is dated November 13, 1892, in [*Eureka 1887–1937*](../../research/sources/dakota/eureka-1887-1937.md#the-milwaukee-road), p. 257.
-[^train-1898]: Istvan Gombocz, [“Whatever Our Language, We Have the Same Flag,”](https://www.sdhspress.com/journal/south-dakota-history-51-3/201cwhatever-our-language-we-have-the-same-flag201d-the-eureka-rundschau-191520131927/5103_gombocz.pdf) *South Dakota History* 51, no. 3 (2021), p. 261.
-[^founding]: [“History of the City of Eureka,”](../../research/sources/dakota/eureka-1887-1937.md#history-of-the-city-of-eureka) *Eureka 1887–1937*, p. 17. The book was written for the town’s golden jubilee and is, its [foreword](../../research/sources/dakota/eureka-1887-1937.md#foreword) says, “based largely on hearsay.”
-[^directory-1888]: [*Minnesota, Dakota and Montana Gazetteer*](../../research/sources/dakota/polk-gazetteer-eureka-1888-1906.md), 1888, pp. 1218–1219.
-[^miller]: E. S. Rollins, [“Eureka, South Dakota,”](../../research/sources/dakota/eureka-south-dakota-northwestern-miller-1900.md) *Northwestern Miller*, February 28, 1900, pp. [393](https://books.google.com/books?id=B6HAkaPWybAC&pg=PA393) and [425](https://books.google.com/books?id=B6HAkaPWybAC&pg=PA425).
-[^reinhardt]: Henry Reinhardt, [“Reminiscences,”](../../research/sources/dakota/eureka-1887-1937.md#reminiscences) *Eureka 1887–1937*, pp. 249–253.
-[^wheat]: [“Eureka, the World’s Greatest Wheat Market,”](../../research/sources/dakota/eureka-1887-1937.md#eureka-the-worlds-greatest-wheat-market) *Eureka 1887–1937*, p. 227. The [research dossier](../../research/dossiers/places/eureka-south-dakota.md#how-big-the-wheat-market-was) weighs the claim in the title.
-[^linton]: *Eureka 1887–1937*, [p. 22](../../research/sources/dakota/eureka-1887-1937.md#history-of-the-city-of-eureka) and [p. 231](../../research/sources/dakota/eureka-1887-1937.md#eureka-the-worlds-greatest-wheat-market).
+[^train-1892]: The picture is dated November 13, 1892, in [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 257. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#the-milwaukee-road)
+[^train-1898]: Istvan Gombocz, [“Whatever Our Language, We Have the Same Flag,”](https://www.sdhspress.com/journal/south-dakota-history-51-3/201cwhatever-our-language-we-have-the-same-flag201d-the-eureka-rundschau-191520131927/5103_gombocz.pdf#page=3) *South Dakota History* 51, no. 3 (2021), p. 261.
+[^founding]: “History of the City of Eureka,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 17. The foreword calls the book “based largely on hearsay.” · Transcriptions: [history](../../research/sources/dakota/eureka-1887-1937.md#history-of-the-city-of-eureka), [foreword](../../research/sources/dakota/eureka-1887-1937.md#foreword)
+[^directory-1888]: *Minnesota, Dakota and Montana Gazetteer*, 1888, pp. [1218](https://archive.org/details/minnesotanorthso63unse/page/n282/mode/1up) and [1219](https://archive.org/details/minnesotanorthso63unse/page/n284/mode/1up). · [Transcription](../../research/sources/dakota/polk-gazetteer-eureka-1888-1906.md#eureka)
+[^miller]: E. S. Rollins, “Eureka, South Dakota,” *Northwestern Miller*, February 28, 1900, pp. [393](https://books.google.com/books?id=B6HAkaPWybAC&pg=PA393) and [425](https://books.google.com/books?id=B6HAkaPWybAC&pg=PA425). · [Transcription](../../research/sources/dakota/eureka-south-dakota-northwestern-miller-1900.md)
+[^reinhardt]: Henry Reinhardt, “Reminiscences,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), pp. 249–253. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#reminiscences)
+[^wheat]: “Eureka, the World’s Greatest Wheat Market,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 227. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#eureka-the-worlds-greatest-wheat-market) · [Research notes](../../research/dossiers/places/eureka-south-dakota.md#how-big-the-wheat-market-was)
+[^linton]: “History of the City of Eureka” and “Eureka, the World’s Greatest Wheat Market,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), pp. 22 and 231. · Transcriptions: [city](../../research/sources/dakota/eureka-1887-1937.md#history-of-the-city-of-eureka), [wheat market](../../research/sources/dakota/eureka-1887-1937.md#eureka-the-worlds-greatest-wheat-market)
 [^population]: U.S. Census Bureau: [1910 census, vol. 3](https://www2.census.gov/library/publications/decennial/1910/volume-3/volume-3-p6.pdf), p. 690 (1890–1910); [1940 census, *Population*, vol. 1](https://www2.census.gov/library/publications/decennial/1940/population-volume-1/33973538v1ch08.pdf), p. 1001 (1920–1940); and the [2020 census file for South Dakota](https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/South_Dakota/).
-[^courthouse]: *Eureka 1887–1937*, [pp. 18–20](../../research/sources/dakota/eureka-1887-1937.md#history-of-the-city-of-eureka).
-[^fire]: *Eureka 1887–1937*, [pp. 20–21 and 24](../../research/sources/dakota/eureka-1887-1937.md#history-of-the-city-of-eureka).
-[^cars]: *Eureka 1887–1937*, [p. 23](../../research/sources/dakota/eureka-1887-1937.md#history-of-the-city-of-eureka).
-[^saloons]: *Eureka 1887–1937*, [pp. 23–25](../../research/sources/dakota/eureka-1887-1937.md#history-of-the-city-of-eureka).
-[^bank]: *Madison Daily Leader*, [February 5, 1921](../../research/sources/dakota/newspapers/madison-daily-leader-1921-1922-eureka-bank-failure.md#5-february-1921), and [March 20, 1922](../../research/sources/dakota/newspapers/madison-daily-leader-1921-1922-eureka-bank-failure.md#20-march-1922).
-[^school]: [“History of Eureka Public Schools,”](../../research/sources/dakota/eureka-1887-1937.md#history-of-eureka-public-schools) *Eureka 1887–1937*, pp. 181–183.
-[^college]: [“The Eureka Lutheran College,”](../../research/sources/dakota/eureka-1887-1937.md#the-eureka-lutheran-college) *Eureka 1887–1937*, p. 241.
-[^directory-1906]: [*Minnesota, North and South Dakota and Montana Gazetteer*](../../research/sources/dakota/polk-gazetteer-eureka-1888-1906.md), 1906–1907, p. 2110.
-[^memoir]: Gottlieb Isaak, [autobiography](../../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md), 1914.
-[^klein]: [“Johannes Klein,”](../../research/sources/dakota/eureka-1887-1937.md#johannes-klein) *Eureka 1887–1937*, p. 162.
+[^courthouse]: “History of the City of Eureka,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), pp. 18–20. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#history-of-the-city-of-eureka)
+[^fire]: “History of the City of Eureka,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), pp. 20–21 and 24. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#history-of-the-city-of-eureka)
+[^cars]: “History of the City of Eureka,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 23. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#history-of-the-city-of-eureka)
+[^saloons]: “History of the City of Eureka,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), pp. 23–25. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#history-of-the-city-of-eureka)
+[^bank]: *Madison Daily Leader*, [February 5, 1921](https://www.loc.gov/resource/sn99062034/1921-02-05/ed-1/?sp=1), and [March 20, 1922](https://www.loc.gov/resource/sn99062034/1922-03-20/ed-1/?sp=1), p. 1. · Transcriptions: [1921](../../research/sources/dakota/newspapers/madison-daily-leader-1921-1922-eureka-bank-failure.md#5-february-1921), [1922](../../research/sources/dakota/newspapers/madison-daily-leader-1921-1922-eureka-bank-failure.md#20-march-1922)
+[^school]: “History of Eureka Public Schools,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), pp. 181–183. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#history-of-eureka-public-schools)
+[^college]: “The Eureka Lutheran College,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 241. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#the-eureka-lutheran-college)
+[^directory-1906]: *Minnesota, North and South Dakota and Montana Gazetteer*, 1906–1907, [p. 2110](https://archive.org/details/minnesotanorthso155unse/page/n64/mode/1up). · [Transcription](../../research/sources/dakota/polk-gazetteer-eureka-1888-1906.md#eureka-1)
+[^memoir]: [Autobiography of Gottlieb Isaak](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 1914, translated by Otto Wenzel, 1977. · [Archived copy](../../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)
+[^klein]: “Johannes Klein,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 162. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#johannes-klein)
 [^organist]: [*History of Zion American Lutheran Church*](https://www.odessa3.org/collections/churches/link/zionhist.txt), 1964, paragraph beginning “Zion honored its organist.”
-[^grain]: [“Isaak Grain Company,”](../../research/sources/dakota/eureka-1887-1937.md#isaak-grain-company) *Eureka 1887–1937*, p. 278.
+[^grain]: “Isaak Grain Company,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 278. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#isaak-grain-company)
 [^life]: *Life*, August 2, 1937, [pp. 20–23](https://books.google.com/books?id=o0UEAAAAMBAJ&pg=PA21).
-[^avenue]: Sanborn map of 1921, corrected to June 1939, [index](../../research/sources/dakota/eureka-sanborn-fire-insurance-maps-1893-1921.md). The [research dossier](../../research/dossiers/places/eureka-south-dakota.md#street-names-then-and-now) matches the old street names to the new.
+[^avenue]: Sanborn map of 1921, corrected to June 1939, [sheet 2](https://tile.loc.gov/image-services/iiif/service:gmd:gmd418m:g4184m:g4184em:g082301939:08230_1939-0002/full/pct:50/0/default.jpg), “Isaak W.” · [Research notes](../../research/dossiers/places/eureka-south-dakota.md#street-names-then-and-now)
