@@ -3,6 +3,7 @@ id: saxon-marches-through-pabianice-1812
 type: event
 related_ids:
   - "karl-isaak-1796"
+  - "pabianice-poland"
 title: "The Saxon marches through Pabianice, 1812–1813"
 aliases:
   - "VII Corps at Pabianice"
@@ -115,6 +116,8 @@ The Kulm origins list describes five families from the Fabianitz area. There is 
 | Gottlieb Hille | 4 July 1855, 828-14/84, p. 624, image 74, no. 39 | Birthplace and reported age of 61 years 4 months. |
 | Rosina Kison, born Grams | 12 July 1855, same volume, p. 625, image 75, no. 54 | The birthplace belongs to Rosina. Martin Kison is her husband. |
 | Christian Banko | 21 July 1855, same volume, p. 627, image 77, no. 77 | Birthplace and reported age of 55 years 7 months 7 days. |
+
+The full index has eleven such people. The others are Andreas Krinke, Eva Bartel née Hinz, Rosina Flegel née Roesske, Christian Schulz, and Christian Roedel and his son Johann. The [Pabianice dossier](../places/pabianice-poland.md#fabianitz-in-the-kulm-registers) lists them with ages, along with the history of the town and its German villages.
 
 These records support migration from a common locality. They give no house numbers in Poland, no evidence of the families traveling together in 1812, and no 1812 residence date. The same index even gives Fabianitz as the birthplace of twelve-year-old Johann Roedel, who died in 1847. People were still moving between these places well after the founding migration. The Kulm *Heimatbuch* describes settlers reaching Bessarabia in autumn 1814 and 124 families (520 people) reaching their assigned prairie in spring 1815. It introduces its family list as of 1 September 1815. None of those dates identifies the day Carl’s household left Poland.[^neighbors][^settlers]
 

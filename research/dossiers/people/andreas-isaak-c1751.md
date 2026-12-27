@@ -11,6 +11,8 @@ related_ids:
   - karl-isaak-1796
   - isaak-family-tree
   - saxon-marches-through-pabianice-1812
+  - louise-struempske-isaak-1799
+  - pabianice-poland
 places:
   - "Kulm (Culm, Madar), Bessarabia"
   - "Pabianitz (Fabianitz), Poland"
@@ -21,7 +23,7 @@ places:
 
 # Andreas Isaak (about 1751–1835)
 
-Last researched 25 December 2026.
+Last researched 26 December 2026.
 
 **Andreas Isaak died at Kulm on 20 September 1835, a widower aged 84.** His birthplace looks like **Berlin**. His name and his age are four images apart in the register. The [reconstructed entry](#the-september-death-and-the-displaced-ages) supports a birth about **1750–51**. The four-year-old on the facing leaf appears to be **Friedrich Hehr of Wittenberg**.[^death][^ages][^hehr]
 
@@ -50,6 +52,23 @@ The most plausible earlier trace is Stumpp’s **Andreas from Lublin**, said to 
 | Elder Johann Michel → Karl | Richard gives five numbered sons. Karl is second, between the younger Johann Michel and Johann, husband of Louisa Mueller. This would make Gottlieb and August Sr. paternal first cousins, as the later introduction implies.[^isaak-1952][^august] | The chart gives no source for the first two generations. The later family account may depend on it. The rival ancestry disagrees even about the younger Michel’s father.[^memoir][^richard] |
 
 **Richard explicitly names Johann Michel as Karl’s father.** The reunion account alone had left that generation to infer. I give Andreas a slight edge because the older widower’s reconstructed age, the precise date in the younger branch’s ancestry and the widow Thumm’s death can be checked locally. Those checks identify people far better than they establish descent. If the ancestry was compiled from the same registers, its agreement on dates carries less weight.[^isaak-1952][^travel][^ages][^memoir][^widow] Leave Karl’s mother and grandparents open.[^cards][^fs-profile]
+
+### Flegel’s reconstruction
+
+**Arthur E. Flegel’s 2005 genealogy sides with Andreas.** I know it only through WikiTree, which cites pages 318–22 of *Extended Relationships of the Kulm, Leipzig, Tarutino Communities* for each statement.[^flegel]
+
+| Person | What WikiTree reports from Flegel | Comparison |
+|---|---|---|
+| Andreas | Born Berlin 1751, died Kulm 20 September 1835, wife unknown | Agrees with the paired register halves. An unknown wife leaves Wittenborg out.[^ages] |
+| Andreas | Born 1789 at Blaka, died about 1821 at Kulm, married Mariana (Maria) Kroll | The mother of the 1816 infant is indexed *Kols*. The [infant’s father](#test-the-other-branches-separately) could then be this man.[^early] |
+| Michael | Born 1794 at Blaka, died 3 August 1831, married Anna Elisabeth Thum about 1818. Children Karl (14 March 1819), Christian, Johann and Gottlieb | The day differs from the 31 August given elsewhere. Karl fits the Roloff groom of 1842.[^grooms][^johnson] |
+| **Karl** | Born 12 August 1796 at Blaka, married Anna Elisabeth (Luise) Strinske on 4 February 1816 at Tarutino | Birth and marriage dates match page 93. *Blaka* matches neither *Brandenburg* there nor *Fabianitz* in the death entry.[^carl] |
+| Dorothea | Born about 1803 at Blaka | Stumpp’s fifth name.[^kulm] |
+| Christian | Born about 1808 at Blaka, died before 1840, married Anna Maria Krueger, later Jeske | Fits the Jeske couple of 1836–39.[^later] |
+
+**Flegel keeps Johann apart.** The husband of Louise Mueller, born about 1789 in Lublin and dead at Dennewitz on 30 May 1865, heads a separate line with no father given.[^flegel] That is where Richard’s chart puts a third son of Johann Michel. The two compilers therefore disagree about both Karl’s father and Johann’s place in the family.[^isaak-1952]
+
+Flegel’s list looks like Stumpp’s Kulm entry worked into a family. Andreas, Michael, Karl and Dorothea all appear there, and *Blaka* is Stumpp’s word for Johann.[^kulm][^alpha] If so, the relationships are his inference. This raises Andreas from the choice of one branch’s ancestry to the choice of an experienced regional genealogist. It does not add a contemporary witness.
 
 **A test that could reverse the ranking.** Find Karl with his wife and sons in 1835 or 1850. A clear son-of-Michael designation would move the elder Michel into first place. If Karl and the younger Michael both prove to be sons of Andreas, compare the father’s age, wife and previous residence before treating him as the same Andreas. If their fathers differ, look for a generation further back before calling the sons cousins.[^rev][^moldova]
 
@@ -260,6 +279,14 @@ Stumpp’s Dorothea of 1803 is close in age. The Kulm list and the Alt-Elft deat
 
 The last identification can be tested another way. In 1872 widower Friedrich Fueller married widow **Maria Krone**, 57, birthplace Poland, maiden name omitted. In 1885 **Maria Fueller née Isaak**, wife of Friedrich, died at Borodino aged 71 years 8 months, birthplace **Kulm**. This points to January 1814, earlier than the reported founding. The combination of spouses suggests the 1832 bride, but check the intervening death of Kron and the two marriage originals before merging them. A retrospective village name, an inaccurate age or a different woman could explain the difficulty.[^fueller][^report]
 
+### Ernst and the Andreas at Leszcze
+
+**One Polish lead names an Andreas as Ernst’s father.** Early queries of Geneteka returned two baptisms in the parish of Białków Kościelny, both from **Leszcze Holendry**. They were **Gottlib Ernest Izaak**, 1808, and Ludwik, 1813, with parents **Andrzej** Izaak and Dorota (once Luiza) Pasyn or Passyn. A Frydrych Izaak married Anna Elżbieta Gerkie there in 1811.[^leszcze]
+
+The names fit an open question. Ernst Isaak of Neu-Elft, called Ernst Gottlieb once, was 37 at his marriage on 12 August 1848 and born at ***Lischo*, Poland**. That points to 1810–11, two or three years after the baptism. *Lischo* could be a German clerk’s *Leszcze*. The village lies in Koło county, roughly 75 km northwest of Pabianice.[^branches][^leszcze]
+
+**Treat this as unverified.** Later in the same session Geneteka began returning rows that made no sense together, apparently to automated queries, and I discarded everything after that point. These rows came earlier and agreed with each other. They still need checking by hand, with the original acts. If they hold, Ernst’s father was an Andreas. Karl’s would not follow from that. A son born in 1808 could belong to the Andreas of 1789 or to another man of the name, as well as to a father of 57.[^leszcze]
+
 ## Which households to open
 
 The useful distinction in the revision indexes is that **Roloff and Isaak share the same number twice**. This supplies a test of the widow’s household independent of farm 93. These are surname indexes. None of the following assignments has been read in the full returns.[^rev][^widow]
@@ -301,6 +328,7 @@ Online checks on 25 December 2026. Footnotes give the exact passages. Register r
 | GRHS, Moldova inventory and Dale Wahl[^rev][^moldova][^wahl][^films] | Identify returns and later register pages for testing the families. | Public finding aids. Access to the underlying returns remains outstanding. |
 | Richard’s chart, August Jr.’s account and the Kulm, N.D., history[^isaak-1952][^junior][^kulm-nd] | Place the competing pedigrees in identifiable branches. | One annotated family copy and two transcribed accounts. Later additions and kinship claims need separate checks. |
 | Family accounts, chart catalog and pedigree[^memoir][^travel][^richard][^johnson][^august] | Trace rival claims to particular branches. | Family knowledge can pass between writers. AHSGR’s copy and the reported letters remain unseen. |
+| Flegel’s compiled genealogy, through WikiTree[^flegel] | Names Andreas as Karl’s father and separates Johann. | Book and its source notes unseen. Probably depends in part on Stumpp. |
 | Parish and place aids[^berlin][^parish][^broberg][^crem][^search] | Distinguish possible localities and register coverage. | A place-name match or an unsuccessful index search cannot settle an identity. |
 
 ## Search notes and open questions
@@ -309,6 +337,8 @@ Online checks on 25 December 2026. Footnotes give the exact passages. Register r
 - In the [Odessa library index](https://www.odessa3.org/collections/libindex.html) the Kulm history and [Koblenz extraction](https://www.odessa3.org/collections/bess/koblenz/link/kulm.txt) did not yield an original 1815 household roll. The [Tarutino land index](https://www.odessa3.org/collections/refs/link/tarutino.txt) supplied no matching Isaak. The most productive list was Stumpp’s. The Mennonite section, including namesakes going to Taurida, is a separate migration.[^method]
 - Searched the four source regions and early Odessa files for Isaak, Isaac, Isak, Isack, Izaak and related spellings. Russian searches for Кульм and ревизские сказки located the Moldova finding aid. The FamilySearch viewers did not expose the returns. The [Kulm village bibliography](https://www.grhs.org/pages/kulm-bess) lists Hilda Kison’s *Ortsfamilienbuch Kulm, Bessarabien 1815–1940*. Check the source keys on every Isaak entry in that book ([Stuttgart inventory 7369](https://www.dobrudscha.eu/bibliothek.html)) against Stumpp and the burial register. Catalogs only.
 - **Poland.** Geneteka exact surname birth queries, 1780–1816, Łódzkie and Lubelskie, for Isaak, Isaac, Isak, Izak, Izaak, Eisack, Wittenborg and Wittenberg gave no convincing family. Izaak and Izak include other households in Dzietrzniki, including Michał Izaak born in 1786 to Jan and Jadwiga Czech. Some responses returned fewer rows than their totals. Coverage is partial. Search *Lewitz*, *Lischo* and *Blaka* independently before modernizing them.[^search]
+- **Leszcze.** Search Geneteka by hand for Wielkopolskie, surname Izaak, 1808–1813, parish Białków Kościelny. Follow the scan links for the 1808 and 1813 births and the 1811 marriage. Look for the father’s age and birthplace. Then try the same parish for Struempske, Leischner and Graumann.[^leszcze]
+- **Berlin again.** The Drefs death index, made separately from the BSGR one, prints Andreas with **Berlin** and **84y** in his own row. Its compiler joined the two halves the same way as this dossier and read the same birthplace.[^drefs-1835]
 - **Other deaths.** I found no secure 1840 death for Christian, 1856 death for Ernst or 1865 death for Johann in the relevant Isaak rows. The [Kulm 1840s](https://www.blackseagr.org/pdfs/st-petes/kulm-deaths-184x.pdf#page=2), [Neu-Elft 1850s](https://www.blackseagr.org/pdfs/st-petes/neu-elft-deaths-185x.pdf#page=3) and [Dennewitz 1860s](https://www.blackseagr.org/pdfs/st-petes/dennewitz-deaths-186x.pdf#page=1) death indexes and [supplementary Dennewitz years](https://www.blackseagr.org/pdfs/st-petes/Dennewitz-deaths.pdf#page=4) include other family members or namesakes. Try Tarutino for Christian given the 1839 birth.[^later]
 - **Variant searches.** Searches for the couple under Isaac or Isaak with Witteborg, Wittenborg, Meiningsen and Soest, for Krüger or Krugger with Eppingen and for the Frankfurt and July wedding dates supplied no additional marriage entry. Searching the rarer combination Minkel and Rubino led to the Fritzlar inventory. The indexes for Soest give only 1760. Check the St Petri marriage columns and baptisms separately, then the Meiningsen children and both parishes’ burials.[^german-books][^fs-west][^fritzlar]
 - **German registers.** Checked 74 indexed Cremzow marriages and searched the wider Brandenburg Projekt for grooms, 1765–1815, under Isaak, Isaac, Isak, Isack, Eisack, Izak and Izaak. The Isaac mentions concern Israel in Landsberg and the Isak hit is Lisak. No convincing couple. This does not test baptisms. Follow the local burial copy and correspondence before choosing among parishes.[^crem]
@@ -321,6 +351,9 @@ Online checks on 25 December 2026. Footnotes give the exact passages. Register r
 [^tiede]: [Image 340](https://www.familysearch.org/ark:/61903/3:1:S3HT-XCQS-918), August, Kulm, 130–131, and [344](https://www.familysearch.org/ark:/61903/3:1:S3HT-XCQS-MPK), right, pair immediately below the Leipzig group. Compare [Kulm index](../../sources/bessarabia/kulm-parish-records-1824-1885.md#deaths), August Tiede deaths and birth on film 1766535-2 p. 251, and [Drefs 1830s](https://www.odessa3.org/collections/stpete/bess/link/bes183xb.txt), Tiede, 1882645/2 p. 113 no. 254.
 [^carl]: [Personal book 93](../../sources/bessarabia/kulm-family-register-isaak-93-de.md), Wirth, sons, lower couple, [frame 113](https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSZT-V9LF-8), group 007948624. [Culm deaths 1853](../../sources/bessarabia/kulm-death-register-1853-p287-entries-11-21-de.md), [828-14/78 p. 287 nos. 19–21](https://www.familysearch.org/ark:/61903/3:1:S3HY-DT67-566). Transcriptions used.
 [^method]: Karl Stumpp, *The Emigration from Germany to Russia in the Years 1763 to 1862*, AHSGR electronic text dated 10 June 1996 in the annotated PDF. [PDF pp. 16–17](https://stumpp.foxping.com/docs/Stumpp%20Emigration%20from%20Germany%20to%20Russia%20that%20includes%20comments.pdf#page=17), teacher-assisted research and reference to his 1938 DAI article, [pp. 659–61](https://stumpp.foxping.com/docs/Stumpp%20Emigration%20from%20Germany%20to%20Russia%20that%20includes%20comments.pdf#page=659), key and exception for Bessarabia beginning “Whereas the first part,” [p. 216](https://stumpp.foxping.com/docs/Stumpp%20Emigration%20from%20Germany%20to%20Russia%20that%20includes%20comments.pdf#page=216), Abraham and Dietrich. See also Arthur Flegel’s guide in the same file on Joseph S. Height’s English translations. Page numbers here refer to the PDF, not the printed book.
+[^flegel]: Arthur E. Flegel, *Extended Relationships of the Kulm, Leipzig, Tarutino Communities in Bessarabia, Russia* (Fargo: Germans from Russia Heritage Collection, NDSU Libraries, 2005), pp. 318–22, as cited on WikiTree for [Andreas (Isaak-172)](https://www.wikitree.com/wiki/Isaak-172), [Michael (Isaak-171)](https://www.wikitree.com/wiki/Isaak-171), [Karl (Isaak-174)](https://www.wikitree.com/wiki/Isaak-174) and [Johann (Isaak-176)](https://www.wikitree.com/wiki/Isaak-176), read 26 December 2026. [Catalog record](https://search.worldcat.org/title/163587629). Book not seen.
+[^leszcze]: [Geneteka](https://geneteka.genealodzy.pl/), Wielkopolskie, Izaak, births 1808 and 1813 and marriage 1811, Białków Kościelny, Leszcze Holendry, result rows of 26 December 2026. Acts not seen. The parish and village lie in the commune of [Kościelec, Koło county](https://pl.wikipedia.org/wiki/Ko%C5%9Bcielec_(gmina)). For *Lischo* see the 1848 marriage, film 1882641/2 p. 201 no. 27, Isaak–Busch, in the [Drefs index](https://www.odessa3.org/collections/stpete/bess/link/bess184m.txt).
+[^drefs-1835]: Drefs collection, [Bessarabian village deaths, 1830s](https://www.odessa3.org/collections/stpete/bess/link/bes183xd.txt), Isaak, Andreas, 20 September 1835, Kulm, film 1882645/2 p. 139 no. 148, “Berlin,” 84y.
 [^kulm]: Stumpp, [PDF p. 703](https://stumpp.foxping.com/docs/Stumpp%20Emigration%20from%20Germany%20to%20Russia%20that%20includes%20comments.pdf#page=703), village 14, between Hund and Jeske. Compare [p. 701](https://stumpp.foxping.com/docs/Stumpp%20Emigration%20from%20Germany%20to%20Russia%20that%20includes%20comments.pdf#page=701), heading and Banko, and [p. 705](https://stumpp.foxping.com/docs/Stumpp%20Emigration%20from%20Germany%20to%20Russia%20that%20includes%20comments.pdf#page=705), Wolfing and Zahn. Compared the text layer with the rendered electronic pages.
 [^alpha]: Stumpp, [PDF p. 402](https://stumpp.foxping.com/docs/Stumpp%20Emigration%20from%20Germany%20to%20Russia%20that%20includes%20comments.pdf#page=402), rows between Irminger and Isch in the Black Sea list. Checked the two plus signs on the rendered page. Compare [Dennewitz, p. 683](https://stumpp.foxping.com/docs/Stumpp%20Emigration%20from%20Germany%20to%20Russia%20that%20includes%20comments.pdf#page=683), Isak, Karl, and [Neu-Elft, p. 716](https://stumpp.foxping.com/docs/Stumpp%20Emigration%20from%20Germany%20to%20Russia%20that%20includes%20comments.pdf#page=716), Gottlieb and Margaretha. No relationship supplied.
 [^report]: Kulm, community report of 1848, paragraph on the 80 families, [La Rose Ketterling’s 1997 version](https://www.odessa3.org/collections/history/link/kulm.txt) and [Allen E. Konrad’s translation](../../sources/bessarabia/kulm-community-homeland-book.md#community-report-of-1848), “After a few years.” Compare the opening dates. The latter prints 1915. German original not checked.
