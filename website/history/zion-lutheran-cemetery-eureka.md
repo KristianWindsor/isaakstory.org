@@ -25,7 +25,7 @@ A diphtheria epidemic struck the district a few years afterward. Pastor [Heinric
 
 ## The Isaak family
 
-David and Hanna lost their daughter Anna Rosette, aged three, in July 1900.[^deaths] David’s mother, Louise, was buried on May 3, 1905, after a service led by Reinhardt.[^louise] Her granddaughter Anna Netzer, aged ten, followed six weeks later.[^anna]
+David and Hanna lost their daughter Anna Rosette, aged three, in July 1900.[^deaths] David’s mother, [Louise](louise-schulz-isaak-1838.md), was buried on May 3, 1905, after a service led by Reinhardt.[^louise] Her granddaughter Anna Netzer, aged ten, followed six weeks later.[^anna]
 
 David died in December 1917.[^david] Gottlieb spent his last years in Tripp, and after his death in January 1921 his body was brought back to Eureka.[^gottlieb] Hanna was buried in the cemetery in 1944.[^hanna] David’s brother Solomon and Solomon’s wife, Maria, lie there too, with their sons Walter, Theodore and Dr. Richard Henry Isaak.[^solomon]
 

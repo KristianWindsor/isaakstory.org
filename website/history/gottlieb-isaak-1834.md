@@ -14,13 +14,13 @@ Gottlieb Isaak (1834–1921) was a Black Sea German farmer and merchant who emig
 
 ## Early life
 
-Gottlieb was born on October 24, 1834, in [Kulm](/borders/#1835/kulm), a German colony in Bessarabia. It was then part of the Russian Empire and is now Pidhirne, Ukraine. His parents were Karl Isaak and Louise Struempske.[^birth] He married Louise Schulz on either November 26[^marriage] or December 17, 1854.[^memoir] They had twelve children, two of whom died in Russia.[^obituary]
+Gottlieb was born on October 24, 1834, in [Kulm](kulm-bessarabia.md), a German colony in Bessarabia. It was then part of the Russian Empire and is now Pidhirne, Ukraine. His parents were Karl Isaak and Louise Struempske.[^birth] He married [Louise Schulz](louise-schulz-isaak-1838.md) on either November 26[^marriage] or December 17, 1854.[^memoir] They had twelve children, two of whom died in Russia.[^obituary]
 
-Land was scarce in Kulm. About 1861 the couple moved to [Sofiental](/borders/#1861/sofiental), a village of tenant farmers near Akkerman, where they rented land.[^sofiental] The soil was light and sandy, the harvests were often poor, and they regularly sold horses and cattle to pay the rent.[^memoir]
+Land was scarce in Kulm. About 1861 the couple moved to [Sofiental](sofiental-bessarabia.md), a village of tenant farmers near [Akkerman](akkerman-bessarabia.md), where they rented land.[^sofiental] He remembered the soil as light and sandy. The harvests were often poor, and they regularly sold horses and cattle to pay the rent.[^memoir]
 
 ## Rent dispute
 
-In 1873 the crop failed completely, leaving the village without food, feed or seed. Gottlieb was the village head, so it fell to him to answer for the rent. The tenants’ contract allowed them to postpone payment after a crop failure. Instead, the contract was sold, and they were given thirty days to agree to pay or be cleared out by fall.
+In 1873 the crop failed completely, leaving the village without food, feed or seed. Gottlieb was the village head, so it fell to him to answer for the rent. The tenants’ contract allowed them to postpone payment after a crop failure. Instead, the contract was sold, and in the [dispute that followed](sofiental-rent-dispute-1873.md) they were given thirty days to agree to pay or be cleared out by fall.
 
 Summoned to court in Akkerman, Gottlieb had the contract read aloud, stopped the reader at the clause on crop failures and asked what the contract was for. “So you will know how to behave yourselves,” he was told, “and that settles the matters.” He had to borrow the money from the whole community. His own debts from that year came to 330 rubles.
 

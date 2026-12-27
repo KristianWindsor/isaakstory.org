@@ -11,7 +11,7 @@ facts:
 ---
 # Zion Lutheran Church
 
-Zion Lutheran Church in [Eureka, South Dakota](eureka-south-dakota.md), was founded in 1889 by Germans from Russia. [David Isaak](david-isaak-1860.md) helped raise the money for its first building, where his parents, [Gottlieb](gottlieb-isaak-1834.md) and Louise, celebrated their golden wedding in 1904. The present brick church opened in 1926.
+Zion Lutheran Church in [Eureka, South Dakota](eureka-south-dakota.md), was founded in 1889 by Germans from Russia. [David Isaak](david-isaak-1860.md) helped raise the money for its first building, where his parents, [Gottlieb](gottlieb-isaak-1834.md) and [Louise](louise-schulz-isaak-1838.md), celebrated their golden wedding in 1904. The present brick church opened in 1926.
 
 ## Founding
 
