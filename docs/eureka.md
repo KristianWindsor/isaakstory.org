@@ -39,7 +39,7 @@ There is one town and one camera. [viewfinder.js](../website/eureka/js/viewfinde
 - The camera travels only along a short, clear path. From farther away, through a building, after a turn of more than about 115° or with reduced motion, the views dissolve.
 - The photographer, passing traffic and other pictures’ groups leave the scene while a photograph is open. `stage()` decides this afresh every frame, so nothing needs putting back.
 - Closing returns to the visitor’s earlier place. **Walk from here**, a movement key or a drag beside the picture goes on from next to the tripod.
-- Other controls can call `album.open(view, year)`, `album.close()` and `album.close('walk')`. The year is optional. `album.dialog` is open exactly while a photograph is, and fires `close` afterwards.
+- Other controls can call `album.open(view, year)`, `album.close()` and `album.close('walk')`, in any order. The year is optional. `close` hands the controls back before it returns, though the camera may still be gliding. `album.dialog` is open exactly while a photograph is, and fires `close` a moment later.
 
 ### People and things in a photograph
 

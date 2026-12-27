@@ -65,6 +65,7 @@ async function start() {
       clearHover();
       $('hint').hidden = true;
       came ??= shown.year; // the survey to compare with on leaving
+      links++; // a place link still loading has been overtaken
       const year = [asked, shown.year].find(y => view.years.includes(y)) || view.years[0];
       try {
         // Dissolve from the old town to the new one, however long it takes to build.
@@ -79,9 +80,10 @@ async function start() {
       }
       return year;
     },
-    // Stand beside the tripod after walking away, or return to the place from before.
-    left(view, how) {
-      const looked = finder.view === view, walked = looked && how === 'walk', moved = shown.year !== came;
+    // Stand beside the tripod after walking away, or return to the place from
+    // before. Until the next photograph is ready, the last one's tripod counts.
+    left(how) {
+      const { view } = finder, walked = view && how === 'walk', moved = shown.year !== came;
       request++; // Cancel a pending survey if the visitor closed the album during loading.
       mark(shown.year);
       $('status').hidden = true;
@@ -127,7 +129,7 @@ async function start() {
   function resize() {
     renderer?.setSize(innerWidth, innerHeight, false);
     usual();
-    finder.fit(null, true);
+    finder.resize();
   }
   addEventListener('resize', resize);
   new ResizeObserver(frame).observe($('panel'));
@@ -155,12 +157,7 @@ async function start() {
       album.open(view, +year); // The town keeps going while the photograph loads.
       return;
     }
-    if (album.dialog.open) {
-      await new Promise(resolve => {
-        album.dialog.addEventListener('close', resolve, { once: true });
-        album.close();
-      });
-    }
+    album.close();
     close();
     await show(index.surveys.some(s => s.year === +year) ? +year : index.start);
     if (link !== links) return; // another link came first
@@ -478,7 +475,7 @@ async function start() {
   controls.place();
   await visitLink();
   addEventListener('hashchange', () => visitLink().catch(() => hint('Could not load this survey.')));
-  $('experience').inert = false;
+  $('experience').inert = album.dialog.open;
   if (!renderer) {
     map(true);
     hint('3D needs WebGL 2. You can still explore the historical maps.', 12000);
@@ -492,7 +489,6 @@ async function start() {
     last = now;
     // The visitor's own controls keep working while the camera is handed back.
     if (!album.dialog.open) riding.update(dt, shown.life, guide.page);
-    if (controls.riding && finder.move) finder.finish();
     finder.update(dt);
     if (controls.map && !finder.active) {
       atlas.draw(controls, target?.building, hover?.building);

@@ -142,13 +142,7 @@ export class Album {
     $('exit-photo').onclick = () => this.close();
     $('go-photo').onclick = () => this.close('walk');
     $('about-photo').onclick = () => this.about($('photo-info').hidden);
-    this.dialog.onclose = () => {
-      const { opener } = this, how = this.dialog.returnValue;
-      this.sequence++;
-      this.peek(false);
-      left(this.view, how);
-      (how !== 'walk' && opener?.isConnected && opener !== document.body && !opener.hidden ? opener : $('view')).focus({ preventScroll: true });
-    };
+    this.dialog.onclose = () => { if (!this.dialog.open) this.leave(); };
     $('mix').oninput = () => this.mix(+$('mix').value);
     $('show-photo').onclick = () => this.mix(100, true);
     $('split').onclick = () => this.mix(50, true);
@@ -159,7 +153,20 @@ export class Album {
   }
 
   close(how = '') {
-    if (this.dialog.open) this.dialog.close(how);
+    if (!this.dialog.open) return;
+    this.dialog.close(how);
+    this.leave();
+  }
+
+  /** Tidy up once. The dialog's own `close` event comes a moment later, perhaps with another photograph open. */
+  leave() {
+    if (!this.here) return;
+    this.here = false;
+    const { opener } = this, how = this.dialog.returnValue;
+    this.sequence++;
+    this.peek(false);
+    this.left(how);
+    (how !== 'walk' && opener?.isConnected && opener !== document.body && !opener.hidden ? opener : $('view')).focus({ preventScroll: true });
   }
 
   turn(delta) {
@@ -216,8 +223,10 @@ export class Album {
         e.preventDefault();
         if (!e.repeat) this.peek(true);
       } else if (this.finder.renderer && (/^[wasdqe]$/.test(key) || /^arrow(up|down)$/.test(key) && e.target !== $('mix'))) {
-        // The same keys that walk the streets step away from the tripod.
+        // The same keys that walk the streets step away from the tripod. One
+        // still held from walking up to the photographer does not.
         e.preventDefault();
+        if (e.repeat) return;
         this.close('walk');
         this.controls.keys.add(key);
       }
@@ -252,10 +261,19 @@ export class Album {
       this.peek(false);
     };
     plate.oncontextmenu = e => e.preventDefault();
-    // Drag the town beside the photograph to step away and look around, or tap it to step away.
+    // The tap that opened a photograph can still click whatever has appeared under the finger.
+    let pressed;
+    dialog.addEventListener('pointerdown', () => { pressed = this.opened; }, true);
+    dialog.addEventListener('click', e => {
+      if (!e.detail || pressed === this.opened || performance.now() - this.opened > 500) return;
+      e.preventDefault();
+      e.stopPropagation();
+    }, true);
+    // Drag the town beside the photograph to step away and look around, or tap
+    // it to step away. A double-click on the photographer is no such tap.
     let away;
     const around = e => e.target === dialog || e.target === this.finder.area;
-    dialog.onpointerdown = e => { if (around(e) && !e.button) away = { id: e.pointerId, x: e.clientX, y: e.clientY }; };
+    dialog.onpointerdown = e => { if (around(e) && !e.button) away = { id: e.pointerId, x: e.clientX, y: e.clientY, tap: this.ready }; };
     dialog.onpointermove = e => {
       if (e.pointerId !== away?.id || Math.hypot(e.clientX - away.x, e.clientY - away.y) < 8) return;
       away = null;
@@ -266,7 +284,7 @@ export class Album {
     };
     dialog.onpointercancel = () => { away = null; };
     dialog.onpointerup = e => {
-      const tapped = e.pointerId === away?.id && around(e);
+      const tapped = e.pointerId === away?.id && away.tap && around(e);
       away = null;
       if (tapped) this.close('walk');
     };
@@ -274,6 +292,7 @@ export class Album {
 
   /** Show a photograph, in the survey of `year` if it belongs there. */
   async open(view, year) {
+    if (!this.dialog.open) this.leave(); // closed by other means just now
     const token = ++this.sequence, { finder, dialog } = this;
     const current = () => token === this.sequence && dialog.open;
     const img = $('original'), plate = $('plate'), status = $('plate-status'), source = this.sources[view.source];
@@ -292,6 +311,8 @@ export class Album {
     dialog.returnValue = '';
     if (!dialog.open) {
       this.opener = document.activeElement;
+      this.opened = performance.now();
+      this.here = true;
       this.about(false);
       dialog.show();
       dialog.focus({ preventScroll: true });
@@ -343,7 +364,9 @@ export class Album {
       }, 1900);
     } catch (error) {
       console.error(error);
-      if (current()) status.textContent = 'This view could not load. Choose it again to retry, or choose another photograph.';
+      if (!current()) return;
+      finder.release();
+      status.textContent = 'This view could not load. Choose it again to retry, or choose another photograph.';
     }
   }
 

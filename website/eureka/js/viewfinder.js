@@ -30,6 +30,7 @@ export class Viewfinder {
     this.operator = null; // the photographer who has stepped out of the way
     this.cover = 0;       // how much of the last frame still shows
     this.pace = 0;
+    this.lent = work => this.asVisitor(work);
   }
 
   /** True while the camera is not simply the visitor's own. */
@@ -68,14 +69,26 @@ export class Viewfinder {
     return { width, height };
   }
 
-  /** The visitor's own camera, wherever Controls has it now. */
+  /** The visitor's own camera, wherever Controls last had it. */
   own() {
-    const c = this.controls, { width, height } = this.screen();
+    const { controls: c, camera, last } = this, { width, height } = this.screen();
     return {
-      p: this.camera.position.clone(), q: this.camera.quaternion.clone(),
+      p: last ? new THREE.Vector3(...c.at) : camera.position.clone(),
+      q: last ? new THREE.Quaternion().setFromEuler(new THREE.Euler(c.tip, c.heading, 0, 'YXZ')) : camera.quaternion.clone(),
       focal: .5 / Math.tan(usualLens() * radians / 2),
-      cx: .5 + c.offsetX / width, cy: .5 + c.offsetY / height, near: this.camera.near,
+      cx: .5 + c.offsetX / width, cy: .5 + c.offsetY / height, near: last ? c.near : camera.near,
     };
+  }
+
+  /** Work something out from there while the camera is still on its way, such as what a drag has hold of. */
+  asVisitor(work) {
+    const { last } = this;
+    this.apply(this.own());
+    try {
+      return work();
+    } finally {
+      this.apply(last);
+    }
   }
 
   apply(pose) {
@@ -87,6 +100,7 @@ export class Viewfinder {
     camera.setViewOffset(width, height, width * (.5 - pose.cx), height * (.5 - pose.cy), width, height);
     camera.updateMatrixWorld();
     this.last = pose;
+    this.controls.lent = this.lent;
   }
 
   // ---- Moving -------------------------------------------------------------
@@ -100,6 +114,7 @@ export class Viewfinder {
     const { from } = this, to = this.pose(view), path = this.hidden ? null : this.route(from, to, view);
     this.view = view;
     this.operator = view.id;
+    this.atlas.style.visibility = 'hidden';
     // From farther away, dissolve to a step behind the lens and settle into it.
     const back = new THREE.Vector3(0, 0, 4).applyQuaternion(to.q).add(to.p);
     const step = !path && !view.inside && !view.elevated && this.route({ ...to, p: back }, to, view);
@@ -121,6 +136,7 @@ export class Viewfinder {
     }
     const c = this.controls, { view } = this;
     this.view = this.move = null;
+    this.atlas.style.visibility = '';
     if (!c.map) {
       c.update(0); // sets the camera to the visitor's own place
       const to = this.own(), path = this.hidden || !view ? null : this.route(this.from, to, view);
@@ -140,9 +156,7 @@ export class Viewfinder {
   }
 
   finish() {
-    this.move = null;
-    this.last = null;
-    this.operator = null;
+    this.move = this.last = this.operator = this.controls.lent = null;
     this.sun.shadow.needsUpdate = true;
     this.returned();
   }
@@ -166,7 +180,7 @@ export class Viewfinder {
   open(a, bend, b, view) {
     const { site, terrain } = this.controls, { survey } = this.town, p = new THREE.Vector3();
     const lens = terrain.height(...view.position) + view.position[2];
-    const n = Math.ceil((a.distanceTo(bend) + bend.distanceTo(b)) / 1.5);
+    const n = Math.ceil((a.distanceTo(bend) + bend.distanceTo(b)) / 1.5) || 1;
     for (let i = 0; i <= n; i++) {
       along(p, a, bend, b, i / n);
       if (p.y < terrain.height(p.x, p.z) + 1) return false;
@@ -214,6 +228,26 @@ export class Viewfinder {
     still.hidden = false;
   }
 
+  /** Show the live town again if the next view never came. */
+  release() {
+    if (this.held) this.reveal(.3);
+  }
+
+  /** Fit a new window. A frame kept from the old one would be out of proportion. */
+  resize() {
+    this.fit(null, true);
+    if (!this.renderer || !this.cover) return;
+    if (this.last) this.apply(this.view && !this.move ? this.pose(this.view) : this.last);
+    if (this.held) this.hold();
+    else this.uncover();
+  }
+
+  uncover() {
+    this.cover = 0;
+    this.still.hidden = true;
+    this.still.width = this.still.height = 0;
+  }
+
   reveal(seconds) {
     this.held = this.hidden = false;
     this.pace = 1 / seconds;
@@ -237,7 +271,12 @@ export class Viewfinder {
     // Loading a survey stalls the first frame. Don't skip ahead to make up for it.
     if (this.fresh) dt = 0;
     this.fresh = false;
-    const { move } = this;
+    const { move, controls: c } = this;
+    if (move && !this.view) {
+      // On the way back the visitor may choose a ride or the map instead.
+      if (c.riding || c.map) return this.finish();
+      c.update(0);
+    }
     if (move) {
       move.t = Math.min(1, (move.t || 0) + dt / move.seconds);
       const s = move.ease(move.t), a = move.from, b = this.view ? this.pose(this.view) : this.own();
@@ -258,10 +297,7 @@ export class Viewfinder {
     if (this.cover && this.pace) {
       this.cover = Math.max(0, this.cover - dt * this.pace);
       this.still.style.opacity = this.cover;
-      if (!this.cover) {
-        this.still.hidden = true;
-        this.still.width = this.still.height = 0;
-      }
+      if (!this.cover) this.uncover();
     }
     if (this.view && !this.move && !this.cover) {
       const { arrive } = this;
