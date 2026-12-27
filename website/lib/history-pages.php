@@ -1,5 +1,5 @@
 <?php
-// Serves everything under /history/ except its stylesheet and scripts
+// Serves everything under /history/ except its stylesheets and scripts
 require_once __DIR__ . '/history.php';
 
 function serveHistory(string $uri): void

@@ -213,7 +213,7 @@ function historyVisits(array $article): array
         $visits['/eureka/'] = 'Eureka in 3D';
     } elseif ($place = historyPlace('eureka', $first)) {
         $year = $place['year'] ?? array_key_first($place['buildings'] ?? []) ?? $place['always'][0] ?? 1898;
-        $visits["/eureka/#$year/{$place['id']}"] = ($place['title'] ?? $article['title']) . " in 3D, $year";
+        $visits["/eureka/#$year/{$place['id']}"] = ($place['title'] ?? $place['name'] ?? $article['title']) . " in 3D, $year";
     }
     if ($place = historyPlace('borders', (string) $article['borders'])) {
         $names = $place['names'] ?? [[0, $place['name']]];
@@ -232,7 +232,7 @@ function historyPlace(string $source, string $entry): ?array
         return null;
     }
     [, $year, $id] = $match;
-    if ($source === 'eureka' && $year !== '' && !in_array((int) $year, historySurveyYears(), true)) {
+    if ($year !== '' && !historyHasYear($source, (int) $year)) {
         return null; // Not on the timeline
     }
     $place = historyRecord($source, $id);
@@ -250,11 +250,15 @@ function historyTownIds(array $article): array
         historyRecord('eureka', basename($entry)) ? basename($entry) : $entry, $article['eureka'])));
 }
 
-// The years a visitor can open in the 3D town. A data file alone isn't enough.
-function historySurveyYears(): array
+// Use the same timelines for article metadata and links in the text.
+function historyHasYear(string $source, int $year): bool
 {
+    if ($source === 'borders') {
+        return $year >= 1700 && $year <= 2000;
+    }
     static $years;
-    return $years ??= array_column(json_decode(file_get_contents(__DIR__ . '/../eureka/data/surveys.json'), true)['surveys'], 'year');
+    $years ??= array_column(json_decode(file_get_contents(__DIR__ . '/../eureka/data/surveys.json'), true)['surveys'], 'year');
+    return in_array($year, $years, true);
 }
 
 // What /history/index.json holds, for previews elsewhere on the site

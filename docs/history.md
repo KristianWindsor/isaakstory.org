@@ -62,7 +62,9 @@ To find a building's number, open it in the town and copy it from the address.
 
 ## Links from the rest of the site
 
-The family tree, the 3D town and the border map find articles by themselves. When a visitor opens a person, place or building, [links.js](../website/history/links.js) looks for a published article with that ID and adds a link such as “Read the article on David Isaak.” So a new article needs no change to those pages.
+The family tree, the 3D town and the border map find articles by themselves. When a visitor opens a person, place or building, [links.js](../website/history/links.js) looks for a published article with that ID. The panel offers “Read biography” or “Read history” only when it finds one. A link from a house to a resident's biography names the resident. The map also offers the link when a visitor taps a place.
+
+The tour opens articles in another tab so the reader keeps their place, including when reading a photograph's notes. Elsewhere the reader can use Back to return to the selected person, building or place.
 
 Some of their texts can hold links as well:
 

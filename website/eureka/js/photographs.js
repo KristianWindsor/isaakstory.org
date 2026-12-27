@@ -353,8 +353,10 @@ export class Album {
     $('views').value = view.id;
     $('photo-title').textContent = view.title;
     $('plate-count').textContent = (this.views.indexOf(view) + 1) + ' of ' + this.views.length;
-    fill($('photo-caption'), view.text);
-    introduce($('photo-article'), 'eureka', view.place, ...view.years.map(y => y + '/' + view.building));
+    // Keep the stop open when a reader follows either link in the photograph notes.
+    const tab = !$('tour').hidden;
+    fill($('photo-caption'), view.text, { tab });
+    introduce($('photo-article'), [view.place, ...view.years.map(y => y + '/' + view.building)], { tab });
     $('credit').textContent = view.credit;
     $('credit').href = source.url || 'https://github.com/KristianWindsor/isaakstory.org/blob/main/' + source.repo;
     $('full-size').href = img.src = view.src;

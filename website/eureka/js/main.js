@@ -335,7 +335,7 @@ async function start() {
     if (!hover || hover.building !== t.building) highlight('hover', t);
     canvas.classList.add('point');
     const tip = $('tooltip');
-    tip.textContent = t.pin || [t.building.use, t.building.address].filter(Boolean).join(' · ');
+    tip.textContent = t.pin || [t.building.name || t.building.use, t.building.address].filter(Boolean).join(' · ');
     tip.hidden = false;
     tip.style.left = Math.max(4, Math.min(x + 12, innerWidth - tip.offsetWidth - 8)) + 'px';
     tip.style.top = Math.max(4, y - tip.offsetHeight - 12) + 'px';

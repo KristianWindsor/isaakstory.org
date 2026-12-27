@@ -7,7 +7,7 @@ chdir(dirname(__DIR__));
 
 $problems = [];
 $notes = []; // Worth knowing, but no reason to fail
-foreach (array_diff(scandir("$site/history"), ['.', '..', '.DS_Store', 'history.css', 'search.js', 'links.js']) as $file) {
+foreach (array_diff(scandir("$site/history"), ['.', '..', '.DS_Store', 'history.css', 'search.js', 'links.js', 'links.css']) as $file) {
     if (!str_ends_with($file, '.md')) {
         $problems["history/$file"][] = 'Only articles belong here. Put pictures in website/img and notes outside website';
         continue;
@@ -24,7 +24,16 @@ $count = count($problems);
 $claimed = [];
 foreach (historyPreviews() as $slug => $preview) {
     foreach (['tree', 'eureka', 'borders'] as $source) {
-        foreach ((array) ($preview[$source] ?? []) as $id) {
+        $ids = (array) ($preview[$source] ?? []);
+        if ($source === 'eureka') {
+            // A named place and each of its buildings open the very same panel.
+            foreach ($ids as $place) {
+                foreach (historyRecord('eureka', $place)['buildings'] ?? [] as $year => $building) {
+                    $ids[] = "$year/$building";
+                }
+            }
+        }
+        foreach (array_unique($ids) as $id) {
             if (isset($claimed["$source $id"])) {
                 $problems["history/$slug.md"][] = "$source: $id already belongs to " . $claimed["$source $id"];
             }
@@ -86,7 +95,7 @@ function articleProblems(array $article): array
     }
     foreach (['eureka', 'borders'] as $source) {
         foreach ((array) $article[$source] as $entry) {
-            if ($entry !== 'town' && !historyPlace($source, $entry)) {
+            if (!($source === 'eureka' && $entry === 'town') && !historyPlace($source, $entry)) {
                 $problems[] = "Unknown $source place: $entry";
             }
         }
@@ -226,7 +235,6 @@ function viewExists(string $page, string $hash): bool
         $photographs ??= array_column(json_decode(file_get_contents("$site/eureka/data/views.json"), true)['views'], 'years', 'id');
         return in_array((int) $match[1], $photographs[$match[2]] ?? [], true);
     }
-    $years = $page === 'eureka' ? historySurveyYears() : range(1700, 2000);
-    return preg_match('~^(\d{4})(/.+)?$~', $hash, $match) && in_array((int) $match[1], $years, true)
+    return preg_match('~^(\d{4})(/.+)?$~', $hash, $match) && historyHasYear($page, (int) $match[1])
         && (!isset($match[2]) || historyPlace($page, $hash));
 }

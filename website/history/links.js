@@ -15,15 +15,38 @@ export function fill(el, text, { place = false, tab = false } = {}) {
     return el;
 }
 
-/** Fill an element with a link to read about a record, or empty it if no article is about one of these. */
-export function introduce(el, source, ...ids) {
-    articleOn(source, ...ids).then(article => el.replaceChildren(...article ? [anchor(invitation(article), article.url)] : []));
-    return el;
+/** A panel's main reading link. Name the subject when the heading describes something else. */
+export function readingLink(article, named = false) {
+    const { kind, title, url } = article;
+    const person = kind === 'person';
+    const short = person ? 'Read biography' : 'Read history';
+    const full = person ? title + '’s biography' : 'History of ' + subject(article);
+    const a = anchor(named ? full : short, url);
+    a.className = 'read-article';
+    if (!named) a.ariaLabel = short + ' of ' + subject(article);
+    return a;
+}
+
+/** In a photograph caption, keep the article alongside the other text links. */
+export function introduce(el, ids, { tab = false } = {}) {
+    el.replaceChildren();
+    articleOn('eureka', ...ids).then(article => {
+        el.replaceChildren(...article ? [anchor(invitation(article), article.url, tab)] : []);
+    });
 }
 
 /** The article about a person on the tree, a place on the map, or a place or building in the town. */
 export async function articleOn(source, ...ids) {
     return about(source, ids, await published);
+}
+
+/** Index once for searches across a whole survey. */
+export async function titlesById(source) {
+    const titles = new Map();
+    for (const article of Object.values(await published)) {
+        for (const id of [article[source]].flat()) if (id) titles.set(id, article.title);
+    }
+    return titles;
 }
 
 /** The text without its links, for searching */
@@ -57,10 +80,14 @@ export function withPlace(text, articles) {
     return slug ? text.replace(article.title, words => `[${words}](/history/${slug})`) : text;
 }
 
-export function invitation({ kind, title, summary }) {
-    return (kind === 'person' ? 'Read the article on ' : 'Read the history of ') + (summary.startsWith('The ' + title) ? 'the ' : '') + title;
+function subject({ title, summary }) {
+    return (summary.startsWith('The ' + title) ? 'the ' : '') + title;
+}
+
+export function invitation(article) {
+    return (article.kind === 'person' ? 'Read the biography of ' : 'Read the history of ') + subject(article);
 }
 
 function anchor(words, href, tab) {
-    return Object.assign(document.createElement('a'), { textContent: words, href }, tab && { target: '_blank' });
+    return Object.assign(document.createElement('a'), { textContent: words, href }, tab && { target: '_blank', rel: 'noopener' });
 }

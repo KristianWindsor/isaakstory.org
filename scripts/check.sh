@@ -120,7 +120,7 @@ for file in website/history/*.md; do
 done
 php scripts/check-articles.php
 php scripts/check-history.php
-for file in website/history/{history.css,search.js,links.js}; do
+for file in website/history/{history.css,search.js,links.js,links.css}; do
     curl -fsS "$url/${file#website/}" | cmp -s - "$file" || fail "incorrect response for $file"
 done
 

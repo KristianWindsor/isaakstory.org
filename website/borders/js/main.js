@@ -1,7 +1,7 @@
 import { Atlas } from './atlas.js';
 import { inYear, project } from './geo.js';
 import { MapView, color, marker, stripes } from './map.js';
-import { fill, introduce } from '../../history/links.js';
+import { articleOn, fill, readingLink } from '../../history/links.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...children) => {
@@ -29,7 +29,7 @@ const [data, story] = await Promise.all([load('/borders/data/map.json'), load('/
 const atlas = new Atlas(data, story), map = new MapView($('map'), atlas, story), slider = $('slider');
 const events = story.events, eventYears = events.map(e => e.year);
 // What the box on the map describes: the point under the mouse, or else the spot last tapped
-let hovered = null, tapped = null;
+let hovered = null, tapped = null, placeArticle;
 let year = 1793, place = null, playing = 0, settle = 0;
 $('loading').remove();
 
@@ -81,6 +81,7 @@ function write() {
 
 function choose(next) {
     place = next;
+    placeArticle = null;
     tapped = null;
     map.spot = place?.at ?? null;
     const [x, y] = place ? map.toScreen(place.at) : [0, 0];
@@ -101,8 +102,15 @@ function choose(next) {
         Object.assign(button.dataset, { from: row.from, to: row.to });
         return el('li', {}, button);
     });
+    const more = el('p');
     $('place').replaceChildren(el('h3', { textContent: place.name ?? 'The spot you picked' }),
-        ...place.note ? [fill(el('p'), place.note)] : [], introduce(el('p'), 'borders', place.id), el('ol', {}, ...rows));
+        ...place.note ? [fill(el('p'), place.note)] : [], more, el('ol', {}, ...rows));
+    if (place.id) articleOn('borders', place.id).then(article => {
+        if (!article || !more.isConnected) return;
+        placeArticle = article;
+        more.append(readingLink(article));
+        if (tapped) tell(); // include the new link when positioning the popup
+    });
     write();
 }
 
@@ -193,7 +201,9 @@ map.onpick = (point, pointer) => {
     const near = map.markerAt(point) ?? choices.find(p => { const s = map.toScreen(p.at); return Math.hypot(s[0] - point[0], s[1] - point[1]) < 14 && (p.from || p.rank <= map.rank); });
     choose(near ?? { at });
     const mouse = pointer === 'mouse';
-    if (mouse) hovered = point; else tapped = place.at;
+    hovered = mouse ? point : null;
+    if (!mouse) tapped = place.at;
+    tell();
     // A finger gets its answer on the map, so on a narrow screen the page stays where it is
     if (mouse || wide.matches) showPlace();
 };
@@ -208,11 +218,17 @@ function tell() {
     const d = region < 0 ? null : atlas.describe(region, year), lines = d ? [d.name, d.territory, d.how].filter(Boolean) : [];
     tip.hidden = !d;
     if (!d) return;
-    const shown = [...lines, hovered ? 'mouse' : 'finger'].join('\n');
+    const article = !hovered && placeArticle;
+    if (article) lines.unshift(article.title);
+    const shown = [...lines, hovered ? 'mouse' : 'finger', article?.url].join('\n');
     if (tip.dataset.shown !== shown) {
         tip.dataset.shown = shown;
-        tip.replaceChildren(...lines.map((line, i) => el(i ? 'div' : 'b', { textContent: line })),
-            ...hovered ? [] : [el('button', { textContent: 'All years', onclick: showPlace })]);
+        tip.replaceChildren(...lines.map((line, i) => el(i ? 'div' : 'b', { textContent: line })));
+        if (!hovered) {
+            const actions = el('div', { className: 'tip-actions' }, el('button', { textContent: 'All years', onclick: showPlace }));
+            if (article) actions.append(readingLink(article));
+            tip.append(actions);
+        }
     }
     const x = Math.min(point[0] + 14, map.w - tip.offsetWidth - 6), y = point[1] + 18 + tip.offsetHeight > map.h ? point[1] - tip.offsetHeight - 10 : point[1] + 18;
     tip.style.left = `${Math.max(6, x)}px`;

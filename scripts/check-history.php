@@ -264,17 +264,27 @@ foreach (['The family tree has no c999', 'eureka: store already belongs to', 'Re
     check(str_contains(problems(), $problem), "scripts/check-articles.php should report: $problem");
 }
 
-// An article can cover buildings that the town doesn't name, a city on the map and chapters of the novel
+article('example.md', "---\neureka: 1893/main-310\n---\n# Example\n\nOpen.\n");
+check(str_contains(problems(), '1893/main-310 already belongs'), 'A place and its building led to different articles');
+foreach (['town', '1699/kulm', '2001/kulm'] as $entry) {
+    article('example.md', "---\nborders: $entry\n---\n# Example\n\nOpen.\n");
+    check(str_contains(problems(), "Unknown borders place: $entry"), "Accepted invalid map location $entry");
+}
+
+// An article can cover individual buildings, a city on the map and chapters of the novel.
+// The town link uses the building's name at the time, even if the article has a different title.
 [$one, $two, $three] = array_map(fn($file) => basename($file, '.md'), glob('website/novel/chapter[0-9][0-9]-*.md'));
 [$first, $second] = preg_replace('/^chapter\d+-/', '', [$one, $two]);
 article('example.md', "---\neureka: 1898/market-229; 1893/market-229\nborders: 1873/warsaw\nnovel: $second; $first\n---\n# Example\n\nOpen.\n");
 check(json_decode(page('/history/index.json'), true)['example'] === ['title' => 'Example', 'summary' => 'Open.', 'kind' => 'place',
     'eureka' => ['1898/market-229', '1893/market-229'], 'borders' => 'warsaw'], 'Wrong preview of buildings and a city');
-contains('/history/example', 'href="/eureka/#1898/market-229">Example in 3D, 1898</a>', 'href="/borders/#1873/warsaw">Warsaw on the map of Europe, 1873</a>',
+contains('/history/example', 'href="/eureka/#1898/market-229">Bank of Eureka in 3D, 1898</a>', 'href="/borders/#1873/warsaw">Warsaw on the map of Europe, 1873</a>',
     "In the novel</h2><p><a href=\"/novel/$one\">", "</a> · <a href=\"/novel/$two\">");
 contains("/novel/$two", 'The history behind this chapter</h2>', '<p><a href="/history/example">Example</a></p>');
 check(!str_contains(page("/novel/$three"), 'The history behind'), 'A chapter without articles has an empty list of them');
 check(problems() === '', 'Buildings, cities and chapters should work: ' . problems());
+article('example.md', "---\neureka: 1898/market-117\n---\n# Example\n\nOpen.\n");
+contains('/history/example', 'href="/eureka/#1898/market-117">Example in 3D, 1898</a>');
 article('example.md', "---\neureka: store; 1898/nowhere; market-229\nborders: nowhere\nnovel: $first; $two\n---\n# Example\n\nOpen.\n");
 foreach (['store already belongs', 'eureka place: 1898/nowhere', 'eureka place: market-229', 'borders place: nowhere', "no chapter named $two"] as $problem) {
     check(str_contains(problems(), $problem), "scripts/check-articles.php should report: $problem");

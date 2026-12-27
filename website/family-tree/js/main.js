@@ -2,7 +2,7 @@ import {familyTree, connection, kinship, searchFamily, years} from './family.js'
 import {scene} from './scene.js';
 import {familyCard} from './card.js';
 import {relation} from './kin.js';
-import {articleOn, fill, introduce} from '../../history/links.js';
+import {articleOn, fill, readingLink} from '../../history/links.js';
 
 const $ = id => document.getElementById(id);
 const panel = $('panel'), content = $('content');
@@ -113,7 +113,7 @@ function row(p, subtext, callback, className='') {
     const b = button('',callback,'row '+className);
     const small = node('small',subtext);
     b.append(node('span',p.name),small);
-    articleOn('tree',p.id).then(article=>{ if (article) small.append(' · ',node('b','Article')); });
+    articleOn('tree',p.id).then(article=>{ if (article) small.append(' · ',node('b','Biography')); });
     return b;
 }
 function section(title) {
@@ -236,7 +236,19 @@ function profile(p,mode='family',back=false) {
     remember(p);
     if (!back) show(p,mode);
     const family = familyCard(p,{mode,onChoose:choose,onMode:look,onPoint:view.point});
-    content.append(node('h2',p.name,'person'),introduce(node('div'),'tree',p.id),family);
+    const heading = node('div',null,'profileHeading'), identity = node('div');
+    identity.append(node('h2',p.name,'person'));
+    const dates = years(p);
+    if (dates) identity.append(node('span',dates,'lifespan'));
+    heading.append(identity);
+    articleOn('tree',p.id).then(article=>{
+        if (!article) return;
+        // A chart entry can cover two accounts. Name the subject and keep their dates separate.
+        const several = p.accounts?.length > 1;
+        if (!dates && !several && article.dates) identity.append(node('span',article.dates,'lifespan'));
+        heading.append(readingLink(article,several));
+    });
+    content.append(heading,family);
     // Someone moving through the family by keyboard stays in the list.
     if (following) (family.querySelector('[aria-current]') || family.querySelector('.views button'))?.focus({preventScroll:true});
     if (p.photo) {

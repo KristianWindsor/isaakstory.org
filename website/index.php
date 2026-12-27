@@ -34,7 +34,7 @@ if (preg_match('~^/(?:eureka|borders|family-tree)/(?:data|vendor|js)/[a-z0-9.-]+
 }
 
 // Articles are only served as checked pages, never as files
-if (preg_match('~^/history/(?!(?:history\.css|search\.js|links\.js)$)~i', $uri)) {
+if (preg_match('~^/history/(?!(?:history\.css|search\.js|links\.(?:js|css))$)~i', $uri)) {
     require __DIR__ . '/lib/history-pages.php';
     serveHistory($uri);
     exit;
