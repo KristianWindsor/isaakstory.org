@@ -160,7 +160,7 @@ if ($chapter !== null) {
     $pageTitle = 'Map Gallery | IsaakStory.org';
 }
 
-// The homepage shows the encyclopedia once it has articles
+// The homepage lists a few of the encyclopedia's articles
 $articleTitles = [];
 if ($pageType === 'home') {
     require_once __DIR__ . '/lib/history.php';
@@ -247,7 +247,6 @@ if ($contentFile !== null) {
                     and see how they are connected.</p>
             </div>
         </section>
-<?php if ($articleTitles): ?>
         <section class="entry">
             <ul class="titles" aria-label="Some of the articles">
             <?php foreach (array_slice($articleTitles, 0, 5) as $title): ?>
@@ -259,7 +258,6 @@ if ($contentFile !== null) {
                 <p>Look up the people, places and events behind the family’s story.</p>
             </div>
         </section>
-<?php endif; ?>
         <section class="entry">
             <figure>
                 <img src="/home/novel.webp" width="960" height="720" loading="lazy"

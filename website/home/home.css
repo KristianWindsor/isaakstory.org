@@ -60,8 +60,7 @@
 .titles {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: repeat(5, 1fr);
-    align-items: center;
+    align-content: space-evenly;
     aspect-ratio: 4 / 3;
     padding: .8rem 1.8rem;
     background: #f1ebe0;

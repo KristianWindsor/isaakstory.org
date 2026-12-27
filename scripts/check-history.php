@@ -1,20 +1,12 @@
 <?php
 // Test the encyclopedia with invented articles, in a temporary copy of the site.
-// To look at them in a browser: php scripts/check-history.php serve [port]
+// That way the tests cover every feature and don't depend on what the real articles say.
 chdir(dirname(__DIR__));
 
 $site = exampleSite();
 register_shutdown_function(function () use ($site) {
     exec('rm -rf ' . escapeshellarg(dirname($site))); // Doesn't follow the links to the real site
 });
-if (($argv[1] ?? '') === 'serve') {
-    pcntl_async_signals(true);
-    pcntl_signal(SIGINT, fn() => exit);
-    $port = (int) ($argv[2] ?? 8001);
-    echo "Open http://localhost:$port/history/ and press Ctrl+C to stop\n";
-    passthru("php -S localhost:$port -t " . escapeshellarg($site) . ' ' . escapeshellarg("$site/index.php"));
-    exit;
-}
 
 function exampleSite(): string
 {
@@ -33,9 +25,6 @@ function exampleSite(): string
         copy($file, $site . substr($file, strlen('website')));
     }
     file_put_contents("$site/family-tree/js/main.js", "// A tree without links to people\n");
-    foreach (glob('scripts/history-examples/*.md') as $file) {
-        copy($file, "$site/history/" . basename($file));
-    }
     return $site;
 }
 
@@ -50,6 +39,51 @@ function article(string $name, ?string $text): void
 {
     global $site;
     $text === null ? unlink("$site/history/$name") : file_put_contents("$site/history/$name", $text);
+}
+
+$photo = '![A view](../img/photos/1892-eureka-wheat-market.jpg)';
+$examples = [
+    'anna-muster-1850' => <<<MD
+        ---
+        kind: person
+        aliases: Anna Beispiel; Änne Mustar
+        dates: 1850–c. 1921
+        facts:
+          Occupation: Shopkeeper in [Musterdorf](musterdorf.md)[^register]
+        ---
+        # Anna Muster
+
+        Anna Muster (1850–c. 1921) ran the [Muster & Beispiel store](muster-beispiel-store.md) in [Musterdorf](musterdorf.md) with her cousin [Otto](otto-muster-1848.md).[^register]
+
+        $photo
+
+        *The wheat market. Museum.*
+
+        ## Early life
+
+        She sailed on the [*Beispiel*](ss-beispiel.md).[^letter]
+
+        ## The store
+
+        See [its opening](muster-beispiel-store.md#opening-day). She sold lamp oil.
+
+        ## Later years
+
+        She sold her share to [another Anna Muster](anna-muster-1881.md).
+
+        ## References
+
+        [^register]: Parish register, 1850.
+        [^letter]: Letter of 1884. See [the example dossier](../../research/templates/dossier-example.md).
+        MD,
+    'anna-muster-1881' => "---\nkind: person\ndates: 1881–1950\n---\n# Anna Muster\n\nAnna Muster (1881–1950) was the niece of [the shopkeeper](anna-muster-1850.md).\n",
+    'muster-beispiel-store' => "---\nkind: business\neureka: 1893/store\n---\n# Muster & Beispiel\n\nMuster & Beispiel was a store opened by [Anna Muster](anna-muster-1850.md) [1].\n\n"
+        . "## Opening day\n\nThe first customer bought a nail [2].\n\n## References\n\n1. Trade directory.\n2. Day book.\n",
+    'musterdorf' => "# Musterdorf\n\nMusterdorf is a village with a mill.\n",
+    'ss-beispiel' => "---\nkind: ship\n---\n# SS *Beispiel*\n\nThe *Beispiel* was a steamship.\n",
+];
+foreach ($examples as $slug => $text) {
+    article("$slug.md", $text);
 }
 
 $log = "$site/../server.log";
@@ -98,28 +132,27 @@ function problems(): string
 contains('/history/', 'href="/history/anna-muster-1850">Anna Muster</a> <span class="dates">1850–c. 1921</span>',
     'href="/history/ss-beispiel">SS <em>Beispiel</em></a>', '<h2 id="ship">Ships</h2>', '<h2 id="more">More articles</h2>');
 check(get('/history')[0] === 301, '/history should redirect to /history/');
-contains('/', 'href="/history/"');
+contains('/', 'href="/history/"', '<li>Musterdorf</li>');
 
 // The lookup that other pages read
 $index = json_decode(page('/history/index.json'), true, 512, JSON_THROW_ON_ERROR);
 check(count($index) === 5 && $index['musterdorf'] === ['title' => 'Musterdorf',
-    'summary' => 'Musterdorf is an invented village with a mill, a pond and more storks than people.'], 'Wrong preview of Musterdorf');
-check($index['anna-muster-1850']['summary'] === 'Anna Muster (1850–c. 1921) was an invented shopkeeper from Musterdorf who exists to test this '
-    . 'encyclopedia. She ran the Muster & Beispiel store with her cousin Otto and never threw away a receipt.', 'The summary isn’t plain text');
+    'summary' => 'Musterdorf is a village with a mill.'], 'Wrong preview of Musterdorf');
+check($index['anna-muster-1850']['summary'] === 'Anna Muster (1850–c. 1921) ran the Muster & Beispiel store in Musterdorf with her cousin Otto.', 'The summary isn’t plain text');
 check($index['muster-beispiel-store']['eureka'] === 'store' && $index['ss-beispiel']['title'] === 'SS Beispiel', 'Wrong preview details');
 
 // A long article: links, a dropped link, a caption, citations and facts
 contains('/history/anna-muster-1850', '<title>Anna Muster (1850–c. 1921) | IsaakStory.org</title>',
     '<link rel="canonical" href="https://isaakstory.org/history/anna-muster-1850">',
     'Other articles with this name: <a href="/history/anna-muster-1881">Anna Muster (1881–1950)</a>',
-    'her cousin Otto and never', '<a href="/history/muster-beispiel-store">Muster &amp; Beispiel store</a>',
-    '<figcaption><em>A real photograph', '<h2 id="early-life">', '<a href="#early-life">Early life</a>',
-    '<sup id="cite-1"><a href="#ref-1" aria-label="Reference 1">[1]</a></sup>', '<li id="ref-2">Example letter',
+    'her cousin Otto.<sup', '<a href="/history/muster-beispiel-store">Muster &amp; Beispiel store</a>',
+    '<figcaption><em>The wheat market. Museum.</em></figcaption>', '<h2 id="early-life">', '<a href="#early-life">Early life</a>',
+    '<sup id="cite-1"><a href="#ref-1" aria-label="Reference 1">[1]</a></sup>', '<li id="ref-2">Letter of 1884',
     'href="https://github.com/KristianWindsor/isaakstory.org/blob/main/research/templates/dossier-example.md"',
-    '<dt>Occupation</dt><dd>Shopkeeper</dd>', '<dd>Anna Beispiel, Änne Mustar</dd>');
+    '<dt>Occupation</dt><dd>Shopkeeper in <a href="/history/musterdorf">Musterdorf</a><sup', '<dd>Anna Beispiel, Änne Mustar</dd>');
 // A short one, with a numbered list of references and a way into the town
-check($index['muster-beispiel-store']['summary'] === 'Muster & Beispiel was an invented hardware store, opened in 1884 by Anna Muster.', 'A citation left a space');
-contains('/history/muster-beispiel-store', 'Anna Muster</a><sup', '<a href="#ref-2" aria-label="Reference 2">[2]</a>', '<li id="ref-1">Example trade directory',
+check($index['muster-beispiel-store']['summary'] === 'Muster & Beispiel was a store opened by Anna Muster.', 'A citation left a space');
+contains('/history/muster-beispiel-store', 'Anna Muster</a><sup', '<a href="#ref-2" aria-label="Reference 2">[2]</a>', '<li id="ref-1">Trade directory',
     'href="/eureka/#1893/store"', 'Mentioned in</h2><p><a href="/history/anna-muster-1850">Anna Muster (1850–c. 1921)</a>');
 check(!str_contains(page('/history/musterdorf'), '<dl'), 'An article without facts has an empty list of them');
 
@@ -252,11 +285,6 @@ $start = microtime(true);
 contains('/history/', 'href="#person-Q">Q</a>', '<h3 id="person-Q">Q</h3>', 'class="articles brief"');
 $seconds = microtime(true) - $start;
 check($seconds < 2, sprintf('The index of 300 articles took %.1f s', $seconds));
-
-// With none, nothing links to the encyclopedia
-array_map('unlink', glob("$site/history/*.md"));
-check(!str_contains(page('/'), '/history/') && page('/history/index.json') === '{}', 'The empty encyclopedia should be hidden');
-page('/history/');
 
 check(!preg_match('/PHP (Warning|Deprecated|Notice|Fatal|Parse)/', file_get_contents($log), $error), 'PHP errors: ' . file_get_contents($log));
 printf("Encyclopedia pages, search, previews and boundaries checked. The index of 300 articles took %d ms\n", $seconds * 1000);

@@ -4,7 +4,7 @@ Run `php -S localhost:8000 -t website website/index.php` and open [the homepage]
 
 Each entry has a picture, a link and a sentence or two. The link’s clickable area covers the whole entry, so give each entry only one.
 
-- The encyclopedia appears once it has a [published article](history.md). Its picture is a list of the first five titles.
+- The encyclopedia’s picture is a list of its first five [articles](history.md).
 - The Map Gallery link goes away when `website/img/map-gallery.md` is removed.
 
 ## Replace a picture

@@ -60,7 +60,7 @@ The filename is permanent. Keep it when a birth year is revised, and change `dat
 
 Run `php scripts/check-articles.php`. It reports broken links and citations, missing pictures, alt text or captions, and unknown or shared records. It doesn't contact other websites. A file that isn't a complete article, for example one without a title or with an unknown key, never appears on the site. The check explains why.
 
-[Invented examples](../scripts/history-examples/) show a long article, a short one, namesakes and a ship. To browse them, run `php scripts/check-history.php serve`.
+To read it, run `php -S localhost:8000 -t website website/index.php` and open `localhost:8000/history/`. [Gottlieb Isaak](../website/history/gottlieb-isaak-1834.md) shows most of the format in use.
 
 ## Show previews elsewhere
 

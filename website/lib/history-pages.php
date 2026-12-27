@@ -17,7 +17,7 @@ function serveHistory(string $uri): void
     }
     if ($uri === '/history/index.json') {
         header('Content-Type: application/json');
-        echo json_encode(historyPreviews(), JSON_FORCE_OBJECT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
+        echo json_encode(historyPreviews(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
         return;
     }
 
@@ -95,10 +95,6 @@ function historyIndex(string $query): void
     <p>The people, places and events of the Isaak family’s journey from Prussia to the Dakotas.
         These articles follow the historical record. <a href="/novel/">The novel</a> imagines the scenes in between.</p>
 <?php
-    if (!historyArticles()) {
-        echo "    <p>No articles have been published yet.</p>\n";
-        return;
-    }
     historySearchForm($query);
     [$named, $mentions] = historySearch($query);
     echo '    <p id="found" role="status">';
