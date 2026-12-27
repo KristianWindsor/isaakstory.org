@@ -1,6 +1,7 @@
 ---
 tree: c117r
 aliases: Louise Isaak; Louisa Strimske; Elisabeth Stremsky; Anna Louisa Striemske; Anna Elisabeth Isaak
+novel: kolonne; the-capping; give-us-this-day; the-same-stars; the-locked-wells; the-quiet-son
 facts:
   Born: April 10, 1799 · Poland
   Died: June 12, 1882 · Kulm, Bessarabia

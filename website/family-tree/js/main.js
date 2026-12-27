@@ -2,13 +2,13 @@ import {familyTree, connection, kinship, searchFamily, years} from './family.js'
 import {scene} from './scene.js';
 import {familyCard} from './card.js';
 import {relation} from './kin.js';
+import {articleOn, fill, readingLink} from '../../history/links.js';
 
 const $ = id => document.getElementById(id);
 const panel = $('panel'), content = $('content');
 const compact = matchMedia('(max-width: 700px)');
 let tree, view, first, current, lastGeneration, history = [], rotating = false;
 let sectionView, sectorView;
-const articles = fetch('/history/index.json').then(r=>r.ok ? r.json() : {}).catch(()=>({}));
 
 function onTurn(sector,scope) {
     if (sectionView===scope && sectorView===sector) return;
@@ -111,7 +111,9 @@ function context(p) {
 }
 function row(p, subtext, callback, className='') {
     const b = button('',callback,'row '+className);
-    b.append(node('span',p.name),node('small',subtext));
+    const small = node('small',subtext);
+    b.append(node('span',p.name),small);
+    articleOn('tree',p.id).then(article=>{ if (article) small.append(' · ',node('b','Biography')); });
     return b;
 }
 function section(title) {
@@ -234,15 +236,19 @@ function profile(p,mode='family',back=false) {
     remember(p);
     if (!back) show(p,mode);
     const family = familyCard(p,{mode,onChoose:choose,onMode:look,onPoint:view.point});
-    const article = node('div');
-    content.append(node('h2',p.name,'person'),article,family);
-    articles.then(all=>{
-        const [slug,{title}={}] = Object.entries(all).find(([,a])=>a.tree===p.id) || [];
-        if (!slug) return;
-        const a = node('a','Read the article on '+title);
-        a.href = '/history/'+slug;
-        article.append(a);
+    const heading = node('div',null,'profileHeading'), identity = node('div');
+    identity.append(node('h2',p.name,'person'));
+    const dates = years(p);
+    if (dates) identity.append(node('span',dates,'lifespan'));
+    heading.append(identity);
+    articleOn('tree',p.id).then(article=>{
+        if (!article) return;
+        // A chart entry can cover two accounts. Name the subject and keep their dates separate.
+        const several = p.accounts?.length > 1;
+        if (!dates && !several && article.dates) identity.append(node('span',article.dates,'lifespan'));
+        heading.append(readingLink(article,several));
     });
+    content.append(heading,family);
     // Someone moving through the family by keyboard stays in the list.
     if (following) (family.querySelector('[aria-current]') || family.querySelector('.views button'))?.focus({preventScroll:true});
     if (p.photo) {
@@ -258,16 +264,16 @@ function profile(p,mode='family',back=false) {
     for (const [title,date,place] of [['Born',p.born,p.birthplace],['Died',p.died,p.deathplace]]) {
         if (date || place) {
             const fact = node('div',null,'fact');
-            fact.append(node('span',title),node('div',[date,place].filter(Boolean).join(' · ')));
+            fact.append(node('span',title),fill(node('div'),[date,place].filter(Boolean).join(' · '),{place:true}));
             content.append(fact);
         }
     }
-    if (p.bio) content.append(node('p',p.bio));
-    if (p.note) content.append(node('p',p.note,'note'));
+    if (p.bio) content.append(fill(node('p'),p.bio));
+    if (p.note) content.append(fill(node('p',null,'note'),p.note));
     for (const account of p.accounts || []) {
         section(account.name);
-        content.append(node('p',[account.born,account.birthplace].join(' · ')));
-        if (account.died) content.append(node('p','Died '+account.died+' · '+account.deathplace));
+        content.append(fill(node('p'),[account.born,account.birthplace].join(' · '),{place:true}));
+        if (account.died) content.append(fill(node('p'),'Died '+account.died+' · '+account.deathplace,{place:true}));
         content.append(node('p',account.detail));
     }
     if (p.mark) content.append(node('p','The chart marks generation '+p.mark+'. Following the connecting lines gives generation '+p.generation+'.','note'));
@@ -358,9 +364,8 @@ function guide() {
         node('p','The chart and its handwritten additions supply the branches. A solid link can still rest on the chart alone. Profiles distinguish these links from those supported by other records. A question mark flags an uncertain reading or date.'),
         link('Read the source comparisons','https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/topics/isaak-family-tree.md'));
     section('The place');
-    content.append(node('p','The tree stands on the hill of Zion Lutheran Cemetery, just south of Eureka, South Dakota, where David and Gottlieb Isaak are buried. The opening view looks north-northeast, toward Eureka.'),
-        node('p','The hills and lakes follow aerial surveys. The town, roads, fields and the cemetery’s stones and evergreens are left out, as if nobody had settled here yet. The ground also slopes away on every side, more than in life, so that the names stand against the sky. The sky, the grass and the tree are imagined.','note'),
-        link('Read about the cemetery','/history/zion-lutheran-cemetery-eureka'));
+    content.append(fill(node('p'),'The tree stands on the hill of [Zion Lutheran Cemetery](/history/zion-lutheran-cemetery-eureka), just south of Eureka, South Dakota, where David and Gottlieb Isaak are buried. The opening view looks north-northeast, toward Eureka.'),
+        node('p','The hills and lakes follow aerial surveys. The town, roads, fields and the cemetery’s stones and evergreens are left out, as if nobody had settled here yet. The ground also slopes away on every side, more than in life, so that the names stand against the sky. The sky, the grass and the tree are imagined.','note'));
     section('Who is shown');
     content.append(node('p','This tree ends with Allegra’s generation. To protect relatives’ privacy, some branches end earlier. People born after 1929 appear only when there is evidence of their death. Recent entries with no reliable date are also omitted.'));
 }

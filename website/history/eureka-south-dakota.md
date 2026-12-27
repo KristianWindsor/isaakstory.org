@@ -1,6 +1,7 @@
 ---
 kind: place
 eureka: town
+novel: the-hardware-store; the-golden-wedding; the-beloved-journeys; the-corporal; the-childrens-hour; tante-frieda; apparel-art
 facts:
   Founded: 1887
   Incorporated: 1892

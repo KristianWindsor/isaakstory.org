@@ -2,6 +2,7 @@
 kind: person
 dates: c. 1772–1820
 aliases: Friedrich Wilhelm Schnabel; Фридрих Шнабель
+novel: kolonne; the-capping
 facts:
   Parish: Tarutino, Bessarabia
   Died: October 1820, probably at Tarutino

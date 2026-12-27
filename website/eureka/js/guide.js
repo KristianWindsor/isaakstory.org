@@ -2,6 +2,7 @@
 // even when there is no building to attach it to in this particular edition.
 import { bounds, Frame, gridAngle, inside } from './kit.js';
 import { sheetAt } from './atlas.js';
+import { articleOn, fill, plain, readingLink, titlesById } from '../../history/links.js';
 
 export const $ = id => document.getElementById(id);
 export function node(tag, text, className) {
@@ -23,10 +24,11 @@ export function link(text, href) {
   a.rel = 'noopener';
   return a;
 }
-const p = text => node('p', text);
+const p = text => fill(node('p'), text);
 const note = text => node('p', text, 'note');
 const warning = text => node('p', text, 'note caution');
 const section = text => node('h3', text);
+const townTitles = titlesById('eureka');
 export const repo = 'https://github.com/KristianWindsor/isaakstory.org/blob/main/';
 const normalize = str => str.toLowerCase().replace(/[^a-z0-9½]+/g, ' ').trim();
 const titleCase = str => str[0].toUpperCase() + str.slice(1);
@@ -173,8 +175,9 @@ export class Guide {
     bar.id = 'searchbar';
     bar.append(field);
     this.content.append(bar, results);
+    let titles = new Map();
     const search = () => {
-      const terms = normalize(field.value).split(' ').filter(Boolean);
+      const query = normalize(field.value), terms = query.split(' ').filter(Boolean);
       const matches = text => {
         const normalized = normalize(text);
         return terms.every(word => normalized.includes(word));
@@ -187,8 +190,8 @@ export class Guide {
       };
       for (const kind of ['family', 'town']) {
         const group = this.list.filter(({ place, pin, building }) =>
-          place.kind === kind && matches([place.title, place.pin, pin, place.where, place.today, building?.address,
-            building?.use, ...place.story].join(' ')));
+          place.kind === kind && matches(plain([place.title, place.pin, pin, place.where, place.today, building?.address,
+            building?.use, building?.name, titles.get(place.id), titles.get(this.year + '/' + building?.id), ...place.story].join(' '))));
         if (group.length) results.append(section(kind === 'family' ? 'Isaak family' : 'Around town'));
         for (const t of group) {
           const { place, building, present } = t;
@@ -199,12 +202,19 @@ export class Guide {
         }
       }
       if (terms.length) {
+        const title = b => titles.get(this.year + '/' + b.id);
+        const description = b => [b.name, b.use, b.address, b.kind].join(' ');
         const records = this.survey.buildings.filter(b =>
-          !this.known.has(b) && matches([b.use, b.address, b.kind].join(' ')));
+          !this.known.has(b) && matches([description(b), title(b)].join(' ')));
+        // “Bank of Eureka” is also part of “First National Bank of Eureka”. Prefer the period name.
+        const exact = b => normalize(b.name || b.use) === query;
+        records.sort((a, b) => exact(b) - exact(a));
         if (records.length) results.append(section(this.year + ' survey · ' + records.length + ' matches'));
         for (const b of records) {
           const sheet = sheetAt(this.survey, b.spot.x, b.spot.z);
-          add(this.forBuilding(b), b.use, b.address || (sheet && !this.measured ? 'Sheet ' + sheet : this.info.label));
+          const address = b.address || (sheet && !this.measured ? 'Sheet ' + sheet : this.info.label);
+          const related = !matches(description(b)) && title(b);
+          add(this.forBuilding(b), b.name || b.use, related ? address + ' · ' + related : address);
         }
       }
       if (!results.children.length) results.append(note('No match. Try a surname, a number, “hotel” or “' + (this.measured ? 'church' : 'Pfeffer') + '”.'));
@@ -214,6 +224,11 @@ export class Guide {
     field.onkeydown = e => { if (e.key === 'Enter') results.querySelector('button')?.click(); };
     search();
     field.focus({ preventScroll: true });
+    // A slow or missing encyclopedia mustn't delay the ordinary place search.
+    townTitles.then(index => {
+      titles = index;
+      if (field.isConnected && field.value) search();
+    });
   }
 
   show(target) {
@@ -221,12 +236,24 @@ export class Guide {
     const d = this.content, { year, measured } = this;
     const sheet = measured ? null : sheetAt(this.survey, spot.x, spot.z);
     const inside = covered(this.survey, spot.x, spot.z);
-    this.open('place', place?.title || b.use);
+    this.open('place', place?.title || b.name || b.use);
     if (place?.certainty) d.append(node('p', titleCase(place.certainty) + ' family connection to this site', 'byline'));
     const now = place?.today && titleCase(place.today);
     if (place?.where) d.append(note(measured && now || place.where));
+    const links = node('div', '', 'place-links');
+    d.append(links);
+    articleOn('eureka', place?.id, year + '/' + b?.id).then(article => {
+      if (!article) return;
+      // A house may lead to a resident. A modern business may lead to an earlier occupant.
+      const named = article.kind === 'person' || (!place && !b.name && b.use !== article.title);
+      links.prepend(readingLink(article, named));
+    });
     const views = this.photos.filter(v => (place && v.place === place.id) || (b && v.building === b.id));
-    for (const view of views) d.append(button(views.length > 1 ? 'Compare: ' + view.title : 'Compare with a photograph', () => this.album.open(view), 'inline'));
+    for (const view of views) {
+      const compare = button(views.length > 1 ? 'Compare: ' + view.title : 'Compare photo', () => this.album.open(view), 'inline');
+      if (views.length === 1) compare.prepend($('photos').querySelector('svg').cloneNode(true));
+      links.append(compare);
+    }
     if (sheet === 1 && year === 1921 && !b?.read_through_1939_patch && !b?.revised_inset) {
       d.append(warning('Parts of this sheet show corrections dated June 1939.'));
     }
@@ -254,7 +281,7 @@ export class Guide {
         a.append(img);
         fig.append(a, node('figcaption', photo.caption + ' · ' + photo.credit));
         const match = this.photos.find(v => v.src === photo.src);
-        if (match && match !== view) fig.append(button('Compare this view', () => this.album.open(match), 'inline'));
+        if (match && !views.includes(match)) fig.append(button('Compare this view', () => this.album.open(match), 'inline'));
         d.append(fig);
       }
       for (const text of place.story.slice(1)) d.append(p(text));
@@ -262,7 +289,7 @@ export class Guide {
     }
     if (b) {
       d.append(section(measured ? 'Measured from the air' : 'Sanborn map' + (sheet ? ' · Sheet ' + sheet : '')));
-      if (place || b.address) d.append(p([b.address, place && b.use].filter(Boolean).join(' · ')));
+      if (place || b.name || b.address) d.append(p([b.address, (place || b.name) && b.use].filter(Boolean).join(' · ')));
       d.append(plan(b, measured));
       const [old] = b.match_1921 || [];
       if (old && !place) {
@@ -317,7 +344,9 @@ export class Guide {
   overview() {
     const { info, survey, measured } = this;
     this.open('overview', info.headline);
-    this.content.append(p(info.text), note(info.people), note(measured
+    const more = node('div', '', 'place-links');
+    articleOn('eureka', 'town').then(article => { if (article) more.append(readingLink(article, true)); });
+    this.content.append(p(info.text), more, note(info.people), note(measured
       ? count(survey.buildings.length) + ' buildings and ' + count(survey.trees.length) + ' trees, measured from the air.'
       : survey.buildings.length + ' building records traced across ' + new Set(survey.sheets.map(s => s.sheet)).size +
         ' sheets. Survey limits and building groupings vary by year.'),
@@ -344,7 +373,7 @@ export class Guide {
       p('Sanborn surveyors recorded fire risks. Their maps give outlines, storeys, materials and some heights. A circle on a roof can mean slate or tin. County plats set the street grid. Main Street is 100 feet wide, Second Street 66.'),
       p('Dark labels mark family connections. Deeds can establish ownership. Identifying a home also takes census and family evidence. A question mark means the connection is uncertain.'),
       p('The town of 2026 was measured from the air. A federal laser survey of April 2022 gives the outlines, heights and roof shapes of the buildings, the trees and the ground. An aerial photograph taken on July 14, 2025 gives the pavement, its painted lines and most of the colors. Satellite pictures and the city council’s minutes show what changed up to December 2026. Business names come from the city’s website and other records.'),
-      note('To share a named place, open its panel and copy the address from your browser. The link includes the survey year.'),
+      note('To share a place or building, open its panel and copy the address from your browser. The link includes the survey year.'),
       p('The older years use modern, smoothed terrain from USGS elevation data via Terrain Tiles. Their crop patterns, trees, weather, people and traffic are imagined. Most of their paint, windows and roof shapes are estimates. In 2026 the people, the cars and most walls, paint, doors, windows and signs are imagined.'));
     this.sourcesFor(['maps', 'plats', 'deeds', 'dossier']);
   }

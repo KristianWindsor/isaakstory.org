@@ -4,7 +4,9 @@ Run `php -S localhost:8000 -t website website/index.php` and open [the town](htt
 
 ## Change a place
 
-Visitors can bookmark a named place by year, for example [the store in October 1898](http://localhost:8000/eureka/#1898/store). Keep place IDs stable when editing a title.
+Visitors can bookmark a named place by year, for example [the store in October 1898](http://localhost:8000/eureka/#1898/store). Any other building goes by its ID in that survey, like [the Bank of Eureka](http://localhost:8000/eureka/#1898/market-229). Keep place IDs stable when editing a title. [Encyclopedia articles](history.md) name both kinds of ID under `eureka`, and the panel then links to the article. The stories, captions and tour can [link to articles](history.md#links-from-the-rest-of-the-site) too.
+
+Find searches the published article titles as well as the places and the current survey. For a building without a place entry, give it a `name` in the survey file only when the records support that name for that year. Keep the surveyor’s `use` in the map details. In [1898](../website/eureka/data/1898.json), for example, both 201 and 229 Market say “Bank”. Their names were German Bank and Bank of Eureka. The [German Bank’s article](../website/history/first-national-bank-eureka.md) uses its later name.
 
 The editable files are in [website/eureka/data](../website/eureka/data/). To change a house, locate its entry in `places.json` and follow the year’s building ID into the survey file. For example, in October 1898 Gottlieb’s lot is linked to `pfeffer-408` on sheet 2. November 1893 has no such link. Keep that gap unless you find evidence for it.
 
