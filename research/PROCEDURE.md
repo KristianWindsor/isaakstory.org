@@ -17,6 +17,8 @@ A **dossier** is the working memory for a subject. A researcher starting with a 
 
 Follow the requested scope. An explicit research assignment counts even when phrased as a question. A simple lookup stays read-only even if it takes some searching. Honor narrower instructions such as “just tell me” or “local only.” Draft or revise the novel only when asked.
 
+Leave the encyclopedia alone unless the assignment includes it. Then [choose what merits publication](../docs/history.md#choosing-a-subject). Improving an existing article may be enough.
+
 ## 2. Pick up existing work
 
 1. **Find the subject.** Look for work in progress in open PRs and, read-only, in the original checkout. Search dossier titles, aliases, places, dates, headings and linked subjects using historical spellings. If there are no dossiers yet, start with the sources. Avoid duplicating work already in review.
