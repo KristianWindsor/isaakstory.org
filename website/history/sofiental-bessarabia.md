@@ -14,7 +14,7 @@ Sofiental, also spelled Sophiental, was a village of German tenant farmers near 
 
 ![Map of the Dniester estuary with Akkerman on its west bank, the Black Sea coast and the German colonies near Odessa](../img/maps/1855-akkerman-odessa-colonies.jpg)
 
-*Akkerman, the Dniester estuary and the German colonies near Odessa in 1855, a few years before Sofiental was settled. The village lies southwest of Akkerman. Most of its tenants came from Großliebental, Alexanderhilf and Neuburg, on the right. [David Rumsey Map Collection](https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~301168~90071672), Stanford Libraries.*
+*Akkerman, the Dniester estuary and the German colonies near Odessa in 1855, a few years before Sofiental was settled. The village lies southwest of Akkerman. Most of its tenants came from Großliebental, Alexanderhilf and Neuburg, on the right. [David Rumsey Map Collection](https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~301168~90071672), Stanford Libraries, CC BY-NC-SA 3.0.*
 
 ## Origins
 

@@ -14,7 +14,7 @@ Kulm was a German Lutheran farming colony in southern Bessarabia, then part of t
 
 ![Map of the German colonies in Bessarabia, with a block of villages outlined in red along the Kogilnik river](../img/maps/1855-bessarabia-german-colonies.jpg)
 
-*The German colonies of Bessarabia in 1855. Kulm lies just south of Leipzig, near the upper left of the red outline. [David Rumsey Map Collection](https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~301168~90071672), Stanford Libraries.*
+*The German colonies of Bessarabia in 1855. Kulm lies just south of Leipzig, near the upper left of the red outline. [David Rumsey Map Collection](https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~301168~90071672), Stanford Libraries, CC BY-NC-SA 3.0.*
 
 ## Founding
 
