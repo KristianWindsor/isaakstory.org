@@ -145,14 +145,10 @@ export class Viewfinder {
       this.apply(this.from);
       this.freeze();
     }
-    this.view = this.move = null;
+    this.view = null;
     this.atlas.style.visibility = '';
-    if (!c.map) {
-      if (path) {
-        this.move = { from: this.from, to, ease: glide, ...path };
-        this.apply(this.advance(this.move, 0));
-      }
-    }
+    this.move = path ? { from: this.from, to, ease: glide, ...path } : null;
+    if (path) this.apply(this.advance(this.move, 0));
     this.reveal(this.move ? this.move.dissolve ?? .24 : this.controls.still ? .2 : .45);
     if (!this.move) this.finish();
   }
@@ -195,7 +191,7 @@ export class Viewfinder {
    * One flight all the way, for the guided tour: up over the roofs, turning as
    * it goes, and down again. The camera only ever moves through the live town.
    * Whatever has to fade, such as a photograph or the last survey, does so
-   * before it sets off.
+   * before it sets off: update() waits for that.
    */
   flight(a, b, views) {
     if (this.controls.still) return null;
@@ -214,10 +210,11 @@ export class Viewfinder {
       bend.y += 2 * (rise + more);
       if (this.open(a.p, bend, b.p, views)) {
         // From afar nobody sees the people of a photograph come and go, so let them change halfway there.
-        const swap = !aged && (!!before || far > NEAR);
+        // Nearby they change under the fade, or on landing if the camera is moving already.
+        const swap = aged ? 0 : far > NEAR ? .5 : before ? 1 : 0;
         if (swap && this.plain) this.uncover();
         const dissolve = aged ? .6 : this.cover ? .3 : 0;
-        return { from: a, bend, seconds, ease: sway, t: -dissolve / seconds, dissolve, swap, set: this.set,
+        return { from: a, bend, seconds, ease: sway, dissolve, swap, set: this.set,
           tour: true, dip: Math.min(.22, 1.2 * (rise + more) / Math.max(far, 1)), lit: this.lit, before, rate: before?.rate };
       }
     }
@@ -251,12 +248,12 @@ export class Viewfinder {
   /** Note where the camera is and keep the present frame on the screen, photograph included, while the town changes behind it. */
   hold() {
     if (!this.renderer) return;
-    const { move } = this, flying = this.touring && move?.tour && move.t > 0 && !move.brake;
+    const { move } = this, flying = this.touring && move?.tour && !this.resting;
     this.from = this.last || this.own();
+    this.passing = flying ? move : null; // caught in mid-flight
+    this.set = this.cast;
     if (!this.held) {
       this.was = this.town;
-      this.passing = flying ? move : null; // caught in mid-flight
-      this.set = this.cast;
       this.plain = !this.cover && !this.view; // no photograph on the screen, nor another frame
     }
     this.held = true;
@@ -336,17 +333,20 @@ export class Viewfinder {
       c.update(0);
     }
     if (move) {
+      // The tour's camera never moves under an old frame.
+      const step = move.tour && this.cover ? 0 : dt;
       // Taking hold of the town brings a long flight in sooner.
       if (move.tour && (c.touches.size || c.keys.size)) move.rush = true;
-      move.rate = lerp(move.rate ?? 1, move.brake ? 0 : move.rush && move.t > 0 ? 3 : 1, 1 - Math.exp(-dt * 6));
+      move.rate = lerp(move.rate ?? 1, move.brake ? 0 : move.rush ? 3 : 1, 1 - Math.exp(-step * 6));
       move.to = this.view ? this.pose(this.view) : this.own();
-      this.apply(this.advance(move, dt * move.rate));
+      this.apply(this.advance(move, step * move.rate));
+      if (!this.view && move.swap === .5 && move.t >= .5) this.operator = null;
       if (move.t === 1) {
         if (this.view) this.move = null;
-        else if (move.swap) this.finish();
+        else if (!this.operator) this.finish();
         else {
           // The photographer comes back once the camera is out of the way.
-          this.hold();
+          this.freeze();
           this.finish();
           this.reveal(.24);
         }
@@ -367,7 +367,7 @@ export class Viewfinder {
   /** The camera a moment further along a move. */
   advance(move, dt) {
     move.t = Math.min(1, (move.t || 0) + dt / move.seconds);
-    const { from: a, to: b, bend, before } = move, s = move.ease(Math.max(0, move.t)), pose = mix(a, b, s);
+    const { from: a, to: b, bend, before } = move, s = move.ease(move.t), pose = mix(a, b, s);
     along(pose.p, a.p, bend, b.p, s);
     if (!move.tour) return pose;
     // Turn like someone looking round, level and never head over heels, and look down a little from the top.
@@ -393,22 +393,32 @@ export class Viewfinder {
     const rest = view ? { x: view.position[0], z: view.position[1], reach: 500 } : controls.focus();
     if (!move?.tour) return this.lit = rest;
     const { x: tip, y: heading } = facing(last.q), high = last.p.y - this.terrain.height(last.p.x, last.p.z);
-    const now = controls.focus({ high, tip, heading, walking: high < 10 }), s = Math.max(0, move.t);
+    const now = controls.focus({ high, tip, heading, walking: high < 10 }), s = move.t;
     const [a, b, t] = s < .5 && move.lit ? [move.lit, now, smooth(0, .5, s)] : [now, rest, smooth(.5, 1, s)];
     return this.lit = { x: lerp(a.x, b.x, t), z: lerp(a.z, b.z, t), reach: lerp(a.reach, b.reach, t) };
   }
 
-  /** Slow a flight to a stop in the air, or let it carry on. */
-  brake(on = true) {
-    if (this.move) this.move.brake = on;
+  /** Is the camera standing still? */
+  get resting() {
+    const { move } = this;
+    return !move || !!this.cover || move.rate < .02 || !move.t && !move.before;
   }
 
-  get resting() { return !this.move || this.move.brake && (this.move.rate < .02 || this.move.t <= 0); }
+  /** Bring a flight of the tour to rest in the air, as long as that is `wanted`. Then it carries on. */
+  async rest(wanted) {
+    while (this.move?.tour && !this.resting && wanted()) {
+      this.move.brake = true;
+      await new Promise(requestAnimationFrame);
+    }
+    if (!this.move?.tour) return;
+    this.move.brake = false;
+    if (wanted()) this.fresh = true; // the new town will stall the next frame
+  }
 
-  /** The photograph whose people are in the street just now, if any. */
+  /** The photograph whose people are in the street just now, if any, and the photographer out of the way. */
   get cast() {
-    const { move } = this;
-    return move?.swap && move.t < .5 ? move.set : this.view;
+    const { move, view, operator } = this;
+    return move?.t < move?.swap ? move.set : { view, operator };
   }
 
   /**
@@ -417,7 +427,7 @@ export class Viewfinder {
    * other pictures' groups. Deciding afresh each frame leaves nobody missing.
    */
   stage(life) {
-    const view = this.cast, operator = this.move?.swap ? null : this.operator;
+    const { view, operator } = this.cast;
     life.moving.visible = !view;
     for (const q of life.photographers.children) if (view || q.userData.view.id === operator) q.visible = false;
     if (!view) return;

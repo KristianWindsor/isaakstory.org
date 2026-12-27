@@ -70,7 +70,7 @@ async function start() {
       const year = [asked, shown.year].find(y => view.years.includes(y)) || view.years[0];
       try {
         // Dissolve from the old town to the new one, however long it takes to build.
-        await show(year, () => { if (!finder.held) finder.hold(); });
+        await show(year, () => finder.hold());
       } catch (error) {
         mark(shown.year);
         $('status').hidden = true;
@@ -399,6 +399,8 @@ async function start() {
       if (token !== request) return;
       throw error;
     }
+    // The tour's camera comes to rest before the town changes.
+    await finder.rest(() => token === request);
     if (token !== request) return;
     const previous = shown;
     ready?.();

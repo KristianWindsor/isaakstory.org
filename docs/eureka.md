@@ -61,9 +61,9 @@ There is one town and one camera. [viewfinder.js](../website/eureka/js/viewfinde
 - `next` names what the next button leads to. Cite `sources` by key.
 - `minutes` is the length on the invitation. Time the walk again after a longer edit.
 
-Between stops the camera makes one flight, from wherever it is straight to the next photograph or place. It moves only through the live town, as when someone walks. A frozen frame hides what changes at once, a closing photograph or the last survey, and it fades while the camera stands still. The people of a photograph change halfway along the flight. `flight` in [viewfinder.js](../website/eureka/js/viewfinder.js) picks a path that swings round what the camera faces and clears the roofs. Check the way there and back after moving a `place`: a path with no clear air becomes a dissolve.
+Between stops the camera makes one flight, from wherever it is straight to the next photograph or place. It moves only through the live town, as when someone walks. A frozen frame hides what changes at once, a closing photograph or the last survey, and it fades while the camera stands still. The people of a photograph change halfway along a longer flight, and under the fade otherwise. `flight` in [viewfinder.js](../website/eureka/js/viewfinder.js) picks a path that swings round what the camera faces and clears the roofs. Check the way there and back after moving a `place`: a path with no clear air becomes a dissolve.
 
-From the photographs the tour uses `album.open(view, year)`, `close()`, `mix()`, `mark()` and `about()`, and reads `views`, `view`, `ready`, `split`, `showing` and `dialog`. From the viewfinder it uses `hold()`, `leave()`, `release()`, `brake()` and `resting`, reads `held`, `move` and `view`, and sets `touring` while it has the camera. Another way of comparing photographs that offers the same will inherit the stops.
+From the photographs the tour uses `album.open(view, year)`, `close()`, `mix()`, `mark()` and `about()`, and reads `views`, `view`, `ready`, `split`, `showing` and `dialog`. From the viewfinder it uses `hold()`, `leave()` and `release()`, reads `held`, `move` and `view`, and sets `touring` while it has the camera. Another way of comparing photographs that offers the same will inherit the stops.
 
 ## Read a plan
 
