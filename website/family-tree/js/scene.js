@@ -6,7 +6,7 @@ import {energy,routePoints} from './trail.js';
 import {specimens} from './wood.js';
 import {createModel, buildSurfaces} from './mesh.js';
 import {sightlines} from './sight.js';
-import {allowedView, branchDepth, exposure, familyBranch, frame, illuminate, nearby, nearSide} from './branches.js';
+import {allowedView, branchDepth, connectionRoute, exposure, familyBranch, frame, illuminate, nearby, nearSide} from './branches.js';
 import {paintModel} from './paint.js';
 import {nameplates} from './labels.js';
 import {closeFamily, gather, relation} from './kin.js';
@@ -43,7 +43,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
     const camera = {...initial};
     const events = new AbortController();
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-    let width, height, ratio, unit, radial, cx, cy, mobile;
+    let width, height, ratio, unit, radial, crownWidth, cx, cy, mobile;
     let lastGeneration = tree.generations, neon = false, ink = inks.day;
     let breeze, calm = 0;
     let animation, frameId, scope, savedCamera, clock;
@@ -64,13 +64,14 @@ export function scene(tree, onSelect, onBranch, onTurn) {
 
     function viewport() {
         const bounds = document.querySelector('#panel').getBoundingClientRect();
-        const right = mobile || !bounds.width ? width : bounds.left;
+        const side=mobile && bounds.left>0 && bounds.width>0;
+        const right = !bounds.width || mobile && !side ? width : bounds.left;
         const headerBottom = controls[0].getBoundingClientRect().bottom;
         const top = bounds.width ? Math.max(height<510 ? 55 : 94,headerBottom+9)
             : height<510 ? 55 : mobile ? 94 : 83;
-        const bottom = mobile && bounds.height ? bounds.top : height - (height<520 ? 68 : mobile ? 152 : 110);
+        const bottom = side ? height-10 : mobile && bounds.height ? bounds.top : height - (height<520 ? 68 : mobile ? 152 : 110);
         return {right,bottom,top,cx:right/2,cy:(top+bottom)/2,unit,radial,mobile,...allowedView(tree,lastGeneration,scope),
-            solid:kin && (b=>!b || kin.limbs.has(b))};
+            solid:(kin || route?.limbs) && (b=>!b || (kin || route).limbs.has(b))};
     }
 
     // Where names may not go.
@@ -119,7 +120,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         view.cy=cy=view.cy+shift.y;
         const {reach}=projection(camera,view), near=nearness(reach,reachAt(home().zoom));
         if (!look || reduceMotion.matches) look={reach,near};
-        if (reduceMotion.matches) veil=kin ? 1 : 0;
+        if (reduceMotion.matches) veil=kin || route?.limbs ? 1 : 0;
         // Never lag so far behind a quick move that the subject itself fades.
         look.reach=clamp(look.reach,reach*0.7,reach*1.25);
         return {...view,look};
@@ -130,7 +131,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         const u=1-Math.exp(-dt/110);
         look.reach*=(reach/look.reach)**u;
         look.near+=(near-look.near)*u;
-        const goal=kin ? 1 : 0;
+        const goal=kin || route?.limbs ? 1 : 0;
         veil=Math.abs(goal-veil)<0.01 ? goal : veil+(goal-veil)*(1-Math.exp(-dt/160));
         if (veil!==goal) request();
         shift.x*=1-u;
@@ -141,6 +142,9 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         if (shift.x || shift.y) request();
     }
 
+    // Connections need only a few limbs. Use the extra width on a short
+    // phone screen to separate pins at the same height.
+    const connectionWidth=()=>mobile ? clamp(990/height,1.16,1.65) : 1.16;
     function resize() {
         width = element.clientWidth;
         height = element.clientHeight;
@@ -153,8 +157,9 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         const base = height-(height<520 ? 125 : mobile ? 246 : 193);
         // Narrow the whole crown in both horizontal axes on a tall screen.
         // Its cross section stays round through a complete orbit.
-        radial = clamp((width-24)/base*0.75,0.57,1.16);
-        unit = Math.max(0.14,Math.min(base/1210,(width-14)/(1790*radial)));
+        crownWidth = clamp((width-24)/base*0.75,0.57,1.16);
+        unit = Math.max(0.14,Math.min(base/1210,(width-14)/(1790*crownWidth)));
+        radial = route?.limbs ? connectionWidth() : crownWidth;
         renderer.resize(width,height,ratio);
         middle=null;
         shift={x:0,y:0};
@@ -170,22 +175,23 @@ export function scene(tree, onSelect, onBranch, onTurn) {
     // camera and projected positions remain identical with or without labels.
     function annotate(branch,lens,view,litPoints) {
         const {edges,partner,main,uncertain,gap} = branch;
+        const part=route?.limbs?.get(branch);
+        if (route?.limbs && !part) return;
         const hot = route && edges.some(e=>route.edges.has(e));
         const role = kin?.limbs.get(branch), joins = role && role!=='base';
         const lit = joins || !kin && edges.some(e=>e.a===selected || e.b===selected || e.a===hover || e.b===hover);
         if (!hot && !lit && !main && !uncertain && !gap && !partner) return;
         if (partner && !lit && !hot && lens.power<1.35) return;
-        const bearing=tree.sectors[branch.sector].yaw;
-        if (!scope && !lens.near && Math.cos(lens.outlook-bearing)<0 && !hot) return;
-        ctx.globalAlpha = hot || lit ? 1 : role==='base' ? 0.55 : route || kin ? 0.15 : main ? 0.87 : 0.65;
+        if (!hot && !scope && !lens.near && Math.cos(lens.outlook-tree.sectors[branch.sector].yaw)<0) return;
+        ctx.globalAlpha = part?.muted ? 0.35 : hot || lit ? 1 : role==='base' ? 0.55 : route || kin ? 0.15 : main ? 0.87 : 0.65;
         ctx.beginPath();
         let connected=false;
-        for (const pos of branch.points) {
+        for (const pos of part?.points || branch.points) {
             const endpoint=pos===branch.parent.pos ? branch.parent :
                 pos===branch.child?.pos ? branch.child : null;
-            const front=scope || role || pos===tree.root.pos || nearSide(lens,pos);
-            // A marriage is a single line. Keep it when a limb covers one end.
-            const open=role && partner;
+            const front=part || scope || role || pos===tree.root.pos || nearSide(lens,pos);
+            // Keep a comparison or marriage visible through the wood.
+            const open=part || role && partner;
             if (!front || lens.range(pos)<=lens.clear.wood[1] || !open && !sight.visible(lens,pos,view,endpoint,branch)) {
                 connected=false;
                 continue;
@@ -198,12 +204,18 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         }
         if (gap) ctx.setLineDash([1,6]);
         else if (uncertain) ctx.setLineDash([4,5]);
+        const thick=part && (part.shared || partner);
         ctx.strokeStyle = ink.edge;
-        ctx.lineWidth = hot || role==='self' ? 5 : joins ? 4 : 2.6;
+        ctx.lineWidth = thick ? 8 : hot || role==='self' ? 5 : joins ? 4 : 2.6;
         ctx.stroke();
-        ctx.lineWidth = hot || role==='self' ? 2.5 : joins ? 2 : lit ? 1.7 : main ? 1.3 : 0.9;
-        ctx.strokeStyle = hot ? ink.path : joins ? relation[partner ? 'partner' : role][1] : partner ? ink.spouse : main ? ink.main : ink.near;
+        ctx.lineWidth = thick ? 5 : hot || role==='self' ? 2.5 : joins ? 2 : lit ? 1.7 : main ? 1.3 : 0.9;
+        ctx.strokeStyle = part && partner ? ink.spouse : hot ? ink.path : joins ? relation[partner ? 'partner' : role][1] : partner ? ink.spouse : main ? ink.main : ink.near;
         ctx.stroke();
+        if (part && partner) {
+            ctx.lineWidth=1.5;
+            ctx.strokeStyle=ink.rim;
+            ctx.stroke();
+        }
         ctx.setLineDash([]);
     }
 
@@ -243,6 +255,20 @@ export function scene(tree, onSelect, onBranch, onTurn) {
             ctx.beginPath();
             ctx.arc(x,y,7.5,0,turn);
             ctx.stroke();
+        }
+        // Keep the link to the numbered list even when a name won't fit.
+        const number=route?.numbers?.get(p);
+        if (number && !marked) {
+            ctx.globalAlpha=1;
+            ctx.fillStyle='#135043';
+            ctx.strokeStyle=ink.path;
+            ctx.beginPath();
+            ctx.arc(x,y,number<100 ? 9 : 12,0,turn);
+            ctx.fill();
+            ctx.stroke();
+            ctx.font='bold 11px system-ui,sans-serif';
+            ctx.fillStyle='white';
+            ctx.fillText(number,x-ctx.measureText(number).width/2,y+4);
         }
     }
 
@@ -311,7 +337,9 @@ export function scene(tree, onSelect, onBranch, onTurn) {
     }
     function described(p) {
         const [word]=relation[kin?.role(p)] || [''];
-        return [p.name,years(p) || origin(p),word && (kin.possible(p) ? 'Possible '+word.toLowerCase() : word)+' of '+selected.name,
+        const number=route?.numbers?.get(p);
+        return [number && 'Line '+number,p.name,years(p) || origin(p),p.id.toUpperCase(),
+            word && (kin.possible(p) ? 'Possible '+word.toLowerCase() : word)+' of '+selected.name,
             'Generation '+p.generation].filter(Boolean).join(' · ');
     }
     function text(p,dated) {
@@ -331,7 +359,8 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         const near=standing(p)>0;
         const compact = (!detailed || lastGeneration===2) && !near && admits(p,true);
         const size = mobile || height<510 ? 14 : 15;
-        const name = compact && p.generation>1 ? short(p) : p.name;
+        const number=route?.numbers?.get(p);
+        const name = (number ? number+' · ' : '')+((compact || route?.numbers && cramped) && p.generation>1 ? short(p) : p.name);
         const subtitle = dated ? years(p) || origin(p) : compact || height<460 || (route && mobile) || (kin && cramped) ? '' : years(p);
         ctx.font = size+'px Georgia, serif';
         const w = Math.ceil(Math.max(ctx.measureText(name).width,subtitle.length*6.35))+14;
@@ -355,6 +384,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         const label=described(p);
         if (button.getAttribute('aria-label')!==label) button.setAttribute('aria-label',label);
         button.className='label '+spot.split(' ')[0]+(p.direct ? ' line' : '')+(p===selected || active.has(p) ? ' bright' : '')+
+            (route?.numbers?.has(p) ? ' endpoint' : '')+
             (active.has(p) ? ' traced' : '')+(kin?.role(p) ? ' '+kin.role(p) : '')+(text.bare ? ' bare' : '');
         button.style.cssText='transform:translate('+Math.round(l)+'px,'+Math.round(t)+'px);font-size:'+text.size+'px;width:'+w+'px;height:'+h+'px';
         button.style.opacity=p.screen.label*alpha;
@@ -446,23 +476,26 @@ export function scene(tree, onSelect, onBranch, onTurn) {
             s.label=faded;
             if (p.generation>lastGeneration || (scope && !scope.members.has(p))) continue;
             if (s.range<=1 || s.x<0 || s.x>view.right || s.y<0 || s.y>height) continue;
-            // The immediate family is named from any side.
+            // The immediate family and compared lines are named from any side.
             const role=kin?.role(p);
-            const zone=role ? nearby(lens,p.pos) : local ? local(p) : exposure(tree,p,lens);
+            const compared=route?.limbs && active.has(p);
+            if (route?.limbs && !compared) continue;
+            const zone=role || compared ? nearby(lens,p.pos) : local ? local(p) : exposure(tree,p,lens);
             s.label=zone.label;
+            if (route?.detail && !route.detail.has(p)) s.label*=0.45;
             // No exceptions for a search result, hovered label, or direct
             // ancestor. Only these visible points can participate in picking.
             // A named pin yields once its whole marker is covered, so a leaf
             // brushing past the center doesn't make the name blink.
             const open=zone.pin && (sight.visible(lens,p.pos,view,p) || (names.up(p) && sight.around(lens,p,view)));
-            // Only the immediate family shows through its own wood, dimly, so
-            // that nobody goes missing from it.
+            // Show a pin behind its own wood with a dashed ring.
             s.behind=!open;
-            if (!zone.pin || !(open || role)) continue;
+            if (!zone.pin || !(open || role || compared)) continue;
             s.pin=zone.pin;
             visible.push(p);
             const household = selected && (selected.children.includes(p) || selected.partners.includes(p));
-            s.rank = role ? importance[role]+s.depth/160 : p===selected ? 120 : active.has(p) ? (p===tree.root ? 110 : 100) : household ? 90 : focus.has(p) ? 80 :
+            s.rank = compared ? 100+(route.numbers.has(p) ? 25 : 0)+(route.detail?.has(p) ? 40 : 0) :
+                role ? importance[role]+s.depth/160 : p===selected ? 120 : active.has(p) ? (p===tree.root ? 110 : 100) : household ? 90 : focus.has(p) ? 80 :
                 (p===tree.root ? 21 : p.generation===2 && !p.partner ? 11 : p.direct ? 9 : 0)
                 + Math.log(p.mass+1)*2 + zone.label*5 + s.depth/160 - Math.hypot(s.x-cx,s.y-cy)/200;
         }
@@ -474,6 +507,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         for (const b of tree.branches) {
             if (b.level<=lastGeneration && view.allowed(b)) annotate(b,lens,view,litPoints);
         }
+        for (const b of route?.extra || []) annotate(b,lens,view,litPoints);
         if (route?.trail) trail.project(route.trail,lens,ratio,litPoints);
         visible.sort((a,b)=>b.screen.rank-a.screen.rank);
         detailed=lens.power>=(detailed ? 1.38 : 1.5);
@@ -617,6 +651,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
     function clearSelection() {
         trail.clear();
         showing=selected=route=kin=pointed=null;
+        radial=crownWidth;
         key.dataset.view='tree';
         if (animation) animation.arrive=null;
         active.clear();
@@ -624,9 +659,10 @@ export function scene(tree, onSelect, onBranch, onTurn) {
     }
 
     function fitRoute(animate=true) {
-        const people=[...active];
-        const points=tree.branches.filter(b=>b.edges.some(e=>route.edges.has(e))).flatMap(b=>b.points);
-        const targets=selected ? [selected,...focus,...people] : [people[0],people.at(-1),...people];
+        const people=[...(route.detail || active)];
+        const points=route.limbs ? [...route.limbs].flatMap(([b,part])=>part.muted ? [] : part.points || b.points) :
+            tree.branches.filter(b=>b.edges.some(e=>route.edges.has(e))).flatMap(b=>b.points);
+        const targets=selected ? [selected,...focus,...people] : people;
         const household=selected ? selected.edges.map(e=>e.person).filter(p=>!scope || scope.members.has(p)) : [];
         const target=frame(tree,viewport(),sight,people,[...new Set(targets)],points,camera.yaw,household,!selected);
         fly(target,animate,()=>{
@@ -640,7 +676,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         clearSelection();
         showing=what;
         if (!what) return;
-        let people=what.people;
+        let people=what.group?.nodes;
         if (what.person) {
             const p=selected=what.person, family=closeFamily(tree,p);
             focus=new Set(family.people);
@@ -657,7 +693,9 @@ export function scene(tree, onSelect, onBranch, onTurn) {
             }
         } else {
             active=new Set(people);
-            route={edges:new Set(what.edges)};
+            route=connectionRoute(tree,what.group,what.line);
+            radial=connectionWidth();
+            key.dataset.view='connection';
         }
         // Leave a branch in focus when the people to show reach beyond it.
         if (scope && people.some(q=>!scope.members.has(q))) setScope(null);
@@ -705,8 +743,9 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         pointed=p;
         request();
     }
-    function trace(people,edges,animate=true) {
-        light({people:[...people],edges});
+    function trace(group,line,animate=true) {
+        light({group,line});
+        if (!animate) veil=1;
         fitRoute(animate);
     }
 
