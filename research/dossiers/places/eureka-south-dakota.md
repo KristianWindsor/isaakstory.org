@@ -12,6 +12,8 @@ related_ids:
   - "david-isaak-1860"
   - "isaak-homesteads-milltown-township"
   - "eureka-banks-1887-1937"
+  - "zion-lutheran-church-eureka"
+  - "zion-lutheran-cemetery-eureka"
 ---
 
 # Eureka, South Dakota
@@ -110,7 +112,7 @@ The 1937 sketch says he decided to relocate in fall 1889 and the original two-ro
 
 A one-storey dwelling is on Lot 7 by 1893. In 1898 its number is 501. In 1900 David, Hannah and four children including Albert occupy dwelling 110 in the second ward. Attorney Charles N. Herreid appears in dwelling 108 earlier on the sheet. The Pfeffer group begins after the Fourth Street entries. The census lists daughter Anna, three, born January 1897. Zion’s indexes give Anna Rosette, daughter of David Isaak and Hanna Hetzler, a birth on **19 January 1897**, death on **20 July 1900** and burial the next day. The [age of three years and six months](../people/david-isaak-1860.md#hanna-and-the-five-children) fits the little girl in the census. The sketch’s “in infancy” is too early for her. Richard’s chart lists only the three children named as survivors at David’s funeral.[^sb-1893-2][^sb-1898-2][^c1900-d][^david][^zion][^chart][^funeral]
 
-Richard A. Isaak’s chart calls David’s daughter **Josephine** a music teacher. The jubilee book names her as Zion’s organist in 1937.[^zion-book] In **1948** the congregation honored its organist Josephine Isaak for 45 years of service. Zion’s 1964 history puts David on the [committee considering a church building](../people/david-isaak-1860.md#the-funeral-and-the-return-to-camp) in summer **1891**, before the November date of his deed. Neither item gives an address.[^chart][^church][^deed-1891]
+Richard A. Isaak’s chart calls David’s daughter **Josephine** a music teacher. The jubilee book names her as Zion’s organist in 1937.[^zion-book] In **1948** the congregation honored its organist Josephine Isaak for 45 years of service. The [church](zion-lutheran-church-eureka.md) and [cemetery](zion-lutheran-cemetery-eureka.md) have their own dossiers. Zion’s 1964 history puts David on the [committee considering a church building](../people/david-isaak-1860.md#the-funeral-and-the-return-to-camp) in summer **1891**, before the November date of his deed. Neither item gives an address.[^chart][^church][^deed-1891]
 
 **Solomon and Maria.** The enumerator put the flour and feed dealer on First Avenue in the first ward. The revised dwelling number 201 sits one line above his name. The 1905 index entry for Lot 6 fits this street. The map shows a dwelling there, but five years and an index without a buyer/seller column leave the identification open. The lot is at Third, east of the street. The east half of Lot 5 on the same block appears separately in 1914 and 1934. The west half intervenes between that strip and Lot 6. The 1905 city election returns also put Salomon Isaak in the first ward, elected to fill a school board vacancy with 15 votes.[^school][^c1900-s][^deed-list][^plats][^sb-1898-3][^sb-1913-2]
 

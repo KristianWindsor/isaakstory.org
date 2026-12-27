@@ -15,6 +15,8 @@ related_ids:
   - "eureka-south-dakota"
   - "bessarabia-to-dakota-1874"
   - "isaak-homesteads-milltown-township"
+  - "zion-lutheran-church-eureka"
+  - "zion-lutheran-cemetery-eureka"
 dates: "1865–probably 1941"
 places:
   - "Sofiental, Bessarabia (probable)"
@@ -217,7 +219,7 @@ Solomon’s daughter Erna may also have helped preserve her grandfather’s word
 
 ### Where were they buried?
 
-**Zion Lutheran Cemetery** is about two-thirds of a mile south of Eureka, in section 2 of T126N R73W. One compiled family listing places Solomon, Maria and three sons there. We have no lot numbers or verified stone images to show whether their graves are together. The burial places of most of the fourteen children remain open.[^zion][^burial]
+**Zion Lutheran Cemetery** is about two-thirds of a mile south of Eureka, in section 2 of T126N R73W. One compiled family listing places Solomon, Maria and three sons there. We have no lot numbers or verified stone images to show whether their graves are together. The burial places of most of the fourteen children remain open.[^zion][^burial] The [cemetery dossier](../places/zion-lutheran-cemetery-eureka.md) has the history, a measured plan and the other family burials. A search result for Walter’s [Find a Grave memorial](https://www.findagrave.com/memorial/129184266/walter-isaak) also names this cemetery.
 
 | Person | Burial evidence and limits |
 |---|---|
