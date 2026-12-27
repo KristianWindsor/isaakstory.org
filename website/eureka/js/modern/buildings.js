@@ -20,9 +20,11 @@ export class ModernBuilder {
   /** A part with its roof planes and the lie of the ground round it. */
   part(p) {
     if (this.known.has(p)) return this.known.get(p);
-    const poly = clockwise(p.poly), g = (this.survey.lots ? offset(poly, poly.map(() => -1)) : poly).map(([x, z]) => this.ground(x, z)), mean = g.reduce((a, b) => a + b, 0) / g.length, q = { p, poly, mean, hi: Math.max(...g), lo: Math.min(...g), roof: planes(p, mean), area: Math.abs(area(poly)) };
+    const poly = clockwise(p.poly), g = (this.raised(poly) ? offset(poly, poly.map(() => -1)) : poly).map(([x, z]) => this.ground(x, z)), mean = g.reduce((a, b) => a + b, 0) / g.length, q = { p, poly, mean, hi: Math.max(...g), lo: Math.min(...g), roof: planes(p, mean), area: Math.abs(area(poly)) };
     this.known.set(p, q); return q;
   }
+  /** Whether a corner may lie on the edge of a raised lot, where the ground drops. */
+  raised(poly) { return (this.survey.lots || []).some((l) => { const [x0, z0, x1, z1] = bounds(l.poly); return poly.some(([x, z]) => x > x0 - 2 && x < x1 + 2 && z > z0 - 2 && z < z1 + 2); }); }
   /** The roof standing just outside a wall, if there is one. */
   beside(w, s, out = .9) { const [x, z] = w.plan(s, out), q = this.site.at(x, z); return q && !q.part.open ? { y: heightAt(this.part(q.part).roof, x, z), index: q.index, part: q.part } : null; }
   /** True where a window from y up to the eaves would look into the open. */

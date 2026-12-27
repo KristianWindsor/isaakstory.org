@@ -4,10 +4,12 @@ import { data, withScripts } from './town-scripts.mjs';
 const check = (pass, message) => { if (!pass) throw new Error(message); };
 
 await withScripts(async (load) => {
-  const [{ distanceToEdge, Mesher, seeded }, { Site }, { FRAME, Streets }, { apart, at, crossings, rounds }, { Life }, { MODELS }, { Fleet }, { settled, works }, { clearStart, obstacles, rides }, { Motion }, { tree }, { Cats }, { hurdles }, { HAND }, { Matrix4 }] = await Promise.all(
-    ['kit.js', 'buildings.js', 'modern/streets.js', 'modern/routes.js', 'modern/life.js', 'modern/cars.js', 'modern/fleet.js', 'modern/works.js', 'traffic.js', 'motion.js', 'things.js', 'modern/cats.js', 'modern/household.js', 'modern/looks.js', 'three.js'].map(load));
+  const [{ distanceToEdge, Mesher, seeded }, { Site }, { FRAME, Streets }, { apart, at, crossings, rounds }, { Life }, { MODELS }, { Fleet }, { settled, works }, { clearStart, obstacles, rides }, { Motion }, { tree }, { Cats }, { hurdles }, { HAND, KEPT, SIGNS }, { SEEN }, { Matrix4 }] = await Promise.all(
+    ['kit.js', 'buildings.js', 'modern/streets.js', 'modern/routes.js', 'modern/life.js', 'modern/cars.js', 'modern/fleet.js', 'modern/works.js', 'traffic.js', 'motion.js', 'things.js', 'modern/cats.js', 'modern/household.js', 'modern/looks.js', 'modern/seen.js', 'three.js'].map(load));
 
   const survey = data(2026), streets = new Streets(survey, data('terrain').far), site = new Site(survey.buildings);
+  const known = new Set(survey.buildings.map((b) => b.id)), lost = [HAND, KEPT, SIGNS, SEEN].flatMap(Object.keys).filter((id) => !known.has(id));
+  check(!lost.length, `Drawings for buildings that 2026 doesn’t have: ${lost.join(', ')}`);
   const corners = (q, long, wide) => [[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([a, b]) => [q.x + q.dx * long / 2 * a - q.dz * wide / 2 * b, q.z + q.dz * long / 2 * a + q.dx * wide / 2 * b]);
   const inPicture = (x, z) => Math.min(x - FRAME.x, FRAME.x + FRAME.w - x, z - FRAME.z, FRAME.z + FRAME.d - z) > 30;
   const onRoad = (x, z) => (inPicture(x, z) ? streets.edge(x, z) : Math.min(...survey.streets.filter((s) => s.highway).map((s) => distanceToEdge(s.line, x, z, false) - s.width / 2)));

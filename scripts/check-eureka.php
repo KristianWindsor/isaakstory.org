@@ -190,6 +190,7 @@ foreach ($places as $place) {
 $standing = ['tank', 'lying_tank', 'reservoir', 'steel_watertower', 'utility_pole', 'light_mast', 'mast', 'flagpole', 'welcome_sign', 'windmill', 'wheat', 'bell', 'road_sign'];
 $needs = ['pier' => 'width', 'steps' => 'width', 'stone_wall' => 'height', 'retaining_wall' => null];
 $fixed = ['street_light', 'grader', 'hydrant', 'dumpster', 'mailbox'];
+$also = ['windmill' => ['across', 'toward'], 'grader' => ['bearing'], 'dumpster' => ['bearing'], 'lying_tank' => ['across', 'long', 'bearing'], 'road_sign' => ['face', 'toward'], 'mailbox' => ['toward'], 'hydrant' => ['colors'], 'welcome_sign' => ['across', 'toward']];
 foreach ($modern['features'] as $feature) {
     $type = $feature['type'];
     if (array_key_exists($type, $needs)) {
@@ -197,6 +198,7 @@ foreach ($modern['features'] as $feature) {
     } else {
         checkEureka((in_array($type, $standing, true) ? $feature['height'] > 0 : in_array($type, $fixed, true)) && $shape([$feature['at']], 1), "Invalid 2026 $type");
     }
+    checkEureka(!array_diff($also[$type] ?? [], array_keys($feature)), "A 2026 $type lacks one of: " . implode(', ', $also[$type] ?? []));
     checkEureka($cited($feature), "Unknown record for a 2026 $type");
     foreach (['toward', 'bearing'] as $way) {
         checkEureka(!isset($feature[$way]) || ($feature[$way] >= 0 && $feature[$way] < 360), "Invalid bearing for a 2026 $type");
@@ -208,6 +210,8 @@ foreach ($modern['features'] as $feature) {
 foreach ($modern['lots'] as $lot) {
     checkEureka(!empty($lot['what']) && $cited($lot) && $shape($lot['poly'], 3) && count($lot['level']) === 3 && count(array_filter($lot['level'], fn($point) => numbers($point, 3))) === 3
         && numbers($lot['bank'], count($lot['poly'])) && min($lot['bank']) >= 0, 'Invalid raised lot in 2026');
+    [[$x0, $z0], [$x1, $z1], [$x2, $z2]] = $lot['level'];
+    checkEureka(abs(($x1 - $x0) * ($z2 - $z0) - ($z1 - $z0) * ($x2 - $x0)) > 1, 'The level points of a raised lot in 2026 lie in a line');
 }
 foreach ($modern['patches'] as $patch) {
     checkEureka(!empty($patch['what']) && $cited($patch) && $shape($patch['poly'], 3) && in_array($patch['ground'], ['grass', 'gravel', 'concrete'], true)

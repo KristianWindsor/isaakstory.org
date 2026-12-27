@@ -31,7 +31,7 @@ const PORCH = {
 /** Fronts that a record describes: siding and the few features worth building. Where it names no color, the color is a guess. The porch is the one exception. */
 export const HAND = {
   // after street-level photographs, like the buildings in seen.js
-  'house-255w-91n': { wall: 'lap', color: WHITE, trim: rgb(0x8fa3b3), base: rgb(0x8fa3b3) }, 'house-188w-728n': { wall: 'wide', color: rgb(0xb4bd97), trim: rgb(0xefe6d2) }, 'house-306w-237s': { wall: 'wide', color: WHITE, shutters: rgb(0x5b4030) }, 'house-1124w-148n': { wall: 'wide', color: rgb(0x47566a), trim: WHITE },
+  'house-255w-91n': { wall: 'lap', color: WHITE, trim: rgb(0x8fa3b3), base: rgb(0x8fa3b3) }, 'house-188w-728n': { wall: 'wide', color: rgb(0xbebc93), trim: rgb(0xefe6d2) }, 'house-306w-237s': { wall: 'wide', color: WHITE, shutters: rgb(0x5b4030) }, 'house-1124w-148n': { wall: 'wide', color: rgb(0x47566a), trim: WHITE },
   'building-3281w-1974n': { wall: 'wide', color: rgb(0x9a3b30), trim: WHITE, roof: 'asphalt', barn: true },
   'garage-1435e-1251n': { wall: 'lap', color: WHITE }, 'house-1555e-1196n': { wall: 'lap', color: CREAM, over: 2.4 },
   'house-801w-1114n': { wall: 'lap', color: WHITE }, 'house-51e-1056n': { wall: 'lap', color: WHITE, shutters: rgb(0x2e4a3b) }, 'house-800w-1335n': { wall: 'lap', color: WHITE, hood: 'arch' },

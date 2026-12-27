@@ -101,8 +101,10 @@ export class ModernGround extends THREE.Group {
   /** Raised lots, on a mesh fine enough for their banks. */
   raised(material, size) {
     const { streets } = this, pos = [], nor = [], idx = [];
-    for (const { box: [x0, z0, x1, z1] } of streets.lots) {
-      const nx = Math.ceil((x1 - x0) / size) + 1, nz = Math.ceil((z1 - z0) / size) + 1, id = new Int32Array(nx * nz).fill(-1), X = (i) => x0 + i * size, Z = (j) => z0 + j * size, up = (i, j) => streets.rise(X(i), Z(j)) > .004;
+    for (const { box: [x0, z0, x1, z1], sides } of streets.lots) {
+      // a side without a bank drops at a wall, so the mesh has a line on either side of the drop
+      const lines = (a, b, k) => [...Array.from({ length: Math.ceil((b - a) / size) + 1 }, (_, i) => a + i * size), ...sides.filter((s) => !s[4] && Math.abs(s[2 + k]) > .999).flatMap((s) => [s[k], s[k] + .06 * s[2 + k]])].sort((p, q) => p - q);
+      const xs = lines(x0, x1, 0), zs = lines(z0, z1, 1), nx = xs.length, nz = zs.length, id = new Int32Array(nx * nz).fill(-1), X = (i) => xs[i], Z = (j) => zs[j], up = (i, j) => streets.rise(X(i), Z(j)) > .004;
       const v = (i, j) => { const k = j * nx + i; if (id[k] < 0) { const x = X(i), z = Z(j), e = .5, a = streets.base(x - e, z) - streets.base(x + e, z), b = streets.base(x, z - e) - streets.base(x, z + e), l = Math.hypot(a, 1, b); id[k] = pos.length / 3; pos.push(x, streets.base(x, z), z); nor.push(a / l, 1 / l, b / l); } return id[k]; };
       for (let j = 0; j + 1 < nz; j++) for (let i = 0; i + 1 < nx; i++) if (up(i, j) || up(i + 1, j) || up(i, j + 1) || up(i + 1, j + 1)) { const a = v(i, j), b = v(i + 1, j), c = v(i, j + 1), d = v(i + 1, j + 1); idx.push(a, c, b, b, c, d); }
     }

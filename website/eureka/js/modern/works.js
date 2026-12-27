@@ -1,5 +1,5 @@
 // What stands in 2026 besides buildings: the water tower, tanks, grain bins, piers, poles, lights, signs and the landmarks by the museum.
-// Most are measured from the air. Those whose record is `street` were placed and shaped by eye from street-level photographs.
+// Most are measured from the air. Those whose only record is `street` were placed and shaped by eye from street-level photographs.
 // The flag at City Hall and the two “City of Eureka” signs are newer than the photographs, so their places and looks are guesses.
 import { Cuts, Frame, Wall, lerp, rgb, shade } from '../kit.js';
 import { bulk, drum, post } from '../things.js';
