@@ -68,9 +68,14 @@ export function energy(canvas) {
             total=0;
             points=path.map(lens.project);
             for (const [i,p] of points.entries()) {
-                if (i) total+=Math.hypot(p.x-points[i-1].x,p.y-points[i-1].y);
-                p.d=total;
                 p.visible=litPoints.has(path[i]);
+                // A stretch out of sight can run far off screen up close.
+                // Keep the pulse from spending its whole journey there.
+                if (i) {
+                    const step=Math.hypot(p.x-points[i-1].x,p.y-points[i-1].y);
+                    total+=p.visible && points[i-1].visible ? step : Math.min(step,60);
+                }
+                p.d=total;
             }
         },
         play() {

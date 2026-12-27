@@ -1,23 +1,37 @@
-import {clamp,angleDelta,projection,initial,turn} from './layout.js';
+import {clamp,fade,facing,angleDelta,projection,initial,turn} from './layout.js';
 import {rootPath} from './family.js';
 
 // Sector center, marker bearing and camera yaw all use +Z as zero.
 export const bearing=p=>Math.atan2(p.pos.x,p.pos.z);
 
-function fade(value,lo,hi) {
-    const t=clamp((value-lo)/(hi-lo),0,1);
-    return t*t*(3-2*t);
-}
-
 // Leave the back unmarked, show pins in the middle distance, and fade
 // in the near family's names as its sector turns toward the viewer.
-export function exposure(tree,p,yaw) {
-    if (p===tree.root) return {pin:1,label:1};
+export function exposure(tree,p,lens) {
+    if (p===tree.root) return closeUp(lens,p.pos,{pin:1,label:1});
+    const yaw=lens.outlook;
     const sector=tree.sectors[p.branch];
     const front=Math.cos(bearing(p)-yaw);
     const offset=Math.abs(angleDelta(sector.yaw,yaw));
     const family=1-fade(offset,sector.span/2+0.12,sector.span/2+0.49);
-    return {pin:fade(front,0.02,0.32),label:family*fade(front,0.32,0.68)};
+    return closeUp(lens,p.pos,{pin:fade(front,0.02,0.32),label:family*fade(front,0.32,0.68)});
+}
+
+// Among the branches the trunk no longer divides near from far. Show whoever
+// stands around the subject, from any side, and let the layers behind it and
+// the people brushing past the eye drop out.
+export function closeUp(lens,pos,zone) {
+    if (!lens.near) return zone;
+    const away=lens.range(pos), behind=(away-lens.focus)/lens.radial;
+    const [lo]=lens.clear.wood, [hi]=lens.clear.leaf;
+    const clear=fade(away,lo,hi);
+    const mix=(far,close)=>far+(close-far)*lens.near;
+    return {pin:clear*mix(zone.pin,1-fade(behind,300,560)),label:clear*mix(zone.label,1-fade(behind,170,390))};
+}
+
+// Whether a marked line belongs to the near side of the view.
+export function nearSide(lens,pos) {
+    return pos.z*Math.cos(lens.outlook)+pos.x*Math.sin(lens.outlook)>0 ||
+        (lens.near>0.5 && lens.range(pos)-lens.focus<430*lens.radial);
 }
 
 // Once a branch has the stage to itself, judge depth within its own
@@ -30,7 +44,7 @@ export function branchDepth(scope,lens) {
     }
     return p=>{
         const behind=front[p.generation]-lens.project(p.pos).depth/lens.radial;
-        return {pin:1-fade(behind,285,390),label:1-fade(behind,155,270)};
+        return closeUp(lens,p.pos,{pin:1-fade(behind,285,390),label:1-fade(behind,155,270)});
     };
 }
 
@@ -71,10 +85,10 @@ export function illuminate(tree,lens,view,scope,route,relatives,neon,tones) {
     tones.set([127*base,127*base,127*base,255]);
     for (const b of tree.branches) {
         const side=tree.sectors[b.sector];
-        const facing=Math.cos(side.yaw-lens.yaw);
+        const toward=Math.cos(side.yaw-lens.outlook);
         const hot=route && b.edges.some(e=>route.edges.has(e));
         const family=relatives.has(b.child) || relatives.has(b.parent);
-        const depth=0.21+0.79*fade(facing,-0.9,0.85);
+        const depth=0.21+0.79*fade(toward,-0.9,0.85);
         const strength=hot ? 1.18*depth : family ? depth : route ? 0.48*depth :
             scope ? scope.members.has(b.parent) ? 1 : 0.37 : depth;
         const color=neon ? accents[b.sector] : plain;
@@ -95,52 +109,66 @@ export function frame(tree,view,sight,people,targets,points,currentYaw,household
     const gutter=view.mobile ? 24 : 76;
     const spanX=Math.max(60,right-100-gutter);
     const spanY=Math.max(30,bottom-top-72);
+    const middle={x:0,y:0,z:0};
+    for (const p of people) for (const key in middle) middle[key]+=p.pos[key]/people.length;
+    // Moving in changes the perspective, and with it the size of the group on
+    // screen. A few rounds settle the distance and the center together.
+    function fit(yaw) {
+        const from=projection({...initial,yaw},view);
+        // Frame immediate relatives as well as the path of descent.
+        const group=[...people.map(p=>p.pos),...points,...household.filter(p=>p.generation<=view.generation &&
+            exposure(tree,p,from).label>0.35).map(p=>p.pos)];
+        const target={...initial,...middle,yaw};
+        const c=Math.cos(yaw), s=Math.sin(yaw);
+        for (let i=0;i<7;i++) {
+            const lens=projection(target,view);
+            let l=Infinity, r=-Infinity, t=Infinity, b=-Infinity;
+            for (const pos of group) {
+                const {x,y}=lens.project(pos);
+                l=Math.min(l,x); r=Math.max(r,x); t=Math.min(t,y); b=Math.max(b,y);
+            }
+            const side=((l+r)/2-cx-gutter/2)/(lens.scale*lens.radial);
+            target.x+=side*c;
+            target.z-=side*s;
+            target.y-=((t+b)/2-cy+6)/lens.scale;
+            target.zoom=clamp(target.zoom*Math.min(spanX/(r-l+1),spanY/(b-t+1)),0.1,3.25);
+        }
+        return target;
+    }
     let best, bestScore=-Infinity;
-    const angles=[];
+    let angles=[];
     // Stay in the destination's own sector if it has a clear sight line.
     // Otherwise the branch controls could point to the neighboring family.
     if (lead && lead!==tree.root && !compare) {
         const sector=tree.sectors[lead.branch];
-        for (let i=-24;i<=24;i++) {
-            const yaw=sector.yaw+sector.span*i/49;
-            if (exposure(tree,lead,yaw).label>0.55 &&
-                sight.visible(projection({...initial,yaw},view).eye,lead.pos,view,lead)) angles.push(yaw);
-        }
+        for (let i=-24;i<=24;i++) angles.push(fit(sector.yaw+sector.span*i/49));
+        angles=angles.filter(target=>{
+            const lens=projection(target,view);
+            return exposure(tree,lead,lens).label>0.55 && facing(tree,lens.outlook)===lead.branch &&
+                sight.visible(lens,lead.pos,view,lead);
+        });
     }
-    if (!angles.length) for (let i=-36;i<36;i++) angles.push(center+i*turn/72);
-    for (const yaw of angles) {
-        const target={...initial,yaw};
+    if (!angles.length) for (let i=-36;i<36;i++) angles.push(fit(center+i*turn/72));
+    for (const target of angles) {
+        const {yaw,zoom}=target;
         const lens=projection(target,view);
-        const dots=people.map(p=>lens.project(p.pos));
-        const bounds=dots.concat(points.map(lens.project));
-        // Frame immediate relatives as well as the path of descent.
-        for (const p of household) {
-            if (p.generation<=view.generation && exposure(tree,p,yaw).label>0.35) {
-                bounds.push(lens.project(p.pos));
-            }
-        }
-        const xs=bounds.map(p=>p.x), ys=bounds.map(p=>p.y);
-        const l=Math.min(...xs), r=Math.max(...xs), t=Math.min(...ys), b=Math.max(...ys);
-        const zoom=clamp(Math.min(spanX/(r-l+1),spanY/(b-t+1)),0.1,3.25);
         let score=zoom-1.5*Math.abs(angleDelta(yaw,currentYaw));
         for (const [j,p] of targets.entries()) {
-            const zone=exposure(tree,p,yaw);
-            if (zone.label>0 && sight.visible(lens.eye,p.pos,view,p)) {
+            const zone=exposure(tree,p,lens);
+            if (zone.label>0 && sight.visible(lens,p.pos,view,p)) {
                 // A comparison seeks a shared angle when both endpoints
                 // are in front. Otherwise the first endpoint takes priority.
                 if (compare && j<2 && zone.label>0.28) score+=j===0 ? 460 : 280;
                 score+=(j===0 ? 320 : 20)*zone.label;
             }
         }
-        const sample=dots.slice(0,12);
+        const sample=people.slice(0,12).map(p=>lens.project(p.pos));
         for (const a of sample) for (const b of sample) {
-            if (a!==b && Math.hypot(a.x-b.x,a.y-b.y)*zoom<34) score-=0.55;
+            if (a!==b && Math.hypot(a.x-b.x,a.y-b.y)<34) score-=0.55;
         }
         if (score>bestScore) {
-            // The margins are screen pixels after zoom, not world distances.
-            lens.move((l+r)/2-cx-gutter/(2*zoom),(t+b)/2-cy+6/zoom);
             bestScore=score;
-            best={...target,zoom};
+            best=target;
         }
     }
     return best;

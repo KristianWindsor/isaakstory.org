@@ -432,7 +432,7 @@ export function prairie(renderer,small) {
             color=light(color,normalize(n+sun*.38),open,world);
             vec3 mirror=heaven(normalize(vec3(world.x-cameraPosition.x,length(world.xz-cameraPosition.xz)*.05,world.z-cameraPosition.z)));
             color=mix(color,mirror*mix(.93,.8,night),water);
-            gl_FragColor=vec4(haze(color,cameraPosition,world),1.);
+            gl_FragColor=vec4(misted(color,cameraPosition,world),1.);
         }`);
 
     const stone=material(`
@@ -467,7 +467,7 @@ export function prairie(renderer,small) {
             color*=.70+.30*smoothstep(0.,.2,local.y);
             vec3 n=normalize(N+(fine.rgb-.5)*(.12+base*.7));
             color=light(color,n,sunlit(world+N*3.,.0008),world);
-            gl_FragColor=vec4(haze(color,cameraPosition,world),1.);
+            gl_FragColor=vec4(misted(color,cameraPosition,world),1.);
         }`);
 
     const needles=material(`
@@ -490,7 +490,7 @@ export function prairie(renderer,small) {
             vec3 n=normalize(N);
             vec3 way=normalize(world-cameraPosition);
             color=light(color,n,1.,world)+(1.-night)*vec3(.16,.13,.04)*pow(max(0.,dot(way,sun)),2.);
-            gl_FragColor=vec4(haze(color,cameraPosition,world),1.);
+            gl_FragColor=vec4(misted(color,cameraPosition,world),1.);
         }`,{side:DoubleSide});
 
     const plain=material(`
@@ -502,7 +502,7 @@ export function prairie(renderer,small) {
         }`,`
         varying vec4 dye;
         void main(){
-            vec3 color=haze(light(dye.rgb,normalize(N),1.,world),cameraPosition,world);
+            vec3 color=misted(light(dye.rgb,normalize(N),1.,world),cameraPosition,world);
             // After dark, a lamp in about half the houses.
             float lamp=step(.46,dye.w)*step(abs(N.y),.3);
             color=mix(color,vec3(.93,.66,.30)*(.45+.55*fract(dye.w*37.)),night*lamp*.8);
@@ -519,7 +519,7 @@ export function prairie(renderer,small) {
         varying float base;
         void main(){
             vec3 color=light(mix(vec3(.17,.17,.18),vec3(.55,.68,.76),base),normalize(N),1.,world);
-            gl_FragColor=vec4(haze(color,cameraPosition,world),1.);
+            gl_FragColor=vec4(misted(color,cameraPosition,world),1.);
         }`);
 
     const grass=material(`
@@ -552,7 +552,7 @@ export function prairie(renderer,small) {
             vec3 day=cured*(mix(.52,.80,t)+open*mix(.26,.62,t)*vec3(1.,.90,.66)+open*through*t*vec3(.42,.32,.12));
             float glow=exp(-dot(root.xz,root.xz)/420000.);
             vec3 dark=mix(vec3(.10,.145,.19),vec3(.19,.24,.26),t)*(.6+.5*look.x)+glow*t*vec3(.02,.15,.26);
-            dye=haze(mix(day,dark,night),cameraPosition,p);
+            dye=misted(mix(day,dark,night),cameraPosition,p);
             gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
         }`,`
         varying vec3 dye;

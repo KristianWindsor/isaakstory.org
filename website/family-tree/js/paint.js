@@ -1,4 +1,4 @@
-import {clamp, distance, sequence, turn} from './layout.js';
+import {clamp, sequence, turn, twigWidth} from './layout.js';
 import {height as ground, horizon, spruces, stones, toward, town} from './place.js';
 import {sky} from './sky.js';
 
@@ -22,7 +22,7 @@ export function paintModel(canvas,model,tones) {
     const place=(lens,{x,y,z})=>lens.project({x:x/lens.radial,y,z:z/lens.radial});
 
     function hill(lens,width,height,night) {
-        const level=lens.oy+horizon*distance*lens.scale;
+        const level=lens.oy+horizon*lens.reach*lens.scale;
         if (night) {
             if (!stars) stars=sky(width,height,ratio);
             ctx.drawImage(stars,0,0,width,height);
@@ -36,7 +36,7 @@ export function paintModel(canvas,model,tones) {
         ctx.beginPath();
         ctx.moveTo(0,height);
         for (let i=0;i<=48;i++) {
-            const x=width*i/48, side=Math.atan((x-lens.ox)/(lens.scale*distance));
+            const x=width*i/48, side=Math.atan((x-lens.ox)/(lens.scale*lens.reach));
             let top=height;
             for (const reach of [12000,20000,30000,42000]) {
                 const a=side-lens.yaw, spot={x:Math.sin(a)*reach,z:-Math.cos(a)*reach};
@@ -50,7 +50,7 @@ export function paintModel(canvas,model,tones) {
             [[0,'#e8cf9b'],[0.12,'#d9b770'],[0.4,'#c79f58'],[1,'#a67f42']]) field.addColorStop(at,color);
         ctx.fillStyle=field;
         ctx.fill();
-        const shown=things=>things.map(t=>({t,p:place(lens,t)})).filter(({p})=>p.perspective>0 && p.x>-90 && p.x<width+90);
+        const shown=things=>things.map(t=>({t,p:place(lens,t)})).filter(({p})=>p.range>60 && p.x>-90 && p.x<width+90);
         for (const {t,p} of shown(far).reverse()) {
             const k=lens.scale*p.perspective, w=t.w*k, h=t.h*k;
             ctx.fillStyle=night ? '#101c22' : t.kind==='tree' ? '#a5a274' : t.kind==='house' ? '#ece2cd' : '#cdc3b0';
@@ -96,7 +96,7 @@ export function paintModel(canvas,model,tones) {
     // Grass and markers on one side of the trunk, from the back forward.
     function yard(lens,width,height,night,front) {
         const things=[...tufts,...graves].map(t=>({t,p:place(lens,t)}))
-            .filter(({p})=>(p.depth>170)===front && p.perspective>0 && p.perspective<5 && p.x>-60 && p.x<width+60 && p.y<height+90)
+            .filter(({p})=>(p.depth>170)===front && p.range>60 && p.x>-60 && p.x<width+60 && p.y<height+90)
             .sort((a,b)=>a.p.depth-b.p.depth);
         for (const {t,p} of things) {
             const k=lens.scale*p.perspective;
@@ -159,16 +159,18 @@ export function paintModel(canvas,model,tones) {
         return 'hsl('+hue+' '+saturation*near+'% '+(85+(shade-85)*near)+'%)';
     };
     function limb(part,lens,neon) {
-        // Roots go into the ground. Stop where they meet it.
-        let count=part.points.length;
-        if (!part.owner && !part.trunk) {
-            const under=part.points.findIndex(({x,y,z},i)=>i>1 && y<ground(x*lens.radial,z*lens.radial));
-            if (under>0) count=under;
-            if (part.points[0].y<ground(part.points[0].x*lens.radial,part.points[0].z*lens.radial)) return;
-        }
-        const points=part.points.slice(0,count).filter(p=>!part.trunk || p.y>-12).map(lens.project);
-        const radii=part.trunk ? part.radii.slice(-points.length) : part.radii;
-        const size=Math.max(...part.radii)*lens.scale*points[0].perspective;
+        // Roots go into the ground. Stop where they meet it. Leave out the end
+        // of a limb that runs past the eye too, at the same distance where the
+        // sight lines ignore it.
+        const width=Math.max(...part.radii), rooted=!part.owner && !part.trunk;
+        const thin=width<twigWidth, [lo,hi]=lens.clear.wood;
+        const buried=rooted ? part.points.findIndex(({x,y,z})=>y<ground(x*lens.radial,z*lens.radial)) : -1;
+        const points=part.points.map((p,i)=>{
+            const s=lens.project(p), under=buried>=0 && i>buried || part.trunk && p.y<-12;
+            return {...s,radius:under ? 0 : part.radii[i]*(thin ? lens.slim(s.range) : 1)};
+        }).filter(p=>p.radius && p.range>Math.max((lo+hi)/2,1));
+        if (points.length<2) return;
+        const size=Math.max(...points.map(p=>p.radius))*lens.scale*points[0].perspective;
         ctx.beginPath();
         ctx.strokeStyle=neon ? 'hsl(204 74% '+40*light(part)+'%)' : tint(28,26,38,light(part));
         if (size<1.6) {
@@ -181,7 +183,7 @@ export function paintModel(canvas,model,tones) {
         const normals=points.map((_,i)=>{
             const a=points[i-1] || points[i], b=points[i+1] || points[i];
             const dx=b.x-a.x, dy=b.y-a.y;
-            const k=lens.scale*radii[i]*points[i].perspective/Math.max(0.01,Math.hypot(dx,dy));
+            const k=lens.scale*points[i].radius*points[i].perspective/Math.max(0.01,Math.hypot(dx,dy));
             return {x:dy*k,y:-dx*k};
         });
         for (let n=0;n<strips;n++) {
@@ -222,7 +224,8 @@ export function paintModel(canvas,model,tones) {
                 if (!part.owner || part.points!==part.owner.points) continue;
                 for (const leaf of group.get(part.owner) || []) {
                     const p=lens.project(leaf.center);
-                    const length=leaf.length*lens.scale*p.perspective;
+                    const length=leaf.length*lens.scale*p.perspective*lens.slim(p.range);
+                    if (!length) continue;
                     const x=Math.cos(leaf.angle+lens.yaw)*length*lens.radial;
                     const y=-leaf.tilt*length;
                     ctx.fillStyle=neon ? 'hsl(202 80% '+(17+leaf.shade*37)*light(part)+'%)' :

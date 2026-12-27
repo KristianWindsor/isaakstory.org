@@ -20,7 +20,7 @@ export const air=`
         return mix(day,dark,night);
     }
     // Distance washes everything toward the color of the sky just above the horizon.
-    vec3 haze(vec3 color,vec3 from,vec3 to){
+    vec3 misted(vec3 color,vec3 from,vec3 to){
         vec3 way=to-from;
         float d=length(way);
         float thick=1.-exp(-pow(max(0.,d-5200.)/27000.,1.15));

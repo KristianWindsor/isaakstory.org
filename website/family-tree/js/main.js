@@ -295,8 +295,9 @@ function guide() {
         node('p','Spin the tree sideways or use the arrows beside the branch name. Names appear as their branches turn toward you. Pale dots mark relatives coming into view.'),
         node('p','Double-click a limb or double-tap a name to focus on that family. Use the family name to browse everyone in the branch, and Whole tree to return.'),
         node('p','Start at the roots. Each dot marks a person. Follow a branch upward to the next generation. Select the count under the title to grow the tree one generation at a time.'),
-        node('p','Pick a name or dot to light the path from Michael Andreas to that person. Zoom for more names, or use Find connection to trace the path between any two people.'),
-        node('p','Use the leaf button to switch between daylight and a blue tree at nightfall. Drag sideways to turn the tree. Use the turn or pan button to choose what dragging does. Hold Shift for the other mode. Scroll or pinch to zoom. Use the arrow keys to move, + and − to zoom and Home to start over.'));
+        node('p','Scroll or pinch toward a person or fork to move in among the branches. More names appear as they draw apart. Up close, turning goes around the part you moved to. Zoom out to see the whole tree again.'),
+        node('p','Pick a name or dot to light the path from Michael Andreas to that person, or use Find connection to trace the path between any two people.'),
+        node('p','Use the leaf button to switch between daylight and a blue tree at nightfall. Drag sideways to turn the tree. Use the turn or pan button to choose what dragging does. Hold Shift for the other mode. Use the arrow keys to move, + and − to zoom and Home to start over. With a name focused by Tab, + moves toward that person.'));
     section('Reading the lines');
     content.append(node('p','Amber traces Allegra’s branch. Each numbered level represents one generation. Lilac lines join spouses. The highlighted route between two people is mint green.'),
         node('p','Dashed lines mark uncertain links. Michael Andreas is a single root in this view. The 1952 chart names Johann Michel as Karl’s father. Another account names Andreas as the younger Michel’s father. Their identities and Karl’s parentage remain open questions.','note'),
@@ -314,8 +315,8 @@ function setRotate(on) {
     view.rotate(on);
     $('rotate').setAttribute('aria-pressed',String(on));
     $('pan').setAttribute('aria-pressed',String(!on));
-    $('hint').textContent = on ? 'Drag to turn   ·   Scroll to zoom   ·   Shift + drag to pan' : compact.matches ?
-        'Pinch to zoom · Drag to pan' : 'Drag to pan   ·   Scroll to zoom   ·   Shift + drag to rotate';
+    $('hint').textContent = on ? 'Drag to turn   ·   Scroll to move closer   ·   Shift + drag to pan' : compact.matches ?
+        'Pinch to zoom · Drag to pan' : 'Drag to pan   ·   Scroll to move closer   ·   Shift + drag to rotate';
 }
 function reset() {
     close();

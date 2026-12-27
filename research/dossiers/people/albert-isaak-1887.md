@@ -9,6 +9,7 @@ aliases:
   - "A. F. Isaak"
 related_ids:
   - david-isaak-1860
+  - eva-roesch-isaak-1900
   - gottlieb-isaak-1834
   - solomon-isaak-1865
   - eureka-south-dakota
@@ -112,7 +113,7 @@ The state **Record of Marriage**, no. **71412**, registered no. **1209**, gives 
 
 Eureka town itself was enumerated in **McPherson** two months later. Preserve the clerk’s pairing of Eureka with Edmunds. A post office can serve someone outside town, and the record could also contain a county error. The profile’s “Edmonds” is a further spelling difference. The officiant’s surname looks like **Braun**, with “Pastor” and “Lutheran Year Book” on the line. A newspaper index has an F. Braun at Hosmer in 1922. That is a lead, insufficient to expand the signature. Check Hosmer Lutheran records for the witnesses and precise venue. A search of the Eureka Zion marriage index through 1920 missed this couple.[^family20][^marriage][^braun][^zion][^tree]
 
-The wedding ages agree with the later birth filings for **13 June 1887** and **10 July 1900**. That agreement outweighs the **29 and 22** on the January 1920 census and the **31 and 18** given for first marriage in 1930. Allegra recalled the anniversary of the armistice and said Eva had been working in a Eureka bank when the couple met. Where she received mail at marriage cannot settle where they met or [who introduced them](solomon-isaak-1865.md#did-henry-introduce-albert-and-eva).[^births][^family20][^family30][^memoir][^marriage]
+The wedding ages agree with the later birth filings for **13 June 1887** and **10 July 1900**. That agreement outweighs the **29 and 22** on the January 1920 census and the **31 and 18** given for first marriage in 1930. Allegra recalled the anniversary of the armistice and said Eva had been working in [a Eureka bank](eva-roesch-isaak-1900.md#which-banks-were-open) when the couple met. Where she received mail at marriage cannot settle where they met or [who introduced them](solomon-isaak-1865.md#did-henry-introduce-albert-and-eva).[^births][^family20][^family30][^memoir][^marriage]
 
 The 1920 clerk and his wife are a strong match despite those ages. The same schedule also assigns Russia to Albert’s mother. The 1930 entry gives Missouri, as did Hanna’s own line in 1900. The 1910 household has Iowa for her. Her [obituary](../../sources/dakota/hanna-hetzler-isaak-1861-1944-obituary.md) gives Illinois. The paired names, town, timing, store occupation and the deed later that year outweigh this inconsistent field. See [Hanna and the five children](david-isaak-1860.md#hanna-and-the-five-children).[^family20][^family30][^family00][^family10][^hanna][^farm]
 
