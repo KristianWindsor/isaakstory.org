@@ -5,6 +5,12 @@ title: "Kulm, Akkerman district, Bessarabia"
 aliases:
   - Culm
   - Madar
+  - Mardar
+  - Mardor
+  - Mardur
+  - Мардарская
+  - Павловская
+  - Кульмская
   - Paulsberg
   - Pidhirne
   - Підгірне
@@ -12,6 +18,8 @@ aliases:
   - Кульмъ
   - Culmea
 related_ids:
+  - founding-of-kulm-1815
+  - tarutino-uprising-1815
   - sofiental-bessarabia
   - akkerman-bessarabia
   - karl-isaak-1796
@@ -24,9 +32,9 @@ places:
 
 # Kulm, Akkerman district, Bessarabia
 
-Last researched 2026-12-26.
+Last researched 2026-12-27.
 
-**Kulm had good soil, its own land and too little of it almost from the start.** German-speaking Lutherans, most of them from Poland, settled the slope above the Kogilnik river in 1815. The Crown gave the community about 6,358 usable desyatinas (roughly 6,950 ha). A government survey made soon after 1827 set that against 60 desyatinas for each of 120 families and found land missing for 15 of them.[^survey] The allotment stayed the same while the population grew from about 762 in 1827 to 1,454 in the 1859 returns and 2,202 in 1875.[^survey][^list1859][^egunov]
+**Kulm had good soil, its own land and too little of it almost from the start.** German-speaking Lutherans, most of them from Poland, settled the slope above the Kogilnik river in 1815. The Crown gave the community about 6,358 usable desyatinas (roughly 6,950 ha). The [1818 return](../events/founding-of-kulm-1815.md#counting-families-and-land) already found a shortfall for 108 grouped households.[^first] A government survey using figures for 1827 set that against 60 desyatinas for each of 120 families and found land missing for 15 of them.[^survey] The allotment stayed the same while the population grew from about 762 in 1827 to 1,454 in the 1859 returns and 2,202 in 1875.[^survey][^list1859][^egunov]
 
 That is the background to [Gottlieb Isaak’s](../people/gottlieb-isaak-1834.md#the-cost-of-a-bad-harvest) one-line reason for leaving, the “shortage of land.” [Karl Isaak](../people/karl-isaak-1796.md) held farm no. 93 of 108. He had at least seven sons.[^memoir][^farms] The biggest gap is Kulm’s own paperwork. No land register, revision list or farm inventory has been read that shows how no. 93 passed on or what the landless married sons lived on.
 
@@ -36,9 +44,13 @@ That is the background to [Gottlieb Isaak’s](../people/gottlieb-isaak-1834.md#
 
 ## A valley, then a hill
 
-The families reached Bessarabia in the fall of 1814 and spent the winter in Moldavian villages. In spring 1815, 124 families with 520 people went out to the steppe assigned to them. Gottfried Radach had led most of them. Treichel’s list of 1 September 1815 includes **Isaak, from the area of Fabianitz** (Pabianice near Łódź), Winter from Brokowa and Schultze from Pomerania.[^founding][^report]
+The [founding dossier](../events/founding-of-kulm-1815.md) follows the settlers from their departure districts through the first harvests. They reached Bessarabia in the fall of 1814 and spent the winter in Moldavian villages. Treichel gives 124 families with 520 people in spring 1815. The earlier report has 80, then 28 more. Gottfried Radach had led most of them. The September list as printed by Treichel includes **Isaak, from the area of Fabianitz** (Pabianice near Łódź), Winter from Brokowa and Schultze from Pomerania.[^treichel][^report]
 
-Two accounts explain the move uphill. The 1848 report blames fog, unhealthy air, saltpeter and sand in the valley, and the work of dragging loaded wagons down steep slopes. A commission of twelve men went looking for water and found springs all over the hillside. The later history adds that the fields were up there anyway. The colonial authorities approved the new site on condition that there was water.[^report][^founding] By 1827 the surveyors called the position “most pleasant and advantageous” and counted 120 wells.[^survey]
+Martin Wegner signed as headman in September according to Treichel. The arrest of the parish pastor, Friedrich Schnabel, took place at **Elisabeth**, ten versts away. See [the competing accounts](../events/tarutino-uprising-1815.md#how-the-stories-diverge) and [evidence for a return](../events/tarutino-uprising-1815.md#independent-checks-on-the-ending). Neither a named participant from Kulm nor a parallel punishment of Wegner or Radach has emerged.[^schnabel]
+
+Two accounts explain the move uphill. The 1848 report blames fog, unhealthy air, saltpeter and sand in the valley, and the work of dragging loaded wagons down steep slopes. A commission of twelve men went looking for water and found springs all over the hillside. Both place the best fields up on the hill. The colonial authorities approved the new site on condition that there was water.[^report][^founding] By 1827 the surveyors called the position “most pleasant and advantageous” and counted 120 wells.[^survey]
+
+The settlers’ office lists plan no. 5 in three stages, **Мардарская → Павловская → Кульмская**. It puts Kulm in Schnabel’s proposed district. The survey of 1818 is better evidence for the date of official usage than the retrospective intervals below. Compare [the early names](../events/founding-of-kulm-1815.md#the-early-names).[^names]
 
 | Name | Origin | Evidence |
 |---|---|---|
@@ -47,17 +59,19 @@ Two accounts explain the move uphill. The 1848 report blames fog, unhealthy air,
 | Kulm | Battle of Kulm in Bohemia, August 1813 | Ordered by the interior minister, says the 1848 report, which adds that the motive is unknown. The battle is the later history’s explanation. It fits the names of neighbors such as Leipzig, Tarutino and Borodino.[^report][^founding] |
 | Pidhirne (Підгірне) | Present name | AHSGR point 46.2510 N, 29.0442 E.[^ahsgr] |
 
-The surveyors saw two lines of houses along 2½ versts (2.7 km). The homeland book gives a street about 100 m wide with yards of 40 by 250 m, one desyatina each. The first shelters were poles and woven branches covered with grass or sod.[^survey][^founding]
+The 1818 description gives the two lines of houses a length of 2¼ versts, the later survey 2½ versts (2.7 km).[^first] The homeland book gives a street about 100 m wide with yards of 40 by 250 m, one desyatina each. The first shelters were poles and woven branches covered with grass or sod.[^survey][^founding]
 
-What the Crown supplied: flour (one pud of rye flour a month per person), salt, seed, a pair of oxen, a cow, a wagon, plow, harrow, scythe, sickle, tubs and pails, some building timber and a daily allowance of 5 kopeks a head. The two accounts differ on details. Families also brought between 400 and 1,000 rubles in cash and goods, according to the 1848 report. That report says 80 original families and 28 later ones made up the 108 farms. The homeland book starts from 124 families and has the surplus move away.[^report][^founding]
+The village histories describe supplies of flour (one pud of rye flour a month per person), salt, seed, a pair of oxen, a cow, a wagon, plow, harrow, scythe, sickle, tubs and pails, some building timber and a daily allowance of 5 kopeks a head for those in need. The two accounts differ on details. Families also brought between 400 and 1,000 rubles in cash and goods, according to the 1848 report. That report says 80 original families and 28 later ones made up the 108 farms. Treichel and the later homeland book start from 124 families and have some of the surplus move away and others remain without farms.[^report][^founding]
 
 ## Why the land ran out
 
-**The terms.** The homeland book lists 60 desyatinas for each family “as personal and hereditary property,” ten years without taxes, cash help, freedom from conscription and freedom of religion.[^founding] The colonist statute is more exact. Crown land was the permanent hereditary possession **of the community**, not of any one person (§159). No part could be sold, given up or mortgaged without the consent of the community and its superiors (§160). The youngest son inherited (§170). Division needed official approval and had to leave a workable farm (§173).[^statute]
+**The terms.** The homeland book lists 60 desyatinas for each family “as personal and hereditary property,” ten years without taxes, cash help, freedom from conscription and freedom of religion.[^founding] The 1818 survey describes common possession without division into family plots and the office letting unused ground for communal revenue. It counts two outlying tenant farms at Kulm.[^first] The statute below describes the later legal position. Crown land was the permanent hereditary possession **of the community**, not of any one person (§159). No part could be sold, given up or mortgaged without the consent of the community and its superiors (§160). The youngest son inherited (§170). Division needed official approval and had to leave a workable farm (§173).[^statute]
 
-**The count.** The survey’s own arithmetic needs care. It prints 6,358 desyatinas 2,032 sazhens of usable land, compares this with 7,200 for 120 families and reports 893 desyatinas 1,553 sazhens missing, “for 15 families.” Subtraction gives 841 desyatinas 368 sazhens, about 14 families. The conclusion holds either way. The figure of 6,358 also appears in the 1848 report. Treichel’s 6,460 and the homeland book’s 6,360 are close variants.[^survey][^report][^farms]
+**The count.** Both surveys give 6,358 desyatinas 2,032 square sazhens of usable land. The [earlier average](../events/founding-of-kulm-1815.md#counting-families-and-land) does not follow directly from that figure. The 1848 report also gives 6,358 and 2,032. Treichel’s 6,460 and the homeland book’s 6,360 are variants.[^first][^survey][^report][^farms]
 
-**The result.** 108 families held farms. The rest were laborers or craftsmen who belonged to the village but had no vote in its assembly.[^founding] Only sons took over land. Daughters received a share in money, small by the homeland book’s account. An unmarried sister could stay for life in her parents’ house and received a piece of land to live from, and a surviving parent usually kept one too.[^succession]
+**The 1827 shortfall can be reproduced.** I previously treated the published shortage as a bad subtraction. The 120 families at 60 desyatinas needed 7,200. Subtracting all usable land gives 841 desyatinas 368 square sazhens, about 14 farms. The survey says **893 desyatinas 1,553 square sazhens**, for 15. The difference, **52 desyatinas 1,185 square sazhens**, is exactly the entry for oak scrub. Excluding that land from the family calculation explains every digit. The later history calls the wood common, like pasture. This makes an exclusion plausible, though the survey gives no rule explaining its choice. It does not resolve the 1818 discrepancy.[^survey][^wood]
+
+**The result.** The numbered list has 108 holdings.[^farms] The rest were laborers or craftsmen who belonged to the village but had no vote in its assembly.[^founding] Only sons took over land. Daughters received a share in money, small by the homeland book’s account. An unmarried sister could stay for life in her parents’ house and received a piece of land to live from, and a surviving parent usually kept one too.[^succession]
 
 Dividing the usable land by the people gives a rough idea of the pressure. These are my calculations and they ignore any land bought or rented outside the colony.
 
@@ -74,15 +88,16 @@ For the Isaaks this is background, not proof. Gottlieb says there was too little
 | Returns | Yards or houses | Male | Female | Total | Horses | Cattle | Sheep |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 1815 | — | 270 | 250 | 520 | — | — | — |
+| 1818 | 75 built, 33 nearing completion | 322 | 302 | 624 | 140 | 1,288 | 200 |
 | 1827 | 107 houses | 391 | 371 | 762 | 357 | 1,714 | 987 |
 | 1859 series | 137 yards | 752 | 702 | 1,454 | — | — | — |
 | 1862, parish | — | — | — | 1,487 | — | — | — |
 | 1870 | 198 houses | 997 | 1,005 | 2,002 | 986 | 1,381 | 2,065 |
 | 1875 | 201 houses | 1,099 | 1,103 | 2,202 | 780 | 1,467 | 2,760 |
 
-Sources in order: homeland book, survey, imperial list, Tarutino parish report, Egunov.[^founding][^survey][^list1859][^parish1862][^egunov] The survey prints 379 women in 1827. Its two rows, 200 “Prussians” and 171 “Poles,” add up to 371. Those labels describe where the families came from. Both groups were German-speaking Lutherans. Sheep in 1870 and 1875 include goats.
+The 1815 row is Treichel’s estimate, the next two come from the early surveys and the rest from the imperial list, Tarutino parish report and Egunov.[^treichel][^first][^founding][^survey][^list1859][^parish1862][^egunov] The survey prints 379 women in 1827. Its two rows, 200 “Prussians” and 171 “Poles,” add up to 371. Those labels describe where the families came from. Both groups were German-speaking Lutherans. Sheep in 1870 and 1875 include goats.
 
-In 1827 the village had 66 stone houses, 41 of unfired brick, two windmills, a mill in an earthen building and 108 newly planted vineyards and orchards, one for each farm.[^survey] In 1859 the list notes a Lutheran prayer house and a village school. The last column is **blank** for Karpenko, the later Sofiental.[^list1859] By the 1870s Kulm had a steam mill, a school and the office of its own volost (township). Egunov rates it *well-to-do*, the middle of three grades.[^egunov]
+In 1827 the village had 66 stone houses, 41 of unfired brick, two windmills, a mill in an earthen building and 108 newly planted vineyards and orchards, as many as the original farm numbers.[^survey] In 1859 the list notes a Lutheran prayer house and a village school. The last column is **blank** for Karpenko, the later Sofiental.[^list1859] By the 1870s Kulm had a steam mill, a school and the office of its own volost (township). Egunov rates it *well-to-do*, the middle of three grades.[^egunov]
 
 ## Mayors, herdsmen and funds
 
@@ -102,7 +117,7 @@ Before a wedding the mayor, the secretary and two appraisers listed what the bri
 
 Services were first held outdoors or in houses. A stone prayer house opened in 1831 and was soon too small. The church was begun in 1865 and dedicated in October 1868, after the Isaaks had left. Kulm belonged to the parish of Tarutino, about 11 km away. The pastor preached about twelve times a year. On other Sundays the sexton, who was also the schoolteacher, read a sermon. He baptized most children and buried most of the dead.[^church][^parish1862] The dates and costs of the church come from the homeland book alone.
 
-School began in a rented house by 1822. Schoolhouses followed in 1831 and 1842. Children came from mid-November to mid-February, when there was no field work. When Johann Straub took over in 1846 he had 250 pupils, 80 of whom could read and 60 write. **This was Gottlieb and Louise’s school.** Gottlieb turned twelve that October and Louise was eight.[^school] In 1862, 264 children and one teacher shared the school, for 139 rubles a year plus grain, housing and heating.[^parish1862]
+The 1818 return assigns a teacher to each colony and describes stone schools under construction across the settlements. Kulm’s own reported accounts show school rent in 1822. The 1831 date is for the first local purpose-built school in Treichel. A [Romanian table](../events/founding-of-kulm-1815.md#who-led-the-settlers) also gives 1820 for a prayer house, a date still needing confirmation.[^first][^treichel][^prayer] Schoolhouses followed in 1831 and 1842. Children came from mid-November to mid-February, when there was no field work. When Johann Straub took over in 1846 he had 250 pupils, 80 of whom could read and 60 write. **This was Gottlieb and Louise’s school.** Gottlieb turned twelve that October and Louise was eight.[^school] In 1862, 264 children and one teacher shared the school, for 139 rubles a year plus grain, housing and heating.[^parish1862]
 
 People spoke Low German. Swabian families from other colonies arrived in number only after the emigration of the 1870s.[^founding] Couples went to the pastor in Tarutino three weeks before the wedding. He tested their catechism, and the banns were read on the next three Sundays.[^wedding] This custom may explain [the two dates for the Isaaks’ wedding](../people/louise-schulz-isaak-1838.md#two-wedding-dates).
 
@@ -119,6 +134,7 @@ Farmers on the upper side of the street had shallow wells. On the lower side the
 | Year | Event | Source |
 |---|---|---|
 | 1816 | Lean year. The Crown’s seed helped | 1848 report[^report] |
+| 1817 | 14 deaths indexed, eight of children aged three or less | [First losses](../events/founding-of-kulm-1815.md#crops-work-and-loss)[^mortality] |
 | 1823, 1833, 1844, 1864 | Cattle plague | Homeland book[^badharvests] |
 | 1826, 1827, 1847 | Locusts | Homeland book[^badharvests] |
 | July 1831 | Cholera kills 20 in a month, mostly aged 30–40 | 1848 report[^report] |
@@ -159,7 +175,8 @@ Many families left for the Dakotas from the 1870s on. Settlers named Kulm, North
 
 | Source | What it adds | Limits | How to access |
 |---|---|---|---|
-| Civil survey of the Budjak, 1822–28[^survey] | People, livestock, buildings and land in 1827, and the official shortage | Two sums are wrong. Printed only in 1899 | [Russian](../../sources/bessarabia/survey-of-the-budjak-1822-1828-kulm-akkerman-ru.md) · [English](../../sources/bessarabia/survey-of-the-budjak-1822-1828-kulm-akkerman-en.md) · [scan](https://archive.org/details/statisticheskoeopisaniebessarabiisobstve80) |
+| 1818 survey, 1819 office table and early registers[^first][^names][^mortality] | First households, parish and building progress | Versions and gaps in the [founding inventory](../events/founding-of-kulm-1815.md#source-inventory) | [Russian](../../sources/bessarabia/kulm-1818-survey-ru.md) · [English](../../sources/bessarabia/kulm-1818-survey-en.md) |
+| Civil survey of the Budjak, 1822–28[^survey] | People, livestock, buildings and land in 1827, and the official shortage | Female total conflicts with rows. Apparent exclusion of scrub from the shortage. Printed in 1899 | [Russian](../../sources/bessarabia/survey-of-the-budjak-1822-1828-kulm-akkerman-ru.md) · [English](../../sources/bessarabia/survey-of-the-budjak-1822-1828-kulm-akkerman-en.md) · [scan](https://archive.org/details/statisticheskoeopisaniebessarabiisobstve80) |
 | *Kulm Community Homeland Book*, 1968[^founding] | Institutions, mayors, customs, the 1848 report, parish reports | Written by former villagers, often from memory. Read in Konrad’s 2005 translation | [Text](../../sources/bessarabia/kulm-community-homeland-book.md) |
 | Imperial list for 1859 and Egunov’s returns, 1870–75[^list1859][^egunov] | Comparable figures for Kulm and Sofiental | Dates of the 1859 counts vary | [1859](../../sources/bessarabia/sofiental-1859-settlement-list-en.md) · [1870–75](../../sources/bessarabia/sofiental-1870-1875-settlement-list-en.md) |
 | Kulm parish indexes, 1824–85[^kulmindex][^deaths] | Families, epidemics | Years missing. No causes of death | [Combined index](../../sources/bessarabia/kulm-parish-records-1824-1885.md) |
@@ -178,6 +195,14 @@ Many families left for the Dakotas from the 1870s on. Settlers named Kulm, North
 - **Not opened.** Arthur Flegel, *Extended Relationships of the Kulm, Leipzig, Tarutino Communities* (GRHC, 2016), and Ute Schmidt, *Bessarabia* (GRHC, 2011). Library copies.
 
 ## Citations
+
+[^first]: [*Сынъ Отечества*, no. 33, 1823](https://upload.wikimedia.org/wikipedia/commons/0/0a/%D0%A1%D1%8B%D0%BD_%D0%9E%D1%82%D0%B5%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%B0_1823_%D0%A2%D0%BE%D0%BC_087_688_%D1%81..pdf#page=299), pp. 293–95, 300–302 and [308–310](https://upload.wikimedia.org/wikipedia/commons/0/0a/%D0%A1%D1%8B%D0%BD_%D0%9E%D1%82%D0%B5%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%B0_1823_%D0%A2%D0%BE%D0%BC_087_688_%D1%81..pdf#page=314). [Kulm entry](../../sources/bessarabia/kulm-1818-survey-en.md).
+[^treichel]: David Treichel, *Deutscher Volkskalender für Bessarabien*, 1932, [pp. 81–82](https://nbn-resolving.org/urn:nbn:de:bvb:355-ubr13933-0085-1), [p. 87](https://nbn-resolving.org/urn:nbn:de:bvb:355-ubr13933-0091-6) and [p. 89](https://nbn-resolving.org/urn:nbn:de:bvb:355-ubr13933-0093-8).
+[^names]: [Sapozhnykov et al., 2026](https://www.academia.edu/176518072/Southern_Bessarabia_and_Budjak_in_the_1808_1820s_Sources_on_Archaeology_History_and_Cartography_Південна_Бессарабія_та_Буджак_у_1808_1820_х_роках_джерела_з_археології_історії_картографії_2026), pp. 53–54, Odesa 6/1/1245, leaves 10–10v. [Official names in 1818](https://upload.wikimedia.org/wikipedia/commons/0/0a/%D0%A1%D1%8B%D0%BD_%D0%9E%D1%82%D0%B5%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%B0_1823_%D0%A2%D0%BE%D0%BC_087_688_%D1%81..pdf#page=302), pp. 296–97.
+[^schnabel]: [RGIA 383/29/407](https://fgurgia.ru/object/2389353679), catalogue title, [Druzhinina, pp. 142–43](https://files.znu.edu.ua/files/Bibliobooks/Dotsenko/0013216.pdf#page=73), [Tarutino distance](https://upload.wikimedia.org/wikipedia/commons/0/0a/%D0%A1%D1%8B%D0%BD_%D0%9E%D1%82%D0%B5%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%B0_1823_%D0%A2%D0%BE%D0%BC_087_688_%D1%81..pdf#page=303).
+[^wood]: [Survey p. 193](https://archive.org/details/statisticheskoeopisaniebessarabiisobstve80/page/n194/mode/1up) and [Kulm homeland book](../../sources/bessarabia/kulm-community-homeland-book.md), paragraph “According to the Community Report of 1848, the Kulm oak forest”.
+[^prayer]: V. Chirtoagă, [church history, p. 152](https://ich.md/wp-content/uploads/2014/04/REV.-Vol._III.pdf#page=153), Kulm in the Tarutino parish table.
+[^mortality]: Drefs, [deaths](https://www.odessa3.org/collections/bess/early/link/deaths.txt), all Kulm entries dated 1817, 1768270/3 p. 24.
 
 [^survey]: *Статистическое описаніе Бессарабіи собственно такъ называемой, или Буджака*, compiled 1822–28, Akkerman zemstvo, 1899, pp. 191–193. [Translation](../../sources/bessarabia/survey-of-the-budjak-1822-1828-kulm-akkerman-en.md#the-colony-of-kulm). Compared with the page scans.
 [^list1859]: Central Statistical Committee, *Бессарабская область*, St Petersburg, 1861, p. 22 no. 332 (PDF 59), index p. 82 (PDF 119). [Translation](../../sources/bessarabia/sofiental-1859-settlement-list-en.md), sections 3 and 5.
