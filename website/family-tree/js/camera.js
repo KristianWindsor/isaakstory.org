@@ -37,8 +37,8 @@ export function approach(camera,view,{point,x,y},factor,home) {
     const before=away(start.zoom);
     // Below home nothing is left to hold on to. Gather in gradually from
     // there, even once the zoom has reached its limit.
-    const past=!away(zoom), keep=Math.max(before && away(zoom)/before,factor**8);
-    for (const key of ['x','y','z']) next[key]=home[key]+((past ? start : next)[key]-home[key])*keep;
+    const keep=Math.max(before && away(zoom)/before,factor**8);
+    for (const key of ['x','y','z']) next[key]=home[key]+(next[key]-home[key])*keep;
     next.stretch**=keep;
     next.lean*=keep;
     return next;

@@ -83,6 +83,10 @@ export function projection(camera,{cx,cy,unit,radial=1,look}) {
     const clear={leaf:band(0.38,0.62),wood:band(0.16,0.3)};
     return {
         ox,oy,scale,radial,yaw,eye,reach,focus,near,range,
+        // Magnification of the trunk from afar and of the subject up close, for
+        // deciding how much to show. Facing another depth changes the zoom of
+        // the camera but not the picture, so the zoom is no guide to that.
+        power:zoom*reach/Math.max(1,range({x:0,z:0})*(1-nearness(reach))+focus*nearness(reach)),
         outlook:Math.atan2(x+swing*s,z+swing*c),
         // Leaves and limbs about to brush past the eye make way. They are
         // gone at the first distance and whole from the second.

@@ -49,7 +49,7 @@ The [sight-line test](../website/family-tree/js/sight.js) intersects the camera 
 `projection` in [layout.js](../website/family-tree/js/layout.js) is the one lens for the wood, pins, names, trails, sight lines and picking. [camera.js](../website/family-tree/js/camera.js) holds the movements, which know nothing about the page. [The scene](../website/family-tree/js/scene.js) turns input into movements and chooses the subject.
 
 - The camera faces a point, `x`, `y` and `z`, from a distance set by `zoom`. At zoom 1 the eye stands 4,300 units from the trunk. Zooming in brings it closer and widens the lens to nearly twice the angle, then keeps the lens and moves closer still. The branches never move.
-- A gesture keeps its subject until the pointer moves away. `refocus` faces a new subject without changing the picture, so a new choice never makes the view jump.
+- A gesture keeps its subject until the pointer moves away. `refocus` faces a new subject without changing the picture, so a new choice never makes the view jump. It does change `zoom`, so use the lens's `power` to decide how many names to show.
 - Turning is about the trunk from afar and about the subject up close, with a blend in between.
 - Everyone in a generation shares one height. Up close the eye rests between two generations, below the crown or above the roots, so that relatives at different depths don't line up in a row.
 - Leaves and twigs stop growing on screen from 800 units inward and shrink away just in front of the eye. Limbs there dissolve. The sight lines apply the same sizes and distances, so change them together with both renderers.

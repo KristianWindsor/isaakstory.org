@@ -317,6 +317,41 @@ for (const shape of [desktop,narrow]) {
         near(on(held,shape,person.pos).x,shape.cx+40,1e-6,'Drag');
         near(on(held,shape,person.pos).y,shape.cy-30,1e-6,'Drag');
     }
+    // An isolated family and a tree cut off at an early generation have a home
+    // of their own to back out to.
+    const johann=familyBranch(tree,get('c297')), members=[...johann.members];
+    const family=frame(tree,{...shape,...allowedView(tree,tree.generations,johann)},sight,members,
+        [johann.root,...johann.root.limbs],[johann.root.pos,...members.map(p=>p.pos)],tree.sectors[johann.root.branch].yaw);
+    for (const home of [family,{...initial,y:300,zoom:1.6}]) {
+        const point=get('c297').pos, spot=on(home,shape,point);
+        let camera=approach(home,shape,{point,...spot},4,home);
+        near(on(camera,shape,point).x,spot.x,1e-6,'Approach from a closer home');
+        for (let i=0;i<60;i++) {
+            const x=shape.right*0.8, y=shape.bottom-60;
+            camera=approach(camera,shape,{point:projection(camera,shape).at(x,y),x,y},0.9,home);
+        }
+        for (const key of ['x','y','z']) near(camera[key],home[key],0.1,'Backing out should center the family in focus');
+        near(camera.zoom,home.zoom*0.7,0.001,'Backing out should stop just beyond the family in focus');
+    }
+    // A pinch works from where it began. Closing the fingers bit by bit never
+    // makes the picture snap, not even on the way past the whole tree.
+    for (const times of [1.2,2,5]) {
+        const start=visit('c207',shape,times), x=shape.right*0.3, y=shape.top+120;
+        const pinch=k=>approach(start,shape,{point:projection(start,shape).at(x,y),x,y},k,initial);
+        let last=pinch(1);
+        for (let k=0.999;k>0.1;k*=0.999) {
+            const next=pinch(k);
+            for (const id of ['c117','c207','c319']) {
+                const a=on(last,shape,get(id).pos), b=on(next,shape,get(id).pos);
+                assert.ok(Math.hypot(a.x-b.x,a.y-b.y)<4,'Pinching out from '+times+' snapped at '+k);
+            }
+            last=next;
+        }
+    }
+    // Taking hold of a near or far branch of the whole tree leaves the number
+    // of names alone, since nothing has moved yet.
+    for (const id of ['c207','c319','c465','c297']) near(projection(refocus(initial,shape,get(id).pos),shape).power,
+        projection(initial,shape).power,1e-9,'A new subject from afar should not change the detail');
     // Close views on opposite sides are joined by a flight around the outside.
     const from=visit('c92',shape,8), to=visit('c465',shape,8), path=flight(from,to,shape);
     const parts=Array.from({length:61},(_,i)=>path(i/60));
@@ -328,18 +363,18 @@ for (const shape of [desktop,narrow]) {
 // Moving in separates a crowded fork. Compare with the former long lens at the
 // same magnification, looking at the same person, and count crowded pairs.
 {
-    let before=0, after=0, swept=[];
+    let before=0, after=0;
     for (const id of crown) {
         const person=get(id), camera=visit(id,desktop,4), lens=projection(camera,desktop), {scale}=lens;
         const spot=lens.project(person.pos), c=Math.cos(camera.yaw), s=Math.sin(camera.yaw);
-        const old=(pos,angle=0)=>{
-            const cos=Math.cos(camera.yaw+angle), sin=Math.sin(camera.yaw+angle);
-            const image=(p,x,z)=>{
-                const size=4300/(4300-(p.z*z+p.x*x)*1.16);
-                return {x:(p.x*z-p.z*x)*1.16*size,y:-(p.y-500)*size};
-            };
-            const home=image(person.pos,s,c), here=image(pos,sin,cos), k=scale/(4300/(4300-(person.pos.z*c+person.pos.x*s)*1.16));
-            return {x:spot.x+(here.x-home.x)*k,y:spot.y+(here.y-home.y)*k};
+        const image=p=>{
+            const size=4300/(4300-(p.z*c+p.x*s)*1.16);
+            return {size,x:(p.x*c-p.z*s)*1.16*size,y:-(p.y-500)*size};
+        };
+        const center=image(person.pos), k=scale/center.size;
+        const old=pos=>{
+            const {x,y}=image(pos);
+            return {x:spot.x+(x-center.x)*k,y:spot.y+(y-center.y)*k};
         };
         // The same people for both lenses: those the reader could name here.
         const group=tree.people.filter(p=>p.branch===person.branch && exposure(tree,p,lens).label>0.3 && sight.visible(lens,p.pos,desktop,p));
@@ -348,13 +383,10 @@ for (const shape of [desktop,narrow]) {
             const spots=group.map(p=>at(p.pos));
             return spots.reduce((n,a,i)=>n+spots.slice(i+1).filter(b=>Math.hypot(a.x-b.x,a.y-b.y)<40).length,0);
         };
-        before+=crowded(pos=>old(pos));
+        before+=crowded(old);
         after+=crowded(lens.project);
-        const moved=old(person.pos,0.42);
-        swept.push(Math.hypot(moved.x-spot.x,moved.y-spot.y));
     }
     assert.ok(after<before*0.6,'Moving in should separate a crowded fork: '+after+' close pairs instead of '+before);
-    assert.ok(Math.min(...swept)>300,'A 70-pixel turn used to sweep the subject away');
     console.log('Pins within 40 px of each other in three crowded forks:',before,'with the long lens,',after,'moving in');
 }
 // From among the branches, sight lines must still meet every leaf and limb.
@@ -362,13 +394,15 @@ for (const shape of [desktop,narrow]) {
 {
     const ray=new Ray(), corners=[new Vector3(),new Vector3(),new Vector3()], core=new Vector3(), hit=new Vector3();
     let hidden=0, cleared=0;
-    for (const id of ['c207','c465']) {
-        const camera=orbit(visit(id,desktop,closest),get(id).pos,0.4), lens=projection(camera,desktop);
+    // From the last angle some limbs pass right in front of the eye.
+    for (const [id,angle] of [['c207',0.4],['c465',0.4],['c297',5.2]]) {
+        const camera=orbit(visit(id,desktop,closest),get(id).pos,angle), lens=projection(camera,desktop);
         const bark=(lens.clear.wood[0]+lens.clear.wood[1])/2;
         for (const p of tree.people.filter((p,i)=>i%24===0 && lens.range(p.pos)>1)) {
             ray.origin.copy(lens.eye);
             ray.direction.copy(p.pos).sub(ray.origin).normalize();
-            let nearest=ray.origin.distanceTo(p.pos), found=null;
+            const length=ray.origin.distanceTo(p.pos);
+            let nearest=length, found=null;
             for (const {geometry,groups} of surfaces) {
                 const points=geometry.getAttribute('position'), cores=geometry.getAttribute('core');
                 for (const group of groups) {
@@ -385,16 +419,21 @@ for (const shape of [desktop,narrow]) {
                         if (away>=nearest) continue;
                         if (!slim && lens.range(hit)<bark) { cleared++; continue; }
                         nearest=away;
-                        found=group.owner ?? null;
+                        found=group;
                     }
                 }
             }
             const part=sight.first(lens,p.pos,desktop);
-            assert.equal(part ? part.owner ?? null : null,found,p.id+' judged differently from inside the crown at '+id);
+            assert.ok(part?.owner===found?.owner && !part===!found,p.id+' judged differently from inside the crown at '+id);
+            // Only the bark of a person's own fork may cover the pin.
+            const fork=found && !found.leaf && (found.owner?.child===p || found.owner?.parent===p || (found.trunk && p===tree.root));
+            assert.equal(sight.visible(lens,p.pos,desktop,p),!found || !!fork && length-nearest<found.radius*3.4+3,
+                p.id+' shown or hidden wrongly from inside the crown at '+id);
             if (part) hidden++;
         }
     }
     assert.ok(hidden>5,'Limbs should still hide people up close');
+    assert.ok(cleared>0,'A limb in front of the eye should make way');
 }
 // Names keep their places. Drag the real tree one pixel at a time through a
 // simulated clock and count each name that arrives, leaves or changes spots.
@@ -420,7 +459,7 @@ function drag(start,path=new Set(),shape={},subject=tree.root) {
                 (sight.visible(eye,p.pos,stage,p) || (names.up(p) && sight.around(eye,p,stage)));
         });
         visible=people;
-        const {list}=names.arrange(people,stage,{now,held,still:true,stage:[],limit:15*Math.min(1.7,target.zoom)});
+        const {list}=names.arrange(people,stage,{now,held,still:true,stage:[],limit:15*Math.min(1.7,eye.power)});
         const current=new Map(list.map(box=>[box.p,box]));
         let changes=0;
         for (const [p,box] of current) if (last.get(p)?.spot!==box.spot) changes++;

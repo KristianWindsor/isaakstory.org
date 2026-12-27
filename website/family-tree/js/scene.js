@@ -37,7 +37,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
     let animation, frameId, scope, savedCamera, clock;
     // What the reader is looking at, and the motion still to play out. Wheel
     // steps, buttons and keys add to the motion. A drag moves the view itself.
-    let subject, grip, pivot, gesture, momentum;
+    let subject, grip, pivot, gesture, momentum, speed = 0;
     const rest = {zoom:0, turn:0, x:0, y:0}, motion = {...rest};
     // The haze, clearing and center of the view follow a little behind.
     let look, shift = {x:0,y:0}, middle;
@@ -53,6 +53,16 @@ export function scene(tree, onSelect, onBranch, onTurn) {
             : height<510 ? 55 : mobile ? 94 : 83;
         const bottom = mobile && bounds.height ? bounds.top : height - (height<520 ? 68 : mobile ? 152 : 110);
         return {right,bottom,top,cx:right/2,cy:(top+bottom)/2,unit,radial,mobile,...allowedView(tree,lastGeneration,scope)};
+    }
+
+    // Frame the family in focus again whenever the space for it changes.
+    function settle(view) {
+        const space=[view.right,view.top,view.bottom,width,height,lastGeneration].join();
+        if (scope.space===space) return;
+        const people=[...scope.members].filter(p=>p.generation<=lastGeneration);
+        scope.space=space;
+        scope.home=frame(tree,view,sight,people,[scope.root,...scope.root.limbs],
+            [scope.root.pos,...people.map(p=>p.pos)],camera.yaw);
     }
 
     // Where backing out leads: the family in focus or the whole tree.
@@ -77,6 +87,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
             }
         }
         middle={cx:view.cx,cy:view.cy};
+        if (scope) settle(view);
         // Pointer positions are read against the center on screen right now.
         view.cx=cx=view.cx+shift.x;
         view.cy=cy=view.cy+shift.y;
@@ -121,7 +132,8 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         renderer.resize(width,height,ratio);
         middle=null;
         shift={x:0,y:0};
-        grip=null;
+        grip=gesture=null;
+        motion.zoom=0;
         if (route) fitRoute(false);
         else if (scope) frameBranch(false);
         request();
@@ -134,7 +146,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         const hot = route && edges.some(e=>route.edges.has(e));
         const lit = edges.some(e=>e.a===selected || e.b===selected || e.a===hover || e.b===hover);
         if (!hot && !lit && !main && !uncertain && !gap && !partner) return;
-        if (partner && !lit && !hot && camera.zoom<1.35) return;
+        if (partner && !lit && !hot && lens.power<1.35) return;
         const bearing=tree.sectors[branch.sector].yaw;
         if (!scope && !lens.near && Math.cos(lens.outlook-bearing)<0 && !hot) return;
         ctx.globalAlpha = hot || lit ? 1 : route || selected ? 0.15 : main ? 0.87 : 0.65;
@@ -165,16 +177,17 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         ctx.setLineDash([]);
     }
 
-    function dot(p,marked) {
-        const {x,y,perspective} = p.screen;
+    function dot(p,marked,power) {
+        const {x,y} = p.screen;
+        const size = camera.zoom*p.screen.perspective/power;
         const hot = active.has(p);
         const lit = p===hover || p===selected || hot;
         const ink = hot ? pathColor : p.direct ? warm : p.partner ? '#e1bdfa' : tree.sectors[p.branch].color;
         const near = focus.has(p);
         const visible = marked || lit || near;
-        const r = visible ? 3.1 : clamp(1.7*perspective*Math.sqrt(camera.zoom),1.1,3);
+        const r = visible ? 3.1 : clamp(1.7*size*Math.sqrt(power),1.1,3);
         ctx.globalAlpha = lit || near ? 1 : route || selected ? 0.19 : visible ? 1 :
-            clamp((camera.zoom-0.18)*0.56*perspective,0.26,0.87);
+            clamp((power-0.18)*0.56*size,0.26,0.87);
         ctx.globalAlpha*=p.screen.pin;
         if (visible) ctx.drawImage(p.direct ? goldGlow : blueGlow,x-13,y-13,26,26);
         ctx.fillStyle = ink;
@@ -349,13 +362,13 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         }
         if (route?.trail) trail.project(route.trail,lens,ratio,litPoints);
         visible.sort((a,b)=>b.screen.rank-a.screen.rank);
-        detailed=camera.zoom>=(detailed ? 1.38 : 1.5);
+        detailed=lens.power>=(detailed ? 1.38 : 1.5);
         view.floor=mobile && !document.querySelector('#panel').hidden ? view.bottom-2 : height-10;
         unblocked=p=>sight.around(lens,p,view)>=3;
         // Never move a name out from under the pointer, a finger or the keyboard.
         const focused=labels.contains(document.activeElement) && tree.byId.get(document.activeElement.dataset.person);
         const {list,busy,wait}=names.arrange(visible,view,{now,still:reduceMotion.matches,
-            limit:(mobile ? 9 : 15)*Math.min(1.7,scope ? Math.max(1,camera.zoom/1.65) : camera.zoom),
+            limit:(mobile ? 9 : 15)*Math.min(1.7,scope ? Math.max(1,lens.power/1.65) : lens.power),
             held:new Set([pressed,hover,focused].filter(Boolean)),
             stage:[selected,route,scope,lastGeneration,detailed,picks,view.right,view.top,view.bottom,width,height]});
         labelBoxes=list.filter(box=>box.up);
@@ -371,7 +384,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
             ctx.lineTo(clamp(p.screen.x,l,l+w),clamp(p.screen.y,t,t+h));
             ctx.stroke();
         }
-        for (let i=visible.length-1;i>=0;i--) dot(visible[i],names.up(visible[i]));
+        for (let i=visible.length-1;i>=0;i--) dot(visible[i],names.up(visible[i]),lens.power);
         clearTimeout(pause);
         if (busy) request();
         else if (wait!==null) pause=setTimeout(request,wait+5);
@@ -440,6 +453,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
     }
     function stop() {
         animation=momentum=hover=grip=pivot=gesture=null;
+        speed=0;
         Object.assign(motion,rest);
     }
     function fly(to,animate=true,arrive) {
@@ -522,11 +536,9 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         return tree.sectors[facing(tree,projection(camera,{cx,cy,unit,radial,look}).outlook)];
     }
     function frameBranch(animate=true) {
-        const people=[...scope.members].filter(p=>p.generation<=lastGeneration);
-        const points=[scope.root.pos,...people.map(p=>p.pos)];
-        const target=frame(tree,viewport(),sight,people,[scope.root,...scope.root.limbs],points,camera.yaw);
-        scope.home=target;
-        fly(target,animate);
+        scope.space=null;
+        settle(viewport());
+        fly(scope.home,animate);
     }
     function isolate(p) {
         const family=familyBranch(tree,p);
@@ -603,10 +615,12 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         const view=staged(), lens=projection(camera,view), s=lens.project(point);
         return s.range>lens.clear.wood[1] && s.x>view.right*0.06 && s.x<view.right*0.94 && s.y>view.top && s.y<view.bottom;
     }
-    // Without a pointer, attend to the person in focus or near the center.
-    function central() {
-        const focused=labels.contains(document.activeElement) && tree.byId.get(document.activeElement.dataset.person);
-        if (focused) return focused.pos;
+    // With no one pointed at, attend to the present subject or whoever is near
+    // the center. A keyboard follows the name it has focused. Pressing on a
+    // name to start a drag focuses it too, but doesn't choose that person.
+    function central(keyboard) {
+        const focused=keyboard && labels.querySelector('.label:focus-visible');
+        if (focused) return tree.byId.get(focused.dataset.person).pos;
         if (subject && shown(subject)) return subject;
         const view=staged(), lens=projection(camera,view);
         const cost=p=>{
@@ -617,8 +631,8 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         return near?.pos || lens.at(cx,cy);
     }
     // Settle on a center when a turn begins and keep it until the next one.
-    function brace() {
-        subject=central();
+    function brace(keyboard) {
+        subject=central(keyboard);
         const base=scope ? {...home(),x:scope.center.x,z:scope.center.z} : home();
         pivot=hub(camera,{cx,cy,unit,radial},base,subject);
     }
@@ -654,7 +668,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         if (!grip?.inward || grip.way*amount<0 || !motion.zoom) {
             const lens=projection(camera,staged());
             if (amount>0) {
-                subject=central();
+                subject=central(true);
                 const s=lens.project(subject);
                 grip={point:subject,x:s.x,y:s.y};
             } else grip={point:lens.at(cx,cy),x:cx,y:cy};
@@ -666,7 +680,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
     }
 
     const pointers = new Map();
-    let tap, lastTap, speed=0;
+    let tap, lastTap;
     const listen = (where,type,fn) => where.addEventListener(type,fn,{signal:events.signal,passive:false});
     const distance = () => {
         const [a,b] = pointers.values();
@@ -692,7 +706,6 @@ export function scene(tree, onSelect, onBranch, onTurn) {
     });
     listen(element,'pointerdown',e=>{
         stop();
-        speed=0;
         element.setPointerCapture(e.pointerId);
         pointers.set(e.pointerId,e);
         if (pointers.size>1) {clearTimeout(lastTap?.timer);lastTap=null;}
@@ -728,7 +741,6 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         } else if (pointers.size===1) {
             const spin=rotating !== !!(e.shiftKey || (e.buttons&2));
             const dt=Math.max(8,e.timeStamp-old.timeStamp);
-            speed=spin ? 0.45*speed-0.55*dx*0.006/dt : 0;
             if (gesture?.spin!==spin) {
                 stop();
                 gesture={spin};
@@ -741,6 +753,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
                     subject=null;
                 }
             }
+            speed=spin ? 0.45*speed-0.55*dx*0.006/dt : 0;
             if (spin) Object.assign(camera,orbit(camera,pivot,-dx*0.006));
             else slide(gesture.point,e.clientX,e.clientY);
         }
@@ -769,7 +782,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
                 tap=null;
                 return;
             }
-        } else if (!pointers.size && old && e.type==='pointerup' && e.timeStamp-old.timeStamp<75 &&
+        } else if (pivot && !pointers.size && old && e.type==='pointerup' && e.timeStamp-old.timeStamp<75 &&
                    Math.abs(speed)>0.0005 && !reduceMotion.matches) {
             momentum={speed:clamp(speed,-0.006,0.006)};
             request();
@@ -801,7 +814,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
             const [x,y]=dirs[e.key];
             if (x && rotating !== e.shiftKey) {
                 motion.x=motion.y=0;
-                if (!motion.turn) brace();
+                if (!motion.turn) brace(true);
                 motion.turn=clamp(motion.turn-x*0.006,-0.9,0.9);
             } else {
                 motion.turn=0;
