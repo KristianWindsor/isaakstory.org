@@ -178,12 +178,10 @@ foreach ($tour['stops'] as $stop) {
     $id = $stop['id'];
     checkEureka(!isset($visited[$id]) && !empty($stop['title']) && !empty($stop['text']) && !empty($stop['next']), "Repeated or incomplete tour stop $id");
     $visited[$id] = true;
-    checkEureka(isset($tour['places'][$stop['place']]) && in_array($stop['year'], $years, true)
-        && in_array($stop['compare'] ?? $stop['year'], $years, true), "Unknown place or year for tour stop $id");
+    checkEureka(isset($tour['places'][$stop['place']]) && in_array($stop['year'], $years, true), "Unknown place or year for tour stop $id");
     checkEureka(!empty($stop['sources']) && !array_diff($stop['sources'], array_keys($sources)), "Missing or unknown source for tour stop $id");
     // Something to look for needs a way to be shown it, and an answer.
-    checkEureka(isset($stop['try']) === isset($stop['found'])
-        && isset($stop['try']) === (isset($stop['ring']) || isset($stop['compare'])), "Incomplete question at tour stop $id");
+    checkEureka(isset($stop['try']) === isset($stop['found']) && isset($stop['try']) === isset($stop['ring']), "Incomplete question at tour stop $id");
     $view = isset($stop['photo']) ? $views[$stop['photo']] ?? [] : null;
     checkEureka($view === null || in_array($stop['year'], $view['years'] ?? [], true), "No {$stop['year']} photograph for tour stop $id");
     if (isset($stop['ring'])) {

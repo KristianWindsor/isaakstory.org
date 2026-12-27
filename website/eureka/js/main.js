@@ -539,7 +539,6 @@ async function start() {
       air.uTime.value += elapsed;
       shown.life.update(elapsed, high);
       finder.stage(shown.life);
-      if (tour.quiet) shown.life.moving.visible = false;
       ground.u.uAlt.value = high;
       const f = finder.focus();
       sun.follow(f.x, f.z, f.reach);

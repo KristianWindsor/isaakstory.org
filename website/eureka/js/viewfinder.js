@@ -120,8 +120,8 @@ export class Viewfinder {
     // From farther away, dissolve to a step behind the lens and settle into it.
     const back = new THREE.Vector3(0, 0, 4).applyQuaternion(to.q).add(to.p);
     const step = !path && !view.inside && !view.elevated && this.route({ ...to, p: back }, to, view);
-    this.move = path ? { from, ease: glide, ...path } : step ? { from: { ...to, p: back }, ...step, seconds: .75, ease: settle } : null;
-    if (this.move) this.apply(this.move.from);
+    this.move = path ? { from, to, ease: glide, ...path } : step ? { from: { ...to, p: back }, to, ...step, seconds: .75, ease: settle } : null;
+    if (this.move) this.apply(this.advance(this.move, 0));
     else this.apply(to);
     this.reveal(path ? path.dissolve || .24 : this.controls.still ? .2 : .45);
     return new Promise(resolve => { this.arrive = resolve; });
@@ -143,8 +143,8 @@ export class Viewfinder {
       c.update(0); // sets the camera to the visitor's own place
       const to = this.own(), path = this.hidden || !(view || this.touring) ? null : this.route(this.from, to, view);
       if (path) {
-        this.move = { from: this.from, ease: glide, ...path };
-        this.apply(this.from);
+        this.move = { from: this.from, to, ease: glide, ...path };
+        this.apply(this.advance(this.move, 0));
       }
     }
     this.reveal(this.move ? this.move.dissolve || .24 : this.controls.still ? .2 : .45);
@@ -191,7 +191,10 @@ export class Viewfinder {
    */
   flight(a, b, views) {
     if (this.controls.still) return null;
-    const far = a.p.distanceTo(b.p), turn = a.q.angleTo(b.q), aged = this.was !== this.town;
+    const { passing: before } = this, aged = this.was !== this.town;
+    // In mid-flight, leave from a little farther along the old course. Setting off from here would pull the camera back.
+    if (before) a = this.ahead(before, aged ? .8 : .5);
+    const far = a.p.distanceTo(b.p), turn = a.q.angleTo(b.q);
     const rise = Math.max(0, clamp((far - 80) * .2, 0, 170) - Math.abs(a.p.y - b.p.y) / 2);
     const seconds = far + turn < .1 ? .3 : clamp(Math.max(1 + Math.sqrt(far) * .105, .5 + turn * 1.35), 1.4, 4.8);
     // Swing round what the camera faces on the way, instead of passing over it.
@@ -202,8 +205,10 @@ export class Viewfinder {
       const bend = this.bend(a.p, b.p, part, up).addScaledVector(out, swing);
       bend.y += 2 * (rise + more);
       if (this.open(a.p, bend, b.p, views)) {
-        return { bend, seconds, ease: sway, t: aged ? -.65 / seconds : 0, dissolve: aged ? .9 : .4,
-          tour: true, dip: Math.min(.22, 1.2 * (rise + more) / Math.max(far, 1)), lit: this.lit, before: this.passing };
+        // Nothing to dissolve if the camera is only changing course.
+        const dissolve = aged ? .9 : before && this.bare && performance.now() - this.since < 50 ? .01 : .4;
+        return { from: a, bend, seconds, ease: sway, t: aged ? -.65 / seconds : 0, dissolve,
+          tour: true, dip: Math.min(.22, 1.2 * (rise + more) / Math.max(far, 1)), lit: this.lit, before, rate: before?.rate };
       }
     }
     return null;
@@ -240,7 +245,9 @@ export class Viewfinder {
     this.from = this.last || this.own();
     if (!this.held) {
       this.was = this.town;
-      this.passing = this.touring && this.move?.tour && this.move.to ? this.move : null; // caught in mid-flight
+      this.passing = this.touring && this.move?.tour ? this.move : null; // caught in mid-flight
+      this.bare = !this.cover;
+      this.since = performance.now();
     }
     this.hidden = controls.map && !this.active; // coming from the paper map
     if (still.width !== width || still.height !== height) {
@@ -265,8 +272,8 @@ export class Viewfinder {
   }
 
   /** Show the live town again if the next view never came. */
-  release(seconds = .3) {
-    if (this.held) this.reveal(seconds);
+  release() {
+    if (this.held) this.reveal(.3);
   }
 
   /** Fit a new window. A frame kept from the old one would be out of proportion. */
@@ -356,6 +363,12 @@ export class Viewfinder {
     move.age = (move.age || 0) + dt;
     if (move.age >= 1) move.before = null;
     return mix(this.advance(before, dt), pose, smooth(0, 1, move.age));
+  }
+
+  /** Where a move will be in a moment, without moving it. */
+  ahead(move, dt) {
+    const copy = m => m && { ...m, before: copy(m.before) };
+    return this.advance(copy(move), dt * (move.rate ?? 1));
   }
 
   /** Where the sharpest shadows belong: at the photograph or the visitor, and below the camera on a long flight. */

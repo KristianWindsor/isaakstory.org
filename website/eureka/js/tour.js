@@ -23,7 +23,10 @@ export class Tour {
     $('tour-restart').onclick = () => this.visit(0, true);
     $('tour-leave').onclick = () => this.leave();
     $('tour-back').onclick = () => this.visit(this.index - 1);
-    $('tour-next').onclick = () => { if (this.index + 1 < this.stops.length) this.visit(this.index + 1); else this.finish(); };
+    $('tour-next').onclick = e => {
+      if (this.index + 1 < this.stops.length) this.visit(this.index + 1);
+      else if (e.detail < 2) this.finish(); // a double click on the stop before should not end the tour
+    };
     $('tour-show').onclick = () => this.point($('tour-show').getAttribute('aria-pressed') !== 'true');
     $('tour-retry').onclick = () => this.visit(this.index, true);
     addEventListener('keydown', e => this.key(e));
@@ -31,9 +34,6 @@ export class Tour {
   }
 
   get stop() { return this.stops[this.index]; }
-
-  /** At a stop in the street, no passing traffic: it would drive through the visitor and hide the store. */
-  get quiet() { return this.open && this.hush; }
 
   // ---- Going from stop to stop --------------------------------------------
 
@@ -56,17 +56,22 @@ export class Tour {
 
     try {
       await this.show(stop.year);
-      if (!current()) return;
+      if (!current()) {
+        if (!this.moving && !album.dialog.open) finder.release(); // left while the survey was loading
+        return;
+      }
       if (this.year() !== stop.year) { this.pause(); return; }
       // The visitor's own place goes ahead, and the camera makes a single flight:
       // to the photograph if there is one, otherwise to where they stand.
       finder.touring = true;
       if (!finder.held) finder.hold();
-      this.hush = 'look' in this.here;
       this.take(this.here);
       let done = !photo; // or given up, with a message where the photograph would be
       if (photo) this.steady(() => album.open(photo, stop.year).then(() => { done = true; }));
-      else if (album.dialog.open) this.steady(() => album.close());
+      else if (album.dialog.open) {
+        this.leaving = null;
+        this.steady(() => album.close());
+      }
       else finder.leave();
       $('hint').hidden = true;
       const gone = () => photo && !album.dialog.open;
@@ -79,7 +84,8 @@ export class Tour {
     } catch (error) {
       console.error(error);
       if (!current()) return;
-      this.moving = false;
+      finder.release();
+      this.moving = finder.touring = false;
       this.stuck = { ...this.controls.view };
       $('tour-trouble').hidden = false;
     }
@@ -120,12 +126,11 @@ export class Tour {
     const { stop, album, stuck, leaving, controls: { view } } = this, photo = album.dialog.open ? album.view.id : null;
     $('tour-show').disabled = !album.ready || photo !== stop.photo;
     if (this.busy() || photo && photo !== stop.photo && photo !== leaving) { this.pause(); return; }
-    if (stuck && (leaving && !photo || Math.hypot(view.x - stuck.x, view.z - stuck.z) > 150)) this.pause();
+    if (leaving && !photo || stuck && Math.hypot(view.x - stuck.x, view.z - stuck.z) > 150) this.pause();
     if (this.moving || stuck) return;
-    if (stop.photo ? !photo : !this.near() || ![stop.year, stop.compare].includes(this.year())) { this.pause(); return; }
-    // Dragging across to the town, or changing the year, finds the answer too.
-    if ($('tour-found').hidden && (stop.when === 'model' && album.ready && album.showing < this.middle(stop) || stop.compare === this.year())) this.answer();
-    if (stop.compare) this.date();
+    if (stop.photo ? !photo : !this.near() || this.year() !== stop.year) { this.pause(); return; }
+    // Dragging across to the town finds the answer too.
+    if ($('tour-found').hidden && stop.when === 'model' && album.ready && album.showing < this.middle(stop)) this.answer();
   }
 
   // ---- Leaving and coming back --------------------------------------------
@@ -134,7 +139,7 @@ export class Tour {
   pause() {
     const focused = $('tour').contains(document.activeElement);
     this.trip++;
-    this.open = this.moving = this.hush = this.finder.touring = false;
+    this.open = this.moving = this.finder.touring = false;
     this.stuck = null;
     this.album.mark();
     $('tour').hidden = true;
@@ -152,7 +157,7 @@ export class Tour {
 
   finish() {
     this.index = -1;
-    this.pause();
+    this.leave();
     $('view').focus({ preventScroll: true });
     this.say('The town is yours. ' + (this.controls.walking ? 'Tap the ground or use the arrows to walk, or press Rise to go up.' : 'Choose a building, or press Walk to step into the street.'), 9000);
   }
@@ -194,23 +199,6 @@ export class Tour {
     $('tour-found').textContent = '';
     $('tour-show').hidden = !stop.ring;
     $('tour-show').setAttribute('aria-pressed', false);
-    $('tour-years').replaceChildren(...(stop.compare ? [stop.compare, stop.year] : []).map(year => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.textContent = b.dataset.year = year;
-      b.onclick = async () => {
-        $('tour-trouble').hidden = true;
-        try {
-          await this.show(year);
-          this.finder.release(.7);
-        } catch (error) {
-          console.error(error);
-          $('tour-trouble').hidden = false;
-        }
-      };
-      return b;
-    }));
-    $('tour-years').hidden = !stop.compare;
     this.date();
     $('tour-sources').replaceChildren('Sources: ', ...stop.sources.flatMap((id, i) => {
       const { title, url, repo: file } = this.sources[id];
@@ -233,7 +221,6 @@ export class Tour {
     const taken = photo && (/photograph|postcard/i.test(photo.date) ? photo.date : 'Photograph: ' + lower(photo.date));
     const text = photo ? taken + ' · Town: ' + town : town;
     if ($('tour-when').textContent !== text) $('tour-when').textContent = text;
-    for (const b of $('tour-years').children) b.setAttribute('aria-pressed', +b.dataset.year === now);
   }
 
   /** How far across the print the thing to find is, in percent. */

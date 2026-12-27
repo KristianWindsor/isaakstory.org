@@ -55,15 +55,15 @@ There is one town and one camera. [viewfinder.js](../website/eureka/js/viewfinde
 
 **Take a guided tour** walks a visitor through the stops in [tour.json](../website/eureka/data/tour.json). [tour.js](../website/eureka/js/tour.js) runs them with the town’s own surveys, camera and photographs, so a stop holds no pictures or plans of its own. The visitor can wander off at any point. The card then folds into **Resume the tour**, which returns to the same stop.
 
-- `place` is where the visitor stands, by name from `places`. One in the air has `x`, `z`, `dist`, `yaw` and `pitch`, and one on the street has `x`, `z`, `yaw` and `look`. The angles are in radians and `yaw` runs counterclockwise from north. `medium` replaces some values in a window under 1,200 pixels wide, where the card leaves less room, and `narrow` on a phone held upright. Leaving a photograph returns here, so keep it near the lens. Passing traffic leaves the scene at a stop on the street.
+- `place` is where the visitor stands, by name from `places`. One in the air has `x`, `z`, `dist`, `yaw` and `pitch`, and one on the street has `x`, `z`, `yaw` and `look`. The angles are in radians and `yaw` runs counterclockwise from north. `medium` replaces some values in a window under 1,200 pixels wide, where the card leaves less room, and `narrow` on a phone held upright. Leaving a photograph returns here, so keep it near the lens.
 - `year` must be one of the photograph’s `years`. When the survey changes, the old town dissolves into the new one before the camera sets off. The card gives the photograph’s date and the year of the town separately.
-- `try` asks the visitor to find something, and `found` is the answer. `ring` marks it on the print and `loupe` enlarges it over an empty part, both in fractions of the whole scan. With `"when": "model"` the answer appears once the visitor has uncovered the town there. `compare` adds a second survey to switch to.
+- `try` asks the visitor to find something, and `found` is the answer. `ring` marks it on the print and `loupe` enlarges it over an empty part, both in fractions of the whole scan. With `"when": "model"` the answer appears once the visitor has uncovered the town there.
 - `next` names what the next button leads to. Cite `sources` by key.
 - `minutes` is the length on the invitation. Time the walk again after a longer edit.
 
 Between stops the camera makes one flight, from wherever it is straight to the next photograph or place. `flight` in [viewfinder.js](../website/eureka/js/viewfinder.js) picks a path that swings round what the camera faces and clears the roofs. Check the way there and back after moving a `place`: a path with no clear air becomes a dissolve.
 
-From the photographs the tour uses `album.open(view, year)`, `close()`, `mix()`, `mark()` and `about()`, and reads `views`, `view`, `ready`, `split`, `showing` and `dialog`. From the viewfinder it uses `hold()`, `leave()` and `release()`, reads `held`, `move` and `view`, and sets `touring` while it has the camera. Another way of comparing photographs that offers the same will inherit the stops.
+From the photographs the tour uses `album.open(view, year)`, `close()`, `mix()`, `mark()` and `about()`, and reads `views`, `view`, `ready`, `split`, `showing` and `dialog`. From the viewfinder it uses `hold()` and `leave()`, reads `held`, `move` and `view`, and sets `touring` while it has the camera. Another way of comparing photographs that offers the same will inherit the stops.
 
 ## Read a plan
 

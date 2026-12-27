@@ -1,12 +1,11 @@
 {
   "about": "The guided tour, stop by stop. See “The guided tour” in docs/eureka.md before editing. Places are where the visitor stands: an orbit has x, z, dist, yaw and pitch, and a spot on the street has x, z, yaw and look. medium replaces some of those in a mid-sized window, and narrow on a phone. ring and loupe are fractions of the whole scan.",
-  "minutes": 4,
+  "minutes": 3,
   "places": {
     "above": { "x": 330, "z": 60, "dist": 800, "yaw": 0.66, "pitch": 0.32, "narrow": { "x": 450, "dist": 1050, "yaw": 0.8, "pitch": 0.4 } },
     "corner": { "x": 16.2, "z": -9.4, "yaw": 0.84, "look": 0.04, "medium": { "x": 58, "z": -6, "yaw": 1.06, "look": 0.03 }, "narrow": { "x": 32, "z": 16, "yaw": 0.7, "look": 0.02 } },
     "church": { "x": -655, "z": 50, "dist": 260, "yaw": 2.3, "pitch": 0.3, "narrow": { "dist": 330 } },
-    "sidewalk": { "x": -164, "z": -25, "yaw": -1.45, "look": 0.02 },
-    "upstairs": { "x": 30, "z": -46, "yaw": 1.25, "look": 0.1, "narrow": { "z": -10, "yaw": 0.85, "look": 0.06 } }
+    "sidewalk": { "x": -164, "z": -25, "yaw": -1.45, "look": 0.02 }
   },
   "stops": [
     {
@@ -38,7 +37,7 @@
       "place": "corner",
       "year": 1893,
       "photo": "hardware",
-      "text": "This is the hardware store of my grandmother Allegra’s grandfather, David Isaak, and his partner, Charles Mewing. Their names are up on the roof. A note on the mount says the stairs on the right were carpenter Henry Straub’s first job. Remember those stairs.",
+      "text": "This is the hardware store of my grandmother Allegra’s grandfather, David Isaak, and his partner, Charles Mewing. Their names are up on the roof. A note on the mount says the stairs on the right were carpenter Henry Straub’s first job.",
       "try": "Two names were added in blue ink. Can you find “D Isaak”?",
       "found": "The D is just below the man standing in the doorway. Mewing is marked below the man in the bow tie.",
       "ring": [0.205, 0.868, 0.1, 0.08],
@@ -66,34 +65,13 @@
       "place": "sidewalk",
       "year": 1921,
       "photo": "hunters",
-      "text": "You’re back on Main Street, and now the town is in 1921. The postcard has no date, so it could be from another year. I don’t know who the two hunters were, or whose car that is.",
-      "try": "Look past the ducks. Whose store is behind them?",
-      "found": "It says “Isaak’s 5 & 10¢ Store” on the end of the canopy. My family’s hardware store had become a five-and-ten.",
+      "text": "You’re back on Main Street, and now the town is in 1921. The postcard has no date, so it could be from another year. I don’t know who the two hunters were, or whose car that is. But my grandmother Allegra, born in 1927, grew up in the apartment over the store behind them.",
+      "try": "Look past the ducks. What does the sign on the canopy say?",
+      "found": "“Isaak’s 5 & 10¢ Store.” My family’s hardware store had become a five-and-ten.",
       "ring": [0.19, 0.085, 0.165, 0.17],
       "loupe": [0.4, 0.02, 0.29],
-      "next": "Walk to the corner",
-      "sources": ["gallery", "photo-notes", "map-1921"]
-    },
-    {
-      "id": "later",
-      "title": "The same corner, later",
-      "place": "corner",
-      "year": 1921,
-      "compare": 1893,
-      "text": "You’ve stood here before, in 1893. Since then the store has gained a canopy and a second shop on the left, and David died in 1917. A later photograph, also undated, shows the roof without its names.",
-      "try": "Switch between the two years. What hasn’t moved?",
-      "found": "The stairs. The maps draw them on this same wall in both years.",
-      "next": "See who lived upstairs",
-      "sources": ["map-1893", "map-1921", "david-obituary", "photo-notes"]
-    },
-    {
-      "id": "upstairs",
-      "title": "Home, over the store",
-      "place": "upstairs",
-      "year": 1921,
-      "text": "My grandmother Allegra grew up behind those windows. She wrote that her father Albert, David’s son, built the apartment before he married in 1919. She was born in 1927, six years after this view. While her mother worked in the store below, a German immigrant woman looked after her, and Allegra helped teach her English.",
       "next": "Explore on your own",
-      "sources": ["allegra-memoir", "albert"]
+      "sources": ["gallery", "photo-notes", "map-1921", "allegra-memoir"]
     }
   ]
 }
