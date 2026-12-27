@@ -1,6 +1,6 @@
 import {clamp, sequence, turn, twigWidth} from './layout.js';
 import {buildings, height as ground, horizon, landmarks, opening, toward, trees} from './place.js';
-import {bottom, top} from './air.js';
+import {bottom, overhead, shrink, top} from './air.js';
 import {sky} from './sky.js';
 
 // Browsers without WebGL 2 still use the same three-dimensional tree and
@@ -29,23 +29,44 @@ export function paintModel(canvas,model,tones,changed) {
         const level=lens.oy+horizon*lens.reach*lens.scale;
         if (night) {
             if (!stars) stars=sky(width,height,ratio);
-            ctx.drawImage(stars,0,0,width,height);
+            // The stars turn with the land. Every other copy is reversed, so
+            // that the edges meet.
+            const slide=((lens.yaw*lens.reach*lens.scale)%(2*width)+2*width)%(2*width);
+            for (const [x,way] of [[slide-2*width,1],[slide-width,-1],[slide,1]]) {
+                ctx.save();
+                ctx.translate(way<0 ? x+width : x,0);
+                ctx.scale(way,1);
+                ctx.drawImage(stars,0,0,width+(way<0 ? 0 : 0.5),height);
+                ctx.restore();
+            }
         } else {
             const air=ctx.createLinearGradient(0,level,0,level-height);
             for (const [at,color] of [[0,'#e6d19e'],[0.3,'#b2b2ab'],[1,'#788ca8']]) air.addColorStop(at,color);
             ctx.fillStyle=air;
             ctx.fillRect(0,0,width,height);
-            // The same wide lens as in the other renderer, a strip at a time.
-            const k=height*0.9, {naturalWidth:w,naturalHeight:h}=clouds, step=Math.ceil(width/90);
+            // The same sky as in the other renderer, a strip at a time.
+            const k=lens.reach*lens.scale, {naturalWidth:w,naturalHeight:h}=clouds, step=Math.ceil(width/90);
             for (let x=0;x<width && clouds.complete && w;x+=step) {
-                const s=(x+step/2-lens.ox)/k, long=Math.hypot(1,s);
-                const at=((opening/360-lens.yaw/turn+Math.atan(s)/turn)%1+1)%1;
-                const wide=Math.max(1,step/(k*long*long)/turn*w);
-                ctx.drawImage(clouds,Math.min(w-wide,at*w),0,wide,h,x,level-top*long*k,step+0.5,(top-bottom)*long*k);
-                // Close to the crown the view can reach above the picture.
-                const above=level-top*long*k;
-                if (above>0) ctx.drawImage(clouds,Math.min(w-wide,at*w),0,wide,2,x,0,step+0.5,above+1);
+                const s=(x+step/2-lens.ox)/k, tall=Math.hypot(1,s)*k/shrink;
+                const wide=Math.max(1,step/(k*(1+s*s))/turn*shrink*w), above=level-top*tall;
+                for (const {at,share,sunset} of overhead(opening+(Math.atan(s)-lens.yaw)/turn*360)) {
+                    const from=Math.min(w-wide,at*w);
+                    ctx.globalAlpha=share;
+                    const row=e=>h*(top-e)/(top-bottom);
+                    // From one height to another, showing the picture from there on.
+                    const band=(high,low,shown)=>ctx.drawImage(clouds,from,row(high),wide,row(shown)-row(high),
+                        x,level-high*tall,step+0.5,(high-low)*tall+0.5);
+                    if (sunset) band(top,bottom,bottom);
+                    else {
+                        // Only the west has the burning strip at the horizon.
+                        band(top,0.18,0.18);
+                        band(0.18,bottom,0.06);
+                    }
+                    // Close to the crown the view can reach above the picture.
+                    if (above>0) ctx.drawImage(clouds,from,0,wide,2,x,0,step+0.5,above+1);
+                }
             }
+            ctx.globalAlpha=1;
         }
         // Follow the swells of the horizon across the view.
         ctx.beginPath();

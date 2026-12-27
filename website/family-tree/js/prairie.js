@@ -231,7 +231,7 @@ export function prairie(renderer,small,changed) {
     const uniforms={
         sun:{value:light}, night:{value:0}, shadows:{value:depth}, fromSun:{value:fromSun}, soft:{value:2/width},
         grain:{value:noise()}, wind:{value:new Vector2()}, pixel:{value:1},
-        wide:{value:new Vector3(1,0,0)}, cloudy:{value:0}, surveyed:{value:0}
+        blur:{value:0}, cloudy:{value:0}, surveyed:{value:0}
     };
     const large=!small && renderer.capabilities.maxTextureSize>=8192;
     uniforms.clouds={value:picture(large ? 'sky.webp' : 'sky-small.webp',()=>{uniforms.cloudy.value=1; changed();})};
@@ -251,9 +251,9 @@ export function prairie(renderer,small,changed) {
         }`,`
         void main(){
             vec2 at=aloft(world);
-            vec3 color=skyward(at,wide.z);
+            vec3 color=skyward(at,blur);
             if (night>.5) {
-                vec2 grid=vec2(at.x*880.,at.y*170.), cell=floor(grid);
+                vec2 grid=vec2(at.x*2400.,at.y*170.), cell=floor(grid);
                 float h=fract(sin(dot(cell,vec2(12.9898,78.233)))*43758.5453);
                 vec2 spot=.5+.3*(vec2(fract(h*57.),fract(h*131.))-.5)*2.;
                 float star=(1.-smoothstep(0.,.07+.09*pow(fract(h*17.),3.),length((fract(grid)-spot)*vec2(1.,.86))))*step(.87,h);

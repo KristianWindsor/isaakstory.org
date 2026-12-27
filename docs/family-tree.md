@@ -63,7 +63,7 @@ The tree stands on the hill of Zion Lutheran Cemetery outside Eureka, on an Augu
 
 | Part | Basis |
 |---|---|
-| Sky, `img/sky.webp` | The site author’s own video, filmed east of town in August 2026. Its frames were joined into one picture of the whole sky and placed by compass, with the sunset in the west. The land, road, trees and car were painted out. The video skips part of the east. Clouds from its southern part fill the space between about 95° and 160°. Contrast and color were raised. |
+| Sky, `img/sky.webp` | The site author’s own video, filmed east of town in August 2026. Its frames were joined into one picture of the whole sky, with the sunset kept in the west. The land, road, trees and car were painted out. The video skips part of the east. Clouds from its southern part fill the space between about 95° and 160°. Contrast and color were raised. |
 | Shape of the land, `js/land.js` | Within 700 m, ground points from the [USGS lidar survey](https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/SD_CentralNorth_D22/) of 2022. Beyond that, to 15 km, the USGS 3D Elevation Program at 30 m. Heights and distances are true to scale, apart from the slope described below. |
 | Trees and buildings, `js/land.js` | Position, width and height of everything visible from the hill within the twelve lidar tiles around it, about 1.3 km to the west and south, 1.7 km to the east and 2.8 km to the north |
 | Water tower and grain elevator | The same lidar, drawn by hand to the measured size |
@@ -71,20 +71,20 @@ The tree stands on the hill of Zion Lutheran Cemetery outside Eureka, on an Augu
 
 The USGS data is in the public domain. The sky belongs to the site author.
 
-The rest is imagined: the tree itself, the grass, the colors of the buildings and the exact shape of each tree in town. The ground also falls away by about 6 m in every 100 on all sides, which the real hill doesn’t. In the survey the edge of town is slightly higher than the cemetery. Here it is drawn well below. The slope keeps the horizon under the names. Since it is even, the swells keep their shape and nothing is hidden or uncovered by it. The light comes from slightly higher than the setting sun, so that the tree’s shadow stays on the hill. The sky is seen through a wider lens than the tree and turns more slowly, which leaves room for whole clouds.
+The rest is imagined: the tree itself, the grass, the colors of the buildings and the exact shape of each tree in town. The ground also falls away by about 6 m in every 100 on all sides, which the real hill doesn’t. In the survey the edge of town is slightly higher than the cemetery. Here it is drawn well below. The slope keeps the horizon under the names. Since it is even, the swells keep their shape and nothing is hidden or uncovered by it. The light comes from slightly higher than the setting sun, so that the tree’s shadow stays on the hill. The sky turns with the land, as if painted on a dome far beyond it. Its clouds are drawn 2.7 times smaller than filmed, because the view of the tree is narrow and would only have room for one or two. The picture therefore goes around more than once. Its two stretches fade into each other in the southwest and north, and only the western one shows the sunset at the horizon.
 
 The cemetery’s stones, evergreens and drives are left out, as are masts and poles. Don’t add a real name or a recognizable stone without a photograph that supports it and permission to use it.
 
 To rebuild `js/land.js`, measure from the point above on the UTM grid (zone 14N, 451304 E, 5067232 N). `relief` has 360 bearings on each ring in `radii`, clockwise from north, as signed bytes. Each is the change from the ring inside, in steps of 10 cm, or 40 cm from 1,000 m outward. `trees` holds bearing × 100, distance in meters, width × 10 and height × 10 as 16-bit numbers. `buildings` holds bearing × 100, distance, two sides × 10, angle × 10, eaves × 10 and ridge × 10. In `fields.webp` the columns run from north through east and the rows from 60 m to 15 km by the logarithm of the distance. Strong blue marks water.
 
-To review the landscape, open the page and use the arrows beside the branch name. Each stop faces a fixed direction:
+To review the landscape, open the page and use the arrows beside the branch name. While the view turns, the clouds should keep their place above the horizon. Each stop faces a fixed direction:
 
 | Branch | Looking | What to check |
 |---|---|---|
 | Karl | north-northeast | Eureka’s trees, water tower and elevator under the storm |
-| Johann Michel | east | 10th Street and open fields |
-| Ernst | south-southeast | Open prairie |
-| Christian | southwest | Blue sky and lit clouds |
+| Johann Michel | east | 10th Street and open fields under gold and blue breaks |
+| Ernst | south-southeast | Open prairie, gold light beside gray rain |
+| Christian | southwest | Long lit clouds, and no seam in the sky to the right of them |
 | Johann | west-northwest | The sunset and the lakes |
 
 The breeze moves only the grass. It starts to fade nine seconds after the last movement. About five seconds later the page stops drawing. Reduced motion leaves the breeze out. A device that can’t keep up loses some of the grass, then all of it.
