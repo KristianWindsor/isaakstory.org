@@ -40,8 +40,7 @@ export class Tour {
 
   async visit(index, focus) {
     const trip = ++this.trip, current = () => trip === this.trip;
-    const last = this.open ? this.here : null, stop = this.stops[index];
-    const { album, finder } = this;
+    const { album, finder } = this, stop = this.stops[index];
     this.clear(); // first, because closing a panel moves the focus
     this.show(this.year()); // forget any other survey still loading
     this.index = index;
@@ -55,8 +54,7 @@ export class Tour {
     if (ahead) new Image().src = ahead.src;
 
     try {
-      const nearby = last === this.here && this.year() === stop.year;
-      if (album.dialog.open && !(photo && nearby)) album.close();
+      if (album.dialog.open) this.steady(() => album.close());
       // On the street the years change in front of the visitor. Otherwise
       // they change before setting off, never halfway.
       const street = 'look' in this.here;
@@ -69,12 +67,7 @@ export class Tour {
       if (current() && street) await this.change(stop, current, photo);
       if (!current()) return;
       if (this.year() !== stop.year) { this.pause(); return; }
-      if (photo) {
-        const focused = document.activeElement;
-        album.open(photo, stop.year);
-        // Keep the keyboard on Next. The photograph's own controls come before the card.
-        if ($('tour').contains(focused)) focused.focus({ preventScroll: true });
-      }
+      if (photo) this.steady(() => album.open(photo, stop.year));
       this.moving = false;
       this.date();
     } catch (error) {
@@ -84,6 +77,13 @@ export class Tour {
       this.stuck = { ...this.controls.view };
       $('tour-trouble').hidden = false;
     }
+  }
+
+  /** Opening or closing a photograph moves the focus. Keep the keyboard on Next. */
+  steady(action) {
+    const focused = document.activeElement;
+    action();
+    if ($('tour').contains(focused)) focused.focus({ preventScroll: true });
   }
 
   /** Change the survey in place, and leave time to see it before moving on. */
@@ -237,7 +237,7 @@ export class Tour {
   date() {
     const { stop, album, label } = this, now = this.year(), photo = album.views.find(v => v.id === stop.photo);
     const town = this.moving && now !== stop.year ? label(now) + ' → ' + label(stop.year) : label(this.moving ? stop.year : now);
-    const taken = photo && (/photograph/i.test(photo.date) ? photo.date : 'Photograph: ' + lower(photo.date));
+    const taken = photo && (/photograph|postcard/i.test(photo.date) ? photo.date : 'Photograph: ' + lower(photo.date));
     const text = photo ? taken + ' · Town: ' + town : town;
     if ($('tour-when').textContent !== text) $('tour-when').textContent = text;
     for (const b of $('tour-years').children) b.setAttribute('aria-pressed', +b.dataset.year === now);

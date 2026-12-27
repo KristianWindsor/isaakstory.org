@@ -1,10 +1,11 @@
 {
   "about": "The guided tour, stop by stop. See “The guided tour” in docs/eureka.md before editing. Places are where the visitor stands: an orbit has x, z, dist, yaw and pitch, and a spot on the street has x, z, yaw and look. medium replaces some of those in a mid-sized window, and narrow on a phone. ring and loupe are fractions of the whole scan.",
-  "minutes": 5,
+  "minutes": 4,
   "places": {
     "above": { "x": 330, "z": 60, "dist": 800, "yaw": 0.66, "pitch": 0.32, "narrow": { "x": 450, "dist": 1050, "yaw": 0.8, "pitch": 0.4 } },
-    "corner": { "x": 16.2, "z": -9.4, "yaw": 0.84, "look": 0.04, "medium": { "x": 56, "z": 22, "yaw": 0.873, "look": 0.03 }, "narrow": { "x": 32, "z": 16, "yaw": 0.7, "look": 0.02 } },
+    "corner": { "x": 16.2, "z": -9.4, "yaw": 0.84, "look": 0.04, "medium": { "x": 58, "z": -6, "yaw": 1.06, "look": 0.03 }, "narrow": { "x": 32, "z": 16, "yaw": 0.7, "look": 0.02 } },
     "church": { "x": -655, "z": 50, "dist": 260, "yaw": 2.3, "pitch": 0.3, "narrow": { "dist": 330 } },
+    "sidewalk": { "x": -164, "z": -25, "yaw": -1.45, "look": 0.02 },
     "upstairs": { "x": 30, "z": -46, "yaw": 1.25, "look": 0.1, "narrow": { "z": -10, "yaw": 0.85, "look": 0.06 } }
   },
   "stops": [
@@ -32,41 +33,18 @@
       "sources": ["photo-market", "photo-notes", "jubilee-book"]
     },
     {
-      "id": "corner",
-      "title": "Hold still for the camera",
-      "place": "corner",
-      "year": 1893,
-      "text": "The camera stood about here, at Main and Second. The people are posed as they were in the picture. Behind them is the hardware store of my grandmother Allegra’s grandfather, David Isaak, and his partner, Charles Mewing. Look up at the names on the roof.",
-      "next": "Look through the camera",
-      "sources": ["photo-notes", "photo-store"]
-    },
-    {
       "id": "store",
       "title": "“D Isaak”",
       "place": "corner",
       "year": 1893,
       "photo": "hardware",
-      "text": "This is the picture they were posing for. Remember the stairs on the right. A note on the mount says they were carpenter Henry Straub’s first job, and we’ll need them later.",
-      "try": "Somebody later wrote two names on the print in blue ink. Can you find “D Isaak”?",
+      "text": "This is the hardware store of my grandmother Allegra’s grandfather, David Isaak, and his partner, Charles Mewing. Their names are up on the roof. A note on the mount says the stairs on the right were carpenter Henry Straub’s first job. Remember those stairs.",
+      "try": "Two names were added in blue ink. Can you find “D Isaak”?",
       "found": "The D is just below the man standing in the doorway. Mewing is marked below the man in the bow tie.",
       "ring": [0.205, 0.868, 0.1, 0.08],
       "loupe": [0.66, 0.2, 0.28],
-      "next": "Step inside",
-      "sources": ["photo-store", "photo-notes"]
-    },
-    {
-      "id": "inside",
-      "title": "Through the front door",
-      "place": "corner",
-      "year": 1893,
-      "photo": "interior",
-      "text": "Lamps, chairs, a horse collar, a fringed parasol on a baby buggy, and a wall of little drawers. The print has no date. My grandmother described one just like it and put hers around 1890. 1893 is only the year of the town outside.",
-      "try": "Look for a thin arrow drawn on the floor.",
-      "found": "It runs from the man in the pale suit to “Mewing”, written on the mount just out of view. “David Isaak” is written there too, below the man behind the counter.",
-      "ring": [0.445, 0.59, 0.042, 0.105],
-      "loupe": [0.57, 0.52, 0.09],
       "next": "Visit the church",
-      "sources": ["eureka-views", "photo-notes", "allegra-memoir"]
+      "sources": ["photo-store", "photo-notes"]
     },
     {
       "id": "church",
@@ -79,8 +57,22 @@
       "found": "Somebody is up in the open belfry.",
       "ring": [0.424, 0.4, 0.04, 0.075],
       "loupe": [0.13, 0.1, 0.18],
-      "next": "Go back to the store",
+      "next": "Come back to Main Street",
       "sources": ["jubilee-book", "wedding", "photo-notes"]
+    },
+    {
+      "id": "hunters",
+      "title": "A good day’s hunting",
+      "place": "sidewalk",
+      "year": 1921,
+      "photo": "hunters",
+      "text": "You’re back on Main Street, and now the town is in 1921. The postcard has no date, so it could be from another year. I don’t know who the two hunters were, or whose car that is.",
+      "try": "Look past the ducks. Whose store is behind them?",
+      "found": "It says “Isaak’s 5 & 10¢ Store” on the end of the canopy. My family’s hardware store had become a five-and-ten.",
+      "ring": [0.19, 0.085, 0.165, 0.17],
+      "loupe": [0.4, 0.02, 0.29],
+      "next": "Walk to the corner",
+      "sources": ["gallery", "photo-notes", "map-1921"]
     },
     {
       "id": "later",
@@ -88,25 +80,11 @@
       "place": "corner",
       "year": 1921,
       "compare": 1893,
-      "text": "You’re back where the camera stood, and it’s 1921. David died in 1917. A canopy covers the front, and there’s a second shop on the left. I’ve left the names off the roof because of a photograph I’ll show you next.",
+      "text": "You’ve stood here before, in 1893. Since then the store has gained a canopy and a second shop on the left, and David died in 1917. A later photograph, also undated, shows the roof without its names.",
       "try": "Switch between the two years. What hasn’t moved?",
-      "found": "The stairs. They climb the same wall in both.",
-      "next": "See that photograph",
-      "sources": ["map-1893", "map-1921", "david-obituary", "photo-notes"]
-    },
-    {
-      "id": "match",
-      "title": "The stairs give it away",
-      "place": "corner",
-      "year": 1921,
-      "photo": "variety",
-      "text": "The names that would identify the store are gone, and this photograph has no date either. The 1913 and 1921 maps both show a canopy over the sidewalk. I’ve put it with 1921, but that’s my choice.",
-      "try": "Match the stairs. Find them in the photograph, then drag across to the model.",
-      "found": "The maps draw them on this same wall in 1893 and in 1921. It’s David’s store.",
-      "when": "model",
-      "ring": [0.655, 0.6, 0.23, 0.24],
+      "found": "The stairs. The maps draw them on this same wall in both years.",
       "next": "See who lived upstairs",
-      "sources": ["eureka-views", "map-1893", "map-1913", "map-1921"]
+      "sources": ["map-1893", "map-1921", "david-obituary", "photo-notes"]
     },
     {
       "id": "upstairs",

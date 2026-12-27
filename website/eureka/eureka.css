@@ -438,6 +438,9 @@ body:has(#album[open]) #experience > :not(#view, #atlas, #still) { opacity: 0; v
   .ring { animation: find .5s ease-out backwards; }
   @keyframes find { from { opacity: 0; transform: scale(1.5); } }
 }
+@media (min-width: 701px) and (max-width: 1320px) and (min-height: 601px) {
+  body:not(:has(#album[open])) #tour { max-height: calc(100% - var(--head) - var(--foot) - 195px); } /* clear of the years */
+}
 @media (max-width: 1320px) {
   .touring .album-dock { flex-wrap: wrap; justify-content: space-between; gap: 10px 16px; padding: 12px 14px; }
   .touring .album-title { flex-basis: 100%; }
