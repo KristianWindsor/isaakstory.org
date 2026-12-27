@@ -7,8 +7,8 @@ import { LIGHT } from './motion.js';
 import { HEAVY, piecesOf, thingPlan } from './things.js';
 
 const STEP = 1 / 120;
-const STANDING = 1, LOOSE = 2, BUMPER = 4, GROUND = 8;
-const ALL = STANDING | LOOSE | BUMPER | GROUND;
+const STANDING = 1, LOOSE = 2, BUMPER = 4, GROUND = 8, WALL = 16; // a wall belongs to a standing building
+const ALL = STANDING | LOOSE | BUMPER | GROUND | WALL;
 
 /** The ground within a ride's limits, and a little past them. It takes a moment in 2020, so
  *  Riding prepares it on mounting and every crash of that ride shares it. */
@@ -27,7 +27,7 @@ export function landscape(height, { x0, x1, z0, z1 }) {
 function standing(plan) {
   const body = new Body({
     mass: 0, position: new Vec3(plan.x, plan.y, plan.z),
-    collisionFilterGroup: STANDING, collisionFilterMask: LOOSE,
+    collisionFilterGroup: plan.thing ? STANDING : WALL, collisionFilterMask: LOOSE,
     linearDamping: .09, angularDamping: .28, sleepSpeedLimit: 1.7, sleepTimeLimit: .65,
   });
   const inset = plan.thing ? 0 : .45;
@@ -40,6 +40,19 @@ function standing(plan) {
   }
   body.plan = plan;
   return body;
+}
+
+/** Do two bodies share any space? */
+function overlap(a, b) {
+  const place = (body, i) => [body.position.vadd(body.quaternion.vmult(body.shapeOffsets[i])), body.quaternion.mult(body.shapeOrientations[i])];
+  return a.shapes.some((s, i) => {
+    const [p, q] = place(a, i);
+    return b.shapes.some((t, j) => {
+      const [r, u] = place(b, j);
+      return p.distanceTo(r) < s.boundingSphereRadius + t.boundingSphereRadius
+        && s.convexPolyhedronRepresentation.findSeparatingAxis(t.convexPolyhedronRepresentation, p, q, r, u, new Vec3());
+    });
+  });
 }
 
 export class TownPhysics {
@@ -57,7 +70,9 @@ export class TownPhysics {
     this.remainder = this.awake = 0;
     this.world = new World({ gravity: new Vec3(0, -64, 0), allowSleep: true });
     this.world.broadphase = new SAPBroadphase(this.world);
-    this.world.broadphase.useBoundingBoxes = true;
+    const { broadphase } = this.world, meets = broadphase.needBroadphaseCollision;
+    broadphase.useBoundingBoxes = true;
+    broadphase.needBroadphaseCollision = (a, b) => meets.call(broadphase, a, b) && !a.within?.has(b) && !b.within?.has(a);
     this.world.solver.iterations = 12;
     Object.assign(this.world.defaultContactMaterial, { friction: .29, restitution: .89 });
     const ground = new Body({ mass: 0, shape: land.shape, collisionFilterGroup: GROUND, collisionFilterMask: LOOSE });
@@ -172,19 +187,37 @@ export class TownPhysics {
       body.angularVelocity.set(-dz * tumble, yaw, dx * tumble);
       const spin = body.angularVelocity.length(), limit = person ? 5.2 : Math.min(this.spin(body), 1.1 * up / body.boundingRadius);
       if (spin > limit) body.angularVelocity.scale(limit / spin, body.angularVelocity);
-      this.lift(body, bodies.length > 1 ? 0 : LOOSE);
+      this.lift(body, bodies.length > 1 ? WALL : WALL | LOOSE);
       this.limit(body);
     });
     return bodies.reduce((a, b) => (b.mass > a.mass ? b : a));
   }
 
-  /** Let a body rise before it can touch what it stood on, or `among`. */
+  /** Until a body has risen, it touches only what is `among` these groups. */
   lift(body, among) {
     body.lastHit = this.world.time;
     body.lifting = true;
     body.collisionFilterMask = among;
+    body.within = null;
     // A driver starts inside the wagon.
-    body.clearance = body.plan.y + (among ? Math.min(9, body.plan.h * .6) : 9);
+    body.clearance = body.plan.y + (among & LOOSE ? Math.min(9, body.plan.h * .6) : 9);
+  }
+
+  // The crown of a tree can reach over a roof, and some people stand on a porch.
+  // A thing passes through whatever it starts in, and keeps rising until it is out
+  // of the building. Everything else it bounces off from the start.
+  enter(body, group) {
+    body.within ??= new Set();
+    for (const other of this.bodies.values()) {
+      if (other.collisionFilterGroup === group && overlap(body, other)) body.within.add(other);
+    }
+  }
+
+  emerge(body) {
+    for (const other of body.within) {
+      if (this.bodies.get(other.key) !== other || !overlap(body, other)) body.within.delete(other);
+      else if (other.collisionFilterGroup === WALL) body.velocity.y = Math.max(body.velocity.y, 20);
+    }
   }
 
   /** Small things may spin faster. */
@@ -210,14 +243,13 @@ export class TownPhysics {
     const speed = Math.abs(contact.getImpactVelocityAlongNormal());
     const now = this.world.time;
     // Free the other body before the solver distributes the contact impulse.
-    // Give the first one a moment to clear any shared walls.
-    if (other.collisionFilterGroup === STANDING && !body.lifting && this.topples(body, other, speed)) {
+    if (other.collisionFilterGroup & (STANDING | WALL) && this.topples(body, other, speed)) {
       const { velocity } = body, { thing } = other.plan;
       const loose = this.release(other);
       loose.forEach((q, i) => {
         q.velocity.set(i ? velocity.x * .4 : 0, Math.min(53, Math.max(q.mass <= LIGHT ? 24 : 0, speed * .64)), i ? velocity.z * .4 : 0);
         // A crown may reach over a roof, and a team stands close to its wagon.
-        if (thing) this.lift(q, loose.length > 1 ? 0 : LOOSE);
+        if (thing) this.lift(q, loose.length > 1 ? WALL : WALL | LOOSE);
       });
     }
     if (body.plan.person || other.plan?.person || speed < 10) return;
@@ -293,6 +325,7 @@ export class TownPhysics {
       if (this.world.stepnumber % 8 === 0 || this.dirty) {
         this.nearby();
         this.dirty = false;
+        for (const body of this.loose.values()) if (body.plan.thing && !body.within) this.enter(body, WALL);
       }
       this.world.step(STEP);
       for (const [body, up] of this.rebounds) body.velocity.y = Math.max(body.velocity.y, up);
@@ -303,7 +336,9 @@ export class TownPhysics {
         if (body.lifting && (body.position.y > body.clearance || body.velocity.y <= 0)) {
           body.collisionFilterMask = ALL;
           body.lifting = false;
+          if (body.plan.thing) this.enter(body, STANDING);
         }
+        if (body.within?.size) this.emerge(body);
         this.limit(body);
       }
     }

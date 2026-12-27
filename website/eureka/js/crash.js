@@ -47,7 +47,7 @@ export class Crash {
     // A phone gets smaller chain reactions.
     this.physics = new TownPhysics(life.survey.buildings.map(collisionPlan), (x, z) => life.h(x, z), motion.car, ride.c.box,
       { land: ride.land, things: new Surroundings(life), most: matchMedia('(pointer: coarse)').matches ? 28 : 56 });
-    this.tracking = true;
+    this.tracking = true; // until the visitor turns it off
     this.cameraYaw = ride.cameraYaw;
     this.hidden = new Set();
     this.houses = [];
@@ -66,19 +66,29 @@ export class Crash {
 
   /** Follow a body, unless something heavier is still up in the air. */
   watch(body) {
-    if (!worthWatching(body)) return false;
+    this.last = body;
+    if (!worthWatching(body)) return;
     const old = this.focus;
-    if (old && old !== body && old.mass > body.mass * 1.5 && old.velocity.length() > 12) return false;
+    if (old && old !== body && old.mass > body.mass * 1.5 && old.velocity.length() > 12) return;
     this.focus = body;
-    this.passed = false;
-    return true;
+    this.passed = this.asked = false;
   }
 
-  /** Returns whether the camera follows what was hit. */
+  /** Is the camera on what was hit, and not on the road? */
+  get following() { return !!this.focus && this.tracking && !this.passed; }
+
+  /** Turn to what was hit last, even if it lies far behind, or back to the road. */
+  follow() {
+    this.tracking = this.asked = !this.following;
+    if (this.asked) this.focus ??= this.last;
+    this.passed = false;
+  }
+
   launch(ride) {
     const { motion: m, life, sound } = ride;
     const hit = m.crash;
-    const body = this.physics.launch(hit), watching = this.watch(body), { mass } = body.plan;
+    const body = this.physics.launch(hit), { mass } = body.plan;
+    this.watch(body);
     this.hits++;
     if (hit.thing) {
       if (hit.thing.person) sound.scream();
@@ -87,7 +97,7 @@ export class Crash {
         sound.crash(m.car, mass < .5);
         this.effects.push(new Burst(life, hit.x, life.h(hit.x, hit.z), hit.z, m.car && mass > .25));
       }
-      return watching;
+      return;
     }
     this.lastShot = this.t;
     // Carry through the open lot. The rebound lifts the car or rears the
@@ -99,7 +109,6 @@ export class Crash {
     this.effects.push(new Burst(life, hit.x, life.h(hit.x, hit.z), hit.z, m.car),
       new Neighbors(life, hit.x, hit.z));
     sound.crash(m.car, false);
-    return watching;
   }
 
   jump(m) {
@@ -253,11 +262,10 @@ export class Crash {
     const height = Math.max(0, p.y - this.life.h(m.x, m.z)) || 0;
     const yaw = Math.atan2(m.x - p.x, m.z - p.z);
     // The ride goes on through a tree or a wagon. Once it has left them behind,
-    // look at the road again and don't turn round while it drives on.
+    // look at the road again, unless the visitor asked for them.
     const ahead = (m.x - p.x) * Math.sin(m.yaw) + (m.z - p.z) * Math.cos(m.yaw);
-    if (m.speed < 8) this.passed = false;
-    else if (this.focus?.plan.thing && ahead < -6) this.passed = true;
-    const track = this.focus && this.tracking && !this.passed && !c.touches.size;
+    if (this.focus?.plan.thing && !this.asked && m.speed > 8 && ahead < -6) this.passed = true;
+    const track = this.following && !c.touches.size;
     this.mix = lerp(this.mix || 0, track ? 1 : 0, 1 - Math.exp(-dt * 5));
     if (this.mix < .001 || !this.focus) {
       this.cameraYaw = ride.cameraYaw;

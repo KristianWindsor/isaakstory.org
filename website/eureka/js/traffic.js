@@ -62,7 +62,7 @@ function gap({ q, half, width }, x, z) {
 // animal can turn away from its partner.
 function footprints(q) {
   if (q.feet) return q.feet.map(f => ({ q: { x: f.x, z: f.z, dx: f.dx ?? 1, dz: f.dz ?? 0 }, half: f.half, width: f.width }));
-  if (q.half || q.person && !RIGS[q.name]) return [{ q, half: q.half ?? .5, width: q.width ?? .7 }];
+  if (q.half) return [{ q, half: q.half, width: q.width }];
   const { long, horses, car } = RIGS[q.name];
   if (!horses) return [{ q, half: long / 2, width: car ? car.side - .25 : long > 24 ? 4.7 : long <= 2 ? .7 : 2.65 }];
   const team = horses.filter(([, v]) => !q.unhitched?.has(v)).map(([u, v]) => (

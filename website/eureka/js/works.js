@@ -14,10 +14,10 @@ export function works(m, survey, ground, site, looks = {}) {
   walks(m, survey, ground, site, looks);
   return cuts;
 }
-/** A block on the plan rectangle `r` of a frame. */
-function block(frame, [x0, z0, x1, z1], tall, mass) {
+/** A block on a plan rectangle of a frame. `y` is the level it stands on, which can be above the ground under it. */
+function block(frame, [x0, z0, x1, z1], y, ground, tall, mass) {
   const [x, z] = frame.from((x0 + x1) / 2, (z0 + z1) / 2), long = x1 - x0, wide = z1 - z0, [a, b] = frame.from(x1, (z0 + z1) / 2), l = Math.hypot(a - x, b - z);
-  return { x, z, dx: (a - x) / l, dz: (b - z) / l, half: long / 2, width: wide / 2, tall, mass: mass ?? bulk(long, tall, wide), boxes: [[0, tall / 2, 0, long, tall, wide]], floor: [frame.rect([x0, z0, x1, z1])] };
+  return { x, z, lift: y - ground(x, z), dx: (a - x) / l, dz: (b - z) / l, half: long / 2, width: wide / 2, tall, mass: mass ?? bulk(long, tall, wide), boxes: [[0, tall / 2, 0, long, tall, wide]], floor: [frame.rect([x0, z0, x1, z1])] };
 }
 
 /** Points every `gap` feet along a line, with the direction of travel. */
@@ -51,14 +51,14 @@ const make = {
   },
   pile(m, f, ground, rnd, cuts) {
     const y = level(f.poly, ground), what = f.what || 'lumber';
-    if (/manure|straw|hay/i.test(what)) { const p = clockwise(f.poly), [cx, cz] = centroid(p), top = p.map(([x, z]) => [lerp(x, cx, 0.42), lerp(z, cz, 0.42)]); p.forEach((a, i) => { const b = p[(i + 1) % p.length], c = top[(i + 1) % p.length], d = top[i]; m.face([[b[0], y - 0.6, b[1]], [a[0], y - 0.6, a[1]], [d[0], y + f.height, d[1]], [c[0], y + f.height, c[1]]], [[0, 0], [9, 0], [7, 6], [2, 6]], L.stucco, [0.42, 0.33, 0.22]); }); m.face(top.map(([x, z]) => [x, y + f.height, z]).reverse(), top.slice().reverse(), L.stucco, [0.45, 0.36, 0.24]); const fr = new Frame(gridAngle(f.poly), ...f.poly[0]); cuts.take(block(fr, bounds(fr.poly(f.poly)), f.height, .3)); return; }
+    if (/manure|straw|hay/i.test(what)) { const p = clockwise(f.poly), [cx, cz] = centroid(p), top = p.map(([x, z]) => [lerp(x, cx, 0.42), lerp(z, cz, 0.42)]); p.forEach((a, i) => { const b = p[(i + 1) % p.length], c = top[(i + 1) % p.length], d = top[i]; m.face([[b[0], y - 0.6, b[1]], [a[0], y - 0.6, a[1]], [d[0], y + f.height, d[1]], [c[0], y + f.height, c[1]]], [[0, 0], [9, 0], [7, 6], [2, 6]], L.stucco, [0.42, 0.33, 0.22]); }); m.face(top.map(([x, z]) => [x, y + f.height, z]).reverse(), top.slice().reverse(), L.stucco, [0.45, 0.36, 0.24]); const fr = new Frame(gridAngle(f.poly), ...f.poly[0]); cuts.take(block(fr, bounds(fr.poly(f.poly)), y, ground, f.height, .3)); return; }
     // separate stacks inside the outline, with gaps to walk between
     const fr = new Frame(gridAngle(f.poly), ...f.poly[0]), r = bounds(fr.poly(f.poly)), w = r[2] - r[0], d = r[3] - r[1], posts = /post|timber/i.test(what), cu = posts ? 9 : 17, cv = posts ? 8 : 7, nu = Math.max(1, Math.round(w / cu)), nv = Math.max(1, Math.round(d / cv));
     for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) {
       if (nu * nv > 3 && rnd() < 0.1) continue;
       const u0 = r[0] + (w * i) / nu + 0.7, u1 = r[0] + (w * (i + 1)) / nu - 0.7, v0 = r[1] + (d * j) / nv + 0.6, v1 = r[1] + (d * (j + 1)) / nv - 0.6, h = clamp(f.height * rnd.range(0.55, 1.05), 1.2, 16), tint = shade([1, 0.95, 0.85], rnd.range(0.82, 1.1)), poly = fr.rect([u0, v0, u1, v1]);
       if (posts) m.prism(poly, y - 0.4, y + h, L.batten, shade([0.72, 0.62, 0.5], rnd.range(0.85, 1.1)), { ao0: 0.5 }); else m.prism(poly, y - 0.4, y + h, L.stack, tint, { topLayer: L.plank, topColor: tint, ao0: 0.55 });
-      cuts.take(block(fr, [u0, v0, u1, v1], h));
+      cuts.take(block(fr, [u0, v0, u1, v1], y, ground, h));
     }
   },
   /** Each panel comes loose by itself, with the post at its start. The last one takes the end post along. */

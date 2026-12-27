@@ -38,8 +38,8 @@ export class Riding {
     $('jump').onclick = () => this.crash?.jump(this.motion);
     $('follow-house').onclick = () => {
       if (!this.crash) return;
-      this.crash.tracking = !this.crash.tracking;
-      if (this.crash.tracking) this.first = false;
+      this.crash.follow();
+      if (this.crash.following) this.first = false;
       $('seat').setAttribute('aria-pressed', this.first);
     };
     $('boost').onclick = () => { this.flatOut = !this.flatOut; };
@@ -257,11 +257,7 @@ export class Riding {
         this.crash = new Crash(this);
         $('play').hidden = false;
       }
-      // Step out of the driver's seat to watch, but not for every sign and sapling.
-      if (this.crash.launch(this) && this.crash.tracking && this.first) {
-        this.first = false;
-        $('seat').setAttribute('aria-pressed', false);
-      }
+      this.crash.launch(this);
     } else if (m.crash?.thing) {
       // Reduced motion keeps the person in place. Holding the throttle
       // against them should sound only once until the ride pulls away.
@@ -274,6 +270,11 @@ export class Riding {
       m.impact = 0;
     }
     this.crash?.advance(dt, this);
+    // Step out of the driver's seat to watch, but not for every sign and sapling.
+    if (this.first && this.crash?.following) {
+      this.first = false;
+      $('seat').setAttribute('aria-pressed', false);
+    }
     for (const q of life.movers) {
       const x = m.x - q.x, z = m.z - q.z;
       q.waiting = !q.claimed && x * q.dx + z * q.dz > 0 && Math.hypot(x, z) < (q.name === 'auto' ? 16 : 24);
@@ -359,8 +360,8 @@ export class Riding {
     const put = (id, value) => { if ($(id).textContent !== value) $(id).textContent = value; };
     if (this.crash) {
       put('ride-message', this.crash.message);
-      if ($('follow-house').getAttribute('aria-pressed') !== String(this.crash.tracking)) {
-        $('follow-house').setAttribute('aria-pressed', this.crash.tracking);
+      if ($('follow-house').getAttribute('aria-pressed') !== String(this.crash.following)) {
+        $('follow-house').setAttribute('aria-pressed', this.crash.following);
       }
     }
     else if (this.time - this.quietHit < 1.5) put('ride-message', 'The building has filed a complaint.');

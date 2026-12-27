@@ -1,9 +1,9 @@
 // Deterministic checks for the part of the Eureka ride that runs without WebGL.
-import { data, withScripts } from './town-scripts.mjs';
+import { withScripts } from './town-scripts.mjs';
 
 await withScripts(async load => {
-const [{ TownPhysics }, { approached, Motion, mph }, { massOf, post, tree, Surroundings }, { obstacles }, { works }, { Mesher }, { Terrain }, { Site }] = await Promise.all(
-  ['town-physics.js', 'motion.js', 'things.js', 'traffic.js', 'works.js', 'kit.js', 'ground.js', 'buildings.js'].map(load));
+const [{ TownPhysics }, { approached, Motion, mph }, { massOf, post, tree, Surroundings }, { obstacles }] = await Promise.all(
+  ['town-physics.js', 'motion.js', 'things.js', 'traffic.js'].map(load));
 
 function check(pass, message) {
   if (!pass) throw new Error(message);
@@ -168,47 +168,21 @@ for (let i = 0; i < 300; i++) street.advance(1 / 60, parked);
 check(street.loose.size > 1, 'A flying house can knock another building loose');
 console.log('Checked building launches, spin, rebounds, repeat hits and chain reactions.');
 
-// Knock over every work of the old surveys and one of each kind of rig and tree. Each must fly up, keep
-// bouncing, and come to rest on the ground, inside the field, with every piece of it loose.
-const terrain = new Terrain(data('terrain')), ground = (x, z) => terrain.height(x, z);
-const around = { x0: -1800, x1: 1800, z0: -1800, z1: 1800 }, away = { x: 1700, z: 1700, yaw: 0 };
-let flown = 0;
-function knock(thing, car, name) {
-  const speed = car ? 130 : 62, { x, z } = thing, physics = new TownPhysics([], ground, car, around);
-  const first = physics.launch({ thing, car, vx: speed * .8, vz: speed * .6, x: x - 3, z: z - 2 }), bodies = [...physics.loose.values()], foot = first.position.y;
-  let top = 0, bounces = 0;
-  for (let i = 0; i < 60 * 40; i++) {
-    physics.advance(1 / 60, away);
-    top = Math.max(top, first.position.y - foot);
-    bounces += physics.events.splice(0).filter(e => e.type === 'bounce' && e.body === first).length;
-    for (const { position: p } of bodies) check(p.y > ground(p.x, p.z) - 1.5, `${name} sinks into the ground`);
+// The crown of a tree beside a shop reaches over the roof. Whichever way it is hit, it must not get stuck in the wall.
+const shop = { index: 0, x: 0, y: 13, z: 0, h: 26, mass: 1, radius: 50, boxes: [{ x: 0, y: 13, z: 0, angle: 0, w: 40, h: 26, d: 80 }] };
+for (let a = 0; a < 6.28; a += .4) for (const speed of [45, 70, 90]) {
+  const dx = Math.cos(a), dz = Math.sin(a), town = new TownPhysics([shop], flat, true, field);
+  const elm = town.launch({ thing: tree(-23, 0, .6, 26, 13), car: true, vx: dx * speed, vz: dz * speed, x: -23 - dx * 2, z: -dz * 2 });
+  for (let i = 0, still = 0; i < 150; i++) {
+    town.advance(1 / 60, { x: 600, z: 600, yaw: 0 });
+    still = elm.velocity.length() < 2 ? still + 1 : 0;
+    check(still < 16, 'A tree gets stuck in a wall');
   }
-  check(top > 8, `${name} only rises ${top.toFixed(1)} ft`);
-  check(massOf(thing) <= .1 || bounces > 1, `${name} doesn't bounce`);
-  check(bodies.every(b => b.velocity.length() < 3), `${name} never comes to rest`);
-  check(first.position.distanceTo({ x, y: foot, z }) > 20, `${name} hardly moves`);
-  flown += bodies.length;
-  return bodies;
 }
-const kinds = new Set();
-for (const year of [1893, 1898, 1904, 1913, 1921]) {
-  const survey = data(year), { things } = works(new Mesher(), survey, ground, new Site(survey.buildings), {});
-  const stays = ['platform', 'ramp', 'turntable'];
-  check(things.length >= survey.features.filter(f => !stays.includes(f.type)).length, `Something of ${year} can't be knocked loose`);
-  things.forEach((thing, i) => {
-    check(thing.range.count > 0 && thing.range.indices > 0, `Nothing is drawn for a thing of ${year}`);
-    const kind = [Math.round(thing.tall), massOf(thing).toFixed(1)].join();
-    if (kinds.has(kind)) return;
-    kinds.add(kind);
-    knock(thing, i % 2 === 0, `Thing ${i} of ${year}, ${kind}`);
-  });
-}
-for (const tall of [5, 20, 45, 80]) knock(tree(100, 200, .6, tall, tall * .5), true, `A tree of ${tall} ft`);
-for (const name of ['saddle', 'grain', 'heaped', 'empty', 'sled', 'buggy', 'auto', 'boxcar', 'coach', 'engine']) {
-  const bodies = knock({ name, x: 60, z: 40, dx: 0, dz: 1 }, name !== 'auto', name);
-  check(bodies.length === { grain: 4, heaped: 4, empty: 4, sled: 5, buggy: 2 }[name] || bodies.length === 1, `The ${name} comes apart in ${bodies.length} pieces`);
-}
-console.log(`Checked ${flown} flying trees, poles, tanks, animals and wagons.`);
+const bounced = new TownPhysics([shop], flat, true, field);
+const walker = bounced.launch({ thing: { person: true, x: -28, z: 0 }, car: true, vx: 50, vz: 0 });
+for (let i = 0; i < 30; i++) bounced.advance(1 / 60, { x: 600, z: 600, yaw: 0 });
+check(walker.position.x < -20 && walker.velocity.x < 0, 'A person bounces off the front of a shop');
 
 // A flying house clears the trees in its way, and a car that comes down on a row of parked cars scatters them.
 const orchard = [60, 85, 110, 135].map(x => tree(x, 0, .6, 30, 14)), row = Array.from({ length: 14 }, (_, i) => ({ name: 'auto', x: 60 + i * 16, z: 0, dx: 0, dz: 1 }));

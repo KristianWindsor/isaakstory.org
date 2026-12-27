@@ -8,7 +8,7 @@ import { pathToFileURL } from 'node:url';
 const town = new URL('../website/eureka/', import.meta.url);
 export const data = (name) => JSON.parse(readFileSync(new URL(`data/${name}.json`, town), 'utf8'));
 
-/** Calls `use(load)`, where `load(name)` imports one of the scripts in website/eureka/js/. */
+/** Calls `use(load)`, where `load(name)` imports one of the scripts in website/eureka/js/, or 'three.js'. */
 export async function withScripts(use) {
   const copy = mkdtempSync(join(tmpdir(), 'eureka-'));
   try {
@@ -20,7 +20,7 @@ export async function withScripts(use) {
       const path = join(copy, dir, f);
       writeFileSync(path, readFileSync(path, 'utf8').replace(/ from 'three';/g, ` from '${three}';`));
     }
-    await use((name) => import(pathToFileURL(join(copy, 'js', name)).href));
+    await use((name) => import(name === 'three.js' ? three : pathToFileURL(join(copy, 'js', name)).href));
   } finally {
     rmSync(copy, { recursive: true });
   }

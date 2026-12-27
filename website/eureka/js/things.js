@@ -7,6 +7,7 @@
 // footprints. Traffic and people take theirs from RIGS.
 // `boxes` are what it collides with: [along, up, across, length, height, width],
 // each centre first, in feet from its foot. Without them the drawing is measured.
+// `lift` is how far above the ground it stands.
 // `toggle(loose)` takes it out of the standing town and puts it back.
 // `pieces` come apart in a crash. Without them the thing stays whole.
 // A piece is drawn from a `range` of a batch, an instance (`mesh`, `index`), or
@@ -67,8 +68,8 @@ function partsOf(name) {
       const box = new THREE.Box3(), v = new THREE.Vector3();
       for (let k = p.start; k < p.start + p.count; k++) {
         v.fromArray(m.pos, k * 3);
-        // The pole of a wagon reaches out between the horses. Leave it out of the box.
-        if (p.what !== 'rig' || !RIGS[name].wheels.length || Math.abs(v.x) < 6.3) box.expandByPoint(v);
+        // The pole of a wagon or sled reaches out between the horses. Leave it out of the box.
+        if (p.what !== 'rig' || !(parts.length > 1 || RIGS[name].wheels.length) || Math.abs(v.x) < 6.3) box.expandByPoint(v);
       }
       if (box.isEmpty()) return;
       const c = box.getCenter(new THREE.Vector3()), s = box.getSize(v);
