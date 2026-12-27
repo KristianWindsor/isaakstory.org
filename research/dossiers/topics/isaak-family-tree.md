@@ -21,6 +21,8 @@ Last researched 26 December 2026.
 
 **Richard A. Isaak explicitly drew Karl as the second son of Johann Michel.** That is a stronger statement of the family tradition than the cousin reference alone. It still leaves open who fathered Karl. The reconstructed Kulm burial and a different branch’s account continue to favor Andreas as a candidate. From Karl down to Allegra the chart agrees with the households and family accounts checked here.[^chart][^andreas][^younger][^kulm][^david][^allegra]
 
+**A third compiler sides with Andreas.** Arthur Flegel’s genealogy of 2005, as cited on WikiTree, makes Karl and Michel sons of Andreas and keeps Johann in a separate family. The [Andreas dossier](../people/andreas-isaak-c1751.md#flegels-reconstruction) compares it with this chart.
+
 **Resume with Karl’s household.** Start with no. 136 in the 1835 revision and look for the father’s name. Compare household 32 and the younger Michel’s family. The [Andreas dossier](../people/andreas-isaak-c1751.md#which-households-to-open) gives the film leads. For the American end, compare Albert’s delayed birth record with the [state index](../../sources/dakota/mcpherson-county-isaak-birth-index-1887-1915.md). Seek Allegra’s birth return and the original Zion entries for Anna and Richard. Verify the exact dates before promoting any family-tree dates to confirmed ones.
 
 ## Following the lines
@@ -55,7 +57,7 @@ The base says Johann **Michel**, born about 1758 in Brandenburg. His first son b
 
 The 1835 death return gives Andreas at Kulm, probably 84, birthplace possibly Berlin. Its two halves were reconstructed from different images. Carl’s 1853 death gives Fabianitz and an age of 52 years 4 months, pointing to spring 1801. The reference to page 93, the farm list and the neighbors’ names favor the household’s 12 August 1796 for Gottlieb’s father. The younger Karl whose 1842 marriage names a father Michael married Wilhelmina Roloff. The overlapping children rule out assigning that marriage to the father of Gottlieb.[^andreas][^book][^kulm][^karl]
 
-Karl’s wife appears as Louise Struempske at Gottlieb’s birth. Anna Elisabeth and spelling variants occur elsewhere. The birth date on page 93 matches the 1882 widow’s age exactly, but that death gives no husband or maiden name. Gottlieb’s own October 24 agrees with the birth index over a possible February 2 on the household page. The index supports adding Johann Samuel, Justine and Louise. Their death matches are probable. The 1825 death of a boy named Andreas lacks a parent, so it has no new place in this family.[^book][^kulm][^memoir]
+Karl’s wife appears as Louise Struempske at Gottlieb’s birth. Anna Elisabeth and spelling variants occur elsewhere. The birth date on page 93 matches the 1882 widow’s age exactly, but that death gives no husband or maiden name. Gottlieb’s own October 24 agrees with the birth index over a possible February 2 on the household page. The index supports adding Johann Samuel, Justine and Louise. Their death matches are probable. The 1825 death of a boy named Andreas lacks a parent, so it has no new place in this family. [Karolina and Karl Ludwig](../people/karl-isaak-1796.md#who-is-missing) probably belong here too. The site mentions them in Karl’s profile without drawing them.[^book][^kulm][^memoir]
 
 ## What the Dakota records add
 

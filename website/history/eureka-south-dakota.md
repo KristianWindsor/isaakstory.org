@@ -73,7 +73,7 @@ By 1906 there were seven churches, among them [Zion Lutheran Church](zion-luther
 
 ## The Isaaks
 
-[David Isaak](david-isaak-1860.md) and [Charles Mewing](charles-mewing.md) opened their hardware store in 1890. David’s parents, [Gottlieb](gottlieb-isaak-1834.md) and Louise, moved to town in 1892, and by the next year his brother Solomon and three of his sisters had followed with their families.[^memoir]
+[David Isaak](david-isaak-1860.md) and [Charles Mewing](charles-mewing.md) opened their hardware store in 1890. David’s parents, [Gottlieb](gottlieb-isaak-1834.md) and [Louise](louise-schulz-isaak-1838.md), moved to town in 1892, and by the next year his brother Solomon and three of his sisters had followed with their families.[^memoir]
 
 They were soon part of the place. Johannes Klein, the husband of David’s sister Regina, was a blacksmith and the organist of Zion Lutheran Church,[^klein] a post that David’s daughter Josephine later held for 45 years.[^organist] Solomon and a partner began buying grain in 1897, and in 1910 he put up [a new elevator](/eureka/#1913/elevator).[^grain]
 

@@ -17,7 +17,7 @@ David Isaak (1860–1917) was a storekeeper in [Eureka, South Dakota](eureka-sou
 
 ## Early life
 
-David was born on April 17, 1860, in [Kulm](/borders/#1835/kulm), to [Gottlieb Isaak](gottlieb-isaak-1834.md) and Louise Schulz.[^birth] The next year or so the family moved to [Sofiental](/borders/#1861/sofiental), a village of tenant farmers, and David grew up on rented land. He was thirteen when the harvest failed completely and his father had to [answer to a court](gottlieb-isaak-1834.md#rent-dispute) for the village’s rent.
+David was born on April 17, 1860, in [Kulm](kulm-bessarabia.md), to [Gottlieb Isaak](gottlieb-isaak-1834.md) and [Louise Schulz](louise-schulz-isaak-1838.md).[^birth] The next year or so the family moved to [Sofiental](sofiental-bessarabia.md), a village of tenant farmers, and David grew up on rented land. He was thirteen when the harvest failed completely and his father had to [answer to a court](sofiental-rent-dispute-1873.md) for the village’s rent.
 
 The family landed in New York on April 13, 1878, four days before David’s eighteenth birthday.[^mosel] They settled near what became Parkston, South Dakota. The children hired themselves out, and their wages helped pay the debts their father had left in Russia.[^memoir]
 
