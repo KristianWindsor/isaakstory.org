@@ -17,6 +17,8 @@ related_ids:
   - eureka-south-dakota
   - david-isaak-1860
   - solomon-isaak-1865
+  - zion-lutheran-church-eureka
+  - zion-lutheran-cemetery-eureka
 dates:
   - "1838-02-25"
   - "1905-05-01"
@@ -30,7 +32,7 @@ places:
 
 # Louise (Schulz) Isaak (1838–1905)
 
-Last researched 2026-12-26.
+Last researched 2026-12-27.
 
 Louise left no letter, no memoir and no quoted sentence. What survives is a trail of parish entries, lists and newspaper lines, most of which name her through a father, a husband or a child. Followed by way of **her own family** instead, they say a good deal. She was very probably the daughter born at Kulm on 25 February 1838 to **Johann Schulz and Christina Winter**, one of at least eleven children.[^birth][^siblings] Between Christmas 1854 and January 1859 she lost a younger sister, very probably an older sister and a brother, and her own second child.[^rosina][^justine][^christoph][^simon] In Bessarabia at least two sisters lived on the next estate.[^souls] In 1878 she crossed the Atlantic with both parents, a brother and very probably three sisters on the same ship.[^mosel]
 
@@ -197,9 +199,9 @@ The move to Mercer County in 1886 took her away from that circle. There her work
 
 They moved to Eureka in 1892.[^obituary] In 1900 the couple lived alone, probably in [the larger of the two houses](../places/eureka-south-dakota.md) they owned at different times. The census marks Louise as able to read and write and unable to speak English, after twenty-two years in the country.[^census1900] She would have been eight when Johann Straub came from Klöstitz to teach in 1846. Until then the teachers had been Kulm villagers. The school then had 250 pupils.[^school]
 
-**17 December 1904.** At Zion Lutheran Church she wore a golden wreath that Emanuel had sent from Sheboygan. Her son-in-law John Klein escorted her. About two hundred guests ate at the city hall. The paper gave her age as 67 and counted nine children, forty grandchildren and two great-grandchildren.[^golden][^golden-english]
+**17 December 1904.** At Zion Lutheran Church she wore a golden wreath that Emanuel had sent from Sheboygan. Her son-in-law John Klein escorted her. About two hundred guests ate at the city hall. The paper gave her age as 67 and counted nine children, forty grandchildren and two great-grandchildren.[^golden][^golden-english] Hilda Liedle, probably one of the two, was [baptized that day](../places/zion-lutheran-church-eureka.md#the-golden-wedding).
 
-**1 May 1905.** She died at eight on a Monday morning.[^obituary] Gottlieb says she had been in pain “for years” and that it became “almost intolerable” and kept her in bed.[^illness] No cause is named. The funeral was on Wednesday, 3 May, with Pastor H. Reinhardt. The obituary misprints April. See [the evidence for the date](gottlieb-isaak-1834.md#when-was-louises-funeral). Emanuel had arrived on the Monday. Magdalena came from Manhaven with two children on the Friday, too late.[^visitors]
+**1 May 1905.** She died at eight on a Monday morning.[^obituary] Gottlieb says she had been in pain “for years” and that it became “almost intolerable” and kept her in bed.[^illness] No cause is named. The funeral was on Wednesday, 3 May, with Pastor H. Reinhardt. The notices don’t name the cemetery. [Zion Lutheran Cemetery](../places/zion-lutheran-cemetery-eureka.md#the-isaaks-and-their-relatives) is probable, because Gottlieb was brought back from Tripp to be buried there, and the article says so. The obituary misprints April. See [the evidence for the date](gottlieb-isaak-1834.md#when-was-louises-funeral). Emanuel had arrived on the Monday. Magdalena came from Manhaven with two children on the Friday, too late.[^visitors]
 
 The obituary calls her “the wife of Gottlieb Isaak” and never gives her first name. It closes with a poem in the voice of the dead, asking the family not to weep.[^obituary]
 

@@ -8,11 +8,11 @@ facts:
 ---
 # David Isaak
 
-David Isaak (1860–1917) was a hardware merchant in [Eureka, South Dakota](eureka-south-dakota.md), and an early leader of its [Zion Lutheran Church](zion-lutheran-church-eureka.md). Born in Bessarabia, he emigrated with his parents, [Gottlieb](gottlieb-isaak-1834.md) and Louise, in 1878. The store he opened with [Charles Mewing](charles-mewing.md) in 1890 was later run by his sons.
+David Isaak (1860–1917) was a hardware merchant in [Eureka, South Dakota](eureka-south-dakota.md), and an early leader of its [Zion Lutheran Church](zion-lutheran-church-eureka.md). Born in Bessarabia, he emigrated with his parents, [Gottlieb](gottlieb-isaak-1834.md) and [Louise](louise-schulz-isaak-1838.md), in 1878. The store he opened with [Charles Mewing](charles-mewing.md) in 1890 was later run by his sons.
 
 ## Early life
 
-David was born on April 17, 1860, in [Kulm](/borders/#1835/kulm), a German colony in Bessarabia.[^birth] He grew up in [Sofiental](/borders/#1861/sofiental), where his parents rented land. He was seventeen, four days short of his birthday, when the family landed in New York on April 13, 1878.[^mosel]
+David was born on April 17, 1860, in [Kulm](kulm-bessarabia.md), a German colony in Bessarabia.[^birth] He grew up in [Sofiental](sofiental-bessarabia.md), where his parents rented land. He was seventeen, four days short of his birthday, when the family landed in New York on April 13, 1878.[^mosel]
 
 They settled near what became Parkston, South Dakota. On August 30, 1883, David married Hanna Hetzler, the daughter of a minister, in Scotland, South Dakota.[^hanna] He claimed a homestead of 160 acres beside his father’s and received the patent in 1888.[^patent]
 
