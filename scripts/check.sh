@@ -62,7 +62,7 @@ php scripts/check-eureka.php
 if command -v deno >/dev/null; then
     deno run --no-config --no-lock scripts/check-rides.mjs
     deno run --no-config --no-lock --allow-read=website/eureka/data scripts/check-photographs.mjs
-    deno run --no-config --no-lock --allow-read=website/family-tree,scripts/paint-sky.html scripts/check-family-tree.mjs
+    deno run --no-config --no-lock --allow-read=website/family-tree scripts/check-family-tree.mjs
 elif command -v node >/dev/null && [[ $(node -p 'parseInt(process.versions.node)') -ge 23 ]]; then
     node scripts/check-rides.mjs
     node scripts/check-photographs.mjs

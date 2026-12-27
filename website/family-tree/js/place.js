@@ -10,8 +10,8 @@ const radians=Math.PI/180;
 
 // Compass bearing at the center of the opening view.
 export const opening=23;
-// The low evening light. The sky in scripts/paint-sky.html has its sun here too.
-export const sun={bearing:281,height:13};
+// Center of the disk in the western sky, in degrees above the distant horizon.
+export const sun={bearing:285.5,height:0.83};
 
 export function toward(bearing,r) {
     const a=(bearing-opening)*radians;

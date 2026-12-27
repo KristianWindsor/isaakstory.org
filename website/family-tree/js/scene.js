@@ -508,8 +508,8 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         calm=performance.now()+gust;
         if (!frameId) frameId=requestAnimationFrame(tick);
     }
-    // Between other frames, redraw only the picture for the grass, at half the
-    // usual rate. The breeze fades out by itself, so nothing stops short.
+    // Between other frames, redraw only the scenery at about 30 fps.
+    // Ease the weather clock to a stop with the grass.
     let seconds=0, strength=0, before=0;
     function blow(now) {
         breeze=null;
@@ -522,7 +522,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         }
         before=now;
         strength+=(target-strength)*Math.min(1,dt*(target ? 1.6 : 0.9));
-        seconds+=dt;
+        seconds+=dt*strength;
         if (!renderer.blow(seconds,strength)) return;
         if (strength<0.012 && !target) {
             renderer.blow(seconds,strength=0);
@@ -1013,6 +1013,10 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         }
     });
     listen(wood,'webglcontextrestored',request);
+    listen(reduceMotion,'change',()=>{
+        if (reduceMotion.matches) renderer.blow?.(seconds,strength=0);
+        request();
+    });
     listen(globalThis,'resize',resize);
     resize();
 

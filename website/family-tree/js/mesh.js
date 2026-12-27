@@ -38,7 +38,7 @@ function timber(parts) {
         const {points,radii}=roundEnds(part);
         const base=Math.max(...part.radii);
         const sides=trunk ? 64 : base>12 ? 24 : base>2 ? 10 : 5;
-        const repeats=Math.max(1,Math.round(turn*base/116));
+        const repeats=Math.max(1,Math.round(turn*base/136));
         const seed=index*2.4;
         let right, distance=0;
         for (let i=0;i<points.length;i++) {
@@ -64,7 +64,7 @@ function timber(parts) {
                 slots.push(owner?.slot || 0);
                 cores.push(center.x,center.y,center.z);
                 twigs.push(base<twigWidth ? 1 : 0);
-                grain.push(repeats*(j/sides+0.048*t)+seed, distance/156+seed,main ? 1 : 0);
+                grain.push(repeats*(j/sides+0.048*t)+seed, distance/194+seed,main ? 1 : 0);
                 if (i && j) {
                     const b=start+j, a=b-sides-1;
                     indices.push(a-1,a,b,b,b-1,a-1);
@@ -163,7 +163,7 @@ const daylight=`
     ${air}
     vec3 recede(vec3 color,vec3 world,float strength){
         vec3 sky=heaven(normalize(world-cameraPosition));
-        return mix(sky*vec3(.93,.92,.90),color,.24+.76*clamp(strength,0.,1.));
+        return mix(sky*vec3(.93,.92,.90),color,.44+.56*clamp(strength,0.,1.));
     }`;
 
 // The solid family marks its pixels. What has faded leaves those alone, so it
@@ -209,7 +209,7 @@ function woodMaterial(shared,manner) {
                 vec3 tex=texture2D(bark,uvs.xy).rgb;
                 vec3 n=normalize(N);
                 vec3 t=normalize(T);
-                vec3 relief=normalize(n+cross(t,n)*(tex.g-.5)*1.2+t*(tex.b-.5)*.86);
+                vec3 relief=normalize(n+cross(t,n)*(tex.g-.5)*1.48+t*(tex.b-.5)*.92);
                 float grain=smoothstep(.22,.82,tex.r);
                 float edge=pow(1.-max(0.,n.z),2.);
                 if (neon) {
@@ -232,13 +232,17 @@ function woodMaterial(shared,manner) {
                 // from the open sky above and the bright grass below.
                 vec3 w=normalize((vec4(relief,0.)*viewMatrix).xyz);
                 vec3 outward=normalize((vec4(n,0.)*viewMatrix).xyz);
-                float open=mix(.34,1.,sunlit(world+outward*7.,.0014));
-                float light=max(0.,dot(w,sun))*open;
-                vec3 color=mix(vec3(.190,.150,.120),vec3(.600,.510,.415),grain);
-                color=mix(color,color*vec3(1.13,1.00,.79)+vec3(.030,.018,.0),uvs.z);
-                color*=vec3(.585,.56,.565)+(.5+.5*w.y)*vec3(.15,.16,.18)+max(0.,-w.y)*vec3(.17,.12,.05)+light*vec3(1.10,.88,.58);
-                color+=edge*vec3(.10,.085,.06)*(.3+.7*grain);
-                color*=.80+.20*smoothstep(-20.,70.,altitude);
+                float open=sunlit(world+outward*5.,.001);
+                float light=max(0.,dot(w,sun))*(.15+.85*open);
+                vec3 color=mix(vec3(.135,.095,.073),vec3(.60,.50,.39),grain);
+                color*=mix(vec3(1.),vec3(1.20,1.02,.78),uvs.z);
+                vec3 sky=mix(vec3(.46,.42,.37),vec3(.64,.70,.85),.5+.5*w.y);
+                vec3 bounce=vec3(.21,.15,.06)*max(0.,-w.y);
+                color*=sky+bounce+light*vec3(1.42,.93,.38);
+                // Grazing light catches the raised grain on the sunward edge.
+                float rim=edge*open*smoothstep(-.18,.54,dot(outward,sun));
+                color+=rim*vec3(.57,.32,.10)*(.3+.7*grain);
+                color*=.65+.35*smoothstep(-18.,72.,altitude);
                 gl_FragColor=vec4(recede(color,world,illumination.g*(1.-clamp(-depth/haze.x,0.,haze.y)*.6)),illumination.a);
             }`
     });
@@ -251,6 +255,7 @@ function leafMaterial(shared,manner) {
         uniforms:shared,
         vertexShader:`${lighting}
             ${daylight}
+            ${shade}
             attribute vec3 pigment;
             uniform bool neon;
             uniform vec2 haze;
@@ -274,11 +279,13 @@ function leafMaterial(shared,manner) {
                 vec3 world=(modelMatrix*vec4(position,1.)).xyz;
                 vec3 way=normalize(world-cameraPosition);
                 float face=abs(dot(normalize((vec4(n,0.)*viewMatrix).xyz),sun));
-                vec3 base=mix(vec3(.285,.335,.130),vec3(.640,.625,.265),pigment.x);
+                vec3 base=mix(vec3(.235,.305,.115),vec3(.595,.565,.205),pigment.x);
                 base=mix(base,vec3(.86,.68,.25),pow(pigment.x,7.)*.8);
                 base=mix(base,mix(vec3(.80,.50,.09),vec3(.99,.76,.24),pigment.x),pigment.y);
                 float through=pow(max(0.,dot(way,sun)),2.);
-                tint=base*(.60+.62*face+through*.45)*mix(1.,pigment.z,.6);
+                float open=sunlit(world+sun*4.,.0006);
+                vec3 light=vec3(.65,.70,.72)+open*(.18+.60*face+through*.55)*vec3(1.,.83,.48);
+                tint=base*light*mix(1.,pigment.z,.6);
                 tint=recede(tint,world,illumination.g*(1.-clamp(-(p.z+focus)/haze.x,0.,haze.y)*.6));
             }`,
         fragmentShader:`
@@ -354,6 +361,7 @@ export function createModel(canvas,surfaces,lightingData,small,changed) {
             uniforms.calm.value=calm;
             uniforms.neon.value=neon;
             uniforms.night.value=neon ? 1 : 0;
+            hill.settle(neon,Math.max(near,calm));
             uniforms.pixel.value=1/(reach*scale*ratio);
             uniforms.focus.value=focus;
             // Texels of the sky to a pixel, as a level of detail.
@@ -382,10 +390,9 @@ export function createModel(canvas,surfaces,lightingData,small,changed) {
             camera.setViewOffset(width,height,width/2-ox,height/2-oy,width,height);
             renderer.render(scene,camera);
         },
-        // Move the grass alone, if there is any. Names, pins and the camera stay
-        // as they are.
+        // The breeze moves only the scenery. Pins, names and camera stay put.
         blow(seconds,strength) {
-            hill.uniforms.wind.value.set(seconds,strength);
+            hill.blow(seconds,strength);
             return pace.share>0;
         },
         refresh(now) {

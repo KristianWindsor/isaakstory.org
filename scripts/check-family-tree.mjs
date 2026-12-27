@@ -292,11 +292,14 @@ for (let bearing=0;bearing<360;bearing+=5) {
         }
     }
 }
-// The pictures of the sky cover the heights that the shader expects.
-for (const name of ['clouds','clouds-small']) {
+// Match the light to the measured center of the disk in each panorama,
+// within one texel. Check the vertical field against the shader as well.
+for (const [name,x,y] of [['clouds',9745,753],['clouds-small',5684,439]]) {
     const file=readFileSync('website/family-tree/img/'+name+'.webp');
     const [w,h]=[file.readUInt16LE(26),file.readUInt16LE(28)];
     assert.ok(Math.abs(h/w*turn-(top-bottom))<0.005,name+' has the wrong shape');
+    assert.ok(Math.abs(sun.bearing/360*w-.5-x)<1,name+' has the wrong sun bearing');
+    assert.ok(Math.abs((top-Math.tan(sun.height*turn/360))/(top-bottom)*h-.5-y)<1,name+' has the wrong sun height');
 }
 // The sky is fixed to the land. Wherever the view turns or moves, a far point on
 // the land stands under the clouds of its own bearing, and a level horizon meets
@@ -311,9 +314,6 @@ for (const view of [initial,{...initial,zoom:2.4,x:180,y:260},{...initial,stretc
         assert.ok(Math.abs(sky.level-p.y)<0.05,'The sky leaves the horizon at '+bearing+'°');
     }
 }
-// The painted sun and the light on the tree agree.
-const painted=readFileSync('scripts/paint-sky.html','utf8').match(/sun=\{bearing:(\d+),height:(\d+)\}/);
-assert.deepEqual(painted?.slice(1).map(Number),[sun.bearing,sun.height],'The painted sun has moved');
 // From every side the horizon lies under the second generation, so the names
 // have the sky behind them.
 for (const radial of [0.57,1]) {

@@ -77,7 +77,7 @@ The tree stands on the hill of Zion Lutheran Cemetery outside Eureka, on a late 
 |---|---|
 | Shape of the land, `js/land.js` | Within 700 m, ground points from the [USGS lidar survey](https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/SD_CentralNorth_D22/) of 2022. Beyond that, to 15 km, the USGS 3D Elevation Program at 30 m. Heights and distances are true to scale, apart from the slope described below. The bank of Tenth Street, 88 to 128 m east of the tree and up to 2 m high, is leveled between the ground on either side. |
 | Lakes, `img/lakes.webp` | Outlines from USGS aerial imagery, unrolled by bearing and distance. Gaps where roads cross the water were closed, and small ponds left out. |
-| Sky, `img/clouds.webp` | Imagined. [paint-sky.html](../scripts/paint-sky.html) renders it from three-dimensional clouds. |
+| Sky, [clouds.webp](../website/family-tree/img/clouds.webp) | Original panoramic artwork. Six overlapping views of a passing storm, with the weather near Eureka as a reference. |
 | Grass, its colors and the tree | Imagined |
 
 The USGS data is in the public domain. Everything else was made for this site.
@@ -86,28 +86,27 @@ Nothing that people have added is shown: no town, roads, fields, planted trees o
 
 The ground falls away by about 6 m in every 100 on all sides, which the real hill doesn’t. The slope keeps the horizon under the names. Since it is even, the swells keep their shape and nothing is hidden or uncovered by it.
 
-The sky is one picture that goes around once. Each cloud keeps its bearing, so sky and land turn together. The sun stands in the west behind a dark shelf of cloud, 13° above the horizon. The light on the tree comes from the same side at the same angle.
+The sky goes around once. Both renderers use the same panorama. North is at the join, east a quarter of the way across. The bottom edge meets the horizon. The rows run evenly in the tangent of the angle above it, up to 0.4 at the top. The upper edge fades into blue for views high in the crown. The sun is just above the western horizon at a bearing of 285.5° and an elevation of 0.83°. The same direction lights the wood, leaves and hill and sets the tree’s shadow.
 
-To repaint the sky, change the lists of clouds at the top of `scripts/paint-sky.html`. Then run `php -S localhost:8010 -t scripts`, open `http://localhost:8010/paint-sky.html` in a desktop browser, press **Paint the sky** and save the picture. It takes a few seconds on a fast graphics chip. Make both sizes with ImageMagick:
+The full panorama is the master. When replacing it, check the join at north, the disk of the sun against `sun` in [place.js](../website/family-tree/js/place.js) and the heights against `top` and `bottom` in [air.js](../website/family-tree/js/air.js). Make the mobile copy with ImageMagick.
 
 ```sh
-magick clouds.png -strip -quality 80 -define webp:method=6 website/family-tree/img/clouds.webp
-magick clouds.png -filter Lanczos -resize 6144x -strip -quality 80 -define webp:method=6 website/family-tree/img/clouds-small.webp
+magick website/family-tree/img/clouds.webp -resize 7168x -strip -quality 89 -define webp:method=6 website/family-tree/img/clouds-small.webp
 ```
 
 To rebuild `js/land.js`, measure from the point above on the UTM grid (zone 14N, 451304 E, 5067232 N). `relief` has 360 bearings on each ring in `radii`, clockwise from north, as signed bytes. Each is the change from the ring inside, in steps of 10 cm, or 40 cm from 1,000 m outward. Level the road’s bank before encoding. In `lakes.webp` the columns run from north through east and the rows from 60 m to 15 km by the logarithm of the distance.
 
-To review the landscape, open the page and use the arrows beside the branch name. While the view turns, the clouds should keep their place above the horizon. Each stop faces a fixed direction:
+To review the landscape, open the page and use the arrows beside the branch name. The land and the sky should turn together. Each stop faces a fixed direction. On a narrow screen, drag a little to see the edges of each view.
 
 | Branch | Looking | What to check |
 |---|---|---|
-| Karl | north-northeast | A great tower of cloud behind the crown, under a dark shelf |
-| Johann Michel | east | Clouds lit from the left against blue |
-| Ernst | south-southeast | Twin towers at the left |
-| Christian | southwest | A dark tower and the first gold of the west |
-| Johann | west-northwest | Light falling in shafts from behind the clouds |
+| Karl | north-northeast | Clear sky on the left, a sunlit thunderhead and a curtain of rain on the right |
+| Johann | west-northwest | The low sun under streaks of gold, shining through the seed heads |
+| Christian | southwest | Rain hanging from a dark shelf over a bright horizon |
+| Ernst | south-southeast | A sweep of pink cirrus against open blue |
+| Johann Michel | east | The shadow of the storm giving way to violet and rose |
 
-The breeze moves only the grass. It starts to fade nine seconds after the last movement. About five seconds later the page stops drawing. Reduced motion leaves the breeze out. A device that can’t keep up loses some of the grass, then all of it.
+With WebGL, gusts travel east through the grass, lifting a few seeds. High clouds drift a little, and broad shadows cross the distant hills. The sun and the horizon stay put. Up close the grass loses contrast so the names stand out. The breeze starts to fade nine seconds after the last movement. About five seconds later the page stops drawing. Reduced motion and the Canvas fallback leave the scene still. A device that can’t keep up loses some of the individual stalks, then all of them.
 
 ## How names keep their places
 

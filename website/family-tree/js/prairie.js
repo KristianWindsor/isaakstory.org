@@ -1,10 +1,10 @@
 import {
     BufferGeometry, DataTexture, DepthTexture, DoubleSide, Float32BufferAttribute, Group, InstancedBufferAttribute,
     InstancedBufferGeometry, LessEqualCompare, LinearFilter, LinearMipmapLinearFilter, Matrix4, Mesh, OrthographicCamera,
-    RedFormat, RepeatWrapping, ShaderMaterial, Sphere, Texture, UnsignedIntType, Vector2, Vector3, WebGLRenderTarget
+    Points, RedFormat, RepeatWrapping, ShaderMaterial, Sphere, Texture, UnsignedIntType, Vector2, Vector3, WebGLRenderTarget
 } from '../../eureka/vendor/three-0.188.0.min.js';
-import {clamp, sequence, turn} from './layout.js';
-import {around, height, meter, opening, radii, shores, sunlight, swell} from './place.js';
+import {fade, sequence, turn} from './layout.js';
+import {around, height, meter, opening, radii, shores, sunlight, swell, toward} from './place.js';
 import {air, shade} from './air.js';
 
 // Three octaves of tiling noise in one texture: broad, medium and fine, with
@@ -71,45 +71,62 @@ function land(step) {
     return geometry({position:[positions,3],normal:[normals,3],low:[hollows,1]},indices);
 }
 
-// One triangle per blade, seven to a tuft, always turned edge-out to the eye.
-// Tufts are shuffled, so drawing fewer thins the whole hill evenly.
+// One tuft shared across the hill. Three arching leaves, three low blades and a
+// taller stem with a tapered head. Width faces the eye, lean turns with the tuft.
 function tuft() {
-    const random=sequence(33), position=[], blade=[];
+    const random=sequence(33), position=[], blade=[], indices=[];
     for (let i=0;i<7;i++) {
-        const a=i*2.4+random(), r=Math.sqrt((i+0.4)/7), x=Math.cos(a)*r, z=Math.sin(a)*r;
-        const lean=[x*0.45+(random()-0.5)*0.5,z*0.45+(random()-0.5)*0.5], tall=0.62+0.38*random();
-        for (const [side,t] of [[-1,0],[1,0],[0,1]]) {
-            position.push(x,t*tall,z);
-            blade.push(lean[0]*t,lean[1]*t,side);
+        const a=i*2.4+random(), x=Math.cos(a), z=Math.sin(a);
+        const r=0.3+random()*.7, lean=i===6 ? .12 : .18+.32*random();
+        const tall=i===6 ? 1.16 : i<3 ? .72+.25*random() : .58;
+        const start=position.length/3;
+        function row(t,width,seed=0) {
+            const bend=t*t*lean;
+            for (const side of width ? [-width,width] : [0]) {
+                position.push(x*r,t*tall,z*r);
+                blade.push(x*bend,z*bend,side,seed);
+            }
         }
+        row(0,i===6 ? .55 : 1.8);
+        if (i===6) {
+            row(.77,.43);
+            row(.88,1.16,1);
+            row(1,0,.8);
+        } else {
+            if (i<3) row(.55,1.14);
+            row(1,0);
+        }
+        for (let j=start;j<position.length/3-2;j++) indices.push(j,j+1,j+2);
     }
-    return {position,blade};
+    return {position,blade,indices};
 }
+// Tufts are shuffled, so drawing fewer thins the whole hill evenly. Keep
+// the roots clear and let the far edge merge into the shorter ground cover.
 function grasses(material,count) {
-    const random=sequence(1871), wedges=Array.from({length:12},()=>({place:[],look:[]}));
-    for (let i=0;i<count*3 && count>0;i++) {
-        const a=random()*turn, r=110+random()**0.56*5200, x=Math.cos(a)*r, z=Math.sin(a)*r;
+    // Split the outer ring so the camera can skip the blades outside the view.
+    const random=sequence(1871), rings=[8,16].map(n=>Array.from({length:n},()=>({place:[],look:[]})));
+    for (let i=0;i<count;i++) {
+        const a=random()*turn, r=120+random()**0.53*2860, x=Math.cos(a)*r, z=Math.sin(a)*r;
         const patch=Math.sin(x*0.0047+2*Math.sin(z*0.0021))+Math.sin(z*0.0059+x*0.0013+1.7);
-        if (random()>0.72+0.2*patch) continue;
-        const tall=(17+15*random()+5*patch)*clamp(r/420,0.55,1);
-        const w=wedges[Math.floor(a/turn*12)%12];
-        w.place.push(x,height(x,z)-1.5,z,tall);
-        w.look.push(random(),random()*turn,0.95+0.6*random());
-        if (--count<=0) break;
+        const tall=(42+24*random()+6*patch)*(.18+.82*fade(r,125,440))*(1-.87*fade(r,2320,3000));
+        const ring=rings[r<1550 ? 0 : 1], w=ring[Math.floor(a/turn*ring.length)];
+        w.place.push(x,height(x,z)-3,z,tall);
+        w.look.push(random(),random()*turn,14+14*random(),patch);
     }
-    const {position,blade}=tuft();
-    return wedges.filter(w=>w.place.length).map(({place,look})=>{
+    const {position,blade,indices}=tuft();
+    return rings.flat().map(({place,look})=>{
         const g=new InstancedBufferGeometry();
         g.setAttribute('position',new Float32BufferAttribute(position,3));
-        g.setAttribute('blade',new Float32BufferAttribute(blade,3));
+        g.setAttribute('blade',new Float32BufferAttribute(blade,4));
+        g.setIndex(indices);
         g.setAttribute('place',new InstancedBufferAttribute(Float32Array.from(place),4));
-        g.setAttribute('look',new InstancedBufferAttribute(Float32Array.from(look),3));
+        g.setAttribute('look',new InstancedBufferAttribute(Float32Array.from(look),4));
         const total=place.length/4, center=new Vector3(), p=new Vector3();
         for (let i=0;i<total;i++) center.add(p.fromArray(place,i*4));
         center.divideScalar(total);
         let reach=0;
         for (let i=0;i<total;i++) reach=Math.max(reach,p.fromArray(place,i*4).distanceTo(center));
-        g.boundingSphere=new Sphere(center,reach+80);
+        g.boundingSphere=new Sphere(center,reach+140);
         g.instanceCount=total;
         const mesh=new Mesh(g,material);
         mesh.userData.total=total;
@@ -117,12 +134,40 @@ function grasses(material,count) {
     });
 }
 
+// A few seeds above the grass. Each travels a short way with the wind,
+// fading in and out within its own patch so none has to wrap across the view.
+function drifting(material) {
+    const random=sequence(1952), position=[], seed=[];
+    for (let i=0;i<96;i++) {
+        const a=random()*turn, r=350+1900*random();
+        const x=r*Math.cos(a), z=r*Math.sin(a);
+        position.push(x,height(x,z)+58+random()**2*204,z);
+        seed.push(random(),random(),random());
+    }
+    const points=new Points(geometry({position:[position,3],seed:[seed,3]}),material);
+    points.frustumCulled=false;
+    return points;
+}
+
+// One wind across the stalks and the short grass underneath. Wind.x is time
+// in seconds, wind.y the strength of the moving ripples.
+const east=toward(90,1);
+const breeze=`
+    uniform vec2 wind;
+    const vec2 east=vec2(${east.x.toFixed(5)},${east.z.toFixed(5)});
+    float wave(vec2 p){
+        float along=dot(p,east);
+        float roll=sin(.007*along+.9*sin(p.y*.005)-wind.x*.91);
+        float ripple=sin(.017*along-.006*p.y+roll-wind.x*1.76);
+        return (.7*roll+.3*ripple)*wind.y;
+    }`;
+
 const lit=`
     // Low, warm light from under the clouds and a broad glow from the whole
     // sky. After dark, faint moonlight and the tree's own glow around it.
     vec3 light(vec3 color,vec3 n,float open,vec3 world){
         float s=max(0.,dot(n,sun))*open;
-        vec3 day=color*(vec3(.60,.61,.63)+n.y*vec3(.10,.10,.09)+s*vec3(1.05,.80,.42));
+        vec3 day=color*(vec3(.43,.50,.60)+n.y*vec3(.09,.10,.12)+s*vec3(1.18,.75,.31));
         float gray=dot(color,vec3(.3,.55,.15));
         float glow=exp(-dot(world.xz,world.xz)/420000.);
         vec3 dark=mix(vec3(gray),color,.35)*(vec3(.105,.155,.215)+max(0.,n.y)*vec3(.03,.05,.07)+glow*vec3(.02,.24,.40));
@@ -161,7 +206,7 @@ export function prairie(renderer,small,changed) {
     const uniforms={
         sun:{value:light}, night:{value:0}, shadows:{value:depth}, fromSun:{value:fromSun}, soft:{value:2/width},
         grain:{value:noise()}, wind:{value:new Vector2()}, pixel:{value:1},
-        blur:{value:0}, cloudy:{value:0}
+        blur:{value:0}, cloudy:{value:0}, drift:{value:0}, quiet:{value:0}
     };
     uniforms.clouds={value:picture(small ? 'clouds-small.webp' : 'clouds.webp',()=>{uniforms.cloudy.value=1; changed();})};
     uniforms.lakes={value:picture('lakes.webp',changed)};
@@ -181,6 +226,7 @@ export function prairie(renderer,small,changed) {
         void main(){
             vec2 at=aloft(world);
             vec3 color=skyward(at,blur);
+            if (night<.5) color+=radiance(at);
             if (night>.5) {
                 vec2 grid=vec2(at.x*2400.,at.y*459.), cell=floor(grid);
                 float h=fract(sin(dot(cell,vec2(12.9898,78.233)))*43758.5453);
@@ -200,6 +246,7 @@ export function prairie(renderer,small,changed) {
             hollow=low;
             gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);
         }`,`
+        ${breeze}
         uniform sampler2D lakes;
         varying float hollow;
         void main(){
@@ -208,16 +255,16 @@ export function prairie(renderer,small,changed) {
             vec4 broad=texture2D(grain,p/9100.), mid=texture2D(grain,p/1500.+.31), fine=texture2D(grain,p/330.);
             float close=1.-smoothstep(4000.,14000.,d);
             float thatch=mix(.5,fine.b*.55+fine.g*.45,close);
-            // Ripe seed heads over grass that is green again after rain.
-            vec3 color=mix(vec3(.470,.400,.165),vec3(.900,.690,.350),clamp(.18+.74*mid.g+.9*(thatch-.5)+.5*(broad.r-.5),0.,1.));
-            color=mix(color,vec3(.420,.470,.160),smoothstep(.54,.80,mid.a*.6+broad.a*.4)*.55);
-            // Farther off, sweeps of straw, russet and green follow the hollows.
+            // Dense blades shade their own roots. The tops catch light as
+            // the wind combs them over, even beyond the last standing stalks.
+            float tips=.40+.68*(mid.g-.5)+.94*(thatch-.5)+.6*(broad.r-.5)+.17*wave(p)*close;
+            vec3 color=mix(vec3(.095,.142,.066),vec3(.44,.49,.205),clamp(tips,0.,1.));
+            // Farther off, sweeps of straw and green follow the hollows.
             vec4 sweep=texture2D(grain,p.yx/52000.+.17), wide=texture2D(grain,p/210000.+.53);
-            float far=smoothstep(3000.,14000.,r);
-            vec3 plain=mix(vec3(.735,.560,.275),vec3(.905,.735,.400),clamp(sweep.r*.8+wide.g*.6-.2,0.,1.));
-            plain=mix(plain,vec3(.640,.400,.215),smoothstep(.52,.74,sweep.a*.6+broad.r*.4)*.55);
-            plain=mix(plain,vec3(.430,.500,.175),smoothstep(.0,1.1,hollow+1.5*(sweep.g-.42)+.8*(broad.a-.5))*.72);
-            plain*=.82+.30*mid.g+.26*(broad.g-.5)+.40*(mid.b-.5)*(1.-smoothstep(12000.,60000.,d));
+            float far=smoothstep(2200.,9000.,r);
+            vec3 plain=mix(vec3(.35,.435,.25),vec3(.72,.645,.38),clamp(sweep.r*.8+wide.g*.6-.2,0.,1.));
+            plain=mix(plain,vec3(.25,.38,.20),smoothstep(.0,1.1,hollow+1.5*(sweep.g-.42)+.8*(broad.a-.5))*.72);
+            plain*=.90+.19*mid.g+.18*(broad.g-.5)+.25*(mid.b-.5)*(1.-smoothstep(12000.,60000.,d));
             // From here on some of the ground is unrolled around the trunk, by
             // bearing and by the logarithm of the distance.
             float turned=atan(p.x,-p.y)*.1591549, t=turned;
@@ -233,15 +280,18 @@ export function prairie(renderer,small,changed) {
             vec3 n=normalize(N);
             n=normalize(n+vec3(mid.a-.5,0.,mid.g-.5)*.20*close+vec3(fine.g-.5,0.,fine.b-.5)*.34*close);
             float open=d<9000. ? sunlit(world,.0011) : 1.;
-            // The clouds lay broad shadows over the plain.
-            open*=1.-.80*smoothstep(.50,.62,texture2D(grain,p/330000.+.71).r*.75+sweep.r*.25)*smoothstep(9000.,30000.,r);
+            // The same eastward wind carries broad shadows over distant hills.
+            float cover=texture2D(grain,(p-east*wind.x*360.)/240000.+.71).r;
+            open*=1.-.94*smoothstep(.38,.62,cover*.8+sweep.r*.2)*smoothstep(3000.,18000.,r);
             // Worn earth and fallen leaves under the crown.
             float worn=exp(-r*r/60000.);
             color=mix(color,vec3(.36,.27,.165)*(.8+.5*thatch),worn*.7);
             float leaf=step(.80,fine.b)*step(.52,mid.b)*(1.-smoothstep(250.,900.,r))*close;
             color=mix(color,vec3(.83,.60,.20),leaf*.5);
             // Upright grass catches more of a low sun than bare ground would.
-            color=light(color,normalize(n+sun*.42),open,world);
+            color=light(color,normalize(n+sun*.46),open,world);
+            float west=max(0.,dot(normalize(world-cameraPosition),sun));
+            color+=vec3(.31,.15,.035)*pow(west,30.)*far*(1.-night);
             if (water>0.) {
                 vec2 at=aloft(world-cameraPosition);
                 color=mix(color,skyward(vec2(at.x,.05+.05*mid.r),3.5)*mix(1.02,.8,night),water);
@@ -250,53 +300,90 @@ export function prairie(renderer,small,changed) {
         }`);
 
     const grass=material(`
-        uniform sampler2D grain;
-        ${air}${shade}
-        attribute vec3 blade,look;
-        attribute vec4 place;
-        uniform vec2 wind;
-        uniform float pixel;
+        ${air}${shade}${breeze}
+        attribute vec4 place,blade,look;
+        uniform float pixel,quiet;
         varying vec3 dye;
         void main(){
             float c=cos(look.y), s=sin(look.y), t=position.y, tall=place.w;
             vec3 root=place.xyz;
-            vec3 p=root+vec3((position.x*c-position.z*s)*13.*look.z,t*tall,(position.x*s+position.z*c)*13.*look.z);
-            p.xz+=vec2(blade.x*c-blade.y*s,blade.x*s+blade.y*c)*tall*.75;
-            // One slow gust travels over the hill with a smaller flutter in it.
-            float gust=sin(root.x*.0021+root.z*.0013-wind.x*1.05)*.6+sin(root.x*.011-root.z*.007-wind.x*2.7+look.x*2.)*.4;
-            p.xz+=vec2(.86,.5)*t*tall*(.10+.20*gust)*wind.y;
+            mat2 turn=mat2(c,s,-s,c);
+            vec3 p=root;
+            float gust=wave(root.xz);
+            float bend=.30+.13*look.x+.25*gust+.055*sin(look.y+wind.x*2.3)*wind.y;
+            // Bow toward the east without uprooting the blades. A taller
+            // stalk gives more to the wind, lowering the tip as it bends.
+            p.xz+=turn*(position.xz*look.z+blade.xy*tall)+east*tall*t*t*bend;
+            p.y+=t*tall*(1.-.41*t*t*bend*bend);
             vec3 right=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]);
             // Never thinner than a pixel, or distant blades would sparkle.
             float d=distance(cameraPosition,p);
-            p+=right*blade.z*max(1.25+tall*.022,.62*pixel*d);
+            p+=right*sign(blade.z)*max(abs(blade.z),.54*pixel*d);
             world=p;
             N=vec3(0.,1.,0.);
-            vec4 broad=texture2D(grain,root.xz/1500.+.31);
-            vec3 cured=mix(vec3(.62,.470,.200),vec3(.95,.775,.420),clamp(look.x*.6+broad.g*.5,0.,1.));
-            cured=mix(cured,vec3(.56,.56,.20),smoothstep(.52,.80,broad.a*.75+look.x*.2)*.6);
-            // Green at the foot, ripe at the tip.
-            cured=mix(vec3(.42,.38,.13),cured,.25+.75*t);
-            float open=sunlit(root+vec3(0.,tall*.5,0.),.0011);
+            float ripe=smoothstep(.1,.95,look.x+.12*look.w);
+            vec3 green=mix(vec3(.24,.32,.115),vec3(.54,.50,.225),ripe);
+            vec3 stem=mix(vec3(.16,.21,.088),green,min(t*1.1,1.));
+            // One filtered shadow sample per vertex. Neighboring stalks
+            // soften the edge without extra taps.
+            vec3 shadow=(fromSun*vec4(root+vec3(0.,tall*.67,0.),1.)).xyz;
+            float open=abs(shadow.x-.5)>.5 ? 1. : texture(shadows,shadow-vec3(0.,0.,.0011));
             float through=pow(max(0.,dot(normalize(p-cameraPosition),sun)),2.);
-            vec3 day=cured*(mix(.52,.80,t)+open*mix(.26,.62,t)*vec3(1.,.90,.66)+open*through*t*vec3(.42,.32,.12));
+            float glint=open*t*(.82+.09*look.w+.27*gust+.26*through);
+            vec3 day=stem*(vec3(.52,.60,.63)+glint*vec3(1.05,.76,.34));
+            vec3 seed=mix(vec3(.40,.38,.21),vec3(1.,.77,.39),open);
+            day=mix(day,seed*(.60+.51*ripe+.14*through+.14*gust),blade.w);
+            // Let the meadow fall out of focus behind a close family.
+            day=mix(day,vec3(.22,.25,.135),quiet*.73);
             float glow=exp(-dot(root.xz,root.xz)/420000.);
             vec3 dark=mix(vec3(.10,.145,.19),vec3(.19,.24,.26),t)*(.6+.5*look.x)+glow*t*vec3(.02,.15,.26);
-            dye=misted(mix(day,dark,night),cameraPosition,p);
+            dye=mix(day,dark,night);
             gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
         }`,`
         varying vec3 dye;
         void main(){gl_FragColor=vec4(dye,1.);}`,{side:DoubleSide});
 
+    const seeds=drifting(material(`
+        ${breeze}
+        attribute vec3 seed;
+        uniform float pixel,quiet;
+        varying float gleam;
+        void main(){
+            float t=fract(wind.x*(.033+seed.y*.02)+seed.x);
+            vec3 p=position;
+            p.xz+=east*(t-.5)*(260.+seed.z*190.);
+            p.y+=sin(t*8.+seed.z*6.)*14.+t*46.;
+            float d=distance(p,cameraPosition);
+            gleam=wind.y*(1.-quiet)*smoothstep(600.,1650.,d)*sin(t*3.14159)*(.32+.50*seed.y);
+            gl_PointSize=clamp((7.+9.*seed.z)/(pixel*d),3.,22.);
+            gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
+        }`,`
+        varying float gleam;
+        void main(){
+            vec2 p=gl_PointCoord-.5;
+            float light=exp(-dot(p,p)*22.);
+            gl_FragColor=vec4(1.,.86,.53,gleam*(.32*light+.68*smoothstep(.45,.94,light)));
+        }`,{transparent:true,depthWrite:false}));
     const group=new Group();
     const cover=new Mesh(geometry({position:[[-1,-1,0,3,-1,0,-1,3,0],3]}),heavens);
     cover.renderOrder=10;
     const field=new Mesh(land(small ? 2 : 1),ground);
     cover.frustumCulled=field.frustumCulled=false;
-    const blades=grasses(grass,small ? 24000 : 46000);
-    group.add(cover,field,...blades);
+    const blades=grasses(grass,small ? 18000 : 23500);
+    group.add(cover,field,...blades,seeds);
 
     return {
         group, uniforms,
+        blow(seconds,strength) {
+            uniforms.wind.value.set(seconds,strength);
+            // The sun and horizon stay fixed as the upper clouds shift by
+            // a fraction of a degree. Bound the drift across repeated visits.
+            uniforms.drift.value=.0024*Math.sin(seconds*.022);
+        },
+        settle(neon,quiet) {
+            uniforms.quiet.value=quiet;
+            seeds.visible=!neon && quiet<1;
+        },
         // Thin the grass on a device that can't keep up.
         thin(share) {
             for (const mesh of blades) mesh.geometry.instanceCount=Math.ceil(mesh.userData.total*share);

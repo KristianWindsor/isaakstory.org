@@ -1,7 +1,40 @@
-import {clamp, sequence, turn, twigWidth} from './layout.js';
-import {height as ground, horizon, toward} from './place.js';
+import {clamp, fade, sequence, turn, twigWidth} from './layout.js';
+import {height as ground, horizon, opening, sun, sunlight, toward} from './place.js';
 import {bottom, overhead, top} from './air.js';
 import {sky} from './sky.js';
+
+// Paint a handful of clumps once. During a turn each patch of grass then
+// costs one draw, including the fine stems and their sunlit tips.
+function clump(random,night) {
+    const image=document.createElement('canvas');
+    image.width=168;
+    image.height=84;
+    const ctx=image.getContext('2d');
+    for (let i=0;i<96;i++) {
+        const x=6+random()*116, y=84-random()*8;
+        const h=26+random()*41, bend=25*random()+5;
+        const shade=random();
+        ctx.lineWidth=1+1.7*random();
+        ctx.strokeStyle=night ? '#243641' : shade>.72 ? '#a48a40' : shade>.34 ? '#63672b' : '#38491c';
+        ctx.beginPath();
+        ctx.moveTo(x,y);
+        ctx.quadraticCurveTo(x+1,y-h*.65,x+bend,y-h);
+        ctx.stroke();
+        if (h<60 || night) continue;
+        ctx.strokeStyle=shade>.5 ? '#ffd580' : '#d6a856';
+        ctx.beginPath();
+        ctx.moveTo(x+bend,y-h);
+        ctx.lineTo(x+bend+6,y-h-9);
+        ctx.stroke();
+    }
+    ctx.globalCompositeOperation='destination-in';
+    const roots=ctx.createLinearGradient(0,48,0,image.height);
+    roots.addColorStop(0,'#000');
+    roots.addColorStop(1,'#0000');
+    ctx.fillStyle=roots;
+    ctx.fillRect(0,0,image.width,image.height);
+    return image;
+}
 
 // Browsers without WebGL 2 still use the same three-dimensional tree and
 // camera, on a simpler painting of the same hill. Approximate the bark with
@@ -14,10 +47,13 @@ export function paintModel(canvas,model,tones,small,changed) {
         group.get(leaf.owner).push(leaf);
     }
     const random=sequence(1871);
-    const tufts=Array.from({length:900},()=>{
-        const a=random()*turn, r=160+4400*Math.sqrt(random()), x=Math.cos(a)*r, z=Math.sin(a)*r;
-        return {x,z,y:ground(x,z),size:24+14*random(),shade:random()};
+    const grass=Array.from({length:6},()=>clump(random,false)), dark=clump(random,true);
+    const tufts=Array.from({length:1800},()=>{
+        const a=random()*turn, r=160+2410*random()**.56, x=Math.cos(a)*r, z=Math.sin(a)*r;
+        const size=(.63+.49*random())*(.28+.72*fade(r,140,440))*(1-.70*fade(r,2250,2960));
+        return {x,z,y:ground(x,z),size,image:grass[Math.floor(random()*grass.length)]};
     });
+    const lightFrom=sunlight();
     const clouds=new Image();
     clouds.onload=changed;
     clouds.src=new URL(small ? '../img/clouds-small.webp' : '../img/clouds.webp',import.meta.url);
@@ -41,7 +77,7 @@ export function paintModel(canvas,model,tones,small,changed) {
             }
         } else {
             const air=ctx.createLinearGradient(0,level,0,level-height);
-            for (const [at,color] of [[0,'#f0b96c'],[0.2,'#ccc4a8'],[0.6,'#4d8fc2'],[1,'#3a7fb8']]) air.addColorStop(at,color);
+            for (const [at,color] of [[0,'#ffad66'],[0.2,'#d6bdb8'],[0.6,'#4f73ad'],[1,'#37517f']]) air.addColorStop(at,color);
             ctx.fillStyle=air;
             ctx.fillRect(0,0,width,height);
             // The same sky as in the other renderer, a strip at a time.
@@ -52,30 +88,33 @@ export function paintModel(canvas,model,tones,small,changed) {
                 ctx.drawImage(clouds,from,0,wide,h,x,above,step+0.5,(top-bottom)*tall);
                 // Close to the crown the view can reach above the picture.
                 if (above>0) ctx.drawImage(clouds,from,0,wide,2,x,0,step+0.5,above+1);
+                // Some ridges dip below the last row. Extend its color down
+                // behind them, just as the WebGL texture does at the edge.
+                const below=sky.level-bottom*tall;
+                if (below<height) ctx.drawImage(clouds,from,h-1,wide,1,x,below-.5,step+.5,height-below+1);
             }
         }
-        // Follow the swells of the horizon across the view.
-        ctx.beginPath();
-        ctx.moveTo(0,height);
-        for (let i=0;i<=90;i++) {
-            const x=width*i/90, side=Math.atan((x-lens.ox)/(lens.scale*lens.reach));
-            let top=height;
-            for (const reach of [6000,15000,40000,70000,110000,220000,450000]) {
-                const a=side-lens.yaw, spot={x:Math.sin(a)*reach,z:-Math.cos(a)*reach};
-                top=Math.min(top,place(lens,{...spot,y:ground(spot.x,spot.z)}).y);
-            }
-            ctx.lineTo(x,top);
-        }
-        ctx.lineTo(width,height);
+        // Paint the distant ridges through the haze, then the near hill.
         const field=ctx.createLinearGradient(0,level-20*lens.scale,0,level+620*lens.scale);
         for (const [at,color] of night ? [[0,'#15262f'],[0.3,'#142029'],[1,'#0b141b']] :
-            [[0,'#cda25a'],[0.05,'#c0973f'],[0.2,'#b08a3a'],[1,'#8a7030']]) field.addColorStop(at,color);
-        ctx.fillStyle=field;
-        ctx.fill();
+            [[0,'#ab985c'],[0.17,'#7d7e44'],[0.32,'#565e2d'],[1,'#333b1a']]) field.addColorStop(at,color);
+        for (const [reach,color] of [[450000,'#9492a0'],[220000,'#88868c'],[110000,'#7a7a71'],[70000,'#848369'],
+            [40000,'#777751'],[15000,'#8b864e'],[6000,field]]) {
+            ctx.beginPath();
+            ctx.moveTo(0,height);
+            for (let i=0;i<=90;i++) {
+                const x=width*i/90, a=Math.atan((x-lens.ox)/(lens.scale*lens.reach))-lens.yaw;
+                const spot={x:Math.sin(a)*reach,z:-Math.cos(a)*reach};
+                ctx.lineTo(x,place(lens,{...spot,y:ground(spot.x,spot.z)}).y);
+            }
+            ctx.lineTo(width,height);
+            ctx.fillStyle=night ? field : color;
+            ctx.fill();
+        }
         // The tree's shadow, lying away from the evening light.
         ctx.beginPath();
         for (let i=0;i<40;i++) {
-            const a=i/40*turn, along=toward(101,2400+1700*Math.cos(a)), across=toward(191,690*Math.sin(a));
+            const a=i/40*turn, along=toward(sun.bearing+180,2200+2200*Math.cos(a)), across=toward(sun.bearing+270,690*Math.sin(a));
             const spot={x:along.x+across.x,z:along.z+across.z};
             const p=place(lens,{...spot,y:ground(spot.x,spot.z)});
             ctx.lineTo(p.x,p.y);
@@ -84,21 +123,20 @@ export function paintModel(canvas,model,tones,small,changed) {
         ctx.fill();
     }
     // Grass on one side of the trunk, from the back forward.
-    function yard(lens,width,height,night,front) {
+    function yard(lens,width,height,night,front,calm) {
         const things=tufts.map(t=>({t,p:place(lens,t)}))
-            .filter(({p})=>(p.depth>170)===front && p.range>60 && p.x>-60 && p.x<width+60 && p.y<height+90)
+            .filter(({p})=>(p.depth>170)===front && p.range>60 && p.y>0 && p.x>-160 && p.x<width+160 && p.y<height+180)
             .sort((a,b)=>a.p.depth-b.p.depth);
+        ctx.save();
+        // Project the eastward lean of the stems as the view turns.
+        const slant=.31*(1-Math.cos(lens.yaw-opening*turn/360));
+        ctx.transform(1,0,slant,1,0,0);
+        ctx.globalAlpha=.82-.76*Math.max(calm,lens.near);
         for (const {t,p} of things) {
-            const k=lens.scale*p.perspective;
-            ctx.strokeStyle=night ? '#22343b' : t.shade>0.6 ? '#d9b35c' : t.shade>0.3 ? '#b08f41' : '#758038';
-            ctx.lineWidth=Math.max(0.7,1.5*k);
-            ctx.beginPath();
-            for (const lean of [-0.5,-0.1,0.35]) {
-                ctx.moveTo(p.x+lean*9*k,p.y);
-                ctx.lineTo(p.x+lean*22*k,p.y-t.size*k);
-            }
-            ctx.stroke();
+            const k=Math.min(1.8,lens.scale*p.perspective);
+            ctx.drawImage(night ? dark : t.image,p.x-slant*p.y-84*k,p.y-84*k*t.size,168*k,84*k*t.size);
         }
+        ctx.restore();
     }
     const light=part=>tones[(part.owner?.slot || 0)*4+1]/127;
     // By day a dimmed limb turns pale like the sky behind it.
@@ -134,16 +172,20 @@ export function paintModel(canvas,model,tones,small,changed) {
             const k=lens.scale*points[i].radius*points[i].perspective/Math.max(0.01,Math.hypot(dx,dy));
             return {x:dy*k,y:-dx*k};
         });
+        const c=Math.cos(lens.yaw), s=Math.sin(lens.yaw);
+        const across=(lightFrom.x*c-lightFrom.z*s)*Math.sign(normals[0].x);
+        const face=lightFrom.x*s+lightFrom.z*c;
         for (let n=0;n<strips;n++) {
             const f=n/strips*2-1;
-            const shade=24+20*Math.sqrt(1-f*f)+6*Math.sin(n*2.4);
+            const front=Math.sqrt(1-f*f), lit=Math.max(0,across*f+face*front);
+            const shade=24+20*front+6*Math.sin(n*2.4);
             ctx.fillStyle=neon ? 'hsl('+(201+n%5*3)+' 86% '+shade*light(part)+'%)' :
-                tint(part.main ? 33 : 26,part.main ? 46 : 26,shade*1.12-4,light(part));
+                tint(part.main ? 33 : 26,(part.main ? 46 : 24)+28*lit,shade*.74+29*lit,light(part));
             ctx.beginPath();
             for (let side=0;side<=1;side++) {
                 for (let j=0;j<points.length;j++) {
                     const i=side ? points.length-1-j : j;
-                    const offset=f+side*2.06/strips+0.055*Math.sin(i*0.63);
+                    const offset=f+side*2.06/strips+0.055*Math.sin(i*.63)+.035*Math.sin(i*.32+(n+side)*1.4);
                     ctx.lineTo(points[i].x+offset*normals[i].x,points[i].y+offset*normals[i].y);
                 }
             }
@@ -161,7 +203,7 @@ export function paintModel(canvas,model,tones,small,changed) {
         draw(lens,width,height,level,neon,calm=0) {
             ctx.clearRect(0,0,width,height);
             hill(lens,width,height,neon);
-            yard(lens,width,height,neon,false);
+            yard(lens,width,height,neon,false,calm);
             // Draw leaf clusters with their own limb instead of laying
             // the entire canopy over the front of the trunk.
             const parts=model.wood.filter(p=>p.level<=level && tones[(p.owner?.slot || 0)*4+3]);
@@ -192,7 +234,7 @@ export function paintModel(canvas,model,tones,small,changed) {
                 }
             }
             ctx.globalAlpha=1;
-            yard(lens,width,height,neon,true);
+            yard(lens,width,height,neon,true,calm);
         }
     };
 }
