@@ -234,8 +234,8 @@ if ($contentFile !== null) {
             <div>
                 <h2><a href="/eureka/">Walk Through Eureka in 3D</a></h2>
                 <p>I rebuilt my grandmother’s hometown from fire insurance maps and old
-                    photographs. Explore it from 1893 to 1921, and stand where a photographer
-                    stood outside the family store.</p>
+                    photographs. Explore it from 1893 to 1921 and again in 2020, and stand
+                    where a photographer stood outside the family store.</p>
             </div>
         </section>
         <section class="entry">

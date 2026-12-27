@@ -30,6 +30,7 @@ const section = text => node('h3', text);
 export const repo = 'https://github.com/KristianWindsor/isaakstory.org/blob/main/';
 const normalize = str => str.toLowerCase().replace(/[^a-z0-9½]+/g, ' ').trim();
 const titleCase = str => str[0].toUpperCase() + str.slice(1);
+const count = n => n.toLocaleString('en-US');
 export const covered = (survey, x, z) => survey.coverage.some(poly => inside(poly, x, z));
 
 export function dimensions(part) {
@@ -38,11 +39,23 @@ export function dimensions(part) {
   return [Math.round(x1 - x0), Math.round(z1 - z0)];
 }
 
-function plan(b) {
+function plan(b, measured) {
   const table = node('dl');
   const row = (term, value) => table.append(node('dt', term), node('dd', value));
   const main = b._main || b.parts[0];
   const [w, d] = dimensions(main);
+  if (measured) {
+    const shape = { flat: 'Flat', shed: 'Slopes one way', gable: 'Gabled', hip: 'Hipped', arch: 'Arched' }[main.roof_shape];
+    const cover = { metal: 'metal', composition: 'asphalt', shingle: 'shingles' }[main.roof];
+    row('Main roof', 'About ' + w + ' × ' + d + ' ft');
+    if (main.height) row('Eaves', Math.round(main.height) + ' ft up');
+    if (main.top) row('Roof top', Math.round(main.top) + ' ft up');
+    if (b.tower) row('Tower top', Math.round(b.tower.top) + ' ft up');
+    row('Roof', [shape, cover].filter(Boolean).join(', ') || 'Not known');
+    row('Walls', main.wall ? { frame: 'Wood frame', iron: 'Metal' }[main.wall] || titleCase(main.wall) : /\bstucco/i.test(b.facade) ? 'Stucco' : 'Not known');
+    if (b.built) row('Built', b.built);
+    return table;
+  }
   row('Main section', 'About ' + w + ' × ' + d + ' ft');
   if (main.storeys && !b.tower) row('Storeys', String(main.storeys).replace('.5', '½'));
   if (main.height && !b.note) row('Marked height', main.height + ' ft');
@@ -77,13 +90,14 @@ export class Guide {
   update(survey, info) {
     this.survey = survey;
     this.info = info;
+    this.measured = !!survey.records; // from the air, with a list of records in place of a fire map
     this.year = survey.year;
     this.list = this.places.map(place => {
       const building = survey.buildings.find(b => b.id === place.buildings?.[this.year]);
       const present = !!building || !!place.always?.includes(this.year);
-      const water = place.id === 'water' && survey.features.find(f => ['watertower', 'reservoir'].includes(f.type));
+      const water = place.id === 'water' && ['steel_watertower', 'watertower', 'reservoir'].map(type => survey.features.find(f => f.type === type)).find(Boolean);
       const [x, z] = water ? water.at : place.spots?.[this.year] || place.spot;
-      const top = water?.tank ? water.tower + water.tank[1] : water ? 7 : 0;
+      const top = water?.tank ? water.tower + water.tank[1] : water ? water.height || 7 : 0;
       const radius = water ? (water.across || water.tank[0]) / 2 : 0;
       const spot = building?.spot || { x, z, y: this.controls.terrain.height(x, z), top };
       return { place, building, present, spot, water, radius, pin: place.pins?.[this.year] || place.pin };
@@ -91,11 +105,20 @@ export class Guide {
     this.known = new Map(this.list.filter(t => t.building).map(t => [t.building, t]));
     $('label').textContent = info.label;
     $('headline').textContent = info.headline;
-    $('map-note').href = this.sources['map-' + this.year].url;
+    const map = this.sources['map-' + this.year];
+    $('map-note').href = map.url || repo + map.repo;
   }
 
   forBuilding(building) {
     return this.known.get(building) || { building, spot: building.spot, present: true };
+  }
+
+  /** The building of this survey that stands for one selected in `year`, across the gap between 1921 and 2020. */
+  counterpart(old, year) {
+    const matches = b => (b.match_1921 || []).map(m => m[0]);
+    const [id] = this.year === 1921 && year === 2020 ? matches(old) : [];
+    const b = this.survey.buildings.find(b => this.year === 2020 && year === 1921 ? matches(b).includes(old.id) : b.id === id);
+    return b && this.forBuilding(b);
   }
 
   open(page, title, label = this.info.label) {
@@ -124,12 +147,13 @@ export class Guide {
     }
   }
 
+  /** `ids` are keys of sources.json, or whole records from a survey that brings its own. */
   sourcesFor(ids, sheet) {
     const details = node('details'), list = node('ul');
     details.append(node('summary', 'Sources'), list);
     const map = 'map-' + this.year;
     for (const id of new Set([map, ...ids])) {
-      const s = this.sources[id], li = node('li');
+      const s = id.title ? id : this.sources[id], li = node('li');
       const suffix = id === map && sheet ? ', sheet ' + sheet : '';
       const url = s.repo ? repo + s.repo : s.url + (suffix ? '?sp=' + sheet : '');
       li.append(link(s.title + suffix, url));
@@ -168,8 +192,9 @@ export class Guide {
         if (group.length) results.append(section(kind === 'family' ? 'Isaak family' : 'Around town'));
         for (const t of group) {
           const { place, building, present } = t;
-          const when = Object.keys(place.buildings || {}).join(', ');
-          const detail = present ? (building?.address || place.where) : 'See ' + (when || place.always.join(', '));
+          const when = Object.keys(place.buildings || {}).filter(y => y < 2020).join(', ');
+          const site = this.measured && place.today ? titleCase(place.today) : place.where;
+          const detail = present ? (building?.address || site) : 'See ' + (when || place.always.join(', '));
           add(t, t.pin, (place.certainty ? titleCase(place.certainty) + ' · ' : '') + detail);
         }
       }
@@ -179,10 +204,10 @@ export class Guide {
         if (records.length) results.append(section(this.year + ' survey · ' + records.length + ' matches'));
         for (const b of records) {
           const sheet = sheetAt(this.survey, b.spot.x, b.spot.z);
-          add(this.forBuilding(b), b.use, b.address || (sheet ? 'Sheet ' + sheet : this.info.label));
+          add(this.forBuilding(b), b.use, b.address || (sheet && !this.measured ? 'Sheet ' + sheet : this.info.label));
         }
       }
-      if (!results.children.length) results.append(note('No match. Try a surname, a number, “hotel” or “Pfeffer”.'));
+      if (!results.children.length) results.append(note('No match. Try a surname, a number, “hotel” or “' + (this.measured ? 'church' : 'Pfeffer') + '”.'));
       $('content').scrollTop = 0;
     };
     field.oninput = search;
@@ -193,19 +218,20 @@ export class Guide {
 
   show(target) {
     const { place, building: b, spot, present, water } = target;
-    const d = this.content, year = this.year;
-    const sheet = sheetAt(this.survey, spot.x, spot.z);
+    const d = this.content, { year, measured } = this;
+    const sheet = measured ? null : sheetAt(this.survey, spot.x, spot.z);
     const inside = covered(this.survey, spot.x, spot.z);
     this.open('place', place?.title || b.use);
     if (place?.certainty) d.append(node('p', titleCase(place.certainty) + ' family connection to this site', 'byline'));
-    if (place?.where) d.append(note(place.where));
+    const now = place?.today && titleCase(place.today);
+    if (place?.where) d.append(note(measured && now || place.where));
     const views = this.photos.filter(v => (place && v.place === place.id) || (b && v.building === b.id));
     for (const view of views) d.append(button(views.length > 1 ? 'Compare: ' + view.title : 'Compare with a photograph', () => this.album.open(view), 'inline'));
     if (sheet === 1 && year === 1921 && !b?.read_through_1939_patch && !b?.revised_inset) {
       d.append(warning('Parts of this sheet show corrections dated June 1939.'));
     }
     if (!present) {
-      d.append(warning(inside ? 'This place is shown in other years. This survey has a different record for the site.'
+      d.append(warning(measured ? 'Gone by ' + year + '.' : inside ? 'This place is shown in other years. This survey has a different record for the site.'
         : 'Outside the detailed survey. We don’t know what stood here in ' + year + '.'));
       const years = Object.keys(place.buildings || {}).map(Number);
       const next = (years.length ? years : place.always).slice().sort((a, b) => Math.abs(a - year) - Math.abs(b - year))[0];
@@ -232,12 +258,20 @@ export class Guide {
         d.append(fig);
       }
       for (const text of place.story.slice(1)) d.append(p(text));
-      if (place.today) d.append(note('Approximate location today · ' + place.today));
+      if (now) d.append(note(measured ? 'On the old maps · ' + place.where : 'Approximate location today · ' + place.today));
     }
     if (b) {
-      d.append(section('Sanborn map' + (sheet ? ' · Sheet ' + sheet : '')));
+      d.append(section(measured ? 'Measured from the air' : 'Sanborn map' + (sheet ? ' · Sheet ' + sheet : '')));
       if (place || b.address) d.append(p([b.address, place && b.use].filter(Boolean).join(' · ')));
-      d.append(plan(b));
+      d.append(plan(b, measured));
+      const [old] = b.match_1921 || [];
+      if (old && !place) {
+        d.append(p(old[0] !== b.id ? 'It loosely fits an outline on the 1921 map. It could be the same building, altered.'
+          : old[1] < .7 ? 'Two outlines on the 1921 map together fit its front, so it may be the same building.'
+          : 'It closely fits an outline on the 1921 map, so it may be the same building.'),
+        button('See it in 1921', () => this.chooseYear(1921), 'inline'));
+      }
+      if (b.facade) d.append(note(b.facade));
       if (b.note) d.append(note(b.note));
       if (b.moved) {
         const [east, south] = b.moved, across = Math.abs(east) > Math.abs(south);
@@ -255,9 +289,13 @@ export class Guide {
     const look = this.townData.looks[b?.id];
     const jubilee = look?.jubilee?.years.includes(year);
     const fromPhoto = look?.marketFront?.[year] || look?.onPosts?.includes(year);
-    d.append(note((jubilee && look.jubilee.why) || place?.model || (fromPhoto && look.why) || 'The model estimates paint, roof pitch, most doors and windows, and heights absent from the survey. The trees, the traffic and most of the people are illustrative.'));
-    if (b) d.append(note('Measurements span the main section, including projections. Map numbers were assigned by the surveyor. The outlines alone cannot establish who lived here or when a building went up.'));
-    this.sourcesFor([...(place?.sources || []), ...(jubilee ? ['jubilee'] : []), ...(fromPhoto ? ['photo-notes'] : []), 'maps', 'plats'], sheet);
+    if (measured) {
+      d.append(note('Paint, doors, windows and signs are imagined unless a record describes them, and so are walls not listed here. The cars and people are imagined too.'));
+      if (b) d.append(note('Measurements follow the edge of the roof, a foot or two past the walls.'));
+    } else d.append(note((jubilee && look.jubilee.why) || place?.model || (fromPhoto && look.why) || 'The model estimates paint, roof pitch, most doors and windows, and heights absent from the survey. The trees, the traffic and most of the people are illustrative.'));
+    if (b && !measured) d.append(note('Measurements span the main section, including projections. Map numbers were assigned by the surveyor. The outlines alone cannot establish who lived here or when a building went up.'));
+    if (measured) this.sourcesFor([...this.records(b || water), ...(place?.sources || [])]);
+    else this.sourcesFor([...(place?.sources || []), ...(jubilee ? ['jubilee'] : []), ...(fromPhoto ? ['photo-notes'] : []), 'maps', 'plats'], sheet);
     const actions = $('actions');
     actions.hidden = false;
     actions.append(button(this.controls.map ? 'See in 3D' : 'See on map', () => this.map(!this.controls.map)),
@@ -270,14 +308,23 @@ export class Guide {
     } else actions.append(button('Focus', () => this.go(target)));
   }
 
+  /** What a thing measured from the air rests on, besides the aerial photograph. */
+  records(thing) {
+    const { records } = this.survey, photo = this.sources['map-' + this.year];
+    return ['lidar', ...(thing?.records || [])].filter((key, i, all) => all.indexOf(key) === i && records[key].repo !== photo.repo).map(key => records[key]);
+  }
+
   overview() {
-    const info = this.info;
+    const { info, survey, measured } = this;
     this.open('overview', info.headline);
-    this.content.append(p(info.text), note(info.people), note(this.survey.buildings.length + ' building records traced across ' +
-      new Set(this.survey.sheets.map(s => s.sheet)).size + ' sheets. Survey limits and building groupings vary by year.'),
-      section('In the reconstruction'), p(info.weather), note('The exact day, weather and activity are imagined.'),
+    this.content.append(p(info.text), note(info.people), note(measured
+      ? count(survey.buildings.length) + ' buildings and ' + count(survey.trees.length) + ' trees, measured from the air.'
+      : survey.buildings.length + ' building records traced across ' + new Set(survey.sheets.map(s => s.sheet)).size +
+        ' sheets. Survey limits and building groupings vary by year.'),
+      section('In the reconstruction'), p(info.weather),
+      note(measured ? 'The cars, the people and most of the fronts are imagined.' : 'The exact day, weather and activity are imagined.'),
       button('Explore places', () => this.find(), 'inline'));
-    this.sourcesFor(info.sources);
+    this.sourcesFor(measured ? [...this.records(), ...info.sources] : info.sources);
   }
 
   help() {
@@ -291,13 +338,14 @@ export class Guide {
       p('Drag to move. Scroll or pinch to zoom. In 3D, right-drag or use two fingers to turn and tilt. Choose Walk to step into the street. Drag to look around and tap the ground to walk.'),
       note('Arrow keys or W A S D move. Q and E turn, R and F tilt, + and − zoom. Use / to search and Escape to close. The corner brackets return to the starting view.'),
       section('Where the survey stops'),
-      p('Diagonal lines mark ground outside the detailed fire maps near town. A street can continue there. The maps cannot tell us which buildings stood along it.'),
+      p('Before 2020, diagonal lines mark ground outside the detailed fire maps near town. A street can continue there. The maps cannot tell us which buildings stood along it.'),
       p('The map view joins the original sheets and insets facing north. Small gaps and offsets remain. Sheet 1 of 1921 includes June 1939 corrections pasted on in 1946.'),
       section('What the records tell us'),
       p('Sanborn surveyors recorded fire risks. Their maps give outlines, storeys, materials and some heights. A circle on a roof can mean slate or tin. County plats set the street grid. Main Street is 100 feet wide, Second Street 66.'),
       p('Dark labels mark family connections. Deeds can establish ownership. Identifying a home also takes census and family evidence. A question mark means the connection is uncertain.'),
+      p('The town of 2020 was measured from the air. Federal laser surveys give the outlines, heights and roof shapes of the buildings, the trees and the ground. An aerial photograph taken on July 19, 2020 gives the pavement, its painted lines and the colors of the roofs and the ground. Business names come from directories and other records.'),
       note('To share a named place, open its panel and copy the address from your browser. The link includes the survey year.'),
-      p('The model uses modern, smoothed terrain from USGS elevation data via Terrain Tiles. Crop patterns, trees, weather, people and traffic are imagined. Most paint, windows and roof shapes are estimates.'));
+      p('The older years use modern, smoothed terrain from USGS elevation data via Terrain Tiles. Their crop patterns, trees, weather, people and traffic are imagined. Most of their paint, windows and roof shapes are estimates. In 2020 the people, the cars and most walls, paint, doors, windows and signs are imagined.'));
     this.sourcesFor(['maps', 'plats', 'deeds', 'dossier']);
   }
 }

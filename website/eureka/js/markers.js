@@ -29,7 +29,9 @@ export class Markers {
       const { place, spot } = t;
       const el = button(t.pin, () => this.guide.select(t, true), 'pin ' + place.kind);
       el.dataset.place = place.id;
-      if (place.certainty && place.certainty !== 'documented' && !t.pin.endsWith('?')) el.textContent += '?';
+      // the pins written for 2020 say for themselves what is uncertain
+      const settled = this.guide.measured && place.pins?.[year];
+      if (place.certainty && place.certainty !== 'documented' && !settled && !t.pin.endsWith('?')) el.textContent += '?';
       if (selection === t) el.classList.add('selected');
       root.append(el);
       this.pins.push({ el, spot, target: t });
@@ -48,6 +50,7 @@ export class Markers {
     for (const road of townData.streets) {
       if (road.since > year) continue;
       const name = year < 1913 && road.older ? road.older : road.name;
+      if (!name) continue;
       for (const line of road.lines) {
         const samples = [];
         for (let i = 1; i < line.length; i++) {

@@ -43,7 +43,7 @@ async function start() {
   controls.view = { ...startView };
   controls.goal = { ...startView };
   const scene = new THREE.Scene();
-  let renderer, ground, season, sun, walls, transition, shown, target, hover, came;
+  let renderer, ground, season, sun, walls, soil, transition, shown, target, hover, came;
   let request = 0, links = 0;
 
   const guide = new Guide({ places, sources, controls, townData, select, go, walk, map, chooseYear, close, clearSelection });
@@ -110,7 +110,9 @@ async function start() {
   guide.album = album;
   $('photos').onclick = () => {
     const preferred = target?.place?.id || 'store';
-    album.open(guide.photos.find(v => v.place === preferred) || guide.photos[0]);
+    // A year without photographs of its own opens one from another year.
+    const choice = guide.photos.length ? guide.photos : views;
+    album.open(choice.find(v => v.place === preferred) || choice[0]);
   };
 
   const compact = () => innerWidth <= 700 && !(innerHeight <= 600 && innerWidth > innerHeight);
@@ -213,7 +215,7 @@ async function start() {
     clearHover();
     controls.setMap(enabled);
     $('atlas').hidden = !enabled;
-    $('coverage').hidden = enabled;
+    $('coverage').hidden = enabled || !!shown?.modern;
     $('map-note').hidden = !enabled;
     $('map').setAttribute('aria-pressed', enabled);
     $('map').querySelector('span').textContent = enabled ? '3D' : 'Map';
@@ -320,7 +322,7 @@ async function start() {
     const pt = controls.ground(x, y);
     if (guide.page) close();
     else if (pt && controls.walking) controls.stroll(pt.x, pt.z);
-    else if (pt && !covered(guide.survey, pt.x, pt.z)) hint('Outside the survey. Buildings here are unknown.');
+    else if (pt && !covered(guide.survey, pt.x, pt.z)) hint(guide.measured ? 'Outside the city limits. Buildings out here may be missing.' : 'Outside the survey. Buildings here are unknown.');
   });
   controls.addEventListener('hover', ({ detail: { x, y } }) => {
     if (!shown || controls.flight || controls.riding) return;
@@ -386,6 +388,12 @@ async function start() {
     });
   }
 
+  /** The parts of a modern survey, loaded only for a visitor who asks for one. */
+  async function prepareModern(survey) {
+    const { Modern } = await import('./modern/index.js');
+    return Modern.load(survey, { townData, far: terrainData.far, skins: soil, small });
+  }
+
   /** Change the survey. `ready` runs once it has loaded, just before the town changes. */
   async function show(year, ready) {
     const token = ++request;
@@ -402,26 +410,43 @@ async function start() {
     // The tour's camera comes to rest before the town changes.
     await finder.rest(() => token === request);
     if (token !== request) return;
-    const previous = shown;
+    // A modern survey brings its own ground, streets, builder and traffic.
+    let modern = null;
+    try {
+      if (survey.terrain && renderer) modern = await prepareModern(survey);
+    } catch (error) {
+      if (token !== request) return;
+      throw error;
+    }
+    if (token !== request) { modern?.dispose(); return; }
+    const previous = shown, place = modern?.place || townData;
     ready?.();
     const photos = views.filter(v => v.years.includes(year));
     let town, life, masks;
     if (renderer) {
-      town = new Town(survey, townData, terrain, walls);
-      masks = paintMasks(survey, townData, small ? .5 : 1);
-      life = new Life(survey, townData, terrain, town, walls, { density: small ? .5 : 1, photos });
+      riding.reset();
+      terrain.own = modern?.streets;
+      town = new Town(survey, place, terrain, walls, modern?.trades);
+      masks = modern ? null : paintMasks(survey, townData, small ? .5 : 1);
+      life = new (modern?.Life || Life)(survey, place, terrain, town, walls, { density: small ? .5 : 1, photos });
       addPhotographers(life, photos);
       season.prepare(year);
       if (previous) {
-        riding.reset();
         scene.remove(previous.town, previous.life);
         previous.town.dispose();
         previous.life.dispose();
-        previous.masks.main.dispose();
-        previous.masks.aux.dispose();
+        previous.masks?.main.dispose();
+        previous.masks?.aux.dispose();
+        if (previous.modern) { scene.remove(previous.modern.ground); previous.modern.dispose(); }
       }
       scene.add(town, life);
-      ground.show(masks);
+      ground.visible = !modern;
+      if (modern) scene.add(modern.ground);
+      else ground.show(masks);
+      riding.streets = place.streets;
+      controls.fence(modern?.edges);
+      sun.cover(modern?.edges);
+      $('coverage').hidden = controls.map || !!modern; // only the old years have hatched ground
       transition = previous && !controls.still && !controls.map && !finder.held ? { from: previous.year, elapsed: 0 } : null;
       season.set(year, year, 1);
       sun.shadow.needsUpdate = true;
@@ -442,15 +467,16 @@ async function start() {
     clearHover();
     const old = target;
     target = null;
-    shown = { year, town, life, masks };
+    shown = { year, town, life, masks, modern };
     finder.town = town;
     guide.photos = photos;
+    guide.townData = place;
     markers.town = town;
     guide.update(survey, index.surveys.find(s => s.year === year));
     if (controls.map) atlas.load(survey);
     $('hint').hidden = true;
     if (guide.page === 'place') {
-      const same = old.place ? guide.list.find(t => t.place === old.place) : null;
+      const same = old.place ? guide.list.find(t => t.place === old.place) : guide.counterpart(old.building, previous.year);
       if (same) select(same, old.building?.id !== same.building?.id || !old.present);
       else {
         close();
@@ -472,11 +498,10 @@ async function start() {
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    const [siding, soil] = await Promise.all([
+    [walls, soil] = await Promise.all([
       skins('/eureka/textures/walls', 4, 4, small ? 256 : 512, small ? 4 : 8, 2.2),
       skins('/eureka/textures/ground', 4, 2, small ? 256 : 512, small ? 4 : 8, 1.25),
     ]);
-    walls = siding;
     air.uNoise.value = noiseTexture();
     ground = new Ground(terrain, soil, townData.lake);
     const sky = new Sky();
@@ -541,7 +566,7 @@ async function start() {
       }
       const elapsed = controls.still ? 0 : dt, high = camera.position.y - terrain.height(camera.position.x, camera.position.z);
       air.uTime.value += elapsed;
-      shown.life.update(elapsed, high);
+      shown.life.update(elapsed, high, camera.position);
       finder.stage(shown.life);
       ground.u.uAlt.value = high;
       const f = finder.focus();

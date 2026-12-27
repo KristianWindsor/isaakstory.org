@@ -7,13 +7,13 @@ import { Signs } from './signs.js';
 import { TownMaterial, depthMaterial, stateTexture } from './materials.js';
 
 export class Town extends THREE.Group {
-  constructor(survey, town, terrain, skins) {
+  constructor(survey, town, terrain, skins, trades = { Builder, works }) {
     super();
-    const ground = (x, z) => terrain.height(x, z), n = survey.buildings.length, cells = new Map(), signs = new Signs();
+    const ground = (x, z) => terrain.height(x, z), n = survey.buildings.length, cells = new Map(), signs = new (trades.Signs || Signs)();
     for (const b of survey.buildings) b.year = survey.year;
     this.survey = survey; this.year = survey.year; this.state = stateTexture(n);
     const mesher = (x, z) => { const k = Math.floor((x + 2000) / 700) * 100 + Math.floor((z + 2000) / 700); if (!cells.has(k)) cells.set(k, new Mesher(40000)); return cells.get(k); };
-    const builder = new Builder(null, survey, ground, signs, town.looks); builder.streets = town.streets.filter((s) => s.since <= survey.year).flatMap((s) => s.lines.map((line) => ({ line })));
+    const builder = new trades.Builder(null, survey, ground, signs, town.looks); builder.streets = town.streets.filter((s) => s.since <= survey.year).flatMap((s) => s.lines.map((line) => ({ line })));
     // Preserve the contiguous vertex range of each building in the batch.
     this.ranges = [];
     survey.buildings.forEach((b, i) => {
@@ -35,9 +35,9 @@ export class Town extends THREE.Group {
     });
     // Low orbits must clear tall elevator heads as well as ordinary rooflines.
     for (const item of builder.site.items) item.top = survey.buildings[item.index].spot.top;
-    const extra = new Mesher(60000); works(extra, survey, ground, builder.site, town.looks); cells.set('works', extra);
+    const extra = new Mesher(60000); trades.works(extra, survey, ground, builder.site, town.looks, signs); cells.set('works', extra);
     signs.texture.needsUpdate = true; this.state.needsUpdate = true; this.site = builder.site; this.smoke = builder.smoke; this.levels = builder.levels;
-    this.material = new TownMaterial(skins, this.state, signs.texture); this.depth = depthMaterial(this.state); this.triangles = 0;
+    this.material = new TownMaterial(trades.skins || skins, this.state, signs.texture, false, trades.matter); this.depth = depthMaterial(this.state); this.triangles = 0;
     for (const m of cells.values()) {
       if (!m.m) continue;
       const mesh = new THREE.Mesh(m.geometry(), this.material);

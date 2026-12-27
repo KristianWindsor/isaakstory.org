@@ -1,4 +1,4 @@
-// A north-up mosaic of the original Sanborn sheets. The web copies are at 25%.
+// A north-up mosaic of the original Sanborn sheets, or the aerial photograph of 2020. The web copies are at 25%.
 // Keep each inset separate. Some have a different orientation from the main plan.
 import { inside, distanceToEdge } from './kit.js';
 
@@ -29,8 +29,8 @@ export class Atlas {
     this.images = new Map();
     this.last = '';
     const notice = document.getElementById('map-note');
-    const legend = survey.year === 1921 ? 'Sheet 1 includes 1939 revisions' : 'Sanborn maps · Library of Congress';
-    notice.textContent = 'Loading survey sheets…';
+    const legend = survey.records ? 'Aerial photograph, July 19, 2020 · USDA' : survey.year === 1921 ? 'Sheet 1 includes 1939 revisions' : 'Sanborn maps · Library of Congress';
+    notice.textContent = survey.records ? 'Loading the photograph…' : 'Loading survey sheets…';
     const loads = [];
     for (const { sheet } of survey.sheets) {
       if (this.images.has(sheet)) continue;
@@ -41,7 +41,7 @@ export class Atlas {
     }
     Promise.allSettled(loads).then(results => {
       if (survey === this.survey) notice.textContent = results.some(r => r.status === 'rejected')
-        ? 'A sheet could not load. Open the original survey.' : legend;
+        ? (survey.records ? 'The photograph could not load. Read about it.' : 'A sheet could not load. Open the original survey.') : legend;
     });
   }
 

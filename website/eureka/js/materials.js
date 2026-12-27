@@ -75,9 +75,9 @@ function patch(material, state) {
 }
 
 export class TownMaterial extends THREE.MeshStandardMaterial {
-  constructor(skins, state, signs = null, walks = false) {
+  constructor(skins, state, signs = null, walks = false, matter = MATTER) {
     super({ fog: false }); if (walks) this.defines.USE_GAIT = 1;
-    this.userData.uniforms = { uWalls: { value: skins.color }, uRelief: { value: skins.relief }, uState: { value: state }, uSigns: { value: signs }, uMatter: { value: MATTER.map((m) => new THREE.Vector4(...m)) } };
+    this.userData.uniforms = { uWalls: { value: skins.color }, uRelief: { value: skins.relief }, uState: { value: state }, uSigns: { value: signs }, uMatter: { value: matter.map((m) => new THREE.Vector4(...m)) } };
     patch(this);
   }
 }

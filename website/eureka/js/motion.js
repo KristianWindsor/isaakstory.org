@@ -3,7 +3,15 @@
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const follow = (v, to, rate, dt) => v + (to - v) * (1 - Math.exp(-rate * dt));
 export const mph = fps => Math.abs(fps) * 3600 / 5280;
-const flatOut = car => car ? 132 : 64;
+
+// How a car takes up room and handles, in feet and seconds. This is the
+// Model T of the older surveys. The cars of 2020 bring their own figures.
+export const FORD = {
+  reach: 5.6, side: 2.9, step: [5.4, 2.7], discs: [-3.1, 0, 3.1], radius: 2.65, base: 8.3, rear: 4.15, track: 2.34, sway: 1,
+  cruise: 56, flat: 132, hit: 132, back: 15, power: 23, boost: 47, brake: 46, dial: 90, range: 25,
+  seat: { left: .87, forward: -.32, height: 5.24, pitch: -.165 },
+};
+export const formOf = car => car ? (car.base ? car : FORD) : null;
 
 // Each hoof has its own instant of contact in a stride. Pairs cross at a trot,
 // then separate into an asymmetric gallop. Both sound and animation use this.
@@ -20,6 +28,7 @@ export class Motion {
     this.z = z;
     this.yaw = Math.atan2(-dx, -dz);
     this.car = car;
+    this.form = formOf(car);
     this.snow = snow;
     this.speed = this.side = this.steer = this.turn = 0;
     this.lift = this.vy = 0;
@@ -40,15 +49,15 @@ export class Motion {
   }
 
   step(dt, { drive, steer, brake, boost, playing }, clear, slope) {
-    const car = this.car, speed = this.speed, v = Math.abs(speed);
+    const car = this.car, form = this.form, speed = this.speed, v = Math.abs(speed);
     const grip = this.snow ? .74 : 1;
-    const max = boost ? flatOut(car) : car ? 56 : 41;
-    const reverse = car ? 15 : 5;
+    const max = car ? (boost ? form.flat : form.cruise) : boost ? 64 : 41;
+    const reverse = car ? form.back : 5;
     const slowing = drive * speed < 0;
     const drag = car ? 5 + v * .06 : 12 + v * .18;
-    const power = car ? (boost ? 47 : 23) : (boost ? 30 : 17);
+    const power = car ? (boost ? form.boost : form.power) : (boost ? 30 : 17);
     const target = brake ? 0 : drive * (drive < 0 ? reverse : max);
-    let rate = brake ? (car ? 46 : 38) : slowing ? 40 : !drive ? drag :
+    let rate = brake ? (car ? form.brake : 38) : slowing ? 40 : !drive ? drag :
       v > Math.abs(target) ? 20 : power * (1 - .63 * v / Math.abs(target));
     if (car && this.shift > 0 && !slowing && !brake) rate *= .18;
     rate = Math.max(2, rate * grip - (drive && !brake ? Math.sign(drive) * slope * 32 : 0));
@@ -59,14 +68,14 @@ export class Motion {
     this.steer = follow(this.steer, steer, steer ? 7 : 11, dt);
     const lock = .58 / (1 + (v / 37) ** 2);
     this.wheelAngle = lock * this.steer;
-    const turn = car ? this.speed * Math.tan(this.wheelAngle) / 8.3 * (brake ? 1.58 : 1) :
+    const turn = car ? this.speed * Math.tan(this.wheelAngle) / form.base * (brake ? 1.58 : 1) :
       this.steer * (2.6 / (1 + v / 56));
     this.turn = follow(this.turn, turn, car ? 9 : 13, dt);
     const lateral = this.turn * this.speed;
     this.side = follow(this.side, car ? clamp(lateral * (brake ? .42 : .092) / grip, -32, 32) : 0, 7 * grip, dt);
     const yaw = this.yaw + this.turn * dt;
     const dx = -Math.sin(yaw), dz = -Math.cos(yaw);
-    const lean = car ? this.side - 4.15 * this.turn : 0;
+    const lean = car ? this.side - form.rear * this.turn : 0;
     const vx = (dx * this.speed - dz * lean) * dt, vz = (dz * this.speed + dx * lean) * dt;
     const x = this.x + vx, z = this.z + vz;
 
@@ -75,7 +84,7 @@ export class Motion {
     // People can be struck at ordinary speeds, including in reverse.
     // Only the first building requires a full-speed run.
     const contact = {};
-    const launchSpeed = flatOut(car) * (playing && drive > 0 ? .38 : .85);
+    const launchSpeed = (car ? form.hit : 64) * (playing && drive > 0 ? .38 : .85);
     if (clear(x, z, yaw, contact)) {
       this.x = x;
       this.z = z;
@@ -111,9 +120,16 @@ export class Motion {
 
     this.travel += this.speed * dt;
     const acceleration = (this.speed - speed) / (dt || 1);
-    this.pitch = follow(this.pitch, clamp(acceleration * .002, -.10, .085), 8, dt);
-    this.roll = follow(this.roll, clamp(lateral * (car ? .0021 : -.0048), -.18, .18), 7, dt);
-    if (car) {
+    this.pitch = follow(this.pitch, clamp(acceleration * .002 * (form?.sway ?? 1), -.10, .085), 8, dt);
+    this.roll = follow(this.roll, clamp(lateral * (car ? .0021 * form.sway : -.0048), -.18, .18), 7, dt);
+    if (form?.tops) {
+      // An automatic that changes up at the top of each gear.
+      let gear = this.gear;
+      while (v > form.tops[gear - 1]) gear++;
+      while (gear > 1 && v < form.tops[gear - 2] * .7) gear--;
+      this.gear = gear;
+      this.revs = follow(this.revs, 760 + (drive && !brake ? 700 : 0) + 2500 * v / Math.min(form.flat * 1.1, form.tops[gear - 1]), 9, dt);
+    } else if (car) {
       // Two forward ratios with a short interruption of torque during the shift.
       this.shift = Math.max(0, this.shift - dt);
       const gear = v > 23 ? 2 : v < 16 ? 1 : this.gear;
@@ -131,8 +147,8 @@ export class Motion {
 function distance(ride, x, z) {
   const a = (x - ride.x) * ride.dx + (z - ride.z) * ride.dz;
   const b = (z - ride.z) * ride.dx - (x - ride.x) * ride.dz;
-  return Math.hypot(Math.max(0, Math.abs(a) - (ride.car ? 5.4 : 2.7)),
-    Math.max(0, Math.abs(b) - (ride.car ? 2.7 : 1)));
+  const [half, width] = formOf(ride.car)?.step ?? [2.7, 1];
+  return Math.hypot(Math.max(0, Math.abs(a) - half), Math.max(0, Math.abs(b) - width));
 }
 
 // Require an actual walking step toward a ride. A passing car, looking

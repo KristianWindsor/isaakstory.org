@@ -1,5 +1,6 @@
 import { RIGS } from './figures.js';
 import { distanceToEdge, inside } from './kit.js';
+import { formOf } from './motion.js';
 
 // An actor's origin is the centre of its vehicle. In a team the horses are
 // forward of that origin and offset to either side of the tongue.
@@ -8,7 +9,7 @@ export function rides(life) {
   for (const actor of life.actors) {
     if (actor.claimed && !actor.parked) continue;
     const { x, z, dx, dz, name } = actor;
-    if (name === 'auto') result.push({ actor, x, z, dx, dz, car: true });
+    if (RIGS[name].car) result.push({ actor, x, z, dx, dz, car: RIGS[name].car });
     for (const [along, offset] of RIGS[name].horses || []) {
       if (actor.unhitched?.has(offset)) continue;
       result.push({ actor, offset, x: x + along * dx - offset * dz, z: z + along * dz + offset * dx, dx, dz, car: false });
@@ -25,8 +26,8 @@ export function aimedAt(life, list, ray, limit) {
     const x = ray.origin.x - r.x, z = ray.origin.z - r.z;
     const y = ray.origin.y - life.h(r.x, r.z), d = ray.direction;
     const axes = [
-      [x * r.dx + z * r.dz, d.x * r.dx + d.z * r.dz, r.car ? 5.6 : 3.3],
-      [z * r.dx - x * r.dz, d.z * r.dx - d.x * r.dz, r.car ? 2.9 : 1.15],
+      [x * r.dx + z * r.dz, d.x * r.dx + d.z * r.dz, r.car ? r.car.reach : 3.3],
+      [z * r.dx - x * r.dz, d.z * r.dx - d.x * r.dz, r.car ? r.car.side : 1.15],
       [y - 3.4, d.y, 3.4],
     ];
     let start = 0, end = nearest;
@@ -44,7 +45,8 @@ export function aimedAt(life, list, ray, limit) {
   return result;
 }
 
-const carSamples = [-3.1, 0, 3.1], horseSamples = [-1.7, 0, 1.9];
+// The discs that stand for the visitor's own ride, along its length.
+const discsOf = car => car ? formOf(car) : { discs: [-1.7, 0, 1.9], radius: 1 };
 
 // Signed clearance from a sample center to an actor's footprint.
 function gap(q, half, width, x, z) {
@@ -55,20 +57,20 @@ function gap(q, half, width, x, z) {
 
 export function touchesPerson({ car, x, z, yaw }, q, margin = 0) {
   const dx = -Math.sin(yaw), dz = -Math.cos(yaw);
-  return (car ? carSamples : horseSamples).some(u =>
-    gap(q, q.half ?? .5, q.width ?? .7, x + dx * u, z + dz * u) < (car ? 2.65 : 1) + margin);
+  const { discs, radius } = discsOf(car);
+  return discs.some(u => gap(q, q.half ?? .5, q.width ?? .7, x + dx * u, z + dz * u) < radius + margin);
 }
 
 // Use exactly the same footprint for driving and restoring the original
 // lots. A jump can deflect a loose house, but standing walls stay solid.
 export function touchesWall(site, car, x, z, yaw, contact, original = false) {
-  const dx = -Math.sin(yaw), dz = -Math.cos(yaw), radius = car ? 2.65 : 1;
+  const dx = -Math.sin(yaw), dz = -Math.cos(yaw), { discs, radius } = discsOf(car);
   function wall(px, pz) {
     const part = site.at(px, pz, true, original);
     if (part && contact) Object.assign(contact, { building: part.index, x: px, z: pz });
     return part;
   }
-  for (const u of car ? carSamples : horseSamples) {
+  for (const u of discs) {
     for (const side of [-radius, 0, radius]) {
       const px = x + dx * u - dz * side, pz = z + dz * u + dx * side;
       if (wall(px, pz) || (u && wall(px + Math.sign(u) * dx * radius, pz + Math.sign(u) * dz * radius))) return true;
@@ -81,12 +83,11 @@ export function touchesWall(site, car, x, z, yaw, contact, original = false) {
 // porches. Other actors use circles along the length of each vehicle.
 export function obstacles(life, motion, bounds) {
   const { car, x, z } = motion, blocks = [];
-  const radius = car ? 2.65 : 1;
-  const discs = car ? carSamples : horseSamples;
+  const { discs, radius } = discsOf(car);
   for (const q of life.actors) {
     if (q.flying || (q.claimed && !q.parked)) continue;
     if (Math.abs(q.x - x) > 54 || Math.abs(q.z - z) > 54) continue;
-    const { long, horses } = RIGS[q.name];
+    const { long, horses, car: form } = RIGS[q.name];
     if (horses) {
       // A narrow gap at the hitch is real. Test the wagon and each horse
       // separately so the unhitched animal can turn away from its partner.
@@ -100,7 +101,7 @@ export function obstacles(life, motion, bounds) {
         blocks.push({ q: horse, half: 2.75, width: 1 });
       }
     } else {
-      blocks.push({ q, half: long / 2, width: long > 24 ? 4.7 : long <= 2 ? .7 : 2.65 });
+      blocks.push({ q, half: long / 2, width: form ? form.side - .25 : long > 24 ? 4.7 : long <= 2 ? .7 : 2.65 });
     }
   }
   // Include people posing for a photograph and neighbors out in the street.
@@ -109,7 +110,7 @@ export function obstacles(life, motion, bounds) {
   }
   const features = life.survey.features.filter(f => {
     if (f.type === 'fence') return distanceToEdge(f.line, x, z, false) < 25;
-    return f.type === 'pile' || f.type === 'watertower' || f.type === 'reservoir';
+    return ['pile', 'watertower', 'reservoir', 'lying_tank'].includes(f.type) || (f.type === 'tank' && f.height); // the tanks of 1921 have none, and rides pass them
   });
   return (a, b, yaw, contact) => {
     const dx = -Math.sin(yaw), dz = -Math.cos(yaw);
@@ -132,7 +133,7 @@ export function obstacles(life, motion, bounds) {
       for (const f of features) {
         if (f.type === 'pile' && inside(f.poly, cx, cz)) return false;
         if (f.type === 'fence' && distanceToEdge(f.line, cx, cz, false) < radius) return false;
-        if (f.at && Math.hypot(cx - f.at[0], cz - f.at[1]) < (f.across || f.tank[0]) / 2 + radius) return false;
+        if (f.at && Math.hypot(cx - f.at[0], cz - f.at[1]) < (f.long ? f.long * .8 : f.across || f.tank[0]) / 2 + radius) return false;
       }
     }
     return true;

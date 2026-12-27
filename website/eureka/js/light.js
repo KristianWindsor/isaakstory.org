@@ -55,6 +55,10 @@ class TownShadow extends THREE.LightShadow {
 
 export class Sun extends THREE.Light {
   constructor(size) { super(0xffffff, 3); this.isSunLight = true; this.type = 'SunLight'; this.castShadow = true; this.position.set(0.4, 0.6, 0.5); this.shadow = new TownShadow(size); this.shadow.radius = 1.6; this.shadow.bias = -0.00002; }
+  /** Fit the wide map to the town, given its edges in feet. */
+  cover({ x0, x1, z0, z1 } = { x0: -2000, x1: 2000, z0: -1700, z1: 1700 }) {
+    Object.assign(this.shadow.regions[1], { x: (x0 + x1) / 2, z: (z0 + z1) / 2, w: (x1 - x0) / 2, d: (z1 - z0) / 2 }); this.shadow.needsUpdate = true;
+  }
   /** Keep the sharp map over what the visitor is looking at; redraw it only when that changes noticeably. */
   follow(x, z, reach) {
     const s = this.shadow, n = s.regions[0], step = Math.pow(1.4, Math.ceil(Math.log(Math.max(reach, 170)) / Math.log(1.4))), grid = step * 0.22, gx = Math.round(x / grid) * grid, gz = Math.round(z / grid) * grid;

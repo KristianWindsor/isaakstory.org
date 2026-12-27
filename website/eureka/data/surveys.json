@@ -1,5 +1,5 @@
 {
-  "about": "The five fire-insurance surveys, in the order the timeline shows them. 'weather' says what the season in the model rests on. Building data is in <year>.json.",
+  "about": "The years on the timeline, in order: five fire-insurance surveys, and the town measured from the air in 2020. 'weather' says what the season in the model rests on. Building data is in <year>.json.",
   "start": 1893,
   "surveys": [
     {
@@ -64,6 +64,19 @@
       "sources": [
         "map-1921",
         "census-1940"
+      ]
+    },
+    {
+      "year": 2020,
+      "label": "July 2020",
+      "headline": "The same streets, now paved",
+      "text": "The building at Main and Second, now G Avenue and 8th Street, appears to be the Isaak store. Nearly all the old streets are still here, paved and renamed. The tracks are gone. Look for the bare diagonal they left across the town.",
+      "people": "813 people lived here at the census of 2020.",
+      "weather": "The browning lawns, the full trees and the empty streets follow an aerial photograph taken on Sunday, July 19, 2020.",
+      "sources": [
+        "map-2020",
+        "census-2020",
+        "dossier"
       ]
     }
   ]
