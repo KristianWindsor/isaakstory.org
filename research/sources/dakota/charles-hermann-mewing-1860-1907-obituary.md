@@ -9,6 +9,9 @@ transcription: "Transcribed from photographs of a clipping on FamilySearch and c
 place: "Big Stone, Eureka, Mound City and Herreid, South Dakota; Linton, North Dakota"
 period: "1860–1907"
 relevance: "Life of David Isaak's partner in the Eureka hardware firm of Mewing & Isaak, with the years he lived in the town."
+related:
+  - "1900-census-mound-city-charles-mewing.md: his household in June 1900, with December 1861 as his birth."
+  - "newspapers/charles-mewing-notices-1884-1908.md: notices of his work, his death and his burial."
 people:
   - Charles Hermann Mewing
   - Caroline Britzius Mewing
