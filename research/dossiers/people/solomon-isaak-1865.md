@@ -27,7 +27,7 @@ places:
 
 # Solomon Isaak and his family
 
-Last researched 2026-12-26.
+Last researched 2026-12-27.
 
 Solomon Isaak was about thirteen when he crossed the Atlantic in 1878 with his parents, [Gottlieb Isaak](gottlieb-isaak-1834.md) and Louise Schulz. In Dakota Territory he helped find the family’s next farm. Later, his willingness to leave it helped Gottlieb decide to join Solomon’s older brother David in Eureka. Solomon invested in the family store that David’s son **Albert** would one day manage.[^ship][^kin][^scouts][^business][^allegra][^albert30]
 
@@ -249,7 +249,7 @@ Maria left the most useful clue. In April 1940 the enumerator put a circled X be
 
 There is a check on the route. The next numbered dwelling in the census is **341**. On the revised sheet, 341 faces Kafer across the street and a little south, on Lot 2A of Block 3. On sheet 6A, **365** also fits Kafer north of the hospital. Numbers recur across town. The combination of ward, corner, neighboring numbers, older street and deed entry makes the identification strong.[^neighbors][^revision]
 
-Maria’s answers place the couple in the same house in 1935 and 1940, on either side of the 1937 photograph. A separate account of the waterworks names **Lot Six of Block Two** in the Milwaukee Land Company’s Second Addition as the unused tower site and says “The Solomon Isaak residence now stands on this site.” That gives a direct 1937 identification where the index had only a name. Lot 6 is now a much stronger candidate for the *Life* interior.[^jub-house] A two-storey house that closely fits the 1921 plan [still stands on the lot](../places/eureka-south-dakota.md#the-town-in-2020).[^air20] The census does not establish uninterrupted occupancy between those dates, and the photograph shows no identifying exterior. Neither the 1905 transaction nor the 1940 answer puts the family on this particular lot in 1900. The valuations in 1930 and 1940 may refer to different houses. The map gives no reason for naming the street Isaak.[^life][^c40][^revision]
+Maria’s answers place the couple in the same house in 1935 and 1940, on either side of the 1937 photograph. A separate account of the waterworks names **Lot Six of Block Two** in the Milwaukee Land Company’s Second Addition as the unused tower site and says “The Solomon Isaak residence now stands on this site.” That gives a direct 1937 identification where the index had only a name. Lot 6 is now a much stronger candidate for the *Life* interior.[^jub-house] A two-storey house that closely fits the 1921 plan [still stands on the lot](../places/eureka-south-dakota.md#the-town-in-2026).[^air20] The census does not establish uninterrupted occupancy between those dates, and the photograph shows no identifying exterior. Neither the 1905 transaction nor the 1940 answer puts the family on this particular lot in 1900. The valuations in 1930 and 1940 may refer to different houses. The map gives no reason for naming the street Isaak.[^life][^c40][^revision]
 
 ### The twelve county entries
 
@@ -567,4 +567,4 @@ Sources checked 25–26 December 2026. The notes give exact images, rows and acc
 [^rh]: McPherson County [office list](../../sources/dakota/mcpherson-county-isaak-deeds-1891-1942.md#the-offices-list-of-isaak-entries), 45/531, 1 March 1924, Richard Henry and Lorchin S. Isaak. Compare the parents on [South Dakota file 209462](https://apps.sd.gov/PH14Over100BirthRec/index.aspx), McPherson, filed 15 July 1921, Richard Isaak and Lorchen Lehamber. The surname in the state index differs from Wahl’s marriage reading.
 
 [^novel]: [Chapter 19](../../../website/novel/chapter19-the-childrens-hour.md), the pharmacy conversation naming Eva. Fiction, useful for locating the question only.
-[^air20]: Federal aerial photograph of [19 July 2020](../../sources/dakota/eureka-aerial-photograph-2020.md) and lidar of 25 April 2022, compared with the Sanborn maps of 1913, 1921 and 1939. The method, lots and limits are in [the Eureka dossier](../places/eureka-south-dakota.md#the-town-in-2020).
+[^air20]: Federal aerial photographs of [19 July 2020](../../sources/dakota/eureka-aerial-photograph-2020.md) and [14 July 2025](../../sources/dakota/eureka-aerial-photograph-2025.md) and lidar of 25 April 2022, compared with the Sanborn maps of 1913, 1921 and 1939. The method, lots and limits are in [the Eureka dossier](../places/eureka-south-dakota.md#the-town-in-2026).
