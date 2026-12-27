@@ -1,66 +1,34 @@
 <?php
-// Map old paths to the current chapter slug under /novel/, or null for 410 Gone.
-// The router redirects unchanged chapter slugs automatically.
+// Chapters that have been renamed or removed. Each old name leads straight to the current one, or to null for 410 Gone.
+// Chapter numbers change whenever one is inserted, so the router looks only at the words after them.
 return [
-    'chapter06-what-the-summer-took' => null,
+    'the-alde-kerke' => null, // Soest in 1760, removed with the rest of the Soest origins
+    'what-the-summer-took' => null,
 
-    'chapter06-black-earth' => 'chapter06-give-us-this-day',
-    'chapter07-black-earth' => 'chapter06-give-us-this-day',
+    // Chapter One was rewritten as The Road East, which then became chapters 1 to 3. The first has its opening scenes.
+    'the-warsaw-colonists' => 'the-year-of-the-locust',
+    'the-road-east' => 'the-year-of-the-locust',
 
-    'chapter07-the-contract' => 'chapter10-it-has-been-decided',
-    'chapter08-the-contract' => 'chapter10-it-has-been-decided',
-    'chapter09-the-contract' => 'chapter10-it-has-been-decided',
-    'chapter10-the-contract' => 'chapter10-it-has-been-decided',
+    'bessarabien' => 'the-tsars-manifesto',
+    'the-steppe' => 'kolonne',
+    'black-earth' => 'give-us-this-day',
+    'the-contract' => 'it-has-been-decided',
 
-    'chapter08-the-crossing' => 'chapter11-the-crossing',
-    'chapter09-the-crossing' => 'chapter11-the-crossing',
-    'chapter10-the-crossing' => 'chapter11-the-crossing',
-
-    'chapter09-wide-open-spaces' => 'chapter12-wide-open-spaces',
-    'chapter10-wide-open-spaces' => 'chapter12-wide-open-spaces',
-    'chapter11-wide-open-spaces' => 'chapter12-wide-open-spaces',
-
-    'chapter10-the-quiet-son' => 'chapter13-the-quiet-son',
-    'chapter11-the-quiet-son' => 'chapter13-the-quiet-son',
-    'chapter12-the-quiet-son' => 'chapter13-the-quiet-son',
-
-    'chapter11-in-this-place-we-do-not-want-to-die' => 'chapter14-in-this-place-we-do-not-want-to-die',
-    'chapter12-in-this-place-we-do-not-want-to-die' => 'chapter14-in-this-place-we-do-not-want-to-die',
-    'chapter13-in-this-place-we-do-not-want-to-die' => 'chapter14-in-this-place-we-do-not-want-to-die',
-
-    'chapter12-the-hardware-store' => 'chapter15-the-hardware-store',
-    'chapter13-the-hardware-store' => 'chapter15-the-hardware-store',
-    'chapter14-the-hardware-store' => 'chapter15-the-hardware-store',
-
-    'chapter13-the-golden-wedding' => 'chapter16-the-golden-wedding',
-    'chapter14-the-golden-wedding' => 'chapter16-the-golden-wedding',
-    'chapter15-the-golden-wedding' => 'chapter16-the-golden-wedding',
-
-    'chapter14-the-beloved-journeys' => 'chapter17-the-beloved-journeys',
-    'chapter15-the-beloved-journeys' => 'chapter17-the-beloved-journeys',
-    'chapter16-the-beloved-journeys' => 'chapter17-the-beloved-journeys',
-
-    'chapter15-the-corporal' => 'chapter18-the-corporal',
-    'chapter16-the-corporal' => 'chapter18-the-corporal',
-    'chapter17-the-corporal' => 'chapter18-the-corporal',
-
-    'chapter16-the-childrens-hour' => 'chapter19-the-childrens-hour',
-    'chapter17-the-childrens-hour' => 'chapter19-the-childrens-hour',
-    'chapter18-the-childrens-hour' => 'chapter19-the-childrens-hour',
-
-    'chapter17-tante-frieda' => 'chapter20-tante-frieda',
-    'chapter18-tante-frieda' => 'chapter20-tante-frieda',
-    'chapter19-tante-frieda' => 'chapter20-tante-frieda',
-
-    'chapter18-apparel-art' => 'chapter21-apparel-art',
-    'chapter19-apparel-art' => 'chapter21-apparel-art',
-    'chapter20-apparel-art' => 'chapter21-apparel-art',
-
-    'chapter19-south' => 'chapter22-south',
-    'chapter20-south' => 'chapter22-south',
-    'chapter21-south' => 'chapter22-south',
-
-    'chapter20-pig-feet' => 'chapter23-pig-feet',
-    'chapter21-pig-feet' => 'chapter23-pig-feet',
-    'chapter22-pig-feet' => 'chapter23-pig-feet',
+    // The site's first links, such as /?chapter=chapter6, had only the numbers of the time
+    'chapter1' => null,
+    'chapter2' => 'the-year-of-the-locust',
+    'chapter3' => 'kolonne',
+    'chapter4' => 'give-us-this-day',
+    'chapter5' => 'it-has-been-decided',
+    'chapter6' => 'the-crossing',
+    'chapter7' => 'wide-open-spaces',
+    'chapter8' => 'the-quiet-son',
+    'chapter9' => 'in-this-place-we-do-not-want-to-die',
+    'chapter10' => 'the-hardware-store',
+    'chapter11' => 'the-golden-wedding',
+    'chapter12' => 'the-beloved-journeys',
+    'chapter13' => 'the-corporal',
+    'chapter14' => 'the-childrens-hour',
+    'chapter15' => 'tante-frieda',
+    'chapter16' => 'apparel-art',
 ];

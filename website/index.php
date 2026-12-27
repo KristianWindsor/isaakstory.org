@@ -40,7 +40,16 @@ if (preg_match('~^/history/(?!(?:history\.css|search\.js|links\.(?:js|css))$)~i'
     exit;
 }
 
-if (is_file(__DIR__ . $uri)) {
+// The site's first chapter links were /?chapter=chapter06-the-crossing
+$asked = in_array($uri, ['/', '/index.php'], true) && is_string($_GET['chapter'] ?? null) ? $_GET['chapter'] : '';
+
+// A folder's page has one address, without the name of its file
+if ($asked === '' && preg_match('~^(/(?:[a-z-]+/)?)index\.(?:php|html)$~D', $uri, $match) && is_file(__DIR__ . $uri)) {
+    header("Location: $match[1]", true, 301);
+    exit;
+}
+
+if (is_file(__DIR__ . $uri) && !preg_match('~\.php$~i', $uri)) {
     return false;
 }
 
@@ -71,21 +80,38 @@ usort($files, function ($a, $b) {
 });
 $chapters = array_map(fn($f) => basename($f, '.md'), $files);
 
-// Keep direct links to the original Markdown files working.
-if (preg_match('~^story/([^/]+)\.md$~', $slug, $match) && in_array($match[1], $chapters, true)) {
-    header('Location: /novel/' . $match[1] . '.md', true, 301);
+if ($uri === '/sitemap.xml') {
+    require __DIR__ . '/lib/sitemap.php';
+    serveSitemap($chapters);
     exit;
 }
 
-$redirects = require __DIR__ . '/redirects.php';
-if (array_key_exists($slug, $redirects) && $redirects[$slug] === null) {
-    http_response_code(410);
-    echo '<!DOCTYPE html><html><head><title>Gone</title></head><body><h1>This chapter has been removed.</h1><p><a href="/">Return to home</a></p></body></html>';
-    exit;
+// The current name of a chapter, whatever its name or number was: null if it was removed, false if there never was one
+function currentChapter(string $old, array $chapters): string|false|null
+{
+    if (!preg_match('~^chapter\d+(-[a-z0-9]+)*$~D', $old)) {
+        return false;
+    }
+    $renamed = require __DIR__ . '/redirects.php';
+    $name = preg_replace('~^chapter\d+-~', '', $old);
+    $name = array_key_exists($name, $renamed) ? $renamed[$name] : $name;
+    return $name === null ? null : current(preg_grep("~^chapter\d+-$name$~D", $chapters));
 }
-if (isset($redirects[$slug]) || in_array($slug, $chapters, true)) {
-    header('Location: /novel/' . ($redirects[$slug] ?? $slug), true, 301);
-    exit;
+
+// Every address a chapter has had leads to the current one. So do those of its Markdown file, once in /story/.
+$addresses = '~^/(?|(?:novel/)?(chapter\d+-[^/.]+)/?|(?:novel|story)/(chapter\d+-[^/.]+)(\.md))$~D';
+if ($asked !== '' || preg_match($addresses, $uri, $match)) {
+    $current = currentChapter($asked !== '' ? $asked : $match[1], $chapters);
+    $address = "/novel/$current" . ($match[2] ?? '');
+    if ($current === null) {
+        http_response_code(410);
+        echo '<!DOCTYPE html><html><head><title>Gone</title></head><body><h1>This chapter has been removed.</h1><p><a href="/">Return to home</a></p></body></html>';
+        exit;
+    }
+    if ($current !== false && $uri !== $address) {
+        header("Location: $address", true, 301);
+        exit;
+    }
 }
 
 $chapter     = null;
@@ -104,6 +130,14 @@ if ($slug === 'photo-gallery') {
     $chapter     = $match[1];
     $pageType    = 'chapter';
     $contentFile = $novelDir . $chapter . '.md';
+} elseif ($slug !== '' || $asked !== '') {
+    $pageType = 'missing';
+    http_response_code(404);
+}
+
+if ($pageType === 'gallery' && $uri !== "/$slug") {
+    header("Location: /$slug", true, 301);
+    exit;
 }
 
 function chapterInfo(string $file): array {
@@ -158,6 +192,8 @@ if ($chapter !== null) {
     $pageTitle = 'Photo Gallery | IsaakStory.org';
 } elseif ($slug === 'map-gallery') {
     $pageTitle = 'Map Gallery | IsaakStory.org';
+} elseif ($pageType === 'missing') {
+    $pageTitle = 'Page not found | IsaakStory.org';
 }
 
 // The homepage lists a few of the encyclopedia's articles, and a chapter those on its history
@@ -185,6 +221,9 @@ if ($contentFile !== null) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= htmlspecialchars($pageTitle) ?></title>
+<?php if ($pageType !== 'missing'): ?>
+    <link rel="canonical" href="https://isaakstory.org<?= $uri ?>">
+<?php endif; ?>
     <link rel="stylesheet" href="/style.css">
 <?php if ($pageType === 'home'): ?>
     <meta name="description" content="How Allegra McBirney’s family came from Prussia through Poland and Bessarabia to Eureka, South Dakota, told through a 3D town, a family tree, a novel, maps and photographs.">
@@ -333,6 +372,13 @@ if ($contentFile !== null) {
         </li>
     <?php endforeach; ?>
     </ul>
+<?php else: ?>
+    <div id="content">
+        <h1>Page not found</h1>
+        <p>There is no page at this address. You may find what you’re looking for in
+            <a href="/novel/">the novel</a>, <a href="/history/">the encyclopedia</a>
+            or on <a href="/">the home page</a>.</p>
+    </div>
 <?php endif; ?>
 </body>
 </html>
