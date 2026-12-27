@@ -13,6 +13,8 @@ related_ids:
   - "isaak-homesteads-milltown-township"
   - "zion-lutheran-church-eureka"
   - "zion-lutheran-cemetery-eureka"
+  - "charles-mewing-1861"
+  - "mewing-isaak-hardware"
 ---
 
 # Eureka, South Dakota
@@ -55,9 +57,11 @@ The points are [calculated aids to finding the sites](#street-names-then-and-now
 
 ### The store
 
+The [store’s own dossier](mewing-isaak-hardware.md) brings together the building, the firm, the goods, the photographs and the upstairs home. The notes here cover the lot, the maps and the model.
+
 **Finding the corner by name.** On the [pioneer business plan](../../sources/dakota/img/eureka-1887-1937/p014-pioneer-business-plat.jpg), contributed by Henry Straub and drawn by Earl H. Bauer, take the north side of Main from Second toward Third. Read the key westward. **C1** is “Isaak and Mewing Hardware.” Immediately west, **C2** is “S. Isaak and Sprecher Grain House.” **C8** at Third is John Isaak’s general merchandise business. Keep the three entries separate. The plan uses its own letters and numbers. It gives neither a survey date nor a year when all three traded together. C2 is a lead for Solomon’s later Lot 2 entries, without a full given name, date or proof of ownership.[^corner-plat][^deed-list][^plats]
 
-The [exterior photograph](../../../website/img/photos/1892-eureka-hardware-store.jpg) shows the names Mewing and Isaak, a worn date and an outside stair rising along the long wall to a second-floor landing. In the 4,657 × 3,865 copy, enlarge the 520 × 390 pixels beginning 935 from the left and 1,015 from the top. The last digit is too worn to choose between **1892 and 1893**. One reading takes its foot for a 2 and another takes the closed lower right for a 3. Comparing the shading with raised numerals leaned slightly toward 2, but that test matched even the legible 1, 8 and 9 poorly. The model shows 1892. The mount mentions Henry Straub’s work on that stair. Look for the same combination of a narrow storefront and steps on the east wall at **310 Main** in November 1893. The date on the building alone cannot date the exposure or establish a construction date.[^photo-store][^sb-1893]
+The [exterior photograph](../../../website/img/photos/1892-eureka-hardware-store.jpg) shows the names Mewing and Isaak, a worn date and an outside stair rising along the long wall to a second-floor landing. In the 4,657 × 3,865 copy, enlarge the 520 × 390 pixels beginning 935 from the left and 1,015 from the top. The last digit is too worn to choose between **1892 and 1893**. One reading takes its foot for a 2 and another takes the closed lower right for a 3. Comparing the shading with raised numerals leaned slightly toward 2, but that test matched even the legible 1, 8 and 9 poorly. The model shows 1892. The mount mentions Henry Straub’s work on that stair. Look for the same combination of a narrow storefront and steps on the east wall at **310 Main** in November 1893. The date on the building alone cannot date the exposure or establish a construction date. The [open ground to the west](mewing-isaak-hardware.md#when-was-the-exterior-photograph-taken) matches neither the 1893 nor the 1898 survey, which narrows the exposure more than the date in the gable does.[^photo-store][^sb-1893]
 
 The jubilee [picture on p. 198](../../sources/dakota/img/eureka-1887-1937/p198-isaaks-variety-store.jpg) is the **same exposure**. Compare the figure seated at the left, the children beside the wall, men on the landing and the horse’s position against the stairs. The number **1892** appears immediately below the picture. The [business entry](../../sources/dakota/eureka-1887-1937.md#isaaks-variety-store) explicitly dates construction to 1892, so the reading no longer depends on the worn numeral. That strengthens the construction date, though both printed references come from one volume. The picture appears in a later variety-store advertisement. The name there cannot establish the merchandise sold in 1892. Henry Straub’s biography credits him with helping erect the store. Only the annotation on the mount specifies the stairs.[^business-book][^photo-store]
 
@@ -463,7 +467,9 @@ E. S. Rollins wrote in February 1900 that the railway still ended here. Farmers 
 | *Life*, 1937 | A remembered peak of 32 commission houses, 42 elevators and 4 million bushels annually. | Companies, buildings and shipments are different measures. No annual ledger is supplied.[^life-20] |
 | City history | 3,300 carloads in 1892 and the railway’s northward extension in 1902. It also gives 32, 42 and 4 million. | The account closely resembles *Life*. Treat the repeated figures as one tradition pending railway returns. Richter’s later claim for 1892 cites Rippley.[^city][^richter] |
 
-For 1900 prefer the trade paper’s dated count. No comparison of competing terminals has established the world ranking. For town size use the federal returns, **552** in 1890, **961** in 1900, **961** in 1910, **1,200** in 1920, **1,308** in 1930 and **1,457** in 1940. Rollins’s “about 2,000” and Sanborn’s title-block figures are estimates.[^pop-1910][^pop-1940][^miller]
+For 1900 prefer the trade paper’s dated count. No comparison of competing terminals has established the world ranking. For town size use the federal returns, **552** in 1890, **961** in 1900, **961** in 1910, **1,200** in 1920, **1,308** in 1930, **1,457** in 1940 and **813** in 2020. Rollins’s “about 2,000” and Sanborn’s title-block figures are estimates. So are the directories’ **250** in 1888 and **743** in 1906–07.[^pop-1910][^pop-1940][^pop-2020][^miller][^polk-entries]
+
+**The directory of 1888 is the earliest list of the town’s businesses found so far.** It has two banks, two grain warehouses, three hardware dealers, four saloon entries and the Knickerbocker, but neither Mewing nor an Isaak. By 1906–07 it lists seven churches and three weekly papers.[^polk-entries]
 
 ### Solomon’s businesses
 
@@ -523,7 +529,7 @@ The notes below give the individual pages and entries. Web sources checked 24–
 | [McPherson County deeds and office index](../../sources/dakota/mcpherson-county-isaak-deeds-1891-1942.md) | Eleven clerk’s pages, eight Isaak instruments. The index’s 24 entries include an extra continuation row and two conflicting dates. | [Register of Deeds, Leola](https://mcpherson.sdcounty.gov/directory/register-of-deeds/). Request by book and page. |
 | [Sanborn fire maps](../../sources/dakota/eureka-sanborn-fire-insurance-maps-1893-1921.md) | Five surveys, changing coverage. Some commercial names, no general roster of occupants. | Library of Congress, Geography and Map Division. [Sheet guide](#reconstructing-the-town) and [key](https://guides.loc.gov/fire-insurance-maps/sanborn-interpreting). |
 | Revised Sanborn sheets and the 1940 household | House number, corner and revised elevator label. The census omits the street. | Library of Congress g082301939 and National Archives T627 roll 3861.[^revision39][^house40] |
-| Polk directory | Identifies the partners behind the company name. | 1906–07, pp. 2110 and 3057.[^polk06] |
+| Polk directories | The town’s businesses in 1888. The partners behind Eureka Flour, Feed and Grain in 1906–07. | [Entries for 1888 and 1906–07](../../sources/dakota/polk-gazetteer-eureka-1888-1906.md), pp. 1218–19 and 2110–11, and p. 3057.[^polk06][^polk-entries] |
 | [Eureka 1887–1937](../../sources/dakota/eureka-1887-1937.md), Golden Jubilee Organization | [Illustrated guide](#finding-the-isaaks-in-the-jubilee-book), house lot, church roll, business histories and conflicting market counts. | Second printing (1985), photographed. Start at pp. 14–15, 20, 89, 129, 193–98 and 271–78. See also the [advertising guide](#what-to-look-for-in-the-advertisements).[^book-copy] |
 | [Town plats](../../sources/dakota/eureka-town-plats.md) | Original and three additions. Six images, including the continuation of the Third Addition. | Same county office, 6A-16B, 6A-16A, 6A-17B and 50A-108B. |
 | [Wartburg College history](https://www.wartburg.edu/175-years/locations/) | Dates the merger in Minnesota. It cannot date the buildings on the Eureka campus. | Institutional account, paragraph on the Depression and consolidation.[^wartburg] |
@@ -626,6 +632,8 @@ The notes below give the individual pages and entries. Web sources checked 24–
 [^life-21]: *Life*, 2 August 1937, [p. 21](https://books.google.com/books?id=o0UEAAAAMBAJ&pg=PA21).
 [^life-68]: *Life*, 2 August 1937, [p. 68](https://books.google.com/books?id=o0UEAAAAMBAJ&pg=PA68), picture credits.
 [^pop-1910]: U.S. Census Bureau, [1910 census, vol. 3](https://www2.census.gov/library/publications/decennial/1910/volume-3/volume-3-p6.pdf), p. 685, table 1, McPherson County, and p. 690, incorporated places, Eureka city.
+[^pop-2020]: U.S. Census Bureau, [2020 census, P.L. 94-171 file for South Dakota](https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/South_Dakota/), Eureka city.
+[^polk-entries]: R. L. Polk & Co., [gazetteers of 1888 and 1906–07](../../sources/dakota/polk-gazetteer-eureka-1888-1906.md), Eureka.
 [^pop-1940]: U.S. Census Bureau, [1940 census, Population, vol. 1](https://www2.census.gov/library/publications/decennial/1940/population-volume-1/33973538v1ch08.pdf), p. 1001, table 4, McPherson County, Eureka city.
 [^sb-1893-2]: Sanborn, [1893, sheet 2](https://www.loc.gov/resource/g4184em.g082301893/?sp=2), Block 3, 501 and west edge along Third.
 [^sb-1904-1]: Sanborn, [1904, sheet 1](https://www.loc.gov/resource/g4184em.g082301904/?sp=1), key map at right, Second Addition, Block 4, 203–206 Market, and the two Eureka Flour, Feed & Grain Co. elevators by Blocks 4 and 5.
