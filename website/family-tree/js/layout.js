@@ -1,8 +1,11 @@
 // Y is up. Positions belong to the tree, never to a particular camera view.
 export const clamp = (v,lo,hi) => Math.min(hi,Math.max(lo,v));
-export const initial = {pan:0, lift:0, yaw:0, zoom:1};
 export const eyeHeight=500;
 export const distance=4300;
+// The camera faces x,y,z, the point at the center of the view. Zoom sets the
+// scale there. Stretch and lean are departures from the usual lens and height
+// of the eye at that zoom. Both fade as the camera moves on.
+export const initial = {x:0, y:eyeHeight, z:0, yaw:0, zoom:1, stretch:1, lean:0};
 export const turn = Math.PI*2;
 export const levelHeight = generation => 205 + (generation-1)*129;
 
@@ -21,29 +24,81 @@ export function blend(a,b,t) {
     return {x:a.x+(b.x-a.x)*t, y:a.y+(b.y-a.y)*t, z:a.z+(b.z-a.z)*t};
 }
 
+export function fade(value,lo,hi) {
+    const t=clamp((value-lo)/(hi-lo),0,1);
+    return t*t*(3-2*t);
+}
+
 export function angleDelta(to,from) {
     return Math.atan2(Math.sin(to-from),Math.cos(to-from));
 }
 
-// The eye travels on a horizontal circle around the trunk. Off-axis framing
-// keeps the verticals upright and the point under the pointer fixed at zoom.
-export function projection(camera,{cx,cy,unit,radial=1}) {
-    const {pan,lift,yaw,zoom}=camera;
+// How far the eye stands from the point it faces. The whole tree is seen from
+// afar. Zooming in walks the eye up to its subject and widens the lens on the
+// way to nearly twice the opening angle, then holds the lens and keeps walking.
+const wide=3.3;
+export function reachAt(zoom) {
+    return zoom<=1 ? distance : zoom<wide ? distance*zoom**-1.5 : distance/(Math.sqrt(wide)*zoom);
+}
+
+// 0 while the whole tree is in view, 1 among the branches.
+export const nearness=(reach,base=distance)=>fade(Math.log(base/reach),0.34,1.3);
+
+// Everyone in a generation stands at one height, so an eye at that height sees
+// them all in a single row. Up close, look up into the crown and down on the
+// roots to set nearer and farther relatives apart, and let the eye rest between
+// two generations rather than level with one. The result is a slope.
+export function tiltAt(zoom,y) {
+    const reach=reachAt(zoom), near=nearness(reach);
+    if (!near) return 0;
+    const step=levelHeight(2)-levelHeight(1);
+    const offset=step/2+(0.2*reach-step/2)*fade(reach,560,900);
+    const eye=y+offset*(0.7-1.7*fade(y,300,700));
+    const floor=(eye-levelHeight(1))/step, u=floor-Math.floor(floor)-0.5;
+    const between=floor>-1 && floor<6 ? (4*u**3-u)*0.8*step : 0;
+    return near*(eye+between-y)/reach;
+}
+
+// Leaves and the twigs that carry them stop growing on screen from this
+// distance inward. The people behind them keep moving apart.
+export const twigWidth=2, leafRange=800;
+
+// The lens shared by the wood, pins, names, trails, sight lines and picking.
+// The image plane stays vertical, so an upright limb looks upright from any
+// height. look eases the haze and clearing when the subject changes.
+export function projection(camera,{cx,cy,unit,radial=1,look}) {
+    const {x,y,z,yaw,zoom,stretch=1,lean=0}=camera;
     const c=Math.cos(yaw), s=Math.sin(yaw);
-    const scale=unit*zoom;
-    const ox=cx-pan*scale, oy=cy+lift*scale;
+    const scale=unit*zoom, reach=reachAt(zoom)*stretch;
+    const rise=(tiltAt(zoom,y)+lean)*reach;
+    const eye={x:x+reach*s/radial,y:y+rise,z:z+reach*c/radial};
+    // The horizon is at oy, level with the eye.
+    const ox=cx, oy=cy-scale*rise;
+    const {reach:focus,near}=look || {reach,near:nearness(reach)};
+    // Turning far out is about the trunk. Up close, the family at the center
+    // of the view stays the current one even when seen from behind.
+    const swing=focus*(1-near)+120;
+    const range=pos=>((eye.x-pos.x)*s+(eye.z-pos.z)*c)*radial;
+    const band=(lo,hi)=>[lo*focus*near,hi*focus*near];
+    const clear={leaf:band(0.38,0.62),wood:band(0.16,0.3)};
     return {
-        ox,oy,scale,radial,yaw,
-        eye:{x:distance*s/radial,y:eyeHeight,z:distance*c/radial},
+        ox,oy,scale,radial,yaw,eye,reach,focus,near,range,
+        outlook:Math.atan2(x+swing*s,z+swing*c),
+        // Leaves and limbs about to brush past the eye make way. They are
+        // gone at the first distance and whole from the second.
+        clear,
+        // The size of a leaf or twig, as a share of its size from afar.
+        slim:away=>Math.min(1,Math.max(0,away)/leafRange)*(near ? fade(away,...clear.leaf) : 1),
         project(pos) {
-            const depth=(pos.z*c+pos.x*s)*radial;
-            const perspective=distance/(distance-depth);
-            return {x:ox+(pos.x*c-pos.z*s)*radial*scale*perspective,
-                y:oy-(pos.y-eyeHeight)*scale*perspective,depth,perspective};
+            const away=range(pos);
+            const perspective=reach/Math.max(1,away);
+            return {x:ox+((pos.x-x)*c-(pos.z-z)*s)*radial*scale*perspective,
+                y:oy-(pos.y-eye.y)*scale*perspective,depth:reach-away,range:away,perspective};
         },
-        move(dx,dy) {
-            camera.pan+=dx/scale;
-            camera.lift-=dy/scale;
+        // The point seen at a pixel, at a given distance from the eye.
+        at(px,py,away=reach) {
+            const k=away/(reach*scale), side=(px-ox)*k/radial, ahead=(reach-away)/radial;
+            return {x:x+side*c+ahead*s,y:eye.y-(py-oy)*k,z:z-side*s+ahead*c};
         }
     };
 }
