@@ -163,7 +163,7 @@ From 1910 Edward Isaak and J. A. Gardner of the telephone company built wireless
 ## After Edward
 
 - The building was “remodeled and redecorated” in 1935.[^shop]
-- The website’s photo gallery calls it the oldest building in Eureka. **No source found supports that.**
+- The museum’s catalog calls it “the oldest building in Eureka,” and the website’s photo gallery repeats that.[^photo] **The catalog gives no source.** The town had been building for five years by 1892, so at most it was the oldest still standing when the catalog was written.
 - The later exterior, with a plain cornice in place of the name panel, is undated.[^views]
 
 ## Source inventory
@@ -191,8 +191,8 @@ From 1910 Edward Isaak and J. A. Gardner of the telephone company built wireless
 [^plat]: *Eureka 1887–1937*, [pioneer business firms](../../sources/dakota/eureka-1887-1937.md#block-c), pp. 14–15, Block C, nos. 1 and 2.
 [^straub]: *Eureka 1887–1937*, [Henry Straub and Family](../../sources/dakota/eureka-1887-1937.md#henry-straub-and-family), p. 149, “In 1892 employment”.
 [^radio]: *Eureka 1887–1937*, [“The Eureka Radio Station—9PI”](../../sources/dakota/eureka-1887-1937.md#the-eureka-radio-station9pi), p. 247.
-[^photo]: Eureka Pioneer Museum, [store exterior](../../../website/img/photos/1892-eureka-hardware-store.jpg), [no. 70](https://digitalcollections.northern.edu/digital/collection/Eureka/id/70), Northern State University.
-[^inside]: Eureka Pioneer Museum, [store interior](../../sources/dakota/img/eureka-views/p26-hardware-interior.jpg), [no. 328](https://digitalcollections.northern.edu/digital/collection/Eureka/id/328).
+[^photo]: Eureka Pioneer Museum, [store exterior](../../../website/img/photos/1892-eureka-hardware-store.jpg), [no. 70](https://digitalcollections.northern.edu/digital/collection/Eureka/id/70), Northern State University. By December 27, 2026, the museum’s addresses redirected to JSTOR, which asks for human verification. The [web archive copy of May 15, 2026](http://web.archive.org/web/20260515131219/https://digitalcollections.northern.edu/digital/collection/Eureka/id/70/) opens blank, but its source keeps the description: “Black and white photograph mounted on tan paper. The oldest building in Eureka built in 1892. The date on the pediment is 1873, leading one to believe that that David Isaak and Charles Mewing had been in business elsewhere prior to this Written above photograph in blue ink "Isaak and Mewing" written in blue ink on lower part of photograph with indications "Isaak" - "Mewing". Written in black ink below photograph "1st job for Henry Straub - building onside stairway". Photograph is faded and dirty.” The reading 1873 can’t be right, because the town was founded in 1887.
+[^inside]: Eureka Pioneer Museum, [store interior](../../sources/dakota/img/eureka-views/p26-hardware-interior.jpg), [no. 328](https://digitalcollections.northern.edu/digital/collection/Eureka/id/328). Description in the source of the [web archive copy of January 18, 2026](http://web.archive.org/web/20260118152324/https://digitalcollections.northern.edu/digital/collection/Eureka/id/328/): “Black and white photograph of the interior of a hardware store with merchandise and people. David Isaak, left and Charles Mewing, third from the left. The photograph is mounted on Manilla paper. Below photograph written in blue ink: "David Isaak - Mewing" There is a blue arrow pointing down from man in photograph to word "Mewing". Photograph is faded.”
 [^views]: [Eureka photographs and postcards](../../sources/dakota/eureka-views.md), pp. 31 and 35, and the [duck-hunt postcard](../../../website/img/photos/1900s-eureka-duck-hunt.jpg).
 [^sb93]: Sanborn-Perris Map Co., Eureka, [November 1893, sheet 1](https://www.loc.gov/resource/g4184em.g082301893/?sp=1), 307–310 Main.
 [^sb98]: Sanborn-Perris Map Co., Eureka, [October 1898, sheet 3](https://www.loc.gov/resource/g4184em.g082301898/?sp=3), 307–310 Main.

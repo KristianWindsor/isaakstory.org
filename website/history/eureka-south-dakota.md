@@ -81,7 +81,7 @@ In 1937, the year of the town’s golden jubilee, *Life* magazine printed four p
 
 ## Finding the old town
 
-The streets have been renamed since. These links open the places in a 3D model of the town in 1898, which also has [a guided tour](/eureka/).
+The streets have been renamed since. These links open the places in a 3D model of the town in 1898. The model also has [a guided tour](/eureka/) that runs from 1893 to 1921.
 
 | Place | Then | Now |
 |---|---|---|
@@ -115,4 +115,4 @@ The streets have been renamed since. These links open the places in a 3D model o
 [^organist]: [*History of Zion American Lutheran Church*](https://www.odessa3.org/collections/churches/link/zionhist.txt), 1964, paragraph beginning “Zion honored its organist.”
 [^grain]: “Isaak Grain Company,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 278. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#isaak-grain-company)
 [^life]: *Life*, August 2, 1937, [pp. 20–23](https://books.google.com/books?id=o0UEAAAAMBAJ&pg=PA21).
-[^avenue]: Sanborn map of 1921, corrected to June 1939, [sheet 2](https://tile.loc.gov/image-services/iiif/service:gmd:gmd418m:g4184m:g4184em:g082301939:08230_1939-0002/full/pct:50/0/default.jpg), “Isaak W.” · [Research notes](../../research/dossiers/places/eureka-south-dakota.md#street-names-then-and-now)
+[^avenue]: Sanborn map of 1921, corrected to June 1939, [sheet 2](https://tile.loc.gov/image-services/iiif/service:gmd:gmd418m:g4184m:g4184em:g082301939:08230_1939-0002/full/pct:50/0/default.jpg), “Isaak Av. W. (1st Av.).” · [Research notes](../../research/dossiers/places/eureka-south-dakota.md#street-names-then-and-now)
