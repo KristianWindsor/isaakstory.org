@@ -1,0 +1,1828 @@
+{
+  "places": [
+    {"id": "kulm", "name": "Kulm", "at": [29.0442, 46.251], "today": "Pidhirne", "note": "Mother colony, founded 1815. The Isaaks held farm 93."},
+    {
+      "id": "sofiental",
+      "name": "Sofiental",
+      "at": [30.2894, 46.0492],
+      "today": "Sofiivka",
+      "note": "Tenant village of 42 houses in 1875. Gottlieb and Louise Isaak lived here from about 1860 to 1878."
+    },
+    {"id": "neu-posttal", "name": "Neu-Posttal", "at": [30.1167, 46.0333], "note": "Tenant village founded in 1864, about 8 miles west of Sofiental."},
+    {
+      "id": "mannsburg",
+      "name": "Mannsburg",
+      "at": [30.065, 46.1211],
+      "today": "Oleksiivka",
+      "note": "Tenant village of 74 houses, founded in 1863. August Isaak had house 45."
+    },
+    {
+      "id": "josephsdorf",
+      "name": "Josephsdorf",
+      "at": [29.0833, 46.4667],
+      "today": "probably Plachynda",
+      "approx": true,
+      "note": "August and Louise Isaak’s children were registered here from 1861 to 1863. Its position is probable: gazetteers place a Josefsdorf here but date it to 1865."
+    },
+    {"id": "leipzig", "name": "Leipzig", "at": [29.0228, 46.3028], "today": "Serpneve", "note": "Mother colony, founded 1815."},
+    {"id": "plotzk", "name": "Plotzk", "at": [29.3864, 45.8781], "today": "Plotsk", "note": "Colony founded in 1839."},
+    {"id": "dennewitz", "name": "Dennewitz", "at": [29.3003, 45.8919], "today": "Priamobalka", "note": "Colony founded in 1834."},
+    {"id": "teplitz", "name": "Teplitz", "at": [29.3561, 45.9814], "today": "Teplytsia", "note": "Mother colony, founded 1817."},
+    {"id": "alt-posttal", "name": "Alt-Posttal", "at": [29.0858, 46.1531], "today": "Yaroslavove", "note": "Mother colony, founded 1823."},
+    {"id": "akkerman", "name": "Akkerman", "at": [30.3497, 46.2005], "today": "Bilhorod-Dnistrovskyi", "town": true, "note": "The district town."}
+  ],
+  "voyages": [
+    {"id": "mosel-1878-04", "ship": "Mosel", "arrived": "1878-04-13", "label": "Mosel, 13 April 1878", "source": "mosel-april"},
+    {"id": "mosel-1878-11", "ship": "Mosel", "arrived": "1878-11-09", "label": "Mosel, 9 November 1878", "source": "mosel-november"},
+    {"id": "vaderland-1877-05", "ship": "Vaderland", "arrived": "1877-05", "label": "Vaderland, May 1877", "source": "vaderland"}
+  ],
+  "sources": {
+    "census": {
+      "title": "1880 census, enumeration district 93",
+      "url": "https://archive.org/details/10thcensus0112unit/page/n736/mode/1up",
+      "links": [["Transcription", "https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/1880-census-armstrong-county-ed-93.md"]]
+    },
+    "mosel-april": {
+      "title": "Mosel passenger list, New York, 13 April 1878",
+      "url": "https://archive.org/details/passengerlistsof0412unit/page/n194/mode/1up",
+      "links": [
+        [
+          "Transcription",
+          "https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/mosel-1878-04-13-passenger-manifest-formatted.md"
+        ]
+      ]
+    },
+    "mosel-november": {
+      "title": "Mosel passenger list, New York, 9 November 1878",
+      "url": "https://archive.org/details/passengerlistsof0415unit/page/n863/mode/1up",
+      "links": [
+        [
+          "Transcription",
+          "https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/mosel-1878-11-09-passenger-manifest-formatted.md"
+        ]
+      ]
+    },
+    "vaderland": {
+      "title": "Vaderland passenger list, New York, May 1877",
+      "url": "https://archive.org/details/passengerlistsof0408unit/page/n639/mode/1up",
+      "links": [
+        [
+          "Transcription",
+          "https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/vaderland-1877-05-17-passenger-manifest-formatted.md"
+        ]
+      ]
+    },
+    "kulm-farms": {
+      "title": "Kulm’s first farms, 1816–17, in Treichel, 1932",
+      "url": "https://nbn-resolving.org/urn:nbn:de:bvb:355-ubr13933-0087-3",
+      "links": [
+        [
+          "Transcription",
+          "https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/bessarabia/kulm-first-farmholders-1816-1817-de.md"
+        ]
+      ]
+    },
+    "kulm-parish": {
+      "title": "Kulm births, marriages and deaths, 1824–1885",
+      "url": "https://www.blackseagr.org/pdfs/kulm-births-1824-1843.pdf",
+      "links": [["Table", "https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/bessarabia/kulm-parish-records-1824-1885.md"]]
+    },
+    "sofiental-houses": {
+      "title": "Egunov’s village list for 1870–1875",
+      "url": "https://elib.rgo.ru/bitstream/123456789/218050/1/10000544_Egunov%2c%20Aleksandr%20Nikolaevich%20%281824-1897%29.%20Bessara.pdf#page=111",
+      "links": [
+        [
+          "English translation",
+          "https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/bessarabia/sofiental-1870-1875-settlement-list-en.md"
+        ]
+      ]
+    },
+    "posttal": {
+      "title": "Village chronicle of Neu-Posttal",
+      "url": "https://www.blackseagr.org/pdfs/konrad/Neu-Postal%20Bessarabia%20-%20Village%20Chronicle.pdf",
+      "links": [["Archived copy", "https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/bessarabia/neu-posttal-village-chronicle.md"]]
+    },
+    "mannsburg": {
+      "title": "History of Mannsburg, 1938",
+      "url": "https://www.blackseagr.org/pdfs/konrad/history-Mannsburg.pdf",
+      "links": [["Archived copy", "https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/bessarabia/history-of-mannsburg-1938.md"]]
+    },
+    "first-papers": {
+      "title": "Hutchinson County first papers, 1876–1941",
+      "url": "https://sdgenweb.atwebpages.com/Hutchinson/misc_Hutchinson%20County%20South%20Dakota%20Naturalization%20First%20Papers%201876-1941.pdf",
+      "links": [
+        [
+          "Transcription",
+          "https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/hutchinson-county-naturalization-first-papers-1876-1941.md"
+        ]
+      ]
+    },
+    "atlas": {
+      "title": "Hutchinson County atlas, 1989, Milltown Township",
+      "url": "https://webgen1files1.revize.com/hutchinsoncntysd/Register%20of%20Deeds/Hutchinson%20County%201989%20Centennial%20Atlas.pdf#page=17",
+      "links": [
+        [
+          "Transcription",
+          "https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/hutchinson-county-centennial-atlas-1989.md#milltown"
+        ]
+      ]
+    },
+    "sd-births": {"title": "Hutchinson County birth records", "url": "https://genealogytrails.com/sdak/hutchinson/births.html", "links": []},
+    "louise": {
+      "title": "Research notes on Louise Schulz Isaak’s family",
+      "url": "https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/people/louise-schulz-isaak-1838.md#brothers-and-sisters",
+      "links": []
+    },
+    "homesteads": {
+      "title": "Research notes on the Isaak homesteads",
+      "url": "https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/topics/isaak-homesteads-milltown-township.md",
+      "links": []
+    },
+    "crossing": {
+      "title": "Research notes on the crossing",
+      "url": "https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/events/bessarabia-to-dakota-1874.md",
+      "links": []
+    },
+    "ed30": {"title": "1880 census, enumeration district 30", "url": "https://archive.org/details/10thcensus0112unit/page/n691/mode/1up", "links": []},
+    "births-1830s": {
+      "title": "St. Petersburg birth index, Bessarabia, 1830s",
+      "url": "https://www.odessa3.org/collections/stpete/bess/link/bes183xb.txt",
+      "links": []
+    },
+    "births-1840s": {
+      "title": "St. Petersburg birth index, Bessarabia, 1840s",
+      "url": "https://www.odessa3.org/collections/stpete/bess/link/bes184xb.txt",
+      "links": []
+    },
+    "births-1850s": {
+      "title": "St. Petersburg birth index, Bessarabia, 1850s",
+      "url": "https://www.odessa3.org/collections/stpete/bess/link/bes185xb.txt",
+      "links": []
+    },
+    "births-1860s": {
+      "title": "St. Petersburg birth index, Bessarabia, 1860s",
+      "url": "https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt",
+      "links": []
+    },
+    "births-1870s": {
+      "title": "St. Petersburg birth index, Bessarabia, 1870s",
+      "url": "https://www.odessa3.org/collections/stpete/bess/link/bes187xb.txt",
+      "links": []
+    },
+    "marriages-1830s": {
+      "title": "St. Petersburg marriage index, Bessarabia, 1830s",
+      "url": "https://www.odessa3.org/collections/stpete/bess/link/bess183m.txt",
+      "links": []
+    },
+    "marriages-1850s": {
+      "title": "St. Petersburg marriage index, Bessarabia, 1850s",
+      "url": "https://www.odessa3.org/collections/stpete/bess/link/bess185m.txt",
+      "links": []
+    },
+    "marriages-1860s": {
+      "title": "St. Petersburg marriage index, Bessarabia, 1860s",
+      "url": "https://www.odessa3.org/collections/stpete/bess/link/bess186m.txt",
+      "links": []
+    },
+    "marriages-1870s": {
+      "title": "St. Petersburg marriage index, Bessarabia, 1870s",
+      "url": "https://www.odessa3.org/collections/stpete/bess/link/bess187m.txt",
+      "links": []
+    }
+  },
+  "households": [
+    {
+      "id": "ward",
+      "name": "Edward Ward",
+      "dwellings": [1],
+      "people": [
+        ["Edward Ward", "32", "Head", "Iowa"],
+        ["Maggie Ward", "32", "Wife", "Iowa"],
+        ["Martha Ward", "11", "Daughter", "Iowa"],
+        ["Emma Ward", "8", "Daughter", "Dakota Territory"],
+        ["Alvin Ward", "5", "Son", "Dakota Territory"],
+        ["Joseph Ward", "3", "Son", "Dakota Territory"],
+        ["Diana Ward", "6/12", "Daughter", "Dakota Territory"]
+      ],
+      "census": [["census", "p. 1, lines 1–7", "https://archive.org/details/10thcensus0112unit/page/n736/mode/1up"]],
+      "occupation": "Works in Flour Mill",
+      "home": {"kind": "village"}
+    },
+    {
+      "id": "spencer",
+      "name": "David Spencer",
+      "dwellings": [2],
+      "people": [
+        ["David Spencer", "38", "Head", "Maine"],
+        ["Nettie Spencer", "28", "Wife", "Wisconsin"],
+        ["Birdie Spencer", "6", "Daughter", "Dakota Territory"],
+        ["Ada Spencer", "5", "Daughter", "Dakota Territory"],
+        ["Elbry Spencer", "3", "Son", "Dakota Territory"],
+        ["Louie Spencer", "7/12", "Son", "Dakota Territory"]
+      ],
+      "census": [["census", "p. 1, lines 10–15", "https://archive.org/details/10thcensus0112unit/page/n736/mode/1up"]],
+      "occupation": "Works in Flour Mill",
+      "home": {"kind": "village"}
+    },
+    {
+      "id": "fauslow",
+      "name": "Michael Fauslow",
+      "dwellings": [3],
+      "people": [
+        ["Michael Fauslow", "55", "Head", "Posin Prussia"],
+        ["Brigetta Fauslow", "50", "Wife", "Posin Prussia"],
+        ["Anna Fauslow", "24", "Daughter", "Posin Prussia"],
+        ["John Fauslow", "22", "Son", "Wisconsin"],
+        ["Mary Fauslow", "20", "Daughter", "Wisconsin"],
+        ["Frank Fauslow", "18", "Son", "Wisconsin"],
+        ["August Fauslow", "15", "Son", "Wisconsin"],
+        ["Adam Fauslow", "14", "Son", "Wisconsin"],
+        ["Martha Fauslow", "4", "Daughter", "Wisconsin"]
+      ],
+      "census": [["census", "p. 1, lines 16–24", "https://archive.org/details/10thcensus0112unit/page/n736/mode/1up"]],
+      "occupation": "Blacksmith",
+      "also": ["Fanslow"],
+      "home": {"kind": "village"},
+      "land": ["11169543964087011557"],
+      "note": "The land went to a John Fanslow, probably Michael’s son, who was 22 in 1880."
+    },
+    {
+      "id": "bohr",
+      "name": "Mathew Bohr",
+      "dwellings": [4],
+      "people": [
+        ["Mathew Bohr", "34", "Head", "Risin Germ"],
+        ["Katrina Bohr", "30", "Wife", "Risin Germ"],
+        ["Mathew Bohr", "2", "Son", "Wisconsin"],
+        ["Anna Mary Bohr", "11/12", "Daughter", "Wisconsin"]
+      ],
+      "census": [["census", "p. 1, lines 25–28", "https://archive.org/details/10thcensus0112unit/page/n736/mode/1up"]],
+      "occupation": "Shoemaker",
+      "home": {"kind": "village"}
+    },
+    {
+      "id": "meiner",
+      "name": "George H. Meiner",
+      "dwellings": [5],
+      "people": [
+        ["George H. Meiner", "32", "Head", "New York"],
+        ["Cora Meiner", "26", "Wife", "New York"],
+        ["Willie V. Meiner", "6", "Son", "Dakota Territory"],
+        ["Frankie Meiner", "4", "Daughter", "Dakota Territory"],
+        ["Cora Meiner", "2", "Daughter", "Dakota Territory"],
+        ["Miles T. Woolley", "40", "Boarder", "New York"]
+      ],
+      "census": [["census", "p. 1, lines 31–36", "https://archive.org/details/10thcensus0112unit/page/n736/mode/1up"]],
+      "occupation": "Clerk in store",
+      "home": {"kind": "village"},
+      "note": "Miles T. Woolley, who took this census, boarded here."
+    },
+    {
+      "id": "bushnell",
+      "name": "Loren Bushnell",
+      "dwellings": [6],
+      "people": [["Loren Bushnell", "35", "Head", "New York"], ["Alta Bushnell", "25", "Wife", "New York"], ["Anna Bushnell", "8", "Daughter", "New York"]],
+      "census": [["census", "p. 1, lines 37–39", "https://archive.org/details/10thcensus0112unit/page/n736/mode/1up"]],
+      "occupation": "Clerk in store",
+      "home": {"kind": "village"},
+      "land": ["3083896509226239915"]
+    },
+    {
+      "id": "shearer-wilson",
+      "name": "Wilson Shearer",
+      "dwellings": [7],
+      "people": [
+        ["Wilson Shearer", "35", "Head", "Pennsylvania"],
+        ["Julia Ann Shearer", "34", "Wife", "Illinois"],
+        ["Ella Shearer", "11", "Daughter", "Dakota Territory"],
+        ["Theodore Shearer", "7", "Son", "Dakota Territory"],
+        ["Mattie Shearer", "2", "Daughter", "Dakota Territory"]
+      ],
+      "census": [["census", "p. 1, lines 40–44", "https://archive.org/details/10thcensus0112unit/page/n736/mode/1up"]],
+      "occupation": "Farmer",
+      "home": {"kind": "village"},
+      "land": ["8575571788368906643"]
+    },
+    {
+      "id": "walters",
+      "name": "William Walters",
+      "dwellings": [8],
+      "people": [
+        ["William Walters", "43", "Head", "Canada"],
+        ["Sophia Walters", "32", "Wife", "Pennsylvania"],
+        ["Robert Walters", "15", "Son", "Canada"],
+        ["William A. Walters", "13", "Son", "Canada"],
+        ["Albert L. Walters", "13", "Son", "Canada"],
+        ["George H. Walters", "5", "Son", "Dakota Territory"],
+        ["Irvine Walters", "8/12", "Son", "Dakota Territory"],
+        ["Emma Walters", "10", "Daughter", "Wisconsin"],
+        ["Ella Walters", "10", "Daughter", "Wisconsin"],
+        ["Clara Walters", "7", "Daughter", "Wisconsin"],
+        ["Ann Schlinger", "22", "Domestic", "Wisconsin"],
+        ["E. G. Armstrong", "40", "Boarder", "Ohio"],
+        ["Henry Hurd", "35", "Boarder", "New York"],
+        ["Charles Raymond", "20", "Boarder", "Vermont"]
+      ],
+      "census": [
+        ["census", "p. 1, lines 46–50", "https://archive.org/details/10thcensus0112unit/page/n736/mode/1up"],
+        ["census", "p. 2, lines 1–9", "https://archive.org/details/10thcensus0112unit/page/n737/mode/1up"]
+      ],
+      "occupation": "Keeping Hotel",
+      "home": {"kind": "village"},
+      "note": "The village hotel, with three lodgers and a domestic."
+    },
+    {
+      "id": "shearer-daniel",
+      "name": "Daniel Shearer",
+      "dwellings": [9],
+      "people": [
+        ["Daniel Shearer", "37", "Head", "Pennsylvania"],
+        ["Julia Shearer", "34", "Wife", "Pennsylvania"],
+        ["Ida Shearer", "11", "Daughter", "Dakota Territory"],
+        ["Tina Shearer", "7", "Daughter", "Dakota Territory"],
+        ["George Shearer", "3", "Son", "Dakota Territory"],
+        ["Mary Shearer", "3/12", "Daughter", "Dakota Territory"],
+        ["George Shearer", "65", "Boarder", "Pennsylvania"],
+        ["Sarah Puffenbach", "35", "Domestic", "Wurtemburg"]
+      ],
+      "census": [["census", "p. 2, lines 10–17", "https://archive.org/details/10thcensus0112unit/page/n737/mode/1up"]],
+      "occupation": "Surveyor",
+      "home": {"kind": "village"},
+      "land": ["12040466332893661210", "9051366756980853903"],
+      "note": "Shearer was a surveyor. His first grant dates from 1874, before the census."
+    },
+    {
+      "id": "gray",
+      "name": "John Gray",
+      "dwellings": [10],
+      "people": [
+        ["John Gray", "42", "Head", "England"],
+        ["Anna Gray", "38", "Wife", "New York"],
+        ["Eunice Gray", "16", "Daughter", "New York"],
+        ["Jennie Gray", "12", "Daughter", "New York"]
+      ],
+      "census": [["census", "p. 2, lines 19–22", "https://archive.org/details/10thcensus0112unit/page/n737/mode/1up"]],
+      "occupation": "Blacksmith",
+      "home": {"kind": "village"}
+    },
+    {
+      "id": "gauthier",
+      "name": "Frank Gauthier",
+      "dwellings": [11],
+      "people": [
+        ["Frank Gauthier", "[44?]", "Head", "France"],
+        ["Mary Gauthier", "30", "Wife", "Ireland"],
+        ["Mary Gauthier", "7", "Daughter", "New York"],
+        ["Frank Gauthier", "5", "Son", "New York"],
+        ["Joseph Gauthier", "1/12", "Son", "Dakota Territory"]
+      ],
+      "census": [["census", "p. 2, lines 25–29", "https://archive.org/details/10thcensus0112unit/page/n737/mode/1up"]],
+      "occupation": "Farmer",
+      "home": {"kind": "unknown"}
+    },
+    {
+      "id": "nolan",
+      "name": "James Nolan",
+      "dwellings": [12],
+      "people": [["James Nolan", "40", "Head", "New York"]],
+      "census": [["census", "p. 2, line 31", "https://archive.org/details/10thcensus0112unit/page/n737/mode/1up"]],
+      "occupation": "Farmer",
+      "home": {"kind": "land", "patent": "13318997667819945687"},
+      "land": ["13318997667819945687"]
+    },
+    {
+      "id": "kroll",
+      "name": "Gottlieb Kroll",
+      "dwellings": [13],
+      "people": [
+        ["Gotlieb Kroll", "38", "Head", "Russia"],
+        ["Caroline Kroll", "34", "Wife", "Russia"],
+        ["Sophia Kroll", "11", "Daughter", "Russia"],
+        ["Daniel Kroll", "6", "Son", "Russia"],
+        ["Godfried Kroll", "3", "Son", "Russia"],
+        ["Amelia Kroll", "1/12", "Daughter", "Dakota Territory"],
+        ["Daniel Bitker", "20", "Brother-in-law", "Russia"]
+      ],
+      "census": [["census", "p. 2, lines 33–39", "https://archive.org/details/10thcensus0112unit/page/n737/mode/1up"]],
+      "occupation": "Farmer",
+      "also": ["Bitker", "Boettcher"],
+      "near": {
+        "grade": "village",
+        "why": "Gottlieb Kroll was born at Kulm in 1843 and his children were registered there until 1877. The Isaaks lived at Kulm until about 1860. No record found so far puts the two families side by side in that large village.",
+        "refs": [["births-1840s", "film 1882594/3, p. 11, no. 10"], ["births-1870s", "film 1895622/1, p. 286, no. 9"]]
+      },
+      "stays": [
+        {
+          "place": "kulm",
+          "years": "1843–1877",
+          "text": "Gottlieb’s birth, then five children with Karoline Boettcher from 1867 to 1877.",
+          "refs": [
+            ["births-1840s", "film 1882594/3, p. 11, no. 10"],
+            ["births-1860s", "film 1884091/3, p. 382, no. 50"],
+            ["births-1870s", "film 1895622/1, p. 286, no. 9"]
+          ]
+        }
+      ],
+      "voyage": {"text": "No passenger list has been matched to this household.", "refs": []},
+      "home": {"kind": "land", "patent": "5376128916617193507", "miles": 0.99},
+      "land": ["5376128916617193507"],
+      "note": "Daniel Bitker, the brother-in-law, is probably Daniel Boettcher, born at Kulm in 1860."
+    },
+    {
+      "id": "henke",
+      "name": "Martin Henke",
+      "dwellings": [14],
+      "people": [
+        ["Martin Heinke", "47", "Head", "Russia"],
+        ["Caroline Heinke", "36", "Wife", "Russia"],
+        ["Dauphet Heinke", "14", "Son", "Russia"],
+        ["Sophia Heinke", "16", "Daughter", "Russia"],
+        ["Helena Heinke", "11", "Daughter", "Russia"],
+        ["Zelma Heinke", "4", "Daughter", "Russia"],
+        ["Martin Heinke", "6/12", "Son", "Dakota Territory"]
+      ],
+      "census": [["census", "p. 2, lines 40–46", "https://archive.org/details/10thcensus0112unit/page/n737/mode/1up"]],
+      "occupation": "Farmer",
+      "also": ["Heinke", "Höhnke", "Hoenke", "Honke", "Henka"],
+      "near": {
+        "grade": "probable",
+        "why": "Martin Höhnke had house 12 and August Isaak house 45 among the 74 first tenants of Mannsburg. Both had children registered there, Gottlieb Isaak in June 1867 and Justus Hoenke in February 1868. No record shows the families together.",
+        "refs": [
+          ["mannsburg", "the 74 tenants by house number, p. 3"],
+          ["births-1860s", "film 1884091/3, p. 172, no. 25"],
+          ["births-1860s", "film 1884092/1, p. 655, no. 8"]
+        ]
+      },
+      "stays": [
+        {
+          "place": "kulm",
+          "years": "1839–1863",
+          "text": "Martin’s birth, his marriage to Karoline Hass in 1862 and their daughter Sophie’s birth.",
+          "refs": [
+            ["births-1830s", "film 1882649/3, p. 124, no. 8"],
+            ["marriages-1860s", "film 1884095/3, p. 345, no. 39"],
+            ["births-1860s", "film 1884124/2, p. 370, no. 81"]
+          ]
+        },
+        {
+          "place": "mannsburg",
+          "years": "1863–1869",
+          "text": "House 12. Children registered in 1868 and 1869.",
+          "refs": [["mannsburg", "the 74 tenants by house number, p. 3"], ["births-1860s", "film 1884111/1, p. 643, no. 28"]]
+        }
+      ],
+      "voyage": {"text": "No passenger list has been matched to this household.", "refs": []},
+      "home": {"kind": "land", "patent": "961199341938203057", "miles": 0.5},
+      "land": ["961199341938203057", "3575714902216608993"],
+      "note": "Karoline was a daughter of Gottlieb Hass and Louise Pelz of Kulm if she is the child born there in 1844. That would make her David Hass’s sister."
+    },
+    {
+      "id": "stickel",
+      "name": "Martin Stickel",
+      "dwellings": [15],
+      "people": [["Martin Stickel", "21", "Head", "Russia"], ["Fredrica Stickel", "22", "Wife", "Russia"], ["Edward Stickel", "1", "Son", "Dakota Territory"]],
+      "census": [["census", "p. 2, lines 48–50", "https://archive.org/details/10thcensus0112unit/page/n737/mode/1up"]],
+      "occupation": "Farmer",
+      "near": {
+        "grade": "unknown",
+        "why": "Martin’s birthplace isn’t established. A Martin Stickel born at Teplitz on 14 April 1859 has the right age, but no other record connects them.",
+        "refs": [["births-1850s", "film 1884077/1, p. 646, no. 25"]]
+      },
+      "stays": [
+        {
+          "place": "teplitz",
+          "years": "1859",
+          "text": "A Martin Stickel of the right age was born here. Whether he is the same man is unknown.",
+          "refs": [["births-1850s", "film 1884077/1, p. 646, no. 25"]],
+          "sure": false
+        }
+      ],
+      "voyage": {"text": "No passenger list has been matched to this household.", "refs": []},
+      "home": {"kind": "land", "patent": "1729874058355201661", "miles": 1.74},
+      "land": ["1729874058355201661"]
+    },
+    {
+      "id": "klaus",
+      "name": "Ludwig Klaus",
+      "dwellings": [16],
+      "people": [
+        ["Ludwig Klaus", "46", "Head", "Russia"],
+        ["Wilhelmenia Klaus", "39", "Wife", "Russia"],
+        ["Wilhelmenia Klaus", "17", "Daughter", "Russia"],
+        ["Maria Klaus", "16", "Daughter", "Russia"],
+        ["Christia Klaus", "9", "Daughter", "Russia"],
+        ["Dauphet Klaus", "5", "Son", "Russia"],
+        ["Albert Klaus", "4", "Son", "Russia"],
+        ["Matilda Klaus", "2", "Daughter", "Russia"]
+      ],
+      "census": [["census", "p. 3, lines 1–8", "https://archive.org/details/10thcensus0112unit/page/n738/mode/1up"]],
+      "occupation": "Farmer",
+      "also": ["Klauss", "Klausz"],
+      "near": {
+        "grade": "probable",
+        "why": "The Klaus family and August Isaak’s were both registered at Josephsdorf between 1861 and 1864. Both then appear among the 74 first tenants of Mannsburg, August at house 45 and Ludwig at 58. No record shows the families together.",
+        "refs": [
+          ["mannsburg", "the 74 tenants by house number, p. 3"],
+          ["births-1860s", "film 1884095/3, p. 340, no. 7"],
+          ["births-1860s", "film 1884099/3, p. 369, no. 17"],
+          ["births-1860s", "film 1884111/1, p. 641, no. 7"]
+        ]
+      },
+      "stays": [
+        {"place": "leipzig", "years": "1834", "text": "Ludwig’s birth.", "refs": [["births-1830s", "film 1882643/1, p. 170, no. 355"]]},
+        {
+          "place": "josephsdorf",
+          "years": "1862–1864",
+          "text": "Daughters Wilhelmine and Maria.",
+          "refs": [["births-1860s", "film 1884095/3, p. 340, no. 7"], ["births-1860s", "film 1884124/2, p. 385, no. 5"]]
+        },
+        {
+          "place": "mannsburg",
+          "years": "1863–1878",
+          "text": "House 58. Four children from Nathanael, 1869, to Mathilde, 1 July 1878.",
+          "refs": [
+            ["mannsburg", "the 74 tenants by house number, p. 3"],
+            ["births-1860s", "film 1884111/1, p. 641, no. 7"],
+            ["births-1870s", "film 1895629/1, p. 854, no. 23"]
+          ]
+        }
+      ],
+      "voyage": {
+        "text": "The passenger list hasn’t been found. Mathilde was born at Mannsburg in July 1878 and Ludwig filed his first papers here on 14 February 1879, so the family crossed after the April *Mosel*.",
+        "refs": [["births-1870s", "film 1895629/1, p. 854, no. 23"], ["first-papers", "location 345, p. 23"]]
+      },
+      "home": {"kind": "land", "patent": "4181125330728633991", "miles": 1.49},
+      "land": ["4181125330728633991", "15392122406865068791"]
+    },
+    {
+      "id": "isaak-john",
+      "name": "John Isaack",
+      "dwellings": [17],
+      "people": [["John Isaack", "28", "Head", "Russia"], ["Lois Isaack", "25", "Wife", "Russia"]],
+      "census": [["census", "p. 3, lines 10–11", "https://archive.org/details/10thcensus0112unit/page/n738/mode/1up"]],
+      "occupation": "Farmer",
+      "also": ["Isaak", "Isaac"],
+      "near": {
+        "grade": "unknown",
+        "why": "His parents aren’t established, so his link to Gottlieb and August is open. Johann Isaaks were born at Dennewitz in 1851 and at Kulm in 1855. His wife was probably Louisa Hass: Johann Isaak and Louisa Hasz had a son John here on 18 November 1880.",
+        "refs": [
+          ["births-1850s", "film 1883181/1, p. 195, no. 7"],
+          ["births-1850s", "film 1884075/1, p. 579, no. 13"],
+          ["sd-births", "John K. Isaak, 18 November 1880"]
+        ]
+      },
+      "stays": [
+        {
+          "place": "dennewitz",
+          "years": "1851",
+          "text": "Birth of a Johann Isaak, son of Johann and Dorothea Hehr. One of two candidates.",
+          "refs": [["births-1850s", "film 1883181/1, p. 195, no. 7"]],
+          "sure": false
+        },
+        {
+          "place": "kulm",
+          "years": "1855",
+          "text": "Birth of a Johann Isaak, son of Andreas and Wilhelmina Hein. One of two candidates.",
+          "refs": [["births-1850s", "film 1884075/1, p. 579, no. 13"]],
+          "sure": false
+        }
+      ],
+      "voyage": {
+        "id": "vaderland-1877-05",
+        "text": "A John Isaac, laborer, 22, landed from the *Vaderland* in May 1877. The census age of 28 is six years too high for him, so the match is uncertain.",
+        "refs": [["vaderland", "no. 172", "https://archive.org/details/passengerlistsof0408unit/page/n644/mode/1up"]],
+        "sure": false
+      },
+      "home": {"kind": "unknown"},
+      "maybeLand": ["11259737162822034814", "6178418962672809582"],
+      "landNote": "Johann Isaac and Johann Isaak received land in sections 25–27 in 1884 and 1890. Neither patent has been tied to this household."
+    },
+    {
+      "id": "hass",
+      "name": "David Hass",
+      "dwellings": [18],
+      "people": [
+        ["David Hass", "22", "Head", "Russia"],
+        ["Frezine Hass", "22", "Wife", "Russia"],
+        ["Amelia Hass", "1", "Daughter", "Dakota Territory"],
+        ["Jacob Hass", "3/12", "Son", "Dakota Territory"]
+      ],
+      "census": [["census", "p. 3, lines 13–16", "https://archive.org/details/10thcensus0112unit/page/n738/mode/1up"]],
+      "occupation": "Farmer",
+      "also": ["Hasz", "Haas"],
+      "near": {
+        "grade": "probable",
+        "why": "David’s parents were Gottlieb Hass and Louise Pelz of Kulm. A Gottlieb Hass, probably his grandfather, had farm 89 there in 1816–17, four numbers from the Isaaks at 93. In 1838 a Gottlieb Hass and Anna Elisabeth Isaak stood sponsor for the same Leischner child. David was two when Gottlieb Isaak left Kulm.",
+        "refs": [
+          ["kulm-farms", "nos. 80–108, p. 83"],
+          ["kulm-parish", "Louise Leischner, 26 March 1838, film 1766535/2, p. 262"],
+          ["births-1850s", "film 1884105/2, p. 304, no. 32"]
+        ]
+      },
+      "stays": [{"place": "kulm", "years": "1858", "text": "David’s birth on 23 April.", "refs": [["births-1850s", "film 1884105/2, p. 304, no. 32"]]}],
+      "voyage": {
+        "id": "mosel-1878-04",
+        "text": "David and Ephrosine, both 19. In 1880 the census has David and “Frezine”, both 22.",
+        "refs": [["mosel-april", "nos. 332–333", "https://archive.org/details/passengerlistsof0412unit/page/n201/mode/1up"]]
+      },
+      "home": {"kind": "land", "patent": "14915103497012517322", "miles": 0.79},
+      "land": ["14915103497012517322"]
+    },
+    {
+      "id": "janke-senior",
+      "name": "Christoph Janke senior",
+      "dwellings": [19],
+      "people": [
+        ["Christof Jaukt", "53", "Head", "Poland"],
+        ["Maria Jaukt", "49", "Wife", "Wurtemburg"],
+        ["Frederick Jaukt", "14", "Son", "Russia"],
+        ["Godfried Jaukt", "11", "Son", "Russia"]
+      ],
+      "census": [["census", "p. 3, lines 18–21", "https://archive.org/details/10thcensus0112unit/page/n738/mode/1up"]],
+      "occupation": "Farmer",
+      "also": ["Jaukt", "Yanke"],
+      "near": {
+        "grade": "none",
+        "why": "The family’s children were registered at Plotzk from 1852 to 1869. No village shared with the Isaaks has been found.",
+        "refs": [["births-1850s", "film 1883189/1, p. 219, no. 6"]]
+      },
+      "stays": [
+        {
+          "place": "plotzk",
+          "years": "1852–1869",
+          "text": "Children of Christoph Janke and Maria Schlechter.",
+          "refs": [["births-1850s", "film 1883185/1, p. 215, no. 2"], ["births-1850s", "film 1883189/1, p. 219, no. 6"]]
+        }
+      ],
+      "voyage": {"text": "No passenger list has been matched to this household.", "refs": []},
+      "home": {"kind": "land", "patent": "1739853713182926054", "miles": 0.56},
+      "land": ["15331996308193899339", "1739853713182926054"],
+      "landNote": "The 1989 county atlas gives these tracts to Christoph senior and the others to his son.",
+      "note": "The census has *Jaukt*.",
+      "landRefs": [["atlas", "sections 26, 34 and 35"]]
+    },
+    {
+      "id": "janke-junior",
+      "name": "Christoph Janke junior",
+      "dwellings": [20],
+      "people": [["Christof Jaukt", "27", "Head", "Russia"], ["Eystana Jaukt", "23", "Wife", "Russia"], ["Christiana Jaukt", "2", "Daughter", "Russia"]],
+      "census": [["census", "p. 3, lines 22–24", "https://archive.org/details/10thcensus0112unit/page/n738/mode/1up"]],
+      "occupation": "Farmer",
+      "also": ["Jaukt"],
+      "near": {
+        "grade": "none",
+        "why": "Christoph was born at Plotzk in 1853 and married Justina Janke in 1875. No village shared with the Isaaks has been found.",
+        "refs": [["births-1850s", "film 1883189/1, p. 219, no. 6"], ["marriages-1870s", "film 1884121/3, p. 277, no. 3"]]
+      },
+      "stays": [
+        {
+          "place": "plotzk",
+          "years": "1853–1875",
+          "text": "Christoph’s birth on 25 April 1853 and marriage on 12 January 1875.",
+          "refs": [["births-1850s", "film 1883189/1, p. 219, no. 6"], ["marriages-1870s", "film 1884121/3, p. 277, no. 3"]]
+        }
+      ],
+      "voyage": {"text": "No passenger list has been matched to this household.", "refs": []},
+      "home": {"kind": "land", "patent": "14973105598445958668", "miles": 1.24},
+      "land": ["218940922496511060", "14973105598445958668"],
+      "landNote": "The 1989 county atlas gives these tracts to Christoph junior and the others to his father.",
+      "note": "The census has *Jaukt*.",
+      "landRefs": [["atlas", "sections 26, 34 and 35"]]
+    },
+    {
+      "id": "isaak-august",
+      "name": "August Isaak",
+      "dwellings": [21],
+      "people": [
+        ["August Isaack", "40", "Head", "Russia"],
+        ["Louisa Isaack", "42", "Wife", "Russia"],
+        ["John Isaack", "16", "Son", "Russia"],
+        ["Wilhelm Isaack", "15", "Son", "Russia"],
+        ["Gothelf Isaack", "5", "Son", "Russia"],
+        ["Nathaniel Isaack", "7/12", "Son", "Dakota Territory"]
+      ],
+      "census": [["census", "p. 3, lines 25–30", "https://archive.org/details/10thcensus0112unit/page/n738/mode/1up"]],
+      "occupation": "Farmer",
+      "also": ["Isaack", "Isaac"],
+      "isaak": true,
+      "stays": [
+        {
+          "place": "kulm",
+          "years": "1839–1859",
+          "text": "August’s birth, his marriage to Louise Wittchen in 1858 and their first child.",
+          "refs": [["kulm-parish", "August Isaak, 20 August 1839, film 1766535/2, p. 265"], ["marriages-1850s", "film 1884105/2, p. 317, no. 81"]]
+        },
+        {
+          "place": "josephsdorf",
+          "years": "1861–1863",
+          "text": "Children registered in 1861 and 1863, and two deaths in 1862.",
+          "refs": [["births-1860s", "film 1884094/2, p. 55, no. 22"], ["births-1860s", "film 1884099/3, p. 369, no. 17"]]
+        },
+        {
+          "place": "mannsburg",
+          "years": "1863–1867",
+          "text": "House 45. His son Gottlieb was registered here on 4 June 1867.",
+          "refs": [["mannsburg", "the 74 tenants by house number, p. 3"], ["births-1860s", "film 1884091/3, p. 172, no. 25"]]
+        }
+      ],
+      "voyage": {
+        "id": "mosel-1878-11",
+        "text": "August, 39, and Louise, 40, with six sons. They landed almost seven months after Gottlieb.",
+        "refs": [["mosel-november", "nos. 294–301", "https://archive.org/details/passengerlistsof0415unit/page/n869/mode/1up"], ["crossing", ""]]
+      },
+      "home": {"kind": "land", "patent": "9499577179069922023"},
+      "land": ["9499577179069922023", "8522543980437807516"],
+      "note": "Very probably Gottlieb’s younger brother.",
+      "landRefs": [["homesteads", ""]]
+    },
+    {
+      "id": "isaak-gottlieb",
+      "name": "Gottlieb Isaak",
+      "dwellings": [22],
+      "people": [
+        ["Gotlieb Isaack", "45", "Head", "Russia"],
+        ["Louisa Isaack", "42", "Wife", "Russia"],
+        ["Jacob Isaack", "21", "Son", "Russia"],
+        ["Dauphet Isaack", "20", "Son", "Russia"],
+        ["Daniel Isaack", "18", "Son", "Russia"],
+        ["Solomon Isaack", "15", "Son", "Russia"],
+        ["Wilhelmina Isaack", "13", "Daughter", "Russia"],
+        ["Magdalene Isaack", "10", "Daughter", "Russia"],
+        ["Amelia Isaack", "8", "Daughter", "Russia"],
+        ["Antonia Isaack", "4", "Daughter", "Russia"],
+        ["Emanuel Isaack", "1/12", "Son", "Dakota Territory"]
+      ],
+      "census": [["census", "p. 3, lines 31–41", "https://archive.org/details/10thcensus0112unit/page/n738/mode/1up"]],
+      "occupation": "Farmer",
+      "also": ["Isaack", "Isaac"],
+      "isaak": true,
+      "stays": [
+        {
+          "place": "kulm",
+          "years": "1834 to about 1860",
+          "text": "Gottlieb’s birth on the family farm, no. 93, and his first children with Louise Schulz.",
+          "refs": [
+            ["kulm-farms", "nos. 80–108, p. 83"],
+            ["kulm-parish", "Gottlieb Isaak, 24 October 1834, film 1766535/2, p. 249"],
+            ["births-1860s", "film 1884080/1, p. 358, no. 34"]
+          ]
+        },
+        {
+          "place": "sofiental",
+          "years": "About 1860 to 1878",
+          "text": "Children registered from Daniel in 1862 to Antonia in 1876.",
+          "refs": [["births-1860s", "film 1884095/3, p. 207, no. 5"], ["births-1870s", "film 1884070/1, p. 847, no. 8"]]
+        }
+      ],
+      "voyage": {
+        "id": "mosel-1878-04",
+        "text": "Gottlieb, 43, and Louise, 40, with nine children.",
+        "refs": [["mosel-april", "nos. 235–245", "https://archive.org/details/passengerlistsof0412unit/page/n199/mode/1up"], ["crossing", ""]]
+      },
+      "home": {"kind": "land", "patent": "1657931066370212501"},
+      "land": ["1657931066370212501"],
+      "landNote": "His son David received the tract that interlocks with this one. David was 20 and living at home in 1880.",
+      "landRefs": [["homesteads", ""]]
+    },
+    {
+      "id": "schulz-wilhelm",
+      "name": "Wilhelm Schulz",
+      "dwellings": [23, 24],
+      "people": [
+        ["William Schultz", "43", "Head", "Russia"],
+        ["Susan Schultz", "40", "Wife", "Russia"],
+        ["Frederick Schultz", "20", "Son", "Russia"],
+        ["Daniel Schultz", "18", "Son", "Russia"],
+        ["Simon Schultz", "16", "Son", "Russia"],
+        ["Lydia Schultz", "14", "Daughter", "Russia"],
+        ["Wilhelmina Schultz", "12", "Daughter", "Russia"],
+        ["Solomon Schultz", "8", "Son", "Russia"],
+        ["Louis Schultz", "6", "Son", "Russia"],
+        ["Christian Schultz", "3", "Son", "Russia"],
+        ["Maria Schultz", "6/12", "Daughter", "Dakota Territory"],
+        ["John Schultz", "81", "Father", "Poland"],
+        ["Christiana Schultz", "75", "Mother", "Poland"]
+      ],
+      "census": [
+        ["census", "p. 3, lines 43–50", "https://archive.org/details/10thcensus0112unit/page/n738/mode/1up"],
+        ["census", "p. 4, lines 1–5", "https://archive.org/details/10thcensus0112unit/page/n739/mode/1up"]
+      ],
+      "occupation": "Farmer",
+      "also": ["Schultz"],
+      "near": {
+        "grade": "probable",
+        "why": "Wilhelm was born at Kulm in 1834 to Johann Schulz and Christina Winter, very probably the parents of Louise Isaak. The two families were at Kulm together until about 1860. His parents, Johann and Christine, lived with him in Dakota.",
+        "refs": [
+          ["kulm-parish", "Wilhelm Schulz, 21 April 1834, film 1766535/2, p. 247"],
+          ["kulm-parish", "Louise Schulz, 25 February 1838, film 1766535/2, p. 261"],
+          ["louise", ""]
+        ]
+      },
+      "stays": [
+        {
+          "place": "kulm",
+          "years": "1834–1877",
+          "text": "Wilhelm’s birth, his marriage to Susanne Henke in 1858 and children up to Christian, 3 July 1877.",
+          "refs": [
+            ["kulm-parish", "Wilhelm Schulz, 21 April 1834, film 1766535/2, p. 247"],
+            ["marriages-1850s", "film 1884105/2, p. 318, no. 91"],
+            ["births-1870s", "film 1895622/1, p. 287, no. 30"]
+          ]
+        }
+      ],
+      "voyage": {
+        "id": "mosel-1878-04",
+        "text": "Wilhelm, 44, Susanne, eight children and his parents Johann, 78, and Christine, 73. The Isaaks are fifteen lines below.",
+        "refs": [["mosel-april", "nos. 209–220", "https://archive.org/details/passengerlistsof0412unit/page/n199/mode/1up"]]
+      },
+      "home": {"kind": "land", "patent": "3697218151823612354", "miles": 0.25},
+      "land": ["3697218151823612354"],
+      "maybeLand": ["13422142275090057038"],
+      "landNote": "The strip to the north went to the heirs of a Johana or Johann Schulz, possibly Wilhelm’s father.",
+      "note": "The census gives the top of page 4 a new dwelling number, 24. The people there are Wilhelm’s three youngest children and his parents, so this map counts one household."
+    },
+    {
+      "id": "reimann-daniel",
+      "name": "Daniel Reimann",
+      "dwellings": [25],
+      "people": [
+        ["Daniel Rheinman", "24", "Head", "Russia"],
+        ["Gotlieb Rheinman", "53", "Father", "Russia"],
+        ["Doredea Rheinman", "48", "Mother", "Russia"],
+        ["Wilhelm Rheinman", "17", "Brother", "Russia"],
+        ["Pauline Rheinman", "13", "Sister", "Russia"],
+        ["Dauphet Rheinman", "5", "Nephew", "Russia"],
+        ["Emanuel Rheinman", "3", "Nephew", "Russia"]
+      ],
+      "census": [["census", "p. 4, lines 7–13", "https://archive.org/details/10thcensus0112unit/page/n739/mode/1up"]],
+      "occupation": "Farmer",
+      "also": ["Rheinman", "Riemann"],
+      "near": {
+        "grade": "none",
+        "why": "The family’s children were registered at Plotzk from 1850 to 1870. No village shared with the Isaaks has been found. Dorothea was born Wittchen, like August Isaak’s wife, but no link between the two women is known.",
+        "refs": [["births-1860s", "film 1884091/3, p. 287, no. 9"]]
+      },
+      "stays": [
+        {
+          "place": "plotzk",
+          "years": "1850–1870",
+          "text": "Children of Gottlieb Reimann and Dorothea Wittchen, including Wilhelm in 1864 and Pauline in 1867.",
+          "refs": [["births-1860s", "film 1884124/2, p. 340, no. 9"], ["births-1860s", "film 1884091/3, p. 287, no. 9"]]
+        }
+      ],
+      "voyage": {"text": "No passenger list has been matched to this household.", "refs": []},
+      "home": {"kind": "land", "patent": "1258483462603447372", "miles": 1.49},
+      "land": ["1258483462603447372", "3164684170899754068", "5005249522134681682"],
+      "landNote": "The second tract went to Gottlieb and Dorothea, Daniel’s parents, the third to Gottlieb."
+    },
+    {
+      "id": "reimann-andreas",
+      "name": "Andreas Reimann",
+      "dwellings": [26],
+      "people": [
+        ["Andrus Rheinman", "32", "Head", "Russia"],
+        ["Catharine Rheinman", "27", "Wife", "Russia"],
+        ["Andrus Rheinman", "12", "Son", "Russia"],
+        ["Henreich Rheinman", "4", "Son", "Russia"],
+        ["Frederick Rheinman", "1", "Son", "Dakota Territory"]
+      ],
+      "census": [["census", "p. 4, lines 15–19", "https://archive.org/details/10thcensus0112unit/page/n739/mode/1up"]],
+      "occupation": "Farmer",
+      "also": ["Rheinman", "Riemann"],
+      "near": {
+        "grade": "none",
+        "why": "The family’s children were registered at Plotzk into 1878. No village shared with the Isaaks has been found.",
+        "refs": [["births-1870s", "film 1884070/1, p. 235, no. 19"]]
+      },
+      "stays": [
+        {
+          "place": "plotzk",
+          "years": "1874–1878",
+          "text": "Children of Andreas Reimann and Katharina Hehn.",
+          "refs": [["births-1870s", "film 1884120/1, p. 197, no. 23"], ["births-1870s", "film 1884070/1, p. 235, no. 19"]]
+        }
+      ],
+      "voyage": {
+        "text": "The passenger list hasn’t been found. A son Johann was born at Plotzk on 22 June 1878 and Andreas filed his first papers here on 8 February 1879, so the family crossed after the April *Mosel*.",
+        "refs": [["births-1870s", "film 1895623/2, p. 262, no. 11"], ["first-papers", "location 345, p. 23"]]
+      },
+      "home": {"kind": "land", "patent": "17875263531569745839", "miles": 1.74},
+      "land": ["17875263531569745839"]
+    },
+    {
+      "id": "bremaer",
+      "name": "John Bremaer",
+      "dwellings": [27],
+      "people": [["John [Bremaer?]", "21", "Head", "Russia"], ["Maria [Bremaer?]", "20", "Wife", "Russia"]],
+      "census": [["census", "p. 4, lines 21–22", "https://archive.org/details/10thcensus0112unit/page/n739/mode/1up"]],
+      "occupation": "Farmer",
+      "also": ["Bremer", "Brehmer"],
+      "near": {"grade": "unknown", "why": "The surname is hard to read, and no parish record or land patent has been matched to this couple.", "refs": []},
+      "voyage": {"text": "No passenger list has been matched to this household.", "refs": []},
+      "home": {"kind": "unknown"}
+    },
+    {
+      "id": "jones",
+      "name": "F. A. Jones",
+      "dwellings": [28],
+      "people": [["F. A. Jones", "30", "Head", "Ohio"]],
+      "census": [["census", "p. 4, line 24", "https://archive.org/details/10thcensus0112unit/page/n739/mode/1up"]],
+      "occupation": "Farmer",
+      "home": {"kind": "unknown"}
+    },
+    {
+      "id": "brost",
+      "name": "Christian Brost",
+      "dwellings": [29],
+      "people": [
+        ["Christian Brost", "23", "Head", "Russia"],
+        ["Wilhelmina Brost", "21", "Wife", "Russia"],
+        ["Christiana Brost", "1", "Daughter", "Dakota Territory"]
+      ],
+      "census": [["census", "p. 4, lines 25–27", "https://archive.org/details/10thcensus0112unit/page/n739/mode/1up"]],
+      "occupation": "Farmer",
+      "also": ["Brosz", "Radke"],
+      "near": {
+        "grade": "none",
+        "why": "Christian grew up at Neu-Posttal, about 8 miles from the Isaaks at Sofiental. That is too far to count as a neighbor. His wife Wilhelmina came from Kulm. She was August Radke’s daughter, so she was very probably Louise Isaak’s niece.",
+        "refs": [
+          ["births-1850s", "film 1884101/1, p. 245, no. 23"],
+          ["posttal", "head count, 13 August 1875, no. 1"],
+          ["sd-births", "Maria, 11 February 1882, to Christian Brost and Wilhelmina Radka"]
+        ]
+      },
+      "stays": [
+        {
+          "place": "dennewitz",
+          "years": "1856",
+          "text": "Christian’s birth on 23 August.",
+          "refs": [["births-1850s", "film 1884101/1, p. 245, no. 23"]]
+        },
+        {
+          "place": "neu-posttal",
+          "years": "1869–1878",
+          "text": "His brothers August and Karl were registered here, and the head count of 1875 fits his mother’s household.",
+          "refs": [["births-1860s", "film 1884111/1, p. 634, no. 29"], ["posttal", "head count, 13 August 1875, no. 1"]]
+        }
+      ],
+      "voyage": {
+        "id": "mosel-1878-04",
+        "text": "Christian, 21, sailed with his mother Elisabeth, no. 280. Wilhelmine Radke, 19, sailed with her parents.",
+        "refs": [["mosel-april", "nos. 274, 281", "https://archive.org/details/passengerlistsof0412unit/page/n200/mode/1up"]]
+      },
+      "home": {"kind": "land", "patent": "12381697098350577767", "miles": 0.35},
+      "land": ["12381697098350577767"]
+    },
+    {
+      "id": "radke",
+      "name": "August Radke",
+      "dwellings": [30],
+      "people": [
+        ["August Radke", "57", "Head", "Russia"],
+        ["Frederica Radke", "55", "Wife", "Russia"],
+        ["Simon Radke", "20", "Son", "Russia"],
+        ["Martha Radke", "5", "Daughter", "Russia"]
+      ],
+      "census": [["census", "p. 4, lines 28–31", "https://archive.org/details/10thcensus0112unit/page/n739/mode/1up"]],
+      "occupation": "Farmer",
+      "also": ["Ratke"],
+      "near": {
+        "grade": "probable",
+        "why": "August’s wife was Friederike Schulz, very probably Louise Isaak’s sister. The two couples married in 1854 and lived at Kulm until the Isaaks left about 1860. By 1875 the Radkes were at Neu-Posttal, about 8 miles from the Isaaks.",
+        "refs": [
+          ["marriages-1850s", "film 1883189/2, p. 498, no. 4"],
+          ["kulm-parish", "Friederike Schulz, 7 March 1836, film 1766535/2, p. 254"],
+          ["louise", ""]
+        ]
+      },
+      "stays": [
+        {
+          "place": "kulm",
+          "years": "1854–1869",
+          "text": "Marriage to Friederike Schulz on 22 January 1854. Children registered until 1869.",
+          "refs": [["marriages-1850s", "film 1883189/2, p. 498, no. 4"], ["births-1860s", "film 1884110/3, p. 357, no. 9"]]
+        },
+        {
+          "place": "neu-posttal",
+          "years": "1875–1878",
+          "text": "Daughter Martha’s birth and no. 32 in the head count of 1875.",
+          "refs": [["births-1870s", "film 1884064/1, p. 759, no. 10"], ["posttal", "head count, 13 August 1875, no. 32"]]
+        }
+      ],
+      "voyage": {
+        "id": "mosel-1878-04",
+        "text": "August, 45, Friederike, 42, Simon, Wilhelmine and Martha. The census makes the parents 57 and 55, but the family is the same.",
+        "refs": [["mosel-april", "nos. 271–275", "https://archive.org/details/passengerlistsof0412unit/page/n200/mode/1up"]]
+      },
+      "home": {"kind": "land", "patent": "16695116286254093211", "miles": 0.25},
+      "land": ["16695116286254093211", "3747744874720701817"]
+    },
+    {
+      "id": "leischner-johann",
+      "name": "Johann Leischner",
+      "dwellings": [31],
+      "people": [
+        ["John Leischner", "45", "Head", "Russia"],
+        ["Enestina Leischner", "39", "Wife", "Russia"],
+        ["Daniel Leischner", "21", "Son", "Russia"],
+        ["Caroline Leischner", "18", "Daughter", "Russia"],
+        ["Lydia Leischner", "16", "Daughter", "Russia"],
+        ["Sophia Leischner", "14", "Daughter", "Russia"],
+        ["Solome Leischner", "12", "Daughter", "Russia"],
+        ["Helena Leischner", "6", "Daughter", "Russia"],
+        ["John Leischner", "5", "Son", "Russia"],
+        ["Godfreid Leischner", "3", "Son", "Russia"],
+        ["Gustave Leischner", "4/12", "Son", "Dakota Territory"]
+      ],
+      "census": [["census", "p. 4, lines 33–43", "https://archive.org/details/10thcensus0112unit/page/n739/mode/1up"]],
+      "occupation": "Farmer",
+      "also": ["Leuschner"],
+      "near": {
+        "grade": "documented",
+        "why": "The Leischners held farm 92 at Kulm and the Isaaks farm 93. When Johann was baptized in 1835, Anna Louise Isaak was a sponsor. A Johann Leischner, probably his father, had been a sponsor for Gottlieb Isaak four months earlier.",
+        "refs": [
+          ["kulm-farms", "nos. 80–108, p. 83"],
+          ["kulm-parish", "Johann Leischner, 14 February 1835, film 1766535/2, p. 250"],
+          ["kulm-parish", "Gottlieb Isaak, 24 October 1834, film 1766535/2, p. 249"]
+        ]
+      },
+      "stays": [
+        {
+          "place": "kulm",
+          "years": "1835–1864",
+          "text": "Johann’s birth, his marriage to Justine Hass in 1861 and two daughters.",
+          "refs": [
+            ["kulm-parish", "Johann Leischner, 14 February 1835, film 1766535/2, p. 250"],
+            ["marriages-1860s", "film 1884094/2, p. 59, no. 32"],
+            ["births-1860s", "film 1884124/2, p. 371, no. 4"]
+          ]
+        },
+        {
+          "place": "neu-posttal",
+          "years": "1869–1878",
+          "text": "Children registered from 1869 to 1877 and no. 30 in the head count of 1875.",
+          "refs": [
+            ["births-1860s", "film 1884111/1, p. 633, no. 21"],
+            ["births-1870s", "film 1895629/1, p. 828, no. 5"],
+            ["posttal", "head count, 13 August 1875, no. 30"]
+          ]
+        }
+      ],
+      "voyage": {
+        "id": "mosel-1878-04",
+        "text": "Johann, 43, his wife and eight children.",
+        "refs": [["mosel-april", "nos. 254–263", "https://archive.org/details/passengerlistsof0412unit/page/n200/mode/1up"]]
+      },
+      "home": {"kind": "land", "patent": "6179932254703059369", "miles": 0.5},
+      "land": ["6179932254703059369", "9857208729277913198"]
+    },
+    {
+      "id": "leischner-martin",
+      "name": "Martin Leischner",
+      "dwellings": [32],
+      "people": [
+        ["Martin Leischner", "39", "Head", "Russia"],
+        ["Nathaniel Leischner", "15", "Son", "Russia"],
+        ["Gustave Leischner", "11", "Son", "Russia"],
+        ["Amelia Leischner", "6", "Daughter", "Russia"],
+        ["Emanuel Leischner", "4", "Son", "Russia"]
+      ],
+      "census": [["census", "p. 4, lines 45–49", "https://archive.org/details/10thcensus0112unit/page/n739/mode/1up"]],
+      "occupation": "Farmer",
+      "also": ["Leuschner"],
+      "near": {
+        "grade": "documented",
+        "why": "Martin was Johann’s younger brother, from farm 92 at Kulm, next to the Isaaks at 93. Karl Isaak and two Isaak women were sponsors for his brothers and sister. His wife was Maria Schulz, very probably Louise Isaak’s sister.",
+        "refs": [
+          ["kulm-farms", "nos. 80–108, p. 83"],
+          ["kulm-parish", "Martin Leischner, 2 November 1840, film 1766535/2, p. 270"],
+          ["kulm-parish", "Daniel Leischner, 24 June 1843, film 1766535/2, p. 279"],
+          ["louise", ""]
+        ]
+      },
+      "stays": [
+        {
+          "place": "kulm",
+          "years": "1840–1863",
+          "text": "Martin’s birth and his marriage to Maria Schulz on 4 February 1863.",
+          "refs": [["kulm-parish", "Martin Leischner, 2 November 1840, film 1766535/2, p. 270"], ["marriages-1860s", "film 1884099/3, p. 372, no. 6"]]
+        },
+        {
+          "place": "neu-posttal",
+          "years": "1864–1878",
+          "text": "Founding tenant no. 2, and no. 29 in the head count of 1875.",
+          "refs": [["posttal", "founders, no. 2, and head count, no. 29"], ["births-1870s", "film 1895629/1, p. 831, no. 23"]]
+        }
+      ],
+      "voyage": {
+        "id": "mosel-1878-04",
+        "text": "Martin, 37, Maria, 34, and five children. Martin was a widower by June 1880.",
+        "refs": [["mosel-april", "nos. 264–270", "https://archive.org/details/passengerlistsof0412unit/page/n200/mode/1up"]]
+      },
+      "home": {"kind": "land", "patent": "2453397783908096730", "miles": 0.99},
+      "land": ["2453397783908096730", "13334744976579235146"]
+    },
+    {
+      "id": "schulz-simon",
+      "name": "Simon Schulz",
+      "dwellings": [147],
+      "people": [
+        ["Simon Schultz", "34", "Head", "Russia"],
+        ["Caroline Schultz", "30", "Wife", "Russia"],
+        ["Wilhelmina Schultz", "13", "Daughter", "Russia"],
+        ["Magdaline Schultz", "10", "Daughter", "Russia"],
+        ["Amelia Schultz", "8", "Daughter", "Russia"],
+        ["Maria Schultz", "6", "Daughter", "Russia"],
+        ["Augusta Schultz", "4", "Daughter", "Russia"],
+        ["John Schultz", "2", "Son", "Dakota Territory"],
+        ["Rubert Schultz", "1/12", "Son", "Dakota Territory"]
+      ],
+      "census": [["census", "p. 21, lines 1–9", "https://archive.org/details/10thcensus0112unit/page/n756/mode/1up"]],
+      "occupation": "Farmer",
+      "also": ["Schultz"],
+      "near": {
+        "grade": "probable",
+        "why": "Simon’s family lived at Sofiental, the Isaaks’ village of 42 houses. His daughter Augusta and Antonia Isaak are nos. 1 and 8 on the same page of the 1876 birth register. He was very probably Louise Isaak’s youngest brother.",
+        "refs": [["births-1870s", "film 1884070/1, p. 847, nos. 1 and 8"], ["sofiental-houses", "no. 1118"], ["louise", ""]]
+      },
+      "stays": [
+        {
+          "place": "kulm",
+          "years": "1846–1866",
+          "text": "Simon’s birth and his marriage to Karoline Gross on 16 December 1866.",
+          "refs": [["births-1840s", "film 1882638/1, p. 28, no. 32"], ["louise", ""]]
+        },
+        {"place": "neu-posttal", "years": "1869", "text": "Daughter Magdalena’s birth.", "refs": [["births-1860s", "film 1884111/1, p. 633, no. 18"]]},
+        {
+          "place": "sofiental",
+          "years": "1874–1877",
+          "text": "Children registered on 2 May 1874 and 1 January 1876.",
+          "refs": [["births-1870s", "film 1884120/1, p. 800, no. 12"], ["births-1870s", "film 1884070/1, p. 847, no. 1"]]
+        }
+      ],
+      "voyage": {
+        "id": "vaderland-1877-05",
+        "text": "Simon, Karoline and five children crossed on the *Vaderland* in May 1877, eleven months before the Isaaks.",
+        "refs": [["vaderland", "nos. 159–165", "https://archive.org/details/passengerlistsof0408unit/page/n643/mode/1up"]]
+      },
+      "home": {"kind": "land", "patent": "6335329796644960705", "miles": 0.99},
+      "land": ["6335329796644960705", "17053415640223398558"]
+    },
+    {
+      "id": "hays",
+      "name": "Orrin Hays",
+      "dwellings": [148],
+      "people": [
+        ["Orrin Hays", "35", "Head", "Illinois"],
+        ["Sarah Hays", "31", "Wife", "Pennsylvania"],
+        ["Ebon Hays", "14", "Son", "Wisconsin"],
+        ["Ida Hays", "9", "Daughter", "Wisconsin"],
+        ["Anna Hays", "4", "Daughter", "Dakota Territory"],
+        ["Orrin Hays", "9/12", "Son", "Dakota Territory"]
+      ],
+      "census": [["census", "p. 21, lines 10–15", "https://archive.org/details/10thcensus0112unit/page/n756/mode/1up"]],
+      "occupation": "Farmer",
+      "also": ["Hayes"],
+      "home": {"kind": "land", "patent": "14892947469452402058"},
+      "land": ["14892947469452402058"]
+    },
+    {
+      "id": "bender",
+      "name": "Matthew Bender",
+      "dwellings": [149],
+      "people": [
+        ["Matthew Bender", "57", "Head", "New York"],
+        ["Mary J. Bender", "41", "Wife", "New York"],
+        ["Minnie Bender", "13", "Daughter", "Wisconsin"],
+        ["Maggie Bender", "8", "Daughter", "Wisconsin"],
+        ["Frank Bender", "3", "Son", "Iowa"],
+        ["Johanna Togel", "21", "", "Russia"]
+      ],
+      "census": [["census", "p. 21, lines 16–21", "https://archive.org/details/10thcensus0112unit/page/n756/mode/1up"]],
+      "occupation": "Farmer",
+      "also": ["Tögel"],
+      "home": {"kind": "land", "patent": "9193407753907021702"},
+      "land": ["9193407753907021702"],
+      "note": "Johanna Togel, 21, a homesteader born in Russia, lived with the Benders. No parish record or patent has been found for her."
+    },
+    {
+      "id": "smith",
+      "name": "Levi Smith",
+      "dwellings": [150],
+      "people": [
+        ["Levi Smith", "46", "Head", "New York"],
+        ["Sarah Ann Smith", "44", "Wife", "Ohio"],
+        ["Abraham Smith", "17", "Son", "Wisconsin"],
+        ["Sarah Ann Smith", "14", "Daughter", "Wisconsin"],
+        ["Jane Smith", "11", "Daughter", "Wisconsin"],
+        ["James Smith", "4", "Son", "Wisconsin"],
+        ["Eva Smith", "1", "Daughter", "Wisconsin"]
+      ],
+      "census": [["census", "p. 21, lines 22–28", "https://archive.org/details/10thcensus0112unit/page/n756/mode/1up"]],
+      "occupation": "Farmer",
+      "home": {"kind": "unknown"}
+    },
+    {
+      "id": "powers",
+      "name": "Ebenezer Powers",
+      "dwellings": [151],
+      "people": [["Ebenezer Powers", "61", "Head", "Connecticut"], ["Jerusha Powers", "63", "Wife", "Connecticut"]],
+      "census": [["census", "p. 21, lines 30–31", "https://archive.org/details/10thcensus0112unit/page/n756/mode/1up"]],
+      "occupation": "Farmer",
+      "home": {"kind": "land", "patent": "279185515986157944"},
+      "land": ["279185515986157944", "17807412719582394441"]
+    },
+    {
+      "id": "mowry",
+      "name": "H. T. Mowry",
+      "dwellings": [152],
+      "people": [
+        ["H. T. Mowry", "35", "Head", "Pennsylvania"],
+        ["Lydia Mowry", "30", "Wife", "Illinois"],
+        ["Susan E. Mowry", "11", "Daughter", "Illinois"],
+        ["Albert T. Mowry", "9", "Son", "Dakota Territory"],
+        ["Lydia Mowry", "7", "Daughter", "Dakota Territory"],
+        ["Lester Mowry", "2", "Son", "Dakota Territory"]
+      ],
+      "census": [["census", "p. 21, lines 33–38", "https://archive.org/details/10thcensus0112unit/page/n756/mode/1up"]],
+      "occupation": "Farmer",
+      "home": {"kind": "land", "patent": "12964511119697377550"},
+      "land": ["12964511119697377550"]
+    },
+    {
+      "id": "dunwoody",
+      "name": "John Dunwoody",
+      "dwellings": [153],
+      "people": [
+        ["John Dunwoody", "28", "Head", "Ohio"],
+        ["Ella Dunwoody", "24", "Wife", "Iowa"],
+        ["James Dunwoody", "4", "Son", "Iowa"],
+        ["Orville Dunwoody", "2", "Son", "Iowa"],
+        ["Alice Dunwoody", "9/12", "Daughter", "Dakota Territory"]
+      ],
+      "census": [["census", "p. 21, lines 40–44", "https://archive.org/details/10thcensus0112unit/page/n756/mode/1up"]],
+      "occupation": "Homesteader",
+      "home": {"kind": "land", "patent": "11369731053342273564"},
+      "land": ["11369731053342273564"]
+    },
+    {
+      "id": "kelly-quincy",
+      "name": "Quincy Kelly",
+      "dwellings": [154],
+      "people": [
+        ["Quincy Kelly", "27", "Head", "Ohio"],
+        ["Eva Kelly", "20", "Wife", "Ohio"],
+        ["Charles Kelly", "3", "Son", "Iowa"],
+        ["Adella Kelly", "1", "Daughter", "Dakota Territory"],
+        ["Lydilla Kelly", "1", "Daughter", "Dakota Territory"]
+      ],
+      "census": [["census", "p. 21, lines 46–50", "https://archive.org/details/10thcensus0112unit/page/n756/mode/1up"]],
+      "occupation": "Farmer",
+      "home": {"kind": "land", "patent": "12534084641689931012"},
+      "land": ["12534084641689931012"]
+    },
+    {
+      "id": "kelly-thomas",
+      "name": "Thomas Kelly",
+      "dwellings": [155],
+      "people": [
+        ["Thomas Kelly", "50", "Head", "Ohio"],
+        ["Scelinda Kelly", "34", "2nd wife", "Ohio"],
+        ["Emma Kelly", "21", "Daughter, 1st wife", "Iowa"],
+        ["Josephine Kelly", "19", "Daughter, 1st wife", "Iowa"],
+        ["Ada Kelly", "14", "Daughter, 2nd wife", "Iowa"],
+        ["Bruce Kelly", "12", "Son, 2nd wife", ""],
+        ["Thomas Kelly", "9", "Son, 2nd wife", "Ohio"],
+        ["Neva Kelly", "6", "Daughter", "Ohio"],
+        ["Bertha Kelly", "3", "Daughter", "Ohio"],
+        ["Amber Kelly", "4/12", "Son", "Dakota Territory"],
+        ["James Kelly", "74", "Father", "Ohio"]
+      ],
+      "census": [["census", "p. 22, lines 1–11", "https://archive.org/details/10thcensus0112unit/page/n757/mode/1up"]],
+      "occupation": "Farmer",
+      "home": {"kind": "land", "patent": "10131832565471063790"},
+      "land": ["10131832565471063790", "469207759252055461"]
+    },
+    {
+      "id": "scarritt",
+      "name": "George Scarritt",
+      "dwellings": [156],
+      "people": [
+        ["George Scarritt", "49", "Head", "New York"],
+        ["Harritt Scarritt", "32", "Wife", "New York"],
+        ["Viva M. Scarritt", "11", "Daughter", "New York"],
+        ["Nelson J. Scarritt", "7", "Son", "New York"]
+      ],
+      "census": [["census", "p. 22, lines 13–16", "https://archive.org/details/10thcensus0112unit/page/n757/mode/1up"]],
+      "occupation": "Farmer",
+      "home": {"kind": "land", "patent": "5210534896053020715"},
+      "land": ["5210534896053020715"]
+    },
+    {
+      "id": "stickney",
+      "name": "Homer Stickney",
+      "dwellings": [157],
+      "people": [
+        ["Homer Stickney", "29", "Head", "New York"],
+        ["Ella Stickney", "27", "Wife", "New York"],
+        ["Flora B. Stickney", "4", "", "New York"],
+        ["John Elsbree", "21", "Boarder", "New York"]
+      ],
+      "census": [["census", "p. 22, lines 18–21", "https://archive.org/details/10thcensus0112unit/page/n757/mode/1up"]],
+      "occupation": "Farmer",
+      "home": {"kind": "land", "patent": "5917140982644619699"},
+      "land": ["5917140982644619699", "13741747781672544748"]
+    },
+    {
+      "id": "steele",
+      "name": "John Steele",
+      "dwellings": [158],
+      "people": [
+        ["John Steele", "36", "Head", "Scotland"],
+        ["Agnes Steele", "34", "Wife", "Scotland"],
+        ["Euphenrita Steele", "11", "Daughter", "Scotland"],
+        ["Agnes Steele", "9", "Daughter", "Scotland"],
+        ["Jessie Steele", "7", "Daughter", "Pennsylvania"],
+        ["Arthur Steele", "3", "Son", "Pennsylvania"]
+      ],
+      "census": [["census", "p. 22, lines 22–27", "https://archive.org/details/10thcensus0112unit/page/n757/mode/1up"]],
+      "occupation": "Carpenter Working For R. R. G.",
+      "home": {"kind": "land", "patent": "7740280438855350000"},
+      "land": ["7740280438855350000"]
+    },
+    {
+      "id": "nicholson",
+      "name": "Michael Nicholson",
+      "dwellings": [159],
+      "people": [
+        ["Michael Nicholson", "56", "his wife not [yet arrived?] from Iowa", "Ireland"],
+        ["Hanora Nicholson", "13", "Daughter", "Iowa"],
+        ["Michael Nicholson", "9", "Son", "Iowa"]
+      ],
+      "census": [["census", "p. 22, lines 29–31", "https://archive.org/details/10thcensus0112unit/page/n757/mode/1up"]],
+      "occupation": "Farmer",
+      "home": {"kind": "land", "patent": "12549684252476629162"},
+      "land": ["12549684252476629162", "12028623387212619350"]
+    },
+    {
+      "id": "stainbrook",
+      "name": "John Stainbrook",
+      "dwellings": [160],
+      "people": [
+        ["John Stainbrook", "36", "Head", "Pennsylvania"],
+        ["Jane Stainbrook", "27", "2nd wife", "Wisconsin"],
+        ["Johanna Stainbrook", "16", "Daughter, 1st wife", "Wisconsin"],
+        ["Frank H. Stainbrook", "14", "Son, 1st wife", "Wisconsin"],
+        ["Alice Stainbrook", "8", "Daughter, 2nd wife", "Wisconsin"],
+        ["Emma Stainbrook", "6", "Daughter", "Wisconsin"],
+        ["Carrie Stainbrook", "4", "Daughter", "Wisconsin"],
+        ["Edward Stainbrook", "2", "Son", "Wisconsin"]
+      ],
+      "census": [["census", "p. 22, lines 33–40", "https://archive.org/details/10thcensus0112unit/page/n757/mode/1up"]],
+      "occupation": "Farmer",
+      "home": {"kind": "land", "patent": "1700705902623639381"},
+      "land": ["1700705902623639381"]
+    },
+    {
+      "id": "dings",
+      "name": "Edwin Dings",
+      "dwellings": [161],
+      "people": [["Edwin Dinge", "28", "Head", "New York"], ["Anna Dinge", "27", "Wife", "New York"], ["William Dinge", "5", "Son", "New York"]],
+      "census": [["census", "p. 22, lines 42–44", "https://archive.org/details/10thcensus0112unit/page/n757/mode/1up"]],
+      "occupation": "Farmer",
+      "also": ["Dinge"],
+      "home": {"kind": "land", "patent": "12068860112630008795"},
+      "land": ["12068860112630008795"]
+    },
+    {
+      "id": "wulfing",
+      "name": "William Wulfing",
+      "dwellings": [162],
+      "people": [
+        ["William Weelfung", "35", "Head", "Prussia"],
+        ["Ellen Weelfung", "25", "Wife", "Wisconsin"],
+        ["Guy Weelfung", "8", "Son", "Wisconsin"],
+        ["Helena Weelfung", "6", "Daughter", "Wisconsin"],
+        ["Dora Weelfung", "4", "Daughter", "Dakota Territory"],
+        ["Estella Weelfung", "8/12", "Daughter", "Dakota Territory"]
+      ],
+      "census": [["census", "p. 22, lines 45–50", "https://archive.org/details/10thcensus0112unit/page/n757/mode/1up"]],
+      "occupation": "Farmer",
+      "also": ["Weelfung"],
+      "home": {"kind": "land", "patent": "3490195053005275251"},
+      "land": ["3490195053005275251"],
+      "note": "Wulfing was born in Prussia, not Bessarabia."
+    },
+    {
+      "id": "barker",
+      "name": "Joseph Barker",
+      "dwellings": [163],
+      "people": [
+        ["Joseph Barker", "73", "Head", "England"],
+        ["Delila Barker", "63", "Wife", "New York"],
+        ["Etta Smith", "24", "Daughter", "New York"],
+        ["Parmeutes Watts", "64", "Lives around among the brethren", "England"]
+      ],
+      "census": [["census", "p. 23, lines 1–5", "https://archive.org/details/10thcensus0112unit/page/n758/mode/1up"]],
+      "occupation": "Farmer",
+      "home": {"kind": "land", "patent": "609902250721347762"},
+      "land": ["609902250721347762", "3157749303188128732"],
+      "note": "The second tract went to Etta Smith, 24, who was living here in 1880."
+    },
+    {
+      "id": "whaling",
+      "name": "Orville Whaling",
+      "dwellings": [164],
+      "people": [
+        ["Orville Whaling", "51", "Head", "Connecticut"],
+        ["Eliza M. Whaling", "48", "Wife", "Kentucky"],
+        ["Isaac Whaling", "20", "Son", "Iowa"],
+        ["Harriett Whaling", "16", "Daughter", "Iowa"],
+        ["Mary M. Whaling", "13", "Daughter", "Iowa"]
+      ],
+      "census": [["census", "p. 23, lines 7–11", "https://archive.org/details/10thcensus0112unit/page/n758/mode/1up"]],
+      "occupation": "Blacksmith",
+      "home": {"kind": "land", "patent": "3782188185305155456"},
+      "land": ["3782188185305155456", "5727499485434115703"]
+    },
+    {
+      "id": "janes",
+      "name": "George E. Janes",
+      "dwellings": [165],
+      "people": [
+        ["George E. James", "46", "Head", "New York"],
+        ["March James", "34", "Wife", "New York"],
+        ["George E. James", "17", "Son", "New York"],
+        ["Arsa P. James", "13", "Son", "New York"],
+        ["Mary A. James", "9", "Daughter", "New York"],
+        ["Perley James", "6/12", "Son", "Dakota Territory"]
+      ],
+      "census": [["census", "p. 23, lines 13–18", "https://archive.org/details/10thcensus0112unit/page/n758/mode/1up"]],
+      "occupation": "Carpenter and farmer",
+      "also": ["James"],
+      "home": {"kind": "land", "patent": "15350157176367496480"},
+      "land": ["15350157176367496480"],
+      "note": "The census has *James*, the land office *Janes*."
+    },
+    {
+      "id": "barber",
+      "name": "Joseph Barber",
+      "dwellings": [166],
+      "people": [
+        ["Joseph Barber", "36", "Head", "New York"],
+        ["Martha A. Barber", "32", "Wife", "New York"],
+        ["Florence Barber", "7", "Daughter", "New York"],
+        ["Isabel Barber", "5", "Daughter", "New York"],
+        ["Essie Barber", "3", "Daughter", "New York"],
+        ["Maude Barber", "4/12", "Daughter", "Dakota Territory"]
+      ],
+      "census": [["census", "p. 23, lines 19–24", "https://archive.org/details/10thcensus0112unit/page/n758/mode/1up"]],
+      "occupation": "Farmer",
+      "home": {"kind": "land", "patent": "16978742024153265347"},
+      "land": ["16978742024153265347"]
+    }
+  ],
+  "shipmates": [
+    {
+      "id": "gross",
+      "name": "Martin Gross",
+      "people": "Martin, 34, Wilhelmine, 30, and three sons",
+      "voyage": {"id": "mosel-1878-04", "refs": [["mosel-april", "nos. 199–203", "https://archive.org/details/passengerlistsof0412unit/page/n199/mode/1up"]]},
+      "also": ["Grosz"],
+      "near": {
+        "grade": "village",
+        "why": "The Grosses were at Kulm and Neu-Posttal after the Isaaks had left Kulm. No record of closer contact has been found.",
+        "refs": [["marriages-1860s", "film 1884099/3, p. 373, no. 45"]]
+      },
+      "stays": [
+        {
+          "place": "neu-posttal",
+          "years": "1864–1871",
+          "text": "Founding tenant no. 8. Children registered until 1871.",
+          "refs": [["posttal", "founders, no. 8"], ["births-1870s", "film 1884125/2, p. 717, no. 18"]]
+        },
+        {"place": "kulm", "years": "1874", "text": "Son Otto’s birth.", "refs": [["births-1870s", "film 1884120/1, p. 264, no. 64"]]}
+      ],
+      "after": {
+        "text": "Filed first papers in Hutchinson County on 23 April 1878, ten days after landing. Not found in Milltown Township in 1880.",
+        "refs": [["first-papers", "location 345, p. 9, 23 April 1878"]]
+      }
+    },
+    {
+      "id": "tiede",
+      "name": "Karl Tiede",
+      "people": "Karl, 57, Karoline, 53, Johann, Martin and Alwine",
+      "voyage": {"id": "mosel-1878-04", "refs": [["mosel-april", "nos. 204–208", "https://archive.org/details/passengerlistsof0412unit/page/n199/mode/1up"]]},
+      "near": {
+        "grade": "probable",
+        "why": "Karoline was born Schulz and was probably an older sister of Louise Isaak. Both families were at Kulm until about 1860.",
+        "refs": [["births-1850s", "film 1884103/2, p. 391, no. 2"], ["louise", ""]]
+      },
+      "stays": [
+        {
+          "place": "kulm",
+          "years": "1844–1864",
+          "text": "Children registered from 1844 to 1864.",
+          "refs": [["births-1840s", "film 1882636/2, p. 48, no. 2"], ["births-1860s", "film 1884124/2, p. 373, no. 34"]]
+        }
+      ],
+      "after": {
+        "text": "Filed first papers in Hutchinson County on 23 April 1878, ten days after landing. Not found in Milltown Township in 1880.",
+        "refs": [["first-papers", "location 345, pp. 8–9, 23 April 1878"]]
+      }
+    },
+    {
+      "id": "balzer",
+      "name": "Martin Balzer",
+      "people": "Martin, 19, and Maria, 17",
+      "voyage": {"id": "mosel-1878-04", "refs": [["mosel-april", "nos. 221–222", "https://archive.org/details/passengerlistsof0412unit/page/n199/mode/1up"]]},
+      "also": ["Baltzer"],
+      "near": {"grade": "unknown", "why": "No Bessarabian record has been matched to this family yet.", "refs": []},
+      "after": {
+        "text": "Filed first papers in Hutchinson County on 23 April 1878, ten days after landing. Not found in Milltown Township in 1880.",
+        "refs": [["first-papers", "location 345, p. 10, 23 April 1878"]]
+      }
+    },
+    {
+      "id": "schlenker",
+      "name": "Johann Schlenker, senior and junior",
+      "people": "Johann, 57, Catharine, 54, four children, and the household of Johann junior, 32",
+      "voyage": {"id": "mosel-1878-04", "refs": [["mosel-april", "nos. 223–234", "https://archive.org/details/passengerlistsof0412unit/page/n199/mode/1up"]]},
+      "near": {
+        "grade": "none",
+        "why": "The Schlenkers of Neu-Posttal lived about 8 miles from the Isaaks at Sofiental.",
+        "refs": [["posttal", "head count, 13 August 1875, no. 36 and 42"]]
+      },
+      "stays": [
+        {
+          "place": "neu-posttal",
+          "years": "1864–1875",
+          "text": "Johann of Katzbach was founding tenant no. 41. Senior and junior are nos. 42 and 36 in the head count of 1875.",
+          "refs": [["posttal", "founders, no. 41, and head count, nos. 36 and 42"]]
+        }
+      ],
+      "after": {
+        "text": "Filed first papers in Hutchinson County on 23 April 1878, ten days after landing. Not found in Milltown Township in 1880.",
+        "refs": [["first-papers", "location 345, p. 7, 23 April 1878"]]
+      }
+    },
+    {
+      "id": "torke",
+      "name": "Johann Torke",
+      "people": "Johann, 40, Wilhelmine, 36, and six children",
+      "voyage": {"id": "mosel-1878-04", "refs": [["mosel-april", "nos. 246–253", "https://archive.org/details/passengerlistsof0412unit/page/n200/mode/1up"]]},
+      "near": {"grade": "unknown", "why": "No Bessarabian record has been matched to this family yet.", "refs": []},
+      "after": {"text": "Not found in the 1880 census of Milltown Township.", "refs": []}
+    },
+    {
+      "id": "brost-georg",
+      "name": "Georg Brost",
+      "people": "Georg, 27, Christine, 24, and two children",
+      "voyage": {"id": "mosel-1878-04", "refs": [["mosel-april", "nos. 276–279", "https://archive.org/details/passengerlistsof0412unit/page/n200/mode/1up"]]},
+      "also": ["Brosz"],
+      "near": {
+        "grade": "none",
+        "why": "Georg was Christian Brost’s older brother. Neu-Posttal lies about 8 miles from Sofiental.",
+        "refs": [["posttal", "head count, 13 August 1875, no. 2"]]
+      },
+      "stays": [
+        {"place": "dennewitz", "years": "1850", "text": "Georg’s birth on 30 January.", "refs": [["births-1850s", "film 1882651/3, p. 192, no. 3"]]},
+        {
+          "place": "neu-posttal",
+          "years": "1874–1878",
+          "text": "Therese and Johann’s births, and no. 2 in the head count of 1875.",
+          "refs": [["births-1870s", "film 1884120/1, p. 788, no. 13"], ["posttal", "head count, 13 August 1875, no. 2"]]
+        }
+      ],
+      "after": {
+        "text": "Filed first papers in Hutchinson County on 23 April 1878, ten days after landing. Not found in Milltown Township in 1880.",
+        "refs": [["first-papers", "location 345, p. 8, 23 April 1878"]]
+      }
+    },
+    {
+      "id": "brost-elisabeth",
+      "name": "Elisabeth Brost",
+      "people": "Elisabeth, 47, a widow, with Christian, Jakob and four younger children",
+      "voyage": {"id": "mosel-1878-04", "refs": [["mosel-april", "nos. 280–286", "https://archive.org/details/passengerlistsof0412unit/page/n200/mode/1up"]]},
+      "also": ["Brosz"],
+      "near": {
+        "grade": "none",
+        "why": "Elisabeth was Christian Brost’s mother. Neu-Posttal lies about 8 miles from Sofiental.",
+        "refs": [["posttal", "head count, 13 August 1875, no. 1"]]
+      },
+      "stays": [
+        {
+          "place": "dennewitz",
+          "years": "1848–1856",
+          "text": "Children of Johann Georg Brost and Elisabeth Weber.",
+          "refs": [["births-1850s", "film 1884101/1, p. 245, no. 23"]]
+        },
+        {
+          "place": "neu-posttal",
+          "years": "1869–1878",
+          "text": "Children registered in 1869 and 1871. Her husband died here in February 1875.",
+          "refs": [["births-1860s", "film 1884111/1, p. 634, no. 29"], ["posttal", "head count, 13 August 1875, no. 1"]]
+        }
+      ],
+      "after": {
+        "text": "Her son Christian had his own household in Milltown Township in 1880. She hasn’t been found.",
+        "refs": [["first-papers", "location 345, p. 11, 1 May 1878"]]
+      }
+    },
+    {
+      "id": "koth",
+      "name": "Friedrich Koth",
+      "people": "Friedrich, 63, Christine, 57, and four children",
+      "voyage": {"id": "mosel-1878-04", "refs": [["mosel-april", "nos. 287–292", "https://archive.org/details/passengerlistsof0412unit/page/n200/mode/1up"]]},
+      "near": {
+        "grade": "documented",
+        "why": "Friedrich Koth was a sponsor for Gottlieb Isaak’s brother Johann in 1842. In 1861 his family register page was 91, two from the Isaaks’ 93.",
+        "refs": [["kulm-parish", "Johann Isaak, 17 April 1842, film 1766535/2, p. 274"], ["births-1860s", "film 1884094/2, p. 39, no. 69"]]
+      },
+      "stays": [
+        {
+          "place": "kulm",
+          "years": "1837–1861",
+          "text": "Marriage to Christine Hensel in 1837 and children until 1861.",
+          "refs": [["marriages-1830s", "film 1882647/3, p. 10, no. 99"], ["births-1860s", "film 1884094/2, p. 39, no. 69"]]
+        },
+        {
+          "place": "neu-posttal",
+          "years": "1864–1877",
+          "text": "Founding tenant no. 4, and no. 33 in the head count of 1875.",
+          "refs": [["posttal", "founders, no. 4, and head count, no. 33"]]
+        }
+      ],
+      "after": {"text": "Not found in the 1880 census of Milltown Township.", "refs": []}
+    },
+    {
+      "id": "woelfle",
+      "name": "Konrad Wölfle",
+      "people": "Konrad, 35, Anna, 32, and three children",
+      "voyage": {"id": "mosel-1878-04", "refs": [["mosel-april", "nos. 293–297", "https://archive.org/details/passengerlistsof0412unit/page/n201/mode/1up"]]},
+      "also": ["Woelfle", "Wolfle"],
+      "near": {
+        "grade": "none",
+        "why": "The family was registered at Alt-Posttal. No village shared with the Isaaks has been found.",
+        "refs": [["births-1840s", "film 1882594/3, p. 9, no. 12"]]
+      },
+      "stays": [
+        {
+          "place": "alt-posttal",
+          "years": "1843–1877",
+          "text": "Konrad’s birth, and children with Anna Maria Mayer until 1877.",
+          "refs": [["births-1840s", "film 1882594/3, p. 9, no. 12"], ["births-1870s", "film 1895622/1, p. 280, no. 23"]]
+        }
+      ],
+      "after": {
+        "text": "Filed first papers in Hutchinson County on 23 April 1878, ten days after landing. Not found in Milltown Township in 1880.",
+        "refs": [["first-papers", "location 345, p. 5, 23 April 1878"]]
+      }
+    },
+    {
+      "id": "bietz",
+      "name": "Friedrich Bietz",
+      "people": "Friedrich, 44, Anna, 43, and six children",
+      "voyage": {"id": "mosel-1878-04", "refs": [["mosel-april", "nos. 298–305", "https://archive.org/details/passengerlistsof0412unit/page/n201/mode/1up"]]},
+      "near": {
+        "grade": "none",
+        "why": "Friedrich fits a child born at Alt-Posttal in 1834. No village shared with the Isaaks has been found.",
+        "refs": [["births-1830s", "film 1882643/1, p. 151, no. 45"]]
+      },
+      "stays": [
+        {
+          "place": "alt-posttal",
+          "years": "1834",
+          "text": "A Wilhelm Friedrich Bietz of the right age was born here. The match is probable.",
+          "refs": [["births-1830s", "film 1882643/1, p. 151, no. 45"]],
+          "sure": false
+        }
+      ],
+      "after": {
+        "text": "Filed first papers in Hutchinson County on 23 April 1878, ten days after landing. Not found in Milltown Township in 1880.",
+        "refs": [["first-papers", "location 345, p. 6, 23 April 1878"]]
+      }
+    },
+    {
+      "id": "weiss",
+      "name": "Adam Weiß",
+      "people": "Adam, 38, Margaretha, 37, and seven children",
+      "voyage": {"id": "mosel-1878-04", "refs": [["mosel-april", "nos. 306–314", "https://archive.org/details/passengerlistsof0412unit/page/n201/mode/1up"]]},
+      "also": ["Weiss", "Weisz"],
+      "near": {
+        "grade": "probable",
+        "why": "An Adam Weiß had house 69 at Mannsburg, where August Isaak had house 45. Son Adam was registered there in May 1868, a year after August’s son Gottlieb. No record shows the families together.",
+        "refs": [
+          ["mannsburg", "the 74 tenants by house number, p. 3"],
+          ["births-1860s", "film 1884092/1, p. 656, no. 15"],
+          ["births-1860s", "film 1884091/3, p. 172, no. 25"]
+        ]
+      },
+      "stays": [{"place": "mannsburg", "years": "1868", "text": "Son Adam’s birth on 13 May.", "refs": [["births-1860s", "film 1884092/1, p. 656, no. 15"]]}],
+      "after": {
+        "text": "Adam and Margaretha, with seven children of the same names, were in the next census district in 1880, p. 14, dwelling 136.",
+        "refs": [["ed30", "p. 14, dwelling 136", "https://archive.org/details/10thcensus0112unit/page/n704/mode/1up"]]
+      }
+    },
+    {
+      "id": "schelske",
+      "name": "Gottfried Schelske",
+      "people": "Gottfried, 41, Justine, 38, and five children",
+      "voyage": {"id": "mosel-1878-04", "refs": [["mosel-april", "nos. 315–321", "https://archive.org/details/passengerlistsof0412unit/page/n201/mode/1up"]]},
+      "near": {
+        "grade": "none",
+        "why": "The family was registered at Dennewitz and Neu-Posttal, about 8 miles from the Isaaks at Sofiental.",
+        "refs": [["births-1860s", "film 1884092/1, p. 645, no. 12"]]
+      },
+      "stays": [
+        {
+          "place": "dennewitz",
+          "years": "1861",
+          "text": "Son Johann’s birth on 5 October.",
+          "refs": [["births-1860s", "film 1884084/2, p. 455, no. 35"]]
+        },
+        {
+          "place": "neu-posttal",
+          "years": "1868",
+          "text": "Son David’s birth on 11 March.",
+          "refs": [["births-1860s", "film 1884092/1, p. 645, no. 12"]]
+        }
+      ],
+      "after": {"text": "Not found in the 1880 census of Milltown Township.", "refs": []}
+    },
+    {
+      "id": "kern",
+      "name": "August Kern",
+      "people": "August, 21, and Caroline, 20",
+      "voyage": {"id": "mosel-1878-04", "refs": [["mosel-april", "nos. 322–323", "https://archive.org/details/passengerlistsof0412unit/page/n201/mode/1up"]]},
+      "near": {"grade": "unknown", "why": "No Bessarabian record has been matched to this family yet.", "refs": []},
+      "after": {
+        "text": "Filed first papers in Hutchinson County on 23 April 1878, ten days after landing. Not found in Milltown Township in 1880.",
+        "refs": [["first-papers", "location 345, p. 8, 23 April 1878"]]
+      }
+    },
+    {
+      "id": "haag",
+      "name": "Christian Haag",
+      "people": "Christian, 21",
+      "voyage": {"id": "mosel-1878-04", "refs": [["mosel-april", "no. 324", "https://archive.org/details/passengerlistsof0412unit/page/n201/mode/1up"]]},
+      "near": {"grade": "unknown", "why": "No Bessarabian record has been matched to this family yet.", "refs": []},
+      "after": {
+        "text": "A Christian Haag filed first papers in Hutchinson County on 10 May 1878. Not found in Milltown Township in 1880.",
+        "refs": [["first-papers", "location 345, p. 12, 10 May 1878"]]
+      }
+    },
+    {
+      "id": "koth-johann",
+      "name": "Johann Koth",
+      "people": "Johann, 21",
+      "voyage": {"id": "mosel-1878-04", "refs": [["mosel-april", "no. 325", "https://archive.org/details/passengerlistsof0412unit/page/n201/mode/1up"]]},
+      "near": {"grade": "unknown", "why": "No Bessarabian record has been matched to this family yet.", "refs": []},
+      "after": {"text": "Not found in the 1880 census of Milltown Township.", "refs": []}
+    },
+    {
+      "id": "schlenker-andreas",
+      "name": "Andreas Schlenker",
+      "people": "Andreas, 34, Anna, 27, and four children",
+      "voyage": {"id": "mosel-1878-04", "refs": [["mosel-april", "nos. 326–331", "https://archive.org/details/passengerlistsof0412unit/page/n201/mode/1up"]]},
+      "near": {
+        "grade": "none",
+        "why": "Neu-Posttal lies about 8 miles from the Isaaks at Sofiental.",
+        "refs": [["posttal", "head count, 13 August 1875, no. 35"]]
+      },
+      "stays": [
+        {
+          "place": "neu-posttal",
+          "years": "1875",
+          "text": "Andreas junior, no. 35 in the head count, had a household of seven.",
+          "refs": [["posttal", "head count, 13 August 1875, no. 35"]]
+        }
+      ],
+      "after": {"text": "Not found in the 1880 census of Milltown Township.", "refs": []}
+    },
+    {
+      "id": "kiehlbauch",
+      "name": "Christian Kiehlbauch",
+      "people": "Christian, 16",
+      "voyage": {"id": "mosel-1878-04", "refs": [["mosel-april", "no. 334", "https://archive.org/details/passengerlistsof0412unit/page/n201/mode/1up"]]},
+      "near": {"grade": "unknown", "why": "No Bessarabian record has been matched to this family yet.", "refs": []},
+      "after": {"text": "Not found in the 1880 census of Milltown Township.", "refs": []}
+    },
+    {
+      "id": "pahlke",
+      "name": "Johann Pahlke",
+      "people": "Johann, 49, Elisabeth, 47, and Wilhelm, 17",
+      "voyage": {"id": "mosel-1878-04", "refs": [["mosel-april", "nos. 335–337", "https://archive.org/details/passengerlistsof0412unit/page/n201/mode/1up"]]},
+      "near": {"grade": "unknown", "why": "No Bessarabian record has been matched to this family yet.", "refs": []},
+      "after": {"text": "Not found in the 1880 census of Milltown Township.", "refs": []}
+    },
+    {
+      "id": "breitkreuz",
+      "name": "Wilhelm Breitkreuz",
+      "people": "Wilhelm, 22, and Justina, 20",
+      "voyage": {"id": "mosel-1878-04", "refs": [["mosel-april", "nos. 338–339", "https://archive.org/details/passengerlistsof0412unit/page/n201/mode/1up"]]},
+      "near": {"grade": "unknown", "why": "No Bessarabian record has been matched to this family yet.", "refs": []},
+      "after": {"text": "Not found in the 1880 census of Milltown Township.", "refs": []}
+    }
+  ]
+}

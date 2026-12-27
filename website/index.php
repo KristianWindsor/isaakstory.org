@@ -23,7 +23,7 @@ if (str_starts_with($uri, '/eureka/archive/')) {
 }
 
 // Compress interactive data and JavaScript on the PHP server.
-if (preg_match('~^/(?:eureka|borders|family-tree)/(?:data|vendor|js)/[a-z0-9.-]+\.(js|json)$~D', $uri, $asset) && is_file(__DIR__ . $uri)) {
+if (preg_match('~^/(?:eureka|borders|dakota|family-tree)/(?:data|vendor|js)/[a-z0-9.-]+\.(js|json)$~D', $uri, $asset) && is_file(__DIR__ . $uri)) {
     header('Content-Type: ' . ($asset[1] === 'js' ? 'text/javascript' : 'application/json'));
     header('Vary: Accept-Encoding');
     if (function_exists('ob_gzhandler')) {
@@ -54,11 +54,11 @@ if ($uri === '/novel' || $uri === '/history') {
 }
 
 // Interactive pages have their own full-screen layout.
-if ($uri === '/eureka' || $uri === '/borders' || $uri === '/family-tree') {
+if ($uri === '/eureka' || $uri === '/borders' || $uri === '/dakota' || $uri === '/family-tree') {
     header("Location: $uri/", true, 301);
     exit;
 }
-if ($uri === '/eureka/' || $uri === '/borders/' || $uri === '/family-tree/') {
+if ($uri === '/eureka/' || $uri === '/borders/' || $uri === '/dakota/' || $uri === '/family-tree/') {
     readfile(__DIR__ . $uri . 'index.html');
     exit;
 }
