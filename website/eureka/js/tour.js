@@ -55,6 +55,13 @@ export class Tour {
     if (next) this.fetch(next.year);
 
     try {
+      // Another year can only appear with the camera at rest.
+      if (this.year() !== stop.year && finder.move) {
+        this.fetch(stop.year);
+        finder.brake();
+        await until(() => !current() || finder.resting);
+        if (!current()) return;
+      }
       await this.show(stop.year);
       if (!current()) {
         if (!this.moving && !album.dialog.open) finder.release(); // left while the survey was loading
@@ -85,6 +92,7 @@ export class Tour {
       console.error(error);
       if (!current()) return;
       finder.release();
+      finder.brake(false);
       this.moving = finder.touring = false;
       this.stuck = { ...this.controls.view };
       $('tour-trouble').hidden = false;
@@ -141,6 +149,7 @@ export class Tour {
     this.trip++;
     this.open = this.moving = this.finder.touring = false;
     this.stuck = null;
+    this.finder.brake(false);
     this.album.mark();
     $('tour').hidden = true;
     document.body.classList.remove('touring');

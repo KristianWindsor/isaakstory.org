@@ -9,6 +9,7 @@ import { aim, fitPrint, lensOn } from './lens.js';
 const radians = Math.PI / 180;
 const REACH = 900;  // Feet. Anything farther dissolves.
 const TURN = 2;     // Radians. Spinning farther than this loses the visitor.
+const NEAR = 60;    // Feet. Closer than this, people coming and going would catch the eye.
 const glide = t => t * t * t * (t * (t * 6 - 15) + 10);
 const settle = t => 1 - (1 - t) ** 3;
 const sway = t => (1 - Math.cos(Math.PI * t)) / 2;
@@ -114,6 +115,7 @@ export class Viewfinder {
     if (!this.renderer) return Promise.resolve(true);
     if (!this.held) this.hold();
     const { from } = this, to = this.pose(view), path = this.hidden ? null : this.route(from, to, view, this.view);
+    if (!path && !this.cover) this.freeze();
     this.view = view;
     this.operator = view.id;
     this.atlas.style.visibility = 'hidden';
@@ -123,7 +125,7 @@ export class Viewfinder {
     this.move = path ? { from, to, ease: glide, ...path } : step ? { from: { ...to, p: back }, to, ...step, seconds: .75, ease: settle } : null;
     if (this.move) this.apply(this.advance(this.move, 0));
     else this.apply(to);
-    this.reveal(path ? path.dissolve || .24 : this.controls.still ? .2 : .45);
+    this.reveal(path ? path.dissolve ?? .24 : this.controls.still ? .2 : .45);
     return new Promise(resolve => { this.arrive = resolve; });
   }
 
@@ -137,17 +139,21 @@ export class Viewfinder {
       this.hold();
     }
     const c = this.controls, { view } = this;
+    if (!c.map) c.update(0); // sets the camera to the visitor's own place
+    const to = !c.map && this.own(), path = !to || this.hidden || !(view || this.touring) ? null : this.route(this.from, to, view);
+    if (!path && !this.cover) {
+      this.apply(this.from);
+      this.freeze();
+    }
     this.view = this.move = null;
     this.atlas.style.visibility = '';
     if (!c.map) {
-      c.update(0); // sets the camera to the visitor's own place
-      const to = this.own(), path = this.hidden || !(view || this.touring) ? null : this.route(this.from, to, view);
       if (path) {
         this.move = { from: this.from, to, ease: glide, ...path };
         this.apply(this.advance(this.move, 0));
       }
     }
-    this.reveal(this.move ? this.move.dissolve || .24 : this.controls.still ? .2 : .45);
+    this.reveal(this.move ? this.move.dissolve ?? .24 : this.controls.still ? .2 : .45);
     if (!this.move) this.finish();
   }
 
@@ -187,13 +193,15 @@ export class Viewfinder {
 
   /**
    * One flight all the way, for the guided tour: up over the roofs, turning as
-   * it goes, and down again. A new survey shows itself before the camera sets off.
+   * it goes, and down again. The camera only ever moves through the live town.
+   * Whatever has to fade, such as a photograph or the last survey, does so
+   * before it sets off.
    */
   flight(a, b, views) {
     if (this.controls.still) return null;
     const { passing: before } = this, aged = this.was !== this.town;
     // In mid-flight, leave from a little farther along the old course. Setting off from here would pull the camera back.
-    if (before) a = this.ahead(before, aged ? .8 : .5);
+    if (before) a = this.ahead(before, .5);
     const far = a.p.distanceTo(b.p), turn = a.q.angleTo(b.q);
     const rise = Math.max(0, clamp((far - 80) * .2, 0, 170) - Math.abs(a.p.y - b.p.y) / 2);
     const seconds = far + turn < .1 ? .3 : clamp(Math.max(1 + Math.sqrt(far) * .105, .5 + turn * 1.35), 1.4, 4.8);
@@ -205,10 +213,11 @@ export class Viewfinder {
       const bend = this.bend(a.p, b.p, part, up).addScaledVector(out, swing);
       bend.y += 2 * (rise + more);
       if (this.open(a.p, bend, b.p, views)) {
-        // Nothing to dissolve if the camera only changes course, or goes from one place in town to another.
-        const same = (before || !views.some(Boolean)) && this.bare && performance.now() - this.since < 50;
-        const dissolve = aged ? .9 : same ? .01 : .4;
-        return { from: a, bend, seconds, ease: sway, t: aged ? -.65 / seconds : 0, dissolve,
+        // From afar nobody sees the people of a photograph come and go, so let them change halfway there.
+        const swap = !aged && (!!before || far > NEAR);
+        if (swap && this.plain) this.uncover();
+        const dissolve = aged ? .6 : this.cover ? .3 : 0;
+        return { from: a, bend, seconds, ease: sway, t: -dissolve / seconds, dissolve, swap, set: this.set,
           tour: true, dip: Math.min(.22, 1.2 * (rise + more) / Math.max(far, 1)), lit: this.lit, before, rate: before?.rate };
       }
     }
@@ -239,17 +248,23 @@ export class Viewfinder {
 
   // ---- Dissolving ---------------------------------------------------------
 
-  /** Keep the present frame on the screen, photograph included, while the town changes behind it. */
+  /** Note where the camera is and keep the present frame on the screen, photograph included, while the town changes behind it. */
   hold() {
     if (!this.renderer) return;
-    const { still, renderer, controls } = this, { width, height } = renderer.domElement;
+    const { move } = this, flying = this.touring && move?.tour && move.t > 0 && !move.brake;
     this.from = this.last || this.own();
     if (!this.held) {
       this.was = this.town;
-      this.passing = this.touring && this.move?.tour ? this.move : null; // caught in mid-flight
-      this.bare = !this.cover;
-      this.since = performance.now();
+      this.passing = flying ? move : null; // caught in mid-flight
+      this.set = this.cast;
+      this.plain = !this.cover && !this.view; // no photograph on the screen, nor another frame
     }
+    this.held = true;
+    if (!flying) this.freeze(); // a flight carries on through the live town
+  }
+
+  freeze() {
+    const { still, renderer, controls } = this, { width, height } = renderer.domElement;
     this.hidden = controls.map && !this.active; // coming from the paper map
     if (still.width !== width || still.height !== height) {
       Object.assign(still, { width, height });
@@ -267,7 +282,6 @@ export class Viewfinder {
     if (this.view) this.overlay(g, width / this.screen().width, this.rect);
     this.cover = 1;
     this.pace = 0;
-    this.held = true;
     still.style.opacity = 1;
     still.hidden = false;
   }
@@ -324,11 +338,12 @@ export class Viewfinder {
     if (move) {
       // Taking hold of the town brings a long flight in sooner.
       if (move.tour && (c.touches.size || c.keys.size)) move.rush = true;
-      move.rate = lerp(move.rate ?? 1, move.rush ? 3 : 1, 1 - Math.exp(-dt * 5));
+      move.rate = lerp(move.rate ?? 1, move.brake ? 0 : move.rush && move.t > 0 ? 3 : 1, 1 - Math.exp(-dt * 6));
       move.to = this.view ? this.pose(this.view) : this.own();
       this.apply(this.advance(move, dt * move.rate));
       if (move.t === 1) {
         if (this.view) this.move = null;
+        else if (move.swap) this.finish();
         else {
           // The photographer comes back once the camera is out of the way.
           this.hold();
@@ -383,15 +398,28 @@ export class Viewfinder {
     return this.lit = { x: lerp(a.x, b.x, t), z: lerp(a.z, b.z, t), reach: lerp(a.reach, b.reach, t) };
   }
 
+  /** Slow a flight to a stop in the air, or let it carry on. */
+  brake(on = true) {
+    if (this.move) this.move.brake = on;
+  }
+
+  get resting() { return !this.move || this.move.brake && (this.move.rate < .02 || this.move.t <= 0); }
+
+  /** The photograph whose people are in the street just now, if any. */
+  get cast() {
+    const { move } = this;
+    return move?.swap && move.t < .5 ? move.set : this.view;
+  }
+
   /**
    * Set the scene after the town's own update. In the viewfinder are the
    * people of this photograph, without photographers, passing traffic or
    * other pictures' groups. Deciding afresh each frame leaves nobody missing.
    */
   stage(life) {
-    const { view } = this;
+    const view = this.cast, operator = this.move?.swap ? null : this.operator;
     life.moving.visible = !view;
-    for (const q of life.photographers.children) if (view || q.userData.view.id === this.operator) q.visible = false;
+    for (const q of life.photographers.children) if (view || q.userData.view.id === operator) q.visible = false;
     if (!view) return;
     for (const q of life.people) q.visible = true;
     for (const q of life.staged.children) q.visible = q.userData.view.id === view.id && !life.site.displaced.has(q.userData.perch);
