@@ -25,6 +25,10 @@ related_ids:
   - eureka-south-dakota
   - bessarabia-to-dakota-1874
   - isaak-homesteads-milltown-township
+  - kulm-bessarabia
+  - akkerman-bessarabia
+  - sofiental-rent-dispute-1873
+  - louise-schulz-isaak-1838
 ---
 
 # Sophiental, Akkerman district, Bessarabia
@@ -33,7 +37,7 @@ Last researched 2026-12-26.
 
 **There was a settlement at the wells before the Isaaks came.** The imperial list compiled from 1859 returns calls it Karpenko, gives it a second name very close to Sophiental and counts 18 yards and 72 people. Its alphabetical index explicitly sends the reader from *Софіенталь* to that same entry. The official comparison of 1870 and 1875 puts the village 18 versts from Akkerman, with 36 houses in the first year and 42 in the second.[^early][^returns]
 
-[Gottlieb Isaak (1834–1921)](../people/gottlieb-isaak-1834.md) remembered moving from Kulm for land, then fighting eviction after the harvest failed in 1873. The provincial statistician describes drought, hunger in Akkerman district and a rush of lease cases. Who signed this particular lease and what the justices actually decided remain open.[^memoir][^crisis]
+[Gottlieb Isaak (1834–1921)](../people/gottlieb-isaak-1834.md) remembered moving from Kulm for land, then fighting eviction after the harvest failed in 1873. The provincial statistician describes drought, hunger in Akkerman district and a rush of lease cases. Who signed this particular lease and what the justices actually decided remain open.[^memoir][^crisis] The hearing now has [its own dossier](../events/sofiental-rent-dispute-1873.md). [A side-by-side table](kulm-bessarabia.md#colony-and-tenant-village) sets the village against Kulm.
 
 **Resume here.** Compare the [two entries for Daniel Isaak](#six-births-in-two-parishes) in the same 1862 volume, 828-14/120, p. 113 no. 89 and p. 207 no. 5. Copy both headings, dates, residence, witnesses and marginal notes. The same six children occur in order. That gives us a way to test what each parish recorded before using a single place column to date the move.[^arzis][^gross]
 
@@ -41,7 +45,7 @@ Last researched 2026-12-26.
 
 ## The name at the wells
 
-On p. 19 of the 1861 list, follow the country road north of the new frontier to **no. 282**, between Adamovka and the old and new Kanbei. The line break splits **Софіев-таль**. The index has *Карпенко, А. 282* on p. 81 and *Софіенталь, А. 282* on p. 85. The difference between **в** and **н** matters in searches. The location column says *при колодцахъ* (at wells). The abbreviation *х. вл.* indicates a privately held *khutor*, a farm settlement. There is a separate code for a German colony. The row gives no ethnic breakdown, head of household or owner.[^early]
+On p. 19 of the 1861 list, follow the country road north of the new frontier to **no. 282**, between Adamovka and the old and new Kanbei. The line break splits **Софіев-таль**. The index has *Карпенко, А. 282* on p. 81 and *Софіенталь, А. 282* on p. 85. The difference between **в** and **н** matters in searches. The location column says *при колодцахъ* (at wells). The abbreviation *х. вл.* indicates a privately held *khutor*, a farm settlement. There is a separate code for a German colony. The row gives no ethnic breakdown, head of household or owner. Its last column, for churches, schools and other establishments, is blank. Kulm’s row in the same list has a Lutheran prayer house and a village school.[^early]
 
 A. N. Egunov's 1878 list, no. **1118**, has *Софіенталь (Рылѣева-дача)* in the Postal volost of Akkerman uezd. The index leads to it under both names. The distance is again 18 versts. Adamovka and Kayabey are close in the list, now with New Adamovka and Pavlovka. The entries in this part of the list run by distance from town. They cannot be read as a cadastral plan. The matching names, district, distance and neighbors make a strong identification despite the change in the second name. A chain of title is still missing.[^returns][^methods]
 
@@ -78,7 +82,7 @@ The 1859 list's editor warns on p. XXXII that counts give relative size and that
 
 The first list counts *дворы* (yards or farmsteads), the second *дома* (houses). A dash here means the earlier table has no such livestock column. In the comparable five years Sophiental gained six houses and only four inhabitants. Residents per house fell from 259 ÷ 36 ≈ 7.2 to 263 ÷ 42 ≈ 6.3. The village gained 108 horses while Kulm lost 206. These are two snapshots. They cannot tell us who owned the horses, what happened between harvests or who left.[^early][^returns]
 
-**Both villages carry the mark *заж.* (well-to-do)**, the middle of three grades from medical returns gathered in 1877. The mark is no measure of household cash in 1873. Both also carry a plain cross. Egunov's discussion of crosses refers to Orthodox churches. It would be unsafe to identify the building, denomination or date of a Lutheran school or prayer house from this mark. Kulm and Pavlovka have explicit school abbreviations, Sophiental has none. The absence is inconclusive.[^methods][^returns]
+**Both villages carry the mark *заж.* (well-to-do)**, the middle of three grades from medical returns gathered in 1877. The mark is no measure of household cash in 1873. Both also carry a plain cross. Egunov's discussion of crosses refers to Orthodox churches. It would be unsafe to identify the building, denomination or date of a Lutheran school or prayer house from this mark. Kulm and Pavlovka have explicit school abbreviations, Sophiental has none. The absence is inconclusive.[^methods][^returns] The [1859 row](#the-name-at-the-wells) is blank too, so no official list of these years shows a school here. Hiller says the countess later gave the stone for a school and prayer house, without a date.[^hiller]
 
 ## Six births in two parishes
 
@@ -140,6 +144,12 @@ This also explains how the Isaaks fit a village remembered as Swabian. In the en
 
 **The parish transition crosses a calendar year.** Pauline Kludt, 23 August 1867, is among the Arzis entries. Wilhelmine Maas, 9 November 1867, is already in the Benkendorf file headed 1868–69. The directory prepared in 1873 names Gustav Shomburg at Benkendorf, Paul Bauman at Arzis and a Shomburg as adjunct at Sarata. This identifies offices. We do not know who baptized any particular Isaak child or how often a pastor came.[^arzis][^benk][^bench]
 
+### Louise’s family on two estates
+
+Simon Schulz, whose children were born here in 1874 and 1876, was very probably the youngest brother of [Louise Isaak](../people/louise-schulz-isaak-1838.md#brothers-and-sisters). He had come by way of Schabolat (1867) and Posttal (1869). Two of her probable sisters, Maria Leischner and Friederike Radke, lived at **Neu-Posttal**, about 13 km to the west. The Posttal head count of 13 August 1875 fits both households, if one Leischner daughter had died by then. The founders’ list there begins with a Johann Schulz and a Martin Leischner of Kulm. [Her dossier](../people/louise-schulz-isaak-1838.md#sisters-on-the-next-estate) has the evidence and the doubts.[^posttal]
+
+This changes the picture of how people came to rent here. Brothers, sisters and in-laws from Kulm spread over neighboring estates, moved between them and kept in reach of each other.
+
 ### Four small graves
 
 Four deaths at Sophiental give Daniel as the father and Schulz as the surname. Louise (26 June 1862) and David (14 February 1864, born in Kulm) precede Karl (7 July 1868) and Helena (6 July 1869). The last two fit the births to Daniel and Dorothea on 20 May 1868 and 18 June 1869 within about a day of the indexed ages. None of the four death rows names the mother. The indexes give a basis for the family losses in the novel, with less certainty for the first two children and no evidence about the siting of graves.[^louise][^deaths][^schulz]
@@ -182,6 +192,8 @@ The **soil accounts conflict**. Hiller describes deep black earth with no sand i
 Hiller says the settlement took its name from Sofia, whom she calls a daughter of Demidow. A Russian local historian names Sofia Benkendorf-Demidova-Kochubey. The documents reproduced immediately above that assertion concern **Кадиешты (Kadieshty) and neighboring farms**. They name Mazarovich there and supply no title to Sophiental. The official name *Ryleeva-dacha* gives another route into property records.[^hiller][^estate][^returns]
 
 Sofia Alexandrovna Benckendorff married Pavel Demidov in 1844 and Prince Sergei Kochubey in 1859, according to their biographies. Those accounts differ on her birth year (1824/25) but agree on her death in 1875. The first reports Demidov's burial on his wife's Budaki property. The adjacent Posttal chronicle prints a decree naming the princess on *that* land. These are grounds for taking the princess seriously as a candidate. They leave a serious flaw in the later village narrative. This Sofia could not have canceled leases in 1899. We need deeds for the parcels and the succession, including the possibility of a different owner in 1873. Wenzel's “Dimitov” could preserve the estate name. The parenthetical gloss offers guesses. Wenzel does not distinguish his additions from Bruntsch’s in this passage.[^bios][^posttal][^court][^hiller]
+
+**The Ryleev name in the survey of 1822–28.** The Akkerman zemstvo printed this government survey in 1899. It lists land grants by plot. Ryleev’s is plot no. 2, 3,000 desyatinas at Yesh-Murza toward the Bender border, which is inland and too far north to be this village. On the coast it has Mazarovich at plot 55 and Varlaam at 56, with plots 51, 52 and 57 still vacant Crown land. Either a second Ryleev grant came later, or one of those vacant plots passed to him. The general survey map that numbers the plots would show which.[^plots]
 
 ### The year of hunger
 
@@ -350,7 +362,8 @@ The notes give the editions, access paths and exact passages. Changing pages che
 
 [^bios]: Russian Wikipedia, [Pavel Demidov revision 154221424](https://ru.wikipedia.org/w/index.php?oldid=154221424), [text](../../sources/bessarabia/pavel-grigorievich-demidov-1809-1858-wikipedia-ru.md), burial and “Жена (с 28 апреля 1844 года”, and [Sergei Kochubey revision 154026123](https://ru.wikipedia.org/w/index.php?oldid=154026123), [text](../../sources/bessarabia/sergei-viktorovich-kochubey-1820-1880-wikipedia-ru.md), “Семья”. Consulted the Russian snapshots 25 December 2026 as genealogical leads.
 
-[^posttal]: Christian Neth, [Neu-Postal village chronicle](../../sources/bessarabia/neu-posttal-village-chronicle.md), [Konrad translation, 2007](https://www.blackseagr.org/pdfs/konrad/Neu-Postal%20Bessarabia%20-%20Village%20Chronicle.pdf), DAI T-81 roll 608 item 1433. Opening, no. 39, decree no. 1545, “From a statement concerning the domestic economy of 1876” and “As already mentioned above”.
+[^plots]: *Статистическое описаніе Бессарабіи собственно такъ называемой, или Буджака*, Akkerman zemstvo, 1899, pp. 264–265 and the list of plots around it. Read from the scan cited in [the Kulm and Akkerman extract](../../sources/bessarabia/survey-of-the-budjak-1822-1828-kulm-akkerman-ru.md), which doesn’t include these pages.
+[^posttal]: Christian Neth, [Neu-Postal village chronicle](../../sources/bessarabia/neu-posttal-village-chronicle.md), [Konrad translation, 2007](https://www.blackseagr.org/pdfs/konrad/Neu-Postal%20Bessarabia%20-%20Village%20Chronicle.pdf), DAI T-81 roll 608 item 1433. Opening, founders nos. 1, 2 and 39, decree no. 1545, list of souls of 13 August 1875 nos. 29 and 32, “From a statement concerning the domestic economy of 1876” and “As already mentioned above”.
 
 [^mannsburg]: Otto Enßlen, [History of Mannsburg](../../sources/bessarabia/history-of-mannsburg-1938.md), 1938, [Konrad translation](https://www.blackseagr.org/pdfs/konrad/history-Mannsburg.pdf), paragraph beginning “In terms of property” and numbered death of David Schlechter, no. 4.
 

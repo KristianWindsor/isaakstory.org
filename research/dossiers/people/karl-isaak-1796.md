@@ -15,6 +15,7 @@ related_ids:
   - "saxon-marches-through-pabianice-1812"
   - "louise-struempske-isaak-1799"
   - "pabianice-poland"
+  - "kulm-bessarabia"
 dates: "12 August 1796 (preferred) – 25 August 1853"
 places:
   - "Brandenburg (uncertain)"
@@ -292,6 +293,7 @@ The notes below give the precise entries and access routes. Online searches and 
 - **Brandenburg.** Seek a better exposure of the birthplace and maiden-name cells, then search a named parish. The birthplace of Michel as reported in the younger branch is insufficient to transfer Karl to Cremzow. Searches for Karl or Carl with Kulm, Pabianice, Fabianitz, Strümpske, Striemske and Schimke did not produce an independent baptism or a contemporary marriage entry. The Taurida namesakes in Stumpp remain separate. His Black Sea and Bessarabian sections do have relevant [Kulm entries](andreas-isaak-c1751.md#three-different-lists).[^book][^other][^stumpp][^father]
 - **Bessarabia.** Follow the returns above under Culm, Кулм and Кульм. The same finding aid also points to 134-2-689, ff. 40–41 and 48–49 for 1842, 134-2-134, ff. 48–51 for transfers, and 134-2-343, ff. 49–50 for 1858–60. Check for additional returns before treating any as a second witness.[^moldova]
 - **Direct checks.** Reopen the 1853 sheet and compare the digits in 52, the unusual birthplace and any cancellation. In the 1846 volume compare birth 20 with death 12. Seek a father, mother or page number on the 1853 Lobe marriage and the 1854 Schulz marriage. Trace the widow into the next family book and the 1882 burial. The 1847 fire reported by Treichel makes the survival of duplicates particularly important.[^death][^infant][^later-marriages][^films][^leipzig][^school]
+- **The farm.** Look for a farm inventory of Kulm from 1856–57, described in the [Kulm dossier](../places/kulm-bessarabia.md). It could show no. 93 three years after Karl’s death.
 - **Other copies.** Check Hilda Kison’s Kulm family book for Karl, his parents and Gottfried. Compare AHSGR O2 with the family copy, especially the last son’s name and any marginal sources. The [compiler details](andreas-isaak-c1751.md#what-supports-1758) suggest the same chart.[^isaak-1952] Look for the original 1815 and 1818 lists cited by Treichel, a post-1853 guardianship account and any transfer of holding 93. No such original was located.[^leads][^farms]
 
 ## Citations

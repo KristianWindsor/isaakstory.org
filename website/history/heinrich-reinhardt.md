@@ -8,7 +8,7 @@ facts:
 ---
 # Heinrich Reinhardt
 
-Heinrich Reinhardt was pastor of [Zion Lutheran Church](zion-lutheran-church-eureka.md) in [Eureka, South Dakota](eureka-south-dakota.md), from 1893 to 1913. He gave [Gottlieb](gottlieb-isaak-1834.md) and Louise Isaak the congregation’s Bible at their golden wedding and preached at Louise’s funeral. In 1937 he wrote a memoir of his years in the town.
+Heinrich Reinhardt was pastor of [Zion Lutheran Church](zion-lutheran-church-eureka.md) in [Eureka, South Dakota](eureka-south-dakota.md), from 1893 to 1913. He gave [Gottlieb](gottlieb-isaak-1834.md) and [Louise Isaak](louise-schulz-isaak-1838.md) the congregation’s Bible at their golden wedding and preached at Louise’s funeral. In 1937 he wrote a memoir of his years in the town.
 
 ## Arrival
 
