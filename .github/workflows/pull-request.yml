@@ -15,4 +15,6 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # check-urls.php looks for pages that Git remembers publishing
       - run: scripts/check.sh
