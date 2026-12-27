@@ -64,9 +64,17 @@ function articleProblems(array $article): array
     }
     [$body, $facts] = (new ArticleMarkdown())->article($article);
     $html = $body . implode('', $facts);
-    preg_match_all('/\[\^[^]\s]+\]|\[\d{1,3}\](?!<)/', strip_tags(preg_replace('~<sup.*?</sup>~s', '', $html)), $citations);
+    preg_match_all('/\[\^[^]\s]+\]|\[\d{1,3}\]/', strip_tags(preg_replace('~<(sup|code)\b.*?</\1>~s', '', $html)), $citations);
     foreach (array_unique($citations[0]) as $citation) {
         $problems[] = "$citation has no reference";
+    }
+
+    if (preg_match('/\[\^?[\w-]+\]/', $article['title'])) {
+        $problems[] = 'Move the citation from the title to the text';
+    }
+    preg_match_all('/^\[\^[\w-]+\]:/m', $source, $notes);
+    foreach (array_unique(array_diff_assoc($notes[0], array_unique($notes[0]))) as $note) {
+        $problems[] = "$note is defined more than once";
     }
 
     // Unusable links were dropped from the HTML, so look for them in the source
@@ -126,10 +134,10 @@ function linkWorks(string $href, string $html): bool
         $anchors[$match[1]] ??= (new ArticleMarkdown())->article(historyArticles()[$match[1]])[0];
         return $hash === '' || str_contains($anchors[$match[1]], "id=\"$hash\"");
     }
-    if (preg_match('~^/(eureka|borders)/$~', $path, $match) && preg_match('~^\d{4}/([a-z0-9-]+)$~', $hash, $place)) {
-        return historyRecord($match[1], $place[1]) !== null;
+    if (preg_match('~^/(eureka|borders)/?$~', $path, $match) && preg_match('~^\d{4}/[a-z0-9-]+$~', $hash)) {
+        return historyPlace([$match[1] => $hash], $match[1]) !== null;
     }
-    return in_array($path, ['/', '/novel/', '/history/', '/eureka/', '/borders/', '/family-tree/', '/photo-gallery', '/map-gallery'], true)
+    return in_array(rtrim($path, '/'), ['', '/novel', '/history', '/eureka', '/borders', '/family-tree', '/photo-gallery', '/map-gallery'], true)
         || (preg_match('~^/novel/chapter[a-z0-9-]+$~', $path) && is_file("$site$path.md"))
-        || is_file($site . $path);
+        || historyImage($path) !== null;
 }

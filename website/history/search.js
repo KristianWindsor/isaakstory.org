@@ -1,17 +1,11 @@
-// Shows matches while the reader types. The server does the searching, so the form also works without this.
-const form = document.getElementById('search'), input = form.q;
+// Shows matches while the reader types. The server does the searching, so the Search button also works without this.
+const input = document.getElementById('q');
 let timer, request;
 
 input.addEventListener('input', () => {
     clearTimeout(timer);
     timer = setTimeout(update, 200);
 });
-form.addEventListener('submit', event => {
-    event.preventDefault();
-    clearTimeout(timer);
-    update();
-});
-
 async function update() {
     const query = input.value.trim();
     const url = '/history/' + (query ? '?q=' + encodeURIComponent(query) : '');
@@ -24,7 +18,7 @@ async function update() {
             document.getElementById(id).innerHTML = page.getElementById(id).innerHTML;
         }
         history.replaceState(null, '', url); // Going back from an article returns to these results
-    } catch (error) {
-        if (error.name !== 'AbortError') location.assign(url);
+    } catch {
+        // Replaced by a newer request, or offline. The Search button still loads the results as a page.
     }
 }

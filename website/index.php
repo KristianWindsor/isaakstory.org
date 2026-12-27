@@ -1,6 +1,12 @@
 <?php
 $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 
+// A path with // or .. could reach a file past the rules below, such as an unpublished article
+if (!is_string($uri) || preg_match('~//|/\.\.?(/|$)~', $uri)) {
+    http_response_code(404);
+    exit;
+}
+
 // Keep a single copy of the historical plates. Only these filenames have public routes.
 if (str_starts_with($uri, '/eureka/archive/')) {
     $name = substr($uri, strlen('/eureka/archive/'));
@@ -27,11 +33,7 @@ if (preg_match('~^/(?:eureka|borders|family-tree)/(?:data|vendor|js)/[a-z0-9.-]+
     exit;
 }
 
-// Articles are only served as checked pages. A path with .. could otherwise reach their files below.
-if (preg_match('~/\.\.?(/|$)~', $uri)) {
-    http_response_code(404);
-    exit;
-}
+// Articles are only served as checked pages, never as files
 if (preg_match('~^/history/(?!history\.css$|search\.js$)~i', $uri)) {
     require __DIR__ . '/lib/history-pages.php';
     serveHistory($uri);

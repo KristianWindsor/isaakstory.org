@@ -59,6 +59,7 @@ figure { margin: 2rem 0; text-align: center; }
 article img { max-width: 100%; height: auto; border: 1px solid #e0d8cf; }
 figcaption { margin: .4rem auto 0; max-width: 32rem; font-size: .88rem; line-height: 1.5; color: #55493d; }
 figcaption em { font-style: normal; }
+figcaption em em { font-style: italic; }
 blockquote { margin: 1.4rem 0; padding-left: 1.2rem; border-left: 3px solid #d8cfc4; }
 .scroll { overflow-x: auto; margin: 0 0 1.4rem; }
 table { border-collapse: collapse; font-size: .92rem; line-height: 1.5; }

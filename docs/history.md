@@ -19,7 +19,7 @@ David Isaak (1860–1917) ran a hardware store in [Eureka](eureka-south-dakota.m
 - **Opening:** Start with one `#` title. The first paragraph is also the preview, shown elsewhere as plain text, so it has to make sense alone. Use `##` for sections. An article with four or more gets a list of contents.
 - **Links:** Write paths relative to the file, so they work on GitHub too. Paths into `research/` open on GitHub. A link to an article that doesn't exist yet appears as ordinary text and starts working once that article is published. Each article lists the others that link to it.
 - **References:** Use footnotes as above, or cite `[1]` from a numbered list under `## References`. The site numbers them and links both ways.
-- **Pictures:** Put the files in `website/img/`. Give each one alt text and a caption in italics on the next line, with its credit.
+- **Pictures:** Put the files in `website/img/`. Give each one alt text and, just below it, a caption in italics with its credit.
 
 HTML isn't supported. An HTML comment keeps the whole article off the site.
 
@@ -40,7 +40,7 @@ facts:
 | Key | Use |
 |---|---|
 | `kind` | Section of the index: `person`, `place`, `business`, `event`, `ship` or `topic` |
-| `aliases` | Other names and spellings to search for, separated by semicolons |
+| `aliases` | Other names and spellings to search for, separated by semicolons. The page lists them |
 | `dates` | Short dates shown beside the title, such as `1884–1911` |
 | `facts` | Labels and values, indented by two spaces. Values can have links and citations |
 | `tree` | The person's ID in the [family tree](family-tree.md). It supplies `kind`, dates, birth, death and other names, so leave those out unless the article differs |

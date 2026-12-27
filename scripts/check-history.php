@@ -25,10 +25,10 @@ function exampleSite(): string
     foreach (['research' => "$root/research", 'website/family-tree/data' => "$site/family-tree/data"] as $from => $to) {
         symlink(realpath($from), $to);
     }
-    foreach (['novel', 'img', 'eureka', 'borders'] as $name) {
+    mkdir("$site/lib");
+    foreach (array_diff(array_map('basename', glob('website/*', GLOB_ONLYDIR)), ['history', 'family-tree', 'lib']) as $name) {
         symlink(realpath("website/$name"), "$site/$name");
     }
-    mkdir("$site/lib");
     foreach ([...glob('website/*.*'), ...glob('website/lib/*'), ...glob('website/history/*.{css,js}', GLOB_BRACE)] as $file) {
         copy($file, $site . substr($file, strlen('website')));
     }
@@ -167,7 +167,7 @@ foreach ($broken as $name => $text) {
     article($name, $text);
     $slug = basename($name, '.md');
     foreach (["/history/$name", "/history/$slug", "/history/$slug/", "/novel/../history/$name", "/./history/$name",
-        "/history/%2e/$name", "//history/$name", "/HISTORY/$name", "/%68istory/$name", "/novel/..%2fhistory/$name"] as $path) {
+        "/history/%2e/$name", "//history/$name", "//.//history/$name", "//..//history/$name", "http://localhost//history/$name", "//x//history/$name", "/HISTORY/$name", "/%68istory/$name", "/novel/..%2fhistory/$name"] as $path) {
         [$status, , $body] = get($path);
         check(($status === 404 || $body === $home) && !str_contains($body, 'SECRET'), "$path returned $status or leaked $name");
     }
@@ -182,10 +182,32 @@ foreach (['/history/no-such-article', '/history/../index.php', '/history/..%2fin
 }
 check(str_contains(get('/history/anna-muster')[2], 'href="/history/anna-muster-1881"'), 'A near miss should suggest articles');
 
+// Formats that an author who hasn't read docs/history.md might use
+$picture = '![A view](/img/photos/1892-eureka-wheat-market.jpg';
+$formats = [
+    "Open.[^1]\n\n[^1]: A note" => ['Open.', '<h2 id="references">References</h2>', '<li id="ref-1">A note'],
+    "Came in [1893] [1].\n\n## Sources\n\nThe sources:\n\n1. One\n   more\n\n2. Two" => ['Came in [1893].', 'in [1893]<sup id="cite-1">',
+        "<p>The sources:</p>\n<ol", '<li id="ref-1">One' . "\nmore", '<li id="ref-2">Two</li>'],
+    "Open.[^1] [1]\n\n## Notes\n\n[^1]: A note\n\n## Sources\n\n1. Book" => ['Open.', '<li id="ref-1">A note', 'start="2"', '<li id="ref-2">Book'],
+    "$picture)\n\n*The _Ems_ at sea. Museum.*\n\nOpen." => ['Open.', '<figcaption><em>The <em>Ems</em> at sea. Museum.</em></figcaption>'],
+    "$picture)\n*At sea.* [Museum](https://example.com)\n\nOpen." => ['Open.', 'Museum</a></figcaption>'],
+    "$picture \"At sea. Museum.\")\n\n*Mosel* sailed." => ['Mosel sailed.', '<figcaption>At sea. Museum.</figcaption>', '<p><em>Mosel</em> sailed.</p>'],
+    "> A motto.\n\nOpen.\r\n\r\n- [A map](/eureka/archive/1893-sheet-1.jpg)\n- [The novel](/novel)\n- `[^x]`" => ['Open.', '<li><code>[^x]</code></li>'],
+];
+foreach ($formats as $text => $expected) {
+    article('example.md', "---\naliases: [Dee, \"Didi\"]\nfacts:\n  1893: Built\n---\n# Example\n\n$text");
+    $summary = json_decode(page('/history/index.json'), true)['example']['summary'] ?? null;
+    check($summary === array_shift($expected), "Wrong summary for $text: $summary");
+    contains('/history/example', '<dt>1893</dt><dd>Built</dd>', '<dd>Dee, Didi</dd>', ...$expected);
+    check(problems() === '', "Unexpected problems for $text: " . problems());
+}
+
 // Broken references keep an article readable, but fail the check
 $faults = [
     'cites a source [^9].' => '[^9] has no reference',
     'cites a source [7].' => '[7] has no reference',
+    "was here.[^a]\n\n[^a]: One\n[^a]: Two" => 'defined more than once',
+    'was [here](/eureka/#1700/store).' => 'Broken link to /eureka/#1700/store',
     'was [here](#nowhere).' => 'Broken link to #nowhere',
     'was [here](musterdorf.md#nowhere).' => 'Broken link to /history/musterdorf#nowhere',
     'was [here](/nowhere).' => 'Broken link to /nowhere',
@@ -202,6 +224,8 @@ foreach ($faults as $text => $problem) {
     contains('/history/example', '<h1>Example</h1>', '<p>It ');
     check(str_contains(problems(), $problem), "scripts/check-articles.php should report: $problem");
 }
+article('example.md', "---\neureka: 1700/store\n---\n# Example[^1]\n\nOpen.\n");
+check(str_contains(problems(), 'Unknown eureka place') && str_contains(problems(), 'Move the citation'), 'scripts/check-articles.php missed a year or title');
 article('example.md', "---\ntree: c999\neureka: store\n---\n# Musterdorf\n\nNo dates.\n");
 foreach (['The family tree has no c999', 'eureka: store already belongs to', 'Readers can\'t tell it from'] as $problem) {
     check(str_contains(problems(), $problem), "scripts/check-articles.php should report: $problem");

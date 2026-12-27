@@ -170,9 +170,13 @@ function historyList(array $articles, string $class = ''): void
     echo "    <ul class=\"articles $class\">\n";
     foreach ($articles as $slug => $article) {
         $dates = historyDates($article);
+        $summary = $article['summary'];
+        if ($class === 'brief') { // One line has no room to repeat the title
+            $summary = preg_replace('/^(?:The )?' . preg_quote($article['title'], '/') . '(?: \([^)]*\))?,? /u', '', $summary);
+        }
         echo "        <li><a href=\"/history/$slug\">{$article['titleHtml']}</a>",
             $dates === '' ? '' : ' <span class="dates">' . htmlspecialchars($dates) . '</span>',
-            '<p>', htmlspecialchars($article['summary']), "</p></li>\n";
+            '<p>', htmlspecialchars($summary), "</p></li>\n";
     }
     echo "    </ul>\n";
 }
@@ -217,7 +221,7 @@ function historyArticle(array $article, string $body, array $facts): void
     }
     $aside = ob_get_clean();
     // After the opening paragraph
-    $body = preg_replace_callback('~<p>.*?</p>~s', fn($match) => $match[0] . $aside, $body, 1);
+    $body = preg_replace_callback(HISTORY_OPENING, fn($match) => $match[0] . $aside, $body, 1);
 
     echo "<article>\n<h1>{$article['titleHtml']}</h1>\n";
     if ($namesakes = historyNamesakes($article)) {

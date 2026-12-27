@@ -6,6 +6,8 @@ require_once __DIR__ . '/eureka-archive.php';
 
 const HISTORY_KINDS = ['person' => 'People', 'place' => 'Places', 'business' => 'Businesses',
     'event' => 'Events', 'ship' => 'Ships', 'topic' => 'Topics'];
+// The first paragraph that isn't part of a quotation or list
+const HISTORY_OPENING = '~<(blockquote|ul|ol|table)\b.*?</\1>(*SKIP)(*FAIL)|<p>(.*?)</p>~s';
 const HISTORY_REPO = 'https://github.com/KristianWindsor/isaakstory.org/blob/main/';
 
 // All published articles by slug, in order of title
@@ -58,13 +60,9 @@ function historyParse(string $slug, string $text): array
         throw new DomainException('It has more than one # title');
     }
 
-    // The preview is the first paragraph without its markup and citations. Pictures can come before it.
-    $opening = preg_split('/^##/m', $body, 2)[0];
-    $opening = preg_replace('/\s*(?:\[\^[\w-]+\]|\[\\\\?\[?\d+\\\\?\]?\](?:\(#[^)]*\)|(?!\()))/', '', $opening);
-    preg_match_all('/^\[[^]^]+\]:.*$/m', $body, $definitions);
     $markdown = new ArticleMarkdown();
-    $html = $markdown->text($opening . "\n\n" . implode("\n", $definitions[0]));
-    if (!preg_match('~<p>(.*?)</p>~s', $html, $lead) || ($summary = historyPlain($lead[1])) === '') {
+    $summary = $markdown->opening($body);
+    if ($summary === '') {
         throw new DomainException('It has no opening paragraph');
     }
     $titleHtml = $markdown->line($title[1]);
@@ -105,8 +103,12 @@ function historyFrontMatter(string $text): array
             throw new DomainException('List the facts on indented lines below facts:');
         }
         if ($value !== '') {
-            $list = in_array($key, ['aliases', 'formerly'], true);
-            $meta[$key] = $list ? array_values(array_filter(array_map('trim', explode(';', $value)))) : $value;
+            if (in_array($key, ['aliases', 'formerly'], true)) {
+                // YAML's own [a, b] works too
+                $names = preg_match('/^\[(.*)\]$/', $value, $list) ? explode(',', $list[1]) : explode(';', $value);
+                $value = array_values(array_filter(array_map(fn($name) => trim($name, " \"'"), $names)));
+            }
+            $meta[$key] = $value;
         }
     }
     return $meta;
@@ -181,7 +183,7 @@ function historyFacts(array $article): array
         $person = historyPerson($article) ?? [];
         $facts[$label] = implode(' · ', array_filter(array_map(fn($key) => $person[$key] ?? '', $keys)));
     }
-    $facts = array_merge($facts, $article['facts']);
+    $facts = array_replace($facts, $article['facts']);
     $facts['Other names'] ??= implode(', ', historyAliases($article));
     return array_filter($facts, fn($fact) => $fact !== '');
 }
@@ -190,7 +192,7 @@ function historyFacts(array $article): array
 function historyTreeOpensPeople(): bool
 {
     static $opens;
-    return $opens ??= (bool) preg_match('~person\\\\?/~',
+    return $opens ??= (bool) preg_match('~#person\\\\?/~',
         implode('', array_map('file_get_contents', glob(__DIR__ . '/../family-tree/js/*.js'))));
 }
 
@@ -219,6 +221,9 @@ function historyPlace(array $article, string $source): ?array
 {
     if (!preg_match('~^(?:(\d{4})/)?([a-z0-9-]+)$~D', $article[$source] ?? '', $match)) {
         return null;
+    }
+    if ($source === 'eureka' && $match[1] !== '' && !is_file(__DIR__ . "/../eureka/data/$match[1].json")) {
+        return null; // No survey that year
     }
     $place = historyRecord($source, $match[2]);
     return $place && $match[1] !== '' ? ['year' => $match[1]] + $place : $place;
@@ -285,8 +290,8 @@ function historyLink(string $href): ?string
         $slug = historySlug($match[1]);
         return $slug === null ? null : "/history/$slug$rest";
     }
-    if ($path === '/family-tree/' && preg_match('~^#person/(.*)$~s', $rest, $match)) {
-        return historyTreeOpensPeople() && historyRecord('tree', $match[1]) ? $path . $rest : null;
+    if (rtrim($path, '/') === '/family-tree' && preg_match('~^#person/(.*)$~s', $rest, $match)) {
+        return historyTreeOpensPeople() && historyRecord('tree', $match[1]) ? "/family-tree/$rest" : null;
     }
     return preg_replace('~^(/novel/.+)\.md$~', '$1', $path) . $rest;
 }
@@ -352,8 +357,8 @@ function historyImage(string $src): ?string
 final class ArticleMarkdown extends Parsedown
 {
     private const REFERENCES = '/^##\s+(?:References|Sources|Notes|Citations)[\s#]*$/i';
-    private const LIST = "\u{E000}"; // Holds the place of the reference list
-    private array $notes = [];
+    private const LIST = "\u{E000}"; // With a number, holds the place of a list of references
+    private array $notes = []; // "^name" for footnotes, or the number in a list
     private array $anchors = [];
 
     public function __construct()
@@ -369,29 +374,44 @@ final class ArticleMarkdown extends Parsedown
         $html = $this->captionImages(preg_replace('~\s+(?=<sup id="cite-)~', '', $html));
         $html = str_replace(['<table>', '</table>'], ['<div class="scroll"><table>', '</table></div>'], $html);
         $facts = array_map(fn($fact) => $this->line($fact), historyFacts($article));
-        return [str_replace('<p>' . self::LIST . '</p>', $this->referenceList(), $html), $facts];
+        $texts = array_map(fn($note) => $this->line($note['text']), $this->notes);
+        $html = preg_replace_callback('~<p>' . self::LIST . '(\d+)</p>~u', fn($match) => $this->referenceList((int) $match[1], $texts), $html);
+        return [$html, $facts];
     }
 
-    // References are written as [^1]: footnotes, or as a numbered list in the References section and cited as [1]
+    // The first paragraph as plain text, without citations. Pictures and quotations can come before it.
+    public function opening(string $body): string
+    {
+        $markdown = $this->takeReferences($body);
+        preg_match_all('/^\[[^]^]+\]:.*$/m', $markdown, $definitions);
+        $html = $this->text(preg_split('/^##/m', $markdown, 2)[0] . "\n\n" . implode("\n", $definitions[0]));
+        $html = preg_replace('~\s*<sup id="cite-.*?</sup>~s', '', $this->captionImages($html));
+        return preg_match(HISTORY_OPENING, $html, $match) ? historyPlain($match[2]) : '';
+    }
+
+    // References are written as [^1]: footnotes, or as a numbered list in the References section and cited as [1].
+    // Each such section keeps its own list. Footnotes from elsewhere go in the first.
     private function takeReferences(string $markdown): string
     {
-        $kept = [];
-        $item = $heading = $place = null;
+        $kept = $places = [];
+        $item = $section = null;
         $listed = 0;
-        $blank = $inSection = false;
+        $blank = false;
         foreach (explode("\n", $markdown) as $line) {
             if (str_starts_with($line, '#')) {
-                $item = null;
-                if ($inSection = (bool) preg_match(self::REFERENCES, $line)) {
-                    $heading = count($kept);
+                $item = $section = null;
+                if (preg_match(self::REFERENCES, $line)) {
+                    $section = count($places);
+                    $places[] = count($kept) + 1;
                 }
-            } elseif (preg_match('/^\[\^([\w-]+)\]:\s*(.*)$/', $line, $match)
-                || ($inSection && preg_match('/^(\d+)[.)]\s+(.*)$/', $line, $match))) {
-                $item = str_starts_with($line, '[') ? $match[1] : ++$listed;
-                $this->notes[$item] = ['number' => count($this->notes) + 1, 'text' => $match[2], 'uses' => 0];
-                if ($inSection) {
-                    $place ??= count($kept);
+            } elseif (preg_match('/^\[(\^[\w-]+)\]:\s*(.*)$/', $line, $match)
+                || ($section !== null && preg_match('/^(\d+)[.)]\s+(.*)$/', $line, $match))) {
+                $item = $line[0] === '[' ? $match[1] : ++$listed;
+                // The list belongs after any words that introduce it
+                if ($section !== null && !in_array($section, array_column($this->notes, 'section'), true)) {
+                    $places[$section] = count($kept);
                 }
+                $this->notes[$item] ??= ['section' => $section ?? 0, 'text' => $match[2], 'uses' => 0];
                 $blank = false;
                 continue;
             } elseif ($item !== null && trim($line) !== '' && (!$blank || ctype_space($line[0]))) {
@@ -404,21 +424,27 @@ final class ArticleMarkdown extends Parsedown
             }
             $kept[] = $line;
         }
-        if ($this->notes) {
-            if ($heading === null) {
-                array_push($kept, '', '## References', '');
-                $place = count($kept);
+        if ($this->notes && !$places) {
+            array_push($kept, '', '## References');
+            $places[] = count($kept);
+        }
+        uasort($this->notes, fn($a, $b) => $a['section'] <=> $b['section']);
+        foreach (array_keys($this->notes) as $index => $key) {
+            $this->notes[$key]['number'] = $index + 1;
+        }
+        foreach (array_reverse($places, true) as $section => $place) {
+            if (in_array($section, array_column($this->notes, 'section'), true)) {
+                array_splice($kept, $place, 0, ['', self::LIST . $section, '']);
             }
-            array_splice($kept, $place ?? $heading + 1, 0, ['', self::LIST, '']);
         }
         return implode("\n", $kept);
     }
 
-    private function referenceList(): string
+    private function referenceList(int $section, array $texts): string
     {
-        $html = '';
-        $texts = array_map(fn($note) => $this->line($note['text']), $this->notes);
-        foreach ($this->notes as $id => ['number' => $number, 'uses' => $uses]) {
+        $notes = array_filter($this->notes, fn($note) => $note['section'] === $section);
+        $html = '<ol class="references" start="' . reset($notes)['number'] . "\">\n";
+        foreach ($notes as $id => ['number' => $number, 'uses' => $uses]) {
             $html .= "<li id=\"ref-$number\">$texts[$id]";
             for ($use = 1; $use <= $uses; $use++) {
                 $cite = "cite-$number" . ($use > 1 ? "-$use" : '');
@@ -427,18 +453,22 @@ final class ArticleMarkdown extends Parsedown
             }
             $html .= "</li>\n";
         }
-        return "<ol class=\"references\">\n$html</ol>";
+        return "$html</ol>";
     }
 
     // [^1], [1], [1](#ref-1) and [[1]](#ref-1)
     protected function inlineCitation($Excerpt)
     {
-        if (!preg_match('/^(?|\[\^([\w-]+)\]|\[\\\\?\[?(\d+)\\\\?\]?\](?:\(#[^)]*\)|(?!\()))/', $Excerpt['text'], $match)
-            || !isset($this->notes[$match[1]])) {
+        if (!preg_match('/^(?|\[(\^[\w-]+)\]|\[\\\\?\[?(\d+)\\\\?\]?\](?:\(#[^)]*\)|(?!\()))/', $Excerpt['text'], $match)) {
             return null;
         }
-        $number = $this->notes[$match[1]]['number'];
-        $use = ++$this->notes[$match[1]]['uses'];
+        // Either form can cite the other kind of reference if only that one exists
+        $id = isset($this->notes[$match[1]]) ? $match[1] : ($match[1][0] === '^' ? substr($match[1], 1) : "^$match[1]");
+        if (!isset($this->notes[$id])) {
+            return null;
+        }
+        $number = $this->notes[$id]['number'];
+        $use = ++$this->notes[$id]['uses'];
         return ['extent' => strlen($match[0]), 'element' => [
             'name' => 'sup',
             'attributes' => ['id' => "cite-$number" . ($use > 1 ? "-$use" : '')],
@@ -483,15 +513,30 @@ final class ArticleMarkdown extends Parsedown
         return $block;
     }
 
-    // An image alone in its paragraph becomes a figure. Its caption is the image's title or an italic line
-    // below it, plus any line after that which starts with a word such as Source.
+    // An image alone in its paragraph becomes a figure. Its caption is the image's title, an italic line below it,
+    // and a line after that which starts with a word such as Source.
     private function captionImages(string $html): string
     {
-        $italic = '<em>(?:(?!</?em>|</p>).)*</em>[.\s]*';
-        return preg_replace_callback("~<p>(<img [^>]*>)(?:\s*($italic))?</p>(?:\n<p>($italic)</p>)?(?:\n<p>((?:Source|Credit|Photo(?:graph)?):(?:(?!</p>).)*)</p>)?~s", function ($match) {
-            preg_match('/ title="([^"]*)"/', $match[1], $title);
-            $image = str_replace($title[0] ?? ' title=""', '', $match[1]);
-            $lines = array_filter([$title[1] ?? '', ...array_slice($match, 2)]);
+        $text = '((?:[^<]++|<(?!/p>))*+)';
+        return preg_replace_callback("~<p>(<img [^>]*+>)\s*+$text</p>(?:\n<p>(?!<img )$text</p>)?+(?:\n<p>(?!<img )$text</p>)?+~", function ($match) {
+            [$original, $image, $below] = $match;
+            $after = array_slice($match, 3); // The next paragraphs, which may hold the caption
+            $lines = [];
+            if (preg_match('/ title="([^"]*)"/', $image, $title)) {
+                $image = str_replace($title[0], '', $image);
+                $lines[] = $title[1];
+            }
+            if ($below !== '') {
+                if (!$this->isCaption($below)) {
+                    return $original; // A picture within a line of text
+                }
+                $lines[] = $below;
+            } elseif ($after && $this->isCaption($after[0])) {
+                $lines[] = array_shift($after);
+            }
+            if ($lines && $after && preg_match('/^(?:Source|Credit|Photo(?:graph)?):/', $after[0])) {
+                $lines[] = array_shift($after);
+            }
             preg_match('/ src="([^"]*)"/', $image, $src);
             $file = historyImage(html_entity_decode($src[1]));
             if ($file !== null && ($size = getimagesize($file))) {
@@ -499,7 +544,16 @@ final class ArticleMarkdown extends Parsedown
                 $scale = min(1, 608 / $size[0], 560 / $size[1]);
                 $image = str_replace('<img ', sprintf('<img width="%d" height="%d" loading="lazy" ', round($size[0] * $scale), round($size[1] * $scale)), $image);
             }
-            return "<figure>$image" . ($lines ? '<figcaption>' . implode(' ', $lines) . '</figcaption>' : '') . '</figure>';
+            return "<figure>$image" . ($lines ? '<figcaption>' . implode(' ', $lines) . '</figcaption>' : '') . '</figure>'
+                . implode('', array_map(fn($paragraph) => "\n<p>$paragraph</p>", $after));
         }, $html);
+    }
+
+    // Italic apart from links and citations, or an italic sentence and then its credit
+    private function isCaption(string $html): bool
+    {
+        return preg_match('~^(<em>(?:[^<]++|<(?!/?em>)|(?1))*+</em>)(.*)$~s', $html, $match)
+            && (preg_match('/[.!?]$/', strip_tags($match[1]))
+                || !preg_match('/[\p{L}\p{N}]/u', strip_tags(preg_replace('~<(a|sup)\b.*?</\1>~s', '', $match[2]))));
     }
 }
