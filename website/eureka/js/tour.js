@@ -25,7 +25,7 @@ export class Tour {
     $('tour-back').onclick = () => this.visit(this.index - 1);
     $('tour-next').onclick = () => { if (this.index + 1 < this.stops.length) this.visit(this.index + 1); else this.finish(); };
     $('tour-show').onclick = () => this.point($('tour-show').getAttribute('aria-pressed') !== 'true');
-    $('tour-retry').onclick = () => this.visit(this.index);
+    $('tour-retry').onclick = () => this.visit(this.index, true);
     controls.addEventListener('arrived', () => { this.landed = true; });
     addEventListener('keydown', e => this.key(e));
     this.invite();
@@ -34,10 +34,7 @@ export class Tour {
   get stop() { return this.stops[this.index]; }
 
   /** At a stop in the street, no passing traffic: it would drive through the visitor and hide the store. */
-  get quiet() {
-    const { here, controls: { view } } = this;
-    return this.open && 'look' in here && (this.moving || Math.hypot(view.x - here.x, view.z - here.z) < 8);
-  }
+  get quiet() { return this.open && 'look' in this.here; }
 
   // ---- Going from stop to stop --------------------------------------------
 
@@ -46,6 +43,7 @@ export class Tour {
     const last = this.open ? this.here : null, stop = this.stops[index];
     const { album, finder } = this;
     this.clear(); // first, because closing a panel moves the focus
+    this.show(this.year()); // forget any other survey still loading
     this.index = index;
     this.open = this.moving = true;
     this.here = this.place(stop);
@@ -83,7 +81,7 @@ export class Tour {
       console.error(error);
       if (!current()) return;
       this.moving = false;
-      this.stuck = true;
+      this.stuck = { ...this.controls.view };
       $('tour-trouble').hidden = false;
     }
   }
@@ -111,9 +109,11 @@ export class Tour {
     return this.landed;
   }
 
+  /** Where to stand for a stop. The card leaves less room beside it in a smaller window. */
   place({ place }) {
-    const { narrow, ...wide } = this.places[place], key = place + this.compact();
-    if (this.spot?.key !== key) this.spot = { key, at: this.compact() ? { ...wide, ...narrow } : wide };
+    const { narrow, medium, ...wide } = this.places[place];
+    const size = this.compact() ? 'narrow' : innerWidth < 1200 ? 'medium' : 'wide', key = place + size;
+    if (this.spot?.key !== key) this.spot = { key, at: { ...wide, ...{ narrow, medium }[size] } };
     return this.spot.at;
   }
 
@@ -128,12 +128,14 @@ export class Tour {
   /** Every frame: step aside once the visitor goes off on their own. */
   update() {
     if (!this.open) return;
-    const { stop, album } = this;
+    const { stop, album, stuck, controls: { view } } = this;
+    $('tour-show').disabled = !album.ready;
     if (this.busy() || album.dialog.open && album.view.id !== stop.photo) { this.pause(); return; }
-    if (this.moving || this.stuck) return;
+    if (stuck && Math.hypot(view.x - stuck.x, view.z - stuck.z) > 150) this.pause();
+    if (this.moving || stuck) return;
     if (stop.photo ? !album.dialog.open : !this.near() || ![stop.year, stop.compare].includes(this.year())) { this.pause(); return; }
     // Dragging across to the town, or changing the year, finds the answer too.
-    if ($('tour-found').hidden && (stop.when === 'model' && album.ready && album.split < this.middle(stop) || stop.compare === this.year())) this.answer();
+    if ($('tour-found').hidden && (stop.when === 'model' && album.ready && album.showing < this.middle(stop) || stop.compare === this.year())) this.answer();
     if (stop.compare) this.date();
   }
 
@@ -143,7 +145,8 @@ export class Tour {
   pause() {
     const focused = $('tour').contains(document.activeElement);
     this.trip++;
-    this.open = this.moving = this.stuck = false;
+    this.open = this.moving = false;
+    this.stuck = null;
     this.album.mark();
     $('tour').hidden = true;
     document.body.classList.remove('touring');
@@ -153,6 +156,7 @@ export class Tour {
 
   leave() {
     if (this.album.dialog.open) this.album.close();
+    this.show(this.year()); // stay in the year on the screen
     this.pause();
   }
 
@@ -188,7 +192,7 @@ export class Tour {
 
   tell(stop) {
     const { index, stops, album } = this;
-    this.stuck = false;
+    this.stuck = null;
     album.mark();
     $('tour-count').textContent = index + 1 + ' of ' + stops.length;
     $('tour-progress').style.width = (index + 1) / stops.length * 100 + '%';
@@ -204,10 +208,13 @@ export class Tour {
       const b = document.createElement('button');
       b.type = 'button';
       b.textContent = b.dataset.year = year;
-      b.onclick = () => this.show(year).catch(error => {
-        console.error(error);
-        $('tour-trouble').hidden = false;
-      });
+      b.onclick = async () => {
+        $('tour-trouble').hidden = true;
+        try { await this.show(year); } catch (error) {
+          console.error(error);
+          $('tour-trouble').hidden = false;
+        }
+      };
       return b;
     }));
     $('tour-years').hidden = !stop.compare;

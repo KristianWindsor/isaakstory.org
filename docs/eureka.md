@@ -55,13 +55,13 @@ There is one town and one camera. [viewfinder.js](../website/eureka/js/viewfinde
 
 **Take a guided tour** walks a visitor through the stops in [tour.json](../website/eureka/data/tour.json). [tour.js](../website/eureka/js/tour.js) runs them with the town’s own surveys, camera and photographs, so a stop holds no pictures or plans of its own. The visitor can wander off at any point. The card then folds into **Resume the tour**, which returns to the same stop.
 
-- `place` is where the visitor stands, by name from `places`. One in the air has `x`, `z`, `dist`, `yaw` and `pitch`, and one on the street has `x`, `z`, `yaw` and `look`. The angles are in radians and `yaw` runs counterclockwise from north. `narrow` replaces some values on a phone held upright. Leaving a photograph returns here, so keep it near the lens.
+- `place` is where the visitor stands, by name from `places`. One in the air has `x`, `z`, `dist`, `yaw` and `pitch`, and one on the street has `x`, `z`, `yaw` and `look`. The angles are in radians and `yaw` runs counterclockwise from north. `medium` replaces some values in a window under 1,200 pixels wide, where the card leaves less room, and `narrow` on a phone held upright. Leaving a photograph returns here, so keep it near the lens. Passing traffic leaves the scene at a stop on the street.
 - `year` must be one of the photograph’s `years`. At a stop on the street the survey changes after the visitor arrives, and at one in the air before they set off. The card gives the photograph’s date and the year of the town separately.
 - `try` asks the visitor to find something, and `found` is the answer. `ring` marks it on the print and `loupe` enlarges it over an empty part, both in fractions of the whole scan. With `"when": "model"` the answer appears once the visitor has uncovered the town there. `compare` adds a second survey to switch to.
 - `next` names what the next button leads to. Cite `sources` by key.
 - `minutes` is the length on the invitation. Time the walk again after a longer edit.
 
-The tour needs only `album.open(view, year)`, `album.close()`, `album.mix()`, `album.mark()`, `album.split`, `album.ready` and `album.dialog` from the photographs. Another way of comparing them that offers the same will inherit the stops.
+From the photographs the tour uses `album.open(view, year)`, `close()`, `mix()`, `mark()` and `about()`, and reads `views`, `view`, `ready`, `split`, `showing` and `dialog`. Another way of comparing them that offers the same will inherit the stops.
 
 ## Read a plan
 

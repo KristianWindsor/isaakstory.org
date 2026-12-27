@@ -221,6 +221,11 @@ export class Album {
     add([...loupe, loupe[2] * height / width], 'ring loupe').append(img);
   }
 
+  /** How much of the print shows the photograph just now, from the left, in percent. */
+  get showing() {
+    return $('plate').classList.contains('peek') ? 100 - 100 * Math.round(this.split / 100) : this.split;
+  }
+
   /** While held, show whichever of the photograph and the town is hidden. */
   peek(on) {
     clearTimeout(this.holding);
@@ -412,8 +417,7 @@ export class Album {
 
   /** Paint the photograph into a frame of the town, as it shows on the screen. */
   overlay(g, scale, rect) {
-    const { print } = this, peeking = $('plate').classList.contains('peek');
-    const part = peeking ? 1 - Math.round(this.split / 100) : this.split / 100;
+    const { print } = this, peeking = $('plate').classList.contains('peek'), part = this.showing / 100;
     if (!print || !part || $('plate').hidden) return;
     g.save();
     g.globalAlpha = peeking ? 1 : +getComputedStyle($('exposure')).opacity;

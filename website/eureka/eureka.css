@@ -442,13 +442,21 @@ body:has(#album[open]) #experience > :not(#view, #atlas, #still) { opacity: 0; v
   .touring .album-dock { flex-wrap: wrap; justify-content: space-between; gap: 10px 16px; padding: 12px 14px; }
   .touring .album-title { flex-basis: 100%; }
 }
+@media (max-width: 1199px) {
+  /* No room for a third column: the notes lie over the print. */
+  .touring #album:has(#photo-info:not([hidden])) { grid-template: 'nav exit' auto 'area area' minmax(0, 1fr) 'dock dock' auto / minmax(0, 1fr) auto; }
+  .touring #photo-info { grid-area: area; justify-self: end; align-self: end; width: min(350px, 100%); z-index: 1; }
+}
 @media (max-width: 1080px) {
   #corner { flex-direction: column; }
   #tour-start, #tour-restart { min-height: 50px; }
   body:not(.touring):not(.map-only) #panel { top: calc(var(--head) + 135px); max-height: calc(100% - var(--head) - var(--foot) - 245px); }
 }
 @media (max-width: 960px) {
-  .touring .album-actions { display: none; }
+  .touring .album-title { flex: 1; }
+  .touring .album-actions { flex: none; order: 1; }
+  .touring #comparison { flex: 1 0 100%; order: 2; }
+  .touring #go-photo { display: none; }
 }
 @media (max-width: 700px) {
   #corner { gap: 8px; }
@@ -489,7 +497,10 @@ body:has(#album[open]) #experience > :not(#view, #atlas, #still) { opacity: 0; v
   .touring #corner { visibility: hidden; }
   .touring #album { padding: var(--head) var(--gap) var(--foot) calc(40vw + 2 * var(--gap)); }
   .touring #album, .touring #album:has(#photo-info:not([hidden])) { grid-template: 'area' minmax(0, 1fr) 'dock' auto / minmax(0, 1fr); }
+  .touring #photo-info { width: min(350px, 90%); }
   .touring .album-dock { width: auto; justify-self: center; padding: 6px; }
   .touring .album-title { display: none; }
+  .touring .album-dock { flex-flow: row; }
+  .touring #comparison { flex: none; order: 0; }
   .touring #comparison button { padding: 0 14px; }
 }

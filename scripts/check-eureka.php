@@ -169,10 +169,9 @@ checkEureka(count($available) === count($years), 'Each survey needs an opening p
 $tour = townData('tour');
 foreach ($tour['places'] as $name => $spot) {
     $keys = isset($spot['look']) ? ['x', 'z', 'yaw', 'look'] : ['x', 'z', 'dist', 'yaw', 'pitch'];
-    $narrow = $spot['narrow'] ?? [];
-    unset($spot['narrow']);
-    checkEureka(numbers($spot, count($keys)) && !array_diff(array_keys($spot), $keys)
-        && numbers($narrow, count($narrow)) && !array_diff(array_keys($narrow), $keys), "Invalid place $name in the tour");
+    foreach ([$spot['medium'] ?? [], $spot['narrow'] ?? [], array_diff_key($spot, ['medium' => 1, 'narrow' => 1])] as $i => $part) {
+        checkEureka(numbers($part, $i === 2 ? count($keys) : count($part)) && !array_diff(array_keys($part), $keys), "Invalid place $name in the tour");
+    }
 }
 $fits = fn($box) => numbers($box, 4) && min($box) >= 0 && $box[2] > 0 && $box[3] > 0;
 foreach ($tour['stops'] as $stop) {

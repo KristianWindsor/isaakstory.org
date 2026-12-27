@@ -7,6 +7,7 @@ export function rides(life) {
   const result = [];
   for (const actor of life.actors) {
     if (actor.claimed && !actor.parked) continue;
+    if (actor.path && life.moving?.visible === false) continue; // out of the scene for now
     const { x, z, dx, dz, name } = actor;
     if (name === 'auto') result.push({ actor, x, z, dx, dz, car: true });
     for (const [along, offset] of RIGS[name].horses || []) {
