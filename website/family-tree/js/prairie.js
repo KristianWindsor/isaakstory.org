@@ -1,11 +1,10 @@
 import {
-    BoxGeometry, BufferGeometry, CylinderGeometry, DataTexture, DepthTexture, DoubleSide, Float32BufferAttribute,
-    Group, IcosahedronGeometry, InstancedBufferAttribute, InstancedBufferGeometry, LessEqualCompare, LinearFilter,
-    LinearMipmapLinearFilter, Matrix4, Mesh, Object3D, OrthographicCamera, RedFormat, RepeatWrapping, ShaderMaterial,
-    Sphere, SphereGeometry, Texture, UnsignedIntType, Vector2, Vector3, WebGLRenderTarget
+    BufferGeometry, DataTexture, DepthTexture, DoubleSide, Float32BufferAttribute, Group, InstancedBufferAttribute,
+    InstancedBufferGeometry, LessEqualCompare, LinearFilter, LinearMipmapLinearFilter, Matrix4, Mesh, OrthographicCamera,
+    RedFormat, RepeatWrapping, ShaderMaterial, Sphere, Texture, UnsignedIntType, Vector2, Vector3, WebGLRenderTarget
 } from '../../eureka/vendor/three-0.188.0.min.js';
 import {clamp, sequence, turn} from './layout.js';
-import {around, buildings, height, landmarks, meter, opening, photo, radii, street, sunlight, swell, toward, trees} from './place.js';
+import {around, height, meter, opening, radii, shores, sunlight, swell} from './place.js';
 import {air, shade} from './air.js';
 
 // Three octaves of tiling noise in one texture: broad, medium and fine, with
@@ -50,9 +49,10 @@ function geometry(attributes,indices) {
 }
 
 // The surveyed rings, with a few more by the roots. The slope that lowers the
-// horizon is left out of the shading.
+// horizon is left out of the shading. `low` tells hollows, where the grass stays
+// green, from rises.
 function land(step) {
-    const positions=[], normals=[], indices=[], n=around/step;
+    const positions=[], normals=[], hollows=[], indices=[], n=around/step;
     const rings=[0,0.6,1.2,1.8,2.4,3,4,5,6,7.5,...radii.filter(r=>r>8)].map(r=>r*meter);
     for (const [i,r] of rings.entries()) {
         const e=Math.max(60,((rings[i+1] ?? r)-(rings[i-1] ?? 0))/2);
@@ -61,84 +61,14 @@ function land(step) {
             positions.push(x,height(x,z),z);
             const v=new Vector3(swell(x-e,z)-swell(x+e,z),2*e,swell(x,z-e)-swell(x,z+e)).normalize();
             normals.push(v.x,v.y,v.z);
+            const w=30*meter+r*0.06, rim=swell(x-w,z)+swell(x+w,z)+swell(x,z-w)+swell(x,z+w);
+            hollows.push((rim/4-swell(x,z))/(w*0.022));
             if (!i || !j) continue;
             const b=i*(n+1)+j, c=b-n-1;
             indices.push(c-1,c,b,b,b-1,c-1);
         }
     }
-    return geometry({position:[positions,3],normal:[normals,3]},indices);
-}
-
-const box=(w,h,d,x=0,y=0,z=0)=>new BoxGeometry(w,h,d).translate(x,y+h/2,z);
-// A pitched roof with its ridge along z.
-function gable(w,h,d) {
-    const p=[], [a,b,c]=[-w/2,w/2,d/2];
-    p.push(a,0,c, b,0,c, 0,h,c, b,0,-c, a,0,-c, 0,h,-c);
-    p.push(b,0,c, b,0,-c, 0,h,-c, b,0,c, 0,h,-c, 0,h,c, a,0,-c, a,0,c, 0,h,c, a,0,-c, 0,h,c, 0,h,-c);
-    const g=geometry({position:[p,3]});
-    g.computeVertexNormals();
-    return g;
-}
-
-// Eureka as one mesh. Footprints, eaves and ridges were measured. The survey
-// doesn't tell colors, so those are made up.
-function settlement() {
-    const position=[], normal=[], tint=[], part=new Vector3(), nor=new Vector3(), at=new Object3D();
-    const add=(g,color,windows=0)=>{
-        const flat=g.index ? g.toNonIndexed() : g, p=flat.getAttribute('position'), n=flat.getAttribute('normal');
-        for (let i=0;i<p.count;i++) {
-            part.fromBufferAttribute(p,i).applyMatrix4(at.matrix);
-            nor.fromBufferAttribute(n,i).transformDirection(at.matrix);
-            position.push(part.x,part.y,part.z);
-            normal.push(nor.x,nor.y,nor.z);
-            tint.push(...color,windows);
-        }
-    };
-    const white=[0.93,0.91,0.86], tin=[0.76,0.79,0.81], roofs=[[0.36,0.33,0.33],[0.50,0.39,0.34],[0.62,0.63,0.63],[0.42,0.45,0.48]];
-    for (const {kind,x,y,z,w,d,h,eave,turn:angle,shade:s} of [...buildings,...landmarks]) {
-        at.position.set(x,y-20,z);
-        at.rotation.set(0,opening*Math.PI/180-angle,0);
-        at.updateMatrix();
-        if (kind==='tower') {
-            add(new SphereGeometry(0.5,16,10).scale(w,h*0.2,w).translate(0,h*0.9,0),white);
-            for (const [i,j] of [[-1,-1],[1,-1],[1,1],[-1,1]]) {
-                add(new CylinderGeometry(13,16,h*0.86,5).rotateZ(i*0.05).rotateX(-j*0.05).translate(i*w*0.36,h*0.43,j*w*0.36),tin);
-            }
-            add(new CylinderGeometry(26,26,h*0.84,6).translate(0,h*0.42,0),tin);
-        } else if (kind==='elevator') {
-            // The crib with its headhouse, a lower annex and the driveway shed.
-            add(box(w,h*0.79,d),white);
-            add(gable(d,h*0.04,w).rotateY(Math.PI/2).translate(0,h*0.79,0),roofs[2]);
-            add(box(w*0.94,h*0.17,d*0.5,0,h*0.8),white);
-            add(gable(d*0.52,h*0.035,w*0.96).rotateY(Math.PI/2).translate(0,h*0.97,0),roofs[2]);
-            add(box(w*0.62,h*0.6,d*0.9,0,0,-d*0.95),tin);
-            add(box(w*1.6,h*0.13,d*2.9,-w*0.55,0,-d*0.8),white);
-            add(gable(w*1.64,h*0.11,d*2.94).translate(-w*0.55,h*0.13,-d*0.8),roofs[2]);
-        } else {
-            const long=w>d, a=long ? d : w, b=long ? w : d, large=a*b>260*meter*meter;
-            const quarter=g=>long ? g.rotateY(Math.PI/2) : g;
-            add(quarter(box(a,eave+20,b)),large ? tin : s<0.62 ? white : s<0.8 ? [0.70,0.58,0.46] : [0.62,0.67,0.66],large ? 0 : s);
-            add(quarter(gable(a*1.06,h-eave,b*1.04)).translate(0,eave+20,0),large ? roofs[2] : roofs[Math.floor(s*37)%4]);
-        }
-    }
-    return geometry({position:[position,3],normal:[normal,3],tint:[tint,4]});
-}
-
-// The town's trees and the shelterbelts, one uneven crown each.
-function crowns(material) {
-    const shape=new IcosahedronGeometry(1,1), g=new InstancedBufferGeometry(), place=[], size=[];
-    g.setAttribute('position',shape.getAttribute('position'));
-    g.setAttribute('normal',shape.getAttribute('normal'));
-    for (const t of trees) {
-        place.push(t.x,t.y,t.z);
-        size.push(t.w*0.55,t.h,t.shade);
-    }
-    g.setAttribute('place',new InstancedBufferAttribute(Float32Array.from(place),3));
-    g.setAttribute('size',new InstancedBufferAttribute(Float32Array.from(size),3));
-    g.instanceCount=trees.length;
-    const mesh=new Mesh(g,material);
-    mesh.frustumCulled=false;
-    return mesh;
+    return geometry({position:[positions,3],normal:[normals,3],low:[hollows,1]},indices);
 }
 
 // One triangle per blade, seven to a tuft, always turned edge-out to the eye.
@@ -231,11 +161,11 @@ export function prairie(renderer,small,changed) {
     const uniforms={
         sun:{value:light}, night:{value:0}, shadows:{value:depth}, fromSun:{value:fromSun}, soft:{value:2/width},
         grain:{value:noise()}, wind:{value:new Vector2()}, pixel:{value:1},
-        blur:{value:0}, cloudy:{value:0}, surveyed:{value:0}
+        blur:{value:0}, cloudy:{value:0}
     };
-    const large=!small && renderer.capabilities.maxTextureSize>=8192;
-    uniforms.clouds={value:picture(large ? 'sky.webp' : 'sky-small.webp',()=>{uniforms.cloudy.value=1; changed();})};
-    uniforms.fields={value:picture('fields.webp',()=>{uniforms.surveyed.value=1; changed();})};
+    const large=!small && renderer.capabilities.maxTextureSize>=12288;
+    uniforms.clouds={value:picture(large ? 'clouds.webp' : 'clouds-small.webp',()=>{uniforms.cloudy.value=1; changed();})};
+    uniforms.lakes={value:picture('lakes.webp',changed)};
     const material=(vertexShader,fragmentShader,more={})=>new ShaderMaterial({uniforms,
         vertexShader:'varying vec3 world,N;\n'+vertexShader,
         fragmentShader:'varying vec3 world,N;\nuniform sampler2D grain;\n'+air+shade+lit+fragmentShader,...more});
@@ -253,24 +183,26 @@ export function prairie(renderer,small,changed) {
             vec2 at=aloft(world);
             vec3 color=skyward(at,blur);
             if (night>.5) {
-                vec2 grid=vec2(at.x*2400.,at.y*170.), cell=floor(grid);
+                vec2 grid=vec2(at.x*2400.,at.y*459.), cell=floor(grid);
                 float h=fract(sin(dot(cell,vec2(12.9898,78.233)))*43758.5453);
                 vec2 spot=.5+.3*(vec2(fract(h*57.),fract(h*131.))-.5)*2.;
                 float star=(1.-smoothstep(0.,.07+.09*pow(fract(h*17.),3.),length((fract(grid)-spot)*vec2(1.,.86))))*step(.87,h);
-                color+=star*(.22+.78*pow(fract(h*311.),5.))*smoothstep(.02,.16,at.y)*mix(vec3(.62,.83,.93),vec3(.95,.83,.63),step(.83,fract(h*71.)));
+                color+=star*(.22+.78*pow(fract(h*311.),5.))*smoothstep(.007,.06,at.y)*mix(vec3(.62,.83,.93),vec3(.95,.83,.63),step(.83,fract(h*71.)));
             }
             gl_FragColor=vec4(color+(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/255.,1.);
         }`,{depthWrite:false});
 
-    const east=toward(90,1);
     const ground=material(`
+        attribute float low;
+        varying float hollow;
         void main(){
             world=position;
             N=normal;
+            hollow=low;
             gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);
         }`,`
-        uniform sampler2D fields;
-        uniform float surveyed;
+        uniform sampler2D lakes;
+        varying float hollow;
         void main(){
             vec2 p=world.xz;
             float r=length(p), d=distance(cameraPosition,world);
@@ -278,29 +210,30 @@ export function prairie(renderer,small,changed) {
             float close=1.-smoothstep(4000.,14000.,d);
             float thatch=mix(.5,fine.b*.55+fine.g*.45,close);
             // Ripe seed heads over grass that is green again after rain.
-            vec3 color=mix(vec3(.385,.405,.165),vec3(.860,.690,.380),clamp(.14+.72*mid.g+.9*(thatch-.5)+.5*(broad.r-.5),0.,1.));
-            color=mix(color,vec3(.365,.475,.155),smoothstep(.50,.78,mid.a*.6+broad.a*.4)*.62);
-            float water=0.;
-            float far=smoothstep(${110*meter}.,${200*meter}.,r+1800.*(broad.g-.5))*surveyed;
-            if (far>0.) {
-                // The aerial photograph, unrolled by bearing and distance.
-                float turned=atan(p.x,-p.y)*.1591549, t=turned;
-                if (fwidth(turned)>.4) t=fract(turned+1.);
-                vec3 seen=texture2D(fields,vec2(t+${(opening/360).toFixed(5)},log(max(r,${photo[0]*meter}.)/${photo[0]*meter}.)/${Math.log(photo[1]/photo[0]).toFixed(5)})).rgb;
-                water=smoothstep(.12,.38,seen.b-max(seen.r,seen.g))*far;
-                // Midday in the photograph, evening here.
-                float gray=dot(seen,vec3(.3,.59,.11));
-                seen=mix(vec3(gray),seen,.80)*mix(vec3(.84,.90,.70),vec3(.98,.86,.62),smoothstep(-.02,.16,seen.r-seen.g));
-                seen*=.80+.34*mid.g+.20*(broad.g-.5)+(.34*(fine.g-.5)+.55*(mid.b-.5))*(1.-smoothstep(12000.,60000.,d));
-                color=mix(color,seen,far);
-            }
-            // Tenth Street, until the photograph takes over.
-            float side=abs(dot(p,vec2(${east.x.toFixed(5)},${east.z.toFixed(5)}))-${street}.);
-            float gravel=(1.-smoothstep(150.,205.,side+50.*(mid.b-.5)))*(1.-smoothstep(${400*meter}.,${800*meter}.,r));
-            color=mix(color,vec3(.70,.625,.50)*(.84+.32*thatch),gravel*.9);
+            vec3 color=mix(vec3(.470,.400,.165),vec3(.900,.690,.350),clamp(.18+.74*mid.g+.9*(thatch-.5)+.5*(broad.r-.5),0.,1.));
+            color=mix(color,vec3(.420,.470,.160),smoothstep(.54,.80,mid.a*.6+broad.a*.4)*.55);
+            // Farther off, sweeps of straw, russet and green follow the hollows.
+            vec4 sweep=texture2D(grain,p.yx/52000.+.17), wide=texture2D(grain,p/210000.+.53);
+            float far=smoothstep(3000.,14000.,r);
+            vec3 plain=mix(vec3(.735,.560,.275),vec3(.905,.735,.400),clamp(sweep.r*.8+wide.g*.6-.2,0.,1.));
+            plain=mix(plain,vec3(.640,.400,.215),smoothstep(.52,.74,sweep.a*.6+broad.r*.4)*.55);
+            plain=mix(plain,vec3(.430,.500,.175),smoothstep(.0,1.1,hollow+1.5*(sweep.g-.42)+.8*(broad.a-.5))*.72);
+            plain*=.82+.30*mid.g+.26*(broad.g-.5)+.40*(mid.b-.5)*(1.-smoothstep(12000.,60000.,d));
+            // Tussocks, drawn out sideways because the eye is low.
+            vec2 across=vec2(dot(p,vec2(viewMatrix[0][0],viewMatrix[2][0])),length(p-cameraPosition.xz));
+            float tussock=texture2D(grain,across*vec2(1./2600.,1./900.)).b*.6+texture2D(grain,across*vec2(1./7800.,1./4200.)+.4).b*.4;
+            plain*=1.+.75*(tussock-.5)*(1.-smoothstep(20000.,90000.,d));
+            color=mix(color,plain,far);
+            // Unrolled by bearing and distance.
+            float turned=atan(p.x,-p.y)*.1591549, t=turned;
+            if (fwidth(turned)>.4) t=fract(turned+1.);
+            float water=smoothstep(.35,.6,texture2D(lakes,vec2(t+${(opening/360).toFixed(5)},log(max(r,${shores[0]*meter}.)/${shores[0]*meter}.)/${Math.log(shores[1]/shores[0]).toFixed(5)})).r);
+            water*=step(${shores[0]*meter}.,r);
             vec3 n=normalize(N);
             n=normalize(n+vec3(mid.a-.5,0.,mid.g-.5)*.20*close+vec3(fine.g-.5,0.,fine.b-.5)*.34*close);
             float open=d<9000. ? sunlit(world,.0011) : 1.;
+            // The clouds lay broad shadows over the plain.
+            open*=1.-.80*smoothstep(.50,.62,texture2D(grain,p/330000.+.71).r*.75+sweep.r*.25)*smoothstep(9000.,30000.,r);
             // Worn earth and fallen leaves under the crown.
             float worn=exp(-r*r/60000.);
             color=mix(color,vec3(.36,.27,.165)*(.8+.5*thatch),worn*.7);
@@ -310,49 +243,10 @@ export function prairie(renderer,small,changed) {
             color=light(color,normalize(n+sun*.42),open,world);
             if (water>0.) {
                 vec2 at=aloft(world-cameraPosition);
-                color=mix(color,skyward(vec2(at.x,.10+.10*mid.r),3.5)*mix(1.02,.8,night),water);
+                color=mix(color,skyward(vec2(at.x,.05+.05*mid.r),3.5)*mix(1.02,.8,night),water);
             }
             gl_FragColor=vec4(misted(color,cameraPosition,world),1.);
         }`);
-
-    const leafy=material(`
-        attribute vec3 place,size;
-        varying float lift,own;
-        void main(){
-            // Lumps that differ from tree to tree.
-            float k=1.+.16*sin(position.x*5.+size.z*40.)+.14*sin(position.y*6.+position.z*4.+size.z*70.);
-            lift=position.y*.5+.5;
-            own=size.z;
-            world=place+vec3(position.x*size.x*k,size.y*(.54+.46*position.y*k),position.z*size.x*k);
-            N=normal;
-            gl_Position=projectionMatrix*viewMatrix*vec4(world,1.);
-        }`,`
-        varying float lift,own;
-        void main(){
-            // Ragged against the sky, like leaves.
-            vec3 n=normalize(N);
-            float ragged=texture2D(grain,vec2(world.x+world.z,world.y*1.3)/1400.+own).b;
-            if (abs(dot(n,normalize(cameraPosition-world)))<.50*smoothstep(.34,.75,ragged)) discard;
-            n=normalize(n+vec3(ragged-.5,(ragged-.5)*.6,.5-ragged)*1.5);
-            vec3 color=mix(vec3(.205,.300,.115),vec3(.360,.420,.150),own)*(.55+.62*lift)*(.72+.56*ragged);
-            gl_FragColor=vec4(misted(light(color,n,1.,world),cameraPosition,world),1.);
-        }`);
-
-    const plain=material(`
-        attribute vec4 tint;
-        varying vec4 dye;
-        void main(){
-            world=position; N=normal; dye=tint;
-            gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);
-        }`,`
-        varying vec4 dye;
-        void main(){
-            vec3 color=misted(light(dye.rgb,normalize(N),1.,world),cameraPosition,world);
-            // After dark, a lamp in about half the houses.
-            float lamp=step(.46,dye.w)*step(abs(N.y),.3);
-            color=mix(color,vec3(.93,.66,.30)*(.45+.55*fract(dye.w*37.)),night*lamp*.8);
-            gl_FragColor=vec4(color,1.);
-        }`,{side:DoubleSide});
 
     const grass=material(`
         uniform sampler2D grain;
@@ -378,9 +272,9 @@ export function prairie(renderer,small,changed) {
             N=vec3(0.,1.,0.);
             vec4 broad=texture2D(grain,root.xz/1500.+.31);
             vec3 cured=mix(vec3(.62,.470,.200),vec3(.95,.775,.420),clamp(look.x*.6+broad.g*.5,0.,1.));
-            cured=mix(cured,vec3(.47,.55,.19),smoothstep(.46,.74,broad.a*.75+look.x*.2)*.7);
+            cured=mix(cured,vec3(.56,.56,.20),smoothstep(.52,.80,broad.a*.75+look.x*.2)*.6);
             // Green at the foot, ripe at the tip.
-            cured=mix(vec3(.32,.40,.13),cured,.25+.75*t);
+            cured=mix(vec3(.42,.38,.13),cured,.25+.75*t);
             float open=sunlit(root+vec3(0.,tall*.5,0.),.0011);
             float through=pow(max(0.,dot(normalize(p-cameraPosition),sun)),2.);
             vec3 day=cured*(mix(.52,.80,t)+open*mix(.26,.62,t)*vec3(1.,.90,.66)+open*through*t*vec3(.42,.32,.12));
@@ -398,7 +292,7 @@ export function prairie(renderer,small,changed) {
     const field=new Mesh(land(small ? 2 : 1),ground);
     cover.frustumCulled=field.frustumCulled=false;
     const blades=grasses(grass,small ? 24000 : 46000);
-    group.add(cover,field,crowns(leafy),new Mesh(settlement(),plain),...blades);
+    group.add(cover,field,...blades);
 
     return {
         group, uniforms,

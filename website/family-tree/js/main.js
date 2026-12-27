@@ -304,8 +304,8 @@ function guide() {
         node('p','The chart and its handwritten additions supply the branches. A solid link can still rest on the chart alone. Profiles distinguish these links from those supported by other records. A question mark flags an uncertain reading or date.'),
         link('Read the source comparisons','https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/topics/isaak-family-tree.md'));
     section('The place');
-    content.append(node('p','The tree stands on the hill of Zion Lutheran Cemetery, just south of Eureka, South Dakota, where David and Gottlieb Isaak are buried. The opening view looks north-northeast toward the town.'),
-        node('p','The sky was filmed at the edge of Eureka on an August evening. The land, the lakes and the town’s trees and buildings follow aerial surveys. In life the town lies slightly higher than the hill. Here the ground slopes away on every side, so that the names stand against the sky. The tree is a symbol, and the cemetery’s stones and evergreens are left out.','note'),
+    content.append(node('p','The tree stands on the hill of Zion Lutheran Cemetery, just south of Eureka, South Dakota, where David and Gottlieb Isaak are buried. The opening view looks north-northeast, toward Eureka.'),
+        node('p','The hills and lakes follow aerial surveys. The town, roads, fields and the cemetery’s stones and evergreens are left out, as if nobody had settled here yet. The ground also slopes away on every side, more than in life, so that the names stand against the sky. The sky, the grass and the tree are imagined.','note'),
         link('Read about the cemetery','/history/zion-lutheran-cemetery-eureka'));
     section('Who is shown');
     content.append(node('p','This tree ends with Allegra’s generation. To protect relatives’ privacy, some branches end earlier. People born after 1929 appear only when there is evidence of their death. Recent entries with no reliable date are also omitted.'));

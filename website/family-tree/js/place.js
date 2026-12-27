@@ -1,15 +1,15 @@
 import {distance, eyeHeight} from './layout.js';
-import {buildings as houses, relief, trees as woods} from './land.js';
+import {relief} from './land.js';
 
-// The hill south of Eureka where the tree stands, at its true size and shape.
-// Plain numbers, shared by both renderers and the tests. docs/family-tree.md
+// The hill south of Eureka where the tree stands, at its true size and shape and
+// without anything people have added. Plain numbers, shared by both renderers and the tests. docs/family-tree.md
 // tells where they come from. 45 units make a meter.
 export const meter=45;
 const radians=Math.PI/180;
 
 // Compass bearing at the center of the opening view.
 export const opening=23;
-// The low evening light that reaches the hill under the clouds.
+// The low evening light. The sky in scripts/paint-sky.html has its sun here too.
 export const sun={bearing:281,height:13};
 
 export function toward(bearing,r) {
@@ -74,26 +74,6 @@ export const horizon=(()=>{
     return best;
 })();
 
-// Every tree and building that shows from the hill, as the lidar measured it.
-function read(text,size,make) {
-    const values=new Uint16Array(bytes(text).buffer), things=[];
-    for (let i=0;i<values.length;i+=size) {
-        const [bearing,r,...rest]=values.subarray(i,i+size);
-        const p=toward(bearing/100,r*meter);
-        things.push({...p,y:height(p.x,p.z),...make(rest.map(v=>v/10*meter),i/size)});
-    }
-    return things;
-}
-export const trees=read(woods,4,([w,h],i)=>({kind:'tree',w,h,shade:i*0.618%1}));
-export const buildings=read(houses,7,([w,d,a,eave,h],i)=>
-    ({kind:'house',w,d,h,eave:Math.min(eave,h*0.8),turn:a/meter*radians,shade:i*0.618%1}));
-// Two landmarks that need more than walls and a roof.
-export const landmarks=[['tower',8.7,1459,13,13,41],['elevator',26.8,1370,13.5,11,34]].map(([kind,bearing,r,w,d,h])=>{
-    const p=toward(bearing,r*meter);
-    return {kind,...p,y:height(p.x,p.z),w:w*meter,d:d*meter,h:h*meter,turn:-14*radians,shade:0.5};
-});
-
-// Tenth Street passes the cemetery this far east of the tree.
-export const street=108*meter;
-// The part of the photograph wrapped around the hill, in meters.
-export const photo=[60,15000];
+// The lakes go around the hill in a picture. Its rows run from the first of
+// these distances to the second, in meters, evenly in their logarithm.
+export const shores=[60,15000];

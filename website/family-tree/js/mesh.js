@@ -4,7 +4,7 @@ import {
 } from '../../eureka/vendor/three-0.188.0.min.js';
 import {barkTexture} from './bark.js';
 import {turn, twigWidth, leafRange} from './layout.js';
-import {air, shade, shrink} from './air.js';
+import {air, shade} from './air.js';
 import {prairie} from './prairie.js';
 
 // Build one indexed surface per material per generation, rather than
@@ -340,7 +340,7 @@ export function createModel(canvas,surfaces,lightingData,small,changed) {
             uniforms.pixel.value=1/(reach*scale*ratio);
             uniforms.focus.value=focus;
             // Texels of the sky to a pixel, as a level of detail.
-            uniforms.blur.value=Math.max(0,Math.log2((uniforms.clouds.value.image?.width || 1)/turn*shrink/(reach*scale*ratio)));
+            uniforms.blur.value=Math.max(0,Math.log2((uniforms.clouds.value.image?.width || 1)/turn/(reach*scale*ratio)));
             // Up close, let the far side of the tree recede sooner.
             uniforms.haze.value=[1300-650*near,0.55+0.2*near];
             uniforms.leafBand.value=clear.leaf;

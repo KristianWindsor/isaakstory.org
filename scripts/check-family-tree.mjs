@@ -10,8 +10,8 @@ import {sightlines} from '../website/family-tree/js/sight.js';
 import {specimens} from '../website/family-tree/js/wood.js';
 import {routePoints} from '../website/family-tree/js/trail.js';
 import {nameplates} from '../website/family-tree/js/labels.js';
-import {buildings, height, landmarks, meter, radii, survey, toward, trees} from '../website/family-tree/js/place.js';
-import {bottom, overhead, shrink, top} from '../website/family-tree/js/air.js';
+import {height, meter, radii, survey, toward} from '../website/family-tree/js/place.js';
+import {bottom, top} from '../website/family-tree/js/air.js';
 
 const data = JSON.parse(readFileSync('website/family-tree/data/family.json','utf8'));
 const ids = new Set(data.people.map(p=>p.id));
@@ -227,29 +227,11 @@ for (let bearing=0;bearing<360;bearing+=5) {
         }
     }
 }
-// The sky is fixed to the land. Every part of it moves by the same amount as the
-// view turns, and only the west gets the sunset.
-for (let bearing=0;bearing<360;bearing+=0.5) {
-    const here=overhead(bearing), next=overhead(bearing+0.01);
-    assert.ok(here[0].share===1 && here.every(s=>s.at>=0 && s.at<1));
-    for (const {at,sunset,share} of here) {
-        const then=next.find(s=>s.sunset===sunset);
-        if (then) assert.ok(Math.abs(((then.at-at)*360+540)%360-180-0.01*shrink)<1e-6,'The sky slips over the land at '+bearing+'°');
-        if (sunset && share>0.01 && Math.abs(at*360-275)<8) assert.ok(Math.abs(bearing-285)<4,'The sun sets at '+bearing+'°');
-    }
-}
-const [dusk]=overhead(285);
-assert.ok(dusk.sunset && Math.abs(dusk.at*360-275)<2,'The sunset is missing');
 // The pictures of the sky cover the heights that the shader expects.
-for (const name of ['sky','sky-small']) {
+for (const name of ['clouds','clouds-small']) {
     const file=readFileSync('website/family-tree/img/'+name+'.webp');
     const [w,h]=[file.readUInt16LE(26),file.readUInt16LE(28)];
     assert.ok(Math.abs(h/w*turn-(top-bottom))<0.005,name+' has the wrong shape');
-}
-assert.ok(trees.length>1000 && buildings.length>100);
-for (const t of [...trees,...buildings,...landmarks]) {
-    assert.ok([t.x,t.y,t.z,t.w,t.h].every(Number.isFinite) && t.h>0 && t.h<45*meter);
-    assert.ok(Math.hypot(t.x,t.z)>distance+300,'Too close to the camera');
 }
 // From every side the horizon lies under the second generation, so the names
 // have the sky behind them.
@@ -263,9 +245,6 @@ for (const radial of [0.57,1]) {
         }
     }
 }
-// Eureka is in the opening view, with the water tower west of the elevator.
-const [tower,elevator]=landmarks.map(t=>projection(initial,{cx:720,cy:420,unit:0.6}).project(t).x);
-assert.ok(tower>0 && tower<660 && elevator>tower && elevator<1440,'The town should show in the opening view');
 
 // Only a slow device gives up grass. Slow scrolling draws other frames between
 // the breeze's, which must not count.

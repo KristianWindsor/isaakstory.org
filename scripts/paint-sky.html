@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Paint the family tree’s sky</title>
+<p><button>Paint the sky</button> <a download="clouds.png" hidden>Save the picture</a></p>
+<p id="status" hidden></p>
+<canvas></canvas>
+<script type="module">
+// Paints the evening sky behind the family tree. Clouds are volumes: heaps of
+// rounded towers, broken up by three-dimensional noise, with sunlight followed
+// through them. Distances are in kilometers. x runs east, y up and z north.
+// docs/family-tree.md tells how to turn the result into the site’s pictures.
+const canvas=document.querySelector('canvas'), gl=canvas.getContext('webgl2',{preserveDrawingBuffer:true,antialias:false});
+gl.getExtension('EXT_color_buffer_float');
+gl.getExtension('OES_texture_float_linear');
+const top=0.62, bottom=-0.02, span=116, grain=0.24, wide=Math.round(2*span/grain), tall=54, loose=1.4;
+
+// Bearing, distance, radius, height of the top and height of the base.
+const towers=[
+    [4,50,8,7.5],[13,38,5,6.2,1.2],[31,46,9,11.4,1.3],[49,58,9,8.2],[66,42,6,6.4],[84,60,11,10.6],
+    [103,40,5,5.6],[118,52,9,9.4],[137,62,9,7.4],[160,46,9,10.8],[181,60,9,7.6],[199,42,6,7],
+    [218,54,10,10.2],[239,44,5,5.4],[254,60,10,8.6],[276,36,5,7.6],[290,52,8,8.2],[309,44,8,9.6],
+    [330,60,10,8.8],[347,44,6,6.8]
+];
+// A ragged shelf close by, dark from below. One part of it covers the sun.
+const shelf=[
+    [21,12.6,1.7,3.6,2.75],[27,11.6,2.5,4.0,2.6],[36,11.0,2.8,4.2,2.6],[45,12.2,1.8,3.7,2.7],[72,13.2,2.2,3.8,2.8],[84,11.4,2.6,4.1,2.6],
+    [93,12.6,1.6,3.5,2.8],[128,12.4,1.6,3.5,2.8],[150,11.2,2.4,4.0,2.6],[172,12.4,2.7,4.1,2.7],[186,11.6,1.7,3.7,2.6],[209,13,1.9,3.7,2.8],
+    [238,12.2,1.8,3.7,2.7],[268,12.9,1.7,3.7,2.75],[278,11.9,1.9,3.9,2.7],[287,11.4,2.5,4.1,2.65],[299,11.8,2.6,4.0,2.6],[334,12.4,2.2,3.9,2.7],
+    [352,13.4,1.7,3.6,2.9]
+];
+const scattered={count:88,near:26,far:112,radius:[1.2,4],tall:[0.8,3.2],base:1.5};
+const seed=11, sun={bearing:281,height:13};
+
+function sequence(seed) {
+    return ()=>{
+        seed=(seed+0x6D2B79F5)|0;
+        let t=Math.imul(seed^seed>>>15,1|seed);
+        t=t+Math.imul(t^t>>>7,61|t)^t;
+        return ((t^t>>>14)>>>0)/4294967296;
+    };
+}
+function program(fragment) {
+    const p=gl.createProgram();
+    for (const [type,source] of [[gl.VERTEX_SHADER,`#version 300 es
+        void main(){vec2 p=vec2(gl_VertexID==1 ? 3. : -1.,gl_VertexID==2 ? 3. : -1.); gl_Position=vec4(p,0.,1.);}`],
+        [gl.FRAGMENT_SHADER,'#version 300 es\nprecision highp float; precision highp sampler3D;\n'+fragment]]) {
+        const s=gl.createShader(type);
+        gl.shaderSource(s,source); gl.compileShader(s);
+        if (!gl.getShaderParameter(s,gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+        gl.attachShader(p,s);
+    }
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p,gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    return p;
+}
+
+// Tiling noise in a cube: soft swells in red, then round billows at three sizes.
+const size=128, noise=gl.createTexture();
+{
+    gl.bindTexture(gl.TEXTURE_3D,noise);
+    gl.texStorage3D(gl.TEXTURE_3D,1,gl.RGBA16F,size,size,size);
+    for (const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.REPEAT],[gl.TEXTURE_WRAP_T,gl.REPEAT],[gl.TEXTURE_WRAP_R,gl.REPEAT]]) gl.texParameteri(gl.TEXTURE_3D,k,v);
+    const p=program(`
+        uniform float layer; out vec4 o;
+        uvec3 mixed(uvec3 v){ v=v*1664525u+1013904223u; v.x+=v.y*v.z; v.y+=v.z*v.x; v.z+=v.x*v.y; v^=v>>16u; v.x+=v.y*v.z; v.y+=v.z*v.x; v.z+=v.x*v.y; return v; }
+        vec3 random(vec3 c,float n){ return vec3(mixed(uvec3(ivec3(mod(c,n))+int(n)*7)))/4294967295.; }
+        float swell(vec3 p,float n){
+            p*=n; vec3 i=floor(p), f=p-i, u=f*f*f*(f*(f*6.-15.)+10.); float s=0.;
+            for (int k=0;k<8;k++) { vec3 c=vec3(k&1,(k>>1)&1,(k>>2)&1); vec3 w=mix(1.-u,u,c); s+=w.x*w.y*w.z*dot(normalize(random(i+c,n)*2.-1.),f-c); }
+            return s;
+        }
+        float billow(vec3 p,float n){
+            p*=n; vec3 i=floor(p), f=p-i; float d=9.;
+            for (int x=-1;x<=1;x++) for (int y=-1;y<=1;y++) for (int z=-1;z<=1;z++) { vec3 c=vec3(x,y,z); vec3 r=c+random(i+c,n)-f; d=min(d,dot(r,r)); }
+            return 1.-sqrt(d);
+        }
+        void main(){
+            vec3 p=vec3(gl_FragCoord.xy,layer+.5)/${size}.;
+            float s=swell(p,4.)+.5*swell(p,8.)+.25*swell(p,16.)+.12*swell(p,32.);
+            o=vec4(s,billow(p,4.)*.62+billow(p,8.)*.26+billow(p,16.)*.12,billow(p,8.)*.62+billow(p,16.)*.26+billow(p,32.)*.12,swell(p+.37,4.)+.5*swell(p+.37,8.)+.25*swell(p+.37,16.));
+        }`);
+    const f=gl.createFramebuffer();
+    gl.bindFramebuffer(gl.FRAMEBUFFER,f);
+    gl.viewport(0,0,size,size);
+    gl.useProgram(p);
+    for (let i=0;i<size;i++) {
+        gl.framebufferTextureLayer(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,noise,0,i);
+        gl.uniform1f(gl.getUniformLocation(p,'layer'),i);
+        gl.drawArrays(gl.TRIANGLES,0,3);
+    }
+    gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+}
+
+// Every cloud is a heap of balls, cut flat at the bottom. Keep how far each
+// point of the air is from the nearest one.
+const chart=gl.createTexture();
+{
+    const far=new Float32Array(wide*wide*tall).fill(loose), random=sequence(seed);
+    const ball=(x,z,y,r,base)=>{
+        const R=r+loose, lo=(v,o)=>Math.max(0,Math.floor((v-R+o)/grain)), hi=(v,o,n)=>Math.min(n-1,Math.ceil((v+R+o)/grain));
+        for (let k=lo(z,span);k<=hi(z,span,wide);k++) for (let j=lo(y,0);j<=hi(y,0,tall);j++) {
+            const dz=(k+.5)*grain-span-z, dy=(j+.5)*grain-y, flat=base-(j+.5)*grain, row=(k*tall+j)*wide;
+            for (let i=lo(x,span);i<=hi(x,span,wide);i++) {
+                const dx=(i+.5)*grain-span-x, d=Math.max(flat,Math.sqrt(dx*dx+dy*dy+dz*dz)-r);
+                if (d<far[row+i]) far[row+i]=d;
+            }
+        }
+    };
+    const heap=([bearing,distance,radius,tall,base=1.4])=>{
+        const a=bearing*Math.PI/180, x=Math.sin(a)*distance, z=Math.cos(a)*distance;
+        // Several turrets of different heights on a low, wide foot.
+        const turrets=2+Math.round(radius*0.8);
+        for (let i=0;i<turrets;i++) {
+            const t=random()*2*Math.PI, d=i ? 0.25+0.6*random() : 0.1*random(), wide=radius*(i ? 0.22+0.24*random() : 0.42);
+            const cx=x+Math.cos(t)*d*radius, cz=z+Math.sin(t)*d*radius, high=base+(tall-base)*(i ? (1-0.55*d)*(0.45+0.55*random()) : 1);
+            for (let k=0;k<16;k++) {
+                const u=(k+random())/16, r=wide*(0.62-0.26*u)*(0.75+0.5*random()), q=random()*2*Math.PI, o=wide*(0.75-0.45*u)*Math.sqrt(random());
+                ball(cx+Math.cos(q)*o,cz+Math.sin(q)*o,Math.max(base,base+(high-base)*(0.12+0.88*u)-r),r,base);
+            }
+        }
+        for (let i=0;i<10+radius*4;i++) {
+            const t=random()*2*Math.PI, d=0.4+0.7*Math.sqrt(random()), r=radius*(0.12+0.16*random());
+            ball(x+Math.cos(t)*d*radius,z+Math.sin(t)*d*radius,base+(tall-base)*0.22*random()*(1.2-d),r,base);
+        }
+    };
+    for (const h of [...towers,...shelf]) heap(h);
+    const {count,near,far:edge,radius,tall:rise,base}=scattered;
+    for (let i=0;i<count;i++) {
+        const d=Math.sqrt(near*near+random()*(edge*edge-near*near)), r=radius[0]+(radius[1]-radius[0])*random()**2;
+        heap([random()*360,d,r,base+(rise[0]+(rise[1]-rise[0])*random()**1.5),base*(0.8+0.5*random())]);
+    }
+    gl.bindTexture(gl.TEXTURE_3D,chart);
+    gl.texImage3D(gl.TEXTURE_3D,0,gl.R32F,wide,tall,wide,0,gl.RED,gl.FLOAT,far);
+    for (const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_R,gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_3D,k,v);
+}
+
+const sky=program(`
+    uniform sampler3D noise, chart; uniform vec3 sun, size; uniform vec4 frame;
+    out vec4 o;
+    const float earth=6371.;
+    // How much cloud there is at a point, per kilometer of it.
+    float cloud(vec3 p,bool fine){
+        if (p.y<.6 || p.y>12.6) return 0.;
+        vec4 a=texture(noise,p/9.3+.13);
+        vec3 q=p+vec3(a.r,a.a*.45,a.a)*.95;
+        float far=textureLod(chart,vec3(q.x,q.y,q.z)/size+vec3(.5,0.,.5),0.).r;
+        if (far>.85) return 0.;
+        far-=(texture(noise,p.zxy/5.1).g-.50)*1.45;
+        if (far>.32) return 0.;
+        far-=(texture(noise,p.yzx/1.75+.4).b-.50)*.46;
+        if (fine) far-=(texture(noise,p.xzy/.53).b-.5)*.15;
+        return smoothstep(.02,-.20,far)*mix(5.,17.,smoothstep(0.,-1.1,far));
+    }
+    float toward(vec3 p,vec3 way,float reach){
+        // Optical depth in one direction, in growing steps.
+        float s=.05, sum=0., t=.03;
+        for (int i=0;i<18 && t<reach;i++) { sum+=cloud(p+way*(t+s*.5),i<5)*s; t+=s; s*=1.34; if (sum>14.) break; }
+        return sum;
+    }
+    float hg(float c,float g){ return (1.-g*g)/pow(1.+g*g-2.*g*c,1.5)*.0796; }
+    // Air without clouds, by height and by the angle to the sun.
+    vec3 air(float e,float c){
+        float h=max(e,0.), west=smoothstep(-.6,1.,c);
+        vec3 v=mix(mix(vec3(.93,.66,.50),vec3(1.20,.78,.34),west),mix(vec3(.80,.76,.72),vec3(1.05,.88,.58),west),smoothstep(0.,.075,h));
+        v=mix(v,vec3(.38,.66,.80),smoothstep(.045,.19,h));
+        v=mix(v,vec3(.13,.36,.66),smoothstep(.13,.42,h));
+        v=mix(v,vec3(.09,.26,.53),smoothstep(.35,.9,h));
+        v=mix(v,vec3(1.15,.78,.42),pow(max(0.,c),14.)*.62);
+        return v+vec3(4.,3.,1.8)*pow(max(0.,c),1800.)+vec3(1.0,.70,.34)*pow(max(0.,c),120.)*.45;
+    }
+    // Compress bright light without turning orange into yellow. The very brightest
+    // goes to a warm white.
+    vec3 graded(vec3 c){
+        float m=max(max(c.r,c.g),max(c.b,.0001)), t=m*(1.+m*.08)/(1.+m*.56)*1.20;
+        vec3 own=c*(t/m), each=c*(1.+c*.08)/(1.+c*.56)*1.20;
+        c=mix(own,each,.45);
+        c=mix(c,vec3(1.,.95,.84)*t,smoothstep(1.7,5.,m)*.75);
+        float g=dot(c,vec3(.3,.59,.11));
+        c=clamp(mix(vec3(g),c,1.22),0.,1.);
+        return mix(c,c*c*(3.-2.*c),.35);
+    }
+    void main(){
+        float b=frame.x+gl_FragCoord.x*frame.z, e=frame.y+gl_FragCoord.y*frame.z;
+        vec3 out_=vec3(sin(b),0.,cos(b)), way=normalize(out_+vec3(0.,e,0.));
+        float c=dot(way,sun);
+        // Opposite the sun every cloud would be lit flat from the front. There, let
+        // the light come a little more from the left.
+        float aside=.95*smoothstep(.7,1.65,b)*(1.-smoothstep(2.15,2.9,b));
+        vec3 key=vec3(sun.x*cos(aside)+sun.z*sin(aside),sun.y,sun.z*cos(aside)-sun.x*sin(aside));
+        float forward=min(1.5,mix(hg(c,.74),hg(c,-.15),.45)*5.);
+        vec3 back=air(e,c), light=vec3(0.); float through=1.;
+        float jitter=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);
+        float s=6.+jitter*.1, stride=.1;
+        vec3 sunny=vec3(3.3,2.12,1.02);
+        for (int i=0;i<1500 && s<115.;i++) {
+            float y=s*e+s*s/(2.*earth);
+            if (y>12.5 && e>0.) break;
+            vec3 p=vec3(out_.x*s,y,out_.z*s);
+            float d=cloud(p,true);
+            if (d>.001) {
+                float depth=toward(p,key,40.), over=toward(p,vec3(0.,1.,0.),4.);
+                vec3 lit=vec3(0.); float k=1., w=1.;
+                // Light that has turned once, twice, ... inside the cloud.
+                for (int n=0;n<5;n++) { lit+=w*exp(-depth*k)*mix(.34,forward,k); w*=.46; k*=.32; }
+                // Crevices are darker than bulges.
+                lit*=1.-.5*exp(-d*.22)*(1.-smoothstep(.3,.95,c));
+                vec3 shade=mix(vec3(.095,.135,.225),vec3(.34,.50,.78),exp(-over*.30));
+                // The ground sends some warm light back up.
+                shade+=vec3(.12,.075,.045)*exp(-max(0.,p.y-1.)*1.3);
+                vec3 color=lit*sunny+shade*.62;
+                // Air between here and the cloud.
+                float haze=1.-exp(-s*exp(-max(0.,y)*.16)/95.);
+                color=mix(color,mix(back,vec3(.62,.62,.70),.45),haze*.62);
+                float t=exp(-d*stride);
+                light+=through*(1.-t)*color;
+                through*=t;
+                if (through<.008) break;
+                stride=max(.04,s*.0013);
+            } else stride=max(.07,s*.0024);
+            s+=stride;
+        }
+        // Ice clouds, thin and combed by the wind, nine kilometers up.
+        {
+            float t=(sqrt(e*e+2.*9.2/earth)-e)*earth;
+            vec2 p=(out_*t).xz; p=vec2(p.x*.86+p.y*.5,p.y*.86-p.x*.5);
+            vec3 q=vec3(p.x/150.,p.y/46.,.2);
+            float bend=texture(noise,q*.5).r;
+            float f=texture(noise,q+vec3(0.,bend*.35,0.)).r*.9+texture(noise,q*vec3(2.7,3.4,1.)+.3+bend*.2).r*.5+texture(noise,q*vec3(6.,11.,1.)+.6).r*.22;
+            float thin=smoothstep(.02,.62,f+.10)*smoothstep(.02,.12,e)*.62;
+            vec3 glow=mix(vec3(1.15,.88,.74),vec3(1.5,1.02,.60),smoothstep(-.3,1.,c));
+            back=mix(back,glow,thin);
+        }
+        vec3 color=light+through*back;
+        // Shafts of light: how much of the sun gets past the nearby clouds on the
+        // line from it to here.
+        float close_=smoothstep(.80,1.,c);
+        if (close_>0.) {
+            float open=0., total=0.;
+            for (int i=0;i<40;i++) {
+                float f=(float(i)+jitter)/40.*.75;
+                vec3 w=normalize(mix(sun,way,f)); w/=length(w.xz);
+                float depth=0.;
+                for (int k=0;k<14;k++) { float t=9.+.5*(float(k)+.5); depth+=cloud(w*t,false)*.5; }
+                open+=exp(-depth*.55)*(1.-f); total+=1.-f;
+            }
+            // Gaps too small for the clouds above split the light further.
+            float turn_=atan(way.y/length(way.xz)-sun.y/length(sun.xz),b-atan(sun.x,sun.z)-6.2832*step(3.,b-atan(sun.x,sun.z)));
+            float rays=smoothstep(.36,.66,texture(noise,vec3(turn_*.62,.31,.77)).g*.65+texture(noise,vec3(turn_*1.7,.63,.12)).g*.35);
+            float shaft=pow(open/total,1.5)*close_*(1.-.5*close_*close_)*(.35+1.25*rays);
+            color=color*(1.-.22*close_)+vec3(2.3,1.45,.68)*shaft*.62;
+        }
+        o=vec4(graded(color),1.);
+    }
+`);
+// Paint the whole round in tiles: columns are bearings, rows tangents of the
+// height. The width is the most that a WebP file can hold in steps of 4096.
+const width=12288, height=Math.round((top-bottom)*width/(2*Math.PI)), tile=2048;
+function paint() {
+    const whole=new OffscreenCanvas(width,height), to=whole.getContext('2d');
+    const u=name=>gl.getUniformLocation(sky,name), scale=width/(2*Math.PI);
+    const a=sun.bearing*Math.PI/180, e=sun.height*Math.PI/180;
+    canvas.width=tile;
+    canvas.height=height;
+    gl.viewport(0,0,tile,height);
+    gl.useProgram(sky);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_3D,noise);
+    gl.activeTexture(gl.TEXTURE1);
+    gl.bindTexture(gl.TEXTURE_3D,chart);
+    gl.uniform1i(u('noise'),0);
+    gl.uniform1i(u('chart'),1);
+    gl.uniform3f(u('sun'),Math.sin(a)*Math.cos(e),Math.sin(e),Math.cos(a)*Math.cos(e));
+    gl.uniform3f(u('size'),2*span,tall*grain,2*span);
+    gl.enable(gl.SCISSOR_TEST);
+    for (let x=0;x<width;x+=tile) {
+        gl.uniform4f(u('frame'),x/scale,top-height/scale,1/scale,0);
+        // Narrow strips, each finished before the next, keep the screen alive.
+        for (let i=0;i<tile;i+=128) {
+            gl.scissor(i,0,128,height);
+            gl.drawArrays(gl.TRIANGLES,0,3);
+            gl.readPixels(i,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));
+        }
+        to.drawImage(canvas,x,0);
+    }
+    return whole.convertToBlob();
+}
+document.querySelector('button').onclick=async()=>{
+    const link=document.querySelector('a');
+    link.href=URL.createObjectURL(await paint());
+    link.hidden=false;
+};
+</script>

@@ -57,35 +57,43 @@ The [sight-line test](../website/family-tree/js/sight.js) intersects the camera 
 
 ## The place
 
-The tree stands on the hill of Zion Lutheran Cemetery outside Eureka, on an August evening after rain. The highest ground inside the cemetery is under the trunk, at 45.7569° N, 99.6261° W. The [cemetery dossier](../research/dossiers/places/zion-lutheran-cemetery-eureka.md) has the history of the place, a measured plan and the evidence that David and Gottlieb are buried there.
+The tree stands on the hill of Zion Lutheran Cemetery outside Eureka, on a late summer evening, as if nobody had settled there yet. The highest ground inside the cemetery is under the trunk, at 45.7569° N, 99.6261° W. The [cemetery dossier](../research/dossiers/places/zion-lutheran-cemetery-eureka.md) has the history of the place, a measured plan and the evidence that David and Gottlieb are buried there.
 
 [place.js](../website/family-tree/js/place.js) holds the landscape as plain numbers, [prairie.js](../website/family-tree/js/prairie.js) draws it and [air.js](../website/family-tree/js/air.js) has the sky, light and haze that the tree shares. The landscape turns with the tree and works from any camera position.
 
 | Part | Basis |
 |---|---|
-| Sky, `img/sky.webp` | The site author’s own video, filmed east of town in August 2026. Its frames were joined into one picture of the whole sky, with the sunset kept in the west. The land, road, trees and car were painted out. The video skips part of the east. Clouds from its southern part fill the space between about 95° and 160°. Contrast and color were raised. |
 | Shape of the land, `js/land.js` | Within 700 m, ground points from the [USGS lidar survey](https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/SD_CentralNorth_D22/) of 2022. Beyond that, to 15 km, the USGS 3D Elevation Program at 30 m. Heights and distances are true to scale, apart from the slope described below. |
-| Trees and buildings, `js/land.js` | Position, width and height of everything visible from the hill within the twelve lidar tiles around it, about 1.3 km to the west and south, 1.7 km to the east and 2.8 km to the north |
-| Water tower and grain elevator | The same lidar, drawn by hand to the measured size |
-| Fields, roads and lakes, `img/fields.webp` | USGS aerial imagery, unrolled by bearing and distance. The colors were moved from midday toward evening. |
+| Lakes, `img/lakes.webp` | Outlines from USGS aerial imagery, unrolled by bearing and distance. Gaps where roads cross the water were closed, and small ponds left out. |
+| Sky, `img/clouds.webp` | Imagined. [paint-sky.html](../scripts/paint-sky.html) renders it from three-dimensional clouds. |
+| Grass, its colors and the tree | Imagined |
 
-The USGS data is in the public domain. The sky belongs to the site author.
+The USGS data is in the public domain. Everything else was made for this site.
 
-The rest is imagined: the tree itself, the grass, the colors of the buildings and the exact shape of each tree in town. The ground also falls away by about 6 m in every 100 on all sides, which the real hill doesn’t. In the survey the edge of town is slightly higher than the cemetery. Here it is drawn well below. The slope keeps the horizon under the names. Since it is even, the swells keep their shape and nothing is hidden or uncovered by it. The light comes from slightly higher than the setting sun, so that the tree’s shadow stays on the hill. The sky turns with the land, as if painted on a dome far beyond it. Its clouds are drawn 2.7 times smaller than filmed, because the view of the tree is narrow and would only have room for one or two. The picture therefore goes around more than once. Its two stretches fade into each other in the southwest and north, and only the western one shows the sunset at the horizon.
+Nothing that people have added is shown: no town, roads, fields, planted trees or gravestones. Don’t add a real name or a recognizable stone without a photograph that supports it and permission to use it.
 
-The cemetery’s stones, evergreens and drives are left out, as are masts and poles. Don’t add a real name or a recognizable stone without a photograph that supports it and permission to use it.
+The ground falls away by about 6 m in every 100 on all sides, which the real hill doesn’t. The slope keeps the horizon under the names. Since it is even, the swells keep their shape and nothing is hidden or uncovered by it.
 
-To rebuild `js/land.js`, measure from the point above on the UTM grid (zone 14N, 451304 E, 5067232 N). `relief` has 360 bearings on each ring in `radii`, clockwise from north, as signed bytes. Each is the change from the ring inside, in steps of 10 cm, or 40 cm from 1,000 m outward. `trees` holds bearing × 100, distance in meters, width × 10 and height × 10 as 16-bit numbers. `buildings` holds bearing × 100, distance, two sides × 10, angle × 10, eaves × 10 and ridge × 10. In `fields.webp` the columns run from north through east and the rows from 60 m to 15 km by the logarithm of the distance. Strong blue marks water.
+The sky is one picture that goes around once. Each cloud keeps its bearing, so sky and land turn together. The sun stands in the west behind a dark shelf of cloud, at the same bearing and height as the light on the tree.
+
+To repaint the sky, change the lists of clouds at the top of `scripts/paint-sky.html`. Then run `php -S localhost:8010 -t scripts`, open `http://localhost:8010/paint-sky.html` in a desktop browser, press **Paint the sky** and save the picture. It takes a few seconds on a fast graphics chip. Make both sizes with ImageMagick:
+
+```sh
+magick clouds.png -strip -quality 80 -define webp:method=6 website/family-tree/img/clouds.webp
+magick clouds.png -filter Lanczos -resize 6144x -strip -quality 80 -define webp:method=6 website/family-tree/img/clouds-small.webp
+```
+
+To rebuild `js/land.js`, measure from the point above on the UTM grid (zone 14N, 451304 E, 5067232 N). `relief` has 360 bearings on each ring in `radii`, clockwise from north, as signed bytes. Each is the change from the ring inside, in steps of 10 cm, or 40 cm from 1,000 m outward. In `lakes.webp` the columns run from north through east and the rows from 60 m to 15 km by the logarithm of the distance.
 
 To review the landscape, open the page and use the arrows beside the branch name. While the view turns, the clouds should keep their place above the horizon. Each stop faces a fixed direction:
 
 | Branch | Looking | What to check |
 |---|---|---|
-| Karl | north-northeast | Eureka’s trees, water tower and elevator under the storm |
-| Johann Michel | east | 10th Street and open fields under gold and blue breaks |
-| Ernst | south-southeast | Open prairie, gold light beside gray rain |
-| Christian | southwest | Long lit clouds, and no seam in the sky to the right of them |
-| Johann | west-northwest | The sunset and the lakes |
+| Karl | north-northeast | A great tower of cloud behind the crown, under a dark shelf |
+| Johann Michel | east | Clouds lit from the left against blue |
+| Ernst | south-southeast | Twin towers at the left |
+| Christian | southwest | A dark tower and the first gold of the west |
+| Johann | west-northwest | Light falling in shafts from behind the clouds |
 
 The breeze moves only the grass. It starts to fade nine seconds after the last movement. About five seconds later the page stops drawing. Reduced motion leaves the breeze out. A device that can’t keep up loses some of the grass, then all of it.
 
