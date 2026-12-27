@@ -6,7 +6,7 @@
     {"id": "c152", "name": "Gottlieb Isaak", "short": "Gottlieb", "born": "October 24, 1834", "died": "January 20, 1921", "years": [1834, 1921], "color": "#c23b22", "face": "face-gottlieb", "article": "gottlieb-isaak-1834", "parent": "c117", "about": "Gottlieb brought the family to America. He and Louise Schulz rented land at Sofiental, crossed the Atlantic with nine children in 1878 and started over twice more in Dakota."},
     {"id": "c207", "name": "David Isaak", "short": "David", "born": "April 17, 1860", "died": "December 21, 1917", "years": [1860, 1917], "color": "#1b8a6b", "face": "face-david", "article": "david-isaak-1860", "parent": "c152", "about": "David was seventeen when the family landed in New York. He and Hanna Hetzler gave up farming for a hardware store in Eureka."},
     {"id": "c210", "name": "Albert Isaak", "short": "Albert", "born": "June 13, 1887", "died": "April 16, 1975", "years": [1887, 1975], "color": "#7a45a0", "face": "face-albert", "article": "albert-isaak-1887", "parent": "c207", "about": "Albert was born on the way north and grew up in Eureka. He came home from the war in France in 1919 to run the store with his wife, Eva Roesch."},
-    {"id": "c211", "name": "Allegra McBirney", "short": "Allegra", "born": "1927", "died": "2020", "years": [1927, 2020], "color": "#b8790a", "face": "face-allegra", "article": "allegra-mcbirney", "parent": "c210", "about": "Allegra Isaak grew up in the apartment above the store. The family left for Iowa in 1935, when she was eight."}
+    {"id": "c211", "name": "Allegra McBirney", "short": "Allegra", "born": "1927", "died": "2020", "years": [1927, 2020], "color": "#b8790a", "face": "face-allegra", "article": "allegra-mcbirney-1927", "parent": "c210", "about": "Allegra Isaak grew up in the apartment above the store. The family left for Iowa in 1935, when she was eight."}
   ],
   "stays": [
     {"person": "c46", "place": "prussia", "from": 1751, "to": 1789, "text": "Born in Brandenburg. The year he left is unknown.", "about": true},
@@ -396,7 +396,7 @@
         "“Isaak’s Variety Store,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 271 · [Transcription](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/eureka-1887-1937.md#isaaks-variety-store)"
       ],
       "links": [
-        ["Her home above the store in the 3D town", "/eureka/#1921/store"],
+        ["The store in the 3D town of 1921", "/eureka/#1921/store"],
         ["Allegra on the family tree", "/family-tree/#person/c211"],
         ["Eva’s biography", "/history/eva-roesch-isaak-1900"],
         ["The novel: “The Children’s Hour”", "/novel/chapter19-the-childrens-hour"]
