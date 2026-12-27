@@ -31,7 +31,7 @@ export class RideSound {
     this.lastCall = this.bump = this.lastLanding = -Infinity;
     this.beat = this.hoof = 0;
 
-    this.modern = car?.engine && new car.engine(ctx, this.out); // a car of 2020 brings its own sound
+    this.modern = car?.engine && new car.engine(ctx, this.out); // a car of 2026 brings its own sound
     if (!this.modern) this.load(car ? 'model-t' : 'gallop').then(buffer => {
       if (!buffer || this.ctx !== ctx) return;
       const loop = this.loop = ctx.createBufferSource();

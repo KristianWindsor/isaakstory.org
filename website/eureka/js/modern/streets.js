@@ -2,7 +2,7 @@
 import { clamp, distanceToEdge, lerp, smooth } from '../kit.js';
 import { Terrain } from '../ground.js';
 
-/** Part of the plan covered by the ground pictures in textures/2020. Feet east and south, and feet to the pixel. */
+/** Part of the plan covered by the ground pictures in textures/2026. Feet east and south, and feet to the pixel. */
 export const FRAME = { x: -3603, z: -2995, w: 6900, d: 5600, px: 2 };
 /** The even part of the ground mesh. Beyond it the cells widen toward the horizon. */
 export const FIELD = { x0: -3900, x1: 4500, z0: -3200, z1: 3200 };

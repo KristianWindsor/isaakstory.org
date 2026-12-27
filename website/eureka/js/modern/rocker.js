@@ -1,4 +1,4 @@
-// The woman on the porch and her rocking chair. She is made up, like everyone else in the town of 2020.
+// The woman on the porch and her rocking chair. She is made up, like everyone else in the town of 2026.
 // Feet, facing +x, with the floor at y = 0 and the chair's middle at the origin.
 import * as THREE from 'three';
 import { LAYER, Mesher, rgb, shade } from '../kit.js';

@@ -1,4 +1,4 @@
-// What moves and stands about in 2020: cars, trees, people and street signs. The trees are measured; the rest is made up.
+// What moves and stands about in 2026: cars, trees, people and street signs. The trees are measured; the rest is made up.
 import * as THREE from 'three';
 import { Figure, RIGS } from '../figures.js';
 import { LAYER as L, Cuts, Mesher, Wall, clamp, distanceToEdge, inside, rgb, seeded } from '../kit.js';
@@ -26,7 +26,7 @@ export class Life extends THREE.Group {
   constructor({ streets, ground, small }, survey, town, terrain, built, skins, { density = 1 } = {}) {
     super();
     Object.assign(this, { survey, terrain, streets, site: built.site, town: built, density, small, actors: [], movers: [], fixtures: [], people: [], placed: [], posts: [], clearings: [], walkers: [], staged: new THREE.Group(), photographers: new THREE.Group(), moving: new THREE.Group(), dress: resident });
-    this.rnd = seeded('life2020'); this.state = stateTexture(0); this.signs = new ModernSigns(1024);
+    this.rnd = seeded('life2026'); this.state = stateTexture(0); this.signs = new ModernSigns(1024);
     this.material = new TownMaterial(skins, this.state, this.signs.texture, true); this.plain = new TownMaterial(skins, this.state, this.signs.texture);
     this.hard = hardness(ground.textures[0]); this.loose = hardness(ground.textures[0], 1);
     this.trees = new Trees((x, z) => this.h(x, z), survey.trees.map((t) => this.root(t)), { small, free: (x, z) => !built.site.at(x, z) });
@@ -48,7 +48,7 @@ export class Life extends THREE.Group {
   /** What people in the county drive: many pickups, hardly a new Kia. */
   make() { const q = this.rnd(); return q < .38 ? 'pickup' : q < .69 ? 'suv' : q < .9 ? 'sedan' : q < .99 ? 'van' : 'k5'; }
 
-  /** A new K5 by the store, five cars where the photograph shows them on G Avenue, and some at the houses. */
+  /** A new K5 by the store, five of the cars that the photograph shows on G Avenue, and some at the houses. */
   park() {
     const put = ({ x, z, dx, dz }, name = this.make(), own = this.paint()) => {
       const spec = MODELS[name], long = spec.long[1] - spec.long[0], car = { x, z, dx, dz, long, wide: spec.across, r: long / 2 };
@@ -60,10 +60,10 @@ export class Life extends THREE.Group {
       if (this.placed.some((p) => { const u = p.x - x, v = p.z - z; return !apart(p, car, 1) || Math.abs(u * dx + v * dz) < 37 && Math.abs(v * dx - u * dz) < 4 && Math.abs(p.dx * dx + p.dz * dz) > .9; })) return false;
       this.placed.push(car); this.fleet.parked.push({ name, x, z, dx, dz, own }); return true;
     };
-    const painted = stalls(this.survey), at = (x, z) => painted.reduce((m, q) => { const d = Math.hypot(q.x - x, q.z - z); return !m || d < m.d ? { d, q } : m; }, null)?.q, { rnd, density } = this;
-    const by = (x, z, name, own) => { const q = at(x, z); if (q) put(q, name, own); };
-    by(-69, 34, 'k5', 0x8c0f18); by(-166, -34, 'suv', 0xe9eaea); by(61, -4, 'sedan', 0x33506e); by(80, 5, 'pickup', 0xe9eaea); by(100, -4, 'suv', 0x121417); by(241, 34, 'sedan', 0x1f4a8f);
-    for (const q of drives(this.survey, this.streets, this.site, this.hard)) if (rnd() < (q.garage ? .36 : .3) * density) put(rnd() < .15 ? { ...q, dx: -q.dx, dz: -q.dz } : q);
+    const painted = stalls(this.survey), { rnd, density } = this, far = (q, x, z) => Math.hypot(q.x - x, q.z - z), by = (x, z, name, own) => put(painted.reduce((m, q) => (far(q, x, z) < far(m, x, z) ? q : m)), name, own);
+    put({ x: -69.5, z: 34.2, dx: 1, dz: 0 }, 'k5', 0x8c0f18); // the new seal covers the lines west of 8th Street
+    by(159, -36, 'pickup', 0xe9eaea); by(250, -36, 'suv', 0x121417); by(261, 5, 'pickup', 0x8a1a1f); by(427, -5, 'suv', 0x54585d); by(488, -35, 'sedan', 0x9a1c22);
+    for (const q of drives(this.survey, this.streets, this.site, this.hard)) if (rnd() < (q.garage ? .31 : .26) * density) put(rnd() < .15 ? { ...q, dx: -q.dx, dz: -q.dz } : q);
     for (const q of curbside(this.survey, this.streets)) if (rnd() < .025 * density) put(q);
   }
 

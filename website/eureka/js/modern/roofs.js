@@ -1,4 +1,4 @@
-// Roofs of 2020. Each is a few sloping planes y = ax + bz + c, and the surface is the lowest of them at any point.
+// Roofs of 2026. Each is a few sloping planes y = ax + bz + c, and the surface is the lowest of them at any point.
 // The survey measured the outline at the roof's edge, the eaves, the ridge and which way a one-way roof falls.
 import * as THREE from 'three';
 import { Frame, TILE, bounds, centroid, gridAngle } from '../kit.js';

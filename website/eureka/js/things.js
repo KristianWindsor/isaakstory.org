@@ -19,7 +19,7 @@ import { clamp, rgb } from './kit.js';
 /** What is as heavy as a house also hits like one. */
 export const HEAVY = .7;
 const PERSON = .06, WAGON = .35;
-/** Rigs by the names of RIGS. The cars of 2020 weigh as much as a wagon. */
+/** Rigs by the names of RIGS. The cars of 2026 weigh as much as a wagon. */
 const MASS = { person: PERSON, horse: .17, ox: .22, saddle: .17, buggy: .2, auto: .3, boxcar: .8, coach: 1, engine: 1.5 };
 
 export const massOf = thing => thing.mass ?? (thing.person ? PERSON : MASS[thing.name] ?? WAGON);

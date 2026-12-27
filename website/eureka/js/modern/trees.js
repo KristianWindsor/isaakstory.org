@@ -1,4 +1,4 @@
-// The trees of 2020. Place, height, spread and whether a tree is an evergreen are read from the air; branches and leaves are made up.
+// The trees of 2026. Place, height, spread and whether a tree is an evergreen are read from the air; branches and leaves are made up.
 import * as THREE from 'three';
 import { air, HAZE } from '../materials.js';
 import { clamp, lerp, seeded } from '../kit.js';

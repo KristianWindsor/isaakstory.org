@@ -160,7 +160,7 @@ async function start() {
   async function visitLink() {
     const link = ++links;
     riding.leave();
-    const [year, id, photo] = location.hash.slice(1).split('/');
+    const [asked, id, photo] = location.hash.slice(1).split('/'), year = asked === '2020' ? 2026 : asked; // the town of 2026 replaced that of 2020
     const view = id === 'photo' && views.find(v => v.id === photo);
     if (view) {
       if (!shown) {

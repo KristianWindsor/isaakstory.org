@@ -16,7 +16,7 @@ export function hurdles({ site, streets, fixtures }, q) {
 
 export class Household extends THREE.Group {
   constructor(life, index) {
-    super(); const b = life.survey.buildings[index], q = b._porch, small = life.small, rnd = seeded('cats2020'), h = (x, z) => life.h(x, z);
+    super(); const b = life.survey.buildings[index], q = b._porch, small = life.small, rnd = seeded('cats2026'), h = (x, z) => life.h(x, z);
     Object.assign(this, { life, index, yard: new THREE.Sphere(new THREE.Vector3(-312, q.y, 332), 50), light: new THREE.Vector3(), eye: new THREE.Vector3() });
     this.woman = new Rocker(life.plain, { small }); this.woman.stand(q.chair[0], q.y, q.chair[1], -Math.PI / 2);
     this.coats = cats(COATS, small); this.cats = new Cats({ porch: q, h, solid: hurdles(life, q), count: COATS.length, rnd, figures: this.coats, sizes: COATS.map((c) => c.size || 1) });
