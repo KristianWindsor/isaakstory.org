@@ -89,13 +89,18 @@ if ($uri === '/sitemap.xml') {
 // The current name of a chapter, whatever its name or number was: null if it was removed, false if there never was one
 function currentChapter(string $old, array $chapters): string|false|null
 {
-    if (!preg_match('~^chapter\d+(-[a-z0-9]+)*$~D', $old)) {
-        return false;
-    }
     $renamed = require __DIR__ . '/redirects.php';
-    $name = preg_replace('~^chapter\d+-~', '', $old);
+    $name = preg_match('~^chapter\d+-(.+)$~D', $old, $match) ? $match[1] : "?chapter=$old";
     $name = array_key_exists($name, $renamed) ? $renamed[$name] : $name;
-    return $name === null ? null : current(preg_grep("~^chapter\d+-$name$~D", $chapters));
+    if ($name === null) {
+        return null;
+    }
+    foreach ($chapters as $chapter) {
+        if (preg_replace('~^chapter\d+-~', '', $chapter) === $name) {
+            return $chapter;
+        }
+    }
+    return false;
 }
 
 // Every address a chapter has had leads to the current one. So do those of its Markdown file, once in /story/.

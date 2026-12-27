@@ -5,7 +5,7 @@
 # the-crossing     the chapter's current page, whatever its number (the-crossing.md is its Markdown file)
 # /novel/          any other page
 # gone             410: removed on purpose, with nothing in its place
-# missing          404: a part of an old page rather than a page of its own
+# missing          404: a part of an old page rather than a page of its own. After a #, the page opens with nothing selected
 
 # The first links, on April 28, 2026
 /?chapter=chapter1  gone

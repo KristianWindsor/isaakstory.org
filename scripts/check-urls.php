@@ -1,6 +1,7 @@
 <?php
 // Check every address the site has or has had, on a running copy of it: php scripts/check-urls.php http://localhost:8000
 chdir(dirname(__DIR__));
+require 'website/lib/history.php';
 $server = rtrim($argv[1] ?? 'http://localhost:8000', '/');
 $problems = [];
 
@@ -33,6 +34,37 @@ function outcome(string $path): string
     };
 }
 
+// What the interactive pages open from the end of their address: people, places, photographs and buildings
+$records = [
+    ['/family-tree/#person/', 'website/family-tree/data/family.json', ['people']],
+    ['/borders/#1793/', 'website/borders/data/story.json', ['places', 'cities']],
+    ['/eureka/#1893/', 'website/eureka/data/places.json', ['places']],
+    ['/eureka/#1893/photo/', 'website/eureka/data/views.json', ['views']],
+    ...array_map(fn($file) => ['/eureka/#' . basename($file, '.json') . '/', $file, ['buildings']], glob('website/eureka/data/[0-9]*.json')),
+];
+function recordAddresses(string $prefix, string $json, array $lists): array
+{
+    $data = json_decode($json, true) ?? [];
+    $ids = array_merge(...array_map(fn($list) => array_column($data[$list] ?? [], 'id'), $lists));
+    return array_map(fn($id) => $prefix . $id, $ids);
+}
+$live = [];
+foreach ($records as [$prefix, $file, $lists]) {
+    $live += array_fill_keys(recordAddresses($prefix, file_get_contents($file), $lists), true);
+}
+
+// Whether an address with a # finds something: a section of an article or one of the records above
+function opens(string $address): bool
+{
+    global $live;
+    [$path, $section] = explode('#', $address, 2);
+    if (!str_starts_with($path, '/history/')) {
+        return isset($live[$address]);
+    }
+    $page = outcome($path);
+    return $page[0] === '/' && str_contains(get($page)[2], ' id="' . htmlspecialchars($section) . '"');
+}
+
 // ── Addresses that have moved or gone ──
 $chapters = []; // the-crossing => /novel/chapter11-the-crossing
 foreach (glob('website/novel/chapter*.md') as $file) {
@@ -42,6 +74,9 @@ foreach (glob('website/novel/chapter*.md') as $file) {
     }
     $chapters[$name] = '/novel/' . basename($file, '.md');
 }
+foreach (array_intersect_key(require 'website/redirects.php', $chapters) as $name => $new) {
+    $problems[] = "redirects.php sends $name elsewhere, but it is a current chapter. Give the chapter other words";
+}
 $old = [];
 foreach (preg_grep('~^/~', file('scripts/old-urls.txt', FILE_IGNORE_NEW_LINES)) as $line) {
     [$address, $expected] = preg_split('/\s+/', trim($line), 2) + [1 => ''];
@@ -50,13 +85,21 @@ foreach (preg_grep('~^/~', file('scripts/old-urls.txt', FILE_IGNORE_NEW_LINES)) 
     }
     $old[$address] = $expected;
     [$path, $section] = explode('#', $address, 2) + [1 => ''];
-    if (str_starts_with($path, '/history/') && $section !== '') {
+    if ($section !== '' && $expected === 'missing') {
+        if (get($path)[0] !== 200 || opens($address)) {
+            $problems[] = "$address should open its page and nothing on it";
+        }
+    } elseif ($section !== '' && str_starts_with($path, '/history/')) {
         // The heading that replaced the section holds its old anchor too
         [$path, $heading] = explode('#', $expected, 2) + [1 => ''];
-        if (!str_contains(get($path)[2], " id=\"$heading\"><span id=\"$section\">")) {
+        if (!preg_match('~ id="' . preg_quote($heading) . '">(<span id="[^"]*"></span>)*<span id="' . preg_quote($section) . '">~', get($path)[2])) {
             $problems[] = "$address doesn't open $expected";
         }
-    } elseif ($section === '') { // check-modern-town.mjs reads the addresses within the 3D town
+    } elseif ($section !== '') {
+        if ($path !== '/eureka/' || !str_starts_with($expected, '/eureka/#')) { // check-modern-town.mjs reads these
+            $problems[] = "Nothing checks that $address opens $expected";
+        }
+    } else {
         if (preg_match('~^([a-z][a-z-]*)(\.md)?$~D', $expected, $match) && isset($chapters[$match[1]])) {
             $expected = $chapters[$match[1]] . ($match[2] ?? '');
         }
@@ -70,11 +113,11 @@ $count = count($old);
 
 // ── Addresses that never existed ──
 foreach (['/nonsense', '/chapter6', '/chapter06-nonsense', '/chapter06-the-crossing.md', '/novel/nonsense', '/novel/chapter06-nonsense',
-    '/novel/chapter06-nonsense.md', '/story/', '/story/chapter06-nonsense.md', '/story/chapter06-the-crossing', '/?chapter=chapter99',
-    '/?chapter=nonsense', '/index.html', '/index.php/nonsense', '/photo-gallery/nonsense', '/history/nonsense', '/eureka/nonsense',
+    '/novel/chapter06-nonsense.md', '/story/', '/story/chapter06-nonsense.md', '/story/chapter06-the-crossing', '/chapter06-chapter6',
+    '/?chapter=chapter99', '/?chapter=nonsense', '/?chapter=chapter1-' . str_repeat('a', 40000), '/index.html', '/index.php/nonsense', '/photo-gallery/nonsense', '/history/nonsense', '/eureka/nonsense',
     '/eureka/js/', '/borders/nonsense', '/family-tree/nonsense', '/img/', '/img/nonsense.jpg', '/redirects.php', '/lib/sitemap.php'] as $path) {
     if (outcome($path) !== 'missing') {
-        $problems[] = "$path should return 404, not lead to " . outcome($path);
+        $problems[] = substr($path, 0, 80) . ' should return 404, not lead to ' . substr(outcome($path), 0, 80);
     }
 }
 
@@ -111,11 +154,13 @@ foreach ($pages as $page) {
 }
 
 // ── Everything Git remembers publishing ──
-// This finds a renamed or deleted page that nobody has redirected. Only main counts, because it alone is deployed.
-$git = fn(string $command): array => explode("\n", trim((string) shell_exec("git $command 2>/dev/null")));
-if ($git('rev-parse --is-shallow-repository') === ['false'] && $git('rev-parse --verify origin/main') !== ['']) {
-    $published = $lost = [];
-    foreach (array_unique($git('-c core.quotePath=false log --format= --name-only --no-renames --diff-filter=A origin/main -- website story img')) as $file) {
+// This finds whatever was renamed or deleted and no longer opens. Only main is deployed, so only main counts, up to
+// where this branch left it.
+$git = fn(string $command): string => trim((string) shell_exec("git -c core.quotePath=false $command 2>/dev/null"));
+$base = $git('merge-base HEAD origin/main');
+if ($git('rev-parse --is-shallow-repository') === 'false' && $base !== '') {
+    $published = [];
+    foreach (explode("\n", $git("log --format= --name-only --no-renames --diff-filter=A $base -- website story img")) as $file) {
         array_push($published, ...match (true) {
             (bool) preg_match('~^story/(chapter\d+(?:-[a-z0-9]+)*)\.md$~D', $file, $match) => ["/?chapter=$match[1]"],
             (bool) preg_match('~^website/story/(chapter[^/]+)\.md$~D', $file, $match) => ["/$match[1]", "/story/$match[1].md"],
@@ -127,31 +172,25 @@ if ($git('rev-parse --is-shallow-repository') === ['false'] && $git('rev-parse -
             default => [],
         });
     }
-    // The people, places and photographs that the interactive pages open from their address
-    foreach ([
-        ['family-tree/data/family.json', ['people'], '/family-tree/#person/'],
-        ['eureka/data/places.json', ['places'], '/eureka/#1893/'],
-        ['eureka/data/views.json', ['views'], '/eureka/#1893/photo/'],
-        ['borders/data/story.json', ['places', 'cities'], '/borders/#1793/'],
-    ] as [$file, $lists, $prefix]) {
-        $ids = function (string $json) use ($lists): array {
-            $data = json_decode($json, true);
-            return array_column(array_merge(...array_map(fn($list) => $data[$list] ?? [], $lists)), 'id');
-        };
-        $current = $ids(file_get_contents("website/$file"));
-        foreach ($git("log --format=%h origin/main -- website/$file") as $commit) {
-            foreach (array_diff($ids((string) shell_exec("git show $commit:website/$file 2>/dev/null")), $current) as $id) {
-                $lost["$prefix$id"] = true;
-            }
+    // Sections of articles
+    preg_match_all('~^\+(?:\+\+ b/website/(history/.+)\.md|(#{2,6} .+))$~m', $git("log -p -U0 --format= --no-renames $base -- 'website/history/*.md'"), $lines, PREG_SET_ORDER);
+    foreach ($lines as $line) {
+        if (!isset($line[2])) {
+            $article = $line[1];
+        } elseif (preg_match('~ id="([^"]*)"~', (new ArticleMarkdown())->text($line[2]), $id)) {
+            $published[] = "/$article#" . html_entity_decode($id[1]);
         }
     }
-    foreach (array_unique($published) as $address) {
-        if (outcome($address) === 'missing') {
-            $lost[$address] = true;
+    foreach ($records as [$prefix, $file, $lists]) {
+        foreach (array_filter(explode("\n", $git("log --format=%h $base -- $file"))) as $commit) {
+            array_push($published, ...recordAddresses($prefix, $git("show $commit:$file"), $lists));
         }
     }
-    foreach (array_keys(array_diff_key($lost, $old)) as $address) {
-        $problems[] = "$address was published but no longer opens";
+    $published = array_unique($published);
+    foreach ($published as $address) {
+        if (!isset($old[$address]) && !(str_contains($address, '#') ? opens($address) : outcome($address) !== 'missing')) {
+            $problems[] = "$address was published but no longer opens";
+        }
     }
     $count = count(array_unique([...array_keys($old), ...$published]));
 } else {
