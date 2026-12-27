@@ -19,6 +19,7 @@ export class Terrain {
   /** Feet from a point to the edge of a grid; negative outside it. */
   edge(g, x, z) { return Math.min(x - g.x, g.x + (g.f[0].length - 1) * g.s - x, z - g.z, g.z + (g.f.length - 1) * g.s - z); }
   height(x, z) {
+    if (this.own) return this.own.height(x, z); // the ground of the survey now showing, if it has its own
     const mix = (g, wider, band) => { const e = this.edge(g, x, z); return e >= band ? this.sample(g, x, z) : e <= 0 ? wider() : lerp(wider(), this.sample(g, x, z), smooth(0, band, e)); };
     return mix(this.town, () => mix(this.near, () => this.sample(this.far, x, z), 1100), 300);
   }

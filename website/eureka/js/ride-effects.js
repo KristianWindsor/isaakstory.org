@@ -39,12 +39,13 @@ export class Trail extends THREE.Points {
     const pace = Math.abs(m.speed);
     this.material.uniforms.size.value = innerHeight * Math.min(2, devicePixelRatio);
     for (let i = 0; i < age.count; i++) age.array[i] += dt * .86;
-    this.remaining += dt * Math.min(76, Math.max(0, pace - 7) * .7 + Math.abs(m.side) * 3);
+    const paved = life.paved?.(m.x, m.z); // tires raise no dust from asphalt or concrete
+    this.remaining += paved ? 0 : dt * Math.min(76, Math.max(0, pace - 7) * .7 + Math.abs(m.side) * 3);
     const dx = -Math.sin(m.yaw), dz = -Math.cos(m.yaw);
     while (this.remaining >= 1) {
       const i = this.cursor++ % age.count;
-      const u = (m.car ? -4.15 : -2) - this.remaining * Math.sign(m.speed) * .68;
-      const v = (m.car ? 2.34 : .46) * (i % 2 ? -1 : 1) + Math.random() - .5;
+      const u = (m.car ? -m.form.rear : -2) - this.remaining * Math.sign(m.speed) * .68;
+      const v = (m.car ? m.form.track : .46) * (i % 2 ? -1 : 1) + Math.random() - .5;
       const x = m.x + dx * u - dz * v, z = m.z + dz * u + dx * v;
       position.setXYZ(i, x, life.h(x, z) + .45 + Math.random() * .55, z);
       age.array[i] = Math.random() * .12;

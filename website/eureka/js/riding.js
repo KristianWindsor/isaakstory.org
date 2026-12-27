@@ -164,9 +164,11 @@ export class Riding {
     this.motion = new Motion(ride, snow);
     this.enableAudio();
     this.cameraYaw = this.motion.yaw;
-    this.model = new Mount(life, ride);
+    // The cars of 2020 bring their own model. Their traffic takes them in and out.
+    this.model = life.mount?.(ride) ?? new Mount(life, ride);
     if (!c.still) this.trail = new Trail(life, snow);
-    take(life, ride);
+    if (life.take) life.take(ride);
+    else take(life, ride);
     clearStart(life, this.motion, c.box);
     this.invalidateShadow();
     c.stop();
@@ -191,13 +193,14 @@ export class Riding {
     if (!m) return;
     this.endCrash();
     const c = this.c, dx = -Math.sin(m.yaw), dz = -Math.cos(m.yaw);
-    const actor = { name: m.car ? 'auto' : 'saddle', own: this.chosen.actor.own,
+    const actor = { name: m.car ? this.chosen.actor.name : 'saddle', own: this.chosen.actor.own,
       x: m.x, z: m.z, dx, dz, claimed: true };
     // Reuse the slot on subsequent mounts of an already parked ride.
     const old = this.chosen.actor;
     if (!old.mesh) this.life.actors[this.life.actors.indexOf(old)] = actor;
     else this.life.actors.push(actor);
-    park(this.life, actor);
+    if (this.life.leave) this.life.leave(actor);
+    else park(this.life, actor);
     this.blocked = actor;
     this.unlockAt = performance.now() + 1100;
     this.model.dispose();
@@ -267,7 +270,7 @@ export class Riding {
     this.crash?.advance(dt, this);
     for (const q of life.movers) {
       const x = m.x - q.x, z = m.z - q.z;
-      q.waiting = !q.claimed && x * q.dx + z * q.dz > 0 && Math.hypot(x, z) < (q.name === 'auto' ? 16 : 24);
+      q.waiting = !q.claimed && x * q.dx + z * q.dz > 0 && Math.hypot(x, z) < (q.name === 'auto' ? 16 : 24 + (q.v || 0) * .6);
     }
     const road = roadAt(this.roads, m.x, m.z);
     this.model.update(m, road ? .55 : 1.5, this.first, c.still);
@@ -296,7 +299,7 @@ export class Riding {
 
   camera(dt) {
     const c = this.c, m = this.motion;
-    const fast = smooth(0, m.car ? 128 : 62, Math.abs(m.speed));
+    const fast = smooth(0, m.car ? m.form.flat - 4 : 62, Math.abs(m.speed));
     if (!c.touches.size && Math.abs(m.speed) > 1) {
       this.look *= Math.exp(-dt * 4);
       this.tilt *= Math.exp(-dt * 4);
@@ -307,16 +310,15 @@ export class Riding {
     const ground = this.model.position.y;
     let x, y, z, pitch;
     if (this.first) {
-      const left = m.car ? .87 : 0;
-      const forward = m.car ? -.32 : .4;
+      const { left, forward, height, pitch: tip } = m.form?.seat ?? { left: 0, forward: .4, height: 7.62, pitch: -.16 };
       x = m.x - Math.cos(m.yaw) * left - Math.sin(m.yaw) * forward;
       z = m.z + Math.sin(m.yaw) * left - Math.cos(m.yaw) * forward;
-      y = ground + (m.lift || 0) + (m.car ? 5.24 : 7.62);
-      pitch = (m.car ? -.165 : -.16) - this.tilt + this.model.slope;
+      y = ground + (m.lift || 0) + height;
+      pitch = tip - this.tilt + this.model.slope;
       if (!c.still) y += m.car ? this.model.body.position.y * .5 : (this.model.rider.position.y - 5.18) * .36;
     } else {
       // Pull in at walls, raising the view in a confined alley.
-      const range = (m.car ? 25 : 21) + (c.still ? 0 : fast * 6);
+      const range = (m.car ? m.form.range : 21) + (c.still ? 0 : fast * 6);
       let d = 2;
       while (d < range && c.free(m.x - dx * (d + 1), m.z - dz * (d + 1), 1)) d++;
       // Clear the wagon and driver when unhitching a horse. Ease down once
@@ -359,9 +361,9 @@ export class Riding {
     else if (this.time > 5) put('ride-message', '');
     put('street', road ? (this.life.survey.year < 1913 && road.older) || road.name : 'Open ground');
     put('speed', String(Math.round(mph(m.speed))));
-    put('gear', m.speed < -.1 ? 'Reverse' : Math.abs(m.speed) < .1 ? (m.car ? 'Idle' : 'Whoa') :
-      m.car ? (m.gear === 1 ? 'Low gear' : 'High gear') : m.gait.name);
-    $('needle').style.transform = 'rotate(' + (-116 + 232 * mph(m.speed) / (m.car ? 90 : 45)) + 'deg)';
+    put('gear', m.speed < -.1 ? 'Reverse' : Math.abs(m.speed) < .1 ? (m.form?.modern ? 'Park' : m.car ? 'Idle' : 'Whoa') :
+      m.form?.modern ? 'Drive' : m.car ? (m.gear === 1 ? 'Low gear' : 'High gear') : m.gait.name);
+    $('needle').style.transform = 'rotate(' + (-116 + 232 * Math.min(1.04, mph(m.speed) / (m.car ? m.form.dial : 45))) + 'deg)';
     if ($('boost').getAttribute('aria-pressed') !== String(boost)) $('boost').setAttribute('aria-pressed', boost);
   }
 }

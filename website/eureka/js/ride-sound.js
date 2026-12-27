@@ -1,3 +1,5 @@
+import { ModernEngine } from './modern/engine.js';
+
 // Decode only the recordings needed for this ride. Keep the buffers across
 // mounts, but never let a late download start playing after mute or exit.
 export class RideSound {
@@ -31,7 +33,8 @@ export class RideSound {
     this.lastCall = this.bump = this.lastLanding = -Infinity;
     this.beat = this.hoof = 0;
 
-    this.load(car ? 'model-t' : 'gallop').then(buffer => {
+    this.modern = car?.modern && new ModernEngine(ctx, this.out);
+    if (!this.modern) this.load(car ? 'model-t' : 'gallop').then(buffer => {
       if (!buffer || this.ctx !== ctx) return;
       const loop = this.loop = ctx.createBufferSource();
       loop.buffer = buffer;
@@ -47,7 +50,7 @@ export class RideSound {
       loop.connect(this.volume).connect(this.out);
       loop.start();
     });
-    for (const name of ['wilhelm', 'collapse', ...(car ? ['crash', 'klaxon'] : ['hoof', 'whinny'])]) this.load(name);
+    for (const name of ['wilhelm', 'collapse', ...(this.modern ? ['crash'] : car ? ['crash', 'klaxon'] : ['hoof', 'whinny'])]) this.load(name);
   }
 
   async play(name, level, destination = this.effects, offset = 0, duration) {
@@ -67,7 +70,8 @@ export class RideSound {
   call(car) {
     if (!this.ctx || this.ctx.currentTime - this.lastCall < 1.5) return;
     this.lastCall = this.ctx.currentTime;
-    this.play(car ? 'klaxon' : 'whinny', car ? .32 : .44, this.out);
+    if (this.modern) this.modern.horn();
+    else this.play(car ? 'klaxon' : 'whinny', car ? .32 : .44, this.out);
   }
 
   scream() {
@@ -95,7 +99,8 @@ export class RideSound {
   update(m, throttle) {
     if (!this.ctx) return;
     const t = this.ctx.currentTime, speed = Math.abs(m.speed);
-    if (m.car) {
+    if (this.modern) this.modern.update(m, throttle, t);
+    else if (m.car) {
       const rpm = Math.max(390, m.revs);
       this.loop?.playbackRate.setTargetAtTime(.69 + rpm / 4900, t, .055);
       this.volume?.gain.setTargetAtTime(throttle ? .4 : .19, t, .06);
@@ -125,6 +130,6 @@ export class RideSound {
 
   stop() {
     this.ctx?.close();
-    this.ctx = this.loop = this.volume = this.out = this.effects = null;
+    this.ctx = this.loop = this.volume = this.out = this.effects = this.modern = null;
   }
 }

@@ -91,7 +91,8 @@ export class Guide {
     this.known = new Map(this.list.filter(t => t.building).map(t => [t.building, t]));
     $('label').textContent = info.label;
     $('headline').textContent = info.headline;
-    $('map-note').href = this.sources['map-' + this.year].url;
+    const map = this.sources['map-' + this.year];
+    $('map-note').href = map.url || repo + map.repo;
   }
 
   forBuilding(building) {

@@ -63,7 +63,7 @@ export class HousePhysics {
     // Let the ride controller steer. The kinematic bumper can redirect
     // tumbling houses, including after they've come to rest.
     this.bumper = new Body({ type: Body.KINEMATIC, allowSleep: false, collisionFilterGroup: BUMPER, collisionFilterMask: LOOSE });
-    this.bumper.addShape(new Box(car ? new Vec3(5.6, 3.15, 2.8) : new Vec3(3, 3.65, 1.2)));
+    this.bumper.addShape(new Box(car ? new Vec3(car.reach || 5.6, 3.15, car.side ? car.side - .1 : 2.8) : new Vec3(3, 3.65, 1.2)));
     this.world.addBody(this.bumper);
     this.bumper.addEventListener('collide', e => this.deflect(e));
   }
