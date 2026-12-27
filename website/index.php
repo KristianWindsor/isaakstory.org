@@ -126,7 +126,7 @@ function addDropCap(string $html): string {
 
 $prevChapter = $nextChapter = null;
 $prevTitle   = $nextTitle   = '';
-$pageTitle   = 'IsaakStory.org';
+$pageTitle   = 'The Isaak Family Story | IsaakStory.org';
 if ($chapter !== null) {
     $info      = chapterInfo($novelDir . $chapter . '.md');
     $pageTitle = $info['title'] . ' | IsaakStory.org';
@@ -147,6 +147,15 @@ if ($chapter !== null) {
     $pageTitle = 'Map Gallery | IsaakStory.org';
 }
 
+// The homepage shows the encyclopedia once its index, keyed by slug, has articles.
+$articleTitles = [];
+$historyIndex  = __DIR__ . '/history/index.json';
+if ($pageType === 'home' && is_file($historyIndex)) {
+    foreach (json_decode(file_get_contents($historyIndex), true) ?: [] as $name => $article) {
+        $articleTitles[] = $article['title'] ?? ucfirst(str_replace('-', ' ', $name));
+    }
+}
+
 $content = '';
 if ($contentFile !== null) {
     $content = renderMarkdown($contentFile);
@@ -162,8 +171,12 @@ if ($contentFile !== null) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= htmlspecialchars($pageTitle) ?></title>
     <link rel="stylesheet" href="/style.css">
+<?php if ($pageType === 'home'): ?>
+    <meta name="description" content="How Allegra McBirney’s family came from Prussia through Poland and Bessarabia to Eureka, South Dakota, told through a 3D town, a family tree, a novel, maps and photographs.">
+    <link rel="stylesheet" href="/home/home.css">
+<?php endif; ?>
 </head>
-<body>
+<body<?= $pageType === 'home' ? ' class="home"' : '' ?>>
 <?php if ($pageType !== 'home'): ?>
     <nav class="top-nav">
         <a class="home-link" href="/">IsaakStory.org</a>
@@ -192,28 +205,86 @@ if ($contentFile !== null) {
     </nav>
     <?php endif; ?>
 <?php elseif ($pageType === 'home'): ?>
-    <header class="site-header">
-        <h1 class="site-title">IsaakStory.org</h1>
-        <p class="subtitle">The Ancestral Journey of Allegra McBirney and the Isaak Family</p>
+    <header>
+        <h1>The Isaak Family Story</h1>
+        <p>My grandmother, Allegra McBirney, grew up above her family’s hardware store
+            in the small town of Eureka, South Dakota. The story of how they came to be
+            there begins in eighteenth-century Prussia and passes through Poland and the
+            German colonies of Bessarabia. This site is my ongoing effort to reconstruct
+            and preserve that history.</p>
     </header>
-    <p>My grandmother, Allegra McBirney, grew up above her family’s hardware store
-        in the small town of Eureka, South Dakota. The story of how her family came
-        to be there stretches back more than two centuries, to the German countryside
-        of eighteenth-century Prussia.</p>
-    <p>IsaakStory is my ongoing effort to reconstruct and preserve that history.
-        It follows generations of the Isaak family through Poland during the Napoleonic
-        Wars, the German colonies of Bessarabia in the Russian Empire, and the
-        settlement of the American Dakotas.</p>
-    <nav aria-label="Explore IsaakStory">
-        <ul>
-            <li><a href="/novel/">The Novel</a></li>
-            <li><a href="/family-tree/">Isaak Family Tree</a></li>
-            <li><a href="/eureka/">Eureka in 3D</a></li>
-            <li><a href="/borders/">Borders of Europe, 1700–2000</a></li>
-            <li><a href="/photo-gallery">Photo Gallery</a></li>
-            <li><a href="/map-gallery">Map Gallery</a></li>
-        </ul>
-    </nav>
+    <main>
+        <section class="entry">
+            <figure>
+                <img src="/home/eureka.webp" width="960" height="720" fetchpriority="high"
+                     alt="The Mewing &amp; Isaak hardware store, half in an old photograph and half in the 3D model, seen from the same spot.">
+                <figcaption><span>Photograph, early 1890s</span> <span>3D model</span></figcaption>
+            </figure>
+            <div>
+                <h2><a href="/eureka/">Walk Through Eureka in 3D</a></h2>
+                <p>I rebuilt my grandmother’s hometown from fire insurance maps and old
+                    photographs. Explore it from 1893 to 1921, and stand where a photographer
+                    stood outside the family store.</p>
+            </div>
+        </section>
+        <section class="entry">
+            <img src="/home/family-tree.webp" width="960" height="720" loading="lazy"
+                 alt="A glowing blue tree. A gold line climbs from Michael Andreas Isaak at the trunk through Karl, Gottlieb, David and Albert to Allegra McBirney.">
+            <div>
+                <h2><a href="/family-tree/">The Family Tree</a></h2>
+                <p>Follow the gold line up through six generations to Allegra, or pick any two
+                    relatives and see how they are connected.</p>
+            </div>
+        </section>
+<?php if ($articleTitles): ?>
+        <section class="entry">
+            <ul class="titles" aria-label="Some of the articles">
+            <?php foreach (array_slice($articleTitles, 0, 5) as $title): ?>
+                <li><?= htmlspecialchars($title) ?></li>
+            <?php endforeach; ?>
+            </ul>
+            <div>
+                <h2><a href="/history/">The Encyclopedia</a></h2>
+                <p>Look up the people, places and events behind the family’s story.</p>
+            </div>
+        </section>
+<?php endif; ?>
+        <section class="entry">
+            <figure>
+                <img src="/home/novel.webp" width="960" height="720" loading="lazy"
+                     alt="A pale castle with a jagged parapet, standing in the snow.">
+                <figcaption>Pabianice Castle, digitally reconstructed</figcaption>
+            </figure>
+            <div>
+                <h2><a href="/novel/">The Novel</a></h2>
+                <p>What was it like to live alongside them? My historical novel, still in
+                    progress, opens near Pabianice, Poland, in 1812, as Napoleon prepares to
+                    invade Russia.</p>
+            </div>
+        </section>
+        <section class="entry">
+            <img src="/home/borders.webp" width="960" height="720" loading="lazy"
+                 alt="Map of central Europe in 1815 above a year slider. Pins mark Pabianice in the Kingdom of Poland and Kulm in the Russian Empire.">
+            <div>
+                <h2><a href="/borders/">Europe’s Changing Borders</a></h2>
+                <p>In little more than twenty years, Pabianice passed from Poland to Prussia,
+                    to Napoleon’s Duchy of Warsaw, and then to the tsar. Slide through three
+                    centuries to see who ruled each place the family lived.</p>
+            </div>
+        </section>
+        <section class="entry">
+            <img src="/home/photographs.webp" width="960" height="720" loading="lazy"
+                 alt="Little Allegra in her grandmother’s arms, beside her grandfather holding a lamb. A sheep blurs past in front of them.">
+            <div>
+                <h2><a href="/photo-gallery">Photographs</a></h2>
+                <p>Allegra in her grandmother’s arms, the town band her father played in, and
+                    a wheat market crowded with wagons.</p>
+            </div>
+        </section>
+    </main>
+<?php if (is_file($imgDir . 'map-gallery.md')): ?>
+    <footer><a href="/map-gallery">Map Gallery</a></footer>
+<?php endif; ?>
 <?php elseif ($pageType === 'novel'): ?>
     <header class="site-header">
         <h1 class="site-title">The Novel</h1>
