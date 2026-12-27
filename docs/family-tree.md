@@ -30,17 +30,30 @@ The first ID in `line` is the root. The remaining IDs follow Karl’s branch to 
 
 Drag sideways to spin the tree on its vertical axis. A quick drag coasts briefly. The arrows beside the current branch name turn to the next of the five families. Hold Shift or choose the pan tool to move across the tree. Zoom with the wheel, pinch gesture or + and − buttons.
 
+Zooming in walks toward whatever is under the pointer or fingers. Turning then goes around that person or fork, and dragging pans to a neighbor. The + button and key move toward the name with keyboard focus, or else the person nearest the center. Zooming out returns to the whole tree or the family in focus. **Reset view** and the Home key go straight there.
+
 The branch name opens a focused view. Double-click a limb, double-tap a name or use **Focus on this branch** in a profile to isolate a smaller family. A person without descendants opens the nearest parent’s branch. **Browse** lists the whole group by generation, including people on the far side. **Whole tree** returns to the overview. Search still covers all families and leaves focus mode when necessary.
 
 Selecting a person turns the relevant branch toward the viewer. The camera considers sight lines to the person and their immediate family while framing the route from the root. For a spouse the final step is a marriage. The [pulse](../website/family-tree/js/trail.js) follows the visible sections twice. Reduced motion skips the pulse, glide and camera animation. When two relatives are on opposite sides of the trunk, use **Turn toward** in the connection panel to change sides. The panel lists every step even when the tree hides part of the route.
 
 ## How visibility works
 
-The [layout](../website/family-tree/js/layout.js) assigns each generation a fixed height and divides the circumference among the five branches. Each gets a minimum span and a share of the remaining angle based on family size. The camera uses perspective, so relatives at the same height can appear a little higher or lower on screen. The generation guides follow the visible groups.
+The [layout](../website/family-tree/js/layout.js) assigns each generation a fixed height and divides the circumference among the five branches. Each gets a minimum span and a share of the remaining angle based on family size. The camera uses perspective, so relatives at the same height can appear higher or lower on screen. The generation guides follow the visible groups. Up close they mark where each level crosses the subject.
 
 The [wood and leaves](../website/family-tree/js/wood.js) share their positions with the family graph. Decorative twigs do not add generations. The [WebGL renderer](../website/family-tree/js/mesh.js) uses the existing Three.js module and [procedural bark](../website/family-tree/js/bark.js). Turning the tree changes illumination. The wood stays opaque. The leaf button switches between blue and natural bark. The [Canvas fallback](../website/family-tree/js/paint.js) uses simpler shading and approximate depth ordering.
 
-The [sight-line test](../website/family-tree/js/sight.js) intersects the camera ray with the model triangles. A marker may sit on its own fork. Intervening branches and foliage block the marker, label and click target. The [view rules](../website/family-tree/js/branches.js) show names on the near side of the current family, dots in the middle distance and neither at the back. The same visibility checks apply after a search.
+The [sight-line test](../website/family-tree/js/sight.js) intersects the camera ray with the model triangles. A marker may sit on its own fork. Intervening branches and foliage block the marker, label and click target. The [view rules](../website/family-tree/js/branches.js) show names on the near side of the current family, dots in the middle distance and neither at the back. Up close they show the people around the subject from any side. The same visibility checks apply after a search.
+
+## How the camera moves
+
+`projection` in [layout.js](../website/family-tree/js/layout.js) is the one lens for the wood, pins, names, trails, sight lines and picking. [camera.js](../website/family-tree/js/camera.js) holds the movements, which know nothing about the page. [The scene](../website/family-tree/js/scene.js) turns input into movements and chooses the subject.
+
+- The camera faces a point, `x`, `y` and `z`, from a distance set by `zoom`. At zoom 1 the eye stands 4,300 units from the trunk. Zooming in brings it closer and widens the lens to nearly twice the angle, then keeps the lens and moves closer still. The branches never move.
+- A gesture keeps its subject until the pointer moves away. `refocus` faces a new subject without changing the picture, so a new choice never makes the view jump. It does change `zoom`, so use the lens's `power` to decide how many names to show.
+- Turning is about the trunk from afar and about the subject up close, with a blend in between.
+- Everyone in a generation shares one height. Up close the eye rests between two generations, below the crown or above the roots, so that relatives at different depths don't line up in a row.
+- Leaves and twigs stop growing on screen from 800 units inward and shrink away just in front of the eye. Limbs there dissolve. The sight lines apply the same sizes and distances, so change them together with both renderers.
+- The haze, the clearing and the center of the view ease after a change. Reduced motion applies every change at once.
 
 ## How names keep their places
 
@@ -54,4 +67,4 @@ The [sight-line test](../website/family-tree/js/sight.js) intersects the camera 
 
 [The scene](../website/family-tree/js/scene.js) decides who can be named, their rank and their wording. The placement code works from positions on screen and has no knowledge of the camera. The constants at the top of the file set the timing and margins.
 
-Run `scripts/check.sh` after changes. The [tree tests](../scripts/check-family-tree.mjs) cover the publication cutoff, reachability, heights, sector boundaries, occlusion, the viewing angle for every person and how often names change during a slow drag. Check both renderers, a complete turn, touch controls, branch isolation and search on desktop and phone layouts after changing the camera or geometry.
+Run `scripts/check.sh` after changes. The [tree tests](../scripts/check-family-tree.mjs) cover the publication cutoff, reachability, heights, sector boundaries, occlusion, the viewing angle for every person, how often names change during a slow drag, and how the camera approaches, turns, backs out and flies. Check both renderers, a complete turn, touch controls, branch isolation and search on desktop and phone layouts after changing the camera or geometry.
