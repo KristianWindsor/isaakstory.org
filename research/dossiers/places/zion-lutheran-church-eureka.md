@@ -51,7 +51,7 @@ Zion was the German Lutheran congregation of the Isaaks in Eureka. It was founde
 | 14 March 1894 | | **Harr gives an acre for the cemetery** |
 | December 1894 | | **David, Wentz and Doering see Pfeffer about the road** |
 | November 1896 | Zion becomes its own parish | |
-| 1900 | First Ladies Aid | |
+| 1900 | First Ladies Aid. A women's society (*Frauenverein*) was meeting in members' homes in April 1904.[^frauen] | |
 | April 1902 | | Lot to the east bought from Friedrich Gall, parsonage moved there |
 | 1903 | | Old public schoolhouse bought for confirmation classes |
 | 17 December 1904 | **Golden wedding of Gottlieb and Louise Isaak** | |
@@ -90,7 +90,7 @@ At the January meeting Zimmermann said he had expected six or seven families. Th
 
 **The date is the difficulty.** The sketch has him decide to move in fall 1889. The *Deutscher Herold* of 1918 gives 1890. See [David's dossier](../people/david-isaak-1860.md#home-and-store-in-eureka). Either way he wasn't living in Eureka on 3 February 1889, and he isn't among that evening's officers or committee members.
 
-The roll has no signatures or dates of admission. The 1987 history says “about fifty family heads were present” that night, but it cites the 1937 roll and probably took the number from it.[^h1987] The simplest reading is that the roll counts everyone who joined in the first year or two. The published articles therefore call him a charter member and an early leader, and don't put him at the meeting.
+The roll has no signatures or dates of admission. The 1987 history says “about fifty family heads were present” that night, but it cites the 1937 roll and probably took the number from it.[^h1987] **The roll includes people who came later that year.** Philip Schamber is on it, and his own sketch says he arrived on 3 September 1889, seven months after the founding.[^schamber] So it counts everyone who joined in the first year or so, and David's name on it fits an arrival in fall 1889 or 1890. The published articles therefore call him a charter member and an early leader, and don't put him at the meeting.
 
 **What is firmly attached to a date:** the fundraising committee of 1891 and the road committee of 1894.
 
@@ -118,7 +118,7 @@ He then describes a diphtheria epidemic with forty funerals in two months, and t
 
 **The college.** Reinhardt sat on the committee that brought Eureka Lutheran College to town. Its cornerstone was laid on 14 October 1909, and it was dedicated on 11 September 1910 with services at the church and city hall.[^h1964][^college] It closed in 1933.[^wartburg] Its pastors filled in at Zion in 1913, and it bought Zion's old parsonage.
 
-**The First World War.** The 1964 history says services “had to be interrupted even in Eureka” and members worshipped in private homes. Anthony Richter, following C. G. Eisenberg's 1922 church history, says officials padlocked all of Eureka's churches for a time.[^richter] Eisenberg was president of the Dakota District, so he was well placed to know. No date or order has been found.
+**The First World War.** The 1964 history says services “had to be interrupted even in Eureka” and members worshipped in private homes. Anthony Richter says officials padlocked all of Eureka's churches for a time.[^richter] His note cites several works together. The likeliest source for Eureka is the autobiography of **Theodore F. Straub**, p. 53, who grew up in the congregation. No date or order has been found.
 
 David's funeral, on 23 December 1917, fell in this period. Nothing found so far says what language it was held in.
 
@@ -140,7 +140,7 @@ The fire insurance maps and two photographs give enough for a good model.[^sanbo
 |---|---|
 | Position | South side of Main at the corner of Fourth, tower facing north onto Main. No. 201. |
 | Nave | About 28 × 40 feet, 16 feet to the eaves (1898, 1904) |
-| Tower | About 12 feet square and three storeys, in the middle of the north front. Double doors at the foot, a small window above, then an open belfry with round-headed openings and a balustrade |
+| Tower | About 11 feet wide, projecting about 8, and three storeys, in the middle of the north front. Double doors at the foot, a small window above, then an open belfry with round-headed openings and a balustrade |
 | Spire | Short, flared at the base, with a ball and cross |
 | Windows | Three pointed windows on each side and one on each side of the tower |
 | Roof | Steep gable with a chimney near the south end |
@@ -148,7 +148,7 @@ The fire insurance maps and two photographs give enough for a good model.[^sanbo
 | Walls | Clapboard, painted a pale color |
 | Foundation | Stone, visible on the west side, where the ground falls away |
 | 1904 | Stove heat, oil lamps. A small one-room school stands behind, at 102 Fourth. |
-| 1913 | Cross-shaped, about 57 × 37 feet overall, with a furnace and electric light. Still 16 feet to the eaves. |
+| 1913 | Cross-shaped, with a furnace and electric light. About 58 feet across the wings, which are about 24 feet wide. The body is about 38 feet north to south, or 56 with the tower and chancel. The eaves height is hard to read on our copy. |
 
 **So the golden wedding of December 1904 was held in the small church**, before the wings. The map of February 1904 still shows stove heat and oil lamps. About 200 people went on to supper, and the report says the church was full to the last seat.
 
@@ -166,7 +166,7 @@ The 1964 history says it cost $1,000, and the 1987 book less than that. It was s
 
 ### The brick church, 1926
 
-![A brick church with a tall corner tower, pointed windows and a stone spire.](../../sources/dakota/img/eureka-1887-1937/p196-zion-lutheran.jpg)
+![A brick church with a tall tower in the middle of its front gable, pointed windows and a pointed spire.](../../sources/dakota/img/eureka-1887-1937/p196-zion-lutheran.jpg)
 
 *The present church, from* Eureka 1887–1937*, p. 196.*
 
@@ -174,6 +174,7 @@ The congregation argued about it for six years. In early 1920 it turned down an 
 
 - **Architects:** Buechner & Orth of St. Paul, who also designed the McPherson County Courthouse.[^bo]
 - **Contractor:** A. J. or J. J. Clocksin, of Aberdeen.
+- **Front:** a tower in the middle of the gable, with a pointed window on each side of it and steps up to an arched door. The spire looks shingled or tiled. The 1987 book mentions shingling the “roof and steeple” in the 1970s.
 - **Size:** 116 feet long, with seats for 750.
 - **Cost:** $66,550.59, all covered by the day it opened. Friedens and Neudorf gave $2,000. The dedication offering was $2,120.
 - **Gifts:** large windows from the Sunday School and Ladies Aid, carpets, altar cloths, crucifix and altar lights from the Ladies Aid, and an electric pipe organ from the young people led by Theodore Straub.
@@ -210,6 +211,7 @@ Dates are from Wahl's indexes, which cover the parish and don't state where a ce
 | 14 November 1897 | Marriage of Antonie Isaak and Otto Bruntsch, later a pastor. The index has “Franz.” |
 | 17 February 1902 | Marriage of Paulina Isaak and Christian Liedle |
 | 17 December 1904 | Golden wedding of Gottlieb and Louise. **Baptism of Hilda Ottilie Liedle** the same day. |
+| About 11 August 1904 | Otto Bruntsch, Gottlieb's son-in-law and a pastor at Jewell, stands in for Reinhardt at a funeral.[^bruntsch] |
 | 3 May 1905 | Funeral of Louise. Reinhardt preached. |
 | 13 June 1905 | Burial of Anna Netzer, aged ten |
 | 18 March and 2 December 1906 | Marriages of Magdalena and Therese Klein to Eduard and Andreas Stickel. Johannes Klein's sketch names both couples. |
@@ -225,6 +227,7 @@ Dates are from Wahl's indexes, which cover the parish and don't state where a ce
 
 - **At church**, Saturday 17 December, 7:30 in the evening. Every seat was taken. Louise wore a golden wreath and Gottlieb a golden boutonniere, sent by their youngest son from Sheboygan. Reinhardt gave them a Bible from the congregation.
 - **At the city hall**, supper for about 200, with the Eureka band and the boys of the Neuherz Orchestra, then games and dancing. They received $125.
+- **In Gottlieb's words**, it was “the first ever in Eureka,” “the entire town took part in it,” and it “had been arranged by the Evangelical Lutheran Zion Church.”[^memoir] He is the only one to say who organized it.
 - **For others**, Reinhardt collected $25 for the orphanage at Sioux Falls.
 - The English *Eureka Post* adds that Mrs. John Klein escorted her father and Mr. Klein his mother-in-law.[^post-en]
 
@@ -254,7 +257,7 @@ Dates are from Wahl's indexes, which cover the parish and don't state where a ce
 | Wahl's indexes of births, marriages and deaths, 1886–1920[^births][^marriages][^deaths] | Family events with register numbers | Index only. It names no place for the ceremony |
 | Fire insurance maps, 1898–1921, and book photographs[^sanborn][^photos] | Shape, height, heating and lighting | Measurements are to scale, about 2 feet |
 | *Die Eureka Post* and *Eureka Post*, 1904–05 | The golden wedding, Louise's funeral | Read on scans in earlier sessions |
-| Richter, *South Dakota History*, 1991[^richter] | The wartime closing | Rests on Eisenberg, not seen |
+| Richter, *South Dakota History*, 1991[^richter] | The wartime closing | Cites Straub's autobiography and the Council of Defense report, neither seen |
 
 ## Search notes and open questions
 
@@ -262,7 +265,7 @@ Dates are from Wahl's indexes, which cover the parish and don't state where a ce
 2. **C. G. Eisenberg, *History of the First Dakota-District of the Evangelical-Lutheran Synod of Iowa*** (1922, translated by Anton H. Richter, 1982). Said to include sketches of the congregations and Eureka's college. No open copy found.
 3. **Wartburg College Archives**, Eureka Lutheran College, eight boxes.
 4. **The congregation's 1939 history**, used by the 1964 one.
-5. **Theodore F. Straub's autobiography**, for the organ fund and 1926.
+5. **Theodore F. Straub, *The Autobiography of Theodore Friedrich Straub*** (St. Paul, 1981). Try this first for the wartime closing, on p. 53, then for the organ fund and 1926. Next, the *Report of the South Dakota State Council of Defense, 1917–1919*, p. 71, and Darrell R. Sawyer, “Anti-German Sentiment in South Dakota during World War I,” *South Dakota Historical Collections* 38 (1976).
 6. **Eureka Pioneer Museum**, for photographs of the church with its wings and of the interior. None has been found.
 
 **Blocked:** the Library of Congress item pages, Northern State University's search and the Historical Marker Database refused automated access. The local German paper for 1904–05 was read only in part. See the [cemetery dossier](zion-lutheran-cemetery-eureka.md#search-notes-and-open-questions).
@@ -277,6 +280,14 @@ Dates are from Wahl's indexes, which cover the parish and don't state where a ce
 
 [^sketch]: [Biographical sketch of David Isaak](../../sources/dakota/david-isaak-1860-1917-biographical-sketch.md), *Eureka 1887–1937*, p. 129.
 
+[^schamber]: *Eureka 1887–1937*, [“Philip Schamber”](../../sources/dakota/eureka-1887-1937.md#philip-schamber), pp. 151–52, “arrived here with two carloads.”
+
+[^memoir]: Gottlieb Isaak, [autobiography](../../sources/dakota/gottlieb-isaak-1834-1921-autobiography.md), paragraph beginning “So with this we, mother and I.” The details are in parentheses in the translation, so they may be Gottlieb's or a later hand's.
+
+[^bruntsch]: *Die Eureka Post*, [10 August 1904, p. 5](https://www.loc.gov/resource/sn99062854/1904-08-10/ed-1/?sp=5), obituary of Mr. Stückle, “Pastor Otto Bruntsch von Jewell.” Machine-read text only. It says the funeral is “tomorrow.”
+
+[^frauen]: *Die Eureka Post*, [27 April 1904, p. 5](https://www.loc.gov/resource/sn99062854/1904-04-27/ed-1/?sp=5), “Der Frauenverein der luth. Gemeinde.” Machine-read text only.
+
 [^harr]: *Eureka 1887–1937*, [“Johann J. Harr”](../../sources/dakota/eureka-1887-1937.md#johann-j-harr), p. 97.
 
 [^reinhardt]: Rev. Henry Reinhardt, [“Reminiscences”](../../sources/dakota/eureka-1887-1937.md#reminiscences), *Eureka 1887–1937*, pp. 249–53.
@@ -285,7 +296,7 @@ Dates are from Wahl's indexes, which cover the parish and don't state where a ce
 
 [^wartburg]: Wartburg College Archives, [Eureka Lutheran College](https://knightguides.wartburg.edu/collegearchives/history/eureka), history note.
 
-[^richter]: Anthony H. Richter, [“A Heritage of Faith: Religion and the German Settlers of South Dakota”](https://www.sdhspress.com/journal/south-dakota-history-21-2/a-heritage-of-faith-religion-and-the-german-settlers-of-south-dakota/vol-21-no-2-a-heritage-of-faith.pdf), *South Dakota History* 21, no. 2 (1991), paragraph beginning “By the end of the century” and note 15, citing Eisenberg, pp. 52–53.
+[^richter]: Anthony H. Richter, [“A Heritage of Faith: Religion and the German Settlers of South Dakota”](https://www.sdhspress.com/journal/south-dakota-history-21-2/a-heritage-of-faith-religion-and-the-german-settlers-of-south-dakota/vol-21-no-2-a-heritage-of-faith.pdf), *South Dakota History* 21, no. 2 (1991), p. 162, paragraph beginning “By the end of the century,” and note 16 on p. 163. The note cites Gerhard Ottersberg's 1949 dissertation, the State Council of Defense report for 1917–1919 (p. 71), Straub (p. 53) and others.
 
 [^sanborn]: Sanborn Map Company, [Eureka, 1898 to 1921](../../sources/dakota/eureka-sanborn-fire-insurance-maps-1893-1921.md), 201 Main at Fourth. Notes for 1904 and 1913 read from sheets 2 and 3. Sizes measured against the printed scale.
 

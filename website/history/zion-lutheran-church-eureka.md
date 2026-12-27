@@ -17,7 +17,7 @@ Zion Lutheran Church in [Eureka, South Dakota](eureka-south-dakota.md), was foun
 
 The first train reached Eureka in July 1887.[^train] August Zimmermann, a missionary of the Lutheran Iowa Synod, came the next year and lived in a sod shack about five miles northwest of town.[^1964] In January 1889 [John J. Harr](john-harr-1853.md) and a few others invited him to a meeting in the schoolhouse. “I thought there were perhaps six or seven who were really interested,” Zimmermann told them. About twenty heads of families had come.[^1937]
 
-They founded the congregation on February 3. Its roll of charter members has forty-eight names, among them David Isaak, Harr and the merchant Fred Hepperle. A committee was chosen to build a church, but there wasn’t enough money, and for three years services were held in the schoolhouse.[^1937][^1964]
+They founded the congregation on February 3. Its roll of charter members, which includes settlers who arrived later that year,[^schamber] has forty-eight names. Among them are David Isaak, Harr and the merchant Fred Hepperle. A committee was chosen to build a church, but there wasn’t enough money, and for three years services were held in the schoolhouse.[^1937][^1964]
 
 By the end of 1892 Zimmermann was serving eight congregations spread across the countryside.[^1937] When he was away, laymen led the service. Harr read the sermons for years.[^harr]
 
@@ -39,9 +39,9 @@ Reinhardt taught Johannes Klein, a middle-aged blacksmith married to Gottlieb’
 
 ## The golden wedding
 
-Gottlieb and Louise Isaak celebrated the first golden wedding in Eureka on Saturday, December 17, 1904. Regina walked into the church with her father, and Johannes Klein with his mother-in-law.[^english] Louise wore a golden wreath and Gottlieb a golden boutonniere, sent by their youngest son, Emanuel. Every seat was taken.
+Gottlieb and Louise Isaak celebrated the first golden wedding in Eureka on Saturday, December 17, 1904. The congregation arranged it, and Gottlieb recalled that the entire town took part.[^memoir] Regina walked into the church with her father, and Johannes Klein with his mother-in-law.[^english] Louise wore a golden wreath and Gottlieb a golden boutonniere, sent by their youngest son, Emanuel. Every seat was taken.
 
-After the service Reinhardt gave the couple a Bible from the congregation and invited everyone to the city hall. About two hundred people sat down to supper, followed by music, games and dancing. He also collected $25 for the orphanage in Sioux Falls.[^german] The couple’s great-granddaughter Hilda Liedle was baptized the same day.[^hilda]
+After the service Reinhardt gave the couple a Bible from the congregation, in which Gottlieb’s autobiography was later found, and invited everyone to the city hall. About two hundred people sat down to supper, followed by music, games and dancing. He also collected $25 for the orphanage in Sioux Falls.[^german] The couple’s great-granddaughter Hilda Liedle was baptized the same day.[^hilda]
 
 Louise died the following spring. Reinhardt preached at her funeral on May 3, 1905.[^louise]
 
@@ -51,7 +51,7 @@ During the First World War officials padlocked Eureka’s churches for a time, a
 
 ## The brick church
 
-![A brick church with a tall corner tower, stone spire and pointed windows](../img/photos/1926-zion-lutheran-church-eureka.jpg)
+![A brick church with a tall central tower, a pointed spire and pointed windows](../img/photos/1926-zion-lutheran-church-eureka.jpg)
 
 *The present church. [Eureka 1887–1937](../../research/sources/dakota/eureka-1887-1937.md), p. 196.*
 
@@ -66,10 +66,12 @@ The country congregations of Friedens and Neudorf joined Zion in 1947, and a par
 [^train]: *Eureka 1887–1937*, [“History of the City of Eureka.”](../../research/sources/dakota/eureka-1887-1937.md#history-of-the-city-of-eureka)
 [^1964]: [*History of Zion American Lutheran Church*](https://www.odessa3.org/collections/churches/link/zionhist.txt), 1964. The [research dossier](../../research/dossiers/places/zion-lutheran-church-eureka.md#where-the-histories-disagree) compares the church’s histories.
 [^1937]: A. W. Schumacher, [“Evangelical Lutheran Zion Church,”](../../research/sources/dakota/eureka-1887-1937.md#evangelical-lutheran-zion-church) *Eureka 1887–1937*, pp. 193–196.
+[^schamber]: Such as Philip Schamber, who came that September. See [“Philip Schamber,”](../../research/sources/dakota/eureka-1887-1937.md#philip-schamber) *Eureka 1887–1937*, pp. 151–152.
 [^harr]: [“Johann J. Harr,”](../../research/sources/dakota/eureka-1887-1937.md#johann-j-harr) *Eureka 1887–1937*, p. 97.
 [^maps]: [Fire insurance maps of Eureka](../../research/sources/dakota/eureka-sanborn-fire-insurance-maps-1893-1921.md), 1898, 1904 and 1913, 201 Main Street.
 [^reinhardt]: Henry Reinhardt, [“Reminiscences,”](../../research/sources/dakota/eureka-1887-1937.md#reminiscences) *Eureka 1887–1937*, p. 249.
 [^klein]: [“Johannes Klein,”](../../research/sources/dakota/eureka-1887-1937.md#johannes-klein) *Eureka 1887–1937*, p. 162.
+[^memoir]: Gottlieb Isaak, [autobiography](../../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md), 1914.
 [^english]: [“Mr. and Mrs. Gottlieb Isaak Married Fifty Years,”](https://www.loc.gov/resource/sn99062853/1904-12-23/ed-1/?sp=1) *Eureka Post*, December 23, 1904, p. 1.
 [^german]: [“The First Golden Wedding in Eureka,”](../../research/sources/dakota/gottlieb-isaak-golden-wedding-1904.md) *Die Eureka Post*, December 21, 1904.
 [^hilda]: [Index of Eureka Lutheran births](https://odessa3.org/collections/churches/link/eurekab.txt), no. 1021, Hilda Ottilie Liedle. Her mother, Paulina Isaak, was a daughter of Gottlieb’s son Jacob.

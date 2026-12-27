@@ -20,15 +20,15 @@ About 1886 David and Hanna went north. They spent a winter with her parents, fiv
 
 ## The store
 
-David and Mewing began selling farm machinery and hardware in 1890. Two years later they put up a two-story building on Main Street.[^store] Gottlieb, David’s brother Solomon and his brother-in-law Adam Sailer became partners, but the business couldn’t support them all. Around 1900 David became the sole owner.[^memoir][^store]
+David and Mewing began selling farm machinery and hardware in 1890. Two years later they put up a two-story building on Main Street.[^store] Gottlieb, David’s brother Solomon and his brother-in-law Adam Sailer became partners, but the business couldn’t support them all. By 1901 David was the sole owner.[^memoir][^store]
 
-The shop widened its trade as the town grew. In 1909 a sale offered steel shovels for 68 cents and children’s mittens for two, and customers who spent $50 could take home a wool rug. David also bought cream, eggs and butter from farmers.[^sale] His children Josephine, Albert and Edward helped in the store, and in 1913 he doubled its width.[^store]
+The shop widened its trade as the town grew. In 1909 a sale offered steel shovels for 68 cents and children’s mittens for two, and customers who spent $50 could take home a wool rug. David also bought cream, eggs and butter from farmers.[^sale] His children Josephine, Albert and Edward helped in the store, and in 1913 he added the west half of the building.[^store]
 
 ## Church and town
 
-David was a charter member of Zion Lutheran Church. In 1891 he was one of seven men chosen to raise money for its first building, which opened the next year. In December 1894 he, Christian Wentz and Christian Doering went to the mayor, Charles Pfeffer, about a road to the new [Zion Lutheran Cemetery](zion-lutheran-cemetery-eureka.md).[^zion] His daughter Josephine was the church’s organist for forty-five years.[^organist]
+David was a charter member of Zion Lutheran Church. In 1891 he was one of seven men chosen to raise money for its first building, which opened the next year. In December 1894 he, Christian Wentz and Christian Doering approached the mayor, Charles Pfeffer, about a road to the new [Zion Lutheran Cemetery](zion-lutheran-cemetery-eureka.md).[^zion] His daughter Josephine was the church’s organist for at least forty-five years.[^organist]
 
-His pastor remembered him as quiet and retiring, and unfailing in his attendance.[^funeral]
+His pastor remembered him as quiet and retiring, a regular at services who never missed the Lord’s Supper.[^funeral]
 
 ## Family
 
@@ -36,7 +36,7 @@ David and Hanna had five children. Richard died in 1893 at eight weeks old and A
 
 ## Death
 
-David fell seriously ill about 1912 and never fully recovered. He died suddenly on the morning of Friday, December 21, 1917, aged 57.[^funeral] Albert, who was in the army, was given leave to attend the funeral that Sunday and returned to Camp Funston, Kansas, on New Year’s Day.[^leave] David was buried in Zion Lutheran Cemetery. Hanna died in 1944 and was buried there too.[^hanna]
+David fell seriously ill about 1912 and never fully recovered. He died suddenly on the morning of Friday, December 21, 1917, aged 57.[^funeral] Albert, who was in the army, was given leave to attend the funeral that Sunday and returned to Camp Funston, Kansas, on New Year’s Day.[^leave] David was buried in Zion Lutheran Cemetery.[^grave] Hanna died in 1944 and was buried there too.[^hanna]
 
 ## References
 
@@ -54,4 +54,5 @@ David fell seriously ill about 1912 and never fully recovered. He died suddenly 
 [^children]: [Index of Eureka Lutheran deaths](https://odessa3.org/collections/churches/link/eurekad.txt), nos. 55 and 169.
 [^census]: [1910 census, Eureka](../../research/sources/dakota/1910-census-eureka-david-isaak.md), ward 2.
 [^allegra]: Allegra McBirney, [“Grandfather Isaak’s General Store.”](../../research/sources/dakota/grandfather-isaaks-general-store.md)
+[^grave]: The [dossier on the cemetery](../../research/dossiers/places/zion-lutheran-cemetery-eureka.md#the-isaaks-and-their-relatives) gives the evidence for each family grave.
 [^leave]: [*Deutscher Herold*](../../research/sources/dakota/newspapers/deutscher-herold-1918-01-10-eureka-news.md), January 10, 1918.

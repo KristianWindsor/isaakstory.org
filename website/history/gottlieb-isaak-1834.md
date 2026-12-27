@@ -52,7 +52,7 @@ In retirement the couple lived on the rent from the larger of their two houses, 
 
 Louise died on May 1, 1905.[^louise] Gottlieb sold both houses that year[^deeds] and spent the next eight years living with one child after another. He suffered from severe rheumatism. On the night of November 13, 1913, he sat in a rocking chair and prayed for relief, went back to bed and woke without pain.[^memoir]
 
-From about 1915 he lived with his daughter Magdalena Sailer in Tripp, South Dakota. He had a stroke on January 12, 1921, and died on January 20, aged 86. He was buried in Eureka, in [Zion Lutheran Cemetery](zion-lutheran-cemetery-eureka.md). Six of his children survived him.[^obituary]
+From about 1915 he lived with his daughter Magdalena Sailer in Tripp, South Dakota. He had a stroke on January 12, 1921, and died on January 20, aged 86. He was buried in Eureka, in [Zion Lutheran Cemetery](zion-lutheran-cemetery-eureka.md).[^grave] Six of his children survived him.[^obituary]
 
 ## Autobiography
 
@@ -64,6 +64,7 @@ Gottlieb wrote his autobiography in German in March 1914. It ends with his praye
 [^marriage]: Black Sea German Research, index of Tarutino parish marriages, 1850s, volume 828-14/84, no. 80, p. 591. The [research dossier](../../research/dossiers/people/gottlieb-isaak-1834.md#when-did-they-marry) compares the two dates.
 [^memoir]: Gottlieb Isaak, [autobiography](../../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md), Eureka, March 17, 1914, translated by Otto Wenzel.
 [^obituary]: [Obituary of Gottlieb Isaak](../../research/sources/dakota/gottlieb-isaak-1834-1921-obituary.md), *Tripp Ledger*, January 27, 1921.
+[^grave]: The [dossier on the cemetery](../../research/dossiers/places/zion-lutheran-cemetery-eureka.md#the-isaaks-and-their-relatives) gives the evidence for each family grave.
 [^sofiental]: Their son David was [born in Kulm](../../research/sources/bessarabia/kulm-parish-records-1824-1885.md) in April 1860 and their son Daniel [in Sofiental](../../research/sources/bessarabia/sofiental-births-deaths-1862-1885.md) in May 1862.
 [^mosel]: [Passenger list of the *Mosel*](../../research/sources/dakota/mosel-1878-04-13-passenger-manifest.md), New York, April 13, 1878, nos. 235–245.
 [^johann]: [Passenger list of the *Mosel*](../../research/sources/dakota/mosel-1876-05-01-passenger-manifest.md), New York, May 1, 1876, no. 194.

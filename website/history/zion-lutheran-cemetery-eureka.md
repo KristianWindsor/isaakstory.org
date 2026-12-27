@@ -15,7 +15,7 @@ Zion Lutheran Cemetery is the burial ground of [Zion Lutheran Church](zion-luthe
 
 The congregation was five years old, and its church not yet two, when [John J. Harr](john-harr-1853.md) gave an acre of land for a cemetery on March 14, 1894. Harr, Fred Hepperle and John Wittmayer divided it into plots sixteen and a half feet square. They were offered at $3 each, and the money went toward upkeep.[^1937]
 
-There was no public road to it. That December David Isaak, Christian Wentz and Christian Doering went to see Charles Pfeffer, the mayor and a leading landowner, about getting one.[^1937][^pfeffer] The road was built. It still runs past the cemetery as the southern continuation of 10th Street, the street beside the church.[^map]
+There was no public road to it. That December David Isaak, Christian Wentz and Christian Doering approached Charles Pfeffer, the mayor and a leading landowner, about getting one.[^1937][^pfeffer] The road was built. It still runs past the cemetery as the southern continuation of 10th Street, the street beside the church.[^map]
 
 ## Early burials
 
@@ -33,7 +33,7 @@ The family’s neighbors are nearby. Hepperle, a rival hardware merchant and may
 
 ## Growth
 
-In 1922 the new American Legion Auxiliary began decorating veterans’ graves and cleaning up Eureka’s two cemeteries. Four of its charter members were Isaaks: Eva, Lorchen, Mathilda and Elizabeth.[^legion] The church planned an addition to its cemetery about 1947.[^1964] It now covers nearly five acres and has more than twelve hundred recorded graves. A steel arch marks the entrance, and rows of evergreens shelter the west side.[^today]
+In 1922 the new American Legion Auxiliary began decorating veterans’ graves and cleaning up Eureka’s two cemeteries. Four of its charter members were Isaaks: Eva, Lorchen, Mathilda and Elizabeth.[^legion] The church planned an addition to its cemetery about 1947.[^1964] It now covers nearly five acres and has more than twelve hundred recorded graves. A steel gateway marks the entrance, and rows of evergreens shelter the west side.[^today]
 
 Eureka City Cemetery, about half a mile to the northwest, is separate.
 

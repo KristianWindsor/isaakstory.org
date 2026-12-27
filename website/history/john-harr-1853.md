@@ -19,7 +19,7 @@ In Eureka Harr clerked in general stores, including Martin Schamber’s, then ho
 
 In January 1889 Harr helped call the meeting that led to Zion’s founding. Until the congregation had a regular minister he read the sermons himself. He became secretary of the parish in 1890, joined the building fund committee in 1891 and gave an acre for the cemetery in March 1894.[^zion][^sketch]
 
-He was a police judge and justice of the peace, and people called him Judge Harr. A lifelong Democrat, he never sought higher office. After he retired from farming in 1909, his memory for people and events made him the town’s oracle. He was the last surviving charter member of Zion and is buried in the cemetery he gave.[^sketch][^grave]
+He was a police judge and justice of the peace, and people called him Judge Harr. A lifelong Democrat, he never sought higher office. After he retired from farming in 1909, his memory for people and events made him the town’s oracle. He is buried in the cemetery he gave.[^sketch][^grave]
 
 ## References
 

@@ -50,7 +50,7 @@ Harr's own sketch confirms the gift. It says he homesteaded south of town, later
 
 **Where were people buried before March 1894?** Unknown. Zion's death index has 73 numbered entries before the grant.[^deaths] Some belong to country congregations in the same parish. David and Hanna's infant son Richard Arthur died on 12 January 1893, fourteen months before the cemetery opened, so he was first buried somewhere else.
 
-**The first burial is also unknown.** The first death entered after the grant is no. 74, Friedrich Wilhelm Schamber, aged three, who died on 19 March 1894 and was buried on the 21st. That was one week after the grant. His parents are indexed as Friedrich Schamber and Mathilde Hezler. She was very probably Hanna Isaak's sister Matilda, which would make him David and Hanna's nephew.[^deaths][^schamber] The index names no cemetery, so he is a candidate and no more.
+**The first burial is also unknown.** The first death entered after the grant is no. 74, Friedrich Wilhelm Schamber, aged three, who died on 19 March 1894 and was buried on the 21st. That was one week after the grant. His parents are indexed as Friedrich Schamber and Mathilde Hezler. His baptism entry, no. 158, spells her name Hetzler.[^births] She was very probably Hanna Isaak's sister Matilda, which would make him David and Hanna's nephew.[^deaths][^schamber] The index names no cemetery, so he is a candidate and no more.
 
 ## The road
 
@@ -72,7 +72,7 @@ The Census road file puts the cemetery road at longitude −99.6247. Tenth Stree
 | About 1947 | Friedens and Neudorf joined Zion. The church “planned the plotting of a new addition to the cemetery.”[^h1964] |
 | October 1968 | Hoffnungstal arranged to close, and Zion took part in a plan for maintaining Hoffnungstal's own cemetery. That is a separate place, west of town.[^h1987] |
 | 1978 | The federal map draws a loop drive and about the present extent.[^topo] |
-| By July 2004 | Steel entrance arch, three flagpoles, fieldstone pillar, rows of conifers and a small white building.[^photos] |
+| By July 2004 | Steel entrance gateway, three flagpoles, fieldstone pillar, rows of conifers and a small white building.[^photos] |
 | 2022 | [Aerial photograph](#measured-plan).[^naip] |
 
 The enclosure traced on OpenStreetMap is 4.9 acres.[^osm] So the cemetery grew roughly fivefold. The dates of the purchases or gifts are unknown. In 2022 the north-east part was still nearly empty, which suggests it is the newest ground.
@@ -138,15 +138,16 @@ These people have a stated burial in the Lutheran cemetery.
 
 | Person | Connection | Evidence |
 |---|---|---|
-| **Johann Jacob Harr**, 1853–1936 | Gave the land. Convened the first meeting of Lutherans and lived to be the last charter member. | Find a Grave 97863316, which notes the gift.[^fag][^harr] |
+| **Johann Jacob Harr**, 1853–1936 | Gave the land. Convened the first meeting of Lutherans. His obituary calls him the last of the charter members, but Philip Schamber and William Siegele, also on the roll, were alive in 1937. | Find a Grave 97863316, which notes the gift.[^fag][^harr] |
 | **Fred Hepperle**, 1863–1924, his wife **Mathilda**, died 1928, and their son **Carl** | Helped lay out the plots. Mayor 1902–06 and a rival hardware merchant. | Jubilee book.[^hepperle] |
 | **Samuel Krause**, 1839–1917, and **Beatta Hiller Krause**, 1841–1915 | Pioneers from Tarutino in Bessarabia. | Jubilee book. The death years agree with Zion nos. 360 and 347.[^krause][^deaths] |
-| **Jacob John Bieber**, 1835–1916, and **Christina Ritter Bieber**, 1842–1924 | He is probably the charter member Jacob Bieber, Sr. | Jubilee book.[^bieber] |
+| **Jacob John Bieber**, 1835–1916, and **Christina Ritter Bieber**, 1842–1924 | He is probably the charter member Jacob Bieber, Sr., and Zion no. 354, Johann Bieber, whose age points to the same birthday, 24 December 1835. | Jubilee book.[^bieber] |
 | **Johanna Klein Hausauer**, born 1847 | Midwife to “hundreds of children in this community.” | Jubilee book.[^hausauer] |
+| **Christoph Goehring**, 1839–1920, and **Friedericke Engel Goehring**, 1839–1913 | Church members. Their stone matches Zion nos. 399 and 325, which shows that people in this register were buried here. | [Photograph 2](#the-photographs) |
 | **Michael Haftl**, died 1936, and his wife | Livery stable owner. | Jubilee book.[^haftl] |
 | Friedrich and Lydia Kammerer, Bill and Emelia Nehlich, Ted Sackmann, Theodore F. and Margaret Straub, and others | Later members. | Eureka's 1987 centennial book.[^b1987] |
 
-Two more probable burials belong with the church's story. **Arthur Reinhardt**, the pastor's only child, was buried on 10 February 1899, aged two.[^deaths] His father remembered the day as 42 below zero and wrote that he froze his face, ears and hands on the way back from the cemetery.[^reinhardt] He doesn't name the cemetery. **Four children of Heinrich Straub** were buried between 4 August and 24 September 1910, three of them within four days.[^deaths] Straub later chaired the committee that built the brick church.
+Two more probable burials belong with the church's story. **Arthur Reinhardt**, the pastor's only child, was buried on 10 February 1899, aged two.[^deaths] His father remembered the day as 42 below zero and wrote that he froze his face, ears and hands on the way back from the cemetery.[^reinhardt] He doesn't name the cemetery. **Four children of Heinrich Straub** were buried between 4 August and 24 September 1910, three of them within four days.[^deaths] They died of scarlet fever.[^straub] Straub later chaired the committee that built the brick church.
 
 **The diphtheria winter.** Reinhardt remembered about forty funerals in two months, across a district at least thirty miles wide.[^reinhardt] Zion's index has 30 deaths in 1898, its highest year, with 18 from January to March.[^deaths] By then Zion was a separate parish, so his forty would include other congregations.
 
@@ -205,7 +206,7 @@ Going north along the road, the ground is at 1,862 feet beside the cemetery, 1,8
 The McPherson County SDGenWeb page has four colour photographs, taken on a clear day with dry, straw-coloured grass. They are undated, but the site's list of cemeteries was last updated on 1 July 2004.[^photos] Their rights are unknown, so they are described here and not copied.
 
 - **1, the entrance.** A steel frame on two posts carries a pale blue sign cut in steps, reading ZION LUTHERAN CEMETERY, with three small crosses at the right. White flagpoles stand on both sides, two on the left and one on the right. A square pillar of fieldstones stands behind the left-hand poles. The two-track gravel drive curves up to a line of spruces. The left side is full of stones and the right side is almost bare. On the 2022 aerial that fits the **middle drive, looking west**.
-- **2, German stones.** A white marble tablet with a curved top on a stepped base names Christoph and Friederika Goehring. The dates read 23 November 1839 to 4 December 1920 and 4 March (*März*) 1839 to 12 January, probably 1913. If the stone was cut soon after Christoph died, German was still being used on new stones around 1920.
+- **2, German stones.** A white marble tablet with a curved top on a stepped base names Christoph and Friederika Goehring. The dates read 23 November 1839 to 4 December 1920 and 4 March (*März*) 1839 to 12 January 1913. **Both match Zion's register**, nos. 399 and 325.[^deaths] If the stone was cut soon after Christoph died, German was still being used on new stones around 1920.
 - **3, a painted iron cross**, orange-brown, among later granite markers. The small white building stands to the left beside a dense clump of trees.
 - **4, older monuments**, including a white obelisk or pillar on a square base, with two tall spruces and the white building behind.
 
@@ -216,7 +217,7 @@ The McPherson County SDGenWeb page has four colour photographs, taken on a clear
 No photograph from before about 2000 has been found. For any earlier scene, these points are supported:
 
 - **1894:** one acre of prairie, platted in squares 16½ feet on a side, with no public road until at least that December.
-- **1905 and 1921**, the funerals of Louise and Gottlieb: the size, trees, fence and gate are all unknown. **Don't copy the conifer rows, arch, flagpoles or white building back into these years.** Nothing dates them before 1978.
+- **1905 and 1921**, the funerals of Louise and Gottlieb: the size, trees, fence and gate are all unknown. **Don't copy the conifer rows, gateway, flagpoles or white building back into these years.** Nothing dates them before 1978.
 - The distant view of town would have changed too. See the [town model notes](eureka-south-dakota.md#reconstructing-the-town) and the [church's buildings](zion-lutheran-church-eureka.md#the-buildings).
 
 **Still needed for a faithful model:** ground-level photographs of each family stone with measurements and inscriptions, a phone panorama from the knoll towards town, the plot map, and dated photographs of the entrance.
@@ -250,7 +251,7 @@ No photograph from before about 2000 has been found. For any earlier scene, thes
 **Searched without result**
 
 - South Dakota's [cemetery search](https://apps.sd.gov/DT58Cemetery/), based on the 1930s survey: nothing for a cemetery named Zion at Eureka. The fifteen Isaak entries statewide include none in this cemetery. The site limits each result to about fifty rows.
-- *Die Eureka Post*, machine-read text of pages 4 and 5 where available, 36 issues from 13 April 1904 to 26 July 1905. Most weeks from April to August 1904 are covered. The gaps are 27 July, 14 September, 28 September to 9 November and 7 and 14 December 1904, then January, 1 to 15 March, 29 March to 26 April and 10 May to 5 July 1905. Searched for Friedhof, Kirchhof, Gottesacker, Zion, Reinhardt and Isaak. The machine-read text is badly garbled, so a miss proves little. No item on the Lutheran cemetery turned up.
+- *Die Eureka Post*, machine-read text of pages 4 and 5 where available, 34 issues from 13 April 1904 to 26 July 1905. Most weeks from April to August 1904 are covered. The gaps are 27 July, 14 September, 28 September to 9 November and 7, 14 and 28 December 1904, then January, March, April and 10 May to 5 July 1905. For some issues only one of the two pages could be read. Searched for Friedhof, Kirchhof, Gottesacker, Zion, Reinhardt and Isaak. The machine-read text is badly garbled, so a miss proves little. No item on the Lutheran cemetery turned up.
 - Library of Congress search, BillionGraves, the South Dakota Gravestone Photo Project, PeopleLegacy and RootsWeb all refused automated access.
 - No early photograph, drawing or postcard of the cemetery was found.
 
@@ -267,6 +268,10 @@ No photograph from before about 2000 has been found. For any earlier scene, thes
 [^h1987]: [Eureka's 1987 centennial book](https://www.odessa3.org/collections/towns/link/eureka87.txt), “Zion American Lutheran Church”, paragraph beginning “Pastor Baudler resigned”. Odessa Digital Library transcription.
 
 [^deaths]: Dale Lee Wahl, [*Eureka SD Lutheran Death Records*](https://odessa3.org/collections/churches/link/eurekad.txt), Odessa Digital Library, 1999. Columns give death, burial, age, register number and page. Yearly totals are my own count of the index.
+
+[^births]: Wahl, [*Eureka SD Lutheran Birth Records*](https://odessa3.org/collections/churches/link/eurekab.txt), no. 158, p. 44, born 8 June 1890.
+
+[^straub]: *Eureka 1887–1937*, sketch of Henry Straub, paragraph beginning “To Mr. and Mrs. Straub were born.”
 
 [^schamber]: *Eureka 1887–1937*, [“Fred W. Schamber”](../../sources/dakota/eureka-1887-1937.md#fred-w-schamber), p. 70, for Matilda Hetzler, and “Philip Schamber”, paragraph beginning “On May 25, 1896”, for Lorchen.
 
