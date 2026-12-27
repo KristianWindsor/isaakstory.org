@@ -5,7 +5,7 @@ dates: 1900–1978
 facts:
   Born: July 10, 1900 · Edmunds County, South Dakota
   Died: March 9, 1978 · Santa Barbara, California
-  Parents: Frederick Roesch and Rosina Trefz
+  Parents: "[Frederick Roesch](friedrich-roesch-1867.md) and [Rosina Trefz](rosina-trefz-roesch-1869.md)"
   Spouse: "[Albert Isaak](albert-isaak-1887.md)"
   Children: Alice and Allegra
   Occupation: Bank employee, merchant
@@ -17,9 +17,9 @@ Eva Roesch Isaak (1900–1978) was a farmer’s daughter from Edmunds County, So
 
 ## Early life
 
-Eva was born on July 10, 1900, in Edmunds County, South Dakota, to Frederick Roesch and Rosina Trefz.[^birth] Her parents were Germans from Russia who had emigrated in 1898. They settled on a farm five miles north of Roscoe the following spring.[^larson] Rosina had fourteen children, five of whom died young. She buried one of them the day before the family sailed.[^sundays]
+Eva was born on July 10, 1900, in Edmunds County, South Dakota, to [Frederick Roesch](friedrich-roesch-1867.md) and [Rosina Trefz](rosina-trefz-roesch-1869.md).[^birth] Her parents had come from [Glückstal](glueckstal.md) in the Russian Empire in 1898 with their son [John](john-roesch-1892.md) and daughter [Rose](rose-roesch-schumacher-1896.md). The [family](roesch-family.md) settled five miles north of Roscoe the following spring.[^larson][^household] Allegra remembered hearing that her grandmother had buried a child the day before leaving for America.[^sundays]
 
-The Roesches spoke German at home. Eva also learned English and finished the eighth grade.[^census-1910][^census-1940]
+Eva was the first of seven children born in South Dakota who grew up on the farm. The youngest, [Anne](anne-roesch-larson-1913.md), was nearly thirteen years her junior.[^birth][^larson] When the census taker came in 1910, he put down German for the parents and English for Eva, then nine and in school. She finished the eighth grade.[^census-1910][^census-1940]
 
 ## Bank work and marriage
 
@@ -27,7 +27,7 @@ As a young woman Eva took a job in a bank in Eureka.[^store-memoir] The town had
 
 They were married in Hosmer, South Dakota, on November 11, 1919, the first anniversary of the armistice. Eva was 19 and Albert 32.[^wedding] They moved into an apartment that he had built above the store.[^store-memoir]
 
-About a year later Eva’s sister Rose married August Schumacher of the Farmers & Merchants bank, who became mayor of Eureka in 1936.[^schumacher]
+About a year later Eva’s sister [Rose](rose-roesch-schumacher-1896.md) married August Schumacher of the Farmers & Merchants bank, who became mayor of Eureka in 1936.[^schumacher]
 
 ## The store in Eureka
 
@@ -35,7 +35,7 @@ About a year later Eva’s sister Rose married August Schumacher of the Farmers 
 
 *Eva’s parents with her daughter Allegra on the family farm, 1930. McBirney family collection.*
 
-Eva and Albert had two daughters, Alice, born in 1921, and Allegra, born in 1927.[^daughters] They managed the store together from 1925 to 1930. When Albert’s brother Edward and his wife took over the home goods that year, Albert and Eva kept the dry goods and added women’s ready-to-wear clothing.[^store-book] Eva worked downstairs while a German immigrant woman looked after Allegra in the apartment.[^store-memoir] On Sundays they often drove to the Roesch farm for church and dinner with the cousins.[^sundays]
+Eva and Albert had two daughters, Alice, born in 1921, and Allegra, born in 1927.[^daughters] They managed the store together from 1925 to 1930. When Albert’s brother Edward and his wife took over the home goods that year, Albert and Eva kept the dry goods and added women’s ready-to-wear clothing.[^store-book] Eva worked downstairs while a German immigrant woman looked after Allegra in the apartment.[^store-memoir] On Sundays the family often went to church and then drove to the Roesch farm for dinner with the cousins.[^sundays]
 
 Eva helped start several of the town’s organizations. She was the first treasurer of the American Legion Auxiliary in 1922, the first secretary of the Parent-Teacher Association in 1929 and second vice president of the hospital auxiliary in 1933.[^clubs]
 
@@ -47,7 +47,8 @@ The couple later moved to Santa Barbara, California. Albert died on April 16, 19
 
 ## References
 
-[^birth]: [South Dakota birth records](https://apps.sd.gov/PH14Over100BirthRec/index.aspx), state file no. 495201, Eva Roesch. · [Transcription](../../research/sources/dakota/roesch-family-birth-index-1900-1924.md)
+[^birth]: [South Dakota birth records](https://apps.sd.gov/PH14Over100BirthRec/index.aspx), Edmunds County, Roesch files 495201–05, 43425 and 495207. · [Transcription](../../research/sources/dakota/roesch-family-birth-index-1900-1924.md)
+[^household]: [1900 census, Sangamon Township](https://archive.org/details/12thcensusofpopu1549unit/page/n493/mode/1up), sheet 2A, lines 19–23. · [Transcription](../../research/sources/dakota/1900-census-sangamon-fred-roesch.md)
 [^larson]: Northern State University, *The Anne Roesch Larson Collection*, [finding aid](https://nsudigital.org/wp-content/uploads/Anne_Roesch_Larson.pdf#page=2), biographical note.
 [^sundays]: Allegra McBirney, [“Grandma’s and Grandpa’s Sunday Events,”](../../research/sources/dakota/grandmas-and-grandpas-sunday-events.md) family memoir, 2002.
 [^census-1910]: [1910 census, Sangamon Township](https://archive.org/details/13thcensus1910po1480unit/page/n294/mode/1up), Edmunds County, sheet 9B. · [Transcription](../../research/sources/dakota/1910-census-sangamon-fred-roesch.md)
