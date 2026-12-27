@@ -27,6 +27,17 @@ if (preg_match('~^/(?:eureka|borders|family-tree)/(?:data|vendor|js)/[a-z0-9.-]+
     exit;
 }
 
+// Articles are only served as checked pages. A path with .. could otherwise reach their files below.
+if (preg_match('~/\.\.?(/|$)~', $uri)) {
+    http_response_code(404);
+    exit;
+}
+if (preg_match('~^/history/(?!history\.css$|search\.js$)~i', $uri)) {
+    require __DIR__ . '/lib/history-pages.php';
+    serveHistory($uri);
+    exit;
+}
+
 if (is_file(__DIR__ . $uri)) {
     return false;
 }
@@ -35,8 +46,8 @@ $novelDir = __DIR__ . '/novel/';
 $imgDir   = __DIR__ . '/img/';
 $slug     = trim($uri, '/');
 
-if ($uri === '/novel') {
-    header('Location: /novel/', true, 301);
+if ($uri === '/novel' || $uri === '/history') {
+    header("Location: $uri/", true, 301);
     exit;
 }
 
@@ -207,6 +218,9 @@ if ($contentFile !== null) {
     <nav aria-label="Explore IsaakStory">
         <ul>
             <li><a href="/novel/">The Novel</a></li>
+            <?php require __DIR__ . '/lib/history.php'; if (historyArticles()): ?>
+            <li><a href="/history/">The Encyclopedia</a></li>
+            <?php endif; ?>
             <li><a href="/family-tree/">Isaak Family Tree</a></li>
             <li><a href="/eureka/">Eureka in 3D</a></li>
             <li><a href="/borders/">Borders of Europe, 1700–2000</a></li>
