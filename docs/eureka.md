@@ -8,7 +8,7 @@ Visitors can bookmark a named place by year, for example [the store in October 1
 
 The editable files are in [website/eureka/data](../website/eureka/data/). To change a house, locate its entry in `places.json` and follow the year’s building ID into the survey file. For example, in October 1898 Gottlieb’s lot is linked to `pfeffer-408` on sheet 2. November 1893 has no such link. Keep that gap unless you find evidence for it.
 
-- `surveys.json` orders the surveys, sets the initial date and supplies the timeline text. Each year has an independent file of plans, railway lines, features, coverage and sheet alignments.
+- `surveys.json` orders the surveys, sets the initial date and supplies the timeline text. Each year has an independent file of plans, railway lines, features, coverage and sheet alignments. [2020](#the-2020-file) is a data file only.
 - `places.json` links stories to buildings by year. `spot` locates an area or a site beyond coverage. `always` lists years to mark a place without a building, such as the market. `pins` can override the short label by year. `certainty` describes the link to the family. A deed to a parcel alone need not identify a particular occupant. Use `years` for dated details and `model` for specific assumptions.
 - Cite sources by key in `sources.json` with either a URL or a path from the repository root. Give photographs alt text, a caption and a credit. An optional `years` list limits when an image is shown. Check publication rights first.
 - `town.json` holds the street grid, alleys and park. `since` is the first survey using a segment in the model. `today` is an approximate modern alignment. `lake` is the shoreline on the 1935 plat. `pictured` lists trees, poles and lamps placed from photographs, with a height for each survey. `terrain.json` holds three nested grids from USGS 3DEP lidar (2022). Later earthworks are filled, and heights near matched photographs were adjusted by a few feet to agree with them. The model infers fields, wheel tracks, trees, traffic, weather and lighting.
@@ -70,6 +70,38 @@ The Map button loads the preserved quarter-size JPEGs on demand. Each entry in `
 `coverage` marks the approximate limits of detailed plans, independently of the paper edges. Sheet 1 of 1921 includes corrections dated June 1939. Keep `read_through_1939_patch` on tentative readings beneath the paper and `revised_inset` on the separate campus group. The map view displays the later paper intact.
 
 Run `scripts/check.sh` after an edit. Also open the changed site in both views, switch dates with the panel open and test a narrow touchscreen layout. Verify map alignment, legible labels, source links and a clear street-level approach.
+
+## The 2020 file
+
+[2020.json](../website/eureka/data/2020.json) describes the town in July 2020. The website doesn’t show it. It isn’t listed in `surveys.json`, and the renderer has no modern roofs, fronts or streets yet. The [dossier](../research/dossiers/places/eureka-south-dakota.md#the-town-in-2020) gives the sources, the method and the findings. Lines under `about` in the file repeat the essentials.
+
+Plan feet, `poly`, `kind`, `faces` and `coverage` work as they do for the fire maps. The rest differs.
+
+- **Measured heights.** In a part, `height` is feet from the ground beside it to the eaves, and `top` is the ridge or the high side. `storeys` is an estimate unless a record gives it. The renderer sets walls on a raised floor, so measured buildings would come out a little too tall. The grain elevator’s `tower` is its cupola, and the crib’s `top` is where its two slopes would meet inside it.
+- **Roofs.** `roof_shape` is `flat`, `shed`, `gable`, `hip` or `arch`. `ridge` is a line in plan feet, and a hip without one rises to a point. `falls` is the bearing a one-way roof slopes toward. `open` marks a roof on posts. `roof_color` comes from the July 2020 photograph, or the 2025 one where `roof_color_year` says so.
+- **Blank means unknown.** Without `wall` or `roof`, a part isn’t assumed to be frame or shingle. `address`, `built` and `facade` appear only where a record gives them. Houses carry no address.
+- **Links to 1921.** `match_1921` lists the 1921 plans that fit a roof, each with [a score](../research/dossiers/places/eureka-south-dakota.md#how-the-score-works) from 0 to 1. A third entry, `main part`, means the score is for the plan’s largest part alone, because a smaller wing has gone or changed. From 0.70 a building takes the 1921 ID. The grain elevator and the old bank at 610 7th Street have theirs on other evidence. Other IDs use a street number (`7th-613`) or a position. `house-1555e-1196n` stands 1,555 feet east and 1,196 north of Main and Second.
+- **Records.** `records` at the top names the sources. Buildings and features cite them by key. A record needs a web address or a file in this repository. A building without `records` rests on the lidar and the photograph alone, and its `use` is a judgment from size and setting.
+- **Places.** `places` holds the 2020 notes for entries in `places.json`, under the same IDs. They stay here because the guide lists every year it finds in `places.json`.
+- **Surroundings.** `streets` have a paved `width` in feet, and `water`, `grounds` and `trees` come from the photograph and lidar. A tree is east, south, height and crown radius.
+- **Ground.** `terrain` is the ground as it is now, on the zero of `terrain.json`, with a `town` and a `near` grid. Take the `far` grid from `terrain.json`. The shared `town` and `near` grids [need correcting](../research/dossiers/places/eureka-south-dakota.md#cameras-matched-to-the-jubilee-book), so don’t mix them with these.
+
+The aerial photograph in `sheets` is [kept with the sources](../research/sources/dakota/eureka-aerial-photograph-2020.md). Its `px_to_ft` counts four units to each pixel of the file, as the fire-map scans do. `scripts/check-eureka.php` checks the IDs, shapes, heights, records, places and links to 1921.
+
+### To put 2020 on the timeline
+
+In a private trial I added the year and swapped in this file’s ground, streets and water. The present engine then raised every building in place, dressed as in 1921, and the map view showed the photograph under the outlines. These steps remain.
+
+- Add the year to `surveys.json`, to `sources.json` as `map-2020`, to `LOOKS` in [season.js](../website/eureka/js/season.js) and to `DAYS` in [life.js](../website/eureka/js/life.js). `railway()` in life.js needs a track named `main`, and 2020 has none. Its `trees()` plants its own instead of reading the file’s.
+- Find a photograph of about 2020 for visitors to arrive at. `scripts/check-eureka.php` requires one for each year on the timeline.
+- Let that script accept the year. It has a fixed list of years, looks for every year’s sheets among the fire maps and insists that 2020 is a data file only.
+- Move the 2020 `places` into `places.json`.
+- Give [town.js](../website/eureka/js/town.js) and [ground.js](../website/eureka/js/ground.js) this file’s terrain, streets and water. They use one terrain and the streets in `town.json` for every year, and draw all streets unpaved.
+- Teach [buildings.js](../website/eureka/js/buildings.js) the roof fields, colors and modern fronts.
+- Limit the custom shapes in [landmarks.js](../website/eureka/js/landmarks.js) by year. `main-310` would come out as the store of 1892.
+- Add `lying_tank`, `pier` and `steel_watertower` to [works.js](../website/eureka/js/works.js), which skips features it doesn’t know.
+- Correct the labels in [guide.js](../website/eureka/js/guide.js) and [atlas.js](../website/eureka/js/atlas.js). The guide heads every record “Sanborn map” and calls a missing wall “Wood frame”, a missing roof “Shingles” and any given height “Marked height”. The map view credits every year but 1921 to the Library of Congress.
+- Serve the aerial photograph through `eurekaPlate()`, the `Dockerfile`, `scripts/check.sh` and the paths in `.github/workflows/build-and-deploy.yml`.
 
 ## Ride physics
 
