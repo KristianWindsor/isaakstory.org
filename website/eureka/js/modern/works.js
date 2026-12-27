@@ -1,5 +1,6 @@
 // What stands in 2020 besides buildings: the water tower, tanks, grain bins, piers, poles and lights. All are measured; their fittings are imagined.
-import { Frame, rgb, shade } from '../kit.js';
+import { Cuts, Frame, rgb, shade } from '../kit.js';
+import { bulk, drum, post } from '../things.js';
 import { SKIN as S } from './looks.js';
 
 const WHITE = [.95, .95, .94], STEEL = [.80, .81, .82], GALV = [.93, .94, .95], POLE = [.62, .64, .65], WOOD = [.45, .39, .33], DEG = Math.PI / 180;
@@ -63,26 +64,45 @@ export const make = {
   },
   /** A wooden pole. Its crossarm lies across the line it shares with a neighbor. The wires are left out. */
   utility_pole(m, f, ground, signs, features) {
-    const [x, z] = f.at, y = ground(x, z), h = f.height, mate = features.find((o) => o !== f && o.type === f.type && Math.abs(o.at[0] - x) < 14 && Math.abs(o.at[1] - z) < 700), [u, v] = mate ? [1, 0] : [0, 1];
+    const [x, z] = f.at, y = ground(x, z), h = f.height, [u, v] = crossarm(f, features);
     m.cylinder(x, z, y - 1, y + h, .58, .36, 8, S.paint, WOOD, { ao0: .8 });
     for (const [down, half] of h > 44 ? [[1.6, 4.6], [6.4, 4.6]] : [[1.6, 4]]) { m.beam([x - u * half, y + h - down, z - v * half], [x + u * half, y + h - down, z + v * half], .36, S.paint, shade(WOOD, .92), .46); for (const s of [-.92, -.45, .45, .92]) m.cylinder(x + u * half * s, z + v * half * s, y + h - down + .2, y + h - down + .8, .14, .1, 6, S.paint, [.82, .84, .84]); }
   },
 };
 
+/** The way the arm of a utility pole points. */
+const crossarm = (f, features) => (features.some((o) => o !== f && o.type === f.type && Math.abs(o.at[0] - f.at[0]) < 14 && Math.abs(o.at[1] - f.at[1]) < 700) ? [1, 0] : [0, 1]);
+
 /** Measured from above, a post can come out a few feet off. None stands in the street. */
 const POSTS = new Set(['street_light', 'utility_pole']);
 const settled = (survey, streets) => survey.features.map((f) => (POSTS.has(f.type) ? { ...f, at: streets.aside(...f.at, 2.2) } : f));
 
-/** What stops a car besides walls, trees and tanks: the poles, and the legs and pipe of the water tower. */
-export function posts(survey, streets) {
-  const thick = { street_light: .6, utility_pole: .6, light_mast: 1, mast: 2.4 };
-  return settled(survey, streets).flatMap((f) => {
-    const [x, z] = f.at || [], r = f.legs && f.leg_rings[0][1] + 1.5;
-    return f.legs ? [[x, z, 2.1], ...f.legs.map((d) => [x + Math.sin(d * DEG) * r, z - Math.cos(d * DEG) * r, 2.4])] : thick[f.type] ? [[x, z, thick[f.type]]] : [];
-  }).map(([x, z, r]) => ({ x, z, dx: 1, dz: 0, half: r, width: r }));
-}
+/** What each of them is once a car hits it. A pier stays where it is. */
+const thing = {
+  street_light: ({ at: [x, z] }) => post(x, z, .6, 28, .18),
+  utility_pole: (f, features) => { const { at: [x, z], height: h } = f, [dx, dz] = crossarm(f, features); return post(x, z, .6, h, h > 44 ? .4 : .3, { dx, dz, boxes: [[0, h / 2, 0, 1.1, h, 1.1], [0, h - (h > 44 ? 4 : 1.6), 0, 9, h > 44 ? 5.2 : .5, .4]] }); },
+  light_mast: ({ at: [x, z], height }) => post(x, z, 1, height, .5),
+  mast: ({ at: [x, z], height }) => post(x, z, 2.4, height, .5),
+  tank: (f) => drum(...f.at, f.across, f.top || f.height * 1.05),
+  reservoir: (f) => drum(...f.at, f.across, f.height + 3),
+  lying_tank: ({ at: [x, z], bearing, long, across, height }) => ({ x, z, dx: Math.sin(bearing * DEG), dz: -Math.cos(bearing * DEG), half: long / 2, width: across / 2, tall: height, mass: bulk(long, across, across), boxes: [[0, height - across / 2, 0, long, across * .9, across * .9], [0, height / 4, 0, long * .75, height / 2, across * .7]] }),
+  /** A car meets the pipe or one of the legs. */
+  steel_watertower: ({ at: [x, z], legs, leg_rings, across, walk, height }) => {
+    const r = leg_rings[0][1] + 1.5, low = walk - 9;
+    return post(x, z, r + 2.4, height, 1.5, {
+      feet: [{ x, z, half: 2.1, width: 2.1 }, ...legs.map((d) => ({ x: x + Math.sin(d * DEG) * r, z: z - Math.cos(d * DEG) * r, half: 2.4, width: 2.4 }))],
+      boxes: [[0, low / 2, 0, r * 1.5, low, r * 1.5], [0, (low + height) / 2, 0, across * .86, height - low, across * .86]],
+    });
+  },
+};
 
+/** Draw them all. Returns what a car can knock loose. */
 export function works(m, survey, ground, signs, streets) {
-  const features = settled(survey, streets);
-  for (const f of features) make[f.type]?.(m, f, ground, signs, features);
+  const features = settled(survey, streets), cuts = new Cuts(m);
+  for (const f of features) {
+    make[f.type]?.(m, f, ground, signs, features);
+    if (thing[f.type]) cuts.take(thing[f.type](f, features));
+    else cuts.skip();
+  }
+  return cuts;
 }

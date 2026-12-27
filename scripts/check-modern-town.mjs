@@ -1,25 +1,11 @@
 // The town of 2020 without a browser: traffic must stay on the asphalt, and parked cars must leave room for each other, for the sidewalks and for whoever drives one away.
-import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { data, withScripts } from './town-scripts.mjs';
 
 const check = (pass, message) => { if (!pass) throw new Error(message); };
-const town = new URL('../website/eureka/', import.meta.url), data = (name) => JSON.parse(readFileSync(new URL(`data/${name}.json`, town), 'utf8'));
 
-// The page tells the browser where to find three.js. Here a copy of the scripts names the file itself.
-const copy = mkdtempSync(join(tmpdir(), 'eureka-'));
-try {
-  cpSync(new URL('js', town), join(copy, 'js'), { recursive: true });
-  cpSync(new URL('vendor', town), join(copy, 'vendor'), { recursive: true });
-  writeFileSync(join(copy, 'package.json'), '{ "type": "module" }');
-  const three = pathToFileURL(join(copy, 'vendor', readdirSync(join(copy, 'vendor')).find((f) => /^three-.*\.js$/.test(f)))).href;
-  for (const dir of ['js', 'js/modern']) for (const f of readdirSync(join(copy, dir))) if (f.endsWith('.js')) {
-    const path = join(copy, dir, f); writeFileSync(path, readFileSync(path, 'utf8').replace(/ from 'three';/g, ` from '${three}';`));
-  }
-  const load = (name) => import(pathToFileURL(join(copy, 'js', name)).href);
-  const [{ distanceToEdge, seeded }, { Site }, { FRAME, Streets }, { apart, at, crossings, rounds }, { Life }, { MODELS }, { Fleet }, { posts }, { clearStart, obstacles, rides }, { Motion }] = await Promise.all(
-    ['kit.js', 'buildings.js', 'modern/streets.js', 'modern/routes.js', 'modern/life.js', 'modern/cars.js', 'modern/fleet.js', 'modern/works.js', 'traffic.js', 'motion.js'].map(load));
+await withScripts(async (load) => {
+  const [{ distanceToEdge, Mesher, seeded }, { Site }, { FRAME, Streets }, { apart, at, crossings, rounds }, { Life }, { MODELS }, { Fleet }, { works }, { clearStart, obstacles, rides }, { Motion }, { tree }] = await Promise.all(
+    ['kit.js', 'buildings.js', 'modern/streets.js', 'modern/routes.js', 'modern/life.js', 'modern/cars.js', 'modern/fleet.js', 'modern/works.js', 'traffic.js', 'motion.js', 'things.js'].map(load));
 
   const survey = data(2020), streets = new Streets(survey, data('terrain').far), site = new Site(survey.buildings);
   const corners = (q, long, wide) => [[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([a, b]) => [q.x + q.dx * long / 2 * a - q.dz * wide / 2 * b, q.z + q.dz * long / 2 * a + q.dx * wide / 2 * b]);
@@ -57,9 +43,11 @@ try {
   }
 
   const trees = survey.trees.map((t) => Life.prototype.root.call({ streets }, t)).filter(([x, z, tall]) => tall > 14 && !site.at(x, z));
-  const poles = posts(survey, streets), kinds = ['utility_pole', 'street_light', 'light_mast', 'mast'];
-  check(poles.length === survey.features.reduce((n, f) => n + (kinds.includes(f.type) ? 1 : f.legs ? f.legs.length + 1 : 0), 0), 'A pole or a leg of the water tower that no car would notice');
-  const fixtures = [...poles, ...trees.map(([x, z]) => ({ x, z, dx: 1, dz: 0, half: .6, width: .6 }))];
+  const { things } = works(new Mesher(), survey, () => 0, null, streets), stays = ['pier'];
+  check(things.length === survey.features.filter((f) => !stays.includes(f.type)).length, 'A tank, pole or tower that no car would notice');
+  check(things.every((q) => q.mass > 0 && q.half > 0 && q.tall > 0 && q.range.count > 0 && q.range.indices > 0 && [q.x, q.z, q.dx, q.dz, ...q.boxes.flat()].every(Number.isFinite)), 'A tank, pole or tower without a body');
+  check(things.find((q) => q.feet)?.feet.length === survey.features.find((f) => f.legs).legs.length + 1, 'A leg of the water tower that no car would notice');
+  const fixtures = [...things, ...trees.map(([x, z, tall, r]) => tree(x, z, .6, tall, r * 1.4))];
   // park as the page does, once for a desktop and once for a phone; the ground picture isn't read, so all ground counts as hard
   const counts = [1, .5].map((density) => {
     const life = Object.assign(Object.create(Life.prototype), { survey, streets, site, density, hard: () => 1, rnd: seeded('life2020'), placed: [], fleet: { parked: [] }, fixtures });
@@ -91,6 +79,4 @@ try {
     return cars.length;
   });
   console.log(`Checked ${miles.toFixed(1)} miles of traffic, ${stops} stops and ${counts.join(' + ')} parked cars in the town of 2020.`);
-} finally {
-  rmSync(copy, { recursive: true });
-}
+});

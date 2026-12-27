@@ -1,7 +1,7 @@
 // What moves and stands about in 2020: cars, trees, people and street signs. The trees are measured; the rest is made up.
 import * as THREE from 'three';
 import { Figure, RIGS } from '../figures.js';
-import { LAYER as L, Mesher, Wall, clamp, distanceToEdge, inside, rgb, seeded } from '../kit.js';
+import { LAYER as L, Cuts, Mesher, Wall, clamp, distanceToEdge, inside, rgb, seeded } from '../kit.js';
 import { TownMaterial, stateTexture } from '../materials.js';
 import { MODELS } from './cars.js';
 import { Fleet } from './fleet.js';
@@ -9,7 +9,7 @@ import { Trees } from './trees.js';
 import { ModernSigns } from './signs.js';
 import { OUTFITS, resident } from './people.js';
 import { Driver, form } from './drive.js';
-import { posts } from './works.js';
+import { post as upright } from '../things.js';
 import { apart, crossings, curbside, drives, hardness, rounds, stalls } from './routes.js';
 
 const E = new THREE.Object3D(), C = new THREE.Color();
@@ -31,8 +31,10 @@ export class Life extends THREE.Group {
     this.trees = new Trees((x, z) => this.h(x, z), survey.trees.map((t) => this.root(t)), { small, free: (x, z) => !built.site.at(x, z) });
     this.fleet = new Fleet((x, z) => this.h(x, z), { small });
     this.add(this.trees, this.moving, this.staged);
-    this.fixtures.push(...posts(survey, streets), ...this.trees.spots.filter((q) => q.tall > 14).map((q) => ({ x: q.x, z: q.z, dx: 1, dz: 0, half: .6, width: .6 })));
-    this.park(); this.drive(); this.furnish(); this.crowd();
+    // cars park clear of tanks, poles and grown trees; a bush gives way to anyone
+    this.fixtures.push(...built.things, ...this.trees.spots.filter((q) => q.tall > 14));
+    this.park(); this.drive(); const signs = this.furnish(); this.crowd();
+    this.fixtures.push(...this.trees.spots.filter((q) => q.tall <= 14), ...signs);
     this.fleet.build(); this.moving.add(this.fleet);
     this.actors.push(...this.fleet.parked, ...this.fleet.moving, ...this.walkers);
     this.signs.texture.needsUpdate = true;
@@ -78,23 +80,24 @@ export class Life extends THREE.Group {
 
   /** Street-name signs on the corners, and stop signs where a street meets a busier one. */
   furnish() {
-    const m = new Mesher(20000), steel = rgb(0x8d9294), busy = (s) => /^(J|G) Avenue$|^7th|Highway/.test(s.name);
+    const m = new Mesher(20000), cuts = new Cuts(m), sign = (x, z, tall) => cuts.take(upright(x, z, .3, tall, .05, { boxes: [[0, tall / 2, 0, .4, tall, .4], [0, tall - 1, 0, 1.8, 2, 1.8]] })), steel = rgb(0x8d9294), busy = (s) => /^(J|G) Avenue$|^7th|Highway/.test(s.name);
     const post = (x, z, tall) => { const y = this.h(x, z); m.beam([x, y - .6, z], [x, y + tall, z], .17, L.paint, steel); return y; };
     const blade = (x, z, u, v, wide, y0, y1, uv, behind = uv) => { const n = [-v * .06, u * .06], face = (k) => { const w = new Wall([x + u * wide / 2 * k + n[0] * k, z + v * wide / 2 * k + n[1] * k], [x - u * wide / 2 * k + n[0] * k, z - v * wide / 2 * k + n[1] * k]); return w; }; for (const k of [1, -1]) { const w = face(k); this.signs.put(m, w, 0, w.len, y0, y1, .03, k === 1 ? uv : behind); } };
     for (const { x, z, a, b } of crossings(this.streets.list)) {
       const loose = a.surface === 'gravel' && b.surface === 'gravel', spot = [5, 7, 9, 12].flatMap((off) => [[1, 1], [-1, -1], [1, -1], [-1, 1]].map(([i, j]) => [x + i * (b.width / 2 + off), z + j * (a.width / 2 + off)])).find(([p, q]) => this.streets.edge(p, q) > 1.5 && (loose || this.streets.edge(p, q) < 14) && !this.site.at(p, q, true));
-      if (spot) { const y = post(...spot, 9.4); blade(...spot, 1, 0, 2.6, y + 8.0, y + 8.6, this.signs.street(a.name)); blade(...spot, 0, 1, 2.6, y + 8.7, y + 9.3, this.signs.street(b.name)); }
+      if (spot) { const y = post(...spot, 9.4); blade(...spot, 1, 0, 2.6, y + 8.0, y + 8.6, this.signs.street(a.name)); blade(...spot, 0, 1, 2.6, y + 8.7, y + 9.3, this.signs.street(b.name)); sign(...spot, 9.4); }
       if (busy(a) === busy(b)) continue;
       // whoever comes along the quieter street stops
       const side = busy(a), wide = side ? b.width / 2 + 4.6 : a.width / 2 + 4.6, off = side ? a.width / 2 + 9 : b.width / 2 + 9;
       for (const k of [1, -1]) {
         const p = side ? [x + k * wide, z + k * off] : [x - k * -off, z - k * wide];
         if (!(this.streets.edge(...p) > 1.5 && this.streets.edge(...p) < 16) || this.site.at(...p, true)) continue;
-        const y = post(...p, 9.6), [u, v] = side ? [k, 0] : [0, -k]; m.id = 0; blade(p[0] + (side ? 0 : k * .12), p[1] + (side ? k * .12 : 0), u, v, 2.5, y + 7, y + 9.5, this.signs.stop(), this.signs.stop(true));
+        const y = post(...p, 9.6), [u, v] = side ? [k, 0] : [0, -k]; m.id = 0; blade(p[0] + (side ? 0 : k * .12), p[1] + (side ? k * .12 : 0), u, v, 2.5, y + 7, y + 9.5, this.signs.stop(), this.signs.stop(true)); sign(...p, 9.6);
       }
     }
-    if (!m.m) return;
+    if (!m.m) return [];
     const mesh = new THREE.Mesh(m.geometry(), this.plain); mesh.castShadow = mesh.receiveShadow = true; this.add(mesh); this.furniture = mesh;
+    return cuts.on(mesh);
   }
 
   /** The few people out: some walk along G Avenue and 7th Street, some stand by the shops. */

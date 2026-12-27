@@ -1,15 +1,23 @@
 // Everything on the surveys that is not a building: railway, platforms, wagon ramps, stacks of lumber,
 // fences, hydrants, wells, the water tower, reservoir and tanks. Board walks are reconstruction.
-import { LAYER as L, rgb, shade, clamp, lerp, centroid, bounds, clockwise, seeded, Frame, gridAngle, walls, area } from './kit.js';
+import { LAYER as L, Cuts, rgb, shade, clamp, lerp, centroid, bounds, clockwise, seeded, Frame, gridAngle, walls, area } from './kit.js';
+import { bulk, drum, post } from './things.js';
 
 const RAW = [1, 0.97, 0.92], TIE = [0.5, 0.42, 0.35], RUST = [0.42, 0.3, 0.24], STEEL = [0.62, 0.62, 0.64], GAUGE = 4.708;
 const POSTS = [0.8, 0.77, 0.7];
 
+/** Draw them all. Returns what a ride can knock loose. Tracks, platforms, ramps and walks are part of the ground. */
 export function works(m, survey, ground, site, looks = {}) {
-  const rnd = seeded('works' + survey.year);
+  const rnd = seeded('works' + survey.year), cuts = new Cuts(m);
   for (const t of survey.tracks) track(m, t.line, ground, rnd);
-  for (const f of survey.features) (make[f.type] || (() => {}))(m, f, ground, rnd, survey);
+  for (const f of survey.features) { cuts.skip(); make[f.type]?.(m, f, ground, rnd, cuts); }
   walks(m, survey, ground, site, looks);
+  return cuts;
+}
+/** A block on the plan rectangle `r` of a frame. */
+function block(frame, [x0, z0, x1, z1], tall, mass) {
+  const [x, z] = frame.from((x0 + x1) / 2, (z0 + z1) / 2), long = x1 - x0, wide = z1 - z0, [a, b] = frame.from(x1, (z0 + z1) / 2), l = Math.hypot(a - x, b - z);
+  return { x, z, dx: (a - x) / l, dz: (b - z) / l, half: long / 2, width: wide / 2, tall, mass: mass ?? bulk(long, tall, wide), boxes: [[0, tall / 2, 0, long, tall, wide]], floor: [frame.rect([x0, z0, x1, z1])] };
 }
 
 /** Points every `gap` feet along a line, with the direction of travel. */
@@ -41,37 +49,51 @@ const make = {
     m.face(p.map(([x, z], i) => [x, h[i], z]).reverse(), p.map(([x, z]) => [x - c, z - d]).reverse(), L.plank, [0.92, 0.88, 0.82]);
     for (let i = 0; i < p.length; i++) { const a = p[i], b = p[(i + 1) % p.length], ha = h[i], hb = h[(i + 1) % p.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]); m.face([[b[0], y - 1, b[1]], [a[0], y - 1, a[1]], [a[0], ha, a[1]], [b[0], hb, b[1]]], [[l, 0], [0, 0], [0, ha - y + 1], [l, hb - y + 1]], L.weathered, shade(RAW, 0.75), 0.7); if (low[i] !== low[(i + 1) % p.length]) m.beam([a[0], ha + 1.2, a[1]], [b[0], hb + 1.2, b[1]], 0.35, L.weathered, shade(RAW, 0.7)); }
   },
-  pile(m, f, ground, rnd) {
+  pile(m, f, ground, rnd, cuts) {
     const y = level(f.poly, ground), what = f.what || 'lumber';
-    if (/manure|straw|hay/i.test(what)) { const p = clockwise(f.poly), [cx, cz] = centroid(p), top = p.map(([x, z]) => [lerp(x, cx, 0.42), lerp(z, cz, 0.42)]); p.forEach((a, i) => { const b = p[(i + 1) % p.length], c = top[(i + 1) % p.length], d = top[i]; m.face([[b[0], y - 0.6, b[1]], [a[0], y - 0.6, a[1]], [d[0], y + f.height, d[1]], [c[0], y + f.height, c[1]]], [[0, 0], [9, 0], [7, 6], [2, 6]], L.stucco, [0.42, 0.33, 0.22]); }); m.face(top.map(([x, z]) => [x, y + f.height, z]).reverse(), top.slice().reverse(), L.stucco, [0.45, 0.36, 0.24]); return; }
+    if (/manure|straw|hay/i.test(what)) { const p = clockwise(f.poly), [cx, cz] = centroid(p), top = p.map(([x, z]) => [lerp(x, cx, 0.42), lerp(z, cz, 0.42)]); p.forEach((a, i) => { const b = p[(i + 1) % p.length], c = top[(i + 1) % p.length], d = top[i]; m.face([[b[0], y - 0.6, b[1]], [a[0], y - 0.6, a[1]], [d[0], y + f.height, d[1]], [c[0], y + f.height, c[1]]], [[0, 0], [9, 0], [7, 6], [2, 6]], L.stucco, [0.42, 0.33, 0.22]); }); m.face(top.map(([x, z]) => [x, y + f.height, z]).reverse(), top.slice().reverse(), L.stucco, [0.45, 0.36, 0.24]); const fr = new Frame(gridAngle(f.poly), ...f.poly[0]); cuts.take(block(fr, bounds(fr.poly(f.poly)), f.height, .3)); return; }
     // separate stacks inside the outline, with gaps to walk between
     const fr = new Frame(gridAngle(f.poly), ...f.poly[0]), r = bounds(fr.poly(f.poly)), w = r[2] - r[0], d = r[3] - r[1], posts = /post|timber/i.test(what), cu = posts ? 9 : 17, cv = posts ? 8 : 7, nu = Math.max(1, Math.round(w / cu)), nv = Math.max(1, Math.round(d / cv));
     for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) {
       if (nu * nv > 3 && rnd() < 0.1) continue;
       const u0 = r[0] + (w * i) / nu + 0.7, u1 = r[0] + (w * (i + 1)) / nu - 0.7, v0 = r[1] + (d * j) / nv + 0.6, v1 = r[1] + (d * (j + 1)) / nv - 0.6, h = clamp(f.height * rnd.range(0.55, 1.05), 1.2, 16), tint = shade([1, 0.95, 0.85], rnd.range(0.82, 1.1)), poly = fr.rect([u0, v0, u1, v1]);
       if (posts) m.prism(poly, y - 0.4, y + h, L.batten, shade([0.72, 0.62, 0.5], rnd.range(0.85, 1.1)), { ao0: 0.5 }); else m.prism(poly, y - 0.4, y + h, L.stack, tint, { topLayer: L.plank, topColor: tint, ao0: 0.55 });
+      cuts.take(block(fr, [u0, v0, u1, v1], h));
     }
   },
-  fence(m, f, ground) {
+  /** Each panel comes loose by itself, with the post at its start. The last one takes the end post along. */
+  fence(m, f, ground, rnd, cuts) {
     const pens = f.height < 6;
     for (let i = 0; i + 1 < f.line.length; i++) {
-      const a = f.line[i], b = f.line[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(l / 9));
+      const a = f.line[i], b = f.line[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(l / 9)), dx = (b[0] - a[0]) / l, dz = (b[1] - a[1]) / l;
       for (let k = 0; k < n; k++) {
         const p = [lerp(a[0], b[0], k / n), lerp(a[1], b[1], k / n)], q = [lerp(a[0], b[0], (k + 1) / n), lerp(a[1], b[1], (k + 1) / n)], y0 = ground(...p), y1 = ground(...q);
         m.beam([p[0], y0 - 0.5, p[1]], [p[0], y0 + f.height + 0.2, p[1]], 0.42, L.weathered, shade(RAW, 0.6));
         if (pens) for (const h of [1, 2.2, 3.4, 4.6]) m.beam([p[0], y0 + h, p[1]], [q[0], y1 + h, q[1]], 0.14, L.weathered, shade(RAW, 0.8), 0.5);
         else { const s = l / n, P = (h, r, e) => { const c = r ? q : p, y = r ? y1 : y0, nx = -(b[1] - a[1]) / l * e, nz = (b[0] - a[0]) / l * e; return [c[0] + nx, y + h, c[1] + nz]; }; m.face([P(0, 0, 0.12), P(0, 1, 0.12), P(f.height, 1, 0.12), P(f.height, 0, 0.12)].reverse(), [[0, 0], [s, 0], [s, f.height], [0, f.height]].reverse(), L.batten, shade([0.66, 0.6, 0.52], 1), 0.9); m.face([P(0, 0, -0.12), P(0, 1, -0.12), P(f.height, 1, -0.12), P(f.height, 0, -0.12)], [[0, 0], [s, 0], [s, f.height], [0, f.height]], L.batten, shade([0.66, 0.6, 0.52], 1), 0.9); m.beam([p[0], y0 + f.height, p[1]], [q[0], y1 + f.height, q[1]], 0.36, L.weathered, shade(RAW, 0.72), 0.16); }
+        if (k === n - 1) { const y = ground(...b); m.beam([b[0], y - 0.5, b[1]], [b[0], y + f.height + 0.2, b[1]], 0.42, L.weathered, shade(RAW, 0.6)); }
+        cuts.take({ x: (p[0] + q[0]) / 2, z: (p[1] + q[1]) / 2, dx, dz, half: l / n / 2, width: .2, tall: f.height, mass: .12, boxes: [[0, f.height / 2, 0, l / n, f.height, .4]] });
       }
-      const y = ground(...b); m.beam([b[0], y - 0.5, b[1]], [b[0], y + f.height + 0.2, b[1]], 0.42, L.weathered, shade(RAW, 0.6));
     }
   },
-  hydrant(m, f, ground) { const [x, z] = f.at, y = ground(x, z), c = rgb(0x8e2f22); m.cylinder(x, z, y - 0.2, y + 0.25, 0.62, 0.62, 10, L.paint, c); m.cylinder(x, z, y + 0.25, y + 2.3, 0.36, 0.33, 10, L.paint, c); m.cylinder(x, z, y + 2.3, y + 2.75, 0.44, 0.16, 10, L.paint, c); for (const s of [-1, 1]) m.beam([x + s * 0.3, y + 1.7, z], [x + s * 0.72, y + 1.7, z], 0.32, L.paint, shade(c, 0.8)); },
-  well(m, f, ground) { const [x, z] = f.at, y = ground(x, z); m.prism([[x - 2.4, z - 2.4], [x + 2.4, z - 2.4], [x + 2.4, z + 2.4], [x - 2.4, z + 2.4]], y - 0.5, y + 0.7, L.plank, [0.9, 0.86, 0.8]); m.cylinder(x, z, y + 0.7, y + 3.6, 0.32, 0.28, 8, L.paint, rgb(0x4b5a4e)); m.beam([x, y + 3.3, z], [x + 1.9, y + 4.6, z + 0.2], 0.16, L.paint, rgb(0x4b5a4e)); m.beam([x, y + 2.6, z], [x - 0.9, y + 2.3, z], 0.2, L.paint, rgb(0x4b5a4e)); },
+  hydrant(m, f, ground, rnd, cuts) { const [x, z] = f.at, y = ground(x, z), c = rgb(0x8e2f22); m.cylinder(x, z, y - 0.2, y + 0.25, 0.62, 0.62, 10, L.paint, c); m.cylinder(x, z, y + 0.25, y + 2.3, 0.36, 0.33, 10, L.paint, c); m.cylinder(x, z, y + 2.3, y + 2.75, 0.44, 0.16, 10, L.paint, c); for (const s of [-1, 1]) m.beam([x + s * 0.3, y + 1.7, z], [x + s * 0.72, y + 1.7, z], 0.32, L.paint, shade(c, 0.8)); cuts.take(post(x, z, .5, 2.75, .06)); },
+  well(m, f, ground, rnd, cuts) { const [x, z] = f.at, y = ground(x, z); m.prism([[x - 2.4, z - 2.4], [x + 2.4, z - 2.4], [x + 2.4, z + 2.4], [x - 2.4, z + 2.4]], y - 0.5, y + 0.7, L.plank, [0.9, 0.86, 0.8]); m.cylinder(x, z, y + 0.7, y + 3.6, 0.32, 0.28, 8, L.paint, rgb(0x4b5a4e)); m.beam([x, y + 3.3, z], [x + 1.9, y + 4.6, z + 0.2], 0.16, L.paint, rgb(0x4b5a4e)); m.beam([x, y + 2.6, z], [x - 0.9, y + 2.3, z], 0.2, L.paint, rgb(0x4b5a4e)); cuts.take(post(x, z, 2.4, 4.6, .15, { boxes: [[0, .1, 0, 4.8, 1.2, 4.8], [0, 2.6, 0, .7, 4, .7]] })); },
   turntable(m, f, ground) { const [x, z] = f.at, y = ground(x, z), r = f.across / 2; m.cylinder(x, z, y - 0.6, y + 0.42, r + 0.7, r + 0.5, 40, L.weathered, shade(RAW, 0.62), { cap: false }); const d = [0.2698, 0.9629], P = (s, e, h) => [x + d[0] * s - d[1] * e, h, z + d[1] * s + d[0] * e]; const c = []; for (let i = 39; i >= 0; i--) { const a = (i / 40) * Math.PI * 2; c.push([x + Math.cos(a) * r, y + 0.06, z + Math.sin(a) * r]); } m.face(c, c.map((p) => [p[0], p[2]]), L.stucco, [0.36, 0.3, 0.25]); for (const e of [-3.2, 3.2]) m.beam(P(-r + 0.6, e, y + 0.4), P(r - 0.6, e, y + 0.4), 1, L.weathered, shade(RAW, 0.7), 0.7); for (let s = -r + 1; s < r; s += 1.7) m.beam(P(s, -4.6, y + 0.82), P(s, 4.6, y + 0.82), 0.7, L.weathered, shade(TIE, 1.1), 0.3); for (const e of [-GAUGE / 2, GAUGE / 2]) m.beam(P(-r + 0.5, e, y + 1.15), P(r - 0.5, e, y + 1.15), 0.24, L.tin, STEEL, 0.4); for (const s of [-1, 1]) { m.beam(P(s * (r - 1), 2.6, y + 1.3), P(s * (r + 6), 2.6, y + 2.6), 0.4, L.weathered, RAW); } },
-  watertower(m, f, ground) { tower(m, f, ground); },
-  windmill(m, f, ground) { mill(m, f.at[0], f.at[1], ground(...f.at), f.height || 40, 5.3); },
-  reservoir(m, f, ground) { const [x, z] = f.at, y = ground(x, z), r = f.across / 2; m.cylinder(x, z, y - 1, y + 2.2, r, r, 40, L.concrete, [1, 0.99, 0.96], { cap: false, ao0: 0.6 }); m.cylinder(x, z, y + 2.2, y + 2.7, r + 0.5, r + 0.5, 40, L.concrete, [1, 1, 0.98], { cap: false }); m.cylinder(x, z, y + 2.7, y + 6.4, r + 0.5, 0.6, 40, L.composition, [1.0, 0.97, 0.92]); m.cylinder(x, z, y + 6.3, y + 7.6, 0.9, 0.9, 10, L.tin, [0.8, 0.8, 0.78]); },
-  tank(m, f, ground) { const [x, z] = f.at, y = ground(x, z), r = f.across / 2, h = f.height || r * 2.4, c = rgb(0xa9adab); m.cylinder(x, z, y - 0.4, y + 0.6, r + 0.4, r + 0.4, 20, L.concrete, [0.9, 0.9, 0.88]); m.cylinder(x, z, y + 0.6, y + 0.6 + h, r, r, 24, L.tin, c, { ao0: 0.8 }); m.cylinder(x, z, y + 0.6 + h, y + 0.9 + h + r * 0.25, r + 0.1, 0.3, 24, L.tin, shade(c, 0.95)); for (let i = 1; i < 3; i++) m.cylinder(x, z, y + 0.6 + (h * i) / 3 - 0.08, y + 0.6 + (h * i) / 3 + 0.08, r + 0.05, r + 0.05, 24, L.paint, shade(c, 0.8), { cap: false }); },
+  watertower(m, f, ground, rnd, cuts) {
+    tower(m, f, ground);
+    const [x, z] = f.at, h = f.tower, [across, tall] = f.tank;
+    cuts.take(post(x, z, 19.5, h + tall + 9, 1.4, {
+      feet: [{ x, z, half: 19.5, width: 4.6 }, { x, z, half: 4.6, width: 19.5 }], // the trestle is a cross on the ground
+      boxes: [[0, h * .1, 0, 38, h * .2, 9], [0, h * .1, 0, 9, h * .2, 38], [0, h * .5, 0, 24, h, 24], [0, h + tall / 2 + 2, 0, across, tall + 4, across]],
+    }));
+  },
+  windmill(m, f, ground, rnd, cuts) {
+    const h = f.height || 40;
+    mill(m, f.at[0], f.at[1], ground(...f.at), h, 5.3);
+    cuts.take(post(...f.at, 5.7, h + 6, .45, { boxes: [[0, h * .15, 0, 9, h * .3, 9], [0, h * .5, 0, 3, h, 3], [0, h + .6, 0, 9, 10, 9]] }));
+  },
+  reservoir(m, f, ground, rnd, cuts) { const [x, z] = f.at, y = ground(x, z), r = f.across / 2; m.cylinder(x, z, y - 1, y + 2.2, r, r, 40, L.concrete, [1, 0.99, 0.96], { cap: false, ao0: 0.6 }); m.cylinder(x, z, y + 2.2, y + 2.7, r + 0.5, r + 0.5, 40, L.concrete, [1, 1, 0.98], { cap: false }); m.cylinder(x, z, y + 2.7, y + 6.4, r + 0.5, 0.6, 40, L.composition, [1.0, 0.97, 0.92]); m.cylinder(x, z, y + 6.3, y + 7.6, 0.9, 0.9, 10, L.tin, [0.8, 0.8, 0.78]); cuts.take(drum(x, z, f.across, 6)); },
+  tank(m, f, ground, rnd, cuts) { const [x, z] = f.at, y = ground(x, z), r = f.across / 2, h = f.height || r * 2.4, c = rgb(0xa9adab); m.cylinder(x, z, y - 0.4, y + 0.6, r + 0.4, r + 0.4, 20, L.concrete, [0.9, 0.9, 0.88]); m.cylinder(x, z, y + 0.6, y + 0.6 + h, r, r, 24, L.tin, c, { ao0: 0.8 }); m.cylinder(x, z, y + 0.6 + h, y + 0.9 + h + r * 0.25, r + 0.1, 0.3, 24, L.tin, shade(c, 0.95)); for (let i = 1; i < 3; i++) m.cylinder(x, z, y + 0.6 + (h * i) / 3 - 0.08, y + 0.6 + (h * i) / 3 + 0.08, r + 0.05, r + 0.05, 24, L.paint, shade(c, 0.8), { cap: false }); cuts.take(drum(x, z, f.across, h + .6)); },
 };
 
 /**

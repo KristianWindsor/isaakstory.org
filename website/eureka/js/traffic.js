@@ -1,13 +1,14 @@
 import { RIGS } from './figures.js';
-import { distanceToEdge, inside } from './kit.js';
-import { formOf } from './motion.js';
+import { distanceToEdge } from './kit.js';
+import { LIGHT, formOf } from './motion.js';
+import { massOf } from './things.js';
 
 // An actor's origin is the centre of its vehicle. In a team the horses are
 // forward of that origin and offset to either side of the tongue.
 export function rides(life) {
   const result = [];
   for (const actor of life.actors) {
-    if (actor.claimed && !actor.parked) continue;
+    if (actor.flying || (actor.claimed && !actor.parked)) continue;
     const { x, z, dx, dz, name } = actor;
     if (RIGS[name].car) result.push({ actor, x, z, dx, dz, car: RIGS[name].car });
     for (const [along, offset] of RIGS[name].horses || []) {
@@ -48,17 +49,36 @@ export function aimedAt(life, list, ray, limit) {
 // The discs that stand for the visitor's own ride, along its length.
 const discsOf = car => car ? formOf(car) : { discs: [-1.7, 0, 1.9], radius: 1 };
 
-// Signed clearance from a sample center to an actor's footprint.
-function gap(q, half, width, x, z) {
+// Signed clearance from a sample center to a footprint.
+function gap({ q, half, width }, x, z) {
   x -= q.x;
   z -= q.z;
+  if (q.circle) return Math.hypot(x, z) - q.circle;
   return Math.max(Math.abs(x * q.dx + z * q.dz) - half, Math.abs(z * q.dx - x * q.dz) - width);
 }
 
-export function touchesPerson({ car, x, z, yaw }, q, margin = 0) {
+// The room that a thing takes up on the ground. A narrow gap at the hitch is
+// real. Give the wagon and each horse their own footprint so the unhitched
+// animal can turn away from its partner.
+function footprints(q) {
+  if (q.feet) return q.feet.map(f => ({ q: { x: f.x, z: f.z, dx: f.dx ?? 1, dz: f.dz ?? 0 }, half: f.half, width: f.width }));
+  if (q.half || q.person && !RIGS[q.name]) return [{ q, half: q.half ?? .5, width: q.width ?? .7 }];
+  const { long, horses, car } = RIGS[q.name];
+  if (!horses) return [{ q, half: long / 2, width: car ? car.side - .25 : long > 24 ? 4.7 : long <= 2 ? .7 : 2.65 }];
+  const team = horses.filter(([, v]) => !q.unhitched?.has(v)).map(([u, v]) => (
+    { q: { x: q.x + u * q.dx - v * q.dz, z: q.z + u * q.dz + v * q.dx, dx: q.dx, dz: q.dz }, half: 2.75, width: 1 }));
+  if (q.name === 'saddle') return team;
+  const buggy = q.name === 'buggy';
+  return [{ q, half: buggy ? 2.7 : 5.2, width: buggy ? 2.3 : 2.65 }, ...team];
+}
+
+/** What a jump must clear. */
+const height = q => (q.lift || 0) + (q.tall || (q.person ? 6 : RIGS[q.name]?.long > 24 ? 14 : 8));
+
+export function touches({ car, x, z, yaw }, thing, margin = 0) {
   const dx = -Math.sin(yaw), dz = -Math.cos(yaw);
-  const { discs, radius } = discsOf(car);
-  return discs.some(u => gap(q, q.half ?? .5, q.width ?? .7, x + dx * u, z + dz * u) < radius + margin);
+  const { discs, radius } = discsOf(car), feet = footprints(thing);
+  return discs.some(u => feet.some(f => gap(f, x + dx * u, z + dz * u) < radius + margin));
 }
 
 // Use exactly the same footprint for driving and restoring the original
@@ -80,60 +100,39 @@ export function touchesWall(site, car, x, z, yaw, contact, original = false) {
 }
 
 // Nearby obstacles only. Sample an oriented footprint for the walls and
-// porches. Other actors use circles along the length of each vehicle.
-export function obstacles(life, motion, bounds) {
+// porches. Everything else uses circles along the length of the ride. With
+// `still`, for reduced motion, signs and saplings stay put and let rides by.
+export function obstacles(life, motion, bounds, still = false) {
   const { car, x, z } = motion, blocks = [];
   const { discs, radius } = discsOf(car);
-  for (const q of life.actors) {
-    if (q.flying || (q.claimed && !q.parked)) continue;
-    if (Math.abs(q.x - x) > 54 || Math.abs(q.z - z) > 54) continue;
-    const { long, horses, car: form } = RIGS[q.name];
-    if (horses) {
-      // A narrow gap at the hitch is real. Test the wagon and each horse
-      // separately so the unhitched animal can turn away from its partner.
-      if (q.name !== 'saddle') {
-        const buggy = q.name === 'buggy';
-        blocks.push({ q, half: buggy ? 2.7 : 5.2, width: buggy ? 2.3 : 2.65 });
-      }
-      for (const [u, v] of horses) {
-        if (q.unhitched?.has(v)) continue;
-        const horse = { x: q.x + u * q.dx - v * q.dz, z: q.z + u * q.dz + v * q.dx, dx: q.dx, dz: q.dz };
-        blocks.push({ q: horse, half: 2.75, width: 1 });
-      }
-    } else {
-      blocks.push({ q, half: long / 2, width: form ? form.side - .25 : long > 24 ? 4.7 : long <= 2 ? .7 : 2.65 });
-    }
-  }
-  // Include people posing for a photograph and neighbors out in the street.
-  for (const q of life.fixtures) {
-    if (!q.flying && Math.abs(q.x - x) < 54 && Math.abs(q.z - z) < 54) blocks.push({ q, half: q.half, width: q.width });
-  }
-  const features = life.survey.features.filter(f => {
-    if (f.type === 'fence') return distanceToEdge(f.line, x, z, false) < 25;
-    return ['pile', 'watertower', 'reservoir', 'lying_tank'].includes(f.type) || (f.type === 'tank' && f.height); // the tanks of 1921 have none, and rides pass them
-  });
+  const add = thing => {
+    const reach = 54 + (thing.half || 0);
+    if (Math.abs(thing.x - x) > reach || Math.abs(thing.z - z) > reach) return;
+    if (thing.flying || (thing.claimed && !thing.parked)) return;
+    const mass = massOf(thing), top = height(thing);
+    if (still && mass <= LIGHT && !thing.person) return;
+    for (const foot of footprints(thing)) blocks.push({ thing, mass, top, foot });
+  };
+  life.actors.forEach(add);
+  // Trees, poles and tanks, people posing for a photograph and neighbors out in the street.
+  life.fixtures.forEach(add);
   return (a, b, yaw, contact) => {
     const dx = -Math.sin(yaw), dz = -Math.cos(yaw);
     if (a < bounds.x0 || a > bounds.x1 || b < bounds.z0 || b > bounds.z1) return false;
     if (touchesWall(life.site, car, a, b, yaw, contact)) return false;
     for (const u of discs) {
       const cx = a + dx * u, cz = b + dz * u;
-      for (const { q, half, width } of blocks) {
-        if (q.person && motion.lift > (q.lift || 0) + (q.tall || 6)) continue;
-        const distance = gap(q, half, width, cx, cz);
+      for (const { thing, mass, top, foot } of blocks) {
+        if (motion.lift > top) continue;
+        const distance = gap(foot, cx, cz);
         if (distance >= radius) continue;
         // Reject a new overlap, but allow separation from passing traffic.
         const ox = motion.x - Math.sin(motion.yaw) * u;
         const oz = motion.z - Math.cos(motion.yaw) * u;
-        if (distance < gap(q, half, width, ox, oz)) {
-          if (contact && q.person) contact.person = q;
+        if (distance < gap(foot, ox, oz)) {
+          if (contact) Object.assign(contact, { thing, mass, x: cx, z: cz });
           return false;
         }
-      }
-      for (const f of features) {
-        if (f.type === 'pile' && inside(f.poly, cx, cz)) return false;
-        if (f.type === 'fence' && distanceToEdge(f.line, cx, cz, false) < radius) return false;
-        if (f.at && Math.hypot(cx - f.at[0], cz - f.at[1]) < (f.long ? f.long * .8 : f.across || f.tank[0]) / 2 + radius) return false;
       }
     }
     return true;

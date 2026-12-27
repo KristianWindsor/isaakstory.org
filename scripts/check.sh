@@ -60,7 +60,7 @@ check_redirect novel novel/
 check_redirect eureka eureka/
 php scripts/check-eureka.php
 if command -v deno >/dev/null; then
-    deno run --no-config --no-lock scripts/check-rides.mjs
+    deno run --no-config --no-lock --allow-read --allow-write --allow-env scripts/check-rides.mjs
     deno run --no-config --no-lock --allow-read --allow-write --allow-env scripts/check-modern-town.mjs
     deno run --no-config --no-lock --allow-read=website/eureka/data scripts/check-photographs.mjs
     deno run --no-config --no-lock --allow-read=website/family-tree scripts/check-family-tree.mjs
