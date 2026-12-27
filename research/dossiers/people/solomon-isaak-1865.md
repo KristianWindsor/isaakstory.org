@@ -215,7 +215,7 @@ Maria had been a charter member of the Lutheran Ladies Aid. At her funeral the w
 
 The [Ladies Aid history](../../sources/dakota/eureka-1887-1937.md#evangelical-lutheran-zion-church-ladies-aid) distinguishes the first group, formed in 1900 and disbanded in 1913, from the one organized in **April 1920**. It lists “Mrs. Sol. Isaak” among the first members of the second group and among four continuously active through 1937. This is the better context for Maria’s obituary. The entry does not put her in the 1900 group.[^aid-book][^maria]
 
-Solomon’s daughter Erna may also have helped preserve her grandfather’s words. The 1937 sketch names **Erna Wenzel**, and a later family obituary names her husband Otto. An introduction to Gottlieb’s memoir is signed **Erma and Otto Wenzel**. Otto says he translated the German typescript. The names and connection fit, but the spelling differs and the later compiler calls Otto a grand-nephew of Gottlieb. Erna was Gottlieb’s granddaughter. Check the signed covering letter before identifying the two couples as one.[^home][^wenzel][^cover]
+Solomon’s daughter Erna may also have helped preserve her grandfather’s words. The 1937 sketch names **Erna Wenzel**, and a later family obituary names her husband Otto. An introduction to Gottlieb’s memoir is signed **Erma and Otto Wenzel**. Otto says he translated the German typescript. The names and connection fit, but the spelling differs and the later compiler calls Otto a grand-nephew of Gottlieb. Erna was Gottlieb’s granddaughter. See [the copy history](../topics/isaak-bible-and-autobiography.md#which-paper-was-copied). Check the signed covering letter before identifying the two couples as one.[^home][^wenzel][^cover]
 
 ### Where were they buried?
 
@@ -474,7 +474,7 @@ Sources checked 25–26 December 2026. The notes give exact images, rows and acc
 
 [^louise]: *Die Eureka Post*, 3 May 1905, p. 4, “Gestorben,” opening paragraph on residence. [German](../../sources/dakota/newspapers/die-eureka-post-1905-05-03.md) and [English extract](../../sources/dakota/louise-schulz-isaak-1838-1905-obituary.md).
 
-[^parents]: [Gottlieb Isaak, autobiography](../../sources/dakota/gottlieb-isaak-1834-1921-autobiography.md), Eureka, 17 March 1914, “I desire to dedicate,” “In addition to these troubles” and “Luckily we arrived” through “The favorable exchange rate.” Otto Wenzel’s English translation from Otto Bruntsch’s 1933 typescript. See Wenzel’s closing note on paraphrase and parentheses. The elevator claim above “TO Isaak Descendants” is introductory material. [NDGenWeb](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm).
+[^parents]: [Gottlieb Isaak, autobiography](../../sources/dakota/gottlieb-isaak-1834-1921-autobiography.md), Eureka, 17 March 1914, “I desire to dedicate,” “In addition to these troubles” and “Luckily we arrived” through “The favorable exchange rate.” Otto Wenzel’s English translation from Otto Bruntsch’s German typescript. See Wenzel’s closing note on paraphrase and parentheses. The elevator claim above “TO Isaak Descendants” is introductory material. [NDGenWeb](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm).
 
 [^scouts]: [Gottlieb’s memoir](../../sources/dakota/gottlieb-isaak-1834-1921-autobiography.md), “Never the less,” “Then Solomon” and “That fall our family,” Hebron crops, the two scouts and the distinction between purchases and homesteads.
 
@@ -538,7 +538,7 @@ Sources checked 25–26 December 2026. The notes give exact images, rows and acc
 
 [^luxford]: 1950, Sioux Falls, Minnehaha County, South Dakota, ED 50-34, [sheet corrected to 31, lines 9–10](https://1950census.archives.gov/iiif/2/1950census%2F43290879-South_Dakota%2F43290879-South_Dakota-106390%2F43290879-South_Dakota-106390-0032.jpg/full/2850,/0/default.jpg), image 0032, Jesse and Elaine M. Luxford.
 
-[^cover]: [Gottlieb’s autobiography](../../sources/dakota/gottlieb-isaak-1834-1921-autobiography.md), the 2003 NDGenWeb introduction, “TO Isaak Descendants,” account of the 1933 typescript and 1976 copy, and translator’s afterword signed Otto Wenzel. These statements come from the people who transmitted the text.
+[^cover]: [Gottlieb’s autobiography](../../sources/dakota/gottlieb-isaak-1834-1921-autobiography.md), the 2003 NDGenWeb introduction, “TO Isaak Descendants,” account of the 1933 transfer and 1976 copy, and translator’s afterword signed Otto Wenzel. These statements come from the people who transmitted the text.
 
 [^zion]: McPherson County SDGenWeb, [cemetery list](https://sdgenweb.atwebpages.com/mcpherson/mcpherson_co_cemeteries.html), Zion Lutheran row, and [site page](https://sdgenweb.atwebpages.com/mcpherson/Cemetery_Photos/zion_lutheran_cemetery.html), Bauer Township, section 2. The distance and location refer to the cemetery, not the church building.
 

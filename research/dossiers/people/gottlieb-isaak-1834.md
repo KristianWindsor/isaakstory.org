@@ -9,6 +9,9 @@ aliases:
 related_ids:
   - "karl-isaak-1796"
   - "louise-struempske-isaak-1799"
+  - "magdalena-isaak-sailer-1869"
+  - "adam-sailer-1864"
+  - "isaak-bible-and-autobiography"
   - "david-isaak-1860"
   - "solomon-isaak-1865"
   - "bessarabia-to-dakota-1874"
@@ -37,7 +40,7 @@ places:
 
 # Gottlieb Isaak (1834–1921)
 
-Last researched 26 December 2026.
+Last researched 27 December 2026.
 
 Gottlieb Isaak was born in Kulm, Bessarabia, on 24 October 1834. As village head at Sofiental, he was summoned to court over the rent after the failed harvest of 1873. He remembered the judges’ demand for payment as one reason he wanted to emigrate.[^birth][^lease][^court][^leave] He crossed on the *Mosel* with Louise Schulz and nine children in 1878. He and his son David homesteaded [a half section near Parkston](#who-owned-the-half-section) and later sold hardware in Eureka.[^mosel][^david][^gottlieb-land][^david-land][^eureka][^david-shop][^division] From 1892 to 1905 he owned [a lot on Pfeffer](../places/eureka-south-dakota.md#gottliebs-two-houses) there.[^lot-deed][^lot-sale][^lot-plat] After [Louise’s death in May 1905](#when-was-louises-funeral), he lived with [more than one daughter](#where-did-he-live-after-louise-died). He died on 20 January 1921, probably in Tripp.[^tree][^louise][^netzer-news][^netzer-census][^tripp][^last][^intro-2003]
 
@@ -224,7 +227,9 @@ According to the *Tripp Ledger*, Gottlieb spent his last six years with Magdalen
 
 The chart explicitly says Tripp, as does the 2003 introduction. The *Ledger* locates his last home there. Neither family account identifies its source for the place of death, so retain “probable” until the certificate is checked.[^tree][^intro-2003][^last]
 
-Magdalena also figures in the story of how his words survived. According to Erma and Otto Wenzel, she found his handwritten account in the Bible the couple had received at their golden wedding. In August 1933 she handed it to her sister’s husband, Pastor Otto Bruntsch. He took it home to type copies for the four children of Gottlieb and Louise still living.[^copy][^translator][^david-end]
+[Magdalena](magdalena-isaak-sailer-1869.md) also figures in the story of how his words survived. According to Erma and Otto Wenzel, she found his handwritten account in the Bible the couple had received at their golden wedding. In August 1933 she handed it to her sister’s husband, Pastor Otto Bruntsch. He took it to New Leipzig, North Dakota, to type for the four children of Gottlieb and Louise still living. His postscript allows for the copying to have taken place in 1934.[^copy][^translator][^postscript][^david-end]
+
+[The Bible and the manuscript](../topics/isaak-bible-and-autobiography.md) have separate histories from that point. Neither has a known present owner. The Wenzels credit a son of Elma Sailer Brown with obtaining a photocopy of the pastor’s text in 1976. The American Historical Society of Germans from Russia lists excerpts of Otto Wenzel’s translation in its [Winter 1977 issue](https://ahsgr.org/product/work-paper-25-winter-1977/).[^copy][^translator]
 
 ## Chronology
 
@@ -481,7 +486,7 @@ Ranked by what each group resolves for this family. Follow the notes for the loc
 
 | Rank | Record or related copies | Contribution and limit |
 |---|---|---|
-| 1 | Gottlieb’s account, 17 March 1914. Wenzels’ letter, Bruntsch’s copy and postscript, Wenzel’s 1977 translation, Hins’s note and the 2003 NDGenWeb edition.[^lease][^dedication][^copy][^translator][^postscript][^hins][^intro-2003] | Only sustained account from the man himself. Separates his reasons for leaving from later family explanations. No original German here to settle the broker, the land company or a parenthesis. |
+| 1 | Gottlieb’s account, 17 March 1914. Wenzels’ letter, Bruntsch’s copy and postscript, Wenzel’s translation, Hins’s note and the 2003 NDGenWeb edition.[^lease][^dedication][^copy][^translator][^postscript][^hins][^intro-2003] | Only sustained account from the man himself. Separates his reasons for leaving from later family explanations. No original German here to settle the broker, the land company or a parenthesis. |
 | 2 | *Mosel* customs list 334, 1878, original images, line transcription and expanded table. *New York Herald*, 14 April.[^herald][^oath][^mosel][^companions][^ship-block] | The newspaper dates the sailing. The manifest names eleven passengers and corrects the funeral account’s year. Ages and adjacent names need checking against the household. |
 | 3 | Kulm and Tarutino parish indexes, including the parallel 1834 readings, the 1854 marriage and children through 1860.[^birth][^duplicate][^marriage][^regina][^simon-birth][^simon-death][^jacob][^david] | Identifies the parents more securely than the later introduction. Reordered marriage rows support November. Original entries still needed. |
 | 4 | Armstrong County census, ED 93, 1880, film and household table.[^armstrong][^census][^elders][^neighbors][^schultz-home][^boy] | Household, neighbors, Emanuel and the younger namesake. The enumerator’s heading and the later county name differ. |
@@ -529,7 +534,7 @@ Ranked by what each group resolves for this family. Follow the notes for the loc
 
 [^mosel]: New York customs list 334, S.S. *Mosel*, 13 April 1878, nos. 235–245. National Archives (NARA), RG 36, M237, roll 412. [Transcription](../../sources/dakota/mosel-1878-04-13-passenger-manifest.md), [first four](https://archive.org/details/passengerlistsof0412unit/page/n199/mode/1up) and [remaining seven](https://archive.org/details/passengerlistsof0412unit/page/n200/mode/1up). The list gives ages, sex and occupation, without a full set of relationships. The identification uses the parish and census matches. Antonie’s twelve months fit poorly with the 1876 birth and age four in 1880. She is the youngest in all three records.
 [^david]: Black Sea German Research, [Kulm births, 1860s](https://blackseagr.org/pdfs/st-petes/kulm-births-186x.pdf#page=9), Tarutino parish, 828-14/107, image 22, no. 34, p. 358. [Local index](../../sources/bessarabia/kulm-parish-records-1824-1885.md#births), David Isaak, parents Gottlieb and Louise Schulz.
-[^lease]: Gottlieb Isaak, [Autobiography](../../sources/dakota/gottlieb-isaak-1834-1921-autobiography.md), “I desire to dedicate,” 17 March 1914. [Online edition](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), NDGenWeb, 2003, in Otto Wenzel’s 1977 translation. All quotations from the account use Wenzel’s English.
+[^lease]: Gottlieb Isaak, [Autobiography](../../sources/dakota/gottlieb-isaak-1834-1921-autobiography.md), “I desire to dedicate,” 17 March 1914. [Online edition](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), NDGenWeb, 2003, in Otto Wenzel’s translation. All quotations from the account use Wenzel’s English.
 [^gottlieb-land]: General Land Office, Yankton, [Gottlieb Isaak, certificate 4056](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D1657931066370212501), application 4898, 8 August 1888, STA-SD2120__.132. [Patent scan, p. 132](../../sources/dakota/img/gottlieb-isaak-milltown-homestead-patent-1888-p132.webp). Section 33, T99N R59W, Fifth Principal Meridian, E½ NE¼, SW¼ NE¼ and SE¼ NW¼. See also the [Milltown map](../../sources/dakota/hutchinson-county-centennial-atlas-1989.md#milltown) in the 1989 county atlas, [pioneer maps, p. 17](https://webgen1files1.revize.com/hutchinsoncntysd/Register%20of%20Deeds/Hutchinson%20County%201989%20Centennial%20Atlas.pdf#page=17).
 [^david-land]: General Land Office, Yankton, [David Isaak, certificate 4231](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D4989614267130798539), application 5058, 20 August 1888, STA-SD2120__.290. [Patent scan, p. 290](../../sources/dakota/img/david-isaak-milltown-homestead-patent-1888-p290.webp). Section 33, T99N R59W, N½ NW¼, SW¼ NW¼ and NW¼ NE¼. The first rendering of the given name is indistinct. The grant clause reads David Isaak.
 [^eureka]: 1900 U.S. census, Eureka, McPherson County, South Dakota, ward 3, enumeration district (ED) 232, [sheet 5A, lines 33–34](https://archive.org/details/12thcensusofpopu1552unit/page/n89/mode/1up), dwelling 88, family 91, NARA T623, roll 1552, image 89. Gottlieb and Louise, Russia, 1878, married 46 years. The 46 is approximate for a wedding late in 1854. See columns 11–12 for children, 18 for naturalization (“Na”) and 19 for occupation (“Hardware Mer.”). The enumerator marked both as able to read and write but unable to speak English. Columns 25–27 read O, F, H.
@@ -645,7 +650,7 @@ Ranked by what each group resolves for this family. Follow the notes for the loc
 [^retelling]: [“Solomon Isaak”](https://ndgenweb.com/mercer/Biographies/IsaakSolomon.htm), NDGenWeb, credited to a 1937 Eureka history, “He next began buying and shipping,” including the elevator and feed store. Compare Robinson’s 1904 paragraph. The [book version](../../sources/dakota/eureka-1887-1937.md#solomon-isaak), p. 89, prints “Isaak & Keim Brothers”. A direct line of copying cannot be established.
 [^sons-grain]: 1910 U.S. census, Eureka, ED 299, [sheet 2A, lines 31–42](https://archive.org/details/13thcensus1910po1483unit/page/n391/mode/1up), Solomon and Marie, grain dealer, elevator. NARA T624, roll 1483, image 391.
 [^sons-shop]: 1910 U.S. census, Eureka, ED 299, [sheet 3B, lines 84–88](https://archive.org/details/13thcensus1910po1483unit/page/n394/mode/1up), David, Johanna, Josephine, Albert and Edward, NARA T624, roll 1483, image 394. The children agree with David’s funeral account.
-[^postscript]: Otto Bruntsch, [postscript](../../sources/dakota/gottlieb-isaak-1834-1921-autobiography.md), “There the biography ended abruptly.” He also gives 20 January 1921 and the age at death, without a town. His estimate of twenty years between writing and copying is approximate.
+[^postscript]: Otto Bruntsch, [postscript](../../sources/dakota/gottlieb-isaak-1834-1921-autobiography.md), “There the biography ended abruptly.” He also gives 20 January 1921 and the age at death, without a town. If his interval of twenty years was exact, the copy dates from March 1934.
 [^revision]: GRHS and Bessarabian Museum, [*Kulm Bessarabia 1850 Village Census Index*](https://www.grhs.org/store/census-d/kulm50.html), Isaak row. Surname index only. The full household returns have not been examined.
 [^gaps]: [Sofiental indexes](../../sources/bessarabia/sofiental-births-deaths-1862-1885.md), coverage list. Neither the birth nor the death series covers every year between 1862 and 1878.
 [^bench]: [*Novorossiisk Address-Calendar for 1874*](../../sources/bessarabia/novorossiisk-address-calendar-1874-trimmed-akkerman-ru.md), Odessa, 1873, p. 95, Akkerman judicial circuit, [project translation](../../sources/bessarabia/novorossiisk-address-calendar-1874-trimmed-akkerman-en.md). [Odesa National Scientific Library](https://odnb.odessa.ua/rarities/item/795), catalog open, scan requires login.
