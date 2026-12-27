@@ -110,7 +110,9 @@ async function start() {
   guide.album = album;
   $('photos').onclick = () => {
     const preferred = target?.place?.id || 'store';
-    album.open(guide.photos.find(v => v.place === preferred) || guide.photos[0]);
+    // A year without photographs of its own opens one from another year.
+    const choice = guide.photos.length ? guide.photos : views;
+    album.open(choice.find(v => v.place === preferred) || choice[0]);
   };
 
   const compact = () => innerWidth <= 700 && !(innerHeight <= 600 && innerWidth > innerHeight);
@@ -213,7 +215,7 @@ async function start() {
     clearHover();
     controls.setMap(enabled);
     $('atlas').hidden = !enabled;
-    $('coverage').hidden = enabled;
+    $('coverage').hidden = enabled || !!shown?.modern;
     $('map-note').hidden = !enabled;
     $('map').setAttribute('aria-pressed', enabled);
     $('map').querySelector('span').textContent = enabled ? '3D' : 'Map';
@@ -320,7 +322,7 @@ async function start() {
     const pt = controls.ground(x, y);
     if (guide.page) close();
     else if (pt && controls.walking) controls.stroll(pt.x, pt.z);
-    else if (pt && !covered(guide.survey, pt.x, pt.z)) hint('Outside the survey. Buildings here are unknown.');
+    else if (pt && !covered(guide.survey, pt.x, pt.z)) hint(guide.measured ? 'Outside the city limits. Buildings out here may be missing.' : 'Outside the survey. Buildings here are unknown.');
   });
   controls.addEventListener('hover', ({ detail: { x, y } }) => {
     if (!shown || controls.flight || controls.riding) return;
@@ -436,6 +438,9 @@ async function start() {
       if (modern) scene.add(modern.ground);
       else ground.show(masks);
       riding.streets = place.streets;
+      controls.fence(modern?.edges);
+      sun.cover(modern?.edges);
+      $('coverage').hidden = controls.map || !!modern; // only the old years have hatched ground
       transition = previous && !controls.still && !controls.map && !finder.held ? { from: previous.year, elapsed: 0 } : null;
       season.set(year, year, 1);
       sun.shadow.needsUpdate = true;
@@ -465,7 +470,7 @@ async function start() {
     if (controls.map) atlas.load(survey);
     $('hint').hidden = true;
     if (guide.page === 'place') {
-      const same = old.place ? guide.list.find(t => t.place === old.place) : null;
+      const same = old.place ? guide.list.find(t => t.place === old.place) : guide.counterpart(old.building, previous.year);
       if (same) select(same, old.building?.id !== same.building?.id || !old.present);
       else {
         close();

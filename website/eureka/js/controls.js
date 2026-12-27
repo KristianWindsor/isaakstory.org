@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { clamp, lerp, smooth } from './kit.js';
 
+const TOWN = { x0: -2600, x1: 2700, z0: -2400, z1: 2300 }; // how far the view may go in the fire-map years
 const EYE = 5.6, LOW = 62, HIGH = 5200, TAU = Math.PI * 2, ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), hit = new THREE.Vector3();
 const turn = (a) => ((((a + Math.PI) % TAU) + TAU) % TAU) - Math.PI;
 
@@ -9,7 +10,7 @@ export class Controls extends EventTarget {
   constructor(camera, element, terrain) {
     super(); this.camera = camera; this.el = element; this.terrain = terrain; this.site = null; this.still = matchMedia('(prefers-reduced-motion: reduce)').matches; this.map = false; this.offsetX = this.offsetY = 0;
     this.view = { x: 0, z: 0, dist: 900, yaw: 0.6, pitch: 0.7 }; this.goal = { ...this.view }; this.walking = false; this.look = 0; this.lookGoal = 0;
-    this.keys = new Set(); this.touches = new Map(); this.flight = null; this.slide = { x: 0, z: 0 }; this.path = null; this.box = { x0: -2600, x1: 2700, z0: -2400, z1: 2300 };
+    this.keys = new Set(); this.touches = new Map(); this.flight = null; this.slide = { x: 0, z: 0 }; this.path = null; this.box = { ...TOWN };
     const on = (t, f, o) => element.addEventListener(t, f, o);
     on('pointerdown', (e) => this.down(e)); on('pointermove', (e) => this.move(e)); on('pointerup', (e) => this.up(e)); on('pointercancel', (e) => { this.touches.delete(e.pointerId); this.pinch = null; this.grab = null; this.stop(); }); on('lostpointercapture', (e) => this.touches.delete(e.pointerId));
     on('wheel', (e) => { e.preventDefault(); this.wheel(e); }, { passive: false }); on('contextmenu', (e) => e.preventDefault());
@@ -114,6 +115,8 @@ export class Controls extends EventTarget {
   tilt(p, dist, was) { const natural = (d) => lerp(0.2, 0.95, smooth(4.2, 8, Math.log(d))); return clamp(p + (natural(dist) - natural(was)) * 0.9, this.lowest(dist), 1.5); }
   lowest(dist) { return Math.max(0.05, Math.asin(clamp(9 / dist, 0, 0.6))); }
   rotate(yaw, pitch) { this.goal.yaw += yaw; if (this.walking) this.lookGoal = clamp(this.lookGoal - pitch, -1.1, 1.2); else this.goal.pitch = clamp(this.goal.pitch + pitch, this.lowest(this.goal.dist), 1.5); }
+  /** Set how far the view may go. The ride shares the box, so change it in place. */
+  fence(box = TOWN) { Object.assign(this.box, box); this.keep(this.view); this.keep(this.goal); }
   keep(v) { v.x = clamp(v.x, this.box.x0, this.box.x1); v.z = clamp(v.z, this.box.z0, this.box.z1); }
   free(x, z, r = 1.7) { if (!this.site) return true; for (const [a, b] of [[0, 0], [r, 0], [-r, 0], [0, r], [0, -r]]) if (this.site.at(x + a, z + b)) return false; return true; }
   /** Nearest open ground to a point. */

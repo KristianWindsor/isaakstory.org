@@ -4,6 +4,7 @@ WORKDIR /app
 
 COPY website/ website/
 COPY research/sources/dakota/img/eureka-sanborn-fire-insurance-maps-1893-1921/*.jpg research/sources/dakota/img/eureka-sanborn-fire-insurance-maps-1893-1921/
+COPY research/sources/dakota/img/eureka-aerial-photograph-2020/*.jpg research/sources/dakota/img/eureka-aerial-photograph-2020/
 COPY research/sources/dakota/img/eureka-south-dakota-northwestern-miller-1900/*.jpg research/sources/dakota/img/eureka-south-dakota-northwestern-miller-1900/
 COPY research/sources/dakota/img/eureka-views/*.jpg research/sources/dakota/img/eureka-views/
 COPY research/sources/dakota/img/eureka-1887-1937/p022-main-street-west.jpg \

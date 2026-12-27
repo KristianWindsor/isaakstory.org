@@ -1,5 +1,5 @@
 {
-  "about": "The five fire-insurance surveys, in the order the timeline shows them. 'weather' says what the season in the model rests on. Building data is in <year>.json.",
+  "about": "The years on the timeline, in order: five fire-insurance surveys, and the town measured from the air in 2020. 'weather' says what the season in the model rests on. Building data is in <year>.json.",
   "start": 1893,
   "surveys": [
     {
