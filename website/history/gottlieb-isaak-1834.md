@@ -14,7 +14,7 @@ Gottlieb Isaak (1834–1921) was a Black Sea German farmer and merchant who emig
 
 ## Early life
 
-Gottlieb was born on October 24, 1834, in [Kulm](/borders/#1835/kulm), a German colony in Bessarabia. It was then part of the Russian Empire and is now Pidhirne, Ukraine. His parents were Karl Isaak and Louise Struempske.[^birth] He married Louise Schulz on either November 26[^marriage] or December 17, 1854.[^memoir] They had twelve children, two of whom died in Russia.[^obituary]
+Gottlieb was born on October 24, 1834, in [Kulm](/borders/#1835/kulm), a German colony in Bessarabia. It was then part of the Russian Empire and is now Pidhirne, Ukraine. His parents were [Karl Isaak](karl-isaak-1796.md) and [Louise Struempske](louise-struempske-1799.md).[^birth] He married Louise Schulz on either November 26[^marriage] or December 17, 1854.[^memoir] They had twelve children, two of whom died in Russia.[^obituary]
 
 Land was scarce in Kulm. About 1861 the couple moved to [Sofiental](/borders/#1861/sofiental), a village of tenant farmers near Akkerman, where they rented land.[^sofiental] The soil was light and sandy, the harvests were often poor, and they regularly sold horses and cattle to pay the rent.[^memoir]
 
