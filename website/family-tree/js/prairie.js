@@ -163,8 +163,7 @@ export function prairie(renderer,small,changed) {
         grain:{value:noise()}, wind:{value:new Vector2()}, pixel:{value:1},
         blur:{value:0}, cloudy:{value:0}
     };
-    const large=!small && renderer.capabilities.maxTextureSize>=12288;
-    uniforms.clouds={value:picture(large ? 'clouds.webp' : 'clouds-small.webp',()=>{uniforms.cloudy.value=1; changed();})};
+    uniforms.clouds={value:picture(small ? 'clouds-small.webp' : 'clouds.webp',()=>{uniforms.cloudy.value=1; changed();})};
     uniforms.lakes={value:picture('lakes.webp',changed)};
     const material=(vertexShader,fragmentShader,more={})=>new ShaderMaterial({uniforms,
         vertexShader:'varying vec3 world,N;\n'+vertexShader,
@@ -219,14 +218,16 @@ export function prairie(renderer,small,changed) {
             plain=mix(plain,vec3(.640,.400,.215),smoothstep(.52,.74,sweep.a*.6+broad.r*.4)*.55);
             plain=mix(plain,vec3(.430,.500,.175),smoothstep(.0,1.1,hollow+1.5*(sweep.g-.42)+.8*(broad.a-.5))*.72);
             plain*=.82+.30*mid.g+.26*(broad.g-.5)+.40*(mid.b-.5)*(1.-smoothstep(12000.,60000.,d));
-            // Tussocks, drawn out sideways because the eye is low.
-            vec2 across=vec2(dot(p,vec2(viewMatrix[0][0],viewMatrix[2][0])),length(p-cameraPosition.xz));
-            float tussock=texture2D(grain,across*vec2(1./2600.,1./900.)).b*.6+texture2D(grain,across*vec2(1./7800.,1./4200.)+.4).b*.4;
-            plain*=1.+.75*(tussock-.5)*(1.-smoothstep(20000.,90000.,d));
-            color=mix(color,plain,far);
-            // Unrolled by bearing and distance.
+            // From here on some of the ground is unrolled around the trunk, by
+            // bearing and by the logarithm of the distance.
             float turned=atan(p.x,-p.y)*.1591549, t=turned;
             if (fwidth(turned)>.4) t=fract(turned+1.);
+            vec2 around=vec2(t,log(max(r,1.)));
+            // Tussocks, drawn out sideways because the eye is low. Whole repeats
+            // close the circle.
+            float tussock=texture2D(grain,around*vec2(37.,17.)).b*.6+texture2D(grain,around*vec2(13.,5.)+.4).b*.4;
+            plain*=1.+.75*(tussock-.5)*(1.-smoothstep(20000.,90000.,d));
+            color=mix(color,plain,far);
             float water=smoothstep(.35,.6,texture2D(lakes,vec2(t+${(opening/360).toFixed(5)},log(max(r,${shores[0]*meter}.)/${shores[0]*meter}.)/${Math.log(shores[1]/shores[0]).toFixed(5)})).r);
             water*=step(${shores[0]*meter}.,r);
             vec3 n=normalize(N);

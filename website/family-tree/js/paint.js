@@ -1,12 +1,12 @@
 import {clamp, sequence, turn, twigWidth} from './layout.js';
-import {height as ground, horizon, opening, toward} from './place.js';
-import {bottom, top} from './air.js';
+import {height as ground, horizon, toward} from './place.js';
+import {bottom, overhead, top} from './air.js';
 import {sky} from './sky.js';
 
 // Browsers without WebGL 2 still use the same three-dimensional tree and
 // camera, on a simpler painting of the same hill. Approximate the bark with
 // strips, sorting by depth per limb.
-export function paintModel(canvas,model,tones,changed) {
+export function paintModel(canvas,model,tones,small,changed) {
     const ctx=canvas.getContext('2d');
     const group=new Map();
     for (const leaf of model.leaves) {
@@ -20,7 +20,7 @@ export function paintModel(canvas,model,tones,changed) {
     });
     const clouds=new Image();
     clouds.onload=changed;
-    clouds.src=new URL('../img/clouds-small.webp',import.meta.url);
+    clouds.src=new URL(small ? '../img/clouds-small.webp' : '../img/clouds.webp',import.meta.url);
     let ratio=1, stars;
     // The hill doesn't narrow with the crown on a tall screen.
     const place=(lens,{x,y,z})=>lens.project({x:x/lens.radial,y,z:z/lens.radial});
@@ -45,11 +45,10 @@ export function paintModel(canvas,model,tones,changed) {
             ctx.fillStyle=air;
             ctx.fillRect(0,0,width,height);
             // The same sky as in the other renderer, a strip at a time.
-            const k=lens.reach*lens.scale, {naturalWidth:w,naturalHeight:h}=clouds, step=Math.ceil(width/90);
+            const {naturalWidth:w,naturalHeight:h}=clouds, step=Math.ceil(width/90);
             for (let x=0;x<width && clouds.complete && w;x+=step) {
-                const s=(x+step/2-lens.ox)/k, tall=Math.hypot(1,s)*k, above=level-top*tall;
-                const wide=Math.max(1,step/(k*(1+s*s))/turn*w);
-                const at=((opening/360+(Math.atan(s)-lens.yaw)/turn)%1+1)%1, from=Math.min(w-wide,at*w);
+                const sky=overhead(lens,x+step/2), {tall}=sky, above=sky.level-top*tall;
+                const wide=Math.max(1,step*sky.wide*w), from=Math.min(w-wide,sky.at*w);
                 ctx.drawImage(clouds,from,0,wide,h,x,above,step+0.5,(top-bottom)*tall);
                 // Close to the crown the view can reach above the picture.
                 if (above>0) ctx.drawImage(clouds,from,0,wide,2,x,0,step+0.5,above+1);

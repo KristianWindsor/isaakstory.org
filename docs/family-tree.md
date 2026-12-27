@@ -75,7 +75,7 @@ The tree stands on the hill of Zion Lutheran Cemetery outside Eureka, on a late 
 
 | Part | Basis |
 |---|---|
-| Shape of the land, `js/land.js` | Within 700 m, ground points from the [USGS lidar survey](https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/SD_CentralNorth_D22/) of 2022. Beyond that, to 15 km, the USGS 3D Elevation Program at 30 m. Heights and distances are true to scale, apart from the slope described below. |
+| Shape of the land, `js/land.js` | Within 700 m, ground points from the [USGS lidar survey](https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/SD_CentralNorth_D22/) of 2022. Beyond that, to 15 km, the USGS 3D Elevation Program at 30 m. Heights and distances are true to scale, apart from the slope described below. The bank of Tenth Street, 88 to 128 m east of the tree and up to 2 m high, is leveled between the ground on either side. |
 | Lakes, `img/lakes.webp` | Outlines from USGS aerial imagery, unrolled by bearing and distance. Gaps where roads cross the water were closed, and small ponds left out. |
 | Sky, `img/clouds.webp` | Imagined. [paint-sky.html](../scripts/paint-sky.html) renders it from three-dimensional clouds. |
 | Grass, its colors and the tree | Imagined |
@@ -86,7 +86,7 @@ Nothing that people have added is shown: no town, roads, fields, planted trees o
 
 The ground falls away by about 6 m in every 100 on all sides, which the real hill doesn’t. The slope keeps the horizon under the names. Since it is even, the swells keep their shape and nothing is hidden or uncovered by it.
 
-The sky is one picture that goes around once. Each cloud keeps its bearing, so sky and land turn together. The sun stands in the west behind a dark shelf of cloud, at the same bearing and height as the light on the tree.
+The sky is one picture that goes around once. Each cloud keeps its bearing, so sky and land turn together. The sun stands in the west behind a dark shelf of cloud, 13° above the horizon. The light on the tree comes from the same side at the same angle.
 
 To repaint the sky, change the lists of clouds at the top of `scripts/paint-sky.html`. Then run `php -S localhost:8010 -t scripts`, open `http://localhost:8010/paint-sky.html` in a desktop browser, press **Paint the sky** and save the picture. It takes a few seconds on a fast graphics chip. Make both sizes with ImageMagick:
 
@@ -95,7 +95,7 @@ magick clouds.png -strip -quality 80 -define webp:method=6 website/family-tree/i
 magick clouds.png -filter Lanczos -resize 6144x -strip -quality 80 -define webp:method=6 website/family-tree/img/clouds-small.webp
 ```
 
-To rebuild `js/land.js`, measure from the point above on the UTM grid (zone 14N, 451304 E, 5067232 N). `relief` has 360 bearings on each ring in `radii`, clockwise from north, as signed bytes. Each is the change from the ring inside, in steps of 10 cm, or 40 cm from 1,000 m outward. In `lakes.webp` the columns run from north through east and the rows from 60 m to 15 km by the logarithm of the distance.
+To rebuild `js/land.js`, measure from the point above on the UTM grid (zone 14N, 451304 E, 5067232 N). `relief` has 360 bearings on each ring in `radii`, clockwise from north, as signed bytes. Each is the change from the ring inside, in steps of 10 cm, or 40 cm from 1,000 m outward. Level the road’s bank before encoding. In `lakes.webp` the columns run from north through east and the rows from 60 m to 15 km by the logarithm of the distance.
 
 To review the landscape, open the page and use the arrows beside the branch name. While the view turns, the clouds should keep their place above the horizon. Each stop faces a fixed direction:
 

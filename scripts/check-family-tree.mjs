@@ -10,8 +10,8 @@ import {sightlines} from '../website/family-tree/js/sight.js';
 import {specimens} from '../website/family-tree/js/wood.js';
 import {routePoints} from '../website/family-tree/js/trail.js';
 import {nameplates} from '../website/family-tree/js/labels.js';
-import {height, meter, radii, survey, toward} from '../website/family-tree/js/place.js';
-import {bottom, top} from '../website/family-tree/js/air.js';
+import {height, horizon, meter, radii, sun, survey, toward} from '../website/family-tree/js/place.js';
+import {bottom, overhead, top} from '../website/family-tree/js/air.js';
 import {familyCard} from '../website/family-tree/js/card.js';
 import {closeFamily, gather} from '../website/family-tree/js/kin.js';
 
@@ -266,17 +266,20 @@ for (const radial of [0.57,1,1.16]) {
         assert.ok(under(root.points.at(-1))<0,'A root ends in the air');
     }
 }
-// The survey: the hill drops to the lakes in the west and Tenth Street runs on
-// a bank along the east side. The camera circles above all of it.
+// The survey: the hill drops to the lakes in the west. The bank of Tenth Street,
+// 108 m to the east, is leveled. The camera circles above all of it.
 assert.ok(survey(270,1000)<-8 && survey(270,1000)>-16);
-assert.ok(survey(90,108)-survey(90,96)>0.8,'The road bank is missing');
+const ground=(x,y)=>survey((Math.atan2(x,y)*180/Math.PI+360)%360,Math.hypot(x,y));
+for (let y=-300;y<=300;y+=20) {
+    assert.ok(Math.abs(ground(108,y)-(ground(92,y)+ground(124,y))/2)<0.35,'The road bank shows at '+y);
+}
 // Readings from the cemetery dossier's own elevation table and its road to
 // town, in feet. The knoll under the tree is at 1,866.
 for (const [north,west,feet] of [[45.7655,99.6247,1875],[45.7635,99.6247,1867],[45.7610,99.6247,1872],
     [45.7581,99.6266,1853.4],[45.7577,99.6251,1854.7],[45.7573,99.6242,1868.5],[45.7569,99.6260,1865.7],[45.7569,99.6254,1858.8],
     [45.7566,99.6266,1856.9],[45.7562,99.6263,1859.5],[45.7558,99.6266,1866.5],[45.7558,99.6242,1867.3]]) {
     const y=(north-45.75693)*111150, x=(99.62615-west)*77750;
-    const rise=survey((Math.atan2(x,y)*180/Math.PI+360)%360,Math.hypot(x,y));
+    const rise=ground(x,y);
     assert.ok(Math.abs(rise-(feet-1866)*0.3048)<1.2,'Wrong height at '+north+', '+west+': '+rise);
 }
 for (let bearing=0;bearing<360;bearing+=5) {
@@ -295,6 +298,21 @@ for (const name of ['clouds','clouds-small']) {
     const [w,h]=[file.readUInt16LE(26),file.readUInt16LE(28)];
     assert.ok(Math.abs(h/w*turn-(top-bottom))<0.005,name+' has the wrong shape');
 }
+// The sky is fixed to the land. Wherever the view turns or moves, a far point on
+// the land stands under the clouds of its own bearing, and a level horizon meets
+// the bottom of the sky.
+for (const view of [initial,{...initial,zoom:2.4,x:180,y:260},{...initial,stretch:1.2}]) for (let yaw=0;yaw<360;yaw+=7) {
+    const eye=projection({...view,yaw:yaw*Math.PI/180},viewport);
+    for (let side=-24;side<=24;side+=6) {
+        const bearing=((23-yaw+side)%360+360)%360, {x,z}=toward(bearing,3e9), p=eye.project({x,y:-horizon*3e9,z});
+        const sky=overhead(eye,p.x);
+        assert.ok(Math.abs((sky.at*360-bearing+540)%360-180)<1e-3,'The sky slips over the land at '+bearing+'°');
+        assert.ok(Math.abs(sky.level-p.y)<0.05,'The sky leaves the horizon at '+bearing+'°');
+    }
+}
+// The painted sun and the light on the tree agree.
+const painted=readFileSync('scripts/paint-sky.html','utf8').match(/sun=\{bearing:(\d+),height:(\d+)\}/);
+assert.deepEqual(painted?.slice(1).map(Number),[sun.bearing,sun.height],'The painted sun has moved');
 // From every side the horizon lies under the second generation, so the names
 // have the sky behind them.
 for (const radial of [0.57,1]) {

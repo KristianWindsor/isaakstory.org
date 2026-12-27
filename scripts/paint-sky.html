@@ -2,7 +2,6 @@
 <meta charset="utf-8">
 <title>Paint the family tree’s sky</title>
 <p><button>Paint the sky</button> <a download="clouds.png" hidden>Save the picture</a></p>
-<p id="status" hidden></p>
 <canvas></canvas>
 <script type="module">
 // Paints the evening sky behind the family tree. Clouds are volumes: heaps of
@@ -10,8 +9,10 @@
 // through them. Distances are in kilometers. x runs east, y up and z north.
 // docs/family-tree.md tells how to turn the result into the site’s pictures.
 const canvas=document.querySelector('canvas'), gl=canvas.getContext('webgl2',{preserveDrawingBuffer:true,antialias:false});
-gl.getExtension('EXT_color_buffer_float');
-gl.getExtension('OES_texture_float_linear');
+if (!gl?.getExtension('EXT_color_buffer_float') || !gl.getExtension('OES_texture_float_linear')) {
+    document.querySelector('p').textContent='This browser can’t paint the sky. It needs WebGL 2 with floating-point textures.';
+    throw new Error('No WebGL 2 with floating-point textures');
+}
 const top=0.62, bottom=-0.02, span=116, grain=0.24, wide=Math.round(2*span/grain), tall=54, loose=1.4;
 
 // Bearing, distance, radius, height of the top and height of the base.
@@ -54,7 +55,8 @@ function program(fragment) {
     return p;
 }
 
-// Tiling noise in a cube: soft swells in red, then round billows at three sizes.
+// Tiling noise in a cube: soft swells in red, round billows at two sizes in green
+// and blue, and other swells in alpha.
 const size=128, noise=gl.createTexture();
 {
     gl.bindTexture(gl.TEXTURE_3D,noise);

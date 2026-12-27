@@ -2,8 +2,9 @@ import {distance, eyeHeight} from './layout.js';
 import {relief} from './land.js';
 
 // The hill south of Eureka where the tree stands, at its true size and shape and
-// without anything people have added. Plain numbers, shared by both renderers and the tests. docs/family-tree.md
-// tells where they come from. 45 units make a meter.
+// without anything people have added. Plain numbers, shared by both renderers
+// and the tests. docs/family-tree.md tells where they come from. 45 units make
+// a meter.
 export const meter=45;
 const radians=Math.PI/180;
 

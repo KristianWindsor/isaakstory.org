@@ -1,3 +1,4 @@
+import {turn} from './layout.js';
 import {horizon, opening} from './place.js';
 
 // The sky is a painting that goes all the way around, made by
@@ -5,6 +6,14 @@ import {horizon, opening} from './place.js';
 // rows run evenly in the tangent of the height above the horizon.
 export const top=0.62, bottom=-0.02;
 const n=v=>v.toFixed(5);
+
+// The same for a column of the view, `x` pixels across: where it meets the sky
+// in turns from north, the pixel row of the horizon there and how many pixels
+// one unit of tangent takes up.
+export function overhead(lens,x) {
+    const k=lens.reach*lens.scale, s=(x-lens.ox)/k, tall=Math.hypot(1,s)*k;
+    return {at:((opening/360+(Math.atan(s)-lens.yaw)/turn)%1+1)%1, level:lens.oy+horizon*tall, tall, wide:1/(k*(1+s*s))/turn};
+}
 
 // Light and air shared by the prairie and the tree, so that the wood fades into
 // the same sky it stands against. Colors are display values. `night` is 0 for

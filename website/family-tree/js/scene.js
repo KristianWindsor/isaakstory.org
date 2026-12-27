@@ -34,8 +34,9 @@ export function scene(tree, onSelect, onBranch, onTurn) {
     const surfaces=buildSurfaces(model,tree.generations);
     const sight=sightlines(surfaces);
     const tones=new Uint8Array(4*(tree.branches.length+1));
-    const renderer=createModel(wood,surfaces,tones,matchMedia('(max-width: 700px), (pointer: coarse)').matches,()=>request()) ||
-        paintModel(wood,model,tones,()=>request());
+    // The page preloads the sky by the same rule.
+    const small=matchMedia('(max-width: 700px), (pointer: coarse)').matches;
+    const renderer=createModel(wood,surfaces,tones,small,()=>request()) || paintModel(wood,model,tones,small,()=>request());
     const labels = element.querySelector('#labels');
     const key = document.querySelector('.legend');
     const controls = ['.brand','nav','.legend','.controls','#hint','#branchBar'].map(s=>document.querySelector(s));
