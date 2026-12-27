@@ -10,11 +10,12 @@ export const data = (name) => JSON.parse(readFileSync(new URL(`data/${name}.json
 
 /** Calls `use(load)`, where `load(name)` imports one of the scripts in website/eureka/js/, or 'three.js'. */
 export async function withScripts(use) {
-  const copy = mkdtempSync(join(tmpdir(), 'eureka-'));
+  const site = mkdtempSync(join(tmpdir(), 'eureka-')), copy = join(site, 'eureka');
   try {
     cpSync(new URL('js', town), join(copy, 'js'), { recursive: true });
     cpSync(new URL('vendor', town), join(copy, 'vendor'), { recursive: true });
-    writeFileSync(join(copy, 'package.json'), '{ "type": "module" }');
+    cpSync(new URL('../history/links.js', town), join(site, 'history', 'links.js'));
+    writeFileSync(join(site, 'package.json'), '{ "type": "module" }');
     const three = pathToFileURL(join(copy, 'vendor', readdirSync(join(copy, 'vendor')).find((f) => /^three-.*\.js$/.test(f)))).href;
     for (const dir of ['js', 'js/modern']) for (const f of readdirSync(join(copy, dir))) if (f.endsWith('.js')) {
       const path = join(copy, dir, f);
@@ -22,6 +23,6 @@ export async function withScripts(use) {
     }
     await use((name) => import(name === 'three.js' ? three : pathToFileURL(join(copy, 'js', name)).href));
   } finally {
-    rmSync(copy, { recursive: true });
+    rmSync(site, { recursive: true });
   }
 }
