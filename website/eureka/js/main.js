@@ -16,6 +16,7 @@ import { Riding } from './riding.js';
 import { Album, addPhotographers, pickPhoto } from './photographs.js';
 import { Viewfinder, usualLens } from './viewfinder.js';
 import { Tour } from './tour.js';
+import { readAddress } from './address.js';
 
 async function load(name) {
   const r = await fetch('/eureka/data/' + name + '.json');
@@ -160,7 +161,7 @@ async function start() {
   async function visitLink() {
     const link = ++links;
     riding.leave();
-    const [asked, id, photo] = location.hash.slice(1).split('/'), year = asked === '2020' ? 2026 : asked; // the town of 2026 replaced that of 2020
+    const { year, id, photo } = readAddress(location.hash);
     const view = id === 'photo' && views.find(v => v.id === photo);
     if (view) {
       if (!shown) {

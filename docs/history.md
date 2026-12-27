@@ -55,6 +55,7 @@ facts:
 | `borders` | The ID of the place or city on the [border map](borders.md), such as `kulm` or `1835/kulm`. It supplies `kind` too |
 | `novel` | The [chapters](novel.md) that draw on the subject, by filename without the number: `the-hardware-store; the-golden-wedding` |
 | `formerly` | Old slugs that should redirect here |
+| `moved` | Old section anchors that should open a current section: `the-store > storekeeper` |
 
 `tree`, `eureka`, `borders` and `novel` link both ways: from the article to that page, and from the person, building, place or chapter to the article. Each record belongs to one article, except that a chapter can have many. Mention a record from other articles with an ordinary link such as `[the store](/eureka/#1893/store)` or `[Solomon](/family-tree/#person/c220)`.
 
