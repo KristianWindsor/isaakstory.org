@@ -182,6 +182,8 @@ From 1910 Edward Isaak and J. A. Gardner of the telephone company built wireless
 
 - **Trade papers, December 2026.** “Mewing & Isaak” and “David Isaak” searched in the Internet Archive’s full text. The *Iron Age* notice was the only one on this firm.
 - **Directories.** The 1888 Polk gazetteer predates the firm. The 1906–07 edition lists “Isaac David, hardware and grocer”.[^polk] The editions between them are not on the Internet Archive.
+- **A picture of the rival store:** a web search on December 27, 2026 turned up “The Golden Rule Department Store in Eureka, South Dakota” at the [University of Minnesota](https://umedia.lib.umn.edu/item/p16022coll88:940). It hasn’t been opened, because the site refuses scripts. Check its date and rights in a browser.
+- **Museum links:** find where the photographs of the Eureka Pioneer Museum went after its catalog moved to JSTOR.[^photo]
 - **Try next:** letterheads or invoices, the 1902–1916 state gazetteers, Rock Island Plow Company dealer lists, and the *Northwest Blade* for 1935 and 1942.
 
 ## Citations
