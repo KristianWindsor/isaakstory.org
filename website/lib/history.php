@@ -452,11 +452,14 @@ final class ArticleMarkdown extends Parsedown
         $notes = array_filter($this->notes, fn($note) => $note['section'] === $section);
         $html = '<ol class="references" start="' . reset($notes)['number'] . "\">\n";
         foreach ($notes as $id => ['number' => $number, 'uses' => $uses]) {
-            $html .= "<li id=\"ref-$number\">$texts[$id]";
+            // Links that follow a citation, as in "Title, 1914. · [Transcription](…)", are set apart from it
+            $text = preg_replace_callback('~ · (?=.*<a )(?:[^<]|<a [^>]*>[^<]*</a>)+$~s',
+                fn($more) => ' <span class="more">' . str_replace('· ', '·&nbsp;', ltrim($more[0])) . '</span>', $texts[$id]);
+            $html .= "<li id=\"ref-$number\">$text";
             for ($use = 1; $use <= $uses; $use++) {
                 $cite = "cite-$number" . ($use > 1 ? "-$use" : '');
                 $label = "Back to citation $number" . ($uses > 1 ? ", use $use" : '');
-                $html .= " <a class=\"back\" href=\"#$cite\" aria-label=\"$label\">↑" . ($uses > 1 ? $use : '') . '</a>';
+                $html .= ($use === 1 ? '&nbsp;' : ' ') . "<a class=\"back\" href=\"#$cite\" aria-label=\"$label\">↑" . ($uses > 1 ? $use : '') . '</a>';
             }
             $html .= "</li>\n";
         }

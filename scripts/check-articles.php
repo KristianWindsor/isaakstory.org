@@ -5,7 +5,7 @@ require "$site/lib/history.php";
 chdir(dirname(__DIR__));
 
 $problems = [];
-$waiting = []; // Links shown as plain text until their target exists
+$notes = []; // Worth knowing, but no reason to fail
 $claimed = [];
 foreach (array_diff(scandir("$site/history"), ['.', '..', '.DS_Store', 'history.css', 'search.js']) as $file) {
     if (!str_ends_with($file, '.md')) {
@@ -33,7 +33,7 @@ if (array_filter($problems)) {
     exit(1);
 }
 echo count($problems), " encyclopedia articles checked\n";
-echo implode('', array_map(fn($line) => "Note: $line\n", $waiting));
+echo implode('', array_map(fn($line) => "Note: $line\n", $notes));
 
 function articleProblems(array $article): array
 {
@@ -84,13 +84,32 @@ function articleProblems(array $article): array
             continue;
         }
         if (!preg_match('~#person/(.*)$~', $href, $person)) {
-            $GLOBALS['waiting'][] = "$article[slug].md mentions $href, which has no article yet";
+            $GLOBALS['notes'][] = "$article[slug].md mentions $href, which has no article yet";
         } elseif (historyRecord('tree', $person[1])) {
-            $GLOBALS['waiting'][] = "$article[slug].md links to $href, which the family tree can’t open yet";
+            $GLOBALS['notes'][] = "$article[slug].md links to $href, which the family tree can’t open yet";
         } else {
             $problems[] = "Broken link to $href: the family tree has no $person[1]";
         }
     }
+    // Readers should reach the source itself, not only our copy of it or our own reasoning
+    preg_match_all('~^(?:\[\^[\w-]+\]:|\d+\.\s).*~m', $source, $references);
+    foreach ($references[0] as $reference) {
+        preg_match_all('~\]\(\s*([^)\s#]+)~', $reference, $links);
+        $ours = preg_filter('~^' . preg_quote(HISTORY_REPO) . '(?=research/)~', '', array_map(historyLink(...), $links[1]));
+        if (!$ours || count($ours) < count($links[1])) {
+            continue;
+        }
+        $name = "$article[slug].md " . strtok($reference, ': ');
+        if (!preg_grep('~^research/sources/~', $ours)) {
+            $GLOBALS['notes'][] = "$name cites only a dossier: " . basename($ours[0]);
+        }
+        foreach ($ours as $file) {
+            if (preg_match('~\A---\n(?:(?!---\n).*\n)*?(?:source|alternate)_url\w*:\s*(?:[\w-]+:\s*)?"?(https?://[^"\s]+)~', is_file($file) ? file_get_contents($file) : '', $online)) {
+                $GLOBALS['notes'][] = "$name links only to our copy of $file. The original is at $online[1]";
+            }
+        }
+    }
+
     preg_match_all('/<a [^>]*?href="([^"]*)"/', $html, $links);
     foreach (array_unique($links[1]) as $href) {
         if (!linkWorks(html_entity_decode($href), $html)) {

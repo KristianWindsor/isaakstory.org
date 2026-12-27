@@ -14,6 +14,10 @@ related_ids:
   - "eureka-south-dakota"
   - "isaak-homesteads-milltown-township"
   - "sofiental-bessarabia"
+  - "kulm-bessarabia"
+  - "akkerman-bessarabia"
+  - "louise-schulz-isaak-1838"
+  - "sofiental-rent-dispute-1873"
   - "zion-lutheran-church-eureka"
   - "zion-lutheran-cemetery-eureka"
 dates: "1834–1921"
@@ -37,7 +41,7 @@ Gottlieb Isaak was born in Kulm, Bessarabia, on 24 October 1834. As village head
 
 The largest gap is [the move north](#when-did-they-head-north). The evidence favors 1886. The wagon lists first name the Isaaks on the journey **from** Hebron. They leave [Gottlieb’s rail journey](#how-did-they-reach-hebron) in dispute.[^north][^ledger-life][^heinemeyer][^loy] Look first for residence testimony in Yankton homestead file 4056 and the deed for Gottlieb’s part of section 33.[^gottlieb-land][^land-files]
 
-[Chronology](#chronology) · [The ten in America](#the-ten-children-on-the-chart) · [The crossing](../events/bessarabia-to-dakota-1874.md#the-sequence) · [His Eureka lots](../places/eureka-south-dakota.md#where-the-isaaks-lived-and-worked) · [Namesakes](#others-with-this-name) · [Disputed readings](#where-the-sources-disagree) · [Next records](#next-records) · [Source inventory](#source-inventory)
+[Louise’s own dossier](louise-schulz-isaak-1838.md) · [The rent dispute](../events/sofiental-rent-dispute-1873.md) · [Chronology](#chronology) · [The ten in America](#the-ten-children-on-the-chart) · [The crossing](../events/bessarabia-to-dakota-1874.md#the-sequence) · [His Eureka lots](../places/eureka-south-dakota.md#where-the-isaaks-lived-and-worked) · [Namesakes](#others-with-this-name) · [Disputed readings](#where-the-sources-disagree) · [Next records](#next-records) · [Source inventory](#source-inventory)
 
 ## Life
 
@@ -319,7 +323,7 @@ The published index is alphabetical by groom. Sorting the rows for 828-14/84, im
 
 Gottlieb gives **17 December 1854**. The *Ledger* repeats it, possibly from the family. Their fiftieth anniversary celebration in December 1904 and their published thanks show how they marked the marriage. Louise’s obituary gives **1855**, hard to reconcile with both the index and the celebration.[^dedication][^ledger-life][^wedding][^thanks][^louise]
 
-The gap is 21 days. The Julian and Gregorian calendars differed by 12 days in 1854, so conversion alone cannot explain it.[^calendar] Check the headings and both names in entry 80 on p. 591 before assigning one date to a church ceremony and the other to a family celebration. Neither account makes that distinction.[^marriage]
+The gap is 21 days. The Julian and Gregorian calendars differed by 12 days in 1854, so conversion alone cannot explain it.[^calendar] Kulm couples are said to have visited the pastor and had their banns read from three weeks before the wedding. That would produce the same gap. See [two wedding dates](louise-schulz-isaak-1838.md#two-wedding-dates). Check the headings and both names in entry 80 on p. 591 before assigning one date to a church ceremony and the other to a family celebration. Neither account makes that distinction.[^marriage]
 
 ### When was Louise born?
 
@@ -327,7 +331,7 @@ Gottlieb gives **12 March 1837**. The 1900 census looks like **April 1838**, and
 
 A candidate worth testing is the Louise born on 25 February 1838 to Johann Schulz and Christina Winter. The Kulm index also gives a Wilhelm born to Johann and Christine Winter in 1834.[^winter][^wilhelm] On the *Mosel*, Wilhelm Schulz, 44, traveled in a group that included an elderly Johann and Christine Schulz. The 1880 census puts William Schultz’s family next to the Isaaks, with an elderly father and mother appearing over the page. David’s obituary mentions grandparents, but no record here calls these two Louise’s parents.[^companions][^census][^elders][^david-life]
 
-Another Louise, born in 1837 to Gottlieb Schulz and Susanne Hoenke, appears to have died in 1842. A second death the following day fits her older sister Caroline just as closely. Both entries name the father and omit the mother.[^hoenke][^child-death] This strengthens the case for [Johann Schulz and Christina Winter](../events/bessarabia-to-dakota-1874.md#were-the-elder-schulzes-louises-parents). The 1880 census complicates that reading. It gives Russia for Louisa’s parents and Poland for William’s. The marriage entry or a family register could settle the question.[^census][^elders][^winter][^marriage]
+Another Louise, born in 1837 to Gottlieb Schulz and Susanne Hoenke, appears to have died in 1842. A second death the following day fits her older sister Caroline just as closely. Both entries name the father and omit the mother.[^hoenke][^child-death] This strengthens the case for [Johann Schulz and Christina Winter](../events/bessarabia-to-dakota-1874.md#were-the-elder-schulzes-louises-parents). The 1880 census complicates that reading. It gives Russia for Louisa’s parents and Poland for William’s. The marriage entry or a family register could settle the question.[^census][^elders][^winter][^marriage] Louise’s [brothers and sisters](louise-schulz-isaak-1838.md#brothers-and-sisters), several of them on the same ship, add to the case.
 
 ### When were they in Sofiental?
 
@@ -648,7 +652,7 @@ Ranked by what each group resolves for this family. Follow the notes for the loc
 [^rundschau]: Edward Bischoff, [*Eureka Rundschau* letter index](https://www.grhs.org/Documents/Uploads/eureka-idx.html), “Isaak, Gotllieb,” issue indexed 5 February 1921, vol. 6, no. 295, p. 4, GRHS film 13223. [North Dakota film list](https://www.history.nd.gov/archives/mnsdpapers/mcpherson_sd.html), Eureka, roll 13223. Index and holdings only.
 [^wpa]: South Dakota, [Cemetery Record Search](https://apps.sd.gov/DT58Cemetery/), city and county searches, WPA project coverage note.
 [^registers]: FamilySearch, [*Russia, Lutheran Church Book Duplicates, 1833–1885*](https://www.familysearch.org/en/search/collection/1469151), collection 1469151, description and image browse, free account. For the wedding try Bessarabia, Akkerman, Tarutino (Wittenberg), volume 828-14/84. Check 1855 as well as 1854 in the viewer because the indexed page spans the year boundary. The [local marriage table](../../sources/bessarabia/kulm-parish-records-1824-1885.md#marriages) stops in 1832.
-[^marriage]: BSGR, [*185x Tarutino Parish Marriages*, p. 10 of 27](https://blackseagr.org/pdfs/st-petes/tarutino-marr-185x.pdf#page=10), 828-14/84, image 41, no. 80, church book p. 591. The “Marriage Information” columns read 26-Nov, 1854, Tarutino parish. Compare Hirschkorn–Naber, no. 81, dated the same day on the same manuscript page. Page 591 also contains January 1855 entries. The calendar is unspecified. The adjacent entries are scattered through the index under Hirschkorn, Vietz, Wendland, Dittus, Fink, Baumann and Straub. Match the volume, image and page before sorting.
+[^marriage]: BSGR, [*185x Tarutino Parish Marriages*, p. 10 of 27](https://blackseagr.org/pdfs/st-petes/tarutino-marr-185x.pdf#page=10), 828-14/84, image 41, no. 80, church book p. 591. The “Marriage Information” columns read 26-Nov, 1854, Tarutino parish. Compare Hirschkorn–Naber, no. 81, dated the same day on the same manuscript page. Page 591 also contains January 1855 entries. The calendar is unspecified. The adjacent entries are scattered through the index under Hirschkorn, Vietz, Wendland, Dittus, Fink, Baumann and Straub. Match the volume, image and page before sorting. R. Drefs’s [index of the same registers](https://www.odessa3.org/collections/stpete/bess/link/bess185m.txt), film 1884075, item 1, agrees on the date, page and entry number. It opens without the BSGR site’s bot check.
 [^calendar]: C. T. Evans, [“Notes on the Russian Calendar”](https://novaonline.nvcc.edu/eli/evans/his241/Notes/Calendar.html), Northern Virginia Community College, paragraph beginning “So, roughly speaking,” nineteenth-century difference.
 [^boy]: 1880 census, ED 93, [p. 27, lines 25–34](../../sources/dakota/1880-census-armstrong-county-ed-93.md#page-no-27), [image 763](https://archive.org/details/10thcensus0112unit/page/n763/mode/1up), dwelling 198, family 224.
 [^boy-family]: [“August Isaak Sr. & Christina Ziegler”](https://ndgenweb.com/mercer/Isaak/AugustIsaakSrhistory.htm), NDGenWeb, children’s list, Gottlieb between August Jr. and William. The dates are from the family list. The census supports the identification through the parents and sequence of children.

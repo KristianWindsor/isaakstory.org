@@ -13,6 +13,7 @@ related_ids:
   - "gottlieb-isaak-1834"
   - "bessarabia-to-dakota-1874"
   - "saxon-marches-through-pabianice-1812"
+  - "kulm-bessarabia"
 dates: "12 August 1796 (preferred) – 25 August 1853"
 places:
   - "Brandenburg (uncertain)"

@@ -11,7 +11,7 @@ facts:
 ---
 # Zion Lutheran Church
 
-Zion Lutheran Church in [Eureka, South Dakota](eureka-south-dakota.md), was founded in 1889 by Germans from Russia. [David Isaak](david-isaak-1860.md) helped raise the money for its first building, where his parents, [Gottlieb](gottlieb-isaak-1834.md) and Louise, celebrated their golden wedding in 1904. The present brick church opened in 1926.
+Zion Lutheran Church in [Eureka, South Dakota](eureka-south-dakota.md), was founded in 1889 by Germans from Russia. [David Isaak](david-isaak-1860.md) helped raise the money for its first building, where his parents, [Gottlieb](gottlieb-isaak-1834.md) and [Louise](louise-schulz-isaak-1838.md), celebrated their golden wedding in 1904. The present brick church opened in 1926.
 
 ## Founding
 
@@ -25,7 +25,7 @@ By the end of 1892 Zimmermann was serving eight congregations spread across the 
 
 ![A crowd in dark coats and hats stands around a small white church with an open belfry and a pointed spire](../img/photos/1890s-zion-lutheran-church-eureka.jpg)
 
-*The first church, before the wings were added in 1907. [Eureka 1887–1937](../../research/sources/dakota/eureka-1887-1937.md), p. 195.*
+*The first church, before the wings were added in 1907. [Eureka 1887–1937](../../research/sources/dakota/eureka-1887-1937.md#evangelical-lutheran-zion-church), p. 195.*
 
 On August 23, 1891, the congregation chose seven men to collect money for a building. David Isaak was one of them. By February they had $774.91, and the church was dedicated on June 26, 1892.[^1937]
 
@@ -53,7 +53,7 @@ During the First World War officials padlocked Eureka’s churches for a time, a
 
 ![A brick church with a tall central tower, a pointed spire and pointed windows](../img/photos/1926-zion-lutheran-church-eureka.jpg)
 
-*The present church. [Eureka 1887–1937](../../research/sources/dakota/eureka-1887-1937.md), p. 196.*
+*The present church. [Eureka 1887–1937](../../research/sources/dakota/eureka-1887-1937.md#evangelical-lutheran-zion-church), p. 196.*
 
 In 1920 a plan for a larger wooden church won sixty votes to thirty-two, two short of the required two-thirds. The congregation finally chose brick in 1925. The last service in the old church was held on March 7, 1926, and the building was sold for $600.[^1937][^1964]
 
@@ -63,22 +63,22 @@ The country congregations of Friedens and Neudorf joined Zion in 1947, and a par
 
 ## References
 
-[^train]: *Eureka 1887–1937*, [“History of the City of Eureka.”](../../research/sources/dakota/eureka-1887-1937.md#history-of-the-city-of-eureka)
-[^1964]: [*History of Zion American Lutheran Church*](https://www.odessa3.org/collections/churches/link/zionhist.txt), 1964. The [research dossier](../../research/dossiers/places/zion-lutheran-church-eureka.md#where-the-histories-disagree) compares the church’s histories.
-[^1937]: A. W. Schumacher, [“Evangelical Lutheran Zion Church,”](../../research/sources/dakota/eureka-1887-1937.md#evangelical-lutheran-zion-church) *Eureka 1887–1937*, pp. 193–196.
-[^schamber]: Such as Philip Schamber, who came that September. See [“Philip Schamber,”](../../research/sources/dakota/eureka-1887-1937.md#philip-schamber) *Eureka 1887–1937*, pp. 151–152.
-[^harr]: [“Johann J. Harr,”](../../research/sources/dakota/eureka-1887-1937.md#johann-j-harr) *Eureka 1887–1937*, p. 97.
-[^maps]: [Fire insurance maps of Eureka](../../research/sources/dakota/eureka-sanborn-fire-insurance-maps-1893-1921.md), 1898, 1904 and 1913, 201 Main Street.
-[^reinhardt]: Henry Reinhardt, [“Reminiscences,”](../../research/sources/dakota/eureka-1887-1937.md#reminiscences) *Eureka 1887–1937*, p. 249.
-[^klein]: [“Johannes Klein,”](../../research/sources/dakota/eureka-1887-1937.md#johannes-klein) *Eureka 1887–1937*, p. 162.
-[^memoir]: Gottlieb Isaak, [autobiography](../../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md), 1914.
+[^train]: “History of the City of Eureka,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt). · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#history-of-the-city-of-eureka)
+[^1964]: [*History of Zion American Lutheran Church*](https://www.odessa3.org/collections/churches/link/zionhist.txt), 1964. · [Research notes](../../research/dossiers/places/zion-lutheran-church-eureka.md#where-the-histories-disagree)
+[^1937]: A. W. Schumacher, “Evangelical Lutheran Zion Church,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), pp. 193–196. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#evangelical-lutheran-zion-church)
+[^schamber]: Such as Philip Schamber, who came that September. “Philip Schamber,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), pp. 151–152. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#philip-schamber)
+[^harr]: “Johann J. Harr,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 97. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#johann-j-harr)
+[^maps]: Sanborn maps of [1898](https://www.loc.gov/resource/g4184em.g082301898/?sp=2), [1904](https://www.loc.gov/resource/g4184em.g082301904/?sp=2) and [1913](https://www.loc.gov/resource/g4184em.g082301913/?sp=3), 201 Main. · [Archived copies](../../research/sources/dakota/eureka-sanborn-fire-insurance-maps-1893-1921.md)
+[^reinhardt]: Henry Reinhardt, “Reminiscences,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 249. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#reminiscences)
+[^klein]: “Johannes Klein,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 162. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#johannes-klein)
+[^memoir]: [Autobiography of Gottlieb Isaak](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 1914, translated by Otto Wenzel, 1977. · [Archived copy](../../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)
 [^english]: [“Mr. and Mrs. Gottlieb Isaak Married Fifty Years,”](https://www.loc.gov/resource/sn99062853/1904-12-23/ed-1/?sp=1) *Eureka Post*, December 23, 1904, p. 1.
-[^german]: [“The First Golden Wedding in Eureka,”](../../research/sources/dakota/gottlieb-isaak-golden-wedding-1904.md) *Die Eureka Post*, December 21, 1904.
+[^german]: [“Die erste goldene Hochzeit in Eureka”](https://www.loc.gov/resource/sn99062854/1904-12-21/ed-1/?sp=5&r=0.284,0.116,0.234,0.153,0) (“The First Golden Wedding in Eureka”), *Die Eureka Post*, December 21, 1904, p. 5. · [English translation](../../research/sources/dakota/gottlieb-isaak-golden-wedding-1904.md)
 [^hilda]: [Index of Eureka Lutheran births](https://odessa3.org/collections/churches/link/eurekab.txt), no. 1021, Hilda Ottilie Liedle. Her mother, Paulina Isaak, was a daughter of Gottlieb’s son Jacob.
-[^louise]: [Obituary of Louise Isaak](../../research/sources/dakota/louise-schulz-isaak-1838-1905-obituary.md), *Die Eureka Post*, May 3, 1905.
+[^louise]: [“Gestorben,”](https://www.loc.gov/resource/sn99062854/1905-05-03/ed-1/?sp=4&st=image&r=0.445,0.111,0.254,0.166,0) obituary of Louise Isaak, *Die Eureka Post*, May 3, 1905, p. 4. · [English translation](../../research/sources/dakota/louise-schulz-isaak-1838-1905-obituary.md)
 [^war]: Anthony H. Richter, [“A Heritage of Faith,”](https://www.sdhspress.com/journal/south-dakota-history-21-2/a-heritage-of-faith-religion-and-the-german-settlers-of-south-dakota/vol-21-no-2-a-heritage-of-faith.pdf) *South Dakota History* 21, no. 2 (1991).
-[^david]: [Life of David Isaak](../../research/sources/dakota/david-isaak-1860-1917-obituary.md), read at his funeral on December 23, 1917.
+[^david]: [Life of David Isaak](https://www.ancestry.com/search/collections/62188/records/4999509) (subscription required), read at his funeral on December 23, 1917. · [Transcription](../../research/sources/dakota/david-isaak-1860-1917-obituary.md)
 [^1987]: [Eureka centennial book](https://www.odessa3.org/collections/towns/link/eureka87.txt), 1987, “Zion American Lutheran Church.”
 [^architects]: For the firm, see [Buechner & Orth](https://en.wikipedia.org/wiki/Buechner_%26_Orth) on Wikipedia. The 1964 history gives the seating.
-[^straub]: *Eureka 1887–1937*, sketch of Henry Straub, paragraph beginning “In 1892.”
-[^aid]: [“Evangelical Lutheran Zion Church Ladies Aid,”](../../research/sources/dakota/eureka-1887-1937.md#evangelical-lutheran-zion-church-ladies-aid) *Eureka 1887–1937*, pp. 197–198.
+[^straub]: “Henry Straub and Family,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), paragraph beginning “In 1892.” · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#henry-straub-and-family)
+[^aid]: “The Evangelical Lutheran Zion Church Ladies Aid,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), pp. 197–198. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#evangelical-lutheran-zion-church-ladies-aid)

@@ -25,7 +25,7 @@ A diphtheria epidemic struck the district a few years afterward. Pastor [Heinric
 
 ## The Isaak family
 
-David and Hanna lost their daughter Anna Rosette, aged three, in July 1900.[^deaths] David’s mother, Louise, was buried on May 3, 1905, after a service led by Reinhardt.[^louise] Her granddaughter Anna Netzer, aged ten, followed six weeks later.[^anna]
+David and Hanna lost their daughter Anna Rosette, aged three, in July 1900.[^deaths] David’s mother, [Louise](louise-schulz-isaak-1838.md), was buried on May 3, 1905, after a service led by Reinhardt.[^louise] Her granddaughter Anna Netzer, aged ten, followed six weeks later.[^anna]
 
 David died in December 1917.[^david] Gottlieb spent his last years in Tripp, and after his death in January 1921 his body was brought back to Eureka.[^gottlieb] Hanna was buried in the cemetery in 1944.[^hanna] David’s brother Solomon and Solomon’s wife, Maria, lie there too, with their sons Walter, Theodore and Dr. Richard Henry Isaak.[^solomon]
 
@@ -39,19 +39,19 @@ Eureka City Cemetery, about half a mile to the northwest, is separate.
 
 ## References
 
-[^1937]: A. W. Schumacher, [“Evangelical Lutheran Zion Church,”](../../research/sources/dakota/eureka-1887-1937.md#evangelical-lutheran-zion-church) *Eureka 1887–1937*, p. 194.
-[^pfeffer]: [“Charles Pfeffer,”](../../research/sources/dakota/eureka-1887-1937.md#charles-pfeffer) *Eureka 1887–1937*.
-[^map]: The [research dossier](../../research/dossiers/places/zion-lutheran-cemetery-eureka.md#the-road) covers the road, survey and maps.
+[^1937]: A. W. Schumacher, “Evangelical Lutheran Zion Church,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 194. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#evangelical-lutheran-zion-church)
+[^pfeffer]: “Charles Pfeffer,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), pp. 113–114. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#charles-pfeffer)
+[^map]: U.S. Geological Survey, Eureka West and Eureka East maps, 1978, in [topoView](https://ngmdb.usgs.gov/topoview/viewer/), and U.S. Census Bureau [road map](https://tigerweb.geo.census.gov/tigerweb/). · [Research notes](../../research/dossiers/places/zion-lutheran-cemetery-eureka.md#the-road)
 [^deaths]: [Index of Eureka Lutheran deaths](https://odessa3.org/collections/churches/link/eurekad.txt), nos. 74 and 169.
-[^reinhardt]: Henry Reinhardt, [“Reminiscences,”](../../research/sources/dakota/eureka-1887-1937.md#reminiscences) *Eureka 1887–1937*, p. 251.
-[^louise]: [Obituary of Louise Isaak](../../research/sources/dakota/louise-schulz-isaak-1838-1905-obituary.md), *Die Eureka Post*, May 3, 1905. The [dossier](../../research/dossiers/places/zion-lutheran-cemetery-eureka.md#the-isaaks-and-their-relatives) gives the evidence for each family grave.
+[^reinhardt]: Henry Reinhardt, “Reminiscences,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 251. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#reminiscences)
+[^louise]: [“Gestorben,”](https://www.loc.gov/resource/sn99062854/1905-05-03/ed-1/?sp=4&st=image&r=0.445,0.111,0.254,0.166,0) obituary of Louise Isaak, *Die Eureka Post*, May 3, 1905, p. 4, and [index of Eureka Lutheran deaths](https://odessa3.org/collections/churches/link/eurekad.txt), no. 219. · [English translation](../../research/sources/dakota/louise-schulz-isaak-1838-1905-obituary.md) · [Research notes](../../research/dossiers/places/zion-lutheran-cemetery-eureka.md#the-isaaks-and-their-relatives)
 [^anna]: [“Died,”](https://www.loc.gov/resource/sn99062853/1905-06-16/ed-1/?sp=1) *Eureka Post*, June 16, 1905, p. 1.
-[^david]: [Life of David Isaak](../../research/sources/dakota/david-isaak-1860-1917-obituary.md), read at his funeral. His [memorial](https://www.findagrave.com/memorial/75650440/david-isaak) is on Find a Grave.
+[^david]: [Life of David Isaak](https://www.ancestry.com/search/collections/62188/records/4999509) (subscription required), read at his funeral, and his [memorial](https://www.findagrave.com/memorial/75650440/david-isaak) on Find a Grave. · [Transcription](../../research/sources/dakota/david-isaak-1860-1917-obituary.md)
 [^gottlieb]: [Obituary of Gottlieb Isaak](../../research/sources/dakota/gottlieb-isaak-1834-1921-obituary.md), *Tripp Ledger*, January 27, 1921.
-[^hanna]: [“Eureka Woman Dies,”](../../research/sources/dakota/hanna-hetzler-isaak-1861-1944-obituary.md) *Sioux City Journal*, February 13, 1944.
-[^solomon]: The [dossier on Solomon Isaak](../../research/dossiers/people/solomon-isaak-1865.md#where-were-they-buried) covers this household.
-[^hepperle]: [“Fred Hepperle,”](../../research/sources/dakota/eureka-1887-1937.md#fred-hepperle) *Eureka 1887–1937*.
+[^hanna]: [“Eureka Woman Dies,”](https://www.newspapers.com/article/the-sioux-city-journal-obituary-for-hann/115555953/) *Sioux City Journal*, February 13, 1944, p. 23. · [Transcription](../../research/sources/dakota/hanna-hetzler-isaak-1861-1944-obituary.md)
+[^solomon]: [Matilda Isaak Mertz](https://peoplelegacy.com/matilda_isaak_mertz-2S5v7i) on PeopleLegacy, which lists her parents’ and brothers’ graves, and [Walter Isaak](https://www.findagrave.com/memorial/129184266/walter-isaak) on Find a Grave. · [Research notes](../../research/dossiers/people/solomon-isaak-1865.md#where-were-they-buried)
+[^hepperle]: “Fred Hepperle,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt). · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#fred-hepperle)
 [^harr]: [Johann Jacob Harr](https://www.findagrave.com/memorial/97863316/johann-jacob-harr) on Find a Grave.
-[^legion]: [“American Legion Auxiliary,”](../../research/sources/dakota/eureka-1887-1937.md#american-legion-auxiliary) *Eureka 1887–1937*.
+[^legion]: “American Legion Auxiliary,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 209. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#american-legion-auxiliary)
 [^1964]: [*History of Zion American Lutheran Church*](https://www.odessa3.org/collections/churches/link/zionhist.txt), 1964.
 [^today]: [Find a Grave](https://www.findagrave.com/cemetery/97840/zion-lutheran-cemetery) for the number of graves, and [photographs of the entrance](https://sdgenweb.atwebpages.com/mcpherson/Cemetery_Photos/zion_lutheran_cemetery.html) from McPherson County SDGenWeb.
