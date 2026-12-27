@@ -300,7 +300,8 @@ for (const name of ['clouds','clouds-small']) {
 }
 // The sky is fixed to the land. Wherever the view turns or moves, a far point on
 // the land stands under the clouds of its own bearing, and a level horizon meets
-// the bottom of the sky.
+// the bottom of the sky. This covers the Canvas fallback. `aloft`, the shader's
+// version of the same sum, has to be changed along with it.
 for (const view of [initial,{...initial,zoom:2.4,x:180,y:260},{...initial,stretch:1.2}]) for (let yaw=0;yaw<360;yaw+=7) {
     const eye=projection({...view,yaw:yaw*Math.PI/180},viewport);
     for (let side=-24;side<=24;side+=6) {

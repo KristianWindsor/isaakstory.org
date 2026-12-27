@@ -48,7 +48,7 @@ export function paintModel(canvas,model,tones,small,changed) {
             const {naturalWidth:w,naturalHeight:h}=clouds, step=Math.ceil(width/90);
             for (let x=0;x<width && clouds.complete && w;x+=step) {
                 const sky=overhead(lens,x+step/2), {tall}=sky, above=sky.level-top*tall;
-                const wide=Math.max(1,step*sky.wide*w), from=Math.min(w-wide,sky.at*w);
+                const wide=Math.max(1,step*sky.wide*w), from=clamp(sky.at*w-wide/2,0,w-wide);
                 ctx.drawImage(clouds,from,0,wide,h,x,above,step+0.5,(top-bottom)*tall);
                 // Close to the crown the view can reach above the picture.
                 if (above>0) ctx.drawImage(clouds,from,0,wide,2,x,0,step+0.5,above+1);
