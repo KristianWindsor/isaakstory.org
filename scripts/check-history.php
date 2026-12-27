@@ -264,6 +264,13 @@ foreach (['The family tree has no c999', 'eureka: store already belongs to', 'Re
     check(str_contains(problems(), $problem), "scripts/check-articles.php should report: $problem");
 }
 
+// References that never reach the source itself get a note
+article('example.md', "# Example\n\nOpen.[^copy][^both][^offline][^why]\n\n[^copy]: [Life](../../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)\n"
+    . "[^both]: [Life](https://example.com/life) ([our copy](../../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md))\n"
+    . "[^offline]: [Obituary](../../research/sources/dakota/gottlieb-isaak-1834-1921-obituary.md)\n[^why]: [Dossier](../../research/templates/dossier-example.md)\n");
+preg_match_all('/^Note: example\.md (\S+) (?:links only to our copy .* is at https:|cites only a dossier)/m', (string) shell_exec('php scripts/check-articles.php ' . escapeshellarg($site)), $notes);
+check($notes[1] === ['[^copy]', '[^why]'], 'scripts/check-articles.php should note references without a link to the source');
+
 // A record on the family tree supplies dates and names. Its link waits until the tree can open a person.
 article('example.md', "---\ntree: c207\nborders: kulm\n---\n# Example\n\nSee [the tree](/family-tree/#person/c207).\n");
 $index = json_decode(page('/history/index.json'), true);
