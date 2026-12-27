@@ -6,6 +6,7 @@ const panel = $('panel'), content = $('content');
 const compact = matchMedia('(max-width: 700px)');
 let tree, view, first, current, lastGeneration, history = [], rotating = false;
 let sectionView, sectorView;
+const articles = fetch('/history/index.json').then(r=>r.ok ? r.json() : {}).catch(()=>({}));
 
 function onTurn(sector,scope) {
     if (sectionView===scope && sectorView===sector) return;
@@ -60,7 +61,19 @@ function link(text,url) {
     return a;
 }
 
+// Keeps the address on the open person. This file has its own history, so name the browser's.
+function remember(p) {
+    window.history.replaceState(null,'',p ? '#person/'+p.id : location.pathname+location.search);
+}
+// /family-tree/#person/c207 opens David
+function follow() {
+    const [,id] = location.hash.match(/^#person\/([\w-]+)$/) || [];
+    const person = tree.people.find(p=>p.id===id);
+    if (person) navigate({type:'person',p:person});
+}
+
 function openPanel(title) {
+    remember();
     $('generations').open = false;
     panel.hidden = false;
     document.body.classList.add('open');
@@ -72,6 +85,7 @@ function openPanel(title) {
     view.redraw();
 }
 function close() {
+    remember();
     panel.hidden = true;
     document.body.classList.remove('open');
     first = current = null;
@@ -177,6 +191,7 @@ const photos = {
 
 function profile(p) {
     openPanel('Generation '+p.generation+'  ·  '+p.id.toUpperCase());
+    remember(p);
     if (p.generation>lastGeneration) showThrough(p.generation);
     view.focusOn(p);
     if (p.photo) {
@@ -190,6 +205,15 @@ function profile(p) {
         content.append(a,node('small',desc+' Open photograph ↗','caption'));
     }
     content.append(node('h2',p.name,'person'));
+    const article = node('div');
+    content.append(article);
+    articles.then(all=>{
+        const [slug,{title}={}] = Object.entries(all).find(([,a])=>a.tree===p.id) || [];
+        if (!slug) return;
+        const a = node('a','Read the article on '+title);
+        a.href = '/history/'+slug;
+        article.append(a);
+    });
     if (p!==tree.root) {
         content.append(button('Focus on this branch',()=>isolate(p),'branchAction'));
     }
@@ -344,6 +368,7 @@ function start(data) {
     $('generations').ontoggle = ()=>view.redraw();
     showThrough(tree.generations);
     setRotate(true);
+    follow();
 }
 
 try {
@@ -383,6 +408,7 @@ $('out').onclick = ()=>view.zoom(1/1.45);
 $('rotate').onclick = ()=>setRotate(true);
 $('pan').onclick = ()=>setRotate(false);
 $('reset').onclick = reset;
+addEventListener('hashchange',follow);
 compact.addEventListener('change',()=>setRotate(rotating));
 document.addEventListener('pointerdown',e=>{
     if (!e.target.closest('#generations')) $('generations').open = false;

@@ -51,7 +51,7 @@ facts:
 
 `tree`, `eureka` and `borders` also add a link to that page. Each record belongs to one article. Mention it from others with an ordinary link such as `[the store](/eureka/#1893/store)`.
 
-Links to a person, `/family-tree/#person/c207`, stay hidden until the tree can open them.
+Link to a person on the tree with `/family-tree/#person/c207`. In return, the person’s panel on the tree and the place’s panel on the border map link to the article.
 
 ## Slugs and namesakes
 
