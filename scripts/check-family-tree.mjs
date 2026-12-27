@@ -2,14 +2,16 @@ import {readFileSync} from 'node:fs';
 import {strict as assert} from 'node:assert';
 import {familyTree, connection, eldest, household, rootPath, kinship, searchFamily, years} from '../website/family-tree/js/family.js';
 import {Ray, Vector3} from '../website/eureka/vendor/three-0.188.0.min.js';
-import {initial, layout, levelHeight, projection, reachAt, turn, twigWidth, angleDelta, facing} from '../website/family-tree/js/layout.js';
+import {distance, initial, layout, levelHeight, projection, reachAt, turn, twigWidth, angleDelta, facing} from '../website/family-tree/js/layout.js';
 import {approach, closest, flight, hub, orbit, place, refocus} from '../website/family-tree/js/camera.js';
 import {allowedView, bearing, branchDepth, exposure, familyBranch, frame} from '../website/family-tree/js/branches.js';
-import {buildSurfaces} from '../website/family-tree/js/mesh.js';
+import {buildSurfaces, pacer} from '../website/family-tree/js/mesh.js';
 import {sightlines} from '../website/family-tree/js/sight.js';
 import {specimens} from '../website/family-tree/js/wood.js';
 import {routePoints} from '../website/family-tree/js/trail.js';
 import {nameplates} from '../website/family-tree/js/labels.js';
+import {height, horizon, meter, radii, sun, survey, toward} from '../website/family-tree/js/place.js';
+import {bottom, overhead, top} from '../website/family-tree/js/air.js';
 import {familyCard} from '../website/family-tree/js/card.js';
 import {closeFamily, gather} from '../website/family-tree/js/kin.js';
 
@@ -254,6 +256,92 @@ for (const radial of [0.57,1,1.16]) {
     const far=front.project({x:0,y:700,z:-500});
     assert.ok(close.perspective>far.perspective && close.y<far.y);
 }
+// The hill. Roots reach the ground however narrow the crown is drawn.
+const roots=model.wood.filter(p=>!p.owner && !p.trunk && p.points.at(-1).y<100);
+assert.ok(roots.length>4);
+for (const radial of [0.57,1,1.16]) {
+    const under=p=>p.y-height(p.x*radial,p.z*radial);
+    assert.ok(bole.points.some(p=>under(p)<0),'The trunk should start below the grass');
+    for (const root of roots) {
+        assert.ok(under(root.points.at(-1))<0,'A root ends in the air');
+    }
+}
+// The survey: the hill drops to the lakes in the west. The bank of Tenth Street,
+// 108 m to the east, is leveled. The camera circles above all of it.
+assert.ok(survey(270,1000)<-8 && survey(270,1000)>-16);
+const ground=(x,y)=>survey((Math.atan2(x,y)*180/Math.PI+360)%360,Math.hypot(x,y));
+for (let y=-300;y<=300;y+=20) {
+    assert.ok(Math.abs(ground(108,y)-(ground(92,y)+ground(124,y))/2)<0.35,'The road bank shows at '+y);
+}
+// Readings from the cemetery dossier's own elevation table and its road to
+// town, in feet. The knoll under the tree is at 1,866.
+for (const [north,west,feet] of [[45.7655,99.6247,1875],[45.7635,99.6247,1867],[45.7610,99.6247,1872],
+    [45.7581,99.6266,1853.4],[45.7577,99.6251,1854.7],[45.7573,99.6242,1868.5],[45.7569,99.6260,1865.7],[45.7569,99.6254,1858.8],
+    [45.7566,99.6266,1856.9],[45.7562,99.6263,1859.5],[45.7558,99.6266,1866.5],[45.7558,99.6242,1867.3]]) {
+    const y=(north-45.75693)*111150, x=(99.62615-west)*77750;
+    const rise=ground(x,y);
+    assert.ok(Math.abs(rise-(feet-1866)*0.3048)<1.2,'Wrong height at '+north+', '+west+': '+rise);
+}
+for (let bearing=0;bearing<360;bearing+=5) {
+    const {x,z}=toward(bearing,distance);
+    assert.ok(height(x,z)<260,'The hill reaches the camera');
+    for (const r of radii.slice(1)) {
+        const here=survey(bearing,r);
+        for (const near of [survey(bearing+359.99,r),survey(bearing,r*0.9999),survey(bearing,r*1.0001)]) {
+            assert.ok(Math.abs(here-near)<0.2 && Math.abs(here)<60,'A gap in the survey');
+        }
+    }
+}
+// Match the light to the measured center of the disk in each panorama,
+// within one texel. Check the vertical field against the shader as well.
+for (const [name,x,y] of [['clouds',9745,753],['clouds-small',5684,439]]) {
+    const file=readFileSync('website/family-tree/img/'+name+'.webp');
+    const [w,h]=[file.readUInt16LE(26),file.readUInt16LE(28)];
+    assert.ok(Math.abs(h/w*turn-(top-bottom))<0.005,name+' has the wrong shape');
+    assert.ok(Math.abs(sun.bearing/360*w-.5-x)<1,name+' has the wrong sun bearing');
+    assert.ok(Math.abs((top-Math.tan(sun.height*turn/360))/(top-bottom)*h-.5-y)<1,name+' has the wrong sun height');
+}
+// The sky is fixed to the land. Wherever the view turns or moves, a far point on
+// the land stands under the clouds of its own bearing, and a level horizon meets
+// the bottom of the sky. This covers the Canvas fallback. `aloft`, the shader's
+// version of the same sum, has to be changed along with it.
+for (const view of [initial,{...initial,zoom:2.4,x:180,y:260},{...initial,stretch:1.2}]) for (let yaw=0;yaw<360;yaw+=7) {
+    const eye=projection({...view,yaw:yaw*Math.PI/180},viewport);
+    for (let side=-24;side<=24;side+=6) {
+        const bearing=((23-yaw+side)%360+360)%360, {x,z}=toward(bearing,3e9), p=eye.project({x,y:-horizon*3e9,z});
+        const sky=overhead(eye,p.x);
+        assert.ok(Math.abs((sky.at*360-bearing+540)%360-180)<1e-3,'The sky slips over the land at '+bearing+'°');
+        assert.ok(Math.abs(sky.level-p.y)<0.05,'The sky leaves the horizon at '+bearing+'°');
+    }
+}
+// From every side the horizon lies under the second generation, so the names
+// have the sky behind them.
+for (const radial of [0.57,1]) {
+    const view={...viewport,radial};
+    for (let yaw=0;yaw<360;yaw+=10) {
+        const eye=projection({...initial,yaw:yaw*Math.PI/180},view), fork=eye.project({x:0,y:levelHeight(2),z:0}).y;
+        for (let side=-15;side<=15;side+=5) for (let r=9000;r<15000*meter;r*=1.12) {
+            const {x,z}=toward(23-yaw+side,r), p=eye.project({x:x/radial,y:height(x,z),z:z/radial});
+            assert.ok(p.y>fork+20,'The horizon rises into the crown at '+yaw+'°');
+        }
+    }
+}
+
+// Only a slow device gives up grass. Slow scrolling draws other frames between
+// the breeze's, which must not count.
+function paced(gap,between) {
+    const pace=pacer(()=>{});
+    for (let now=0;now<20000;now+=gap) {
+        if (between) pace.skip();
+        pace.frame(now);
+    }
+    return pace.share;
+}
+assert.equal(paced(33),1);
+assert.equal(paced(66,true),1,'Slow scrolling should leave the grass alone');
+assert.equal(paced(90),0);
+assert.equal(paced(430),0,'The slowest devices need it most');
+
 const surfaces=buildSurfaces(model,tree.generations);
 const sight=sightlines(surfaces);
 const view={...allowedView(tree,tree.generations),...viewport,right:1280,top:110,bottom:710};

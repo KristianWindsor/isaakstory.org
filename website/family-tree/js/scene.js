@@ -1,6 +1,6 @@
 import {clamp, layout, projection, initial, levelHeight, angleDelta, facing, nearness, reachAt, turn} from './layout.js';
 import {approach, flight, hub, orbit, place, refocus, rein} from './camera.js';
-import {sky, halo} from './sky.js';
+import {halo} from './sky.js';
 import {years, rootPath, short} from './family.js';
 import {energy,routePoints} from './trail.js';
 import {specimens} from './wood.js';
@@ -11,8 +11,15 @@ import {paintModel} from './paint.js';
 import {nameplates} from './labels.js';
 import {closeFamily, gather, relation} from './kin.js';
 
-const warm = '#ffce85', cold = '#aee5ee', pathColor = '#9fffe0';
-const goldGlow = halo('#ffc36b'), blueGlow = halo('#60dafa');
+// Lines, pins and guides for the evening sky and the dark one after nightfall.
+const inks = {
+    day: {main:'#ffc44d', near:'#fff6e0', path:'#a4ffe0', spouse:'#ecccff', edge:'#23170dd9', rim:'#2b1d10', leader:'#fff1d6',
+        guide:'#fff3dc', halo:'#2a1f14b3', rule:'#fff3dc4d', active:'#a8ffe2', activeRule:'#a8ffe280', gold:halo('#ffcf62'), glow:halo('#fff3cf')},
+    night: {main:'#ffce85', near:'#aee5ee', path:'#9fffe0', spouse:'#e1bdfa', edge:'#0a0e18aa', rim:'#081520', leader:'#aee5ee',
+        guide:'#96bbd0', halo:'#060d16aa', rule:'#76c9ed3b', active:'#9fffe0', activeRule:'#8affda57', gold:halo('#ffc36b'), glow:halo('#60dafa')}
+};
+// The wind drops a few seconds after the visitor does, and the renderer rests.
+const gust = 9000;
 
 export function scene(tree, onSelect, onBranch, onTurn) {
     layout(tree);
@@ -27,7 +34,9 @@ export function scene(tree, onSelect, onBranch, onTurn) {
     const surfaces=buildSurfaces(model,tree.generations);
     const sight=sightlines(surfaces);
     const tones=new Uint8Array(4*(tree.branches.length+1));
-    const renderer=createModel(wood,surfaces,tones) || paintModel(wood,model,tones);
+    // The page preloads the sky by the same rule.
+    const small=matchMedia('(max-width: 700px), (pointer: coarse)').matches;
+    const renderer=createModel(wood,surfaces,tones,small,()=>request()) || paintModel(wood,model,tones,small,()=>request());
     const labels = element.querySelector('#labels');
     const key = document.querySelector('.legend');
     const controls = ['.brand','nav','.legend','.controls','#hint','#branchBar'].map(s=>document.querySelector(s));
@@ -35,7 +44,8 @@ export function scene(tree, onSelect, onBranch, onTurn) {
     const events = new AbortController();
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
     let width, height, ratio, unit, radial, cx, cy, mobile;
-    let lastGeneration = tree.generations, neon = true;
+    let lastGeneration = tree.generations, neon = false, ink = inks.day;
+    let breeze, calm = 0;
     let animation, frameId, scope, savedCamera, clock;
     // What the reader is looking at, and the motion still to play out. Wheel
     // steps, buttons and keys add to the motion. A drag moves the view itself.
@@ -145,10 +155,6 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         // Its cross section stays round through a complete orbit.
         radial = clamp((width-24)/base*0.75,0.57,1.16);
         unit = Math.max(0.14,Math.min(base/1210,(width-14)/(1790*radial)));
-        const space = document.querySelector('#space');
-        space.width=canvas.width;
-        space.height=canvas.height;
-        space.getContext('2d').drawImage(sky(width,height,ratio),0,0);
         renderer.resize(width,height,ratio);
         middle=null;
         shift={x:0,y:0};
@@ -192,11 +198,11 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         }
         if (gap) ctx.setLineDash([1,6]);
         else if (uncertain) ctx.setLineDash([4,5]);
-        ctx.strokeStyle = '#0a0e18aa';
+        ctx.strokeStyle = ink.edge;
         ctx.lineWidth = hot || role==='self' ? 5 : joins ? 4 : 2.6;
         ctx.stroke();
         ctx.lineWidth = hot || role==='self' ? 2.5 : joins ? 2 : lit ? 1.7 : main ? 1.3 : 0.9;
-        ctx.strokeStyle = hot ? pathColor : joins ? relation[partner ? 'partner' : role][1] : partner ? '#e1bdfa' : main ? warm : cold;
+        ctx.strokeStyle = hot ? ink.path : joins ? relation[partner ? 'partner' : role][1] : partner ? ink.spouse : main ? ink.main : ink.near;
         ctx.stroke();
         ctx.setLineDash([]);
     }
@@ -206,26 +212,26 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         const size = camera.zoom*p.screen.perspective/power;
         const hot = active.has(p);
         const lit = p===hover || p===selected || hot;
-        const role = kin?.role(p);
-        const ink = hot ? pathColor : role ? relation[role][1] : p.direct ? warm : p.partner ? '#e1bdfa' : tree.sectors[p.branch].color;
+        const role = kin?.role(p), sector = tree.sectors[p.branch];
+        const fill = hot ? ink.path : role ? relation[role][1] : p.direct ? ink.main : p.partner ? ink.spouse : neon ? sector.color : sector.earth;
         const near = focus.has(p);
         const visible = marked || lit || near;
         const r = role ? 4 : visible ? 3.1 : clamp(1.7*size*Math.sqrt(power),1.1,3);
         ctx.globalAlpha = lit || near ? 1 : route || selected ? 0.19 : visible ? 1 :
             clamp((power-0.18)*0.56*size,0.26,0.87);
         ctx.globalAlpha*=p.screen.pin*(p.screen.behind ? 0.5 : 1);
-        if (visible && (!role || p===selected)) ctx.drawImage(p.direct ? goldGlow : blueGlow,x-13,y-13,26,26);
+        if (visible && (!role || p===selected)) ctx.drawImage(p.direct ? ink.gold : ink.glow,x-13,y-13,26,26);
         // An uncertain relative gets a hollow pin.
         const hollow = kin?.possible(p);
-        ctx.fillStyle = hollow ? '#081520' : ink;
-        ctx.strokeStyle = hollow ? ink : '#081520';
+        ctx.fillStyle = hollow ? ink.rim : fill;
+        ctx.strokeStyle = hollow ? fill : ink.rim;
         ctx.lineWidth = hollow ? 1.6 : 1.15;
         ctx.beginPath();
         ctx.arc(x,y,r,0,turn);
         ctx.fill();
         ctx.stroke();
         if (p.screen.behind) {
-            ctx.strokeStyle = ink;
+            ctx.strokeStyle = fill;
             ctx.setLineDash([2,2.5]);
             ctx.beginPath();
             ctx.arc(x,y,r+2.5,0,turn);
@@ -233,7 +239,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
             ctx.setLineDash([]);
         }
         if (lit) {
-            ctx.strokeStyle = ink;
+            ctx.strokeStyle = neon ? fill : ink.rim;
             ctx.beginPath();
             ctx.arc(x,y,7.5,0,turn);
             ctx.stroke();
@@ -252,11 +258,15 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         const {x,y,range}=pointed.screen;
         const px=clamp(range>1 ? x : view.cx,18,view.right-18), py=clamp(range>1 ? y : view.bottom,view.top+18,view.bottom-14);
         ctx.globalAlpha=1;
+        ctx.beginPath();
+        ctx.arc(px,py,12,0,turn);
+        // White alone would be lost against a bright cloud.
+        ctx.lineWidth=5;
+        ctx.strokeStyle=ink.edge;
+        ctx.stroke();
         ctx.lineWidth=2;
         ctx.strokeStyle='#fff';
         if (pointed.screen.behind!==false) ctx.setLineDash([3,4]);
-        ctx.beginPath();
-        ctx.arc(px,py,12,0,turn);
         ctx.stroke();
         ctx.setLineDash([]);
         const {name,subtitle}=text(pointed);
@@ -386,13 +396,25 @@ export function scene(tree, onSelect, onBranch, onTurn) {
             const x=right ? view.right-edge : 0;
             const bright=important.length>0;
             g.globalAlpha=1;
-            g.fillStyle=bright ? pathColor : '#96bbd0';
-            g.fillText((mobile ? 'G' : 'GEN  ')+i,x+(right ? 0 : inset),y);
+            g.fillStyle=bright ? ink.active : ink.guide;
+            // Keep the number clear of any leaves behind it.
+            g.strokeStyle=ink.halo;
+            g.lineWidth=4;
+            g.lineJoin='round';
+            const title=(mobile ? 'G' : 'GEN  ')+i;
+            g.strokeText(title,x+(right ? 0 : inset),y);
+            g.fillText(title,x+(right ? 0 : inset),y);
+            g.lineWidth=1;
             g.beginPath();
             g.setLineDash([2,6]);
-            g.strokeStyle=bright ? '#8affda57' : '#76c9ed3b';
-            g.moveTo(right ? inset : edge,y);
-            g.lineTo(view.right-(right ? edge+8 : inset),y);
+            g.strokeStyle=bright ? ink.activeRule : ink.rule;
+            // The rule stops at the crown and picks up again beyond it.
+            const row=tree.people.filter(p=>p.generation===i && (!scope || scope.members.has(p))).map(p=>p.screen.x);
+            const left=right ? inset : edge, end=view.right-(right ? edge+8 : inset);
+            g.moveTo(left,y);
+            g.lineTo(clamp(Math.min(...row)-34,left,end),y);
+            g.moveTo(clamp(Math.max(...row)+34,left,end),y);
+            g.lineTo(end,y);
             g.stroke();
             g.setLineDash([]);
             view.blocks.push({left:x,top:y-10,right:x+edge,bottom:y+10,width:edge});
@@ -469,7 +491,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         ctx.lineWidth=1;
         for (const {p,l,t,w,h,alpha} of list) {
             ctx.globalAlpha=0.65*p.screen.label*alpha;
-            ctx.strokeStyle=p.direct ? warm : cold;
+            ctx.strokeStyle=neon ? p.direct ? ink.main : ink.near : ink.leader;
             ctx.beginPath();
             ctx.moveTo(p.screen.x,p.screen.y);
             ctx.lineTo(clamp(p.screen.x,l,l+w),clamp(p.screen.y,t,t+h));
@@ -483,7 +505,32 @@ export function scene(tree, onSelect, onBranch, onTurn) {
     }
 
     function request() {
+        calm=performance.now()+gust;
         if (!frameId) frameId=requestAnimationFrame(tick);
+    }
+    // Between other frames, redraw only the scenery at about 30 fps.
+    // Ease the weather clock to a stop with the grass.
+    let seconds=0, strength=0, before=0;
+    function blow(now) {
+        breeze=null;
+        if (reduceMotion.matches || !renderer.blow) return;
+        const dt=clamp(now-before,0,60)/1000;
+        const target=now<calm ? 1 : 0;
+        if (now-before<30 && !frameId) {
+            breeze=requestAnimationFrame(blow);
+            return;
+        }
+        before=now;
+        strength+=(target-strength)*Math.min(1,dt*(target ? 1.6 : 0.9));
+        seconds+=dt*strength;
+        if (!renderer.blow(seconds,strength)) return;
+        if (strength<0.012 && !target) {
+            renderer.blow(seconds,strength=0);
+            renderer.refresh(now);
+            return;
+        }
+        if (!frameId) renderer.refresh(now);
+        breeze=requestAnimationFrame(blow);
     }
     function tick(now) {
         frameId=null;
@@ -510,6 +557,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         }
         follow(dt);
         draw(now);
+        if (!breeze) breeze=requestAnimationFrame(blow);
         if (!frameId) clock=undefined;
     }
     // Play out a share of the motion that wheel steps, buttons and keys asked for.
@@ -965,12 +1013,16 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         }
     });
     listen(wood,'webglcontextrestored',request);
+    listen(reduceMotion,'change',()=>{
+        if (reduceMotion.matches) renderer.blow?.(seconds,strength=0);
+        request();
+    });
     listen(globalThis,'resize',resize);
     resize();
 
     return {focusOn, trace, snapshot, restore, point, zoom:zoomButton, redraw:request, isolate, whole, adjacent,
         currentBranch() {return currentSector().person;},
-        skin(value) {neon=value; request();},
+        skin(value) {neon=value; ink=neon ? inks.night : inks.day; request();},
         limit(generation) {lastGeneration=generation; request();},
         rotate(value) {rotating=value; element.classList.toggle('rotating',value);},
         reset() {
@@ -978,6 +1030,6 @@ export function scene(tree, onSelect, onBranch, onTurn) {
             if (scope) setScope(null);
             fly(home());
         },
-        destroy() {trail.clear(); clearTimeout(lastTap?.timer); events.abort(); clearTimeout(pause); cancelAnimationFrame(frameId);}
+        destroy() {trail.clear(); clearTimeout(lastTap?.timer); events.abort(); clearTimeout(pause); cancelAnimationFrame(frameId); cancelAnimationFrame(breeze);}
     };
 }

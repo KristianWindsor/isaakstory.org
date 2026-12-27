@@ -1,13 +1,90 @@
 * { box-sizing: border-box }
+/* An August evening on the prairie. Names are light against the clouds. The
+   panels and controls stay paper and ink. */
 :root {
-    color-scheme: dark;
-    --gold: #f4cb86;
-    --faint: #a6b9c2;
-    --border: 1px solid #b6d9ef30;
-    --glass: #0b1925e8;
+    color-scheme: light;
+    --gold: #84500c;
+    --on-gold: #fffaf0;
+    --gold-rim: #84500c66;
+    --faint: #665540;
+    --soft: #4b3c2b;
+    --ink: #2e2217;
+    --title: #2a1c0f;
+    --border: 1px solid #6b4f2b3d;
+    --glass: #fdf7eaed;
+    --panel: #fdf8edfa;
+    --field: #f5ead3;
+    --pressed: #ead8b4;
+    --hover: #f1e3c5;
+    --hover-ink: #57330a;
+    --note: #5d4727;
+    --scroll: #c2a981;
+    --name: #fffaf0;
+    --name-small: #efe5d2;
+    --name-glow: 0 0 2px #1c130b, 0 1px 3px #1c130b, 0 0 7px #1c130b, 0 0 12px #1c130b99;
+    --name-back: radial-gradient(ellipse, #20170e66 10%, #20170e3b 48%, transparent 72%);
+    --line: #ffd484;
+    --line-small: #f5cc8c;
+    --lit: white;
+    --lit-back: #262b2bf0;
+    --lit-rim: #ffe9c066;
+    --traced: #b4ffe5;
+    --heading: #fffaf0;
+    --brand: #ffe2ab;
+    --head: #23272db3;
+    --head-glow: 0 1px 3px #14181d, 0 0 12px #14181dcc;
+    --foot: #281a0b99;
+    --foot-glow: 0 0 5px #20140a, 0 0 2px #20140a;
+    --foot-ink: #fff6e2;
+    --key-line: #d98d10;
+    --key-near: #6d7f8f;
+    --key-dash: #5d4c39;
+    --chosen: #1f6a5a;
     --inset: clamp(18px, 3vw, 46px);
     font: 15px/1.5 system-ui, sans-serif;
-    color: #eeeade;
+    color: var(--ink);
+    background: #b5ae9b;
+}
+/* The same hill after dark, with the blue tree */
+:root.night {
+    color-scheme: dark;
+    --gold: #f4cb86;
+    --on-gold: #08121c;
+    --gold-rim: #f4cb8655;
+    --faint: #a6b9c2;
+    --soft: #c0cfd5;
+    --ink: #eeeade;
+    --title: #fbf3e4;
+    --border: 1px solid #b6d9ef30;
+    --glass: #0b1925e8;
+    --panel: #0a1621f7;
+    --field: #112736;
+    --pressed: #334353;
+    --hover: #193343;
+    --hover-ink: #fff3db;
+    --note: #ddcfb8;
+    --scroll: #38505f;
+    --name: #f2f4f1;
+    --name-small: #c0cfd3;
+    --name-glow: 0 1px 4px #03101a, 0 0 12px #03101a, 0 0 6px #03101a;
+    --name-back: radial-gradient(ellipse, #040f19bb 15%, #040f1977 45%, transparent 72%);
+    --line: #ffdb99;
+    --line-small: #efc88c;
+    --lit: white;
+    --lit-back: #112431ee;
+    --lit-rim: #add9ef55;
+    --traced: #bcffdf;
+    --heading: #fbf3e4;
+    --brand: #f4cb86;
+    --head: #060d16c2;
+    --head-glow: 0 2px 8px #07101b;
+    --foot: #060d16e0;
+    --foot-glow: none;
+    --foot-ink: #b3c4cd;
+    --key-line: var(--gold);
+    --key-near: #88cbdc;
+    --key-dash: #d3c4a9;
+    --chosen: #1d4a4a;
     background: #060d16;
 }
 body, p, h1, h2, h3 { margin: 0 }
@@ -45,12 +122,12 @@ main { overflow: hidden }
     position: absolute;
     top: 0;
     left: 0;
-    color: #f2f4f1;
+    color: var(--name);
     display: flex;
     flex-direction: column;
     gap: 3px;
     border-radius: 6px;
-    text-shadow: 0 1px 4px #03101a, 0 0 12px #03101a, 0 0 6px #03101a;
+    text-shadow: var(--name-glow);
     padding: 0 6px;
 }
 .label::before {
@@ -59,15 +136,15 @@ main { overflow: hidden }
     inset: -6px -9px;
     z-index: -1;
     pointer-events: none;
-    background: radial-gradient(ellipse, #040f19bb 15%, #040f1977 45%, transparent 72%);
+    background: var(--name-back);
 }
 .label.left { align-items: flex-end }
 .label.right { align-items: flex-start }
-.label small { font: 11px/1.3 system-ui,sans-serif; color: #c0cfd3; letter-spacing: .015em }
-.label.line { color: #ffdb99 }
-.label.line small { color: #efc88c }
-.label.bright, .label:hover { color: white; background: #112431ee; box-shadow: 0 0 0 1px #add9ef55 }
-.label.traced { color: #bcffdf }
+.label small { font: 11px/1.3 system-ui,sans-serif; color: var(--name-small); letter-spacing: .015em }
+.label.line { color: var(--line) }
+.label.line small { color: var(--line-small) }
+.label.bright, .label:hover { color: var(--lit); background: var(--lit-back); box-shadow: 0 0 0 1px var(--lit-rim) }
+.label.traced { color: var(--traced) }
 header, footer {
     position: absolute;
     width: 100%;
@@ -81,14 +158,15 @@ header {
     top: 0;
     padding-top: max(27px,env(safe-area-inset-top));
     padding-bottom: 45px;
-    background: linear-gradient(#060d16c2,transparent);
+    background: linear-gradient(var(--head),transparent);
 }
-.brand { text-shadow: 0 2px 8px #07101b }
-.brand a { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--gold); pointer-events: auto }
+.brand { text-shadow: var(--head-glow) }
+.brand a { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--brand); pointer-events: auto }
 .brand a svg { width: 17px }
 h1, h2 { font: normal 36px/1.12 Georgia, 'Times New Roman', serif }
-h1 { margin: 9px 0; letter-spacing: -.035em; font-size: clamp(29px,2.65vw,43px); color: #fbf3e4 }
+h1 { margin: 9px 0; letter-spacing: -.035em; font-size: clamp(29px,2.65vw,43px); color: var(--heading) }
 #count, h3, #panelTitle { text-transform: uppercase; font: 500 11px/1.45 system-ui, sans-serif; letter-spacing: .155em; color: var(--faint) }
+:root:not(.night) #count { color: var(--heading) }
 nav, .controls, .legend { display: flex; align-items: center }
 nav, .controls, #panel { pointer-events: auto }
 nav { gap: 10px }
@@ -98,7 +176,7 @@ nav button, .controls {
     border-radius: 24px;
     box-shadow: 0 4px 25px #0002;
 }
-#search { min-width: 225px; color: #c5d2d9; justify-content: flex-start }
+#search { min-width: 225px; color: var(--soft); justify-content: flex-start }
 kbd { margin-left: auto; border: var(--border); border-radius: 4px; min-width: 20px; font: 13px/20px system-ui }
 #compare svg { color: var(--gold) }
 #guide svg { width: 22px; height: 22px }
@@ -107,12 +185,15 @@ footer {
     align-items: center;
     padding-top: 50px;
     padding-bottom: max(28px,env(safe-area-inset-bottom));
-    background: linear-gradient(transparent,#060d16e0);
-    color: #b3c4cd;
+    background: linear-gradient(transparent,var(--foot));
+    color: var(--foot-ink);
 }
 .legend { flex-direction: column; align-items: flex-start; gap: 7px; font-size: 13px }
+#hint { text-shadow: var(--foot-glow) }
+/* By day the key needs its own card over the grass. */
+:root:not(.night) .legend { color: var(--ink); background: var(--glass); border: var(--border); border-radius: 16px; padding: 9px 15px 9px 13px }
 .legend span { display: flex; align-items: center; gap: 10px }
-.legend i { display: block; width: 26px; height: 1px; background: #88cbdc; position: relative }
+.legend i { display: block; width: 26px; height: 1px; background: var(--key-near); position: relative }
 .legend i:not(.dash)::before {
     content: "";
     position: absolute;
@@ -123,16 +204,16 @@ footer {
     background: inherit;
     box-shadow: 0 0 7px currentColor;
 }
-.legend .gold { background: var(--gold); color: var(--gold) }
-.legend .dash { background: repeating-linear-gradient(to right,#d3c4a9 0 5px,transparent 5px 9px) }
+.legend .gold { background: var(--key-line); color: var(--key-line) }
+.legend .dash { background: repeating-linear-gradient(to right,var(--key-dash) 0 5px,transparent 5px 9px) }
 #hint { bottom: 10px; position: absolute; width: 100%; left: 0; text-align: center; font-size: 13px; letter-spacing: .02em; white-space: pre; pointer-events: none }
-.controls { overflow: hidden; color: #f2ece2; padding-inline: 4px }
+.controls { overflow: hidden; color: var(--ink); padding-inline: 4px }
 .controls button { border-radius: 23px }
 .controls #pan { margin-right: 3px }
-.controls button[aria-pressed=true] { background: #334353; color: var(--gold) }
+.controls button[aria-pressed=true] { background: var(--pressed); color: var(--gold) }
 #reset { padding-left: 14px; position: relative; gap: 7px }
 #reset::before { content: ""; position: absolute; left: 0; height: 21px; border-left: var(--border) }
-button[aria-pressed=true] { background: var(--gold); color: #08121c }
+button[aria-pressed=true] { background: var(--gold); color: var(--on-gold) }
 #panel {
     position: absolute;
     z-index: 2;
@@ -140,7 +221,7 @@ button[aria-pressed=true] { background: var(--gold); color: #08121c }
     top: 90px;
     bottom: 113px;
     width: min(370px,40vw);
-    background: #0a1621f7;
+    background: var(--panel);
     border: var(--border);
     border-radius: 20px;
     box-shadow: 0 14px 45px #0006;
@@ -154,14 +235,14 @@ button[aria-pressed=true] { background: var(--gold); color: #08121c }
 #back { margin-left: -12px }
 #close { margin-left: auto }
 #panelTitle { font-size: 12px; color: var(--gold); letter-spacing: .13em }
-#content { overflow-y: auto; overscroll-behavior: contain; padding: 20px 22px 35px; scrollbar-width: thin; scrollbar-color: #38505f transparent; overflow-wrap: anywhere }
-#content p { color: #c0cfd5; margin: 12px 0; line-height: 1.6 }
+#content { overflow-y: auto; overscroll-behavior: contain; padding: 20px 22px 35px; scrollbar-width: thin; scrollbar-color: var(--scroll) transparent; overflow-wrap: anywhere }
+#content p { color: var(--soft); margin: 12px 0; line-height: 1.6 }
 #content a { display: block; margin: 12px 0; font-size: 14px }
 #content h3 { color: var(--gold); margin: 24px 0 7px }
-#content p.note { font-size: 14px; padding-left: 13px; border-left: 2px solid #e8bc7799; color: #ddcfb8 }
+#content p.note { font-size: 14px; padding-left: 13px; border-left: 2px solid var(--gold-rim); color: var(--note) }
 #content p.from { margin: 0 0 14px }
-#content .person { font-size: 29px; margin: 2px 0 17px; color: #fff3dd; letter-spacing: -.025em }
-#content .photo { display: block; margin: 0; border-radius: 10px; overflow: hidden; max-height: 185px; background: #0d2130 }
+#content .person { font-size: 29px; margin: 2px 0 17px; color: var(--title); letter-spacing: -.025em }
+#content .photo { display: block; margin: 0; border-radius: 10px; overflow: hidden; max-height: 185px; background: var(--field) }
 .photo img { display: block; width: 100%; height: 185px; object-fit: cover; object-position: 50% 64% }
 .photo.store img { object-position: 50% 95% }
 .photo.allegra img { object-position: 50% 6% }
@@ -171,15 +252,15 @@ button[aria-pressed=true] { background: var(--gold); color: #08121c }
 .row { width: 100%; height: auto; min-height: 57px; border-top: var(--border); flex-direction: column; align-items: start; gap: 1px; padding: 9px 18px 9px 3px; white-space: normal; text-align: left; position: relative }
 .row span { font: 18px/1.2 Georgia,serif }
 .row small { color: var(--faint); font-size: 12px }
-.row.possible small { color: #f4cb86 }
+.row.possible small { color: var(--gold) }
 .row::after { content: '›'; position: absolute; right: 3px; font-size: 22px; color: var(--faint) }
-.action, input { width: 100%; min-height: 46px; padding: 10px 12px; background: #112736; border: var(--border); border-radius: 9px; font-size: 16px }
-.action { margin: 12px 0 2px; font-size: 14px; color: var(--gold); border-color: #f4cb8655 }
+.action, input { width: 100%; min-height: 46px; padding: 10px 12px; background: var(--field); border: var(--border); border-radius: 9px; font-size: 16px }
+.action { margin: 12px 0 2px; font-size: 14px; color: var(--gold); border-color: var(--gold-rim) }
 input::placeholder { color: var(--faint) }
 #status, noscript { position: absolute; top: 50%; width: 100%; text-align: center; color: var(--gold) }
 @media (hover: hover) {
-    button:not(.label,[aria-pressed=true]):hover { color: #fff3db; background: #193343 }
-    a:hover { color: white }
+    button:not(.label,[aria-pressed=true]):hover { color: var(--hover-ink); background: var(--hover) }
+    a:hover { color: var(--hover-ink) }
 }
 @media (max-width:1150px) {
     #hint { bottom: 7px; font-size: 12px }
@@ -230,8 +311,10 @@ input::placeholder { color: var(--faint) }
 @media (max-width:369px) {
     nav button, #search { width: 36px; height: 36px }
     .legend { gap: 10px }
+    :root:not(.night) .legend { padding-inline: 8px }
+    .focusText { display: none }
 }
-#scene:focus-visible { outline: 1px solid #edc17999; outline-offset: -3px }
+#scene:focus-visible { outline: 1px solid var(--gold); outline-offset: -3px }
 @media (max-width:345px) {
     .legend { font-size: 10px; gap: 8px; white-space: nowrap }
 }
@@ -240,14 +323,14 @@ input::placeholder { color: var(--faint) }
 #count::-webkit-details-marker { display: none }
 #count::after { content: ""; width: 6px; height: 6px; margin-top: -3px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg) }
 #generations[open] #count::after { transform: rotate(225deg); margin-top: 2px }
-#generations[open] summary, summary:hover { color: var(--gold) }
+#generations[open] #count, #count:hover, .brand a:hover { color: var(--brand) }
 .generationPicker {
     position: absolute;
     top: calc(100% + 6px);
     left: 0;
     border: var(--border);
     border-radius: 14px;
-    background: #0a1927fa;
+    background: var(--panel);
     box-shadow: 0 7px 25px #0005;
     padding: 12px;
     font-size: 13px;
@@ -285,23 +368,30 @@ input::placeholder { color: var(--faint) }
     background: var(--glass);
     border-radius: 24px;
     overflow: hidden;
-    color: #deebee;
+    color: var(--ink);
 }
 #branchBar button { height: 43px; font-size: 13px }
 #branchBar .icon { width: 42px }
 #branchBar svg { width: 17px }
 #nextBranch svg { transform: rotate(180deg) }
 #isolate { padding: 0 10px; gap: 8px }
-#isolate i { width: 7px; height: 7px; background: var(--sector); border-radius: 50%; box-shadow: 0 0 9px var(--sector) }
+#isolate i { width: 7px; height: 7px; background: var(--sector-day); border-radius: 50%; box-shadow: 0 0 0 1px #2b1d1066 }
+.night #isolate i { background: var(--sector); box-shadow: 0 0 9px var(--sector) }
 #branchName { font: 16px Georgia,serif }
 .focusText, #directory, .branchAction { color: var(--gold) }
 .focusText, #directory { border-left: var(--border); padding-left: 12px }
 .branchAction { border: var(--border); margin-bottom: 8px; border-radius: 9px; min-height: 40px }
 @media(max-width:1120px) {
     #branchBar { position: static; transform: none }
+}
+@media(min-width:380px) and (max-width:1120px) {
     .legend { font-size: 12px }
 }
 @media(min-width:701px) and (max-width:890px) {
+    footer { padding-inline: 12px }
+    :root:not(.night) .legend { padding-inline: 9px }
+    .legend span { gap: 6px }
+    #reset { font-size: 12px; padding-inline: 8px }
     #branchBar button { padding-inline: 8px; font-size: 12px }
     #branchName { font-size: 14px }
     #branchBar .icon { width: 34px }
@@ -330,20 +420,30 @@ input::placeholder { color: var(--faint) }
     #branchBar .icon { width: 32px }
     .controls .icon { width: 32px }
 }
-/* The immediate family, in the panel and on the tree */
+/* The immediate family, in the panel and on the tree. The colors that suit the
+   sky are too pale for paper, so the panel and the key deepen them by day. */
+:root:not(.night) :is(#panel, .legend) {
+    --grandparent: #a3834a;
+    --parent: #a3834a;
+    --self: #1f8a72;
+    --sibling: #1f7db4;
+    --partner: #8f58b8;
+    --child: #4c8a2a;
+    --grandchild: #4c8a2a;
+}
 .family { margin: 0 0 20px }
-.views { display: flex; gap: 3px; padding: 3px; border: var(--border); border-radius: 12px; background: #0f2230 }
+.views { display: flex; gap: 3px; padding: 3px; border: var(--border); border-radius: 12px; background: var(--field) }
 .views button { flex: auto; height: 38px; padding: 0 8px; font-size: 13px; border-radius: 9px }
-#content .group h3 { display: flex; align-items: center; gap: 8px; margin: 15px 0 7px; color: #eef3f2 }
+#content .group h3 { display: flex; align-items: center; gap: 8px; margin: 15px 0 7px; color: var(--ink) }
 .group h3::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--tie) }
 .group h3 small { font-size: 11px; letter-spacing: .02em; text-transform: none; color: var(--faint) }
 #content .group p { font-size: 13px; line-height: 1.45; margin: 7px 0 0; color: var(--faint) }
 .chips { display: flex; flex-wrap: wrap; gap: 6px }
-.chip { height: 36px; padding: 0 10px; gap: 6px; border: 1px solid color-mix(in srgb, var(--tie) 45%, transparent); border-radius: 9px; background: #10263470 }
+.chip { height: 36px; padding: 0 10px; gap: 6px; border: 1px solid color-mix(in srgb, var(--tie) 45%, transparent); border-radius: 9px; background: color-mix(in srgb, var(--field) 55%, transparent) }
 .chip span { font: 15px Georgia,serif }
 .chip small { font-size: 11px; color: var(--faint) }
 .chip.possible { border-style: dashed }
-.chip[aria-current] { --tie: var(--self); background: #1d4a4a; color: white }
+.chip[aria-current] { --tie: var(--self); background: var(--chosen); color: white }
 .chip[aria-current] small { color: inherit }
 .grandparent { --tie: var(--grandparent) }
 .parent { --tie: var(--parent) }
