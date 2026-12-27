@@ -121,9 +121,9 @@ export class Controls extends EventTarget {
 
   /** Step down into the street. */
   land(cx, cy) { const p = cx === undefined ? null : this.under(cx, cy, 900), [x, z] = this.clear(p ? p.x : this.view.x, p ? p.z : this.view.z); this.walkTo(x, z, this.view.yaw); }
-  walkTo(x, z, yaw = this.view.yaw, seconds = 1.5, look = 0) {
+  walkTo(x, z, yaw = this.view.yaw, seconds = 1.5, look = 0, climb = 0) {
     this.stop(); if (this.still) seconds = 0.01;
-    [x, z] = this.clear(x, z); const from = this.pose(), to = { p: [x, this.terrain.height(x, z) + EYE, z], yaw, look }; this.flight = { kind: 'pose', from, to, t: 0, seconds, done: () => { this.view.x = this.goal.x = x; this.view.z = this.goal.z = z; this.view.yaw = this.goal.yaw = yaw; this.look = this.lookGoal = look; } };
+    [x, z] = this.clear(x, z); const from = this.pose(), to = { p: [x, this.terrain.height(x, z) + EYE, z], yaw, look }; this.flight = { kind: 'pose', from, to, t: 0, seconds, climb, done: () => { this.view.x = this.goal.x = x; this.view.z = this.goal.z = z; this.view.yaw = this.goal.yaw = yaw; this.look = this.lookGoal = look; } };
     if (!this.walking) { this.walking = true; this.say('mode', { walking: true }); } this.advance = 0; this.wound = 0;
   }
   /** Take up a place at once, without a flight. The photographs bring the camera there themselves. */

@@ -1,0 +1,120 @@
+{
+  "about": "The guided tour, stop by stop. See “The guided tour” in docs/eureka.md before editing. Places are where the visitor stands: an orbit has x, z, dist, yaw and pitch, and a spot on the street has x, z, yaw and look. narrow replaces some of those on a phone. ring and loupe are fractions of the whole scan.",
+  "minutes": 5,
+  "places": {
+    "above": { "x": 330, "z": 60, "dist": 800, "yaw": 0.66, "pitch": 0.32, "narrow": { "x": 450, "dist": 1050, "yaw": 0.8, "pitch": 0.4 } },
+    "corner": { "x": 16.2, "z": -9.4, "yaw": 0.84, "look": 0.04, "narrow": { "x": 32, "z": 16, "yaw": 0.7, "look": 0.02 } },
+    "church": { "x": -655, "z": 50, "dist": 260, "yaw": 2.3, "pitch": 0.3, "narrow": { "dist": 330 } },
+    "upstairs": { "x": 30, "z": -46, "yaw": 1.25, "look": 0.1, "narrow": { "z": -10, "yaw": 0.85, "look": 0.06 } }
+  },
+  "stops": [
+    {
+      "id": "town",
+      "title": "The end of the line",
+      "place": "above",
+      "year": 1893,
+      "text": "This is Eureka six years after the first train, at the end of the railroad. Farmers hauled their wheat here, some of them for two days. Look for the tracks on the right and the open ground beside them. That’s the market. My family’s store is across town on Main Street.",
+      "next": "See the wheat market",
+      "sources": ["miller-1900", "city-history", "map-1893"]
+    },
+    {
+      "id": "wheat",
+      "title": "Wagons full of wheat",
+      "place": "above",
+      "year": 1893,
+      "photo": "wheat",
+      "text": "Here is that ground in 1892, crowded with wagons and sacks of grain. The photographer was up high, probably on an elevator roof.",
+      "try": "Find the big building wrapped in scaffolding. Then drag across the photograph to uncover the town.",
+      "found": "That’s probably City Hall going up. By the 1893 map it’s finished, so it stands complete in the model.",
+      "when": "model",
+      "ring": [0.565, 0.07, 0.18, 0.165],
+      "next": "Go down to Main Street",
+      "sources": ["photo-market", "photo-notes", "jubilee-book"]
+    },
+    {
+      "id": "corner",
+      "title": "Hold still for the camera",
+      "place": "corner",
+      "year": 1893,
+      "text": "The camera stood about here, at Main and Second. The people are posed as they were in the picture. Behind them is the hardware store of my grandmother Allegra’s grandfather, David Isaak, and his partner, Charles Mewing. Look up at the names on the roof.",
+      "next": "Look through the camera",
+      "sources": ["photo-notes", "photo-store"]
+    },
+    {
+      "id": "store",
+      "title": "“D Isaak”",
+      "place": "corner",
+      "year": 1893,
+      "photo": "hardware",
+      "text": "This is the picture they were posing for. Remember the stairs on the right. A note on the mount says they were carpenter Henry Straub’s first job, and we’ll need them later.",
+      "try": "Somebody later wrote two names on the print in blue ink. Can you find “D Isaak”?",
+      "found": "The D is just below the man standing in the doorway. Mewing is marked below the man in the bow tie.",
+      "ring": [0.205, 0.868, 0.1, 0.08],
+      "loupe": [0.66, 0.2, 0.28],
+      "next": "Step inside",
+      "sources": ["photo-store", "photo-notes"]
+    },
+    {
+      "id": "inside",
+      "title": "Through the front door",
+      "place": "corner",
+      "year": 1893,
+      "photo": "interior",
+      "text": "Lamps, chairs, a horse collar, a fringed parasol on a baby buggy, and a wall of little drawers. Nobody dated this picture. The model’s room is built from it, so don’t take 1893 as its date.",
+      "try": "Look for a thin arrow drawn on the floor.",
+      "found": "It runs from the man in the pale suit to the name “Mewing”, written on the mount below. David Isaak’s name is below the man behind the counter.",
+      "ring": [0.445, 0.59, 0.042, 0.105],
+      "next": "Visit the church",
+      "sources": ["eureka-views", "photo-notes"]
+    },
+    {
+      "id": "church",
+      "title": "Everyone at Zion",
+      "place": "church",
+      "year": 1904,
+      "photo": "zion-east",
+      "text": "Now it’s 1904, two blocks west. David had helped raise the money for this church. That December it filled to the last seat for his parents’ golden wedding. This picture was taken some time before 1907. I don’t know what brought out the crowd.",
+      "try": "One person isn’t standing with the others. Look up.",
+      "found": "Somebody is up in the open belfry.",
+      "ring": [0.424, 0.4, 0.04, 0.075],
+      "loupe": [0.13, 0.1, 0.18],
+      "next": "Go back to the store",
+      "sources": ["jubilee-book", "wedding", "photo-notes"]
+    },
+    {
+      "id": "later",
+      "title": "The same corner, later",
+      "place": "corner",
+      "year": 1921,
+      "compare": 1893,
+      "text": "You’re back where the camera stood, and it’s 1921. David died in 1917. The names are gone from the roof, a wide awning covers the front, and there’s a second shop on the left.",
+      "try": "Switch between the two years. What hasn’t moved?",
+      "found": "The stairs. They climb the same wall in both.",
+      "next": "Check it against a photograph",
+      "sources": ["map-1893", "map-1921", "david-obituary"]
+    },
+    {
+      "id": "match",
+      "title": "The stairs give it away",
+      "place": "corner",
+      "year": 1921,
+      "photo": "variety",
+      "text": "Nobody dated this photograph either, and the names that would identify the store are gone. I’ve put it with 1921 because that map shows a canopy like this one over the sidewalk.",
+      "try": "Match the stairs. Find them in the photograph, then drag across to the model.",
+      "found": "They climb the same side wall to the same landing. This is David’s store.",
+      "when": "model",
+      "ring": [0.655, 0.6, 0.23, 0.24],
+      "next": "See who lived upstairs",
+      "sources": ["eureka-views", "map-1921", "photo-notes"]
+    },
+    {
+      "id": "upstairs",
+      "title": "Home, over the store",
+      "place": "upstairs",
+      "year": 1921,
+      "text": "Before David’s son Albert married in 1919, he built an apartment up there. My grandmother Allegra was born in 1927, six years after this view, and grew up behind those windows. While her mother worked in the store below, a woman from Germany looked after her. Allegra helped teach her English.",
+      "next": "Explore on your own",
+      "sources": ["allegra-memoir"]
+    }
+  ]
+}

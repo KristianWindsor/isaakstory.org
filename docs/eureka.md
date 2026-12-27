@@ -51,6 +51,18 @@ There is one town and one camera. [viewfinder.js](../website/eureka/js/viewfinde
 - `clear` keeps the everyday town out of the picture. `building` ties someone to a roof or stair, so they disappear if the ride knocks it over.
 - A person’s `on` is feet above grade, or `stairs` or `floor` at the store. The measured walk in front of the store is `walk` in `looks.json`.
 
+## The guided tour
+
+**Take a guided tour** walks a visitor through the stops in [tour.json](../website/eureka/data/tour.json). [tour.js](../website/eureka/js/tour.js) runs them with the town’s own surveys, camera and photographs, so a stop holds no pictures or plans of its own. The visitor can wander off at any point. The card then folds into **Resume the tour**, which returns to the same stop.
+
+- `place` is where the visitor stands, by name from `places`. One in the air has `x`, `z`, `dist`, `yaw` and `pitch`, and one on the street has `x`, `z`, `yaw` and `look`. The angles are in radians and `yaw` runs counterclockwise from north. `narrow` replaces some values on a phone held upright. Leaving a photograph returns here, so keep it near the lens.
+- `year` must be one of the photograph’s `years`. At a stop on the street the survey changes after the visitor arrives, and at one in the air before they set off. The card gives the photograph’s date and the year of the town separately.
+- `try` asks the visitor to find something, and `found` is the answer. `ring` marks it on the print and `loupe` enlarges it over an empty part, both in fractions of the whole scan. With `"when": "model"` the answer appears once the visitor has uncovered the town there. `compare` adds a second survey to switch to.
+- `next` names what the next button leads to. Cite `sources` by key.
+- `minutes` is the length on the invitation. Time the walk again after a longer edit.
+
+The tour needs only `album.open(view, year)`, `album.close()`, `album.mix()`, `album.mark()`, `album.split`, `album.ready` and `album.dialog` from the photographs. Another way of comparing them that offers the same will inherit the stops.
+
 ## Read a plan
 
 Plan points are feet east and south of the centre of Main and Second. In 3D these become X and Z, with Y up. At Second, the north edge of 100-foot Main is at −50 and the west edge of 66-foot Second at −33. Check against the plats, especially across the railroad and where the grid shifts.

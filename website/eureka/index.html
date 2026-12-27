@@ -16,10 +16,19 @@
     <canvas id="still" aria-hidden="true" hidden></canvas>
     <div id="markers"></div>
     <div id="tooltip" hidden></div>
-    <header class="paper">
-        <a href="/" title="Back to IsaakStory.org">IsaakStory.org</a>
-        <h1>Eureka<span>, South Dakota</span></h1>
-    </header>
+    <div id="corner">
+        <header class="paper">
+            <a href="/" title="Back to IsaakStory.org">IsaakStory.org</a>
+            <h1>Eureka<span>, South Dakota</span></h1>
+        </header>
+        <div id="tour-invite">
+            <button id="tour-start" aria-controls="tour">
+                <svg viewBox="0 0 24 24"><path d="M12 21V3m0 2h7l2.5 2.5L19 10h-7m0 2H5l-2.5 2.5L5 17h7"/></svg>
+                <span><strong>Take a guided tour</strong><small></small></span>
+            </button>
+            <button id="tour-restart" class="paper" hidden>Start over</button>
+        </div>
+    </div>
     <nav id="tools" aria-label="Explore">
         <button id="find" class="primary" aria-label="Find a place" aria-controls="panel">
             <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.7"/><path d="m15 15 6 6"/></svg>
@@ -187,7 +196,29 @@
             </div>
         </div>
     </dialog>
+    <section id="tour" class="paper" aria-labelledby="tour-title" hidden>
+        <div class="bar">
+            <span id="tour-count"></span>
+            <button id="tour-leave" aria-label="Leave the tour" title="Leave the tour (Esc)"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+        </div>
+        <div id="tour-track" aria-hidden="true"><i id="tour-progress"></i></div>
+        <div id="tour-text" aria-live="polite">
+            <p id="tour-when"></p>
+            <h2 id="tour-title" tabindex="-1"></h2>
+            <p id="tour-story"></p>
+            <p id="tour-try"></p>
+            <div id="tour-years" role="group" aria-label="Survey year"></div>
+            <button id="tour-show">Show me where</button>
+            <p id="tour-found"></p>
+            <p id="tour-trouble" hidden>This part of the town could not load. <button id="tour-retry">Try again</button></p>
+            <p id="tour-sources"></p>
+        </div>
+        <div id="tour-nav">
+            <button id="tour-back" aria-label="Previous stop">Back</button>
+            <button id="tour-next"><span></span> <svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+        </div>
+    </section>
     <p id="status" class="paper" role="status">Building the town…</p>
-    <noscript><style>#status,nav {display:none}</style>Exploring the town requires JavaScript. <a href="/">Return home</a></noscript>
+    <noscript><style>#status,nav,#tour-invite {display:none}</style>Exploring the town requires JavaScript. <a href="/">Return home</a></noscript>
 </body>
 </html>
