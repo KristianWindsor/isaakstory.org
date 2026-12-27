@@ -48,6 +48,24 @@ novel=$(curl -fsS "$url/novel/") || fail "the novel index isn't served"
 [[ $home == *'href="/novel/"'* ]] || fail "the home page doesn't link to the novel index"
 [[ $home != *'href="/novel/chapter'* && $home != *'href="/chapter'* ]] || fail "the home page still lists chapters"
 [[ $novel == *'href="/"'* ]] || fail "the novel index doesn't link home"
+[[ $home == *'href="/home/home.css"'* && $novel != *'/home/'* ]] || fail "only the home page should load home.css"
+for path in $(grep -oE '/home/[a-z.-]+' <<<"$home"); do
+    curl -fsS "$url$path" | cmp -s - "website$path" || fail "incorrect response for $path"
+done
+
+# The home page shows the encyclopedia only when it has articles. Without one,
+# its URLs lead to the home page or an error, and the count is -1.
+history=$(curl -fsS "$url/history/index.json" 2>/dev/null) || history=''
+articles=$(php -r '$index = json_decode(stream_get_contents(STDIN), true);
+    echo is_array($index) ? count($index) : -1;' <<<"$history")
+[[ $articles -ge 0 || ! -e website/history/index.json ]] || fail "history/index.json isn't valid JSON"
+if [[ $articles -gt 0 ]]; then
+    [[ $home == *'href="/history/"'* ]] || fail "the home page doesn't link to the encyclopedia"
+    history=$(curl -fsS "$url/history/") && [[ $history != "$home" ]] || fail "/history/ isn't served"
+else
+    [[ $home != *'href="/history/"'* ]] || fail "the home page links to an empty encyclopedia"
+fi
+
 check_redirect novel novel/
 
 [[ $home == *'href="/eureka/"'* ]] || fail "the home page doesn't link to /eureka/"
