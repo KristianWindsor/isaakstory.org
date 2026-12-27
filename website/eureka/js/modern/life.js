@@ -5,6 +5,7 @@ import { LAYER as L, Mesher, Wall, clamp, distanceToEdge, inside, rgb, seeded } 
 import { TownMaterial, stateTexture } from '../materials.js';
 import { MODELS } from './cars.js';
 import { Fleet } from './fleet.js';
+import { Household } from './household.js';
 import { Trees } from './trees.js';
 import { ModernSigns } from './signs.js';
 import { OUTFITS, resident } from './people.js';
@@ -36,6 +37,7 @@ export class Life extends THREE.Group {
     this.fleet.build(); this.moving.add(this.fleet);
     this.actors.push(...this.fleet.parked, ...this.fleet.moving, ...this.walkers);
     this.signs.texture.needsUpdate = true;
+    const porch = survey.buildings.findIndex((b) => b._porch); if (porch >= 0) this.add(this.household = new Household(this, porch));
   }
   h(x, z) { return this.terrain.height(x, z); }
   /** The survey gives the top of a crown. A trunk that would stand in the street moves back behind the curb. */
@@ -121,8 +123,11 @@ export class Life extends THREE.Group {
     }
     for (const p of this.people) p.visible = high < 900;
     const at = eye || this.fleet.seen, ahead = high < 14 ? [at, ...this.walkers.filter((q) => !q.flying)] : [];
-    this.trees.update(at); this.fleet.update(dt, at, ahead);
+    this.trees.update(at); this.fleet.update(dt, at, ahead); this.household?.update(dt, high, at);
   }
+
+  /** What has to be drawn before the picture itself. */
+  prepare(renderer, camera, sun) { this.household?.prepare(renderer, camera, sun); }
 
   /** Is this spot paved, so that tires raise no dust? Gravel is hard but loose, and the highways run on past the ground picture. */
   paved(x, z) { return this.streets.edge(x, z) < 0 || (this.hard(x, z) > .6 && this.loose(x, z) < .5) || this.streets.list.some((s) => s.highway && distanceToEdge(s.line, x, z, false) < s.width / 2); }
@@ -133,7 +138,7 @@ export class Life extends THREE.Group {
   room(x, z) { return !this.site.at(x, z, true) && !this.clearings.some((p) => inside(p, x, z)); }
 
   dispose() {
-    this.trees.dispose(); this.fleet.dispose();
+    this.trees.dispose(); this.fleet.dispose(); this.household?.dispose();
     for (const p of this.people) { p.geometry.dispose(); p.dispose(); }
     this.furniture?.geometry.dispose(); this.material.dispose(); this.plain.dispose(); this.state.dispose(); this.signs.texture.dispose();
   }

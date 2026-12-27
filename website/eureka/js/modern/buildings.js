@@ -6,6 +6,7 @@ import { Site } from '../buildings.js';
 import { along, cover, heightAt, offset, planes, profile, slope } from './roofs.js';
 import { BRICKS, DOORS, HAND, HOUSES, KEPT, PAINT, SIGNS, SKIN as S, STEEL, WHITE, draw } from './looks.js';
 import { BRONZE, CEMENT, SILVER, VINYL, awning, door, overhead, pane, ring, sash, shopfront, stoop } from './openings.js';
+import { porch, recess, sheltered } from './porch.js';
 
 const SHOP = new Set(['store', 'bank', 'office', 'hall', 'hotel', 'fire', 'garage', 'lumber']), PLAIN = new Set(['warehouse', 'granary', 'garage', 'fire', 'lumber', 'elevator']);
 const MEAN = { [S.asphalt]: 1.16, [S.seam]: 1.02, [S.membrane]: 1.03 }, FACE = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] }, STONE = rgb(0xd8d2c4), FASCIA = rgb(0xeeeeea);
@@ -34,7 +35,7 @@ export class ModernBuilder {
     const rise = k === 'dwelling' ? (main.p.height > 10.4 ? 1.9 : 1.1) : k === 'church' || k === 'school' ? 1.2 : b.id === 'market-113-b' ? 3 : k === 'hotel' ? .7 : .3; t.floor = main.hi + rise;
     for (const q of parts) if (q.p.open) this.shelter(t, q); else if (k === 'bandstand') this.gazebo(t, q); else this.body(t, q);
     if (k === 'bandstand') return; // all posts and roof
-    t.out = t.walls.filter((w) => w.open && w.len > 3.2); t.front = this.frontWall(t);
+    t.out = t.walls.filter((w) => w.open && w.len > 3.2); t.front = hand.porch ? null : this.frontWall(t); if (hand.porch) porch(this, t);
     if (k === 'dwelling') this.house(t); else if (k === 'autohouse') this.carport(t); else if (k === 'church') this.church(t); else if (k === 'hotel') this.lodging(t);
     else if (k === 'shed') this.shed(t); else if (PLAIN.has(k) || k === 'stable') this.works(t); else this.shop(t);
   }
@@ -81,13 +82,13 @@ export class ModernBuilder {
     }
     const parapet = flush && (k !== 'elevator' || !p.top), thick = r.layer === S.seam ? .32 : small ? .36 : .52;
     // the boards along a roof stand a little in front of the wall below
-    const wallBy = edges.map((w) => (w.joined ? (w.into ? .9 : 0) : w.party ? 0 : -Math.min(over, w.len * .2))), roofBy = edges.map((w) => (w.joined && w.into ? .9 : w.joined || w.party || flush ? (parapet ? 0 : .05) : .12)), inner = offset(poly, wallBy), outer = offset(poly, roofBy), floor = Math.max(t.floor, q.hi + .25);
+    const wallBy = edges.map((w) => (w.joined ? (w.into ? .9 : 0) : w.party ? 0 : -Math.min(over, w.len * .2))), roofBy = edges.map((w) => (w.joined && w.into ? .9 : w.joined || w.party || flush ? (parapet ? 0 : .05) : .12)), under = t.hand.porch && sheltered(t.hand.porch, p), inner = offset(poly, wallBy).map((c) => (under ? recess(t.hand.porch, c) : c)), outer = offset(poly, roofBy), floor = Math.max(t.floor, q.hi + .25);
     // walls
     inner.forEach((a, i) => {
       const e = edges[i], w = new Wall(a, inner[(i + 1) % inner.length]); if (w.len < .4 || w.n[0] * e.n[0] + w.n[1] * e.n[1] < .5) return;
       const front = w.n[0] * t.face[0] + w.n[1] * t.face[1] > .8; w.line = profile(w, roof).map(([s, y]) => [s, y - (parapet ? 0 : .08)]);
       if (parapet && !e.joined) { const top = Math.max(...w.line.map((c) => c[1])); w.parapet = true; w.line = front ? [[0, Math.max(top, high) + (p.storeys > 1 ? 1.6 : 2)], [w.len, Math.max(top, high) + (p.storeys > 1 ? 1.6 : 2)]] : w.line.map(([s, y]) => [s, y + .7]); }
-      Object.assign(w, { part: q, open: !e.joined && !e.party, front, floor, joined: e.joined, party: e.party, low: this.ground(...w.plan(w.len / 2, 1)), inset: Math.max(0, -wallBy[i]) }); t.walls.push(w);
+      Object.assign(w, { part: q, open: !e.joined && !e.party && !(under && front), front, floor, joined: e.joined, party: e.party, low: this.ground(...w.plan(w.len / 2, 1)), inset: Math.max(0, -wallBy[i]), porch: under && w.n[1] > .8 }); t.walls.push(w);
       if (!(e.hidden && !w.parapet)) this.wall(t, w, q);
     });
     // roof, underside and the boards along its edge
@@ -109,7 +110,7 @@ export class ModernBuilder {
     const split = hand.upper || hand.band ? floor + 9 : 0, tall = Math.min(...w.line.map((c) => c[1])), pts = (y) => [[0, y], [w.len, y], ...w.line.slice().reverse()], put = (list, c, l = layer) => m.face(list.map(([s, y]) => w.at(s, y)), list.map(([s, y]) => [s + w.len * .37, y - floor]), l, c, list.map(([, y], i) => (i < 2 ? .82 : 1)));
     if (split && tall > split - 2.5) { const y = Math.min(split, tall - .4); put([[0, sill], [w.len, sill], [w.len, y], [0, y]], color); put(pts(y), hand.upper || color); w.block(m, 0, w.len, y - .35, y + .35, .12, S.paint, look.trim, 0); } else put(pts(low), color);
     if (hand.timber && w.line.length > 2) { const [a, b] = [Math.min(w.line[0][1], w.line.at(-1)[1]), w.line.reduce((p, c) => (c[1] > p[1] ? c : p))]; w.block(m, .2, w.len - .2, a - .3, a + .25, .1, S.paint, look.trim, 0); for (let s = 2.2; s < w.len - 1.5; s += 2.6) { const y = along(w.line, s) - .5; if (y > a + 1) w.block(m, s - .2, s + .2, a, Math.min(y, b[1]), .08, S.paint, look.trim, 0, { under: false }); } }
-    if (!look.masonry && !front && w.len > 4) for (const [a, b] of [[-.02, .36], [w.len - .36, w.len + .02]]) { const y = Math.min(along(w.line, a), along(w.line, b)); w.quad(m, a, b, sill, y, .06, S.paint, look.trim); }
+    if (!look.masonry && !front && !w.porch && w.len > 4) for (const [a, b] of [[-.02, .36], [w.len - .36, w.len + .02]]) { const y = Math.min(along(w.line, a), along(w.line, b)); w.quad(m, a, b, sill, y, .06, S.paint, look.trim); }
     if (w.parapet) { // a metal cap, and the back of the wall as seen over the roof
       const cap = front && hand.faceColor ? STONE : look.steel ? look.trim : rgb(0xc9c7c0);
       for (let j = 1; j < w.line.length; j++) { const [[s0, y0], [s1, y1]] = [w.line[j - 1], w.line[j]], P = (s, y, o) => w.at(s, y, o); m.face([P(s0, y0 + .12, .12), P(s1, y1 + .12, .12), P(s1, y1 + .12, -.75), P(s0, y0 + .12, -.75)], [[s0, 0], [s1, 0], [s1, 1], [s0, 1]], S.paint, cap); m.face([P(s0, y0 - .25, .12), P(s1, y1 - .25, .12), P(s1, y1 + .12, .12), P(s0, y0 + .12, .12)], [[s0, 0], [s1, 0], [s1, .4], [s0, .4]], S.paint, shade(cap, .94)); m.face([P(s1, y1 - 3, -.75), P(s0, y0 - 3, -.75), P(s0, y0 + .12, -.75), P(s1, y1 + .12, -.75)], [[s1, 0], [s0, 0], [s0, 3], [s1, 3]], S.concrete, [.84, .83, .8], .85); }
