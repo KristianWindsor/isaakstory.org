@@ -1,0 +1,75 @@
+---
+kind: business
+aliases: German Bank; German Bank of Eureka; Die Deutsche Bank
+dates: 1888–1920
+facts:
+  Founded: 1888, as the German Bank
+  Renamed: November 1919
+  Failed: August 11, 1920
+  Location: Main and Market streets, Eureka, South Dakota
+  Presidents: F. W. Boettcher, Christian Vorlander
+  Successor: Guaranty State Bank
+---
+# First National Bank of Eureka
+
+The First National Bank of [Eureka, South Dakota](eureka-south-dakota.md), was known as the German Bank from its founding in 1888 until November 1919. It was the larger of the town’s two banks when it collapsed in August 1920. Its president, Christian Vorlander, had been secretly taking its money for years and killed himself as discovery approached.
+
+## German Bank
+
+Fred W. Boettcher opened the German Bank in 1888, a year after the railroad reached Eureka.[^directory] In January 1892 he was elected the town’s first mayor.[^boettcher] The bank stood on the southeast corner of Main and Market, in a small wooden building with its door set across the corner.[^first-site] The rival [Bank of Eureka](bank-of-eureka.md) faced it across Market Street. After that bank and the Exchange Bank closed, the German Bank had the town to itself until 1907.[^directory][^map-1904]
+
+It served the Black Sea Germans who farmed the surrounding country and advertised to them in their own language. It paid interest on deposits, lent money on land, wrote fire insurance and rented safe-deposit boxes for a dollar a year.[^ad-1904][^boxes] In October 1909, after a man was condemned in Aberdeen for murdering a family for the cash in their house, the bank ran an advertisement headed “Sentenced to death!” It told farmers to show any robber their bankbook and say, “There, go and get it if you can.”[^ad-1909]
+
+Christian Vorlander, born in Hessen-Nassau, Germany, in 1862,[^vorlander] was assistant cashier of the Bank of Eureka in 1891. He was the German Bank’s cashier by 1904 and its president by 1909.[^directory][^ad-1904] He was also mayor in 1906–08 and 1916–18.[^vorlander] Under him the bank’s reported deposits grew from $250,000 in 1909 to $1 million in 1919.[^directory]
+
+## The 1907 building
+
+![Color-coded fire insurance map with a two-story brick building marked Bank on a street corner and a drugstore beside it](../img/photos/1921-eureka-first-national-bank-map.jpg)
+
+*The former First National Bank in June 1921, at the corner of Main (top) and Market (right). Pink marks brick. Sanborn Map Company, [Library of Congress](https://www.loc.gov/item/sanborn08230_005/).*
+
+In the spring of 1907 the bank put up a two-story brick building on the southwest corner of Main and Market, where the Bank of Eureka had stood.[^building] It was about 25 feet wide on Market and 85 feet deep along Main. The banking room and its vault were on the ground floor, with a barber in the basement and doctors’ offices at the back.[^map-1913] The brick drugstore built against its south wall the same year later belonged to R. H. Isaak, a son of Solomon Isaak.[^drugstore]
+
+## A new name
+
+In November 1919 the German Bank, “one of a very few by that name in the northwest,” became the First National Bank of Eureka.[^banker] It converted from a state to a national bank on November 18 and received federal charter 11527 ten days later.[^charter][^aberdeen] Its officers were Vorlander, vice presidents M. J. Pufahl and F. G. Schaefer, and cashier Albert Sprick.[^directory] That same month [Eva Roesch](eva-roesch-isaak-1900.md), who had worked in one of the town’s two banks, married the storekeeper Albert Isaak.[^wedding]
+
+## Embezzlement and collapse
+
+Vorlander ran the bank alone. The directors were “seemingly mere dummies,” a federal court later found, and apparently no one else knew that the credits in his account were false.[^strasburg] He was heavily overdrawn and hid it with fictitious entries. To keep the bank supplied with cash he borrowed from other banks on personal notes signed by himself and his officers. They did so, he told an Aberdeen bank in 1917, “because we do not want to show the loan on our books as bills payable.”[^aberdeen]
+
+On August 11, 1920, Vorlander shot himself in the cemetery on the grave of his daughter.[^leader-1921][^leader-1922] The bank never reopened. Aberdeen’s banks were reported to have lost about $125,000.[^leader-1921]
+
+The receiver, Paul C. Keyes, paid creditors 30 percent of their claims in February 1921.[^leader-1921] He then sued several banks and the Vorlander family. In March 1919 Vorlander had bought insurance on his life for his wife and children, paying part of the premiums with the bank’s money, and the courts awarded the receiver three-quarters of the proceeds.[^insurance] By the time the receivership ended in 1932, depositors had recovered 59.1 percent.[^recovery]
+
+## Successors
+
+The Guaranty State Bank took First National’s place in the autumn of 1920. [Albert Isaak](albert-isaak-1887.md) was its vice president throughout the decade.[^directory] It closed in December 1930, along with the [Farmers & Merchants State Bank](farmers-merchants-state-bank-eureka.md).[^closed] The new Eureka State Bank took over its remaining accounts and opened on March 2, 1931.[^eureka-state]
+
+By the 1930s the brick corner was called the Farmers Investment building. It housed the telephone exchange, a dentist, a tin shop and R. H. Isaak’s optometry office.[^tenants]
+
+## References
+
+[^directory]: [Bank directory listings for Eureka](../../research/sources/dakota/eureka-bank-directory-listings-1888-1932.md), 1888–1932.
+[^boettcher]: [*Eureka 1887–1937*](../../research/sources/dakota/eureka-1887-1937.md#mayors-of-eureka), p. 16.
+[^first-site]: Sanborn maps of [1893](https://www.loc.gov/item/sanborn08230_001/) and [1898](https://www.loc.gov/item/sanborn08230_002/), 201 Market. The [plan of pioneer businesses](../../research/sources/dakota/img/eureka-1887-1937/p014-pioneer-business-plat.jpg) names the bank.
+[^map-1904]: Sanborn map, [February 1904](https://www.loc.gov/item/sanborn08230_003/), Main and Market.
+[^ad-1904]: [*Die Eureka Post*](../../research/sources/dakota/newspapers/die-eureka-post-1904-12-21.md), December 21, 1904, advertisement signed by C. Vorlander, cashier.
+[^boxes]: [*Die Eureka Post*](../../research/sources/dakota/newspapers/die-eureka-post-1909-10-28.md), October 28, 1909, notice of safe-deposit boxes.
+[^ad-1909]: [*Die Eureka Post*](../../research/sources/dakota/newspapers/die-eureka-post-1909-10-28.md#zum-tode-verurteilt), October 28, 1909, “Zum Tode verurteilt!”
+[^vorlander]: [*Eureka 1887–1937*](../../research/sources/dakota/eureka-1887-1937.md#christian-vorlander), “Christian Vorlander,” p. 171.
+[^building]: [*Eureka 1887–1937*](../../research/sources/dakota/eureka-1887-1937.md#history-of-the-city-of-eureka), p. 22. The [research dossier](../../research/dossiers/topics/eureka-banks-1887-1937.md#where-each-bank-stood) compares the maps, advertisements and photographs.
+[^map-1913]: Sanborn map, [1913](https://www.loc.gov/item/sanborn08230_004/), sheet 3, 229 Market.
+[^drugstore]: [*Eureka 1887–1937*](../../research/sources/dakota/eureka-1887-1937.md#the-eureka-drug-company), “The Eureka Drug Company,” p. 278.
+[^banker]: *Northwestern Banker*, [February 1920](https://fraser.stlouisfed.org/files/docs/publications/nfr/nwbanker/nwbanker_192002.pdf#page=62), South Dakota news.
+[^charter]: *Annual Report of the Comptroller of the Currency*, 1920, vol. 1, [p. 180](https://fraser.stlouisfed.org/files/docs/publications/comp/1920s/compcurr_1920_Vol1.pdf#page=191).
+[^aberdeen]: [*Keyes v. First National Bank of Aberdeen*](https://law.justia.com/cases/federal/appellate-courts/F2/25/684/1548595/), 25 F.2d 684 (8th Cir. 1928).
+[^wedding]: South Dakota [Record of Marriage 71412](https://www.ancestry.com/imageviewer/collections/8561/images/SDVR_M_6-3165), November 11, 1919, and Allegra McBirney, [“Grandfather Isaak’s General Store”](../../research/sources/dakota/grandfather-isaaks-general-store.md).
+[^strasburg]: [*Keyes v. Security State Bank of Strasburg*](https://www.courtlistener.com/opinion/8850738/keyes-v-security-state-bank/), 300 F. 897 (8th Cir. 1924).
+[^leader-1921]: [*Madison Daily Leader*](../../research/sources/dakota/newspapers/madison-daily-leader-1921-1922-eureka-bank-failure.md#5-february-1921), February 5, 1921.
+[^leader-1922]: [*Madison Daily Leader*](../../research/sources/dakota/newspapers/madison-daily-leader-1921-1922-eureka-bank-failure.md#20-march-1922), March 20, 1922.
+[^insurance]: [*Vorlander v. Keyes*](https://law.justia.com/cases/federal/appellate-courts/F2/1/67/1506988/), 1 F.2d 67 (8th Cir. 1924).
+[^recovery]: Historical Bank Runs database, [First National Bank, Eureka](https://finhist.com/bank-runs/episodes/1152701448.html).
+[^closed]: [*Eureka 1887–1937*](../../research/sources/dakota/eureka-1887-1937.md#september-1925may-1930-ferdinand-hochhalter-supt), history of the public schools, p. 187.
+[^eureka-state]: [*Eureka 1887–1937*](../../research/sources/dakota/eureka-1887-1937.md#a-home-owned-institution), “A Home Owned Institution,” p. 172.
+[^tenants]: *Eureka 1887–1937*, [Dakota Central Telephone Company](../../research/sources/dakota/eureka-1887-1937.md#dakota-central-telephone-company), [Dr. P. W. Treick](../../research/sources/dakota/eureka-1887-1937.md#dr-p-w-treick) and [Eureka Drug Company](../../research/sources/dakota/eureka-1887-1937.md#the-eureka-drug-company).
