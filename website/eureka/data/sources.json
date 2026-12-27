@@ -1,5 +1,5 @@
 {
-  "about": "Sources cited by key from surveys.json and places.json. 'repo' is a file in this repository; 'url' is a page elsewhere.",
+  "about": "Sources cited by key from surveys.json, places.json, views.json and tour.json. 'repo' is a file in this repository; 'url' is a page elsewhere.",
   "sources": {
     "map-1893": { "title": "Sanborn-Perris Map Co., Eureka, November 1893", "note": "Library of Congress", "url": "https://www.loc.gov/resource/g4184em.g082301893/" },
     "map-1898": { "title": "Sanborn-Perris Map Co., Eureka, October 1898", "note": "Library of Congress", "url": "https://www.loc.gov/resource/g4184em.g082301898/" },
@@ -21,6 +21,8 @@
     "gallery": { "title": "Isaak family photo gallery", "url": "https://isaakstory.org/photo-gallery" },
     "photo-band": { "title": "Photograph of the Eureka band, 1922", "note": "Eureka Pioneer Museum, no. 771", "url": "https://digitalcollections.northern.edu/digital/collection/Eureka/id/771" },
     "memoir": { "title": "Gottlieb Isaak’s autobiography, 1914", "repo": "research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md" },
+    "allegra-memoir": { "title": "Allegra McBirney, “Grandfather Isaak’s General Store”", "repo": "research/sources/dakota/grandfather-isaaks-general-store.md" },
+    "albert": { "title": "Research notes on Albert Isaak and his family", "repo": "research/dossiers/people/albert-isaak-1887.md" },
     "wedding": { "title": "Golden wedding of Gottlieb and Louise Isaak", "note": "Die Eureka Post, 21 December 1904", "repo": "research/sources/dakota/gottlieb-isaak-golden-wedding-1904.md" },
     "mewing": { "title": "Obituary of Charles Mewing, 1907", "repo": "research/sources/dakota/charles-hermann-mewing-1860-1907-obituary.md" },
     "david-obituary": { "title": "Funeral account of David Isaak, 1917", "repo": "research/sources/dakota/david-isaak-1860-1917-obituary.md" },

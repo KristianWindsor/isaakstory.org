@@ -87,7 +87,7 @@ export class Markers {
     if (this.last === key) return;
     this.last = key;
     $('north').querySelector('svg').style.transform = 'rotate(' + (c.map ? 0 : c.heading) + 'rad)';
-    const boxes = ['tools', 'camera', 'panel', 'caption', 'timeline'].map(id => $(id).getBoundingClientRect());
+    const boxes = ['tools', 'camera', 'panel', 'caption', 'timeline', 'tour-invite', 'tour'].map(id => $(id).getBoundingClientRect());
     const fits = (x, y, w, h) => x > 7 && y > 78 && x + w < innerWidth - 7 && y + h < innerHeight - 10 &&
       boxes.every(q => x + w + 9 < q.left || x > q.right + 9 || y + h + 12 < q.top || y > q.bottom + 12);
     const place = (item, x, y, w, h, angle = 0) => {
