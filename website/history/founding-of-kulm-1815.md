@@ -1,6 +1,7 @@
 ---
 kind: event
 dates: 1815
+novel: the-tsars-manifesto; kolonne; the-capping
 facts:
   Place: "[Kulm, Bessarabia](kulm-bessarabia.md)"
   Migration leader: "[Gottfried Radach](gottfried-radach.md)"

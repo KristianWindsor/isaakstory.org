@@ -71,8 +71,8 @@
     {"year": 1807, "title": "Napoleon creates the Duchy of Warsaw", "text": "In the treaties of Tilsit, Prussia loses about half its land. Most of its Polish gains become a duchy under the king of Saxony. Danzig becomes a free city, and Białystok goes to Russia.", "mark": "Duchy of Warsaw"},
     {"year": 1809, "title": "The duchy grows, and Finland changes hands", "text": "After losing a war with Napoleon, Austria gives up Cracow, Lublin and Zamość to the Duchy of Warsaw. In the north, Sweden cedes Finland to Russia."},
     {"year": 1812, "title": "Russia annexes Bessarabia", "text": "The Treaty of Bucharest, signed on 28 May, gives Russia the eastern half of Moldavia and the Ottoman districts by the Black Sea, where [Kulm](/history/kulm-bessarabia) will be founded. All of it becomes Bessarabia. Four weeks later Napoleon invades Russia.", "mark": "Bessarabia"},
-    {"year": 1813, "title": "The tsar invites colonists", "text": "Russian troops occupy the Duchy of Warsaw. On 29 November Tsar Alexander I [invites the Germans living there](/history/pabianice#emigration-to-bessarabia) to settle in Bessarabia."},
-    {"year": 1815, "title": "The Congress of Vienna redraws the map", "text": "Most of the duchy becomes a Kingdom of Poland, with the tsar as king. Prussia gets Posen back, and Cracow becomes a free city. In Bessarabia, German colonists found [Kulm](/history/kulm-bessarabia), where [Karl Isaak](/family-tree/#person/c117) settles.", "mark": "Congress of Vienna"},
+    {"year": 1813, "title": "The tsar invites colonists", "text": "Russian troops occupy the Duchy of Warsaw. On 29 November Tsar Alexander I [invites the Germans living there](/history/founding-of-kulm-1815#the-invitation) to settle in Bessarabia."},
+    {"year": 1815, "title": "The Congress of Vienna redraws the map", "text": "Most of the duchy becomes a Kingdom of Poland, with the tsar as king. Prussia gets Posen back, and Cracow becomes a free city. In Bessarabia, German colonists [found Kulm](/history/founding-of-kulm-1815), where [Karl Isaak](/family-tree/#person/c117) settles.", "mark": "Congress of Vienna"},
     {"year": 1832, "title": "Poland loses its constitution", "text": "After a failed uprising, Tsar Nicholas I declares the kingdom a permanent part of the Russian Empire. Its name remains."},
     {"year": 1846, "title": "Austria annexes Cracow", "text": "The free city loses its independence after a failed uprising."},
     {"year": 1856, "title": "Russia loses southern Bessarabia", "text": "After the Crimean War, a strip along the lower Danube goes to Moldavia. [Kulm](/history/kulm-bessarabia) stays in Russia, and so does the site of [Sofiental](/history/sofiental-bessarabia)."},
@@ -109,7 +109,7 @@
   ],
   "places": [
     {"id": "pabianice", "name": "Pabianice", "lon": 19.3581, "lat": 51.6642, "from": 1796, "to": 1815, "note": "The Isaaks came to Bessarabia from this area, which German records call Fabianitz. [Karl Isaak’s](/family-tree/#person/c117) death entry gives it as his birthplace. A family register seems to say Brandenburg."},
-    {"id": "kulm", "name": "Kulm", "lon": 29.0464, "lat": 46.25, "from": 1815, "to": 1861, "note": "A German colony founded in 1815. [Karl Isaak](/family-tree/#person/c117) farmed here, and [Gottlieb Isaak](/family-tree/#person/c152) was born here in 1834. Today it is Pidhirne, Ukraine."},
+    {"id": "kulm", "name": "Kulm", "lon": 29.0464, "lat": 46.25, "from": 1815, "to": 1861, "note": "A German colony [founded in 1815](/history/founding-of-kulm-1815). [Karl Isaak](/family-tree/#person/c117) farmed here, and [Gottlieb Isaak](/family-tree/#person/c152) was born here in 1834. Today it is Pidhirne, Ukraine."},
     {"id": "sofiental", "name": "Sofiental", "lon": 30.2894, "lat": 46.0492, "from": 1861, "to": 1877, "note": "[Gottlieb’s](/family-tree/#person/c152) family moved here between 1860 and 1862 and left for America in 1878. Today it is Sofiivka, Ukraine."}
   ],
   "cities": [

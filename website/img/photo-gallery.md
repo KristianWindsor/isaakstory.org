@@ -56,7 +56,7 @@ Source: Eureka Pioneer Museum Collection, no. 771
 
 ![Edith Allegra Isaak with her Roesch grandparents, 1930](/img/photos/1930-allegra-roesch-grandparents.jpg)
 
-*[Allegra](/family-tree/#person/c211) with her [Roesch grandparents](/history/eva-roesch-isaak-1900), near Eureka, South Dakota, 1930.*
+*[Allegra](/family-tree/#person/c211) with her [Roesch grandparents](/history/roesch-family#sundays-on-the-farm), near Eureka, South Dakota, 1930.*
 
 Grandma Roesch with little Allegra, Grandpa with a new lamb, and a very nervous mother sheep in the foreground.
 
