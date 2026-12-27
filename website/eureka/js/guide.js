@@ -16,7 +16,7 @@ export function button(text, action, style) {
   b.addEventListener('click', action);
   return b;
 }
-function link(text, href) {
+export function link(text, href) {
   const a = node('a', text);
   a.href = href;
   a.target = '_blank';
@@ -27,7 +27,7 @@ const p = text => node('p', text);
 const note = text => node('p', text, 'note');
 const warning = text => node('p', text, 'note caution');
 const section = text => node('h3', text);
-const repo = 'https://github.com/KristianWindsor/isaakstory.org/blob/main/';
+export const repo = 'https://github.com/KristianWindsor/isaakstory.org/blob/main/';
 const normalize = str => str.toLowerCase().replace(/[^a-z0-9½]+/g, ' ').trim();
 const titleCase = str => str[0].toUpperCase() + str.slice(1);
 export const covered = (survey, x, z) => survey.coverage.some(poly => inside(poly, x, z));

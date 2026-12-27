@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs';
 import {strict as assert} from 'node:assert';
-import {familyTree, connection, rootPath, kinship, searchFamily, years} from '../website/family-tree/js/family.js';
+import {familyTree, connection, eldest, household, rootPath, kinship, searchFamily, years} from '../website/family-tree/js/family.js';
 import {Ray, Vector3} from '../website/eureka/vendor/three-0.188.0.min.js';
 import {initial, layout, levelHeight, projection, reachAt, turn, twigWidth, angleDelta, facing} from '../website/family-tree/js/layout.js';
 import {approach, closest, flight, hub, orbit, place, refocus} from '../website/family-tree/js/camera.js';
@@ -10,6 +10,8 @@ import {sightlines} from '../website/family-tree/js/sight.js';
 import {specimens} from '../website/family-tree/js/wood.js';
 import {routePoints} from '../website/family-tree/js/trail.js';
 import {nameplates} from '../website/family-tree/js/labels.js';
+import {familyCard} from '../website/family-tree/js/card.js';
+import {closeFamily, gather} from '../website/family-tree/js/kin.js';
 
 const data = JSON.parse(readFileSync('website/family-tree/data/family.json','utf8'));
 const ids = new Set(data.people.map(p=>p.id));
@@ -107,6 +109,66 @@ for (const name of ['Maria Mueller','Marie Mueller','Maria Muller','Marie Miller
     assert.equal(searchFamily(tree.people,name)[0].id,'c220s');
 }
 assert.equal(get('c194s').name,'Gladys Sierwald?','Preserve the unresolved chart reading');
+
+// The immediate family of everyone, compared with the raw entries.
+const rows=new Map(data.people.map(row=>[row.id,row]));
+const sorted=list=>[...list].sort();
+for (const p of tree.people) {
+    const row=rows.get(p.id), parents=row.parents || [], family=household(p);
+    const ids=group=>sorted(family[group].map(k=>k.person.id));
+    const siblings=data.people.filter(q=>q!==row && q.parents?.some(id=>parents.includes(id)));
+    assert.deepEqual(ids('parents'),sorted(parents),p.id+' parents');
+    assert.deepEqual(ids('siblings'),sorted(siblings.map(q=>q.id)),p.id+' siblings');
+    assert.deepEqual(ids('partners'),sorted([row.partner,...data.people.filter(q=>q.partner===p.id).map(q=>q.id)].filter(Boolean)),p.id+' partners');
+    assert.deepEqual(ids('children'),sorted(data.people.filter(q=>q.parents?.includes(p.id)).map(q=>q.id)),p.id+' children');
+    for (const {person,shared,possible} of family.siblings) {
+        const other=rows.get(person.id);
+        assert.deepEqual(shared.map(q=>q.id),parents.filter(id=>other.parents.includes(id)),'Parents shared by '+p.id+' and '+person.id);
+        assert.equal(possible,row.link==='possible' || other.link==='possible','Certainty of '+p.id+' and '+person.id);
+    }
+    const everyone=Object.values(family).flat().map(k=>k.person);
+    assert.equal(new Set([p,...everyone]).size,everyone.length+1,p.id+' has someone in two groups');
+}
+{
+    const siblings=id=>household(get(id)).siblings;
+    const names=id=>siblings(id).map(s=>s.person.name);
+    for (const name of ['Jacob','Daniel','Solomon','Emanuel','Simon']) assert.ok(names('c207').includes(name+' Isaak'),name+' is David’s brother');
+    assert.ok(siblings('c207').find(s=>s.person.id==='son').possible,'Keep the unnamed son and his question mark');
+    // Karl and Gottlieb each had a Daniel. They must never trade places.
+    assert.ok(siblings('c152').some(s=>s.person.id==='c131') && siblings('c207').some(s=>s.person.id==='c162'));
+    assert.ok(![...siblings('c152')].some(s=>s.person.id==='c162') && !siblings('c207').some(s=>s.person.id==='c131'));
+    const row=eldest([...siblings('c207'),{person:get('c207')}]).map(k=>k.person);
+    assert.ok(row.indexOf(get('c169'))<row.indexOf(get('c207')) && row.indexOf(get('c207'))<row.indexOf(get('c220')),'Eldest first');
+    assert.equal(household(get('c152s')).siblings.length,0,'A spouse has no recorded siblings here');
+}
+
+// The same people in the panel, on just enough of a page to build it.
+{
+    globalThis.document={createElement:tag=>({tag,children:[],attributes:{},dataset:{},
+        append(...items) {this.children.push(...items);},setAttribute(name,value) {this.attributes[name]=value;}})};
+    const all=el=>[el,...el.children.flatMap(all)];
+    for (const p of tree.people) {
+        const card=all(familyCard(p,{mode:'family'})), family=household(p);
+        const chips=card.filter(el=>el.dataset.person);
+        assert.deepEqual(sorted(chips.filter(el=>!el.attributes['aria-current']).map(el=>el.dataset.person)),
+            sorted(Object.values(family).flat().map(k=>k.person.id)),p.id+' panel');
+        assert.equal(chips.filter(el=>el.attributes['aria-current']).length,family.siblings.length ? 1 : 0,p.id+' in their own row');
+        for (const role of ['siblings','children']) {
+            const group=card.find(el=>el.className==='group '+{siblings:'sibling',children:'child'}[role]);
+            const unsure=family[role].filter(k=>k.possible).length, known=family[role].length-unsure;
+            if (!family[role].length) continue;
+            assert.equal(group.children[0].children[0].textContent,[known && known+' known',unsure && unsure+' possible'].filter(Boolean).join(', '),p.id+' '+role);
+            // Never name someone with two recorded parents, or a doubtful link, as having one.
+            const note=all(group).find(el=>el.tag==='p')?.textContent || '';
+            const single=family[role].filter(k=>k.person.parents.length===1);
+            assert.equal(!!note && role==='children',role==='children' && (single.length===family[role].length || single.some(k=>!k.possible)),p.id+' note on children');
+        }
+        const silent=card.some(el=>el.tag==='p' && el.textContent==='The other parent isn’t recorded here.');
+        if (p.parents.length===1) assert.ok(silent,p.id+' has one recorded parent');
+        for (const el of card.filter(el=>el.dataset.mode)) assert.ok(!/^Dr\./.test(el.textContent),'A title is not a name');
+    }
+    delete globalThis.document;
+}
 
 layout(tree);
 const camera = initial;
@@ -545,5 +607,53 @@ for (const start of [{},crowded]) {
         for (const p of orbit.shown.keys()) if (p!==tree.root) met.add(p.branch);
     }
     assert.equal(met.size,tree.sectors.length,'Every family should be named during a full turn');
+}
+// The close view of an immediate family. From the opening side of each branch,
+// everyone in it stands within the view. The names go to the person selected,
+// both parents and nearly all siblings.
+{
+    const worth={self:3,parent:2,sibling:2,partner:1,child:1};
+    for (const [shape,most,panel] of [[{...desktop,right:1027,cx:513.5,cy:469,top:148,floor:890},1,370],[{...narrow,cy:262,bottom:430,floor:428},0.8,0]]) {
+        const blocks=panel ? [{left:43,top:27,right:323,bottom:140,width:280},{left:584,top:813,right:857,bottom:858,width:273}] :
+            [{left:16,top:14,right:182,bottom:92,width:166},{left:205,top:14,right:374,bottom:50,width:169}];
+        let named=0, siblings=0;
+        for (const p of tree.people.filter((p,i)=>p.direct || i%5===0)) {
+            const kin=closeFamily(tree,p), stage={...shape,blocks,solid:b=>!b || kin.limbs.has(b)};
+            // Each limb takes the role of someone it carries, by the raw entries.
+            const raw=q=>rows.get(q.id).parents || [], own=raw(p);
+            const kind={self:q=>q===p,sibling:q=>q!==p && raw(q).some(id=>own.includes(id)),child:q=>raw(q).includes(p.id)};
+            for (const [b,role] of kin.limbs) {
+                const pair=[b.edges[0].a,b.edges[0].b], ends=b.edges.map(e=>e.b);
+                if (kind[role]) assert.ok(ends.some(kind[role]),p.id+' has a limb for the wrong '+role);
+                else if (role==='partner') assert.ok(pair.includes(p) && b.partner,p.id+' has a limb for the wrong partner');
+                else if (role==='parent') assert.ok(pair.every(q=>own.includes(q.id)),p.id+' has a limb for the wrong parents');
+                else assert.ok(role==='base' && !ends.some(q=>kind.self(q) || kind.sibling(q) || kind.child(q)),p.id+' has a limb without a role');
+            }
+            for (const q of kin.people) if (q!==tree.root && kin.role(q)!=='partner') {
+                assert.ok([...kin.limbs.keys()].some(b=>b.edges.some(e=>e.a===q || e.b===q)),q.id+' has no limb beside '+p.id);
+            }
+            const size=q=>({w:panel ? Math.max(118,q.name.length*7+14) : q.name.replace(/ Isaak$/,'').length*7+8,h:panel ? 36 : 22,roomy:true});
+            const placed=(lens,people)=>{
+                for (const q of people) q.screen={...lens.project(q.pos),pin:1,label:1,rank:worth[kin.role(q)]*10};
+                const names=nameplates({standing:q=>worth[kin.role(q)],landmark:()=>false,admits:()=>true,text:size,clear:()=>true});
+                names.arrange(people,stage,{now:0,still:true,limit:99,held:new Set(),stage:[]});
+                return new Set(people.filter(names.up));
+            };
+            const yaw=p===tree.root ? 0 : tree.sectors[p.branch].yaw;
+            const shot=projection(gather(tree,stage,sight,kin,yaw,{size,placed}),stage);
+            if (p!==tree.root) assert.equal(facing(tree,shot.outlook),p.branch,p.id+' wrong branch in the close view');
+            for (const q of kin.people) {
+                const {x,y}=shot.project(q.pos);
+                assert.ok(x>0 && x<stage.right && y>0 && y<stage.floor,q.id+' is out of view beside '+p.id);
+            }
+            const up=placed(shot,kin.people);
+            for (const q of kin.people) if (q===p || kin.role(q)==='parent') assert.ok(up.has(q),q.id+' has no name beside '+p.id);
+            const brood=kin.people.filter(q=>kin.role(q)==='sibling');
+            siblings+=brood.length;
+            named+=brood.filter(q=>up.has(q)).length;
+        }
+        assert.ok(named>=siblings*most*0.95,'Only '+named+' of '+siblings+' siblings are named in the close view');
+        console.log('Close view',panel ? 'on a desktop:' : 'on a phone:',named,'of',siblings,'siblings named');
+    }
 }
 console.log('Family tree checked',tree.people.length,'entries and',tree.edges.length,'links');

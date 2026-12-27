@@ -165,6 +165,7 @@ export class Album {
     const { opener } = this, how = this.dialog.returnValue;
     this.sequence++;
     this.peek(false);
+    this.mark();
     this.left(how);
     (how !== 'walk' && opener?.isConnected && opener !== document.body && !opener.hidden ? opener : $('view')).focus({ preventScroll: true });
   }
@@ -193,6 +194,36 @@ export class Album {
     for (const [key, value] of [['show-photo', 100], ['split', 50], ['show-model', 0]]) {
       $(key).setAttribute('aria-pressed', key === 'split' ? percent > 0 && percent < 100 : value === percent);
     }
+  }
+
+  /**
+   * Ring part of the photograph, or clear the ring. The place is [left, top,
+   * width, height] in fractions of the whole scan. A `loupe`, [left, top,
+   * width], enlarges it over a clear part of the picture.
+   */
+  mark(ring, loupe) {
+    for (const el of $('plate').querySelectorAll('.ring')) el.remove();
+    if (!ring) return;
+    const [x, y, w, h] = this.view.print || [0, 0, 1, 1], percent = n => n * 100 + '%';
+    const add = ([left, top, width, height], style) => {
+      const el = document.createElement('div');
+      el.className = style;
+      Object.assign(el.style, { left: percent((left - x) / w), top: percent((top - y) / h), width: percent(width / w), height: percent(height / h) });
+      $('plate').append(el);
+      return el;
+    };
+    add(ring, 'ring');
+    if (!loupe) return;
+    const [left, top, width, height] = ring, img = document.createElement('img');
+    img.src = this.view.src;
+    img.alt = '';
+    Object.assign(img.style, { width: percent(1 / width), height: percent(1 / height), left: percent(-left / width), top: percent(-top / height) });
+    add([...loupe, loupe[2] * height / width], 'ring loupe').append(img);
+  }
+
+  /** How much of the print shows the photograph just now, from the left, in percent. */
+  get showing() {
+    return $('plate').classList.contains('peek') ? 100 - 100 * Math.round(this.split / 100) : this.split;
   }
 
   /** While held, show whichever of the photograph and the town is hidden. */
@@ -304,6 +335,7 @@ export class Album {
     this.view = view;
     this.ready = false;
     this.peek(false);
+    this.mark();
     plate.hidden = true;
     plate.classList.remove('developed');
     $('comparison').inert = true;
@@ -385,8 +417,7 @@ export class Album {
 
   /** Paint the photograph into a frame of the town, as it shows on the screen. */
   overlay(g, scale, rect) {
-    const { print } = this, peeking = $('plate').classList.contains('peek');
-    const part = peeking ? 1 - Math.round(this.split / 100) : this.split / 100;
+    const { print } = this, peeking = $('plate').classList.contains('peek'), part = this.showing / 100;
     if (!print || !part || $('plate').hidden) return;
     g.save();
     g.globalAlpha = peeking ? 1 : +getComputedStyle($('exposure')).opacity;

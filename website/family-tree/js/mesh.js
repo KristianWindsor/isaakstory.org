@@ -126,16 +126,17 @@ function foliage(leaves) {
     return {geometry,groups};
 }
 
-// One texel per piece of the family graph. A zero alpha removes the
-// entire piece in branch view. All rendered fragments remain opaque.
+// One texel per piece of the family graph. A zero alpha removes the entire
+// piece in branch view. A partial one fades it behind the family in question:
+// it sinks to the back of the depth range, so it can never cover a relative.
 // Distances are measured from the eye along the view.
 const lighting=`
     uniform sampler2D tones;
-    uniform float focus;
+    uniform float focus,calm;
     uniform vec2 leafBand;
     attribute float slot;
     attribute vec3 core;
-    varying vec3 illumination;
+    varying vec4 illumination;
     varying float range;
     // Shrink a leaf toward its stalk, or a twig toward its own center line.
     vec3 slim(vec3 pos) {
@@ -144,15 +145,18 @@ const lighting=`
         if (leafBand.y>0.) size*=smoothstep(leafBand.x,leafBand.y,away);
         return core+(pos-core)*size;
     }
-    void frame(vec4 p) {
+    // Leaves and twigs are scenery. They fade furthest around a family.
+    void frame(vec4 p,bool scenery) {
         range=-p.z;
         vec4 tone=texelFetch(tones,ivec2(int(slot),0),0);
-        illumination=tone.rgb*2.;
+        illumination=vec4(tone.rgb*2.,tone.a*(scenery ? 1.-.86*calm : 1.));
         gl_Position=tone.a==0. ? vec4(2.,2.,2.,1.) : projectionMatrix*p;
+        if (illumination.a<.99) gl_Position.z=gl_Position.w*.99+gl_Position.z*.01;
     }`;
 
 function woodMaterial(shared) {
     return new ShaderMaterial({
+        transparent:true,
         uniforms:{...shared,bark:{value:barkTexture()}},
         vertexShader:`${lighting}
             attribute vec3 grain,axis;
@@ -161,7 +165,7 @@ function woodMaterial(shared) {
             varying float altitude,depth;
             void main(){
                 vec4 p=modelViewMatrix*vec4(twig>.5 ? slim(position) : position,1.);
-                frame(p);
+                frame(p,twig>.5);
                 altitude=position.y;
                 depth=p.z+focus;
                 N=normalMatrix*normal;
@@ -169,7 +173,7 @@ function woodMaterial(shared) {
                 uvs=grain;
             }`,
         fragmentShader:`
-            varying vec3 illumination;
+            varying vec4 illumination;
             uniform sampler2D bark;
             uniform bool neon;
             uniform vec2 woodBand,haze;
@@ -207,13 +211,14 @@ function woodMaterial(shared) {
                 }
                 color*=.70+.30*smoothstep(-80.,120.,altitude);
                 color=mix(color,vec3(.036,.085,.145),clamp(-depth/haze.x,0.,haze.y));
-                gl_FragColor=vec4(color*illumination,1.);
+                gl_FragColor=vec4(color*illumination.rgb,illumination.a);
             }`
     });
 }
 
 function leafMaterial(shared) {
     return new ShaderMaterial({
+        transparent:true,
         side:DoubleSide,
         uniforms:shared,
         vertexShader:`${lighting}
@@ -223,7 +228,7 @@ function leafMaterial(shared) {
             varying vec3 tint;
             void main(){
                 vec4 p=modelViewMatrix*vec4(slim(position),1.);
-                frame(p);
+                frame(p,true);
                 vec3 n=normalize(normalMatrix*normal);
                 float face=abs(dot(n,normalize(vec3(-.43,.83,.56))));
                 float shine=pow(face,6.)*pigment.x;
@@ -237,8 +242,9 @@ function leafMaterial(shared) {
                 tint=mix(tint,vec3(.04,.13,.19),clamp(-(p.z+focus)/(haze.x*.923),0.,haze.y+.05));
             }`,
         fragmentShader:`
-            varying vec3 tint,illumination;
-            void main(){gl_FragColor=vec4(tint*illumination,1.);}`
+            varying vec3 tint;
+            varying vec4 illumination;
+            void main(){gl_FragColor=vec4(tint*illumination.rgb,illumination.a);}`
     });
 }
 
@@ -261,7 +267,7 @@ export function createModel(canvas,surfaces,lightingData) {
     const camera=new PerspectiveCamera(30,1,100,8000);
     const scene=new Scene();
     const tones=new DataTexture(lightingData,lightingData.length/4,1);
-    const uniforms={tones:{value:tones},neon:{value:true},focus:{value:1},
+    const uniforms={tones:{value:tones},neon:{value:true},focus:{value:1},calm:{value:0},
         haze:{value:[1,1]},leafBand:{value:[0,0]},woodBand:{value:[0,0]}};
     const bark=woodMaterial(uniforms), leaf=leafMaterial(uniforms);
     for (const surface of surfaces) {
@@ -274,8 +280,9 @@ export function createModel(canvas,surfaces,lightingData) {
             renderer.setPixelRatio(ratio);
             renderer.setSize(width,height,false);
         },
-        draw({eye,yaw,ox,oy,scale,reach,radial,focus,near,clear},width,height,generation,neon) {
+        draw({eye,yaw,ox,oy,scale,reach,radial,focus,near,clear},width,height,generation,neon,calm=0) {
             tones.needsUpdate=true;
+            uniforms.calm.value=calm;
             uniforms.neon.value=neon;
             uniforms.focus.value=focus;
             // Up close, let the far side of the tree recede sooner.

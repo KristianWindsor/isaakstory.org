@@ -5,7 +5,7 @@ import { Sky } from './sky.js';
 import { Sun } from './light.js';
 import { Town } from './town.js';
 import { Site } from './buildings.js';
-import { centroid, clamp } from './kit.js';
+import { centroid, clamp, lerp } from './kit.js';
 import { Season } from './season.js';
 import { Controls } from './controls.js';
 import { Life } from './life.js';
@@ -15,6 +15,7 @@ import { Markers } from './markers.js';
 import { Riding } from './riding.js';
 import { Album, addPhotographers, pickPhoto } from './photographs.js';
 import { Viewfinder, usualLens } from './viewfinder.js';
+import { Tour } from './tour.js';
 
 async function load(name) {
   const r = await fetch('/eureka/data/' + name + '.json');
@@ -32,8 +33,8 @@ function hint(text, duration = 5000) {
 }
 
 async function start() {
-  const [index, townData, terrainData, looks, { places }, { sources }, { views }, { scenes }] = await Promise.all(
-    ['surveys', 'town', 'terrain', 'looks', 'places', 'sources', 'views', 'scenes'].map(load));
+  const [index, townData, terrainData, looks, { places }, { sources }, { views }, { scenes }, stops] = await Promise.all(
+    ['surveys', 'town', 'terrain', 'looks', 'places', 'sources', 'views', 'scenes', 'tour'].map(load));
   townData.looks = looks.buildings;
   townData.scenes = scenes.map(s => ({ ...s, years: views.find(v => v.id === s.view).years }));
   const canvas = $('view'), atlas = new Atlas($('atlas'));
@@ -69,7 +70,7 @@ async function start() {
       const year = [asked, shown.year].find(y => view.years.includes(y)) || view.years[0];
       try {
         // Dissolve from the old town to the new one, however long it takes to build.
-        await show(year, () => { if (!finder.held) finder.hold(); });
+        await show(year, () => finder.hold());
       } catch (error) {
         mark(shown.year);
         $('status').hidden = true;
@@ -115,24 +116,38 @@ async function start() {
   const compact = () => innerWidth <= 700 && !(innerHeight <= 600 && innerWidth > innerHeight);
 
   // Keep the subject centred in the visible part of the view, including on phones.
+  const aside = { x: 0, y: 0 };
   function frame() {
-    const box = $('panel').getBoundingClientRect();
-    controls.offsetX = box.width && !compact() ? Math.round(box.right / 2) : 0;
-    controls.offsetY = box.height && compact() ? Math.round((box.top + 65 - innerHeight) / 2) : 0;
+    const box = $($('tour').hidden ? 'panel' : 'tour').getBoundingClientRect();
+    aside.x = box.width && !compact() ? Math.round(box.right / 2) : 0;
+    aside.y = box.height && compact() ? Math.round((box.top + 65 - innerHeight) / 2) : 0;
+  }
+  // The view slides over when a card comes or goes.
+  function slide(ease) {
+    const step = (a, b) => Math.abs(b - a) < .5 ? b : lerp(a, b, ease);
+    controls.offsetX = step(controls.offsetX, aside.x);
+    controls.offsetY = step(controls.offsetY, aside.y);
     if (!finder.active) camera.setViewOffset(innerWidth, innerHeight, -controls.offsetX, -controls.offsetY, innerWidth, innerHeight);
     markers.last = '';
   }
   function usual() {
     camera.fov = usualLens();
-    frame();
+    slide(0);
   }
   function resize() {
     renderer?.setSize(innerWidth, innerHeight, false);
+    frame();
+    slide(1);
     usual();
     finder.resize();
   }
   addEventListener('resize', resize);
-  new ResizeObserver(frame).observe($('panel'));
+  const cards = new ResizeObserver(() => {
+    document.body.style.setProperty('--tour', $('tour').offsetHeight + 'px'); // room for it below a photograph on a phone
+    frame();
+  });
+  cards.observe($('panel'));
+  cards.observe($('tour'));
 
   // Share a survey and a named place, never a visitor's free-text search.
   function permalink() {
@@ -390,6 +405,8 @@ async function start() {
       if (token !== request) return;
       throw error;
     }
+    // The tour's camera comes to rest before the town changes.
+    await finder.rest(() => token === request);
     if (token !== request) return;
     // A modern survey brings its own ground, streets, builder and traffic.
     const modern = survey.terrain && renderer ? await prepareModern(survey) : null;
@@ -497,13 +514,36 @@ async function start() {
     hint(small ? 'Tap a building to explore. Pinch to zoom.' : 'Choose a building to explore. Drag to move, scroll to zoom, right-drag to turn.', 7500);
   }
 
+  const tour = new Tour({
+    tour: stops, sources, controls, album, finder, compact, say: hint,
+    year: () => shown.year,
+    label: year => index.surveys.find(s => s.year === year).label,
+    // The last frame stays up while the town changes behind it, until the tour moves on.
+    show: year => show(year, () => finder.hold()).catch(error => {
+      mark(shown.year);
+      $('status').hidden = true;
+      throw error;
+    }),
+    fetch: year => { load(year).catch(() => {}); },
+    clear() {
+      riding.leave();
+      if (controls.map) map(false);
+      close();
+    },
+    busy: () => guide.page || controls.map || controls.riding,
+  });
+
   let last = performance.now();
   function draw(now) {
     const dt = clamp((now - last) / 1000, 0, .1);
     last = now;
     // The visitor's own controls keep working while the camera is handed back.
     if (!album.dialog.open) riding.update(dt, shown.life, guide.page);
+    // On the way to a stop, wait for the camera to set off and make it one move.
+    const waiting = tour.moving && !finder.active;
+    if (!waiting && (controls.offsetX !== aside.x || controls.offsetY !== aside.y)) slide(controls.still ? 1 : 1 - Math.exp(-dt * 8));
     finder.update(dt);
+    tour.update();
     if (controls.map && !finder.active) {
       atlas.draw(controls, target?.building, hover?.building);
     } else {
@@ -518,7 +558,7 @@ async function start() {
       shown.life.update(elapsed, high, camera.position);
       finder.stage(shown.life);
       ground.u.uAlt.value = high;
-      const f = finder.view ? { x: finder.view.position[0], z: finder.view.position[1], reach: 500 } : controls.focus();
+      const f = finder.focus();
       sun.follow(f.x, f.z, f.reach);
       finder.paint();
     }
@@ -526,7 +566,7 @@ async function start() {
     requestAnimationFrame(draw);
   }
   requestAnimationFrame(draw);
-  globalThis.eureka = { controls, renderer, show, album, finder, get shown() { return shown; } };
+  globalThis.eureka = { controls, renderer, show, album, finder, tour, get shown() { return shown; } };
 }
 
 start().catch(error => {
