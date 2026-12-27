@@ -27,7 +27,7 @@ function groups() {
         ['From Bessarabia', here.filter(isTraced)],
         ['Born in Russia, village not found', here.filter(h => bornInRussia(h) && !isTraced(h))],
         ['Other households', here.filter(h => !bornInRussia(h))],
-        ['Isaak shipmates not found here', shipmates, 'They landed with Gottlieb Isaak on 13 April 1878. Most aren’t in the 1880 census of this township.'],
+        ['On the Isaaks’ ship, not found here', shipmates, 'They landed with Gottlieb Isaak on 13 April 1878 but haven’t been found in this township’s 1880 census.'],
     ];
     const hits = here.filter(h => matches(h, state.filters)), rest = here.filter(h => !h.isaak && !matches(h, state.filters));
     const result = state.filters.near
@@ -35,23 +35,28 @@ function groups() {
         : [['Living in the township in 1880', hits]];
     if (state.filters.near && !state.filters.mosel) result.push(
         ['Not counted: shared a village only', rest.filter(h => h.near?.grade === 'village')],
+        ['Not counted: no shared village found', rest.filter(h => h.near?.grade === 'none')],
         ['Not counted: not traced yet', rest.filter(h => h.near?.grade === 'unknown')]);
     if (state.filters.mosel && !state.filters.near) result.push(['Not found in the township', shipmates, 'The rest of the April party, as the passenger list groups them.']);
     return result;
 }
 
 function describe(lists) {
-    const n = data.households.filter(h => found(h) && matches(h, state.filters)).length;
+    const hits = data.households.filter(h => found(h) && matches(h, state.filters)), n = hits.length;
+    const sure = hits.filter(h => h.near?.grade === 'documented').length;
+    const grades = [sure && `${sure} documented`, n - sure && `${n - sure} probable`].filter(Boolean).join(' and ');
     const homes = `${n} ${n === 1 ? 'household' : 'households'}`;
     if (!lists.some(([, list]) => list.length)) return state.query ? `Nobody matches “${state.query}”${filtering() ? ' with these filters' : ''}.` : 'Nobody matches.';
-    if (state.filters.near && state.filters.mosel) return `${homes} lived near the Isaaks in both places and sailed with them.`;
-    if (state.filters.near) return `${homes} lived near the Isaaks in both places.`;
+    if (filtering() && !n) return 'No household in the township fits. Related entries are listed below.';
+    if (state.filters.near) return `${homes} near the Isaaks in both places, ${grades}${state.filters.mosel ? '. All sailed with them' : ''}.`;
     if (state.filters.mosel) return `${homes} in the township had sailed with the Isaaks.`;
     return state.query ? `${lists.reduce((sum, [, list]) => sum + list.length, 0)} found.` : `All ${homes} in the township.`;
 }
 
 function render() {
-    const h = data.byId[state.id], lists = groups(), order = lists.flatMap(([, list]) => list);
+    const h = data.byId[state.id], lists = groups(), listed = lists.flatMap(([, list]) => list);
+    // The arrows skip the families a filter doesn’t count
+    const counted = listed.filter(h => !filtering() || h.shipmate || matches(h, state.filters)), order = counted.length ? counted : listed;
     for (const name of ['near', 'mosel']) $(name).setAttribute('aria-pressed', state.filters[name]);
     $('status').textContent = describe(lists);
     $('clear').hidden = !filtering() && !state.query;
@@ -81,6 +86,7 @@ function showInList() {
 function select(id, { scroll = false, focus = false } = {}) {
     state.id = id;
     render();
+    $('chosen').textContent = `${data.byId[id].name} selected.`;
     dakota.show(id);
     $('household').scrollTop = 0;
     showInList();
@@ -99,7 +105,6 @@ function thread() {
     const kind = onMosel(h) ? 'april' : h.voyage?.id && h.voyage.sure !== false ? 'other-ship' : 'no-ship';
     const beside = Math.abs(from[0] - to[0]) > Math.abs(from[1] - to[1]);
     const bend = beside ? `C${(from[0] + to[0]) / 2} ${from[1]} ${(from[0] + to[0]) / 2} ${to[1]}` : `C${from[0]} ${(from[1] + to[1]) / 2} ${to[0]} ${(from[1] + to[1]) / 2}`;
-    el('path', { class: `under`, d: `M${from.join(' ')}${bend} ${to.join(' ')}` }, svg);
     el('path', { class: kind, d: `M${from.join(' ')}${bend} ${to.join(' ')}` }, svg);
 }
 
@@ -120,7 +125,7 @@ function key() {
 
 function introduce() {
     const t = totals(data.households), words = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'], say = n => words[n] ?? n;
-    $('summary').textContent = `In June 1880, ${t.traced} of the township’s ${t.households} households were families traced to villages in Bessarabia. Besides the Isaaks, ${say(t.near)} had lived near them there, ${say(t.mosel)} had crossed on the same ship, and ${say(t.both)} had done both.`;
+    $('summary').textContent = `In June 1880, ${t.traced} of the township’s ${t.households} households were families traced to villages in Bessarabia. Besides the Isaaks’ own, ${say(t.documented)} are documented as their neighbors there and ${say(t.near - t.documented)} more probably were. ${say(t.mosel).replace(/^./, c => c.toUpperCase())} had crossed on the same ship, and ${say(t.both)} fit both descriptions.`;
     for (const name of ['near', 'mosel']) $(name).querySelector('b').textContent = t[name];
 }
 
@@ -147,6 +152,7 @@ function open() {
     const { filters, id } = readHash(location.hash, data.byId);
     state.filters = filters;
     state.id = id ?? 'isaak-gottlieb';
+    if (!found(data.byId[state.id])) $('search').value = state.query = '';
     render();
     showInList();
     dakota.show(state.id, true);
@@ -157,6 +163,6 @@ introduce();
 dakota.resize();
 dakota.onMove(thread);
 open();
-new ResizeObserver(() => { dakota.resize(); dakota.show(state.id, true); }).observe($('dakota'));
+new ResizeObserver(() => { dakota.resize(); if (!dakota.moved()) dakota.show(state.id, true); }).observe($('dakota'));
 new ResizeObserver(thread).observe($('plates'));
 document.body.classList.add('ready');

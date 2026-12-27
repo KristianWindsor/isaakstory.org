@@ -75,17 +75,18 @@ figcaption b { display: block; color: var(--ink); font-size: 1.25rem; font-weigh
 #dakota { touch-action: pan-y; cursor: grab; }
 #dakota.dragging { cursor: grabbing; }
 #bessarabia-plate .map { aspect-ratio: 1.385; }
+#views, #zoom, #caption { z-index: 2; }
 #views, #zoom { position: absolute; display: flex; gap: 4px; }
 #views { left: 8px; bottom: 8px; }
 #zoom { right: 8px; bottom: 8px; }
 #views button, #zoom button { min-width: 44px; min-height: 44px; padding: 0 .7rem; border: 1px solid var(--line); border-radius: 3px; background: #fbf5e4ee; font-size: .92rem; }
 #zoom button { padding: 0; font-size: 1.4rem; line-height: 1; }
-#caption { display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding: .3rem .7rem; border-top: 1px solid var(--line); line-height: 1.3; }
+#caption { position: relative; background: var(--paper); display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding: .3rem .7rem; border-top: 1px solid var(--line); line-height: 1.3; }
 #caption span { color: var(--quiet); font-size: .9rem; }
 #caption button { flex: none; min-height: 40px; border: 0; background: none; color: var(--red); text-decoration: underline; }
-#thread { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#chosen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#thread { position: absolute; inset: 0; mix-blend-mode: multiply; width: 100%; height: 100%; pointer-events: none; }
 #thread path { fill: none; stroke-width: 2.2; stroke: var(--quiet); opacity: .85; }
-#thread .under { stroke: var(--paper); stroke-width: 5; opacity: .75; }
 #thread .april { stroke: var(--blue); }
 #thread .other-ship { stroke-dasharray: 9 5; }
 #thread .no-ship { stroke-dasharray: 2 5; }

@@ -188,6 +188,11 @@
       "title": "St. Petersburg marriage index, Bessarabia, 1870s",
       "url": "https://www.odessa3.org/collections/stpete/bess/link/bess187m.txt",
       "links": []
+    },
+    "deaths-1870s": {
+      "title": "St. Petersburg death index, Bessarabia, 1870s",
+      "url": "https://www.odessa3.org/collections/stpete/bess/link/bes187xd.txt",
+      "links": []
     }
   },
   "households": [
@@ -348,8 +353,9 @@
       "census": [["census", "p. 2, lines 10–17", "https://archive.org/details/10thcensus0112unit/page/n737/mode/1up"]],
       "occupation": "Surveyor",
       "home": {"kind": "village"},
-      "land": ["12040466332893661210", "9051366756980853903"],
-      "note": "Shearer was a surveyor. His first grant dates from 1874, before the census."
+      "land": ["12040466332893661210", "9051366756980853903", "1897359349744967789"],
+      "note": "Shearer was a surveyor. His first grant dates from 1874, before the census.",
+      "landNote": "Shearer was a surveyor. His first grant dates from 1874, before the census."
     },
     {
       "id": "gray",
@@ -426,7 +432,9 @@
       "voyage": {"text": "No passenger list has been matched to this household.", "refs": []},
       "home": {"kind": "land", "patent": "5376128916617193507", "miles": 0.99},
       "land": ["5376128916617193507"],
-      "note": "Daniel Bitker, the brother-in-law, is probably Daniel Boettcher, born at Kulm in 1860."
+      "note": "Daniel Bitker, the brother-in-law, is probably Daniel Boettcher, born at Kulm in 1860.",
+      "maybeLand": ["9438429784906520426", "5477688245802972662"],
+      "landNote": "Daniel Bottcher may be the brother-in-law."
     },
     {
       "id": "henke",
@@ -443,7 +451,7 @@
       ],
       "census": [["census", "p. 2, lines 40–46", "https://archive.org/details/10thcensus0112unit/page/n737/mode/1up"]],
       "occupation": "Farmer",
-      "also": ["Heinke", "Höhnke", "Hoenke", "Honke", "Henka"],
+      "also": ["David Henke", "Heinke", "Henka", "Hoenke", "Honke", "Höhnke"],
       "near": {
         "grade": "probable",
         "why": "Martin Höhnke had house 12 and August Isaak house 45 among the 74 first tenants of Mannsburg. Both had children registered there, Gottlieb Isaak in June 1867 and Justus Hoenke in February 1868. No record shows the families together.",
@@ -457,7 +465,7 @@
         {
           "place": "kulm",
           "years": "1839–1863",
-          "text": "Martin’s birth, his marriage to Karoline Hass in 1862 and their daughter Sophie’s birth.",
+          "text": "Birth of a Martin Henke in 1839, his marriage to Karoline Hass in 1862 and their daughter Sophie’s birth. The census makes Martin 47, six years older than this.",
           "refs": [
             ["births-1830s", "film 1882649/3, p. 124, no. 8"],
             ["marriages-1860s", "film 1884095/3, p. 345, no. 39"],
@@ -466,15 +474,21 @@
         },
         {
           "place": "mannsburg",
-          "years": "1863–1869",
-          "text": "House 12. Children registered in 1868 and 1869.",
-          "refs": [["mannsburg", "the 74 tenants by house number, p. 3"], ["births-1860s", "film 1884111/1, p. 643, no. 28"]]
+          "years": "1863–1877",
+          "text": "House 12. Four children registered from 1868 to Gustav, 21 April 1877.",
+          "refs": [
+            ["mannsburg", "the 74 tenants by house number, p. 3"],
+            ["births-1860s", "film 1884111/1, p. 643, no. 28"],
+            ["births-1870s", "film 1895629/1, p. 849, no. 11"]
+          ]
         }
       ],
       "voyage": {"text": "No passenger list has been matched to this household.", "refs": []},
       "home": {"kind": "land", "patent": "961199341938203057", "miles": 0.5},
       "land": ["961199341938203057", "3575714902216608993"],
-      "note": "Karoline was a daughter of Gottlieb Hass and Louise Pelz of Kulm if she is the child born there in 1844. That would make her David Hass’s sister."
+      "note": "Karoline was a daughter of Gottlieb Hass and Louise Pelz of Kulm if she is the child born there in 1844. That would make her David Hass’s sister.",
+      "maybeLand": ["5275899063661819198"],
+      "landNote": "David Honke may be the son the census calls *Dauphet*, 14 in 1880."
     },
     {
       "id": "stickel",
@@ -561,37 +575,39 @@
       "people": [["John Isaack", "28", "Head", "Russia"], ["Lois Isaack", "25", "Wife", "Russia"]],
       "census": [["census", "p. 3, lines 10–11", "https://archive.org/details/10thcensus0112unit/page/n738/mode/1up"]],
       "occupation": "Farmer",
-      "also": ["Isaak", "Isaac"],
+      "also": ["Isaak", "Isaac", "Louise Hass"],
       "near": {
-        "grade": "unknown",
-        "why": "His parents aren’t established, so his link to Gottlieb and August is open. Johann Isaaks were born at Dennewitz in 1851 and at Kulm in 1855. His wife was probably Louisa Hass: Johann Isaak and Louisa Hasz had a son John here on 18 November 1880.",
+        "grade": "village",
+        "why": "He was probably the Johann Isaak who lived at Mannsburg with his wife Louise Hass from 1875 to 1879. August Isaak had a house there in 1863 and a child registered there in 1867. No record puts the two together. His parents aren’t established, so his relationship to August and Gottlieb is open.",
         "refs": [
-          ["births-1850s", "film 1883181/1, p. 195, no. 7"],
-          ["births-1850s", "film 1884075/1, p. 579, no. 13"],
-          ["sd-births", "John K. Isaak, 18 November 1880"]
+          ["births-1870s", "film 1884064/1, p. 778, no. 38"],
+          ["mannsburg", "the 74 tenants by house number, p. 3"],
+          ["sd-births", "John K. Isaak, 18 November 1880", "https://genealogytrails.com/sdak/hutchinson/birthsIK.html"]
         ]
       },
       "stays": [
         {
           "place": "dennewitz",
           "years": "1851",
-          "text": "Birth of a Johann Isaak, son of Johann and Dorothea Hehr. One of two candidates.",
+          "text": "Birth of a Johann Isaak, son of Johann and Dorothea Hehr. Only the name and rough age fit.",
           "refs": [["births-1850s", "film 1883181/1, p. 195, no. 7"]],
           "sure": false
         },
         {
-          "place": "kulm",
-          "years": "1855",
-          "text": "Birth of a Johann Isaak, son of Andreas and Wilhelmina Hein. One of two candidates.",
-          "refs": [["births-1850s", "film 1884075/1, p. 579, no. 13"]],
-          "sure": false
+          "place": "mannsburg",
+          "years": "1875–1879",
+          "text": "Four daughters of Johann Isaak and Louise Hass, from Salome in December 1875 to Rosalia in August 1879. All died as infants. That fits John and “Lois”, 25, who had no children in June 1880. Johann Isaak and Louisa Hasz had a son John in Hutchinson County that November.",
+          "refs": [
+            ["births-1870s", "film 1884064/1, p. 778, no. 38"],
+            ["births-1870s", "film 1895629/1, pp. 849, 854 and 866"],
+            ["deaths-1870s", "film 1895629/1, p. 1012, no. 12"],
+            ["sd-births", "John K. Isaak, 18 November 1880", "https://genealogytrails.com/sdak/hutchinson/birthsIK.html"]
+          ]
         }
       ],
       "voyage": {
-        "id": "vaderland-1877-05",
-        "text": "A John Isaac, laborer, 22, landed from the *Vaderland* in May 1877. The census age of 28 is six years too high for him, so the match is uncertain.",
-        "refs": [["vaderland", "no. 172", "https://archive.org/details/passengerlistsof0408unit/page/n644/mode/1up"]],
-        "sure": false
+        "text": "The passenger list hasn’t been found. If this is the Mannsburg couple, they crossed after their daughter Rosalia died there on 28 September 1879.",
+        "refs": [["deaths-1870s", "film 1895629/1, p. 1012, no. 12"]]
       },
       "home": {"kind": "unknown"},
       "maybeLand": ["11259737162822034814", "6178418962672809582"],
@@ -612,18 +628,28 @@
       "also": ["Hasz", "Haas"],
       "near": {
         "grade": "probable",
-        "why": "David’s parents were Gottlieb Hass and Louise Pelz of Kulm. A Gottlieb Hass, probably his grandfather, had farm 89 there in 1816–17, four numbers from the Isaaks at 93. In 1838 a Gottlieb Hass and Anna Elisabeth Isaak stood sponsor for the same Leischner child. David was two when Gottlieb Isaak left Kulm.",
+        "why": "David was probably a son of Gottlieb Hass and Louise Pelz of Kulm. A Gottlieb Hass, perhaps his grandfather, had farm 89 there in 1816–17, four numbers from the Isaaks at 93. In 1838 a Gottlieb Hass and Anna Elisabeth Isaak stood sponsor for the same Leischner child. David was a small child when Gottlieb Isaak left Kulm.",
         "refs": [
           ["kulm-farms", "nos. 80–108, p. 83"],
           ["kulm-parish", "Louise Leischner, 26 March 1838, film 1766535/2, p. 262"],
           ["births-1850s", "film 1884105/2, p. 304, no. 32"]
         ]
       },
-      "stays": [{"place": "kulm", "years": "1858", "text": "David’s birth on 23 April.", "refs": [["births-1850s", "film 1884105/2, p. 304, no. 32"]]}],
+      "stays": [
+        {
+          "place": "kulm",
+          "years": "1858",
+          "text": "Birth of a David Hass on 23 April. He would have been 19 on the ship and 22 in the census, as both say.",
+          "refs": [["births-1850s", "film 1884105/2, p. 304, no. 32"]]
+        }
+      ],
       "voyage": {
         "id": "mosel-1878-04",
-        "text": "David and Ephrosine, both 19. In 1880 the census has David and “Frezine”, both 22.",
-        "refs": [["mosel-april", "nos. 332–333", "https://archive.org/details/passengerlistsof0412unit/page/n201/mode/1up"]]
+        "text": "David and Ephrosine, both 19. In 1880 the census has David and “Frezine”, both 22. David filed first papers on 9 May 1878.",
+        "refs": [
+          ["mosel-april", "nos. 332–333", "https://archive.org/details/passengerlistsof0412unit/page/n201/mode/1up"],
+          ["first-papers", "location 345, p. 11, 9 May 1878"]
+        ]
       },
       "home": {"kind": "land", "patent": "14915103497012517322", "miles": 0.79},
       "land": ["14915103497012517322"]
@@ -670,9 +696,13 @@
       "occupation": "Farmer",
       "also": ["Jaukt"],
       "near": {
-        "grade": "none",
-        "why": "Christoph was born at Plotzk in 1853 and married Justina Janke in 1875. No village shared with the Isaaks has been found.",
-        "refs": [["births-1850s", "film 1883189/1, p. 219, no. 6"], ["marriages-1870s", "film 1884121/3, p. 277, no. 3"]]
+        "grade": "village",
+        "why": "Christoph and Justina had two daughters registered at Mannsburg in 1876 and 1877. August Isaak had a house there in 1863 and a child registered there in 1867. No record shows that they lived there at the same time.",
+        "refs": [
+          ["births-1870s", "film 1884070/1, p. 842, no. 49"],
+          ["births-1870s", "film 1895629/1, p. 851, no. 29"],
+          ["mannsburg", "the 74 tenants by house number, p. 3"]
+        ]
       },
       "stays": [
         {
@@ -680,6 +710,12 @@
           "years": "1853–1875",
           "text": "Christoph’s birth on 25 April 1853 and marriage on 12 January 1875.",
           "refs": [["births-1850s", "film 1883189/1, p. 219, no. 6"], ["marriages-1870s", "film 1884121/3, p. 277, no. 3"]]
+        },
+        {
+          "place": "mannsburg",
+          "years": "1876–1877",
+          "text": "Daughters Christine, 13 December 1876, who died as an infant, and Christina, 13 November 1877. The second fits Christiana, 2, in the census.",
+          "refs": [["births-1870s", "film 1884070/1, p. 842, no. 49"], ["births-1870s", "film 1895629/1, p. 851, no. 29"]]
         }
       ],
       "voyage": {"text": "No passenger list has been matched to this household.", "refs": []},
@@ -733,7 +769,9 @@
       "home": {"kind": "land", "patent": "9499577179069922023"},
       "land": ["9499577179069922023", "8522543980437807516"],
       "note": "Very probably Gottlieb’s younger brother.",
-      "landRefs": [["homesteads", ""]]
+      "landRefs": [["homesteads", ""]],
+      "maybeLand": ["4364076966721272468"],
+      "landNote": "Wilhelm Isaak was probably August’s son, 15 in 1880."
     },
     {
       "id": "isaak-gottlieb",
@@ -754,7 +792,7 @@
       ],
       "census": [["census", "p. 3, lines 31–41", "https://archive.org/details/10thcensus0112unit/page/n738/mode/1up"]],
       "occupation": "Farmer",
-      "also": ["Isaack", "Isaac"],
+      "also": ["David Isaak", "Jakob Isaak", "Emilie Isaak"],
       "isaak": true,
       "stays": [
         {
@@ -780,8 +818,8 @@
         "refs": [["mosel-april", "nos. 235–245", "https://archive.org/details/passengerlistsof0412unit/page/n199/mode/1up"], ["crossing", ""]]
       },
       "home": {"kind": "land", "patent": "1657931066370212501"},
-      "land": ["1657931066370212501"],
-      "landNote": "His son David received the tract that interlocks with this one. David was 20 and living at home in 1880.",
+      "land": ["1657931066370212501", "4989614267130798539", "16096458033998715289"],
+      "landNote": "David’s tract interlocks with his father’s. He was 20 in 1880, and Jacob was 21. Both lived at home.",
       "landRefs": [["homesteads", ""]]
     },
     {
@@ -944,11 +982,16 @@
       "also": ["Brosz", "Radke"],
       "near": {
         "grade": "none",
-        "why": "Christian grew up at Neu-Posttal, about 8 miles from the Isaaks at Sofiental. That is too far to count as a neighbor. His wife Wilhelmina came from Kulm. She was August Radke’s daughter, so she was very probably Louise Isaak’s niece.",
+        "why": "Christian grew up at Neu-Posttal, about 8 miles from the Isaaks at Sofiental. That is too far to count as a neighbor. His wife Wilhelmina was very probably the daughter of August Radke who sailed with him, and so Louise Isaak’s niece.",
         "refs": [
           ["births-1850s", "film 1884101/1, p. 245, no. 23"],
           ["posttal", "head count, 13 August 1875, no. 1"],
-          ["sd-births", "Maria, 11 February 1882, to Christian Brost and Wilhelmina Radka"]
+          ["mosel-april", "nos. 271–275", "https://archive.org/details/passengerlistsof0412unit/page/n200/mode/1up"],
+          [
+            "sd-births",
+            "John Brost, 19 November 1880, to Christian Brost and Wilhelmina Radke",
+            "https://genealogytrails.com/sdak/hutchinson/birthsAB.html"
+          ]
         ]
       },
       "stays": [
@@ -1015,7 +1058,9 @@
         "refs": [["mosel-april", "nos. 271–275", "https://archive.org/details/passengerlistsof0412unit/page/n200/mode/1up"]]
       },
       "home": {"kind": "land", "patent": "16695116286254093211", "miles": 0.25},
-      "land": ["16695116286254093211", "3747744874720701817"]
+      "land": ["16695116286254093211", "3747744874720701817"],
+      "maybeLand": ["16246932836224779013"],
+      "landNote": "Simon Ratke may be August’s son, 20 in 1880."
     },
     {
       "id": "leischner-johann",
@@ -1039,11 +1084,12 @@
       "also": ["Leuschner"],
       "near": {
         "grade": "documented",
-        "why": "The Leischners held farm 92 at Kulm and the Isaaks farm 93. When Johann was baptized in 1835, Anna Louise Isaak was a sponsor. A Johann Leischner, probably his father, had been a sponsor for Gottlieb Isaak four months earlier.",
+        "why": "The Leischners held farm 92 at Kulm and the Isaaks farm 93. When Johann was baptized in 1835, Anna Louise Isaak was a sponsor. A Johann Leischner, probably his father, was a sponsor for Gottlieb Isaak in 1834 and August in 1839.",
         "refs": [
           ["kulm-farms", "nos. 80–108, p. 83"],
           ["kulm-parish", "Johann Leischner, 14 February 1835, film 1766535/2, p. 250"],
-          ["kulm-parish", "Gottlieb Isaak, 24 October 1834, film 1766535/2, p. 249"]
+          ["kulm-parish", "Gottlieb Isaak, 24 October 1834, film 1766535/2, p. 249"],
+          ["kulm-parish", "August Isaak, 20 August 1839, film 1766535/2, p. 265"]
         ]
       },
       "stays": [
@@ -1070,11 +1116,13 @@
       ],
       "voyage": {
         "id": "mosel-1878-04",
-        "text": "Johann, 43, his wife and eight children.",
+        "text": "Johann, 43, his wife and eight children. She is Wilhelmine on the list, *Enestina* in the census and Justine Hass in the parish entries.",
         "refs": [["mosel-april", "nos. 254–263", "https://archive.org/details/passengerlistsof0412unit/page/n200/mode/1up"]]
       },
       "home": {"kind": "land", "patent": "6179932254703059369", "miles": 0.5},
-      "land": ["6179932254703059369", "9857208729277913198"]
+      "land": ["6179932254703059369", "9857208729277913198"],
+      "maybeLand": ["2636982064956146968", "2086201627578277158"],
+      "landNote": "Daniel Leischner may be Johann’s son, 21 in 1880, or his brother."
     },
     {
       "id": "leischner-martin",
@@ -1092,10 +1140,11 @@
       "also": ["Leuschner"],
       "near": {
         "grade": "documented",
-        "why": "Martin was Johann’s younger brother, from farm 92 at Kulm, next to the Isaaks at 93. Karl Isaak and two Isaak women were sponsors for his brothers and sister. His wife was Maria Schulz, very probably Louise Isaak’s sister.",
+        "why": "Martin was Johann’s younger brother, from farm 92 at Kulm, next to the Isaaks at 93. Karl Isaak and Anna Elisabeth Isaak were sponsors for other children of the family. His wife was Maria Schulz, very probably Louise Isaak’s sister.",
         "refs": [
           ["kulm-farms", "nos. 80–108, p. 83"],
           ["kulm-parish", "Martin Leischner, 2 November 1840, film 1766535/2, p. 270"],
+          ["kulm-parish", "Louise Leischner, 26 March 1838, film 1766535/2, p. 262"],
           ["kulm-parish", "Daniel Leischner, 24 June 1843, film 1766535/2, p. 279"],
           ["louise", ""]
         ]
@@ -1142,7 +1191,7 @@
       "also": ["Schultz"],
       "near": {
         "grade": "probable",
-        "why": "Simon’s family lived at Sofiental, the Isaaks’ village of 42 houses. His daughter Augusta and Antonia Isaak are nos. 1 and 8 on the same page of the 1876 birth register. He was very probably Louise Isaak’s youngest brother.",
+        "why": "Simon’s family lived at Sofiental, the Isaaks’ village of 42 houses. His child August, *Augusta* in the census, and Antonia Isaak are nos. 1 and 8 on the same page of the 1876 birth register. He was very probably Louise Isaak’s youngest brother.",
         "refs": [["births-1870s", "film 1884070/1, p. 847, nos. 1 and 8"], ["sofiental-houses", "no. 1118"], ["louise", ""]]
       },
       "stays": [
@@ -1491,8 +1540,12 @@
       "also": ["Grosz"],
       "near": {
         "grade": "village",
-        "why": "The Grosses were at Kulm and Neu-Posttal after the Isaaks had left Kulm. No record of closer contact has been found.",
-        "refs": [["marriages-1860s", "film 1884099/3, p. 373, no. 45"]]
+        "why": "Martin came from Kulm, where the Isaaks lived until about 1860, and helped found Neu-Posttal in 1864. No record puts the two families together. His wife Wilhelmine was probably a daughter of Karl and Karoline Tiede, the next family on the passenger list, and so a niece of Louise Isaak.",
+        "refs": [
+          ["posttal", "founders, no. 8"],
+          ["marriages-1860s", "film 1884099/3, p. 373, no. 45"],
+          ["births-1840s", "Wilhelmine Tiede, film 1882639/1, p. 196, no. 39"]
+        ]
       },
       "stays": [
         {
@@ -1621,7 +1674,11 @@
           "place": "neu-posttal",
           "years": "1869–1878",
           "text": "Children registered in 1869 and 1871. Her husband died here in February 1875.",
-          "refs": [["births-1860s", "film 1884111/1, p. 634, no. 29"], ["posttal", "head count, 13 August 1875, no. 1"]]
+          "refs": [
+            ["births-1860s", "film 1884111/1, p. 634, no. 29"],
+            ["posttal", "head count, 13 August 1875, no. 1"],
+            ["deaths-1870s", "film 1884064/1, p. 764, no. 2"]
+          ]
         }
       ],
       "after": {
@@ -1636,7 +1693,7 @@
       "voyage": {"id": "mosel-1878-04", "refs": [["mosel-april", "nos. 287–292", "https://archive.org/details/passengerlistsof0412unit/page/n200/mode/1up"]]},
       "near": {
         "grade": "documented",
-        "why": "Friedrich Koth was a sponsor for Gottlieb Isaak’s brother Johann in 1842. In 1861 his family register page was 91, two from the Isaaks’ 93.",
+        "why": "Friedrich Koth was a sponsor for Gottlieb Isaak’s brother Johann in 1842. The index of 1861 births gives his family the number 91, two from the Isaaks’ 93. It is probably a page in Kulm’s family register.",
         "refs": [["kulm-parish", "Johann Isaak, 17 April 1842, film 1766535/2, p. 274"], ["births-1860s", "film 1884094/2, p. 39, no. 69"]]
       },
       "stays": [
@@ -1686,16 +1743,19 @@
       "voyage": {"id": "mosel-1878-04", "refs": [["mosel-april", "nos. 298–305", "https://archive.org/details/passengerlistsof0412unit/page/n201/mode/1up"]]},
       "near": {
         "grade": "none",
-        "why": "Friedrich fits a child born at Alt-Posttal in 1834. No village shared with the Isaaks has been found.",
-        "refs": [["births-1830s", "film 1882643/1, p. 151, no. 45"]]
+        "why": "The family was registered at Alt-Posttal. No village shared with the Isaaks has been found.",
+        "refs": [["births-1850s", "film 1884101/1, p. 315, no. 52"]]
       },
       "stays": [
         {
           "place": "alt-posttal",
-          "years": "1834",
-          "text": "A Wilhelm Friedrich Bietz of the right age was born here. The match is probable.",
-          "refs": [["births-1830s", "film 1882643/1, p. 151, no. 45"]],
-          "sure": false
+          "years": "1856–1876",
+          "text": "Children of Friedrich Bietz and Anna Maria Ensslen. A Wilhelm Friedrich Bietz of the right age was born here in 1834.",
+          "refs": [
+            ["births-1850s", "film 1884101/1, p. 315, no. 52"],
+            ["births-1870s", "film 1884070/1, p. 296, no. 58"],
+            ["births-1830s", "film 1882643/1, p. 151, no. 45"]
+          ]
         }
       ],
       "after": {
@@ -1718,7 +1778,18 @@
           ["births-1860s", "film 1884091/3, p. 172, no. 25"]
         ]
       },
-      "stays": [{"place": "mannsburg", "years": "1868", "text": "Son Adam’s birth on 13 May.", "refs": [["births-1860s", "film 1884092/1, p. 656, no. 15"]]}],
+      "stays": [
+        {
+          "place": "mannsburg",
+          "years": "1863–1878",
+          "text": "House 69. Children registered from Adam, 13 May 1868, to Immanuel, 17 February 1878.",
+          "refs": [
+            ["mannsburg", "the 74 tenants by house number, p. 3"],
+            ["births-1860s", "film 1884092/1, p. 656, no. 15"],
+            ["births-1870s", "film 1895629/1, p. 852, no. 11"]
+          ]
+        }
+      ],
       "after": {
         "text": "Adam and Margaretha, with seven children of the same names, were in the next census district in 1880, p. 14, dwelling 136.",
         "refs": [["ed30", "p. 14, dwelling 136", "https://archive.org/details/10thcensus0112unit/page/n704/mode/1up"]]
@@ -1777,8 +1848,21 @@
       "name": "Johann Koth",
       "people": "Johann, 21",
       "voyage": {"id": "mosel-1878-04", "refs": [["mosel-april", "no. 325", "https://archive.org/details/passengerlistsof0412unit/page/n201/mode/1up"]]},
-      "near": {"grade": "unknown", "why": "No Bessarabian record has been matched to this family yet.", "refs": []},
-      "after": {"text": "Not found in the 1880 census of Milltown Township.", "refs": []}
+      "near": {
+        "grade": "unknown",
+        "why": "A Johann Koth born at Dennewitz in 1856 has the right age, but no other record connects them.",
+        "refs": [["births-1850s", "film 1884101/1, p. 245, no. 24"]]
+      },
+      "after": {"text": "Not found in the 1880 census of Milltown Township.", "refs": []},
+      "stays": [
+        {
+          "place": "dennewitz",
+          "years": "1856",
+          "text": "Birth on 31 August of a Johann Koth, son of Wilhelm and Anna Pelz.",
+          "refs": [["births-1850s", "film 1884101/1, p. 245, no. 24"]],
+          "sure": false
+        }
+      ]
     },
     {
       "id": "schlenker-andreas",
@@ -1798,7 +1882,10 @@
           "refs": [["posttal", "head count, 13 August 1875, no. 35"]]
         }
       ],
-      "after": {"text": "Not found in the 1880 census of Milltown Township.", "refs": []}
+      "after": {
+        "text": "Filed first papers in Hutchinson County in April 1878. The index has 3 April, before the ship landed, probably for 23 April. Not found in Milltown Township in 1880.",
+        "refs": [["first-papers", "location 345, p. 7"]]
+      }
     },
     {
       "id": "kiehlbauch",
@@ -1814,7 +1901,10 @@
       "people": "Johann, 49, Elisabeth, 47, and Wilhelm, 17",
       "voyage": {"id": "mosel-1878-04", "refs": [["mosel-april", "nos. 335–337", "https://archive.org/details/passengerlistsof0412unit/page/n201/mode/1up"]]},
       "near": {"grade": "unknown", "why": "No Bessarabian record has been matched to this family yet.", "refs": []},
-      "after": {"text": "Not found in the 1880 census of Milltown Township.", "refs": []}
+      "after": {
+        "text": "Filed first papers in Hutchinson County on 30 April 1878. Not found in Milltown Township in 1880.",
+        "refs": [["first-papers", "location 345, p. 10, 30 April 1878"]]
+      }
     },
     {
       "id": "breitkreuz",

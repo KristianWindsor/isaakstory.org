@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>From Bessarabia to Milltown Township, 1880 | IsaakStory.org</title>
-    <meta name="description" content="A map of the Isaaks’ neighbors in Dakota in 1880. See which families had lived near them in Bessarabia, who crossed on the same ship, and the records behind each match.">
+    <meta name="description" content="A map of the Isaaks’ neighbors in Dakota in 1880. Compare where each family had lived in Bessarabia, see who crossed on the same ship, and open the records behind each match.">
     <link rel="canonical" href="https://isaakstory.org/dakota/">
     <link rel="stylesheet" href="/dakota/dakota.css">
     <link rel="preload" href="/dakota/data/settlement.json" as="fetch" crossorigin>
@@ -17,7 +17,7 @@
     </header>
     <main>
         <section id="finder" aria-label="Find a household">
-            <p id="summary">When the census came to Milltown Township in June 1880, many of the Isaaks’ neighbors were people they had known in Bessarabia.</p>
+            <p id="summary">When the census came to Milltown Township in June 1880, the Isaaks were living among other families from Bessarabia.</p>
             <form id="find" role="search">
                 <label for="search">Search by surname, person or village</label>
                 <input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="Leischner">
@@ -27,6 +27,7 @@
                 <button type="button" id="mosel" aria-pressed="false"><span>On the <i>Mosel</i> with the Isaaks</span> <b></b></button>
             </div>
             <p id="results"><span id="status" role="status">Loading the map…</span> <button type="button" id="clear" hidden>Clear</button></p>
+            <p id="chosen" role="status"></p>
             <div id="list"></div>
             <noscript><p>The map needs JavaScript. You can read <a href="https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/topics/milltown-settlement-1880.md">the research notes</a> without it.</p></noscript>
         </section>
@@ -60,15 +61,15 @@
                 <li><i class="isaak"></i>Land granted to the Isaaks</li>
                 <li><i class="traced"></i>Land granted to a household from Bessarabia</li>
                 <li><i class="other"></i>Land granted to another 1880 household</li>
-                <li><i class="later"></i>Land granted to someone not counted here in 1880</li>
+                <li><i class="later"></i>Land not tied to a household of 1880</li>
             </ul>
             <label><input type="checkbox" id="grants" checked> Show land grants, 1874–1904</label>
         </details>
     </main>
     <details id="about">
         <summary>How accurate is this?</summary>
-        <p>The 1880 census lists households in the order the enumerator reached them. It marks the end of Milltown village but gives no other locations. Farm households are therefore placed on land the family received later, usually between 1882 and 1893. Many probably lived there in 1880. The census can’t prove it, and being listed next to each other isn’t treated as evidence.</p>
-        <p>“Neighbors in both places” needs a record from Bessarabia that puts the family near Gottlieb or August Isaak. Sharing a large village such as Kulm isn’t enough. Documented and probable matches are marked separately.</p>
+        <p>The 1880 census lists households in the order the enumerator reached them. It marks the end of Milltown village but gives no other locations. Farm households are therefore placed on land the family received later, between 1882 and 1889. Many probably lived there in 1880. The census can’t prove it, and being listed next to each other isn’t treated as evidence.</p>
+        <p>“Neighbors in both places” needs a record from Bessarabia that puts the family near Gottlieb or August Isaak. Sharing a large village such as Kulm isn’t enough. Documented and probable matches are marked separately. Other Isaaks lived at Dennewitz, Mannsburg and Neu-Posttal. Their relationship to these two brothers isn’t established, so living near them doesn’t count.</p>
         <p>“On the <i>Mosel</i> with the Isaaks” means the ship that reached New York on 13 April 1878. August Isaak came on the same ship’s November voyage, and Simon Schulz on the <i>Vaderland</i> in 1877, so they aren’t included.</p>
         <p>Parish entries come from published indexes. Most of the original registers haven’t been checked. The <a href="https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/topics/milltown-settlement-1880.md">research notes</a> explain each match and list what is still open.</p>
         <p>Land grants and the survey grid are from the <a href="https://glorecords.blm.gov/">Bureau of Land Management</a>, the James River from the <a href="https://www.usgs.gov/national-hydrography">U.S. Geological Survey</a>, and the Bessarabian coast and rivers from <a href="https://www.naturalearthdata.com/">Natural Earth</a>. Rivers and coasts are modern.</p>

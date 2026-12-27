@@ -20,8 +20,9 @@ assert.ok(onMosel(data.byId['isaak-gottlieb']) && !matches(data.byId['isaak-gott
 assert.ok(!isNeighbor(data.byId.kroll) && !isNeighbor(data.byId['isaak-john']) && !isNeighbor(data.byId.koth));
 assert.ok(data.all.filter(h => h.shipmate).every(onMosel));
 
-const {households, people, traced, ...counts} = totals(data.households);
-assert.deepEqual([households, people, traced, counts.near, counts.mosel, counts.both], [51, 290, 16, 8, 6, 5]);
+const {households, people, traced, tracedPeople, ...counts} = totals(data.households);
+assert.deepEqual([households, people, traced, tracedPeople], [51, 290, 17, 109]);
+assert.deepEqual(counts, {near: 8, documented: 2, mosel: 6, both: 5});
 
 // Spellings and unlocated households
 const search = query => data.all.filter(h => finds(h, query, data.places)).map(h => h.id).sort();
@@ -30,6 +31,7 @@ assert.ok(search('weiss').includes('weiss') && search('Weiß').includes('weiss')
 assert.ok(search('Wölfle').includes('woelfle') && search('wolfle').includes('woelfle'));
 assert.deepEqual(search('leischner'), ['leischner-johann', 'leischner-martin']);
 assert.deepEqual(search('Bremaer'), ['bremaer']);
+assert.ok(search('Alwine Tiede').includes('tiede') && search('David Isaak').includes('isaak-gottlieb'));
 assert.ok(search('Isaak').length >= 3 && search('Sofiental').includes('schulz-simon'));
 assert.deepEqual(search('zzz'), []);
 

@@ -84,7 +84,7 @@ export function dakotaMap(svg, base, data, { onSelect }) {
 
     const BUTTONS = 56; // room under the township for the buttons
     const camera = { x: 0, y: 0, k: 100 };
-    let size = [600, 600], moving = 0, afterMove = () => {};
+    let size = [600, 600], moving = 0, moved = false, afterMove = () => {};
     const put = (node, x, y, more = '') => node.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})${more}`);
     const screen = ([x, y]) => [(x - camera.x) * camera.k + size[0] / 2, (y - camera.y) * camera.k + size[1] / 2];
     const home = Object.fromEntries(houses.map(m => [m.h.id, m]));
@@ -150,6 +150,7 @@ export function dakotaMap(svg, base, data, { onSelect }) {
         return { x: (Math.max(...xs) + Math.min(...xs)) / 2, y: (Math.max(...ys) + Math.min(...ys)) / 2 + BUTTONS / 2 / k, k };
     }
     const zoomAt = (factor, [px, py] = [size[0] / 2, size[1] / 2]) => {
+        moved = true;
         cancelAnimationFrame(moving);
         const x = (px - size[0] / 2) / camera.k + camera.x, y = (py - size[1] / 2) / camera.k + camera.y;
         camera.k *= factor; limit();
@@ -161,31 +162,36 @@ export function dakotaMap(svg, base, data, { onSelect }) {
     const fingers = new Map();
     let dragged = 0;
     const place = e => { const box = svg.getBoundingClientRect(); return [e.clientX - box.left, e.clientY - box.top]; };
-    svg.addEventListener('pointerdown', e => { fingers.set(e.pointerId, place(e)); if (fingers.size === 1) dragged = 0; });
+    svg.addEventListener('pointerdown', e => { if (e.button) return; fingers.set(e.pointerId, place(e)); if (fingers.size === 1) dragged = 0; });
     addEventListener('pointermove', e => {
         const before = fingers.get(e.pointerId);
         if (!before) return;
+        if (!e.buttons) return lift(e); // The release happened outside the window
         const now = place(e), other = [...fingers].find(([id]) => id !== e.pointerId)?.[1];
         cancelAnimationFrame(moving);
         dragged += Math.hypot(now[0] - before[0], now[1] - before[1]);
-        if (dragged > 6) svg.classList.add('dragging');
+        if (dragged > 6) { moved = true; svg.classList.add('dragging'); }
         const share = other ? 2 : 1;
         camera.x -= (now[0] - before[0]) / camera.k / share; camera.y -= (now[1] - before[1]) / camera.k / share;
         fingers.set(e.pointerId, now);
         if (other) zoomAt(Math.hypot(now[0] - other[0], now[1] - other[1]) / Math.hypot(before[0] - other[0], before[1] - other[1]), [(now[0] + other[0]) / 2, (now[1] + other[1]) / 2]);
         limit(); draw();
     });
-    for (const type of ['pointerup', 'pointercancel']) addEventListener(type, e => { fingers.delete(e.pointerId); if (!fingers.size) svg.classList.remove('dragging'); });
+    const lift = e => { fingers.delete(e.pointerId); if (!fingers.size) svg.classList.remove('dragging'); };
+    for (const type of ['pointerup', 'pointercancel']) addEventListener(type, lift);
     svg.addEventListener('click', e => { if (dragged > 6) e.stopPropagation(); }, true);
-    svg.addEventListener('wheel', e => { e.preventDefault(); zoomAt(Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0016)), place(e)); }, { passive: false });
+    // Where the page itself scrolls past the map, the wheel zooms only with Ctrl or Command
+    svg.addEventListener('wheel', e => { if (!e.ctrlKey && !e.metaKey && !matchMedia('(min-width: 1100px)').matches) return; e.preventDefault(); zoomAt(Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0016)), place(e)); }, { passive: false });
 
     return {
         zoom: zoomAt,
         onMove(callback) { afterMove = callback; },
         resize() { const box = svg.getBoundingClientRect(); size = [box.width, box.height]; svg.setAttribute('viewBox', `0 0 ${size.join(' ')}`); limit(); draw(); },
-        whole: () => fly(frame([[0, 0]], 3.15)),
+        moved: () => moved,
+        whole() { moved = true; fly(frame([[0, 0]], 3.15)); },
         // Show the household together with Gottlieb Isaak's land
         show(id, instant) {
+            moved = false;
             const tract = home['isaak-gottlieb'].at, mark = home[id];
             const maybe = (data.byId[id]?.maybeLand ?? []).map(p => project(data.patentById[p].label));
             fly(frame([tract, ...(mark ? [mark.at] : maybe)], 1.45), instant);
@@ -201,7 +207,7 @@ export function dakotaMap(svg, base, data, { onSelect }) {
             for (const p of parcels) {
                 p.shape.classList.toggle('selected', !!h?.land?.includes(p.patent.id));
                 p.shape.classList.toggle('maybe', !!h?.maybeLand?.includes(p.patent.id));
-                for (const node of [p.shape, p.name]) node.classList.toggle('faded', !!p.h && !shown(p.h));
+                for (const node of [p.shape, p.name]) node.classList.toggle('faded', !!p.h && !shown(p.h) && p.h.id !== selected);
             }
             for (const m of houses) {
                 m.g.classList.toggle('faded', !shown(m.h) && m.h.id !== selected);

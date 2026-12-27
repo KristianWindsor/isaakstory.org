@@ -4,7 +4,7 @@ export const GRADES = {
     documented: { label: 'Documented neighbor', about: 'A record ties the two families directly, such as adjoining farms or a baptism.' },
     probable: { label: 'Probable neighbor', about: 'They lived in the same place in the same years, and a relationship or a short list of tenants supports the match. One link is still inferred.' },
     village: { label: 'Shared a village only', about: 'Both families were recorded in one village. Nothing shows that they lived near each other, so the filter leaves them out.' },
-    none: { label: 'No shared village found', about: 'The Bessarabian villages are known, and none was an Isaak village at the time.' },
+    none: { label: 'No shared village found', about: 'The Bessarabian villages are known, and no record puts Gottlieb’s or August’s family in any of them.' },
     unknown: { label: 'Not traced yet', about: 'The Bessarabian home hasn’t been established.' },
 };
 export const APRIL = 'mosel-1878-04';
@@ -24,7 +24,7 @@ export const plain = text => text.toLowerCase().normalize('NFD').replace(/[\u030
 
 export function finds(h, query, places) {
     const words = plain(query).split(' ').filter(Boolean);
-    const people = h.shipmate ? [] : h.people.map(p => p[0]);
+    const people = h.shipmate ? [h.people] : h.people.map(p => p[0]);
     const text = ' ' + plain([h.name, ...(h.also ?? []), ...people, ...(h.stays ?? []).map(s => places[s.place].name)].join(' '));
     return words.every(word => text.includes(' ' + word));
 }
@@ -53,6 +53,7 @@ export function totals(households) {
         traced: traced.length,
         tracedPeople: traced.reduce((n, h) => n + h.people.length, 0),
         near: count(isNeighbor),
+        documented: count(h => isNeighbor(h) && h.near.grade === 'documented'),
         mosel: count(h => onMosel(h) && !h.isaak),
         both: count(h => matches(h, { near: true, mosel: true })),
     };

@@ -23,13 +23,13 @@ places:
 
 Last researched 2026-12-27.
 
-In June 1880, **16 of the 51 households in T99N R59W came from families traced to named Bessarabian villages**. They held 107 of the township’s 290 people.[^census] Two were the Isaak brothers’ households. Of the other 14, two are documented neighbors of the Isaaks in Bessarabia and six are probable ones. Six had crossed with Gottlieb Isaak on the *Mosel* that reached New York on 13 April 1878.[^mosel] Five did both. Three more households had a Russian-born head whose village isn’t established.
+In June 1880, **17 of the 51 households in T99N R59W came from families traced to named Bessarabian villages**. They held 109 of the township’s 290 people.[^census] Two were the Isaak brothers’ households, and a third was probably another Isaak from Mannsburg. Of the other 14, two are documented neighbors of the brothers in Bessarabia and six are probable ones. Six had crossed with Gottlieb Isaak on the *Mosel* that reached New York on 13 April 1878.[^mosel] Five did both. Two more households had a Russian-born head whose village isn’t established.
 
 The biggest uncertainty is nearness. Kulm was large, and a parish entry names a village without saying where in it a family lived. Six of the eight matches still depend on one inferred link.
 
-**Resume here.** Open the Kulm family register at nos. 31, 89, 91 and 92. No. 93, the Isaaks, is frame 113 of FamilySearch image group 007948624, so 92 should be one frame earlier.[^register] These pages should name the Schulz, Hass, Koth and Leischner children and may settle several relationships together.
+**Resume here.** Open the Kulm family register at nos. 31, 89 and 91. The Leischners, 92, and the Isaaks, 93, are frames 112 and 113 of FamilySearch image group 007948624.[^register] The pages before them should name the Schulz, Hass and Koth children and may settle several relationships together.
 
-[Grades](#how-a-neighbor-is-graded) · [Matches](#the-16-bessarabian-households) · [Not established](#three-households-not-established) · [Ship](#the-april-mosel-party) · [Where they lived](#where-they-lived-in-1880) · [The map](#how-the-map-was-made) · [Sources](#source-inventory) · [Open questions](#search-notes-and-open-questions)
+[Grades](#how-a-neighbor-is-graded) · [Matches](#the-17-bessarabian-households) · [Not established](#two-households-not-established) · [Ship](#the-april-mosel-party) · [Where they lived](#where-they-lived-in-1880) · [The map](#how-the-map-was-made) · [Sources](#source-inventory) · [Open questions](#search-notes-and-open-questions)
 
 ## How a neighbor is graded
 
@@ -38,16 +38,18 @@ The biggest uncertainty is nearness. Kulm was large, and a parish entry names a 
 | Documented | A record ties the two households directly, by adjoining farms or a baptism. | Yes |
 | Probable | Same place in the same years, supported by a probable relationship or a short tenant list. One link is inferred. | Yes |
 | Village only | Both were recorded in one village, and nothing shows more. | No |
-| None | The villages are known and none was an Isaak village at the time. | No |
+| None | The villages are known, and no record puts Gottlieb’s or August’s family in any of them. | No |
 | Unknown | The Bessarabian home isn’t established. | No |
 
 Being listed together in the 1880 census is never used as evidence. The enumerator’s route explains it.
 
-Two records make Kulm more precise than a village name. The farm list of 1816–17 has Gottlieb Haß at 89, Martin Hensel at 91, Johann Leischner at 92 and Karl Isaak at 93.[^farms] The parish’s family register for 1841–60 still has Karl Isaak’s household, with Gottlieb and August, at no. 93.[^register]
+“The Isaaks” here means the brothers Gottlieb and August. Other Isaaks lived at Dennewitz. Mannsburg’s first tenants include Daniel Isaak in house 1 and Christian Isaak in house 4, and Neu-Posttal’s a Johann Isack of Kulm, no. 39.[^mannsburg][^posttal] Their relationship to the brothers isn’t settled, so living near them doesn’t count.
+
+Two records make Kulm more precise than a village name. The farm list of 1816–17 has Gottlieb Haß at 89, Martin Hensel at 91, Johann Leischner at 92 and Karl Isaak at 93.[^farms] The parish’s family register for 1841–60 still has Karl Isaak’s household, with Gottlieb and August, at no. 93, and a family fitting the Leischners at 92.[^register]
 
 The Drefs index adds notes such as “pb 93” to births from 1860 on, and several repeat the farm numbers: Gottlieb Isaak’s son David 93, a David Hass born in 1861 89, Wilhelm Schulz’s son Daniel 31, a Leischner 92, and Koth, who had married a Hensel, 91.[^pb] They look like register pages. The numbers drift for later children, so one of them alone doesn’t prove where a family lived.
 
-## The 16 Bessarabian households
+## The 17 Bessarabian households
 
 | Dwelling | Household | Villages | Near the Isaaks? | Crossing |
 |---:|---|---|---|---|
@@ -61,30 +63,36 @@ The Drefs index adds notes such as “pb 93” to births from 1860 on, and sever
 | 147 | Simon Schulz | Kulm, Neu-Posttal, Sofiental | Probable | *Vaderland*, May 1877[^vaderland] |
 | 14 | Martin Henke | Kulm, Mannsburg | Probable | Not found |
 | 16 | Ludwig Klaus | Leipzig, Josephsdorf, Mannsburg | Probable | Not found, after July 1878 |
+| 17 | John Isaack | Mannsburg, probably | Village only | Not found, after September 1879 |
+| 20 | Christoph Janke junior | Plotzk, Mannsburg | Village only | Not found, after November 1877 |
 | 13 | Gottlieb Kroll | Kulm | Village only | Not found |
 | 29 | Christian Brost | Dennewitz, Neu-Posttal | None | April *Mosel* |
 | 19 | Christoph Janke senior | Plotzk | None | Not found |
-| 20 | Christoph Janke junior | Plotzk | None | Not found |
 | 25 | Daniel Reimann | Plotzk | None | Not found |
 | 26 | Andreas Reimann | Plotzk | None | Not found, after June 1878 |
 
-**Leischner.** Farm 92 lay next to 93 in the list. Anna Louise Isaak was a sponsor for Johann in February 1835. A Johann Leischner, probably his father, had been one for Gottlieb Isaak in October 1834. Karl Isaak sponsored Daniel Leischner in 1843, and Gottlieb Hass and Anna Elisabeth Isaak both sponsored Louise Leischner in 1838.[^sponsors] Martin was their brother.[^martin]
+**Leischner.** Farm 92 lay next to 93 in the list. Anna Louise Isaak was a sponsor for Johann in February 1835. A Johann Leischner, probably his father, was one for Gottlieb Isaak in October 1834 and August in 1839. Karl Isaak sponsored Daniel Leischner in 1843, and Gottlieb Hass and Anna Elisabeth Isaak both sponsored Louise Leischner in 1838.[^sponsors] Martin was their brother.[^martin] Anna Louise and Anna Elisabeth were probably one woman, Karl’s wife. The [Karl Isaak dossier](../people/karl-isaak-1796.md#the-sponsors-on-either-side) follows these families through the register. Johann’s wife has three names: Wilhelmine on the ship, *Enestina* in the census and Justine in the parish entries.
 
-**Schulz and Radke.** Wilhelm and Simon Schulz were children of Johann Schulz and Christina Winter, and so, very probably, were Louise Isaak, Friederike Radke and Maria Leischner. The [Louise dossier](../people/louise-schulz-isaak-1838.md#brothers-and-sisters) sets out that case, which is why these households stay probable. Simon also lived at Sofiental, a village of 42 houses in 1875. His daughter Augusta and Gottlieb’s Antonia are nos. 1 and 8 on one page of the 1876 register.[^augusta]
+**Schulz and Radke.** Wilhelm and Simon Schulz were children of Johann Schulz and Christina Winter, and so, very probably, were Louise Isaak, Friederike Radke and Maria Leischner. The [Louise dossier](../people/louise-schulz-isaak-1838.md#brothers-and-sisters) sets out that case, which is why these households stay probable. Simon also lived at Sofiental, a village of 42 houses in 1875. His child August and Gottlieb’s Antonia are nos. 1 and 8 on one page of the 1876 register.[^augusta] The ship’s list also has a boy, but the census has *Augusta*.
 
-**Hass.** David was born at Kulm on 23 April 1858 to Gottlieb Hass and Louise Pelz, so he was about two when Gottlieb Isaak left.[^david-hass] The match concerns the families: farm 89 against 93, and the shared baptism of 1838. A Gottlieb Hass who died at Kulm in 1865, aged 60, was too young to be the farmholder of 1816 and was probably David’s father. The farmholder would then be his grandfather. Another David Hass, born on 13 February 1861 to Gottlieb and Louise Bobermin, was only 17 in April 1878. The passenger was 19.
+**Hass.** A David Hass was born at Kulm on 23 April 1858 to Gottlieb Hass and Louise Pelz.[^david-hass] He would have been 19 on the ship and 22 in the census, as both say, but no Dakota record found so far names David’s parents. He was a small child when Gottlieb Isaak left, between April 1860 and May 1862. The match concerns the families: farm 89 against 93, and the shared baptism of 1838. A Gottlieb Hass who died at Kulm in 1865, aged 60, was too young to be the farmholder of 1816 and was probably David’s father. The farmholder would then be his grandfather. Another David Hass, born on 13 February 1861 to Gottlieb and Louise Bobermin, was only 17 in April 1878. The passenger was 19.
 
-**Henke and Klaus.** The 1863 list of Mannsburg’s 74 first tenants gives Martin Höhnke house 12, August Isaak house 45 and Ludwig Klaus house 58.[^mannsburg] Klaus and August Isaak had also both been registered at Josephsdorf between 1861 and 1864.[^klaus] No record shows the families together. House numbers thirteen apart don’t prove that they lived close by.
+**Henke and Klaus.** The 1863 list of Mannsburg’s 74 first tenants gives Martin Höhnke house 12, August Isaak house 45 and Ludwig Klaus house 58.[^mannsburg] Klaus and August Isaak had also both been registered at Josephsdorf between 1861 and 1864.[^klaus] No record shows the families together. House numbers thirteen apart don’t prove that they lived close by. The Martin Henke born at Kulm in 1839 would have been 41 in 1880, but the census says 47. His wife and children fit.
 
 **Kroll.** Gottlieb was born at Kulm in 1843, and his children were registered there until 1877.[^kroll] He is the clearest case of a shared village without evidence of nearness.
 
-**Brost.** Christian was from Neu-Posttal, about 8 miles from Sofiental. His wife Wilhelmina was August Radke’s daughter. The birth record of their daughter Maria, 11 February 1882, gives the mother’s maiden name as Radka.[^births-sd] That makes her very probably Louise Isaak’s niece, but it doesn’t make the Brosts neighbors.
+**Janke junior.** Christoph and Justina had daughters registered at Mannsburg on 13 December 1876 and 13 November 1877. The younger, Christina, fits the census’s Christiana, 2.[^janke] August Isaak’s last known entry at Mannsburg is from 1867, and in 1874 a son was born at a place called Danielfeld. So the two families share the village, but not yet the years.
+
+**John Isaack, dwelling 17,** aged 28, with “Lois,” 25, and no children. A Johann Isaak and Louise Hass had four daughters at Mannsburg between December 1875 and August 1879, and all four died as infants. The last, Rosalia, died on 28 September 1879.[^mannsburg-johann] Johann Isaak and Louisa Hasz then had a son John in Hutchinson County on 18 November 1880.[^births-sd] A couple in their twenties without children in June 1880 fits between the two. The match is probable. It rules out the John Isaac, 22, who landed from the *Vaderland* in May 1877.
+
+His parents are unknown. A Johann was born at Dennewitz on 5 March 1851 to Johann and Dorothea Hehr. Another was born at Kulm on 12 February 1855 to Andreas and Wilhelmina Hein, but they named another son Johann in January 1861, so the first had probably died.[^johns] Louise may be the Louise Hass born at Kulm on 23 August 1855 to Gottlieb and Louise Pelz, which would make her David Hass’s sister. That is only a lead.
+
+**Brost.** Christian was from Neu-Posttal, about 8 miles from Sofiental. His wife Wilhelmina was August Radke’s daughter. The birth record of their son John, 19 November 1880, names the mother as Wilhelmina Radke.[^births-sd] That makes her very probably Louise Isaak’s niece, but it doesn’t make the Brosts neighbors.
 
 **Possible kin.** Karoline Henke was born Hass and may be David’s sister, born 7 October 1844. Gottlieb Kroll’s brother-in-law, *Daniel Bitker* in the census, is probably Daniel Boettcher, born at Kulm on 1 July 1860.
 
-## Three households not established
+## Two households not established
 
-- **John Isaack, dwelling 17**, aged 28. Two births fit: Johann, 5 March 1851 at Dennewitz, son of Johann and Dorothea Hehr, and Johann, 12 February 1855 at Kulm, son of Andreas and Wilhelmina Hein.[^johns] Johann Isaak and Louisa Hasz had a son John on 18 November 1880, and that Louisa was probably his wife.[^births-sd] A John Isaac, 22, was on the *Vaderland* in 1877, but the census age is six years too high for him.
 - **Martin Stickel, dwelling 15.** A Martin Stickel was born at Teplitz on 14 April 1859.[^stickel] Only the name and age match.
 - **John Bremaer, dwelling 27.** The surname is hard to read. No parish entry or patent has been matched.
 
@@ -95,8 +103,8 @@ Johanna Togel, 21, a homesteader born in Russia, lived with the Bender family in
 Seven of the township’s households came on this ship: Gottlieb Isaak’s and the six others in the table. The map lists 19 more entries from the same party who aren’t in the 1880 census of the township. Many filed first papers in Hutchinson County within weeks, so they had come to the area.[^papers]
 
 - **Friedrich Koth** is a documented Kulm neighbor. He was a sponsor for Gottlieb’s brother Johann in 1842.[^koth]
-- **Karl Tiede** is probable. Karoline, born Schulz, was probably another sister of Louise.
-- **Adam Weiß** is probable. An Adam Weiß had house 69 at Mannsburg. In 1880 Adam and Margaretha, with seven children of the same names, were in the next district, ED 30, p. 14, dwelling 136.[^weiss]
+- **Karl Tiede** is probable. Karoline, born Schulz, was probably another sister of Louise. Wilhelmine Gross, the wife of Martin Gross next to them on the list, fits their daughter born on 29 October 1847.[^gross]
+- **Adam Weiß** is probable. An Adam Weiß had house 69 at Mannsburg, and children were registered there until February 1878. In 1880 Adam and Margaretha, with seven children of the same names, were in the next district, ED 30, p. 14, dwelling 136.[^weiss]
 - **Elisabeth Brost** was Christian’s mother.
 
 August Isaak’s *Mosel* was the same ship on a later voyage. The girls Maria and Rosine Klaus on it, nos. 271–272, fit the daughters of Michael Klaus of Leipzig, not Ludwig’s.
@@ -109,7 +117,9 @@ The census places only the village. Page 2 ends the list for “the Town of Mill
 
 The land records add a later layer. All 156 patents to individuals in the township are in one [table](../../sources/dakota/federal-land-patents-milltown-township.md). For 36 farm households a patent names the head or a member of the family. The tracts used to place them on the map were granted between 1882 and 1889. A homestead patent normally came at least five years after the claim, so many of these families were probably on their land in 1880, but the patents don’t say so. The [homestead dossier](isaak-homesteads-milltown-township.md#were-they-on-the-land-by-june-1880) discusses that gap for the Isaaks.
 
-The later grants also show the settlement growing. Michael Kroll, David Honke, Daniel Bottcher, Gottlieb Doring, Johan Grosz and others received land beside these families without appearing in the township’s 1880 census. Their Bessarabian homes haven’t been researched.
+Several later grants went to people counted in 1880 as children or relatives. David, Jakob and Wilhelm Isaak match sons of the two brothers. Simon Ratke, Daniel Leischner, David Honke and Daniel Bottcher may match younger members of four other households. The map lists all of these except David’s and Jakob’s as possible.
+
+Other grants show the settlement growing. Michael Kroll, Gottlieb Doring, Johan Grosz, Johan Vogel and others received land beside these families without appearing in the township’s 1880 census. Their Bessarabian homes haven’t been researched.
 
 Two Christoph Jankes received four patents. The 1989 county atlas marks which were the father’s and which the son’s.[^atlas] Its source for that isn’t known.
 
@@ -138,12 +148,12 @@ Two Christoph Jankes received four patents. The 1989 county atlas marks which we
 
 ## Search notes and open questions
 
-- Searched on 27 December 2026: the Drefs birth and marriage files for every Russian-born surname in the township and every surname in the April party, with spelling variants.
-- No Bessarabian record was matched to Balzer, Torke, Kern, Haag, Johann Koth, Kiehlbauch, Pahlke or Breitkreuz. The names are common or the ages fit nobody indexed.
+- Searched on 27 December 2026: the Drefs birth, marriage and death files for the Russian-born surnames in the township and the April party, with spelling variants. A second pass found the Mannsburg entries for John Isaack and Christoph Janke, which the first had missed. Others may remain.
+- No Bessarabian record was matched to Balzer, Torke, Kern, Haag, Kiehlbauch, Pahlke or Breitkreuz. A Johann Koth born at Dennewitz on 31 August 1856 has the right age for the passenger of that name, but nothing else connects them.[^koth-johann]
 - The passenger lists of the Kroll, Henke, Klaus, Janke, Reimann, Stickel and Bremaer families haven’t been found. Ludwig Klaus had a daughter born at Mannsburg on 1 July 1878 and filed first papers on 14 February 1879. Andreas Reimann had a son born at Plotzk on 22 June 1878 and filed on 8 February 1879. Search arrivals between August 1878 and January 1879.
 - Most parish entries were read in indexes. Order the images for the entries that carry a match, starting with the 1835 and 1838 Leischner baptisms.
 - The BLM patent images weren’t read for the township table, apart from those in the earlier Isaak and Schulz abstracts.
-- Which Johann Isaak lived in dwelling 17? Compare the patents of 1884 and 1890 in sections 25–27 with the [relatives in the homestead dossier](isaak-homesteads-milltown-township.md#relatives-nearby).
+- Who were the parents of the Johann Isaak in dwelling 17, and which land was his? Find his arrival between October 1879 and June 1880. Compare the patents of 1884 and 1890 in sections 25–27 with the [relatives in the homestead dossier](isaak-homesteads-milltown-township.md#relatives-nearby).
 
 ## Citations
 
@@ -152,18 +162,22 @@ Two Christoph Jankes received four patents. The 1989 county atlas marks which we
 [^november]: *Mosel*, New York, 9 November 1878, nos. 294–301. [Free scan](https://archive.org/details/passengerlistsof0415unit/page/n869/mode/1up) and [transcription](../../sources/dakota/mosel-1878-11-09-passenger-manifest.md).
 [^vaderland]: *Vaderland*, New York, May 1877, nos. 159–165 and 172. [Free scan](https://archive.org/details/passengerlistsof0408unit/page/n643/mode/1up) and [transcription](../../sources/dakota/vaderland-1877-05-17-passenger-manifest.md).
 [^farms]: [First farmholders of Kulm, 1816–17](../../sources/bessarabia/kulm-first-farmholders-1816-1817-de.md), nos. 80–108, from Treichel, 1932, p. 83.
-[^register]: [Culm family register, no. 93](../../sources/bessarabia/kulm-family-register-isaak-93-de.md), FamilySearch image group 007948624, frame 113.
+[^register]: [Culm family register, no. 93](../../sources/bessarabia/kulm-family-register-isaak-93-de.md), FamilySearch image group 007948624, frame 113. Frame 112 is described in the [Karl Isaak dossier](../people/karl-isaak-1796.md#the-sponsors-on-either-side).
 [^pb]: R. Drefs, [*Bessarabian Village Birth Records, 186x*](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt): David Isaak, 17 April 1860; David Hass, 13 February 1861; Daniel Schulz, 15 January 1862; David Leischner, 26 February 1861; David Koth, 16 October 1861.
-[^sponsors]: [Kulm births](../../sources/bessarabia/kulm-parish-records-1824-1885.md#births), film 1766535, item 2: Gottlieb Isaak, 24 October 1834, p. 249; Johann Leischner, 14 February 1835, p. 250; Louise Leischner, 26 March 1838, p. 262; Daniel Leischner, 24 June 1843, p. 279.
+[^sponsors]: [Kulm births](../../sources/bessarabia/kulm-parish-records-1824-1885.md#births), film 1766535, item 2: Gottlieb Isaak, 24 October 1834, p. 249; Johann Leischner, 14 February 1835, p. 250; Louise Leischner, 26 March 1838, p. 262; August Isaak, 20 August 1839, p. 265; Daniel Leischner, 24 June 1843, p. 279.
 [^martin]: Same table, Martin Leischner, 2 November 1840, p. 270.
 [^augusta]: R. Drefs, [*Bessarabian Village Birth Records, 187x*](https://www.odessa3.org/collections/stpete/bess/link/bes187xb.txt), film 1884070, item 1, p. 847, nos. 1 and 8. House count from [Egunov’s village list](../../sources/bessarabia/sofiental-1870-1875-settlement-list-en.md), no. 1118.
 [^david-hass]: R. Drefs, [*Bessarabian Village Birth Records, 185x*](https://www.odessa3.org/collections/stpete/bess/link/bes185xb.txt), film 1884105, item 2, p. 304, no. 32. The death is in [Kulm deaths](../../sources/bessarabia/kulm-parish-records-1824-1885.md#deaths), Gottlieb Hass, 22 March 1865, film 1768271, item 1, p. 188.
 [^mannsburg]: [*History of Mannsburg*](../../sources/bessarabia/history-of-mannsburg-1938.md), 1938, list of 74 tenants by house number, p. 3.
 [^klaus]: R. Drefs, [*Bessarabian Village Birth Records, 186x*](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt), Wilhelmine Klaus, film 1884095, item 3, p. 340, no. 7, and August Isaak’s child, film 1884099, item 3, p. 369, no. 17.
 [^kroll]: Drefs, births, [184x](https://www.odessa3.org/collections/stpete/bess/link/bes184xb.txt), film 1882594, item 3, p. 11, no. 10, and [187x](https://www.odessa3.org/collections/stpete/bess/link/bes187xb.txt), film 1895622, item 1, p. 286, no. 9.
-[^births-sd]: [Hutchinson County birth records](https://genealogytrails.com/sdak/hutchinson/births.html), Genealogy Trails, entries for Maria, 11 February 1882, and John K. Isaak, 18 November 1880.
-[^johns]: Drefs, births, [185x](https://www.odessa3.org/collections/stpete/bess/link/bes185xb.txt), film 1883181, item 1, p. 195, no. 7, and film 1884075, item 1, p. 579, no. 13.
-[^stickel]: Same file, film 1884077, item 1, p. 646, no. 25.
+[^births-sd]: Hutchinson County birth records, Genealogy Trails: [John Brost, 19 November 1880](https://genealogytrails.com/sdak/hutchinson/birthsAB.html), and [John K. Isaak, 18 November 1880](https://genealogytrails.com/sdak/hutchinson/birthsIK.html).
+[^johns]: Drefs, births, [185x](https://www.odessa3.org/collections/stpete/bess/link/bes185xb.txt), film 1883181, item 1, p. 195, no. 7, and film 1884075, item 1, p. 579, no. 13. Louise Hass is on p. 582, no. 45. The younger Johann is in [186x](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt), film 1884094, item 2, p. 35, no. 4.
+[^mannsburg-johann]: Drefs, births, [187x](https://www.odessa3.org/collections/stpete/bess/link/bes187xb.txt): Salome, film 1884064, item 1, p. 778, no. 38; Mathilde, Lydia and Rosalia, film 1895629, item 1, pp. 849, 854 and 866. Deaths, [187x](https://www.odessa3.org/collections/stpete/bess/link/bes187xd.txt): film 1884070, item 1, p. 907, no. 1, and film 1895629, item 1, pp. 1002, 1006 and 1012.
+[^janke]: Drefs, births, [187x](https://www.odessa3.org/collections/stpete/bess/link/bes187xb.txt), film 1884070, item 1, p. 842, no. 49, and film 1895629, item 1, p. 851, no. 29.
+[^gross]: Drefs, births, [184x](https://www.odessa3.org/collections/stpete/bess/link/bes184xb.txt), film 1882639, item 1, p. 196, no. 39.
+[^koth-johann]: Drefs, births, [185x](https://www.odessa3.org/collections/stpete/bess/link/bes185xb.txt), film 1884101, item 1, p. 245, no. 24.
+[^stickel]: Drefs, births, [185x](https://www.odessa3.org/collections/stpete/bess/link/bes185xb.txt), film 1884077, item 1, p. 646, no. 25.
 [^papers]: [Hutchinson County first papers](../../sources/dakota/hutchinson-county-naturalization-first-papers-1876-1941.md), location 345, pp. 5–23.
 [^koth]: [Kulm births](../../sources/bessarabia/kulm-parish-records-1824-1885.md#births), Johann Isaak, 17 April 1842, film 1766535, item 2, p. 274. The page number 91 is from Drefs, births, 186x, film 1884094, item 2, p. 39, no. 69.
 [^weiss]: 1880 census, ED 30, p. 14, dwelling 136. [Free scan](https://archive.org/details/10thcensus0112unit/page/n704/mode/1up).

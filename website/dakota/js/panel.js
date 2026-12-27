@@ -18,6 +18,7 @@ export function icon(h) {
 }
 
 export function listHouseholds(root, groups, selected, data) {
+    const focused = root.contains(document.activeElement) ? document.activeElement.dataset.id : null;
     root.replaceChildren(...groups.filter(([, list]) => list.length).map(([title, list, about]) => {
         const section = document.createElement('section');
         section.innerHTML = `<h3>${safe(title)} <span>${list.length}</span></h3>${about ? `<p>${safe(about)}</p>` : ''}<ul></ul>`;
@@ -35,6 +36,7 @@ export function listHouseholds(root, groups, selected, data) {
         }));
         return section;
     }));
+    if (focused) root.querySelector(`[data-id="${focused}"]`)?.focus({ preventScroll: true });
 }
 
 function sources(refs, data) {
