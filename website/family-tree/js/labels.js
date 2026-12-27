@@ -41,7 +41,8 @@ const apart=(a,b,dx,dy)=>a.l>=b.l+b.w+dx || b.l>=a.l+a.w+dx || a.t>=b.t+b.h+dy |
 const over=({x,y},b,gap)=>Math.abs(x-b.l-b.w/2)<b.w/2+gap && Math.abs(y-b.t-b.h/2)<b.h/2+gap;
 
 // rules describe people in the current scene:
-//   standing(p)     2 on the selected path, 1 in the close family, otherwise 0
+//   standing(p)     3 for the person in the middle of a family view, 2 on the
+//                   selected path, 1 in the close family, otherwise 0
 //   landmark(p)     worth naming even while the tree spins past
 //   admits(p,up)    whether p is named at this zoom, with some slack if already up
 //   clear(p)        nothing solid close to the line of sight
@@ -96,7 +97,7 @@ export function nameplates(rules) {
                 view.blocks.some(b=>b.width && !apart(box,{l:b.left,t:b.top,w:b.right-b.left,h:b.bottom-b.top},gap,gap)) ||
                 others.some(other=>!apart(box,other.box,gap,staying ? gap : 4)) ||
                 pins.some(q=>q!==plate.p && over(q.screen,box,staying ? -3 : 6) && (named.has(q) ||
-                    rules.standing(q)>1 || (family && (rules.standing(q) || rules.landmark(q)))));
+                    rules.standing(q)>(rules.standing(plate.p)>2 && !family ? 2 : 1) || (family && (rules.standing(q) || rules.landmark(q)))));
         }
         function choices(plate) {
             const {roomy,crown}=plate.text;
