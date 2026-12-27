@@ -7,6 +7,7 @@ import {buildSurfaces} from '../website/family-tree/js/mesh.js';
 import {sightlines} from '../website/family-tree/js/sight.js';
 import {specimens} from '../website/family-tree/js/wood.js';
 import {routePoints} from '../website/family-tree/js/trail.js';
+import {nameplates} from '../website/family-tree/js/labels.js';
 
 const data = JSON.parse(readFileSync('website/family-tree/data/family.json','utf8'));
 const ids = new Set(data.people.map(p=>p.id));
@@ -239,4 +240,88 @@ const first = lens.project(get('c319').pos);
 const rotated = projection({...camera,yaw:0.8},viewport).project(get('c319').pos);
 assert.notEqual(first.depth,rotated.depth);
 assert.notEqual(first.x,rotated.x);
+// Names keep their places. Drag the real tree one pixel at a time through a
+// simulated clock and count each name that arrives, leaves or changes spots.
+const landmark=p=>p.direct || (p.generation===2 && !p.partner);
+function drag(start) {
+    const stage={...view,unit:0.58,cx:720,cy:420,right:1440,floor:890,
+        blocks:[{left:43,top:27,right:323,bottom:140,width:280},{left:1081,top:813,right:1397,bottom:859,width:316}]};
+    const target={...initial,...start};
+    let now=1000, eye, held=new Set(), last=new Map();
+    const names=nameplates({
+        landmark, standing:()=>0,
+        admits:(p,up)=>p.screen.label>=0.08 && target.zoom*p.screen.perspective*(up ? 1.18 : 1)>=
+            (landmark(p) || p.mass>=9 || p.generation===6 ? 0.44 : p.partner ? 1.52 : p.mass>1 ? 1.26 : 2.15),
+        text:p=>({w:Math.ceil(p.name.length*7.2)+14,h:39,roomy:p.mass>8 || p.generation===2,through:p.direct}),
+        clear:p=>sight.around(eye,p,stage)>=3
+    });
+    function show() {
+        eye=projection(target,stage);
+        const people=tree.people.filter(p=>{
+            const zone=exposure(tree,p,target.yaw), s=p.screen=eye.project(p.pos);
+            Object.assign(s,zone,{rank:(landmark(p) ? 11 : 0)+Math.log(p.mass+1)*2+zone.label*5+s.depth/160});
+            return s.x>=0 && s.x<=1440 && s.y>=0 && s.y<=900 && zone.pin &&
+                (sight.visible(eye.eye,p.pos,stage,p) || (names.up(p) && sight.around(eye,p,stage)));
+        });
+        const {list}=names.arrange(people,stage,{now,held,still:true,stage:[],limit:15*Math.min(1.7,target.zoom)});
+        const current=new Map(list.map(box=>[box.p,box]));
+        let changes=0;
+        for (const [p,box] of current) if (last.get(p)?.spot!==box.spot) changes++;
+        for (const p of last.keys()) if (!current.has(p)) changes++;
+        for (const [i,a] of list.entries()) {
+            assert.ok(people.includes(a.p),a.p.id+' is named but hidden');
+            for (const b of list.slice(i+1)) {
+                assert.ok(a.l+a.w-b.l<=3 || b.l+b.w-a.l<=3 || a.t+a.h-b.t<=3 || b.t+b.h-a.t<=3,a.p.id+' overlaps '+b.p.id);
+            }
+        }
+        last=current;
+        return changes;
+    }
+    show();
+    return {
+        names, held, show, get shown() {return last;},
+        turn(pixels,wait=16) {
+            target.yaw-=pixels*0.006;
+            now+=wait;
+            return show();
+        },
+        rest() {now+=400; return show();}
+    };
+}
+const crowded={yaw:tree.sectors[get('c297').branch].yaw,zoom:2.6,lift:210};
+for (const start of [{},crowded]) {
+    const hand=drag(start);
+    assert.equal(hand.rest(),0,'The first arrangement should already be complete');
+    assert.ok(hand.shown.size>=8,'Too few names to test');
+    const opening=[...hand.shown].map(([p,box])=>p.id+box.spot).sort();
+    let nudges=0, sweep=0;
+    for (const step of [1,1,1,1,-1,-1,-1,-1]) nudges+=hand.turn(step,400);
+    assert.ok(nudges<=(start.zoom ? 5 : 0),nudges+' changes from single-pixel turns');
+    for (let i=0;i<100;i++) sweep+=hand.turn(i<50 ? 1 : -1);
+    // When every frame placed the names afresh, a browser trace of two such
+    // sweeps in the crowded view counted over a thousand changes.
+    assert.ok(sweep<=(start.zoom ? 40 : 6),sweep+' changes in a slow sweep');
+    hand.names.refresh();
+    hand.show();
+    assert.deepEqual([...hand.shown].map(([p,box])=>p.id+box.spot).sort(),opening,'The same view should come out the same');
+}
+{
+    // A name under the pointer or keyboard focus outlasts its neighbors.
+    const hand=drag(crowded);
+    const [followed]=[...hand.shown.values()].filter(box=>Math.abs(box.p.screen.x-720)<250 && box.p.screen.label===1)
+        .sort((a,b)=>a.p.screen.rank-b.p.screen.rank);
+    hand.held.add(followed.p);
+    for (let i=0;i<25;i++) {
+        hand.turn(1);
+        assert.ok(hand.shown.has(followed.p) || !sight.around(projection({...initial,...crowded,yaw:crowded.yaw-(i+1)*0.006},
+            {...view,unit:0.58,cx:720,cy:420}),followed.p,view),'The followed name should stay up');
+    }
+    // A long turn brings in the other families, even without a pause.
+    const orbit=drag({}), met=new Set();
+    for (let i=0;i<210;i++) {
+        orbit.turn(5,50);
+        for (const p of orbit.shown.keys()) if (p!==tree.root) met.add(p.branch);
+    }
+    assert.equal(met.size,tree.sectors.length,'Every family should be named during a full turn');
+}
 console.log('Family tree checked',tree.people.length,'entries and',tree.edges.length,'links');
