@@ -1,8 +1,8 @@
-// What stands in 2020 besides buildings: the water tower, tanks, grain bins, piers and street lights. All are measured; their fittings are imagined.
+// What stands in 2020 besides buildings: the water tower, tanks, grain bins, piers, poles and lights. All are measured; their fittings are imagined.
 import { Frame, rgb, shade } from '../kit.js';
 import { SKIN as S } from './looks.js';
 
-const WHITE = [.95, .95, .94], STEEL = [.80, .81, .82], GALV = [.93, .94, .95], POLE = [.62, .64, .65], DEG = Math.PI / 180;
+const WHITE = [.95, .95, .94], STEEL = [.80, .81, .82], GALV = [.93, .94, .95], POLE = [.62, .64, .65], WOOD = [.45, .39, .33], DEG = Math.PI / 180;
 
 /** A round body from rings of [radius, height]. */
 function turned(m, x, z, rings, sides, layer, color, ao = 1) { for (let i = 1; i < rings.length; i++) m.cylinder(x, z, rings[i - 1][1], rings[i][1], Math.max(.02, rings[i - 1][0]), Math.max(.02, rings[i][0]), sides, layer, color, { cap: false, ao0: ao }); }
@@ -46,8 +46,33 @@ export const make = {
     const [x, z] = f.at, y = ground(x, z), t = (f.toward || 0) * DEG, u = Math.sin(t), v = -Math.cos(t), high = 27, out = 7;
     m.cylinder(x, z, y - .5, y + .5, .8, .7, 10, S.concrete, [.9, .89, .87]); m.cylinder(x, z, y + .5, y + high, .33, .2, 8, S.paint, POLE); m.beam([x, y + high - .6, z], [x + u * out, y + high + 1.2, z + v * out], .22, S.paint, POLE); m.beam([x + u * (out - .4), y + high + 1.2, z + v * (out - .4)], [x + u * (out + 2.2), y + high + 1.3, z + v * (out + 2.2)], .9, S.paint, [.52, .54, .55], .34);
   },
+  /** Floodlights over a ball field: two rows of lamps that look down at the grass. */
+  light_mast(m, f, ground) {
+    const [x, z] = f.at, y = ground(x, z), h = f.height, t = (f.toward || 0) * DEG, u = Math.sin(t), v = -Math.cos(t), wide = h > 60 ? 6.4 : 3.6;
+    m.cylinder(x, z, y - .5, y + 1.6, 1.3, 1.2, 12, S.concrete, [.9, .89, .87]); m.cylinder(x, z, y + 1.6, y + h, .72, .36, 10, S.paint, GALV);
+    for (const row of [h - 1.4, h - 5.2]) {
+      m.beam([x - v * wide, y + row, z + u * wide], [x + v * wide, y + row, z - u * wide], .34, S.paint, POLE);
+      for (let i = 0; i < (h > 60 ? 5 : 3); i++) { const s = (i / (h > 60 ? 4 : 2) - .5) * 2 * (wide - .7), a = x - v * s, b = z + u * s; m.beam([a + u * .3, y + row + .5, b + v * .3], [a + u * 1.6, y + row - .4, b + v * 1.6], 1.7, S.paint, [.80, .82, .83], 1.6); }
+    }
+  },
+  /** A latticed mast on three legs. */
+  mast(m, f, ground) {
+    const [x, z] = f.at, y = ground(x, z), h = f.height, leg = (i, up) => { const a = i / 3 * Math.PI * 2, r = 2.6 - 1.7 * up / h; return [x + Math.cos(a) * r, y + up, z + Math.sin(a) * r]; };
+    for (let i = 0; i < 3; i++) { m.beam(leg(i, -1), leg(i, h - 6), .3, S.paint, GALV); for (let k = 0; k < h - 14; k += 8) { m.beam(leg(i, k), leg(i + 1, k + 8), .16, S.paint, POLE); m.beam(leg(i, k + 8), leg(i + 1, k + 8), .16, S.paint, POLE); } }
+    m.beam([x, y + h - 14, z], [x, y + h, z], .22, S.paint, GALV);
+  },
+  /** A wooden pole. Its crossarm lies across the line it shares with a neighbor. The wires are left out. */
+  utility_pole(m, f, ground, signs, features) {
+    const [x, z] = f.at, y = ground(x, z), h = f.height, mate = features.find((o) => o !== f && o.type === f.type && Math.abs(o.at[0] - x) < 14 && Math.abs(o.at[1] - z) < 700), [u, v] = mate ? [1, 0] : [0, 1];
+    m.cylinder(x, z, y - 1, y + h, .58, .36, 8, S.paint, WOOD, { ao0: .8 });
+    for (const [down, half] of h > 44 ? [[1.6, 4.6], [6.4, 4.6]] : [[1.6, 4]]) { m.beam([x - u * half, y + h - down, z - v * half], [x + u * half, y + h - down, z + v * half], .36, S.paint, shade(WOOD, .92), .46); for (const s of [-.92, -.45, .45, .92]) m.cylinder(x + u * half * s, z + v * half * s, y + h - down + .2, y + h - down + .8, .14, .1, 6, S.paint, [.82, .84, .84]); }
+  },
 };
 
-export function works(m, survey, ground, signs) {
-  for (const f of survey.features) make[f.type]?.(m, f, ground, signs);
+/** Measured from above, a post can come out a few feet off. None stands in the street. */
+const POSTS = new Set(['street_light', 'utility_pole']);
+
+export function works(m, survey, ground, signs, streets) {
+  const features = survey.features.map((f) => (POSTS.has(f.type) ? { ...f, at: streets.aside(...f.at, 2.2) } : f));
+  for (const f of features) make[f.type]?.(m, f, ground, signs, features);
 }

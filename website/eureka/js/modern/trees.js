@@ -1,4 +1,4 @@
-// The trees of 2020. Place, height and spread are measured from the air; kind, branches and leaves are made up.
+// The trees of 2020. Place, height, spread and whether a tree is an evergreen are read from the air; branches and leaves are made up.
 import * as THREE from 'three';
 import { air, HAZE } from '../materials.js';
 import { clamp, lerp, seeded } from '../kit.js';
@@ -93,7 +93,8 @@ function material(map) {
         #endif`)
       .replace('#include <project_vertex>', 'vec4 at = vec4( transformed, 1.0 );\n#ifdef USE_INSTANCING\n at = instanceMatrix * at;\n#endif\nvWorld = ( modelMatrix * at ).xyz;\n#include <project_vertex>');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vDeep, vLeaf, vTone; varying vec3 vWorld; uniform sampler2D uNoise;' + HAZE)
-      .replace('#include <map_fragment>', `vec4 leaf = vLeaf > 0.5 ? texture2D( map, vMapUv ) : vec4( 1.0 ); diffuseColor.a = leaf.a; float mottle = texture2D( uNoise, vWorld.xz * 0.045 + vWorld.y * 0.031 ).g;
+      .replace('#include <map_fragment>', `vec4 leaf = vLeaf > 0.5 ? texture2D( map, vMapUv ) : vec4( 1.0 ); vec3 seen = cameraPosition - vWorld, flat_ = normalize( cross( dFdx( vWorld ), dFdy( vWorld ) ) ); float facing = smoothstep( 0.06, 0.34, abs( dot( flat_, normalize( seen ) ) ) );
+        diffuseColor.a = leaf.a * ( vLeaf > 0.5 ? mix( 1.0, facing, 1.0 - smoothstep( 60.0, 160.0, length( seen ) ) ) * smoothstep( 3.0, 9.0, length( seen ) - 4.0 * leaf.g ) : 1.0 ); float mottle = texture2D( uNoise, vWorld.xz * 0.045 + vWorld.y * 0.031 ).g;
         diffuseColor.rgb = vLeaf > 0.5 ? leaf.rgb * ( 0.82 + 0.36 * mottle ) : vec3( 0.145, 0.118, 0.092 ) * ( 0.7 + 0.6 * texture2D( uNoise, vec2( atan( vWorld.x, vWorld.z ) * 3.0 + vWorld.x, vWorld.y * 0.12 ) ).r );`)
       .replace('#include <color_fragment>', '#ifdef USE_COLOR\nif ( vLeaf > 0.5 ) diffuseColor.rgb *= vColor.rgb;\n#endif')
       // leaves keep the light of their crown whichever way the card faces, and glow a little with the sun behind them
@@ -110,17 +111,17 @@ const KINDS = {
   round: { h: 38, r: 16, make: (near) => broad('round', 38, 16, 9, near) }, wide: { h: 36, r: 21, make: (near) => broad('wide-elm', 36, 21, 10, near) }, tall: { h: 48, r: 13, make: (near) => broad('cottonwood', 48, 13, 9, near) }, young: { h: 20, r: 8.5, make: (near) => broad('young1', 20, 8.5, 5, near) },
   spruce: { h: 34, r: 8.5, make: (near) => spruce('spruce', 34, 8.5, near) }, bush: { h: 8, r: 5, make: (near) => bush('bush', 8, 5, near) },
 };
-const GREENS = [0x5f7d35, 0x567236, 0x6c8840, 0x4d6a33, 0x7a9147, 0x5c7640, 0x68803a], BLUE = [0x3f5a45, 0x486456, 0x365040, 0x587468];
+const GREENS = [0x5e7639, 0x566c3a, 0x697f42, 0x4e6637, 0x748649, 0x5b7042, 0x65783d], BLUE = [0x3f5a45, 0x486456, 0x365040, 0x587468];
 
 export class Trees extends THREE.Group {
   constructor(h, trees, { small = false, free = () => true } = {}) {
     super();
     this.near = small ? 130 : 270; this.seen = new THREE.Vector3(1e9, 0, 0); this.map = leaves(small ? 256 : 512); this.material = material(this.map); this.list = {}; this.spots = [];
-    for (const [x, z, tall, r] of trees) {
+    for (const [x, z, tall, r, evergreen] of trees) {
       if (!free(x, z)) continue;
-      const rnd = seeded(x + '/' + z), k = r / tall, kind = tall < 11 ? 'bush' : tall > 16 && (k < .2 || rnd() < .13 && k < .42) ? 'spruce' : tall < 25 ? 'young' : k > .5 ? 'wide' : k < .33 ? 'tall' : 'round', t = KINDS[kind];
-      const wide = clamp(r / t.r, .35, 2.2), up = tall / t.h; M.compose(P.set(x, h(x, z) - .1, z), Q.setFromAxisAngle(UP, rnd() * 6.283), S.set(wide * rnd.range(.92, 1.08), up, wide));
-      const c = C.set(rnd.pick(kind === 'spruce' ? BLUE : GREENS)).multiplyScalar(rnd.range(1.35, 1.75)), q = { x, z, y: h(x, z), tall, r, m: M.clone(), c: c.clone() }; (this.list[kind] ??= []).push(q); this.spots.push(q);
+      const rnd = seeded(x + '/' + z), k = r / tall, kind = evergreen ? 'spruce' : tall < 11 ? 'bush' : tall < 25 ? 'young' : k > .5 ? 'wide' : k < .33 ? 'tall' : 'round', t = KINDS[kind];
+      const wide = clamp(Math.max(r, tall * .15) / t.r, .35, 2.2), up = tall / t.h; M.compose(P.set(x, h(x, z) - .1, z), Q.setFromAxisAngle(UP, rnd() * 6.283), S.set(wide * rnd.range(.92, 1.08), up, wide));
+      const c = C.set(rnd.pick(kind === 'spruce' ? BLUE : GREENS)).multiplyScalar(rnd.range(1.02, 1.36)), q = { x, z, y: h(x, z), tall, r, m: M.clone(), c: c.clone() }; (this.list[kind] ??= []).push(q); this.spots.push(q);
     }
     this.sets = Object.entries(this.list).map(([kind, list]) => {
       const make = (g, n) => { const m = new THREE.InstancedMesh(g, this.material, n); m.setColorAt(0, C.set(0xffffff)); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; m.count = 0; this.add(m); return m; };

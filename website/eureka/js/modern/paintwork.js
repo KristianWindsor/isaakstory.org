@@ -76,7 +76,7 @@ export function bodyMaterial([ink, stuff], { hood = null, mirrors = 0, inside = 
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vPict; varying vec3 vWorld, vPart; uniform sampler2D uInk, uStuff;' + HAZE)
       .replace('#include <map_fragment>', (hood === null ? '' : `if ( vPart.x < ${hood.toFixed(2)} && ( abs( vPart.z ) < ${mirrors.toFixed(2)} || vPart.x < 1.5 || vPart.y < 2.9 ) ) discard; `) + 'vec4 ink = texture2D( uInk, vPict ); if ( ink.a < 0.5 ) discard; vec3 stuff = texture2D( uStuff, vPict ).rgb; vec3 paint = vec3( 1.0 );\n#ifdef USE_COLOR\n paint = vColor.rgb;\n#endif\ndiffuseColor.rgb = paint * stuff.r + pow( max( ink.rgb - stuff.r, 0.0 ), vec3( 2.2 ) );' + (inside ? '' : ' if ( ! gl_FrontFacing ) { diffuseColor.rgb = vec3( 0.006 ); stuff = vec3( 0.0, 1.0, 0.0 ); }'))
       .replace('#include <color_fragment>', '').replace('#include <roughnessmap_fragment>', 'float roughnessFactor = max( stuff.g, 0.03 );').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = stuff.b;')
-      .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.clearcoat *= smoothstep( 0.62, 0.30, stuff.g );')
+      .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.clearcoat *= 1.0 - smoothstep( 0.30, 0.62, stuff.g );')
       .replace('#include <tonemapping_fragment>', 'gl_FragColor.rgb = haze( gl_FragColor.rgb, vWorld );\n#include <tonemapping_fragment>');
   };
   m.customProgramCacheKey = () => ['modern-car', hood, mirrors, inside].join();

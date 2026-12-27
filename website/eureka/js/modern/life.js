@@ -37,11 +37,7 @@ export class Life extends THREE.Group {
   }
   h(x, z) { return this.terrain.height(x, z); }
   /** The survey gives the top of a crown. A trunk that would stand in the street moves back behind the curb. */
-  root([x, z, ...rest]) {
-    const { streets } = this, far = (a, b) => streets.edge(a, b);
-    for (let i = 0; i < 14 && far(x, z) < 5; i++) { const u = far(x + 2, z) - far(x - 2, z), v = far(x, z + 2) - far(x, z - 2), l = Math.hypot(u, v); if (l < .2) break; x += u / l * 3; z += v / l * 3; }
-    return [x, z, ...rest];
-  }
+  root([x, z, ...rest]) { return [...this.streets.aside(x, z, 5), ...rest]; }
   paint() { let n = this.rnd() * PAINT.reduce((s, p) => s + p[1], 0); for (const [c, w] of PAINT) if ((n -= w) < 0) return c; return PAINT[0][0]; }
   /** What people in the county drive: many pickups, few new Kias. */
   make() { const q = this.rnd(); return q < .37 ? 'pickup' : q < .68 ? 'suv' : q < .88 ? 'sedan' : q < .97 ? 'van' : 'k5'; }
@@ -50,12 +46,13 @@ export class Life extends THREE.Group {
   park() {
     const put = ({ x, z, dx, dz }, name = this.make(), own = this.paint()) => {
       const spec = MODELS[name], long = spec.long[1] - spec.long[0];
-      if (this.placed.some((p) => Math.hypot(p.x - x, p.z - z) < 7.6)) return false;
+      // a car parked along the curb keeps a stall free ahead and behind, so that a visitor can pull out in it
+      if (this.placed.some((p) => { const u = p.x - x, v = p.z - z; return Math.hypot(u, v) < 7.6 || Math.abs(u * dx + v * dz) < 37 && Math.abs(v * dx - u * dz) < 4 && Math.abs(p.dx * dx + p.dz * dz) > .9; })) return false;
       this.placed.push({ x, z, dx, dz, long, wide: spec.across, r: long / 2 }); this.fleet.parked.push({ name, x, z, dx, dz, own }); return true;
     };
     const painted = stalls(this.survey, this.streets), at = (x, z) => painted.reduce((m, q) => { const d = Math.hypot(q.x - x, q.z - z); return !m || d < m.d ? { d, q } : m; }, null)?.q, { rnd, density } = this;
     const by = (x, z, name, own) => { const q = at(x, z); if (q) put(q, name, own); };
-    by(-69, 34, 'k5', 0x8c0f18); by(-89, 34, 'pickup', 0xe9eaea); by(-49, -34, 'suv', 0x54585d); by(102, 34, 'sedan', 0xaeb3b7); by(80, -34, 'pickup', 0x1f3a5f);
+    by(-69, 34, 'k5', 0x8c0f18); by(-109, 34, 'pickup', 0xe9eaea); by(-49, -34, 'suv', 0x54585d); by(102, 34, 'sedan', 0xaeb3b7); by(80, -34, 'pickup', 0x1f3a5f);
     for (const q of painted) {
       const busy = Math.abs(q.z) < 60 && q.x > -310 && q.x < 330 ? (/middle/.test(q.what) ? .2 : .4) : /school/.test(q.what) ? .07 : .2;
       if (rnd() < busy * (.5 + density / 2)) { const flip = /lot/.test(q.what) && rnd() < .3 ? -1 : 1, j = rnd.range(-.7, .7); put({ x: q.x + q.dx * j, z: q.z + q.dz * j, dx: q.dx * flip, dz: q.dz * flip }); }
@@ -72,19 +69,19 @@ export class Life extends THREE.Group {
 
   /** Street-name signs on the corners, and stop signs where a street meets a busier one. */
   furnish() {
-    const m = new Mesher(20000), steel = rgb(0x8d9294), back = rgb(0xa9adae), busy = (s) => /^(J|G) Avenue$|^7th|Highway/.test(s.name);
+    const m = new Mesher(20000), steel = rgb(0x8d9294), busy = (s) => /^(J|G) Avenue$|^7th|Highway/.test(s.name);
     const post = (x, z, tall) => { const y = this.h(x, z); m.beam([x, y - .6, z], [x, y + tall, z], .17, L.paint, steel); return y; };
-    const blade = (x, z, u, v, wide, y0, y1, uv, both) => { const n = [-v * .06, u * .06], face = (k) => { const w = new Wall([x + u * wide / 2 * k + n[0] * k, z + v * wide / 2 * k + n[1] * k], [x - u * wide / 2 * k + n[0] * k, z - v * wide / 2 * k + n[1] * k]); return w; }; for (const k of [1, -1]) { const w = face(k); if (k === 1 || both) this.signs.put(m, w, 0, w.len, y0, y1, .03, uv); else w.quad(m, 0, w.len, y0, y1, .03, L.paint, back); } };
+    const blade = (x, z, u, v, wide, y0, y1, uv, behind = uv) => { const n = [-v * .06, u * .06], face = (k) => { const w = new Wall([x + u * wide / 2 * k + n[0] * k, z + v * wide / 2 * k + n[1] * k], [x - u * wide / 2 * k + n[0] * k, z - v * wide / 2 * k + n[1] * k]); return w; }; for (const k of [1, -1]) { const w = face(k); this.signs.put(m, w, 0, w.len, y0, y1, .03, k === 1 ? uv : behind); } };
     for (const { x, z, a, b } of crossings(this.streets.list)) {
-      const ax = a.width / 2 + 5, bx = b.width / 2 + 5, spot = [[1, 1], [-1, -1], [1, -1], [-1, 1]].map(([i, j]) => [x + i * bx, z + j * ax]).find(([p, q]) => this.streets.edge(p, q) > 1.5 && this.streets.edge(p, q) < 14 && !this.site.at(p, q, true));
-      if (spot) { const y = post(...spot, 9.4); blade(...spot, 1, 0, 2.6, y + 8.0, y + 8.6, this.signs.street(a.name), true); blade(...spot, 0, 1, 2.6, y + 8.7, y + 9.3, this.signs.street(b.name), true); }
+      const spot = [5, 7, 9, 12].flatMap((off) => [[1, 1], [-1, -1], [1, -1], [-1, 1]].map(([i, j]) => [x + i * (b.width / 2 + off), z + j * (a.width / 2 + off)])).find(([p, q]) => this.streets.edge(p, q) > 1.5 && this.streets.edge(p, q) < 14 && !this.site.at(p, q, true));
+      if (spot) { const y = post(...spot, 9.4); blade(...spot, 1, 0, 2.6, y + 8.0, y + 8.6, this.signs.street(a.name)); blade(...spot, 0, 1, 2.6, y + 8.7, y + 9.3, this.signs.street(b.name)); }
       if (busy(a) === busy(b)) continue;
       // whoever comes along the quieter street stops
       const side = busy(a), wide = side ? b.width / 2 + 4.6 : a.width / 2 + 4.6, off = side ? a.width / 2 + 9 : b.width / 2 + 9;
       for (const k of [1, -1]) {
         const p = side ? [x + k * wide, z + k * off] : [x - k * -off, z - k * wide];
         if (!(this.streets.edge(...p) > 1.5 && this.streets.edge(...p) < 16) || this.site.at(...p, true)) continue;
-        const y = post(...p, 9.6), [u, v] = side ? [k, 0] : [0, -k]; m.id = 0; blade(p[0] + (side ? 0 : k * .12), p[1] + (side ? k * .12 : 0), u, v, 2.5, y + 7, y + 9.5, this.signs.stop(), false);
+        const y = post(...p, 9.6), [u, v] = side ? [k, 0] : [0, -k]; m.id = 0; blade(p[0] + (side ? 0 : k * .12), p[1] + (side ? k * .12 : 0), u, v, 2.5, y + 7, y + 9.5, this.signs.stop(), this.signs.stop(true));
       }
     }
     if (!m.m) return;

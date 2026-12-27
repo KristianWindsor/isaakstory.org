@@ -127,7 +127,7 @@ export class ModernGround extends THREE.Group {
       float lush = smoothstep( -0.02, 0.10, ( turf.g - turf.r ) / ( turf.g + turf.r ) ), close = 1.0 - smoothstep( 700.0, 2600.0, far ), near = 1.0 - smoothstep( 10.0, 85.0, far );
       vec2 ta = w / 17.0, tb = mat2( 0.8, 0.6, -0.6, 0.8 ) * w / 41.0; float tm = smoothstep( 0.35, 0.65, n2.b );
       // the picture gives the tone, the turf texture the blades
-      turf = plain( turf, 1.28 ) * vec3( 1.42, 1.50, 1.18 );
+      turf = plain( turf, 1.16 ) * vec3( 1.36, 1.36, 1.10 );
       vec3 blades = mix( skin( 1.0, ta, 0.55 * ( 1.0 - lush ) ), skin( 7.0, ta, 0.8 * lush ), 0.35 + 0.65 * lush ) * mix( vec3( 1.0 ), skin( 7.0, tb, 0.0 ), tm * 0.6 );
       turf *= mix( vec3( 1.0 ), blades, close * 0.85 ); turf *= mix( vec3( 1.0 ), skin( 7.0, tb * 7.3 + 0.37, near * 0.5 ), near * 0.8 ); turf *= 0.9 + 0.2 * n3.g;
       turf = mix( turf, vec3( 0.115, 0.092, 0.066 ) * ( 0.7 + 0.6 * n3.r ), shade.b * 0.75 * inTown );
@@ -168,7 +168,7 @@ export class ModernGround extends THREE.Group {
       vec2 mk = ( w - uFrame.xy ) / uFrame.zw, st = 2.0 / uFrame.zw; float d = edgeOf( texture2D( uCover, mk ) ); if ( d > 0.4 ) discard;
       vec2 g = vec2( edgeOf( texture2D( uCover, mk + vec2( st.x, 0.0 ) ) ) - edgeOf( texture2D( uCover, mk - vec2( st.x, 0.0 ) ) ), edgeOf( texture2D( uCover, mk + vec2( 0.0, st.y ) ) ) - edgeOf( texture2D( uCover, mk - vec2( 0.0, st.y ) ) ) );
       vec3 photo = texture2D( uPave, mk ).rgb; vec4 shade = texture2D( uShade, mk );
-      col = asphalt( w, plain( photo, 0.45 ) * vec3( 0.64, 0.635, 0.585 ), far );
+      col = asphalt( w, plain( photo, 0.8 ) * vec3( 0.70, 0.675, 0.62 ), far );
       if ( vCurb > 0.5 && far < 1500.0 ) { // the concrete gutter
         float s = abs( g.x ) > abs( g.y ) ? w.y : w.x, px = max( fwidth( s ), 0.012 ), pw = max( fwidth( d ), 0.02 ), pan = smoothstep( -1.55 - pw, -1.55, d ); vec4 n = texture2D( uNoise, w / 3.1 ); float r = gRough;
         vec3 mix_ = concrete( w, plain( photo, 0.4 ) * 1.02, far, 400.0 ) * ( 1.0 - 0.45 * stripe( 5.0 - abs( fract( s / 10.0 ) - 0.5 ) * 10.0, 0.03, px ) ) * ( 0.72 + 0.28 * smoothstep( 0.0, -1.0, d ) ) * ( 0.85 + 0.3 * n.g );
@@ -184,7 +184,7 @@ export class ModernGround extends THREE.Group {
   curbs(gap) {
     const { streets } = this, pos = [], nor = [], run = [], idx = [], strip = (rows, up) => { // rows: points across, one list for each step along
       const n = rows[0].length, first = pos.length / 3; for (const row of rows) for (const [x, y, z, s, nx, ny, nz] of row) { pos.push(x, y, z); nor.push(nx, ny, nz); run.push(s, up); }
-      for (let i = 0; i + 1 < rows.length; i++) for (let j = 0; j + 1 < n; j++) { const a = first + i * n + j, b = a + n; idx.push(a, a + 1, b, b, a + 1, b + 1); }
+      for (let i = 0; i + 1 < rows.length; i++) for (let j = 0; j + 1 < n; j++) { const a = first + i * n + j, b = a + n; idx.push(a, b, a + 1, b, b + 1, a + 1); }
     };
     for (const line of streets.edges) {
       // steps along the outline, closer together where the curb goes down
@@ -192,9 +192,9 @@ export class ModernGround extends THREE.Group {
       for (let i = 0; i + 1 < line.length; i++) { const [ax, az] = line[i], [bx, bz] = line[i + 1], l = Math.hypot(bx - ax, bz - az), n = Math.max(1, Math.ceil(l / 1.5)); for (let k = 0; k < n; k++) { const x = ax + (bx - ax) * k / n, z = az + (bz - az) * k / n; pts.push({ x, z, s: s + l * k / n, low: streets.lowered(x, z), keep: k === 0 }); } s += l; }
       const end = line.at(-1); pts.push({ x: end[0], z: end[1], s, low: streets.lowered(...end), keep: true });
       const used = []; let last = -1e9; pts.forEach((p, i) => { const a = pts[i - 1], b = pts[i + 1]; if (p.keep || p.s - last > gap || (a && Math.abs(a.low - p.low) > .01) || (b && Math.abs(b.low - p.low) > .01)) { used.push(p); last = p.s; } });
-      // outward normals: the pavement lies on the left of the line
-      used.forEach((p, i) => { const a = used[Math.max(0, i - 1)], b = used[Math.min(used.length - 1, i + 1)], l = Math.hypot(b.x - a.x, b.z - a.z) || 1; p.nx = -(b.z - a.z) / l; p.nz = (b.x - a.x) / l; });
-      if (line[0][0] === end[0] && line[0][1] === end[1] && used.length > 2) { const a = used.at(-2), b = used[1], l = Math.hypot(b.x - a.x, b.z - a.z) || 1; for (const p of [used[0], used.at(-1)]) { p.nx = -(b.z - a.z) / l; p.nz = (b.x - a.x) / l; } }
+      // outward normals: the pavement lies on the right of the line
+      used.forEach((p, i) => { const a = used[Math.max(0, i - 1)], b = used[Math.min(used.length - 1, i + 1)], l = Math.hypot(b.x - a.x, b.z - a.z) || 1; p.nx = (b.z - a.z) / l; p.nz = -(b.x - a.x) / l; });
+      if (line[0][0] === end[0] && line[0][1] === end[1] && used.length > 2) { const a = used.at(-2), b = used[1], l = Math.hypot(b.x - a.x, b.z - a.z) || 1; for (const p of [used[0], used.at(-1)]) { p.nx = (b.z - a.z) / l; p.nz = -(b.x - a.x) / l; } }
       let rows = [], ramp = []; const flush = () => { if (rows.length > 1) strip(rows, 1); rows = []; };
       const slope = () => { if (ramp.length > 1) strip(ramp, 0); ramp = []; };
       for (const p of used) {
@@ -202,7 +202,8 @@ export class ModernGround extends THREE.Group {
         if (streets.curbed(x + nx * .5, z + nz * .5) < .5) { flush(); slope(); continue; }
         const top = base + .025 - low * .37, [ax, az] = out(.06), [bx, bz] = out(.5), back = streets.base(bx, bz) + .025 - low * .36;
         rows.push([[x, road, z, at, -nx, .1, -nz], [ax, top - .04, az, at, -nx * .8, .6, -nz * .8], [ax + nx * .05, top, az + nz * .05, at, -nx * .15, .98, -nz * .15], [bx, back, bz, at, 0, 1, 0]]);
-        if (low > 0) { const [cx, cz] = out(2.8), [ex, ez] = out(5.6), flat = streets.base(ex, ez); ramp.push([[bx, back, bz, at, 0, 1, 0], [cx, (back + flat) / 2 + .01, cz, at, 0, 1, 0], [ex, flat + .012, ez, at, 0, 1, 0]]); } else slope();
+        if (low > 0) { let deep = 5.6; while (deep < 11 && streets.edge(...out(deep)) < 5.3) deep += .4; // as far as the lawn is cut away
+          const [cx, cz] = out(deep / 2), [ex, ez] = out(deep), flat = streets.base(ex, ez); ramp.push([[bx, back, bz, at, 0, 1, 0], [cx, (back + flat) / 2 + .01, cz, at, 0, 1, 0], [ex, flat + .012, ez, at, 0, 1, 0]]); } else slope();
       }
       flush(); slope();
     }

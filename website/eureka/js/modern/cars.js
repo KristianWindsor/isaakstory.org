@@ -19,7 +19,7 @@ const K5 = {
   tail: [[.9, 0], [1.4, -.22], [2, -.32], [2.7, -.24], [3.2, -.09], [3.5, 0]],
   draw(c) {
     c.view('side');
-    c.fill([[3.45, .3], [3.32, .84], [-3.3, .9], [-3.5, .3]], 'black');
+    c.fill([[3.8, .3], [3.5, .84], [-3.5, .9], [-3.8, .3]], 'black');
     c.fill([[2.76, 3.15], [2, 3.57], [1.2, 3.96], [.45, 4.19], [-.5, 4.31], [-1.6, 4.29], [-2.9, 4.12], [-4, 3.87], [-5, 3.62], [-5.7, 3.46], [-4.3, 3.44], [-2, 3.345], [1, 3.205]], 'glass', { soft: .8 });
     c.fill([[-3.55, 3.4], [-3.62, 3.95], [-4.4, 3.76], [-5.55, 3.48]], 'black').fill([[-.5, 3.26], [-.6, 4.3], [-1.0, 4.3], [-.96, 3.29]], 'black').line([[1.62, 3.17], [1.3, 3.98]], .055, 'black');
     for (const [a, b] of [[1.3, -.3], [-1.2, -3.3]]) c.fill([[a, 3.24], [a - .3, 3.62], [b + .3, 3.66], [b, 3.3]], 'gray', { alpha: .16, soft: .6 });
@@ -73,7 +73,7 @@ const K5 = {
 function plain(c, s, { sill = .85, doors, handles, glass, posts = [], mark = 'black' }) {
   c.view('side');
   const [a, b] = s.axles, r = s.wheel.radius;
-  c.fill([[a - 1.2, .2], [a - 1.3, sill], [b + 1.3, sill + .06], [b + 1.2, .2]], 'trim');
+  c.fill([[a - .7, .2], [a - 1.1, sill], [b + 1.1, sill + .06], [b + .7, .2]], 'trim');
   c.fill(glass, 'glass', { soft: s.soft ?? .5 }).line([...glass, glass[0]], .05, 'black', { soft: s.soft ?? .5 });
   for (const p of posts) c.fill(p, 'black');
   for (const d of doors) c.line(d, .028, 'gap', { soft: .8 });

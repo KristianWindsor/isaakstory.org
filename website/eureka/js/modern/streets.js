@@ -57,6 +57,15 @@ export class Streets {
   }
   /** Feet from the edge of the asphalt, negative on it. */
   edge(x, z) { return this.read(this.d, x, z, REACH * K) / K; }
+  /** The nearest spot at least `gap` feet behind the edge of the asphalt. */
+  aside(x, z, gap) {
+    for (let i = 0; i < 16; i++) {
+      const short = gap - this.edge(x, z), u = this.edge(x + 2, z) - this.edge(x - 2, z), v = this.edge(x, z + 2) - this.edge(x, z - 2), l = Math.hypot(u, v);
+      if (short <= .05 || l < .2) break;
+      x += u / l * Math.min(3, short); z += v / l * Math.min(3, short);
+    }
+    return [x, z];
+  }
   /** How much of a curb the nearest asphalt street has, from 0 to 1. */
   curbed(x, z) { return this.read(this.c, x, z, 0) / 255; }
   /** Height of the surface against the bare ground: gutters lie below it and the crown rises between them. */
@@ -106,7 +115,7 @@ export class Streets {
     this.a = new Uint8Array(n);
   }
 
-  /** The outline of the asphalt as lines, with the pavement on their left. */
+  /** The outline of the asphalt as lines, with the pavement on their right. */
   trace() {
     const { d, w, h } = this, next = new Map(), at = (k, side) => {
       // sides of a cell: 0 top, 1 right, 2 bottom, 3 left
@@ -115,7 +124,7 @@ export class Streets {
     };
     const id = (k, side) => (side === 0 ? k * 2 : side === 3 ? k * 2 + 1 : side === 1 ? (k + 1) * 2 + 1 : (k + w) * 2);
     const points = new Map(), link = (k, from, to) => { const p = id(k, from), q = id(k, to); points.set(p, at(k, from)); points.set(q, at(k, to)); next.set(p, q); };
-    // pavement on the left while walking from one side of the cell to the other
+    // pavement on the right while walking from one side of the cell to the other
     const WAYS = { 1: [[0, 3]], 2: [[1, 0]], 3: [[1, 3]], 4: [[2, 1]], 5: [[0, 3], [2, 1]], 6: [[2, 0]], 7: [[2, 3]], 8: [[3, 2]], 9: [[0, 2]], 10: [[1, 0], [3, 2]], 11: [[1, 2]], 12: [[3, 1]], 13: [[0, 1]], 14: [[3, 0]] };
     for (let j = 0; j + 1 < h; j++) for (let i = 0; i + 1 < w; i++) {
       const k = j * w + i, m = (d[k] < 0 ? 1 : 0) | (d[k + 1] < 0 ? 2 : 0) | (d[k + w + 1] < 0 ? 4 : 0) | (d[k + w] < 0 ? 8 : 0);
@@ -131,7 +140,7 @@ export class Streets {
     };
     for (const p of heads) walk(p);
     for (const p of [...next.keys()]) if (next.has(p)) walk(p);
-    return out.map(simplify);
+    return out.map((line) => simplify(line));
   }
 
   /** Where the curb is cut, ramp the ground behind it down to the gutter. */

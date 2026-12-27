@@ -75,19 +75,21 @@ export function skin(shell, s, sheet, detail = 1) {
     return out.map(([z, y]) => { const e = Math.min(1, z / W) ** (s.round ?? 2.6); return [x + f * (nose(y) - (s.bow?.[0] ?? .8) * e) + r * (tail(y) + (s.bow?.[1] ?? .5) * e), y, z]; });
   };
   const rings = [...xs].sort((a, b) => a - b).map(ring), rows = rings[0].length;
-  const put = (q) => {
+  // Between the cowl and the deck a row decides whether glass comes from the side or the top view, so the pillars get clean edges.
+  const rail = face.length + Math.max(1, Math.round(up * .44)), housed = (x) => top(x) - belt(x) > .16;
+  const put = (q, j) => {
     const m = [0, 1, 2].map((i) => (q[0][i] + q[1][i] + q[2][i] + q[3][i]) / 4), a = [0, 1, 2].map((i) => q[2][i] - q[0][i]), b = [0, 1, 2].map((i) => q[3][i] - q[1][i]);
     let v = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; const l = Math.hypot(...v); if (l < 1e-7) return; v = v.map((c) => c / l);
     if (v[0] * m[0] * .12 + v[1] * (m[1] - 1.9) + v[2] * m[2] < 0 && Math.abs(v[0]) < .75) { q = q.slice().reverse(); v = v.map((c) => -c); } else if (Math.abs(v[0]) >= .75 && v[0] * m[0] < 0) { q = q.slice().reverse(); v = v.map((c) => -c); }
-    const view = v[0] > .62 && m[0] > 0 ? 'front' : v[0] < -.62 && m[0] < 0 ? 'rear' : Math.abs(v[2]) > (m[0] > s.pillar ? .6 : .4) ? 'side' : 'top', w = q.map((c) => sheet(view, c));
+    const view = v[0] > .62 && m[0] > 0 ? 'front' : v[0] < -.62 && m[0] < 0 ? 'rear' : j >= face.length && housed(m[0]) ? (j < rail ? 'side' : 'top') : Math.abs(v[2]) > (m[0] > s.pillar ? .6 : .4) ? 'side' : 'top', w = q.map((c) => sheet(view, c));
     shell.quad(...q, w); shell.quad(...q.map(([x, y, z]) => [x, y, -z]).reverse(), q.map(([x, y, z]) => sheet(view, [x, y, -z])).reverse());
   };
-  for (let i = 0; i + 1 < rings.length; i++) for (let j = 0; j + 1 < rows; j++) put([rings[i][j], rings[i + 1][j], rings[i + 1][j + 1], rings[i][j + 1]]);
+  for (let i = 0; i + 1 < rings.length; i++) for (let j = 0; j + 1 < rows; j++) put([rings[i][j], rings[i + 1][j], rings[i + 1][j + 1], rings[i][j + 1]], j);
   // close the nose and tail: rows of points straight across between the two sides of the last ring
   const across = detail ? Math.round(7 * detail) : 2;
   for (const [r, bend, bow, sign] of [[rings.at(-1), nose, s.bow?.[0] ?? .8, 1], [rings[0], tail, s.bow?.[1] ?? .5, -1]]) {
     const at = (j, k) => { const [x, y, z] = r[j], t = 1 - k / across, W = r[Math.min(6, face.length - 1)][2] || 1, e = (q) => Math.min(1, q / W) ** (s.round ?? 2.6); return k === 0 ? [x, y, z] : [x + sign * bow * (e(z) - e(z * t)), y, z * t]; };
-    for (let j = 0; j + 1 < rows; j++) for (let k = 0; k < across; k++) put([at(j, k), at(j, k + 1), at(j + 1, k + 1), at(j + 1, k)]);
+    for (let j = 0; j + 1 < rows; j++) for (let k = 0; k < across; k++) put([at(j, k), at(j, k + 1), at(j + 1, k + 1), at(j + 1, k)], -1);
   }
   return { top, belt, wide, ring };
 }

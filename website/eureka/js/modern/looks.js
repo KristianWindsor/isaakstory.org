@@ -1,4 +1,4 @@
-// How the buildings of 2020 are dressed. Records describe the fronts listed in HAND. Other walls, windows, doors and lettering are imagined.
+// How the buildings of 2020 are dressed. Records describe the fronts listed in HAND, and KEPT has a clue from 1921. Other walls, windows, doors and lettering are imagined.
 import { rgb } from '../kit.js';
 
 /** Layers of textures/2020/walls.webp. They stand where the older years keep similar materials. */
@@ -34,6 +34,12 @@ export const HAND = {
   'market-111': { wall: 'ribbed', color: WHITE, front: 'panel', panel: rgb(0x7f97ac), awning: 'shingle', awningColor: rgb(0x9a3b30) }, 'market-113-b': { wall: 'brick', color: RUST, front: 'bank' },
   'g-804': { wall: 'stucco', color: STUCCO, face: 'brick', faceColor: BUFF, front: 'pair', deco: true }, 'g-805': { wall: 'block', color: rgb(0xd9d6cc), face: 'brick', faceColor: RUST, front: 'solid', band: true },
   '9th-706': { wall: 'brick', color: rgb(0xc98a74), front: 'school' }, '8th-705': { wall: 'brick', color: rgb(0xbf9079), front: 'tall' }, 'h-703': { wall: 'stucco', color: STUCCO }, 'main-310': { wall: 'ribbed', color: WHITE },
+};
+
+/** Walls that no record of 2020 gives, for buildings that still fit their outline on the 1921 map: the same kind as that map marks. Hollow tile gets brick, as two of its neighbors have it now. */
+export const KEPT = {
+  'market-229': 'brick', 'market-230': 'brick', 'market-201': 'brick', 'market-205-206': 'brick', 'second-302-304': 'brick', 'market-115-116': 'block', 'main-314-315': 'stucco', 'main-e-401': 'block',
+  'schnuerle-605': 'stucco', 'main-316': 'ribbed', 'market-203-204': 'ribbed',
 };
 
 /** Lettering on buildings whose names the records give. A second line is smaller. `ink` alone means letters fixed to the wall. */

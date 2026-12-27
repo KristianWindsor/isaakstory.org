@@ -38,9 +38,10 @@ export class ModernSigns extends Signs {
   street(name) {
     return this.art('street|' + name, 300, 64, (g, W, H) => { g.fillStyle = '#0c6b3f'; g.fillRect(-2, -2, W + 4, H + 4); g.strokeStyle = '#eef3ef'; g.lineWidth = 3; g.strokeRect(3, 3, W - 6, H - 6); this.words(g, name.replace(' Avenue', ' Ave').replace(' Street', ' St').replace(' Drive', ' Dr').replace('State Highway', 'Hwy'), W / 2, H / 2, W * .84, H * .66, '#f3f7f4', { weight: 600 }); });
   }
-  stop() {
-    return this.art('stop', 128, 128, (g, W) => {
+  stop(back = false) {
+    return this.art(back ? 'stop-back' : 'stop', 128, 128, (g, W) => {
       const ring = (r, c) => { g.fillStyle = c; g.beginPath(); for (let i = 0; i < 8; i++) g.lineTo(W / 2 + Math.cos((i + .5) * Math.PI / 4) * r, W / 2 + Math.sin((i + .5) * Math.PI / 4) * r); g.fill(); };
+      if (back) return ring(W * .54, '#a9adae');
       ring(W * .54, '#f4f4f1'); ring(W * .505, '#b5121b'); this.words(g, 'STOP', W / 2, W / 2, W * .78, W * .36, '#f6f6f3');
     });
   }

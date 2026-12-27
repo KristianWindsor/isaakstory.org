@@ -5,10 +5,10 @@ import { SKIN as S } from './looks.js';
 const PANE = { curtains: [0, .5], blinds: [.5, .5], dark: [0, 0], goods: [.5, 0] }, CLEAR = [1, 1, 1];
 export const VINYL = rgb(0xf5f5f2), BRONZE = rgb(0x3b3531), SILVER = rgb(0xb4b9bb), CEMENT = [.93, .92, .9];
 
-/** Glass with a room behind it. Wide shop windows repeat the room every eight feet. */
+/** Glass with a room behind it. Wide shop windows repeat the room every eight feet, turned round every other time. */
 export function pane(m, w, s0, s1, y0, y1, off = .02, what = 'dark') {
   const [u, v] = PANE[what], n = Math.max(1, Math.round((s1 - s0) / 8.5)), k = (s1 - s0) / n, e = .012;
-  for (let i = 0; i < n; i++) w.quad(m, s0 + i * k, s0 + (i + 1) * k, y0, y1, off, S.window, CLEAR, 1, [[u + e, v + e], [u + .5 - e, v + e], [u + .5 - e, v + .5 - e], [u + e, v + .5 - e]].map(([p, q]) => [p * 8, q * 8]));
+  for (let i = 0; i < n; i++) w.quad(m, s0 + i * k, s0 + (i + 1) * k, y0, y1, off, S.window, CLEAR, 1, (i % 2 ? [[1, 0], [0, 0], [0, 1], [1, 1]] : flat).map(([p, q]) => [(u + e + p * (.5 - 2 * e)) * 8, (v + e + q * (.5 - 2 * e)) * 8]));
 }
 const flat = [[0, 0], [1, 0], [1, 1], [0, 1]];
 /** A flat frame round an opening, with its edges toward the glass and the wall. `sill` false leaves the bottom open, as for a door. */

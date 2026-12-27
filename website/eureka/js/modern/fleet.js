@@ -30,7 +30,7 @@ export class Fleet extends THREE.Group {
     for (const name of new Set([...this.parked, ...this.moving].map((q) => q.name))) {
       const k = this.kind(name), n = this.parked.filter((q) => q.name === name).length + 24, moving = this.moving.filter((q) => q.name === name), wheels = corners(k.spec).map((c) => W.clone().makeRotationY(c.side < 0 ? Math.PI : 0).setPosition(c.x, c.y, c.z));
       const g = { name, k, wheels, body: make(k.body, k.material, n, true), rims: make(k.wheel, k.material, n * 4, true), low: make(k.low, k.material, n, true), moving };
-      if (moving.length) { g.running = make(k.body, k.material, moving.length, false); g.turning = make(k.wheel, k.material, moving.length * 4, false); g.running.count = moving.length; g.turning.count = moving.length * 4; moving.forEach((q, i) => { g.running.setColorAt(i, C.set(q.own)); for (let w = 0; w < 4; w++) g.turning.setColorAt(i * 4 + w, C.set(0xffffff)); }); }
+      if (moving.length) { g.running = make(k.body, k.material, moving.length, false); g.turning = make(k.wheel, k.material, moving.length * 4, false); g.passing = make(k.low, k.material, moving.length, false); for (let i = 0; i < moving.length * 4; i++) g.turning.setColorAt(i, C.set(0xffffff)); }
       this.groups.push(g);
     }
     this.shade = new THREE.InstancedMesh(new THREE.PlaneGeometry(2, 2).rotateX(-Math.PI / 2), shadeMaterial(), this.parked.length + this.moving.length + 24);
@@ -80,11 +80,19 @@ export class Fleet extends THREE.Group {
       this.place(q);
     }
     for (const g of this.groups) {
-      g.moving.forEach((q, i) => {
-        const m = q.claimed ? NONE : q.m; g.running.setMatrixAt(i, m); this.shade.setMatrixAt(q.shade, m);
-        g.wheels.forEach((w, j) => { M.multiplyMatrices(m, w); W.makeRotationZ(-q.roll / g.k.spec.wheel.radius * (j % 2 ? -1 : 1)); g.turning.setMatrixAt(i * 4 + j, M.multiply(W)); });
-      });
-      if (g.running) g.running.instanceMatrix.needsUpdate = g.turning.instanceMatrix.needsUpdate = true;
+      if (!g.running) continue;
+      let full = 0, plain = 0;
+      for (const q of g.moving) {
+        this.shade.setMatrixAt(q.shade, q.claimed ? NONE : q.m);
+        if (q.claimed) continue;
+        if (Math.hypot(q.x - this.seen.x, q.z - this.seen.z, this.seen.y - this.ground(q)) > this.near * 1.3) { g.passing.setMatrixAt(plain, q.m); g.passing.setColorAt(plain++, C.set(q.own)); continue; }
+        g.running.setMatrixAt(full, q.m); g.running.setColorAt(full, C.set(q.own));
+        g.wheels.forEach((w, j) => { M.multiplyMatrices(q.m, w); W.makeRotationZ(-q.roll / g.k.spec.wheel.radius * (j % 2 ? -1 : 1)); g.turning.setMatrixAt(full * 4 + j, M.multiply(W)); });
+        full++;
+      }
+      g.running.count = full; g.turning.count = full * 4; g.passing.count = plain;
+      for (const m of [g.running, g.turning, g.passing]) m.instanceMatrix.needsUpdate = true;
+      for (const m of [g.running, g.passing]) m.instanceColor.needsUpdate = true;
     }
     this.shade.instanceMatrix.needsUpdate = true;
   }
