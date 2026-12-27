@@ -64,7 +64,9 @@ export class Markers {
         this.streets.push({ el, samples });
       }
     }
-    for (const item of [...this.pins, ...this.cameras, ...this.streets]) item.width = item.el.offsetWidth;
+    const items = [...this.pins, ...this.cameras, ...this.streets];
+    for (const item of items) item.width = item.el.offsetWidth;
+    for (const item of items) item.el.hidden = true; // until draw() finds each a place
   }
 
   project(x, z, y) {

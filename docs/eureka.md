@@ -20,16 +20,26 @@ For [buildings in the jubilee book](../research/dossiers/places/eureka-south-dak
 
 ## Match a photograph
 
-Open [the 1892 wheat market beside the 1893 survey](http://localhost:8000/eureka/#1893/photo/wheat). Drag across the granary at left. Check the door, roof ridge and post line against the [camera notes](../research/dossiers/places/eureka-south-dakota.md#photographs-and-camera-positions). In the town, look for a field camera or use **Photos**. The album changes surveys only if the current one is outside a view’s `years`.
+Open [the 1892 wheat market over the 1893 survey](http://localhost:8000/eureka/#1893/photo/wheat). Drag across the granary at left, or press and hold the picture to see the town behind it. Check the door, roof ridge and post line against the [camera notes](../research/dossiers/places/eureka-south-dakota.md#photographs-and-camera-positions). In the town, look for a field camera or use **Photos**. The survey changes only if the current one is outside a view’s `years`. A link with an unsuitable year opens the first suitable one.
 
 Each record in [views.json](../website/eureka/data/views.json) links a photograph to a `place` or mapped `building`, a `source` and one or more comparison surveys. Keep the photograph’s date and the confidence of the match separate. Use the same `src` as the place panel. The largest available scan opens from **Full photograph**.
 
+- `size` is the width and height of the scan in pixels. The town lines up with it before the picture has loaded.
 - `position` is east, south, then height above local grade in feet. `bearing` is clockwise from north. `pitch` is positive up and `roll` rotates about the camera’s local Z axis. All angles are in degrees.
 - `fov` covers the height of the entire scan. `center` (default 0.5) and `shift` give the optical center as fractions from the left and top. Optional `print` bounds give left, top, width and height as fractions of that same scan. Adjust these to exclude a mount from the comparison without altering the source.
 - Every view gets a photographer. For one indoors (`inside`) or on a roof (`elevated`), `stand` is the height of the footing in feet and `stand_on` the building underneath. `boards` is the compass direction of planks laid level on a sloping roof.
-- The visit button arrives just behind the photographer. On a roof it uses `overlook` instead: a point in feet ahead, right and up from the lens (`from`), and the spot to look toward, in feet ahead and right. `narrow` does the same for a phone held upright. Check the arrival in every linked survey.
+- A link starts just behind the photographer and moves up to the lens. For a roof it starts from `overlook` instead: a point in feet ahead, right and up from the lens (`from`), and the spot to look toward, in feet ahead and right. `narrow` does the same for a phone held upright. **Find the photographer** goes there too. Check the start, **Walk from here** and the close button in every linked survey.
 - An optional `building` ID adds a comparison link to a specific mapped building, such as the raised granary in the wheat market photograph.
 - Use `spots` in `places.json` for a year-specific alternative to a site’s `spot`. The 1893 wheat pin marks the probable yard in the photograph.
+
+### How the photograph meets the town
+
+There is one town and one camera. [viewfinder.js](../website/eureka/js/viewfinder.js) borrows the visitor’s camera, moves it to the lens and hands it back. [lens.js](../website/eureka/js/lens.js) turns a record into the lens for the whole window, so that the print’s rectangle shows what the calibrated camera saw and the town continues past its edges. `scripts/check-photographs.mjs` tests that arithmetic for every view at several window sizes.
+
+- The camera travels only along a short, clear path. From farther away, through a building, after a turn of more than about 115° or with reduced motion, the views dissolve.
+- The photographer, passing traffic and other pictures’ groups leave the scene while a photograph is open. `stage()` decides this afresh every frame, so nothing needs putting back.
+- Closing returns to the visitor’s earlier place. **Walk from here**, a movement key or a drag beside the picture goes on from next to the tripod.
+- Other controls can call `album.open(view, year)`, `album.close()` and `album.close('walk')`. The year is optional. `album.dialog` is open exactly while a photograph is, and fires `close` afterwards.
 
 ### People and things in a photograph
 

@@ -124,6 +124,17 @@ export class Controls extends EventTarget {
     [x, z] = this.clear(x, z); const from = this.pose(), to = { p: [x, this.terrain.height(x, z) + EYE, z], yaw, look }; this.flight = { kind: 'pose', from, to, t: 0, seconds, done: () => { this.view.x = this.goal.x = x; this.view.z = this.goal.z = z; this.view.yaw = this.goal.yaw = yaw; this.look = this.lookGoal = look; } };
     if (!this.walking) { this.walking = true; this.say('mode', { walking: true }); } this.advance = 0; this.wound = 0;
   }
+  /** Take up a place at once, without a flight. The photographs bring the camera there themselves. */
+  stand(x, z, yaw, look = 0) {
+    this.stop();
+    if (!this.walking) { this.walking = true; this.say('mode', { walking: true }); }
+    Object.assign(this.view, { x, z, yaw }); this.goal = { ...this.view }; this.look = this.lookGoal = look; this.advance = this.wound = 0;
+  }
+  hover(view) {
+    this.stop();
+    if (this.walking) { this.walking = false; this.say('mode', { walking: false }); }
+    this.view = { ...this.view, ...view }; this.keep(this.view); this.goal = { ...this.view };
+  }
   /** Leave the street for the air, keeping the same heading. */
   rise(dist = 210) {
     if (!this.walking) return; const v = this.view, dirx = -Math.sin(v.yaw), dirz = -Math.cos(v.yaw), g = { x: v.x + dirx * 60, z: v.z + dirz * 60, dist, yaw: v.yaw, pitch: 0.42 }; this.keep(g); const from = this.pose(); this.walking = false; this.say('mode', { walking: false }); this.view = { ...g }; this.goal = { ...g };
