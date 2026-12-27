@@ -13,6 +13,12 @@ export const FORD = {
 };
 export const formOf = car => car ? (car.base ? car : FORD) : null;
 
+/** What weighs no more than this never stops a ride and flies at any speed: people, signs, hydrants and
+ *  saplings. An average building weighs 1. */
+export const LIGHT = .1;
+/** The share of the speed for a building at which something of this mass comes loose. */
+const gives = mass => mass <= LIGHT ? 0 : Math.min(1, .25 + mass * .5);
+
 // Each hoof has its own instant of contact in a stride. Pairs cross at a trot,
 // then separate into an asymmetric gallop. Both sound and animation use this.
 export const gaits = [
@@ -48,7 +54,7 @@ export class Motion {
     for (let i = 0; i < steps && !this.crash; i++) this.step(dt / steps, input, clear, slope);
   }
 
-  step(dt, { drive, steer, brake, boost, playing }, clear, slope) {
+  step(dt, { drive, steer, brake, boost, playing, still }, clear, slope) {
     const car = this.car, form = this.form, speed = this.speed, v = Math.abs(speed);
     const grip = this.snow ? .74 : 1;
     const max = car ? (boost ? form.flat : form.cruise) : boost ? 64 : 41;
@@ -81,20 +87,22 @@ export class Motion {
 
     // Record only the original sweep. The lateral probes below are for
     // sliding along a wall and mustn't trigger another impact.
-    // People can be struck at ordinary speeds, including in reverse.
-    // Only the first building requires a full-speed run.
+    // The lighter something is, the less speed it takes to send it flying.
+    // Only the first building requires a full-speed run. With reduced
+    // motion everything but a person is as solid as a wall.
     const contact = {};
     const launchSpeed = (car ? form.hit : 64) * (playing && drive > 0 ? .38 : .85);
-    if (clear(x, z, yaw, contact)) {
+    const open = clear(x, z, yaw, contact), { thing, mass, building } = contact;
+    if (open) {
       this.x = x;
       this.z = z;
       this.yaw = yaw;
-    } else if ((contact.person && v > 0) || (contact.building != null && speed >= launchSpeed)) {
+    } else if (thing ? (thing.person || !still) && v > launchSpeed * gives(mass) : building != null && speed >= launchSpeed) {
       // Keep the velocity at contact, including a sideways skid, before
       // resetting the controller. A glancing hit can send the house wide.
       this.crash = { ...contact, car, vx: dx * speed - dz * lean, vz: dz * speed + dx * lean };
-      if (contact.person) {
-        this.speed *= .55;
+      if (thing) {
+        this.speed /= 1 + mass;
         return;
       }
       this.impact = v;

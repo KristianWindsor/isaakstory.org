@@ -1,10 +1,11 @@
 import { clamp, lerp, smooth } from './kit.js';
-import { rides, aimedAt, obstacles, roadAt, clearStart, touchesPerson } from './traffic.js';
+import { rides, aimedAt, obstacles, roadAt, clearStart, touches } from './traffic.js';
 import { Motion, approached, mph } from './motion.js';
 import { Mount, park, take } from './mount.js';
 import { Trail } from './ride-effects.js';
 import { RideSound } from './ride-sound.js';
 import { Crash } from './crash.js';
+import { landscape } from './town-physics.js';
 
 const $ = id => document.getElementById(id);
 const angle = a => Math.atan2(Math.sin(a), Math.cos(a));
@@ -37,8 +38,8 @@ export class Riding {
     $('jump').onclick = () => this.crash?.jump(this.motion);
     $('follow-house').onclick = () => {
       if (!this.crash) return;
-      this.crash.tracking = !this.crash.tracking;
-      if (this.crash.tracking) this.first = false;
+      this.crash.follow();
+      if (this.crash.following) this.first = false;
       $('seat').setAttribute('aria-pressed', this.first);
     };
     $('boost').onclick = () => { this.flatOut = !this.flatOut; };
@@ -166,7 +167,10 @@ export class Riding {
     this.cameraYaw = this.motion.yaw;
     // The cars of 2020 bring their own model. Their traffic takes them in and out.
     this.model = life.mount?.(ride) ?? new Mount(life, ride);
-    if (!c.still) this.trail = new Trail(life, snow);
+    if (!c.still) {
+      this.trail = new Trail(life, snow);
+      this.land = landscape((x, z) => life.h(x, z), c.box);
+    }
     if (life.take) life.take(ride);
     else take(life, ride);
     clearStart(life, this.motion, c.box);
@@ -208,7 +212,7 @@ export class Riding {
     this.sound.stop();
     this.invalidateShadow();
     for (const q of this.life.movers) q.waiting = false;
-    this.model = this.life = this.trail = this.motion = this.chosen = this.quietPerson = null;
+    this.model = this.life = this.trail = this.land = this.motion = this.chosen = this.quietPerson = null;
     this.pointers.clear();
     c.keys.clear();
     c.touches.clear();
@@ -245,29 +249,32 @@ export class Riding {
     const drive = Number(pressed.go) - Number(pressed.back);
     const steer = Number(pressed.left) - Number(pressed.right);
     const brake = c.keys.has(' ') || (pressed.go && pressed.back);
-    const clear = obstacles(life, m, c.box);
-    m.update(dt, { drive, steer, brake, boost, playing: !!this.crash?.houses.length }, clear, this.model.slope || 0);
-    if (this.quietPerson && !touchesPerson(m, this.quietPerson, 1)) this.quietPerson = null;
+    const clear = obstacles(life, m, c.box, c.still);
+    m.update(dt, { drive, steer, brake, boost, still: c.still, playing: !!this.crash?.houses.length }, clear, this.model.slope || 0);
+    if (this.quietPerson && !touches(m, this.quietPerson, 1)) this.quietPerson = null;
     if (m.crash && !c.still) {
       if (!this.crash) {
         this.crash = new Crash(this);
-        this.first = false;
-        $('seat').setAttribute('aria-pressed', false);
         $('play').hidden = false;
       }
       this.crash.launch(this);
-    } else if (m.crash?.person) {
+    } else if (m.crash?.thing) {
       // Reduced motion keeps the person in place. Holding the throttle
       // against them should sound only once until the ride pulls away.
       m.speed = m.side = m.turn = 0;
-      if (this.quietPerson !== m.crash.person) this.sound.scream();
-      this.quietPerson = m.crash.person;
+      if (this.quietPerson !== m.crash.thing) this.sound.scream();
+      this.quietPerson = m.crash.thing;
     } else if (m.crash) {
       this.quietHit = this.time;
       this.sound.crash(m.car, true);
       m.impact = 0;
     }
     this.crash?.advance(dt, this);
+    // Step out of the driver's seat to watch, but not for every sign and sapling.
+    if (this.first && this.crash?.following) {
+      this.first = false;
+      $('seat').setAttribute('aria-pressed', false);
+    }
     for (const q of life.movers) {
       const x = m.x - q.x, z = m.z - q.z;
       q.waiting = !q.claimed && x * q.dx + z * q.dz > 0 && Math.hypot(x, z) < (q.name === 'auto' ? 16 : 24);
@@ -353,8 +360,8 @@ export class Riding {
     const put = (id, value) => { if ($(id).textContent !== value) $(id).textContent = value; };
     if (this.crash) {
       put('ride-message', this.crash.message);
-      if ($('follow-house').getAttribute('aria-pressed') !== String(this.crash.tracking)) {
-        $('follow-house').setAttribute('aria-pressed', this.crash.tracking);
+      if ($('follow-house').getAttribute('aria-pressed') !== String(this.crash.following)) {
+        $('follow-house').setAttribute('aria-pressed', this.crash.following);
       }
     }
     else if (this.time - this.quietHit < 1.5) put('ride-message', 'The building has filed a complaint.');

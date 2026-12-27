@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { Figure, RIGS, animal, loft, wagon, wheel } from './figures.js';
 import { place, sitter } from './posed.js';
-import { LAYER as L, rgb, shade, lerp, seeded } from './kit.js';
+import { LAYER as L, Cuts, rgb, shade, lerp, seeded } from './kit.js';
 
 const KEEP = .985, P = L.paint, BLACK = rgb(0x211f1f), LEATHER = rgb(0x3b2f29), METAL = rgb(0x6c6a66);
 const HIDES = { bay: 0x5a3620, brown: 0x3f2a1d, black: 0x2a2320, white: 0xe4ded2, grey: 0x9d958a, chestnut: 0x7d4a28 };
@@ -107,13 +107,13 @@ function can(m, x, y, z, r, tall) {
 function team(m, o) {
   wagon(m, { load: 'none', low: true, green: rgb(0x8c8571), red: rgb(0x77503f) }); fixed(m, 0);
   for (const [x, r] of RIGS.empty.wheels) for (const s of [-1, 1]) wheel(m, r, s * RIGS.empty.track, { x });
+  for (let i = 0; i < (o.cans || 0); i++) can(m, 1.2 - i * 1.05, 3.25, (i % 2 ? .35 : -.45), .42, 1.55);
   o.horses.forEach((name, i) => {
     const first = m.n, hide = rgb(HIDES[name]), z = i ? -1.55 : 1.55;
     animal(m, false, 9.4, z);
     for (let k = first; k < m.n; k++) if (m.col[k * 4 + 3] === 255) for (let j = 0; j < 3; j++) m.col[k * 4 + j] *= hide[j];
     for (const s of [-1, 1]) loft(m, [[12.32, 6.3, z + s * .37, .05, .16], [12.36, 6.28, z + s * .39, .02, .14]], 6, P, LEATHER, KEEP, { across: [1, 0, 0] }); // blinkers
   });
-  for (let i = 0; i < (o.cans || 0); i++) can(m, 1.2 - i * 1.05, 3.25, (i % 2 ? .35 : -.45), .42, 1.55);
 }
 
 const THINGS = {
@@ -147,35 +147,39 @@ export function stage(life, scenes, views) {
   life.fixtures = [];
   for (const s of scenes) {
     const view = views.find(v => v.id === s.view), [lensX, lensZ, above] = view.position, lens = life.h(lensX, lensZ) + above, layers = new Map();
-    const layer = on => { if (!layers.has(on)) layers.set(on, { m: new Figure(), hits: [], people: [] }); return layers.get(on); };
-    const add = (o, draw, reach) => {
-      const { m, hits, people } = layer(o.building || ''), first = m.n, firstIndex = m.m, [x, z] = o.at;
+    const layer = on => { if (!layers.has(on)) { const m = new Figure(); layers.set(on, { m, hits: [], cuts: new Cuts(m) }); } return layers.get(on); };
+    const add = (o, draw, reach, hung) => {
+      const { m, hits, cuts } = layer(o.building || ''), first = m.n, [x, z] = o.at;
       const y = o.on === 'stairs' ? levels.stairs(z) : o.on === 'floor' ? levels.floor : life.h(x, z) + (o.on || 0);
       draw(m, x, y, z);
       const box = new THREE.Box3(), p = new THREE.Vector3();
       for (let i = first; i < m.n; i++) box.expandByPoint(p.fromArray(m.pos, i * 3));
       hits.push(box.expandByScalar(.15));
-      if (reach && !o.building && o.on !== 'floor') {
-        const q = { x, z, ...reach };
-        if (q.person) {
-          // Keep the photograph batched until this particular sitter is hit.
-          q.range = { start: first, count: m.n - first, firstIndex, indices: m.m - firstIndex };
-          q.lift = y - life.h(x, z);
-          q.tall = o.tall || 5.6;
-          people.push(q);
-        }
-        life.fixtures.push(q);
-      }
+      // Keep the photograph batched until this particular sitter or car is hit.
+      const q = cuts.piece({ x, z, lift: y - life.h(x, z), ...reach });
+      if (!hung && !o.building && o.on !== 'floor') life.fixtures.push(q);
+      return q;
     };
+    let car;
     for (const o of s.things || []) {
-      const a = turned(o.heading ?? 90), c = Math.cos(a), d = Math.sin(a), size = { 'touring car': [5.6, 2.7], 'farm wagon': [5.2, 2.65] }[o.kind];
-      add(o, (m, x, y, z) => {
-        const first = m.n, from = new Figure(); // A fresh figure keeps shared builders away from what is already drawn.
+      const a = turned(o.heading ?? 90), c = Math.cos(a), d = Math.sin(a), size = { 'touring car': { half: 5.6, width: 2.7, tall: 6, mass: .3 }, 'farm wagon': { half: 5.2, width: 2.65, mass: .35 } }[o.kind], from = new Figure(), horses = from.pieces = [];
+      const q = add(o, (m, x, y, z) => {
+        const first = m.n; // A fresh figure keeps shared builders away from what is already drawn.
         THINGS[o.kind](from, o, ([px, pz, up]) => [(px - x) * c + (pz - z) * d, life.h(px, pz) + up - y, (pz - z) * c - (px - x) * d]);
         from.fill();
         append(m, from); place(m, first, { x, y, z, turn: a });
-      }, size && { dx: c, dz: d, half: size[0], width: size[1] });
-      if (o.horses) life.fixtures.push({ x: o.at[0] + c * 9.4, z: o.at[1] + d * 9.4, dx: c, dz: d, half: 2.75, width: 2.6 });
+      }, { dx: c, dz: d, ...(size || { mass: .05 }) }, !size);
+      if (o.kind === 'touring car') { car = q; car.pieces = [car]; }
+      else if (!size && !o.building) car?.pieces.push(q); // the ducks hang from the car and the guns lean on it
+      if (horses.length) {
+        const { range } = q, marks = [...horses, { start: range.count, firstIndex: range.indices }];
+        q.pieces = [{ ...q, boxes: [[0, 2.6, 0, 11, 5.2, 5.3]], range: { ...range, count: marks[0].start, indices: marks[0].firstIndex } },
+          ...horses.map(({ u, v, start, firstIndex }, i) => ({ x: q.x + c * u - d * v, z: q.z + d * u + c * v, dx: c, dz: d, half: 2.75, width: 1, mass: .17,
+            range: { start: range.start + start, count: marks[i + 1].start - start, firstIndex: range.firstIndex + firstIndex, indices: marks[i + 1].firstIndex - firstIndex } }))];
+        q.feet = q.pieces;
+        q.half = 12;
+        layer(o.building || '').cuts.ranges.push(...q.pieces.map(p => p.range));
+      }
     }
     for (const o of s.people || []) add(o, (m, x, y, z) => {
       const face = o.face === undefined ? Math.atan2(lensZ - z, lensX - x) : turned(o.face), c = Math.cos(face), d = Math.sin(face), first = m.n;
@@ -185,7 +189,7 @@ export function stage(life, scenes, views) {
       const hands = (o.hands || ['down', 'down']).map(q => Array.isArray(q) ? [((q[0] - x) * c + (q[1] - z) * d) / k, (life.h(q[0], q[1]) + q[2] - y) / k, ((q[1] - z) * c - (q[0] - x) * d) / k] : q);
       sitter(m, o, hands, look);
       place(m, first, { x, y, z, turn: face });
-    }, { person: true, dx: 1, dz: 0, half: .6, width: .6 });
+    }, { person: true, dx: 1, dz: 0, half: .6, width: .6, tall: o.tall || 5.6 });
     if (s.rigs) {
       const { hits } = layer('');
       for (const list of life.lists.values()) for (const q of list) if (q.photo === s.view) {
@@ -193,9 +197,9 @@ export function stage(life, scenes, views) {
         hits.push(new THREE.Box3().setFromPoints([-5.3, reach].flatMap(u => [-r, r].map(v => new THREE.Vector3(q.x + q.dx * u - q.dz * v, y, q.z + q.dz * u + q.dx * v)))).expandByPoint(new THREE.Vector3(q.x, y + 7, q.z)));
       }
     }
-    for (const [on, { m, hits, people }] of layers) {
+    for (const [on, { m, hits, cuts }] of layers) {
       const mesh = new THREE.Mesh(m.geometry(), life.plain);
-      for (const q of people) q.range.mesh = mesh;
+      cuts.on(mesh);
       mesh.castShadow = mesh.receiveShadow = true;
       mesh.userData = { view, hits, far: reachOf(view), perch: on ? life.survey.buildings.findIndex(b => b.id === on) : -1 };
       group.add(mesh);
