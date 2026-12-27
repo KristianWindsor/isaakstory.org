@@ -222,11 +222,18 @@ function historyPlace(array $article, string $source): ?array
     if (!preg_match('~^(?:(\d{4})/)?([a-z0-9-]+)$~D', $article[$source] ?? '', $match)) {
         return null;
     }
-    if ($source === 'eureka' && $match[1] !== '' && !is_file(__DIR__ . "/../eureka/data/$match[1].json")) {
-        return null; // No survey that year
+    if ($source === 'eureka' && $match[1] !== '' && !in_array((int) $match[1], historySurveyYears(), true)) {
+        return null; // Not on the timeline
     }
     $place = historyRecord($source, $match[2]);
     return $place && $match[1] !== '' ? ['year' => $match[1]] + $place : $place;
+}
+
+// The years a visitor can open in the 3D town. A data file alone, like 2020's, isn't enough.
+function historySurveyYears(): array
+{
+    static $years;
+    return $years ??= array_column(json_decode(file_get_contents(__DIR__ . '/../eureka/data/surveys.json'), true)['surveys'], 'year');
 }
 
 // What /history/index.json holds, for previews elsewhere on the site
