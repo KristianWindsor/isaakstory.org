@@ -4,7 +4,7 @@ import { data, withScripts } from './town-scripts.mjs';
 const check = (pass, message) => { if (!pass) throw new Error(message); };
 
 await withScripts(async (load) => {
-  const [{ distanceToEdge, Mesher, seeded }, { Site }, { FRAME, Streets }, { apart, at, crossings, rounds }, { Life }, { MODELS }, { Fleet }, { works }, { clearStart, obstacles, rides }, { Motion }, { tree }, { Cats }, { hurdles }, { HAND }, { Matrix4 }] = await Promise.all(
+  const [{ distanceToEdge, Mesher, seeded }, { Site }, { FRAME, Streets }, { apart, at, crossings, rounds }, { Life }, { MODELS }, { Fleet }, { settled, works }, { clearStart, obstacles, rides }, { Motion }, { tree }, { Cats }, { hurdles }, { HAND }, { Matrix4 }] = await Promise.all(
     ['kit.js', 'buildings.js', 'modern/streets.js', 'modern/routes.js', 'modern/life.js', 'modern/cars.js', 'modern/fleet.js', 'modern/works.js', 'traffic.js', 'motion.js', 'things.js', 'modern/cats.js', 'modern/household.js', 'modern/looks.js', 'three.js'].map(load));
 
   const survey = data(2026), streets = new Streets(survey, data('terrain').far), site = new Site(survey.buildings);
@@ -43,8 +43,8 @@ await withScripts(async (load) => {
   }
 
   const trees = survey.trees.map((t) => Life.prototype.root.call({ streets }, t)).filter(([x, z, tall]) => tall > 14 && !site.at(x, z));
-  const { things } = works(new Mesher(), survey, () => 0, null, streets), stays = ['pier'];
-  check(things.length === survey.features.filter((f) => !stays.includes(f.type)).length, 'A tank, pole or tower that no car would notice');
+  const { things } = works(new Mesher(), survey, () => 0, null, streets), stays = ['pier', 'retaining_wall', 'steps'];
+  check(things.length === settled(survey, streets).filter((f) => !stays.includes(f.type)).length, 'A tank, pole or tower that no car would notice');
   check(things.every((q) => q.mass > 0 && q.half > 0 && q.tall > 0 && q.range.count > 0 && q.range.indices > 0 && [q.x, q.z, q.dx, q.dz, ...q.boxes.flat()].every(Number.isFinite)), 'A tank, pole or tower without a body');
   check(things.find((q) => q.feet)?.feet.length === survey.features.find((f) => f.legs).legs.length + 1, 'A leg of the water tower that no car would notice');
   const fixtures = [...things, ...trees.map(([x, z, tall, r]) => tree(x, z, .6, tall, r * 1.4))];
