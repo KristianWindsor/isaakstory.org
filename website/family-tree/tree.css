@@ -39,6 +39,7 @@
     --key-line: #d98d10;
     --key-near: #6d7f8f;
     --key-dash: #5d4c39;
+    --chosen: #1f6a5a;
     --inset: clamp(18px, 3vw, 46px);
     font: 15px/1.5 system-ui, sans-serif;
     color: var(--ink);
@@ -83,6 +84,7 @@
     --key-line: var(--gold);
     --key-near: #88cbdc;
     --key-dash: #d3c4a9;
+    --chosen: #1d4a4a;
     background: #060d16;
 }
 body, p, h1, h2, h3 { margin: 0 }
@@ -399,7 +401,7 @@ input::placeholder { color: var(--faint) }
     .open footer { visibility: hidden }
 }
 @media(max-height:520px) {
-    #hint, .legend { display: none }
+    #hint, .legend, .legend[data-view=family] { display: none }
     #branchBar { position: static; transform: none }
     footer { flex-direction: row; gap: 4px }
 }
@@ -409,4 +411,59 @@ input::placeholder { color: var(--faint) }
     #branchBar button { padding-inline: 6px }
     #branchBar .icon { width: 32px }
     .controls .icon { width: 32px }
+}
+/* The immediate family, in the panel and on the tree. The colors that suit the
+   sky are too pale for paper, so the panel and the key deepen them by day. */
+:root:not(.night) :is(#panel, .legend) {
+    --grandparent: #a3834a;
+    --parent: #a3834a;
+    --self: #1f8a72;
+    --sibling: #1f7db4;
+    --partner: #8f58b8;
+    --child: #4c8a2a;
+    --grandchild: #4c8a2a;
+}
+.family { margin: 0 0 20px }
+.views { display: flex; gap: 3px; padding: 3px; border: var(--border); border-radius: 12px; background: var(--field) }
+.views button { flex: auto; height: 38px; padding: 0 8px; font-size: 13px; border-radius: 9px }
+#content .group h3 { display: flex; align-items: center; gap: 8px; margin: 15px 0 7px; color: var(--ink) }
+.group h3::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--tie) }
+.group h3 small { font-size: 11px; letter-spacing: .02em; text-transform: none; color: var(--faint) }
+#content .group p { font-size: 13px; line-height: 1.45; margin: 7px 0 0; color: var(--faint) }
+.chips { display: flex; flex-wrap: wrap; gap: 6px }
+.chip { height: 36px; padding: 0 10px; gap: 6px; border: 1px solid color-mix(in srgb, var(--tie) 45%, transparent); border-radius: 9px; background: color-mix(in srgb, var(--field) 55%, transparent) }
+.chip span { font: 15px Georgia,serif }
+.chip small { font-size: 11px; color: var(--faint) }
+.chip.possible { border-style: dashed }
+.chip[aria-current] { --tie: var(--self); background: var(--chosen); color: white }
+.chip[aria-current] small { color: inherit }
+.grandparent { --tie: var(--grandparent) }
+.parent { --tie: var(--parent) }
+.sibling { --tie: var(--sibling) }
+.partner { --tie: var(--partner) }
+.child { --tie: var(--child) }
+.grandchild { --tie: var(--grandchild) }
+.callout {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: max-content;
+    padding: 0 9px;
+    font: 14px/30px Georgia,serif;
+    white-space: nowrap;
+    border-radius: 7px;
+    color: #07131d;
+    background: #fff;
+    pointer-events: none;
+}
+.label.self { box-shadow: 0 0 0 1.5px var(--self) }
+.label.bare { color: var(--tie) }
+.legend[data-view=tree] .family, .legend[data-view=family] .tree { display: none }
+.legend[data-view=family] { display: grid; grid-template: repeat(3,auto) / auto auto; grid-auto-flow: column; column-gap: 22px }
+.legend .family { margin: 0 }
+.legend .family i { background: var(--tie); color: var(--tie) }
+.label.parent small, .label.sibling small, .label.partner small, .label.child small, .label.grandparent small, .label.grandchild small { color: var(--tie) }
+@media (pointer: coarse) {
+    .chip { height: 40px }
+    .views button { height: 42px }
 }

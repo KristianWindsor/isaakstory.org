@@ -1,6 +1,6 @@
 import {
-    BufferGeometry, DataTexture, DoubleSide, Float32BufferAttribute, Group, Mesh, PerspectiveCamera,
-    Scene, ShaderMaterial, Vector3, WebGLRenderer
+    BufferGeometry, DataTexture, DoubleSide, Float32BufferAttribute, Group, Mesh, NotEqualStencilFunc,
+    PerspectiveCamera, ReplaceStencilOp, Scene, ShaderMaterial, Vector3, WebGLRenderer
 } from '../../eureka/vendor/three-0.188.0.min.js';
 import {barkTexture} from './bark.js';
 import {turn, twigWidth, leafRange} from './layout.js';
@@ -128,16 +128,19 @@ function foliage(leaves) {
     return {geometry,groups};
 }
 
-// One texel per piece of the family graph. A zero alpha removes the
-// entire piece in branch view. All rendered fragments remain opaque.
+// One texel per piece of the family graph. A zero alpha removes the entire
+// piece in branch view. A partial one fades it around the family in question.
+// The tree is then drawn twice: what is solid, and after everything else what
+// has faded. `pass` is 1 and 2 for these, and 0 to draw it all at once.
 // Distances are measured from the eye along the view.
 const lighting=`
     uniform sampler2D tones;
-    uniform float focus;
+    uniform float focus,calm;
+    uniform int pass;
     uniform vec2 leafBand;
     attribute float slot;
     attribute vec3 core;
-    varying vec3 illumination;
+    varying vec4 illumination;
     varying float range;
     // Shrink a leaf toward its stalk, or a twig toward its own center line.
     vec3 slim(vec3 pos) {
@@ -146,11 +149,13 @@ const lighting=`
         if (leafBand.y>0.) size*=smoothstep(leafBand.x,leafBand.y,away);
         return core+(pos-core)*size;
     }
-    void frame(vec4 p) {
+    // Leaves and twigs are scenery. They fade furthest around a family.
+    void frame(vec4 p,bool scenery) {
         range=-p.z;
         vec4 tone=texelFetch(tones,ivec2(int(slot),0),0);
-        illumination=tone.rgb*2.;
-        gl_Position=tone.a==0. ? vec4(2.,2.,2.,1.) : projectionMatrix*p;
+        illumination=vec4(tone.rgb*2.,tone.a*(scenery ? 1.-.86*calm : 1.));
+        bool faded=illumination.a<.99, elsewhere=pass==1 && faded || pass==2 && !faded;
+        gl_Position=tone.a==0. || elsewhere ? vec4(2.,2.,2.,1.) : projectionMatrix*p;
     }`;
 
 // By day a dimmed limb recedes into the sky behind it. It never turns black.
@@ -161,9 +166,15 @@ const daylight=`
         return mix(sky*vec3(.93,.92,.90),color,.24+.76*clamp(strength,0.,1.));
     }`;
 
-function woodMaterial(shared) {
+// The solid family marks its pixels. What has faded leaves those alone, so it
+// can't cover a relative from in front, and the hill can still hide it.
+const mark={stencilWrite:true,stencilRef:1,stencilZPass:ReplaceStencilOp};
+const yielding={stencilWrite:true,stencilRef:1,stencilFunc:NotEqualStencilFunc,transparent:true};
+
+function woodMaterial(shared,manner) {
     return new ShaderMaterial({
-        uniforms:{...shared,bark:{value:barkTexture()}},
+        ...manner,
+        uniforms:shared,
         vertexShader:`${lighting}
             attribute vec3 grain,axis;
             attribute float twig;
@@ -171,7 +182,7 @@ function woodMaterial(shared) {
             varying float altitude,depth;
             void main(){
                 vec4 p=modelViewMatrix*vec4(twig>.5 ? slim(position) : position,1.);
-                frame(p);
+                frame(p,twig>.5);
                 world=(modelMatrix*vec4(position,1.)).xyz;
                 altitude=position.y;
                 depth=p.z+focus;
@@ -180,7 +191,7 @@ function woodMaterial(shared) {
                 uvs=grain;
             }`,
         fragmentShader:`
-            varying vec3 illumination;
+            varying vec4 illumination;
             uniform sampler2D bark;
             uniform bool neon;
             uniform vec2 woodBand,haze;
@@ -213,8 +224,8 @@ function woodMaterial(shared) {
                     color+=vec3(.08,.56,.78)*(edge+seam*.9+fiber*.38*grain);
                     color+=vec3(.14,.07,.015)*uvs.z;
                     color*=.70+.30*smoothstep(-80.,120.,altitude);
-                    color=mix(color,vec3(.036,.085,.145),clamp(-depth/1300.,0.,.55));
-                    gl_FragColor=vec4(color*illumination,1.);
+                    color=mix(color,vec3(.036,.085,.145),clamp(-depth/haze.x,0.,haze.y));
+                    gl_FragColor=vec4(color*illumination.rgb,illumination.a);
                     return;
                 }
                 // Gray-brown bark in the same low sun as the hill, with light
@@ -228,13 +239,14 @@ function woodMaterial(shared) {
                 color*=vec3(.585,.56,.565)+(.5+.5*w.y)*vec3(.15,.16,.18)+max(0.,-w.y)*vec3(.17,.12,.05)+light*vec3(1.10,.88,.58);
                 color+=edge*vec3(.10,.085,.06)*(.3+.7*grain);
                 color*=.80+.20*smoothstep(-20.,70.,altitude);
-                gl_FragColor=vec4(recede(color,world,illumination.g*(1.-clamp(-depth/haze.x,0.,haze.y)*.6)),1.);
+                gl_FragColor=vec4(recede(color,world,illumination.g*(1.-clamp(-depth/haze.x,0.,haze.y)*.6)),illumination.a);
             }`
     });
 }
 
-function leafMaterial(shared) {
+function leafMaterial(shared,manner) {
     return new ShaderMaterial({
+        ...manner,
         side:DoubleSide,
         uniforms:shared,
         vertexShader:`${lighting}
@@ -245,7 +257,7 @@ function leafMaterial(shared) {
             varying vec3 tint;
             void main(){
                 vec4 p=modelViewMatrix*vec4(slim(position),1.);
-                frame(p);
+                frame(p,true);
                 vec3 n=normalize(normalMatrix*normal);
                 if (neon) {
                     float face=abs(dot(n,normalize(vec3(-.43,.83,.56))));
@@ -255,7 +267,7 @@ function leafMaterial(shared) {
                     base=mix(base,vec3(.85,.52,.19),pigment.y*.7);
                     tint=base*(.3+.72*face)*pigment.z+shine*vec3(.17,.27,.24);
                     tint=mix(tint,vec3(.04,.13,.19),clamp(-(p.z+focus)/(haze.x*.923),0.,haze.y+.05));
-                    tint*=illumination;
+                    tint*=illumination.rgb;
                     return;
                 }
                 // Late summer leaves, the first ones turning. Allegra's are already gold.
@@ -271,7 +283,8 @@ function leafMaterial(shared) {
             }`,
         fragmentShader:`
             varying vec3 tint;
-            void main(){gl_FragColor=vec4(tint,1.);}`
+            varying vec4 illumination;
+            void main(){gl_FragColor=vec4(tint,illumination.a);}`
     });
 }
 
@@ -308,21 +321,24 @@ export function pacer(thin) {
 }
 
 export function createModel(canvas,surfaces,lightingData,small,changed) {
-    const gl=canvas.getContext('webgl2',{antialias:true,alpha:false});
+    const gl=canvas.getContext('webgl2',{antialias:true,alpha:false,stencil:true});
     if (!gl) return null;
-    const renderer=new WebGLRenderer({canvas,context:gl,antialias:true});
+    const renderer=new WebGLRenderer({canvas,context:gl,antialias:true,stencil:true});
     const camera=new PerspectiveCamera(30,1,100,800000);
     const scene=new Scene(), wood=new Group(), hill=prairie(renderer,small,changed);
     const tones=new DataTexture(lightingData,lightingData.length/4,1);
-    const uniforms={...hill.uniforms,tones:{value:tones},neon:{value:false},focus:{value:1},
+    const uniforms={...hill.uniforms,tones:{value:tones},neon:{value:false},focus:{value:1},calm:{value:0},bark:{value:barkTexture()},
         haze:{value:[1,1]},leafBand:{value:[0,0]},woodBand:{value:[0,0]}};
-    const bark=woodMaterial(uniforms), leaf=leafMaterial(uniforms);
-    for (const surface of surfaces) {
-        const mesh=new Mesh(surface.geometry,surface.leaf ? leaf : bark);
-        mesh.userData.level=surface.level;
-        wood.add(mesh);
+    const pass={value:0}, faded=new Group();
+    for (const [group,manner,shared] of [[wood,mark,{...uniforms,pass}],[faded,yielding,{...uniforms,pass:{value:2}}]]) {
+        const bark=woodMaterial(shared,manner), leaf=leafMaterial(shared,manner);
+        for (const surface of surfaces) {
+            const mesh=new Mesh(surface.geometry,surface.leaf ? leaf : bark);
+            mesh.userData.level=surface.level;
+            group.add(mesh);
+        }
     }
-    scene.add(hill.group,wood);
+    scene.add(hill.group,wood,faded);
     const pace=pacer(hill.thin);
     let baked, ratio=1;
     canvas.addEventListener('webglcontextrestored',()=>{baked=null; changed();});
@@ -332,9 +348,10 @@ export function createModel(canvas,surfaces,lightingData,small,changed) {
             renderer.setPixelRatio(ratio);
             renderer.setSize(width,height,false);
         },
-        draw({eye,yaw,ox,oy,scale,reach,radial,focus,near,clear},width,height,generation,neon) {
+        draw({eye,yaw,ox,oy,scale,reach,radial,focus,near,clear},width,height,generation,neon,calm=0) {
             pace.skip();
             tones.needsUpdate=true;
+            uniforms.calm.value=calm;
             uniforms.neon.value=neon;
             uniforms.night.value=neon ? 1 : 0;
             uniforms.pixel.value=1/(reach*scale*ratio);
@@ -345,12 +362,19 @@ export function createModel(canvas,surfaces,lightingData,small,changed) {
             uniforms.haze.value=[1300-650*near,0.55+0.2*near];
             uniforms.leafBand.value=clear.leaf;
             uniforms.woodBand.value=clear.wood;
-            wood.scale.set(radial,1,radial);
-            for (const mesh of wood.children) mesh.visible=mesh.userData.level<=generation;
+            for (const group of [wood,faded]) {
+                group.scale.set(radial,1,radial);
+                for (const mesh of group.children) mesh.visible=mesh.userData.level<=generation;
+            }
+            // The whole tree casts the shadow, also while part of it is faded.
+            faded.visible=false;
+            pass.value=0;
             let shape=radial+'/'+generation;
             for (let i=3;i<lightingData.length;i+=4) if (!lightingData[i]) shape+=','+i;
             if (shape!==baked) hill.bake(scene);
             baked=shape;
+            faded.visible=calm>0;
+            pass.value=calm>0 ? 1 : 0;
             camera.position.copy(eye).multiply(wood.scale);
             camera.rotation.set(0,yaw,0);
             camera.near=Math.min(100,reach*0.08);

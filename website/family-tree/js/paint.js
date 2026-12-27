@@ -159,18 +159,23 @@ export function paintModel(canvas,model,tones,changed) {
             canvas.height=Math.ceil(height*ratio);
             ctx.scale(ratio,ratio);
         },
-        draw(lens,width,height,level,neon) {
+        draw(lens,width,height,level,neon,calm=0) {
             ctx.clearRect(0,0,width,height);
             hill(lens,width,height,neon);
             yard(lens,width,height,neon,false);
             // Draw leaf clusters with their own limb instead of laying
             // the entire canopy over the front of the trunk.
             const parts=model.wood.filter(p=>p.level<=level && tones[(p.owner?.slot || 0)*4+3]);
-            for (const part of parts) part.depth=lens.project(part.points[0]).depth;
+            // Wood faded behind an immediate family goes first.
+            const cover=part=>tones[(part.owner?.slot || 0)*4+3]/255;
+            for (const part of parts) part.depth=lens.project(part.points[0]).depth-(cover(part)<0.99 ? 1e5 : 0);
             parts.sort((a,b)=>a.depth-b.depth);
             for (const part of parts) {
+                const scenery=cover(part)*(1-0.86*calm);
+                ctx.globalAlpha=Math.max(...part.radii)<twigWidth ? scenery : cover(part);
                 limb(part,lens,neon);
                 if (!part.owner || part.points!==part.owner.points) continue;
+                ctx.globalAlpha=scenery;
                 for (const leaf of group.get(part.owner) || []) {
                     const p=lens.project(leaf.center);
                     const length=leaf.length*lens.scale*p.perspective*lens.slim(p.range);
@@ -187,6 +192,7 @@ export function paintModel(canvas,model,tones,changed) {
                     ctx.fill();
                 }
             }
+            ctx.globalAlpha=1;
             yard(lens,width,height,neon,true);
         }
     };
