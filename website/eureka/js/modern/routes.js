@@ -1,4 +1,4 @@
-// Where cars drive and park. The streets, curbs, driveways and painted stalls are measured; which of them hold a car is made up.
+// Where cars drive and park. The streets, curbs, driveways and painted stalls are measured. Which of them hold a car is made up, except on G Avenue.
 import { clamp, distanceToEdge, lerp } from '../kit.js';
 import { FRAME, along } from './streets.js';
 
@@ -33,18 +33,12 @@ export function crossings(streets) {
 /** Feet from the middle of a street to its driving lane. G Avenue has cars parked down its middle. */
 const lane = (s) => (s.width > 76 && s.name === 'G Avenue' ? 19.5 : s.width > 56 ? 12.5 : s.width > 37 ? 8.6 : 6.3);
 
-// Rounds of the town by street, and through traffic on the highways. A pair of numbers is a place outside the grid.
+// Two rounds of the town by street, and through traffic on the highways. A pair of numbers is a place outside the grid.
 const ROUNDS = [
   { by: ['G Avenue', '7th Street', 'J Avenue', '10th Street'] },
-  { by: ['G Avenue', '10th Street', 'E Avenue', '8th Street'] },
-  { by: [[5900, 870], 'J Avenue', [-4500, 863]] },
   { by: ['H Avenue', '4th Street', 'G Avenue', '9th Street'] },
-  { by: [[-4500, 863], 'J Avenue', [5900, 870]] },
-  { by: ['F Avenue', '7th Street', 'G Avenue', '4th Street'] },
-  { by: [[1734, -5900], 'State Highway 47', 'J Avenue', 'State Highway 47', [-3551, 5900]] },
-  { by: ['I Avenue', '8th Street', 'K Avenue', '10th Street'] },
+  { by: [[5900, 870], 'J Avenue', [-4500, 863]] },
   { by: [[-3551, 5900], 'State Highway 47', 'J Avenue', 'State Highway 47', [1734, -5900]] },
-  { by: ['J Avenue', '12th Street', 'K Avenue', '10th Street'] },
 ];
 
 /** One round as a line down the right-hand lane, with the speed a careful driver keeps at every point of it. */
@@ -101,24 +95,18 @@ export function at(r, d, more = 0) {
   return [lerp(p[0], q[0], t), lerp(p[1], q[1], t), lerp(r.v[a], r.v[b], t)];
 }
 
-/** Every painted stall: its middle and the way a car points in it. */
-export function stalls(survey, streets) {
+/** The painted stalls at the curbs and down the middle of G Avenue: where a car stands and the way it points. */
+export function stalls(survey) {
   const out = [];
   for (const { what, lines } of survey.marks) {
-    if (!/stall|parking row/.test(what)) continue;
+    if (!/curbs|down the middle/.test(what)) continue;
     const ticks = lines.filter(([a, b, c, d]) => Math.hypot(c - a, d - b) < 40);
     for (let i = 0; i + 1 < ticks.length; i++) {
-      const [ax, az, bx, bz] = ticks[i], [cx, cz, dx, dz] = ticks[i + 1], m = [(ax + bx) / 2, (az + bz) / 2], n = [(cx + dx) / 2, (cz + dz) / 2], gap = Math.hypot(n[0] - m[0], n[1] - m[1]), l = Math.hypot(bx - ax, bz - az);
+      const [ax, az, bx, bz] = ticks[i], [cx, cz, dx, dz] = ticks[i + 1], m = [(ax + bx) / 2, (az + bz) / 2], n = [(cx + dx) / 2, (cz + dz) / 2], gap = Math.hypot(n[0] - m[0], n[1] - m[1]);
       if (gap > 24 || gap < 8 || Math.hypot(cx - ax, cz - az) > 40) continue;
       const mid = [(m[0] + n[0]) / 2, (m[1] + n[1]) / 2], g = 1 / gap, along_ = [(n[0] - m[0]) * g, (n[1] - m[1]) * g];
-      if (/down the middle/.test(what)) for (const side of [-1, 1]) out.push({ x: mid[0], z: mid[1] + side * 4.4, dx: side, dz: 0, what });
-      else if (/curbs/.test(what)) { const side = Math.sign(mid[1]); out.push({ x: mid[0], z: mid[1] - side * .5, dx: side * Math.abs(along_[0]), dz: 0, what }); }
-      else {
-        // nose in: toward the end of the line that lies nearer the edge of the asphalt
-        let u = (bx - ax) / l, v = (bz - az) / l;
-        if (streets.edge(ax, az) > streets.edge(bx, bz)) { u = -u; v = -v; }
-        out.push({ x: mid[0], z: mid[1], dx: u, dz: v, what });
-      }
+      if (/down the middle/.test(what)) for (const side of [-1, 1]) out.push({ x: mid[0], z: mid[1] + side * 4.4, dx: side, dz: 0 });
+      else { const side = Math.sign(mid[1]); out.push({ x: mid[0], z: mid[1] - side * .5, dx: side * Math.abs(along_[0]), dz: 0 }); }
     }
   }
   return out;

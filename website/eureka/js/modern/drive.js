@@ -4,6 +4,7 @@ import { clamp } from '../kit.js';
 import { mph } from '../motion.js';
 import { corners } from './cars.js';
 import { Shell } from './bodies.js';
+import { ModernEngine } from './engine.js';
 import { bodyMaterial } from './paintwork.js';
 import { shadeMaterial, stance } from './fleet.js';
 
@@ -13,7 +14,7 @@ const M = new THREE.Matrix4(), W = new THREE.Matrix4(), C = new THREE.Color();
 export function form(s) {
   const reach = Math.max(-s.long[0], s.long[1]) + .1, side = s.across / 2 + .1, radius = side - .1, tall = s.tall > 5;
   return {
-    modern: true, reach, side, radius, step: [reach - .1, side - .1], discs: [-(reach - radius), 0, reach - radius], base: s.axles[0] - s.axles[1], rear: -s.axles[1], track: s.track, sway: tall ? .8 : .5,
+    modern: true, engine: ModernEngine, reach, side, radius, step: [reach - .1, side - .1], discs: [-(reach - radius), 0, reach - radius], base: s.axles[0] - s.axles[1], rear: -s.axles[1], track: s.track, sway: tall ? .8 : .5,
     cruise: 62, flat: s.name === 'k5' ? 198 : 172, hit: 132, back: 17, power: 25, boost: 41, brake: 50, dial: 160, tops: [24, 41, 62, 88, 118, 152, 190, 999], range: s.long[1] - s.long[0] + 9.5,
     seat: { left: s.cab.side, forward: s.cab.eye[0], height: s.cab.eye[1], pitch: -.085 },
   };
