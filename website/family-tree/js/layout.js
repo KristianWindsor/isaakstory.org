@@ -57,7 +57,9 @@ function measure(p) {
 
 // Reserve a readable minimum angle for each of the five sons. Larger
 // families share the remaining circumference according to their size.
+// One color for each son's branch: bright after dark, earthier by day.
 const colors=['#67def6','#69adff','#919dff','#8de5d9','#b09cff'];
+const earth=['#86c3cf','#9db9dd','#b9b3dd','#abc99a','#d3adc6'];
 export function sectors(root) {
     const total=root.limbs.reduce((n,p)=>n+Math.sqrt(p.mass),0);
     const widths=root.limbs.map(p=>turn*(0.62/root.limbs.length+0.38*Math.sqrt(p.mass)/total));
@@ -65,7 +67,7 @@ export function sectors(root) {
     let start=-widths.slice(0,first).reduce((a,b)=>a+b,0)-widths[first]/2;
     return root.limbs.map((person,i)=>{
         const span=widths[i];
-        const sector={person,span,yaw:start+span/2,color:colors[i%colors.length]};
+        const sector={person,span,yaw:start+span/2,color:colors[i%colors.length],earth:earth[i%earth.length]};
         start+=span;
         return sector;
     });

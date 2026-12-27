@@ -1,9 +1,11 @@
 import {
-    BufferGeometry, DataTexture, DoubleSide, Float32BufferAttribute, Mesh, PerspectiveCamera,
+    BufferGeometry, DataTexture, DoubleSide, Float32BufferAttribute, Group, Mesh, PerspectiveCamera,
     Scene, ShaderMaterial, Vector3, WebGLRenderer
 } from '../../eureka/vendor/three-0.188.0.min.js';
 import {barkTexture} from './bark.js';
 import {turn, distance, eyeHeight} from './layout.js';
+import {air, shade} from './air.js';
+import {prairie} from './prairie.js';
 
 // Build one indexed surface per material per generation, rather than
 // submitting thousands of separate twig and leaf objects on every orbit.
@@ -132,16 +134,25 @@ const lighting=`
         gl_Position=tone.a==0. ? vec4(2.,2.,2.,1.) : projectionMatrix*p;
     }`;
 
-function woodMaterial(tones) {
+// By day a dimmed limb recedes into the sky behind it. It never turns black.
+const daylight=`
+    ${air}
+    vec3 recede(vec3 color,vec3 world,float strength){
+        vec3 sky=heaven(normalize(world-cameraPosition));
+        return mix(sky*vec3(.93,.92,.90),color,.24+.76*clamp(strength,0.,1.));
+    }`;
+
+function woodMaterial(tones,shared) {
     return new ShaderMaterial({
-        uniforms:{tones:{value:tones},bark:{value:barkTexture()},neon:{value:true}},
+        uniforms:{...shared,tones:{value:tones},bark:{value:barkTexture()},neon:{value:false}},
         vertexShader:`${lighting}
             attribute vec3 grain,axis;
-            varying vec3 N,T,uvs;
+            varying vec3 N,T,uvs,world;
             varying float altitude,depth;
             void main(){
                 vec4 p=modelViewMatrix*vec4(position,1.);
                 frame(p);
+                world=(modelMatrix*vec4(position,1.)).xyz;
                 altitude=position.y;
                 depth=p.z+${distance}.;
                 N=normalMatrix*normal;
@@ -152,44 +163,55 @@ function woodMaterial(tones) {
             varying vec3 illumination;
             uniform sampler2D bark;
             uniform bool neon;
-            varying vec3 N,T,uvs;
+            varying vec3 N,T,uvs,world;
             varying float altitude,depth;
+            ${daylight}
+            ${shade}
             void main(){
                 vec3 tex=texture2D(bark,uvs.xy).rgb;
                 vec3 n=normalize(N);
                 vec3 t=normalize(T);
                 vec3 relief=normalize(n+cross(t,n)*(tex.g-.5)*1.2+t*(tex.b-.5)*.86);
                 float grain=smoothstep(.22,.82,tex.r);
-                float light=max(0.,dot(relief,normalize(vec3(-.67,.77,.54))));
                 float edge=pow(1.-max(0.,n.z),2.);
-                float dusk=max(0.,dot(relief,normalize(vec3(.7,.32,-.46))));
-                vec3 base=mix(vec3(.105,.062,.05),vec3(.64,.423,.275),grain);
-                vec3 color=vec3(.040,.048,.068)+base*(.36+.84*light);
-                color+=dusk*vec3(.20,.38,.47)*(.38+.68*grain);
-                color+=edge*vec3(.18,.32,.38)*(.3+.7*grain);
-                color+=uvs.z*vec3(.095,.05,.012)*(.6+grain);
                 if (neon) {
-                    // The same bark normal map catches cool light. Illuminate
+                    // The bark normal map catches cool light. Illuminate
                     // fine fissures and an occasional filament along the grain.
+                    float light=max(0.,dot(relief,normalize(vec3(-.67,.77,.54))));
+                    float dusk=max(0.,dot(relief,normalize(vec3(.7,.32,-.46))));
                     float seam=1.-smoothstep(.14,.36,tex.r);
                     float fiber=pow(.5+.5*cos(uvs.x*150.8+sin(uvs.y*16.)),24.);
                     vec3 blue=mix(vec3(.009,.038,.115),vec3(.074,.37,.71),grain);
-                    color=blue*(.43+.87*light)+vec3(.025,.27,.46)*dusk;
+                    vec3 color=blue*(.43+.87*light)+vec3(.025,.27,.46)*dusk;
                     color+=vec3(.08,.56,.78)*(edge+seam*.9+fiber*.38*grain);
                     color+=vec3(.14,.07,.015)*uvs.z;
+                    color*=.70+.30*smoothstep(-80.,120.,altitude);
+                    color=mix(color,vec3(.036,.085,.145),clamp(-depth/1300.,0.,.55));
+                    gl_FragColor=vec4(color*illumination,1.);
+                    return;
                 }
-                color*=.70+.30*smoothstep(-80.,120.,altitude);
-                color=mix(color,vec3(.036,.085,.145),clamp(-depth/1300.,0.,.55));
-                gl_FragColor=vec4(color*illumination,1.);
+                // Gray-brown bark in the same low sun as the hill, with light
+                // from the open sky above and the bright grass below.
+                vec3 w=normalize((vec4(relief,0.)*viewMatrix).xyz);
+                vec3 outward=normalize((vec4(n,0.)*viewMatrix).xyz);
+                float open=mix(.34,1.,sunlit(world+outward*7.,.0014));
+                float light=max(0.,dot(w,sun))*open;
+                vec3 color=mix(vec3(.190,.150,.120),vec3(.600,.510,.415),grain);
+                color=mix(color,color*vec3(1.13,1.00,.79)+vec3(.030,.018,.0),uvs.z);
+                color*=vec3(.585,.56,.565)+(.5+.5*w.y)*vec3(.15,.16,.18)+max(0.,-w.y)*vec3(.17,.12,.05)+light*vec3(1.10,.88,.58);
+                color+=edge*vec3(.10,.085,.06)*(.3+.7*grain);
+                color*=.80+.20*smoothstep(-20.,70.,altitude);
+                gl_FragColor=vec4(recede(color,world,illumination.g),1.);
             }`
     });
 }
 
-function leafMaterial(tones) {
+function leafMaterial(tones,shared) {
     return new ShaderMaterial({
         side:DoubleSide,
-        uniforms:{tones:{value:tones},neon:{value:true}},
+        uniforms:{...shared,tones:{value:tones},neon:{value:false}},
         vertexShader:`${lighting}
+            ${daylight}
             attribute vec3 pigment;
             uniform bool neon;
             varying vec3 tint;
@@ -197,20 +219,31 @@ function leafMaterial(tones) {
                 vec4 p=modelViewMatrix*vec4(position,1.);
                 frame(p);
                 vec3 n=normalize(normalMatrix*normal);
-                float face=abs(dot(n,normalize(vec3(-.43,.83,.56))));
-                float shine=pow(face,6.)*pigment.x;
-                vec3 base=mix(vec3(.039,.145,.18),vec3(.27,.59,.49),pigment.x);
                 if (neon) {
-                    base=mix(vec3(.016,.054,.22),vec3(.072,.53,.81),pigment.x);
+                    float face=abs(dot(n,normalize(vec3(-.43,.83,.56))));
+                    float shine=pow(face,6.)*pigment.x;
+                    vec3 base=mix(vec3(.016,.054,.22),vec3(.072,.53,.81),pigment.x);
                     base+=vec3(.2,.46,.5)*pow(pigment.x,12.);
+                    base=mix(base,vec3(.85,.52,.19),pigment.y*.7);
+                    tint=base*(.3+.72*face)*pigment.z+shine*vec3(.17,.27,.24);
+                    tint=mix(tint,vec3(.04,.13,.19),clamp(-(p.z+${distance}.)/1200.,0.,.6));
+                    tint*=illumination;
+                    return;
                 }
-                base=mix(base,vec3(.85,.52,.19),pigment.y*.7);
-                tint=base*(.3+.72*face)*pigment.z+shine*vec3(.17,.27,.24);
-                tint=mix(tint,vec3(.04,.13,.19),clamp(-(p.z+${distance}.)/1200.,0.,.6));
+                // September leaves, just turning. Allegra's are already gold.
+                vec3 world=(modelMatrix*vec4(position,1.)).xyz;
+                vec3 way=normalize(world-cameraPosition);
+                float face=abs(dot(normalize((vec4(n,0.)*viewMatrix).xyz),sun));
+                vec3 base=mix(vec3(.285,.335,.130),vec3(.640,.625,.265),pigment.x);
+                base=mix(base,vec3(.86,.68,.25),pow(pigment.x,7.)*.8);
+                base=mix(base,mix(vec3(.80,.50,.09),vec3(.99,.76,.24),pigment.x),pigment.y);
+                float through=pow(max(0.,dot(way,sun)),2.);
+                tint=base*(.60+.62*face+through*.45)*mix(1.,pigment.z,.6);
+                tint=recede(tint,world,illumination.g);
             }`,
         fragmentShader:`
-            varying vec3 tint,illumination;
-            void main(){gl_FragColor=vec4(tint*illumination,1.);}`
+            varying vec3 tint;
+            void main(){gl_FragColor=vec4(tint,1.);}`
     });
 }
 
@@ -225,34 +258,76 @@ export function buildSurfaces(model,levels) {
     return surfaces;
 }
 
-export function createModel(canvas,surfaces,lightingData) {
-    const gl=canvas.getContext('webgl2',{antialias:true,alpha:true});
+// Give up some of the grass, then the rest, where the graphics can't draw 18
+// frames a second. Only two breeze frames in a row tell: they place no names,
+// and a gap around any other frame may just be a slow hand on the wheel.
+export function pacer(thin) {
+    let last=-Infinity, slow=0, share=1;
+    return {
+        skip() {last=-Infinity;},
+        frame(now) {
+            const gap=now-last;
+            last=now;
+            if (gap>2000 || !share) return;
+            slow=Math.max(0,slow+(gap>55 ? 1 : -1));
+            if (slow<12) return;
+            slow=0;
+            share=share>0.5 ? 0.4 : 0;
+            thin(share);
+        },
+        get share() {return share;}
+    };
+}
+
+export function createModel(canvas,surfaces,lightingData,small) {
+    const gl=canvas.getContext('webgl2',{antialias:true,alpha:false});
     if (!gl) return null;
-    const renderer=new WebGLRenderer({canvas,context:gl,alpha:true,antialias:true});
-    renderer.setClearColor(0,0);
-    const camera=new PerspectiveCamera(30,1,100,8000);
-    const scene=new Scene();
+    const renderer=new WebGLRenderer({canvas,context:gl,antialias:true});
+    const camera=new PerspectiveCamera(30,1,100,90000);
+    const scene=new Scene(), wood=new Group(), hill=prairie(renderer,small);
     const tones=new DataTexture(lightingData,lightingData.length/4,1);
-    const bark=woodMaterial(tones), leaf=leafMaterial(tones);
+    const bark=woodMaterial(tones,hill.uniforms), leaf=leafMaterial(tones,hill.uniforms);
     for (const surface of surfaces) {
         const mesh=new Mesh(surface.geometry,surface.leaf ? leaf : bark);
         mesh.userData.level=surface.level;
-        scene.add(mesh);
+        wood.add(mesh);
     }
+    scene.add(hill.group,wood);
+    const pace=pacer(hill.thin);
+    let baked, ratio=1;
+    canvas.addEventListener('webglcontextrestored',()=>{baked=null;});
     return {
-        resize(width,height,ratio) {
+        resize(width,height,density) {
+            ratio=density;
             renderer.setPixelRatio(ratio);
             renderer.setSize(width,height,false);
         },
         draw({eye,ox,oy,scale,radial},width,height,generation,neon) {
+            pace.skip();
             tones.needsUpdate=true;
             bark.uniforms.neon.value=leaf.uniforms.neon.value=neon;
-            scene.scale.set(radial,1,radial);
-            camera.position.copy(eye).multiply(scene.scale);
+            hill.uniforms.night.value=neon ? 1 : 0;
+            hill.uniforms.pixel.value=1/(distance*scale*ratio);
+            wood.scale.set(radial,1,radial);
+            for (const mesh of wood.children) mesh.visible=mesh.userData.level<=generation;
+            let shape=radial+'/'+generation;
+            for (let i=3;i<lightingData.length;i+=4) if (!lightingData[i]) shape+=','+i;
+            if (shape!==baked) hill.bake(scene);
+            baked=shape;
+            camera.position.copy(eye).multiply(wood.scale);
             camera.lookAt(0,eyeHeight,0);
             camera.fov=2*Math.atan(height/(2*distance*scale))*180/Math.PI;
             camera.setViewOffset(width,height,width/2-ox,height/2-oy,width,height);
-            for (const mesh of scene.children) mesh.visible=mesh.userData.level<=generation;
+            renderer.render(scene,camera);
+        },
+        // Move the grass alone, if there is any. Names, pins and the camera stay
+        // as they are.
+        blow(seconds,strength) {
+            hill.uniforms.wind.value.set(seconds,strength);
+            return pace.share>0;
+        },
+        refresh(now) {
+            pace.frame(now);
             renderer.render(scene,camera);
         }
     };

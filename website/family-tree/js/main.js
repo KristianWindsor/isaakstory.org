@@ -14,6 +14,7 @@ function onTurn(sector,scope) {
     const name=sector.person.name.replace(/ Isaak$/,'');
     $('branchName').textContent=name+'’s branch';
     $('branchBar').style.setProperty('--sector',sector.color);
+    $('branchBar').style.setProperty('--sector-day',sector.earth);
     $('isolate').setAttribute('aria-label','Focus on '+name+'’s branch');
     for (const id of ['previousBranch','nextBranch','isolate']) $(id).hidden=!!scope;
     $('whole').hidden=$('directory').hidden=!scope;
@@ -295,12 +296,15 @@ function guide() {
         node('p','Double-click a limb or double-tap a name to focus on that family. Use the family name to browse everyone in the branch, and Whole tree to return.'),
         node('p','Start at the roots. Each dot marks a person. Follow a branch upward to the next generation. Select the count under the title to grow the tree one generation at a time.'),
         node('p','Pick a name or dot to light the path from Michael Andreas to that person. Zoom for more names, or use Find connection to trace the path between any two people.'),
-        node('p','Use the leaf button to switch between neon blue and natural bark. Drag sideways to turn the tree. Use the turn or pan button to choose what dragging does. Hold Shift for the other mode. Scroll or pinch to zoom. Use the arrow keys to move, + and − to zoom and Home to start over.'));
+        node('p','Use the leaf button to switch between daylight and a blue tree at nightfall. Drag sideways to turn the tree. Use the turn or pan button to choose what dragging does. Hold Shift for the other mode. Scroll or pinch to zoom. Use the arrow keys to move, + and − to zoom and Home to start over.'));
     section('Reading the lines');
     content.append(node('p','Amber traces Allegra’s branch. Each numbered level represents one generation. Lilac lines join spouses. The highlighted route between two people is mint green.'),
         node('p','Dashed lines mark uncertain links. Michael Andreas is a single root in this view. The 1952 chart names Johann Michel as Karl’s father. Another account names Andreas as the younger Michel’s father. Their identities and Karl’s parentage remain open questions.','note'),
         node('p','The chart and its handwritten additions supply the branches. A solid link can still rest on the chart alone. Profiles distinguish these links from those supported by other records. A question mark flags an uncertain reading or date.'),
         link('Read the source comparisons','https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/topics/isaak-family-tree.md'));
+    section('The place');
+    content.append(node('p','The tree stands in Zion Lutheran Cemetery, just south of Eureka, South Dakota, where David and Gottlieb Isaak are buried. The opening view looks north-northeast toward the town.'),
+        node('p','The row of spruces, the lakes and the order of the town’s skyline follow maps and photographs. The hill is steeper here than in life. The tree is a symbol, and the gravestones, the houses and the fields are imagined. No stone marks a particular grave.','note'));
     section('Who is shown');
     content.append(node('p','This tree ends with Allegra’s generation. To protect relatives’ privacy, some branches end earlier. People born after 1929 appear only when there is evidence of their death. Recent entries with no reliable date are also omitted.'));
 }
@@ -375,7 +379,9 @@ for (const [id,step] of [['previousBranch',-1],['nextBranch',1]]) {
 $('skin').onclick = ()=>{
     const neon=$('skin').getAttribute('aria-pressed')!=='true';
     $('skin').setAttribute('aria-pressed',String(neon));
-    $('skin').title=neon ? 'Switch to natural bark' : 'Switch to neon blue';
+    $('skin').title=neon ? 'Switch to daylight and natural bark' : 'Switch to nightfall and a blue tree';
+    document.documentElement.classList.toggle('night',neon);
+    document.querySelector('meta[name=theme-color]').content=neon ? '#070f17' : '#f0dfbd';
     view.skin(neon);
 };
 $('in').onclick = ()=>view.zoom(1.45);

@@ -1,5 +1,5 @@
 import {clamp, layout, projection, initial, levelHeight, eyeHeight, angleDelta, facing, turn} from './layout.js';
-import {sky, halo} from './sky.js';
+import {halo} from './sky.js';
 import {years, rootPath} from './family.js';
 import {energy,routePoints} from './trail.js';
 import {specimens} from './wood.js';
@@ -9,8 +9,15 @@ import {allowedView, branchDepth, exposure, familyBranch, frame, illuminate} fro
 import {paintModel} from './paint.js';
 import {nameplates} from './labels.js';
 
-const warm = '#ffce85', cold = '#aee5ee', pathColor = '#9fffe0';
-const goldGlow = halo('#ffc36b'), blueGlow = halo('#60dafa');
+// Lines, pins and guides for the pale sky of day and the dark one after nightfall.
+const inks = {
+    day: {main:'#ffc44d', near:'#fff6e0', path:'#a4ffe0', spouse:'#ecccff', edge:'#23170dd9', rim:'#2b1d10', leader:'#5b452b',
+        guide:'#54432f', halo:'#fbf2dfcc', rule:'#6b553c59', active:'#0b5a48', activeRule:'#0b5a4880', gold:halo('#ffcf62'), glow:halo('#fff3cf')},
+    night: {main:'#ffce85', near:'#aee5ee', path:'#9fffe0', spouse:'#e1bdfa', edge:'#0a0e18aa', rim:'#081520', leader:'#aee5ee',
+        guide:'#96bbd0', halo:'#060d16aa', rule:'#76c9ed3b', active:'#9fffe0', activeRule:'#8affda57', gold:halo('#ffc36b'), glow:halo('#60dafa')}
+};
+// The wind drops a few seconds after the visitor does, and the renderer rests.
+const gust = 9000;
 
 export function scene(tree, onSelect, onBranch, onTurn) {
     layout(tree);
@@ -25,14 +32,15 @@ export function scene(tree, onSelect, onBranch, onTurn) {
     const surfaces=buildSurfaces(model,tree.generations);
     const sight=sightlines(surfaces);
     const tones=new Uint8Array(4*(tree.branches.length+1));
-    const renderer=createModel(wood,surfaces,tones) || paintModel(wood,model,tones);
+    const renderer=createModel(wood,surfaces,tones,matchMedia('(max-width: 700px), (pointer: coarse)').matches) || paintModel(wood,model,tones);
     const labels = element.querySelector('#labels');
     const controls = ['.brand','nav','.legend','.controls','#hint','#branchBar'].map(s=>document.querySelector(s));
     const camera = {...initial};
     const events = new AbortController();
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
     let width, height, ratio, unit, radial, cx, cy, mobile;
-    let lastGeneration = tree.generations, neon = true;
+    let lastGeneration = tree.generations, neon = false, ink = inks.day;
+    let breeze, calm = 0;
     let animation, frameId, momentum, scope, savedCamera;
     let selected, hover, pressed, route, active = new Set(), focus = new Set();
     let labelBoxes = [], visible = [], rotating = true, detailed = false, pause, unblocked;
@@ -64,10 +72,6 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         // Its cross section stays round through a complete orbit.
         radial = clamp((width-24)/base*0.75,0.57,1.16);
         unit = Math.max(0.14,Math.min(base/1210,(width-14)/(1790*radial)));
-        const space = document.querySelector('#space');
-        space.width=canvas.width;
-        space.height=canvas.height;
-        space.getContext('2d').drawImage(sky(width,height,ratio),0,0);
         renderer.resize(width,height,ratio);
         if (route) fitRoute(false);
         else if (scope) frameBranch(false);
@@ -103,11 +107,11 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         }
         if (gap) ctx.setLineDash([1,6]);
         else if (uncertain) ctx.setLineDash([4,5]);
-        ctx.strokeStyle = '#0a0e18aa';
+        ctx.strokeStyle = ink.edge;
         ctx.lineWidth = hot ? 5 : 2.6;
         ctx.stroke();
         ctx.lineWidth = hot ? 2.5 : lit ? 1.7 : main ? 1.3 : 0.9;
-        ctx.strokeStyle = hot ? pathColor : partner ? '#e1bdfa' : main ? warm : cold;
+        ctx.strokeStyle = hot ? ink.path : partner ? ink.spouse : main ? ink.main : ink.near;
         ctx.stroke();
         ctx.setLineDash([]);
     }
@@ -116,23 +120,24 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         const {x,y,perspective} = p.screen;
         const hot = active.has(p);
         const lit = p===hover || p===selected || hot;
-        const ink = hot ? pathColor : p.direct ? warm : p.partner ? '#e1bdfa' : tree.sectors[p.branch].color;
+        const sector = tree.sectors[p.branch];
+        const fill = hot ? ink.path : p.direct ? ink.main : p.partner ? ink.spouse : neon ? sector.color : sector.earth;
         const near = focus.has(p);
         const visible = marked || lit || near;
         const r = visible ? 3.1 : clamp(1.7*perspective*Math.sqrt(camera.zoom),1.1,3);
         ctx.globalAlpha = lit || near ? 1 : route || selected ? 0.19 : visible ? 1 :
             clamp((camera.zoom-0.18)*0.56*perspective,0.26,0.87);
         ctx.globalAlpha*=p.screen.pin;
-        if (visible) ctx.drawImage(p.direct ? goldGlow : blueGlow,x-13,y-13,26,26);
-        ctx.fillStyle = ink;
-        ctx.strokeStyle = '#081520';
+        if (visible) ctx.drawImage(p.direct ? ink.gold : ink.glow,x-13,y-13,26,26);
+        ctx.fillStyle = fill;
+        ctx.strokeStyle = ink.rim;
         ctx.lineWidth = 1.15;
         ctx.beginPath();
         ctx.arc(x,y,r,0,turn);
         ctx.fill();
         ctx.stroke();
         if (lit) {
-            ctx.strokeStyle = ink;
+            ctx.strokeStyle = neon ? fill : ink.rim;
             ctx.beginPath();
             ctx.arc(x,y,7.5,0,turn);
             ctx.stroke();
@@ -231,13 +236,25 @@ export function scene(tree, onSelect, onBranch, onTurn) {
             const x=right ? view.right-edge : 0;
             const bright=important.length>0;
             g.globalAlpha=1;
-            g.fillStyle=bright ? pathColor : '#96bbd0';
-            g.fillText((mobile ? 'G' : 'GEN  ')+i,x+(right ? 0 : inset),y);
+            g.fillStyle=bright ? ink.active : ink.guide;
+            // Keep the number clear of any leaves behind it.
+            g.strokeStyle=ink.halo;
+            g.lineWidth=4;
+            g.lineJoin='round';
+            const title=(mobile ? 'G' : 'GEN  ')+i;
+            g.strokeText(title,x+(right ? 0 : inset),y);
+            g.fillText(title,x+(right ? 0 : inset),y);
+            g.lineWidth=1;
             g.beginPath();
             g.setLineDash([2,6]);
-            g.strokeStyle=bright ? '#8affda57' : '#76c9ed3b';
-            g.moveTo(right ? inset : edge,y);
-            g.lineTo(view.right-(right ? edge+8 : inset),y);
+            g.strokeStyle=bright ? ink.activeRule : ink.rule;
+            // The rule stops at the crown and picks up again beyond it.
+            const row=tree.people.filter(p=>p.generation===i && (!scope || scope.members.has(p))).map(p=>p.screen.x);
+            const left=right ? inset : edge, end=view.right-(right ? edge+8 : inset);
+            g.moveTo(left,y);
+            g.lineTo(clamp(Math.min(...row)-34,left,end),y);
+            g.moveTo(clamp(Math.max(...row)+34,left,end),y);
+            g.lineTo(end,y);
             g.stroke();
             g.setLineDash([]);
             view.blocks.push({left:x,top:y-10,right:x+edge,bottom:y+10,width:edge});
@@ -310,7 +327,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         ctx.lineWidth=1;
         for (const {p,l,t,w,h,alpha} of list) {
             ctx.globalAlpha=0.65*p.screen.label*alpha;
-            ctx.strokeStyle=p.direct ? warm : cold;
+            ctx.strokeStyle=neon ? p.direct ? ink.main : ink.near : ink.leader;
             ctx.beginPath();
             ctx.moveTo(p.screen.x,p.screen.y);
             ctx.lineTo(clamp(p.screen.x,l,l+w),clamp(p.screen.y,t,t+h));
@@ -323,7 +340,32 @@ export function scene(tree, onSelect, onBranch, onTurn) {
     }
 
     function request() {
+        calm=performance.now()+gust;
         if (!frameId) frameId=requestAnimationFrame(tick);
+    }
+    // Between other frames, redraw only the picture for the grass, at half the
+    // usual rate. The breeze fades out by itself, so nothing stops short.
+    let seconds=0, strength=0, before=0;
+    function blow(now) {
+        breeze=null;
+        if (reduceMotion.matches || !renderer.blow) return;
+        const dt=clamp(now-before,0,60)/1000;
+        const target=now<calm ? 1 : 0;
+        if (now-before<30 && !frameId) {
+            breeze=requestAnimationFrame(blow);
+            return;
+        }
+        before=now;
+        strength+=(target-strength)*Math.min(1,dt*(target ? 1.6 : 0.9));
+        seconds+=dt;
+        if (!renderer.blow(seconds,strength)) return;
+        if (strength<0.012 && !target) {
+            renderer.blow(seconds,strength=0);
+            renderer.refresh(now);
+            return;
+        }
+        if (!frameId) renderer.refresh(now);
+        breeze=requestAnimationFrame(blow);
     }
     function tick(now) {
         frameId=null;
@@ -350,6 +392,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
             else momentum=null;
         }
         draw(now);
+        if (!breeze) breeze=requestAnimationFrame(blow);
     }
     function stop() {
         animation=momentum=hover=null;
@@ -626,7 +669,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
     }
     return {focusOn, trace, zoom:zoomButton, redraw:request, isolate, whole, adjacent,
         currentBranch() {return tree.sectors[facing(tree,camera.yaw)].person;},
-        skin(value) {neon=value; request();},
+        skin(value) {neon=value; ink=neon ? inks.night : inks.day; request();},
         limit(generation) {lastGeneration=generation; request();},
         rotate(value) {rotating=value; element.classList.toggle('rotating',value);},
         reset() {
@@ -638,6 +681,6 @@ export function scene(tree, onSelect, onBranch, onTurn) {
                 fly({...initial,lift:top/2-eyeHeight,zoom:Math.min(2.45,930/(top+230))});
             } else fly(initial);
         },
-        destroy() {trail.clear(); clearTimeout(lastTap?.timer); events.abort(); clearTimeout(pause); cancelAnimationFrame(frameId);}
+        destroy() {trail.clear(); clearTimeout(lastTap?.timer); events.abort(); clearTimeout(pause); cancelAnimationFrame(frameId); cancelAnimationFrame(breeze);}
     };
 }

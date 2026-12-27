@@ -38,9 +38,42 @@ Selecting a person turns the relevant branch toward the viewer. The camera consi
 
 The [layout](../website/family-tree/js/layout.js) assigns each generation a fixed height and divides the circumference among the five branches. Each gets a minimum span and a share of the remaining angle based on family size. The camera uses perspective, so relatives at the same height can appear a little higher or lower on screen. The generation guides follow the visible groups.
 
-The [wood and leaves](../website/family-tree/js/wood.js) share their positions with the family graph. Decorative twigs do not add generations. The [WebGL renderer](../website/family-tree/js/mesh.js) uses the existing Three.js module and [procedural bark](../website/family-tree/js/bark.js). Turning the tree changes illumination. The wood stays opaque. The leaf button switches between blue and natural bark. The [Canvas fallback](../website/family-tree/js/paint.js) uses simpler shading and approximate depth ordering.
+The [wood and leaves](../website/family-tree/js/wood.js) share their positions with the family graph. Decorative twigs do not add generations. The [WebGL renderer](../website/family-tree/js/mesh.js) uses the existing Three.js module and [procedural bark](../website/family-tree/js/bark.js). Turning the tree changes illumination. The wood stays opaque. By day, limbs on the far side pale toward the sky behind them. The leaf button switches to nightfall and the blue tree. The [Canvas fallback](../website/family-tree/js/paint.js) uses simpler shading and approximate depth ordering.
 
 The [sight-line test](../website/family-tree/js/sight.js) intersects the camera ray with the model triangles. A marker may sit on its own fork. Intervening branches and foliage block the marker, label and click target. The [view rules](../website/family-tree/js/branches.js) show names on the near side of the current family, dots in the middle distance and neither at the back. The same visibility checks apply after a search.
+
+## The place
+
+The tree stands in Zion Lutheran Cemetery outside Eureka, on a clear afternoon in mid-September at about half past five. [place.js](../website/family-tree/js/place.js) holds the landscape as plain numbers, [prairie.js](../website/family-tree/js/prairie.js) draws it and [air.js](../website/family-tree/js/air.js) has the light, sky and haze that the tree shares. The landscape turns with the tree and works from any camera position outside the graves. It loads no pictures or models.
+
+| Part | Basis |
+|---|---|
+| Position | An index of the cemetery puts it in Section 2, T126N R73W, [about two-thirds of a mile south of Eureka](https://sdgenweb.atwebpages.com/mcpherson/Cemetery_Photos/zion_lutheran_cemetery.html). [The federal place-name listing](https://topoquest.com/place-detail.php?id=1266942) gives 45.757° N, 99.626° W. The church is a separate place, in town. |
+| Rise and fall of the land | Elevations from the USGS 3D Elevation Program, averaged on ten rings |
+| Lakes, spruce row, 10th Street | USGS aerial imagery, placed by eye |
+| Water tower | Bearing and distance worked out from its [coordinates](https://www.waymarking.com/waymarks/WM937J_Watertower_Eureka_South_Dakota). Its shape is simplified. |
+| Grain elevator | Bearing and distance measured on USGS aerial imagery. Its shape and the smaller one beside it are imagined. |
+| Kinds of marker, gravel lane, sign over the gate | Photographs in the cemetery index. The sign is seen from inside, so its lettering doesn’t show. |
+| Plots of 16½ feet | The size set in 1894, in the [jubilee book](../research/sources/dakota/eureka-1887-1937.md) |
+| Sun | Its position for the date, hour and latitude |
+
+The rest is imagined: the tree itself, the place, shape and color of every stone, the houses, trees and steeple in town, the fields and the weather. No stone has an inscription or stands for a known grave. Distances are shortened and the town is narrower than it would look. The hill falls away on every side, which keeps the horizon below the names. In the survey the ground near the cemetery is almost level. It drops about 10 meters to the lakes in the west and rises a little toward the town.
+
+That David and Gottlieb lie here comes from the site author’s own visit. The burial index and the newspaper report in the research collection don’t name a cemetery for either of them.
+
+The USGS data is in the public domain. The photographs were only looked at, and nothing was copied from them. Don’t add a real name or a recognizable stone without a photograph that supports it and permission to use it.
+
+To review the landscape, open the page and use the arrows beside the branch name. Each stop faces a fixed direction:
+
+| Branch | Looking | What to check |
+|---|---|---|
+| Karl | north-northeast | Eureka left of the trunk |
+| Johann Michel | east | The gate and 10th Street |
+| Ernst | south-southeast | Open prairie |
+| Christian | southwest | Toward the sun, with the stones in shade |
+| Johann | west-northwest | Spruces and lakes |
+
+The breeze moves only the grass. It starts to fade nine seconds after the last movement. About five seconds later the page stops drawing. Reduced motion leaves the breeze out. A device that can’t keep up loses some of the grass, then all of it.
 
 ## How names keep their places
 
@@ -54,4 +87,4 @@ The [sight-line test](../website/family-tree/js/sight.js) intersects the camera 
 
 [The scene](../website/family-tree/js/scene.js) decides who can be named, their rank and their wording. The placement code works from positions on screen and has no knowledge of the camera. The constants at the top of the file set the timing and margins.
 
-Run `scripts/check.sh` after changes. The [tree tests](../scripts/check-family-tree.mjs) cover the publication cutoff, reachability, heights, sector boundaries, occlusion, the viewing angle for every person and how often names change during a slow drag. Check both renderers, a complete turn, touch controls, branch isolation and search on desktop and phone layouts after changing the camera or geometry.
+Run `scripts/check.sh` after changes. The [tree tests](../scripts/check-family-tree.mjs) cover the publication cutoff, reachability, heights, sector boundaries, occlusion, the viewing angle for every person and how often names change during a slow drag. They also check that the roots meet the ground, the graves stay clear of the camera and the horizon stays below the names. Check both renderers, day and night, a complete turn, touch controls, branch isolation and search on desktop and phone layouts after changing the camera or geometry.
