@@ -523,7 +523,9 @@ async function start() {
     last = now;
     // The visitor's own controls keep working while the camera is handed back.
     if (!album.dialog.open) riding.update(dt, shown.life, guide.page);
-    if (controls.offsetX !== aside.x || controls.offsetY !== aside.y) slide(controls.still ? 1 : 1 - Math.exp(-dt * 8));
+    // On the way to a stop, wait for the camera to set off and make it one move.
+    const waiting = tour.moving && !finder.active;
+    if (!waiting && (controls.offsetX !== aside.x || controls.offsetY !== aside.y)) slide(controls.still ? 1 : 1 - Math.exp(-dt * 8));
     finder.update(dt);
     tour.update();
     if (controls.map && !finder.active) {

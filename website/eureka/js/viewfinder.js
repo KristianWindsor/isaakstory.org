@@ -205,8 +205,9 @@ export class Viewfinder {
       const bend = this.bend(a.p, b.p, part, up).addScaledVector(out, swing);
       bend.y += 2 * (rise + more);
       if (this.open(a.p, bend, b.p, views)) {
-        // Nothing to dissolve if the camera is only changing course.
-        const dissolve = aged ? .9 : before && this.bare && performance.now() - this.since < 50 ? .01 : .4;
+        // Nothing to dissolve if the camera only changes course, or goes from one place in town to another.
+        const same = (before || !views.some(Boolean)) && this.bare && performance.now() - this.since < 50;
+        const dissolve = aged ? .9 : same ? .01 : .4;
         return { from: a, bend, seconds, ease: sway, t: aged ? -.65 / seconds : 0, dissolve,
           tour: true, dip: Math.min(.22, 1.2 * (rise + more) / Math.max(far, 1)), lit: this.lit, before, rate: before?.rate };
       }

@@ -30,7 +30,7 @@ $index = townData('surveys');
 $places = townData('places')['places'];
 $sources = townData('sources')['sources'];
 $years = array_column($index['surveys'], 'year');
-checkEureka($years === [1893, 1898, 1904, 1913, 1921] && $index['start'] === 1898, 'Survey order or starting year');
+checkEureka($years === [1893, 1898, 1904, 1913, 1921], 'Survey order');
 $looks = townData('looks')['buildings'];
 foreach (['town', 'terrain'] as $file) {
     townData($file);
@@ -167,6 +167,7 @@ foreach (townData('scenes')['scenes'] as $scene) {
 }
 checkEureka(count($available) === count($years), 'Each survey needs an opening photograph');
 $tour = townData('tour');
+checkEureka($index['start'] === $tour['stops'][0]['year'], 'The town should open in the year the tour starts');
 foreach ($tour['places'] as $name => $spot) {
     $keys = isset($spot['look']) ? ['x', 'z', 'yaw', 'look'] : ['x', 'z', 'dist', 'yaw', 'pitch'];
     foreach ([$spot['medium'] ?? [], $spot['narrow'] ?? [], array_diff_key($spot, ['medium' => 1, 'narrow' => 1])] as $i => $part) {
