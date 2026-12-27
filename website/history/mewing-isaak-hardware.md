@@ -15,7 +15,7 @@ Mewing & Isaak Hardware was a store in [Eureka, South Dakota](eureka-south-dakot
 
 ![A two-story storefront with Mewing and Isaak’s names above the windows, an outside stairway on the right, and townspeople standing along both sides](../img/photos/1892-eureka-hardware-store.jpg)
 
-*The store in the early or mid-1890s, looking northwest across Main and Second Streets. [Eureka Pioneer Museum](https://digitalcollections.northern.edu/digital/collection/Eureka/id/70).*
+*The store in the early or mid-1890s, looking northwest across Main and Second Streets. Eureka Pioneer Museum, no. 70.*
 
 ## The partners
 
@@ -53,7 +53,7 @@ Someone later wrote the partners’ names on both pictures in blue. Outside, a l
 
 ![Men stand along the counters of a hardware store, with a wall of small drawers on the left and lamps hanging from the ceiling](/eureka/archive/p26-hardware-interior.jpg)
 
-*Inside the store, probably before Mewing left in 1897. [Eureka Pioneer Museum](https://digitalcollections.northern.edu/digital/collection/Eureka/id/328).*
+*Inside the store, probably before Mewing left in 1897. Eureka Pioneer Museum, no. 328.*
 
 ## From plows to corn flakes
 
@@ -112,11 +112,11 @@ The store was still open in 1937.[^names] A fire map corrected in 1939 shows it 
 [^obituary]: [“Earth to Earth,”](https://www.loc.gov/resource/sn87096040/1907-12-19/ed-1/?sp=2) *Emmons County Record* (Linton, North Dakota), December 19, 1907, p. 2. · [Transcription](../../research/sources/dakota/charles-hermann-mewing-1860-1907-obituary.md)
 [^census-1900]: The [1900 census](https://archive.org/details/12thcensusofpopu1552unit/page/n89/mode/1up), Eureka, ward 3, sheet 5A, dwelling 88, still lists him as a hardware merchant. [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 271, has him leaving in 1898. · Transcription: [town history](../../research/sources/dakota/eureka-1887-1937.md#isaaks-variety-store)
 [^renamed]: “Among the Hardware Trade,” *The Iron Age*, [May 18, 1899](https://archive.org/details/sim_chiltons-iron-age_1899-05-18_63_20/page/n60/mode/1up), p. 53. · [Transcription](../../research/sources/dakota/newspapers/charles-mewing-notices-1884-1908.md#18-may-1899)
-[^photo]: Eureka Pioneer Museum, [no. 70](https://digitalcollections.northern.edu/digital/collection/Eureka/id/70), with the notes on its mount. · [Archived copy](../img/photos/1892-eureka-hardware-store.jpg) · [Research notes](../../research/dossiers/places/mewing-isaak-hardware.md#when-was-the-exterior-photograph-taken)
+[^photo]: [Photograph of the store](../img/photos/1892-eureka-hardware-store.jpg), Eureka Pioneer Museum, no. 70, with the notes on its mount. · [Research notes](../../research/dossiers/places/mewing-isaak-hardware.md#when-was-the-exterior-photograph-taken)
 [^straub]: “Henry Straub and Family,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 149. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#henry-straub-and-family)
 [^plan]: “Pioneer Business Firms of Eureka,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), pp. 14–15, Block C. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#block-c)
 [^maps]: Sanborn fire insurance maps of Eureka: [November 1893, sheet 1](https://www.loc.gov/resource/g4184em.g082301893/?sp=1), [October 1898, sheet 3](https://www.loc.gov/resource/g4184em.g082301898/?sp=3), [February 1904, sheet 3](https://www.loc.gov/resource/g4184em.g082301904/?sp=3), [December 1913, sheet 2](https://www.loc.gov/resource/g4184em.g082301913/?sp=2) and [June 1921, sheet 4](https://www.loc.gov/resource/g4184em.g082301921/?sp=4). · [Archived copies](../../research/sources/dakota/eureka-sanborn-fire-insurance-maps-1893-1921.md)
-[^inside]: Eureka Pioneer Museum, [no. 328](https://digitalcollections.northern.edu/digital/collection/Eureka/id/328). · [Archived copy](../../research/sources/dakota/eureka-views.md)
+[^inside]: [Photograph inside the store](../../research/sources/dakota/eureka-views.md), Eureka Pioneer Museum, no. 328.
 [^watkins]: *Die Eureka Post*, [December 21, 1904](https://www.loc.gov/resource/sn99062854/1904-12-21/ed-1/?sp=5), p. 5. · [Transcription](../../research/sources/dakota/newspapers/die-eureka-post-1904-12-21.md#sehr-wichtig-für-alle)
 [^cream]: *Die Eureka Post*, [September 6, 1905](https://www.loc.gov/resource/sn99062854/1905-09-06/ed-1/?sp=7), p. 7. · [English translation](../../research/sources/dakota/newspapers/die-eureka-post-1905-09-david-isaak.md)
 [^directory]: *Minnesota, North and South Dakota and Montana Gazetteer*, 1906–1907, [p. 2111](https://archive.org/details/minnesotanorthso155unse/page/n70/mode/1up). · [Transcription](../../research/sources/dakota/polk-gazetteer-eureka-1888-1906.md#eureka-1)

@@ -4,7 +4,7 @@ source_type: photograph_collection
 source: "Family reference collection, selected reproductions in page order, with separate scans of the two mounted interiors."
 language: en
 transcription: "Matched the larger interior scans by image and mount. Extracted the other three JPEGs unchanged with pdfimages. Captions below are the principal inscriptions or the supplied title on p. 35. See the mounts for additional handwriting."
-note: "The links identify the cited catalog or posting. The writing on the wireless mount combines a date and a call sign that need independent checks."
+note: "The links identify the cited catalog or posting. The two museum links stopped working by December 27, 2026, when the collection moved to JSTOR. The writing on the wireless mount combines a date and a call sign that need independent checks."
 catalog_p26: "https://digitalcollections.northern.edu/digital/collection/Eureka/id/328/rec/8"
 catalog_p30: "https://digitalcollections.northern.edu/digital/collection/Eureka/id/95/rec/4"
 catalog_p31: "https://www.cardcow.com/434083/eureka-south-dakota-main-street/"

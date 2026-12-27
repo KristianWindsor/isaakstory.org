@@ -29,7 +29,7 @@ There was no other railroad nearby. Farmers from the farthest places spent two d
 
 ![Dozens of wagons loaded with sacks, some pulled by oxen, spread across a wide street between wooden warehouses](../img/photos/1892-eureka-wheat-market.jpg)
 
-*The wheat market in 1892. [Eureka Pioneer Museum](https://digitalcollections.northern.edu/digital/collection/Eureka/id/768).*
+*The wheat market in 1892. Eureka Pioneer Museum, no. 768.*
 
 The money didn’t all go home with the farmers. Eureka had sixteen saloons and eight livery stables, and sold about fifty threshing machines a year. When the hotels were full, stores spread hay on their floors. Clerks sat up all night to guard the goods, while “the floor space, the counters, were covered with snoring, bearded farmers.” In the morning the hay was swept into the street.[^wheat]
 
@@ -69,7 +69,7 @@ By 1906 there were seven churches, among them [Zion Lutheran Church](zion-luther
 
 ![Twenty-five musicians in white shirts, most of them in straw hats, with a bass drum lettered “Eureka Concert Band”](../img/photos/1922-eureka-band.jpg)
 
-*The Eureka Concert Band in 1922. Albert Isaak kneels at the left end of the front row, and four of his cousins are in the picture too. [Eureka Pioneer Museum](https://digitalcollections.northern.edu/digital/collection/Eureka/id/771).*
+*The Eureka Concert Band in 1922. Albert Isaak kneels at the left end of the front row, and four of his cousins are in the picture too. Eureka Pioneer Museum, no. 771.*
 
 ## The Isaaks
 

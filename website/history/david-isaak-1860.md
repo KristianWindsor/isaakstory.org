@@ -47,7 +47,7 @@ He was elected to the city council in 1893.[^council] All the same, his pastor r
 
 ![Detail of a storefront crowd. “D Isaak” is written in blue below a man in a doorway, and “Mewing” below a man in a bowler hat](../img/photos/1890s-store-names-marked.jpg)
 
-*The names on the photograph. Detail, [Eureka Pioneer Museum](https://digitalcollections.northern.edu/digital/collection/Eureka/id/70).*
+*The names on the photograph. Detail, Eureka Pioneer Museum, no. 70.*
 
 “D Isaak” is written on an [early photograph of the store](mewing-isaak-hardware.md#the-photographs), below a man in a dark suit and cap who stands in the doorway. He is probably David, who was then in his thirties. But only Mewing’s name has a line up to its man, and a second man in a cap stands between the two. An unknown hand added the names later. The picture was printed without them in 1937.[^print]
 
@@ -94,7 +94,7 @@ He was survived by Hanna, three of their children and his father, who was 83. Al
 [^council]: “History of the City of Eureka,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 20. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#history-of-the-city-of-eureka)
 [^funeral]: [Life of David Isaak](https://www.ancestry.com/search/collections/62188/records/4999509) (subscription required), read by Rev. L. Seehase at the funeral, December 23, 1917. · [Transcription](../../research/sources/dakota/david-isaak-1860-1917-obituary.md)
 [^print]: *Eureka 1887–1937*, [p. 198](../../research/sources/dakota/img/eureka-1887-1937/p198-isaaks-variety-store.jpg), omitted from the [online edition](https://www.odessa3.org/collections/towns/link/eureka37.txt). · [Research notes](../../research/dossiers/places/mewing-isaak-hardware.md#who-is-marked-on-the-photographs)
-[^inside]: Eureka Pioneer Museum, [no. 328](https://digitalcollections.northern.edu/digital/collection/Eureka/id/328). · [Archived copy](../../research/sources/dakota/eureka-views.md)
+[^inside]: [Photograph inside the store](../../research/sources/dakota/eureka-views.md), Eureka Pioneer Museum, no. 328.
 [^josephine]: Genealogy Trails, [Hutchinson County births, I–K](https://genealogytrails.com/sdak/hutchinson/birthsIK.html).
 [^census-1910]: [1910 census, Eureka](https://archive.org/details/13thcensus1910po1483unit/page/n394/mode/1up), ward 2, sheet 3B. · [Transcription](../../research/sources/dakota/1910-census-eureka-david-isaak.md)
 [^organist]: [*History of Zion American Lutheran Church*](https://www.odessa3.org/collections/churches/link/zionhist.txt), 1964, paragraph beginning “Zion honored its organist.”
