@@ -1,5 +1,5 @@
 <?php
-// Serves everything under /history/ except its stylesheet and script
+// Serves everything under /history/ except its stylesheet and scripts
 require_once __DIR__ . '/history.php';
 
 function serveHistory(string $uri): void
@@ -225,8 +225,17 @@ function historyArticle(array $article, string $body, array $facts): void
             "<a href=\"/history/{$other['slug']}\">" . htmlspecialchars(historyLabel($other)) . '</a>', $namesakes)), "</p>\n";
     }
     echo $body, "\n</article>\n";
-    if ($mentions = historyMentions($article['slug'])) {
-        echo '<aside class="mentions"><h2>Mentioned in</h2><p>', implode(' · ', array_map(fn($other) =>
-            "<a href=\"/history/{$other['slug']}\">" . htmlspecialchars(historyLabel($other)) . '</a>', $mentions)), "</p></aside>\n";
+    $mentions = [];
+    foreach (historyMentions($article['slug']) as $other) {
+        $mentions["/history/{$other['slug']}"] = historyLabel($other);
+    }
+    $lists = array_filter(['Mentioned in' => $mentions, 'In the novel' => historyChapters($article)]);
+    if ($lists) {
+        echo '<aside class="mentions">';
+        foreach ($lists as $heading => $links) {
+            echo "<h2>$heading</h2><p>", implode(' · ', array_map(fn($href, $label) =>
+                "<a href=\"$href\">" . htmlspecialchars($label) . '</a>', array_keys($links), $links)), '</p>';
+        }
+        echo "</aside>\n";
     }
 }

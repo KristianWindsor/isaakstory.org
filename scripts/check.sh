@@ -64,18 +64,21 @@ if command -v deno >/dev/null; then
     deno run --no-config --no-lock --allow-read --allow-write --allow-env scripts/check-modern-town.mjs
     deno run --no-config --no-lock --allow-read=website/eureka/data scripts/check-photographs.mjs
     deno run --no-config --no-lock --allow-read=website/family-tree scripts/check-family-tree.mjs
+    deno run --no-config --no-lock --allow-read=website/history scripts/check-links.mjs
 elif command -v node >/dev/null && [[ $(node -p 'parseInt(process.versions.node)') -ge 23 ]]; then
     node scripts/check-rides.mjs
     node scripts/check-modern-town.mjs
     node scripts/check-photographs.mjs
     node scripts/check-family-tree.mjs
+    node scripts/check-links.mjs
 elif command -v node >/dev/null && node --experimental-default-type=module --version >/dev/null 2>&1; then
     node --experimental-default-type=module scripts/check-rides.mjs
     node --experimental-default-type=module scripts/check-modern-town.mjs
     node --experimental-default-type=module scripts/check-photographs.mjs
     node --experimental-default-type=module scripts/check-family-tree.mjs
+    node --experimental-default-type=module scripts/check-links.mjs
 else
-    echo "Skipping ride motion, 2020 traffic, photograph and family tree tests (requires Deno or Node with ES module support)"
+    echo "Skipping ride motion, 2020 traffic, photograph, family tree and link tests (requires Deno or Node with ES module support)"
 fi
 for file in website/eureka/{js/*.js,js/modern/*.js,data/*.json,vendor/*.js,audio/*.mp3,textures/2020/*.webp}; do
     curl --compressed -fsS "$url/${file#website/}" | cmp -s - "$file" || fail "incorrect response for $file"
@@ -114,7 +117,7 @@ for file in website/history/*.md; do
 done
 php scripts/check-articles.php
 php scripts/check-history.php
-for file in website/history/{history.css,search.js}; do
+for file in website/history/{history.css,search.js,links.js}; do
     curl -fsS "$url/${file#website/}" | cmp -s - "$file" || fail "incorrect response for $file"
 done
 

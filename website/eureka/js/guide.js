@@ -2,6 +2,7 @@
 // even when there is no building to attach it to in this particular edition.
 import { bounds, Frame, gridAngle, inside } from './kit.js';
 import { sheetAt } from './atlas.js';
+import { fill, introduce, plain } from '../../history/links.js';
 
 export const $ = id => document.getElementById(id);
 export function node(tag, text, className) {
@@ -23,10 +24,11 @@ export function link(text, href) {
   a.rel = 'noopener';
   return a;
 }
-const p = text => node('p', text);
+const p = text => fill(node('p'), text);
 const note = text => node('p', text, 'note');
 const warning = text => node('p', text, 'note caution');
 const section = text => node('h3', text);
+const article = (...ids) => introduce(node('p', '', 'article'), 'eureka', ...ids);
 export const repo = 'https://github.com/KristianWindsor/isaakstory.org/blob/main/';
 const normalize = str => str.toLowerCase().replace(/[^a-z0-9½]+/g, ' ').trim();
 const titleCase = str => str[0].toUpperCase() + str.slice(1);
@@ -187,8 +189,8 @@ export class Guide {
       };
       for (const kind of ['family', 'town']) {
         const group = this.list.filter(({ place, pin, building }) =>
-          place.kind === kind && matches([place.title, place.pin, pin, place.where, place.today, building?.address,
-            building?.use, ...place.story].join(' ')));
+          place.kind === kind && matches(plain([place.title, place.pin, pin, place.where, place.today, building?.address,
+            building?.use, ...place.story].join(' '))));
         if (group.length) results.append(section(kind === 'family' ? 'Isaak family' : 'Around town'));
         for (const t of group) {
           const { place, building, present } = t;
@@ -225,6 +227,7 @@ export class Guide {
     if (place?.certainty) d.append(node('p', titleCase(place.certainty) + ' family connection to this site', 'byline'));
     const now = place?.today && titleCase(place.today);
     if (place?.where) d.append(note(measured && now || place.where));
+    d.append(article(place?.id, year + '/' + b?.id));
     const views = this.photos.filter(v => (place && v.place === place.id) || (b && v.building === b.id));
     for (const view of views) d.append(button(views.length > 1 ? 'Compare: ' + view.title : 'Compare with a photograph', () => this.album.open(view), 'inline'));
     if (sheet === 1 && year === 1921 && !b?.read_through_1939_patch && !b?.revised_inset) {
@@ -317,7 +320,7 @@ export class Guide {
   overview() {
     const { info, survey, measured } = this;
     this.open('overview', info.headline);
-    this.content.append(p(info.text), note(info.people), note(measured
+    this.content.append(p(info.text), article('town'), note(info.people), note(measured
       ? count(survey.buildings.length) + ' buildings and ' + count(survey.trees.length) + ' trees, measured from the air.'
       : survey.buildings.length + ' building records traced across ' + new Set(survey.sheets.map(s => s.sheet)).size +
         ' sheets. Survey limits and building groupings vary by year.'),
@@ -344,7 +347,7 @@ export class Guide {
       p('Sanborn surveyors recorded fire risks. Their maps give outlines, storeys, materials and some heights. A circle on a roof can mean slate or tin. County plats set the street grid. Main Street is 100 feet wide, Second Street 66.'),
       p('Dark labels mark family connections. Deeds can establish ownership. Identifying a home also takes census and family evidence. A question mark means the connection is uncertain.'),
       p('The town of 2020 was measured from the air. Federal laser surveys give the outlines, heights and roof shapes of the buildings, the trees and the ground. An aerial photograph taken on July 19, 2020 gives the pavement, its painted lines and the colors of the roofs and the ground. Business names come from directories and other records.'),
-      note('To share a named place, open its panel and copy the address from your browser. The link includes the survey year.'),
+      note('To share a place or building, open its panel and copy the address from your browser. The link includes the survey year.'),
       p('The older years use modern, smoothed terrain from USGS elevation data via Terrain Tiles. Their crop patterns, trees, weather, people and traffic are imagined. Most of their paint, windows and roof shapes are estimates. In 2020 the people, the cars and most walls, paint, doors, windows and signs are imagined.'));
     this.sourcesFor(['maps', 'plats', 'deeds', 'dossier']);
   }

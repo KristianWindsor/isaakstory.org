@@ -151,9 +151,9 @@ async function start() {
   cards.observe($('panel'));
   cards.observe($('tour'));
 
-  // Share a survey and a named place, never a visitor's free-text search.
+  // Share a survey and a place or building, never a visitor's free-text search.
   function permalink() {
-    const id = target?.place?.id;
+    const id = target?.place?.id || target?.building?.id;
     const hash = id ? '#' + shown.year + '/' + id : shown.year === index.start ? '' : '#' + shown.year;
     if (location.hash !== hash) history.replaceState(null, '', location.pathname + location.search + hash);
   }
@@ -178,7 +178,8 @@ async function start() {
     close();
     await show(index.surveys.some(s => s.year === +year) ? +year : index.start);
     if (link !== links) return; // another link came first
-    const match = guide.list.find(t => t.place.id === id);
+    const building = guide.survey.buildings.find(b => b.id === id);
+    const match = guide.list.find(t => t.place.id === id) || building && guide.forBuilding(building);
     if (match) select(match, true);
   }
 

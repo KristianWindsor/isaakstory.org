@@ -34,7 +34,7 @@ if (preg_match('~^/(?:eureka|borders|family-tree)/(?:data|vendor|js)/[a-z0-9.-]+
 }
 
 // Articles are only served as checked pages, never as files
-if (preg_match('~^/history/(?!history\.css$|search\.js$)~i', $uri)) {
+if (preg_match('~^/history/(?!(?:history\.css|search\.js|links\.js)$)~i', $uri)) {
     require __DIR__ . '/lib/history-pages.php';
     serveHistory($uri);
     exit;
@@ -160,11 +160,15 @@ if ($chapter !== null) {
     $pageTitle = 'Map Gallery | IsaakStory.org';
 }
 
-// The homepage lists a few of the encyclopedia's articles
-$articleTitles = [];
-if ($pageType === 'home') {
+// The homepage lists a few of the encyclopedia's articles, and a chapter those on its history
+$articleTitles = $behind = [];
+if ($pageType === 'home' || $pageType === 'chapter') {
     require_once __DIR__ . '/lib/history.php';
-    $articleTitles = array_column(historyPreviews(), 'title');
+    if ($pageType === 'home') {
+        $articleTitles = array_column(historyPreviews(), 'title');
+    } else {
+        $behind = historyBehind($chapter);
+    }
 }
 
 $content = '';
@@ -198,6 +202,12 @@ if ($contentFile !== null) {
 <?php endif; ?>
 <?php if ($contentFile !== null): ?>
     <div id="content"><?= $content ?></div>
+    <?php if ($behind): ?>
+    <aside class="behind">
+        <h2>The history behind this chapter</h2>
+        <p><?= implode(' · ', array_map(fn($article) => "<a href=\"/history/{$article['slug']}\">{$article['titleHtml']}</a>", $behind)) ?></p>
+    </aside>
+    <?php endif; ?>
     <?php if ($pageType === 'chapter'): ?>
     <nav class="bottom-nav">
         <?php if ($prevChapter): ?>
@@ -305,8 +315,8 @@ if ($contentFile !== null) {
             What did they eat? Who were their closest friends? What persuaded them to
             leave everything they knew for a country they had never seen? This novel
             is my attempt to answer those questions, drawing as closely as possible
-            on the historical record while imagining some of the scenes and
-            conversations in between.</p>
+            on <a href="/history/">the historical record</a> while imagining some of the
+            scenes and conversations in between.</p>
     </header>
     <ul>
     <?php foreach ($chapters as $name):

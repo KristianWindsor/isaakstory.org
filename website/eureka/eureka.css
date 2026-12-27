@@ -96,6 +96,7 @@ h3, .category { margin: 1.4rem 0 .55rem; color: var(--muted); }
 #details .note, figcaption, #details li { font: 13px/1.48 system-ui, sans-serif; color: var(--muted); }
 #details .caution { padding: 9px 12px; border-left: 3px solid var(--rust); background: #f8ecd7; color: #673115; }
 #details .byline { color: var(--rust); font-size: 13px; font-weight: 600; font-family: system-ui, sans-serif; }
+#details .article, #photo-article { font: 14px/1.45 system-ui, sans-serif; }
 #details figure { margin: 15px 0; }
 figure img { display: block; width: 100%; height: auto; border-radius: 4px; }
 figcaption { font-size: 12px; margin-top: 6px; }
@@ -325,6 +326,8 @@ body:has(#album[open]) #experience > :not(#view, #atlas, #still) { opacity: 0; v
 #position, .credits { color: var(--muted); font-size: 13px; line-height: 1.5; margin: 0; }
 #position { font-weight: 600; }
 #photo-caption { font: 16px/1.5 var(--serif); margin: 10px 0 14px; }
+#photo-article { margin: 0; }
+#photo-article a { display: block; margin-bottom: 14px; }
 @media (prefers-reduced-motion: no-preference) {
   #album { animation: arrive .3s ease-out; }
   @keyframes arrive { from { opacity: 0; } }

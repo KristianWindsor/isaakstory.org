@@ -254,6 +254,7 @@ h2 {
 
 #places { width: 100%; min-height: 44px; padding: 0 .5rem; }
 #place h3 { margin: 1rem 0 .3rem; font-size: 1.05rem; }
+#place p:empty { margin: 0; }
 #place ol { margin: 0; padding: 0; list-style: none; }
 
 #place li button {

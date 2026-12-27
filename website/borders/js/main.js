@@ -1,6 +1,7 @@
 import { Atlas } from './atlas.js';
 import { inYear, project } from './geo.js';
 import { MapView, color, marker, stripes } from './map.js';
+import { fill, introduce } from '../../history/links.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...children) => {
@@ -13,8 +14,6 @@ const load = async path => {
     if (!response.ok) throw new Error(`${path}: ${response.status}`);
     return response.json();
 };
-// Encyclopedia articles about places on the map. It works without them.
-const articles = load('/history/index.json').catch(() => ({}));
 const VIEWS = {
     // Upright screens get the tall view, which keeps Kulm and Sofiental clear of the zoom buttons
     center: [[7, 57], [33, 45.5]], tall: [[13, 57], [32, 43.4]],
@@ -66,7 +65,7 @@ function write() {
     $('when').textContent = event.year === year ? `${year}` : `Most recent event: ${event.year}`;
     if ($('title').textContent !== event.title) {
         $('title').textContent = event.title;
-        $('text').textContent = event.text;
+        fill($('text'), event.text);
     }
     $('titles').replaceChildren(...story.countries.map(country => {
         const title = inYear(country.titles, year), ruler = inYear(country.rulers, year), chip = el('span', { className: 'chip' });
@@ -102,13 +101,8 @@ function choose(next) {
         Object.assign(button.dataset, { from: row.from, to: row.to });
         return el('li', {}, button);
     });
-    const more = el('div');
     $('place').replaceChildren(el('h3', { textContent: place.name ?? 'The spot you picked' }),
-        ...place.note ? [el('p', { textContent: place.note })] : [], more, el('ol', {}, ...rows));
-    if (place.id) articles.then(all => {
-        const [slug, article] = Object.entries(all).find(([, a]) => a.borders === next.id) ?? [];
-        if (slug) more.append(el('p', {}, el('a', { href: `/history/${slug}`, textContent: `Read the history of ${article.title}` })));
-    });
+        ...place.note ? [fill(el('p'), place.note)] : [], introduce(el('p'), 'borders', place.id), el('ol', {}, ...rows));
     write();
 }
 
@@ -186,8 +180,7 @@ $('key').append(...key.map(([chip, text]) => el('li', {}, chip, el('span', { tex
 const option = p => el('option', { value: p.id, textContent: p.name });
 const cities = story.cities.map(city => {
     const now = city.names.at(-1)[1], others = new Set(city.names.map(n => n[1]).filter(n => n !== now));
-    return { ...city, id: now.toLowerCase().replaceAll('ł', 'l').normalize('NFD').replace(/[^a-z]+/g, ''),
-        name: others.size ? `${now} (${[...others].join(', ')})` : now };
+    return { ...city, name: others.size ? `${now} (${[...others].join(', ')})` : now };
 });
 const choices = [...story.places, ...cities].map(p => ({ ...p, at: project(p.lon, p.lat) }));
 $('places').append(el('optgroup', { label: 'Isaak family places' }, ...choices.slice(0, story.places.length).map(option)),
