@@ -229,11 +229,11 @@ if ($contentFile !== null) {
         </section>
         <section class="entry">
             <img src="/home/family-tree.webp" width="960" height="720" loading="lazy"
-                 alt="A glowing blue tree. A gold line climbs from Michael Andreas Isaak at the trunk through Karl, Gottlieb, David and Albert to Allegra McBirney.">
+                 alt="A glowing blue tree, with a gold line climbing through Karl, Gottlieb, David and Albert to Allegra McBirney.">
             <div>
                 <h2><a href="/family-tree/">The Family Tree</a></h2>
-                <p>Follow the gold line up through six generations to Allegra, or pick any two
-                    relatives and see how they are connected.</p>
+                <p>Follow the gold line from Karl Isaak up to Allegra, or pick any two relatives
+                    and see how they are connected.</p>
             </div>
         </section>
 <?php if ($articleTitles): ?>
@@ -269,7 +269,7 @@ if ($contentFile !== null) {
                 <h2><a href="/borders/">Europe’s Changing Borders</a></h2>
                 <p>In little more than twenty years, Pabianice passed from Poland to Prussia,
                     to Napoleon’s Duchy of Warsaw, and then to the tsar. Slide through three
-                    centuries to see who ruled each place the family lived.</p>
+                    centuries to see who ruled the places the family left behind.</p>
             </div>
         </section>
         <section class="entry">
