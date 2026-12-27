@@ -1,6 +1,7 @@
 ---
 borders: kulm
 aliases: Culm; Madar; Mardar; Paulsberg; Pidhirne; Підгірне; Кульм; Мардарская; Павловская; Кульмская
+novel: the-capping; give-us-this-day; a-wolf-in-the-hollow; the-same-stars; the-locked-wells
 facts:
   Founded: 1815
   Today: Pidhirne, Odesa region, Ukraine

@@ -2,6 +2,7 @@
 kind: business
 aliases: German Bank; German Bank of Eureka; Die Deutsche Bank
 dates: 1888–1920
+eureka: 1913/market-229; 1921/market-229; 2026/market-229; 1893/market-201; 1898/market-201; 1904/market-201
 facts:
   Founded: 1888, as the German Bank
   Renamed: November 1919

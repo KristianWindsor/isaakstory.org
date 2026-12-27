@@ -1,6 +1,7 @@
 ---
 tree: c117
 aliases: Karl Isak
+novel: the-year-of-the-locust; frozen-ghosts; the-tsars-manifesto; kolonne; the-capping; give-us-this-day; the-same-stars
 facts:
   Born: August 12, 1796 · Brandenburg or Pabianice, Poland
   Spouse: "[Louise Struempske](louise-struempske-1799.md)"

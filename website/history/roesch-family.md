@@ -1,6 +1,7 @@
 ---
 kind: topic
 aliases: Rösch family; Rosch family; Roesch and Trefz
+novel: the-childrens-hour; tante-frieda; apparel-art
 ---
 # The Roesch family
 

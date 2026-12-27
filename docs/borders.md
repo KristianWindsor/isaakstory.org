@@ -2,7 +2,7 @@
 
 Run `php -S localhost:8000 -t website website/index.php` and open [the map](http://localhost:8000/borders/). The [research dossier](../research/dossiers/topics/changing-borders-1700-2000.md#how-the-map-was-made) gives the sources, the lines that were corrected and the known gaps.
 
-A year on the slider means the situation on **31 December**. Visitors can bookmark a year and a place, such as [Kulm in 1856](http://localhost:8000/borders/#1856/kulm). Keep the `id` of a place stable. If an [encyclopedia article](history.md) names that `id` under `borders`, the place’s panel links to it.
+A year on the slider means the situation on **31 December**. Visitors can bookmark a year and a place, such as [Kulm in 1856](http://localhost:8000/borders/#1856/kulm). Keep the `id` of a place or city stable. If an [encyclopedia article](history.md) names that `id` under `borders`, the panel links to it.
 
 ## Change the text
 
@@ -10,7 +10,7 @@ Everything readable is in [story.json](../website/borders/data/story.json). A li
 
 - `names` holds the label of each state on the map, by its code.
 - `countries` holds the titles and rulers in the panel.
-- `events` holds the timeline. An event with a `mark` also gets a label under the slider. If the labels don’t all fit, `order` in [main.js](../website/borders/js/main.js) decides which ones stay.
+- `events` holds the timeline. Its text and the `note` of a place can [link to articles](history.md#links-from-the-rest-of-the-site). An event with a `mark` also gets a label under the slider. If the labels don’t all fit, `order` in [main.js](../website/borders/js/main.js) decides which ones stay.
 - `places` holds the family’s places. `from` and `to` are the years the family lived there, when the place gets the large pin.
 - `cities` holds the towns. A lower `rank` appears earlier when zooming in.
 
