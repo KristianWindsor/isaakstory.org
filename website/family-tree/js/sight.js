@@ -35,7 +35,7 @@ export function sightlines(surfaces) {
 
     // The ray, in plain numbers. Every pin and name asks several times a frame.
     let ox,oy,oz, dx,dy,dz, ix,iy,iz;
-    let nearest, limit, enough, generation, allowed, lens, close, bark;
+    let nearest, limit, enough, generation, allowed, lens, close, bark, bare;
     // Distance to a box along the ray. An eye inside it is already there.
     function enter(b) {
         const ax=(b[0]-ox)*ix, bx=(b[3]-ox)*ix, ay=(b[1]-oy)*iy, by=(b[4]-oy)*iy, az=(b[2]-oz)*iz, bz=(b[5]-oz)*iz;
@@ -101,7 +101,7 @@ export function sightlines(surfaces) {
             return;
         }
         for (const part of node.parts) {
-            if (part.level>generation || !allowed(part.owner) || enter(part.bounds)>=limit) continue;
+            if (part.level>generation || (bare && part.cores) || !allowed(part.owner) || enter(part.bounds)>=limit) continue;
             search(part);
             if (limit<enough) return;
         }
@@ -113,8 +113,8 @@ export function sightlines(surfaces) {
         close=lens.reach<leafRange+1200;
         bark=(lens.clear.wood[0]+lens.clear.wood[1])/2;
         generation=view.generation;
-        // Wood faded behind an immediate family hides nobody, but the pointer can
-        // still land on it.
+        // Wood and leaves faded behind an immediate family hide nobody.
+        bare=!!view.solid;
         allowed=!through && view.solid || view.allowed;
         ({x:ox,y:oy,z:oz}=lens.eye);
         dx=to.x-ox; dy=to.y-oy; dz=to.z-oz;

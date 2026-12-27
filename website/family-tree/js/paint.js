@@ -60,7 +60,7 @@ export function paintModel(canvas,model,tones) {
             canvas.height=Math.ceil(height*ratio);
             ctx.scale(ratio,ratio);
         },
-        draw(lens,width,height,level,neon) {
+        draw(lens,width,height,level,neon,calm=0) {
             ctx.clearRect(0,0,width,height);
             // Draw leaf clusters with their own limb instead of laying
             // the entire canopy over the front of the trunk.
@@ -70,9 +70,11 @@ export function paintModel(canvas,model,tones) {
             for (const part of parts) part.depth=lens.project(part.points[0]).depth-(cover(part)<0.99 ? 1e5 : 0);
             parts.sort((a,b)=>a.depth-b.depth);
             for (const part of parts) {
-                ctx.globalAlpha=cover(part);
+                const scenery=cover(part)*(1-0.86*calm);
+                ctx.globalAlpha=Math.max(...part.radii)<twigWidth ? scenery : cover(part);
                 limb(part,lens,neon);
                 if (!part.owner || part.points!==part.owner.points) continue;
+                ctx.globalAlpha=scenery;
                 for (const leaf of group.get(part.owner) || []) {
                     const p=lens.project(leaf.center);
                     const length=leaf.length*lens.scale*p.perspective*lens.slim(p.range);

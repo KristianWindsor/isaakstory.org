@@ -98,7 +98,7 @@ export function illuminate(tree,lens,view,scope,route,relatives,neon,tones,kin,v
         const usual=hot ? 1.18*depth : family ? depth : route ? 0.48*depth :
             scope ? scope.members.has(b.parent) ? 1 : 0.37 : depth;
         const role=kin?.limbs.get(b);
-        const strength=kin ? usual+((!role ? 0.45 : role==='base' ? 0.72 : 1.12)-usual)*veil : usual;
+        const strength=kin ? usual+((!role ? 0.45 : role==='self' ? 1.15 : role==='base' ? 0.62 : 0.72)-usual)*veil : usual;
         const color=neon ? accents[b.sector] : plain;
         const i=b.slot*4;
         tones[i]=127*strength*color[0];

@@ -29,6 +29,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
     const tones=new Uint8Array(4*(tree.branches.length+1));
     const renderer=createModel(wood,surfaces,tones) || paintModel(wood,model,tones);
     const labels = element.querySelector('#labels');
+    const key = document.querySelector('.legend');
     const controls = ['.brand','nav','.legend','.controls','#hint','#branchBar'].map(s=>document.querySelector(s));
     const camera = {...initial};
     const events = new AbortController();
@@ -177,7 +178,9 @@ export function scene(tree, onSelect, onBranch, onTurn) {
             const endpoint=pos===branch.parent.pos ? branch.parent :
                 pos===branch.child?.pos ? branch.child : null;
             const front=scope || role || pos===tree.root.pos || nearSide(lens,pos);
-            if (!front || lens.range(pos)<=lens.clear.wood[1] || !sight.visible(lens,pos,view,endpoint,branch)) {
+            // A marriage is a single line. Keep it when a limb covers one end.
+            const open=role && partner;
+            if (!front || lens.range(pos)<=lens.clear.wood[1] || !open && !sight.visible(lens,pos,view,endpoint,branch)) {
                 connected=false;
                 continue;
             }
@@ -211,7 +214,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         ctx.globalAlpha = lit || near ? 1 : route || selected ? 0.19 : visible ? 1 :
             clamp((power-0.18)*0.56*size,0.26,0.87);
         ctx.globalAlpha*=p.screen.pin*(p.screen.behind ? 0.5 : 1);
-        if (visible) ctx.drawImage(p.direct ? goldGlow : blueGlow,x-13,y-13,26,26);
+        if (visible && (!role || p===selected)) ctx.drawImage(p.direct ? goldGlow : blueGlow,x-13,y-13,26,26);
         // An uncertain relative gets a hollow pin.
         const hollow = kin?.possible(p);
         ctx.fillStyle = hollow ? '#081520' : ink;
@@ -304,21 +307,22 @@ export function scene(tree, onSelect, onBranch, onTurn) {
     function text(p,dated) {
         const kind=tie(p);
         if (kind) {
-            // A narrow view has room for the names alone. Their color and the
-            // panel give the relation.
+            // The names alone, to keep the picture calm. Their color gives the
+            // relation, as in the panel. Pointing at one spells it out.
+            const full=p===hover || p===pointed || (p.label && p.label===document.activeElement && p.label.matches(':focus-visible'));
             const size=mobile || height<510 ? 14 : 15;
-            const name=short(p)+(cramped && kin.possible(p) ? '?' : '');
-            const subtitle=(cramped ? [dated && years(p)] : [kind,years(p)]).filter(Boolean).join(' · ');
+            const name=short(p)+(kin.possible(p) && !full ? '?' : '');
+            const subtitle=(full ? [kind,years(p)] : [dated && years(p)]).filter(Boolean).join(' · ');
             ctx.font='11px system-ui, sans-serif';
             const line=ctx.measureText(subtitle).width*1.03;
             ctx.font=size+'px Georgia, serif';
-            return {name,subtitle,size,w:Math.ceil(Math.max(ctx.measureText(name).width,line))+(cramped ? 8 : 14),h:size+(subtitle ? 21 : 8),roomy:true,bare:cramped};
+            return {name,subtitle,size,w:Math.ceil(Math.max(ctx.measureText(name).width,line))+(cramped ? 8 : 12),h:size+(subtitle ? 21 : 8),roomy:true,bare:true};
         }
         const near=standing(p)>0;
         const compact = (!detailed || lastGeneration===2) && !near && admits(p,true);
         const size = mobile || height<510 ? 14 : 15;
         const name = compact && p.generation>1 ? short(p) : p.name;
-        const subtitle = dated ? years(p) || origin(p) : compact || height<460 || (route && mobile) ? '' : years(p);
+        const subtitle = dated ? years(p) || origin(p) : compact || height<460 || (route && mobile) || (kin && cramped) ? '' : years(p);
         ctx.font = size+'px Georgia, serif';
         const w = Math.ceil(Math.max(ctx.measureText(name).width,subtitle.length*6.35))+14;
         const h = size+(subtitle ? 24 : 10);
@@ -408,7 +412,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         picking=open;
         if (open) view.blocks.push(document.querySelector('.generationPicker').getBoundingClientRect());
         illuminate(tree,lens,view,scope,route,focus,neon,tones,kin,veil);
-        renderer.draw(lens,width,height,lastGeneration,neon);
+        renderer.draw(lens,width,height,lastGeneration,neon,veil);
         ctx.setTransform(ratio,0,0,ratio,0,0);
         ctx.clearRect(0,0,width,height);
         visible=[];
@@ -565,6 +569,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
     function clearSelection() {
         trail.clear();
         showing=selected=route=kin=pointed=null;
+        key.dataset.view='tree';
         if (animation) animation.arrive=null;
         active.clear();
         focus.clear();
@@ -598,7 +603,10 @@ export function scene(tree, onSelect, onBranch, onTurn) {
                 people=[p,...steps.map(step=>step.person)];
                 active=new Set([tree.root,...people]);
                 route={edges:new Set(steps.map(s=>s.edge)),trail:routePoints(tree,steps)};
-            } else kin=family;
+            } else {
+                kin=family;
+                key.dataset.view='family';
+            }
         } else {
             active=new Set(people);
             route={edges:new Set(what.edges)};
@@ -615,6 +623,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         else fitFamily();
     }
     function fitFamily(animate=true) {
+        hover=null;
         const view=furnish(viewport());
         const placed=(lens,people)=>{
             for (const p of people) {
@@ -922,6 +931,8 @@ export function scene(tree, onSelect, onBranch, onTurn) {
     listen(element,'pointerup',finish);
     listen(element,'pointercancel',finish);
     listen(element,'pointerleave',()=>{hover = null; request();});
+    listen(labels,'focusin',request);
+    listen(labels,'focusout',request);
     listen(element,'contextmenu',e=>e.preventDefault());
     listen(labels,'click',e=>{
         const button = e.target.closest('button');

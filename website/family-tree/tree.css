@@ -319,7 +319,7 @@ input::placeholder { color: var(--faint) }
     .open footer { visibility: hidden }
 }
 @media(max-height:520px) {
-    #hint, .legend { display: none }
+    #hint, .legend, .legend[data-view=family] { display: none }
     #branchBar { position: static; transform: none }
     footer { flex-direction: row; gap: 4px }
 }
@@ -364,9 +364,12 @@ input::placeholder { color: var(--faint) }
     background: #fff;
     pointer-events: none;
 }
-.label.parent:not(.bare), .label.sibling:not(.bare) { background: #0a1b29b8 }
 .label.self { box-shadow: 0 0 0 1.5px var(--self) }
 .label.bare { color: var(--tie) }
+.legend[data-view=tree] .family, .legend[data-view=family] .tree { display: none }
+.legend[data-view=family] { display: grid; grid-template: repeat(3,auto) / auto auto; grid-auto-flow: column; column-gap: 22px }
+.legend .family { margin: 0 }
+.legend .family i { background: var(--tie); color: var(--tie) }
 .label.parent small, .label.sibling small, .label.partner small, .label.child small, .label.grandparent small, .label.grandchild small { color: var(--tie) }
 @media (pointer: coarse) {
     .chip { height: 40px }
