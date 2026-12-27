@@ -40,7 +40,7 @@ Louise had six more children during these years: Daniel, Solomon, Wilhelmine, Ma
 
 ## Emigration
 
-The steamship *Mosel* reached New York on April 13, 1878. Louise, who was forty, had nine children with her, from Regina, who was twenty-two, to Antonia, not quite two. Much of her family was on the same ship:[^mosel]
+The steamship [*Mosel*](mosel.md) [reached New York](isaak-crossing-1878.md) on April 13, 1878. Louise, who was forty, had nine children with her, from Regina, who was twenty-two, to Antonia, not quite two. Much of her family was on the same ship:[^mosel]
 
 - her parents, Johann, 78, and Christina, 73
 - her brother Wilhelm Schulz, with his wife and eight children

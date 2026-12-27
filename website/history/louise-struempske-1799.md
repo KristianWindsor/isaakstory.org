@@ -33,7 +33,7 @@ Their children were born between 1820 and 1847, the last when Louise was 48. Kar
 
 Karl died of consumption on August 25, 1853. Louise was 54. Johann was eleven, Daniel eight and Martin six, and August had turned fourteen that week.[^children] The three youngest were living with her in 1858.[^census] She remained at house 93 after Daniel came of age, and Gottfried and Carl had their households there too.[^wahl]
 
-In her last years the family began leaving for America. Johann sailed in 1876, and Gottlieb followed in 1878 with nine of her grandchildren.[^mosel] August and Martin emigrated later.[^later]
+In her last years the family began leaving for America. [Johann](johann-isaak-1842.md) sailed in 1876, and [Gottlieb followed in 1878](isaak-crossing-1878.md) with nine of her grandchildren.[^mosel] August and Martin emigrated later.[^later]
 
 Louise died at Kulm on June 12, 1882, at the age of 83 years, two months and two days.[^death]
 

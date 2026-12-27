@@ -56,7 +56,7 @@ The danger became plain in 1873, when drought destroyed the harvest and the tena
 
 ## Leaving
 
-Families from the village began leaving for Dakota Territory in the 1870s. Daniel and Dorothea Schulz left in 1874, Gottlieb’s brother Johann in 1876, and Simon Schulz with the family of Martin Herrmann in 1877. Gottlieb, Louise and nine children followed in 1878.[^departures] Other tenants looked for land closer by. Fourteen of them founded the village of Pawlowka, also in Bessarabia, in 1888.[^pawlowka]
+Families from the village began leaving for Dakota Territory in the 1870s. Daniel and Dorothea Schulz left in 1874, Gottlieb’s brother [Johann](johann-isaak-1842.md) in 1876, and Simon Schulz with the family of Martin Herrmann in 1877. Gottlieb, Louise and nine children [followed in 1878](isaak-crossing-1878.md).[^departures] Other tenants looked for land closer by. Fourteen of them founded the village of Pawlowka, also in Bessarabia, in 1888.[^pawlowka]
 
 ## Sale and later history
 

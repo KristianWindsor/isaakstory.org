@@ -63,7 +63,7 @@ He was still in debt when he left Russia in 1878. By then war with Turkey had we
 
 ## Aftermath
 
-The tenants kept their village. It had more people, horses and cattle in 1875 than in 1870.[^egunov] But some of the families had begun to go. Daniel and Dorothea Schulz left for Dakota in 1874, Gottlieb’s brother Johann in 1876, two more families in 1877 and the Isaaks in 1878.[^departures]
+The tenants kept their village. It had more people, horses and cattle in 1875 than in 1870.[^egunov] But some of the families had begun to go. Daniel and Dorothea Schulz left for Dakota in 1874, Gottlieb’s brother [Johann](johann-isaak-1842.md) in 1876, two more families in 1877 and [the Isaaks in 1878](isaak-crossing-1878.md).[^departures]
 
 “Oh, how this gave me the urge to emigrate,” Gottlieb wrote of the hearing. It wasn’t the only reason. He also feared that his sons would be taken for the tsar’s wars. But in his autobiography the years as a tenant are “slavery” and “servitude.” In Dakota the family got a house and a barn and could say, “How this is ours.”[^memoir]
 
