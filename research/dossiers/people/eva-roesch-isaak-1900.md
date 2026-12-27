@@ -10,6 +10,7 @@ aliases:
   - "Mrs. A. F. Isaak"
 related_ids:
   - albert-isaak-1887
+  - eureka-banks-1887-1937
   - eureka-south-dakota
   - solomon-isaak-1865
 places:
@@ -27,11 +28,13 @@ Last researched 2026-12-26.
 
 Eva, daughter of **Frederick Roesch and Rosina Trefz**, was born **10 July 1900** in Edmunds County, South Dakota. She married [Albert F. Isaak](albert-isaak-1887.md) at **Hosmer on 11 November 1919**. They later managed a store together in Eureka and bought another in Cedar Falls.[^birth][^wedding][^store]
 
-**Which bank?** Their daughter Allegra recalled a bank in **Eureka**. The 1919 directories list **Farmers & Merchants State Bank** and **German Bank**. Neither entry names Eva. Search Farmers & Merchants first because [its assistant cashier later married Eva’s sister](#the-schumacher-connection). Both were still single in the 1920 census. The family connection gives us a place to look, but the employer remains unknown.[^memoir][^banks][^eureka20][^home20][^sisters][^mayor]
+**Which bank?** Their daughter Allegra recalled a bank in **Eureka**. Only two were open: the **German Bank** at 229 Market and the **Farmers & Merchants State Bank** at 112–113 Market. No record names Eva at either. [The evidence now points both ways](#weighing-the-two-banks). Farmers & Merchants had the assistant cashier who later married her sister. The German Bank stood beside the drugstore of Albert’s cousin Henry, and Albert became vice president of the bank that replaced it. See [the banks’ own dossier](../topics/eureka-banks-1887-1937.md).[^memoir][^banks][^listings][^sisters]
+
+**What to call it.** The German Bank did not become the First National Bank until seventeen days after the wedding. If Eva worked there, she worked for the **German Bank**.[^charter][^wedding]
 
 **Where was she living?** The marriage return gives **Roscoe** as Eva’s residence post office. The Roesch archive places the family farm five miles north of Roscoe. The first record here placing Eva’s home in **Eureka** is the January 1920 census, after the wedding. Where she stayed while working at the bank remains open.[^wedding][^larson][^eureka20]
 
-**Resume here.** Search for [November 1919 wedding notices](#where-to-look-for-the-bank-name) and check the Roesch papers in Aberdeen, especially box 1, folders 50 and 56, and box 5, folder 7. Look for a job or boarding address under her maiden name.[^papers][^folders]
+**Resume here.** The Roesch papers in Aberdeen are the best hope, especially box 1, folders 50 and 56, and box 5, folder 7. Next read the [November 1919 wedding notices](#where-to-look-for-the-bank-name) and the August 1920 reports of the First National Bank’s collapse. Look for a job or boarding address under her maiden name.[^papers][^folders]
 
 ## What Allegra said
 
@@ -48,13 +51,28 @@ The January and July 1919 editions of the *Rand McNally Bankers Directory* list 
 | Eureka entry in July 1919 | Officers to search for | How the name changes |
 |---|---|---|
 | Farmers & Merch. State Bank, 78-167 | Phil. Schamber, president. H. J. Liedle, cashier. **A. W. Schumacher**, assistant cashier. | Schumacher is also listed in January 1919 and January 1920. The town history spells out Farmers and Merchants State Bank.[^banks][^first][^schamber] |
-| German Bank, 78-166 | C. Vorlander, president. A. Sprick, cashier. | Converted to **First National Bank of Eureka**, charter 11527. Federal authority to commence business came on **28 November 1919**, seventeen days after the wedding. Search the earlier name for the courtship and both names for later accounts.[^banks][^first][^charter] |
+| German Bank, 78-166 | C. Vorlander, president. A. Sprick, cashier. | Converted to **First National Bank of Eureka**, charter 11527. Federal authority to commence business came on **28 November 1919**, seventeen days after the wedding. It failed on 11 August 1920, when Vorlander’s embezzlement was about to come out and [he killed himself](../topics/eureka-banks-1887-1937.md#the-fraud). Search the earlier name for the courtship and both names for later accounts.[^banks][^first][^charter] |
 
 **Two later names can mislead.** The Comptroller reports a receiver for First National on 20 August 1920. The January 1921 directory dates **Guaranty State Bank** to 1920. Its later listings carry the same 78-166 transit number as German Bank. **Eureka State Bank** dated its own opening to 2 March 1931. Both banks came too late for the courtship.[^banks][^charter][^later][^club]
 
-Guaranty’s vice-president column reads **A. F. Isaak** in January 1922 and July 1923. The July 1921 printing looks like “A. F. Isook.” Albert is a candidate. The initials match the marriage return, and the Commercial Club’s 1920 list puts A. F. Isaak on a board with both Schamber and Vorlander. Check the organizing papers or election notices before identifying him. Neither the initials nor that later association identifies Eva’s employer.[^later][^wedding][^club]
+Guaranty’s vice president was **A. F. Isaak** in January 1922, July 1923, January 1925 and July 1930. The July 1921 printing looks like “A. F. Isook.” This is almost certainly Albert. He is the only adult Isaak with that initial in the 1920 census of the town, and the initials match his marriage return. On 12 July 1920 the Commercial Club elected A. F. Isaak, Fred Hepperle, Philip Schamber and Carl Vorlander to the same board. Hepperle was then among Guaranty’s first officers. Organizing papers with a signature would settle it.[^listings][^workers][^wedding][^club]
 
 **Outside Eureka.** The same July 1919 directory gives **Farmers State Bank** and **First State Bank** at Roscoe and **Hosmer State Bank** at Hosmer, all in Edmunds County. C. Vorlander’s name appears at both Hosmer State and German Bank. None of the material examined places her at work in either town.[^nearby][^wedding][^banks]
+
+### Weighing the two banks
+
+| | German Bank | Farmers & Merchants |
+|---|---|---|
+| **Family ties before the wedding** | The town’s only mapped drugstore shared its wall. Albert’s cousin **R. H. (Henry) Isaak** had owned the Eureka Drug Company since 1916. | President Schamber lived next door to **Solomon Isaak** in the census order. John Keim, the bank’s first vice president, was Solomon’s partner. |
+| **Family ties afterward** | Albert was vice president of its successor, Guaranty, by 1921. Cashier **Albert Sprick** is listed directly before Albert’s mother in January 1920. | Assistant cashier **August Schumacher** married Eva’s sister about 1920–21. Schamber’s daughter married Henry Isaak in June 1920. |
+| **Size** | Reported deposits of $1,000,000 in 1919, from false books. One cashier and no assistant is listed, so other staff are likely. | $539,550. Cashier and assistant cashier listed. |
+| **Weakness** | Neighbors and later business dealings do not show where Eva worked. | Rose could have met August through any introduction in a small town. |
+
+The sister’s marriage is the closest tie to Eva herself. The German Bank’s ties are mostly to Albert, which fits a story about how *he* met *her*. Neither is proof. Search both with equal care. My earlier advice to try Farmers & Merchants first rested on the Schumacher marriage alone.[^listings][^workers][^sisters][^drugwall]
+
+**Who had her job?** Every page of the January 1920 census of Eureka has now been read. Eight people worked in banks and all were men. No woman teller, bookkeeper or stenographer was at either bank two months after the wedding. That fits Eva’s having left and not been replaced by a woman. It does not tell us which bank lost her.[^workers]
+
+**Excluded.** The Bank of Eureka, whose name is legible in the [jubilee photograph](../../sources/dakota/img/eureka-1887-1937/p113-bank-of-eureka.jpg), had left its corner by February 1904, when Eva was three. She is not in that picture and never worked there.[^closedbank]
 
 ### The Schumacher connection
 
@@ -66,7 +84,7 @@ Guaranty’s vice-president column reads **A. F. Isaak** in January 1922 and Jul
 
 ### The bank president’s daughter
 
-There was another connection to Farmers & Merchants. The January 1920 census lists **Philip Schamber**, a bank president, and his single daughter **Lorchen** in household 16. The next household, 17, includes **Solomon Isaak** and his single son **Henry**, a drugstore proprietor. The sequence alone cannot tell us the distance between the homes.[^neighbors]
+The January 1920 census lists **Philip Schamber**, a bank president, and his single daughter **Lorchen** in household 16. The next household, 17, includes **Solomon Isaak** and his single son **Henry**, a drugstore proprietor. The sequence alone cannot tell us the distance between the homes.[^neighbors]
 
 Schamber’s biography identifies Lorchen T. as the wife of Dr. R. H. Isaak. The Zion index dates a marriage of R. H. Isaak and Lorchen **Schauber** to **1 June 1920**. The daughter was 21 in January and the bride is indexed as 23 in June. Five months cannot explain that difference. The paired names, town and family sketches favor the same couple, pending a check of the original register. See [Richard Henry’s identification](solomon-isaak-1865.md#richard-henry-isaak). By May 1922 the same list of auxiliary founders includes **Lorchen Isaak, Rose Schumacher and Eva Isaak**. Both marriages linking the families to the bank came after Eva’s wedding. Neither tells us who introduced Eva and Albert.[^schamber][^zion][^neighbors][^clubs]
 
@@ -101,7 +119,8 @@ Two details help interpret the move. The **R** for residence on 1 April 1935 was
 
 - **Wedding week.** Start with the issues immediately after Tuesday, 11 November 1919, then one issue on either side. In Pierre ask for the *McPherson County Herald* (3188) and *Eureka Rundschau* (13683). Check the *Ipswich Tribune* (775), *Edmunds County Democrat* (4349) and *Bowdle Pioneer* (4223) for Roscoe and Hosmer correspondence. Look for the bride’s former position, resignations, replacements, lodgings and wedding attendants. Search “Miss” or “Fräulein” Roesch, Rösch, Rosch, Roesh, Eva or Ava, Isaak or Isaac, *Hochzeit*, *Trauung*, *Bank*, *Buchhalterin* and *Stenographin*. Read local columns even if OCR misses the names.[^papers]
 - **Roesch papers.** At Northern State University request **box 1, FF 50** for Eva and Albert, **FF 56** for Allegra’s Roesch memories and **box 5, FF 7** for 1918–21 financial papers. Look for an employer’s letter, pay stub or endorsed salary check. A family deposit or ordinary check would identify a customer’s bank. For the timing of the Schumacher connection, check **box 1, FF 47 and 55**, **box 4, FF 5** and the backs of photographs in **box 7**. Compare any Allegra account with the two memoirs before counting another witness.[^folders]
-- **Bank files.** Ask about surviving employee bonds, salary books or minutes for both banks. For German Bank give the successor’s charter **11527** and the receivership date. The National Archives guide identifies receivers’ correspondence and reports in RG 101. It does not establish that a 1919 staff list survives. For Farmers & Merchants give the archive Schamber, Liedle and Schumacher and the number **78-167**.[^charter][^banks][^receiver]
+- **The collapse, August 1920.** In the *Herald* and *Rundschau* rolls above, read 11–31 August 1920 and the weeks that followed. A failed bank’s staff were interviewed, thanked or laid off in print. The former employee Mrs. Albert Isaak could appear.
+- **Bank files.** Ask about surviving employee bonds, salary books or minutes for both banks. Every officer of the German Bank was bonded, according to its 1909 advertisement. For German Bank give the successor’s charter **11527** and the receivership date. The National Archives guide identifies receivers’ correspondence and reports in RG 101. It does not establish that a 1919 staff list survives. For Farmers & Merchants give the archive Schamber, Liedle and Schumacher and the number **78-167**.[^charter][^banks][^receiver]
 
 ## Source inventory
 
@@ -110,6 +129,7 @@ Web pages and catalogs checked 26 December 2026. The notes give the editions, sc
 | Source | What to use it for | Limit |
 |---|---|---|
 | Allegra McBirney’s [store account](../../sources/dakota/grandfather-isaaks-general-store.md) and [Sunday visits](../../sources/dakota/grandmas-and-grandpas-sunday-events.md) | The bank, business and family life.[^memoir][^sundays] | One witness. She knew the stores firsthand and the courtship at second hand. |
+| [Bank listings, 1888–1932](../../sources/dakota/eureka-bank-directory-listings-1888-1932.md) and [bank workers in the 1920 census](../../sources/dakota/1920-census-eureka-bank-workers.md) | Officers in 20 editions and every bank worker in town.[^listings][^workers] | Officers only in the directories. The census follows the wedding. |
 | Rand McNally, the *Chronicle* and the Comptroller | Bank names, officers and the conversion date.[^banks][^first][^charter][^later][^nearby] | The directory is a series of snapshots. The printed conversion notice draws on the Comptroller. |
 | [Marriage return](https://www.ancestry.com/imageviewer/collections/8561/images/SDVR_M_6-3165) and [state birth entries](../../sources/dakota/roesch-family-birth-index-1900-1924.md) | Identities, dates and jurisdictions.[^wedding][^birth] | Return image read. Birth data from index details, including delayed filings. |
 | Federal schedules in [Edmunds](../../sources/dakota/1910-census-sangamon-fred-roesch.md), [McPherson](../../sources/dakota/1920-census-eureka-albert-isaak.md) and [Black Hawk](../../sources/dakota/1940-census-cedar-falls-albert-isaak.md) counties | Kinship, work, marital status and residence. Read the household images.[^before][^school][^home20][^eureka20][^sisters][^eureka30][^iowa] | Names and ages vary. The 1935 residence comes from 1940. |
@@ -131,7 +151,7 @@ Web pages and catalogs checked 26 December 2026. The notes give the editions, sc
 
 **Coverage and gaps.**
 
-- Searched all four source folders for Roesch, Rösch, Rosch, Trefz, Treftz, Eva Isaak, Mrs. A. F. Isaak, Allegra, Apparel Art and the towns. English and German web searches including “Miss Eva Roesch,” “Eva Rösch,” Isaak, Schamber, Schumacher, bank and Hochzeit yielded no contemporary job notice. The separate “principal cities” director lists skip Eureka.[^directors] The South Dakota digital newspaper list stops its Eureka titles before 1919. The state’s *Northwest-Blade* inventory explicitly lacks 1919–45. Bischoff indexes letters, not all local news.[^papers][^letters]
+- Searched all four source folders for Roesch, Rösch, Rosch, Trefz, Treftz, Eva Isaak, Mrs. A. F. Isaak, Allegra, Apparel Art and the towns. English and German web searches including “Miss Eva Roesch,” “Eva Rösch,” Isaak, Schamber, Schumacher, bank and Hochzeit yielded no contemporary job notice. The text of the *Northwestern Banker* for March 1919 through December 1920 has several Eureka items, none naming an employee below cashier. The separate “principal cities” director lists skip Eureka.[^directors] The South Dakota digital newspaper list stops its Eureka titles before 1919. The state’s *Northwest-Blade* inventory explicitly lacks 1919–45. Bischoff indexes letters, not all local news.[^papers][^letters]
 - The [1915 state census](https://www.familysearch.org/en/search/collection/1476041) and [school records](https://www.familysearch.org/en/search/collection/1389778) are leads for the years between Sangamon and the bank. Start with Roesch, Edmunds County, then McPherson. The FamilySearch [sibling list](https://ancestors.familysearch.org/en/K8D9-7K7/edward-roesch-1909-1995) suggests Eva LZZQ-5RN and Rose LZZQ-5FP. Their record images did not open. Ancestry blocked direct viewing and the Northern State digital archive presented a verification page. The university’s finding aid is open.[^folders]
 - **Leaving Iowa.** The 1950 National Archives name results under Isaak, Albert, Eva and Allegra in [Santa Barbara County](https://1950census.archives.gov/search/?state=CA&county=Santa%20Barbara&name=Isaak) and [Black Hawk County](https://1950census.archives.gov/search/?state=IA&county=Black%20Hawk&name=Isaak), plus Isak and Issak in California’s Santa Barbara County, yielded no secure household. The [Albert F. on Santa Barbara sheet 14](https://1950census.archives.gov/search/?state=CA&ed=42-58), ED 42-58, image 15, lines 6–8, was 73, born in Belgium and married to Louisette. The name search can miss entire families. Check the [1945, 1948 and 1950 Cedar Falls directories](https://www.cedarfallshistory.org/city-and-telephone-directories) under Isaak and Apparel Art. The [1953–56 Santa Barbara phone book](https://www.loc.gov/item/usteledirec03589/) did not open.
 - **Death.** Seek the *Santa Barbara News-Press*, 9–16 March 1978, via [Santa Barbara Public Library](https://library.santabarbaraca.gov/books-more/digital-library/santa-barbara-newspapers), in-library access or obituary lookup. Also try the [county genealogical society’s clipping index](https://sbgen.org/obituary/). The [Eureka paper](https://history.sd.gov/archives/NewspaperInfo.aspx?ID=99062850) covers that week on roll **7995**. A hometown notice or a 50th anniversary item around 11 November 1969 could revisit the courtship.
@@ -141,6 +161,14 @@ Web pages and catalogs checked 26 December 2026. The notes give the editions, sc
 [^memoir]: [“Grandfather Isaak’s General Store”](../../sources/dakota/grandfather-isaaks-general-store.md), paragraphs beginning “So, when the war,” “He met my mother,” “In preparation,” “A dear middle-aged,” “Our family’s move” and “And with the creation.” The transcription attributes this undated recollection to Allegra (Isaak) McBirney. The printed copy had no byline and the introductory identifications are editorial.
 
 [^banks]: *Rand McNally Bankers Directory*, South Dakota, Eureka, rows 78-167 and 78-166. FRASER scans, [January 1919, p. 1195](https://fraser.stlouisfed.org/files/docs/publications/rmbd/rmbd_191901_07_pennsylvania.pdf#page=127) and [July 1919, p. 1213](https://fraser.stlouisfed.org/files/docs/publications/rmbd/rmbd_191907_08_southdakota.pdf#page=12). Compare [July 1918, p. 1142](https://fraser.stlouisfed.org/files/docs/publications/rmbd/rmbd_191807_07_pennsylvania.pdf#page=123), which still has H. J. Liedle as assistant cashier.
+
+[^listings]: [Bank directory listings for Eureka, 1888–1932](../../sources/dakota/eureka-bank-directory-listings-1888-1932.md), under each edition.
+
+[^workers]: [Bank workers in the 1920 census of Eureka](../../sources/dakota/1920-census-eureka-bank-workers.md), eight rows and sheet 7A, lines 46–50. All of ED 220 read, [images n479–n502](https://archive.org/details/14thcensusofpopu1718unit/page/n479/mode/1up).
+
+[^drugwall]: Sanborn maps of [1913](https://www.loc.gov/item/sanborn08230_004/), sheet 3, and [1921](https://www.loc.gov/item/sanborn08230_005/), sheet 4, 229–230 Market, with [“The Eureka Drug Company”](../../sources/dakota/eureka-1887-1937.md#the-eureka-drug-company), p. 278. The address is by elimination. See [the reasoning](../topics/eureka-banks-1887-1937.md#next-door-to-an-isaak).
+
+[^closedbank]: Sanborn map, [February 1904](https://www.loc.gov/item/sanborn08230_003/), 229 Market, “Off.” See [the bank’s history](../topics/eureka-banks-1887-1937.md#bank-of-eureka).
 
 [^first]: *Rand McNally*, [January 1920, p. 1247](https://fraser.stlouisfed.org/files/docs/publications/rmbd/rmbd_192001_07_pennsylvania.pdf#page=132), Eureka rows. *Commercial and Financial Chronicle*, [6 December 1919, p. 2145](https://fraser.stlouisfed.org/files/docs/publications/cfc/cfc_19191206.pdf#page=49), right column, “Charters Issued,” first conversion of a state bank.
 
