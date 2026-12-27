@@ -1,5 +1,6 @@
 * { box-sizing: border-box }
-/* A September afternoon on the prairie. The names are ink on a pale sky. */
+/* An August evening on the prairie. Names are light against the clouds. The
+   panels and controls stay paper and ink. */
 :root {
     color-scheme: light;
     --gold: #84500c;
@@ -18,18 +19,20 @@
     --hover-ink: #57330a;
     --note: #5d4727;
     --scroll: #c2a981;
-    --name: #2a1d11;
-    --name-small: #57452f;
-    --name-glow: 0 0 2px #fffaed, 0 0 5px #fffaed, 0 0 9px #fff6e2;
-    --name-back: radial-gradient(ellipse, #fff9ebe0 18%, #fff9eba8 46%, transparent 72%);
-    --line: #7c4200;
-    --line-small: #7a4c16;
-    --lit: #20150b;
-    --lit-back: #fffaf0f5;
-    --lit-rim: #6b4f2b88;
-    --traced: #0a5443;
-    --head: #fbf1dbe8;
-    --head-glow: 0 0 2px #fdf4e0, 0 0 5px #fdf4e0, 0 0 10px #fdf4e0;
+    --name: #fffaf0;
+    --name-small: #efe5d2;
+    --name-glow: 0 0 2px #1c130b, 0 1px 3px #1c130b, 0 0 7px #1c130b, 0 0 12px #1c130b99;
+    --name-back: radial-gradient(ellipse, #20170e66 10%, #20170e3b 48%, transparent 72%);
+    --line: #ffd484;
+    --line-small: #f5cc8c;
+    --lit: white;
+    --lit-back: #262b2bf0;
+    --lit-rim: #ffe9c066;
+    --traced: #b4ffe5;
+    --heading: #fffaf0;
+    --brand: #ffe2ab;
+    --head: #23272db3;
+    --head-glow: 0 1px 3px #14181d, 0 0 12px #14181dcc;
     --foot: #281a0b99;
     --foot-glow: 0 0 5px #20140a, 0 0 2px #20140a;
     --foot-ink: #fff6e2;
@@ -39,7 +42,7 @@
     --inset: clamp(18px, 3vw, 46px);
     font: 15px/1.5 system-ui, sans-serif;
     color: var(--ink);
-    background: #efe0c0;
+    background: #b5ae9b;
 }
 /* The same hill after dark, with the blue tree */
 :root.night {
@@ -70,6 +73,8 @@
     --lit-back: #112431ee;
     --lit-rim: #add9ef55;
     --traced: #bcffdf;
+    --heading: #fbf3e4;
+    --brand: #f4cb86;
     --head: #060d16c2;
     --head-glow: 0 2px 8px #07101b;
     --foot: #060d16e0;
@@ -154,13 +159,12 @@ header {
     background: linear-gradient(var(--head),transparent);
 }
 .brand { text-shadow: var(--head-glow) }
-.brand a { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--gold); pointer-events: auto }
+.brand a { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--brand); pointer-events: auto }
 .brand a svg { width: 17px }
 h1, h2 { font: normal 36px/1.12 Georgia, 'Times New Roman', serif }
-h1 { margin: 9px 0; letter-spacing: -.035em; font-size: clamp(29px,2.65vw,43px); color: var(--title) }
+h1 { margin: 9px 0; letter-spacing: -.035em; font-size: clamp(29px,2.65vw,43px); color: var(--heading) }
 #count, h3, #panelTitle { text-transform: uppercase; font: 500 11px/1.45 system-ui, sans-serif; letter-spacing: .155em; color: var(--faint) }
-/* By day the count can have leaves behind it. */
-:root:not(.night) #count { color: var(--title); text-shadow: var(--head-glow), 0 0 4px #fdf4e0 }
+:root:not(.night) #count { color: var(--heading) }
 nav, .controls, .legend { display: flex; align-items: center }
 nav, .controls, #panel { pointer-events: auto }
 nav { gap: 10px }
@@ -315,7 +319,7 @@ input::placeholder { color: var(--faint) }
 #count::-webkit-details-marker { display: none }
 #count::after { content: ""; width: 6px; height: 6px; margin-top: -3px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg) }
 #generations[open] #count::after { transform: rotate(225deg); margin-top: 2px }
-#generations[open] summary, summary:hover { color: var(--gold) }
+#generations[open] #count, #count:hover, .brand a:hover { color: var(--brand) }
 .generationPicker {
     position: absolute;
     top: calc(100% + 6px);

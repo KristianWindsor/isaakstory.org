@@ -1,34 +1,53 @@
 import {horizon} from './place.js';
 
+// Rows of the sky picture run evenly in the tangent of the height above the
+// horizon, and its columns from north through east.
+export const top=1.24, bottom=-0.035;
+
 // Light and air shared by the prairie and the tree, so that the wood fades into
-// the same sky it stands against. Colors are display values. `night` is 0 for a
-// September afternoon and 1 for the same hill after dark.
+// the same sky it stands against. Colors are display values. `night` is 0 for
+// the evening and 1 for the same hill after dark.
+//
+// The tree is seen through a long lens, which would leave room for one or two
+// clouds. The sky gets a wider one of its own, set in `wide`: how much wider it
+// is, the bearing at its center in turns, and how far to blur the picture. Both
+// share a horizon, so nothing gives the difference away.
 export const air=`
-    uniform vec3 sun;
-    uniform float night;
-    float above(vec3 way){ return way.y/max(.05,length(way.xz))+${horizon.toFixed(5)}; }
-    vec3 heaven(vec3 way){
-        float e=above(way);
-        float west=max(0.,dot(normalize(way.xz),normalize(sun.xz)));
-        vec3 day=mix(vec3(.965,.899,.772),vec3(.895,.905,.862),smoothstep(-.01,.10,e));
-        day=mix(day,vec3(.735,.835,.875),smoothstep(.05,.40,e));
-        day=mix(day,vec3(.52,.68,.79),smoothstep(.35,1.6,e));
-        day+=pow(west,5.)*vec3(.10,.035,-.075)*(1.-smoothstep(.0,.7,e));
-        vec3 dark=mix(vec3(.085,.165,.225),vec3(.030,.066,.112),smoothstep(-.01,.24,e));
-        dark=mix(dark,vec3(.016,.034,.062),smoothstep(.2,.9,e));
-        dark+=pow(west,3.)*vec3(.22,.115,.05)*exp(-max(e,0.)*13.);
-        return mix(day,dark,night);
+    uniform vec3 sun, wide;
+    uniform float night, cloudy;
+    uniform sampler2D clouds;
+    // Where a direction meets the picture: turns from north, tangent above the horizon.
+    vec2 aloft(vec3 way){
+        vec3 c=mat3(viewMatrix)*way;
+        vec2 s=(c.xy/max(-c.z,.02)+vec2(0.,${horizon.toFixed(5)}))*wide.x;
+        return vec2(wide.y+atan(s.x)*.1591549,s.y/sqrt(1.+s.x*s.x));
     }
-    // Distance washes everything toward the color of the sky just above the horizon.
+    vec3 cloud(vec2 at,float blur){
+        return textureLod(clouds,vec2(at.x,(${top}-clamp(at.y,${bottom},${top-0.004}))/${top-bottom}),blur).rgb;
+    }
+    // Without the picture: gold at the horizon, slate above it.
+    vec3 plain(float e){
+        vec3 day=mix(vec3(.90,.82,.62),vec3(.70,.70,.67),smoothstep(.0,.30,e));
+        return mix(day,vec3(.47,.55,.66),smoothstep(.25,.9,e));
+    }
+    vec3 dusk(float e){
+        vec3 dark=mix(vec3(.085,.165,.225),vec3(.030,.066,.112),smoothstep(-.01,.24,e));
+        return mix(dark,vec3(.016,.034,.062),smoothstep(.2,.9,e));
+    }
+    vec3 skyward(vec2 at,float blur){
+        if (night>.5) return dusk(at.y);
+        return cloudy>.5 ? cloud(at,blur) : plain(at.y);
+    }
+    vec3 heaven(vec3 way){ return skyward(aloft(way),wide.z+1.5); }
+    // Distance washes everything toward the sky just above the horizon there.
     vec3 misted(vec3 color,vec3 from,vec3 to){
-        vec3 way=to-from;
-        float d=length(way);
-        float thick=1.-exp(-pow(max(0.,d-5200.)/27000.,1.15));
-        return mix(color,heaven(normalize(vec3(way.x,-${(horizon*0.85).toFixed(5)}*length(way.xz),way.z))),thick*mix(.80,.88,night));
+        float thick=1.-exp(-max(0.,distance(from,to)-9000.)/300000.);
+        vec2 at=aloft(to-from);
+        return mix(color,skyward(vec2(at.x,.035),5.)*mix(vec3(.93,.95,.97),vec3(1.),night),thick);
     }`;
 
-// The sun's view of the hill is drawn once and kept, since neither the tree nor
-// the stones move. Five taps soften the edge.
+// The sun's view of the hill is drawn once and kept, since the tree doesn't
+// move. Five taps soften the edge.
 export const shade=`
     precision highp sampler2DShadow;
     uniform sampler2DShadow shadows;

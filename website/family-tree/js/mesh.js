@@ -6,6 +6,7 @@ import {barkTexture} from './bark.js';
 import {turn, twigWidth, leafRange} from './layout.js';
 import {air, shade} from './air.js';
 import {prairie} from './prairie.js';
+import {opening} from './place.js';
 
 // Build one indexed surface per material per generation, rather than
 // submitting thousands of separate twig and leaf objects on every orbit.
@@ -307,12 +308,12 @@ export function pacer(thin) {
     };
 }
 
-export function createModel(canvas,surfaces,lightingData,small) {
+export function createModel(canvas,surfaces,lightingData,small,changed) {
     const gl=canvas.getContext('webgl2',{antialias:true,alpha:false});
     if (!gl) return null;
     const renderer=new WebGLRenderer({canvas,context:gl,antialias:true});
-    const camera=new PerspectiveCamera(30,1,100,90000);
-    const scene=new Scene(), wood=new Group(), hill=prairie(renderer,small);
+    const camera=new PerspectiveCamera(30,1,100,800000);
+    const scene=new Scene(), wood=new Group(), hill=prairie(renderer,small,changed);
     const tones=new DataTexture(lightingData,lightingData.length/4,1);
     const uniforms={...hill.uniforms,tones:{value:tones},neon:{value:false},focus:{value:1},
         haze:{value:[1,1]},leafBand:{value:[0,0]},woodBand:{value:[0,0]}};
@@ -339,6 +340,10 @@ export function createModel(canvas,surfaces,lightingData,small) {
             uniforms.night.value=neon ? 1 : 0;
             uniforms.pixel.value=1/(reach*scale*ratio);
             uniforms.focus.value=focus;
+            // About as much sky as a phone held upright would show, at any zoom.
+            const lens=height*0.9;
+            uniforms.wide.value.set(reach*scale/lens,(opening*Math.PI/180-yaw)/turn,
+                Math.max(0,Math.log2(uniforms.clouds.value.columns/turn/(lens*ratio))));
             // Up close, let the far side of the tree recede sooner.
             uniforms.haze.value=[1300-650*near,0.55+0.2*near];
             uniforms.leafBand.value=clear.leaf;

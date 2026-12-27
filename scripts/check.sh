@@ -96,7 +96,7 @@ done
 [[ $home == *'href="/family-tree/"'* ]] || fail "the home page doesn't link to /family-tree/"
 [[ $(curl -fsS "$url/family-tree/") == "$(cat website/family-tree/index.html)" ]] || fail "/family-tree/ isn't served"
 check_redirect family-tree family-tree/
-for file in website/family-tree/{tree.css,js/*.js,data/*.json}; do
+for file in website/family-tree/{tree.css,js/*.js,data/*.json,img/*.webp}; do
     curl --compressed -fsS "$url/${file#website/}" | cmp -s - "$file" || fail "incorrect response for $file"
 done
 

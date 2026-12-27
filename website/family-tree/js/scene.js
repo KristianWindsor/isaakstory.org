@@ -10,10 +10,10 @@ import {allowedView, branchDepth, exposure, familyBranch, frame, illuminate, nea
 import {paintModel} from './paint.js';
 import {nameplates} from './labels.js';
 
-// Lines, pins and guides for the pale sky of day and the dark one after nightfall.
+// Lines, pins and guides for the evening sky and the dark one after nightfall.
 const inks = {
-    day: {main:'#ffc44d', near:'#fff6e0', path:'#a4ffe0', spouse:'#ecccff', edge:'#23170dd9', rim:'#2b1d10', leader:'#5b452b',
-        guide:'#54432f', halo:'#fbf2dfcc', rule:'#6b553c59', active:'#0b5a48', activeRule:'#0b5a4880', gold:halo('#ffcf62'), glow:halo('#fff3cf')},
+    day: {main:'#ffc44d', near:'#fff6e0', path:'#a4ffe0', spouse:'#ecccff', edge:'#23170dd9', rim:'#2b1d10', leader:'#fff1d6',
+        guide:'#fff3dc', halo:'#2a1f14b3', rule:'#fff3dc4d', active:'#a8ffe2', activeRule:'#a8ffe280', gold:halo('#ffcf62'), glow:halo('#fff3cf')},
     night: {main:'#ffce85', near:'#aee5ee', path:'#9fffe0', spouse:'#e1bdfa', edge:'#0a0e18aa', rim:'#081520', leader:'#aee5ee',
         guide:'#96bbd0', halo:'#060d16aa', rule:'#76c9ed3b', active:'#9fffe0', activeRule:'#8affda57', gold:halo('#ffc36b'), glow:halo('#60dafa')}
 };
@@ -33,7 +33,8 @@ export function scene(tree, onSelect, onBranch, onTurn) {
     const surfaces=buildSurfaces(model,tree.generations);
     const sight=sightlines(surfaces);
     const tones=new Uint8Array(4*(tree.branches.length+1));
-    const renderer=createModel(wood,surfaces,tones,matchMedia('(max-width: 700px), (pointer: coarse)').matches) || paintModel(wood,model,tones);
+    const renderer=createModel(wood,surfaces,tones,matchMedia('(max-width: 700px), (pointer: coarse)').matches,()=>request()) ||
+        paintModel(wood,model,tones,()=>request());
     const labels = element.querySelector('#labels');
     const controls = ['.brand','nav','.legend','.controls','#hint','#branchBar'].map(s=>document.querySelector(s));
     const camera = {...initial};

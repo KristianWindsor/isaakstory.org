@@ -1,22 +1,26 @@
 import {clamp, sequence, turn, twigWidth} from './layout.js';
-import {height as ground, horizon, spruces, stones, toward, town} from './place.js';
+import {buildings, height as ground, horizon, landmarks, opening, toward, trees} from './place.js';
+import {bottom, top} from './air.js';
 import {sky} from './sky.js';
 
 // Browsers without WebGL 2 still use the same three-dimensional tree and
 // camera, on a simpler painting of the same hill. Approximate the bark with
 // strips, sorting by depth per limb.
-export function paintModel(canvas,model,tones) {
+export function paintModel(canvas,model,tones,changed) {
     const ctx=canvas.getContext('2d');
     const group=new Map();
     for (const leaf of model.leaves) {
         if (!group.has(leaf.owner)) group.set(leaf.owner,[]);
         group.get(leaf.owner).push(leaf);
     }
-    const graves=stones(), windbreak=spruces(), far=town(), random=sequence(1871);
-    const tufts=Array.from({length:700},()=>{
-        const a=random()*turn, r=160+3600*Math.sqrt(random()), x=Math.cos(a)*r, z=Math.sin(a)*r;
-        return {x,z,y:ground(x,z),size:r>2700 ? 34 : 15,shade:random()};
+    const random=sequence(1871), far=[...trees,...buildings,...landmarks].sort((a,b)=>Math.hypot(b.x,b.z)-Math.hypot(a.x,a.z));
+    const tufts=Array.from({length:900},()=>{
+        const a=random()*turn, r=160+4400*Math.sqrt(random()), x=Math.cos(a)*r, z=Math.sin(a)*r;
+        return {x,z,y:ground(x,z),size:24+14*random(),shade:random()};
     });
+    const clouds=new Image();
+    clouds.onload=changed;
+    clouds.src=new URL('../img/sky-small.webp',import.meta.url);
     let ratio=1, stars;
     // The hill doesn't narrow with the crown on a tall screen.
     const place=(lens,{x,y,z})=>lens.project({x:x/lens.radial,y,z:z/lens.radial});
@@ -27,18 +31,26 @@ export function paintModel(canvas,model,tones) {
             if (!stars) stars=sky(width,height,ratio);
             ctx.drawImage(stars,0,0,width,height);
         } else {
-            const air=ctx.createLinearGradient(0,level,0,level-Math.max(height,1700*lens.scale));
-            for (const [at,color] of [[0,'#f6e5c5'],[0.2,'#e6e7dc'],[0.6,'#c3d6dd'],[1,'#a5c2d1']]) air.addColorStop(at,color);
+            const air=ctx.createLinearGradient(0,level,0,level-height);
+            for (const [at,color] of [[0,'#e6d19e'],[0.3,'#b2b2ab'],[1,'#788ca8']]) air.addColorStop(at,color);
             ctx.fillStyle=air;
             ctx.fillRect(0,0,width,height);
+            // The same wide lens as in the other renderer, a strip at a time.
+            const k=height*0.9, {naturalWidth:w,naturalHeight:h}=clouds, step=Math.ceil(width/90);
+            for (let x=0;x<width && clouds.complete && w;x+=step) {
+                const s=(x+step/2-lens.ox)/k, long=Math.hypot(1,s);
+                const at=((opening/360-lens.yaw/turn+Math.atan(s)/turn)%1+1)%1;
+                const wide=Math.max(1,step/(k*long*long)/turn*w);
+                ctx.drawImage(clouds,Math.min(w-wide,at*w),0,wide,h,x,level-top*long*k,step+0.5,(top-bottom)*long*k);
+            }
         }
         // Follow the swells of the horizon across the view.
         ctx.beginPath();
         ctx.moveTo(0,height);
-        for (let i=0;i<=48;i++) {
-            const x=width*i/48, side=Math.atan((x-lens.ox)/(lens.scale*lens.reach));
+        for (let i=0;i<=90;i++) {
+            const x=width*i/90, side=Math.atan((x-lens.ox)/(lens.scale*lens.reach));
             let top=height;
-            for (const reach of [12000,20000,30000,42000]) {
+            for (const reach of [6000,15000,40000,70000,110000,220000,450000]) {
                 const a=side-lens.yaw, spot={x:Math.sin(a)*reach,z:-Math.cos(a)*reach};
                 top=Math.min(top,place(lens,{...spot,y:ground(spot.x,spot.z)}).y);
             }
@@ -47,24 +59,20 @@ export function paintModel(canvas,model,tones) {
         ctx.lineTo(width,height);
         const field=ctx.createLinearGradient(0,level-20*lens.scale,0,level+620*lens.scale);
         for (const [at,color] of night ? [[0,'#15262f'],[0.3,'#142029'],[1,'#0b141b']] :
-            [[0,'#e8cf9b'],[0.12,'#d9b770'],[0.4,'#c79f58'],[1,'#a67f42']]) field.addColorStop(at,color);
+            [[0,'#a9a35f'],[0.05,'#8d9345'],[0.2,'#a18f42'],[1,'#8a7532']]) field.addColorStop(at,color);
         ctx.fillStyle=field;
         ctx.fill();
         const shown=things=>things.map(t=>({t,p:place(lens,t)})).filter(({p})=>p.range>60 && p.x>-90 && p.x<width+90);
-        for (const {t,p} of shown(far).reverse()) {
+        for (const {t,p} of shown(far)) {
             const k=lens.scale*p.perspective, w=t.w*k, h=t.h*k;
-            ctx.fillStyle=night ? '#101c22' : t.kind==='tree' ? '#a5a274' : t.kind==='house' ? '#ece2cd' : '#cdc3b0';
+            ctx.fillStyle=night ? '#101c22' : t.kind==='tree' ? '#58673a' : '#d9d2c0';
             ctx.beginPath();
-            if (t.kind==='tree') ctx.ellipse(p.x,p.y-h*0.45,w*0.55,h*0.5,0,0,turn);
+            if (t.kind==='tree') ctx.ellipse(p.x,p.y-h*0.5,w*0.55,h*0.5,0,0,turn);
             else if (t.kind==='tower') {
-                ctx.ellipse(p.x,p.y-h*0.86,w*0.5,w*0.43,0,0,turn);
-                ctx.rect(p.x-w*0.12,p.y-h*0.8,w*0.24,h*0.8);
-            } else if (t.kind==='steeple') {
-                ctx.moveTo(p.x,p.y-h);
-                ctx.lineTo(p.x+w*0.24,p.y);
-                ctx.lineTo(p.x-w*0.24,p.y);
+                ctx.ellipse(p.x,p.y-h*0.9,w*0.5,h*0.1,0,0,turn);
+                ctx.rect(p.x-w*0.12,p.y-h*0.85,w*0.24,h*0.85);
             } else {
-                const half=w*(t.kind==='elevator' ? 0.28 : 0.5), eave=h*(t.kind==='elevator' ? 0.8 : 0.6);
+                const eave=t.eave ? t.eave*k : h*0.8, half=w/2*(t.eave ? 1 : 0.8);
                 ctx.moveTo(p.x-half,p.y);
                 ctx.lineTo(p.x-half,p.y-eave);
                 ctx.lineTo(p.x,p.y-h);
@@ -73,83 +81,32 @@ export function paintModel(canvas,model,tones) {
             }
             ctx.fill();
         }
-        // The tree's shadow, lying away from the afternoon sun.
+        // The tree's shadow, lying away from the evening light.
         ctx.beginPath();
         for (let i=0;i<40;i++) {
-            const a=i/40*turn, along=toward(70,1750+1050*Math.cos(a)), across=toward(160,690*Math.sin(a));
+            const a=i/40*turn, along=toward(101,2400+1700*Math.cos(a)), across=toward(191,690*Math.sin(a));
             const spot={x:along.x+across.x,z:along.z+across.z};
             const p=place(lens,{...spot,y:ground(spot.x,spot.z)});
             ctx.lineTo(p.x,p.y);
         }
-        ctx.fillStyle=night ? '#0000' : '#4d361b38';
+        ctx.fillStyle=night ? '#0000' : '#2f331a30';
         ctx.fill();
-        ctx.fillStyle=night ? '#0d1a1c' : '#5b6644';
-        for (const {t,p} of shown(windbreak)) {
-            const k=t.size*lens.scale*p.perspective;
-            ctx.beginPath();
-            ctx.moveTo(p.x,p.y-k);
-            ctx.lineTo(p.x+k*0.23,p.y);
-            ctx.lineTo(p.x-k*0.23,p.y);
-            ctx.fill();
-        }
     }
-    // Grass and markers on one side of the trunk, from the back forward.
+    // Grass on one side of the trunk, from the back forward.
     function yard(lens,width,height,night,front) {
-        const things=[...tufts,...graves].map(t=>({t,p:place(lens,t)}))
+        const things=tufts.map(t=>({t,p:place(lens,t)}))
             .filter(({p})=>(p.depth>170)===front && p.range>60 && p.x>-60 && p.x<width+60 && p.y<height+90)
             .sort((a,b)=>a.p.depth-b.p.depth);
         for (const {t,p} of things) {
             const k=lens.scale*p.perspective;
-            if (!t.kind) {
-                ctx.strokeStyle=night ? '#22343b' : t.shade>0.5 ? '#e0bd78' : '#b18a48';
-                ctx.lineWidth=Math.max(0.7,1.4*k);
-                ctx.beginPath();
-                for (const lean of [-0.5,-0.1,0.35]) {
-                    ctx.moveTo(p.x+lean*9*k,p.y);
-                    ctx.lineTo(p.x+lean*22*k,p.y-t.size*k);
-                }
-                ctx.stroke();
-                continue;
-            }
-            const [w,h]={granite:[38,45],wide:[58,36],marble:[25,54],obelisk:[17,76],slant:[32,18],block:[27,17],flat:[31,4],cross:[5,66]}[t.kind];
-            const pale=t.kind==='marble' || t.kind==='obelisk';
-            const tone=pale ? 74+14*t.shade : t.kind==='cross' ? 40 : 42+26*t.shade;
-            const ink=(more,shine)=>'hsl('+(night ? '205 22% ' : t.hue<0.36 && !pale ? '16 18% ' : t.kind==='cross' ? '20 55% ' : '40 8% ')+(night ? tone*0.2 : tone*shine+more)+'%)';
-            const x=p.x-w*k/2*t.size, y=p.y-h*k*t.size;
-            ctx.fillStyle=night ? '#0003' : '#4d361b45';
-            const cast=place(lens,{x:t.x+toward(70,h*1.9).x,y:t.y,z:t.z+toward(70,h*1.9).z});
+            ctx.strokeStyle=night ? '#22343b' : t.shade>0.6 ? '#d9b35c' : t.shade>0.3 ? '#b08f41' : '#758038';
+            ctx.lineWidth=Math.max(0.7,1.5*k);
             ctx.beginPath();
-            ctx.moveTo(p.x-w*k/2,p.y);
-            ctx.lineTo(p.x+w*k/2,p.y);
-            ctx.lineTo(cast.x+w*k/2,cast.y);
-            ctx.lineTo(cast.x-w*k/2,cast.y);
-            ctx.fill();
-            ctx.fillStyle=ink(0,1);
-            ctx.beginPath();
-            if (t.kind==='cross') {
-                ctx.rect(x,y,w*k,h*k);
-                ctx.rect(p.x-15*k,y+h*k*0.28,30*k,4*k);
-            } else if (t.kind==='obelisk') {
-                ctx.moveTo(p.x,y);
-                ctx.lineTo(x+w*k*0.85,y+h*k*0.13);
-                ctx.lineTo(x+w*k,p.y);
-                ctx.lineTo(x,p.y);
-                ctx.lineTo(x+w*k*0.15,y+h*k*0.13);
-            } else {
-                // Rounded at the top. Browsers old enough to land here lack roundRect.
-                const across=w*k*t.size, bend=Math.min(w,h)*k*t.size*(t.kind==='marble' ? 0.45 : 0.14);
-                ctx.moveTo(x,p.y);
-                ctx.lineTo(x,y+bend);
-                ctx.quadraticCurveTo(x,y,x+bend,y);
-                ctx.lineTo(x+across-bend,y);
-                ctx.quadraticCurveTo(x+across,y,x+across,y+bend);
-                ctx.lineTo(x+across,p.y);
+            for (const lean of [-0.5,-0.1,0.35]) {
+                ctx.moveTo(p.x+lean*9*k,p.y);
+                ctx.lineTo(p.x+lean*22*k,p.y-t.size*k);
             }
-            ctx.fill();
-            if (h>30 && t.kind!=='cross') {
-                ctx.fillStyle=ink(0,0.78);
-                ctx.fillRect(p.x-w*k*0.62,p.y-7*k,w*k*1.24,7*k);
-            }
+            ctx.stroke();
         }
     }
     const light=part=>tones[(part.owner?.slot || 0)*4+1]/127;

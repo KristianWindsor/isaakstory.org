@@ -40,7 +40,7 @@ Selecting a person turns the relevant branch toward the viewer. The camera consi
 
 The [layout](../website/family-tree/js/layout.js) assigns each generation a fixed height and divides the circumference among the five branches. Each gets a minimum span and a share of the remaining angle based on family size. The camera uses perspective, so relatives at the same height can appear higher or lower on screen. The generation guides follow the visible groups. Up close they mark where each level crosses the subject.
 
-The [wood and leaves](../website/family-tree/js/wood.js) share their positions with the family graph. Decorative twigs do not add generations. The [WebGL renderer](../website/family-tree/js/mesh.js) uses the existing Three.js module and [procedural bark](../website/family-tree/js/bark.js). Turning the tree changes illumination. The wood stays opaque. By day, limbs on the far side pale toward the sky behind them. The leaf button switches to nightfall and the blue tree. The [Canvas fallback](../website/family-tree/js/paint.js) uses simpler shading and approximate depth ordering.
+The [wood and leaves](../website/family-tree/js/wood.js) share their positions with the family graph. Decorative twigs do not add generations. The [WebGL renderer](../website/family-tree/js/mesh.js) uses the existing Three.js module and [procedural bark](../website/family-tree/js/bark.js). Turning the tree changes illumination. The wood stays opaque. In evening light, limbs on the far side pale toward the sky behind them. The leaf button switches to nightfall and the blue tree. The [Canvas fallback](../website/family-tree/js/paint.js) uses simpler shading and approximate depth ordering.
 
 The [sight-line test](../website/family-tree/js/sight.js) intersects the camera ray with the model triangles. A marker may sit on its own fork. Intervening branches and foliage block the marker, label and click target. The [view rules](../website/family-tree/js/branches.js) show names on the near side of the current family, dots in the middle distance and neither at the back. Up close they show the people around the subject from any side. The same visibility checks apply after a search.
 
@@ -57,34 +57,35 @@ The [sight-line test](../website/family-tree/js/sight.js) intersects the camera 
 
 ## The place
 
-The tree stands in Zion Lutheran Cemetery outside Eureka, on a clear afternoon in mid-September at about half past five. [place.js](../website/family-tree/js/place.js) holds the landscape as plain numbers, [prairie.js](../website/family-tree/js/prairie.js) draws it and [air.js](../website/family-tree/js/air.js) has the light, sky and haze that the tree shares. The landscape turns with the tree and works from any camera position outside the graves. It loads no pictures or models.
+The tree stands on the hill of Zion Lutheran Cemetery outside Eureka, on an August evening after rain. The highest ground inside the cemetery is under the trunk, at 45.7569° N, 99.6261° W. The [cemetery dossier](../research/dossiers/places/zion-lutheran-cemetery-eureka.md) has the history of the place, a measured plan and the evidence that David and Gottlieb are buried there.
+
+[place.js](../website/family-tree/js/place.js) holds the landscape as plain numbers, [prairie.js](../website/family-tree/js/prairie.js) draws it and [air.js](../website/family-tree/js/air.js) has the sky, light and haze that the tree shares. The landscape turns with the tree and works from any camera position.
 
 | Part | Basis |
 |---|---|
-| Position | An index of the cemetery puts it in Section 2, T126N R73W, [about two-thirds of a mile south of Eureka](https://sdgenweb.atwebpages.com/mcpherson/Cemetery_Photos/zion_lutheran_cemetery.html). [The federal place-name listing](https://topoquest.com/place-detail.php?id=1266942) gives 45.757° N, 99.626° W. The church is a separate place, in town. |
-| Rise and fall of the land | Elevations from the USGS 3D Elevation Program, averaged on ten rings |
-| Lakes, spruce row, 10th Street | USGS aerial imagery, placed by eye |
-| Water tower | Bearing and distance worked out from its [coordinates](https://www.waymarking.com/waymarks/WM937J_Watertower_Eureka_South_Dakota). Its shape is simplified. |
-| Grain elevator | Bearing and distance measured on USGS aerial imagery. Its shape and the smaller one beside it are imagined. |
-| Kinds of marker, gravel lane, sign over the gate | Photographs in the cemetery index. The sign is seen from inside, so its lettering doesn’t show. |
-| Plots of 16½ feet | The size set in 1894, in the [jubilee book](../research/sources/dakota/eureka-1887-1937.md) |
-| Sun | Its position for the date, hour and latitude |
+| Sky, `img/sky.webp` | The site author’s own video, filmed east of town in August 2026. Its frames were joined into one picture of the whole sky and placed by compass, with the sunset in the west. The land, road, trees and car were painted out. The video skips about 50° in the east, which clouds from its southern part fill. Contrast and color were raised. |
+| Shape of the land, `js/land.js` | Within 700 m, ground points from the [USGS lidar survey](https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/SD_CentralNorth_D22/) of 2022. Beyond that, to 15 km, the USGS 3D Elevation Program at 30 m. Heights and distances are true to scale. |
+| Trees and buildings, `js/land.js` | Position, width and height of everything visible from the hill within the twelve lidar tiles around it, about 1.3 km to the west and south, 1.7 km to the east and 2.8 km to the north |
+| Water tower and grain elevator | The same lidar, drawn by hand to the measured size |
+| Fields, roads and lakes, `img/fields.webp` | USGS aerial imagery, unrolled by bearing and distance. The colors were moved from midday toward evening. |
 
-The rest is imagined: the tree itself, the place, shape and color of every stone, the houses, trees and steeple in town, the fields and the weather. No stone has an inscription or stands for a known grave. Distances are shortened and the town is narrower than it would look. The hill falls away on every side, which keeps the horizon below the names. In the survey the ground near the cemetery is almost level. It drops about 10 meters to the lakes in the west and rises a little toward the town.
+The USGS data is in the public domain. The sky belongs to the site author.
 
-That David and Gottlieb lie here comes from the site author’s own visit. The burial index and the newspaper report in the research collection don’t name a cemetery for either of them.
+The rest is imagined: the tree itself, the grass, the colors of the buildings and the exact shape of each tree in town. The ground also falls away by about 6 m in every 100 on all sides, which the real hill doesn’t. That keeps the horizon below the names without hiding or uncovering anything. The light comes from slightly higher than the setting sun, so that the tree’s shadow stays on the hill. The sky is seen through a wider lens than the tree and turns more slowly, which leaves room for whole clouds.
 
-The USGS data is in the public domain. The photographs were only looked at, and nothing was copied from them. Don’t add a real name or a recognizable stone without a photograph that supports it and permission to use it.
+The cemetery’s stones, evergreens and drives are left out, as are masts and poles. Don’t add a real name or a recognizable stone without a photograph that supports it and permission to use it.
+
+To rebuild `js/land.js`, measure from the point above on the UTM grid (zone 14N, 451304 E, 5067232 N). `relief` has 360 bearings on each ring in `radii`, clockwise from north, as signed bytes. Each is the change from the ring inside, in steps of 10 cm, or 40 cm from 1,000 m outward. `trees` holds bearing × 100, distance in meters, width × 10 and height × 10 as 16-bit numbers. `buildings` holds bearing × 100, distance, two sides × 10, angle × 10, eaves × 10 and ridge × 10. In `fields.webp` the columns run from north through east and the rows from 60 m to 15 km by the logarithm of the distance. Strong blue marks water.
 
 To review the landscape, open the page and use the arrows beside the branch name. Each stop faces a fixed direction:
 
 | Branch | Looking | What to check |
 |---|---|---|
-| Karl | north-northeast | Eureka left of the trunk |
-| Johann Michel | east | The gate and 10th Street |
+| Karl | north-northeast | Eureka’s trees, water tower and elevator under the storm |
+| Johann Michel | east | 10th Street and open fields |
 | Ernst | south-southeast | Open prairie |
-| Christian | southwest | Toward the sun, with the stones in shade |
-| Johann | west-northwest | Spruces and lakes |
+| Christian | southwest | Blue sky and lit clouds |
+| Johann | west-northwest | The sunset and the lakes |
 
 The breeze moves only the grass. It starts to fade nine seconds after the last movement. About five seconds later the page stops drawing. Reduced motion leaves the breeze out. A device that can’t keep up loses some of the grass, then all of it.
 

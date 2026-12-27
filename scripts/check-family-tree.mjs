@@ -10,7 +10,7 @@ import {sightlines} from '../website/family-tree/js/sight.js';
 import {specimens} from '../website/family-tree/js/wood.js';
 import {routePoints} from '../website/family-tree/js/trail.js';
 import {nameplates} from '../website/family-tree/js/labels.js';
-import {gate, height, spruces, stones, toward, town} from '../website/family-tree/js/place.js';
+import {buildings, height, landmarks, meter, survey, toward, trees} from '../website/family-tree/js/place.js';
 
 const data = JSON.parse(readFileSync('website/family-tree/data/family.json','utf8'));
 const ids = new Set(data.people.map(p=>p.id));
@@ -193,11 +193,7 @@ for (const radial of [0.57,1,1.16]) {
     const far=front.project({x:0,y:700,z:-500});
     assert.ok(close.perspective>far.perspective && close.y<far.y);
 }
-// The hill. Roots reach the ground however narrow the crown is drawn, and the
-// markers stay clear of them and out of the camera's way.
-const graves=stones();
-assert.ok(graves.length>300 && graves.length<900,graves.length+' markers');
-assert.deepEqual(graves,stones(),'The same hill on every visit');
+// The hill. Roots reach the ground however narrow the crown is drawn.
 const roots=model.wood.filter(p=>!p.owner && !p.trunk && p.points.at(-1).y<100);
 assert.ok(roots.length>4);
 for (const radial of [0.57,1,1.16]) {
@@ -205,30 +201,39 @@ for (const radial of [0.57,1,1.16]) {
     assert.ok(bole.points.some(p=>under(p)<0),'The trunk should start below the grass');
     for (const root of roots) {
         assert.ok(under(root.points.at(-1))<0,'A root ends in the air');
-        for (const p of root.points) assert.ok(under(p)<0 || Math.hypot(p.x,p.z)*radial<430,'A root reaches the graves');
     }
 }
-for (const g of graves) {
-    assert.ok(Math.hypot(g.x,g.z)<distance-900,'A marker stands in front of the camera');
+// The survey: the hill drops to the lakes in the west and Tenth Street runs on
+// a bank along the east side. The camera circles above all of it.
+assert.ok(survey(270,1000)<-8 && survey(270,1000)>-16);
+assert.ok(survey(90,108)-survey(90,96)>0.8,'The road bank is missing');
+for (let bearing=0;bearing<360;bearing+=5) {
+    const {x,z}=toward(bearing,distance);
+    assert.ok(height(x,z)<260,'The hill reaches the camera');
+    for (const r of [1,2,146.9,147,148,999,14600,14999,15000,15001]) {
+        assert.ok(Math.abs(survey(bearing,r)-survey(bearing+359.99,r))<0.2 && Math.abs(survey(bearing,r))<60,'A gap in the survey');
+    }
 }
-for (const {x,z} of [...spruces(),gate]) assert.ok(Math.hypot(x,z)>distance+300,'Too close to the camera');
+assert.ok(trees.length>1000 && buildings.length>100);
+for (const t of [...trees,...buildings,...landmarks]) {
+    assert.ok([t.x,t.y,t.z,t.w,t.h].every(Number.isFinite) && t.h>0 && t.h<45*meter);
+    assert.ok(Math.hypot(t.x,t.z)>distance+300,'Too close to the camera');
+}
 // From every side the horizon lies under the second generation, so the names
 // have the sky behind them.
 for (const radial of [0.57,1]) {
     const view={...viewport,radial};
     for (let yaw=0;yaw<360;yaw+=10) {
         const eye=projection({...initial,yaw:yaw*Math.PI/180},view), fork=eye.project({x:0,y:levelHeight(2),z:0}).y;
-        for (let side=-15;side<=15;side+=5) for (let r=9000;r<50000;r+=1000) {
+        for (let side=-15;side<=15;side+=5) for (let r=9000;r<15000*meter;r*=1.12) {
             const {x,z}=toward(23-yaw+side,r), p=eye.project({x:x/radial,y:height(x,z),z:z/radial});
             assert.ok(p.y>fork+20,'The horizon rises into the crown at '+yaw+'°');
         }
     }
 }
-// Eureka is in the opening view, left of the trunk, with the water tower west
-// of the elevator.
-const skyline=town().map(t=>({kind:t.kind,x:lens.project(t).x}));
-const [tower]=skyline.filter(t=>t.kind==='tower'), [elevator]=skyline.filter(t=>t.kind==='elevator');
-assert.ok(tower.x>0 && tower.x<elevator.x && elevator.x<viewport.cx-60,'The town should show beside the trunk');
+// Eureka is in the opening view, with the water tower west of the elevator.
+const [tower,elevator]=landmarks.map(t=>projection(initial,{cx:720,cy:420,unit:0.6}).project(t).x);
+assert.ok(tower>0 && tower<660 && elevator>tower && elevator<1440,'The town should show in the opening view');
 
 // Only a slow device gives up grass. Slow scrolling draws other frames between
 // the breeze's, which must not count.
