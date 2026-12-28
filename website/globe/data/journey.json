@@ -383,7 +383,7 @@
       "next": "See the whole journey",
       "handoff": {"from": "c210", "to": "c211", "text": "Allegra, the younger daughter of Albert and Eva, was born in 1927."},
       "text": "“I grew up in that apartment over the store,” Allegra wrote. A German woman who had come to town looked after her upstairs and taught her to sew, and Allegra taught the woman English. On Sundays the family drove out to dinner at the [Roesch farm](/history/roesch-family).",
-      "why": ["Where the journey ends", "Karl’s farm was granted by a tsar, Gottlieb’s fields were rented and his homestead was his own. David traded farming for a store. Allegra was the fourth generation of the family to live in Dakota. In 1935, the year she turned eight, her parents bought a store in Cedar Falls, Iowa, and the family left Eureka."],
+      "why": ["Where the journey ends", "Karl’s farm was granted by a tsar, Gottlieb’s fields were rented and his homestead was his own. David traded farming for a store. Allegra was the fourth generation of the family to live in Dakota. In 1935, the year she turned eight, her parents bought [a store in Cedar Falls, Iowa](/history/apparel-art), and the family left Eureka."],
       "figures": ["allegra"],
       "view": [-99.62145, 45.768, 16, 56],
       "records": [
@@ -395,7 +395,7 @@
       "links": [
         ["The store in the 3D town of 1921", "/eureka/#1921/store"],
         ["Allegra on the family tree", "/family-tree/#person/c211"],
-        ["Allegra and Jack McBirney’s biography", "/history/allegra-mcbirney-1927"],
+        ["Allegra’s biography", "/history/allegra-mcbirney-1927"],
         ["Eva’s biography", "/history/eva-roesch-isaak-1900"],
         ["The novel: “The Children’s Hour”", "/novel/chapter19-the-childrens-hour"]
       ]

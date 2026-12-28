@@ -96,7 +96,7 @@ The awning in an old postcard has one more, Isaak’s 5 & 10¢ Store.
 
 Albert built an apartment above the store before he married [Eva Roesch](eva-roesch-isaak-1900.md) in November 1919, and their daughter Allegra grew up there. While her mother worked downstairs, a German immigrant woman looked after her, fed her goat’s milk and homemade bread, and taught her to sew when she was five. Allegra taught her English in return. They chatted, she remembered, “in our funny mixture of languages.”
 
-After the move to [Cedar Falls, Iowa](eva-roesch-isaak-1900.md#cedar-falls-and-santa-barbara), she wrote, “we lived in a real house for the first time—a mile from the store … not on top of it.”[^allegra]
+After the move to [Cedar Falls, Iowa](apparel-art.md), she wrote, “we lived in a real house for the first time—a mile from the store … not on top of it.”[^allegra]
 
 The outside stairway was already there in 1893,[^maps] so the upper floor had its own entrance long before the apartment. Who used it in those years isn’t recorded.
 
