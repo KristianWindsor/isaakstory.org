@@ -148,8 +148,9 @@ export class Riding {
     if (chosen) this.enter(life, chosen);
   }
 
-  enter(life, ride) {
+  enter(life, ride, directions = null) {
     const c = this.c;
+    this.directions = directions;
     this.life = life;
     this.chosen = ride;
     this.stopFollowing();
@@ -365,7 +366,7 @@ export class Riding {
       }
     }
     else if (this.time - this.quietHit < 1.5) put('ride-message', 'The building has filed a complaint.');
-    else if (this.time > 5) put('ride-message', '');
+    else if (this.time > 5) put('ride-message', this.directions?.(m) || '');
     put('street', road ? (this.life.survey.year < 1913 && road.older) || road.name || 'Gravel road' : 'Open ground');
     put('speed', String(Math.round(mph(m.speed))));
     put('gear', m.speed < -.1 ? 'Reverse' : Math.abs(m.speed) < .1 ? (m.form?.modern ? 'Park' : m.car ? 'Idle' : 'Whoa') :

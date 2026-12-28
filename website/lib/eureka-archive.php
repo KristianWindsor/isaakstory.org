@@ -6,6 +6,8 @@ function eurekaPlate(string $name): ?string {
         $dir .= 'eureka-sanborn-fire-insurance-maps-1893-1921/';
     } elseif ($name === '2025-sheet-1.jpg') {
         $dir .= 'eureka-aerial-photograph-2025/';
+    } elseif ($name === 'zion-lutheran-cemetery-aerial-2022.jpg') {
+        $dir = __DIR__ . '/../../research/dossiers/places/img/';
     } elseif (in_array($name, ['p393-farmers-unloading-wheat.jpg', 'p393-street-scene-in-the-fall.jpg', 'p425-grain-warehouses.jpg'], true)) {
         $dir .= 'eureka-south-dakota-northwestern-miller-1900/';
     } elseif (in_array($name, ['p26-hardware-interior.jpg', 'p30-wireless-room.jpg', 'p31-main-street.jpg',

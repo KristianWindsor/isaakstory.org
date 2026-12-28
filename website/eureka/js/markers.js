@@ -101,7 +101,7 @@ export class Markers {
     for (const pin of this.pins) {
       pin.el.hidden = true;
       if (!this.visible || c.walking || (c.map && (pin.target.building || pin.target.water)) || count >= (small ? 3 : 5)) continue;
-      if ((target || c.map || c.view.dist < 190) && pin.target !== target) continue;
+      if ((target || (c.map && pin.target.place.id !== 'cemetery') || c.view.dist < 190) && pin.target !== target) continue;
       const a = pin.spot, pos = this.project(a.x, a.z, a.y + a.top);
       if (!pos) continue;
       const x = pos[0] - pin.width / 2, y = pos[1] - 48;

@@ -1,6 +1,7 @@
 // The visitor's own car: the body on its springs, turning wheels, and a cabin to look out of.
 import * as THREE from 'three';
 import { clamp } from '../kit.js';
+import { cemetery, traceRoads } from '../cemetery-plan.js';
 import { mph } from '../motion.js';
 import { corners } from './cars.js';
 import { Shell } from './bodies.js';
@@ -9,6 +10,7 @@ import { bodyMaterial } from './paintwork.js';
 import { shadeMaterial, stance } from './fleet.js';
 
 const M = new THREE.Matrix4(), W = new THREE.Matrix4(), C = new THREE.Color();
+const countryRoads = cemetery(2026).roads;
 
 /** What the riding code needs to know about a car: the room it takes, how it handles and where the driver's eyes are. */
 export function form(s) {
@@ -94,6 +96,8 @@ export class Driver extends THREE.Group {
     g.fillStyle = '#9fb0bf'; g.font = '500 21px "Helvetica Neue", Arial, sans-serif'; g.fillText('86°F', 275, 40); g.fillText('5:20', 275, 178); // when the sun stands where season.js has it
     g.save(); g.beginPath(); g.rect(560, 10, 454, 188); g.clip(); g.fillStyle = '#1b2430'; g.fillRect(560, 10, 454, 188); g.translate(787, 116); g.scale(.17, .17); g.rotate(motion.yaw); g.translate(-motion.x, -motion.z); g.lineCap = 'round';
     for (const s of this.life.streets.list) { g.strokeStyle = s.curb ? '#6f8296' : '#46566a'; g.lineWidth = Math.max(26, s.width * .8); g.beginPath(); s.line.forEach(([x, z], i) => (i ? g.lineTo(x, z) : g.moveTo(x, z))); g.stroke(); }
+    g.strokeStyle = '#96866e'; g.lineWidth = 22;
+    traceRoads(g, countryRoads, () => g.stroke());
     g.restore(); g.fillStyle = '#ff5a4d'; g.beginPath(); g.moveTo(787, 98); g.lineTo(800, 130); g.lineTo(787, 122); g.lineTo(774, 130); g.fill();
     this.screen.needsUpdate = true;
   }

@@ -17,6 +17,8 @@ import { Album, addPhotographers, pickPhoto } from './photographs.js';
 import { Viewfinder, usualLens } from './viewfinder.js';
 import { Tour } from './tour.js';
 import { readAddress } from './address.js';
+import { cemetery, directions } from './cemetery-plan.js';
+import { rides } from './traffic.js';
 
 async function load(name) {
   const r = await fetch('/eureka/data/' + name + '.json');
@@ -48,7 +50,7 @@ async function start() {
   let renderer, ground, season, sun, walls, soil, transition, shown, target, hover, came;
   let request = 0, links = 0;
 
-  const guide = new Guide({ places, sources, controls, townData, select, go, walk, map, chooseYear, close, clearSelection });
+  const guide = new Guide({ places, sources, controls, townData, select, go, walk, map, chooseYear, close, clearSelection, churchRide });
   const markers = new Markers(guide);
   const riding = new Riding(controls, townData.streets, () => { sun.shadow.needsUpdate = true; });
   const finder = new Viewfinder({
@@ -238,8 +240,8 @@ async function start() {
     const size = t.building ? Math.max(...dimensions(t.building._main || t.building.parts[0]), top) : 110;
     const yaw = t.spot.yaw ?? { s: .48, w: -1.4, n: Math.PI - .45, e: 1.16 }[t.building?.faces] ?? -.84;
     const factor = compact() ? 1.55 : 1;
-    if (view && !controls.map) { const { stand, ...from } = view; controls.fly({ ...from, dist: from.dist * factor }, 1.1); return; }
-    const dist = controls.map ? Math.max(225, size * 3) : Math.max(125, size * 2.4, t.spot.yaw == null ? 0 : top * 3.15);
+    if (view && !controls.map) { const { stand, mapSize, ...from } = view; controls.fly({ ...from, dist: from.dist * factor }, 1.1); return; }
+    const dist = controls.map ? (view?.mapSize || Math.max(225, size * 3)) : Math.max(125, size * 2.4, t.spot.yaw == null ? 0 : top * 3.15);
     controls.fly({ x, z, dist: dist * factor, pitch: .51, yaw }, 1.1);
   }
   function select(t, focus) {
@@ -253,14 +255,27 @@ async function start() {
       controls.fly({ x: t.spot.x, z: t.spot.z }, .6);
     }
   }
-  function walk(t) {
+  function churchRide() {
+    const life = shown.life;
+    if (!life?.churchCar) return;
+    const car = rides(life).find(r => r.actor === life.churchCar);
+    if (!car) return;
+    return () => {
+      close();
+      if (controls.map) map(false);
+      controls.stand(car.x, car.z - 14, Math.PI);
+      controls.update(0);
+      riding.enter(life, car, directions);
+    };
+  }
+  function walk(t, stand = t?.spot.view?.stand) {
     if (!renderer) return;
     if (controls.map) map(false);
     close();
     if (controls.walking && !t) { controls.rise(); return; }
     if (!t) { controls.land(); return; }
     const { x, z, top } = t.spot;
-    if (t.spot.view) { const [a, b, yaw] = t.spot.view.stand; controls.walkTo(a, b, yaw, 1.3); return; }
+    if (stand) { const [a, b, yaw, look] = stand; controls.walkTo(a, b, yaw, 1.3, look); return; }
     const angle = t.spot.yaw ?? { s: 0, n: Math.PI, e: Math.PI / 2, w: -Math.PI / 2 }[t.building?.faces] ?? (t.water ? .95 : -.8);
     const dist = Math.max(54, top * 1.75);
     // Seek a clear sight line outside the front, avoiding adjacent buildings.
@@ -315,6 +330,10 @@ async function start() {
     }
     if (i === 'water') return water;
     if (i !== undefined) return guide.forBuilding(guide.survey.buildings[i]);
+    if (!controls.walking && shown.cemetery) {
+      const p = controls.ground(x, y), [a, b, w, d] = shown.cemetery.lawn;
+      if (p && p.x >= a && p.x <= a + w && p.z >= b && p.z <= b + d) return guide.list.find(t => t.place.id === 'cemetery');
+    }
     return null;
   }
   controls.addEventListener('tap', ({ detail: { x, y, type } }) => {
@@ -424,7 +443,7 @@ async function start() {
       throw error;
     }
     if (token !== request) { modern?.dispose(); return; }
-    const previous = shown, place = modern?.place || townData;
+    const previous = shown, place = modern?.place || townData, yard = cemetery(year);
     ready?.();
     const photos = views.filter(v => v.years.includes(year));
     let town, life, masks;
@@ -442,14 +461,14 @@ async function start() {
         previous.life.dispose();
         previous.masks?.main.dispose();
         previous.masks?.aux.dispose();
+        previous.masks?.zion.dispose();
         if (previous.modern) { scene.remove(previous.modern.ground); previous.modern.dispose(); }
       }
       scene.add(town, life);
       ground.visible = !modern;
       if (modern) scene.add(modern.ground);
       else ground.show(masks);
-      riding.streets = place.streets;
-      controls.fence(modern?.edges);
+      riding.streets = place.streets.concat(yard?.roads || []);
       sun.cover(modern?.edges);
       $('coverage').hidden = controls.map || !!modern; // only the old years have hatched ground
       transition = previous && !controls.still && !controls.map && !finder.held ? { from: previous.year, elapsed: 0 } : null;
@@ -462,6 +481,7 @@ async function start() {
       }
       town = { site: new Site(survey.buildings), survey };
     }
+    controls.fence(modern?.edges);
     controls.site = town.site;
     if (controls.walking) {
       controls.stop();
@@ -472,7 +492,7 @@ async function start() {
     clearHover();
     const old = target;
     target = null;
-    shown = { year, town, life, masks, modern };
+    shown = { year, town, life, masks, modern, cemetery: yard };
     finder.town = town;
     guide.photos = photos;
     guide.townData = place;

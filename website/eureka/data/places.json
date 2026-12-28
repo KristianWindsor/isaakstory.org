@@ -77,6 +77,25 @@
       "sources": ["wedding", "gottlieb-obituary", "city-churches", "dossier"]
     },
     {
+      "id": "cemetery", "kind": "family", "pin": "Zion Lutheran Cemetery", "title": "Zion Lutheran Cemetery", "spot": [-1136, 4738], "spots": { "2026": [-1090, 4624] }, "certainty": "documented",
+      "where": "South of town, on the road from Fourth Street", "today": "west of 10th Street, just under a mile south of the church",
+      "always": [1898, 1904, 1913, 1921, 2026],
+      "absent": { "1893": "Zion received its first acre the following spring." },
+      "story": [
+        "John J. Harr gave [Zion Lutheran Church](/history/zion-lutheran-church-eureka) an acre of prairie on March 14, 1894. A family could buy a plot sixteen and a half feet square for $3. The money paid for upkeep.",
+        "The new cemetery needed a road. That December [David Isaak](/family-tree/#person/c207), Christian Wentz and Christian Doering contacted Mayor Charles Pfeffer about getting one. David was buried here in 1917 and his father [Gottlieb](/family-tree/#person/c152) in 1921.",
+        "The directory at the gate lists four Isaak lots in Block 2. Solomon and Marie are in Lot 4. Gottlieb, Louise and their grandson Walter share Lot 5. David and Hanna are in Lot 8. Their children Richard, Anna and Josephine are listed in Lot 17."
+      ],
+      "years": {
+        "1898": "The cemetery is four years old. Follow Fourth Street south from the church, then take the track west and south across the prairie.",
+        "1921": "Gottlieb died in Tripp in January. His family brought his body back to Eureka for burial.",
+        "2026": "Drive south on 10th Street. Turn right at K Avenue, then take the first left onto gravel. The steel gateway spans the middle of three drives on the right."
+      },
+      "model": "The fire maps stop in town. The model places the original acre around the early burials in Block 2. Its boundaries, the approach and the individual stones are estimates.",
+      "modernModel": "The drives and two groups of evergreens follow the 2022 aerial photograph. The family inscriptions and west tree line follow the August 2026 photographs. The directory gives lot numbers. The positions of the stones and white shed are estimates.",
+      "sources": ["zion-directory", "jubilee-book", "david-obituary", "gottlieb-obituary", "zion-cemetery", "zion-photos"]
+    },
+    {
       "id": "stadthalle", "kind": "family", "pin": "Opera House", "pins": { "1893": "City Hall", "1921": "Town Hall", "2026": "Old City Hall" }, "title": "City Hall and the Opera House", "spot": [422, -78], "certainty": "probable",
       "where": "Market Street, at Main", "today": "northeast corner of G Avenue and 7th Street",
       "buildings": { "1893": "market-130-131", "1898": "market-130-131", "1904": "market-130-131", "1913": "market-130-131", "1921": "market-130-131", "2026": "7th-613" },
