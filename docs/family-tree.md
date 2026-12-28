@@ -34,7 +34,9 @@ Zooming in walks toward whatever is under the pointer or fingers. Turning then g
 
 The branch name opens a focused view. Double-click a limb, double-tap a name or use **Descendants** in a profile to isolate a smaller family. Double-tapping a person without descendants opens the nearest parent’s branch. **Browse** lists the whole group by generation, including people on the far side. **Whole tree** returns to the overview. Search still covers all families and leaves focus mode when necessary.
 
-Selecting a person moves in on their [immediate family](#the-immediate-family). **Ancestors** in the panel turns the branch toward the viewer and frames the route from the root. For a spouse the final step is a marriage, so the button carries the partner’s name instead. The [pulse](../website/family-tree/js/trail.js) follows the visible sections twice. Reduced motion skips the pulse, glide and camera animation. When two relatives are on opposite sides of the trunk, use **Turn toward** in the connection panel to change sides. The panel lists every step even when the tree hides part of the route.
+Selecting a person moves in on their [immediate family](#the-immediate-family). **Ancestors** in the panel turns the branch toward the viewer and frames the route from the root. For a spouse the final step is a marriage, so the button carries the partner’s name instead. The [pulse](../website/family-tree/js/trail.js) follows the visible sections twice. Reduced motion skips the pulse, glide and camera animation.
+
+Use **Find connection** to compare two people and **Add person** to include more. Select a numbered name to inspect one line, then **Fit all** to see the group again. The panel lists every step even when the tree hides part of the route. **Copy link** shares the [selected entries](family-connections.md).
 
 ## The immediate family
 

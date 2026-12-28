@@ -1,10 +1,11 @@
 import {readFileSync} from 'node:fs';
 import {strict as assert} from 'node:assert';
 import {familyTree, connection, eldest, household, rootPath, kinship, searchFamily, years} from '../website/family-tree/js/family.js';
+import {connectionHash, describeConnection, evidence, groupConnection, parseConnection} from '../website/family-tree/js/connections.js';
 import {Ray, Vector3} from '../website/eureka/vendor/three-0.188.0.min.js';
 import {distance, initial, layout, levelHeight, projection, reachAt, turn, twigWidth, angleDelta, facing} from '../website/family-tree/js/layout.js';
 import {approach, closest, flight, hub, orbit, place, refocus} from '../website/family-tree/js/camera.js';
-import {allowedView, bearing, branchDepth, exposure, familyBranch, frame} from '../website/family-tree/js/branches.js';
+import {allowedView, bearing, branchDepth, connectionRoute, exposure, familyBranch, frame} from '../website/family-tree/js/branches.js';
 import {buildSurfaces, pacer} from '../website/family-tree/js/mesh.js';
 import {sightlines} from '../website/family-tree/js/sight.js';
 import {specimens} from '../website/family-tree/js/wood.js';
@@ -138,6 +139,88 @@ assert.equal(get('c194s').name,'Gladys Sierwald?','Preserve the unresolved chart
 // The immediate family of everyone, compared with the raw entries.
 const rows=new Map(data.people.map(row=>[row.id,row]));
 const sorted=list=>[...list].sort();
+const compare=(...ids)=>groupConnection(tree,ids.map(get));
+const cross=compare('c211','c60','c338');
+{
+    const hash='#connect/c211,c60,c338';
+    assert.equal(connectionHash(cross.people),hash);
+    assert.equal(connectionHash(cross.people,true),hash+'/chart');
+    assert.deepEqual(parseConnection(tree,hash+'/chart'),{people:cross.people,chart:true});
+    assert.equal(parseConnection(tree,'#person/c207'),null);
+    for (const bad of ['c211','c211,','c211,,c60','c211,c60,c60','c211,c60,c430','c211,c60,unknown/chart',
+        'c211,c60/other','c211,c60,%ZZ','c211,c60,','c211,c60/chart/']) {
+        const invalid=parseConnection(tree,'#connect/'+bad);
+        assert.ok(invalid.error && !invalid.people,bad+' must not produce a partial comparison');
+    }
+    assert.throws(()=>compare('c211','c211'));
+    assert.throws(()=>compare('c211','c60','removed'));
+    assert.deepEqual(sorted(searchFamily(tree.people,'Fred Isaak').filter(p=>p.name==='Fred Isaak').map(p=>p.id)),['c309','c338','c423']);
+    assert.deepEqual(cross.people.map(p=>p.name),['Allegra McBirney','Christian Isaak','Fred Isaak']);
+    assert.deepEqual(cross.lines.map(l=>l.steps.map(s=>s.person.id)),[
+        ['c210','c207','c152','c117','c46'],['c58','c46'],['c336','c319','c297','c46']
+    ]);
+    assert.deepEqual(cross.lines.map(l=>l.limit.from.id),['c117','c58','c297']);
+    assert.ok(cross.traditions && cross.possible && cross.chartOnly && !cross.kinship && !cross.ancestors.length);
+    assert.match(describeConnection(cross).title,/No shared ancestor/);
+    assert.deepEqual(new Set(compare('c338','c211','c60').edges),new Set(cross.edges));
+    const long=compare('c211s','c375s');
+    assert.ok(long.edges.length>=12 && long.possible && !long.kinship);
+    const shared=compare('c211','c222','alice1921');
+    assert.deepEqual(shared.ancestors.map(p=>p.id),['c152','c152s']);
+    assert.equal(shared.couple.kind,'partner');
+    assert.deepEqual(shared.members.get(route('c210','c207')[0].edge),[1,3]);
+    assert.equal(shared.edges.length,new Set(shared.edges).size);
+    for (const group of [cross,long,shared]) {
+        for (const {steps} of group.lines) for (const {from,person,edge,possible} of steps) {
+            const raw=rows.get(from.id);
+            assert.ok(edge.kind==='partner' ? raw.partner===person.id : raw.parents.includes(person.id));
+            assert.equal(edge.status,raw.link);
+            assert.equal(possible,raw.link==='possible');
+        }
+    }
+    for (const [a,b,kind,parents] of [
+        ['c211','alice1921','Siblings',['c210','c210r']],
+        ['c278','c279','Siblings',['c276']],
+        ['c211','c210r','Parent and child',['c210r']],
+        ['c211','c222','First cousins once removed',['c152','c152s']],
+        ['c211','c211s','Spouses',[]],
+        ['c276s','c276t','Connected by marriage',[]],
+        ['c910','albert1912','Parent and child',['c910']],
+        ['c133','jakob1869','',[]],
+        ['c58','c117','',[]]
+    ]) for (const pair of [compare(a,b),compare(b,a)]) {
+        assert.equal(pair.kinship,kind);
+        assert.deepEqual(pair.ancestors.map(p=>p.id),parents);
+    }
+    // A direct disputed parent edge still takes precedence over a detour
+    // via the other parent's marriage, in either order.
+    for (const e of tree.edges) for (const pair of [[e.a,e.b],[e.b,e.a]]) {
+        const g=groupConnection(tree,pair);
+        assert.equal(g.edges.length,1,e.a.id+' to '+e.b.id);
+        assert.equal(g.edges[0],e);
+        if (e.status==='possible') assert.ok(g.possible && !g.ancestors.length && !g.kinship);
+    }
+    assert.deepEqual(compare('c211s','c210r').lines[0].steps.map(s=>s.person.id),['c211','c210r']);
+}
+{
+    // The public data currently has no skipped generation. Also exercise a
+    // marriage shortcut, two unconnected entries and a missing status flag.
+    const test=familyTree({line:['root'],people:[
+        {id:'root',accounts:[{},{}]}, {id:'r',parents:['root']}, {id:'other',parents:['root']},
+        {id:'a',parents:['r']}, {id:'b',parents:['r']}, {id:'x',parents:['a']},
+        {id:'spouse',partner:'x'}, {id:'y',parents:['b','spouse']},
+        {id:'gap',grandparents:['r']}, {id:'maybe',grandparents:['r'],link:'possible'}, {id:'apart'}
+    ]});
+    const pair=(a,b)=>groupConnection(test,[test.byId.get(a),test.byId.get(b)]);
+    assert.equal(connection(test.byId.get('x'),test.byId.get('y')).length,2);
+    assert.equal(pair('x','y').kinship,'First cousins');
+    assert.ok(pair('x','y').edges.every(e=>e.kind==='parent'));
+    assert.equal(pair('gap','r').kinship,'Grandparent and grandchild');
+    assert.match(evidence(pair('maybe','r').edges[0]),/Uncertain.*Parent omitted/);
+    assert.equal(pair('gap','x').kinship,'','An omitted parent can hide siblings');
+    assert.ok(pair('r','other').traditions && !pair('r','other').ancestors.length);
+    assert.ok(!pair('x','apart').connected);
+}
 for (const p of tree.people) {
     const row=rows.get(p.id), parents=row.parents || [], family=household(p);
     const ids=group=>sorted(family[group].map(k=>k.person.id));
@@ -197,6 +280,21 @@ for (const p of tree.people) {
 }
 
 layout(tree);
+{
+    const compared=connectionRoute(tree,cross);
+    assert.equal(compared.numbers.size,3);
+    for (const edge of cross.edges) assert.ok([...compared.limbs.keys()].some(b=>b.edges.includes(edge)));
+    const mother=connectionRoute(tree,compare('c211','c210r'));
+    assert.equal(mother.limbs.size,1);
+    assert.deepEqual(mother.extra[0].points,[get('c210r').pos,get('c211').pos]);
+    const siblings=compare('c211','alice1921');
+    const limbs=[...connectionRoute(tree,siblings).limbs.keys()];
+    for (const e of siblings.edges) assert.ok(limbs.some(b=>b.parent===e.a && b.edges.includes(e)));
+    const shared=compare('c211','c222','alice1921');
+    const line=connectionRoute(tree,shared,shared.lines[0]);
+    assert.ok([...line.limbs.values()].some(b=>b.shared && !b.muted));
+    assert.ok([...line.limbs.values()].some(b=>b.muted));
+}
 const camera = initial;
 const viewport = {cx:640,cy:420,unit:1,radial:1};
 const lens = projection(camera,viewport);

@@ -1,4 +1,6 @@
-import {familyTree, connection, kinship, searchFamily, years} from './family.js';
+import {familyTree, searchFamily, years} from './family.js';
+import {connectionHash, parseConnection, groupConnection, evidence} from './connections.js';
+import {connectionPanel} from './connection-panel.js';
 import {scene} from './scene.js';
 import {familyCard} from './card.js';
 import {relation} from './kin.js';
@@ -7,7 +9,8 @@ import {articleOn, fill, readingLink} from '../../history/links.js';
 const $ = id => document.getElementById(id);
 const panel = $('panel'), content = $('content');
 const compact = matchMedia('(max-width: 700px)');
-let tree, view, first, current, lastGeneration, history = [], rotating = false;
+let tree, view, current, lastGeneration, history = [], rotating = false;
+let group=[];
 let sectionView, sectorView;
 
 function onTurn(sector,scope) {
@@ -64,26 +67,58 @@ function link(text,url) {
     return a;
 }
 
-// Keeps the address on the open person. This file has its own history, so name the browser's.
-function remember(p) {
-    window.history.replaceState(null,'',p ? '#person/'+p.id : location.pathname+location.search);
+// Preserve the existing replace-in-place person links. Completed comparisons
+// get their own browser history entries, independently of the panel's Back.
+function remember(hash) {
+    const push=hash!==location.hash && (hash.startsWith('#connect/') || location.hash.startsWith('#connect/'));
+    const state=hash.startsWith('#connect/') ? null : {group:group.map(p=>p.id),picking:current?.type==='pick'};
+    window.history[push ? 'pushState' : 'replaceState'](state,'',hash || location.pathname+location.search);
 }
-// /family-tree/#person/c207 opens David
 function follow() {
+    const saved=parseConnection(tree,location.hash);
+    if (saved) {
+        history=[];
+        if (saved.error) {
+            select([]);
+            current={type:'invalid'};
+            view.reset();
+            openPanel('Family connection',location.hash);
+            content.append(node('h2','Incomplete connection','person'),node('p',saved.error+' No comparison was made.'),
+                button('Start a new connection',()=>revise([]),'action'));
+        } else {
+            select(saved.people);
+            current={type:'path',...saved};
+            showPath(false,false);
+        }
+        return;
+    }
+    // A profile or a return to exploration may have had a different group,
+    // including no group at all. Keep those IDs out of the person link.
+    const state=window.history.state;
+    if (state?.group) {
+        const previous=state.group.map(id=>tree.byId.get(id));
+        select(previous.every(Boolean) ? previous : []);
+    }
     const [,id] = location.hash.match(/^#person\/([\w-]+)$/) || [];
-    const person = tree.people.find(p=>p.id===id);
+    const person = tree.byId.get(id);
     if (person) navigate({type:'person',p:person});
+    else if (!location.hash && current) {
+        reset();
+        if (state?.picking) addPerson();
+    }
 }
 
-function openPanel(title) {
-    remember();
+function openPanel(title,hash='') {
+    remember(hash);
     $('generations').open = false;
     panel.hidden = false;
     document.body.classList.add('open');
+    panel.dataset.mode=current?.type || '';
     $('panelTitle').textContent = title;
     const last = history.at(-1);
     $('back').hidden = !last;
-    const label = last?.type==='person' ? 'Back to '+last.p.name : last?.type==='tree' ? 'Back to the tree' : 'Back';
+    const label = last?.type==='person' ? 'Back to '+last.p.name : last?.type==='tree' ? 'Back to the tree' :
+        last?.type==='path' ? 'Back to connection' : 'Back';
     $('back').setAttribute('aria-label',label);
     $('back').title = label;
     view.point(null);
@@ -93,10 +128,10 @@ function openPanel(title) {
     view.redraw();
 }
 function close() {
-    remember();
     panel.hidden = true;
     document.body.classList.remove('open');
-    first = current = null;
+    current = null;
+    remember('');
     history = [];
     view.focusOn(null);
     $('scene').focus({preventScroll:true});
@@ -120,12 +155,10 @@ function section(title) {
     content.append(node('h3',title));
 }
 function choose(p) {
-    if (current?.type==='pair' && !first) {
-        navigate({type:'pair',p});
-        return;
-    }
-    if (first) {
-        if (p!==first) showPath(first,p);
+    if (current?.type==='pick') {
+        if (group.includes(p)) {
+            $('pickStatus').textContent=p.name+' is already selected.';
+        } else revise([...group,p],current.onTree);
         return;
     }
     if (current?.type==='person' && current.p===p) {
@@ -137,13 +170,13 @@ function choose(p) {
 // Leaving a panel notes what the tree was showing and from where. Going back
 // brings that view back along with the panel.
 function leave(next) {
-    const spot = {place:view.snapshot(),generation:lastGeneration};
-    if (current) history.push(Object.assign(current,spot));
-    else if (next.type==='person') history.push({type:'tree',...spot});
+    const spot = {place:view.snapshot(),generation:lastGeneration,scroll:content.scrollTop};
+    if (current && current.type!=='invalid') {
+        if (current.type!=='pick' || !next.people) history.push(Object.assign(current,spot));
+    } else if (next.type==='person') history.push({type:'tree',...spot});
     current = next;
 }
 function navigate(next,back=false) {
-    first = null;
     if (back) {
         if (next.type==='tree') close();
         else current = next;
@@ -151,18 +184,61 @@ function navigate(next,back=false) {
         view.restore(next.place);
     } else leave(next);
     if (next.type==='tree') return;
+    if (next.people) select(next.people);
     if (next.type==='person') profile(next.p,next.mode,back);
     else if (next.type==='branch') {
         if (!back && sectionView?.root!==next.p) view.isolate(next.p);
         directory();
     }
-    else if (next.type==='path') showPath(next.a,next.b,true);
-    else search(next.type,next.p,next.query);
+    else if (next.type==='path') showPath(back);
+    else search(next.type,next.query);
 }
-function search(type, from, query='') {
-    first = from;
-    openPanel(from ? 'Choose second person' : type==='pair' ? 'Choose first person' : 'Search family');
-    if (from) content.append(node('p','From '+from.name,'from'));
+
+function select(people) {
+    group=people;
+    $('groupCount').textContent=people.length;
+    $('groupCount').hidden=!people.length;
+    $('compare').setAttribute('aria-label',people.length ? 'Resume connection · '+people.length+' selected' : 'Find connection');
+}
+function revise(people,onTree=false) {
+    navigate({type:people.length>=2 ? 'path' : 'pick',people,onTree});
+}
+function addPerson(onTree=false) {
+    navigate({type:'pick',people:group,onTree});
+}
+function clearGroup() {
+    select([]);
+    reset();
+}
+function search(type,query='') {
+    const picking=type==='pick';
+    openPanel(picking ? group.length ? 'Add a person' : 'Find connection' : 'Search family',
+        picking && group.length>=2 ? connectionHash(group) : '');
+    if (picking) {
+        const status=node('p',group.length ? 'Choose another person by name or on the tree.' :
+            'Choose two or more people. If someone is missing, choose their nearest known ancestor in the public tree.','from');
+        status.id='pickStatus';
+        status.setAttribute('role','status');
+        const choices=node('div',null,'choices');
+        for (const p of group) {
+            const drop=button(p.name+' · '+p.id.toUpperCase()+' ×',()=>revise(group.filter(q=>q!==p),current.onTree));
+            drop.setAttribute('aria-label','Remove '+p.name+' '+p.id);
+            choices.append(drop);
+        }
+        const tools=node('div',null,'pickTools');
+        if (group.length>=2) tools.append(button('View connection',()=>revise(group)));
+        tools.append(button(current.onTree ? 'Search by name' : 'Pick on tree',()=>addPerson(!current.onTree)));
+        if (group.length) tools.append(button('Clear',clearGroup));
+        content.append(choices,status,tools);
+        if (current.onTree) {
+            status.textContent='Select a name or dot on the tree.';
+            showThrough(tree.generations);
+            if (view.snapshot().showing) view.reset();
+            $('scene').focus({preventScroll:true});
+            return;
+        }
+        if (group.length<2 && view.snapshot().showing?.group) view.reset();
+    }
     const field = node('input');
     field.type = 'search';
     field.placeholder = 'Name, year or entry number';
@@ -178,13 +254,18 @@ function search(type, from, query='') {
         current.query = text;
         const featured = [...tree.line,...tree.root.children,
             ...tree.people.filter(p=>p.children.length>=8 && !p.partner)];
-        const matches = (text ? searchFamily(tree.people,text) : [...new Set(featured)]).filter(p=>p!==from);
+        const matches = text ? searchFamily(tree.people,text) : [...new Set(featured)];
         heading.textContent = text ? matches.length+(matches.length===1 ? ' result' : ' results') : 'Start exploring';
         results.replaceChildren();
         let shown = 0;
         function more() {
             for (const p of matches.slice(shown,shown+40)) {
-                results.append(row(p,context(p),()=>choose(p)));
+                const result=row(p,context(p),()=>choose(p));
+                if (picking && group.includes(p)) {
+                    result.disabled=true;
+                    result.prepend(node('small','Already selected'));
+                }
+                results.append(result);
             }
             shown += 40;
             if (matches.length>shown) {
@@ -199,11 +280,14 @@ function search(type, from, query='') {
     field.onkeydown = e=>{
         if (e.key==='Enter' && !e.isComposing) {
             e.preventDefault();
-            results.querySelector('button')?.click();
+            const first=results.querySelector('button');
+            const id=field.value.trim().toLowerCase();
+            if (results.children.length===1 || /\d/.test(id) && tree.byId.has(id)) first?.click();
+            else results.querySelector('button:enabled')?.focus();
         }
         if (e.key==='ArrowDown') {
             e.preventDefault();
-            results.querySelector('button')?.focus();
+            results.querySelector('button:enabled')?.focus();
         }
     };
     field.focus({preventScroll:true});
@@ -232,8 +316,7 @@ function look(mode) {
 
 function profile(p,mode='family',back=false) {
     const following = content.contains(document.activeElement);
-    openPanel('Generation '+p.generation+'  ·  '+p.id.toUpperCase());
-    remember(p);
+    openPanel('Generation '+p.generation+'  ·  '+p.id.toUpperCase(),'#person/'+p.id);
     if (!back) show(p,mode);
     const family = familyCard(p,{mode,onChoose:choose,onMode:look,onPoint:view.point});
     const heading = node('div',null,'profileHeading'), identity = node('div');
@@ -248,7 +331,9 @@ function profile(p,mode='family',back=false) {
         if (!dates && !several && article.dates) identity.append(node('span',article.dates,'lifespan'));
         heading.append(readingLink(article,several));
     });
-    content.append(heading,family);
+    const included=group.includes(p);
+    const action=included ? 'Resume connection' : group.length ? 'Add to connection' : 'Find connection to…';
+    content.append(heading,button(action,()=>revise(included ? group : [...group,p]),'action comparePerson'),family);
     // Someone moving through the family by keyboard stays in the list.
     if (following) (family.querySelector('[aria-current]') || family.querySelector('.views button'))?.focus({preventScroll:true});
     if (p.photo) {
@@ -278,7 +363,6 @@ function profile(p,mode='family',back=false) {
     }
     if (p.mark) content.append(node('p','The chart marks generation '+p.mark+'. Following the connecting lines gives generation '+p.generation+'.','note'));
     if (p.portrait) content.append(link('See the family photographs on NDGenWeb',p.portrait));
-    content.append(button('Find connection to…',()=>navigate({type:'pair',p}),'action'));
     for (const [role,title] of [['Parent',p.link==='possible' ? 'Possible parents' : 'Parents'],['Partner','Spouses'],['Child','Children'],
         ['Grandparent','Grandparents · parent omitted'],['Grandchild','Grandchildren · parent omitted']]) {
         const relatives = p.edges.filter(s=>s.role===role);
@@ -298,56 +382,43 @@ function profile(p,mode='family',back=false) {
     }
 }
 
-function evidence(edge) {
-    if (edge.kind==='gap') return 'Parent omitted';
-    return edge.status==='possible' ? 'Uncertain' : edge.status==='record' ? 'Record supported' : 'Family chart';
-}
-function showPath(a,b,revisit=false) {
-    if (!revisit) leave({type:'path',a,b});
-    first = null;
-    openPanel('Family connection');
-    const steps = connection(a,b);
-    const highest = Math.max(a.generation,b.generation,...(steps || []).map(s=>s.person.generation));
-    if (!revisit && highest>lastGeneration) showThrough(highest);
-    content.append(node('h2',a.name+' → '+b.name,'person'));
-    if (!steps) {
-        content.append(node('p','No route between these people has been established.','note'));
-        if (!revisit) view.trace([a,b],[]);
-    } else {
-        const people=[a,...steps.map(s=>s.person)];
-        const edges=steps.map(s=>s.edge);
-        if (current.turned) people.reverse();
-        if (!revisit) view.trace(people,edges);
-        if (a.branch!==b.branch && a!==tree.root && b!==tree.root) {
-            const toward=()=>'Turn toward '+people.at(-1).name;
-            const flip=button(toward(),()=>{
-                people.reverse();
-                current.turned=!current.turned;
-                view.trace(people,edges);
-                flip.textContent=toward();
-            },'branchAction');
-            content.append(flip);
+function showPath(back,animate=true) {
+    const result=current.result ||= groupConnection(tree,group);
+    openPanel('Family connection',connectionHash(group,current.chart));
+    function render() {
+        content.replaceChildren(connectionPanel(result,{
+            chart:current.chart,line:current.line,inspect,profile:choose,point:view.point,
+            remove:p=>revise(group.filter(q=>q!==p)),add:()=>addPerson(),clear:clearGroup
+        }));
+    }
+    function inspect(line) {
+        current.line=line;
+        view.point(null);
+        view.trace(result,line);
+        render();
+        const section=content.querySelector('.inspected');
+        if (section) {
+            section.querySelector('button').focus({preventScroll:true});
+            section.scrollIntoView({block:'start'});
+        } else {
+            content.scrollTop=0;
+            content.querySelector('.pick').focus({preventScroll:true});
         }
-        const disputed = steps.some(s=>s.edge.status==='possible');
-        const chart = steps.some(s=>!s.edge.status);
-        content.append(node('h3',(disputed ? 'Possible · ' : '') + kinship(steps)));
-        content.append(node('p',disputed ? 'A possible route only. Dashed links are uncertain.' :
-            chart ? 'This route includes relationships reported on the family chart.' :
-            'Records support every step on this route.',disputed ? 'note' : ''));
     }
-    content.append(row(a,years(a) || 'Starting person',()=>choose(a)));
-    for (const {person,edge,role} of steps || []) {
-        const direction = role==='Partner' ? 'Spouse' : role;
-        const previous = edge.a===person ? edge.b : edge.a;
-        content.append(row(person,direction+' of '+previous.name+' · '+evidence(edge),()=>choose(person),edge.status==='possible' ? 'possible' : ''));
+    render();
+    if (back) {
+        content.scrollTop=current.scroll;
+    } else {
+        content.querySelector('h2').focus({preventScroll:true});
+        const highest=Math.max(...result.nodes.map(p=>p.generation));
+        if (highest>lastGeneration) showThrough(highest);
+        view.trace(result,null,animate);
     }
-    if (!steps) content.append(row(b,context(b),()=>choose(b)));
-    content.append(button('New connection',()=>navigate({type:'pair'}),'action'));
 }
 
 function guide() {
     history = [];
-    first = current = null;
+    current = null;
     openPanel('About this tree');
     content.append(node('h2','Explore a family','person'),
         node('p','Spin the tree sideways or use the arrows beside the branch name. Names appear as their branches turn toward you. Pale dots mark relatives coming into view.'),
@@ -355,10 +426,11 @@ function guide() {
         node('p','Start at the roots. Each dot marks a person. Follow a branch upward to the next generation. Select the count under the title to grow the tree one generation at a time.'),
         node('p','Scroll or pinch toward a person or fork to move in among the branches. More names appear as they draw apart. Up close, turning goes around the part you moved to. Zoom out to see the whole tree again.'),
         node('p','Pick a name or dot to move in on that person’s immediate family. The leaves and the rest of the tree fade back, and the color of each name tells parents, siblings, spouse and children apart. The panel lists the same people under the same colors. Choose one to move to their family. With a mouse, point at a name to read the relation and dates, or at someone in the panel to find them in the tree. The back arrow returns to the view you left.'),
-        node('p','In the panel, Ancestors lights the path from Michael Andreas to that person and Descendants sets their branch apart. Use Find connection to trace the path between any two people.'),
+        node('p','In the panel, Ancestors lights the path from Michael Andreas to that person and Descendants sets their branch apart.'),
+        node('p','Use Find connection to select two people, then Add person for each additional line. Choose the closest known ancestor shown for anyone outside the public tree. Pick a numbered name to inspect its line or Fit all to see the group. Copy link shares just the public entries. The numbered connection button resumes your group while you explore.'),
         node('p','Use the leaf button to switch between evening light and a blue tree at nightfall. Drag sideways to turn the tree. Use the turn or pan button to choose what dragging does. Hold Shift for the other mode. Use the arrow keys to move, + and − to zoom and Home to start over. With a name focused by Tab, + moves toward that person.'));
     section('Reading the lines');
-    content.append(node('p','Amber traces Allegra’s branch. Each numbered level represents one generation. Lilac lines join spouses. The highlighted route between two people is mint green.'),
+    content.append(node('p','Amber traces Allegra’s branch. Each numbered level represents one generation. Lilac lines join spouses. Mint lines trace a connection. A thicker stretch belongs to several lines. A double line shows a marriage.'),
         node('p','The lists hold the relatives known from the chart and the records, and may be incomplete. Siblings share at least one recorded parent. A dashed outline, a hollow dot or a question mark means that the relationship is uncertain.'),
         node('p','Dashed lines mark uncertain links. Michael Andreas is a single root in this view. The 1952 chart names Johann Michel as Karl’s father. Another account names Andreas as the younger Michel’s father. Their identities and Karl’s parentage remain open questions.','note'),
         node('p','The chart and its handwritten additions supply the branches. A solid link can still rest on the chart alone. Profiles distinguish these links from those supported by other records. A question mark flags an uncertain reading or date.'),
@@ -422,8 +494,8 @@ try {
     $('status').textContent = 'The tree could not load. Reload the page to try again.';
     throw error;
 }
-$('search').onclick = ()=>navigate({type:'search'});
-$('compare').onclick = ()=>navigate({type:'pair'});
+$('search').onclick = ()=>current?.type==='pick' ? addPerson() : navigate({type:'search'});
+$('compare').onclick = ()=>revise(group);
 $('back').onclick = ()=>navigate(history.pop(),true);
 $('close').onclick = close;
 $('guide').onclick = guide;
