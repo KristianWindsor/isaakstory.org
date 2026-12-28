@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#efe7d6">
+    <title>From Prussia to Dakota: the Isaak Family’s Journey | IsaakStory.org</title>
+    <meta name="description" content="Follow six generations of the Isaak family around a 3D globe, from Prussia and Poland through Bessarabia and across the Atlantic to Eureka, South Dakota.">
+    <link rel="canonical" href="https://isaakstory.org/globe/">
+    <link rel="stylesheet" href="/globe/globe.css">
+    <link rel="preload" href="/globe/data/base.json" as="fetch" crossorigin>
+    <script type="module" src="/globe/js/main.js"></script>
+</head>
+<body class="loading">
+    <header>
+        <a href="/">IsaakStory.org</a>
+        <h1>From Prussia to Dakota</h1>
+    </header>
+    <nav aria-label="Ways to explore">
+        <button type="button" id="to-journey" aria-controls="panel" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="6" r="2.5"/><path d="M7.5 18H17a3 3 0 0 0 0-6H7a3 3 0 0 1 0-6h9.5"/></svg>
+            Journey
+        </button>
+        <button type="button" id="to-people" aria-controls="panel" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 20v-1a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v1M16 4a4 4 0 0 1 0 8m2 2a5 5 0 0 1 4 5v1"/></svg>
+            People
+        </button>
+        <button type="button" id="to-places" aria-controls="panel" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            Places
+        </button>
+        <button type="button" id="to-years" aria-controls="panel strip" aria-expanded="false">
+            <span id="map-year" title="Map year" hidden></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M7.5 3v4m9-4v4M3 10h18M7 14h2m3 0h5M7 17h6"/></svg>
+            Years
+        </button>
+    </nav>
+    <main>
+        <div id="stage">
+            <canvas id="globe" tabindex="0" role="application" aria-label="Globe. Arrow keys turn it, plus and minus zoom. Choose Places for a list of locations."></canvas>
+            <div id="labels"></div>
+            <p id="chip" hidden></p>
+            <div id="zoom" role="group" aria-label="Globe controls">
+                <button type="button" id="closer" aria-label="Zoom in" title="Zoom in">+</button>
+                <button type="button" id="farther" aria-label="Zoom out" title="Zoom out">−</button>
+                <button type="button" id="reset" aria-label="Reset globe view" title="Reset globe view">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M2.5 12h19"/></svg>
+                </button>
+            </div>
+            <ul id="key" aria-label="How sure the routes are">
+                <li class="known">Known</li>
+                <li class="plausible">Plausible</li>
+                <li class="unknown">Unknown</li>
+            </ul>
+        </div>
+        <p id="said" role="status"></p>
+        <section id="panel" aria-label="Story">
+            <p id="flat" hidden>This browser can’t draw the globe, but the whole story is here.</p>
+            <div id="bar">
+                <button type="button" id="dismiss" aria-label="Close panel" title="Close panel (Esc)">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+                </button>
+            </div>
+            <div id="page" tabindex="-1">
+                <p id="loading" role="status">Loading the globe…</p>
+                <noscript><p>The globe needs JavaScript. You can still read about the family in <a href="/history/">the encyclopedia</a> and look at <a href="/map-gallery">the map gallery</a>.</p></noscript>
+            </div>
+            <div id="steps" hidden>
+                <button type="button" id="back">Back</button>
+                <span id="count"></span>
+                <button type="button" id="next">Next</button>
+            </div>
+        </section>
+        <section id="strip" aria-label="Six lives, 1750 to 1935">
+            <svg aria-hidden="true"></svg>
+            <input type="range" step="1" aria-label="Year">
+        </section>
+    </main>
+</body>
+</html>

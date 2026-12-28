@@ -34,9 +34,11 @@ places:
 
 Last researched 2026-12-27.
 
-Louise left no letter, no memoir and no quoted sentence. What survives is a trail of parish entries, lists and newspaper lines, most of which name her through a father, a husband or a child. Followed by way of **her own family** instead, they say a good deal. She was very probably the daughter born at Kulm on 25 February 1838 to **Johann Schulz and Christina Winter**, one of at least eleven children.[^birth][^siblings] Between Christmas 1854 and January 1859 she lost a younger sister, very probably an older sister and a brother, and her own second child.[^rosina][^justine][^christoph][^simon] In Bessarabia at least two sisters lived on the next estate.[^souls] In 1878 she crossed the Atlantic with both parents, a brother and very probably three sisters on the same ship.[^mosel]
+Louise left no letter, no memoir and no quoted sentence. What survives is a trail of parish entries, lists and newspaper lines, most of which name her through a father, a husband or a child. Followed by way of **her own family** instead, they say a good deal. She was the daughter born at Kulm on 25 February 1838 to **Johann Schulz and Christina Winter**, one of at least eleven children.[^birth][^siblings] Between Christmas 1854 and January 1859 she lost a younger sister, very probably an older sister and a brother, and her own second child.[^rosina][^justine][^christoph][^simon] In Bessarabia at least two sisters lived on the next estate.[^souls] In 1878 she crossed the Atlantic with both parents, a brother and very probably three sisters on the same ship.[^mosel]
 
-The biggest uncertainty is still her parentage. No record yet read says in so many words that Gottlieb’s wife was the child of Johann and Christina. The ship, the census and the ages point the same way.
+**Her parents are established by the records together.** David’s obituary says he crossed with his parents and *grandparents*. Karl Isaak had died in 1853 and his widow stayed at Kulm. Johann and Christine Schulz, 78 and 73, are the only couple of that age on the *Mosel*’s list, and they have Louise’s maiden name. In 1880 they were living with their son Wilhelm, next to Gottlieb and Louise. Wilhelm’s birth entry names Johann Schulz and Christina Winter, and the same couple’s Louise would have been 40 on the ship, as listed.[^grandparents][^mosel][^census1880][^siblings] No record found so far names Louise as their daughter outright. The [points against](#which-louise) are two other brides of her name and a run of ditto marks in the census.
+
+Of the losses named above, the older sister, Justina Hoffmann, is the least certain match. Her age at death in 1855 is about six months off.[^justine]
 
 **Resume here.** Get the image of Tarutino marriage no. 80, 26 November 1854, church-book p. 591 (828-14/84, image 41). It may name her father and home village. Then ask for the [obituary of a sister or brother](#next-records) that lists surviving siblings.
 
@@ -259,6 +261,7 @@ These are his words, in translation, nine years after her death. They show how h
 
 ## Citations
 
+[^grandparents]: [David Isaak’s obituary](../../sources/dakota/david-isaak-1860-1917-obituary.md), “In the year 1877 he came to America with his parents, grandparents and brothers and sisters.” On Karl’s widow see [her dossier](louise-struempske-isaak-1799.md).
 [^birth]: [Kulm births](../../sources/bessarabia/kulm-parish-records-1824-1885.md#births), Louise Schulz, 25 February 1838, film 1766535, item 2, p. 261. A parallel index gives baptism on 6 March 1838, film 1882648, item 2, p. 66, no. 11.
 [^siblings]: Same table, all rows with father Johann Schulz and mother Christine, Christina or Anna Christine Winter, 1825–46. Simon, 20 August 1846, isn’t in that table. He is in R. Drefs, [*Bessarabian Village Birth Records, 184x*](https://www.odessa3.org/collections/stpete/bess/link/bes184xb.txt), Odessa Digital Library, film 1882638, item 1, p. 28, no. 32.
 [^friederike-winter]: Same table, Friederike Winter, 12 March 1837, film 1766535, item 2, p. 257. Sponsors Johann Schulz, Friederike Winter and Caroline Tiede. She died on 24 March.

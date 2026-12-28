@@ -1,13 +1,16 @@
 // The town of 2026 without a browser: traffic must stay on the asphalt, parked cars must leave room for each other, for the sidewalks and for whoever drives one away, and the cats round the porch must keep moving without walking through walls or into the street.
+import { readFileSync } from 'node:fs';
 import { data, withScripts } from './town-scripts.mjs';
 
 const check = (pass, message) => { if (!pass) throw new Error(message); };
 
 await withScripts(async (load) => {
-  const [{ distanceToEdge, Mesher, seeded }, { Site }, { FRAME, Streets }, { apart, at, crossings, rounds }, { Life }, { MODELS }, { Fleet }, { works }, { clearStart, obstacles, rides }, { Motion }, { tree }, { Cats }, { hurdles }, { HAND }, { Matrix4 }] = await Promise.all(
-    ['kit.js', 'buildings.js', 'modern/streets.js', 'modern/routes.js', 'modern/life.js', 'modern/cars.js', 'modern/fleet.js', 'modern/works.js', 'traffic.js', 'motion.js', 'things.js', 'modern/cats.js', 'modern/household.js', 'modern/looks.js', 'three.js'].map(load));
+  const [{ distanceToEdge, Mesher, seeded }, { Site }, { FRAME, Streets }, { apart, at, crossings, rounds }, { Life }, { MODELS }, { Fleet }, { settled, works }, { clearStart, obstacles, rides }, { Motion }, { tree }, { Cats }, { hurdles }, { HAND, KEPT, SIGNS }, { SEEN }, { Matrix4 }] = await Promise.all(
+    ['kit.js', 'buildings.js', 'modern/streets.js', 'modern/routes.js', 'modern/life.js', 'modern/cars.js', 'modern/fleet.js', 'modern/works.js', 'traffic.js', 'motion.js', 'things.js', 'modern/cats.js', 'modern/household.js', 'modern/looks.js', 'modern/seen.js', 'three.js'].map(load));
 
   const survey = data(2026), streets = new Streets(survey, data('terrain').far), site = new Site(survey.buildings);
+  const known = new Set(survey.buildings.map((b) => b.id)), lost = [HAND, KEPT, SIGNS, SEEN].flatMap(Object.keys).filter((id) => !known.has(id));
+  check(!lost.length, `Drawings for buildings that 2026 doesn’t have: ${lost.join(', ')}`);
   const corners = (q, long, wide) => [[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([a, b]) => [q.x + q.dx * long / 2 * a - q.dz * wide / 2 * b, q.z + q.dz * long / 2 * a + q.dx * wide / 2 * b]);
   const inPicture = (x, z) => Math.min(x - FRAME.x, FRAME.x + FRAME.w - x, z - FRAME.z, FRAME.z + FRAME.d - z) > 30;
   const onRoad = (x, z) => (inPicture(x, z) ? streets.edge(x, z) : Math.min(...survey.streets.filter((s) => s.highway).map((s) => distanceToEdge(s.line, x, z, false) - s.width / 2)));
@@ -43,8 +46,8 @@ await withScripts(async (load) => {
   }
 
   const trees = survey.trees.map((t) => Life.prototype.root.call({ streets }, t)).filter(([x, z, tall]) => tall > 14 && !site.at(x, z));
-  const { things } = works(new Mesher(), survey, () => 0, null, streets), stays = ['pier'];
-  check(things.length === survey.features.filter((f) => !stays.includes(f.type)).length, 'A tank, pole or tower that no car would notice');
+  const { things } = works(new Mesher(), survey, () => 0, null, streets), stays = ['pier', 'retaining_wall', 'steps'];
+  check(things.length === settled(survey, streets).filter((f) => !stays.includes(f.type)).length, 'A tank, pole or tower that no car would notice');
   check(things.every((q) => q.mass > 0 && q.half > 0 && q.tall > 0 && q.range.count > 0 && q.range.indices > 0 && [q.x, q.z, q.dx, q.dz, ...q.boxes.flat()].every(Number.isFinite)), 'A tank, pole or tower without a body');
   check(things.find((q) => q.feet)?.feet.length === survey.features.find((f) => f.legs).legs.length + 1, 'A leg of the water tower that no car would notice');
   const fixtures = [...things, ...trees.map(([x, z, tall, r]) => tree(x, z, .6, tall, r * 1.4))];
@@ -101,6 +104,15 @@ await withScripts(async (load) => {
     }
     for (const [where, least] of [['lap', .7], ['rail', 1.5], ['porch', 1.5], ['walk', 1.2], ['lawn', 1]]) check(seen[where] > least, `Only ${(seen[where] || 0).toFixed(1)} cats on average (${where})`);
     check(Math.min(...walked) > 100, 'A cat that hardly moves');
+  }
+  // links to the town of 2020, which this one replaced, and to the other surveys and their photographs
+  const { readAddress } = await load('address.js'), years = data('surveys').surveys.map((s) => s.year);
+  const old = readFileSync(new URL('old-urls.txt', import.meta.url), 'utf8').matchAll(/^\/eureka\/(#\S*)\s+\/eureka\/(#\S+)$/gm);
+  for (const [, from, to] of [...old, ['', '#1893/store', '#1893/store'], ['', '#1898/photo/bank', '#1898/photo/bank']]) {
+    const { year, id, photo } = readAddress(from);
+    check([year, id, photo].filter((part) => part !== undefined).join('/') === to.slice(1), `${from} doesn't open ${to}`);
+    const place = id && id !== 'photo' && data('places').places.find((p) => p.id === id);
+    check(years.includes(+year) && (!id || photo || place?.buildings?.[year] || place?.always?.includes(+year)), `There is nothing to open at ${to}`);
   }
   console.log(`Checked ${miles.toFixed(1)} miles of traffic, ${stops} stops and ${counts.join(' + ')} parked cars in the town of 2026, and 40 minutes of its cats.`);
 });

@@ -45,7 +45,7 @@ function plan(b, measured) {
   const table = node('dl');
   const row = (term, value) => table.append(node('dt', term), node('dd', value));
   const main = b._main || b.parts[0];
-  const [w, d] = dimensions(main);
+  const [w, d] = dimensions({ poly: main.traced || main.poly }); // as this survey draws it
   if (measured) {
     const shape = { flat: 'Flat', shed: 'Slopes one way', gable: 'Gabled', hip: 'Hipped', arch: 'Arched' }[main.roof_shape];
     const cover = { metal: 'metal', composition: 'asphalt', shingle: 'shingles' }[main.roof];
@@ -198,7 +198,9 @@ export class Guide {
           const when = Object.keys(place.buildings || {}).filter(y => y < 2026).join(', ');
           const site = this.measured && place.today ? titleCase(place.today) : place.where;
           const detail = present ? (building?.address || site) : 'See ' + (when || place.always.join(', '));
-          add(t, t.pin, (place.certainty ? titleCase(place.certainty) + ' · ' : '') + detail);
+          const connection = place.certainty && place.certainty !== 'documented'
+            ? titleCase(place.certainty) + ' family connection · ' : '';
+          add(t, t.pin, connection + detail);
         }
       }
       if (terms.length) {
@@ -304,9 +306,10 @@ export class Guide {
         const [east, south] = b.moved, across = Math.abs(east) > Math.abs(south);
         d.append(note(`Shown about ${Math.round(Math.hypot(east, south))} feet ${across ? (east > 0 ? 'east' : 'west') : (south > 0 ? 'south' : 'north')} of where this survey draws it, to line up with the other surveys.`));
       }
+      if (b.parts.some(part => part.traced)) d.append(note('Drawn in 3D with the outline of another survey, which is within about 4 feet of this one.'));
       if (b.parts.some(part => part.height_from)) {
-        const dates = [...new Set(b.parts.filter(part => part.height_from).map(part => part.height_from[0]))];
-        d.append(note('Some heights in this model come from matching outlines in ' + dates.join(' and ') + '.'));
+        const dates = [...new Set(b.parts.filter(part => part.height_from).map(part => part.height_from[0]))].filter(y => y < 2000);
+        if (dates.length) d.append(note('Some heights in this model come from matching outlines in ' + dates.join(' and ') + '.'));
       }
       if (b.parts.some(part => part.height_photo)) d.append(note('Some wall heights are estimated from a period photograph.'));
       if (b.notes?.length && !place) d.append(note(b.notes.join(' · ')));
@@ -315,14 +318,19 @@ export class Guide {
     d.append(section('Reconstructed details'));
     const look = this.townData.looks[b?.id];
     const jubilee = look?.jubilee?.years.includes(year);
+    const stands = look?.stands?.years.includes(year);
     const fromPhoto = look?.marketFront?.[year] || look?.onPosts?.includes(year);
     if (measured) {
       d.append(note('Paint, doors, windows and signs are imagined unless a record describes them, and so are walls not listed here. The cars and people are imagined too.'));
       if (b) d.append(note('Measurements follow the edge of the roof, a foot or two past the walls.'));
-    } else d.append(note((jubilee && look.jubilee.why) || place?.model || (fromPhoto && look.why) || 'The model estimates paint, roof pitch, most doors and windows, and heights absent from the survey. The trees, the traffic and most of the people are illustrative.'));
+    } else d.append(note(((jubilee || stands) && (look.jubilee || look).why) || place?.model || (fromPhoto && look.why) || 'The model estimates paint, roof pitch, most doors and windows, and heights absent from the survey. The trees, the traffic and most of the people are illustrative.'));
+    const alike = b && !measured && !jubilee && !stands && !fromPhoto && !b.line?.special && Object.keys(b.line?.ids || {}).filter(y => y < 2000);
+    if (alike?.length > 1) d.append(note('The maps of ' + alike.slice(0, -1).join(', ') + ' and ' + alike.at(-1) + ' seem to show one building here, so the model paints it alike in each.'));
+    const kept = alike && [b.line?.roof && 'roof shape', b.parts.some(part => part.height_from?.[0] > 2000) && 'height', b.line?.paint && 'color'].filter(Boolean);
+    if (kept?.length) d.append(note('The model takes its ' + (kept.length > 2 ? kept[0] + ', ' + kept[1] : kept[0]) + (kept.length > 1 ? ' and ' + kept.at(-1) : '') + ' from the house of 2026, which may be the same one.'));
     if (b && !measured) d.append(note('Measurements span the main section, including projections. Map numbers were assigned by the surveyor. The outlines alone cannot establish who lived here or when a building went up.'));
     if (measured) this.sourcesFor([...this.records(b || water), ...(place?.sources || [])]);
-    else this.sourcesFor([...(place?.sources || []), ...(jubilee ? ['jubilee'] : []), ...(fromPhoto ? ['photo-notes'] : []), 'maps', 'plats'], sheet);
+    else this.sourcesFor([...(place?.sources || []), ...(jubilee ? ['jubilee'] : []), ...(fromPhoto ? ['photo-notes'] : []), ...(stands ? ['dossier'] : []), 'maps', 'plats'], sheet);
     const actions = $('actions');
     actions.hidden = false;
     actions.append(button(this.controls.map ? 'See in 3D' : 'See on map', () => this.map(!this.controls.map)),
@@ -371,7 +379,7 @@ export class Guide {
       p('The map view joins the original sheets and insets facing north. Small gaps and offsets remain. Sheet 1 of 1921 includes June 1939 corrections pasted on in 1946.'),
       section('What the records tell us'),
       p('Sanborn surveyors recorded fire risks. Their maps give outlines, storeys, materials and some heights. A circle on a roof can mean slate or tin. County plats set the street grid. Main Street is 100 feet wide, Second Street 66.'),
-      p('Dark labels mark family connections. Deeds can establish ownership. Identifying a home also takes census and family evidence. A question mark means the connection is uncertain.'),
+      p('Dark labels mark places connected with the Isaaks. Open a place to see the family connection and what stood there in the selected year.'),
       p('The town of 2026 was measured from the air. A federal laser survey of April 2022 gives the outlines, heights and roof shapes of the buildings, the trees and the ground. An aerial photograph taken on July 14, 2025 gives the pavement, its painted lines and most of the colors. Satellite pictures and the city council’s minutes show what changed up to December 2026. Business names come from the city’s website and other records.'),
       note('To share a place or building, open its panel and copy the address from your browser. The link includes the survey year.'),
       p('The older years use modern, smoothed terrain from USGS elevation data via Terrain Tiles. Their crop patterns, trees, weather, people and traffic are imagined. Most of their paint, windows and roof shapes are estimates. In 2026 the people, the cars and most walls, paint, doors, windows and signs are imagined.'));

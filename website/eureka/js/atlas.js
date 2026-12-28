@@ -84,7 +84,7 @@ export class Atlas {
       g.strokeStyle = '#a53c1d';
       g.fillStyle = '#e79b373b';
       for (const p of b.parts) {
-        path(g, p.poly);
+        path(g, p.traced || p.poly); // as this sheet draws it
         g.fill();
         g.stroke();
       }

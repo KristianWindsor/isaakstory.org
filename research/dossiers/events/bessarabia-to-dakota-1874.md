@@ -113,7 +113,7 @@ Jacob Blum, Christian Quast, Gottlieb Quast, Andreas Quast and Gottfried Funk oc
 
 ## Were the elder Schulzes Louise's parents?
 
-**Probably.** Three records do different work here. The April ship places Wilhelm and Susanne with eight children at 209–218, then Johann, 78, and Christine, 73, at 219–220, then Gottlieb's family beginning at 235. David Isaak's funeral account recalls his parents and grandparents making the crossing together. It calls the year 1877 and leaves the grandparents unnamed. The dated list resolves the year. The 1880 schedule explains how the elders fit into **Wilhelm’s** family.[^april][^david][^arm]
+**Yes, on the combined evidence**, though [no record found so far says so outright](../people/louise-schulz-isaak-1838.md). Three records do different work here. The April ship places Wilhelm and Susanne with eight children at 209–218, then Johann, 78, and Christine, 73, at 219–220, then Gottlieb's family beginning at 235. David Isaak's funeral account recalls his parents and grandparents making the crossing together. It calls the year 1877 and leaves the grandparents unnamed. The dated list resolves the year. The 1880 schedule explains how the elders fit into **Wilhelm’s** family.[^april][^david][^arm]
 
 | Dwelling | Reading across the page break in ED 93 |
 |---|---|
