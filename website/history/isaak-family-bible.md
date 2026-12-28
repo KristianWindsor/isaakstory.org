@@ -23,7 +23,9 @@ Louise died on May 1, 1905. Nearly nine years later Gottlieb wrote an account of
 
 In a letter to the Isaak descendants, Erma and Otto Wenzel identified the book in which Magdalena found the manuscript as the Bible her parents had received at their anniversary celebration. The letter leaves open whether Gottlieb wrote on the pages of the Bible or placed separate sheets inside it.[^letter]
 
-In August 1933 Magdalena gave [the manuscript](gottlieb-isaak-autobiography.md#the-german-copy) to her brother-in-law, [Otto Bruntsch](otto-bruntsch-1874.md), to copy. Magdalena is the last person known to have handled the Bible. Who inherited the book and where it is today are unknown.[^letter]
+In August 1933 Magdalena gave [the manuscript](gottlieb-isaak-autobiography.md#the-german-copy) to her brother-in-law, [Otto Bruntsch](otto-bruntsch-1874.md), to copy. Bruntsch took the manuscript to New Leipzig, North Dakota. The Wenzels did not say whether he took the Bible with him.[^letter]
+
+Magdalena is the last person known to have handled the Bible. In 1976 her grandson William R. Brown obtained a [copy of Bruntsch’s typescript](gottlieb-isaak-autobiography.md#translation-and-publication) while visiting relatives on the West Coast. The family’s account of that visit says nothing about the book. Who inherited it and where it is today remain unknown.[^copy]
 
 ## References
 
@@ -31,4 +33,5 @@ In August 1933 Magdalena gave [the manuscript](gottlieb-isaak-autobiography.md#t
 [^thanks]: Gottlieb Isaak and wife, [“Danksagung”](https://www.loc.gov/resource/sn99062854/1904-12-21/ed-1/?sp=5), *Die Eureka Post*, December 21, 1904, p. 5. · [Transcription](../../research/sources/dakota/newspapers/die-eureka-post-1904-12-21.md#danksagung) · [English translation](../../research/sources/dakota/gottlieb-isaak-golden-wedding-1904.md#acknowledgment)
 [^memoir]: Gottlieb Isaak, [Autobiography](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), March 17, 1914, translated by Otto Wenzel. · [Archived copy](../../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md#eureka-sd-march-17-1914)
 [^ledger]: [Obituary of Gottlieb Isaak](../../research/sources/dakota/gottlieb-isaak-1834-1921-obituary.md), *Tripp Ledger*, January 27, 1921.
+[^copy]: [Erma and Otto Wenzel’s letter, final paragraph, and Otto Wenzel’s translator’s note](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm). · [Archived copy](../../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md) · [Research notes](../../research/dossiers/topics/isaak-bible-and-autobiography.md#which-paper-was-copied)
 [^letter]: Erma and Otto Wenzel, [letter to the Isaak descendants](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), preceding the autobiography. · [Archived copy](../../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md) · [Research notes](../../research/dossiers/topics/isaak-bible-and-autobiography.md#the-presentation-and-the-discovery)
