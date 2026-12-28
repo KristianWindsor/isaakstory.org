@@ -99,7 +99,7 @@ await withScripts(async (load) => {
 
     // What still stands: the shape of the roof, the height where no map prints one, and paint that a record or picture of today describes
     const now = l[NOW], roof = {}, paint = {};
-    if (now && !hand && kind === 'dwelling' && now.kind === 'dwelling' && !main(l[1921]).wall) {
+    if (now && !hand && kind === 'dwelling' && now.kind === 'dwelling' && !main(l[1921]).wall && !all.some((b) => /stucco/.test(b.notes))) {
       const { wall, color, trim } = SEEN[now.id]?.hand || HAND[now.id] || {};
       if (color && ['lap', 'wide'].includes(wall)) Object.assign(paint, { paint: hex(color), ...(trim && { trim: hex(trim) }) });
     }

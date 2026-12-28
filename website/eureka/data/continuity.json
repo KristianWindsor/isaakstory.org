@@ -531,7 +531,7 @@
   {"ids":{"1921":"fifth-42","2026":"fifth-42"},"kind":"dwelling","faces":"e","roof":{"shape":"gable","ridge":"ew","pitch":0.59},"drawn":{"1921":{"0":{"height_from":[2026,9.2]}}}},
   {"ids":{"1921":"first-ave-e-300","2026":"first-ave-e-300"},"kind":"dwelling","faces":"n","roof":{"shape":"gable","ridge":"ew","pitch":0.52},"drawn":{"1921":{"0":{"height_from":[2026,11.3]}}}},
   {"ids":{"1921":"first-ave-e-306","2026":"first-ave-e-306"},"kind":"dwelling","faces":"n","roof":{"shape":"gable","ridge":"ns","pitch":0.76},"drawn":{"1921":{"0":{"height_from":[2026,14.4]}}}},
-  {"ids":{"1921":"fourth-110","2026":"fourth-110"},"kind":"dwelling","faces":"e","paint":"#f1e6b3"},
+  {"ids":{"1921":"fourth-110","2026":"fourth-110"},"kind":"dwelling","faces":"e"},
   {"ids":{"1921":"fourth-398","2026":"fourth-398"},"kind":"dwelling","faces":"w","roof":{"shape":"gable","ridge":"ew","pitch":0.78},"drawn":{"1921":{"0":{"height_from":[2026,11.9]}}}},
   {"ids":{"1921":"fourth-399","2026":"fourth-399"},"kind":"dwelling","faces":"w"},
   {"ids":{"1921":"fourth-403","2026":"fourth-403"},"kind":"dwelling","faces":"w","roof":{"shape":"gable","ridge":"ew","pitch":0.73}},
