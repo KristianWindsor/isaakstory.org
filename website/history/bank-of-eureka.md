@@ -17,7 +17,7 @@ The Bank of Eureka was one of the first two banks in [Eureka, South Dakota](eure
 
 Charles Pfeffer came to Eureka in 1887 to sell town lots for the Milwaukee railroad and farm implements on his own account. He soon opened the bank and put his brother-in-law, William Bramaier, in charge of it.[^pfeffer] By 1888 it had $25,000 in capital, more than twice as much as the Exchange Bank, its only competitor.[^directory]
 
-The two men also founded the Eureka Roller Mills in 1888.[^pfeffer] In February 1892 Pfeffer wrote to a millers’ magazine from the bank to report that Eureka was sending a carload of 30,000 pounds of flour to relieve the famine in Russia, the homeland of most of its settlers. Townspeople and farmers gave most of it, and the mill the rest.[^famine]
+The two men also founded [Eureka Roller Mills](eureka-roller-mills.md) in 1888.[^pfeffer] In February 1892 Pfeffer wrote to a millers’ magazine from the bank to report that Eureka was sending a carload of 30,000 pounds of flour to relieve the famine in Russia, the homeland of most of its settlers. Townspeople and farmers gave most of it, and the mill the rest.[^famine]
 
 Bramaier sat in South Dakota’s first state legislature and was twice elected city treasurer. He died in office in 1894.[^bramaier] Pfeffer was mayor from 1892 to 1896 and again from 1898 to 1900.[^mayors]
 

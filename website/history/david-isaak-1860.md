@@ -33,7 +33,7 @@ David’s health was already poor. He complained that farm work was too hard for
 
 ## Storekeeper
 
-David and Mewing went into business in 1890 and built their store at Main and Second two years later. His father, his brother Solomon and his brother-in-law [Adam Sailer](adam-sailer-1864.md) all became partners, but the [store couldn’t support them all](mewing-isaak-hardware.md#the-partners). By 1901 David was the only owner. His children worked for him, and in 1913 he built an addition that doubled the shop’s width.[^store]
+David and Mewing went into business in 1890 and built their store at Main and Second two years later. His father, his brother [Solomon](solomon-isaak-1865.md) and his brother-in-law [Adam Sailer](adam-sailer-1864.md) all became partners, but the [store couldn’t support them all](mewing-isaak-hardware.md#the-partners). By 1901 David was the only owner. His children worked for him, and in 1913 he built an addition that doubled the shop’s width.[^store]
 
 He bought a lot at Third and Pfeffer Streets, a block from the store, for $100 and received the deed in November 1891.[^house] The family’s first house there had two rooms. It was later built into a bigger one.[^sketch] In 1900 the census taker called on a lawyer named Charles N. Herreid two houses before he reached the Isaaks. Herreid became governor of South Dakota the next year.[^census][^herreid]
 
