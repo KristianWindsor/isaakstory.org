@@ -1,7 +1,7 @@
 #!/usr/bin/env -S uv run
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["numpy>=2", "shapely>=2.1", "pyshp>=3"]
+# dependencies = ["numpy>=2", "shapely>=2.1", "pyshp>=3", "pillow", "scipy"]
 # ///
 """Build the globe's local hydrography. See docs/globe.md for the source files.
 
@@ -15,13 +15,15 @@ from urllib.request import urlopen
 
 import numpy as np
 import shapefile
+from PIL import Image, ImageDraw
+from scipy.ndimage import distance_transform_edt
 from shapely import box, clip_by_rect, get_parts, line_merge, unary_union
 from shapely.geometry import shape
 
 DATA = Path(__file__).resolve().parents[1] / 'website/globe/data'
 UNIT = 50000
-# Each window covers a stop and the ground visible on its approach.
-# European watercourses are from Geofabrik; American ones are from USGS.
+# Windows around stops and two larger regions for exploring on either shore.
+# Old World watercourses are from Geofabrik and American ones are from USGS.
 WINDOWS = {
     'budjak': (28.20, 45.48, 31.04, 47.02),
     'spree': (12.66, 51.97, 14.2, 53.05),
@@ -34,14 +36,19 @@ WINDOWS = {
     'james': (-98.53, 42.48, -96.2, 43.91),
     'eureka': (-100.10, 45.32, -99.035, 46.18),
     'knife': (-102.75, 46.45, -100.33, 47.81),
+    'black-sea': (25.18, 39.1, 44.5, 48.6),
+    'california': (-125.4, 31.65, -113.28, 42.83),
 }
 OSM = {
     'spree': ['berlin', 'brandenburg'], 'prut': ['ukraine'],
     'tatras': ['malopolskie', 'slovakia'],
     'budjak': ['ukraine', 'moldova'], 'lodz': ['lodzkie'],
     'weser': ['bremen', 'niedersachsen'], 'solent': ['hampshire'],
+    'black-sea': ['ukraine', 'moldova', 'romania', 'bulgaria', 'turkey', 'georgia',
+                  'south-fed-district', 'crimean-fed-district'],
 }
-COAST = {'budjak', 'weser', 'solent', 'hudson'}
+REGIONAL = {'black-sea', 'california'}
+COAST = REGIONAL | {'budjak', 'weser', 'solent', 'hudson'}
 USGS = {
     6: 'ftype IN (460,558) AND gnis_name IS NOT NULL',
     9: 'FTYPE=460',
@@ -50,6 +57,12 @@ USGS = {
 
 
 def layers(region):
+    if region == 'california':
+        # The smaller-scale NHD has stream order and text-valued feature types.
+        yield region, 4, "FTYPE IN ('StreamRiver','ArtificialPath') AND StreamOrde>=3"
+        yield region, 7, "FTYPE='StreamRiver' AND AREASQKM>=0.25"
+        yield region, 10, "FTYPE IN ('LakePond','Estuary') AND AREASQKM>=0.6"
+        return
     for layer, where in USGS.items():
         if region == 'hudson' and layer == 12:
             # Above the tidal shoreline the lower Hudson is coded as
@@ -60,7 +73,7 @@ def layers(region):
 
 
 def download(folder, region, bounds):
-    """The National Map NHD large-scale flowlines, stream areas and lakes."""
+    """The National Map NHD flowlines, stream areas and lakes."""
     for source, layer, where in layers(region):
         part = 0
         while True:
@@ -69,8 +82,8 @@ def download(folder, region, bounds):
                 query = urlencode(dict(
                     geometry=','.join(map(str, bounds)), geometryType='esriGeometryEnvelope',
                     where=where, inSR=4326, outSR=4326, spatialRel='esriSpatialRelIntersects',
-                    outFields='gnis_name,fcode' if layer == 6 else 'GNIS_NAME,FCODE,AREASQKM',
-                    geometryPrecision=5, maxAllowableOffset=.00011, orderByFields='OBJECTID',
+                    outFields={4: 'GNIS_NAME,StreamOrde,FCODE', 6: 'gnis_name,fcode'}.get(layer, 'GNIS_NAME,FCODE,AREASQKM'),
+                    geometryPrecision=5, maxAllowableOffset=.00055 if region == 'california' else .00011, orderByFields='OBJECTID',
                     resultOffset=2000 * part, resultRecordCount=2000, f='geojson'))
                 url = f'https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/{layer}/query?{query}'
                 with urlopen(url, timeout=120) as response:
@@ -92,7 +105,20 @@ def nhd(folder, region):
                 if not f['geometry']:
                     continue
                 props = f['properties']
-                if layer == 6:
+                if layer == 4:
+                    order = props['StreamOrde']
+                    rank = 2 if order >= 6 else int(order >= 4)
+                elif layer == 10:
+                    name = (props['GNIS_NAME'] or '').strip()
+                    if not name or 'Reservoir' in name or name in {
+                        'Lake Mohave', 'Lake Havasu', 'Lake Almanor', 'Lake Berryessa', 'Trinity Lake',
+                        'Folsom Lake', 'Isabella Lake', 'Lake McClure', 'Lake San Antonio', 'Pine Flat Lake',
+                        'Lake Crowley', 'Lake Nacimiento', 'Black Butte Lake', 'Millerton Lake', 'Lake Sonoma',
+                        'Lake Pillsbury', 'Alamo Lake', 'Salton Sea', 'Lake Shasta', 'Lake Oroville',
+                    }:
+                        continue
+                    rank = -1
+                elif layer == 6:
                     # Named artificial paths carry rivers across their mapped
                     # banks or present-day reservoirs, unlike drainage ditches.
                     name = props['gnis_name']
@@ -119,6 +145,14 @@ def osm(folder, region, bounds):
             with shapefile.Reader(str(folder / name / f'gis_osm_{layer}_free_1.shp')) as src:
                 for sr in src.iterShapeRecords(bbox=bounds):
                     tags = sr.record
+                    if region in REGIONAL:
+                        # Avoid loading every farm pond and intermittent tributary in the basin.
+                        if tags.fclass == 'stream' and not tags.name:
+                            continue
+                        x0, y0, x1, y1 = sr.shape.bbox
+                        # A short segment can still connect two long river reaches.
+                        if tags.fclass == 'stream' and max(x1 - x0, y1 - y0) < .06:
+                            continue
                     key = layer, tags.osm_id
                     if key in seen:
                         continue
@@ -126,7 +160,9 @@ def osm(folder, region, bounds):
                     if tags.fclass in ('water', 'riverbank'):
                         rank = -1
                     elif tags.fclass == 'river':
-                        rank = 2 if tags.name in ('Weser', 'Дністер', 'Когильник', 'Cogâlnic', 'Nistru') else 1
+                        rank = 2 if tags.name in ('Weser', 'Дністер', 'Когильник', 'Cogâlnic', 'Nistru',
+                                                  'Дніпро', 'Дон', 'Кубань', 'Dunărea', 'Дунай', 'Kızılırmak',
+                                                  'Yeşilırmak', 'Sakarya Nehri', 'რიონი') else 1
                     elif tags.fclass == 'stream':
                         rank = 0
                     else:
@@ -160,14 +196,34 @@ def polygons(g):
     return [r for r in rings if len(r) >= 8]
 
 
+def shore_distance(sea, bounds, name):
+    """Match the base map's engraving, with distance to the finer shoreline."""
+    west, south, east, north = bounds
+    width = 2048
+    height = round(width * (north - south) / ((east - west) * np.cos(np.radians((north + south) / 2))))
+    mask = Image.new('L', (width, height))
+    draw = ImageDraw.Draw(mask)
+    for poly in get_parts(sea):
+        for ring, value in [(poly.exterior, 1), *((r, 0) for r in poly.interiors)]:
+            draw.polygon([((x - west) * width / (east - west), (north - y) * height / (north - south))
+                          for x, y in ring.coords], fill=value)
+    km = distance_transform_edt(np.array(mask)) * (north - south) * 111.195 / height
+    pixels = np.round(255 * np.sqrt(np.minimum(km, 800) / 800)).astype(np.uint8)
+    Image.fromarray(pixels).save(DATA / f'sea-{name}.webp', lossless=True, method=6)
+
+
 def build(folder, region, bounds, land):
     area = box(*bounds)
+    broad = region in REGIONAL
     # Only include features that can be distinguished on the map. Keep
     # smaller streams for the final zoom levels and exclude canals and drains.
     shapes = osm(folder, region, bounds) if region in OSM else nhd(folder, region)
     lakes, channels = [], [[], [], []]
     if region in COAST:
-        lakes.append(ocean(land, bounds))
+        sea = ocean(land, bounds)
+        if broad:
+            shore_distance(sea, bounds, region)
+        lakes.append(sea)
     for rank, g in shapes:
         # Some NHD rings self-intersect after coordinate rounding. Repair
         # before clipping or a tiny pond can turn into the whole window.
@@ -175,11 +231,11 @@ def build(folder, region, bounds, land):
         if g.is_empty:
             continue
         if rank < 0:
-            if g.area >= .000006:
+            if g.area >= (.00008 if broad else .000006):
                 lakes.append(g)
         else:
             channels[rank].append(g)
-    water = unary_union(lakes).simplify(.00016)
+    water = unary_union(lakes).simplify(.00065 if broad else .00016)
     assert 0 < water.area < area.area * .8, region
     edge = area.buffer(-.0002)
     banks = [path for line in get_parts(water.boundary & edge)
@@ -199,8 +255,10 @@ def build(folder, region, bounds, land):
         merged = line_merge(unary_union(lines))
         # Draw centerlines only outside the larger areas of open water.
         cut = merged - water
-        paths = [encode(g.simplify(.00025).coords) for g in get_parts(cut)
-                 if g.geom_type == 'LineString' and g.length > (.008 if rank == 0 else .001)]
+        minimum = (.10, .035, .005)[rank] if broad else (.008 if rank == 0 else .001)
+        tolerance = (.00055 if region == 'california' or rank == 2 else .001) if broad else .00025
+        paths = [encode(g.simplify(tolerance).coords) for g in get_parts(cut)
+                 if g.geom_type == 'LineString' and g.length > minimum]
         rivers.append(paths)
     credits = []
     if region in OSM or region in COAST:
@@ -225,5 +283,10 @@ if __name__ == '__main__':
         if args.download_usgs and name not in OSM:
             download(args.folder, name, WINDOWS[name])
         build(args.folder, name, WINDOWS[name], land)
-    entries = [dict(name=name, bounds=bounds, osm=name in OSM or name in COAST) for name, bounds in WINDOWS.items()]
+    entries = []
+    for name, bounds in WINDOWS.items():
+        entry = dict(name=name, bounds=bounds, osm=name in OSM or name in COAST)
+        if name in REGIONAL:
+            entry['regional'] = True
+        entries.append(entry)
     (DATA / 'water.json').write_text('[\n  ' + ',\n  '.join(map(json.dumps, entries)) + '\n]\n')

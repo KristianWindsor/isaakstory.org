@@ -5,8 +5,8 @@
 # ///
 """Build the migration globe's closer relief sheets. See docs/globe.md.
 
-uv run scripts/build-relief.py FOLDER [--download]
-FOLDER caches AWS Terrain Tiles (512-pixel GeoTIFF, Web Mercator).
+uv run scripts/build-relief.py FOLDER [--download] [--wider]
+FOLDER caches AWS Terrain Tiles (GeoTIFF, Web Mercator).
 """
 import argparse
 import json
@@ -55,6 +55,64 @@ SHEETS = {
 }
 
 
+# A wider regional view on either side of the route, including the whole
+# contiguous US, the Mediterranean and the lands around the Black Sea.
+WIDER = {
+    'pacific-northwest': (7, -133, 38, -111, 55),
+    'southwest': (7, -131, 26, -109, 43),
+    'rockies': (7, -118, 30, -97, 49),
+    'northwest-plains': (7, -118, 44, -98, 56),
+    'gulf': (7, -104, 24, -81, 42),
+    'atlantic': (7, -88, 24, -64, 43),
+    'st-lawrence': (7, -101, 42, -78, 55),
+    'new-england': (7, -86, 41, -60, 54),
+    'iberia': (7, -14, 32, 9, 48),
+    'north-sea': (7, -14, 46, 10, 60),
+    'scandinavia': (7, 3, 50, 25, 63),
+    'baltic': (7, 18, 50, 40, 63),
+    'mediterranean': (7, 4, 32, 27, 48),
+    'black-sea': (7, 21, 33, 46, 51),
+    'caspian': (7, 37, 33, 59, 51),
+    'volga': (7, 31, 45, 53, 58),
+    'pacific': (8, -126.5, 35.7, -116.5, 44),
+    'sierra': (8, -123, 30.5, -112, 39),
+    'pontic': (8, 25.3, 37.5, 36.4, 45.4),
+    'caucasus': (8, 33.5, 37.8, 45, 45.6),
+    'azov': (8, 29.5, 41.3, 41.8, 49.4),
+}
+
+
+def grid(prefix, west, south, columns, zoom=9):
+    """Overlap by a quarter sheet so the feathered edges meet at full strength."""
+    dx, dy = (3.60, 2.94) if zoom == 9 else (2.20, 1.76)
+    step = (2.70, 2.18) if zoom == 9 else (1.65, 1.30)
+    for row, cols in enumerate(columns):
+        for i in cols:
+            x, y = west + i * step[0], south + row * step[1]
+            WIDER[f'{prefix}-{row}-{i}'] = (zoom, round(x, 2), round(y, 2), round(x + dx, 2), round(y + dy, 2))
+
+
+# Omit sheets wholly at sea or far outside the outline of California.
+grid('california', -125.45, 31.55, [[1, 2, 3], [1, 2, 3], [0, 1, 2, 3], [0, 1, 2], [0, 1]])
+grid('pontus', 26.15, 39.25, [range(6), range(6), range(6), range(1, 5)])
+
+
+# Smaller sheets cover the entire state and the shore of the Black Sea.
+grid('california-close', -125.1, 31.95, [
+    range(2, 7), range(2, 7), range(1, 7), range(1, 6),
+    range(5), range(4), range(4), range(4),
+], zoom=10)
+grid('pontus-close', 26.55, 40.15, [
+    range(10), [0, 1, 3, 4, 5, 7, 8, 9], [0, 1, 3, 4, 5, 6, 7, 8],
+    range(8), range(1, 8), [6, 7],
+], zoom=10)
+WIDER.update({
+    'yosemite': (11, -120.16, 37.37, -119.04, 38.16),
+    'golden-gate': (11, -122.91, 37.32, -121.77, 38.16),
+    'batumi': (11, 41.12, 41.2, 42.34, 42.1),
+})
+
+
 def mercator(lat):
     return math.degrees(math.asinh(math.tan(math.radians(lat))))
 
@@ -72,7 +130,7 @@ def tiles(z, *area):
             yield Path('geotiff', str(z), str(i), f'{j}.tif'), i * 512 - left, j * 512 - top
 
 
-def download(folder):
+def download(folder, sheets):
     def get(path):
         target = folder / path
         if target.exists():
@@ -82,7 +140,7 @@ def download(folder):
             content = src.read()
         target.write_bytes(content)
 
-    files = {p for sheet in SHEETS.values() for p, _, _ in tiles(*sheet)}
+    files = {p for sheet in sheets.values() for p, _, _ in tiles(*sheet)}
     with ThreadPoolExecutor(4) as pool:
         list(pool.map(get, sorted(files)))
 
@@ -93,8 +151,10 @@ def mosaic(folder, sheet):
     heights = np.empty((h, w), np.float32)
     for path, x, y in tiles(*sheet):
         with Image.open(folder / path) as tile:
-            a = np.asarray(tile)
-            assert a.shape == (512, 512), path
+            # Some GeoTIFFs in Anatolia sample the same tile footprint at
+            # 256 pixels. Normalize onto the mosaic grid before measuring slope.
+            assert tile.size in ((512, 512), (256, 256)), path
+            a = np.asarray(tile if tile.width == 512 else tile.resize((512, 512), Image.Resampling.BILINEAR))
             x0, x1 = max(0, x), min(w, x + 512)
             y0, y1 = max(0, y), min(h, y + 512)
             heights[y0:y1, x0:x1] = a[y0-y:y1-y, x0-x:x1-x]
@@ -126,15 +186,18 @@ def shade(height, sheet):
     return Image.fromarray(np.clip(128 + 86 * light, 0, 255).astype('uint8'))
 
 
-def build(folder):
+def build(folder, sheets):
     entries = []
-    for name, sheet in SHEETS.items():
+    for name, sheet in (SHEETS | WIDER).items():
         z, west, south, east, north = sheet
-        hill = shade(mosaic(folder, sheet), sheet)
         out = DATA / f'relief-{name}.webp'
-        hill.save(out, quality=74, method=5)
-        entries.append(dict(name=name, bounds=[west, south, east, north], width=hill.width, height=hill.height))
-        print(name, hill.size, out.stat().st_size, flush=True)
+        if name in sheets:
+            hill = shade(mosaic(folder, sheet), sheet)
+            quality = (64 if z >= 10 else 66) if name in WIDER else 74
+            hill.save(out, quality=quality, method=5)
+            print(name, hill.size, out.stat().st_size, flush=True)
+        with Image.open(out) as image:
+            entries.append(dict(name=name, bounds=[west, south, east, north], width=image.width, height=image.height))
     (DATA / 'relief.json').write_text('[\n  ' + ',\n  '.join(map(json.dumps, entries)) + '\n]\n')
 
 
@@ -142,7 +205,9 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('folder', type=Path)
     parser.add_argument('--download', action='store_true')
+    parser.add_argument('--wider', action='store_true', help='only rebuild the outer and coastal sheets')
     args = parser.parse_args()
+    sheets = WIDER if args.wider else SHEETS | WIDER
     if args.download:
-        download(args.folder)
-    build(args.folder)
+        download(args.folder, sheets)
+    build(args.folder, sheets)
