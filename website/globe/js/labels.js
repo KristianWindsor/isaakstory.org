@@ -45,8 +45,8 @@ export class Labels {
         this.cities = cities.map(c => ({ ...c, p: vector([c.lon, c.lat]), el: this.add('span', 'station town', '') }));
     }
 
-    update(view, { year, active, routes, homes = [], country, color, quiet }) {
-        const { span } = view.now, { free } = view, taken = [...this.controls], { sizes } = this;
+    update(view, { year, active, routes, clearance, homes = [], country, color, quiet }) {
+        const { span } = view.now, { free } = view, taken = [...this.controls, ...clearance], { sizes } = this;
         const measure = el => { if (!sizes.has(el)) sizes.set(el, [el.offsetWidth, el.offsetHeight]); return sizes.get(el); };
         const write = (el, text) => { if (el.textContent !== text) { el.textContent = text; sizes.delete(el); } };
         const fits = (x, y, w, h, gap = 3) => x >= free.x + gap && x + w <= free.x + free.width - gap && y >= gap && y + h <= free.height - gap

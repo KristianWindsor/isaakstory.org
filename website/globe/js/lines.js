@@ -1,6 +1,6 @@
 // Lines with a constant width on screen. Each piece between two points is one stretched rectangle, and the
 // part of a line beyond the horizon is dropped, because nothing on the globe hides it.
-import * as THREE from '/eureka/vendor/three-0.188.0.min.js';
+import * as THREE from '../../eureka/vendor/three-0.188.0.min.js';
 import { RADIUS } from './geo.js';
 
 /** Shared by every material on the globe */
@@ -114,9 +114,19 @@ export class Band extends THREE.Mesh {
     constructor(points, km, width, color, order) {
         const n = points.length, at = new Float32Array(n * 6), edge = new Float32Array(n * 4), index = [];
         const v = (p) => new THREE.Vector3(...p);
+        // Keep the inside of a bend from folding over. Limit the band's
+        // half-width by the local radius and taper into and out of turns.
+        const half = km.map((d, i) => {
+            const w = width(d / km[n - 1]) / 2;
+            if (!i || i === n - 1) return w;
+            const before = v(points[i]).sub(v(points[i - 1])), after = v(points[i + 1]).sub(v(points[i]));
+            return Math.min(w, .4 * (km[i + 1] - km[i - 1]) / before.angleTo(after));
+        });
+        for (let i = 1; i < n; i++) half[i] = Math.min(half[i], half[i - 1] + .4 * (km[i] - km[i - 1]));
+        for (let i = n - 2; i >= 0; i--) half[i] = Math.min(half[i], half[i + 1] + .4 * (km[i + 1] - km[i]));
         for (let i = 0; i < n; i++) {
             const p = v(points[i]), way = v(points[Math.min(n - 1, i + 1)]).sub(v(points[Math.max(0, i - 1)])).normalize();
-            const across = new THREE.Vector3().crossVectors(p, way).normalize().multiplyScalar(width(km[i] / km[n - 1]) / 2 / RADIUS);
+            const across = new THREE.Vector3().crossVectors(p, way).normalize().multiplyScalar(half[i] / RADIUS);
             at.set([...p.clone().add(across).normalize().toArray(), ...p.clone().sub(across).normalize().toArray()], i * 6);
             edge.set([-1, km[i], 1, km[i]], i * 4);
             if (i) index.push(2 * i - 2, 2 * i - 1, 2 * i, 2 * i - 1, 2 * i + 1, 2 * i);
@@ -127,13 +137,14 @@ export class Band extends THREE.Mesh {
         geometry.setIndex(index);
         super(geometry, new THREE.ShaderMaterial({
             transparent: true, depthTest: false, depthWrite: false, side: THREE.DoubleSide,
-            uniforms: { ...shared, uColor: { value: rgb(color) }, uOpacity: { value: 1 }, uTo: { value: 1e9 } },
+            uniforms: { ...shared, uColor: { value: rgb(color) }, uOpacity: { value: 1 }, uTo: { value: 1e9 }, uFade: { value: 1 } },
             vertexShader: `attribute vec2 edge; varying vec2 vEdge; varying float vUp; uniform vec3 uEye;
                 void main() { vEdge = edge; vUp = dot(position, uEye) - 1.; gl_Position = projectionMatrix * viewMatrix * vec4(position, 1.); }`,
-            fragmentShader: `precision highp float; varying vec2 vEdge; varying float vUp; uniform vec3 uColor; uniform float uOpacity, uTo;
+            fragmentShader: `precision highp float; varying vec2 vEdge; varying float vUp; uniform vec3 uColor; uniform float uOpacity, uTo, uFade;
                 void main() {
                     if (vUp < 0. || vEdge.y > uTo) discard;
-                    gl_FragColor = vec4(uColor, uOpacity * smoothstep(1., .55, abs(vEdge.x)));
+                    float opacity = uOpacity * smoothstep(0., uFade, uTo - vEdge.y);
+                    gl_FragColor = vec4(uColor, opacity * (1. - smoothstep(.55, 1., abs(vEdge.x))));
                 }`,
         }));
         this.frustumCulled = false;
