@@ -45,7 +45,7 @@ function plan(b, measured) {
   const table = node('dl');
   const row = (term, value) => table.append(node('dt', term), node('dd', value));
   const main = b._main || b.parts[0];
-  const [w, d] = dimensions(main);
+  const [w, d] = dimensions({ poly: main.traced || main.poly }); // as this survey draws it
   if (measured) {
     const shape = { flat: 'Flat', shed: 'Slopes one way', gable: 'Gabled', hip: 'Hipped', arch: 'Arched' }[main.roof_shape];
     const cover = { metal: 'metal', composition: 'asphalt', shingle: 'shingles' }[main.roof];
@@ -304,6 +304,7 @@ export class Guide {
         const [east, south] = b.moved, across = Math.abs(east) > Math.abs(south);
         d.append(note(`Shown about ${Math.round(Math.hypot(east, south))} feet ${across ? (east > 0 ? 'east' : 'west') : (south > 0 ? 'south' : 'north')} of where this survey draws it, to line up with the other surveys.`));
       }
+      if (b.parts.some(part => part.traced)) d.append(note('Drawn in 3D with the outline of another survey, which is within about 4 feet of this one.'));
       if (b.parts.some(part => part.height_from)) {
         const dates = [...new Set(b.parts.filter(part => part.height_from).map(part => part.height_from[0]))];
         d.append(note('Some heights in this model come from matching outlines in ' + dates.join(' and ') + '.'));
@@ -320,6 +321,8 @@ export class Guide {
       d.append(note('Paint, doors, windows and signs are imagined unless a record describes them, and so are walls not listed here. The cars and people are imagined too.'));
       if (b) d.append(note('Measurements follow the edge of the roof, a foot or two past the walls.'));
     } else d.append(note((jubilee && look.jubilee.why) || place?.model || (fromPhoto && look.why) || 'The model estimates paint, roof pitch, most doors and windows, and heights absent from the survey. The trees, the traffic and most of the people are illustrative.'));
+    const alike = b && !measured && !jubilee && !fromPhoto && Object.keys(b.line?.ids || {}).filter(y => y < 2000);
+    if (alike?.length > 1) d.append(note('The maps of ' + alike.slice(0, -1).join(', ') + ' and ' + alike.at(-1) + ' seem to show one building here, so the model gives it the same imagined paint, roof and windows in each.'));
     if (b && !measured) d.append(note('Measurements span the main section, including projections. Map numbers were assigned by the surveyor. The outlines alone cannot establish who lived here or when a building went up.'));
     if (measured) this.sourcesFor([...this.records(b || water), ...(place?.sources || [])]);
     else this.sourcesFor([...(place?.sources || []), ...(jubilee ? ['jubilee'] : []), ...(fromPhoto ? ['photo-notes'] : []), 'maps', 'plats'], sheet);

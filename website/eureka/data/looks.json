@@ -48,8 +48,8 @@
       }
     },
     "market-242-b": {
-      "marketFront": { "1921": "creamery" },
-      "why": "The Eureka Creamery Co. picture in the July 1920 Aberdeen feature fits the two-storey creamery on this corner. The cross gables, sign and upper windows follow the picture. The 1913 plan labels a dance hall here."
+      "marketFront": { "1913": "creamery", "1921": "creamery" },
+      "why": "The Eureka Creamery Co. picture in the July 1920 Aberdeen feature fits the two-storey creamery on this corner. The cross gables, sign and upper windows follow the picture. The 1913 plan labels a dance hall here with the same outline, so the model gives it the same building without the sign."
     },
     "market-201": {
       "walk": {
@@ -78,8 +78,8 @@
         "form": "eurekaBank", "viewFrom": 46, "years": [1893, 1898, 1904],
         "why": "The pioneer plat and key in Eureka 1887–1937 (pp. 14–15, B1) put the Bank of Eureka on this corner. We matched the camera of the undated photograph on p. 113, so the angled doorway, windows, dark cornice, lettering and braced pole are measured from it. They make the walls about 16 feet high, where the 1904 map prints 12 and calls the building an office. The paint colors are guesses."
       },
-      "marketFront": { "1921": "cornerBank" },
-      "why": "The 1920 First National Bank photograph shows a long two-storey corner building, a good fit for this bank at Main. The identification and spacing of the windows are estimates."
+      "marketFront": { "1913": "cornerBank", "1921": "cornerBank" },
+      "why": "The 1920 First National Bank photograph shows a long two-storey corner building, a good fit for this bank at Main. The brick bank already stands on the 1913 map, so it looks the same there. The identification and spacing of the windows are estimates."
     },
     "market-113-b": {
       "marketFront": { "1921": "arches" },

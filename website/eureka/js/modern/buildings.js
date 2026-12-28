@@ -2,7 +2,7 @@
 // are imagined from the building's use, except where a record describes the front (looks.js).
 import { Wall, area, bounds, centroid, clamp, clockwise, lerp, rgb, seeded, shade } from '../kit.js';
 import { chimney, spaced } from '../carpentry.js';
-import { Site } from '../buildings.js';
+import { Site, oldPaint } from '../buildings.js';
 import { along, cover, heightAt, offset, planes, profile, slope } from './roofs.js';
 import { BRICKS, DOORS, HAND, HOUSES, KEPT, PAINT, SIGNS, SKIN as S, STEEL, WHITE, draw } from './looks.js';
 import { BRONZE, CEMENT, SILVER, VINYL, awning, door, overhead, pane, ring, sash, shopfront, stoop } from './openings.js';
@@ -52,7 +52,8 @@ export class ModernBuilder {
 
   look({ b, rnd, hand, k, main }) {
     const given = b.parts.map((p) => p.wall).find(Boolean), steel = PLAIN.has(k), l = { trim: VINYL, base: CEMENT };
-    const [kept, paint] = [KEPT[b.id]].flat(); let wall = hand.wall || kept, color = hand.color || paint;
+    const [kept, paint] = [KEPT[b.id]].flat(), old = k === 'dwelling' && !given && !SEEN[b.id] && !Object.keys(hand).length && b.line && oldPaint(b); let wall = hand.wall || kept, color = hand.color || paint;
+    if (old) [wall, color] = ['lap', old]; // a house of the old maps keeps its imagined paint
     if (!wall) {
       if (given === 'brick') wall = 'brick'; else if (given === 'concrete') wall = 'block'; else if (given === 'iron') wall = 'ribbed';
       else if (steel) wall = 'ribbed';

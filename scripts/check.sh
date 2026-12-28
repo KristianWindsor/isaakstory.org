@@ -60,6 +60,7 @@ check_redirect novel novel/
 check_redirect eureka eureka/
 php scripts/check-eureka.php
 if command -v deno >/dev/null; then
+    deno run --no-config --no-lock --allow-read --allow-write --allow-env scripts/match-buildings.mjs --check
     deno run --no-config --no-lock --allow-read --allow-write --allow-env scripts/check-rides.mjs
     deno run --no-config --no-lock --allow-read --allow-write --allow-env scripts/check-crashes.mjs
     deno run --no-config --no-lock --allow-read --allow-write --allow-env scripts/check-modern-town.mjs
@@ -67,6 +68,7 @@ if command -v deno >/dev/null; then
     deno run --no-config --no-lock --allow-read=website/family-tree scripts/check-family-tree.mjs
     deno run --no-config --no-lock --allow-read=website/history scripts/check-links.mjs
 elif command -v node >/dev/null && [[ $(node -p 'parseInt(process.versions.node)') -ge 23 ]]; then
+    node scripts/match-buildings.mjs --check
     node scripts/check-rides.mjs
     node scripts/check-crashes.mjs
     node scripts/check-modern-town.mjs
@@ -74,6 +76,7 @@ elif command -v node >/dev/null && [[ $(node -p 'parseInt(process.versions.node)
     node scripts/check-family-tree.mjs
     node scripts/check-links.mjs
 elif command -v node >/dev/null && node --experimental-default-type=module --version >/dev/null 2>&1; then
+    node --experimental-default-type=module scripts/match-buildings.mjs --check
     node --experimental-default-type=module scripts/check-rides.mjs
     node --experimental-default-type=module scripts/check-crashes.mjs
     node --experimental-default-type=module scripts/check-modern-town.mjs
