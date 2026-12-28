@@ -1,0 +1,187 @@
+// Other visitors who ride through the same year. multiplayer/server.php passes the place of each ride on to everyone
+// else there. Only places travel: what a crash moves stays in one's own town. Riding never depends on this. As long
+// as the service can't be reached, one has the town to oneself.
+import { RIGS } from './figures.js';
+import { clamp, lerp } from './kit.js';
+import { Motion, follow, lock } from './motion.js';
+import { Mount } from './mount.js';
+import { Trail } from './ride-effects.js';
+
+// All times are in milliseconds.
+const PACE = 95;       // between two reports of a ride that moves
+const REST = 1000;     // and of one that stands
+const HAND = 120;      // how long a report is kept in hand, so that the next one is there when it's needed
+const CARRY = 300;     // how long a ride goes on without news
+const ASK = 15000;     // between two questions who is there. The answer also shows that the line still works
+const ANSWER = 8000;   // how long to wait for one
+const SOON = 1000;     // until the first try to get a lost line back. Each one after that waits twice as long
+const SELDOM = 120000; // at most
+
+const angle = a => Math.atan2(Math.sin(a), Math.cos(a));
+const round = (v, places) => +v.toFixed(places);
+
+/** A local preview keeps the service 1,000 ports above the site. */
+function address() {
+  const { protocol, hostname, port } = location;
+  return protocol.replace('http', 'ws') + '//' + hostname + (port && ':' + (+port + 1000)) + '/eureka/live';
+}
+
+/** Somebody else's ride. A report is [time, east, south, heading, speed, steering], by the clock of its rider. */
+class Ride {
+  constructor(life, kind, own, [, x, z, yaw]) {
+    const { car = false } = RIGS[kind], ride = { car, actor: { name: kind, own } };
+    this.motion = new Motion({ x, z, dx: -Math.sin(yaw), dz: -Math.cos(yaw), car });
+    this.life = life;
+    this.model = life.meet?.(ride) ?? new Mount(life, ride);
+    this.trail = new Trail(life, life.survey.year === 1904);
+    life.moving.add(this.model, this.trail);
+    this.reports = [];
+  }
+
+  hear(report, now) {
+    const last = this.reports.at(-1), late = now - report[0];
+    if (last?.[0] >= report[0]) return;
+    if (last) report[3] = last[3] + angle(report[3] - last[3]);
+    // Reports don't all take equally long. Go by the slowest of late, within reason. How the
+    // two clocks differ doesn't matter, because it is much the same every time.
+    this.best = Math.min(late, (this.best ?? late) + .1);
+    this.lag = clamp(late, (this.lag ?? late) - 3, this.best + 400);
+    this.time ??= now - this.lag - HAND;
+    this.reports.push(report);
+  }
+
+  update(dt, now, still) {
+    const m = this.motion, { speed, yaw } = m, list = this.reports, [latest, , , , rolling] = list.at(-1);
+    // Run a little faster or slower where the clock is off, so that the ride never jumps. Without
+    // news of a ride that moves, let it go on for a moment and then wait.
+    const behind = now - this.lag - HAND - this.time;
+    this.time += Math.abs(behind) > 3000 ? behind : dt * 1000 * clamp(1 + behind / 400, 0, 4);
+    if (rolling) this.time = Math.min(this.time, latest + CARRY);
+    while (list[1]?.[0] <= this.time) list.shift();
+    const [last, next] = list, passed = this.time - last[0];
+    let [, x, z, heading, pace, steer] = next ? last.map((v, i) => lerp(v, next[i], clamp(passed / (next[0] - last[0]), 0, 1))) : last;
+    if (!next && passed > 0) {
+      x -= Math.sin(heading) * pace * passed / 1000;
+      z -= Math.cos(heading) * pace * passed / 1000;
+      if (passed >= CARRY) pace = 0;
+    }
+    m.x = follow(m.x, x, 20, dt);
+    m.z = follow(m.z, z, 20, dt);
+    m.yaw = follow(m.yaw, heading, 20, dt);
+    m.speed = pace;
+    m.steer = steer;
+    m.wheelAngle = lock(Math.abs(pace)) * steer;
+    m.sway(dt, speed, (m.yaw - yaw) / (dt || 1) * pace);
+    this.model.update(m, .55, false, still);
+    if (!still) this.trail.update(dt, m, this.life);
+  }
+
+  dispose() {
+    this.model.dispose();
+    this.trail.dispose();
+  }
+}
+
+export class Others {
+  constructor() {
+    this.rides = new Map();
+    this.next = 0;
+    this.wait = SOON * 4;
+    // Leave the town while the page is hidden. A new network needs a new line.
+    document.addEventListener('visibilitychange', () => this.hangUp());
+    addEventListener('online', () => this.hangUp());
+  }
+
+  /** Show who rides in this year. Whoever was seen in the last one stays there. */
+  visit(year, life) {
+    this.clear();
+    Object.assign(this, { year, life });
+    this.ask(performance.now());
+  }
+
+  /** Once per frame, with one's own ride if there is one. */
+  update(dt, now, riding, still) {
+    if (!this.life) return;
+    if (!this.line) {
+      if (now >= this.next && !document.hidden) this.call(now);
+    } else if (this.asked > this.heard && now - this.asked > ANSWER) this.lost();
+    else if (now - this.asked > ASK) this.ask(now);
+    this.report(now, riding);
+    for (const ride of this.rides.values()) ride.update(dt, now, still);
+  }
+
+  call(now) {
+    let line;
+    try { line = new WebSocket(address()); }
+    catch { return this.lost(); } // no such port, or a browser without WebSockets
+    this.line = line;
+    this.heard = -Infinity;
+    this.asked = now;
+    line.onopen = () => { if (line === this.line) this.ask(performance.now()); };
+    line.onmessage = ({ data }) => { if (line === this.line) this.hear(JSON.parse(data), performance.now()); };
+    line.onclose = () => { if (line === this.line) this.lost(); };
+  }
+
+  say(message) {
+    if (this.line?.readyState === 1) this.line.send(JSON.stringify(message));
+  }
+
+  ask(now) {
+    this.asked = now;
+    this.say({ year: this.year });
+  }
+
+  /** Tell the others where one's own ride is, from its first movement until one gets off. */
+  report(now, { motion: m, chosen }) {
+    if (!m) {
+      if (this.out) this.say({ ride: null });
+      this.out = null;
+      return;
+    }
+    if (!this.out && !m.speed && !m.turn) return;
+    const place = [round(m.x, 2), round(m.z, 2), round(angle(m.yaw), 4), round(m.speed, 2), round(m.steer, 2)];
+    if (this.out && now - this.told < (place.join() === this.out ? REST : PACE)) return;
+    this.out = place.join();
+    this.told = now;
+    this.say({ ride: [m.car ? chosen.actor.name : 'saddle', chosen.actor.own, Math.round(now), ...place] });
+  }
+
+  /** News of the rides that have moved and of those that are over, or the answer which ones there are. */
+  hear({ year, here, rides = [], gone = [] }, now) {
+    this.heard = now;
+    this.wait = SOON;
+    if (year !== this.year) return; // from the town just left
+    for (const [id, kind, own, ...report] of rides) {
+      // Cars have changed since, and horses have gone.
+      if (this.life.meet ? !RIGS[kind]?.car?.modern : kind !== 'auto' && kind !== 'saddle') continue;
+      if (!this.rides.has(id)) this.rides.set(id, new Ride(this.life, kind, own, report));
+      this.rides.get(id).hear(report, now);
+    }
+    for (const id of here ? [...this.rides.keys()].filter(id => !here.includes(id)) : gone) this.part(id);
+  }
+
+  part(id) {
+    this.rides.get(id)?.dispose();
+    this.rides.delete(id);
+  }
+
+  clear() {
+    for (const id of [...this.rides.keys()]) this.part(id);
+  }
+
+  /** The line is dead. Try again, soon at first and then less and less often. */
+  lost() {
+    this.hangUp();
+    this.next = performance.now() + this.wait * (.75 + Math.random() / 2);
+    this.wait = Math.min(this.wait * 2, SELDOM);
+  }
+
+  /** Close the line, if there is one, and open another with the next frame. */
+  hangUp() {
+    const { line } = this;
+    this.line = null;
+    this.next = 0;
+    line?.close();
+    this.clear();
+  }
+}

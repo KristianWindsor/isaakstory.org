@@ -162,3 +162,33 @@ The gallop runs at about 2.45 strides per second. Slower gaits use four separate
 The cars of 2026 use no recordings for the engine and horn. [engine.js](../website/eureka/js/modern/engine.js) computes both.
 
 The [old car horn](https://freesound.org/people/craigsmith/sounds/480002/) and [horse whinny](https://freesound.org/people/craigsmith/sounds/437110/) are excerpts from Craig Smith’s CC0 recordings on Freesound.
+
+## Other visitors
+
+Whoever rides is seen by everyone else who has the same year open. [others.js](../website/eureka/js/others.js) reports one’s own ride to [a small service](../multiplayer/server.php) and shows the rides that it hears of. The service is [deployed separately](deployment.md#the-multiplayer-service).
+
+- **What is shared:** the kind and color of the ride, its place, heading, speed and steering. Each ride gets a random number, and nothing is stored. There are no names, accounts or messages.
+- **What stays in one’s own town:** crashes, jumps, sounds and the ambient traffic. Another visitor’s car can therefore drive through a wagon, or through a house that they have knocked over. It can’t be hit or mounted, and the car that they took still stands at the curb. Photographs hide other riders along with the rest of the traffic.
+- **Without the service** the town is as it was for one visitor alone. The page tries again after a few seconds, then less and less often, down to once every two minutes. It says nothing about it, except in the browser’s console.
+
+To try it, run the service 1,000 ports above the site and open the town in two browsers:
+
+```sh
+php -S localhost:8000 -t website website/index.php
+php multiplayer/server.php localhost:9000
+```
+
+For a phone in the same network, use `0.0.0.0` instead of `localhost` in both commands and open the computer’s address on the phone.
+
+The two sides exchange short JSON messages over a WebSocket at `/eureka/live`:
+
+| From | Message | Meaning |
+|---|---|---|
+| Page | `{"year":1913}` | It shows this year. It repeats this every 15 seconds to see that the line still works. |
+| Service | `{"year":1913,"here":[7]}` | The answer, with the numbers of the other rides there |
+| Page | `{"ride":["auto",10048565,81234,-63.5,31.2,-1.47,25.3,0.4]}` | Its own ride: kind, color, time in milliseconds by its own clock, feet east and south of Main and Second, heading in radians to the left of north, speed in feet per second and steering from −1 to 1. This comes ten times a second, or once a second from a ride that stands. `null` means that the visitor got off. |
+| Service | `{"year":1913,"rides":[[7,"auto",…]],"gone":[5]}` | The rides that have moved, each after its number, and those that are over |
+
+A ride is shown about a fifth of a second late, so that it can move evenly from one report to the next. On a slow connection the page waits longer by itself. A ride that isn’t reported for four seconds is over. A year holds 16 rides, and the service 200 visitors. Nobody else sees a seventeenth ride, and any further visitor has the town to themselves.
+
+`scripts/check-multiplayer.php` tests the service and `scripts/check-multiplayer.mjs` the page. Both are part of `scripts/check.sh`.
