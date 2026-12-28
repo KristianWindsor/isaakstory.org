@@ -14,7 +14,7 @@ Johann Isaak (1842–1926), known in South Dakota as John, was a farmer from [Ku
 
 ## Bessarabia
 
-Johann was born on April 17, 1842. His parents were [Karl Isaak](karl-isaak-1796.md) and [Louise Struempske](louise-struempske-1799.md). Among his older brothers were Gottlieb, born in 1834, and August, born in 1839. Johann was eleven when his father died of consumption in August 1853.[^kulm][^book]
+Johann was born on April 17, 1842. His parents were [Karl Isaak](karl-isaak-1796.md) and [Louise Struempske](louise-struempske-1799.md). Among his older brothers were Gottlieb, born in 1834, and [August](/family-tree/#person/c133), born in 1839. Johann was eleven when his father died of consumption in August 1853.[^kulm][^book]
 
 Johann married Karoline Hildebrand on December 24, 1861. By the summer of 1863 the couple were living in [Sofiental](sofiental-bessarabia.md), a village of tenant farmers near the Black Sea. Their daughter Lydia was born there on August 14. Gottlieb and Louise were raising children in the same village.[^marriage][^lydia]
 
@@ -38,7 +38,7 @@ Lydia married Christian Haag at Scotland in January 1881. They lived south of Tr
 
 In his last years John suffered from rheumatism. He spent about five years in Parkston with his son Fred. Fred’s wife and their daughter Helen cared for him there. He died on April 24, 1926, a week after his eighty-fourth birthday.[^obit]
 
-Five children survived him. Besides Fred, Henry and Lydia, there were Mrs. John Koenig of Albion and Mrs. John Leischner, who came from American Falls, Idaho, with her husband for the funeral. Services were held at Fred’s home and the Congregational church. Two of the children who had made the journey from Bessarabia in 1878, Magdalena Sailer and Antonia Bruntsch, came to Parkston to bury their uncle.[^obit][^funeral][^apr]
+Five children survived him. Besides Fred, Henry and Lydia, there were Mrs. John Koenig of Albion and Mrs. John Leischner, who came from American Falls, Idaho, with her husband for the funeral. Services were held at Fred’s home and the Congregational church. Two of the children who had made the journey from Bessarabia in 1878, [Magdalena Sailer](magdalena-isaak-sailer-1869.md) and [Antonia Bruntsch](/family-tree/#person/c161), came to Parkston to bury their uncle.[^obit][^funeral][^apr]
 
 ## References
 

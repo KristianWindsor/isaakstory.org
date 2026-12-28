@@ -52,7 +52,20 @@ assert.equal(kinship(route('c276s','c276t')),'Connected by marriage');
 assert.equal(get('c319').children.length,11);
 assert.equal(get('gottlieb1872').parents[0].id,'c319');
 assert.equal(get('c475').children.length,14);
+// Distinguish the two Augusts and their relatives who shared the name Richard.
+assert.equal(get('c133').parents[0].id,'c117');
+assert.equal(get('c319').parents[0].id,'c297');
+assert.equal(get('c625').parents[0].id,'c475');
+assert.equal(get('c912').parents[0].id,'c910');
+assert.ok(route('c152','c319').some(s=>s.edge.status==='possible'));
+assert.ok(route('c319','c625').every(s=>s.edge.status==='record'));
 assert.equal(get('c207').children.length,5);
+for (const parent of ['c159','c159r']) {
+    assert.equal(get(parent).children.length,8);
+    assert.equal(get(parent).children.at(-1).id,'elmasailer');
+}
+assert.equal(searchFamily(tree.people,'Elma Sailer Brown')[0],get('elmasailer'));
+assert.equal(kinship(route('c152','elmasailer')),'Grandparent and grandchild');
 assert.equal(get('c46').children.length,5);
 assert.equal(get('c46').children.map(p=>p.id).join(','),'c58,c117,c297,c948,c957');
 assert.equal(get('c461').children.length,0,'Do not add placeholders for undated recent descendants');
@@ -100,9 +113,10 @@ for (const [id,name,variant] of [
     ['c175','Elizabeth Pfeifer'], ['c175s','Phil Pfeifer'], ['c176s','Minnie Albrecht'],
     ['c276s','Louisa Pittschler','Louise W. Pitzschler'], ['c342s','… Nesler'],
     ['c384','Jacob (Jakie) Isaak','Jakie'], ['c484','Reinhold Isaak','Reinhold L. Isaak'],
-    ['c683s','Martha Wiedrick','Martha Wiedrich'], ['c741s','Emma Mauchau','Emma Machau'],
-    ['c831s','Lea Wergala','Lea Wegerle'], ['c631s','Reinhold Guenthner','Reinhold Guenther'],
-    ['c778s','Adam Guenthner','Adam Guenther']
+    ['c683s','Martha Wiedrich','Martha Wiedrick'], ['c741s','Emma Machau','Emma Mauchau'],
+    ['c831s','Lea Wegerle','Lea Wergala'], ['c631s','Reinhold Guenthner','Reinhold Guenther'],
+    ['c778s','Adam Guenthner','Adam Guenther'], ['dorthea1864','Dorothea Isaak','Dorthea Isaak'],
+    ['c939','Adina M. Slaughter','Adina Staughter'], ['c942','Leone Shows','Leona Show']
 ]) {
     assert.equal(get(id).name,name);
     if (variant) assert.equal(searchFamily(tree.people,variant)[0].id,id);
@@ -607,7 +621,7 @@ function drag(start,path=new Set(),shape={},subject=tree.root) {
             const s=p.screen=eye.project(p.pos), zone=exposure(tree,p,eye);
             Object.assign(s,zone,{rank:(path.has(p) ? 100 : landmark(p) ? 11 : 0)+Math.log(p.mass+1)*2+zone.label*5+s.depth/160});
             return s.x>=0 && s.x<=stage.right && s.y>=0 && s.y<=900 && zone.pin &&
-                (sight.visible(eye,p.pos,stage,p) || (names.up(p) && sight.around(eye,p,stage)));
+                sight.pin(eye,p,stage,names.up(p) || held.has(p));
         });
         visible=people;
         const {list}=names.arrange(people,stage,{now,held,still:true,stage:[],limit:15*Math.min(1.7,eye.power)});
@@ -662,6 +676,8 @@ for (const start of [{},crowded]) {
     for (let i=0;i<25;i++) {
         hand.turn(1);
         assert.ok(hand.shown.has(followed.p) || !sight.around(hand.lens,followed.p,view),'The followed name should stay up');
+        if (!sight.visible(hand.lens,followed.p.pos,view,followed.p) && !sight.around(hand.lens,followed.p,view))
+            assert.ok(!hand.shown.has(followed.p),'A fully hidden pin cannot carry a name');
     }
     // Hovering over a dot that faces away must not create an invisible name.
     const still=drag({}), away=still.visible.filter(p=>p.screen.label<0.08);

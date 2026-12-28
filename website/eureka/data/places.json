@@ -10,7 +10,7 @@
         "David’s father [Gottlieb](/family-tree/#person/c152) joined them. He remembered how customers bought on credit. When some moved away, their bills went unpaid. Mewing left Eureka in 1897, and the Isaaks kept the store. In 1920 Gottlieb conveyed his interest in this corner lot to David’s widow, [Hannah](/family-tree/#person/c207r), for $90. In 1942 the family’s shares went to [Edward R. Isaak](/family-tree/#person/c214)."
       ],
       "years": {
-        "1893": "The map marks an iron-clad hardware store with an outside stair. Next door, 309 Main sold jewelry and stationery.",
+        "1893": "The map marks an iron-clad hardware store with an outside stair. David’s brother-in-law [Adam Sailer](/family-tree/#person/c159r) joined the business that year. Next door, 309 Main sold jewelry and stationery.",
         "1898": "Look beside the hardware store. A platform for farm implements occupies the next frontage at 309 Main.",
         "1904": "Hardware, with the implement platform next door. That December David advertised stock medicines and feed in his own name.",
         "1913": "Now a general store with a second, one-storey shop on the west side and a warehouse at the alley. A 1909 sale advertisement offered flannel, towels, trousers, overshoes, steel shovels and stovepipe.",
@@ -24,7 +24,7 @@
         { "src": "/eureka/archive/p26-hardware-interior.jpg", "alt": "A long glass counter, drawers, lamps, chairs and harnesses inside the hardware store.", "caption": "The mount names David Isaak and Mewing. Look at the goods stacked right up to the ceiling.", "credit": "Eureka Pioneer Museum · 328" },
         { "src": "/eureka/archive/p30-wireless-room.jpg", "alt": "Four men at a wireless set beneath a Eureka pennant.", "caption": "The mount associates the wireless room with the five-and-ten and says 1914 and 9PI. The call sign conflicts with the prewar record. Its exact room is unconfirmed.", "credit": "Eureka Pioneer Museum · 95", "years": [1913, 1921] }
       ],
-      "sources": ["photo-store", "eureka-views", "photo-notes", "deeds", "memoir", "mewing", "sale-1909", "david-obituary", "watkins", "dossier"]
+      "sources": ["photo-store", "eureka-views", "photo-notes", "deeds", "memoir", "jubilee-book", "mewing", "sale-1909", "david-obituary", "watkins", "dossier"]
     },
     {
       "id": "david", "kind": "family", "pin": "David & Hannah Isaak", "pins": { "2026": "David & Hannah’s lot" }, "title": "David and Hannah Isaak’s house", "spot": [-316, 318], "certainty": "documented",
@@ -66,7 +66,7 @@
       "where": "Main Street, at Fourth", "today": "southeast corner of G Avenue and 10th Street, still the address of Zion Lutheran",
       "buildings": { "1898": "main-201", "1904": "main-201", "1913": "main-201", "1921": "main-201", "2026": "g-909" },
       "story": [
-        "On 17 December 1904 this church filled for the golden wedding of [Gottlieb](/family-tree/#person/c152) and [Louise Isaak](/family-tree/#person/c152s). It was the first the town had seen, according to Gottlieb’s obituary. [The pastor](/history/heinrich-reinhardt) gave the couple a Bible and invited everyone to go straight from the church to the town hall, where about 200 guests sat down to supper."
+        "On 17 December 1904 this church filled for the golden wedding of [Gottlieb](/family-tree/#person/c152) and [Louise Isaak](/family-tree/#person/c152s). It was the first the town had seen, according to Gottlieb’s obituary. [The pastor](/history/heinrich-reinhardt) gave the couple a [Bible](/history/isaak-family-bible) and invited everyone to go straight from the church to the town hall, where about 200 guests sat down to supper."
       ],
       "years": {
         "1898": "The map shows a wooden church, 16 feet to the eaves, with a three-storey tower on Main.",
