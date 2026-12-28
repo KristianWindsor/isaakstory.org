@@ -57,7 +57,7 @@ function handoff(journey, { from, to, text }) {
     const a = journey.person.get(from), b = journey.person.get(to);
     return h('div', { className: 'handoff', style: `--from:${a.color};--to:${b.color}` },
         h('div', {}, face(a), h('b', {}, a.short)), h('i', { ariaHidden: true }), h('div', {}, face(b), h('b', {}, b.short)),
-        h('p', {}, h('strong', {}, b.possible ? 'Probably father to son. ' : `Next generation. `), text));
+        h('p', {}, h('strong', {}, b.possible ? 'Possibly father to son. ' : `Next generation. `), text));
 }
 
 export function intro(journey, { start, explore }) {
@@ -113,7 +113,7 @@ export function person(journey, p, { onPerson, onPlace, all }) {
         h('button', { type: 'button', className: 'plain up', onclick: all }, 'All six'),
         h('div', { className: 'head' }, face(p), h('div', {}, h('h2', {}, p.name), h('p', { className: 'when' }, `${p.born} – ${p.died}`))),
         h('p', {}, rich(p.about)),
-        h('div', { className: 'kinfolk' }, kin(parent, p.possible ? 'Probable father' : 'Father'), kin(child, child?.id === 'c211' ? 'Daughter' : p.id === 'c46' ? 'Probable son' : 'Son')),
+        h('div', { className: 'kinfolk' }, kin(parent, p.possible ? 'Possible father' : 'Father'), kin(child, child?.id === 'c211' ? 'Daughter' : p.id === 'c46' ? 'Possible son' : 'Son')),
         h('h3', {}, 'Homes'),
         h('ol', { className: 'stays', style: `--color:${p.color}` }, journey.lifeOf(p.id).map(s => h('li', {}, h('button', { type: 'button', onclick: () => onPlace(s.place) }, h('b', {}, journey.place.get(s.place).name), h('small', {}, span(s))), h('p', {}, s.text)))),
         links([...read ? [['Biography of ' + read.title, '/history/' + p.article]] : [], ['On the family tree', '/family-tree/#person/' + p.id]]),

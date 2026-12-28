@@ -40,7 +40,7 @@
           "Johann Georg Kurz, [*Early Settlement of Bessarabia*](https://www.blackseagr.org/pdfs/konrad/Early%20Settlement%20of%20Bessarabia.pdf), 1857, chapter 2 · [Transcription](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/bessarabia/early-settlement-of-bessarabia.md#chapter-2-from-the-settlement-to-the-present-day)"
         ]
       },
-      "geometry": {"type": "LineString", "coordinates": [[19.3581, 51.6642], [28.75, 46.75]]}
+      "geometry": {"type": "LineString", "coordinates": [[19.3581, 51.6642], [28.93, 46.47]]}
     },
     {
       "type": "Feature",
@@ -59,7 +59,7 @@
           "David Treichel, “Kurze Geschichte der Gemeinde Kulm,” 1932, [p. 81](https://nbn-resolving.org/urn:nbn:de:bvb:355-ubr13933-0085-1) (in German) · [Research notes](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/events/founding-of-kulm-1815.md#where-the-families-came-from)"
         ]
       },
-      "geometry": {"type": "LineString", "coordinates": [[28.75, 46.75], [29.0464, 46.25]]}
+      "geometry": {"type": "LineString", "coordinates": [[28.93, 46.47], [29.0464, 46.25]]}
     },
     {
       "type": "Feature",
@@ -104,8 +104,9 @@
         "end": 1873,
         "people": ["c152"],
         "mode": "wagon",
-        "certainty": "known",
-        "note": "Gottlieb wrote that he appeared before the court in Akkerman. The village was 18 versts from the town by road. The line is drawn straight.",
+        "certainty": "plausible",
+        "corridor": 5,
+        "note": "Gottlieb wrote that he appeared before the court in Akkerman. The village was 18 versts from the town by road. He did not describe the way, and the line is drawn straight.",
         "measured": [
           {"from": "Sofiental", "to": "Akkerman", "text": "18 versts", "km": 19.2, "source": "A. N. Egunov, [*Bessarabia Governorate in 1870–1875*](https://elib.rgo.ru/bitstream/123456789/218050/1/10000544_Egunov%2c%20Aleksandr%20Nikolaevich%20%281824-1897%29.%20Bessara.pdf#page=111), no. 1118 · [Settlement list](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/bessarabia/sofiental-1870-1875-settlement-list-en.md)"}
         ],
@@ -417,7 +418,7 @@
         "note": "This was the only railroad into Yankton, where Johann met the family. The party train of April 17 fits the dates, but the newspaper named no one.",
         "corridor": 14,
         "measured": [
-          {"from": "Sioux City", "to": "Yankton", "text": "61 miles", "km": 98.2, "source": "Illinois Central and Dakota Southern advertisements, [*Daily Press and Dakotaian*](https://www.loc.gov/resource/sn84022144/1878-04-17/ed-1/?sp=3), April 17, 1878, p. 3 · [Transcription](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/newspapers/daily-press-and-dakotaian-1878-04-17-railroads.md)"}
+          {"from": "Sioux City", "to": "Yankton", "text": "61 miles", "km": 98.2, "source": "“Sioux City and the Black Hills Gold Rush,” [*Iowa Journal of History and Politics*](https://pubs.lib.uiowa.edu/ijhp/article/id/32562/download/pdf/), pp. 342–343, from an agreement of February 1877 · [Research notes](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/events/bessarabia-to-dakota-1874.md)"}
         ],
         "via": [
           {"name": "Sioux City", "at": 0},
@@ -496,7 +497,7 @@
         "people": ["c152"],
         "mode": "rail",
         "certainty": "known",
-        "note": "Gottlieb named the Northern Pacific and the station at Hebron. The line is drawn from the railroad’s guidebook of 1886.",
+        "note": "Gottlieb named the Northern Pacific and the station at Hebron. The line is drawn from the railroad’s guidebook of 1886. His obituary says that only the livestock and tools went by train and the family went by ox wagon.",
         "measured": [
           {"from": "St. Paul", "to": "Brainerd", "text": "136 miles", "km": 218.9, "source": "[*The Great Northwest*](https://archive.org/details/greatnorthwestgu00unse), guide to the Northern Pacific Railroad, 1886"},
           {"from": "St. Paul", "to": "Hebron", "text": "546 miles", "km": 878.7, "source": "[*The Great Northwest*](https://archive.org/details/greatnorthwestgu00unse), guide to the Northern Pacific Railroad, 1886"}
@@ -515,7 +516,8 @@
         ],
         "sources": [
           "Gottlieb Isaak, [autobiography](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 1914, translated by Otto Wenzel · [Archived copy](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)",
-          "[*The Great Northwest*](https://archive.org/details/greatnorthwestgu00unse), guide to the Northern Pacific Railroad, 1886"
+          "[*The Great Northwest*](https://archive.org/details/greatnorthwestgu00unse), guide to the Northern Pacific Railroad, 1886",
+          "[Obituary of Gottlieb Isaak](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/gottlieb-isaak-1834-1921-obituary.md), *Tripp Ledger*, January 27, 1921"
         ]
       },
       "geometry": {"type": "LineString", "coordinates": [[-93.1039, 44.9478], [-93.265, 44.9778], [-94.1717, 45.5919], [-94.3625, 45.9764], [-94.2008, 46.3581], [-94.7933, 46.355], [-95.1361, 46.4406], [-95.8453, 46.8172], [-96.7898, 46.8772], [-98.0032, 46.9233], [-98.6936, 46.9059], [-99.7759, 46.8689], [-100.7837, 46.8083], [-100.8871, 46.8295], [-101.45, 46.86], [-102.0444, 46.9022]]}

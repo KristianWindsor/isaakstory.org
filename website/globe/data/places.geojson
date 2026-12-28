@@ -35,13 +35,13 @@
       "id": "moldavia",
       "properties": {
         "name": "Winter quarters",
-        "area": 70,
+        "area": 35,
         "today": "Moldova and Ukraine",
         "region": "Bessarabia",
         "text": "The colonists arrived in the fall of 1814, too late to build. They were quartered for the winter in Moldavian villages. No source names the villages.",
-        "located": "The middle of the province. The villages are not named."
+        "located": "The country north of Kulm. The colony’s history says that the villages were nearby, and names none."
       },
-      "geometry": {"type": "Point", "coordinates": [28.75, 46.75]}
+      "geometry": {"type": "Point", "coordinates": [28.93, 46.47]}
     },
     {
       "type": "Feature",
@@ -96,7 +96,7 @@
         "today": "Odesa, Ukraine",
         "region": "Across Europe and the Atlantic",
         "borders": "odesa",
-        "text": "The nearest railway to Sofiental began here. By the usual road and ferry it was about 43 miles away. No record shows that the family came this way.",
+        "text": "A railway began here. By the usual road and ferry the city was about 43 miles from Sofiental. No record shows that the family came this way.",
         "located": "The main railway station"
       },
       "geometry": {"type": "Point", "coordinates": [30.7406, 46.4667]}
@@ -189,8 +189,8 @@
         "today": "North of Eureka, South Dakota",
         "region": "The Dakotas",
         "article": "david-isaak-1860",
-        "text": "David and Hanna spent the winter of 1886–87 here with Hanna’s parents. Albert was born in the county in June 1887, probably on this farm.",
-        "located": "The SE¼ of section 2, T127N R73W, patented to Henry Hetzler in 1889. The town history says five miles north of Eureka."
+        "text": "As Eureka’s town history tells it, David and Hanna spent the winter of 1886–87 here with Hanna’s parents. Albert was born in the county in June 1887, probably on this farm.",
+        "located": "Probably the SE¼ of section 2, T127N R73W, patented to a Henry Hetzler in 1889. The town history says five miles north of Eureka."
       },
       "geometry": {"type": "Point", "coordinates": [-99.6196, 45.8433]}
     },
@@ -285,7 +285,7 @@
         "today": "France",
         "region": "Albert’s war",
         "text": "A division list dates Albert’s gassing to November 5, 1918, six days before the armistice.",
-        "located": "Pouilly-sur-Meuse. Albert’s company was probably in the line opposite the village."
+        "located": "Pouilly-sur-Meuse. Albert’s company probably reinforced the line opposite the village that night. The place where he was gassed is unknown."
       },
       "geometry": {"type": "Point", "coordinates": [5.1094, 49.5408]}
     }
