@@ -29,7 +29,7 @@ Sofiental means “Sofia’s valley.” It was named for Sofia Demidova, born Co
 
 ## The tenants
 
-Most of the families came from three old German colonies near Odessa: Großliebental, Alexanderhilf and Neuburg. Others came from Freudental, Brienne and Kulm.[^hiller][^origins] Simon Schulz lived in the village in the 1870s. By 1875 Maria Leischner and Friederike Radke lived on the next estate, at Neu-Posttal. All three were likely siblings of Louise Schulz.[^schulz]
+Most of the families came from three old German colonies near Odessa: Großliebental, Alexanderhilf and Neuburg. Others came from Freudental, Brienne and Kulm.[^hiller][^origins] Simon Schulz, Louise’s brother, lived in the village in the 1870s. By 1875 their sisters Maria Leischner and Friederike Radke lived on the next estate, at Neu-Posttal.[^schulz]
 
 | Year | Houses | People | Horses | Cattle | Sheep and goats |
 |---|---:|---:|---:|---:|---:|

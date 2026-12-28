@@ -11,7 +11,7 @@ Johann Trefz was a shoemaker in [Glückstal](glueckstal.md), a German colony nea
 
 ## A shoemaker’s household
 
-Johann and Barbara Kürner married on November 19, 1857. Their son Johannes was born on April 30, 1859. He appears to have died on July 5, 1860, at fourteen months. When Christiana was born in 1861 and Katharina in 1863, the Lutheran records gave Johann’s occupation as *Schuhmacher*. Rosina followed in 1869, Karolina in 1871 and Friederika in 1874.[^family][^child]
+Johann and Barbara Kürner married on November 19, 1857. Their son Johannes was born on April 30, 1859, and died on July 5, 1860, at fourteen months. When Christiana was born in 1861 and Katharina in 1863, the Lutheran records gave Johann’s occupation as *Schuhmacher*. Rosina followed in 1869, Karolina in 1871 and Friederika in 1874.[^family][^child]
 
 ## Katharina and Rosina
 

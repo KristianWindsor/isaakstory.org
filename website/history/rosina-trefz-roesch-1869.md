@@ -23,7 +23,7 @@ Rosina and Friedrich had brought [John](john-roesch-1892.md) and [Rose](rose-roe
 
 ## A letter to Jakob
 
-A letter in German on Roscoe post office stationery appears to be from Rosina to her son Jakob. Writing on November 25, she described plans to go to [Eureka](eureka-south-dakota.md) the next day. Rose had a little daughter. Rosina had already spent three days with her and expected to stay with her again. The letter probably dates from 1924, when Rose’s daughter Virginia was born on November 17.[^letter]
+In a November 25 letter to her son Jakob, Rosina wrote in German on Roscoe post office stationery. She planned to go to [Eureka](eureka-south-dakota.md) the next day. Rose had a little daughter. Rosina had already spent three days with her and expected to stay with her again. The letter probably dates from 1924, when Rose’s daughter Virginia was born on November 17.[^letter]
 
 In September 1922 the *Eureka Rundschau* had printed a letter from Rosina. Its entry in the newspaper index preserves both her married and birth names.[^paper]
 

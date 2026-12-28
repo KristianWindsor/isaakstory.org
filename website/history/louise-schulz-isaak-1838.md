@@ -3,7 +3,6 @@ tree: c152s
 aliases: Louise Isaak; Luise Schulz; Louisa Isaack
 novel: give-us-this-day; the-locked-wells; it-has-been-decided; the-crossing; wide-open-spaces; the-quiet-son; in-this-place-we-do-not-want-to-die; the-hardware-store; the-golden-wedding
 facts:
-  Born: 1838 · Kulm, Bessarabia
   Parents: Johann Schulz and Christina Winter
   Spouse: Gottlieb Isaak
   Children: 12
@@ -27,15 +26,15 @@ She was eight when a new schoolteacher arrived from Klöstitz. He had 250 pupils
 
 She was sixteen when she married [Gottlieb Isaak](gottlieb-isaak-1834.md), a farmer’s son from the same village. The Tarutino parish index dates the marriage to November 26, 1854.[^marriage] Gottlieb gave December 17,[^memoir] the date the couple celebrated their golden wedding in 1904.[^golden]
 
-On Christmas Eve 1854, Johann and Christina’s daughter Rosina died. An epidemic struck Kulm the next summer, and fifty-one people died in July alone. Justina Hoffmann, probably Louise’s sister, and her baby son died three days apart.[^deaths] Louise’s first child, Regina, was born on February 7, 1856.[^kulm-births]
+On Christmas Eve 1854, Louise’s younger sister Rosina died. An epidemic struck Kulm the next summer, and fifty-one people died in July alone. Louise’s sister Justina Hoffmann and her baby son died three days apart.[^deaths] Louise’s first child, Regina, was born on February 7, 1856.[^kulm-births]
 
-Her second, Simon, died in August 1858, when he was thirteen months old. Christoph Schulz, Johann and Christina’s son, died the following January, at thirty.[^deaths] Louise had two more sons in Kulm, Jacob in December 1858 and [David](david-isaak-1860.md) in April 1860.[^kulm-births]
+Her second, Simon, died in August 1858, when he was thirteen months old. Louise’s brother Christoph Schulz died the following January, at thirty.[^deaths] Louise had two more sons in Kulm, Jacob in December 1858 and [David](david-isaak-1860.md) in April 1860.[^kulm-births]
 
 ## Sofiental
 
 There wasn’t enough land in Kulm for young families. Louise and Gottlieb decided together to leave, “in harmony of minds,” as he put it.[^memoir] About 1861 they moved to [Sofiental](sofiental-bessarabia.md), some sixty miles to the east, where they rented land near [Akkerman](akkerman-bessarabia.md).
 
-Three likely siblings of Louise lived at Neu-Posttal, about eight miles away. Maria Leischner and her husband rented a farm there from about 1864. Maria lost three small daughters between 1866 and 1868. Friederike Radke also settled there with her family. Simon Schulz lived there before moving to Sofiental.[^nearby]
+Around 1864 Louise’s sister Maria Leischner and her husband rented a farm at Neu-Posttal, eight miles away. Maria lost three small daughters between 1866 and 1868. Another sister, Friederike Radke, settled there with her family. Their brother Simon Schulz lived there before moving to Sofiental.[^nearby]
 
 Louise had six more children during these years: Daniel, Solomon, Wilhelmine, Magdalena, Emilie and Antonia. Another son, whose name is lost, also died young in Russia.[^children] The harvests were poor, and most years the family sold animals to pay the rent. In 1873 the crop failed completely, and there was nothing left to eat, to feed the animals or to sow.[^memoir] Louise had eight living children, the youngest not yet two, when the village was ordered to pay its rent or leave. The [rent dispute](sofiental-rent-dispute-1873.md) left the family in debt and set them on the way to America.
 
@@ -45,7 +44,7 @@ The steamship *Mosel* reached New York on April 13, 1878. Louise, who was forty,
 
 - her parents, Johann Schulz, 78, and Christina Winter, 73
 - her brother Wilhelm Schulz, with his wife and eight children
-- Karoline Tiede, Friederike Radke and Maria Leischner, likely her sisters, with their husbands and eleven children between them
+- her sisters Karoline Tiede, Friederike Radke and Maria Leischner, with their husbands and eleven children between them
 
 Simon Schulz had gone ahead with his family the year before.[^simon]
 
