@@ -24,11 +24,11 @@ Eva was the first of seven children born in South Dakota who grew up on the farm
 
 ## Bank work and marriage
 
-As a young woman Eva took a job in a bank in Eureka.[^store-memoir] The town had two at the time, the [German Bank](first-national-bank-eureka.md) and the [Farmers & Merchants State Bank](farmers-merchants-state-bank-eureka.md).[^directory] While working there she met Albert Isaak, who had come home from the war in France in 1919 to run the store of his late father, [David](david-isaak-1860.md).[^store-book]
+Eva’s daughter Allegra recalled that Eva was working in a bank in Eureka when she met Albert Isaak.[^store-memoir] Allegra did not name the bank. Eureka had two at the time, the [German Bank](first-national-bank-eureka.md) and the [Farmers & Merchants State Bank](farmers-merchants-state-bank-eureka.md).[^directory] Albert had come home from the war in France in 1919 to run the store of his late father, [David](david-isaak-1860.md).[^store-book]
 
 They were married in Hosmer, South Dakota, on November 11, 1919, the first anniversary of the armistice. Eva was 19 and Albert 32.[^wedding] They moved into an apartment that he had built above the store.[^store-memoir]
 
-About a year later Eva’s sister [Rose](rose-roesch-schumacher-1896.md) married August Schumacher of the Farmers & Merchants bank, who became mayor of Eureka in 1936.[^schumacher]
+Around 1921 Eva’s sister [Rose](rose-roesch-schumacher-1896.md) married August Schumacher of the Farmers & Merchants bank, who became mayor of Eureka in 1936.[^schumacher]
 
 ## The store in Eureka
 
