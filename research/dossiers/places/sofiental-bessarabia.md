@@ -21,6 +21,7 @@ aliases:
   - Рылѣева-дача
   - Рылеева Дача
 related_ids:
+  - schulz-family
   - gottlieb-isaak-1834
   - eureka-south-dakota
   - bessarabia-to-dakota-1874
@@ -146,7 +147,7 @@ This also explains how the Isaaks fit a village remembered as Swabian. In the en
 
 ### Louise’s family on two estates
 
-Simon Schulz, whose children were born here in 1874 and 1876, was very probably the youngest brother of [Louise Isaak](../people/louise-schulz-isaak-1838.md#brothers-and-sisters). He had come by way of Schabolat (1867) and Posttal (1869). Two of her probable sisters, Maria Leischner and Friederike Radke, lived at **Neu-Posttal**, about 13 km to the west. The Posttal head count of 13 August 1875 fits both households, if one Leischner daughter had died by then. The founders’ list there begins with a Johann Schulz and a Martin Leischner of Kulm. [Her dossier](../people/louise-schulz-isaak-1838.md#sisters-on-the-next-estate) has the evidence and the doubts.[^posttal]
+Simon Schulz, whose children were born here in 1874 and 1876, was the youngest recorded brother of [Louise Isaak](../people/louise-schulz-isaak-1838.md#brothers-and-sisters). The [family book index](../topics/schulz-family.md#house-31) puts Simon and Wilhelm at 31 with Johann.[^house31] A daughter was registered at Posttal in 1869. The 1867 entry for Wilhelmine is [indexed in two different villages](../topics/schulz-family.md#two-simons).[^place1867] Two of her probable sisters, Maria Leischner and Friederike Radke, lived at **Neu-Posttal**, about 13 km to the west. The Posttal head count of 13 August 1875 fits both households, if one Leischner daughter had died by then. The founders’ list there begins with a Johann Schulz and a Martin Leischner of Kulm. [Her dossier](../people/louise-schulz-isaak-1838.md#sisters-on-the-next-estate) has the evidence and the doubts.[^posttal]
 
 This changes the picture of how people came to rent here. Brothers, sisters and in-laws from Kulm spread over neighboring estates, moved between them and kept in reach of each other.
 
@@ -154,7 +155,7 @@ This changes the picture of how people came to rent here. Brothers, sisters and 
 
 Four deaths at Sophiental give Daniel as the father and Schulz as the surname. Louise (26 June 1862) and David (14 February 1864, born in Kulm) precede Karl (7 July 1868) and Helena (6 July 1869). The last two fit the births to Daniel and Dorothea on 20 May 1868 and 18 June 1869 within about a day of the indexed ages. None of the four death rows names the mother. The indexes give a basis for the family losses in the novel, with less certainty for the first two children and no evidence about the siting of graves.[^louise][^deaths][^schulz]
 
-Nathanael's birth on 29 March 1863 and Otto's on 9 July 1870 help separate this couple from other Schulzes. In 1880 Daniel and Anna Dorothea have sons Nathanael, 17, and Otto, 10, in Hutchinson County. A family history puts Nathanael's arrival at eleven in 1874 and later names Daniel and Dorothea as grandparents of his boys. The intervening stop in Kulm and Daniel's relationship to Louise in the story are unverified. A younger Nathanael in Kulm was born in 1875 to Daniel and **Maria** and has a likely matching child death there in 1876.[^schulz][^menno][^kulm]
+Nathanael's birth on 29 March 1863 and Otto's on 9 July 1870 help separate this couple from other Schulzes. In 1880 Daniel and Anna Dorothea have sons Nathanael, 17, and Otto, 10, in Hutchinson County. A family history puts Nathanael's arrival at eleven in 1874 and later names Daniel and Dorothea as grandparents of his boys. In 1900 [five members of the family](../topics/schulz-family.md#daniel-and-dorothea-in-1874) gave 1874 for immigration.[^sweet00] The intervening stop in Kulm and Daniel's relationship to Louise in the story are unverified. A younger Nathanael in Kulm was born in 1875 to Daniel and **Maria** and has a likely matching child death there in 1876.[^schulz][^menno][^kulm]
 
 ### Where the indexes thin out
 
@@ -374,3 +375,7 @@ The notes give the editions, access paths and exact passages. Changing pages che
 [^ungureanu]: Constantin Ungureanu, [“Germanii din Bucovina și Basarabia”](https://biblioteca-digitala.ro/reviste/suceava-anuarul/48-suceava-anuarul-muzeului-national-al-bucovinei-XLVIII-2021.pdf#page=44), *Suceava* XLVIII (2021), pp. 44–46, notes 97–99 and 103. Used the Romanian text. The lease passage cites Häfner, *Heimatkalender* 1985 pp. 64–65.
 
 [^catalogue]: [Library holdings of the Bessarabiendeutscher Verein](https://www.dobrudscha.eu/bibliothek.html), Mayer, Berthold, *Sofiental. Eine deutsche Gemeinde in Bessarabien, 1863–1940* (1973), HB-B22-Sofi. Also indexed are Robert Kienzle, “Schülerabende in Sofiental”, *Heimatkalender* 1994 pp. 143–146, and Arnold Seitz, “Erinnerungen an den Bauernhof Seitz in Sofiental”, 2006 pp. 137–141. Catalogue only.
+
+[^sweet00]: [1900 census, T623/1550, ED 184, sheet 8A](https://archive.org/download/12thcensusofpopu1550unit/12thcensusofpopu1550unit.pdf#page=612), lines 30–36. [Extract](../../sources/dakota/schulz-gross-tiede-1900-census.md).
+[^house31]: Dale Wahl, [family book index](https://www.odessa3.org/collections/bess/bessind/link/bipart2.txt), Kulm, 1768288/1, Schulz, house 31, pp. 197, 201, frames 202 and 206.
+[^place1867]: BSGR, [Arzis parish, Alt Posttal births](https://www.blackseagr.org/pdfs/st-petes/alt-posttal-births-arzis-1864-1867.pdf#page=2), 828-14/154 pp. 249–50, images 34–35. Compare R. Drefs, [1860s births](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt), 1884091/3, same pages, Chabalatt.
