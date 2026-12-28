@@ -4,7 +4,7 @@ aliases: Louise Isaak; Luise Schulz; Louisa Isaack
 novel: give-us-this-day; the-locked-wells; it-has-been-decided; the-crossing; wide-open-spaces; the-quiet-son; in-this-place-we-do-not-want-to-die; the-hardware-store; the-golden-wedding
 facts:
   Born: 1838 · Kulm, Bessarabia
-  Probable parents: Johann Schulz and Christina Winter
+  Parents: Johann Schulz and Christina Winter
   Spouse: Gottlieb Isaak
   Children: 12
   Family: Great-grandmother of Allegra McBirney
@@ -19,7 +19,7 @@ Louise Schulz (1838–1905) was a Black Sea German farm woman who was born in th
 
 ## Childhood
 
-Louise was probably the daughter born to Johann Schulz and Christina Winter in Kulm on February 25, 1838.[^birth] Both parents were born in Poland.[^census-1880] Winters and Schulzes were among the families who founded the colony.[^founding] The Kulm birth indexes list at least eleven children born to the couple between 1825 and 1846. Louise was the eighth.[^siblings]
+Louise was the daughter of Johann Schulz and Christina Winter. She was born in Kulm on February 25, 1838,[^birth] the eighth of at least eleven children.[^siblings] Both parents were born in Poland.[^census-1880] Winters and Schulzes were among the families who founded the colony.[^founding]
 
 She was eight when a new schoolteacher arrived from Klöstitz. He had 250 pupils, who came to school only in winter, when there was no field work.[^school] Louise learned to read and write.[^census-1900] Outside school, girls learned to spin, weave and sew, and they helped in the fields.[^women]
 
@@ -43,8 +43,8 @@ Louise had six more children during these years: Daniel, Solomon, Wilhelmine, Ma
 
 The steamship *Mosel* reached New York on April 13, 1878. Louise, who was forty, had nine children with her, from Regina, who was twenty-two, to Antonia, not quite two. Much of her family was on the same ship:[^mosel]
 
-- Johann Schulz, 78, and Christine, 73, probably her parents
-- Wilhelm Schulz, probably her brother, with his wife and eight children
+- her parents, Johann Schulz, 78, and Christina Winter, 73
+- her brother Wilhelm Schulz, with his wife and eight children
 - Karoline Tiede, Friederike Radke and Maria Leischner, likely her sisters, with their husbands and eleven children between them
 
 Simon Schulz had gone ahead with his family the year before.[^simon]
