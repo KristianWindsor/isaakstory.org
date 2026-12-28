@@ -66,7 +66,10 @@ function patch(material, state) {
         normal = normalize( T * ( r.x * k ) + B * ( r.y * k ) + normal * sqrt( max( 0.05, 1.0 - dot( r, r ) ) ) ); }`)
       .replace('#include <aomap_fragment>', /* glsl */`
       reflectedLight.indirectDiffuse *= vTint.a; reflectedLight.indirectSpecular *= vTint.a * vTint.a;
-      totalEmissiveRadiance += vec3( 1.0, 0.62, 0.22 ) * vState.y * ( 0.16 + 0.35 * pow( 1.0 - saturate( dot( normal, normalize( vViewPosition ) ) ), 2.0 ) );`)
+      // Keep the gold highlight visible across town without washing out
+      // the roof and dark glass when the camera comes down to the street.
+      float glow = vState.y * mix( 0.11, 1.0, smoothstep( 260.0, 650.0, length( vViewPosition ) ) );
+      totalEmissiveRadiance += vec3( 1.0, 0.62, 0.22 ) * glow * ( 0.16 + 0.35 * pow( 1.0 - saturate( dot( normal, normalize( vViewPosition ) ) ), 2.0 ) );`)
       .replace('vec3 outgoingLight = totalDiffuse + totalSpecular + totalEmissiveRadiance;', 'vec3 outgoingLight = totalDiffuse + totalSpecular + totalEmissiveRadiance; outgoingLight = mix( outgoingLight, vec3( dot( outgoingLight, vec3( 0.3, 0.55, 0.15 ) ) ) * vec3( 1.02, 1.0, 0.96 ), vState.z );')
       .replace('#include <tonemapping_fragment>', 'gl_FragColor.rgb = haze( gl_FragColor.rgb, vWorld );\n#include <tonemapping_fragment>');
   };

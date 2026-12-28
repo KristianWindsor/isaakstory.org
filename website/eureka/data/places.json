@@ -4,6 +4,7 @@
     {
       "id": "store", "kind": "family", "pin": "Isaak store", "pins": { "2026": "Isaak store site" }, "title": "The Mewing & Isaak store", "spot": [-47, -86], "certainty": "documented",
       "where": "Main Street, at Second", "today": "northwest corner of G Avenue and 8th Street",
+      "modernWalks": { "From 8th Street": [27, -83, 1.58, 0.13], "Behind the store": [-22, -166, 2.59, 0.16] },
       "buildings": { "1893": "main-310", "1898": "main-310", "1904": "main-310", "1913": "main-310", "1921": "main-310", "2026": "main-310" },
       "story": [
         "[David Isaak](/family-tree/#person/c207) and [Charles Mewing](/history/charles-mewing) sold hardware here. Their names stood on the pediment, and an outside stair climbed the Second Street side to the upper floor.",
@@ -29,18 +30,20 @@
     {
       "id": "david", "kind": "family", "pin": "David & Hannah Isaak", "pins": { "2026": "David & Hannah’s lot" }, "title": "David and Hannah Isaak’s house", "spot": [-316, 318], "certainty": "documented",
       "where": "501 Pfeffer Street, at Third", "today": "northeast corner of H Avenue and 9th Street",
+      "modernWalks": { "From 9th Street": [-378, 324, -1.61, 0.07], "From H Avenue": [-352, 389, -0.68, 0.06], "Behind the house": [-363, 267, -2.2, 0.08] },
       "buildings": { "1893": "pfeffer-501", "1898": "pfeffer-501", "1904": "pfeffer-501", "1913": "pfeffer-501", "1921": "pfeffer-501", "2026": "house-313w-321s" },
       "story": [
         "David’s $100 deed to this corner is dated 30 November 1891. It was filed nearly 29 years later. In 1900 the census taker found David, [Hannah](/family-tree/#person/c207r) and four children, including [Albert](/family-tree/#person/c210), on Pfeffer Street. Two households earlier he had visited lawyer Charles N. Herreid, who became governor of South Dakota the following January.",
         "A sketch written for the town’s fiftieth birthday says the family’s first two-room house survived inside the later one."
       ],
       "years": {
-        "1893": "A one-storey house stands here on the earliest of these maps.",
+        "1893": "The earliest map shows a one-storey house with a recessed porch at the east end of the front.",
         "1898": "One storey, about 28 by 35 feet, with a shingle roof.",
         "1913": "There is a one-and-a-half-storey auto house on the lot, facing Third.",
         "1921": "David had died in December 1917. Hannah received his father’s share of the store while a widow.",
-        "2026": "The house on David’s lot extends beyond the 1921 outline. We don’t know how much of the old house survives. The porch, the woman in the rocking chair and her twelve cats are imagined."
+        "2026": "The house on David’s lot extends beyond the 1921 outline. We don’t know how much of the old house survives. The August 2026 film shows a porch at the east end, where all five fire maps mark one. The woman in the rocking chair and her twelve cats are imagined."
       },
+      "model": "The dashed lines at the southeast corner mark the porch on all five fire maps. The model estimates the door position, steps, posts and roof pitch.",
       "sources": ["deeds", "census-1900-david", "herreid", "david-sketch", "dossier"]
     },
     {
@@ -64,6 +67,7 @@
     {
       "id": "zion", "kind": "family", "pin": "German Lutheran church", "title": "The church of the golden wedding", "pins": { "1921": "Zion Lutheran Church", "2026": "Zion Lutheran Church" }, "spot": [-672, 90], "certainty": "documented",
       "where": "Main Street, at Fourth", "today": "southeast corner of G Avenue and 10th Street, still the address of Zion Lutheran",
+      "modernWalks": { "From the churchyard": [-580, 39, 2.31, 0.32] },
       "buildings": { "1898": "main-201", "1904": "main-201", "1913": "main-201", "1921": "main-201", "2026": "g-909" },
       "story": [
         "On 17 December 1904 this church filled for the golden wedding of [Gottlieb](/family-tree/#person/c152) and [Louise Isaak](/family-tree/#person/c152s). It was the first the town had seen, according to Gottlieb’s obituary. [The pastor](/history/heinrich-reinhardt) gave the couple a [Bible](/history/isaak-family-bible) and invited everyone to go straight from the church to the town hall, where about 200 guests sat down to supper."
@@ -118,6 +122,7 @@
     {
       "id": "elevator", "kind": "family", "pin": "Solomon Isaak elevator", "pins": { "2026": "Solomon’s elevator site" }, "title": "Solomon Isaak’s grain elevator", "spot": [499, -310], "certainty": "documented",
       "where": "beside the railway, north of Main Street", "today": "south side of F Avenue, just east of 7th Street",
+      "modernWalks": { "From the southeast": [593, -240, 0.92, 0.19] },
       "buildings": { "1913": "f4-elevator-1", "1921": "f4-elevator-1", "2026": "f4-elevator-1" },
       "story": [
         "[Solomon](/family-tree/#person/c220), David’s brother, bought and sold grain. The 1913 fire map names this elevator for him, says it was built in 1910 and gives its capacity as 20,000 bushels. The bin walls were built up of planks laid flat."
@@ -151,6 +156,7 @@
     {
       "id": "solomon", "kind": "family", "pin": "Solomon & Maria Isaak", "pins": { "2026": "Solomon & Maria’s house" }, "title": "Solomon and Maria Isaak’s house", "spot": [-306, -706], "certainty": "documented",
       "where": "First Avenue, at Third", "today": "southeast corner of E Avenue and 9th Street",
+      "modernWalks": { "See the back steps": [-320, -652, -0.37, 0.11] },
       "buildings": { "1913": "third-103", "1921": "third-103", "2026": "third-103" },
       "story": [
         "In January 1905 [Solomon Isaak](/family-tree/#person/c220) bought the one-storey house on this corner from C. B. Foncannon, a former principal of the public school. By 1913 it was a two-storey house. Solomon and his wife, [Maria](/family-tree/#person/c220s), still lived here in 1940.",

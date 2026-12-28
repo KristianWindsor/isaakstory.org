@@ -9,6 +9,12 @@ await withScripts(async (load) => {
     ['kit.js', 'buildings.js', 'modern/streets.js', 'modern/routes.js', 'modern/life.js', 'modern/cars.js', 'modern/fleet.js', 'modern/works.js', 'traffic.js', 'motion.js', 'things.js', 'modern/cats.js', 'modern/household.js', 'modern/looks.js', 'modern/seen.js', 'three.js'].map(load));
 
   const survey = data(2026), streets = new Streets(survey, data('terrain').far), site = new Site(survey.buildings);
+  // The covered walk next to the clinic is open at both ends, with the
+  // shop wall on the west. The roof still belongs to the building.
+  const { Controls } = await load('controls.js');
+  const free = (x, z) => Controls.prototype.free.call({ site }, x, z);
+  for (let z = -78; z < -47; z++) check(free(-124, z), `Obstruction in the covered walk at ${z}`);
+  check(!free(-131, -60) && site.at(-124, -60, true)?.part.open, 'Check the wall and canopy at 808 G Avenue');
   const known = new Set(survey.buildings.map((b) => b.id)), lost = [HAND, KEPT, SIGNS, SEEN].flatMap(Object.keys).filter((id) => !known.has(id));
   check(!lost.length, `Drawings for buildings that 2026 doesn’t have: ${lost.join(', ')}`);
   const corners = (q, long, wide) => [[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([a, b]) => [q.x + q.dx * long / 2 * a - q.dz * wide / 2 * b, q.z + q.dz * long / 2 * a + q.dx * wide / 2 * b]);
@@ -45,12 +51,14 @@ await withScripts(async (load) => {
     check(q.v < .5 && Math.hypot(q.x - x, q.z - z) < 40, `The ${name} of round ${i + 1} doesn't wait at ${x.toFixed()}, ${z.toFixed()} (${way})`); stops++;
   }
 
-  const trees = survey.trees.map((t) => Life.prototype.root.call({ streets }, t)).filter(([x, z, tall]) => tall > 14 && !site.at(x, z));
+  const trees = survey.trees.map((t) => Life.prototype.root.call({ streets }, t)).filter(([x, z]) => !site.at(x, z));
   const { things } = works(new Mesher(), survey, () => 0, null, streets), stays = ['pier', 'retaining_wall', 'steps'];
   check(things.length === settled(survey, streets).filter((f) => !stays.includes(f.type)).length, 'A tank, pole or tower that no car would notice');
   check(things.every((q) => q.mass > 0 && q.half > 0 && q.tall > 0 && q.range.count > 0 && q.range.indices > 0 && [q.x, q.z, q.dx, q.dz, ...q.boxes.flat()].every(Number.isFinite)), 'A tank, pole or tower without a body');
   check(things.find((q) => q.feet)?.feet.length === survey.features.find((f) => f.legs).legs.length + 1, 'A leg of the water tower that no car would notice');
-  const fixtures = [...things, ...trees.map(([x, z, tall, r]) => tree(x, z, .6, tall, r * 1.4))];
+  // Cars can park over a low bush, but the cats have to go around it.
+  const plants = trees.map(([x, z, tall, r]) => tree(x, z, .6, tall, r * 1.4));
+  const fixtures = [...things, ...plants.filter(p => p.tall > 14)];
   // park as the page does, once for a desktop and once for a phone; the ground picture isn't read, so all ground counts as hard
   const counts = [1, .5].map((density) => {
     const life = Object.assign(Object.create(Life.prototype), { survey, streets, site, density, hard: () => 1, rnd: seeded('life2026'), placed: [], fleet: { parked: [] }, fixtures });
@@ -83,13 +91,18 @@ await withScripts(async (load) => {
   });
   // twenty minutes with the cats: one in the woman's lap most of the time, some on the railing, the porch, the sidewalk and the lawn, and none that stays put
   const porch = { ...HAND['house-313w-321s'].porch, y: 5.6, step: 5.2 }, lap = new Matrix4().makeRotationY(-Math.PI / 2).setPosition(porch.chair[0], porch.y + 2, porch.chair[1] + .5);
+  const [eyeX, eyeZ] = data('looks').buildings['pfeffer-501'].stands.view.stand;
+  check(streets.edge(eyeX, eyeZ) > 0, 'Walk here at David’s lot starts on the road');
   for (const seed of ['cats2026', 'another day']) {
-    const cats = new Cats({ porch, h: () => 4.8, solid: hurdles({ site, streets, fixtures }, porch), rnd: seeded(seed) }), walked = cats.list.map(() => 0), aloft = cats.list.map(() => 0), seen = {}, frames = 20 * 60 * 30;
+    const cats = new Cats({ porch, h: () => 4.8, solid: hurdles({ site, streets, fixtures: [...things, ...plants] }, porch), rnd: seeded(seed) }), walked = cats.list.map(() => 0), aloft = cats.list.map(() => 0), seen = {}, frames = 20 * 60 * 30;
+    for (const { inner, outer } of cats.perches) {
+      check(cats.open(...inner) && cats.open(...outer), 'A porch sill has no clear landing');
+    }
     check(cats.list.length === 12, `${cats.list.length} cats instead of 12`);
     for (let n = 0; n < frames; n++) {
       const was = cats.list.map((c) => [c.x, c.y, c.z]);
       // on the second day a visitor stands on the sidewalk now and then, and a car comes by
-      const time = n / 30, busy = seed !== 'cats2026', eye = busy && time % 150 > 110 ? { x: -311, y: 10.4, z: 358.6 } : null, ride = busy && time % 240 < 14 ? { x: -335 + (time % 240) * 3.5, z: 366 } : null;
+      const time = n / 30, busy = seed !== 'cats2026', eye = busy && time % 150 > 110 ? { x: eyeX, y: 10.4, z: eyeZ } : null, ride = busy && time % 240 < 14 ? { x: -335 + (time % 240) * 3.5, z: 366 } : null;
       cats.update(1 / 30, { lap, eye, ride });
       cats.list.forEach((c, i) => {
         const at = `Cat ${i + 1} at ${c.x.toFixed(1)}, ${c.z.toFixed(1)}`, far = Math.hypot(c.x - was[i][0], c.z - was[i][2]), where = c.on || (cats.onPorch(c.x, c.z) ? 'porch' : c.x > porch.x1 ? 'lawn' : 'walk');
