@@ -28,15 +28,19 @@ function frame(string $data, int $kind = 1): string
     return chr(0x80 | $kind) . $size . $data;
 }
 
-/** Is this a ride as the page describes one: kind, color, time, east, south, heading, speed and steering? */
+/**
+ * Is this a ride as the page describes one: kind, color, time, east, south, heading, speed and steering?
+ * The last five have limits, because everyone else's page draws them. Too much steering gives a horse a very long neck.
+ */
 function isRide(mixed $ride): bool
 {
     if (!is_array($ride) || !array_is_list($ride) || count($ride) !== 8) {
         return false;
     }
     [$kind, $color, $time] = $ride;
-    foreach (array_slice($ride, 3) as $number) {
-        if (!is_int($number) && !is_float($number) || abs($number) > 20000) {
+    foreach ([20000, 20000, 4, 400, 1] as $i => $most) {
+        $number = $ride[$i + 3];
+        if (!is_int($number) && !is_float($number) || abs($number) > $most) {
             return false;
         }
     }
@@ -304,15 +308,14 @@ final class Server
         }
     }
 
-    /** Go to a year, and hear which rides there are. A page that stays asks again, to know that the line still works. */
+    /** Go to a year. A page that stays there says so again and again, and the answer shows that the line still works. */
     private function visit(Visitor $visitor, int $year): void
     {
         if ($visitor->year !== $year) {
             $this->dismount($visitor);
             $visitor->year = $year;
         }
-        $others = array_filter($this->riders($year), fn($other) => $other !== $visitor);
-        $visitor->say(['year' => $year, 'here' => array_values(array_map(fn($other) => $other->ride[0], $others))]);
+        $visitor->say(['year' => $year]);
     }
 
     private function ride(Visitor $visitor, array $ride): void

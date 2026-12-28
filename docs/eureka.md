@@ -185,10 +185,10 @@ The two sides exchange short JSON messages over a WebSocket at `/eureka/live`:
 | From | Message | Meaning |
 |---|---|---|
 | Page | `{"year":1913}` | It shows this year. It repeats this every 15 seconds to see that the line still works. |
-| Service | `{"year":1913,"here":[7]}` | The answer, with the numbers of the other rides there |
-| Page | `{"ride":["auto",10048565,81234,-63.5,31.2,-1.47,25.3,0.4]}` | Its own ride: kind, color, time in milliseconds by its own clock, feet east and south of Main and Second, heading in radians to the left of north, speed in feet per second and steering from −1 to 1. This comes ten times a second, or once a second from a ride that stands. `null` means that the visitor got off. |
+| Service | `{"year":1913}` | The answer |
+| Page | `{"ride":["auto",10048565,81234,-63.5,31.2,-1.47,25.3,0.4]}` | Its own ride: kind, color, milliseconds since it began, feet east and south of Main and Second, heading in radians to the left of north, speed in feet per second and steering from −1 to 1. This comes ten times a second, or once a second from a ride that stands. `null` means that the visitor got off. |
 | Service | `{"year":1913,"rides":[[7,"auto",…]],"gone":[5]}` | The rides that have moved, each after its number, and those that are over |
 
-A ride is shown about a fifth of a second late, so that it can move evenly from one report to the next. On a slow connection the page waits longer by itself. A ride that isn’t reported for four seconds is over. A year holds 16 rides, and the service 200 visitors. Nobody else sees a seventeenth ride, and any further visitor has the town to themselves.
+A ride is shown about a fifth of a second late, so that it can move evenly from one report to the next. On a slow connection the page waits longer by itself. A ride that isn’t reported for four seconds is over. A page also removes any ride that it hasn’t heard of for five seconds. A year holds 16 rides, and the service 200 visitors. Nobody else sees a seventeenth ride, and any further visitor has the town to themselves.
 
 `scripts/check-multiplayer.php` tests the service and `scripts/check-multiplayer.mjs` the page. Both are part of `scripts/check.sh`.

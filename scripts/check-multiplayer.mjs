@@ -9,7 +9,7 @@ class Line {
   send(text) {
     const message = JSON.parse(text);
     this.said.push(message);
-    if (message.year && this.answers) this.hear({ year: message.year, here: [] });
+    if (message.year && this.answers) this.hear({ year: message.year });
     this.relay?.(message);
   }
   close() { if (this.readyState < 2) this.readyState = 2; }
@@ -27,7 +27,8 @@ function check(pass, message) {
 }
 
 await withScripts(async load => {
-  const [{ Others }, { Motion }, { Group, MeshBasicMaterial }] = await Promise.all(['others.js', 'motion.js', 'three.js'].map(load));
+  const [{ Others }, { Motion }, { Life }, { MODELS }, { BufferGeometry, Group, MeshBasicMaterial }] =
+    await Promise.all(['others.js', 'motion.js', 'modern/life.js', 'modern/cars.js', 'three.js'].map(load));
   const FRAME = 1000 / 60, ON_FOOT = {}, OPEN = () => true;
   const town = (year, rest) => ({ survey: { year }, plain: new MeshBasicMaterial(), moving: new Group(), h: (x, z) => x * .01 + z * .02, add(...parts) { this.moving.add(...parts); }, ...rest });
   const drive = (car = true) => ({ motion: new Motion({ x: 0, z: 0, dx: 1, dz: 0, car }), chosen: { actor: { name: car ? 'auto' : 'grain', own: 0x995435 } } });
@@ -60,7 +61,7 @@ await withScripts(async load => {
   let told = reports();
   const m = own.motion, [kind, color, time, x, z, yaw, speed, steer] = told.at(-1).ride;
   check(told.length >= 48 && told.length <= 52, 'Report ten times a second: ' + told.length);
-  check(kind === 'auto' && color === 0x995435 && Number.isInteger(time) && clock - time < 101, 'Kind, color and time');
+  check(kind === 'auto' && color === 0x995435 && told[0].ride[2] === 0 && Number.isInteger(time) && time > 4850 && time <= 5000, 'Kind, color and the time since it set off: ' + time);
   check(Math.hypot(x - m.x, z - m.z) < 6 && Math.cos(yaw - m.yaw) > .98 && Math.abs(speed - m.speed) < 2 && steer === 1, 'and the place');
   check(Math.abs(m.yaw) > 4 && told.every(({ ride }) => Math.abs(ride[5]) <= 3.1416), 'A heading stays a heading after a full circle');
   ride(solo, own, { brake: true }, 4);
@@ -70,14 +71,15 @@ await withScripts(async load => {
   check(told.length >= 9 && told.length <= 11 && told.at(-1).ride[6] === 0, 'A ride that stands is reported once a second: ' + told.length);
   pass(1, now => solo.update(FRAME / 1000, now, ON_FOOT));
   check(JSON.stringify(reports()) === '[{"ride":null}]', 'Say once that the ride is over');
+  ride(solo, drive(false), { drive: 1 }, .1);
+  check(reports()[0].ride.slice(0, 3).join() === `saddle,${0x995435},0`, 'The next ride has nothing in common with the last one');
 
   // A network between two pages, which keeps the order but not the pace. `hold` stops it until then.
   function connect(delay, year = 1913) {
     const [a, from] = visit(year), [b, to] = visit(year), mail = [];
     const post = news => mail.push({ at: Math.max(mail.at(-1)?.at ?? 0, clock + delay()), news: { year, ...news } });
-    let rides = [];
-    from.relay = ({ ride }) => { if (ride) post({ rides: rides = [[7, ...ride]], gone: [] }); };
-    to.relay = () => post({ here: rides.map(([id]) => id) });
+    from.relay = ({ ride }) => { if (ride) post({ rides: [[7, ...ride]], gone: [] }); };
+    to.relay = () => post({});
     to.answers = false;
     from.open();
     to.open();
@@ -124,7 +126,7 @@ await withScripts(async load => {
     check(jolt < 4, `The ${name} jolts by ${jolt.toFixed(1)} feet per second between two frames`);
     const end = shown.at(-1), last = was.at(-1);
     check(Math.hypot(end.x - last.x, end.z - last.z) < .02 && Math.abs(Math.sin(end.yaw - last.yaw)) < .001 && end.speed === 0, `The ${name} comes to rest where it stands`);
-    check(car ? Math.abs(end.travel - last.travel) < 4 : end.gait.name === 'Walk' && shown.some(s => s.gait.name === 'Gallop'), `The ${name} moves its wheels or legs`);
+    check(car ? end.travel > 100 && Math.abs(end.travel - last.travel) < 4 : end.gait.name === 'Walk' && shown.some(s => s.gait.name === 'Gallop'), `The ${name} moves its wheels or legs`);
   }
 
   // A ride stands for a while and sets off again. Then the network stops for a moment. The ride goes on a little, waits
@@ -152,20 +154,32 @@ await withScripts(async load => {
   check(others.rides.size === 2 && parts() === 4, 'A car and a horse, each with its trail');
   far.hear({ year: 1913, rides: [at(3)], gone: [1] });
   check([...others.rides.keys()].join() === '2,3' && parts() === 4, 'One sets off and one stops');
-  far.hear({ year: 1913, here: [3, 4] });
-  check([...others.rides.keys()].join() === '3' && parts() === 2, 'The answer leaves out whoever has gone');
+  pass(4, now => others.update(FRAME / 1000, now, ON_FOOT));
+  far.hear({ year: 1913, rides: [at(3)], gone: [] });
+  pass(2, now => others.update(FRAME / 1000, now, ON_FOOT));
+  check([...others.rides.keys()].join() === '3' && parts() === 2, 'Nobody stands around whom one hears nothing more of');
   far.hear({ year: 1921, rides: [at(4)], gone: [3] });
   far.hear({ year: 1913, rides: [at(5, 'k5'), at(6, 'grain'), at(7, 'toString')], gone: [] });
   check([...others.rides.keys()].join() === '3', 'No news from elsewhere, and no ride that this year doesn’t have');
-  const modern = town(2026, { meet: () => Object.assign(new Group(), { update() {}, dispose() { this.removeFromParent(); } }), paved: () => true });
+  const odd = [[4, 'auto', 1, 1000], [...at(4), 9], ...[3, 4, 5, 6, 7, 8].map(i => Object.assign(at(4), { [i]: i % 2 ? null : '7' }))];
+  far.hear({ year: 1913, rides: [...odd, ...odd.map(([, ...rest]) => [3, ...rest])], gone: [] });
+  pass(1, now => others.update(FRAME / 1000, now, ON_FOOT));
+  const { x: east, z: south, yaw: heading } = others.rides.get(3).motion;
+  check(others.rides.size === 1 && east === 5 && south === 6 && heading === 0, 'A ride told in another way does no harm');
+  const fleet = { kind: name => ({ spec: MODELS[name], body: new BufferGeometry(), wheel: new BufferGeometry(), material: new MeshBasicMaterial() }) };
+  const modern = town(2026, { fleet, meet: Life.prototype.meet, paved: () => true });
   far.said.length = 0;
   far.answers = false;
   others.visit(2026, modern);
   check(!others.rides.size && !parts() && JSON.stringify(far.said) === '[{"year":2026}]', 'Another year, and nobody comes along');
   far.hear({ year: 1913, rides: [at(3)], gone: [] });
-  await load('modern/life.js');
   far.hear({ year: 2026, rides: [at(8, 'auto'), at(9, 'saddle'), at(10, 'k5')], gone: [] });
-  check([...others.rides.keys()].join() === '10' && modern.moving.children.length === 2, 'Only cars of today in 2026');
+  check([...others.rides.keys()].join() === '10' && modern.moving.children.length === 3, 'Only cars of today in 2026, each with its shade and trail');
+  others.update(0, clock, ON_FOOT);
+  const wheels = () => others.rides.get(10).model.wheels.instanceMatrix.array.join(), rest = wheels();
+  far.hear({ year: 2026, rides: [[10, 'k5', 1, 1500, 5, 0, 0, 12, 0]], gone: [] });
+  pass(.7, now => others.update(FRAME / 1000, now, ON_FOOT));
+  check(wheels() !== rest && !fleet.ride, 'They turn their wheels, and one’s own traffic doesn’t stop for them');
 
   // The line breaks. Everyone else is gone until it's back, and one's own ride goes on
   const count = lines.length, rider = drive();

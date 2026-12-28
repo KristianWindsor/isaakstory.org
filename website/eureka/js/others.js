@@ -12,7 +12,8 @@ const PACE = 95;       // between two reports of a ride that moves
 const REST = 1000;     // and of one that stands
 const HAND = 120;      // how long a report is kept in hand, so that the next one is there when it's needed
 const CARRY = 300;     // how long a ride goes on without news
-const ASK = 15000;     // between two questions who is there. The answer also shows that the line still works
+const GONE = 5000;     // until a ride is over that one hears nothing more of
+const ASK = 15000;     // between two messages that ask for an answer, to know that the line still works
 const ANSWER = 8000;   // how long to wait for one
 const SOON = 1000;     // until the first try to get a lost line back. Each one after that waits twice as long
 const SELDOM = 120000; // at most
@@ -39,6 +40,7 @@ class Ride {
   }
 
   hear(report, now) {
+    this.heard = now;
     const last = this.reports.at(-1), late = now - report[0];
     if (last?.[0] >= report[0]) return;
     if (last) report[3] = last[3] + angle(report[3] - last[3]);
@@ -107,7 +109,10 @@ export class Others {
     } else if (this.asked > this.heard && now - this.asked > ANSWER) this.lost();
     else if (now - this.asked > ASK) this.ask(now);
     this.report(now, riding);
-    for (const ride of this.rides.values()) ride.update(dt, now, still);
+    for (const [id, ride] of this.rides) {
+      if (now - ride.heard > GONE) this.part(id);
+      else ride.update(dt, now, still);
+    }
   }
 
   call(now) {
@@ -139,25 +144,28 @@ export class Others {
       return;
     }
     if (!this.out && !m.speed && !m.turn) return;
+    if (!this.out) this.since = now; // each ride has a clock of its own, so that nobody can link two of them
     const place = [round(m.x, 2), round(m.z, 2), round(angle(m.yaw), 4), round(m.speed, 2), round(m.steer, 2)];
     if (this.out && now - this.told < (place.join() === this.out ? REST : PACE)) return;
     this.out = place.join();
     this.told = now;
-    this.say({ ride: [m.car ? chosen.actor.name : 'saddle', chosen.actor.own, Math.round(now), ...place] });
+    this.say({ ride: [m.car ? chosen.actor.name : 'saddle', chosen.actor.own, Math.round(now - this.since), ...place] });
   }
 
-  /** News of the rides that have moved and of those that are over, or the answer which ones there are. */
-  hear({ year, here, rides = [], gone = [] }, now) {
+  /** News of the rides that have moved and of those that are over, or just the year as an answer. */
+  hear({ year, rides = [], gone = [] }, now) {
     this.heard = now;
     this.wait = SOON;
     if (year !== this.year) return; // from the town just left
     for (const [id, kind, own, ...report] of rides) {
+      // A later version may tell more or less than this one knows how to draw.
+      if (report.length !== 6 || !report.every(Number.isFinite)) continue;
       // Cars have changed since, and horses have gone.
       if (this.life.meet ? !RIGS[kind]?.car?.modern : kind !== 'auto' && kind !== 'saddle') continue;
       if (!this.rides.has(id)) this.rides.set(id, new Ride(this.life, kind, own, report));
       this.rides.get(id).hear(report, now);
     }
-    for (const id of here ? [...this.rides.keys()].filter(id => !here.includes(id)) : gone) this.part(id);
+    for (const id of gone) this.part(id);
   }
 
   part(id) {

@@ -31,17 +31,14 @@ const BROWSER = [
     'Sec-WebSocket-Version' => '13', 'Sec-WebSocket-Key' => 'dGhlIHNhbXBsZSBub25jZQ==',
 ];
 
-/** Open a page that shows this year, and check how many rides it's told of. */
-function open(?int $year, int $rides = 0): mixed
+/** Open a page that shows this year. */
+function open(int $year): mixed
 {
     [$socket, $head] = request('/eureka/live', BROWSER);
     // The example of RFC 6455, section 1.3
     check(str_starts_with($head, 'HTTP/1.1 101 ') && str_contains($head, "\r\nSec-WebSocket-Accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo="), "No WebSocket: $head");
-    if ($year) {
-        say($socket, ['year' => $year]);
-        $there = hear($socket);
-        check($there['year'] === $year && count($there['here']) === $rides, "$rides rides expected in $year: " . json_encode($there));
-    }
+    say($socket, ['year' => $year]);
+    check(hear($socket) === ['year' => $year], "The service must answer for $year");
     return $socket;
 }
 
@@ -97,6 +94,7 @@ $ways = [
     ['200 OK', '/', []], // Kubernetes asks whether the service is well
     ['404 Not Found', '/eureka/', BROWSER],
     ['400 Bad Request', '/eureka/live', ['Host' => 'isaakstory.org']],
+    ['400 Bad Request', '/eureka/live', ['Upgrade' => 'h2c'] + BROWSER],
     ['400 Bad Request', '/eureka/live', ['Sec-WebSocket-Key' => 'short'] + BROWSER],
     ['403 Forbidden', '/eureka/live', ['Origin' => 'https://example.com'] + BROWSER],
     ['403 Forbidden', '/eureka/live', ['Origin' => 'null'] + BROWSER],
@@ -124,18 +122,17 @@ $news = hear($phone);
 check($news['rides'] === [[$id, ...$car(1100, 15.5)]], 'A ride keeps its number while it lasts');
 check(!hear($elsewhere, .2) && !hear($laptop, .1), 'Nobody hears of another year or of their own ride');
 
-// Someone who comes later is told which rides there are. Getting off, changing the year, leaving and vanishing all end a ride.
-$late = open(1913, 2);
-check(hear($late, .1) === null, 'and hears of a ride with its next report');
-say($laptop, ['ride' => $car(1200, 20)]);
-check(hear($phone) === hear($late), 'just like everyone else');
+// Someone who comes later hears of a ride with its next report. Getting off, changing the year, leaving and vanishing all end it.
+$late = open(1913);
+say($laptop, ['ride' => $car(1200, 20.5)]);
+check(hear($late)['rides'] === [[$id, ...$car(1200, 20.5)]] && hear($phone)['rides'][0][0] === $id, 'Whoever comes later hears the same');
 say($laptop, ['ride' => null]);
 check(hear($phone) === ['year' => 1913, 'rides' => [], 'gone' => [$id]] && hear($late)['gone'] === [$id], 'Getting off ends the ride');
 say($laptop, ['ride' => $car(2000)]);
 $again = hear($phone)['rides'][0][0];
 check($again !== $id && hear($late)['rides'][0][0] === $again, 'The next ride has another number');
 say($laptop, ['year' => 1921]);
-check(hear($laptop) === ['year' => 1921, 'here' => []] && hear($phone)['gone'] === [$again] && hear($late)['gone'] === [$again], 'Changing the year ends the ride');
+check(hear($laptop) === ['year' => 1921] && hear($phone)['gone'] === [$again] && hear($late)['gone'] === [$again], 'Changing the year ends the ride');
 say($laptop, ['ride' => $car(3000)]);
 $there = hear($elsewhere);
 check($there['year'] === 1921 && count($there['rides']) === 1 && !hear($phone, .2), 'The ride goes on in the other year only');
@@ -170,17 +167,19 @@ $bad = [
     ...array_map(fn($ride) => json_encode(['ride' => $ride]), [
         [], 'auto', array_slice($car(), 1), [...$car(), 1], ['auto' => 1], ['AUTO'] + $car(), ['<b>'] + $car(), [7] + $car(),
         array_replace($car(), [1 => -1]), array_replace($car(), [1 => 0x1000000]), array_replace($car(), [2 => 1.5]), array_replace($car(), [2 => -1]),
-        array_replace($car(), [3 => 20001]), array_replace($car(), [4 => '4']), array_replace($car(), [5 => null]), array_replace($car(), [7 => [1]]),
+        array_replace($car(), [3 => 20001]), array_replace($car(), [4 => -20001]), array_replace($car(), [5 => 4.1]), array_replace($car(), [6 => 401]), array_replace($car(), [7 => -1.1]),
+        array_replace($car(), [4 => '4']), array_replace($car(), [5 => null]), array_replace($car(), [7 => [1]]),
     ]),
     '{"ride":["auto",1,1,1e999,0,0,0,0]}',
 ];
-$guest = open(1898, 1);
+$guest = open(1898);
 foreach ($bad as $message) {
     say($guest, $message);
     check(!hear($watcher, .03) && !hear($guest, 0), "Ignore $message");
 }
-say($guest, ['ride' => $car(7)]);
-check(hear($watcher)['rides'][0][3] === 7, 'and hear what comes after it');
+$flat_out = ['k5', 0, 7, -5280.5, 5280, 3.1416, 198.25, 1];
+say($guest, ['ride' => $flat_out]);
+check(array_slice(hear($watcher)['rides'][0], 1) === $flat_out, 'and hear what comes after it');
 
 // What no browser would send ends the connection
 $broken = [
@@ -200,17 +199,21 @@ foreach ($broken as $i => [$code, $bytes]) {
 }
 
 // A year holds 16 rides. The next one to ask gets in once somebody leaves.
-$riders = array_map(fn($i) => open(2026, 0), range(1, 17));
+$watcher = open(2026);
+$riders = array_map(fn() => open(2026), range(0, 16));
 foreach ($riders as $i => $rider) {
-    say($rider, ['ride' => array_replace($car(), [0 => 'k5', 2 => $i])]);
+    say($rider, ['ride' => $car($i)]);
     usleep(2000);
 }
-open(2026, 16);
-fclose(array_shift($riders));
-usleep(100_000);
-open(2026, 15);
-say(end($riders), ['ride' => $car(99)]);
-open(2026, 16);
+$there = [];
+while ($news = hear($watcher, .3)) {
+    $there += array_column($news['rides'], 0, 3); // the number of each ride, by its time
+}
+check(array_keys($there) === range(0, 15), 'Sixteen rides expected: ' . json_encode($there));
+fclose($riders[0]);
+check(hear($watcher)['gone'] === [$there[0]], 'One of them leaves');
+say($riders[16], ['ride' => $car(99)]);
+check(hear($watcher)['rides'][0][3] === 99, 'and the last one gets in');
 
 check(proc_get_status($service)['running'], 'The service is still up');
 echo "Checked the multiplayer service: connections, years, disconnects and broken input.\n";
