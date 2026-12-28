@@ -1,0 +1,13 @@
+[
+  {"name": "budjak", "bounds": [28.2, 45.48, 31.04, 47.02], "osm": true},
+  {"name": "spree", "bounds": [12.66, 51.97, 14.2, 53.05], "osm": true},
+  {"name": "tatras", "bounds": [19.19, 48.8, 21.13, 50.05], "osm": true},
+  {"name": "prut", "bounds": [23.34, 47.92, 25.73, 49.21], "osm": true},
+  {"name": "lodz", "bounds": [18.55, 51.12, 20.17, 52.27], "osm": true},
+  {"name": "weser", "bounds": [7.7, 52.72, 9.7, 54.16], "osm": true},
+  {"name": "solent", "bounds": [-1.96, 50.41, -0.67, 51.13], "osm": true},
+  {"name": "hudson", "bounds": [-74.58, 40.2, -73.52, 41.22], "osm": true},
+  {"name": "james", "bounds": [-98.53, 42.48, -96.2, 43.91], "osm": false},
+  {"name": "eureka", "bounds": [-100.1, 45.32, -99.035, 46.18], "osm": false},
+  {"name": "knife", "bounds": [-102.75, 46.45, -100.33, 47.81], "osm": false}
+]
