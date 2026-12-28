@@ -12,16 +12,15 @@ function exampleSite(): string
 {
     $root = sys_get_temp_dir() . '/isaakstory-' . bin2hex(random_bytes(6));
     $site = "$root/website";
-    mkdir("$site/history", 0777, true);
-    mkdir("$site/family-tree/js", 0777, true);
-    foreach (['research' => "$root/research", 'website/family-tree/data' => "$site/family-tree/data"] as $from => $to) {
-        symlink(realpath($from), $to);
+    foreach (['history', 'family-tree/js', 'family-tree/data', 'lib', 'img'] as $name) {
+        mkdir("$site/$name", 0777, true);
     }
-    mkdir("$site/lib");
-    foreach (array_diff(array_map('basename', glob('website/*', GLOB_ONLYDIR)), ['history', 'family-tree', 'lib']) as $name) {
-        symlink(realpath("website/$name"), "$site/$name");
+    symlink(realpath('research'), "$root/research");
+    foreach ([...array_diff(glob('website/*', GLOB_ONLYDIR), ['website/history', 'website/family-tree', 'website/lib', 'website/img']),
+        ...glob('website/img/*', GLOB_ONLYDIR)] as $directory) {
+        symlink(realpath($directory), $site . substr($directory, strlen('website')));
     }
-    foreach ([...glob('website/*.*'), ...glob('website/lib/*'), ...glob('website/history/*.{css,js}', GLOB_BRACE)] as $file) {
+    foreach ([...glob('website/*.*'), ...glob('website/lib/*'), ...glob('website/history/*.{css,js}', GLOB_BRACE), 'website/family-tree/data/family.json'] as $file) {
         copy($file, $site . substr($file, strlen('website')));
     }
     file_put_contents("$site/family-tree/js/main.js", "// A tree without links to people\n");
@@ -139,7 +138,7 @@ $index = json_decode(page('/history/index.json'), true, 512, JSON_THROW_ON_ERROR
 check(count($index) === 5 && $index['musterdorf'] === ['title' => 'Musterdorf',
     'summary' => 'Musterdorf is a village with a mill.'], 'Wrong preview of Musterdorf');
 check($index['anna-muster-1850']['summary'] === 'Anna Muster (1850–c. 1921) ran the Muster & Beispiel store in Musterdorf with her cousin Otto.', 'The summary isn’t plain text');
-check($index['muster-beispiel-store']['eureka'] === 'store' && $index['ss-beispiel']['title'] === 'SS Beispiel', 'Wrong preview details');
+check($index['muster-beispiel-store']['eureka'] === ['store'] && $index['ss-beispiel']['title'] === 'SS Beispiel', 'Wrong preview details');
 
 // A long article: links, a dropped link, a caption, citations and facts
 contains('/history/anna-muster-1850', '<title>Anna Muster (1850–c. 1921) | IsaakStory.org</title>',
@@ -264,6 +263,59 @@ article('example.md', "---\ntree: c999\neureka: store\n---\n# Musterdorf\n\nNo d
 foreach (['The family tree has no c999', 'eureka: store already belongs to', 'Readers can\'t tell it from'] as $problem) {
     check(str_contains(problems(), $problem), "scripts/check-articles.php should report: $problem");
 }
+
+article('example.md', "---\neureka: 1893/main-310\n---\n# Example\n\nOpen.\n");
+check(str_contains(problems(), '1893/main-310 already belongs'), 'A place and its building led to different articles');
+foreach (['town', '1699/kulm', '2001/kulm'] as $entry) {
+    article('example.md', "---\nborders: $entry\n---\n# Example\n\nOpen.\n");
+    check(str_contains(problems(), "Unknown borders place: $entry"), "Accepted invalid map location $entry");
+}
+
+// An article can cover individual buildings, a city on the map and chapters of the novel.
+// The town link uses the building's name at the time, even if the article has a different title.
+[$one, $two, $three] = array_map(fn($file) => basename($file, '.md'), glob('website/novel/chapter[0-9][0-9]-*.md'));
+[$first, $second] = preg_replace('/^chapter\d+-/', '', [$one, $two]);
+article('example.md', "---\neureka: 1898/market-229; 1893/market-229\nborders: 1873/warsaw\nnovel: $second; $first\n---\n# Example\n\nOpen.\n");
+check(json_decode(page('/history/index.json'), true)['example'] === ['title' => 'Example', 'summary' => 'Open.', 'kind' => 'place',
+    'eureka' => ['1898/market-229', '1893/market-229'], 'borders' => 'warsaw'], 'Wrong preview of buildings and a city');
+contains('/history/example', 'href="/eureka/#1898/market-229">Bank of Eureka in 3D, 1898</a>', 'href="/borders/#1873/warsaw">Warsaw on the map of Europe, 1873</a>',
+    "In the novel</h2><p><a href=\"/novel/$one\">", "</a> · <a href=\"/novel/$two\">");
+contains("/novel/$two", 'The history behind this chapter</h2>', '<p><a href="/history/example">Example</a></p>');
+check(!str_contains(page("/novel/$three"), 'The history behind'), 'A chapter without articles has an empty list of them');
+check(problems() === '', 'Buildings, cities and chapters should work: ' . problems());
+article('example.md', "---\neureka: 1898/market-117\n---\n# Example\n\nOpen.\n");
+contains('/history/example', 'href="/eureka/#1898/market-117">Example in 3D, 1898</a>');
+article('example.md', "---\neureka: store; 1898/nowhere; market-229\nborders: nowhere\nnovel: $first; $two\n---\n# Example\n\nOpen.\n");
+foreach (['store already belongs', 'eureka place: 1898/nowhere', 'eureka place: market-229', 'borders place: nowhere', "no chapter named $two"] as $problem) {
+    check(str_contains(problems(), $problem), "scripts/check-articles.php should report: $problem");
+}
+// A city can be younger than the year in which the map opens
+foreach (['odesa' => '1795/odesa">Odessa', '1700/saintpetersburg' => '1700/saintpetersburg">Saint Petersburg'] as $city => $link) {
+    article('example.md', "---\nborders: $city\n---\n# Example\n\nOpen.\n");
+    contains('/history/example', "href=\"/borders/#$link on the map of Europe, " . substr($link, 0, 4));
+}
+article('example.md', null);
+
+// Links to articles from the rest of the site
+$file = "$site/family-tree/data/family.json";
+$family = json_decode(file_get_contents($file), true);
+$linked = function (string $key, string $text) use ($file, $family): string {
+    $family['people'][0][$key] = $text;
+    file_put_contents($file, json_encode($family));
+    return problems();
+};
+$works = '[One](/history/anna-muster-1850#the-store), [two](/history/not-yet#part), [three](/family-tree/#person/c207), [four](/eureka/#1893/photo/wheat)'
+    . ', [five](/eureka/#1898/market-229) and [six](/borders/#1809)';
+check($linked('bio', $works) === '', 'These links should work: ' . $linked('bio', $works));
+foreach (['/history/anna-muster-1850#nowhere', '/history/Anna-Muster-1850', '/history/musterdorf.md', '/family-tree/#person/c999', '/family-tree/#c207',
+    '/eureka/#1898/photo/wheat', '/eureka/#1898/nowhere', '/eureka/#1893/Store', '/eureka/#store', '/eureka/#1700', '/borders/#kulm', '/borders/#1650/kulm', '/nowhere'] as $href) {
+    check(str_contains($linked('note', "See [this]($href)."), "website/family-tree/data/family.json\n  Broken link to $href"), "scripts/check-articles.php missed $href");
+}
+check(str_contains($linked('born', '[1796](/history/musterdorf)'), 'Links don’t work in “born”: /history/musterdorf'), 'scripts/check-articles.php missed a link that isn’t shown');
+file_put_contents($file, json_encode($family));
+file_put_contents("$site/img/gallery.md", "# Gallery\n\n![A view](/img/photos/1892-eureka-wheat-market.jpg)\n\n*[Musterdorf](/history/musterdorf), [later](/history/not-yet)*\n");
+check(preg_match_all('/Broken link/', problems()) === 1 && str_contains(problems(), "img/gallery.md\n  Broken link to /history/not-yet"), 'scripts/check-articles.php missed a gallery');
+unlink("$site/img/gallery.md");
 
 // References that never reach the source itself get a note
 article('example.md', "# Example\n\nOpen.[^copy][^both][^offline][^why]\n\n[^copy]: [Life](../../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)\n"

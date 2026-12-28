@@ -1,6 +1,7 @@
 ---
 borders: sofiental
 aliases: Sophiental; Sophienthal; Sofiivka; Софіївка; Karpenko; Ryleeva-dacha; Софиенталь
+novel: the-locked-wells; it-has-been-decided; the-crossing
 facts:
   Settled: About 1859
   Today: Sofiivka, Odesa region, Ukraine
@@ -56,7 +57,7 @@ The danger became plain in 1873, when drought destroyed the harvest and the tena
 
 ## Leaving
 
-Families from the village began leaving for Dakota Territory in the 1870s. Daniel and Dorothea Schulz left in 1874, Gottlieb’s brother [Johann](johann-isaak-1842.md) in 1876, and Simon Schulz with the family of Martin Herrmann in 1877. Gottlieb, Louise and nine children [followed in 1878](isaak-crossing-1878.md).[^departures] Other tenants looked for land closer by. Fourteen of them founded the village of Pawlowka, also in Bessarabia, in 1888.[^pawlowka]
+Several families who had lived in Sofiental emigrated to Dakota Territory in the 1870s. Daniel and Dorothea Schulz settled there in 1874 and Gottlieb’s brother [Johann](johann-isaak-1842.md) in 1876. The families of Simon Schulz and Martin Herrmann crossed together in 1877. Gottlieb, Louise and nine children followed on the [*Mosel*](mosel.md#isaak-passengers) in 1878.[^departures] Other tenants looked for land closer by. Fourteen of them founded the village of Pawlowka, also in Bessarabia, in 1888.[^pawlowka]
 
 ## Sale and later history
 

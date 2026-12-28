@@ -4,6 +4,7 @@ import { LAYER, clamp, rgb } from './kit.js';
 import { wallHeight } from './buildings.js';
 import { $ } from './guide.js';
 import { reachOf } from './scenes.js';
+import { fill, introduce } from '../../history/links.js';
 
 const radians = Math.PI / 180;
 
@@ -352,7 +353,10 @@ export class Album {
     $('views').value = view.id;
     $('photo-title').textContent = view.title;
     $('plate-count').textContent = (this.views.indexOf(view) + 1) + ' of ' + this.views.length;
-    $('photo-caption').textContent = view.text;
+    // Keep the stop open when a reader follows either link in the photograph notes.
+    const tab = !$('tour').hidden;
+    fill($('photo-caption'), view.text, { tab });
+    introduce($('photo-article'), [view.place, ...view.years.map(y => y + '/' + view.building)], { tab });
     $('credit').textContent = view.credit;
     $('credit').href = source.url || 'https://github.com/KristianWindsor/isaakstory.org/blob/main/' + source.repo;
     $('full-size').href = img.src = view.src;

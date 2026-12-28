@@ -1,6 +1,7 @@
 ---
 tree: c117r
 aliases: Louise Isaak; Louisa Strimske; Elisabeth Stremsky; Anna Louisa Striemske; Anna Elisabeth Isaak
+novel: kolonne; the-capping; give-us-this-day; the-same-stars; the-locked-wells; the-quiet-son
 facts:
   Born: April 10, 1799 · Poland
   Died: June 12, 1882 · Kulm, Bessarabia
@@ -19,7 +20,7 @@ The church records of Kulm call her Louise, Louisa, Elisabeth, Anna Elisabeth an
 
 ## Early life
 
-Louise was born in Poland[^death] on April 10, 1799, and confirmed in the Lutheran church in 1814, soon after her fifteenth birthday.[^book] Few Lutheran pastors served the Germans of central Poland, and in most of their villages a schoolmaster led the services.[^worship] That fall the first German settlers from the Duchy of Warsaw reached Bessarabia. They wintered in Moldavian villages and founded [Kulm](kulm-bessarabia.md) in the spring of 1815.[^treichel]
+Louise was born in Poland[^death] on April 10, 1799, and confirmed in the Lutheran church in 1814, soon after her fifteenth birthday.[^book] Few Lutheran pastors served the Germans of central Poland, and in most of their villages a schoolmaster led the services.[^worship] The families who [founded Kulm](founding-of-kulm-1815.md) reached Bessarabia that fall. They wintered in Moldavian villages and moved onto the steppe in the spring of 1815.[^treichel]
 
 Two other Struempskes of her generation lived in the colony. Samuel (1807–1880) was godfather to her son Johann Samuel. Anna Rosina, the wife of Christian Stelter, was godmother to Gottlieb and August, and Karl was godfather to one of the Stelters’ sons.[^births] They may have been her brother and sister.
 
@@ -33,7 +34,7 @@ Their children were born between 1820 and 1847, the last when Louise was 48. Kar
 
 Karl died of consumption on August 25, 1853. Louise was 54. Johann was eleven, Daniel eight and Martin six, and August had turned fourteen that week.[^children] The three youngest were living with her in 1858.[^census] She remained at house 93 after Daniel came of age, and Gottfried and Carl had their households there too.[^wahl]
 
-In her last years the family began leaving for America. [Johann](johann-isaak-1842.md) sailed in 1876, and [Gottlieb followed in 1878](isaak-crossing-1878.md) with nine of her grandchildren.[^mosel] August and Martin emigrated later.[^later]
+In her last years the family began leaving for America. [Johann](johann-isaak-1842.md) sailed in 1876, and Gottlieb followed in April 1878 with nine of her grandchildren. Both crossed on the [*Mosel*](mosel.md#isaak-passengers).[^mosel] The August Isaac on the ship’s November passenger list was probably her son August. Martin also emigrated.[^later]
 
 Louise died at Kulm on June 12, 1882, at the age of 83 years, two months and two days.[^death]
 
@@ -50,4 +51,4 @@ Louise died at Kulm on June 12, 1882, at the age of 83 years, two months and two
 [^children]: The article on [Karl Isaak](karl-isaak-1796.md#children) lists the children and their records.
 [^wahl]: Dale Wahl, [index to the Bessarabian family books](https://www.odessa3.org/collections/bess/bessind/link/bipart1.txt), Kulm, 1861–80, house 93.
 [^mosel]: Passenger lists of the *Mosel*, New York, May 1, 1876, [no. 194](https://archive.org/details/passengerlistsof0403unit/page/n8/mode/1up), and April 13, 1878, [nos. 235–238](https://archive.org/details/passengerlistsof0412unit/page/n199/mode/1up) and [239–245](https://archive.org/details/passengerlistsof0412unit/page/n200/mode/1up). · Transcriptions: [1876](../../research/sources/dakota/mosel-1876-05-01-passenger-manifest.md), [1878](../../research/sources/dakota/mosel-1878-04-13-passenger-manifest.md)
-[^later]: Passenger list of the *Mosel*, New York, November 9, 1878, [no. 294](https://archive.org/details/passengerlistsof0415unit/page/n869/mode/1up) (August), and [Martin Isaak](https://www.wikitree.com/wiki/Isaak-249) on WikiTree. · [Transcription](../../research/sources/dakota/mosel-1878-11-09-passenger-manifest.md) · [Research notes](../../research/dossiers/people/karl-isaak-1796.md#martin-in-dakota)
+[^later]: Passenger list of the *Mosel*, New York, November 9, 1878, [no. 294](https://archive.org/details/passengerlistsof0415unit/page/n869/mode/1up) (August), and [Martin Isaak](https://www.wikitree.com/wiki/Isaak-249) on WikiTree. · [Transcription](../../research/sources/dakota/mosel-1878-11-09-passenger-manifest.md) · Research notes on [August](../../research/dossiers/events/bessarabia-to-dakota-1874.md#the-november-party) and [Martin](../../research/dossiers/people/karl-isaak-1796.md#martin-in-dakota)

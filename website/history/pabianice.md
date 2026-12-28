@@ -2,6 +2,7 @@
 kind: place
 borders: pabianice
 aliases: Fabianitz; Fabianice; Pabianitz; Burgstadt
+novel: the-year-of-the-locust; frozen-ghosts; the-tsars-manifesto; kolonne
 facts:
   Country: Poland
   Region: Łódź Voivodeship

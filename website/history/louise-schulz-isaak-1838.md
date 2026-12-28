@@ -1,6 +1,7 @@
 ---
 tree: c152s
 aliases: Louise Isaak; Luise Schulz; Louisa Isaack
+novel: give-us-this-day; the-locked-wells; it-has-been-decided; the-crossing; wide-open-spaces; the-quiet-son; in-this-place-we-do-not-want-to-die; the-hardware-store; the-golden-wedding
 facts:
   Born: February 25, 1838 · Kulm, Bessarabia
   Parents: Johann Schulz and Christina Winter
@@ -40,7 +41,7 @@ Louise had six more children during these years: Daniel, Solomon, Wilhelmine, Ma
 
 ## Emigration
 
-The steamship [*Mosel*](mosel.md) [reached New York](isaak-crossing-1878.md) on April 13, 1878. Louise, who was forty, had nine children with her, from Regina, who was twenty-two, to Antonia, not quite two. Much of her family was on the same ship:[^mosel]
+The steamship [*Mosel*](mosel.md#isaak-passengers) reached New York on April 13, 1878. Louise, who was forty, had nine children with her, from Regina, who was twenty-two, to Antonia, not quite two. The passenger list also includes several likely relatives.[^mosel]
 
 - her parents, Johann, 78, and Christina, 73
 - her brother Wilhelm Schulz, with his wife and eight children

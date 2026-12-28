@@ -2,12 +2,12 @@
   "about": "Stories attached to places on the maps. 'buildings' names the building record in each survey; 'spot' (feet east and south of Main and Second) locates the site in years without one. The where field gives a historical locator. Sanborn numbers can change between surveys. 'certainty' is documented, probable or possible, and says how sure we are that the family connection belongs to this spot. The order is the order of the list and of the Next button.",
   "places": [
     {
-      "id": "store", "kind": "family", "pin": "Isaak store", "pins": { "2020": "Old Isaak store?" }, "title": "The Mewing & Isaak store", "spot": [-47, -86], "certainty": "documented",
+      "id": "store", "kind": "family", "pin": "Isaak store", "pins": { "2026": "Old Isaak store?" }, "title": "The Mewing & Isaak store", "spot": [-47, -86], "certainty": "documented",
       "where": "Main Street, at Second", "today": "northwest corner of G Avenue and 8th Street",
-      "buildings": { "1893": "main-310", "1898": "main-310", "1904": "main-310", "1913": "main-310", "1921": "main-310", "2020": "main-310" },
+      "buildings": { "1893": "main-310", "1898": "main-310", "1904": "main-310", "1913": "main-310", "1921": "main-310", "2026": "main-310" },
       "story": [
-        "David Isaak and Charles Mewing sold hardware here. Their names stood on the pediment, and an outside stair climbed the Second Street side to the upper floor.",
-        "David’s father Gottlieb joined them. He remembered how customers bought on credit. When some moved away, their bills went unpaid. Mewing left Eureka in 1897, and the Isaaks kept the store. In 1920 Gottlieb conveyed his interest in this corner lot to David’s widow, Hannah, for $90. In 1942 the family’s shares went to Edward R. Isaak."
+        "[David Isaak](/family-tree/#person/c207) and [Charles Mewing](/history/charles-mewing) sold hardware here. Their names stood on the pediment, and an outside stair climbed the Second Street side to the upper floor.",
+        "David’s father [Gottlieb](/family-tree/#person/c152) joined them. He remembered how customers bought on credit. When some moved away, their bills went unpaid. Mewing left Eureka in 1897, and the Isaaks kept the store. In 1920 Gottlieb conveyed his interest in this corner lot to David’s widow, [Hannah](/family-tree/#person/c207r), for $90. In 1942 the family’s shares went to [Edward R. Isaak](/family-tree/#person/c214)."
       ],
       "years": {
         "1893": "The map marks an iron-clad hardware store with an outside stair. Next door, 309 Main sold jewelry and stationery.",
@@ -15,7 +15,7 @@
         "1904": "Hardware, with the implement platform next door. That December David advertised stock medicines and feed in his own name.",
         "1913": "Now a general store with a second, one-storey shop on the west side and a warehouse at the alley. A 1909 sale advertisement offered flannel, towels, trousers, overshoes, steel shovels and stovepipe.",
         "1921": "Marked “Variety” on the map. David had died in December 1917. The map draws an iron canopy over the sidewalk and a separate building for a car at the back.",
-        "2020": "The corner building at 802 G Avenue has the outline of the store on the 1921 and 1939 maps and the height printed in 1898 and 1904. The 1939 map prints 20 feet, which doesn’t fit. It looks like the same building, but the view from above can’t show how much of the original remains."
+        "2026": "The corner building at 802 G Avenue has the outline of the store on the 1921 and 1939 maps and the height printed in 1898 and 1904. The 1939 map prints 20 feet, which doesn’t fit. It looks like the same building, but the view from above can’t show how much of the original remains. The city’s website lists a realty company here."
       },
       "model": "The early photo supplies the name panel, window pairs and stair. A later view shows the same corner with a plain cornice and a wide awning. We use that appearance in 1921. The transition date, paint colors and purpose of the roof poles are uncertain. The stair is inferred between the 1893 and 1913 drawings. Through 1904 the people and wagon out front follow the early photo.",
       "photos": [
@@ -27,11 +27,11 @@
       "sources": ["photo-store", "eureka-views", "photo-notes", "deeds", "memoir", "mewing", "sale-1909", "david-obituary", "watkins", "dossier"]
     },
     {
-      "id": "david", "kind": "family", "pin": "David & Hannah Isaak", "pins": { "2020": "David & Hannah’s lot" }, "title": "David and Hannah Isaak’s house", "spot": [-316, 318], "certainty": "documented",
+      "id": "david", "kind": "family", "pin": "David & Hannah Isaak", "pins": { "2026": "David & Hannah’s lot" }, "title": "David and Hannah Isaak’s house", "spot": [-316, 318], "certainty": "documented",
       "where": "501 Pfeffer Street, at Third", "today": "northeast corner of H Avenue and 9th Street",
-      "buildings": { "1893": "pfeffer-501", "1898": "pfeffer-501", "1904": "pfeffer-501", "1913": "pfeffer-501", "1921": "pfeffer-501", "2020": "house-313w-321s" },
+      "buildings": { "1893": "pfeffer-501", "1898": "pfeffer-501", "1904": "pfeffer-501", "1913": "pfeffer-501", "1921": "pfeffer-501", "2026": "house-313w-321s" },
       "story": [
-        "David’s $100 deed to this corner is dated 30 November 1891. It was filed nearly 29 years later. In 1900 the census taker found David, Hannah and four children, including Albert, on Pfeffer Street. Two households earlier he had visited lawyer Charles N. Herreid, who became governor of South Dakota the following January.",
+        "David’s $100 deed to this corner is dated 30 November 1891. It was filed nearly 29 years later. In 1900 the census taker found David, [Hannah](/family-tree/#person/c207r) and four children, including [Albert](/family-tree/#person/c210), on Pfeffer Street. Two households earlier he had visited lawyer Charles N. Herreid, who became governor of South Dakota the following January.",
         "A sketch written for the town’s fiftieth birthday says the family’s first two-room house survived inside the later one."
       ],
       "years": {
@@ -39,55 +39,55 @@
         "1898": "One storey, about 28 by 35 feet, with a shingle roof.",
         "1913": "There is a one-and-a-half-storey auto house on the lot, facing Third.",
         "1921": "David had died in December 1917. Hannah received his father’s share of the store while a widow.",
-        "2020": "A house stands on David’s lot. The 1921 outline fits loosely. It could be the same house, altered, or a later one."
+        "2026": "A house stands on David’s lot. The 1921 outline fits loosely. It could be the same house, altered, or a later one. The porch, the woman in the rocking chair and her twelve cats are imagined."
       },
       "sources": ["deeds", "census-1900-david", "herreid", "david-sketch", "dossier"]
     },
     {
-      "id": "gottlieb", "kind": "family", "pin": "Gottlieb & Louise Isaak", "pins": { "2020": "Gottlieb & Louise’s lot?" }, "title": "Gottlieb and Louise Isaak’s house", "spot": [-480, 438], "always": [2020], "certainty": "probable",
+      "id": "gottlieb", "kind": "family", "pin": "Gottlieb & Louise Isaak", "pins": { "2026": "Gottlieb & Louise’s lot?" }, "title": "Gottlieb and Louise Isaak’s house", "spot": [-480, 438], "always": [2026], "certainty": "probable",
       "where": "408 Pfeffer Street", "today": "south side of the line of H Avenue, just west of 9th Street",
       "buildings": { "1898": "pfeffer-408", "1904": "pfeffer-408", "1913": "pfeffer-408", "1921": "pfeffer-408" },
       "story": [
-        "A replacement deed names David’s father Gottlieb as the buyer of this lot in 1892. In 1900 the census found him and Louise on Pfeffer Street in a house they owned free of debt. This is probably that house.",
+        "A replacement deed names [David’s](/family-tree/#person/c207) father Gottlieb as the buyer of this lot in 1892. In 1900 the census found him and [Louise](/family-tree/#person/c152s) on Pfeffer Street in a house they owned free of debt. This is probably that house.",
         "Louise died on 1 May 1905. That September Gottlieb sold the lot to Jacob Stegmeier for $870. The couple had owned a second, smaller house in town too. Nobody has worked out where it stood."
       ],
       "years": {
         "1893": "On Pfeffer Street the map ends at Third, just short of Gottlieb’s lot.",
         "1898": "A small house of one and a half storeys, next to the German Presbyterian church.",
-        "1904": "In December the couple celebrated their golden wedding at the German Lutheran church, a short walk from here.",
+        "1904": "In December the couple celebrated their [golden wedding](/history/zion-lutheran-church-eureka#the-golden-wedding) at the German Lutheran church, a short walk from here.",
         "1913": "The map shows a longer house, with a rear section. The church beside it is gone.",
         "1921": "The map still shows a dwelling here. Gottlieb had died at Tripp in January.",
-        "2020": "The school covers most of the lot. The house stood about where a patch of lawn now fills an angle of the building, beside the drop-off loop."
+        "2026": "The school covers most of the lot. The house stood about where a patch of lawn now fills an angle of the building, beside the drop-off loop."
       },
       "sources": ["deeds", "census-1900-gottlieb", "memoir", "louise-obituary", "gottlieb-obituary", "wedding", "dossier"]
     },
     {
-      "id": "zion", "kind": "family", "pin": "German Lutheran church", "title": "The church of the golden wedding", "pins": { "1921": "Zion Lutheran Church", "2020": "Zion Lutheran Church" }, "spot": [-672, 90], "certainty": "documented",
+      "id": "zion", "kind": "family", "pin": "German Lutheran church", "title": "The church of the golden wedding", "pins": { "1921": "Zion Lutheran Church", "2026": "Zion Lutheran Church" }, "spot": [-672, 90], "certainty": "documented",
       "where": "Main Street, at Fourth", "today": "southeast corner of G Avenue and 10th Street, still the address of Zion Lutheran",
-      "buildings": { "1898": "main-201", "1904": "main-201", "1913": "main-201", "1921": "main-201", "2020": "g-909" },
+      "buildings": { "1898": "main-201", "1904": "main-201", "1913": "main-201", "1921": "main-201", "2026": "g-909" },
       "story": [
-        "On 17 December 1904 this church filled for the golden wedding of Gottlieb and Louise Isaak. It was the first the town had seen, according to Gottlieb’s obituary. The pastor gave the couple a Bible and invited everyone to go straight from the church to the town hall, where about 200 guests sat down to supper."
+        "On 17 December 1904 this church filled for the golden wedding of [Gottlieb](/family-tree/#person/c152) and [Louise Isaak](/family-tree/#person/c152s). It was the first the town had seen, according to Gottlieb’s obituary. [The pastor](/history/heinrich-reinhardt) gave the couple a Bible and invited everyone to go straight from the church to the town hall, where about 200 guests sat down to supper."
       ],
       "years": {
         "1898": "The map shows a wooden church, 16 feet to the eaves, with a three-storey tower on Main.",
         "1913": "The church has been enlarged into a cross shape and has a furnace and electric light.",
         "1921": "The map now calls it Zion Lutheran.",
-        "2020": "The brick church built in 1926 stands on the same corner."
+        "2026": "The brick church built in 1926 stands on the same corner."
       },
       "sources": ["wedding", "gottlieb-obituary", "city-churches", "dossier"]
     },
     {
-      "id": "stadthalle", "kind": "family", "pin": "Opera House", "pins": { "1893": "City Hall", "1921": "Town Hall", "2020": "City Hall" }, "title": "City Hall and the Opera House", "spot": [422, -78], "certainty": "probable",
+      "id": "stadthalle", "kind": "family", "pin": "Opera House", "pins": { "1893": "City Hall", "1921": "Town Hall", "2026": "Old City Hall" }, "title": "City Hall and the Opera House", "spot": [422, -78], "certainty": "probable",
       "where": "Market Street, at Main", "today": "northeast corner of G Avenue and 7th Street",
-      "buildings": { "1893": "market-130-131", "1898": "market-130-131", "1904": "market-130-131", "1913": "market-130-131", "1921": "market-130-131", "2020": "7th-613" },
+      "buildings": { "1893": "market-130-131", "1898": "market-130-131", "1904": "market-130-131", "1913": "market-130-131", "1921": "market-130-131", "2026": "7th-613" },
       "story": [
-        "After Gottlieb and Louise Isaak’s golden wedding in December 1904, guests went to the “Stadthalle”, the town hall. After supper came games and dancing. The town band and a boys’ orchestra took turns playing. In 1904 City Hall kept its fire hose at 129 Market. Next door, the Opera House had a large room upstairs with a stage and scenery. The newspaper doesn’t say which rooms the 200 guests used."
+        "After Gottlieb and Louise Isaak’s [golden wedding](/history/zion-lutheran-church-eureka#the-golden-wedding) in December 1904, guests went to the “Stadthalle”, the town hall. After supper came games and dancing. The town band and a boys’ orchestra took turns playing. In 1904 City Hall kept its fire hose at 129 Market. Next door, the Opera House had a large room upstairs with a stage and scenery. The newspaper doesn’t say which rooms the 200 guests used."
       ],
       "years": {
         "1893": "The map calls the whole building City Hall. In the wheat market photograph a large hip-roofed building stands under scaffolding. It may be this one.",
         "1898": "Opera hall upstairs, post office and offices below. The footlights burned coal oil.",
         "1921": "Town hall and post office.",
-        "2020": "City Hall was still on this corner in 2020, in a lower building. It moved to 8th Street a few years later."
+        "2026": "A lower building stands on the corner. It was City Hall until the city moved to 8th Street, by February 2025. Now it belongs to the county, for the sheriff."
       },
       "photos": [
         { "src": "/img/photos/1892-eureka-wheat-market.jpg", "alt": "Dozens of wagons loaded with grain sacks in a wide dirt street between granaries", "caption": "The wheat market in 1892. The building under scaffolding may be the hall.", "credit": "Eureka Pioneer Museum", "years": [1893] },
@@ -97,11 +97,11 @@
       "sources": ["wedding", "photo-market", "photo-band", "gallery", "photo-notes", "dossier"]
     },
     {
-      "id": "elevator", "kind": "family", "pin": "Solomon Isaak elevator", "pins": { "2020": "Solomon’s elevator?" }, "title": "Solomon Isaak’s grain elevator", "spot": [499, -310], "certainty": "documented",
+      "id": "elevator", "kind": "family", "pin": "Solomon Isaak elevator", "pins": { "2026": "Solomon’s elevator?" }, "title": "Solomon Isaak’s grain elevator", "spot": [499, -310], "certainty": "documented",
       "where": "beside the railway, north of Main Street", "today": "south side of F Avenue, just east of 7th Street",
-      "buildings": { "1913": "f4-elevator-1", "1921": "f4-elevator-1", "2020": "f4-elevator-1" },
+      "buildings": { "1913": "f4-elevator-1", "1921": "f4-elevator-1", "2026": "f4-elevator-1" },
       "story": [
-        "Solomon, David’s brother, bought and sold grain. The 1913 fire map names this elevator for him, says it was built in 1910 and gives its capacity as 20,000 bushels. The bin walls were built up of planks laid flat."
+        "[Solomon](/family-tree/#person/c220), David’s brother, bought and sold grain. The 1913 fire map names this elevator for him, says it was built in 1910 and gives its capacity as 20,000 bushels. The bin walls were built up of planks laid flat."
       ],
       "years": {
         "1893": "Another elevator, run by Bickelhaupt & Marling, stood in almost the same place.",
@@ -109,58 +109,58 @@
         "1904": "An older elevator stands here, run by the Eureka Flour, Feed & Grain Co.",
         "1913": "A gasoline engine lifted the grain. The building rises 66 feet above the ground.",
         "1921": "The elevator now runs on electricity. In 1937 Life magazine published pictures of Solomon and Maria at home and of the row of elevators by the track.",
-        "2020": "An elevator with the slant, crib and cupola of the 1921 and 1939 maps stands on the spot and appears to be the same one. The 1939 map gives its year as 1916, so it may have replaced the elevator of 1910. A visit or a photograph from the street could settle it."
+        "2026": "An elevator with the slant, crib and cupola of the 1921 and 1939 maps stands on the spot and appears to be the same one. The 1939 map gives its year as 1916, so it may have replaced the elevator of 1910. A visit or a photograph from the street could settle it."
       },
       "sources": ["map-1913", "solomon-sketch", "life-1937", "dossier"]
     },
     {
-      "id": "feed", "kind": "family", "pin": "Flour & feed store", "pins": { "1921": "Farm implements", "2020": "Old feed store?" }, "title": "Flour and feed on Market Street", "spot": [430, 123], "certainty": "possible",
+      "id": "feed", "kind": "family", "pin": "Flour & feed store", "pins": { "1921": "Farm implements", "2026": "Old feed store?" }, "title": "Flour and feed on Market Street", "spot": [430, 123], "certainty": "possible",
       "where": "Market Street, south of Main", "today": "east side of 7th Street, south of G Avenue",
-      "buildings": { "1893": "market-203", "1898": "market-203", "1904": "market-203-204", "1913": "market-203-204", "1921": "market-203-204", "2020": "market-203-204" },
+      "buildings": { "1893": "market-203", "1898": "market-203", "1904": "market-203-204", "1913": "market-203-204", "1921": "market-203-204", "2026": "market-203-204" },
       "story": [
-        "Solomon Isaak dealt in flour and feed with the Keim brothers. A county index ties the partners to these lots in December 1902, and by 1904 a new iron-clad flour and feed store stood on them.",
+        "[Solomon Isaak](/family-tree/#person/c220) dealt in flour and feed with the Keim brothers. A county index ties the partners to these lots in December 1902, and by 1904 a new iron-clad flour and feed store stood on them.",
         "It may be theirs. But a county history of 1904 puts their store on Main Street and gives it different measurements, so the question is open."
       ],
       "years": {
         "1893": "The shop here sold flour, feed and farm implements. The partnership evidence comes later.",
         "1898": "The survey shows a flour and feed shop at 203 and a feed wareroom behind the office at 204. The county index entry comes four years later.",
         "1921": "This frontage is now marked for farm implements.",
-        "2020": "705 7th Street has the outline of the two-storey building mapped in 1921 and is probably the same one."
+        "2026": "705 7th Street has the outline of the two-storey building mapped in 1921 and is probably the same one."
       },
       "sources": ["deeds", "robinson", "solomon-sketch", "dossier"]
     },
     {
       "id": "solomon", "kind": "family", "pin": "Solomon & Maria Isaak?", "title": "Perhaps Solomon and Maria Isaak’s house", "spot": [-306, -706], "certainty": "possible",
       "where": "First Avenue, at Third", "today": "southeast corner of E Avenue and 9th Street",
-      "buildings": { "1893": "third-103-b", "1898": "third-103", "1904": "third-103", "1913": "third-103", "1921": "third-103", "2020": "third-103" },
+      "buildings": { "1893": "third-103-b", "1898": "third-103", "1904": "third-103", "1913": "third-103", "1921": "third-103", "2026": "third-103" },
       "story": [
-        "In 1900 Solomon and Maria Isaak lived on First Avenue. A county index connects Solomon with this corner lot in 1905, and the maps show a dwelling there. The index does not say whether he bought or sold the lot. We don’t yet know that it was already their home then."
+        "In 1900 [Solomon](/family-tree/#person/c220) and [Maria Isaak](/family-tree/#person/c220s) lived on First Avenue. A county index connects Solomon with this corner lot in 1905, and the maps show a dwelling there. The index does not say whether he bought or sold the lot. We don’t yet know that it was already their home then."
       ],
-      "years": { "2020": "The house on this lot fits the 1921 outline closely and is still two storeys high. The jubilee book puts Solomon’s home on the lot in 1937." },
+      "years": { "2026": "The house on this lot fits the 1921 outline closely and is still two storeys high. The jubilee book puts Solomon’s home on the lot in 1937." },
       "sources": ["census-1900-solomon", "deeds", "dossier"]
     },
     {
       "id": "klein", "kind": "family", "pin": "John Klein’s lot", "title": "John Klein’s lot", "spot": [-584, 688], "certainty": "possible",
       "where": "302 Dakota Street", "today": "north side of I Avenue, west of 9th Street",
-      "buildings": { "1898": "dakota-302", "1904": "dakota-302", "1913": "dakota-302", "1921": "dakota-302", "2020": "house-594w-681s" },
+      "buildings": { "1898": "dakota-302", "1904": "dakota-302", "1913": "dakota-302", "1921": "dakota-302", "2026": "house-594w-681s" },
       "story": [
-        "A John Klein of Eureka bought this lot for $75 in October 1894. Gottlieb Isaak had a daughter Regina and a son-in-law named Klein, and the 1900 census lists a blacksmith, Johannes Klein, with Regina on Dakota Street. The names fit, but the deed doesn’t mention a wife or a trade."
+        "A John Klein of Eureka bought this lot for $75 in October 1894. [Gottlieb Isaak](/family-tree/#person/c152) had a daughter [Regina](/family-tree/#person/c154) and a son-in-law named Klein, and the 1900 census lists a blacksmith, Johannes Klein, with Regina on Dakota Street. The names fit, but the deed doesn’t mention a wife or a trade."
       ],
-      "years": { "2020": "A house stands on the lot. The 1921 outline fits loosely, but the roof is high for the one storey on the map." },
+      "years": { "2026": "A house stands on the lot. The 1921 outline fits loosely, but the roof is high for the one storey on the map." },
       "sources": ["deeds", "memoir", "david-obituary", "dossier"]
     },
     {
       "id": "wheat", "kind": "town", "pin": "Wheat market", "title": "The wheat market", "spot": [268, -470], "always": [1893, 1898, 1904],
-      "spots": { "1893": [565, 242], "2020": [565, 242] },
+      "spots": { "1893": [565, 242], "2026": [565, 242] },
       "where": "Market Street and the railway grounds", "today": "7th Street and the open ground to its east, south of G Avenue",
       "story": [
-        "After harvest this street filled with wagons. Farmers came from as far as 60 or 65 miles northwest, two days on the road, because Eureka was the end of the railway. Buyers climbed onto the wagons to look at the wheat and bid for it.",
+        "After harvest [this street filled with wagons](/history/eureka-south-dakota#the-wheat-market). Farmers came from as far as 60 or 65 miles northwest, two days on the road, because Eureka was the end of the railway. Buyers climbed onto the wagons to look at the wheat and bid for it.",
         "Between September and December 1899, 999 railway cars of wheat left Eureka, and that was a poor year."
       ],
       "years": {
         "1893": "Behind Market Street, a granary on posts at 207½ and the open ground toward the tracks fit the photograph of the wheat market. Other granaries stood north of Main.",
         "1904": "The railway had gone on north two years earlier. Only a few granaries are left.",
-        "2020": "A commercial building and open gravel cover the ground where the wagons of the 1892 photograph probably stood."
+        "2026": "A commercial building and open gravel cover the ground where the wagons of the 1892 photograph probably stood."
       },
       "model": "The nearer teams and people in the 1893 yard stand where the 1892 photograph shows them. The crowd beyond, the faces and the colors are illustrative.",
       "photos": [{ "src": "/img/photos/1892-eureka-wheat-market.jpg", "alt": "Dozens of wagons loaded with grain sacks in a wide dirt street between granaries", "caption": "The wheat market in 1892", "credit": "Eureka Pioneer Museum" }],
@@ -173,7 +173,7 @@
       "years": {
         "1893": "Three granaries stand here, belonging to M. T. Lightner, E. Bach and F. W. Wilson. The 1898 note doesn’t name the ones that burned.",
         "1898": "The ground is empty. The surveyor’s note reads “3 grain w. ho’s destroyed by fire July 5th 1898”.",
-        "2020": "A house stands on the lot."
+        "2026": "A house stands on the lot."
       },
       "photos": [{ "src": "/eureka/archive/p393-farmers-unloading-wheat.jpg", "alt": "Farmers and teams outside a grain warehouse", "caption": "Unloading wheat in Eureka, published in 1900. The warehouse is unidentified.", "credit": "The Northwestern Miller, p. 393" }],
       "sources": ["map-1893", "map-1898", "miller-1900"]
@@ -182,80 +182,80 @@
       "id": "depot", "kind": "town", "pin": "Depot", "title": "The railway depot", "spot": [490, -508],
       "where": "beside the track, north of McPherson Street", "today": "north of F Avenue, between 7th and 6th Streets",
       "buildings": { "1893": "f3-depot-1", "1898": "f3-depot-1", "1904": "f3-depot-1", "1913": "f3-depot-1", "1921": "f3-depot-1" },
-      "story": ["The city’s history dates the first train to 27 July 1887. The Chicago, Milwaukee & St. Paul brought settlers, lumber and coal in and carried wheat out. Eureka stayed the end of the line until 1902."],
+      "story": ["The city’s history dates [the first train](/history/eureka-south-dakota#the-end-of-the-track) to 27 July 1887. The Chicago, Milwaukee & St. Paul brought settlers, lumber and coal in and carried wheat out. Eureka stayed the end of the line until 1902."],
       "model": "The station view on p. 257 of Eureka 1887–1937 shows the deep eaves and light caps over two pairs of windows. The book dates the arrival to 13 November 1892. South Dakota History (2021, p. 261) dates the same photograph to 1898. The date remains uncertain. Paint colors and the train are illustrative.",
       "photos": [{ "src": "/eureka/archive/p425-grain-warehouses.jpg", "alt": "Grain warehouses and elevators beside the tracks at Eureka", "caption": "The railway yard, published in 1900", "credit": "The Northwestern Miller, p. 425" }],
-      "years": { "2020": "The depot and the track are gone. The ground is open gravel beside a commercial building." },
+      "years": { "2026": "The depot and the track are gone. The ground is open gravel beside a commercial building." },
       "sources": ["city-history", "miller-1900", "photo-notes", "jubilee"]
     },
     {
-      "id": "mill", "kind": "town", "pin": "Flour mill", "pins": { "2020": "Flour mill site" }, "title": "Eureka Roller Mills", "spot": [470, 966],
+      "id": "mill", "kind": "town", "pin": "Flour mill", "pins": { "2026": "Flour mill site" }, "title": "Eureka Roller Mills", "spot": [470, 966],
       "where": "south end of Market Street", "today": "southeast corner of J Avenue and 7th Street",
-      "buildings": { "1893": "highway-538", "1898": "highway-538", "1904": "highway-538", "1913": "highway-538", "1921": "highway-538", "2020": "7th-901" },
+      "buildings": { "1893": "highway-538", "1898": "highway-538", "1904": "highway-538", "1913": "highway-538", "1921": "highway-538", "2026": "7th-901" },
       "story": ["A steam engine drove the machinery. The 1898 map gives the mill a capacity of 100 barrels a day. In 1893 it burned coal and straw. By 1898 the surveyor drew a pile of manure ten feet high beside the mill and marked it as fuel."],
       "years": {
-        "1893": "Pfeffer & Bramier’s flour mill.",
-        "1898": "Charles Pfeffer’s mill has two and a half storeys and a basement, with a 60-horsepower engine in a stone room.",
+        "1893": "[Pfeffer & Bramier’s](/history/bank-of-eureka#founding) flour mill.",
+        "1898": "[Charles Pfeffer’s](/history/bank-of-eureka#founding) mill has two and a half storeys and a basement, with a 60-horsepower engine in a stone room.",
         "1904": "John Pietz now runs the mill.",
         "1913": "Fred W. Homeyer’s mill turns out 125 barrels a day. This map says it was built in 1903.",
         "1921": "This map says the mill was built in 1888. The 1913 map said 1903, and a mill was already here in 1893.",
-        "2020": "The mill is gone. A bank branch stands on the lot."
+        "2026": "The mill is gone. A bank branch stands on the lot."
       },
       "sources": ["map-1893", "map-1898", "map-1913", "map-1921"]
     },
     {
-      "id": "livery", "kind": "town", "pin": "Livery stable", "pins": { "2020": "Livery stable site" }, "title": "The big livery stable", "spot": [-58, 121],
+      "id": "livery", "kind": "town", "pin": "Livery stable", "pins": { "2026": "Livery stable site" }, "title": "The big livery stable", "spot": [-58, 121],
       "where": "412–413 Main Street", "today": "southwest corner of G Avenue and 8th Street",
-      "buildings": { "1893": "main-412-413", "1898": "main-412-413", "1904": "main-412-413", "1913": "main-412-413", "2020": "8th-702" },
+      "buildings": { "1893": "main-412-413", "1898": "main-412-413", "1904": "main-412-413", "1913": "main-412-413", "2026": "8th-702" },
       "story": ["One of the largest buildings on the 1898 map was for horses. It measured 49 by 141 feet and stood across the street from the Isaak store. A livery stable boarded teams and hired out horses and buggies."],
-      "years": { "1921": "The stable is gone. Look for garages and an auto repair shop instead.", "2020": "The stable is gone. A funeral home stands on the corner." },
+      "years": { "1921": "The stable is gone. Look for garages and an auto repair shop instead.", "2026": "The stable is gone. A funeral chapel stands on the corner." },
       "sources": ["map-1898", "map-1913"]
     },
     {
-      "id": "school", "kind": "town", "pin": "Public school", "pins": { "2020": "Eureka School" }, "title": "The public school", "spot": [-445, 262],
+      "id": "school", "kind": "town", "pin": "Public school", "pins": { "2026": "Eureka School" }, "title": "The public school", "spot": [-445, 262],
       "where": "Pfeffer Street, between Third and Fourth", "today": "west side of 9th Street, between G and H Avenues",
-      "buildings": { "1898": "pfeffer-403-c", "1904": "pfeffer-403-c", "1913": "pfeffer-403-b", "1921": "pfeffer-403-b", "2020": "9th-706" },
+      "buildings": { "1898": "pfeffer-403-c", "1904": "pfeffer-403-c", "1913": "pfeffer-403-b", "1921": "pfeffer-403-b", "2026": "9th-706" },
       "story": ["Children went to school in a cluster of small wooden buildings, across the street from Gottlieb Isaak and a few steps from David’s house. By 1913 there was a brick school with steam heat and a 70-foot tower."],
-      "years": { "2020": "The present school covers the site. The state’s survey of 2014 dates its gymnasium to 1955 and its main part to 1965." },
+      "years": { "2026": "The present school covers the site. The state’s survey of 2014 dates its gymnasium to 1955 and its main part to 1965." },
       "sources": ["map-1898", "map-1913", "photo-notes"]
     },
     {
-      "id": "water", "kind": "town", "pin": "Water works", "pins": { "2020": "Water tower" }, "title": "Water for fires", "spot": [-635, -50], "always": [1898, 1904, 1913, 1921, 2020],
+      "id": "water", "kind": "town", "pin": "Water works", "pins": { "2026": "Water tower" }, "title": "Water for fires", "spot": [-635, -50], "always": [1898, 1904, 1913, 1921, 2026],
       "where": "Main Street, at Fourth", "today": "north side of G Avenue, just east of 10th Street",
       "story": ["In 1893 the surveyor found no water supply at all, in a town of wood. By 1898 a windmill pumped a well into a tank on a 70-foot tower, and pipes under the streets fed eight hydrants."],
       "years": {
         "1893": "No water works yet, and the survey didn’t reach this block.",
         "1913": "The tank holds 67,000 gallons, and a gasoline engine helps the windmill.",
         "1921": "A 1920 newspaper caption reports that the old tower burned in January 1914. This survey shows a round reservoir of 120,000 gallons beside a brick fire station.",
-        "2020": "The round reservoir is still in place. A steel water tower built in 1976 stands beside it."
+        "2026": "The round reservoir is still in place. A steel water tower built in 1976 stands beside it."
       },
       "sources": ["map-1893", "map-1898", "map-1913", "map-1921", "photo-notes"]
     },
     {
-      "id": "hotel", "kind": "town", "pin": "Knickerbocker Hotel", "pins": { "1921": "Hotel", "2020": "Hotel site" }, "title": "The Knickerbocker Hotel", "spot": [310, -76],
+      "id": "hotel", "kind": "town", "pin": "Knickerbocker Hotel", "pins": { "1921": "Hotel", "2026": "Hotel site" }, "title": "The Knickerbocker Hotel", "spot": [310, -76],
       "where": "Main Street, at Market", "today": "northwest corner of G Avenue and 7th Street",
-      "buildings": { "1893": "main-320-321", "1898": "main-320-321", "1904": "main-320-321", "1913": "main-320-321", "1921": "main-320-321", "2020": "7th-614" },
-      "story": ["The first four surveys name the Knickerbocker at Main and Market. By 1913 it had steam heat."],
-      "years": { "1921": "The map marks a hotel with a shop for auto supplies. It does not give the hotel’s name.", "2020": "The hotel is gone. A commercial building covers the corner." },
+      "buildings": { "1893": "main-320-321", "1898": "main-320-321", "1904": "main-320-321", "1913": "main-320-321", "1921": "main-320-321", "2026": "7th-614" },
+      "story": ["The first four surveys name [the Knickerbocker](/history/eureka-south-dakota#the-end-of-the-track) at Main and Market. By 1913 it had steam heat."],
+      "years": { "1921": "The map marks a hotel with a shop for auto supplies. It does not give the hotel’s name.", "2026": "The hotel is gone. A commercial building covers the corner." },
       "photos": [{ "src": "/eureka/archive/p393-street-scene-in-the-fall.jpg", "alt": "Crowded street with horses, wagons and a bandstand", "caption": "A street scene in the fall, published in 1900. The hotel is not identified in the picture.", "credit": "The Northwestern Miller, p. 393" }],
       "sources": ["map-1893", "map-1913", "map-1921", "miller-1900"]
     },
     {
-      "id": "light", "kind": "town", "pin": "Electric light plant", "pins": { "2020": "Old power house?" }, "title": "Electric light", "spot": [298, 1313],
+      "id": "light", "kind": "town", "pin": "Electric light plant", "pins": { "2026": "Old power house?" }, "title": "Electric light", "spot": [298, 1313],
       "where": "Market Street in 1913, Main Street East in 1921", "today": "north side of G Avenue, east of 6th Street (the plant of 1913 was on 7th Street, north of K Avenue)",
-      "buildings": { "1913": "market-16", "1921": "main-e-401", "2020": "main-e-401" },
+      "buildings": { "1913": "market-16", "1921": "main-e-401", "2026": "main-e-401" },
       "story": ["By December 1913 the old creamery site at the south end of Market held an electric light plant with two gas-engine generators. The map notes that men were on duty at all hours. The streets still had no public lights."],
-      "years": { "1921": "The Eureka Light & Power Co. now makes the town’s electricity on Main Street, east of the tracks.", "2020": "A building with the outline of the 1921 power house stands on the spot, next to the substation. It could be the same one." },
+      "years": { "1921": "The Eureka Light & Power Co. now makes the town’s electricity on Main Street, east of the tracks.", "2026": "A building with the outline of the 1921 power house stands on the spot, next to the substation. It could be the same one." },
       "sources": ["map-1913", "map-1921"]
     },
     {
-      "id": "college", "kind": "town", "pin": "Lutheran College", "pins": { "2020": "College president’s house" }, "title": "Eureka Lutheran College", "spot": [1268, -1140],
+      "id": "college", "kind": "town", "pin": "Lutheran College", "pins": { "2026": "College president’s house" }, "title": "Eureka Lutheran College", "spot": [1268, -1140],
       "where": "east of the railway, on the north edge of town", "today": "east of 4th Street, north of E Avenue",
-      "buildings": { "1913": "g2-school-1", "1921": "g2-school-1", "2020": "house-1555e-1196n" },
-      "story": ["The 1913 map puts the college in a separate inset. Look for the long three-storey building with a dining room and kitchen. In 1933 Eureka Lutheran College merged with St. Paul-Luther in Minnesota."],
+      "buildings": { "1913": "g2-school-1", "1921": "g2-school-1", "2026": "house-1555e-1196n" },
+      "story": ["The 1913 map puts the college in a separate inset. Look for the long three-storey building with a dining room and kitchen. Zion’s pastor, [Heinrich Reinhardt](/history/heinrich-reinhardt), led the fundraising to build it. In 1933 Eureka Lutheran College merged with St. Paul-Luther in Minnesota."],
       "model": "The postcard shows two full floors above a raised basement, with dormers lighting the third level. We carry the west porches back from the later plan. Eureka 1887–1937 (p. 241) reports 1,500 trees planted in 1912. The model shows a sample, with spacing and growth estimated.",
-      "years": { "2020": "The college building was gone by 2000. The house built for its president in 1924 still appears to stand east of 4th Street, and so does a garage." },
-      "sources": ["college", "map-1913", "college-card", "photo-notes", "jubilee"]
+      "years": { "2026": "The college building was gone by 2000. The house built for its president in 1924 still appears to stand east of 4th Street, and so does a garage." },
+      "sources": ["college", "zion-1964", "map-1913", "college-card", "photo-notes", "jubilee"]
     }
   ]
 }

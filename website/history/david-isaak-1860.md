@@ -1,6 +1,7 @@
 ---
 tree: c207
 eureka: david
+novel: it-has-been-decided; the-crossing; wide-open-spaces; the-quiet-son; in-this-place-we-do-not-want-to-die; the-hardware-store; the-golden-wedding; the-beloved-journeys; the-corporal
 facts:
   Spouse: Hanna Hetzler
   Children: 5
@@ -19,7 +20,7 @@ David Isaak (1860–1917) was a storekeeper in [Eureka, South Dakota](eureka-sou
 
 David was born on April 17, 1860, in [Kulm](kulm-bessarabia.md), to [Gottlieb Isaak](gottlieb-isaak-1834.md) and [Louise Schulz](louise-schulz-isaak-1838.md).[^birth] The next year or so the family moved to [Sofiental](sofiental-bessarabia.md), a village of tenant farmers, and David grew up on rented land. He was thirteen when the harvest failed completely and his father had to [answer to a court](sofiental-rent-dispute-1873.md) for the village’s rent.
 
-[The family landed in New York](isaak-crossing-1878.md) on April 13, 1878, four days before David’s eighteenth birthday.[^mosel] They settled near what became Parkston, South Dakota. The children hired themselves out, and their wages helped pay the debts their father had left in Russia.[^memoir]
+The family reached New York aboard the [*Mosel*](mosel.md#isaak-passengers) on April 13, 1878, four days before David’s eighteenth birthday.[^mosel] They settled near what became Parkston, South Dakota. The children hired themselves out, and their wages helped pay the debts their father had left in Russia.[^memoir]
 
 David filed his first papers for citizenship a month after he turned 21.[^papers] On August 30, 1883, he married Hanna Hetzler in Scotland, South Dakota.[^hanna] Her father, Henry Hetzler, was a traveling preacher who had fought in the Civil War. The family told how a New Testament in his shirt pocket had stopped a bullet.[^allegra] David claimed a homestead of 160 acres beside his father’s and received the patent in 1888.[^patent]
 

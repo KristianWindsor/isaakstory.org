@@ -1,5 +1,6 @@
 ---
 kind: place
+novel: the-crossing
 aliases: Yankton, South Dakota
 facts:
   River: Missouri
@@ -7,7 +8,7 @@ facts:
 ---
 # Yankton, Dakota Territory
 
-Yankton was the capital of Dakota Territory and the end of the railroad from Sioux City, Iowa. For German-speaking immigrants from the Black Sea region in the 1870s, it was a place to meet relatives, buy supplies and look for farmland. Some of the families who came to know Yankton as their town lived more than thirty miles away.[^fare][^railroad][^schulz][^memoir]
+Yankton was the capital of Dakota Territory and the end of the railroad from Sioux City, Iowa. For German-speaking immigrants from the Black Sea region in the 1870s, it was a place to meet relatives, buy supplies and look for farmland.[^fare][^railroad][^schulz][^memoir]
 
 ## At the end of the tracks
 
@@ -21,15 +22,13 @@ In 1876 a guide for settlers quoted a fare from New York to Yankton of $27.65 fo
 
 The Sandusky families slept in a hall above a hardware store. Some set up stoves brought from Ohio and cooked for themselves. Others went to a hotel for meals. In December 1874 the territorial legislature offered a thousand dollars for an immigrant house in or near Yankton if the city put up as much again.[^scouts][^law]
 
-As the farming settlements grew, newcomers could sometimes look to relatives or former neighbors for shelter. In 1878 [Johann Isaak](johann-isaak-1842.md) came to Yankton for his brother [Gottlieb](gottlieb-isaak-1834.md) and his family. The following year Gottlieb Tiede’s family traveled more than forty miles by wagon from Yankton to the home of Christian Winter.[^memoir][^tiede]
+Some newcomers stayed with relatives or former neighbors. In 1878 [Gottlieb Isaak](gottlieb-isaak-1834.md) and his family found shelter with his brother [Johann](johann-isaak-1842.md), who met them in Yankton. The following year Gottlieb Tiede’s family traveled more than forty miles by wagon from Yankton to the home of Christian Winter.[^memoir][^tiede]
 
 ## A train from Sioux City
 
-In April 1878 the Dakota Southern advertised a train leaving Sioux City at 2:05 in the afternoon. It ran through Elk Point, Vermillion and Gayville, with a stop at James River at 5:50. It was due in Yankton at 6:16 p.m. The timetable marked Yankton as a telegraph station. At Sioux City passengers could change from the Illinois Central, which ran west from Chicago.[^train]
+In April 1878 travelers from Chicago could change trains at Sioux City for the Dakota Southern. Its afternoon train left at 2:05 and was due in Yankton at 6:16.[^train]
 
-On April 16 the *Daily Press and Dakotaian* told readers to expect three carloads of immigrants the following evening. The next day’s train brought twenty-seven families from Bessarabia. The paper called them “German-Russians” and took care to distinguish these Lutherans from the Mennonites who had also come from Russia. The families planned to settle on both banks of the James, or Jim, near Olivet. First they had shopping to do in Yankton. On April 19 the newspaper reported that recent arrivals were buying cattle in and around town. Two items farther down the same column, it noted that the town’s Russian shopkeepers had closed for Good Friday.[^notify][^rush][^cattle]
-
-The train arrived four days after the [Isaak family reached New York](isaak-crossing-1878.md). They may have been aboard. The paper identified no passengers by name, and immigrants continued to arrive. A week later another half carload came in, sent by the Illinois Central’s land agent for Dakota.[^apr][^later]
+On April 16 the *Daily Press and Dakotaian* told readers to expect three carloads of immigrants the following evening. The April 17 train brought twenty-seven families of German-speaking Lutherans from Bessarabia. The paper gave no names but reported that the families planned to settle on both banks of the James River near Olivet. Two days later the newspaper reported that recent arrivals were buying cattle in and around Yankton.[^notify][^rush][^cattle] Another group of immigrants arrived the following week.[^later]
 
 ## References
 
@@ -46,5 +45,4 @@ The train arrived four days after the [Isaak family reached New York](isaak-cros
 [^notify]: “Local Laconics,” [*Daily Press and Dakotaian*](https://www.loc.gov/resource/sn84022144/1878-04-16/ed-1/?sp=4), April 16, 1878, p. 4, first item.
 [^rush]: “Rush of Russians,” [*Daily Press and Dakotaian*](https://www.loc.gov/resource/sn84022144/1878-04-18/ed-1/?sp=4), April 18, 1878, p. 4. · [Transcription](../../research/sources/dakota/newspapers/daily-press-and-dakotaian-1878-04-18-rush-of-russians.md)
 [^cattle]: “Local Laconics,” [*Daily Press and Dakotaian*](https://www.loc.gov/resource/sn84022144/1878-04-19/ed-1/?sp=4), April 19, 1878, p. 4. · [Transcription](../../research/sources/dakota/newspapers/daily-press-and-dakotaian-1878-04-19-cattle.md)
-[^apr]: *Mosel*, New York customs list 334, April 13, 1878, [oath](https://archive.org/details/passengerlistsof0412unit/page/n195/mode/1up), [no. 135](https://archive.org/details/passengerlistsof0412unit/page/n197/mode/1up), [199–238](https://archive.org/details/passengerlistsof0412unit/page/n199/mode/1up), [239–288](https://archive.org/details/passengerlistsof0412unit/page/n200/mode/1up), [289–338](https://archive.org/details/passengerlistsof0412unit/page/n201/mode/1up) and [totals](https://archive.org/details/passengerlistsof0412unit/page/n204/mode/1up). · [Transcription](../../research/sources/dakota/mosel-1878-04-13-passenger-manifest.md)
 [^later]: [*Daily Press and Dakotaian*](https://www.loc.gov/resource/sn84022144/1878-04-25/ed-1/?sp=4), April 25, 1878, p. 4, “A half car load of immigrants.” · [Research notes](../../research/dossiers/places/yankton-dakota-territory.md#news-before-the-train)

@@ -22,7 +22,7 @@ export class Town extends THREE.Group {
       try { builder.raise(b); } catch (e) { console.error('Could not raise', b.id, e); }
       this.ranges.push({ cell: builder.m, start, count: builder.m.n - start, firstIndex, indices: builder.m.m - firstIndex });
       const top = Math.max(...b.parts.map((p) => (p.porch ? 9 : wallHeight(b, p)))) + (b.tower ? b.tower.top - b.eaves : 7);
-      this.state.image.data[(i + 1) * 4 + 3] = ground(x, z) - 1; b.spot = { x, z, y: ground(x, z), top };
+      this.state.image.data[(i + 1) * 4 + 3] = ground(x, z) - 1; b.spot = { x, z, y: ground(x, z), top }; if (b._porch) b.spot.view = b._porch.view;
       // Frame the photographed elevation, including spires and stacks
       // above the survey's wall height. Leave the plan coordinates alone.
       const detail = town.looks[b.id]?.jubilee;
@@ -35,7 +35,7 @@ export class Town extends THREE.Group {
     });
     // Low orbits must clear tall elevator heads as well as ordinary rooflines.
     for (const item of builder.site.items) item.top = survey.buildings[item.index].spot.top;
-    const extra = new Mesher(60000); trades.works(extra, survey, ground, builder.site, town.looks, signs); cells.set('works', extra);
+    const extra = new Mesher(60000), cuts = trades.works(extra, survey, ground, builder.site, town.looks, signs); cells.set('works', extra);
     signs.texture.needsUpdate = true; this.state.needsUpdate = true; this.site = builder.site; this.smoke = builder.smoke; this.levels = builder.levels;
     this.material = new TownMaterial(trades.skins || skins, this.state, signs.texture, false, trades.matter); this.depth = depthMaterial(this.state); this.triangles = 0;
     for (const m of cells.values()) {
@@ -48,6 +48,7 @@ export class Town extends THREE.Group {
       this.add(mesh);
       m.mesh = mesh;
     }
+    this.things = cuts.on(extra.mesh); // what stands about and can be knocked loose
     for (const range of this.ranges) {
       range.mesh = range.cell.mesh;
       delete range.cell;

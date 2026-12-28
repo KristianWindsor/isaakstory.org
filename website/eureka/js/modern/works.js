@@ -1,5 +1,7 @@
-// What stands in 2020 besides buildings: the water tower, tanks, grain bins, piers, poles and lights. All are measured; their fittings are imagined.
-import { Frame, rgb, shade } from '../kit.js';
+// What stands in 2026 besides buildings: the water tower, tanks, grain bins, piers, poles and lights. All are measured; their fittings are imagined.
+// The flag at City Hall and the two welcome signs are newer than the photograph, so their places and looks are guesses.
+import { Cuts, Frame, Wall, rgb, shade } from '../kit.js';
+import { bulk, drum, post } from '../things.js';
 import { SKIN as S } from './looks.js';
 
 const WHITE = [.95, .95, .94], STEEL = [.80, .81, .82], GALV = [.93, .94, .95], POLE = [.62, .64, .65], WOOD = [.45, .39, .33], DEG = Math.PI / 180;
@@ -27,7 +29,7 @@ export const make = {
     for (let i = 1; i < f.line.length; i++) deck(f.line[i - 1], f.line[i], f.width); if (f.head) deck(...f.head, f.width);
   },
   reservoir(m, f, ground) {
-    const [x, z] = f.at, y = ground(x, z), r = f.across / 2, roof = rgb(0x6f6a60); m.cylinder(x, z, y - 1, y + f.height, r - .8, r - .8, 40, S.concrete, [.98, .97, .94], { cap: false, ao0: .7 }); m.cylinder(x, z, y + f.height - .5, y + f.height - .1, r, r, 40, S.paint, [.9, .9, .87], { cap: false }); m.cylinder(x, z, y + f.height - .1, y + f.top - 1, r, 1.2, 40, S.asphalt, roof, { cap: false }); m.cylinder(x, z, y + f.top - 1.2, y + f.top, 1.2, .5, 12, S.seam, STEEL);
+    const [x, z] = f.at, y = ground(x, z), r = f.across / 2; m.cylinder(x, z, y - 1, y + f.height, r - .8, r - .8, 40, S.concrete, [.98, .97, .94], { cap: false, ao0: .7 }); m.cylinder(x, z, y + f.height - .5, y + f.height - .1, r, r, 40, S.paint, [.9, .9, .87], { cap: false }); m.cylinder(x, z, y + f.height - .1, y + f.top - 1, r, 1.2, 40, S.membrane, [.93, .94, .94], { cap: false }); m.cylinder(x, z, y + f.top - 1.2, y + f.top, 1.2, .5, 12, S.seam, STEEL);
   },
   steel_watertower(m, f, ground, signs) {
     const [x, z] = f.at, y = ground(x, z), R = f.across / 2, low = f.walk - 2, sky = [.93, .95, .96], n = 40;
@@ -61,28 +63,68 @@ export const make = {
     for (let i = 0; i < 3; i++) { m.beam(leg(i, -1), leg(i, h - 6), .3, S.paint, GALV); for (let k = 0; k < h - 14; k += 8) { m.beam(leg(i, k), leg(i + 1, k + 8), .16, S.paint, POLE); m.beam(leg(i, k + 8), leg(i + 1, k + 8), .16, S.paint, POLE); } }
     m.beam([x, y + h - 14, z], [x, y + h, z], .22, S.paint, GALV);
   },
+  /** The flag of the United States on a steel pole. It stirs a little, so it hangs in folds. */
+  flagpole(m, f, ground, signs) {
+    const [x, z] = f.at, y = ground(x, z), h = f.height, long = 5, tall = 3, n = 10, t = (f.toward || 0) * DEG, u = Math.sin(t), v = -Math.cos(t);
+    m.cylinder(x, z, y - .5, y + .4, .9, .8, 12, S.concrete, [.9, .89, .87]); m.cylinder(x, z, y + .4, y + h, .2, .11, 10, S.paint, GALV); m.cylinder(x, z, y + h, y + h + .35, .16, .05, 8, S.paint, [.86, .74, .42]);
+    const uv = signs?.art('flag', 190, 100, (g, W, H) => {
+      for (let i = 0; i < 13; i++) { g.fillStyle = i % 2 ? '#f2f0ea' : '#a9202f'; g.fillRect(-2, i * H / 13 - (i ? 0 : 2), W + 4, H / 13 + 3); }
+      g.fillStyle = '#26305c'; g.fillRect(-2, -2, W * .4 + 2, H * 7 / 13 + 2); g.fillStyle = '#f2f0ea';
+      for (let j = 0; j < 9; j++) for (let i = j % 2; i < 11; i += 2) { g.beginPath(); g.arc(W * .4 * (i + 1) / 12, H * 7 / 13 * (j + 1) / 10, 2, 0, 7); g.fill(); }
+    }); if (!uv) return;
+    const at = (k, up) => { const s = k / n * long, fold = Math.sin(k * 1.15 + up * .5) * .34 * (k / n), sag = (k / n) ** 1.6 * .8; return [x + u * (s + .15) * .93 - v * fold, y + h - .4 - tall * (1 - up) - sag, z + v * (s + .15) * .93 + u * fold]; };
+    for (let k = 0; k < n; k++) { const q = [at(k, 0), at(k + 1, 0), at(k + 1, 1), at(k, 1)], [a, b] = [k, k + 1].map((i) => (uv[0] + (uv[2] - uv[0]) * i / n) * 8), c = [[a, uv[3] * 8], [b, uv[3] * 8], [b, uv[1] * 8], [a, uv[1] * 8]]; m.face(q, c, 16, [1, 1, 1]); m.face(q.slice().reverse(), c.slice().reverse(), 16, [.94, .94, .94]); }
+  },
+  /** A steel sign on two posts, turned to whoever drives in. */
+  welcome_sign(m, f, ground, signs) {
+    const [x, z] = f.at, t = f.toward * DEG, n = [Math.sin(t), -Math.cos(t)], u = [-n[1], n[0]], half = f.across / 2, end = (s, out = 0) => [x + u[0] * s + n[0] * out, z + u[1] * s + n[1] * out], y = Math.max(ground(...end(-half)), ground(...end(half))), base = y + f.height - f.across * .34;
+    for (const s of [-half * .7, half * .7]) { const [a, b] = end(s, -.2); m.beam([a, ground(a, b) - 1, b], [a, y + f.height + .3, b], .42, S.paint, [.24, .25, .26]); }
+    const front = new Wall(end(-half, .08), end(half, .08)); m.prism([end(-half), end(half), end(half, .08), end(-half, .08)], base, y + f.height, S.paint, [.17, .19, .21], { bottom: true });
+    signs?.panel(m, front, .25, f.across - .25, base + .25, y + f.height - .25, .02, 'CITY OF EUREKA', { back: '#23303d', ink: '#f3f1ea', edge: '#f3f1ea', face: 'Georgia, serif' });
+  },
   /** A wooden pole. Its crossarm lies across the line it shares with a neighbor. The wires are left out. */
   utility_pole(m, f, ground, signs, features) {
-    const [x, z] = f.at, y = ground(x, z), h = f.height, mate = features.find((o) => o !== f && o.type === f.type && Math.abs(o.at[0] - x) < 14 && Math.abs(o.at[1] - z) < 700), [u, v] = mate ? [1, 0] : [0, 1];
+    const [x, z] = f.at, y = ground(x, z), h = f.height, [u, v] = crossarm(f, features);
     m.cylinder(x, z, y - 1, y + h, .58, .36, 8, S.paint, WOOD, { ao0: .8 });
     for (const [down, half] of h > 44 ? [[1.6, 4.6], [6.4, 4.6]] : [[1.6, 4]]) { m.beam([x - u * half, y + h - down, z - v * half], [x + u * half, y + h - down, z + v * half], .36, S.paint, shade(WOOD, .92), .46); for (const s of [-.92, -.45, .45, .92]) m.cylinder(x + u * half * s, z + v * half * s, y + h - down + .2, y + h - down + .8, .14, .1, 6, S.paint, [.82, .84, .84]); }
   },
 };
 
+/** The way the arm of a utility pole points. */
+const crossarm = (f, features) => (features.some((o) => o !== f && o.type === f.type && Math.abs(o.at[0] - f.at[0]) < 14 && Math.abs(o.at[1] - f.at[1]) < 700) ? [1, 0] : [0, 1]);
+
 /** Measured from above, a post can come out a few feet off. None stands in the street. */
 const POSTS = new Set(['street_light', 'utility_pole']);
 const settled = (survey, streets) => survey.features.map((f) => (POSTS.has(f.type) ? { ...f, at: streets.aside(...f.at, 2.2) } : f));
 
-/** What stops a car besides walls, trees and tanks: the poles, and the legs and pipe of the water tower. */
-export function posts(survey, streets) {
-  const thick = { street_light: .6, utility_pole: .6, light_mast: 1, mast: 2.4 };
-  return settled(survey, streets).flatMap((f) => {
-    const [x, z] = f.at || [], r = f.legs && f.leg_rings[0][1] + 1.5;
-    return f.legs ? [[x, z, 2.1], ...f.legs.map((d) => [x + Math.sin(d * DEG) * r, z - Math.cos(d * DEG) * r, 2.4])] : thick[f.type] ? [[x, z, thick[f.type]]] : [];
-  }).map(([x, z, r]) => ({ x, z, dx: 1, dz: 0, half: r, width: r }));
-}
+/** What each of them is once a car hits it. A pier stays where it is. */
+const thing = {
+  street_light: ({ at: [x, z] }) => post(x, z, .6, 28, .18),
+  utility_pole: (f, features) => { const { at: [x, z], height: h } = f, [dx, dz] = crossarm(f, features); return post(x, z, .6, h, h > 44 ? .4 : .3, { dx, dz, boxes: [[0, h / 2, 0, 1.1, h, 1.1], [0, h - (h > 44 ? 4 : 1.6), 0, 9, h > 44 ? 5.2 : .5, .4]] }); },
+  light_mast: ({ at: [x, z], height }) => post(x, z, 1, height, .5),
+  mast: ({ at: [x, z], height }) => post(x, z, 2.4, height, .5),
+  flagpole: ({ at: [x, z], height }) => post(x, z, .5, height, .12),
+  welcome_sign: ({ at: [x, z], toward, across, height }) => post(x, z, .4, height, .12, { dx: Math.cos(toward * DEG), dz: Math.sin(toward * DEG), half: across / 2, boxes: [[0, height / 2, 0, across, height, .6]] }),
+  tank: (f) => drum(...f.at, f.across, f.top || f.height * 1.05),
+  reservoir: (f) => drum(...f.at, f.across, f.height + 3),
+  lying_tank: ({ at: [x, z], bearing, long, across, height }) => ({ x, z, dx: Math.sin(bearing * DEG), dz: -Math.cos(bearing * DEG), half: long / 2, width: across / 2, tall: height, mass: bulk(long, across, across), boxes: [[0, height - across / 2, 0, long, across * .9, across * .9], [0, height / 4, 0, long * .75, height / 2, across * .7]] }),
+  /** A car meets the pipe or one of the legs. */
+  steel_watertower: ({ at: [x, z], legs, leg_rings, across, walk, height }) => {
+    const r = leg_rings[0][1] + 1.5, low = walk - 9;
+    return post(x, z, r + 2.4, height, 1.5, {
+      feet: [{ x, z, half: 2.1, width: 2.1 }, ...legs.map((d) => ({ x: x + Math.sin(d * DEG) * r, z: z - Math.cos(d * DEG) * r, half: 2.4, width: 2.4 }))],
+      boxes: [[0, low / 2, 0, r * 1.5, low, r * 1.5], [0, (low + height) / 2, 0, across * .86, height - low, across * .86]],
+    });
+  },
+};
 
+/** Draw them all. Returns what a car can knock loose. */
 export function works(m, survey, ground, signs, streets) {
-  const features = settled(survey, streets);
-  for (const f of features) make[f.type]?.(m, f, ground, signs, features);
+  const features = settled(survey, streets), cuts = new Cuts(m);
+  for (const f of features) {
+    make[f.type]?.(m, f, ground, signs, features);
+    if (thing[f.type]) cuts.take(thing[f.type](f, features));
+    else cuts.skip();
+  }
+  return cuts;
 }

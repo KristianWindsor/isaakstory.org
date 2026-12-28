@@ -1,7 +1,9 @@
-// The trees of 2020. Place, height, spread and whether a tree is an evergreen are read from the air; branches and leaves are made up.
+// The trees of 2026. Place, height, spread and whether a tree is an evergreen are read from the air; branches and leaves are made up.
 import * as THREE from 'three';
 import { air, HAZE } from '../materials.js';
 import { clamp, lerp, seeded } from '../kit.js';
+import { FlyingCopy } from '../loose.js';
+import { tree } from '../things.js';
 
 const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = new THREE.Vector3(), S = new THREE.Vector3(), C = new THREE.Color(), UP = new THREE.Vector3(0, 1, 0);
 
@@ -121,7 +123,10 @@ export class Trees extends THREE.Group {
       if (!free(x, z)) continue;
       const rnd = seeded(x + '/' + z), k = r / tall, kind = evergreen ? 'spruce' : tall < 11 ? 'bush' : tall < 25 ? 'young' : k > .5 ? 'wide' : k < .33 ? 'tall' : 'round', t = KINDS[kind];
       const wide = clamp(Math.max(r, tall * .15) / t.r, .35, 2.2), up = tall / t.h; M.compose(P.set(x, h(x, z) - .1, z), Q.setFromAxisAngle(UP, rnd() * 6.283), S.set(wide * rnd.range(.92, 1.08), up, wide));
-      const c = C.set(rnd.pick(kind === 'spruce' ? BLUE : GREENS)).multiplyScalar(rnd.range(1.02, 1.36)), q = { x, z, y: h(x, z), tall, r, m: M.clone(), c: c.clone() }; (this.list[kind] ??= []).push(q); this.spots.push(q);
+      const c = C.set(rnd.pick(kind === 'spruce' ? BLUE : GREENS)).multiplyScalar(rnd.range(1.02, 1.36)), q = { ...tree(x, z, .6, tall, r * 1.4), y: h(x, z), m: M.clone(), c: c.clone() };
+      q.toggle = () => { this.stale = true; };
+      q.model = (life, body) => new FlyingCopy(life, body, [{ geometry: this.sets.find((s) => s.list.includes(q)).full.geometry, material: this.material, at: [q.m], color: q.c }]);
+      (this.list[kind] ??= []).push(q); this.spots.push(q);
     }
     this.sets = Object.entries(this.list).map(([kind, list]) => {
       const make = (g, n) => { const m = new THREE.InstancedMesh(g, this.material, n); m.setColorAt(0, C.set(0xffffff)); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; m.count = 0; this.add(m); return m; };
@@ -130,11 +135,11 @@ export class Trees extends THREE.Group {
   }
   /** Draw the trees round the visitor in full. */
   update(eye) {
-    if (this.seen.distanceTo(eye) < this.near * .12) return;
-    this.seen.copy(eye);
+    if (!this.stale && this.seen.distanceTo(eye) < this.near * .12) return;
+    this.seen.copy(eye); this.stale = false;
     for (const { list, full, plain } of this.sets) {
       let a = 0, b = 0;
-      for (const q of list) { const near = Math.hypot(q.x - eye.x, q.z - eye.z, (eye.y - q.y - 15) * .8) < this.near, m = near ? full : plain, i = near ? a++ : b++; m.setMatrixAt(i, q.m); m.setColorAt(i, q.c); }
+      for (const q of list) { if (q.flying) continue; const near = Math.hypot(q.x - eye.x, q.z - eye.z, (eye.y - q.y - 15) * .8) < this.near, m = near ? full : plain, i = near ? a++ : b++; m.setMatrixAt(i, q.m); m.setColorAt(i, q.c); }
       full.count = a; plain.count = b;
       for (const m of [full, plain]) m.instanceMatrix.needsUpdate = m.instanceColor.needsUpdate = true;
     }

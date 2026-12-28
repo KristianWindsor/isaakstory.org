@@ -1,0 +1,17 @@
+/* The main link out of a tree, town or map panel. Use each page's link color. */
+a.read-article {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    max-width: 100%;
+    min-height: 44px;
+    padding: 7px 12px;
+    border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+    border-radius: 8px;
+    background: color-mix(in srgb, currentColor 8%, transparent);
+    font: 600 15px/1.3 system-ui, sans-serif;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+a.read-article::after { content: '→' / ''; font: 19px/1 system-ui, sans-serif; }
+a.read-article:is(:hover, :focus-visible) { background: color-mix(in srgb, currentColor 15%, transparent); }

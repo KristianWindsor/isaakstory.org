@@ -60,28 +60,34 @@ check_redirect novel novel/
 check_redirect eureka eureka/
 php scripts/check-eureka.php
 if command -v deno >/dev/null; then
-    deno run --no-config --no-lock scripts/check-rides.mjs
+    deno run --no-config --no-lock --allow-read --allow-write --allow-env scripts/check-rides.mjs
+    deno run --no-config --no-lock --allow-read --allow-write --allow-env scripts/check-crashes.mjs
     deno run --no-config --no-lock --allow-read --allow-write --allow-env scripts/check-modern-town.mjs
     deno run --no-config --no-lock --allow-read=website/eureka/data scripts/check-photographs.mjs
     deno run --no-config --no-lock --allow-read=website/family-tree scripts/check-family-tree.mjs
+    deno run --no-config --no-lock --allow-read=website/history scripts/check-links.mjs
 elif command -v node >/dev/null && [[ $(node -p 'parseInt(process.versions.node)') -ge 23 ]]; then
     node scripts/check-rides.mjs
+    node scripts/check-crashes.mjs
     node scripts/check-modern-town.mjs
     node scripts/check-photographs.mjs
     node scripts/check-family-tree.mjs
+    node scripts/check-links.mjs
 elif command -v node >/dev/null && node --experimental-default-type=module --version >/dev/null 2>&1; then
     node --experimental-default-type=module scripts/check-rides.mjs
+    node --experimental-default-type=module scripts/check-crashes.mjs
     node --experimental-default-type=module scripts/check-modern-town.mjs
     node --experimental-default-type=module scripts/check-photographs.mjs
     node --experimental-default-type=module scripts/check-family-tree.mjs
+    node --experimental-default-type=module scripts/check-links.mjs
 else
-    echo "Skipping ride motion, 2020 traffic, photograph and family tree tests (requires Deno or Node with ES module support)"
+    echo "Skipping ride motion, 2026 traffic, photograph, family tree and link tests (requires Deno or Node with ES module support)"
 fi
-for file in website/eureka/{js/*.js,js/modern/*.js,data/*.json,vendor/*.js,audio/*.mp3,textures/2020/*.webp}; do
+for file in website/eureka/{js/*.js,js/modern/*.js,data/*.json,vendor/*.js,audio/*.mp3,textures/2026/*.webp}; do
     curl --compressed -fsS "$url/${file#website/}" | cmp -s - "$file" || fail "incorrect response for $file"
 done
 for file in research/sources/dakota/img/eureka-sanborn-fire-insurance-maps-1893-1921/*.jpg \
-    research/sources/dakota/img/eureka-aerial-photograph-2020/*.jpg \
+    research/sources/dakota/img/eureka-aerial-photograph-2025/*.jpg \
     research/sources/dakota/img/eureka-views/*.jpg \
     research/sources/dakota/img/eureka-1887-1937/{p022-main-street-west,p034-straub-store,p071-knickerbocker-hotel,p113-bank-of-eureka,p113-roller-mill,p193-first-lutheran,p195-pioneer-zion,p199-reformed-church,p200-baptist-church,p203-congregational-church,p204-catholic-church}.jpg \
     research/sources/dakota/img/eureka-south-dakota-northwestern-miller-1900/{p393-farmers-unloading-wheat,p393-street-scene-in-the-fall,p425-grain-warehouses}.jpg; do
@@ -114,7 +120,7 @@ for file in website/history/*.md; do
 done
 php scripts/check-articles.php
 php scripts/check-history.php
-for file in website/history/{history.css,search.js}; do
+for file in website/history/{history.css,search.js,links.js,links.css}; do
     curl -fsS "$url/${file#website/}" | cmp -s - "$file" || fail "incorrect response for $file"
 done
 

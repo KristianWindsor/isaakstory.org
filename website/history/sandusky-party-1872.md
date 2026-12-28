@@ -5,7 +5,7 @@ aliases: The Odessa settlement
 ---
 # The Sandusky party
 
-In the spring of 1873 a group of German families from southern Russia traveled from Sandusky, Ohio, to [Yankton, Dakota Territory](yankton-dakota-territory.md). They settled northwest of town and named their settlement Odessa. The route through Yankton would bring other families to Dakota, among them [the Isaaks in 1878](isaak-crossing-1878.md).[^scouts][^memoir]
+In the spring of 1873 a group of German families from southern Russia traveled from Sandusky, Ohio, to [Yankton, Dakota Territory](yankton-dakota-territory.md). They settled northwest of town and named their settlement Odessa. They wanted adjoining farms so they could support a school and a church of their own.[^scouts]
 
 ## A visit from Ohio
 
@@ -15,7 +15,7 @@ In the early 1870s, talk of compulsory military service troubled Johannes Sailer
 
 ## Word sent home
 
-Friedrich Mutschelknaus, a young man in the second party, had married Caroline Delzer just two weeks before they left Johannestal on October 17. They traveled by rail from Odessa to Hamburg, by steamer to Hull and by train to Liverpool. On the Atlantic a storm damaged their ship’s propeller. They put back to Ireland under sail and waited for a second ship.[^delay]
+Friedrich Mutschelknaus later described the journey of the second party. He had married Caroline Delzer just two weeks before they left Johannestal on October 17, 1872. They traveled by rail from Odessa to Hamburg, by steamer to Hull and by train to Liverpool. On the Atlantic a storm damaged their ship’s propeller. They put back to Ireland under sail and waited for a second ship.[^delay]
 
 By the time they reached New York in December a third party had passed them. Learning that the others had gone to Sandusky, they followed. In Johannestal the delay had given rise to fears that they had drowned. Friedrich wrote to Caroline’s parents as soon as he reached Ohio. Pastor Birnbach read the letter from the pulpit.[^delay]
 
@@ -23,7 +23,7 @@ By the time they reached New York in December a third party had passed them. Lea
 
 The young men found work for the winter. By spring the families had chosen twelve men to look for farmland. A Reformed minister in Sandusky planned a route for them and wrote ahead to people who might put them up.[^scouts]
 
-The scouts wanted enough adjoining land to have a school and a church of their own. In Michigan, Illinois and Wisconsin the farms for sale lay too far apart. In Nebraska, near the present town of Sutton, alternate sections belonged to the railroad. The families who could afford only government land would have to leave gaps between their farms.[^scouts]
+In Michigan, Illinois and Wisconsin the farms for sale lay too far apart. In Nebraska, near the present town of Sutton, alternate sections belonged to the railroad. The families who could afford only government land would have to leave gaps between their farms.[^scouts]
 
 To save traveling expenses, six of the twelve men had turned back before Nebraska. Two more returned to Sandusky from there. In Friedrich’s account the four who continued to Yankton were George and Christian Jasmann, Henry Sieler and Dominic Stoller. They came back to Ohio late in March with a report of green fields. Most of the families decided to go. Johannes Sailer, who had already bought land near Sandusky, stayed behind.[^scouts]
 
@@ -38,7 +38,6 @@ The families lodged above a hardware store in Yankton while the men looked for f
 ## References
 
 [^scouts]: Friedrich Mutschelknaus, “Migration of the First Russian Germans to Dakota,” translated by Theodore C. Wenzlaff, [*Nebraska History* 49](https://history.nebraska.gov/wp-content/uploads/2017/12/doc_publications_NH1968RussianGermans.pdf#page=10), 1968, pp. 382, 387–391.
-[^memoir]: Gottlieb Isaak, [autobiography](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), March 17, 1914, translated by Otto Wenzel. · [Transcription](../../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)
 [^letters]: Friedrich Mutschelknaus, [“Migration of the First Russian Germans to Dakota”](https://history.nebraska.gov/wp-content/uploads/2017/12/doc_publications_NH1968RussianGermans.pdf#page=6), pp. 383–385 and note 9.
 [^delay]: Mutschelknaus, [pp. 385–387](https://history.nebraska.gov/wp-content/uploads/2017/12/doc_publications_NH1968RussianGermans.pdf#page=8), journey from Johannestal and letter from Sandusky.
 [^bis]: G. August Bischoff, [“A 1909 Report on Russian-German Settlements in Southern Dakota”](https://www.sdhspress.com/journal/south-dakota-history-11-3/a-1909-report-on-russian-german-settlements-in-southern-dakota/vol-11-no-3-a-1909-report-on-russian-german-settlements-in-southern-dakota.pdf), translated by Anton H. Richter, *South Dakota History* 11, pp. 185–189, 196.
