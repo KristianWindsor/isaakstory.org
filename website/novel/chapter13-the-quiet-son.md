@@ -212,7 +212,7 @@ David looked at her standing in the middle of the small room with her hands on h
 
 Their first child was a girl, Josephine, born in March of 1885. Their second was a boy.
 
-He came on the thirteenth of June, 1887, after a long quiet labor at home — Hanna had refused to go anywhere, refused to let Gottlieb send for the midwife from Parkston until the very end, and then had delivered the baby in her own bed in the small frame house on the corner that David had broken, with Louisa and Caroline on either side of her and David in the kitchen with Josephine on his lap because Hanna had told him to stay out and not come in until she said so.
+He came on the thirteenth of June, 1887, after a long quiet labor at the home of Hanna's parents in McPherson County — Hanna had refused to go anywhere, refused to let David send for the midwife until the very end, and then had delivered the baby with her mother beside her and David in the kitchen with Josephine on his lap because Hanna had told him to stay out and not come in until she said so.
 
 She said so at sunset.
 
@@ -234,7 +234,7 @@ David came in. The baby was in Hanna's arms, wrapped in the linen Susanne had ma
 
 David sat down on the edge of the bed and looked at his son. Josephine, two years old, climbed up beside him and looked at the baby with the suspicious interest of a small child meeting her replacement, and Hanna laughed, the small tired laugh of a woman who had just done the hardest thing she would ever do and was already on the other side of it.
 
-That evening Gottlieb came to see the baby. He walked the half-mile from his own house in the long June twilight, and when he came in, Hanna held the bundle out to him without ceremony.
+The evening David and Hanna brought Albert home to Mercer County, Gottlieb came to see the baby. He walked the mile from his own house in the long summer twilight, and when he came in, Hanna held the bundle out to him without ceremony.
 
 "Your grandson, *Vater*."
 
@@ -246,7 +246,7 @@ The baby, who had been about to start crying, decided not to. He looked up at hi
 
 ---
 
-Two autumns earlier, after the harvest was in and the wheat was sold and the year's work was as finished as it ever got, the brothers started to talk.
+Back at Parkston in the autumn of 1885, after the harvest was in and the wheat was sold and the year's work was as finished as it ever got, the brothers had started to talk.
 
 It happened at supper at Gottlieb's house on a Sunday in October, with Jacob and David and Daniel and Solomon all there, and Magdalena clearing dishes, and Louisa at the head of the table refilling everyone's coffee. The conversation started with prices — wheat had been good that year — and moved to the question of next year's planting, and from there to the question of where next year's planting was going to happen, because the answer was no longer obvious.
 
