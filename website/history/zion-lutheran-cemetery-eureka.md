@@ -26,9 +26,13 @@ A diphtheria epidemic struck the district a few years afterward. Pastor [Heinric
 
 ## The Isaak family
 
+The directory at the gate lists the Isaaks in four lots in Block 2. David and Hanna’s infant son Richard Arthur died on January 12, 1893, fourteen months before Harr gave the land. He was buried the next day. The directory lists him in Lot 17 with his sisters Anna and Josephine. Where he was first buried is unknown.[^directory][^richard]
+
 David and Hanna lost their daughter Anna Rosette, aged three, in July 1900.[^deaths] David’s mother, [Louise](louise-schulz-isaak-1838.md), was buried on May 3, 1905, after a service led by Reinhardt.[^louise] Her granddaughter Anna Netzer, aged ten, followed six weeks later.[^anna]
 
-David died in December 1917.[^david] Gottlieb spent his last years in Tripp, and after his death in January 1921 his body was brought back to Eureka.[^gottlieb] Hanna was buried in the cemetery in 1944.[^hanna] David’s brother Solomon and Solomon’s wife, Maria, lie there too, with their sons Walter, Theodore and Dr. Richard Henry Isaak.[^solomon]
+David died in December 1917.[^david] Gottlieb spent his last years in Tripp, and after his death in January 1921 his body was brought back to Eureka.[^gottlieb] He shares Lot 5 with Louise and their grandchildren Pauline and Walter. Hanna was buried in 1944. She and David share Lot 8.[^directory][^hanna]
+
+In Lot 4 a single flat stone bears the names of David’s brother Solomon and his wife Maria, spelled Marie on the stone. Their sons Theodore and Dr. Richard Henry Isaak are in the same lot. The doctor’s name appears twice, once on a flat stone of his own and once on an upright he shares with his son Richard S. Isaak.[^directory][^solomon]
 
 The family’s neighbors are nearby. Hepperle, a rival hardware merchant and mayor, was buried there in 1924, and Harr in 1936.[^hepperle][^harr]
 
@@ -42,6 +46,8 @@ Eureka City Cemetery, about half a mile to the northwest, is separate.
 
 ## References
 
+[^directory]: Zion Lutheran Cemetery, Eureka, posted burial directory, Block 2, lots 4, 5, 8 and 17, and family grave markers, photographed in August 2026. · [Isaak entries](../../research/sources/dakota/zion-lutheran-cemetery-eureka-isaak-entries.md) · [Research notes](../../research/dossiers/places/zion-lutheran-cemetery-eureka.md#reading-the-directory)
+[^richard]: [Index of Eureka Lutheran births](https://odessa3.org/collections/churches/link/eurekab.txt), Richard Arthur Isaak, no. 359, and [index of deaths](https://odessa3.org/collections/churches/link/eurekad.txt), no. 55.
 [^1937]: A. W. Schumacher, “Evangelical Lutheran Zion Church,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 194. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#evangelical-lutheran-zion-church)
 [^pfeffer]: “Charles Pfeffer,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), pp. 113–114. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#charles-pfeffer)
 [^map]: U.S. Geological Survey, Eureka West and Eureka East maps, 1978, in [topoView](https://ngmdb.usgs.gov/topoview/viewer/), and U.S. Census Bureau [road map](https://tigerweb.geo.census.gov/tigerweb/). · [Research notes](../../research/dossiers/places/zion-lutheran-cemetery-eureka.md#the-road)
