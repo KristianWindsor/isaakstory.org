@@ -132,11 +132,6 @@ async function travel(stop) {
         });
         if (!done || !ok()) return ok() && arrive(stop);
         tracks.reach(r.id, Infinity);
-        // Albert's two voyages don't join: nothing is drawn as travel between Liverpool and Brest
-        if (next && next.from !== r.to) {
-            tracks.travel(null);
-            if (!await view.fly({ ...point(next.points[0]), span: legSpan(next), tilt: tilt(next) }) || !ok()) return ok() && arrive(stop);
-        }
     }
     arrive(stop, true);
 }
@@ -251,7 +246,7 @@ function go(next, { quiet = false } = {}) {
     if (at.mode === 'journey') last = at.index;
     if (at.mode === 'journey') year = stops[at.index].year;
     else if (at.mode === 'years') year = clamp(Math.round(at.id ?? year), FIRST + 1, LAST);
-    else if (at.mode === 'places' && at.id) { const lived = journey.livedAt(at.id)[0]; year = lived ? lived.from : at.id === 'france' ? 1918 : at.id === 'funston' ? 1917 : 1878; }
+    else if (at.mode === 'places' && at.id) { const lived = journey.livedAt(at.id)[0]; year = lived ? lived.from : 1878; }
     else if (at.mode === 'people' && at.id) { const p = journey.person.get(at.id); year = clamp(p.years[0] + 30, FIRST, LAST); }
     const stop = at.mode === 'journey' && stops[at.index];
     // Play the trip when a visitor moves on to the next stop, not when they jump into the middle

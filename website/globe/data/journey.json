@@ -29,9 +29,7 @@
     {"person": "c207", "place": "eureka", "from": 1890, "to": 1917, "text": "Kept the hardware store."},
     {"person": "c210", "place": "hetzler", "from": 1887, "to": 1887, "text": "Born in the county, probably here."},
     {"person": "c210", "place": "stanton", "from": 1887, "to": 1889, "text": "A small child on the farm."},
-    {"person": "c210", "place": "eureka", "from": 1890, "to": 1917, "text": "Grew up in the store."},
-    {"person": "c210", "place": "france", "from": 1918, "to": 1918, "text": "Served with a machine gun company."},
-    {"person": "c210", "place": "eureka", "from": 1919, "to": 1935, "text": "Ran the store with Eva and his brother Edward."},
+    {"person": "c210", "place": "eureka", "from": 1890, "to": 1935, "text": "Grew up in the store. He was away in the army from 1917 to 1919, then ran it with Eva and his brother Edward."},
     {"person": "c211", "place": "eureka", "from": 1927, "to": 1935, "text": "Grew up above the store."}
   ],
   "figures": {
@@ -357,17 +355,15 @@
       "place": "eureka",
       "year": 1919,
       "when": "1917–1919",
-      "title": "Albert comes home from France",
+      "title": "Albert comes home to the store",
       "next": "Above the store",
-      "legs": ["khyber", "pueblo"],
-      "also": ["eureka-funston", "funston-hoboken", "liverpool-france", "france-brest", "hoboken-eureka"],
       "handoff": {"from": "c207", "to": "c210", "text": "David died on December 21, 1917, while Albert was in the army."},
-      "text": "Albert sailed from Hoboken in June 1918 with a machine gun company of the 89th Division. He was gassed in France, probably in early November, and came home in 1919 to the store, which his brother Edward had been running alone. On November 11 he married [Eva Roesch](/history/eva-roesch-isaak-1900), who worked in a bank in Eureka. They moved into an apartment that he had built above the store.",
+      "text": "Albert’s brother Edward ran the store alone until Albert came home from the war in 1919. On November 11 of that year Albert married [Eva Roesch](/history/eva-roesch-isaak-1900), who worked in a bank in Eureka. They moved into an apartment that he had built above the store.",
       "why": ["Why he came back", "His father was dead. Allegra wrote that he returned to “the heavy responsibility of managing the store, and caring for his widowed mother and his sister.” Hanna stayed in Eureka for the rest of her life."],
       "figures": ["band"],
-      "view": [-47, 47.5, 7200, 0],
+      "view": [-99.62, 45.779, 26, 55],
       "records": [
-        "[Research notes on Albert’s service, with the ships’ lists](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/people/albert-isaak-1887.md#what-happened-to-albert-in-france)",
+        "[Research notes on Albert and Eva](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/people/albert-isaak-1887.md)",
         "“Isaak’s Variety Store,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 271 · [Transcription](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/eureka-1887-1937.md#isaaks-variety-store)",
         "Allegra McBirney, [“Grandfather Isaak’s General Store”](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/grandfather-isaaks-general-store.md), family memoir"
       ],

@@ -263,31 +263,6 @@
         "located": "The town"
       },
       "geometry": {"type": "Point", "coordinates": [-97.9658, 43.2253]}
-    },
-    {
-      "type": "Feature",
-      "id": "funston",
-      "properties": {
-        "name": "Camp Funston",
-        "today": "Kansas",
-        "region": "Albert’s war",
-        "text": "Albert trained here with the 89th Division from 1917.",
-        "located": "The site of the camp at Fort Riley"
-      },
-      "geometry": {"type": "Point", "coordinates": [-96.7264, 39.0961]}
-    },
-    {
-      "type": "Feature",
-      "id": "france",
-      "properties": {
-        "name": "Near Pouilly",
-        "area": 15,
-        "today": "France",
-        "region": "Albert’s war",
-        "text": "A division list dates Albert’s gassing to November 5, 1918, six days before the armistice.",
-        "located": "Pouilly-sur-Meuse. Albert’s company probably reinforced the line opposite the village that night. The place where he was gassed is unknown."
-      },
-      "geometry": {"type": "Point", "coordinates": [5.1094, 49.5408]}
     }
   ]
 }

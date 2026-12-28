@@ -152,8 +152,8 @@ for (const [i, s] of stops.entries()) {
     for (const id of [...s.legs ?? [], ...s.also ?? []]) check(journey.route.has(id), `${s.id}: no route ${id}`);
     unique([...s.legs ?? [], ...s.also ?? []], `routes of ${s.id}`);
     const legs = (s.legs ?? []).map(id => journey.route.get(id));
-    legs.forEach((r, k) => { if (k) check(r.from === legs[k - 1].to || s.id === 'albert', `${s.id}: ${r.id} doesn't go on from ${legs[k - 1].id}`); });
-    if (legs.length) check(legs.at(-1).to === s.place || s.id === 'albert', `${s.id}: the trip ends at ${legs.at(-1).to}`);
+    legs.forEach((r, k) => { if (k) check(r.from === legs[k - 1].to, `${s.id}: ${r.id} doesn't go on from ${legs[k - 1].id}`); });
+    if (legs.length) check(legs.at(-1).to === s.place, `${s.id}: the trip ends at ${legs.at(-1).to}`);
     for (const f of s.figures ?? []) check(figures[f], `${s.id}: no picture ${f}`);
     text(s.text, s.id);
     text(s.why[1], s.id);
