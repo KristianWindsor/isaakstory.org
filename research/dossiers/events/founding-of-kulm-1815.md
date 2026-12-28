@@ -30,7 +30,7 @@ related_ids:
 
 # Founding Kulm on the Kogilnik
 
-Last researched 2026-12-27.
+Last researched 2026-12-28.
 
 **The village dates to spring 1815.** People who had spent the winter in Moldavian villages began with huts in the valley. The families asked to build uphill. By the **1818** count, 624 people lived at Kulm, 75 houses were finished and another 33 were nearly ready. The settlers held the tract together. Officials counted 134 families by origin but only **108 after grouping**. An allotment number need not stand for all the people or even all the couples living there.[^treichel][^straub][^early][^common]
 
@@ -56,7 +56,13 @@ Dates are as published. “Warsaw colonists” was a term for the migration from
 
 **How far can the itinerary be taken?** Departure groups in the German list include Fabianitz (probably [Pabianice near Łódź](../places/pabianice-poland.md)), the Posen region and places farther north. The destination was on the right of the Kogilnik, opposite Leipzig and north of Tarutino. A contemporary table puts Kulm 10 versts from Tarutino, 72 from Bender, 90 from Akkerman. A **new** post road went from Kishinev through Bender and Beresina to Tarutino and a freight road through Leipzig. Neither describes Radach’s route in 1814.[^origins][^road][^manuscript]
 
-The settlers’ own account lacks named stops between Poland and winter quarters. Treat Uściług/Ustilug on the Bug, Dubno, a Dniester crossing and Kishinev as search terms only. Do not import a Danube journey or an Ismail quarantine from the Württemberg migration of 1817. Nor did every party spend one winter in lodgings. A letter of 29 August 1818 from **Arzis** reports two years in quarters, huts, then stone houses. It urges friends in Poland to bring a wooden wagon, a steel plow and good horses. It is evidence of a different party’s experience.[^other][^arzis]
+The settlers’ own account lacks named stops between Poland and winter quarters. The evidence for Uściług has improved. A neighboring colony names it, although no inspected record yet places Radach’s party there. Dubno, a Dniester crossing and Kishinev remain leads for Kulm.[^krasna-road] Do not import a Danube journey or an Ismail quarantine from the Württemberg migration of 1817. Nor did every party spend one winter in lodgings. A letter of 29 August 1818 from **Arzis** reports two years in quarters, huts, then stone houses. It urges friends in Poland to bring a wooden wagon, a steel plow and good horses. It is evidence of a different party’s experience.[^other][^arzis]
+
+**The Bug crossing.** Krasna’s report of 8 May 1848 says “bei Utschiluk die russ. Grenze überschritten” (crossed the Russian frontier at Utschiluk). Its 133 families traveled with Mattheis Müller and Peter Becker, using their own vehicles and hired wagons, with some travelers on foot. It names winter quarters at Kischinew and Bender. This is a retrospective report about another colony. Kulm’s 1848 report names Gottfried Radach instead.[^krasna-road][^straub]
+
+Eduard Volk identifies Utschiluk as Uściług (Ustilug, now Ustyluh) on the Bug, citing a similar spelling from Wittenberg. He describes a corridor across Volhynia and Podolia to Tiraspol, allowing for different columns. He quotes Albert Mauch proposing Brody, Mogiljow on the Dniester, Balta, Tiraspol and Bender. Mauch’s “wohl” makes this conjectural. A shorter popular account sends Warsaw colonists via Radziwill and Tiraspol. Neither puts the Kulm party on the Brody road. The named crossing in the report carries more weight for a comparison with another 1814 party.[^volk-road][^radziwill]
+
+The [globe reconstruction](../topics/migration-routes.md#brandenburg-poland-and-bessarabia) uses Uściług, then the general corridor through Podolia and the Balta–Tiraspol road toward Bender. The Glückstal association describes this military road. It is possible to reach it from the north without going by Brody. The joins between these sources are conjectural. In particular, **Tiraspol does not appear in the report’s itinerary**. Neither the point for Kulm’s winter quarters nor the curves on the map locate a specific billet.[^volk-road][^balta]
 
 **Why the promises were contested.** Woźniak gives nearly 1,200 families with permission by August 1814 and 400 arrived, and stresses a lack of clergy for the oath. The July memorandum counts 1,072 families in the movement and names a particular group with a specific financial grievance. Tomuleț follows that document on money and expulsion, but his June date for no. 25522 conflicts with the January heading and his own later reference to January. Neither totals nor public assurances represent a count of Kulm settlers or receipts. Svinin’s later 1,743 families and the 1818 survey’s 1,541 grouped units also have different bases.[^poland][^decrees][^tomulet][^svinin][^common]
 
@@ -209,7 +215,7 @@ The place case is cumulative. An office list has *Мардарская*, the ear
 
 ## Source inventory
 
-Online texts, catalogues and scans checked 2026-12-27. Citations below include edition, passage and links. Several statistics were reprinted from the same early survey.
+Online texts, catalogues and scans checked December 27–28, 2026. Citations below include edition, passage and links. Several statistics were reprinted from the same early survey.
 
 | Source | Contribution | Access and limitations |
 |---|---|---|
@@ -220,6 +226,7 @@ Online texts, catalogues and scans checked 2026-12-27. Citations below include e
 | Treichel, 1932[^treichel][^origins][^farms][^officers][^school][^losses] | Printed accounts of both early lists, officials, cash-book extract, village economy | Checked German scans pp. 81–93. No manuscript of the lists found. |
 | Invitation, decrees, Svinin, Bakhmetev, Kurz[^terms][^decrees][^svinin][^supplies][^kurz] | Promises, complaints and local obligations | The orders are normative. Regional criticism and later memory supplement Kulm. |
 | 1827 survey, Stumpp and later historical accounts[^later][^stumpp][^association][^romanian][^dizanova][^tomulet][^poland] | Checks on land, naming, identity, religion and the oath | Different dates and units. Later studies often share underlying papers. |
+| Krasna report and route comparisons[^krasna-road][^volk-road][^radziwill][^balta] | Bug crossing, Bender billets and possible approaches | Volk reproduces the report and also interprets it. Count it once. The other accounts give regional routes. |
 | Comparison groups and archives[^other][^arzis][^files][^saxony][^case] | Route exclusions and record retrieval | Arzis letter seen in translation. RGIA and Leipzig entries are catalogue leads. |
 
 ## Search notes and open questions
@@ -228,6 +235,8 @@ Online texts, catalogues and scans checked 2026-12-27. Citations below include e
 - Checked *Uściług, Uscilug, Ustilug, Устилуг, Warschauer Kolonisten, варшавские колонисты, Кишинев, Ducatul Varșoviei, Besarabii* for 1813–16, including the Polish footnotes, German exhibition and Russian records. Look next at **RGIA 821/6/6** leaves 3–4, 13, and the two migration files below for party lists, passport dates, feed accounts or forwarding orders. For the Pabianice group search all five surnames, *Isak/Isaack, Pabianitz/Fabianitz*, and the Polish villages of origin before matching individual men.[^files][^poland]
 - The association page’s citation of p. 89 led to the actual office passage. Its modern outline and the Heimatbuch are not additional witnesses to 124 arrivals. No independent dates for Radach or Wegner recovered. Try *Wegener, Радах, Вегнер, Мардарская, Павловская* in the inspection and correspondence series. Search for an order covering **all** the battle names in 1817–18 and a dated first use at the village.[^association][^files]
 - The [Tarutino file search](tarutino-uprising-1815.md#search-notes-and-open-questions) is separate. No inspected testimony establishes that a particular Kulm family joined the protest. For Kulm’s subsequent land history continue at [the place dossier](../places/kulm-bessarabia.md#search-notes-and-open-questions).
+
+- December 28, 2026. Reopened Volk’s chapters 2.1 and 10.1 in German. Compared Utschiluk, Uscilug, Uściług and Ustilug with the Brody and Radziwill descriptions. No independent copy of the Wittenberg report, Mauch typescript or official route order inspected. Look for *Utschiluk* and *Uschtschiluk* in the forwarding records above alongside Radach’s name.
 
 ## Citations
 
@@ -270,3 +279,8 @@ Online texts, catalogues and scans checked 2026-12-27. Citations below include e
 [^files]: RGIA 383/29, catalogue [389](https://fgurgia.ru/object/2389353371) (1813–16) and [417](https://fgurgia.ru/object/205747164) (1816–26). Compare [396](https://fgurgia.ru/object/2389353519), which names Alexandrovka, Elisabeth and artisans in Căușeni. See [inspection files 404–406](tarutino-uprising-1815.md#search-notes-and-open-questions). None of these descriptions establishes a Kulm roster.
 [^saxony]: Sächsisches Staatsarchiv, Leipzig 21962, [KB Bessarabien 3532](https://www.archiv.sachsen.de/archiv/bestand.jsp?guid=bb3fd15a-fc29-429b-9be2-4537a475a7a9) baptisms, [3562](https://www.archiv.sachsen.de/archiv/bestand.jsp?guid=5a4265a7-0748-4d4b-bfff-8a3c086681a4) burials. Catalogue only. The former begins in 1814, the latter in 1817. Check under Tarutino with filial villages.
 [^case]: [RGIA 383/29/407](https://fgurgia.ru/object/2389353679), title, and [Druzhinina, pp. 141–43](https://files.znu.edu.ua/files/Bibliobooks/Dotsenko/0013216.pdf#page=72), notes 227–33, compared with [R.W.’s ending](https://www.blackseagr.org/pdfs/konrad/Hunger-Revolt-Tarutino.pdf#page=6). [Full comparison](tarutino-uprising-1815.md#how-the-stories-diverge).
+
+[^krasna-road]: [Eduard Volk, *Krasna*, ch. 10.1](https://www.krasna-photo-collection.de/krasna/m-10-01-00), “Krasnaer Gemeindebericht von 1848,” paragraph beginning “Diesem Rufe folgend” and following lines. German text as reproduced from Josef Aloys Malinowsky, *Die Deutschen katholischen Kolonien am Schwarzen Meere* (1927), p. 33, per note 4. The edition modernizes spelling. Short English gloss here. Accessed December 28, 2026.
+[^volk-road]: [Volk, *Krasna*, ch. 2.1](https://www.krasna-photo-collection.de/krasna/d-02-01-00), revised 2019/20, “Die Reise und der Reiseweg,” final three paragraphs and note 7 on Albert Mauch, *Staatsrat Samuel Kontenius* (typescript, 1952). Compare the uncertainty in “Die Ankunft in Bessarabien.” [*Pinkas Hakehillot*, Ustilug](https://www.jewishgen.org/yizkor/pinkas_poland/pol5_00032.html), opening description of the Bug and Luga. Accessed December 28, 2026.
+[^radziwill]: [“Deutsche Siedler”](https://www.jethon.de/html/deutsche_siedler.html), “Die drei Wanderwege der Bessarabiendeutschen,” first route. Undated general account. Accessed December 28, 2026.
+[^balta]: Glückstal Colonies Research Association, [maps](https://www.glueckstal.net/maps), James Klein map caption beginning “The Glückstal colonies were situated,” accessed December 28, 2026.

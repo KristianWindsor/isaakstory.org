@@ -33,7 +33,7 @@ David’s health was already poor. He complained that farm work was too hard for
 
 ## Storekeeper
 
-David and Mewing went into business in 1890 and built their store at Main and Second two years later. His father, his brother Solomon and his brother-in-law Adam Sailer all became partners, but the [store couldn’t support them all](mewing-isaak-hardware.md#the-partners). By 1901 David was the only owner. His children worked for him, and in 1913 he built an addition that doubled the shop’s width.[^store]
+David and Mewing went into business in 1890 and built their store at Main and Second two years later. His father, his brother Solomon and his brother-in-law [Adam Sailer](adam-sailer-1864.md) all became partners, but the [store couldn’t support them all](mewing-isaak-hardware.md#the-partners). By 1901 David was the only owner. His children worked for him, and in 1913 he built an addition that doubled the shop’s width.[^store]
 
 He bought a lot at Third and Pfeffer Streets, a block from the store, for $100 and received the deed in November 1891.[^house] The family’s first house there had two rooms. It was later built into a bigger one.[^sketch] In 1900 the census taker called on a lawyer named Charles N. Herreid two houses before he reached the Isaaks. Herreid became governor of South Dakota the next year.[^census][^herreid]
 
@@ -77,7 +77,7 @@ He was survived by Hanna, three of their children and his father, who was 83. Al
 
 [^birth]: Index of [Bessarabian births, 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt), Odessa Digital Library, “Isaak, David,” Culm, April 17, 1860. · [Parish records](../../research/sources/bessarabia/kulm-parish-records-1824-1885.md)
 [^mosel]: Passenger list of the *Mosel*, New York, April 13, 1878, [no. 238](https://archive.org/details/passengerlistsof0412unit/page/n199/mode/1up). · [Transcription](../../research/sources/dakota/mosel-1878-04-13-passenger-manifest.md)
-[^memoir]: [Autobiography of Gottlieb Isaak](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 1914, translated by Otto Wenzel, 1977. · [Archived copy](../../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)
+[^memoir]: [Autobiography of Gottlieb Isaak](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 1914, translated by Otto Wenzel. · [Archived copy](../../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)
 [^papers]: Index of [Hutchinson County first papers](https://sdgenweb.atwebpages.com/Hutchinson/misc_Hutchinson%20County%20South%20Dakota%20Naturalization%20First%20Papers%201876-1941.pdf#page=32), May 25, 1881. · [Transcription](../../research/sources/dakota/hutchinson-county-naturalization-first-papers-1876-1941.md)
 [^hanna]: [“Eureka Woman Dies,”](https://www.newspapers.com/article/the-sioux-city-journal-obituary-for-hann/115555953/) *Sioux City Journal*, February 13, 1944, p. 23. · [Transcription](../../research/sources/dakota/hanna-hetzler-isaak-1861-1944-obituary.md)
 [^allegra]: Allegra McBirney, [“Grandfather Isaak’s General Store,”](../../research/sources/dakota/grandfather-isaaks-general-store.md) family memoir.

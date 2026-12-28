@@ -3,9 +3,22 @@ import { curve, lengths, mix, clamp } from './geo.js';
 
 export const CERTAINTY = {
     known: { word: 'Known', text: 'A record names the way, the ship or the line.' },
-    plausible: { word: 'Plausible', text: 'No record gives the way. This was the usual road or railway.' },
-    unknown: { word: 'Unknown', text: 'Only the two ends are recorded.' },
+    plausible: { word: 'Plausible', text: 'One possible way, based on roads, railways or accounts from the period.' },
+    unknown: { word: 'Unknown', text: 'The dots simply join two places or regions.' },
 };
+export const MODES = {
+    walk: 'On foot', handcart: 'Handcart', rider: 'Horseback', column: 'Wagons and handcarts',
+    wagon: 'Horse wagon', oxwagon: 'Covered ox wagon', caravan: 'Wagon train',
+    rail: 'Steam train', steamer: 'Steamer and barge', ferry: 'Ferry', tender: 'Harbor tender', ship: 'Mosel',
+};
+
+/** Distances at which the traveler changes vehicles, measured along the same curve as the drawn line. */
+function stages({ mode, transfers = [] }, at, km) {
+    const changes = [{ at: 0, mode }, ...transfers];
+    return changes.map(({ at: i, mode }, n) => ({
+        mode, start: km[at[i]], end: km[at[changes[n + 1]?.at ?? at.length - 1]],
+    }));
+}
 export const FIRST = 1750, LAST = 1935;
 export const yearOf = date => date == null ? null : Number(String(date).slice(0, 4));
 
@@ -16,8 +29,8 @@ export class Journey {
         this.places = places.features.map(f => ({ id: f.id, at: f.geometry.coordinates, ...f.properties }));
         this.place = new Map(this.places.map(p => [p.id, p]));
         this.routes = routes.features.map(f => {
-            const line = f.geometry.coordinates, { points, at } = curve(line);
-            return { id: f.id, line, points, at, km: lengths(points), ...f.properties };
+            const line = f.geometry.coordinates, { points, at } = curve(line), km = lengths(points);
+            return { id: f.id, line, points, at, km, stages: stages(f.properties, at, km), ...f.properties };
         });
         this.route = new Map(this.routes.map(r => [r.id, r]));
         this.stays = stays;
@@ -37,8 +50,11 @@ export class Journey {
 
     routesOf(id) { return this.routes.filter(r => r.people.includes(id)); }
 
-    /** Routes that begin or end at a place */
-    routesAt(id) { return this.routes.filter(r => r.from === id || r.to === id); }
+    /** Include a city's outlying terminals, such as the Lloyd pier across the Hudson. */
+    routesAt(id) {
+        const ends = [id, ...this.place.get(id)?.terminals ?? []];
+        return this.routes.filter(r => ends.includes(r.from) || ends.includes(r.to));
+    }
 
     /** Routes taken in a year. One without a first date counts from ten years before its last. */
     routesIn(year) {

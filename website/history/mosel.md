@@ -46,7 +46,7 @@ The customs lists record births and deaths as well as the people who boarded. A 
 
 ## Isaak passengers
 
-Johann and Gottlieb Isaak, brothers from [Kulm](kulm-bessarabia.md) in Bessarabia, crossed the Atlantic two years apart on their way to Dakota Territory.[^kulm][^may][^apr] The passenger listed as August Isaac in November 1878 was probably their brother August, born in 1839.[^nov][^august]
+Johann and Gottlieb Isaak, brothers from [Kulm](kulm-bessarabia.md) in Bessarabia, crossed the Atlantic two years apart on their way to Dakota Territory.[^kulm][^may][^apr] The passenger listed as August Isaac in November 1878 was probably their brother [August](/family-tree/#person/c133), born in 1839.[^nov][^august]
 
 | Left Bremen[^departures] | Reached New York | Family in steerage | Full passenger list |
 |---|---|---|---|
