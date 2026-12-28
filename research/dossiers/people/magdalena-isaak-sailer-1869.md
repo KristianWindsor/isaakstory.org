@@ -35,7 +35,7 @@ Last researched 2026-12-28.
 
 Gottlieb Isaak and Louise Schulz’s daughter crossed the Atlantic at nine. She married [Adam Sailer](adam-sailer-1864.md) about 1890, raised eight children and was widowed at Mannhaven in 1910. She took her father into her Tripp home and later found his account in his golden wedding Bible. In April 1940 she was living with her daughter **Elma Brown** in Salt Lake City. The Utah certificate gives **23 June 1940**. The 1869 birth in the parish indexes is a year later than the one on that certificate.[^birth][^ship][^zero][^ten][^ledger][^letter][^forty][^utah]
 
-**Resume here.** The [eight children](#the-eight-children) explain why the Brown and Bohrer papers matter. Get the full notices for Magdalena and Elma before trying to identify the unnamed West Coast relatives. Compare the actually signed or addressed copies of the family correspondence. [The two objects and their paper trail](../topics/isaak-bible-and-autobiography.md) have their own dossier. Neither residence nor descent establishes inheritance.
+**Resume here.** The [eight children](#the-eight-children) explain why the Brown and Bohrer papers matter. Compare [the two Hazen centennial entries](../topics/isaak-bible-and-autobiography.md#the-hazen-centennial-book) with the full notices for Magdalena and Elma before trying to identify the unnamed West Coast relatives. Compare the actually signed or addressed copies of the family correspondence. [The two objects and their paper trail](../topics/isaak-bible-and-autobiography.md) have their own dossier. Neither residence nor descent establishes inheritance.
 
 ## From Sofiental to Mannhaven
 
@@ -53,7 +53,7 @@ The *Tripp Ledger* assigns the last six years of Gottlieb’s life to his daught
 
 A probable return in 1930 puts a widowed Magdalena, 62, in Tripp, ward 1, with two lodgers. The surname looks like Sailer or Seiler. Place, birthplace, age and marital status match and the immigration year looks like 1878. None of her relatives is named there, so retain the qualification. In 1934 Albert’s funeral report explicitly places his mother in Tripp. The 1940 return reports Tripp as her home on 1 April 1935. These are good reasons to place the August 1933 visit there provisionally. They do not establish the location of the Bible when she found the manuscript.[^thirty][^albert][^forty][^letter]
 
-In Utah, the census and certificate converge. J. B. Brown, his wife Elma, born in North Dakota, and his mother-in-law “Magdalin” Sailer, widowed and born in Russia, appear together on 5 April 1940. Elma appears to be the respondent. The Browns had lived at Whitesboro, Oneida County, New York in 1935. The death certificate gives three years in the community for Magdalena, suggesting about 1937, and 62 in the United States, agreeing with 1878. Mrs. J. B. Brown signed. Her address agrees with the deceased’s usual residence and the census. The place of death was different. The certificate names Adam as husband, “Isaak Gottleib” as father and Louise with surname unknown as mother. These identifications are far stronger than a match on Sailer alone.[^forty][^utah]
+In Utah, the census and certificate converge. J. B. Brown, his wife Elma, born in North Dakota, and his mother-in-law “Magdalin” Sailer, widowed and born in Russia, appear together on 5 April 1940. Elma appears to be the respondent. The Browns had lived at Whitesboro, Oneida County, New York in 1935. The death certificate gives three years in the community for Magdalena, suggesting about 1937, and 62 in the United States, agreeing with 1878. Mrs. J. B. Brown signed. Her address agrees with the deceased’s usual residence and the census. The [place of death](../topics/isaak-bible-and-autobiography.md#which-paper-was-copied) was different. A second sheet in the same district shows a different household there in April. Neither record indicates kinship.[^second] The certificate names Adam as husband, “Isaak Gottleib” as father and Louise with surname unknown as mother. These identifications are far stronger than a match on Sailer alone.[^forty][^utah]
 
 **Death and burial.** The physician certified 23 June 1940 and removal to Hazen on the following day is recorded. GRHS also indexes 23 June. St. Paul’s Gemeinde lists Magdelina alongside entries for Adam, husband of Magdalene, and Albert Jacob. Its 14 June death date is already past when the doctor last saw her alive on 22 June. Favor the certificate. The cemetery listing supports burial there. The Utah removal entry alone would establish only the destination. Check the stone and burial book separately before assigning the error to either.[^utah][^sindex][^paul]
 
@@ -76,6 +76,8 @@ The obituary project often lists several versions. An indexed name and date pair
 
 The *Star* says Albert left one brother and four sisters. Eight children less Albert, Otto and Hilda would leave exactly five. That is consistent with the two early death leads. The report names only three of the four sisters by personal or married name. It cannot identify the fourth or settle either death date.[^albert]
 
+The Grace Hill Cemetery list near Tripp adds a local lead for **Otto**, aged 16 in 1915, consistent with the 1899 birth. The adjacent **Hulda** Sailer entry gives July 1921 but age seven. Hilda was already fourteen in January 1920. The compiler warns of errors in the recording of names. Check the burial register and the notices before matching Hulda to Hilda. Neither cemetery entry names a parent.[^grace][^zero][^twenty][^sindex]
+
 ## The next generation
 
 The July 1910 bank directory lists an **Albert Sailer** as assistant cashier in Mannhaven. The April census puts nineteen-year-old Albert in Magdalena’s household. His occupation is blank that spring. The other Albert Sailer in the county index was three, and the July listing is for the very bank that Magdalena’s husband helped organize. Together those details identify the assistant cashier as her son. The directory does not say when he took the job.[^simpson] See [the bank officers](adam-sailer-1864.md#dakota-eureka-and-the-river) for the changes after Adam’s death.[^july][^ten]
@@ -90,16 +92,17 @@ Elma’s branch supplies one known participant. The family letter names **Willia
 
 ## Source inventory
 
-Consulted 27 December 2026. The citations give the page or entry, links, and which version was used.
+Consulted 27–28 December 2026. The citations give the page or entry, links, and which version was used.
 
 | Evidence | Contribution | Limit |
 |---|---|---|
-| Utah certificate and federal census images, 1900, 1910, 1920, 1930, 1940[^utah][^zero][^ten][^twenty][^thirty][^forty] | Marriage duration, children, work, households, death, removal and Brown informant. [Selected entries](../../sources/dakota/sailer-households-1900-1940.md). | Earlier dates supplied retrospectively. 1930 identification probable. |
+| Utah certificate and federal census images, 1900, 1910, 1920, 1930, 1940[^utah][^zero][^ten][^twenty][^thirty][^forty][^second] | Marriage duration, children, work, households, death, removal and Brown informant. [Selected entries](../../sources/dakota/sailer-households-1900-1940.md). | Earlier dates supplied retrospectively. 1930 identification probable. |
 | Benkendorf and Zion Lutheran indexes[^birth][^zion] | Near-event birth and baptism evidence through named extracts. | Registers themselves unseen. The two Sofiental indexes have one underlying entry. |
 | *Hazen Star* and *Tripp Ledger*[^albert][^ledger] | Three generations tied to Magdalena by relationship and place. | Transcriptions, with an incomplete citation for the *Star*. |
 | German and English local news, 1905 and 1926[^post][^tripp][^visit] | Sisters, their uncle and visits. | The Tripp material is from Parkston’s correspondent. |
 | Ship and early census[^ship][^eighty] | Identity, arrival and childhood. | Ages disagree. |
 | Sailer death table, bank directory[^july], lunchroom ad[^lunch], cemetery lists, town histories and obituary indexes[^adam][^paul][^bohrer][^sindex][^bindex][^mcclung][^helen][^west][^grand] | Independent routes to maiden names, descendants and graves. | Mixed sources. Distinguish index entries from inspected notices. |
+| Grace Hill Cemetery, Tripp[^grace] | Age and year fit Otto. | Hulda’s age conflicts with Hilda’s. |
 | Wenzel letter, Gottlieb’s memoir, Richard’s chart and shop history[^letter][^memoir][^chart][^shop] | Transmission, move and store. | Later family evidence. No original Bible or German pages examined. |
 
 ## Search notes and open questions
@@ -120,6 +123,8 @@ Consulted 27 December 2026. The citations give the page or entry, links, and whi
 [^simpson]: Marilyn Simpson, [Mercer County ND, 1910 Census](https://www.odessa3.org/collections/census/link/mercer10.txt), Odessa Digital Library, 1998, Sailer, Magdalena, 308B, and Sailer, Jacob and Emilia, 330A, with a son Albert aged three. Read through the blank surnames. Otto’s age and the youngest name differ from the image.
 [^twenty]: 1920, Tripp, [ED 109, sheet 3A](https://archive.org/details/14thcensusofpopu1720unit/page/n1038/mode/1up), lines 13–20. [Extract](../../sources/dakota/sailer-households-1900-1940.md#fourteenth-census-of-the-united-states).
 [^thirty]: 1930, Tripp, [ED 34-25, sheet 1B](https://archive.org/details/15thcensus2225unit/page/n261/mode/1up), family 20, line 51. Compare a different widow of similar age [on sheet 8A](https://archive.org/details/15thcensus2225unit/page/n274/mode/1up), line 28, apparently Brandt.
+[^grace]: E. Morrison, [*Hutchinson County SD Cemeteries*](https://odessa3.org/collections/cemeteries/sodak/link/hutchsd.txt), Odessa Digital Library, 30 January 2001, “Tripp vicinity, Grace Hill Cemetery”, Fair Township, introductory caution and consecutive Sailer entries.
+[^second]: 1940, Salt Lake City, [ED 30-61, sheet 10B](https://catalog.archives.gov/medialz/census-1940/T627/UT/m-t0627-04224/m-t0627-04224-00524.jpg), household 204, lines 50–58, 15 April. Compare certificate items 1 and 2.
 [^forty]: 1940, Salt Lake City, [ED 30-61, sheet 4B](https://catalog.archives.gov/medialz/census-1940/T627/UT/m-t0627-04224/m-t0627-04224-00512.jpg), household 79, lines 61–64, especially relationship and columns 17–19. [Adult entries](../../sources/dakota/sailer-households-1900-1940.md#sixteenth-census-of-the-united-states).
 [^utah]: Utah State Archives, series 81448, [index](https://axaemarchives.utah.gov/cgi-bin/indexesresults.cgi?RUNWHAT=IDXFILES&KEYPATH=IDX208420178315), [Magdalina Sailer, file 1001](https://axaemarchives.utah.gov/indexes/data/81448/2260354/2260354_0000611.jpg), items 1–3, 6–9, 12–17, 20–21. [Extract](../../sources/dakota/magdalina-sailer-1940-death-certificate.md).
 [^adam]: Genealogy Trails, [Mercer death certificates](https://genealogytrails.com/ndak/mercer/deaths/death_certs.html), 1910, Manhaven Village, Adam Sailer Sr., between Herbert Mettler and Katherina Kerner. Table transcription only.
