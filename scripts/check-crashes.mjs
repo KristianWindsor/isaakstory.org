@@ -37,8 +37,19 @@ await withScripts(async (load) => {
       return { survey, town, life };
     }
     const streets = terrain.own = new Streets(survey, data('terrain').far), modern = { ...place, streets: [], alleys: [], scenes: [] };
-    const trades = { Builder: class extends ModernBuilder { constructor(...rest) { super(...rest); this.hard = () => 1; } }, works: (m, y, ground, site, looks, signs) => works(m, y, ground, signs, streets), Signs: ModernSigns, skins, matter: MATTER };
+    // Town catches drawing errors to keep the map usable. Fail the test even
+    // if a drawing managed to add a few vertices before throwing.
+    const failures = [];
+    class CheckedBuilder extends ModernBuilder {
+      constructor(...rest) { super(...rest); this.hard = () => 1; }
+      raise(b, shared) {
+        try { super.raise(b, shared); }
+        catch (error) { failures.push(b.id + ' ' + error); }
+      }
+    }
+    const trades = { Builder: CheckedBuilder, works: (m, y, ground, site, looks, signs) => works(m, y, ground, signs, streets), Signs: ModernSigns, skins, matter: MATTER };
     const town = new Town(survey, modern, terrain, skins, trades), ground = { textures: [{ image: { data: new Uint8Array(4).fill(255), width: 1, height: 1 } }] };
+    check(!failures.length, failures.join('\n'));
     return { survey, town, life: new ModernLife({ streets, ground, small: false }, survey, modern, terrain, town, skins, { density: .15 }) };
   }
 
@@ -137,12 +148,79 @@ await withScripts(async (load) => {
     return Math.abs(low - Math.min(...body.plan.boxes.map((b) => b.y - b.h / 2 - body.plan.y)));
   }
 
+  // Compare the actual vertices in the two towns. Heights are relative to
+  // local grade since the older ground is smoothed and the modern lots raised.
+  const { mapSite } = await load('atlas.js');
+  const houses = new Map();
+  function checkHouses(survey, town) {
+    if (![1921, 2026].includes(survey.year)) return;
+    if (survey.year === 1921) {
+      const atlas = mapSite(survey);
+      const atDavid = (site, z) => survey.buildings[site.at(-320, z, true)?.index]?.id === 'pfeffer-501';
+      check(atDavid(atlas, 307) && !atDavid(atlas, 343), 'The atlas should pick the original survey outline');
+      check(!atDavid(town.site, 307) && atDavid(town.site, 343), 'Walking should use the aligned walls');
+    }
+    for (const id of ['main-401-b', 'pfeffer-501']) {
+      const i = survey.buildings.findIndex(b => survey.year === 1921 ? b.id === id : b.match_1921?.[0][0] === id);
+      check(i >= 0, `Missing comparison house ${id} in ${survey.year}`);
+      const b = survey.buildings[i], { start, count, mesh } = town.ranges[i];
+      const { position, meta } = mesh.geometry.attributes;
+      const ref = place.looks[id].stands;
+      check(b.spot.view === ref.view && ref.view, `Missing shared viewpoint for ${id} in ${survey.year}`);
+      if (survey.year === 1921) {
+        const original = data('1921').buildings[i];
+        check(b.parts.every((p, j) => JSON.stringify(p.traced) === JSON.stringify(original.parts[j].poly)), `Lost the fire map tracing for ${id}`);
+      }
+      const roof = [], stack = [];
+      for (let j = start; j < start + count; j++) {
+        const layer = meta.getX(j), y = position.getY(j) - b.spot.y;
+        // Both atlases use 5 for brick and 8 for shingles.
+        if (layer === 8 || layer === 5 && y > 12) {
+          (layer === 8 ? roof : stack).push([position.getX(j), y, position.getZ(j)]);
+        }
+      }
+      const top = points => Math.max(...points.map(p => p[1]));
+      const center = (points, axis) => {
+        const coords = points.map(p => p[axis]);
+        return (Math.max(...coords) + Math.min(...coords)) / 2;
+      };
+      const ridge = top(roof), peak = roof.filter(p => p[1] > ridge - .1);
+      const [x, z, , height] = ref.chimney;
+      check(Math.hypot(center(stack, 0) - x, center(stack, 2) - z) < .1 && Math.abs(top(stack) - height) < .65, `Misplaced chimney at ${id} in ${survey.year}`);
+      const shape = [center(peak, 0), ridge, center(peak, 2)];
+      const other = houses.get(id);
+      if (other) check(shape.every((value, axis) => Math.abs(value - other[axis]) < (axis === 2 ? 2 : .65)), `Roof moved at ${id}`);
+      houses.set(id, shape);
+    }
+  }
+
   const kinds = new Set(), sound = { scream() {}, crash() {}, land() {} };
   let flown = 0, launched = 0;
   const asked = process.argv.slice(2).map(Number), years = asked.length ? asked : [1893, 1898, 1904, 1913, 1921, 2026];
   for (const year of years) {
     const { survey, town, life } = open(year), eye = new Vector3(0, 10, 0), height = (x, z) => life.h(x, z), box = { x0: -4000, x1: 4500, z0: -2800, z1: SOUTH }, land = landscape(height, box);
     checkCemetery(life, year, box);
+    checkHouses(survey, town);
+    if (year === 2026) {
+      const origin = new Vector3(-124, height(-124, -60) + 5.6, -60);
+      const roof = town.pick({ origin, direction: new Vector3(0, 1, 0) });
+      check(roof?.part.open && survey.buildings[roof.index].id === 'g-808', 'Missing passage roof at 808 G Avenue');
+      check(!town.pick({ origin, direction: new Vector3(0, -1, 0) }), 'The passage roof blocks a tap on the ground');
+      const checkStand = (at, name) => {
+        const [x, z] = at;
+        check(at.length >= 3 && at.every(Number.isFinite) && !town.site.at(x, z), `Bad street view for ${name}`);
+      };
+      for (const { id, modernWalks } of data('places').places) {
+        for (const [label, at] of Object.entries(modernWalks || {})) checkStand(at, id + ' ' + label);
+      }
+      survey.buildings.forEach((b, i) => {
+        if (!b.records?.includes('visit')) return;
+        const { start, count, mesh } = town.ranges[i];
+        const positions = mesh.geometry.attributes.position.array.subarray(3 * start, 3 * (start + count));
+        check(count && positions.every(Number.isFinite), `Missing or invalid geometry for ${b.id}`);
+        if (b.spot.view?.stand) checkStand(b.spot.view.stand, b.id);
+      });
+    }
     const still = () => { life.update(0, 5, eye); life.update(0, 5, eye); }, things = [...new Set([...life.actors, ...life.fixtures])];
 
     // each feature of an old survey by itself; check-modern-town.mjs compares those of 2026

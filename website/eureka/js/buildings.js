@@ -25,11 +25,11 @@ const doorsFor = (b) => (DRIVEN.has(b.kind) ? b.kind : b.form || b.kind);
 
 /** Answers "is there a building here?" for windows, walking and picking. */
 export class Site {
-  constructor(buildings) {
+  constructor(buildings, outline = part => part.poly) {
     this.cell = 24; this.map = new Map(); this.items = [];
     this.displaced = new Set();
     buildings.forEach((b, index) => b.parts.forEach((part) => {
-      const item = { index, part, poly: part.poly, box: bounds(part.poly) }, k = this.items.push(item) - 1;
+      const poly = outline(part), item = { index, part, poly, box: bounds(poly) }, k = this.items.push(item) - 1;
       for (let i = Math.floor(item.box[0] / this.cell); i <= Math.floor(item.box[2] / this.cell); i++) for (let j = Math.floor(item.box[1] / this.cell); j <= Math.floor(item.box[3] / this.cell); j++) {
         const key = i * 4096 + j; if (!this.map.has(key)) this.map.set(key, []); this.map.get(key).push(k);
       }
@@ -171,9 +171,14 @@ export class Builder {
     if (!solid.length) { for (const p of porches) this.canopy(b, p, rnd, this.look(b, p, rnd)); return; }
     const main = solid.reduce((a, p) => (Math.abs(area(p.poly)) * (p.storeys || 1) > Math.abs(area(a.poly)) * (a.storeys || 1) ? p : a));
     const face = this.facing(b), look = this.look(b, main, rnd);
+    const reference = this.stands(b);
+    if (reference?.shingles && look.roof === L.shingle) look.roofColor = hex(reference.shingles);
     b._main = main; b._face = face;
     const shop = SHOPS.has(k);
     const lv = this.level(main.poly, k === 'dwelling' || k === 'church' || k === 'school' ? 1.5 : shop ? 0.85 : k === 'granary' || k === 'elevator' || (k === 'warehouse' && (b.since || this.year) < 1910) ? 2.2 : 0.35);
+    // Reference heights are relative to the ground beneath the house.
+    // Keep the floor clear of the high side on the older, sloping terrain.
+    if (reference?.align1921) lv.floor = Math.max(lv.floor - 1, this.ground(...centroid(main.poly)) + 1.5);
     const info = { b, look, face, main, lv, top: lv.floor + wallHeight(b, main) };
     if (shop && k !== 'office' && k !== 'power' && k !== 'creamery') this.shop(info, main);
     else if (k === 'office' && Math.abs(area(main.poly)) > 330) this.shop(info, main);
@@ -185,22 +190,44 @@ export class Builder {
   /** The main body of anything that is not a shop. */
   mass(info, p, principal) {
     const { b, look, lv } = info, m = this.m, k = b.form || b.kind;
-    const h = wallHeight(b, p), top = lv.floor + h, f = new Frame(gridAngle(p.poly), ...p.poly[0]), local = f.poly(p.poly), rects = rectangles(local);
+    const cross = principal && this.stands(b)?.crossGable;
+    const h = cross ? cross.eave - 1.5 : wallHeight(b, p), top = lv.floor + h, f = new Frame(gridAngle(p.poly), ...p.poly[0]), local = f.poly(p.poly), rects = rectangles(local);
     const list = this.shell(p.poly, lv.foot, lv.floor, top, look, { corners: k !== 'shed' || Math.abs(area(p.poly)) > 120 });
     const n = p.storeys || 1, pitch = k === 'dwelling' ? (n === 1.5 ? 0.86 : n >= 2 ? 0.62 : 0.62) : k === 'church' ? 0.95 : k === 'school' ? 0.55 : n === 1.5 ? 0.75 : 0.52;
     const slant = this.looks[b.id]?.pitch || (principal ? b.line?.roof : this.stands(b)?.wing)?.pitch || (look.low ? Math.min(pitch, 0.36) : pitch), style = { ...look, barge: k === 'dwelling' || k === 'church' || k === 'school', soffit: look.masonry ? rgb(0xcfc3a8) : shade(look.trim, 0.92), edge: look.trim };
     if (k === 'shed' || k === 'stable' || k === 'autohouse') { style.edge = shade(look.wallColor, 0.8); style.soffit = [0.42, 0.38, 0.33]; }
-    const ridge = this.roof(f, rects, top, slant, style, info, p, h);
+    const ridge = cross ? this.crossGable(info, top, style, cross) : this.roof(f, rects, top, slant, style, info, p, h);
     if (k === 'dwelling' && principal) this.stack(f, rects[0], ridge, info);
     this.openings(info, p, list, h, principal);
   }
 
-  /** Chimney near the ridge of a dwelling. */
-  stack(f, r, ridge, { b }) {
-    const rnd = this.roll(b, 'chimney'), known = this.stands(b)?.chimney;
-    const u = lerp(r[0], r[2], rnd.range(0.3, 0.7)), v = lerp(r[1], r[3], 0.5) + (rnd() < 0.5 ? 0.9 : -0.9), [x, z] = known || f.from(u, v);
-    chimney(this.m, x, z, ridge - 4, ridge + rnd.range(1.9, 3), known?.[2] || rnd.range(1.5, 1.9), shade([1, 0.96, 0.92], rnd.range(0.8, 1.1)), f.angle);
-    if (rnd() < 0.55) this.smoke.push({ x, y: ridge + 2.8, z, size: rnd.range(0.7, 1.1), id: this.index });
+  /** At 501 Pfeffer the long west gable runs all the way to the street.
+   * The cross wing stops at the back of the porch. Keep the rear jog
+   * on the two surveys that show it. */
+  crossGable({ b, main }, top, look, roof) {
+    const [west, north, east, south] = bounds(main.poly);
+    const [join, back] = bounds(b.parts.find(p => p.porch).poly);
+    const rear = Math.min(...main.poly.filter(([x]) => x === east).map(([, z]) => z));
+    const mid = (west + join) / 2, f = new Frame();
+    const ridge = gable(this.m, f, [west, north, join, south], top, 'v',
+      (roof.ridge - roof.eave) / (mid - west), look, { over: .55, rake: .55 });
+    gable(this.m, f, [mid, rear, east, back], top, 'u',
+      2 * (roof.wing - roof.eave) / (back - rear), look, { over: .55, rake: .55, ends: [false, true] });
+    return ridge;
+  }
+
+  /** Chimney near the ridge, or at its photographed position. */
+  stack(f, r, ridge, { b, main, lv }) {
+    const rnd = this.roll(b, 'chimney'), ref = this.stands(b), known = ref?.chimney;
+    const u = lerp(r[0], r[2], rnd.range(0.3, 0.7)), v = lerp(r[1], r[3], 0.5) + (rnd() < 0.5 ? 0.9 : -0.9);
+    const [x, south, width, tall] = known || f.from(u, v);
+    // Keep the exterior stack against the north wall even on the slightly
+    // shorter plans of 1893 and 1898.
+    const z = ref?.crossGable ? Math.max(south, bounds(main.poly)[1] - width / 2) : south;
+    const top = tall ? lv.floor - 1.5 + tall : ridge + rnd.range(1.9, 3);
+    const bottom = ref?.crossGable ? lv.foot : ridge - 4;
+    chimney(this.m, x, z, bottom, top, width || rnd.range(1.5, 1.9), shade([1, 0.96, 0.92], rnd.range(0.8, 1.1)), f.angle);
+    if (rnd() < 0.55) this.smoke.push({ x, y: tall ? top : ridge + 2.8, z, size: rnd.range(0.7, 1.1), id: this.index });
   }
 
   /** Roof for a plan already divided into rectangles. Returns the highest ridge. */
@@ -310,8 +337,14 @@ export class Builder {
       const way = Math.abs(w.n[0]) > Math.abs(w.n[1]) ? (w.n[0] > 0 ? 'e' : 'w') : w.n[1] > 0 ? 's' : 'n', k = Math.abs(w.r[0]) > Math.abs(w.r[1]) ? 0 : 1;
       for (const [what, at, y, wide, high] of windows[way + (part || '')] || []) {
         const s = (at - w.q[k]) / w.r[k]; if (s < wide / 2 || s > w.len - wide / 2) continue;
-        if (what === 'door') { door(m, w, s, ground + y, wide, high, { trim: look.trim, color: look.door }); if (y < 3 && this.open(w, s)) this.steps(w, s, lv); }
-        else sash(m, w, s, ground + y, wide, high, { trim: look.trim, bars: 1, glass: this.roll(b, [way, part, at, y].join(' ')).pick(['curtains', 'curtains', 'shade', 'dark']) });
+        if (what === 'door') {
+          door(m, w, s, ground + y, wide, high, { trim: look.trim, color: look.door });
+          const sheltered = this.site.at(...w.plan(s, 1), true)?.part.porch;
+          if (y < 3 && this.open(w, s) && !sheltered) this.steps(w, s, lv);
+        } else {
+          const glass = this.stands(b)?.align1921 ? 'screen' : this.roll(b, [way, part, at, y].join(' ')).pick(['curtains', 'curtains', 'shade', 'dark']);
+          sash(m, w, s, ground + y, wide, high, { trim: look.trim, bars: 1, glass });
+        }
       }
     }
   }
@@ -449,10 +482,16 @@ export class Builder {
       w.quad(m, 0, w.len, ceil - 0.65, ceil, -0.55, L.paint, shade(look.trim, 0.8));
     }
     const longest = outer.reduce((a, w) => (!a || w.len > a.len ? w : a), null);
-    if (longest) this.steps(longest, longest.len * (longest.len > 12 ? 0.5 : 0.35), { floor: deck + 0.1 });
+    if (longest) {
+      // On the two aligned houses the steps lead to the ground-floor door.
+      const ref = this.stands(b), door = ref?.align1921 && ref.windows?.[b.faces]?.find(([kind, , y]) => kind === 'door' && y < 3);
+      const step = door && Math.abs(longest.r[0]) > .9 ? (door[1] - longest.q[0]) / longest.r[0] : longest.len * (longest.len > 12 ? .5 : .35);
+      this.steps(longest, step, { floor: deck + .1 });
+    }
     for (const r of rects) {
       const side = this.attached(f, r) || 'v-', depth = side[0] === 'u' ? r[2] - r[0] : r[3] - r[1];
-      leanTo(m, f, r, ceil + 0.35 + depth * 0.2, side, 0.2, { ...roofLook, wall: look.wall }, { over: 0.75 });
+      const pitch = this.stands(b)?.porchPitch ?? .2;
+      leanTo(m, f, r, ceil + .35 + depth * pitch, side, pitch, { ...roofLook, wall: look.wall }, { over: 0.75 });
     }
   }
   /** Side of a rectangle that leans on this building. */

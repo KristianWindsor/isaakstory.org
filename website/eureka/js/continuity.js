@@ -4,6 +4,14 @@
 
 const FARM = new Set(['stable', 'shed', 'autohouse', 'livery', 'ice', 'coal', 'granary', 'warehouse', 'elevator', 'lumber']);
 
+/** The measured house and its earlier rendering share a viewpoint and
+ * roof details, even when the survey match is too tentative to share an ID. */
+export function comparison(b, year, looks) {
+  const id = year === 2026 ? b.match_1921?.[0]?.[0] : b.id;
+  const ref = looks[id]?.stands;
+  return ref?.view && (year === 2026 || ref.years.includes(year)) ? ref : null;
+}
+
 /** Homes, shops, and buildings for animals, cars and goods. Those of one family can share doors and windows. */
 export const family = (kind) => (kind === 'dwelling' ? 'house' : FARM.has(kind) ? 'farm' : kind === 'church' || kind === 'school' || kind === 'depot' ? kind : 'trade');
 /** The maps file every building marked only "Vacant" as a store, which says nothing about it. */

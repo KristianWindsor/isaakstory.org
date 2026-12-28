@@ -22,9 +22,13 @@ export class Cats {
   /** `porch` is the layout in plan feet with its floor `y`, `h` the height of the ground and `solid` whether something stands at a point of the ground. */
   constructor({ porch, h, solid, count = 12, rnd = Math.random, figures = null, sizes = [] }) {
     Object.assign(this, { porch, h, solid, rnd, figures, t: 0, play: 14, eye: null, ride: null, box: { x0: -345, x1: -279, z0: 304, z1: 359 } });
-    const { posts, front, x1, rail, y, chair } = porch, z = front - .3, e = x1 - .3;
-    /** Perches on the railing, with the takeoff on the porch and the landing outside. None is right in front of the chair. */
-    this.perches = [...[posts[1] + 1.3, posts[1] + 3.3, chair[0] + 2.5, posts[2] - 1.1].map((x) => ({ x, z, run: 0, yaw: 0, inner: [x, z - 1.35], outer: [x, z + 2.3] })), ...[front - 4.3, front - 1.9].map((q) => ({ x: e, z: q, run: 1, yaw: Math.PI / 2, inner: [e - 1.35, q], outer: [e + 2.3, q] }))].map((q) => ({ ...q, y: y + rail }));
+    const { posts, front, x1, rail, y } = porch, z = front - .3, e = x1 - .3;
+    // The center upright divides the front sill. Cats can walk along the
+    // side sill, but must hop down to change front bays.
+    this.perches = [
+      ...[posts[1] + 1.3, posts[2] - 1.25].map(x => ({ x, z, run: 0, yaw: 0, inner: [x, z - 1.35], outer: [x, z + 2.3] })),
+      ...[front - 5.35, front - 2.25].map(z => ({ x: e, z, run: 1, yaw: Math.PI / 2, inner: [e - 1.35, z], outer: [e + 2.3, z] })),
+    ].map(p => ({ ...p, y: y + rail }));
     this.map(); this.list = Array.from({ length: count }, (_, i) => this.cat(i, sizes[i] || 1));
     const kinds = Object.entries(WANT).flatMap(([k, n]) => Array(n).fill(k));
     this.list.forEach((c, i) => { const kind = kinds[i % kinds.length]; this.settle(c, kind); c.brain = this.live(c, kind); c.brain.next(); });
@@ -103,7 +107,12 @@ export class Cats {
       const ahead = this.list.find((o) => { if (o === c || o.on || c.chasing === o) return false; const u = o.x - c.x, w = o.z - c.z, l = Math.hypot(u, w); return l < 1.15 && (u * dx + w * dz) / (l * d || 1) > .5 && (o.speed < .1 || o.i < c.i); });
       if (ahead && held < 1.1 && speed < 6) { held += dt; v = 0; if (held >= 1.1 && ahead.speed < .1 && tried++ < 2) { const again = this.path(c, [c.x, c.z], to); if (again) { path = again; i = 1; } } } else if (!ahead) held = Math.max(0, held - dt * .3);
       c.speed += clamp(v - c.speed, -16 * dt, (speed > 6 ? 26 : 7) * dt); c.turn = clamp(off * 6, -1, 1) * (speed > 6 ? 6.5 : 3.6) * Math.min(1, .4 + Math.abs(off)); if (Math.abs(off) < .02) c.turn = 0; c.yaw += clamp(c.turn * dt, -Math.abs(off), Math.abs(off));
-      const s = Math.min(c.speed * dt, d), x = c.x + Math.cos(c.yaw) * s, z = c.z - Math.sin(c.yaw) * s; if (this.open(x, z)) { c.x = x; c.z = z; } else { c.x += dx / d * s; c.z += dz / d * s; }
+      // On a tight turn beside the chair, steering toward the next waypoint
+      // can cut through the table. Only take that shortcut if it is clear.
+      const s = Math.min(c.speed * dt, d), x = c.x + Math.cos(c.yaw) * s, z = c.z - Math.sin(c.yaw) * s;
+      if (this.open(x, z)) { c.x = x; c.z = z; }
+      else if (this.open(c.x + dx / d * s, c.z + dz / d * s)) { c.x += dx / d * s; c.z += dz / d * s; }
+      else { c.speed = c.turn = 0; c.to = null; return false; }
       // two side by side make room for each other
       for (const o of this.list) { if (o === c || o.on || o.air || o === c.chasing) continue; const u = c.x - o.x, w = c.z - o.z, l = Math.hypot(u, w); if (l > 1.05 || l < .01) continue; const k = (2.4 + c.speed * .9) * (1.05 - l) * dt / l, X = c.x + u * k, Z = c.z + w * k; if (this.open(X, Z)) { c.x = X; c.z = Z; } }
       if (d < best - .02) { best = d; stuck = 0; } else if (!ahead && (stuck += dt) > 2.5) { c.speed = c.turn = 0; c.to = null; return false; }
@@ -129,7 +138,7 @@ export class Cats {
   /** Go to a kind of place. */
   *visit(c, kind) {
     const same = kind === 'rail' && c.on === 'rail'; c.kind = kind;
-    if (same) { // stroll along the railing if the way is free
+    if (same && c.perch.run) { // stroll along the side sill if the way is free
       const from = c.perch, ways = this.perches.filter((q) => q !== from && q.run === from.run && !this.list.some((o) => o !== c && o.perch && o.perch.run === q.run && Math.min(q.x, from.x) - .3 <= o.perch.x && o.perch.x <= Math.max(q.x, from.x) + .3 && Math.min(q.z, from.z) - .3 <= o.perch.z && o.perch.z <= Math.max(q.z, from.z) + .3)); if (!ways.length) return false;
       const q = c.perch = this.pick(ways); yield* this.face(c, Math.atan2(-(q.z - c.z), q.x - c.x)); for (; ;) { const dt = yield, d = Math.hypot(q.x - c.x, q.z - c.z); if (d < .05) break; c.goal = 'stand'; c.speed += clamp(Math.min(1.25, .2 + d * 2) - c.speed, -9 * dt, 4 * dt); const s = Math.min(d, c.speed * dt); c.x += (q.x - c.x) / d * s; c.z += (q.z - c.z) / d * s; } c.speed = 0; return true;
     }
