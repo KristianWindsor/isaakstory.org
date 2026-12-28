@@ -366,7 +366,7 @@
           "*Mosel*, passenger list, New York, April 13, 1878, [nos. 235–238](https://archive.org/details/passengerlistsof0412unit/page/n199/mode/1up) and [239–245](https://archive.org/details/passengerlistsof0412unit/page/n200/mode/1up) · [Transcription](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/mosel-1878-04-13-passenger-manifest.md)"
         ]
       },
-      "geometry": {"type": "LineString", "coordinates": [[-1.4, 50.893], [-1.31, 50.825], [-1.24, 50.79], [-1.11, 50.75], [-1.0, 50.67], [-1.02, 50.54], [-1.4, 50.49], [-2.6, 50.35], [-5.4, 49.85], [-6.6, 49.7], [-15, 49.55], [-24, 48.75], [-33, 47.1], [-42, 44.75], [-49.7833, 42.7333], [-56, 42.15], [-63, 41.3], [-69.5, 40.55], [-73.6, 40.45], [-74.03, 40.52], [-74.045, 40.62], [-74.024, 40.69], [-74.023, 40.7375]]}
+      "geometry": {"type": "LineString", "coordinates": [[-1.4, 50.893], [-1.31, 50.825], [-1.24, 50.79], [-1.11, 50.75], [-1.0, 50.67], [-1.02, 50.54], [-1.4, 50.49], [-2.6, 50.35], [-5.4, 49.85], [-6.6, 49.7], [-15, 49.55], [-24, 48.75], [-33, 47.1], [-42, 44.75], [-49.7833, 42.7333], [-56, 42.15], [-63, 41.3], [-69.5, 40.55], [-73.6, 40.45], [-74.03, 40.52], [-74.045, 40.62], [-74.031, 40.69], [-74.023, 40.7375]]}
     },
     {
       "type": "Feature",
@@ -736,7 +736,7 @@
           "[Research notes on the routes](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/topics/migration-routes.md)"
         ]
       },
-      "geometry": {"type": "LineString", "coordinates": [[-101.6, 47.385], [-101.3822, 47.3186], [-101.09, 47.08], [-100.8871, 46.8295], [-100.83, 46.805], [-100.8, 46.805], [-100.7837, 46.8083], [-100.17, 46.48], [-99.62145, 45.76988]]}
+      "geometry": {"type": "LineString", "coordinates": [[-101.6, 47.385], [-101.3822, 47.3186], [-101.09, 47.08], [-100.8871, 46.8295], [-100.8242, 46.811], [-100.8193, 46.811], [-100.7837, 46.8083], [-100.17, 46.48], [-99.62145, 45.76988]]}
     },
     {
       "type": "Feature",
@@ -815,7 +815,7 @@
           "[Research notes on the routes](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/topics/migration-routes.md)"
         ]
       },
-      "geometry": {"type": "LineString", "coordinates": [[-99.6196, 45.8433], [-100.17, 46.48], [-100.7837, 46.8083], [-100.8, 46.805], [-100.83, 46.805], [-100.8871, 46.8295], [-101.09, 47.08], [-101.3822, 47.3186]]}
+      "geometry": {"type": "LineString", "coordinates": [[-99.6196, 45.8433], [-100.17, 46.48], [-100.7837, 46.8083], [-100.8193, 46.811], [-100.8242, 46.811], [-100.8871, 46.8295], [-101.09, 47.08], [-101.3822, 47.3186]]}
     },
     {
       "type": "Feature",
@@ -848,7 +848,7 @@
           "[Research notes on the routes](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/topics/migration-routes.md)"
         ]
       },
-      "geometry": {"type": "LineString", "coordinates": [[-101.3822, 47.3186], [-101.09, 47.08], [-100.8871, 46.8295], [-100.83, 46.805], [-100.8, 46.805], [-100.7837, 46.8083], [-100.17, 46.48], [-99.62145, 45.76988]]}
+      "geometry": {"type": "LineString", "coordinates": [[-101.3822, 47.3186], [-101.09, 47.08], [-100.8871, 46.8295], [-100.8242, 46.811], [-100.8193, 46.811], [-100.7837, 46.8083], [-100.17, 46.48], [-99.62145, 45.76988]]}
     },
     {
       "type": "Feature",

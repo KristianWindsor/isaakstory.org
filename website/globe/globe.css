@@ -160,6 +160,7 @@ details small { font-weight: 400; color: var(--quiet); }
 .name.sea { color: #3f6468; letter-spacing: .16em; text-shadow: none; }
 .name.sea.size1 { font-size: 19px; letter-spacing: .3em; }
 .name.sea.size2 { font-size: 16px; letter-spacing: .22em; }
+.name.range { color: #77654b; font-size: 14px; letter-spacing: .15em; }
 .name.river { color: #3f6b7a; font-size: 13px; }
 .name.state, .name.america { color: #54432f; font: 400 15px/1.1 var(--serif); letter-spacing: .14em; }
 .name.size1:not(.sea) { font-size: 17px; letter-spacing: .24em; }
@@ -184,6 +185,13 @@ details small { font-weight: 400; color: var(--quiet); }
 #zoom button { font-size: 21px; box-shadow: 0 2px 6px rgb(74 46 16 / .06); }
 body:not(.map) #reset { display: none; }
 .map #key { left: max(14px, env(safe-area-inset-left)); transform: none; }
+#credits { position: absolute; top: 14px; left: calc(var(--free-left, 0px) + 14px); display: flex; align-items: center; gap: 8px; padding: 0 9px; border-radius: 6px; background: rgb(255 252 245 / .9); font: 12px/1.3 var(--sans); }
+#credits :is(button, a) { display: inline-flex; align-items: center; padding: 0; min-height: 28px; border: none; background: none; font: inherit; color: var(--dark); text-underline-offset: 2px; }
+#credits button { text-decoration: underline; }
+#map-sources { color: var(--ink); background: var(--card); border: none; border-radius: 12px; max-width: min(94vw, 510px); padding: 24px; font: 15px/1.5 var(--sans); }
+#map-sources::backdrop { background: rgb(38 26 12 / .6); }
+#map-sources h2 { font-family: var(--serif); margin-right: 48px; }
+#map-sources p:last-child { color: var(--quiet); font-size: 13px; margin-bottom: 0; }
 
 #strip { display: none; grid-area: 2 / 1 / 3 / 3; position: relative; z-index: 2; height: 122px; background: var(--paper); border-top: 1px solid var(--rule); }
 .years #strip { display: block; }
@@ -245,6 +253,8 @@ body:not(.map) #reset { display: none; }
     #key li::before { width: 18px; }
     #key { left: 8px; bottom: auto; top: 8px; transform: none; gap: 11px; padding: 6px 9px; font-size: 13px; }
     .map #key { left: 50%; transform: translateX(-50%); top: auto; bottom: 14px; }
+    #credits { top: 42px; left: 8px; }
+    .map #credits { top: 8px; }
     #chip { bottom: auto; top: calc(var(--free-height) - 12px); transform: translate(-50%, -100%); width: max-content; max-width: calc(100% - 16px); padding: 7px 11px; font-size: 14px; }
     #zoom { top: 8px; right: 8px; }
     .line li { font-size: 12px; }

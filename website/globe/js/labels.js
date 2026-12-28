@@ -1,7 +1,7 @@
 // Names on the globe and the pins of the family's places. A name gives way when a more important one needs the room.
 import { vector } from './geo.js';
 
-const REACH = { 1: [3600, 1e9], 2: [900, 9500], 3: [380, 5200], 4: [130, 2300], 5: [50, 1000], 6: [0, 420] }; // widths of the view, by size
+const REACH = { 1: [3600, 1e9], 2: [900, 9500], 3: [380, 5200], 4: [130, 2300], 5: [50, 1000], 6: [0, 420], 7: [0, 155], 8: [0, 76] }; // widths of the view, by size
 
 export class Labels {
     constructor(root, journey, names, onPlace) {
@@ -45,7 +45,7 @@ export class Labels {
         this.cities = cities.map(c => ({ ...c, p: vector([c.lon, c.lat]), el: this.add('span', 'station town', '') }));
     }
 
-    update(view, { year, active, routes, clearance, homes = [], country, color, quiet }) {
+    update(view, { year, active, routes, clearance, homes = [], country, color, quiet, water }) {
         const { span } = view.now, { free } = view, taken = [...this.controls, ...clearance], { sizes } = this;
         const measure = el => { if (!sizes.has(el)) sizes.set(el, [el.offsetWidth, el.offsetHeight]); return sizes.get(el); };
         const write = (el, text) => { if (el.textContent !== text) { el.textContent = text; sizes.delete(el); } };
@@ -113,13 +113,18 @@ export class Labels {
             put(c.el, at.x, at.y);
             taken.push([x - 10, y, x + w, y + h]);
         }
+        const namedWater = new Set();
         for (const n of this.names) {
+            if ((n.region && !water.has(n.region)) || namedWater.has(n.name)) { hide(n.el); continue; }
             const [near, far] = REACH[n.size], text = n.kind === 'state' ? country(n.name, year) : n.name;
             const at = text && span >= near && span <= far && !(year < n.from) && !(year > n.to) && view.project(n.p);
             if (!at || !inside(at)) { hide(n.el); continue; }
             write(n.el, text);
-            const [w, h] = measure(n.el), x = at.x - w / 2, y = at.y - h / 2;
+            // Keep the channel visible just below its name.
+            const [w, h] = measure(n.el), x = at.x - w / 2;
+            const y = at.y - (n.kind === 'river' && span < 180 ? h + 2 : h / 2);
             if (!fits(x, y, w, h, 5)) { hide(n.el); continue; }
+            if (n.kind === 'river') namedWater.add(n.name);
             put(n.el, x, y);
             taken.push([x, y, x + w, y + h]);
         }

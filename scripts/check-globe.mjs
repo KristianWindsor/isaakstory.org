@@ -1,6 +1,7 @@
 // Checks the globe's data against itself, the pages it links to and the distances that people of the time gave.
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { Scene } from '../website/eureka/vendor/three-0.188.0.min.js';
+import { SLOTS, select, sheet } from '../website/globe/js/relief.js';
 import { Tracks } from '../website/globe/js/tracks.js';
 import { shared } from '../website/globe/js/lines.js';
 import { project } from '../website/borders/js/geo.js';
@@ -262,6 +263,76 @@ check(column.certainty === 'plausible' && column.km.at(-1) > 1000, 'the column s
 for (let i = 0; i < column.points.length; i += 8) {
     const here = lonLat(column.points[i]);
     check(['pl', 'ru'].includes(ruler(here, 1814)), `1814: unexpected frontier near ${here}`);
+}
+
+// ---- Close-up map layers
+const relief = data('relief.json').map(sheet), water = data('water.json').map(sheet);
+const inside = ([w, s, e, n], [x, y]) => x >= w && x <= e && y >= s && y <= n;
+for (const collection of [relief, water]) {
+    unique(collection.map(layer => layer.name), 'local maps');
+    check(!select(collection, { lon: 29, lat: 46, span: 12600 }).length, 'the world view should not request local maps');
+    for (const p of journey.places) {
+        const [lon, lat] = p.at;
+        const near = select(collection, { lon, lat, span: 25 });
+        check(near.length <= SLOTS && near.some(({ item, alpha }) => alpha > .9 && inside(item.bounds, p.at)), p.id + ': missing close-up map');
+        check(near.every(({ item }, i) => !i || item.resolution <= near[i - 1].item.resolution), p.id + ': detail drawn behind coarse map');
+    }
+}
+for (const { name, width, height } of relief) {
+    const file = readFileSync(at('website/globe/data/relief-' + name + '.webp'));
+    // The builder writes grayscale lossy WebP with a single VP8 frame.
+    check(file.toString('ascii', 8, 16) === 'WEBPVP8 ' && file.readUInt16LE(26) === width && file.readUInt16LE(28) === height, name + ': incorrect relief dimensions');
+}
+// Check polygon coverage where omitting a river area, lake or estuary
+// from the source query would leave just a centerline at close range.
+const crossings = {
+    budjak: [[30.383, 46.22]],
+    hudson: [[-73.894, 41.12], [-74.018, 40.74]],
+    knife: [[-100.822, 46.811]],
+};
+function wet({ water, unit }, [lon, lat]) {
+    const x = lon * unit, y = lat * unit;
+    return water.some(rings => {
+        let odd = false;
+        for (const ring of rings) {
+            let a = ring[0], b = ring[1];
+            for (let i = 2; i < ring.length; i += 2) {
+                const c = a + ring[i], d = b + ring[i + 1];
+                if ((b > y) !== (d > y) && x < a + (c - a) * (y - b) / (d - b)) odd = !odd;
+                a = c;
+                b = d;
+            }
+        }
+        return odd;
+    });
+}
+for (const { name, bounds, osm } of water) {
+    const local = data('water-' + name + '.json');
+    for (const point of crossings[name] ?? []) check(wet(local, point), name + ': missing open water at ' + point);
+    check(local.credits.some(c => c.includes('OpenStreetMap')) === osm, name + ': check credit');
+    check(local.water.length && local.banks.length && local.rivers.length === 3 && local.rivers.some(group => group.length), name + ': incomplete water layer');
+    for (const [lines, closed] of [[local.water.flat(), true], [[...local.banks, ...local.rivers.flat()], false]]) {
+        for (const line of lines) {
+            let x = 0, y = 0, valid = line.length % 2 === 0 && line.length >= (closed ? 8 : 4);
+            for (let i = 0; i < line.length; i += 2) {
+                x += line[i];
+                y += line[i + 1];
+                if (!inside(bounds, [x / local.unit, y / local.unit])) valid = false;
+            }
+            if (!valid || (closed && (x !== line[0] || y !== line[1]))) {
+                problems.push(name + ': check encoded water geometry');
+                break;
+            }
+        }
+    }
+}
+for (const f of labels.features) if (f.properties.region) {
+    const area = water.find(w => w.name === f.properties.region);
+    check(area && inside(area.bounds, f.geometry.coordinates), f.properties.name + ': missing water region');
+}
+for (const { id, view: [lon, lat, span] } of stops) {
+    const layers = select(relief, { lon, lat, span });
+    check(layers.some(({ item, alpha }) => inside(item.bounds, [lon, lat]) && alpha > .5), id + ': no relief');
 }
 
 // ---- The background

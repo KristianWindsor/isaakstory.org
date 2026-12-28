@@ -1,6 +1,7 @@
 // The globe itself: sea with engraved shorelines, land with its hills, rivers and the borders of the year.
 import * as THREE from '/eureka/vendor/three-0.188.0.min.js';
 import { vector, unproject, smooth } from './geo.js';
+import { SLOTS, sheet, select } from './relief.js';
 import { inYear } from '/borders/js/geo.js';
 import { Lines, bytes, rgb, shared } from './lines.js';
 
@@ -73,6 +74,20 @@ const seaShader = /* glsl */`${SPOT}
     }`;
 
 const landShader = /* glsl */`${SPOT}
+    #ifdef LOCAL
+        uniform vec4 uRegion;
+        uniform float uOpacity;
+    #endif
+    uniform sampler2D uSheets[${SLOTS}];
+    uniform vec4 uBounds[${SLOTS}];
+    uniform float uBlend[${SLOTS}];
+    float finer(float base, vec2 xy, sampler2D image, vec4 bounds, float amount) {
+        if (amount <= 0.) return base;
+        vec2 t = uv(xy, bounds);
+        vec2 margin = min(t, 1. - t);
+        float weight = smoothstep(0., .13, min(margin.x, margin.y));
+        return mix(base, texture2D(image, t).r, amount * weight);
+    }
     uniform sampler2D uWorld, uEurope, uAmerica; uniform vec4 uWorldBox, uEuropeBox, uAmericaBox; uniform vec3 uLand; uniform float uFlat; varying vec3 vAt;
     void main() {
         vec3 p, ray; float miss;
@@ -81,13 +96,25 @@ const landShader = /* glsl */`${SPOT}
         float hill = texture2D(uWorld, uv(at, uWorldBox)).r, e = within(at, uEuropeBox), a = within(at, uAmericaBox);
         if (e > 0.) hill = mix(hill, texture2D(uEurope, uv(at, uEuropeBox)).r, e);
         if (a > 0.) hill = mix(hill, texture2D(uAmerica, uv(at, uAmericaBox)).r, a);
+        if (uFlat == 0. && uBlend[0] > 0. && abs(at.y) < 75.) {
+            vec2 xy = vec2(at.x, degrees(asinh(tan(radians(at.y)))));
+            // WebGL requires constant indices for the samplers.
+            ${Array.from({ length: SLOTS }, (_, i) =>
+                `hill = finer(hill, xy, uSheets[${i}], uBounds[${i}], uBlend[${i}]);`).join('\n')}
+        }
         float h = (hill - .5) * 2. * (1. - uFlat);
         vec3 color = uLand * (1. + .05 * max(h, 0.));
         color = mix(color, vec3(.52, .42, .3), clamp(-h * .75, 0., .62));
         vec2 g = abs(fract(at / 10. + .5) - .5) * 10. * 111. * vec2(max(cos(at.y * PI / 180.), .02), 1.) / (uPixel * length(p - uEye) * 6371.);
         color = mix(color, vec3(.36, .33, .28), .07 * (1. - smoothstep(0., 1.1 * uRatio, min(g.x, g.y))));
         color *= mix(.74, 1., smoothstep(0., .75, -dot(normalize(p), ray)));
-        gl_FragColor = vec4(color, 1.);
+        float alpha = 1.;
+        #ifdef LOCAL
+            vec2 d = uv(at, uRegion);
+            d = min(d, 1. - d);
+            alpha = uOpacity * smoothstep(0., .12, min(d.x, d.y));
+        #endif
+        gl_FragColor = vec4(color, alpha);
     }`;
 
 const image = (name, onLoad) => {
@@ -135,6 +162,150 @@ function thin(points, km) {
     });
 }
 
+async function mapData(name) {
+    const r = await fetch('/globe/data/' + name + '.json');
+    if (!r.ok) throw new Error(name + ' ' + r.status);
+    return r.json();
+}
+
+// Cache only the textures needed now, and let each arrive independently.
+class Relief {
+    constructor(redraw) {
+        this.redraw = redraw;
+        this.sheets = [];
+        this.textures = new Array(SLOTS).fill(null);
+        this.bounds = Array.from({ length: SLOTS }, () => new THREE.Vector4());
+        this.blend = new Float32Array(SLOTS);
+        this.uniforms = { uSheets: { value: this.textures }, uBounds: { value: this.bounds }, uBlend: { value: this.blend } };
+        mapData('relief').then(data => {
+            this.sheets = data.map(sheet);
+            redraw();
+        }).catch(error => console.warn('Local relief unavailable', error));
+    }
+
+    update(view, time) {
+        const wanted = select(this.sheets, view.now);
+        this.blend.fill(0);
+        this.textures.fill(null);
+        let slot = 0;
+        for (const { item, alpha } of wanted) {
+            if (!item.texture) {
+                if (item.failed) continue;
+                item.texture = new THREE.TextureLoader().load('/globe/data/relief-' + item.name + '.webp', () => {
+                    item.loaded = performance.now();
+                    this.redraw();
+                }, undefined, () => {
+                    item.failed = true;
+                    item.texture.dispose();
+                    item.texture = null;
+                    console.warn('Local relief unavailable', item.name);
+                });
+                // The source is grayscale. One channel also keeps the GPU cache small.
+                item.texture.format = THREE.RedFormat;
+            }
+            if (!item.loaded) continue;
+            const fade = view.calm ? 1 : smooth(0, 280, time - item.loaded);
+            if (fade < 1) this.redraw();
+            this.textures[slot] = item.texture;
+            this.bounds[slot].fromArray(item.box);
+            this.blend[slot++] = alpha * fade;
+        }
+        for (const item of this.sheets) {
+            if (!item.loaded || wanted.some(w => w.item === item)) continue;
+            item.texture.dispose();
+            item.texture = null;
+            item.loaded = null;
+        }
+    }
+}
+
+// A closer hydrography layer replaces all the coarse ink in its window.
+// Covering the old lines also lets a river change shape without doubling.
+function waterways(scene, surface, bounds, { unit, water, banks, rivers }) {
+    const region = new THREE.Vector4(...bounds), layers = [];
+    const [w, s, e, n] = bounds;
+    const cells = [];
+    for (let x = w; x < e; x += .25) for (let y = s; y < n; y += .25) {
+        cells.push([[x, y, .25, 0, 0, .25, -.25, 0, 0, -.25]]);
+    }
+    const areas = [mesh(cells, 1, surface(LAND, 0, region), 4.1), mesh(water, unit, surface(SEA, 1, region), 4.2)];
+    const ink = (paths, width, color, opacity, limit) => {
+        if (!paths.length) return;
+        const m = new Lines(paths.map(path => ({ points: decode(path, unit).map(vector), width })), { order: 4.3, region, color });
+        layers.push({ m, opacity, limit });
+    };
+    ink(banks, .8, '#5e8186', .77, 400);
+    ink(rivers[2], 1.65, '#547f8c', .95, 450);
+    ink(rivers[1], 1.15, '#65909a', .9, 350);
+    // Mountain catchments have thousands of short streams. Reveal those
+    // later than the more widely spaced tributaries on the plains.
+    ink(rivers[0], .84, '#79969b', .70, rivers[0].length > 1500 ? 84 : 140);
+    const objects = [...areas, ...layers.map(l => l.m)];
+    scene.add(...objects);
+    return {
+        draw(alpha, span, scale) {
+            for (const m of areas) m.material.uniforms.uOpacity.value = alpha;
+            // Limit density by screen space, especially on narrow phones.
+            const width = Math.max(span, 720 / scale);
+            for (const { m, opacity, limit } of layers) {
+                m.u.uOpacity.value = alpha * opacity * (1 - smooth(limit * .48, limit, width));
+                m.u.uWiden.value = -.32 * smooth(60, 210, width);
+                m.visible = m.u.uOpacity.value > 0;
+            }
+        },
+        dispose() {
+            scene.remove(...objects);
+            for (const m of objects) {
+                m.geometry.dispose();
+                m.material.dispose();
+            }
+        },
+    };
+}
+
+class Water {
+    constructor(scene, surface, redraw) {
+        Object.assign(this, { scene, surface, redraw });
+        this.regions = [];
+        this.visible = new Set();
+        mapData('water').then(data => {
+            this.regions = data.map(sheet);
+            redraw();
+        }).catch(error => console.warn('Local waterways unavailable', error));
+    }
+
+    update(view, time) {
+        const wanted = select(this.regions, view.now);
+        this.visible.clear();
+        let osm = false;
+        for (const item of this.regions) {
+            const entry = wanted.find(w => w.item === item);
+            if (!entry) {
+                item.layer?.dispose();
+                item.layer = null;
+                continue;
+            }
+            if (!item.request) {
+                item.request = mapData('water-' + item.name).then(data => {
+                    item.data = data;
+                    this.redraw();
+                }).catch(error => console.warn('Waterways unavailable', item.name, error));
+            }
+            if (!item.data) continue;
+            if (!item.layer) {
+                item.layer = waterways(this.scene, this.surface, item.bounds, item.data);
+                item.loaded = time;
+            }
+            const fade = view.calm ? 1 : smooth(0, 300, time - item.loaded);
+            if (fade < 1) this.redraw();
+            item.layer.draw(entry.alpha * fade, view.now.span, view.scale);
+            if (entry.alpha * fade > .42) this.visible.add(item.name);
+            osm ||= item.osm;
+        }
+        return osm;
+    }
+}
+
 export class Ground {
     constructor(scene, base, redraw) {
         this.scene = scene;
@@ -150,13 +321,16 @@ export class Ground {
         }));
         sea.frustumCulled = false;
         sea.renderOrder = 0;
-        const relief = { uWorld: { value: image('relief-world', redraw) }, uEurope: { value: image('relief-europe', redraw) }, uAmerica: { value: image('relief-america', redraw) },
+        this.relief = new Relief(redraw);
+        const relief = { ...this.relief.uniforms, uWorld: { value: image('relief-world', redraw) }, uEurope: { value: image('relief-europe', redraw) }, uAmerica: { value: image('relief-america', redraw) },
             uWorldBox: box(base.relief.world), uEuropeBox: box(base.relief.europe), uAmericaBox: box(base.relief.america) };
-        const surface = (color, flat) => new THREE.ShaderMaterial({
-            uniforms: { ...shared, ...frame, ...relief, uLand: { value: rgb(color) }, uFlat: { value: flat } }, vertexShader: landVertex,
+        const surface = (color, flat, region = null) => new THREE.ShaderMaterial({
+            defines: region ? { LOCAL: 1 } : {}, transparent: !!region, forceSinglePass: true,
+            uniforms: { ...shared, ...frame, ...relief, uRegion: { value: region }, uOpacity: { value: 1 }, uLand: { value: rgb(color) }, uFlat: { value: flat } }, vertexShader: landVertex,
             fragmentShader: landShader,
             depthTest: false, depthWrite: false, side: THREE.DoubleSide,
         });
+        this.water = new Water(scene, surface, redraw);
         const line = list => decode(list, base.unit).map(vector);
         scene.add(sea, mesh(base.land, base.unit, surface(LAND, 0), 1), mesh(base.lakes, base.unit, surface(SEA, 1), 2));
         this.coast = new Lines(base.coast.map(l => ({ points: line(l), width: 1.1 })), { order: 4, color: INK });
@@ -221,11 +395,21 @@ export class Ground {
     }
 
     /** From far away the lines grow finer. Small rivers and Europe's borders wait until the view is close enough. */
-    update(camera, span, scale) {
+    update(view, time) {
+        const { camera, now: { span }, scale } = view;
+        this.relief.update(view, time);
+        this.osm = this.water.update(view, time);
+        this.detailed = this.relief.blend.some(weight => weight > 0) || this.water.regions.some(r => r.layer);
         const far = smooth(Math.log(2500), Math.log(12000), Math.log(span));
         this.coast.u.uWiden.value = -.55 * far;
         this.coast.u.uOpacity.value = .85 - .3 * far;
-        for (const [m, most] of [[this.bands, 1], [this.borders, .75]]) m.u.uOpacity.value = most * (1 - smooth(Math.log(4800), Math.log(8500), Math.log(span)));
+        // Leave the fine outline in place when the colored edges would
+        // cover the ridge or river that forms the boundary.
+        const close = 1 - smooth(35, 210, span);
+        const borders = 1 - smooth(Math.log(4800), Math.log(8500), Math.log(span));
+        this.bands.u.uWiden.value = -3.5 * close;
+        this.bands.u.uOpacity.value = borders * (1 - .45 * close);
+        this.borders.u.uOpacity.value = .75 * borders;
         this.frame.uFrame.value.copy(camera.matrixWorld);
         this.frame.uLens.value.copy(camera.projectionMatrixInverse);
         this.year(this.when, 2 ** Math.round(Math.log2(11 / scale)));

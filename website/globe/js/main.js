@@ -25,6 +25,8 @@ const redraw = () => { dirty = true; };
 
 // ---- The globe. The story works without it, if the browser has no WebGL.
 const canvas = $('globe'), stage = $('stage'), panel = $('panel');
+const credits = $('credits'), osm = $('osm');
+$('sources').onclick = () => $('map-sources').showModal();
 // The story can open while the larger map is still loading.
 stage.append($('loading'));
 let labels = null, view = null;
@@ -80,7 +82,7 @@ function layout() {
     view.resize(w, h, free, ratio);
     stage.style.setProperty('--free-left', free.x + 'px');
     stage.style.setProperty('--free-height', free.height + 'px');
-    labels.controls = [$('zoom'), $('key')].map(el => {
+    labels.controls = [$('zoom'), $('key'), credits].filter(el => !el.hidden).map(el => {
         const r = el.getBoundingClientRect();
         return [r.left - box.left, r.top - box.top, r.right - box.left, r.bottom - box.top];
     });
@@ -95,7 +97,13 @@ function frame(time) {
     dirty = false;
     const { renderer, scene, tracks, ground } = world, { span } = view.now;
     if (!ground) return;
-    ground.update(view.camera, span, view.scale);
+    ground.update(view, time);
+    const hideCredits = !ground.detailed, hideOsm = !ground.osm;
+    if (credits.hidden !== hideCredits || osm.hidden !== hideOsm) {
+        credits.hidden = hideCredits;
+        osm.hidden = hideOsm;
+        layout();
+    }
     // At closer scales the map shows the borders of the selected year.
     const hideYear = at.mode !== 'map' || span >= 8500;
     if ($('map-year').hidden !== hideYear) $('map-year').hidden = hideYear;
@@ -103,7 +111,7 @@ function frame(time) {
     renderer.render(scene, view.camera);
     const stop = at.mode === 'journey' && stops[at.index], who = person();
     labels.update(view, {
-        year: traveling?.year ?? year, clearance: tracks.clearance, routes: tracks.visible.filter(r => tracks.tracks.get(r.id).shown > .5),
+        year: traveling?.year ?? year, water: ground.water.visible, clearance: tracks.clearance, routes: tracks.visible.filter(r => tracks.tracks.get(r.id).shown > .5),
         color: who?.color ?? '#5b4630', quiet: at.mode === 'journey' || at.mode === 'people' && Boolean(at.id),
         active: traveling ? null : stop ? stop.place : at.mode === 'places' ? at.id : null,
         country: (code, y) => ground.name(code, y),
@@ -294,7 +302,7 @@ function go(next, { quiet = false } = {}) {
     traveling = null;
     world?.tracks.travel(null);
     $('chip').hidden = true;
-    document.querySelector('dialog')?.close();
+    document.querySelector('dialog[open]')?.close();
     at = next.mode === 'map' && document.body.classList.contains('flat') ? { mode: 'intro' } : next;
     if (at.mode === 'intro') last = null;
     if (at.mode === 'journey') { last = at.index; year = stops[at.index].year; }

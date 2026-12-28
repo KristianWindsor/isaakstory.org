@@ -17,9 +17,20 @@ const vertex = /* glsl */`
     attribute vec2 along;
     attribute vec4 tint;
     attribute vec2 shape; // width in pixels, side: -1 left, 0 both, 1 right
+    #ifdef LOCAL
+        uniform vec4 uRegion;
+        varying float vFade;
+    #endif
     uniform vec3 uEye; uniform vec2 uSize; uniform float uRatio, uWiden;
     varying vec2 vAt; varying float vLength, vHalf; varying vec2 vAlong; varying vec4 vTint;
     void main() {
+        #ifdef LOCAL
+            vec3 pt = mix(a, b, corner.x);
+            vec2 ll = degrees(vec2(atan(pt.x, pt.z), asin(pt.y)));
+            vec2 d = (ll - uRegion.xy) / (uRegion.zw - uRegion.xy);
+            d = min(d, 1. - d);
+            vFade = smoothstep(0., .12, min(d.x, d.y));
+        #endif
         vec4 p = projectionMatrix * viewMatrix * vec4(a, 1.), q = projectionMatrix * viewMatrix * vec4(b, 1.);
         gl_Position = vec4(2., 2., 2., 1.);
         if (dot(a, uEye) < 1. || dot(b, uEye) < 1. || p.w < 1e-5 || q.w < 1e-5) return;
@@ -36,6 +47,9 @@ const vertex = /* glsl */`
 
 const fragment = /* glsl */`
     precision highp float;
+    #ifdef LOCAL
+        varying float vFade;
+    #endif
     uniform float uFrom, uTo, uDash, uOpacity; uniform int uPattern; // 0 solid, 1 dashes, 2 dots, 3 without round ends
     uniform vec3 uColor; uniform float uOwn;
     varying vec2 vAt; varying float vLength, vHalf; varying vec2 vAlong; varying vec4 vTint;
@@ -56,20 +70,24 @@ const fragment = /* glsl */`
                 alpha *= clamp(.5 - from, 0., 1.);
             }
         }
+        #ifdef LOCAL
+            alpha *= vFade;
+        #endif
         if (alpha < .004) discard;
         gl_FragColor = vec4(mix(uColor, vTint.rgb, uOwn), alpha * uOpacity * mix(1., vTint.a, uOwn));
     }`;
 
 export class Lines extends THREE.Mesh {
     /** lines: [{ points: [vector, …], km?, color?: [r, g, b, a], width, side? }] */
-    constructor(lines, { order = 0, color = '#000', opacity = 1, pattern = 0, own = false } = {}) {
+    constructor(lines, { order = 0, color = '#000', opacity = 1, pattern = 0, own = false, region = null } = {}) {
         const geometry = new THREE.InstancedBufferGeometry();
         geometry.setAttribute('corner', new THREE.BufferAttribute(CORNERS, 2));
         geometry.setIndex([0, 1, 2, 0, 2, 3]);
         const material = new THREE.ShaderMaterial({
+            defines: region ? { LOCAL: 1 } : {},
             vertexShader: vertex, fragmentShader: fragment, transparent: true, depthTest: false, depthWrite: false, side: THREE.DoubleSide,
             uniforms: {
-                ...shared, uFrom: { value: -1e9 }, uTo: { value: 1e9 }, uDash: { value: 100 }, uOpacity: { value: opacity },
+                ...shared, uRegion: { value: region }, uFrom: { value: -1e9 }, uTo: { value: 1e9 }, uDash: { value: 100 }, uOpacity: { value: opacity },
                 uPattern: { value: pattern }, uColor: { value: rgb(color) }, uOwn: { value: own ? 1 : 0 }, uWiden: { value: 0 },
             },
         });
