@@ -77,6 +77,24 @@
       "sources": ["wedding", "gottlieb-obituary", "city-churches", "dossier"]
     },
     {
+      "id": "cemetery", "kind": "family", "pin": "Zion Lutheran Cemetery", "title": "Zion Lutheran Cemetery", "spot": [-1090, 4624], "certainty": "documented",
+      "where": "South of town, on the road from Fourth Street", "today": "west of 10th Street, just under a mile south of the church",
+      "always": [1898, 1904, 1913, 1921, 2026],
+      "absent": { "1893": "Zion received its first acre the following spring." },
+      "story": [
+        "John J. Harr gave [Zion Lutheran Church](/history/zion-lutheran-church-eureka) an acre of prairie on March 14, 1894. A family could buy a plot sixteen and a half feet square for $3. The money paid for upkeep.",
+        "The new cemetery needed a road. That December [David Isaak](/family-tree/#person/c207), Christian Wentz and Christian Doering contacted Mayor Charles Pfeffer about getting one. David was buried here in 1917 and his father [Gottlieb](/family-tree/#person/c152) in 1921."
+      ],
+      "years": {
+        "1898": "The cemetery is four years old. Follow Fourth Street south from the church, then take the track west and south across the prairie.",
+        "1921": "Gottlieb died in Tripp in January. His family brought his body back to Eureka for burial.",
+        "2026": "Drive south on 10th Street. Turn right at K Avenue, then take the first left onto gravel. The steel gateway spans the middle of three drives on the right."
+      },
+      "model": "The fire maps stop in town. The route follows today’s road. The position of the original acre and the arrangement and number of stones are estimates.",
+      "modernModel": "The drives, rows of stones and sheltering trees follow a 2022 aerial photograph. The gateway and the Isaak monument follow ground photographs. Individual plots, including the position of the Isaak stone, are approximate.",
+      "sources": ["jubilee-book", "david-obituary", "gottlieb-obituary", "zion-cemetery", "zion-photos"]
+    },
+    {
       "id": "stadthalle", "kind": "family", "pin": "Opera House", "pins": { "1893": "City Hall", "1921": "Town Hall", "2026": "Old City Hall" }, "title": "City Hall and the Opera House", "spot": [422, -78], "certainty": "probable",
       "where": "Market Street, at Main", "today": "northeast corner of G Avenue and 7th Street",
       "buildings": { "1893": "market-130-131", "1898": "market-130-131", "1904": "market-130-131", "1913": "market-130-131", "1921": "market-130-131", "2026": "7th-613" },

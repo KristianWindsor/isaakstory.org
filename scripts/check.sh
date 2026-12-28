@@ -89,6 +89,7 @@ for file in website/eureka/{js/*.js,js/modern/*.js,data/*.json,vendor/*.js,audio
     curl --compressed -fsS "$url/${file#website/}" | cmp -s - "$file" || fail "incorrect response for $file"
 done
 for file in research/sources/dakota/img/eureka-sanborn-fire-insurance-maps-1893-1921/*.jpg \
+    research/dossiers/places/img/zion-lutheran-cemetery-aerial-2022.jpg \
     research/sources/dakota/img/eureka-aerial-photograph-2025/*.jpg \
     research/sources/dakota/img/eureka-views/*.jpg \
     research/sources/dakota/img/eureka-1887-1937/{p022-main-street-west,p034-straub-store,p071-knickerbocker-hotel,p113-bank-of-eureka,p113-roller-mill,p193-first-lutheran,p195-pioneer-zion,p199-reformed-church,p200-baptist-church,p203-congregational-church,p204-catholic-church}.jpg \

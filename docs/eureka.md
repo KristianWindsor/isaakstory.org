@@ -21,6 +21,14 @@ For [buildings in the jubilee book](../research/dossiers/places/eureka-south-dak
 
 `form` selects a function through `jubileeForms` in [landmarks.js](../website/eureka/js/landmarks.js). Set `viewFrom` to the bearing **from the building to the viewer**, clockwise from north in degrees. Both the initial view and **Walk here** use it. Give the book page and any uncertainty in `why`. A plate may carry the date of the building or the congregation. Check the surrounding text and the footprint before assigning a survey.
 
+### Zion Lutheran Cemetery
+
+Open [Zion in 2026](http://localhost:8000/eureka/#2026/cemetery) and choose **Drive from the church**. Follow 10th Street south, turn right on K Avenue and take the first left onto gravel. The gate is on the right at the middle drive. The car belongs to the ordinary traffic, so the button is available while it’s parked at the church.
+
+[The plan](../website/eureka/js/cemetery-plan.js) starts at the middle drive on 10th Street. Its roads supply the ground textures, the ride’s street names, the dashboard and the dashed line between the aerial photographs. The [2022 USDA photograph](../research/dossiers/places/zion-lutheran-cemetery-eureka.md#measured-plan) covers the grounds beyond the edge of the 2025 photograph. The elevation samples in [ground.js](../website/eureka/js/ground.js) follow the [USGS grid](../research/dossiers/places/zion-lutheran-cemetery-eureka.md#terrain).
+
+Harr gave one acre in March 1894. The [earlier scenes](../website/eureka/js/cemetery.js) put it just south of the middle drive, with the road, size of the rows and positions of stones estimated. The modern gate, trees, shed and loop drives appear only in 2026. The photograph of the Isaak monument gives its shape and lettering. Its position is illustrative.
+
 ## Match a photograph
 
 Open [the 1892 wheat market over the 1893 survey](http://localhost:8000/eureka/#1893/photo/wheat). Drag across the granary at left, or press and hold the picture to see the town behind it. Check the door, roof ridge and post line against the [camera notes](../research/dossiers/places/eureka-south-dakota.md#photographs-and-camera-positions). In the town, look for a field camera or use **Photos**. The survey changes only if the current one is outside a view’s `years`. A link with an unsuitable year opens the first suitable one.
@@ -125,7 +133,7 @@ Plan feet, `poly`, `kind`, `faces` and `coverage` work as they do for the fire m
 - **Trees.** East, south, height and crown radius. The height is from the April 2022 lidar and the crown from the photographs. A fifth number, 1, marks a tree whose color suggests an evergreen.
 - **Ground.** `terrain` is the ground as it is now, on the zero of `terrain.json`, with a `town` and a `near` grid. Take the `far` grid from `terrain.json`. The shared `town` and `near` grids [need correcting](../research/dossiers/places/eureka-south-dakota.md#cameras-matched-to-the-jubilee-book), so don’t mix them with these. `lots` are raised yards whose bank is too steep for the grid: `poly` is the top edge, `level` gives the height at three points, and `bank` is the width of the slope along each side, or 0 at a wall. `patches` correct the ground cover, as `grass`, `gravel` or `concrete` with a `color`.
 
-The aerial photograph in `sheets` is [kept with the sources](../research/sources/dakota/eureka-aerial-photograph-2025.md), and the map view shows it. `image` names the file, since the photograph is older than the survey. Its `px_to_ft` counts four units to each pixel of the file, as the fire-map scans do. `scripts/check-eureka.php` checks the IDs, shapes, heights, materials, streets, records, places and links to 1921.
+The map view uses two aerial photographs in `sheets`, [Eureka in 2025](../research/sources/dakota/eureka-aerial-photograph-2025.md) and [Zion Lutheran Cemetery in 2022](#zion-lutheran-cemetery). Each `image` names the file. Its `px_to_ft` counts four units to each pixel of the file, as the fire-map scans do. `scripts/check-eureka.php` checks the IDs, shapes, heights, materials, streets, records, places and links to 1921.
 
 ### How the 2026 town is drawn
 

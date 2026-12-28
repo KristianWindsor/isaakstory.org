@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { air, HAZE } from '../materials.js';
 import { bounds, clamp, smooth } from '../kit.js';
 import { FRAME, FIELD, along } from './streets.js';
+import { paintStrip, readStrip } from '../cemetery-plan.js';
 
 const WIDE = 24000; // half the width of the country picture, in feet
 const image = (name) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('Could not load ' + name)); i.src = '/eureka/textures/2026/' + name + '.webp'; });
@@ -88,6 +89,9 @@ export class ModernGround extends THREE.Group {
       uGround: { value: skins.color }, uRelief: { value: skins.relief }, uMean: { value: skins.mean }, uCover: { value: cover }, uLawn: { value: lawn }, uPave: { value: pave }, uShade: { value: shade }, uCountry: { value: country }, uWet: { value: wet },
       uFrame: { value: new THREE.Vector4(FRAME.x, FRAME.z, FRAME.w, FRAME.d) }, uRoads: { value: ways.map((r) => r.line) }, uFresh: { value: ways.map((r) => r.fresh) },
     };
+    const zion = texture(paintStrip(survey.year, small ? .5 : 1), false, aniso);
+    this.textures.push(zion);
+    this.u.uZion = { value: zion };
     const land = this.land(); this.add(land, this.paving(small ? 12 : 8), this.curbs(small ? 11 : 6), this.marks()); if (streets.lots.length) this.add(this.raised(land.material, small ? 2.5 : 1.5));
   }
 
@@ -151,6 +155,9 @@ export class ModernGround extends THREE.Group {
       vec2 wk = ( w + ${WIDE}.0 ) / ${2 * WIDE}.0, edge = min( wk, 1.0 - wk ); float mapped = smoothstep( 0.0, 0.06, min( edge.x, edge.y ) );
       vec3 field = mix( vec3( 0.105, 0.125, 0.062 ) * ( 0.7 + 0.6 * n1.r ), texture2D( uCountry, wk ).rgb, mapped );
       vec3 turf = mix( field, texture2D( uLawn, mk ).rgb, inTown );
+      ${readStrip}
+      vec3 lawn = mix( vec3( .105, .125, .044 ), vec3( .215, .191, .089 ), n2.r );
+      turf = mix( turf, lawn * ( .94 + .12 * n3.b ), zion.b );
       float lush = smoothstep( -0.02, 0.10, ( turf.g - turf.r ) / ( turf.g + turf.r ) ), close = 1.0 - smoothstep( 700.0, 2600.0, far ), near = 1.0 - smoothstep( 10.0, 85.0, far );
       vec2 ta = w / 17.0, tb = mat2( 0.8, 0.6, -0.6, 0.8 ) * w / 41.0; float tm = smoothstep( 0.35, 0.65, n2.b );
       // the picture gives the tone, the turf texture the blades
@@ -166,6 +173,9 @@ export class ModernGround extends THREE.Group {
       vec3 stone = mix( walk, gravel, loose ); float rough = mix( gRough, 1.0, loose ); gBump = mix( was, gBump, hard ); gRough = mix( 1.0, rough, hard );
       // grass grows over the edges of the concrete
       col = mix( turf * ( 1.0 - 0.32 * smoothstep( 0.08, 0.42, cover.r ) * ( 1.0 - loose ) * near ), stone, hard );
+      float wheel = smoothstep( .28, .85, zion.r + ( n3.r - .5 ) * .29 );
+      vec3 track = vec3( .48, .37, .255 ) * mix( vec3( 1.0 ), grit, .4 + .44 * near );
+      col = mix( col, track * ( .81 + .36 * n3.a - .18 * zion.g ), wheel );
       // highways beyond the town
       if ( inTown < 1.0 ) for ( int i = 0; i < ${many}; i++ ) {
         vec4 r = uRoads[ i ]; vec2 v = r.zw - r.xy; float l = length( v ); if ( l < 1.0 ) continue; v /= l; float s = dot( w - r.xy, v ), o = dot( w - r.xy, vec2( - v.y, v.x ) ), pw = max( fwidth( o ), 0.03 ), on = step( -0.5, s ) * step( s, l + 0.5 ) * ( 1.0 - inTown ); if ( on * step( abs( o ), 21.0 ) == 0.0 ) continue;
@@ -177,7 +187,7 @@ export class ModernGround extends THREE.Group {
       gWater = max( smoothstep( 0.42, 0.58, shade.g ), smoothstep( 0.45, 0.6, texture2D( uWet, wk ).r + ( n3.r - 0.5 ) * 0.12 ) * ( 1.0 - inTown ) );
       col = mix( col, vec3( 0.022, 0.034, 0.028 ), gWater ); gBump *= ( 1.0 - gWater ) * ( 1.0 - smoothstep( 60.0, 900.0, far ) ); gRough = mix( gRough, 1.0, gWater );
       gAo = 1.0 - 0.62 * clamp( shade.r * 1.25, 0.0, 1.0 ) - 0.25 * shade.b; col *= 0.66 + 0.34 * gAo;`, {
-      head: `uniform vec4 uRoads[ ${many} ]; uniform float uFresh[ ${many} ];`,
+      head: `uniform vec4 uRoads[ ${many} ]; uniform float uFresh[ ${many} ]; uniform sampler2D uZion;`,
       finish: /* glsl */`if ( gWater > 0.0 ) { vec3 eye = normalize( vWorld - cameraPosition ); float dip = clamp( - eye.y + ( texture2D( uNoise, vWorld.xz / 90.0 + uTime * 0.004 ).r - 0.5 ) * 0.05, 0.0, 1.0 );
         vec3 sky = uHaze * mix( vec3( 0.95 ), vec3( 0.40, 0.56, 0.78 ), smoothstep( 0.0, 0.55, dip ) ); gl_FragColor.rgb = mix( gl_FragColor.rgb, sky, gWater * ( 0.06 + 0.94 * pow( 1.0 - dip, 4.0 ) ) ); }`,
     });

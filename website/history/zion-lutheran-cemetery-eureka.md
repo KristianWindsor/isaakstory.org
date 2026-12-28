@@ -1,6 +1,7 @@
 ---
 kind: place
 aliases: Lutheran Cemetery, Eureka; Zion Cemetery
+eureka: 2026/cemetery
 facts:
   Opened: 1894
   Land given by: John J. Harr
