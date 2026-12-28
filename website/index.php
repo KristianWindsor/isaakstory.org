@@ -62,15 +62,19 @@ if ($uri === '/novel' || $uri === '/history') {
     exit;
 }
 
-// Interactive pages have their own full-screen layout.
-if ($uri === '/eureka' || $uri === '/borders' || $uri === '/family-tree' || $uri === '/globe') {
-    header("Location: $uri/", true, 301);
+// Interactive pages have their own full-screen layout. Any folder with an index.html is one.
+$interactive = array_map(fn($f) => basename(dirname($f)), glob(__DIR__ . '/*/index.html'));
+if (in_array($slug, $interactive, true)) {
+    if ($uri !== "/$slug/") {
+        header("Location: /$slug/", true, 301);
+        exit;
+    }
+    readfile(__DIR__ . "/$slug/index.html");
     exit;
 }
-if ($uri === '/eureka/' || $uri === '/borders/' || $uri === '/family-tree/' || $uri === '/globe/') {
-    readfile(__DIR__ . $uri . 'index.html');
-    exit;
-}
+
+// Any Markdown file beside the pictures is a gallery
+$galleries = array_map(fn($f) => basename($f, '.md'), glob($imgDir . '*.md'));
 
 $files = glob($novelDir . 'chapter*.md');
 usort($files, function ($a, $b) {
@@ -82,7 +86,7 @@ $chapters = array_map(fn($f) => basename($f, '.md'), $files);
 
 if ($uri === '/sitemap.xml') {
     require __DIR__ . '/lib/sitemap.php';
-    serveSitemap($chapters);
+    serveSitemap($interactive, $chapters, $galleries);
     exit;
 }
 
@@ -123,12 +127,9 @@ $chapter     = null;
 $contentFile = null;
 $pageType    = 'home';
 
-if ($slug === 'photo-gallery') {
+if (in_array($slug, $galleries, true)) {
     $pageType    = 'gallery';
-    $contentFile = $imgDir . 'photo-gallery.md';
-} elseif ($slug === 'map-gallery') {
-    $pageType    = 'gallery';
-    $contentFile = $imgDir . 'map-gallery.md';
+    $contentFile = "$imgDir$slug.md";
 } elseif ($slug === 'novel') {
     $pageType = 'novel';
 } elseif (preg_match('~^novel/(chapter\d+(?:-[a-z0-9]+)*)$~', $slug, $match) && in_array($match[1], $chapters, true)) {
@@ -193,10 +194,8 @@ if ($chapter !== null) {
     }
 } elseif ($pageType === 'novel') {
     $pageTitle = 'The Novel | IsaakStory.org';
-} elseif ($slug === 'photo-gallery') {
-    $pageTitle = 'Photo Gallery | IsaakStory.org';
-} elseif ($slug === 'map-gallery') {
-    $pageTitle = 'Map Gallery | IsaakStory.org';
+} elseif ($pageType === 'gallery') {
+    $pageTitle = ucwords(str_replace('-', ' ', $slug)) . ' | IsaakStory.org';
 } elseif ($pageType === 'missing') {
     $pageTitle = 'Page not found | IsaakStory.org';
 }
