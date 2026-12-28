@@ -1,0 +1,214 @@
+---
+id: christian-isaak-1821
+type: person
+title: "Christian Isaak (1821–1912)"
+aliases:
+  - "Christain Isaak"
+  - "Christian Isaac"
+related_ids:
+  - "johann-michael-isaak-1794"
+  - "anna-elisabeth-thum-isaak-roloff-1799"
+  - "georg-roloff-1797"
+  - "karoline-kuehn-weikum-isaak-1823"
+  - "karl-isaak-1796"
+  - "johann-isaak-1842"
+  - "isaak-homesteads-milltown-township"
+  - "migration-routes"
+dates: "15 March 1821 (or December 1820) – 21 September 1912"
+places:
+  - "Kulm, Bessarabia"
+  - "Parkston, South Dakota"
+  - "Coldwater Township, McIntosh County, North Dakota"
+---
+
+# Christian Isaak (1821–1912)
+
+Last researched 2026-12-28.
+
+Christian Isaak was a farmer and blacksmith of Kulm, the son of [Johann Michael Isaak](johann-michael-isaak-1794.md) and [Anna Elisabeth Thum](anna-elisabeth-thum-isaak-roloff-1799.md). His first wife, **Wilhelmine Selcho**, died in March 1867. Nine months later he married the widow [Karoline Weikum, née Kuehn](karoline-kuehn-weikum-isaak-1823.md), the mother of Gottfried. In 1886, aged about 65, he emigrated with his sons Gottlieb and Gottfried.
+
+**The conflict over his death is settled as to the main point.** The 1900 census finds him alive in Gottfried's house, a widower of 79, so the memoir's *1897* is wrong. A list compiled from the local newspaper gives **21 September 1912**.[^census][^kulm67] The biggest uncertainty is now the wife called *Wilhelmina* who is said to have crossed with him in 1886. She cannot have been Wilhelmine Selcho.
+
+**Resume here.** Look for the week of 26 September 1912 in *The Kulm Messenger* (LCCN sn87096022, on microfilm at the State Historical Society of North Dakota in Bismarck). An obituary could name his wives and birthplace. Then read the Baltimore arrivals for 15 April to 3 May 1886 on FamilySearch, where the age and name of any wife would answer the question of 1886.[^memoir]
+
+## Birth and youth
+
+| Source | Birth |
+|---|---|
+| Flegel, 2005[^flegel] | 15 March 1821, Kulm |
+| Wahl's index of the Kulm family book, p. 84[^wahl] | 1821 |
+| 1900 census[^census] | December 1820, age 79 |
+| Kulm, N.D., histories of 1957 and 1967[^kulm57][^kulm67] | 1820 |
+| Kulm, N.D., sketch 121[^kulm57] | died in 1912 "at the age of 93," so about 1819 |
+
+The family book was the pastor's working record, and its year agrees with Flegel's exact date. I prefer **15 March 1821**. The full date should be on page 84.
+
+Christian was ten when his father died and sixteen when his mother died. The [shared household numbers and register page](georg-roloff-1797.md#a-shared-page-with-christian-isaak) make it probable that he grew up with his stepfather Georg Roloff.
+
+He and Wilhelmine Selcho appear side by side as sponsors on 1 February 1844, fifteen months before their wedding, for Johann, son of Christian's brother Karl.[^sponsor]
+
+**Occupation.** The memoir says that he farmed near Kulm and did blacksmith work. The history of Kulm, North Dakota, calls him skilled at the trade and says he taught it to Gottlieb.[^memoir][^kulm57] The [Christian of the 1952 chart](../topics/isaak-family-tree.md) who was a blacksmith in Bucharest belongs a generation earlier.
+
+## Wilhelmine Selcho (1827–1867)
+
+Anna Wilhelmine Selcho was born at Kulm on **14 February 1827** to **Karl Selcho** and Maria, whose maiden name is written *Buda*, *Putau* and *Pudau*.[^selcho] Karl held farm **107**, only fourteen numbers from Karl Isaak, and died in 1882 aged 83. The village's list of origins gives *Czarnikau* for the Selchos, and an older version *Scharniko*.[^selcho][^origin] Czarnikau is now Czarnków. Her known siblings are Christian Friedrich (1824), Johann Karl (1826), Justine (1829), Karl (1831), Gottlieb (1833), Johann (1836 or 1837) and Gottlieb (1841).
+
+She married Christian at Tarutino on **29 May 1845**, aged 18.[^marriage] On 6 March 1867 she gave birth to a stillborn daughter, and she died **the next day**, 7 March, aged 40. The register puts the two deaths one after the other as nos. 13 and 14.[^death67] She left Gottlieb, aged six, and four older children.
+
+An older Wilhelmine Selcho, wife of [Christian Roloff](georg-roloff-1797.md#christian-roloff-of-no-13), died at Kulm on 12 April 1867 aged 74. The two entries are easily confused.
+
+### Children
+
+| Child | Born | Later life |
+|---|---|---|
+| Caroline | 23 July 1846 | Married Gottlieb Mueller 1 October 1864. At least seven children at Kulm. Died at Gnadenfeld in 1896, according to Flegel |
+| Johann | 27 October 1848 | Died 24 November 1848 |
+| Daniel | 9 December 1849 | Married Louise Hinz. Died at Kulm 1 May 1879, aged 29 |
+| [Johann](#johann-1852-and-the-older-brother-in-dakota) | 27 June 1852 (Flegel) | Farmed near Parkston, South Dakota. Died 13 January 1907 |
+| Christina | 25 December 1854 | Married Gottfried Steltzer 3 February 1878. Children at Kulm in 1878 and Gnadenfeld in 1884 |
+| Christian | 21 January 1858 | Died 30 May 1862 |
+| [Gottlieb](#gottlieb-18601947) | 22 June 1860 (register) | Emigrated 1886. Died 8 September 1947 |
+| Daughter | 6 March 1867 | Stillborn |
+
+With Karoline Kuehn he had [Gottfried](#gottfried-18681956), born 19 September 1868.[^births][^flegel]
+
+The memoir calls Gottlieb "their sixth of seven children." Leaving out the Johann who lived four weeks and the stillborn girl, he is sixth and **Gottfried** is seventh. The family counted Gottfried as one of the seven without mentioning that he had another mother.[^memoir]
+
+**Daniel is dated wrongly on the chart.** The [1952 tree](../../sources/dakota/isaak-family-tree-1952.md) gives Daniel Sr. *1840*. Christian was nineteen and unmarried then. The baptism of 9 December 1849 has sponsors Karl Isaak, Friedrich Selcho and Christina Mueller, and the man who died in 1879 aged 29 years 4 months fits it exactly.[^births][^daniel] His indexed children are David (26 August 1874), Johann (1875, died in a week), the twins Gottfried and Rebecca (born and died in October 1876) and Nathaniel (3 November 1877). The chart adds a Daniel Jr. of 1872. How David reached North Dakota after his father's death has not been traced. He patented a homestead a few miles from his uncles in 1903,[^patent] and his death is reported on **31 May 1953** at 79, against *1948* on the chart.[^david][^kulm67]
+
+## Remarriage in 1867
+
+| Record | Reading |
+|---|---|
+| Marriage, Tarutino, 8 December 1867, no. 52[^m1] | Christian Isaak and Caroline **Weikum** |
+| Marriage, Tarutino, 15 December 1867, no. 53[^m2] | Christian Isaak and Caroline **Weidner** |
+| Birth, Kulm, 19 September 1868, no. 48[^births] | Gottfried, son of Christian Isaak and Karoline **Kuehn** (*Kehn*) |
+
+These come from two volumes of the St. Petersburg copies. I read them as **one marriage reported twice**. *Weidner* is a likely misreading of *Weikum*, and Weikum was the bride's name as a widow. A Caroline Kuehn had married Michael Weikum in 1851, and he died at Leipzig in October 1864. Gottfried was born nine months after the wedding. [Karoline's dossier](karoline-kuehn-weikum-isaak-1823.md) sets out the identification, which I consider **well supported**. Nine months passed between Wilhelmine's death and the wedding.
+
+The Kulm history of 1957 says that Christian "was a widower and never attempted to remarry." It is describing his years in Dakota, where his neighbors knew him as an old man living with his son. It isn't evidence against the marriage of 1867.[^kulm57]
+
+## Emigration in 1886
+
+| Source | Date and party |
+|---|---|
+| Gottlieb's memoir[^memoir] | Left in early April with wife, Mathilda, Otto, "my parents, Christian and Wilhelmina," and Gottfried. Rail to Hamburg, twelve days at sea, Baltimore in late April, Scotland, D.T., on 5 May |
+| Sketch of Christian, 1957[^kulm57] | 1886 "with his two sons, Gottlieb and Gottfried." No wife mentioned |
+| Sketch of Gottlieb, 1957[^kulm57] | March 1886, "with Gottlieb's father" |
+| Census, 1900[^census] | Christian and Gottfried 1886, Gottlieb 1887 |
+| Census, 1910[^census] | Gottlieb 1886, Gottfried 1885 |
+
+**1886 is secure.** The other years are ordinary census slips.
+
+**Who was the Wilhelmina of 1886?** Wilhelmine Selcho had been dead nineteen years. The possibilities are:
+
+1. **Karoline Kuehn**, given the wrong name by an editor who supplied Gottlieb's birth mother from a family tree. She had raised him from the age of seven, and "my parents" would be natural.
+2. **A third wife** named Wilhelmina, married between about 1873 and 1886. An online memorial dates Karoline's death to 1873, without a source.[^grave] No third marriage was found, but the indexes for those years are patchy.
+3. **No wife at all**, if the passage was filled out later. The memoir does say that his *parents* lived in Johann's summer kitchen, meant to live with him in the sod house, and died in the new house. That is a lot of detail to be wrong.
+
+I lean toward the first or second. Christian was **widowed** by June 1900, which agrees with a wife's death in 1898.[^census] The memoir's sentence reads "My parents passed away in the new house, father in 1897, mother in 1898." It is wrong about the father by fifteen years. The printed book of 1999 may differ from our text, and Gottlieb's own words may have reached the editors through an interviewer. I have not seen the original interview.
+
+No passenger list has been found. The Baltimore lists for April and May 1886 aren't indexed on the free sites I could use.
+
+## Dakota
+
+- **Summer 1886 to May 1887:** with Johann near Parkston, in the summer kitchen.[^memoir]
+- **June 1887:** Gottlieb and his father filed for land at Hoskins, Christian for a tree claim only.[^memoir]
+- **4 May 1891:** patent for the SE¼ of section 6, T131N R66W, Dickey County, as a **cash entry**, no. 11562.[^patent] It is in the same section as Gottlieb's tree claim. The 1957 sketch says that he filed on a homestead near Gottlieb "but never proved up on it." Buying the quarter outright would explain both statements.
+- **19 June 1900:** in Gottfried's household in Coldwater Township (T130 R67), widowed, naturalized, able to read and write, without English, *Lives with Son*.[^census]
+- **1903:** Gottfried's son Ernest was born "on the homestead which his grandfather, Christian Isaak had filed on."[^kulm67] Gottfried patented land in sections 1 and 12 there in 1903 and 1906.[^patent] Christian may have given up a claim that Gottfried took over. The tract books would show it.
+- **1909:** first ride in an automobile, with his grandson Otto at the wheel. He used to walk the seven miles between his sons' farms and preferred oxen.[^kulm57]
+- **1910:** not in the households of Gottfried, Gottlieb or David.[^census] He could have been missed or staying elsewhere.
+
+The sketch says that he belonged to the **Seventh-day Adventist church** twelve miles south of Kulm.[^kulm57] Gottlieb's family was Congregational. When Christian left the Lutheran church is unknown.
+
+"Here is land enough for my children's children's children," he is supposed to have said on seeing the prairie. The sketch was written from family memory about seventy years later.[^kulm57]
+
+## Death
+
+| Source | Date |
+|---|---|
+| Kulm supplement, 1967, list of deaths under 1912[^kulm67] | 21 September 1912, "born in South Russia in 1820" |
+| Flegel, 2005[^flegel] | 21 September 1912, McIntosh County |
+| Memoir, introduction[^memoir] | 1912 |
+| Kulm history, 1957, sketch of Gottlieb[^kulm57] | 1912, at 93 |
+| Kulm history, 1957, sketch of Christian[^kulm57] | 1913 |
+| Memoir, narrative[^memoir] | 1897 |
+
+The list of 1967 mixes exact days with "week of" entries, as one would expect from someone reading a weekly newspaper. The supplement says that its weddings were compiled that way from *The Kulm Messenger*. It is the best source available, though still a compilation. Flegel may have used it. **21 September 1912, at 91, is well supported.** No grave or death certificate has been seen.
+
+## Johann (1852) and the older brother in Dakota
+
+Gottlieb wrote that his older brother Johann went to America in **1877** and homesteaded about ten miles west of the Schultz farm.[^memoir] The best candidate is John Isaak of Parkston:
+
+- Flegel gives Johann, born 27 June 1852, husband of Louise Hass or Hasz, died 13 January 1907 at Parkston.[^flegel] Wahl's index has a Johann of 1852 in the Kulm book, p. 92.[^wahl]
+- Johann Isaak patented the NE¼ of section 8, T98N R61W, in 1888.[^patent] The list of graves at Hoffnungsberg Cemetery, in the same county, has John K. Isaak, 1907, aged 54, and Mrs. John K., 1930, aged 75.[^stones]
+- John and Lois Isaack, 28 and 25, are at dwelling 17 in Armstrong County in 1880. The family next door, at 18, is David **Hass**.[^c1880]
+- The 1952 chart has him as Christian's son John, *1858*–1907. The year probably comes from his brother Christian, born in 1858.
+
+**The difficulty is the date.** Johann Isaak and Louise Hass had children at **Mannsburg** until 1879: Salome (December 1875), Mathilde (June 1877), Lydia (August 1878) and Rosalia, who died on 28 September 1879. All four died as infants.[^mann] If these are the parents of the Parkston family, he left in late 1879 or 1880, or went ahead in 1877 and came back, or the memoir's year is wrong. The son John K. was born in Dakota on 18 November 1880. The [comparison with Karl's son Johann](johann-isaak-1842.md) covers the other candidates. The 1900 census of T98N R61W, Hutchinson County (roll 1550), gives a year of immigration and is the best test. I couldn't read the township headings on the online scan.
+
+A Regine was born at Kulm on 18 March 1878 to a Johannes Isaak and Louise Flegel, with a reference to family register page 92, the page of the Johann of 1852.[^regine] A couple with these names was having children at Borodino at the time, so the reference may be a mistake. Read the page before drawing any conclusion.
+
+## Gottlieb (1860–1947)
+
+- **Birth:** the register has 22 June 1860. He himself kept **16 July**.[^births][^memoir] Converting the Julian date gives 4 July, so the calendar doesn't explain the difference.
+- **Marriage:** 16 December 1880 in the 1957 sketch, 1881 in the memoir.[^kulm57][^memoir] The 1900 and 1910 censuses give 18 and 29 years of marriage.[^census]
+- **Wife:** Christina Beich. A **Christine Bich** was born at Josephsdorf on 12 November 1860 to Ludwig Bich and Friederika, the exact birthday in the sketch. The Kulm supplement calls her birthplace *Jahphdorf*.[^bich] She died on **30 November 1930**. The 1903 in the 1957 book is a misprint, since she is in the 1910 census.[^kulm67][^census]
+- **First son:** an Otto, son of Gottlieb and Christine *Buech*, died at Gnadenfeld on 12 January 1884, aged three. The Otto who emigrated was born in October 1885.[^otto1]
+- **Land:** homestead in section 12, T131N R67W, patented 1898, and a tree claim in section 6, T131N R66W, patented the same year.[^patent]
+- **Children** in 1900 and 1910: Mathilda, Otto, Nathaniel, Maria, Reinhold, Edward, John, William (entered as *Gottlieb* at two months in 1900) and Albert. In 1910 Christina had borne twelve children, of whom nine were living.[^census]
+- **Later life:** he retired to Kulm in 1919 and died on 8 September 1947.[^kulm57][^kulm67] Flegel records a second wife, Julia, widow Neumann.[^flegel]
+
+The memoir calls the wife *Katherine* near the end. That is an error in the printed text or its source.
+
+## Gottfried (1868–1956)
+
+Born 19 September 1868 in the register, 17 September in the family's version.[^births][^kulm57] He worked for the Winter brothers at Parkston. The sketch dates his marriage to Caroline Leischner to **3 January 1887**. In 1900 the couple reported eleven years of marriage, her arrival in **1888** and a first child in December 1889, which points to **about 1889**.[^census] They homesteaded eighteen miles southwest of Kulm and moved to Ashley in 1938. He died on 16 September 1956, a day before his 88th birthday as the family reckoned it.[^kulm67]
+
+His children in the censuses are Gottfried (December 1889), Nathaniel (February 1892), Emma (August 1896), Lydia (October 1898), John, Ernest (4 February 1903), William and Oscar. Edna came later. In 1910 Caroline had borne ten children, of whom seven were living. The son Gottfried, ten in 1900, is gone in 1910 and does not appear on the chart. Emma's husband Reinhold Roloff was [probably a distant cousin](georg-roloff-1797.md#daniel-roloff-of-north-dakota).
+
+## Source inventory
+
+| Source | What it adds | Limits | How to access |
+|---|---|---|---|
+| [Census, 1900 and 1910](../../sources/dakota/christian-isaak-family-census-1900-1910.md)[^census] | Christian alive and widowed in 1900 | Informants unknown | Repository and Internet Archive |
+| Kulm, N.D., supplement of 1967[^kulm67] | Exact death dates | Compiled from the newspaper. No republication | Odessa Digital Library |
+| Kulm, N.D., history of 1957[^kulm57] | Character, trade, church, emigration | Family memories, with misprints. No republication | Odessa Digital Library |
+| [Memoir](../../sources/dakota/gottlieb-isaak-1860-1947-from-russia-to-america.md)[^memoir] | The journey and the first year | Wrong on the father's death. Text at several removes | Repository |
+| Drefs indexes[^births][^m1] | Births, marriages, deaths | Index readings | Odessa Digital Library |
+| Flegel, 2005[^flegel] | Exact dates for the children | Read only through WikiTree | NDSU Libraries |
+
+## Search notes and open questions
+
+- 28 December 2026: searched Chronicling America for "Christian Isaak" in 1912 without a result. *The Kulm Messenger* is not among its digitized titles.
+- The *Vaderland* list of 17 May 1877 has John Isaac, 22, labourer, no. 172. Christian's Johann was 24 or 25. See [migration routes](../topics/migration-routes.md).
+- The Hutchinson County index of first papers has no Christian or Johann who fits. Christian was naturalized by 1900, probably in Dickey or McIntosh County.
+- Page 84 of the Kulm family book (film 1768288/1, image 89) should list both wives and all the children. It is the single most useful Bessarabian page still unread.
+
+## Citations
+
+[^census]: 1900 census, McIntosh County, N.D., ED 218, [sheet 11A](https://archive.org/details/12thcensusofpopu1229unit/page/n422/mode/1up) and [11B](https://archive.org/details/12thcensusofpopu1229unit/page/n423/mode/1up), and ED 219, [sheet 3](https://archive.org/details/12thcensusofpopu1229unit/page/n438/mode/1up). 1910 census, McIntosh County, ED 80, [sheet 17A](https://archive.org/details/13thcensus1910po1143unit/page/n1292/mode/1up), ED 77, [sheet 8B](https://archive.org/details/13thcensus1910po1143unit/page/n1187/mode/1up), and Dickey County, ED 70, [sheet 6A](https://archive.org/details/13thcensus1910po1141unit/page/n723/mode/1up). · [Transcription](../../sources/dakota/christian-isaak-family-census-1900-1910.md)
+[^kulm67]: [Kulm Diamond Jubilee supplement, 1892–1967](https://www.odessa3.org/collections/towns/link/kulm67.txt), transcribed by Allen E. Konrad, deaths under 1912, 1930, 1947, 1953 and 1956, and sketch 123, Ernest Isaak.
+[^kulm57]: [*1892 to 1957 Kulm, N. Dak.*](https://www.odessa3.org/collections/towns/link/kulm57.txt), transcribed by Allen E. Konrad, sketches 119 (Christian), 120 (Gottfried) and 121 (Gottlieb).
+[^memoir]: [Gottlieb Isaak, “From Russia to America”](../../sources/dakota/gottlieb-isaak-1860-1947-from-russia-to-america.md), from *The Way It Was*, book 4 (Fessenden, N.D., 1999), pp. 33–40.
+[^flegel]: Flegel (2005), pp. 320 and 322, as cited on WikiTree for [Christian](https://www.wikitree.com/wiki/Isaak-170) and [Gottlieb](https://www.wikitree.com/wiki/Isaak-169), read 28 December 2026. Book not seen.
+[^wahl]: Dale Wahl, [Bessarabian Index, phase 2, part 1](https://www.odessa3.org/collections/bess/bessind/link/bipart1.txt), Isaak, Kulm, film 1768288/1.
+[^sponsor]: [Kulm births](../../sources/bessarabia/kulm-parish-records-1824-1885.md#births), Isaak, Johann, 1 February 1844, film 1766537-5 p. 95.
+[^selcho]: Drefs, [births 1815–32](https://www.odessa3.org/collections/bess/early/link/births.txt), Selcho, 1766535-2 pp. 8, 31, 42, 64 and 91, and [deaths 1880–85](https://www.odessa3.org/collections/stpete/bess/link/bes188xd.txt), Selcho, Karl, 6 September 1882. [First farmholders](../../sources/bessarabia/kulm-first-farmholders-1816-1817-de.md), no. 107.
+[^origin]: [*Kulm Community Homeland Book*](../../sources/bessarabia/kulm-community-homeland-book.md), “From Poland,” and the [comparison of the origin lists](../events/founding-of-kulm-1815.md).
+[^marriage]: Drefs and collaborators, [marriages 1840–49](https://www.odessa3.org/collections/stpete/bess/link/bess184m.txt), Isaak–Selcho, 1882636/2 p. 52 no. 28.
+[^death67]: Drefs, [deaths 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xd.txt), 1884091 p. 417 nos. 13 and 14. · [Kulm deaths](../../sources/bessarabia/kulm-parish-records-1824-1885.md#deaths)
+[^births]: [Kulm births](../../sources/bessarabia/kulm-parish-records-1824-1885.md#births), Isaak, and Drefs, births [1840–49](https://www.odessa3.org/collections/stpete/bess/link/bes184xb.txt), [1850–59](https://www.odessa3.org/collections/stpete/bess/link/bes185xb.txt) and [1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt), Isaak with mother Selcho or Kehn. The birth of the second Johann isn't indexed.
+[^daniel]: [Kulm deaths](../../sources/bessarabia/kulm-parish-records-1824-1885.md#deaths), Isaak, Daniel, 1 May 1879, 828-14/231 no. 15. Drefs, [deaths 1870–79](https://www.odessa3.org/collections/stpete/bess/link/bes187xd.txt), his children, 1875–76. [Births 1870–79](https://www.odessa3.org/collections/stpete/bess/link/bes187xb.txt), mother Hinz, Louise.
+[^david]: [Kulm, 1957](https://www.odessa3.org/collections/towns/link/kulm57.txt), sketch of Mrs. Christina Kreis Isaak, death of David in May 1953 at 79.
+[^m1]: Drefs, [marriages 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bess186m.txt), Isaak–Weikum, 1884091/3 p. 399 no. 52.
+[^m2]: Same file, Isaak–Weidner, 1884092/1 p. 352 no. 53.
+[^grave]: [Gottfried Isaak, memorial 120803996](https://www.findagrave.com/memorial/120803996/gottfried-isaak), read in a search summary on 28 December 2026.
+[^patent]: [Federal land patents of the Isaak and Schulz families](../../sources/dakota/federal-land-patents-isaak-schulz-1880-1913.md), North and South Dakota tables.
+[^stones]: E. Morrison, [Hutchinson County cemeteries](https://www.odessa3.org/collections/cemeteries/sodak/link/hutchsd.txt), Tripp vicinity, Hoffnungsberg Cemetery, Isaak. Two infants are listed with them, Mary (1885, nine days) and Gottlieb (1892, five months), without parents.
+[^c1880]: [1880 census, Armstrong County, ED 93](../../sources/dakota/1880-census-armstrong-county-ed-93.md), dwellings 17 and 18.
+[^mann]: Drefs, births and deaths 1870–79, Mannsburg, Isaak with mother Hass, Louise or Louisa.
+[^regine]: Drefs, [births 1870–79](https://www.odessa3.org/collections/stpete/bess/link/bes187xb.txt), Isaak, Regine, 1895623/2 p. 334 no. 21.
+[^bich]: Drefs, [births 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt), Bich, Christine, 1884080/1 p. 375 no. 14.
+[^otto1]: Drefs, [deaths 1880–85](https://www.odessa3.org/collections/stpete/bess/link/bes188xd.txt), Isaak, Otto, 1895617/1 p. 621 no. 3.
