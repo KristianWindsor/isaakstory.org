@@ -145,6 +145,8 @@ function grow(parent,angle,span,placed,random) {
         const arc=span*weight(p)/total;
         const center=left+arc/2;
         left+=arc;
+        // A married child already has a place beside their partner.
+        if (p.partner) continue;
         p.branch=parent.branch;
         const g=p.generation;
         const y=levelHeight(g);
@@ -241,6 +243,24 @@ export function layout(tree) {
         placed.push(person.pos);
         grow(person,yaw,span*0.97,placed,random);
     });
+    // Place each adjoining family in the sector it married into. Keep
+    // the original five sectors and grow outwards from the parents.
+    const pending=new Set(tree.joins);
+    while (pending.size) {
+        const p=[...pending].find(q=>tree.byId.get(q.via.partner).pos);
+        if (!p) throw new Error('A family has no route to the trunk');
+        pending.delete(p);
+        measure(p);
+        const host=tree.byId.get(p.via.partner);
+        p.branch=host.branch;
+        const sector=tree.sectors[p.branch];
+        // Fan out separate households in the same generation.
+        const peers=tree.joins.filter(q=>q.generation===p.generation);
+        const angle=sector.yaw+sector.span*0.8*((peers.indexOf(p)+0.5)/peers.length-0.5);
+        p.pos=polar(Math.PI/2-angle,434,levelHeight(p.generation));
+        placed.push(p.pos);
+        grow(p,sector.yaw,sector.span*0.95,placed,sequence(1878));
+    }
     for (const p of tree.people) {
         if (!p.partners.length || p.partner) continue;
         const sector=tree.sectors[p.branch];

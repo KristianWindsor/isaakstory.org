@@ -248,7 +248,14 @@ for (const p of tree.people) {
     assert.ok(![...siblings('c152')].some(s=>s.person.id==='c162') && !siblings('c207').some(s=>s.person.id==='c131'));
     const row=eldest([...siblings('c207'),{person:get('c207')}]).map(k=>k.person);
     assert.ok(row.indexOf(get('c169'))<row.indexOf(get('c207')) && row.indexOf(get('c207'))<row.indexOf(get('c220')),'Eldest first');
-    assert.equal(household(get('c152s')).siblings.length,0,'A spouse has no recorded siblings here');
+    assert.deepEqual(get('c152s').parents.map(p=>p.id),['johannschulz','christinawinter']);
+    assert.equal(siblings('c152s').length,10);
+    assert.ok(siblings('c152s').some(s=>s.person.id==='simonschulz1846' && !s.possible));
+    assert.equal(kinship(route('simonschulz1864','c207')),'First cousins');
+    assert.equal(kinship(route('johannschulz','c152')),'Connected by marriage');
+    assert.equal(kinship(route('christinawinter','c207')),'Grandparent and grandchild');
+    assert.deepEqual(rootPath(tree,get('wilhelmschulz')).map(s=>s.person.id),
+        ['c117','c152','c152s','johannschulz','wilhelmschulz']);
 }
 
 // The same people in the panel, on just enough of a page to build it.
@@ -274,6 +281,9 @@ for (const p of tree.people) {
         }
         const silent=card.some(el=>el.tag==='p' && el.textContent==='The other parent isn’t recorded here.');
         if (p.parents.length===1) assert.ok(silent,p.id+' has one recorded parent');
+        if (p.parents.length || p.grandparents.length) {
+            assert.ok(!card.some(el=>el.textContent==='Parents and siblings aren’t on this tree.'),p.id+' has recorded ancestors');
+        }
         for (const el of card.filter(el=>el.dataset.mode)) assert.ok(!/^Dr\./.test(el.textContent),'A title is not a name');
     }
     delete globalThis.document;
@@ -489,6 +499,10 @@ for (const [i,sector] of tree.sectors.entries()) {
 }
 assert.equal(assigned.size,tree.people.length-1);
 assert.equal(familyBranch(tree,get('c211')).root,get('c210'));
+const schulzes=familyBranch(tree,get('johannschulz')).members;
+assert.ok(schulzes.has(get('c152s')) && schulzes.has(get('c207')));
+assert.ok(schulzes.has(get('martinleischner')) && !schulzes.has(get('c117')));
+assert.ok(familyBranch(tree,get('leischnerelder')).members.has(get('gustavleischner1869')));
 assert.ok(familyBranch(tree,get('c211')).members.has(alice));
 
 // A point behind the trunk is hidden even when there's no other label.
@@ -709,7 +723,7 @@ for (const shape of [desktop,narrow]) {
 }
 // Names keep their places. Drag the real tree one pixel at a time through a
 // simulated clock and count each name that arrives, leaves or changes spots.
-const landmark=p=>p.direct || (p.generation===2 && !p.partner);
+const landmark=p=>p.direct || (p.generation===2 && !p.byMarriage);
 function drag(start,path=new Set(),shape={},subject=tree.root) {
     const stage={...view,unit:0.58,cx:720,cy:420,right:1440,floor:890,...shape,
         blocks:shape.blocks || [{left:43,top:27,right:323,bottom:140,width:280},{left:1081,top:813,right:1397,bottom:859,width:316}]};
@@ -796,8 +810,11 @@ for (const start of [{},crowded]) {
         still.held.clear();
     }
     // Once two namesakes are up, at least one of them is told apart.
-    const twins=[...still.shown.values()].filter((a,i,all)=>all.some(b=>b!==a && b.p.name===a.p.name));
-    assert.ok(twins.length>1 && twins.some(box=>box.text.dated),'Namesakes should differ');
+    // Test a specific pair even when no names repeat in the opening view.
+    const pair=[get('simonschulz1846'),get('simonschulz1864')];
+    const shot=drag(frame(tree,desktop,sight,pair,pair,[],0,[],true),new Set(pair),desktop);
+    assert.equal(shot.shown.size,2,'Both Simons should be visible');
+    assert.ok([...shot.shown.values()].some(box=>box.text.dated),'Namesakes should differ');
 
     // On a phone above the open panel, everyone on a selected path who can
     // be seen has a name.

@@ -23,13 +23,13 @@ By December 1866 Johann and Karoline were in Berlin, a German village in Kherson
 
 ## The voyage of 1876
 
-The [*Mosel*](mosel.md) left Bremen on April 15 and called at Southampton. Johann and Karoline traveled in steerage with six children. The passenger list gives her name as Caroline and the children’s as Johann, Lidia, Helene, Jacob, Louise and Friedrich. Two other families on the ship, those of Daniel Gross and August Schultz, also settled in Hutchinson County.[^departures][^may][^families]
+The [*Mosel*](mosel.md) left Bremen on April 15 and called at Southampton. Johann and Karoline traveled in steerage with six children. The passenger list gives her name as Caroline and the children’s as Johann, Lidia, Helene, Jacob, Louise and Friedrich. Two other families on the ship, those of Daniel Gross and [August Schultz and Louise Gross](schulz-family.md#who-went-ahead), also settled in Hutchinson County.[^departures][^may][^families][^august]
 
 The ship arrived at New York at eight on the morning of Sunday, April 30. Captain Neynaber swore to the passenger list on Monday, May 1.[^dispatch][^may]
 
 ## Settlement in Dakota
 
-In April 1878 Gottlieb and his family reached New York on the [same ship](mosel.md#isaak-passengers).[^apr] In his 1914 autobiography Gottlieb recalled how Johann met them at the end of the railroad in Yankton.
+In April 1878 Gottlieb, his wife [Louise Schulz](louise-schulz-isaak-1838.md), their children and Louise’s parents reached New York on the [same ship](mosel.md#isaak-passengers).[^apr] In his 1914 autobiography Gottlieb recalled how Johann met them at the end of the railroad in Yankton.
 
 > My brother, Johann (John), had picked us up from Yankton (S. D.) We received shelter from him until we arrived at this spacious and flat land.[^memoir]
 
@@ -61,3 +61,4 @@ Five children survived him. Besides Fred, Henry and Lydia, there were Mrs. John 
 [^other]: Springfield land office, [cash entry 439](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D7402627569952334201), 1880, incomplete. [Kaylor Township](https://webgen1files1.revize.com/hutchinsoncntysd/Register%20of%20Deeds/Hutchinson%20County%201989%20Centennial%20Atlas.pdf#page=14), section 7. · [Patent register](../../research/sources/dakota/federal-land-patents-isaak-schulz-1880-1913.md)
 [^henry]: South Dakota Department of Health, [Henry Isaak](https://apps.sd.gov/PH14Over100BirthRec/resultDetail.aspx?args=B7173D5000910C4994EA3F845648022253E04E7A31D037D46D663F9DBFD89B39DA70A8D6E6F550F134BF0D8061736779), file 585045, February 10, 1885, registered March 18, 1942.
 [^funeral]: [Tripp news](https://parkstonsd.historyarchives.online/viewer?fn=parkston_advance_usa_south_dakota_parkston_19260506_english_1&df=1&dt=5&cid=3064), *Parkston Advance*, May 6, 1926, p. 1. [Gottlieb Isaak’s obituary](../../research/sources/dakota/gottlieb-isaak-1834-1921-obituary.md), *Tripp Ledger*, January 27, 1921. · [Transcription](../../research/sources/dakota/newspapers/parkston-advance-1926-05-06.md)
+[^august]: [*Mosel*, 1876](https://archive.org/details/passengerlistsof0403unit/page/n7/mode/1up), nos. 160–165, 194–201. [1880 census](https://archive.org/download/10thcensus0112unit/10thcensus0112unit.pdf#page=703), district 30, p. 12. [1900 census](https://archive.org/download/12thcensusofpopu1550unit/12thcensusofpopu1550unit.pdf#page=710), district 189, sheet 2A. · [Passenger list](../../research/sources/dakota/mosel-1876-05-01-passenger-manifest.md) · [Census extracts](../../research/sources/dakota/schulz-gross-tiede-1900-census.md) · [Research notes](../../research/dossiers/topics/schulz-family.md#august-and-louise-in-1876)

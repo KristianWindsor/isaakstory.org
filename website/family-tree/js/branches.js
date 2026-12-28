@@ -62,9 +62,16 @@ export function familyBranch(tree,person) {
     function visit(p) {
         members.add(p);
         for (const spouse of p.partners) members.add(spouse);
-        p.limbs.forEach(visit);
+        for (const child of p.limbs) {
+            const family=child.partner ? tree.byId.get(child.partner) : child;
+            if (!members.has(family)) visit(family);
+        }
     }
-    visit(root);
+    // The full sector includes households attached by marriage. For a
+    // smaller branch show the descendants and their partners only.
+    if (tree.sectors[root.branch].person===root) {
+        for (const p of tree.people) if (p.branch===root.branch) members.add(p);
+    } else visit(root);
     const path=new Set(rootPath(tree,root).map(s=>s.edge));
     const branches=new Set(tree.branches.filter(b=>members.has(b.parent) ||
         (!b.partner && b.edges.some(e=>path.has(e)))));

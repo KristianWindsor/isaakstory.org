@@ -26,6 +26,8 @@ When a reading changes, check the name, spouse, dates, aliases and profile notes
 
 The first ID in `line` is the root. The remaining IDs follow Karl’s branch to Allegra. The tree presents Michael Andreas Isaak as one person. His profile retains the differing accounts of Johann Michel and Andreas. The five links upward from this root are tentative.
 
+A spouse can have a family of their own. Keep the marriage on the spouse’s entry and add their parents there, as for Louise Schulz. Their family joins the same sector through the marriage. The older generation sits one level below the spouse. The path from the trunk follows the marriage and runs down the limb to the parents. The connection finder still uses the recorded parents for descent.
+
 ## Turning and focusing the tree
 
 Drag sideways to spin the tree on its vertical axis. A quick drag coasts briefly. The arrows beside the current branch name turn to the next of the five families. Hold Shift or choose the pan tool to move across the tree. Zoom with the wheel, pinch gesture or + and − buttons.
