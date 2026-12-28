@@ -1,8 +1,10 @@
 // Motion is in the same feet and seconds as the town. Yaw zero faces north.
 // The upper range of the throttle is deliberately theatrical.
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-const follow = (v, to, rate, dt) => v + (to - v) * (1 - Math.exp(-rate * dt));
+export const follow = (v, to, rate, dt) => v + (to - v) * (1 - Math.exp(-rate * dt));
 export const mph = fps => Math.abs(fps) * 3600 / 5280;
+/** How far the front wheels turn at this speed. The steering tightens at a crawl. */
+export const lock = v => .58 / (1 + (v / 37) ** 2);
 
 // How a car takes up room and handles, in feet and seconds. This is the
 // Model T of the older surveys. The cars of 2026 bring their own figures.
@@ -69,11 +71,9 @@ export class Motion {
     rate = Math.max(2, rate * grip - (drive && !brake ? Math.sign(drive) * slope * 32 : 0));
     this.speed += clamp(target - speed, -rate * dt, rate * dt);
 
-    // Steering ratio tightens at a crawl. Rear traction falls away under
-    // braking, and the springs follow acceleration rather than key presses.
+    // Rear traction falls away under braking.
     this.steer = follow(this.steer, steer, steer ? 7 : 11, dt);
-    const lock = .58 / (1 + (v / 37) ** 2);
-    this.wheelAngle = lock * this.steer;
+    this.wheelAngle = lock(v) * this.steer;
     const turn = car ? this.speed * Math.tan(this.wheelAngle) / form.base * (brake ? 1.58 : 1) :
       this.steer * (2.6 / (1 + v / 56));
     this.turn = follow(this.turn, turn, car ? 9 : 13, dt);
@@ -126,10 +126,7 @@ export class Motion {
       this.turn = this.side = 0;
     }
 
-    this.travel += this.speed * dt;
-    const acceleration = (this.speed - speed) / (dt || 1);
-    this.pitch = follow(this.pitch, clamp(acceleration * .002 * (form?.sway ?? 1), -.10, .085), 8, dt);
-    this.roll = follow(this.roll, clamp(lateral * (car ? .0021 * form.sway : -.0048), -.18, .18), 7, dt);
+    this.sway(dt, speed, lateral);
     if (form?.tops) {
       // An automatic that changes up at the top of each gear.
       let gear = this.gear;
@@ -145,10 +142,20 @@ export class Motion {
       this.gear = gear;
       const rpm = 390 + v * (gear === 1 ? 63 : 25) + (drive && !brake ? 260 : 0);
       this.revs = follow(this.revs, rpm * (this.shift ? .78 : 1), 10, dt);
-    } else {
-      this.gait = gaits[v < 8 ? 0 : v < 18 ? 1 : v < 33 ? 2 : 3];
-      this.phase += Math.min(2.65, v / this.gait.length) * dt;
     }
+  }
+
+  // What the movement does to the wheels, the springs and the horse's legs. They
+  // follow the acceleration rather than key presses. `before` is the last speed.
+  sway(dt, before, lateral) {
+    const { car, form, speed } = this, v = Math.abs(before);
+    this.travel += speed * dt;
+    const acceleration = (speed - before) / (dt || 1);
+    this.pitch = follow(this.pitch, clamp(acceleration * .002 * (form?.sway ?? 1), -.10, .085), 8, dt);
+    this.roll = follow(this.roll, clamp(lateral * (car ? .0021 * form.sway : -.0048), -.18, .18), 7, dt);
+    if (car) return;
+    this.gait = gaits[v < 8 ? 0 : v < 18 ? 1 : v < 33 ? 2 : 3];
+    this.phase += Math.min(2.65, v / this.gait.length) * dt;
   }
 }
 

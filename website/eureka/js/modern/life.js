@@ -9,7 +9,7 @@ import { Household } from './household.js';
 import { Trees } from './trees.js';
 import { ModernSigns } from './signs.js';
 import { OUTFITS, resident } from './people.js';
-import { Driver, form } from './drive.js';
+import { Car, Driver, form } from './drive.js';
 import { post as upright } from '../things.js';
 import { apart, crossings, curbside, drives, hardness, rounds, stalls } from './routes.js';
 
@@ -134,8 +134,9 @@ export class Life extends THREE.Group {
 
   /** Is this spot paved, so that tires raise no dust? Gravel is hard but loose, and the highways run on past the ground picture. */
   paved(x, z) { return this.streets.edge(x, z) < 0 || (this.hard(x, z) > .6 && this.loose(x, z) < .5) || this.streets.list.some((s) => s.highway && distanceToEdge(s.line, x, z, false) < s.width / 2); }
-  // the visitor's own car
+  // the visitor's own car, and another visitor's
   mount(ride) { return new Driver(this, ride); }
+  meet(ride) { return new Car(this, ride); }
   take({ actor }) { actor.claimed = true; this.fleet.remove(actor); }
   leave(actor) { actor.claimed = false; this.fleet.leave(actor); }
   room(x, z) { return !this.site.at(x, z, true) && !this.clearings.some((p) => inside(p, x, z)); }
