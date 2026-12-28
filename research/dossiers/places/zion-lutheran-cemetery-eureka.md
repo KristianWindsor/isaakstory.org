@@ -192,7 +192,7 @@ Measured from the aerial, in feet from the point where the middle drive meets th
 | Second, fainter lane | 145 west | 0 to 340 south |
 | Trees in the south section, west group | 205 west | 215 south |
 | Trees in the south section, east group | 50 west | 210 south |
-| Pale patch beside the east group, once taken for the white building. See [the later views](#the-family-plots-in-august-2026) | 85 west | 210 south |
+| Pale patch beside the east group, possibly the white building. See [the later views](#the-family-plots-in-august-2026) | 85 west | 210 south |
 | Shrubs across the road | 50 to 60 east | 240 to 345 south |
 
 - **North section**, about 230 by 365 feet. Stones fill the western half. The eastern half is nearly empty.
@@ -241,9 +241,11 @@ No photograph from before about 2000 has been found. For any earlier scene, thes
 
 The later views change the reading of the south section. In the photographs looking west, five open-crowned pines break the line of spruces. Two trunks stand together on the left and three on the right. A wire fence runs behind them. The white headstone for Walter stands beyond a rose-carved ISAAK stone and the double Richard stone. David's flush marker is east and a little north of the large ISAAK monument. The monument itself bears only a surname. Don't assign it to a particular couple.[^stones]
 
-The two trees in the central group on the 2022 aerial are gone. One stump and a slender white pole stand in open grass. No white building stands there now. A reconstruction from the ground views puts the former building near this group, about 210 feet west of the road. The possible roof 85 feet west in the [aerial measurements](#measured-plan) remains unidentified. Show two flagpoles at the gateway and the third near the stump. This describes the modern arrangement, without assuming when a pole was moved.[^naip][^photos][^stones]
+One stump and a slender white pole stand in open grass beyond Walter's stone. An earlier reading took the stump as evidence that both trees in the central group on the [2022 aerial](#measured-plan) were gone. The views don't identify the cut tree or establish the fate of both trees. The model retains the pair from the aerial and shows two flagpoles at the gate and a third near the stump.[^naip][^photos][^stones]
 
-**Working positions in feet.** A comparison of five ground views with the trees, stones and terrain put the main monument about **196 west, 271 south** of the middle entrance, and the pole about **205 west, 201 south**. These are visual estimates supplied for the reconstruction. The proposed tolerance of about 10 feet hasn't been independently measured. The model fits the neighboring markers by their order and sight lines in the photographs. A lot number alone gives no bearing or distance.[^stones][^directory]
+The small white building in older photographs is out of sight in the August views of the family stones. One estimate puts it near the central trees, about 210 feet west of the road. The model places it at the pale patch by the eastern group, 85 feet west. Its location and whether it still stood in August 2026 remain open.[^naip][^photos][^stones]
+
+**Working positions in feet.** The model places the main monument **223 west, 252 south** of the road at the middle drive. A separate comparison of five ground views with the trees, stones and terrain proposed **196 west, 271 south** for the monument and **205 west, 201 south** for the pole. The two estimates for the monument differ by about 33 feet. No measurement verifies the proposed 10-foot tolerance. The photographs give the relative arrangement of the markers more clearly than their distances from the road. The directory gives no bearings or distances.[^stones][^directory]
 
 The early model had put a 264-by-165-foot rectangle immediately south of the middle drive. It ended 175 feet south and missed this group. The revised estimate spans 145–310 feet west and 30–294 south, still an acre. It includes the apparent location of the family lots associated with deaths as early as Pauline's and Johanna's. Neither the modern directory nor a stone dates the acquisition of a lot. The original deed and early lot map could settle the boundary.[^directory][^book-cem]
 

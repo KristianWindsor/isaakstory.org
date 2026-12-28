@@ -2,7 +2,7 @@
 // markers in the 2022 aerial, not a register of graves.
 import { Cuts, LAYER as L, Wall, rgb, seeded, shade } from './kit.js';
 import { post } from './things.js';
-import { at, couple, david, family, firstAcre, pole, richards, rose, stump, walter, X, Z } from './cemetery-plan.js';
+import { at, couple, david, family, firstAcre, fromStone, pole, richards, rose, stump, walter, X, Z } from './cemetery-plan.js';
 
 const iron = rgb(0x22262a), marble = rgb(0xe5e2d6);
 const rectangle = (x, z, d, w) => [[x - d / 2, z - w / 2], [x + d / 2, z - w / 2], [x + d / 2, z + w / 2], [x - d / 2, z + w / 2]];
@@ -25,7 +25,7 @@ export function evergreens() {
   row(390, 314, 0, 18, 2);
   row(397, -245, -20, 0, 10);
   row(400, 340, -17, 0, 8);
-  for (const [w, s, h, r] of [[52, 210, 42, 11], [42, 215, 33, 10]]) {
+  for (const [w, s, h, r] of [[202, 215, 43, 14], [211, 207, 37, 10], [52, 210, 42, 11], [42, 215, 33, 10]]) {
     trees.push([...at(w, s), h, r, 1]);
   }
   for (let i = 0; i < 6; i++) trees.push([...at(-55, 240 + i * 19), rnd.range(6, 10), 5]);
@@ -103,6 +103,18 @@ function gateway(m, cuts, ground, signs) {
   cuts.take(post(a, b, 1.5, 2.9, .4));
 }
 
+// The white shed in the older ground views is placed provisionally by
+// the eastern group of trees, at the pale patch in the 2022 aerial.
+function shed(m, cuts, ground) {
+  const [x, z] = at(85, 210), y = ground(x, z);
+  m.prism(rectangle(x, z, 13, 9), y - .8, y + 8, L.clapboard, marble, { ao0: .64 });
+  m.prism(rectangle(x, z, 14, 10), y + 8, y + 8.4, L.tin, rgb(0xc7c7bf));
+  const door = new Wall([x - 6.5, z - 4.5], [x + 6.5, z - 4.5]);
+  door.block(m, 2, 5, y, y + 7, .14, L.paint, rgb(0xacaeaa));
+  door.block(m, 8, 11, y + 4, y + 6, .12, L.window, rgb(0x506267));
+  cuts.take({ x, z, dx: 1, dz: 0, half: 6.5, width: 4.5, tall: 8.4, mass: .5 });
+}
+
 function grounds(m, cuts, ground, signs) {
   // Directory on the north shoulder. Show the ruled columns and headings
   // without inventing names in the rows.
@@ -133,8 +145,7 @@ function grounds(m, cuts, ground, signs) {
   }
   cuts.take({ x, z, dx: 1, dz: 0, half: 2, width: .3, tall: 5.74, mass: .12 });
 
-  // The ground photographs show a cut stump in the open space where
-  // the 2022 aerial still shows a pair of trees.
+  // A stump and pole are visible beyond Walter's stone in the ground views.
   const [a, b] = stump, foot = ground(a, b);
   m.cylinder(a, b, foot - .4, foot + .71, 1.27, 1.08, 15, L.weathered, rgb(0x645345));
   for (const [i, color] of [0xc7ad84, 0xc2a279, 0xcfb58f, 0xbb9778].entries()) {
@@ -218,11 +229,11 @@ function familyPlot(m, cuts, ground, signs) {
   }
   flat(david, 'david', 2, ['FATHER', 'DAVID', '1860 — 1917']);
   flat(couple, 'marie-solomon', 4, ['ISAAK', 'MARIE       SOLOMON', '1869–1952    1865–1941']);
-  flat(at(170, 256.5), 'theo', 2, ['1906', 'THEO. ISAAK', '1943']);
-  flat(at(170, 253), 'henry', 2.1, ['DR. R. HENRY', 'ISAAK', '1892 — 1957']);
+  flat(fromStone(26, 14.5), 'theo', 2, ['1906', 'THEO. ISAAK', '1943']);
+  flat(fromStone(26, 18), 'henry', 2.1, ['DR. R. HENRY', 'ISAAK', '1892 — 1957']);
   // More low stones are visible beside David's. The names aren't legible.
-  for (const south of [258, 268, 275, 280]) {
-    const [x, z] = at(187, south), y = ground(x, z);
+  for (const north of [13, 3, -4, -9]) {
+    const [x, z] = fromStone(9, north), y = ground(x, z);
     m.prism(rectangle(x, z, 1, 1.84), y - .3, y + .08, L.concrete, rgb(0x988d80));
     cuts.skip();
   }
@@ -276,7 +287,7 @@ function marker(m, cuts, ground, signs, x, z, rnd, old, isaak = false) {
   const y = ground(x, z), pick = rnd(), pale = old || pick > .84;
   const color = isaak ? rgb(0x786c68) : pale ? shade(marble, rnd.range(.7, 1))
     : rgb(rnd.pick([0x635354, 0x946660, 0x474746, 0x85858a, 0x3e393b, 0xaa9891, 0x756e70]));
-  const w = isaak ? 4.8 : pale ? rnd.range(1.28, 2.3) : rnd.range(2.1, 4.5);
+  const w = isaak ? 5.8 : pale ? rnd.range(1.28, 2.3) : rnd.range(2.1, 4.5);
   const base = (bottom, top, d, width, c) => m.prism(rectangle(x, z, d, width), y + bottom, y + top, L.concrete, c, { ao0: .65 });
   if (pick < .23 && !isaak) {
     // Flush markers are part of the ground.
@@ -295,7 +306,7 @@ function marker(m, cuts, ground, signs, x, z, rnd, old, isaak = false) {
     m.beam([x, y + .4, z], [x, y + tall, z], .14, L.paint, rust);
     m.beam([x, y + 2.7, z - .92], [x, y + 2.7, z + .92], .14, L.paint, rust);
   } else {
-    const h = isaak ? 2.75 : pale ? rnd.range(1.7, 4) : rnd.range(.75, 2.6);
+    const h = isaak ? 3.1 : pale ? rnd.range(1.7, 4) : rnd.range(.75, 2.6);
     tall = h + .56;
     base(-.4, .13, 1.99, w + 1.1, shade(marble, .77));
     base(.13, .56, 1.65, w + .84, color);
@@ -315,7 +326,7 @@ function marker(m, cuts, ground, signs, x, z, rnd, old, isaak = false) {
           g.fillStyle = '#514a47'; g.fillRect(u - 2, 114, 4, 33); g.fillRect(u - 8, 123, 16, 4);
         }
       });
-      signs.put(m, face, .35, w - .35, y + .94, y + 2.77, .015, uv);
+      signs.put(m, face, .35, w - .35, y + 1, y + 3.04, .015, uv);
       bouquet(m, x + 1.1, z, y, rnd);
     } else if (!pale) {
       // Polished name and date panels. Leave individual inscriptions open.
@@ -332,17 +343,18 @@ export function buildCemetery(m, year, ground, signs) {
   const cuts = new Cuts(m), modern = year === 2026;
   if (modern) {
     gateway(m, cuts, ground, signs);
+    shed(m, cuts, ground);
     marker(m, cuts, ground, signs, ...family, seeded('Isaak'), false, true);
     familyPlot(m, cuts, ground, signs);
     grounds(m, cuts, ground, signs);
   } else {
     // Plain period markers suggest the early burials in this part of Block 2.
     // The present inscriptions and stones cannot be dated to those years.
-    for (const [since, position] of [[1897, at(196, 249)], [1898, rose], [1905, at(196, 260)], [1917, david], [1921, at(196, 265)]]) {
+    for (const [since, position] of [[1897, fromStone(0, 22)], [1898, rose], [1905, fromStone(0, 11)], [1917, david], [1921, fromStone(0, 6)]]) {
       if (since <= year) marker(m, cuts, ground, signs, ...position, seeded('burial/' + since), true);
     }
   }
-  // Keep a stone's position and shape as the cemetery fills between surveys.
+  // Keep positions stable as the cemetery fills between surveys.
   const share = { 1898: .09, 1904: .22, 1913: .44, 1921: .68 };
   const [left, top, width, depth] = firstAcre;
   for (let row = 0; row < 19; row++) {
@@ -350,17 +362,23 @@ export function buildCemetery(m, year, ground, signs) {
     for (let i = -32; i <= 49; i++) {
       const south = i * 6;
       if (Math.abs(south) < 18 || (south < 0 && west < 176)) continue;
-      const old = X - west > left + 3 && X - west < left + width - 3 && Z + south > top + 3 && Z + south < top + depth - 3;
-      if (!modern && !old) continue;
+      const [x, z] = at(west, south);
+      const inAcre = x > left + 3 && x < left + width - 3 && z > top + 3 && z < top + depth - 3;
+      if (!modern && !inAcre) continue;
       if (Math.abs(west - 145) < 6 || Math.abs(west - 275) < 6) continue;
-      if (Math.abs(south - 210) < 18 && west < 74) continue;
-      if (west > 150 && west < 238 && south > 183 && south < 300) continue;
+      if (modern && Math.abs(south - 210) < 18 && (west < 99 || Math.abs(west - 206) < 18)) continue;
+      // Leave the surrounding rows in place. Allow for the family stones
+      // and for the view of the low markers from the east.
+      const east = x - family[0], north = family[1] - z;
+      if (Math.abs(east) < 18 && north > -15 && north <= (modern ? 18 : 24)) continue;
+      if (east > 25 && east < 36 && north >= 6 && north <= 18) continue;
+      if (modern && Math.hypot(x - stump[0], z - stump[1]) < 5) continue;
       const rnd = seeded('plot/' + row + '/' + i), order = rnd();
-      // The westward view behind the family monument has more open grass
-      // and low markers than the rows either side of it.
-      if (west >= 238 && south >= 238 && south < 310 && order > .35) continue;
       if (order > (modern ? .88 : share[year])) continue;
-      marker(m, cuts, ground, signs, ...at(west + rnd.range(-1, 1), south + rnd.range(-.55, .55)), rnd, old && order <= .68);
+      // Keep the original mix of low granite and taller marble markers in
+      // the modern rows, independent of the estimated 1894 boundaries.
+      const earlyStyle = !modern || (west >= 54 && west < 306 && south >= 18 && south <= 168 && order <= .68);
+      marker(m, cuts, ground, signs, x - rnd.range(-1, 1), z + rnd.range(-.55, .55), rnd, earlyStyle);
     }
   }
   return cuts;

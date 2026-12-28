@@ -3,13 +3,14 @@
 // Distances within Zion start on 10th Street, opposite the middle drive.
 export const X = -910, Z = 4576, SOUTH = 5300;
 export const at = (west, south) => [X - west, Z + south];
-// The directory identifies lots. The positions within them are estimates
-// from the August 2026 views looking west toward the tree line.
-export const family = at(196, 271);
-export const david = at(187, 263), walter = at(196, 254);
-export const rose = at(179, 259), richards = at(179, 253);
-export const couple = at(170, 260);
-export const stump = at(211, 216), pole = at(205, 201);
+// Keep the original monument as the landmark. The photographs give the
+// order of the other stones around it, but the directory gives only lots.
+export const family = at(223, 252);
+export const fromStone = (east, north) => [family[0] + east, family[1] - north];
+export const david = fromStone(9, 8), walter = fromStone(0, 17);
+export const rose = fromStone(17, 12), richards = fromStone(17, 18);
+export const couple = fromStone(26, 11);
+export const stump = fromStone(-15, 55), pole = fromStone(-9, 70);
 export const firstAcre = [X - 310, Z + 30, 165, 264];
 const turning = at(122, 260);
 

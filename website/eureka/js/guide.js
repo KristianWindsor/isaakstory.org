@@ -252,8 +252,8 @@ export class Guide {
       const drive = this.churchRide();
       if (drive) links.append(button(cemetery ? 'Drive from the church' : 'Drive to the cemetery', drive, 'inline'));
       if (cemetery) links.append(button('Walk to the Isaak stone', () => {
-        const distance = innerWidth < innerHeight ? 14 : 10;
-        this.walk(target, [family[0] + distance, family[1], Math.PI / 2, -Math.atan2(3.8, distance)]);
+        const portrait = innerWidth < innerHeight;
+        this.walk(target, [family[0] + (portrait ? 16 : 10), family[1], Math.PI / 2, portrait ? -.22 : -.34]);
       }, 'inline'));
     }
     articleOn('eureka', place?.id, year + '/' + b?.id).then(article => {

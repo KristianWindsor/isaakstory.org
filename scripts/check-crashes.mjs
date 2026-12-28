@@ -87,8 +87,15 @@ await withScripts(async (load) => {
     const fixture = ([x, z]) => outside.find(t => t.x === x && t.z === z);
     check(fixture(stump)?.tall < 1 && fixture(pole)?.tall > 15, 'Missing stump or pole in Block 2');
     check(evergreens().filter(t => t[4] === 'pine').length >= 5, 'Missing pines along the west fence');
-    check(!life.trees.spots.some(t => Math.hypot(t.x - stump[0], t.z - stump[1]) < 25), 'Trees still stand in the clearing');
-    check(!fixture([X - 85, Z + 210]), 'The old shed is still standing');
+    const central = life.trees.spots.filter(t => Math.hypot(t.x - (X - 205), t.z - (Z + 215)) < 20);
+    check(central.length === 2 && central.every(t => t.tall >= 35), 'Missing the two tall spruces by the family plot');
+    check(fixture([X - 85, Z + 210])?.tall > 8, 'Missing the white shed');
+    const monument = fixture([X - 223, Z + 252]);
+    check(monument?.width >= 3 && monument.tall >= 3.5, 'The main Isaak monument moved or shrank');
+    // The individual rows are illustrative, but the family plot shouldn't
+    // clear out a whole section of the cemetery.
+    const around = outside.filter(t => t.x > X - 238 && t.x < X - 150 && t.z > Z + 183 && t.z < Z + 300 && t.tall > 1 && t.tall < 9);
+    check(around.length >= 45, 'Too few markers around the family plot');
     const directory = fixture([X - 66, Z - 13]);
     for (const item of [gate, directory, ...[family, rose, richards, walter].map(fixture)]) {
       check(item, 'Missing gateway, directory or family stone');
