@@ -1,6 +1,6 @@
 import * as THREE from '/eureka/vendor/three-0.188.0.min.js';
 import { clamp, ease, lonLat, along, mix, smooth, distance, vector } from './geo.js';
-import { Journey, CERTAINTY, FIRST, LAST, dateAt, daysBetween, dayName, yearOf } from './journey.js';
+import { Journey, CERTAINTY, MODES, FIRST, LAST, dateAt, daysBetween, dayName, yearOf } from './journey.js';
 import { View, WHOLE, restTilt } from './view.js';
 import { Ground } from './ground.js';
 import { Tracks } from './tracks.js';
@@ -40,7 +40,7 @@ try {
     view = new View(stage, canvas, redraw);
     canvas.addEventListener('webglcontextrestored', redraw);
     view.calm = calm.matches;
-    calm.addEventListener('change', () => { view.calm = calm.matches; });
+    calm.addEventListener('change', () => { view.calm = calm.matches; if (calm.matches && traveling) skip(); });
     const tracks = new Tracks(scene, journey);
     labels = new Labels($('labels'), journey, names, id => { go({ mode: 'places', id }); $('page').focus({ preventScroll: true }); });
     world = { renderer, scene, tracks, ground: null };
@@ -103,7 +103,8 @@ function frame(time) {
     renderer.render(scene, view.camera);
     const stop = at.mode === 'journey' && stops[at.index], who = person();
     labels.update(view, {
-        year, routes: tracks.visible.filter(r => tracks.tracks.get(r.id).shown > .5), color: who?.color ?? '#5b4630', quiet: at.mode === 'journey' || at.mode === 'people' && Boolean(at.id),
+        year: traveling?.year ?? year, clearance: tracks.clearance, routes: tracks.visible.filter(r => tracks.tracks.get(r.id).shown > .5),
+        color: who?.color ?? '#5b4630', quiet: at.mode === 'journey' || at.mode === 'people' && Boolean(at.id),
         active: traveling ? null : stop ? stop.place : at.mode === 'places' ? at.id : null,
         country: (code, y) => ground.name(code, y),
         homes: at.mode === 'years' ? journey.during(year).filter(d => d.stay).map(d => ({ person: d.person.id, place: d.stay.place })) : at.mode === 'journey' && !traveling ? [{ person: stop.person, place: stop.place }] : [],
@@ -113,40 +114,59 @@ function frame(time) {
 const person = () => at.mode === 'journey' ? journey.person.get(stops[at.index].person) : at.mode === 'people' ? journey.person.get(at.id) : null;
 
 // ---- Travel. The camera flies to the start, rides along and settles at the stop.
-const legTilt = r => clamp(restTilt(legSpan(r)) + 14, 40, 56);
-const legSpan = r => clamp(r.km.at(-1) * .8, 44, r.mode === 'ship' ? 3300 : 1500);
-function legTime(r) {
-    const km = r.km.at(-1);
-    if (r.mode === 'ship' && r.fixes) return 12500;
-    return r.certainty === 'unknown' ? 1900 + 420 * Math.log2(1 + km / 60) * .7 : 1900 + 1.5 * km ** .95;
+// Give even a short river crossing time of its own. Zoom partway in at each
+// transfer, keeping the camera continuous where two stages meet.
+function shot(route, stage) {
+    const km = stage.end - stage.start;
+    const span = clamp(km * .8, 32, stage.mode === 'ship' ? 3300 : 1300);
+    const tilt = clamp(restTilt(span) + 25, 46, 57);
+    const duration = stage.mode === 'ship' && route.fixes ? 12500
+        : stage.mode === 'ferry' || stage.mode === 'steamer' ? 1900
+        : (route.stages.length > 1 ? 1850 : 3200) + 100 * Math.sqrt(km);
+    return { route, ...stage, span, tilt, duration };
 }
 
 async function travel(stop) {
-    const legs = stop.legs.map(id => journey.route.get(id)), { tracks } = world, token = traveling = { id: stop.id };
-    const strength = shownAt(stops.indexOf(stop));
-    tracks.show({ ...strength, ...Object.fromEntries([...stop.legs, ...stop.also ?? []].map(id => [id, 0])) });
+    const token = traveling, { trip } = token, { tracks } = world;
+    const shots = trip.legs.flatMap(id => {
+        const route = journey.route.get(id);
+        return route.stages.map(stage => shot(route, stage));
+    });
+    const first = shots[0];
+    const strength = shownAt(at.index);
+    for (const id of [...stop.legs ?? [], ...stop.also?.legs ?? []]) strength[id] = 0;
+    tracks.show(strength);
     const point = v => { const [lon, lat] = lonLat(v); return { lon, lat }; };
-    const tilt = legTilt;
-    say(legs[0], 0);
+    say(first.route, 0, first.mode);
     const ok = () => traveling === token;
-    if (!await view.fly({ ...point(legs[0].points[0]), span: legSpan(legs[0]), tilt: tilt(legs[0]) }) || !ok()) return ok() && arrive(stop);
-    for (const [i, r] of legs.entries()) {
+    if (!await view.fly({ ...point(first.route.points[0]), span: first.span, tilt: first.tilt }) || !ok()) return ok() && arrive(stop);
+    for (const [i, stage] of shots.entries()) {
+        const { route: r, start, end, mode, span, tilt, duration } = stage;
         tracks.tracks.get(r.id).shown = 1;
-        const total = r.km.at(-1), from = { ...view.now }, next = legs[i + 1], to = next ? { span: Math.sqrt(legSpan(r) * legSpan(next)), tilt: (tilt(r) + tilt(next)) / 2 } : { span: legSpan(r), tilt: tilt(r) };
-        for (const li of document.querySelectorAll('.legs li')) {
-            li.classList.toggle('now', li.dataset.route === r.id);
-            if (li.dataset.route === r.id) li.scrollIntoView({ block: 'nearest' });
+        const from = { ...view.now }, next = shots[i + 1] ?? stage;
+        const outSpan = Math.sqrt(span * next.span), outTilt = (tilt + next.tilt) / 2;
+        if (start === 0) {
+            token.year = yearOf(r.end);
+            world.ground.year(token.year);
+            strip.mark(token.year, r.people);
+            for (const li of document.querySelectorAll('.legs li')) {
+                li.classList.toggle('now', li.dataset.route === r.id);
+                if (li.dataset.route === r.id) li.scrollIntoView({ block: 'nearest' });
+            }
         }
-        const done = await view.play(legTime(r), t => {
-            const km = mix(t, ease(t), .8) * total, here = along(r.points, r.km, km);
+        const done = await view.play(duration, t => {
+            const km = mix(start, end, mix(t, ease(t), .58));
             tracks.reach(r.id, km);
-            tracks.travel(r, km);
-            const s = smooth(0, .35, t), e = smooth(.6, 1, t);
-            view.set({ ...point(here.point), span: Math.exp(mix(mix(Math.log(from.span), Math.log(legSpan(r)), s), Math.log(to.span), e)), tilt: mix(mix(from.tilt, tilt(r), s), to.tilt, e) });
-            say(r, km);
+            tracks.travel(r, km, mode);
+            const s = smooth(0, .4, t), e = smooth(.6, 1, t);
+            view.set({
+                ...point(tracks.now.point),
+                span: Math.exp(mix(mix(Math.log(from.span), Math.log(span), s), Math.log(outSpan), e)),
+                tilt: mix(mix(from.tilt, tilt, s), outTilt, e),
+            });
+            say(r, km, mode);
         });
         if (!done || !ok()) return ok() && arrive(stop);
-        tracks.reach(r.id, Infinity);
     }
     arrive(stop, true);
 }
@@ -154,6 +174,8 @@ async function travel(stop) {
 /** Everything is drawn and the page opens. After a trip the camera glides on; a visitor who took hold of the globe keeps it. */
 function arrive(stop, glide = false) {
     traveling = null;
+    world.ground.year(year);
+    strip.mark(year, [stop.handoff?.from, stop.person].filter(Boolean));
     world.tracks.travel(null);
     world.tracks.show(shownAt(stops.indexOf(stop)));
     $('chip').hidden = true;
@@ -162,14 +184,17 @@ function arrive(stop, glide = false) {
     redraw();
 }
 
-function say(route, km) {
+function say(route, km, mode) {
     const chip = $('chip'), parts = [CERTAINTY[route.certainty].word, route.title];
-    if (route.mode === 'ship' && route.start?.length === 10) {
+    if (mode === 'ship') {
         const date = dateAt(route, km), sailed = '1878-03-31';
         parts.push(dayName(date) + (route.id.startsWith('mosel') ? `, day ${daysBetween(sailed, date) + 1}` : ''));
         const ice = route.via?.find(v => v.name.startsWith('Iceberg'));
         if (ice && Math.abs(km - route.km[route.at[ice.at]]) < 260) parts.push('a large iceberg at 42°44′ N, 49°47′ W');
-    } else parts.push(...stationsNear(route, km));
+    } else {
+        parts[1] = MODES[mode];
+        parts.push(...stationsNear(route, km));
+    }
     const text = parts.join(' · ');
     if (chip.dataset.text !== text) {
         chip.dataset.text = text;
@@ -179,7 +204,7 @@ function say(route, km) {
     chip.hidden = false;
 }
 const stationsNear = (route, km) => {
-    const v = route.via?.findLast(v => route.km[route.at[v.at]] <= km + 2);
+    const v = route.via?.findLast(v => route.km[route.at[v.at]] <= km);
     return v && route.certainty !== 'unknown' ? [v.name] : [];
 };
 
@@ -187,8 +212,8 @@ const stationsNear = (route, km) => {
 function shownAt(index) {
     const s = {};
     stops.slice(0, index).forEach(p => [...p.legs ?? []].forEach(id => { s[id] = .5; }));
-    const { legs = [], also = [] } = stops[index];
-    for (const id of also) s[id] = .8;
+    const { legs = [], also } = stops[index];
+    for (const id of also?.legs ?? []) s[id] = .8;
     for (const id of legs) s[id] = 1;
     return s;
 }
@@ -196,7 +221,10 @@ function strengths() {
     const all = value => Object.fromEntries(journey.routes.map(r => [r.id, value(r)]));
     if (at.mode === 'journey') return shownAt(at.index);
     if (at.mode === 'people' && at.id) return all(r => r.people.includes(at.id) ? 1 : 0);
-    if (at.mode === 'places' && at.id) return all(r => r.from === at.id || r.to === at.id || (r.via && r.line.some(p => distance(p, journey.place.get(at.id).at) < 3)) ? 1 : .22);
+    if (at.mode === 'places' && at.id) {
+        const ends = journey.routesAt(at.id), location = journey.place.get(at.id).at;
+        return all(r => ends.includes(r) || (r.via && r.line.some(p => distance(p, location) < 3)) ? 1 : .22);
+    }
     if (at.mode === 'years') { const now = new Set(journey.routesIn(year)); return all(r => now.has(r) ? 1 : yearOf(r.end) < year ? .35 : 0); }
     return all(r => r.alternative ? .4 : .9);
 }
@@ -222,13 +250,12 @@ function target() {
 const actions = {
     start: () => go({ mode: 'journey', index: 0 }),
     onPerson: id => go({ mode: 'people', id }), onPlace: id => go({ mode: 'places', id }),
-    open: f => enlarge(f), get replay() { return world?.ground ? replay : null; },
+    open: f => enlarge(f), replay: trip => { traveling = { trip }; page(); travel(stops[at.index]); },
 };
-const replay = () => { traveling = { id: stops[at.index].id }; page(); travel(stops[at.index]); };
 const skip = () => { view.stop(); view.fly(viewOf(stops[at.index]), { instant: calm.matches }); };
 function content({ mode, id, index }) {
     return mode === 'intro' ? pages.intro(journey, actions)
-        : mode === 'journey' ? traveling ? pages.under(journey, stops[index]) : pages.stop(journey, stops[index], actions)
+        : mode === 'journey' ? traveling ? pages.under(journey, stops[index], traveling.trip) : pages.stop(journey, stops[index], actions)
         : mode === 'people' ? id ? pages.person(journey, journey.person.get(id), { ...actions, all: () => go({ mode }) }) : pages.people(journey, actions.onPerson)
         : mode === 'places' ? id ? pages.place(journey, journey.place.get(id), { ...actions, all: () => go({ mode }) }) : pages.places(journey, actions.onPlace)
         : pages.years(journey, year, actions);
@@ -278,7 +305,7 @@ function go(next, { quiet = false } = {}) {
     if (at.mode === 'map') $('map-year').textContent = year;
     // Play the trip when a visitor moves on to the next stop, not when they jump into the middle
     const trip = world?.ground && stop?.legs && !calm.matches && !quiet && before.mode === 'journey' && at.index === before.index + 1;
-    if (trip) traveling = { id: stop.id };
+    if (trip) traveling = { trip: stop };
     page();
     world?.ground?.year(year);
     strip.mark(year, stop ? [stop.handoff?.from, stop.person].filter(Boolean) : at.mode === 'people' && at.id ? [at.id] : []);
@@ -379,8 +406,9 @@ window.globe = {
         const r = journey.route.get(id), km = r.km.at(-1) * t, [lon, lat] = lonLat(along(r.points, r.km, km).point);
         world.tracks.show({ [id]: 1 });
         world.tracks.reach(id, km);
-        world.tracks.travel(r, km);
-        view.set({ lon, lat, span: legSpan(r), tilt: legTilt(r) });
+        const { mode, span, tilt } = shot(r, r.stages.findLast(s => s.start <= km));
+        world.tracks.travel(r, km, mode);
+        view.set({ lon, lat, span, tilt });
         redraw();
     },
 };

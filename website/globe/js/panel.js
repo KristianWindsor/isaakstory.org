@@ -1,6 +1,6 @@
 // The pages beside the globe. Each returns a list of elements.
 import { address, linked } from '/history/links.js';
-import { CERTAINTY, dates } from './journey.js';
+import { CERTAINTY, MODES, dates } from './journey.js';
 import { face } from './labels.js';
 
 /** The encyclopedia's published articles. A link to any other article is left out, or left as plain words. */
@@ -69,14 +69,18 @@ export function intro(journey, { start }) {
         h('p', {}, 'The journey follows six generations in fourteen stops, from Andreas or Johann Michel Isaak to Allegra McBirney, who grew up above a store in Eureka, South Dakota.'),
         h('h3', {}, 'How to read the routes'),
         h('dl', { className: 'legend' }, Object.entries(CERTAINTY).flatMap(([k, c]) => [h('dt', { className: k }, c.word), h('dd', {}, c.text)])),
+        h('p', { className: 'measure' }, 'The travelers illustrate the journey. Where the route is uncertain, the people and vehicles show how others traveled at the time. Open “How we know the way” at a stop to see the evidence.'),
     ];
 }
 
 export function stop(journey, s, { open, replay }) {
-    const routes = [...s.legs ?? [], ...s.also ?? []].map(id => journey.route.get(id));
+    const routes = [...s.legs ?? [], ...s.also?.legs ?? []].map(id => journey.route.get(id));
     return [
         h('p', { className: 'when' }, `${s.when} · ${journey.place.get(s.place).name}`),
         h('h2', {}, s.title),
+        routes.length > 0 && replay && h('div', { className: 'trips' },
+            s.legs && h('button', { type: 'button', className: 'replay', onclick: () => replay(s) }, 'Replay the trip'),
+            s.also && h('button', { type: 'button', onclick: () => replay(s.also) }, s.also.title)),
         s.handoff && handoff(journey, s.handoff),
         s.figures?.length && figure(journey.figures[s.figures[0]], open),
         h('p', {}, rich(s.text)),
@@ -86,16 +90,19 @@ export function stop(journey, s, { open, replay }) {
         links(s.links),
         way(routes, false),
         h('details', { className: 'records' }, h('summary', {}, 'Records'), h('ul', { className: 'sources' }, s.records.map(r => h('li', {}, rich(r))))),
-        s.legs && replay && h('button', { type: 'button', className: 'plain replay', onclick: replay }, 'Replay the trip'),
     ].filter(Boolean);
 }
 
 /** What the panel says while the traveler is under way */
-export function under(journey, s) {
+export function under(journey, stop, trip) {
     return [
-        h('p', { className: 'when' }, s.when),
-        h('h2', {}, s.title),
-        h('ol', { className: 'legs' }, s.legs.map(id => { const r = journey.route.get(id); return h('li', { 'data-route': id }, badge(r.certainty), r.title); })),
+        h('p', { className: 'when' }, trip.when ?? stop.when),
+        h('h2', {}, trip.title),
+        h('ol', { className: 'legs' }, trip.legs.map(id => {
+            const r = journey.route.get(id);
+            return h('li', { 'data-route': id }, badge(r.certainty), h('span', {}, r.title,
+                h('small', {}, r.stages.map(s => MODES[s.mode]).join(' → '))));
+        })),
     ];
 }
 

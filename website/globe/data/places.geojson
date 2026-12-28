@@ -144,6 +144,7 @@
       "id": "newyork",
       "properties": {
         "name": "New York",
+        "terminals": ["hoboken"],
         "today": "United States",
         "region": "Across Europe and the Atlantic",
         "article": "isaak-crossing-1878",
