@@ -38,10 +38,10 @@ The federal private school survey counted 988 students in grades six through twe
 
 ## References
 
-[^haugen]: The King’s Academy, [“Chris Haugen Retires from The King’s Academy After 21 Years of Service,”](https://www.tka.org/uploaded/About_Us/Documents/Press_Releases/Chris_Haugen_Press_Release_v._2.pdf#page=1) undated, p. 1, opening service summary and paragraph beginning “Mr. Haugen describes.”
-[^cabot]: The King’s Academy, [“The King’s Academy Names Theater in Honor of Cabot Family,”](https://www.tka.org/uploaded/About_Us/Documents/Press_Releases/Cabot_Theater_Naming_Press_Release_FINALv.2.pdf#page=1) February 16, 2018, p. 1, “In the fall of 1992.”
 [^schools]: The King’s Academy, [“TKA History,”](https://www.tka.org/about/what-we-stand-for/tka-history) founding account and timeline, 1991–2020.
 [^lease]: The King’s Academy, [“The King’s Academy and Fremont Union High School District Sign 25 Year Lease,”](https://www.tka.org/uploaded/About_Us/Documents/25_Year_Lease.pdf#page=1) January 13, 2010.
+[^haugen]: The King’s Academy, [“Chris Haugen Retires from The King’s Academy After 21 Years of Service,”](https://www.tka.org/uploaded/About_Us/Documents/Press_Releases/Chris_Haugen_Press_Release_v._2.pdf#page=1) undated, p. 1, opening service summary and paragraph beginning “Mr. Haugen describes.”
+[^cabot]: The King’s Academy, [“The King’s Academy Names Theater in Honor of Cabot Family,”](https://www.tka.org/uploaded/About_Us/Documents/Press_Releases/Cabot_Theater_Naming_Press_Release_FINALv.2.pdf#page=1) February 16, 2018, p. 1, “In the fall of 1992.”
 [^district]: Fremont Union High School District, [“District History,”](https://www.fuhsd.org/about-us/who-we-are/district-history) Sunnyvale High School.
 [^ncesacademy]: National Center for Education Statistics, [The King’s Academy](https://nces.ed.gov/surveys/pss/privateschoolsearch/school_detail.asp?ID=A9300097), *Private School Universe Survey*, 2023–24, ID A9300097.
 [^primary]: The King’s Academy, [“The King’s Academy Announces the Launch of TKA Elementary,”](https://www.tka.org/about/communications/board-default-page/~board/news/post/the-kings-academy-announces-the-launch-of-tka-elementary) August 30, 2024, [school profile](https://www.tka.org/about) and [“TKA Launches New Elementary School,”](https://www.niche.com/k12/the-kings-academy-sunnyvale-ca/) *Niche*, second year of the program.
