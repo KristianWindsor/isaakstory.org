@@ -23,8 +23,8 @@ if (str_starts_with($uri, '/eureka/archive/')) {
 }
 
 // Compress interactive data and JavaScript on the PHP server.
-if (preg_match('~^/(?:eureka|borders|family-tree)/(?:data|vendor|js)/[a-z0-9.-]+\.(js|json)$~D', $uri, $asset) && is_file(__DIR__ . $uri)) {
-    header('Content-Type: ' . ($asset[1] === 'js' ? 'text/javascript' : 'application/json'));
+if (preg_match('~^/(?:eureka|borders|family-tree|globe)/(?:data|vendor|js)/[a-z0-9.-]+\.(js|json|geojson)$~D', $uri, $asset) && is_file(__DIR__ . $uri)) {
+    header('Content-Type: ' . (['js' => 'text/javascript', 'json' => 'application/json', 'geojson' => 'application/geo+json'][$asset[1]]));
     header('Vary: Accept-Encoding');
     if (function_exists('ob_gzhandler')) {
         ob_start('ob_gzhandler');
@@ -63,11 +63,11 @@ if ($uri === '/novel' || $uri === '/history') {
 }
 
 // Interactive pages have their own full-screen layout.
-if ($uri === '/eureka' || $uri === '/borders' || $uri === '/family-tree') {
+if ($uri === '/eureka' || $uri === '/borders' || $uri === '/family-tree' || $uri === '/globe') {
     header("Location: $uri/", true, 301);
     exit;
 }
-if ($uri === '/eureka/' || $uri === '/borders/' || $uri === '/family-tree/') {
+if ($uri === '/eureka/' || $uri === '/borders/' || $uri === '/family-tree/' || $uri === '/globe/') {
     readfile(__DIR__ . $uri . 'index.html');
     exit;
 }
@@ -290,6 +290,15 @@ if ($contentFile !== null) {
                 <p>I rebuilt my grandmother’s hometown from fire insurance maps and old
                     photographs. Explore it from 1893 to 1921 and again in 2026, and stand
                     where a photographer stood outside the family store.</p>
+            </div>
+        </section>
+        <section class="entry">
+            <img src="/home/globe.webp" width="960" height="720" loading="lazy"
+                 alt="A steamship on a globe, heading west into the Atlantic. A red line marks her way from Bremerhaven past Southampton.">
+            <div>
+                <h2><a href="/globe/">From Prussia to Dakota</a></h2>
+                <p>Follow the family’s journey on a 3D globe. Cross the Atlantic with them
+                    aboard the <em>Mosel</em> in 1878, and see at each stop why they moved on.</p>
             </div>
         </section>
         <section class="entry">

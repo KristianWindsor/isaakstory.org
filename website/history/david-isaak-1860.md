@@ -11,7 +11,7 @@ facts:
 ---
 # David Isaak
 
-David Isaak (1860–1917) was a storekeeper in [Eureka, South Dakota](eureka-south-dakota.md). Born in a German colony in Bessarabia, he came to Dakota Territory with his parents at seventeen. Farming was too hard on his health, and in 1890 he opened [Mewing & Isaak Hardware](mewing-isaak-hardware.md) with [Charles Mewing](charles-mewing.md). He ran the store for the rest of his life and was an early leader of [Zion Lutheran Church](zion-lutheran-church-eureka.md).
+David Isaak (1860–1917) was a storekeeper in [Eureka, South Dakota](eureka-south-dakota.md). Born in a German colony in Bessarabia, he emigrated with his parents to Dakota Territory in 1878. Farming was too hard on his health, and in 1890 he opened [Mewing & Isaak Hardware](mewing-isaak-hardware.md) with [Charles Mewing](charles-mewing.md). He ran the store for the rest of his life and was an early leader of [Zion Lutheran Church](zion-lutheran-church-eureka.md).
 
 ![A woman with pinned-up hair and a man with a moustache, in side-by-side portraits](../img/photos/hanna-david-isaak.jpg)
 

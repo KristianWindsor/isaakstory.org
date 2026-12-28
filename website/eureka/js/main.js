@@ -34,9 +34,10 @@ function hint(text, duration = 5000) {
 }
 
 async function start() {
-  const [index, townData, terrainData, looks, { places }, { sources }, { views }, { scenes }, stops] = await Promise.all(
-    ['surveys', 'town', 'terrain', 'looks', 'places', 'sources', 'views', 'scenes', 'tour'].map(load));
+  const [index, townData, terrainData, looks, continuity, { places }, { sources }, { views }, { scenes }, stops] = await Promise.all(
+    ['surveys', 'town', 'terrain', 'looks', 'continuity', 'places', 'sources', 'views', 'scenes', 'tour'].map(load));
   townData.looks = looks.buildings;
+  townData.continuity = continuity.buildings;
   townData.scenes = scenes.map(s => ({ ...s, years: views.find(v => v.id === s.view).years }));
   const canvas = $('view'), atlas = new Atlas($('atlas'));
   const camera = new THREE.PerspectiveCamera(45, 1, 1, 90000);
