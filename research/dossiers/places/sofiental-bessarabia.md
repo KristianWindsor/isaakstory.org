@@ -274,7 +274,7 @@ The notes give the editions, access paths and exact passages. Changing pages che
 
 [^crisis]: Egunov, preface pp. 6–7 (PDF 14–15), grain series ending with the 1875 line, p. 7 on relief expenditures and prices, notarial comparison and paragraph beginning “Въ параллель”. Read the image. Its OCR misplaces numbers.
 
-[^memoir]: Gottlieb Isaak, Eureka, 17 March 1914, [autobiography](../../sources/dakota/gottlieb-isaak-1834-1921-autobiography.md), from “I desire to dedicate” through “everything had to be sold”. Also the Wenzels' covering note, the 1904 anniversary and Wenzel's closing explanation. [NDGenWeb](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 2003 edition of Otto Wenzel's 1977 translation of Bruntsch's German typescript.
+[^memoir]: Gottlieb Isaak, Eureka, 17 March 1914, [autobiography](../../sources/dakota/gottlieb-isaak-1834-1921-autobiography.md), from “I desire to dedicate” through “everything had to be sold”. Also the Wenzels' covering note, the 1904 anniversary and Wenzel's closing explanation. [NDGenWeb](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 2003 edition of Otto Wenzel's translation of Bruntsch's German typescript.
 
 [^court]: [Gottlieb's account](../../sources/dakota/gottlieb-isaak-1834-1921-autobiography.md), successive paragraphs “In addition to these troubles”, “Oh, how this gave me”, “Luckily we arrived”, “The debts I had made” and “The favorable exchange rate”. The claim about administrators representing the government is parenthetical.
 

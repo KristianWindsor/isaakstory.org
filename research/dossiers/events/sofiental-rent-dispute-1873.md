@@ -25,7 +25,7 @@ places:
 
 Last researched 2026-12-26.
 
-**The whole case rests on one paragraph.** Gottlieb Isaak wrote it in Eureka on 17 March 1914, when he was seventy-nine. He says the tenants’ contract let them put off the rent after a crop failure, that the contract was “sold to the Crown’s broker,” that he had thirty days, and that the judges at Akkerman told him to “submit the money or leave.” The village borrowed and paid.[^court] It reaches us through his son-in-law Otto Bruntsch’s typed copy and Otto Wenzel’s English of 1977. Wenzel says he paraphrased in places.[^chain]
+**The whole case rests on one paragraph.** Gottlieb Isaak wrote it in Eureka on 17 March 1914, when he was seventy-nine. He says the tenants’ contract let them put off the rent after a crop failure, that the contract was “sold to the Crown’s broker,” that he had thirty days, and that the judges at Akkerman told him to “submit the money or leave.” The village borrowed and paid.[^court] It reaches us through his son-in-law Otto Bruntsch’s typed copy and Otto Wenzel’s English translation. Wenzel says he paraphrased in places.[^chain]
 
 What can be added is the setting. The drought of 1873, the flood of lease cases, the rents, the bench at Akkerman and the law on a sold estate are all documented without him, and they fit. They also bring out something his account doesn’t mention. **Under Russian law a lease bound a new owner of the land.**[^arenda] On his telling, the tenants had the better argument.
 

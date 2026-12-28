@@ -43,7 +43,7 @@ Russian law was on the tenants’ side on one point. A lease remained binding on
 
 Bessarabia had introduced elected justices of the peace in 1869. The justices of a district sat together to hear appeals.[^court]
 
-The only known account of the hearing comes from Gottlieb’s 1914 autobiography. He recalled facing several judges in Akkerman and believed they had agreed on a verdict before he arrived. When he asked what purpose the contract served if the crop failure clause did not apply, he remembered the reply as “So you will know how to behave yourselves, and that settles the matters.” He feared that a further protest would land him in jail.[^memoir]
+The only known account of the hearing comes from Gottlieb’s [1914 autobiography](gottlieb-isaak-autobiography.md). He recalled facing several judges in Akkerman and believed they had agreed on a verdict before he arrived. When he asked what purpose the contract served if the crop failure clause did not apply, he remembered the reply as “So you will know how to behave yourselves, and that settles the matters.” He feared that a further protest would land him in jail.[^memoir]
 
 ## The cost
 
@@ -63,7 +63,7 @@ Most of the tenants who stayed never gained a hold on the land. In 1899 the esta
 
 ## References
 
-[^memoir]: [Autobiography of Gottlieb Isaak](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 1914, translated by Otto Wenzel, 1977. · [Archived copy](../../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)
+[^memoir]: [Autobiography of Gottlieb Isaak](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 1914, translated by Otto Wenzel. · [Archived copy](../../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)
 [^estate]: Amanda Hiller, “Sofiental,” [part 1](https://www.bessarabia.altervista.org/deu/6dt_kolonien/sofiental/1_sofiental.html) (in German), and Old Akkerman, [“Akkerman Landowners from Montenegro,” part 2](https://old-akkerman.livejournal.com/31363.html), 2016 (in Russian). · [English translation](../../research/sources/bessarabia/akkerman-landowner-from-montenegro-en.md) · [Research notes](../../research/dossiers/places/sofiental-bessarabia.md#whose-estate)
 [^hiller]: Amanda Hiller, “Sofiental,” parts [1](https://www.bessarabia.altervista.org/deu/6dt_kolonien/sofiental/1_sofiental.html) and [2](https://www.bessarabia.altervista.org/deu/6dt_kolonien/sofiental/2_sofiental.html) (in German), based on a 1973 book by Berthold Mayer. · [Archived copy](../../research/sources/bessarabia/sofiental-a-daughter-colony-in-bessarabia-de.md)
 [^rents]: Christian Neth, [chronicle of Neu-Posttal](https://www.blackseagr.org/pdfs/konrad/Neu-Postal%20Bessarabia%20-%20Village%20Chronicle.pdf); A. N. Egunov, *Bessarabia Province in 1870–1875*, 1878, [preface, p. 3](https://elib.rgo.ru/bitstream/123456789/218050/1/10000544_Egunov%2c%20Aleksandr%20Nikolaevich%20%281824-1897%29.%20Bessara.pdf#page=11) (in Russian); and Karl Balmer, [“History of Hoffnungsfeld,”](https://www.blackseagr.org/pdfs/konrad/History%20of%20Hoffnungsfeld.pdf) 1935. · [Research notes](../../research/dossiers/events/sofiental-rent-dispute-1873.md#the-lease)

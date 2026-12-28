@@ -32,7 +32,7 @@ places:
 
 # Louise (Schulz) Isaak (1838–1905)
 
-Last researched 2026-12-27.
+Last researched 2026-12-28.
 
 Louise left no letter, no memoir and no quoted sentence. What survives is a trail of parish entries, lists and newspaper lines, most of which name her through a father, a husband or a child. Followed by way of **her own family** instead, they say a good deal. She was the daughter born at Kulm on 25 February 1838 to **Johann Schulz and Christina Winter**, one of at least eleven children.[^birth][^siblings] Between Christmas 1854 and January 1859 she lost a younger sister, very probably an older sister and a brother, and her own second child.[^rosina][^justine][^christoph][^simon] In Bessarabia at least two sisters lived on the next estate.[^souls] In 1878 she crossed the Atlantic with both parents, a brother and very probably three sisters on the same ship.[^mosel]
 
@@ -138,9 +138,9 @@ Twelve births, nine living in 1900.[^census1900] Eleven can be named.
 | 11 May 1862 | Daniel | Sofiental | Living 1921 |
 | 28 Feb 1865 | Solomon | Not indexed | 1941 |
 | About Oct 1866 | Wilhelmine (Sprecher) | Not indexed | 9 Jan 1899 |
-| 9 Feb 1869 | Magdalena (Sailer) | Sofiental | Living 1921 |
+| 9 Feb 1869 | [Magdalena (Sailer)](magdalena-isaak-sailer-1869.md) | Sofiental | 23 Jun 1940[^daughters] |
 | About May 1872 | Emilie (Netzer) | Sofiental | 23 Jun 1914 |
-| 17 May 1876 | Antonia (Bruntsch) | Sofiental | Living 1921 |
+| 17 May 1876 | Antonia (Bruntsch) | Sofiental | 20 Sep 1958[^daughters] |
 | May 1880 | Emanuel | Dakota | Living 1921 |
 | Unknown | A son | Russia | Before 1878 |
 
@@ -292,6 +292,7 @@ These are his words, in translation, nine years after her death. They show how h
 [^wedding-index]: Tarutino marriages, 26 November 1854, 828-14/84, image 41, no. 80, p. 591. [Index](https://blackseagr.org/pdfs/st-petes/tarutino-marr-185x.pdf#page=10). See [when did they marry](gottlieb-isaak-1834.md#when-did-they-marry).
 [^wedding-custom]: *Heimatbuch der Gemeinde Kulm*, [“The Wedding”](../../sources/bessarabia/kulm-community-homeland-book.md#the-wedding), first paragraph.
 [^children-kulm]: [Kulm births](../../sources/bessarabia/kulm-parish-records-1824-1885.md#births), children of Gottlieb Isaak and Louise Schulz, for David, 17 April 1860. Regina, Simon and Jacob are in R. Drefs, [*Bessarabian Village Birth Records, 185x*](https://www.odessa3.org/collections/stpete/bess/link/bes185xb.txt), films 1884101, item 1, p. 318, no. 11; 1884103, item 2, p. 394, no. 48; and 1884093, item 2, p. 78, no. 72.
+[^daughters]: [Utah certificate 1001](https://axaemarchives.utah.gov/indexes/data/81448/2260354/2260354_0000611.jpg), Magdalina Sailer, 1940, fields 12–15 and 20. [Extract](../../sources/dakota/magdalina-sailer-1940-death-certificate.md). GRHS [obituary index B](https://www.grhs.org/Documents/Uploads/obit_b_1_may_2024.pdf#page=1252), Antonia (Isaak) Bruntsch, checked 28 December 2026. See [Gottlieb’s children](gottlieb-isaak-1834.md#how-many-children) for the two birth dates reported for Antonia.
 [^children-sofiental]: [Sofiental births](../../sources/bessarabia/sofiental-births-deaths-1862-1885.md#births), Daniel, Magdalena and Antonia Isaak.
 [^posttal-place]: Christian Neth, [Neu-Posttal chronicle](../../sources/bessarabia/neu-posttal-village-chronicle.md), opening section. The distance is computed between the coordinates 46.033, 30.117 linked in [Hiller’s history](../../sources/bessarabia/sofiental-a-daughter-colony-in-bessarabia-de.md) and Sofiivka at 46.0505, 30.2904.
 [^founders]: Same chronicle, list of founders, nos. 1, 2 and 39.
