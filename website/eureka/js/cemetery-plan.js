@@ -3,7 +3,15 @@
 // Distances within Zion start on 10th Street, opposite the middle drive.
 export const X = -910, Z = 4576, SOUTH = 5300;
 export const at = (west, south) => [X - west, Z + south];
-export const family = at(223, 252);
+// The directory identifies lots. The positions within them are estimates
+// from the August 2026 views looking west toward the tree line.
+export const family = at(196, 271);
+export const david = at(187, 263), walter = at(196, 254);
+export const rose = at(179, 259), richards = at(179, 253);
+export const couple = at(170, 260);
+export const stump = at(211, 216), pole = at(205, 201);
+export const firstAcre = [X - 310, Z + 30, 165, 264];
+const turning = at(122, 260);
 
 // The southbound driver has to pick up the other half of 10th at K Avenue.
 export function directions({ x, z, yaw }) {
@@ -17,9 +25,8 @@ export function directions({ x, z, yaw }) {
 export function cemetery(year) {
   if (year < 1894) return null;
   const modern = year === 2026;
-  // In the earlier years allow one acre (10 by 16 plots of a square rod),
-  // provisionally on the south side of the drive. Leave room to turn at the end.
-  const lawn = modern ? [X - 407, Z - 260, 390, 615] : [X - 306, Z + 10, 264, 165];
+  // Ten by sixteen square rods, placed to include the early Block 2 burials.
+  const lawn = modern ? [X - 407, Z - 260, 390, 615] : firstAcre;
   const approach = modern ? [[-905.5, 2600], at(0, -600), at(0, 1576)]
     : [...(year < 1913 ? [[-732, 1040], [-732, 1254]] : []), [-895, 1254], [-905.5, 2600], at(0, -600), at(0, 0)];
   const drive = (...points) => points.map(([w, s]) => at(w, s));
@@ -27,7 +34,7 @@ export function cemetery(year) {
     drive([0, 0], [115, 3], [365, 0]),
     drive([0, -232], [320, -224], [337, -221], [352, -212], [362, -196], [365, -179],
       [365, 295], [362, 309], [353, 319], [338, 325], [0, 340]),
-  ] : [drive([0, 0], [325, 0])];
+  ] : [[...drive([0, 0], [100, 0], [116, 6], [122, 22]), turning]];
   return { lawn, roads: [
     { name: modern ? '10th Street' : 'Cemetery road', width: modern ? 22 : 16, lines: [approach], since: 1898 },
     { name: 'Zion Lutheran Cemetery', width: 13, lines, since: 1898 },
@@ -36,8 +43,8 @@ export function cemetery(year) {
 
 export function cemeteryView(year) {
   const modern = year === 2026;
-  return { x: X - 180, z: Z + (modern ? 48 : 75), dist: modern ? 795 : 420, mapSize: modern ? 900 : 510, yaw: 1.08, pitch: .61,
-    stand: [X + 17, Z, Math.PI / 2, modern ? .1 : 0] };
+  return { x: X - (modern ? 180 : 207), z: Z + (modern ? 48 : 153), dist: modern ? 795 : 476, mapSize: modern ? 900 : 510, yaw: 1.08, pitch: .61,
+    stand: modern ? [X + 17, Z, Math.PI / 2, .1] : [...turning, 1.12, -.06] };
 }
 
 // Give the country road its own narrow strip of the ground mask. Extending
@@ -78,7 +85,7 @@ export function paintStrip(year, scale = 1) {
       stroke(24, '#ce3800');
     }
   } else {
-    g.beginPath(); g.arc(...at(325, 0), 21, 0, Math.PI * 2); g.fillStyle = '#a44000'; g.fill();
+    g.beginPath(); g.arc(...turning, 21, 0, Math.PI * 2); g.fillStyle = '#a44000'; g.fill();
   }
   traceRoads(g, plan.roads.slice().reverse(), width => {
     if (width === 22) {

@@ -2,7 +2,7 @@
 // markers in the 2022 aerial, not a register of graves.
 import { Cuts, LAYER as L, Wall, rgb, seeded, shade } from './kit.js';
 import { post } from './things.js';
-import { at, family, X, Z } from './cemetery-plan.js';
+import { at, couple, david, family, firstAcre, pole, richards, rose, stump, walter, X, Z } from './cemetery-plan.js';
 
 const iron = rgb(0x22262a), marble = rgb(0xe5e2d6);
 const rectangle = (x, z, d, w) => [[x - d / 2, z - w / 2], [x + d / 2, z - w / 2], [x + d / 2, z + w / 2], [x - d / 2, z + w / 2]];
@@ -11,15 +11,21 @@ export function evergreens() {
   const trees = [], rnd = seeded('Zion spruces');
   function row(w, s, dw, ds, count) {
     for (let i = 0; i < count; i++) {
-      const h = rnd.range(26, 44);
+      const h = rnd.range(30, 48);
       trees.push([...at(w + i * dw + rnd.range(-2, 2), s + i * ds + rnd.range(-2, 2)), h, rnd.range(8, 12), 1]);
     }
   }
-  row(390, -225, 0, 19, 13);
-  row(390, 46, 0, 19, 17);
+  row(390, -225, 0, 19, 12);
+  row(390, 43, 0, 21, 7);
+  // Looking west from the family monument, two pines on the left,
+  // a gap between trunks and three more pines before the spruces.
+  for (const [s, h, r] of [[288, 54, 14], [268, 47, 12], [232, 46, 14], [212, 53, 15], [192, 59, 17]]) {
+    trees.push([...at(390 + rnd.range(-3, 3), s), h, r, 'pine']);
+  }
+  row(390, 314, 0, 18, 2);
   row(397, -245, -20, 0, 10);
   row(400, 340, -17, 0, 8);
-  for (const [w, s, h, r] of [[202, 215, 43, 14], [211, 207, 37, 10], [52, 210, 42, 11], [42, 215, 33, 10]]) {
+  for (const [w, s, h, r] of [[52, 210, 42, 11], [42, 215, 33, 10]]) {
     trees.push([...at(w, s), h, r, 1]);
   }
   for (let i = 0; i < 6; i++) trees.push([...at(-55, 240 + i * 19), rnd.range(6, 10), 5]);
@@ -79,8 +85,8 @@ function gateway(m, cuts, ground, signs) {
   }
   // Only the two uprights touch the drive. Keep the opening clear for a car.
   cuts.take({ x, z: Z, dx: 1, dz: 0, half: 1.6, width: 10, tall, feet, boxes, mass: .32 });
-  for (const [west, s] of [[25, -17], [25, 17], [40, 19]]) {
-    const [a, b] = at(west, s), foot = ground(a, b);
+  for (const [a, b] of [at(25, -17), at(25, 17), pole]) {
+    const foot = ground(a, b);
     m.cylinder(a, b, foot - .4, foot + 21, .14, .08, 8, L.paint, marble);
     m.cylinder(a, b, foot + 21, foot + 21.25, .17, .1, 8, L.paint, rgb(0xb08e55));
     cuts.take(post(a, b, .15, 21, .08));
@@ -97,14 +103,56 @@ function gateway(m, cuts, ground, signs) {
   cuts.take(post(a, b, 1.5, 2.9, .4));
 }
 
-function shed(m, cuts, ground) {
-  const [x, z] = at(85, 210), y = ground(x, z);
-  m.prism(rectangle(x, z, 13, 9), y - .8, y + 8, L.clapboard, marble, { ao0: .64 });
-  m.prism(rectangle(x, z, 14, 10), y + 8, y + 8.4, L.tin, rgb(0xc7c7bf));
-  const door = new Wall([x - 6.5, z - 4.5], [x + 6.5, z - 4.5]);
-  door.block(m, 2, 5, y, y + 7, .14, L.paint, rgb(0xacaeaa));
-  door.block(m, 8, 11, y + 4, y + 6, .12, L.window, rgb(0x506267));
-  cuts.take({ x, z, dx: 1, dz: 0, half: 6.5, width: 4.5, tall: 8.4, mass: .5 });
+function grounds(m, cuts, ground, signs) {
+  // Directory on the north shoulder. Show the ruled columns and headings
+  // without inventing names in the rows.
+  const [x, z] = at(66, -13), y = ground(x, z), steel = rgb(0x888e88);
+  for (const dx of [-1.85, 1.85]) m.beam([x + dx, y - .5, z], [x + dx, y + 5.6, z], .2, L.paint, steel);
+  m.prism(rectangle(x, z, 4, .5), y + 1.6, y + 5.6, L.paint, steel);
+  m.prism(rectangle(x, z, 4.4, .84), y + 5.6, y + 5.74, L.paint, rgb(0x585f5b));
+  const board = new Wall([x + 2, z + .25], [x - 2, z + .25]);
+  const sheet = artwork(signs, 'directory', 210, 300, (g, w, h) => {
+    const edges = [0, 14, 60, 110, 145, 180, 196, w], print = seeded('directory');
+    const headings = ['Vet', 'Last Name', 'First Name', 'DOB', 'DOD', 'Block', 'Lot'];
+    g.fillStyle = '#eeeeda'; g.fillRect(0, 0, w, h);
+    g.strokeStyle = '#868678'; g.lineWidth = .9;
+    for (let i = 0; i < headings.length; i++) {
+      const start = edges[i], span = edges[i + 1] - start;
+      g.strokeRect(start, 0, span, h);
+      signs.words(g, headings[i], start + span / 2, 5, span - 2, 7, '#23221e');
+      for (let j = 1; j < 30; j++) {
+        g.strokeRect(start, j * 10, span, 10);
+        if (i === 0 || print() < .1) continue;
+        g.fillStyle = '#676657';
+        g.fillRect(start + 3, j * 10 + 3, (span - 6) * print.range(.4, 1), 3);
+      }
+    }
+  });
+  for (const u of [.15, 1.4, 2.65]) for (const v of [1.8, 3.65]) {
+    signs.put(m, board, u, u + 1.2, y + v, y + v + 1.78, .015, sheet);
+  }
+  cuts.take({ x, z, dx: 1, dz: 0, half: 2, width: .3, tall: 5.74, mass: .12 });
+
+  // The ground photographs show a cut stump in the open space where
+  // the 2022 aerial still shows a pair of trees.
+  const [a, b] = stump, foot = ground(a, b);
+  m.cylinder(a, b, foot - .4, foot + .71, 1.27, 1.08, 15, L.weathered, rgb(0x645345));
+  for (const [i, color] of [0xc7ad84, 0xc2a279, 0xcfb58f, 0xbb9778].entries()) {
+    const r = .99 - i * .21;
+    m.cylinder(a, b, foot + .71, foot + .72 + i * .008, r, r, 15, L.plank, rgb(color));
+  }
+  cuts.take(post(a, b, 1.1, .75, .2));
+
+  const west = X - 406;
+  for (let i = 0; i < 40; i++) {
+    const start = Z - 255 + 15 * i, end = start + 15;
+    const low = ground(west, start), high = ground(west, end);
+    m.beam([west, low - .5, start], [west, low + 4, start], .18, L.weathered, rgb(0x75664f));
+    for (const h of [.9, 1.8, 2.7, 3.6]) {
+      m.beam([west, low + h, start], [west, high + h, end], .035, L.paint, iron);
+    }
+    cuts.take({ x: west, z: start + 7.5, dx: 0, dz: 1, half: 7.5, width: .1, tall: 4, mass: .07 });
+  }
 }
 
 /** A stone's face looks east. The small shoulders and the crown follow a
@@ -131,11 +179,104 @@ function bouquet(m, x, z, y, rnd) {
   }
 }
 
+/** Metal veterans' medallions on rods in front of three inscriptions. */
+function medallion(m, x, z, y, h) {
+  const bronze = rgb(0x493a2f);
+  m.cylinder(x, z, y - .2, y + h, .025, .025, 6, L.paint, iron);
+  for (const side of [1, -1]) {
+    const rim = Array.from({ length: 36 }, (_, i) => {
+      const theta = i * Math.PI / 18, r = i % 2 ? .26 : .3;
+      return [x + .025 * side, y + h + r * Math.cos(theta), z + side * r * Math.sin(theta)];
+    });
+    m.face(rim, rim.map(([, v, w]) => [v, w]), L.paint, bronze);
+    for (let i = 0; i < 5; i++) {
+      const point = k => [x + .03 * side, y + h + .19 * Math.cos(k * Math.PI / 2.5), z + side * .19 * Math.sin(k * Math.PI / 2.5)];
+      m.beam(point(i), point(i + 2), .026, L.paint, rgb(0x88704b));
+    }
+  }
+}
+
+function familyPlot(m, cuts, ground, signs) {
+  // The flat stones and the two smaller uprights share the sign canvas
+  // with the town. Take the words from the stones, not the directory.
+  function panel(key, lines, width, height, color = '#c0b2a6') {
+    return artwork(signs, key, width, height, (g, w, h) => {
+      g.fillStyle = color; g.fillRect(0, 0, w, h);
+      g.strokeStyle = '#574b45'; g.lineWidth = 2; g.strokeRect(3, 3, w - 6, h - 6);
+      const dy = (h - 12) / lines.length;
+      lines.forEach((line, i) => signs.words(g, line, w / 2, 6 + (i + .5) * dy, w - 16, dy * .93, '#271f20', { face: 'Georgia, serif', weight: 500 }));
+    });
+  }
+  function flat([x, z], key, w, lines) {
+    const y = ground(x, z), h = 1.24;
+    m.prism(rectangle(x, z, h + .28, w + .28), y - .38, y + .09, L.concrete, marble);
+    m.prism(rectangle(x, z, h, w), y + .09, y + .18, L.concrete, rgb(0x835e57));
+    const uv = panel(key, lines, Math.round(90 * w), 110, '#c7ada3');
+    const [nw, ne, se, sw] = rectangle(x, z, h - .08, w - .08);
+    if (uv) m.face([se, ne, nw, sw].map(([a, b]) => [a, y + .19, b]), signs.corners(uv), 16, [1, 1, 1]);
+    cuts.skip();
+  }
+  flat(david, 'david', 2, ['FATHER', 'DAVID', '1860 — 1917']);
+  flat(couple, 'marie-solomon', 4, ['ISAAK', 'MARIE       SOLOMON', '1869–1952    1865–1941']);
+  flat(at(170, 256.5), 'theo', 2, ['1906', 'THEO. ISAAK', '1943']);
+  flat(at(170, 253), 'henry', 2.1, ['DR. R. HENRY', 'ISAAK', '1892 — 1957']);
+  // More low stones are visible beside David's. The names aren't legible.
+  for (const south of [258, 268, 275, 280]) {
+    const [x, z] = at(187, south), y = ground(x, z);
+    m.prism(rectangle(x, z, 1, 1.84), y - .3, y + .08, L.concrete, rgb(0x988d80));
+    cuts.skip();
+  }
+
+  for (const [x, z] of [rose, richards]) {
+    const y = ground(x, z), granite = rgb(0x845f60);
+    m.prism(rectangle(x, z, 1.75, 4.5), y - .3, y + .12, L.concrete, marble);
+    m.prism(rectangle(x, z, 1.4, 4.1), y + .12, y + .56, L.concrete, granite);
+    const face = tablet(m, x, z, y + .56, 3.22, 2, .58, granite, .16);
+    signs.put(m, face, .8, 2.42, y + 1.76, y + 2.14, .015, panel('surname', ['ISAAK'], 160, 46));
+    if (z === rose[1]) {
+      const flowers = artwork(signs, 'roses', 64, 94, g => {
+        g.strokeStyle = '#ded3c4'; g.lineWidth = 3;
+        for (const [cx, cy] of [[19, 47], [42, 24]]) {
+          for (let i = 0; i < 6; i++) {
+            g.beginPath(); g.arc(cx + 9 * Math.cos(i * Math.PI / 3), cy + 9 * Math.sin(i * Math.PI / 3), 7, 0, Math.PI * 2); g.stroke();
+          }
+          g.beginPath(); g.moveTo(cx, cy + 15); g.quadraticCurveTo(8, 88, 37, 84); g.stroke();
+        }
+      });
+      signs.put(m, face, .08, .67, y + 1.6, y + 2.39, .015, flowers);
+      if (flowers) signs.put(m, face, 2.55, 3.14, y + 1.6, y + 2.39, .015, [flowers[2], flowers[1], flowers[0], flowers[3]]);
+    } else {
+      signs.put(m, face, .99, 2.23, y + 1.48, y + 1.7, .015, panel('memory', ['IN LOVING MEMORY'], 150, 32));
+      signs.put(m, face, .13, 1.54, y + .69, y + 1.43, .015, panel('hank', ['FATHER', 'RICHARD H.', '(HANK)', '1892 — 1957'], 168, 96));
+      signs.put(m, face, 1.68, 3.09, y + .69, y + 1.43, .015, panel('deacon', ['SON', 'RICHARD S.', '(DEACON)', '1927 — 2004'], 168, 96));
+      medallion(m, x + .95, z + 1.75, y, 2.04);
+      medallion(m, x + .95, z - 1.75, y, 1.26);
+    }
+    cuts.take({ x, z, dx: 1, dz: 0, half: .9, width: 2.25, tall: 2.56, mass: .23 });
+  }
+
+  const [x, z] = walter, y = ground(x, z);
+  m.prism(rectangle(x, z, .9, 1.6), y - .34, y + .09, L.concrete, marble);
+  const face = tablet(m, x, z, y + .09, 1.12, 2.65, .36, marble, .18);
+  const uv = artwork(signs, 'walter', 140, 220, g => {
+    const rnd = seeded('lichen');
+    for (let i = 0; i < 1150; i++) {
+      g.fillStyle = rnd() < .45 ? '#59483280' : '#4c49445e';
+      g.fillRect(rnd() * 140, rnd() ** 2 * 220, rnd() * 5, rnd() * 5);
+    }
+    g.fillStyle = '#393636'; g.fillRect(67, 14, 6, 35); g.fillRect(58, 24, 24, 5);
+    ['WALTER', 'ISAAK', 'SOUTH DAKOTA'].forEach((line, i) => signs.words(g, line, 70, 73 + i * 29, 118, i === 2 ? 16 : 24, '#38322c', { face: 'Georgia, serif' }));
+  });
+  signs.put(m, face, 0, face.len, y + .65, y + 2.56, .015, uv);
+  medallion(m, x + .48, z, y, 1.04);
+  cuts.take({ x, z, dx: 1, dz: 0, half: .46, width: .8, tall: 2.74, mass: .16 });
+}
+
 function marker(m, cuts, ground, signs, x, z, rnd, old, isaak = false) {
   const y = ground(x, z), pick = rnd(), pale = old || pick > .84;
   const color = isaak ? rgb(0x786c68) : pale ? shade(marble, rnd.range(.7, 1))
     : rgb(rnd.pick([0x635354, 0x946660, 0x474746, 0x85858a, 0x3e393b, 0xaa9891, 0x756e70]));
-  const w = isaak ? 5.8 : pale ? rnd.range(1.28, 2.3) : rnd.range(2.1, 4.5);
+  const w = isaak ? 4.8 : pale ? rnd.range(1.28, 2.3) : rnd.range(2.1, 4.5);
   const base = (bottom, top, d, width, c) => m.prism(rectangle(x, z, d, width), y + bottom, y + top, L.concrete, c, { ao0: .65 });
   if (pick < .23 && !isaak) {
     // Flush markers are part of the ground.
@@ -154,7 +295,7 @@ function marker(m, cuts, ground, signs, x, z, rnd, old, isaak = false) {
     m.beam([x, y + .4, z], [x, y + tall, z], .14, L.paint, rust);
     m.beam([x, y + 2.7, z - .92], [x, y + 2.7, z + .92], .14, L.paint, rust);
   } else {
-    const h = isaak ? 3.1 : pale ? rnd.range(1.7, 4) : rnd.range(.75, 2.6);
+    const h = isaak ? 2.75 : pale ? rnd.range(1.7, 4) : rnd.range(.75, 2.6);
     tall = h + .56;
     base(-.4, .13, 1.99, w + 1.1, shade(marble, .77));
     base(.13, .56, 1.65, w + .84, color);
@@ -174,7 +315,7 @@ function marker(m, cuts, ground, signs, x, z, rnd, old, isaak = false) {
           g.fillStyle = '#514a47'; g.fillRect(u - 2, 114, 4, 33); g.fillRect(u - 8, 123, 16, 4);
         }
       });
-      signs.put(m, face, .35, w - .35, y + 1, y + 3.04, .015, uv);
+      signs.put(m, face, .35, w - .35, y + .94, y + 2.77, .015, uv);
       bouquet(m, x + 1.1, z, y, rnd);
     } else if (!pale) {
       // Polished name and date panels. Leave individual inscriptions open.
@@ -191,22 +332,33 @@ export function buildCemetery(m, year, ground, signs) {
   const cuts = new Cuts(m), modern = year === 2026;
   if (modern) {
     gateway(m, cuts, ground, signs);
-    shed(m, cuts, ground);
     marker(m, cuts, ground, signs, ...family, seeded('Isaak'), false, true);
+    familyPlot(m, cuts, ground, signs);
+    grounds(m, cuts, ground, signs);
+  } else {
+    // Plain period markers suggest the early burials in this part of Block 2.
+    // The present inscriptions and stones cannot be dated to those years.
+    for (const [since, position] of [[1897, at(196, 249)], [1898, rose], [1905, at(196, 260)], [1917, david], [1921, at(196, 265)]]) {
+      if (since <= year) marker(m, cuts, ground, signs, ...position, seeded('burial/' + since), true);
+    }
   }
   // Keep a stone's position and shape as the cemetery fills between surveys.
   const share = { 1898: .09, 1904: .22, 1913: .44, 1921: .68 };
+  const [left, top, width, depth] = firstAcre;
   for (let row = 0; row < 19; row++) {
     const west = 42 + row * 16.5;
     for (let i = -32; i <= 49; i++) {
       const south = i * 6;
       if (Math.abs(south) < 18 || (south < 0 && west < 176)) continue;
-      const old = west >= 54 && west < 306 && south >= 18 && south <= 168;
+      const old = X - west > left + 3 && X - west < left + width - 3 && Z + south > top + 3 && Z + south < top + depth - 3;
       if (!modern && !old) continue;
       if (Math.abs(west - 145) < 6 || Math.abs(west - 275) < 6) continue;
-      if (Math.abs(south - 210) < 18 && (west < 99 || Math.abs(west - 206) < 18)) continue;
-      if (Math.abs(south - 252) < 15 && Math.abs(west - 223) < 18) continue;
+      if (Math.abs(south - 210) < 18 && west < 74) continue;
+      if (west > 150 && west < 238 && south > 183 && south < 300) continue;
       const rnd = seeded('plot/' + row + '/' + i), order = rnd();
+      // The westward view behind the family monument has more open grass
+      // and low markers than the rows either side of it.
+      if (west >= 238 && south >= 238 && south < 310 && order > .35) continue;
       if (order > (modern ? .88 : share[year])) continue;
       marker(m, cuts, ground, signs, ...at(west + rnd.range(-1, 1), south + rnd.range(-.55, .55)), rnd, old && order <= .68);
     }

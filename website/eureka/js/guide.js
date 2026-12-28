@@ -2,7 +2,7 @@
 // even when there is no building to attach it to in this particular edition.
 import { bounds, Frame, gridAngle, inside } from './kit.js';
 import { sheetAt } from './atlas.js';
-import { cemeteryView, family } from './cemetery-plan.js';
+import { cemeteryView, couple, david, family, richards, rose, walter } from './cemetery-plan.js';
 import { articleOn, fill, plain, readingLink, titlesById } from '../../history/links.js';
 
 export const $ = id => document.getElementById(id);
@@ -251,7 +251,10 @@ export class Guide {
     if (measured && (cemetery || place?.id === 'zion') && !document.body.classList.contains('map-only')) {
       const drive = this.churchRide();
       if (drive) links.append(button(cemetery ? 'Drive from the church' : 'Drive to the cemetery', drive, 'inline'));
-      if (cemetery) links.append(button('Walk to the Isaak stone', () => this.walk(target, [family[0] + 10, family[1], Math.PI / 2, -.34]), 'inline'));
+      if (cemetery) links.append(button('Walk to the Isaak stone', () => {
+        const distance = innerWidth < innerHeight ? 14 : 10;
+        this.walk(target, [family[0] + distance, family[1], Math.PI / 2, -Math.atan2(3.8, distance)]);
+      }, 'inline'));
     }
     articleOn('eureka', place?.id, year + '/' + b?.id).then(article => {
       if (!article) return;
@@ -296,6 +299,18 @@ export class Guide {
         d.append(fig);
       }
       for (const text of place.story.slice(1)) d.append(p(text));
+      if (cemetery && measured && !document.body.classList.contains('map-only')) {
+        const markers = node('div', '', 'place-links');
+        const portrait = innerWidth < innerHeight;
+        for (const [name, x, z, yaw, look] of [
+          ['David’s marker', david[0] + 5, david[1], Math.PI / 2, -.81],
+          ['Walter’s stone', walter[0] + 8, walter[1], Math.PI / 2, -.44],
+          ['Solomon and Marie', couple[0] + (portrait ? 9 : 5), couple[1], Math.PI / 2, portrait ? -.55 : -.81],
+          portrait ? ['The two Richards', richards[0] + 10, richards[1], Math.PI / 2, -.39]
+            : ['The two Richards', rose[0] + 10, rose[1] + 3, 1.04, -.36],
+        ]) markers.append(button(name, () => this.walk(target, [x, z, yaw, look]), 'inline'));
+        d.append(section('Walk among the family stones'), markers);
+      }
       if (now && !(measured && cemetery)) d.append(note(measured ? 'On the old maps · ' + place.where : 'Approximate location today · ' + place.today));
     }
     if (b) {

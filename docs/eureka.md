@@ -27,7 +27,7 @@ Open [Zion in 2026](http://localhost:8000/eureka/#2026/cemetery) and choose **Dr
 
 [The plan](../website/eureka/js/cemetery-plan.js) starts at the middle drive on 10th Street. Its roads supply the ground textures, the ride’s street names, the dashboard and the dashed line between the aerial photographs. The [2022 USDA photograph](../research/dossiers/places/zion-lutheran-cemetery-eureka.md#measured-plan) covers the grounds beyond the edge of the 2025 photograph. The elevation samples in [ground.js](../website/eureka/js/ground.js) follow the [USGS grid](../research/dossiers/places/zion-lutheran-cemetery-eureka.md#terrain).
 
-Harr gave one acre in March 1894. The [earlier scenes](../website/eureka/js/cemetery.js) put it just south of the middle drive, with the road, size of the rows and positions of stones estimated. The modern gate, trees, shed and loop drives appear only in 2026. The photograph of the Isaak monument gives its shape and lettering. Its position is illustrative.
+Harr gave one acre in March 1894. The [earlier scenes](../website/eureka/js/cemetery.js) use a rectangle ten by sixteen rods that includes the early burials in Block 2. Its boundaries and the route are estimates. The [directory](../research/sources/dakota/zion-lutheran-cemetery-eureka-isaak-entries.md) gives lot numbers. The [August 2026 views](../research/dossiers/places/zion-lutheran-cemetery-eureka.md#the-family-plots-in-august-2026) give relative positions, inscriptions and the shape of the west tree line. The two trees on the 2022 aerial near the family markers have gone. Look for the stump and white pole.
 
 ## Match a photograph
 

@@ -23,7 +23,8 @@ await withScripts(async (load) => {
     ['town.js', 'life.js', 'ground.js', 'crash.js', 'town-physics.js', 'things.js', 'photographs.js', 'kit.js', 'three.js'].map(load));
   const [{ Life: ModernLife }, { Streets }, { ModernBuilder }, { ModernSigns }, { works }, { MATTER }] = await Promise.all(
     ['life', 'streets', 'buildings', 'signs', 'works', 'looks'].map((name) => load(`modern/${name}.js`)));
-  const { cemetery, family, SOUTH, X, Z } = await load('cemetery-plan.js');
+  const { cemetery, couple, david, family, pole, richards, rose, stump, walter, SOUTH, X, Z } = await load('cemetery-plan.js');
+  const { evergreens } = await load('cemetery.js');
   const { obstacles, rides, roadAt } = await load('traffic.js');
   const skins = { color: null, relief: null, mean: [] }, { views } = data('views');
   const place = { ...data('town'), looks: data('looks').buildings, continuity: data('continuity').buildings, scenes: data('scenes').scenes.map((s) => ({ ...s, years: views.find((v) => v.id === s.view).years })) };
@@ -70,16 +71,40 @@ await withScripts(async (load) => {
         check(roadAt(roads, x, z) && clear(x, z, yaw), `Road to Zion missing or blocked at ${x}, ${z} in ${year}`);
       }
     }
-    if (!modern) return;
+    if (!modern) {
+      const [west, north, width, depth] = plan.lawn;
+      check(width * depth === 43560, 'The early cemetery should cover one acre');
+      for (const [x, z] of [family, david, walter, rose, richards, couple]) {
+        check(x > west && x < west + width && z > north && z < north + depth, `The family area falls outside the acre in ${year}`);
+      }
+      return;
+    }
     for (const { x, z } of gate.feet) {
       const clear = obstacles(fixed, { x: x + 12, z, yaw: Math.PI / 2, car, lift: 0 }, box);
       check(!clear(x + 5, z, Math.PI / 2), 'Missing gatepost');
     }
     check(life.h(X - 275, Z) > life.h(X - 145, Z), 'Zion has lost its rise to the west');
-    const stone = outside.find(t => t.x === family[0] && t.z === family[1]);
-    for (const item of [gate, stone]) {
+    const fixture = ([x, z]) => outside.find(t => t.x === x && t.z === z);
+    check(fixture(stump)?.tall < 1 && fixture(pole)?.tall > 15, 'Missing stump or pole in Block 2');
+    check(evergreens().filter(t => t[4] === 'pine').length >= 5, 'Missing pines along the west fence');
+    check(!life.trees.spots.some(t => Math.hypot(t.x - stump[0], t.z - stump[1]) < 25), 'Trees still stand in the clearing');
+    check(!fixture([X - 85, Z + 210]), 'The old shed is still standing');
+    const directory = fixture([X - 66, Z - 13]);
+    for (const item of [gate, directory, ...[family, rose, richards, walter].map(fixture)]) {
+      check(item, 'Missing gateway, directory or family stone');
       const { start, count, mesh } = item.range;
       check(Array.from({ length: count }, (_, i) => mesh.geometry.attributes.meta.getX(start + i)).includes(16), 'Missing lettering at Zion');
+    }
+    const { position, meta } = gate.range.mesh.geometry.attributes;
+    for (let i = directory.range.start; i < directory.range.start + directory.range.count; i++) {
+      check(Math.abs(position.getZ(i) - directory.z) < .5, 'Directory case crosses the face of its sheets');
+    }
+    for (const [x, z] of [david, couple]) {
+      let found = false;
+      for (let i = 0; i < position.count; i++) {
+        if (meta.getX(i) === 16 && Math.abs(position.getX(i) - x) < 1 && Math.abs(position.getZ(i) - z) < 2.1) found = true;
+      }
+      check(found, 'Missing inscribed flat marker');
     }
   }
 

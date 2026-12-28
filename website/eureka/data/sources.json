@@ -18,6 +18,7 @@
     "photo-notes": { "title": "How the photographs were located", "repo": "research/dossiers/places/eureka-south-dakota.md#photographs-and-camera-positions" },
     "jubilee-book": { "title": "Eureka 1887–1937", "note": "Golden Jubilee Organization, 1985 printing", "repo": "research/sources/dakota/eureka-1887-1937.md" },
     "zion-cemetery": { "title": "Zion Lutheran Cemetery", "note": "Research notes, measured plan and 2022 USDA aerial photograph", "repo": "research/dossiers/places/zion-lutheran-cemetery-eureka.md" },
+    "zion-directory": { "title": "Burial directory at Zion Lutheran Cemetery", "note": "Isaak entries, August 2026", "repo": "research/sources/dakota/zion-lutheran-cemetery-eureka-isaak-entries.md" },
     "zion-photos": { "title": "Photographs of Zion Lutheran Cemetery", "note": "McPherson County SDGenWeb", "url": "https://sdgenweb.atwebpages.com/mcpherson/Cemetery_Photos/zion_lutheran_cemetery.html" },
     "jubilee": { "title": "Eureka 1887–1937", "note": "Golden Jubilee Organization, 1985 printing · photograph and map comparisons", "repo": "research/dossiers/places/eureka-south-dakota.md#golden-jubilee-photographs" },
     "photo-store": { "title": "Photograph of the hardware store", "note": "Eureka Pioneer Museum, no. 70", "repo": "website/img/photos/1892-eureka-hardware-store.jpg" },
