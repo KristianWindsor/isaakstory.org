@@ -33,6 +33,13 @@ const words = query => plain(query).split(' ').filter(Boolean);
 export const finds = (h, query) => { const asked = words(query); return !!asked.length && asked.every(word => h.text.includes(' ' + word)); };
 export const surname = name => name.replace(/ (senior|junior|of Tarutino)$/, '').split(' ').at(-1);
 
+// Patents spell one man's name in several ways, but a father and son shouldn't share a label
+const given = name => plain(name).split(' ')[0].replace(/^(johan|johann|johannes|john)$/, 'john').replace(/^c/, 'k');
+export function samePerson(a, b) {
+    const [x, y] = [given(a), given(b)];
+    return x === y || x.length > 3 && y.length > 3 && (x.startsWith(y) || y.startsWith(x) || x.length === y.length && [...x].filter((ch, i) => ch !== y[i]).length === 1);
+}
+
 // Rings are whole numbers in 1/100,000 of a degree: the first point, then the steps between points
 export function unpack(flat) {
     const points = [];

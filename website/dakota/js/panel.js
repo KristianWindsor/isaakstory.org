@@ -1,5 +1,5 @@
 // Writes the list of households and the details of the selected one.
-import { GRADES, byName, isLate, isNeighbor, isTraced, middle, onMosel, today } from './data.js';
+import { GRADES, byName, isLate, isNeighbor, isTraced, middle, miles, onMosel, today } from './data.js';
 import { originTint } from './atlas.js';
 
 const safe = text => String(text).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -113,6 +113,14 @@ export function showHousehold(root, h, data, land, { position, total, among, bac
     return home;
 }
 
+// Land that went to a household besides the farm the map gives it for 1880
+function also({ grant, h }, data) {
+    const year = grant.date?.slice(0, 4), home = data.parcel[h.home.grant], who = grant.names.join(' and ');
+    if (!home) return `${safe(who)} received this land${year ? ` in ${year}` : ''}. It doesn’t show where the household lived in 1880.`;
+    const far = miles(middle(home.grant), middle(grant));
+    return `This is a second piece of land. ${safe(who)} received it${year ? ` in ${year}` : ''}. The map places the household’s farm of 1880 on ${far < .8 ? 'the land beside it' : `other land, ${distance(far)} away`}.`;
+}
+
 export function showParcel(root, parcel, data, land, { back, address }) {
     const g = parcel.grant, claims = [...new Map(parcel.claims.map(c => [c.h.id, c.h])).values()].sort(byName);
     const said = {
@@ -120,7 +128,7 @@ export function showParcel(root, parcel, data, land, { back, address }) {
         early: `${safe(g.names.join(' and '))} received this homestead in ${g.date.slice(0, 4)}. The law asked for five years on the land first, so they probably lived here around 1880, though the census search didn’t find them.`,
         later: 'Nobody counted in the 1880 census has been tied to this land.',
         shared: `The name fits ${count(claims.length, 'household')} counted nearby in 1880.`,
-        also: 'Someone counted nearby in 1880 received this land as well as, or instead of, a farm from that time.',
+        also: parcel.kind === 'also' && also(parcel, data),
         colony: `This was land of the ${claims[0]?.colony}, a Hutterite colony. The members took it out in their own names.`,
         home: '',
     }[parcel.kind];

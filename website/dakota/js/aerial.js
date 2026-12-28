@@ -32,13 +32,15 @@ export function aerial(onChange) {
     }
 
     return {
-        // Draws the photographs under a view whose corners are given as fractions of the world
+        // Returns how many are still missing. Draws the photographs under a view whose corners are given as fractions of the world
         draw(ctx, { left, top, size, width, height, ratio }) {
             const z = Math.max(8, Math.min(LAST, Math.round(Math.log2(size * ratio / 256) - .2))), n = 2 ** z, step = size / n;
             const wanted = [];
+            let missing = 0;
             for (let x = Math.floor(left * n); x * step < left * size + width; x++) for (let y = Math.floor(top * n); y * step < top * size + height; y++) {
                 const px = x * step - left * size, py = y * step - top * size, key = `${z}/${x}/${y}`;
                 if (tiles.get(key)?.ready) { ctx.drawImage(tiles.get(key).image, px, py, step + .6, step + .6); continue; }
+                missing++;
                 if (!tiles.has(key)) wanted.push([Math.hypot(px + step / 2 - width / 2, py + step / 2 - height / 2), key]);
                 for (let up = 1; up < 6; up++) {
                     const parent = tiles.get(`${z - up}/${x >> up}/${y >> up}`), part = 256 / 2 ** up;
@@ -50,6 +52,7 @@ export function aerial(onChange) {
             wanted.sort((a, b) => a[0] - b[0]);
             queue = [...wanted.map(w => w[1]), ...queue.filter(key => !wanted.some(w => w[1] === key))].slice(0, 120);
             next();
+            return missing;
         },
         get broken() { return failed > 2 && !loaded; },
         get busy() { return loading > 0; },

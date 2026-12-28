@@ -29,7 +29,7 @@ const state = { filters: { near: false, mosel: false }, origin: null, id: HOME, 
 const credit = $('credit').textContent;
 const map = atlas($('atlas'), { data, county, addresses, relief: picture }, {
     onSelect(found) {
-        if (found?.parcel) { const p = found.parcel; select(p.kind === 'home' ? p.h.id : p.kind === 'also' ? p.h.id : p.id, { stay: true }); }
+        if (found?.parcel) { const p = found.parcel; select(p.kind === 'home' ? p.h.id : p.id, { stay: true }); }
         else if (found?.address) openAddress(found.address.id, { stay: true });
         else if (found?.town) { clear(); $('search').value = state.query = found.town; state.listing = true; open(true); render(); }
     },
@@ -158,21 +158,28 @@ function drawCurtain(at, options) {
     $('curtain').setAttribute('aria-valuetext', `${Math.round(at * 100)}% of the map shows 1880`);
 }
 
-// The line from a family's last village to its land
+// The line from a family's last village to its land. Where it starts only changes with the window or the family.
+let threadStart = null, threaded = '';
 function thread(cam) {
     if (!map) return;
+    if (!cam) threadStart = null;
     if (cam) $('atlas').dataset.view = [cam.x, cam.y, map.view.zoom].map(n => n.toFixed(2)).join(' ');
     const here = map.view.zoom > 12.4 && map.township;
-    $('place').hidden = !here;
-    if (here) $('place').textContent = `${here.now} Township · T. ${here.t} N., R. ${here.r} W.`;
-    const svg = $('thread'), box = svg.getBoundingClientRect(), h = data.byId[state.id], from = !plate.hidden && wide.matches && !state.listing && inset.point(h), to = from && map.point(h);
-    svg.replaceChildren();
-    if (!to || map.open < 1) return;
-    const small = $('bessarabia').getBoundingClientRect(), a = [from[0] + small.left - box.left, from[1] + small.top - box.top], b = [Math.max(6, Math.min(box.width - 6, to[0])), Math.max(6, Math.min(box.height - 6, to[1]))];
-    const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    line.setAttribute('d', `M${a.join(' ')}Q${(a[0] + b[0]) / 2} ${Math.min(a[1], b[1]) - 60} ${b.join(' ')}`);
-    line.setAttribute('class', onMosel(h) ? 'april' : 'other');
-    svg.append(line);
+    const said = here ? `${here.now} Township · T. ${here.t} N., R. ${here.r} W.` : '';
+    if ($('place').hidden !== !here) $('place').hidden = !here;
+    if (here && $('place').textContent !== said) $('place').textContent = said;
+    const svg = $('thread'), h = data.byId[state.id];
+    if (!threadStart) {
+        const box = svg.getBoundingClientRect(), small = $('bessarabia').getBoundingClientRect(), from = !plate.hidden && wide.matches && !state.listing && inset.point(h);
+        threadStart = { box, a: from && [from[0] + small.left - box.left, from[1] + small.top - box.top] };
+    }
+    const { box, a } = threadStart, to = a && map.open === 1 && map.point(h);
+    if (!to) { if (threaded) { svg.replaceChildren(); threaded = ''; } return; }
+    const b = [Math.max(6, Math.min(box.width - 6, to[0])), Math.max(6, Math.min(box.height - 6, to[1]))];
+    const d = `M${a.join(' ')}Q${(a[0] + b[0]) / 2} ${Math.min(a[1], b[1]) - 60} ${b.map(n => n.toFixed(1)).join(' ')}`, line = svg.firstChild ?? svg.appendChild(document.createElementNS('http://www.w3.org/2000/svg', 'path'));
+    if (d + h.id === threaded) return;
+    threaded = d + h.id;
+    line.setAttribute('d', d); line.setAttribute('class', onMosel(h) ? 'april' : 'other');
 }
 
 // On a phone the sheet opens at the selected household. The search is above it.

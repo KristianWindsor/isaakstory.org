@@ -56,6 +56,10 @@ Keep FOLDER outside Git. The checked-in files were made from these downloads of 
 
 [bessarabia.json](../website/dakota/data/bessarabia.json) has the coast and rivers for the small map, from Natural Earth.
 
+## How it’s drawn
+
+[atlas.js](../website/dakota/js/atlas.js) draws the land on sheets larger than the window. While the map moves, the sheets slide and stretch, and a fresh one is drawn a little per frame. Call `change()` after anything that alters the land or its names, and `redraw()` for the rest. Land that adjoins and went to one person carries the name once. Each piece still opens its own card.
+
 ## Today’s photographs
 
 The Today and Compare views load aerial photographs from the [U.S. Geological Survey](https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer) while someone looks at them. It is free and needs no key. If it can’t be reached, the page says so, keeps the roads, addresses and names, and tries again. Google’s own map would need a paid key, so each farm links to Google Maps instead.

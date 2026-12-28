@@ -1,7 +1,7 @@
 // Test the 1880 map's filters, search, places and links against the published data.
 import {readFileSync} from 'node:fs';
 import {strict as assert} from 'node:assert';
-import {arrange, findAddresses, finds, inside, isLate, isNeighbor, matches, middle, miles, onMosel, origin, plain, readHash, today, totals, unpack, writeHash} from '../website/dakota/js/data.js';
+import {arrange, findAddresses, finds, inside, isLate, isNeighbor, matches, middle, miles, onMosel, origin, plain, readHash, samePerson, today, totals, unpack, writeHash} from '../website/dakota/js/data.js';
 
 const read = name => JSON.parse(readFileSync(`website/dakota/data/${name}.json`, 'utf8'));
 const county = read('county'), book = read('addresses');
@@ -49,6 +49,10 @@ const addresses = book.points.map(([x, y, number, street, farm], id) => ({id, fa
 const corners = county.corners.map(([x, y, a, b]) => ({at: [x / 1e5, y / 1e5], streets: [county.roads[a].name, county.roads[b].name]}));
 assert.equal(findAddresses('41863 278th', addresses).length, 1);
 assert.deepEqual(search('.*'), []);
+
+// Adjoining land shares one name if it went to one person, but not to a father and son
+for (const [a, b] of [['August Radke', 'August Ratke'], ['Johann Leischner', 'Johan Leischner'], ['John Klotz', 'Johann Klotz'], ['Karl Tiede', 'Carl Tiede']]) assert.ok(samePerson(a, b), `${a} is ${b}`);
+for (const [a, b] of [['John Kuhlmann', 'Henry Kuhlman'], ['Gottlieb Isaak', 'Gottfried Isaak'], ['Martin Leischner', 'Maria Leischner']]) assert.ok(!samePerson(a, b), `${a} isn’t ${b}`);
 assert.deepEqual(findAddresses('radke', addresses), []);
 const land = {addresses, onLand: book.land, corners}, farm = data.grants[data.byId['isaak-gottlieb'].home.grant], now = today(farm, land);
 assert.ok(inside(farm.shape.map(unpack), middle(farm)));
