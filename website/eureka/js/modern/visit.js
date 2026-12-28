@@ -4,6 +4,7 @@ import { Wall, clockwise, rgb, shade } from '../kit.js';
 import { SKIN as S, WHITE } from './looks.js';
 import { BRONZE, SILVER, VINYL, pane, ring } from './openings.js';
 import { offset } from './roofs.js';
+import { porch } from './porch.js';
 
 const IRON = rgb(0x393636), GRAY = rgb(0x737b80), ZINC = rgb(0xc8c9c6);
 const side = (poly, i) => new Wall(poly[i], poly[(i + 1) % poly.length]);
@@ -165,24 +166,70 @@ function warehouse(h) {
   for (const z of [-208, -204, -193, -190, -180]) east.boarded(z, 5.4, 2.7, 4.8, WHITE, shade(WHITE, .86));
 }
 
-// The two groups of three lights face 9th. The fictional porch and cats on
-// the other side of the corner still use the shared layout in porch.js.
+// The 9th Street roof is a long narrow gable with one window above
+// another at each end. The wing to its east has a lower porch facing H.
 function david(h) {
-  const west = h.wall('w'), north = h.wall('n'), trim = rgb(0x514f48);
+  const { t } = h, { color, porch: q } = t.hand, trim = rgb(0x484640);
+  const main = t.parts[0].p, wing = t.parts[3].p;
+  const style = { color, wall: S.wide, trim: rgb(0x716d5e), cover: rgb(0xb49368), over: .55 };
+  h.body(main, style);
+  // Extend the cross gable to meet the pitch of the main roof. Keep the
+  // two measured footprints separate on the plan.
+  const ridge = main.ridge[0][0];
+  h.body({ ...wing, poly: wing.poly.map(([x, z]) => [x === wing.ridge[0][0] ? ridge : x, z]) }, style);
+  const west = h.side('w', -331.85, 307.85, 347.45), north = h.side('n', 307.85, -331.85, q.x0);
+  const south = h.side('s', 347.45, -331.85, q.x0);
+  for (const w of [north, south]) w.skin(-331.85, q.x0, -1, .8, S.concrete, t.look.base);
+  west.skin(307.85, 347.45, -1, .8, S.concrete, t.look.base);
   for (const z of [322.6, 337.2]) {
     west.skin(z - 3.3, z + 3.3, 2.6, 8.2, S.paint, trim);
     for (const d of [-2, 0, 2]) west.glaze(z + d, 2.96, 1.65, 4.92, { rows: 2, frame: SILVER, trim, edge: .12, glass: 'curtains' });
   }
   west.sash(313.3, 5, 2.2, 2.8, { trim });
-  north.sash(-324.4, 4.4, 2.5, 3, { trim });
-  north.sash(-324.4, 10.25, 2.25, 3.0, { trim, glass: 'dark' });
-  h.chimney(-321.1, 307, -.3, 19.9, 2.3, rgb(0xa14d38));
-  const wing = h.wall('w', 2);
-  wing.door(302.1, 1.6, { glass: 'full', color: WHITE, high: 6.4 });
-  wing.steps(302.1, 1.6, { rail: false, deep: 1.2, wide: 3.8 });
-  h.wall('n', 1).glaze(-297.6, 2.9, 3.9, 5, { cols: 2, frame: trim });
-  h.wall('e', 1).door(298, .4, { glass: 'none', color: rgb(0x465d4c) });
-  h.wall('e').sash(326, 3.3, 2.8, 4.5, { trim });
+  south.glaze(ridge, 2.5, 3.65, 5.9, { trim, frame: trim, edge: .32 });
+  south.block(ridge - 1.85, ridge + 1.85, 6.85, 7.04, .16, trim);
+  south.glaze(ridge, 11.25, 2.7, 3.25, { trim, frame: trim, glass: 'curtains', edge: .32 });
+  h.box(ridge - 1.8, 344.6, ridge - 1, 345.6, 15.9, 17.1, GRAY);
+  dish(h);
+  porch(h);
+
+  // The chimney is outside the north wall, tight against the back door.
+  north.sash(ridge, 4.6, 2.15, 3.2, { trim, frame: trim });
+  north.sash(ridge, 10.45, 2.25, 3.25, { trim, frame: GRAY, glass: 'dark' });
+  h.chimney(-319.2, 306.85, -.6, 19.7, 2, rgb(0x974735));
+  const entry = h.wall('w', 2), rear = h.wall('n', 2);
+  entry.door(304.1, 1.95, { wide: 2.8, glass: 'full', color: WHITE, trim, high: 6.5 });
+  entry.steps(304.1, 1.95, { rail: false, deep: 1.25, wide: 4.1 });
+  rear.glaze(-314, 3.3, 4.2, 4.95, { cols: 2, frame: trim });
+  rear.block(-316.4, -311.6, 3, 3.3, .3, trim);
+  const pipe = rear.w.plan(rear.s(-314.4), .42);
+  h.bar([pipe[0], -.25, pipe[1]], [pipe[0], 9.75, pipe[1]], .22, WHITE);
+  rear.block(-318.45, -303.6, 9.52, 9.9, .55, WHITE);
+  entry.block(297.35, 306, 9.5, 9.88, .5, WHITE);
+  const shed = h.side('w', -301.2, 293.7, 296.9);
+  shed.door(295.2, .1, { glass: 'none', wide: 2.45, color: rgb(0x41584b), trim });
+  shed.skirt(293.6, 296.8, 7, 7.85, 1.3, rgb(0x82634b));
+  h.side('e', -303.95, 320, 339).sash(326, 3.3, 2.8, 4.5, { trim });
+}
+
+// Shallow dish with a rim and feed arm, on a bracket beside the entry.
+function dish(h) {
+  const x = -317.55, z = 348.44, y = 6.35;
+  const center = [x, h.g + y, z], at = angle => {
+    const u = Math.cos(angle), v = Math.sin(angle);
+    return [x + u + .12 * v, h.g + y + .87 * v, z + .24 + .32 * u - .38 * v];
+  };
+  for (let i = 0; i < 18; i++) {
+    const a = at(i * Math.PI / 9), b = at((i + 1) * Math.PI / 9);
+    h.m.face([center, a, b], [[0, 0], [1, 0], [1, 1]], S.paint, GRAY);
+    h.m.face([center, b, a], [[0, 0], [1, 0], [1, 1]], S.paint, IRON);
+    h.m.beam(a, b, .07, S.paint, IRON);
+  }
+  h.bar([x, 4.35, 347.45], [x, y, z], .13, IRON);
+  h.bar([x, y - .85, z + .6], [x - .38, y + .18, z + 1.38], .09, GRAY);
+  h.bar([x - .38, y + .18, z + 1.38], [x - .38, y + .18, z + 1.13], .24, SILVER);
+  h.bar([x, 4.36, 347.5], [x, 1.25, 347.5], .065, IRON);
+  h.bar([x, 1.25, 347.5], [-331.85, 1.25, 347.5], .065, IRON);
 }
 
 // The low, gray shed next to the one with a green roof. Both eaves and

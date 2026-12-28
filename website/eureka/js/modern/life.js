@@ -89,6 +89,16 @@ export class Life extends THREE.Group {
     const post = (x, z, tall) => { const y = this.h(x, z); m.beam([x, y - .6, z], [x, y + tall, z], .17, L.paint, steel); return y; };
     const blade = (x, z, u, v, wide, y0, y1, uv, behind = uv) => { const n = [-v * .06, u * .06], face = (k) => { const w = new Wall([x + u * wide / 2 * k + n[0] * k, z + v * wide / 2 * k + n[1] * k], [x - u * wide / 2 * k + n[0] * k, z - v * wide / 2 * k + n[1] * k]); return w; }; for (const k of [1, -1]) { const w = face(k); this.signs.put(m, w, 0, w.len, y0, y1, .03, k === 1 ? uv : behind); } };
     for (const { x, z, a, b } of crossings(this.streets.list)) {
+      // The August film shows both street names above the westbound stop
+      // on the northeast corner, where H ends at the school.
+      if (a.name === 'H Avenue' && b.name === '9th Street') {
+        const p = [-335.5, 353.6], y = post(...p, 10.6);
+        blade(...p, 0, -1, 2.5, y + 6.5, y + 9, this.signs.stop(), this.signs.stop(true));
+        blade(...p, 0, 1, 2.85, y + 9.1, y + 9.8, this.signs.street(b.name));
+        blade(...p, 1, 0, 2.85, y + 9.9, y + 10.6, this.signs.street(a.name));
+        sign(...p, 10.6);
+        continue;
+      }
       const loose = a.surface === 'gravel' && b.surface === 'gravel', spot = [5, 7, 9, 12].flatMap((off) => [[1, 1], [-1, -1], [1, -1], [-1, 1]].map(([i, j]) => [x + i * (b.width / 2 + off), z + j * (a.width / 2 + off)])).find(([p, q]) => this.streets.edge(p, q) > 1.5 && (loose || this.streets.edge(p, q) < 14) && !this.site.at(p, q, true));
       if (spot) { const y = post(...spot, 9.4); blade(...spot, 1, 0, 2.6, y + 8.0, y + 8.6, this.signs.street(a.name)); blade(...spot, 0, 1, 2.6, y + 8.7, y + 9.3, this.signs.street(b.name)); sign(...spot, 9.4); }
       if (busy(a) === busy(b)) continue;

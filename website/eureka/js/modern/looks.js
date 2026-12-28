@@ -19,16 +19,17 @@ export const BRICKS = [[rgb(0xcf937c), 38], [rgb(0xbd7f6d), 20], [rgb(0xf0d9b6),
 export const DOORS = [rgb(0xf2f1ec), rgb(0xf2f1ec), rgb(0xf2f1ec), rgb(0x7c2a26), rgb(0x2f4257), rgb(0x54402f), rgb(0x2e4a3b), rgb(0x23262a)];
 
 const BUFF = rgb(0xf3dcb6), RUST = rgb(0xc98672), STUCCO = rgb(0xe6dcc6);
-/** The covered porch where David Isaak’s house stood (porch.js), imagined under the measured roof. Plan feet; `rail` and `up` are heights above its floor. */
+/** The low porch east of the main gable. The doorway and low wall follow
+ * the film. Furniture and the perches on the sill are imagined. */
 const PORCH = {
-  x0: -323.4, x1: -304.75, back: 339.4, front: 346.65, tread: 1.05,
-  steps: [-322.2, -317], door: -319.5, window: -309.4, rail: 2.3, up: 6.75,
-  chair: [-310.6, 342.1], posts: [-322.95, -316.75, -305.05],
-  bowls: [[-306.0, 340.3], [-306.75, 340.2]], pots: [[-323.0, 347.6, 1], [-316.2, 347.75, .8]], table: [-313.1, 341.2],
-  view: { x: -312.5, z: 343, dist: 50, yaw: .1, pitch: .17, stand: [-311, 358.6, 0] }, // from over the street, clear of the trees on its far side, and on the sidewalk
+  x0: -314.95, x1: -304, back: 338.9, front: 347.35, tread: 1.05,
+  steps: [-314.65, -310.9], door: -312.75, window: -307.35, rail: 2.3, up: 6.8,
+  chair: [-307.8, 342.1], posts: [-314.8, -310.6, -304.3],
+  bowls: [[-305.1, 339.9], [-305.85, 339.9]], pots: [[-315.35, 348.35, 1], [-310.15, 348.45, .8]], table: [-310, 341],
+  view: { x: -317.5, z: 344, dist: 52, yaw: -.22, pitch: .16, stand: [-309.6, 358.35, -.09, -.035] },
 };
 
-/** Fronts that a record describes: siding and the few features worth building. Where it names no color, the color is a guess. The porch is the one exception. */
+/** Fronts that a record describes: siding and the few features worth building. Where it names no color, the color is a guess. */
 export const HAND = {
   // after street-level photographs, like the buildings in seen.js
   'house-255w-91n': { wall: 'lap', color: WHITE, trim: rgb(0x8fa3b3), base: rgb(0x8fa3b3) }, 'house-188w-728n': { wall: 'wide', color: rgb(0xbebc93), trim: rgb(0xefe6d2) }, 'house-306w-237s': { wall: 'wide', color: WHITE, shutters: rgb(0x5b4030) }, 'house-1124w-148n': { wall: 'wide', color: rgb(0x47566a), trim: WHITE },
@@ -40,7 +41,7 @@ export const HAND = {
   'main-540': { wall: 'lap', color: WHITE }, 'house-59w-314s': { wall: 'stucco', color: STUCCO, trim: rgb(0x5b4030), brace: true, hood: 'gable' },
   'pfeffer-565': { wall: 'lap', color: WHITE }, 'house-1416e-947s': { wall: 'stucco', color: STUCCO, trim: rgb(0x6b4a36), brace: true, hood: 'gable' }, 'house-423w-1191s': { wall: 'lap', color: WHITE, hood: 'gable' },
   'house-627w-1320s': { wall: 'lap', color: GRAY, hood: 'gable' }, 'house-348e-1458s': { wall: 'stucco', color: STUCCO, trim: rgb(0x6b4a36), brace: true, hood: 'gable', over: 2.2 },
-  'house-313w-321s': { porch: PORCH, wall: 'wide', roof: 'asphalt', color: rgb(0xc5e1d6), trim: rgb(0xbbd9cf), base: rgb(0x696e6c) },
+  'house-313w-321s': { porch: PORCH, skip: [0, 3, 4], over: .5, wall: 'wide', roof: 'asphalt', color: rgb(0xc5e1d6), trim: rgb(0xbbd9cf), base: rgb(0x696e6c) },
   '9th-410': { wall: 'brick', color: RUST }, 'f-310': { wall: 'brick', color: rgb(0xbd7b68) },
   'market-113-b': { wall: 'brick', color: RUST, front: 'bank' },
   '8th-705': { wall: 'brick', color: rgb(0xbf9079), front: 'tall' }, 'h-703': { wall: 'stucco', color: STUCCO },

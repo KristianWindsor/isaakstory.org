@@ -196,7 +196,7 @@ foreach ($places as $place) {
 }
 // Poles, lights, tanks and towers stand at one point, most of them with a height. Piers, steps and walls have a line.
 $standing = ['tank', 'lying_tank', 'reservoir', 'steel_watertower', 'utility_pole', 'light_mast', 'mast', 'flagpole', 'welcome_sign', 'windmill', 'wheat', 'bell', 'road_sign'];
-$needs = ['pier' => 'width', 'steps' => 'width', 'stone_wall' => 'height', 'retaining_wall' => null];
+$needs = ['pier' => 'width', 'steps' => 'width', 'garden_gate' => 'height', 'stone_wall' => 'height', 'retaining_wall' => null];
 $fixed = ['street_light', 'grader', 'hydrant', 'dumpster', 'mailbox'];
 $also = ['windmill' => ['across', 'toward'], 'grader' => ['bearing'], 'dumpster' => ['bearing'], 'lying_tank' => ['across', 'long', 'bearing'], 'road_sign' => ['face', 'toward'], 'mailbox' => ['toward'], 'hydrant' => ['colors'], 'welcome_sign' => ['across', 'toward']];
 foreach ($modern['features'] as $feature) {

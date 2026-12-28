@@ -322,7 +322,11 @@ export class Builder {
     const side = (w) => (principal ? '' : 'wing ') + Math.round(Math.atan2(w.n[1], w.n[0]) * 4 / Math.PI + 4) % 8, roll = (w, ...at) => this.roll(b, [side(w), ...at].join(' '));
     const house = k === 'dwelling' || k === 'school' || k === 'office' || k === 'hotel' || k === 'depot', barn = k === 'stable' || k === 'livery';
     const store = k === 'granary' || k === 'warehouse' || k === 'elevator' || k === 'coal' || k === 'lumber' || k === 'ice';
-    const front = list.reduce((a, w) => { const s = w.n[0] * face[0] + w.n[1] * face[1] + Math.min(w.len, 30) * 0.012; return !a || s > a.s ? { w, s } : a; }, null).w;
+    // A recessed porch can be shorter than the adjoining gable. In that
+    // case the porch itself supplies the steps for the front door.
+    const porch = principal && this.looks[b.id]?.porchEntry?.includes(this.year) && b.parts.find(q => q.porch);
+    const entryWall = porch && list.find(w => w.n[0] * face[0] + w.n[1] * face[1] > .9 && inside(porch.poly, ...w.plan(w.len / 2, 1)));
+    const front = entryWall || list.reduce((a, w) => { const s = w.n[0] * face[0] + w.n[1] * face[1] + Math.min(w.len, 30) * 0.012; return !a || s > a.s ? { w, s } : a; }, null).w;
     const bars = (b.since || this.year) < 1905 ? 2 : 1, wide = k === 'school' ? 3.2 : 2.7, tall = k === 'school' ? 6 : 5;
     let doors = 0; const known = this.stands(b)?.windows;
     if (known) { this.placed(info, list, known, b.parts.filter((q) => !q.porch).indexOf(p)); this.ridge = null; return; }
@@ -333,12 +337,13 @@ export class Builder {
       if (house) {
         const entry = !isFront && !doors && !principal && w.len > 6 && rnd() < 0.5; let placed = false;
         for (let s = 0; s < n; s++) {
-          const spots = spaced(w.len, w.len > 40 ? 9 : 7.6, w.len < 13 ? w.len * 0.3 : 4.6), y = lv.floor + s * per + (s ? 2.1 : 2.4), high = Math.min(s ? tall - 0.6 : tall, per - 3.1);
-          const at = isFront && principal && s === 0 && spots.length ? (spots.length > 2 ? Math.floor(spots.length / 2) : rnd() < 0.5 ? 0 : spots.length - 1) : -1;
+          const porchDoor = w === entryWall && s === 0;
+          const spots = porchDoor ? [w.len * .26, w.len * .74] : spaced(w.len, w.len > 40 ? 9 : 7.6, w.len < 13 ? w.len * 0.3 : 4.6), y = lv.floor + s * per + (s ? 2.1 : 2.4), high = Math.min(s ? tall - 0.6 : tall, per - 3.1);
+          const at = porchDoor ? 0 : isFront && principal && s === 0 && spots.length ? (spots.length > 2 ? Math.floor(spots.length / 2) : rnd() < 0.5 ? 0 : spots.length - 1) : -1;
           spots.forEach((q, i) => {
             if (!this.open(w, q)) return;
             const own = roll(w, s, i);
-            if (i === at) { door(m, w, q, lv.floor, 2.8, 6.7, { trim: look.trim, color: look.door, light: own() < 0.6 }); this.steps(w, q, lv); doors++; return; }
+            if (i === at) { door(m, w, q, lv.floor, 2.8, 6.7, { trim: look.trim, color: look.door, light: own() < 0.6 }); if (!porchDoor) this.steps(w, q, lv); doors++; return; }
             if (entry && !placed && s === 0) { door(m, w, q, lv.floor, 2.6, Math.min(6.5, h - 0.6), { trim: look.trim, color: look.door, light: false }); this.steps(w, q, lv); placed = true; doors++; return; }
             if (!isFront && own() < 0.22) return;
             sash(m, w, q, y, wide, high, { trim: look.trim, bars, glass: own.pick(['curtains', 'curtains', 'shade', 'dark']), hood: look.masonry });
@@ -449,7 +454,11 @@ export class Builder {
       w.quad(m, 0, w.len, ceil - 0.65, ceil, -0.55, L.paint, shade(look.trim, 0.8));
     }
     const longest = outer.reduce((a, w) => (!a || w.len > a.len ? w : a), null);
-    if (longest) this.steps(longest, longest.len * (longest.len > 12 ? 0.5 : 0.35), { floor: deck + 0.1 });
+    if (longest) {
+      // Lead up to the door through the first bay, clear of the center post.
+      const entry = this.looks[b.id]?.porchEntry?.includes(this.year) ? .26 : longest.len > 12 ? .5 : .35;
+      this.steps(longest, longest.len * entry, { floor: deck + .1 });
+    }
     for (const r of rects) {
       const side = this.attached(f, r) || 'v-', depth = side[0] === 'u' ? r[2] - r[0] : r[3] - r[1];
       leanTo(m, f, r, ceil + 0.35 + depth * 0.2, side, 0.2, { ...roofLook, wall: look.wall }, { over: 0.75 });

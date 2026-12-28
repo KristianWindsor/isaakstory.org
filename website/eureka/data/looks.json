@@ -153,6 +153,10 @@
       "porches": [-17, 17],
       "why": "Offsets in feet from the center on the long west front. The college postcard (college-card) shows five dormer groups under a cupola and stairs to doors on each side of the central projection. The 1921 inset places both porches."
     },
+    "pfeffer-501": {
+      "porchEntry": [1893, 1898, 1904, 1913, 1921],
+      "why": "The dashed southeast corner on each fire map is a porch. The model places the entrance there. The maps leave its exact position open."
+    },
     "pfeffer-403-b": {
       "jubilee": {
         "form": "brickSchool", "viewFrom": 135, "years": [1913, 1921],

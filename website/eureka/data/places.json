@@ -30,19 +30,20 @@
     {
       "id": "david", "kind": "family", "pin": "David & Hannah Isaak", "pins": { "2026": "David & Hannah’s lot" }, "title": "David and Hannah Isaak’s house", "spot": [-316, 318], "certainty": "documented",
       "where": "501 Pfeffer Street, at Third", "today": "northeast corner of H Avenue and 9th Street",
-      "modernWalks": { "From 9th Street": [-378, 324, -1.61, 0.07] },
+      "modernWalks": { "From 9th Street": [-378, 324, -1.61, 0.07], "From H Avenue": [-352, 389, -0.68, 0.06], "Behind the house": [-356, 273, -2.32, 0.08] },
       "buildings": { "1893": "pfeffer-501", "1898": "pfeffer-501", "1904": "pfeffer-501", "1913": "pfeffer-501", "1921": "pfeffer-501", "2026": "house-313w-321s" },
       "story": [
         "David’s $100 deed to this corner is dated 30 November 1891. It was filed nearly 29 years later. In 1900 the census taker found David, [Hannah](/family-tree/#person/c207r) and four children, including [Albert](/family-tree/#person/c210), on Pfeffer Street. Two households earlier he had visited lawyer Charles N. Herreid, who became governor of South Dakota the following January.",
         "A sketch written for the town’s fiftieth birthday says the family’s first two-room house survived inside the later one."
       ],
       "years": {
-        "1893": "A one-storey house stands here on the earliest of these maps.",
+        "1893": "The earliest map shows a one-storey house with a recessed porch at the east end of the front.",
         "1898": "One storey, about 28 by 35 feet, with a shingle roof.",
         "1913": "There is a one-and-a-half-storey auto house on the lot, facing Third.",
         "1921": "David had died in December 1917. Hannah received his father’s share of the store while a widow.",
-        "2026": "The house on David’s lot extends beyond the 1921 outline. We don’t know how much of the old house survives. The porch, the woman in the rocking chair and her twelve cats are imagined."
+        "2026": "The house on David’s lot extends beyond the 1921 outline. We don’t know how much of the old house survives. The August 2026 film shows a porch at the east end, where all five fire maps mark one. The woman in the rocking chair and her twelve cats are imagined."
       },
+      "model": "The dashed lines at the southeast corner mark the porch on all five fire maps. The model estimates the door position, steps, posts and roof pitch.",
       "sources": ["deeds", "census-1900-david", "herreid", "david-sketch", "dossier"]
     },
     {
