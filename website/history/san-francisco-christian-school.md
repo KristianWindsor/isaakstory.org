@@ -20,15 +20,13 @@ The school opened in September 1971 in the education building of First Covenant 
 
 ## Whittier Street and Serramonte
 
-The building at 25 Whittier Street opened in 1976 for the older students. Six years later those students moved to the Serramonte Del Rey campus and the elementary school took their place on Whittier Street. In the mid-1980s the school also ran elementary classes at Sunset Baptist Church and at Serramonte Del Rey.[^sf][^handbook][^campus]
-
-George Hippe, an assistant pastor at Calvary, taught at the high school while McBirney was principal. He taught full time from 1981 to 1983 and part time for the next two years. His subjects included biology, earth science and world history.[^teacher]
+As enrollment grew, the school built classrooms for the junior and senior high students at 25 Whittier Street in 1976. Six years later those students moved to the Serramonte Del Rey campus and the elementary school took their place on Whittier Street. In the mid-1980s the school also ran elementary classes at Sunset Baptist Church and at Serramonte Del Rey.[^sf][^handbook][^campus]
 
 ## Calvary Baptist Church
 
 The school became a ministry of Calvary Baptist Church in 1984. In 1989 the older students returned to the church’s Mission Street rooms, next to the Whittier Street building. In 1991 McBirney and a group of parents opened [The King’s Academy](the-kings-academy-sunnyvale.md), an independent school in Los Altos.[^sf][^campus][^schools]
 
-San Francisco Christian School formalized its international program in 1996. In the 2023–24 school year it enrolled 277 students from preschool through twelfth grade.[^sf][^ncessf]
+San Francisco Christian School formalized its international program in 1996. In the 2023–24 school year it enrolled 277 students from preschool through twelfth grade.[^handbook][^sf][^ncessf]
 
 ## References
 
@@ -39,4 +37,3 @@ San Francisco Christian School formalized its international program in 1996. In 
 [^family]: [“Biography,”](https://allegramcbirney.com/biography/) compiled from Allegra McBirney’s accounts of the family, the mission, Jack’s schools and his trips to Russia.
 [^schools]: The King’s Academy, [“TKA History,”](https://www.tka.org/about/what-we-stand-for/tka-history) founding account and timeline, 1991–2020.
 [^campus]: San Francisco Christian School, [“Campus & Location,”](https://www.sfchristianschool.org/about/campus/) Whittier Street campus, and [“Calvary Baptist Church,”](https://www.sfchristianschool.org/faith/calvary-baptist-church/) Mission Street facilities.
-[^teacher]: George Hippe, [ministry résumé](https://eaglesummitministry.org/wp-content/uploads/2014/05/hippe-resume.pdf#page=2), pp. 2–3, Calvary Baptist Church and San Francisco Christian School.

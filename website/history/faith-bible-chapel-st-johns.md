@@ -16,13 +16,11 @@ Faith Bible Chapel is an evangelical, nondenominational church in St. John’s, 
 
 The McBirneys came from California to work with the Canadian Sunday School Mission. Jack used a van to hold summer classes in different parts of the city. The work expanded to include day camps, Sunday school and activities for teenagers. Adults began meeting weekly.[^conference][^interview][^assembly]
 
-On October 1, 1965, *The Muse*, Memorial University’s student newspaper, carried an invitation to the new chapel. The congregation rented the former Elim Tabernacle at 147 Casey Street, near LeMarchant Road. Its Sunday evening service included music and Bible teaching. By October 22 the chapel was advertising Sunday school at four in the afternoon and the evening service at seven. J. C. McBirney was the pastor.[^elim][^muse][^interview][^site]
-
-In April 1966 the chapel announced a series of family meetings with Ted White of Victoria, New Brunswick, the mission’s Maritime superintendent. The program called for an hour of films each evening from April 26 through May 1.[^films]
+On October 1, 1965, *The Muse*, Memorial University’s student newspaper, carried an invitation to the new chapel. The congregation rented the former Elim Tabernacle at 147 Casey Street, near LeMarchant Road. Jack McBirney served as pastor. The Sunday evening service included music and Bible teaching. The following spring the chapel advertised family film nights with Ted White, the mission’s Maritime superintendent.[^elim][^muse][^interview][^site][^films]
 
 ## A site for the congregation
 
-By March 1967 the chapel was meeting at Liverpool Avenue and Suez Street. Sunday school began at 2:30 for children six to ten and at 3:45 for the older ones. In October 1967, after two years in rented quarters, McBirney asked the city for permission to build on a lot in the Wishingwell Road subdivision. He also sought an option on two neighboring lots. A March 1968 notice lists a Thursday evening Bible study alongside the Sunday services.[^classes][^site]
+By March 1967 the chapel was meeting at Liverpool Avenue and Suez Street, where the Sunday school held separate classes for younger and older children. That October, after two years in rented quarters, McBirney asked the city for permission to build on a lot in the Wishingwell Road subdivision. He also sought an option on two neighboring lots.[^classes][^site]
 
 James and Alice Campbell and Robert and Sharon Johnston joined the work in 1968. The Johnstons came from Laurel Bible Chapel in San Diego. Marie Thomson, a children’s worker from California, and Charlottetown Bible Chapel on Prince Edward Island helped support the congregation. In early 1969 the group bought a camp in Paradise, where it held weeklong sessions for children and teenagers.[^assembly]
 

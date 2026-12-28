@@ -17,19 +17,23 @@ John Connor “Jack” McBirney (1928–2011) was a civil engineer, missionary a
 
 Jack was born on April 21, 1928, in Toledo, Ohio. He had a twin brother, James Stanley McBirney. Their father, Stanley Ward McBirney, was from Iowa and their mother, Elise Florence Connor, from Montana. The family moved to California in 1935 and settled in Davis, where the boys were in school in 1940.[^twins][^davis][^va][^obit]
 
-Stanley was an agricultural engineer. He headed the U.S. Department of Agriculture’s farm machinery research station in Davis. At Stanford University, James studied industrial engineering and Jack studied civil engineering. The twins joined Phi Delta Theta.[^station][^stanford][^phi]
+Stanley was an agricultural engineer. He headed the U.S. Department of Agriculture’s farm machinery research station in Davis.[^station]
 
 ## Stanford and Santa Barbara
 
-In February 1949 Jack led his fraternity’s bowling team in a match against Delta Upsilon. With his team still behind on the last ball, he picked up a spare to win 1,435 to 1,434. He knocked down 329 pins in two games, the highest individual score of the evening.[^bowling]
+At Stanford University, James studied industrial engineering and Jack studied civil engineering. Both joined Phi Delta Theta. In a 1949 bowling match, Jack’s spare on the last ball gave the fraternity a one-point win.[^stanford][^phi][^bowling]
 
 In January 1950 *The Stanford Daily* announced Jack’s engagement to [Allegra Isaak](allegra-mcbirney-1927.md), an English student at Stanford. They married that year. He earned his B.S. in civil engineering in 1951.[^engagement][^stanford][^letters]
 
-The McBirneys settled in Santa Barbara. They lived on Mission Park Drive by 1952 and on Calle Fresno by 1960. Allegra drew on family life there for her book [*Little Stories from Mike’s House*](little-stories-from-mikes-house.md). Jack held California civil engineering license 9582. His engineering career in Santa Barbara spanned thirteen years.[^cupboard][^addresses][^stanford][^engineer][^obit]
+The McBirneys settled in Santa Barbara, where Jack’s career as a civil engineer spanned thirteen years. They lived on Mission Park Drive by 1952 and on Calle Fresno by 1960. Allegra drew on family life there for her book [*Little Stories from Mike’s House*](little-stories-from-mikes-house.md).[^stanford][^engineer][^obit][^addresses][^cupboard]
+
+In “Family Prayers,” published in 1960, Allegra described the children gathering at their father’s call. The youngest climbed into his lap with a doll and a toy suitcase. After asking for a blessing on each member of the family, she asked God to “bless our sins.” Allegra wondered how often her own prayers amounted to the same request.[^familyprayer]
 
 ## The decision to go to Newfoundland
 
-Jack grew up in the Lutheran Church and was a regular churchgoer. In an interview in St. John’s he dated his conversion to 1956, when he heard a Billy Graham service on the radio. At first he worked through existing churches. In 1961 he decided to devote himself to Christian service. He took leave from engineering and spent a year at the Child Evangelism Institute in Michigan.[^interview]
+Jack grew up in the Lutheran Church and was a regular churchgoer. In an interview in St. John’s he dated his conversion to 1956, when he heard a Billy Graham service on the radio. While they were living in Santa Barbara, he and Allegra began teaching a [children’s Bible class at a trailer court](allegra-mcbirney-1927.md#why-newfoundland) on the edge of town.[^interview][^court]
+
+In 1961 he decided to devote himself to Christian service. He took leave from engineering and spent a year at the Child Evangelism Institute in Michigan.[^interview]
 
 Letters from people in Newfoundland who knew the child evangelism movement convinced him that children on the island needed Bible teachers. Jack and Allegra visited in 1963. In 1964 they moved to St. John’s with five children to work with the Canadian Sunday School Mission. That September Jack attended the mission’s conference in Corner Brook.[^interview][^conference]
 
@@ -55,6 +59,7 @@ When Jack developed Alzheimer’s disease, Allegra stopped her speaking tours to
 
 [^stanford]: Stanford Alumni Association, [*Stanford Alumni, 1891–1955*, vol. 1](https://stacks.stanford.edu/file/xt336yr6280/00002791_mixed.pdf#page=187) (1956), p. 372, middle column, three McBirney entries.
 [^interview]: [“Interview with Pastor J.C. McBirney,”](https://collections.mun.ca/digital/collection/telegram21/id/200647) *Evening Telegram* (St. John’s), May 13, 1966, p. 2. · [Full issue](https://dai.mun.ca/PDFs/telegram/EveningTelegram19660513.pdf#page=2)
+[^court]: Allegra McBirney, “Missionary Journey to the Edge of Town,” *Moody Monthly*, April 1960, [p. 74](https://archive.org/details/sim_moody_1960-04_60_8/page/n75/mode/1up) and [p. 76](https://archive.org/details/sim_moody_1960-04_60_8/page/n77/mode/1up).
 [^obit]: [“John (Jack) McBirney,”](https://www.almanacnews.com/wp-content/uploads/2011/12/2011_12_07.alm_.section2.pdf#page=10) *The Almanac*, December 7, 2011, p. 30. · [Online obituary](https://www.almanacnews.com/community/2011/12/07/obituary-john-jack-mcbirney/)
 [^sf]: San Francisco Christian School, [“Our History,”](https://www.sfchristianschool.org/about/history/) opening account and timeline, 1971–96.
 [^schools]: The King’s Academy, [“TKA History,”](https://www.tka.org/about/what-we-stand-for/tka-history) founding account and timeline, 1991–2020.
@@ -67,6 +72,7 @@ When Jack developed Alzheimer’s disease, Allegra stopped her speaking tours to
 [^engagement]: [“Engagements,”](https://archives.stanforddaily.com/1950/01/10?page=2&section=MODSMD_ARTICLE37#article) *The Stanford Daily*, January 10, 1950, p. 2, Lagunita Court.
 [^letters]: Gretchen Louise, [“Heaven is my home, earth is my business address,”](https://kindredgrace.com/allegra-mcbirney/) childhood and marriage, “Writing Stories,” “Ministry to Military Families” and excerpts from *Two Branches, One Vine* and Allegra’s letters of 1997, 2011, 2012, 2016 and 2017.
 [^cupboard]: Allegra McBirney, [2014 letter on *Little Stories from Mike’s House*](https://allegramcbirney.com/books/little-stories-mikes-house/), “About the Book.”
+[^familyprayer]: Allegra McBirney, [“Family Prayers,”](https://archive.org/details/sim_moody_1960-10_61_2/page/n73/mode/1up) *Moody Monthly*, October 1960, p. 72.
 [^addresses]: *Santa Barbara and All Other Communities in the Southern Section of Santa Barbara County*, [July 1952, listings effective May 9](https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:usteledirec03588:usteledirec03588_0505/full/pct:50.0/0/default.jpg), [A. F. Isaak, p. 38](https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:usteledirec03588:usteledirec03588_0524/full/pct:50.0/0/default.jpg) and [John C. McBirney, p. 48](https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:usteledirec03588:usteledirec03588_0529/full/pct:50.0/0/default.jpg).
 [^engineer]: California Board for Professional Engineers, Land Surveyors, and Geologists, [civil engineering licenses](https://bpelsg.ca.gov/pubs/num_eng_82.pdf#page=28), CE-28, no. 9582. [Santa Barbara telephone directory](https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:usteledirec03591:usteledirec03591_0048/full/pct:50.0/0/default.jpg), July 1960, p. 74.
 [^conference]: [“Three-day Sunday School Mission conference concludes here today,”](https://collections.mun.ca/digital/collection/westernstar/id/77437) *Western Star* (Corner Brook), September 3, 1964, p. 2. · [Full issue](https://dai.mun.ca/PDFs/westernstar/WesternStar19640903.pdf#page=2)

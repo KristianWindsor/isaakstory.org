@@ -6,7 +6,7 @@ facts:
   First campus: Los Altos, California
   Campus since 1993: Sunnyvale, California
   First principal: "[Jack McBirney](jack-mcbirney-1928.md)"
-  Grades: 6–12
+  Grades: K–12
 ---
 # The King’s Academy
 
@@ -28,7 +28,9 @@ Twenty students made up the first regular graduating class in June 1995. The aca
 
 ## A long-term home
 
-After considering a move, the academy negotiated a longer lease with the Fremont Union High School District. In January 2010 the district agreed to a term of twenty-five years. At the time the school had 880 students. In 2018 it leased three more buildings and in 2020 moved classes from portable rooms into the renovated buildings. The federal private school survey counted 988 students in grades six through twelve in 2023–24.[^lease][^schools][^ncesacademy]
+After considering a move, the academy negotiated a longer lease with the Fremont Union High School District. In January 2010 the district agreed to a term of twenty-five years. At the time the school had 880 students. By 2019 the academy had leased three more buildings. In 2020 it moved classes from portable rooms into the renovated buildings.[^lease][^schools]
+
+The federal private school survey counted 988 students in grades six through twelve in 2023–24. In 2025 the academy opened an elementary school on the Sunnyvale campus, adding kindergarten through fifth grade.[^ncesacademy][^primary]
 
 ## References
 
@@ -36,3 +38,4 @@ After considering a move, the academy negotiated a longer lease with the Fremont
 [^lease]: The King’s Academy, [“The King’s Academy and Fremont Union High School District Sign 25 Year Lease,”](https://www.tka.org/uploaded/About_Us/Documents/25_Year_Lease.pdf#page=1) January 13, 2010.
 [^district]: Fremont Union High School District, [“District History,”](https://www.fuhsd.org/about-us/who-we-are/district-history) Sunnyvale High School.
 [^ncesacademy]: National Center for Education Statistics, [The King’s Academy](https://nces.ed.gov/surveys/pss/privateschoolsearch/school_detail.asp?ID=A9300097), *Private School Universe Survey*, 2023–24, ID A9300097.
+[^primary]: The King’s Academy, [“The King’s Academy Announces the Launch of TKA Elementary,”](https://www.tka.org/about/communications/board-default-page/~board/news/post/the-kings-academy-announces-the-launch-of-tka-elementary) August 30, 2024, [school profile](https://www.tka.org/about) and [“TKA Launches New Elementary School,”](https://www.niche.com/k12/the-kings-academy-sunnyvale-ca/) *Niche*, second year of the program.

@@ -33,9 +33,11 @@ Friedrich died in November 1930, when Allegra was three. She remembered that he 
 
 ## Cedar Falls and Stanford
 
-In 1935, the year Allegra turned eight, the Isaaks moved to Cedar Falls, Iowa. Her parents ran [Apparel Art](apparel-art.md), a women’s clothing shop on Main Street. As a teenager she waited on customers, designed the window displays and dressed the mannequins. She also wrote music and played the organ at church.[^shop][^iowa][^store][^sundays]
+In 1935, the year Allegra turned eight, the Isaaks moved to Cedar Falls, Iowa. Her parents ran [Apparel Art](apparel-art.md), a women’s clothing shop on Main Street. As a teenager she waited on customers, designed the window displays and dressed the mannequins.[^shop][^iowa][^store]
 
-Allegra recalled writing stories as a girl in the attic, using pencil stubs and the backs of old school papers. In the spring of 1946 she made the honor roll at Iowa State Teachers College in Cedar Falls. She chose Stanford University for the chance to study writing. In January 1947, after two weeks of tryouts, she became one of fourteen new reporters on *The Stanford Daily*.[^letters][^college][^store][^reporters]
+Allegra wrote music and became a church organist at fifteen. “I wanted my music to be noticed,” she recalled. One piece she played could leave the congregation silent. Years later, convinced she was playing it for her own glory, she threw the music into the fire.[^store][^organ]
+
+As a girl she wrote stories in the attic, using pencil stubs and the backs of old school papers. In the spring of 1946 she made the honor roll at Iowa State Teachers College in Cedar Falls. She chose Stanford University for the chance to study writing. In January 1947, after two weeks of tryouts, she became one of fourteen new reporters on *The Stanford Daily*.[^letters][^college][^store][^reporters]
 
 On January 10, 1950, the *Daily* printed an announcement from Lagunita Court of her engagement to [John Connor “Jack” McBirney](/family-tree/#person/c211s), a civil engineering student. Allegra earned her A.B. in English that year, and the two married.[^engagement][^stanford][^letters]
 
@@ -43,15 +45,21 @@ In February 1951 the *Daily* published a letter signed Allegra McBirney defendin
 
 ## Writing in Santa Barbara
 
-The McBirneys settled in Santa Barbara, California, where Jack worked as a civil engineer. They raised six children. Allegra kept notes on what the children said and did. These became [*Little Stories from Mike’s House*](little-stories-from-mikes-house.md), published by Moody Press in 1960.[^obit][^cupboard][^family]
+The McBirneys settled in Santa Barbara, California, where Jack worked as a civil engineer. They raised six children. Allegra turned her notes on what the children said and did into [*Little Stories from Mike’s House*](little-stories-from-mikes-house.md), published by Moody Press in 1960.[^obit][^family][^cupboard][^mike]
 
 By then she had written *A Compass for Prayer* (1955), a book for young people, and the hymn used at the American Lutheran Church’s 1955 Luther League convention in College Station, Texas. A [convention photograph](https://www.flickr.com/photos/elcaarchives/4813206952) shows Jack and Allegra wearing ribbons, with a young son standing between them.[^compass][^league]
 
-In 1960 Zondervan published *Jesus, Friend of Boys and Girls*. Allegra also wrote the words and music for “Prayer” (1961). Her *Christian Family Baby Book* combined religious instruction for parents with space to keep mementos of a baby’s first years.[^books][^prayer][^baby]
+In 1960 Zondervan published *Jesus, Friend of Boys and Girls*. Allegra also wrote the words and music for “Prayer” (1961). Her *Christian Family Baby Book* (1961) combined religious instruction for parents with space to keep mementos of a baby’s first years.[^zondervan][^books][^prayer][^baby]
 
 ## Why Newfoundland
 
-In the early years of their marriage, Allegra and Jack each experienced what they called being born again. Allegra described a night when, in tears, she put her trust in Christ alone for forgiveness. Through [Jack’s training and correspondence](jack-mcbirney-1928.md#the-decision-to-go-to-newfoundland), the couple learned of a need for Bible teachers for children in Newfoundland. They made a short visit in 1963 and moved to St. John’s with their five children in 1964.[^letters][^interview]
+In the early years of their marriage, Allegra and Jack each experienced what they called being born again. Allegra described a night when, in tears, she put her trust in Christ alone for forgiveness.[^letters]
+
+Writing in *Moody Monthly* in April 1960, Allegra recalled that about three years earlier she and Jack had begun praying for a chance to become missionaries. They considered New Guinea, Africa and Formosa. At home in California they started a children’s Bible class in the dusty play yard of a trailer court.[^court]
+
+The wind kept blowing the figures off their flannel board. Some children listened from a tree. When the McBirneys asked what sin was, a boy called down, “Sin is doing bad stuff.” They adopted his definition. When cold weather came, a girl found them a shed next to her home. She hung blankets across the open end and pinned up Bible verses she had copied by hand.[^court]
+
+Through [Jack’s training and correspondence](jack-mcbirney-1928.md#the-decision-to-go-to-newfoundland), the couple learned of a need for Bible teachers for children in Newfoundland. They made a short visit in 1963 and moved to St. John’s with their five children in 1964.[^interview]
 
 The family lived on Topsail Road. Working with the Canadian Sunday School Mission, they ran clubs and day camps, worked with teenagers and held Bible studies for adults in private homes. Allegra wrote that the children shared in the work and that she and Jack never asked for donations. They trusted God to provide for them through other Christians.[^topsail][^assembly][^family][^letters]
 
@@ -101,6 +109,10 @@ Allegra died on May 11, 2020, at ninety-two. She and Jack are buried together at
 [^stanford]: Stanford Alumni Association, [*Stanford Alumni, 1891–1955*, vol. 1](https://stacks.stanford.edu/file/xt336yr6280/00002791_mixed.pdf#page=187) (1956), p. 372, middle column, three McBirney entries.
 [^critics]: Allegra McBirney, [“Critics Leave Her Cold,”](https://archives.stanforddaily.com/1951/02/09?page=2&section=MODSMD_ARTICLE23#article) *The Stanford Daily*, February 9, 1951, p. 2, and [“Critics Fight Back,”](https://archives.stanforddaily.com/1951/02/13?page=2&section=MODSMD_ARTICLE27#article) February 13, p. 2.
 [^obit]: [“John (Jack) McBirney,”](https://www.almanacnews.com/wp-content/uploads/2011/12/2011_12_07.alm_.section2.pdf#page=10) *The Almanac*, December 7, 2011, p. 30. · [Online obituary](https://www.almanacnews.com/community/2011/12/07/obituary-john-jack-mcbirney/)
+[^organ]: Allegra McBirney, [“Music Through the Rafters!”](https://archive.org/details/sim_moody_1959-08_59_12/page/n33/mode/1up) *Moody Monthly*, August 1959, p. 30.
+[^mike]: U.S. Copyright Office, [*Catalog of Copyright Entries*, books and pamphlets, January–June 1960](https://archive.org/details/catalogofcopyrig3141lib/page/420/mode/1up), p. 420, middle column, Allegra McBirney, A451181.
+[^zondervan]: U.S. Copyright Office, *Catalog of Copyright Entries*, books and pamphlets, [July–December 1960](https://archive.org/details/catalogofcopyrig3141libr/page/1425/mode/1up), p. 1425, A474894, and [July–December 1961](https://archive.org/details/catalogofcopyrig3151libr/page/1497/mode/1up), p. 1497, A517896.
+[^court]: Allegra McBirney, “Missionary Journey to the Edge of Town,” *Moody Monthly*, April 1960, [p. 74](https://archive.org/details/sim_moody_1960-04_60_8/page/n75/mode/1up) and [p. 76](https://archive.org/details/sim_moody_1960-04_60_8/page/n77/mode/1up).
 [^cupboard]: Allegra McBirney, [2014 letter on *Little Stories from Mike’s House*](https://allegramcbirney.com/books/little-stories-mikes-house/), “About the Book.”
 [^family]: [“Biography,”](https://allegramcbirney.com/biography/) compiled from Allegra McBirney’s accounts of the family, the mission, Jack’s schools and his trips to Russia.
 [^compass]: Erwin L. Lueker, [review of *A Compass for Prayer*](https://ctsfw.net/media/pdfs/CTMBookReview27-5.pdf#page=11), *Concordia Theological Monthly* 27 (1956), p. 414.

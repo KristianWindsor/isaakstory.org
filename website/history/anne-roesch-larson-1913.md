@@ -26,7 +26,7 @@ The family papers span the years 1847 to 2007. They include Friedrich’s passpo
 
 The collection also preserves everyday objects. There are two shawls made from the wool of the family’s sheep, Rosina’s glasses and crochet work, and [John Roesch’s](john-roesch-1892.md) wartime pay book. Among the photographs are an aerial view of her brother Edward’s farm and more than a hundred folders of family pictures, many with notes on the backs.[^objects]
 
-The finding aid lists Anne’s sister Eva, her husband Albert and their daughters Alice and [Allegra McBirney](allegra-mcbirney-1927.md) together in box 1, folder 50. It identifies folder 56 as Allegra’s memories of the Roesch family.[^isaaks]
+One folder is devoted to Eva, Albert and their daughters Alice and Allegra. Another holds [Allegra McBirney’s](allegra-mcbirney-1927.md) memories of the Roesches.[^isaaks]
 
 ## References
 
@@ -38,6 +38,6 @@ The finding aid lists Anne’s sister Eva, her husband Albert and their daughter
 [^wedding]: South Dakota [record of marriage 71412](https://www.ancestry.com/imageviewer/collections/8561/images/SDVR_M_6-3165) (subscription required), Edmunds County, November 11, 1919.
 [^melvin]: Northern State University, [Melvin Roesch and Sally Roesch Wagner](https://digitalcollections.northern.edu/digital/api/collection/oralhistories/id/3618/download), part 1, 09:00–12:00.
 [^sally]: Northern State University, [Melvin Roesch and Sally Roesch Wagner](https://digitalcollections.northern.edu/digital/api/collection/oralhistories/id/3618/download), part 2, 37:00–38:00.
-[^papers]: [Larson Collection, pp. 4–6](https://nsudigital.org/wp-content/uploads/Anne_Roesch_Larson.pdf#page=4), box 1, folders 11, 19, 22, 42, 50, 56, 60 and 62, and box 2, folder 33.
+[^papers]: [Larson Collection, pp. 4–6](https://nsudigital.org/wp-content/uploads/Anne_Roesch_Larson.pdf#page=4), box 1, folders 11, 19, 22, 42, 60 and 62, and box 2, folder 33.
 [^isaaks]: Northern State University, [*The Anne Roesch Larson Collection*](https://nsudigital.org/wp-content/uploads/Anne_Roesch_Larson.pdf#page=5), finding aid, p. 5, box 1, folders 50 and 56.
 [^objects]: [Larson Collection, pp. 7–9](https://nsudigital.org/wp-content/uploads/Anne_Roesch_Larson.pdf#page=7), box 4, items 10–12, OS1 drawer 5, folder 1, and boxes 7–9.
