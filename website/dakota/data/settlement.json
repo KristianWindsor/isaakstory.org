@@ -32,6 +32,7 @@
     {"id": "akkerman", "name": "Akkerman", "at": [30.3497, 46.2005], "today": "Bilhorod-Dnistrovskyi", "town": true, "note": "The district town."}
   ],
   "voyages": [
+    {"id": "mosel-1876-04", "ship": "Mosel", "arrived": "1876-04-30", "label": "Mosel, 30 April 1876", "source": "mosel-1876"},
     {"id": "mosel-1878-04", "ship": "Mosel", "arrived": "1878-04-13", "label": "Mosel, 13 April 1878", "source": "mosel-april"},
     {"id": "mosel-1878-11", "ship": "Mosel", "arrived": "1878-11-09", "label": "Mosel, 9 November 1878", "source": "mosel-november"},
     {"id": "vaderland-1877-05", "ship": "Vaderland", "arrived": "1877-05", "label": "Vaderland, May 1877", "source": "vaderland"}
@@ -193,6 +194,28 @@
       "title": "St. Petersburg death index, Bessarabia, 1870s",
       "url": "https://www.odessa3.org/collections/stpete/bess/link/bes187xd.txt",
       "links": []
+    },
+    "ed31": {"title": "1880 census, enumeration district 31", "url": "https://archive.org/details/10thcensus0112unit/page/n713/mode/1up", "links": []},
+    "ed29": {"title": "1880 census, enumeration district 29", "url": "https://archive.org/details/10thcensus0112unit/page/n669/mode/1up", "links": []},
+    "august-1833": {
+      "title": "Research notes on August Isaak of Tarutino",
+      "url": "https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/people/august-isaak-1833.md",
+      "links": []
+    },
+    "johann-1842": {
+      "title": "Research notes on Johann Isaak",
+      "url": "https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/people/johann-isaak-1842.md",
+      "links": []
+    },
+    "mosel-1876": {
+      "title": "Mosel passenger list, New York, sworn 1 May 1876",
+      "url": "https://archive.org/details/passengerlistsof0403unit/page/n3/mode/1up",
+      "links": [
+        [
+          "Transcription",
+          "https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/mosel-1876-05-01-passenger-manifest-formatted.md"
+        ]
+      ]
     }
   },
   "households": [
@@ -1557,9 +1580,13 @@
         {"place": "kulm", "years": "1874", "text": "Son Otto’s birth.", "refs": [["births-1870s", "film 1884120/1, p. 264, no. 64"]]}
       ],
       "after": {
-        "text": "Filed first papers in Hutchinson County on 23 April 1878, ten days after landing. Not found in Milltown Township in 1880.",
-        "refs": [["first-papers", "location 345, p. 9, 23 April 1878"]]
-      }
+        "text": "He filed first papers in Hutchinson County on 23 April 1878, ten days after landing. In June 1880 Martin, 36, and Wilhelmina, 33, had the same three sons and a fourth born in Dakota.",
+        "refs": [
+          ["ed31", "p. 16, dwelling 127", "https://archive.org/details/10thcensus0112unit/page/n728/mode/1up"],
+          ["first-papers", "location 345, p. 9, 23 April 1878"]
+        ]
+      },
+      "homes": ["31-127"]
     },
     {
       "id": "tiede",
@@ -1580,9 +1607,13 @@
         }
       ],
       "after": {
-        "text": "Filed first papers in Hutchinson County on 23 April 1878, ten days after landing. Not found in Milltown Township in 1880.",
-        "refs": [["first-papers", "location 345, pp. 8–9, 23 April 1878"]]
-      }
+        "text": "He filed first papers in Hutchinson County on 23 April 1878, ten days after landing. In June 1880 Karl, 60, and Karoline, 56, still had Martin and Alwine at home. Johann, 22, and his wife Sophia shared the dwelling as a second family.",
+        "refs": [
+          ["ed31", "p. 16, dwelling 128", "https://archive.org/details/10thcensus0112unit/page/n728/mode/1up"],
+          ["first-papers", "location 345, pp. 8–9, 23 April 1878"]
+        ]
+      },
+      "homes": ["31-128"]
     },
     {
       "id": "balzer",
@@ -1592,8 +1623,11 @@
       "also": ["Baltzer"],
       "near": {"grade": "unknown", "why": "No Bessarabian record has been matched to this family yet.", "refs": []},
       "after": {
-        "text": "Filed first papers in Hutchinson County on 23 April 1878, ten days after landing. Not found in Milltown Township in 1880.",
-        "refs": [["first-papers", "location 345, p. 10, 23 April 1878"]]
+        "text": "He filed first papers in Hutchinson County on 23 April 1878, ten days after landing. Not identified in 1880. Martin Balzer junior, a widower of 24 in the next township south, may be the same man, but he is three years too old.",
+        "refs": [
+          ["ed31", "p. 14, dwelling 108", "https://archive.org/details/10thcensus0112unit/page/n726/mode/1up"],
+          ["first-papers", "location 345, p. 10, 23 April 1878"]
+        ]
       }
     },
     {
@@ -1615,9 +1649,13 @@
         }
       ],
       "after": {
-        "text": "Filed first papers in Hutchinson County on 23 April 1878, ten days after landing. Not found in Milltown Township in 1880.",
-        "refs": [["first-papers", "location 345, p. 7, 23 April 1878"]]
-      }
+        "text": "Father and son filed first papers in Hutchinson County on 23 April 1878, ten days after landing. In June 1880 they had two dwellings next to each other in the census, spelled “Slenker”. The wives and children match the passenger list, except for the baby Theodor.",
+        "refs": [
+          ["ed31", "p. 15, dwellings 118 and 120", "https://archive.org/details/10thcensus0112unit/page/n727/mode/1up"],
+          ["first-papers", "location 345, p. 7, 23 April 1878"]
+        ]
+      },
+      "homes": ["31-120", "31-118"]
     },
     {
       "id": "torke",
@@ -1625,7 +1663,7 @@
       "people": "Johann, 40, Wilhelmine, 36, and six children",
       "voyage": {"id": "mosel-1878-04", "refs": [["mosel-april", "nos. 246–253", "https://archive.org/details/passengerlistsof0412unit/page/n200/mode/1up"]]},
       "near": {"grade": "unknown", "why": "No Bessarabian record has been matched to this family yet.", "refs": []},
-      "after": {"text": "Not found in the 1880 census of Milltown Township.", "refs": []}
+      "after": {"text": "Not found in the 1880 census of the county.", "refs": []}
     },
     {
       "id": "brost-georg",
@@ -1648,9 +1686,13 @@
         }
       ],
       "after": {
-        "text": "Filed first papers in Hutchinson County on 23 April 1878, ten days after landing. Not found in Milltown Township in 1880.",
-        "refs": [["first-papers", "location 345, p. 8, 23 April 1878"]]
-      }
+        "text": "He filed first papers in Hutchinson County on 23 April 1878, ten days after landing. In June 1880 Georg, 30, and Christine, 26, had two sons and a daughter born in Dakota.",
+        "refs": [
+          ["ed31", "p. 8, dwelling 52", "https://archive.org/details/10thcensus0112unit/page/n720/mode/1up"],
+          ["first-papers", "location 345, p. 8, 23 April 1878"]
+        ]
+      },
+      "homes": ["31-52"]
     },
     {
       "id": "brost-elisabeth",
@@ -1682,9 +1724,13 @@
         }
       ],
       "after": {
-        "text": "Her son Christian had his own household in Milltown Township in 1880. She hasn’t been found.",
-        "refs": [["first-papers", "location 345, p. 11, 1 May 1878"]]
-      }
+        "text": "In June 1880 Elisabeth, 51 and widowed, had Jakob, Friedrich, August and Karl with her. Her son Georg was in the dwelling before hers, and her son Christian in Milltown Township.",
+        "refs": [
+          ["ed31", "p. 8, dwelling 53", "https://archive.org/details/10thcensus0112unit/page/n720/mode/1up"],
+          ["first-papers", "location 345, p. 11, 1 May 1878"]
+        ]
+      },
+      "homes": ["31-53"]
     },
     {
       "id": "koth",
@@ -1710,7 +1756,12 @@
           "refs": [["posttal", "founders, no. 4, and head count, no. 33"]]
         }
       ],
-      "after": {"text": "Not found in the 1880 census of Milltown Township.", "refs": []}
+      "after": {
+        "text": "In June 1880 Christine, 60, was a widow with a dwelling of her own. Her son Gottlieb, 23, had a wife and two sons born in Dakota. The enumerator wrote “Kort”. Both received homesteads in this township under the name Koth.",
+        "refs": [["ed31", "p. 8, dwellings 55 and 57", "https://archive.org/details/10thcensus0112unit/page/n720/mode/1up"]]
+      },
+      "homes": ["31-55", "31-57"],
+      "nearAgain": true
     },
     {
       "id": "woelfle",
@@ -1732,9 +1783,13 @@
         }
       ],
       "after": {
-        "text": "Filed first papers in Hutchinson County on 23 April 1878, ten days after landing. Not found in Milltown Township in 1880.",
-        "refs": [["first-papers", "location 345, p. 5, 23 April 1878"]]
-      }
+        "text": "He filed first papers in Hutchinson County on 23 April 1878, ten days after landing. In June 1880 Konrad, 36, and Anna, 33, had the same three children and a daughter born in Dakota.",
+        "refs": [
+          ["ed31", "p. 13, dwelling 102", "https://archive.org/details/10thcensus0112unit/page/n725/mode/1up"],
+          ["first-papers", "location 345, p. 5, 23 April 1878"]
+        ]
+      },
+      "homes": ["31-102"]
     },
     {
       "id": "bietz",
@@ -1759,9 +1814,13 @@
         }
       ],
       "after": {
-        "text": "Filed first papers in Hutchinson County on 23 April 1878, ten days after landing. Not found in Milltown Township in 1880.",
-        "refs": [["first-papers", "location 345, p. 6, 23 April 1878"]]
-      }
+        "text": "He filed first papers in Hutchinson County on 23 April 1878, ten days after landing. In June 1880 “Frederic Pietz”, 46, and Anna, 45, had Jakob, Josef, Anna, Friedrich and Dorothea with them, each about two years older than on the ship.",
+        "refs": [
+          ["ed30", "p. 19, dwelling 176", "https://archive.org/details/10thcensus0112unit/page/n709/mode/1up"],
+          ["first-papers", "location 345, p. 6, 23 April 1878"]
+        ]
+      },
+      "homes": ["30-176"]
     },
     {
       "id": "weiss",
@@ -1791,9 +1850,10 @@
         }
       ],
       "after": {
-        "text": "Adam and Margaretha, with seven children of the same names, were in the next census district in 1880, p. 14, dwelling 136.",
+        "text": "In June 1880 Adam and Margaretha had all seven children with them. The enumerator wrote “Wisz”.",
         "refs": [["ed30", "p. 14, dwelling 136", "https://archive.org/details/10thcensus0112unit/page/n704/mode/1up"]]
-      }
+      },
+      "homes": ["30-136"]
     },
     {
       "id": "schelske",
@@ -1819,7 +1879,7 @@
           "refs": [["births-1860s", "film 1884092/1, p. 645, no. 12"]]
         }
       ],
-      "after": {"text": "Not found in the 1880 census of Milltown Township.", "refs": []}
+      "after": {"text": "Not found in the 1880 census of the county. A Gottfried Schelske received a homestead southwest of Milltown in 1892.", "refs": []}
     },
     {
       "id": "kern",
@@ -1828,9 +1888,13 @@
       "voyage": {"id": "mosel-1878-04", "refs": [["mosel-april", "nos. 322–323", "https://archive.org/details/passengerlistsof0412unit/page/n201/mode/1up"]]},
       "near": {"grade": "unknown", "why": "No Bessarabian record has been matched to this family yet.", "refs": []},
       "after": {
-        "text": "Filed first papers in Hutchinson County on 23 April 1878, ten days after landing. Not found in Milltown Township in 1880.",
-        "refs": [["first-papers", "location 345, p. 8, 23 April 1878"]]
-      }
+        "text": "He filed first papers in Hutchinson County on 23 April 1878, ten days after landing. In June 1880 August, 23, and Caroline, 24, had a two-month-old daughter. They were listed between the two Johann Schlenkers. The surname is hard to read. A homestead next to the Schlenkers was granted to August Kern in 1887.",
+        "refs": [
+          ["ed31", "p. 15, dwelling 119", "https://archive.org/details/10thcensus0112unit/page/n727/mode/1up"],
+          ["first-papers", "location 345, p. 8, 23 April 1878"]
+        ]
+      },
+      "homes": ["31-119"]
     },
     {
       "id": "haag",
@@ -1839,9 +1903,13 @@
       "voyage": {"id": "mosel-1878-04", "refs": [["mosel-april", "no. 324", "https://archive.org/details/passengerlistsof0412unit/page/n201/mode/1up"]]},
       "near": {"grade": "unknown", "why": "No Bessarabian record has been matched to this family yet.", "refs": []},
       "after": {
-        "text": "A Christian Haag filed first papers in Hutchinson County on 10 May 1878. Not found in Milltown Township in 1880.",
-        "refs": [["first-papers", "location 345, p. 12, 10 May 1878"]]
-      }
+        "text": "A Christian Haag filed first papers in Hutchinson County on 10 May 1878. In June 1880 Christian, 24 and single, was listed right after the Schlenkers from the same ship.",
+        "refs": [
+          ["ed31", "p. 15, dwelling 122", "https://archive.org/details/10thcensus0112unit/page/n727/mode/1up"],
+          ["first-papers", "location 345, p. 12, 10 May 1878"]
+        ]
+      },
+      "homes": ["31-122"]
     },
     {
       "id": "koth-johann",
@@ -1853,7 +1921,10 @@
         "why": "A Johann Koth born at Dennewitz in 1856 has the right age, but no other record connects them.",
         "refs": [["births-1850s", "film 1884101/1, p. 245, no. 24"]]
       },
-      "after": {"text": "Not found in the 1880 census of Milltown Township.", "refs": []},
+      "after": {
+        "text": "Not identified in 1880. Two single men named Johann Koth, both 23, were counted in different parts of the county.",
+        "refs": [["ed30", "p. 20, dwelling 185", "https://archive.org/details/10thcensus0112unit/page/n710/mode/1up"]]
+      },
       "stays": [
         {
           "place": "dennewitz",
@@ -1883,9 +1954,10 @@
         }
       ],
       "after": {
-        "text": "Filed first papers in Hutchinson County in April 1878. The index has 3 April, before the ship landed, probably for 23 April. Not found in Milltown Township in 1880.",
-        "refs": [["first-papers", "location 345, p. 7"]]
-      }
+        "text": "He filed first papers in Hutchinson County in April 1878. The index has 3 April, before the ship landed, probably for 23 April. In June 1880 Andreas, 38, and Anna, 31, had the same four children and a son born in Dakota.",
+        "refs": [["ed31", "p. 15, dwelling 121", "https://archive.org/details/10thcensus0112unit/page/n727/mode/1up"], ["first-papers", "location 345, p. 7"]]
+      },
+      "homes": ["31-121"]
     },
     {
       "id": "kiehlbauch",
@@ -1893,7 +1965,7 @@
       "people": "Christian, 16",
       "voyage": {"id": "mosel-1878-04", "refs": [["mosel-april", "no. 334", "https://archive.org/details/passengerlistsof0412unit/page/n201/mode/1up"]]},
       "near": {"grade": "unknown", "why": "No Bessarabian record has been matched to this family yet.", "refs": []},
-      "after": {"text": "Not found in the 1880 census of Milltown Township.", "refs": []}
+      "after": {"text": "Not found in the 1880 census of the county. Joseph and Leonhard Kiehlbauch received homesteads in its southwest in 1887.", "refs": []}
     },
     {
       "id": "pahlke",
@@ -1902,8 +1974,11 @@
       "voyage": {"id": "mosel-1878-04", "refs": [["mosel-april", "nos. 335–337", "https://archive.org/details/passengerlistsof0412unit/page/n201/mode/1up"]]},
       "near": {"grade": "unknown", "why": "No Bessarabian record has been matched to this family yet.", "refs": []},
       "after": {
-        "text": "Filed first papers in Hutchinson County on 30 April 1878. Not found in Milltown Township in 1880.",
-        "refs": [["first-papers", "location 345, p. 10, 30 April 1878"]]
+        "text": "He filed first papers in Hutchinson County on 30 April 1878. In 1880 a John, Elizabeth and William were counted together on land later granted to Johann and Wilhelm Pahlke, but at 34, 35 and 9 they are far too young.",
+        "refs": [
+          ["ed30", "p. 18, dwelling 163", "https://archive.org/details/10thcensus0112unit/page/n708/mode/1up"],
+          ["first-papers", "location 345, p. 10, 30 April 1878"]
+        ]
       }
     },
     {
@@ -1912,7 +1987,11 @@
       "people": "Wilhelm, 22, and Justina, 20",
       "voyage": {"id": "mosel-1878-04", "refs": [["mosel-april", "nos. 338–339", "https://archive.org/details/passengerlistsof0412unit/page/n201/mode/1up"]]},
       "near": {"grade": "unknown", "why": "No Bessarabian record has been matched to this family yet.", "refs": []},
-      "after": {"text": "Not found in the 1880 census of Milltown Township.", "refs": []}
+      "after": {
+        "text": "In June 1880 “William Brietkutz”, 24, and Justina, 22, had a dwelling of their own.",
+        "refs": [["ed30", "p. 21, dwelling 189", "https://archive.org/details/10thcensus0112unit/page/n711/mode/1up"]]
+      },
+      "homes": ["30-189"]
     }
   ]
 }

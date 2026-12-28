@@ -3,76 +3,79 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>From Bessarabia to Milltown Township, 1880 | IsaakStory.org</title>
-    <meta name="description" content="A map of the Isaaks’ neighbors in Dakota in 1880. Compare where each family had lived in Bessarabia, see who crossed on the same ship, and open the records behind each match.">
+    <title>Who Lived Here in 1880? | IsaakStory.org</title>
+    <meta name="description" content="Explore the Dakota prairie around the Isaaks’ farms in 1880. See who lived on each piece of land, which families had been neighbors in Bessarabia, and what stands there today.">
     <link rel="canonical" href="https://isaakstory.org/dakota/">
     <link rel="stylesheet" href="/dakota/dakota.css">
-    <link rel="preload" href="/dakota/data/settlement.json" as="fetch" crossorigin>
+    <link rel="preload" href="/dakota/data/land.json" as="fetch" crossorigin>
     <script type="module" src="/dakota/js/main.js"></script>
 </head>
 <body>
     <header>
         <a href="/">IsaakStory.org</a>
-        <h1>From Bessarabia to Milltown Township, 1880</h1>
+        <h1>Who lived here in 1880?</h1>
     </header>
-    <main>
-        <section id="finder" aria-label="Find a household">
-            <p id="summary">When the census came to Milltown Township in June 1880, the Isaaks were living among other families from Bessarabia.</p>
+    <main id="map">
+        <canvas id="atlas" tabindex="0" role="application" aria-label="Map of Hutchinson County in 1880 and today. Arrow keys move it, plus and minus zoom. The list of households gives the same information."></canvas>
+        <div id="curtain" role="slider" tabindex="0" aria-label="Boundary between 1880 and today" aria-valuemin="0" aria-valuemax="100" hidden><b>1880</b><i></i><b>Today</b></div>
+        <svg id="thread" aria-hidden="true"></svg>
+        <div id="view" role="group" aria-label="Show the land">
+            <button type="button" data-view="then" aria-pressed="true">1880</button>
+            <button type="button" data-view="compare" aria-pressed="false">Compare</button>
+            <button type="button" data-view="now" aria-pressed="false">Today</button>
+        </div>
+        <div id="zoom">
+            <button type="button" id="closer" aria-label="Zoom in">+</button>
+            <button type="button" id="farther" aria-label="Zoom out">−</button>
+            <button type="button" id="county">County</button>
+            <button type="button" id="isaaks">Isaaks</button>
+        </div>
+        <button type="button" id="seek" aria-label="Search and filter"></button>
+        <p id="place" hidden></p>
+        <p id="tip" hidden></p>
+        <p id="credit" hidden>Aerial photographs: USDA, USGS The National Map</p>
+        <details id="legend">
+            <summary>Key</summary>
+            <p>Head of the household born in</p>
+            <ul id="origins"></ul>
+            <p id="faint">Paler with a slanted name: less certain, or a second piece of land</p>
+            <label><input type="checkbox" id="later"> Name people who came later</label>
+        </details>
+        <figure id="inset">
+            <figcaption>Southern Bessarabia</figcaption>
+            <svg id="bessarabia" role="img" aria-label="Map of southern Bessarabia with the villages where these families had lived."></svg>
+        </figure>
+    </main>
+    <aside id="panel">
+        <button type="button" id="grip" aria-expanded="false" aria-controls="sheet"><span></span><b></b><small></small></button>
+        <div id="sheet">
+            <p id="summary">The prairie around the Isaaks’ farms, two years after they landed.</p>
             <form id="find" role="search">
-                <label for="search">Search by surname, person or village</label>
-                <input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="Leischner">
+                <label for="search">Find a family, a village or a street address of today</label>
+                <input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="Leischner, Kulm, 278th St…">
             </form>
             <div id="filters" role="group" aria-label="Filters">
-                <button type="button" id="near" aria-pressed="false"><span>Neighbors in both places</span> <b></b></button>
-                <button type="button" id="mosel" aria-pressed="false"><span>On the <i>Mosel</i> with the Isaaks</span> <b></b></button>
+                <button type="button" id="near" aria-pressed="false"><i class="ring"></i><span>Neighbors in both places</span> <b></b></button>
+                <button type="button" id="mosel" aria-pressed="false"><i class="ship"></i><span>On the <i>Mosel</i> with the Isaaks</span> <b></b></button>
             </div>
-            <p id="results"><span id="status" role="status">Loading the map…</span> <button type="button" id="clear" hidden>Clear</button></p>
+            <p id="results"><span id="status" role="status">Loading the map…</span> <button type="button" id="clear" hidden>Clear</button> <button type="button" id="browse">All households</button></p>
             <p id="chosen" role="status"></p>
-            <div id="list"></div>
+            <div id="list" hidden></div>
+            <article id="household" aria-label="Selected household or land"></article>
+            <button type="button" id="more">How accurate is this?</button>
             <noscript><p>The map needs JavaScript. You can read <a href="https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/topics/milltown-settlement-1880.md">the research notes</a> without it.</p></noscript>
-        </section>
-        <div id="plates">
-            <figure id="dakota-plate">
-                <figcaption><b>Milltown Township</b> T. 99 N., R. 59 W., Dakota Territory</figcaption>
-                <div class="map">
-                    <svg id="dakota" role="img" aria-label="Map of Milltown Township with the households of 1880. The list of households gives the same information."></svg>
-                    <div id="views">
-                        <button type="button" id="isaaks">The Isaaks</button>
-                        <button type="button" id="whole">Whole township</button>
-                    </div>
-                    <div id="zoom">
-                        <button type="button" id="closer" aria-label="Zoom in">+</button>
-                        <button type="button" id="farther" aria-label="Zoom out">−</button>
-                    </div>
-                </div>
-                <div id="caption"><p><b></b> <span></span></p><button type="button" id="more">Read more</button></div>
-            </figure>
-            <figure id="bessarabia-plate">
-                <figcaption><b>Southern Bessarabia</b> Russian Empire, today Ukraine and Moldova</figcaption>
-                <div class="map"><svg id="bessarabia" role="img" aria-label="Map of southern Bessarabia with the villages where these families lived."></svg></div>
-            </figure>
-            <svg id="thread" aria-hidden="true"></svg>
         </div>
-        <article id="household" aria-label="Selected household"></article>
-        <details id="legend" open>
-            <summary>Key</summary>
-            <ul id="key"></ul>
-            <ul id="tints">
-                <li><i class="isaak"></i>Land granted to the Isaaks</li>
-                <li><i class="traced"></i>Land granted to a household from Bessarabia</li>
-                <li><i class="other"></i>Land granted to another 1880 household</li>
-                <li><i class="later"></i>Land not tied to a household of 1880</li>
-            </ul>
-            <label><input type="checkbox" id="grants" checked> Show land grants, 1874–1904</label>
-        </details>
-    </main>
-    <details id="about">
-        <summary>How accurate is this?</summary>
-        <p>The 1880 census lists households in the order the enumerator reached them. It marks the end of Milltown village but gives no other locations. Farm households are therefore placed on land the family received later, between 1882 and 1889. Many probably lived there in 1880. The census can’t prove it, and being listed next to each other isn’t treated as evidence.</p>
-        <p>“Neighbors in both places” needs a record from Bessarabia that puts the family near Gottlieb or August Isaak. Sharing a large village such as Kulm isn’t enough. Documented and probable matches are marked separately. Other Isaaks lived at Dennewitz, Mannsburg and Neu-Posttal. Their relationship to these two brothers isn’t established, so living near them doesn’t count.</p>
-        <p>“On the <i>Mosel</i> with the Isaaks” means the ship that reached New York on 13 April 1878. August Isaak came on the same ship’s November voyage, and Simon Schulz on the <i>Vaderland</i> in 1877, so they aren’t included.</p>
-        <p>Parish entries come from published indexes. Most of the original registers haven’t been checked. The <a href="https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/topics/milltown-settlement-1880.md">research notes</a> explain each match and list what is still open.</p>
-        <p>Land grants and the survey grid are from the <a href="https://glorecords.blm.gov/">Bureau of Land Management</a>, the James River from the <a href="https://www.usgs.gov/national-hydrography">U.S. Geological Survey</a>, and the Bessarabian coast and rivers from <a href="https://www.naturalearthdata.com/">Natural Earth</a>. Rivers and coasts are modern.</p>
-    </details>
+    </aside>
+    <dialog id="about" aria-labelledby="about-title">
+        <form method="dialog"><button aria-label="Close">×</button></form>
+        <h2 id="about-title">How accurate is this?</h2>
+        <p>The 1880 census lists every household by township. Outside the villages it doesn’t say where in the township anyone lived. Farms are therefore placed by matching the people counted that June to the land the government granted them, mostly between 1880 and 1889. Homesteaders had to live on a claim for five years first, so many were already there. A match by name can still be wrong, and some people moved in between.</p>
+        <p>A full-strength color marks the likeliest farm of 1880. Paler land with a slanted name is less certain. It may be a second piece of land, a match in the next township, a name that two people shared, or a homestead whose owner wasn’t found in the census. Land without a name isn’t tied to anyone counted in 1880.</p>
+        <p>“Neighbors in both places” needs a record from Bessarabia that puts the family near Gottlieb or August Isaak, and a home in the same Dakota township or about six miles from Gottlieb’s farm. Sharing a large village such as Kulm isn’t enough. Documented and probable matches are marked separately.</p>
+        <p>“On the <i>Mosel</i> with the Isaaks” means the ship that reached New York on 13 April 1878. August Isaak came on the same ship’s November voyage, and Simon Schulz on the <i>Vaderland</i> in 1877, so they aren’t included. The other families of the county haven’t been checked for their ships or villages.</p>
+        <p>The census of the northern half was transcribed in full. For the southern half only the heads of households and other grown men were read, so search for the men there. Parish entries come from published indexes. The <a href="https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/topics/milltown-settlement-1880.md">research notes</a> explain the method and list what is still open.</p>
+        <h3>Sources of the map</h3>
+        <p>Land grants and the survey grid: <a href="https://glorecords.blm.gov/">Bureau of Land Management</a>. Street addresses, township names and towns: <a href="https://gis.districtiii.org/">Hutchinson County</a>, December 2026. Roads: <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html">U.S. Census Bureau</a>. Rivers, terrain and aerial photographs: <a href="https://www.usgs.gov/the-national-map-data-delivery">U.S. Geological Survey</a>. Bessarabian coast and rivers: <a href="https://www.naturalearthdata.com/">Natural Earth</a>. Rivers and township names are today’s. The aerial photographs are loaded from the Geological Survey as you look at them.</p>
+    </dialog>
 </body>
 </html>

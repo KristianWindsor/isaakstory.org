@@ -116,7 +116,7 @@ done
 [[ $(curl -fsS "$url/dakota/") == "$(cat website/dakota/index.html)" ]] || fail "/dakota/ isn't served"
 check_redirect dakota dakota/
 php scripts/check-dakota.php
-for file in website/dakota/{dakota.css,js/*.js,data/*.json}; do
+for file in website/dakota/{dakota.css,js/*.js,data/*.{json,webp}}; do
     curl --compressed -fsS "$url/${file#website/}" | cmp -s - "$file" || fail "incorrect response for $file"
 done
 

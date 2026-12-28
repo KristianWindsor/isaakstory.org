@@ -1,112 +1,131 @@
 // Writes the list of households and the details of the selected one.
-import { GRADES, bornInRussia, isNeighbor, isTraced, onMosel } from './data.js';
-import { house } from './maps.js';
+import { GRADES, byName, isNeighbor, isTraced, middle, onMosel, today } from './data.js';
+import { originTint } from './atlas.js';
 
 const safe = text => String(text).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const prose = text => safe(text).replace(/\*([^*]+)\*/g, '<i>$1</i>');
 const link = (url, text) => `<a href="${safe(url)}">${text}</a>`;
-const count = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
-const day = iso => { const [y, m, d] = iso.split('-'); return `${d ? +d + ' ' : ''}${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][m - 1]} ${y}`; };
+export const count = (n, one, many = one + 's') => `${n.toLocaleString('en-US')} ${n === 1 ? one : many}`;
+const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const day = iso => { if (!iso) return 'date unknown'; const [y, m, d] = iso.split('-'); return `${d ? +d + ' ' : ''}${months[m - 1]} ${y}`; };
 const patentUrl = id => `https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D${id}`;
+const KINDS = { homestead: 'Homestead', cash: 'Cash purchase', timber: 'Timber culture claim', warrant: 'Military bounty warrant', scrip: 'Scrip', allotment: 'Allotment' };
+const distance = miles => miles < .15 ? 'next to it' : miles < .375 ? 'a quarter of a mile' : miles < .625 ? 'half a mile' : miles < .95 ? 'three quarters of a mile' : miles < 1.05 ? 'a mile' : `${miles.toFixed(1)} miles`;
+const area = h => `${h.township.now} Township`;
 
-export function icon(h) {
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('viewBox', '-12 -12 24 24');
-    svg.setAttribute('aria-hidden', 'true');
-    house(svg, h, h.home?.kind !== 'land');
-    return svg;
-}
+// Google's documented links, which need no key
+const google = (kind, values) => `https://www.google.com/maps/${kind}/?${new URLSearchParams({ api: 1, ...values })}`;
+const spot = ([lon, lat]) => `${lat.toFixed(5)},${lon.toFixed(5)}`;
 
-export function listHouseholds(root, groups, selected, data) {
-    const focused = root.contains(document.activeElement) ? document.activeElement.dataset.id : null;
+const where = h => h.shipmate ? 'Not identified in 1880' : h.home.town ? `${h.home.town} village` : `${area(h)}${h.home.grant ? '' : ', farm unknown'}`;
+export function listHouseholds(root, groups, selected, { most = Infinity } = {}) {
+    let left = most;
     root.replaceChildren(...groups.filter(([, list]) => list.length).map(([title, list, about]) => {
-        const section = document.createElement('section');
-        section.innerHTML = `<h3>${safe(title)} <span>${list.length}</span></h3>${about ? `<p>${safe(about)}</p>` : ''}<ul></ul>`;
-        section.querySelector('ul').append(...list.map(h => {
-            const li = document.createElement('li'), button = document.createElement('button');
-            const villages = [...new Set((h.stays ?? []).filter(s => s.sure !== false).map(s => data.places[s.place].name))].join(', ');
-            const where = h.shipmate ? '' : h.home.kind === 'village' ? 'Milltown village' : h.home.kind === 'unknown' ? 'not placed on the map' : '';
-            button.type = 'button';
-            button.dataset.id = h.id;
-            if (h.id === selected) button.setAttribute('aria-current', 'true');
-            button.innerHTML = `<span><b>${safe(h.name)}</b><small>${safe([villages, where].filter(Boolean).join(' · ') || (h.shipmate ? 'village not found' : h.people[0][3]))}</small></span>`;
-            button.prepend(icon(h));
-            li.append(button);
-            return li;
-        }));
+        const section = document.createElement('section'), shown = list.slice(0, Math.max(0, left));
+        left -= shown.length;
+        section.innerHTML = `<h3>${safe(title)} <span>${list.length.toLocaleString('en-US')}</span></h3>${about ? `<p>${safe(about)}</p>` : ''}<ul>${shown.map(item => item.street
+            ? `<li><button type="button" data-address="${item.id}"><i class="pin"></i><span><b>${safe(item.label)}</b><small>See who had this land in 1880</small></span></button></li>`
+            : `<li><button type="button" data-id="${item.id}"${item.id === selected ? ' aria-current="true"' : ''}><i style="background:${originTint(item)}"></i><span><b>${safe(item.name)}</b><small>${safe(where(item))}${item.shipmate ? '' : ` · born in ${safe(item.born)}`}</small></span>${onMosel(item) ? '<em class="april" title="On the April 1878 Mosel">⛵︎</em>' : ''}${isNeighbor(item) ? '<em class="near" title="Neighbor in both places"></em>' : ''}</button></li>`).join('')}</ul>${shown.length < list.length ? `<p>${count(list.length - shown.length, 'more')} not shown. Keep typing to narrow the list.</p>`.replace('mores', 'more') : ''}`;
         return section;
     }));
-    if (focused) root.querySelector(`[data-id="${focused}"]`)?.focus({ preventScroll: true });
 }
 
 function sources(refs, data) {
     if (!refs?.length) return '';
-    return `<ul class="sources">${refs.map(([key, where, url]) => {
+    return `<ul class="sources">${refs.map(([key, at, url]) => {
         const s = data.sources[key];
-        const more = s.links.map(([label, href]) => ` · ${link(href, safe(label))}`).join('');
-        return `<li>${link(url ?? s.url, safe(s.title))}${where ? `, ${safe(where)}` : ''}${more}</li>`;
+        return `<li>${link(url ?? s.url, safe(s.title))}${at ? `, ${safe(at)}` : ''}${s.links.map(([label, href]) => ` · ${link(href, safe(label))}`).join('')}</li>`;
     }).join('')}</ul>`;
 }
 
-const distance = miles => miles === 0 ? 'It touches Gottlieb Isaak’s.' : `It lies ${miles === .25 ? 'a quarter of a mile' : miles === .5 ? 'half a mile' : miles >= .95 && miles < 1.05 ? 'a mile' : `${miles.toFixed(1)} miles`} from Gottlieb Isaak’s.`;
-
-function land(ids, data) {
-    return `<ul class="land">${ids.map(id => {
-        const p = data.patentById[id];
-        return `<li><b>${safe(p.land)}</b><br>${safe(p.kind)} granted to ${safe(p.names.join(' and '))}, ${link(patentUrl(p.id), day(p.date))}</li>`;
+function grants(list, data) {
+    return `<ul class="land">${list.map(([id, note]) => {
+        const g = data.grants[id];
+        return `<li><button type="button" data-id="${id}">${safe(g.land.replaceAll(/T(\d+)N R(\d+)W §(\d+)/g, 'Section $3, T. $1 N., R. $2 W.,'))}</button><br>${KINDS[g.kind]}, ${Math.round(g.acres)} acres, to ${safe(g.names.join(' and '))}, ${link(patentUrl(g.records[0]), day(g.date))}${note ? `<br><small>${note}</small>` : ''}</li>`;
     }).join('')}</ul>`;
 }
+const doubt = (id, grade, data) => ({
+    next: 'The census counted this household in the next township, so the match is less certain.',
+    maybe: 'Possibly theirs.',
+    shared: `${count(new Set(data.parcel[id].claims.map(c => c.h.id)).size, 'household')} nearby had someone of this name, so it may be another’s.`,
+})[grade] ?? '';
 
-function dakota(h, data) {
-    if (h.shipmate) return `<p>${prose(h.after.text)}</p>${sources(h.after.refs, data)}`;
-    const size = count(h.people.length, 'person', 'people');
-    const place = {
-        village: 'The census puts this household in the town of Milltown. It doesn’t say which house.',
-        land: `The census doesn’t say where on the prairie they lived. The map puts them on land this family received later.${h.home.miles === undefined ? '' : ' ' + distance(h.home.miles)}`,
-        unknown: 'The census doesn’t say where in the township they lived, and no later land is known to be theirs. They aren’t placed on the map.',
-    }[h.home.kind];
-    return `<h4>June 1880</h4>
-        <p>${size} in ${h.dwellings.length === 1 ? 'dwelling' : 'dwellings'} ${h.dwellings.join(' and ')}. ${place}</p>
-        <details><summary>Who was counted</summary><table><tbody>${h.people.map(([name, age, relation, born]) => `<tr><td>${safe(name)}</td><td>${safe(age.includes('/') ? `${age.split('/')[0]} mo.` : age)}</td><td>${safe(relation || '—')}</td><td>${safe(born)}</td></tr>`).join('')}</tbody></table></details>
-        ${sources(h.census, data)}
-        ${h.land ? `<h4>Land granted ${h.land.some(id => data.patentById[id].date < '1880-06') ? 'before and after 1880' : 'later'}</h4>${land(h.land, data)}` : ''}
-        ${h.maybeLand ? `<h4>Possibly theirs</h4>${land(h.maybeLand, data)}` : ''}
-        ${h.landNote ? `<p>${prose(h.landNote)}</p>` : ''}
-        ${sources(h.landRefs, data)}`;
+// The land today: its address, the nearest crossroads and the way to Google Maps
+function now(parcel, { addresses, roads }, chosen) {
+    const at = middle(parcel.grant), t = today(parcel.rings, at, addresses, roads), corner = t.corner;
+    const list = t.here.slice(0, 6).map(a => `<li${a.id === chosen?.id ? ' class="chosen"' : ''}><b>${safe(a.label)}</b> ${link(google('search', { query: `${a.label}, SD` }), 'Google Maps')} · ${link(google('dir', { destination: spot(a.at) }), 'Directions')}</li>`).join('');
+    return `<section class="now"><h3>The same land today</h3>
+        ${t.here.length ? `<ul class="addresses">${list}</ul>${t.here.length > 6 ? `<p>and ${count(t.here.length - 6, 'more address', 'more addresses')}.</p>` : ''}` : `<p>No street address on it today. The nearest is <b>${safe(t.nearest.label)}</b>, ${distance(t.nearest.miles)}${t.nearest.miles < .15 ? '' : ` ${t.nearest.way} of its middle`}.</p>`}
+        <p>${corner.miles < .15 ? 'At' : `${distance(corner.miles).replace(/^./, c => c.toUpperCase())} ${{ north: 'south', south: 'north', east: 'west', west: 'east', northeast: 'southwest', southwest: 'northeast', northwest: 'southeast', southeast: 'northwest' }[corner.way]} of`} the corner of ${safe(corner.streets.join(' and '))}. ${link(`https://www.google.com/maps/@?${new URLSearchParams({ api: 1, map_action: 'map', center: spot(at), zoom: 16, basemap: 'satellite' })}`, 'See it in Google Maps')}</p>
+        <p class="aside">This is private land. Please look from the road.</p></section>`;
+}
+const pictures = '<div class="pair"><button type="button" data-view="compare" aria-label="Compare 1880 with today on the map"><figure><canvas id="then"></canvas><figcaption>1880</figcaption></figure><figure><canvas id="now"></canvas><figcaption>Today</figcaption></figure></button></div>';
+
+function census(h, data) {
+    if (h.shipmate) return `<section><h3>In Dakota</h3><p>${prose(h.after.text)}</p>${sources(h.after.refs, data)}</section>`;
+    const farms = h.land.length ? `<section><h3>Land in their name</h3>${grants(h.land.map(([id, grade]) => [id, doubt(id, grade, data)]), data)}${h.landNote ? `<p>${prose(h.landNote)}</p>` : ''}${sources(h.landRefs, data)}</section>` : '';
+    if (h.uncounted) return farms;
+    const others = h.others ? ` The dwelling also held ${safe(h.others.map(o => o.replace(/^(.*) (\d+)$/, '$1, $2')).join('; '))}.` : '';
+    const full = h.census[0][0] === 'census' || h.after;
+    const lived = h.home.town ? `The census puts them in the village of ${h.home.town}. It doesn’t say which house.`
+        : h.home.grant ? `The census names only the township. The map puts them on ${h.home.grant && data.grants[h.home.grant].kind === 'homestead' ? 'their homestead' : 'land they bought'}, which became theirs ${data.grants[h.home.grant].date < '1880-06' ? 'before that' : 'later'}.${h.home.miles ? ` It lies ${distance(h.home.miles).replace('next to it', 'next')} from Gottlieb Isaak’s farm.`.replace('lies next from', 'lies next to') : ''}`
+            : `The census names only the township, and no farm of theirs from that time is known.`;
+    return `<section><h3>June 1880</h3>
+        ${h.after ? `<p>${prose(h.after.text)}</p>` : ''}
+        <p>${full ? `${count(h.people.length, 'person', 'people')} in ${h.dwellings.length === 1 ? 'dwelling' : 'dwellings'} ${h.dwellings.join(' and ')}` : `${safe(h.as ?? h.name)}, ${safe(h.age)}, headed dwelling ${h.dwellings[0]}`}, ${area(h)}.${others} ${lived}</p>
+        ${full && h.people.length > 1 ? `<details><summary>Who was counted</summary><table><tbody>${h.people.map(([name, age, relation, born]) => `<tr><td>${safe(name)}</td><td>${safe(age.includes('/') ? `${age.split('/')[0]} mo.` : age)}</td><td>${safe(relation || '—')}</td><td>${safe(born)}</td></tr>`).join('')}</tbody></table></details>` : ''}
+        ${sources(h.after ? [...h.after.refs, ...h.census.filter(c => !h.after.refs.some(r => r[0] === c[0]))] : h.census, data)}</section>
+        ${farms}`;
 }
 
 function bessarabia(h, data) {
-    if (!h.stays) return `<p>${h.shipmate || bornInRussia(h) ? 'No village has been found yet.' : `This household has no known tie to Bessarabia. The census gives the head’s birthplace as ${safe(h.people[0][3])}.`}</p>`;
-    return `<ol class="stays">${h.stays.map(s => {
-        const place = data.places[s.place];
-        return `<li${s.sure === false ? ' class="unsure"' : ''}><h4>${safe(place.name)}${s.sure === false ? ' <em>uncertain</em>' : ''}</h4><p class="years">${safe(s.years)}</p><p>${prose(s.text)}</p>${sources(s.refs, data)}</li>`;
-    }).join('')}</ol>`;
+    if (!h.stays) return !h.near ? '' : `<section><h3>In Bessarabia</h3><p>No village has been found yet.</p></section>`;
+    return `<section><h3>In Bessarabia</h3><ol class="stays">${h.stays.map(s => `<li${s.sure === false ? ' class="unsure"' : ''}><h4>${safe(data.places[s.place].name)}${s.sure === false ? ' <em>uncertain</em>' : ''}, ${safe(s.years.replace(/^About/, 'about'))}</h4><p>${prose(s.text)}</p>${sources(s.refs, data)}</li>`).join('')}</ol></section>`;
 }
 
 function crossing(h, data) {
     if (!h.voyage) return '';
-    const ship = data.voyages[h.voyage.id], text = h.shipmate ? `${h.people}.` : h.voyage.text;
+    const ship = data.voyages[h.voyage.id], text = h.voyage.text ?? `${h.people}.`;
     const title = !ship ? 'Ship not found' : `<i>${safe(ship.ship)}</i>, ${day(ship.arrived)}${h.voyage.sure === false ? ' <em>uncertain</em>' : ''}`;
-    const which = onMosel(h) ? 'The Isaaks’ ship.' : ship && h.voyage.sure !== false ? 'A different sailing from Gottlieb Isaak’s.' : '';
-    return `<section class="crossing ${onMosel(h) ? 'april' : ''}"><h3>The crossing</h3><p class="ship">${title}</p><p>${h.id === 'isaak-gottlieb' ? '' : which} ${prose(text)}</p>${sources(h.voyage.refs, data)}</section>`;
+    const which = onMosel(h) ? h.isaak ? '' : 'The Isaaks’ ship. ' : ship && h.voyage.sure !== false ? 'A different sailing from Gottlieb Isaak’s. ' : '';
+    return `<section class="crossing ${onMosel(h) ? 'april' : ''}"><h3>The crossing</h3><p><b>${title}</b></p><p>${which}${prose(text)}</p>${sources(h.voyage.refs, data)}</section>`;
 }
 
-export function showHousehold(root, h, data, { position, total }) {
-    const tags = [];
+export function showHousehold(root, h, data, land, { position, total, among, back, address }) {
+    const tags = [], home = data.parcel[h.home.grant];
     if (h.isaak) tags.push(['isaak', 'The Isaaks']);
-    else if (h.near) tags.push([h.near.grade, h.shipmate && isNeighbor({ ...h, shipmate: false }) ? `${GRADES[h.near.grade].label} in Bessarabia` : GRADES[h.near.grade].label]);
-    if (onMosel(h)) tags.push(['april', 'April 1878 Mosel']);
+    else if (h.near) tags.push([h.near.grade, h.far || h.shipmate ? { documented: 'Documented neighbor in Bessarabia', probable: 'Probable neighbor in Bessarabia' }[h.near.grade] ?? GRADES[h.near.grade].label : GRADES[h.near.grade].label]);
+    if (onMosel(h)) tags.push(['april', 'April 1878 <i>Mosel</i>']);
     root.innerHTML = `
-        <div class="steps"><button type="button" data-step="-1" aria-label="Previous household">‹</button><span>${position ? `${position} of ${total}` : ''}</span><button type="button" data-step="1" aria-label="Next household">›</button></div>
+        <div class="steps">${back ? `<button type="button" data-back>‹ ${safe(back)}</button>` : ''}<span></span>${total > 1 ? `<button type="button" data-step="-1" aria-label="Previous household">‹</button><small>${position ? `${position.toLocaleString('en-US')} of ${total.toLocaleString('en-US')} ${safe(among)}` : ''}</small><button type="button" data-step="1" aria-label="Next household">›</button>` : ''}</div>
         <h2 tabindex="-1">${safe(h.name)}</h2>
-        <p class="tags">${tags.map(([kind, text]) => `<span class="${kind}">${safe(text).replace('Mosel', '<i>Mosel</i>')}</span>`).join('')}</p>
-        ${h.note ? `<p>${prose(h.note)}</p>` : ''}
-        ${h.near ? `<section class="why"><h3>Did they live near the Isaaks?</h3><p>${prose(h.near.why)}</p>${sources(h.near.refs, data)}<p class="grade"><b>${GRADES[h.near.grade].label}.</b> ${GRADES[h.near.grade].about}</p></section>` : ''}
-        <div class="ends">
-            <section><h3>In Dakota</h3>${dakota(h, data)}</section>
-            <section><h3>In Bessarabia</h3>${bessarabia(h, data)}</section>
-        </div>
+        <p class="born">${h.shipmate ? safe(h.people) : `Born in ${safe(h.born)}${h.as && h.as !== h.name ? ` · “${safe(h.as)}” in the census` : ''}`}</p>
+        ${tags.length ? `<p class="tags">${tags.map(([kind, text]) => `<span class="${kind}">${text}</span>`).join('')}</p>` : ''}
+        ${h.note ? `<p>${prose(h.note)}</p>` : ''}${sources(h.noteRefs, data)}
+        ${home ? pictures + now(home, land, address) : ''}
+        ${h.near ? `<section class="why"><h3>Did they live near the Isaaks?</h3><p>${prose(h.near.why)}</p>${h.far && ['documented', 'probable'].includes(h.near.grade) ? `<p>In Dakota they settled farther off${h.home.miles ? `, ${distance(h.home.miles)} from Gottlieb` : ''}, so the filter leaves them out.</p>` : ''}${sources(h.near.refs, data)}<p class="aside"><b>${GRADES[h.near.grade].label}.</b> ${GRADES[h.near.grade].about}</p></section>` : ''}
+        ${census(h, data)}
+        ${bessarabia(h, data)}
         ${crossing(h, data)}`;
+    return home;
 }
 
-
+export function showParcel(root, parcel, data, land, { back, address }) {
+    const g = parcel.grant, claims = [...new Map(parcel.claims.map(c => [c.h.id, c.h])).values()].sort(byName);
+    const said = {
+        reserve: 'This was part of the Yankton Reservation in 1880. It was allotted to members of the Yankton tribe in the 1890s.',
+        early: `${safe(g.names.join(' and '))} received this homestead in ${g.date.slice(0, 4)}. The law asked for five years on the land first, so they probably lived here around 1880, though the census search didn’t find them.`,
+        later: 'Nobody counted in the 1880 census has been tied to this land.',
+        shared: `The name fits ${count(claims.length, 'household')} counted nearby in 1880.`,
+        also: 'Someone counted nearby in 1880 received this land as well as, or instead of, a farm from that time.',
+        home: '',
+    }[parcel.kind];
+    root.innerHTML = `
+        <div class="steps">${back ? `<button type="button" data-back>‹ ${safe(back)}</button>` : ''}</div>
+        <h2 tabindex="-1">${parcel.kind === 'later' || parcel.kind === 'reserve' ? 'Unnamed in 1880' : safe(parcel.name.replace(/ \?$/, ''))}</h2>
+        <p>${said}</p>
+        ${claims.length ? `<ul class="people">${claims.map(h => `<li><button type="button" data-id="${h.id}"><i style="background:${originTint(h)}"></i>${safe(h.name)}, ${safe(where(h))}</button></li>`).join('')}</ul>` : ''}
+        ${pictures}${now(parcel, land, address)}
+        <section><h3>The land grant</h3>${grants([[parcel.id, '']], data).replace(/<button[^>]*>|<\/button>/g, '')}</section>`;
+}
+export { isTraced };
