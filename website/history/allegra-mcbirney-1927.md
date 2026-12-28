@@ -37,9 +37,11 @@ In 1935, the year Allegra turned eight, the Isaaks moved to Cedar Falls, Iowa. H
 
 Allegra wrote music and became a church organist at fifteen. “I wanted my music to be noticed,” she recalled. One piece she played could leave the congregation silent. Years later, convinced she was playing it for her own glory, she threw the music into the fire.[^store][^organ]
 
-As a girl she wrote stories in the attic, using pencil stubs and the backs of old school papers. In the spring of 1946 she made the honor roll at Iowa State Teachers College in Cedar Falls. She chose Stanford University for the chance to study writing. In January 1947, after two weeks of tryouts, she became one of fourteen new reporters on *The Stanford Daily*.[^letters][^college][^store][^reporters]
+As a girl she wrote stories in the attic, using pencil stubs and the backs of old school papers. The student directory of Iowa State Teachers College in Cedar Falls listed her as Edith Isaak in 1945 and Edith Allegra Isaak in 1946. That spring she made the honor roll.[^letters][^oldgold][^college]
 
-On January 10, 1950, the *Daily* printed an announcement from Lagunita Court of her engagement to [John Connor “Jack” McBirney](/family-tree/#person/c211s), a civil engineering student. Allegra earned her A.B. in English that year, and the two married.[^engagement][^stanford][^letters]
+Allegra chose Stanford University for the chance to study writing. By October 1946 she was one of the women from Roble Hall scheduled to run the polls in a student election. In January 1947, after two weeks of tryouts, she became one of fourteen new reporters on *The Stanford Daily*.[^store][^polls][^reporters]
+
+On January 10, 1950, the *Daily* printed an announcement from Lagunita Court of her engagement to [John Connor “Jack” McBirney](/family-tree/#person/c211s), a civil engineering student. Allegra earned her A.B. in English with distinction that year, and the two married.[^engagement][^distinction][^stanford][^letters]
 
 In February 1951 the *Daily* published a letter signed Allegra McBirney defending the Swedish film *The Children* against two of the paper’s critics. She admired the film’s simplicity. “Seems it’s a sign of weakness to give credit to anything like that once you’re in college,” she wrote. One critic spent part of the weekend in the library looking for other reviews and answered her in Tuesday’s paper.[^critics]
 
@@ -91,6 +93,9 @@ Allegra died on May 11, 2020, at ninety-two. She and Jack are buried together at
 
 ## References
 
+[^oldgold]: Iowa State Teachers College, *Old Gold*, student directories, [1945, p. 233](https://www.e-yearbook.com/yearbooks/Iowa_State_Teachers_College_Old_Gold_Yearbook/1945/Page_235.html) and [1946, p. 265](https://www.e-yearbook.com/yearbooks/Iowa_State_Teachers_College_Old_Gold_Yearbook/1946/Page_269.html) (subscription required for images). · [University of Northern Iowa, 1945](https://scholarworks.uni.edu/uni_yearbooks/46/) and [1946](https://scholarworks.uni.edu/uni_yearbooks/47/)
+[^polls]: [“ASSU Holds Elections Today,”](https://archives.stanforddaily.com/1946/10/16?page=1&section=MODSMD_ARTICLE27#article) *The Stanford Daily*, October 16, 1946, p. 1, rightmost column, Cellar, 11–12.
+[^distinction]: [“Graduation Honors Listed,”](https://archives.stanforddaily.com/1950/05/29?page=1&section=MODSMD_ARTICLE11#article) *The Stanford Daily*, May 29, 1950, p. 1, “Distinction.”
 [^home]: Gretchen Louise, [“Very Special Stories for the Young in Heart,”](https://allegramcbirney.com/) Allegra McBirney’s family website, opening account and correspondence.
 [^voice]: Gretchen Louise, [“Heaven is my home, earth is my business address,”](https://kindredgrace.com/allegra-mcbirney/) *Kindred Grace*, “A Time For Sharing” and “61 Years of Ministry and Marriage.”
 [^assembly]: Robert L. Peterson, [*A History of Some Assemblies of Christians in the United States and Canada*](https://kee-ministry-library.netlify.app/files/peterson-history-of-some-assemblies.pdf#page=761) (1999), “Newfoundland and Labrador,” pp. 761–62. · [Online text](https://kee-ministry-library.netlify.app/works/peterson-history-of-some-assemblies/#canada-atlantic-provinces)
@@ -106,7 +111,7 @@ Allegra died on May 11, 2020, at ninety-two. She and Jack are buried together at
 [^college]: University of Northern Iowa, [“Spring quarter honor roll,”](https://indexuni.library.uni.edu/publications/public-relations-news-release/1946-07-29/spring-quarter-honor-roll) *IndexUNI*, July 29, 1946, news release 259, p. 1, entry for Allegra Isaak.
 [^reporters]: [“Daily Tryoutees Win Promotions,”](https://archives.stanforddaily.com/1947/01/29?page=4&section=MODSMD_ARTICLE56#article) *The Stanford Daily*, January 29, 1947, p. 4, and [staff list](https://archives.stanforddaily.com/1947/04/15?page=4&section=MODSMD_ARTICLE55#article), April 15, p. 4.
 [^engagement]: [“Engagements,”](https://archives.stanforddaily.com/1950/01/10?page=2&section=MODSMD_ARTICLE37#article) *The Stanford Daily*, January 10, 1950, p. 2, Lagunita Court.
-[^stanford]: Stanford Alumni Association, [*Stanford Alumni, 1891–1955*, vol. 1](https://stacks.stanford.edu/file/xt336yr6280/00002791_mixed.pdf#page=187) (1956), p. 372, middle column, three McBirney entries.
+[^stanford]: Stanford Alumni Association, [*Stanford Alumni, 1891–1955*, vol. 1](https://stacks.stanford.edu/file/xt336yr6280/00002791_mixed.pdf#page=187) (1956), p. 372, middle column, first three McBirney entries.
 [^critics]: Allegra McBirney, [“Critics Leave Her Cold,”](https://archives.stanforddaily.com/1951/02/09?page=2&section=MODSMD_ARTICLE23#article) *The Stanford Daily*, February 9, 1951, p. 2, and [“Critics Fight Back,”](https://archives.stanforddaily.com/1951/02/13?page=2&section=MODSMD_ARTICLE27#article) February 13, p. 2.
 [^obit]: [“John (Jack) McBirney,”](https://www.almanacnews.com/wp-content/uploads/2011/12/2011_12_07.alm_.section2.pdf#page=10) *The Almanac*, December 7, 2011, p. 30. · [Online obituary](https://www.almanacnews.com/community/2011/12/07/obituary-john-jack-mcbirney/)
 [^organ]: Allegra McBirney, [“Music Through the Rafters!”](https://archive.org/details/sim_moody_1959-08_59_12/page/n33/mode/1up) *Moody Monthly*, August 1959, p. 30.

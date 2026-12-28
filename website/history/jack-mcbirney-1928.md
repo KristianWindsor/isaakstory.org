@@ -15,13 +15,17 @@ John Connor “Jack” McBirney (1928–2011) was a civil engineer, missionary a
 
 ## From Toledo to Davis
 
-Jack was born on April 21, 1928, in Toledo, Ohio. He had a twin brother, James Stanley McBirney. Their father, Stanley Ward McBirney, was from Iowa and their mother, Elise Florence Connor, from Montana. The family moved to California in 1935 and settled in Davis, where the boys were in school in 1940.[^twins][^davis][^va][^obit]
+Jack was born on April 21, 1928, in Toledo, Ohio. He had a twin brother, James Stanley “Jim” McBirney. Their father, Stanley Ward McBirney, was from Iowa and their mother, Elise Florence Connor, from Montana. The family moved to California in 1935 and settled in Davis, where the boys were in school in 1940.[^twins][^davis][^va][^obit]
 
-Stanley was an agricultural engineer. He headed the U.S. Department of Agriculture’s farm machinery research station in Davis.[^station]
+Stanley was an agricultural engineer. He headed the U.S. Department of Agriculture’s farm machinery research station in Davis. He later worked on machinery for growing and harvesting sugar beets in Fort Collins, Colorado.[^station][^fort]
+
+By 1946 Jack and Jim were seniors at Fort Collins High School. The school yearbook lists both brothers in basketball and track. Jack served as secretary of the school’s Hi-Y club and Jim as treasurer.[^lambkin]
 
 ## Stanford and Santa Barbara
 
-At Stanford University, James studied industrial engineering and Jack studied civil engineering. Both joined Phi Delta Theta. In a 1949 bowling match, Jack’s spare on the last ball gave the fraternity a one-point win.[^stanford][^phi][^bowling]
+At Stanford University, James studied industrial engineering and Jack studied civil engineering. Jack played on the freshman basketball team in 1948. Coming off the bench against Mission High School, he tied teammate Paul Watson for the scoring lead with nine points.[^stanford][^frosh]
+
+Both brothers joined Phi Delta Theta. In a 1949 bowling match, Jack’s spare on the last ball gave the fraternity a one-point win.[^phi][^bowling]
 
 In January 1950 *The Stanford Daily* announced Jack’s engagement to [Allegra Isaak](allegra-mcbirney-1927.md), an English student at Stanford. They married that year. He earned his B.S. in civil engineering in 1951.[^engagement][^stanford][^letters]
 
@@ -57,7 +61,10 @@ When Jack developed Alzheimer’s disease, Allegra stopped her speaking tours to
 
 ## References
 
-[^stanford]: Stanford Alumni Association, [*Stanford Alumni, 1891–1955*, vol. 1](https://stacks.stanford.edu/file/xt336yr6280/00002791_mixed.pdf#page=187) (1956), p. 372, middle column, three McBirney entries.
+[^fort]: USDA, [*Directory of Activities of the Bureau of Plant Industry, Soils, and Agricultural Engineering*, 1947, p. 34](https://upload.wikimedia.org/wikipedia/commons/1/1c/Directory_of_activities_of_the_Bureau_of_Plant_Industry%2C_Soils%2C_and_Agricultural_Engineering%2C_1947_%28IA_directoryofactiv645unit%29.pdf#page=38), Fort Collins, Farm Power and Machinery. Colorado Agricultural Experiment Station, [58th report, p. 51](https://spl.cde.state.co.us/artemis/ucsuserials/ucsu2021internet/ucsu20211945internet.pdf#page=51) and [61st report, p. 38](https://spl.cde.state.co.us/artemis/ucsuserials/ucsu2021internet/ucsu20211948internet.pdf#page=38), cooperators.
+[^lambkin]: Fort Collins High School, *Lambkin* (1946), [senior entries for Jack and Jim McBirney](https://www.e-yearbook.com/yearbooks/Fort_Collins_High_School_Lambkin_Yearbook/1946/Page_28.html), leaves 27–28, and [Hi-Y officers, p. 58](https://www.e-yearbook.com/yearbooks/Fort_Collins_High_School_Lambkin_Yearbook/1946/Page_62.html) (subscription required for images).
+[^frosh]: *The Stanford Daily*, [“Frosh Cagers Win and Lose,”](https://archives.stanforddaily.com/1948/03/01?page=6&section=MODSMD_ARTICLE48#article) March 1, 1948, p. 6, “Frosh Too Tall,” [“Frosh Cagers Seek Repeat Win Over Cal,”](https://archives.stanforddaily.com/1948/03/05?page=6&section=MODSMD_ARTICLE43#article) March 5, p. 6, substitutes, and [“Elections Moved Up,”](https://archives.stanforddaily.com/1948/04/01?page=1&section=MODSMD_ARTICLE1#article) April 1, p. 1, first column, freshman basketball awards.
+[^stanford]: Stanford Alumni Association, [*Stanford Alumni, 1891–1955*, vol. 1](https://stacks.stanford.edu/file/xt336yr6280/00002791_mixed.pdf#page=187) (1956), p. 372, middle column, first three McBirney entries.
 [^interview]: [“Interview with Pastor J.C. McBirney,”](https://collections.mun.ca/digital/collection/telegram21/id/200647) *Evening Telegram* (St. John’s), May 13, 1966, p. 2. · [Full issue](https://dai.mun.ca/PDFs/telegram/EveningTelegram19660513.pdf#page=2)
 [^court]: Allegra McBirney, “Missionary Journey to the Edge of Town,” *Moody Monthly*, April 1960, [p. 74](https://archive.org/details/sim_moody_1960-04_60_8/page/n75/mode/1up) and [p. 76](https://archive.org/details/sim_moody_1960-04_60_8/page/n77/mode/1up).
 [^obit]: [“John (Jack) McBirney,”](https://www.almanacnews.com/wp-content/uploads/2011/12/2011_12_07.alm_.section2.pdf#page=10) *The Almanac*, December 7, 2011, p. 30. · [Online obituary](https://www.almanacnews.com/community/2011/12/07/obituary-john-jack-mcbirney/)
