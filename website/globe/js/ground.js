@@ -4,6 +4,7 @@ import { vector, unproject, smooth } from './geo.js';
 import { SLOTS, sheet, select } from './relief.js';
 import { inYear } from '/borders/js/geo.js';
 import { Lines, bytes, rgb, shared } from './lines.js';
+import { decode, prepareChart, triangles } from './chart.js';
 
 const PAPER = '#efe7d6', SEA = '#d2dedb', LAND = '#f6eedd', INK = '#5d5347';
 // The border map's colors, a little darker, because here they are thin bands like the ones on old hand-colored maps
@@ -151,24 +152,10 @@ const image = (name, onLoad) => {
     return t;
 };
 
-export function decode(list, size) {
-    const out = [];
-    for (let i = 0, x = 0, y = 0; i < list.length; i += 2) out.push([(x += list[i]) / size, (y += list[i + 1]) / size]);
-    return out;
-}
-
-/** Triangles for polygons that were already cut into small cells */
-function mesh(pieces, size, material, order) {
-    const at = [], index = [];
-    for (const rings of pieces) {
-        const [outer, ...holes] = rings.map(r => decode(r, size).map(([x, y]) => new THREE.Vector2(x, y)));
-        const start = at.length / 3;
-        for (const f of THREE.ShapeUtils.triangulateShape(outer, holes)) index.push(f[0] + start, f[1] + start, f[2] + start);
-        for (const v of [outer, ...holes].flat()) at.push(...vector([v.x, v.y]));
-    }
+function mesh({ at, index }, material, order) {
     const geometry = new THREE.BufferGeometry();
-    geometry.setAttribute('position', new THREE.Float32BufferAttribute(at, 3));
-    geometry.setIndex(index);
+    geometry.setAttribute('position', new THREE.BufferAttribute(at, 3));
+    geometry.setIndex(new THREE.BufferAttribute(index, 1));
     const m = new THREE.Mesh(geometry, material);
     m.frustumCulled = false;
     m.renderOrder = order;
@@ -189,17 +176,19 @@ function thin(points, km) {
     });
 }
 
-async function mapData(name) {
-    const r = await fetch('/globe/data/' + name + '.json');
+async function mapFile(name, signal) {
+    const r = await fetch('/globe/data/' + name + '.json', { signal });
     if (!r.ok) throw new Error(name + ' ' + r.status);
-    return r.json();
+    return r;
 }
+const mapData = async name => (await mapFile(name)).json();
 
 // Cache only the textures needed now, and let each arrive independently.
 class Relief {
     constructor(redraw) {
         this.redraw = redraw;
         this.sheets = [];
+        this.loading = 0;
         this.textures = new Array(SLOTS).fill(null);
         this.bounds = Array.from({ length: SLOTS }, () => new THREE.Vector4());
         this.blend = new Float32Array(SLOTS);
@@ -215,11 +204,15 @@ class Relief {
         this.blend.fill(0);
         this.textures.fill(null);
         for (const { item } of wanted) {
+            if (this.loading >= SLOTS) break;
             if (!item.texture) {
+                this.loading++;
                 item.texture = new THREE.TextureLoader().load('/globe/data/relief-' + item.name + '.webp', () => {
+                    this.loading--;
                     item.loaded = performance.now();
                     this.redraw();
                 }, undefined, () => {
+                    this.loading--;
                     item.failed = true;
                     item.texture.dispose();
                     item.texture = null;
@@ -261,18 +254,19 @@ class Relief {
 
 // A closer hydrography layer replaces all the coarse ink in its window.
 // Covering the old lines also lets a river change shape without doubling.
-function waterways(scene, surface, { name, bounds, regional, data }, redraw) {
-    const { unit, water, banks, rivers } = data;
+function waterways(scene, surface, { name, bounds, regional, level, osm, data }, redraw) {
+    const { fill, banks, rivers, dense } = data;
     const region = new THREE.Vector4(...bounds), layers = [];
     const [w, s, e, n] = bounds;
     const cells = [];
     for (let x = w; x < e; x += .25) for (let y = s; y < n; y += .25) {
         cells.push([[x, y, .25, 0, 0, .25, -.25, 0, 0, -.25]]);
     }
-    // The local estuary around Akkerman takes precedence over the sea chart.
-    const order = regional ? 4.1 : 4.5;
-    const areas = [mesh(cells, 1, surface(LAND, 0, region), order), mesh(water, unit, surface(SEA, 1, region), order + .1)];
-    const distance = regional ? image('sea-' + name, redraw) : null;
+    // Each finer chart covers the ink beneath it. The journey maps come
+    // last so the estuaries and ferries keep their local detail.
+    const order = !regional ? 4.7 : level === 'detail' ? 4.4 : 4.1;
+    const areas = [mesh(triangles(cells, 1), surface(LAND, 0, region), order), mesh(fill, surface(SEA, 1, region), order + .1)];
+    const distance = regional && osm ? image('sea-' + name, redraw) : null;
     if (distance) {
         distance.format = THREE.RedFormat;
         for (const { material } of areas) {
@@ -281,17 +275,17 @@ function waterways(scene, surface, { name, bounds, regional, data }, redraw) {
             material.uniforms.uInk = { value: rgb('#4f6d70') };
         }
     }
-    const ink = (paths, width, color, opacity, limit) => {
-        if (!paths.length) return;
-        const m = new Lines(paths.map(path => ({ points: decode(path, unit).map(vector), width })), { order: order + .2, region, color });
+    const ink = (paths, color, opacity, limit) => {
+        if (!paths.a.length) return;
+        const m = new Lines(paths, { order: order + .2, region, color });
         layers.push({ m, opacity, limit });
     };
-    ink(banks, .8, '#5e8186', .77, regional ? 4600 : 400);
-    ink(rivers[2], 1.65, '#547f8c', .95, regional ? 3200 : 450);
-    ink(rivers[1], 1.15, '#65909a', .9, regional ? 950 : 350);
+    ink(banks, '#5e8186', .77, regional ? 4600 : 400);
+    ink(rivers[2], '#547f8c', .95, regional ? 3200 : 450);
+    ink(rivers[1], '#65909a', .9, regional ? 950 : 350);
     // Mountain catchments have thousands of short streams. Reveal those
     // later than the more widely spaced tributaries on the plains.
-    ink(rivers[0], .84, '#79969b', .70, regional ? 360 : rivers[0].length > 1500 ? 84 : 140);
+    ink(rivers[0], '#79969b', .70, regional ? 360 : dense ? 84 : 140);
     const objects = [...areas, ...layers.map(l => l.m)];
     scene.add(...objects);
     return {
@@ -327,10 +321,90 @@ class Water {
         Object.assign(this, { scene, surface, redraw });
         this.regions = [];
         this.visible = new Set();
+        this.recent = new Set();
+        this.queue = Promise.resolve();
         mapData('water').then(data => {
             this.regions = data.map(sheet);
             redraw();
         }).catch(error => console.warn('Local waterways unavailable', error));
+    }
+
+    release(item) {
+        this.recent.delete(item);
+        clearTimeout(item.release);
+        item.layer?.dispose();
+        item.layer = item.data = item.release = null;
+    }
+
+    leave(item) {
+        if (this.recent.has(item)) return;
+        item.request?.abort();
+        item.request = item.bytes = null;
+        if (!item.layer && !item.data) return;
+        if (!item.regional) return this.release(item);
+        // Keep two charts for a quick return. A long pan should not retain
+        // the geometry of every river it crossed.
+        item.layer?.hide();
+        this.recent.add(item);
+        item.release = setTimeout(() => this.release(item), 5000);
+        if (this.recent.size > 2) this.release(this.recent.values().next().value);
+    }
+
+    prepare(bytes) {
+        if (this.worker === undefined) {
+            try {
+                this.worker = new Worker(new URL('./water-worker.js', import.meta.url), { type: 'module' });
+            } catch {
+                this.worker = null;
+            }
+        }
+        if (!this.worker) return prepareChart(bytes);
+        return new Promise((resolve, reject) => {
+            this.worker.onmessage = ({ data }) => {
+                this.worker.onmessage = this.worker.onerror = this.worker.onmessageerror = null;
+                if (data.error) reject(new Error(data.error));
+                else resolve(data);
+            };
+            this.worker.onerror = this.worker.onmessageerror = () => {
+                // A browser may support WebGL but block a module worker.
+                this.worker.terminate();
+                this.worker = null;
+                resolve(null);
+            };
+            this.worker.postMessage(bytes, [bytes]);
+        });
+    }
+
+    async load(item) {
+        const request = item.request = new AbortController();
+        try {
+            const file = await mapFile('water-' + item.name, request.signal);
+            const bytes = await file.arrayBuffer();
+            if (request.signal.aborted) return;
+            // Keep only one job in the worker. A canceled chart drops its
+            // bytes immediately instead of delaying a later view.
+            item.bytes = bytes;
+            const job = this.queue.then(() => {
+                if (request.signal.aborted) return;
+                const pending = item.bytes;
+                item.bytes = null;
+                return this.prepare(pending);
+            });
+            // A broken chart must not stop subsequent jobs or leave the
+            // previous geometry attached to the tail of the queue.
+            this.queue = job.then(() => {}, () => {});
+            const chart = await job;
+            if (request.signal.aborted) return;
+            item.request = null;
+            item.data = chart;
+            this.redraw();
+        } catch (error) {
+            if (request.signal.aborted) return;
+            item.request = null;
+            item.failed = true;
+            this.redraw();
+            console.warn('Waterways unavailable', item.name, error);
+        }
     }
 
     update(view, time) {
@@ -340,36 +414,20 @@ class Water {
         for (const item of this.regions) {
             const entry = wanted.find(w => w.item === item);
             if (!entry) {
-                if (!item.layer || item.release) continue;
-                const release = () => {
-                    item.layer.dispose();
-                    item.layer = item.release = null;
-                };
-                // Avoid triangulating an entire coastline again when a
-                // visitor zooms out and immediately comes back.
-                if (item.regional) {
-                    item.layer.hide();
-                    item.release = setTimeout(release, 5000);
-                } else release();
+                this.leave(item);
                 continue;
             }
-            if (item.release) {
+            if (this.recent.delete(item)) {
                 clearTimeout(item.release);
                 item.release = null;
             }
-            if (!item.request) {
-                item.request = mapData('water-' + item.name).then(data => {
-                    item.data = data;
-                    this.redraw();
-                }).catch(error => {
-                    item.failed = true;
-                    this.redraw();
-                    console.warn('Waterways unavailable', item.name, error);
-                });
-            }
-            if (!item.data) continue;
             if (!item.layer) {
+                if (!item.data) {
+                    if (!item.request) this.load(item);
+                    continue;
+                }
                 item.layer = waterways(this.scene, this.surface, item, this.redraw);
+                item.data = null; // The meshes now own the coordinates.
                 item.loaded = time;
             }
             const fade = view.calm ? 1 : smooth(0, 300, time - item.loaded);
@@ -408,7 +466,7 @@ export class Ground {
         });
         this.water = new Water(scene, surface, redraw);
         const line = list => decode(list, base.unit).map(vector);
-        scene.add(sea, mesh(base.land, base.unit, surface(LAND, 0), 1), mesh(base.lakes, base.unit, surface(SEA, 1), 2));
+        scene.add(sea, mesh(triangles(base.land, base.unit), surface(LAND, 0), 1), mesh(triangles(base.lakes, base.unit), surface(SEA, 1), 2));
         this.coast = new Lines(base.coast.map(l => ({ points: line(l), width: 1.1 })), { order: 4, color: INK });
         scene.add(this.coast);
         scene.add(new Lines(base.shores.map(l => ({ points: line(l), width: .9 })), { order: 4, color: '#4f6d70', opacity: .8 }));

@@ -47,7 +47,7 @@ export function select(sheets, { lon, lat, span }) {
     if (span >= 3000 || Math.abs(lat) >= 70) return [];
     const y = mercator(lat), km = 111.195 * Math.cos(lat * Math.PI / 180);
     const wanted = [];
-    let covered = Infinity;
+    let cover = null;
     for (const item of sheets) {
         if (item.failed) continue;
         const [w, s, e, n] = item.box;
@@ -57,15 +57,26 @@ export function select(sheets, { lon, lat, span }) {
         const near = regional ? smooth(.17, .43, size / span)
             : item.width ? smooth(.24, .95, size / span) : smooth(.43, .82, size / span);
         const far = regional ? smooth(1650, 3000, span) : smooth(1100, 1900, span);
-        const alpha = (1 - far) * near * (1 - smooth(.40, .80, outside / span));
+        // A large regional chart carries the main rivers. At a closer
+        // scale replace it with just the nearby, more detailed charts.
+        const level = item.level === 'detail' ? 1 - smooth(300, 650, span)
+            : item.level === 'overview' ? smooth(175, 375, span) : 1;
+        const alpha = (1 - far) * near * level * (1 - smooth(.40, .80, outside / span));
         if (alpha <= .01) continue;
-        const margin = -outside - .13 * Math.max(e - w, n - s) * km;
-        if (alpha === 1 && margin > 1.6 * span) covered = Math.min(covered, item.resolution);
+        // Match the feather in the ground and line shaders. Deep inside
+        // one chart, exclude neighbors at the same scale as well as parents.
+        const feather = item.width ? .13 : item.regional ? .045 : .12;
+        const margin = Math.min(Math.min(lon - w, e - lon) - feather * (e - w),
+            Math.min(y - s, n - y) - feather * (n - s)) * km;
+        if (alpha === 1 && margin > 1.6 * span && (!cover || item.resolution < cover.item.resolution
+            || item.resolution === cover.item.resolution && margin > cover.margin)) {
+            cover = { item, margin };
+        }
         // Prefer the center and avoid giving slots to the faded edge of a sheet.
         const score = alpha + smooth(.4, 0, outside / span) + smooth(-.05, .15, margin / span);
         wanted.push({ item, alpha, score });
     }
-    const candidates = wanted.filter(w => w.item.resolution <= covered)
+    const candidates = wanted.filter(w => !cover || w.item === cover.item || w.item.resolution < cover.item.resolution - 1e-9)
         .sort((a, b) => b.score - a.score || a.item.resolution - b.item.resolution);
     const layers = candidates.length > SLOTS && candidates[0].item.width
         ? acrossView(candidates, lon, y, span / km) : candidates.slice(0, SLOTS);

@@ -113,9 +113,9 @@ export class Labels {
             put(c.el, at.x, at.y);
             taken.push([x - 10, y, x + w, y + h]);
         }
-        const namedWater = new Set();
+        const shownNames = new Set();
         for (const n of this.names) {
-            if ((n.region && !water.has(n.region)) || namedWater.has(n.name)) { hide(n.el); continue; }
+            if ((n.region && !water.has(n.region)) || shownNames.has(n.name)) { hide(n.el); continue; }
             const [near, far] = REACH[n.size], text = n.kind === 'state' ? country(n.name, year) : n.name;
             const at = text && span >= near && span <= far && !(year < n.from) && !(year > n.to) && view.project(n.p);
             if (!at || !inside(at)) { hide(n.el); continue; }
@@ -124,7 +124,7 @@ export class Labels {
             const [w, h] = measure(n.el), x = at.x - w / 2;
             const y = at.y - (n.kind === 'river' && span < 180 ? h + 2 : h / 2);
             if (!fits(x, y, w, h, 5)) { hide(n.el); continue; }
-            if (n.kind === 'river') namedWater.add(n.name);
+            if (n.kind === 'river' || n.kind === 'range') shownNames.add(n.name);
             put(n.el, x, y);
             taken.push([x, y, x + w, y + h]);
         }

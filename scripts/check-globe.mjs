@@ -2,6 +2,7 @@
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { Scene } from '../website/eureka/vendor/three-0.188.0.min.js';
 import { SLOTS, select, sheet } from '../website/globe/js/relief.js';
+import { prepareChart } from '../website/globe/js/chart.js';
 import { Tracks } from '../website/globe/js/tracks.js';
 import { shared } from '../website/globe/js/lines.js';
 import { project } from '../website/borders/js/geo.js';
@@ -305,6 +306,41 @@ for (const [region, points] of Object.entries(coasts)) for (const [lon, lat] of 
 }
 check(fineReliefAt({ lon: -121.4, lat: 36.24, span: 100 }, [-121.85, 36.6]), 'soft seam near Monterey');
 check(fineReliefAt({ lon: 40.14, lat: 44.16, span: 100 }, [39.64, 43.8]), 'soft seam near Sochi');
+// One view in each of the lower 48, plus the district and the margins
+// beyond the national borders. Avoid depending on state boundaries at runtime.
+const states = {
+    AL: [-86.8, 33.5], AZ: [-112.1, 36.1], AR: [-92.3, 34.7], CA: [-121.5, 38.5], CO: [-106.8, 39.1],
+    CT: [-72.6, 41.8], DE: [-75.5, 39.1], FL: [-81.8, 24.55], GA: [-83.7, 32.8], ID: [-116.2, 43.6],
+    IL: [-87.64, 41.88], IN: [-86.16, 39.77], IA: [-93.6, 41.6], KS: [-97.34, 37.69], KY: [-84.5, 38],
+    LA: [-90.06, 29.95], ME: [-67.03, 44.81], MD: [-76.6, 39.3], MA: [-70.1, 41.95], MI: [-84.77, 45.79],
+    MN: [-95.13, 49.36], MS: [-89.9, 32.3], MO: [-90.2, 38.7], MT: [-113.8, 48.7], NE: [-100, 41.2],
+    NV: [-115.15, 36.17], NH: [-71.4, 44.2], NJ: [-74.2, 40.7], NM: [-106.7, 35.1], NY: [-73.95, 40.75],
+    NC: [-75.53, 35.25], ND: [-101.8, 47], OH: [-82.98, 39.98], OK: [-97.5, 35.5], OR: [-122.1, 42.94],
+    PA: [-77, 40.3], RI: [-71.41, 41.82], SC: [-79.93, 32.78], SD: [-103.5, 44], TN: [-83.5, 35.7],
+    TX: [-97.5, 25.94], UT: [-111.9, 40.75], VT: [-73.2, 44.5], VA: [-77.45, 37.52], WA: [-124.65, 48.38],
+    WV: [-81.6, 38.35], WI: [-89.4, 43.1], WY: [-110.36, 44.45], DC: [-77.03, 38.89],
+    Canada: [-110.1, 49.45], Mexico: [-106.49, 31.55],
+};
+for (const [name, [lon, lat]] of Object.entries(states)) {
+    check(fineReliefAt({ lon, lat, span: 75 }, [lon, lat]), name + ': no fine relief');
+    for (const span of [75, 400, 1250]) {
+        const charts = select(water, { lon, lat, span });
+        check(charts.length <= SLOTS && charts.some(({ item, alpha }) => alpha > .7 && inside(item.bounds, [lon, lat])),
+            name + ': gap in water coverage at ' + span + ' km');
+        if (span !== 400) check(!charts.some(({ item }) => item.level === (span < 100 ? 'overview' : 'detail')),
+            name + ': unnecessary water chart at ' + span + ' km');
+    }
+}
+const lakeErie = select(water, { lon: -78.5, lat: 42, span: 20 });
+check(lakeErie.length === 1 && lakeErie[0].item.level === 'detail', 'redundant charts near Lake Erie');
+// Exercise the worker's parsing and triangulation with an actual chart.
+const chart = prepareChart(readFileSync(at('website/globe/data/water-us-detail-7-3.json')));
+check(chart.fill.at.length && chart.fill.at.every(Number.isFinite) && chart.fill.index.length % 3 === 0
+    && chart.fill.index.every(i => i < chart.fill.at.length / 3), 'invalid water mesh');
+for (const { a, b, shape, along, tint } of [chart.banks, ...chart.rivers]) {
+    check(a.length === b.length && a.length * 2 === shape.length * 3 && shape.length === along.length
+        && tint.length === shape.length * 2 && a.every(Number.isFinite) && b.every(Number.isFinite), 'invalid water lines');
+}
 for (const [lon, lat] of [[-122, 47], [-112, 33], [-91, 34], [-81, 28], [-3, 40], [14, 42], [38, 41], [47, 43]]) {
     check(select(relief, { lon, lat, span: 1400 }).some(({ item, alpha }) => alpha > .8 && inside(item.bounds, [lon, lat])), 'missing regional relief near ' + [lon, lat]);
 }
@@ -333,9 +369,16 @@ function wet({ water, unit }, [lon, lat]) {
         return odd;
     });
 }
-for (const { name, bounds, osm, regional } of water) {
+// Include the Canadian side of the Great Lakes and coastal inlets at both scales.
+const usWater = labels.features.filter(f => !f.properties.region && /\bLake\b/.test(f.properties.name))
+    .map(f => f.geometry.coordinates).concat([[-122.45, 47.69], [-76.33, 38.1]]);
+for (const { name, bounds, osm, regional, level } of water) {
     const local = data('water-' + name + '.json');
-    if (regional) {
+    if (level) {
+        check(local.credits.some(c => c.includes('HydroLAKES')), name + ': missing lake attribution');
+        for (const p of usWater) if (inside(bounds, p)) check(wet(local, p), name + ': missing water at ' + p);
+    }
+    if (regional && osm) {
         const sea = readFileSync(at('website/globe/data/sea-' + name + '.webp'));
         check(sea.toString('ascii', 8, 16) === 'WEBPVP8L', name + ': missing shore distances');
     }

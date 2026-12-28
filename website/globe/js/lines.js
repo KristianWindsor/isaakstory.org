@@ -77,6 +77,24 @@ const fragment = /* glsl */`
         gl_FragColor = vec4(mix(uColor, vTint.rgb, uOwn), alpha * uOpacity * mix(1., vTint.a, uOwn));
     }`;
 
+/** Pack one instance per segment. The water worker can send these buffers
+ * straight to the renderer without rebuilding the point arrays on the page. */
+export function packLines(lines) {
+    const n = lines.reduce((sum, l) => sum + Math.max(0, l.points.length - 1), 0);
+    const a = new Float32Array(n * 3), b = new Float32Array(n * 3), along = new Float32Array(n * 2), shape = new Float32Array(n * 2), tint = new Uint8Array(n * 4);
+    let i = 0;
+    for (const { points, km, color, width = 1, side = 0 } of lines) {
+        for (let k = 0; k + 1 < points.length; k++, i++) {
+            a.set(points[k], i * 3);
+            b.set(points[k + 1], i * 3);
+            if (km) along.set([km[k], km[k + 1]], i * 2);
+            shape.set([width, side], i * 2);
+            if (color) tint.set(color, i * 4);
+        }
+    }
+    return { a, b, along, shape, tint };
+}
+
 export class Lines extends THREE.Mesh {
     /** lines: [{ points: [vector, …], km?, color?: [r, g, b, a], width, side? }] */
     constructor(lines, { order = 0, color = '#000', opacity = 1, pattern = 0, own = false, region = null } = {}) {
@@ -98,18 +116,8 @@ export class Lines extends THREE.Mesh {
     }
 
     set(lines) {
-        const n = lines.reduce((sum, l) => sum + Math.max(0, l.points.length - 1), 0);
-        const a = new Float32Array(n * 3), b = new Float32Array(n * 3), along = new Float32Array(n * 2), shape = new Float32Array(n * 2), tint = new Uint8Array(n * 4);
-        let i = 0;
-        for (const { points, km, color, width = 1, side = 0 } of lines) {
-            for (let k = 0; k + 1 < points.length; k++, i++) {
-                a.set(points[k], i * 3);
-                b.set(points[k + 1], i * 3);
-                if (km) along.set([km[k], km[k + 1]], i * 2);
-                shape.set([width, side], i * 2);
-                if (color) tint.set(color, i * 4);
-            }
-        }
+        const { a, b, along, shape, tint } = Array.isArray(lines) ? packLines(lines) : lines;
+        const n = a.length / 3;
         const g = this.geometry, put = (name, data, size, normal = false) => g.setAttribute(name, new THREE.InstancedBufferAttribute(data, size, normal));
         g.dispose();
         put('a', a, 3); put('b', b, 3); put('along', along, 2); put('shape', shape, 2); put('tint', tint, 4, true);
