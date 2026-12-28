@@ -29,7 +29,7 @@ The Isaaks came to Dakota Territory by way of [Yankton](yankton-dakota-territory
 
 ## The Parkston farm
 
-By June 1880 August and Christine were farming southwest of what became Parkston. Their three eldest sons, John, Christian and Frederick, still boarded with them. Farther east, in Milltown Township, Gottlieb’s younger brother [August Isaak](/family-tree/#person/c133), born in Kulm in 1839, farmed with his wife Louisa.[^census][^kulm][^farm]
+By June 1880 August and Christine were farming southwest of what became Parkston. Their three eldest sons, John, Christian and Frederick, still boarded with them. Farther east, in Milltown Township, Gottlieb’s younger brother [August Isaak](august-isaak-1839.md), born in Kulm in 1839, farmed with his wife Louisa.[^census][^kulm][^farm]
 
 John’s quarter section lay directly north of his father’s, Christian’s to the east and Frederick’s diagonally opposite. Together the four farms covered 640 acres. August received title to his 160-acre homestead in 1888 and another 160 acres under the timber culture law in 1890.[^farm]
 

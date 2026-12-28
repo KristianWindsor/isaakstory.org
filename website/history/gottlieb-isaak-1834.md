@@ -34,7 +34,7 @@ Gottlieb traced his desire to emigrate to the hearing. He also wrote that the ts
 
 Gottlieb recalled that the family had no money. He and the children hired themselves out for wages. In a patch of newly broken ground they raised cucumbers, pumpkins and watermelons “the likes of which we never again had.” A favorable exchange rate helped him repay his Russian debts with interest, and within four years the family owed nothing. They had a house and a barn of their own.[^memoir]
 
-They settled in Milltown Township, near what became Parkston. Their youngest child, Emanuel, was born there in May 1880.[^census-1880] Gottlieb’s younger brother [August](/family-tree/#person/c133) and his wife Louisa farmed next door. [August Isaak Sr.](august-isaak-1833.md) and Christine Ziegler lived about twelve miles west.[^neighbors] Gottlieb and David claimed neighboring homesteads of 160 acres each and received the patents in 1888.[^patents]
+They settled in Milltown Township, near what became Parkston. Their youngest child, Emanuel, was born there in May 1880.[^census-1880] Gottlieb’s younger brother [August](august-isaak-1839.md) and his wife Louisa farmed next door. [August Isaak Sr.](august-isaak-1833.md) and Christine Ziegler lived about twelve miles west.[^neighbors] Gottlieb and David claimed neighboring homesteads of 160 acres each and received the patents in 1888.[^patents]
 
 ## Mercer County
 

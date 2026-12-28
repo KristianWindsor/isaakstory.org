@@ -8,13 +8,14 @@ aliases:
   - "Dampfer Mosel"
   - "Q.C.M.N."
 related_ids:
+  - august-isaak-1839
   - bessarabia-to-dakota-1874
   - johann-isaak-1842
 ---
 
 # Mosel, North German Lloyd steamship, 1872–1882
 
-Last researched 2026-12-27. Web and digitized holdings below checked on that date.
+Last researched 2026-12-28. The November arrival notice was checked on 28 December, other holdings on 27 December.
 
 Three Isaak households used this Bremen liner. The January 1873 New York news rules out an April maiden voyage. A German dispatch puts [Johann’s arrival](../people/johann-isaak-1842.md#the-first-crossing) a day before his return was sworn. For life aboard, two unusual sources are a description of the damage at Bremerhaven in 1875 and [a passenger’s letter from Falmouth](#the-last-breakfast).[^first][^dispatch][^blast][^letter]
 
@@ -40,9 +41,9 @@ The *Mosel* appears again on 4 March 1876. For the [family voyages](../events/be
 |---|---|---|
 | 15 April 1876, Neynaber, 378 | The 1 May dispatch reads “gestern Morgen um 8 Uhr”, hence Sunday **30 April**, 15 elapsed days. Oath Monday 1 May. | 15 first cabin, 33 second, 353 steerage, total 401. Johann, Caroline and six children were in steerage. Carl Christian was born 22 April. Five-year-old Margaretha died on the 29th. |
 | 31 March 1878, Neynaber, 455 | Southampton 3 April. New York 13 April, both the arrivals column and customs. | 6 first, 29 second, 437 steerage, total 472. The nine Isaak children and both parents were in steerage. Martha Erdmann was born the day the ship passed ice, 9 April. |
-| 27 October 1878, Neynaber, 378 | Return dated 9 November. | 395 numbered entries, including August Isaac’s eight and Maria Doring, who died at sea. |
+| 27 October 1878, Neynaber, 378 | Southampton 30 October. New York **9 November**, both the arrivals column and the oath.[^nov-herald] | 395 numbered entries, including [August Isaac’s eight](../people/august-isaak-1839.md#the-november-crossing) and Maria Doring, who died at sea. |
 
-All three customs oaths read H. A. F., though the Bremen list has H. A. J. throughout 1878. The 1876 oath says Bremen via Southampton. The 1878 *Herald* gives an actual Southampton date, and 42°44′ N, 49°47′ W is the natural North Atlantic reading of its iceberg position. The advertisement on p. 18 is for the reverse crossing, from Hoboken on 20 April. It gives $100 and $60 in gold for cabin and $30 currency for steerage. There is no indication the Isaaks paid those rates.[^sail][^herald][^april][^may]
+All three customs oaths read H. A. F., though the Bremen list has H. A. J. throughout 1878. The 1876 oath says Bremen via Southampton. The November *Herald* gives 395 passengers and puts the ship off the Lizard on 30 October, passing the *Barbarossa* bound for Bremen. On 4 November she passed the *Albuera* at “lat 46 15, lon 42 40”. The count and sailing details may share an informant with the return. The OCR reads “Mono!” for *Mosel*.[^nov-herald] For the April voyage, 42°44′ N, 49°47′ W is the natural North Atlantic reading of the reported iceberg position. The advertisement on p. 18 is for the reverse crossing, from Hoboken on 20 April. It gives $100 and $60 in gold for cabin and $30 currency for steerage. There is no indication the Isaaks paid those rates.[^sail][^herald][^april][^may]
 
 The count of 437 includes 335 adults, 72 children and 30 infants. Palmer’s 90 first, 126 second and 600 third are reported accommodations. The Bremen table gives **913** on 21 March 1880 and **1,039** on 16 April 1882, both above the implied total of 816. Counting rules, children sharing berths and later changes deserve investigation. The figures cannot establish how much room a family had.[^sail] U.S. rules set out berth sizes, ventilation, a water allowance and provision scales. §4272 calls for a collector’s examination and report. These are useful search terms for New York customs records. Compare the 1875 kitchen evidence before describing actual meals. The later Lloyd examples under “Schiffshygiene” in *Meyers* are [comparisons](../events/bessarabia-to-dakota-1874.md#where-people-traveled).[^law][^palmer][^april][^blast]
 
@@ -65,7 +66,7 @@ A report printed three days before the letter gives **8:25** for impact and desc
 
 | Source and locator | Contribution and limit |
 |---|---|
-| Customs returns and shipping news[^may][^dispatch][^april][^herald][^nov] | Original oaths, named passengers and voyage events. Transcriptions and tables represent the same returns. |
+| Customs returns and shipping news[^may][^dispatch][^april][^herald][^nov][^nov-herald] | Original oaths, named passengers and voyage events. Transcriptions and tables represent the same returns. |
 | Hamburg newspaper, 1875 and 1882[^blast][^letter][^rescue][^later] | Physical evidence from a correspondent, a Lloyd list and a passenger's own report. Reprints and telegrams may share information. |
 | Register and Bremen table[^register][^sail][^first] | Contemporary construction entry and a later departure compilation tested against January 1873 news. |
 | Illustration, photograph records and radio history[^wood][^gibson][^images][^thomas] | Image provenance and incident context. Only the Marutzky engraving is reproduced. |
@@ -82,6 +83,7 @@ A report printed three days before the letter gives **8:25** for impact and desc
 [^may]: NARA M237/403, list 344, [oath](https://archive.org/details/passengerlistsof0403unit/page/n4/mode/1up), [no. 132](https://archive.org/details/passengerlistsof0403unit/page/n6/mode/1up), [189](https://archive.org/details/passengerlistsof0403unit/page/n7/mode/1up), [194–201](https://archive.org/details/passengerlistsof0403unit/page/n8/mode/1up) and [recapitulation](https://archive.org/details/passengerlistsof0403unit/page/n12/mode/1up). [Return](../../sources/dakota/mosel-1876-05-01-passenger-manifest.md).
 [^april]: M237/412, list 334, [oath](https://archive.org/details/passengerlistsof0412unit/page/n195/mode/1up), [135](https://archive.org/details/passengerlistsof0412unit/page/n197/mode/1up), [235–238](https://archive.org/details/passengerlistsof0412unit/page/n199/mode/1up), [239–245](https://archive.org/details/passengerlistsof0412unit/page/n200/mode/1up), [recapitulation](https://archive.org/details/passengerlistsof0412unit/page/n204/mode/1up). [Return](../../sources/dakota/mosel-1878-04-13-passenger-manifest.md).
 [^herald]: [*New York Herald*, 14 April 1878, p. 14](https://archive.org/details/new-york-herald-1878-04-14/page/n13/mode/1up), arrivals of 13 April, and [p. 18](https://archive.org/details/new-york-herald-1878-04-14/page/n17/mode/1up), Lloyd notice. [Extracts](../../sources/dakota/newspapers/new-york-herald-1878-04-14-mosel.md).
+[^nov-herald]: [*New York Herald*, 10 November 1878, p. 12](https://www.loc.gov/resource/sn83030313/1878-11-10/ed-1/?sp=12), “Port of New York, Nov. 9, 1878”, second arrival, *Mosel*. [Transcription](../../sources/dakota/newspapers/new-york-herald-1878-11-10-mosel.md).
 [^nov]: M237/415, list 1179, [oath](https://archive.org/details/passengerlistsof0415unit/page/n864/mode/1up), [290 and 294–299](https://archive.org/details/passengerlistsof0415unit/page/n869/mode/1up) and [300–301](https://archive.org/details/passengerlistsof0415unit/page/n870/mode/1up), [return](../../sources/dakota/mosel-1878-11-09-passenger-manifest.md), oath and last row.
 [^law]: [Revised Statutes, title XLVIII](https://dheller.org/Timeline-files/US-Statutes/v18-1a/Revised-Statutes/Title-48-Commerce-and-Navigation.pdf), 1874 revision, ch. 6, §§4255–62 and 4272.
 [^letter]: [*Hamburgischer Correspondent*, 15 August 1882, p. 9, col. 2](https://img.sub.uni-hamburg.de/kitodo/PPN689065124_18820815/PDF/PPN689065124_18820815.pdf#page=10), “In Betreff der Strandung”. [German](../../sources/dakota/newspapers/mosel-1882-08-09-passenger-letter-de.md) · [Unofficial translation](../../sources/dakota/newspapers/mosel-1882-08-09-passenger-letter.md).

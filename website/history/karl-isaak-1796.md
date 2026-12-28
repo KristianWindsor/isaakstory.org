@@ -45,7 +45,7 @@ Johann Leischner farmed no. 92 and Gottfried Graumann no. 94.[^farms] Both were 
 | [Gottlieb](gottlieb-isaak-1834.md) | October 24, 1834 | Emigrated in 1878, died at Tripp, South Dakota, in 1921 |
 | Justine | January 30, 1837 | Died March 16, 1837 |
 | Louise | June 9, 1838 | Died July 4, 1838 |
-| [August](/family-tree/#person/c133) | August 20, 1839 | Farmed next to Gottlieb in [Milltown Township](gottlieb-isaak-1834.md#emigration-to-dakota).[^milltown] Died at American Falls, Idaho, in 1922 |
+| [August](august-isaak-1839.md) | August 20, 1839 | Farmed next to Gottlieb in [Milltown Township](gottlieb-isaak-1834.md#emigration-to-dakota).[^milltown] Died at American Falls, Idaho, on October 23, 1922.[^august] |
 | [Johann](johann-isaak-1842.md) | April 17, 1842 | Emigrated in 1876, died at Parkston, South Dakota, in 1926 |
 | Daniel | October 24, 1844 | Married Anna Maria Schuler in 1865 |
 | Martin | August 9, 1847 | Settled at Anamoose, North Dakota |
@@ -78,7 +78,7 @@ Land in Kulm grew scarce for the next generation. Gottlieb moved to the tenant v
 [^martin]: Index of [Kulm births, 1840s](https://www.blackseagr.org/pdfs/st-petes/kulm-births-184x.pdf#page=5), Black Sea German Research, p. 5, and [Martin Isaak](https://www.wikitree.com/wiki/Isaak-249) on WikiTree. · [Research notes](../../research/dossiers/people/karl-isaak-1796.md#martin-in-dakota)
 [^marriages]: Indexes of [Tarutino marriages, 1841–1900](https://blackseagr.org/pdfs/drefs/tarutino%20marriages%201841-1900.pdf#page=25), Black Sea German Research, p. 25, and [Bessarabian marriages, 1850–59](https://www.odessa3.org/collections/stpete/bess/link/bess185m.txt), Odessa Digital Library. · [Research notes](../../research/dossiers/people/karl-isaak-1796.md#children-and-namesakes)
 [^milltown]: [1880 census, Armstrong County, district 93](https://archive.org/details/10thcensus0112unit/page/n738/mode/1up), p. 3, dwellings 21 and 22. · [Transcription](../../research/sources/dakota/1880-census-armstrong-county-ed-93.md#page-no-3)
-[^august]: Idaho [death record of August Isaak](https://www.familysearch.org/ark:/61903/1:1:FLBZ-JY9), October 23, 1922, FamilySearch.
+[^august]: Idaho death index, [August Isaak](https://archives.byui.edu/family-history/deaths/14910/detail), October 23, 1922, certificate 040142. [FamilySearch](https://www.familysearch.org/ark:/61903/1:1:FLBZ-JY9).
 [^johann]: [Obituary of John Isaak](https://parkstonsd.historyarchives.online/viewer?fn=parkston_advance_usa_south_dakota_parkston_19260429_english_1&df=1&dt=5&cid=3064), *Parkston Advance*, April 29, 1926, p. 3. · [Transcription](../../research/sources/dakota/newspapers/parkston-advance-1926-04-29.md)
 [^karolina]: *Kulm, Bessarabia 1835 Census* (Germans from Russia Heritage Society, 2002), family 136, as cited on [WikiTree](https://www.wikitree.com/wiki/Isaak-174).
 [^wahl]: Dale Wahl, [index to the Bessarabian family books](https://www.odessa3.org/collections/bess/bessind/link/bipart1.txt), Kulm, 1861–80, house 93.

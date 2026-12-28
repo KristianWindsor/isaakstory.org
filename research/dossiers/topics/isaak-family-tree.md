@@ -7,6 +7,7 @@ aliases:
   - "Stammbaum-Ahenurkunde"
   - "Richard A. Isaak"
 related_ids:
+  - august-isaak-1839
   - august-isaak-1833
   - august-isaak-1870
   - andreas-isaak-c1751
@@ -49,7 +50,9 @@ I read the base, legend and branch junctions on the reconstructed sheet, then co
 
 The full comparison counts 713 main entries, six further children from grouped or inline counts, and 82 spouse entries, including spouses indicated only by a marriage. The 81 passages mentioning a spouse include Emanuel’s two marriages at c276. Another 21 entries come from the comparisons below, including Andreas and Alice. These are **822 positions**, some unnamed or potentially duplicated. An empty descendant line adds nobody. I excluded the nephew mentioned only to identify Johann’s wife. There is no descent from an Isaak indicated for him.[^chart]
 
-The [interactive tree](../../../website/family-tree/data/family.json) shows **296 entries in six generations**. It groups the two proposed fathers into one root labeled Michael Andreas Isaak. The profile preserves the differing names, dates and places. A single entry is a display choice. The identification and parentage remain open.[^chart][^andreas][^younger]
+The [interactive tree](../../../website/family-tree/data/family.json) now shows **321 entries in six generations**. The [name comparison](#checking-the-names-against-the-annotated-sheet) covers an earlier set of 296. The 304 profiles before this investigation included the eight [Sailer children](../people/magdalena-isaak-sailer-1869.md). Seventeen more extend Karl’s son [August of Milltown](../people/august-isaak-1839.md#children-and-the-count-of-eleven) beyond the chart’s “No records.” They comprise Louise, seven children with clear evidence, two probable children, two daughters-in-law and five grandchildren with matching census and county birth entries.[^milltown-family][^milltown-children]
+
+The interactive tree groups the two proposed fathers into one root labeled Michael Andreas Isaak. The profile preserves the differing names, dates and places. A single entry is a display choice. The identification and parentage remain open.[^chart][^andreas][^younger]
 
 The site omits people born after 1929 unless the source documents a death. It also leaves out recent entries without a usable date, including the two daughters counted at c81 and the two at c461. A spouse’s birth date alone cannot establish a partner’s age. At c375 the second 1928 date appears to belong to Jeanette. An overwritten year in the Freeman branch now reads 1930, placing that entry outside the cutoff. Paul’s 1928 birth at c701 agrees with Arthur and Martha’s family list.[^arthur] The four daughters at c939–c942 are identifiable by their place in the household across three lists. See [William’s five daughters](#williams-five-daughters).[^chart][^lists][^elevator]
 
@@ -99,7 +102,7 @@ The county births for Richard (3 May 1897), Daniel (31 July 1899), Edward Friedr
 
 ## Checking the names against the annotated sheet
 
-The comparison used the numbered branches and the line numbers of the [preserved transcription](../../sources/dakota/isaak-family-tree-1952.md). Of the 296 public profiles, 210 take a personal name from a main entry and 40 from a named spouse on the chart. A further 24 represent unnamed people on the chart. The remaining 22 draw on other sources, including Alice’s birth entry and husbands identified by the family lists. The combined root counts once. Spouses and namesakes were checked within each household.[^chart][^lists][^guenthner]
+The comparison used the numbered branches and the line numbers of the [preserved transcription](../../sources/dakota/isaak-family-tree-1952.md). Of the 296 public profiles compared at that stage, 210 take a personal name from a main entry and 40 from a named spouse on the chart. A further 24 represent unnamed people on the chart. The remaining 22 draw on other sources, including Alice’s birth entry and husbands identified by the family lists. The combined root counts once. Spouses and namesakes were checked within each household.[^chart][^lists][^guenthner]
 
 - **Jacob’s children.** The Pollock branch gives Elizabeth and Phil Pfeifer and Henry’s wife Minnie Albrecht. The question mark on Gladys Sierwald remains. The merchant in Golden Valley is Jacob **(Jakie)**, son of Christian and Katharina Weisz. His 1944 death agrees with Jacob H. on Christian’s list. The two Jacobs belong to different branches.[^chart][^lists]
 - **Emanuel’s first wife.** Louisa Pittschler on the sheet matches Louise W. Pitzschler in the Sheboygan index by groom and May 18, 1905 wedding. The index supplies no parents.[^chart][^sheboygan]
@@ -117,6 +120,8 @@ Web checks on December 25, 2026 reached NDGenWeb, the David family profile, Alle
 
 ## Citations
 
+[^milltown-family]: [1900 federal census](https://archive.org/details/12thcensusofpopu1550unit/page/n779/mode/1up), Hutchinson County, T99 R59, sheet 1A, lines 5–9. [Selected fields](../../sources/dakota/august-isaak-households-1900-1920.md). Idaho death index, [August](https://archives.byui.edu/family-history/deaths/14910/detail), 040142, and [Louisa](https://archives.byui.edu/family-history/deaths/124800/detail), 022118. Checked 28 December 2026.
+[^milltown-children]: [Neu Freudental parish, 1869](https://blackseagr.org/pdfs/st-petes/neufreudental-births-186x.pdf#page=9) and [1871](https://www.blackseagr.org/pdfs/st-petes/neufreudental-births-187x.pdf#page=15), Berlin, Jakob and David. [Hutchinson County births](https://genealogytrails.com/sdak/hutchinson/birthsIK.html), Isaak children of Sophia Bartel and Katharina Mehlhaff. [1910 census](https://archive.org/details/13thcensus1910po227unit/page/n27/mode/1up), ED 232, lines 60–67, [sheet 13](https://archive.org/details/13thcensus1910po227unit/page/n29/mode/1up), lines 43–52. See the [household comparisons](../people/august-isaak-1839.md#milltown-township).
 [^chart]: Richard A. Isaak, [*Isaak Familytree (Stammbaum-Ahenurkunde)*](../../sources/dakota/isaak-family-tree-1952.md), Bismarck, March 8, 1952. [Reconstructed sheet](../../sources/dakota/img/isaak-family-tree-1952.png) with later ink and pencil additions. Start at the bottom inscription and numbered sons, then follow the connecting lines upward. The IDs beginning with c locate entries by line in that transcription. The sheet includes later generations omitted from the visualization.
 [^margie]: [Barbot Funeral Home, Margie V. Miller](https://www.barbotfuneralhome.com/obituary/Margie-Miller), September 25, 2024, first paragraph. Compare the family list under Fred and Emma and [*Hazen Jubilee*, p. 271](https://ndgenweb.com/mercer/Miller/DonaldMargieMillerhistory.htm), opening paragraph. Accessed December 26, 2026.
 [^grhs]: Germans from Russia Heritage Society, [obituary index I](https://www.grhs.org/Documents/Uploads/obit_i_1_may_2024.pdf#page=42), May 2024, p. 42, Paul A. and Reuben R. [Index R](https://www.grhs.org/Documents/Uploads/obit_r_28_feb_2024.pdf#page=418), February 2024, p. 418, Bernice (Guenthner) Richter. See p. 1 of the first index for the mixed sources and inferred dates. No underlying notices checked for these two Isaaks or for Richter. Accessed December 26, 2026.

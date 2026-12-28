@@ -8,6 +8,7 @@ aliases:
   - "Karl August Isaak"
   - "Isaak, Carl"
 related_ids:
+  - august-isaak-1839
   - founding-of-kulm-1815
   - tarutino-uprising-1815
   - "andreas-isaak-c1751"
@@ -28,7 +29,7 @@ places:
 
 # Karl Isaak (1796–1853)
 
-Last researched 27 December 2026.
+Last researched 28 December 2026.
 
 **Karl farmed no. 93 at Kulm.** The village history puts Johann Leischner at 92, Karl Isaak at 93 and Gottfried Graumann at 94. The Lutheran personal book puts those families in the same order. Leischner and Graumann stood sponsor for Karl’s son [Gottlieb](gottlieb-isaak-1834.md) in 1834. When Carl Isaak died on 25 August 1853, the clerk pointed back to **page 93**. Taken together, these records identify the deceased as Gottlieb’s father with high confidence.[^farms][^book][^neighbours][^births][^death]
 
@@ -230,7 +231,7 @@ She may be the **Karolina Isaak** who was godmother to Louisa Graumann, next doo
 - **Karl, husband of Wilhelmina Roloff.** The groom on 14 October 1842 was 23, son of **Michael**. Drefs gives *Mansir* under place and Kulm for both parties’ origin. Their Johann was born 1 February 1844. On the same film sequence the other couple had Daniel that October. In the 1847 return consecutive entries **29 and 30** distinguish Martin, son of Karl and Elisabeth, from Daniel, son of **Johann Karl** and Wilhelmina. The Roloff couple recur after the 1853 death.[^grooms][^drefs][^forties][^fifties]
 - **Carl, husband of Justina Lobe.** Their marriage is indexed on 27 November 1853, in the very volume that records the death three months earlier. The Carl born in 1832 would have been 21 and is a candidate. The marriage index supplies no parents. In 1860 their infant Gottlieb died in September. Christian and Wilhelmine Selcho’s Gottlieb was born that June. Neither was the adult Gottlieb already married to Louise Schulz.[^later-marriages][^sixties][^other]
 - **August, the infant in 1846.** The birth index gives **26 March**, Karl and Wilhelmina Roloff. The death entry of **12 July** gives father Carl alone and **5 months 21 days**. March to July would give **3 months 16 days**. The stated age points back to about 21 January. The parents in the birth entry make the Roloff household a reasonable setting for the funeral. The discrepancy keeps the identification open.[^forties][^infant]
-- **August, the reported older cousin.** The 2003 introduction calls August Sr. a first cousin of Gottlieb. The *Parkston Advance* puts his birth in Tarutino in 1833 and names Christine Ziegler as his wife. Richard’s [two Augusts](../events/bessarabia-to-dakota-1874.md#two-more-families-sent-a-johann-ahead) fit the distinction between Christine’s husband and Karl’s son at Milltown.[^isaak-1952] Both differ from the infant. The 1858 August Isaak–Louise Wittchen marriage is a better lead for the 1839 boy.[^intro][^cousin][^later-marriages]
+- **August, the reported older cousin.** The 2003 introduction calls August Sr. a first cousin of Gottlieb. The *Parkston Advance* puts his birth in Tarutino in 1833 and names Christine Ziegler as his wife. Richard’s [two Augusts](../events/bessarabia-to-dakota-1874.md#two-more-families-sent-a-johann-ahead) fit the distinction between Christine’s husband and Karl’s son at Milltown.[^isaak-1952] Both differ from the infant. The 1858 August Isaak–Louise Wittchen marriage belongs to [Karl’s son of 1839](august-isaak-1839.md#louise-and-the-villages). The Milltown couple’s birth months and years agree with their Idaho death records. The latter supply exact matches to both Kulm birthdays.[^intro][^cousin][^later-marriages][^milltown-family][^births]
 
 ## Work and succession
 
@@ -349,6 +350,7 @@ The notes below give the precise entries and access routes. Online searches and 
 [^tarutino]: Drefs, [Tarutino births, p. 23](https://www.blackseagr.org/pdfs/st-petes/Tarutino-births1814-1832-1842-1844-1849-1865-1866.pdf#page=23), Gottfried and Karl Ludwig, film 1766535-1 pp. 8, 45.
 [^marriages]: BSGR, [Kulm marriages 1824–32](https://www.blackseagr.org/pdfs/st-petes/kulm-marr-1824-1832.pdf), [Roloff–Tumm](../../sources/bessarabia/kulm-parish-records-1824-1885.md#marriages), 18 October 1831, film 1766564-2 p. 9.
 [^grooms]: Drefs collection, [*Tarutino, Bessarabia Marriages 1841–1900*, p. 25](https://blackseagr.org/pdfs/drefs/tarutino%20marriages%201841-1900.pdf#page=25), revision 30 December 2019. First three Isaak grooms, films 1766564-2 pp. 89, 95 and 1766565-2 p. 2.
+[^milltown-family]: [1900 federal census](https://archive.org/details/12thcensusofpopu1550unit/page/n779/mode/1up), Hutchinson County, T99 R59, sheet 1A, lines 5–9. [Selected fields](../../sources/dakota/august-isaak-households-1900-1920.md). Idaho death index, [August](https://archives.byui.edu/family-history/deaths/14910/detail), 040142, and [Louisa](https://archives.byui.edu/family-history/deaths/124800/detail), 022118. Checked 28 December 2026.
 [^later-marriages]: BSGR, [Tarutino marriages 1850s, p. 10](https://blackseagr.org/pdfs/st-petes/tarutino-marr-185x.pdf#page=10), Isaak–Lobe 828-14/78 no. 54 p. 272, Isaak–Schulz /84 no. 80 p. 591 and Isaak–Wittchen /96 no. 81 p. 317.
 [^misc-death]: Drefs collection, [miscellaneous Kulm deaths, p. 4](https://www.blackseagr.org/pdfs/st-petes/Kulm-deaths-misc.pdf#page=4), film 1766535. [Andreas Isak](../../sources/bessarabia/kulm-parish-records-1824-1885.md#deaths), p. 21, has a blank father column. Christian is on the next line for Wilhelmine Isak. Compare Johann Samuel and Wilhelmine Isaak on p. 54 and Karl Ludwig on p. 65.
 [^thirties]: BSGR, [Kulm deaths 1833–39, p. 2](https://www.blackseagr.org/pdfs/st-petes/kulm-deaths-183x.pdf#page=2), Andreas, 828-14/10 no. 148 p. 139, Justina /16 no. 40 p. 118, Louise /18 no. 11 p. 94. [Local index](../../sources/bessarabia/kulm-parish-records-1824-1885.md#deaths).
