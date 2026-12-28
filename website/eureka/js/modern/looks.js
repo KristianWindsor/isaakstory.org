@@ -30,6 +30,8 @@ const PORCH = {
 
 /** Fronts that a record describes: siding and the few features worth building. Where it names no color, the color is a guess. The porch is the one exception. */
 export const HAND = {
+  // after street-level photographs, like the buildings in seen.js
+  'house-255w-91n': { wall: 'lap', color: WHITE, trim: rgb(0x8fa3b3), base: rgb(0x8fa3b3) }, 'house-188w-728n': { wall: 'wide', color: rgb(0xbebc93), trim: rgb(0xefe6d2) }, 'house-306w-237s': { wall: 'wide', color: WHITE, shutters: rgb(0x5b4030) }, 'house-1124w-148n': { wall: 'wide', color: rgb(0x47566a), trim: WHITE },
   'building-3281w-1974n': { wall: 'wide', color: rgb(0x9a3b30), trim: WHITE, roof: 'asphalt', barn: true },
   'garage-1435e-1251n': { wall: 'lap', color: WHITE }, 'house-1555e-1196n': { wall: 'lap', color: CREAM, over: 2.4 },
   'house-801w-1114n': { wall: 'lap', color: WHITE }, 'house-51e-1056n': { wall: 'lap', color: WHITE, shutters: rgb(0x2e4a3b) }, 'house-800w-1335n': { wall: 'lap', color: WHITE, hood: 'arch' },
@@ -39,29 +41,27 @@ export const HAND = {
   'pfeffer-565': { wall: 'lap', color: WHITE }, 'house-1416e-947s': { wall: 'stucco', color: STUCCO, trim: rgb(0x6b4a36), brace: true, hood: 'gable' }, 'house-423w-1191s': { wall: 'lap', color: WHITE, hood: 'gable' },
   'house-627w-1320s': { wall: 'lap', color: GRAY, hood: 'gable' }, 'house-348e-1458s': { wall: 'stucco', color: STUCCO, trim: rgb(0x6b4a36), brace: true, hood: 'gable', over: 2.2 },
   'house-313w-321s': { porch: PORCH },
-  '9th-410': { wall: 'brick', color: RUST }, 'f-310': { wall: 'brick', color: rgb(0xbd7b68) }, 'g-909': { wall: 'brick', color: rgb(0xc27a66), spire: [-665.2, 107.1, 27] },
+  '9th-410': { wall: 'brick', color: RUST }, 'f-310': { wall: 'brick', color: rgb(0xbd7b68) },
   'market-113-b': { wall: 'brick', color: RUST, front: 'bank' },
-  'g-804': { wall: 'stucco', color: STUCCO, face: 'brick', faceColor: BUFF, front: 'pair', deco: true }, 'g-805': { wall: 'block', color: rgb(0xd9d6cc), face: 'brick', faceColor: RUST, front: 'solid', band: true },
-  '9th-706': { wall: 'brick', color: rgb(0xc98a74), front: 'school' }, '8th-705': { wall: 'brick', color: rgb(0xbf9079), front: 'tall' }, 'h-703': { wall: 'stucco', color: STUCCO },
+  '8th-705': { wall: 'brick', color: rgb(0xbf9079), front: 'tall' }, 'h-703': { wall: 'stucco', color: STUCCO },
 };
 
-/** Walls that no record of 2026 gives, for buildings that still fit their outline on the 1921 map: the same kind as that map marks. Bare hollow tile gets brick, as two of its neighbors have it now. The store’s white is a guess. */
+/** Walls that no record of 2026 gives, for buildings that still fit their outline on the 1921 map: the same kind as that map marks. Bare hollow tile gets brick, as two of its neighbors have it now. */
 export const KEPT = {
-  'main-310': ['ribbed', WHITE],
-  'market-229': 'brick', 'market-230': 'brick', 'market-201': 'brick', 'market-205-206': 'brick', 'second-302-304': 'brick', 'market-115-116': 'block', 'main-314-315': 'block', 'main-e-401': 'stucco',
-  'schnuerle-605': 'block', 'main-316': 'ribbed', 'market-203-204': 'ribbed',
+  'market-229': 'brick', 'market-230': 'brick', 'market-201': 'brick', 'market-205-206': 'brick', 'market-115-116': 'block', 'main-e-401': 'stucco',
+  'schnuerle-605': 'block', 'market-203-204': 'ribbed',
 };
 
 /** Lettering on buildings whose names the records give. A second line is smaller. `ink` alone means letters fixed to the wall. */
 export const SIGNS = {
   'b-402': ['EUREKA MANUFACTURING'], '327th-11149': ['KAUK’S', 'MEAT MARKET', '#8c1f1f', '#f7f3e8'], 'f-602': ['ART’S BODY SHOP', null, '#f4f2ec', '#1f3350'], 'f-310': ['EUREKA REFORMED CHURCH'], 'f-418': ['EUREKA FIRE DEPT.', null, null, '#a31d1d'],
   '2nd-602': ['ST. JOSEPH’S CATHOLIC CHURCH'], 'market-113-b': ['WOLFF DEN BAR & GRILL', null, null, '#efece2'], 'main-324-b': ['LES’S STANDARD', 'REPAIR & PARTS', '#f4f2ec', '#1d3f7a'],
-  'main-310': ['EUREKA REALTY COMPANY', null, '#f4f2ec', '#26364a'], 'market-201': ['MAIN ATTRACTION SALON', null, null, '#2c2c2c'],
-  'g-718': ['THE COPPER PENNY', null, '#efe9da', '#8a4a22'], '7th-613': ['SHERIFF’S OFFICE', 'McPHERSON COUNTY', null, '#2c2c2c'], 'g-709': ['UNITED STATES POST OFFICE', 'EUREKA, SOUTH DAKOTA 57437', null, '#1f2d4d'],
-  'market-229': ['GREAT PLAINS BANK', null, null, '#1f3d36'], 'g-909': ['ZION AMERICAN LUTHERAN CHURCH'],
-  '8th-702': ['CARLSEN FUNERAL CHAPEL'], 'g-603': ['DAKOTA COUNTRY STORE', null, '#5a3b26', '#f3e6c4'], '7th-712': ['RALLY POINT CHURCH', null, null, '#2c2c2c'], 'g-503': ['LAKESIDE LUMBER', null, '#f4f2ec', '#1d5a3c'], '7th-719': ['PRIME TIME', 'BAR & RESTAURANT', '#23252a', '#f0b429'],
-  '9th-706': ['EUREKA SCHOOL', null, null, '#e9e6dd'], '8th-705': ['CITY HALL & LIBRARY', null, null, '#2c2c2c'], 'market-240-241': ['KEN’S FOOD FAIR', null, '#b3231f', '#fbf7ec'], '8th-802': ['FIRST BAPTIST CHURCH'], 'j-200': ['EUREKA COMMUNITY HEALTH SERVICES', null, null, '#1f3d66'],
-  'j-1708': ['EUREKA PIONEER MUSEUM', null, '#5a3b26', '#f3e6c4'], '8th-808': ['SAVING GRACE COMMUNITY CHURCH'], 'market-220': ['PREMIER EQUIPMENT', null, '#f4f2ec', '#a31d1d'], '10th-818': ['ST. PAUL’S UNITED CHURCH OF CHRIST'],
+  'market-201': ['MAIN ATTRACTION SALON', null, null, '#2c2c2c'],
+  '7th-613': ['SHERIFF’S OFFICE', 'McPHERSON COUNTY', null, '#2c2c2c'],
+  'market-229': ['GREAT PLAINS BANK', null, null, '#1f3d36'],
+  'g-603': ['DAKOTA COUNTRY STORE', null, '#5a3b26', '#f3e6c4'], '7th-712': ['RALLY POINT CHURCH', null, null, '#2c2c2c'], 'g-503': ['LAKESIDE LUMBER', null, '#f4f2ec', '#1d5a3c'], '7th-719': ['PRIME TIME', 'BAR & RESTAURANT', '#23252a', '#f0b429'],
+  '8th-705': ['CITY HALL & LIBRARY', null, null, '#2c2c2c'], 'market-240-241': ['KEN’S FOOD FAIR', null, '#b3231f', '#fbf7ec'], '8th-802': ['FIRST BAPTIST CHURCH'], 'j-200': ['EUREKA COMMUNITY HEALTH SERVICES', null, null, '#1f3d66'],
+  '8th-808': ['SAVING GRACE COMMUNITY CHURCH'], 'market-220': ['PREMIER EQUIPMENT', null, '#f4f2ec', '#a31d1d'], '10th-818': ['ST. PAUL’S UNITED CHURCH OF CHRIST'],
   'j-1603': ['RON’S SERVICE CENTER', null, '#f4f2ec', '#1d3f7a'], 'j-1403': ['LAKEVIEW MOTEL', null, '#1f4a7a', '#f7f3e8'], '7th-901': ['FIRST STATE BANK OF ROSCOE', null, null, '#24423a'], 'j-203': ['DOLLAR GENERAL', null, '#f3d02f', '#1b1b1b'], 'walnut-11103': ['CHS', null, null, '#1b3f7a'],
 };
 export { WHITE };

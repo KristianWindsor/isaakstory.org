@@ -7,6 +7,7 @@ import { along, cover, heightAt, offset, planes, profile, slope } from './roofs.
 import { BRICKS, DOORS, HAND, HOUSES, KEPT, PAINT, SIGNS, SKIN as S, STEEL, WHITE, draw } from './looks.js';
 import { BRONZE, CEMENT, SILVER, VINYL, awning, door, overhead, pane, ring, sash, shopfront, stoop } from './openings.js';
 import { porch, recess, sheltered } from './porch.js';
+import { SEEN, dressed } from './seen.js';
 
 const SHOP = new Set(['store', 'bank', 'office', 'hall', 'hotel', 'fire', 'garage', 'lumber']), PLAIN = new Set(['warehouse', 'granary', 'garage', 'fire', 'lumber', 'elevator']);
 const MEAN = { [S.asphalt]: 1.16, [S.seam]: 1.02, [S.membrane]: 1.03 }, FACE = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] }, STONE = rgb(0xd8d2c4), FASCIA = rgb(0xeeeeea);
@@ -19,9 +20,11 @@ export class ModernBuilder {
   /** A part with its roof planes and the lie of the ground round it. */
   part(p) {
     if (this.known.has(p)) return this.known.get(p);
-    const poly = clockwise(p.poly), g = poly.map(([x, z]) => this.ground(x, z)), mean = g.reduce((a, b) => a + b, 0) / g.length, q = { p, poly, mean, hi: Math.max(...g), lo: Math.min(...g), roof: planes(p, mean), area: Math.abs(area(poly)) };
+    const poly = clockwise(p.poly), g = (this.raised(poly) ? offset(poly, poly.map(() => -1)) : poly).map(([x, z]) => this.ground(x, z)), mean = g.reduce((a, b) => a + b, 0) / g.length, q = { p, poly, mean, hi: Math.max(...g), lo: Math.min(...g), roof: planes(p, mean), area: Math.abs(area(poly)) };
     this.known.set(p, q); return q;
   }
+  /** Whether a corner may lie on the edge of a raised lot, where the ground drops. */
+  raised(poly) { return (this.survey.lots || []).some((l) => { const [x0, z0, x1, z1] = bounds(l.poly); return poly.some(([x, z]) => x > x0 - 2 && x < x1 + 2 && z > z0 - 2 && z < z1 + 2); }); }
   /** The roof standing just outside a wall, if there is one. */
   beside(w, s, out = .9) { const [x, z] = w.plan(s, out), q = this.site.at(x, z); return q && !q.part.open ? { y: heightAt(this.part(q.part).roof, x, z), index: q.index, part: q.part } : null; }
   /** True where a window from y up to the eaves would look into the open. */
@@ -29,14 +32,14 @@ export class ModernBuilder {
   headroom(w, s, half) { return Math.min(along(w.line, s - half), along(w.line, s + half)); }
 
   raise(b) {
-    const rnd = seeded(b.id), hand = HAND[b.id] || {}, parts = b.parts.map((p) => this.part(p)), solid = parts.filter((q) => !q.p.open), main = (solid.length ? solid : parts).reduce((a, q) => (size(q) > size(a) ? q : a)), k = b.kind;
+    const rnd = seeded(b.id), seen = SEEN[b.id], hand = seen?.hand || HAND[b.id] || {}, parts = b.parts.map((p) => this.part(p)), solid = parts.filter((q) => !q.p.open), main = (solid.length ? solid : parts).reduce((a, q) => (size(q) > size(a) ? q : a)), k = b.kind;
     const t = { b, rnd, hand, k, main, parts, walls: [], face: FACE[b.faces] || this.street(main) }; b._main = main.p;
     t.look = this.look(t); t.home = k === 'dwelling' || k === 'hotel' && main.p.storeys < 2 || k === 'shed' || k === 'autohouse' || k === 'bandstand';
     const rise = k === 'dwelling' ? (main.p.height > 10.4 ? 1.9 : 1.1) : k === 'church' || k === 'school' ? 1.2 : b.id === 'market-113-b' ? 3 : k === 'hotel' ? .7 : .3; t.floor = main.hi + rise;
-    for (const q of parts) if (q.p.open) this.shelter(t, q); else if (k === 'bandstand') this.gazebo(t, q); else this.body(t, q);
+    for (const [i, q] of parts.entries()) if (hand.skip?.includes(i)) continue; else if (q.p.open) this.shelter(t, q); else if (k === 'bandstand') this.gazebo(t, q); else this.body(t, q);
     if (k === 'bandstand') return; // all posts and roof
     t.out = t.walls.filter((w) => w.open && w.len > 3.2); t.front = hand.porch ? null : this.frontWall(t); if (hand.porch) porch(this, t);
-    if (k === 'dwelling') this.house(t); else if (k === 'autohouse') this.carport(t); else if (k === 'church') this.church(t); else if (k === 'hotel') this.lodging(t);
+    if (seen) dressed(this, t); else if (k === 'dwelling') this.house(t); else if (k === 'autohouse') this.carport(t); else if (k === 'church') this.church(t); else if (k === 'hotel') this.lodging(t);
     else if (k === 'shed') this.shed(t); else if (PLAIN.has(k) || k === 'stable') this.works(t); else this.shop(t);
   }
 
@@ -60,12 +63,13 @@ export class ModernBuilder {
     if (!color) color = wall === 'brick' ? draw(rnd, BRICKS) : wall === 'ribbed' && k !== 'dwelling' ? draw(rnd, STEEL) : wall === 'block' ? draw(rnd, [[WHITE, 3], [PAINT.CREAM, 2], [[.86, .85, .83], 2]]) : wall === 'stucco' ? draw(rnd, [[PAINT.CREAM, 5], [WHITE, 3], [PAINT.ALMOND, 2], [PAINT.TAN, 1]]) : draw(rnd, HOUSES);
     if (k === 'elevator') { wall = 'ribbed'; color = b.id === 'f4-elevator-1' ? rgb(0xc9c8c2) : rgb(0xe3e5e4); }
     Object.assign(l, { wall: S[wall], color, masonry: ['brick', 'block', 'stucco'].includes(wall), steel: wall === 'ribbed' && k !== 'dwelling' });
-    if (hand.trim) l.trim = hand.trim; else if (!l.steel && color !== WHITE && rnd() < .12) l.trim = PAINT.ALMOND; if (l.steel) l.trim = draw(rnd, [[WHITE, 5], [shade(color, .62), 3], [rgb(0x5b4636), 1]]);
+    if (hand.base) l.base = hand.base; if (hand.trim) l.trim = hand.trim; else if (!l.steel && color !== WHITE && rnd() < .12) l.trim = PAINT.ALMOND; if (l.steel && !hand.trim) l.trim = draw(rnd, [[WHITE, 5], [shade(color, .62), 3], [rgb(0x5b4636), 1]]);
     l.door = rnd.pick(DOORS); l.over = hand.over ?? (k === 'dwelling' ? 1.35 : k === 'church' ? 1.1 : steel ? .7 : .8); l.brick = l.wall === S.brick;
     return l;
   }
   /** Covering and color of one roof. Bright roofs without a record are taken for metal. */
   roofLook(t, q) {
+    if (t.hand.roofs) return { layer: S[t.hand.roofs[0]], color: t.hand.roofs[1] };
     const c = q.p.roof_color ? hex(q.p.roof_color) : [.5, .49, .46], bright = Math.min(...c), low = slope(q.roof) < .1, k = t.k;
     const layer = t.hand.roof ? S[t.hand.roof] : low ? S.membrane : q.p.roof === 'metal' ? S.seam : q.p.roof ? S.asphalt : PLAIN.has(k) || bright > .74 || (SHOP.has(k) && bright > .6) ? S.seam : S.asphalt;
     return { layer, color: shade(c, MEAN[layer] || 1) };
@@ -80,7 +84,7 @@ export class ModernBuilder {
       for (let i = 0; i < n; i++) { const o = this.beside(w, w.len * (i + .5) / n); if (!o) continue; if (o.index === this.index) { mine++; if (o.y > eave + .2 || (Math.abs(o.y - eave) <= .2 && this.part(o.part).area > q.area)) tall++; } else other++; if (o.y > heightAt(roof, ...w.plan(w.len * (i + .5) / n)) - .25) cover++; }
       w.joined = mine >= n / 2; w.party = other >= n * .4; w.hidden = cover === n; w.into = w.joined && tall >= mine / 2;
     }
-    const parapet = flush && (k !== 'elevator' || !p.top), thick = r.layer === S.seam ? .32 : small ? .36 : .52;
+    const parapet = flush && t.hand.parapet !== false && (k !== 'elevator' || !p.top), thick = r.layer === S.seam ? .32 : small ? .36 : .52;
     // the boards along a roof stand a little in front of the wall below
     const wallBy = edges.map((w) => (w.joined ? (w.into ? .9 : 0) : w.party ? 0 : -Math.min(over, w.len * .2))), roofBy = edges.map((w) => (w.joined && w.into ? .9 : w.joined || w.party || flush ? (parapet ? 0 : .05) : .12)), under = t.hand.porch && sheltered(t.hand.porch, p), inner = offset(poly, wallBy).map((c) => (under ? recess(t.hand.porch, c) : c)), outer = offset(poly, roofBy), floor = Math.max(t.floor, q.hi + .25);
     // walls
@@ -104,8 +108,8 @@ export class ModernBuilder {
 
   /** One wall from the ground to the roof, with its foundation, corner boards and parapet cap. */
   wall(t, w, q) {
-    const { look, hand } = t, m = this.m, floor = w.floor, front = w.front && hand.face, layer = front ? S[hand.face] : look.wall, color = front ? hand.faceColor : look.color, foot = q.lo - 1.2, sill = look.steel ? foot : Math.min(floor - .45, along(w.line, 0) - 1), low = look.steel && t.wainscot ? w.low + 3.4 : sill;
-    if (sill > foot + .1) w.quad(m, -.05, w.len + .05, foot, sill, t.b.kind === 'dwelling' ? -.05 : .04, S.concrete, look.base, [.6, .6, .9, .9]);
+    const { look, hand } = t, m = this.m, floor = w.floor, front = w.front && hand.face, at = t.parts.indexOf(q), own = hand.dress && (hand.dress[(Math.abs(w.n[0]) > Math.abs(w.n[1]) ? (w.n[0] > 0 ? 'e' : 'w') : w.n[1] > 0 ? 's' : 'n') + at] || hand.dress[at]), layer = own ? S[own[0]] : front ? S[hand.face] : look.wall, color = own ? own[1] : front ? hand.faceColor : look.color, foot = q.lo - 1.2, sill = look.steel ? foot : Math.min(floor - .45, along(w.line, 0) - 1), low = look.steel && t.wainscot ? w.low + 3.4 : sill;
+    if (sill > foot + .1) w.quad(m, -.05, w.len + .05, foot, sill, t.b.kind === 'dwelling' ? -.05 : .04, hand.footing ? S[hand.footing] : S.concrete, look.base, [.6, .6, .9, .9]);
     if (low > sill) w.quad(m, 0, w.len, sill, low, .02, layer, look.trim === WHITE ? shade(color, .62) : look.trim, [.65, .65, .9, .9], [[0, sill - floor], [w.len, sill - floor], [w.len, low - floor], [0, low - floor]]);
     const split = hand.upper || hand.band ? floor + 9 : 0, tall = Math.min(...w.line.map((c) => c[1])), pts = (y) => [[0, y], [w.len, y], ...w.line.slice().reverse()], put = (list, c, l = layer) => m.face(list.map(([s, y]) => w.at(s, y)), list.map(([s, y]) => [s + w.len * .37, y - floor]), l, c, list.map(([, y], i) => (i < 2 ? .82 : 1)));
     if (split && tall > split - 2.5) { const y = Math.min(split, tall - .4); put([[0, sill], [w.len, sill], [w.len, y], [0, y]], color); put(pts(y), hand.upper || color); w.block(m, 0, w.len, y - .35, y + .35, .12, S.paint, look.trim, 0); } else put(pts(low), color);
