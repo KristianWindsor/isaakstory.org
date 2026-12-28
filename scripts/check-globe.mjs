@@ -4,7 +4,7 @@ import { Scene } from '../website/eureka/vendor/three-0.188.0.min.js';
 import { Tracks } from '../website/globe/js/tracks.js';
 import { shared } from '../website/globe/js/lines.js';
 import { project } from '../website/borders/js/geo.js';
-import { distance, unproject, along, vector } from '../website/globe/js/geo.js';
+import { distance, unproject, along, vector, lonLat } from '../website/globe/js/geo.js';
 import { Journey, CERTAINTY, MODES, FIRST, LAST, dateAt, daysBetween, dayName, yearOf } from '../website/globe/js/journey.js';
 
 const at = path => new URL('../' + path, import.meta.url), read = path => JSON.parse(readFileSync(at(path), 'utf8'));
@@ -147,8 +147,13 @@ check(journey.routesAt('newyork').includes(ocean), 'New York should include the 
 modeAt('sofiental-odessa', 'Akkerman', 'steamer');
 modeAt('sofiental-odessa', 'Ovidiopol', 'wagon');
 modeAt('milltown-stpaul', 'Yankton', 'rail');
-modeAt('milltown-hetzler', 'Mitchell', 'rail');
+modeAt('milltown-hetzler', 'Menno', 'rail');
+modeAt('milltown-hetzler', 'Marion Junction', 'rail');
 modeAt('milltown-hetzler', 'Ipswich', 'oxwagon');
+for (const id of ['milltown-stpaul', 'stpaul-hebron', 'hebron-mercer']) {
+    const r = journey.route.get(id);
+    check(r.start === 1886 && r.end === 1886, `${id}: the move north should play in 1886`);
+}
 for (const id of ['hetzler-stanton', 'stanton-eureka', 'mercer-eureka']) {
     check(journey.route.get(id).stages.map(s => s.mode).join() === 'oxwagon,ferry,oxwagon', `${id}: missing Missouri crossing`);
 }
@@ -248,6 +253,15 @@ for (const [id, list] of Object.entries(spots)) for (const [y, state] of list) {
 for (const { properties: { kind, name, from = 1750, to = LAST }, geometry } of labels.features) if (kind === 'state') {
     check(europe.names[name], `no state ${name}`);
     for (const y of new Set([from, Math.round((from + to) / 2), to])) check(ruler(geometry.coordinates, y) === name, `the label for ${name} stands in ${ruler(geometry.coordinates, y)} in ${y}`);
+}
+
+// The reconstruction through Volhynia and Podolia stays north of Austrian Galicia.
+const column = journey.route.get('pabianice-moldavia');
+modeAt(column.id, 'Uściług', 'column');
+check(column.certainty === 'plausible' && column.km.at(-1) > 1000, 'the column should follow the long way around the Carpathians');
+for (let i = 0; i < column.points.length; i += 8) {
+    const here = lonLat(column.points[i]);
+    check(['pl', 'ru'].includes(ruler(here, 1814)), `1814: unexpected frontier near ${here}`);
 }
 
 // ---- The background

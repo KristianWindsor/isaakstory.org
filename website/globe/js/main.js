@@ -199,7 +199,7 @@ function say(route, km, mode) {
     if (chip.dataset.text !== text) {
         chip.dataset.text = text;
         chip.className = route.certainty;
-        chip.replaceChildren(pages.h('b', {}, parts[0]), ' ' + parts.slice(1).join(' · '));
+        chip.replaceChildren(pages.h('b', { className: 'badge ' + route.certainty }, parts[0]), parts.slice(1).join(' · '));
     }
     chip.hidden = false;
 }

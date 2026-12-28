@@ -34,15 +34,27 @@
         "end": 1814,
         "people": ["c117", "c46"],
         "mode": "column",
-        "certainty": "unknown",
-        "note": "Kulm’s village history describes people traveling in groups with horses, oxen and handcarts. The little column illustrates the migration. We do not know which family rode or walked, or where they crossed the border.",
+        "certainty": "plausible",
+        "note": "Colonists bound for nearby Krasna recalled crossing the Bug at Uściług. Some spent the winter in Bender. The band shows one possible way through Volhynia and Podolia, by the road from Balta to Tiraspol. No record puts the Isaaks at these stops.",
+        "via": [
+          {"name": "Pabianice", "at": 0},
+          {"name": "Uściług", "at": 4},
+          {"name": "Balta", "at": 8},
+          {"name": "Tiraspol", "at": 10},
+          {"name": "Bender", "at": 11},
+          {"name": "Winter quarters", "at": 12}
+        ],
+        "corridor": 88,
         "sources": [
           "David Treichel, “Kurze Geschichte der Gemeinde Kulm,” 1932, [p. 81](https://nbn-resolving.org/urn:nbn:de:bvb:355-ubr13933-0085-1) (in German) · [Research notes](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/events/founding-of-kulm-1815.md#where-the-families-came-from)",
           "Johann Georg Kurz, [*Early Settlement of Bessarabia*](https://www.blackseagr.org/pdfs/konrad/Early%20Settlement%20of%20Bessarabia.pdf), 1857, chapter 2 · [Transcription](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/bessarabia/early-settlement-of-bessarabia.md#chapter-2-from-the-settlement-to-the-present-day)",
-          "[*Kulm Community Homeland Book*](https://www.blackseagr.org/pdfs/konrad/Kulm%20Community%20Homeland%20Book.pdf), “The Establishment of the Village of Kulm,” translated by Allen E. Konrad · [Transcription](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/bessarabia/kulm-community-homeland-book.md#the-establishment-of-the-village-of-kulm)"
+          "[*Kulm Community Homeland Book*](https://www.blackseagr.org/pdfs/konrad/Kulm%20Community%20Homeland%20Book.pdf), “The Establishment of the Village of Kulm,” translated by Allen E. Konrad · [Transcription](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/bessarabia/kulm-community-homeland-book.md#the-establishment-of-the-village-of-kulm)",
+          "[Krasna community report, May 8, 1848](https://www.krasna-photo-collection.de/krasna/m-10-01-00), in Eduard Volk, chapter 10.1 (in German)",
+          "Eduard Volk, [“Die Reise und der Reiseweg”](https://www.krasna-photo-collection.de/krasna/d-02-01-00), chapter 2.1 (in German) · [Research notes](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/events/founding-of-kulm-1815.md#from-poland-to-the-steppe)",
+          "Glückstal Colonies Research Association, [maps of the Balta–Tiraspol road](https://www.glueckstal.net/maps)"
         ]
       },
-      "geometry": {"type": "LineString", "coordinates": [[19.3581, 51.6642], [28.93, 46.47]]}
+      "geometry": {"type": "LineString", "coordinates": [[19.3581, 51.6642], [21.14, 51.4], [22.57, 51.25], [23.47, 51.11], [24.15, 50.86], [25.75, 50.42], [26.98, 49.43], [28.22, 48.85], [29.62, 47.94], [29.48, 47.45], [29.61, 46.84], [29.47, 46.83], [28.93, 46.47]]}
     },
     {
       "type": "Feature",
@@ -136,7 +148,7 @@
         "people": ["c152", "c207"],
         "mode": "wagon",
         "certainty": "plausible",
-        "note": "One way to the railway followed the road to Akkerman. In 1873 a steamer towed barges across the estuary to Ovidiopol. From there the post road ran through Grossliebental to Odessa. We have no record of the family’s use of this crossing.",
+        "note": "Grain wagons went to market in Odessa by way of Akkerman. There a steamer towed barges across the estuary to Ovidiopol. The road continued through Grossliebental. The same crossing could have taken the Isaaks to the railway.",
         "corridor": 7,
         "measured": [
           {"from": "Akkerman", "to": "Ovidiopol", "text": "7½ versts of water", "km": 8.0, "source": "[*Novorossiisk Calendar for 1873*](https://odnb.odessa.ua/rarities/item/794), post roads and Akkerman · [English translation](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/bessarabia/novorossiisk-calendar-1873-trimmed-bessarabia-en.md)"},
@@ -152,7 +164,8 @@
         "transfers": [{"at": 1, "mode": "steamer"}, {"at": 2, "mode": "wagon"}],
         "sources": [
           "A. N. Egunov, [*Bessarabia Governorate in 1870–1875*](https://elib.rgo.ru/bitstream/123456789/218050/1/10000544_Egunov%2c%20Aleksandr%20Nikolaevich%20%281824-1897%29.%20Bessara.pdf#page=111), no. 1118 · [Settlement list](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/bessarabia/sofiental-1870-1875-settlement-list-en.md)",
-          "[*Novorossiisk Calendar for 1873*](https://odnb.odessa.ua/rarities/item/794), post roads and Akkerman · [English translation](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/bessarabia/novorossiisk-calendar-1873-trimmed-bessarabia-en.md)"
+          "[*Novorossiisk Calendar for 1873*](https://odnb.odessa.ua/rarities/item/794), post roads and Akkerman · [English translation](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/bessarabia/novorossiisk-calendar-1873-trimmed-bessarabia-en.md)",
+          "Carolyn Schott, [*The Billigmeier Family*](https://www.blackseagr.org/pdfs/Three%20Generations%20of%20Billigmeiers.pdf#page=9), pp. 8–9, note 49, on the grain trade from Leipzig · [Transcription](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/bessarabia/billigmeier-family-black-sea-germans-to-north-dakota-2024.md)"
         ]
       },
       "geometry": {"type": "LineString", "coordinates": [[30.2894, 46.0492], [30.3497, 46.2005], [30.417, 46.243], [30.4447, 46.2447], [30.576, 46.3467], [30.7406, 46.4667]]}
@@ -169,7 +182,7 @@
         "people": ["c152", "c207"],
         "mode": "rail",
         "certainty": "plausible",
-        "note": "No ticket survives. This was the direct line from Odessa to the Austrian frontier, where travelers changed trains for Lemberg and Cracow.",
+        "note": "A direct railway ran from Odessa to the Austrian frontier. In 1876 Gerhard Rempel, traveling with a Mennonite party, described changing trains at Podwołoczyska and going on through Lemberg. We have no ticket for the Isaaks.",
         "corridor": 28,
         "measured": [
           {"from": "Odessa", "to": "Volochisk", "text": "513 versts", "km": 547.3, "source": "John Murray, [*Handbook for Travellers in Russia*](https://archive.org/details/handbookfortrave00john_26/page/296/mode/2up), 1875, route 17, pp. 296–297"}
@@ -187,7 +200,8 @@
         ],
         "sources": [
           "John Murray, [*Handbook for Travellers in Russia*](https://archive.org/details/handbookfortrave00john_26/page/296/mode/2up), 1875, route 17, pp. 296–297",
-          "[Research notes](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/events/bessarabia-to-dakota-1874.md)"
+          "[Research notes](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/events/bessarabia-to-dakota-1874.md)",
+          "Ralph Friesen, [“Interconnections”](https://www.plettfoundation.org/preservings/archive/45/interconnections/), *Preservings* 45, on Rempel’s journey to Antwerp"
         ]
       },
       "geometry": {"type": "LineString", "coordinates": [[30.7406, 46.4667], [30.0711, 46.8546], [29.8781, 47.335], [29.535, 47.7419], [28.8694, 48.3857], [28.7468, 48.5312], [28.11, 49.0375], [27.0, 49.4167], [26.1667, 49.5333], [25.6, 49.5667], [24.8989, 49.8057], [24.6153, 49.9192], [24.0322, 49.8425], [22.7885, 49.7835], [22.6797, 50.0159], [22.0162, 50.0133], [20.9881, 50.0124], [19.9372, 50.0614]]}
@@ -204,23 +218,29 @@
         "people": ["c152", "c207"],
         "mode": "rail",
         "certainty": "plausible",
-        "note": "Murray also described a way through Kishinev, Jassy and Czernowitz. His guide still expected work on the line to finish in 1875. We have no timetable for the family’s departure or record of which way they went.",
+        "note": "The southern route crossed the Prut at Ungheni. Trains crossed there in 1876, and the new metal bridge saw heavy use in the Russo-Turkish War of 1877–78. We have no timetable for the family’s departure.",
         "corridor": 28,
         "alternative": true,
         "via": [
           {"name": "Razdelnaya", "at": 0},
-          {"name": "Kishinev", "at": 2},
-          {"name": "Ungeni", "at": 3},
-          {"name": "Jassy", "at": 4},
-          {"name": "Czernowitz", "at": 7},
-          {"name": "Lemberg", "at": 9}
+          {"name": "Tiraspol", "at": 1},
+          {"name": "Bender", "at": 2},
+          {"name": "Kishinev", "at": 3},
+          {"name": "Cornești", "at": 4},
+          {"name": "Ungheni", "at": 5},
+          {"name": "Jassy", "at": 6},
+          {"name": "Pașcani", "at": 7},
+          {"name": "Suceava", "at": 8},
+          {"name": "Czernowitz", "at": 9},
+          {"name": "Lemberg", "at": 12}
         ],
         "sources": [
           "John Murray, [*Handbook for Travellers in Russia*](https://archive.org/details/handbookfortrave00john_26/page/296/mode/2up), 1875, route 18, p. 297",
-          "[Research notes](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/events/bessarabia-to-dakota-1874.md)"
+          "[Research notes](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/events/bessarabia-to-dakota-1874.md)",
+          "Andrei Berinde, [“Calea ferată Iași – Ungheni – Chișinău”](https://biblioteca-digitala.ro/reviste/COLLEGIUM-MEDIENSE/04_COLLEGIUM-MEDIENSE-IV-2014.pdf#page=146), pp. 144–145 (in Romanian, with English abstract)"
         ]
       },
-      "geometry": {"type": "LineString", "coordinates": [[30.0711, 46.8546], [29.6059, 46.8566], [28.8323, 47.0245], [27.7989, 47.206], [27.5838, 47.1616], [26.7256, 47.2481], [25.8346, 47.65], [25.9377, 48.2865], [24.71, 48.92], [24.0322, 49.8425]]}
+      "geometry": {"type": "LineString", "coordinates": [[30.0711, 46.8546], [29.61, 46.84], [29.47, 46.83], [28.8323, 47.0245], [28.0, 47.35], [27.7989, 47.206], [27.5838, 47.1616], [26.72, 47.25], [26.26, 47.67], [25.9377, 48.2865], [25.04, 48.53], [24.71, 48.92], [24.0322, 49.8425]]}
     },
     {
       "type": "Feature",
@@ -234,7 +254,7 @@
         "people": ["c152", "c207"],
         "mode": "rail",
         "certainty": "plausible",
-        "note": "Baedeker’s 1877 guide gives connections through Kattowitz and Breslau to Berlin, then west by Stendal to Bremen. These trains would have taken the family to their port. No ticket tells us which trains they took.",
+        "note": "Baedeker’s 1877 guide gives connections through Kattowitz and Breslau to Berlin. So many emigrants took the line west through Stendal and Uelzen to Bremen that people called it the *Amerikalinie*, the America Line. The Isaaks’ route remains open.",
         "via": [
           {"name": "Cracow", "at": 0},
           {"name": "Myslowitz", "at": 2},
@@ -254,8 +274,9 @@
           {"name": "Stendal", "at": 16},
           {"name": "Salzwedel", "at": 17},
           {"name": "Uelzen", "at": 18},
-          {"name": "Langwedel", "at": 19},
-          {"name": "Bremen", "at": 20}
+          {"name": "Soltau", "at": 19},
+          {"name": "Langwedel", "at": 20},
+          {"name": "Bremen", "at": 21}
         ],
         "measured": [
           {"from": "Breslau", "to": "Berlin", "text": "205 miles", "km": 329.9, "source": "Karl Baedeker, [*Northern Germany*](https://archive.org/details/northerngermany09firgoog), 1877, routes 33, 27 and 3, pp. 206–207, 181–184 and 67"},
@@ -266,10 +287,11 @@
           "*Mosel*, passenger list, New York, April 13, 1878, [nos. 235–238](https://archive.org/details/passengerlistsof0412unit/page/n199/mode/1up) and [239–245](https://archive.org/details/passengerlistsof0412unit/page/n200/mode/1up) · [Transcription](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/mosel-1878-04-13-passenger-manifest.md)",
           "[Research notes](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/events/bessarabia-to-dakota-1874.md)",
           "Karl Baedeker, [*Northern Germany*](https://archive.org/details/northerngermany09firgoog), 1877, routes 33, 27 and 3, pp. 206–207, 181–184 and 67",
-          "[Research notes on the routes](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/topics/migration-routes.md)"
+          "[Research notes on the routes](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/topics/migration-routes.md)",
+          "Heimatbund Museum Soltau, [“150 Jahre Eisenbahn in Soltau”](https://www.museum-soltau.de/150-jahre-eisenbahn-in-soltau/) (in German)"
         ]
       },
-      "geometry": {"type": "LineString", "coordinates": [[19.9372, 50.0614], [19.46, 50.16], [19.14, 50.24], [19.02, 50.26], [18.67, 50.3], [18.2, 50.35], [17.92, 50.67], [17.47, 50.86], [17.03, 51.11], [16.16, 51.21], [15.32, 51.62], [14.97, 51.78], [14.71, 51.95], [14.55, 52.34], [13.405, 52.52], [12.34, 52.61], [11.86, 52.6], [11.15, 52.86], [10.56, 52.97], [9.19, 52.98], [8.8139, 53.0831]]}
+      "geometry": {"type": "LineString", "coordinates": [[19.9372, 50.0614], [19.46, 50.16], [19.14, 50.24], [19.02, 50.26], [18.67, 50.3], [18.2, 50.35], [17.92, 50.67], [17.47, 50.86], [17.03, 51.11], [16.16, 51.21], [15.32, 51.62], [14.97, 51.78], [14.71, 51.95], [14.55, 52.34], [13.405, 52.52], [12.34, 52.61], [11.86, 52.6], [11.15, 52.86], [10.56, 52.97], [9.84, 52.98], [9.19, 52.98], [8.8139, 53.0831]]}
     },
     {
       "type": "Feature",
@@ -384,7 +406,7 @@
         "people": ["c152", "c207"],
         "mode": "rail",
         "certainty": "plausible",
-        "note": "The line starts at Castle Garden and skips the local station transfer. A traveler could follow the Hudson to Albany, take the New York Central across the state, then follow the Lake Shore & Michigan Southern to Chicago. The family’s railroad and travel dates west of New York are uncertain.",
+        "note": "Travelers could follow the Hudson to Albany, take the New York Central across the state and follow the Lake Shore & Michigan Southern to Chicago. Castle Garden also sold tickets west by the Pennsylvania and Erie railroads. The map leaves out the Erie route and local transfers to the New York Central.",
         "corridor": 36,
         "via": [
           {"name": "New York", "at": 0},
@@ -417,7 +439,8 @@
         "sources": [
           "[Research notes](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/events/bessarabia-to-dakota-1874.md)",
           "Rand McNally, [railroad and county map of the United States and Canada](https://www.loc.gov/item/gm71000839/), 1876",
-          "[Research notes on the routes](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/topics/migration-routes.md)"
+          "[Research notes on the routes](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/topics/migration-routes.md)",
+          "National Park Service, [Castle Garden Emigrant Depot](https://www.nps.gov/cacl/learn/historyculture/castle-garden-emigrant-depot.htm), “The Railroad Office”"
         ]
       },
       "geometry": {"type": "LineString", "coordinates": [[-74.0168, 40.7035], [-73.955, 40.79], [-73.89, 40.9], [-73.87, 41.08], [-73.93, 41.7], [-73.7572, 42.6525], [-73.94, 42.81], [-75.2327, 43.1009], [-76.1474, 43.0481], [-77.6161, 43.1656], [-78.18, 43.0], [-78.8781, 42.8864], [-78.82, 42.84], [-78.83, 42.79], [-78.91, 42.71], [-79.17, 42.54], [-79.33, 42.48], [-79.58, 42.31], [-80.0853, 42.1295], [-80.79, 41.86], [-81.6947, 41.4992], [-82.1, 41.37], [-82.62, 41.24], [-83.11, 41.35], [-83.5378, 41.6528], [-84.04, 41.9], [-84.63, 41.92], [-85.64, 41.8], [-85.9767, 41.682], [-86.25, 41.68], [-86.72, 41.61], [-87.35, 41.59], [-87.58, 41.73], [-87.6278, 41.8819]]}
@@ -520,7 +543,7 @@
         "people": ["c152", "c207"],
         "mode": "rail",
         "certainty": "plausible",
-        "note": "The Dakota Southern ran into Yankton, where Johann met the family. The train of April 17 brought 27 Bessarabian families. The newspaper gave no names.",
+        "note": "Johann met the family at Yankton. On April 17 the Dakota Southern brought 27 families from Bessarabia. The paper named no passengers. The train fits a tight connection from New York, but the Isaaks could have arrived later.",
         "corridor": 14,
         "measured": [
           {"from": "Sioux City", "to": "Yankton", "text": "61 miles", "km": 98.2, "source": "“Sioux City and the Black Hills Gold Rush,” [*Iowa Journal of History and Politics*](https://pubs.lib.uiowa.edu/ijhp/article/id/32562/download/pdf/), pp. 342–343, from an agreement of February 1877 · [Research notes](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/events/bessarabia-to-dakota-1874.md)"}
@@ -535,7 +558,8 @@
         "sources": [
           "Illinois Central and Dakota Southern advertisements, [*Daily Press and Dakotaian*](https://www.loc.gov/resource/sn84022144/1878-04-17/ed-1/?sp=3), April 17, 1878, p. 3 · [Transcription](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/newspapers/daily-press-and-dakotaian-1878-04-17-railroads.md)",
           "“Rush of Russians,” [*Daily Press and Dakotaian*](https://www.loc.gov/resource/sn84022144/1878-04-18/ed-1/?sp=4), April 18, 1878, p. 4 · [Transcription](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/newspapers/daily-press-and-dakotaian-1878-04-18-rush-of-russians.md)",
-          "Gottlieb Isaak, [autobiography](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 1914, translated by Otto Wenzel · [Archived copy](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)"
+          "Gottlieb Isaak, [autobiography](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 1914, translated by Otto Wenzel · [Archived copy](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)",
+          "[Passenger counts](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/events/bessarabia-to-dakota-1874.md#how-many-families) and [the timetable](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/events/bessarabia-to-dakota-1874.md#could-they-have-arrived-on-wednesday)"
         ]
       },
       "geometry": {"type": "LineString", "coordinates": [[-96.405, 42.4964], [-96.6806, 42.6811], [-96.9253, 42.7814], [-97.1736, 42.8889], [-97.3969, 42.8711]]}
@@ -552,7 +576,7 @@
         "people": ["c152", "c207"],
         "mode": "wagon",
         "certainty": "plausible",
-        "note": "Johann picked them up at Yankton and sheltered them while they looked for land. The road is not recorded. The line follows the James River through Olivet, where the party from Bessarabia was headed.",
+        "note": "Johann picked the Isaaks up at Yankton. The line follows the James River through Olivet, near the land the April 17 party was bound for. Another family from Kulm made a similar trip in 1879. Gottlieb Tiede’s family rode more than forty miles by wagon from Yankton to Christian Winter’s home.",
         "corridor": 14,
         "via": [
           {"name": "Yankton", "at": 0},
@@ -561,7 +585,8 @@
         ],
         "sources": [
           "Gottlieb Isaak, [autobiography](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 1914, translated by Otto Wenzel · [Archived copy](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)",
-          "“Rush of Russians,” [*Daily Press and Dakotaian*](https://www.loc.gov/resource/sn84022144/1878-04-18/ed-1/?sp=4), April 18, 1878, p. 4 · [Transcription](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/newspapers/daily-press-and-dakotaian-1878-04-18-rush-of-russians.md)"
+          "“Rush of Russians,” [*Daily Press and Dakotaian*](https://www.loc.gov/resource/sn84022144/1878-04-18/ed-1/?sp=4), April 18, 1878, p. 4 · [Transcription](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/newspapers/daily-press-and-dakotaian-1878-04-18-rush-of-russians.md)",
+          "Joseph W. Tiede, [*The Tiede Family History*](https://www.brpedersen.com/genealogy/documents/Tiede%20Family%20History%20v1.1.pdf#page=5), 1966, p. 5"
         ]
       },
       "geometry": {"type": "LineString", "coordinates": [[-97.3969, 42.8711], [-97.5, 43.03], [-97.6747, 43.2431], [-97.8269, 43.3528]]}
@@ -573,12 +598,12 @@
         "title": "Around by St. Paul",
         "from": "milltown",
         "to": "stpaul",
-        "start": 1885,
+        "start": 1886,
         "end": 1886,
         "people": ["c152"],
         "mode": "oxwagon",
         "certainty": "plausible",
-        "note": "Gottlieb remembered going south to Yankton and then to St. Paul. A wagon to Yankton and the rail connection through Sioux City and Mankato fit his account. He named no carrier until St. Paul. His obituary puts the family in ox wagons and the livestock and tools on a train through Minneapolis.",
+        "note": "Gottlieb remembered going south to Yankton and then to St. Paul. We show a wagon to Yankton, though the railway already reached Scotland, closer to the farm. From Yankton, the line through Sioux City and Mankato fits his account. An account of his son Solomon’s life gives 1886 for the move. Gottlieb’s obituary gives 1885.",
         "via": [
           {"name": "Milltown Township", "at": 0},
           {"name": "Olivet", "at": 1},
@@ -605,7 +630,9 @@
           "[Obituary of Gottlieb Isaak](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/gottlieb-isaak-1834-1921-obituary.md), *Tripp Ledger*, January 27, 1921",
           "Board of Railroad Commissioners, [*Official Railroad Map of Dakota*](https://www.loc.gov/item/98688534/), November 1, 1886",
           "Rand McNally, [railroad and county map of the United States and Canada](https://www.loc.gov/item/gm71000839/), 1876",
-          "[Research notes on the routes](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/topics/migration-routes.md)"
+          "[Research notes on the routes](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/topics/migration-routes.md)",
+          "[“Autobiography of Solomon Isaak”](https://ndgenweb.com/mercer/Biographies/IsaakSolomon.htm), second account, on moving north with his parents in 1886",
+          "O. H. Holt, [*Dakota*](https://genealogytrails.com/sdak/railroads.html), 1885, Sioux City & Dakota Division"
         ]
       },
       "geometry": {"type": "LineString", "coordinates": [[-97.8269, 43.3528], [-97.6747, 43.2431], [-97.5, 43.03], [-97.3969, 42.8711], [-97.1736, 42.8889], [-96.9253, 42.7814], [-96.6806, 42.6811], [-96.405, 42.4964], [-96.17, 42.79], [-95.85, 43.18], [-95.6, 43.62], [-95.12, 43.87], [-94.63, 43.98], [-94.0, 44.17], [-93.96, 44.32], [-93.77, 44.62], [-93.53, 44.8], [-93.1039, 44.9478]]}
@@ -617,12 +644,12 @@
         "title": "The Northern Pacific",
         "from": "stpaul",
         "to": "hebron",
-        "start": 1885,
+        "start": 1886,
         "end": 1886,
         "people": ["c152"],
         "mode": "rail",
         "certainty": "known",
-        "note": "Gottlieb names the Northern Pacific and Hebron. The train follows the line in the railroad guide of 1886. Who rode it is disputed. The train illustrates his account. His obituary sends only livestock and implements by rail.",
+        "note": "Gottlieb named the Northern Pacific and Hebron. We follow his account along the line in the 1886 guide. His obituary says the family went by ox wagon and only the livestock and tools went by rail. The drought he remembered at Hebron fits the summer of 1886.",
         "measured": [
           {"from": "St. Paul", "to": "Brainerd", "text": "136 miles", "km": 218.9, "source": "[*The Great Northwest*](https://archive.org/details/greatnorthwestgu00unse), guide to the Northern Pacific Railroad, 1886"},
           {"from": "St. Paul", "to": "Hebron", "text": "546 miles", "km": 878.7, "source": "[*The Great Northwest*](https://archive.org/details/greatnorthwestgu00unse), guide to the Northern Pacific Railroad, 1886"}
@@ -643,7 +670,8 @@
           "Gottlieb Isaak, [autobiography](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 1914, translated by Otto Wenzel · [Archived copy](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)",
           "[*The Great Northwest*](https://archive.org/details/greatnorthwestgu00unse), guide to the Northern Pacific Railroad, 1886",
           "[Obituary of Gottlieb Isaak](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/gottlieb-isaak-1834-1921-obituary.md), *Tripp Ledger*, January 27, 1921",
-          "[Research notes on the routes](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/topics/migration-routes.md)"
+          "[Research notes on the routes](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/topics/migration-routes.md)",
+          "[U.S. Geological Survey, *Drought of 1936*](https://pubs.usgs.gov/wsp/0820/report.pdf#page=67), p. 55, on the summer of 1886"
         ]
       },
       "geometry": {"type": "LineString", "coordinates": [[-93.1039, 44.9478], [-93.265, 44.9778], [-94.1717, 45.5919], [-94.3625, 45.9764], [-94.2008, 46.3581], [-94.7933, 46.355], [-95.1361, 46.4406], [-95.8453, 46.8172], [-96.7898, 46.8772], [-98.0032, 46.9233], [-98.6936, 46.9059], [-99.7759, 46.8689], [-100.7837, 46.8083], [-100.8871, 46.8295], [-101.45, 46.86], [-102.0444, 46.9022]]}
@@ -655,7 +683,7 @@
         "title": "To better land",
         "from": "hebron",
         "to": "mercer",
-        "start": 1885,
+        "start": 1886,
         "end": 1886,
         "people": ["c152"],
         "mode": "caravan",
@@ -722,21 +750,27 @@
         "people": ["c207"],
         "mode": "oxwagon",
         "certainty": "plausible",
-        "note": "David and Hanna crossed the future site of Eureka and wintered five miles farther north, according to the town history. Nearby families took the Milwaukee Road to Ipswich and hitched oxen to their wagons there. We illustrate that possibility, joining the railway at Mitchell. A different account places David at Hebron in 1886.",
-        "transfers": [{"at": 1, "mode": "rail"}, {"at": 8, "mode": "oxwagon"}],
+        "note": "The town history puts David and Hanna at the future site of Eureka and then five miles north at her parents’ farm. We follow the example of the Wolffs and Schumachers, who went from Menno to Ipswich by train, then by ox team. A different account places David at Hebron in 1886.",
+        "transfers": [{"at": 1, "mode": "rail"}, {"at": 14, "mode": "oxwagon"}],
         "corridor": 24,
         "via": [
           {"name": "Milltown Township", "at": 0},
-          {"name": "Mitchell", "at": 1},
-          {"name": "Woonsocket", "at": 2},
-          {"name": "Alpena", "at": 3},
-          {"name": "Wolsey", "at": 4},
-          {"name": "Redfield", "at": 5},
-          {"name": "Ashton", "at": 6},
-          {"name": "Aberdeen", "at": 7},
-          {"name": "Ipswich", "at": 8},
-          {"name": "Site of Eureka", "at": 9},
-          {"name": "Hetzler farm", "at": 10}
+          {"name": "Menno", "at": 1},
+          {"name": "Freeman", "at": 2},
+          {"name": "Marion Junction", "at": 3},
+          {"name": "Bridgewater", "at": 4},
+          {"name": "Emery", "at": 5},
+          {"name": "Alexandria", "at": 6},
+          {"name": "Mitchell", "at": 7},
+          {"name": "Woonsocket", "at": 8},
+          {"name": "Alpena", "at": 9},
+          {"name": "Wolsey", "at": 10},
+          {"name": "Redfield", "at": 11},
+          {"name": "Ashton", "at": 12},
+          {"name": "Aberdeen", "at": 13},
+          {"name": "Ipswich", "at": 14},
+          {"name": "Site of Eureka", "at": 15},
+          {"name": "Hetzler farm", "at": 16}
         ],
         "sources": [
           "“David Isaak,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 129 · [Transcription](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/david-isaak-1860-1917-biographical-sketch.md)",
@@ -744,10 +778,12 @@
           "[*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), pp. 52 and 57 · [George Adam](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/eureka-1887-1937.md#george-adam) and [Christina Bender Gross](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/eureka-1887-1937.md#mrs-christina-bender-gross)",
           "Board of Railroad Commissioners, [*Official Railroad Map of Dakota*](https://www.loc.gov/item/98688534/), November 1, 1886",
           "Mark Hufstetler and Michael Bedeau, [*South Dakota’s Railroads*](https://history.sd.gov/preservation/docs/SDRailroad.pdf#page=87), appendix 2, pp. 80–81",
-          "[Research notes on the routes](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/topics/migration-routes.md)"
+          "[Research notes on the routes](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/topics/migration-routes.md)",
+          "“Johann Knapp,” “Fred Schumacher” and “Jacob Wolff,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), pp. 43, 69 and 77 · [Wolff account](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/eureka-1887-1937.md#jacob-wolff)",
+          "O. H. Holt, [*Dakota*](https://genealogytrails.com/sdak/railroads.html), 1885, Iowa & Dakota and Hastings & Dakota divisions"
         ]
       },
-      "geometry": {"type": "LineString", "coordinates": [[-97.8269, 43.3528], [-98.03, 43.71], [-98.28, 44.05], [-98.36, 44.18], [-98.47, 44.41], [-98.52, 44.88], [-98.49, 45.0], [-98.49, 45.46], [-99.03, 45.44], [-99.62145, 45.76988], [-99.6196, 45.8433]]}
+      "geometry": {"type": "LineString", "coordinates": [[-97.8269, 43.3528], [-97.577, 43.239], [-97.437, 43.352], [-97.26, 43.422], [-97.508, 43.552], [-97.622, 43.601], [-97.783, 43.654], [-98.03, 43.71], [-98.28, 44.05], [-98.36, 44.18], [-98.47, 44.41], [-98.52, 44.88], [-98.49, 45.0], [-98.49, 45.46], [-99.03, 45.44], [-99.62145, 45.76988], [-99.6196, 45.8433]]}
     },
     {
       "type": "Feature",
@@ -761,7 +797,7 @@
         "people": ["c207", "c210"],
         "mode": "oxwagon",
         "certainty": "plausible",
-        "note": "Eureka’s history puts the family near Stanton in the summer of 1887. We follow the example of other settlers who drove through Williamsport and ferried across the Missouri at Bismarck. A stage road linked Mandan and Stanton.",
+        "note": "The town history puts David and Hanna near Stanton in the summer of 1887. Covered wagons came into Mercer County from the southeast that year and the next. We show the Bismarck ferry used by another party in 1886 and the stage road from Mandan to Stanton.",
         "transfers": [{"at": 3, "mode": "ferry"}, {"at": 4, "mode": "oxwagon"}],
         "corridor": 22,
         "via": [

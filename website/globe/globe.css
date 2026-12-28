@@ -104,9 +104,15 @@ details small { font-weight: 400; color: var(--quiet); }
 
 /* The three kinds of route look the same in the key, the panel and on the globe */
 .badge { display: inline-flex; align-items: center; gap: 6px; font: 600 13px/1.2 var(--sans); color: var(--quiet); white-space: nowrap; }
-:is(.known, .plausible, .unknown):is(.badge, dt, li, p)::before { content: ''; flex: none; width: 26px; height: 4px; border-radius: 2px; background: currentColor; }
-.plausible:is(.badge, dt, li, p)::before { background: repeating-linear-gradient(90deg, currentColor 0 6px, transparent 6px 10px); border-radius: 0; }
-.unknown:is(.badge, dt, li, p)::before { background: radial-gradient(circle, currentColor 1.9px, transparent 2.1px) 0 0 / 6.5px 4px; border-radius: 0; }
+:is(.known, .plausible, .unknown):is(.badge, dt, li)::before { content: ''; flex: none; width: 26px; height: 4px; border-radius: 2px; background: currentColor; }
+.plausible:is(.badge, dt, li)::before { background: repeating-linear-gradient(90deg, currentColor 0 6px, transparent 6px 10px); border-radius: 0; }
+.unknown:is(.badge, dt, li)::before { background: radial-gradient(circle, currentColor 1.9px, transparent 2.1px) 0 0 / 6.5px 4px; border-radius: 0; }
+.known { --badge: #285c50; }
+.plausible { --badge: #794216; }
+.unknown { --badge: #4d4860; }
+#chip .badge, .legs .now .badge { justify-content: center; padding: 6px 8px; border-radius: 5px; font-weight: 700; background: var(--badge); color: white; }
+#chip .badge { font-size: 14px; }
+.legs .now .badge::before { width: 22px; }
 .legend { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; margin: 0; font: 15px/1.4 var(--sans); }
 .legend dt { display: flex; align-items: center; gap: 8px; font-weight: 600; }
 .legend dd { margin: 0; color: var(--quiet); }
