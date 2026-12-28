@@ -1,0 +1,268 @@
+{
+  "type": "FeatureCollection",
+  "about": "The family’s places. Longitude and latitude, WGS 84. “located” says what the point marks. “area” is a radius in kilometers around a point whose exact site is unknown. “borders”, “article” and “town” lead to the same place elsewhere on IsaakStory.org.",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "prussia",
+      "properties": {
+        "name": "Brandenburg",
+        "area": 90,
+        "today": "Germany",
+        "region": "Prussia and Poland",
+        "text": "Family histories say that Karl’s father came from Brandenburg. A death entry at Kulm probably names Berlin as the birthplace of Andreas Isaak.",
+        "located": "Berlin, the center of the province. No village is known."
+      },
+      "geometry": {"type": "Point", "coordinates": [13.405, 52.52]}
+    },
+    {
+      "type": "Feature",
+      "id": "pabianice",
+      "properties": {
+        "name": "Pabianice",
+        "today": "Poland",
+        "region": "Prussia and Poland",
+        "borders": "pabianice",
+        "article": "pabianice",
+        "image": "pabianice-castle-1814",
+        "text": "German tenant farmers cleared forest around this small town from the 1780s. In 1815 a list of Kulm’s settlers placed the Isaaks among the families from the area, which it called Fabianitz.",
+        "located": "The town. The Isaaks came from the area, and their village is unknown."
+      },
+      "geometry": {"type": "Point", "coordinates": [19.3581, 51.6642]}
+    },
+    {
+      "type": "Feature",
+      "id": "moldavia",
+      "properties": {
+        "name": "Winter quarters",
+        "area": 35,
+        "today": "Moldova and Ukraine",
+        "region": "Bessarabia",
+        "text": "The colonists arrived in the fall of 1814, too late to build. They were quartered for the winter in Moldavian villages. No source names the villages.",
+        "located": "The country north of Kulm. The colony’s history says that the villages were nearby, and names none."
+      },
+      "geometry": {"type": "Point", "coordinates": [28.93, 46.47]}
+    },
+    {
+      "type": "Feature",
+      "id": "kulm",
+      "properties": {
+        "name": "Kulm",
+        "today": "Pidhirne, Ukraine",
+        "region": "Bessarabia",
+        "borders": "kulm",
+        "article": "kulm-bessarabia",
+        "image": "kulm-map-1855",
+        "text": "A German colony founded in the spring of 1815. Karl Isaak held farm no. 93 of 108, and Gottlieb and David were born here.",
+        "located": "The village, now Pidhirne. Checked against the 1855 map, on which it lies between Leipzig and Tarutino."
+      },
+      "geometry": {"type": "Point", "coordinates": [29.0464, 46.25]}
+    },
+    {
+      "type": "Feature",
+      "id": "sofiental",
+      "properties": {
+        "name": "Sofiental",
+        "today": "Sofiivka, Ukraine",
+        "region": "Bessarabia",
+        "borders": "sofiental",
+        "article": "sofiental-bessarabia",
+        "image": "sofia-demidova-1859",
+        "text": "A village of German tenants on a private estate near the Black Sea. Gottlieb and Louise rented land here from about 1861 until 1878.",
+        "located": "The village, now Sofiivka. An official list of 1870–75 puts it 18 versts by road from Akkerman."
+      },
+      "geometry": {"type": "Point", "coordinates": [30.2894, 46.0492]}
+    },
+    {
+      "type": "Feature",
+      "id": "akkerman",
+      "properties": {
+        "name": "Akkerman",
+        "today": "Bilhorod-Dnistrovskyi, Ukraine",
+        "region": "Bessarabia",
+        "borders": "bilhoroddnistrovskyi",
+        "article": "akkerman-bessarabia",
+        "image": "akkerman-landing",
+        "text": "The market town and district seat for Sofiental. In 1873 Gottlieb answered for the village’s rent in the court here.",
+        "located": "The fortress beside the estuary"
+      },
+      "geometry": {"type": "Point", "coordinates": [30.3497, 46.2005]}
+    },
+    {
+      "type": "Feature",
+      "id": "odessa",
+      "properties": {
+        "name": "Odessa",
+        "today": "Odesa, Ukraine",
+        "region": "Across Europe and the Atlantic",
+        "borders": "odesa",
+        "text": "A railway began here. By the usual road and ferry the city was about 43 miles from Sofiental. No record shows that the family came this way.",
+        "located": "The main railway station"
+      },
+      "geometry": {"type": "Point", "coordinates": [30.7406, 46.4667]}
+    },
+    {
+      "type": "Feature",
+      "id": "bremen",
+      "properties": {
+        "name": "Bremen",
+        "today": "Germany",
+        "region": "Across Europe and the Atlantic",
+        "text": "The passenger list gives Bremen as the port of departure. Emigrants bought their passage here and went on to the ships at Bremerhaven.",
+        "located": "The main railway station"
+      },
+      "geometry": {"type": "Point", "coordinates": [8.8139, 53.0831]}
+    },
+    {
+      "type": "Feature",
+      "id": "bremerhaven",
+      "properties": {
+        "name": "Bremerhaven",
+        "today": "Germany",
+        "region": "Across Europe and the Atlantic",
+        "article": "mosel",
+        "image": "mosel-bremerhaven-1875",
+        "text": "The deep-water harbor of Bremen, where North German Lloyd’s steamers loaded. The *Mosel* sailed on March 31, 1878.",
+        "located": "The old harbor on the Weser"
+      },
+      "geometry": {"type": "Point", "coordinates": [8.565, 53.548]}
+    },
+    {
+      "type": "Feature",
+      "id": "southampton",
+      "properties": {
+        "name": "Southampton",
+        "today": "England",
+        "region": "Across Europe and the Atlantic",
+        "text": "The *Mosel* called here on her way from Bremen and left on April 3, 1878.",
+        "located": "The docks"
+      },
+      "geometry": {"type": "Point", "coordinates": [-1.4, 50.893]}
+    },
+    {
+      "type": "Feature",
+      "id": "newyork",
+      "properties": {
+        "name": "New York",
+        "today": "United States",
+        "region": "Across Europe and the Atlantic",
+        "article": "isaak-crossing-1878",
+        "image": "mosel-passenger-list-1878",
+        "text": "The *Mosel* arrived on Saturday, April 13, 1878. Steerage passengers were normally taken from the pier in Hoboken to Castle Garden, where clerks registered them.",
+        "located": "Castle Garden, at the foot of Manhattan"
+      },
+      "geometry": {"type": "Point", "coordinates": [-74.0168, 40.7035]}
+    },
+    {
+      "type": "Feature",
+      "id": "yankton",
+      "properties": {
+        "name": "Yankton",
+        "today": "South Dakota",
+        "region": "The Dakotas",
+        "article": "yankton-dakota-territory",
+        "image": "rush-of-russians-1878",
+        "text": "The end of the railroad in 1878 and the first town the family knew in Dakota. Gottlieb’s brother Johann met them here.",
+        "located": "The town on the Missouri"
+      },
+      "geometry": {"type": "Point", "coordinates": [-97.3969, 42.8711]}
+    },
+    {
+      "type": "Feature",
+      "id": "milltown",
+      "properties": {
+        "name": "Milltown Township",
+        "today": "Near Parkston, South Dakota",
+        "region": "The Dakotas",
+        "article": "isaak-crossing-1878",
+        "image": "gottlieb-patent-1888",
+        "text": "Gottlieb and David claimed neighboring homesteads of 160 acres each. After four years the family had a house and a barn and was out of debt.",
+        "located": "The north half of section 33, T99N R59W, from the two land patents"
+      },
+      "geometry": {"type": "Point", "coordinates": [-97.8269, 43.3528]}
+    },
+    {
+      "type": "Feature",
+      "id": "hetzler",
+      "properties": {
+        "name": "The Hetzler farm",
+        "today": "North of Eureka, South Dakota",
+        "region": "The Dakotas",
+        "article": "david-isaak-1860",
+        "text": "As Eureka’s town history tells it, David and Hanna spent the winter of 1886–87 here with Hanna’s parents. Albert was born in the county in June 1887, probably on this farm.",
+        "located": "Probably the SE¼ of section 2, T127N R73W, patented to a Henry Hetzler in 1889. The town history says five miles north of Eureka."
+      },
+      "geometry": {"type": "Point", "coordinates": [-99.6196, 45.8433]}
+    },
+    {
+      "type": "Feature",
+      "id": "mercer",
+      "properties": {
+        "name": "Mercer County",
+        "area": 12,
+        "today": "North Dakota",
+        "region": "The Dakotas",
+        "article": "gottlieb-isaak-1834",
+        "image": "gottlieb-family-1890",
+        "text": "Gottlieb bought land here and his children claimed homesteads. He served as a county commissioner and moved to Eureka in 1892.",
+        "located": "Krem, beside Daniel Isaak’s homestead in section 12, T145N R86W. Gottlieb’s own land has not been found."
+      },
+      "geometry": {"type": "Point", "coordinates": [-101.6, 47.385]}
+    },
+    {
+      "type": "Feature",
+      "id": "stanton",
+      "properties": {
+        "name": "Stanton",
+        "area": 12,
+        "today": "North Dakota",
+        "region": "The Dakotas",
+        "article": "david-isaak-1860",
+        "text": "David and Hanna farmed near here from the summer of 1887. The work was too hard on David’s health.",
+        "located": "The town. David’s farm was somewhere near it."
+      },
+      "geometry": {"type": "Point", "coordinates": [-101.3822, 47.3186]}
+    },
+    {
+      "type": "Feature",
+      "id": "hebron",
+      "properties": {
+        "name": "Hebron",
+        "today": "North Dakota",
+        "region": "The Dakotas",
+        "article": "gottlieb-isaak-1834",
+        "text": "Gottlieb and Louise left the train here and disliked the hills at sight. A drought ruined their first crop, and they moved on that year.",
+        "located": "The town on the Northern Pacific"
+      },
+      "geometry": {"type": "Point", "coordinates": [-102.0444, 46.9022]}
+    },
+    {
+      "type": "Feature",
+      "id": "eureka",
+      "properties": {
+        "name": "Eureka",
+        "today": "South Dakota",
+        "region": "The Dakotas",
+        "article": "eureka-south-dakota",
+        "town": "/eureka/",
+        "image": "hardware-store-1892",
+        "text": "David opened a hardware business here in 1890. His father, his son Albert and Albert’s wife Eva all worked in it, and Allegra grew up above the store.",
+        "located": "The store at Main and Second Streets"
+      },
+      "geometry": {"type": "Point", "coordinates": [-99.62145, 45.76988]}
+    },
+    {
+      "type": "Feature",
+      "id": "tripp",
+      "properties": {
+        "name": "Tripp",
+        "today": "South Dakota",
+        "region": "The Dakotas",
+        "article": "gottlieb-isaak-1834",
+        "text": "Gottlieb spent his last years here with his daughter Magdalena Sailer. He died on January 20, 1921, and was buried in Eureka.",
+        "located": "The town"
+      },
+      "geometry": {"type": "Point", "coordinates": [-97.9658, 43.2253]}
+    }
+  ]
+}
