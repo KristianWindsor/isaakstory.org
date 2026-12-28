@@ -11,7 +11,7 @@ published: "21 and 28 February 1929, p. 5 of each issue"
 place: "Parkston, South Dakota"
 period: "February 1929"
 copyright: "Public domain in the United States."
-transcription: "Extracted the PDF text and checked the complete death notice (col. 4) and two items under Personal the next week (col. 3) against the scans."
+transcription: "Extracted the PDF text and checked the complete death notice (col. 4) and three items under Personal the next week (col. 3) against the scans."
 note: "The headline has Issak. The body has Isaak."
 related:
   - "parkston-advance-1928-01-05-august-isaak.md: Lists Fred at Parkston and August at Krem."
@@ -32,6 +32,8 @@ We will endeavor to publish an obituary next week.
 ---
 
 ## PERSONAL
+
+Mrs. Ben Boeh[m?]er came up from Yankton last week to attend the funeral of her uncle, the late Fred Isaak.
 
 Elmer Welch came down from State College, Brookings, last week called here by the death of Mrs[.] Welch’s father, Fred Isaak[.]
 

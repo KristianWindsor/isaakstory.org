@@ -16,7 +16,7 @@ related_ids:
 
 # August Isaak Jr. and Katharina Breitling
 
-Last researched 27 December 2026.
+Last researched 28 December 2026.
 
 **The child of nine in 1880 became a Mercer County farmer and represented District 48 in the North Dakota House from 1913 through 1918.** The 1915 journal calls him Isaac. Twice he worked to let school boards offer modern languages. His own 1926 account dwells on schooling but never mentions his legislative career.[^census][^house][^school][^return][^bio]
 
@@ -28,7 +28,7 @@ Last researched 27 December 2026.
 
 August Sr. and Christine Ziegler had already given a child the name August. The first died at Dennewitz in January 1862. Their later son is nine between Catharine and Gotlieb in 1880. The order repeats in the family list. His recollection of his parents on the Parkston farm, brother William and two eldest sons connects those records with the 1928 list of survivors and the 1929 reference to Fred’s brother at Krem. This rules out the August aged 40 with Louisa in the same district and the August born to Andreas and Wilhelmine in Kulm in March 1870.[^census][^other][^bio][^links]
 
-**Birth.** Prefer **2 November 1870**. The Mercer headstone index, the 1913 sketch and the family portrait caption all give this date. The chart’s “12-2-1870” reads as December in its American notation. A calendar offset cannot explain a month. The memoir gives only the year. The place is probably Michaelsfeld in the Kuban region. See [the evidence for Michaelsfeld](august-isaak-1833.md#from-tarutino-to-the-kuban). The sketch and memoir also favor 1878 for immigration, via Yankton according to the sketch. The family was farming southwest of the future Parkston by 1880.[^cem][^blue][^family][^tree][^bio][^census]
+**Birth.** Prefer **2 November 1870**. The Mercer headstone index, the 1913 sketch and the family portrait caption all give this date. The chart’s “12-2-1870” reads as December in its American notation. A calendar offset cannot explain a month. The memoir gives only the year. Michaelfield in the 1913 profile and Michaelfeld in the family records identify the village. Its location in the Kuban region is probable. See [the evidence for Michaelsfeld](august-isaak-1833.md#from-tarutino-to-the-kuban). The sketch and memoir also favor 1878 for immigration, via Yankton according to the sketch. The family was farming southwest of the future Parkston by 1880.[^cem][^blue][^family][^tree][^bio][^census]
 
 **Katharina.** The obituary gives 5 November 1871, Philip Breitling and Karoline Strobel. The family account specifies Rosenfeld. At Beresina there were **two** Katharina Breitlings born in 1871. No. 39 on 26 May has different parents. No. 72 on 24 October has father Philipp, mother **Katharina** Strobel. This day converts exactly to November 5. The 1868 marriage of Philipp and Carolina Strobel, the 1869 and 1874 entries for Johannes and Gotthilf, and the obituary favor that household. But the mother’s forename and the locality disagree. Check image 29 and family register p. 122, the latter a pointer from the 1878 Philipp birth, before declaring the match certain. The name Rosenfeld on its own cannot identify a colony.[^count][^family][^breit][^calendar]
 
@@ -81,20 +81,22 @@ The fourteen below are in the order of the family list, with the birth years of 
 
 | Child | Family evidence | Entries |
 |---|---|---:|
-| David, 1893–1960 | Married Rosalia (Rose) Guenthner in a double wedding with his sister Elizabeth and Rose’s brother at Mannhaven, 5 December 1915. Grain and Holsteins, about thirty cows to milk. Barn fires in 1933 and 1946. He taught the children instruments and organized a family band. Keep separate from the Eureka merchant.[^dave][^liz] | 11 |
+| David, 1893–1960 | Born 10 February 1893. Died 26 April 1960. The family history places his death in Hazen. The GRHS birth and death pair matches his family history and the cemetery. Married Rosalia (Rose) Guenthner in a double wedding with his sister Elizabeth and Rose’s brother at Mannhaven, 5 December 1915. Grain and Holsteins, about thirty cows to milk. Barn fires in 1933 and 1946. He taught the children instruments and organized a family band. Keep separate from the Eureka merchant.[^dave][^liz][^dates] | 11 |
 | Richard A., 1894–1977 | Married Katherine Buchfink at Stanton in 1917. Both tree and jubilee sketch say no children. See [the compiler](../topics/isaak-family-tree.md#how-richard-built-the-tree).[^richard] | 0 |
 | Elizabeth, 1895–1992 | Reinhold Guenthner. The sheet gives November 3, anniversary account November 1. Farm north of Stanton, later Montana. Two infant deaths before the ten chart lines.[^liz][^tree] | 12 |
 | Emma, 1897–1904 | Born 30 June. Cemetery index gives 24 February for death, family list 25 February. Both precede the second Emma.[^cem][^family] | — |
 | Benjamin W., 1898–1915 | 14 December to 30 August. Sixteen completed years, against seventeen on the chart.[^cem][^tree] | — |
-| Arthur H., 1900–1994 | August 20 on the sheet and GRHS index, October 20 in the jubilee account. With Martha Wiedrich ran the Isaak Cash Store at Center, lost to fire in 1949. Rural mail carrier, then Oliver County treasurer. Thirteen children including two early deaths absent from the sheet.[^art] | 13 |
-| Fred P., 1902–1966 | Married Emma Machau in 1927. The chart has Mauchau. Farmed north of Hazen. A later account places the couple on August’s section 20.[^fred][^travels] | 4 |
+| Arthur H., 1900–1994 | August 20 on the sheet and GRHS index, October 20 in the jubilee account. Both agree on 2 August 1994 for his death. With Martha Wiedrich ran the Isaak Cash Store at Center, lost to fire in 1949. Rural mail carrier, then Oliver County treasurer. Thirteen children including two early deaths absent from the sheet.[^art] | 13 |
+| Fred P., 1902–1966 | Born 28 August 1902, died 18 November 1966 at Hazen. Married Emma Machau in 1927. The chart has Mauchau. Farmed north of Hazen. A later account places the couple on August’s section 20.[^fred][^travels] | 4 |
 | Emma, 1904–1974 | Born 12 September. Married Adam Guenthner in 1922 or 1923 and Walter Esch in 1953. Jubilee account counts eight raised, attached list includes an additional infant. Adam died in April 1936, before the last chart birth that September.[^emma][^tree] | 9 |
 | Reinhold L., 1906–08 | 26 December to 25 March. One year, about three months, against two years on the sheet.[^cem][^tree] | — |
-| Herbert R., 1908–1986 | Married Lea Wegerle in 1935. They farmed and supplied coal to neighbors. In Hazen he worked at a garage, served as city assessor and sang in the church choir.[^herb] | 3 |
-| Anna L., 1911–1999 | Married Theodore Huber in 1934. His obituary gives November 4, the chart December 4. They told time by the sun until Anna earned 75 cents sewing a dress and spent it on an alarm clock.[^anna][^tree] | 4 |
-| Esther P., 1913–1981 | Reinhold Schmall in the family sketch, Schmoll in the reunion caption and her mother’s notice. The couple played piano and fiddle. The first listed birth predates the reported 1941 marriage. Count the entry without assuming biological parentage.[^esther][^count] | 4 |
+| Herbert R., 1908–1986 | Born 23 December 1908, died 4 December 1986. Married Lea Wegerle in 1935. They farmed and supplied coal to neighbors. In Hazen he worked at a garage, served as city assessor and sang in the church choir.[^herb][^dates] | 3 |
+| Anna L., 1911–1999 | Born 9 March 1911, died 3 February 1999. Married Theodore H. Huber (22 December 1911, Mannhaven – 25 July 2004, Hazen) in 1934. His obituary gives November 4, the chart December 4. They told time by the sun until Anna earned 75 cents sewing a dress and spent it on an alarm clock.[^anna][^tree] | 4 |
+| Esther P., 1913–1981 | Born 24 March 1913, died 30 December 1981. Her husband (23 November 1898 – 9 November 1988) appears as Reinhold Schmall in the family sketch, Schmoll in the reunion caption and her mother’s notice. The couple played piano and fiddle. The first listed birth predates the reported 1941 marriage. Count the entry without assuming biological parentage.[^esther][^count] | 4 |
 | Lorentina Wilhelmine, 1914 | Born July 7, died July 20.[^cem] | — |
 | Hilda, 1917–1999 | Married Eldor Bohrer. She recalled losing their land to Garrison Dam, buying a dairy farm at Valley City and being displaced again by Interstate 94.[^hilda] | 5 |
+
+**Rose Guenthner Isaak.** The *Hazen Jubilee* places her death in a Bismarck hospital on 16 July 1977. The Mercer cemetery index has July 23. GRHS gives July 15 in parentheses for Rosalia née Guenthner with the matching 2 October 1895 birthday. Use **July 1977** until the hospital return or a contemporary notice settles the day. This is David’s wife, distinct from his sister Elizabeth, who married Rose’s brother at the same ceremony.[^dave][^cem][^dates]
 
 ## The grandchildren in 1953
 
@@ -112,7 +114,7 @@ The reunion captions place the gathering at Trinity Lutheran in summer 1950 and 
 
 ## Source inventory
 
-Accessed 27 December 2026. The footnotes give the record links and locators.
+Accessed 27–28 December 2026. The footnotes give the record links and locators.
 
 | Source | Contribution | Limits |
 |---|---|---|
@@ -122,7 +124,7 @@ Accessed 27 December 2026. The footnotes give the record links and locators.
 | House journals and *Dakota Lawmakers*[^house][^fence][^school][^game][^oath][^return][^miles] | Dates, spellings, bills, committee work, votes | Direct evidence of action, little on motives. |
 | Family sheets, cemetery and contemporary notices[^family][^tree][^cem][^count][^funeral][^links] | Dates, spouses, namesakes and survivor counts | Related compilers, photographs by their captions, no personal inspection of graves. |
 | 1913 sketch and Bessarabian indexes[^blue][^breit][^other][^calendar] | Birth alternatives and parents | Transcriptions, not original registrations. |
-| Each child’s family history, anniversary or notice[^dave][^richard][^liz][^art][^fred][^emma][^herb][^anna][^esther][^hilda] | Household counts, work, churches and migrations | Later lists can supplement the same family account. |
+| Each child’s family history, anniversary or notice[^dates][^dave][^richard][^liz][^art][^fred][^emma][^herb][^anna][^esther][^hilda] | Household counts, work, churches and migrations | Later lists can supplement the same family account. |
 | Gottlieb, reunion recollections and program[^gottlieb][^travels][^reunion] | Distinguish the migrations. Document continuity of family gatherings. | Neither evidence of a joint move nor a census of living people. |
 
 ## Search notes and next records
@@ -144,7 +146,7 @@ Accessed 27 December 2026. The footnotes give the record links and locators.
 [^blue]: Thomas Hall, *1913 Legislative Manual*, [“Aug. Isaak”](https://genealogytrails.com/ndak/mercer/bios.html), Mercer County biographies, Genealogy Trails transcription. Original volume not retrieved.
 [^atlas]: Geo. A. Ogle & Co., [*Standard Atlas of Mercer County, North Dakota*](https://digitalhorizonsonline.org/digital/collection/p16921coll2/id/7410), Chicago, 1918. [P. 18](https://digitalhorizonsonline.org/digital/api/collection/p16921coll2/id/7363/download), yellow area, especially sections 20, 28 and 29, and [p. 20](https://digitalhorizonsonline.org/digital/api/collection/p16921coll2/id/7365/download), section 30. North Dakota State Library. Scans checked.
 [^location]: Roxanne Salisbury, [*Mercer County Cemetery Index*](https://ndgenweb.com/mercer/cemeteries.html), 1990, NDGenWeb location table, Luther Gemeinde and Mannhaven Trinity Lutheran, township, range and section. The web listing is a transcription.
-[^cem]: [Mercer County Cemetery Index, I–J](https://ndgenweb.com/mercer/Cemeteries/CountyCemIndex_I_J.html), Isaak, August Jr., Katharina (1871), Emma (1897), Benjamin W., Reinhold L. and Lorentina Wilhelmine at Luther Gemeinde. Compare Benjamin Reinhold at Krem St. John’s and Robert Roger at Hazen Peace Lutheran.
+[^cem]: [Mercer County Cemetery Index, I–J](https://ndgenweb.com/mercer/Cemeteries/CountyCemIndex_I_J.html), Isaak, August Jr., Katharina (1871), Emma (1897), Benjamin W., Reinhold L. and Lorentina Wilhelmine at Luther Gemeinde. Also David, Rosalia and Herbert at St. Matthews and Fred P. at Mannhaven Trinity Lutheran. Compare Benjamin Reinhold at Krem St. John’s and Robert Roger at Hazen Peace Lutheran.
 [^family]: NDGenWeb, [August Isaak Jr. family](https://ndgenweb.com/mercer/Isaak/AugustIsaakHistoryMercerCounty.html), portrait paragraph, Anna Huber’s 1989 tribute, 1950 group and indoor captions, fourteen children from David to Hilda. Treat the tribute separately from the surrounding family data.
 [^tree]: Richard A. Isaak, [*Isaak Familytree*](../../sources/dakota/isaak-family-tree-1952.md#august-jr-and-katharina-breitling), 8 March 1952, [annotated copy](../../sources/dakota/img/isaak-family-tree-1952.png). Third Son Johann, August Sr., August Jr., four short lives, then David through Hilda and first level under each. Compare Second Son Karl, Gottlieb.
 [^count]: [“Mrs. Katharina Isaak Died Here Tuesday” and “Many Here Monday”](https://ndgenweb.com/mercer/Obituaries/IsaakKatharina.htm), Hazen, April–May 1953, NDGenWeb, contributed by Stanley Sailer. Opening, parents, moves, survivor list and start of funeral report. Publication not identified on page.
@@ -162,6 +164,7 @@ Accessed 27 December 2026. The footnotes give the record links and locators.
 [^return]: 1917 *House Journal*, [p. 599](https://www.ndlegis.gov/assembly/15-1917/regular/journals/1917-house-journal.pdf#page=607), [p. 619](https://www.ndlegis.gov/assembly/15-1917/regular/journals/1917-house-journal.pdf#page=627), [p. 853](https://www.ndlegis.gov/assembly/15-1917/regular/journals/1917-house-journal.pdf#page=861), [pp. 1017](https://www.ndlegis.gov/assembly/15-1917/regular/journals/1917-house-journal.pdf#page=1025) and [1025](https://www.ndlegis.gov/assembly/15-1917/regular/journals/1917-house-journal.pdf#page=1033), [index LXVI](https://www.ndlegis.gov/assembly/15-1917/regular/journals/1917-house-journal.pdf#page=1682). [Transcription of introduction](../../sources/dakota/north-dakota-house-modern-language-bills-1915-1917.md).
 [^miles]: 1918 special *House Journal*, [p. 45](https://ndlegis.gov/assembly/15-1917/special/journals/1918ss-house-journal.pdf#page=50), district 48.
 [^funeral]: *Parkston Advance*, [16 March 1933](https://parkstonsd.historyarchives.online/viewer?fn=parkston_advance_usa_south_dakota_parkston_19330316_english_3&df=1&dt=5&cid=3064), p. 3 col. 2, “Mr. and Mrs. Wm. Isaak”.
+[^dates]: [GRHS obituary index I](https://www.grhs.org/Documents/Uploads/obit_i_1_may_2024.pdf#page=37), May 2024 file, PDF pp. 37 and 39, David (1893) and Herbert R. (1908), and [p. 42](https://www.grhs.org/Documents/Uploads/obit_i_1_may_2024.pdf#page=42), Rosalia (Guenthner). Compare the [Mercer cemetery index](https://ndgenweb.com/mercer/Cemeteries/CountyCemIndex_I_J.html) for both men and Fred P., and the family accounts below. David’s wife Rosalia, born 2 October 1895 in Mercer County, matches Rosalia at St. Matthews, 1895–1977, by name, year and shared cemetery.
 [^dave]: [David and Rosalia](https://ndgenweb.com/mercer/Isaak/DavidIsaakHistoryMercerCounty.htm), NDGenWeb, first account through “Their eleven children”, barn fires, music, double ceremony and closing list.
 [^liz]: [Elizabeth and Reinhold](https://ndgenweb.com/mercer/Isaak/ElizabethIsaakGuentherhistory.htm), 40th anniversary caption, Mannhaven marriage date and list from Ida to John.
 [^art]: [Arthur and Martha](https://ndgenweb.com/mercer/Isaak/ArtIsaakhistory.htm), *Hazen Jubilee* via NDGenWeb, store, county work and list following the sketch. [GRHS obituary index I](https://www.grhs.org/Documents/Uploads/obit_i_1_may_2024.pdf#page=36), PDF p. 36, Arthur H. and Benjamin Reinhold. No original obituary inspected.
