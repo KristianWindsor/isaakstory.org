@@ -8,6 +8,8 @@ aliases:
   - "Karl August Isaak"
   - "Isaak, Carl"
 related_ids:
+  - "johann-michael-isaak-1794"
+  - "georg-roloff-1797"
   - august-isaak-1839
   - founding-of-kulm-1815
   - tarutino-uprising-1815
@@ -228,7 +230,7 @@ She may be the **Karolina Isaak** who was godmother to Louisa Graumann, next doo
 
 ### Three men called Karl and three boys called August
 
-- **Karl, husband of Wilhelmina Roloff.** The groom on 14 October 1842 was 23, son of **Michael**. Drefs gives *Mansir* under place and Kulm for both parties’ origin. Their Johann was born 1 February 1844. On the same film sequence the other couple had Daniel that October. In the 1847 return consecutive entries **29 and 30** distinguish Martin, son of Karl and Elisabeth, from Daniel, son of **Johann Karl** and Wilhelmina. The Roloff couple recur after the 1853 death.[^grooms][^drefs][^forties][^fifties]
+- **Karl, husband of Wilhelmina Roloff.** The groom on 14 October 1842 was 23, son of **Michael**. Drefs gives *Mansir* under place and Kulm for both parties’ origin. Their Johann was born 1 February 1844. On the same film sequence the other couple had Daniel that October. In the 1847 return consecutive entries **29 and 30** distinguish Martin, son of Karl and Elisabeth, from Daniel, son of **Johann Karl** and Wilhelmina. The Roloff couple recur after the 1853 death.[^grooms][^drefs][^forties][^fifties] He probably died at Eigenheim on 21 June 1874, [indexed as Carl *Frank*](johann-michael-isaak-1794.md#karl-18191874-and-wilhelmina-roloff).
 - **Carl, husband of Justina Lobe.** Their marriage is indexed on 27 November 1853, in the very volume that records the death three months earlier. The Carl born in 1832 would have been 21 and is a candidate. The marriage index supplies no parents. In 1860 their infant Gottlieb died in September. Christian and Wilhelmine Selcho’s Gottlieb was born that June. Neither was the adult Gottlieb already married to Louise Schulz.[^later-marriages][^sixties][^other]
 - **August, the infant in 1846.** The birth index gives **26 March**, Karl and Wilhelmina Roloff. The death entry of **12 July** gives father Carl alone and **5 months 21 days**. March to July would give **3 months 16 days**. The stated age points back to about 21 January. The parents in the birth entry make the Roloff household a reasonable setting for the funeral. The discrepancy keeps the identification open.[^forties][^infant]
 - **August, the reported older cousin.** The 2003 introduction calls August Sr. a first cousin of Gottlieb. The *Parkston Advance* puts his birth in Tarutino in 1833 and names Christine Ziegler as his wife. Richard’s [two Augusts](../events/bessarabia-to-dakota-1874.md#two-more-families-sent-a-johann-ahead) fit the distinction between Christine’s husband and Karl’s son at Milltown.[^isaak-1952] Both differ from the infant. The 1858 August Isaak–Louise Wittchen marriage belongs to [Karl’s son of 1839](august-isaak-1839.md#louise-and-the-villages). The Milltown couple’s birth months and years agree with their Idaho death records. The latter supply exact matches to both Kulm birthdays.[^intro][^cousin][^later-marriages][^milltown-family][^births]
