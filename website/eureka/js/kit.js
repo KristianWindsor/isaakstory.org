@@ -207,6 +207,24 @@ export class Mesher {
   }
 }
 
+/** Marks off what is drawn into a batch, so that one thing can be knocked out of it later. */
+export class Cuts {
+  constructor(m) { this.m = m; this.things = []; this.ranges = []; this.skip(); }
+  /** Whatever was drawn since the last cut stays where it is. */
+  skip() { this.start = this.m.n; this.firstIndex = this.m.m; }
+  /** Whatever was drawn since the last cut is this part of something. */
+  piece(part) {
+    const { m, start, firstIndex } = this;
+    this.ranges.push(part.range = { start, count: m.n - start, firstIndex, indices: m.m - firstIndex });
+    this.skip();
+    return part;
+  }
+  /** Whatever was drawn since the last cut is this thing. */
+  take(thing) { this.things.push(this.piece(thing)); return thing; }
+  /** Name the finished mesh of the batch. */
+  on(mesh) { for (const r of this.ranges) r.mesh = mesh; return this.things; }
+}
+
 /** One outside wall. s runs left to right as seen from outside; `at` turns (s, height, projection) into a point. */
 export class Wall {
   constructor(p, q) { // corners in clockwise order on the map

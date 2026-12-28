@@ -109,7 +109,8 @@ h2 {
 #tip {
     position: absolute;
     z-index: 1;
-    max-width: 260px;
+    width: max-content;
+    max-width: min(260px, 100% - 12px);
     padding: .35rem .6rem;
     background: var(--paper);
     border: 1px solid var(--rule);
@@ -121,7 +122,8 @@ h2 {
 }
 
 #tip b { display: block; }
-#tip button { min-height: 36px; margin: .35rem 0 .15rem; padding: 0 .7rem; pointer-events: auto; }
+.tip-actions { display: flex; flex-wrap: wrap; gap: .4rem; margin: .35rem 0 .15rem; pointer-events: auto; }
+#tip button { min-height: 36px; padding: 0 .7rem; }
 
 /* The years */
 #time {
@@ -254,6 +256,7 @@ h2 {
 
 #places { width: 100%; min-height: 44px; padding: 0 .5rem; }
 #place h3 { margin: 1rem 0 .3rem; font-size: 1.05rem; }
+#place p:empty { margin: 0; }
 #place ol { margin: 0; padding: 0; list-style: none; }
 
 #place li button {

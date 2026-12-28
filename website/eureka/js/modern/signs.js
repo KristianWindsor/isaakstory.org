@@ -1,4 +1,4 @@
-// Signs of 2020: street names, stop signs and plain shop lettering, on the same canvas the painted boards of the older years use.
+// Signs of 2026: street names, stop signs and plain shop lettering, on the same canvas the painted boards of the older years use.
 import { Signs } from '../signs.js';
 
 const SANS = '"Helvetica Neue", Arial, sans-serif';

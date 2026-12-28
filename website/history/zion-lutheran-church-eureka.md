@@ -2,6 +2,7 @@
 kind: place
 aliases: Evangelical Lutheran Zion Church; German Lutheran Church; Zion American Lutheran Church
 eureka: zion
+novel: the-golden-wedding
 facts:
   Founded: February 3, 1889
   First church: 1892–1926

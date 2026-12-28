@@ -43,8 +43,8 @@ function historyParse(string $slug, string $text): array
         throw new DomainException('It contains an HTML comment');
     }
     $text = rtrim(str_replace(["\u{FEFF}", "\r\n", "\r"], ['', "\n", "\n"], $text)) . "\n";
-    $article = ['slug' => $slug, 'kind' => null, 'dates' => '', 'aliases' => [], 'formerly' => [], 'facts' => [],
-        'tree' => null, 'eureka' => null, 'borders' => null];
+    $article = ['slug' => $slug, 'kind' => null, 'dates' => '', 'aliases' => [], 'formerly' => [], 'moved' => [], 'facts' => [],
+        'tree' => null, 'eureka' => [], 'borders' => null, 'novel' => []];
     if (str_starts_with($text, "---\n")) {
         if (!preg_match('/\A---\n(.*?)^---\n/ms', $text, $front)) {
             throw new DomainException('Its front matter has no closing ---');
@@ -68,6 +68,8 @@ function historyParse(string $slug, string $text): array
     $titleHtml = $markdown->line($title[1]);
     if ($article['tree'] !== null) {
         $article['kind'] ??= 'person';
+    } elseif ($article['borders'] !== null) {
+        $article['kind'] ??= 'place';
     }
     return ['title' => historyPlain($titleHtml), 'titleHtml' => $titleHtml, 'summary' => $summary, 'body' => $body] + $article;
 }
@@ -93,7 +95,7 @@ function historyFrontMatter(string $text): array
             continue;
         }
         $section = $key;
-        if (!in_array($key, ['kind', 'dates', 'aliases', 'formerly', 'facts', 'tree', 'eureka', 'borders'], true)) {
+        if (!in_array($key, ['kind', 'dates', 'aliases', 'formerly', 'moved', 'facts', 'tree', 'eureka', 'borders', 'novel'], true)) {
             throw new DomainException("Its front matter has an unknown key: $key");
         }
         if ($key === 'kind' && $value !== '' && !isset(HISTORY_KINDS[$value])) {
@@ -103,7 +105,7 @@ function historyFrontMatter(string $text): array
             throw new DomainException('List the facts on indented lines below facts:');
         }
         if ($value !== '') {
-            if (in_array($key, ['aliases', 'formerly'], true)) {
+            if (in_array($key, ['aliases', 'formerly', 'moved', 'eureka', 'novel'], true)) {
                 // YAML's own [a, b] works too
                 $names = preg_match('/^\[(.*)\]$/', $value, $list) ? explode(',', $list[1]) : explode(';', $value);
                 $value = array_values(array_filter(array_map(fn($name) => trim($name, " \"'"), $names)));
@@ -134,9 +136,12 @@ function historyFold(string $text): string
 function historyRecord(string $source, string $id): ?array
 {
     static $records = [];
-    [$file, $list] = ['tree' => ['family-tree/data/family.json', 'people'], 'eureka' => ['eureka/data/places.json', 'places'],
-        'borders' => ['borders/data/story.json', 'places']][$source];
-    $records[$source] ??= array_column(json_decode(file_get_contents(__DIR__ . "/../$file"), true)[$list], null, 'id');
+    if (!isset($records[$source])) {
+        $data = json_decode(file_get_contents(__DIR__ . '/../' . ['tree' => 'family-tree/data/family.json',
+            'eureka' => 'eureka/data/places.json', 'borders' => 'borders/data/story.json'][$source]), true);
+        $list = $source === 'tree' ? $data['people'] : [...$data['places'], ...$data['cities'] ?? []];
+        $records[$source] = array_column($list, null, 'id');
+    }
     return $records[$source][$id] ?? null;
 }
 
@@ -203,37 +208,57 @@ function historyVisits(array $article): array
     if (($person = historyPerson($article)) && historyTreeOpensPeople()) {
         $visits["/family-tree/#person/{$person['id']}"] = "{$person['name']} in the family tree";
     }
-    if ($article['eureka'] === 'town') {
+    $first = $article['eureka'][0] ?? '';
+    if ($first === 'town') {
         $visits['/eureka/'] = 'Eureka in 3D';
-    } elseif ($place = historyPlace($article, 'eureka')) {
+    } elseif ($place = historyPlace('eureka', $first)) {
         $year = $place['year'] ?? array_key_first($place['buildings'] ?? []) ?? $place['always'][0] ?? 1898;
-        $visits["/eureka/#$year/{$place['id']}"] = "{$place['title']} in 3D, $year";
+        $visits["/eureka/#$year/{$place['id']}"] = ($place['title'] ?? $place['name'] ?? $article['title']) . " in 3D, $year";
     }
-    if ($place = historyPlace($article, 'borders')) {
-        $year = $place['year'] ?? $place['from'];
-        $visits["/borders/#$year/{$place['id']}"] = "{$place['name']} on the map of Europe, $year";
+    if ($place = historyPlace('borders', (string) $article['borders'])) {
+        $names = $place['names'] ?? [[0, $place['name']]];
+        $year = $place['year'] ?? $place['from'] ?? max(1793, $names[0][0]); // the map opens in 1793
+        $names = array_filter($names, fn($name) => $name[0] <= $year) ?: [$names[0]];
+        $visits["/borders/#$year/{$place['id']}"] = end($names)[1] . " on the map of Europe, $year";
     }
     return $visits;
 }
 
-// The record behind "store" or "1893/store", with the year if there is one
-function historyPlace(array $article, string $source): ?array
+// The record behind "store", "1893/store" or "kulm", with the year if there is one. In the town, a building that isn't
+// one of the named places goes by the year of its survey and its ID there, as in "1898/market-229".
+function historyPlace(string $source, string $entry): ?array
 {
-    if (!preg_match('~^(?:(\d{4})/)?([a-z0-9-]+)$~D', $article[$source] ?? '', $match)) {
+    if (!preg_match('~^(?:(\d{4})/)?([a-z0-9-]+)$~D', $entry, $match)) {
         return null;
     }
-    if ($source === 'eureka' && $match[1] !== '' && !in_array((int) $match[1], historySurveyYears(), true)) {
+    [, $year, $id] = $match;
+    if ($year !== '' && !historyHasYear($source, (int) $year)) {
         return null; // Not on the timeline
     }
-    $place = historyRecord($source, $match[2]);
-    return $place && $match[1] !== '' ? ['year' => $match[1]] + $place : $place;
+    $place = historyRecord($source, $id);
+    if (!$place && $source === 'eureka' && $year !== '') {
+        $survey = json_decode(file_get_contents(__DIR__ . "/../eureka/data/$year.json"), true);
+        $place = array_column($survey['buildings'], null, 'id')[$id] ?? null;
+    }
+    return $place && $year !== '' ? ['year' => $year] + $place : $place;
 }
 
-// The years a visitor can open in the 3D town. A data file alone isn't enough.
-function historySurveyYears(): array
+// What the 3D town calls the article's subject: "store" in every year, or "1898/market-229" for a building in one survey
+function historyTownIds(array $article): array
 {
+    return array_values(array_unique(array_map(fn($entry) =>
+        historyRecord('eureka', basename($entry)) ? basename($entry) : $entry, $article['eureka'])));
+}
+
+// Use the same timelines for article metadata and links in the text.
+function historyHasYear(string $source, int $year): bool
+{
+    if ($source === 'borders') {
+        return $year >= 1700 && $year <= 2000;
+    }
     static $years;
-    return $years ??= array_column(json_decode(file_get_contents(__DIR__ . '/../eureka/data/surveys.json'), true)['surveys'], 'year');
+    $years ??= array_column(json_decode(file_get_contents(__DIR__ . '/../eureka/data/surveys.json'), true)['surveys'], 'year');
+    return in_array($year, $years, true);
 }
 
 // What /history/index.json holds, for previews elsewhere on the site
@@ -245,9 +270,30 @@ function historyPreviews(): array
         'kind' => $article['kind'],
         'dates' => historyDates($article),
         'tree' => $article['tree'],
-        'eureka' => $article['eureka'] === 'town' ? 'town' : historyPlace($article, 'eureka')['id'] ?? null,
-        'borders' => historyPlace($article, 'borders')['id'] ?? null,
-    ], fn($value) => $value !== null && $value !== ''), historyArticles());
+        'eureka' => historyTownIds($article),
+        'borders' => historyPlace('borders', (string) $article['borders'])['id'] ?? null,
+    ], fn($value) => !in_array($value, [null, '', []], true)), historyArticles());
+}
+
+// The novel's chapters listed in an article, as address => title. It names them without their numbers, which can change.
+function historyChapters(array $article): array
+{
+    $chapters = [];
+    foreach ($article['novel'] as $name) {
+        foreach (glob(__DIR__ . "/../novel/chapter[0-9][0-9]-$name.md") as $file) {
+            preg_match('/^# +(.+)$/m', file_get_contents($file), $title);
+            $chapters['/novel/' . basename($file, '.md')] = $title[1];
+        }
+    }
+    ksort($chapters);
+    return $chapters;
+}
+
+// The articles that list a chapter, such as chapter15-the-hardware-store
+function historyBehind(string $chapter): array
+{
+    $name = preg_replace('/^chapter\d+-/', '', $chapter);
+    return array_filter(historyArticles(), fn($article) => in_array($name, $article['novel'], true));
 }
 
 // The current slug for a slug or a former one, or null if no such article is published
@@ -301,6 +347,17 @@ function historyLink(string $href): ?string
         return historyTreeOpensPeople() && historyRecord('tree', $match[1]) ? "/family-tree/$rest" : null;
     }
     return preg_replace('~^(/novel/.+)\.md$~', '$1', $path) . $rest;
+}
+
+// Old section => the one that replaced it, from entries such as "the-store > storekeeper"
+function historyMoved(array $article): array
+{
+    $moved = [];
+    foreach ($article['moved'] as $entry) {
+        [$old, $new] = array_map('trim', explode('>', $entry, 2)) + [1 => ''];
+        $moved[$old] = $new;
+    }
+    return $moved;
 }
 
 // Other articles that share the title or list it as another name
@@ -380,6 +437,9 @@ final class ArticleMarkdown extends Parsedown
         $html = $this->text($this->takeReferences($article['body']));
         $html = $this->captionImages(preg_replace('~\s+(?=<sup id="cite-)~', '', $html));
         $html = str_replace(['<table>', '</table>'], ['<div class="scroll"><table>', '</table></div>'], $html);
+        foreach (historyMoved($article) as $old => $new) { // Links to the old section still open the right place
+            $html = preg_replace('~<h[2-6] id="' . preg_quote($new, '~') . '">~', '$0<span id="' . htmlspecialchars($old) . '"></span>', $html, 1);
+        }
         $facts = array_map(fn($fact) => $this->line($fact), historyFacts($article));
         $texts = array_map(fn($note) => $this->line($note['text']), $this->notes);
         $html = preg_replace_callback('~<p>' . self::LIST . '(\d+)</p>~u', fn($match) => $this->referenceList((int) $match[1], $texts), $html);

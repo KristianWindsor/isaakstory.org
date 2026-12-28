@@ -16,6 +16,7 @@ import { Riding } from './riding.js';
 import { Album, addPhotographers, pickPhoto } from './photographs.js';
 import { Viewfinder, usualLens } from './viewfinder.js';
 import { Tour } from './tour.js';
+import { readAddress } from './address.js';
 
 async function load(name) {
   const r = await fetch('/eureka/data/' + name + '.json');
@@ -33,9 +34,10 @@ function hint(text, duration = 5000) {
 }
 
 async function start() {
-  const [index, townData, terrainData, looks, { places }, { sources }, { views }, { scenes }, stops] = await Promise.all(
-    ['surveys', 'town', 'terrain', 'looks', 'places', 'sources', 'views', 'scenes', 'tour'].map(load));
+  const [index, townData, terrainData, looks, continuity, { places }, { sources }, { views }, { scenes }, stops] = await Promise.all(
+    ['surveys', 'town', 'terrain', 'looks', 'continuity', 'places', 'sources', 'views', 'scenes', 'tour'].map(load));
   townData.looks = looks.buildings;
+  townData.continuity = continuity.buildings;
   townData.scenes = scenes.map(s => ({ ...s, years: views.find(v => v.id === s.view).years }));
   const canvas = $('view'), atlas = new Atlas($('atlas'));
   const camera = new THREE.PerspectiveCamera(45, 1, 1, 90000);
@@ -151,16 +153,16 @@ async function start() {
   cards.observe($('panel'));
   cards.observe($('tour'));
 
-  // Share a survey and a named place, never a visitor's free-text search.
+  // Share a survey and a place or building, never a visitor's free-text search.
   function permalink() {
-    const id = target?.place?.id;
+    const id = target?.place?.id || target?.building?.id;
     const hash = id ? '#' + shown.year + '/' + id : shown.year === index.start ? '' : '#' + shown.year;
     if (location.hash !== hash) history.replaceState(null, '', location.pathname + location.search + hash);
   }
   async function visitLink() {
     const link = ++links;
     riding.leave();
-    const [year, id, photo] = location.hash.slice(1).split('/');
+    const { year, id, photo } = readAddress(location.hash);
     const view = id === 'photo' && views.find(v => v.id === photo);
     if (view) {
       if (!shown) {
@@ -178,7 +180,8 @@ async function start() {
     close();
     await show(index.surveys.some(s => s.year === +year) ? +year : index.start);
     if (link !== links) return; // another link came first
-    const match = guide.list.find(t => t.place.id === id);
+    const building = guide.survey.buildings.find(b => b.id === id);
+    const match = guide.list.find(t => t.place.id === id) || building && guide.forBuilding(building);
     if (match) select(match, true);
   }
 
@@ -231,10 +234,11 @@ async function start() {
     markers.last = '';
   }
   function go(t) {
-    const { x, z, top } = t.spot;
+    const { x, z, top, view } = t.spot;
     const size = t.building ? Math.max(...dimensions(t.building._main || t.building.parts[0]), top) : 110;
     const yaw = t.spot.yaw ?? { s: .48, w: -1.4, n: Math.PI - .45, e: 1.16 }[t.building?.faces] ?? -.84;
     const factor = compact() ? 1.55 : 1;
+    if (view && !controls.map) { const { stand, ...from } = view; controls.fly({ ...from, dist: from.dist * factor }, 1.1); return; }
     const dist = controls.map ? Math.max(225, size * 3) : Math.max(125, size * 2.4, t.spot.yaw == null ? 0 : top * 3.15);
     controls.fly({ x, z, dist: dist * factor, pitch: .51, yaw }, 1.1);
   }
@@ -244,7 +248,7 @@ async function start() {
     guide.show(t);
     markers.build(t);
     permalink();
-    if (focus || (!controls.walking && controls.view.dist > 470)) go(t);
+    if (focus || (!controls.walking && (controls.view.dist > 470 || (t.spot.view && !controls.map)))) go(t);
     else if (!controls.walking) {
       controls.fly({ x: t.spot.x, z: t.spot.z }, .6);
     }
@@ -256,6 +260,7 @@ async function start() {
     if (controls.walking && !t) { controls.rise(); return; }
     if (!t) { controls.land(); return; }
     const { x, z, top } = t.spot;
+    if (t.spot.view) { const [a, b, yaw] = t.spot.view.stand; controls.walkTo(a, b, yaw, 1.3); return; }
     const angle = t.spot.yaw ?? { s: 0, n: Math.PI, e: Math.PI / 2, w: -Math.PI / 2 }[t.building?.faces] ?? (t.water ? .95 : -.8);
     const dist = Math.max(54, top * 1.75);
     // Seek a clear sight line outside the front, avoiding adjacent buildings.
@@ -332,7 +337,7 @@ async function start() {
     if (!hover || hover.building !== t.building) highlight('hover', t);
     canvas.classList.add('point');
     const tip = $('tooltip');
-    tip.textContent = t.pin || [t.building.use, t.building.address].filter(Boolean).join(' · ');
+    tip.textContent = t.pin || [t.building.name || t.building.use, t.building.address].filter(Boolean).join(' · ');
     tip.hidden = false;
     tip.style.left = Math.max(4, Math.min(x + 12, innerWidth - tip.offsetWidth - 8)) + 'px';
     tip.style.top = Math.max(4, y - tip.offsetHeight - 12) + 'px';
@@ -571,6 +576,7 @@ async function start() {
       ground.u.uAlt.value = high;
       const f = finder.focus();
       sun.follow(f.x, f.z, f.reach);
+      shown.life.prepare?.(renderer, camera, sun);
       finder.paint();
     }
     if (!controls.riding && !finder.view) markers.draw(target);

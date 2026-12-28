@@ -2,6 +2,7 @@
 kind: business
 aliases: German Bank; German Bank of Eureka; Die Deutsche Bank
 dates: 1888–1920
+eureka: 1913/market-229; 1921/market-229; 2026/market-229; 1893/market-201; 1898/market-201; 1904/market-201
 facts:
   Founded: 1888, as the German Bank
   Renamed: November 1919
@@ -12,7 +13,7 @@ facts:
 ---
 # First National Bank of Eureka
 
-The First National Bank of [Eureka, South Dakota](eureka-south-dakota.md), was known as the German Bank from its founding in 1888 until November 1919. It was the larger of the town’s two banks when it collapsed in August 1920. Its president, Christian Vorlander, had been secretly taking its money for years and killed himself as discovery approached.
+The First National Bank of [Eureka, South Dakota](eureka-south-dakota.md), was known as the German Bank from its founding in 1888 until November 1919. It was the larger of the town’s two banks when it collapsed in August 1920. Its president, Christian Vorlander, had concealed overdrafts on his own account with false entries in the bank’s books.
 
 ## German Bank
 
@@ -32,7 +33,7 @@ In the spring of 1907 the bank put up a two-story brick building on the southwes
 
 ## A new name
 
-In November 1919 the German Bank, “one of a very few by that name in the northwest,” became the First National Bank of Eureka.[^banker] It converted from a state to a national bank on November 18 and received federal charter 11527 ten days later.[^charter][^aberdeen] Its officers were Vorlander, vice presidents M. J. Pufahl and F. G. Schaefer, and cashier Albert Sprick.[^directory] That same month [Eva Roesch](eva-roesch-isaak-1900.md), who had worked in one of the town’s two banks, married the storekeeper Albert Isaak.[^wedding]
+In November 1919 the German Bank, “one of a very few by that name in the northwest,” became the First National Bank of Eureka.[^banker] It converted from a state to a national bank on November 18 and received federal charter 11527 ten days later.[^charter][^aberdeen] Its officers were Vorlander, vice presidents M. J. Pufahl and F. G. Schaefer, and cashier Albert Sprick.[^directory]
 
 ## Embezzlement and collapse
 
@@ -64,7 +65,6 @@ By the 1930s the brick corner was called the Farmers Investment building. It hou
 [^banker]: *Northwestern Banker*, [February 1920](https://fraser.stlouisfed.org/files/docs/publications/nfr/nwbanker/nwbanker_192002.pdf#page=62), South Dakota news.
 [^charter]: *Annual Report of the Comptroller of the Currency*, 1920, vol. 1, [p. 180](https://fraser.stlouisfed.org/files/docs/publications/comp/1920s/compcurr_1920_Vol1.pdf#page=191).
 [^aberdeen]: [*Keyes v. First National Bank of Aberdeen*](https://law.justia.com/cases/federal/appellate-courts/F2/25/684/1548595/), 25 F.2d 684 (8th Cir. 1928).
-[^wedding]: South Dakota [Record of Marriage 71412](https://www.ancestry.com/imageviewer/collections/8561/images/SDVR_M_6-3165) (subscription required), November 11, 1919, and Allegra McBirney, [“Grandfather Isaak’s General Store,”](../../research/sources/dakota/grandfather-isaaks-general-store.md) family memoir.
 [^strasburg]: [*Keyes v. Security State Bank of Strasburg*](https://www.courtlistener.com/opinion/8850738/keyes-v-security-state-bank/), 300 F. 897 (8th Cir. 1924).
 [^leader-1921]: *Madison Daily Leader*, [February 5, 1921](https://www.loc.gov/resource/sn99062034/1921-02-05/ed-1/?sp=1), p. 1. · [Clipping](https://f001.backblazeb2.com/file/bank-runs/1921/1921-02-05_p1_sn99062034_00279522679_1921020501_0374-a7.jpg) · [Transcription](../../research/sources/dakota/newspapers/madison-daily-leader-1921-1922-eureka-bank-failure.md#5-february-1921)
 [^leader-1922]: *Madison Daily Leader*, [March 20, 1922](https://www.loc.gov/resource/sn99062034/1922-03-20/ed-1/?sp=1), p. 1. · [Clipping](https://f001.backblazeb2.com/file/bank-runs/1922/1922-03-20_p1_sn99062034_00279522680_1922032001_0512-a14.jpg) · [Transcription](../../research/sources/dakota/newspapers/madison-daily-leader-1921-1922-eureka-bank-failure.md#20-march-1922)

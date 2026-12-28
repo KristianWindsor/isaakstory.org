@@ -2,6 +2,7 @@
 // moves the visitor and opens photographs only through what main.js hands it,
 // so another way of comparing photographs can take over the same stops.
 import { $, link, repo } from './guide.js';
+import { fill } from '../../history/links.js';
 
 const lower = text => text[0].toLowerCase() + text.slice(1);
 
@@ -192,7 +193,7 @@ export class Tour {
     $('tour-count').textContent = index + 1 + ' of ' + stops.length;
     $('tour-progress').style.width = (index + 1) / stops.length * 100 + '%';
     $('tour-title').textContent = stop.title;
-    $('tour-story').textContent = stop.text;
+    fill($('tour-story'), stop.text, { tab: true }); // the tour waits here
     $('tour-try').textContent = stop.try || '';
     $('tour-try').hidden = !stop.try;
     $('tour-found').hidden = $('tour-trouble').hidden = true;

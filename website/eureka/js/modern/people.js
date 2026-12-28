@@ -1,4 +1,4 @@
-// A few people out on a summer Sunday. They are made up: nobody in Eureka is portrayed.
+// A few people out on a summer day. They are made up: nobody in Eureka is portrayed.
 import { loft } from '../figures.js';
 import { LAYER, rgb, shade } from '../kit.js';
 

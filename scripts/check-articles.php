@@ -1,38 +1,90 @@
 <?php
-// Check that every file in website/history can be published and that its links, citations, pictures and records work.
+// Check that every file in website/history can be published, that its links, citations, pictures and records work,
+// and that the rest of the site links only to what is there.
 $site = $argv[1] ?? dirname(__DIR__) . '/website';
 require "$site/lib/history.php";
 chdir(dirname(__DIR__));
 
 $problems = [];
 $notes = []; // Worth knowing, but no reason to fail
-$claimed = [];
-foreach (array_diff(scandir("$site/history"), ['.', '..', '.DS_Store', 'history.css', 'search.js']) as $file) {
+foreach (array_diff(scandir("$site/history"), ['.', '..', '.DS_Store', 'history.css', 'search.js', 'links.js', 'links.css']) as $file) {
     if (!str_ends_with($file, '.md')) {
-        $problems[$file][] = 'Only articles belong here. Put pictures in website/img and notes outside website';
+        $problems["history/$file"][] = 'Only articles belong here. Put pictures in website/img and notes outside website';
         continue;
     }
     try {
-        $article = historyParse(basename($file, '.md'), file_get_contents("$site/history/$file"));
-        $problems[$file] = articleProblems($article);
-        foreach (['tree', 'eureka', 'borders'] as $source) {
-            $id = $source === 'tree' ? $article['tree'] : historyPlace($article, $source)['id'] ?? $article[$source];
-            if ($id !== null && isset($claimed["$source $id"])) {
-                $problems[$file][] = "$source: $id already belongs to " . $claimed["$source $id"];
-            }
-            $claimed["$source $id"] = $file;
-        }
+        $problems["history/$file"] = articleProblems(historyParse(basename($file, '.md'), file_get_contents("$site/history/$file")));
     } catch (DomainException $e) {
-        $problems[$file] = [$e->getMessage()];
+        $problems["history/$file"] = [$e->getMessage()];
     }
 }
+$count = count($problems);
+
+// Each person, place or building leads to one article
+$claimed = [];
+foreach (historyPreviews() as $slug => $preview) {
+    foreach (['tree', 'eureka', 'borders'] as $source) {
+        $ids = (array) ($preview[$source] ?? []);
+        if ($source === 'eureka') {
+            // A named place and each of its buildings open the very same panel.
+            foreach ($ids as $place) {
+                foreach (historyRecord('eureka', $place)['buildings'] ?? [] as $year => $building) {
+                    $ids[] = "$year/$building";
+                }
+            }
+        }
+        foreach (array_unique($ids) as $id) {
+            if (isset($claimed["$source $id"])) {
+                $problems["history/$slug.md"][] = "$source: $id already belongs to " . $claimed["$source $id"];
+            }
+            $claimed["$source $id"] = "$slug.md";
+        }
+    }
+}
+
+// The rest of the site shows links in these fields only, and website/history/links.js leaves out those to articles
+// that aren't published yet
+$fields = [
+    'family-tree/data/family.json' => ['bio', 'note'],
+    'eureka/data/places.json' => ['story', 'years'],
+    'eureka/data/surveys.json' => ['text', 'weather'],
+    'eureka/data/tour.json' => ['text'],
+    'eureka/data/views.json' => ['text'],
+    'borders/data/story.json' => ['text', 'note'],
+];
+foreach ($fields as $file => $names) {
+    $texts = new RecursiveIteratorIterator(new RecursiveArrayIterator(json_decode(file_get_contents("$site/$file"), true)));
+    foreach ($texts as $text) {
+        preg_match_all('~\[[^]]+\]\(([^)]*)\)~', (string) $text, $links);
+        $keys = array_map(fn($depth) => $texts->getSubIterator($depth)->key(), range(0, $texts->getDepth()));
+        foreach ($links[1] as $href) {
+            if (!array_intersect($names, $keys)) {
+                $problems[$file][] = 'Links don’t work in “' . end($keys) . "”: $href";
+            } elseif (preg_match('~^/history/([a-z0-9-]+)(#|$)~', $href, $match) && historySlug($match[1]) === null) {
+                $notes[] = "$file mentions $href, which has no article yet";
+            } elseif (!linkWorks($href, '')) {
+                $problems[$file][] = "Broken link to $href";
+            }
+        }
+    }
+}
+// The galleries are plain Markdown, so their links have to work already
+foreach (glob("$site/img/*.md") as $file) {
+    preg_match_all('~(?<!!)\[[^]]+\]\(([^)]*)\)~', file_get_contents($file), $links);
+    foreach ($links[1] as $href) {
+        if (!linkWorks($href, '')) {
+            $problems['img/' . basename($file)][] = "Broken link to $href";
+        }
+    }
+}
+
 foreach (array_filter($problems) as $file => $list) {
-    fwrite(STDERR, "website/history/$file\n  " . implode("\n  ", $list) . "\n");
+    fwrite(STDERR, "website/$file\n  " . implode("\n  ", $list) . "\n");
 }
 if (array_filter($problems)) {
     exit(1);
 }
-echo count($problems), " encyclopedia articles checked\n";
+echo "$count encyclopedia articles checked, and the links to them\n";
 echo implode('', array_map(fn($line) => "Note: $line\n", $notes));
 
 function articleProblems(array $article): array
@@ -42,13 +94,26 @@ function articleProblems(array $article): array
         $problems[] = "The family tree has no $article[tree]";
     }
     foreach (['eureka', 'borders'] as $source) {
-        if ($article[$source] !== null && $article[$source] !== 'town' && !historyPlace($article, $source)) {
-            $problems[] = "Unknown $source place: $article[$source]";
+        foreach ((array) $article[$source] as $entry) {
+            if (!($source === 'eureka' && $entry === 'town') && !historyPlace($source, $entry)) {
+                $problems[] = "Unknown $source place: $entry";
+            }
+        }
+    }
+    foreach ($article['novel'] as $name) {
+        if (!historyChapters(['novel' => [$name]])) {
+            $problems[] = "The novel has no chapter named $name";
         }
     }
     foreach ($article['formerly'] as $slug) {
         if (historySlug($slug) !== $article['slug']) {
             $problems[] = "Its former address $slug belongs to another article";
+        }
+    }
+    preg_match_all('~<h[2-6] id="([^"]*)"~', (new ArticleMarkdown())->article($article)[0], $sections);
+    foreach (historyMoved($article) as $old => $new) {
+        if (in_array($old, $sections[1], true) || !in_array($new, $sections[1], true)) {
+            $problems[] = "List a moved section as old > current: $old > $new";
         }
     }
     foreach (historyNamesakes($article) as $other) {
@@ -150,13 +215,32 @@ function linkWorks(string $href, string $html): bool
         return preg_match('~^(https?://[^/]+\.|mailto:.+@)~', $path) === 1;
     }
     if (preg_match('~^/history/(.+)$~', $path, $match)) {
+        if (!isset(historyArticles()[$match[1]])) {
+            return false;
+        }
         $anchors[$match[1]] ??= (new ArticleMarkdown())->article(historyArticles()[$match[1]])[0];
         return $hash === '' || str_contains($anchors[$match[1]], "id=\"$hash\"");
     }
-    if (preg_match('~^/(eureka|borders)/?$~', $path, $match) && preg_match('~^\d{4}/[a-z0-9-]+$~', $hash)) {
-        return historyPlace([$match[1] => $hash], $match[1]) !== null;
+    if ($hash !== '' && preg_match('~^/(eureka|borders|family-tree)/?$~', $path, $match)) {
+        return viewExists($match[1], $hash);
     }
     return in_array(rtrim($path, '/'), ['', '/novel', '/history', '/eureka', '/borders', '/family-tree', '/photo-gallery', '/map-gallery'], true)
         || (preg_match('~^/novel/chapter[a-z0-9-]+$~', $path) && is_file("$site$path.md"))
         || historyImage($path) !== null;
+}
+
+// Whether the town, the map or the tree opens at this address. They show their usual start for anything else.
+function viewExists(string $page, string $hash): bool
+{
+    global $site;
+    static $photographs;
+    if ($page === 'family-tree') {
+        return preg_match('~^person/(.+)$~', $hash, $match) && historyRecord('tree', $match[1]);
+    }
+    if ($page === 'eureka' && preg_match('~^(\d{4})/photo/(.+)$~', $hash, $match)) {
+        $photographs ??= array_column(json_decode(file_get_contents("$site/eureka/data/views.json"), true)['views'], 'years', 'id');
+        return in_array((int) $match[1], $photographs[$match[2]] ?? [], true);
+    }
+    return preg_match('~^(\d{4})(/.+)?$~', $hash, $match) && historyHasYear($page, (int) $match[1])
+        && (!isset($match[2]) || historyPlace($page, $hash));
 }

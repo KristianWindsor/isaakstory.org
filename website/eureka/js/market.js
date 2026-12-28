@@ -27,7 +27,7 @@ export function marketBuilding(t, b, rnd, kind) {
     entrance(front, 6);
     for (const s of [6, 16, 26]) window(front, s, 13.1, 2.75, 6.6);
     for (const s of [14, 22, 28]) window(front, s, 4.7, 2.6, 3.6);
-    t.signs?.board(m, front, 1, front.len - 1, y + 9.5, y + 12.2, .24, 'EUREKA CREAMERY CO.', null, 'dark');
+    if (b.kind === 'creamery') t.signs?.board(m, front, 1, front.len - 1, y + 9.5, y + 12.2, .24, 'EUREKA CREAMERY CO.', null, 'dark'); // a dance hall in 1913
     for (const z of [mid - 10, mid + 10]) chimney(m, join - 10, z, top + 2, top + 9, 1.25);
   } else {
     m.prism(f.rect(r), top - .6, top, L.composition, [.78, .76, .73]);
@@ -35,7 +35,7 @@ export function marketBuilding(t, b, rnd, kind) {
     if (kind === 'cornerBank') {
       // The long north wall has many upstairs windows and fewer below.
       for (const w of [front, list.find(w => w.n[1] < -.9)]) {
-        const n = w === front ? 3 : 10;
+        const n = w === front ? 3 : Math.round(w.len / 8); // the map of 1913 marks off the rear
         w.block(m, 0, w.len, y + 11.5, y + 12.3, .45, L.paint, trim);
         for (let i = 0; i < n; i++) {
           const s = (i + .5) * w.len / n;

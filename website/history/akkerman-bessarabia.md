@@ -1,6 +1,8 @@
 ---
 kind: place
+borders: 1873/bilhoroddnistrovskyi
 aliases: Akkermann; Bilhorod-Dnistrovskyi; Cetatea Albă; Аккерман; Білгород-Дністровський; Belgorod-Dnestrovsky
+novel: it-has-been-decided; the-crossing
 facts:
   Today: Bilhorod-Dnistrovskyi, Odesa region, Ukraine
   Role: District town of southern Bessarabia from 1818
@@ -35,7 +37,7 @@ It was a mixed place. The count of 1827 lists Ukrainians and Russians, Moldavian
 
 Produce from the German colonies was among the main goods sold in the town, along with salt, fish, wool, tallow and local wine. A large fair was held each December.[^semenov] Swiss winegrowers, who spoke French, had a colony nearby at Shabo.[^shabo]
 
-A steamer towed barges across the estuary, about five miles of water, to Ovidiopol. From there a post road led past the older German colonies to Odessa.[^calendar] This was the way from Sofiental to the railroad and the wider world, and the Isaaks took it when they left for America in early 1878.[^route]
+A steamer towed barges across the estuary, about five miles of water, to Ovidiopol. From there a post road led past the older German colonies to Odessa.[^calendar] For travelers from Sofiental, the crossing offered a route to the railway at Odessa.[^route]
 
 ## Courts
 
@@ -55,7 +57,7 @@ Akkerman was Romanian from 1918 to 1940 and again during the Second World War, u
 [^semenov]: P. P. Semenov, [*Geographical and Statistical Dictionary of the Russian Empire*](https://ru.wikisource.org/wiki/%D0%A1%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0:Geo_stat_rus_imp_1.djvu/43), vol. 1, 1863, pp. 31–33 (in Russian). · [English translation](../../research/sources/bessarabia/geographical-dictionary-akkerman-1863-en.md)
 [^calendar]: [*Novorossiisk Calendar for 1873*](https://odnb.odessa.ua/rarities/item/794), part 2, pp. 85 and 240 (in Russian). · [English translation](../../research/sources/bessarabia/novorossiisk-calendar-1873-trimmed-bessarabia-en.md)
 [^shabo]: [“Akkerman district,”](https://ru.wikisource.org/w/index.php?oldid=4623609) *Brockhaus and Efron Encyclopedic Dictionary* (in Russian).
-[^route]: [*Novorossiisk Calendar for 1873*](https://odnb.odessa.ua/rarities/item/794), part 2, p. 240 (in Russian), and passenger list of the *Mosel*, New York, April 13, 1878, [nos. 235–245](https://archive.org/details/passengerlistsof0412unit/page/n199/mode/1up). · [Transcription](../../research/sources/dakota/mosel-1878-04-13-passenger-manifest.md) · [Research notes](../../research/dossiers/events/bessarabia-to-dakota-1874.md#from-the-village-to-a-railway)
+[^route]: [*Novorossiisk Calendar for 1873*](https://odnb.odessa.ua/rarities/item/794), part 2, p. 240 (in Russian). · [Research notes](../../research/dossiers/events/bessarabia-to-dakota-1874.md#from-the-village-to-a-railway)
 [^judicial]: [“Bessarabian local laws and judicial system,”](https://ru.wikisource.org/w/index.php?oldid=5365724) *Brockhaus and Efron Encyclopedic Dictionary*, 1891 (in Russian). · [English translation](../../research/sources/bessarabia/bessarabian-local-laws-and-judicial-system-brockhaus-efron-1891-trimmed-en.md)
 [^jp]: [“Justices of the peace,”](https://ru.wikisource.org/w/index.php?oldid=3619452) *Brockhaus and Efron Encyclopedic Dictionary*, 1896 (in Russian). · [English translation](../../research/sources/bessarabia/justices-of-the-peace-brockhaus-efron-1896-trimmed-en.md)
 [^bench]: [*Novorossiisk Address-Calendar for 1874*](https://odnb.odessa.ua/rarities/item/795), pp. 87 and 95 (in Russian). · [English translation](../../research/sources/bessarabia/novorossiisk-address-calendar-1874-trimmed-akkerman-en.md)
