@@ -24,7 +24,7 @@ await withScripts(async (load) => {
   const [{ Life: ModernLife }, { Streets }, { ModernBuilder }, { ModernSigns }, { works }, { MATTER }] = await Promise.all(
     ['life', 'streets', 'buildings', 'signs', 'works', 'looks'].map((name) => load(`modern/${name}.js`)));
   const skins = { color: null, relief: null, mean: [] }, { views } = data('views');
-  const place = { ...data('town'), looks: data('looks').buildings, scenes: data('scenes').scenes.map((s) => ({ ...s, years: views.find((v) => v.id === s.view).years })) };
+  const place = { ...data('town'), looks: data('looks').buildings, continuity: data('continuity').buildings, scenes: data('scenes').scenes.map((s) => ({ ...s, years: views.find((v) => v.id === s.view).years })) };
 
   function open(year) {
     const survey = data(year), terrain = new Terrain(data('terrain'));
