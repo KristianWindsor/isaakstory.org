@@ -1,4 +1,5 @@
 // The town of 2026 without a browser: traffic must stay on the asphalt, parked cars must leave room for each other, for the sidewalks and for whoever drives one away, and the cats round the porch must keep moving without walking through walls or into the street.
+import { readFileSync } from 'node:fs';
 import { data, withScripts } from './town-scripts.mjs';
 
 const check = (pass, message) => { if (!pass) throw new Error(message); };
@@ -103,6 +104,15 @@ await withScripts(async (load) => {
     }
     for (const [where, least] of [['lap', .7], ['rail', 1.5], ['porch', 1.5], ['walk', 1.2], ['lawn', 1]]) check(seen[where] > least, `Only ${(seen[where] || 0).toFixed(1)} cats on average (${where})`);
     check(Math.min(...walked) > 100, 'A cat that hardly moves');
+  }
+  // links to the town of 2020, which this one replaced, and to the other surveys and their photographs
+  const { readAddress } = await load('address.js'), years = data('surveys').surveys.map((s) => s.year);
+  const old = readFileSync(new URL('old-urls.txt', import.meta.url), 'utf8').matchAll(/^\/eureka\/(#\S*)\s+\/eureka\/(#\S+)$/gm);
+  for (const [, from, to] of [...old, ['', '#1893/store', '#1893/store'], ['', '#1898/photo/bank', '#1898/photo/bank']]) {
+    const { year, id, photo } = readAddress(from);
+    check([year, id, photo].filter((part) => part !== undefined).join('/') === to.slice(1), `${from} doesn't open ${to}`);
+    const place = id && id !== 'photo' && data('places').places.find((p) => p.id === id);
+    check(years.includes(+year) && (!id || photo || place?.buildings?.[year] || place?.always?.includes(+year)), `There is nothing to open at ${to}`);
   }
   console.log(`Checked ${miles.toFixed(1)} miles of traffic, ${stops} stops and ${counts.join(' + ')} parked cars in the town of 2026, and 40 minutes of its cats.`);
 });

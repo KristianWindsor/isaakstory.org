@@ -188,9 +188,9 @@ David closed his eyes.
 
 He died on the morning of the twenty-first of December, 1917. Albert had been at Camp Funston for three months. Hanna sat beside the bed with David's hand in hers, and after his breathing had stopped she stayed there for a long time, and then she went downstairs and wrote a letter to her son about the weather and about the store and about the snow that had come early that year, and she did not mention David, because Albert was at Camp Funston and was about to be sent to France, and a son about to be sent to France did not need to know that his father had died.
 
-She would write to Albert every few weeks for the next year and she would not mention David in any of those letters. She read Psalm 91 every night for both of them — the same Psalm she had told Albert to read, the same words about the shadow of the Almighty and the terror by night — and she folded each of Albert's letters into the wooden box on her bedside table where she kept them, and she lived through the war one letter at a time and one Psalm at a time, and she did not tell her son.
-
 Word reached Albert all the same. The army gave him leave for the funeral. On New Year's Day he set out again for Camp Funston.
+
+She would write to Albert every few weeks for the next year and she would not mention David in any of those letters. She read Psalm 91 every night for both of them — the same Psalm she had told Albert to read, the same words about the shadow of the Almighty and the terror by night — and she folded each of Albert's letters into the wooden box on her bedside table where she kept them, and she lived through the war one letter at a time and one Psalm at a time, and she did not tell her son what his father had said at the end.
 
 ---
 
@@ -384,8 +384,6 @@ He had been in the tent only a few days when the armistice came. The guns had be
 
 The men in the tent heard it. One by one they turned their heads toward the canvas wall. Nobody said anything. A young English nurse came in through the entrance flap a minute later and she was crying, and she said, in English, *it's over, they've signed it, it's over*, and the men in the tent did not respond. Some of them closed their eyes. One of them, in a cot at the far end, said the word *Mutter* very quietly. Albert lay on his cot and listened to the silence outside the tent and thought it was the loudest silence he had ever heard.
 
-He had known for almost a year that his father was dead.
-
 ---
 
 The letter came in the second week of December. It was from his brother.
@@ -404,7 +402,7 @@ She opened the letter. She read it through once silently, the way she read Engli
 
 *Dear Albert.*
 
-*I am writing to tell you what Mother could not. Father had been failing since before you went to Camp Funston, and the doctor told us in November of last year that it would not be long, and we did not tell you because Mother could not bear to and I agreed with her. I am telling you now because the war is over and you are coming home and you should not walk in the door without knowing.*
+*I am writing to tell you what Mother could not. Father knew before you went to Camp Funston. The doctor had told him a month before you left that it would not be long, and we did not tell you because Mother could not bear to and I agreed with her. I am telling you now because the war is over and you are coming home and you should not walk in the door without knowing.*
 
 *Mother has been reading Psalm 91 every night. She will be glad to see you.*
 
@@ -420,9 +418,9 @@ Madame Levert folded the letter and laid it on the cot beside Albert's bandaged 
 
 Albert did not move for a long time.
 
-His father had been dead for almost a year. His father had been dead the entire time he had been in France. His father had been dead when he had stood at the rail of the *Khyber* and thought about him at seventeen looking at the tall city. His father had been dead when he had read the Psalms in his bunk at Camp Funston by the light of a lamp on a wooden crate. His father had been dead when he had written the postcard about the prisoners at Saint-Mihiel. His father had been dead when the gas had come in the shell hole. His mother had written him every few weeks for a year and had filled the letters with the weather, and until this afternoon Albert had not known that the last words his father had spoken were about him.
+His father had been dead for almost a year. His father had been dead the entire time he had been in France. His father had been dead when he had stood at the rail of the *Khyber* and thought about him at seventeen looking at the tall city. His father had been dead when he had read the Psalms in his bunk at Camp Funston by the light of a lamp on a wooden crate. His father had been dead when he had written the postcard about the prisoners at Saint-Mihiel. His father had been dead when the gas had come in the shell hole. His mother had written him every few weeks for a year and had filled the letters with the weather, and Albert understood — slowly, the way he understood most things — that she had been keeping him alive. A man in a trench in the Argonne had enough to carry, and Hanna had carried the rest for him for as long as she could.
 
-He thought about his father in the suit and the polka-dot tie at the kitchen table on the morning he had left.
+He thought about his father in the suit and the polka-dot tie at the kitchen table on the morning he had left. His father had known when he gave him the Bible.
 
 "Madame."
 

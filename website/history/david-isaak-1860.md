@@ -1,5 +1,6 @@
 ---
 tree: c207
+moved: the-store > storekeeper
 eureka: david
 novel: it-has-been-decided; the-crossing; wide-open-spaces; the-quiet-son; in-this-place-we-do-not-want-to-die; the-hardware-store; the-golden-wedding; the-beloved-journeys; the-corporal
 facts:
@@ -50,9 +51,9 @@ He was elected to the city council in 1893.[^council] All the same, his pastor r
 
 *The names on the photograph. Detail, Eureka Pioneer Museum, no. 70.*
 
-“D Isaak” is written on an [early photograph of the store](mewing-isaak-hardware.md#the-photographs), below a man in a dark suit and cap who stands in the doorway. He is probably David, who was then in his thirties. But only Mewing’s name has a line up to its man, and a second man in a cap stands between the two. An unknown hand added the names later. The picture was printed without them in 1937.[^print]
+“D Isaak” is written on an [early photograph of the store](mewing-isaak-hardware.md#the-photographs), below a man in a dark suit and cap who stands in the doorway. A second man in a cap stands beside him. Only Mewing’s name has a line pointing to a particular man. The picture was printed without the names in 1937.[^print]
 
-A photograph of the inside of the store is better evidence. David’s name is written below a man behind the counter on the far left.[^inside] His granddaughter Allegra, who was born about ten years after he died, picked out the same man. “He looks exactly like my dad!” she wrote.[^allegra]
+In a photograph of the store’s interior, David stands behind the counter on the far left. His name is written beneath him.[^inside] His granddaughter Allegra, who was born about ten years after he died, picked out the same man. “He looks exactly like my dad!” she wrote.[^allegra]
 
 ## Family
 

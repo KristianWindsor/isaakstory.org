@@ -43,7 +43,7 @@ function historyParse(string $slug, string $text): array
         throw new DomainException('It contains an HTML comment');
     }
     $text = rtrim(str_replace(["\u{FEFF}", "\r\n", "\r"], ['', "\n", "\n"], $text)) . "\n";
-    $article = ['slug' => $slug, 'kind' => null, 'dates' => '', 'aliases' => [], 'formerly' => [], 'facts' => [],
+    $article = ['slug' => $slug, 'kind' => null, 'dates' => '', 'aliases' => [], 'formerly' => [], 'moved' => [], 'facts' => [],
         'tree' => null, 'eureka' => [], 'borders' => null, 'novel' => []];
     if (str_starts_with($text, "---\n")) {
         if (!preg_match('/\A---\n(.*?)^---\n/ms', $text, $front)) {
@@ -95,7 +95,7 @@ function historyFrontMatter(string $text): array
             continue;
         }
         $section = $key;
-        if (!in_array($key, ['kind', 'dates', 'aliases', 'formerly', 'facts', 'tree', 'eureka', 'borders', 'novel'], true)) {
+        if (!in_array($key, ['kind', 'dates', 'aliases', 'formerly', 'moved', 'facts', 'tree', 'eureka', 'borders', 'novel'], true)) {
             throw new DomainException("Its front matter has an unknown key: $key");
         }
         if ($key === 'kind' && $value !== '' && !isset(HISTORY_KINDS[$value])) {
@@ -105,7 +105,7 @@ function historyFrontMatter(string $text): array
             throw new DomainException('List the facts on indented lines below facts:');
         }
         if ($value !== '') {
-            if (in_array($key, ['aliases', 'formerly', 'eureka', 'novel'], true)) {
+            if (in_array($key, ['aliases', 'formerly', 'moved', 'eureka', 'novel'], true)) {
                 // YAML's own [a, b] works too
                 $names = preg_match('/^\[(.*)\]$/', $value, $list) ? explode(',', $list[1]) : explode(';', $value);
                 $value = array_values(array_filter(array_map(fn($name) => trim($name, " \"'"), $names)));
@@ -349,6 +349,17 @@ function historyLink(string $href): ?string
     return preg_replace('~^(/novel/.+)\.md$~', '$1', $path) . $rest;
 }
 
+// Old section => the one that replaced it, from entries such as "the-store > storekeeper"
+function historyMoved(array $article): array
+{
+    $moved = [];
+    foreach ($article['moved'] as $entry) {
+        [$old, $new] = array_map('trim', explode('>', $entry, 2)) + [1 => ''];
+        $moved[$old] = $new;
+    }
+    return $moved;
+}
+
 // Other articles that share the title or list it as another name
 function historyNamesakes(array $article): array
 {
@@ -426,6 +437,9 @@ final class ArticleMarkdown extends Parsedown
         $html = $this->text($this->takeReferences($article['body']));
         $html = $this->captionImages(preg_replace('~\s+(?=<sup id="cite-)~', '', $html));
         $html = str_replace(['<table>', '</table>'], ['<div class="scroll"><table>', '</table></div>'], $html);
+        foreach (historyMoved($article) as $old => $new) { // Links to the old section still open the right place
+            $html = preg_replace('~<h[2-6] id="' . preg_quote($new, '~') . '">~', '$0<span id="' . htmlspecialchars($old) . '"></span>', $html, 1);
+        }
         $facts = array_map(fn($fact) => $this->line($fact), historyFacts($article));
         $texts = array_map(fn($note) => $this->line($note['text']), $this->notes);
         $html = preg_replace_callback('~<p>' . self::LIST . '(\d+)</p>~u', fn($match) => $this->referenceList((int) $match[1], $texts), $html);
