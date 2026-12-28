@@ -13,7 +13,7 @@ Follow the [root workflow](../AGENTS.md#workflow). Match the request to the work
 
 ## Correct a historical error
 
-When the user asks for historical corrections, start with the exact claim in the existing prose. Identify the record and passage that rule it out. A gap in the records, a plausible alternative or an unresolved disagreement between sources is a reason to leave the passage alone. Flag material uncertainties outside the novel.
+The burden of proof is on the correction. When the user asks for one, identify the exact claim and the record and passage that rule it out. Plausible scenes, dialogue and gestures need no documentary proof. If the records are silent, disagree or suggest another possibility, keep the author's words without adding hedges. Flag material doubts outside the novel.
 
 Make the smallest correction that works. If a marriage record gives a different town, change the town and keep the prayer house, the weather and the dialogue unless the evidence rules them out too. Follow the correction into other lines only where leaving them would create a contradiction. In a PR, compare the result with `main`, undo incidental rewrites from the task and point to the evidence in the review guide. Save broader revisions for an explicit writing request.
 
