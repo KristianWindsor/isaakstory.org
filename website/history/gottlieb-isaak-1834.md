@@ -19,17 +19,15 @@ Gottlieb Isaak (1834–1921) was a Black Sea German farmer and merchant who emig
 
 ## Early life
 
-Gottlieb was born on October 24, 1834, in [Kulm](kulm-bessarabia.md), a German colony in Bessarabia. It was then part of the Russian Empire and is now Pidhirne, Ukraine. His parents were [Karl Isaak](karl-isaak-1796.md) and [Louise Struempske](louise-struempske-1799.md).[^birth] He married [Louise Schulz](louise-schulz-isaak-1838.md) on either November 26[^marriage] or December 17, 1854.[^memoir] They had twelve children, two of whom died in Russia.[^obituary]
+Gottlieb was born on October 24, 1834, in [Kulm](kulm-bessarabia.md), a German colony in Bessarabia. It was then part of the Russian Empire and is now Pidhirne, Ukraine. His parents were [Karl Isaak](karl-isaak-1796.md) and [Louise Struempske](louise-struempske-1799.md).[^birth] He married [Louise Schulz](louise-schulz-isaak-1838.md) in 1854. The parish index gives November 26,[^marriage] while Gottlieb remembered December 17.[^memoir] They had twelve children, two of whom died in Russia.[^obituary]
 
 Land was scarce in Kulm. About 1861 the couple moved to [Sofiental](sofiental-bessarabia.md), a village of tenant farmers near [Akkerman](akkerman-bessarabia.md), where they rented land.[^sofiental] He remembered the soil as light and sandy. The harvests were often poor, and they regularly sold horses and cattle to pay the rent.[^memoir]
 
 ## Rent dispute
 
-In 1873 the crop failed completely, leaving the village without food, feed or seed. Gottlieb was the village head, so it fell to him to answer for the rent. The tenants’ contract allowed them to postpone payment after a crop failure. Instead, the contract was sold, and in the [dispute that followed](sofiental-rent-dispute-1873.md) they were given thirty days to agree to pay or be cleared out by fall.
+When the harvest failed in 1873, Gottlieb represented the village in a [dispute over the rent](sofiental-rent-dispute-1873.md). As village head, he went to court in Akkerman to argue that the lease let the tenants defer payment. He recalled that the court ordered them to pay or leave. The tenants paid with borrowed money. His own debts that year came to 330 rubles.[^memoir]
 
-Summoned to court in Akkerman, Gottlieb had the contract read aloud, stopped the reader at the clause on crop failures and asked what the contract was for. “So you will know how to behave yourselves,” he was told, “and that settles the matters.” What he thought he “did not dare to say,” for fear of being sent to prison. He had to borrow the money from the whole community. His own debts from that year came to 330 rubles.
-
-The hearing made him want to emigrate. So did the tsar’s army, which was “taking one young man after another into war.”[^memoir]
+Gottlieb traced his desire to emigrate to the hearing. He also wrote that the tsar was “taking one young man after another into war.”[^memoir]
 
 ## Emigration to Dakota
 

@@ -37,7 +37,7 @@ It was a mixed place. The count of 1827 lists Ukrainians and Russians, Moldavian
 
 Produce from the German colonies was among the main goods sold in the town, along with salt, fish, wool, tallow and local wine. A large fair was held each December.[^semenov] Swiss winegrowers, who spoke French, had a colony nearby at Shabo.[^shabo]
 
-A steamer towed barges across the estuary, about five miles of water, to Ovidiopol. From there a post road led past the older German colonies to Odessa.[^calendar] This was the way from Sofiental to the railroad and the wider world, and the Isaaks took it when they left for America in early 1878.[^route]
+A steamer towed barges across the estuary, about five miles of water, to Ovidiopol. From there a post road led past the older German colonies to Odessa.[^calendar] This was one route from Sofiental to the railway at Odessa. The Isaaks may have taken it on their way to America in 1878.[^route]
 
 ## Courts
 

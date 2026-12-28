@@ -2,6 +2,14 @@
 
 Each Markdown file in [website/history](../website/history/) is an article. `website/history/david-isaak-1860.md` appears at `/history/david-isaak-1860`, in the index and its search, and wherever [the rest of the site](#links-from-the-rest-of-the-site) links to it. There is no list to update. Merging a file into `main` publishes it, so keep drafts and notes outside `website/`.
 
+## Choosing a subject
+
+What would a reader look up here without having read the novel? Even a small village or a single family can merit an article if the sources support a distinct history. Give it a title that fits the evidence. If a section elsewhere would serve the reader just as well, use it.
+
+A dossier or chapter can connect several subjects. For example, a family's voyage may need only a paragraph in a biography and a row in the ship's history. Tell each part once and link across.
+
+## Writing the article
+
 ```markdown
 # David Isaak
 
@@ -17,7 +25,7 @@ David Isaak (1860–1917) ran a hardware store in [Eureka](eureka-south-dakota.m
 ```
 
 - **Opening:** Start with one `#` title. The first paragraph is also the preview, shown elsewhere as plain text, so it has to make sense alone. Use `##` for sections. An article with four or more gets a list of contents.
-- **Voice:** Write like Wikipedia, in plain statements that flow: “He married Louise Schulz in 1854,” not “He gave 1854 as the year he married.” State the best-supported answer as fact, even when it’s an educated guess. When good sources truly conflict, give both: “on either November 26[^a] or December 17.[^b]” The reasoning and doubts belong in the dossier.
+- **Voice:** Write in a neutral, encyclopedic voice. Give family connections only the space they need to explain the subject. State established facts plainly. Attribute recollections, qualify inferences and explain significant disagreements briefly. A typical journey doesn't establish a particular family's route. Keep evidence comparisons and open leads in the dossier. Save imagined scenes and dialogue for the novel.
 - **Links:** Write paths relative to the file, so they work on GitHub too. Paths into `research/` open on GitHub. A link to an article that doesn't exist yet appears as ordinary text and starts working once that article is published. Each article lists the others that link to it.
 - **References:** Use footnotes as above, or cite `[1]` from a numbered list under `## References`. The site numbers them and links both ways.
 - **Sources:** Link each reference to the source itself, as close to the exact page as you can: the scan, newspaper page, record or online book. Write it as a plain citation, without explaining the research.
@@ -89,6 +97,8 @@ Where someone was born or died on the tree, a place written like an article's ti
 The filename is permanent. Keep it when a birth year is revised, and change `dates` instead. If you must rename a file, add the old slug to `formerly`. When two articles share a title, give both `dates` or a `tree` record. Each then links to the other.
 
 ## Check an article
+
+Check names, dates and claims against the sources. Use the same degree of certainty in related articles, especially about namesakes.
 
 Run `php scripts/check-articles.php`. It reports broken links and citations, missing pictures, alt text or captions, and unknown or shared records. It checks the links in the texts and galleries above too. It also notes references that link only to our copy of a source that's online, or only to a dossier. It doesn't contact other websites. A file that isn't a complete article, for example one without a title or with an unknown key, never appears on the site. The check explains why.
 
