@@ -71,7 +71,9 @@ Martin Gross and Wilhelmine Tiede probably traveled with her parents. In what be
 
 By 1900 Carl and Karoline were in German precinct. The census lists their son Martin and his family in the preceding household. The county atlas places Carl’s and Martin’s holdings side by side on the line between German and Liberty townships.[^german][^atlas]
 
-Another Tiede family came in 1879. Gottlieb Tiede’s wife Louise Leischner, the widow of Johann Hartmann, had four children of her own. Their grandson Joseph Tiede recalled that the family traveled by rail from New York to Yankton, where wagons took them more than forty miles to Christian Winter’s home.[^later]
+Another Tiede family came in 1879. Gottlieb Tiede and Louise Leischner traveled with four of her children from her marriage to Johann Hartmann. Their grandson Joseph Tiede wrote that the family went by rail from New York to Yankton, where wagons took them more than forty miles to Christian Winter’s home.[^later]
+
+Gottlieb’s son by his first wife, John Tiede Jr., married Louise’s daughter Wilhelmina Hartmann in November 1880. They were Joseph’s parents. The John Tiede who shared a dwelling with Carl and Karoline that June was already married to Sophia.[^later][^johns][^wittenberg]
 
 ## References
 
@@ -99,4 +101,5 @@ Another Tiede family came in 1879. Gottlieb Tiede’s wife Louise Leischner, the
 [^tiede]: Drefs, [Kulm births, 1847](https://www.odessa3.org/collections/stpete/bess/link/bes184xb.txt), Wilhelmine Tiede, p. 196, no. 39. [Births, 1860s](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt), Nathanuel and Johann Gross, Alwine Tiede. · [Research notes](../../research/dossiers/topics/schulz-family.md#the-april-crossing)
 [^german]: [1900 census](https://archive.org/download/12thcensusofpopu1550unit/12thcensusofpopu1550unit.pdf#page=727), Hutchinson County, district 190, sheet 1B, lines 60–66. · [Transcription](../../research/sources/dakota/schulz-gross-tiede-1900-census.md)
 [^boys]: [Kulm births](https://www.blackseagr.org/pdfs/st-petes/kulm-births-187x.pdf), Johann and Christian Schulz, pp. 308 and 287, and [deaths](https://www.blackseagr.org/pdfs/st-petes/kulm-deaths-187x.pdf), Johann Schulz, p. 325, no. 6. · [Parish records](../../research/sources/bessarabia/kulm-parish-records-1824-1885.md)
-[^later]: Joseph W. Tiede, [*The Tiede Family History*](https://www.brpedersen.com/genealogy/documents/Tiede%20Family%20History%20v1.1.pdf#page=2), 1966, pp. 2, 5. Drefs, [Tarutino marriages](https://www.odessa3.org/collections/stpete/bess/link/bess185m.txt), December 21, 1858, p. 316, no. 6. · [Parish records](../../research/sources/bessarabia/kulm-parish-records-1824-1885.md#births) · [Research notes](../../research/dossiers/topics/schulz-family.md#where-they-settled)
+[^later]: Joseph W. Tiede, [*The Tiede Family History*](https://www.brpedersen.com/genealogy/documents/Tiede%20Family%20History%20v1.1.pdf#page=2), 1966, pp. 2, 5, 7. Drefs, [Tarutino marriages](https://www.odessa3.org/collections/stpete/bess/link/bess185m.txt), December 21, 1858, p. 316, no. 6. · [Parish records](../../research/sources/bessarabia/kulm-parish-records-1824-1885.md#births) · [Research notes](../../research/dossiers/topics/schulz-family.md#where-they-settled)
+[^johns]: Drefs, [Bessarabian village births](https://www.odessa3.org/collections/stpete/bess/link/bes185xb.txt), Kulm, Johann Tiede, January 13, 1857, p. 391, no. 2, and May 11, 1859, p. 81, no. 46.
