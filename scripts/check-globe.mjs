@@ -22,7 +22,7 @@ const town = read('website/eureka/data/places.json'), views = read('website/eure
 // ---- Everything that is named exists
 const articles = new Set(readdirSync(at('website/history')).filter(f => f.endsWith('.md')).map(f => f.slice(0, -3)));
 // Articles that are still to come. The globe leaves such links out until they are published.
-const coming = new Set(['isaak-crossing-1878', 'mosel', 'yankton-dakota-territory', 'johann-isaak-1842', 'sandusky-party-1872', 'albert-isaak-1887', 'allegra-mcbirney-1927']);
+const coming = new Set(['albert-isaak-1887', 'allegra-mcbirney-1927']);
 const article = (slug, where) => check(articles.has(slug) || coming.has(slug), `${where}: no article ${slug}`);
 const unique = (list, what) => check(new Set(list).size === list.length, `two ${what} share an id`);
 unique(journey.places.map(p => p.id), 'places');
