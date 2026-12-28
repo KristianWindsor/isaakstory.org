@@ -11,7 +11,7 @@ A push or merge to `main` deploys the site if it changes a file listed under `pa
 
 [multiplayer/server.php](../multiplayer/server.php) lets visitors of `/eureka/` [see each other ride](eureka.md#other-visitors). It runs as a deployment of its own, from the same image as the site. The town works without it, so you can put it up or take it down at any time.
 
-To put it up, wait until `Build and Deploy` has finished for a commit that contains `multiplayer/`, because the service starts from the last image built. Then run:
+To put it up, wait until `Build and Deploy` has finished for a commit that contains `multiplayer/`, because the service starts from the last image built. GitHub Actions can update what is in the cluster but not create anything, so run this yourself, once:
 
 ```sh
 kubectl apply -f k8s/multiplayer.yml
