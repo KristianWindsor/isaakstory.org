@@ -1,4 +1,4 @@
-import {clamp,fade,facing,angleDelta,projection,initial,turn} from './layout.js';
+import {blend,clamp,fade,facing,angleDelta,projection,initial,turn} from './layout.js';
 import {rootPath} from './family.js';
 
 // Sector center, marker bearing and camera yaw all use +Z as zero.
@@ -81,6 +81,46 @@ export function allowedView(tree,generation,scope) {
     return {root:tree.root,generation,allowed:b=>!b || !scope || scope.branches.has(b)};
 }
 
+// One wooden limb can carry several children and both parents. Give the
+// second parent a line of their own. A shared couple has a single fork
+// just above the marriage bar, so their children's lines don't cross.
+export function connectionRoute(tree,group,line) {
+    const numbers=new Map(group.people.map((p,i)=>[p,i+1]));
+    const limbs=new Map(), edges=new Set(group.edges), extra=[];
+    const detail=line && new Set([line.person,...line.steps.map(s=>s.person)]);
+    const flags=links=>({
+        shared:links.some(e=>group.members.get(e)?.length>1),
+        muted:line && !links.some(e=>detail.has(e.a) && detail.has(e.b))
+    });
+    function connect(parent,links,to) {
+        const branch={parent,edges:links,points:[parent.pos,to],gap:links[0].kind==='gap',
+            uncertain:links.some(e=>e.status==='possible')};
+        extra.push(branch);
+        limbs.set(branch,flags(links));
+    }
+    const {couple}=group;
+    const fork=couple && blend(couple.a.pos,couple.b.pos,0.5);
+    if (fork) {
+        fork.y+=16;
+        for (const p of [couple.a,couple.b]) connect(p,group.edges.filter(e=>e!==couple && e.a===p),fork);
+    }
+    for (const b of tree.branches) {
+        const links=b.edges.filter(e=>edges.has(e) && (b.partner ? e.kind==='partner' : e.a===b.parent));
+        if (links.length) {
+            const part=flags(links);
+            if (fork && !b.partner && b.parent===couple.a && b.points[0]===b.parent.pos) {
+                part.points=[fork,...b.points.slice(3)];
+            }
+            limbs.set(b,part);
+        }
+        if (b.partner || b.stem) continue;
+        for (const e of b.edges) if (edges.has(e) && e.a!==b.parent && !(links.length && e.a===couple?.b)) {
+            connect(e.a,[e],e.b.pos);
+        }
+    }
+    return {numbers,limbs,edges,detail,extra};
+}
+
 // Store RGB light levels separately from visibility. A dim limb still
 // writes depth and blocks every object behind it, unless it fades to give
 // an immediate family the stage. The veil says how far that has gone.
@@ -92,19 +132,21 @@ export function illuminate(tree,lens,view,scope,route,relatives,neon,tones,kin,v
     for (const b of tree.branches) {
         const side=tree.sectors[b.sector];
         const toward=Math.cos(side.yaw-lens.outlook);
-        const hot=route && b.edges.some(e=>route.edges.has(e));
+        const hot=route?.limbs ? route.limbs.has(b) : route && b.edges.some(e=>route.edges.has(e));
         const family=relatives.has(b.child) || relatives.has(b.parent);
         const depth=0.21+0.79*fade(toward,-0.9,0.85);
         const usual=hot ? 1.18*depth : family ? depth : route ? 0.48*depth :
             scope ? scope.members.has(b.parent) ? 1 : 0.37 : depth;
         const role=kin?.limbs.get(b);
-        const strength=kin ? usual+((!role ? 0.45 : role==='self' ? 1.15 : role==='base' ? 0.62 : 0.72)-usual)*veil : usual;
+        const strength=route?.limbs && hot ? 1.08 :
+            kin ? usual+((!role ? 0.45 : role==='self' ? 1.15 : role==='base' ? 0.62 : 0.72)-usual)*veil : usual;
         const color=neon ? accents[b.sector] : plain;
         const i=b.slot*4;
         tones[i]=127*strength*color[0];
         tones[i+1]=127*strength*color[1];
         tones[i+2]=127*strength*color[2];
-        tones[i+3]=!view.allowed(b) ? 0 : kin && !kin.limbs.has(b) ? 255*(1-0.72*veil) : 255;
+        tones[i+3]=!view.allowed(b) ? 0 : route?.limbs && !hot ? 255*(1-0.84*veil) :
+            kin && !kin.limbs.has(b) ? 255*(1-0.72*veil) : 255;
     }
 }
 
@@ -116,7 +158,7 @@ export function frame(tree,view,sight,people,targets,points,currentYaw,household
     const center=lead && lead!==tree.root ? bearing(lead) : currentYaw;
     const gutter=view.mobile ? 24 : 76;
     const spanX=Math.max(60,right-100-gutter);
-    const spanY=Math.max(30,bottom-top-72);
+    const spanY=Math.max(30,bottom-top-(compare && view.mobile ? 47 : 72));
     const middle={x:0,y:0,z:0};
     for (const p of people) for (const key in middle) middle[key]+=p.pos[key]/people.length;
     // Moving in changes the perspective, and with it the size of the group on
@@ -161,12 +203,31 @@ export function frame(tree,view,sight,people,targets,points,currentYaw,household
         const {yaw,zoom}=target;
         const lens=projection(target,view);
         let score=zoom-1.5*Math.abs(angleDelta(yaw,currentYaw));
+        if (compare) {
+            // The connection shows through the crown. Separate its pins on
+            // screen, giving every selected endpoint equal room on any side.
+            const sample=people.slice(0,32).map(p=>lens.project(p.pos));
+            for (const [i,a] of sample.entries()) {
+                for (let j=0;j<i;j++) {
+                    const b=sample[j];
+                    score-=Math.max(0,1-Math.hypot((a.x-b.x)/88,(a.y-b.y)/42))*8;
+                    score-=Math.max(0,15-Math.hypot(a.x-b.x,a.y-b.y));
+                }
+            }
+            for (const p of targets) {
+                const {x,y}=lens.project(p.pos);
+                if (x<12 || x>right-12 || y<top || y>bottom) score-=100;
+                else if (sight.visible(lens,p.pos,view,p)) score+=1;
+            }
+            if (score>bestScore) {
+                bestScore=score;
+                best=target;
+            }
+            continue;
+        }
         for (const [j,p] of targets.entries()) {
             const zone=exposure(tree,p,lens);
             if (zone.label>0 && sight.visible(lens,p.pos,view,p)) {
-                // A comparison seeks a shared angle when both endpoints
-                // are in front. Otherwise the first endpoint takes priority.
-                if (compare && j<2 && zone.label>0.28) score+=j===0 ? 460 : 280;
                 score+=(j===0 ? 320 : 20)*zone.label;
             }
         }

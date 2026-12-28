@@ -48,7 +48,7 @@
         </div>
         <nav aria-label="Explore the tree">
             <button type="button" id="search" aria-label="Search family" title="Search family (/)"><svg><use href="#glass"/></svg><span>Search family</span><kbd>/</kbd></button>
-            <button type="button" id="compare" aria-label="Find connection" title="Find a connection"><svg><use href="#connect"/></svg><span>Find connection</span></button>
+            <button type="button" id="compare" aria-label="Find connection" title="Find a connection"><svg><use href="#connect"/></svg><span>Find connection</span><b hidden id="groupCount"></b></button>
             <button type="button" class="icon" id="skin" aria-label="Blue tree at nightfall" aria-pressed="false" title="Switch to nightfall and a blue tree"><svg><use href="#skinIcon"/></svg></button>
             <button type="button" class="icon" id="guide" aria-label="How to explore and sources" title="How to explore and sources"><svg><use href="#help"/></svg></button>
         </nav>
@@ -69,6 +69,8 @@
             <span class="family sibling"><i></i>Siblings</span>
             <span class="family partner"><i></i>Spouse</span>
             <span class="family child"><i></i>Children</span>
+            <span class="connectionKey"><i class="thick"></i>Shared line</span>
+            <span class="connectionKey"><i class="double"></i>Marriage</span>
             <span><i class="dash"></i>Uncertain</span>
         </div>
         <div id="branchBar" role="group" aria-label="Explore family branches">
