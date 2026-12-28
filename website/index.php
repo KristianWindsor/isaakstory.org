@@ -249,6 +249,15 @@ if ($contentFile !== null) {
             </div>
         </section>
         <section class="entry">
+            <img src="/home/globe.webp" width="960" height="720" loading="lazy"
+                 alt="A steamship on a globe, heading west into the Atlantic. A red line marks her way from Bremerhaven past Southampton.">
+            <div>
+                <h2><a href="/globe/">From Prussia to Dakota</a></h2>
+                <p>Follow the family’s journey on a 3D globe. Cross the Atlantic with them
+                    aboard the <em>Mosel</em> in 1878, and see at each stop why they moved on.</p>
+            </div>
+        </section>
+        <section class="entry">
             <img src="/home/family-tree.webp" width="960" height="720" loading="lazy"
                  alt="A tree in tall green grass beneath a sunlit storm cloud. A gold line climbs through Karl, Gottlieb, David and Albert to Allegra McBirney.">
             <div>
