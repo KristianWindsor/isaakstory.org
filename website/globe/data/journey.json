@@ -1,0 +1,405 @@
+{
+  "about": "The people, their stays, the pictures and the guided stops. Places and routes are in places.geojson and routes.geojson, and people’s ids are those of the family tree. A stop’s “view” is longitude, latitude, the width of the view in kilometers and the tilt in degrees. “legs” play on the way to the stop. “also” is a related trip visitors can play separately. A link to an article appears once the article is published.",
+  "people": [
+    {"id": "c46", "name": "Andreas or Johann Michel Isaak", "short": "Andreas or Johann Michel", "born": "About 1751", "died": "1835", "years": [1751, 1835], "color": "#6b625a", "initials": "?", "article": "andreas-isaak-1751", "about": "Family histories disagree on the name of Karl’s father. Andreas died at Kulm on September 20, 1835, aged 84. The family tree of 1952 begins with Johann Michel, born about 1758. They may be one man."},
+    {"id": "c117", "name": "Karl Isaak", "short": "Karl", "born": "August 12, 1796", "died": "August 25, 1853", "years": [1796, 1853], "color": "#1f5fa8", "initials": "K", "article": "karl-isaak-1796", "parent": "c46", "possible": true, "about": "Karl came to Bessarabia as a young man and became one of the first farmers of Kulm. He and Louise Struempske had thirteen children."},
+    {"id": "c152", "name": "Gottlieb Isaak", "short": "Gottlieb", "born": "October 24, 1834", "died": "January 20, 1921", "years": [1834, 1921], "color": "#c23b22", "face": "face-gottlieb", "article": "gottlieb-isaak-1834", "parent": "c117", "about": "Gottlieb brought the family to America. He and Louise Schulz rented land at Sofiental, crossed the Atlantic with nine children in 1878 and started over more than once in Dakota."},
+    {"id": "c207", "name": "David Isaak", "short": "David", "born": "April 17, 1860", "died": "December 21, 1917", "years": [1860, 1917], "color": "#1b8a6b", "face": "face-david", "article": "david-isaak-1860", "parent": "c152", "about": "David was seventeen when the family landed in New York. He and Hanna Hetzler gave up farming for a hardware store in Eureka."},
+    {"id": "c210", "name": "Albert Isaak", "short": "Albert", "born": "June 13, 1887", "died": "April 16, 1975", "years": [1887, 1975], "color": "#7a45a0", "face": "face-albert", "article": "albert-isaak-1887", "parent": "c207", "about": "Albert was born on the way north and grew up in Eureka. He came home from the war in France in 1919 and ran the store with his brother Edward and his wife, Eva Roesch."},
+    {"id": "c211", "name": "Allegra McBirney", "short": "Allegra", "born": "1927", "died": "2020", "years": [1927, 2020], "color": "#b8790a", "face": "face-allegra", "article": "allegra-mcbirney-1927", "parent": "c210", "about": "Allegra Isaak grew up in the apartment above the store. The family left for Iowa in 1935, the year she turned eight."}
+  ],
+  "stays": [
+    {"person": "c46", "place": "prussia", "from": 1751, "to": 1789, "text": "Born in Brandenburg. The year he left is unknown.", "about": true},
+    {"person": "c46", "place": "pabianice", "from": 1790, "to": 1814, "text": "Karl’s family came from this area. A register has an Andreas Isaak coming from Lublin.", "about": true},
+    {"person": "c46", "place": "kulm", "from": 1815, "to": 1835, "text": "The register brings Andreas here in 1815. An Andreas Isaak died here in 1835, aged 84."},
+    {"person": "c117", "place": "pabianice", "from": 1796, "to": 1814, "text": "Grew up here. He was born here or in Brandenburg."},
+    {"person": "c117", "place": "kulm", "from": 1815, "to": 1853, "text": "Held farm no. 93."},
+    {"person": "c152", "place": "kulm", "from": 1834, "to": 1861, "text": "Born here, and married Louise Schulz in 1854."},
+    {"person": "c152", "place": "sofiental", "from": 1861, "to": 1878, "text": "Rented land and served as village head.", "about": true},
+    {"person": "c152", "place": "milltown", "from": 1878, "to": 1886, "text": "Homesteaded 160 acres."},
+    {"person": "c152", "place": "mercer", "from": 1886, "to": 1892, "text": "Farmed and served as a county commissioner."},
+    {"person": "c152", "place": "eureka", "from": 1892, "to": 1905, "text": "Joined the hardware store, and left it about 1900."},
+    {"person": "c152", "place": "eureka", "from": 1905, "to": 1915, "text": "After Louise died he stayed with one child after another, here and elsewhere.", "about": true},
+    {"person": "c152", "place": "tripp", "from": 1915, "to": 1921, "text": "Lived with his daughter Magdalena.", "about": true},
+    {"person": "c207", "place": "kulm", "from": 1860, "to": 1861, "text": "Born here."},
+    {"person": "c207", "place": "sofiental", "from": 1861, "to": 1878, "text": "Grew up on rented land.", "about": true},
+    {"person": "c207", "place": "milltown", "from": 1878, "to": 1886, "text": "Homesteaded beside his father."},
+    {"person": "c207", "place": "hetzler", "from": 1886, "to": 1887, "text": "Spent the winter with Hanna’s parents, as the town history tells it."},
+    {"person": "c207", "place": "stanton", "from": 1887, "to": 1889, "text": "Farmed near the town."},
+    {"person": "c207", "place": "eureka", "from": 1890, "to": 1917, "text": "Kept the hardware store."},
+    {"person": "c210", "place": "hetzler", "from": 1887, "to": 1887, "text": "Born in McPherson County on June 13."},
+    {"person": "c210", "place": "stanton", "from": 1887, "to": 1889, "text": "A small child on the farm."},
+    {"person": "c210", "place": "eureka", "from": 1890, "to": 1935, "text": "Grew up in the store. He was away in the army from 1917 to 1919, then ran it with Eva and his brother Edward."},
+    {"person": "c211", "place": "eureka", "from": 1927, "to": 1935, "text": "Grew up above the store."}
+  ],
+  "figures": {
+    "tree": {"img": "family-tree-1952", "alt": "Hand-lettered note on a family tree beneath the name Johann Michel Isaak", "caption": "The foot of the family tree that [Richard A. Isaak](/family-tree/#person/c625) drew in Bismarck in 1952. His first Isaak is Johann Michel, born in Brandenburg.", "full": "https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/isaak-family-tree-1952.md"},
+    "castle": {"img": "pabianice-castle-1814", "alt": "Brick manor house with a high, ornamental parapet in the snow", "caption": "The manor at Pabianice as it looked in 1814. Digital reconstruction based on an [1869 photograph](https://www.pabjanice.pl/ten-murek/).", "full": "/img/photos/1814-pabianice-castle.jpg"},
+    "kulm": {"img": "kulm-map-1855", "alt": "Old map of German villages between two rivers, with Kulm between Leipzig and Tarutino", "caption": "Kulm, upper left, on a map of 1855. The red line marks the colonists’ land. [David Rumsey Map Collection](https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~301168~90071672), Stanford Libraries, CC BY-NC-SA 3.0.", "full": "/img/maps/1855-bessarabia-german-colonies.jpg"},
+    "estuary": {"img": "akkerman-map-1855", "alt": "Old map of the Dniester estuary with Akkerman on the west bank and Ovidiopol on the east", "caption": "Akkerman and the Dniester estuary in 1855. Sofiental was settled a few years later on the empty land at the lower left. [David Rumsey Map Collection](https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~301168~90071672), Stanford Libraries, CC BY-NC-SA 3.0.", "full": "/img/maps/1855-akkerman-odessa-colonies.jpg"},
+    "sofia": {"img": "sofia-demidova-1859", "alt": "Portrait photograph of a woman in a wide, dark, ruffled dress", "caption": "Sofia Demidova, for whom the village was named, in 1859. Photograph by Disdéri, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sofia_Kochubey.jpg).", "full": "/img/photos/1859-sofia-demidova.jpg"},
+    "court": {"img": "justice-of-the-peace-1880", "alt": "Painting of townspeople and peasants waiting in a bare hallway outside a courtroom", "caption": "Waiting to see a Russian justice of the peace, painted by Vladimir Makovsky in 1880. The setting is not Akkerman. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Makovsky_In_the_chamber_of_the_justice_of_the_peace_1880_grm.jpg).", "full": "/img/photos/1880-makovsky-justice-of-the-peace.jpg"},
+    "landing": {"img": "akkerman-landing", "alt": "Oval photograph of wagons loaded with sacks at a pier, with a paddle steamer beyond", "caption": "The steamer landing at Akkerman, late nineteenth century. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ропит_в_Аккермане.jpg), CC BY-SA 4.0.", "full": "/img/photos/1800s-akkerman-steamship-landing.jpg"},
+    "mosel": {"img": "mosel-bremerhaven-1875", "alt": "Engraving of a crowd carrying the injured away on a quay beside the bow of a steamship", "caption": "The *Mosel* at Bremerhaven after an explosion on the quay in December 1875, more than two years before the Isaaks sailed. [Illustrirte Zeitung](https://commons.wikimedia.org/wiki/File:Steamship_Mosel_bombed_1875.jpg), 1876.", "full": "https://commons.wikimedia.org/wiki/File:Steamship_Mosel_bombed_1875.jpg"},
+    "manifest": {"img": "mosel-passenger-list-1878", "alt": "Handwritten rows of a passenger list: Gottlieb Isaak, 43, farmer; Louise, 40, wife; Jacob, 19, farmer; David, 18", "caption": "Gottlieb, Louise, Jacob and David on the passenger list of the *Mosel*, nos. 235–238. The other seven are on the next sheet.", "full": "https://archive.org/details/passengerlistsof0412unit/page/n199/mode/1up"},
+    "rush": {"img": "rush-of-russians-1878", "alt": "Newspaper column headed Rush of Russians", "caption": "The *Daily Press and Dakotaian*, Yankton, April 18, 1878.", "full": "https://www.loc.gov/resource/sn84022144/1878-04-18/ed-1/?sp=4"},
+    "patent": {"img": "gottlieb-patent-1888", "alt": "Printed and handwritten land patent of the United States of America", "caption": "Gottlieb’s homestead patent, signed for President Grover Cleveland in August 1888.", "full": "https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D1657931066370212501"},
+    "family": {"img": "gottlieb-family-1890", "alt": "Studio portrait of an older couple seated, with a boy and a young woman standing behind them", "caption": "Gottlieb and Louise with their two youngest children, Emanuel and Antonia, about 1890. [NDGenWeb](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm).", "full": "/img/photos/1890-gottlieb-louise-isaak-family.jpg"},
+    "david": {"img": "hanna-david", "alt": "Side-by-side portraits of a woman with pinned-up hair and a man with a moustache", "caption": "Hanna and David Isaak. *Eureka 1887–1937*, p. 129.", "full": "/img/photos/hanna-david-isaak.jpg"},
+    "farmhouse": {"img": "farmhouse-1900", "alt": "Large family in front of a new frame house, with a long, low sod house, horses and a wagon behind", "caption": "“A German-Russian Farmhouse; The Old and the New,” from a report on Eureka. *The Northwestern Miller*, 1900.", "full": "https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/eureka-south-dakota-northwestern-miller-1900.md"},
+    "store": {"img": "hardware-store-1892", "alt": "Two-story storefront with an outside stairway and townspeople standing along both sides", "caption": "The store in the early or mid-1890s. Eureka Pioneer Museum, no. 70.", "full": "/img/photos/1892-eureka-hardware-store.jpg"},
+    "wheat": {"img": "wheat-market-1892", "alt": "Dozens of wagons loaded with sacks on a wide street between wooden warehouses", "caption": "The wheat market in 1892. Eureka Pioneer Museum, no. 768.", "full": "/img/photos/1892-eureka-wheat-market.jpg"},
+    "band": {"img": "eureka-band-1922", "alt": "Twenty-five musicians in white shirts and straw hats around a bass drum", "caption": "The Eureka Concert Band in 1922. Albert kneels at the left end of the front row with his clarinet. Eureka Pioneer Museum, no. 771.", "full": "/img/photos/1922-eureka-band.jpg"},
+    "allegra": {"img": "allegra-1930", "alt": "An older couple outdoors, the woman holding a small girl and the man a lamb, as a sheep runs past", "caption": "Allegra with her mother’s parents, Rosina and Friedrich Roesch, in 1930. McBirney family collection.", "full": "/img/photos/1930-allegra-roesch-grandparents.jpg"}
+  },
+  "stops": [
+    {
+      "id": "brandenburg",
+      "person": "c46",
+      "place": "prussia",
+      "year": 1751,
+      "when": "About 1751",
+      "title": "A family from Brandenburg",
+      "next": "On to Poland",
+      "text": "Two family traditions begin in Brandenburg, the heart of Prussia. One names [Karl Isaak’s](/history/karl-isaak-1796) father as [Andreas](/history/andreas-isaak-1751), born about 1751. The other, a family tree drawn in 1952, begins with Johann Michel Isaak, born about 1758.",
+      "why": ["Why they left", "No record gives the family’s reason. In Poland, landlords offered German tenants forest to clear, usually with the first seven years free of rent."],
+      "figures": ["tree"],
+      "view": [14.2, 52.4, 900, 18],
+      "records": [
+        "Kulm death register, 1835, Andreas Isaak, aged 84 · [Research notes](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/people/andreas-isaak-c1751.md)",
+        "Richard A. Isaak, [family tree](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/isaak-family-tree-1952.md), 1952",
+        "Krzysztof Woźniak, [*Niemieckie osadnictwo wiejskie*](https://dspace.uni.lodz.pl/xmlui/bitstream/11089/29623/1/Wozniak_Niemieckie%20osadnictwo.pdf#page=48), 2013, p. 48 (in Polish) · [English translation](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/poland/wozniak-german-rural-settlement.md)"
+      ],
+      "links": [
+        ["Prussia’s borders in 1751", "/borders/#1751/berlin"],
+        ["The first Isaak on the family tree", "/family-tree/#person/c46"]
+      ]
+    },
+    {
+      "id": "pabianice",
+      "person": "c117",
+      "place": "pabianice",
+      "year": 1796,
+      "when": "1796–1814",
+      "title": "Among the Germans of Pabianice",
+      "next": "East to Bessarabia",
+      "legs": ["prussia-pabianice"],
+      "handoff": {"from": "c46", "to": "c117", "text": "Karl was born on August 12, 1796."},
+      "text": "The Isaaks lived among German farmers near [Pabianice](/history/pabianice), a small town that Prussia had taken from Poland three years before Karl was born. Karl’s death record gives Pabianice as his birthplace. The family register appears to say Brandenburg. He was ten when the French drove the Prussians out.",
+      "why": ["Why they left", "War came through the town. In April 1812 a Saxon division marched past on its way to Russia, and what was left of the corps came back by the same road the next February. The armies took farmers’ wagons and draft animals. In November 1813 Tsar Alexander I offered the Germans of the region land in Bessarabia: about 160 acres a family, ten years free of taxes, freedom of religion and no military service."],
+      "figures": ["castle"],
+      "view": [19.6, 51.75, 330, 32],
+      "records": [
+        "[Kulm death register, 1853](https://www.familysearch.org/ark:/61903/3:1:S3HY-DT67-566?wc=M6V), no. 19 · [English translation](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/bessarabia/kulm-death-register-1853-p287-entries-11-21-en.md)",
+        "[Lutheran personal book of Kulm](https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSZT-V9LF-8), farm no. 93 · [Transcription](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/bessarabia/kulm-family-register-isaak-93-de.md)",
+        "Alexander I, [invitation to the Germans in the Duchy of Warsaw](http://bessarabien-expo.info/Dokumentation_Wanderausstellung_Fromme_und_tuechtige_Leute.pdf#page=6), November 29, 1813 (in German)",
+        "Clemens von Cerrini, *Die Feldzüge der Sachsen* (1821), [p. 8](https://archive.org/details/diefeldzugedersa00cerr/page/n26/mode/1up) and [p. 120](https://archive.org/details/diefeldzugedersa00cerr/page/n138/mode/1up) · [English translation](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/poland/saxon-campaigns-pabianice-route-extracts-en.md)"
+      ],
+      "links": [
+        ["Who ruled Pabianice in 1796", "/borders/#1796/pabianice"],
+        ["Karl on the family tree", "/family-tree/#person/c117"],
+        ["The novel: “The Year of the Locust”", "/novel/chapter01-the-year-of-the-locust"]
+      ]
+    },
+    {
+      "id": "kulm",
+      "person": "c117",
+      "place": "kulm",
+      "year": 1815,
+      "when": "1814–1815",
+      "title": "Kulm, a colony on the steppe",
+      "next": "The next generation",
+      "legs": ["pabianice-moldavia", "moldavia-kulm"],
+      "text": "Some colonists rode in wagons. Others went on foot with handcarts. The line follows one possible route across the Bug. The colonists reached Bessarabia in the fall of 1814, too late to build, and spent the winter in Moldavian villages. In the spring of 1815 they went out to the open steppe of the Kogilnik valley and [founded Kulm](/history/founding-of-kulm-1815). Karl married [Louise Struempske](/history/louise-struempske-1799) the next February. He was nineteen and she was sixteen.",
+      "why": ["Why they came", "The Crown gave the colony its land, and a family without money could borrow 270 rubles to begin. Karl held no. 93 of the 108 farms. Andreas Isaak died in the village in 1835, aged 84."],
+      "figures": ["kulm"],
+      "view": [29.12, 46.2, 95, 42],
+      "records": [
+        "David Treichel, “Kurze Geschichte der Gemeinde Kulm,” 1932, [p. 81](https://nbn-resolving.org/urn:nbn:de:bvb:355-ubr13933-0085-1) (in German) · [Research notes](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/events/founding-of-kulm-1815.md#where-the-families-came-from)",
+        "[List of Kulm’s first farmholders, 1816–17](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/bessarabia/kulm-first-farmholders-1816-1817-de.md), no. 93 (in German)",
+        "“Community Report of 1848,” [*Kulm Community Homeland Book*](https://www.blackseagr.org/pdfs/konrad/Kulm%20Community%20Homeland%20Book.pdf#page=20) · [Transcription](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/bessarabia/kulm-community-homeland-book.md#community-report-of-1848)",
+        "[Lutheran personal book of Kulm](https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSZT-V9LF-8), farm no. 93 · [Transcription](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/bessarabia/kulm-family-register-isaak-93-de.md)"
+      ],
+      "links": [
+        ["The borders around Kulm in 1815", "/borders/#1815/kulm"],
+        ["History of Kulm", "/history/kulm-bessarabia"],
+        ["The novel: “Kolonne”", "/novel/chapter04-kolonne"]
+      ]
+    },
+    {
+      "id": "shortage",
+      "person": "c152",
+      "place": "kulm",
+      "year": 1853,
+      "when": "1834–1861",
+      "title": "Too many sons for one farm",
+      "next": "Down to the sea",
+      "handoff": {"from": "c117", "to": "c152", "text": "Gottlieb was born in Kulm on October 24, 1834. Karl died on August 25, 1853."},
+      "text": "Eight of Karl and Louise’s sons grew up. A farm in Kulm passed undivided to one son, normally the youngest. The others had to learn a trade, work for someone else or look for land outside the colony. Gottlieb was eighteen when his father died. He married [Louise Schulz](/history/louise-schulz-isaak-1838) the next year.",
+      "why": ["Why they left", "“We lived in Kulm for five years, troubled and burdened, primarily because of the shortage of land,” Gottlieb wrote. The village grew, and its land did not."],
+      "chart": {"title": "Land for each person in Kulm", "unit": "acres", "rows": [[1827, 23], [1859, 12], [1875, 8]], "note": "The village had about 17,200 acres for 762 people in 1827, 1,454 in 1859 and 2,202 in 1875."},
+      "view": [29.05, 46.26, 34, 52],
+      "records": [
+        "Gottlieb Isaak, [autobiography](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 1914, translated by Otto Wenzel · [Archived copy](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)",
+        "[Kulm births, 1824–43](https://www.blackseagr.org/pdfs/st-petes/kulm-births-1824-1843.pdf), Gottlieb Isaak, October 24, 1834 · [Parish records](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/bessarabia/kulm-parish-records-1824-1885.md)",
+        "[Kulm death register, 1853](https://www.familysearch.org/ark:/61903/3:1:S3HY-DT67-566?wc=M6V), no. 19 · [English translation](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/bessarabia/kulm-death-register-1853-p287-entries-11-21-en.md)",
+        "Kulm in the surveys of 1827, 1859 and 1870–75 · [Research notes](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/places/kulm-bessarabia.md)"
+      ],
+      "links": [
+        ["Gottlieb on the family tree", "/family-tree/#person/c152"],
+        ["Gottlieb’s biography", "/history/gottlieb-isaak-1834"],
+        ["The novel: “The Same Stars”", "/novel/chapter08-the-same-stars"]
+      ]
+    },
+    {
+      "id": "sofiental",
+      "person": "c152",
+      "place": "sofiental",
+      "year": 1861,
+      "when": "About 1861",
+      "title": "Tenants by the Black Sea",
+      "next": "The road to court",
+      "legs": ["kulm-sofiental"],
+      "text": "Between 1860 and 1862 Gottlieb and Louise moved with their small children to [Sofiental](/history/sofiental-bessarabia), a new village near the coast. David had just been born in Kulm. His brother Daniel’s birth was recorded here in May 1862. By the village’s own tradition it was named for the landowner, Sofia Demidova.",
+      "why": ["Why they came", "Renting gave a young family fields to farm. It did not make them theirs. Gottlieb remembered light, sandy soil and poor harvests, and in most years he sold cattle and horses to pay the rent."],
+      "figures": ["estuary", "sofia"],
+      "view": [30.12, 46.07, 88, 44],
+      "records": [
+        "[Bessarabian births, 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt), David Isaak, Kulm, April 17, 1860, and Daniel Isaak, Sofiental, May 11, 1862 · [Parish records](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/bessarabia/kulm-parish-records-1824-1885.md)",
+        "Gottlieb Isaak, [autobiography](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 1914, translated by Otto Wenzel · [Archived copy](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)",
+        "A. N. Egunov, [*Bessarabia Governorate in 1870–1875*](https://elib.rgo.ru/bitstream/123456789/218050/1/10000544_Egunov%2c%20Aleksandr%20Nikolaevich%20%281824-1897%29.%20Bessara.pdf#page=111), no. 1118 · [Settlement list](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/bessarabia/sofiental-1870-1875-settlement-list-en.md)"
+      ],
+      "links": [
+        ["The borders around Sofiental in 1861", "/borders/#1861/sofiental"],
+        ["History of Sofiental", "/history/sofiental-bessarabia"],
+        ["The novel: “The Locked Wells”", "/novel/chapter09-the-locked-wells"]
+      ]
+    },
+    {
+      "id": "court",
+      "person": "c152",
+      "place": "akkerman",
+      "year": 1873,
+      "when": "1873",
+      "title": "“So you will know how to behave yourselves”",
+      "next": "Leave for America",
+      "legs": ["sofiental-akkerman"],
+      "text": "The crop of 1873 failed completely, and the tenants were told to pay the rent or leave. Gottlieb was the village head, so the [court in Akkerman](/history/sofiental-rent-dispute-1873) summoned him. He had the contract read aloud and stopped the reader at the clause on crop failures. What was the contract for? “So you will know how to behave yourselves,” he was told, “and that settles the matters.”",
+      "why": ["Why they left", "The rent had to be borrowed, and Gottlieb was left with a debt of 330 rubles. The tsar was “taking one young man after another into war,” and he had sons. “Oh, how this gave me the urge to emigrate,” he wrote."],
+      "figures": ["court"],
+      "view": [30.36, 46.17, 40, 54],
+      "records": [
+        "Gottlieb Isaak, [autobiography](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 1914, translated by Otto Wenzel · [Archived copy](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)",
+        "A. N. Egunov, [*Bessarabia Governorate in 1870–1875*](https://elib.rgo.ru/bitstream/123456789/218050/1/10000544_Egunov%2c%20Aleksandr%20Nikolaevich%20%281824-1897%29.%20Bessara.pdf#page=111), no. 1118 · [Settlement list](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/bessarabia/sofiental-1870-1875-settlement-list-en.md)",
+        "[Research notes on the dispute](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/events/sofiental-rent-dispute-1873.md)"
+      ],
+      "links": [
+        ["The rent dispute of 1873", "/history/sofiental-rent-dispute-1873"],
+        ["History of Akkerman", "/history/akkerman-bessarabia"],
+        ["The novel: “It Has Been Decided”", "/novel/chapter10-it-has-been-decided"]
+      ]
+    },
+    {
+      "id": "europe",
+      "person": "c152",
+      "place": "bremerhaven",
+      "year": 1878,
+      "when": "March 1878",
+      "title": "Across Europe to the sea",
+      "next": "Board the Mosel",
+      "legs": ["sofiental-odessa", "odessa-cracow", "cracow-bremen", "bremen-bremerhaven"],
+      "also": {"title": "The other line through Jassy", "legs": ["odessa-lemberg-south"]},
+      "text": "In the spring of 1878 Gottlieb, Louise and nine children left Sofiental. The family’s trail runs out there and picks up again on the passenger list of the *Mosel*, which left Bremen on March 31. Gottlieb wrote nothing about the way between, and no ticket has been found.",
+      "why": ["Why Dakota", "Families from Sofiental had been leaving for Dakota Territory since 1874. Gottlieb’s brother [Johann](/history/johann-isaak-1842) had sailed in 1876, also on the *Mosel*. He met them at Yankton and gave them shelter."],
+      "figures": ["landing"],
+      "view": [8.6, 53.7, 210, 40],
+      "records": [
+        "*Mosel*, passenger list, New York, April 13, 1878, [nos. 235–238](https://archive.org/details/passengerlistsof0412unit/page/n199/mode/1up) and [239–245](https://archive.org/details/passengerlistsof0412unit/page/n200/mode/1up) · [Transcription](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/mosel-1878-04-13-passenger-manifest.md)",
+        "*Mosel*, passenger list, May 1, 1876, [Johann Isaak, no. 194](https://archive.org/details/passengerlistsof0403unit/page/n8/mode/1up) · [Transcription](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/mosel-1876-05-01-passenger-manifest.md)",
+        "John Murray, [*Handbook for Travellers in Russia*](https://archive.org/details/handbookfortrave00john_26/page/296/mode/2up), 1875, pp. 296–297",
+        "[Research notes on the route](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/events/bessarabia-to-dakota-1874.md)"
+      ],
+      "links": [
+        ["Europe’s borders in 1878", "/borders/#1878"],
+        ["The Isaaks aboard the *Mosel*", "/history/mosel#isaak-passengers"]
+      ]
+    },
+    {
+      "id": "mosel",
+      "person": "c152",
+      "place": "newyork",
+      "year": 1878,
+      "when": "March 31 – April 13, 1878",
+      "title": "Thirteen days on the Mosel",
+      "next": "West by rail",
+      "legs": ["mosel-channel", "mosel-atlantic", "hoboken-newyork"],
+      "text": "The [*Mosel*](/history/mosel) left Bremen on a Sunday and called at Southampton on April 3. On April 9 she passed a large iceberg, and a girl named Martha Erdmann was born in steerage. The ship reached New York on Saturday, April 13, with 472 passengers. The Isaaks take up eleven lines of the list. David was four days short of eighteen.",
+      "why": ["Why they crossed", "“In the year of 1878 this slavery ended,” Gottlieb wrote of his life as a tenant. In America a settler could claim 160 acres and own it."],
+      "figures": ["mosel", "manifest"],
+      "view": [-73.6, 40.75, 260, 36],
+      "records": [
+        "*Mosel*, passenger list, New York, April 13, 1878, [nos. 235–238](https://archive.org/details/passengerlistsof0412unit/page/n199/mode/1up) and [239–245](https://archive.org/details/passengerlistsof0412unit/page/n200/mode/1up) · [Transcription](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/mosel-1878-04-13-passenger-manifest.md)",
+        "[*New York Herald*](https://archive.org/details/new-york-herald-1878-04-14/page/n13/mode/1up), April 14, 1878, p. 14, “Arrivals” · [Transcription](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/newspapers/new-york-herald-1878-04-14-mosel.md)",
+        "Gottlieb Isaak, [autobiography](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 1914, translated by Otto Wenzel · [Archived copy](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)"
+      ],
+      "links": [
+        ["The *Mosel* passenger lists", "/history/mosel#isaak-passengers"],
+        ["Gottlieb’s family in Dakota", "/history/gottlieb-isaak-1834#emigration-to-dakota"],
+        ["The novel: “The Crossing”", "/novel/chapter11-the-crossing"]
+      ]
+    },
+    {
+      "id": "yankton",
+      "person": "c152",
+      "place": "yankton",
+      "year": 1878,
+      "when": "April 1878",
+      "title": "Johann meets them at Yankton",
+      "next": "Out to the homestead",
+      "legs": ["newyork-chicago", "chicago-siouxcity", "siouxcity-yankton"],
+      "also": {"title": "West through Pittsburgh", "legs": ["newyork-chicago-south"]},
+      "text": "Johann picked the family up at [Yankton](/history/yankton-dakota-territory), at the end of the railroad, and gave them shelter. A train brought twenty-seven families from Bessarabia to Yankton on April 17. The local paper reported their arrival the next day without naming them. On April 23 Gottlieb and his daughter Regina filed their first papers for citizenship.",
+      "why": ["Why here", "Friends and relatives had settled to the north in Hutchinson County. Yankton stood at the end of the railroad and had the land office where they would file their claims."],
+      "figures": ["rush"],
+      "view": [-97.3, 42.95, 170, 42],
+      "records": [
+        "Gottlieb Isaak, [autobiography](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 1914, translated by Otto Wenzel · [Archived copy](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)",
+        "“Rush of Russians,” [*Daily Press and Dakotaian*](https://www.loc.gov/resource/sn84022144/1878-04-18/ed-1/?sp=4), April 18, 1878, p. 4 · [Transcription](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/newspapers/daily-press-and-dakotaian-1878-04-18-rush-of-russians.md)",
+        "[Hutchinson County first papers](https://sdgenweb.atwebpages.com/Hutchinson/misc_Hutchinson%20County%20South%20Dakota%20Naturalization%20First%20Papers%201876-1941.pdf#page=32), April 23, 1878 · [Transcription](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/hutchinson-county-naturalization-first-papers-1876-1941.md)"
+      ],
+      "links": [
+        ["Yankton in the 1870s", "/history/yankton-dakota-territory"],
+        ["Johann on the family tree", "/family-tree/#person/c132"]
+      ]
+    },
+    {
+      "id": "homestead",
+      "person": "c152",
+      "place": "milltown",
+      "year": 1880,
+      "when": "1878–1886",
+      "title": "Land of their own",
+      "next": "Go north with David",
+      "legs": ["yankton-milltown"],
+      "text": "Gottlieb and David claimed neighboring homesteads of 160 acres in what became Milltown Township. The children hired out and brought home their wages. Within four years the family had paid its debts in Russia. “With the labor of our hands we obtained a home and a barn,” Gottlieb wrote.",
+      "why": ["Why they left", "Land ran short again. The first half section had been hard to find, and by the time the younger sons wanted homesteads there was nothing left nearby. “Children, if you are going to leave, I too, do not wish to remain here,” Gottlieb told them, and he sold the farm."],
+      "figures": ["patent", "family"],
+      "view": [-97.8, 43.33, 48, 54],
+      "records": [
+        "Homestead patents of [Gottlieb](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D1657931066370212501) and [David Isaak](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D4989614267130798539), 1888 · [Patent register](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/federal-land-patents-isaak-schulz-1880-1913.md)",
+        "Gottlieb Isaak, [autobiography](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 1914, translated by Otto Wenzel · [Archived copy](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)",
+        "[1880 census, Armstrong County](https://archive.org/details/10thcensus0112unit/page/n738/mode/1up), p. 3 · [Transcription](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/1880-census-armstrong-county-ed-93.md)",
+        "[Research notes on the two homesteads](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/topics/isaak-homesteads-milltown-township.md)"
+      ],
+      "links": [
+        ["Gottlieb’s biography", "/history/gottlieb-isaak-1834"],
+        ["The novel: “Wide Open Spaces”", "/novel/chapter12-wide-open-spaces"]
+      ]
+    },
+    {
+      "id": "north",
+      "person": "c207",
+      "place": "hetzler",
+      "year": 1887,
+      "when": "1886–1887",
+      "title": "Father and son go north",
+      "next": "Settle in Eureka",
+      "legs": ["milltown-hetzler"],
+      "also": {"title": "Gottlieb’s way north by Hebron", "when": "1886", "legs": ["milltown-stpaul", "stpaul-hebron", "hebron-mercer"]},
+      "handoff": {"from": "c152", "to": "c207", "text": "David left Hutchinson County about 1886 with his wife, Hanna Hetzler, and their baby, Josephine."},
+      "text": "In 1886 Gottlieb and Louise went north. Gottlieb remembered going by way of Yankton and St. Paul, then on the Northern Pacific to Hebron. His obituary puts the family in ox wagons and the livestock and tools on the train. David and Hanna may have taken the train from Menno to Ipswich, as other families did. Eureka’s town history says they crossed the empty prairie where the town would soon stand and spent the winter with her parents five miles farther north. Their son Albert was born on June 13, 1887. That summer, the history says, they went on to a farm near Stanton.",
+      "why": ["Why north", "By then the open land lay to the north. The parents went where their sons could homestead, and David and Hanna stopped with her family on the road."],
+      "figures": ["david", "farmhouse"],
+      "view": [-99.7, 45.75, 290, 44],
+      "records": [
+        "“David Isaak,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 129 · [Transcription](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/david-isaak-1860-1917-biographical-sketch.md)",
+        "Gottlieb Isaak, [autobiography](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 1914, translated by Otto Wenzel · [Archived copy](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)",
+        "[South Dakota birth records](https://apps.sd.gov/PH14Over100BirthRec/index.aspx), Albert Isaak, McPherson County, June 13, 1887 · [Transcription](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/mcpherson-county-isaak-birth-index-1887-1915.md)",
+        "[Research notes on the conflicting accounts](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/people/david-isaak-1860.md#which-way-to-mercer-county)"
+      ],
+      "links": [
+        ["David on the family tree", "/family-tree/#person/c207"],
+        ["David’s biography", "/history/david-isaak-1860"],
+        ["The novel: “The Quiet Son”", "/novel/chapter13-the-quiet-son"]
+      ]
+    },
+    {
+      "id": "store",
+      "person": "c207",
+      "place": "eureka",
+      "year": 1892,
+      "when": "1887–1892",
+      "title": "The hardware store",
+      "next": "Albert’s turn",
+      "legs": ["hetzler-stanton", "stanton-eureka"],
+      "also": {"title": "Gottlieb and Louise come to Eureka", "when": "1892", "legs": ["mercer-eureka"]},
+      "text": "In the fall of 1889 David decided to try the new town of [Eureka](/history/eureka-south-dakota), which he had seen as open ground. He went into business with [Charles Mewing](/history/charles-mewing) in 1890, and two years later they built [a store at Main and Second](/history/mewing-isaak-hardware). Gottlieb and Louise moved to town the same year, and he became a partner.",
+      "why": ["Why they moved", "Farm work was too hard on David’s health. Eureka stood at the end of the railroad, and farmers hauled their wheat there from miles around and bought their supplies in town."],
+      "figures": ["store", "wheat"],
+      "view": [-99.62, 45.79, 40, 54],
+      "records": [
+        "“David Isaak,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 129 · [Transcription](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/david-isaak-1860-1917-biographical-sketch.md)",
+        "“Isaak’s Variety Store,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 271 · [Transcription](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/eureka-1887-1937.md#isaaks-variety-store)",
+        "Gottlieb Isaak, [autobiography](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 1914, translated by Otto Wenzel · [Archived copy](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)"
+      ],
+      "links": [
+        ["Walk to the store in the 3D town of 1893", "/eureka/#1893/store"],
+        ["Compare the store’s photograph with the town", "/eureka/#1893/photo/hardware"],
+        ["History of the store", "/history/mewing-isaak-hardware"],
+        ["The novel: “The Hardware Store”", "/novel/chapter15-the-hardware-store"]
+      ]
+    },
+    {
+      "id": "albert",
+      "person": "c210",
+      "place": "eureka",
+      "year": 1919,
+      "when": "1917–1919",
+      "title": "Albert comes home to the store",
+      "also": {"title": "Gottlieb’s last move to Tripp", "when": "About 1915", "legs": ["eureka-tripp"]},
+      "next": "Above the store",
+      "handoff": {"from": "c207", "to": "c210", "text": "David died on December 21, 1917, while Albert was in the army."},
+      "text": "Albert’s brother Edward ran the store alone until Albert came home from the war in 1919. On November 11 of that year Albert married [Eva Roesch](/history/eva-roesch-isaak-1900), who worked in a bank in Eureka. They moved into an apartment that he had built above the store.",
+      "why": ["Why he came back", "His father was dead. Allegra wrote that he returned to “the heavy responsibility of managing the store, and caring for his widowed mother and his sister.” Hanna stayed in Eureka for the rest of her life."],
+      "figures": ["band"],
+      "view": [-99.62, 45.779, 26, 55],
+      "records": [
+        "[Research notes on Albert and Eva](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/people/albert-isaak-1887.md)",
+        "“Isaak’s Variety Store,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 271 · [Transcription](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/eureka-1887-1937.md#isaaks-variety-store)",
+        "Allegra McBirney, [“Grandfather Isaak’s General Store”](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/grandfather-isaaks-general-store.md), family memoir"
+      ],
+      "links": [
+        ["Albert on the family tree", "/family-tree/#person/c210"],
+        ["Eureka in 1921 in 3D", "/eureka/#1921"],
+        ["The novel: “The Corporal”", "/novel/chapter18-the-corporal"]
+      ]
+    },
+    {
+      "id": "allegra",
+      "person": "c211",
+      "place": "eureka",
+      "year": 1930,
+      "when": "1927–1935",
+      "title": "Allegra, above the store",
+      "next": "See the whole journey",
+      "handoff": {"from": "c210", "to": "c211", "text": "Allegra, the younger daughter of Albert and Eva, was born in 1927."},
+      "text": "“I grew up in that apartment over the store,” Allegra wrote. A German woman who had come to town looked after her upstairs and taught her to sew, and Allegra taught the woman English. On Sundays the family drove out to dinner at the [Roesch farm](/history/roesch-family).",
+      "why": ["Where the journey ends", "Karl’s farm was granted by a tsar, Gottlieb’s fields were rented and his homestead was his own. David traded farming for a store. Allegra was the fourth generation of the family to live in Dakota. In 1935, the year she turned eight, her parents bought [a store in Cedar Falls, Iowa](/history/apparel-art), and the family left Eureka."],
+      "figures": ["allegra"],
+      "view": [-99.62145, 45.768, 16, 56],
+      "records": [
+        "Allegra McBirney, [“Grandfather Isaak’s General Store”](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/grandfather-isaaks-general-store.md), family memoir",
+        "Allegra McBirney, [“Grandma’s and Grandpa’s Sunday Events”](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/grandmas-and-grandpas-sunday-events.md), family memoir, 2002",
+        "[1930 census, Eureka](https://archive.org/details/15thcensus2227unit/page/n11/mode/1up), sheet 2B · [Transcription](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/1930-census-eureka-albert-isaak.md)",
+        "“Isaak’s Variety Store,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 271 · [Transcription](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/eureka-1887-1937.md#isaaks-variety-store)"
+      ],
+      "links": [
+        ["The store in the 3D town of 1921", "/eureka/#1921/store"],
+        ["Allegra on the family tree", "/family-tree/#person/c211"],
+        ["Allegra’s biography", "/history/allegra-mcbirney-1927"],
+        ["Eva’s biography", "/history/eva-roesch-isaak-1900"],
+        ["The novel: “The Children’s Hour”", "/novel/chapter19-the-childrens-hour"]
+      ]
+    }
+  ]
+}

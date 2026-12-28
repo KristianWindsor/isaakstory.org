@@ -42,7 +42,7 @@ Reinhardt taught Johannes Klein, a middle-aged blacksmith married to Gottlieb’
 
 Gottlieb and Louise Isaak celebrated the first golden wedding in Eureka on Saturday, December 17, 1904. The congregation arranged it, and Gottlieb recalled that the entire town took part.[^memoir] Regina walked into the church with her father, and Johannes Klein with his mother-in-law.[^english] Louise wore a golden wreath and Gottlieb a golden boutonniere, sent by their youngest son, Emanuel. Every seat was taken.
 
-After the service Reinhardt gave the couple a Bible from the congregation, in which Gottlieb’s autobiography was later found, and invited everyone to the city hall. About two hundred people sat down to supper, followed by music, games and dancing. He also collected $25 for the orphanage in Sioux Falls.[^german] The couple’s great-granddaughter Hilda Liedle was baptized the same day.[^hilda]
+After the service Reinhardt presented the couple with the congregation’s [gift of a Bible](isaak-family-bible.md) and invited everyone to the city hall. About two hundred people sat down to supper, followed by music, games and dancing. He also collected $25 for the orphanage in Sioux Falls.[^german] The couple’s great-granddaughter Hilda Liedle was baptized the same day.[^hilda]
 
 Louise died the following spring. Reinhardt preached at her funeral on May 3, 1905.[^louise]
 
@@ -72,7 +72,7 @@ The country congregations of Friedens and Neudorf joined Zion in 1947, and a par
 [^maps]: Sanborn maps of [1898](https://www.loc.gov/resource/g4184em.g082301898/?sp=2), [1904](https://www.loc.gov/resource/g4184em.g082301904/?sp=2) and [1913](https://www.loc.gov/resource/g4184em.g082301913/?sp=3), 201 Main. · [Archived copies](../../research/sources/dakota/eureka-sanborn-fire-insurance-maps-1893-1921.md)
 [^reinhardt]: Henry Reinhardt, “Reminiscences,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 249. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#reminiscences)
 [^klein]: “Johannes Klein,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 162. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#johannes-klein)
-[^memoir]: [Autobiography of Gottlieb Isaak](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 1914, translated by Otto Wenzel, 1977. · [Archived copy](../../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)
+[^memoir]: [Autobiography of Gottlieb Isaak](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 1914, translated by Otto Wenzel. · [Archived copy](../../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)
 [^english]: [“Mr. and Mrs. Gottlieb Isaak Married Fifty Years,”](https://www.loc.gov/resource/sn99062853/1904-12-23/ed-1/?sp=1) *Eureka Post*, December 23, 1904, p. 1.
 [^german]: [“Die erste goldene Hochzeit in Eureka”](https://www.loc.gov/resource/sn99062854/1904-12-21/ed-1/?sp=5&r=0.284,0.116,0.234,0.153,0) (“The First Golden Wedding in Eureka”), *Die Eureka Post*, December 21, 1904, p. 5. · [English translation](../../research/sources/dakota/gottlieb-isaak-golden-wedding-1904.md)
 [^hilda]: [Index of Eureka Lutheran births](https://odessa3.org/collections/churches/link/eurekab.txt), no. 1021, Hilda Ottilie Liedle. Her mother, Paulina Isaak, was a daughter of Gottlieb’s son Jacob.

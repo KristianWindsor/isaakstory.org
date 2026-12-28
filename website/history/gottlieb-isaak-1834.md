@@ -3,7 +3,6 @@ tree: c152
 eureka: gottlieb
 novel: give-us-this-day; a-wolf-in-the-hollow; the-same-stars; the-locked-wells; it-has-been-decided; the-crossing; wide-open-spaces; the-quiet-son; in-this-place-we-do-not-want-to-die; the-hardware-store; the-golden-wedding; the-beloved-journeys
 facts:
-  Died: January 20, 1921 · Tripp, South Dakota
   Spouse: "[Louise Schulz](louise-schulz-isaak-1838.md)"
   Children: 12
   Occupation: Farmer, hardware merchant
@@ -11,7 +10,7 @@ facts:
 ---
 # Gottlieb Isaak
 
-Gottlieb Isaak (1834–1921) was a Black Sea German farmer and merchant who emigrated from Bessarabia to Dakota Territory in 1878. He homesteaded near Parkston, South Dakota, farmed in Mercer County, North Dakota, and became a partner in his son [David](david-isaak-1860.md)’s hardware store in [Eureka, South Dakota](eureka-south-dakota.md). His autobiography, written in 1914, describes the family’s life in Russia and their first years in America.
+Gottlieb Isaak (1834–1921) was a Black Sea German farmer and merchant who emigrated from Bessarabia to Dakota Territory in 1878. He homesteaded near Parkston, South Dakota, farmed in Mercer County, North Dakota, and became a partner in his son [David](david-isaak-1860.md)’s hardware store in [Eureka, South Dakota](eureka-south-dakota.md). His [autobiography](gottlieb-isaak-autobiography.md), written in 1914, describes the family’s life in Russia and their first years in America.
 
 ![Studio portrait of an older couple seated, the man with a short beard and a dark suit, with a boy and a young woman standing behind them](../img/photos/1890-gottlieb-louise-isaak-family.jpg)
 
@@ -19,27 +18,29 @@ Gottlieb Isaak (1834–1921) was a Black Sea German farmer and merchant who emig
 
 ## Early life
 
-Gottlieb was born on October 24, 1834, in [Kulm](kulm-bessarabia.md), a German colony in Bessarabia. It was then part of the Russian Empire and is now Pidhirne, Ukraine. His parents were [Karl Isaak](karl-isaak-1796.md) and [Louise Struempske](louise-struempske-1799.md).[^birth] He married [Louise Schulz](louise-schulz-isaak-1838.md) on either November 26[^marriage] or December 17, 1854.[^memoir] They had twelve children, two of whom died in Russia.[^obituary]
+Gottlieb was born on October 24, 1834, in [Kulm](kulm-bessarabia.md), a German colony in Bessarabia. It was then part of the Russian Empire and is now Pidhirne, Ukraine. His parents were [Karl Isaak](karl-isaak-1796.md) and [Louise Struempske](louise-struempske-1799.md).[^birth] He married [Louise Schulz](louise-schulz-isaak-1838.md) in 1854. The parish index gives November 26,[^marriage] while Gottlieb remembered December 17.[^memoir] They had twelve children, two of whom died in Russia.[^obituary]
 
 Land was scarce in Kulm. About 1861 the couple moved to [Sofiental](sofiental-bessarabia.md), a village of tenant farmers near [Akkerman](akkerman-bessarabia.md), where they rented land.[^sofiental] He remembered the soil as light and sandy. The harvests were often poor, and they regularly sold horses and cattle to pay the rent.[^memoir]
 
 ## Rent dispute
 
-In 1873 the crop failed completely, leaving the village without food, feed or seed. Gottlieb was the village head, so it fell to him to answer for the rent. The tenants’ contract allowed them to postpone payment after a crop failure. Instead, the contract was sold, and in the [dispute that followed](sofiental-rent-dispute-1873.md) they were given thirty days to agree to pay or be cleared out by fall.
+When the harvest failed in 1873, Gottlieb represented the village in a [dispute over the rent](sofiental-rent-dispute-1873.md). As village head, he went to court in Akkerman to argue that the lease let the tenants defer payment. He recalled that the court ordered them to pay or leave. The tenants paid with borrowed money. His own debts that year came to 330 rubles.[^memoir]
 
-Summoned to court in Akkerman, Gottlieb had the contract read aloud, stopped the reader at the clause on crop failures and asked what the contract was for. “So you will know how to behave yourselves,” he was told, “and that settles the matters.” What he thought he “did not dare to say,” for fear of being sent to prison. He had to borrow the money from the whole community. His own debts from that year came to 330 rubles.
-
-The hearing made him want to emigrate. So did the tsar’s army, which was “taking one young man after another into war.”[^memoir]
+Gottlieb traced his desire to emigrate to the hearing. He also wrote that the tsar was “taking one young man after another into war.”[^memoir]
 
 ## Emigration to Dakota
 
-“In the year of 1878 this slavery ended,” Gottlieb wrote of his life as a tenant.[^memoir] He, Louise and nine of their children arrived in New York on the steamship *Mosel* on April 13.[^mosel] His younger brother Johann, who had emigrated two years earlier,[^johann] met them in Yankton, Dakota Territory, and gave them shelter. The family had no money, so Gottlieb and the children hired themselves out for wages. In a patch of newly broken ground they raised cucumbers, pumpkins and watermelons “the likes of which we never again had.” A favorable exchange rate helped him repay his Russian debts with interest, and within four years the family owed nothing. They had a house and a barn of their own.[^memoir]
+“In the year of 1878 this slavery ended,” Gottlieb wrote of his life as a tenant.[^memoir] He, Louise and nine of their children arrived in New York on April 13 aboard the [*Mosel*](mosel.md#isaak-passengers).[^mosel] His younger brother [Johann](johann-isaak-1842.md), who had emigrated two years earlier,[^johann] met them in [Yankton, Dakota Territory](yankton-dakota-territory.md), and gave them shelter.[^memoir] On April 23, ten days after landing, Gottlieb and his daughter Regina filed papers in Hutchinson County declaring their intention to become American citizens.[^county]
 
-They settled in Milltown Township, near what became Parkston. Their youngest child, Emanuel, was born there in May 1880.[^census-1880] Gottlieb and David claimed neighboring homesteads of 160 acres each and received the patents in 1888.[^patents]
+Gottlieb recalled that the family had no money. He and the children hired themselves out for wages. In a patch of newly broken ground they raised cucumbers, pumpkins and watermelons “the likes of which we never again had.” A favorable exchange rate helped him repay his Russian debts with interest, and within four years the family owed nothing. They had a house and a barn of their own.[^memoir]
+
+They settled in Milltown Township, near what became Parkston. Their youngest child, Emanuel, was born there in May 1880.[^census-1880] Gottlieb’s younger brother [August](august-isaak-1839.md) and his wife Louisa farmed next door. [August Isaak Sr.](august-isaak-1833.md) and Christine Ziegler lived about twelve miles west.[^neighbors] Gottlieb and David claimed neighboring homesteads of 160 acres each and received the patents in 1888.[^patents]
 
 ## Mercer County
 
-When the younger sons were ready to homestead, no land was left nearby. Gottlieb sold the farm and moved north with them in either 1885[^obituary] or 1886.[^memoir] They traveled by way of St. Paul on the Northern Pacific Railroad to Hebron, in present-day North Dakota. He and Louise took one look at the hills and agreed: “In this place we do not want to die.” They built a sod house and planted fifty acres, but drought ruined the crop.
+When the younger sons were ready to homestead, no land was left nearby. Gottlieb sold the farm and moved north with them in 1886.[^move-north] He remembered going south to Yankton, then to St. Paul and on the Northern Pacific Railroad to Hebron, in present-day North Dakota.[^memoir] His obituary dates the move to the spring of 1885 and says the family went overland in ox wagons while the livestock and farm implements went by rail through Minneapolis.[^obituary]
+
+At Hebron he and Louise took one look at the hills and agreed, “In this place we do not want to die.” They built a sod house and planted fifty acres, but drought ruined the crop.[^memoir] A Mercer County history places Gottlieb among a party of eight wagons leaving the camp north of Hebron for Stanton in 1886. A shorter list attributed to H. C. Loy names only Solomon among the Isaaks.[^wagons]
 
 His son Solomon and son-in-law Johannes Klein found better land sixty miles away in Mercer County, near the Knife and Missouri rivers, and the family settled there that fall. Gottlieb bought his land from a company, while his children claimed homesteads. So many visitors came that first fall that every meal had to be served twice, and the guests slept on hay spread over the floor.
 
@@ -55,13 +56,13 @@ The store [couldn’t support so many partners](mewing-isaak-hardware.md#the-par
 
 *“The first golden wedding in Eureka. Mr. and Mrs. Gottlieb Isaak celebrated their golden wedding on Saturday evening in the family circle and in the presence of many relatives, acquaintances and friends.” _Die Eureka Post_, December 21, 1904. [Library of Congress](https://www.loc.gov/resource/sn99062854/1904-12-21/ed-1/?sp=5).*
 
-In retirement the couple lived on the rent from the larger of their two houses, with help from their sons-in-law.[^memoir] On December 17, 1904, the congregation held [their golden wedding](zion-lutheran-church-eureka.md#the-golden-wedding) at Zion Lutheran Church and gave them a Bible. About two hundred guests went on to supper, music and dancing at the city hall.[^wedding]
+In retirement the couple lived on the rent from the larger of their two houses, with help from the Sailers and the Bruntsches.[^memoir] On December 17, 1904, the congregation held [their golden wedding](zion-lutheran-church-eureka.md#the-golden-wedding) at Zion Lutheran Church and gave them a [Bible](isaak-family-bible.md). About two hundred guests went on to supper, music and dancing at the city hall.[^wedding]
 
 ## Later life
 
 Louise died on May 1, 1905.[^louise] Gottlieb sold both houses that year.[^deeds] “Every one of the children wanted me to live with them,” he wrote, and for eight years he moved from one to another. He suffered from severe rheumatism. On the night of November 13, 1913, he sat in a rocking chair and prayed for relief, went back to bed and woke without pain.[^memoir]
 
-From about 1915 he lived with his daughter Magdalena Sailer in Tripp, South Dakota. He had a stroke on January 12, 1921, and died on January 20, aged 86. He was buried in Eureka, in [Zion Lutheran Cemetery](zion-lutheran-cemetery-eureka.md).[^grave] Six of his children survived him.[^obituary]
+From about 1915 he lived with his daughter [Magdalena Sailer](magdalena-isaak-sailer-1869.md) in Tripp, South Dakota. He had a stroke on January 12, 1921, and died on January 20, aged 86. He was buried in Eureka, in [Zion Lutheran Cemetery](zion-lutheran-cemetery-eureka.md).[^grave] Six of his children survived him.[^obituary]
 
 ## Family
 
@@ -75,30 +76,37 @@ Two of the twelve children, both boys, died in Russia.[^obituary] Simon was thir
 | Daniel | Born May 11, 1862. Homesteaded in Mercer County |
 | Solomon | 1865–1941. Farmed in Mercer County, then dealt in grain in Eureka |
 | Wilhelmine | Born about 1866, died January 9, 1899. Married Samuel Sprecher |
-| Magdalena | Born February 9, 1869. Married Adam Sailer, a partner in the store |
+| [Magdalena](magdalena-isaak-sailer-1869.md) | February 9, 1869 – June 23, 1940. Married [Adam Sailer](adam-sailer-1864.md), a partner in the store.[^magdalena] |
 | Emilie | Born 1872, died June 23, 1914. Married Friedrich Netzer |
-| Antonia | Born May 17, 1876. Married Otto Bruntsch, a Lutheran pastor |
+| [Antonia](/family-tree/#person/c161) | May 17, 1876 – September 20, 1958. Married [Otto Bruntsch](otto-bruntsch-1874.md), a Lutheran pastor.[^antonia] |
 | Emanuel | May 8, 1880 – April 3, 1949. Taught in church schools in Wisconsin and Iowa |
 
 When Gottlieb died he had 54 living grandchildren and 45 great-grandchildren.[^obituary]
 
 ## Autobiography
 
-Gottlieb wrote his autobiography in German in March 1914. It ends with his prayer in the rocking chair. Magdalena found the manuscript in the golden wedding Bible, and in 1933 her brother-in-law, Pastor Otto Bruntsch, typed a copy for the surviving children. Otto Wenzel [translated it into English](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm) in 1977, paraphrasing some passages to make the meaning clearer.[^memoir]
+Gottlieb dated his [autobiography](gottlieb-isaak-autobiography.md) March 17, 1914, in Eureka. He wrote it in German and dedicated it to his marriage to Louise. Magdalena found the manuscript in her parents’ golden wedding Bible.[^memoir] The American Historical Society of Germans from Russia published excerpts of Otto Wenzel’s English translation in 1977.[^issue]
 
-It isn’t the only memoir by a Gottlieb Isaak from Kulm. Another man of that name (1860–1947), the son of Christian and Wilhelmine Isaak, came to Dakota in 1886 and left an account that was published in 1999.[^younger] A third, Gottlieb Isaak of Dodge (1883–1961), served in the North Dakota legislature.[^legislator]
+It isn’t the only memoir by a Gottlieb Isaak from Kulm. Another man of that name (1860–1947), the son of Christian and Wilhelmine Isaak, came to Dakota in 1886 and left an account that was published in 1999.[^younger] A third, [Gottlieb Isaak of Dodge](/family-tree/#person/c410) (1883–1961), was a grandson of August Sr. Like his uncle [August Jr.](august-isaak-1870.md#public-office), he represented District 48 in the North Dakota legislature.[^legislator][^district]
 
 ## References
 
 [^birth]: Indexes of [Bessarabian births, 1830–39](https://www.odessa3.org/collections/stpete/bess/link/bes183xb.txt), Odessa Digital Library, and [Kulm births, 1824–43](https://www.blackseagr.org/pdfs/st-petes/kulm-births-1824-1843.pdf), Black Sea German Research, “Isaak, Gottlieb,” October 24, 1834. · [Parish records](../../research/sources/bessarabia/kulm-parish-records-1824-1885.md)
 [^marriage]: Indexes of [Bessarabian marriages, 1850–59](https://www.odessa3.org/collections/stpete/bess/link/bess185m.txt), Odessa Digital Library, and [Tarutino marriages](https://blackseagr.org/pdfs/st-petes/tarutino-marr-185x.pdf#page=10), Black Sea German Research, “Isaak, Gottlieb,” p. 591, no. 80. · [Research notes](../../research/dossiers/people/gottlieb-isaak-1834.md#when-did-they-marry)
-[^memoir]: [Autobiography of Gottlieb Isaak](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 1914, translated by Otto Wenzel, 1977. · [Archived copy](../../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)
+[^antonia]: [Sofiental birth index](https://www.blackseagr.org/pdfs/st-petes/sofiental-births-187x.pdf#page=2), no. 8, p. 847, and Germans from Russia Heritage Society, [obituary index](https://www.grhs.org/Documents/Uploads/obit_b_1_may_2024.pdf#page=1252), Antonia (Isaak) Bruntsch. · [Parish records](../../research/sources/bessarabia/sofiental-births-deaths-1862-1885.md#births) · [Research notes](../../research/dossiers/people/gottlieb-isaak-1834.md#how-many-children)
+[^magdalena]: [Death certificate of Magdalina Sailer](https://axaemarchives.utah.gov/indexes/data/81448/2260354/2260354_0000611.jpg), Utah State Archives, 1940, file 1001, and [Sofiental birth index](https://www.blackseagr.org/pdfs/st-petes/sofiental-births-1868-1869.pdf), no. 2, p. 637. · [Transcription](../../research/sources/dakota/magdalina-sailer-1940-death-certificate.md) · [Research notes](../../research/dossiers/people/magdalena-isaak-sailer-1869.md#from-sofiental-to-mannhaven)
+[^issue]: American Historical Society of Germans from Russia, [*Work Paper* 25](https://ahsgr.org/product/work-paper-25-winter-1977/), Winter 1977.
+[^memoir]: [Autobiography of Gottlieb Isaak](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 1914, translated by Otto Wenzel. · [Archived copy](../../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)
 [^obituary]: [Obituary of Gottlieb Isaak](../../research/sources/dakota/gottlieb-isaak-1834-1921-obituary.md), *Tripp Ledger*, January 27, 1921.
+[^move-north]: [“Autobiography of Solomon Isaak,”](https://ndgenweb.com/mercer/Biographies/IsaakSolomon.htm) second account, opening paragraph. [“Gestorben,”](https://www.loc.gov/resource/sn99062854/1905-05-03/ed-1/?sp=4) *Die Eureka Post*, May 3, 1905, p. 4. · [English translation](../../research/sources/dakota/louise-schulz-isaak-1838-1905-obituary.md) · [Research notes](../../research/dossiers/people/gottlieb-isaak-1834.md#when-did-they-head-north)
+[^wagons]: C. B. Heinemeyer, [*Historical Data of Mercer County, North Dakota*](https://digitalhorizonsonline.org/digital/api/collection/ndsl-books/id/123879/download#page=40), 1932, pp. 37 and 39. [*The History of Stanton, North Dakota to 1982*](https://digitalhorizonsonline.org/digital/api/collection/ndsl-books/id/150013/download#page=11), p. 11. · [Research notes](../../research/dossiers/people/gottlieb-isaak-1834.md#the-wagons-leaving-hebron)
 [^grave]: [Obituary of Gottlieb Isaak](../../research/sources/dakota/gottlieb-isaak-1834-1921-obituary.md), *Tripp Ledger*, January 27, 1921, last paragraph. · [Research notes](../../research/dossiers/places/zion-lutheran-cemetery-eureka.md#the-isaaks-and-their-relatives)
 [^sofiental]: Their son David was born in Kulm in April 1860 and their son Daniel in Sofiental in May 1862. Index of [Bessarabian births, 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt), Odessa Digital Library. · Parish records: [Kulm](../../research/sources/bessarabia/kulm-parish-records-1824-1885.md), [Sofiental](../../research/sources/bessarabia/sofiental-births-deaths-1862-1885.md)
 [^mosel]: Passenger list of the *Mosel*, New York, April 13, 1878, [nos. 235–238](https://archive.org/details/passengerlistsof0412unit/page/n199/mode/1up) and [239–245](https://archive.org/details/passengerlistsof0412unit/page/n200/mode/1up). · [Transcription](../../research/sources/dakota/mosel-1878-04-13-passenger-manifest.md)
+[^county]: [Hutchinson County index of declarations of intention](https://sdgenweb.atwebpages.com/Hutchinson/misc_Hutchinson%20County%20South%20Dakota%20Naturalization%20First%20Papers%201876-1941.pdf#page=32), location 345, p. 6, Gottlieb and Regina Isaak, April 23, 1878. · [Transcription](../../research/sources/dakota/hutchinson-county-naturalization-first-papers-1876-1941.md)
 [^johann]: Passenger list of the *Mosel*, New York, May 1, 1876, [no. 194](https://archive.org/details/passengerlistsof0403unit/page/n8/mode/1up). · [Transcription](../../research/sources/dakota/mosel-1876-05-01-passenger-manifest.md)
 [^census-1880]: [1880 census, Armstrong County, Dakota Territory](https://archive.org/details/10thcensus0112unit/page/n738/mode/1up), page 3, dwelling 22. · [Transcription](../../research/sources/dakota/1880-census-armstrong-county-ed-93.md#page-no-3)
+[^neighbors]: 1880 census, Armstrong County, district 93, [p. 3](https://archive.org/details/10thcensus0112unit/page/n738/mode/1up), dwellings 21–22, and [p. 27](https://archive.org/details/10thcensus0112unit/page/n763/mode/1up), dwelling 198. · [Transcription](../../research/sources/dakota/1880-census-armstrong-county-ed-93.md#page-no-27) · [Research notes](../../research/dossiers/people/august-isaak-1833.md#the-relationship-to-gottlieb)
 [^patents]: Homestead certificates [4056](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D1657931066370212501) (Gottlieb) and [4231](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D4989614267130798539) (David), Bureau of Land Management, section 33, T99N R59W. · [Patent register](../../research/sources/dakota/federal-land-patents-isaak-schulz-1880-1913.md)
 [^census-1900]: The [1900 census](https://archive.org/details/12thcensusofpopu1552unit/page/n89/mode/1up), Eureka, ward 3, sheet 5A, dwelling 88, still lists him as a hardware merchant. [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 271, has him leaving in 1898. · Transcription: [town history](../../research/sources/dakota/eureka-1887-1937.md#isaaks-variety-store)
 [^deeds]: McPherson County deeds, [book 25, p. 43](../../research/sources/dakota/img/mcpherson-county-isaak-deeds-1891-1942/book-25-p43.png) (1905) and [book 45, p. 103](../../research/sources/dakota/img/mcpherson-county-isaak-deeds-1891-1942/book-45-p103.png) (1920). For the other house, *Die Eureka Post*, [May 10, 1905](https://www.loc.gov/resource/sn99062854/1905-05-10/ed-1/?sp=5), p. 5. · [Summaries](../../research/sources/dakota/mcpherson-county-isaak-deeds-1891-1942.md) · [Transcription](../../research/sources/dakota/newspapers/die-eureka-post-1905-05-10.md)
@@ -106,5 +114,6 @@ It isn’t the only memoir by a Gottlieb Isaak from Kulm. Another man of that na
 [^simon]: Index of [Bessarabian deaths, 1850–59](https://www.odessa3.org/collections/stpete/bess/link/bes185xd.txt), Odessa Digital Library, “Isaak, Simon,” Kulm, August 24, 1858. · [Parish records](../../research/sources/bessarabia/kulm-parish-records-1824-1885.md#deaths)
 [^children]: Indexes of Bessarabian births, [1850–59](https://www.odessa3.org/collections/stpete/bess/link/bes185xb.txt), [1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt) and [1870–79](https://www.odessa3.org/collections/stpete/bess/link/bes187xb.txt), and of [Eureka Lutheran deaths](https://odessa3.org/collections/churches/link/eurekad.txt), nos. 153 and 339, Odessa Digital Library, and the [family tree of 1952](../../research/sources/dakota/isaak-family-tree-1952.md#gottlieb-and-louise-schulz). · [Research notes](../../research/dossiers/people/gottlieb-isaak-1834.md#how-many-children)
 [^younger]: “From Bessarabia to Northern Dakota,” in Everett C. Albers and D. Jerome Tweton, eds., *The Way It Was: The North Dakota Frontier Experience*, book 4 (1999), pp. 33–40. For his parents, see the index of [Bessarabian births, 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt), Odessa Digital Library, “Isaak, Gottlieb,” June 22, 1860.
+[^district]: [*Dakota Lawmakers*](https://ndlegis.gov/sites/default/files/resource/library/dakota-lawmakers.pdf#page=40), p. 40, August and Gottlieb Isaak, and [North Dakota House roster, 1917](https://www.ndlegis.gov/assembly/15-1917/regular/journals/1917-house-journal.pdf#page=8), District 48.
 [^legislator]: *North Dakota Blue Book*, 1942, [p. 45](https://digitalhorizonsonline.org/digital/api/collection/ndbb/id/20724/download#page=49), and [Gottlieb Isaak, born 1883](https://ndgenweb.com/mercer/Isaak/GottliebIsaak1883history.htm), NDGenWeb. · [Research notes](../../research/dossiers/people/gottlieb-isaak-1834.md#others-with-this-name)
 [^louise]: [“Gestorben,”](https://www.loc.gov/resource/sn99062854/1905-05-03/ed-1/?sp=4&st=image&r=0.445,0.111,0.254,0.166,0) obituary of Louise Isaak, *Die Eureka Post*, May 3, 1905, p. 4. · [English translation](../../research/sources/dakota/louise-schulz-isaak-1838-1905-obituary.md)

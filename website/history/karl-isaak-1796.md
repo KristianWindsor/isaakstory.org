@@ -3,19 +3,18 @@ tree: c117
 aliases: Karl Isak
 novel: the-year-of-the-locust; frozen-ghosts; the-tsars-manifesto; kolonne; the-capping; give-us-this-day; the-same-stars
 facts:
-  Born: August 12, 1796 · Brandenburg or Pabianice, Poland
   Spouse: "[Louise Struempske](louise-struempske-1799.md)"
-  Children: Probably 13
+  Children: 13
   Occupation: Farmer
   Family: Great-great-grandfather of Allegra McBirney
 ---
 # Karl Isaak
 
-Karl Isaak (1796–1853) was a German farmer who emigrated from Poland to Bessarabia and became one of the first landholders of the colony of Kulm. He and his wife, [Louise Struempske](louise-struempske-1799.md), probably had thirteen children. Four of their sons, including [Gottlieb Isaak](gottlieb-isaak-1834.md), later emigrated to America.
+Karl Isaak (1796–1853) was a German farmer who emigrated from Poland to Bessarabia and became one of the first landholders of the colony of Kulm. He married [Louise Struempske](louise-struempske-1799.md) in 1816. Four of their sons, including [Gottlieb Isaak](gottlieb-isaak-1834.md), later emigrated to America.
 
 ## Early life
 
-Karl was born on August 12, 1796, in either Brandenburg[^book] or [Pabianice](pabianice.md), a small town near Łódź.[^death] Pabianice had been in Poland until 1793 and was then [ruled by Prussia](/borders/#1796/pabianice). He was the son of either [Andreas Isaak](andreas-isaak-1751.md)[^flegel] or Johann Michel Isaak.[^chart] He was confirmed in the Lutheran church in 1810.[^book] Pabianice had no Lutheran parish until 1818. In most German villages of the region the schoolmaster, or cantor, led the services, and a pastor seldom came.[^worship]
+Karl was born on August 12, 1796, in either Brandenburg[^book] or [Pabianice](pabianice.md), a small town near Łódź.[^death] Pabianice had been in Poland until 1793 and was then [ruled by Prussia](/borders/#1796/pabianice). Family histories disagree about his father. Arthur Flegel names [Andreas Isaak](andreas-isaak-1751.md),[^flegel] while [Richard A. Isaak’s family tree](richard-isaak-1894.md#the-isaak-family-tree) of 1952 names Johann Michel Isaak.[^chart] Karl was confirmed in the Lutheran church in 1810.[^book] Pabianice had no Lutheran parish until 1818. In most German villages of the region the schoolmaster, or cantor, led the services, and a pastor seldom came.[^worship]
 
 Karl grew up in the area of Pabianice during the Napoleonic Wars.[^treichel] He was ten when French troops ended Prussian rule and the region became part of the Duchy of Warsaw. In April 1812, when he was fifteen, a Saxon division marched through Pabianice on its way to join Napoleon’s invasion of Russia. The retreating corps came back by the same road the next February.[^saxon] Army requisitions took many colonists’ draft animals and wagons.[^wozniak]
 
@@ -46,12 +45,12 @@ Johann Leischner farmed no. 92 and Gottfried Graumann no. 94.[^farms] Both were 
 | [Gottlieb](gottlieb-isaak-1834.md) | October 24, 1834 | Emigrated in 1878, died at Tripp, South Dakota, in 1921 |
 | Justine | January 30, 1837 | Died March 16, 1837 |
 | Louise | June 9, 1838 | Died July 4, 1838 |
-| August | August 20, 1839 | Died at American Falls, Idaho, in 1922 |
-| Johann | April 17, 1842 | Emigrated in 1876, died at Parkston, South Dakota, in 1926 |
+| [August](august-isaak-1839.md) | August 20, 1839 | Farmed next to Gottlieb in [Milltown Township](gottlieb-isaak-1834.md#emigration-to-dakota).[^milltown] Died at American Falls, Idaho, on October 23, 1922.[^august] |
+| [Johann](johann-isaak-1842.md) | April 17, 1842 | Emigrated in 1876, died at Parkston, South Dakota, in 1926 |
 | Daniel | October 24, 1844 | Married Anna Maria Schuler in 1865 |
 | Martin | August 9, 1847 | Settled at Anamoose, North Dakota |
 
-The births and early deaths are in the Kulm church records[^births][^martin] and the marriages in those of Tarutino.[^marriages] August’s death is recorded in Idaho,[^august] and Johann’s was reported in Parkston.[^johann] Gottfried’s birth comes from the family’s page in the church book[^book] and Karolina’s from the census of 1835.[^karolina] The 1952 family tree adds a son Friedrich.[^chart]
+The births and early deaths are in the Kulm church records[^births][^martin] and the marriages in those of Tarutino.[^marriages] August’s death is recorded in Idaho,[^august] and Johann’s was reported in Parkston.[^johann] Gottfried’s birth comes from the family’s page in the church book[^book] and Karolina’s from the census of 1835.[^karolina] The birth index lists Karl Ludwig under Jeske, with Anna Elisabeth Stremizki as his mother. The death index records him as Karl Ludwig Isaak, aged three.[^births] The 1952 tree names another possible son, Friedrich.[^chart]
 
 ## Death
 
@@ -78,9 +77,10 @@ Land in Kulm grew scarce for the next generation. Gottlieb moved to the tenant v
 [^births]: Black Sea German Research, indexes of births in Kulm, [1824–43](https://www.blackseagr.org/pdfs/st-petes/kulm-births-1824-1843.pdf) and [other years](https://www.blackseagr.org/pdfs/st-petes/kulm-births-misc.pdf), and of deaths, [1830s](https://www.blackseagr.org/pdfs/st-petes/kulm-deaths-183x.pdf) and [other years](https://www.blackseagr.org/pdfs/st-petes/Kulm-deaths-misc.pdf). · [Parish records](../../research/sources/bessarabia/kulm-parish-records-1824-1885.md) · [Research notes](../../research/dossiers/people/karl-isaak-1796.md#children-and-namesakes)
 [^martin]: Index of [Kulm births, 1840s](https://www.blackseagr.org/pdfs/st-petes/kulm-births-184x.pdf#page=5), Black Sea German Research, p. 5, and [Martin Isaak](https://www.wikitree.com/wiki/Isaak-249) on WikiTree. · [Research notes](../../research/dossiers/people/karl-isaak-1796.md#martin-in-dakota)
 [^marriages]: Indexes of [Tarutino marriages, 1841–1900](https://blackseagr.org/pdfs/drefs/tarutino%20marriages%201841-1900.pdf#page=25), Black Sea German Research, p. 25, and [Bessarabian marriages, 1850–59](https://www.odessa3.org/collections/stpete/bess/link/bess185m.txt), Odessa Digital Library. · [Research notes](../../research/dossiers/people/karl-isaak-1796.md#children-and-namesakes)
-[^august]: Idaho [death record of August Isaak](https://www.familysearch.org/ark:/61903/1:1:FLBZ-JY9), October 23, 1922, FamilySearch.
+[^milltown]: [1880 census, Armstrong County, district 93](https://archive.org/details/10thcensus0112unit/page/n738/mode/1up), p. 3, dwellings 21 and 22. · [Transcription](../../research/sources/dakota/1880-census-armstrong-county-ed-93.md#page-no-3)
+[^august]: Idaho death index, [August Isaak](https://archives.byui.edu/family-history/deaths/14910/detail), October 23, 1922, certificate 040142. [FamilySearch](https://www.familysearch.org/ark:/61903/1:1:FLBZ-JY9).
 [^johann]: [Obituary of John Isaak](https://parkstonsd.historyarchives.online/viewer?fn=parkston_advance_usa_south_dakota_parkston_19260429_english_1&df=1&dt=5&cid=3064), *Parkston Advance*, April 29, 1926, p. 3. · [Transcription](../../research/sources/dakota/newspapers/parkston-advance-1926-04-29.md)
 [^karolina]: *Kulm, Bessarabia 1835 Census* (Germans from Russia Heritage Society, 2002), family 136, as cited on [WikiTree](https://www.wikitree.com/wiki/Isaak-174).
 [^wahl]: Dale Wahl, [index to the Bessarabian family books](https://www.odessa3.org/collections/bess/bessind/link/bipart1.txt), Kulm, 1861–80, house 93.
 [^widow]: Indexes of [Bessarabian deaths, 1880–89](https://www.odessa3.org/collections/stpete/bess/link/bes188xd.txt), Odessa Digital Library, and [Kulm deaths, 1880s](https://www.blackseagr.org/pdfs/st-petes/kulm-deaths-188x.pdf), Black Sea German Research, “Isaak, Anna Elisabeth,” June 12, 1882. · [Parish records](../../research/sources/bessarabia/kulm-parish-records-1824-1885.md#deaths)
-[^memoir]: [Autobiography of Gottlieb Isaak](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 1914, translated by Otto Wenzel, 1977. · [Archived copy](../../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)
+[^memoir]: [Autobiography of Gottlieb Isaak](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 1914, translated by Otto Wenzel. · [Archived copy](../../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)

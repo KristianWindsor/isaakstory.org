@@ -469,6 +469,8 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         ctx.clearRect(0,0,width,height);
         visible=[];
         const local=scope && !route && branchDepth(scope,lens);
+        const focused=labels.contains(document.activeElement) && tree.byId.get(document.activeElement.dataset.person);
+        const held=new Set([pressed,hover,focused,pointed].filter(Boolean));
         for (const p of tree.people) {
             const faded=p.screen?.label || 0;
             const s=p.screen=lens.project(p.pos);
@@ -483,11 +485,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
             const zone=role || compared ? nearby(lens,p.pos) : local ? local(p) : exposure(tree,p,lens);
             s.label=zone.label;
             if (route?.detail && !route.detail.has(p)) s.label*=0.45;
-            // No exceptions for a search result, hovered label, or direct
-            // ancestor. Only these visible points can participate in picking.
-            // A named pin yields once its whole marker is covered, so a leaf
-            // brushing past the center doesn't make the name blink.
-            const open=zone.pin && (sight.visible(lens,p.pos,view,p) || (names.up(p) && sight.around(lens,p,view)));
+            const open=zone.pin && sight.pin(lens,p,view,names.up(p) || held.has(p));
             // Show a pin behind its own wood with a dashed ring.
             s.behind=!open;
             if (!zone.pin || !(open || role || compared)) continue;
@@ -501,7 +499,8 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         }
         tiers(lens,view);
         if (!visible.includes(hover)) hover=null;
-        if (!visible.includes(pressed)) pressed=null;
+        // A drag keeps its subject through an obstruction. A tap must still hit a visible pin.
+        if ((tap || !pointers.size) && !visible.includes(pressed)) pressed=null;
         ctx.lineCap='round';
         const litPoints=new Set();
         for (const b of tree.branches) {
@@ -513,10 +512,8 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         detailed=lens.power>=(detailed ? 1.38 : 1.5);
         unblocked=p=>sight.around(lens,p,view)>=3;
         // Never move a name out from under the pointer, a finger or the keyboard.
-        const focused=labels.contains(document.activeElement) && tree.byId.get(document.activeElement.dataset.person);
-        const {list,busy,wait}=names.arrange(visible,view,{now,still:reduceMotion.matches,
+        const {list,busy,wait}=names.arrange(visible,view,{now,held,still:reduceMotion.matches,
             limit:(mobile ? 9 : 15)*Math.min(1.7,scope ? Math.max(1,lens.power/1.65) : lens.power),
-            held:new Set([pressed,hover,focused,pointed].filter(Boolean)),
             stage:[selected,kin,route,scope,lastGeneration,detailed,picks,view.right,view.top,view.bottom,width,height]});
         labelBoxes=list.filter(box=>box.up);
         if (focused && !names.up(focused)) element.focus({preventScroll:true});

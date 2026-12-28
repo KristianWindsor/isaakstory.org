@@ -8,7 +8,7 @@ Near Pabianice, Duchy of Warsaw — April 1812
 
 ![Map of the Duchy of Warsaw, 1809-1813](/img/maps/1809-duchy-of-warsaw.png)
 
-There was still frost on the yard gate. In the byre Karl was sweating, and the stink of it stuck in the back of his throat. He had pitched out three barrows of old straw with two still to go, his shirt already wet through, and for the third time that morning he wondered why Mother had sent Johann to the chicken yard instead of him. Johann was thirteen and Johann was useless. Johann could make feeding chickens take longer than writing a letter.
+The byre was hot and the stink of it stuck in the back of Karl's throat. He had pitched out three barrows of old straw with two still to go, his shirt already wet through, and for the third time that morning he wondered why Mother had sent Johann to the chicken yard instead of him. Johann was thirteen and Johann was useless. Johann could make feeding chickens take longer than writing a letter.
 
 Karl pitched another forkful into the barrow. The wet straw came up heavy and sour. Hexe, the one-eyed grey barn cat, watched from the rafters with the contempt of all cats. He had done this byre every spring since he was eight, and it had never once got better.
 
@@ -46,15 +46,15 @@ They climbed the rise. The sound was coming from the western bend.
 
 ---
 
-At first Karl could see only the heads of men rising above the hedge at the bend. As they came level with him he could see their faces, then their backs, and already more heads were coming round the bend. The road was full, edge to edge, going east.
+The first thing was the dust: a long yellow fog along the road as far as Karl could see in either direction, hanging in the still air at the height of a man's chest. The road, when his eyes found it through the dust, was full — not crowded but full, edge to edge, surface to bottom, going east.
 
 Then the sound came up to them on the rise: a rolling murmur made of a thousand kinds of noise at once. Hooves on packed earth, iron rims on stone, boots, harness, voices, the lowing of cattle, a single sharp distant whistle. Karl had never heard so many sounds together in his life, and they added up to something that was almost not noise any more but a kind of weather.
 
 White coats, grey at the skirts where the mud had dried. White crossbelts. Buttons and brasses catching the sun and winking. Horsemen picking their way along the verge. Wagons with green-painted canvas. Squat cannon on their high wheels, grimed dark from the road. Behind it all, a shambling herd of cattle being driven with sticks toward slaughter.
 
-The road ran past the foot of the rise, close enough that pieces of it came up to them whole — shouts, a snatch of song, an oath and the laughter after it. He knew that oath. He knew what the man behind the wagon had called the driver, too, and hoped Johann hadn't heard. Then, not fifty paces below them, a shout at the team: “Vorwärts! Vorwärts!”
+The road ran past the foot of the rise, close enough that pieces of it came up to them whole — shouts, a snatch of song, an oath and the laughter after it. French, snapped from somewhere in the column like a whip. And then, underneath it, German. Real German, roared at a wagon team not fifty paces below: “Vorwärts! Vorwärts!”
 
-His own word, in a soldier's mouth, marching for a French emperor toward a country Karl could not properly imagine. He felt the small jolt of it. Karl could follow whole sentences. A rider called down to the driver in French. The driver swore at him in German once he was out of earshot.
+His own word, in a soldier's mouth, marching for a French emperor toward a country Karl could not properly imagine. He felt the small jolt of it. And the longer he listened, the more of it he heard — German hard and clipped, from somewhere north he had never been; German soft and rounded, like the Swabians he half-understood on market days — threaded through the Polish and the French and languages he could not name at all.
 
 Beside him, Johann had gone very still.
 
@@ -84,7 +84,7 @@ There was a small spring at the foot of the rise, a thread of clear water that c
 
 “Jungen,” he said. “Brot?”
 
-He spoke more slowly than the men on the road. Karl showed him his empty hands.
+His German came slow and easy, worn soft at the edges — a German from somewhere far west, the Rhine or past it.
 
 “Nein,” Karl said.
 
@@ -96,7 +96,7 @@ He looked at Johann — the smaller of the two — and fished in his coat pocket
 
 “Danke,” Karl said.
 
-The sergeant gave a small nod that was not a smile. He turned and walked down the rise to the road and back into the column. Within thirty paces Karl could not pick him out among the white coats.
+The sergeant gave a small nod that was not a smile. He turned and walked down the rise to the road and back into the column. Within thirty paces Karl could not pick him out of the river of white.
 
 Karl closed his hand around the coin. “Home,” he said. “Now.”
 
@@ -104,11 +104,11 @@ They went down the back way, keeping to the edge of the rye. Behind them the arm
 
 ---
 
-Father and Michael came in from the far field at midday, Christian trotting behind, and Father did not stop to eat. He set the post maul down by the gate and listened. He stood in the yard for a moment, reading the road the way he read weather, and then the afternoon went to a kind of work Karl had never been taught and understood at once. The pig went deep into the woods, tied to a young oak. Michael took the horses into the forest by the back way, walking them on the grass verge so the track would hold no prints. The granary was locked, and the key went on Father's belt and no one else's. Tasso was put on his chain by the byre door, and did not like it.
+Father and Michael came in from the field at midday, Christian trotting behind, and Father did not stop to eat. He had seen the dust from the far field. He stood in the yard for a moment, reading the road the way he read weather, and then the afternoon went to a kind of work Karl had never been taught and understood at once. The pig went deep into the woods, tied to a young oak. Michael took the horses into the forest by the back way, walking them on the grass verge so the track would hold no prints. The granary was locked, and the key went on Father's belt and no one else's. Tasso was put on his chain by the byre door, and did not like it.
 
 The soldiers came into the yard an hour before dusk.
 
-Six men, a corporal, an empty cart, and a young officer with mud up to his waist and a ledger under his arm. The steward who collected the estate's rents came with them — a Pole Father had known since the family had come south onto the estate — a dozen years of markets and winter pipes — and he stood inside the gate and introduced the officer. From Saxony, he said, and bound for Brzeziny. He did not meet Father's eyes.
+Six men, a corporal, an empty cart, and a young officer the color of the road with a ledger under his arm. The steward who collected the estate's rents came with them — a Pole Father had known since the family had come south onto the estate — a dozen years of markets and winter pipes — and he stood inside the gate and introduced the officer. From Saxony, he said, and bound for Brzeziny. He did not meet Father's eyes.
 
 The officer asked to see the grain and fodder. When Father asked how much they wanted, the corporal backed the cart up to the granary door. There would be a receipt, the officer said.
 
@@ -140,7 +140,7 @@ By dusk the yard was quiet. The house held the last of the light in its lime-whi
 
 When the meal was put on the table Mother lit the candle without a word — the only one, on an ordinary evening in April, which was unusual but which no one remarked on. The family sat down around it in the order they always sat. Johann Michel Andreas Isaak — Father — at the head, his huge scarred hands folded, the missing fingertip on the left ring finger catching the light. Mother opposite him with Ernst half asleep in her lap. Michael on Father's right — the heir's place, though no one would ever have said so. Karl beside Michael, Johann beside Karl. Christian at the foot. Dorothea on Mother's left, very small and very upright.
 
-There was milk soup on the table with crumbled black bread and a knot of bacon-rind in it for the grease, and the hard cheese on its board, and a pile of green onions from the garden, and the stoneware jug of buttermilk, cool from the cellar. Beside each plate, an egg. They had not had an egg apiece since Easter — not with so little left of last year's harvest, and not on a day when the army had emptied half the granary. Karl looked at his and knew what his mother had done. Sometime between the soldiers going out the gate and her setting the table, she had decided that her family was not going to be hungry tonight.
+There was milk soup on the table with crumbled black bread and a knot of bacon-rind in it for the grease, and the hard cheese on its board, and a pile of green onions from the garden, and the stoneware jug of buttermilk, cool from the cellar. Beside each plate, an egg. They had not had an egg apiece since Easter — not in this lean spring, and not on a day when the army had emptied half the granary. Karl looked at his and knew what his mother had done. Sometime between the soldiers going out the gate and her setting the table, she had decided that her family was not going to be hungry tonight.
 
 Father bowed his head. The family bowed.
 
@@ -148,7 +148,7 @@ Father bowed his head. The family bowed.
 
 “Amen,” the family said.
 
-They ate. Over the food the boys told the part of the day the others had not seen: the road itself, the horse in the ditch, the hayrick left open, the two stolen hens, the sergeant at the spring. Russland ist groß. Karl laid the coin on the wood between him and his father. Father looked at it a moment. Then he picked it up, tilted it to the candle, and read the worn letters around the rim the way he read everything — slowly, and to the end. “Napoleone,” he said, and set it back down. Then he took the officer's paper from inside his shirt and laid it beside the coin, and the paper and the copper lay together by the candle for the rest of the meal.
+They ate. Over the food the boys told the part of the day the others had not seen: the road itself, the horse in the ditch, the hayrick left open, the two stolen hens, the sergeant at the spring. Russland ist groß. Karl laid the coin on the wood between him and his father. Father looked at it a moment. Then he picked it up, tilted it to the candle, and read the worn letters around the rim the way he read everything — slowly, and to the end. “Napoleone,” he said, and set it back down. Then he took the officer's paper from inside his shirt and laid it beside the coin, and the two payments lay together by the candle for the rest of the meal.
 
 It was a while before anyone spoke. Then Father looked at the paper by the candle, and at the coin beside it, and said, without looking up: “Locusts. And these are not done eating.”
 

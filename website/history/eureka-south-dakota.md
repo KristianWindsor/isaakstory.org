@@ -78,7 +78,7 @@ By 1906 there were seven churches, among them [Zion Lutheran Church](zion-luther
 
 They were soon part of the place. Johannes Klein, the husband of David’s sister Regina, was a blacksmith and the organist of Zion Lutheran Church,[^klein] a post that David’s daughter Josephine later held for 45 years.[^organist] Solomon and a partner began buying grain in 1897, and in 1910 he put up [a new elevator](/eureka/#1913/elevator).[^grain]
 
-In 1937, the year of the town’s golden jubilee, *Life* magazine printed four pages of photographs from Eureka. One shows Solomon and his wife, Maria, at home.[^life] By 1939 First Avenue, where they lived, had been renamed Isaak Avenue.[^avenue] David’s granddaughter Allegra McBirney spent her early childhood [above the store](mewing-isaak-hardware.md#the-home-upstairs).
+In 1937, the year of the town’s golden jubilee, *Life* magazine printed four pages of photographs from Eureka. One shows Solomon and his wife, Maria, at home.[^life] Solomon had bought [their house](/eureka/#1913/solomon) at First Avenue and Third Street in 1905. By 1913 it had two stories, and it still stands.[^solomon-house] By 1939 First Avenue had been renamed Isaak Avenue.[^avenue] David’s granddaughter Allegra McBirney spent her early childhood [above the store](mewing-isaak-hardware.md#the-home-upstairs).
 
 ## Finding the old town
 
@@ -111,9 +111,10 @@ The streets have been renamed since. These links open the places in a 3D model o
 [^school]: “History of Eureka Public Schools,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), pp. 181–183. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#history-of-eureka-public-schools)
 [^college]: “The Eureka Lutheran College,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 241. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#the-eureka-lutheran-college)
 [^directory-1906]: *Minnesota, North and South Dakota and Montana Gazetteer*, 1906–1907, [p. 2110](https://archive.org/details/minnesotanorthso155unse/page/n64/mode/1up). · [Transcription](../../research/sources/dakota/polk-gazetteer-eureka-1888-1906.md#eureka-1)
-[^memoir]: [Autobiography of Gottlieb Isaak](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 1914, translated by Otto Wenzel, 1977. · [Archived copy](../../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)
+[^memoir]: [Autobiography of Gottlieb Isaak](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 1914, translated by Otto Wenzel. · [Archived copy](../../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)
 [^klein]: “Johannes Klein,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 162. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#johannes-klein)
 [^organist]: [*History of Zion American Lutheran Church*](https://www.odessa3.org/collections/churches/link/zionhist.txt), 1964, paragraph beginning “Zion honored its organist.”
 [^grain]: “Isaak Grain Company,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 278. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#isaak-grain-company)
 [^life]: *Life*, August 2, 1937, [pp. 20–23](https://books.google.com/books?id=o0UEAAAAMBAJ&pg=PA21).
+[^solomon-house]: *Eureka Post*, January 20, 1905, [p. 1](https://www.loc.gov/resource/sn99062853/1905-01-20/ed-1/?sp=1), and Sanborn maps of [1904](https://www.loc.gov/resource/g4184em.g082301904/?sp=3) and [1913](https://www.loc.gov/resource/g4184em.g082301913/?sp=2). · [Transcription](../../research/sources/dakota/newspapers/eureka-post-1905-isaak-houses.md) · [Research notes](../../research/dossiers/people/solomon-isaak-1865.md#bought-from-c-b-foncannon-in-1905)
 [^avenue]: Sanborn map of 1921, corrected to June 1939, [sheet 2](https://tile.loc.gov/image-services/iiif/service:gmd:gmd418m:g4184m:g4184em:g082301939:08230_1939-0002/full/pct:50/0/default.jpg), “Isaak Av. W. (1st Av.).” · [Research notes](../../research/dossiers/places/eureka-south-dakota.md#street-names-then-and-now)

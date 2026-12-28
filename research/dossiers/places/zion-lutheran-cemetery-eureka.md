@@ -22,15 +22,15 @@ places:
 
 # Zion Lutheran Cemetery, Eureka, South Dakota
 
-Last researched 2026-12-26.
+Last researched 2026-12-28.
 
 Zion Lutheran Cemetery lies just under a mile south of the church by road, on the west side of the southern continuation of 10th Street. **John J. Harr granted the first acre on 14 March 1894.** That December David Isaak, Christian Wentz and Christian Doering went to Charles Pfeffer about a road to it.[^book-cem] The present enclosure covers nearly five acres.[^osm]
 
-**Gottlieb (1834–1921) and David Isaak (1860–1917) are buried here.** The owner of this project has seen both graves.[^visit] Good evidence puts at least three more of the family in the cemetery: Hanna, her nephew Walter and her niece Anna Netzer. Louise and several others were buried from Zion, but the records found so far don't name the cemetery. See [the family table](#the-isaaks-and-their-relatives).
+**The [posted directory](../../sources/dakota/zion-lutheran-cemetery-eureka-isaak-entries.md) places Gottlieb and Louise Isaak together in Block 2, Lot 5, and David and Hanna in Lot 8.** Seventeen entries under Isaak fall in four lots. Two entries likely refer to the same doctor. The directory also lists an infant who died before Harr gave the land.[^directory] See [the family table](#the-isaaks-and-their-relatives) and [the disputed entries](#reading-the-directory).
 
-**The biggest gap is the paperwork.** Everything known about the founding comes from histories written in 1937 and later. The deed, the plot map and the burial register haven't been seen, and nobody has yet matched a grave to a plot.
+**The biggest gap is the paperwork.** Everything known about the founding comes from histories written in 1937 and later. The directory gives lot numbers but no burial dates or map of the lot boundaries. The deed, plot map and interment register haven't been seen.
 
-**Resume here.** Ask the congregation for the plot map and burial register, and the McPherson County Register of Deeds for Harr's 1894 deed. The deed would fix the original acre inside today's enclosure and could show who gave the road. Photographs of the family stones with their surroundings would place the graves on the [plan](#measured-plan).
+**Resume here.** Ask the congregation for the key to the asterisks, the Block 2 plan and lot cards 4, 5, 8 and 17. Look first for a transfer or a memorial entry for Richard Arthur. Ask the McPherson County Register of Deeds for Harr's 1894 deed. It could locate the original acre within today's enclosure and show who gave the road.
 
 [Origins](#how-the-cemetery-began) · [The road](#the-road) · [Growth](#growth-and-care) · [Location](#where-it-is) · [Who is buried here](#who-is-buried-here) · [For a 3D reconstruction](#for-a-3d-reconstruction) · [Sources](#source-inventory) · [Search notes](#search-notes-and-open-questions)
 
@@ -48,7 +48,7 @@ Harr's own sketch confirms the gift. It says he homesteaded south of town, later
 
 **The 1964 history looks different but needn't conflict.** It mentions the gift, and says “a path was constructed leading there,” in a passage about enlarging the church around 1906–07.[^h1964] It gives no date for either. The 1937 account has a day, a price and two committees, so 1894 is the better date. The 1964 wording does add that some kind of path was made.
 
-**Where were people buried before March 1894?** Unknown. Zion's death index has 73 numbered entries before the grant.[^deaths] Some belong to country congregations in the same parish. David and Hanna's infant son Richard Arthur died on 12 January 1893, fourteen months before the cemetery opened, so he was first buried somewhere else.
+**Where were people buried before March 1894?** Unknown. Zion's death index has 73 numbered entries before the grant.[^deaths] Some belong to country congregations in the same parish. David and Hanna's infant son Richard Arthur died on 12 January 1893, fourteen months before the grant. The [Lot 17 entry](#reading-the-directory) leaves open where his family first buried him.
 
 **The first burial is also unknown.** The first death entered after the grant is no. 74, Friedrich Wilhelm Schamber, aged three, who died on 19 March 1894 and was buried on the 21st. That was one week after the grant. His parents are indexed as Friedrich Schamber and Mathilde Hezler. His baptism entry, no. 158, spells her name Hetzler.[^births] She was very probably Hanna Isaak's sister Matilda, which would make him David and Hanna's nephew.[^deaths][^schamber] The index names no cemetery, so he is a candidate and no more.
 
@@ -74,6 +74,7 @@ The Census road file puts the cemetery road at longitude −99.6247. Tenth Stree
 | 1978 | The federal map draws a loop drive and about the present extent.[^topo] |
 | By July 2004 | Steel entrance gateway, three flagpoles, fieldstone pillar, rows of conifers and a small white building.[^photos] |
 | 2022 | [Aerial photograph](#measured-plan).[^naip] |
+| August 2026 | Posted burial directory, photographs of the family markers, open grass and a stump in the south section.[^directory][^stones] |
 
 The enclosure traced on OpenStreetMap is 4.9 acres.[^osm] So the cemetery grew roughly fivefold. The dates of the purchases or gifts are unknown. In 2022 the north-east part was still nearly empty, which suggests it is the newest ground.
 
@@ -107,29 +108,45 @@ Find a Grave lists 1,260 memorials, 97% with photographs.[^fag] The site bars au
 
 | Person | Evidence for burial here | Strength |
 |---|---|---|
-| **Gottlieb Isaak**, 1834–1921 | Grave seen by the project owner. His obituary says the remains were taken to Eureka.[^visit][^gottlieb] | Confirmed |
-| **David Isaak**, 1860–1917 | Grave seen by the project owner. Find a Grave 75650440. Zion index no. 376, buried 23 December.[^visit][^fag][^deaths] | Confirmed |
-| **Hanna Hetzler Isaak**, 1861–1944, David's wife | Obituary: “interment in the Lutheran cemetery.”[^hanna] | Strong |
+| **Gottlieb Isaak**, 1834–1921 | B2, Lot 5. The death date matches his obituary, which gives Eureka as the destination of the remains. Grave seen by the project owner.[^directory][^visit][^gottlieb] | Confirmed |
+| **[Louise Schulz Isaak](../people/louise-schulz-isaak-1838.md#which-louise)**, 1838–1905, Gottlieb's wife | B2, Lot 5 with Gottlieb. Zion no. 219 gives burial on 3 May. The directory's death month differs. See below.[^directory][^deaths][^louise] | Strong |
+| **David Isaak**, 1860–1917 | B2, Lot 8. Flush stone “FATHER / DAVID / 1860 — 1917”. Find a Grave 75650440. Zion no. 376, buried 23 December.[^directory][^stones][^visit][^fag][^deaths] | Confirmed |
+| **Hanna Hetzler Isaak**, 1861–1944, David's wife | B2, Lot 8 as Hannah. Her obituary gives “interment in the Lutheran cemetery.”[^directory][^hanna] | Confirmed |
+| **Josephine Isaak**, 1885–1965, David's daughter | B2, Lot 17. Both dates match the obituary index, 30 March 1885 and 7 July 1965. The birth date fits the daughter in [David's household](../people/david-isaak-1860.md#hanna-and-the-five-children).[^directory][^children][^josephine] | Strong |
+| **Richard Arthur Isaak**, 1892–1893, David's son | B2, Lot 17 as Richard. Zion no. 55 gives burial on 13 January 1893.[^directory][^deaths][^births] | Listed here, original burial place unknown |
 | **Anna Rosalia Netzer**, 1895–1905, daughter of Emilie | The English *Eureka Post* reported a Lutheran funeral and cemetery. Zion no. 220.[^anna][^deaths] | Strong |
-| **Walter Isaak**, 1893–1935, son of Solomon | Find a Grave 129184266, naming his parents.[^fag] | Good |
-| **Solomon Isaak**, 1865–1941, and **Maria Mueller Isaak**, 1869–1952 | A compiled burial listing. Maria's service was at Zion. See [Solomon's burial notes](../people/solomon-isaak-1865.md#where-were-they-buried). | Probable |
-| **Dr. Richard Henry Isaak**, 1892–1957, and **Theodore Isaak**, 1906–1943, sons of Solomon | The same listing. | Probable |
-| **Louise Schulz Isaak**, 1837 or 1838–1905, Gottlieb's wife | Zion no. 219, buried 3 May 1905. Pastor Reinhardt preached. Cemetery not named.[^deaths][^louise] Her husband was later brought back from Tripp to be buried here, which is hard to explain unless she was here. | Probable |
+| **Walter Isaak**, 1893–1935, son of Solomon | B2, Lot 5. White military headstone. Find a Grave 129184266 names his parents.[^directory][^stones][^fag] | Confirmed |
+| **Solomon Isaak**, 1865–1941, and **Maria Mueller Isaak**, 1869–1952 | B2, Lot 4. Shared flat marker with both year pairs, Maria as Marie. The earlier compiled listing agrees. See [Solomon's burial notes](../people/solomon-isaak-1865.md#where-were-they-buried).[^directory][^stones] | Confirmed |
+| **Dr. Richard Henry Isaak**, 1892–1957, and **Theodore Isaak**, 1906–1943, sons of Solomon | B2, Lot 4. Separate flat markers for “DR. R. HENRY ISAAK” and “THEO. ISAAK”.[^directory][^stones] | Confirmed |
+| **Richard S. Isaak**, 1927–2004 | B2, Lot 4. Shares an upright with his father Richard H. See below.[^directory][^stones] | Confirmed |
 | **Emilie Isaak Netzer**, 1872–1914, daughter of Gottlieb | Zion no. 339, buried 25 June from the Lutheran church.[^deaths][^emilie] Her daughter is in the Lutheran cemetery. | Probable |
-| **Johannes Klein**, 1855–1920, husband of Gottlieb's daughter Regina | Zion no. 398, buried 11 August. The death date matches his sketch exactly.[^deaths][^klein] | Probable |
-| **Pauline Isaak**, 1890–1897, daughter of Solomon | Zion no. 113, buried 26 August.[^deaths] | Probable |
-| **Anna Rosette Isaak**, 1897–1900, daughter of David | Zion no. 169, buried 21 July.[^deaths] | Probable |
+| **Johannes Klein**, 1855–1920, and **Regina Isaak Klein**, 1856–1921 | Their shared stone gives 9 August 1920 and 12 December 1921. His date matches Zion no. 398 and his sketch. Her death date and birth on 7 February 1856 agree with the obituary index.[^stones][^deaths][^klein][^regina] | Confirmed |
+| **Pauline Isaak**, 1890–1897, daughter of Solomon | B2, Lot 5. The directory's death date matches Zion no. 113, buried 26 August.[^directory][^deaths] | Strong |
+| **Johanna Isaak**, 1889–1898, daughter of Jakob | B2, Lot 4. Zion no. 147 and Hoffnungstal no. 26 agree on death and burial dates.[^directory][^deaths][^hoff] | Strong |
+| **Anna Rosette Isaak**, 1897–1900, daughter of David | B2, Lot 17. Zion no. 169, buried 21 July. Her death date distinguishes her from Jakob's Anna.[^directory][^deaths][^hoff] | Strong |
 | **Wilhelmine Isaak Sprecher**, 1866–1899, daughter of Gottlieb | Zion no. 153, buried 11 January. Her home at the time is unknown.[^deaths] | Possible |
 | **Friedrich Wilhelm Schamber**, died 1894 | See [the first burial](#how-the-cemetery-began). | Possible |
 | **Emil Schamber**, 1868–1911 | Zion no. 314 and a charter member. The Schambers were tied to the Isaaks through Matilda Hetzler and later through Lorchen, Dr. Isaak's wife.[^deaths][^schamber] | Possible |
 
-**Regina Klein** died in December 1921 according to an obituary index.[^regina] Zion's index stops in 1920. Her grave is worth looking for beside Johannes. The burial places of **Josephine, Edward, Albert and Eva** haven't been established here. Don't assume them.
+### Reading the directory
+
+The two lists photographed on 28 August 2026 put all seventeen Isaak entries in Block 2. The last five surnames have an asterisk. The photographs give no key to that mark. The lists have columns for birth and death, with no burial dates or grave numbers. The compilers may have used the stones or church records, so matching entries needn't be independent witnesses.[^directory]
+
+**Lot 17 and the date before the grant.** Zion records Richard Arthur's birth on 15 November 1892, baptism on 12 December, death on 12 January 1893 and burial on 13 January. Both entries name David. The mother's name varies between Anna Heizler and Anna Hetzel. The directory's Richard has the same birth year and exact death date. The shared lot with Anna and Josephine, and the jubilee account of David and Hanna's children, support the identification. The 58 days between birth and death would fit eight weeks and two days, though the index puts 8 and 2 under years and months. Check the film before resolving the units.[^births][^deaths][^children][^directory] The directory establishes a connection to Lot 17. Earlier use of the ground, a later transfer and a memorial listing are all possible. No evidence so far distinguishes them.
+
+**Louise in Lot 5.** Her name, year and lot with Gottlieb supply the cemetery evidence missing from the funeral notices. The directory prints **3/1/1905**. The contemporary newspaper dates her death to Monday, 1 May. Zion no. 219 and Gottlieb's obituary also give **1 May 1905**. Keep May for her death and 3 May for burial.[^directory][^louise][^deaths][^gottlieb]
+
+**The two inscriptions for the doctor.** A flat stone reads “DR. R. HENRY ISAAK / 1892 — 1957”. The double upright names the father Richard H. (Hank), 1892–1957, and son Richard S. (Deacon), 1927–2004. In Lot 4, “Henry” and “Richard Henry” share the father's years. They most likely represent the same man twice. Neither is the infant in Lot 17.[^stones][^directory]
+
+**Two cautions about Lot 5.** Walter's directory birth date is 22 September 1893, while the baptism index gives 22 December for Walther, son of Salomon and Maria Mueller. Elizabeth's directory death date of 21 January 1934 is a year earlier than the jubilee book's account of the death of Walter's wife on 21 January 1935. Check the lot card and Florida death record before identifying Elizabeth with his wife.[^directory][^births][^walter]
+
+**Johanna.** The 1898 death indexes give her mother as Elisabetha Almer at Zion and Katharina Almer at Hoffnungstal. Her birth and baptism entry gives Katharina. The dates, father and mother's surname agree. Her entry in both church indexes once led us to favor Hoffnungstal's cemetery. The posted lot assignment now favors Zion. Her sisters Anna and Beate died a week earlier. Their entries in the Hoffnungstal index alone cannot locate their graves.[^directory][^deaths][^births][^hoff]
+
+These photographs don't establish burial places here for Edward, Albert or Eva.
 
 **Not here:**
 
 - **Charles Mewing**, David's first partner, was buried at Linton, North Dakota.[^mewing]
-- **Richard Arthur Isaak**, 1892–1893, died before the cemetery existed. A later reburial is possible but unrecorded.
-- **Johanna, Anna and Beate**, three children of Jakob Isaak who died in eight days in July 1898, are in the Hoffnungstal register. Zion's index repeats only Johanna.[^hoff] Hoffnungstal had its own cemetery.
 - **Johannes Klein, son of Matthias**, who died in 1905, is another person.[^deaths]
 
 ### Neighbours, church people and business associates
@@ -175,7 +192,7 @@ Measured from the aerial, in feet from the point where the middle drive meets th
 | Second, fainter lane | 145 west | 0 to 340 south |
 | Trees in the south section, west group | 205 west | 215 south |
 | Trees in the south section, east group | 50 west | 210 south |
-| Pale roof beside the east group, probably the white building | 85 west | 210 south |
+| Pale patch beside the east group, possibly the white building. See [the later views](#the-family-plots-in-august-2026) | 85 west | 210 south |
 | Shrubs across the road | 50 to 60 east | 240 to 345 south |
 
 - **North section**, about 230 by 365 feet. Stones fill the western half. The eastern half is nearly empty.
@@ -220,12 +237,26 @@ No photograph from before about 2000 has been found. For any earlier scene, thes
 - **1905 and 1921**, the funerals of Louise and Gottlieb: the size, trees, fence and gate are all unknown. **Don't copy the conifer rows, gateway, flagpoles or white building back into these years.** Nothing dates them before 1978.
 - The distant view of town would have changed too. See the [town model notes](eureka-south-dakota.md#reconstructing-the-town) and the [church's buildings](zion-lutheran-church-eureka.md#the-buildings).
 
-**Still needed for a faithful model:** ground-level photographs of each family stone with measurements and inscriptions, a phone panorama from the knoll towards town, the plot map, and dated photographs of the entrance.
+### The family plots in August 2026
+
+The later views change the reading of the south section. In the photographs looking west, five open-crowned pines break the line of spruces. Two trunks stand together on the left and three on the right. A wire fence runs behind them. The white headstone for Walter stands beyond a rose-carved ISAAK stone and the double Richard stone. David's flush marker is east and a little north of the large ISAAK monument. The monument itself bears only a surname. Don't assign it to a particular couple.[^stones]
+
+One stump and a slender white pole stand in open grass beyond Walter's stone. An earlier reading took the stump as evidence that both trees in the central group on the [2022 aerial](#measured-plan) were gone. The views don't identify the cut tree or establish the fate of both trees. The model retains the pair from the aerial and shows two flagpoles at the gate and a third near the stump.[^naip][^photos][^stones]
+
+The small white building in older photographs is out of sight in the August views of the family stones. One estimate puts it near the central trees, about 210 feet west of the road. The model places it at the pale patch by the eastern group, 85 feet west. Its location and whether it still stood in August 2026 remain open.[^naip][^photos][^stones]
+
+**Working positions in feet.** The model places the main monument **223 west, 252 south** of the road at the middle drive. A separate comparison of five ground views with the trees, stones and terrain proposed **196 west, 271 south** for the monument and **205 west, 201 south** for the pole. The two estimates for the monument differ by about 33 feet. No measurement verifies the proposed 10-foot tolerance. The photographs give the relative arrangement of the markers more clearly than their distances from the road. The directory gives no bearings or distances.[^stones][^directory]
+
+The early model had put a 264-by-165-foot rectangle immediately south of the middle drive. It ended 175 feet south and missed this group. The revised estimate spans 145–310 feet west and 30–294 south, still an acre. It includes the apparent location of the family lots associated with deaths as early as Pauline's and Johanna's. Neither the modern directory nor a stone dates the acquisition of a lot. The original deed and early lot map could settle the boundary.[^directory][^book-cem]
+
+**Next field check.** Measure the positions and dimensions of the stones and take a panorama from the knoll towards town. Compare them with the plot map and dated early photographs if those turn up.
 
 ## Source inventory
 
 | Source | What it adds | Limits and access |
 |---|---|---|
+| Posted burial directory, 28 August 2026[^directory] | Four lots, seventeen Isaak entries, including Louise and the infant Richard | [Transcription](../../sources/dakota/zion-lutheran-cemetery-eureka-isaak-entries.md). No interment dates or key to the asterisks |
+| Ground photographs, 28–29 August 2026[^stones] | Inscriptions, relative positions, trees, stump and pole | Private collection. No measured scale |
 | *Eureka 1887–1937*, history of Zion and several life sketches[^book-cem][^harr][^hepperle] | Date, donor, plot size, price, road committee, named burials | Written over forty years later, probably from church minutes. [Our copy](../../sources/dakota/eureka-1887-1937.md) |
 | Dale Lee Wahl's index of Zion deaths[^deaths] | Entries numbered to 400, 1888–1920, with burial dates | An index of a filmed register. No cemetery field. Free online |
 | Zion's 1964 anniversary history[^h1964] | The path and the later addition | Transcription. Vague about 1894. Free online |
@@ -257,7 +288,15 @@ No photograph from before about 2000 has been found. For any earlier scene, thes
 
 ## Citations
 
-[^visit]: Personal visit by the owner of this project, reported in December 2026. The date of the visit and the inscriptions weren't recorded. They should be added.
+[^visit]: Personal observation of the graves of Gottlieb and David by the project owner, reported in December 2026.
+
+[^directory]: Zion Lutheran Cemetery, Eureka, posted burial directory, [Isaak entries](../../sources/dakota/zion-lutheran-cemetery-eureka-isaak-entries.md), photographed 28 August 2026. The first list ends with Marie through Anna. The adjacent list begins with Richard through Pauline. Both show the column headings.
+
+[^stones]: Zion Lutheran Cemetery, Eureka, ground photographs dated 28–29 August 2026, private collection. On the 28th, compare the view facing the large ISAAK monument with the low view across David's marker, the pair of rose granite stones with Walter behind them, the flat stones of Marie and Solomon, Theo and Dr. R. Henry, and the KLEIN monument. On the 29th, compare the view of the stump and pole with the view across David's marker toward the bouquet. Positions estimated from the views are separate from the inscriptions.
+
+[^children]: [David Isaak](../../sources/dakota/eureka-1887-1937.md#david-isaak), *Eureka 1887–1937*, paragraph beginning “There were five children”, and [1900 census](../../sources/dakota/1900-census-eureka-david-isaak.md), Josephine on line 15.
+
+[^walter]: [Solomon Isaak](../../sources/dakota/eureka-1887-1937.md#solomon-isaak), *Eureka 1887–1937*, paragraph beginning “Tragedy entered”.
 
 [^book-cem]: A. W. Schumacher, [“Evangelical Lutheran Zion Church”](../../sources/dakota/eureka-1887-1937.md#evangelical-lutheran-zion-church), *Eureka 1887–1937*, p. 194, paragraph beginning “On March 14, 1894”.
 
@@ -269,7 +308,7 @@ No photograph from before about 2000 has been found. For any earlier scene, thes
 
 [^deaths]: Dale Lee Wahl, [*Eureka SD Lutheran Death Records*](https://odessa3.org/collections/churches/link/eurekad.txt), Odessa Digital Library, 1999. Columns give death, burial, age, register number and page. Yearly totals are my own count of the index.
 
-[^births]: Wahl, [*Eureka SD Lutheran Birth Records*](https://odessa3.org/collections/churches/link/eurekab.txt), no. 158, p. 44, born 8 June 1890.
+[^births]: Wahl, [*Eureka SD Lutheran Birth Records*](https://odessa3.org/collections/churches/link/eurekab.txt), no. 158, p. 44, born 8 June 1890. Also Johanna no. 51, p. 35, Richard Arthur no. 359, p. 59, Walther no. 470, p. 68, and Anna Rosette no. 705, p. 86. These entries and the linked death indexes were checked 28 December 2026.
 
 [^straub]: *Eureka 1887–1937*, sketch of Henry Straub, paragraph beginning “To Mr. and Mrs. Straub were born.”
 
@@ -315,11 +354,13 @@ No photograph from before about 2000 has been found. For any earlier scene, thes
 
 [^klein]: *Eureka 1887–1937*, [“Johannes Klein”](../../sources/dakota/eureka-1887-1937.md#johannes-klein), p. 162. Died 9 August 1920, married Regina Isaak. The index gives a widow and seven children.
 
-[^regina]: Germans from Russia Heritage Society, [obituary index K](https://www.grhs.org/Documents/Uploads/obit_k_1_aug_2023.pdf#page=454), Regina (Isaak) Klein, as cited in the [migration dossier](../events/bessarabia-to-dakota-1874.md).
+[^regina]: Germans from Russia Heritage Society, [obituary index K](https://www.grhs.org/Documents/Uploads/obit_k_1_aug_2023.pdf#page=454), PDF p. 454, Regina (Isaak) Klein. The index puts 1921 in parentheses. The stone gives the year in full.
+
+[^josephine]: Germans from Russia Heritage Society, [obituary index I](https://www.grhs.org/Documents/Uploads/obit_i_1_may_2024.pdf#page=40), PDF p. 40, Josephine Isaak. Both obituary indexes checked 28 December 2026.
 
 [^mewing]: [Obituary of Charles Hermann Mewing](../../sources/dakota/charles-hermann-mewing-1860-1907-obituary.md), *Emmons County Record*, 19 December 1907.
 
-[^hoff]: Dale Lee Wahl, [*Eureka SD Hoffnungstal Death Records*](https://odessa3.org/collections/churches/link/hoffd.txt), nos. 24–26, compared with Zion no. 147.
+[^hoff]: Dale Lee Wahl, [*Eureka SD Hoffnungstal Death Records*](https://odessa3.org/collections/churches/link/hoffd.txt), nos. 24–26, p. 201, compared with Zion no. 147, p. 350. Neither index locates the graves.
 
 [^hepperle]: *Eureka 1887–1937*, [“Fred Hepperle”](../../sources/dakota/eureka-1887-1937.md#fred-hepperle), last paragraph.
 

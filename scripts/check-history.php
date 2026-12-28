@@ -175,6 +175,11 @@ foreach (['/history/musterdorf.md', '/history/musterdorf/', '/history/Musterdorf
 }
 article('musterdorf-am-see.md', "---\nformerly: old-musterdorf\n---\n# Musterdorf am See\n\nAnother village.\n");
 check(array_slice(get('/history/old-musterdorf'), 0, 2) === [301, '/history/musterdorf-am-see'], 'A former address should redirect');
+article('musterdorf-am-see.md', "---\nmoved: beginnings > the-mill\n---\n# Musterdorf am See\n\nAnother village.\n\n## The mill\n\nIt burned.\n");
+contains('/history/musterdorf-am-see', '<h2 id="the-mill"><span id="beginnings"></span>The mill</h2>');
+check(problems() === '', 'A moved section has problems: ' . problems());
+article('musterdorf-am-see.md', "---\nmoved: beginnings > the-inn\n---\n# Musterdorf am See\n\nAnother village.\n");
+check(str_contains(problems(), 'beginnings > the-inn'), 'A moved section needs a current one');
 article('musterdorf-am-see.md', null);
 check(problems() === '', 'The examples have problems: ' . problems());
 

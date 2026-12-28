@@ -1,5 +1,6 @@
 ---
 tree: c207
+moved: the-store > storekeeper
 eureka: david
 novel: it-has-been-decided; the-crossing; wide-open-spaces; the-quiet-son; in-this-place-we-do-not-want-to-die; the-hardware-store; the-golden-wedding; the-beloved-journeys; the-corporal
 facts:
@@ -10,7 +11,7 @@ facts:
 ---
 # David Isaak
 
-David Isaak (1860–1917) was a storekeeper in [Eureka, South Dakota](eureka-south-dakota.md). Born in a German colony in Bessarabia, he came to Dakota Territory with his parents at seventeen. Farming was too hard on his health, and in 1890 he opened [Mewing & Isaak Hardware](mewing-isaak-hardware.md) with [Charles Mewing](charles-mewing.md). He ran the store for the rest of his life and was an early leader of [Zion Lutheran Church](zion-lutheran-church-eureka.md).
+David Isaak (1860–1917) was a storekeeper in [Eureka, South Dakota](eureka-south-dakota.md). Born in a German colony in Bessarabia, he emigrated with his parents to Dakota Territory in 1878. Farming was too hard on his health, and in 1890 he opened [Mewing & Isaak Hardware](mewing-isaak-hardware.md) with [Charles Mewing](charles-mewing.md). He ran the store for the rest of his life and was an early leader of [Zion Lutheran Church](zion-lutheran-church-eureka.md).
 
 ![A woman with pinned-up hair and a man with a moustache, in side-by-side portraits](../img/photos/hanna-david-isaak.jpg)
 
@@ -20,7 +21,7 @@ David Isaak (1860–1917) was a storekeeper in [Eureka, South Dakota](eureka-sou
 
 David was born on April 17, 1860, in [Kulm](kulm-bessarabia.md), to [Gottlieb Isaak](gottlieb-isaak-1834.md) and [Louise Schulz](louise-schulz-isaak-1838.md).[^birth] The next year or so the family moved to [Sofiental](sofiental-bessarabia.md), a village of tenant farmers, and David grew up on rented land. He was thirteen when the harvest failed completely and his father had to [answer to a court](sofiental-rent-dispute-1873.md) for the village’s rent.
 
-The family landed in New York on April 13, 1878, four days before David’s eighteenth birthday.[^mosel] They settled near what became Parkston, South Dakota. The children hired themselves out, and their wages helped pay the debts their father had left in Russia.[^memoir]
+The family reached New York aboard the [*Mosel*](mosel.md#isaak-passengers) on April 13, 1878, four days before David’s eighteenth birthday.[^mosel] They settled near what became Parkston, South Dakota. The children hired themselves out, and their wages helped pay the debts their father had left in Russia.[^memoir]
 
 David filed his first papers for citizenship a month after he turned 21.[^papers] On August 30, 1883, he married Hanna Hetzler in Scotland, South Dakota.[^hanna] Her father, Henry Hetzler, was a traveling preacher who had fought in the Civil War. The family told how a New Testament in his shirt pocket had stopped a bullet.[^allegra] David claimed a homestead of 160 acres beside his father’s and received the patent in 1888.[^patent]
 
@@ -32,7 +33,7 @@ David’s health was already poor. He complained that farm work was too hard for
 
 ## Storekeeper
 
-David and Mewing went into business in 1890 and built their store at Main and Second two years later. His father, his brother Solomon and his brother-in-law Adam Sailer all became partners, but the [store couldn’t support them all](mewing-isaak-hardware.md#the-partners). By 1901 David was the only owner. His children worked for him, and in 1913 he built an addition that doubled the shop’s width.[^store]
+David and Mewing went into business in 1890 and built their store at Main and Second two years later. His father, his brother Solomon and his brother-in-law [Adam Sailer](adam-sailer-1864.md) all became partners, but the [store couldn’t support them all](mewing-isaak-hardware.md#the-partners). By 1901 David was the only owner. His children worked for him, and in 1913 he built an addition that doubled the shop’s width.[^store]
 
 He bought a lot at Third and Pfeffer Streets, a block from the store, for $100 and received the deed in November 1891.[^house] The family’s first house there had two rooms. It was later built into a bigger one.[^sketch] In 1900 the census taker called on a lawyer named Charles N. Herreid two houses before he reached the Isaaks. Herreid became governor of South Dakota the next year.[^census][^herreid]
 
@@ -50,9 +51,9 @@ He was elected to the city council in 1893.[^council] All the same, his pastor r
 
 *The names on the photograph. Detail, Eureka Pioneer Museum, no. 70.*
 
-“D Isaak” is written on an [early photograph of the store](mewing-isaak-hardware.md#the-photographs), below a man in a dark suit and cap who stands in the doorway. He is probably David, who was then in his thirties. But only Mewing’s name has a line up to its man, and a second man in a cap stands between the two. An unknown hand added the names later. The picture was printed without them in 1937.[^print]
+“D Isaak” is written on an [early photograph of the store](mewing-isaak-hardware.md#the-photographs), below a man in a dark suit and cap who stands in the doorway. A second man in a cap stands beside him. Only Mewing’s name has a line pointing to a particular man. The picture was printed without the names in 1937.[^print]
 
-A photograph of the inside of the store is better evidence. David’s name is written below a man behind the counter on the far left.[^inside] His granddaughter Allegra, who was born about ten years after he died, picked out the same man. “He looks exactly like my dad!” she wrote.[^allegra]
+In a photograph of the store’s interior, David stands behind the counter on the far left. His name is written beneath him.[^inside] His granddaughter Allegra, who was born about ten years after he died, picked out the same man. “He looks exactly like my dad!” she wrote.[^allegra]
 
 ## Family
 
@@ -76,7 +77,7 @@ He was survived by Hanna, three of their children and his father, who was 83. Al
 
 [^birth]: Index of [Bessarabian births, 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt), Odessa Digital Library, “Isaak, David,” Culm, April 17, 1860. · [Parish records](../../research/sources/bessarabia/kulm-parish-records-1824-1885.md)
 [^mosel]: Passenger list of the *Mosel*, New York, April 13, 1878, [no. 238](https://archive.org/details/passengerlistsof0412unit/page/n199/mode/1up). · [Transcription](../../research/sources/dakota/mosel-1878-04-13-passenger-manifest.md)
-[^memoir]: [Autobiography of Gottlieb Isaak](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 1914, translated by Otto Wenzel, 1977. · [Archived copy](../../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)
+[^memoir]: [Autobiography of Gottlieb Isaak](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 1914, translated by Otto Wenzel. · [Archived copy](../../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)
 [^papers]: Index of [Hutchinson County first papers](https://sdgenweb.atwebpages.com/Hutchinson/misc_Hutchinson%20County%20South%20Dakota%20Naturalization%20First%20Papers%201876-1941.pdf#page=32), May 25, 1881. · [Transcription](../../research/sources/dakota/hutchinson-county-naturalization-first-papers-1876-1941.md)
 [^hanna]: [“Eureka Woman Dies,”](https://www.newspapers.com/article/the-sioux-city-journal-obituary-for-hann/115555953/) *Sioux City Journal*, February 13, 1944, p. 23. · [Transcription](../../research/sources/dakota/hanna-hetzler-isaak-1861-1944-obituary.md)
 [^allegra]: Allegra McBirney, [“Grandfather Isaak’s General Store,”](../../research/sources/dakota/grandfather-isaaks-general-store.md) family memoir.

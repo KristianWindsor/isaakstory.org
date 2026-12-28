@@ -12,7 +12,7 @@ facts:
 ---
 # Mewing & Isaak Hardware
 
-Mewing & Isaak Hardware was a store in [Eureka, South Dakota](eureka-south-dakota.md), opened in 1890 by [Charles Mewing](charles-mewing.md) and [David Isaak](david-isaak-1860.md). Mewing moved away in 1897. The Isaaks ran the store for at least forty more years, turning it from a hardware shop into a five-and-ten. David’s granddaughter Allegra McBirney grew up in the apartment upstairs.
+Mewing & Isaak Hardware was a store in [Eureka, South Dakota](eureka-south-dakota.md), opened in 1890 by [Charles Mewing](charles-mewing.md) and [David Isaak](david-isaak-1860.md). Mewing moved away in 1897. The Isaaks ran the store for at least forty more years, turning it from a hardware shop into a five-and-ten. David’s granddaughter [Allegra McBirney](allegra-mcbirney-1927.md) grew up in the apartment upstairs.
 
 ![A two-story storefront with Mewing and Isaak’s names above the windows, an outside stairway on the right, and townspeople standing along both sides](../img/photos/1892-eureka-hardware-store.jpg)
 
@@ -22,7 +22,7 @@ Mewing & Isaak Hardware was a store in [Eureka, South Dakota](eureka-south-dakot
 
 In April 1889 Mewing shipped a stock of hardware to Eureka from Big Stone City, where he had run his own shop.[^arrival] David, who had a farm in Mercer County, decided to move to the new town that fall.[^sketch] In 1890 they went into business together, selling farm machinery and hardware, and in 1892 they put up a two-story building at Main and Second.[^history]
 
-David’s relatives bought in one after another: his father, [Gottlieb](gottlieb-isaak-1834.md), in 1892, his brother-in-law Adam Sailer in 1893 and his brother Solomon in 1894.[^memoir][^history] Most of their customers were new settlers with little money. “Of course, you will have to write this up on a charge,” they would say. Three or four years later the partners would hear that this one or that one had moved away, leaving the bill unpaid. “There was not enough work and income for all of us,” Gottlieb wrote.[^memoir]
+David’s relatives bought in one after another: his father, [Gottlieb](gottlieb-isaak-1834.md), in 1892, his brother-in-law [Adam Sailer](adam-sailer-1864.md) in 1893 and his brother Solomon in 1894.[^memoir][^history] Most of their customers were new settlers with little money. “Of course, you will have to write this up on a charge,” they would say. Three or four years later the partners would hear that this one or that one had moved away, leaving the bill unpaid. “There was not enough work and income for all of us,” Gottlieb wrote.[^memoir]
 
 Mewing moved to Mound City in 1897.[^obituary] The next year he, Sailer and Solomon gave up their shares,[^history] and the firm became David Isaak & Co.[^names][^renamed] Gottlieb left around 1900.[^census-1900] J. E. Hetzler was David’s partner from 1898 to 1901, and after that David owned the business alone.[^history]
 
@@ -44,7 +44,7 @@ Fire insurance maps show how the corner changed.
 | 1913 | General store, with a new west half | An empty lot |
 | 1921 | Variety store | An empty lot |
 
-The grain warehouse was probably Solomon’s. A plan of the early town puts “S. Isaak and Sprecher Grain House” next to the hardware store.[^plan] In 1913 David built a one-story addition where the implement platform had been, which doubled the width of the shop.[^maps][^history]
+A plan of the early town labels the warehouse beside the hardware store “S. Isaak and Sprecher Grain House.”[^plan] In 1913 David built a one-story addition where the implement platform had been, which doubled the width of the shop.[^maps][^history]
 
 ## The photographs
 
@@ -96,7 +96,7 @@ The awning in an old postcard has one more, Isaak’s 5 & 10¢ Store.
 
 Albert built an apartment above the store before he married [Eva Roesch](eva-roesch-isaak-1900.md) in November 1919, and their daughter Allegra grew up there. While her mother worked downstairs, a German immigrant woman looked after her, fed her goat’s milk and homemade bread, and taught her to sew when she was five. Allegra taught her English in return. They chatted, she remembered, “in our funny mixture of languages.”
 
-After the move to Iowa, she wrote, “we lived in a real house for the first time—a mile from the store … not on top of it.”[^allegra]
+After the move to [Cedar Falls, Iowa](apparel-art.md), she wrote, “we lived in a real house for the first time—a mile from the store … not on top of it.”[^allegra]
 
 The outside stairway was already there in 1893,[^maps] so the upper floor had its own entrance long before the apartment. Who used it in those years isn’t recorded.
 
@@ -109,7 +109,7 @@ The store was still open in 1937.[^names] A fire map corrected in 1939 shows it 
 [^arrival]: *The Herald* (Big Stone City), [April 5, 1889](https://www.loc.gov/resource/sn00065152/1889-04-05/ed-1/?sp=10), image 10. · [Transcription](../../research/sources/dakota/newspapers/charles-mewing-notices-1884-1908.md#5-april-1889)
 [^sketch]: “David Isaak,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 129. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#david-isaak)
 [^history]: “Isaak’s Variety Store,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 271. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#isaaks-variety-store)
-[^memoir]: [Autobiography of Gottlieb Isaak](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 1914, translated by Otto Wenzel, 1977. He dates his own arrival to 1892. The town history has him and Solomon joining in 1894. · [Archived copy](../../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)
+[^memoir]: [Autobiography of Gottlieb Isaak](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 1914, translated by Otto Wenzel. He dates his own arrival to 1892. The town history has him and Solomon joining in 1894. · [Archived copy](../../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)
 [^obituary]: [“Earth to Earth,”](https://www.loc.gov/resource/sn87096040/1907-12-19/ed-1/?sp=2) *Emmons County Record* (Linton, North Dakota), December 19, 1907, p. 2. · [Transcription](../../research/sources/dakota/charles-hermann-mewing-1860-1907-obituary.md)
 [^census-1900]: The [1900 census](https://archive.org/details/12thcensusofpopu1552unit/page/n89/mode/1up), Eureka, ward 3, sheet 5A, dwelling 88, still lists him as a hardware merchant. [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 271, has him leaving in 1898. · Transcription: [town history](../../research/sources/dakota/eureka-1887-1937.md#isaaks-variety-store)
 [^renamed]: “Among the Hardware Trade,” *The Iron Age*, [May 18, 1899](https://archive.org/details/sim_chiltons-iron-age_1899-05-18_63_20/page/n60/mode/1up), p. 53. · [Transcription](../../research/sources/dakota/newspapers/charles-mewing-notices-1884-1908.md#18-may-1899)

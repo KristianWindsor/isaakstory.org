@@ -29,7 +29,7 @@ Sofiental means “Sofia’s valley.” It was named for Sofia Demidova, born Co
 
 ## The tenants
 
-Most of the families came from three old German colonies near Odessa: Großliebental, Alexanderhilf and Neuburg. Others came from Freudental, Brienne and Kulm.[^hiller][^origins] Louise’s youngest brother, Simon Schulz, lived in the village in the 1870s, and by 1875 two of her sisters lived on the next estate, at Neu-Posttal.[^schulz]
+Most of the families came from three old German colonies near Odessa: Großliebental, Alexanderhilf and Neuburg. Others came from Freudental, Brienne and Kulm.[^hiller][^origins] Simon Schulz, Louise’s brother, lived in the village in the 1870s. By 1875 their sisters Maria Leischner and Friederike Radke lived on the next estate, at Neu-Posttal.[^schulz]
 
 | Year | Houses | People | Horses | Cattle | Sheep and goats |
 |---|---:|---:|---:|---:|---:|
@@ -57,7 +57,7 @@ The danger became plain in 1873, when drought destroyed the harvest and the tena
 
 ## Leaving
 
-Families from the village began leaving for Dakota Territory in the 1870s. Daniel and Dorothea Schulz left in 1874, Gottlieb’s brother Johann in 1876, and Simon Schulz with the family of Martin Herrmann in 1877. Gottlieb, Louise and nine children followed in 1878.[^departures] Other tenants looked for land closer by. Fourteen of them founded the village of Pawlowka, also in Bessarabia, in 1888.[^pawlowka]
+Several families who had lived in Sofiental emigrated to Dakota Territory in the 1870s. Daniel and Dorothea Schulz settled there in 1874 and Gottlieb’s brother [Johann](johann-isaak-1842.md) in 1876. The families of Simon Schulz and Martin Herrmann crossed together in 1877. Gottlieb, Louise and nine children followed on the [*Mosel*](mosel.md#isaak-passengers) in 1878.[^departures] Other tenants looked for land closer by. Fourteen of them founded the village of Pawlowka, also in Bessarabia, in 1888.[^pawlowka]
 
 ## Sale and later history
 
@@ -74,7 +74,7 @@ Like the rest of Bessarabia, Sofiental was Romanian from 1918 until 1940, when t
 [^origins]: Index of [Sofiental births, 1868–69](https://www.blackseagr.org/pdfs/st-petes/sofiental-births-1868-1869.pdf), Black Sea German Research. · [Parish records](../../research/sources/bessarabia/sofiental-births-deaths-1862-1885.md#births) · [Research notes](../../research/dossiers/places/sofiental-bessarabia.md#who-lived-beside-them)
 [^schulz]: Indexes of Bessarabian births, [1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt) and [1870–79](https://www.odessa3.org/collections/stpete/bess/link/bes187xb.txt), Odessa Digital Library, and Christian Neth, [chronicle of Neu-Posttal](https://www.blackseagr.org/pdfs/konrad/Neu-Postal%20Bessarabia%20-%20Village%20Chronicle.pdf), list of souls, 1875. · [Transcription](../../research/sources/bessarabia/neu-posttal-village-chronicle.md) · [Research notes](../../research/dossiers/people/louise-schulz-isaak-1838.md#sisters-on-the-next-estate)
 [^egunov]: A. N. Egunov, *Bessarabia Province in 1870–1875*, 1878, [no. 1118](https://elib.rgo.ru/bitstream/123456789/218050/1/10000544_Egunov%2c%20Aleksandr%20Nikolaevich%20%281824-1897%29.%20Bessara.pdf#page=111) (in Russian). · [English translation](../../research/sources/bessarabia/sofiental-1870-1875-settlement-list-en.md)
-[^memoir]: [Autobiography of Gottlieb Isaak](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 1914, translated by Otto Wenzel, 1977. · [Archived copy](../../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)
+[^memoir]: [Autobiography of Gottlieb Isaak](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 1914, translated by Otto Wenzel. · [Archived copy](../../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)
 [^deaths]: Indexes of [Sofiental deaths, 1860–89](https://www.blackseagr.org/pdfs/st-petes/sofiental-deaths-186x-188x.pdf), Black Sea German Research, and [Bessarabian deaths, 1870–79](https://www.odessa3.org/collections/stpete/bess/link/bes187xd.txt), Odessa Digital Library. · [Parish records](../../research/sources/bessarabia/sofiental-births-deaths-1862-1885.md#deaths)
 [^lease]: [“Lease,”](https://ru.wikisource.org/w/index.php?oldid=3904397) *Brockhaus and Efron Encyclopedic Dictionary*, 1890 (in Russian). · [English translation](../../research/sources/bessarabia/lease-arenda-brockhaus-efron-1890-en.md)
 [^tenants]: A. N. Egunov, *Bessarabia Province in 1870–1875*, 1878, [preface, p. 3](https://elib.rgo.ru/bitstream/123456789/218050/1/10000544_Egunov%2c%20Aleksandr%20Nikolaevich%20%281824-1897%29.%20Bessara.pdf#page=11) (in Russian). · [Research notes](../../research/dossiers/places/sofiental-bessarabia.md#land-and-houses)
