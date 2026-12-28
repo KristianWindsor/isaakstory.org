@@ -19,7 +19,7 @@ related_ids:
 
 # Mewing & Isaak Hardware
 
-Last researched 2026-12-26.
+Last researched 2026-12-28.
 
 The store stood on the northwest corner of Main and Second in [Eureka](eureka-south-dakota.md), today G Avenue and 8th Street, on Lot 1, Block 2 of the Original Plat. David Isaak and Charles Mewing started the business in 1890 and put up the two-storey building in 1892.[^shop] The family still ran a shop in it in 1937. Keep four things apart: **the building, the land, the firm and the home upstairs**. They changed on different dates.
 
@@ -46,7 +46,7 @@ The store stood on the northwest corner of Main and Second in [Eureka](eureka-so
 
 **The numbers move.** Sanborn’s 309 is the jewelry shop on Lot 2 in 1893 and the west half of Lot 1 from 1898. The store stays 310 until 1921.
 
-**The grain warehouse next door was probably Solomon’s.** The pioneer plan in the town history puts “S. Isaak and Sprecher Grain House” immediately west of “Isaak and Mewing Hardware”.[^plat] The plan has no date. Solomon held Lot 2 later, in 1921 and 1930.[^deeds]
+**The grain warehouse next door was probably Solomon’s.** The pioneer plan in the town history puts “S. Isaak and Sprecher Grain House” immediately west of “Isaak and Mewing Hardware”.[^plat] The plan has no date. Solomon held Lot 2 later, in 1921 and 1930.[^deeds] The [20 June 1902 newspaper](https://www.loc.gov/resource/sn99062853/1902-06-20/ed-1/?sp=1) now confirms that [Isaak & Sprecher](../../sources/dakota/newspapers/eureka-post-grain-trade-1902-1906.md#june-20-1902) had dealt in flour and feed for years before combining with Robb. The [sequence of firms](../topics/isaak-keim-partnership.md#what-changed-hands-in-1902) strengthens this identification without fixing the tenant on survey day.
 
 **Iron clad** means sheet metal over a wooden frame. The [enlarged front](../../../website/img/photos/1892-eureka-hardware-store.jpg) shows it pressed to look like stone blocks.
 
