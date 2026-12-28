@@ -5,7 +5,7 @@
 # ///
 """Build the migration globe's closer relief sheets. See docs/globe.md.
 
-uv run scripts/build-relief.py FOLDER [--download] [--wider]
+uv run scripts/build-relief.py FOLDER [--download] [--wider | --us]
 FOLDER caches AWS Terrain Tiles (GeoTIFF, Web Mercator).
 """
 import argparse
@@ -84,33 +84,55 @@ WIDER = {
 
 def grid(prefix, west, south, columns, zoom=9):
     """Overlap by a quarter sheet so the feathered edges meet at full strength."""
-    dx, dy = (3.60, 2.94) if zoom == 9 else (2.20, 1.76)
-    step = (2.70, 2.18) if zoom == 9 else (1.65, 1.30)
+    dx, dy, sx, sy = {8: (10, 8, 7.5, 6), 9: (3.60, 2.94, 2.70, 2.18), 10: (2.20, 1.76, 1.65, 1.30)}[zoom]
+    result = {}
     for row, cols in enumerate(columns):
         for i in cols:
-            x, y = west + i * step[0], south + row * step[1]
-            WIDER[f'{prefix}-{row}-{i}'] = (zoom, round(x, 2), round(y, 2), round(x + dx, 2), round(y + dy, 2))
+            x, y = west + i * sx, south + row * sy
+            result[f'{prefix}-{row}-{i}'] = (zoom, round(x, 2), round(y, 2), round(x + dx, 2), round(y + dy, 2))
+    return result
 
 
 # Omit sheets wholly at sea or far outside the outline of California.
-grid('california', -125.45, 31.55, [[1, 2, 3], [1, 2, 3], [0, 1, 2, 3], [0, 1, 2], [0, 1]])
-grid('pontus', 26.15, 39.25, [range(6), range(6), range(6), range(1, 5)])
+WIDER.update(grid('california', -125.45, 31.55, [[1, 2, 3], [1, 2, 3], [0, 1, 2, 3], [0, 1, 2], [0, 1]]))
+WIDER.update(grid('pontus', 26.15, 39.25, [range(6), range(6), range(6), range(1, 5)]))
 
 
 # Smaller sheets cover the entire state and the shore of the Black Sea.
-grid('california-close', -125.1, 31.95, [
+WIDER.update(grid('california-close', -125.1, 31.95, [
     range(2, 7), range(2, 7), range(1, 7), range(1, 6),
     range(5), range(4), range(4), range(4),
-], zoom=10)
-grid('pontus-close', 26.55, 40.15, [
+], zoom=10))
+WIDER.update(grid('pontus-close', 26.55, 40.15, [
     range(10), [0, 1, 3, 4, 5, 7, 8, 9], [0, 1, 3, 4, 5, 6, 7, 8],
     range(8), range(1, 8), [6, 7],
-], zoom=10)
+], zoom=10))
 WIDER.update({
     'yosemite': (11, -120.16, 37.37, -119.04, 38.16),
     'golden-gate': (11, -122.91, 37.32, -121.77, 38.16),
     'batumi': (11, 41.12, 41.2, 42.34, 42.1),
 })
+
+
+# Continue the California grid east and north. These inclusive column ranges
+# run from south to north, following the lower 48 with about a degree to spare
+# beyond the border. Keep the original California filenames at all levels.
+def rows(*bands):
+    for band in bands:
+        yield [col for first, last in zip(band[::2], band[1::2]) for col in range(first, last + 1)]
+
+
+US = grid('us-8', -127.5, 21, rows((3, 6), (0, 6), (0, 7), (0, 8), (0, 7)), 8)
+US.update(grid('us-9', -128.15, 22.83, rows(
+    (10, 11, 16, 18), (9, 11, 16, 18), (8, 17), (3, 18), (2, 19), (1, 19),
+    (1, 19), (0, 21), (0, 21), (0, 22), (0, 16, 18, 22), (0, 16, 21, 22), (0, 13),
+), 9))
+US.update(grid('us-10', -126.75, 22.85, rows(
+    (25, 28), (16, 18, 25, 28), (15, 18, 26, 28), (13, 19, 21, 23, 25, 28), (12, 28),
+    (8, 28), (4, 28), (3, 29), (2, 31), (2, 31), (1, 31), (1, 31), (0, 32), (0, 34),
+    (0, 34), (0, 36), (0, 36), (0, 26, 30, 36), (0, 26, 33, 36), (0, 24, 34, 35), (0, 23),
+), 10))
+US = {name: area for name, area in US.items() if area not in WIDER.values()}
 
 
 def mercator(lat):
@@ -186,16 +208,21 @@ def shade(height, sheet):
     return Image.fromarray(np.clip(128 + 86 * light, 0, 255).astype('uint8'))
 
 
-def build(folder, sheets):
+def render(folder, name, sheet):
+    hill = shade(mosaic(folder, sheet), sheet)
+    quality = 74 if name in SHEETS else (64 if sheet[0] >= 10 else 66)
+    out = DATA / f'relief-{name}.webp'
+    hill.save(out, quality=quality, method=5)
+    print(name, hill.size, out.stat().st_size, flush=True)
+
+
+def build(folder, sheets, jobs=1):
+    with ThreadPoolExecutor(jobs) as pool:
+        list(pool.map(lambda name: render(folder, name, sheets[name]), sheets))
     entries = []
-    for name, sheet in (SHEETS | WIDER).items():
+    for name, sheet in (SHEETS | WIDER | US).items():
         z, west, south, east, north = sheet
         out = DATA / f'relief-{name}.webp'
-        if name in sheets:
-            hill = shade(mosaic(folder, sheet), sheet)
-            quality = (64 if z >= 10 else 66) if name in WIDER else 74
-            hill.save(out, quality=quality, method=5)
-            print(name, hill.size, out.stat().st_size, flush=True)
         with Image.open(out) as image:
             entries.append(dict(name=name, bounds=[west, south, east, north], width=image.width, height=image.height))
     (DATA / 'relief.json').write_text('[\n  ' + ',\n  '.join(map(json.dumps, entries)) + '\n]\n')
@@ -205,9 +232,12 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('folder', type=Path)
     parser.add_argument('--download', action='store_true')
-    parser.add_argument('--wider', action='store_true', help='only rebuild the outer and coastal sheets')
+    parser.add_argument('--jobs', type=int, default=1, help='number of sheets to shade in parallel')
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument('--wider', action='store_true', help='rebuild the outer and coastal sheets')
+    group.add_argument('--us', action='store_true', help='rebuild the US extension to the California grid')
     args = parser.parse_args()
-    sheets = WIDER if args.wider else SHEETS | WIDER
+    sheets = US if args.us else WIDER if args.wider else SHEETS | WIDER | US
     if args.download:
         download(args.folder, sheets)
-    build(args.folder, sheets)
+    build(args.folder, sheets, args.jobs)
