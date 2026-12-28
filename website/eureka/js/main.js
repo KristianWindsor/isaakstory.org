@@ -451,13 +451,13 @@ async function start() {
       if (modern) scene.add(modern.ground);
       else ground.show(masks);
       riding.streets = place.streets;
-      others.visit(year, life);
       controls.fence(modern?.edges);
       sun.cover(modern?.edges);
       $('coverage').hidden = controls.map || !!modern; // only the old years have hatched ground
       transition = previous && !controls.still && !controls.map && !finder.held ? { from: previous.year, elapsed: 0 } : null;
       season.set(year, year, 1);
       sun.shadow.needsUpdate = true;
+      others.visit(year, life);
     } else {
       for (const b of survey.buildings) {
         const [x, z] = centroid(b.parts[0].poly);
