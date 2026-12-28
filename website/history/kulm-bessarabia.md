@@ -45,7 +45,7 @@ The Crown granted land to the colony as a whole. It belonged to the community pe
 
 There was too little land almost from the start. In 1818 the settlers already had less than the promised 60 desyatinas per family.[^first] By 1827 surveyors reckoned the shortage at the equivalent of 15 farms.[^survey] Between 1827 and 1875 the population nearly tripled while the original grant stayed the same. By then there were fewer than 3 desyatinas (8 acres) for each person, down from more than 8.[^survey][^egunov] Under the colonial statute a farm passed undivided to one son, normally the youngest.[^statute] His brothers had to learn a trade, work for others or look for land outside the colony.
 
-[Karl Isaak](karl-isaak-1796.md) held farm no. 93 and had at least seven sons.[^farms] Gottlieb and Louise left about 1861 because of what he called “the shortage of land.”[^memoir] [Christian Isaak](christian-isaak-1821.md), a son of Karl’s brother [Michel](johann-michael-isaak-1794.md), stayed in Kulm until he emigrated in 1886.
+[Karl Isaak](karl-isaak-1796.md) held farm no. 93 and had at least seven sons.[^farms] Gottlieb and Louise left about 1861 because of what he called “the shortage of land.”[^memoir]
 
 ## Colony and tenant village
 
@@ -86,7 +86,7 @@ Cholera killed twenty people in July 1831, and an earthquake in 1839 dried up so
 
 ## Later history
 
-From the 1870s many families left for Dakota Territory, where settlers gave the name Kulm to a town in what is now North Dakota. Bessarabia became Romanian in 1918 and Soviet in June 1940. That fall the remaining Germans were resettled under an agreement between Germany and the Soviet Union. The last service in the church was held on September 29, 1940.[^resettlement]
+From the 1870s many families left for Dakota Territory, where settlers gave the name Kulm to a town in what is now North Dakota. [Christian Isaak](christian-isaak-1821.md), a nephew of Karl, settled near it in 1887 with his sons. Bessarabia became Romanian in 1918 and Soviet in June 1940. That fall the remaining Germans were resettled under an agreement between Germany and the Soviet Union. The last service in the church was held on September 29, 1940.[^resettlement]
 
 ## References
 
