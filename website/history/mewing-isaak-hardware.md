@@ -8,7 +8,7 @@ facts:
   Founders: [Charles Mewing](charles-mewing.md) and [David Isaak](david-isaak-1860.md)
   Building: 1892, west half added in 1913
   Location: Main and Second Streets, now G Avenue and 8th Street
-  Last known owner: Edward Isaak, 1942
+  Managers from 1935: "[Edward Isaak](edward-isaak-1889.md) and Hulda Droste"
 ---
 # Mewing & Isaak Hardware
 
@@ -58,7 +58,7 @@ Someone later wrote the partners’ names on both pictures in blue. Outside, a l
 
 ## From plows to corn flakes
 
-The first store sold plows, stoves, lamps, paint, brooms, clocks, horse collars and baby buggies.[^photo][^inside] Groceries came with Hetzler in 1898.[^history] In 1904 David was advertising Watkins medicines and stock feed in the town’s German newspaper.[^watkins] By 1905 the North American Storage Company was buying cream, butter and eggs from farmers in the building,[^cream] and David’s son Albert soon became its manager.[^directory] In 1909 David was buying them himself and promised “always the highest market price.”[^sale]
+The first store sold plows, stoves, lamps, paint, brooms, clocks, horse collars and baby buggies.[^photo][^inside] Groceries came with Hetzler in 1898.[^history] In 1904 David was advertising Watkins medicines and stock feed in the town’s German newspaper.[^watkins] By 1905 the North American Storage Company was buying cream, butter and eggs from farmers in the building,[^cream] and David’s son [Albert](albert-isaak-1887.md) soon became its local manager.[^directory] In November 1906 Albert advertised an offer of 23 cents for good separator cream.[^cream-price] In 1909 David was buying them himself and promised “always the highest market price.”[^sale]
 
 In October 1909 David announced “The First Real, Big, Cheap Sale!” The town had never seen one like it, his advertisement said, “no matter how loud our competitors’ shouting.” Children’s mittens were two cents and a steel shovel was 68. A washing machine cost $6.48. A steel range was marked down from $35 to $28.95 and corn flakes from ten cents to seven. Anyone who spent $50 took home a wool rug.[^sale] Three pages later a rival, the Golden Rule, gave five reasons why it didn’t shout about sales. The first was that it had no old goods to get rid of.[^rival]
 
@@ -68,13 +68,17 @@ In October 1909 David announced “The First Real, Big, Cheap Sale!” The town 
 
 ## The radio workshop
 
-In either 1910[^radio] or 1912[^calls] David’s son Edward and J. A. Gardner, the manager of the telephone office, began building a wireless set on the store’s rear platform. Dr. J. O. F. Kraushaar wound the coils by hand, and the three of them often worked into the small hours. Their signals eventually reached New York, Texas and the Pacific coast.
+David’s son [Edward](edward-isaak-1889.md) and J. A. Gardner, the manager of the telephone office, experimented with wireless receivers on the store’s rear platform in the early 1910s.[^radio] Dr. J. O. F. Kraushaar wound the coils by hand, and the three of them often worked into the small hours. Their signals eventually reached New York, Texas and the Pacific coast.
 
-When the United States entered the First World War, the government ordered the station dismantled.[^radio] It was 9TZ before the war and 9PI afterward.[^calls]
+The Bureau of Navigation listed both men as owners of station 9TZ in August 1916.[^license] When the United States entered the First World War, the government ordered the station dismantled.[^radio] It operated after the war as 9PI.[^calls]
 
 ## The variety store
 
-David died in December 1917, soon after his son Albert had joined the army. Edward ran the store alone until Albert came home from France in 1919, and they changed the stock to variety goods. Albert and his wife, [Eva](eva-roesch-isaak-1900.md), managed it from 1925. From 1930 they sold dry goods and women’s clothing while Edward and his wife looked after home goods. In 1935 Albert and Eva bought a store in Cedar Falls, Iowa. Edward and his wife stayed, and the old building was remodeled.[^history]
+David’s children [Josephine](josephine-isaak-1885.md), Albert and Edward had helped in the store since about 1901. David died in December 1917, soon after Albert entered the army. Edward ran the store alone until Albert came home from France in 1919. The family switched to variety goods.[^history]
+
+Their mother, Hanna, also worked in the business. In January 1920 the census listed her as a clerk and described the store as her own. Edward was a clerk in the same household. In the first ward, Albert was a general-store clerk working for wages.[^widow][^clerk] In September David’s father, Gottlieb, deeded his interest in the corner lot to Hanna for $90.[^lot]
+
+Albert and his wife, [Eva](eva-roesch-isaak-1900.md), managed the store from 1925. In 1930 Edward and his wife took over home goods. Albert and Eva kept dry goods and added women’s clothing. In 1935 they bought [a store in Cedar Falls, Iowa](apparel-art.md). Edward and his wife stayed in Eureka to manage the remodeled store.[^history]
 
 In 1937 the store printed a list of the names it had used.[^names]
 
@@ -102,7 +106,11 @@ The outside stairway was already there in 1893,[^maps] so the upper floor had it
 
 ## After 1937
 
-The store was still open in 1937.[^names] A fire map corrected in 1939 shows it with a new neighbor to the west.[^corrected] On October 14, 1942, David’s widow, Hanna, and her other children signed their shares of the lot over to Edward.[^deed] No later record of the store has been found.
+A fire map corrected in 1939 shows a new neighbor to the west.[^corrected] The following spring the census listed Edward as proprietor of the variety store and his wife Hulda as a saleswoman. Both reported fifty-two weeks of work in 1939.[^edward]
+
+On October 14, 1942, Hanna, Josephine, Albert and Eva conveyed their interests in the lot to Edward. The deed covered the real estate. It gives no price for the stock or equipment.[^deed]
+
+By April 1950 Edward was retired and living in Texas.[^texas] In the 1951 high school yearbook, Isaak’s Variety Store called itself “School Supply Headquarters” and gave its telephone number, 120.[^ad]
 
 ## References
 
@@ -129,3 +137,12 @@ The store was still open in 1937.[^names] A fire map corrected in 1939 shows it 
 [^allegra]: Allegra McBirney, [“Grandfather Isaak’s General Store,”](../../research/sources/dakota/grandfather-isaaks-general-store.md) family memoir.
 [^corrected]: Sanborn map of 1921, [corrected to June 1939, sheet 4](https://tile.loc.gov/image-services/iiif/service:gmd:gmd418m:g4184m:g4184em:g082301939:08230_1939-0004/full/pct:50/0/default.jpg).
 [^deed]: McPherson County deeds, [book 53, p. 491](../../research/sources/dakota/img/mcpherson-county-isaak-deeds-1891-1942/book-53-p491.png). · [Summaries](../../research/sources/dakota/mcpherson-county-isaak-deeds-1891-1942.md)
+
+[^cream-price]: [*Die Eureka Post*, November 14, 1906, image 6](https://www.loc.gov/resource/sn99062854/1906-11-14/ed-1/?sp=6), Albert Isaak’s notice above the item about Emma Schwalen.
+[^lot]: McPherson County, [deed book 45, p. 103](../../research/sources/dakota/img/mcpherson-county-isaak-deeds-1891-1942/book-45-p103.png), September 26, 1920. · [Summaries](../../research/sources/dakota/mcpherson-county-isaak-deeds-1891-1942.md)
+[^license]: “Amateur Radio Stations Licensed by the Bureau of Navigation During the Month of August, 1916,” [*Electrical Experimenter*, April 1917, p. 910](https://www.worldradiohistory.com/Archive-Electrical-Experimenter/EE-1917-04.pdf#page=48), Ninth District, 9TZ.
+[^widow]: [1920 census, Eureka](https://archive.org/details/14thcensusofpopu1718unit/page/n491/mode/1up), sheet 7A, lines 48–50. · [Transcription](../../research/sources/dakota/1920-census-eureka-bank-workers.md)
+[^clerk]: [1920 census, Eureka](https://archive.org/details/14thcensusofpopu1718unit/page/n486/mode/1up), sheet 4B, lines 84–85. · [Transcription](../../research/sources/dakota/1920-census-eureka-albert-isaak.md)
+[^edward]: [1940 census, Eureka](https://nara-1940-census.s3.amazonaws.com/population-schedules/sd/mcpherson-county/ed/45-2/m-t0627-03861-00580.jpg), sheet 5A, lines 25–27. · [Transcription](../../research/sources/dakota/1940-census-eureka-isaak-households.md)
+[^texas]: [1950 census, Hidalgo County, Texas](https://nara-1950-census.s3.amazonaws.com/1950census/43290879-Texas/43290879-Texas-124779/43290879-Texas-124779-0017.jpg), ED 108-44, sheet 16, lines 17–18, and Richard A. Isaak, [*Isaak Familytree*](../../research/sources/dakota/isaak-family-tree-1952.md#david-isaak-of-eureka), 1952. · [Transcription](../../research/sources/dakota/1950-census-hidalgo-edward-isaak.md) · [Research notes](../../research/dossiers/people/edward-isaak-1889.md#outside-mcallen)
+[^ad]: [Eureka High School yearbook, 1951](https://core-docs.s3.amazonaws.com/documents/asset/uploaded_file/1366953/1951.pdf#page=54), p. 50, “EHS Boosters,” right column.
