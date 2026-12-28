@@ -10,13 +10,11 @@ const YEARS = [1893, 1898, 1904, 1913, 1921], NOW = 2026;
 const DRAFTING = 4; // feet by which two sheets can draw one wall apart, or 2 mm on paper. The store alone measures 22 to 25 feet wide.
 const file = new URL('../website/eureka/data/continuity.json', import.meta.url);
 
-const HOUSE = new Set(['dwelling']), FARM = new Set(['stable', 'shed', 'autohouse', 'livery', 'ice', 'coal', 'granary', 'warehouse', 'elevator', 'lumber']);
-const family = (kind) => (HOUSE.has(kind) ? 'house' : FARM.has(kind) ? 'farm' : kind === 'church' || kind === 'school' || kind === 'depot' ? kind : 'trade');
 const masonry = (part) => ['brick', 'tile', 'concrete', 'stone'].includes(part.wall);
 
 await withScripts(async (load) => {
   const { area, bounds, clockwise, inside } = await load('kit.js');
-  const { dressed } = await load('landmarks.js');
+  const { dressed } = await load('landmarks.js'), { family, idle } = await load('continuity.js');
   const surveys = Object.fromEntries([...YEARS, NOW].map((y) => [y, data(y)])), looks = data('looks').buildings;
   const size = (p) => Math.abs(area(p.poly)), solid = (b) => { const s = b.parts.filter((p) => !p.porch); return s.length ? s : b.parts; };
   const main = (b) => solid(b).reduce((a, p) => (size(p) * (p.storeys || 1) > size(a) * (a.storeys || 1) ? p : a));
@@ -52,7 +50,7 @@ await withScripts(async (load) => {
       const pairs = [];
       for (const b of surveys[year].buildings) if (!line.has(b)) for (const a of surveys[YEARS[k]].buildings) {
         if (line.get(a)?.[year]) continue;
-        const [p, q] = [bounds(main(a).poly), bounds(main(b).poly)];
+        const [p, q] = [a, b].map((o) => bounds(solid(o).flatMap((s) => s.poly)));
         if (p[0] > q[2] || q[0] > p[2] || p[1] > q[3] || q[1] > p[3]) continue;
         if (YEARS.slice(k + 1, n).some((y) => covers(surveys[y], a))) continue; // gone in between
         const score = fit(a, b); if (score) pairs.push([score + (a.id === b.id ? .1 : 0), a, b]);
@@ -74,11 +72,12 @@ await withScripts(async (load) => {
   const out = lines.map((l) => {
     const years = YEARS.filter((y) => l[y]), all = years.map((y) => l[y]), drawn = {};
     const note = (year, part, what) => { const i = l[year].parts.indexOf(part); Object.assign((drawn[year] ||= {})[i] ||= {}, what); };
-    const hand = all.some((b) => dressed(looks, b)); // drawn from a photograph or by its own code, at fixed places
+    const hand = all.some((b) => dressed(looks, b)), kinds = new Set(all.map((b) => b.kind)); // drawn from a photograph or by its own code, at fixed places
 
-    // The kind of building it mostly was. A vacant one says nothing. Between two, a barn beats a shop, then the first.
-    const votes = new Map(); for (const b of all) if (!/^vacant/i.test(b.use)) votes.set(b.kind, (votes.get(b.kind) || 0) + 1);
-    const most = Math.max(...votes.values()), tied = [...votes].filter(([, n]) => n === most).map(([k]) => k), kind = tied.find((k) => tied.length > 1 && FARM.has(k)) || tied[0] || all[0].kind;
+    // The kind of building it mostly was. A vacant or unfinished one says nothing. Between two, a shop beats a barn, then the first.
+    const votes = new Map(); for (const b of all) if (!idle(b) && b.kind !== 'construction') votes.set(b.kind, (votes.get(b.kind) || 0) + 1);
+    const most = Math.max(...votes.values()), tied = [...votes].filter(([, n]) => n === most).map(([k]) => k), kind = tied.find((k) => family(k) !== 'farm') || tied[0] || all[0].kind;
+    const special = hand || kinds.has('elevator') && kinds.size > 1; // drawn differently in some year, whatever the maps leave open
     const faces = [...all.reduce((m, b) => (b.faces ? m.set(b.faces, (m.get(b.faces) || 0) + 1) : m), new Map())].sort((a, b) => b[1] - a[1])[0]?.[0];
 
     // The same part in other surveys: nearly the same outline, and the main part with the main part
@@ -105,7 +104,7 @@ await withScripts(async (load) => {
         if (pitch > .3 && pitch < 1.3) Object.assign(roof, { shape: q.roof_shape, ...(along && { ridge: along }), pitch });
       }
     }
-    return { l, years, all, hand, kind, faces, roof, drawn, note };
+    return { l, years, all, hand, special, kind, faces, roof, drawn, note };
   });
 
   // One outline where the sheets differ by no more than their own drafting
@@ -128,7 +127,7 @@ await withScripts(async (load) => {
       const from = sides(shape[y]).map((s) => ({ ...s, move: sides(model).filter((q) => q.n[0] * s.n[0] + q.n[1] * s.n[1] > .99).map((q) => (off(s, q.a) + off(s, q.b)) / 2).sort((u, v) => Math.abs(u) - Math.abs(v))[0] ?? 0 }));
       const m = main(b), next = b.parts.map((p) => (p === m ? model : clockwise(p.poly).map((c) => {
         const move = [0, 0]; // a wing goes along with the wall it stands against or lines up with
-        for (const s of from) if (Math.abs(off(s, c)) < .45 && Math.abs(move[0] * s.n[0] + move[1] * s.n[1]) < .01) { move[0] += s.n[0] * s.move; move[1] += s.n[1] * s.move; }
+        for (const s of from) if (Math.abs(off(s, c)) < (p.porch ? 1 : .45) && Math.abs(move[0] * s.n[0] + move[1] * s.n[1]) < .01) { move[0] += s.n[0] * s.move; move[1] += s.n[1] * s.move; }
         return [round(c[0] + move[0]), round(c[1] + move[1])];
       })));
       if (next.some((poly, i) => { const was = area(clockwise(b.parts[i].poly)); return poly !== model && (area(poly) < was * .75 || area(poly) > was * 1.33); })) continue; // a wing squeezed or stretched
@@ -143,11 +142,14 @@ await withScripts(async (load) => {
     }
   }
 
-  const list = out.filter((o) => o.years.length > 1 || o.l[NOW]).map(({ l, years, kind, faces, roof, drawn }) => ({
-    ids: Object.fromEntries([...years, ...(l[NOW] ? [NOW] : [])].map((y) => [y, l[y].id])), kind, ...(faces && { faces }), ...(roof.shape && { roof }), ...(Object.keys(drawn).length && { drawn }),
+  const list = out.filter((o) => o.years.length > 1 || o.l[NOW]).map(({ l, years, special, kind, faces, roof, drawn }) => ({
+    ids: Object.fromEntries([...years, ...(l[NOW] ? [NOW] : [])].map((y) => [y, l[y].id])), kind, ...(special && { special }), ...(faces && { faces }), ...(roof.shape && { roof }), ...(Object.keys(drawn).length && { drawn }),
   })).sort((a, b) => { const [p, q] = [a, b].map((o) => Object.entries(o.ids)[0]); return p[0] - q[0] || (p[1] < q[1] ? -1 : p[1] > q[1] ? 1 : 0); });
-  const about = 'Buildings that stand on more than one survey, matched by scripts/match-buildings.mjs from their outlines, walls and uses. The 3D town gives each of them one paint, roof and set of windows. Do not edit by hand: change the survey files and run the script again. ids gives the building in each year. kind is the use it had in most surveys. roof is measured on the roof of 2026. drawn lists, by year and part, what the model takes from another year: a height, the covering that decides the slope of a roof (laid), or an outline that differs by 4 feet or less. The survey files keep what each map shows.';
+  const about = 'Buildings that stand on more than one survey, matched by scripts/match-buildings.mjs from their outlines, walls and uses. The 3D town gives each of them one paint, roof and set of windows. Do not edit by hand: change the survey files and run the script again. ids gives the building in each year. kind is the use it had in most surveys. special marks one that the model draws by hand in some year. faces is the side it faces where a map does not say. roof is measured on the roof of 2026. drawn lists, by year and part, what the model takes from another year: a height, the covering that decides the slope of a roof (laid), or an outline that differs by 4 feet or less. The survey files keep what each map shows.';
   const text = `{\n "about": ${JSON.stringify(about)},\n "buildings": [\n${list.map((o) => '  ' + JSON.stringify(o)).join(',\n')}\n ]\n}\n`;
+  // What settle() writes on a building must not hide something that a survey records under the same name
+  const own = ['line', 'seed', 'since', 'mostly', 'form', 'front'], taken = Object.entries(surveys).flatMap(([y, s]) => s.buildings.flatMap((b) => [...own.filter((k) => k in b), ...b.parts.flatMap((p) => ['traced', 'laid'].filter((k) => k in p))].map((k) => `${y} ${b.id} ${k}`)));
+  if (taken.length) throw new Error('js/continuity.js would overwrite: ' + taken.join(', '));
   const count = (f) => list.reduce((n, o) => n + Object.values(o.drawn || {}).filter((d) => Object.values(d).some(f)).length, 0);
   console.log(`${list.length} buildings on two or more surveys. Borrowed: ${count((d) => d.height_from)} heights, ${count((d) => d.laid)} roof slopes, ${count((d) => d.poly)} outlines, ${list.filter((o) => o.roof).length} measured roofs.`);
   if (process.argv.includes('--check')) { if (readFileSync(file, 'utf8') !== text) throw new Error('continuity.json is out of date: run scripts/match-buildings.mjs'); } else writeFileSync(file, text);

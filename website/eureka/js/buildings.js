@@ -52,7 +52,7 @@ export function wallHeight(b, p) {
   if (p.height) return p.height;
   if (p.height_from) return p.height_from[1];
   if (p.height_photo) return p.height_photo[1]; // [source, feet], measured in a photograph
-  const n = p.storeys || 1, k = b.form || b.kind;
+  const n = p.storeys || 1, k = b.mostly || b.kind;
   if (k === 'church') return n >= 2 ? 14 + 7 * n : p.tall_as ? 14 : 11;
   if (k === 'dwelling') return n >= 2 ? 18.5 : n > 1 ? 12.5 : 9.8;
   if (k === 'stable' || k === 'livery') return n >= 2 ? 17 : n > 1 ? 12 : p.tall_as ? 12 : k === 'livery' ? 12 : 8.8;
@@ -63,7 +63,7 @@ export function wallHeight(b, p) {
 
 /** The paint the older years give a building of 2026 that still stands, or nothing if it was bare wood. */
 export function oldPaint(b) {
-  const { wall, wallColor } = Builder.prototype.look.call({ looks: {}, roll: Builder.prototype.roll }, { ...b, form: b.line.kind, since: +Object.keys(b.line.ids)[0], notes: [] }, {}, seeded(b.seed));
+  const { wall, wallColor } = Builder.prototype.look.call({ looks: {}, roll: Builder.prototype.roll }, { ...b, mostly: b.line.kind, since: +Object.keys(b.line.ids)[0], notes: [] }, {}, seeded(b.seed));
   return wall === L.clapboard ? wallColor : null;
 }
 
@@ -90,7 +90,7 @@ export class Builder {
   roll(b, name) { return seeded((b.seed || b.id) + '/' + name); }
 
   look(b, p, rnd) {
-    const wall = p.wall || 'frame', early = (b.since || this.year) < 1910, k = b.form || b.kind, note = (b.notes || []).join(' ');
+    const wall = p.wall || 'frame', early = (b.since || this.year) < 1910, k = b.mostly || b.kind, note = (b.notes || []).join(' ');
     let layer = L.clapboard, color, trim = rnd.pick(TRIM);
     const plainFrame = k === 'stable' || k === 'shed' || k === 'autohouse' || k === 'livery' || k === 'ice' || k === 'coal' || k === 'lumber';
     { // painted or bare wood; drawn for every building, so that new cladding leaves the doors and roof alone

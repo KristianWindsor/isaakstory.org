@@ -321,8 +321,8 @@ export class Guide {
       d.append(note('Paint, doors, windows and signs are imagined unless a record describes them, and so are walls not listed here. The cars and people are imagined too.'));
       if (b) d.append(note('Measurements follow the edge of the roof, a foot or two past the walls.'));
     } else d.append(note((jubilee && look.jubilee.why) || place?.model || (fromPhoto && look.why) || 'The model estimates paint, roof pitch, most doors and windows, and heights absent from the survey. The trees, the traffic and most of the people are illustrative.'));
-    const alike = b && !measured && !jubilee && !fromPhoto && Object.keys(b.line?.ids || {}).filter(y => y < 2000);
-    if (alike?.length > 1) d.append(note('The maps of ' + alike.slice(0, -1).join(', ') + ' and ' + alike.at(-1) + ' seem to show one building here, so the model gives it the same imagined paint, roof and windows in each.'));
+    const alike = b && !measured && !jubilee && !fromPhoto && !b.line?.special && Object.keys(b.line?.ids || {}).filter(y => y < 2000);
+    if (alike?.length > 1) d.append(note('The maps of ' + alike.slice(0, -1).join(', ') + ' and ' + alike.at(-1) + ' seem to show one building here, so the model paints it alike in each.' + (b.line.roof ? ' The roof has the shape measured on the house of 2026, which may be the same one.' : '')));
     if (b && !measured) d.append(note('Measurements span the main section, including projections. Map numbers were assigned by the surveyor. The outlines alone cannot establish who lived here or when a building went up.'));
     if (measured) this.sourcesFor([...this.records(b || water), ...(place?.sources || [])]);
     else this.sourcesFor([...(place?.sources || []), ...(jubilee ? ['jubilee'] : []), ...(fromPhoto ? ['photo-notes'] : []), 'maps', 'plats'], sheet);

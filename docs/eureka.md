@@ -89,10 +89,11 @@ deno run --no-config --no-lock --allow-read --allow-write --allow-env scripts/ma
 ```
 
 - **The survey files stay as traced.** The script only reads them. [continuity.js](../website/eureka/js/continuity.js) applies the matches when a town is built.
-- **Outlines.** Two sheets can draw one unchanged wall a few feet apart. Where the main part differs by 4 feet or less, the model draws one outline in every year. The building’s panel says so and gives the size on that year’s map, and the map view shows that year’s tracing. Larger differences stay.
+- **Outlines.** Two sheets can draw one unchanged wall a few feet apart. Where the main part differs by 4 feet or less, the model draws one outline in every year, unless that would distort a wing or run into a neighbor. The building’s panel says so and gives the size on that year’s map, and the map view shows that year’s tracing. Larger differences stay.
 - **Roofs.** A roof that a map marks with shingles needs a slope, so it stays pitched under tin or tar paper. A house that still stands takes the shape and slope measured on [its roof of 2026](#the-2026-file).
 - **Heights.** A part without a printed height borrows one from another map if the storeys agree.
-- **Uses.** A building keeps the form of its most common use. Stables and garages still get the doors they need, and signs follow the year.
+- **Uses.** A building keeps the paint and height of its most common use. If a map shows a shop where others show a home or a barn, it gets a shopfront and a sign that year. A change from one kind of shop to another changes only the sign. Stables and garages get the doors they need.
+- **Fronts.** The door is on the side of that year’s address. A map without one borrows it from the others.
 - **2026.** A house that fits its 1921 outline keeps its imagined paint, unless a record or a street-level picture describes it.
 
 A match says that the plans look like one building. It is no proof of it. A frame building replaced in brick is never matched.
