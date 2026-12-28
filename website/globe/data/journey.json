@@ -135,7 +135,7 @@
       "title": "Too many sons for one farm",
       "next": "Down to the sea",
       "handoff": {"from": "c117", "to": "c152", "text": "Gottlieb was born in Kulm on October 24, 1834. Karl died on August 25, 1853."},
-      "text": "Karl and Louise’s daughter [Karolina](/history/karolina-isaak-borth-1823) married into the colony of Klöstitz in 1843. Eight of their sons grew up. A farm in Kulm passed undivided to one son, normally the youngest. The others had to learn a trade, work for someone else or look for land outside the colony. Gottlieb was eighteen when his father died. He married [Louise Schulz](/history/louise-schulz-isaak-1838) the next year.",
+      "text": "Eight of Karl and Louise’s sons grew up. A farm in Kulm passed undivided to one son, normally the youngest. The others had to learn a trade, work for someone else or look for land outside the colony. Gottlieb was eighteen when his father died. He married [Louise Schulz](/history/louise-schulz-isaak-1838) the next year.",
       "why": ["Why they left", "“We lived in Kulm for five years, troubled and burdened, primarily because of the shortage of land,” Gottlieb wrote. The village grew, and its land did not."],
       "chart": {"title": "Land for each person in Kulm", "unit": "acres", "rows": [[1827, 23], [1859, 12], [1875, 8]], "note": "The village had about 17,200 acres for 762 people in 1827, 1,454 in 1859 and 2,202 in 1875."},
       "view": [29.05, 46.26, 34, 52],
@@ -149,6 +149,7 @@
       "links": [
         ["Gottlieb on the family tree", "/family-tree/#person/c152"],
         ["Gottlieb’s biography", "/history/gottlieb-isaak-1834"],
+        ["His sister Karolina, who married into Klöstitz in 1843", "/history/karolina-isaak-borth-1823"],
         ["The novel: “The Same Stars”", "/novel/chapter08-the-same-stars"]
       ]
     },
