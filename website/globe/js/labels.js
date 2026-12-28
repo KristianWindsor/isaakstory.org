@@ -7,6 +7,7 @@ export class Labels {
     constructor(root, journey, names, onPlace) {
         this.root = root;
         this.journey = journey;
+        this.controls = [];
         this.names = names.features.map(f => ({ ...f.properties, p: vector(f.geometry.coordinates), el: this.add('span', `name ${f.properties.kind} size${f.properties.size}`, f.properties.name) }));
         this.pins = journey.places.map(place => {
             const el = document.createElement('button');
@@ -17,7 +18,8 @@ export class Labels {
             el.title = place.name;
             el.addEventListener('click', () => onPlace(place.id));
             root.append(el);
-            return { place, p: vector(place.at), el, label: el.lastChild };
+            const visits = journey.stops.filter(s => s.place === place.id).length;
+            return { place, p: vector(place.at), el, label: el.lastChild, visits };
         });
         this.stations = journey.routes.flatMap(route => (route.via ?? []).map(v => ({ route: route.id, p: vector(route.line[v.at]), name: v.name, el: this.add('span', 'station', v.name) })));
         this.faces = new Map(journey.people.map(p => {
@@ -44,10 +46,11 @@ export class Labels {
     }
 
     update(view, { year, active, routes, homes = [], country, color, quiet }) {
-        const { span } = view.now, taken = [], { sizes } = this;
+        const { span } = view.now, { free } = view, taken = [...this.controls], { sizes } = this;
         const measure = el => { if (!sizes.has(el)) sizes.set(el, [el.offsetWidth, el.offsetHeight]); return sizes.get(el); };
         const write = (el, text) => { if (el.textContent !== text) { el.textContent = text; sizes.delete(el); } };
-        const fits = (x, y, w, h, gap = 3) => !taken.some(b => x < b[2] + gap && x + w > b[0] - gap && y < b[3] + gap && y + h > b[1] - gap);
+        const fits = (x, y, w, h, gap = 3) => x >= free.x + gap && x + w <= free.x + free.width - gap && y >= gap && y + h <= free.height - gap
+            && !taken.some(b => x < b[2] + gap && x + w > b[0] - gap && y < b[3] + gap && y + h > b[1] - gap);
         const hide = el => { el.style.visibility = 'hidden'; };
         const put = (el, x, y) => { el.style.visibility = 'visible'; el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`; };
         const inside = at => at && at.x > -40 && at.y > -20 && at.x < view.width + 40 && at.y < view.height + 20;
@@ -64,18 +67,27 @@ export class Labels {
             taken.push([x, y, x + 34, y + 34]);
         }
 
-        const order = [...this.pins].sort((a, b) => (b.place.id === active) - (a.place.id === active) || crowd.has(b.place.id) - crowd.has(a.place.id));
-        const spots = order.map(pin => ({ pin, at: view.project(pin.p) }));
-        for (const { at, pin } of spots) if (inside(at)) taken.push([at.x - 5, at.y - 5, at.x + 5, at.y + 5]);
+        // Show the main stops first. Nearby places get their own tap targets as the globe zooms in.
+        const order = [...this.pins].sort((a, b) => (b.place.id === active) - (a.place.id === active) || crowd.has(b.place.id) - crowd.has(a.place.id) || b.visits - a.visits);
+        const spots = [];
+        for (const pin of order) {
+            const at = view.project(pin.p), id = pin.place.id;
+            const wanted = !quiet || id === active || routes.some(r => r.from === id || r.to === id);
+            if (!wanted || !at || !fits(at.x - 5, at.y - 5, 10, 10) || spots.some(s => Math.hypot(s.at.x - at.x, s.at.y - at.y) < 36)) {
+                hide(pin.el);
+                continue;
+            }
+            spots.push({ pin, at });
+            taken.push([at.x - 5, at.y - 5, at.x + 5, at.y + 5]);
+        }
         for (const { pin, at } of spots) {
             const { el, label, place } = pin, on = place.id === active;
-            if (!inside(at) || quiet && !on && !routes.some(r => r.from === place.id || r.to === place.id)) { hide(el); label.hidden = true; continue; }
             if (el.classList.contains('active') !== on) { el.classList.toggle('active', on); sizes.delete(label); }
             if (on) el.style.setProperty('--color', color); else el.style.removeProperty('--color');
             put(el, at.x, at.y);
             label.hidden = false;
             const [w, h] = measure(label), g = on ? 13 : 9;
-            const spot = [[g, -h / 2], [-g - w, -h / 2], [-w / 2, g - 2], [-w / 2, -g - h + 2]].find(([x, y]) => fits(at.x + x, at.y + y, w, h));
+            const spot = [[g, -h / 2], [-g - w, -h / 2], [-w / 2, -g - h], [-w / 2, g]].find(([x, y]) => fits(at.x + x, at.y + y, w, h));
             label.hidden = !spot;
             if (!spot) continue;
             label.style.transform = `translate(${spot[0].toFixed(1)}px, ${spot[1].toFixed(1)}px)`;

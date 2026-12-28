@@ -5,6 +5,7 @@ import { RADIUS, vector, lonLat, between, angle, clamp, mix, ease, smooth, cross
 import { shared } from './lines.js';
 
 export const WIDEST = 17000, CLOSEST = 6;
+export const WHOLE = { lon: -34, lat: 44, span: 12600, tilt: 0 };
 const FOV = 28, HALF = Math.tan(FOV / 2 * Math.PI / 180);
 
 /** The tilt that suits a distance when the visitor is steering */
@@ -32,7 +33,7 @@ export class View {
         Object.assign(this, { stage, canvas });
         this.redraw = redraw;
         this.camera = new THREE.PerspectiveCamera(FOV, 1, .001, 10);
-        this.now = { lon: -20, lat: 44, span: 15500, tilt: 0 };
+        this.now = { ...WHOLE };
         this.free = { x: 0, y: 0, width: 1, height: 1 }; // the part of the canvas that no panel covers
         this.steer();
     }
@@ -46,7 +47,11 @@ export class View {
     }
 
     /** Pixels for each kilometer at the center of the view */
-    get scale() { return Math.min(this.free.width, this.free.height * 1.3) / this.now.span; }
+    get scale() {
+        // Leave room for both poles at world scale, keeping the closer views framed as before.
+        const aspect = mix(1.3, 1.1, smooth(8000, WHOLE.span, this.now.span));
+        return Math.min(this.free.width, this.free.height * aspect) / this.now.span;
+    }
 
     apply() {
         const { camera, now, width: w, height: h, free } = this;
