@@ -305,7 +305,7 @@ Dates from the Russian Empire are as given. The parish indexes and family histor
 | Gottlieb Isaak | Born 12 December 1830 | Another Kulm boy, son of Johann Michael Isaak and Anna Luise Thum.[^older] |
 | Gottlieb Isaak | 18 January – 24 September 1860 | Son of Karl Isaak and Justine or Justina Lobe. Died at eight months in Kulm.[^infant][^infant-death] |
 | Gottlieb Isaak | 1860–1947 | Son of Christian and Wilhelmine. The Kulm index gives 22 June, the published life 16 July. He calls his wife Christina at the start and Katherine at the end. He came through Baltimore to Scotland in 1886. He dates the trip by way of Ellendale to May 1887, although his later hay and crop dates conflict. He mentions a bricklayer in Kulm, North Dakota.[^other-birth][^other-life][^younger][^ellendale][^kulm-nd] |
-| Gotlieb Isaack | 1872–1888 | Seven years old in 1880, son of August and Christina in dwelling 198. The August next to our family in dwelling 21 was married to Louisa.[^boy][^boy-family][^census] |
+| Gotlieb Isaack | 1872–1888 | Seven years old in 1880, son of [August and Christina](august-isaak-1833.md#the-relationship-to-gottlieb) in dwelling 198. The August next to our family in dwelling 21 was married to Louisa.[^boy][^boy-family][^census] |
 | Gottlieb Isaak | 1883–1961 | Born in South Dakota, married Regina Kittler and became a North Dakota legislator. He filed in Mercer County in 1904. The 1918 atlas shows Gottlieb Isaak holding land in the same section as the 1911 patent, well west of Krem. This fits the younger man’s farm near Golden Valley. The patent gives no age or kinship.[^senator][^senator-family][^later-land][^mercer-atlas][^st-paul] |
 
 ## Where the sources disagree
