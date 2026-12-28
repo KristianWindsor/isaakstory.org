@@ -14,7 +14,7 @@ Johann Isaak (1842–1926), known in South Dakota as John, was a farmer from [Ku
 
 ## Bessarabia
 
-Johann was born on April 17, 1842. His parents were [Karl Isaak](karl-isaak-1796.md) and [Louise Struempske](louise-struempske-1799.md). Among his older brothers were Gottlieb, born in 1834, and August, born in 1839. Johann was eleven when his father died of consumption in August 1853.[^kulm][^book]
+Johann was born on April 17, 1842. His parents were [Karl Isaak](karl-isaak-1796.md) and [Louise Struempske](louise-struempske-1799.md). Among his older brothers were Gottlieb, born in 1834, and [August](/family-tree/#person/c133), born in 1839. Johann was eleven when his father died of consumption in August 1853.[^kulm][^book]
 
 Johann married Karoline Hildebrand on December 24, 1861. By the summer of 1863 the couple were living in [Sofiental](sofiental-bessarabia.md), a village of tenant farmers near the Black Sea. Their daughter Lydia was born there on August 14. Gottlieb and Louise were raising children in the same village.[^marriage][^lydia]
 

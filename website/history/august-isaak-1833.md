@@ -25,7 +25,7 @@ The first eight children were born in Dennewitz between 1856 and 1868. The coupl
 
 In 1868 the family moved to Michaelsfeld in the Caucasus. Richard wrote that his grandfather helped survey new villages there. The settlement was probably the Lutheran colony founded that year on the Dzhiga River north of Anapa, in the Kuban region. Its first settlers came from Bessarabia and Taurida. In 1870 the Isaaks had another son there, [August Jr.](august-isaak-1870.md).[^chart][^kuban]
 
-August Jr. remembered coming to America with his parents in 1878. His father’s obituary puts the family’s arrival in Hutchinson County a year later, on May 3, 1879.[^son][^death]
+The Isaaks came to Dakota Territory by way of [Yankton](yankton-dakota-territory.md). August Jr. remembered the crossing in 1878. His father’s obituary dates it to 1879 and places the family in Hutchinson County on May 3 of that year.[^son][^kuban][^death]
 
 ## The Parkston farm
 
