@@ -130,14 +130,21 @@
       "sources": ["deeds", "robinson", "solomon-sketch", "dossier"]
     },
     {
-      "id": "solomon", "kind": "family", "pin": "Solomon & Maria’s lot", "title": "Solomon and Maria Isaak’s house", "spot": [-306, -706], "certainty": "documented",
+      "id": "solomon", "kind": "family", "pin": "Solomon & Maria Isaak", "pins": { "2026": "Solomon & Maria’s house" }, "title": "Solomon and Maria Isaak’s house", "spot": [-306, -706], "certainty": "documented",
       "where": "First Avenue, at Third", "today": "southeast corner of E Avenue and 9th Street",
-      "buildings": { "1893": "third-103-b", "1898": "third-103", "1904": "third-103", "1913": "third-103", "1921": "third-103", "2026": "third-103" },
+      "buildings": { "1913": "third-103", "1921": "third-103", "2026": "third-103" },
       "story": [
-        "By 1937 [Solomon](/family-tree/#person/c220) and [Maria Isaak](/family-tree/#person/c220s) lived on this corner, once set aside for a water tower. The 1900 census places them on First Avenue and the 1905 deed index names Solomon for this lot. Their move-in date is unknown."
+        "In January 1905 [Solomon Isaak](/family-tree/#person/c220) bought the one-storey house on this corner from C. B. Foncannon, a former principal of the public school. By 1913 it was a two-storey house. Solomon and his wife, [Maria](/family-tree/#person/c220s), still lived here in 1940.",
+        "The land company had once given the lot to the city for a water tower. The tower went up at Fourth and Main instead."
       ],
-      "years": { "2026": "The house on this lot fits the 1921 outline closely and is still two storeys high." },
-      "sources": ["jubilee-book", "census-1900-solomon", "deeds", "dossier"]
+      "years": {
+        "1893": "A one-storey house already stood on this corner. Solomon bought it in 1905.",
+        "1898": "The map shows the one-storey house that Solomon bought in 1905.",
+        "1904": "The map shows the one-storey house that Solomon bought the next January.",
+        "1913": "The house now has two storeys and a bay window.",
+        "2026": "The house on this lot fits the 1921 outline closely and is still two storeys high."
+      },
+      "sources": ["post-1905", "deeds", "map-1904", "map-1913", "jubilee-book", "dossier"]
     },
     {
       "id": "klein", "kind": "family", "pin": "John Klein’s lot", "title": "John Klein’s lot", "spot": [-584, 688], "certainty": "possible",
