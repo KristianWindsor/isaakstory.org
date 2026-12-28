@@ -97,7 +97,7 @@ Of **33** such boys, **two** had the same complete given name as their father. T
 
 ## Could these children belong to one family?
 
-**The dates fit more than one reconstruction.** Richard numbers Johann Michel, Karl, Johann and Christian as the first four sons. If the years 1794, 1796, 1798 and 1800 are right, those four could be brothers. Only Johann’s date comes from Richard’s own line for that son. The other dates come from different records, with competing readings for both Michel and Karl. The chart’s Christian, a blacksmith in Bucharest, still needs to be identified.[^isaak-1952][^memoir][^carl][^fs-profile][^johnson]
+**The dates fit more than one reconstruction.** Richard numbers Johann Michel, Karl, Johann and Christian as the first four sons. If the years 1794, 1796, 1798 and 1800 are right, those four could be brothers. Only Johann’s date comes from Richard’s own line for that son. The other dates come from different records, with competing readings for both Michel and Karl. The chart’s Christian, a blacksmith in Bucharest, was [probably Maria Jeske’s husband](christian-isaak-c1800.md#the-blacksmith-in-bucharest).[^isaak-1952][^memoir][^carl][^fs-profile][^johnson]
 
 The columns show the age each candidate **would turn that year**, calculated by subtraction. For a birth before the parent’s birthday, subtract one. Using Stumpp’s 1759 for Andreas instead would make him one year younger than the 1758 column.[^kulm] The 1763 date for Anna Elisabeth Wittenborg comes from trees. Her marriage to either candidate is unverified. Rows test claims separately, including competing dates for Michael.[^cards][^fs-west][^ages][^isaak-1952]
 

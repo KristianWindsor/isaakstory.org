@@ -2,13 +2,12 @@
 tree: c948
 aliases: Johann Christian Isaak; Christian Isak
 facts:
-  Occupation: Blacksmith[^chart]
   Spouse: Maria Jeske (m. 1825)
   Children: Five
 ---
 # Christian Isaak
 
-Christian Isaak (born c. 1800) was a German colonist in [Kulm](kulm-bessarabia.md), Bessarabia, and probably a brother of [Karl Isaak](karl-isaak-1796.md). He married Maria Jeske in 1825. According to the family tree that [Richard A. Isaak](richard-isaak-1894.md) drew in 1952, he was a blacksmith in Bucharest.
+Christian Isaak (born c. 1800) was a German colonist in [Kulm](kulm-bessarabia.md), Bessarabia, and probably a brother of [Karl Isaak](karl-isaak-1796.md). He married Maria Jeske in 1825, and they had five children. He was probably the blacksmith in Bucharest whom [Richard A. Isaak](richard-isaak-1894.md) placed among Karl’s brothers in his family tree of 1952.
 
 ## Family
 
@@ -36,7 +35,7 @@ The first four were born in Kulm[^births] and the youngest in Tarutino.[^tarutin
 
 ## Bucharest
 
-The birth and death of Johann Friedrich in Tarutino in September 1839 are the last known records of the family in Bessarabia.[^tarutino] The tree of 1952 says that Christian lived in Bucharest and had one son and one daughter, whose names had been forgotten.[^chart] They were probably Johann and Christine.
+The birth and death of Johann Friedrich in Tarutino in September 1839 are the last known records of the family in Bessarabia.[^tarutino] The tree of 1952 says that Karl’s brother Christian was a blacksmith, lived in Bucharest and had one son and one daughter, whose names had been forgotten.[^chart] It names no wife and gives no dates. Maria Jeske’s husband is the only man of that generation called Christian Isaak known in Kulm, and the son and daughter may have been Johann and Christine.
 
 Bucharest was then the capital of Wallachia, a principality under Ottoman suzerainty and Russian protection. About 1840 many German colonists left the Russian Empire for Moldavia and Wallachia. One group lived for a year near Ploiești, north of Bucharest. In 1843 the traveler Karl Koch met Bessarabian Germans on the lower Danube who told him that nearly three hundred families had asked the Ottoman government for land. Most were still in Wallachia, earning a living as carters and laborers.[^traeger]
 

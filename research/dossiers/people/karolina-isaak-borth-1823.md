@@ -1,7 +1,7 @@
 ---
 id: karolina-isaak-borth-1823
 type: person
-title: "Karolina Isaak Borth (1823 – before 1877) and Johann Borth"
+title: "Karolina Isaak Borth (1823 – by March 1877) and Johann Borth"
 aliases:
   - "Karolina Isaak"
   - "Karoline Isaak"
@@ -22,7 +22,7 @@ places:
   - "Klöstitz, Bessarabia (Vesela Dolyna, Ukraine)"
 ---
 
-# Karolina Isaak Borth (1823 – before 1877) and Johann Borth
+# Karolina Isaak Borth (1823 – by March 1877) and Johann Borth
 
 Last researched 28 December 2026.
 
@@ -30,9 +30,9 @@ Last researched 28 December 2026.
 
 She and Johann had **ten** recorded children. He died in July 1861, seven months before the last was born. In January 1864 she married **Ludwig Kuest**, a man of 22.[^kuest] She had died by March 1877, when he appears to have married again.[^wives]
 
-**What remains weak.** I read the decisive index row only in a search engine’s copy of the PDF, and the page itself is still to be seen. Her death hasn’t been found, and none of her children has been traced out of Bessarabia.
+**What remains weak.** I read the decisive index row only in a search engine’s copy of the PDF, and the page itself is still to be seen. Her death hasn’t been found. One granddaughter is [followed at Klöstitz](#did-any-of-the-family-leave) to 1897, and nobody has been traced out of Bessarabia.
 
-**Resume here.** Open the [marriage PDF](https://www.blackseagr.org/pdfs/kloestitz-marr-1834-1843.pdf) and the [personal book](https://www.blackseagr.org/pdfs/konrad/Kloestitz%20Personnel%20Book%201847.pdf) at **167:81a** in a browser. Confirm *Karl*, the ages and the birth date. Then ask for film **1766558**, item 2, p. **171**, the later family book, which should show Karolina, both husbands and her date of death.
+**Resume here.** Open the [marriage PDF](https://www.blackseagr.org/pdfs/kloestitz-marr-1834-1843.pdf) and the [personal book](https://www.blackseagr.org/pdfs/konrad/Kloestitz%20Personnel%20Book%201847.pdf) at **167:81a** in a browser. Confirm *Karl*, the ages and the birth date. Open the [marriages of 1841–80](https://www.blackseagr.org/pdfs/st-petes/kloestitz-marr-1841-1880.pdf) too. That index has columns for ages and fathers, so it may give Karolina’s age in 1864, Ludwig’s status in 1877 and the fathers of the Borth children who married. Then ask for film **1766558**, item 2, p. **171**, the later family book, which should show Karolina, both husbands and her date of death.
 
 ## Whose daughter was she?
 
@@ -75,7 +75,7 @@ The index doesn’t give Johann’s trade. His house was no. **81**.[^wahl]
 |---|---|---|
 | **Louisa** | 6 August 1844 in the personal book[^book] | Died 9 July 1848, aged 3 years, 11 months and 19 days, which points to 20 July 1844[^children] |
 | **Wilhelmina** | 11 January 1846 | Not traced |
-| **Justina** | 12 December 1847 | Married Gottfried Ergetzinger, 10 February 1866. Children 1868–75[^marriages] |
+| **Justina** | 12 December 1847 | Married Gottfried Ergetzinger, 10 February 1866. Births from 1869 to 1875[^marriages] |
 | **Christina** | 30 December 1849 | Married Ludwig Schiefelbein, 27 November 1869. Died 25 July 1874[^marriages] |
 | **Karolina** | 14 November 1851 | Died June 1854, on the 1st or 4th[^children][^book] |
 | **Friedrich** | 21 March 1854 | Married Christina Zeller, 29 November 1873. Died 25 May 1880[^friedrich] |
@@ -84,7 +84,7 @@ The index doesn’t give Johann’s trade. His house was no. **81**.[^wahl]
 | **Ludwig** | 30 April 1860 | Not traced |
 | **Maria** | 22 February 1862, father marked deceased | Married Friedrich Kuest, 28 December 1879. Children 1882–84[^marriages] |
 
-The birth and death rows name Johann and usually Karolina *Isaak*. The later marriages name no parents. Name, village and age support them, and house 81 supports Friedrich and Johann.[^wahl]
+The birth and death rows name Johann and usually Karolina *Isaak*. The later marriages name no parents in Walker or Drefs. Name, village and age support them, and house 81 supports Friedrich and Johann.[^wahl] BSGR’s index of the same marriages has a column for fathers. One search extract gives “Borth Friedrich 19 Johann 29-Nov 1873 Zeller Christina 20 Friedrich”. Later searches didn’t bring the file up again, so the other rows are still to be read.[^marr-1880]
 
 **Friedrich’s age.** The index makes him “30y, 2m, 4d” at death. From 21 March 1854 to 25 May 1880 is **26** years, 2 months and 4 days. The months and days fit exactly, so I take the 30 for a misreading.[^friedrich]
 
@@ -92,7 +92,7 @@ The birth and death rows name Johann and usually Karolina *Isaak*. The later mar
 
 ## Widow and second wife
 
-Johann’s death left Karolina, 37, with six living children and a seventh on the way. Louisa, Karolina and Friederike had died. The Klöstitz marriage index has “**Kuest, Ludwig**” and “**Isak, Karolina**” on **9 January 1864**, no. 394, with *Borth* in the column for the bride’s other marriages.[^kuest]
+Johann’s death left Karolina, 37, with up to six living children and another on the way. Louisa, Karolina and Friederike had died, and Wilhelmina and Ludwig can’t be followed. The Klöstitz marriage index has “**Kuest, Ludwig**” and “**Isak, Karolina**” on **9 January 1864**, no. 394, with *Borth* in the column for the bride’s other marriages.[^kuest]
 
 Wahl’s family book index puts Ludwig Kuest, born **1841**, in **house 81**, on the same pages as Friedrich and Johann Borth.[^wahl] The birth index has him born on 13 March 1841 to Friedrich Kuest and Christina Rentz.[^kuest-birth] He moved into his wife’s house, 17 years her junior. No child of theirs appears in the Drefs files.
 
@@ -105,7 +105,8 @@ An earlier wedding might narrow it. A Ludwig Kust married Dorothea Kampf on 18 J
 None found. Karolina’s brothers began emigrating to Dakota in 1876, probably after her death.
 
 - **Johann.** WikiTree has a John Borth with his birthday, 21 March 1858, who died at Klöstitz about 1920, and Elisabetha Schaefer (1857–1899). It has another Johannes Borth with the **same birthday**, born at Beresina, who died at Lind, Washington, on 23 March 1909. The Klöstitz profile fits this family. Someone may have borrowed the date for the other man. Check his obituary or gravestone.[^wikitree]
-- **Leads.** Obituary indexes for Ergetzinger, Schiefelbein, Kuest, Borth and Seidler born at Klöstitz from 1866 to 1885.
+- **Christina’s daughter.** An online Borodino genealogy has Maria Schiefelbein, born at Klöstitz on 6 December 1871 to Ludwig and Christina Borth. She married Gottlieb Dietterle there on 15 December 1888 and had children in 1892 and 1897. It puts Christina’s birth on 20 December 1849, against the 30th in Drefs. The Drefs births have two other children of the couple, in 1870 and 1874, but not Maria, so her parents rest on that list.[^remmick]
+- **Leads.** Dietterle, and obituary indexes for Ergetzinger, Schiefelbein, Kuest, Borth and Seidler born at Klöstitz from 1866 to 1885.
 
 ## Source inventory
 
@@ -144,5 +145,7 @@ None found. Karolina’s brothers began emigrating to Dakota in 1876, probably a
 [^wahl]: Dale Wahl, [family book index, part 1](https://www.odessa3.org/collections/bess/bessind/link/bipart1.txt), Klöstitz. *Boerth*, Johann, 1821, h# 81, p. 167, film 1767908 item 1. Borth, Friedrich, 1854, and Johann, 1858, and Kuest, Ludwig, 1841, h# 81, p. 171, film 1766558 item 2, and pp. 185–186, film 1766560 item 1. Kuest, Ludwig, 1850, h# 108, p. 215.
 [^wives]: Walker, [Klöstitz marriages](https://www.odessa3.org/collections/bess/klos/link/klosmarr.txt), Kust–Kampf, 18 January 1873, no. 1021, and Kust–Heck, 21 March 1877, no. 1300. Drefs, [births, 1870s](https://www.odessa3.org/collections/stpete/bess/link/bes187xb.txt), Kuest, Katharina, 9 January 1878, father Ludwig, mother Magdalena Heck, 1895624/1 p. 391 no. 4, “Family Registry P. 171.”
 [^marriages]: Walker, [Klöstitz marriages](https://www.odessa3.org/collections/bess/klos/link/klosmarr.txt), Seidler, 28 February 1863, no. 367. Ergetzinger, no. 530. Schieffelbein, no. 780. Borth–Zeller, no. 1108. Borth–Schafer, no. 1387. Kust–Borth, no. 1515. Drefs, births, [1860s](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt), [1870s](https://www.odessa3.org/collections/stpete/bess/link/bes187xb.txt) and [1880s](https://www.odessa3.org/collections/stpete/bess/link/bes188xb.txt), under each father, with the mother as Borth or Barth. [Deaths, 1870s](https://www.odessa3.org/collections/stpete/bess/link/bes187xd.txt), Schiefelbein, Christina née Borth, 1884120/1 p. 373 no. 43.
+[^marr-1880]: BSGR, Drefs collection, [Klöstitz marriages, 1841–80](https://www.blackseagr.org/pdfs/st-petes/kloestitz-marr-1841-1880.pdf). Search-engine extract, 28 December 2026.
+[^remmick]: Remmick-Hubert Web Site, [Borodino and Periojany genealogy list, Z](http://www.remmick.org/Borodino.Bess.Genealogy/PageZ.html), under Dietterle.
 [^friedrich]: Drefs, [deaths, 1880s](https://www.odessa3.org/collections/stpete/bess/link/bes188xd.txt), *Barth*, Friedrich, Klöstitz, 25 May 1880, husband of Christina Zeller, 1895617/1 p. 590 no. 23.
 [^wikitree]: WikiTree, [John Borth (Borth-109)](https://www.wikitree.com/wiki/Borth-109), [Elisabetha Schaefer (Schaefer-4282)](https://www.wikitree.com/wiki/Schaefer-4282) and [Johannes Borth (Borth-58)](https://www.wikitree.com/wiki/Borth-58), names, dates and places read through the public API on 28 December 2026.

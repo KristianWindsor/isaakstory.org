@@ -47,7 +47,7 @@ All of this comes from modern indexes. No original page has been read. Film numb
 | Date | Entry | Details |
 |---|---|---|
 | 25 September 1824 | **Karoline Wilhelmine** born at Kulm | Surname *Isaac*, mother Anna Maria Jeske. Sponsors Johann Hain, Dorothea Elisabeth Flegel, Beate Betken. 1766535-2 p. 8.[^births] |
-| 18 October 1824 | “Maria **Isaac**” is godmother to Karl Ludwig Hein | Same page. His father Johann Hein is probably the *Johann Hain* who had stood for her daughter three weeks earlier.[^sponsors] |
+| 18 October 1824 | “Maria **Isaac**” is godmother to Karl Ludwig Hein | Same page. The Anna Maria Isaak from Kulm, daughter of **Jacob**, who married Jacob Kron on 20 November 1832 had children until 1856. She was probably too young in 1824.[^kron] His father Johann Hein is probably the *Johann Hain* who had stood for her daughter three weeks earlier.[^sponsors] |
 | 7 May 1825 | **Christian Isak marries Maria Jeske** at Kulm | No ages, fathers or widowhood in the index. 1766535-2 p. 21.[^marriage] |
 | **2 October 1825** | **Wilhelmine Isak**, one year old, **father Christian**, dies at Kulm | Karoline Wilhelmine would have been one year and seven days. 1766535-2 p. 21.[^deaths] |
 | 11 February 1826 | **Wilhelmine** born at Kulm | 280 days after the wedding. Sponsors Georg Jeske, Johan Hege, Anna Dorothea Lobe. P. 31.[^births] |
@@ -128,6 +128,7 @@ Richard’s whole entry reads: “Christian — A blacksmith. Lived in Bucharest
 
 - No parish entry gives his trade. The index has no occupation column.
 - The chart is a family memory written down 110 years later, and it knew no wife, child or date.
+- Johann and Christine are the only survivors in the indexes, which isn’t the same as the only survivors. Kulm has almost no deaths for 1830–32, so either could have died then or later, and births between 1828 and 1836 could be missing.
 - Another [Christian Isaak](#four-men-called-christian), Michael’s son, was called a blacksmith too.[^kulm-nd] The trade could have moved from nephew to uncle in the telling.
 - Traeger names no Isaak. The questionnaires that Dobruja Germans filled in around 1940 trace the Isaaks of **Cogealac** to Kulm through Daniel (1855), son of Andreas, and through a Johann. None claims this Christian.[^koblenz]
 
@@ -148,20 +149,22 @@ I would call the identification **probable but unproved**. The tree shows it wit
 - The one Krueger–Isaak marriage found is a generation later. Peter Krueger married a Karolina Isaak in the Fère-Champenoise parish on 4 January 1855.[^others] The Alt-Elft marriage index makes her 18 and a daughter of Ernst of Neu-Elft.[^altelft] If Flegel or his source confused two entries, this is one to compare.
 - The 1825 marriage index marks many widows. It doesn’t mark her.
 
-**Her sponsors point to Jeske as her birth family.** Georg Jeske stood for her children of 1826 and 1828. He also stood for the children of Christian Jeske (1825 and 1827) and of Lukas Stern and **Anna Christine Jeske** (1826). Christian and Maria Isaak and Lukas Stern stood together for Christian Jeske’s son in 1829. Christine Stern and Maria Isak stood together for a Mueller child in July 1828.[^sponsors] That looks like four siblings: Christian, Georg, Anna Christine and Maria. The index doesn’t say which Georg. Another Georg Jeske lived at Alt-Elft with Luise Justawitz, and a Maria Justawitz was godmother to Christine in 1836.
+**Her sponsors point to Jeske as her birth family.** Georg Jeske stood for her children of 1826 and 1828. He also stood for the children of Christian Jeske (1825 and 1827) and of Lukas Stern and **Anna Christine Jeske** (1826). Christian and Maria Isaak and Lukas Stern stood together for Christian Jeske’s son in 1829. Christine Stern and Maria Isak stood together for a Mueller child in July 1828.[^sponsors] That looks like four siblings: Christian, Georg, Anna Christine and Maria. The index doesn’t say which Georg. Another Georg Jeske lived at Alt-Elft with Luise Justawitz. The Maria Justawitz who was godmother to Christine in 1836 needn’t belong to that family. She was probably the wife of Michael Justawitz of Kulm, who appears with him in 1835.[^sponsors]
+
+A fifth Jeske is possible. **Christine Zeitner**, born Jeske in Prussia, died at Kulm on 15 May 1862 at 62. She was the wife of Daniel Zeitner, a sponsor for Christine Isaak in 1836.[^zeitner]
 
 | Jeske household | Evidence |
 |---|---|
 | **Christian Jeske**, wife Anna Dorothea Heck | Farm no. **19** at Kulm in 1816–17.[^farms] Children 1825–31. |
 | **Georg Jeske** | Married Christine Hilius at Kulm on 5 November 1830. Children at Neu-Elft and Dennewitz from 1831.[^marriage][^early] |
 | **Anna Christine Jeske**, wife of Lukas Stern | Children at Kulm from about 1824 to 1835. |
-| **Daniel Jeske**, wife Catharina Margaretha Heidemann | Children at Tarutino in 1820 and 1826 and at Kulm in September 1824. A Daniel Jeske died at **Tarutino** on 28 August 1841, aged 68, born in “Grosspolen/Posen”.[^daniel] |
+| **Daniel Jeske**, wife Catharina Margaretha Heidemann | A child at Kulm in September 1824. Children at Tarutino in 1820, mother *Katharina Friedmann*, and 1826, mother *Katharina Margarethe* with no surname. A Daniel Jeske died at **Tarutino** on 28 August 1841, aged 68, born in “Grosspolen/Posen”.[^daniel] |
 
 Daniel is old enough to be the father of all four, and he died in the town where Maria had her last child. His wife was still having children in 1826, so the older ones would need an earlier wife. Nothing found states the relationship. The homeland book brings the Jeskes from **Kolo**.[^homeland] An 1825 entry with the bride’s father or birthplace would test this at once.
 
 **1804.** I found no source for this birth year. It would make her twenty in 1824 and 35 in 1839, which is reasonable. Treat it as an estimate from an online tree.
 
-**Her death.** Not found in the Drefs files through 1889. An Anna Jesske died at Kulm on 4 May 1833, aged 27 years and 10 months.[^jf] She can’t be Maria, who had children in 1836 and 1839.
+**Her death.** Not found in the Drefs files through 1889. An Anna Jesske died at Kulm on 4 May 1833, aged 27 years and 10 months.[^jf] She can’t be Maria, who had children in 1836 and 1839. Keep apart another **Anna Maria Jeske**, the wife of Michael Peglo or Beglau, with children at Leipzig in 1828 and Beresina in 1834.[^beglau]
 
 ## Johann and Christine after 1839
 
@@ -228,5 +231,8 @@ Daniel is old enough to be the father of all four, and he died in the town where
 [^kulm-nd]: [*1892 to 1957 Kulm, N. Dak.*](https://www.blackseagr.org/pdfs/konrad/History%20of%20Kulm%20ND%201892-1957.pdf), transcribed by Allen E. Konrad, sketches 119–121, as used in the [Andreas dossier](andreas-isaak-c1751.md#test-the-other-branches-separately).
 [^hensel]: Drefs collection, [births, 1830s](https://www.odessa3.org/collections/stpete/bess/link/bes183xb.txt), *Isaac*, Justine, 1882645/2 p. 73 no. 219. [Alt-Elft marriages](https://www.odessa3.org/collections/bess/altelft/link/ae18xxm.txt), Isaak, Justina, 20, father Johann, Dennewitz. Drefs, [marriages, 1850s](https://www.odessa3.org/collections/stpete/bess/link/bess185m.txt), Hensel–Isaak, 23 November 1856, 1884101/1 p. 272 no. 48.
 [^others]: Drefs, [births, 1815–32](https://www.odessa3.org/collections/bess/early/link/births.txt), Christian, 3 September 1830, 1766535-1 p. 79. [Marriages, 1850s](https://www.odessa3.org/collections/stpete/bess/link/bess185m.txt), Isaak–Fischer, 1883181/1 p. 205 no. 37, and Isaak–Kraft, 1884101/1 p. 271 no. 12. [Births, 1860s](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt), Neu-Elft, mother Katharina Herrmann. Krueger–Isaak, 1884075/1 p. 345 no. 1.
+[^kron]: Drefs, [marriages, 1815–32](https://www.odessa3.org/collections/bess/early/link/marriage.txt), Kron–Isaak, Borodino, 1767907-3 p. 28, and [births, 1850s](https://www.odessa3.org/collections/stpete/bess/link/bes185xb.txt), Kron, Johann, 26 November 1856, 1884103/2 p. 441 no. 80.
+[^zeitner]: Drefs, [deaths, 1860s](https://www.odessa3.org/collections/stpete/bess/link/bes186xd.txt), Zeitner, Christine, 1884095/3 p. 367 no. 19.
+[^beglau]: Drefs, [births, 1815–32](https://www.odessa3.org/collections/bess/early/link/births.txt), Peglo, Gottlieb, 2 September 1828, 1768379-2 p. 49, and [births, 1830s](https://www.odessa3.org/collections/stpete/bess/link/bes183xb.txt), Paglau, Martin, 22 March 1834, 1882643/1 p. 154 no. 99.
 [^altelft]: Odessa Digital Library, [Alt-Elft marriages, 1820–99](https://www.odessa3.org/collections/bess/altelft/link/ae18xxm.txt), compiled by R. Ruff, “Krueger, Peter,” 4 January 1855, and “Isaak, Christian,” 23 February 1856, film 1768314.
 [^census]: GRHS surname and house indexes, [Kulm 1835](https://www.grhs.org/store/census-d/kulm35.html), Isaak 7, 32, 136, 171 and Jeske 29, 30, 194, [Kulm 1850](https://www.grhs.org/store/census-d/kulm50.html) and [Tarutino 1835](https://www.grhs.org/store/census-d/tarutino35.html), Isaak 73.

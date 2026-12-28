@@ -1,6 +1,6 @@
 ---
 tree: karolina1823
-dates: 1823–before 1877
+dates: 1823–by 1877
 aliases: Karoline Isaak; Karolina Bort; Karolina Kuest
 facts:
   Born: December 5, 1823 · Bessarabia
@@ -10,11 +10,11 @@ facts:
 ---
 # Karolina Isaak Borth
 
-Karolina Isaak Borth (1823–before 1877) was a German colonist in Klöstitz, Bessarabia. She was the only daughter of [Karl Isaak](karl-isaak-1796.md) and [Louise Struempske](louise-struempske-1799.md) known to have grown up. At nineteen she left [Kulm](kulm-bessarabia.md) to marry Johann Borth, and they had ten children. Widowed at 37, she later married a man seventeen years younger.
+Karolina Isaak Borth (1823–by 1877) was a German colonist in Klöstitz, Bessarabia. She was the only daughter of [Karl Isaak](karl-isaak-1796.md) and [Louise Struempske](louise-struempske-1799.md) known to have grown up. At nineteen she left [Kulm](kulm-bessarabia.md) to marry Johann Borth, and they had ten children. Widowed at 37, she later married a man seventeen years younger.
 
 ## Kulm
 
-Karolina was born on December 5, 1823.[^book] Her father farmed [no. 93](karl-isaak-1796.md#farm-93) in Kulm, and she was living there with her parents in 1835.[^census] In December 1842 she was godmother to Louisa Graumann, a daughter of the family at no. 94.[^godmother] She had five younger brothers by then, from Andreas, who was thirteen, to [Johann](johann-isaak-1842.md), born that April.
+Karolina was born on December 5, 1823. The church book of Klöstitz, where she later lived, names that colony as her birthplace.[^book] Her father farmed [no. 93](karl-isaak-1796.md#farm-93) in Kulm, and she was living there with her parents in 1835.[^census] In December 1842 she was godmother to Louisa Graumann, a daughter of the family at no. 94.[^godmother] She had five younger brothers by then, from Andreas, who was thirteen, to [Johann](johann-isaak-1842.md), born that April.
 
 ## Klöstitz
 
@@ -52,7 +52,7 @@ On January 9, 1864, Karolina married Ludwig Kuest, the son of another Klöstitz 
 [^book]: Evangelical Lutheran Church, Klöstitz, [personal book of 1847](https://www.blackseagr.org/pdfs/konrad/Kloestitz%20Personnel%20Book%201847.pdf), Black Sea German Research, translated by Allen E. Konrad, 167:81a. · [Research notes](../../research/dossiers/people/karolina-isaak-borth-1823.md#whose-daughter-was-she)
 [^census]: *Kulm, Bessarabia 1835 Census* (Germans from Russia Heritage Society, 2002), family 136, as cited on [WikiTree](https://www.wikitree.com/wiki/Isaak-174).
 [^godmother]: Index of [Kulm births, 1824–43](https://www.blackseagr.org/pdfs/st-petes/kulm-births-1824-1843.pdf), Black Sea German Research, “Graumann, Louisa,” December 7, 1842. · [Parish records](../../research/sources/bessarabia/kulm-parish-records-1824-1885.md#births)
-[^marriage]: Indexes of [Klöstitz marriages, 1834–43](https://www.blackseagr.org/pdfs/kloestitz-marr-1834-1843.pdf), Black Sea German Research, and [Bessarabian marriages, 1840–49](https://www.odessa3.org/collections/stpete/bess/link/bess184m.txt), Odessa Digital Library, “Bort, Johann.” · [Research notes](../../research/dossiers/people/karolina-isaak-borth-1823.md#whose-daughter-was-she)
+[^marriage]: Indexes of [Klöstitz marriages, 1834–43](https://www.blackseagr.org/pdfs/kloestitz-marr-1834-1843.pdf), Black Sea German Research, and [Bessarabian marriages, 1840–49](https://www.odessa3.org/collections/stpete/bess/link/bess184m.txt), Odessa Digital Library, “Bort, Johann.” The first gives her age as eighteen. · [Research notes](../../research/dossiers/people/karolina-isaak-borth-1823.md#whose-daughter-was-she)
 [^klostitz]: [*Kulm Community Homeland Book*](https://www.blackseagr.org/pdfs/konrad/Kulm%20Community%20Homeland%20Book.pdf), 1968, translated by Allen E. Konrad, which gives the distance as fifteen versts. · Transcriptions: [homeland book](../../research/sources/bessarabia/kulm-community-homeland-book.md), [early settlement of Bessarabia](../../research/sources/bessarabia/early-settlement-of-bessarabia.md)
 [^johann]: Index of [Bessarabian births, 1815–32](https://www.odessa3.org/collections/bess/early/link/births.txt), Odessa Digital Library, “Borth, Johann Michael.”
 [^plague]: Index of [Bessarabian deaths, 1815–32](https://www.odessa3.org/collections/bess/early/link/deaths.txt), Odessa Digital Library, Klöstitz, “plague,” and “Bort, Jakob.”
