@@ -306,8 +306,8 @@ export class Guide {
       }
       if (b.parts.some(part => part.traced)) d.append(note('Drawn in 3D with the outline of another survey, which is within about 4 feet of this one.'));
       if (b.parts.some(part => part.height_from)) {
-        const dates = [...new Set(b.parts.filter(part => part.height_from).map(part => part.height_from[0]))];
-        d.append(note('Some heights in this model come from matching outlines in ' + dates.join(' and ') + '.'));
+        const dates = [...new Set(b.parts.filter(part => part.height_from).map(part => part.height_from[0]))].filter(y => y < 2000);
+        if (dates.length) d.append(note('Some heights in this model come from matching outlines in ' + dates.join(' and ') + '.'));
       }
       if (b.parts.some(part => part.height_photo)) d.append(note('Some wall heights are estimated from a period photograph.'));
       if (b.notes?.length && !place) d.append(note(b.notes.join(' · ')));
@@ -316,16 +316,19 @@ export class Guide {
     d.append(section('Reconstructed details'));
     const look = this.townData.looks[b?.id];
     const jubilee = look?.jubilee?.years.includes(year);
+    const stands = look?.stands?.years.includes(year);
     const fromPhoto = look?.marketFront?.[year] || look?.onPosts?.includes(year);
     if (measured) {
       d.append(note('Paint, doors, windows and signs are imagined unless a record describes them, and so are walls not listed here. The cars and people are imagined too.'));
       if (b) d.append(note('Measurements follow the edge of the roof, a foot or two past the walls.'));
-    } else d.append(note((jubilee && look.jubilee.why) || place?.model || (fromPhoto && look.why) || 'The model estimates paint, roof pitch, most doors and windows, and heights absent from the survey. The trees, the traffic and most of the people are illustrative.'));
-    const alike = b && !measured && !jubilee && !fromPhoto && !b.line?.special && Object.keys(b.line?.ids || {}).filter(y => y < 2000);
-    if (alike?.length > 1) d.append(note('The maps of ' + alike.slice(0, -1).join(', ') + ' and ' + alike.at(-1) + ' seem to show one building here, so the model paints it alike in each.' + (b.line.roof ? ' The roof has the shape measured on the house of 2026, which may be the same one.' : '')));
+    } else d.append(note(((jubilee || stands) && (look.jubilee || look).why) || place?.model || (fromPhoto && look.why) || 'The model estimates paint, roof pitch, most doors and windows, and heights absent from the survey. The trees, the traffic and most of the people are illustrative.'));
+    const alike = b && !measured && !jubilee && !stands && !fromPhoto && !b.line?.special && Object.keys(b.line?.ids || {}).filter(y => y < 2000);
+    if (alike?.length > 1) d.append(note('The maps of ' + alike.slice(0, -1).join(', ') + ' and ' + alike.at(-1) + ' seem to show one building here, so the model paints it alike in each.'));
+    const kept = alike && [b.line?.roof && 'roof shape', b.parts.some(part => part.height_from?.[0] > 2000) && 'height', b.line?.paint && 'color'].filter(Boolean);
+    if (kept?.length) d.append(note('The model takes its ' + (kept.length > 2 ? kept[0] + ', ' + kept[1] : kept[0]) + (kept.length > 1 ? ' and ' + kept.at(-1) : '') + ' from the house of 2026, which may be the same one.'));
     if (b && !measured) d.append(note('Measurements span the main section, including projections. Map numbers were assigned by the surveyor. The outlines alone cannot establish who lived here or when a building went up.'));
     if (measured) this.sourcesFor([...this.records(b || water), ...(place?.sources || [])]);
-    else this.sourcesFor([...(place?.sources || []), ...(jubilee ? ['jubilee'] : []), ...(fromPhoto ? ['photo-notes'] : []), 'maps', 'plats'], sheet);
+    else this.sourcesFor([...(place?.sources || []), ...(jubilee ? ['jubilee'] : []), ...(fromPhoto ? ['photo-notes'] : []), ...(stands ? ['dossier'] : []), 'maps', 'plats'], sheet);
     const actions = $('actions');
     actions.hidden = false;
     actions.append(button(this.controls.map ? 'See in 3D' : 'See on map', () => this.map(!this.controls.map)),

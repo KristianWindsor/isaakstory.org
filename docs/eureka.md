@@ -74,7 +74,7 @@ Plan points are feet east and south of the centre of Main and Second. In 3D thes
 
 A `building` has a stable `id`, a descriptive `use`, a rendering `kind`, optional map `address` and `faces`, and a list of `parts`. Sanborn numbers can change. Matching IDs across surveys are working associations, without proof of continuity. The tracings simplify edges, align nearby walls and sometimes reuse a matching plan. Decimal coordinates support drawing and do not indicate survey precision.
 
-Each part has a polygon (`poly`) without a repeated endpoint. Keep projections and porches separate when the map distinguishes them. Use `storeys` for the large numeral, `height` for a printed dimension in feet, `height_from: [year, feet]` for a height borrowed from a comparable plan and `height_photo: [source, feet]` for one estimated from a photograph. The renderer estimates missing heights. Check `note` on elevators where the drawing departs from a printed height. `eaves` and `tower.top` are separate levels.
+Each part has a polygon (`poly`) without a repeated endpoint. Keep projections and porches separate when the map distinguishes them. `bay` marks a bay window, which gets a sash in each side and its own small roof. Use `storeys` for the large numeral, `height` for a printed dimension in feet, `height_from: [year, feet]` for a height borrowed from a comparable plan and `height_photo: [source, feet]` for one estimated from a photograph. The renderer estimates missing heights. Check `note` on elevators where the drawing departs from a printed height. `eaves` and `tower.top` are separate levels.
 
 The default wall and roof readings are frame and shingle. Other wall codes are `iron`, `brick`, `stone`, `concrete` and `tile`. Iron can mean cladding. Roof code `metal` retains the open circle’s slate-or-tin ambiguity in the guide. The model uses tin. `composition` represents a dot. Check the edition’s own key and distinguish an X across a stable from a small roof symbol.
 
@@ -91,10 +91,11 @@ deno run --no-config --no-lock --allow-read --allow-write --allow-env scripts/ma
 - **The survey files stay as traced.** The script only reads them. [continuity.js](../website/eureka/js/continuity.js) applies the matches when a town is built.
 - **Outlines.** Two sheets can draw one unchanged wall a few feet apart. Where the main part differs by 4 feet or less, the model draws one outline in every year, unless that would distort a wing or run into a neighbor. The building’s panel says so and gives the size on that year’s map, and the map view shows that year’s tracing. Larger differences stay.
 - **Roofs.** A roof that a map marks with shingles needs a slope, so it stays pitched under tin or tar paper. A house that still stands takes the shape and slope measured on [its roof of 2026](#the-2026-file).
-- **Heights.** A part without a printed height borrows one from another map if the storeys agree.
+- **Heights.** A part without a printed height borrows one from another map if the storeys agree. If no map prints one, a house that closely fits its outline of 2026 takes the height measured there.
 - **Uses.** A building keeps the paint and height of its most common use. If a map shows a shop where others show a home or a barn, it gets a shopfront and a sign that year. A change from one kind of shop to another changes only the sign. Stables and garages get the doors they need.
 - **Fronts.** The door is on the side of that year’s address. A map without one borrows it from the others.
-- **2026.** A house that fits its 1921 outline keeps its imagined paint, unless a record or a street-level picture describes it.
+- **2026.** A house that fits its 1921 outline has one paint in every year. A record or a street-level picture of today decides it where there is one, and otherwise it is imagined. Nothing shows the colors of 1921.
+- **Houses that look much as they did.** `stands` in [looks.json](../website/eureka/data/looks.json) gives the older years the windows, doors and chimney of a house in the street-level pictures. Numbers are feet east or south, height above the ground, width and height. It dresses 115 Main and the house at 306 First Avenue, and leaves out newer picture windows and siding. [seen.js](../website/eureka/js/modern/seen.js) draws them for 2026, so change both.
 
 A match says that the plans look like one building. It is no proof of it. A frame building replaced in brick is never matched.
 

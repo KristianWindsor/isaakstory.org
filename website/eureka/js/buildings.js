@@ -15,7 +15,7 @@ const TRIM = [WHITE, WHITE, rgb(0x5d6b58), rgb(0x6b4a36), rgb(0x4d5a63), rgb(0x7
 const BARN = [rgb(0x7c3a2b), rgb(0x86483a), rgb(0x6f4a37), rgb(0x9a8a74), rgb(0x8b7a66), rgb(0xa39a8a)];
 const DOORS = [rgb(0x5a3d2b), rgb(0x3f4d3f), rgb(0x6a3428), rgb(0x4a4238), rgb(0x39474f)];
 const ROOFS = [rgb(0x8d7f70), rgb(0x7d7063), rgb(0x978876), rgb(0x6f655a), rgb(0x857462), rgb(0x9b8f80)];
-const RAW = [1, 0.97, 0.92];
+const RAW = [1, 0.97, 0.92], hex = (c) => rgb(parseInt(c.slice(1), 16));
 
 const SHOPS = new Set(['store', 'saloon', 'bank', 'office', 'hotel', 'smithy', 'garage', 'hall', 'fire', 'power', 'creamery']);
 const RAIL = Math.atan2(0.2698, 0.9629);
@@ -86,6 +86,9 @@ export class Builder {
     return { foot: lo - 0.8, floor: hi + rise };
   }
 
+  /** What a building takes from the one that still stands there, set by hand in data/looks.json. */
+  stands(b) { const s = this.looks[b.id]?.stands; return s?.years.includes(this.year) ? s : null; }
+
   /** A random generator for one feature, so that a new wing or neighbor doesn't change the others. */
   roll(b, name) { return seeded((b.seed || b.id) + '/' + name); }
 
@@ -100,6 +103,7 @@ export class Builder {
       else { color = rnd.pick(SHOP_PAINT); trim = color === WHITE || color === OLD_WHITE ? trim : WHITE; }
       if (p.special && k === 'smithy') { layer = L.weathered; color = shade(RAW, 0.8); }
     }
+    if (k === 'dwelling' && b.line?.paint) { layer = L.clapboard; color = hex(b.line.paint); trim = b.line.trim ? hex(b.line.trim) : WHITE; }
     const door = rnd.pick(DOORS), shingles = rnd.pick(ROOFS), tone = this.roll(b, 'tone');
     if (wall === 'iron') {
       layer = SHOPS.has(k) && early ? L.pressed : L.corrugated; color = layer === L.pressed ? rgb(0xd9d8cf) : [0.93, 0.95, 0.96]; trim = OLD_WHITE;
@@ -111,7 +115,7 @@ export class Builder {
     if (/stuccoed/.test(note)) { layer = L.stucco; color = tone.pick([rgb(0xf0e6d2), rgb(0xe2dccf), rgb(0xd9cbb0)]); }
     if (/concrete block/.test(note) && wall === 'concrete') layer = L.concrete;
     const set = this.looks[b.id]; // appearances chosen by hand, with their reasons, in data/looks.json
-    if (set && !p.wall) { if (set.siding) layer = L[set.siding]; if (set.paint) color = rgb(parseInt(set.paint.slice(1), 16)); if (set.trim) trim = rgb(parseInt(set.trim.slice(1), 16)); }
+    if (set && !p.wall) { if (set.siding) layer = L[set.siding]; if (set.paint) color = hex(set.paint); if (set.trim) trim = hex(set.trim); }
     const cover = p.roof || 'shingle', laid = p.laid || cover; // `laid` is the covering that decided the slope
     return {
       wall: layer, wallColor: color, trim, door,
@@ -184,7 +188,7 @@ export class Builder {
     const h = wallHeight(b, p), top = lv.floor + h, f = new Frame(gridAngle(p.poly), ...p.poly[0]), local = f.poly(p.poly), rects = rectangles(local);
     const list = this.shell(p.poly, lv.foot, lv.floor, top, look, { corners: k !== 'shed' || Math.abs(area(p.poly)) > 120 });
     const n = p.storeys || 1, pitch = k === 'dwelling' ? (n === 1.5 ? 0.86 : n >= 2 ? 0.62 : 0.62) : k === 'church' ? 0.95 : k === 'school' ? 0.55 : n === 1.5 ? 0.75 : 0.52;
-    const slant = this.looks[b.id]?.pitch || (principal && b.line?.roof?.pitch) || (look.low ? Math.min(pitch, 0.36) : pitch), style = { ...look, barge: k === 'dwelling' || k === 'church' || k === 'school', soffit: look.masonry ? rgb(0xcfc3a8) : shade(look.trim, 0.92), edge: look.trim };
+    const slant = this.looks[b.id]?.pitch || (principal ? b.line?.roof : this.stands(b)?.wing)?.pitch || (look.low ? Math.min(pitch, 0.36) : pitch), style = { ...look, barge: k === 'dwelling' || k === 'church' || k === 'school', soffit: look.masonry ? rgb(0xcfc3a8) : shade(look.trim, 0.92), edge: look.trim };
     if (k === 'shed' || k === 'stable' || k === 'autohouse') { style.edge = shade(look.wallColor, 0.8); style.soffit = [0.42, 0.38, 0.33]; }
     const ridge = this.roof(f, rects, top, slant, style, info, p, h);
     if (k === 'dwelling' && principal) this.stack(f, rects[0], ridge, info);
@@ -193,15 +197,15 @@ export class Builder {
 
   /** Chimney near the ridge of a dwelling. */
   stack(f, r, ridge, { b }) {
-    const rnd = this.roll(b, 'chimney');
-    const u = lerp(r[0], r[2], rnd.range(0.3, 0.7)), v = lerp(r[1], r[3], 0.5) + (rnd() < 0.5 ? 0.9 : -0.9), [x, z] = f.from(u, v);
-    chimney(this.m, x, z, ridge - 4, ridge + rnd.range(1.9, 3), rnd.range(1.5, 1.9), shade([1, 0.96, 0.92], rnd.range(0.8, 1.1)), f.angle);
+    const rnd = this.roll(b, 'chimney'), known = this.stands(b)?.chimney;
+    const u = lerp(r[0], r[2], rnd.range(0.3, 0.7)), v = lerp(r[1], r[3], 0.5) + (rnd() < 0.5 ? 0.9 : -0.9), [x, z] = known || f.from(u, v);
+    chimney(this.m, x, z, ridge - 4, ridge + rnd.range(1.9, 3), known?.[2] || rnd.range(1.5, 1.9), shade([1, 0.96, 0.92], rnd.range(0.8, 1.1)), f.angle);
     if (rnd() < 0.55) this.smoke.push({ x, y: ridge + 2.8, z, size: rnd.range(0.7, 1.1), id: this.index });
   }
 
   /** Roof for a plan already divided into rectangles. Returns the highest ridge. */
   roof(f, rects, top, pitch, look, info, p, h) {
-    const m = this.m, k = info.b.form || info.b.kind, seen = p === info.main && info.b.line?.roof, wide = (r) => r[2] - r[0], deep = (r) => r[3] - r[1], small = Math.abs(area(p.poly)) < 150;
+    const m = this.m, k = info.b.form || info.b.kind, seen = p === info.main ? info.b.line?.roof : this.stands(info.b)?.wing, wide = (r) => r[2] - r[0], deep = (r) => r[3] - r[1], small = Math.abs(area(p.poly)) < 150;
     const main = rects[0]; let high = top;
     if ((k === 'shed' && small && this.roll(info.b, 'lean')() < 0.6) || look.flat && k !== 'dwelling' && k !== 'church') {
       // low roof falling to the rear
@@ -213,7 +217,7 @@ export class Builder {
     }
     const square = Math.min(wide(main), deep(main)) / Math.max(wide(main), deep(main)) > 0.84;
     if (seen ? seen.shape === 'hip' : (k === 'dwelling' && (p.storeys || 1) >= 2 && square && (info.b.since || this.year) >= 1904) || (k === 'school' && square)) {
-      high = hip(m, f, main, top, seen ? pitch : 0.55, look, { over: 1.6 });
+      high = hip(m, f, main, top, seen ? pitch : 0.55, look, { over: seen ? 1.35 : 1.6 });
       for (const r of rects.slice(1)) high = Math.max(high, gable(m, f, this.trimWing(r, main, 'u'), top, wide(r) > deep(r) ? 'u' : 'v', 0.5, look, { over: 1.2 }));
       return high;
     }
@@ -243,6 +247,7 @@ export class Builder {
 
   /** Smaller attached parts: lean-tos against a taller wall, or gabled wings. */
   wing(info, p) {
+    if (p.bay) { this.bay(info, p); return; }
     const { b, main } = info, m = this.m, small = Math.abs(area(p.poly)), k = b.form || b.kind;
     const look = this.look(b, p, seeded((b.seed || b.id) + (p.wall === main.wall || (!p.wall && !main.wall) ? '' : p.wall)));
     if ((p.wall || 'frame') === (main.wall || 'frame')) { look.wall = info.look.wall; look.wallColor = info.look.wallColor; look.trim = info.look.trim; look.masonry = info.look.masonry; }
@@ -276,6 +281,41 @@ export class Builder {
     this.mass({ ...info, look, lv }, p, false);
   }
 
+  /** A bay window: panels, a sash in each side and a small hipped roof against the wall. */
+  bay(info, p) {
+    const { b, look, lv } = info, m = this.m, sill = lv.floor + 1.9, top = lv.floor + 7.9, rise = 2.4, mine = (w) => this.site.at(...w.plan(w.len / 2, 1))?.index === this.index;
+    const list = walls(p.poly), back = list.findIndex(mine); if (back < 0) return;
+    this.shell(p.poly, lv.foot, lv.floor, top, look, { corners: false, skip: (w, i) => i === back });
+    const sides = [1, 2, 3].map((i) => list[(back + i) % list.length]), inner = list[back], out = 0.7;
+    for (const w of sides) {
+      const wide = Math.min(2.6, w.len - 1.3);
+      w.quad(m, 0, w.len, lv.floor - 0.35, sill, 0.05, L.paint, look.trim); const n = Math.max(1, Math.round(w.len / 1.8));
+      for (let i = 0; i < n; i++) w.quad(m, w.len * i / n + 0.22, w.len * (i + 1) / n - 0.22, lv.floor + 0.1, sill - 0.4, 0.08, L.paint, look.wallColor);
+      for (const [s, t] of [[0, 0.3], [w.len - 0.3, w.len]]) w.quad(m, s, t, sill, top, 0.05, L.paint, look.trim);
+      if (wide > 1) sash(m, w, w.len / 2, sill + 0.35, wide, 4.7, { trim: look.trim, bars: 1, glass: this.roll(b, 'bay' + w.n[0].toFixed(1) + w.n[1].toFixed(1)).pick(['curtains', 'shade']) });
+      w.quad(m, 0, w.len, top - 0.7, top, 0.06, L.paint, look.trim);
+    }
+    // eaves run round the three sides; the hips lean back to the wall of the house
+    const [A, B, C, D] = [sides[0].p, sides[1].p, sides[2].p, sides[2].q], [ax, az] = inner.r, o = inner.n, go = (c, s, d) => [c[0] + ax * s - o[0] * d, c[1] + az * s - o[1] * d];
+    const turn = Math.sign((A[0] - D[0]) * ax + (A[1] - D[1]) * az), run = Math.hypot(A[0] - D[0], A[1] - D[1]), low = [go(A, turn * out, 0), go(B, turn * out * 0.6, out), go(C, -turn * out * 0.6, out), go(D, -turn * out, 0)], high = [go(A, -turn * run * 0.2, 0), go(D, turn * run * 0.2, 0)];
+    const at = (c, y) => [c[0], y, c[1]], roof = (list) => m.face(list.reverse(), list.map(([x, y, z]) => [x * ax + z * az, (y - top) * 1.6 + (x * o[0] + z * o[1])]), look.roof, look.roofColor);
+    roof([at(low[0], top), at(low[1], top), at(high[0], top + rise)]); roof([at(low[1], top), at(low[2], top), at(high[1], top + rise), at(high[0], top + rise)]); roof([at(low[2], top), at(low[3], top), at(high[1], top + rise)]);
+    m.prism(low, top - 0.32, top - 0.01, L.paint, look.trim, { bottom: true });
+  }
+
+  /** Doors and windows at places set by hand: feet east or south along the wall, and feet above the ground. */
+  placed(info, list, windows, part) {
+    const { b, look, lv } = info, m = this.m, ground = lv.floor - 1.5;
+    for (const w of list) {
+      const way = Math.abs(w.n[0]) > Math.abs(w.n[1]) ? (w.n[0] > 0 ? 'e' : 'w') : w.n[1] > 0 ? 's' : 'n', k = Math.abs(w.r[0]) > Math.abs(w.r[1]) ? 0 : 1;
+      for (const [what, at, y, wide, high] of windows[way + (part || '')] || []) {
+        const s = (at - w.q[k]) / w.r[k]; if (s < wide / 2 || s > w.len - wide / 2) continue;
+        if (what === 'door') { door(m, w, s, ground + y, wide, high, { trim: look.trim, color: look.door }); if (y < 3 && this.open(w, s)) this.steps(w, s, lv); }
+        else sash(m, w, s, ground + y, wide, high, { trim: look.trim, bars: 1, glass: this.roll(b, [way, part, at, y].join(' ')).pick(['curtains', 'curtains', 'shade', 'dark']) });
+      }
+    }
+  }
+
   /** Windows and doors by use. */
   openings(info, p, list, h, principal) {
     const { b, look, lv, face } = info, m = this.m, k = doorsFor(b), n = Math.max(1, Math.floor(p.storeys || 1)), per = n > 1 ? h / n : h;
@@ -284,7 +324,8 @@ export class Builder {
     const store = k === 'granary' || k === 'warehouse' || k === 'elevator' || k === 'coal' || k === 'lumber' || k === 'ice';
     const front = list.reduce((a, w) => { const s = w.n[0] * face[0] + w.n[1] * face[1] + Math.min(w.len, 30) * 0.012; return !a || s > a.s ? { w, s } : a; }, null).w;
     const bars = (b.since || this.year) < 1905 ? 2 : 1, wide = k === 'school' ? 3.2 : 2.7, tall = k === 'school' ? 6 : 5;
-    let doors = 0;
+    let doors = 0; const known = this.stands(b)?.windows;
+    if (known) { this.placed(info, list, known, b.parts.filter((q) => !q.porch).indexOf(p)); this.ridge = null; return; }
     if (k === 'church') return this.nave(info, list, h, front, principal);
     for (const w of list.slice().sort((a, c) => side(a).localeCompare(side(c)))) { // in one order, wherever the outline starts
       if (w.len < 3) continue;
@@ -395,7 +436,7 @@ export class Builder {
     const { b, look, lv, main } = info, m = this.m, k = b.form || b.kind;
     if (k !== 'dwelling' && k !== 'church' && k !== 'school') { this.canopy(b, p, null, look); return; }
     const f = new Frame(gridAngle(p.poly), ...p.poly[0]), local = f.poly(p.poly), rects = rectangles(local), g = this.level(p.poly, 0);
-    const deck = lv.floor - 0.25, ceil = Math.min(lv.floor + 8.3, lv.floor + wallHeight(b, main) - 0.7), roofLook = { ...look, soffit: rgb(0xb8c4c0), edge: look.trim };
+    const deck = lv.floor - 0.25, ceil = Math.min(lv.floor - 1.5 + (this.stands(b)?.porch || 9.8), lv.floor + wallHeight(b, main) - 0.7), roofLook = { ...look, soffit: rgb(0xb8c4c0), edge: look.trim };
     m.prism(p.poly, g.foot, deck - 0.25, L.batten, shade(look.trim, 0.72), { top: false, ao0: 0.4, ao1: 0.7 });
     m.prism(p.poly, deck - 0.25, deck, L.paint, shade(look.trim, 0.9), { topLayer: L.plank, topColor: rgb(0xb5aca0), ao1: 0.8 });
     const free = (w, s) => { const [x, z] = w.plan(s, 0.9), q = this.site.at(x, z, true); return !q; };

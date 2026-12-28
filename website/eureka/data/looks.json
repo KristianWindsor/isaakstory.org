@@ -153,6 +153,37 @@
         "why": "The brick school replaced the wooden one in 1909. The photograph on p. 183 of Eureka 1887–1937 shows five windows on each side of a corner entrance. We put the entrance and tower on the clipped southeast corner, with a dark roof and light trim. The colors are estimates."
       }
     },
+    "main-401-b": {
+      "stands": {
+        "years": [1913, 1921],
+        "chimney": [-309, 91, 1.9],
+        "windows": {
+          "n": [["sash", -316, 11.8, 2.5, 2.9], ["sash", -302.6, 11.8, 2.5, 2.9], ["sash", -316, 3.2, 2.6, 4.6], ["door", -309.6, 1.5, 2.9, 6.7], ["sash", -303.2, 3.2, 2.6, 4.6]],
+          "w": [["sash", 83.8, 3.6, 2.6, 4.6], ["sash", 96.6, 3.6, 2.6, 4.6]],
+          "s": [["sash", -301.6, 12, 2.4, 2.4], ["sash", -306.4, 3.8, 2.6, 2.8], ["door", -301.2, 1.5, 2.8, 6.6]],
+          "e": [["sash", 86, 3.6, 2.6, 4.2], ["sash", 97, 3.6, 2.6, 4.2], ["sash", 91, 11.4, 2.5, 2.9]]
+        }
+      },
+      "why": "A house on this spot still fits the outline of 1921, so the model gives this one its height, roof, chimney, paint and most of its window places, from an aerial survey and street-level pictures. The wide windows and boards there now are later, so ordinary sashes and narrow boards stand in for them. Its old color is a guess."
+    },
+    "third-103": {
+      "stands": {
+        "years": [1913, 1921],
+        "chimney": [-308, -716, 1.7],
+        "porch": 8.6,
+        "wing": { "shape": "gable", "ridge": "ns", "pitch": 0.44 },
+        "windows": {
+          "n": [["sash", -301.2, 14, 2.5, 3], ["sash", -312.8, 14, 2.5, 3], ["door", -307, 10.6, 2.7, 6.4], ["sash", -299.3, 3.2, 2.6, 5], ["sash", -314.5, 3.2, 3.2, 5], ["door", -307, 1.5, 2.9, 6.7]],
+          "w": [["sash", -723, 14, 2.5, 3], ["sash", -709.6, 14, 2.5, 3], ["sash", -723, 3.8, 2.6, 3.2], ["sash", -709.6, 2.8, 2.6, 5]],
+          "e": [["sash", -722.6, 14, 2.5, 3], ["sash", -710.7, 14, 2.5, 3], ["sash", -723.1, 3.2, 2.6, 5]],
+          "s": [["sash", -298, 14, 2.5, 3]],
+          "w1": [["sash", -699, 3.4, 2.7, 3.2], ["sash", -692.4, 3.4, 2.7, 3.2]],
+          "s1": [["door", -301, 1.5, 2.8, 6.6], ["sash", -310, 3.4, 2.7, 3.2]],
+          "e1": [["sash", -696, 3.4, 2.7, 3.2]]
+        }
+      },
+      "why": "The house on this lot still fits the outline of 1921 and has its bay window, so the model gives this one its height, roof, chimney, paint and window places, from an aerial survey and street-level pictures. The walls that no picture shows are imagined. Its old color is a guess."
+    },
     "market-130-131": { "belfry": [1913, 1921], "why": "The Fourth of July photograph reproduced in South Dakota History 51 (2021), p. 260, appears to show this building. The upper openings, front gable and belfry are inferred for the later surveys. See photo-notes." },
     "main-412-413": { "siding": "batten", "paint": "#a3957e", "trim": "#cfc6b2", "why": "The largest building in town in 1898. No photograph of it is known, so it gets a quiet, unpainted-looking finish instead of a striking one." }
   }
