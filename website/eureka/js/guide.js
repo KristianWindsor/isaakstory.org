@@ -2,6 +2,7 @@
 // even when there is no building to attach it to in this particular edition.
 import { bounds, Frame, gridAngle, inside } from './kit.js';
 import { sheetAt } from './atlas.js';
+import { cemeteryView, couple, david, family, richards, rose, walter } from './cemetery-plan.js';
 import { articleOn, fill, plain, readingLink, titlesById } from '../../history/links.js';
 
 export const $ = id => document.getElementById(id);
@@ -70,8 +71,8 @@ function plan(b, measured) {
 }
 
 export class Guide {
-  constructor({ places, sources, controls, townData, select, go, walk, map, chooseYear, close, clearSelection }) {
-    Object.assign(this, { places, sources, controls, townData, select, go, walk, map, chooseYear, close, clearSelection });
+  constructor({ places, sources, controls, townData, select, go, walk, map, chooseYear, close, clearSelection, churchRide }) {
+    Object.assign(this, { places, sources, controls, townData, select, go, walk, map, chooseYear, close, clearSelection, churchRide });
     this.content = $('details');
     $('back').onclick = () => this.find();
     $('close').onclick = close;
@@ -102,6 +103,7 @@ export class Guide {
       const top = water?.tank ? water.tower + water.tank[1] : water ? water.height || 7 : 0;
       const radius = water ? (water.across || water.tank[0]) / 2 : 0;
       const spot = building?.spot || { x, z, y: this.controls.terrain.height(x, z), top };
+      if (place.id === 'cemetery') spot.view = cemeteryView(this.year);
       return { place, building, present, spot, water, radius, pin: place.pins?.[this.year] || place.pin };
     });
     this.known = new Map(this.list.filter(t => t.building).map(t => [t.building, t]));
@@ -244,6 +246,16 @@ export class Guide {
     if (place?.where) d.append(note(measured && now || place.where));
     const links = node('div', '', 'place-links');
     d.append(links);
+    const cemetery = place?.id === 'cemetery';
+    if (cemetery && !measured) links.append(button('Visit in 2026', () => this.chooseYear(2026), 'inline'));
+    if (measured && (cemetery || place?.id === 'zion') && !document.body.classList.contains('map-only')) {
+      const drive = this.churchRide();
+      if (drive) links.append(button(cemetery ? 'Drive from the church' : 'Drive to the cemetery', drive, 'inline'));
+      if (cemetery) links.append(button('Walk to the Isaak stone', () => {
+        const portrait = innerWidth < innerHeight;
+        this.walk(target, [family[0] + (portrait ? 16 : 10), family[1], Math.PI / 2, portrait ? -.22 : -.34]);
+      }, 'inline'));
+    }
     articleOn('eureka', place?.id, year + '/' + b?.id).then(article => {
       if (!article) return;
       // A house may lead to a resident. A modern business may lead to an earlier occupant.
@@ -260,8 +272,8 @@ export class Guide {
       d.append(warning('Parts of this sheet show corrections dated June 1939.'));
     }
     if (!present) {
-      d.append(warning(measured ? 'Gone by ' + year + '.' : inside ? 'This place is shown in other years. This survey has a different record for the site.'
-        : 'Outside the detailed survey. We don’t know what stood here in ' + year + '.'));
+      d.append(warning(place.absent?.[year] || (measured ? 'Gone by ' + year + '.' : inside ? 'This place is shown in other years. This survey has a different record for the site.'
+        : 'Outside the detailed survey. We don’t know what stood here in ' + year + '.')));
       const years = Object.keys(place.buildings || {}).map(Number);
       const next = (years.length ? years : place.always).slice().sort((a, b) => Math.abs(a - year) - Math.abs(b - year))[0];
       d.append(button('Visit in ' + next, () => this.chooseYear(next), 'inline'));
@@ -287,7 +299,19 @@ export class Guide {
         d.append(fig);
       }
       for (const text of place.story.slice(1)) d.append(p(text));
-      if (now) d.append(note(measured ? 'On the old maps · ' + place.where : 'Approximate location today · ' + place.today));
+      if (cemetery && measured && !document.body.classList.contains('map-only')) {
+        const markers = node('div', '', 'place-links');
+        const portrait = innerWidth < innerHeight;
+        for (const [name, x, z, yaw, look] of [
+          ['David’s marker', david[0] + 5, david[1], Math.PI / 2, -.81],
+          ['Walter’s stone', walter[0] + 8, walter[1], Math.PI / 2, -.44],
+          ['Solomon and Marie', couple[0] + (portrait ? 9 : 5), couple[1], Math.PI / 2, portrait ? -.55 : -.81],
+          portrait ? ['The two Richards', richards[0] + 10, richards[1], Math.PI / 2, -.39]
+            : ['The two Richards', rose[0] + 10, rose[1] + 3, 1.04, -.36],
+        ]) markers.append(button(name, () => this.walk(target, [x, z, yaw, look]), 'inline'));
+        d.append(section('Walk among the family stones'), markers);
+      }
+      if (now && !(measured && cemetery)) d.append(note(measured ? 'On the old maps · ' + place.where : 'Approximate location today · ' + place.today));
     }
     if (b) {
       d.append(section(measured ? 'Measured from the air' : 'Sanborn map' + (sheet ? ' · Sheet ' + sheet : '')));
@@ -321,7 +345,7 @@ export class Guide {
     const stands = look?.stands?.years.includes(year);
     const fromPhoto = look?.marketFront?.[year] || look?.onPosts?.includes(year);
     if (measured) {
-      d.append(note('Paint, doors, windows and signs are imagined unless a record describes them, and so are walls not listed here. The cars and people are imagined too.'));
+      d.append(note(place?.modernModel || 'Paint, doors, windows and signs are imagined unless a record describes them, and so are walls not listed here. The cars and people are imagined too.'));
       if (b) d.append(note('Measurements follow the edge of the roof, a foot or two past the walls.'));
     } else d.append(note(((jubilee || stands) && (look.jubilee || look).why) || place?.model || (fromPhoto && look.why) || 'The model estimates paint, roof pitch, most doors and windows, and heights absent from the survey. The trees, the traffic and most of the people are illustrative.'));
     const alike = b && !measured && !jubilee && !stands && !fromPhoto && !b.line?.special && Object.keys(b.line?.ids || {}).filter(y => y < 2000);

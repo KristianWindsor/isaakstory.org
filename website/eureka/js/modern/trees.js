@@ -75,6 +75,31 @@ function spruce(seed, h, r, near) {
   g.card([0, h * .95, 0], [0, h * .06, 0], [r * .12, 0, 0], normal, [.52, .99], 0);
   return g.geometry();
 }
+/** The pines at Zion have long bare trunks, visible limbs and open crowns. */
+function pine(h, r, near) {
+  const g = new Growth(), rnd = seeded('Zion pine');
+  const normal = p => unit([p[0], (p[1] - h * .56) * .65, p[2]]);
+  g.limb([0, -1, 0], [0, h * .96, 0], 1, .09, near ? 9 : 5);
+  const count = near ? 36 : 22;
+  for (let i = 0; i < count; i++) {
+    const t = i / count, a = i * 2.4 + rnd.range(-.4, .4), y = h * (.19 + .71 * t);
+    const reach = r * Math.sqrt(1 - t * t) * rnd.range(.72, 1.05), rise = h * rnd.range(.08, .16) * (1 - .47 * t);
+    const point = (u, v, up) => [Math.cos(a) * u - Math.sin(a) * v, y + up, Math.sin(a) * u + Math.cos(a) * v];
+    const joint = point(reach * .58, 0, rise * .42);
+    g.limb([0, y, 0], joint, .34 * (1 - t) + .05, .15, 4);
+    for (const side of near ? [-1, 0, 1] : [0]) {
+      const tip = point(reach * (side ? .84 : 1), reach * .28 * side, rise * rnd.range(.8, 1.1));
+      g.limb(joint, tip, .15, .045, 3);
+      const size = (near ? 3.6 : 6.5) * (1 - .35 * t);
+      for (const turn of [0, 1.57, 3.14, 4.71]) {
+        const b = a + turn, dx = size * Math.cos(b), dz = size * Math.sin(b);
+        g.card(tip, [dx, size * .52, dz], [-dz, size * .6, dx], normal, [.52, .99], .24);
+      }
+    }
+  }
+  return g.geometry();
+}
+
 /** A bush or young tree with leaves to the ground. */
 function bush(seed, h, r, near) {
   const g = new Growth(), rnd = seeded(seed), normal = (p) => unit([p[0] / r, p[1] / h + .15, p[2] / r]), n = near ? 40 : 11;
@@ -110,6 +135,7 @@ function material(map) {
 
 // kinds: the size each was built at, and how to build it close by and far away
 const KINDS = {
+  pine: { h: 54, r: 14, make: near => pine(54, 14, near) },
   round: { h: 38, r: 16, make: (near) => broad('round', 38, 16, 9, near) }, wide: { h: 36, r: 21, make: (near) => broad('wide-elm', 36, 21, 10, near) }, tall: { h: 48, r: 13, make: (near) => broad('cottonwood', 48, 13, 9, near) }, young: { h: 20, r: 8.5, make: (near) => broad('young1', 20, 8.5, 5, near) },
   spruce: { h: 34, r: 8.5, make: (near) => spruce('spruce', 34, 8.5, near) }, bush: { h: 8, r: 5, make: (near) => bush('bush', 8, 5, near) },
 };
@@ -121,9 +147,9 @@ export class Trees extends THREE.Group {
     this.near = small ? 130 : 270; this.seen = new THREE.Vector3(1e9, 0, 0); this.map = leaves(small ? 256 : 512); this.material = material(this.map); this.list = {}; this.spots = [];
     for (const [x, z, tall, r, evergreen] of trees) {
       if (!free(x, z)) continue;
-      const rnd = seeded(x + '/' + z), k = r / tall, kind = evergreen ? 'spruce' : tall < 11 ? 'bush' : tall < 25 ? 'young' : k > .5 ? 'wide' : k < .33 ? 'tall' : 'round', t = KINDS[kind];
+      const rnd = seeded(x + '/' + z), k = r / tall, kind = evergreen === 'pine' ? 'pine' : evergreen ? 'spruce' : tall < 11 ? 'bush' : tall < 25 ? 'young' : k > .5 ? 'wide' : k < .33 ? 'tall' : 'round', t = KINDS[kind];
       const wide = clamp(Math.max(r, tall * .15) / t.r, .35, 2.2), up = tall / t.h; M.compose(P.set(x, h(x, z) - .1, z), Q.setFromAxisAngle(UP, rnd() * 6.283), S.set(wide * rnd.range(.92, 1.08), up, wide));
-      const c = C.set(rnd.pick(kind === 'spruce' ? BLUE : GREENS)).multiplyScalar(rnd.range(1.02, 1.36)), q = { ...tree(x, z, .6, tall, r * 1.4), y: h(x, z), m: M.clone(), c: c.clone() };
+      const c = C.set(rnd.pick(evergreen ? BLUE : GREENS)).multiplyScalar(rnd.range(1.02, 1.36)), q = { ...tree(x, z, .6, tall, r * 1.4), y: h(x, z), m: M.clone(), c: c.clone() };
       q.toggle = () => { this.stale = true; };
       q.model = (life, body) => new FlyingCopy(life, body, [{ geometry: this.sets.find((s) => s.list.includes(q)).full.geometry, material: this.material, at: [q.m], color: q.c }]);
       (this.list[kind] ??= []).push(q); this.spots.push(q);

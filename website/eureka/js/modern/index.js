@@ -8,6 +8,7 @@ import { hardness } from './routes.js';
 import { ModernSigns } from './signs.js';
 import { works } from './works.js';
 import { skins as cut } from '../materials.js';
+import { SOUTH } from '../cemetery-plan.js';
 
 export class Modern {
   static async load(survey, { townData, far, skins, small }) {
@@ -33,9 +34,9 @@ export class Modern {
       if (!named.has(key)) named.set(key, { name: s.name === 'unnamed' ? '' : s.name, width: s.width, since: 0, lines: [] });
       named.get(key).lines.push(s.line);
     }
-    // as far as the last building, and a little more
+    // as far as the last building or the south drive at Zion, and a little more
     const corners = survey.buildings.flatMap(b => b.parts.flatMap(p => p.poly)), xs = corners.map(p => p[0]), zs = corners.map(p => p[1]), past = 200;
-    this.edges = { x0: Math.min(...xs) - past, x1: Math.max(...xs) + past, z0: Math.min(...zs) - past, z1: Math.max(...zs) + past };
+    this.edges = { x0: Math.min(...xs) - past, x1: Math.max(...xs) + past, z0: Math.min(...zs) - past, z1: Math.max(SOUTH, Math.max(...zs) + past) };
     this.place = { ...townData, streets: [...named.values()], alleys: [], scenes: [] };
   }
   dispose() { this.ground.dispose(); this.walls.color.dispose(); this.walls.relief.dispose(); }

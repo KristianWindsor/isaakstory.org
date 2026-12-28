@@ -1,8 +1,9 @@
 // Camera: a map you can drag, turn, tilt and zoom, which becomes a walk through the streets when you come right down.
 import * as THREE from 'three';
 import { clamp, lerp, smooth } from './kit.js';
+import { SOUTH } from './cemetery-plan.js';
 
-const TOWN = { x0: -2600, x1: 2700, z0: -2400, z1: 2300 }; // how far the view may go in the fire-map years
+const TOWN = { x0: -2600, x1: 2700, z0: -2400, z1: SOUTH }; // include the road to Zion
 const EYE = 5.6, LOW = 62, HIGH = 5200, TAU = Math.PI * 2, ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), hit = new THREE.Vector3();
 const turn = (a) => ((((a + Math.PI) % TAU) + TAU) % TAU) - Math.PI;
 

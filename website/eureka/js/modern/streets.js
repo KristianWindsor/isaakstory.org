@@ -1,11 +1,12 @@
 // Paved streets: how far any point is from the edge of the pavement, how high the surface lies there, and where curbs stand.
 import { bounds, clamp, clockwise, distanceToEdge, lerp, smooth } from '../kit.js';
+import { SOUTH } from '../cemetery-plan.js';
 import { Terrain } from '../ground.js';
 
 /** Part of the plan covered by the ground pictures in textures/2026. Feet east and south, and feet to the pixel. */
 export const FRAME = { x: -3603, z: -2995, w: 6900, d: 5600, px: 2 };
 /** The even part of the ground mesh. Beyond it the cells widen toward the horizon. */
-export const FIELD = { x0: -3900, x1: 4500, z0: -3200, z1: 3200 };
+export const FIELD = { x0: -3900, x1: 4500, z0: -3200, z1: SOUTH + 50 };
 const CURB = .42, GUTTER = 1.6, CROWN = .34, CORNER = 17.6, REACH = 24, FAR = 4095, K = 64;
 const APRON = 5; // depth of the ramp behind a cut curb
 
