@@ -1,8 +1,11 @@
 // Checks the globe's data against itself, the pages it links to and the distances that people of the time gave.
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { Scene } from '../website/eureka/vendor/three-0.188.0.min.js';
+import { Tracks } from '../website/globe/js/tracks.js';
+import { shared } from '../website/globe/js/lines.js';
 import { project } from '../website/borders/js/geo.js';
-import { distance, unproject, along, vector } from '../website/globe/js/geo.js';
-import { Journey, CERTAINTY, FIRST, LAST, dateAt, daysBetween, dayName, yearOf } from '../website/globe/js/journey.js';
+import { distance, unproject, along, vector, lonLat } from '../website/globe/js/geo.js';
+import { Journey, CERTAINTY, MODES, FIRST, LAST, dateAt, daysBetween, dayName, yearOf } from '../website/globe/js/journey.js';
 
 const at = path => new URL('../' + path, import.meta.url), read = path => JSON.parse(readFileSync(at(path), 'utf8'));
 const data = name => read('website/globe/data/' + name);
@@ -107,14 +110,15 @@ for (const r of journey.routes) {
     check(yearOf(r.end) && (r.start == null || String(r.start) <= String(r.end)), `${r.id}: dates`);
     // An unknown way has only the points that a record names. A plausible one shows how wide the guess is.
     if (r.certainty === 'unknown') check(!r.corridor && r.line.length <= 3 && (r.via ?? []).length <= r.line.length, `${r.id} is unknown, but shows a way`);
-    else check(['ship', 'rail', 'wagon'].includes(r.mode), `${r.id}: mode ${r.mode}`);
+    for (const { mode, start, end } of r.stages) {
+        check(Object.hasOwn(MODES, mode) && start < end, `${r.id}: invalid ${mode} stage ${start}–${end}`);
+    }
     check((r.certainty === 'plausible') === Boolean(r.corridor), `${r.id}: only a plausible route has a corridor`);
     r.sources.forEach(s => text(s, r.id));
     text(r.note, r.id);
     const lived = r.people.flatMap(id => journey.person.get(id).years);
     check(yearOf(r.end) >= Math.min(...lived) && yearOf(r.end) <= Math.max(...lived), `${r.id}: nobody was alive`);
-    for (const v of r.via ?? []) check(r.line[v.at] && v.name, `${r.id}: ${v.name} isn't on the line`);
-    if (r.ferry) check(r.ferry.length === 2 && r.ferry[0] < r.ferry[1] && r.line[r.ferry[1]], `${r.id}: the ferry isn't on the line`);
+    for (const [i, v] of (r.via ?? []).entries()) check(r.line[v.at] && v.name && (!i || v.at > r.via[i - 1].at), `${r.id}: ${v.name} isn't in order on the line`);
     // Distances printed at the time. A smooth line on a map is somewhat shorter than the road or railway.
     for (const m of r.measured ?? []) {
         const [i, j] = [m.from, m.to].map(name => {
@@ -133,8 +137,53 @@ near(ocean.line[ice.at], [-(49 + 47 / 60), 42 + 44 / 60], 1, 'the iceberg');
 check(dayName(dateAt(ocean, 0)) === 'April 3' && dayName(dateAt(ocean, ocean.km.at(-1))) === 'April 13', 'the dates of the crossing');
 check(dayName(dateAt(ocean, ocean.km[ocean.at[ice.at]] + 1)) === 'April 9', 'the date of the iceberg');
 check(daysBetween('1878-03-31', dateAt(ocean, ocean.km.at(-1))) === 13, 'thirteen days');
+function modeAt(id, name, mode) {
+    const r = journey.route.get(id), point = r.via.find(v => v.name === name);
+    check(point && r.stages.findLast(s => s.start <= r.km[r.at[point.at]])?.mode === mode, `${id}: expected ${mode} leaving ${name}`);
+}
+modeAt('hoboken-newyork', 'Hoboken', 'tender');
+modeAt('newyork-chicago-south', 'Jersey City', 'rail');
+check(journey.routesAt('newyork').includes(ocean), 'New York should include the Mosel at the Hoboken pier');
+modeAt('sofiental-odessa', 'Akkerman', 'steamer');
+modeAt('sofiental-odessa', 'Ovidiopol', 'wagon');
+modeAt('milltown-stpaul', 'Yankton', 'rail');
+modeAt('milltown-hetzler', 'Menno', 'rail');
+modeAt('milltown-hetzler', 'Marion Junction', 'rail');
+modeAt('milltown-hetzler', 'Ipswich', 'oxwagon');
+for (const id of ['milltown-stpaul', 'stpaul-hebron', 'hebron-mercer']) {
+    const r = journey.route.get(id);
+    check(r.start === 1886 && r.end === 1886, `${id}: the move north should play in 1886`);
+}
+for (const id of ['hetzler-stanton', 'stanton-eureka', 'mercer-eureka']) {
+    check(journey.route.get(id).stages.map(s => s.mode).join() === 'oxwagon,ferry,oxwagon', `${id}: missing Missouri crossing`);
+}
+
+// Exercise the actual models without a WebGL context, including the changes
+// of vehicle and both kinds of party. Look straight down at each midpoint.
+const scene = new Scene(), tracks = new Tracks(scene, journey);
+shared.uPixel.value = .001;
+let stages = 0;
+for (const r of journey.routes) for (const { mode, start, end } of r.stages) {
+    if (!Object.hasOwn(MODES, mode) || !(start < end)) continue;
+    const km = (start + end) / 2;
+    tracks.travel(r, km, mode);
+    const { point, party } = tracks.now, eye = point.map(v => v * 1.01);
+    const view = { eye, free: { width: 800, height: 600 }, scale: 1000 / 63.71, ratio: 1, project: () => ({ x: 400, y: 300 }) };
+    tracks.update(view, 100, false);
+    scene.updateMatrixWorld();
+    check(party.length === (['column', 'caravan'].includes(mode) ? 3 : 1), `${r.id}: wrong party`);
+    for (const { mover } of party) check(mover.visible && mover.matrix.determinant() > 0, `${r.id}: missing ${mode}`);
+    check(tracks.smoke.some(p => p.visible) === ['ship', 'steamer', 'rail', 'tender'].includes(mode), `${r.id}: smoke on ${mode}`);
+    tracks.update(view, 420, true);
+    check(tracks.smoke.every(p => !p.visible), `${r.id}: smoke in reduced motion`);
+    stages++;
+}
+tracks.travel(null);
+tracks.update({ scale: 1 }, 0, false);
+check(Object.values(tracks.movers).every(m => !m.visible), 'traveler still visible after arrival');
 
 // ---- Stops: each generation hands over to the next, and each trip starts where the last person was
+const played = new Set();
 let person = people[0].id, year = 0;
 for (const [i, s] of stops.entries()) {
     check(journey.place.has(s.place) && journey.person.has(s.person), `${s.id}: person or place`);
@@ -149,11 +198,21 @@ for (const [i, s] of stops.entries()) {
         text(s.handoff.text, s.id);
     } else check(s.person === person, `${s.id}: ${s.person} appears without a handoff`);
     person = s.person;
-    for (const id of [...s.legs ?? [], ...s.also ?? []]) check(journey.route.has(id), `${s.id}: no route ${id}`);
-    unique([...s.legs ?? [], ...s.also ?? []], `routes of ${s.id}`);
-    const legs = (s.legs ?? []).map(id => journey.route.get(id));
-    legs.forEach((r, k) => { if (k) check(r.from === legs[k - 1].to, `${s.id}: ${r.id} doesn't go on from ${legs[k - 1].id}`); });
-    if (legs.length) check(legs.at(-1).to === s.place, `${s.id}: the trip ends at ${legs.at(-1).to}`);
+    unique([...s.legs ?? [], ...s.also?.legs ?? []], `routes of ${s.id}`);
+    if (s.also) check(s.also.title && s.also.legs?.length, `${s.id}: incomplete side trip`);
+    for (const trip of [s, s.also]) {
+        if (!trip?.legs) continue;
+        let last;
+        for (const id of trip.legs) {
+            const r = journey.route.get(id);
+            check(r, `${s.id}: no route ${id}`);
+            if (!r) continue;
+            if (last) check(r.from === last.to, `${s.id}: ${id} doesn't go on from ${last.id}`);
+            played.add(id);
+            last = r;
+        }
+        if (trip === s) check(last?.to === s.place, `${s.id}: the trip ends at ${last?.to}`);
+    }
     for (const f of s.figures ?? []) check(figures[f], `${s.id}: no picture ${f}`);
     text(s.text, s.id);
     text(s.why[1], s.id);
@@ -162,6 +221,7 @@ for (const [i, s] of stops.entries()) {
     check(s.links.some(([, href]) => !coming.has(href.slice(9))), `${s.id} has no link that works today`);
     if (i === stops.length - 1) check(s.person === people.at(-1).id && s.place === 'eureka', 'the journey should end with Allegra in Eureka');
 }
+for (const r of journey.routes) check(played.has(r.id), `${r.id}: no way to play this route`);
 check(person === people.at(-1).id && stops.filter(s => s.handoff).length === people.length - 1, 'a generation is missing');
 
 // ---- The border map's lines, turned back into longitude and latitude
@@ -195,6 +255,15 @@ for (const { properties: { kind, name, from = 1750, to = LAST }, geometry } of l
     for (const y of new Set([from, Math.round((from + to) / 2), to])) check(ruler(geometry.coordinates, y) === name, `the label for ${name} stands in ${ruler(geometry.coordinates, y)} in ${y}`);
 }
 
+// The reconstruction through Volhynia and Podolia stays north of Austrian Galicia.
+const column = journey.route.get('pabianice-moldavia');
+modeAt(column.id, 'Uściług', 'column');
+check(column.certainty === 'plausible' && column.km.at(-1) > 1000, 'the column should follow the long way around the Carpathians');
+for (let i = 0; i < column.points.length; i += 8) {
+    const here = lonLat(column.points[i]);
+    check(['pl', 'ru'].includes(ruler(here, 1814)), `1814: unexpected frontier near ${here}`);
+}
+
 // ---- The background
 check(base.land.length > 100 && base.coast.length > 100 && base.rivers.length === 3 && base.america.some(a => a.from === 1889), 'the background is incomplete');
 for (const r of journey.routes) for (const t of [0, .5, 1]) {
@@ -207,4 +276,4 @@ if (problems.length) {
     console.error('FAIL: ' + problems.join('\nFAIL: '));
     process.exit(1);
 }
-console.log(`Globe checks passed: ${people.length} people, ${stops.length} stops, ${journey.places.length} places, ${journey.routes.length} routes`);
+console.log(`Globe checks passed: ${people.length} people, ${stops.length} stops, ${journey.places.length} places, ${journey.routes.length} routes, ${stages} travel stages`);
