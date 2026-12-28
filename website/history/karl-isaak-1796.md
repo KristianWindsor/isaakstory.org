@@ -14,7 +14,7 @@ Karl Isaak (1796–1853) was a German farmer who emigrated from Poland to Bessar
 
 ## Early life
 
-Karl was born on August 12, 1796, in either Brandenburg[^book] or [Pabianice](pabianice.md), a small town near Łódź.[^death] Pabianice had been in Poland until 1793 and was then [ruled by Prussia](/borders/#1796/pabianice). Family histories disagree about his father. Arthur Flegel names [Andreas Isaak](andreas-isaak-1751.md),[^flegel] while [Richard A. Isaak’s family tree](richard-isaak-1894.md#the-isaak-family-tree) of 1952 names Johann Michel Isaak.[^chart] Karl was confirmed in the Lutheran church in 1810.[^book] Pabianice had no Lutheran parish until 1818. In most German villages of the region the schoolmaster, or cantor, led the services, and a pastor seldom came.[^worship]
+Karl was born on August 12, 1796, in either Brandenburg[^book] or [Pabianice](pabianice.md), a small town near Łódź.[^death] Pabianice had been in Poland until 1793 and was then [ruled by Prussia](/borders/#1796/pabianice). Family histories disagree about his father. Arthur Flegel names [Andreas Isaak](andreas-isaak-1751.md),[^flegel] while [Richard A. Isaak’s family tree](richard-isaak-1894.md#the-isaak-family-tree) of 1952 names Johann Michel Isaak.[^chart] Both make him a younger brother of [Michel Isaak](johann-michael-isaak-1794.md). Karl was confirmed in the Lutheran church in 1810.[^book] Pabianice had no Lutheran parish until 1818. In most German villages of the region the schoolmaster, or cantor, led the services, and a pastor seldom came.[^worship]
 
 Karl grew up in the area of Pabianice during the Napoleonic Wars.[^treichel] He was ten when French troops ended Prussian rule and the region became part of the Duchy of Warsaw. In April 1812, when he was fifteen, a Saxon division marched through Pabianice on its way to join Napoleon’s invasion of Russia. The retreating corps came back by the same road the next February.[^saxon] Army requisitions took many colonists’ draft animals and wagons.[^wozniak]
 
@@ -30,7 +30,7 @@ Karl married Louise Struempske on February 4, 1816. He was nineteen and she was 
 
 Karl held no. 93 of Kulm’s 108 farms.[^farms] The colony held its land in common, and even in 1818 it had less than the promised 60 desyatinas for each farm.[^land] The colonists moved the village from the damp valley floor to the slope above it, where there were springs. The Crown supplied wagons, plows, oxen and cows, and issued rye flour and salt every month at first.[^report]
 
-Johann Leischner farmed no. 92 and Gottfried Graumann no. 94.[^farms] Both were godfathers to Gottlieb and August Isaak, and Karl’s family stood as godparents for the Leischners’ and Graumanns’ children in turn.[^births] In July 1831 cholera killed twenty people in the village in one month.[^report]
+Johann Leischner farmed no. 92 and Gottfried Graumann no. 94.[^farms] Both were godfathers to Gottlieb and August Isaak, and Karl’s family stood as godparents for the Leischners’ and Graumanns’ children in turn.[^births] In July 1831 cholera killed twenty people in the village in one month.[^report] Karl’s brother [Michel](johann-michael-isaak-1794.md) died that August.
 
 ## Children
 
