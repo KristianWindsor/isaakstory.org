@@ -46,13 +46,13 @@ The customs lists record births and deaths as well as the people who boarded. A 
 
 ## Isaak passengers
 
-Johann and Gottlieb Isaak, brothers from [Kulm](kulm-bessarabia.md) in Bessarabia, crossed the Atlantic two years apart on their way to Dakota Territory.[^kulm][^may][^apr] The passenger listed as August Isaac in November 1878 was probably their brother [August](/family-tree/#person/c133), born in 1839.[^nov][^august]
+Three brothers from [Kulm](kulm-bessarabia.md) in Bessarabia took the *Mosel* to New York on their way to Dakota Territory. [Johann Isaak](johann-isaak-1842.md) crossed in 1876, [Gottlieb](gottlieb-isaak-1834.md) in April 1878 and [August](august-isaak-1839.md) that November.[^kulm][^may][^apr][^nov][^august]
 
 | Left Bremen[^departures] | Reached New York | Family in steerage | Full passenger list |
 |---|---|---|---|
 | April 15, 1876 | April 30, 1876[^dispatch] | [Johann Isaak](johann-isaak-1842.md), Caroline and six children | [401 names](../../research/sources/dakota/mosel-1876-05-01-passenger-manifest-formatted.md)[^may] |
 | March 31, 1878 | April 13, 1878[^herald] | [Gottlieb Isaak](gottlieb-isaak-1834.md), [Louise Schulz](louise-schulz-isaak-1838.md) and nine children | [472 names](../../research/sources/dakota/mosel-1878-04-13-passenger-manifest-formatted.md)[^apr] |
-| October 27, 1878 | By November 9, 1878 | August Isaac, Louise and six sons | [395 names](../../research/sources/dakota/mosel-1878-11-09-passenger-manifest-formatted.md)[^nov] |
+| October 27, 1878 | November 9, 1878[^nov-herald] | [August Isaac](august-isaak-1839.md), Louise and six sons | [395 names](../../research/sources/dakota/mosel-1878-11-09-passenger-manifest-formatted.md)[^nov] |
 
 ## Wreck off the Lizard
 
@@ -83,8 +83,9 @@ The steerage passengers continued to Baltimore on the *Hermann*, with onward tra
 [^rules]: [*Revised Statutes of the United States*](https://dheller.org/Timeline-files/US-Statutes/v18-1a/Revised-Statutes/Title-48-Commerce-and-Navigation.pdf), 1874, title XLVIII, chapter 6, sections 4255, 4260 and 4262.
 [^dispatch]: “Angekommene überseeische Posten,” [*Hamburgischer Correspondent*](https://img.sub.uni-hamburg.de/kitodo/PPN689065124_18760502/PDF/PPN689065124_18760502.pdf#page=7), May 2, 1876, p. 6, New York dispatch of May 1. · [Transcription](../../research/sources/dakota/newspapers/hamburgischer-correspondent-1876-05-02-mosel-de.md) · [English translation](../../research/sources/dakota/newspapers/hamburgischer-correspondent-1876-05-02-mosel.md)
 [^kulm]: [Kulm births, 1824–1843](https://www.blackseagr.org/pdfs/st-petes/kulm-births-1824-1843.pdf), film 1766535, item 2, pp. 249, 265, 274. · [Parish records](../../research/sources/bessarabia/kulm-parish-records-1824-1885.md)
+[^nov-herald]: [*New York Herald*](https://www.loc.gov/resource/sn83030313/1878-11-10/ed-1/?sp=12), November 10, 1878, p. 12, “Arrivals,” November 9. · [Transcription](../../research/sources/dakota/newspapers/new-york-herald-1878-11-10-mosel.md)
 [^nov]: *Mosel*, New York customs list 1179, November 9, 1878, [oath](https://archive.org/details/passengerlistsof0415unit/page/n864/mode/1up), [nos. 294–299](https://archive.org/details/passengerlistsof0415unit/page/n869/mode/1up) and [300–301](https://archive.org/details/passengerlistsof0415unit/page/n870/mode/1up). · [Transcription](../../research/sources/dakota/mosel-1878-11-09-passenger-manifest.md)
-[^august]: [1880 U.S. census, Armstrong County, Dakota Territory](https://archive.org/details/10thcensus0112unit/page/n738/mode/1up), district 93, p. 3, households 21 and 22. · [Transcription](../../research/sources/dakota/1880-census-armstrong-county-ed-93.md#page-no-3) · [Research notes](../../research/dossiers/events/bessarabia-to-dakota-1874.md#the-november-party)
+[^august]: [1880 U.S. census, Armstrong County, Dakota Territory](https://archive.org/details/10thcensus0112unit/page/n738/mode/1up), district 93, p. 3, households 21 and 22. [1900 census, Hutchinson County, Township 99, Range 59](https://archive.org/details/12thcensusofpopu1550unit/page/n779/mode/1up), sheet 1A, lines 5–9. · [Transcription](../../research/sources/dakota/1880-census-armstrong-county-ed-93.md#page-no-3) · [Research notes](../../research/dossiers/people/august-isaak-1839.md#the-november-crossing)
 [^breakfast]: “Zum Schiffbruch des Norddeutschen Lloyddampfers ‘Mosel’,” [*Hamburgischer Correspondent*](https://img.sub.uni-hamburg.de/kitodo/PPN689065124_18820812/PDF/PPN689065124_18820812.pdf#page=9), August 12, 1882, p. 10.
 [^letter]: Passenger’s letter from Falmouth, August 9, [*Hamburgischer Correspondent*](https://img.sub.uni-hamburg.de/kitodo/PPN689065124_18820815/PDF/PPN689065124_18820815.pdf#page=10), August 15, 1882, p. 9. · [Transcription](../../research/sources/dakota/newspapers/mosel-1882-08-09-passenger-letter-de.md) · [English translation](../../research/sources/dakota/newspapers/mosel-1882-08-09-passenger-letter.md)
 [^rescue]: “Der Nordd. Lloyddampfer ‘Mosel’,” [*Hamburgischer Correspondent*](https://img.sub.uni-hamburg.de/kitodo/PPN689065124_18820817/PDF/PPN689065124_18820817.pdf#page=10), August 17, 1882, p. 9, telegram from Falmouth.

@@ -1,5 +1,6 @@
 ---
 tree: c132
+moved: bessarabia > kulm-sofiental-and-berlin
 novel: the-crossing
 dates: 1842–1926
 aliases: John Isaak
@@ -12,11 +13,13 @@ facts:
 
 Johann Isaak (1842–1926), known in South Dakota as John, was a farmer from [Kulm](kulm-bessarabia.md) in Bessarabia. He settled in Hutchinson County, Dakota Territory, in 1876. Two years later he met his older brother [Gottlieb](gottlieb-isaak-1834.md), Gottlieb’s wife [Louise](louise-schulz-isaak-1838.md) and their nine children in [Yankton](yankton-dakota-territory.md) and gave them shelter while they looked for land.[^obit][^memoir][^apr]
 
-## Bessarabia
+## Kulm, Sofiental and Berlin
 
-Johann was born on April 17, 1842. His parents were [Karl Isaak](karl-isaak-1796.md) and [Louise Struempske](louise-struempske-1799.md). Among his older brothers were Gottlieb, born in 1834, and [August](/family-tree/#person/c133), born in 1839. Johann was eleven when his father died of consumption in August 1853.[^kulm][^book]
+Johann was born on April 17, 1842. His parents were [Karl Isaak](karl-isaak-1796.md) and [Louise Struempske](louise-struempske-1799.md). Among his older brothers were Gottlieb, born in 1834, and [August](august-isaak-1839.md), born in 1839. Johann was eleven when his father died of consumption in August 1853.[^kulm][^book]
 
 Johann married Karoline Hildebrand on December 24, 1861. By the summer of 1863 the couple were living in [Sofiental](sofiental-bessarabia.md), a village of tenant farmers near the Black Sea. Their daughter Lydia was born there on August 14. Gottlieb and Louise were raising children in the same village.[^marriage][^lydia]
+
+By December 1866 Johann and Karoline were in Berlin, a German village in Kherson province. A son named Johann was born there on December 20 and a daughter, Helene, on September 7, 1868. A nine-year-old Johann Isaak who died at Seimental in March 1876 was probably their son. The passenger list for the following month includes an older boy of the same name.[^berlin][^may]
 
 ## The voyage of 1876
 
@@ -48,6 +51,7 @@ Five children survived him. Besides Fred, Henry and Lydia, there were Mrs. John 
 [^kulm]: [Kulm births, 1824–1843](https://www.blackseagr.org/pdfs/st-petes/kulm-births-1824-1843.pdf), film 1766535, item 2, pp. 249, 265, 274. · [Parish records](../../research/sources/bessarabia/kulm-parish-records-1824-1885.md)
 [^book]: Kulm Lutheran [personal register, no. 93](https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSZT-V9LF-8) and [death register, 1853, no. 19](https://www.familysearch.org/ark:/61903/3:1:S3HY-DT67-566?wc=M6V), FamilySearch. · [Transcription](../../research/sources/bessarabia/kulm-family-register-isaak-93-de.md) · [Death register](../../research/sources/bessarabia/kulm-death-register-1853-p287-entries-11-21-de.md)
 [^marriage]: R. Drefs, Bessarabian village [marriages](https://www.odessa3.org/collections/stpete/bess/link/bess186m.txt), Tarutino, p. 344, no. 85, and [births](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt), Sophienthal, p. 218, no. 16. · [Parish records](../../research/sources/bessarabia/sofiental-births-deaths-1862-1885.md)
+[^berlin]: [Neu Freudental parish births](https://blackseagr.org/pdfs/st-petes/neufreudental-births-186x.pdf#page=9), Berlin, pp. 530 and 533. [Seimental deaths](https://www.odessa3.org/collections/stpete/bess/link/bes187xd.txt), March 16, 1876, no. 6, pp. 925 and 1058. V. Diesendorf, [Neu-Berlin](https://www.soldat.ru/files/f/ortslexikon.pdf#page=310), 2006. · [Research notes](../../research/dossiers/people/johann-isaak-1842.md#a-death-just-before-departure)
 [^lydia]: “Death of Mrs. Chr. Haag,” [*Parkston Advance*](https://parkstonsd.historyarchives.online/viewer?fn=parkston_advance_usa_south_dakota_parkston_19280524_english_4&df=1&dt=5&cid=3064), May 24, 1928, p. 4. [Hutchinson County births](https://genealogytrails.com/sdak/hutchinson/birthsH.html), Haag. · [Transcription](../../research/sources/dakota/newspapers/parkston-advance-1928-05-24-mrs-chr-haag.md)
 [^departures]: DIE MAUS, [Bremen departures of the *Mosel*](https://www.public-juling.de/auswanderung/abfahrtsdaten/passagen.php?lang=en&s=s&v=Mosel), 1873–1882.
 [^may]: *Mosel*, New York customs list 344, May 1, 1876, [oath](https://archive.org/details/passengerlistsof0403unit/page/n4/mode/1up), [nos. 125–141](https://archive.org/details/passengerlistsof0403unit/page/n6/mode/1up), [142–193](https://archive.org/details/passengerlistsof0403unit/page/n7/mode/1up), [194–201](https://archive.org/details/passengerlistsof0403unit/page/n8/mode/1up) and [totals](https://archive.org/details/passengerlistsof0403unit/page/n12/mode/1up). · [Transcription](../../research/sources/dakota/mosel-1876-05-01-passenger-manifest.md)

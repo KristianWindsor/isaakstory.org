@@ -52,8 +52,17 @@ assert.equal(kinship(route('c276s','c276t')),'Connected by marriage');
 assert.equal(get('c319').children.length,11);
 assert.equal(get('gottlieb1872').parents[0].id,'c319');
 assert.equal(get('c475').children.length,14);
-// Distinguish the two Augusts and their relatives who shared the name Richard.
-assert.equal(get('c133').parents[0].id,'c117');
+// Keep the Milltown family distinct from August Sr. and his son August Jr.
+assert.deepEqual(get('c133').parents.map(p=>p.id),['c117','c117r']);
+assert.equal(kinship(route('c133','c152')),'Shared parent');
+assert.equal(years(get('c133')),'1839–1922');
+assert.ok(searchFamily(tree.people,'Louisa Isaak').includes(get('louisewittchen1837')));
+for (const id of ['gottlieb1867','gotthilf1874','nathaniel1879']) {
+    assert.deepEqual(get(id).parents.map(p=>p.id),['c133','louisewittchen1837']);
+}
+for (const id of ['jakob1869','david1871']) {
+    assert.ok(route('c133',id).some(s=>s.edge.status==='possible'));
+}
 assert.equal(get('c319').parents[0].id,'c297');
 assert.equal(get('c625').parents[0].id,'c475');
 assert.equal(get('c912').parents[0].id,'c910');
