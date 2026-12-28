@@ -1,6 +1,6 @@
 // The family's routes on the ground, and the ship, train or wagon that travels them.
 import * as THREE from '../../eureka/vendor/three-0.188.0.min.js';
-import { RADIUS, along, vector, dot, cross, unit } from './geo.js';
+import { RADIUS, along, vector, dot, cross, unit, smooth } from './geo.js';
 import { Lines, Band, shared } from './lines.js';
 import { model } from './models.js';
 
@@ -114,7 +114,11 @@ export class Tracks {
         const dash = 2 ** Math.round(Math.log2(22 / view.scale)), dots = 2 ** (Math.round(2 * Math.log2(12 / view.scale)) / 2); // in kilometers, for some 22 and 12 pixels
         for (const { parts, route, shown } of this.tracks.values()) if (shown) for (const p of parts) {
             if (p.u.uDash) p.u.uDash.value = route.certainty === 'unknown' ? dots : dash;
-            if (p.u.uFade) p.u.uFade.value = 64 / view.scale;
+            if (p.u.uFade) {
+                p.u.uFade.value = 64 / view.scale;
+                // A broad uncertainty band can fill the whole valley up close.
+                p.u.uOpacity.value = shown ** 1.5 * (.2 - .16 * smooth(.1, .5, route.corridor / view.now.span));
+            }
         }
         for (const m of Object.values(this.movers)) m.visible = false;
         for (const s of this.smoke) s.visible = false;

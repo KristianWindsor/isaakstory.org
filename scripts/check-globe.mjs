@@ -1,6 +1,8 @@
 // Checks the globe's data against itself, the pages it links to and the distances that people of the time gave.
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { Scene } from '../website/eureka/vendor/three-0.188.0.min.js';
+import { SLOTS, select, sheet } from '../website/globe/js/relief.js';
+import { prepareChart } from '../website/globe/js/chart.js';
 import { Tracks } from '../website/globe/js/tracks.js';
 import { shared } from '../website/globe/js/lines.js';
 import { project } from '../website/borders/js/geo.js';
@@ -262,6 +264,150 @@ check(column.certainty === 'plausible' && column.km.at(-1) > 1000, 'the column s
 for (let i = 0; i < column.points.length; i += 8) {
     const here = lonLat(column.points[i]);
     check(['pl', 'ru'].includes(ruler(here, 1814)), `1814: unexpected frontier near ${here}`);
+}
+
+// ---- Close-up map layers
+const relief = data('relief.json').map(sheet), water = data('water.json').map(sheet);
+const inside = ([w, s, e, n], [x, y]) => x >= w && x <= e && y >= s && y <= n;
+for (const collection of [relief, water]) {
+    unique(collection.map(layer => layer.name), 'local maps');
+    check(!select(collection, { lon: 29, lat: 46, span: 12600 }).length, 'the world view should not request local maps');
+    for (const p of journey.places) {
+        const [lon, lat] = p.at;
+        const near = select(collection, { lon, lat, span: 25 });
+        check(near.length <= SLOTS && near.some(({ item, alpha }) => alpha > .9 && inside(item.bounds, p.at)), p.id + ': missing close-up map');
+        check(near.every(({ item }, i) => !i || item.resolution <= near[i - 1].item.resolution), p.id + ': detail drawn behind coarse map');
+    }
+}
+for (const { name, width, height } of relief) {
+    const file = readFileSync(at('website/globe/data/relief-' + name + '.webp'));
+    // The builder writes grayscale lossy WebP with a single VP8 frame.
+    check(file.toString('ascii', 8, 16) === 'WEBPVP8 ' && file.readUInt16LE(26) === width && file.readUInt16LE(28) === height, name + ': incorrect relief dimensions');
+}
+// Check the far shores, state corners and joins where a faded sheet could
+// leave the coarse background visible even inside the nominal bounds.
+const coasts = {
+    california: [[-124.21, 42], [-120, 42], [-122.48, 37.81], [-119.58, 37.74], [-120, 39],
+        [-118.4, 34.05], [-120.38, 34.03], [-117.13, 32.54], [-114.63, 32.73], [-114.14, 34.3]],
+    'black-sea': [[27.47, 42.49], [29.06, 41.12], [32.4, 41.75], [35.13, 42], [36.31, 41.31],
+        [39.73, 41], [41.73, 41.7], [39.72, 43.59], [38.31, 46.73], [34.17, 44.55], [30.73, 46.47]],
+};
+function fineReliefAt(view, [lon, lat]) {
+    return select(relief, view).some(({ item, alpha }) => {
+        const [w, s, e, n] = item.bounds, dx = (e - w) * .1, dy = (n - s) * .1;
+        const meters = item.resolution * 111195 * Math.cos(lat * Math.PI / 180);
+        return alpha > .9 && meters < 100 && inside([w + dx, s + dy, e - dx, n - dy], [lon, lat]);
+    });
+}
+for (const [region, points] of Object.entries(coasts)) for (const [lon, lat] of points) {
+    const view = { lon, lat, span: 75 };
+    check(fineReliefAt(view, [lon, lat]), region + ': soft terrain near ' + [lon, lat]);
+    check(select(water, view).some(({ item, alpha }) => alpha > .9 && inside(item.bounds, [lon, lat])), region + ': no waterways near ' + [lon, lat]);
+}
+check(fineReliefAt({ lon: -121.4, lat: 36.24, span: 100 }, [-121.85, 36.6]), 'soft seam near Monterey');
+check(fineReliefAt({ lon: 40.14, lat: 44.16, span: 100 }, [39.64, 43.8]), 'soft seam near Sochi');
+// One view in each of the lower 48, plus the district and the margins
+// beyond the national borders. Avoid depending on state boundaries at runtime.
+const states = {
+    AL: [-86.8, 33.5], AZ: [-112.1, 36.1], AR: [-92.3, 34.7], CA: [-121.5, 38.5], CO: [-106.8, 39.1],
+    CT: [-72.6, 41.8], DE: [-75.5, 39.1], FL: [-81.8, 24.55], GA: [-83.7, 32.8], ID: [-116.2, 43.6],
+    IL: [-87.64, 41.88], IN: [-86.16, 39.77], IA: [-93.6, 41.6], KS: [-97.34, 37.69], KY: [-84.5, 38],
+    LA: [-90.06, 29.95], ME: [-67.03, 44.81], MD: [-76.6, 39.3], MA: [-70.1, 41.95], MI: [-84.77, 45.79],
+    MN: [-95.13, 49.36], MS: [-89.9, 32.3], MO: [-90.2, 38.7], MT: [-113.8, 48.7], NE: [-100, 41.2],
+    NV: [-115.15, 36.17], NH: [-71.4, 44.2], NJ: [-74.2, 40.7], NM: [-106.7, 35.1], NY: [-73.95, 40.75],
+    NC: [-75.53, 35.25], ND: [-101.8, 47], OH: [-82.98, 39.98], OK: [-97.5, 35.5], OR: [-122.1, 42.94],
+    PA: [-77, 40.3], RI: [-71.41, 41.82], SC: [-79.93, 32.78], SD: [-103.5, 44], TN: [-83.5, 35.7],
+    TX: [-97.5, 25.94], UT: [-111.9, 40.75], VT: [-73.2, 44.5], VA: [-77.45, 37.52], WA: [-124.65, 48.38],
+    WV: [-81.6, 38.35], WI: [-89.4, 43.1], WY: [-110.36, 44.45], DC: [-77.03, 38.89],
+    Canada: [-110.1, 49.45], Mexico: [-106.49, 31.55],
+};
+for (const [name, [lon, lat]] of Object.entries(states)) {
+    check(fineReliefAt({ lon, lat, span: 75 }, [lon, lat]), name + ': no fine relief');
+    for (const span of [75, 400, 1250]) {
+        const charts = select(water, { lon, lat, span });
+        check(charts.length <= SLOTS && charts.some(({ item, alpha }) => alpha > .7 && inside(item.bounds, [lon, lat])),
+            name + ': gap in water coverage at ' + span + ' km');
+        if (span !== 400) check(!charts.some(({ item }) => item.level === (span < 100 ? 'overview' : 'detail')),
+            name + ': unnecessary water chart at ' + span + ' km');
+    }
+}
+const lakeErie = select(water, { lon: -78.5, lat: 42, span: 20 });
+check(lakeErie.length === 1 && lakeErie[0].item.level === 'detail', 'redundant charts near Lake Erie');
+// Exercise the worker's parsing and triangulation with an actual chart.
+const chart = prepareChart(readFileSync(at('website/globe/data/water-us-detail-7-3.json')));
+check(chart.fill.at.length && chart.fill.at.every(Number.isFinite) && chart.fill.index.length % 3 === 0
+    && chart.fill.index.every(i => i < chart.fill.at.length / 3), 'invalid water mesh');
+for (const { a, b, shape, along, tint } of [chart.banks, ...chart.rivers]) {
+    check(a.length === b.length && a.length * 2 === shape.length * 3 && shape.length === along.length
+        && tint.length === shape.length * 2 && a.every(Number.isFinite) && b.every(Number.isFinite), 'invalid water lines');
+}
+for (const [lon, lat] of [[-122, 47], [-112, 33], [-91, 34], [-81, 28], [-3, 40], [14, 42], [38, 41], [47, 43]]) {
+    check(select(relief, { lon, lat, span: 1400 }).some(({ item, alpha }) => alpha > .8 && inside(item.bounds, [lon, lat])), 'missing regional relief near ' + [lon, lat]);
+}
+// Check polygon coverage where omitting a river area, lake or estuary
+// from the source query would leave just a centerline at close range.
+const crossings = {
+    budjak: [[30.383, 46.22]],
+    hudson: [[-73.894, 41.12], [-74.018, 40.74]],
+    knife: [[-100.822, 46.811]],
+    california: [[-122.3, 37.77], [-120.02, 39.08], [-117.25, 32.65]],
+    'black-sea': [[29.065, 41.116], [35.14, 42.12], [41.5, 41.7], [36.72, 46.02]],
+};
+function wet({ water, unit }, [lon, lat]) {
+    const x = lon * unit, y = lat * unit;
+    return water.some(rings => {
+        let odd = false;
+        for (const ring of rings) {
+            let a = ring[0], b = ring[1];
+            for (let i = 2; i < ring.length; i += 2) {
+                const c = a + ring[i], d = b + ring[i + 1];
+                if ((b > y) !== (d > y) && x < a + (c - a) * (y - b) / (d - b)) odd = !odd;
+                a = c;
+                b = d;
+            }
+        }
+        return odd;
+    });
+}
+// Include the Canadian side of the Great Lakes and coastal inlets at both scales.
+const usWater = labels.features.filter(f => !f.properties.region && /\bLake\b/.test(f.properties.name))
+    .map(f => f.geometry.coordinates).concat([[-122.45, 47.69], [-76.33, 38.1]]);
+for (const { name, bounds, osm, regional, level } of water) {
+    const local = data('water-' + name + '.json');
+    if (level) {
+        check(local.credits.some(c => c.includes('HydroLAKES')), name + ': missing lake attribution');
+        for (const p of usWater) if (inside(bounds, p)) check(wet(local, p), name + ': missing water at ' + p);
+    }
+    if (regional && osm) {
+        const sea = readFileSync(at('website/globe/data/sea-' + name + '.webp'));
+        check(sea.toString('ascii', 8, 16) === 'WEBPVP8L', name + ': missing shore distances');
+    }
+    for (const point of crossings[name] ?? []) check(wet(local, point), name + ': missing open water at ' + point);
+    check(local.credits.some(c => c.includes('OpenStreetMap')) === osm, name + ': check credit');
+    check(local.water.length && local.banks.length && local.rivers.length === 3 && local.rivers.some(group => group.length), name + ': incomplete water layer');
+    for (const [lines, closed] of [[local.water.flat(), true], [[...local.banks, ...local.rivers.flat()], false]]) {
+        for (const line of lines) {
+            let x = 0, y = 0, valid = line.length % 2 === 0 && line.length >= (closed ? 8 : 4);
+            for (let i = 0; i < line.length; i += 2) {
+                x += line[i];
+                y += line[i + 1];
+                if (!inside(bounds, [x / local.unit, y / local.unit])) valid = false;
+            }
+            if (!valid || (closed && (x !== line[0] || y !== line[1]))) {
+                problems.push(name + ': check encoded water geometry');
+                break;
+            }
+        }
+    }
+}
+for (const f of labels.features) if (f.properties.region) {
+    const area = water.find(w => w.name === f.properties.region);
+    check(area && inside(area.bounds, f.geometry.coordinates), f.properties.name + ': missing water region');
+}
+for (const { id, view: [lon, lat, span] } of stops) {
+    const layers = select(relief, { lon, lat, span });
+    check(layers.some(({ item, alpha }) => inside(item.bounds, [lon, lat]) && alpha > .5), id + ': no relief');
+    if (id === 'kulm') check(layers.some(({ item }) => item.name === 'kulm'), 'regional maps crowd out the Kulm sheet');
 }
 
 // ---- The background

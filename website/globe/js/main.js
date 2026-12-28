@@ -1,7 +1,7 @@
 import * as THREE from '/eureka/vendor/three-0.188.0.min.js';
 import { clamp, ease, lonLat, along, mix, smooth, distance, vector } from './geo.js';
 import { Journey, CERTAINTY, MODES, FIRST, LAST, dateAt, daysBetween, dayName, yearOf } from './journey.js';
-import { View, WHOLE, restTilt } from './view.js';
+import { View, WHOLE, CLOSEST, WIDEST, restTilt } from './view.js';
 import { Ground } from './ground.js';
 import { Tracks } from './tracks.js';
 import { Labels } from './labels.js';
@@ -25,6 +25,8 @@ const redraw = () => { dirty = true; };
 
 // ---- The globe. The story works without it, if the browser has no WebGL.
 const canvas = $('globe'), stage = $('stage'), panel = $('panel');
+const credits = $('credits'), osm = $('osm');
+$('sources').onclick = () => $('map-sources').showModal();
 // The story can open while the larger map is still loading.
 stage.append($('loading'));
 let labels = null, view = null;
@@ -80,7 +82,7 @@ function layout() {
     view.resize(w, h, free, ratio);
     stage.style.setProperty('--free-left', free.x + 'px');
     stage.style.setProperty('--free-height', free.height + 'px');
-    labels.controls = [$('zoom'), $('key')].map(el => {
+    labels.controls = [$('zoom'), $('key'), credits].filter(el => !el.hidden).map(el => {
         const r = el.getBoundingClientRect();
         return [r.left - box.left, r.top - box.top, r.right - box.left, r.bottom - box.top];
     });
@@ -95,7 +97,13 @@ function frame(time) {
     dirty = false;
     const { renderer, scene, tracks, ground } = world, { span } = view.now;
     if (!ground) return;
-    ground.update(view.camera, span, view.scale);
+    ground.update(view, time);
+    const hideCredits = !ground.detailed, hideOsm = !ground.osm;
+    if (credits.hidden !== hideCredits || osm.hidden !== hideOsm) {
+        credits.hidden = hideCredits;
+        osm.hidden = hideOsm;
+        layout();
+    }
     // At closer scales the map shows the borders of the selected year.
     const hideYear = at.mode !== 'map' || span >= 8500;
     if ($('map-year').hidden !== hideYear) $('map-year').hidden = hideYear;
@@ -103,7 +111,7 @@ function frame(time) {
     renderer.render(scene, view.camera);
     const stop = at.mode === 'journey' && stops[at.index], who = person();
     labels.update(view, {
-        year: traveling?.year ?? year, clearance: tracks.clearance, routes: tracks.visible.filter(r => tracks.tracks.get(r.id).shown > .5),
+        year: traveling?.year ?? year, water: ground.water.visible, clearance: tracks.clearance, routes: tracks.visible.filter(r => tracks.tracks.get(r.id).shown > .5),
         color: who?.color ?? '#5b4630', quiet: at.mode === 'journey' || at.mode === 'people' && Boolean(at.id),
         active: traveling ? null : stop ? stop.place : at.mode === 'places' ? at.id : null,
         country: (code, y) => ground.name(code, y),
@@ -238,6 +246,7 @@ function around(points, least = 60) {
     return { lon: c[0], lat: c[1] + (wide > 4000 ? 6 : 0), span, tilt: restTilt(span) };
 }
 function target() {
+    if (at.mode === 'map' && at.view) return at.view;
     if (at.mode === 'journey') return viewOf(stops[at.index]);
     if (at.mode === 'people' && at.id) return around([...journey.lifeOf(at.id).map(s => journey.place.get(s.place).at), ...journey.routesOf(at.id).flatMap(r => r.line)], 120);
     if (at.mode === 'places' && at.id) { const p = journey.place.get(at.id), span = Math.max(70, (p.area ?? 0) * 5); return { lon: p.at[0], lat: p.at[1], span, tilt: restTilt(span) }; }
@@ -294,7 +303,7 @@ function go(next, { quiet = false } = {}) {
     traveling = null;
     world?.tracks.travel(null);
     $('chip').hidden = true;
-    document.querySelector('dialog')?.close();
+    document.querySelector('dialog[open]')?.close();
     at = next.mode === 'map' && document.body.classList.contains('flat') ? { mode: 'intro' } : next;
     if (at.mode === 'intro') last = null;
     if (at.mode === 'journey') { last = at.index; year = stops[at.index].year; }
@@ -332,14 +341,20 @@ function follow(to) {
     if (!seen) view.fly(to, { instant: calm.matches });
 }
 
-// ---- Addresses: #journey/mosel, #person/c152, #place/kulm, #year/1860
+// ---- Addresses: #journey/mosel, #person/c152, #place/kulm, #year/1860, #view/41.73/41.7/92
 function hash() {
     const { mode, id, index } = at;
+    if (mode === 'map' && at.view) return '#view/' + [at.view.lon, at.view.lat, at.view.span].join('/');
     if (mode === 'intro') return '#overview';
     return mode === 'journey' ? '#journey/' + stops[index].id : mode === 'people' ? id ? '#person/' + id : '#people' : mode === 'places' ? id ? '#place/' + id : '#places' : mode === 'years' ? '#year/' + year : '';
 }
 function follows() {
-    const [kind, id] = location.hash.slice(1).split('/'), index = stops.findIndex(s => s.id === id);
+    const [kind, id, ...args] = location.hash.slice(1).split('/'), index = stops.findIndex(s => s.id === id);
+    if (kind === 'view' && id && args.length === 2 && args.every(Boolean)) {
+        const [lon, lat, span] = [id, ...args].map(Number);
+        if (Math.abs(lon) <= 180 && lat >= -78 && lat <= 82 && span >= CLOSEST && span <= WIDEST)
+            return { mode: 'map', view: { lon, lat, span, tilt: restTilt(span) } };
+    }
     if (kind === 'overview') return { mode: 'intro' };
     if (kind === 'journey') return { mode: 'journey', index: Math.max(0, index) };
     if (kind === 'people' || kind === 'person') return { mode: 'people', id: journey.person.has(id) ? id : undefined };
@@ -351,7 +366,10 @@ function follows() {
 // ---- Controls
 const strip = new Strip($('strip'), journey, y => go({ mode: 'years', id: y }));
 const dismiss = () => go({ mode: 'map' });
-const reset = () => view?.fly(WHOLE, { instant: calm.matches });
+const reset = () => {
+    if (at.view) dismiss();
+    view?.fly(WHOLE, { instant: calm.matches });
+};
 for (const button of tabs) {
     button.onclick = event => {
         if (button.ariaExpanded === 'true' && !document.body.classList.contains('flat')) return dismiss();
