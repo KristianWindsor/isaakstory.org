@@ -13,6 +13,7 @@ import { $, Guide, dimensions, covered } from './guide.js';
 import { Atlas } from './atlas.js';
 import { Markers } from './markers.js';
 import { Riding } from './riding.js';
+import { Others } from './others.js';
 import { Album, addPhotographers, pickPhoto } from './photographs.js';
 import { Viewfinder, usualLens } from './viewfinder.js';
 import { Tour } from './tour.js';
@@ -53,6 +54,7 @@ async function start() {
   const guide = new Guide({ places, sources, controls, townData, select, go, walk, map, chooseYear, close, clearSelection, churchRide });
   const markers = new Markers(guide);
   const riding = new Riding(controls, townData.streets, () => { sun.shadow.needsUpdate = true; });
+  const others = new Others();
   const finder = new Viewfinder({
     scene, camera, controls, terrain, atlas: $('atlas'), still: $('still'), area: $('plate-area'), plate: $('plate'),
     overlay: (...frame) => album.overlay(...frame),
@@ -474,6 +476,7 @@ async function start() {
       transition = previous && !controls.still && !controls.map && !finder.held ? { from: previous.year, elapsed: 0 } : null;
       season.set(year, year, 1);
       sun.shadow.needsUpdate = true;
+      others.visit(year, life);
     } else {
       for (const b of survey.buildings) {
         const [x, z] = centroid(b.parts[0].poly);
@@ -575,6 +578,7 @@ async function start() {
     last = now;
     // The visitor's own controls keep working while the camera is handed back.
     if (!album.dialog.open) riding.update(dt, shown.life, guide.page);
+    others.update(dt, now, riding, controls.still);
     // On the way to a stop, wait for the camera to set off and make it one move.
     const waiting = tour.moving && !finder.active;
     if (!waiting && (controls.offsetX !== aside.x || controls.offsetY !== aside.y)) slide(controls.still ? 1 : 1 - Math.exp(-dt * 8));
@@ -603,7 +607,7 @@ async function start() {
     requestAnimationFrame(draw);
   }
   requestAnimationFrame(draw);
-  globalThis.eureka = { controls, renderer, show, album, finder, tour, get shown() { return shown; } };
+  globalThis.eureka = { controls, renderer, show, album, finder, tour, riding, others, get shown() { return shown; } };
 }
 
 start().catch(error => {

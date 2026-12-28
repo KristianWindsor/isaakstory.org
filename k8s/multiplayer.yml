@@ -1,0 +1,80 @@
+# Lets the visitors of /eureka/ see each other ride. docs/deployment.md says how to put it up and take it down.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: isaakstory-multiplayer
+  labels:
+    app: isaakstory-multiplayer
+spec:
+  replicas: 1 # It keeps the rides in memory. Visitors of two copies wouldn't see each other.
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: isaakstory-multiplayer
+  template:
+    metadata:
+      labels:
+        app: isaakstory-multiplayer
+    spec:
+      terminationGracePeriodSeconds: 1 # There is nothing to save.
+      automountServiceAccountToken: false
+      containers:
+        - name: multiplayer
+          image: kristianwindsor/isaakstory.org
+          command: ["php", "multiplayer/server.php", "0.0.0.0:8001"]
+          ports:
+            - containerPort: 8001
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8001
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 8001
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              memory: 64Mi
+          securityContext:
+            runAsUser: 82 # www-data
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: isaakstory-multiplayer
+spec:
+  selector:
+    app: isaakstory-multiplayer
+  ports:
+    - port: 8001
+---
+# Takes this one address over from the site's own Ingress, with the same certificate.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: isaakstory-multiplayer
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: isaakstory.org
+      http:
+        paths:
+          - pathType: Exact
+            path: /eureka/live
+            backend:
+              service:
+                name: isaakstory-multiplayer
+                port:
+                  number: 8001
+  tls:
+    - hosts:
+        - isaakstory.org
+      secretName: isaakstory-cert
