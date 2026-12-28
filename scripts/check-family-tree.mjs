@@ -16,7 +16,11 @@ import {bottom, overhead, top} from '../website/family-tree/js/air.js';
 import {familyCard} from '../website/family-tree/js/card.js';
 import {closeFamily, gather} from '../website/family-tree/js/kin.js';
 
-const data = JSON.parse(readFileSync('website/family-tree/data/family.json','utf8'));
+const raw = readFileSync('website/family-tree/data/family.json','utf8');
+const data = JSON.parse(raw);
+// JSON keeps only the last of two equal keys, so a reused one would replace another person's source.
+const sourceKeys = [...raw.matchAll(/^    "([^"]+)": \{"title"/gm)].map(m=>m[1]);
+assert.deepEqual(sourceKeys.toSorted(), Object.keys(data.sources).toSorted(), 'Duplicate or misplaced source key');
 const ids = new Set(data.people.map(p=>p.id));
 assert.equal(ids.size, data.people.length, 'Duplicate person ID');
 for (const p of data.people) {
