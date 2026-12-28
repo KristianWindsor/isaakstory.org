@@ -1,7 +1,7 @@
 import { HOME, ORIGINS, arrange, byName, findAddresses, finds, isNeighbor, isTraced, matches, onMosel, plain, readHash, totals, unpack, writeHash } from './data.js';
 import { TINTS, atlas } from './atlas.js';
 import { bessarabiaMap } from './inset.js';
-import { count, listHouseholds, showHousehold, showParcel } from './panel.js';
+import { count, inTown, listHouseholds, showHousehold, showParcel } from './panel.js';
 
 const $ = id => document.getElementById(id);
 const load = name => fetch(`/dakota/data/${name}.json`).then(r => { if (!r.ok) throw new Error(`${name}: ${r.status}`); return r.json(); });
@@ -14,15 +14,19 @@ const [settlement, homes, grants, county, book, bess] = await Promise.all([...['
 for (const road of county.roads) road.points = road.lines.map(unpack);
 const data = arrange(settlement, homes, grants, county);
 const middleOf = name => unpack(county.towns.find(t => t.name === name).at)[0];
-data.towns = { Milltown: [-97.810895, 43.424753], Menno: middleOf('Menno'), Freeman: middleOf('Freeman') };
-const addresses = book.points.map(([x, y, number, street], id) => {
+data.towns = { Milltown: [-97.810895, 43.424753], Menno: middleOf('Menno'), Freeman: middleOf('Freeman'), ...data.colonies };
+const addresses = book.points.map(([x, y, number, street, farm], id) => {
     const label = `${number} ${book.streets[street]}`;
-    return { id, at: [x / 1e5, y / 1e5], number: String(number), label, text: ' ' + plain(label), street: true };
+    return { id, farm, at: [x / 1e5, y / 1e5], number: String(number), label, text: ' ' + plain(label), street: true };
 });
-const t = totals(data), land = { addresses, roads: county.roads };
+const t = totals(data), land = {
+    addresses, onLand: book.land,
+    corners: county.corners.map(([x, y, a, b]) => ({ at: [x / 1e5, y / 1e5], streets: [county.roads[a].name, county.roads[b].name] })),
+};
 const wide = matchMedia('(min-width: 860px)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
 const state = { filters: { near: false, mosel: false }, origin: null, id: HOME, address: null, query: '', listing: false, all: false, order: [], view: 'then' };
 
+const credit = $('credit').textContent;
 const map = atlas($('atlas'), { data, county, addresses, relief: picture }, {
     onSelect(found) {
         if (found?.parcel) { const p = found.parcel; select(p.kind === 'home' ? p.h.id : p.kind === 'also' ? p.h.id : p.id, { stay: true }); }
@@ -36,7 +40,7 @@ const map = atlas($('atlas'), { data, county, addresses, relief: picture }, {
         if (said) { $('tip').textContent = said; $('tip').style.transform = `translate(${at[0] + 14}px, ${at[1] + 14}px)`; }
     },
     onMove: thread,
-    onBroken() { $('credit').textContent = 'The aerial photographs didn’t load. The rest of the map still works.'; $('credit').classList.add('broken'); },
+    onPhotos(broken) { $('credit').textContent = broken ? 'The aerial photographs didn’t load. The rest of the map still works.' : credit; $('credit').classList.toggle('broken', broken); },
 });
 const plate = $('inset');
 const inset = bessarabiaMap($('bessarabia'), bess, data, { onPlace(place) { clear(); $('search').value = state.query = place.name; state.listing = true; open(true); render(); } });
@@ -61,8 +65,8 @@ function groups() {
         return [['Households', here.filter(named)], ['Also mentioned', here.filter(h => !named(h))], ['Not identified in 1880', lost], ['Street addresses today', findAddresses(state.query, addresses)]];
     }
     if (state.origin) return [[`Born in ${ORIGINS[state.origin].label.replace('United', 'the United')}`, here]];
-    const by = Map.groupBy(here, township);
-    return [['Traced to Bessarabia', here.filter(isTraced)], ...[...by].sort((a, b) => a[0].localeCompare(b[0])).map(([name, list]) => [`${name} Township`, list])];
+    const names = [...new Set(here.map(township))].sort((a, b) => a.localeCompare(b));
+    return [['Traced to Bessarabia', here.filter(isTraced)], ...names.map(name => [`${name} Township`, here.filter(h => township(h) === name)])];
 }
 
 function describe(lists) {
@@ -98,7 +102,7 @@ function render() {
     map.forget();
     if (shown && !state.listing) map.pair($('then'), $('now'), shown);
     $('grip').querySelector('b').textContent = state.listing ? $('status').textContent : h?.name ?? (['later', 'reserve'].includes(parcel.kind) ? 'Unnamed in 1880' : parcel.name);
-    $('grip').querySelector('small').textContent = state.listing ? '' : h?.shipmate ? 'Not identified in 1880' : h?.home.town ? `${h.home.town} village` : h ? `${township(h)} Township, born in ${h.born}` : 'Land grant';
+    $('grip').querySelector('small').textContent = state.listing ? '' : h?.shipmate ? 'Not identified in 1880' : h?.home.town ? inTown(h) : h ? `${township(h)} Township, born in ${h.born}` : 'Land grant';
 
     const traced = !!h?.stays?.length || filtering();
     state.traced = traced;
@@ -125,7 +129,7 @@ function select(id, { stay = false, focus = null, always = false } = {}) {
     if (focus) $('household').querySelector(focus)?.focus({ preventScroll: true });
 }
 function openAddress(id, { stay = false } = {}) {
-    const address = addresses[id], parcel = map.under(address.at);
+    const address = addresses[id], parcel = data.parcel[address.farm] ?? map.under(address.at);
     if (!parcel) return;
     select(['home', 'also'].includes(parcel.kind) ? parcel.h.id : parcel.id, { stay: true });
     // The address may stand on another piece of the family's land than the farm
@@ -151,6 +155,7 @@ function drawCurtain(at, options) {
     map.curtain(at, options);
     $('curtain').style.left = `${at * 100}%`;
     $('curtain').setAttribute('aria-valuenow', Math.round(at * 100));
+    $('curtain').setAttribute('aria-valuetext', `${Math.round(at * 100)}% of the map shows 1880`);
 }
 
 // The line from a family's last village to its land
@@ -223,7 +228,7 @@ $('origins').innerHTML = Object.entries(ORIGINS).map(([id, { label }]) => `<li><
 const curtain = $('curtain');
 curtain.addEventListener('pointerdown', e => { curtain.setPointerCapture(e.pointerId); e.preventDefault(); curtain.focus({ preventScroll: true }); });
 curtain.addEventListener('pointermove', e => { if (curtain.hasPointerCapture(e.pointerId)) { const box = $('map').getBoundingClientRect(); drawCurtain(Math.max(.04, Math.min(.96, (e.clientX - box.left) / box.width))); } });
-curtain.addEventListener('keydown', e => { const by = { ArrowLeft: -.04, ArrowRight: .04 }[e.key]; if (by) { e.preventDefault(); drawCurtain(Math.max(.04, Math.min(.96, map.open + by))); } });
+curtain.addEventListener('keydown', e => { const by = { ArrowLeft: -.04, ArrowRight: .04, Home: -1, End: 1 }[e.key]; if (by) { e.preventDefault(); drawCurtain(Math.max(.04, Math.min(.96, map.open + by))); } });
 
 $('grip').addEventListener('click', () => open(!document.body.classList.contains('open')));
 $('seek').addEventListener('click', () => { open(true, true); $('search').focus({ preventScroll: true }); });
@@ -240,7 +245,7 @@ function start(first) {
     map.show({ always: true, slow: first ? 1.25 : 1, fast: first && calm.matches });
 }
 addEventListener('hashchange', () => start(false));
-$('summary').textContent = `The Isaaks landed in 1878. Two years later, ${count(t.mosel, 'other household')} from their ship had homes within twelve miles of them. ${count(t.near, 'household')} nearby had been their neighbors in Bessarabia.`;
+$('summary').textContent = `The Isaaks landed in 1878. Two years later, ${count(t.mosel, 'other household')} from their ship lived in the same county, most of them within eight miles. ${count(t.near, 'household')} nearby were documented or probable neighbors from Bessarabia.`;
 for (const name of ['near', 'mosel']) $(name).querySelector('b').textContent = t[name];
 $('legend').open = wide.matches;
 new ResizeObserver(resize).observe($('map'));

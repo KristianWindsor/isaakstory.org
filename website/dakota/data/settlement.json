@@ -216,7 +216,8 @@
           "https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/mosel-1876-05-01-passenger-manifest-formatted.md"
         ]
       ]
-    }
+    },
+    "hutterites": {"title": "Schmiedeleut Colonies in North America", "url": "https://feefhs.org/node/701", "links": []}
   },
   "households": [
     {
@@ -1649,7 +1650,7 @@
         }
       ],
       "after": {
-        "text": "Father and son filed first papers in Hutchinson County on 23 April 1878, ten days after landing. In June 1880 they had two dwellings next to each other in the census, spelled “Slenker”. The wives and children match the passenger list, except for the baby Theodor.",
+        "text": "Father and son filed first papers in Hutchinson County on 23 April 1878, ten days after landing. In June 1880 they were counted in dwellings 118 and 120, spelled “Slenker”, with August Kern’s between them. The wives and children match the passenger list, except for the baby Theodor.",
         "refs": [
           ["ed31", "p. 15, dwellings 118 and 120", "https://archive.org/details/10thcensus0112unit/page/n727/mode/1up"],
           ["first-papers", "location 345, p. 7, 23 April 1878"]
@@ -1686,7 +1687,7 @@
         }
       ],
       "after": {
-        "text": "He filed first papers in Hutchinson County on 23 April 1878, ten days after landing. In June 1880 Georg, 30, and Christine, 26, had two sons and a daughter born in Dakota.",
+        "text": "He filed first papers in Hutchinson County on 23 April 1878, ten days after landing. In June 1880 Georg, 30, and Christine, 26, had two older children and a daughter born in Dakota. The ship’s list has a daughter Therese and a son Johann. The census has the elder as a son, with a name that is hard to read.",
         "refs": [
           ["ed31", "p. 8, dwelling 52", "https://archive.org/details/10thcensus0112unit/page/n720/mode/1up"],
           ["first-papers", "location 345, p. 8, 23 April 1878"]
@@ -1814,7 +1815,7 @@
         }
       ],
       "after": {
-        "text": "He filed first papers in Hutchinson County on 23 April 1878, ten days after landing. In June 1880 “Frederic Pietz”, 46, and Anna, 45, had Jakob, Josef, Anna, Friedrich and Dorothea with them, each about two years older than on the ship.",
+        "text": "He filed first papers in Hutchinson County on 23 April 1878, ten days after landing. In June 1880 “Frederic Pietz”, 46, and Anna, 45, had Jakob, Josef, Anna, Friedrich and Dorothea with them, two to four years older than on the ship. The baby Daniel is missing. A son Gottfried, 3, isn’t on the ship’s list.",
         "refs": [
           ["ed30", "p. 19, dwelling 176", "https://archive.org/details/10thcensus0112unit/page/n709/mode/1up"],
           ["first-papers", "location 345, p. 6, 23 April 1878"]
@@ -1922,8 +1923,11 @@
         "refs": [["births-1850s", "film 1884101/1, p. 245, no. 24"]]
       },
       "after": {
-        "text": "Not identified in 1880. Two single men named Johann Koth, both 23, were counted in different parts of the county.",
-        "refs": [["ed30", "p. 20, dwelling 185", "https://archive.org/details/10thcensus0112unit/page/n710/mode/1up"]]
+        "text": "Not identified in 1880. Two men named Johann Koth, both 23, were counted in different parts of the county. One was single. The other was married, with a baby born in Dakota.",
+        "refs": [
+          ["ed30", "p. 20, dwelling 185", "https://archive.org/details/10thcensus0112unit/page/n710/mode/1up"],
+          ["ed29", "p. 21, dwelling 182", "https://archive.org/details/10thcensus0112unit/page/n689/mode/1up"]
+        ]
       },
       "stays": [
         {
@@ -1974,7 +1978,7 @@
       "voyage": {"id": "mosel-1878-04", "refs": [["mosel-april", "nos. 335–337", "https://archive.org/details/passengerlistsof0412unit/page/n201/mode/1up"]]},
       "near": {"grade": "unknown", "why": "No Bessarabian record has been matched to this family yet.", "refs": []},
       "after": {
-        "text": "He filed first papers in Hutchinson County on 30 April 1878. In 1880 a John, Elizabeth and William were counted together on land later granted to Johann and Wilhelm Pahlke, but at 34, 35 and 9 they are far too young.",
+        "text": "He filed first papers in Hutchinson County on 30 April 1878. In 1880 a John, Elizabeth and William, their surname written something like “Paltika”, were counted in the township where Johann and Wilhelm Pahlke later received land. At 34, 35 and 9 they are far too young.",
         "refs": [
           ["ed30", "p. 18, dwelling 163", "https://archive.org/details/10thcensus0112unit/page/n708/mode/1up"],
           ["first-papers", "location 345, p. 10, 30 April 1878"]
@@ -1988,7 +1992,7 @@
       "voyage": {"id": "mosel-1878-04", "refs": [["mosel-april", "nos. 338–339", "https://archive.org/details/passengerlistsof0412unit/page/n201/mode/1up"]]},
       "near": {"grade": "unknown", "why": "No Bessarabian record has been matched to this family yet.", "refs": []},
       "after": {
-        "text": "In June 1880 “William Brietkutz”, 24, and Justina, 22, had a dwelling of their own.",
+        "text": "In June 1880 “William Brietkutz”, 24, and Justina, 22, had a dwelling of their own. The census says they had married within the past year, although the ship’s list already calls her his wife.",
         "refs": [["ed30", "p. 21, dwelling 189", "https://archive.org/details/10thcensus0112unit/page/n711/mode/1up"]]
       },
       "homes": ["30-189"]

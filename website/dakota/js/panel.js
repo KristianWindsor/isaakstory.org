@@ -1,5 +1,5 @@
 // Writes the list of households and the details of the selected one.
-import { GRADES, byName, isNeighbor, isTraced, middle, onMosel, today } from './data.js';
+import { GRADES, byName, isLate, isNeighbor, isTraced, middle, onMosel, today } from './data.js';
 import { originTint } from './atlas.js';
 
 const safe = text => String(text).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -17,7 +17,8 @@ const area = h => `${h.township.now} Township`;
 const google = (kind, values) => `https://www.google.com/maps/${kind}/?${new URLSearchParams({ api: 1, ...values })}`;
 const spot = ([lon, lat]) => `${lat.toFixed(5)},${lon.toFixed(5)}`;
 
-const where = h => h.shipmate ? 'Not identified in 1880' : h.home.town ? `${h.home.town} village` : `${area(h)}${h.home.grant ? '' : ', farm unknown'}`;
+export const inTown = h => h.colony ?? `${h.home.town} village`;
+const where = h => h.shipmate ? 'Not identified in 1880' : h.home.town ? inTown(h) : `${area(h)}${h.home.grant ? '' : ', farm unknown'}`;
 export function listHouseholds(root, groups, selected, { most = Infinity } = {}) {
     let left = most;
     root.replaceChildren(...groups.filter(([, list]) => list.length).map(([title, list, about]) => {
@@ -45,17 +46,18 @@ function grants(list, data) {
     }).join('')}</ul>`;
 }
 const doubt = (id, grade, data) => ({
+    colony: 'Members took out land in their own names, side by side.',
     next: 'The census counted this household in the next township, so the match is less certain.',
     maybe: 'Possibly theirs.',
     shared: `${count(new Set(data.parcel[id].claims.map(c => c.h.id)).size, 'household')} nearby had someone of this name, so it may be another’s.`,
 })[grade] ?? '';
 
 // The land today: its address, the nearest crossroads and the way to Google Maps
-function now(parcel, { addresses, roads }, chosen) {
-    const at = middle(parcel.grant), t = today(parcel.rings, at, addresses, roads), corner = t.corner;
+function now(parcel, land, chosen) {
+    const at = middle(parcel.grant), t = today(parcel.grant, land), corner = t.corner;
     const list = t.here.slice(0, 6).map(a => `<li${a.id === chosen?.id ? ' class="chosen"' : ''}><b>${safe(a.label)}</b> ${link(google('search', { query: `${a.label}, SD` }), 'Google Maps')} · ${link(google('dir', { destination: spot(a.at) }), 'Directions')}</li>`).join('');
     return `<section class="now"><h3>The same land today</h3>
-        ${t.here.length ? `<ul class="addresses">${list}</ul>${t.here.length > 6 ? `<p>and ${count(t.here.length - 6, 'more address', 'more addresses')}.</p>` : ''}` : `<p>No street address on it today. The nearest is <b>${safe(t.nearest.label)}</b>, ${distance(t.nearest.miles)}${t.nearest.miles < .15 ? '' : ` ${t.nearest.way} of its middle`}.</p>`}
+        ${t.here.length ? `<ul class="addresses">${list}</ul>${t.here.length > 6 ? `<p>and ${count(t.here.length - 6, 'more address', 'more addresses')}.</p>` : ''}` : `<p>The county lists no street address on it. The nearest is <b>${safe(t.nearest.label)}</b>, ${distance(t.nearest.miles)}${t.nearest.miles < .15 ? '' : ` ${t.nearest.way} of its middle`}.</p>`}
         <p>${corner.miles < .15 ? 'At' : `${distance(corner.miles).replace(/^./, c => c.toUpperCase())} ${{ north: 'south', south: 'north', east: 'west', west: 'east', northeast: 'southwest', southwest: 'northeast', northwest: 'southeast', southeast: 'northwest' }[corner.way]} of`} the corner of ${safe(corner.streets.join(' and '))}. ${link(`https://www.google.com/maps/@?${new URLSearchParams({ api: 1, map_action: 'map', center: spot(at), zoom: 16, basemap: 'satellite' })}`, 'See it in Google Maps')}</p>
         <p class="aside">This is private land. Please look from the road.</p></section>`;
 }
@@ -67,8 +69,9 @@ function census(h, data) {
     if (h.uncounted) return farms;
     const others = h.others ? ` The dwelling also held ${safe(h.others.map(o => o.replace(/^(.*) (\d+)$/, '$1, $2')).join('; '))}.` : '';
     const full = h.census[0][0] === 'census' || h.after;
-    const lived = h.home.town ? `The census puts them in the village of ${h.home.town}. It doesn’t say which house.`
-        : h.home.grant ? `The census names only the township. The map puts them on ${h.home.grant && data.grants[h.home.grant].kind === 'homestead' ? 'their homestead' : 'land they bought'}, which became theirs ${data.grants[h.home.grant].date < '1880-06' ? 'before that' : 'later'}.${h.home.miles ? ` It lies ${distance(h.home.miles).replace('next to it', 'next')} from Gottlieb Isaak’s farm.`.replace('lies next from', 'lies next to') : ''}`
+    const lived = h.colony ? `This family lived in the ${h.colony}, one of three Hutterite colonies in the county. The census lists the whole colony as one dwelling. The map puts it on the adjoining land its members had bought.`
+        : h.home.town ? `The census puts them in the village of ${h.home.town}. It doesn’t say which house.`
+        : h.home.grant ? `The census names only the township. The map puts them on ${h.home.grant && data.grants[h.home.grant].kind === 'homestead' ? 'their homestead' : 'land they bought'}, which became theirs in ${data.grants[h.home.grant].date.slice(0, 4)}.${isLate(data.grants[h.home.grant]) && !h.isaak ? ' They may have moved there after June 1880.' : ''}${h.home.miles ? ` It lies ${distance(h.home.miles).replace('next to it', 'next')} from Gottlieb Isaak’s farm.`.replace('lies next from', 'lies next to') : ''}`
             : `The census names only the township, and no farm of theirs from that time is known.`;
     return `<section><h3>June 1880</h3>
         ${h.after ? `<p>${prose(h.after.text)}</p>` : ''}
@@ -118,6 +121,7 @@ export function showParcel(root, parcel, data, land, { back, address }) {
         later: 'Nobody counted in the 1880 census has been tied to this land.',
         shared: `The name fits ${count(claims.length, 'household')} counted nearby in 1880.`,
         also: 'Someone counted nearby in 1880 received this land as well as, or instead of, a farm from that time.',
+        colony: `This was land of the ${claims[0]?.colony}, a Hutterite colony. The members took it out in their own names.`,
         home: '',
     }[parcel.kind];
     root.innerHTML = `

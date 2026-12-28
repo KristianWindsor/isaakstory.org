@@ -30,7 +30,7 @@ export const matches = (h, filters) => (!filters.near || isNeighbor(h)) && (!fil
 export const plain = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .replace(/ß/g, 'ss').replace(/([aou])e/g, '$1').replace(/[^a-z0-9]+/g, ' ').trim();
 const words = query => plain(query).split(' ').filter(Boolean);
-export const finds = (h, query) => words(query).every(word => h.text.includes(' ' + word));
+export const finds = (h, query) => { const asked = words(query); return !!asked.length && asked.every(word => h.text.includes(' ' + word)); };
 export const surname = name => name.replace(/ (senior|junior|of Tarutino)$/, '').split(' ').at(-1);
 
 // Rings are whole numbers in 1/100,000 of a degree: the first point, then the steps between points
@@ -48,6 +48,8 @@ export const inside = (rings, [x, y]) => rings.reduce((odd, ring) => ring.reduce
 
 // Homesteaders had to live on a claim for five years before it became theirs
 const provedUp = g => g.kind === 'homestead' && g.date >= '1880-06' && g.date < '1885-07';
+// Land granted so late that the family may have come to it after 1880
+export const isLate = g => g.kind === 'homestead' ? g.date >= '1885-07' : g.date >= '1883';
 
 export function arrange({ places, voyages, sources, households, shipmates }, homes, land, county) {
     const grants = Object.fromEntries(land.map(g => [g.id, g]));
@@ -64,7 +66,7 @@ export function arrange({ places, voyages, sources, households, shipmates }, hom
     const around = homes.map(h => ({
         ...h, people: h.people ?? [[h.as ?? h.name, h.age, 'Head', h.born]], others: h.also, also: undefined, land: h.land ?? [], uncounted: !h.census, dwellings: h.census?.slice(3),
         census: h.census && [[h.census[0] === 93 ? 'census' : `ed${h.census[0]}`, `p. ${h.census[1]}, dwelling ${h.census[3]}`, `https://archive.org/details/10thcensus0112unit/page/n${h.census[2]}/mode/1up`]],
-        home: h.town ? { kind: 'village', town: h.town, grant: h.home } : h.home ? { kind: 'land', grant: h.home } : { kind: 'unknown' },
+        home: h.colony ? { kind: 'colony', town: h.colony } : h.town ? { kind: 'village', town: h.town, grant: h.home } : h.home ? { kind: 'land', grant: h.home } : { kind: 'unknown' },
     }));
     // The passengers found elsewhere in the county bring what is known about their voyage and villages
     const lost = [];
@@ -93,9 +95,9 @@ export function arrange({ places, voyages, sources, households, shipmates }, hom
     // Whose name a piece of land carries on the 1880 map
     const parcels = land.map(grant => {
         const mine = claims[grant.id] ?? [], h = owner[grant.id];
-        const kind = grant.kind === 'allotment' ? 'reserve' : h ? 'home' : !mine.length ? provedUp(grant) ? 'early' : 'later' : mine.length > 1 || ['shared', 'maybe'].includes(mine[0].grade) ? 'shared' : 'also';
+        const kind = grant.kind === 'allotment' ? 'reserve' : h ? 'home' : mine.some(c => c.grade === 'colony') ? 'colony' : !mine.length ? provedUp(grant) ? 'early' : 'later' : mine.length > 1 || ['shared', 'maybe'].includes(mine[0].grade) ? 'shared' : 'also';
         const name = h ? h.name : grant.names[0] + (grant.names.length > 1 ? ' and others' : '');
-        return { id: grant.id, grant, kind, h: h ?? mine[0]?.h, claims: mine, name: kind === 'shared' ? `${name} ?` : name, weak: kind === 'home' && mine.find(c => c.h === h)?.grade === 'next' };
+        return { id: grant.id, grant, kind, h: h ?? mine[0]?.h, claims: mine, name: kind === 'shared' ? `${name} ?` : name, late: kind === 'home' && isLate(grant), weak: kind === 'home' && mine.find(c => c.h === h)?.grade === 'next' };
     });
     const byId = Object.fromEntries(all.map(h => [h.id, h]));
     for (const s of shipmates) if (s.homes) byId[s.id] = byId[s.homes[0]];
@@ -103,6 +105,11 @@ export function arrange({ places, voyages, sources, households, shipmates }, hom
         all, living, sources, grants, parcels, townships, byId, places: placeOf,
         parcel: Object.fromEntries(parcels.map(p => [p.id, p])),
         voyages: Object.fromEntries(voyages.map(v => [v.id, v])),
+        colonies: Object.fromEntries([...new Set(homes.map(h => h.colony).filter(Boolean))].map(name => {
+            // A colony stood somewhere on the adjoining land its members had bought
+            const spots = parcels.filter(p => p.kind === 'colony' && p.h.colony === name && !isLate(p.grant)).map(p => middle(p.grant));
+            return [name, [0, 1].map(i => spots.reduce((sum, spot) => sum + spot[i], 0) / spots.length)];
+        })),
     };
 }
 
@@ -115,6 +122,7 @@ export function totals(data) {
         households: counted.length,
         russia: count(counted, h => h.origin === 'russia'),
         placed: count(counted, h => h.home.grant),
+        colony: count(counted, h => h.colony),
         near: count(data.living, isNeighbor),
         documented: count(data.living, h => isNeighbor(h) && h.near.grade === 'documented'),
         mosel: count(data.living, h => onMosel(h) && !h.isaak),
@@ -123,24 +131,12 @@ export function totals(data) {
     };
 }
 
-// Today: the street addresses on a piece of land, or the nearest one, and the nearest crossroads
+// Today: the street addresses of a piece of land, or the nearest one, and the nearest crossroads
 const compass = ([ax, ay], [bx, by]) => ['east', 'northeast', 'north', 'northwest', 'west', 'southwest', 'south', 'southeast'][Math.round(Math.atan2(by - ay, (bx - ax) * Math.cos(ay * Math.PI / 180)) / (Math.PI / 4) + 8) % 8];
-export function today(shape, at, addresses, roads) {
-    const here = addresses.filter(a => inside(shape, a.at));
-    const far = a => miles(at, a.at);
-    const nearest = here.length ? null : addresses.reduce((a, b) => far(b) < far(a) ? b : a);
-    const closest = kind => {
-        let best = { miles: Infinity };
-        for (const road of roads) if (road.name.endsWith(kind)) for (const line of road.points) for (let i = 1; i < line.length; i++) {
-            const [a, b] = [line[i - 1], line[i]], f = Math.cos(at[1] * Math.PI / 180), dx = (b[0] - a[0]) * f, dy = b[1] - a[1];
-            const t = Math.max(0, Math.min(1, ((at[0] - a[0]) * f * dx + (at[1] - a[1]) * dy) / (dx * dx + dy * dy || 1)));
-            const p = [a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])], d = miles(at, p);
-            if (d < best.miles) best = { name: road.name, at: p, miles: d };
-        }
-        return best;
-    };
-    const street = closest(' St'), avenue = closest(' Ave'), corner = [avenue.at[0], street.at[1]];
-    return { here, nearest: nearest && { ...nearest, miles: far(nearest), way: compass(at, nearest.at) }, corner: { streets: [street.name, avenue.name], at: corner, miles: miles(at, corner), way: compass(at, corner) } };
+const closest = (at, list) => list.reduce((best, x) => { const far = miles(at, x.at); return far < best.miles ? { ...x, miles: far, way: compass(at, x.at) } : best; }, { miles: Infinity });
+export function today(grant, { addresses, onLand, corners }) {
+    const at = middle(grant), here = (onLand[grant.id] ?? []).map(id => addresses[id]);
+    return { here, nearest: here.length ? null : closest(at, addresses), corner: closest(at, corners) };
 }
 export const findAddresses = (query, addresses) => /\d/.test(query) ? addresses.filter(a => words(query).every(word => a.text.includes(' ' + word))) : [];
 

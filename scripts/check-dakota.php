@@ -94,6 +94,7 @@ $farms = array_flip(array_map(fn($h) => $byRecord[$h['home']['patent']], array_f
 $leaves = [29 => [669, 689], 30 => [691, 712], 31 => [713, 734], 93 => [736, 796]];
 $counted = 0;
 foreach ($homes as $id => $h) {
+    checkDakota(preg_match('/^[a-z0-9-]+$/D', $id) === 1, "$id can't be linked to");
     checkDakota($h['name'] !== '' && $h['born'] !== '' && $h['t'] >= 97 && $h['t'] <= 100 && $h['r'] >= 56 && $h['r'] <= 61 && [$h['t'], $h['r']] !== [99, 59], "$id has no name, birthplace or township");
     if (isset($h['census'])) {
         [$district, $page, $leaf] = $h['census'];
@@ -109,10 +110,11 @@ foreach ($homes as $id => $h) {
         $checkRefs($stay['refs'], $id);
     }
     foreach ($h['land'] ?? [] as [$grant, $grade]) {
-        checkDakota(isset($grants[$grant]) && in_array($grade, ['township', 'next', 'shared'], true), "$id names unknown land");
+        checkDakota(isset($grants[$grant]) && in_array($grade, ['township', 'next', 'shared', 'maybe', 'colony'], true) && ($grade !== 'colony' || isset($h['colony'])), "$id names unknown land");
     }
     if (isset($h['home'])) {
-        checkDakota(in_array($h['home'], array_column(array_filter($h['land'], fn($l) => $l[1] !== 'shared'), 0), true), "$id lives on land that isn't certainly theirs");
+        checkDakota(!isset($h['colony']), "$id has a farm of its own in a colony");
+        checkDakota(in_array($h['home'], array_column(array_filter($h['land'], fn($l) => in_array($l[1], ['township', 'next'], true)), 0), true), "$id lives on land that isn't certainly theirs");
         checkDakota(!isset($farms[$h['home']]), "Two households live on {$h['home']}");
         $farms[$h['home']] = $id;
     }
@@ -155,9 +157,14 @@ foreach (json_decode($match[1], true, 512, JSON_THROW_ON_ERROR)['features'] as $
 }
 
 // Present-day addresses are numbers and roads only
-['streets' => $streets, 'points' => $points] = dakotaData('addresses');
-foreach ($points as [$x, $y, $number, $street]) {
+['streets' => $streets, 'points' => $points, 'land' => $onLand] = dakotaData('addresses');
+foreach ($points as $point) {
+    [$x, $y, $number, $street] = $point;
+    checkDakota(count($point) <= 5 && (!isset($point[4]) || isset($grants[$point[4]])), "Address $number is on unknown land");
     checkDakota(isset($streets[$street]) && $number > 0 && $x > -9813000 && $x < -9738000 && $y > 4315000 && $y < 4352000, "Address $number is wrong");
+}
+foreach ($onLand as $id => $list) {
+    checkDakota(isset($grants[$id]) && $list !== [] && array_diff($list, array_keys($points)) === [], "Land $id has unknown addresses");
 }
 
 echo 'Checked ' . count($households) + count($homes) . ' households, ' . count($shipmates) . ' groups of shipmates, ' . count($grants) . ' land grants and ' . count($points) . " addresses on the 1880 map.\n";

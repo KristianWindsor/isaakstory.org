@@ -21,8 +21,9 @@ import numpy as np
 import shapefile
 from PIL import Image
 from shapely import contains_xy
-from shapely.geometry import box, shape
+from shapely.geometry import Point, box, shape
 from shapely.ops import linemerge, unary_union
+from shapely.strtree import STRtree
 
 SOURCE = Path(sys.argv[1])
 OUT = Path(__file__).resolve().parent.parent / "website/dakota/data"
@@ -209,7 +210,7 @@ drawn = {(f["properties"]["name"], str(f["properties"]["Certificate"])): shape(f
 
 
 order = sorted(grants.values(), key=lambda g: (g["date"] or "9999", g["land"], g["records"][0]))
-used, rows = set(), []
+used, rows, grounds = set(), [], {}
 for g in order:
     # A short id that stays the same when the file is rebuilt: the first section and unit, plus the year.
     t, r, s, k = min(g["units"])
@@ -219,6 +220,7 @@ for g in order:
         id, n = f"{base}-{n}", n + 1
     used.add(id)
     ground = drawn.pop((g["names"][0], g["number"]), None) or tidied(unary_union([units[u[:3]][u[3]] for u in g["units"]]))
+    grounds[id] = ground
     rows.append({"id": id, "names": g["names"], "kind": g["kind"], "date": g["date"], "number": g["number"],
                  "acres": round(g["acres"], 2), "land": g["land"], "records": g["records"],
                  "label": label_box(max(getattr(ground, "geoms", [ground]), key=lambda p: p.area)), "shape": rings(ground)})
@@ -247,11 +249,14 @@ for f in read("townships"):
     modern[int(p["TOWNSHIP"][:3]), int(p["RANGE"][:2])].add(p["TOWNSH_NAM"].title())
 
 
-def lines_of(shapes, slack):
+def long_parts(shapes):
     g = unary_union([s.intersection(reach) for s in shapes])
     g = linemerge(g) if g.geom_type == "MultiLineString" else g
-    parts = [p for p in getattr(g, "geoms", [g]) if p.geom_type == "LineString"]
-    return [pack(p.simplify(slack).coords) for p in parts if p.length > .002]
+    return [p for p in getattr(g, "geoms", [g]) if p.geom_type == "LineString" and p.length > .002]
+
+
+def lines_of(shapes, slack):
+    return [pack(p.simplify(slack).coords) for p in long_parts(shapes)]
 
 
 streams, roads = defaultdict(list), defaultdict(list)
@@ -262,6 +267,24 @@ for s in shapefile.Reader(SOURCE / "tiger/roads/tl_2025_46067_roads").iterShapeR
         roads[s.record["FULLNAME"]].append(shape(s.shape.__geo_interface__))
 in_town = [shape(f["geometry"]).buffer(0) for f in read("cities")]
 points = read("addresses")
+
+# Only the highways and the numbered roads that run through the county
+drawn_roads = [{"name": n, "main": "Hwy" in n, "lines": x} for n, g in sorted(roads.items())
+               if ("Hwy" in n or re.fullmatch(r"[24]\d\d(st|nd|rd|th) (St|Ave)", n)) and (x := lines_of(g, 4e-5))]
+
+
+def crossings(a, b):
+    """Where two roads meet. Stretches they share, and the ends of those, are left out."""
+    met = a.intersection(b)
+    parts = getattr(met, "geoms", [met])
+    shared = unary_union([p for p in parts if p.geom_type != "Point"]).buffer(1e-4)
+    return [p for p in parts if p.geom_type == "Point" and not shared.contains(p)]
+
+
+# Each crossroads: its place and the two roads, as numbers in the list
+paths = [unary_union(long_parts(roads[r["name"]])) for r in drawn_roads]
+corners = [[round(p.x * 1e5), round(p.y * 1e5), i, j] for i, a in enumerate(paths) for j, b in enumerate(paths[:i])
+           if a.intersects(b) for p in crossings(a, b) if county.contains(p)]
 towns = []
 for g in in_town:
     inside = [p["attributes"]["INC_MUNIC"] for p in points if box(*g.bounds).contains(shape({"type": "Point", "coordinates": (p["geometry"]["x"], p["geometry"]["y"])}))]
@@ -274,9 +297,8 @@ base = {
     "sections": [[t, r, s, *rings(tidied(g))[0]] for (t, r, s), g in sorted(sections.items())],
     "rivers": rings(tidied(unary_union([shape(f["geometry"]).buffer(0) for f in read("area")]).intersection(reach)), 1e-8),
     "streams": [{"name": n, "lines": x} for n, g in sorted(streams.items()) if (x := lines_of(g, 5e-5))],
-    # In town, only the numbered roads that run through the county
-    "roads": [{"name": n, "main": "Hwy" in n, "lines": x} for n, g in sorted(roads.items())
-              if ("Hwy" in n or re.fullmatch(r"[24]\d\d(st|nd|rd|th) (St|Ave)", n)) and (x := lines_of(g, 4e-5))],
+    "roads": drawn_roads,
+    "corners": corners,
     "towns": sorted(towns, key=lambda t: t["name"]),
     "relief": [round(v, 6) for v in reach.bounds],
 }
@@ -295,7 +317,35 @@ for p in points:
         streets.append(label)
     near.append([round(g["x"] * 1e5), round(g["y"] * 1e5), a["Z"], streets.index(label)])
 near = sorted(set(map(tuple, near)))
-(OUT / "addresses.json").write_text(json.dumps({"streets": streets, "points": near}, separators=(",", ":")).replace("],[", "],\n[") + "\n")
+
+
+def plain(address):
+    """An address without its town, spelled the way the parcels have it."""
+    s = re.sub(r"[^A-Z0-9 ]", "", address.upper().split(",")[0])
+    return " ".join(s.replace("HIGHWAY", "HWY").replace("COUNTY RD", "CO RD").split())
+
+
+# The points stand where a driveway meets the road, often across from the farm or beside a neighbor.
+# The county's parcels say which land an address belongs to. Without a parcel, the point has to do.
+# A mile is about 0.0145 degrees of latitude.
+sites = defaultdict(list)
+for f in read("sites"):
+    sites[plain(f["properties"]["SITE_ADDRESS"])].append(shape(f["geometry"]).buffer(0))
+ids, index = list(grounds), STRtree(list(grounds.values()))
+farm, on = [], defaultdict(list)
+for n, (x, y, number, street) in enumerate(near):
+    spot = Point(x / 1e5, y / 1e5)
+    parcels = [g for g in sites[plain(f"{number} {streets[street]}")] if g.distance(spot) < .0072]
+    best = 0, ""
+    for i in index.query(unary_union([spot, *parcels])):
+        ground = grounds[ids[i]]
+        shares = [p.intersection(ground).area for p in parcels]
+        if any(a > p.area / 2 or a > ground.area / 5 for a, p in zip(shares, parcels)) if parcels else ground.contains(spot):
+            on[ids[i]].append(n)
+            best = max(best, (sum(shares) or 1e-9, ids[i]))
+    farm.append(best[1])
+near = [[*p, g] if g else [*p] for p, g in zip(near, farm)]
+(OUT / "addresses.json").write_text(json.dumps({"streets": streets, "points": near, "land": dict(sorted(on.items()))}, separators=(",", ":")).replace("],[", "],\n[").replace('],"', '],\n"') + "\n")
 
 # Shaded ground: light from the northwest over the terrain tiles, stretched because the prairie is so level
 ZOOM = 12

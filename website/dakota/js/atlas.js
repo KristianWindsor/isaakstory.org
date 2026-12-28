@@ -25,10 +25,11 @@ function flight([ax, ay, aw], [bx, by, bw]) {
     return { length, at(t) { const s = rho * t * length + r0, u = aw / (2 * d) * (Math.cosh(r0) * Math.tanh(s) - Math.sinh(r0)); return [ax + u * dx, ay + u * dy, aw * Math.cosh(r0) / Math.cosh(s)]; } };
 }
 
-export function atlas(canvas, { data, county, addresses, relief }, { onSelect, onMove, onHover, onBroken }) {
+export function atlas(canvas, { data, county, addresses, relief }, { onSelect, onMove, onHover, onPhotos }) {
     const ctx = canvas.getContext('2d'), measure = document.createElement('canvas').getContext('2d');
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
-    const photos = aerial(() => { redraw(); minis.forEach(draw => draw()); if (photos.broken) onBroken(); });
+    let broken = false;
+    const photos = aerial(() => { redraw(); minis.forEach(draw => draw()); if (photos.broken !== broken) onPhotos(broken = photos.broken); });
     let minis = [], width = 0, height = 0, dirty = false, moving = null, lit = null, selected = null, showLater = false, below = 0;
     const cam = { x: 0, y: 0, k: 1 };
     const curtain = { at: 1, to: 1 };
@@ -41,7 +42,7 @@ export function atlas(canvas, { data, county, addresses, relief }, { onSelect, o
         const [cx, cy, hw, hh] = p.grant.label.map(n => n / 1e5), [x0, y0] = world([cx - hw, cy + hh]), [x1, y1] = world([cx + hw, cy - hh]);
         return Object.assign(p, { rings, path, box, at: [(x0 + x1) / 2, (y0 + y1) / 2], room: [x1 - x0, y1 - y0], fits: new Map(), tint: p.h ? p.h.isaak ? 'isaak' : p.h.origin ?? 'none' : 'none' });
     });
-    const order = { later: 0, reserve: 0, early: 1, shared: 2, also: 3, home: 4 };
+    const order = { later: 0, reserve: 0, early: 1, shared: 2, also: 3, colony: 3, home: 4 };
     const stacked = [...parcels].sort((a, b) => order[a.kind] - order[b.kind]), named = stacked.filter(p => !['later', 'reserve'].includes(p.kind)).reverse();
     // Ground granted twice carries one name, the likeliest home's
     const taken = new Set();
@@ -138,13 +139,13 @@ export function atlas(canvas, { data, county, addresses, relief }, { onSelect, o
     }
 
     const bright = p => !lit || p.claims.some(c => lit.has(c.h)) || p.h && lit.has(p.h);
-    const strong = { home: .92, also: .46, shared: .46, early: .4 };
+    const strong = { home: .92, colony: .68, also: .38, shared: .38, early: .34 }, strength = p => p.late ? .68 : strong[p.kind];
     let plainly = null, dimmed = null;
     const paint = () => lit ? dimmed ??= mix() : plainly ??= mix();
     function mix() {
         const layers = {};
         for (const p of stacked) if (strong[p.kind]) {
-            const key = `${p.tint}|${bright(p) || p.h?.isaak ? strong[p.kind] : .1}`;
+            const key = `${p.tint}|${bright(p) || p.h?.isaak ? strength(p) : .1}`;
             (layers[key] ??= new Path2D()).addPath(p.path);
         }
         return layers;
@@ -199,10 +200,14 @@ export function atlas(canvas, { data, county, addresses, relief }, { onSelect, o
         if (z > 10.8 && !small) ['YANKTON', 'RESERVATION'].forEach((row, i) => letter(ctx, row, rx, ry + i * 15, { size: 11.5, spacing: 2, color: '#6a5238', halo: PAPER }));
 
         const beside = new Set(lit && !small ? data.living.filter(h => (onMosel(h) || isNeighbor(h) || h.isaak) && h.home.grant) : []);
+        // Farm names give way to the name of a colony or town
+        const taken = places.map(t => { const [x, y] = screen(c, t.spot); return [x - 8, y - 11, x + 14 + wide(t.name, `bold ${z > 12 ? 17 : 14.5}px ${SERIF}`), y + 11]; });
         for (const p of named) if (!p.hidden && visible(c, p.box) && (bright(p) || p.h?.isaak || p === selected?.parcel)) {
             const label = fit(p, c.k);
             if (!label || lit && z < 13 && (label.size < 9.5 || beside.has(p.h))) continue;
-            const [x, y] = screen(c, p.at), sure = p.kind === 'home' && !p.weak;
+            const [x, y] = screen(c, p.at), sure = p.kind === 'colony' || p.kind === 'home' && !p.weak;
+            const tall = label.rows.length * label.size * .55, half = Math.max(...label.rows.map(row => row.length)) * label.size * .24, [w, h] = label.upright ? [tall, half] : [half, tall];
+            if (p !== selected?.parcel && taken.some(b => x - w < b[2] && x + w > b[0] && y - h < b[3] && y + h > b[1])) continue;
             ctx.save(); ctx.translate(x, y); if (label.upright) ctx.rotate(-Math.PI / 2);
             label.rows.forEach((row, i) => letter(ctx, row, 0, (i - (label.rows.length - 1) / 2) * label.size * 1.08, { size: label.size, style: p.h?.isaak ? 'bold' : sure ? '' : 'italic', color: sure ? '#2a1c10' : '#6d553b' }));
             ctx.restore();

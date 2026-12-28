@@ -16,7 +16,8 @@ export function aerial(onChange) {
             tiles.set(key, { image, ready: false });
             image.crossOrigin = 'anonymous';
             image.onload = () => { tiles.get(key).ready = true; loaded++; done(); };
-            image.onerror = () => { failed++; done(); };
+            // Worth another try after a while
+            image.onerror = () => { failed++; done(); setTimeout(() => tiles.delete(key), 8000); };
             image.src = `${SERVER}/${z}/${y}/${x}`;
         }
     }

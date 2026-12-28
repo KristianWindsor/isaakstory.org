@@ -13,7 +13,7 @@ People are edited by hand in two files. Record the evidence in the dossier first
 - `households` are the 51 households of Milltown Township in June 1880. `people` copies the census: name, age, relationship and birthplace.
 - `near` says whether the family lived near the Isaaks in Bessarabia, and why. The filter counts `documented` and `probable`. It leaves out `village` (a shared village and nothing more), `none` and `unknown`.
 - `stays` lists the family’s villages in order. Add `"sure": false` to an uncertain one.
-- `voyage` names one of the `voyages`. The *Mosel* filter counts `mosel-1878-04` alone. Leave out `id` when the ship isn’t known.
+- `voyage` names one of the `voyages`, and `"sure": false` marks a doubtful one. The *Mosel* filter counts `mosel-1878-04` alone. Leave out `id` when the ship isn’t known.
 - `home` says how the map places the household. `village` means the census lists it in Milltown. `land` puts it on a later grant, and `unknown` keeps it off the map but in the list.
 - `land` lists patents that went to the family, and `maybeLand` those that may have.
 - `shipmates` are the April party members outside the township. `homes` links them to households in `homes.json`, and `nearAgain` says that these lived near Gottlieb in Dakota too.
@@ -24,12 +24,16 @@ People are edited by hand in two files. Record the evidence in the dossier first
 - `id` is the enumeration district and dwelling, as in `31-121`. `census` adds the page and the leaf of the scan.
 - `name` is the spelling to show, usually the one on the land patent. `as` is the census spelling where it differs.
 - `people` lists the household where it was read in full. `also` has other grown men in the dwelling.
-- `home` is the grant where the household probably lived. `land` lists every grant that may be theirs: `township` for a match in the same township, `next` for one in a neighboring township and `shared` for a name that several households had.
+- `home` is the grant where the household probably lived. `land` lists every grant that may be theirs. The grade is `township` for a match in the same township, `next` for one in a neighboring township, `shared` for a name that several households had, `maybe` for a doubtful match such as a different middle initial, and `colony` for a colony member’s grant beside the others’.
+- `colony` names the Hutterite colony the family lived in. It replaces `home`. The map puts the colony at the average position of its `colony` grants.
 - `note` and `noteRefs` add a sentence and its sources.
 
 ## Rebuild the land
 
 [build-dakota.py](../scripts/build-dakota.py) writes `land.json`, `county.json`, `addresses.json` and `relief.webp`. It never touches the two files above. A grant’s `id` is made from its place and year, so check the households again after a rebuild with new downloads.
+
+- `county.json` has the townships, towns, waters and roads. Each of its `corners` is a real crossroads: longitude, latitude and the two roads by their place in `roads`.
+- `addresses.json` has a longitude, latitude, house number, street and grant for each of its `points`. `land` lists the addresses of each grant. An address belongs to a grant if more than half of its parcel lies there, or if the parcel covers more than a fifth of the grant.
 
 ```sh
 uv run scripts/build-dakota.py FOLDER
@@ -43,6 +47,7 @@ Keep FOLDER outside Git. The checked-in files were made from these downloads of 
 | `units/*.json` | Survey units from layer 3 of the [BLM survey service](https://gis.blm.gov/arcgis/rest/services/Cadastral/BLM_Natl_PLSS_CadNSDI/MapServer), one list of features per township |
 | `townships.json`, `cities.json` | Civil townships and towns from [Hutchinson County’s map service](https://gis.districtiii.org/server/rest/services/HUTCHINSON_COUNTY_WEB_LAYERS2/MapServer) |
 | `addresses.json` | Address points, layer 16 of the same service, in its own JSON format |
+| `sites.json` | Parcels, layer 14 of the same service. Request the field `SITE_ADDRESS` alone, never the owners |
 | `area.json`, `named.json` | River areas (layer 9) and named streams (layer 6) from the [National Hydrography Dataset](https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer) |
 | `tiger/roads/` | [Roads of Hutchinson County](https://www2.census.gov/geo/tiger/TIGER2025/ROADS/tl_2025_46067_roads.zip), unpacked |
 | `terrain/12-X-Y.png` | [Terrain tiles](https://registry.opendata.aws/terrain-tiles/) in Terrarium format at zoom 12 |
@@ -53,7 +58,7 @@ Keep FOLDER outside Git. The checked-in files were made from these downloads of 
 
 ## Today’s photographs
 
-The Today and Compare views load aerial photographs from the [U.S. Geological Survey](https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer) while someone looks at them. It is free and needs no key. If it can’t be reached, the page says so and keeps the roads, addresses and names. Google’s own map would need a paid key, so each farm links to Google Maps instead.
+The Today and Compare views load aerial photographs from the [U.S. Geological Survey](https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer) while someone looks at them. It is free and needs no key. If it can’t be reached, the page says so, keeps the roads, addresses and names, and tries again. Google’s own map would need a paid key, so each farm links to Google Maps instead.
 
 ## Check it
 
