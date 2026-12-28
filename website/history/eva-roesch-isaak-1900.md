@@ -14,7 +14,7 @@ facts:
 ---
 # Eva Roesch Isaak
 
-Eva Roesch Isaak (1900–1978) was a farmer’s daughter from Edmunds County, South Dakota, who worked in a bank in [Eureka](eureka-south-dakota.md) before she married [Albert Isaak](albert-isaak-1887.md) in 1919. The couple ran the Isaak family’s store in Eureka and then opened Apparel Art, a women’s clothing store in Cedar Falls, Iowa. They were the parents of Allegra McBirney.
+Eva Roesch Isaak (1900–1978) was a farmer’s daughter from Edmunds County, South Dakota, who worked in a bank in [Eureka](eureka-south-dakota.md) before she married [Albert Isaak](albert-isaak-1887.md) in 1919. The couple ran the Isaak family’s store in Eureka and then opened Apparel Art, a women’s clothing store in Cedar Falls, Iowa. They were the parents of [Allegra McBirney](allegra-mcbirney-1927.md).
 
 ## Early life
 
@@ -42,9 +42,9 @@ Eva helped start several of the town’s organizations. She was the first treasu
 
 ## Cedar Falls and Santa Barbara
 
-In 1935 the Isaaks bought a store in Cedar Falls, Iowa.[^store-book] They named it Apparel Art and hired an architect, who gave it chrome and glass fixtures, rose-tinted mirrors and lighted display boxes. The family lived in a house for the first time, a mile from the shop. Allegra remembered her parents working “literally day and night,” partly to give her the university education they had never had.[^store-memoir] Eva worked all 52 weeks of 1939.[^census-1940]
+In 1935 Eva and Albert moved with their daughters to Cedar Falls, Iowa, where they bought a store.[^store-book][^census-1940] Their shop, Apparel Art, was at 217 Main Street. By 1940 they lived at 1021 West Second Street.[^cedar] Allegra remembered that her father hired an architect to design the shop, with chrome and glass fixtures, rose-tinted mirrors and lighted display boxes. She thought her parents worked “literally day and night” partly to give her the university education they had never had.[^store-memoir] Both worked all 52 weeks of 1939.[^census-1940]
 
-The couple later moved to Santa Barbara, California. Albert died on April 16, 1975, and four days later Eva applied for the military marker for his grave.[^marker] She died in Santa Barbara on March 9, 1978, aged 77.[^death]
+Eva and Albert later settled in Santa Barbara, California, where Allegra and her husband Jack also lived. Albert’s address in the 1953 directory was still Eva’s in 1975.[^santa-barbara][^marker] Albert died on April 16, 1975, and four days later Eva applied for the military marker for his grave.[^marker] She died in Santa Barbara on March 9, 1978, aged 77.[^death]
 
 ## References
 
@@ -54,6 +54,8 @@ The couple later moved to Santa Barbara, California. Albert died on April 16, 19
 [^sundays]: Allegra McBirney, [“Grandma’s and Grandpa’s Sunday Events,”](../../research/sources/dakota/grandmas-and-grandpas-sunday-events.md) family memoir, 2002.
 [^census-1910]: [1910 census, Sangamon Township](https://archive.org/details/13thcensus1910po1480unit/page/n294/mode/1up), Edmunds County, sheet 9B. · [Transcription](../../research/sources/dakota/1910-census-sangamon-fred-roesch.md)
 [^census-1940]: [1940 census, Cedar Falls, Iowa](https://nara-1940-census.s3.amazonaws.com/population-schedules/ia/black-hawk-county/ed/7-11/m-t0627-01139-00340.jpg), sheet 61B. · [Transcription](../../research/sources/dakota/1940-census-cedar-falls-albert-isaak.md)
+[^cedar]: Northwestern Bell, *Cedar Falls Telephone Directory*, [Apparel Art, September 1939](https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:usteledirec05453:usteledirec05453_0012/full/pct:50.0/0/default.jpg) and [Albert F. Isaak, 1940, p. 11](https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:usteledirec05453:usteledirec05453_0080/full/pct:50.0/0/default.jpg).
+[^santa-barbara]: Santa Barbara telephone directories, [A. F. Isaak, July 1953, p. 38](https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:usteledirec03589:usteledirec03589_0030/full/pct:50.0/0/default.jpg) and [John C. McBirney, July 1953, p. 49](https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:usteledirec03589:usteledirec03589_0035/full/pct:50.0/0/default.jpg). · [Research notes](../../research/dossiers/people/allegra-isaak-mcbirney-1927.md#two-households-in-santa-barbara)
 [^store-memoir]: Allegra McBirney, [“Grandfather Isaak’s General Store,”](../../research/sources/dakota/grandfather-isaaks-general-store.md) family memoir.
 [^directory]: *Rand McNally Bankers Directory*, [January 1919](https://fraser.stlouisfed.org/files/docs/publications/rmbd/rmbd_191901_07_pennsylvania.pdf#page=127), p. 1195, and [July 1919](https://fraser.stlouisfed.org/files/docs/publications/rmbd/rmbd_191907_08_southdakota.pdf#page=12), p. 1213. · [Transcriptions](../../research/sources/dakota/eureka-bank-directory-listings-1888-1932.md#january-1919)
 [^store-book]: “Isaak’s Variety Store,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 271. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#isaaks-variety-store)

@@ -5,7 +5,7 @@ novel: the-childrens-hour; tante-frieda; apparel-art
 ---
 # The Roesch family
 
-The Roesch family came to South Dakota from the German colony of [Glückstal](glueckstal.md) in the Russian Empire in 1898. [Friedrich Roesch](friedrich-roesch-1867.md) and [Rosina Trefz](rosina-trefz-roesch-1869.md) raised nine children on a farm north of Roscoe. Two of their daughters, [Rose Schumacher](rose-roesch-schumacher-1896.md) and [Eva Isaak](eva-roesch-isaak-1900.md), settled in [Eureka](eureka-south-dakota.md). Eva’s daughter Allegra McBirney spent her early years above the Isaak store and her Sundays on the farm.[^arrival][^children][^store][^sundays][^allegra]
+The Roesch family came to South Dakota from the German colony of [Glückstal](glueckstal.md) in the Russian Empire in 1898. [Friedrich Roesch](friedrich-roesch-1867.md) and [Rosina Trefz](rosina-trefz-roesch-1869.md) raised nine children on a farm north of Roscoe. Two of their daughters, [Rose Schumacher](rose-roesch-schumacher-1896.md) and [Eva Isaak](eva-roesch-isaak-1900.md), settled in [Eureka](eureka-south-dakota.md). Eva’s daughter [Allegra McBirney](allegra-mcbirney-1927.md) spent her early years above the Isaak store and her Sundays on the farm.[^arrival][^children][^store][^sundays][^allegra]
 
 ![Rosina holds Allegra while Friedrich holds a lamb. A sheep passes in front of the camera.](../img/photos/1930-allegra-roesch-grandparents.jpg)
 
