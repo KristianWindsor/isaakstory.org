@@ -46,7 +46,7 @@ Johann Leischner farmed no. 92 and Gottfried Graumann no. 94.[^farms] Both were 
 | Justine | January 30, 1837 | Died March 16, 1837 |
 | Louise | June 9, 1838 | Died July 4, 1838 |
 | [August](/family-tree/#person/c133) | August 20, 1839 | Farmed next to Gottlieb in [Milltown Township](gottlieb-isaak-1834.md#emigration-to-dakota).[^milltown] Died at American Falls, Idaho, in 1922 |
-| Johann | April 17, 1842 | Emigrated in 1876, died at Parkston, South Dakota, in 1926 |
+| [Johann](johann-isaak-1842.md) | April 17, 1842 | Emigrated in 1876, died at Parkston, South Dakota, in 1926 |
 | Daniel | October 24, 1844 | Married Anna Maria Schuler in 1865 |
 | Martin | August 9, 1847 | Settled at Anamoose, North Dakota |
 
