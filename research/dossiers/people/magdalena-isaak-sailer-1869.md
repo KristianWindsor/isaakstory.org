@@ -11,7 +11,6 @@ aliases:
   - Magdelina Sailer
   - Magdalin Sailer
   - Mrs. M. Sailer
-  - Elma Sailer Brown
 related_ids:
   - gottlieb-isaak-1834
   - louise-schulz-isaak-1838
@@ -32,7 +31,7 @@ places:
 
 # Magdalena Isaak Sailer and her descendants
 
-Last researched 2026-12-27.
+Last researched 2026-12-28.
 
 Gottlieb Isaak and Louise Schulz’s daughter crossed the Atlantic at nine. She married [Adam Sailer](adam-sailer-1864.md) about 1890, raised eight children and was widowed at Mannhaven in 1910. She took her father into her Tripp home and later found his account in his golden wedding Bible. In April 1940 she was living with her daughter **Elma Brown** in Salt Lake City. The Utah certificate gives **23 June 1940**. The 1869 birth in the parish indexes is a year later than the one on that certificate.[^birth][^ship][^zero][^ten][^ledger][^letter][^forty][^utah]
 
@@ -60,7 +59,9 @@ In Utah, the census and certificate converge. J. B. Brown, his wife Elma, born i
 
 ## The eight children
 
-In order on the [1910 schedule](../../sources/dakota/sailer-households-1900-1940.md#thirteenth-census-of-the-united-states). The obituary project often lists several versions. An indexed name and date pair is a lead to a notice, not a reading of it.[^ten][^access]
+In order on the [1910 schedule](../../sources/dakota/sailer-households-1900-1940.md#thirteenth-census-of-the-united-states). Adam’s death entry gives eight children living. All eight appear with Magdalena nine days later. The five eldest also appear as sons and daughters of Adam in 1900. In 1920 the children still living with Magdalena were Ernestine, Erwin and the three youngest daughters. Ernestine and Erwin occur in all three households. Zion names both parents for them and for Ida. This is the basis for assigning all eight to the couple, including the younger children whose father died before the 1910 enumeration.[^adam][^ten][^zero][^twenty][^zion]
+
+The obituary project often lists several versions. An indexed name and date pair is a lead to a notice, not a reading of it.[^access]
 
 | Child | Evidence and later trace |
 |---|---|
@@ -71,13 +72,15 @@ In order on the [1910 schedule](../../sources/dakota/sailer-households-1900-1940
 | **Otto** | Jan 1899, North Dakota, age one in 1900. The 1910 original reads **11**, not the 14 in Simpson’s index. Absent from his mother’s 1920 household. Likely Otto Frederick Sailer, 3 January 1899 to 5 December 1915 in GRHS, rather than Otto Peter, born April 1900. Check the notice, including the parents, before inferring cause of death.[^zero][^ten][^simpson][^sindex] |
 | **Helena** | North Dakota, eight in April 1910 and eighteen in January 1920, suggesting 1901. GRHS’s Helen S. (Sailer) Sullivan, 2 September 1901 to 11 May 1983, fits both ages. No independent identification of her spouse or parents in that entry. Keep Sullivan as a lead.[^ten][^twenty][^helen] |
 | **Hilda L.** | North Dakota, four in 1910, fourteen in January 1920. Compare two GRHS entries, Hilda Lydia, 17 December 1905 to 13 July 1921, and Hilda, approximately 15 January 1906 to 15 July 1921. The middle initial and age favor the first. Obtain both notices before deciding whether they represent the same death.[^ten][^twenty][^sindex] |
-| **Elma** | Two in April 1910. The youngest daughter reads **Alma A** in 1920. Her age of twelve, birthplace, sibling order, the *Star*’s Elma, and the 1940 Brown household connect her to the Elma Sailer Brown of the Wenzels’ letter. GRHS indexes Elma Ann (Sailer) Brown, 15 December 1907 to 3 January 1959. No place given there.[^ten][^twenty][^albert][^forty][^bindex][^letter] |
+| **Elma** | Two in April 1910. The youngest daughter reads **Alma A** in 1920. Her age of twelve, birthplace, sibling order, the *Star*’s Elma, and the 1940 Brown household connect her to the Elma Sailer Brown of the Wenzels’ letter. GRHS indexes Elma Ann (Sailer) Brown, 15 December 1907 to 3 January 1959. No place given there. Her age of 32 in April 1940, her husband’s initials and their move from Whitesboro to Salt Lake City link the two generations in the Utah household.[^ten][^twenty][^albert][^forty][^bindex][^letter][^utah] |
 
 The *Star* says Albert left one brother and four sisters. Eight children less Albert, Otto and Hilda would leave exactly five. That is consistent with the two early death leads. The report names only three of the four sisters by personal or married name. It cannot identify the fourth or settle either death date.[^albert]
 
 ## The next generation
 
-The July 1910 bank directory lists an **Albert Sailer** as assistant cashier in Mannhaven. The eldest son in the widow’s household was about twenty. The dates, place and his father’s business suggest him, although the directory gives no parents. See [the bank officers](adam-sailer-1864.md#dakota-eureka-and-the-river) for the changes after Adam’s death.[^july][^ten]
+The July 1910 bank directory lists an **Albert Sailer** as assistant cashier in Mannhaven. The April census puts nineteen-year-old Albert in Magdalena’s household. His occupation is blank that spring. The other Albert Sailer in the county index was three, and the July listing is for the very bank that Magdalena’s husband helped organize. Together those details identify the assistant cashier as her son. The directory does not say when he took the job.[^simpson] See [the bank officers](adam-sailer-1864.md#dakota-eureka-and-the-river) for the changes after Adam’s death.[^july][^ten]
+
+**A lunchroom in Beulah.** An advertisement on printed p. 24 of the 1932 county history names “MR. AND MRS. ALBERT J. SAILER” at Sailer’s Lunch Room. They offered meals, short orders and lunches, with pig in a blanket as their specialty. The middle initial, county and date make Albert Jacob and Hertha a promising match. The ad omits the wife’s name. A review of the Beulah village census two years earlier did not locate their household. The restaurant could have opened later or the couple could have lived elsewhere. Look for a business notice in the [*Beulah Independent*](https://statemuseum.nd.gov/newspapers/details?RecID_Lib=21046&Assoc_id=222) naming Hertha or describing a sale after Albert’s death. The state catalog lists rolls 00290.00001 for 1931–April 1934 and 00291.00001 for April 1934–March 1937. These issues remain uninspected.[^lunch][^albert]
 
 The 1934 notice names Albert and Hertha’s five children in order, **Harold, Lillian, Armond, Calma and Elmer**. It dates the marriage to 1912. The Bohrer family account in *Hazen* identifies Hertha as Mrs. Albert Sailer. A separate county history places John Bohrer Sr.’s daughter Hertha Sailer at Tacoma, Washington, by 1960. This puts one of the family branches on the coast well before the 1976 visit. Neither the visit nor the copy can be assigned to that branch.[^albert][^west][^letter]
 
@@ -96,7 +99,7 @@ Consulted 27 December 2026. The citations give the page or entry, links, and whi
 | *Hazen Star* and *Tripp Ledger*[^albert][^ledger] | Three generations tied to Magdalena by relationship and place. | Transcriptions, with an incomplete citation for the *Star*. |
 | German and English local news, 1905 and 1926[^post][^tripp][^visit] | Sisters, their uncle and visits. | The Tripp material is from Parkston’s correspondent. |
 | Ship and early census[^ship][^eighty] | Identity, arrival and childhood. | Ages disagree. |
-| Sailer death table, bank directory[^july], cemetery lists, town histories and obituary indexes[^adam][^paul][^bohrer][^sindex][^bindex][^mcclung][^helen][^west][^grand] | Independent routes to maiden names, descendants and graves. | Mixed sources. Distinguish index entries from inspected notices. |
+| Sailer death table, bank directory[^july], lunchroom ad[^lunch], cemetery lists, town histories and obituary indexes[^adam][^paul][^bohrer][^sindex][^bindex][^mcclung][^helen][^west][^grand] | Independent routes to maiden names, descendants and graves. | Mixed sources. Distinguish index entries from inspected notices. |
 | Wenzel letter, Gottlieb’s memoir, Richard’s chart and shop history[^letter][^memoir][^chart][^shop] | Transmission, move and store. | Later family evidence. No original Bible or German pages examined. |
 
 ## Search notes and open questions
@@ -114,7 +117,7 @@ Consulted 27 December 2026. The citations give the page or entry, links, and whi
 [^eighty]: 1880, Armstrong County, Dakota Territory, [ED 93, p. 3](https://archive.org/details/10thcensus0112unit/page/n738/mode/1up), family 22, line 38. [Transcription](../../sources/dakota/1880-census-armstrong-county-ed-93.md#page-no-3), Isaack, Magdalene.
 [^zero]: 1900, Mercer County, T146 R85, [ED 95, sheet 1B](https://archive.org/details/12thcensusofpopu1229unit/page/n685/mode/1up), family 9, lines 51–59, especially cols. 7–12, 16 and 19. [Extract](../../sources/dakota/sailer-households-1900-1940.md).
 [^ten]: 1910, Mercer County, [ED 104, sheet 1B](https://archive.org/details/13thcensus1910po1144unit/page/n622/mode/1up), p. 308B, 22 April, household 16, lines 83–91. [Extract](../../sources/dakota/sailer-households-1900-1940.md#thirteenth-census-of-the-united-states).
-[^simpson]: Marilyn Simpson, [Mercer County ND, 1910 Census](https://www.odessa3.org/collections/census/link/mercer10.txt), Odessa Digital Library, 1998, Sailer, Magdalena, 308B. Read through the blank surnames. Otto’s age and the youngest name differ from the image.
+[^simpson]: Marilyn Simpson, [Mercer County ND, 1910 Census](https://www.odessa3.org/collections/census/link/mercer10.txt), Odessa Digital Library, 1998, Sailer, Magdalena, 308B, and Sailer, Jacob and Emilia, 330A, with a son Albert aged three. Read through the blank surnames. Otto’s age and the youngest name differ from the image.
 [^twenty]: 1920, Tripp, [ED 109, sheet 3A](https://archive.org/details/14thcensusofpopu1720unit/page/n1038/mode/1up), lines 13–20. [Extract](../../sources/dakota/sailer-households-1900-1940.md#fourteenth-census-of-the-united-states).
 [^thirty]: 1930, Tripp, [ED 34-25, sheet 1B](https://archive.org/details/15thcensus2225unit/page/n261/mode/1up), family 20, line 51. Compare a different widow of similar age [on sheet 8A](https://archive.org/details/15thcensus2225unit/page/n274/mode/1up), line 28, apparently Brandt.
 [^forty]: 1940, Salt Lake City, [ED 30-61, sheet 4B](https://catalog.archives.gov/medialz/census-1940/T627/UT/m-t0627-04224/m-t0627-04224-00512.jpg), household 79, lines 61–64, especially relationship and columns 17–19. [Adult entries](../../sources/dakota/sailer-households-1900-1940.md#sixteenth-census-of-the-united-states).
@@ -131,6 +134,7 @@ Consulted 27 December 2026. The citations give the page or entry, links, and whi
 [^albert]: [“Albert Sailer Passes”](https://ndgenweb.com/mercer/Obituaries/SailerAlbert1934.htm), *Hazen Star*, November 1934, paragraphs 2–5, NDGenWeb transcription. Original issue not seen.
 [^paul]: [St. Paul’s Gemeinde Cemetery](https://ndgenweb.com/mercer/Cemeteries/StPaulsGemeinde.htm), Roxanne Salisbury submission, NDGenWeb 2010, Sailer entries Adam, Albert Jacob, Magdelina and Albert (1914–2000). Source labels include headstones, church and cemetery records. No individual images checked.
 [^bohrer]: [Mercer County Cemetery Index, Bl–Bo](https://ndgenweb.com/mercer/Cemeteries/CountyCemIndex_Bl-Bo.html), Bohrer, Herbert W. and Ida R. Compare the child Ida Eva (1899–1903). [*History of Mercer County*, pp. 62–63](https://digitalhorizonsonline.org/digital/api/collection/ndsl-books/id/16207/download#page=63), Fred Bohrer at the page break.
+[^lunch]: [“Sailer’s Lunch Room”](https://digitalhorizonsonline.org/digital/api/singleitem/image/pdf/ndsl-books/123841/default.png), C. B. Heinemeyer, [*Historical Data of Mercer County, North Dakota*](https://digitalhorizonsonline.org/digital/api/collection/ndsl-books/id/123879/download#page=26), *Hazen Star*, 1932, p. 24, below the abstract company. Compared the name columns in [1930 Beulah, ED 29-1, sheets 1A](https://archive.org/details/15thcensus1738unit/page/n292/mode/1up) through [10A](https://archive.org/details/15thcensus1738unit/page/n310/mode/1up), T626 roll 1738. Scans checked 28 December 2026.
 [^july]: [*Rand McNally Bankers Directory*, July 1910](https://fraser.stlouisfed.org/files/docs/publications/rmbd/rmbd_191007_06_newyork.pdf#page=82), p. 557, Mannhaven, assistant cashier. [Transcription](../../sources/dakota/adam-sailer-north-dakota-banks-1910.md#july-1910).
 [^west]: [*Hazen 1913–1988*, p. 180](https://digitalhorizonsonline.org/digital/api/singleitem/image/pdf/ndsl-books/156503/default.png), beginning of first column. Heinemeyer and Janssen, [*History of Mercer County*, 1960, p. 62](https://digitalhorizonsonline.org/digital/api/collection/ndsl-books/id/16207/download#page=63), John Bohrer Sr.
 [^access]: [GRHS obituary project](https://www.grhs.org/pages/Obituaries), terms and index links. The following references are to the 1 May 2024 files, searched across the alphabet including married surnames.
