@@ -16,7 +16,7 @@ In May 1902 Bruntsch helped organize the St. Peter Lutheran congregation of Forb
 
 On April 5, 1906, Bruntsch laid the cornerstone of St. Peter’s church. He and two other pastors dedicated the building on July 22.[^peter]
 
-In 1926 the couple traveled from Menno, South Dakota, to Tripp, where Antonia’s sister [Magdalena Sailer](magdalena-isaak-sailer-1869.md) and brother Daniel joined them for the funeral of their uncle John Isaak in Parkston.[^funeral]
+In 1926 the couple traveled from Menno, South Dakota, to Tripp, where Antonia’s sister [Magdalena Sailer](magdalena-isaak-sailer-1869.md) and brother Daniel joined them for the funeral of their uncle [John Isaak](johann-isaak-1842.md) in Parkston.[^funeral]
 
 ## New Leipzig and Fleak
 

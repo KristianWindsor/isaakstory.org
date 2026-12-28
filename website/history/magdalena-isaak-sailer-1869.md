@@ -12,7 +12,7 @@ Magdalena Isaak Sailer (1869–1940) found the handwritten [autobiography](gottl
 
 ## From Sofiental to Eureka
 
-Magdalena was born on February 9, 1869, in [Sofiental](sofiental-bessarabia.md), where Gottlieb and [Louise Schulz](louise-schulz-isaak-1838.md) farmed rented land. On April 13, 1878, she arrived in New York with her parents and eight brothers and sisters aboard the *Mosel*. The passenger list gives her name as Magdalene, as does the 1880 census of the family farm near present-day Parkston, South Dakota.[^birth][^ship][^farm]
+Magdalena was born on February 9, 1869, in [Sofiental](sofiental-bessarabia.md), where Gottlieb and [Louise Schulz](louise-schulz-isaak-1838.md) farmed rented land. On April 13, 1878, she arrived in New York with her parents and eight brothers and sisters aboard the [*Mosel*](mosel.md#isaak-passengers). The passenger list gives her name as Magdalene, as does the 1880 census of the family farm near present-day Parkston, South Dakota.[^birth][^ship][^farm]
 
 About 1890 she married [Adam Sailer](adam-sailer-1864.md), an immigrant from Crimea. Their eldest child, Albert, was born in Mercer County, North Dakota. In the fall of 1892 the Sailers followed Magdalena’s parents to [Eureka, South Dakota](eureka-south-dakota.md), where Adam joined her brother [David](david-isaak-1860.md) in the [hardware business](mewing-isaak-hardware.md).[^zero][^albert][^account][^shop]
 
