@@ -69,7 +69,7 @@ Her full baptismal name may have been something like Anna Elisabeth Louise. No r
 | 10 April 1799 | Birth, from page 93. The names are very faint and the numerals clearer. The age at death leads to the same day.[^book][^widow] |
 | 1814 | Confirmation, apparently 12 April. She had just turned fifteen. The Kulm settlers reached Bessarabia that autumn, so if she came with them she was confirmed in **Poland**.[^book][^origins] |
 | 4 February 1816 | Marriage, best reading of the year. She was sixteen and Karl nineteen. Flegel, as cited on WikiTree, places it at Tarutino, the parish seat. I have not seen a marriage entry.[^book][^flegel] |
-| 1820–1847 | Births of eleven to thirteen children. Martin was born when she was 48.[^births][^forties] |
+| 1820–1847 | Births of [thirteen known children](karl-isaak-1796.md#who-is-missing). Martin was born when she was 48.[^births][^forties] |
 | 25 August 1853 | Widowed at 54. Four sons were still under fifteen. Johann was eleven, Daniel eight, Martin just six, and August had turned fourteen that week.[^death][^births][^forties] |
 | 1858–59 | Reported in household 205 with Johann, Daniel and Martin. Her stated age of 57 is two or three years too low for a birth in April 1799. Karl’s stated age fits 1796.[^census-1859] |
 | After 1861 | Indexed on page 85 of the next Kulm family book, house 93, on the same page as Daniel. Gottfried and Karl have the next two pages, also at house 93. She seems to have stayed on the farm with Daniel, beside two married sons.[^wahl] |

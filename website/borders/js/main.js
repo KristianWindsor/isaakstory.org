@@ -174,7 +174,7 @@ const sign = home => {
     return c;
 };
 const key = [
-    [sign(true), 'Where the Isaak family probably lived that year'],
+    [sign(true), 'The Isaak family’s home region that year'],
     [sign(false), 'The family’s places in other years'],
     ...[['de', 'Prussia, then Germany'], ['dd', 'East Germany'], ['pl', 'Poland'], ['ru', 'Russia and the Soviet Union'], ['at', 'Austria'],
         ['tr', 'Ottoman Empire, then Turkey'], ['ro', 'Moldavia, Wallachia and Romania'], ['', 'Other countries']]

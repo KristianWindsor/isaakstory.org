@@ -25,7 +25,7 @@ David Isaak (1860–1917) ran a hardware store in [Eureka](eureka-south-dakota.m
 ```
 
 - **Opening:** Start with one `#` title. The first paragraph is also the preview, shown elsewhere as plain text, so it has to make sense alone. Use `##` for sections. An article with four or more gets a list of contents.
-- **Voice:** Write in a neutral, encyclopedic voice. Give family connections only the space they need to explain the subject. State established facts plainly. Attribute recollections, qualify inferences and explain significant disagreements briefly. A typical journey doesn't establish a particular family's route. Keep evidence comparisons and open leads in the dossier. Save imagined scenes and dialogue for the novel.
+- **Voice:** Write in a neutral, encyclopedic voice. Give family connections only the space they need to explain the subject. Follow the [site’s evidence standard](../AGENTS.md#project) in summaries, facts and captions too. Attribute recollections and explain significant disagreements briefly. A typical journey doesn't establish a particular family's route. Keep evidence comparisons and open leads in the dossier. Save imagined scenes and dialogue for the novel.
 - **Links:** Write paths relative to the file, so they work on GitHub too. Paths into `research/` open on GitHub. A link to an article that doesn't exist yet appears as ordinary text and starts working once that article is published. Each article lists the others that link to it.
 - **References:** Use footnotes as above, or cite `[1]` from a numbered list under `## References`. The site numbers them and links both ways.
 - **Sources:** Link each reference to the source itself, as close to the exact page as you can: the scan, newspaper page, record or online book. Write it as a plain citation, without explaining the research.
@@ -98,7 +98,7 @@ The filename is permanent. Keep it when a birth year is revised, and change `dat
 
 ## Check an article
 
-Check names, dates and claims against the sources. Use the same degree of certainty in related articles, especially about namesakes.
+Check names, dates and claims against the sources. Check that related articles, tree entries and map labels agree, especially about namesakes.
 
 Run `php scripts/check-articles.php`. It reports broken links and citations, missing pictures, alt text or captions, and unknown or shared records. It checks the links in the texts and galleries above too. It also notes references that link only to our copy of a source that's online, or only to a dossier. It doesn't contact other websites. A file that isn't a complete article, for example one without a title or with an unknown key, never appears on the site. The check explains why.
 

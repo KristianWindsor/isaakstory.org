@@ -4,7 +4,7 @@ dates: c. 1751–1835
 aliases: Andreas Isaac; Андрис Исаак
 novel: the-year-of-the-locust; frozen-ghosts; the-tsars-manifesto; kolonne; the-capping
 facts:
-  Born: c. 1751 · Probably Berlin, Prussia
+  Born: c. 1751 · Brandenburg, Prussia
   Died: September 20, 1835 · Kulm, Bessarabia
   Occupation: Colonist
   Other names: Andreas Isaac, Андрис Исаак
@@ -15,7 +15,7 @@ Andreas Isaak (c. 1751–1835) was a German colonist who died in Kulm, Bessarabi
 
 ## Life
 
-Andreas was probably born in Berlin around 1751.[^death] Karl Stumpp’s register of emigrants lists an Andreas Isaak from Lublin in Poland who moved to Kulm in 1815.[^stumpp] A list of Kulm’s first settlers places the Isaaks among the families from the area of [Pabianice](pabianice.md), near Łódź, more than 200 kilometers west of Lublin.[^treichel] Many German families around Pabianice were tenant farmers on land they had cleared from forest.[^wozniak]
+Andreas was born around 1751 in Brandenburg.[^younger] His birthplace in the Kulm death register appears to read Berlin.[^death] Karl Stumpp’s register of emigrants lists an Andreas Isaak from Lublin in Poland who moved to Kulm in 1815.[^stumpp] A list of Kulm’s first settlers places the Isaaks among the families from the area of [Pabianice](pabianice.md), near Łódź, more than 200 kilometers west of Lublin.[^treichel] Many German families around Pabianice were tenant farmers on land they had cleared from forest.[^wozniak]
 
 Tsar Alexander I invited the Germans of Poland to Bessarabia in 1813. If the man from Lublin was the Andreas who died in [Kulm](kulm-bessarabia.md), he was about 64 at the [founding of the colony](founding-of-kulm-1815.md).[^stumpp] The colonists arrived with their belongings in ox-drawn and horse-drawn wagons and handcarts, and their first houses were sod or thatched huts.[^homeland]
 

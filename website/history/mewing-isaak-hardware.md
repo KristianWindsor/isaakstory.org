@@ -44,7 +44,7 @@ Fire insurance maps show how the corner changed.
 | 1913 | General store, with a new west half | An empty lot |
 | 1921 | Variety store | An empty lot |
 
-The grain warehouse was probably Solomon’s. A plan of the early town puts “S. Isaak and Sprecher Grain House” next to the hardware store.[^plan] In 1913 David built a one-story addition where the implement platform had been, which doubled the width of the shop.[^maps][^history]
+A plan of the early town labels the warehouse beside the hardware store “S. Isaak and Sprecher Grain House.”[^plan] In 1913 David built a one-story addition where the implement platform had been, which doubled the width of the shop.[^maps][^history]
 
 ## The photographs
 

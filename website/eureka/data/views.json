@@ -15,7 +15,7 @@
       "title": "Inside the hardware store", "date": "Undated photograph", "match": "Room inferred",
       "src": "/eureka/archive/p26-hardware-interior.jpg", "size": [999, 793], "credit": "Eureka Pioneer Museum · 328", "source": "eureka-views",
       "alt": "A long counter at left, many small drawers, hanging lamps and chairs stacked among the goods at right.",
-      "text": "A blue arrow marks the man in the pale suit as [Mewing](/history/charles-mewing). “[David Isaak](/family-tree/#person/c207)” is written below the man behind the counter. Imagine standing just inside the front door, looking toward the alley. The drawers, glass counter, chair, suspended lamps and the group in the aisle come from this photograph. The aisle widths, spacing and camera position are estimates.",
+      "text": "[David Isaak](/family-tree/#person/c207) stands behind the counter at the far left. A blue arrow marks [Mewing](/history/charles-mewing), the man in the pale suit. Imagine standing just inside the front door, looking toward the alley. The drawers, glass counter, chair, suspended lamps and the group in the aisle come from this photograph. The aisle widths, spacing and camera position are estimates.",
       "position": [-45.45, -57.6, 6.73], "bearing": 0, "pitch": 0, "fov": 74, "shift": 0.47,
       "print": [0.102, 0.174, 0.802, 0.6], "inside": true, "stand": 1.27, "stand_on": "main-310"
     },
@@ -24,7 +24,7 @@
       "title": "Wagons at the wheat market", "date": "1892", "match": "Probable railway yard",
       "src": "/img/photos/1892-eureka-wheat-market.jpg", "size": [6523, 4136], "credit": "Eureka Pioneer Museum · 768", "source": "photo-market",
       "alt": "An elevated view over wagons and grain sacks toward a large building under scaffolding.",
-      "text": "Look at the timbers under the granary, left of center. The next year’s map marks a granary on posts behind Market Street. The view, with City Hall under scaffolding, fits best from the roof of Jno. Ell & Co.’s elevator, but no record confirms it. The planks up there are imagined. The nearer wagons and people follow the photograph. The crowd beyond is approximate.",
+      "text": "Look at the timbers under the granary, left of center. The next year’s map marks a granary on posts behind Market Street. The view lines up best from the roof of Jno. Ell & Co.’s elevator. The planks up there are imagined. The nearer wagons and people follow the photograph. The crowd beyond is approximate.",
       "position": [720.8, 458.8, 53.68], "bearing": 322.89, "pitch": -13.33, "roll": -4.73, "fov": 30.14, "center": 0.501, "shift": 0.523, "elevated": true, "stand": 48.49, "boards": 344.3, "stand_on": "f6-elevator-1", "overlook": { "from": [-55, 78, 24], "toward": [133, -76], "narrow": { "from": [-104, 100, 40], "toward": [133, -75] } },
       "print": [0.038, 0.014, 0.919, 0.958]
     },
@@ -89,7 +89,7 @@
       "title": "The church behind Zion", "date": "Probably before 1904", "match": "Camera matched to the map",
       "src": "/eureka/archive/p199-reformed-church.jpg", "size": [841, 603], "credit": "Eureka 1887–1937 · p. 199", "source": "jubilee-book",
       "alt": "A small wooden church with a square belfry. Another steeple and a water tower stand behind it.",
-      "text": "Look past this church for the back of Zion and the town water tower. The 1904 map shows a small building behind Zion. It isn’t here yet, so the photograph is probably older. The Reformed congregation bought this church from the Presbyterians in 1913.",
+      "text": "Look past this church for the back of Zion and the town water tower. The small building behind Zion on the 1904 map is missing from the photograph. The Reformed congregation bought this church from the Presbyterians in 1913.",
       "position": [-740.8, 487.4, 4.53], "bearing": 18.12, "pitch": 4.05, "roll": 0.36, "fov": 17.25, "center": 0.5, "shift": 0.5
     },
     {

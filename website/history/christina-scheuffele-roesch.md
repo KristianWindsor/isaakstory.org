@@ -7,7 +7,7 @@ facts:
 ---
 # Christina Scheuffele Roesch
 
-Christina Scheuffele Roesch had children in the German colonies of Bergdorf and [Glückstal](glueckstal.md) in the Russian Empire. Two of her children, a daughter from her first marriage and a son from her second, appear to have raised families in neighboring South Dakota counties.[^first][^second][^dakota]
+Christina Scheuffele Roesch had children in the German colonies of Bergdorf and [Glückstal](glueckstal.md) in the Russian Empire. Her daughter Christina from her first marriage and her son Friedrich from her second raised families in neighboring South Dakota counties.[^first][^second][^dakota]
 
 ## The Herrmann children
 
@@ -23,7 +23,7 @@ Friederika was born in October 1864, [Friedrich](friedrich-roesch-1867.md) in Oc
 
 ## The families in South Dakota
 
-The younger Christina was probably the Christina Herrmann who had two children with Heinrich Gross in Glückstal in the 1880s. The family came to South Dakota in 1889. In McPherson County the children’s birth records give their parents’ names as Heinrich Grosz and Christina Hermann.[^dakota][^births]
+The younger Christina and her husband Heinrich Gross had two children in Glückstal in the 1880s. The family came to South Dakota in 1889. In McPherson County the children’s birth records give their parents’ names as Heinrich Grosz and Christina Hermann.[^dakota][^births]
 
 When Friedrich’s family came to America nine years later, their first hosts were relatives named Gross. His grandson Melvin remembered hearing that the family had spent their first night in South Dakota with them at Hillsview.[^arrival]
 
