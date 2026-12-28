@@ -1,58 +1,59 @@
 ---
 tree: c319
+novel: give-us-this-day; a-wolf-in-the-hollow
 aliases: August Isaack
 facts:
-  Spouse: Christine Ziegler
+  Spouse: "[Christine Ziegler](/family-tree/#person/c319s)"
   Children: 11
   Occupation: Farmer and teacher
 ---
 # August Isaak Sr.
 
-August Isaak Sr. (1833–1927) was a Black Sea German farmer and Lutheran teacher who settled southwest of Parkston in Dakota Territory. He and his wife, Christine Ziegler, took their family from Bessarabia to the Caucasus and then to the northern Great Plains. Their youngest son, William, took over the farm where they celebrated their seventieth wedding anniversary.[^chart][^farm][^anniversary]
+August Isaak Sr. (1833–1927) was a Black Sea German farmer and Lutheran teacher. He and his wife, Christine Ziegler, had eleven children. The family moved from Bessarabia to the Caucasus and then to Dakota Territory. Southwest of Parkston, South Dakota, August and his three eldest sons took up adjoining farms that met at a single corner.[^chart][^farm][^death]
 
-## Two families named Isaak
+## Early life in Bessarabia
 
-August was born at Tarutino in Bessarabia on February 14, 1833, by the Julian calendar, February 26 by the Gregorian. He was baptized the next day. His parents, Johann Isaak and Louisa Mueller, were living at Dennewitz by the time his sister Justine was born in 1835.[^birth][^calendar]
+August was born in Tarutino on February 14, 1833, by the Julian calendar then in use in the Russian Empire. He was baptized the next day. His birthday fell on February 26 by the Gregorian calendar. By 1835 his parents, Johann Isaak and Louisa Mueller, had moved to Dennewitz.[^birth][^calendar]
 
-[Richard A. Isaak](richard-isaak-1894.md), August’s grandson, drew Johann and [Karl Isaak](karl-isaak-1796.md) as brothers in his family tree. That would make August and Karl’s son [Gottlieb](gottlieb-isaak-1834.md) first cousins. No record from their fathers’ lifetimes has yet established that link.[^kin]
-
-Gottlieb did have a brother named August. He was born at [Kulm](kulm-bessarabia.md) in 1839. The same three godparents stood for both boys. In 1880 the younger August and his wife Louisa lived next door to Gottlieb. August Sr. and Christine farmed about twelve miles farther west.[^kulm][^census][^farm]
+Family tradition identifies August and [Gottlieb Isaak](gottlieb-isaak-1834.md) of [Kulm](kulm-bessarabia.md) as first cousins. August’s grandson [Richard A. Isaak](richard-isaak-1894.md) drew their fathers, Johann and [Karl](karl-isaak-1796.md), as brothers on his family tree. Whether the two men were brothers remains uncertain.[^kin]
 
 ## Marriage and migration
 
-On October 13, 1855, August married Christine Ziegler in the Lutheran parish of Alt Elft. He was 22 and she was 21. Christine, the daughter of Adam Ziegler and Katharina Tramnitsky, had been born in Beresina on March 12, 1834.[^marriage]
+On October 13, 1855, August married Christine Ziegler in the Lutheran parish of Alt Elft. He was 22 and she was 21. Christine, the daughter of Adam Ziegler and Katharina Tramnitsky, was born in Beresina on March 12, 1834.[^marriage]
 
 The first eight children were born in Dennewitz between 1856 and 1868. The couple lost an infant son, August, in January 1862. Their daughter Dorothea died in March 1866 at seventeen months. They named two daughters Christina, one in 1862 and one in 1866. The younger one grew up to marry Henry Bertsch.[^early][^later][^loss][^chart]
 
-In 1868 the family moved east. Richard wrote that his grandfather helped survey new villages at Michaelsfeld. The name probably refers to the Lutheran settlement founded that year on the Dzhiga River in the Kuban region, north of Anapa. Its first settlers came from Bessarabia and Taurida. The Isaaks’ second son named August was born in the Caucasus in 1870.[^chart][^kuban]
+In 1868 the family moved to Michaelsfeld in the Caucasus. Richard wrote that his grandfather helped survey new villages there. The settlement was probably the Lutheran colony founded that year on the Dzhiga River north of Anapa, in the Kuban region. Its first settlers came from Bessarabia and Taurida. In 1870 the Isaaks had another son there, [August Jr.](august-isaak-1870.md).[^chart][^kuban]
 
-The family came to America in 1878 according to [August Jr.](august-isaak-1870.md), or in 1879 according to his father’s obituary. The older boys were already taking up land of their own when the census taker called on June 15, 1880. He found John, Christian and Frederick boarding with their parents and described all three as homesteaders.[^son][^death][^census]
+August Jr. remembered coming to America with his parents in 1878. His father’s obituary puts the family’s arrival in Hutchinson County a year later, on May 3, 1879.[^son][^death]
 
 ## The Parkston farm
 
-Four quarter sections held by the Isaaks met at a single corner. John held the land north of his father’s and Christian the land to the east. Frederick’s was diagonally opposite his father’s. August received title to his 160-acre homestead in 1888 and another 160 acres under the timber culture law in 1890.[^farm]
+By June 1880 August and Christine were farming southwest of what became Parkston. Their three eldest sons, John, Christian and Frederick, still boarded with them. Farther east, in Milltown Township, Gottlieb’s younger brother [August Isaak](/family-tree/#person/c133), born in Kulm in 1839, farmed with his wife Louisa.[^census][^kulm][^farm]
 
-August taught his children at home in German. He served as trustee and at times as teacher for the Lutheran congregation organized in the settlement in 1886. The *Parkston Advance* remembered him for his knowledge of the Bible and his ability to keep reading into his nineties.[^son][^death]
+John’s quarter section lay directly north of his father’s, Christian’s to the east and Frederick’s diagonally opposite. Together the four farms covered 640 acres. August received title to his 160-acre homestead in 1888 and another 160 acres under the timber culture law in 1890.[^farm]
 
-On Sunday afternoon, October 25, 1925, three generations of descendants surprised August and Christine at William’s farm. Pastor J. Lambertus spoke, Leonora Sprecher and Aden Isaak sang a duet, and William and Marie served supper to the family and their neighbors.[^anniversary][^william]
+August taught his children at home in German. He was one of the first members of the Lutheran congregation organized in the settlement in 1886 and served as a trustee and a teacher in the parish school. The *Parkston Advance* remembered him for his knowledge of the Bible and his ability to keep reading into his nineties.[^son][^death]
+
+The youngest son, William, took over the farm. On Sunday afternoon, October 25, 1925, the children, grandchildren and great-grandchildren surprised August and Christine there on their seventieth wedding anniversary. Pastor J. Lambertus spoke, Leonora Sprecher and Aden Isaak sang a duet, and William and Marie served supper to the family and their neighbors.[^anniversary][^william][^chart]
 
 Christine died at William’s home on September 17, 1926. August died there on December 28, 1927. Both were buried at the Eigenfeld Lutheran cemetery.[^christine][^death]
 
 ## Children and descendants
 
-Eight children were still at home in 1880. Gottlieb, then seven, died in 1888. Seven children raised families of their own.[^census][^family][^chart]
+Eight of the eleven children were living with their parents in 1880. [Gottlieb](/family-tree/#person/gottlieb1872), then seven, died in 1888. The other seven raised families of their own.[^census][^family][^chart]
 
 | Child | Family and later home |
 |---|---|
-| John (1856–1938) | Married Elizabeth Mueller and settled near Hazen, North Dakota. He died at Arthur.[^john] |
-| Christian (1858–1911) | Married Katherina Weisz and moved to Golden Valley, North Dakota. Their son Gottlieb served in both houses of the North Dakota legislature.[^christian] |
-| Frederick (1859–1929) | Married Magdalina Hildebrand. After farming in North Dakota he returned to Parkston and worked in the lumber trade.[^fred] |
-| Christina (1866–1954) | Married Henry Bertsch and lived in Kaylor and Scotland, South Dakota.[^chart][^william] |
-| Katharina (1868–1956) | Married David Hildebrand and moved to Texas, first to McAllen and later to San Antonio.[^chart][^family] |
+| [John](/family-tree/#person/c336) (1856–1938) | Married Elizabeth Mueller and settled near Hazen, North Dakota. He died at Arthur.[^john] |
+| [Christian](/family-tree/#person/c371) (1858–1911) | Married Katharina Weisz and moved to Golden Valley, North Dakota. Their son [Gottlieb](/family-tree/#person/c410) served in both houses of the North Dakota legislature.[^christian] |
+| [Frederick](/family-tree/#person/c423) (1859–1929) | Married Magdalina Hildebrand. After farming in North Dakota he returned to Parkston and worked in the lumber trade.[^chart][^fred] |
+| [Christina](/family-tree/#person/c439) (1866–1954) | Married Henry Bertsch and lived in Kaylor and Scotland, South Dakota.[^chart][^william] |
+| [Katharina](/family-tree/#person/c453) (1868–1956) | Married David Hildebrand and moved to Texas, first to McAllen and later to San Antonio.[^chart][^family] |
 | [August Jr.](august-isaak-1870.md) (1870–1933) | Married Katharina Breitling and took up land in Mercer County, North Dakota. They had fourteen children.[^son][^junior] |
-| William (1876–1949) | Married Marie Hildebrand. They had thirteen children. He served on the school board and in the South Dakota House.[^william] |
+| [William](/family-tree/#person/c910) (1876–1949) | Married Marie Hildebrand. They had thirteen children. He served on the school board and in the South Dakota House.[^william] |
 
-The *Advance* counted six children, 65 grandchildren, 103 great-grandchildren and two great-great-grandchildren living at August’s death. Those figures total 176. Richard’s family tree gives 159.[^death][^chart]
+At August’s death the *Parkston Advance* counted 176 surviving descendants, including six children, 65 grandchildren, 103 great-grandchildren and two great-great-grandchildren. Richard’s later family tree gives a total of 159.[^death][^chart]
 
 ## References
 

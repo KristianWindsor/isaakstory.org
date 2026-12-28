@@ -2,7 +2,7 @@
 tree: c475
 aliases: August Isaac of Expansion; Aug. Isaak of Mannhaven
 facts:
-  Spouse: Katharina Breitling
+  Spouse: "[Katharina Breitling](/family-tree/#person/c475s)"
   Children: 14
   Office: North Dakota House of Representatives, District 48
 ---
@@ -12,35 +12,37 @@ August Isaak Jr. (1870–1933) was a farmer, grain buyer and North Dakota legisl
 
 ## Childhood and marriage
 
-August was born on November 2, 1870, probably at Michaelsfeld in the Kuban region of the Russian Empire. His parents, [August Isaak Sr.](august-isaak-1833.md) and Christine Ziegler, had moved there from Bessarabia two years earlier. As a boy he crossed the Atlantic with them and grew up on their homestead southwest of Parkston in Dakota Territory.[^manual][^cemetery][^chart][^census]
+August was born on November 2, 1870, at Michaelsfeld in the Caucasus. His parents, [August Isaak Sr.](august-isaak-1833.md#marriage-and-migration) and Christine Ziegler, had moved there from Bessarabia two years earlier. As a boy he crossed the Atlantic with them and grew up on their homestead southwest of Parkston in Dakota Territory.[^manual][^cemetery][^chart][^census]
 
-August remembered going to a public school where the teacher knew no English. His father taught the children in German. August learned English largely on his own. In 1926, when he wrote an account of his early years, he took care to tell readers that the handwriting was his own.[^story]
+August recalled that his public school teacher knew no English. His father taught the children in German, and August learned English largely on his own. “I am writing this in my own hand,” he told readers of his 1926 autobiography.[^story]
 
-On April 30, 1892, he married Katharina Breitling at Parkston. She was born on November 5, 1871, the daughter of Philip Breitling and Karoline Strobel. Before coming to America she worked in her uncle’s fields, cutting grain with a scythe while two men followed to bind the sheaves.[^notice][^anna]
+On April 30, 1892, August married Katharina Breitling at Parkston. Born in Bessarabia on November 5, 1871, she was the daughter of Philip Breitling and Karoline Strobel. Katharina told her children how she had cut grain with a scythe in her uncle’s fields while two men followed to bind the sheaves.[^notice][^anna][^birthplace]
 
 ## The road to Mercer County
 
 In the summer of 1894 the crop failed around Parkston. August and a neighbor, John Hildebrand, set out on July 25 to look for land. They passed through Aberdeen and [Eureka](eureka-south-dakota.md) and crossed the Missouri at Bismarck on a ferry big enough for the wagons and teams.[^story]
 
-At Stanton they tried to buy bread. The only man they met could sell them flour, so August baked biscuits to go with the prairie chicken he cooked. Across the Knife River they found fruit growing wild. They helped William Priebe harvest and stack his grain, and he helped August find a homestead. August left his team and wagon behind and took the train home from New Salem.[^story]
+At Stanton the two men tried to buy bread. August remembered that all they could get was flour, so he baked biscuits to go with the prairie chicken he cooked. Across the Knife River they found fruit growing wild. They helped William Priebe harvest and stack his grain, and he helped August find a homestead. August left his team and wagon behind and took the train home from New Salem.[^story]
 
-Katharina and August set out on September 21 with their sons David and [Richard](richard-isaak-1894.md), who was less than three weeks old. August had fitted a second wagon with a body eight feet wide and sixteen feet long. Four pigs and a dozen chickens rode under the hayrack at the back. August’s brother William and Gottfried Panko went along. The cattle set the pace. When the family stopped by water in the afternoon, Katharina washed diapers and spread them on bushes to dry.[^story][^anna][^birth]
+Katharina and August set out on September 21 with their sons [David](/family-tree/#person/c493) and [Richard](richard-isaak-1894.md), who was less than three weeks old. August fitted a second wagon with a body eight feet wide and sixteen feet long. Four pigs and a dozen chickens rode under the hayrack at the back. August’s brother [William](/family-tree/#person/c910) and Gottfried Panko went along. Their herd of about twenty cattle slowed the journey. The couple’s daughter [Anna](/family-tree/#person/c848) later described the afternoon stops by water, where Katharina washed diapers and spread them on bushes to dry.[^story][^anna][^birth]
 
 The trip took about four weeks. After a stay with George Kuch and a winter at the former Christ Oster place, August built a sod house in the spring of 1895 with help from Jas. Unterseher and John Krukenberg. He completed the homestead requirements in 1900. The federal patent, issued in October 1902, covered 158.28 acres in section 30 northwest of Hazen.[^story][^patent]
 
 ## Farms and river towns
 
-Better schooling for the children drew the Isaaks to Mannhaven in 1900. August bought grain for I. P. Baker, built a ferry and owned a share of a sawmill with Adam Sailer. Later he farmed near the Missouri. A 1918 atlas shows his name on two adjoining 320-acre tracts in sections 20 and 29, just south of a bend in the river.[^story][^notice][^atlas]
+In the fall of 1900 the Isaaks moved to Mannhaven for better schooling for their children. August bought grain for I. P. Baker, built a ferry and owned a share of a sawmill with Adam Sailer. His later farm included two adjoining 320-acre tracts just south of a bend in the Missouri.[^story][^notice][^atlas]
 
-At Expansion, a town the farmers helped build, August worked on a boat for which they hauled lumber from New Salem. Some pieces were seventy feet long. He and a hired man hitched eight horses to one load they reckoned weighed 9,000 pounds. The venture failed. Another enterprise that came to little was a projected railroad along the Missouri. August sold thirty acres to the Northern Pacific for the right of way, but the company never built the line there.[^story]
+August and his fellow farmers built the river town of Expansion. For a boat they built there, they hauled lumber from New Salem, much of it in seventy-foot lengths. August recalled that he and a hired man hitched eight horses to a load they estimated at 9,000 pounds. He blamed the failure of the town on its managers.[^story]
 
-In 1922 the family moved to Krem. There August and Richard sold Star automobiles and Case farm machinery and employed two mechanics.[^anna][^richard]
+The Northern Pacific bought thirty acres from August for a right of way along the Missouri at $13 an acre. The railroad never built the line there.[^story]
+
+August helped build the mill at Krem. In 1922 the family moved there, and he went into business with [Richard](richard-isaak-1894.md#from-parkston-to-bismarck) selling cars and farm machinery.[^story][^anna][^richard]
 
 ## Public office
 
 August served four years as a Mercer County commissioner. He was elected to the state House as a Republican and represented Mercer, Oliver and Dunn counties. He served on committees dealing with agriculture, mining, game and fish, and public health.[^manual][^house][^work]
 
-In February 1915 he presented a petition from 48 people asking the legislature to let school boards offer a modern language in the public schools. Four days later he voted against shelving the proposal. The motion to put it aside carried by 59 votes to 37.[^vote]
+On February 11, 1915, August presented a petition from 48 people asking the legislature to let school boards offer a modern language in the public schools. Four days later he was one of 37 representatives who voted against postponing the bill indefinitely. The motion carried with 59 votes.[^vote]
 
 Two years later August and three other representatives introduced a similar bill. A competing bill would have made English the only language taught in public schools through eighth grade. After a split on the education committee, the House committee of the whole recommended shelving both bills.[^bill]
 
@@ -48,13 +50,13 @@ Two years later August and three other representatives introduced a similar bill
 
 August and Katharina had fourteen children. Emma, Benjamin, Reinhold and Lorentina died young. The ten who grew up were David, Richard, Elizabeth, Arthur, Fred, a second Emma, Herbert, Anna, Esther and Hilda. In 1926 August wrote that all ten lived in the same neighborhood and belonged to the same church.[^anna][^cemetery][^story]
 
-On December 5, 1915, David married Rose Guenthner and Elizabeth married Rose’s brother Reinhold in a double wedding at Mannhaven. David and Rose kept a dairy herd and raised eleven children. David taught his children to play instruments and formed a family band. Anna remembered music at her parents’ house, too. Katharina sang and August accompanied her on the organ or accordion.[^double][^david][^anna]
+On December 5, 1915, David married Rose Guenthner and [Elizabeth](/family-tree/#person/c631) married Rose’s brother Reinhold in a double wedding at Mannhaven. David and Rose kept a dairy herd and raised eleven children. David taught his children to play instruments and formed a family band. Anna remembered music at her parents’ house, too. Katharina sang and August accompanied her on the organ or accordion.[^double][^david][^anna]
 
 August died in Compton, California, on March 6, 1933. His youngest daughter Hilda had been attending school in California. Back in South Dakota, his brother William left Parkston for the funeral in North Dakota.[^chart][^cemetery][^hilda][^funeral]
 
-In the summer of 1950 Katharina gathered with her ten children and their families at Trinity Lutheran Church in Mercer County for the first August Isaak reunion. When she died in Hazen on April 28, 1953, her funeral was held on the anniversary of her confirmation, sixty-eight years earlier. She and August are buried in Luther Gemeinde Cemetery, in the same section of land where the 1918 atlas shows two tracts in August’s name and a church.[^anna][^notice][^cemetery][^atlas]
+In the summer of 1950 Katharina gathered with her ten children and their families at Trinity Lutheran Church in Mercer County for the first August Isaak reunion. She died in Hazen on April 28, 1953. Her funeral on May 4 fell on the sixty-eighth anniversary of her confirmation. She and August are buried in Luther Gemeinde Cemetery, in the same section of land where August held two tracts in 1918.[^anna][^notice][^cemetery][^atlas]
 
-Katharina left ten children, 59 grandchildren and 54 great-grandchildren. The family continued to meet long after some of its farms had disappeared. Hilda recalled losing the land she and Eldor Bohrer farmed to the Garrison Dam project. They moved to a dairy farm at Valley City, only to have Interstate 94 run through their yard.[^notice][^hilda][^reunion]
+Katharina left ten children, 59 grandchildren and 54 great-grandchildren. Descendants continued to gather for reunions after some of the family farms had disappeared. [Hilda](/family-tree/#person/c890) recalled losing the land she and Eldor Bohrer farmed to the Garrison Dam project. They moved to a dairy farm at Valley City, where construction of Interstate 94 displaced them a second time.[^notice][^hilda][^reunion]
 
 ## References
 
@@ -65,6 +67,7 @@ Katharina left ten children, 59 grandchildren and 54 great-grandchildren. The fa
 [^cemetery]: [Mercer County Cemetery Index](https://ndgenweb.com/mercer/Cemeteries/CountyCemIndex_I_J.html), Luther Gemeinde, August Jr., Katharina, Emma, Benjamin W., Reinhold L. and Lorentina Wilhelmine.
 [^chart]: Richard A. Isaak, [*Isaak Familytree*, August Jr. and Katharina Breitling](../../research/sources/dakota/isaak-family-tree-1952.md#august-jr-and-katharina-breitling), March 8, 1952. V. Diesendorf, [*Die Deutschen Russlands*](https://www.soldat.ru/files/f/ortslexikon.pdf#page=293), “Михаэльсфельд”. · [Research notes](../../research/dossiers/people/august-isaak-1833.md#from-tarutino-to-the-kuban)
 [^census]: 1880 census, Dakota Territory, [Armstrong County, district 93, p. 27](https://archive.org/details/10thcensus0112unit/page/n763/mode/1up), lines 25–34. · [Transcription](../../research/sources/dakota/1880-census-armstrong-county-ed-93.md#page-no-27)
+[^birthplace]: [August and Katharina Isaak](https://ndgenweb.com/mercer/Isaak/AugustIsaakHistoryMercerCounty.html), Mercer County NDGenWeb, and [Beresina births](https://www.blackseagr.org/pdfs/st-petes/beresina-births-187x.pdf#page=4), 1871, no. 72. · [Research notes](../../research/dossiers/people/august-isaak-1870.md#identifying-the-couple)
 [^notice]: [“Mrs. Katharina Isaak Died Here Tuesday” and funeral report](https://ndgenweb.com/mercer/Obituaries/IsaakKatharina.htm), Hazen, 1953, Mercer County NDGenWeb. · [Research notes](../../research/dossiers/people/august-isaak-1870.md#the-grandchildren-in-1953)
 [^anna]: Anna Huber, [“A Tribute to My Mother”](https://ndgenweb.com/mercer/Isaak/AugustIsaakHistoryMercerCounty.html), 1989, with the family list and 1950 reunion photographs, Mercer County NDGenWeb.
 [^birth]: [Hutchinson County births](https://genealogytrails.com/sdak/hutchinson/birthsIK.html), Richard A. Isaak, September 2, 1894, Genealogy Trails.
