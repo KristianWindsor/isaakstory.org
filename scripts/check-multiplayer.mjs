@@ -83,7 +83,7 @@ await withScripts(async load => {
     to.answers = false;
     from.open();
     to.open();
-    return { a, b, hold: 0, deliver() { while (mail[0]?.at <= clock && clock >= this.hold) to.hear(mail.shift().news); } };
+    return { a, b, hold: 0, deliver(most = Infinity) { while (most-- && mail[0]?.at <= clock && clock >= this.hold) to.hear(mail.shift().news); } };
   }
   // The same course for a car and a horse, over a good and a bad network
   let seed = 1;
@@ -145,6 +145,30 @@ await withScripts(async load => {
   check(seen.slice(290, 480).every((v, i) => v >= was[290 + i - 15] - .01), 'Set off without a further delay');
   check(steps.slice(530, 560).every(v => v < .1) && steps.slice(290).every(v => v > -.1 && v < 56 * 4.2), 'Wait, and never go back or leap');
   check(was.at(-1) - seen.at(-1) < 30, 'Catch up within a few seconds: ' + (was.at(-1) - seen.at(-1)));
+
+  // The page freezes while it builds the town of another year, and again a little later. A slow phone draws only two
+  // frames a second. Reports pile up each time, and a frame may be drawn after the first of them. They don't make
+  // the ride late
+  const late = (net, draws) => {
+    const racer = drive(), was = [], ago = [];
+    pass(8, (now, i) => {
+      racer.motion.update(FRAME / 1000, { drive: 1, steer: 0 }, OPEN, 0);
+      net.a.update(FRAME / 1000, now, racer);
+      was.push(racer.motion.x);
+      if (!draws(i)) return;
+      net.deliver(net.drawn ? Infinity : 2); // the year and the first report
+      net.b.update(Math.min(.1, (now - (net.drawn ?? now - FRAME)) / 1000), now, ON_FOOT);
+      net.drawn = now;
+      const x = net.b.rides.get(7)?.motion.x;
+      if (x !== undefined) ago[i] = (i - was.findLastIndex(w => w <= x + .01)) * FRAME;
+    });
+    return ago;
+  };
+  const frozen = late(connect(() => 20), i => i >= 150 && (i < 300 || i >= 390));
+  check(Math.max(...frozen.slice(151, 300)) < 300, 'After a freeze the ride is late by ' + Math.max(...frozen.slice(151, 300)).toFixed(0) + ' ms');
+  check(Math.max(...frozen.slice(400)) < 700, 'After another one by ' + Math.max(...frozen.slice(400)).toFixed(0) + ' ms');
+  const slow = late(connect(() => 20), i => i % 30 === 0).filter(v => v !== undefined).slice(4);
+  check(Math.max(...slow) < 900, 'With two frames a second the ride is late by ' + Math.max(...slow).toFixed(0) + ' ms');
 
   // News of rides, and of other years
   const [others, far, life] = visit(), parts = () => life.moving.children.length;

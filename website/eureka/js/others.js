@@ -37,6 +37,7 @@ class Ride {
     this.trail = new Trail(life, life.survey.year === 1904);
     life.moving.add(this.model, this.trail);
     this.reports = [];
+    this.age = 0; // in seconds, as far as there was anything to see
   }
 
   hear(report, now) {
@@ -44,20 +45,23 @@ class Ride {
     const last = this.reports.at(-1), late = now - report[0];
     if (last?.[0] >= report[0]) return;
     if (last) report[3] = last[3] + angle(report[3] - last[3]);
-    // Reports don't all take equally long. Go by the slowest of late, within reason. How the
-    // two clocks differ doesn't matter, because it is much the same every time.
+    // Reports don't all take equally long. Go by the slowest of late, within reason. A new ride goes by the
+    // fastest, because old reports pile up while a page builds the town. How the two clocks differ doesn't
+    // matter, because it is much the same every time.
     this.best = Math.min(late, (this.best ?? late) + .1);
-    this.lag = clamp(late, (this.lag ?? late) - 3, this.best + 400);
-    this.time ??= now - this.lag - HAND;
+    this.lag = this.age < 1 ? this.best : Math.min(Math.max(late, this.lag - 3), this.best + 400);
     this.reports.push(report);
   }
 
   update(dt, now, still) {
     const m = this.motion, { speed, yaw } = m, list = this.reports, [latest, , , , rolling] = list.at(-1);
-    // Run a little faster or slower where the clock is off, so that the ride never jumps. Without
-    // news of a ride that moves, let it go on for a moment and then wait.
-    const behind = now - this.lag - HAND - this.time;
-    this.time += Math.abs(behind) > 3000 ? behind : dt * 1000 * clamp(1 + behind / 400, 0, 4);
+    // Let the rider's clock run a little faster or slower where it is off. Only a new ride may leap. Without news
+    // of a ride that moves, let it go on for a moment and then wait.
+    const goal = now - this.lag - HAND, step = now - (this.now ?? now), behind = goal - (this.time ??= goal) - step;
+    const leap = !this.age || this.age < 1 && behind > 300, ease = leap ? Infinity : dt;
+    this.now = now;
+    this.age += dt;
+    this.time += step + (leap ? behind : clamp(behind * Math.min(1, step / 400), -step, step * 3));
     if (rolling) this.time = Math.min(this.time, latest + CARRY);
     while (list[1]?.[0] <= this.time) list.shift();
     const [last, next] = list, passed = this.time - last[0];
@@ -67,9 +71,9 @@ class Ride {
       z -= Math.cos(heading) * pace * passed / 1000;
       if (passed >= CARRY) pace = 0;
     }
-    m.x = follow(m.x, x, 20, dt);
-    m.z = follow(m.z, z, 20, dt);
-    m.yaw = follow(m.yaw, heading, 20, dt);
+    m.x = follow(m.x, x, 20, ease);
+    m.z = follow(m.z, z, 20, ease);
+    m.yaw = follow(m.yaw, heading, 20, ease);
     m.speed = pace;
     m.steer = steer;
     m.wheelAngle = lock(Math.abs(pace)) * steer;
