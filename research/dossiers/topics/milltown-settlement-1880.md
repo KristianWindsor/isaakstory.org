@@ -28,7 +28,7 @@ Last researched 2026-12-28.
 
 In June 1880, **17 of the 51 households in T99N R59W came from families traced to named Bessarabian villages**. They held 109 of the township’s 290 people.[^census] Two were the Isaak brothers’ households, and a third was probably another Isaak from Mannsburg. Of the other 14, two are documented neighbors of the brothers in Bessarabia and six are probable ones. Six had crossed with Gottlieb Isaak on the *Mosel* that reached New York on 13 April 1878.[^mosel] Five did both. Two more households had a Russian-born head whose village isn’t established.
 
-**Most of the April *Mosel* party settled within twelve miles of Gottlieb.** Beyond the township, 13 more entries on the passenger list match 15 households in the next districts south, with the same wives and children about two years older. The closest were the Haag, Kern and Schlenker farms, two to four miles away. [Table](#the-april-mosel-party)
+**Most of the April *Mosel* party settled within about twelve miles of Gottlieb.** Beyond the township, 13 more entries on the passenger list match 15 households in the next districts south, with matching wives and children, usually two to four years older. The closest were the Haag, Kern and Schlenker farms, two to four miles away. [Table](#the-april-mosel-party)
 
 The biggest uncertainty is nearness. Kulm was large, and a parish entry names a village without saying where in it a family lived. Six of the eight matches still depend on one inferred link.
 
@@ -105,25 +105,25 @@ Johanna Togel, 21, a homesteader born in Russia, lived with the Bender family in
 
 ## The April Mosel party
 
-Seven of the township’s households came on this ship: Gottlieb Isaak’s and the six others in the table. The list has 19 more entries from the same party. Thirteen of them were found in the townships to the south and southwest, in 15 households.[^south] Wives and children were compared by name, order and age. The distance runs from the middle of Gottlieb’s homestead to the middle of the land matched to the household.
+Seven of the township’s households came on this ship: Gottlieb Isaak’s and the six others in the table. The list has 19 more entries from the same party. Thirteen of them were found in the townships to the south and southwest, in 15 households.[^south] Wives and children were compared by name, order and age. The distance runs from the middle of Gottlieb’s homestead to the middle of the land matched to the household. Several of those grants are from 1887 and 1888, so the family may not have been on that spot yet in 1880.
 
 | On the ship | In June 1880 | What agrees | Miles |
 |---|---|---|---:|
 | Christian Haag, 21 | ED 31, dwelling 122. Christian, 24, single | Name and age only, right after four dwellings of the party | 2.3 |
 | Johann Schlenker, 57, and Johann junior, 32 | ED 31, dwellings 120 and 118, “Slenker” | Both wives and the children, except the baby Theodor | 2.5–3.7, land under one name |
-| Andreas Schlenker, 34 | ED 31, dwelling 121 | Wife Anna and all four children | 3.1 |
+| Andreas Schlenker, 34 | ED 31, dwelling 121 | Wife Anna and all four children. She and one daughter are four years older, not two | 2.7 |
 | August Kern, 21, and Caroline | ED 31, dwelling 119, “[Rern?]” | Both names. The next farm to the Schlenkers was August Kern’s | 3.0 |
-| Georg Brost, 27 | ED 31, dwelling 52 | Wife Christine and two sons | 3.7 |
-| Elisabeth Brost, 47, a widow | ED 31, dwelling 53 | Jakob, Friedrich, August and Karl | No land matched |
+| Georg Brost, 27 | ED 31, dwelling 52 | Wife Christine and son Johann. The ship’s daughter Therese, 3, may be the census’s son “[Raiser?],” 6 | 3.7 |
+| Elisabeth Brost, 47, a widow | ED 31, dwelling 53 | Jakob, Friedrich, August and Karl | None in her name. Jakob’s later land is 3.4 and 4.4 miles off |
 | Friedrich Koth, 63, and Christine, 57 | ED 31, dwellings 55 and 57, “Kort”. Christine, 60, widowed, and son Gottlieb, 23 | Names, ages and two later homesteads under the name Koth | 4.9 and 6.0 |
 | Konrad Wölfle, 35 | ED 31, dwelling 102 | Wife Anna and three children | 5.7 |
-| Friedrich Bietz, 44 | ED 30, dwelling 176, “Pietz” | Wife Anna and five children | 7.2 |
+| Friedrich Bietz, 44 | ED 30, dwelling 176, “Pietz” | Wife Anna and five children, two to four years older. The baby Daniel is missing | 7.2 |
 | Martin Gross, 34 | ED 31, dwelling 127 | Wife Wilhelmine and three sons | 7.7 |
 | Karl Tiede, 57 | ED 31, dwelling 128 | Wife Karoline, Martin, Alwine and Johann | 7.5 or 7.8 |
-| Adam Weiß, 38 | ED 30, dwelling 136, “Wisz” | Wife Margaretha and seven children | 11.5 |
-| Wilhelm Breitkreuz, 22 | ED 30, dwelling 189, “Brietkutz” | Wife Justina | 12.0 |
+| Adam Weiß, 38 | ED 30, dwelling 136, “Wisz” | Wife Margaretha and seven children | 12.0 |
+| Wilhelm Breitkreuz, 22 | ED 30, dwelling 189, “Brietkutz” | Wife Justina. The census marks them married within the year, but the ship’s list of 1878 already calls her his wife | 12.0 |
 
-Six entries remain. Torke, Schelske and Kiehlbauch weren’t found in the county. Martin Balzer junior, 24 and widowed, in ED 31, dwelling 108, is three years too old for the passenger of 19. Two single men named Johann Koth, both 23, were counted in ED 29, dwelling 182, and ED 30, dwelling 185. A John, Elizabeth and William in ED 30, dwelling 163, were on land later granted to Johann and Wilhelm Pahlke, but at 34, 35 and 9 they don’t fit the passengers of 49, 47 and 17.
+Six entries remain. Torke, Schelske and Kiehlbauch weren’t found in the county. Martin Balzer junior, 24 and widowed, in ED 31, dwelling 108, is three years too old for the passenger of 19. Two men named Johann Koth, both 23, fit the passenger’s age. The one in ED 29, dwelling 182, had a wife Katherina and a daughter born in Dakota. The one in ED 30, dwelling 185, was single. A John, Elizabeth and William in ED 30, dwelling 163, written something like “Paltika,” were counted in the township where Johann and Wilhelm Pahlke later received land. At 34, 35 and 9 they don’t fit the passengers of 49, 47 and 17.
 
 Many of the party filed first papers in Hutchinson County within weeks of landing.[^papers] The Bessarabian side of the match differs from family to family:
 
@@ -150,22 +150,43 @@ Two Christoph Jankes received four patents. The 1989 county atlas marks which we
 
 ## The rest of the county
 
-The map covers all 24 townships of today’s county, T97–100N, R56–61W. In June 1880 the northern half was still enumerated as Armstrong County.[^north] It had **1,094 households**, and 667 of their heads were born in Russia. In several townships nearly everybody was, as in T100N R57W with 44 of 44 heads or T99N R57W with 71 of 74. T98N R58W, with 2 of 76, was a contrast right beside them. These townships weren’t researched one by one. “Russia” covers Mennonites, Hutterites and Black Sea and Volga Germans alike, so it says nothing about Bessarabia.
+The map covers all 24 townships of today’s county, T97–100N, R56–61W. In June 1880 the northern half was still enumerated as Armstrong County.[^north] It had **1,094 households**, and 667 of their heads were born in Russia. In T100N R57W all 44 heads were. T98N R58W, with 2 of 76, was a contrast not far away. These townships weren’t researched one by one. “Russia” covers Mennonites, Hutterites and Black Sea and Volga Germans alike, so it says nothing about Bessarabia.
 
-**Heads of households.** ED 93 was already transcribed. For ED 29–31 the heads and other grown men were read from the page images.[^south] Women and children there are unread, apart from the party above and the [Gross and Schultz pages](../../sources/dakota/1880-census-hutchinson-county-ed-30-gross-schultz.md).
+The unit isn’t the same everywhere. ED 93 was counted by family. For ED 29–31 only dwellings were counted, and some held several families. One in ED 30, dwelling 162, had eleven.
+
+**Heads of households.** ED 93 was already transcribed. For ED 29–31 the heads and the other grown men noted with them were read from the page images.[^south] Women and children there are unread, apart from the party above and the [Gross and Schultz pages](../../sources/dakota/1880-census-hutchinson-county-ed-30-gross-schultz.md).
+
+**Three Hutterite colonies.** Fifty-five of the families in ED 93 lived in two colonies that the enumerator entered as single dwellings. Dwelling 52 in T100N R59W is the “Elm Springs Russian Colony,” with Jacob “Whiff” (Wipf) as president, 22 families and 112 people. Dwelling 255 in T99N R57W is the “Wolf Creek Russian Mennonite Colony” under Darius Walter, with 33 families and 136 people.[^colonies] Their members bought land in their own names, and it lies together: sections 11–14 of T100N R59W for Elm Springs, and sections 29–32 of T99N R57W with sections 5 and 6 of T98N R57W and section 1 of T98N R58W for Wolf Creek. Most of those grants date from 1877 to 1882.
+
+A third is inferred. ED 30, dwelling 162, in T97N R60W holds eleven families, nos. 164–174, named Wipf, Waldner, Walter, Stahl and Johnson. The page doesn’t call them a colony. Seven grants of 1879 to 1884 to men of these names adjoin one another in sections 4–6 of T97N R60W and 31–33 of T98N R60W. A list of the Schmiedeleut colonies has one at Tripp, Hutchinson County, from 1878 to 1884, founded from Bon Homme.[^tripp] The dwelling counts as one household here.
+
+The map draws all three as colony land and gives no colony family a farm of its own. The colony’s mark is the average position of these grants. The buildings haven’t been located. A Hutterite timeline agrees on both leaders and puts Wolf Creek by the James River from 1875 and Elmspring in the county from 1877.[^hutterites]
 
 **Land.** The Bureau of Land Management’s index has 3,851 records of patents to people for land in these townships. After merging duplicate records they make 3,363 grants.[^patents] Each description was assembled from the Bureau’s survey units.
 
-**Matching.** A patent was matched to people counted in the same township, or failing that in a neighboring one. Given names had to be equivalents (Johann, John) and surnames had to sound alike. Names two or more households shared are marked as shared and never used to place anyone. A household’s farm in 1880 is the sole match to its head that was a homestead granted before 1890 or a purchase before 1885, preferring the same township and the earliest date. Five years on the land were required before a homestead was granted, unless the settler paid for it early.
+**Matching.** A patent was matched to people counted in the same township, or failing that in a neighboring one. Given names had to be equivalents (Johann, John) and surnames had to sound alike. A shared middle initial alone isn’t a match, and a different one makes it only possible. Names that two or more households shared are marked as shared and never used to place anyone.
+
+A household’s farm in 1880 is a grant whose name fits its head and nobody else’s. The same township comes first. Within it the order is:
+
+1. a homestead granted from June 1880 to June 1885, because five years on the land were required first
+2. an earlier homestead, or land bought by the end of 1882
+3. a homestead granted from July 1885 to 1889
+4. land bought in 1883 or 1884
+
+One household breaks the rule about the head’s name. John Kuhlmann, 21, in ED 93, dwelling 237, lived with his father Henry, 44. Henry’s homestead was granted in February 1885 and John’s in September 1888, so the map puts them on Henry’s.
 
 | Households outside Milltown Township | |
 |---|---:|
-| Placed on a likely farm | 717 |
-| of these, land in the next township | 70 |
-| Only doubtful, shared or later land | 189 |
-| No land matched | 137 |
+| Placed on a likely farm | 694 |
+| of these, land in the next township | 63 |
+| of these, only a later grant (3 or 4) | 319 |
+| In a colony | 56 |
+| Only doubtful, shared or later land | 172 |
+| No land matched | 121 |
 
-Of the 410 homesteads granted from June 1880 to June 1885, 358 match somebody counted in 1880, which supports the method. In 46 of those cases several households share the name. The other 52 went to people who weren’t found. They are drawn as early settlers without a household. The matches haven’t been checked one by one against the homestead case files, and two men of one name can’t always be told apart.
+The later grants are the weak point. Five years before 1887 is 1882, so they don’t show that a family was there in June 1880, and the map draws them lighter. In Milltown Township itself 31 of the 36 farms rest on such grants. Patents could follow the final proof by a year or more, and the [homestead dossier](isaak-homesteads-milltown-township.md#when-did-they-file-and-prove-up) discusses that gap for the Isaaks.
+
+Of the 410 homesteads granted from June 1880 to June 1885, 358 match somebody counted in 1880. In 47 of those cases the match is doubtful, usually because several households share the name. The other 52 went to people who weren’t found. They are drawn as early settlers without a household. This share isn’t an independent test, because 54 hard surnames in ED 29–31 were read with the help of the patents. The source file keeps the page’s spelling beside the patent’s. The matches haven’t been checked one by one against the homestead case files.
 
 **Johann Isaak (1842–1926)** is one of those 52. No head or grown man in the four districts fits him. His homestead in T97N R58W §18 was granted on 1 June 1882, which implies a claim by 1877. He is on the map with that explanation. See [his dossier](../people/johann-isaak-1842.md).
 
@@ -176,7 +197,7 @@ Of the 410 homesteads granted from June 1880 to June 1885, 358 match somebody co
 - [settlement.json](../../../website/dakota/data/settlement.json) holds the researched households, their grades, reasons and record references. [homes.json](../../../website/dakota/data/homes.json) has the other households of the county, and [land.json](../../../website/dakota/data/land.json) every grant with its record numbers. The [editing guide](../../../docs/dakota.md) explains the fields and the downloads.
 - Areas agree with the patents within 6 percent in Milltown Township, apart from two very small lots.
 - David and Gottlieb Isaak’s tracts use the coordinates in the [homestead dossier](isaak-homesteads-milltown-township.md#which-land-was-theirs).
-- Present-day street addresses are the county’s own address points of December 2026. They carry no names, and the map says nothing about who lives there now.
+- Present-day street addresses come from the county’s parcels and address points of December 2026. An address belongs to a piece of land if most of its parcel lies there, or if the parcel covers at least a fifth of the land. The points themselves stand at driveways, often across the road. By that rule 41863 278th St is on Gottlieb’s homestead, with 98 percent of its parcel. No names were kept, and the map says nothing about who lives there now.
 - Milltown is at the Census Bureau’s 2024 reference point, 43.424753° N, 97.810895° W.[^gazetteer] The ten houses are spread around it for legibility.
 - Rivers follow the modern USGS courses, and the townships have today’s names. The Bessarabian coast and rivers are Natural Earth’s.
 - Josephsdorf’s position, near Plachynda, is probable. Gazetteers date a Josefsdorf there to 1865, while the parish entries begin in 1861.
@@ -200,7 +221,7 @@ Of the 410 homesteads granted from June 1880 to June 1885, 358 match somebody co
 ## Search notes and open questions
 
 - Searched on 27 December 2026: the Drefs birth, marriage and death files for the Russian-born surnames in the township and the April party, with spelling variants. A second pass found the Mannsburg entries for John Isaack and Christoph Janke, which the first had missed. Others may remain.
-- Searched on 28 December 2026: every head of household and other grown man in ED 29–31 and all of ED 93 for the 19 party entries and for Johann Isaak. People living as servants or boarders under an unread name could still be missed.
+- Searched on 28 December 2026: the heads of household and other grown men noted in ED 29–31 and all of ED 93 for the 19 party entries and for Johann Isaak. People living as servants or boarders under an unread name could still be missed.
 - No Bessarabian record was matched to Balzer, Torke, Kern, Haag, Kiehlbauch, Pahlke or Breitkreuz. A Johann Koth born at Dennewitz on 31 August 1856 has the right age for the passenger of that name, but nothing else connects them.[^koth-johann]
 - The passenger lists of the Kroll, Henke, Klaus, Janke, Reimann, Stickel and Bremaer families haven’t been found. Ludwig Klaus had a daughter born at Mannsburg on 1 July 1878 and filed first papers on 14 February 1879. Andreas Reimann had a son born at Plotzk on 22 June 1878 and filed on 8 February 1879. Search arrivals between August 1878 and January 1879.
 - Most parish entries were read in indexes. Order the images for the entries that carry a match, starting with the 1835 and 1838 Leischner baptisms.
@@ -234,6 +255,9 @@ Of the 410 homesteads granted from June 1880 to June 1885, 358 match somebody co
 [^koth]: [Kulm births](../../sources/bessarabia/kulm-parish-records-1824-1885.md#births), Johann Isaak, 17 April 1842, film 1766535, item 2, p. 274. The page number 91 is from Drefs, births, 186x, film 1884094, item 2, p. 39, no. 69.
 [^weiss]: 1880 census, ED 30, p. 14, dwelling 136. [Free scan](https://archive.org/details/10thcensus0112unit/page/n704/mode/1up).
 [^south]: 1880 census, Hutchinson County, ED 29–31. [Free scan](https://archive.org/details/10thcensus0112unit/page/n669/mode/1up) and [heads of households, with the 15 households in full](../../sources/dakota/1880-census-hutchinson-county-eds-29-31-heads.md).
+[^colonies]: 1880 census, ED 93, dwelling 52, pp. 7–9, and dwelling 255, pp. 35–37. [Transcription](../../sources/dakota/1880-census-armstrong-county-ed-93.md), headings “Elm Springs Russian Colony” and “Wolf Creek Russian Mennonite Colony.”
+[^tripp]: Federation of East European Family History Societies, [*Schmiedeleut Colonies in North America 1973*](https://feefhs.org/node/701), entry “1878–1884, Tripp, South Dakota.” Census: ED 30, p. 17, [leaf 707](https://archive.org/details/10thcensus0112unit/page/n707/mode/1up).
+[^hutterites]: Federation of East European Family History Societies, [*A Brief History of the Hutterian Brethren, 1755–1879*](https://feefhs.org/node/691), entries for 1874 and 1876–77. Read on 28 December 2026.
 [^north]: 1880 census, ED 93, p. 1, note across the heading. [Free scan](https://archive.org/details/10thcensus0112unit/page/n736/mode/1up).
 [^patents]: Bureau of Land Management, General Land Office Records, patents in 5th PM, T97–100N, R56–61W, index searched on 27–28 December 2026. For T99N R59W see the [table](../../sources/dakota/federal-land-patents-milltown-township.md).
 [^posttal]: [Village chronicle of Neu-Posttal](../../sources/bessarabia/neu-posttal-village-chronicle.md), founders’ list and head count of 13 August 1875.

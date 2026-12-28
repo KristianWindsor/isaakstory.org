@@ -6,10 +6,10 @@ source_url: "https://archive.org/details/10thcensus0112unit/page/n669/mode/1up"
 language: en
 period: "June 1880"
 place: "Townships 97–98 North, Ranges 56–61 West, Hutchinson County, Dakota Territory"
-scope: "The head of every dwelling, with other grown men who aren't sons of the first family listed under their own surnames. Fifteen dwellings are given in full."
+scope: "The head of every dwelling, with the other grown men noted in it. Sons share the head's surname unless another is given. Fifteen dwellings from the April 1878 *Mosel* follow in full."
 relevance: "Shows who lived south of the Isaaks in 1880, including fifteen dwellings of people from the April 1878 *Mosel*."
-transcription: "AI-assisted reading of names, ages and birthplaces from the Internet Archive scans. Women, children, occupations and parents' birthplaces were left out, except in the last section. Not compared with a published index. Difficult surnames were compared with the land patents of the same township. An asterisk marks a reading settled that way."
-notation: "Surname first, as on the page. Square brackets hold uncertain readings and, after a name, the family's usual spelling. The leaf is the number in the scan's address, as in /page/n669/. Township and range are from each page heading, which sometimes changed a few dwellings late."
+transcription: "AI-assisted reading of names, ages and birthplaces from the Internet Archive scans, not compared with a published index. Women other than heads, children, occupations and parents' birthplaces were left out, except in the last section. A few lodgers may have been missed. Hard surnames were compared with land patents in the same township."
+notation: "Surname first, as on the page. A second surname in square brackets is the spelling on a land patent that probably belongs to the same person. A question mark in brackets means a doubtful reading. The leaf is the number in the scan's address, as in /page/n669/. Township and range come from each page heading, which sometimes changed a few dwellings late."
 related:
   - "1880-census-armstrong-county-ed-93.md: the northern half of the present county, in full."
   - "mosel-1878-04-13-passenger-manifest.md: the passenger list the last section can be compared with."
@@ -63,7 +63,7 @@ related:
 | 28 | Michaelson Fred | 23 | Russia |  |
 | 29 | Riegert John | 32 | Russia |  |
 | 30 | Steffen Charles | 36 | Prussia | Lauy Henry 51 |
-| 31 | Huff Johan I. | 33 | at sea | Fowly Dennis 26, Elson Gillbert 29 |
+| 31 | Huff Johan I. | 33 | at sea | Gunderson Tam 39, Landon Carl 26, Fowly Dennis 26, Olson Gillbert 29 |
 
 **Page 4** · T. 97 N., R. 57 W. · [leaf 672](https://archive.org/details/10thcensus0112unit/page/n672/mode/1up)
 
@@ -85,14 +85,14 @@ related:
 | Dwelling | Head | Age | Birthplace | Other grown men |
 |---:|---|---:|---|---|
 | 42 | Mertz Frederick | 33 | Russia | Wittmeyer Jacob 20 |
-| 43 | Zeeb Peter\* | 25 | Russia |  |
+| 43 | Leeb [Zeeb] Peter | 25 | Russia |  |
 | 44 | Mertz Magdalena | 22 | Russia |  |
 | 45 | Gross Anton | 26 | Russia |  |
 | 46 | Mertz Philip | 58 | Russia |  |
 | 47 | Bertsch Johanes | 34 | Russia |  |
 | 48 | Schortzmann Christian | 22 | Russia |  |
-| 49 | Küst Johannes\* | 53 | Russia | Johannes 21 |
-| 50 | Küst Ludwig\* | 30 | Russia |  |
+| 49 | Rüst [Küst] Johannes | 53 | Russia | Johannes 21 |
+| 50 | Rüst [Küst] Ludwig | 30 | Russia |  |
 | 51 | Baier Frederike | 53 | Russia | Wielhelm 21 |
 | 52 | Baier Andreas | 24 | Russia |  |
 | 53 | Klaudt Gottlieb | 50 | Russia | Ferdinand 22 |
@@ -163,7 +163,7 @@ related:
 | 93 | Eckholm Axel | 30 | Sweden |  |
 | 94 | Nielson Niels | 25 | Norway |  |
 | 95 | Olsen Christian | 23 | Norway |  |
-| 96 | Knodel Peter\* | 27 | Russia | Pfeifle Peter 24 |
+| 96 | Nodel [Knodel] Peter | 27 | Russia | Pfeifle Peter 24 |
 | 97 | Gall Balthasar | 37 | Russia |  |
 | 98 | Steiger Gottlieb | 22 | Russia |  |
 | 99 | Bauer Jacob | 28 | Russia |  |
@@ -174,7 +174,7 @@ related:
 | Dwelling | Head | Age | Birthplace | Other grown men |
 |---:|---|---:|---|---|
 | 101 | Hehn Johan | 44 | Russia |  |
-| 102 | Kost David\* | 23 | Russia |  |
+| 102 | Rost [Kost] David | 23 | Russia |  |
 | 103 | Quast Christian | 28 | Russia |  |
 | 104 | Quast Gottlieb | 60 | Poland | Hehn Andreas 21 |
 | 105 | Jahraus Frederick | 41 | Russia |  |
@@ -219,7 +219,7 @@ related:
 | 129 | Helwig Ludwig | 53 | Prussia | Otto 20 |
 | 130 | Heckenleible David | 49 | Russia |  |
 | 131 | Ellwein Christian | 29 | Russia |  |
-| 132 | Hollwarth Johan\* | 31 | Russia |  |
+| 132 | Hohwarth [Hollwarth] Johan | 31 | Russia |  |
 
 **Page 15** · T. 98 N., R. 56 W. · [leaf 683](https://archive.org/details/10thcensus0112unit/page/n683/mode/1up)
 
@@ -297,15 +297,15 @@ related:
 | 177 | Hofer David | 42 | Russia | David 20 |
 | 178 | Hafner Heinrich | 53 | Russia | Johanes 22 |
 | 179 | Hafner Martin | 30 | Russia |  |
-| 180 | Huber Georg | 50 | Russia | Mathias 23 |
+| 180 | Huber Georg | 50 | Russia | Mathias 23, Knapp Peter 22 |
 
 **Page 21** · T. 98 N., R. 56 W. · [leaf 689](https://archive.org/details/10thcensus0112unit/page/n689/mode/1up)
 
 | Dwelling | Head | Age | Birthplace | Other grown men |
 |---:|---|---:|---|---|
 | 181 | Huber Jacob | 25 | Russia |  |
-| 182 | Koth Johan\* | 23 | Russia |  |
-| 183 | Baltrusch Wilhelm\* | 27 | Prussia |  |
+| 182 | Koth Johan | 23 | Russia |  |
+| 183 | Baldrusch [Baltrusch] Wilhelm | 27 | Prussia |  |
 
 ## Enumeration District 30
 
@@ -352,9 +352,9 @@ related:
 | 28 | Schroeppel William | 62 | Bavaria |  |
 | 29 | Haynes William C. | 26 | Indiana |  |
 | 30 | McCally John D. | 25 | Illinois |  |
-| 31 | Hogrefe Henry\* | 25 | Hanover |  |
+| 31 | [Hognafe?] [Hogrefe] Henry | 25 | Hanover |  |
 | 32 | Smith Augustus | 37 | Russia [?] |  |
-| 33 | Taylor J. R. | 45 | Indiana | Charles 23 |
+| 33 | Taylor L. R. | 45 | Indiana | Charles 23 |
 
 **Page 4** · T. 97 N., R. 58 W. · [leaf 694](https://archive.org/details/10thcensus0112unit/page/n694/mode/1up)
 
@@ -389,7 +389,7 @@ related:
 |---:|---|---:|---|---|
 | 55 | Calkins David C. | 45 | New York |  |
 | 56 | Adams Solomon S. | 71 | New York | Benjamin F. 42 |
-| 57 | Perrin William M.\* | 24 | Michigan |  |
+| 57 | [Revin?] [Perrin] William M. | 24 | Michigan |  |
 | 58 | Haden Henry | 34 | England |  |
 | 59 | Esmond John R. | 22 | England |  |
 | 60 | Collinge William A. | 30 | Canada |  |
@@ -398,14 +398,14 @@ related:
 | 63 | Allen Patrick | 25 | Canada |  |
 | 64 | Mordant John | 40 | Ireland |  |
 | 65 | Arney James | 39 | Ohio |  |
-| 66 | Covert Smith\* | 58 | New York |  |
-| 67 | Ardery Samuel F.\* | 48 | Ohio | Satin Sylvester 36 |
+| 66 | [Cornt?] [Covert] Smith | 58 | New York |  |
+| 67 | Arden [Ardery] Samuel F. | 48 | Ohio | Satin Sylvester 36 |
 
 **Page 7** · T. 97 N., R. 58 W. · [leaf 697](https://archive.org/details/10thcensus0112unit/page/n697/mode/1up)
 
 | Dwelling | Head | Age | Birthplace | Other grown men |
 |---:|---|---:|---|---|
-| 68 | Heberle Dexter R.\* | 26 | Michigan |  |
+| 68 | Heberle Dexter R. | 26 | Michigan |  |
 | 69 | Branch Charles | 33 | Ohio |  |
 | 70 | McGannon W. D. | 27 | Indiana |  |
 | 71 | Fair Jacob C. | 41 | Indiana |  |
@@ -424,8 +424,8 @@ related:
 | 79 | Dormier Philipp | 41 | Russia |  |
 | 80 | Brown Charles | 40 | Canada |  |
 | 81 | Emmons W. H. | 39 | New Jersey |  |
-| 82 | Thynne Thomas R.\* | 31 | Scotland |  |
-| 83 | Reiman Andrew\* | 39 | Russia |  |
+| 82 | [Rhynne?] [Thynne] Thomas R. | 31 | Scotland |  |
+| 83 | [Resimer?] [Reiman] Andrew | 39 | Russia |  |
 | 84 | Stoltz Gottlieb | 32 | Russia |  |
 | 85 | Maas Ludwig | 37 | Russia |  |
 | 86 | Behl William | 29 | Russia |  |
@@ -441,7 +441,7 @@ related:
 | 91 | Babbidge James J. | 42 | Maine |  |
 | 92 | Gross Paul | 60 | Russia | Paul 21, David 28 |
 | 93 | Andrews James A. | 38 | Canada |  |
-| 94 | Damon Otis L.\* | 47 | Vermont |  |
+| 94 | [Damm?] [Damon] Otis L. | 47 | Vermont |  |
 
 **Page 10** · T. 97 N., R. 59 W. · [leaf 700](https://archive.org/details/10thcensus0112unit/page/n700/mode/1up)
 
@@ -454,7 +454,7 @@ related:
 | 99 | First Christian | 28 | Russia |  |
 | 100 | First John | 25 | Russia | Dobler Jacob 25 |
 | 101 | First Baldasser | 47 | Russia | Frederic 22 |
-| 102 | Reimer [?] Christian | 33 | Russia |  |
+| 102 | [Reimer?] Christian | 33 | Russia |  |
 | 103 | Meisenhalder John | 24 | Russia |  |
 | 104 | Musselman George F. | 56 | Pennsylvania |  |
 
@@ -464,13 +464,13 @@ related:
 |---:|---|---:|---|---|
 | 105 | Birch Thomas A. | 31 | Canada |  |
 | 106 | Musselman Theodore | 23 | New York |  |
-| 107 | Seer Edwin\* | 29 | [unclear] |  |
+| 107 | [Secars?] [Seer] Edwin | 29 | [unclear] |  |
 | 108 | McIntyre George | 26 | Canada |  |
 | 109 | Schantz Christian | 40 | Canada |  |
 | 110 | Hutchinson John L. | 26 | Canada |  |
-| 111 | Pirie William\* | 32 | Scotland |  |
+| 111 | Ririe [Pirie] William | 32 | Scotland |  |
 | 112 | Ziegler Wilhelm | 34 | Russia |  |
-| 113 | Pirie George\* | 30 | Canada |  |
+| 113 | Ririe [Pirie] George | 30 | Canada |  |
 | 114 | Schnabel Jacob | 34 | Russia |  |
 | 115 | Brown Henry | 37 | Massachusetts |  |
 | 116 | Adams George W. | 43 | Michigan |  |
@@ -480,12 +480,12 @@ related:
 | Dwelling | Head | Age | Birthplace | Other grown men |
 |---:|---|---:|---|---|
 | 118 | Schultz August | 35 | Russia |  |
-| 119 | Stackle Christoph | 44 | Russia | Frederic 21 |
+| 119 | Stickle Christoph | 44 | Russia | Frederic 21 |
 | 120 | Frederic Johan | 40 | Russia |  |
 | 121 | Frederic Philipp | 36 | Russia |  |
 | 122 | Frederic Christian | 25 | Russia | Philipp 65 |
 | 123 | Webber Christian | 25 | Russia |  |
-| 124 | Vetter George\* | 50 | Russia | Christian 20 |
+| 124 | Vedder [Vetter] George | 50 | Russia | Christian 20 |
 | 125 | Boepple Christian | 39 | Russia |  |
 
 **Page 13** · T. 97 N., R. 59 W. · [leaf 703](https://archive.org/details/10thcensus0112unit/page/n703/mode/1up)
@@ -499,7 +499,7 @@ related:
 | 130 | Rapp Martin | 31 | Russia |  |
 | 131 | Schmidt Philipp | 40 | Russia |  |
 | 132 | Griese Albert | 30 | Prussia |  |
-| 133 | Tully Edward\* | 22 | Illinois | John 20 |
+| 133 | Lully [Tully] Edward | 22 | Illinois | John 20 |
 
 **Page 14** · T. 97 N., R. 59 W. · [leaf 704](https://archive.org/details/10thcensus0112unit/page/n704/mode/1up)
 
@@ -538,11 +538,11 @@ related:
 | 154 | Klein Jacob | 50 | Russia | Christian 25, Jacob 20 |
 | 155 | Finke Christian | 30 | Russia |  |
 | 156 | Rietz George | 34 | Russia |  |
-| 157 | Herr John\* | 23 | Russia |  |
-| 158 | Herr Jacob\* | 57 | Russia |  |
+| 157 | Hein [Herr] John | 23 | Russia |  |
+| 158 | Hen [Herr] Jacob | 57 | Russia |  |
 | 159 | Klien John | 25 | Russia |  |
 | 160 | Pietz John | 25 | Russia |  |
-| 161 | Reiner Emanuel\* | 40 | Russia |  |
+| 161 | Biener [Reiner] Emanuel | 40 | Russia |  |
 
 **Page 17** · T. 97 N., R. 60 W. · [leaf 707](https://archive.org/details/10thcensus0112unit/page/n707/mode/1up)
 
@@ -554,27 +554,27 @@ related:
 
 | Dwelling | Head | Age | Birthplace | Other grown men |
 |---:|---|---:|---|---|
-| 163 | Pahlke John\* | 34 | Russia |  |
+| 163 | Paltika [Pahlke] John | 34 | Russia |  |
 | 164 | Heinrich Frederica | 51 | Württemberg | George 23 |
 | 165 | Shaefer Abraham | 50 | Russia | Abraham 26, Gottlieb 21 |
 | 166 | Fair Andreas | 39 | Russia |  |
 | 167 | Shaenberger Carl | 35 | Russia |  |
 | 168 | Eisenbraun Conrad | 35 | Russia |  |
-| 169 | Wiedenmeier Edward\* | 34 | Russia | Joseph 20 |
+| 169 | [Wiedenmin?] [Wiedenmeier] Edward | 34 | Russia | Joseph 20 |
 
 **Page 19** · T. 97 N., R. 60 W. · [leaf 709](https://archive.org/details/10thcensus0112unit/page/n709/mode/1up)
 
 | Dwelling | Head | Age | Birthplace | Other grown men |
 |---:|---|---:|---|---|
-| 170 | Hein Carl\* | 25 | Russia |  |
+| 170 | Hine [Hein] Carl | 25 | Russia |  |
 | 171 | Maag Charles | 26 | Russia |  |
 | 172 | Maag Peter | 30 | Russia |  |
-| 173 | Knodel Ludwig\* | 24 | Russia |  |
+| 173 | [Bindel?] [Knodel] Ludwig | 24 | Russia |  |
 | 174 | Pietz Jacob | 29 | Russia |  |
-| 175 | Herr Jacob\* | 24 | Russia |  |
+| 175 | Hen [Herr] Jacob | 24 | Russia |  |
 | 176 | Pietz [Bietz] Frederic | 46 | Russia | Jacob 25 |
-| 177 | Fehr [?] Valdine | 21 | Russia |  |
-| 178 | Herr Jacob (b)\* | 28 | Russia |  |
+| 177 | [Fehr?] Valdine | 21 | Russia |  |
+| 178 | Hen [Herr] Jacob (b) | 28 | Russia |  |
 | 179 | Reich Frederic | 30 | Russia |  |
 
 **Page 20** · T. 97 N., R. 60 W. · [leaf 710](https://archive.org/details/10thcensus0112unit/page/n710/mode/1up)
@@ -584,9 +584,9 @@ related:
 | 180 | Riech Adam | 30 | Russia |  |
 | 181 | Magstad Christ | 40 | Russia |  |
 | 182 | Meidinger Gottlieb | 27 | Russia |  |
-| 183 | Schiewe Peter\* | 25 | Russia |  |
+| 183 | [Schuster?] [Schiewe] Peter | 25 | Russia |  |
 | 184 | Mayer Daniel | 24 | Russia |  |
-| 185 | Koth John\* | 23 | Russia |  |
+| 185 | Kote [Koth] John | 23 | Russia |  |
 
 **Page 21** · T. 97 N., R. 61 W. · [leaf 711](https://archive.org/details/10thcensus0112unit/page/n711/mode/1up)
 
@@ -594,15 +594,15 @@ related:
 |---:|---|---:|---|---|
 | 186 | Schafer Joseph | 27 | Russia | George 22 |
 | 187 | Doering Gottlieb | 35 | Russia | Christian 21 |
-| 189 | Brietkutz [Breitkreuz] William | 24 | Russia |  |
-| 190 | Frieda [?] Daniel | 24 | Russia |  |
-| 191 | Wahl John\* | 35 | Russia |  |
-| 192 | Fencey [?] Henry | 24 | New York |  |
+| 189 | Brietkutz [Breitkreutz] William | 24 | Russia |  |
+| 190 | [Frieda?] Daniel | 24 | Russia |  |
+| 191 | Well [Wahl] John | 35 | Russia |  |
+| 192 | [Fencey?] Henry | 24 | New York |  |
 | 193 | Williams A. J. | 48 | Ohio | Warren H. 22, Daub John 22 |
 | 194 | Brown John A. | 36 | New York | Hailstrom Hails C. 25 |
-| 195 | Binsfeld Felix\* | 33 | Luxembourg | Jampier 30, Jones Stephen 36 |
+| 195 | Bensfield [Binsfeld] Felix | 33 | Luxembourg | Jampier 30, Jones Stephen 36 |
 | 196 | Newcomb Horace | 26 | Iowa | Anderson Raymond 21 |
-| 197 | Mounsey John\* | 31 | Iowa | Flaherty Hobert 26 |
+| 197 | Monney [Mounsey] John | 31 | Iowa | Flaherty Hobert 26 |
 
 **Page 22** · T. 97 N., R. 61 W. · [leaf 712](https://archive.org/details/10thcensus0112unit/page/n712/mode/1up)
 
@@ -610,8 +610,8 @@ related:
 |---:|---|---:|---|---|
 | 198 | Seaman William J. | 29 | Illinois | Carpenter Washington 26, Smith Nathaniel 79 |
 | 199 | Johnson R. W. | 31 | Iowa | George L. 24, Warren Frank A. 27 |
-| 200 | Kurer [?] Herbert | 22 | Wisconsin |  |
-| 201 | Rose William H.\* | 36 | New York |  |
+| 200 | [Kurer?] Herbert | 22 | Wisconsin |  |
+| 201 | Rice [Rose] William H. | 36 | New York |  |
 | 202 | Harrison Frank L. | 33 | Pennsylvania |  |
 
 ## Enumeration District 31
@@ -670,7 +670,7 @@ related:
 |---:|---|---:|---|---|
 | 29 | Hieb Gottlieb | 25 | Russia |  |
 | 30 | Lehr Valentine | 28 | Russia |  |
-| 31 | Streile Frederic\* | 26 | Russia |  |
+| 31 | [Streule?] [Streile] Frederic | 26 | Russia |  |
 | 32 | Mettler Jacob | 57 | Russia | John 21 |
 | 33 | Mettler Friederich | 33 | Russia |  |
 | 34 | Heil Jacob | 45 | Russia | George 21 |
@@ -687,7 +687,7 @@ related:
 | 40 | Gross George jr. | 27 | Russia |  |
 | 41 | Brent John | 35 | Russia |  |
 | 42 | Walz Christian | 37 | Russia |  |
-| 43 | Kind John\* | 26 | Russia |  |
+| 43 | [Rind?] [Kind] John | 26 | Russia |  |
 | 44 | Hoffner Matthew | 29 | Russia |  |
 | 45 | Waldner Martin | 46 | Russia |  |
 | 46 | Mendahl Jacob | 30 | Russia | Schulz David 28 |
@@ -697,7 +697,7 @@ related:
 | Dwelling | Head | Age | Birthplace | Other grown men |
 |---:|---|---:|---|---|
 | 47 | Waldner David | 53 | Russia | Darius 25 |
-| 48 | Heney Patrick\* | 46 | Ireland | Donovan Anthony 60 |
+| 48 | [Kenny?] [Heney] Patrick | 46 | Ireland | Donovan Anthony 60 |
 | 49 | Meyer Christof | 30 | Russia |  |
 
 **Page 8** · T. 98 N., R. 60 W. · [leaf 720](https://archive.org/details/10thcensus0112unit/page/n720/mode/1up)
@@ -705,7 +705,7 @@ related:
 | Dwelling | Head | Age | Birthplace | Other grown men |
 |---:|---|---:|---|---|
 | 50 | Herr Friederich | 30 | Russia | Conrad 22 |
-| 51 | Permann Christof\* | 41 | Russia |  |
+| 51 | [Parneam?] [Permann] Christof | 41 | Russia |  |
 | 52 | Brost George | 30 | Russia |  |
 | 53 | Brost Elisabeth | 51 | Russia | Jacob 22 |
 | 54 | Hildebrand Louisa | 60 | Russia |  |
@@ -722,14 +722,14 @@ related:
 | 60 | Kaiser Adam jr. | 23 | Russia |  |
 | 61 | Maas August | 23 | Russia |  |
 | 62 | Maas William | 23 | Russia |  |
-| 63 | Sinkbeil Friederich\* | 23 | Russia |  |
+| 63 | Zinkheil [Sinkbeil] Friederich | 23 | Russia |  |
 | 64 | Tiede Gottlieb | 47 | Russia | Simon 20 |
 | 65 | Tiede John | 22 | Russia |  |
 | 66 | Schimke Christof | 55 | Russia | Gottlieb 21 |
 | 67 | Schimke Christian | 25 | Russia |  |
 | 68 | Tiede William | 24 | Russia |  |
 | 69 | Weis John | 27 | Russia |  |
-| 70 | Renk John\* | 41 | Russia |  |
+| 70 | [Reuk?] [Renk] John | 41 | Russia |  |
 | 71 | Meyer Christian | 43 | Russia | Jacob 21 |
 
 **Page 10** · T. 98 N., R. 60 W. · [leaf 722](https://archive.org/details/10thcensus0112unit/page/n722/mode/1up)
@@ -737,9 +737,9 @@ related:
 | Dwelling | Head | Age | Birthplace | Other grown men |
 |---:|---|---:|---|---|
 | 72 | Lehr Andreas | 22 | Russia |  |
-| 73 | Bittner John\* | 30 | Russia |  |
+| 73 | Bickner [Bittner] John | 30 | Russia |  |
 | 74 | Frei John | 34 | Russia |  |
-| 75 | Stobner George K.\* | 45 | Russia |  |
+| 75 | [Sophner?] [Stobner] George K. | 45 | Russia |  |
 | 76 | Bietz Heinrich | 29 | Russia |  |
 
 **Page 11** · T. 98 N., R. 61 W. · [leaf 723](https://archive.org/details/10thcensus0112unit/page/n723/mode/1up)
@@ -748,8 +748,8 @@ related:
 |---:|---|---:|---|---|
 | 77 | Dering John | 49 | Russia |  |
 | 78 | Dering Ludwig | 24 | Russia |  |
-| 79 | Hedt Christof\* | 53 | Russia |  |
-| 80 | Hedt John\* | 22 | Russia |  |
+| 79 | [Hedel?] [Hedt] Christof | 53 | Russia |  |
+| 80 | [Hedel?] [Hedt] John | 22 | Russia |  |
 
 **Page 12** · T. 98 N., R. 59 W. · [leaf 724](https://archive.org/details/10thcensus0112unit/page/n724/mode/1up)
 
@@ -765,10 +765,10 @@ related:
 | 84 | Frey Daniel | 25 | Russia |  |
 | 85 | Meyer Michael | 55 | Russia |  |
 | 86 | Meyer Friederich | 22 | Russia |  |
-| 87 | Kuk Christian\* | 53 | Russia |  |
+| 87 | Kuk Christian | 53 | Russia |  |
 | 88 | Crowder Harvey | 27 | Canada |  |
 | 89 | Newel Wisley D. | 34 | Vermont |  |
-| 90 | Roles [?] Anna | 58 | Württemberg |  |
+| 90 | [Roles?] Anna | 58 | Württemberg |  |
 
 **Page 13** · T. 98 N., R. 59 W. · [leaf 725](https://archive.org/details/10thcensus0112unit/page/n725/mode/1up)
 
@@ -783,9 +783,9 @@ related:
 | 97 | Herman Friederich | 24 | Russia |  |
 | 98 | Herman Marten | 51 | Russia |  |
 | 99 | Herman Wilhelm | 21 | Russia |  |
-| 100 | Kuk Christian jr.\* | 24 | Russia |  |
+| 100 | Kuk Christian jr. | 24 | Russia |  |
 | 101 | Baier Wilhelm | 21 | Russia |  |
-| 102 | Wolfle Conrad\* | 36 | Russia |  |
+| 102 | Wolfle Conrad | 36 | Russia |  |
 | 103 | Vetter Daniel | 62 | Russia |  |
 
 **Page 14** · T. 98 N., R. 59 W. · [leaf 726](https://archive.org/details/10thcensus0112unit/page/n726/mode/1up)
@@ -794,7 +794,7 @@ related:
 |---:|---|---:|---|---|
 | 104 | Vetter Friederich | 23 | Russia |  |
 | 105 | Brost Adam | 37 | Russia |  |
-| 106 | Bietz George\* | 25 | Russia |  |
+| 106 | [Bieer?] [Bietz] George | 25 | Russia |  |
 | 107 | Mehlhof Peter | 32 | Russia |  |
 | 108 | Balzer Martin jr. | 24 | Russia |  |
 | 109 | Mehlhof Friederich | 42 | Russia |  |
@@ -811,10 +811,10 @@ related:
 | Dwelling | Head | Age | Birthplace | Other grown men |
 |---:|---|---:|---|---|
 | 117 | Meyer Friederich | 23 | Russia |  |
-| 118 | Slenker John jr.\* | 34 | Russia |  |
+| 118 | Slenker John jr. | 34 | Russia |  |
 | 119 | [Rern?] [Kern] August | 23 | Russia |  |
-| 120 | Slenker John\* | 60 | Russia |  |
-| 121 | Slenker Andreas\* | 38 | Russia |  |
+| 120 | Slenker John | 60 | Russia |  |
+| 121 | Slenker Andreas | 38 | Russia |  |
 | 122 | Haag Christian | 24 | Russia |  |
 | 123 | Müller Philip | 43 | Russia |  |
 | 124 | Hoffman Gottfried | 36 | Russia |  |
@@ -877,14 +877,14 @@ related:
 |---:|---|---:|---|---|
 | 164 | Primmer John S. | 27 | Pennsylvania |  |
 | 165 | Hanlon Garrett | 38 | Ireland |  |
-| 166 | Pilbeam Jesse\* | 59 | England |  |
+| 166 | [Pelbeam?] [Pilbeam] Jesse | 59 | England |  |
 | 167 | Sharp John W. | 34 | England |  |
 | 168 | Baldwin Norman B. | 29 | Ohio |  |
 | 169 | Andrews Ira M. | 31 | Ohio |  |
 | 170 | Berry Robert C. | 43 | New York |  |
 | 171 | Van Vost Lawrence | 47 | New York |  |
-| 172 | Grim Henry\* | 25 | Pennsylvania |  |
-| 173 | Dean [?] Amos | 41 | Pennsylvania |  |
+| 172 | [Geim?] [Grim] Henry | 25 | Pennsylvania |  |
+| 173 | [Dean?] Amos | 41 | Pennsylvania |  |
 
 **Page 20** · T. 98 N., R. 58 W. · [leaf 732](https://archive.org/details/10thcensus0112unit/page/n732/mode/1up)
 
@@ -905,7 +905,7 @@ related:
 | 186 | Fischer Henry Z. | 59 | Saxony |  |
 | 187 | Fischer Bernard | 24 | Illinois |  |
 | 188 | Schleicht Scott | 27 | Iowa |  |
-| 189 | Kehrer Adam\* | 50 | Oldenburg |  |
+| 189 | [Fahrer?] [Kehrer] Adam | 50 | Oldenburg |  |
 | 190 | Noll Philip | 59 | Prussia |  |
 
 **Page 21** · T. 98 N., R. 58 W. · [leaf 733](https://archive.org/details/10thcensus0112unit/page/n733/mode/1up)
