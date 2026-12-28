@@ -24,7 +24,7 @@ Source files exist to preserve real source material faithfully. Preserving the o
 - **Never merge people solely because they share a name.** Several relatives share given names across generations and branches; disambiguate by birth/death years.
 - Do not treat Volga German or Mennonite evidence as direct evidence about the Isaak family (German-speaking Lutherans, Black Sea Germans) unless a source explicitly connects it to them. State when a source concerns another German group or colony.
 - Do not assume that a later description proves an earlier practice. State the temporal gap. Do not convert regional probability into a confirmed family fact.
-- When evidence is incomplete or conflicting, report the uncertainty instead of resolving it by guesswork, and identify what additional evidence would resolve it.
+- In the dossier, explain how the records fit together, what remains in doubt and what would resolve it. For publication, follow the [site’s evidence standard](../AGENTS.md#project).
 - When fact-checking a chapter, classify details as: **supported** by the sources, **contradicted** by the sources, **plausible but unverified**, or **anachronistic / geographically irrelevant**.
 
 ## Preparing a new source file

@@ -68,7 +68,7 @@ The village kept a grain store from 1833, which lent seed and food after bad har
 
 ## Church and school
 
-Kulm belonged to the Lutheran parish of Tarutino, seven miles away. Its first pastor, [Friedrich Schnabel](friedrich-schnabel.md), was arrested during the [uprising at Tarutino](tarutino-uprising-1815.md) in 1815. He probably returned to the parish before his death in 1820.[^pastor]
+Kulm belonged to the Lutheran parish of Tarutino, seven miles away. Its first pastor, [Friedrich Schnabel](friedrich-schnabel.md), was arrested during the [uprising at Tarutino](tarutino-uprising-1815.md) in 1815. In 1819 the settlers’ office proposed putting him in charge of the district that included Kulm. The Tarutino parish recorded his death in October 1820.[^pastor]
 
 By the 1860s the pastor came about twelve times a year.[^parish] On other Sundays the schoolteacher read a sermon. He also baptized most of the children and buried most of the dead. Services were held in a stone prayer house from 1831 until a church was dedicated in 1868.[^church]
 

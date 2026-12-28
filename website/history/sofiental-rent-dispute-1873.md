@@ -1,6 +1,7 @@
 ---
 kind: event
 dates: 1873
+moved: sources > the-hearing
 novel: it-has-been-decided
 facts:
   Place: Sofiental and Akkerman, Bessarabia

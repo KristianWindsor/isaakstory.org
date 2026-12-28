@@ -96,6 +96,14 @@ foreach ($places as $place) {
         checkPhoto($photo);
     }
 }
+// A later building can be a tentative match on a documented family lot.
+foreach (['david', 'gottlieb', 'solomon'] as $id) {
+    $home = $seen[$id];
+    checkEureka($home['certainty'] === 'documented', "Missing documented family connection for $id");
+    foreach ([$home['pin'], ...array_values($home['pins'] ?? [])] as $pin) {
+        checkEureka(!str_ends_with($pin, '?'), "Doubtful label for a known family site: $pin");
+    }
+}
 foreach (townData('town')['pictured'] as $item) {
     checkEureka(in_array($item['kind'], ['tree', 'pole', 'lamp'], true) && numbers($item['at'], 2) && !empty($item['why'])
         && !array_diff(array_keys($item['height']), $years) && min($item['height']) > 0, 'Invalid tree, pole or lamp from a photograph');

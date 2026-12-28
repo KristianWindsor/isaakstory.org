@@ -19,7 +19,7 @@ The family pronounced Roesch much like “Rush.” In the Lutheran church books 
 
 One story brought the whole gathering to tears. A boy named Friedrich had died in Russia. Allegra recalled that her grandmother buried a child the day before the family sailed. The parents gave the name Friedrich to their first surviving son born in South Dakota.[^wagon][^sundays][^children]
 
-The family papers suggest that the Roesches crossed on the *Kaiser Friedrich*, which reached New York from Bremen on October 20. Their passage on that ship remains unconfirmed. By the end of October the Roesches had reached Hillsview, South Dakota.[^ship][^arrival] Relatives took them in that first night, probably Heinrich Grosz and his wife Christina Hermann. Christina appears to have been Friedrich’s older half-sister. The Groszes had arrived nine years earlier.[^grosz]
+The family may have crossed on the *Kaiser Friedrich*, which reached New York from Bremen on October 20. By the end of October the Roesches had reached Hillsview, South Dakota.[^ship][^arrival] The family remembered spending that first night with relatives named Gross. Friedrich’s older half-sister Christina Hermann and her husband Heinrich Grosz had settled nearby nine years earlier.[^grosz]
 
 ## Two farms north of Roscoe
 
