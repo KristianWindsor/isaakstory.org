@@ -10,6 +10,7 @@ aliases:
   - "Isaak and Schulz land patents"
   - "Hutchinson County homesteads"
 related_ids:
+  - august-isaak-1839
   - "gottlieb-isaak-1834"
   - "bessarabia-to-dakota-1874"
   - johann-isaak-1842
@@ -27,7 +28,7 @@ places:
 
 # The Isaak homesteads in Milltown Township, Hutchinson County
 
-Last researched 2026-12-27.
+Last researched 2026-12-28.
 
 The 1888 patents to Gottlieb Isaak and David Isaak fit together exactly. Each man received **160 acres**, and their two L-shaped tracts fill the **north half of section 33, Township 99 North, Range 59 West, Fifth Principal Meridian**, Dakota Territory.[^gottlieb][^david] The land is now in Milltown Township, Hutchinson County, South Dakota, about 8½ miles east-southeast of Parkston.[^atlas][^distances]
 
@@ -90,7 +91,7 @@ The [1989 county atlas](../../sources/dakota/hutchinson-county-centennial-atlas-
 Neither of these patents names a wife or parent. The strongest link is the family group in the same survey township eight years earlier. The 1880 census calls the county Armstrong. A note across the first page says it had been annexed to Hutchinson.[^census]
 
 - **Ship and census.** Gottlieb, 43, landed at New York on 13 April 1878 with Louise, Jacob, 19, David, 18, and seven other children.[^mosel] On 2 June 1880 the census listed “Gotlieb” Isaack, 45, with Louisa, Jacob, 21, “Dauphet”, 20, Daniel, 18, and Solomon, 15, in dwelling 22.[^census] David’s age, siblings and parents make him the likely “Dauphet”. His obituary also names Jacob, Daniel and Solomon as brothers. It dates the crossing to 1877, a year early against the manifest.[^kulm][^obit-david] The transcription gives three other boys the same unusual name. One, Martin Heinke’s son, 14, may be the David Honke who later held land beside Martin Henka’s.[^dauphet]
-- **Neighbors.** The census entries on either side are August Isaack, 40, and William Schultz, 43, followed by William’s parents John, 81, and Christiana, 75.[^census] August’s age and family fit Gottlieb’s brother. William’s household resembles the Schulz group that sailed with the Isaaks. Their relationship to Louise is [less certain](#relatives-nearby).[^kulm][^mosel][^mosel-nov] August Isaak patented land just east of section 33. Wilhelm Schulz and the heirs of Johan[a?] Schulz held land just west of it.[^table]
+- **Neighbors.** The census entries on either side are August Isaack, 40, and William Schultz, 43, followed by William’s parents John, 81, and Christiana, 75.[^census] August’s age and family identify [Gottlieb’s brother](../people/august-isaak-1839.md). In 1900 he was still farming in this township, on an owned farm free of mortgage.[^milltown-family] William’s household resembles the Schulz group that sailed with the Isaaks. Their relationship to Louise is [less certain](#relatives-nearby).[^kulm][^mosel][^mosel-nov] August Isaak patented land just east of section 33. Wilhelm Schulz and the heirs of Johan[a?] Schulz held land just west of it.[^table]
 - **Citizenship.** Each Hutchinson County index has one Gottlieb Isaak and one David Isaak. Gottlieb’s declaration is dated 23 April 1878, ten days after the ship landed. David’s is dated 25 May 1881. The final papers index gives 17 July 1883 for Gottlieb and 2 June 1886 for David.[^first-papers][^second-papers]
 - **Namesakes.** The Kulm index also lists a Gottlieb born in 1830 to Johann Michael, four years too early for the ship and census ages. The son of Karl Isaak and Justine Lobe died in infancy in 1860.[^namesakes] Christian’s son Gottlieb (1860–1947) places his arrival at Scotland on 5 May 1886. He describes an ensuing move toward Ellendale and a different homestead.[^memoir] The Gottlieb traveling with August Isaac was only eleven in November 1878. Two younger Davids can also be excluded by age. Daniel Isaak and Louise Hinz’s son was five in June 1880. The David in August’s party was eleven months old on the ship.[^namesakes][^mosel-nov]
 - **Jakob is probable.** A Jacob of the right age lived in the household, and the southwest quarter touches both tracts. A Jacob Isaak declared his intention on 11 May 1878. We have no matching final citizenship entry or case file tying him to this family.[^census][^jakob][^first-papers][^second-papers]
@@ -326,6 +327,7 @@ The [patent table](../../sources/dakota/federal-land-patents-isaak-schulz-1880-1
 [^marshall]: [David Isaac](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D13849650779654761928), cash certificate 4496, 10 May 1887, T126N R58W §20 NE¼, BLM index entry.
 [^eureka]: The [2024 Census Bureau gazetteer](https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_gaz_place_46.txt) puts Eureka’s reference point (45.771153° N, 99.620686° W) within [section 35 of T127N R73W](https://gis.blm.gov/arcgis/rest/services/Cadastral/BLM_Natl_PLSS_CadNSDI/MapServer/2/query?where=FRSTDIVID%3D%27SD051270N0730W0SN350%27&outFields=FRSTDIVID&outSR=4326&f=geojson) on the BLM grid.
 [^tree]: Richard A. Isaak, [*Isaak Familytree (Stammbaum-Ahenurkunde)*](../../sources/dakota/isaak-family-tree-1952.md#second-son-karl), Bismarck, 8 March 1952, [annotated sheet](../../sources/dakota/img/isaak-family-tree-1952.png). Second Son Karl → August and Gottlieb → Jacob, Third Son Johann → August Sr. The 5½ miles is the chart’s estimate.
+[^milltown-family]: [1900 federal census](https://archive.org/details/12thcensusofpopu1550unit/page/n779/mode/1up), Hutchinson County, T99 R59, sheet 1A, lines 5–9. [Selected fields](../../sources/dakota/august-isaak-households-1900-1920.md). Idaho death index, [August](https://archives.byui.edu/family-history/deaths/14910/detail), 040142, and [Louisa](https://archives.byui.edu/family-history/deaths/124800/detail), 022118. Checked 28 December 2026.
 [^western]: [Federal patent abstracts](../../sources/dakota/federal-land-patents-isaak-schulz-1880-1913.md), T99N R61W, August Isaak, Yankton, homestead 3939, application 1726, 3 August 1888. Compare timber culture 859 of 1890, same section.
 
 [^other-august]: 1880 census, ED 93, [p. 27](../../sources/dakota/1880-census-armstrong-county-ed-93.md#page-no-27), dwelling 198, T99N R61W.
