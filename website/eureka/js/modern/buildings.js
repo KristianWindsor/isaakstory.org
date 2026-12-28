@@ -30,15 +30,15 @@ export class ModernBuilder {
   clear(w, s, half, y) { return [-half, 0, half].every((d) => s + d > .3 && s + d < w.len - .3 && [.9, 3.2].every((o) => { const n = this.beside(w, s + d, o + (w.inset || 0)); return !n || n.y < y - .4; })); }
   headroom(w, s, half) { return Math.min(along(w.line, s - half), along(w.line, s + half)); }
 
-  raise(b) {
+  raise(b, shared) {
     const rnd = seeded(b.id), seen = SEEN[b.id], hand = seen?.hand || HAND[b.id] || {}, parts = b.parts.map((p) => this.part(p)), solid = parts.filter((q) => !q.p.open), main = (solid.length ? solid : parts).reduce((a, q) => (size(q) > size(a) ? q : a)), k = b.kind;
-    const t = { b, rnd, hand, k, main, parts, walls: [], face: FACE[b.faces] || this.street(main) }; b._main = main.p;
+    const t = { b, rnd, hand, shared, roofTone: shared?.shingles ? hex(shared.shingles) : hand.roofTone, k, main, parts, walls: [], face: FACE[b.faces] || this.street(main) }; b._main = main.p;
     t.look = this.look(t); t.home = k === 'dwelling' || k === 'hotel' && main.p.storeys < 2 || k === 'shed' || k === 'autohouse' || k === 'bandstand';
     const rise = k === 'dwelling' ? (main.p.height > 10.4 ? 1.9 : 1.1) : k === 'church' || k === 'school' ? 1.2 : b.id === 'market-113-b' ? 3 : k === 'hotel' ? .7 : .3; t.floor = main.hi + rise;
     for (const [i, q] of parts.entries()) if (hand.skip?.includes(i)) continue; else if (q.p.open) this.shelter(t, q); else if (k === 'bandstand') this.gazebo(t, q); else this.body(t, q);
     if (k === 'bandstand') return; // all posts and roof
     t.out = t.walls.filter((w) => w.open && w.len > 3.2); t.front = this.frontWall(t);
-    b._view = seen?.view ?? hand.porch?.view;
+    b._view = seen?.view;
     if (seen) dressed(this, t); else if (k === 'dwelling') this.house(t); else if (k === 'autohouse') this.carport(t); else if (k === 'church') this.church(t); else if (k === 'hotel') this.lodging(t);
     else if (k === 'shed') this.shed(t); else if (PLAIN.has(k) || k === 'stable') this.works(t); else this.shop(t);
   }
@@ -72,8 +72,9 @@ export class ModernBuilder {
   roofLook(t, q) {
     if (t.hand.roofs) return { layer: S[t.hand.roofs[0]], color: t.hand.roofs[1] };
     const c = q.p.roof_color ? hex(q.p.roof_color) : [.5, .49, .46], bright = Math.min(...c), low = slope(q.roof) < .1, k = t.k;
+    if (low && t.hand.flatRoof) return { layer: S.membrane, color: t.hand.flatRoof };
     const layer = t.hand.roof ? S[t.hand.roof] : low ? S.membrane : q.p.roof === 'metal' ? S.seam : q.p.roof ? S.asphalt : PLAIN.has(k) || bright > .74 || (SHOP.has(k) && bright > .6) ? S.seam : S.asphalt;
-    return { layer, color: shade(c, MEAN[layer] || 1) };
+    return { layer, color: q === t.main && t.roofTone ? t.roofTone : shade(c, MEAN[layer] || 1) };
   }
 
   /** Walls and roof of one part. The surveyed outline is the edge of the roof, so open walls stand back under the eaves. */
@@ -102,7 +103,7 @@ export class ModernBuilder {
     if (over > .3) cover(m, outer, roof, S.paint, look.steel ? shade(look.trim, .9) : FASCIA, { drop: thick, under: true, ao: .5 });
     outer.forEach((a, i) => {
       if (edges[i].joined && edges[i].into) return; const w = new Wall(a, outer[(i + 1) % outer.length]); if (w.len < .3) return; const line = profile(w, roof);
-      for (let j = 1; j < line.length; j++) { const [[s0, y0], [s1, y1]] = [line[j - 1], line[j]]; m.face([w.at(s0, y0 - thick), w.at(s1, y1 - thick), w.at(s1, y1), w.at(s0, y0)], [[s0, 0], [s1, 0], [s1, thick], [s0, thick]], S.paint, look.steel ? look.trim : k === 'dwelling' || k === 'autohouse' ? look.trim : FASCIA, .95); }
+      for (let j = 1; j < line.length; j++) { const [[s0, y0], [s1, y1]] = [line[j - 1], line[j]]; m.face([w.at(s0, y0 - thick), w.at(s1, y1 - thick), w.at(s1, y1), w.at(s0, y0)], [[s0, 0], [s1, 0], [s1, thick], [s0, thick]], S.paint, t.hand.fascia || (look.steel || k === 'dwelling' || k === 'autohouse' ? look.trim : FASCIA), .95); }
     });
     if (r.layer === S.asphalt && p.ridge && !small) { const [c, d] = p.ridge, y = Math.max(q.mean + (p.top || 0)); if (p.roof_shape !== 'arch') m.beam([c[0], y + .02, c[1]], [d[0], y + .02, d[1]], .62, S.paint, shade(r.color, .66), .1); }
   }

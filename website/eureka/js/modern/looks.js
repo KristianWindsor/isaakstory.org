@@ -26,7 +26,6 @@ const PORCH = {
   steps: [-314.65, -310.9], door: -312.75, window: -307.35, rail: 2.3, up: 6.8,
   chair: [-307.8, 342.1], posts: [-314.8, -310.6, -304.3],
   bowls: [[-305.1, 339.9], [-305.85, 339.9]], pots: [[-315.35, 348.35, 1], [-310.15, 348.45, .8]], table: [-310, 341],
-  view: { x: -317.5, z: 344, dist: 52, yaw: -.22, pitch: .16, glow: .06, stand: [-309.6, 358.35, -.09, -.035] },
 };
 
 /** Fronts that a record describes: siding and the few features worth building. Where it names no color, the color is a guess. */
@@ -41,7 +40,7 @@ export const HAND = {
   'main-540': { wall: 'lap', color: WHITE }, 'house-59w-314s': { wall: 'stucco', color: STUCCO, trim: rgb(0x5b4030), brace: true, hood: 'gable' },
   'pfeffer-565': { wall: 'lap', color: WHITE }, 'house-1416e-947s': { wall: 'stucco', color: STUCCO, trim: rgb(0x6b4a36), brace: true, hood: 'gable' }, 'house-423w-1191s': { wall: 'lap', color: WHITE, hood: 'gable' },
   'house-627w-1320s': { wall: 'lap', color: GRAY, hood: 'gable' }, 'house-348e-1458s': { wall: 'stucco', color: STUCCO, trim: rgb(0x6b4a36), brace: true, hood: 'gable', over: 2.2 },
-  'house-313w-321s': { porch: PORCH, skip: [0, 3, 4], over: .5, wall: 'wide', roof: 'asphalt', color: rgb(0xa1dcca), trim: rgb(0x99cdbd), base: rgb(0x606862), shingles: rgb(0x80593f) },
+  'house-313w-321s': { porch: PORCH, skip: [0, 3, 4], over: .5, wall: 'wide', roof: 'asphalt', color: rgb(0xa1dcca), trim: rgb(0x99cdbd), base: rgb(0x606862) },
   '9th-410': { wall: 'brick', color: RUST }, 'f-310': { wall: 'brick', color: rgb(0xbd7b68) },
   'market-113-b': { wall: 'brick', color: RUST, front: 'bank' },
   '8th-705': { wall: 'brick', color: rgb(0xbf9079), front: 'tall' }, 'h-703': { wall: 'stucco', color: STUCCO },

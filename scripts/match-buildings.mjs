@@ -154,10 +154,25 @@ await withScripts(async (load) => {
     }
   }
 
+  // The two comparison houses have a measured wall or a porch corner
+  // to register against. Only the 3D plans change. Keep the same tolerance
+  // as for automatic matches and leave the original tracing in the atlas.
+  for (const o of out) {
+    const b = o.l[1921], plan = looks[b?.id]?.stands?.align1921;
+    if (!plan) continue;
+    if (plan.length !== b.parts.length) throw new Error('Check the 1921 parts of ' + b.id);
+    plan.forEach((poly, i) => {
+      const p = b.parts[i];
+      if (poly.length !== p.poly.length || poly.some((point, j) => spread(point, p.poly[j]) > DRAFTING))
+        throw new Error('Check the 1921 alignment of ' + b.id);
+      o.note(1921, p, { poly });
+    });
+  }
+
   const list = out.filter((o) => o.years.length > 1 || o.l[NOW]).map(({ l, years, special, kind, faces, roof, paint, drawn }) => ({
     ids: Object.fromEntries([...years, ...(l[NOW] ? [NOW] : [])].map((y) => [y, l[y].id])), kind, ...(special && { special }), ...(faces && { faces }), ...(roof.shape && { roof }), ...paint, ...(Object.keys(drawn).length && { drawn }),
   })).sort((a, b) => { const [p, q] = [a, b].map((o) => Object.entries(o.ids)[0]); return p[0] - q[0] || (p[1] < q[1] ? -1 : p[1] > q[1] ? 1 : 0); });
-  const about = 'Buildings that stand on more than one survey, matched by scripts/match-buildings.mjs from their outlines, walls and uses. The 3D town gives each of them one paint, roof and set of windows. Do not edit by hand: change the survey files and run the script again. ids gives the building in each year. kind is the use it had in most surveys. special marks one that the model draws by hand in some year. faces is the side it faces where a map does not say. roof is measured on the roof of 2026. paint and trim are the colors of a frame house as a record or picture of today has them. drawn lists, by year and part, what the model takes from another year: a height (2026 stands for the measured house), the covering that decides the slope of a roof (laid), or an outline that differs by 4 feet or less. The survey files keep what each map shows.';
+  const about = 'Buildings that stand on more than one survey, matched by scripts/match-buildings.mjs from their outlines, walls and uses. The 3D town gives each of them one paint, roof and set of windows. Change the survey files or looks.json and run the script again to update this file. ids gives the building in each year. kind is the use it had in most surveys. special marks one that the model draws by hand in some year. faces is the side it faces where a map does not say. roof is measured on the roof of 2026. paint and trim are the colors of a frame house as a record or picture of today has them. drawn lists, by year and part, what the model takes from another year: a height (2026 stands for the measured house), the covering that decides the slope of a roof (laid), or an outline adjusted by at most 4 feet along either axis. The survey files keep what each map shows.';
   const text = `{\n "about": ${JSON.stringify(about)},\n "buildings": [\n${list.map((o) => '  ' + JSON.stringify(o)).join(',\n')}\n ]\n}\n`;
   // What settle() writes on a building must not hide something that a survey records under the same name
   const own = ['line', 'seed', 'since', 'mostly', 'form', 'front'], taken = Object.entries(surveys).flatMap(([y, s]) => s.buildings.flatMap((b) => [...own.filter((k) => k in b), ...b.parts.flatMap((p) => ['traced', 'laid'].filter((k) => k in p))].map((k) => `${y} ${b.id} ${k}`)));

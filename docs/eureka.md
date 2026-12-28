@@ -106,7 +106,15 @@ deno run --no-config --no-lock --allow-read --allow-write --allow-env scripts/ma
 - **Fronts.** The door is on the side of that year’s address. A map without one borrows it from the others.
 - **2026.** A house that fits its 1921 outline has one paint in every year. A record or a street-level picture of today decides it where there is one, and otherwise it is imagined. Nothing shows the colors of 1921.
 - **Earlier surveys.** The two-storey bank and the Isaak elevator have a separate `viewFrom` in [looks.json](../website/eureka/data/looks.json) for 1913 and 1921. `ridgeWithCupola` aligns the main ridge with the cupola on those plans. Treat details carried back from the present as estimates unless a period source confirms them.
-- **Houses that look much as they did.** `stands` in [looks.json](../website/eureka/data/looks.json) gives the older years the windows, doors and chimney of a house in the street-level pictures. Numbers are feet east or south, height above the ground, width and height. It dresses 115 Main and the house at 306 First Avenue, and leaves out newer picture windows and siding. [seen.js](../website/eureka/js/modern/seen.js) draws them for 2026, so change both.
+- **Houses seen from the street.** `stands` in [looks.json](../website/eureka/data/looks.json) gives earlier surveys a house’s windows, doors and chimney. An opening gives the position east or south, height above the ground, width and height in feet. A chimney gives east, south, width and optionally height above grade.
+
+### Comparing 1921 and 2026
+
+Open [115 Main](http://localhost:8000/eureka/#2026/main-401-b) or [David and Hannah’s lot](http://localhost:8000/eureka/#2026/david), turn the view, then choose **Compare with 1921**. Both that button and the timeline keep the same framing. The two surveys use different ground elevations. [The field notes](../research/dossiers/places/eureka-south-dakota.md#from-the-street-in-august-2026) distinguish the standing buildings from the estimates for 1921.
+
+- For these comparisons, `stands.view` supplies one camera for both dates. The 2026 drawing uses the first match in `match_1921` to find the earlier record, even when the two IDs differ. This leaves the original match score and IDs intact.
+- `align1921` gives one polygon per part in survey order. The matching script checks that each coordinate stays within four feet of its tracing. The map and measurements use the original outlines. `crossGable` gives the wall height to the eaves and the two ridge heights above grade at 501 Pfeffer. The earlier house omits the later rear rooms.
+- `shingles` supplies a common roof color. The 2026 renderer also accepts an individual roof color on a building in `SEEN`. At close range the gold selection tint fades so dark roofs and glass retain their color.
 
 A match says that the plans look like one building. It is no proof of it. A frame building replaced in brick is never matched.
 

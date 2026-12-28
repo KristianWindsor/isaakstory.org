@@ -16,7 +16,7 @@ export function porch(h, windowStyle) {
   box(rect(x0, back - .1, x1, front), g - .75, y - .1, look.base, S.concrete);
   box(rect(x0, back, x1 + .12, front + .12), y - .12, y, DECK, S.deck);
   box(rect(steps[0], front, steps[1], front + q.tread), g - .4, b._porch.step, DECK, S.concrete);
-  h.body(t.parts[4].p, { open: true, roof: S.asphalt, cover: t.hand.shingles, over: .55, trim: WHITE });
+  h.body(t.parts[4].p, { open: true, roof: S.asphalt, cover: t.roofTone, over: .55, trim: WHITE });
   // An open entry beside the gable, then a low wall beneath the two dark bays.
   for (const x of posts) box(rect(x - .21, front - .56, x + .21, front - .04), y, beam, look.color);
   box(rect(x0, front - .58, x1, front), beam, beam + .5, WHITE);

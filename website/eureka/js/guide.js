@@ -1,6 +1,7 @@
 // Build the visitor guide from the selected survey. A place can have a history
 // even when there is no building to attach it to in this particular edition.
 import { bounds, Frame, gridAngle, inside } from './kit.js';
+import { comparison } from './continuity.js';
 import { sheetAt } from './atlas.js';
 import { cemeteryView, couple, david, family, richards, rose, walter } from './cemetery-plan.js';
 import { articleOn, fill, plain, readingLink, titlesById } from '../../history/links.js';
@@ -207,7 +208,8 @@ export class Guide {
       }
       if (terms.length) {
         const title = b => titles.get(this.year + '/' + b.id);
-        const description = b => [b.name, b.use, b.address, b.kind].join(' ');
+        const label = b => (this.measured || this.year === 1921) && comparison(b, this.year, this.townData.looks)?.label1921;
+        const description = b => [b.name, b.use, b.address, b.kind, label(b) || ''].join(' ');
         const records = this.survey.buildings.filter(b =>
           !this.known.has(b) && matches([description(b), title(b)].join(' ')));
         // “Bank of Eureka” is also part of “First National Bank of Eureka”. Prefer the period name.
@@ -218,7 +220,7 @@ export class Guide {
           const sheet = sheetAt(this.survey, b.spot.x, b.spot.z);
           const address = b.address || (sheet && !this.measured ? 'Sheet ' + sheet : this.info.label);
           const related = !matches(description(b)) && title(b);
-          add(this.forBuilding(b), b.name || b.use, related ? address + ' · ' + related : address);
+          add(this.forBuilding(b), label(b) || b.name || b.use, related ? address + ' · ' + related : address);
         }
       }
       if (!results.children.length) results.append(note('No match. Try a surname, a number, “hotel” or “' + (this.measured ? 'church' : 'Pfeffer') + '”.'));
@@ -240,12 +242,15 @@ export class Guide {
     const d = this.content, { year, measured } = this;
     const sheet = measured ? null : sheetAt(this.survey, spot.x, spot.z);
     const inside = covered(this.survey, spot.x, spot.z);
-    this.open('place', place?.title || b.name || b.use);
+    const paired = b && comparison(b, year, this.townData.looks);
+    const compareYear = paired && (year === 1921 ? 2026 : year === 2026 ? 1921 : null);
+    this.open('place', place?.title || (compareYear && paired.label1921) || b.name || b.use);
     if (place?.certainty) d.append(node('p', titleCase(place.certainty) + ' family connection to this site', 'byline'));
     const now = place?.today && titleCase(place.today);
     if (place?.where) d.append(note(measured && now || place.where));
     const links = node('div', '', 'place-links');
     d.append(links);
+    if (compareYear) links.append(button('Compare with ' + compareYear, () => this.chooseYear(compareYear), 'inline'));
     if (measured && place?.modernWalks && !document.body.classList.contains('map-only')) {
       for (const [name, stand] of Object.entries(place.modernWalks)) {
         links.append(button(name, () => this.walk(target, stand), 'inline'));
@@ -326,8 +331,8 @@ export class Guide {
       if (old && !place) {
         d.append(p(old[0] !== b.id ? 'It loosely fits an outline on the 1921 map. It could be the same building, altered.'
           : old[1] < .7 ? 'Two outlines on the 1921 map together fit its front, so it may be the same building.'
-          : 'It closely fits an outline on the 1921 map, so it may be the same building.'),
-        button('See it in 1921', () => this.chooseYear(1921), 'inline'));
+          : 'It closely fits an outline on the 1921 map, so it may be the same building.'));
+        if (!compareYear) d.append(button('See it in 1921', () => this.chooseYear(1921), 'inline'));
       }
       if (b.facade) d.append(note(b.facade));
       if (b.note) d.append(note(b.note));
@@ -335,7 +340,9 @@ export class Guide {
         const [east, south] = b.moved, across = Math.abs(east) > Math.abs(south);
         d.append(note(`Shown about ${Math.round(Math.hypot(east, south))} feet ${across ? (east > 0 ? 'east' : 'west') : (south > 0 ? 'south' : 'north')} of where this survey draws it, to line up with the other surveys.`));
       }
-      if (b.parts.some(part => part.traced)) d.append(note('Drawn in 3D with the outline of another survey, which is within about 4 feet of this one.'));
+      if (b.parts.some(part => part.traced)) d.append(note(this.townData.looks[b.id]?.stands?.align1921 && year === 1921
+        ? 'The 3D model aligns the walls with the house on this lot today. The map and dimensions keep the survey’s own outline.'
+        : 'Drawn in 3D with the outline of another survey, which is within about 4 feet of this one.'));
       if (b.parts.some(part => part.height_from)) {
         const dates = [...new Set(b.parts.filter(part => part.height_from).map(part => part.height_from[0]))].filter(y => y < 2000);
         if (dates.length) d.append(note('Some heights in this model come from matching outlines in ' + dates.join(' and ') + '.'));

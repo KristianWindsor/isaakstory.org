@@ -154,8 +154,26 @@
       "why": "Offsets in feet from the center on the long west front. The college postcard (college-card) shows five dormer groups under a cupola and stairs to doors on each side of the central projection. The 1921 inset places both porches."
     },
     "pfeffer-501": {
-      "porchEntry": [1893, 1898, 1904, 1913, 1921],
-      "why": "The dashed southeast corner on each fire map is a porch. The model places the entrance there. The maps leave its exact position open."
+      "paint": "#b6d4c5", "trim": "#566359",
+      "stands": {
+        "years": [1893, 1898, 1904, 1913, 1921],
+        "view": { "x": -317.5, "z": 344, "dist": 52, "yaw": -0.22, "pitch": 0.16, "stand": [-309.6, 358.35, -0.09, -0.035] },
+        "align1921": [
+          [[-303.95, 307.85], [-331.85, 307.85], [-331.85, 344.1], [-314.95, 344.1], [-314.95, 338.85], [-303.95, 338.85]],
+          [[-303.95, 338.85], [-314.95, 338.85], [-314.95, 344.1], [-303.95, 344.1]]
+        ],
+        "crossGable": { "eave": 10.2, "ridge": 17.7, "wing": 17.1 },
+        "chimney": [-319.2, 306.85, 2, 19.7],
+        "shingles": "#80593f",
+        "porch": 8.45, "porchPitch": 0.12,
+        "windows": {
+          "n": [["sash", -323.4, 4.6, 2.15, 3.2], ["sash", -323.4, 10.45, 2.25, 3.25], ["sash", -310, 3.2, 2.6, 4.6]],
+          "s": [["sash", -323.4, 2.7, 3, 5.3], ["sash", -323.4, 11.25, 2.5, 3.2], ["door", -312.1, 1.5, 2.9, 6.6], ["sash", -307.3, 3.5, 2.6, 4.2]],
+          "w": [["sash", 313.3, 4.2, 2.3, 3.6], ["sash", 322.6, 3.1, 2.8, 4.8], ["sash", 337.2, 3.1, 2.8, 4.8]],
+          "e": [["sash", 315, 3.3, 2.6, 4.5], ["sash", 326, 3.3, 2.8, 4.5]]
+        }
+      },
+      "why": "All five fire maps show a porch recessed into the southeast corner. We use the gable and chimney seen in August 2026 as guides to the earlier house. The old roof, paint, openings and chimney are estimates. The low rear additions appear only in 2026."
     },
     "pfeffer-403-b": {
       "jubilee": {
@@ -166,15 +184,23 @@
     "main-401-b": {
       "stands": {
         "years": [1913, 1921],
-        "chimney": [-309, 91, 1.9],
+        "label1921": "115 Main Street (1921)",
+        "view": { "x": -309, "z": 77, "dist": 78, "pitch": 0.21, "yaw": 2.76, "stand": [-293, 36, 2.82, 0.14] },
+        "align1921": [
+          [[-296.95, 78.75], [-321.15, 78.75], [-321.15, 103.25], [-296.95, 103.25]],
+          [[-298.55, 71.15], [-321.15, 71.15], [-321.15, 78.75], [-298.55, 78.75]]
+        ],
+        "chimney": [-309, 91, 2, 28.6],
+        "shingles": "#473c37",
+        "porch": 10.3, "porchPitch": 0.065,
         "windows": {
-          "n": [["sash", -316, 11.8, 2.5, 2.9], ["sash", -302.6, 11.8, 2.5, 2.9], ["sash", -316, 3.2, 2.6, 4.6], ["door", -309.6, 1.5, 2.9, 6.7], ["sash", -303.2, 3.2, 2.6, 4.6]],
+          "n": [["sash", -316, 11.8, 2.5, 2.9], ["sash", -302.6, 11.8, 2.5, 2.9], ["sash", -316, 3.2, 2.6, 4.6], ["door", -310.4, 1.5, 2.9, 6.7], ["sash", -303.2, 3.2, 2.6, 4.6]],
           "w": [["sash", 83.8, 3.6, 2.6, 4.6], ["sash", 96.6, 3.6, 2.6, 4.6]],
           "s": [["sash", -301.6, 12, 2.4, 2.4], ["sash", -306.4, 3.8, 2.6, 2.8], ["door", -301.2, 1.5, 2.8, 6.6]],
           "e": [["sash", 86, 3.6, 2.6, 4.2], ["sash", 97, 3.6, 2.6, 4.2]]
         }
       },
-      "why": "A house on this spot still fits the outline of 1921, so the model gives this one its height, roof, chimney, paint and most of its window places, from an aerial survey and street-level pictures. The wide windows and boards there now are later, so ordinary sashes and narrow boards stand in for them. Its old color is a guess."
+      "why": "The two-storey house fits the present roof closely. The model borrows its hipped roof and central chimney from the house in the August 2026 photographs. The 1921 map shows an open front porch. We estimate the early colors and window positions."
     },
     "third-103": {
       "stands": {

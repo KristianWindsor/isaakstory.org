@@ -1,5 +1,6 @@
 // A north-up mosaic of the original Sanborn sheets or USDA aerial photographs.
 // Keep each inset separate. Some have a different orientation from the main plan.
+import { Site } from './buildings.js';
 import { inside, distanceToEdge } from './kit.js';
 import { cemetery, traceRoads } from './cemetery-plan.js';
 
@@ -19,6 +20,10 @@ function path(g, poly) {
   g.closePath();
 }
 
+// The atlas shows the survey even when the 3D walls have been aligned.
+const outline = part => part.traced || part.poly;
+export const mapSite = survey => new Site(survey.buildings, outline);
+
 export class Atlas {
   constructor(canvas) {
     this.g = canvas.getContext('2d');
@@ -27,6 +32,7 @@ export class Atlas {
   load(survey) {
     if (this.survey === survey) return;
     this.survey = survey;
+    this.site = mapSite(survey);
     this.cemetery = cemetery(survey.year);
     this.images = new Map();
     this.last = '';
@@ -115,7 +121,7 @@ export class Atlas {
       g.strokeStyle = '#a53c1d';
       g.fillStyle = '#e79b373b';
       for (const p of b.parts) {
-        path(g, p.traced || p.poly); // as this sheet draws it
+        path(g, outline(p));
         g.fill();
         g.stroke();
       }

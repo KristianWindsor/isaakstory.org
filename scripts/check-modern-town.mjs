@@ -91,7 +91,7 @@ await withScripts(async (load) => {
   });
   // twenty minutes with the cats: one in the woman's lap most of the time, some on the railing, the porch, the sidewalk and the lawn, and none that stays put
   const porch = { ...HAND['house-313w-321s'].porch, y: 5.6, step: 5.2 }, lap = new Matrix4().makeRotationY(-Math.PI / 2).setPosition(porch.chair[0], porch.y + 2, porch.chair[1] + .5);
-  const [eyeX, eyeZ] = porch.view.stand;
+  const [eyeX, eyeZ] = data('looks').buildings['pfeffer-501'].stands.view.stand;
   check(streets.edge(eyeX, eyeZ) > 0, 'Walk here at David’s lot starts on the road');
   for (const seed of ['cats2026', 'another day']) {
     const cats = new Cats({ porch, h: () => 4.8, solid: hurdles({ site, streets, fixtures: [...things, ...plants] }, porch), rnd: seeded(seed) }), walked = cats.list.map(() => 0), aloft = cats.list.map(() => 0), seen = {}, frames = 20 * 60 * 30;

@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { Mesher, centroid, bounds, area, inside } from './kit.js';
 import { Builder, wallHeight } from './buildings.js';
-import { settle } from './continuity.js';
+import { comparison, settle } from './continuity.js';
 import { works } from './works.js';
 import { Signs } from './signs.js';
 import { TownMaterial, depthMaterial, stateTexture } from './materials.js';
@@ -20,19 +20,19 @@ export class Town extends THREE.Group {
     // Preserve the contiguous vertex range of each building in the batch.
     this.ranges = [];
     survey.buildings.forEach((b, i) => {
+      const look = town.looks[b.id], shared = comparison(b, survey.year, town.looks);
       const [x, z] = centroid(b.parts[0].poly); builder.m = mesher(x, z); builder.m.id = i + 1; builder.index = i;
       const start = builder.m.n, firstIndex = builder.m.m;
-      try { builder.raise(b); } catch (e) { console.error('Could not raise', b.id, e); }
+      try { builder.raise(b, shared); } catch (e) { console.error('Could not raise', b.id, e); }
       this.ranges.push({ cell: builder.m, start, count: builder.m.n - start, firstIndex, indices: builder.m.m - firstIndex });
       const top = Math.max(...b.parts.map((p) => (p.porch ? 9 : wallHeight(b, p)))) + (b.tower ? b.tower.top - b.eaves : 7);
-      this.state.image.data[(i + 1) * 4 + 3] = ground(x, z) - 1; b.spot = { x, z, y: ground(x, z), top }; if (b._view) b.spot.view = b._view;
+      this.state.image.data[(i + 1) * 4 + 3] = ground(x, z) - 1; b.spot = { x, z, y: ground(x, z), top, view: shared?.view ?? b._view };
       // Frame the photographed elevation, including spires and stacks
       // above the survey's wall height. Leave the plan coordinates alone.
-      const look = town.looks[b.id];
       const viewFrom = look?.jubilee?.years.includes(survey.year) ? look.jubilee.viewFrom
         : look?.marketFront?.[survey.year] || look?.ridgeWithCupola?.includes(survey.year) ? look.viewFrom : null;
-      if (viewFrom != null) {
-        b.spot.yaw = Math.PI * (1 - viewFrom / 180);
+      if (viewFrom != null) b.spot.yaw = Math.PI * (1 - viewFrom / 180);
+      if (viewFrom != null || shared) {
         for (let v = start; v < builder.m.n; v++) {
           b.spot.top = Math.max(b.spot.top, builder.m.pos[v * 3 + 1] - b.spot.y);
         }

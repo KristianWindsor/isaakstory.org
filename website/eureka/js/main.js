@@ -5,6 +5,7 @@ import { Sky } from './sky.js';
 import { Sun } from './light.js';
 import { Town } from './town.js';
 import { Site } from './buildings.js';
+import { comparison } from './continuity.js';
 import { centroid, clamp, lerp } from './kit.js';
 import { Season } from './season.js';
 import { Controls } from './controls.js';
@@ -129,7 +130,7 @@ async function start() {
     aside.y = box.height && compact() ? Math.round((box.top + 65 - innerHeight) / 2) : 0;
     // The close views aim just above grade. Leave room above them for the
     // roof and the tour invitation when the card occupies the lower screen.
-    if (compact() && box.height && $('tour').hidden && target?.building?._view && !controls.map) {
+    if (compact() && box.height && $('tour').hidden && target?.building?.spot?.view && !controls.map) {
       aside.y += Math.round(Math.max(0, box.top - 65) * .24);
     }
   }
@@ -201,8 +202,7 @@ async function start() {
     for (const t of [before, next]) {
       if (!t?.building) continue;
       const i = shown.town.survey.buildings.indexOf(t.building);
-      // Close views can soften the gold selection tint to keep dark panes legible.
-      if (i !== -1) shown.town.set(i, 'glow', t === target ? (t.spot.view?.glow ?? .54) : t === hover ? .85 : 0);
+      if (i !== -1) shown.town.set(i, 'glow', t === target ? .54 : t === hover ? .85 : 0);
     }
   }
   function clearHover() {
@@ -246,17 +246,18 @@ async function start() {
     const size = t.building ? Math.max(...dimensions(t.building._main || t.building.parts[0]), top) : 110;
     const yaw = t.spot.yaw ?? { s: .48, w: -1.4, n: Math.PI - .45, e: 1.16 }[t.building?.faces] ?? -.84;
     const factor = compact() ? 1.55 : 1;
-    if (view && !controls.map) { const { stand, mapSize, glow, ...from } = view; controls.fly({ ...from, dist: from.dist * factor }, 1.1); return; }
+    if (view && !controls.map) { const { stand, mapSize, ...from } = view; controls.fly({ ...from, dist: from.dist * factor }, 1.1); return; }
     const dist = controls.map ? (view?.mapSize || Math.max(225, size * 3)) : Math.max(125, size * 2.4, t.spot.yaw == null ? 0 : top * 3.15);
     controls.fly({ x, z, dist: dist * factor, pitch: .51, yaw }, 1.1);
   }
-  function select(t, focus) {
+  function select(t, focus, keepView = false) {
     clearHover();
     highlight('target', t);
     guide.show(t);
     frame();
     markers.build(t);
     permalink();
+    if (keepView) return;
     if (focus || (!controls.walking && (controls.view.dist > 470 || (t.spot.view && !controls.map)))) go(t);
     else if (!controls.walking) {
       controls.fly({ x: t.spot.x, z: t.spot.z }, .6);
@@ -317,7 +318,7 @@ async function start() {
       if (controls.map) {
         const pt = controls.ground(u, v);
         if (water && Math.hypot(pt.x - water.spot.x, pt.z - water.spot.z) <= water.radius) return 'water';
-        return controls.site.at(pt.x, pt.z, true)?.index;
+        return atlas.site.at(pt.x, pt.z, true)?.index;
       }
       const ray = controls.rayAt(u, v), b = shown.town.pick(ray);
       if (water) {
@@ -484,7 +485,7 @@ async function start() {
     } else {
       for (const b of survey.buildings) {
         const [x, z] = centroid(b.parts[0].poly);
-        b.spot = { x, z, y: 0, top: 0 };
+        b.spot = { x, z, y: 0, top: 0, view: comparison(b, year, place.looks)?.view };
       }
       town = { site: new Site(survey.buildings), survey };
     }
@@ -509,8 +510,12 @@ async function start() {
     $('hint').hidden = true;
     if (guide.page === 'place') {
       const same = old.place ? guide.list.find(t => t.place === old.place) : guide.counterpart(old.building, previous.year);
-      if (same) select(same, old.building?.id !== same.building?.id || !old.present);
-      else {
+      if (same) {
+        // A shared viewpoint marks two renderings of the same site. Keep
+        // the visitor’s own pan, zoom and bearing, including on the map.
+        const comparing = old.spot.view && old.spot.view === same.spot.view;
+        select(same, old.building?.id !== same.building?.id || !old.present, comparing);
+      } else {
         close();
         hint('Same view, new survey. Select a building to see its record.');
       }

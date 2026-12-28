@@ -47,7 +47,7 @@ function elevator(h) {
   // and one tall window on the south. Its roof projects beyond the measured walls.
   const { tower } = t.b, poly = clockwise(tower.poly), end = side(poly, 1), flank = side(poly, 2);
   h.body({ poly: offset(poly, poly.map(() => .85)), height: tower.eaves, top: tower.top, roof_shape: tower.roof },
-    { wall: S.ribbed, color: ZINC, from: 39, trim: IRON, over: .85, cover: rgb(0x655d53) });
+    { wall: S.ribbed, color: ZINC, from: 39, trim: IRON, over: .85, cover: t.roofTone });
   const mid = end.len / 2;
   patch(end, mid - 1.9, mid + 1.9, 48.4, 55, GRAY);
   patch(end, mid + 1.9, mid + 6.7, 44.2, 50, rgb(0x7e909b));
@@ -169,7 +169,7 @@ function warehouse(h) {
 // The 9th Street roof is a long narrow gable with one window above
 // another at each end. The wing to its east has a lower porch facing H.
 function david(h) {
-  const { t } = h, { color, shingles, porch: q } = t.hand;
+  const { t } = h, { color, porch: q } = t.hand, { roofTone: shingles } = t;
   const trim = rgb(0x474e49), frame = rgb(0x909184), sash = { trim, frame, glass: 'screen' };
   const main = t.parts[0].p, wing = t.parts[3].p;
   const style = { color, wall: S.wide, trim: rgb(0x685a4b), cover: shingles, over: .55 };
@@ -198,7 +198,8 @@ function david(h) {
   north.sash(ridge, 4.6, 2.15, 3.2, sash);
   north.sash(ridge, 10.45, 2.25, 3.25, sash);
   const brick = rgb(0x894735);
-  h.chimney(-319.2, 306.85, -.6, 19.7, 2, brick);
+  const [x, z, width, height] = t.shared.chimney;
+  h.chimney(x, z, -.6, height, width, brick);
   const entry = h.wall('w', 2), rear = h.wall('n', 2);
   entry.door(304.1, 1.95, { wide: 2.8, glass: 'full', color: WHITE, trim, high: 6.5 });
   entry.block(302.91, 305.29, 2.63, 3.65, .09, WHITE);
@@ -288,7 +289,7 @@ function shed(h) {
 
 export const VISIT = {
   'f4-elevator-1': {
-    hand: { wall: 'ribbed', color: ZINC, trim: IRON, parapet: false, skip: [4], dress: { 1: ['ribbed', WHITE], 3: ['ribbed', WHITE] } },
+    hand: { wall: 'ribbed', color: ZINC, roofTone: rgb(0x5c5651), trim: IRON, parapet: false, skip: [4], dress: { 1: ['ribbed', WHITE], 3: ['ribbed', WHITE] } },
     draw: elevator, view: { x: 495, z: -310, dist: 196, pitch: .24, yaw: 1.15, stand: [613, -324, 1.68, .2] },
   },
   'market-229': {
