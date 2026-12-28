@@ -205,6 +205,25 @@ li a:hover {
     border: 1px solid #e0d8cf;
 }
 
+/* ── Encyclopedia articles on the chapter's history ── */
+.behind {
+    margin-top: 3.5rem;
+    font-size: .95rem;
+}
+
+.behind h2 {
+    font-size: .78rem;
+    font-weight: normal;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #766859;
+    margin: 0 0 .3rem;
+}
+
+.behind p { margin: 0; }
+
+.behind + .bottom-nav { margin-top: 1.5rem; }
+
 /* ── Bottom prev/next navigation ── */
 .bottom-nav {
     display: flex;

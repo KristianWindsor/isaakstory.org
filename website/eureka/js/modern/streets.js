@@ -1,8 +1,8 @@
 // Paved streets: how far any point is from the edge of the pavement, how high the surface lies there, and where curbs stand.
-import { clamp, distanceToEdge, lerp, smooth } from '../kit.js';
+import { bounds, clamp, clockwise, distanceToEdge, lerp, smooth } from '../kit.js';
 import { Terrain } from '../ground.js';
 
-/** Part of the plan covered by the ground pictures in textures/2020. Feet east and south, and feet to the pixel. */
+/** Part of the plan covered by the ground pictures in textures/2026. Feet east and south, and feet to the pixel. */
 export const FRAME = { x: -3603, z: -2995, w: 6900, d: 5600, px: 2 };
 /** The even part of the ground mesh. Beyond it the cells widen toward the horizon. */
 export const FIELD = { x0: -3900, x1: 4500, z0: -3200, z1: 3200 };
@@ -22,6 +22,15 @@ export function along(line, s, off = 0) {
   }
 }
 
+/** A lot that stands above the sidewalk: its level through three points [east, south, feet], and the width of the bank along each side. */
+function raised({ poly, level: [[x0, z0, y0], [x1, z1, y1], [x2, z2, y2]], bank }) {
+  const p = clockwise(poly), turned = p[0] !== poly[0], [ux, uz, uy, vx, vz, vy] = [x1 - x0, z1 - z0, y1 - y0, x2 - x0, z2 - z0, y2 - y0], k = ux * vz - uz * vx, a = (uy * vz - uz * vy) / k, b = (ux * vy - uy * vx) / k;
+  const width = (i) => (Array.isArray(bank) ? bank[turned ? (2 * p.length - 2 - i) % p.length : i] : bank);
+  const sides = p.map(([x, z], i) => { const [X, Z] = p[(i + 1) % p.length], l = Math.hypot(X - x, Z - z); return [x, z, (Z - z) / l, (x - X) / l, width(i)]; });
+  const wide = Math.max(...sides.map((s) => s[4])), [bx0, bz0, bx1, bz1] = bounds(p);
+  return { sides, level: [a, b, y0 - a * x0 - b * z0], box: [bx0 - wide, bz0 - wide, bx1 + wide, bz1 + wide] };
+}
+
 export class Streets {
   /** `step` is the spacing of the ground mesh, whose flat triangles are the ground everywhere. */
   constructor(survey, far, { px = FRAME.px, step = 25 } = {}) {
@@ -32,6 +41,7 @@ export class Streets {
     this.nz = Math.round((FIELD.z1 - FIELD.z0) / step) + 1;
     this.feet = new Float32Array(this.nx * this.nz);
     for (let j = 0, k = 0; j < this.nz; j++) for (let i = 0; i < this.nx; i++) this.feet[k++] = this.terrain.height(FIELD.x0 + i * step, FIELD.z0 + j * step);
+    this.lots = (survey.lots || []).map(raised);
     this.px = px; this.w = FRAME.w / px; this.h = FRAME.d / px;
     this.measure();
     this.edges = this.trace();
@@ -39,7 +49,20 @@ export class Streets {
   }
 
   /** Bare ground, without the streets cut into it. */
-  base(x, z) {
+  base(x, z) { const y = this.plain(x, z); return y + this.rise(x, z, y); }
+  /** How far a raised lot lifts the ground here. Its bank is too steep for the mesh, so the lot has a finer one of its own. */
+  rise(x, z, y = this.plain(x, z)) {
+    let up = 0;
+    for (const { box, sides, level: [a, b, c] } of this.lots) {
+      if (x < box[0] || z < box[1] || x > box[2] || z > box[3]) continue;
+      let k = 1;
+      for (const [px, pz, nx, nz, bank] of sides) { const out = (x - px) * nx + (z - pz) * nz; if (out > 0) k = Math.min(k, bank ? 1 - smooth(0, bank, out) : 0); }
+      up = Math.max(up, k * Math.max(0, a * x + b * z + c - y));
+    }
+    return up;
+  }
+  /** The ground of the coarse mesh. */
+  plain(x, z) {
     const u = (x - FIELD.x0) / this.step, v = (z - FIELD.z0) / this.step;
     if (u < 0 || v < 0 || u >= this.nx - 1 || v >= this.nz - 1) return this.terrain.height(x, z);
     const i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j, k = j * this.nx + i, f = this.feet;

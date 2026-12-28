@@ -1,6 +1,7 @@
 import { Atlas } from './atlas.js';
 import { inYear, project } from './geo.js';
 import { MapView, color, marker, stripes } from './map.js';
+import { articleOn, fill, readingLink } from '../../history/links.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...children) => {
@@ -13,8 +14,6 @@ const load = async path => {
     if (!response.ok) throw new Error(`${path}: ${response.status}`);
     return response.json();
 };
-// Encyclopedia articles about places on the map. It works without them.
-const articles = load('/history/index.json').catch(() => ({}));
 const VIEWS = {
     // Upright screens get the tall view, which keeps Kulm and Sofiental clear of the zoom buttons
     center: [[7, 57], [33, 45.5]], tall: [[13, 57], [32, 43.4]],
@@ -30,7 +29,7 @@ const [data, story] = await Promise.all([load('/borders/data/map.json'), load('/
 const atlas = new Atlas(data, story), map = new MapView($('map'), atlas, story), slider = $('slider');
 const events = story.events, eventYears = events.map(e => e.year);
 // What the box on the map describes: the point under the mouse, or else the spot last tapped
-let hovered = null, tapped = null;
+let hovered = null, tapped = null, placeArticle;
 let year = 1793, place = null, playing = 0, settle = 0;
 $('loading').remove();
 
@@ -66,7 +65,7 @@ function write() {
     $('when').textContent = event.year === year ? `${year}` : `Most recent event: ${event.year}`;
     if ($('title').textContent !== event.title) {
         $('title').textContent = event.title;
-        $('text').textContent = event.text;
+        fill($('text'), event.text);
     }
     $('titles').replaceChildren(...story.countries.map(country => {
         const title = inYear(country.titles, year), ruler = inYear(country.rulers, year), chip = el('span', { className: 'chip' });
@@ -82,6 +81,7 @@ function write() {
 
 function choose(next) {
     place = next;
+    placeArticle = null;
     tapped = null;
     map.spot = place?.at ?? null;
     const [x, y] = place ? map.toScreen(place.at) : [0, 0];
@@ -102,12 +102,14 @@ function choose(next) {
         Object.assign(button.dataset, { from: row.from, to: row.to });
         return el('li', {}, button);
     });
-    const more = el('div');
+    const more = el('p');
     $('place').replaceChildren(el('h3', { textContent: place.name ?? 'The spot you picked' }),
-        ...place.note ? [el('p', { textContent: place.note })] : [], more, el('ol', {}, ...rows));
-    if (place.id) articles.then(all => {
-        const [slug, article] = Object.entries(all).find(([, a]) => a.borders === next.id) ?? [];
-        if (slug) more.append(el('p', {}, el('a', { href: `/history/${slug}`, textContent: `Read the history of ${article.title}` })));
+        ...place.note ? [fill(el('p'), place.note)] : [], more, el('ol', {}, ...rows));
+    if (place.id) articleOn('borders', place.id).then(article => {
+        if (!article || !more.isConnected) return;
+        placeArticle = article;
+        more.append(readingLink(article));
+        if (tapped) tell(); // include the new link when positioning the popup
     });
     write();
 }
@@ -172,7 +174,7 @@ const sign = home => {
     return c;
 };
 const key = [
-    [sign(true), 'Where the Isaak family probably lived that year'],
+    [sign(true), 'The Isaak family’s home region that year'],
     [sign(false), 'The family’s places in other years'],
     ...[['de', 'Prussia, then Germany'], ['dd', 'East Germany'], ['pl', 'Poland'], ['ru', 'Russia and the Soviet Union'], ['at', 'Austria'],
         ['tr', 'Ottoman Empire, then Turkey'], ['ro', 'Moldavia, Wallachia and Romania'], ['', 'Other countries']]
@@ -186,8 +188,7 @@ $('key').append(...key.map(([chip, text]) => el('li', {}, chip, el('span', { tex
 const option = p => el('option', { value: p.id, textContent: p.name });
 const cities = story.cities.map(city => {
     const now = city.names.at(-1)[1], others = new Set(city.names.map(n => n[1]).filter(n => n !== now));
-    return { ...city, id: now.toLowerCase().replaceAll('ł', 'l').normalize('NFD').replace(/[^a-z]+/g, ''),
-        name: others.size ? `${now} (${[...others].join(', ')})` : now };
+    return { ...city, name: others.size ? `${now} (${[...others].join(', ')})` : now };
 });
 const choices = [...story.places, ...cities].map(p => ({ ...p, at: project(p.lon, p.lat) }));
 $('places').append(el('optgroup', { label: 'Isaak family places' }, ...choices.slice(0, story.places.length).map(option)),
@@ -200,7 +201,9 @@ map.onpick = (point, pointer) => {
     const near = map.markerAt(point) ?? choices.find(p => { const s = map.toScreen(p.at); return Math.hypot(s[0] - point[0], s[1] - point[1]) < 14 && (p.from || p.rank <= map.rank); });
     choose(near ?? { at });
     const mouse = pointer === 'mouse';
-    if (mouse) hovered = point; else tapped = place.at;
+    hovered = mouse ? point : null;
+    if (!mouse) tapped = place.at;
+    tell();
     // A finger gets its answer on the map, so on a narrow screen the page stays where it is
     if (mouse || wide.matches) showPlace();
 };
@@ -215,11 +218,17 @@ function tell() {
     const d = region < 0 ? null : atlas.describe(region, year), lines = d ? [d.name, d.territory, d.how].filter(Boolean) : [];
     tip.hidden = !d;
     if (!d) return;
-    const shown = [...lines, hovered ? 'mouse' : 'finger'].join('\n');
+    const article = !hovered && placeArticle;
+    if (article) lines.unshift(article.title);
+    const shown = [...lines, hovered ? 'mouse' : 'finger', article?.url].join('\n');
     if (tip.dataset.shown !== shown) {
         tip.dataset.shown = shown;
-        tip.replaceChildren(...lines.map((line, i) => el(i ? 'div' : 'b', { textContent: line })),
-            ...hovered ? [] : [el('button', { textContent: 'All years', onclick: showPlace })]);
+        tip.replaceChildren(...lines.map((line, i) => el(i ? 'div' : 'b', { textContent: line })));
+        if (!hovered) {
+            const actions = el('div', { className: 'tip-actions' }, el('button', { textContent: 'All years', onclick: showPlace }));
+            if (article) actions.append(readingLink(article));
+            tip.append(actions);
+        }
     }
     const x = Math.min(point[0] + 14, map.w - tip.offsetWidth - 6), y = point[1] + 18 + tip.offsetHeight > map.h ? point[1] - tip.offsetHeight - 10 : point[1] + 18;
     tip.style.left = `${Math.max(6, x)}px`;

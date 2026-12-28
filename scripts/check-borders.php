@@ -183,8 +183,11 @@ $spots = [
     'Holytsia' => ['lon' => 28.9894, 'lat' => 45.7494],
 ];
 $spots += array_column($story['places'], null, 'name');
+$ids = array_column([...$story['places'], ...$story['cities']], 'id');
+checkBorders(count($ids) === count($story['places']) + count($story['cities']) && $ids === array_unique($ids), 'Each place and city needs its own ID');
 foreach ($story['cities'] as $city) {
     checkYears($city['names'], 'names of ' . end($city['names'])[1]);
+    checkBorders(preg_match('/^[a-z]+$/D', $city['id']) === 1, "A city’s ID can hold only a to z: $city[id]");
     checkBorders(in_array($city['rank'], [1, 2, 3], true), 'A city needs a rank from 1 to 3');
     $spots[end($city['names'])[1]] = $city;
 }

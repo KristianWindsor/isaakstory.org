@@ -35,6 +35,8 @@ The family’s neighbors are nearby. Hepperle, a rival hardware merchant and may
 
 In 1922 the new American Legion Auxiliary began decorating veterans’ graves and cleaning up Eureka’s two cemeteries. Four of its charter members were Isaaks: Eva, Lorchen, Mathilda and Elizabeth.[^legion] The church planned an addition to its cemetery about 1947.[^1964] It now covers nearly five acres and has more than twelve hundred recorded graves. A steel gateway marks the entrance, and rows of evergreens shelter the west side.[^today]
 
+The [family tree](/family-tree/) on this site stands on the cemetery’s hill, with the stones and evergreens left out.
+
 Eureka City Cemetery, about half a mile to the northwest, is separate.
 
 ## References

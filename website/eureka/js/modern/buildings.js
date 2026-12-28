@@ -1,11 +1,13 @@
-// The buildings of 2020. Outline, heights, roof and roof color are measured. Walls, windows, doors and lettering
+// The buildings of 2026. Outline, heights, roof and roof color are measured. Walls, windows, doors and lettering
 // are imagined from the building's use, except where a record describes the front (looks.js).
 import { Wall, area, bounds, centroid, clamp, clockwise, lerp, rgb, seeded, shade } from '../kit.js';
 import { chimney, spaced } from '../carpentry.js';
-import { Site } from '../buildings.js';
+import { Site, oldPaint } from '../buildings.js';
 import { along, cover, heightAt, offset, planes, profile, slope } from './roofs.js';
 import { BRICKS, DOORS, HAND, HOUSES, KEPT, PAINT, SIGNS, SKIN as S, STEEL, WHITE, draw } from './looks.js';
 import { BRONZE, CEMENT, SILVER, VINYL, awning, door, overhead, pane, ring, sash, shopfront, stoop } from './openings.js';
+import { porch, recess, sheltered } from './porch.js';
+import { SEEN, dressed } from './seen.js';
 
 const SHOP = new Set(['store', 'bank', 'office', 'hall', 'hotel', 'fire', 'garage', 'lumber']), PLAIN = new Set(['warehouse', 'granary', 'garage', 'fire', 'lumber', 'elevator']);
 const MEAN = { [S.asphalt]: 1.16, [S.seam]: 1.02, [S.membrane]: 1.03 }, FACE = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] }, STONE = rgb(0xd8d2c4), FASCIA = rgb(0xeeeeea);
@@ -18,9 +20,11 @@ export class ModernBuilder {
   /** A part with its roof planes and the lie of the ground round it. */
   part(p) {
     if (this.known.has(p)) return this.known.get(p);
-    const poly = clockwise(p.poly), g = poly.map(([x, z]) => this.ground(x, z)), mean = g.reduce((a, b) => a + b, 0) / g.length, q = { p, poly, mean, hi: Math.max(...g), lo: Math.min(...g), roof: planes(p, mean), area: Math.abs(area(poly)) };
+    const poly = clockwise(p.poly), g = (this.raised(poly) ? offset(poly, poly.map(() => -1)) : poly).map(([x, z]) => this.ground(x, z)), mean = g.reduce((a, b) => a + b, 0) / g.length, q = { p, poly, mean, hi: Math.max(...g), lo: Math.min(...g), roof: planes(p, mean), area: Math.abs(area(poly)) };
     this.known.set(p, q); return q;
   }
+  /** Whether a corner may lie on the edge of a raised lot, where the ground drops. */
+  raised(poly) { return (this.survey.lots || []).some((l) => { const [x0, z0, x1, z1] = bounds(l.poly); return poly.some(([x, z]) => x > x0 - 2 && x < x1 + 2 && z > z0 - 2 && z < z1 + 2); }); }
   /** The roof standing just outside a wall, if there is one. */
   beside(w, s, out = .9) { const [x, z] = w.plan(s, out), q = this.site.at(x, z); return q && !q.part.open ? { y: heightAt(this.part(q.part).roof, x, z), index: q.index, part: q.part } : null; }
   /** True where a window from y up to the eaves would look into the open. */
@@ -28,14 +32,14 @@ export class ModernBuilder {
   headroom(w, s, half) { return Math.min(along(w.line, s - half), along(w.line, s + half)); }
 
   raise(b) {
-    const rnd = seeded(b.id), hand = HAND[b.id] || {}, parts = b.parts.map((p) => this.part(p)), solid = parts.filter((q) => !q.p.open), main = (solid.length ? solid : parts).reduce((a, q) => (size(q) > size(a) ? q : a)), k = b.kind;
+    const rnd = seeded(b.id), seen = SEEN[b.id], hand = seen?.hand || HAND[b.id] || {}, parts = b.parts.map((p) => this.part(p)), solid = parts.filter((q) => !q.p.open), main = (solid.length ? solid : parts).reduce((a, q) => (size(q) > size(a) ? q : a)), k = b.kind;
     const t = { b, rnd, hand, k, main, parts, walls: [], face: FACE[b.faces] || this.street(main) }; b._main = main.p;
     t.look = this.look(t); t.home = k === 'dwelling' || k === 'hotel' && main.p.storeys < 2 || k === 'shed' || k === 'autohouse' || k === 'bandstand';
     const rise = k === 'dwelling' ? (main.p.height > 10.4 ? 1.9 : 1.1) : k === 'church' || k === 'school' ? 1.2 : b.id === 'market-113-b' ? 3 : k === 'hotel' ? .7 : .3; t.floor = main.hi + rise;
-    for (const q of parts) if (q.p.open) this.shelter(t, q); else if (k === 'bandstand') this.gazebo(t, q); else this.body(t, q);
+    for (const [i, q] of parts.entries()) if (hand.skip?.includes(i)) continue; else if (q.p.open) this.shelter(t, q); else if (k === 'bandstand') this.gazebo(t, q); else this.body(t, q);
     if (k === 'bandstand') return; // all posts and roof
-    t.out = t.walls.filter((w) => w.open && w.len > 3.2); t.front = this.frontWall(t);
-    if (k === 'dwelling') this.house(t); else if (k === 'autohouse') this.carport(t); else if (k === 'church') this.church(t); else if (k === 'hotel') this.lodging(t);
+    t.out = t.walls.filter((w) => w.open && w.len > 3.2); t.front = hand.porch ? null : this.frontWall(t); if (hand.porch) porch(this, t);
+    if (seen) dressed(this, t); else if (k === 'dwelling') this.house(t); else if (k === 'autohouse') this.carport(t); else if (k === 'church') this.church(t); else if (k === 'hotel') this.lodging(t);
     else if (k === 'shed') this.shed(t); else if (PLAIN.has(k) || k === 'stable') this.works(t); else this.shop(t);
   }
 
@@ -48,7 +52,8 @@ export class ModernBuilder {
 
   look({ b, rnd, hand, k, main }) {
     const given = b.parts.map((p) => p.wall).find(Boolean), steel = PLAIN.has(k), l = { trim: VINYL, base: CEMENT };
-    const [kept, paint] = [KEPT[b.id]].flat(); let wall = hand.wall || kept, color = hand.color || paint;
+    const [kept, paint] = [KEPT[b.id]].flat(), old = k === 'dwelling' && !given && !kept && !SEEN[b.id] && !Object.keys(hand).length && b.line && oldPaint(b); let wall = hand.wall || kept, color = hand.color || paint;
+    if (old) [wall, color] = ['lap', old]; // a house of the old maps keeps its imagined paint
     if (!wall) {
       if (given === 'brick') wall = 'brick'; else if (given === 'concrete') wall = 'block'; else if (given === 'iron') wall = 'ribbed';
       else if (steel) wall = 'ribbed';
@@ -59,12 +64,13 @@ export class ModernBuilder {
     if (!color) color = wall === 'brick' ? draw(rnd, BRICKS) : wall === 'ribbed' && k !== 'dwelling' ? draw(rnd, STEEL) : wall === 'block' ? draw(rnd, [[WHITE, 3], [PAINT.CREAM, 2], [[.86, .85, .83], 2]]) : wall === 'stucco' ? draw(rnd, [[PAINT.CREAM, 5], [WHITE, 3], [PAINT.ALMOND, 2], [PAINT.TAN, 1]]) : draw(rnd, HOUSES);
     if (k === 'elevator') { wall = 'ribbed'; color = b.id === 'f4-elevator-1' ? rgb(0xc9c8c2) : rgb(0xe3e5e4); }
     Object.assign(l, { wall: S[wall], color, masonry: ['brick', 'block', 'stucco'].includes(wall), steel: wall === 'ribbed' && k !== 'dwelling' });
-    if (hand.trim) l.trim = hand.trim; else if (!l.steel && color !== WHITE && rnd() < .12) l.trim = PAINT.ALMOND; if (l.steel) l.trim = draw(rnd, [[WHITE, 5], [shade(color, .62), 3], [rgb(0x5b4636), 1]]);
+    if (hand.base) l.base = hand.base; if (hand.trim) l.trim = hand.trim; else if (!l.steel && color !== WHITE && rnd() < .12) l.trim = PAINT.ALMOND; if (l.steel && !hand.trim) l.trim = draw(rnd, [[WHITE, 5], [shade(color, .62), 3], [rgb(0x5b4636), 1]]);
     l.door = rnd.pick(DOORS); l.over = hand.over ?? (k === 'dwelling' ? 1.35 : k === 'church' ? 1.1 : steel ? .7 : .8); l.brick = l.wall === S.brick;
     return l;
   }
   /** Covering and color of one roof. Bright roofs without a record are taken for metal. */
   roofLook(t, q) {
+    if (t.hand.roofs) return { layer: S[t.hand.roofs[0]], color: t.hand.roofs[1] };
     const c = q.p.roof_color ? hex(q.p.roof_color) : [.5, .49, .46], bright = Math.min(...c), low = slope(q.roof) < .1, k = t.k;
     const layer = t.hand.roof ? S[t.hand.roof] : low ? S.membrane : q.p.roof === 'metal' ? S.seam : q.p.roof ? S.asphalt : PLAIN.has(k) || bright > .74 || (SHOP.has(k) && bright > .6) ? S.seam : S.asphalt;
     return { layer, color: shade(c, MEAN[layer] || 1) };
@@ -79,15 +85,15 @@ export class ModernBuilder {
       for (let i = 0; i < n; i++) { const o = this.beside(w, w.len * (i + .5) / n); if (!o) continue; if (o.index === this.index) { mine++; if (o.y > eave + .2 || (Math.abs(o.y - eave) <= .2 && this.part(o.part).area > q.area)) tall++; } else other++; if (o.y > heightAt(roof, ...w.plan(w.len * (i + .5) / n)) - .25) cover++; }
       w.joined = mine >= n / 2; w.party = other >= n * .4; w.hidden = cover === n; w.into = w.joined && tall >= mine / 2;
     }
-    const parapet = flush && (k !== 'elevator' || !p.top), thick = r.layer === S.seam ? .32 : small ? .36 : .52;
+    const parapet = flush && t.hand.parapet !== false && (k !== 'elevator' || !p.top), thick = r.layer === S.seam ? .32 : small ? .36 : .52;
     // the boards along a roof stand a little in front of the wall below
-    const wallBy = edges.map((w) => (w.joined ? (w.into ? .9 : 0) : w.party ? 0 : -Math.min(over, w.len * .2))), roofBy = edges.map((w) => (w.joined && w.into ? .9 : w.joined || w.party || flush ? (parapet ? 0 : .05) : .12)), inner = offset(poly, wallBy), outer = offset(poly, roofBy), floor = Math.max(t.floor, q.hi + .25);
+    const wallBy = edges.map((w) => (w.joined ? (w.into ? .9 : 0) : w.party ? 0 : -Math.min(over, w.len * .2))), roofBy = edges.map((w) => (w.joined && w.into ? .9 : w.joined || w.party || flush ? (parapet ? 0 : .05) : .12)), under = t.hand.porch && sheltered(t.hand.porch, p), inner = offset(poly, wallBy).map((c) => (under ? recess(t.hand.porch, c) : c)), outer = offset(poly, roofBy), floor = Math.max(t.floor, q.hi + .25);
     // walls
     inner.forEach((a, i) => {
       const e = edges[i], w = new Wall(a, inner[(i + 1) % inner.length]); if (w.len < .4 || w.n[0] * e.n[0] + w.n[1] * e.n[1] < .5) return;
       const front = w.n[0] * t.face[0] + w.n[1] * t.face[1] > .8; w.line = profile(w, roof).map(([s, y]) => [s, y - (parapet ? 0 : .08)]);
       if (parapet && !e.joined) { const top = Math.max(...w.line.map((c) => c[1])); w.parapet = true; w.line = front ? [[0, Math.max(top, high) + (p.storeys > 1 ? 1.6 : 2)], [w.len, Math.max(top, high) + (p.storeys > 1 ? 1.6 : 2)]] : w.line.map(([s, y]) => [s, y + .7]); }
-      Object.assign(w, { part: q, open: !e.joined && !e.party, front, floor, joined: e.joined, party: e.party, low: this.ground(...w.plan(w.len / 2, 1)), inset: Math.max(0, -wallBy[i]) }); t.walls.push(w);
+      Object.assign(w, { part: q, open: !e.joined && !e.party && !(under && front), front, floor, joined: e.joined, party: e.party, low: this.ground(...w.plan(w.len / 2, 1)), inset: Math.max(0, -wallBy[i]), porch: under && w.n[1] > .8 }); t.walls.push(w);
       if (!(e.hidden && !w.parapet)) this.wall(t, w, q);
     });
     // roof, underside and the boards along its edge
@@ -103,13 +109,13 @@ export class ModernBuilder {
 
   /** One wall from the ground to the roof, with its foundation, corner boards and parapet cap. */
   wall(t, w, q) {
-    const { look, hand } = t, m = this.m, floor = w.floor, front = w.front && hand.face, layer = front ? S[hand.face] : look.wall, color = front ? hand.faceColor : look.color, foot = q.lo - 1.2, sill = look.steel ? foot : Math.min(floor - .45, along(w.line, 0) - 1), low = look.steel && t.wainscot ? w.low + 3.4 : sill;
-    if (sill > foot + .1) w.quad(m, -.05, w.len + .05, foot, sill, t.b.kind === 'dwelling' ? -.05 : .04, S.concrete, look.base, [.6, .6, .9, .9]);
+    const { look, hand } = t, m = this.m, floor = w.floor, front = w.front && hand.face, at = t.parts.indexOf(q), own = hand.dress && (hand.dress[(Math.abs(w.n[0]) > Math.abs(w.n[1]) ? (w.n[0] > 0 ? 'e' : 'w') : w.n[1] > 0 ? 's' : 'n') + at] || hand.dress[at]), layer = own ? S[own[0]] : front ? S[hand.face] : look.wall, color = own ? own[1] : front ? hand.faceColor : look.color, foot = q.lo - 1.2, sill = look.steel ? foot : Math.min(floor - .45, along(w.line, 0) - 1), low = look.steel && t.wainscot ? w.low + 3.4 : sill;
+    if (sill > foot + .1) w.quad(m, -.05, w.len + .05, foot, sill, t.b.kind === 'dwelling' ? -.05 : .04, hand.footing ? S[hand.footing] : S.concrete, look.base, [.6, .6, .9, .9]);
     if (low > sill) w.quad(m, 0, w.len, sill, low, .02, layer, look.trim === WHITE ? shade(color, .62) : look.trim, [.65, .65, .9, .9], [[0, sill - floor], [w.len, sill - floor], [w.len, low - floor], [0, low - floor]]);
     const split = hand.upper || hand.band ? floor + 9 : 0, tall = Math.min(...w.line.map((c) => c[1])), pts = (y) => [[0, y], [w.len, y], ...w.line.slice().reverse()], put = (list, c, l = layer) => m.face(list.map(([s, y]) => w.at(s, y)), list.map(([s, y]) => [s + w.len * .37, y - floor]), l, c, list.map(([, y], i) => (i < 2 ? .82 : 1)));
     if (split && tall > split - 2.5) { const y = Math.min(split, tall - .4); put([[0, sill], [w.len, sill], [w.len, y], [0, y]], color); put(pts(y), hand.upper || color); w.block(m, 0, w.len, y - .35, y + .35, .12, S.paint, look.trim, 0); } else put(pts(low), color);
     if (hand.timber && w.line.length > 2) { const [a, b] = [Math.min(w.line[0][1], w.line.at(-1)[1]), w.line.reduce((p, c) => (c[1] > p[1] ? c : p))]; w.block(m, .2, w.len - .2, a - .3, a + .25, .1, S.paint, look.trim, 0); for (let s = 2.2; s < w.len - 1.5; s += 2.6) { const y = along(w.line, s) - .5; if (y > a + 1) w.block(m, s - .2, s + .2, a, Math.min(y, b[1]), .08, S.paint, look.trim, 0, { under: false }); } }
-    if (!look.masonry && !front && w.len > 4) for (const [a, b] of [[-.02, .36], [w.len - .36, w.len + .02]]) { const y = Math.min(along(w.line, a), along(w.line, b)); w.quad(m, a, b, sill, y, .06, S.paint, look.trim); }
+    if (!look.masonry && !front && !w.porch && w.len > 4) for (const [a, b] of [[-.02, .36], [w.len - .36, w.len + .02]]) { const y = Math.min(along(w.line, a), along(w.line, b)); w.quad(m, a, b, sill, y, .06, S.paint, look.trim); }
     if (w.parapet) { // a metal cap, and the back of the wall as seen over the roof
       const cap = front && hand.faceColor ? STONE : look.steel ? look.trim : rgb(0xc9c7c0);
       for (let j = 1; j < w.line.length; j++) { const [[s0, y0], [s1, y1]] = [w.line[j - 1], w.line[j]], P = (s, y, o) => w.at(s, y, o); m.face([P(s0, y0 + .12, .12), P(s1, y1 + .12, .12), P(s1, y1 + .12, -.75), P(s0, y0 + .12, -.75)], [[s0, 0], [s1, 0], [s1, 1], [s0, 1]], S.paint, cap); m.face([P(s0, y0 - .25, .12), P(s1, y1 - .25, .12), P(s1, y1 + .12, .12), P(s0, y0 + .12, .12)], [[s0, 0], [s1, 0], [s1, .4], [s0, .4]], S.paint, shade(cap, .94)); m.face([P(s1, y1 - 3, -.75), P(s0, y0 - 3, -.75), P(s0, y0 + .12, -.75), P(s1, y1 + .12, -.75)], [[s1, 0], [s0, 0], [s0, 3], [s1, 3]], S.concrete, [.84, .83, .8], .85); }
@@ -265,10 +271,10 @@ export class ModernBuilder {
   /** Shops, offices, halls, the school and the hospital. Every front on the street gets glass; other walls stay plain. */
   shop(t) {
     const { rnd, look, b, k, hand, main } = t, m = this.m, sign = SIGNS[b.id], fronts = t.out.filter((w) => w.n[0] * t.face[0] + w.n[1] * t.face[1] > .85 && w.len > 7 && w.part.area > 160), far = Math.max(...fronts.map((w) => { const [x, z] = w.plan(w.len / 2); return x * t.face[0] + z * t.face[1]; }));
-    const line = fronts.filter((w) => { const [x, z] = w.plan(w.len / 2); return x * t.face[0] + z * t.face[1] > far - 7; }), style = hand.front || (k === 'school' || main.area > 9000 ? 'school' : k === 'bank' || k === 'office' || (k === 'hall' && !/Senior/.test(b.use)) ? 'office' : 'glass'), lead = line.reduce((a, w) => (!a || w.len * (w.part === main ? 1.4 : 1) > a.len * (a.part === main ? 1.4 : 1) ? w : a), null);
-    // it is a Sunday: shelves in the shops, blinds in the clinics and offices, and the lights out in many of the rest
-    const trade = b.use + ' ' + (sign || []).join(' '); t.room = /store|food|pharmacy|market|dollar|lumber|parts/i.test(trade) ? 'goods' : /clinic|chamber|office|bank|senior|insurance/i.test(trade) ? 'blinds' : draw(seeded(b.id + 'room'), [['dark', 4], ['goods', 3], ['blinds', 3]]);
-    t.metal = rnd() < .45 ? BRONZE : SILVER; t.panel = hand.panel || draw(rnd, [[WHITE, 4], [PAINT.CREAM, 3], [PAINT.TAN, 2], [rgb(0x5b4636), 2], [rgb(0x41545f), 1], [PAINT.SAGE, 1]]);
+    const line = fronts.filter((w) => { const [x, z] = w.plan(w.len / 2); return x * t.face[0] + z * t.face[1] > far - 7; }), style = hand.front || (k === 'school' || main.area > 9000 ? 'school' : ['bank', 'office', 'hall'].includes(k) ? 'office' : 'glass'), lead = line.reduce((a, w) => (!a || w.len * (w.part === main ? 1.4 : 1) > a.len * (a.part === main ? 1.4 : 1) ? w : a), null);
+    // shelves in the shops, blinds in the clinics and offices, and the lights out in many of the rest
+    const trade = b.use + ' ' + (sign || []).join(' '); t.room = /^former/i.test(trade) ? 'dark' : /store|shop|food|salon|market|dollar|lumber|parts/i.test(trade) ? 'goods' : /clinic|chamber|office|bank|city hall|library|church|realty|veterinary/i.test(trade) ? 'blinds' : draw(seeded(b.id + 'room'), [['dark', 4], ['goods', 3], ['blinds', 3]]);
+    t.metal = rnd() < .45 ? BRONZE : SILVER; t.panel = draw(rnd, [[WHITE, 4], [PAINT.CREAM, 3], [PAINT.TAN, 2], [rgb(0x5b4636), 2], [rgb(0x41545f), 1], [PAINT.SAGE, 1]]);
     for (const w of t.out) {
       if (line.includes(w)) { if (style === 'school' && w.len < 60 && w !== lead) this.bands(t, w); else this.front(t, w, style, w === lead ? sign : null); continue; }
       const F = w.floor, L = w.len; if (L < 9) continue;
@@ -296,23 +302,22 @@ export class ModernBuilder {
       if (style === 'bank') { // three arched openings, the outer two bricked up, between stone pilasters
         for (const f of [.02, .335, .665, .98]) w.block(m, L * f - .9, L * f + .9, F - 2, F + top - 2.6, .4, S.concrete, STONE); w.block(m, 0, L, F + top - 2.6, F + top - 1.9, .8, S.concrete, STONE); for (let s = .6; s < L - .4; s += 1.1) w.block(m, s - .25, s + .25, F + top - 3.1, F + top - 2.6, .5, S.concrete, STONE);
         for (const [f, open] of [[.18, 0], [.5, 1], [.82, 0]]) { const s = L * f, r = Math.min(2.8, L * .11), arc = Array.from({ length: 9 }, (_, i) => [s + Math.cos(i / 8 * Math.PI) * r, F + 7.4 + Math.sin(i / 8 * Math.PI) * r]), list = [[s - r, open ? F : F + 1.6], [s + r, open ? F : F + 1.6], ...arc]; m.face(list.map(([u, v]) => w.at(u, v, .05)), list.map(([u, v]) => [u * 1.03, v - F]), open ? S.window : S.brick, open ? [1, 1, 1] : shade(face, .86)); arc.slice(1).forEach((q, i) => m.beam(w.at(...arc[i], .1), w.at(...q, .1), .2, S.concrete, STONE, .5)); }
-        door(m, w, L / 2, F, { color: BRONZE, trim: BRONZE, glass: 'full', wide: 3.4 }); stoop(m, w, L / 2, F, w.low, { wide: 8, deep: 4 }); label = { y: F + top - 1.7, tall: 1.3, wide: L * .3, back: null, off: .1 };
+        door(m, w, L / 2, F, { color: BRONZE, trim: BRONZE, glass: 'full', wide: 3.4 }); stoop(m, w, L / 2, F, w.low, { wide: 8, deep: 4 }); label = { y: F + top - 1.7, tall: 1.3, wide: L * .5, back: null, off: .1 };
       } else {
-        // letters clear the canopy over the door, where the wall or a gable gives them room
-        const lid = Math.min(9.5, head + 1) + .35, room = this.headroom(w, L / 2, Math.min(13, L * .4)) - F; if (room > lid + 1.6) { label.y = F + lid; label.tall = Math.min(label.tall, room - lid - .4); }
-        for (const f of door_) { shopfront(m, w, L * f - 3.6, L * f + 3.6, F, F + Math.min(8.4, head), { frame, glass: 'dark', at: .5, low: .7 }); w.block(m, L * f - 4.6, L * f + 4.6, F + Math.min(8.8, head + .4), F + Math.min(9.5, head + 1), 3.6, S.paint, frame); }
+        // letters clear the canopy over the door, where the wall or a gable gives them room. A low front has only the letters
+        const lid = Math.min(9.5, head + 1) + .35, room = this.headroom(w, L / 2, Math.min(13, L * .4)) - F, clear = room > lid + 2.6; if (clear) { label.y = F + lid; label.tall = Math.min(label.tall, room - lid - .4); }
+        for (const f of door_) { shopfront(m, w, L * f - 3.6, L * f + 3.6, F, F + Math.min(8.4, head), { frame, glass: 'dark', at: .5, low: .7 }); if (clear || !sign) w.block(m, L * f - 4.6, L * f + 4.6, F + Math.min(8.8, head + .4), F + Math.min(9.5, head + 1), 3.6, S.paint, frame); }
         for (const s of spaced(L, L / (n + 1), 5)) if (door_.every((f) => Math.abs(s - L * f) > 6.4) && here(s, 2.6)) { const y = F + (style === 'tall' ? .5 : 2.6), h = style === 'tall' ? head - .6 : 4.6; pane(m, w, s - 2.4, s + 2.4, y, y + h, .02, 'blinds'); w.quad(m, s - .08, s + .08, y, y + h, .06, S.paint, frame); ring(m, w, s - 2.4, s + 2.4, y, y + h, .18, .1, frame); }
         if (two) for (const s of spaced(L, 9, 4.6)) if (here(s, 2, F + 12)) { pane(m, w, s - 1.9, s + 1.9, F + 13, F + 17.4, .02, 'blinds'); ring(m, w, s - 1.9, s + 1.9, F + 13, F + 17.4, .18, .1, frame); }
       }
     } else {
-      const a = 1.1, z = L - 1.1, big = L > 58, glassy = big ? [L * .3, L * .7] : [a, z], panel = t.panel, solid = style === 'solid';
-      if (style === 'panel') w.block(m, .3, L - .3, F + .05, F + head + 1.9, .1, S.wide, panel, 0, { under: false });
-      if (solid || style === 'block') { for (const f of style === 'block' ? [.3, .7] : [.2, .82]) if (here(L * f, 3)) { const h = style === 'block' ? 5.4 : 4; pane(m, w, L * f - 3.4, L * f + 3.4, F + 2.4, F + 2.4 + h, .02, solid ? 'dark' : t.room); ring(m, w, L * f - 3.4, L * f + 3.4, F + 2.4, F + 2.4 + h, .22, .12, frame); } door(m, w, style === 'block' ? L * .06 + 2 : L / 2, F, { color: frame, trim: frame, glass: 'full' }); if (hand.band) for (const y of [head, head + 1.6]) w.block(m, 0, L, F + y, F + y + .7, .08, S.brick, shade(face, .62)); }
-      else if (style === 'pair') { for (const [p, q, f] of [[.05, .47, .86], [.53, .95, .14]]) shopfront(m, w, L * p, L * q, F, F + head - .6, { frame, at: f, base: shade(face, .8), baseLayer: S.brick }); }
-      else shopfront(m, w, ...glassy, F, F + (style === 'panel' ? head - .3 : head), { frame, twin: L > 34, at: big ? .5 : rnd() < .55 ? .5 : rnd() < .5 ? .16 : .84, glass: t.room, base: style === 'panel' ? shade(panel, .9) : look.masonry ? shade(face, .78) : panel, baseLayer: look.brick ? S.brick : S.paint, low: big ? .8 : 1.8 });
+      const a = 1.1, z = L - 1.1, big = L > 58, glassy = big ? [L * .3, L * .7] : [a, z], panel = t.panel;
+      if (style === 'solid') { for (const f of [.2, .82]) if (here(L * f, 3)) { pane(m, w, L * f - 3.4, L * f + 3.4, F + 2.4, F + 6.4, .02, 'dark'); ring(m, w, L * f - 3.4, L * f + 3.4, F + 2.4, F + 6.4, .22, .12, frame); } door(m, w, L / 2, F, { color: frame, trim: frame, glass: 'full' }); if (hand.band) for (const y of [head, head + 1.6]) w.block(m, 0, L, F + y, F + y + .7, .08, S.brick, shade(face, .62)); }
+      else if (style === 'pair') { for (const [p, q, f] of [[.05, .47, .86], [.53, .95, .14]]) shopfront(m, w, L * p, L * q, F, F + head - .6, { frame, at: f, glass: t.room, base: shade(face, .8), baseLayer: S.brick }); }
+      else shopfront(m, w, ...glassy, F, F + head, { frame, twin: L > 34, at: big ? .5 : rnd() < .55 ? .5 : rnd() < .5 ? .16 : .84, glass: t.room, base: look.masonry ? shade(face, .78) : panel, baseLayer: look.brick ? S.brick : S.paint, low: big ? .8 : 1.8 });
       if (!sign && style === 'glass' && rnd() < .5) w.block(m, .4, L - .4, F + head + .3, F + Math.min(head + 2.6, top - .6), .22, rnd() < .5 ? S.ribbed : S.wide, panel); else if (sign && style !== 'pair' && !hand.band) { w.block(m, .4, L - .4, F + head + .2, F + Math.min(head + 3, top - .4), .24, S.paint, sign[2] ? shade(face, .9) : panel); label.off = .3; label.y = F + head + .5; label.tall = clamp(Math.min(head + 3, top - .4) - head - .6, 1.2, 2.3); }
-      const roll = rnd(), cloth = rnd.pick([rgb(0x7c2a26), rgb(0x24513a), rgb(0x2f4a68), rgb(0x5d6166)]); if (hand.awning) awning(m, w, .4, L - .4, F + head - .4, F + head + 2.6, 3.6, S.asphalt, hand.awningColor, { valance: .5 }); else if (style === 'glass' && !big && roll < .34) awning(m, w, a - .5, z + .5, F + head - .9, F + head + 1.1, 3.4, S.paint, cloth); else if (style === 'glass' && roll < .52) { w.block(m, .2, L - .2, F + head - .1, F + head + .45, 4.6, S.paint, [.88, .88, .86]); for (const q of [L * .12, L * .88]) m.beam(w.at(q, F + head + .4, 4.3), w.at(q, Math.min(F + top, F + head + 3.6), .1), .1, S.paint, [.3, .3, .3]); }
-      if (two) { const n = Math.max(2, Math.round((L - 3) / 6.4)), y = F + 13; for (let i = 0; i < n; i++) { const s = L * (i + .5) / n, blank = !hand.arches && rnd() < .2; if (!here(s, 1.7, y) || F + top < y + 6) continue; if (blank) w.quad(m, s - 1.5, s + 1.5, y, y + 5.2, .04, S.wide, shade(panel, .95)); else sash(m, w, s, y, 3, hand.arches ? 4.6 : 5.2, { trim: look.brick ? STONE : look.trim, frame: VINYL, glass: rnd.pick(['blinds', 'curtains', 'dark']) }); if (hand.arches) { const arc = Array.from({ length: 7 }, (_, j) => [s + Math.cos(j / 6 * Math.PI) * 1.75, y + 4.8 + Math.sin(j / 6 * Math.PI) * 1.1]); m.face(arc.map(([u, v]) => w.at(u, v, .09)), arc.map(([u, v]) => [u, v]), S.paint, STONE); } } }
+      const roll = rnd(), cloth = rnd.pick([rgb(0x7c2a26), rgb(0x24513a), rgb(0x2f4a68), rgb(0x5d6166)]); if (style === 'glass' && !big && roll < .34) awning(m, w, a - .5, z + .5, F + head - .9, F + head + 1.1, 3.4, S.paint, cloth); else if (style === 'glass' && roll < .52) { w.block(m, .2, L - .2, F + head - .1, F + head + .45, 4.6, S.paint, [.88, .88, .86]); for (const q of [L * .12, L * .88]) m.beam(w.at(q, F + head + .4, 4.3), w.at(q, Math.min(F + top, F + head + 3.6), .1), .1, S.paint, [.3, .3, .3]); }
+      if (two) { const n = Math.max(2, Math.round((L - 3) / 6.4)), y = F + 13; for (let i = 0; i < n; i++) { const s = L * (i + .5) / n, blank = rnd() < .2; if (!here(s, 1.7, y) || F + top < y + 6) continue; if (blank) w.quad(m, s - 1.5, s + 1.5, y, y + 5.2, .04, S.wide, shade(panel, .95)); else sash(m, w, s, y, 3, 5.2, { trim: look.brick ? STONE : look.trim, frame: VINYL, glass: rnd.pick(['blinds', 'curtains', 'dark']) }); } }
       if (hand.deco) for (const [f, h] of [[.5, 2.4], [.38, 1.5], [.62, 1.5]]) w.block(m, L * f - L * .06, L * f + L * .06, F + top - .2, F + top + h, .5, S.brick, face, -.4);
     }
     if (sign && label.tall > .9) { const wide = Math.min(label.wide, Math.max(sign[0].length, (sign[1] || '').length * .5) * label.tall * (sign[1] ? .5 : .74) + 1.5); this.signs.panel(m, w, L / 2 - wide / 2, L / 2 + wide / 2, label.y, label.y + label.tall, label.off, sign[0], { sub: sign[1], back: label.back, ink: sign[3] || '#2b2b2b' }); }

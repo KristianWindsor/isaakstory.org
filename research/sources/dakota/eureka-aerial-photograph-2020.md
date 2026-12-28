@@ -12,11 +12,11 @@ transcription: "Two tiles joined, cropped to the town and resampled from 60 cent
 place: "Eureka, McPherson County, South Dakota. Upper left corner 45.777777, -99.635328. Lower right 45.762420, -99.608290."
 period: "19 July 2020"
 scope: "The whole town, Lake Eureka and the fields around them."
-relevance: "Shows what covers the Isaak lots now. The roofs, trees and streets of the 2020 town data were checked against it."
+relevance: "Shows what covers the Isaak lots. The old storefronts on the west side of the 600 block of 7th Street, once Market Street, still stand. They came down in 2025."
 related:
+  - "eureka-aerial-photograph-2025.md: the same view five years later."
   - "eureka-sanborn-fire-insurance-maps-1893-1921.md: the same blocks from 1893 to 1921."
   - "eureka-town-plats.md: the lots and blocks."
-  - "../../../website/eureka/data/2020.json: measurements of the buildings in the photograph."
 ---
 
 # Aerial Photograph of Eureka, South Dakota, 19 July 2020

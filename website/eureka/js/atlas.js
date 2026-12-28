@@ -1,4 +1,4 @@
-// A north-up mosaic of the original Sanborn sheets, or the aerial photograph of 2020. The web copies are at 25%.
+// A north-up mosaic of the original Sanborn sheets, or the aerial photograph of July 2025. The web copies are at 25%.
 // Keep each inset separate. Some have a different orientation from the main plan.
 import { inside, distanceToEdge } from './kit.js';
 
@@ -29,14 +29,14 @@ export class Atlas {
     this.images = new Map();
     this.last = '';
     const notice = document.getElementById('map-note');
-    const legend = survey.records ? 'Aerial photograph, July 19, 2020 · USDA' : survey.year === 1921 ? 'Sheet 1 includes 1939 revisions' : 'Sanborn maps · Library of Congress';
+    const legend = survey.records ? 'Aerial photograph, July 14, 2025 · USDA' : survey.year === 1921 ? 'Sheet 1 includes 1939 revisions' : 'Sanborn maps · Library of Congress';
     notice.textContent = survey.records ? 'Loading the photograph…' : 'Loading survey sheets…';
     const loads = [];
-    for (const { sheet } of survey.sheets) {
+    for (const { sheet, image } of survey.sheets) {
       if (this.images.has(sheet)) continue;
       const img = new Image();
       this.images.set(sheet, img);
-      img.src = '/eureka/archive/' + survey.year + '-sheet-' + sheet + '.jpg';
+      img.src = '/eureka/archive/' + (image || survey.year + '-sheet-' + sheet + '.jpg');
       loads.push(img.decode().finally(() => { this.last = ''; }));
     }
     Promise.allSettled(loads).then(results => {
@@ -84,7 +84,7 @@ export class Atlas {
       g.strokeStyle = '#a53c1d';
       g.fillStyle = '#e79b373b';
       for (const p of b.parts) {
-        path(g, p.poly);
+        path(g, p.traced || p.poly); // as this sheet draws it
         g.fill();
         g.stroke();
       }

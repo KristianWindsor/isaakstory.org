@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { air } from '../materials.js';
 import { build, corners } from './cars.js';
 import { at } from './routes.js';
+import { FlyingCopy } from '../loose.js';
 
 const M = new THREE.Matrix4(), W = new THREE.Matrix4(), X = new THREE.Vector3(), Y = new THREE.Vector3(), Z = new THREE.Vector3(), C = new THREE.Color(), NONE = new THREE.Matrix4().makeScale(0, 0, 0);
 
@@ -22,6 +23,18 @@ export class Fleet extends THREE.Group {
     if (!this.kinds.has(name)) this.kinds.set(name, build(name, { small: this.small, aniso: this.small ? 4 : 8 }));
     return this.kinds.get(name);
   }
+  /** What a crash needs to know about a car. */
+  equip(q) {
+    const { spec } = this.kind(q.name), [back, front] = spec.long, { across, tall } = spec, long = front - back, mid = (front + back) / 2;
+    Object.assign(q, {
+      tall, boxes: [[mid, tall * .33, 0, long, tall * .52, across], [mid - long * .06, tall * .78, 0, long * .52, tall * .42, across * .84]],
+      toggle: () => this.sort(),
+      model: (life, body) => {
+        const { k, wheels } = this.groups.find((g) => g.name === q.name);
+        return new FlyingCopy(life, body, [{ geometry: k.body, material: k.material, at: [q.m], color: q.own }, { geometry: k.wheel, material: k.material, at: wheels.map((w) => q.m.clone().multiply(w)), color: 0xffffff }]);
+      },
+    });
+  }
   /** Give every parked and moving car its place in the shared meshes. */
   build() {
     this.meshes?.forEach((m) => { m.removeFromParent(); m.dispose(); });
@@ -37,6 +50,7 @@ export class Fleet extends THREE.Group {
     this.shade.geometry.setAttribute('size', new THREE.InstancedBufferAttribute(new Float32Array(this.shade.count * 3), 3));
     this.shade.frustumCulled = false; this.shade.renderOrder = 2; this.add(this.shade); this.meshes.push(this.shade);
     for (const q of this.moving) this.place(q);
+    for (const q of [...this.parked, ...this.moving]) this.equip(q);
     this.sort();
   }
   place(q) {
@@ -51,7 +65,7 @@ export class Fleet extends THREE.Group {
     for (const g of this.groups) {
       let full = 0, plain = 0;
       for (const q of this.parked) {
-        if (q.name !== g.name) continue;
+        if (q.name !== g.name || q.flying) continue;
         q.m ??= stance(this.h, g.k.spec, q.x, q.z, q.dx, q.dz);
         if (Math.hypot(q.x - eye.x, q.z - eye.z, eye.y - this.ground(q)) < this.near) { g.body.setMatrixAt(full, q.m); g.body.setColorAt(full, C.set(q.own)); g.wheels.forEach((w, i) => g.rims.setMatrixAt(full * 4 + i, M.multiplyMatrices(q.m, w))); full++; }
         else { g.low.setMatrixAt(plain, q.m); g.low.setColorAt(plain, C.set(q.own)); plain++; }
@@ -70,15 +84,15 @@ export class Fleet extends THREE.Group {
   update(dt, eye, ahead = []) {
     if (eye && this.seen.distanceTo(eye) > this.near * .16) this.sort(eye);
     for (const q of this.moving) {
-      if (q.claimed) continue;
+      if (q.claimed || q.flying) continue;
       const front = this.kind(q.name).spec.long[1]; let want = at(q.round, q.s)[2];
       // brake evenly, at 17 feet per second squared, to stop 4 feet short of whatever is in the way
       const stop = (p, along, across) => { const x = p.x - q.x, z = p.z - q.z, a = x * q.dx + z * q.dz; if (a > 0 && Math.abs(z * q.dx - x * q.dz) < across + 3.2) want = Math.min(want, Math.sqrt(34 * Math.max(0, a - front - along - 4))); };
       const car = (p) => { const s = this.kind(p.name).spec, l = Math.max(-s.long[0], s.long[1]), w = s.across / 2, c = Math.abs(p.dx * q.dx + p.dz * q.dz), t = Math.abs(p.dx * q.dz - p.dz * q.dx); stop(p, c * l + t * w, t * l + c * w); };
       for (const p of ahead) stop(p, 5, 1.8);
       if (this.ride) car(this.ride);
-      for (const p of this.parked) if (p.left) car(p); // where the visitor got out
-      for (const o of this.moving) if (o !== q && !o.claimed && (o.dx * q.dx + o.dz * q.dz > .4 || o.order < q.order)) car(o);
+      for (const p of this.parked) if (p.left && !p.flying) car(p); // where the visitor got out
+      for (const o of this.moving) if (o !== q && !o.claimed && !o.flying && (o.dx * q.dx + o.dz * q.dz > .4 || o.order < q.order)) car(o);
       if (q.waiting) want = 0;
       q.v += Math.max(-26 * dt, Math.min(8 * dt, want - q.v)); q.v = Math.max(0, q.v); q.s += q.v * dt; q.roll += q.v * dt;
       this.place(q);
@@ -87,8 +101,9 @@ export class Fleet extends THREE.Group {
       if (!g.running) continue;
       let full = 0, plain = 0;
       for (const q of g.moving) {
-        this.shade.setMatrixAt(q.shade, q.claimed ? NONE : q.m);
-        if (q.claimed) continue;
+        const gone = q.claimed || q.flying;
+        this.shade.setMatrixAt(q.shade, gone ? NONE : q.m);
+        if (gone) continue;
         if (Math.hypot(q.x - this.seen.x, q.z - this.seen.z, this.seen.y - this.ground(q)) > this.near * 1.3) { g.passing.setMatrixAt(plain, q.m); g.passing.setColorAt(plain++, C.set(q.own)); continue; }
         g.running.setMatrixAt(full, q.m); g.running.setColorAt(full, C.set(q.own));
         g.wheels.forEach((w, j) => { M.multiplyMatrices(q.m, w); W.makeRotationZ(-q.roll / g.k.spec.wheel.radius * (j % 2 ? -1 : 1)); g.turning.setMatrixAt(full * 4 + j, M.multiply(W)); });
@@ -102,7 +117,7 @@ export class Fleet extends THREE.Group {
   }
   /** Take one car out, or put one in, without disturbing the rest. */
   remove(q) { if (q.round) q.claimed = true; this.parked = this.parked.filter((o) => o !== q); this.sort(); }
-  leave(q) { q.m = null; q.claimed = false; q.left = true; if (!this.groups.some((g) => g.name === q.name)) { this.parked.push(q); this.build(); } else { this.parked.push(q); this.sort(); } }
+  leave(q) { q.m = null; q.claimed = false; q.left = true; if (!this.groups.some((g) => g.name === q.name)) { this.parked.push(q); this.build(); } else { this.parked.push(q); this.equip(q); this.sort(); } }
   dispose() { this.meshes.forEach((m) => m.dispose()); this.shade.geometry.dispose(); this.shade.material.dispose(); for (const k of this.kinds.values()) k.dispose(); }
 }
 

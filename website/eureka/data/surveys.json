@@ -1,12 +1,12 @@
 {
-  "about": "The years on the timeline, in order: five fire-insurance surveys, and the town measured from the air in 2020. 'weather' says what the season in the model rests on. Building data is in <year>.json.",
+  "about": "The years on the timeline, in order: five fire-insurance surveys, and the town of 2026, measured from the air. 'weather' says what the season in the model rests on. Building data is in <year>.json.",
   "start": 1893,
   "surveys": [
     {
       "year": 1893,
       "label": "November 1893",
       "headline": "Six years after the first train",
-      "text": "Find the hardware store on Main. Across town, 20 granaries and 15 saloons appear in the tracing. On Pfeffer the survey stops at Third Street. People could have lived farther west.",
+      "text": "Find the hardware store on Main. Across town, 20 granaries and 15 saloons appear in the tracing. On Pfeffer the survey stops at Third Street, just short of Gottlieb Isaak’s lot.",
       "people": "552 people lived here at the census of 1890.",
       "weather": "The November scene imagines a dry, cold day with bare grass.",
       "sources": [
@@ -19,7 +19,7 @@
       "year": 1898,
       "label": "October 1898",
       "headline": "Wheat town at the end of the line",
-      "text": "Farmers haul wheat as far as 65 miles to reach the railway. Compare the granaries along Market with the water tower on Main. The survey now reaches farther west on Pfeffer, bringing the school and the house on Gottlieb Isaak’s lot into view.",
+      "text": "Farmers haul wheat as far as 65 miles to reach the railway. Compare the granaries along Market with the water tower on Main. The survey now reaches farther west on Pfeffer, bringing the school and the house on [Gottlieb Isaak’s](/family-tree/#person/c152) lot into view.",
       "people": "961 people lived here at the census of 1900.",
       "weather": "The golden grass suggests a dry autumn afternoon at harvest time.",
       "sources": [
@@ -32,7 +32,7 @@
       "year": 1904,
       "label": "February 1904",
       "headline": "The railway goes north",
-      "text": "The railway extended north in 1902. Farmers could take wheat to other stations. Compare Market Street in 1898 and 1904. The tracings show 4 granaries where the earlier survey showed 18.",
+      "text": "The railway [extended north in 1902](/history/eureka-south-dakota#everything-was-temporary). Farmers could take wheat to other stations. Compare Market Street in 1898 and 1904. The tracings show 4 granaries where the earlier survey showed 18.",
       "people": "961 people lived here at the census of 1900.",
       "weather": "The snow suggests a South Dakota winter. The survey gives only the month.",
       "sources": [
@@ -58,7 +58,7 @@
       "year": 1921,
       "label": "June 1921",
       "headline": "A garage behind the store",
-      "text": "The survey labels the Isaak store “Variety” and shows a building for a car behind it. The tracing includes 67 private auto houses. A round reservoir stands near the old water tower site. Parts of sheet 1 carry June 1939 corrections.",
+      "text": "The survey labels the [Isaak store](/history/mewing-isaak-hardware#the-variety-store) “Variety” and shows a building for a car behind it. The tracing includes 67 private auto houses. A round reservoir stands near the old water tower site. Parts of sheet 1 carry June 1939 corrections.",
       "people": "1,200 people lived here at the census of 1920.",
       "weather": "The green fields and leafy trees suggest early summer.",
       "sources": [
@@ -67,15 +67,16 @@
       ]
     },
     {
-      "year": 2020,
-      "label": "July 2020",
+      "year": 2026,
+      "label": "2026",
       "headline": "The same streets, now paved",
-      "text": "The building at Main and Second, now G Avenue and 8th Street, appears to be the Isaak store. Nearly all the old streets are still here, paved and renamed. The tracks are gone. Look for the bare diagonal they left across the town.",
-      "people": "813 people lived here at the census of 2020.",
-      "weather": "The browning lawns, the full trees and the empty streets follow an aerial photograph taken on Sunday, July 19, 2020.",
+      "text": "Look for the site of the Isaak store at Main and Second, now G Avenue and 8th Street. Nearly all the old streets are still here, paved and renamed. The tracks are gone, but they left a bare diagonal across the town. On 7th Street, once Market, a row of old storefronts came down in 2025.",
+      "people": "About 775 people lived here in July 2025, by the Census Bureau’s estimate.",
+      "weather": "This is the town as it stood in December 2026, shown in its summer colors. They follow an aerial photograph taken on July 14, 2025.",
       "sources": [
-        "map-2020",
-        "census-2020",
+        "map-2026",
+        "satellite-2026",
+        "population-2025",
         "dossier"
       ]
     }

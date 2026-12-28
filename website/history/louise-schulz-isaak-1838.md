@@ -1,8 +1,8 @@
 ---
 tree: c152s
 aliases: Louise Isaak; Luise Schulz; Louisa Isaack
+novel: give-us-this-day; the-locked-wells; it-has-been-decided; the-crossing; wide-open-spaces; the-quiet-son; in-this-place-we-do-not-want-to-die; the-hardware-store; the-golden-wedding
 facts:
-  Born: February 25, 1838 · Kulm, Bessarabia
   Parents: Johann Schulz and Christina Winter
   Spouse: Gottlieb Isaak
   Children: 12
@@ -10,7 +10,7 @@ facts:
 ---
 # Louise Schulz
 
-Louise Schulz (1838–1905) was a Black Sea German farm woman who was born in the colony of [Kulm](kulm-bessarabia.md) in Bessarabia and emigrated to Dakota Territory in 1878. She had twelve children, nine of whom lived to celebrate her golden wedding. For most of her life she lived close to her own large family. Her parents and at least four of her brothers and sisters also settled in Dakota.
+Louise Schulz (1838–1905) was a Black Sea German farm woman who was born in the colony of [Kulm](kulm-bessarabia.md) in Bessarabia and emigrated to Dakota Territory in 1878. She had twelve children, nine of whom lived to celebrate her golden wedding. Several Schulz families from Kulm settled near her in Dakota.
 
 ![Studio portrait of an older couple seated, the woman in a dark dress with a white bow at her throat, with a boy and a young woman standing behind them](../img/photos/1890-gottlieb-louise-isaak-family.jpg)
 
@@ -18,23 +18,23 @@ Louise Schulz (1838–1905) was a Black Sea German farm woman who was born in th
 
 ## Childhood
 
-Louise was born in Kulm on February 25, 1838, the daughter of Johann Schulz and Christina Winter.[^birth] Both parents had been born in Poland and came to Bessarabia as young people.[^census-1880] Winters and Schulzes were among the families who founded the colony.[^founding] Louise was the eighth of at least eleven children, whose births run from 1825 to 1846.[^siblings]
+Louise was the daughter of Johann Schulz and Christina Winter. She was born in Kulm on February 25, 1838,[^birth] the eighth of at least eleven children.[^siblings] Both parents were born in Poland.[^census-1880] Winters and Schulzes were among the families who founded the colony.[^founding]
 
 She was eight when a new schoolteacher arrived from Klöstitz. He had 250 pupils, who came to school only in winter, when there was no field work.[^school] Louise learned to read and write.[^census-1900] Outside school, girls learned to spin, weave and sew, and they helped in the fields.[^women]
 
 ## Marriage and loss
 
-She was sixteen when she married [Gottlieb Isaak](gottlieb-isaak-1834.md), a farmer’s son from the same village. The Tarutino parish recorded the marriage under November 26, 1854,[^marriage] but the couple always kept December 17 as their anniversary.[^memoir]
+She was sixteen when she married [Gottlieb Isaak](gottlieb-isaak-1834.md), a farmer’s son from the same village. The Tarutino parish index dates the marriage to November 26, 1854.[^marriage] Gottlieb gave December 17,[^memoir] the date the couple celebrated their golden wedding in 1904.[^golden]
 
-A week after that December day, on Christmas Eve, her younger sister Rosina died at fourteen. An epidemic struck Kulm the next summer, and fifty-one people died in July alone. Among them were Louise’s sister Justina Hoffmann and Justina’s baby son, who died three days apart.[^deaths] Louise was newly pregnant. Her first child, Regina, was born on February 7, 1856.[^kulm-births]
+On Christmas Eve 1854, Louise’s younger sister Rosina died. An epidemic struck Kulm the next summer, and fifty-one people died in July alone. Louise’s sister Justina Hoffmann and her baby son died three days apart.[^deaths] Louise’s first child, Regina, was born on February 7, 1856.[^kulm-births]
 
-Her second, Simon, died in August 1858, when he was thirteen months old. Her brother Christoph died the following January, at thirty.[^deaths] Louise had two more sons in Kulm, Jacob in December 1858 and [David](david-isaak-1860.md) in April 1860.[^kulm-births]
+Her second, Simon, died in August 1858, when he was thirteen months old. Louise’s brother Christoph Schulz died the following January, at thirty.[^deaths] Louise had two more sons in Kulm, Jacob in December 1858 and [David](david-isaak-1860.md) in April 1860.[^kulm-births]
 
 ## Sofiental
 
 There wasn’t enough land in Kulm for young families. Louise and Gottlieb decided together to leave, “in harmony of minds,” as he put it.[^memoir] About 1861 they moved to [Sofiental](sofiental-bessarabia.md), some sixty miles to the east, where they rented land near [Akkerman](akkerman-bessarabia.md).
 
-Louise wasn’t cut off from her family there. From about 1864 her sister Maria Leischner and Maria’s husband rented a farm at Neu-Posttal, about eight miles away. Her sister Friederike Radke later settled there with her family, and so did her youngest brother, Simon, before he moved to Sofiental itself.[^nearby] The sisters were raising children of the same ages. Maria lost three small daughters between 1866 and 1868.[^nearby]
+Around 1864 Louise’s sister Maria Leischner and her husband rented a farm at Neu-Posttal, eight miles away. Maria lost three small daughters between 1866 and 1868. Another sister, Friederike Radke, settled there with her family. Their brother Simon Schulz lived there before moving to Sofiental.[^nearby]
 
 Louise had six more children during these years: Daniel, Solomon, Wilhelmine, Magdalena, Emilie and Antonia. Another son, whose name is lost, also died young in Russia.[^children] The harvests were poor, and most years the family sold animals to pay the rent. In 1873 the crop failed completely, and there was nothing left to eat, to feed the animals or to sow.[^memoir] Louise had eight living children, the youngest not yet two, when the village was ordered to pay its rent or leave. The [rent dispute](sofiental-rent-dispute-1873.md) left the family in debt and set them on the way to America.
 
@@ -42,19 +42,17 @@ Louise had six more children during these years: Daniel, Solomon, Wilhelmine, Ma
 
 The steamship *Mosel* reached New York on April 13, 1878. Louise, who was forty, had nine children with her, from Regina, who was twenty-two, to Antonia, not quite two. Much of her family was on the same ship:[^mosel]
 
-- her parents, Johann, 78, and Christina, 73
+- her parents, Johann Schulz, 78, and Christina Winter, 73
 - her brother Wilhelm Schulz, with his wife and eight children
-- her sister Karoline Tiede, with her husband and three children
-- her sister Friederike Radke, with her husband and three children
-- her sister Maria Leischner, with her husband and five children
+- her sisters Karoline Tiede, Friederike Radke and Maria Leischner, with their husbands and eleven children between them
 
-Simon had gone ahead with his family the year before.[^simon]
+Simon Schulz had gone ahead with his family the year before.[^simon]
 
 ## Dakota
 
-The family settled in Milltown Township, near what became Parkston, South Dakota. In the census of June 1880 her brother Wilhelm lived next door, and their parents were part of his household. Friederike lived a few farms away. Maria had died soon after the crossing, leaving four children, the youngest of them four years old.[^census-1880] Louise, at forty-two, had a month-old son, Emanuel, her last child.[^census-1880]
+The family settled in Milltown Township, near what became Parkston, South Dakota. In June 1880 the census taker listed Wilhelm Schulz’s family and his parents immediately after the Isaaks. The Radkes and Leischners lived nearby. Martin Leischner was by then a widower with four children, the youngest four years old. Louise, at forty-two, had a month-old son, Emanuel, her last child.[^census-1880]
 
-About 1886 she moved again, leaving her brothers and sisters, to follow her grown children to Mercer County in what is now North Dakota. They came by train to Hebron. When she and Gottlieb saw the hills there, they agreed: “In this place we do not want to die.”[^memoir] They wintered instead on new land near the Missouri River. So many visitors came through that fall that every meal had to be served in two sittings, and guests slept on hay spread over the floor.[^memoir]
+About 1886 she moved again to follow her grown children to Mercer County in what is now North Dakota. They came by train to Hebron. When she and Gottlieb saw the hills there, they agreed: “In this place we do not want to die.”[^memoir] They wintered instead on new land near the Missouri River. So many visitors came through that fall that every meal had to be served in two sittings, and guests slept on hay spread over the floor.[^memoir]
 
 ## Eureka
 
