@@ -52,7 +52,7 @@ The store [couldn’t support so many partners](mewing-isaak-hardware.md#the-par
 
 *“The first golden wedding in Eureka. Mr. and Mrs. Gottlieb Isaak celebrated their golden wedding on Saturday evening in the family circle and in the presence of many relatives, acquaintances and friends.” _Die Eureka Post_, December 21, 1904. [Library of Congress](https://www.loc.gov/resource/sn99062854/1904-12-21/ed-1/?sp=5).*
 
-In retirement the couple lived on the rent from the larger of their two houses, with help from their sons-in-law.[^memoir] On December 17, 1904, the congregation held [their golden wedding](zion-lutheran-church-eureka.md#the-golden-wedding) at Zion Lutheran Church and gave them a [Bible](isaak-family-bible.md). About two hundred guests went on to supper, music and dancing at the city hall.[^wedding]
+In retirement the couple lived on the rent from the larger of their two houses, with help from the Sailers and the Bruntsches.[^memoir] On December 17, 1904, the congregation held [their golden wedding](zion-lutheran-church-eureka.md#the-golden-wedding) at Zion Lutheran Church and gave them a [Bible](isaak-family-bible.md). About two hundred guests went on to supper, music and dancing at the city hall.[^wedding]
 
 ## Later life
 
@@ -74,14 +74,14 @@ Two of the twelve children, both boys, died in Russia.[^obituary] Simon was thir
 | Wilhelmine | Born about 1866, died January 9, 1899. Married Samuel Sprecher |
 | [Magdalena](magdalena-isaak-sailer-1869.md) | February 9, 1869 – June 23, 1940. Married [Adam Sailer](adam-sailer-1864.md), a partner in the store.[^magdalena] |
 | Emilie | Born 1872, died June 23, 1914. Married Friedrich Netzer |
-| Antonia | Born May 17, 1876. Married [Otto Bruntsch](otto-bruntsch-1874.md), a Lutheran pastor |
+| [Antonia](/family-tree/#person/c161) | May 17, 1876 – September 20, 1958. Married [Otto Bruntsch](otto-bruntsch-1874.md), a Lutheran pastor.[^antonia] |
 | Emanuel | May 8, 1880 – April 3, 1949. Taught in church schools in Wisconsin and Iowa |
 
 When Gottlieb died he had 54 living grandchildren and 45 great-grandchildren.[^obituary]
 
 ## Autobiography
 
-Gottlieb wrote his autobiography in German in March 1914. It ends with his prayer in the rocking chair. Magdalena found the manuscript in the golden wedding Bible. In August 1933 she gave it to her brother-in-law, Pastor Otto Bruntsch, who took it to New Leipzig, North Dakota, to type a copy. Otto Wenzel [translated the typescript into English](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), paraphrasing some passages.[^memoir] The American Historical Society of Germans from Russia published excerpts in 1977.[^issue]
+Gottlieb dated his [autobiography](gottlieb-isaak-autobiography.md) March 17, 1914, in Eureka. He wrote it in German and dedicated it to his marriage to Louise. Magdalena found the manuscript in her parents’ golden wedding Bible.[^memoir] The American Historical Society of Germans from Russia published excerpts of Otto Wenzel’s English translation in 1977.[^issue]
 
 It isn’t the only memoir by a Gottlieb Isaak from Kulm. Another man of that name (1860–1947), the son of Christian and Wilhelmine Isaak, came to Dakota in 1886 and left an account that was published in 1999.[^younger] A third, Gottlieb Isaak of Dodge (1883–1961), served in the North Dakota legislature.[^legislator]
 
@@ -89,6 +89,7 @@ It isn’t the only memoir by a Gottlieb Isaak from Kulm. Another man of that na
 
 [^birth]: Indexes of [Bessarabian births, 1830–39](https://www.odessa3.org/collections/stpete/bess/link/bes183xb.txt), Odessa Digital Library, and [Kulm births, 1824–43](https://www.blackseagr.org/pdfs/st-petes/kulm-births-1824-1843.pdf), Black Sea German Research, “Isaak, Gottlieb,” October 24, 1834. · [Parish records](../../research/sources/bessarabia/kulm-parish-records-1824-1885.md)
 [^marriage]: Indexes of [Bessarabian marriages, 1850–59](https://www.odessa3.org/collections/stpete/bess/link/bess185m.txt), Odessa Digital Library, and [Tarutino marriages](https://blackseagr.org/pdfs/st-petes/tarutino-marr-185x.pdf#page=10), Black Sea German Research, “Isaak, Gottlieb,” p. 591, no. 80. · [Research notes](../../research/dossiers/people/gottlieb-isaak-1834.md#when-did-they-marry)
+[^antonia]: [Sofiental birth index](https://www.blackseagr.org/pdfs/st-petes/sofiental-births-187x.pdf#page=2), no. 8, p. 847, and Germans from Russia Heritage Society, [obituary index](https://www.grhs.org/Documents/Uploads/obit_b_1_may_2024.pdf#page=1252), Antonia (Isaak) Bruntsch. · [Parish records](../../research/sources/bessarabia/sofiental-births-deaths-1862-1885.md#births) · [Research notes](../../research/dossiers/people/gottlieb-isaak-1834.md#how-many-children)
 [^magdalena]: [Death certificate of Magdalina Sailer](https://axaemarchives.utah.gov/indexes/data/81448/2260354/2260354_0000611.jpg), Utah State Archives, 1940, file 1001, and [Sofiental birth index](https://www.blackseagr.org/pdfs/st-petes/sofiental-births-1868-1869.pdf), no. 2, p. 637. · [Transcription](../../research/sources/dakota/magdalina-sailer-1940-death-certificate.md) · [Research notes](../../research/dossiers/people/magdalena-isaak-sailer-1869.md#from-sofiental-to-mannhaven)
 [^issue]: American Historical Society of Germans from Russia, [*Work Paper* 25](https://ahsgr.org/product/work-paper-25-winter-1977/), Winter 1977.
 [^memoir]: [Autobiography of Gottlieb Isaak](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 1914, translated by Otto Wenzel. · [Archived copy](../../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)

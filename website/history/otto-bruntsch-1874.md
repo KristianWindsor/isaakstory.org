@@ -1,32 +1,30 @@
 ---
 tree: c161r
-dates: 1874–1936
+novel: the-beloved-journeys
 facts:
-  Born: January 30, 1874
-  Died: September 2, 1936
-  Spouse: Antonia Isaak
+  Spouse: "[Antonia Isaak](/family-tree/#person/c161)"
 ---
 # Otto Bruntsch
 
-Franz Otto Bruntsch (1874–1936) was a Lutheran pastor in the Dakotas. He made the German typescript from which Otto Wenzel translated the [autobiography](gottlieb-isaak-autobiography.md) of Bruntsch’s father-in-law, [Gottlieb Isaak](gottlieb-isaak-1834.md).[^dates][^note]
+Franz Otto Bruntsch (1874–1936) was a Lutheran pastor in the Dakotas. While serving two congregations in North Dakota, he made a German typescript of the [autobiography](gottlieb-isaak-autobiography.md) of his father-in-law, [Gottlieb Isaak](gottlieb-isaak-1834.md).[^dates][^parish][^note]
 
 ## Family and ministry
 
-Bruntsch married Antonia Isaak on November 14, 1897. The [Eureka](eureka-south-dakota.md) Lutheran church records give his name as Franz at the wedding and Otto at the baptism of their daughter Hilda Ottilie the following year.[^church]
+Bruntsch married Antonia Isaak on November 14, 1897. Their daughter Hilda Ottilie was baptized at [Zion Lutheran Church](zion-lutheran-church-eureka.md) in [Eureka](eureka-south-dakota.md) the following November.[^church]
 
-In May 1902 Bruntsch helped organize the St. Peter Lutheran congregation at Forbes, North Dakota.[^peter]
+In May 1902 Bruntsch helped organize the St. Peter Lutheran congregation of Forbes, North Dakota.[^peter] By 1904 he and Antonia were living in Jewell. A death in his congregation kept them from attending the [golden wedding](zion-lutheran-church-eureka.md#the-golden-wedding) of Antonia’s parents in Eureka that December.[^wedding]
 
-In December 1904 the Bruntsches were living in Jewell, North Dakota. A death in the congregation kept them from attending the [golden wedding](isaak-family-bible.md) of Antonia’s parents in Eureka. Bruntsch came to town on business the following Monday.[^wedding] In 1906 he laid the cornerstone of St. Peter’s church on April 5 and dedicated the building with two other pastors on July 22.[^peter]
+On April 5, 1906, Bruntsch laid the cornerstone of St. Peter’s church. He and two other pastors dedicated the building on July 22.[^peter]
 
 In 1926 the couple traveled from Menno, South Dakota, to Tripp, where Antonia’s sister [Magdalena Sailer](magdalena-isaak-sailer-1869.md) and brother Daniel joined them for the funeral of their uncle John Isaak in Parkston.[^funeral]
 
-From October 1931 to 1934 Bruntsch served a North Dakota parish that included Immanuel Lutheran Church in New Leipzig and St. Paul at Fleak. During the Depression he agreed to take $1,200 in 1933 and $918 in 1934 in place of the $1,400 annual salary the congregation had offered him. He organized Immanuel’s first Luther League in October 1933.[^parish]
+## New Leipzig and Fleak
 
-## Gottlieb Isaak’s manuscript
+From October 1931 to 1934 Bruntsch served Immanuel Lutheran Church in New Leipzig and St. Paul at Fleak. The parish had offered him $1,400 a year. With crops failing and farm prices low during the Depression, he accepted $1,200 in 1933 and $918 in 1934. He organized Immanuel’s first Luther League in October 1933.[^parish]
 
-In August 1933, while visiting Magdalena, Bruntsch received a handwritten account she had found in her parents’ Bible. He took it to New Leipzig to make a copy on his typewriter for the family.[^letter]
+In August 1933 Magdalena gave him Gottlieb’s [handwritten account](gottlieb-isaak-autobiography.md#the-german-copy). Bruntsch took it to New Leipzig and typed it for the family. He added a postscript about the night in 1913 when Gottlieb prayed for relief from rheumatism. Bruntsch recalled that Gottlieb had often told him the pain never returned. The *Tripp Ledger* obituary mentions occasional attacks of rheumatism without dating them.[^letter][^note][^ledger]
 
-Gottlieb had ended his story with a prayer and a night’s sleep. Bruntsch added a brief account of what happened afterward. He wrote that Gottlieb had often told him the pain never returned. The *Tripp Ledger* obituary mentions occasional attacks of rheumatism without dating them.[^note][^ledger]
+Bruntsch died on September 2, 1936. Antonia lived until September 20, 1958.[^dates]
 
 ## References
 

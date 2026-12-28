@@ -42,7 +42,7 @@ Reinhardt taught Johannes Klein, a middle-aged blacksmith married to Gottlieb’
 
 Gottlieb and Louise Isaak celebrated the first golden wedding in Eureka on Saturday, December 17, 1904. The congregation arranged it, and Gottlieb recalled that the entire town took part.[^memoir] Regina walked into the church with her father, and Johannes Klein with his mother-in-law.[^english] Louise wore a golden wreath and Gottlieb a golden boutonniere, sent by their youngest son, Emanuel. Every seat was taken.
 
-After the service Reinhardt gave the couple a [Bible](isaak-family-bible.md) from the congregation, in which Gottlieb’s [autobiography](gottlieb-isaak-autobiography.md) was later found, and invited everyone to the city hall. About two hundred people sat down to supper, followed by music, games and dancing. He also collected $25 for the orphanage in Sioux Falls.[^german] The couple’s great-granddaughter Hilda Liedle was baptized the same day.[^hilda]
+After the service Reinhardt presented the couple with the congregation’s [gift of a Bible](isaak-family-bible.md) and invited everyone to the city hall. About two hundred people sat down to supper, followed by music, games and dancing. He also collected $25 for the orphanage in Sioux Falls.[^german] The couple’s great-granddaughter Hilda Liedle was baptized the same day.[^hilda]
 
 Louise died the following spring. Reinhardt preached at her funeral on May 3, 1905.[^louise]
 

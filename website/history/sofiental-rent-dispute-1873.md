@@ -43,7 +43,7 @@ Russian law was on the tenants’ side on one point. A lease remained binding on
 
 Bessarabia had introduced elected justices of the peace in 1869. The justices of a district sat together to hear appeals.[^court]
 
-The only known account of the hearing comes from Gottlieb’s 1914 autobiography. He recalled facing several judges in Akkerman and believed they had agreed on a verdict before he arrived. When he asked what purpose the contract served if the crop failure clause did not apply, he remembered the reply as “So you will know how to behave yourselves, and that settles the matters.” He feared that a further protest would land him in jail.[^memoir]
+The only known account of the hearing comes from Gottlieb’s [1914 autobiography](gottlieb-isaak-autobiography.md). He recalled facing several judges in Akkerman and believed they had agreed on a verdict before he arrived. When he asked what purpose the contract served if the crop failure clause did not apply, he remembered the reply as “So you will know how to behave yourselves, and that settles the matters.” He feared that a further protest would land him in jail.[^memoir]
 
 ## The cost
 

@@ -1,52 +1,57 @@
 ---
 tree: c159
-dates: 1869–1940
-aliases: Magdalene Sailer; Magdalina Sailer; Magdalene Isaak; Mrs. Adam Sailer
+aliases: Magdalena Sailer
+novel: the-crossing; the-quiet-son; in-this-place-we-do-not-want-to-die; the-golden-wedding; the-beloved-journeys
 facts:
-  Died: June 23, 1940 · Salt Lake City, Utah
   Spouse: "[Adam Sailer](adam-sailer-1864.md)"
   Children: Eight
 ---
 # Magdalena Isaak Sailer
 
-Magdalena Isaak Sailer (1869–1940) gave her father, [Gottlieb Isaak](gottlieb-isaak-1834.md), a home in Tripp, South Dakota, for the last six years of his life. She found his handwritten [autobiography](gottlieb-isaak-autobiography.md) in her parents’ [family Bible](isaak-family-bible.md) and gave it to her brother-in-law to copy.[^ledger][^letter]
+Magdalena Isaak Sailer (1869–1940) found the handwritten [autobiography](gottlieb-isaak-autobiography.md) of her father, [Gottlieb Isaak](gottlieb-isaak-1834.md), in her parents’ [golden wedding Bible](isaak-family-bible.md). She had come to Dakota Territory from Bessarabia at the age of nine. Nearly forty years later her father came to live with her in Tripp, South Dakota.[^letter][^ship][^ledger]
 
-## From Bessarabia to Dakota
+## From Sofiental to Eureka
 
-Magdalena was born on February 9, 1869, in [Sofiental](sofiental-bessarabia.md), where Gottlieb and [Louise Schulz](louise-schulz-isaak-1838.md) farmed rented land. She was nine when the family arrived in New York aboard the *Mosel* on April 13, 1878. The passenger list calls her Magdalene, as does the first American census to record her on the family farm in Dakota Territory.[^birth][^ship][^farm]
+Magdalena was born on February 9, 1869, in [Sofiental](sofiental-bessarabia.md), where Gottlieb and [Louise Schulz](louise-schulz-isaak-1838.md) farmed rented land. On April 13, 1878, she arrived in New York with her parents and eight brothers and sisters aboard the *Mosel*. The passenger list gives her name as Magdalene, as does the 1880 census of the family farm near present-day Parkston, South Dakota.[^birth][^ship][^farm]
 
-About 1890 she married [Adam Sailer](adam-sailer-1864.md), an immigrant from Crimea. Their first child, Albert, was born in Mercer County, in what is now North Dakota. In the fall of 1892 the Sailers followed Magdalena’s parents to [Eureka, South Dakota](eureka-south-dakota.md). Adam became a partner in the [hardware business](mewing-isaak-hardware.md) of her brother [David](david-isaak-1860.md) and Charles Mewing.[^zero][^albert][^account][^shop]
+About 1890 she married [Adam Sailer](adam-sailer-1864.md), an immigrant from Crimea. Their eldest child, Albert, was born in Mercer County, North Dakota. In the fall of 1892 the Sailers followed Magdalena’s parents to [Eureka, South Dakota](eureka-south-dakota.md), where Adam joined her brother [David](david-isaak-1860.md) in the [hardware business](mewing-isaak-hardware.md).[^zero][^albert][^account][^shop]
 
 ## Mannhaven
 
-After Adam left the partnership, the family returned to Mercer County. In 1900 Adam was a bookkeeper. Magdalena’s brother Daniel, a mail carrier, lived with them, as did a cousin, Joseph Bohrer, who bought wheat.[^zero]
+By 1900 the Sailers were back in Mercer County. Magdalena’s brother [Daniel Isaak](/family-tree/#person/c162), a mail carrier, lived with them.[^zero]
 
-When Louise died in May 1905, Magdalena traveled from Mannhaven with two children. They reached Eureka on Friday, two days after the funeral. That weekend Magdalena and her brother Emanuel visited their sister Antonia and her husband, [Otto Bruntsch](otto-bruntsch-1874.md), in Jewell, North Dakota.[^visit]
+When Louise died in May 1905, Magdalena set out from Mannhaven with two children. They reached Eureka on Friday, two days after the funeral. That weekend Magdalena and her brother Emanuel visited their sister Antonia and her husband, [Otto Bruntsch](otto-bruntsch-1874.md), in Jewell, North Dakota.[^visit]
 
-Adam died on April 13, 1910. Nine days later the census taker listed Magdalena as head of the household with eight children, ranging from nineteen-year-old Albert to two-year-old Elma. In the space for Magdalena’s occupation he wrote “Administrator”.[^adam][^ten]
+Adam died on April 13, 1910. Nine days later the census taker recorded Magdalena as head of a household of nine. Her children ranged in age from nineteen to two. He entered her occupation as “Administrator.”[^adam][^ten]
 
-## Tripp and Salt Lake City
+## Tripp
 
-By about 1915 Magdalena had settled in Tripp and taken in her widowed father. In 1920 Daniel was living with her again. Five children were still at home. Ernestine worked as a bank cashier and Erwin as an assistant cashier.[^ledger][^twenty]
+Gottlieb spent the last six years of his life in Magdalena’s home in Tripp. In January 1920 Daniel was living with her again, along with five of her children. Two of them worked in banking. Ernestine was a cashier and Erwin an assistant cashier.[^ledger][^twenty]
 
-Gottlieb died in January 1921. Twelve years later, when Bruntsch visited Magdalena, she gave him the account she had found in the Bible. He took it to New Leipzig, North Dakota, to type it for the family.[^ledger][^letter]
+Gottlieb died in January 1921. In August 1933, when Bruntsch visited Magdalena, she gave him the [manuscript to copy for the family](gottlieb-isaak-autobiography.md#the-german-copy).[^ledger][^letter]
 
-Magdalena was still in Tripp in 1935. About two years later she moved to Salt Lake City. She lived there with her daughter [Elma](elma-sailer-brown-1907.md) and son-in-law J. B. Brown. She died on June 23, 1940, and her body was sent to Hazen, North Dakota. She was buried in St. Paul’s Gemeinde Cemetery, where Adam and Albert were also buried.[^forty][^utah][^grave]
+## Elma Sailer Brown
+
+Magdalena’s youngest daughter, [Elma Ann Sailer](/family-tree/#person/elmasailer), was two when her father died and twelve when the census taker recorded her and her grandfather in the same household in Tripp. In November 1934 Elma and Ernestine came from Spearfish, South Dakota, for Albert’s funeral. By the following spring Elma and her husband, J. B. Brown, lived in Whitesboro, New York. Magdalena was still in Tripp.[^ten][^twenty][^elma][^albert][^forty]
+
+About 1937 Magdalena moved to Salt Lake City. She lived there with the Browns until her death on June 23, 1940. Elma signed her mother’s death certificate as Mrs. J. B. Brown. Magdalena’s body was sent to Hazen, North Dakota, for burial in St. Paul’s Gemeinde Cemetery, where Adam and Albert were buried.[^forty][^utah][^grave]
+
+Seventeen years after Elma’s death, her son William R. Brown helped [circulate his great-grandfather’s account](gottlieb-isaak-autobiography.md#translation-and-publication).[^elma][^letter]
 
 ## Children
 
-The birthplaces of the first five children trace the family’s moves. Albert and Otto were born in North Dakota. The three children born between them were baptized at [Zion Lutheran Church](zion-lutheran-church-eureka.md) in Eureka.[^zero][^zion]
+Between the births of Albert and Otto in North Dakota, the Sailers had three children in South Dakota. All three were baptized at [Zion Lutheran Church](zion-lutheran-church-eureka.md) in Eureka.[^zero][^zion]
 
 | Child | Life |
 |---|---|
-| Albert Jacob | Born in 1889 or 1890. Married Hertha Bohrer in 1912. They had five children. He died in 1934.[^albert][^zero][^grave] |
-| Ida Rosina | Born February 18, 1893. Married Herbert Bohrer and lived at Mannhaven.[^zion][^albert][^ida] |
-| Ernestine Louise | Born June 12, 1894. Later known as Ernestine McClung, she was buried in Belle Fourche, South Dakota, in 1962.[^zion][^ernestine] |
-| Erwin Richard | Born November 26, 1895. The church index calls him Edwin. He and his wife visited Tripp from Sioux City in 1926.[^zion][^erwin] |
-| Otto | Born in January 1899.[^zero] |
-| Helena | Born about 1901. She was eighteen in Tripp in 1920.[^ten][^twenty] |
-| Hilda | Born about 1905. She and Helena were among the children who shared a home with their grandfather.[^ten][^twenty] |
-| [Elma](elma-sailer-brown-1907.md) | Born in 1907. Her son helped circulate the account that Magdalena had found.[^elma][^letter] |
+| [Albert Jacob](/family-tree/#person/albertsailer) | Born August 2, 1889 or 1890. Married Hertha Bohrer in 1912. They had five children. He died on November 3, 1934.[^albert][^zero][^grave][^albert-dates] |
+| [Ida Rosina](/family-tree/#person/idasailer) | February 18, 1893 – April 1953. Married Herbert Bohrer and lived at Mannhaven.[^zion][^albert][^ida] |
+| [Ernestine Louise](/family-tree/#person/ernestinesailer) | June 12, 1894 – January 18, 1962. Buried as Ernestine McClung in Belle Fourche, South Dakota.[^zion][^ernestine] |
+| [Erwin Richard](/family-tree/#person/erwinsailer) | November 26, 1895 – June 24, 1962. He and his wife visited Tripp from Sioux City in 1926.[^zion][^erwin] |
+| [Otto](/family-tree/#person/ottosailer) | Born in North Dakota in January 1899.[^zero] |
+| [Helena](/family-tree/#person/helenasailer) | Born in North Dakota about 1901.[^ten][^twenty] |
+| [Hilda L.](/family-tree/#person/hildasailer) | Born in North Dakota about 1905.[^ten][^twenty] |
+| [Elma Ann](/family-tree/#person/elmasailer) | December 15, 1907 – January 3, 1959. Married J. B. Brown.[^elma][^forty] |
 
 ## References
 
@@ -71,3 +76,4 @@ The birthplaces of the first five children trace the family’s moves. Albert an
 [^ernestine]: [Obituary index](https://www.grhs.org/Documents/Uploads/obit_m_1_may_2024.pdf#page=353), Ernestine Louise (Sailer) McClung, and [Pine Slope Cemetery](https://www.interment.net/data/us/sd/butte/pineslope/surnames-k-m.htm), block C, lot 111.
 [^erwin]: [Obituary index](https://www.grhs.org/Documents/Uploads/obit_s-sce_1_may_2024.pdf#page=27), Erwin Richard Sailer. [“Tripp”](https://parkstonsd.historyarchives.online/viewer?fn=parkston_advance_usa_south_dakota_parkston_19260429_english_1&df=1&dt=5&cid=3064), *Parkston Advance*, April 29, 1926, p. 1. · [Transcription](../../research/sources/dakota/newspapers/parkston-advance-1926-04-29.md#tripp)
 [^elma]: [Obituary index](https://www.grhs.org/Documents/Uploads/obit_b_1_may_2024.pdf#page=1207), Elma Ann (Sailer) Brown.
+[^albert-dates]: Germans from Russia Heritage Society, [obituary index](https://www.grhs.org/Documents/Uploads/obit_s-sce_1_may_2024.pdf#page=23), Albert and Albert J. Sailer. · [Research notes](../../research/dossiers/people/magdalena-isaak-sailer-1869.md#the-eight-children)

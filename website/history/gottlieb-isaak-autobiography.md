@@ -2,37 +2,37 @@
 kind: topic
 aliases: Biography of Gottlieb Isaak
 dates: 1914
+novel: it-has-been-decided; wide-open-spaces; in-this-place-we-do-not-want-to-die; the-hardware-store; the-golden-wedding; the-beloved-journeys
 facts:
   Written: March 17, 1914 · Eureka, South Dakota
   Language: German
-  Author: "[Gottlieb Isaak](gottlieb-isaak-1834.md)"
   English text: "[Otto Wenzel’s translation](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm)"
 ---
 # Autobiography of Gottlieb Isaak
 
-The autobiography of [Gottlieb Isaak](gottlieb-isaak-1834.md) is a German account of a farming family’s journey from Bessarabia to the Dakotas. Isaak wrote it in 1914, at the age of seventy-nine, in memory of his marriage to [Louise Schulz](louise-schulz-isaak-1838.md). His daughter found the manuscript in the couple’s [golden wedding Bible](isaak-family-bible.md).[^text][^letter]
+[Gottlieb Isaak](gottlieb-isaak-1834.md) wrote his autobiography in German in 1914, at the age of seventy-nine. He dedicated it to his marriage to [Louise Schulz](louise-schulz-isaak-1838.md). The account follows the family from a rented farm in Bessarabia to the Dakota prairie and a hardware business in South Dakota.[^text]
 
 ## The account
 
-“I desire to dedicate something to our wedlock,” Isaak began. He gave the date of their wedding in [Kulm](kulm-bessarabia.md) and passed over the first five years of marriage in a few lines. He devoted much more space to a single appearance in court. After the harvest failed in 1873, he had to answer for the rent of the whole village of [Sofiental](sofiental-bessarabia.md). He described interrupting the reading of the lease at the clause about crop failures and the fear of jail that kept him from speaking his mind.[^text]
+“I desire to dedicate something to our wedlock,” Isaak began in Otto Wenzel’s translation. He passed over the couple’s first five years in [Kulm](kulm-bessarabia.md) in a few lines. He gave much more space to [a hearing in Akkerman](sofiental-rent-dispute-1873.md), where he spoke for the tenants of [Sofiental](sofiental-bessarabia.md) after the harvest failed in 1873. He traced his desire to emigrate to that hearing.[^text]
 
-The family left Russia in 1878. Isaak described the crops they raised on freshly broken prairie, a winter with too little feed for the animals and a house so full of guests that the family served each meal twice. He ended with a prayer for relief from pain one night in November 1913. The last words of his story describe waking up without pain.[^text]
+The family left Russia in 1878. Isaak recalled pooling the children’s wages to support the household. Within four years the family had paid off its debts. After the family moved north, he served as a county commissioner in Mercer County. He later described losing his investment in [his son’s store in Eureka](mewing-isaak-hardware.md#the-partners).[^text]
+
+The last incident he described took place on the night of November 13, 1913. In pain from rheumatism, he got out of bed to pray. The account ends the next morning, when he woke free of pain.[^text]
 
 ## The German copy
 
-In August 1933 [Magdalena Sailer](magdalena-isaak-sailer-1869.md) gave her father’s manuscript to her sister Antonia’s husband, [Pastor Otto Bruntsch](otto-bruntsch-1874.md). He took it to New Leipzig, North Dakota, to type a copy for the four surviving children, Solomon, Magdalena, Antonia and Emanuel.[^letter]
+Isaak’s daughter [Magdalena Sailer](magdalena-isaak-sailer-1869.md) found the manuscript in her parents’ [golden wedding Bible](isaak-family-bible.md). In August 1933 she gave it to her sister Antonia’s husband, [Pastor Otto Bruntsch](otto-bruntsch-1874.md). He took it to New Leipzig, North Dakota, to type a copy for the four surviving children, Solomon, Magdalena, Antonia and Emanuel. New Leipzig is the last known location of the handwritten account.[^letter]
 
-Bruntsch added a note of his own. His father-in-law, he wrote, had often told him that the pain never returned. Bruntsch placed the typing twenty years after the writing, which would put it in 1934. The letter gives August 1933 as the date of the visit.[^postscript][^letter]
-
-New Leipzig is the last recorded location of the handwritten manuscript. Its subsequent whereabouts are unknown.[^letter]
+Bruntsch wrote in his postscript that he had made the typescript twenty years after Isaak wrote the account. That would put the copying in 1934.[^postscript]
 
 ## Translation and publication
 
-In the summer of 1976 William R. Brown, a son of [Elma Sailer Brown](elma-sailer-brown-1907.md) and grandson of Magdalena, obtained a copy while visiting relatives on the West Coast. He sent the Wenzels a photocopy. Their letter calls its source “Pastor Bruntsch's original”. Otto Wenzel identified the text he translated as the pastor’s German typescript.[^letter][^translator]
+In the summer of 1976 Magdalena’s grandson William R. Brown, a son of [Elma Sailer Brown](magdalena-isaak-sailer-1869.md#elma-sailer-brown), obtained a copy of Bruntsch’s typescript while visiting relatives on the West Coast. He sent a photocopy to Erma and Otto Wenzel.[^letter][^translator]
 
-Wenzel paraphrased some passages, shortened some of Bruntsch’s explanations in parentheses and added others. The American Historical Society of Germans from Russia published excerpts of his translation in its Winter 1977 issue.[^translator][^issue]
+Otto Wenzel translated the typed German into English. He paraphrased some passages, shortened some of Bruntsch’s explanations in parentheses and added others. The American Historical Society of Germans from Russia published excerpts in the Winter 1977 issue of its *Work Papers*.[^translator][^issue]
 
-Fred S. Isaak received the account from Wenzel in the 1980s and digitized it on August 30, 2003. The [Mercer County online edition](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm) includes the Wenzels’ letter, the narrative, Bruntsch’s postscript and Wenzel’s account of his work.[^fred]
+Fred S. Isaak received the account from Wenzel in the 1980s and digitized it on August 30, 2003. The [Mercer County online edition](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm) includes the Wenzels’ letter to the family, the narrative, Bruntsch’s postscript and the translator’s note.[^fred]
 
 ## References
 

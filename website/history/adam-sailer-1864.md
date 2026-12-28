@@ -1,39 +1,37 @@
 ---
 tree: c159r
-aliases: Adam Sailer Sr.
-dates: 1864–1910
+novel: in-this-place-we-do-not-want-to-die; the-beloved-journeys
 facts:
-  Born: October 8, 1864 · Freudental, Crimea
-  Died: April 13, 1910 · Mannhaven, North Dakota
   Spouse: "[Magdalena Isaak](magdalena-isaak-sailer-1869.md)"
+  Occupation: Merchant and banker
 ---
 # Adam Sailer
 
-Adam Sailer (1864–1910) was a merchant and banker who came to Dakota Territory from Crimea. In [Eureka, South Dakota](eureka-south-dakota.md), he joined his brother-in-law [David Isaak](david-isaak-1860.md) in the hardware business. He helped organize a bank in Mannhaven, North Dakota, and was president of the Stanton State Bank in 1910.[^birth][^zero][^shop][^store][^banks]
+Adam Sailer (1864–1910) was a merchant and banker who emigrated from Crimea to Dakota Territory. He sold hardware in [Eureka, South Dakota](eureka-south-dakota.md), helped organize the Mercer County State Bank in Mannhaven, North Dakota, and served as president of the Stanton State Bank.[^birth][^zero][^shop][^store][^banks]
 
-## Family and migration
+## From Crimea to Dakota
 
-Sailer was born on October 8, 1864, in Freudental, in the Crimean parish of Zürichthal. His parents, Andreas Sailer and Rosina Frasch, had married in 1857. The same parish recorded another Adam Sailer, born on August 16, 1865, also to a father named Andreas. The younger Adam’s mother was Christine Bohrer.[^marriage][^birth]
+Adam was born on October 8, 1864, in Freudental, in the Crimean parish of Zürichthal. His parents, Andreas Sailer and Rosina Frasch, had married in 1857.[^marriage][^birth][^death] Another Adam Sailer, born in the same village in August 1865, also had a father named Andreas. His mother was Christine Bohrer. Both boys grew up to be merchants in Mannhaven, where the older was known as Adam Sailer Sr. and the younger as Adam Sailer Jr.[^birth][^death][^jr]
 
-Sailer came to the United States in 1886. About 1890 he married [Magdalena Isaak](magdalena-isaak-sailer-1869.md), whose family had come from Bessarabia. Their eldest son, Albert, was born in Mercer County.[^zero][^death][^son]
+The elder Adam came to the United States in 1886. About 1890 he married [Magdalena Isaak](magdalena-isaak-sailer-1869.md), whose family had come from Bessarabia. Their eldest son, Albert, was born in Mercer County.[^zero][^death][^son]
 
 ## The Eureka partnership
 
-In the fall of 1892 the Sailers followed Magdalena’s parents, [Gottlieb](gottlieb-isaak-1834.md) and [Louise](louise-schulz-isaak-1838.md), to Eureka. Adam joined [Mewing and Isaak](mewing-isaak-hardware.md) the following year. The firm sold farm machinery and hardware, often on credit. Three or four years could go by before the partners learned that a customer had moved away.[^memoir][^shop]
+In the fall of 1892 Adam and Magdalena followed her parents, [Gottlieb](gottlieb-isaak-1834.md) and [Louise](louise-schulz-isaak-1838.md), to Eureka. The next year Adam became a partner in [Mewing and Isaak](mewing-isaak-hardware.md#the-partners), the farm machinery and hardware business of Magdalena’s brother [David](david-isaak-1860.md) and [Charles Mewing](charles-mewing.md).[^memoir][^shop]
 
-Sailer withdrew in 1898. He and Magdalena’s brother Solomon each recovered some promissory notes and a fraction of their investment. Gottlieb lost his entire share. In retirement he and Louise lived on rent from their house, with help from the Sailers and the Bruntsches.[^shop][^memoir]
+Adam withdrew in 1898. Many of the store’s customers had left the district with their accounts unpaid. Gottlieb recalled that Adam and Solomon Isaak each recovered a few promissory notes and a small part of their investment. The Sailers later helped support Gottlieb and Louise in retirement.[^shop][^memoir]
 
 ## Mannhaven and Stanton
 
-The family returned to Mercer County. By 1900 Sailer was keeping books. A cousin, the wheat buyer Joseph Bohrer, lived in the same household. At Mannhaven, wagons brought wheat down to the Missouri River for shipment by steamboat to Bismarck.[^zero][^town]
+Back in Mercer County, Adam worked as a bookkeeper. In 1900 a cousin, Joseph Bohrer, lived with the Sailers and bought wheat for a living. At Mannhaven, wagons brought wheat down to the Missouri River for shipment by steamboat to Bismarck.[^zero][^town]
 
-Two merchants at Mannhaven bore the name Adam Sailer. The younger man, married to Jacobina Benz, had come to North Dakota in 1894. He later moved to Stanton. Both men had banking interests. Local histories name Adam Sailer, John Sailer and Michael Zeiszler as the partners in a general merchandise business called The New Store. Which Adam was the partner is uncertain.[^jr][^store]
+Gottlieb remembered that his son-in-law prospered in Mannhaven.[^memoir] Both Adam Sailers kept stores there. One of them joined John Sailer and Michael Zeiszler in a general store called The New Store, though it is uncertain which Adam was the partner.[^jr][^store]
 
-The elder Adam Sailer helped organize the Mercer County State Bank at Mannhaven with Fred Bohrer and H. L. Van Benschoten. The January 1910 *Rand McNally Bankers Directory* lists Adam Sailer as its president and gives its deposits as $59,120.[^store][^banks][^jr]
+The elder Adam helped Fred Bohrer and H. L. Van Benschoten organize the Mercer County State Bank at Mannhaven. He was probably its president in January 1910, when the bank had $59,120 in deposits.[^store][^banks][^death][^jr]
 
-The Stanton State Bank opened in September 1909. Its January listing names Adam Sailer, Sr., as president and gives deposits of $13,960. John Sailer served as vice president and Henry Sagehorn as cashier.[^banks][^stanton]
+In nearby Stanton he served as president of the Stanton State Bank. John Sailer was vice president and Henry Sagehorn was cashier. The bank opened in September 1909 and had $13,960 in deposits by the following January.[^banks][^stanton]
 
-Sailer died in Mannhaven on April 13, 1910, at the age of forty-five. He was buried two days later in St. Paul’s Gemeinde Cemetery. Magdalena and [all eight children](magdalena-isaak-sailer-1869.md#children) survived him.[^death][^grave][^ten]
+Adam died in Mannhaven on April 13, 1910, aged forty-five, and was buried two days later in St. Paul’s Gemeinde Cemetery. Magdalena and [all eight children](magdalena-isaak-sailer-1869.md#children) survived him. By July their son [Albert](/family-tree/#person/albertsailer) was assistant cashier at the Mercer County State Bank.[^death][^grave][^ten][^july]
 
 ## References
 
@@ -51,3 +49,4 @@ Sailer died in Mannhaven on April 13, 1910, at the age of forty-five. He was bur
 [^stanton]: [*The History of Stanton, North Dakota to 1982*](https://digitalhorizonsonline.org/digital/api/collection/ndsl-books/id/150013/download#page=25), pp. 25–26.
 [^grave]: [St. Paul’s Gemeinde Cemetery](https://ndgenweb.com/mercer/Cemeteries/StPaulsGemeinde.htm), Adam Sailer, husband of Magdalene.
 [^ten]: [1910 census, Mercer County](https://archive.org/details/13thcensus1910po1144unit/page/n622/mode/1up), district 104, sheet 1B, lines 83–91. · [Transcription](../../research/sources/dakota/sailer-households-1900-1940.md#thirteenth-census-of-the-united-states)
+[^july]: [*Rand McNally Bankers Directory*, July 1910](https://fraser.stlouisfed.org/files/docs/publications/rmbd/rmbd_191007_06_newyork.pdf#page=82), Mannhaven, p. 557. · [Transcription](../../research/sources/dakota/adam-sailer-north-dakota-banks-1910.md#july-1910) · [Research notes](../../research/dossiers/people/adam-sailer-1864.md#dakota-eureka-and-the-river)

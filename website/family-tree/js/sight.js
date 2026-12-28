@@ -162,5 +162,10 @@ export function sightlines(surfaces) {
         return [[across,0],[-across,0],[0,up],[0,-up]].filter(([a,b])=>
             visible(lens,{x:pos.x+a*c,y:pos.y+b,z:pos.z-a*s},view,person)).length;
     }
-    return {first,touch,visible,around};
+    // Follow a named or held pin to its edge, even on the first frame
+    // after a branch has completely covered it.
+    function pin(lens,person,view,tracked) {
+        return visible(lens,person.pos,view,person) || (tracked && around(lens,person,view)>0);
+    }
+    return {first,touch,visible,around,pin};
 }
