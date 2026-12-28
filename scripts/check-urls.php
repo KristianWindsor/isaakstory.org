@@ -12,7 +12,11 @@ function get(string $path): array
     static $answers = [];
     if (!isset($answers[$path])) {
         $context = stream_context_create(['http' => ['follow_location' => 0, 'ignore_errors' => true]]);
-        $response = fopen($server . $path, 'r', false, $context) ?: exit("FAIL: no answer from $server$path\n");
+        $response = @fopen($server . $path, 'r', false, $context);
+        if (!$response) {
+            echo "FAIL: no answer from $server$path\n";
+            exit(1);
+        }
         $headers = implode("\n", stream_get_meta_data($response)['wrapper_data']);
         preg_match('~^HTTP/\S+ (\d+)~', $headers, $status);
         preg_match('~^Location: *(\S+)~mi', $headers, $location);
@@ -21,25 +25,35 @@ function get(string $path): array
     return $answers[$path];
 }
 
-// What an address leads to: a page, "gone", "missing", or a problem
+// What an address leads to: the path of a page or file that opens, "gone", "missing", or a problem
 function outcome(string $path): string
 {
     [$status, $location] = get($path);
     return match ($status) {
         200 => $path,
-        301 => get($location)[0] === 200 ? $location : "$location, which isn't a page",
+        301 => str_starts_with($location, '/') && get($location)[0] === 200 ? $location : "a broken redirect to '$location'",
         404 => 'missing',
         410 => 'gone',
         default => "status $status",
     };
 }
 
-// What the interactive pages open from the end of their address: people, places, photographs and buildings
+// The text of a page or file, or nothing if it doesn't open
+function body(string $path): string
+{
+    [$status, , $body] = get($path);
+    return $status === 200 ? $body : '';
+}
+
+// What the interactive pages open from the end of their address: people, places, photographs, buildings and stops
 $records = [
     ['/family-tree/#person/', 'website/family-tree/data/family.json', ['people']],
     ['/borders/#1793/', 'website/borders/data/story.json', ['places', 'cities']],
     ['/eureka/#1893/', 'website/eureka/data/places.json', ['places']],
     ['/eureka/#1893/photo/', 'website/eureka/data/views.json', ['views']],
+    ['/globe/#person/', 'website/globe/data/journey.json', ['people']],
+    ['/globe/#journey/', 'website/globe/data/journey.json', ['stops']],
+    ['/globe/#place/', 'website/globe/data/places.geojson', ['features']],
     ...array_map(fn($file) => ['/eureka/#' . basename($file, '.json') . '/', $file, ['buildings']], glob('website/eureka/data/[0-9]*.json')),
 ];
 function recordAddresses(string $prefix, string $json, array $lists): array
@@ -62,7 +76,7 @@ function opens(string $address): bool
         return isset($live[$address]);
     }
     $page = outcome($path);
-    return $page[0] === '/' && str_contains(get($page)[2], ' id="' . htmlspecialchars($section) . '"');
+    return $page[0] === '/' && str_contains(body($page), ' id="' . htmlspecialchars($section) . '"');
 }
 
 // ── Addresses that have moved or gone ──
@@ -92,7 +106,7 @@ foreach (preg_grep('~^/~', file('scripts/old-urls.txt', FILE_IGNORE_NEW_LINES)) 
     } elseif ($section !== '' && str_starts_with($path, '/history/')) {
         // The heading that replaced the section holds its old anchor too
         [$path, $heading] = explode('#', $expected, 2) + [1 => ''];
-        if (!preg_match('~ id="' . preg_quote($heading) . '">(<span id="[^"]*"></span>)*<span id="' . preg_quote($section) . '">~', get($path)[2])) {
+        if (!preg_match('~ id="' . preg_quote($heading) . '">(<span id="[^"]*"></span>)*<span id="' . preg_quote($section) . '">~', body($path))) {
             $problems[] = "$address doesn't open $expected";
         }
     } elseif ($section !== '') {
@@ -123,7 +137,7 @@ foreach (['/nonsense', '/chapter6', '/chapter06-nonsense', '/chapter06-the-cross
 
 // ── Current pages ──
 libxml_use_internal_errors(true); // An invalid sitemap counts as an empty one
-$sitemap = simplexml_load_string(get('/sitemap.xml')[2]);
+$sitemap = simplexml_load_string(body('/sitemap.xml'));
 $pages = [];
 foreach ($sitemap ? $sitemap->url : [] as $url) {
     $pages[] = preg_replace('~^https://isaakstory\.org(?=/)~', '', (string) $url->loc);
@@ -131,7 +145,7 @@ foreach ($sitemap ? $sitemap->url : [] as $url) {
 if (!$pages || count($pages) !== count(array_unique($pages))) {
     $problems[] = 'The sitemap is empty or repeats a page';
 }
-if (!str_contains(get('/robots.txt')[2], "\nSitemap: https://isaakstory.org/sitemap.xml\n")) {
+if (!str_contains(body('/robots.txt'), "\nSitemap: https://isaakstory.org/sitemap.xml\n")) {
     $problems[] = 'robots.txt doesn’t name the sitemap';
 }
 foreach ($pages as $page) {
@@ -156,11 +170,19 @@ foreach ($pages as $page) {
 // ── Everything Git remembers publishing ──
 // This finds whatever was renamed or deleted and no longer opens. Only main is deployed, so only main counts, up to
 // where this branch left it.
-$git = fn(string $command): string => trim((string) shell_exec("git -c core.quotePath=false $command 2>/dev/null"));
-$base = $git('merge-base HEAD origin/main');
-if ($git('rev-parse --is-shallow-repository') === 'false' && $base !== '') {
+function git(string $command): string
+{
+    exec("git -c core.quotePath=false $command", $lines, $code);
+    if ($code !== 0) {
+        echo "FAIL: git $command\n";
+        exit(1);
+    }
+    return implode("\n", $lines);
+}
+$base = trim((string) shell_exec('git merge-base HEAD origin/main 2>/dev/null'));
+if ($base !== '' && git('rev-parse --is-shallow-repository') === 'false') {
     $published = [];
-    foreach (explode("\n", $git("log --format= --name-only --no-renames --diff-filter=A $base -- website story img")) as $file) {
+    foreach (explode("\n", git("log --format= --name-only --no-renames --diff-filter=A $base -- website story img")) as $file) {
         array_push($published, ...match (true) {
             (bool) preg_match('~^story/(chapter\d+(?:-[a-z0-9]+)*)\.md$~D', $file, $match) => ["/?chapter=$match[1]"],
             (bool) preg_match('~^website/story/(chapter[^/]+)\.md$~D', $file, $match) => ["/$match[1]", "/story/$match[1].md"],
@@ -173,7 +195,7 @@ if ($git('rev-parse --is-shallow-repository') === 'false' && $base !== '') {
         });
     }
     // Sections of articles
-    preg_match_all('~^\+(?:\+\+ b/website/(history/.+)\.md|(#{2,6} .+))$~m', $git("log -p -U0 --format= --no-renames $base -- 'website/history/*.md'"), $lines, PREG_SET_ORDER);
+    preg_match_all('~^\+(?:\+\+ b/website/(history/.+)\.md|(#{2,6} .+))$~m', git("log -p -U0 --format= --no-renames $base -- 'website/history/*.md'"), $lines, PREG_SET_ORDER);
     foreach ($lines as $line) {
         if (!isset($line[2])) {
             $article = $line[1];
@@ -182,14 +204,21 @@ if ($git('rev-parse --is-shallow-repository') === 'false' && $base !== '') {
         }
     }
     foreach ($records as [$prefix, $file, $lists]) {
-        foreach (array_filter(explode("\n", $git("log --format=%h $base -- $file"))) as $commit) {
-            array_push($published, ...recordAddresses($prefix, $git("show $commit:$file"), $lists));
+        foreach (array_filter(explode("\n", git("log --format=%h --diff-filter=AM $base -- $file"))) as $commit) {
+            array_push($published, ...recordAddresses($prefix, git("show $commit:$file"), $lists));
         }
     }
     $published = array_unique($published);
     foreach ($published as $address) {
-        if (!isset($old[$address]) && !(str_contains($address, '#') ? opens($address) : outcome($address) !== 'missing')) {
-            $problems[] = "$address was published but no longer opens";
+        if (isset($old[$address])) {
+            continue; // Checked above
+        }
+        if (str_contains($address, '#')) {
+            if (!opens($address)) {
+                $problems[] = "$address was published but no longer opens";
+            }
+        } elseif (outcome($address)[0] !== '/') {
+            $problems[] = "$address was published, but now leads to " . outcome($address);
         }
     }
     $count = count(array_unique([...array_keys($old), ...$published]));
