@@ -74,11 +74,12 @@ await withScripts(async load => {
   ride(solo, drive(false), { drive: 1 }, .1);
   check(reports()[0].ride.slice(0, 3).join() === `saddle,${0x995435},0`, 'The next ride has nothing in common with the last one');
 
-  // A network between two pages, which keeps the order but not the pace. `hold` stops it until then.
-  function connect(delay, year = 1913) {
-    const [a, from] = visit(year), [b, to] = visit(year), mail = [];
-    const post = news => mail.push({ at: Math.max(mail.at(-1)?.at ?? 0, clock + delay()), news: { year, ...news } });
-    from.relay = ({ ride }) => { if (ride) post({ rides: [[7, ...ride]], gone: [] }); };
+  // A network between two pages, which keeps the order but not the pace. `hold` stops it until then. The rider's
+  // clock may run too fast, `haste` times.
+  function connect(delay, haste = 1) {
+    const [a, from] = visit(), [b, to] = visit(), mail = [];
+    const post = news => mail.push({ at: Math.max(mail.at(-1)?.at ?? 0, clock + delay()), news: { year: 1913, ...news } });
+    from.relay = ({ ride }) => { if (ride) post({ rides: [[7, ...ride.with(2, ride[2] * haste)]], gone: [] }); };
     to.relay = () => post({});
     to.answers = false;
     from.open();
@@ -129,22 +130,38 @@ await withScripts(async load => {
     check(car ? end.travel > 100 && Math.abs(end.travel - last.travel) < 4 : end.gait.name === 'Walk' && shown.some(s => s.gait.name === 'Gallop'), `The ${name} moves its wheels or legs`);
   }
 
-  // A ride stands for a while and sets off again. Then the network stops for a moment. The ride goes on a little, waits
-  // and catches up without a leap
-  const net = connect(() => 20), riding = drive(), was = [], seen = [];
-  pass(14, (now, i) => {
-    if (i === 480) net.hold = now + 1500;
-    riding.motion.update(FRAME / 1000, { drive: Number(i < 30 || i > 290), steer: 0, brake: i >= 30 && i <= 290 }, OPEN, 0);
-    net.a.update(FRAME / 1000, now, riding);
-    net.deliver();
-    net.b.update(FRAME / 1000, now, ON_FOOT);
-    was.push(riding.motion.x);
-    seen.push(net.b.rides.get(7)?.motion.x);
-  });
-  const steps = seen.slice(1).map((v, i) => (v - seen[i]) * 60);
+  // A ride drives up, stands for a while and sets off again. The network stops for some seconds, once while it rides
+  // and once while it stands. The ride goes on a little, waits and catches up without a leap
+  const stall = (from, seconds) => {
+    const net = connect(() => 20), riding = drive(), was = [], seen = [];
+    pass(15, (now, i) => {
+      if (i === from) net.hold = now + seconds * 1000;
+      riding.motion.update(FRAME / 1000, { drive: Number(i < 30 || i > 290), steer: 0, brake: i >= 30 && i <= 290 }, OPEN, 0);
+      net.a.update(FRAME / 1000, now, riding);
+      net.deliver();
+      net.b.update(FRAME / 1000, now, ON_FOOT);
+      was.push(riding.motion.x);
+      seen.push(net.b.rides.get(7)?.motion.x);
+    });
+    const steps = seen.slice(1).map((v, i) => (v - seen[i]) * 60), left = was.at(-1) - seen.at(-1);
+    check(steps.slice(20).every(v => v > -.1 && v < 56 * 4.2), 'Never go back or leap: ' + Math.max(...steps.slice(20)).toFixed(0));
+    check(left < 30, 'Catch up within a few seconds: ' + left);
+    return { was, seen, steps };
+  };
+  const { was, seen, steps } = stall(480, 3);
   check(seen.slice(290, 480).every((v, i) => v >= was[290 + i - 15] - .01), 'Set off without a further delay');
-  check(steps.slice(530, 560).every(v => v < .1) && steps.slice(290).every(v => v > -.1 && v < 56 * 4.2), 'Wait, and never go back or leap');
-  check(was.at(-1) - seen.at(-1) < 30, 'Catch up within a few seconds: ' + (was.at(-1) - seen.at(-1)));
+  check(steps.slice(530, 650).every(v => v < .1), 'Wait for news');
+  stall(270, 2);
+
+  // A clock that runs twenty times too fast doesn't fill the memory
+  const hasty = connect(() => 20, 20), fast = drive();
+  pass(20, now => {
+    fast.motion.update(FRAME / 1000, { drive: 1, steer: 1 }, OPEN, 0);
+    hasty.a.update(FRAME / 1000, now, fast);
+    hasty.deliver();
+    hasty.b.update(FRAME / 1000, now, ON_FOOT);
+  });
+  check(hasty.b.rides.get(7).reports.length < 100, 'Reports pile up: ' + hasty.b.rides.get(7).reports.length);
 
   // The page freezes while it builds the town of another year, and again a little later. A slow phone draws only two
   // frames a second. Reports pile up each time, and a frame may be drawn after the first of them. They don't make
@@ -172,10 +189,12 @@ await withScripts(async load => {
 
   // News of rides, and of other years
   const [others, far, life] = visit(), parts = () => life.moving.children.length;
-  const at = (id, kind = 'auto') => [id, kind, 1, 1000, 5, 6, 0, 0, 0];
+  const at = (id, kind = 'auto', time = 1000) => [id, kind, 1, time, 5, 6, 0, 0, 0];
   far.open();
   far.hear({ year: 1913, rides: [at(1), at(2, 'saddle')], gone: [] });
-  check(others.rides.size === 2 && parts() === 4, 'A car and a horse, each with its trail');
+  far.hear({ year: 1913, rides: [at(1, 'auto', 2000)], gone: [] });
+  others.update(FRAME / 1000, clock, ON_FOOT);
+  check(others.rides.size === 2 && parts() === 4 && others.rides.get(1).motion.x === 5, 'A car and a horse, each with its trail, also after two reports at once');
   far.hear({ year: 1913, rides: [at(3)], gone: [1] });
   check([...others.rides.keys()].join() === '2,3' && parts() === 4, 'One sets off and one stops');
   pass(4, now => others.update(FRAME / 1000, now, ON_FOOT));
@@ -190,6 +209,13 @@ await withScripts(async load => {
   pass(1, now => others.update(FRAME / 1000, now, ON_FOOT));
   const { x: east, z: south, yaw: heading } = others.rides.get(3).motion;
   check(others.rides.size === 1 && east === 5 && south === 6 && heading === 0, 'A ride told in another way does no harm');
+  const { error } = console;
+  console.error = () => {};
+  others.rides.get(3).update = () => { throw new Error('as a test'); };
+  others.update(FRAME / 1000, clock, ON_FOOT);
+  console.error = error;
+  check(!others.rides.size && !parts(), 'A ride that fails is taken out of the town, and the town goes on');
+  far.hear({ year: 1913, rides: [at(3)], gone: [] });
   const fleet = { kind: name => ({ spec: MODELS[name], body: new BufferGeometry(), wheel: new BufferGeometry(), material: new MeshBasicMaterial() }) };
   const modern = town(2026, { fleet, meet: Life.prototype.meet, paved: () => true });
   far.said.length = 0;

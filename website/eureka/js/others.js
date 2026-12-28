@@ -45,6 +45,8 @@ class Ride {
     const last = this.reports.at(-1), late = now - report[0];
     if (last?.[0] >= report[0]) return;
     if (last) report[3] = last[3] + angle(report[3] - last[3]);
+    // A ride that stood while the line was stuck sets off here only now.
+    if (last?.[4] === 0 && this.time > report[0]) this.time = report[0];
     // Reports don't all take equally long. Go by the slowest of late, within reason. A new ride goes by the
     // fastest, because old reports pile up while a page builds the town. How the two clocks differ doesn't
     // matter, because it is much the same every time.
@@ -55,10 +57,10 @@ class Ride {
 
   update(dt, now, still) {
     const m = this.motion, { speed, yaw } = m, list = this.reports, [latest, , , , rolling] = list.at(-1);
-    // Let the rider's clock run a little faster or slower where it is off. Only a new ride may leap. Without news
-    // of a ride that moves, let it go on for a moment and then wait.
+    // Let the rider's clock run a little faster or slower where it is off. A ride may only leap while it's new, or
+    // if it is hopelessly behind. Without news of a ride that moves, let it go on for a moment and then wait.
     const goal = now - this.lag - HAND, step = now - (this.now ?? now), behind = goal - (this.time ??= goal) - step;
-    const leap = !this.age || this.age < 1 && behind > 300, ease = leap ? Infinity : dt;
+    const leap = !this.age || behind > (this.age < 1 ? 300 : GONE), ease = leap ? Infinity : dt;
     this.now = now;
     this.age += dt;
     this.time += step + (leap ? behind : clamp(behind * Math.min(1, step / 400), -step, step * 3));
@@ -115,7 +117,11 @@ export class Others {
     this.report(now, riding);
     for (const [id, ride] of this.rides) {
       if (now - ride.heard > GONE) this.part(id);
-      else ride.update(dt, now, still);
+      else {
+        // Whatever is wrong with somebody else's ride, the town goes on.
+        try { ride.update(dt, now, still); }
+        catch (error) { console.error(error); this.part(id); }
+      }
     }
   }
 
