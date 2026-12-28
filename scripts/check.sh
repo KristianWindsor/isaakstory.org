@@ -36,11 +36,7 @@ html=$'<h1>One</h1>\n<hr />\n<p><em>Two</em> <strong>three</strong> <a href="/4"
 check_redirect() {
     local old=$1 new=$2 got
     got=$(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' "$url/$old")
-    if [[ -z $new ]]; then
-        [[ $got == "410 " ]] || fail "/$old returned $got instead of 410"
-    else
-        [[ $got == "301 $url/$new" ]] || fail "/$old returned $got instead of 301 /$new"
-    fi
+    [[ $got == "301 $url/$new" ]] || fail "/$old returned $got instead of 301 /$new"
 }
 
 home=$(curl -fsS "$url/") || fail "the home page isn't served"
@@ -172,12 +168,8 @@ for file in $(git ls-files 'website/novel/chapter*.md' | sort -V); do
     previous_page=$page
 done
 
-# Each old URL must lead straight to an existing chapter, or be 410 Gone
-php -r 'foreach (require "website/redirects.php" as $old => $new) echo "$old $new\n";' |
-while read -r old new; do
-    [[ -z $new || -f website/novel/$new.md ]] || fail "/$old redirects to $new, which doesn't exist"
-    check_redirect "$old" "${new:+novel/$new}"
-done
+# Every address the site has had, the sitemap, canonical links and unknown addresses
+php scripts/check-urls.php "$url"
 
 ! php_errors >/dev/null || fail "PHP errors while serving the pages above"
 echo "All checks passed"
