@@ -135,13 +135,14 @@
       "title": "Too many sons for one farm",
       "next": "Down to the sea",
       "handoff": {"from": "c117", "to": "c152", "text": "Gottlieb was born in Kulm on October 24, 1834. Karl died on August 25, 1853."},
-      "text": "Eight of Karl and Louise’s sons grew up. A farm in Kulm passed undivided to one son, normally the youngest. The others had to learn a trade, work for someone else or look for land outside the colony. Gottlieb was eighteen when his father died. He married [Louise Schulz](/history/louise-schulz-isaak-1838) the next year.",
+      "text": "Karl and Louise’s daughter [Karolina](/history/karolina-isaak-borth-1823) married into the colony of Klöstitz in 1843. Eight of their sons grew up. A farm in Kulm passed undivided to one son, normally the youngest. The others had to learn a trade, work for someone else or look for land outside the colony. Gottlieb was eighteen when his father died. He married [Louise Schulz](/history/louise-schulz-isaak-1838) the next year.",
       "why": ["Why they left", "“We lived in Kulm for five years, troubled and burdened, primarily because of the shortage of land,” Gottlieb wrote. The village grew, and its land did not."],
       "chart": {"title": "Land for each person in Kulm", "unit": "acres", "rows": [[1827, 23], [1859, 12], [1875, 8]], "note": "The village had about 17,200 acres for 762 people in 1827, 1,454 in 1859 and 2,202 in 1875."},
       "view": [29.05, 46.26, 34, 52],
       "records": [
         "Gottlieb Isaak, [autobiography](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 1914, translated by Otto Wenzel · [Archived copy](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)",
         "[Kulm births, 1824–43](https://www.blackseagr.org/pdfs/st-petes/kulm-births-1824-1843.pdf), Gottlieb Isaak, October 24, 1834 · [Parish records](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/bessarabia/kulm-parish-records-1824-1885.md)",
+        "[Klöstitz marriages, 1834–43](https://www.blackseagr.org/pdfs/kloestitz-marr-1834-1843.pdf), Johann Borth and Karolina Isaak, March 17, 1843 · [Research notes](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/people/karolina-isaak-borth-1823.md)",
         "[Kulm death register, 1853](https://www.familysearch.org/ark:/61903/3:1:S3HY-DT67-566?wc=M6V), no. 19 · [English translation](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/bessarabia/kulm-death-register-1853-p287-entries-11-21-en.md)",
         "Kulm in the surveys of 1827, 1859 and 1870–75 · [Research notes](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/places/kulm-bessarabia.md)"
       ],
