@@ -10,12 +10,16 @@ export class Tour {
   /**
    * `album` opens, closes, marks and mixes photographs, and `finder` flies the
    * camera. `year` and `show` read and change the survey, `fetch` loads one
-   * ahead of time and `label` names it. `clear` puts away a panel, map or ride,
+   * ahead of time and `label` names it. `beside` stands the visitor by a
+   * photographer. `clear` puts away a panel, map or ride,
    * and `busy` tells whether one is out. `say` shows a hint.
    */
-  constructor({ tour, sources, controls, album, finder, year, show, fetch, label, clear, busy, compact, say }) {
-    Object.assign(this, { sources, controls, album, finder, year, show, fetch, label, clear, busy, compact, say });
-    Object.assign(this, tour); // stops, places, minutes
+  constructor({ tour, sources, controls, album, finder, year, show, fetch, label, beside, clear, busy, compact, say }) {
+    Object.assign(this, { sources, controls, album, finder, year, show, fetch, label, beside, clear, busy, compact, say });
+    this.places = tour.places;
+    this.minutes = tour.minutes;
+    this.intro = tour.stops.length;
+    this.stops = [...tour.stops, ...tour.more]; // one route for Back, Resume and loading ahead
     this.index = -1;     // the stop reached so far, remembered while the visitor wanders
     this.open = false;   // the tour has the visitor, and its card is on the screen
     this.moving = false; // on the way to a stop
@@ -24,8 +28,10 @@ export class Tour {
     $('tour-restart').onclick = () => this.visit(0, true);
     $('tour-leave').onclick = () => this.leave();
     $('tour-back').onclick = () => this.visit(this.index - 1);
+    $('tour-more').textContent = 'See ' + tour.more.length + ' more photos';
+    $('tour-more').onclick = e => { if (e.detail < 2) this.visit(this.intro, true); };
     $('tour-next').onclick = e => {
-      if (this.index + 1 < this.stops.length) this.visit(this.index + 1);
+      if (this.index + 1 !== this.intro && this.index + 1 < this.stops.length) this.visit(this.index + 1);
       else if (e.detail < 2) this.finish(); // a double click on the stop before should not end the tour
     };
     $('tour-show').onclick = () => this.point($('tour-show').getAttribute('aria-pressed') !== 'true');
@@ -35,6 +41,13 @@ export class Tour {
   }
 
   get stop() { return this.stops[this.index]; }
+
+  get progress() {
+    const more = this.index >= this.intro;
+    const number = this.index + 1 - (more ? this.intro : 0);
+    const total = more ? this.stops.length - this.intro : this.intro;
+    return { more, count: number + ' of ' + total, fraction: number / total };
+  }
 
   // ---- Going from stop to stop --------------------------------------------
 
@@ -46,7 +59,7 @@ export class Tour {
     this.index = index;
     this.open = this.moving = true;
     this.leaving = album.dialog.open ? album.view.id : null;
-    this.here = this.place(stop);
+    this.here = stop.place && this.place(stop);
     this.tell(stop);
     if (focus) $('tour-title').focus({ preventScroll: true });
     const photo = album.views.find(v => v.id === stop.photo);
@@ -66,7 +79,8 @@ export class Tour {
       // to the photograph if there is one, otherwise to where they stand.
       finder.touring = true;
       if (!finder.held) finder.hold();
-      this.take(this.here);
+      if (this.here) this.take(this.here);
+      else this.beside(photo);
       let done = !photo; // or given up, with a message where the photograph would be
       if (photo) this.steady(() => album.open(photo, stop.year).then(() => { done = true; }));
       else if (album.dialog.open) {
@@ -164,9 +178,9 @@ export class Tour {
   }
 
   invite() {
-    const { index, stops } = this, begun = index >= 0;
+    const { more, count } = this.progress, begun = this.index >= 0;
     $('tour-start').querySelector('strong').textContent = begun ? 'Resume the tour' : 'Take a guided tour';
-    $('tour-start').querySelector('small').textContent = begun ? 'Stop ' + (index + 1) + ' of ' + stops.length : stops.length + ' stops · about ' + this.minutes + ' minutes';
+    $('tour-start').querySelector('small').textContent = begun ? (more ? 'Photo ' : 'Stop ') + count : this.intro + ' stops · about ' + this.minutes + ' minutes';
     $('tour-restart').hidden = !begun;
     $('tour-invite').hidden = this.open;
   }
@@ -187,11 +201,11 @@ export class Tour {
   // ---- The card -----------------------------------------------------------
 
   tell(stop) {
-    const { index, stops, album } = this;
+    const { index, album } = this, { more, count, fraction } = this.progress;
     this.stuck = null;
     album.mark();
-    $('tour-count').textContent = index + 1 + ' of ' + stops.length;
-    $('tour-progress').style.width = (index + 1) / stops.length * 100 + '%';
+    $('tour-count').textContent = (more ? 'More photos · ' : '') + count;
+    $('tour-progress').style.width = fraction * 100 + '%';
     $('tour-title').textContent = stop.title;
     fill($('tour-story'), stop.text, { tab: true }); // the tour waits here
     $('tour-try').textContent = stop.try || '';
@@ -206,6 +220,7 @@ export class Tour {
       return [...(i ? [' · '] : []), link(title, url || repo + file)];
     }));
     $('tour-back').hidden = !index;
+    $('tour-more').hidden = index + 1 !== this.intro;
     $('tour-next').querySelector('span').textContent = stop.next;
     // With a photograph open the arrow keys move its divider. Otherwise they walk the visitor.
     $('tour').toggleAttribute('data-keys', !!stop.photo);

@@ -421,8 +421,10 @@ body:has(#album[open]) #experience > :not(#view, #atlas, #still) { opacity: 0; v
 #tour-trouble { color: #673115; }
 #tour-nav { display: flex; gap: 8px; padding: 10px 12px 12px; border-top: 1px solid var(--line); }
 #tour-nav button { border-radius: 8px; }
-#tour-back { border: 1px solid #bcb39c; }
-#tour-next { flex: 1; font-weight: 650; }
+#tour-back, #tour-more { border: 1px solid #bcb39c; }
+#tour-next, #tour-more { flex: 1; font-weight: 650; }
+#tour-nav:has(#tour-more:not([hidden])) button { padding: 5px 6px; font-size: 14px; line-height: 1.2; text-wrap: balance; }
+#tour-nav:has(#tour-more:not([hidden])) svg { display: none; }
 
 /* A stop of the tour with a photograph: the card replaces the album's own way around. */
 .touring .album-nav, .touring #exit-photo { display: none; }

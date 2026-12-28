@@ -57,7 +57,7 @@ async function start() {
   const riding = new Riding(controls, townData.streets, () => { sun.shadow.needsUpdate = true; });
   const others = new Others();
   const finder = new Viewfinder({
-    scene, camera, controls, terrain, atlas: $('atlas'), still: $('still'), area: $('plate-area'), plate: $('plate'),
+    scene, camera, controls, terrain, crossings: stops.crossings, atlas: $('atlas'), still: $('still'), area: $('plate-area'), plate: $('plate'),
     overlay: (...frame) => album.overlay(...frame),
     returned: usual,
   });
@@ -567,6 +567,7 @@ async function start() {
 
   const tour = new Tour({
     tour: stops, sources, controls, album, finder, compact, say: hint,
+    beside: photo => finder.beside(photo, shown.life),
     year: () => shown.year,
     label: year => index.surveys.find(s => s.year === year).label,
     // The last frame stays up while the town changes behind it, until the tour moves on.

@@ -1,6 +1,10 @@
 {
   "about": "The guided tour, stop by stop. See “The guided tour” in docs/eureka.md before editing. Places are where the visitor stands: an orbit has x, z, dist, yaw and pitch, and a spot on the street has x, z, yaw and look. medium replaces some of those in a mid-sized window, and narrow on a phone. ring and loupe are fractions of the whole scan.",
   "minutes": 3,
+  "crossings": [
+    { "between": ["catholic", "college"], "bearing": 26, "pitch": -14 },
+    { "between": ["college", "main-west"], "bearing": 181, "pitch": -18 }
+  ],
   "places": {
     "above": { "x": 330, "z": 60, "dist": 800, "yaw": 0.66, "pitch": 0.32, "narrow": { "x": 450, "dist": 1050, "yaw": 0.8, "pitch": 0.4 } },
     "corner": { "x": 16.2, "z": -9.4, "yaw": 0.84, "look": 0.04, "medium": { "x": 58, "z": -6, "yaw": 1.06, "look": 0.03 }, "narrow": { "x": 32, "z": 16, "yaw": 0.7, "look": 0.02 } },
@@ -72,6 +76,182 @@
       "loupe": [0.4, 0.02, 0.29],
       "next": "Explore on your own",
       "sources": ["gallery", "photo-notes", "map-1921", "allegra-memoir", "albert"]
+    }
+  ],
+  "more": [
+    {
+      "id": "east",
+      "title": "Out in the middle of Main",
+      "year": 1921,
+      "photo": "main",
+      "text": "Step off the sidewalk and back up a little. We’re still looking east past the spot where the hunters stood. All that open ground between the shops is Main Street. It’s a hundred feet wide.",
+      "try": "Can you pick out the five-and-ten again?",
+      "found": "There’s the same sign on the end of the awning, almost out of the picture on the left.",
+      "ring": [0.025, 0.39, 0.135, 0.12],
+      "loupe": [0.49, 0.045, 0.32],
+      "next": "Cross Main Street",
+      "sources": ["main-card", "gallery", "map-1921"]
+    },
+    {
+      "id": "upstairs",
+      "title": "The stairs to Allegra’s home",
+      "year": 1921,
+      "photo": "variety",
+      "text": "Turn back toward the store. The big sign with the partners’ names is gone. Years later, while her mother worked downstairs, [Allegra](/history/allegra-mcbirney-1927) taught the woman who looked after her a little English. In return, the woman taught her to sew. Allegra was five.",
+      "try": "What can you still see of Henry Straub’s work?",
+      "found": "The stairs up the right side. We’ll see Straub’s own shop a block south of here.",
+      "ring": [0.645, 0.615, 0.29, 0.23],
+      "next": "Go to Fourth Street",
+      "sources": ["eureka-views", "photo-store", "allegra-memoir"]
+    },
+    {
+      "id": "congregational",
+      "title": "A store with a steeple",
+      "year": 1921,
+      "photo": "congregational",
+      "text": "Southwest of our corner, on Fourth Street, is another store you might have a hard time recognizing. The Congregational church bought it from Jacob Isaak and held services in it. Then they moved it here, rebuilt it and dedicated the church in October 1904.",
+      "try": "Look through the branches. What’s hanging in the arch above the door?",
+      "found": "You can just make out the bell through the arch.",
+      "ring": [0.57, 0.36, 0.145, 0.11],
+      "loupe": [0.06, 0.03, 0.31],
+      "next": "Go up to Pfeffer Street",
+      "sources": ["jubilee-book", "map-1921"]
+    },
+    {
+      "id": "baptist",
+      "title": "The Baptist church",
+      "year": 1921,
+      "photo": "baptist",
+      "text": "We’re back on Second Street, one block south of my family’s store. The Baptist church has just a little peak over the door. The much taller peak behind it belongs to a neighbor.",
+      "try": "Can you find the neighbor’s roof?",
+      "found": "That gable at the upper left belongs to the old furniture shop. Let’s go around to the front and turn the clock back.",
+      "ring": [0.012, 0.006, 0.21, 0.18],
+      "next": "See the shop in 1893",
+      "sources": ["jubilee-book", "map-1921"]
+    },
+    {
+      "id": "straub",
+      "title": "Frey und Straub",
+      "year": 1893,
+      "photo": "straub",
+      "text": "We’ve gone back to 1893. Henry Straub, the carpenter who built our stairs, was working here making furniture and church altars. The picture came later. He bought his share of the business in 1894.",
+      "try": "Where did the partners put their names?",
+      "found": "Right across the front of the porch, in German. Two years after he became a partner, Straub married Albina Brandt.",
+      "ring": [0.045, 0.53, 0.45, 0.08],
+      "loupe": [0.17, 0.24, 0.68],
+      "next": "Follow Straub to Zion",
+      "sources": ["jubilee-book", "map-1893", "photo-notes"]
+    },
+    {
+      "id": "double-wedding",
+      "title": "Two couples at Zion",
+      "year": 1898,
+      "photo": "zion",
+      "text": "Here’s [Zion](/history/zion-lutheran-church-eureka) again, this time in the town of 1898. In December 1896, Henry Straub and Albina Brandt were married here alongside Charles Mix and Sophia Glaser. We’re just across the front steps from where the photographer stood for the crowd picture.",
+      "try": "Find the open belfry where somebody stood in that picture.",
+      "found": "It’s empty this time. Keep an eye on that pointed steeple as we go around behind the church.",
+      "ring": [0.375, 0.287, 0.22, 0.147],
+      "next": "Look back from Pfeffer",
+      "sources": ["jubilee-book", "map-1898"]
+    },
+    {
+      "id": "towers",
+      "title": "Three towers on Fourth Street",
+      "year": 1898,
+      "photo": "reformed",
+      "text": "We’re looking north past the Presbyterian church. The Reformed congregation bought it in 1913. A windmill pumped water into the tank on the left. Eureka’s first water main ran east from here to Main and Market.",
+      "try": "Where’s Zion in this picture?",
+      "found": "Its steeple almost disappears against the legs of the water tower. Remember that tank. We’ll see it again from the other end of Main.",
+      "ring": [0.087, 0.36, 0.083, 0.22],
+      "loupe": [0.32, 0.045, 0.16],
+      "next": "Follow the water main",
+      "sources": ["jubilee-book", "map-1898", "photo-notes"]
+    },
+    {
+      "id": "hotel",
+      "title": "In the shade at the Knickerbocker",
+      "year": 1898,
+      "photo": "hotel",
+      "text": "Here we are at Main and Market. There were two hydrants on that first water main. On the northwest corner, people sit in the shade outside George and Sarah Knickerbocker’s hotel. The trees hide most of the porch.",
+      "try": "Can you read the end of the hotel’s name?",
+      "found": "“BOCKER” peeks over the roof, just to the right of the pole.",
+      "ring": [0.3, 0.126, 0.18, 0.085],
+      "loupe": [0.45, 0.52, 0.39],
+      "next": "Turn toward the bank",
+      "sources": ["jubilee-book", "map-1898"]
+    },
+    {
+      "id": "bank",
+      "title": "A door on the corner",
+      "year": 1898,
+      "photo": "bank",
+      "text": "Just across Main from the hotel is the [Bank of Eureka](/history/bank-of-eureka). Charles Pfeffer opened it and put his brother-in-law William Bramaier in charge. The two men also went into the flour business together.",
+      "try": "Does the bank door face Main or Market?",
+      "found": "Both. The builders cut across the corner so the door looks straight into the intersection.",
+      "ring": [0.385, 0.465, 0.185, 0.34],
+      "next": "Follow Market to the mill",
+      "sources": ["jubilee-book", "map-1898"]
+    },
+    {
+      "id": "mill",
+      "title": "A wagonload at a time",
+      "year": 1898,
+      "photo": "mill",
+      "text": "Follow Market south and you’ll find wagons crowding the yard at the Eureka Roller Mills. Pfeffer opened the mill in 1888. Drag the photograph aside to see how far the buildings stretch behind the wagons.",
+      "try": "What connects the tall mill to the low warehouse on the left?",
+      "found": "A long spout slopes down from just below the mill sign to the warehouse roof.",
+      "ring": [0.34, 0.32, 0.22, 0.135],
+      "next": "Go east to the tracks",
+      "sources": ["jubilee-book", "map-1898", "photo-notes"]
+    },
+    {
+      "id": "rail",
+      "title": "The roof we stood on",
+      "year": 1898,
+      "photo": "rail",
+      "text": "Turn north along the tracks. Remember the wheat market at the beginning of the tour? The best match for that photographer’s perch is the roof of John Ell’s grain elevator. Here we can see it from the ground.",
+      "try": "Which elevator is shorter when you uncover the town?",
+      "found": "The third one on the left. Ell’s elevator had already been cut down by the time of the 1898 map.",
+      "when": "model",
+      "ring": [0.473, 0.378, 0.12, 0.202],
+      "next": "Follow the tracks to Main",
+      "sources": ["miller-1900", "map-1898", "photo-notes"]
+    },
+    {
+      "id": "catholic",
+      "title": "A bell out in the yard",
+      "year": 1898,
+      "photo": "catholic",
+      "text": "Here on Main, east of the tracks, Charles Pfeffer bought a 1,800-pound bell for Mount Carmel Catholic Church. It cost $132 and stood out in the yard for years. The town history dates this picture to 1893.",
+      "try": "What tells you it was taken later?",
+      "found": "The steeple. It went up in 1897, and the bell finally had a place above the door.",
+      "ring": [0.535, 0.065, 0.285, 0.42],
+      "next": "Go north to the college",
+      "sources": ["jubilee-book", "map-1898"]
+    },
+    {
+      "id": "college",
+      "title": "Across the college lawn",
+      "year": 1913,
+      "photo": "college",
+      "text": "We’ve followed the tracks north to the college grounds. It’s 1913 in the town now. [Heinrich Reinhardt](/history/heinrich-reinhardt), the pastor who married the two couples at Zion, helped raise the money to build Eureka Lutheran College here.",
+      "try": "Where did they fit a third floor?",
+      "found": "Up under the roof. Follow the row of dormer windows from one end to the other.",
+      "ring": [0.233, 0.244, 0.564, 0.195],
+      "next": "Look west along Main",
+      "sources": ["college-card", "map-1913", "jubilee-book", "zion-1964"]
+    },
+    {
+      "id": "west",
+      "title": "Looking back toward home",
+      "year": 1913,
+      "photo": "main-west",
+      "text": "Back across the tracks, we’re looking the other way down Main. The white building on the right is the Knickerbocker. Keep going west on that side of the street and you’ll come to my family’s store.",
+      "try": "Can you find the water tower by Zion one last time?",
+      "found": "There it is at the far end of the street. The map we’re using dates to December 1913, just a month before the wooden tank burned down.",
+      "ring": [0.15, 0.39, 0.065, 0.35],
+      "next": "Explore on your own",
+      "sources": ["jubilee-book", "map-1913", "photo-notes"]
     }
   ]
 }
