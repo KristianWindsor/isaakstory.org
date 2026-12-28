@@ -46,8 +46,8 @@ Her stated age of 38 gives a birth between August 1798 and August 1799. She was 
 
 None of these is proved.
 
-- **Johann Thum**, second headman of Kulm around 1818–20, died there on 17 February 1830 aged **61**. Born about 1769, he is the right age to be her father. He or a namesake, widowed, married the widow Eva Wagner at Kulm in January 1824. In August 1826 a Johann *Thun* and Eva *Kromer* had a son at Kulm.[^johann][^founding] The baptism sponsors for her Isaak children include no Thum.
-- **Eva Rosine Thum** lived in Leipzig and Kulm and married Johann Franz in 1825, Joseph Glass on 15 November 1831 and Michael Jeschke in 1834. The Glass wedding is on the **same page** as Anna Elisabeth's second marriage, less than a month later, and also joins two households broken by death. In 1834 she was 25 and born in Poland. She could be a younger sister. Her 1834 entry names her father, so it is worth opening.[^eva]
+- **Johann Thum**, second headman of Kulm around 1818–20, died there on 17 February 1830 aged **61**. Born about 1769, he is the right age to be her father. He or a namesake, widowed, married the widow Eva Wagner at Kulm on 26 January 1824. An Anna Catharina *Thunn* had died there on 8 January, aged 59, and was probably his first wife. In August 1826 a Johann *Thun* and Eva *Kromer* had a son at Kulm.[^johann][^founding] The baptism sponsors for her Isaak children include no Thum.
+- **Eva Rosine Thum** lived in Leipzig and Kulm and married Johann Franz in 1825, Joseph Glass on 15 November 1831 and Michael Jeschke in 1834. The Glass wedding is on the **same page** as Anna Elisabeth's second marriage, less than a month later, and also joins two households broken by death. In 1834 she was 25 and born in Poland. She could be a younger sister. The index gives her father in 1834 as the late **Andreas**. If the two women were sisters, Johann was not Anna Elisabeth's father.[^eva]
 - **Anna Maria Tumm**, 49, died at Leipzig in 1828, and several Leipzig mothers in the 1820s were born Tumm.[^eva]
 
 ## With Johann Michael Isaak
@@ -58,13 +58,13 @@ The mother is *Anna Elisabeth Tumm* in 1828 and *Anna **Luise** Thum* in 1830. I
 
 ## Remarriage
 
-Michel was reported dead on 3 or 31 August 1831. She married Georg Roloff on **18 October 1831**, seven to eleven weeks later. Their first son was born on 11 December 1832.[^marriage][^births] Georg came from Tarutino, and his first wife Anna Dorothea Lengner had borne a daughter there in January 1830.[^lengner] Twenty people had died of cholera at Kulm in July.[^report] A widow with four children, one of them a baby, and a widower with a farm and three small children had practical reasons to marry. This is inference. No record states them.
+Michel was reported dead on 3 or 31 August 1831. She married Georg Roloff on **18 October 1831**, seven to eleven weeks later. Their first son was born on 11 December 1832.[^marriage][^births] Georg came from Tarutino, and his first wife Anna Dorothea Lengner had borne a daughter there in January 1830. She was probably the Anna Dorothea *Rohlof* who died there on 19 July 1831, aged 31.[^lengner] Twenty people had died of cholera at Kulm in July.[^report] A widow with four children, one of them a baby, and a widower with a farm and three small children had practical reasons to marry. This is inference. No record states them.
 
 The combined household would have held up to eight children by 1832, about where the 1835 list indexes **both Roloff and Isaak at no. 32**.[^rev]
 
 | Roloff child | Born | Sponsors | Later life |
 |---|---|---|---|
-| Samuel | 11 December 1832 | Johann Laengner, Johann Rauther, Wilhelmine Roloff | Married Louise Schaeppe in 1855. Probably the Samuel, 34, who died at Kulm 8 August 1867 |
+| Samuel | 11 December 1832 | Johann Laengner, Johann Rauther, Wilhelmine Roloff | Probably the Samuel who married Louise Schaeppe in 1855 and, after her death, Caroline Lobe on 20 December 1857. [Another Samuel](georg-roloff-1797.md#search-notes-and-open-questions) was born in 1832. One of the two died at Kulm on 8 August 1867, aged 34 |
 | Johann Friedrich | 16 February 1835 | Christian Lobe, Michael Bieg, Eleonore Grams | Probably the Friedrich who married Catharina *Kroll* or *Klaiber* in 1858, father of [Daniel Roloff of North Dakota](georg-roloff-1797.md#daniel-roloff-of-north-dakota) |
 | Georg Adam | 6 April 1837 | Christian Lobe, Henriette Roloff, Karl Isaak | Married Caroline Fischer in 1861 and Maria Fruck in 1870 |
 
@@ -89,7 +89,7 @@ She died on **9 August 1837**, four months after Georg Adam's birth. Her husband
 
 ## Search notes and open questions
 
-- 28 December 2026: Drefs birth, death and marriage files 1815–85 searched for Thum, Thumm, Tum, Tumm, Thun, Trumm and Thom, and for places beginning *Toga-*, *Toka-* and *Tope-*.
+- 28 December 2026: Drefs birth, death and marriage files 1815–85 searched for Thum, Thumm, Tum, Tumm, Thun, Thunn, Trumm and Thom, and for places beginning *Toga-*, *Toka-* and *Tope-*.
 - The 1834 marriage of Eva Tumm (1882643/1 p. 11 no. 184) and the death of Johann Thum (1768270-4 p. 3) may name a birthplace that explains *Togarkle*.
 - Was she part of the 1815 migration as a girl of sixteen? A Thum household among the first farmholders would help. See [the founding of Kulm](../events/founding-of-kulm-1815.md).
 
@@ -101,10 +101,10 @@ She died on **9 August 1837**, four months after Georg Adam's birth. Her husband
 [^bsgr]: [Kulm deaths, 1833–39](https://www.blackseagr.org/pdfs/st-petes/kulm-deaths-183x.pdf), Roloff, Anna Elisabeth, 828-14/16, image 51, no. 97. · [Table](../../sources/bessarabia/kulm-parish-records-1824-1885.md#deaths)
 [^memoir]: [Gottlieb Isaak, “From Russia to America”](../../sources/dakota/gottlieb-isaak-1860-1947-from-russia-to-america.md#ancestry), “Ancestry.”
 [^flegel]: Flegel (2005), pp. 319 and 322, as cited on [WikiTree](https://www.wikitree.com/wiki/Isaak-171). Book not seen.
-[^johann]: Drefs, [deaths 1815–32](https://www.odessa3.org/collections/bess/early/link/deaths.txt), Thum, Johann, 1768270-4 p. 3, [marriages](https://www.odessa3.org/collections/bess/early/link/marriage.txt), Thun–Wagner, 26 January 1824, 1766535-2 p. 8, and [births](https://www.odessa3.org/collections/bess/early/link/births.txt), Thun, Johannes, 1766535-2 p. 31.
+[^johann]: Drefs, [deaths 1815–32](https://www.odessa3.org/collections/bess/early/link/deaths.txt), Thum, Johann, 1768270-4 p. 3, [marriages](https://www.odessa3.org/collections/bess/early/link/marriage.txt), Thun–Wagner, 26 January 1824, 1766535-2 p. 8, and [births](https://www.odessa3.org/collections/bess/early/link/births.txt), Thun, Johannes, 1766535-2 p. 31. Deaths, Thunn, Anna Catharina, 1766535-2 p. 8.
 [^founding]: [Founding of Kulm dossier](../events/founding-of-kulm-1815.md), Johann Thum.
 [^eva]: Drefs, [marriages 1815–32](https://www.odessa3.org/collections/bess/early/link/marriage.txt), Franz–Thum, 1766535 p. 27, and Glass–Thum, 1766564-2 p. 9. [Marriages 1833–39](https://www.odessa3.org/collections/stpete/bess/link/bess183m.txt), Jeschke–Tumm, 1882643/1 p. 11 no. 184. [Deaths](https://www.odessa3.org/collections/bess/early/link/deaths.txt), Tumm, Anna Maria.
-[^lengner]: Drefs, [births 1815–32](https://www.odessa3.org/collections/bess/early/link/births.txt), Roloff, Christine, 1766535-1 p. 76.
+[^lengner]: Drefs, [births 1815–32](https://www.odessa3.org/collections/bess/early/link/births.txt), Roloff, Christine, 1766535-1 p. 76, and [deaths](https://www.odessa3.org/collections/bess/early/link/deaths.txt), Rohlof, Anna Dorothea, 1768270-4 p. 7.
 [^report]: [*Kulm Community Homeland Book*](../../sources/bessarabia/kulm-community-homeland-book.md), passage beginning “With regard to epidemic sicknesses, cholera.”
 [^rev]: GRHS surname indexes for Kulm, [1835](https://www.grhs.org/store/census-d/kulm35.html) and [1850](https://www.grhs.org/store/census-d/kulm50.html).
 [^rmarr]: Drefs and collaborators, marriages [1833–39](https://www.odessa3.org/collections/stpete/bess/link/bess183m.txt), Roloff–Schimke, 1882647/3 p. 53 no. 108, [1850–59](https://www.odessa3.org/collections/stpete/bess/link/bess185m.txt), Roloff–Schaeppe, 1884075/1 p. 593 no. 77, and Roloff–Kroll, 1884093/2 p. 86 no. 73, [1860–69](https://www.odessa3.org/collections/stpete/bess/link/bess186m.txt), Roloff–Fischer, 1884094/2 p. 59 no. 11, [1870–79](https://www.odessa3.org/collections/stpete/bess/link/bess187m.txt), Roloff–Fruck, 1884111/2 p. 396 no. 61. Samuel's death is in [deaths 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xd.txt), 1884091 p. 419 no. 34.

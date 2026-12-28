@@ -27,7 +27,7 @@ Last researched 2026-12-28.
 
 Johann Michael, called Michel, is the presumed older brother of [Karl Isaak](karl-isaak-1796.md). Church indexes at Kulm name him as a father in 1828 and 1830, and by 18 October 1831 his wife [Anna Elisabeth Thum](anna-elisabeth-thum-isaak-roloff-1799.md) was a widow marrying [Georg Roloff](georg-roloff-1797.md).[^births][^widow] The remarriage confirms the year of his death in the family accounts. His birthplace, father and tie to Karl all come from genealogies written more than a century later. **No record from his lifetime that I have seen names his parents or calls Karl his brother.**
 
-**Resume here.** Read household **32** in the 1835 revision list for Kulm and household **24** in 1850. Both numbers are indexed under Roloff *and* Isaak. A revision list normally gives each man's father's name, age and previous household, so the entry should show whose sons the Isaaks at 32 were and what happened to Michel after the 1816 or earlier count.[^rev] Then read page 21 of the Kulm personal book, cited in the index for Christian's son Gottlieb and for three Roloff births.[^pb21]
+**Resume here.** Read household **32** in the 1835 revision list for Kulm and household **24** in 1850. Both numbers are indexed under Roloff *and* Isaak. A revision list normally gives each man's father's name, age and previous household, so the entry should show whose sons the Isaaks at 32 were and what happened to Michel after the 1816 or earlier count.[^rev] Then read page 21, the page for house 21, in the Kulm personal book. It is cited in the index for Christian's son Gottlieb and for three Roloff births.[^pb21]
 
 ## What the records say
 
@@ -37,7 +37,7 @@ Johann Michael, called Michel, is the presumed older brother of [Karl Isaak](kar
 | 20 April 1828 | Anna Elisabeth Krueger born | A **Michael Isaak** is sponsor[^births] |
 | 12 December 1830 | Gottlieb born, Kulm | Parents Johann Michael Isaak and Anna *Luise* Thum. Sponsors Christian Lobe, Martin Schieler and Rosine Zahn[^births] |
 | 18 October 1831 | Georg Roloff marries Anna Elisabeth Isaak, Kulm | Both widowed, groom from Tarutino. The index used for our own table supplies her maiden name[^widow] |
-| 7 April 1834 | Gottlieb Isaak dies, aged 3 | Village printed *Klum*. No parents. The age fits the boy of 1830[^gottlieb] |
+| 7 April 1834 | Gottlieb Isaak dies, aged 3 | Father **Johann Michael**. Village printed *Klum*. The age fits the boy of 1830[^gottlieb] |
 | 14 October 1842 | Karl Isaak, 23, marries Wilhelmina Roloff | His father is **Michael**[^groom] |
 
 Michel is missing from the [list of the first 108 farmholders](../../sources/bessarabia/kulm-first-farmholders-1816-1817-de.md). It has only one Isaak, Karl at no. 93. Georg Roloff stands at no. 21.[^farms] At about 22 Michel may have lived on someone else's farm. Karl was younger still and had a farm, so the omission deserves an explanation. The 1835 list might show whether he joined a Thum or Roloff household.
@@ -91,7 +91,7 @@ Such ties are what one would expect of brothers. They would also fit cousins or 
 | Karl | 14 March 1819 | Married Wilhelmina Roloff 14 October 1842. Died Eigenheim 21 June 1874 | Flegel for the dates.[^flegel] The marriage index has *Karl, 23, son of Michael*[^groom] |
 | [Christian](christian-isaak-1821.md) | 1820 or 1821 | Emigrated in 1886, died in North Dakota 21 September 1912 | Flegel, the 1952 chart and the memoir's introduction name Michel as father[^flegel][^chart][^memoir] |
 | Johann | 24 July 1828 | Not traced | Birth index[^births] |
-| Gottlieb | 12 December 1830 | Died 7 April 1834 | Birth index, and a death matched on age[^births][^gottlieb] |
+| Gottlieb | 12 December 1830 | Died 7 April 1834 | Birth index, and a death naming the father[^births][^gottlieb] |
 
 There is a gap between 1821 and 1828. The index of early births has no Kulm entries before 1824, and between 40 and 57 a year from 1824 to 1829. Children born from 1822 to 1823 could therefore be missing without a trace. After that a longer gap between births, or infants who were not indexed, would have to explain it.
 
@@ -101,10 +101,11 @@ Flegel dates Michel's marriage to **about 1818 at Tarutino**. The word "about" s
 
 The marriage makes a second Isaak–Roloff link, and it is easy to assume that Karl married his stepsister. The evidence points elsewhere. A Wilhelmine *Rolof* born at Tarutino on **17 April 1824** to **Karl** Roloff and Karoline Schroeder has the right age. The woman who died at Eigenheim on 15 April 1882, aged 58, is indexed as *Rosine*. Georg's own known daughters called Wilhelmina were born in 1839 and 1841.[^wroloff] Karl Roloff's relation to Georg is unknown.
 
-Their children in the indexes are Johann (1 February 1844, sponsors Gottfried Isaak, Christian Isaak and Wilhelmine Selcho), August (1846), Daniel (7 September 1847), Carl (died 1851, eight months), Justina (died 1855), Louise (died 1856), Karolina (died Eigenheim 19 June 1874), Rosina and Wilhelmine (died 1861). Rosina married Johann Moewes at Benkendorf in 1879. An August Lobe with a different Rosina Isaak and a Daniel Moewes with a Wilhelmina Isaak also came from Kulm to Eigenheim by 1874. Their Isaak parents have not been checked.[^births][^kdeaths][^eigen] This family moved to Eigenheim by 1874. I have not followed the descendants.
+Their children in the indexes are Johann (1 February 1844, sponsors Gottfried Isaak, Christian Isaak and Wilhelmine Selcho; probably the Johann, son of Karl, who died on 24 June 1849 aged five), August (1846, probably the son of Carl who died on 12 July that year), Daniel (7 September 1847), Carl (died 1851, eight months), Justina (died 1855), Louise (died 1856), Karolina (died Eigenheim 19 June 1874), Rosina and Wilhelmine (died 1861). Rosina married Johann Moewes at Benkendorf in 1879. An August Lobe with a different Rosina Isaak and a Daniel Moewes with a Wilhelmina Isaak also came from Kulm to Eigenheim by 1874. Their Isaak parents have not been checked.[^births][^kdeaths][^eigen] This family moved to Eigenheim by 1874. I have not followed the descendants.
 
 **Karl's own death is hidden under another name.** Eigenheim death no. 9 of 1874 is Carolina, daughter of Karl Isaak and Wilhelmine Roloff, on 19 June. No. 10, on **21 June**, is indexed as *Carl **Frank***, wife Wilhelmine ***Ruff***. That is the exact date Flegel gives for Karl Isaak's death at Eigenheim. No Carl Frank with a Wilhelmine Ruff occurs in the birth or marriage files, and in German handwriting *Isaak* and *Roloff* could be misread this way. I take no. 10 to be Karl, dead two days after his daughter. Check it on film 1884119/3 p. 68.[^eigen]
- Do not confuse this Karl with [Karl (1796–1853)](karl-isaak-1796.md) or with his son Carl, born 1832.
+
+Do not confuse this Karl with [Karl (1796–1853)](karl-isaak-1796.md) or with his son Carl, born 1832.
 
 ## Source inventory
 

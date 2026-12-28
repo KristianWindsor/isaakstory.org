@@ -72,9 +72,9 @@ An older Wilhelmine Selcho, wife of [Christian Roloff](georg-roloff-1797.md#chri
 
 With Karoline Kuehn he had [Gottfried](#gottfried-18681956), born 19 September 1868.[^births][^flegel]
 
-The memoir calls Gottlieb "their sixth of seven children." Leaving out the Johann who lived four weeks and the stillborn girl, he is sixth and **Gottfried** is seventh. The family counted Gottfried as one of the seven without mentioning that he had another mother.[^memoir]
+The memoir calls Gottlieb "their sixth of seven children." Leaving out the Johann who died in November 1848 (four weeks old by the dates, 13 days by the index) and the stillborn girl, he is sixth and **Gottfried** is seventh. The family counted Gottfried as one of the seven without mentioning that he had another mother.[^memoir]
 
-**Daniel is dated wrongly on the chart.** The [1952 tree](../../sources/dakota/isaak-family-tree-1952.md) gives Daniel Sr. *1840*. Christian was nineteen and unmarried then. The baptism of 9 December 1849 has sponsors Karl Isaak, Friedrich Selcho and Christina Mueller, and the man who died in 1879 aged 29 years 4 months fits it exactly.[^births][^daniel] His indexed children are David (26 August 1874), Johann (1875, died in a week), the twins Gottfried and Rebecca (born and died in October 1876) and Nathaniel (3 November 1877). The chart adds a Daniel Jr. of 1872. How David reached North Dakota after his father's death has not been traced. He patented a homestead a few miles from his uncles in 1903,[^patent] and his death is reported on **31 May 1953** at 79, against *1948* on the chart.[^david][^kulm67]
+**Daniel is dated wrongly on the chart.** The [1952 tree](../../sources/dakota/isaak-family-tree-1952.md) gives Daniel Sr. *1840*. Christian was nineteen and unmarried then. The baptism of 9 December 1849 has sponsors Karl Isaak, Friedrich Selcho and Christina Mueller, and the man who died in 1879 aged 29 years 4 months fits it exactly.[^births][^daniel] His indexed children are David (26 August 1874), Johann (1875, died in a week), the twins Gottfried and Rebecca (born and died in October 1876) and Nathaniel (3 November 1877). The chart adds a Daniel Jr. of 1872. How David reached North Dakota after his father's death has not been traced. He patented a homestead a few miles from his uncles in 1903,[^patent] and his death is reported on **31 May 1953** at 79 (78 by the birth index), against *1948* on the chart.[^david][^kulm67]
 
 ## Remarriage in 1867
 
@@ -148,25 +148,25 @@ Gottlieb wrote that his older brother Johann went to America in **1877** and hom
 
 **The difficulty is the date.** Johann Isaak and Louise Hass had children at **Mannsburg** until 1879: Salome (December 1875), Mathilde (June 1877), Lydia (August 1878) and Rosalia, who died on 28 September 1879. All four died as infants.[^mann] If these are the parents of the Parkston family, he left in late 1879 or 1880, or went ahead in 1877 and came back, or the memoir's year is wrong. The son John K. was born in Dakota on 18 November 1880. The [comparison with Karl's son Johann](johann-isaak-1842.md) covers the other candidates. The 1900 census of T98N R61W, Hutchinson County (roll 1550), gives a year of immigration and is the best test. I couldn't read the township headings on the online scan.
 
-A Regine was born at Kulm on 18 March 1878 to a Johannes Isaak and Louise Flegel, with a reference to family register page 92, the page of the Johann of 1852.[^regine] A couple with these names was having children at Borodino at the time, so the reference may be a mistake. Read the page before drawing any conclusion.
+A Regine was born at Kulm on 18 March 1878 to a Johannes Isaak and Louise Flegel, with a reference to family register page 92, the page of the Johann of 1852.[^regine] The index marks her **illegitimate**. No other Isaak–Flegel couple is indexed. If the father was this Johann, he was still in Kulm in the summer of 1877, or the page reference is a mistake. Read the page before drawing any conclusion.
 
 ## Gottlieb (1860–1947)
 
 - **Birth:** the register has 22 June 1860. He himself kept **16 July**.[^births][^memoir] Converting the Julian date gives 4 July, so the calendar doesn't explain the difference.
 - **Marriage:** 16 December 1880 in the 1957 sketch, 1881 in the memoir.[^kulm57][^memoir] The 1900 and 1910 censuses give 18 and 29 years of marriage.[^census]
-- **Wife:** Christina Beich. A **Christine Bich** was born at Josephsdorf on 12 November 1860 to Ludwig Bich and Friederika, the exact birthday in the sketch. The Kulm supplement calls her birthplace *Jahphdorf*.[^bich] She died on **30 November 1930**. The 1903 in the 1957 book is a misprint, since she is in the 1910 census.[^kulm67][^census]
-- **First son:** an Otto, son of Gottlieb and Christine *Buech*, died at Gnadenfeld on 12 January 1884, aged three. The Otto who emigrated was born in October 1885.[^otto1]
+- **Wife:** Christina Beich. A **Christine Bich** was born at Josephsdorf on 12 November 1860 to Ludwig Bich and Friederika, the exact birthday in the sketch. The Kulm supplement calls her birthplace *Jahphdorf* and has 16 November.[^bich] She died on **30 November 1930**. The 1903 in the 1957 book is a misprint, since she is in the 1910 census.[^kulm67][^census]
+- **First son:** an Otto, son of Gottlieb and Christine *Buech*, died at Gnadenfeld on 12 January 1884, aged three. That puts his birth around January 1881, within weeks of the wedding. Mathilde was born at Gnadenfeld on 3 July 1882 and the Otto who emigrated on 22 October 1885.[^otto1] The family had therefore reached Gnadenfeld by the summer of 1882, a little sooner than the memoir's two years near Kulm allow.
 - **Land:** homestead in section 12, T131N R67W, patented 1898, and a tree claim in section 6, T131N R66W, patented the same year.[^patent]
 - **Children** in 1900 and 1910: Mathilda, Otto, Nathaniel, Maria, Reinhold, Edward, John, William (entered as *Gottlieb* at two months in 1900) and Albert. In 1910 Christina had borne twelve children, of whom nine were living.[^census]
-- **Later life:** he retired to Kulm in 1919 and died on 8 September 1947.[^kulm57][^kulm67] Flegel records a second wife, Julia, widow Neumann.[^flegel]
+- **Later life:** he retired to Kulm in 1919.[^kulm57] He died on 8 September 1947 by the supplement of 1967. The 1957 book says August.[^kulm67][^kulm57] Flegel records a second wife, Julia, widow Neumann.[^flegel]
 
 The memoir calls the wife *Katherine* near the end. That is an error in the printed text or its source.
 
 ## Gottfried (1868–1956)
 
-Born 19 September 1868 in the register, 17 September in the family's version.[^births][^kulm57] He worked for the Winter brothers at Parkston. The sketch dates his marriage to Caroline Leischner to **3 January 1887**. In 1900 the couple reported eleven years of marriage, her arrival in **1888** and a first child in December 1889, which points to **about 1889**.[^census] They homesteaded eighteen miles southwest of Kulm and moved to Ashley in 1938. He died on 16 September 1956, a day before his 88th birthday as the family reckoned it.[^kulm67]
+Born 19 September 1868 in the register, 17 September in the family's version.[^births][^kulm57] He worked for the Winter brothers at Parkston. The sketch dates his marriage to Caroline Leischner to **3 January 1887**. In 1900 the couple reported eleven years of marriage, her arrival in **1888** and a first child in December 1889, which points to **about 1889**.[^census] The couple lived through the blizzard of January 1888 in South Dakota and went north "after some time" to join his father and brother, so he was **not** on the move of May 1887.[^kulm57] They homesteaded eighteen miles southwest of Kulm and moved to Ashley in 1938. He died on 16 September 1956, a day before his 88th birthday as the family reckoned it.[^kulm67]
 
-His children in the censuses are Gottfried (December 1889), Nathaniel (February 1892), Emma (August 1896), Lydia (October 1898), John, Ernest (4 February 1903), William and Oscar. Edna came later. In 1910 Caroline had borne ten children, of whom seven were living. The son Gottfried, ten in 1900, is gone in 1910 and does not appear on the chart. Emma's husband Reinhold Roloff was [probably a distant cousin](georg-roloff-1797.md#daniel-roloff-of-north-dakota).
+His children in the censuses are Gottfried (December 1889), Nathaniel (February 1892), Emma (August 1896), Lydia (October 1898), John, Ernest (4 February 1903), William and Oscar. Edna came later. In 1910 Caroline had borne ten children, of whom seven were living. Seven were at home, so the son Gottfried, ten in 1900, had died. Emma's husband Reinhold Roloff was [probably a distant cousin](georg-roloff-1797.md#daniel-roloff-of-north-dakota).
 
 ## Source inventory
 
@@ -211,4 +211,4 @@ His children in the censuses are Gottfried (December 1889), Nathaniel (February 
 [^mann]: Drefs, births and deaths 1870–79, Mannsburg, Isaak with mother Hass, Louise or Louisa.
 [^regine]: Drefs, [births 1870–79](https://www.odessa3.org/collections/stpete/bess/link/bes187xb.txt), Isaak, Regine, 1895623/2 p. 334 no. 21.
 [^bich]: Drefs, [births 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt), Bich, Christine, 1884080/1 p. 375 no. 14.
-[^otto1]: Drefs, [deaths 1880–85](https://www.odessa3.org/collections/stpete/bess/link/bes188xd.txt), Isaak, Otto, 1895617/1 p. 621 no. 3.
+[^otto1]: Drefs, [deaths 1880–85](https://www.odessa3.org/collections/stpete/bess/link/bes188xd.txt), Isaak, Otto, 1895617/1 p. 621 no. 3, and [births 1880–85](https://www.odessa3.org/collections/stpete/bess/link/bes188xb.txt), Isaak, Mathilde, 1895610/1 p. 558 no. 20, and Otto, 1897695/1 p. 615 no. 17.
