@@ -25,12 +25,14 @@ export class Town extends THREE.Group {
       try { builder.raise(b); } catch (e) { console.error('Could not raise', b.id, e); }
       this.ranges.push({ cell: builder.m, start, count: builder.m.n - start, firstIndex, indices: builder.m.m - firstIndex });
       const top = Math.max(...b.parts.map((p) => (p.porch ? 9 : wallHeight(b, p)))) + (b.tower ? b.tower.top - b.eaves : 7);
-      this.state.image.data[(i + 1) * 4 + 3] = ground(x, z) - 1; b.spot = { x, z, y: ground(x, z), top }; if (b._porch) b.spot.view = b._porch.view;
+      this.state.image.data[(i + 1) * 4 + 3] = ground(x, z) - 1; b.spot = { x, z, y: ground(x, z), top }; if (b._view) b.spot.view = b._view;
       // Frame the photographed elevation, including spires and stacks
       // above the survey's wall height. Leave the plan coordinates alone.
-      const detail = town.looks[b.id]?.jubilee;
-      if (detail?.years.includes(survey.year)) {
-        b.spot.yaw = Math.PI * (1 - detail.viewFrom / 180);
+      const look = town.looks[b.id];
+      const viewFrom = look?.jubilee?.years.includes(survey.year) ? look.jubilee.viewFrom
+        : look?.marketFront?.[survey.year] || look?.ridgeWithCupola?.includes(survey.year) ? look.viewFrom : null;
+      if (viewFrom != null) {
+        b.spot.yaw = Math.PI * (1 - viewFrom / 180);
         for (let v = start; v < builder.m.n; v++) {
           b.spot.top = Math.max(b.spot.top, builder.m.pos[v * 3 + 1] - b.spot.y);
         }
@@ -67,7 +69,10 @@ export class Town extends THREE.Group {
   pick(ray) {
     const o = ray.origin, d = ray.direction; let best = null;
     this.site.items.forEach((q) => {
-      const b = this.survey.buildings[q.index], y0 = b.spot.y - 1, tall = q.part.porch ? 9 : wallHeight(b, q.part) + 4, y1 = b.spot.y + (b.tower && q.part === b.parts[0] ? b.tower.top : tall), [x0, z0, x1, z1] = q.box;
+      const b = this.survey.buildings[q.index], tall = q.part.porch ? 9 : wallHeight(b, q.part) + 4, [x0, z0, x1, z1] = q.box;
+      // Allow a tap on the ground through a covered passage. Its roof is still selectable.
+      const y0 = q.part._soffit ?? b.spot.y - 1;
+      const y1 = b.spot.y + (b.tower && q.part === b.parts[0] ? b.tower.top : tall);
       let t0 = 0, t1 = 1e9; for (const [a, v, lo, hi] of [[o.x, d.x, x0, x1], [o.y, d.y, y0, y1], [o.z, d.z, z0, z1]]) { if (Math.abs(v) < 1e-9) { if (a < lo || a > hi) return; continue; } let p = (lo - a) / v, r = (hi - a) / v; if (p > r) [p, r] = [r, p]; t0 = Math.max(t0, p); t1 = Math.min(t1, r); if (t0 > t1) return; }
       if (best && t0 > best.t) return;
       for (let i = 0; i <= 12; i++) { const t = t0 + ((t1 - t0) * i) / 12; if (inside(q.poly, o.x + d.x * t, o.z + d.z * t)) { if (!best || t < best.t) best = { t, index: q.index, part: q.part }; return; } }

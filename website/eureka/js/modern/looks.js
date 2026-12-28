@@ -40,7 +40,7 @@ export const HAND = {
   'main-540': { wall: 'lap', color: WHITE }, 'house-59w-314s': { wall: 'stucco', color: STUCCO, trim: rgb(0x5b4030), brace: true, hood: 'gable' },
   'pfeffer-565': { wall: 'lap', color: WHITE }, 'house-1416e-947s': { wall: 'stucco', color: STUCCO, trim: rgb(0x6b4a36), brace: true, hood: 'gable' }, 'house-423w-1191s': { wall: 'lap', color: WHITE, hood: 'gable' },
   'house-627w-1320s': { wall: 'lap', color: GRAY, hood: 'gable' }, 'house-348e-1458s': { wall: 'stucco', color: STUCCO, trim: rgb(0x6b4a36), brace: true, hood: 'gable', over: 2.2 },
-  'house-313w-321s': { porch: PORCH },
+  'house-313w-321s': { porch: PORCH, wall: 'wide', roof: 'asphalt', color: rgb(0xc5e1d6), trim: rgb(0xbbd9cf), base: rgb(0x696e6c) },
   '9th-410': { wall: 'brick', color: RUST }, 'f-310': { wall: 'brick', color: rgb(0xbd7b68) },
   'market-113-b': { wall: 'brick', color: RUST, front: 'bank' },
   '8th-705': { wall: 'brick', color: rgb(0xbf9079), front: 'tall' }, 'h-703': { wall: 'stucco', color: STUCCO },
@@ -48,17 +48,15 @@ export const HAND = {
 
 /** Walls that no record of 2026 gives, for buildings that still fit their outline on the 1921 map: the same kind as that map marks. Bare hollow tile gets brick, as two of its neighbors have it now. */
 export const KEPT = {
-  'market-229': 'brick', 'market-230': 'brick', 'market-201': 'brick', 'market-205-206': 'brick', 'market-115-116': 'block', 'main-e-401': 'stucco',
+  'market-230': 'brick', 'market-205-206': 'brick', 'market-115-116': 'block', 'main-e-401': 'stucco',
   'schnuerle-605': 'block', 'market-203-204': 'ribbed',
 };
 
 /** Lettering on buildings whose names the records give. A second line is smaller. `ink` alone means letters fixed to the wall. */
 export const SIGNS = {
-  'b-402': ['EUREKA MANUFACTURING'], '327th-11149': ['KAUK’S', 'MEAT MARKET', '#8c1f1f', '#f7f3e8'], 'f-602': ['ART’S BODY SHOP', null, '#f4f2ec', '#1f3350'], 'f-310': ['EUREKA REFORMED CHURCH'], 'f-418': ['EUREKA FIRE DEPT.', null, null, '#a31d1d'],
+  'b-402': ['EUREKA MANUFACTURING'], '327th-11149': ['KAUK’S', 'MEAT MARKET', '#8c1f1f', '#f7f3e8'], 'f-310': ['EUREKA REFORMED CHURCH'], 'f-418': ['EUREKA FIRE DEPT.', null, null, '#a31d1d'],
   '2nd-602': ['ST. JOSEPH’S CATHOLIC CHURCH'], 'market-113-b': ['WOLFF DEN BAR & GRILL', null, null, '#efece2'], 'main-324-b': ['LES’S STANDARD', 'REPAIR & PARTS', '#f4f2ec', '#1d3f7a'],
-  'market-201': ['MAIN ATTRACTION SALON', null, null, '#2c2c2c'],
   '7th-613': ['SHERIFF’S OFFICE', 'McPHERSON COUNTY', null, '#2c2c2c'],
-  'market-229': ['GREAT PLAINS BANK', null, null, '#1f3d36'],
   'g-603': ['DAKOTA COUNTRY STORE', null, '#5a3b26', '#f3e6c4'], '7th-712': ['RALLY POINT CHURCH', null, null, '#2c2c2c'], 'g-503': ['LAKESIDE LUMBER', null, '#f4f2ec', '#1d5a3c'], '7th-719': ['PRIME TIME', 'BAR & RESTAURANT', '#23252a', '#f0b429'],
   '8th-705': ['CITY HALL & LIBRARY', null, null, '#2c2c2c'], 'market-240-241': ['KEN’S FOOD FAIR', null, '#b3231f', '#fbf7ec'], '8th-802': ['FIRST BAPTIST CHURCH'], 'j-200': ['EUREKA COMMUNITY HEALTH SERVICES', null, null, '#1f3d66'],
   '8th-808': ['SAVING GRACE COMMUNITY CHURCH'], 'market-220': ['PREMIER EQUIPMENT', null, '#f4f2ec', '#a31d1d'], '10th-818': ['ST. PAUL’S UNITED CHURCH OF CHRIST'],

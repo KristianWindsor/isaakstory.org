@@ -150,7 +150,7 @@ foreach ($views as $view) {
 $modern = townData('2026');
 checkEureka($modern['tracks'] === [], 'No railway was left in 2026');
 foreach ($modern['records'] as $key => $record) {
-    $linked = isset($record['repo']) ? is_file($record['repo']) : filter_var($record['url'] ?? '', FILTER_VALIDATE_URL);
+    $linked = isset($record['repo']) ? is_file(explode('#', $record['repo'])[0]) : filter_var($record['url'] ?? '', FILTER_VALIDATE_URL);
     checkEureka(!empty($record['title']) && $linked, "2026 record $key needs a title and a working link");
 }
 $cited = fn(array $thing): bool => !array_diff($thing['records'] ?? [], array_keys($modern['records']));

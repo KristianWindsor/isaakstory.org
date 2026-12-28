@@ -31,7 +31,10 @@ export const make = {
     for (let i = 1; i < f.line.length; i++) deck(f.line[i - 1], f.line[i], f.width); if (f.head) deck(...f.head, f.width);
   },
   reservoir(m, f, ground) {
-    const [x, z] = f.at, y = ground(x, z), r = f.across / 2; m.cylinder(x, z, y - 1, y + f.height, r - .8, r - .8, 40, S.concrete, [.98, .97, .94], { cap: false, ao0: .7 }); m.cylinder(x, z, y + f.height - .5, y + f.height - .1, r, r, 40, S.paint, [.9, .9, .87], { cap: false }); m.cylinder(x, z, y + f.height - .1, y + f.top - 1, r, 1.2, 40, S.membrane, [.93, .94, .94], { cap: false }); m.cylinder(x, z, y + f.top - 1.2, y + f.top, 1.2, .5, 12, S.seam, STEEL);
+    const [x, z] = f.at, y = ground(x, z), r = f.across / 2; m.cylinder(x, z, y - 1, y + f.height, r - .8, r - .8, 40, S.concrete, [.98, .97, .94], { cap: false, ao0: .7 }); m.cylinder(x, z, y + f.height - .5, y + f.height - .1, r, r, 40, S.paint, [.9, .9, .87], { cap: false }); m.cylinder(x, z, y + f.height - .1, y + f.top - 1, r, 1.2, 40, S.seam, [.93, .94, .94], { cap: false }); m.cylinder(x, z, y + f.top - 1.2, y + f.top, 1.2, .5, 12, S.seam, STEEL);
+    for (const [u, v] of circle(0, 0, 1, 28)) {
+      m.beam([x + u * r, y + f.height - .06, z + v * r], [x + u * 1.2, y + f.top - 1, z + v * 1.2], .12, S.paint, STEEL);
+    }
   },
   steel_watertower(m, f, ground, signs) {
     const [x, z] = f.at, y = ground(x, z), R = f.across / 2, low = f.walk - 2, sky = [.93, .95, .96], n = 40;

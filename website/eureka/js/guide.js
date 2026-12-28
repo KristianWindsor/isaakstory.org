@@ -48,7 +48,7 @@ function plan(b, measured) {
   const main = b._main || b.parts[0];
   const [w, d] = dimensions({ poly: main.traced || main.poly }); // as this survey draws it
   if (measured) {
-    const shape = { flat: 'Flat', shed: 'Slopes one way', gable: 'Gabled', hip: 'Hipped', arch: 'Arched' }[main.roof_shape];
+    const shape = { flat: 'Flat', shed: 'Slopes one way', gable: 'Gabled', gambrel: 'Gambrel', hip: 'Hipped', arch: 'Arched' }[main.roof_shape];
     const cover = { metal: 'metal', composition: 'asphalt', shingle: 'shingles' }[main.roof];
     row('Main roof', 'About ' + w + ' × ' + d + ' ft');
     if (main.height) row('Eaves', Math.round(main.height) + ' ft up');
@@ -246,6 +246,11 @@ export class Guide {
     if (place?.where) d.append(note(measured && now || place.where));
     const links = node('div', '', 'place-links');
     d.append(links);
+    if (measured && place?.modernWalks && !document.body.classList.contains('map-only')) {
+      for (const [name, stand] of Object.entries(place.modernWalks)) {
+        links.append(button(name, () => this.walk(target, stand), 'inline'));
+      }
+    }
     const cemetery = place?.id === 'cemetery';
     if (cemetery && !measured) links.append(button('Visit in 2026', () => this.chooseYear(2026), 'inline'));
     if (measured && (cemetery || place?.id === 'zion') && !document.body.classList.contains('map-only')) {
@@ -343,9 +348,10 @@ export class Guide {
     const look = this.townData.looks[b?.id];
     const jubilee = look?.jubilee?.years.includes(year);
     const stands = look?.stands?.years.includes(year);
-    const fromPhoto = look?.marketFront?.[year] || look?.onPosts?.includes(year);
+    const fromPhoto = look?.marketFront?.[year] || look?.onPosts?.includes(year) || look?.ridgeWithCupola?.includes(year);
     if (measured) {
-      d.append(note(place?.modernModel || 'Paint, doors, windows and signs are imagined unless a record describes them, and so are walls not listed here. The cars and people are imagined too.'));
+      const visit = b?.records?.includes('visit') && 'Street photographs from August 28, 2026 guide this model. The positions of doors and windows are approximate. Unseen details, people and vehicles are imagined.';
+      d.append(note(place?.modernModel || visit || 'Paint, doors, windows and signs are imagined unless a record describes them, and so are walls not listed here. The cars and people are imagined too.'));
       if (b) d.append(note('Measurements follow the edge of the roof, a foot or two past the walls.'));
     } else d.append(note(((jubilee || stands) && (look.jubilee || look).why) || place?.model || (fromPhoto && look.why) || 'The model estimates paint, roof pitch, most doors and windows, and heights absent from the survey. The trees, the traffic and most of the people are illustrative.'));
     const alike = b && !measured && !jubilee && !stands && !fromPhoto && !b.line?.special && Object.keys(b.line?.ids || {}).filter(y => y < 2000);
@@ -404,7 +410,7 @@ export class Guide {
       section('What the records tell us'),
       p('Sanborn surveyors recorded fire risks. Their maps give outlines, storeys, materials and some heights. A circle on a roof can mean slate or tin. County plats set the street grid. Main Street is 100 feet wide, Second Street 66.'),
       p('Dark labels mark places connected with the Isaaks. Open a place to see the family connection and what stood there in the selected year.'),
-      p('The town of 2026 was measured from the air. A federal laser survey of April 2022 gives the outlines, heights and roof shapes of the buildings, the trees and the ground. An aerial photograph taken on July 14, 2025 gives the pavement, its painted lines and most of the colors. Satellite pictures and the city council’s minutes show what changed up to December 2026. Business names come from the city’s website and other records.'),
+      p('The town of 2026 was measured from the air. A federal laser survey of April 2022 gives the outlines, heights and roof shapes of the buildings, the trees and the ground. An aerial photograph taken on July 14, 2025 gives the pavement, its painted lines and most of the colors. Satellite pictures and the city council’s minutes show what changed up to December 2026. Street views and photographs taken in August 2026 show individual shopfronts, houses and landmarks. Business names come from the city’s website and other records.'),
       note('To share a place or building, open its panel and copy the address from your browser. The link includes the survey year.'),
       p('The older years use modern, smoothed terrain from USGS elevation data via Terrain Tiles. Their crop patterns, trees, weather, people and traffic are imagined. Most of their paint, windows and roof shapes are estimates. In 2026 the people, the cars and most walls, paint, doors, windows and signs are imagined.'));
     this.sourcesFor(['maps', 'plats', 'deeds', 'dossier']);

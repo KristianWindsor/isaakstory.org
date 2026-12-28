@@ -39,6 +39,7 @@ export class ModernBuilder {
     for (const [i, q] of parts.entries()) if (hand.skip?.includes(i)) continue; else if (q.p.open) this.shelter(t, q); else if (k === 'bandstand') this.gazebo(t, q); else this.body(t, q);
     if (k === 'bandstand') return; // all posts and roof
     t.out = t.walls.filter((w) => w.open && w.len > 3.2); t.front = hand.porch ? null : this.frontWall(t); if (hand.porch) porch(this, t);
+    if (seen?.view || b._porch) b._view = seen?.view || b._porch.view;
     if (seen) dressed(this, t); else if (k === 'dwelling') this.house(t); else if (k === 'autohouse') this.carport(t); else if (k === 'church') this.church(t); else if (k === 'hotel') this.lodging(t);
     else if (k === 'shed') this.shed(t); else if (PLAIN.has(k) || k === 'stable') this.works(t); else this.shop(t);
   }
@@ -62,7 +63,7 @@ export class ModernBuilder {
       else if (k === 'church') wall = draw(rnd, [['lap', 2], ['brick', 2]]); else wall = draw(rnd, [['brick', 34], ['stucco', 26], ['ribbed', 24], ['wide', 16]]);
     }
     if (!color) color = wall === 'brick' ? draw(rnd, BRICKS) : wall === 'ribbed' && k !== 'dwelling' ? draw(rnd, STEEL) : wall === 'block' ? draw(rnd, [[WHITE, 3], [PAINT.CREAM, 2], [[.86, .85, .83], 2]]) : wall === 'stucco' ? draw(rnd, [[PAINT.CREAM, 5], [WHITE, 3], [PAINT.ALMOND, 2], [PAINT.TAN, 1]]) : draw(rnd, HOUSES);
-    if (k === 'elevator') { wall = 'ribbed'; color = b.id === 'f4-elevator-1' ? rgb(0xc9c8c2) : rgb(0xe3e5e4); }
+    if (k === 'elevator' && !hand.color) color = rgb(0xe3e5e4);
     Object.assign(l, { wall: S[wall], color, masonry: ['brick', 'block', 'stucco'].includes(wall), steel: wall === 'ribbed' && k !== 'dwelling' });
     if (hand.base) l.base = hand.base; if (hand.trim) l.trim = hand.trim; else if (!l.steel && color !== WHITE && rnd() < .12) l.trim = PAINT.ALMOND; if (l.steel && !hand.trim) l.trim = draw(rnd, [[WHITE, 5], [shade(color, .62), 3], [rgb(0x5b4636), 1]]);
     l.door = rnd.pick(DOORS); l.over = hand.over ?? (k === 'dwelling' ? 1.35 : k === 'church' ? 1.1 : steel ? .7 : .8); l.brick = l.wall === S.brick;
@@ -221,10 +222,9 @@ export class ModernBuilder {
     slide(end, L / 2, y + .3, 10, 9); slide(end, L / 2, y + 13.5, 7, 7); for (const w of t.out) if (w !== end) for (const s of spaced(w.len, 9, 5)) if (this.headroom(w, s, 1.2) > w.low + 8) sash(m, w, s, w.low + 4, 2.4, 2.6, { trim: WHITE, glass: 'dark', style: 'fixed' });
     const [a, b] = main.p.ridge || []; if (a) for (const f of [.28, .72]) { const x = lerp(a[0], b[0], f), z = lerp(a[1], b[1], f), top = main.mean + main.p.top; m.cylinder(x, z, top - .6, top + 2.4, .9, .9, 12, S.seam, [.8, .8, .78]); m.cylinder(x, z, top + 2.4, top + 4, 1.5, .1, 12, S.seam, [.74, .74, .73]); }
   }
-  /** Grain elevators: tall steel-clad bins, a cupola, a drive shed and the leg that lifts the grain. */
+  /** Grain elevators: tall steel-clad bins, a drive shed and the leg that lifts the grain. */
   elevator(t) {
     const { b, look, main } = t, m = this.m;
-    if (b.tower) { const c = b.tower, poly = clockwise(c.poly), roof = planes({ poly, height: c.eaves, top: c.top, roof_shape: 'gable', ridge: null }, main.mean); poly.forEach((a, i) => { const w = new Wall(a, poly[(i + 1) % 4]), line = profile(w, roof), list = [[0, main.mean + 36], [w.len, main.mean + 36], ...line.reverse()]; m.face(list.map(([s, y]) => w.at(s, y)), list, look.wall, look.color); if (w.len > 10) for (const f of [.3, .7]) pane(m, w, w.len * f - 1.1, w.len * f + 1.1, main.mean + 52, main.mean + 55, .04); }); cover(m, offset(poly, [1, 1, 1, 1]), roof, S.seam, rgb(0xb3ada4)); cover(m, offset(poly, [1, 1, 1, 1]), roof, S.paint, FASCIA, { drop: .3, under: true, ao: .5 }); }
     const low = t.out.filter((w) => w.part.p.height < 24 && w.len > 14).sort((p, q) => q.len - p.len), gate = this.driveWall(t, low, 14)?.w; if (gate) overhead(m, gate, gate.len / 2, gate.low + .1, Math.min(13, gate.len - 3), Math.min(13, along(gate.line, gate.len / 2) - gate.low - 1.4), { trim: look.trim });
     for (const q of t.parts) if (q.p.height > 70) { // the head house gives each tall block a rail, a leg and a spout
       const [x, z] = centroid(q.poly), y = q.mean + q.p.height; if (q.p.height < 100) { for (const [u, v] of q.poly.map((c, i) => [c, q.poly[(i + 1) % q.poly.length]])) m.beam([u[0], y + 3.4, u[1]], [v[0], y + 3.4, v[1]], .14, S.paint, [.8, .8, .78]); m.cylinder(x, z, y, y + 5, 1.6, 1.6, 10, S.seam, [.8, .81, .82]); m.cylinder(x, z, y + 5, y + 7, 1.6, .2, 10, S.seam, [.76, .77, .78]); } else { m.cylinder(x - 5, z, y, y + 12, .16, .1, 6, S.paint, [.7, .7, .7]); for (const w of q.poly.map((c, i) => new Wall(c, q.poly[(i + 1) % q.poly.length]))) if (w.len > 24) for (const f of [.25, .5, .75]) pane(m, w, w.len * f - 1.3, w.len * f + 1.3, y - 9, y - 5.6, .05); }

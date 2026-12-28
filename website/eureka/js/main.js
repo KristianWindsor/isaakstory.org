@@ -127,6 +127,11 @@ async function start() {
     const box = $($('tour').hidden ? 'panel' : 'tour').getBoundingClientRect();
     aside.x = box.width && !compact() ? Math.round(box.right / 2) : 0;
     aside.y = box.height && compact() ? Math.round((box.top + 65 - innerHeight) / 2) : 0;
+    // The close views aim just above grade. Leave room above them for the
+    // roof and the tour invitation when the card occupies the lower screen.
+    if (compact() && box.height && $('tour').hidden && target?.building?._view && !controls.map) {
+      aside.y += Math.round(Math.max(0, box.top - 65) * .24);
+    }
   }
   // The view slides over when a card comes or goes.
   function slide(ease) {
@@ -248,6 +253,7 @@ async function start() {
     clearHover();
     highlight('target', t);
     guide.show(t);
+    frame();
     markers.build(t);
     permalink();
     if (focus || (!controls.walking && (controls.view.dist > 470 || (t.spot.view && !controls.map)))) go(t);

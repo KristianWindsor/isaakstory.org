@@ -9,6 +9,12 @@ await withScripts(async (load) => {
     ['kit.js', 'buildings.js', 'modern/streets.js', 'modern/routes.js', 'modern/life.js', 'modern/cars.js', 'modern/fleet.js', 'modern/works.js', 'traffic.js', 'motion.js', 'things.js', 'modern/cats.js', 'modern/household.js', 'modern/looks.js', 'modern/seen.js', 'three.js'].map(load));
 
   const survey = data(2026), streets = new Streets(survey, data('terrain').far), site = new Site(survey.buildings);
+  // The covered walk next to the clinic is open at both ends, with the
+  // shop wall on the west. The roof still belongs to the building.
+  const { Controls } = await load('controls.js');
+  const free = (x, z) => Controls.prototype.free.call({ site }, x, z);
+  for (let z = -78; z < -47; z++) check(free(-124, z), `Obstruction in the covered walk at ${z}`);
+  check(!free(-131, -60) && site.at(-124, -60, true)?.part.open, 'Check the wall and canopy at 808 G Avenue');
   const known = new Set(survey.buildings.map((b) => b.id)), lost = [HAND, KEPT, SIGNS, SEEN].flatMap(Object.keys).filter((id) => !known.has(id));
   check(!lost.length, `Drawings for buildings that 2026 doesn’t have: ${lost.join(', ')}`);
   const corners = (q, long, wide) => [[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([a, b]) => [q.x + q.dx * long / 2 * a - q.dz * wide / 2 * b, q.z + q.dz * long / 2 * a + q.dx * wide / 2 * b]);

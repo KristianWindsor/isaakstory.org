@@ -515,7 +515,7 @@
   {"ids":{"1913":"second-453","1921":"second-453"},"kind":"dwelling","faces":"w","drawn":{"1921":{"0":{"poly":[[50.8,1216],[76.2,1216],[76.2,1239.7],[50.8,1239.7]]},"1":{"poly":[[80.2,1239.7],[74.6,1239.7],[74.6,1229.2],[80.2,1229.2]]}}}},
   {"ids":{"1913":"second-455","1921":"second-455"},"kind":"dwelling","faces":"w"},
   {"ids":{"1913":"third-100","1921":"third-100"},"kind":"dwelling","faces":"w"},
-  {"ids":{"1913":"third-103","1921":"third-103","2026":"third-103"},"kind":"dwelling","faces":"n","roof":{"shape":"hip","ridge":"ew","pitch":0.55},"paint":"#bebc93","trim":"#efe6d2","drawn":{"1913":{"0":{"height_from":[2026,19]}},"1921":{"0":{"height_from":[2026,19]}}}},
+  {"ids":{"1913":"third-103","1921":"third-103","2026":"third-103"},"kind":"dwelling","faces":"n","roof":{"shape":"hip","ridge":"ew","pitch":0.55},"paint":"#b0c39d","trim":"#efe6d2","drawn":{"1913":{"0":{"height_from":[2026,19]}},"1921":{"0":{"height_from":[2026,19]}}}},
   {"ids":{"1913":"third-90","1921":"third-90"},"kind":"dwelling","faces":"e"},
   {"ids":{"1913":"third-92","1921":"third-92"},"kind":"dwelling","faces":"e"},
   {"ids":{"1921":"av-401-college","2026":"av-401-college"},"kind":"dwelling","faces":"e","roof":{"shape":"hip","ridge":"ns","pitch":0.61},"drawn":{"1921":{"0":{"height_from":[2026,18.9]}}}},

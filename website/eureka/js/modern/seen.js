@@ -1,9 +1,10 @@
-// Buildings of 2026 drawn after street-level photographs, most of them from March 2025 (docs/eureka.md).
-// Outlines and roofs stay as the lidar measured them. Whatever stands on them here was judged by eye from the
+// Buildings of 2026 drawn from street views and the August visit (docs/eureka.md).
+// Outlines and heights start with the lidar. Details were judged by eye from the
 // pictures, to about a foot. Sides that no picture shows are plain.
 // Heights are feet above the ground beside the building. Places along a wall are plan feet: east for a wall that
 // faces north or south, and south for one that faces east or west.
 import { Wall, clockwise, lerp, rgb, shade } from '../kit.js';
+import { VISIT } from './visit.js';
 import { chimney } from '../carpentry.js';
 import { cover, offset, planes, profile } from './roofs.js';
 import { SKIN as S, WHITE } from './looks.js';
@@ -103,43 +104,85 @@ class Front {
   }
 }
 
-const STUCCO = rgb(0xead3ac), SALMON = rgb(0xd0937a), CEDAR = rgb(0xb0734a), SHINGLE = rgb(0x8f6246), UMBER = rgb(0x5f4a40), TAN = rgb(0xc4b391), BLIND = rgb(0xa99c86);
+const STUCCO = rgb(0xe0ceb3), SALMON = rgb(0xa26c58), CEDAR = rgb(0x8e5736), SHINGLE = rgb(0x704635), UMBER = rgb(0x53403a), TAN = rgb(0xb5a999), BLIND = rgb(0x998568);
 const YELLOW = rgb(0xe5cf98), RED = rgb(0xb5583c), PALE = rgb(0xe8e0cc), GREEN = rgb(0xbebc93), LEMON = rgb(0xf1e6b3), DARK = rgb(0x4b423c), GOLD = rgb(0xbba57a);
 
 /** The corner building that is probably the old Mewing & Isaak store: a stuccoed upper floor under a bracketed cornice, and an office below behind cedar and shingles. */
 function store(h) {
   const E = h.side('e', -34.4, -126.5, -49.8), south = h.side('s', -49.8, -82, -34.4), N = h.side('n', -120.2, -59.6, -34.4), n = -120.2;
   // the old front is one lot wide. The white box beside it came later
-  south.block(-59.6, -34.4, 15, 29, .3, rgb(0xf3ecdd), { layer: S.stucco }); south.skin(-66.9, -59.6, 15, 26.4, S.ribbed, WHITE, { off: .08 });
+  south.block(-59.6, -34.4, 15, 29, .3, STUCCO, { layer: S.stucco }); south.skin(-66.9, -59.6, 15, 26.4, S.ribbed, WHITE, { off: .08 });
   const cornice = (w, a, b) => { w.block(a, b, 26.5, 27.1, .55, SALMON); w.block(a, b, 27.1, 28.2, .95, shade(SALMON, .95)); w.block(a, b, 28.2, 28.7, 1.35, SALMON); w.block(a, b, 28.7, 29.2, 1.7, shade(SALMON, 1.05)); };
   cornice(south, -59.9, -32.8); cornice(E, -48.2, n - .4);
   const bracket = (w, a, b) => { w.block(a, b, 25.2, 26.2, .7, SALMON); w.block(a, b, 26.2, 27.4, 1.15, shade(SALMON, .95)); w.block(a, b, 27.4, 29.35, 1.8, shade(SALMON, .97)); }; bracket(south, -60, -59); bracket(south, -35.3, -34.2); bracket(E, -49.7, -50.8); bracket(E, n + 1, n - .1);
+  // Repeating pressed fans under the lip of the cornice.
+  for (const [w, a, b] of [[south, -58.8, -35.4], [E, n + 1, -51]]) {
+    const count = Math.round(b - a);
+    for (let i = 0; i < count; i++) {
+      const s = w.s(a + (i + .5) * (b - a) / count);
+      for (const d of [-.34, 0, .34]) h.m.beam(w.w.at(s, h.g + 27.16, .99), w.w.at(s + d, h.g + (d ? 27.5 : 27.7), .99), .09, S.paint, shade(SALMON, .6));
+    }
+  }
   E.block(n + 1.2, n, 13, 26, .3, SALMON); N.block(-34.4, -35.4, 15.4, 26, .25, SALMON);
   for (const x of [-51.8, -49.2, -42.8, -40.3]) south.block(x - 1.15, x + 1.15, 17.8, 24.4, .06, BLIND, { layer: S.stucco, from: .3 }); south.block(-53.2, -47.8, 24.4, 24.7, .15, STUCCO, { from: .3 }); south.block(-44.2, -38.9, 24.4, 24.7, .15, STUCCO, { from: .3 });
   E.sash(-57, 16.8, 2.2, 6.9, { trim: VINYL, glass: 'curtains' }); for (const z of [-64.4, -71.7, -78.9, -93.4, -99.9, -113.7]) E.boarded(z, 16.6, 2.1, 7.1, BLIND, shade(STUCCO, .86));
   // cedar round the ground floor, its bay windows and the shingled skirt over it
-  south.skin(-82, -34.4, -.6, 9.4, S.lap, CEDAR, { off: .12, turn: 45 }); south.skin(-40, -34.4, -.6, 9.4, S.ribbed, shade(CEDAR, .96), { off: .14 }); south.block(-82, -34.4, -.6, .5, .2, shade(CEDAR, .7)); E.skin(-49.8, -55.4, -.6, 9.4, S.ribbed, CEDAR, { off: .12 });
-  for (const x of [-73.2, -49.9]) { south.block(x - 2.3, x + 2.3, 3, 8, 1, shade(CEDAR, .74), { from: .1 }); const bay = h.side('s', -48.7, x - 2.3, x + 2.3); bay.glaze(x, 3.4, 4.1, 4.2, { frame: shade(CEDAR, .8), cols: 4, rows: 4, glass: 'blinds', edge: .15, bar: .09 }); }
+  south.skin(-82, -34.4, -.85, 2.5, S.deck, CEDAR, { off: .12, turn: 90 });
+  for (let i = 0; i < 6; i++) {
+    const x = -82 + 7 * i;
+    south.skin(x, x + 7, 2.5, 9.4, S.lap, CEDAR, { off: .12, turn: i % 2 ? -45 : 45 });
+  }
+  south.block(-82, -40, 2.36, 2.56, .24, shade(CEDAR, .7)); south.skin(-40, -34.4, -.6, 9.4, S.ribbed, shade(CEDAR, .96), { off: .14 }); south.block(-82, -34.4, -.6, .5, .2, shade(CEDAR, .7)); E.skin(-49.8, -55.4, -.6, 9.4, S.ribbed, CEDAR, { off: .12 });
+  for (const x of [-73.2, -49.9]) { south.block(x - 2.3, x + 2.3, 3, 8, 1, shade(CEDAR, .74), { from: .1 }); const bay = h.side('s', -48.7, x - 2.3, x + 2.3); bay.glaze(x, 3.4, 4.1, 4.2, { frame: shade(CEDAR, .8), cols: 3, rows: 3, glass: 'curtains', edge: .15, bar: .09 }); }
   south.glaze(-61.5, 3.6, 1.9, 4.1, { frame: shade(CEDAR, .8), glass: 'blinds', off: .16 }); south.block(-39.8, -35.4, -.3, .2, 1.2, CEMENT, { layer: S.concrete });
-  south.skin(-39.1, -36.1, -.1, 7.2, S.paint, shade(CEDAR, .62), { off: .15 }); h.side('s', -49.6, -40, -35).door(-37.6, .2, { color: rgb(0xdcdcd4), trim: shade(CEDAR, .66), glass: 'none', high: 6.9 });
-  south.sign(-37.6, 7.75, 3.4, .8, '802 G AVENUE', { off: .3, back: '#6d1f1d', ink: '#ecd9a0', face: 'Georgia, serif' }); south.sign(-42.8, 4.4, 2.9, 2.7, 'EUREKA REALTY', { off: .24, back: '#a5262a', ink: '#f6f0e6', sub: 'COMPANY', face: 'Georgia, serif' });
-  for (const x of [-46.2, -40.8]) south.block(x - .25, x + .25, 6.4, 7.6, .5, rgb(0x8a6a35), { from: .12 });
+  south.skin(-39.1, -36.1, -.1, 7.2, S.paint, shade(CEDAR, .62), { off: .15 }); h.side('s', -49.6, -40, -35).door(-37.6, 1.06, { color: rgb(0xdcdcd4), trim: shade(CEDAR, .66), glass: 'none', high: 6.58 });
+  south.sign(-37.6, 7.99, 3.4, .8, '802 G Avenue', { off: .3, back: '#6d1f1d', ink: '#ecd9a0', face: 'Georgia, serif' }); south.sign(-43.2, 4.4, 4.25, 1.75, 'Eureka Realty', { off: .24, back: '#982833', edge: '#e7c9a1', ink: '#f6f0e6', sub: 'COMPANY', face: 'Georgia, serif' });
+  south.sign(-43.2, 6.75, 4.25, 1.15, 'LAW OFFICE', { off: .24, back: '#86232c', ink: '#f6f0e6', face: 'Georgia, serif' });
+  for (const x of [-46.1, -40.45]) south.block(x - .25, x + .25, 6.4, 7.6, .5, rgb(0x8a6a35), { from: .12 });
   E.glaze(-52.6, 1.4, 4.4, 7.2, { frame: shade(CEDAR, .7), cols: 1, rows: 1, off: .16 }); E.glaze(-62.2, 3.5, 4.9, 4.8, { frame: rgb(0x55504a), rows: 2 });
   south.skirt(-82, -34.4, 9.3, 17.2, 2.5, SHINGLE, { ends: [0, 2.5] }); E.skirt(-55.6, -49.8, 9.3, 17.2, 2.5, SHINGLE, { ends: [3, 2.5] }); south.block(-82, -34.4, 17.1, 17.4, .36, SILVER);
   // the enclosed stairs up the east side
   const x = -30.1, a = -68, b = -91, S0 = h.side('s', a, -34.4, x), side = h.side('e', x, b, a), N0 = h.side('n', b, -34.4, x);
   side.plate([[a, -1], [b, -1], [b, 16.3], [-85.6, 16.3], [a, 7.7]], S.stucco, STUCCO, 0); S0.skin(-34.4, x, -1, 7.7, S.stucco, STUCCO, { off: 0 }); N0.skin(-34.4, x, -1, 16.3, S.stucco, STUCCO, { off: 0 });
-  const slab = (z0, y0, z1, y1) => { const m = h.m, P = (X, y, z) => [X, h.g + y, z], l = Math.hypot(z1 - z0, y1 - y0); m.face([P(-34.4, y0, z0), P(x + .6, y0, z0), P(x + .6, y1, z1), P(-34.4, y1, z1)], [[0, 0], [4.9, 0], [4.9, l], [0, l]], S.asphalt, rgb(0x6d6355)); m.face([P(x + .6, y0 - .4, z0), P(x + .6, y1 - .4, z1), P(x + .6, y1, z1), P(x + .6, y0, z0)], FLAT, S.paint, SALMON); };
+  const slab = (z0, y0, z1, y1) => { const m = h.m, P = (X, y, z) => [X, h.g + y, z], l = Math.hypot(z1 - z0, y1 - y0); m.face([P(-34.4, y0, z0), P(x + .6, y0, z0), P(x + .6, y1, z1), P(-34.4, y1, z1)], [[0, 0], [4.9, 0], [4.9, l], [0, l]], S.asphalt, rgb(0x4b423d)); m.face([P(x + .6, y0 - .4, z0), P(x + .6, y1 - .4, z1), P(x + .6, y1, z1), P(x + .6, y0, z0)], FLAT, S.paint, SALMON); };
   slab(a + .8, 7.6, -85.6, 16.6); slab(-85.6, 16.6, b - .5, 16.5); S0.block(-34.4, x + .6, 7.1, 7.6, .8, SALMON); N0.block(-34.4, x + .6, 16.1, 16.5, .5, SALMON);
-  S0.door(-32.4, .2, { color: VINYL, trim: VINYL, glass: 'none', wide: 2.9, high: 6.5 }); N0.door(-32.4, .2, { color: rgb(0x8a5a34), trim: UMBER, glass: 'none', wide: 2.7, high: 6.4 }); side.glaze(-88.6, 13.3, 1.2, 1.6, { frame: UMBER });
+  S0.door(-32.4, .2, { color: VINYL, trim: VINYL, glass: 'none', wide: 2.9, high: 6.5 }); N0.door(-32.4, .2, { color: rgb(0x8a5a34), trim: UMBER, glass: 'none', wide: 2.7, high: 6.4 }); side.glaze(-88.2, 12.7, 3, 1.6, { frame: UMBER, cols: 2, edge: .32 });
+  // The patched roof edge and the floodlight under the cornice.
+  for (const x of [-55, -40.5]) south.block(x - 1.5, x + 1.5, 16.6, 17.2, .22, SILVER, { from: .29 });
+  south.block(-38.4, -37.2, 25, 26, 1.2, SILVER, { from: .3 });
+  south.block(-38.3, -37.3, 25.1, 25.8, .08, BRONZE, { from: 1.5 });
   // ribbed siding, a skirt of its own and a deck at the back
-  const z1 = -126.5, back = h.side('n', z1, -50.4, -34.2); h.box(-50.4, z1, -34.4, n, -1, 15.3, STUCCO, { layer: S.stucco, topLayer: S.membrane, topColor: [.6, .6, .58] });
-  E.skin(b, z1, -.6, 9, S.ribbed, TAN, { off: .2 }); E.block(b, z1, -.8, 2.1, .3, rgb(0x8d6b5b), { layer: S.bin }); back.skin(-44.4, -34.2, -.6, 9, S.ribbed, TAN, { off: .1 }); back.block(-44.4, -34.2, -.8, 2.1, .2, rgb(0x8d6b5b), { layer: S.bin });
+  const z1 = -126.5, back = h.side('n', z1, -50.4, -34.2); h.box(-50.4, z1, -34.4, n, -3, 15.3, STUCCO, { layer: S.stucco, topLayer: S.membrane, topColor: [.6, .6, .58] });
+  E.skin(b, z1, -.6, 9, S.ribbed, TAN, { off: .2 }); E.block(b, z1, -2.6, 2.1, .3, rgb(0x635654), { layer: S.bin });
+  E.skin(z1, -118, -2.6, 2.1, S.stucco, rgb(0xd3bb94), { off: .38 });
+  for (const z of [-95, -103]) {
+    const y = h.ground(-32.8, z) - h.g + .35;
+    h.box(-34, z - 1.3, -31.6, z + 1.3, y - .45, y, SILVER);
+    h.box(-33.9, z - 1.1, -31.7, z + 1.1, y, y + 2.2, shade(SILVER, .67), { layer: S.ribbed });
+    h.m.cylinder(-32.8, z, h.g + y + 2.2, h.g + y + 2.3, .87, .87, 12, S.paint, IRON);
+  }
+  back.skin(-44.4, -34.2, -2.8, 9, S.ribbed, TAN, { off: .1 }); back.block(-44.4, -34.2, -2.8, 2.1, .2, rgb(0x8d6b5b), { layer: S.bin });
   E.skirt(z1, b, 8.7, 13.1, 2.3, UMBER, { ends: [2.3, 0] }); back.skirt(-43, -34.2, 8.7, 13.1, 2.3, UMBER, { ends: [2.2, 2.3] }); for (const z of [-99, -110.5]) E.glaze(z, 4.1, 4.9, 3.5, { frame: UMBER, cols: 3, off: .25 });
-  back.door(-41.6, 3, { color: rgb(0x5a463c), trim: UMBER, glass: 'full', high: 6 }); h.rail([[-50.2, 15.3, z1 + .2], [-34.6, 15.3, z1 + .2], [-34.6, 15.3, n - .2]], { high: 3.3, rows: 2 });
-  h.box(-47, z1 - 7, -34.6, z1, 2.5, 3, rgb(0x7a5a4a), { layer: S.deck, bottom: true }); for (const [X, Z] of [[-46.8, z1 - 6.8], [-41, z1 - 6.8], [-34.9, z1 - 6.8]]) h.bar([X, -1.5, Z], [X, 6.2, Z], .4, rgb(0x6b4c3f)); const deck = (p, q) => { for (const y of [3.9, 5, 6.1]) h.bar([p[0], y, p[1]], [q[0], y, q[1]], .34, rgb(0x7b5647)); }; deck([-46.8, z1], [-46.8, z1 - 6.8]); deck([-41, z1 - 6.8], [-34.9, z1 - 6.8]); deck([-34.9, z1 - 6.8], [-34.9, z1]);
-  for (let i = 0; i < 4; i++) h.box(-46.4, z1 - 8 - i, -41.4, z1 - 7 - i, 1.9 - i * .65, 2.15 - i * .65, rgb(0x8c7a68), { layer: S.deck, bottom: true });
-  const shed = h.wall('n', 3); shed.overhead(-75.4, .1, 8, 6.8, {}); shed.overhead(-65.6, .1, 8, 6.8, {}); h.side('e', -50.4, z1, n).door(-123.4, 15.5, { color: UMBER, trim: UMBER, glass: 'full', wide: 2.6, high: 6.3 });
+  h.rail([[-50.2, 15.3, z1 + .2], [-34.6, 15.3, z1 + .2], [-34.6, 15.3, n - .2]], { high: 3.3, rows: 2 });
+  // Grade falls more than three feet from the storefront to the rear steps.
+  const base = h.ground(-44, z1 - 11) - h.g, deck = base + 3.5;
+  back.door(-41.6, deck, { color: rgb(0x5a463c), trim: UMBER, glass: 'full', high: 6.6 });
+  back.door(-48.1, base + .28, { color: VINYL, trim: TAN, glass: 'none', high: 6.6 });
+  h.box(-47, z1 - 7, -34.6, z1, deck - .5, deck, rgb(0x7a5a4a), { layer: S.deck, bottom: true });
+  for (const x of [-46.8, -41, -34.9]) h.bar([x, base - .5, z1 - 6.8], [x, deck, z1 - 6.8], .4, UMBER);
+  const boards = { rows: 3, wide: .32, color: rgb(0x7b5647) };
+  h.rail([[-46.8, deck, z1], [-46.8, deck, z1 - 6.8]], boards);
+  h.rail([[-41, deck, z1 - 6.8], [-34.9, deck, z1 - 6.8], [-34.9, deck, z1]], boards);
+  for (let i = 0; i < 4; i++) {
+    const y = deck - (i + 1) * .7;
+    h.box(-46.4, z1 - 8 - i, -41.4, z1 - 7 - i, y - .25, y, rgb(0x8c7a68), { layer: S.deck, bottom: true });
+  }
+  h.wall('n', 4).glaze(-55, 18.2, 2.8, 3.1, { frame: UMBER, glass: 'blinds' });
+  // The wooden supports beneath the stair treads.
+  for (const xx of [-46.2, -41.6]) h.bar([xx, base, z1 - 11], [xx, deck - .3, z1 - 7], .29, UMBER);
+  const shed = h.wall('n', 3);
+  for (const x of [-75.4, -65.6]) shed.overhead(x, h.ground(x, -137) - h.g + .1, 8, 6.8);
+  h.side('e', -50.4, z1, n).door(-123.4, 15.5, { color: UMBER, trim: UMBER, glass: 'full', wide: 2.6, high: 6.3 });
 }
 
 /** A one-storey front of dark brick with white diamonds. */
@@ -147,12 +190,28 @@ function clinic(h) {
   const w = h.wall('s'), W = VINYL; w.block(-119.2, -84.2, 12.1, 12.5, .25, PALE, { layer: S.concrete }); w.plate([[-109, 16.5], [-94.5, 16.5], [-97, 17.7], [-101.7, 18.4], [-106.5, 17.7]], S.brick, rgb(0x8f6a58), .02);
   for (const [a, b] of [[[-109, 16.6], [-106.5, 17.8]], [[-106.5, 17.8], [-101.7, 18.5]], [[-101.7, 18.5], [-97, 17.8]], [[-97, 17.8], [-94.5, 16.6]]]) h.bar([a[0], a[1], -51.7], [b[0], b[1], -51.7], .4, PALE);
   for (const [x, y] of [[-113, 14.2], [-107.4, 14.2], [-101.7, 15.7], [-96, 14.2], [-90.4, 14.2], [-113, 10.2], [-90.4, 10.2]]) w.plate([[x - .55, y], [x, y - .55], [x + .55, y], [x, y + .55]], S.paint, W, .07);
+  for (const x of [-118.6, -110.7, -92.6, -85]) {
+    w.block(x - .66, x + .66, 16.5, 17.25, .5, rgb(0x745343), { layer: S.brick });
+    w.block(x - .8, x + .8, 17.25, 17.5, .6, PALE);
+  }
+  for (const z of [-56, -65, -73]) h.wall('w').sash(z, 3.2, 2.8, 4.1, { glass: 'blinds' });
+  h.chimney(-109, -70, 12, 20.7, 1.9, rgb(0x834d39));
   for (const x of [-119, -84.6]) w.block(x - .3, x + .3, -.6, 16.8, .35, rgb(0x8f6a58), { layer: S.brick }); for (const x of [-116.4, -87.2]) w.door(x, .4, { color: rgb(0xe9e6dd), trim: W, glass: 'half', high: 7.6 });
-  for (const [x, k] of [[-110, 4.4], [-102.2, 2], [-94.6, 4.4]]) { w.glaze(x, 2.8, k, 5.4, { frame: W, trim: W, glass: 'blinds', rows: k > 3 ? 1 : 1, cols: k > 3 ? 2 : 1 }); w.block(x - k / 2 - .4, x + k / 2 + .4, 2.3, 2.65, .35, PALE, { layer: S.concrete }); } w.skin(-119, -84.6, -.6, 1.1, S.brick, rgb(0x6d5145), { off: .06 });
+  for (const [x, k] of [[-110, 4.4], [-102.2, 2], [-94.6, 4.4]]) { w.glaze(x, 2.8, k, 5.4, { frame: W, trim: W, glass: 'blinds', cols: 1 }); w.block(x - k / 2 - .4, x + k / 2 + .4, 2.3, 2.65, .35, PALE, { layer: S.concrete }); } w.skin(-119, -84.6, -.6, 1.1, S.brick, rgb(0x6d5145), { off: .06 });
 }
 function falseFront(h) {
-  const w = h.side('s', -49.6, -129.4, -119.6); w.block(-129.4, -119.6, -.8, 12.9, .3, WHITE, { layer: S.wide, from: -.3 }); w.block(-129.6, -119.4, 12.7, 13.1, .6, VINYL, { from: -.3 }); w.block(-129.6, -119.4, 8.7, 9, .5, SILVER); h.side('w', -129.4, -52, -49.6).block(-52, -49.6, 8, 12.9, .05, WHITE, { layer: S.wide });
-  w.sash(-127.3, 2.6, 1.9, 4.3, { glass: 'blinds' }); w.sash(-124, 3, 2.7, 3.4, { style: 'fixed', glass: 'curtains' }); w.door(-121.3, .3, { color: VINYL, glass: 'half' }); const side = h.wall('w'); side.sash(-61, 2.9, 2.6, 4, { glass: 'curtains' }); side.door(-54, .5, { color: VINYL, glass: 'none', high: 6.5 }); h.chimney(-141, -80, 9, 15, 1.7);
+  // The narrow second roof is an open passage to the right of the shop.
+  const w = h.side('s', -49.8, -150.1, -129);
+  w.block(-150.1, -129, -.8, 13.1, .36, WHITE, { layer: S.lap, from: -.36 });
+  w.block(-150.3, -128.8, 12.9, 13.2, .54, VINYL, { from: -.3 });
+  w.sash(-141.6, 2.5, 2.4, 5.1, { glass: 'blinds' });
+  w.glaze(-136.5, 4, 4.2, 2.4, { glass: 'curtains' });
+  w.door(-131.6, h.ground(-131.6, -49) - h.g + .1, { glass: 'half' });
+  const passage = h.t.parts[1].p, soffit = passage.height - .6;
+  passage._soffit = h.g + soffit;
+  h.m.prism(passage.poly, passage._soffit, h.g + passage.height, S.paint, VINYL, { bottom: true, topLayer: S.membrane });
+  for (const z of [-51, -62.5, -75.4]) h.bar([-120.5, -.8, z], [-120.5, soffit, z], .32, VINYL);
+  h.chimney(-141, -80, 9, 15, 1.7);
 }
 /** A gabled house with an open porch under a hipped roof. */
 function cottage(h) {
@@ -250,39 +309,157 @@ function blueShop(h) {
 /** The house on the raised lot at G Avenue and 9th Street: white siding, a dark hipped roof and a closed-in porch, on a lot well above the sidewalk. */
 function cornerHouse(h) {
   const n = h.wall('n'), p = h.wall('n', 1), w = h.wall('w'), s = h.wall('s'), e = h.wall('e'), GRAY = rgb(0x8b8d8c); for (const x of [-316, -302.6]) n.sash(x, 11.8, 2.5, 2.9, { trim: VINYL, glass: 'curtains' });
-  p.glaze(-303.6, 4.4, 4, 2.5, { frame: GRAY, glass: 'blinds', edge: .3 }); p.door(-310.4, 1.3, { color: rgb(0x2f2c2a), trim: rgb(0x4a4540), glass: 'full', high: 6.7 }); p.glaze(-316.6, 2.6, 3.8, 4.8, { frame: GRAY, glass: 'curtains', edge: .3 }); p.steps(-310.4, 1.4, { wide: 4.6, deep: 1.6, rail: true }); p.block(-313, -312.5, 7.6, 8.4, .5, BRONZE);
-  w.glaze(83.8, 3.6, 5.8, 5.3, { frame: GRAY, cols: 3, glass: 'curtains', edge: .3 }); w.glaze(96.6, 4.6, 4.6, 4.6, { frame: GRAY, cols: 2, glass: 'curtains', edge: .3 }); s.glaze(-306.4, 3.8, 2.6, 2.6, { frame: GRAY, glass: 'curtains' }); s.door(-301.2, 1.2, { color: VINYL, glass: 'half', high: 6.6 }); s.steps(-301.2, 1.3, { wide: 5, rail: false }); s.sash(-301.6, 12, 2.4, 2.4, { glass: 'dark' }); e.sash(86, 3.6, 2.6, 4.2); e.sash(97, 3.6, 2.6, 4.2); e.sash(91, 11.4, 2.5, 2.9);
+  // Weathering is heaviest near the base, along individual courses.
+  for (const wall of [w, e, s, p]) {
+    const rand = h.t.rnd;
+    for (let i = 0; i < 110; i++) {
+      const u = rand.range(.35, wall.w.len - .95), y = 1.6 + Math.floor(rand() ** 2 * (wall === p ? 8 : 13)) * .95;
+      wall.w.quad(h.m, u, u + rand.range(.08, .6), h.g + y, h.g + y + rand.range(.05, .22), .014, S.weathered, shade(WHITE, rand.range(.75, 1)));
+    }
+  }
+  p.glaze(-303.6, 4.4, 4, 2.5, { frame: GRAY, glass: 'blinds', edge: .3 }); p.door(-310.4, 2.25, { color: rgb(0x2f2c2a), trim: rgb(0x4a4540), glass: 'full', high: 6.7 }); p.glaze(-316.6, 2.6, 3.8, 4.8, { frame: GRAY, glass: 'curtains', edge: .3 }); p.steps(-310.4, 2.25, { wide: 4.6, deep: 1.6, rail: true });
+  for (const x of [-311.4, -310.9, -310.4, -309.9, -309.4]) p.block(x - .04, x + .04, 2.5, 8.85, .09, IRON, { from: .16 });
+  for (const y of [3, 6.35, 8.55]) p.block(-311.8, -309, y, y + .12, .09, IRON, { from: .17 });
+  p.block(-313, -312.4, 7.3, 8.5, .5, BRONZE);
+  p.block(-312.9, -312.5, 7.5, 8.2, .12, PALE, { from: .5 });
+  p.block(-322.2, -297.6, 10.1, 10.7, .48, GRAY);
+  w.glaze(83.8, 3.6, 5.8, 5.3, { frame: GRAY, cols: 3, glass: 'curtains', edge: .3 }); w.glaze(96.6, 4.6, 4.6, 4.6, { frame: GRAY, cols: 2, glass: 'curtains', edge: .3 }); s.glaze(-306.4, 3.8, 2.6, 2.6, { frame: GRAY, glass: 'curtains' }); s.door(-301.2, 1.2, { color: VINYL, glass: 'half', high: 6.6 }); s.steps(-301.2, 1.3, { wide: 5, rail: false }); s.glaze(-301.6, 12, 2.4, 2.4, { cols: 2 });
+  e.sash(86, 4.1, 2.6, 3.3, { trim: GRAY }); e.sash(97, 3.6, 2.6, 4.2, { trim: GRAY });
+  s.block(-315.4, -315, 1, 15.8, .25, GRAY); s.block(-315.9, -314.5, 4, 5.6, .45, GRAY);
   h.chimney(-309, 91, 22, 28.6, 2, rgb(0x8a7868)); for (const [a, b] of [[62, 110]]) { const g = Math.min(h.ground(-326.4, a), h.ground(-326.4, b)) - h.g; h.box(-327, a, -326, b, g - .6, g + 1.1, rgb(0x5e4b44), { layer: S.brick }); }
 }
 
 /** Zion Lutheran Church: a buttressed brick church with its belfry on the north front. */
 function zion(h) {
-  const m = h.m, C = rgb(0xa67e6c), D = rgb(0x80594c), L = rgb(0xd9ccb2), TINT = [.86, .92, .98], x0 = -673, x1 = -656.6, z0 = 80.4, z1 = 95, top = 57;
-  const tall = (w, v, y, wide, high) => { const s = w.s(v), a = s - wide / 2, b = s + wide / 2, k = h.g + y + high, y0 = h.g + y, head = wide * .85, shape = [[a, y0], [b, y0], [b, k], [s + wide * .3, k + head * .62], [s, k + head], [s - wide * .3, k + head * .62], [a, k]]; m.face(shape.map(([u, q]) => w.w.at(u, q, .1)), shape.map(([u, q]) => [((u - a) / wide * .46 + .52) * 8, ((q - y0) / (high + head) * .46 + .52) * 8]), S.window, TINT); const f = (p, q, r = .26) => m.beam(w.w.at(...p, .16), w.w.at(...q, .16), r, S.paint, VINYL); f([a, y0], [a, k]); f([b, y0], [b, k]); f([a, k], shape[5]); f(shape[5], shape[4]); f(shape[4], shape[3]); f(shape[3], [b, k]); f([s, y0], [s, k], .16); f([s, k], shape[5], .13); f([s, k], shape[3], .13); f([a, y0 + high * .5], [b, y0 + high * .5], .12); w.w.block(m, a - .4, b + .4, y0 - .5, y0, .4, S.concrete, L); };
+  const m = h.m, C = h.t.hand.color, D = rgb(0x80594c), L = rgb(0xd9ccb2), TINT = [.86, .92, .98], x0 = -673, x1 = -656.6, z0 = 80.4, z1 = 95, top = 57;
+  h.g = h.t.parts[11].mean; // the front steps are lower than the hall’s floor
+  // Leaded lancets under a pointed arch. The belfry openings have louvers instead.
+  const tall = (w, v, y, wide, high, louver = false) => {
+    const s = w.s(v), r = wide / 2, k = h.g + y + high, bottom = h.g + y, head = wide * .59;
+    const crown = (d) => k + head * Math.sqrt(1 - Math.abs(d / r) ** 1.38);
+    const shape = [[s - r, bottom], [s + r, bottom]];
+    for (let j = 8; j >= -8; j--) shape.push([s + r * j / 8, crown(j * r / 8)]);
+    const glass = shape.map(([x, z]) => w.w.at(x, z, .14));
+    m.face(glass, shape.map(([x, z]) => [(x - s + r) * .5, (z - bottom) * .5]), S.paint, louver ? IRON : rgb(0x799491));
+    const line = (a, b, width, color, off) => m.beam(w.w.at(...a, off), w.w.at(...b, off), width, S.paint, color);
+    for (let i = 0; i < shape.length; i++) {
+      const a = shape[i], b = shape[(i + 1) % shape.length];
+      line(a, b, .54, shade(C, .7), .12);
+      line(a, b, .18, VINYL, .36);
+    }
+    if (louver) {
+      for (let z = bottom + .32; z < k + head; z += .4) {
+        const d = z < k ? r : r * (1 - ((z - k) / head) ** 2) ** (1 / 1.38);
+        line([s - d, z], [s + d, z], .12, SILVER, .28);
+      }
+    } else {
+      const panes = wide >= 7 ? 4 : 2;
+      for (let i = 0; i < panes; i++) {
+        const a = s - r + wide * i / panes, b = a + wide / panes, c = (a + b) / 2;
+        if (i) line([a, bottom], [a, crown(a - s)], .2, WHITE, .27);
+        for (const x of [a, b]) {
+          const q = [(x + c) / 2, k + head * .16];
+          line([x, k - .8], q, .12, WHITE, .26); line(q, [c, k + head * .41], .12, WHITE, .26);
+        }
+        for (let z = bottom + .85; z < k; z += .85) line([a, z], [b, z], .048, shade(TINT, .5), .2);
+        line([c, bottom], [c, k + head * .41], .05, shade(TINT, .6), .21);
+      }
+      line([s - r, bottom + 2], [s + r, bottom + 2], .16, WHITE, .25);
+    }
+    w.w.block(m, s - r - .4, s + r + .4, bottom - .5, bottom, .4, S.concrete, L);
+  };
   const gable = (w, a, b, eave, peak) => { const c = (a + b) / 2; for (const [p, q] of [[a, c], [b, c]]) { const u = w.s(p), v = w.s(q); m.beam(w.w.at(u, h.g + eave + .3, .1), w.w.at(v, h.g + peak + .5, .1), 1, S.concrete, L, .4); } };
   // the belfry
   h.box(x0, z0, x1, z1, -1, 5.4, D, { layer: S.brick, top: false }); h.box(x0 + .1, z0 + .1, x1 - .1, z1 - .1, 5.4, top, C, { layer: S.brick, topLayer: S.membrane, topColor: [.5, .5, .5] });
   const faces = [['n', z0 + .1, x0, x1], ['s', z1 - .1, x0, x1], ['w', x0 + .1, z0, z1], ['e', x1 - .1, z0, z1]].map(([way, c, a, b]) => [h.side(way, c, a, b), a, b, (a + b) / 2]);
-  for (const [w, a, b, c] of faces) { for (const y of [38.4, 54]) w.block(a, b, y, y + .7, .35, L, { layer: S.concrete }); for (let v = a + 1.2; v < b - .6; v += 1.5) w.block(v - .35, v + .35, 53, 54, .3, shade(C, .8), { layer: S.brick }); for (const v of [a + .9, b - .9]) w.block(v - .9, v + .9, 0, 50, .5, C, { layer: S.brick }); for (const d of [-2.7, 2.7]) { tall(w, c + d, 42.4, 3.4, 5.8); for (let y = 43; y < 48; y += .7) w.block(c + d - 1.6, c + d + 1.6, y, y + .32, .14, rgb(0xe4e6e6)); } w.block(a, b, top - .1, top + .6, .2, L, { layer: S.concrete }); }
+  for (const [w, a, b, c] of faces) { for (const y of [38.4, 54]) w.block(a, b, y, y + .7, .35, L, { layer: S.concrete }); for (let v = a + 1.2; v < b - .6; v += 1.5) w.block(v - .35, v + .35, 53, 54, .3, shade(C, .8), { layer: S.brick }); for (const v of [a + .9, b - .9]) w.block(v - .9, v + .9, 0, 50, .5, C, { layer: S.brick }); for (const d of [-2.55, 2.55]) tall(w, c + d, 39.4, 4.1, 7.3, true); w.block(a, b, top - .1, top + .6, .2, L, { layer: S.concrete }); }
   for (const x of [x0 + .9, x1 - .9]) for (const z of [z0 + .9, z1 - .9]) { h.box(x - .95, z - .95, x + .95, z + .95, top - 5, top + 3, C, { layer: S.brick }); m.cylinder(x, z, h.g + top + 3, h.g + top + 5, 1.2, .1, 4, S.concrete, L); }
   { const x = (x0 + x1) / 2, z = (z0 + z1) / 2, y = h.g + top; m.cylinder(x, z, y, y + 21, 5.6, .15, 8, S.asphalt, rgb(0x5a4740)); m.beam([x, y + 20.5, z], [x, y + 25, z], .22, S.paint, IRON); m.beam([x - 1.1, y + 23.6, z], [x + 1.1, y + 23.6, z], .22, S.paint, IRON); }
   // the front, and the side toward 10th Street
-  const n = h.side('n', z0 - .1, x0, x1); n.door((x0 + x1) / 2, 5.6, { twin: true, color: rgb(0x6b4a34), trim: L, glass: 'half', high: 8 });
-  h.box(x0 + 1.4, 77, x1 - 1.4, z0, -1, 5.5, [.8, .78, .73], { layer: S.concrete }); for (let i = 0; i < 9; i++) h.box(x0 + 1.4, 68 + i, x1 - 1.4, 69 + i, -1, .5 + i * .56, [.8, .78, .73], { layer: S.concrete }); for (const x of [x0 - .06, x1 - 1.34]) { h.box(x, 72.6, x + 1.4, z0, -1, 6.6, D, { layer: S.brick }); h.box(x - .15, 72.4, x + 1.55, z0, 6.6, 7, L, { layer: S.concrete }); h.box(x, 68, x + 1.4, 72.6, -1, 3.4, D, { layer: S.brick }); h.box(x - .15, 67.8, x + 1.55, 72.4, 3.4, 3.8, L, { layer: S.concrete }); } tall(n, (x0 + x1) / 2, 22, 4, 9);
-  const front = h.wall('n', 2), W = h.wall('w', 2), T = h.wall('w', 5), E = h.wall('e', 2), Q = h.wall('e', 6); for (const v of [-684, -647]) tall(front, v, 10, 2.8, 9);
+  const mid = (x0 + x1) / 2, n = h.side('n', z0 - .1, x0, x1), tread = rgb(0x383437);
+  n.door(mid, 6.14, { twin: true, color: rgb(0x673d31), trim: BRONZE, glass: 'none', high: 7.1 });
+  for (const x of [mid - 1.42, mid + 1.42]) n.glaze(x, 10.8, 1.95, 1.28, { frame: BRONZE, cols: 3, rows: 2, edge: .1, off: .23 });
+  n.plate([[mid - 3, 13.35], [mid + 3, 13.35], [mid + 3, 14.8], [mid, 16], [mid - 3, 14.8]], S.paint, rgb(0x728786), .2);
+  n.block(mid - .08, mid + .08, 13.3, 16, .28, L);
+  for (const sign of [-1, 1]) {
+    const x = mid + sign * 3.65;
+    n.block(x - .51, x + .51, 5.9, 15.6, .55, L, { layer: S.concrete });
+    h.bar([x, 15.3, 79.9], [mid, 16.6, 79.9], 1, L, S.concrete);
+    h.bar([mid + sign * 5, 18.1, 79.8], [mid, 20.3, 79.8], .26, L);
+  }
+  n.block(mid - .16, mid + .16, 20, 22, .53, L);
+  n.block(mid - .75, mid + .75, 21, 21.3, .54, L);
+  tall(n, mid, 23.2, 5.9, 8.3);
+  // Broad dark steps, two center rails and sloping stone caps on the cheek walls.
+  h.box(x0 + 1.4, 77, x1 - 1.4, z0, -1, 6.1, tread);
+  for (let i = 0; i < 12; i++) {
+    const inset = i < 2 ? .12 : 1.4, y = (i + 1) * 6.1 / 12, z = 65 + i;
+    h.box(x0 + inset, z, x1 - inset, z + 1, -1, y, tread, { layer: S.concrete });
+    h.box(x0 + inset, z - .04, x1 - inset, z + .15, y - .06, y + .03, L);
+  }
+  for (const sign of [-1, 1]) {
+    const x = mid + sign * 7.45;
+    for (let i = 0; i < 13; i++) {
+      const y = Math.min(8.6, 3.6 + i * .5);
+      h.box(x - .7, 67 + i, x + .7, 68 + i, -1, y, D, { layer: S.brick });
+    }
+    h.bar([x, 3.7, 67], [x, 8.8, 77], 1.48, L, S.concrete);
+    h.box(x - .8, 77, x + .8, 80.3, 8.6, 9.2, L);
+    for (const a of [mid + sign * 3.4, mid + sign * 6.55]) h.rail([[a, 1.1, 67], [a, 6.1, 77], [a, 6.1, 79.8]], { rows: 1, wide: .14 });
+  }
+  const W = h.wall('w', 2), T = h.wall('w', 5), E = h.wall('e', 2), Q = h.wall('e', 6);
+  for (const [a, b] of [[-688.9, x0], [x1, -641.4]]) {
+    const front = h.side('n', 81.5, a, b);
+    tall(front, (a + b) / 2, 10, 4.6, 12.6);
+    front.skin(a, b, -1, 5.15, S.brick, D);
+    front.block(a, b, 5.15, 6, .36, L, { layer: S.concrete });
+  }
   for (const v of [84.6, 104, 114]) tall(W, v, 9.6, 3.6, 9.6); W.door(91, 1.4, { color: rgb(0xe6e2d8), trim: L, glass: 'half', high: 6.8 }); W.steps(91, 1.5, { wide: 5, deep: 3 }); W.block(87.8, 94.4, 8.8, 9.4, 1.6, L, { layer: S.concrete }); for (const v of [81.4, 87.6, 97.6, 109, 119.6]) W.block(v - .8, v + .8, -1, 25, .9, C, { layer: S.brick }); for (const v of [100, 104, 112, 116]) W.glaze(v, 1.2, 2.4, 2.6, { glass: 'blinds' });
   tall(T, 138, 8.6, 10, 11.5); gable(T, 120.8, 155.4, 29.3, 42.4); for (const v of [122, 154.2]) T.block(v - 1, v + 1, -1, 27, 1, C, { layer: S.brick }); for (const v of [129, 135, 141, 147]) T.glaze(v, 1.2, 2.8, 2.8, { glass: 'blinds' }); T.skin(120.9, 155.3, -1, 5.2, S.brick, D, { off: .06 }); W.skin(81, 120.7, -1, 5.2, S.brick, D, { off: .06 });
-  for (const v of [100, 112]) tall(E, v, 9.6, 3.6, 9.6); tall(Q, 139.7, 9, 7, 9); const back = h.wall('w', 1); if (back.w.len > 12) for (const v of [160, 166]) tall(back, v, 9.6, 3.2, 9);
+  E.skin(81.5, 120.7, -1, 5.2, S.brick, D);
+  for (const [a, b] of [[81.5, 86.15], [89.85, 120.7]]) E.block(a, b, 5.2, 6, .4, L, { layer: S.concrete });
+  for (const v of [82, 96, 108, 119.5]) {
+    E.block(v - .75, v + .75, -1, 26, .95, C, { layer: S.brick });
+    E.block(v - .85, v + .85, 26, 26.6, 1.08, L);
+  }
+  for (const v of [88, 102, 114]) tall(E, v, v === 88 ? 13 : 9.6, v === 88 ? 3.2 : 4.4, v === 88 ? 8 : 11.5);
+  E.door(88, 2, { color: PALE, trim: BRONZE, glass: 'none', high: 6.8 });
+  E.steps(88, 2, { wide: 6.6, rail: true });
+  for (const v of [99, 104, 112, 117]) E.glaze(v, 1, 2.4, 2.8, { cols: 3, rows: 3, frame: SILVER });
+  tall(Q, 136, 9, 9, 10.5);
+  const back = h.wall('w', 1); if (back.w.len > 12) for (const v of [160, 166]) tall(back, v, 9.6, 3.2, 9);
   // the low hall to the east
-  const hall = h.wall('n', 0); for (const v of [-630, -620, -610, -600]) hall.glaze(v, 3, 6, 4.4, { frame: BRONZE, cols: 2, glass: 'blinds' }); const wing = h.wall('n', 3); wing.glaze(-564, 3, 5, 4.4, { frame: BRONZE, cols: 2, glass: 'blinds' }); wing.door(-553, .6, { color: BRONZE, trim: BRONZE, glass: 'full', twin: true }); wing.sign(-560, 10.4, 21, 1.4, 'ZION AMERICAN LUTHERAN CHURCH', { ink: '#efe9da', face: 'Georgia, serif', off: .1 });
+  h.g = h.t.main.mean;
+  const hall = h.wall('n', 0);
+  for (const v of [-628, -617, -606]) {
+    for (const y of [1, 9]) hall.glaze(v, y, 6.4, 5.2, { frame: VINYL, cols: 3, glass: 'blinds' });
+  }
+  hall.door(-596, .4, { color: VINYL, trim: VINYL, glass: 'full', twin: true });
+  const wing = h.wall('n', 3), other = h.wall('n', 4);
+  for (const w of [wing, other]) w.block(w === wing ? -571 : -582, w === wing ? -559 : -571, 7, 7.64, .46, BRONZE);
+  wing.block(-571, -570.32, 2.6, 19, .48, BRONZE);
+  for (const y of [1.4, 10]) other.glaze(-585, y, 2.9, 5.4, { frame: WHITE });
 }
 
 /** Pale yellow siding under a gambrel roof, with a glassed-in porch. */
 function gambrel(h) {
-  const e = h.wall('e'); for (const v of [-4.8, 4]) e.sash(v, 12, 2.6, 4, { glass: 'curtains' }); e.sash(-.3, 21.4, 1.5, 2.2, { glass: 'dark', style: 'fixed' });
-  h.body({ poly: [[-774, 13.2], [-775.9, -11.6], [-785.4, -10.9], [-783.6, 13.9]], height: 8.7, top: 12, roof_shape: 'shed', falls: 86 }, { color: LEMON, cover: rgb(0x55595a), over: 1 }); const p = new Side(h, new Wall([-776.81, -10.75], [-775.03, 12.45]));
-  for (const [a, n] of [[8.4, 3], [-6.6, 3]]) for (let i = 0; i < n; i++) p.glaze(a + (i - 1) * 2.5, 2.6, 2, 4.6, { glass: 'curtains', rows: 2 }); p.door(1, .9, { color: rgb(0xd9dcdc), glass: 'half', high: 6.6 }); p.steps(1, 1, { wide: 5, rail: true });
-  for (const way of ['n', 's']) { const w = h.wall(way); for (const x of [-806, -797, -789]) { w.sash(x, 2.8, 2.6, 4.4, { glass: 'curtains' }); } } h.chimney(-800, 1.2, 24, 31, 1.9);
+  const e = h.wall('e');
+  // Opposing diagonals meet above the porch.
+  for (const sign of [-1, 1]) for (let y = 12; y < 26.6; y += 1.1) {
+    const extent = Math.min(10, (26.8 - y) * .86);
+    h.m.beam(e.w.at(e.s(-.3), h.g + y, .018), e.w.at(e.s(-.3 + sign * extent), h.g + y + .55 * extent, .018), .06, S.paint, shade(LEMON, .7));
+  }
+  for (const v of [-4.8, 4]) e.sash(v, 14.95, 2.6, 3.2, { glass: 'curtains' });
+  e.sash(-.3, 21.4, 1.5, 2.2, { glass: 'dark', style: 'fixed' });
+  h.g = h.t.parts[2].mean;
+  h.body({ poly: [[-774, 13.2], [-775.9, -11.6], [-785.4, -10.9], [-783.6, 13.9]], height: 9.5, top: 12, roof_shape: 'hip', ridge: [[-780, -5], [-779.1, 7]] }, { color: LEMON, cover: rgb(0x55595a), over: 1 }); const p = new Side(h, new Wall([-776.81, -10.75], [-775.03, 12.45]));
+  for (const v of [7.3, -5.4]) p.glaze(v, 2.6, 7.55, 5.25, { glass: 'curtains', cols: 3, bar: .26, trim: WHITE });
+  p.door(1, 1.55, { color: VINYL, glass: 'half', high: 6.6 });
+  p.steps(1, 1.6, { wide: 5, rail: true });
+  h.g = h.t.main.mean;
+  h.body({ poly: rect(-810, 11, -801, 16.8), height: 9.4, top: 11, roof_shape: 'hip' }, { color: LEMON, cover: rgb(0x55595a), over: .55 });
+  h.side('s', 16.25, -809, -802).sash(-805.5, 3, 3.2, 5, { trim: shade(GREEN, .8) });
+  for (const way of ['n', 's']) { const w = h.wall(way); for (const x of [-797, -789]) { w.sash(x, 2.8, 2.6, 4.4, { glass: 'curtains' }); } } h.chimney(-800, 1.2, 24, 31, 1.9);
 }
 /** Pale green siding with a white metal roof and a wide glassed-in porch. */
 function bungalow(h) {
@@ -292,8 +469,39 @@ function bungalow(h) {
 }
 /** A square two-storey house in pale green, with one front door above the other. */
 function square(h) {
-  const T = rgb(0xefe6d2), n = h.wall('n'), w = h.wall('w'), e = h.wall('e'), o = { trim: T, glass: 'curtains' }; for (const x of [-301.2, -312.8]) n.sash(x, 14, 2.5, 3, o); n.sash(-299.3, 3.2, 2.6, 5, o); n.sash(-314.5, 3.2, 3.2, 5, o); n.door(-307, 10.6, { trim: T, color: VINYL, glass: 'half', high: 6.4, wide: 2.7 }); n.door(-307, 1.2, { trim: T, color: VINYL, glass: 'half', high: 6.6 }); n.steps(-307, 1.3, { wide: 6, deep: 3.4, rail: false }); n.block(-312.4, -301.4, 9.5, 10, .4, rgb(0x7a7466));
-  for (const z of [-723, -709.6]) { w.sash(z, 14, 2.5, 3, o); w.sash(z, z < -720 ? 3.8 : 2.8, 2.6, z < -720 ? 3.2 : 5, o); } const wing = h.wall('w', 1); if (wing.w.len > 8) for (const z of [-696.4, -690.2]) wing.sash(z, 3.4, 2.7, 3.2, o);
+  const GREEN = h.t.hand.color, T = h.t.hand.trim, n = h.wall('n'), w = h.wall('w'), e = h.wall('e'), o = { trim: T, glass: 'curtains' };
+  for (const x of [-301.2, -312.8]) n.sash(x, 14, 2.5, 3, o);
+  n.sash(-299.3, 3.2, 2.6, 5, o);
+  n.sash(-314.5, 3.2, 3.2, 5, o);
+  n.door(-307, 10.6, { trim: T, color: VINYL, glass: 'half', high: 6.4, wide: 2.7 });
+  n.block(-312.4, -301.4, 9.55, 10.25, .4, rgb(0x665d53));
+  for (const x of [-312.2, -301.6]) n.block(x - .08, x + .08, 10.25, 13.25, .13, SILVER);
+  const slab = h.ground(-323.7, -736.7) - h.g + .15;
+  h.box(-323.7, -736.7, -291.6, -730, -.65, slab, CEMENT, { layer: S.concrete });
+  for (let i = 0; i < 2; i++) n.block(-310.1, -303.9, slab, slab + .8 - i * .4, 1.9 + i, shade(CEMENT, .9), { layer: S.concrete });
+  n.door(-307, slab + .8, { trim: T, color: VINYL, glass: 'full', high: 6.35 });
+  // Short central gable over the back landing, with stairs on two sides.
+  h.body({ poly: rect(-309.4, -694, -301.8, -685.85), height: 11.8, top: 16.5, roof_shape: 'gable', ridge: [[-305.6, -694], [-305.6, -685.85]] },
+    { color: GREEN, cover: rgb(0xa6a49f), trim: T, over: .7, from: 10.2 });
+  const rear = h.wall('s', 1), planks = rgb(0x8a7662);
+  const base = h.ground(-298, -680) - h.g, deck = base + 2.5;
+  rear.sash(-313.2, base + 4.6, 2.6, 3.4, o);
+  rear.door(-297.7, deck, { color: WHITE, glass: 'half', high: 6.6 });
+  h.side('s', -686.55, -309, -302).glaze(-305.6, 12, 2.1, 2.3, { trim: T });
+  h.box(-306.6, -687.4, -294, -681.8, deck - .5, deck, planks, { layer: S.deck, bottom: true });
+  for (const x of [-306.3, -300, -294.3]) h.bar([x, base - .55, -682.1], [x, deck - .4, -682.1], .42, planks);
+  for (let i = 0; i < 3; i++) {
+    const y = deck - (i + 1) * .625;
+    h.box(-307.6 - i, -685.7, -306.6 - i, -682, y - .23, y, planks, { layer: S.deck, bottom: true });
+    h.box(-298, -681.8 + i, -294, -680.8 + i, y - .23, y, planks, { layer: S.deck, bottom: true });
+  }
+  for (const z of [-685.5, -682.3]) h.bar([-309.4, base, z], [-306.4, deck - .3, z], .29, planks);
+  for (const x of [-297.7, -294.3]) h.bar([x, base, -679], [x, deck - .3, -682.1], .29, planks);
+  for (const z of [-723, -709.6]) {
+    w.sash(z, 14, 2.5, 3, o);
+    w.sash(z, z < -720 ? 3.8 : 2.8, 2.6, z < -720 ? 3.2 : 5, o);
+  }
+  for (const z of [-695.5, -690]) h.wall('w', 1).sash(z, base + 4.6, 2.7, 3.2, o);
   // the bay window that the maps of 1913 and 1921 already show
   h.body({ poly: [[-292, -719.4], [-287.4, -716.6], [-287.4, -708.4], [-292, -705.6]], height: 9.4, top: 11.8, roof_shape: 'shed', falls: 90 }, { color: GREEN, cover: rgb(0xa5a7a2), trim: T, over: .5 }); const bay = h.side('e', -287.9, -716.3, -708.7); bay.skin(-716.2, -708.8, .6, 3.1, S.paint, T); for (const z of [-714.4, -712.5, -710.6]) bay.skin(z - .7, z + .7, 1, 2.7, S.paint, GREEN, { off: .08 }); bay.sash(-712.5, 3.7, 2.6, 4.7, o); for (const [p, q] of [[[-291.65, -718.6], [-287.9, -716.3]], [[-287.9, -708.7], [-291.65, -706.4]]]) { const side = new Side(h, new Wall(p, q)); side.skin(p[0], q[0], .6, 3.1, S.paint, T); for (const x of [-290.7, -288.9]) side.skin(x - .6, x + .6, 1, 2.7, S.paint, GREEN, { off: .08 }); side.sash(-289.8, 3.7, 2, 4.7, o); } for (const z of [-722.6, -710.7]) e.sash(z, 14, 2.5, 3, o); e.sash(-723.1, 3.2, 2.6, 5, o); h.wall('s').sash(-298, 14, 2.5, 3, o); h.chimney(-308, -716, 26, 32, 1.7, rgb(0x4c4643));
 }
@@ -327,23 +535,39 @@ function school(h) {
   for (const v of [203, 222, 241, 260, 312, 331, 350, 369, 383]) stripe(v, v > 380 ? 7 : 9); e.block(278, 296, 10.2, 22.6, 1.4, P, { layer: S.concrete }); const out = h.side('e', -397.4, 270, 300); for (const v of [283, 291]) out.glaze(v, 14.4, 2.2, 6, { frame: F, glass: 'blinds' }); out.sign(287, 11.4, 13, 1.2, 'EUREKA ELEMENTARY', { ink: '#3a3a3a', off: .06 }); e.glaze(287, .2, 17, 9.8, { frame: F, cols: 5, rows: 2, bar: .3 }); h.side('e', -398.5, 270, 300).door(287, .2, { twin: true, color: F, trim: F, glass: 'full', high: 7.4 }); e.block(190.6, 390.6, 22.8, 23.9, .5, rgb(0x4b4a48));
   const ring_ = h.side('e', -396.8, 50.8, 168.5), north = h.side('n', 50.7, -546, -397); ring_.g = north.g = t.parts[3].mean; ring_.block(50.8, 168.5, 9.4, 10.6, .5, rgb(0x55534f)); north.block(-546, -396.9, 9.4, 10.6, .5, rgb(0x55534f)); ring_.glaze(62, 3.2, 6, 3.6, { frame: PALE, cols: 2, glass: 'blinds' }); ring_.door(74, .3, { color: rgb(0x7a7f80), trim: F, glass: 'none' }); for (const v of [83, 90]) ring_.glaze(v, 3, 2.4, 4, { frame: F }); for (const v of [104, 141]) ring_.glaze(v, .3, 12, 7.8, { frame: F, cols: 4, rows: 2 }); ring_.glaze(122, 3.4, 16, 3.8, { frame: F, cols: 5 }); ring_.block(98, 147, 8.4, 9.2, 5, PALE);
   for (const [v, k] of [[-412, 3.4], [-450, 3.4], [-482, 3.4]]) north.glaze(v, 2.8, k, 4.6, { frame: F, rows: 2 }); for (const v of [-430, -466]) north.door(v, .3, { color: rgb(0x55585a), trim: F, glass: 'none' }); const gym = h.wall('e', 2); for (const v of [110, 134]) gym.glaze(v, 19, 3.4, 3.4, { frame: rgb(0x9a9c98), cols: 2 }); gym.skin(112, 131, 16, 24, S.brick, rgb(0xa87a5c), { off: .06 });
-  t.metal = F; for (const w of t.out) { const [x, z] = w.plan(w.len / 2); if (w.len < 14 || x > -405 || w.n[1] < -.8 && z < 60 || w.part === t.parts[2]) continue; builder.bands(t, w); }
+  // The side of the gym facing the church has two panels of glass block
+  // alternating with small lights in painted surrounds.
+  const west = h.side('w', -545.5, 51, 100);
+  west.g = t.parts[6].mean;
+  for (const z of [58, 69, 80, 91]) {
+    if (z === 58 || z === 80) {
+      west.skin(z - 2.7, z + 2.7, 3.2, 8, S.paint, rgb(0x996653));
+      west.glaze(z, 4.1, 2.9, 2.1, { frame: SILVER });
+    } else {
+      west.glaze(z, 3.2, 5.2, 4.9, { cols: 7, rows: 7, frame: SILVER, bar: .07 });
+      west.block(z - .45, z + .45, 5.1, 6.5, .26, BRONZE);
+    }
+    west.block(z - 2.8, z + 2.8, 2.9, 3.15, .36, P);
+  }
+  west.block(51, 100, 11.7, 12.55, .4, BRONZE);
+  t.metal = F; for (const w of t.out) { const [x, z] = w.plan(w.len / 2); if (w.len < 14 || x > -405 || w.part === t.parts[6] && w.n[0] < -.8 || w.n[1] < -.8 && z < 60 || w.part === t.parts[2]) continue; builder.bands(t, w); }
 }
 
 const brick = (color, more) => ({ wall: 'brick', color, ...more });
 /** `hand` dresses the walls and roof as in looks.js. `dress` gives single walls or parts another material, and `skip` leaves out parts that are drawn here instead. */
 export const SEEN = {
-  'main-310': { hand: { wall: 'stucco', color: STUCCO, trim: SALMON, parapet: false, roofs: ['ribbed', [.72, .75, .76]], dress: { 1: ['ribbed', TAN], 2: ['ribbed', TAN], 3: ['ribbed', TAN], s0: ['ribbed', WHITE], w0: ['ribbed', TAN], n0: ['ribbed', TAN], s1: ['ribbed', WHITE] } }, draw: store },
-  'g-804': { hand: { wall: 'stucco', color: rgb(0xe9e4d6), face: 'brick', faceColor: rgb(0x8f6a58) }, draw: clinic },
-  'g-808': { hand: { wall: 'lap', color: WHITE }, draw: falseFront }, 'main-306': { hand: { wall: 'lap', color: WHITE, skip: [3] }, draw: cottage }, 'house-214w-94n': { hand: { wall: 'stucco', color: WHITE, trim: VINYL, skip: [3] }, draw: hipped },
+  ...VISIT,
+  'main-310': { hand: { wall: 'stucco', color: STUCCO, trim: SALMON, parapet: false, roofs: ['ribbed', [.72, .75, .76]], dress: { 1: ['ribbed', TAN], 2: ['ribbed', TAN], 3: ['ribbed', TAN], s0: ['ribbed', WHITE], w0: ['ribbed', TAN], n0: ['ribbed', TAN], s1: ['ribbed', WHITE] } }, draw: store, view: { x: -49, z: -69, dist: 103, pitch: .18, yaw: .56, stand: [-8, -19, .74, .16] } },
+  'g-804': { hand: { wall: 'stucco', color: rgb(0xefece3), face: 'brick', faceColor: rgb(0x795348) }, draw: clinic },
+  'g-808': { hand: { wall: 'lap', color: WHITE, over: .22, skip: [1] }, draw: falseFront, view: { x: -127, z: -52, dist: 76, pitch: .16, yaw: -.23 } }, 'main-306': { hand: { wall: 'lap', color: WHITE, skip: [3] }, draw: cottage }, 'house-214w-94n': { hand: { wall: 'stucco', color: WHITE, trim: VINYL, skip: [3] }, draw: hipped },
   'g-720': { hand: { wall: 'ribbed', color: rgb(0xcdbf9d), trim: rgb(0x6d463f), parapet: false, over: 0, roofs: ['membrane', [.62, .62, .6]], dress: { 1: ['ribbed', rgb(0xbcb29b)] } }, draw: senior },
   'g-718': { hand: brick(rgb(0xcf8a66)), draw: copper }, 'main-313': { hand: brick(rgb(0xb9705c)), draw: lowBrick }, 'main-314-315': { hand: { wall: 'block', color: WHITE }, draw: whiteShop }, 'main-316': { hand: { wall: 'wide', color: WHITE }, draw: straub },
   'second-302-304': { hand: { wall: 'stucco', color: YELLOW, parapet: false, roofs: ['seam', [.70, .75, .77]] }, draw: obenauer }, 'g-709': { hand: { wall: 'ribbed', color: rgb(0xb9bbb3), parapet: false, over: 0 }, draw: postOffice },
   '8th-702': { hand: { wall: 'lap', color: rgb(0xd2c7b6), trim: rgb(0x55735c), roof: 'asphalt', over: 1.5 }, draw: chapel }, 'g-805': { hand: brick(rgb(0xb98a72), { skip: [2] }), draw: theater }, 'g-807': { hand: brick(rgb(0xdcc595), { dress: { 1: ['block', WHITE], 2: ['wide', WHITE] } }), draw: lanes },
   'garage-95w-241n': { hand: { wall: 'block', color: WHITE }, draw: blockGarage }, 'f-801': { hand: { wall: 'ribbed', color: rgb(0xb4cbe0), trim: VINYL }, draw: blueShop },
-  'main-401-b': { hand: { wall: 'wide', color: rgb(0xeeeee9), trim: VINYL, base: rgb(0x6e5a50) }, draw: cornerHouse }, 'g-909': { hand: brick(rgb(0xa67e6c), { trim: VINYL, over: .6, base: rgb(0x80594c), footing: 'brick', skip: [11] }), draw: zion },
-  'fourth-110': { hand: { wall: 'lap', color: LEMON, skip: [2] }, draw: gambrel }, 'house-802w-75n': { hand: { wall: 'lap', color: GREEN, roof: 'seam', skip: [1] }, draw: bungalow },
-  'third-103': { hand: { wall: 'lap', color: GREEN, trim: rgb(0xefe6d2) }, draw: square }, 'first-ave-307': { hand: { wall: 'lap', color: [.93, .92, .89] }, draw: blueTrim }, 'house-1339w-83s': { hand: { wall: 'wide', color: WHITE, base: rgb(0x7f8fd0) }, draw: lakeside },
+  'main-401-b': { hand: { wall: 'wide', color: rgb(0xeeeee9), trim: VINYL, base: rgb(0x6e5a50) }, draw: cornerHouse, view: { x: -309, z: 77, dist: 76, pitch: .2, yaw: 2.51, stand: [-293, 36, 2.82, .14] } }, 'g-909': { hand: brick(rgb(0x9e705d), { trim: VINYL, over: .6, base: rgb(0x80594c), footing: 'brick', skip: [11] }), draw: zion, view: { x: -661, z: 91, dist: 244, pitch: .32, yaw: 2.88, stand: [-664.8, -26, Math.PI, .26] } },
+  'fourth-110': { hand: { wall: 'lap', color: LEMON, skip: [2] }, draw: gambrel, view: { x: -784, z: .1, dist: 73, pitch: .13, yaw: 1.1, stand: [-737, 17, 1.19, .16] } }, 'house-802w-75n': { hand: { wall: 'lap', color: GREEN, roof: 'seam', skip: [1] }, draw: bungalow },
+  'third-103': { hand: { wall: 'lap', color: rgb(0xb0c39d), trim: rgb(0xefe6d2) }, draw: square, view: { x: -307, z: -726, dist: 83, pitch: .17, yaw: 2.5, stand: [-307, -773, Math.PI, .14] } }, 'first-ave-307': { hand: { wall: 'lap', color: [.93, .92, .89] }, draw: blueTrim }, 'house-1339w-83s': { hand: { wall: 'wide', color: WHITE, base: rgb(0x7f8fd0) }, draw: lakeside },
   'j-1708': { hand: { wall: 'ribbed', color: GOLD, trim: DARK, roofs: ['seam', [.86, .88, .88]] }, draw: museum }, 'j-1708-c': { hand: { wall: 'lap', color: WHITE }, draw: littleChapel }, 'j-1708-d': { hand: { wall: 'lap', color: WHITE }, draw: schoolhouse }, 'j-1708-b': { hand: { wall: 'stucco', color: rgb(0xb19a7a) }, draw: earthHouse },
   '9th-706': { hand: brick(rgb(0xc6946f), { base: rgb(0xc6946f), footing: 'brick' }), draw: school },
 };

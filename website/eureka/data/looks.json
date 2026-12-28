@@ -79,7 +79,8 @@
         "why": "The pioneer plat and key in Eureka 1887–1937 (pp. 14–15, B1) put the Bank of Eureka on this corner. We matched the camera of the undated photograph on p. 113, so the angled doorway, windows, dark cornice, lettering and braced pole are measured from it. They make the walls about 16 feet high, where the 1904 map prints 12 and calls the building an office. The paint colors are guesses."
       },
       "marketFront": { "1913": "cornerBank", "1921": "cornerBank" },
-      "why": "The 1920 First National Bank photograph shows a long two-storey corner building, a good fit for this bank at Main. The brick bank already stands on the 1913 map, so it looks the same there. The identification and spacing of the windows are estimates."
+      "viewFrom": 46,
+      "why": "The 1920 First National Bank photograph shows a long two-storey corner building, a good fit for this bank at Main. The brick bank already stands on the 1913 map, so it looks the same there. The four upper windows facing Market and the lintels follow the standing building photographed in August 2026. Their earlier spacing is an estimate."
     },
     "market-113-b": {
       "marketFront": { "1921": "arches" },
@@ -125,6 +126,11 @@
       "evenEaves": [1898],
       "why": "A photograph of the elevator row published in February 1900 (miller-1900, p. 425) shows the front section under the same roof line. Only the main section has a printed height."
     },
+    "f4-elevator-1": {
+      "ridgeWithCupola": [1913, 1921],
+      "viewFrom": 116,
+      "why": "The fire maps show the cupola’s narrow end facing the railway. The model puts the main ridge parallel to the cupola’s, as in the August 2026 photographs. The earlier roof could have differed."
+    },
     "main-310": {
       "inscription": "1892",
       "hardwareInterior": [1893, 1898, 1904],
@@ -161,7 +167,7 @@
           "n": [["sash", -316, 11.8, 2.5, 2.9], ["sash", -302.6, 11.8, 2.5, 2.9], ["sash", -316, 3.2, 2.6, 4.6], ["door", -309.6, 1.5, 2.9, 6.7], ["sash", -303.2, 3.2, 2.6, 4.6]],
           "w": [["sash", 83.8, 3.6, 2.6, 4.6], ["sash", 96.6, 3.6, 2.6, 4.6]],
           "s": [["sash", -301.6, 12, 2.4, 2.4], ["sash", -306.4, 3.8, 2.6, 2.8], ["door", -301.2, 1.5, 2.8, 6.6]],
-          "e": [["sash", 86, 3.6, 2.6, 4.2], ["sash", 97, 3.6, 2.6, 4.2], ["sash", 91, 11.4, 2.5, 2.9]]
+          "e": [["sash", 86, 3.6, 2.6, 4.2], ["sash", 97, 3.6, 2.6, 4.2]]
         }
       },
       "why": "A house on this spot still fits the outline of 1921, so the model gives this one its height, roof, chimney, paint and most of its window places, from an aerial survey and street-level pictures. The wide windows and boards there now are later, so ordinary sashes and narrow boards stand in for them. Its old color is a guess."
@@ -177,12 +183,12 @@
           "w": [["sash", -723, 14, 2.5, 3], ["sash", -709.6, 14, 2.5, 3], ["sash", -723, 3.8, 2.6, 3.2], ["sash", -709.6, 2.8, 2.6, 5]],
           "e": [["sash", -722.6, 14, 2.5, 3], ["sash", -710.7, 14, 2.5, 3], ["sash", -723.1, 3.2, 2.6, 5]],
           "s": [["sash", -298, 14, 2.5, 3]],
-          "w1": [["sash", -699, 3.4, 2.7, 3.2], ["sash", -692.4, 3.4, 2.7, 3.2]],
-          "s1": [["door", -301, 1.5, 2.8, 6.6], ["sash", -310, 3.4, 2.7, 3.2]],
+          "w1": [["sash", -697.8, 4.6, 2.7, 3.2], ["sash", -692.3, 4.6, 2.7, 3.2]],
+          "s1": [["door", -298.6, 1.5, 2.8, 6.6], ["sash", -315.2, 4.6, 2.6, 3.4]],
           "e1": [["sash", -696, 3.4, 2.7, 3.2]]
         }
       },
-      "why": "The house on this lot still fits the outline of 1921 and has its bay window, so the model gives this one its height, roof, chimney, paint and window places, from an aerial survey and street-level pictures. The walls that no picture shows are imagined. Its old color is a guess."
+      "why": "The house on this lot still fits the outline of 1921 and has its bay window, so the model gives this one its height, roof, chimney, paint and window places, from an aerial survey and street-level pictures. The rear door and windows follow the August 2026 photographs, adjusted to the earlier wing. Their dates and the old paint color are unknown."
     },
     "market-130-131": { "belfry": [1913, 1921], "why": "The Fourth of July photograph reproduced in South Dakota History 51 (2021), p. 260, appears to show this building. The upper openings, front gable and belfry are inferred for the later surveys. See photo-notes." },
     "main-412-413": { "siding": "batten", "paint": "#a3957e", "trim": "#cfc6b2", "why": "The largest building in town in 1898. No photograph of it is known, so it gets a quiet, unpainted-looking finish instead of a striking one." }

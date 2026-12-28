@@ -1,5 +1,5 @@
-// The covered porch on David Isaak's old lot, facing H Avenue. The roof is the measured one: its front slope comes down
-// low enough to shelter a porch. The porch below it is imagined, like the walls of the other houses.
+// The covered porch on David Isaak's old lot, facing H Avenue. The west wall and gable follow the August
+// photographs. The porch and its occupants are imagined.
 import { Wall, bounds, rgb, shade } from '../kit.js';
 import { SKIN as S } from './looks.js';
 import { VINYL, door, sash } from './openings.js';
@@ -10,7 +10,7 @@ const rect = (x0, z0, x1, z1) => [[x0, z0], [x1, z0], [x1, z1], [x0, z1]];
 
 /** Keep a corner of the rooms under this roof behind the porch. */
 export const recess = (q, [x, z]) => [x, Math.min(z, q.back)];
-export const sheltered = (q, part) => { const [x0, , x1, z1] = bounds(part.poly); return x0 > q.x0 - .5 && x1 < q.x1 + 2 && z1 > q.back; };
+export const sheltered = (q, part) => { const [x0, , x1, z1] = bounds(part.poly); return x0 < q.x0 && x1 > q.x1 && z1 > q.back; };
 
 export function porch(builder, t) {
   const m = builder.m, q = t.hand.porch, { look, b } = t, y = t.floor - .2, { x0, x1, back, front } = q, ground = (x, z) => builder.ground(x, z), g = Math.min(ground(x0, front), ground(x1, front), ground(x1, back)), beam = y + q.up, roofs = t.parts.filter((p) => sheltered(q, p.p));
@@ -26,8 +26,17 @@ export function porch(builder, t) {
   // siding between the beam and the roof
   const fill = (w, roof, y0) => { const line = profile(w, roof).map(([s, h]) => [s, Math.max(y0 + .02, h - .08)]), pts = [[0, y0], [w.len, y0], ...line.reverse()]; m.face(pts.map(([s, h]) => w.at(s, h)), pts.map(([s, h]) => [s + w.len * .37, h - t.floor]), look.wall, look.color); };
   for (const { p, roof } of roofs) {
-    const [a, , c] = bounds(p.poly), edge = Math.min(c, x1);
-    fill(new Wall([edge, front], [a, front]), roof, beam + .5); fill(new Wall([edge, back], [edge, front]), roof, beam + .5);
+    // The gable spans the room west of the porch and the porch itself.
+    const west = bounds(p.poly)[0] + look.over;
+    fill(new Wall([x1, front], [west, front]), roof, beam + .5);
+    fill(new Wall([x1, back], [x1, front]), roof, beam + .5);
+    const end = new Wall([x0, front], [west, front]), side = new Wall([west, front], [west, back]);
+    fill(side, roof, beam + .5);
+    for (const w of [end, side]) {
+      w.quad(m, 0, w.len, g - 1, y, 0, S.concrete, look.base);
+      w.quad(m, 0, w.len, y, beam + .5, 0, look.wall, look.color);
+    }
+    sash(m, end, end.len / 2, y + 2, 3.5, 4.5, { trim: look.trim, glass: 'curtains' });
   }
   // the side of the next room, and the front door and a window under the roof
   const side = new Wall([x0, back], [x0, front]), wall = new Wall([x1, back + .04], [x0, back + .04]), at = (x) => x - x0;
