@@ -79,7 +79,7 @@ await withScripts(async load => {
   function connect(delay, haste = 1) {
     const [a, from] = visit(), [b, to] = visit(), mail = [];
     const post = news => mail.push({ at: Math.max(mail.at(-1)?.at ?? 0, clock + delay()), news: { year: 1913, ...news } });
-    from.relay = ({ ride }) => { if (ride) post({ rides: [[7, ...ride.with(2, ride[2] * haste)]], gone: [] }); };
+    from.relay = ({ ride }) => { if (ride) post({ rides: [[7, ...ride.slice(0, 2), ride[2] * haste, ...ride.slice(3)]], gone: [] }); };
     to.relay = () => post({});
     to.answers = false;
     from.open();
