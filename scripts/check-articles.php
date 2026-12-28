@@ -110,6 +110,12 @@ function articleProblems(array $article): array
             $problems[] = "Its former address $slug belongs to another article";
         }
     }
+    preg_match_all('~<h[2-6] id="([^"]*)"~', (new ArticleMarkdown())->article($article)[0], $sections);
+    foreach (historyMoved($article) as $old => $new) {
+        if (in_array($old, $sections[1], true) || !in_array($new, $sections[1], true)) {
+            $problems[] = "List a moved section as old > current: $old > $new";
+        }
+    }
     foreach (historyNamesakes($article) as $other) {
         if (historyLabel($other) === historyLabel($article)) {
             $problems[] = "Readers can't tell it from $other[slug]. Give both articles dates";

@@ -8,7 +8,7 @@ source_url_ancestry: "https://www.ancestry.com/search/collections/7488/records/1
 language: en
 period: "1 May 1876"
 place: "New York (arrival from Bremen via Southampton)"
-relevance: "Lists Johann and Caroline Isaak and their six children from Russia, in steerage, arriving in New York on 1 May 1876."
+relevance: "Lists Johann and Caroline Isaak and their six children from Russia, in steerage on the return sworn on 1 May 1876."
 transcription: "AI-assisted transcription from the microfilm and Ancestry’s index. The name, age, sex and occupation of every row were then rechecked against the full-resolution scans, which corrected many readings. Brackets mark the few readings that remain uncertain. The clerks’ tallies at the foot of each sheet are omitted."
 pages:
   - "Cover: reel PDF p. 4 (viewer n3)"
@@ -23,6 +23,7 @@ pages:
   - "Recapitulation: reel PDF p. 13 (viewer n12)"
 related:
   - "mosel-1876-05-01-passenger-manifest-formatted.md: the same list as a readable table, with ditto marks expanded."
+  - "newspapers/hamburgischer-correspondent-1876-05-02-mosel-de.md: New York dispatch reporting arrival the previous morning."
 ---
 
 # Str. Mosel

@@ -23,8 +23,11 @@ await withScripts(async (load) => {
     ['town.js', 'life.js', 'ground.js', 'crash.js', 'town-physics.js', 'things.js', 'photographs.js', 'kit.js', 'three.js'].map(load));
   const [{ Life: ModernLife }, { Streets }, { ModernBuilder }, { ModernSigns }, { works }, { MATTER }] = await Promise.all(
     ['life', 'streets', 'buildings', 'signs', 'works', 'looks'].map((name) => load(`modern/${name}.js`)));
+  const { cemetery, couple, david, family, pole, richards, rose, stump, walter, SOUTH, X, Z } = await load('cemetery-plan.js');
+  const { evergreens } = await load('cemetery.js');
+  const { obstacles, rides, roadAt } = await load('traffic.js');
   const skins = { color: null, relief: null, mean: [] }, { views } = data('views');
-  const place = { ...data('town'), looks: data('looks').buildings, scenes: data('scenes').scenes.map((s) => ({ ...s, years: views.find((v) => v.id === s.view).years })) };
+  const place = { ...data('town'), looks: data('looks').buildings, continuity: data('continuity').buildings, scenes: data('scenes').scenes.map((s) => ({ ...s, years: views.find((v) => v.id === s.view).years })) };
 
   function open(year) {
     const survey = data(year), terrain = new Terrain(data('terrain'));
@@ -37,6 +40,79 @@ await withScripts(async (load) => {
     const trades = { Builder: class extends ModernBuilder { constructor(...rest) { super(...rest); this.hard = () => 1; } }, works: (m, y, ground, site, looks, signs) => works(m, y, ground, signs, streets), Signs: ModernSigns, skins, matter: MATTER };
     const town = new Town(survey, modern, terrain, skins, trades), ground = { textures: [{ image: { data: new Uint8Array(4).fill(255), width: 1, height: 1 } }] };
     return { survey, town, life: new ModernLife({ streets, ground, small: false }, survey, modern, terrain, town, skins, { density: .15 }) };
+  }
+
+  /** Follow the southbound lane from the church, the jog to the west and
+   * every drive at Zion. Test the open gateway as well as the two posts. */
+  function checkCemetery(life, year, box) {
+    const plan = cemetery(year), outside = life.town.things.filter(t => t.z > 4200);
+    if (year === 1893) {
+      check(!plan && !outside.length, 'Zion appears before Harr gave the land');
+      return;
+    }
+    const modern = year === 2026, gate = outside.find(t => t.feet);
+    check(outside.length && !!gate === modern, `Wrong cemetery or gateway in ${year}`);
+    const ride = modern && rides(life).find(r => r.actor === life.churchCar);
+    check(!modern || ride?.car, 'No car to drive from Zion Lutheran Church');
+    const roads = modern ? life.streets.list.map(s => ({ ...s, lines: [s.line] })) : place.streets.filter(s => s.since <= year);
+    roads.push(...plan.roads);
+    // Leave moving traffic out. Keep the parked cars, walls, trees and other fixtures.
+    const fixed = { site: life.site, fixtures: life.fixtures, actors: modern ? life.fleet.parked.filter(q => q !== life.churchCar) : [] };
+    const car = modern ? ride.car : year >= 1913;
+    const lines = [modern ? [[-740, 176], [-740, 1244], [-899, 1244], [-900, 1648], [-905.5, 2600]]
+      : [[-732, 120], [-732, 1254], [-895, 1254]], ...plan.roads.flatMap(s => s.lines)];
+    for (const line of lines) for (let j = 1; j < line.length; j++) {
+      const [a, b] = line[j - 1], dx = line[j][0] - a, dz = line[j][1] - b, steps = Math.ceil(Math.hypot(dx, dz) / 3);
+      for (let i = 1; i <= steps; i++) {
+        const x = a + dx * i / steps, z = b + dz * i / steps;
+        if (z > Z + 400) break; // 10th continues past the south entrance, beyond the playable area.
+        const yaw = Math.atan2(-dx, -dz);
+        const clear = obstacles(fixed, { x: x - dx / steps, z: z - dz / steps, yaw, car, lift: 0 }, box);
+        check(roadAt(roads, x, z) && clear(x, z, yaw), `Road to Zion missing or blocked at ${x}, ${z} in ${year}`);
+      }
+    }
+    if (!modern) {
+      const [west, north, width, depth] = plan.lawn;
+      check(width * depth === 43560, 'The early cemetery should cover one acre');
+      for (const [x, z] of [family, david, walter, rose, richards, couple]) {
+        check(x > west && x < west + width && z > north && z < north + depth, `The family area falls outside the acre in ${year}`);
+      }
+      return;
+    }
+    for (const { x, z } of gate.feet) {
+      const clear = obstacles(fixed, { x: x + 12, z, yaw: Math.PI / 2, car, lift: 0 }, box);
+      check(!clear(x + 5, z, Math.PI / 2), 'Missing gatepost');
+    }
+    check(life.h(X - 275, Z) > life.h(X - 145, Z), 'Zion has lost its rise to the west');
+    const fixture = ([x, z]) => outside.find(t => t.x === x && t.z === z);
+    check(fixture(stump)?.tall < 1 && fixture(pole)?.tall > 15, 'Missing stump or pole in Block 2');
+    check(evergreens().filter(t => t[4] === 'pine').length >= 5, 'Missing pines along the west fence');
+    const central = life.trees.spots.filter(t => Math.hypot(t.x - (X - 205), t.z - (Z + 215)) < 20);
+    check(central.length === 2 && central.every(t => t.tall >= 35), 'Missing the two tall spruces by the family plot');
+    check(fixture([X - 85, Z + 210])?.tall > 8, 'Missing the white shed');
+    const monument = fixture([X - 223, Z + 252]);
+    check(monument?.width >= 3 && monument.tall >= 3.5, 'The main Isaak monument moved or shrank');
+    // The individual rows are illustrative, but the family plot shouldn't
+    // clear out a whole section of the cemetery.
+    const around = outside.filter(t => t.x > X - 238 && t.x < X - 150 && t.z > Z + 183 && t.z < Z + 300 && t.tall > 1 && t.tall < 9);
+    check(around.length >= 45, 'Too few markers around the family plot');
+    const directory = fixture([X - 66, Z - 13]);
+    for (const item of [gate, directory, ...[family, rose, richards, walter].map(fixture)]) {
+      check(item, 'Missing gateway, directory or family stone');
+      const { start, count, mesh } = item.range;
+      check(Array.from({ length: count }, (_, i) => mesh.geometry.attributes.meta.getX(start + i)).includes(16), 'Missing lettering at Zion');
+    }
+    const { position, meta } = gate.range.mesh.geometry.attributes;
+    for (let i = directory.range.start; i < directory.range.start + directory.range.count; i++) {
+      check(Math.abs(position.getZ(i) - directory.z) < .5, 'Directory case crosses the face of its sheets');
+    }
+    for (const [x, z] of [david, couple]) {
+      let found = false;
+      for (let i = 0; i < position.count; i++) {
+        if (meta.getX(i) === 16 && Math.abs(position.getX(i) - x) < 1 && Math.abs(position.getZ(i) - z) < 2.1) found = true;
+      }
+      check(found, 'Missing inscribed flat marker');
+    }
   }
 
   /** Everything that a crash may change. */
@@ -65,7 +141,8 @@ await withScripts(async (load) => {
   let flown = 0, launched = 0;
   const asked = process.argv.slice(2).map(Number), years = asked.length ? asked : [1893, 1898, 1904, 1913, 1921, 2026];
   for (const year of years) {
-    const { survey, town, life } = open(year), eye = new Vector3(0, 10, 0), height = (x, z) => life.h(x, z), box = { x0: -4000, x1: 4500, z0: -2800, z1: 3200 }, land = landscape(height, box);
+    const { survey, town, life } = open(year), eye = new Vector3(0, 10, 0), height = (x, z) => life.h(x, z), box = { x0: -4000, x1: 4500, z0: -2800, z1: SOUTH }, land = landscape(height, box);
+    checkCemetery(life, year, box);
     const still = () => { life.update(0, 5, eye); life.update(0, 5, eye); }, things = [...new Set([...life.actors, ...life.fixtures])];
 
     // each feature of an old survey by itself; check-modern-town.mjs compares those of 2026

@@ -40,7 +40,7 @@ A story published in a German calendar in 1960, based on Wilhelm Mutschall’s 1
 
 The papers of the investigation describe a longer struggle over who had the right to give orders. They distinguish Mandel from Prokhnitsky and preserve two interventions by Schnabel himself. On June 10 he sent back an official communication because the German headmen were entitled to receive their orders in German. Less than a month later he issued his own order about the firewood. Both notes were in Russian.[^hay][^troops]
 
-The two versions also disagree over the pastor’s fate. The historian Elena Druzhinina wrote that he died in prison awaiting a decision. In the Tarutino account he was acquitted and returned late in 1816. He probably did return. By 1819 the settlers’ office was planning a parish for him that included Tarutino and Kulm, and his death in October 1820 appears in the Tarutino parish records.[^end][^office][^death]
+The two versions also disagree over the pastor’s fate. The historian Elena Druzhinina wrote that he died in prison awaiting a decision. In the Tarutino account he was acquitted and returned late in 1816. By 1819 the settlers’ office was planning a parish for him that included Tarutino and Kulm, and his death in October 1820 appears in the Tarutino parish records.[^end][^office][^death]
 
 ## References
 

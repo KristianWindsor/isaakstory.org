@@ -32,11 +32,13 @@ places:
 
 # Louise (Schulz) Isaak (1838–1905)
 
-Last researched 2026-12-27.
+Last researched 2026-12-28.
 
-Louise left no letter, no memoir and no quoted sentence. What survives is a trail of parish entries, lists and newspaper lines, most of which name her through a father, a husband or a child. Followed by way of **her own family** instead, they say a good deal. She was very probably the daughter born at Kulm on 25 February 1838 to **Johann Schulz and Christina Winter**, one of at least eleven children.[^birth][^siblings] Between Christmas 1854 and January 1859 she lost a younger sister, very probably an older sister and a brother, and her own second child.[^rosina][^justine][^christoph][^simon] In Bessarabia at least two sisters lived on the next estate.[^souls] In 1878 she crossed the Atlantic with both parents, a brother and very probably three sisters on the same ship.[^mosel]
+Louise left no letter, no memoir and no quoted sentence. What survives is a trail of parish entries, lists and newspaper lines, most of which name her through a father, a husband or a child. Followed by way of **her own family** instead, they say a good deal. She was the daughter born at Kulm on 25 February 1838 to **Johann Schulz and Christina Winter**, one of at least eleven children.[^birth][^siblings] Between Christmas 1854 and January 1859 she lost a younger sister, very probably an older sister and a brother, and her own second child.[^rosina][^justine][^christoph][^simon] In Bessarabia at least two sisters lived on the next estate.[^souls] In 1878 she crossed the Atlantic with both parents, a brother and very probably three sisters on the same ship.[^mosel]
 
-The biggest uncertainty is still her parentage. No record yet read says in so many words that Gottlieb’s wife was the child of Johann and Christina. The ship, the census and the ages point the same way.
+**Her parents are established by the records together.** David’s obituary says he crossed with his parents and *grandparents*. Karl Isaak had died in 1853 and his widow stayed at Kulm. Johann and Christine Schulz, 78 and 73, are the only couple of that age on the *Mosel*’s list, and they have Louise’s maiden name. In 1880 they were living with their son Wilhelm, next to Gottlieb and Louise. Wilhelm’s birth entry names Johann Schulz and Christina Winter, and the same couple’s Louise would have been 40 on the ship, as listed.[^grandparents][^mosel][^census1880][^siblings] No record found so far names Louise as their daughter outright. The [points against](#which-louise) are two other brides of her name and a run of ditto marks in the census.
+
+Of the losses named above, the older sister, Justina Hoffmann, is the least certain match. Her age at death in 1855 is about six months off.[^justine]
 
 **Resume here.** Get the image of Tarutino marriage no. 80, 26 November 1854, church-book p. 591 (828-14/84, image 41). It may name her father and home village. Then ask for the [obituary of a sister or brother](#next-records) that lists surviving siblings.
 
@@ -136,9 +138,9 @@ Twelve births, nine living in 1900.[^census1900] Eleven can be named.
 | 11 May 1862 | Daniel | Sofiental | Living 1921 |
 | 28 Feb 1865 | Solomon | Not indexed | 1941 |
 | About Oct 1866 | Wilhelmine (Sprecher) | Not indexed | 9 Jan 1899 |
-| 9 Feb 1869 | Magdalena (Sailer) | Sofiental | Living 1921 |
+| 9 Feb 1869 | [Magdalena (Sailer)](magdalena-isaak-sailer-1869.md) | Sofiental | 23 Jun 1940[^daughters] |
 | About May 1872 | Emilie (Netzer) | Sofiental | 23 Jun 1914 |
-| 17 May 1876 | Antonia (Bruntsch) | Sofiental | Living 1921 |
+| 17 May 1876 | Antonia (Bruntsch) | Sofiental | 20 Sep 1958[^daughters] |
 | May 1880 | Emanuel | Dakota | Living 1921 |
 | Unknown | A son | Russia | Before 1878 |
 
@@ -201,7 +203,7 @@ They moved to Eureka in 1892.[^obituary] In 1900 the couple lived alone, probabl
 
 **17 December 1904.** At Zion Lutheran Church she wore a golden wreath that Emanuel had sent from Sheboygan. Her son-in-law John Klein escorted her. About two hundred guests ate at the city hall. The paper gave her age as 67 and counted nine children, forty grandchildren and two great-grandchildren.[^golden][^golden-english] Hilda Liedle, probably one of the two, was [baptized that day](../places/zion-lutheran-church-eureka.md#the-golden-wedding).
 
-**1 May 1905.** She died at eight on a Monday morning.[^obituary] Gottlieb says she had been in pain “for years” and that it became “almost intolerable” and kept her in bed.[^illness] No cause is named. The funeral was on Wednesday, 3 May, with Pastor H. Reinhardt. The notices don’t name the cemetery. [Zion Lutheran Cemetery](../places/zion-lutheran-cemetery-eureka.md#the-isaaks-and-their-relatives) is probable, because Gottlieb was brought back from Tripp to be buried there, and the article says so. The obituary misprints April. See [the evidence for the date](gottlieb-isaak-1834.md#when-was-louises-funeral). Emanuel had arrived on the Monday. Magdalena came from Manhaven with two children on the Friday, too late.[^visitors]
+**1 May 1905.** She died at eight on a Monday morning.[^obituary] Gottlieb says she had been in pain “for years” and that it became “almost intolerable” and kept her in bed.[^illness] No cause is named. The funeral was on Wednesday, 3 May, with Pastor H. Reinhardt. The notices don’t name the cemetery. The [directory at Zion Lutheran Cemetery](../../sources/dakota/zion-lutheran-cemetery-eureka-isaak-entries.md) now places Louise and Gottlieb together in Block 2, Lot 5. That confirms the earlier inference from his return for burial. Its entry for Louise gives March 1, but [the contemporary notice and church index favor May](../places/zion-lutheran-cemetery-eureka.md#reading-the-directory). The obituary misprints April. See [the evidence for the date](gottlieb-isaak-1834.md#when-was-louises-funeral). Emanuel had arrived on the Monday. Magdalena came from Manhaven with two children on the Friday, too late.[^visitors]
 
 The obituary calls her “the wife of Gottlieb Isaak” and never gives her first name. It closes with a poem in the voice of the dead, asking the family not to weep.[^obituary]
 
@@ -259,6 +261,7 @@ These are his words, in translation, nine years after her death. They show how h
 
 ## Citations
 
+[^grandparents]: [David Isaak’s obituary](../../sources/dakota/david-isaak-1860-1917-obituary.md), “In the year 1877 he came to America with his parents, grandparents and brothers and sisters.” On Karl’s widow see [her dossier](louise-struempske-isaak-1799.md).
 [^birth]: [Kulm births](../../sources/bessarabia/kulm-parish-records-1824-1885.md#births), Louise Schulz, 25 February 1838, film 1766535, item 2, p. 261. A parallel index gives baptism on 6 March 1838, film 1882648, item 2, p. 66, no. 11.
 [^siblings]: Same table, all rows with father Johann Schulz and mother Christine, Christina or Anna Christine Winter, 1825–46. Simon, 20 August 1846, isn’t in that table. He is in R. Drefs, [*Bessarabian Village Birth Records, 184x*](https://www.odessa3.org/collections/stpete/bess/link/bes184xb.txt), Odessa Digital Library, film 1882638, item 1, p. 28, no. 32.
 [^friederike-winter]: Same table, Friederike Winter, 12 March 1837, film 1766535, item 2, p. 257. Sponsors Johann Schulz, Friederike Winter and Caroline Tiede. She died on 24 March.
@@ -289,6 +292,7 @@ These are his words, in translation, nine years after her death. They show how h
 [^wedding-index]: Tarutino marriages, 26 November 1854, 828-14/84, image 41, no. 80, p. 591. [Index](https://blackseagr.org/pdfs/st-petes/tarutino-marr-185x.pdf#page=10). See [when did they marry](gottlieb-isaak-1834.md#when-did-they-marry).
 [^wedding-custom]: *Heimatbuch der Gemeinde Kulm*, [“The Wedding”](../../sources/bessarabia/kulm-community-homeland-book.md#the-wedding), first paragraph.
 [^children-kulm]: [Kulm births](../../sources/bessarabia/kulm-parish-records-1824-1885.md#births), children of Gottlieb Isaak and Louise Schulz, for David, 17 April 1860. Regina, Simon and Jacob are in R. Drefs, [*Bessarabian Village Birth Records, 185x*](https://www.odessa3.org/collections/stpete/bess/link/bes185xb.txt), films 1884101, item 1, p. 318, no. 11; 1884103, item 2, p. 394, no. 48; and 1884093, item 2, p. 78, no. 72.
+[^daughters]: [Utah certificate 1001](https://axaemarchives.utah.gov/indexes/data/81448/2260354/2260354_0000611.jpg), Magdalina Sailer, 1940, fields 12–15 and 20. [Extract](../../sources/dakota/magdalina-sailer-1940-death-certificate.md). GRHS [obituary index B](https://www.grhs.org/Documents/Uploads/obit_b_1_may_2024.pdf#page=1252), Antonia (Isaak) Bruntsch, checked 28 December 2026. See [Gottlieb’s children](gottlieb-isaak-1834.md#how-many-children) for the two birth dates reported for Antonia.
 [^children-sofiental]: [Sofiental births](../../sources/bessarabia/sofiental-births-deaths-1862-1885.md#births), Daniel, Magdalena and Antonia Isaak.
 [^posttal-place]: Christian Neth, [Neu-Posttal chronicle](../../sources/bessarabia/neu-posttal-village-chronicle.md), opening section. The distance is computed between the coordinates 46.033, 30.117 linked in [Hiller’s history](../../sources/bessarabia/sofiental-a-daughter-colony-in-bessarabia-de.md) and Sofiivka at 46.0505, 30.2904.
 [^founders]: Same chronicle, list of founders, nos. 1, 2 and 39.

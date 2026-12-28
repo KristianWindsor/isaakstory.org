@@ -9,9 +9,10 @@ import { Household } from './household.js';
 import { Trees } from './trees.js';
 import { ModernSigns } from './signs.js';
 import { OUTFITS, resident } from './people.js';
-import { Driver, form } from './drive.js';
+import { Car, Driver, form } from './drive.js';
 import { post as upright } from '../things.js';
 import { apart, crossings, curbside, drives, hardness, rounds, stalls } from './routes.js';
+import { evergreens } from '../cemetery.js';
 
 const E = new THREE.Object3D(), C = new THREE.Color();
 for (const [name, spec] of Object.entries(MODELS)) RIGS[name] = { long: spec.long[1] - spec.long[0], wheels: [], car: form(spec) };
@@ -29,7 +30,7 @@ export class Life extends THREE.Group {
     this.rnd = seeded('life2026'); this.state = stateTexture(0); this.signs = new ModernSigns(1024);
     this.material = new TownMaterial(skins, this.state, this.signs.texture, true); this.plain = new TownMaterial(skins, this.state, this.signs.texture);
     this.hard = hardness(ground.textures[0]); this.loose = hardness(ground.textures[0], 1);
-    this.trees = new Trees((x, z) => this.h(x, z), survey.trees.map((t) => this.root(t)), { small, free: (x, z) => !built.site.at(x, z) });
+    this.trees = new Trees((x, z) => this.h(x, z), [...survey.trees.map((t) => this.root(t)), ...evergreens()], { small, free: (x, z) => !built.site.at(x, z) });
     this.fleet = new Fleet((x, z) => this.h(x, z), { small });
     this.add(this.trees, this.moving, this.staged);
     // cars park clear of tanks, poles and grown trees; a bush gives way to anyone
@@ -62,6 +63,8 @@ export class Life extends THREE.Group {
     };
     const painted = stalls(this.survey), { rnd, density } = this, far = (q, x, z) => Math.hypot(q.x - x, q.z - z), by = (x, z, name, own) => put(painted.reduce((m, q) => (far(q, x, z) < far(m, x, z) ? q : m)), name, own);
     put({ x: -69.5, z: 34.2, dx: 1, dz: 0 }, 'k5', 0x8c0f18); // the new seal covers the lines west of 8th Street
+    // A southbound car alongside Zion, also available through the cemetery panel.
+    if (put({ x: -748, z: 176, dx: 0, dz: 1 }, 'sedan', 0x33506e)) this.churchCar = this.fleet.parked.at(-1);
     by(159, -36, 'pickup', 0xe9eaea); by(250, -36, 'suv', 0x121417); by(261, 5, 'pickup', 0x8a1a1f); by(427, -5, 'suv', 0x54585d); by(488, -35, 'sedan', 0x9a1c22);
     for (const q of drives(this.survey, this.streets, this.site, this.hard)) if (rnd() < (q.garage ? .31 : .26) * density) put(rnd() < .15 ? { ...q, dx: -q.dx, dz: -q.dz } : q);
     for (const q of curbside(this.survey, this.streets)) if (rnd() < .025 * density) put(q);
@@ -134,8 +137,9 @@ export class Life extends THREE.Group {
 
   /** Is this spot paved, so that tires raise no dust? Gravel is hard but loose, and the highways run on past the ground picture. */
   paved(x, z) { return this.streets.edge(x, z) < 0 || (this.hard(x, z) > .6 && this.loose(x, z) < .5) || this.streets.list.some((s) => s.highway && distanceToEdge(s.line, x, z, false) < s.width / 2); }
-  // the visitor's own car
+  // the visitor's own car, and another visitor's
   mount(ride) { return new Driver(this, ride); }
+  meet(ride) { return new Car(this, ride); }
   take({ actor }) { actor.claimed = true; this.fleet.remove(actor); }
   leave(actor) { actor.claimed = false; this.fleet.leave(actor); }
   room(x, z) { return !this.site.at(x, z, true) && !this.clearings.some((p) => inside(p, x, z)); }

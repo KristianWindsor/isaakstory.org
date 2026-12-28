@@ -5,7 +5,7 @@ aliases: Friedrich Wilhelm Schnabel; Фридрих Шнабель
 novel: kolonne; the-capping
 facts:
   Parish: Tarutino, Bessarabia
-  Died: October 1820, probably at Tarutino
+  Died: October 1820 · Tarutino
 ---
 # Friedrich Schnabel
 
@@ -25,7 +25,7 @@ Schnabel took up the settlers’ complaints about bad flour, poorly built houses
 
 Schnabel’s son Alexander was born in Kishinev, now Chișinău, in May 1816. A 1960 retelling of Wilhelm Mutschall’s history of Tarutino says the authorities took the family there for Schnabel’s trial and that he returned after an acquittal late that year. The historian Elena Druzhinina instead placed his death in custody five years after his arrest.[^children][^accounts]
 
-A return to Tarutino is likely. Both the confirmation and marriage records of Elisabeth Schnabel, a daughter of Friedrich born in 1818, give Tarutino as her birthplace. The next year the Bessarabian settlers’ office proposed dividing the colonies between two pastors. It named Schnabel for the district that included Tarutino and Kulm, and Peter Williams for the other district. In July 1820 the Tarutino birth index lists Pastor Friedrich Schnabel and Karoline Hinz as the parents of Natalia Johanna Ludwiga.[^confirmation][^division][^children]
+By 1818 Schnabel’s family was back in Tarutino. His daughter Elisabeth’s confirmation and marriage records both give the town as her birthplace that year. The next year the Bessarabian settlers’ office proposed dividing the colonies between two pastors. It named Schnabel for the district that included Tarutino and Kulm, and Peter Williams for the other district. In July 1820 the Tarutino birth index lists Pastor Friedrich Schnabel and Karoline Hinz as the parents of Natalia Johanna Ludwiga.[^confirmation][^division][^children]
 
 ## Death
 

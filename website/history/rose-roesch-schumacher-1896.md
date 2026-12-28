@@ -22,7 +22,7 @@ August and Rose married about 1921. Their parents had come from the same colony 
 
 On May 3, 1922, seventeen women gathered at the Wenger Hotel to establish an auxiliary for the Fred Weller Post of the American Legion. Rose and Eva were among them. That month the women sold four hundred poppies and used part of the proceeds to decorate veterans’ graves in the two local cemeteries.[^club]
 
-Rose and August’s daughter Virginia was born on November 17, 1924. A letter attributed to Rose’s mother, probably written eight days later, describes a stay with Rose after the birth of a little girl. By 1930 three daughters lived with the Schumachers in Eureka.[^letter][^family]
+Rose and August’s daughter Virginia was born on November 17, 1924. In [a letter to Jakob](rosina-trefz-roesch-1869.md#a-letter-to-jakob), probably written eight days later, Rose’s mother described a visit to her daughter after the birth of a little girl. By 1930 three daughters lived with the Schumachers in Eureka.[^letter][^family]
 
 Rose belonged to the Ladies Aid of [Zion Lutheran Church](zion-lutheran-church-eureka.md). She appears in the second row of its photograph in Eureka’s golden jubilee book, published in 1937. August compiled the history of the church printed just before it.[^aid] Rose died on March 19, 1983.[^dates]
 

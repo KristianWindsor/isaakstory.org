@@ -1,6 +1,7 @@
-// The visitor's own car: the body on its springs, turning wheels, and a cabin to look out of.
+// A car that somebody drives: the body on its springs, turning wheels, and for the visitor's own a cabin to look out of.
 import * as THREE from 'three';
 import { clamp } from '../kit.js';
+import { cemetery, traceRoads } from '../cemetery-plan.js';
 import { mph } from '../motion.js';
 import { corners } from './cars.js';
 import { Shell } from './bodies.js';
@@ -9,6 +10,7 @@ import { bodyMaterial } from './paintwork.js';
 import { shadeMaterial, stance } from './fleet.js';
 
 const M = new THREE.Matrix4(), W = new THREE.Matrix4(), C = new THREE.Color();
+const countryRoads = cemetery(2026).roads;
 
 /** What the riding code needs to know about a car: the room it takes, how it handles and where the driver's eyes are. */
 export function form(s) {
@@ -20,21 +22,54 @@ export function form(s) {
   };
 }
 
-export class Driver extends THREE.Group {
+const one = (g, material, own, n = 1) => { const m = new THREE.InstancedMesh(g, material, n); for (let i = 0; i < n; i++) { m.setMatrixAt(i, M.identity()); m.setColorAt(i, C.set(own)); } m.receiveShadow = true; m.frustumCulled = false; return m; };
+
+/** Another visitor's car, seen from outside. */
+export class Car extends THREE.Group {
   constructor(life, { actor }) {
     super();
-    const kind = life.fleet.kind(actor.name), s = kind.spec, one = (g, material, n = 1) => { const m = new THREE.InstancedMesh(g, material, n); for (let i = 0; i < n; i++) { m.setMatrixAt(i, M.identity()); m.setColorAt(i, C.set(n > 1 ? 0xffffff : actor.own)); } m.receiveShadow = true; m.frustumCulled = false; return m; };
+    const kind = life.fleet.kind(actor.name), s = kind.spec;
     Object.assign(this, { life, actor: actor.name, spec: s, slope: 0 });
     this.body = new THREE.Group(); this.add(this.body);
-    this.rider = one(kind.body, kind.material); // seen from outside
-    this.wheels = one(kind.wheel, kind.material, 4); this.add(this.wheels);
+    this.rider = one(kind.body, kind.material, actor.own); this.body.add(this.rider);
+    this.wheels = one(kind.wheel, kind.material, 0xffffff, 4); this.add(this.wheels);
     this.places = corners(s);
-    this.hands = new THREE.Group(); // seen from the driver's seat: the hood through the windshield, and the cabin
-    this.front = bodyMaterial(kind.maps, { hood: s.cab.cowl[0] - .12, mirrors: s.across / 2 - .04 });
-    this.hands.add(one(kind.body, this.front), this.cabin(kind));
-    this.body.add(this.rider, this.hands);
     this.shade = new THREE.InstancedMesh(new THREE.PlaneGeometry(2, 2).rotateX(-Math.PI / 2), shadeMaterial(), 1);
     this.shade.geometry.setAttribute('size', new THREE.InstancedBufferAttribute(new Float32Array([s.long[1], s.across / 2, s.tall]), 3)); this.shade.frustumCulled = false; this.shade.renderOrder = 2;
+    life.moving.add(this, this.shade);
+  }
+
+  update(motion, rough, first, still) {
+    const { x, z, yaw, speed, roll, pitch, travel, wheelAngle = 0 } = motion, s = this.spec, dx = -Math.sin(yaw), dz = -Math.cos(yaw), h = (u, v) => this.life.h(x + dx * u - dz * v, z + dz * u + dx * v), [a, b] = s.axles;
+    const front = h(a, 0), rear = h(b, 0), left = (h(a, -s.track) + h(b, -s.track)) / 2, right = (h(a, s.track) + h(b, s.track)) / 2;
+    this.slope = (front - rear) / (a - b);
+    this.position.set(x, (left + right) / 2, z); this.rotation.set(Math.atan2(left - right, s.track * 2), yaw + Math.PI / 2, Math.atan(this.slope), 'YZX');
+    const jolt = clamp(Math.abs(speed) / 70, 0, 1) * rough * .5;
+    this.body.position.y = still ? 0 : jolt * (.05 * Math.sin(travel * .41) + .022 * Math.sin(travel * 1.07)); this.body.rotation.x = still ? 0 : roll; this.body.rotation.z = still ? 0 : pitch;
+    this.places.forEach((c, i) => {
+      const angle = c.x > 0 ? Math.atan(Math.tan(wheelAngle) / (1 + c.z * Math.tan(wheelAngle) / (a - b))) : 0;
+      M.makeRotationY(angle + (c.side < 0 ? Math.PI : 0)).setPosition(c.x, c.y, c.z).multiply(W.makeRotationZ(-travel / s.wheel.radius * c.side)); this.wheels.setMatrixAt(i, M);
+    });
+    this.wheels.instanceMatrix.needsUpdate = true;
+    this.shade.setMatrixAt(0, stance((p, q) => this.life.h(p, q), s, x, z, dx, dz)); this.shade.instanceMatrix.needsUpdate = true;
+  }
+
+  dispose() {
+    this.removeFromParent(); this.shade.removeFromParent();
+    this.shade.geometry.dispose(); this.shade.material.dispose();
+    for (const m of [this.rider, this.wheels, this.shade]) m.dispose();
+  }
+}
+
+/** The visitor's own car. */
+export class Driver extends Car {
+  constructor(life, { actor }) {
+    super(life, { actor });
+    const kind = life.fleet.kind(actor.name), s = kind.spec;
+    this.hands = new THREE.Group(); // seen from the driver's seat: the hood through the windshield, and the cabin
+    this.front = bodyMaterial(kind.maps, { hood: s.cab.cowl[0] - .12, mirrors: s.across / 2 - .04 });
+    this.hands.add(one(kind.body, this.front, actor.own), this.cabin(kind));
+    this.body.add(this.hands);
     life.add(this, this.shade);
   }
 
@@ -94,33 +129,25 @@ export class Driver extends THREE.Group {
     g.fillStyle = '#9fb0bf'; g.font = '500 21px "Helvetica Neue", Arial, sans-serif'; g.fillText('86°F', 275, 40); g.fillText('5:20', 275, 178); // when the sun stands where season.js has it
     g.save(); g.beginPath(); g.rect(560, 10, 454, 188); g.clip(); g.fillStyle = '#1b2430'; g.fillRect(560, 10, 454, 188); g.translate(787, 116); g.scale(.17, .17); g.rotate(motion.yaw); g.translate(-motion.x, -motion.z); g.lineCap = 'round';
     for (const s of this.life.streets.list) { g.strokeStyle = s.curb ? '#6f8296' : '#46566a'; g.lineWidth = Math.max(26, s.width * .8); g.beginPath(); s.line.forEach(([x, z], i) => (i ? g.lineTo(x, z) : g.moveTo(x, z))); g.stroke(); }
+    g.strokeStyle = '#96866e'; g.lineWidth = 22;
+    traceRoads(g, countryRoads, () => g.stroke());
     g.restore(); g.fillStyle = '#ff5a4d'; g.beginPath(); g.moveTo(787, 98); g.lineTo(800, 130); g.lineTo(787, 122); g.lineTo(774, 130); g.fill();
     this.screen.needsUpdate = true;
   }
 
   update(motion, rough, first, still) {
-    const { x, z, yaw, speed, roll, pitch, travel, wheelAngle = 0 } = motion, s = this.spec, dx = -Math.sin(yaw), dz = -Math.cos(yaw), h = (u, v) => this.life.h(x + dx * u - dz * v, z + dz * u + dx * v), [a, b] = s.axles;
-    const front = h(a, 0), rear = h(b, 0), left = (h(a, -s.track) + h(b, -s.track)) / 2, right = (h(a, s.track) + h(b, s.track)) / 2;
-    this.slope = (front - rear) / (a - b);
-    this.position.set(x, (left + right) / 2, z); this.rotation.set(Math.atan2(left - right, s.track * 2), yaw + Math.PI / 2, Math.atan(this.slope), 'YZX');
+    super.update(motion, rough, first, still);
+    const { x, z, yaw, wheelAngle = 0 } = motion;
     this.rider.visible = !first; this.hands.visible = first;
-    const jolt = clamp(Math.abs(speed) / 70, 0, 1) * rough * .5;
-    this.body.position.y = still ? 0 : jolt * (.05 * Math.sin(travel * .41) + .022 * Math.sin(travel * 1.07)); this.body.rotation.x = still ? 0 : roll; this.body.rotation.z = still ? 0 : pitch;
     this.steering.rotation.set(-wheelAngle * 5.5, 0, -.42, 'ZXY'); this.grip.rotation.set(clamp(-wheelAngle * 2.4, -.5, .5), 0, -.42, 'ZXY');
-    this.places.forEach((c, i) => {
-      const angle = c.x > 0 ? Math.atan(Math.tan(wheelAngle) / (1 + c.z * Math.tan(wheelAngle) / (a - b))) : 0;
-      M.makeRotationY(angle + (c.side < 0 ? Math.PI : 0)).setPosition(c.x, c.y, c.z).multiply(W.makeRotationZ(-travel / s.wheel.radius * c.side)); this.wheels.setMatrixAt(i, M);
-    });
-    this.wheels.instanceMatrix.needsUpdate = true;
-    this.shade.setMatrixAt(0, stance((p, q) => this.life.h(p, q), s, x, z, dx, dz)); this.shade.instanceMatrix.needsUpdate = true;
-    this.life.fleet.ride = { name: this.actor, x, z, dx, dz }; // the traffic stops for it
+    this.life.fleet.ride = { name: this.actor, x, z, dx: -Math.sin(yaw), dz: -Math.cos(yaw) }; // the traffic stops for it
     if (first) this.gauges(motion);
   }
 
   dispose() {
-    this.life.fleet.ride = null; this.removeFromParent(); this.shade.removeFromParent();
-    this.shade.geometry.dispose(); this.shade.material.dispose(); this.shade.dispose(); this.front.dispose(); this.lining.dispose(); this.screen.dispose();
+    super.dispose();
+    this.life.fleet.ride = null; this.front.dispose(); this.lining.dispose(); this.screen.dispose();
     for (const m of this.hands.children[1].children) { m.geometry.dispose(); if (m.material.map === this.screen) m.material.dispose(); }
-    for (const m of [this.rider, this.wheels, this.hands.children[0]]) m.dispose();
+    this.hands.children[0].dispose();
   }
 }

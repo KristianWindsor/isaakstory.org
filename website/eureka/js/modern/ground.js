@@ -3,12 +3,18 @@ import * as THREE from 'three';
 import { air, HAZE } from '../materials.js';
 import { bounds, clamp, smooth } from '../kit.js';
 import { FRAME, FIELD, along } from './streets.js';
+import { paintStrip, readStrip } from '../cemetery-plan.js';
 
 const WIDE = 24000; // half the width of the country picture, in feet
 const image = (name) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('Could not load ' + name)); i.src = '/eureka/textures/2026/' + name + '.webp'; });
 
 /** Load the ground pictures. They were made from the federal photographs described in docs/eureka.md. */
 export const pictures = async () => Object.fromEntries(await Promise.all(['cover', 'pavement', 'lawns', 'country', 'water'].map(async (n) => [n, await image(n)])));
+
+/** Colors of the cover picture: hard ground in red, and loose ground in green besides. */
+const GROUND = { concrete: '#f00', gravel: '#ff0', grass: '#000' };
+/** Trace a plan polygon on a ground picture with k pixels to the foot. */
+const outline = (g, poly, k) => { g.beginPath(); poly.forEach(([x, z], i) => g[i ? 'lineTo' : 'moveTo']((x - FRAME.x) * k, (z - FRAME.z) * k)); g.closePath(); };
 
 const SHARED = /* glsl */`
   precision highp sampler2DArray; varying vec3 vWorld; uniform sampler2DArray uGround, uRelief; uniform vec3 uMean[8];
@@ -77,19 +83,44 @@ export class ModernGround extends THREE.Group {
     super();
     Object.assign(this, { survey, streets });
     const aniso = small ? 4 : 8;
-    this.textures = [this.cover(pics.cover, aniso), texture(pics.lawns, true, aniso), texture(pics.pavement, true, aniso), this.shade(survey), texture(pics.country, true, aniso), texture(pics.water, false, 2)];
+    this.textures = [this.cover(pics.cover, aniso), texture(this.patched(pics.lawns, 'grass'), true, aniso), texture(this.patched(pics.pavement), true, aniso), this.shade(survey), texture(pics.country, true, aniso), texture(pics.water, false, 2)];
     const [cover, lawn, pave, shade, country, wet] = this.textures, ways = roads(survey);
     this.u = {
       uGround: { value: skins.color }, uRelief: { value: skins.relief }, uMean: { value: skins.mean }, uCover: { value: cover }, uLawn: { value: lawn }, uPave: { value: pave }, uShade: { value: shade }, uCountry: { value: country }, uWet: { value: wet },
       uFrame: { value: new THREE.Vector4(FRAME.x, FRAME.z, FRAME.w, FRAME.d) }, uRoads: { value: ways.map((r) => r.line) }, uFresh: { value: ways.map((r) => r.fresh) },
     };
-    this.add(this.land(), this.paving(small ? 12 : 8), this.curbs(small ? 11 : 6), this.marks());
+    const zion = texture(paintStrip(survey.year, small ? .5 : 1), false, aniso);
+    this.textures.push(zion);
+    this.u.uZion = { value: zion };
+    const land = this.land(); this.add(land, this.paving(small ? 12 : 8), this.curbs(small ? 11 : 6), this.marks()); if (streets.lots.length) this.add(this.raised(land.material, small ? 2.5 : 1.5));
+  }
+
+  /** A ground picture recolored where the survey says that it is out of date. The tones of the photograph still show through. */
+  patched(img, only = null) {
+    const list = (this.survey.patches || []).filter((p) => p.color && (p.ground === 'grass') === (only === 'grass')); if (!list.length) return img;
+    const c = document.createElement('canvas'), g = c.getContext('2d', { alpha: false }); c.width = img.naturalWidth; c.height = img.naturalHeight; g.drawImage(img, 0, 0); g.globalAlpha = .82;
+    for (const p of list) { outline(g, p.poly, c.width / FRAME.w); g.fillStyle = p.color; g.fill(); }
+    return c;
+  }
+  /** Raised lots, on a mesh fine enough for their banks. */
+  raised(material, size) {
+    const { streets } = this, pos = [], nor = [], idx = [];
+    for (const { box: [x0, z0, x1, z1], sides } of streets.lots) {
+      // a side without a bank drops at a wall, so the mesh has a line on either side of the drop
+      const lines = (a, b, k) => [...Array.from({ length: Math.ceil((b - a) / size) + 1 }, (_, i) => a + i * size), ...sides.filter((s) => !s[4] && Math.abs(s[2 + k]) > .999).flatMap((s) => [s[k], s[k] + .06 * s[2 + k]])].sort((p, q) => p - q);
+      const xs = lines(x0, x1, 0), zs = lines(z0, z1, 1), nx = xs.length, nz = zs.length, id = new Int32Array(nx * nz).fill(-1), X = (i) => xs[i], Z = (j) => zs[j], up = (i, j) => streets.rise(X(i), Z(j)) > .004;
+      const v = (i, j) => { const k = j * nx + i; if (id[k] < 0) { const x = X(i), z = Z(j), e = .5, a = streets.base(x - e, z) - streets.base(x + e, z), b = streets.base(x, z - e) - streets.base(x, z + e), l = Math.hypot(a, 1, b); id[k] = pos.length / 3; pos.push(x, streets.base(x, z), z); nor.push(a / l, 1 / l, b / l); } return id[k]; };
+      for (let j = 0; j + 1 < nz; j++) for (let i = 0; i + 1 < nx; i++) if (up(i, j) || up(i + 1, j) || up(i, j + 1) || up(i + 1, j + 1)) { const a = v(i, j), b = v(i + 1, j), c = v(i, j + 1), d = v(i + 1, j + 1); idx.push(a, c, b, b, c, d); }
+    }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setIndex(idx);
+    const mesh = new THREE.Mesh(g, material); mesh.receiveShadow = true; return mesh;
   }
 
   /** The cover picture with two more channels: distance to the asphalt, and the ramps behind cut curbs. */
   cover(img, aniso) {
     const { w, h, d, a } = this.streets, c = document.createElement('canvas'), g = c.getContext('2d', { willReadFrequently: true });
     c.width = w; c.height = h; g.drawImage(img, 0, 0, w, h);
+    for (const p of this.survey.patches || []) { outline(g, p.poly, w / FRAME.w); g.fillStyle = GROUND[p.ground]; g.fill(); }
     const data = new Uint8Array(g.getImageData(0, 0, w, h).data.buffer);
     for (let k = 0, o = 0; k < w * h; k++, o += 4) { data[o + 2] = clamp(Math.round(d[k] / 64 * 5 + 128), 0, 255); data[o + 3] = a[k]; }
     const t = new THREE.DataTexture(data, w, h); t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = aniso; t.needsUpdate = true; return t;
@@ -124,6 +155,9 @@ export class ModernGround extends THREE.Group {
       vec2 wk = ( w + ${WIDE}.0 ) / ${2 * WIDE}.0, edge = min( wk, 1.0 - wk ); float mapped = smoothstep( 0.0, 0.06, min( edge.x, edge.y ) );
       vec3 field = mix( vec3( 0.105, 0.125, 0.062 ) * ( 0.7 + 0.6 * n1.r ), texture2D( uCountry, wk ).rgb, mapped );
       vec3 turf = mix( field, texture2D( uLawn, mk ).rgb, inTown );
+      ${readStrip}
+      vec3 lawn = mix( vec3( .105, .125, .044 ), vec3( .215, .191, .089 ), n2.r );
+      turf = mix( turf, lawn * ( .94 + .12 * n3.b ), zion.b );
       float lush = smoothstep( -0.02, 0.10, ( turf.g - turf.r ) / ( turf.g + turf.r ) ), close = 1.0 - smoothstep( 700.0, 2600.0, far ), near = 1.0 - smoothstep( 10.0, 85.0, far );
       vec2 ta = w / 17.0, tb = mat2( 0.8, 0.6, -0.6, 0.8 ) * w / 41.0; float tm = smoothstep( 0.35, 0.65, n2.b );
       // the picture gives the tone, the turf texture the blades
@@ -139,6 +173,9 @@ export class ModernGround extends THREE.Group {
       vec3 stone = mix( walk, gravel, loose ); float rough = mix( gRough, 1.0, loose ); gBump = mix( was, gBump, hard ); gRough = mix( 1.0, rough, hard );
       // grass grows over the edges of the concrete
       col = mix( turf * ( 1.0 - 0.32 * smoothstep( 0.08, 0.42, cover.r ) * ( 1.0 - loose ) * near ), stone, hard );
+      float wheel = smoothstep( .28, .85, zion.r + ( n3.r - .5 ) * .29 );
+      vec3 track = vec3( .48, .37, .255 ) * mix( vec3( 1.0 ), grit, .4 + .44 * near );
+      col = mix( col, track * ( .81 + .36 * n3.a - .18 * zion.g ), wheel );
       // highways beyond the town
       if ( inTown < 1.0 ) for ( int i = 0; i < ${many}; i++ ) {
         vec4 r = uRoads[ i ]; vec2 v = r.zw - r.xy; float l = length( v ); if ( l < 1.0 ) continue; v /= l; float s = dot( w - r.xy, v ), o = dot( w - r.xy, vec2( - v.y, v.x ) ), pw = max( fwidth( o ), 0.03 ), on = step( -0.5, s ) * step( s, l + 0.5 ) * ( 1.0 - inTown ); if ( on * step( abs( o ), 21.0 ) == 0.0 ) continue;
@@ -150,7 +187,7 @@ export class ModernGround extends THREE.Group {
       gWater = max( smoothstep( 0.42, 0.58, shade.g ), smoothstep( 0.45, 0.6, texture2D( uWet, wk ).r + ( n3.r - 0.5 ) * 0.12 ) * ( 1.0 - inTown ) );
       col = mix( col, vec3( 0.022, 0.034, 0.028 ), gWater ); gBump *= ( 1.0 - gWater ) * ( 1.0 - smoothstep( 60.0, 900.0, far ) ); gRough = mix( gRough, 1.0, gWater );
       gAo = 1.0 - 0.62 * clamp( shade.r * 1.25, 0.0, 1.0 ) - 0.25 * shade.b; col *= 0.66 + 0.34 * gAo;`, {
-      head: `uniform vec4 uRoads[ ${many} ]; uniform float uFresh[ ${many} ];`,
+      head: `uniform vec4 uRoads[ ${many} ]; uniform float uFresh[ ${many} ]; uniform sampler2D uZion;`,
       finish: /* glsl */`if ( gWater > 0.0 ) { vec3 eye = normalize( vWorld - cameraPosition ); float dip = clamp( - eye.y + ( texture2D( uNoise, vWorld.xz / 90.0 + uTime * 0.004 ).r - 0.5 ) * 0.05, 0.0, 1.0 );
         vec3 sky = uHaze * mix( vec3( 0.95 ), vec3( 0.40, 0.56, 0.78 ), smoothstep( 0.0, 0.55, dip ) ); gl_FragColor.rgb = mix( gl_FragColor.rgb, sky, gWater * ( 0.06 + 0.94 * pow( 1.0 - dip, 4.0 ) ) ); }`,
     });
@@ -168,7 +205,7 @@ export class ModernGround extends THREE.Group {
       vec2 mk = ( w - uFrame.xy ) / uFrame.zw, st = 2.0 / uFrame.zw; float d = edgeOf( texture2D( uCover, mk ) ); if ( d > 0.4 ) discard;
       vec2 g = vec2( edgeOf( texture2D( uCover, mk + vec2( st.x, 0.0 ) ) ) - edgeOf( texture2D( uCover, mk - vec2( st.x, 0.0 ) ) ), edgeOf( texture2D( uCover, mk + vec2( 0.0, st.y ) ) ) - edgeOf( texture2D( uCover, mk - vec2( 0.0, st.y ) ) ) );
       vec3 photo = texture2D( uPave, mk ).rgb; vec4 shade = texture2D( uShade, mk );
-      col = asphalt( w, plain( photo, 0.8 ) * vec3( 0.70, 0.675, 0.62 ), far, vFresh );
+      col = asphalt( w, plain( photo, 0.8 ) * vec3( 0.75, 0.70, 0.605 ), far, vFresh );
       if ( vCurb > 0.5 && far < 1500.0 ) { // the concrete gutter
         float s = abs( g.x ) > abs( g.y ) ? w.y : w.x, px = max( fwidth( s ), 0.012 ), pw = max( fwidth( d ), 0.02 ), pan = smoothstep( -1.55 - pw, -1.55, d ); vec4 n = texture2D( uNoise, w / 3.1 ); float r = gRough;
         vec3 mix_ = concrete( w, plain( photo, 0.4 ) * 1.02, far, 400.0 ) * ( 1.0 - 0.45 * stripe( 5.0 - abs( fract( s / 10.0 ) - 0.5 ) * 10.0, 0.03, px ) ) * ( 0.72 + 0.28 * smoothstep( 0.0, -1.0, d ) ) * ( 0.85 + 0.3 * n.g );

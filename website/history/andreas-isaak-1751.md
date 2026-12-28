@@ -4,7 +4,7 @@ dates: c. 1751–1835
 aliases: Andreas Isaac; Андрис Исаак
 novel: the-year-of-the-locust; frozen-ghosts; the-tsars-manifesto; kolonne; the-capping
 facts:
-  Born: c. 1751 · Probably Berlin, Prussia
+  Born: c. 1751 · Brandenburg, Prussia
   Died: September 20, 1835 · Kulm, Bessarabia
   Occupation: Colonist
   Other names: Andreas Isaac, Андрис Исаак
@@ -15,7 +15,7 @@ Andreas Isaak (c. 1751–1835) was a German colonist who died in Kulm, Bessarabi
 
 ## Life
 
-Andreas was probably born in Berlin around 1751.[^death] Karl Stumpp’s register of emigrants lists an Andreas Isaak from Lublin in Poland who moved to Kulm in 1815.[^stumpp] A list of Kulm’s first settlers places the Isaaks among the families from the area of [Pabianice](pabianice.md), near Łódź, more than 200 kilometers west of Lublin.[^treichel] Many German families around Pabianice were tenant farmers on land they had cleared from forest.[^wozniak]
+Andreas was born around 1751 in Brandenburg.[^younger] His birthplace in the Kulm death register appears to read Berlin.[^death] Karl Stumpp’s register of emigrants lists an Andreas Isaak from Lublin in Poland who moved to Kulm in 1815.[^stumpp] A list of Kulm’s first settlers places the Isaaks among the families from the area of [Pabianice](pabianice.md), near Łódź, more than 200 kilometers west of Lublin.[^treichel] Many German families around Pabianice were tenant farmers on land they had cleared from forest.[^wozniak]
 
 Tsar Alexander I invited the Germans of Poland to Bessarabia in 1813. If the man from Lublin was the Andreas who died in [Kulm](kulm-bessarabia.md), he was about 64 at the [founding of the colony](founding-of-kulm-1815.md).[^stumpp] The colonists arrived with their belongings in ox-drawn and horse-drawn wagons and handcarts, and their first houses were sod or thatched huts.[^homeland]
 
@@ -37,7 +37,7 @@ Two family traditions begin with different men.
 
 The first comes from the descendants of Michel. It names Andreas as Michel’s father, born in Brandenburg in 1751.[^younger] The date it gives for his death, September 20, 1835, matches the Kulm register.[^death] Flegel’s genealogy of the Kulm families, published in 2005, also makes Andreas the father of both Michel and Karl.[^flegel]
 
-The second is a [family tree](../../research/sources/dakota/isaak-family-tree-1952.md) drawn in 1952 by Richard A. Isaak of Bismarck, North Dakota. It begins with Johann Michel Isaak, born about 1758 in Brandenburg, who lived for some years in western Poland and moved to Kulm in 1815. It gives him five sons: Johann Michel, Karl, Johann, Christian and Ernst.[^chart]
+The second is a [family tree](../../research/sources/dakota/isaak-family-tree-1952.md) drawn in 1952 by [Richard A. Isaak](richard-isaak-1894.md) of Bismarck, North Dakota. It begins with Johann Michel Isaak, born about 1758 in Brandenburg, who lived for some years in western Poland and moved to Kulm in 1815. It gives him five sons: Johann Michel, Karl, Johann, Christian and Ernst.[^chart]
 
 Both begin in Brandenburg, the province around Berlin, and Flegel and Richard Isaak agree on three of the sons: Michel, Karl and Christian. The two names may be different memories of one man. No record made during Karl’s lifetime is known to name his father. The [family tree](/family-tree/#person/c46) on this site joins the traditions under the name Michael Andreas Isaak.
 

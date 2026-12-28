@@ -27,6 +27,10 @@ export function planes(p, g) {
     for (let i = -72; i <= 72; i += 24) { const s = Math.sin(i * DEG), t = -Math.tan(i * DEG) * rise / w; out.push([n[0] * t, n[1] * t, eave + rise * Math.cos(i * DEG) - (w * s + c[0] * n[0] + c[1] * n[1]) * t]); }
     return out;
   }
+  if (p.roof_shape === 'gambrel') { // each side is flat near the ridge and steep below a break
+    const break_ = eave + rise * .62;
+    return [[n, p1], [m, p2]].flatMap(([u, w]) => { const k = (top - break_) / (w * .56), s = (break_ - eave) / (w * .44), y = eave + s * w, o = a[0] * u[0] + a[1] * u[1]; return [[-u[0] * k, -u[1] * k, top + o * k], [-u[0] * s, -u[1] * s, y + o * s]]; });
+  }
   // a ridge well off the middle keeps one pitch and leaves one wall higher
   const even = Math.min(p1, p2) < wide * .55, out = [];
   if (p1 > .8) out.push(fall(a, n, rise / (even ? wide : p1)));

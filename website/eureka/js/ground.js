@@ -3,6 +3,22 @@
 import * as THREE from 'three';
 import { air, HAZE } from './materials.js';
 import { bounds, centroid, clamp, lerp, smooth, area } from './kit.js';
+import { paintStrip, readStrip, SOUTH } from './cemetery-plan.js';
+
+// USGS 3DEP samples from the cemetery dossier, west to east. The 200-foot
+// township grid misses both the knoll and the hollow between it and the road.
+const hill = {
+  x: -1373, z: 4175, s: 76.56,
+  f: [
+    [1853.4, 1851.1, 1848.9, 1849.7, 1850.3, 1852.2, 1862.3, 1860.9, 1860.2],
+    [1848.4, 1849.0, 1849.6, 1851.0, 1852.3, 1854.7, 1862.1, 1860.6, 1861.5],
+    [1851.2, 1854.9, 1858.5, 1859.3, 1855.6, 1855.9, 1863.1, 1863.0, 1868.5],
+    [1862.7, 1864.9, 1865.7, 1862.0, 1858.8, 1859.3, 1864.1, 1864.0, 1866.6],
+    [1856.9, 1863.1, 1863.2, 1860.1, 1858.5, 1858.8, 1864.9, 1861.2, 1861.1],
+    [1858.5, 1859.5, 1860.7, 1860.7, 1862.5, 1866.6, 1866.2, 1864.9, 1863.5],
+    [1866.5, 1866.6, 1864.2, 1862.2, 1863.2, 1863.7, 1864.7, 1864.7, 1867.3],
+  ],
+};
 
 /** Ground heights from three nested grids: the town, its township and the country out to the horizon. */
 export class Terrain {
@@ -21,7 +37,12 @@ export class Terrain {
   height(x, z) {
     if (this.own) return this.own.height(x, z); // the ground of the survey now showing, if it has its own
     const mix = (g, wider, band) => { const e = this.edge(g, x, z); return e >= band ? this.sample(g, x, z) : e <= 0 ? wider() : lerp(wider(), this.sample(g, x, z), smooth(0, band, e)); };
-    return mix(this.town, () => mix(this.near, () => this.sample(this.far, x, z), 1100), 300);
+    const base = mix(this.town, () => mix(this.near, () => this.sample(this.far, x, z), 1100), 300);
+    const outside = Math.max(hill.x - x, x + 761, hill.z - z, z - 5014);
+    if (outside >= 500) return base;
+    // Rows are .0004° apart except between 45.7569 and 45.7566.
+    const row = z <= 4613 ? (z - hill.z) / 145.86 : z < 4722 ? 3 + (z - 4613) / 109 : 4 + (z - 4722) / 145.86;
+    return lerp(this.sample(hill, x, hill.z + row * hill.s) - 1889, base, smooth(0, 500, outside));
   }
 }
 
@@ -81,7 +102,7 @@ export function paintMasks(survey, town, scale, site) {
   h.globalCompositeOperation = 'lighter';
   for (const c of survey.coverage) fill(h, c, 'rgb(0,255,0)');
   const tex = (c) => { const t = new THREE.CanvasTexture(c); t.flipY = false; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 8; return t; };
-  return { main: tex(main), aux: tex(aux) };
+  return { main: tex(main), aux: tex(aux), zion: tex(paintStrip(year, scale)) };
 }
 
 /** The lake painted once: water in red, wet shore in green. */
@@ -95,7 +116,7 @@ function paintLake(lake) {
 
 function grid() {
   const run = (a, b, step) => { const v = []; for (let x = a; x <= b + 0.1; x += step) v.push(x); let s = step, lo = a, hi = b; while (hi < 62000) { s *= 1.17; hi += s; v.push(hi); } s = step; while (lo > -62000) { s *= 1.17; lo -= s; v.unshift(lo); } return v; };
-  return [run(-1900, 2100, 25), run(-1700, 1800, 25)];
+  return [run(-1900, 2100, 25), run(-1700, SOUTH, 25)];
 }
 
 export class Ground extends THREE.Mesh {
@@ -106,7 +127,7 @@ export class Ground extends THREE.Mesh {
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); geo.setIndex(new THREE.BufferAttribute(idx, 1));
     const blank = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); blank.needsUpdate = true;
     const shore = paintLake(lake), u = {
-      uLake: { value: shore.t }, uLakeBox: { value: new THREE.Vector4(...shore.box) },
+      uLake: { value: shore.t }, uLakeBox: { value: new THREE.Vector4(...shore.box) }, uZion: { value: blank },
       uGround: { value: skins.color }, uMean: { value: skins.mean }, uRelief: { value: skins.relief }, uMainA: { value: blank }, uMainB: { value: blank }, uAuxA: { value: blank }, uAuxB: { value: blank }, uBlend: { value: 0 },
       uFrame: { value: new THREE.Vector4(MASK.x, MASK.z, MASK.w, MASK.d) }, uSection: { value: new THREE.Vector3(SECTION.x, SECTION.z, SECTION.mile) },
       uGrassA: { value: new THREE.Color(0xbfa164) }, uGrassB: { value: new THREE.Color(0x97824e) }, uStraw: { value: new THREE.Color(0xd2b571) }, uSoil: { value: new THREE.Color(0x6a5642) }, uDirt: { value: new THREE.Color(0xa89173) }, uGreen: { value: 0 }, uCrop: { value: 0 }, uVeil: { value: 1 }, uAlt: { value: 500 },
@@ -117,6 +138,7 @@ export class Ground extends THREE.Mesh {
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWorld;').replace('#include <project_vertex>', 'vWorld = transformed;\n#include <project_vertex>');
       s.fragmentShader = s.fragmentShader.replace('#include <common>', /* glsl */`#include <common>
         precision highp sampler2DArray; varying vec3 vWorld; uniform sampler2DArray uGround, uRelief; uniform vec3 uMean[8]; uniform sampler2D uMainA, uMainB, uAuxA, uAuxB, uNoise; uniform vec4 uFrame, uLakeBox; uniform sampler2D uLake; uniform vec3 uSection, uGrassA, uGrassB, uStraw, uSoil, uDirt; uniform float uBlend, uGreen, uCrop, uSnow, uCloud, uTime, uVeil, uAlt; ${HAZE}
+        uniform sampler2D uZion;
         float gAo; vec2 gBump; float gShade; float gWater;
         float hash( vec2 p ) { vec3 q = fract( vec3( p.xyx ) * 0.1031 ); q += dot( q, q.yzx + 33.33 ); return fract( ( q.x + q.y ) * q.z ); }
         float gFar;
@@ -124,6 +146,9 @@ export class Ground extends THREE.Mesh {
         .replace('#include <map_fragment>', /* glsl */`
         vec2 w = vWorld.xz, mk = ( w - uFrame.xy ) / uFrame.zw; float far = length( vWorld - cameraPosition ), inMask = step( 0.0, min( min( mk.x, mk.y ), min( 1.0 - mk.x, 1.0 - mk.y ) ) );
         vec4 mask = mix( texture2D( uMainA, mk ), texture2D( uMainB, mk ), uBlend ) * inMask, aux = mix( texture2D( uAuxA, mk ), texture2D( uAuxB, mk ), uBlend ) * inMask;
+        ${readStrip}
+        mask.rg = max( mask.rg, zion.rg );
+        aux.b = max( aux.b, zion.b );
         vec4 n1 = texture2D( uNoise, w / 2300.0 ), n2 = texture2D( uNoise, w / 310.0 ), n3 = texture2D( uNoise, w / 37.0 );
         gFar = smoothstep( 500.0, 2600.0, far ) * 0.92; vec2 ta = w / 24.0, tb = mat2( 0.8, 0.6, -0.6, 0.8 ) * w / 57.0; float tm = smoothstep( 0.35, 0.65, n2.b );
         gBump = vec2( 0.0 ); vec2 none = vec2( 0.0 );
@@ -133,6 +158,7 @@ export class Ground extends THREE.Mesh {
         float strip = hash( quarter + 3.1 ) < 0.5 ? cell.x * 7.0 + floor( f.x * 2.0 ) : cell.y * 13.0 + floor( f.y * 2.0 );
         float pickField = hash( quarter * 1.7 + strip * 0.31 + 9.7 ), tilled = step( 0.42, hash( quarter + 17.0 ) ) * outside; vec2 school = step( abs( sc - vec2( 0.5, -0.5 ) ), vec2( 0.5 ) ); tilled *= 1.0 - school.x * school.y;
         vec2 e = min( f, 1.0 - f ) * uSection.z / 4.0; tilled *= smoothstep( 16.0, 30.0, min( e.x, e.y ) + ( n3.g - 0.5 ) * 9.0 );
+        tilled *= 1.0 - zion.b;
         float isPlow = step( 0.66, pickField ), isStubble = step( pickField, 0.66 ) * step( 0.16, pickField );
         vec2 toLine = abs( fract( sc + 0.5 ) - 0.5 ) * uSection.z; float lane = min( toLine.x, toLine.y );
         float track = outside * ( 1.0 - smoothstep( 7.0, 13.0, lane + ( n2.g - 0.5 ) * 7.0 ) ) * 0.62 * smoothstep( 1.5, 4.0, lane + 1.4 );
@@ -196,5 +222,5 @@ export class Ground extends THREE.Mesh {
     super(geo, mat); this.receiveShadow = true; this.frustumCulled = false; this.u = u;
   }
   /** Show one survey's streets and yards, or fade between two. */
-  show(a, b = a, blend = 0) { const u = this.u; u.uMainA.value = a.main; u.uAuxA.value = a.aux; u.uMainB.value = b.main; u.uAuxB.value = b.aux; u.uBlend.value = blend; }
+  show(a, b = a, blend = 0) { const u = this.u; u.uMainA.value = a.main; u.uAuxA.value = a.aux; u.uMainB.value = b.main; u.uAuxB.value = b.aux; u.uBlend.value = blend; u.uZion.value = a.zion; }
 }

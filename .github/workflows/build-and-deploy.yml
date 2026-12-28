@@ -5,7 +5,9 @@ on:
     branches: [main]
     # Everything the image is built from, and this workflow. See docs/deployment.md.
     paths:
+      - 'multiplayer/**'
       - 'website/**'
+      - 'research/dossiers/places/img/zion-lutheran-cemetery-aerial-2022.jpg'
       - 'research/sources/dakota/img/eureka-sanborn-fire-insurance-maps-1893-1921/*.jpg'
       - 'research/sources/dakota/img/eureka-aerial-photograph-2025/*.jpg'
       - 'research/sources/dakota/img/eureka-south-dakota-northwestern-miller-1900/*.jpg'
@@ -43,3 +45,9 @@ jobs:
           export KUBECONFIG=/tmp/kubeconfig
           kubectl set image deployment/isaakstory isaakstory=kristianwindsor/isaakstory.org:b${{ github.run_number }}
           kubectl rollout status deployment/isaakstory
+          # The multiplayer service runs the same image, once somebody has applied k8s/multiplayer.yml
+          multiplayer=$(kubectl get deployment/isaakstory-multiplayer --ignore-not-found)
+          if [[ $multiplayer ]]; then
+            kubectl set image deployment/isaakstory-multiplayer multiplayer=kristianwindsor/isaakstory.org:b${{ github.run_number }}
+            kubectl rollout status deployment/isaakstory-multiplayer
+          fi

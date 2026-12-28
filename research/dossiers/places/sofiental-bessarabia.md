@@ -33,7 +33,7 @@ related_ids:
 
 # Sophiental, Akkerman district, Bessarabia
 
-Last researched 2026-12-26.
+Last researched 2026-12-27.
 
 **There was a settlement at the wells before the Isaaks came.** The imperial list compiled from 1859 returns calls it Karpenko, gives it a second name very close to Sophiental and counts 18 yards and 72 people. Its alphabetical index explicitly sends the reader from *Софіенталь* to that same entry. The official comparison of 1870 and 1875 puts the village 18 versts from Akkerman, with 36 houses in the first year and 42 in the second.[^early][^returns]
 
@@ -126,7 +126,7 @@ Dates below retain the readings in the sources. I have not converted the church 
 
 **Could David still have gone back to Kulm?** His 1917 obituary says he was christened and later confirmed there. A 1937 sketch repeats the wording closely. They may preserve a religious tie after the move, or they may have put several events at the stated birthplace. The obituary also dates the crossing a year early. Look for a confirmation list in both parishes before using this to place the household back at Kulm.[^david][^ship]
 
-**Which Johann?** The Kulm Johann of 17 April 1842 has parents Karl and Louisa Strimske. John Isaak's obituary gives that date and 1876 immigration and names Mrs. Ch. Haag. Her obituary gives the exact birthday of the Sophiental Lydia and the same brothers Fred and Henry. These links outweigh *Lidia* being listed as nine rather than twelve with Johann and Caroline on the May 1876 *Mosel*. A Johann Isack of Kulm also appears among the founding tenants of neighboring Neu-Posttal and a Johann Isaak among tenants already gone in a report for 1876. Neither listing names wife or children. Do not infer that Lydia's family spent all thirteen years in one village.[^kulm][^lydia][^posttal]
+**Which Johann?** The Kulm Johann of 17 April 1842 has parents Karl and Louisa Strimske. John Isaak's obituary gives that date and 1876 immigration and names Mrs. Ch. Haag. Her obituary gives the exact birthday of the Sophiental Lydia and the same brothers Fred and Henry. These links outweigh *Lidia* being listed as nine rather than twelve with Johann and Caroline on the *Mosel* list of 1 May 1876. A Johann Isack of Kulm also appears among the founding tenants of neighboring Neu-Posttal and a Johann Isaak among tenants already gone in a report for 1876. Neither listing names wife or children. Do not infer that Lydia's family spent all thirteen years in one village.[^kulm][^lydia][^posttal] See [Mannsburg and Seimental](../people/johann-isaak-1842.md#a-death-just-before-departure) for possible later traces, especially [Gottfried’s birth](https://www.odessa3.org/collections/stpete/bess/link/bes187xb.txt), 1884120/1 p. 796 no. 34, and [Johann’s death](https://www.odessa3.org/collections/stpete/bess/link/bes187xd.txt), 1895629/1 p. 1058 no. 6.
 
 ### What the newspaper adds about Emilie
 
@@ -274,7 +274,7 @@ The notes give the editions, access paths and exact passages. Changing pages che
 
 [^crisis]: Egunov, preface pp. 6–7 (PDF 14–15), grain series ending with the 1875 line, p. 7 on relief expenditures and prices, notarial comparison and paragraph beginning “Въ параллель”. Read the image. Its OCR misplaces numbers.
 
-[^memoir]: Gottlieb Isaak, Eureka, 17 March 1914, [autobiography](../../sources/dakota/gottlieb-isaak-1834-1921-autobiography.md), from “I desire to dedicate” through “everything had to be sold”. Also the Wenzels' covering note, the 1904 anniversary and Wenzel's closing explanation. [NDGenWeb](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 2003 edition of Otto Wenzel's 1977 translation of Bruntsch's German typescript.
+[^memoir]: Gottlieb Isaak, Eureka, 17 March 1914, [autobiography](../../sources/dakota/gottlieb-isaak-1834-1921-autobiography.md), from “I desire to dedicate” through “everything had to be sold”. Also the Wenzels' covering note, the 1904 anniversary and Wenzel's closing explanation. [NDGenWeb](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 2003 edition of Otto Wenzel's translation of Bruntsch's German typescript.
 
 [^court]: [Gottlieb's account](../../sources/dakota/gottlieb-isaak-1834-1921-autobiography.md), successive paragraphs “In addition to these troubles”, “Oh, how this gave me”, “Luckily we arrived”, “The debts I had made” and “The favorable exchange rate”. The claim about administrators representing the government is parenthetical.
 

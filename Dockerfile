@@ -2,7 +2,9 @@ FROM php:8.3-cli-alpine
 
 WORKDIR /app
 
+COPY multiplayer/ multiplayer/
 COPY website/ website/
+COPY research/dossiers/places/img/zion-lutheran-cemetery-aerial-2022.jpg research/dossiers/places/img/
 COPY research/sources/dakota/img/eureka-sanborn-fire-insurance-maps-1893-1921/*.jpg research/sources/dakota/img/eureka-sanborn-fire-insurance-maps-1893-1921/
 COPY research/sources/dakota/img/eureka-aerial-photograph-2025/*.jpg research/sources/dakota/img/eureka-aerial-photograph-2025/
 COPY research/sources/dakota/img/eureka-south-dakota-northwestern-miller-1900/*.jpg research/sources/dakota/img/eureka-south-dakota-northwestern-miller-1900/
