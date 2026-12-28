@@ -22,7 +22,7 @@ export class Strip {
     x(year) { return this.left + (Math.min(year, LAST) - FIRST) / (LAST - FIRST) * (this.width - this.left - this.right); }
 
     draw() {
-        const { svg, root, journey } = this, narrow = root.clientWidth < 620, w = this.width = root.clientWidth, h = root.clientHeight;
+        const { svg, root, journey } = this, narrow = root.clientWidth < 620 || root.clientHeight < 80, w = this.width = root.clientWidth, h = root.clientHeight;
         if (!w || !h) return;
         this.left = 14;
         this.right = 14;

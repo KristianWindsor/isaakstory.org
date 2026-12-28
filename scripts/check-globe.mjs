@@ -53,6 +53,7 @@ people.forEach((p, i) => {
         check(q.parents.includes(p.parent) && p.parent === people[i - 1].id && Boolean(p.possible) === (q.link === 'possible'), `${p.id}: the tree gives another parent`);
         check(p.born.endsWith(String(p.years[0])) && p.died.endsWith(String(p.years[1])), `${p.id}: years`);
     }
+    check(/^#[0-9a-f]{6}$/.test(p.color), `${p.id}: no color`);
     check(p.face ? existsSync(at(`website/globe/img/${p.face}.webp`)) : p.initials, `${p.id}: no portrait`);
     if (p.article) article(p.article, p.id);
     text(p.about, p.id);
@@ -113,6 +114,7 @@ for (const r of journey.routes) {
     const lived = r.people.flatMap(id => journey.person.get(id).years);
     check(yearOf(r.end) >= Math.min(...lived) && yearOf(r.end) <= Math.max(...lived), `${r.id}: nobody was alive`);
     for (const v of r.via ?? []) check(r.line[v.at] && v.name, `${r.id}: ${v.name} isn't on the line`);
+    if (r.ferry) check(r.ferry.length === 2 && r.ferry[0] < r.ferry[1] && r.line[r.ferry[1]], `${r.id}: the ferry isn't on the line`);
     // Distances printed at the time. A smooth line on a map is somewhat shorter than the road or railway.
     for (const m of r.measured ?? []) {
         const [i, j] = [m.from, m.to].map(name => {
@@ -138,7 +140,7 @@ for (const [i, s] of stops.entries()) {
     check(journey.place.has(s.place) && journey.person.has(s.person), `${s.id}: person or place`);
     check(s.title && s.when && s.next && s.text && s.why?.length === 2 && s.records?.length && s.links?.length, `${s.id} is incomplete`);
     check(s.view.length === 4, `${s.id}: view`);
-    check(s.year >= year, `${s.id} goes back in time`);
+    check(s.year >= year && s.year > FIRST && s.year <= LAST, `${s.id} goes back in time or leaves the years on the page`);
     year = s.year;
     const near_ = journey.place.get(s.place).at, [lon, lat, span] = s.view;
     check(distance([lon, lat], near_) < span * .62, `${s.id}: its place is outside the view`);
@@ -148,6 +150,7 @@ for (const [i, s] of stops.entries()) {
     } else check(s.person === person, `${s.id}: ${s.person} appears without a handoff`);
     person = s.person;
     for (const id of [...s.legs ?? [], ...s.also ?? []]) check(journey.route.has(id), `${s.id}: no route ${id}`);
+    unique([...s.legs ?? [], ...s.also ?? []], `routes of ${s.id}`);
     const legs = (s.legs ?? []).map(id => journey.route.get(id));
     legs.forEach((r, k) => { if (k) check(r.from === legs[k - 1].to || s.id === 'albert', `${s.id}: ${r.id} doesn't go on from ${legs[k - 1].id}`); });
     if (legs.length) check(legs.at(-1).to === s.place || s.id === 'albert', `${s.id}: the trip ends at ${legs.at(-1).to}`);

@@ -85,7 +85,7 @@ export function stop(journey, s, { open, replay }) {
         links(s.links),
         way(routes, false),
         h('details', { className: 'records' }, h('summary', {}, 'Records'), h('ul', { className: 'sources' }, s.records.map(r => h('li', {}, rich(r))))),
-        routes.length && h('button', { type: 'button', className: 'plain replay', onclick: replay }, 'Replay the trip'),
+        s.legs && replay && h('button', { type: 'button', className: 'plain replay', onclick: replay }, 'Replay the trip'),
     ].filter(Boolean);
 }
 

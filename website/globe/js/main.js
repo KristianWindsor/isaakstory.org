@@ -1,7 +1,7 @@
 import * as THREE from '/eureka/vendor/three-0.188.0.min.js';
 import { clamp, ease, lonLat, along, mix, smooth, distance, vector } from './geo.js';
 import { Journey, CERTAINTY, FIRST, LAST, dateAt, daysBetween, dayName, yearOf } from './journey.js';
-import { View, flight, restTilt } from './view.js';
+import { View, restTilt } from './view.js';
 import { Ground } from './ground.js';
 import { Tracks } from './tracks.js';
 import { Labels } from './labels.js';
@@ -13,7 +13,10 @@ const json = path => fetch(path).then(r => { if (!r.ok) throw new Error(path + '
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const WHOLE = { lon: -34, lat: 44, span: 12600, tilt: 0 };
 
-const [story, places, routes, names] = await Promise.all(['journey.json', 'places.geojson', 'routes.geojson', 'labels.geojson'].map(f => json('/globe/data/' + f)));
+const [story, places, routes, names] = await Promise.all(['journey.json', 'places.geojson', 'routes.geojson', 'labels.geojson'].map(f => json('/globe/data/' + f))).catch(error => {
+    $('page').replaceChildren(pages.h('p', {}, 'The journey couldn’t be loaded.'), pages.h('button', { type: 'button', className: 'main', onclick: () => location.reload() }, 'Try again'));
+    throw error;
+});
 const journey = new Journey(story, places, routes);
 const { stops } = journey;
 
@@ -24,14 +27,20 @@ const redraw = () => { dirty = true; };
 // ---- The globe. The story works without it, if the browser has no WebGL.
 const canvas = $('globe'), stage = $('stage'), panel = $('panel');
 let labels = null, view = null;
+const flat = error => {
+    console.warn('The globe can’t be drawn.', error);
+    document.body.classList.add('flat');
+    $('flat').hidden = false;
+};
 try {
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     const scene = new THREE.Scene();
-    view = new View(canvas, redraw);
+    view = new View(stage, canvas, redraw);
+    canvas.addEventListener('webglcontextrestored', redraw);
     view.calm = calm.matches;
     calm.addEventListener('change', () => { view.calm = calm.matches; });
     const tracks = new Tracks(scene, journey);
-    labels = new Labels($('labels'), journey, names, id => go({ mode: 'places', id }));
+    labels = new Labels($('labels'), journey, names, id => { go({ mode: 'places', id }); $('page').focus({ preventScroll: true }); });
     world = { renderer, scene, tracks, ground: null };
     json('/globe/data/base.json').then(base => {
         world.ground = new Ground(scene, base, redraw);
@@ -43,19 +52,17 @@ try {
             world.ground.europe(map, s);
             labels.towns(s.cities);
             redraw();
-        });
-    }).catch(error => console.error(error));
+        }).catch(error => console.error('Europe’s borders are missing.', error));
+    }).catch(flat);
 } catch (error) {
-    console.warn('The globe needs WebGL.', error);
-    document.body.classList.add('flat');
-    $('flat').hidden = false;
+    flat(error);
 }
 
 function layout() {
     if (!world) return;
     const w = stage.clientWidth, h = stage.clientHeight, ratio = Math.min(devicePixelRatio || 1, 2);
     if (!w || !h) return;
-    const box = stage.getBoundingClientRect(), p = panel.getBoundingClientRect(), beside = innerWidth > 760;
+    const box = stage.getBoundingClientRect(), p = panel.getBoundingClientRect(), beside = p.width < w * .8;
     const free = beside ? { x: p.right - box.left, y: 0, width: w - (p.right - box.left), height: h } : { x: 0, y: 0, width: w, height: Math.max(120, p.top - box.top) };
     if (world.w !== w || world.h !== h || world.ratio !== ratio) {
         world.renderer.setPixelRatio(ratio);
@@ -111,7 +118,10 @@ async function travel(stop) {
     for (const [i, r] of legs.entries()) {
         tracks.tracks.get(r.id).shown = 1;
         const total = r.km.at(-1), from = { ...view.now }, next = legs[i + 1], to = next ? { span: Math.sqrt(legSpan(r) * legSpan(next)), tilt: (tilt(r) + tilt(next)) / 2 } : { span: legSpan(r), tilt: tilt(r) };
-        for (const li of document.querySelectorAll('.legs li')) li.classList.toggle('now', li.dataset.route === r.id);
+        for (const li of document.querySelectorAll('.legs li')) {
+            li.classList.toggle('now', li.dataset.route === r.id);
+            if (li.dataset.route === r.id) li.scrollIntoView({ block: 'nearest' });
+        }
         const done = await view.play(legTime(r), t => {
             const km = mix(t, ease(t), .8) * total, here = along(r.points, r.km, km);
             tracks.reach(r.id, km);
@@ -122,6 +132,11 @@ async function travel(stop) {
         });
         if (!done || !ok()) return ok() && arrive(stop);
         tracks.reach(r.id, Infinity);
+        // Albert's two voyages don't join: nothing is drawn as travel between Liverpool and Brest
+        if (next && next.from !== r.to) {
+            tracks.travel(null);
+            if (!await view.fly({ ...point(next.points[0]), span: legSpan(next), tilt: tilt(next) }) || !ok()) return ok() && arrive(stop);
+        }
     }
     arrive(stop, true);
 }
@@ -196,11 +211,12 @@ function target() {
 const actions = {
     start: () => go({ mode: 'journey', index: 0 }), explore: () => go({ mode: 'people' }),
     onPerson: id => go({ mode: 'people', id }), onPlace: id => go({ mode: 'places', id }),
-    open: f => enlarge(f), replay: () => { traveling = { id: stops[at.index].id }; page(); travel(stops[at.index]); },
+    open: f => enlarge(f), get replay() { return world?.ground ? replay : null; },
 };
+const replay = () => { traveling = { id: stops[at.index].id }; page(); travel(stops[at.index]); };
 const skip = () => { view.stop(); view.fly(viewOf(stops[at.index]), { instant: calm.matches }); };
 function page() {
-    const { mode, id, index } = at, inside = $('page').contains(document.activeElement);
+    const { mode, id, index } = at, focus = document.activeElement;
     const content = mode === 'intro' ? pages.intro(journey, actions)
         : mode === 'journey' ? traveling ? pages.under(journey, stops[index]) : pages.stop(journey, stops[index], actions)
         : mode === 'people' ? id ? pages.person(journey, journey.person.get(id), { ...actions, all: () => go({ mode }) }) : pages.people(journey, actions.onPerson)
@@ -215,34 +231,42 @@ function page() {
         $('count').textContent = `${index + 1} of ${stops.length}`;
         $('back').textContent = index ? 'Back' : 'Overview';
         $('next').textContent = traveling ? 'Skip to the arrival' : stops[index].next;
-        $('said').textContent = traveling ? '' : `Stop ${index + 1}: ${stops[index].title}`;
     }
-    // The button that was pressed is gone, so the keyboard goes on from the new page
-    if (inside) $('page').focus({ preventScroll: true });
+    // Announced to screen readers. The year slider speaks for itself.
+    const said = traveling || mode === 'years' ? '' : (mode === 'journey' ? `Stop ${index + 1}: ` : '') + ($('page').querySelector('h2')?.textContent ?? 'Overview');
+    if ($('said').textContent !== said) $('said').textContent = said;
+    // If the button that was pressed is gone, the keyboard goes on from the new page
+    if (focus !== document.body && !focus?.getClientRects().length) $('page').focus({ preventScroll: true });
     layout();
 }
-let last = 0;
+let last = 0, settling = 0;
 
 function go(next, { quiet = false } = {}) {
     const before = at;
     traveling = null;
     world?.tracks.travel(null);
     $('chip').hidden = true;
+    document.querySelector('dialog')?.close();
     at = next;
     if (at.mode === 'journey') last = at.index;
     if (at.mode === 'journey') year = stops[at.index].year;
-    else if (at.mode === 'years') year = clamp(at.id ?? year, FIRST + 1, LAST);
+    else if (at.mode === 'years') year = clamp(Math.round(at.id ?? year), FIRST + 1, LAST);
     else if (at.mode === 'places' && at.id) { const lived = journey.livedAt(at.id)[0]; year = lived ? lived.from : at.id === 'france' ? 1918 : at.id === 'funston' ? 1917 : 1878; }
     else if (at.mode === 'people' && at.id) { const p = journey.person.get(at.id); year = clamp(p.years[0] + 30, FIRST, LAST); }
     const stop = at.mode === 'journey' && stops[at.index];
     // Play the trip when a visitor moves on to the next stop, not when they jump into the middle
-    const trip = world && stop?.legs && !calm.matches && !quiet && before.mode === 'journey' && at.index === before.index + 1;
+    const trip = world?.ground && stop?.legs && !calm.matches && !quiet && before.mode === 'journey' && at.index === before.index + 1;
     if (trip) traveling = { id: stop.id };
     page();
     world?.ground?.year(year);
     strip.mark(at.mode === 'intro' || at.mode === 'people' && !at.id || at.mode === 'places' && !at.id ? null : year, stop ? [stop.handoff?.from, stop.person].filter(Boolean) : at.mode === 'people' && at.id ? [at.id] : []);
-    // The browser's Back button returns to the last page, but not through every year of the slider
-    if (!quiet && hash() !== location.hash) history[at.mode === 'years' && before.mode === 'years' ? 'replaceState' : 'pushState'](null, '', location.pathname + hash());
+    clearTimeout(settling);
+    if (!quiet) {
+        // The browser's Back button returns to the last page, but not through every year of the slider.
+        // Safari allows only so many changes of the address, so a slide is written down once it stops.
+        if (at.mode === 'years' && before.mode === 'years') settling = setTimeout(() => history.replaceState(null, '', location.pathname + hash()), 250);
+        else if (hash() !== location.hash) history.pushState(null, '', location.pathname + hash());
+    }
     if (!world) return;
     if (trip) { travel(stop); return; }
     world.tracks.show(strengths());
@@ -280,14 +304,14 @@ $('to-places').onclick = () => go({ mode: 'places' });
 $('to-years').onclick = () => go({ mode: 'years', id: year });
 $('next').onclick = () => { if (traveling) skip(); else go(at.index + 1 < stops.length ? { mode: 'journey', index: at.index + 1 } : { mode: 'people', id: undefined }); };
 $('back').onclick = () => go(at.index ? { mode: 'journey', index: at.index - 1 } : { mode: 'intro' });
-$('closer').onclick = () => { if (view) { view.fly({ span: view.now.span / 1.9, tilt: restTilt(view.now.span / 1.9) }, { instant: calm.matches }); } };
-$('farther').onclick = () => { if (view) { view.fly({ span: view.now.span * 1.9, tilt: restTilt(view.now.span * 1.9) }, { instant: calm.matches }); } };
+$('closer').onclick = () => view?.step(1 / 1.9);
+$('farther').onclick = () => view?.step(1.9);
 addEventListener('popstate', () => go(follows(), { quiet: true }));
 addEventListener('resize', layout);
 new ResizeObserver(layout).observe(panel);
 
 function enlarge(f) {
-    const box = pages.h('dialog', { className: 'photo' }, pages.h('button', { type: 'button', className: 'close', ariaLabel: 'Close', onclick: () => box.close() }, '×'),
+    const box = pages.h('dialog', { className: 'photo', ariaLabel: f.alt }, pages.h('button', { type: 'button', className: 'close', ariaLabel: 'Close', onclick: () => box.close() }, '×'),
         pages.h('img', { src: `/globe/img/${f.img}.webp`, alt: f.alt }), pages.h('p', {}, pages.rich(f.caption), ' ', pages.h('a', { href: f.full, target: '_blank', rel: 'noopener' }, 'Full size')));
     box.addEventListener('close', () => box.remove());
     box.addEventListener('click', e => { if (e.target === box) box.close(); });
@@ -296,7 +320,8 @@ function enlarge(f) {
 }
 
 go(follows(), { quiet: true });
-pages.published.then(() => { if (!traveling) page(); });
+// The list of articles brings more links. If it is late, it doesn't disturb someone who is already reading.
+pages.published.then(() => { if (!traveling && !$('page').scrollTop && !$('page').querySelector('details[open]')) page(); });
 if (view && at.mode !== 'intro') view.set({ ...target(), span: Math.min(target().span * 2.2, 14000) });
 if (view && at.mode !== 'intro') view.fly(target(), { instant: calm.matches });
 requestAnimationFrame(frame);

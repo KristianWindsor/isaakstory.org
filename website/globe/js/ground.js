@@ -182,7 +182,6 @@ export class Ground {
     /** Europe's borders come from the border map, whose lines are kept in its own projection, in tenths of a kilometer with y pointing up */
     europe(map, story) {
         this.names = story.names;
-        this.cities = story.cities;
         this.arcs = map.arcs.map((deltas, i) => {
             const points = [];
             for (let k = 0, x = 0, y = 0; k < deltas.length; k += 2) points.push(vector(unproject((x += deltas[k]) / 10, -(y += deltas[k + 1]) / 10)));

@@ -28,13 +28,12 @@ export function flight(from, to) {
 }
 
 export class View {
-    constructor(canvas, redraw) {
-        this.canvas = canvas;
+    constructor(stage, canvas, redraw) {
+        Object.assign(this, { stage, canvas });
         this.redraw = redraw;
         this.camera = new THREE.PerspectiveCamera(FOV, 1, .001, 10);
         this.now = { lon: -20, lat: 44, span: 15500, tilt: 0 };
         this.free = { x: 0, y: 0, width: 1, height: 1 }; // the part of the canvas that no panel covers
-        this.onMove = () => {};
         this.steer();
     }
 
@@ -70,7 +69,6 @@ export class View {
         shared.uSize.value.set(w * this.ratio, h * this.ratio);
         shared.uRatio.value = this.ratio;
         shared.uPixel.value = 2 * HALF / (h * this.ratio); // the size of a pixel at a distance of 1
-        this.onMove();
     }
 
     set(view) {
@@ -102,6 +100,13 @@ export class View {
         if (instant) { this.set(to); this.redraw(); return Promise.resolve(true); }
         const f = flight({ ...this.now }, { ...this.now, ...to });
         return this.play(f.time, t => this.set(f.at(t)));
+    }
+
+    /** The zoom buttons. Quick clicks add up. */
+    step(factor) {
+        const span = clamp((this.move?.goal ?? this.now.span) * factor, CLOSEST, WIDEST);
+        this.fly({ span, tilt: restTilt(span) }, { instant: this.calm });
+        if (this.move) this.move.goal = span;
     }
 
     /** Run a movement. Any other movement, or the visitor's hand on the globe, ends it. */
@@ -166,29 +171,29 @@ export class View {
     }
 
     steer() {
-        const { canvas } = this, held = new Map();
+        const { stage, canvas } = this, held = new Map();
         let last = null, speed = null, moved = 0;
         const hold = () => {
             const p = [...held.values()], x = p.reduce((s, q) => s + q.x, 0) / p.length, y = p.reduce((s, q) => s + q.y, 0) / p.length;
             return { x, y, apart: p.length > 1 ? Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) : 0 };
         };
         const at = e => { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
-        canvas.addEventListener('pointerdown', e => {
-            if (e.button) return;
-            canvas.setPointerCapture(e.pointerId);
+        // The whole stage listens, so that a drag, a pinch or the wheel also works on top of a pin
+        stage.addEventListener('pointerdown', e => {
+            if (e.button || e.target.closest('#zoom')) return;
             held.set(e.pointerId, at(e));
             last = hold();
             speed = { x: 0, y: 0, time: e.timeStamp };
             if (held.size === 1) moved = 0;
         });
-        canvas.addEventListener('pointermove', e => {
-            if (!held.has(e.pointerId)) return this.onHover?.(at(e));
+        stage.addEventListener('pointermove', e => {
+            if (!held.has(e.pointerId)) return;
             held.set(e.pointerId, at(e));
             const next = hold(), dx = next.x - last.x, dy = next.y - last.y;
             moved += Math.hypot(dx, dy) + Math.abs(next.apart - last.apart);
             if (moved < 4) return;
+            if (!stage.hasPointerCapture(e.pointerId)) stage.setPointerCapture(e.pointerId);
             if (this.move || this.spin) this.stop();
-            this.onTouch?.();
             this.drag(dx, dy);
             if (last.apart && next.apart) this.zoom(last.apart / next.apart, next.x, next.y);
             const dt = Math.max(1, e.timeStamp - speed.time), k = Math.min(1, dt / 60);
@@ -199,15 +204,15 @@ export class View {
         const release = e => {
             if (!held.delete(e.pointerId)) return;
             if (held.size) { last = hold(); return; }
-            if (e.type === 'pointerup' && moved < 4) this.onTap?.(at(e));
-            else if (speed && e.timeStamp - speed.time < 60 && !this.calm && Math.hypot(speed.x, speed.y) > .1) { this.spin = { x: speed.x, y: speed.y }; this.redraw(); }
+            if (moved >= 4 && speed && e.timeStamp - speed.time < 60 && !this.calm && Math.hypot(speed.x, speed.y) > .1) { this.spin = { x: speed.x, y: speed.y }; this.redraw(); }
         };
-        canvas.addEventListener('pointerup', release);
-        canvas.addEventListener('pointercancel', release);
-        canvas.addEventListener('wheel', e => {
+        stage.addEventListener('pointerup', release);
+        stage.addEventListener('pointercancel', release);
+        // A drag that began on a pin doesn't open it
+        stage.addEventListener('click', e => { if (moved >= 4 && e.detail && !e.target.closest('#zoom')) { e.stopPropagation(); e.preventDefault(); } }, true);
+        stage.addEventListener('wheel', e => {
             e.preventDefault();
             this.stop();
-            this.onTouch?.();
             const p = at(e), size = e.deltaMode === 1 ? 18 : e.deltaMode === 2 ? 300 : 1;
             this.zoom(Math.exp(clamp(e.deltaY * size, -120, 120) * (e.ctrlKey ? .01 : .0028)), p.x, p.y);
             this.redraw();
@@ -217,7 +222,6 @@ export class View {
             if (e.ctrlKey || e.metaKey || e.altKey || !step && !zoom) return;
             e.preventDefault();
             this.stop();
-            this.onTouch?.();
             if (step) this.drag(...step); else this.zoom(zoom);
             this.redraw();
         });
