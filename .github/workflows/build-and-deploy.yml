@@ -45,7 +45,8 @@ jobs:
           kubectl set image deployment/isaakstory isaakstory=kristianwindsor/isaakstory.org:b${{ github.run_number }}
           kubectl rollout status deployment/isaakstory
           # The multiplayer service runs the same image, once somebody has applied k8s/multiplayer.yml
-          if [[ $(kubectl get deployment/isaakstory-multiplayer --ignore-not-found) ]]; then
+          multiplayer=$(kubectl get deployment/isaakstory-multiplayer --ignore-not-found)
+          if [[ $multiplayer ]]; then
             kubectl set image deployment/isaakstory-multiplayer multiplayer=kristianwindsor/isaakstory.org:b${{ github.run_number }}
             kubectl rollout status deployment/isaakstory-multiplayer
           fi

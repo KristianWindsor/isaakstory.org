@@ -19,9 +19,9 @@ kubectl rollout status deployment/isaakstory-multiplayer
 curl -sS -o /dev/null -w '%{http_code}\n' https://isaakstory.org/eureka/live
 ```
 
-The last command should print `400`, because the service turns away anything but a WebSocket. `200` is the home page, so the request still goes to the site, and `503` means that the service isn’t running. Then open the same year on two devices and drive.
+The last command should print `400`, because the service turns away anything but a WebSocket. `404` comes from the site, so the request doesn’t reach the service, and `503` means that the service isn’t running. Then open the same year on two devices and drive.
 
-From then on, every deployment of the site updates the service too. Riders lose sight of each other for a few seconds and carry on. To take it down, run `kubectl delete -f k8s/multiplayer.yml`.
+From then on, every deployment of the site updates the service too. Riders then lose sight of each other, usually for less than half a minute, and ride on. To take it down, run `kubectl delete -f k8s/multiplayer.yml`.
 
 - Keep `replicas: 1`. The rides exist only in the memory of one process.
 - Applying the file again switches the service to `:latest`, as with `deployment.yml`.
