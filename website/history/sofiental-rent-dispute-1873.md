@@ -1,6 +1,7 @@
 ---
 kind: event
 dates: 1873
+moved: sources > the-hearing
 novel: it-has-been-decided
 facts:
   Place: Sofiental and Akkerman, Bessarabia
@@ -18,7 +19,7 @@ The Isaaks had left [Kulm](kulm-bessarabia.md), where the farmland belonged perm
 
 The rent was a fixed sum in cash, whatever the harvest. It was 1 ruble 50 kopeks a year for each desyatina (2.7 acres), and 2 rubles 50 kopeks under a second contract.[^hiller] Tenants elsewhere in the region paid between 1 ruble 10 kopeks and about 2 rubles.[^rents] In exchange they had the use of the land for a term of years. The houses, wells and orchards they added to it went to the owner if they had to leave.[^tenants]
 
-Some landowners shared the risk of a bad year. When German tenants at Hoffnungsfeld renewed their lease in 1878, the contract cut the rent in half after a failed harvest and let them make up the difference later, with 6 percent interest.[^hoffnungsfeld] The tenants of Sofiental had a similar clause. As Gottlieb remembered it, after a crop failure the rent “would be delayed for payment during the following years.”[^memoir]
+Some landowners shared the risk of a bad year. When German tenants at Hoffnungsfeld renewed their lease in 1878, the contract cut the rent in half after a failed harvest and let them make up the difference later, with 6 percent interest.[^hoffnungsfeld] Gottlieb recalled a similar provision in Sofiental’s lease. After a crop failure the rent “would be delayed for payment during the following years.”[^memoir]
 
 ## The harvest of 1873
 
@@ -40,19 +41,9 @@ Russian law was on the tenants’ side on one point. A lease remained binding on
 
 *Waiting to see a Russian justice of the peace, in a painting by Vladimir Makovsky from 1880. The setting is not Akkerman. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Makovsky_In_the_chamber_of_the_justice_of_the_peace_1880_grm.jpg).*
 
-The courts were new. Elected justices of the peace had been introduced in Bessarabia only four years before, and the justices of a district also sat together as a panel to hear appeals.[^court] Gottlieb faced several judges and was convinced that they had agreed on their answer beforehand: “submit the money or leave.”
+Bessarabia had introduced elected justices of the peace in 1869. The justices of a district sat together to hear appeals.[^court]
 
-He asked for the contract to be read aloud. When the reader reached the paragraph on crop failures, he stopped him.
-
-“Is this as expressed in the contract?” he asked.
-
-“It has been decided, and there is no other way.”
-
-“For what purpose is the contract?”
-
-“So you will know how to behave yourselves,” came the reply, “and that settles the matters.”
-
-Gottlieb didn’t dare say what he thought. He expected that it would bring an order, which he remembered in Russian, to throw him in jail.[^memoir]
+The only known account of the hearing comes from Gottlieb’s 1914 autobiography. He recalled facing several judges in Akkerman and believed they had agreed on a verdict before he arrived. When he asked what purpose the contract served if the crop failure clause did not apply, he remembered the reply as “So you will know how to behave yourselves, and that settles the matters.” He feared that a further protest would land him in jail.[^memoir]
 
 ## The cost
 
@@ -70,10 +61,6 @@ The tenants kept their village. It had more people, horses and cattle in 1875 th
 
 Most of the tenants who stayed never gained a hold on the land. In 1899 the estate canceled their leases and sold the village. Only two of the twenty-six buyers had been tenants.[^hiller]
 
-## Sources
-
-Everything known about the hearing comes from Gottlieb’s autobiography, which he wrote in German in 1914, when he was seventy-nine. Neither the lease nor any record of the court has been found.[^dossier]
-
 ## References
 
 [^memoir]: [Autobiography of Gottlieb Isaak](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 1914, translated by Otto Wenzel, 1977. · [Archived copy](../../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)
@@ -86,10 +73,9 @@ Everything known about the hearing comes from Gottlieb’s autobiography, which 
 [^crisis]: A. N. Egunov, *Bessarabia Province in 1870–1875*, 1878, [preface, pp. 6–7](https://elib.rgo.ru/bitstream/123456789/218050/1/10000544_Egunov%2c%20Aleksandr%20Nikolaevich%20%281824-1897%29.%20Bessara.pdf#page=14) (in Russian). · [Research notes](../../research/dossiers/places/sofiental-bessarabia.md#the-year-of-hunger)
 [^lease]: [“Lease,”](https://ru.wikisource.org/w/index.php?oldid=3904397) *Brockhaus and Efron Encyclopedic Dictionary*, 1890 (in Russian). · [English translation](../../research/sources/bessarabia/lease-arenda-brockhaus-efron-1890-en.md)
 [^statute]: [Colonist laws](https://www.russlanddeutschegeschichte.de/kulturarchiv/quellen/kolonistengesetze.htm), §§ 511–519 (in German). · [Archived copy](../../research/sources/bessarabia/colonist-laws-of-1854-de.md)
-[^court]: [“Justices of the peace,”](https://ru.wikisource.org/w/index.php?oldid=3619452) 1896, and [“Bessarabian local laws and judicial system,”](https://ru.wikisource.org/w/index.php?oldid=5365724) 1891, *Brockhaus and Efron Encyclopedic Dictionary* (in Russian). · English translations: [justices](../../research/sources/bessarabia/justices-of-the-peace-brockhaus-efron-1896-trimmed-en.md), [local laws](../../research/sources/bessarabia/bessarabian-local-laws-and-judicial-system-brockhaus-efron-1891-trimmed-en.md)
+[^court]: [“Justices of the peace,”](https://ru.wikisource.org/w/index.php?oldid=3619452) 1896, and [“Bessarabian local laws and judicial system,”](https://ru.wikisource.org/w/index.php?oldid=5365724) 1891, *Brockhaus and Efron Encyclopedic Dictionary* (in Russian). · English translations: [justices](../../research/sources/bessarabia/justices-of-the-peace-brockhaus-efron-1896-trimmed-en.md), [local laws](../../research/sources/bessarabia/bessarabian-local-laws-and-judicial-system-brockhaus-efron-1891-trimmed-en.md) · [Research notes](../../research/dossiers/events/sofiental-rent-dispute-1873.md#which-court-was-it)
 [^mannsburg]: Otto Enßlen, [“History of Mannsburg,”](https://www.blackseagr.org/pdfs/konrad/history-Mannsburg.pdf) 1938, translated by Allen E. Konrad. · [Transcription](../../research/sources/bessarabia/history-of-mannsburg-1938.md)
 [^inventory]: Christian Neth, [chronicle of Neu-Posttal](https://www.blackseagr.org/pdfs/konrad/Neu-Postal%20Bessarabia%20-%20Village%20Chronicle.pdf), inventory of November 28, 1872, translated by Allen E. Konrad. · [Transcription](../../research/sources/bessarabia/neu-posttal-village-chronicle.md)
 [^ruble]: Marshall Jewell, American minister in St. Petersburg, [dispatch of May 11, 1874](https://history.state.gov/historicaldocuments/frus1874/d528), and an [article on the ruble after the war](https://profile.ru/?p=135100), *Profil* (in Russian). · [Research notes](../../research/dossiers/events/sofiental-rent-dispute-1873.md#the-money)
 [^egunov]: A. N. Egunov, *Bessarabia Province in 1870–1875*, 1878, [no. 1118](https://elib.rgo.ru/bitstream/123456789/218050/1/10000544_Egunov%2c%20Aleksandr%20Nikolaevich%20%281824-1897%29.%20Bessara.pdf#page=111) (in Russian). · [English translation](../../research/sources/bessarabia/sofiental-1870-1875-settlement-list-en.md)
 [^departures]: “Nathanael Schulz,” [*History of Kulm, North Dakota*](https://www.blackseagr.org/pdfs/konrad/History%20of%20Kulm%20ND%201892-1957.pdf#page=124), 1957. Passenger lists of the *Mosel*, May 1, 1876, [no. 194](https://archive.org/details/passengerlistsof0403unit/page/n8/mode/1up), the *Vaderland*, May 17, 1877, [nos. 89–98](https://archive.org/details/passengerlistsof0408unit/page/n642/mode/1up) and [159–165](https://archive.org/details/passengerlistsof0408unit/page/n643/mode/1up), and the *Mosel*, April 13, 1878, [nos. 235–245](https://archive.org/details/passengerlistsof0412unit/page/n199/mode/1up). · Transcriptions: [1876](../../research/sources/dakota/mosel-1876-05-01-passenger-manifest.md), [1877](../../research/sources/dakota/vaderland-1877-05-17-passenger-manifest.md), [1878](../../research/sources/dakota/mosel-1878-04-13-passenger-manifest.md) · [Research notes](../../research/dossiers/events/bessarabia-to-dakota-1874.md#who-left-sofiental-first)
-[^dossier]: [Research notes](../../research/dossiers/events/sofiental-rent-dispute-1873.md)

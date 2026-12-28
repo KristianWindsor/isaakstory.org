@@ -1,0 +1,210 @@
+// Checks the globe's data against itself, the pages it links to and the distances that people of the time gave.
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { project } from '../website/borders/js/geo.js';
+import { distance, unproject, along, vector } from '../website/globe/js/geo.js';
+import { Journey, CERTAINTY, FIRST, LAST, dateAt, daysBetween, dayName, yearOf } from '../website/globe/js/journey.js';
+
+const at = path => new URL('../' + path, import.meta.url), read = path => JSON.parse(readFileSync(at(path), 'utf8'));
+const data = name => read('website/globe/data/' + name);
+const problems = [], check = (ok, message) => { if (!ok) problems.push(message); };
+const near = (a, b, km, message) => check(distance(a, b) < km, `${message}: ${distance(a, b).toFixed(1)} km apart`);
+
+const story = data('journey.json'), places = data('places.geojson'), routes = data('routes.geojson'), labels = data('labels.geojson'), base = data('base.json');
+const journey = new Journey(story, places, routes), { people, stops, figures } = journey;
+const family = read('website/family-tree/data/family.json'), tree = new Map(family.people.map(p => [p.id, p]));
+const map = read('website/borders/data/map.json'), europe = read('website/borders/data/story.json');
+
+const town = read('website/eureka/data/places.json'), views = read('website/eureka/data/views.json').views;
+
+// ---- Everything that is named exists
+const articles = new Set(readdirSync(at('website/history')).filter(f => f.endsWith('.md')).map(f => f.slice(0, -3)));
+// Articles that are still to come. The globe leaves such links out until they are published.
+const coming = new Set(['isaak-crossing-1878', 'mosel', 'yankton-dakota-territory', 'johann-isaak-1842', 'sandusky-party-1872', 'albert-isaak-1887', 'allegra-mcbirney-1927']);
+const article = (slug, where) => check(articles.has(slug) || coming.has(slug), `${where}: no article ${slug}`);
+const unique = (list, what) => check(new Set(list).size === list.length, `two ${what} share an id`);
+unique(journey.places.map(p => p.id), 'places');
+unique(journey.routes.map(r => r.id), 'routes');
+unique(stops.map(s => s.id), 'stops');
+
+function link(href, where) {
+    const [path, hash = ''] = href.split('#');
+    if (/^https:\/\/github\.com\/KristianWindsor\/isaakstory\.org\/blob\/main\//.test(href)) return check(existsSync(at(decodeURI(path.split('/blob/main/')[1]))), `${where}: ${path} isn't in the repository`);
+    if (/^https?:\/\//.test(href)) return;
+    if (path.startsWith('/history/') && path !== '/history/') return article(path.slice(9), where);
+    if (path === '/family-tree/') return check(!hash || tree.has(hash.replace('person/', '')), `${where}: nobody on the tree is ${hash}`);
+    if (path === '/borders/') return check(/^\d{4}(\/[a-z]+)?$/.test(hash) && (!hash.includes('/') || [...europe.places, ...europe.cities].some(p => p.id === hash.split('/')[1])), `${where}: the border map has no ${hash}`);
+    if (path === '/eureka/' && hash) {
+        const [year, id, photo] = hash.split('/'), found = id === 'photo' ? views.some(v => v.id === photo) : !id || JSON.stringify(town).includes(`"id":"${id}"`);
+        return check(existsSync(at(`website/eureka/data/${year}.json`)) && found, `${where}: the 3D town has no ${hash}`);
+    }
+    check(existsSync(at('website' + path + (path.endsWith('/') ? 'index.html' : ''))) || existsSync(at(`website${path}.md`)) || existsSync(at(`website/img${path}.md`)), `${where}: ${href} leads nowhere`);
+}
+const text = (value, where) => {
+    for (const [, href] of value.matchAll(/\]\(([^)\s]+)\)/g)) link(href, where);
+    check(!/\s{2}|\bundefined\b/.test(value), `${where}: stray characters`);
+};
+
+check(people.map(p => p.id).join() === family.line.join(), 'the six people should be the gold line of the family tree');
+people.forEach((p, i) => {
+    const q = tree.get(p.id);
+    // The first father goes by several names and dates on the tree
+    if (i) {
+        check(p.name === q.name && p.born === q.born && p.died === q.died, `${p.name}, ${p.born} – ${p.died}: the tree has ${q.name}, ${q.born} – ${q.died}`);
+        check(q.parents.includes(p.parent) && p.parent === people[i - 1].id && Boolean(p.possible) === (q.link === 'possible'), `${p.id}: the tree gives another parent`);
+        check(p.born.endsWith(String(p.years[0])) && p.died.endsWith(String(p.years[1])), `${p.id}: years`);
+    }
+    check(/^#[0-9a-f]{6}$/.test(p.color), `${p.id}: no color`);
+    check(p.face ? existsSync(at(`website/globe/img/${p.face}.webp`)) : p.initials, `${p.id}: no portrait`);
+    if (p.article) article(p.article, p.id);
+    text(p.about, p.id);
+});
+for (const p of journey.places) {
+    check(p.name && p.today && p.region && p.text && p.located, `${p.id}: something is missing`);
+    text(p.text, p.id);
+    text(p.located, p.id);
+    if (p.article) article(p.article, p.id);
+    if (p.borders) link(`/borders/#1850/${p.borders}`, p.id);
+    if (p.town) link(p.town, p.id);
+    if (p.image) check(Object.values(figures).some(f => f.img === p.image), `${p.id}: no picture ${p.image}`);
+}
+const pictures = new Set(readdirSync(at('website/globe/img')));
+for (const [id, f] of Object.entries(figures)) {
+    check(pictures.has(f.img + '.webp') && f.alt && f.caption && f.full, `picture ${id} is incomplete`);
+    text(f.caption, id);
+    link(f.full, id);
+}
+for (const f of pictures) check(Object.values(figures).some(q => q.img + '.webp' === f) || people.some(p => p.face + '.webp' === f), `${f} isn't used`);
+
+// ---- Lives: in order, inside birth and death, and joined by the routes
+for (const p of people) {
+    let before = p.years[0];
+    for (const s of journey.lifeOf(p.id)) {
+        check(journey.place.has(s.place), `${p.id}: no place ${s.place}`);
+        check(s.from >= before && s.to >= s.from && s.to <= Math.min(p.years[1], LAST), `${p.id} at ${s.place}: ${s.from}–${s.to} doesn't fit`);
+        before = s.from;
+    }
+    const child = journey.childOf(p.id);
+    if (child) check(child.years[0] - p.years[0] >= 18, `${child.id} is too old to be a child of ${p.id}`);
+}
+for (let y = FIRST + 1; y <= LAST; y++) {
+    check(journey.during(y).some(d => d.stay), `nobody has a home in ${y}`);
+}
+
+// ---- Routes
+// A route ends at a place with a pin, or where the traveler changed trains or ships. Routes that share an end meet there.
+const junctions = new Map();
+function ends(id, spot, route) {
+    const place = journey.place.get(id), known = place?.at ?? junctions.get(id) ?? spot;
+    if (!place) junctions.set(id, known);
+    near(spot, known, 1, `${route} misses ${id}`);
+    return { name: place?.name };
+}
+for (const r of journey.routes) {
+    const a = ends(r.from, r.line[0], r.id), b = ends(r.to, r.line.at(-1), r.id);
+    check(CERTAINTY[r.certainty], `${r.id}: certainty ${r.certainty}`);
+    check(r.sources?.length && r.note, `${r.id} has no source or note`);
+    check(r.people.every(id => journey.person.has(id)), `${r.id}: unknown traveler`);
+    check(yearOf(r.end) && (r.start == null || String(r.start) <= String(r.end)), `${r.id}: dates`);
+    // An unknown way has only the points that a record names. A plausible one shows how wide the guess is.
+    if (r.certainty === 'unknown') check(!r.corridor && r.line.length <= 3 && (r.via ?? []).length <= r.line.length, `${r.id} is unknown, but shows a way`);
+    else check(['ship', 'rail', 'wagon'].includes(r.mode), `${r.id}: mode ${r.mode}`);
+    check((r.certainty === 'plausible') === Boolean(r.corridor), `${r.id}: only a plausible route has a corridor`);
+    r.sources.forEach(s => text(s, r.id));
+    text(r.note, r.id);
+    const lived = r.people.flatMap(id => journey.person.get(id).years);
+    check(yearOf(r.end) >= Math.min(...lived) && yearOf(r.end) <= Math.max(...lived), `${r.id}: nobody was alive`);
+    for (const v of r.via ?? []) check(r.line[v.at] && v.name, `${r.id}: ${v.name} isn't on the line`);
+    if (r.ferry) check(r.ferry.length === 2 && r.ferry[0] < r.ferry[1] && r.line[r.ferry[1]], `${r.id}: the ferry isn't on the line`);
+    // Distances printed at the time. A smooth line on a map is somewhat shorter than the road or railway.
+    for (const m of r.measured ?? []) {
+        const [i, j] = [m.from, m.to].map(name => {
+            const v = r.via?.find(v => v.name === name);
+            return v ? v.at : name === a.name ? 0 : name === b.name ? r.line.length - 1 : null;
+        });
+        if (i == null || j == null) { problems.push(`${r.id}: ${m.from} or ${m.to} isn't on the line`); continue; }
+        const drawn = Math.abs(r.km[r.at[j]] - r.km[r.at[i]]), share = drawn / m.km;
+        check(share > .75 && share < 1.12, `${r.id}: ${m.from} to ${m.to} is ${drawn.toFixed(0)} km here and ${m.km.toFixed(0)} km in the source`);
+    }
+}
+
+// The Mosel: recorded dates and one recorded position
+const ocean = journey.route.get('mosel-atlantic'), ice = ocean.via.find(v => v.name.startsWith('Iceberg'));
+near(ocean.line[ice.at], [-(49 + 47 / 60), 42 + 44 / 60], 1, 'the iceberg');
+check(dayName(dateAt(ocean, 0)) === 'April 3' && dayName(dateAt(ocean, ocean.km.at(-1))) === 'April 13', 'the dates of the crossing');
+check(dayName(dateAt(ocean, ocean.km[ocean.at[ice.at]] + 1)) === 'April 9', 'the date of the iceberg');
+check(daysBetween('1878-03-31', dateAt(ocean, ocean.km.at(-1))) === 13, 'thirteen days');
+
+// ---- Stops: each generation hands over to the next, and each trip starts where the last person was
+let person = people[0].id, year = 0;
+for (const [i, s] of stops.entries()) {
+    check(journey.place.has(s.place) && journey.person.has(s.person), `${s.id}: person or place`);
+    check(s.title && s.when && s.next && s.text && s.why?.length === 2 && s.records?.length && s.links?.length, `${s.id} is incomplete`);
+    check(s.view.length === 4, `${s.id}: view`);
+    check(s.year >= year && s.year > FIRST && s.year <= LAST, `${s.id} goes back in time or leaves the years on the page`);
+    year = s.year;
+    const near_ = journey.place.get(s.place).at, [lon, lat, span] = s.view;
+    check(distance([lon, lat], near_) < span * .62, `${s.id}: its place is outside the view`);
+    if (s.handoff) {
+        check(s.handoff.from === person && s.handoff.to === s.person && journey.person.get(s.person).parent === person, `${s.id}: handoff`);
+        text(s.handoff.text, s.id);
+    } else check(s.person === person, `${s.id}: ${s.person} appears without a handoff`);
+    person = s.person;
+    for (const id of [...s.legs ?? [], ...s.also ?? []]) check(journey.route.has(id), `${s.id}: no route ${id}`);
+    unique([...s.legs ?? [], ...s.also ?? []], `routes of ${s.id}`);
+    const legs = (s.legs ?? []).map(id => journey.route.get(id));
+    legs.forEach((r, k) => { if (k) check(r.from === legs[k - 1].to, `${s.id}: ${r.id} doesn't go on from ${legs[k - 1].id}`); });
+    if (legs.length) check(legs.at(-1).to === s.place, `${s.id}: the trip ends at ${legs.at(-1).to}`);
+    for (const f of s.figures ?? []) check(figures[f], `${s.id}: no picture ${f}`);
+    text(s.text, s.id);
+    text(s.why[1], s.id);
+    s.records.forEach(r => text(r, s.id));
+    s.links.forEach(([words, href]) => { check(words, s.id); link(href, s.id); });
+    check(s.links.some(([, href]) => !coming.has(href.slice(9))), `${s.id} has no link that works today`);
+    if (i === stops.length - 1) check(s.person === people.at(-1).id && s.place === 'eureka', 'the journey should end with Allegra in Eureka');
+}
+check(person === people.at(-1).id && stops.filter(s => s.handoff).length === people.length - 1, 'a generation is missing');
+
+// ---- The border map's lines, turned back into longitude and latitude
+for (const p of [[-9, 39], [2, 48], [13.4, 52.5], [19.36, 51.66], [30.35, 46.2], [30, 60]]) near(unproject(...project(...p)), p, .001, 'the projection');
+const rulers = year => map.regions.map(({ h }) => { let i = 0; while (i + 3 < h.length && h[i + 3] <= year - 1700) i += 3; return map.units[h[i + 1]]?.[0]; });
+const arcs = map.arcs.map(d => { const out = []; for (let k = 0, x = 0, y = 0; k < d.length; k += 2) out.push(unproject((x += d[k]) / 10, -(y += d[k + 1]) / 10)); return out; });
+const frontier = (a, b, year) => { const own = rulers(year); return arcs.filter((_, i) => { const [l, r] = [map.sides[2 * i], map.sides[2 * i + 1]]; return own[l] === a && own[r] === b || own[l] === b && own[r] === a; }).flat(); };
+const pyrenees = frontier('fr', 'es', 1850);
+check(pyrenees.length > 20 && pyrenees.every(([x, y]) => x > -2.2 && x < 3.4 && y > 42.2 && y < 43.5), 'France and Spain should meet in the Pyrenees');
+
+/** The state at a spot, by counting how often a ray crosses a region's edge */
+function ruler([lon, lat], year) {
+    const own = rulers(year), inside = new Map();
+    arcs.forEach((line, i) => {
+        let odd = 0;
+        for (let k = 1; k < line.length; k++) {
+            const [[x1, y1], [x2, y2]] = [line[k - 1], line[k]];
+            if (y1 > lat !== y2 > lat && lon < x1 + (lat - y1) / (y2 - y1) * (x2 - x1)) odd ^= 1;
+        }
+        if (odd) for (const side of [map.sides[2 * i], map.sides[2 * i + 1]]) if (side >= 0) inside.set(side, !inside.get(side));
+    });
+    return own[[...inside].find(([, v]) => v)?.[0]];
+}
+const spots = { pabianice: [[1792, 'pl'], [1796, 'de'], [1810, 'pl'], [1850, 'pl']], kulm: [[1815, 'ru'], [1861, 'ru'], [1919, 'ro']], sofiental: [[1861, 'ru'], [1878, 'ru']] };
+for (const [id, list] of Object.entries(spots)) for (const [y, state] of list) {
+    const got = ruler(journey.place.get(id).at, y);
+    check(got === state, `${id} belongs to ${got} in ${y}, not ${state}`);
+}
+for (const { properties: { kind, name, from = 1750, to = LAST }, geometry } of labels.features) if (kind === 'state') {
+    check(europe.names[name], `no state ${name}`);
+    for (const y of new Set([from, Math.round((from + to) / 2), to])) check(ruler(geometry.coordinates, y) === name, `the label for ${name} stands in ${ruler(geometry.coordinates, y)} in ${y}`);
+}
+
+// ---- The background
+check(base.land.length > 100 && base.coast.length > 100 && base.rivers.length === 3 && base.america.some(a => a.from === 1889), 'the background is incomplete');
+for (const r of journey.routes) for (const t of [0, .5, 1]) {
+    const { point, heading } = along(r.points, r.km, r.km.at(-1) * t);
+    check(Math.abs(Math.hypot(...point) - 1) < 1e-6 && Math.abs(point.reduce((s, v, i) => s + v * heading[i], 0)) < 1e-6, `${r.id}: direction of travel`);
+}
+check(Math.abs(Math.hypot(...vector([-99.62, 45.77])) - 1) < 1e-12, 'vectors');
+
+if (problems.length) {
+    console.error('FAIL: ' + problems.join('\nFAIL: '));
+    process.exit(1);
+}
+console.log(`Globe checks passed: ${people.length} people, ${stops.length} stops, ${journey.places.length} places, ${journey.routes.length} routes`);

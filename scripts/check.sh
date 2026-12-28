@@ -36,11 +36,7 @@ html=$'<h1>One</h1>\n<hr />\n<p><em>Two</em> <strong>three</strong> <a href="/4"
 check_redirect() {
     local old=$1 new=$2 got
     got=$(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' "$url/$old")
-    if [[ -z $new ]]; then
-        [[ $got == "410 " ]] || fail "/$old returned $got instead of 410"
-    else
-        [[ $got == "301 $url/$new" ]] || fail "/$old returned $got instead of 301 /$new"
-    fi
+    [[ $got == "301 $url/$new" ]] || fail "/$old returned $got instead of 301 /$new"
 }
 
 home=$(curl -fsS "$url/") || fail "the home page isn't served"
@@ -60,28 +56,34 @@ check_redirect novel novel/
 check_redirect eureka eureka/
 php scripts/check-eureka.php
 if command -v deno >/dev/null; then
+    deno run --no-config --no-lock --allow-read --allow-write --allow-env scripts/match-buildings.mjs --check
     deno run --no-config --no-lock --allow-read --allow-write --allow-env scripts/check-rides.mjs
     deno run --no-config --no-lock --allow-read --allow-write --allow-env scripts/check-crashes.mjs
     deno run --no-config --no-lock --allow-read --allow-write --allow-env scripts/check-modern-town.mjs
     deno run --no-config --no-lock --allow-read=website/eureka/data scripts/check-photographs.mjs
     deno run --no-config --no-lock --allow-read=website/family-tree scripts/check-family-tree.mjs
     deno run --no-config --no-lock --allow-read=website/history scripts/check-links.mjs
+    deno run --no-config --no-lock --allow-read=website,research scripts/check-globe.mjs
 elif command -v node >/dev/null && [[ $(node -p 'parseInt(process.versions.node)') -ge 23 ]]; then
+    node scripts/match-buildings.mjs --check
     node scripts/check-rides.mjs
     node scripts/check-crashes.mjs
     node scripts/check-modern-town.mjs
     node scripts/check-photographs.mjs
     node scripts/check-family-tree.mjs
     node scripts/check-links.mjs
+    node scripts/check-globe.mjs
 elif command -v node >/dev/null && node --experimental-default-type=module --version >/dev/null 2>&1; then
+    node --experimental-default-type=module scripts/match-buildings.mjs --check
     node --experimental-default-type=module scripts/check-rides.mjs
     node --experimental-default-type=module scripts/check-crashes.mjs
     node --experimental-default-type=module scripts/check-modern-town.mjs
     node --experimental-default-type=module scripts/check-photographs.mjs
     node --experimental-default-type=module scripts/check-family-tree.mjs
     node --experimental-default-type=module scripts/check-links.mjs
+    node --experimental-default-type=module scripts/check-globe.mjs
 else
-    echo "Skipping ride motion, 2026 traffic, photograph, family tree and link tests (requires Deno or Node with ES module support)"
+    echo "Skipping ride motion, 2026 traffic, photograph, family tree, link and globe tests (requires Deno or Node with ES module support)"
 fi
 for file in website/eureka/{js/*.js,js/modern/*.js,data/*.json,vendor/*.js,audio/*.mp3,textures/2026/*.webp}; do
     curl --compressed -fsS "$url/${file#website/}" | cmp -s - "$file" || fail "incorrect response for $file"
@@ -107,6 +109,12 @@ done
 [[ $(curl -fsS "$url/family-tree/") == "$(cat website/family-tree/index.html)" ]] || fail "/family-tree/ isn't served"
 check_redirect family-tree family-tree/
 for file in website/family-tree/{tree.css,js/*.js,data/*.json,img/*.webp}; do
+    curl --compressed -fsS "$url/${file#website/}" | cmp -s - "$file" || fail "incorrect response for $file"
+done
+
+[[ $(curl -fsS "$url/globe/") == "$(cat website/globe/index.html)" ]] || fail "/globe/ isn't served"
+check_redirect globe globe/
+for file in website/globe/{globe.css,js/*.js,data/*,img/*.webp}; do
     curl --compressed -fsS "$url/${file#website/}" | cmp -s - "$file" || fail "incorrect response for $file"
 done
 
@@ -160,12 +168,8 @@ for file in $(git ls-files 'website/novel/chapter*.md' | sort -V); do
     previous_page=$page
 done
 
-# Each old URL must lead straight to an existing chapter, or be 410 Gone
-php -r 'foreach (require "website/redirects.php" as $old => $new) echo "$old $new\n";' |
-while read -r old new; do
-    [[ -z $new || -f website/novel/$new.md ]] || fail "/$old redirects to $new, which doesn't exist"
-    check_redirect "$old" "${new:+novel/$new}"
-done
+# Every address the site has had, the sitemap, canonical links and unknown addresses
+php scripts/check-urls.php "$url"
 
 ! php_errors >/dev/null || fail "PHP errors while serving the pages above"
 echo "All checks passed"

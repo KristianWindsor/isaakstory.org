@@ -2,27 +2,27 @@
 
 # The Hardware Store
 
-Eureka, South Dakota — 1892 to 1899
+Mercer County, North Dakota, and Eureka, South Dakota — 1892 to 1899
 
 ---
 
 David came to his father in February of 1892, in the dead of a Mercer County winter, with a proposition.
 
-He drove the mile from his own claim to Gottlieb's in a wagon that should have been a sled, because the snow was old and packed and the runners would have caught on the bare patches. Hanna was with him. They had left Josephine and Albert and the baby, Edward, with one of the Schulz girls for the afternoon, because what David had to say to his father was not going to be said in front of children.
+He and Hanna had come up from Eureka with the children. He drove the last mile to Gottlieb's in a wagon that should have been a sled, because the snow was old and packed and the runners would have caught on the bare patches. They had left Josephine and Albert and the baby, Edward, with one of the Schulz girls for the afternoon, because what David had to say to his father was not going to be said in front of children.
 
 They sat at Gottlieb's kitchen table. Louisa poured coffee and then sat down at the end of the table without saying anything, which was Louisa's way of indicating that she intended to listen to every word and that she would speak when she had decided what she wanted to say.
 
-"There is a man named Mewing in Eureka," David said. "He is in the hardware business. He wants partners."
+"Mewing and I want you to come into the hardware business with us," David said.
 
 Gottlieb wrapped both hands around his coffee cup.
 
 "Hardware."
 
-"Nails, plowshares, axe heads, stove parts. Everything a settler needs that is not food. Mewing has the building and the inventory and a year of accounts. He needs capital and he needs men he can trust. He has approached me because he knows the family. He thinks four of us together — you, me, Solomon, and him — could make a real business of it."
+"Nails, plowshares, axe heads, stove parts. Everything a settler needs that is not food. We have the inventory and two years of accounts. We are going to put up a new building this spring, two stories. We need capital and we need men we can trust. Mewing thinks four of us together — you, me, Solomon, and him — could make a real business of it."
 
 "In Eureka."
 
-"In Eureka. McPherson County. There is a railroad. There are German families pouring in from every direction — Bessarabians, Hannoveraners, Württembergers, all of them needing tools. There is a church already. There is a school. It is a town, Father. A real town, the kind of town we have been trying to live next to for fourteen years and have never quite managed."
+"In Eureka. There is a railroad. There are German families pouring in from every direction — Bessarabians, Hannoveraners, Württembergers, all of them needing tools. There is a church already. There is a school. It is a town, Father. A real town, the kind of town you have been trying to live next to for fourteen years and have never quite managed."
 
 Gottlieb did not say anything for a moment. He looked into his coffee.
 
@@ -30,13 +30,13 @@ Gottlieb did not say anything for a moment. He looked into his coffee.
 
 "Yes."
 
-"I have been a farmer since I was eight years old. I know how to break ground and I know how to plant wheat and I know how to bargain for swine and I know how to read a contract for rented land. I do not know how to sell a box of nails to a man I have never met. I am fifty-eight years old and my hands are stiff in the mornings and my back hurts at night and I am tired in a way I do not remember being tired before. I have misgivings, David. I have very serious misgivings about whether your mother and I have the proper determination for this."
+"I have been a farmer since I was eight years old. I know how to break ground and I know how to plant wheat and I know how to bargain for swine and I know how to read a contract for rented land. I do not know how to sell a box of nails to a man I have never met. I am fifty-seven years old and my hands are stiff in the mornings and my back hurts at night and I am tired in a way I do not remember being tired before. I have misgivings, David. I have very serious misgivings about whether your mother and I have the proper determination for this."
 
 "I know."
 
 "You know."
 
-"I have been thinking about it for two years. I knew you would say exactly that. I am asking you anyway, because Hanna and I cannot do it alone, and because Solomon will come if you come, and because the four of us together can do something that none of us can do separately."
+"I have been thinking about it for two years. I knew you would say exactly that. I am asking you anyway, because Mewing and I cannot do it alone, and because Solomon will come if you come, and because the four of us together can do something that none of us can do separately."
 
 Gottlieb looked over at Solomon, who had come in from outside during the conversation and was standing by the stove with his hat in his hands. Solomon was twenty-six. He had spent the last three years on his own quarter section near the Knife and he had broken sixty acres and he had been quietly miserable for most of it.
 
@@ -46,7 +46,7 @@ Gottlieb looked over at Solomon, who had come in from outside during the convers
 
 "Do you want to leave Mercer County?"
 
-Solomon glanced at Klein, who was not in the room because Klein was at his own farm, and then he looked his father in the eye and said the thing he had been waiting to say.
+Solomon looked his father in the eye and said the thing he had been waiting to say.
 
 "At the first opportunity that comes along, I am going to leave. Klein is going to leave too. We have talked about it. The land is good but the country is empty in a way that even Bessarabians cannot live with, and the winters are killing us. If you go to Eureka, I will follow you. If you do not go, I will go anyway. I am sorry, Father, but that is the truth."
 
@@ -60,11 +60,11 @@ Gottlieb was quiet for a long moment.
 
 David looked at Hanna. Hanna had not said a word during the entire conversation, which was unusual enough that even Gottlieb had noticed.
 
-"My wife," David said, "told me in 1886 that the next house we lived in would be a house in a town."
+"My wife," David said, "told me in 1886 that the next house we lived in would be a house in a town. She waited four years."
 
 Hanna allowed herself a small dry smile.
 
-"It is a town, *Vater*," she said. "It has streets and a school and a doctor. I can walk to the doctor in less than ten minutes. I can send Albert to a school where he will learn to read English. I can buy flour at a store instead of grinding it from grain that we have threshed by hand. I am not asking you to do this for me. But I am telling you that David and I are going, and the question on the table is whether you and Mother are coming with us."
+"It is a town, *Vater*," she said. "It has streets and a school and a doctor. I can walk to the doctor in less than ten minutes. I can send Albert to a school where he will learn to read English. I can buy flour at a store instead of grinding it from grain that we have threshed by hand. I am not asking you to do this for me. But I am telling you that David and I are going back, and the question on the table is whether you and Mother are coming with us."
 
 Gottlieb looked at Louisa.
 

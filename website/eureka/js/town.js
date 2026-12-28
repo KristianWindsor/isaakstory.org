@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { Mesher, centroid, bounds, area, inside } from './kit.js';
 import { Builder, wallHeight } from './buildings.js';
+import { settle } from './continuity.js';
 import { works } from './works.js';
 import { Signs } from './signs.js';
 import { TownMaterial, depthMaterial, stateTexture } from './materials.js';
@@ -11,6 +12,7 @@ export class Town extends THREE.Group {
     super();
     const ground = (x, z) => terrain.height(x, z), n = survey.buildings.length, cells = new Map(), signs = new (trades.Signs || Signs)();
     for (const b of survey.buildings) b.year = survey.year;
+    settle(survey, town.continuity);
     this.survey = survey; this.year = survey.year; this.state = stateTexture(n);
     const mesher = (x, z) => { const k = Math.floor((x + 2000) / 700) * 100 + Math.floor((z + 2000) / 700); if (!cells.has(k)) cells.set(k, new Mesher(40000)); return cells.get(k); };
     const builder = new trades.Builder(null, survey, ground, signs, town.looks); builder.streets = town.streets.filter((s) => s.since <= survey.year).flatMap((s) => s.lines.map((line) => ({ line })));

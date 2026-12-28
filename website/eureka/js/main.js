@@ -16,6 +16,7 @@ import { Riding } from './riding.js';
 import { Album, addPhotographers, pickPhoto } from './photographs.js';
 import { Viewfinder, usualLens } from './viewfinder.js';
 import { Tour } from './tour.js';
+import { readAddress } from './address.js';
 
 async function load(name) {
   const r = await fetch('/eureka/data/' + name + '.json');
@@ -33,9 +34,10 @@ function hint(text, duration = 5000) {
 }
 
 async function start() {
-  const [index, townData, terrainData, looks, { places }, { sources }, { views }, { scenes }, stops] = await Promise.all(
-    ['surveys', 'town', 'terrain', 'looks', 'places', 'sources', 'views', 'scenes', 'tour'].map(load));
+  const [index, townData, terrainData, looks, continuity, { places }, { sources }, { views }, { scenes }, stops] = await Promise.all(
+    ['surveys', 'town', 'terrain', 'looks', 'continuity', 'places', 'sources', 'views', 'scenes', 'tour'].map(load));
   townData.looks = looks.buildings;
+  townData.continuity = continuity.buildings;
   townData.scenes = scenes.map(s => ({ ...s, years: views.find(v => v.id === s.view).years }));
   const canvas = $('view'), atlas = new Atlas($('atlas'));
   const camera = new THREE.PerspectiveCamera(45, 1, 1, 90000);
@@ -160,7 +162,7 @@ async function start() {
   async function visitLink() {
     const link = ++links;
     riding.leave();
-    const [asked, id, photo] = location.hash.slice(1).split('/'), year = asked === '2020' ? 2026 : asked; // the town of 2026 replaced that of 2020
+    const { year, id, photo } = readAddress(location.hash);
     const view = id === 'photo' && views.find(v => v.id === photo);
     if (view) {
       if (!shown) {
