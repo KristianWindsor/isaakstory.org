@@ -60,10 +60,11 @@ function handoff(journey, { from, to, text }) {
         h('p', {}, h('strong', {}, b.possible ? 'Possibly father to son. ' : `Next generation. `), text));
 }
 
-export function intro(journey, { start, explore }) {
+export function intro(journey, { start }) {
     return [
+        h('h2', {}, 'The journey'),
         h('p', { className: 'lede' }, 'Over almost two hundred years, one family of German farmers went from Prussia and Poland to the shore of the Black Sea, and from there to the American prairie.'),
-        h('div', { className: 'choices' }, h('button', { type: 'button', className: 'main', onclick: start }, 'Start the journey'), h('button', { type: 'button', onclick: explore }, 'Explore on your own')),
+        h('button', { type: 'button', className: 'main', onclick: start }, 'Start the journey'),
         h('ol', { className: 'line' }, journey.people.map(p => h('li', {}, face(p), h('span', {}, p.short)))),
         h('p', {}, 'The journey follows six generations in fourteen stops, from Andreas or Johann Michel Isaak to Allegra McBirney, who grew up above a store in Eureka, South Dakota.'),
         h('h3', {}, 'How to read the routes'),

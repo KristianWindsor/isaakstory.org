@@ -16,6 +16,9 @@ const jubileeForms = {
   zion: church, catholic: church, congregational: church, baptist: church, reformed: church,
 };
 
+/** Whether a building has a form of its own in some year, drawn to fit its place on the map. */
+export const dressed = (looks, b) => !!(looks[b.id]?.jubilee || looks[b.id]?.marketFront || looks[b.id]?.onPosts || b.tower || ['depot', 'bandstand', 'construction'].includes(b.kind) || ['main-310', 'market-130-131', 'g2-school-1'].includes(b.id));
+
 /** Returns true when the building was drawn here. */
 export function landmark(t, b, rnd) {
   const detail = t.looks[b.id]?.jubilee;
@@ -215,9 +218,9 @@ function elevator(t, b, rnd) {
     else if (Math.abs(w.n[0] * tx + w.n[1] * tz) < 0.3 && b.eaves > 14 && t.open(w, w.len / 2, 6)) sash(m, w, w.len / 2, eave - 1.5, 2.2, Math.min(3.2, ridge - eave - 2.6 + 2), { trim: look.trim, bars: 2, glass: 'dark' });
   }
   t.ridge = null;
-  const info = { b: { ...b, kind: 'elevator' }, look, face: [-0.963 * sgn, 0.27 * sgn], main, lv: { foot: lv.foot, floor: lv.floor - 1.1 }, rnd, top: eave };
+  const info = { b: { ...b, kind: 'elevator', form: 'elevator' }, look, face: [-0.963 * sgn, 0.27 * sgn], main, lv: { foot: lv.foot, floor: lv.floor - 1.1 }, rnd, top: eave };
   for (const p of b.parts) if (p !== main) {
-    if (p.porch) t.canopy(info.b, p, rnd, look, info);
+    if (p.porch) t.canopy(info.b, p, rnd, look);
     else if (t.looks[b.id]?.evenEaves?.includes(t.year)) { // one roof line with the main body
       t.shell(p.poly, lv.foot, lv.floor, eave, look);
       gable(m, f, bounds(f.poly(p.poly)), eave, along, low ? 0.5 : 0.62, style, { over: 0.9 });
@@ -331,7 +334,7 @@ function framing(t, b) {
 function lumberShed(t, b, rnd) {
   const m = t.m, face = t.facing(b);
   for (const p of b.parts) {
-    if (p.porch) { t.canopy({ ...b, kind: 'warehouse' }, p, rnd, t.look(b, p, rnd)); continue; }
+    if (p.porch) { t.canopy({ ...b, form: 'warehouse' }, p, rnd, t.look(b, p, rnd)); continue; }
     const look = t.look(b, p, rnd), f = new Frame(gridAngle(p.poly), ...p.poly[0]), rects = rectangles(f.poly(p.poly)), lv = t.level(p.poly, 0.4), h = p.height || ((p.storeys || 1) >= 2 ? 18 : 13), top = lv.floor + h, r = rects[0], u = r[2] - r[0], v = r[3] - r[1], along = u > v ? 'u' : 'v';
     if (!look.masonry && look.wall !== L.corrugated) { look.wall = L.batten; look.wallColor = rnd.pick([rgb(0x8a4a38), rgb(0x9a8a74), rgb(0xa89a84)]); look.trim = rgb(0xe2dac6); }
     // open side: whichever long side has the clearer yard, never the street front

@@ -14,6 +14,7 @@ The editable files are in [website/eureka/data](../website/eureka/data/). To cha
 - `places.json` links stories to buildings by year. `spot` locates an area or a site beyond coverage. `always` lists years to mark a place without a building, such as the market. `pins` can override the short label by year. Name the site on the pin. If the original building may be gone, label the lot and explain what survives in `years`. `today` says where to look now, and every place needs it. `certainty` describes the family’s connection to the site. Distinguish ownership from occupancy. Use `years` for dated details and `model` for specific assumptions.
 - Cite sources by key in `sources.json` with either a URL or a path from the repository root. Give photographs alt text, a caption and a credit. An optional `years` list limits when an image is shown. Check publication rights first.
 - `town.json` holds the street grid, alleys and park. `since` is the first survey using a segment in the model. `today` is an approximate modern alignment. `lake` is the shoreline on the 1935 plat. `pictured` lists trees, poles and lamps placed from photographs, with a height for each survey. `terrain.json` holds three nested grids from USGS 3DEP lidar (2022). Later earthworks are filled, and heights near matched photographs were adjusted by a few feet to agree with them. The model infers fields, wheel tracks, trees, traffic, weather and lighting.
+- `continuity.json` lists the buildings that stand on more than one survey. [A script writes it](#one-building-through-the-years).
 - `looks.json` specifies individual visual decisions, with reasons. `pitch` sets a roof’s slope. The renderer supplies period finishes and a small set of custom structures, including the store in [landmarks.js](../website/eureka/js/landmarks.js).
 
 For [buildings in the jubilee book](../research/dossiers/places/eureka-south-dakota.md#golden-jubilee-photographs), `jubilee.years` limits the model and its guide note to the matching surveys. The same ID can refer to different structures. Try the [wooden school](http://localhost:8000/eureka/#1898/school), then select 1913. The brick school uses the ID of an earlier wooden building next door.
@@ -73,9 +74,30 @@ Plan points are feet east and south of the centre of Main and Second. In 3D thes
 
 A `building` has a stable `id`, a descriptive `use`, a rendering `kind`, optional map `address` and `faces`, and a list of `parts`. Sanborn numbers can change. Matching IDs across surveys are working associations, without proof of continuity. The tracings simplify edges, align nearby walls and sometimes reuse a matching plan. Decimal coordinates support drawing and do not indicate survey precision.
 
-Each part has a polygon (`poly`) without a repeated endpoint. Keep projections and porches separate when the map distinguishes them. Use `storeys` for the large numeral, `height` for a printed dimension in feet, `height_from: [year, feet]` for a height borrowed from a comparable plan and `height_photo: [source, feet]` for one estimated from a photograph. The renderer estimates missing heights. Check `note` on elevators where the drawing departs from a printed height. `eaves` and `tower.top` are separate levels.
+Each part has a polygon (`poly`) without a repeated endpoint. Keep projections and porches separate when the map distinguishes them. `bay` marks a bay window, which gets a sash in each side and its own small roof. Use `storeys` for the large numeral, `height` for a printed dimension in feet, `height_from: [year, feet]` for a height borrowed from a comparable plan and `height_photo: [source, feet]` for one estimated from a photograph. The renderer estimates missing heights. Check `note` on elevators where the drawing departs from a printed height. `eaves` and `tower.top` are separate levels.
 
 The default wall and roof readings are frame and shingle. Other wall codes are `iron`, `brick`, `stone`, `concrete` and `tile`. Iron can mean cladding. Roof code `metal` retains the open circle’s slate-or-tin ambiguity in the guide. The model uses tin. `composition` represents a dot. Check the edition’s own key and distinguish an X across a stable from a small roof symbol.
+
+## One building through the years
+
+The maps leave paint, siding, roof shape, most windows and many heights open. The model invents them once for each building and keeps them from survey to survey. What a map does record still changes with the year: outlines, wings, porches, storeys, printed heights, walls and roof coverings.
+
+[match-buildings.mjs](../scripts/match-buildings.mjs) decides which plans are one building, from their outlines, walls, storeys and uses, and writes [continuity.json](../website/eureka/data/continuity.json). Run it after editing a survey file. `scripts/check.sh` fails if you forget.
+
+```sh
+deno run --no-config --no-lock --allow-read --allow-write --allow-env scripts/match-buildings.mjs
+```
+
+- **The survey files stay as traced.** The script only reads them. [continuity.js](../website/eureka/js/continuity.js) applies the matches when a town is built.
+- **Outlines.** Two sheets can draw one unchanged wall a few feet apart. Where the main part differs by 4 feet or less, the model draws one outline in every year, unless that would distort a wing or run into a neighbor. The building’s panel says so and gives the size on that year’s map, and the map view shows that year’s tracing. Larger differences stay.
+- **Roofs.** A roof that a map marks with shingles needs a slope, so it stays pitched under tin or tar paper. A house that still stands takes the shape and slope measured on [its roof of 2026](#the-2026-file).
+- **Heights.** A part without a printed height borrows one from another map if the storeys agree. If no map prints one, a house that closely fits its outline of 2026 takes the height measured there.
+- **Uses.** A building keeps the paint and height of its most common use. If a map shows a shop where others show a home or a barn, it gets a shopfront and a sign that year. A change from one kind of shop to another changes only the sign. Stables and garages get the doors they need.
+- **Fronts.** The door is on the side of that year’s address. A map without one borrows it from the others.
+- **2026.** A house that fits its 1921 outline has one paint in every year. A record or a street-level picture of today decides it where there is one, and otherwise it is imagined. Nothing shows the colors of 1921.
+- **Houses that look much as they did.** `stands` in [looks.json](../website/eureka/data/looks.json) gives the older years the windows, doors and chimney of a house in the street-level pictures. Numbers are feet east or south, height above the ground, width and height. It dresses 115 Main and the house at 306 First Avenue, and leaves out newer picture windows and siding. [seen.js](../website/eureka/js/modern/seen.js) draws them for 2026, so change both.
+
+A match says that the plans look like one building. It is no proof of it. A frame building replaced in brick is never matched.
 
 ## Compare with the original
 

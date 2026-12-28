@@ -1,7 +1,7 @@
 import * as THREE from '/eureka/vendor/three-0.188.0.min.js';
 import { clamp, ease, lonLat, along, mix, smooth, distance, vector } from './geo.js';
 import { Journey, CERTAINTY, FIRST, LAST, dateAt, daysBetween, dayName, yearOf } from './journey.js';
-import { View, restTilt } from './view.js';
+import { View, WHOLE, restTilt } from './view.js';
 import { Ground } from './ground.js';
 import { Tracks } from './tracks.js';
 import { Labels } from './labels.js';
@@ -11,7 +11,6 @@ import * as pages from './panel.js';
 const $ = id => document.getElementById(id);
 const json = path => fetch(path).then(r => { if (!r.ok) throw new Error(path + ' ' + r.status); return r.json(); });
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
-const WHOLE = { lon: -34, lat: 44, span: 12600, tilt: 0 };
 
 const [story, places, routes, names] = await Promise.all(['journey.json', 'places.geojson', 'routes.geojson', 'labels.geojson'].map(f => json('/globe/data/' + f))).catch(error => {
     $('page').replaceChildren(pages.h('p', {}, 'The journey couldn’t be loaded.'), pages.h('button', { type: 'button', className: 'main', onclick: () => location.reload() }, 'Try again'));
@@ -20,17 +19,20 @@ const [story, places, routes, names] = await Promise.all(['journey.json', 'place
 const journey = new Journey(story, places, routes);
 const { stops } = journey;
 
-// What the visitor is looking at: { mode: intro | journey | people | places | years, id }
-let at = { mode: 'intro' }, year = 1751, traveling = null, world = null, dirty = true;
+// The bare map has no panel. The journey starts with its introduction and remembers the last stop.
+let at = { mode: 'map' }, year = 1751, traveling = null, world = null, dirty = true;
 const redraw = () => { dirty = true; };
 
 // ---- The globe. The story works without it, if the browser has no WebGL.
 const canvas = $('globe'), stage = $('stage'), panel = $('panel');
+// The story can open while the larger map is still loading.
+stage.append($('loading'));
 let labels = null, view = null;
 const flat = error => {
     console.warn('The globe can’t be drawn.', error);
     document.body.classList.add('flat');
     $('flat').hidden = false;
+    if (panel.hidden) go({ mode: 'intro' }, { quiet: true });
 };
 try {
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
@@ -62,8 +64,14 @@ function layout() {
     if (!world) return;
     const w = stage.clientWidth, h = stage.clientHeight, ratio = Math.min(devicePixelRatio || 1, 2);
     if (!w || !h) return;
-    const box = stage.getBoundingClientRect(), p = panel.getBoundingClientRect(), beside = p.width < w * .8;
-    const free = beside ? { x: p.right - box.left, y: 0, width: w - (p.right - box.left), height: h } : { x: 0, y: 0, width: w, height: Math.max(120, p.top - box.top) };
+    const box = stage.getBoundingClientRect(), free = { x: 0, y: 0, width: w, height: h };
+    if (!panel.hidden) {
+        const p = panel.getBoundingClientRect();
+        if (p.width < w * .8) {
+            free.x = p.right - box.left;
+            free.width -= free.x;
+        } else free.height = p.top - box.top;
+    }
     if (world.w !== w || world.h !== h || world.ratio !== ratio) {
         world.renderer.setPixelRatio(ratio);
         world.renderer.setSize(w, h, false);
@@ -72,6 +80,10 @@ function layout() {
     view.resize(w, h, free, ratio);
     stage.style.setProperty('--free-left', free.x + 'px');
     stage.style.setProperty('--free-height', free.height + 'px');
+    labels.controls = [$('zoom'), $('key')].map(el => {
+        const r = el.getBoundingClientRect();
+        return [r.left - box.left, r.top - box.top, r.right - box.left, r.bottom - box.top];
+    });
     redraw();
 }
 
@@ -84,6 +96,9 @@ function frame(time) {
     const { renderer, scene, tracks, ground } = world, { span } = view.now;
     if (!ground) return;
     ground.update(view.camera, span, view.scale);
+    // At closer scales the map shows the borders of the selected year.
+    const hideYear = at.mode !== 'map' || span >= 8500;
+    if ($('map-year').hidden !== hideYear) $('map-year').hidden = hideYear;
     tracks.update(view, time, calm.matches);
     renderer.render(scene, view.camera);
     const stop = at.mode === 'journey' && stops[at.index], who = person();
@@ -199,28 +214,39 @@ function target() {
     if (at.mode === 'people' && at.id) return around([...journey.lifeOf(at.id).map(s => journey.place.get(s.place).at), ...journey.routesOf(at.id).flatMap(r => r.line)], 120);
     if (at.mode === 'places' && at.id) { const p = journey.place.get(at.id), span = Math.max(70, (p.area ?? 0) * 5); return { lon: p.at[0], lat: p.at[1], span, tilt: restTilt(span) }; }
     if (at.mode === 'years') { const homes = journey.during(year).filter(d => d.stay).map(d => journey.place.get(d.stay.place).at); return homes.length ? around(homes, 700) : null; }
-    return WHOLE;
+    // Opening a list or dismissing a panel leaves the camera where the visitor put it.
+    return null;
 }
 
 // ---- The panel
 const actions = {
-    start: () => go({ mode: 'journey', index: 0 }), explore: () => go({ mode: 'people' }),
+    start: () => go({ mode: 'journey', index: 0 }),
     onPerson: id => go({ mode: 'people', id }), onPlace: id => go({ mode: 'places', id }),
     open: f => enlarge(f), get replay() { return world?.ground ? replay : null; },
 };
 const replay = () => { traveling = { id: stops[at.index].id }; page(); travel(stops[at.index]); };
 const skip = () => { view.stop(); view.fly(viewOf(stops[at.index]), { instant: calm.matches }); };
-function page() {
-    const { mode, id, index } = at, focus = document.activeElement;
-    const content = mode === 'intro' ? pages.intro(journey, actions)
+function content({ mode, id, index }) {
+    return mode === 'intro' ? pages.intro(journey, actions)
         : mode === 'journey' ? traveling ? pages.under(journey, stops[index]) : pages.stop(journey, stops[index], actions)
         : mode === 'people' ? id ? pages.person(journey, journey.person.get(id), { ...actions, all: () => go({ mode }) }) : pages.people(journey, actions.onPerson)
         : mode === 'places' ? id ? pages.place(journey, journey.place.get(id), { ...actions, all: () => go({ mode }) }) : pages.places(journey, actions.onPlace)
         : pages.years(journey, year, actions);
-    $('page').replaceChildren(...content);
+}
+const tabs = document.querySelectorAll('nav button');
+function page() {
+    const { mode, index } = at, focus = document.activeElement;
+    const section = mode === 'intro' ? 'journey' : mode;
+    panel.hidden = mode === 'map';
+    if (!panel.hidden) {
+        // Keep the heading or back link and the close button in reach while reading.
+        const [heading, ...body] = content(at);
+        $('bar').replaceChildren(heading, $('dismiss'));
+        $('page').replaceChildren(...body);
+    }
     if (mode !== 'years') $('page').scrollTop = 0;
     document.body.className = [...document.body.classList].filter(c => ['ready', 'flat'].includes(c)).concat(mode, traveling ? 'under-way' : []).join(' ');
-    for (const m of ['journey', 'people', 'places', 'years']) $('to-' + m).ariaPressed = String(mode === m);
+    for (const button of tabs) button.ariaExpanded = String(button.id === 'to-' + section);
     $('steps').hidden = mode !== 'journey';
     if (mode === 'journey') {
         $('count').textContent = `${index + 1} of ${stops.length}`;
@@ -228,13 +254,13 @@ function page() {
         $('next').textContent = traveling ? 'Skip to the arrival' : stops[index].next;
     }
     // Announced to screen readers. The year slider speaks for itself.
-    const said = traveling || mode === 'years' ? '' : (mode === 'journey' ? `Stop ${index + 1}: ` : '') + ($('page').querySelector('h2')?.textContent ?? 'Overview');
+    const said = panel.hidden || traveling || mode === 'years' ? '' : (mode === 'journey' ? `Stop ${index + 1}: ` : '') + panel.querySelector('h2').textContent;
     if ($('said').textContent !== said) $('said').textContent = said;
     // If the button that was pressed is gone, the keyboard goes on from the new page
-    if (focus !== document.body && !focus?.getClientRects().length) $('page').focus({ preventScroll: true });
+    if (focus !== document.body && !focus?.getClientRects().length) (panel.hidden ? canvas : $('page')).focus({ preventScroll: true });
     layout();
 }
-let last = 0, settling = 0;
+let last = null, settling = 0;
 
 function go(next, { quiet = false } = {}) {
     const before = at;
@@ -242,19 +268,20 @@ function go(next, { quiet = false } = {}) {
     world?.tracks.travel(null);
     $('chip').hidden = true;
     document.querySelector('dialog')?.close();
-    at = next;
-    if (at.mode === 'journey') last = at.index;
-    if (at.mode === 'journey') year = stops[at.index].year;
+    at = next.mode === 'map' && document.body.classList.contains('flat') ? { mode: 'intro' } : next;
+    if (at.mode === 'intro') last = null;
+    if (at.mode === 'journey') { last = at.index; year = stops[at.index].year; }
     else if (at.mode === 'years') year = clamp(Math.round(at.id ?? year), FIRST + 1, LAST);
     else if (at.mode === 'places' && at.id) { const lived = journey.livedAt(at.id)[0]; year = lived ? lived.from : 1878; }
     else if (at.mode === 'people' && at.id) { const p = journey.person.get(at.id); year = clamp(p.years[0] + 30, FIRST, LAST); }
     const stop = at.mode === 'journey' && stops[at.index];
+    if (at.mode === 'map') $('map-year').textContent = year;
     // Play the trip when a visitor moves on to the next stop, not when they jump into the middle
     const trip = world?.ground && stop?.legs && !calm.matches && !quiet && before.mode === 'journey' && at.index === before.index + 1;
     if (trip) traveling = { id: stop.id };
     page();
     world?.ground?.year(year);
-    strip.mark(at.mode === 'intro' || at.mode === 'people' && !at.id || at.mode === 'places' && !at.id ? null : year, stop ? [stop.handoff?.from, stop.person].filter(Boolean) : at.mode === 'people' && at.id ? [at.id] : []);
+    strip.mark(year, stop ? [stop.handoff?.from, stop.person].filter(Boolean) : at.mode === 'people' && at.id ? [at.id] : []);
     clearTimeout(settling);
     if (!quiet) {
         // The browser's Back button returns to the last page, but not through every year of the slider.
@@ -266,8 +293,9 @@ function go(next, { quiet = false } = {}) {
     if (trip) { travel(stop); return; }
     world.tracks.show(strengths());
     const to = target();
-    if (to && !(at.mode === 'years' && before.mode === 'years')) view.fly(to, { instant: calm.matches });
-    else if (to) follow(to);
+    if (!to) view.stop();
+    else if (at.mode === 'years' && before.mode === 'years') follow(to);
+    else view.fly(to, { instant: calm.matches });
     redraw();
 }
 // While the year slider moves, the view changes only if someone has left it
@@ -280,30 +308,50 @@ function follow(to) {
 // ---- Addresses: #journey/mosel, #person/c152, #place/kulm, #year/1860
 function hash() {
     const { mode, id, index } = at;
+    if (mode === 'intro') return '#overview';
     return mode === 'journey' ? '#journey/' + stops[index].id : mode === 'people' ? id ? '#person/' + id : '#people' : mode === 'places' ? id ? '#place/' + id : '#places' : mode === 'years' ? '#year/' + year : '';
 }
 function follows() {
     const [kind, id] = location.hash.slice(1).split('/'), index = stops.findIndex(s => s.id === id);
+    if (kind === 'overview') return { mode: 'intro' };
     if (kind === 'journey') return { mode: 'journey', index: Math.max(0, index) };
     if (kind === 'people' || kind === 'person') return { mode: 'people', id: journey.person.has(id) ? id : undefined };
     if (kind === 'places' || kind === 'place') return { mode: 'places', id: journey.place.has(id) ? id : undefined };
     if (kind === 'year' || kind === 'years') return { mode: 'years', id: Number(id) || 1860 };
-    return { mode: 'intro' };
+    return { mode: 'map' };
 }
 
 // ---- Controls
 const strip = new Strip($('strip'), journey, y => go({ mode: 'years', id: y }));
-$('to-journey').onclick = () => { if (at.mode !== 'journey') go({ mode: 'journey', index: last }); };
-$('to-people').onclick = () => go({ mode: 'people' });
-$('to-places').onclick = () => go({ mode: 'places' });
-$('to-years').onclick = () => go({ mode: 'years', id: year });
-$('next').onclick = () => { if (traveling) skip(); else go(at.index + 1 < stops.length ? { mode: 'journey', index: at.index + 1 } : { mode: 'people', id: undefined }); };
+const dismiss = () => go({ mode: 'map' });
+const reset = () => view?.fly(WHOLE, { instant: calm.matches });
+for (const button of tabs) {
+    button.onclick = event => {
+        if (button.ariaExpanded === 'true' && !document.body.classList.contains('flat')) return dismiss();
+        const mode = button.id.slice(3);
+        if (mode === 'journey') go(last == null ? { mode: 'intro' } : { mode, index: last });
+        else go({ mode });
+        if (!event.detail) $('page').focus({ preventScroll: true });
+    };
+}
+$('dismiss').onclick = dismiss;
+$('reset').onclick = reset;
+addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !panel.hidden && !document.querySelector('dialog[open]') && !document.body.classList.contains('flat')) dismiss();
+});
+$('next').onclick = () => {
+    if (traveling) skip();
+    else if (at.index + 1 < stops.length) go({ mode: 'journey', index: at.index + 1 });
+    else { last = null; dismiss(); reset(); }
+};
 $('back').onclick = () => go(at.index ? { mode: 'journey', index: at.index - 1 } : { mode: 'intro' });
 $('closer').onclick = () => view?.step(1 / 1.9);
 $('farther').onclick = () => view?.step(1.9);
 addEventListener('popstate', () => go(follows(), { quiet: true }));
 addEventListener('resize', layout);
-new ResizeObserver(layout).observe(panel);
+const resize = new ResizeObserver(layout);
+resize.observe(panel);
+resize.observe(stage);
 
 function enlarge(f) {
     const box = pages.h('dialog', { className: 'photo', ariaLabel: f.alt }, pages.h('button', { type: 'button', className: 'close', ariaLabel: 'Close', onclick: () => box.close() }, '×'),
@@ -317,8 +365,11 @@ function enlarge(f) {
 go(follows(), { quiet: true });
 // The list of articles brings more links. If it is late, it doesn't disturb someone who is already reading.
 pages.published.then(() => { if (!traveling && !$('page').scrollTop && !$('page').querySelector('details[open]')) page(); });
-if (view && at.mode !== 'intro') view.set({ ...target(), span: Math.min(target().span * 2.2, 14000) });
-if (view && at.mode !== 'intro') view.fly(target(), { instant: calm.matches });
+const initial = target();
+if (view && initial) {
+    view.set({ ...initial, span: Math.min(initial.span * 2.2, 14000) });
+    view.fly(initial, { instant: calm.matches });
+}
 requestAnimationFrame(frame);
 
 // For tests in the browser. `test` holds the vehicle still at a point of a route.
