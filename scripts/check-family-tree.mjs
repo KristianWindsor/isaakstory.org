@@ -135,7 +135,8 @@ for (const p of tree.people) {
     const siblings=id=>household(get(id)).siblings;
     const names=id=>siblings(id).map(s=>s.person.name);
     for (const name of ['Jacob','Daniel','Solomon','Emanuel','Simon']) assert.ok(names('c207').includes(name+' Isaak'),name+' is David’s brother');
-    assert.ok(siblings('c207').find(s=>s.person.id==='son').possible,'Keep the unnamed son and his question mark');
+    assert.equal(siblings('c207').find(s=>s.person.id==='son').possible,false,'The obituary counts both sons who died in Russia');
+    assert.equal(siblings('c152').find(s=>s.person.id==='c146').possible,true,'Friederich’s parents remain uncertain');
     // Karl and Gottlieb each had a Daniel. They must never trade places.
     assert.ok(siblings('c152').some(s=>s.person.id==='c131') && siblings('c207').some(s=>s.person.id==='c162'));
     assert.ok(![...siblings('c152')].some(s=>s.person.id==='c162') && !siblings('c207').some(s=>s.person.id==='c131'));

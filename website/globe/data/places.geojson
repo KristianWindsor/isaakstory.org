@@ -10,7 +10,7 @@
         "area": 90,
         "today": "Germany",
         "region": "Prussia and Poland",
-        "text": "Family histories say that Karl’s father came from Brandenburg. A death entry at Kulm probably names Berlin as the birthplace of Andreas Isaak.",
+        "text": "Family histories say that Karl’s father came from Brandenburg. The birthplace in Andreas Isaak’s death entry at Kulm appears to read Berlin.",
         "located": "Berlin, the center of the province. No village is known."
       },
       "geometry": {"type": "Point", "coordinates": [13.405, 52.52]}
@@ -189,8 +189,8 @@
         "today": "North of Eureka, South Dakota",
         "region": "The Dakotas",
         "article": "david-isaak-1860",
-        "text": "As Eureka’s town history tells it, David and Hanna spent the winter of 1886–87 here with Hanna’s parents. Albert was born in the county in June 1887, probably on this farm.",
-        "located": "Probably the SE¼ of section 2, T127N R73W, patented to a Henry Hetzler in 1889. The town history says five miles north of Eureka."
+        "text": "Eureka’s town history places David and Hanna with her parents north of town over the winter of 1886–87. Their son Albert was born in McPherson County on June 13, 1887.",
+        "located": "The marker shows the SE¼ of section 2, T127N R73W. Henry Hetzler’s 1889 patent fits the town history’s description of a farm five miles north of Eureka."
       },
       "geometry": {"type": "Point", "coordinates": [-99.6196, 45.8433]}
     },
