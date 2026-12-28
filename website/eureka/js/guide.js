@@ -198,7 +198,9 @@ export class Guide {
           const when = Object.keys(place.buildings || {}).filter(y => y < 2026).join(', ');
           const site = this.measured && place.today ? titleCase(place.today) : place.where;
           const detail = present ? (building?.address || site) : 'See ' + (when || place.always.join(', '));
-          add(t, t.pin, (place.certainty ? titleCase(place.certainty) + ' · ' : '') + detail);
+          const connection = place.certainty && place.certainty !== 'documented'
+            ? titleCase(place.certainty) + ' family connection · ' : '';
+          add(t, t.pin, connection + detail);
         }
       }
       if (terms.length) {
@@ -371,7 +373,7 @@ export class Guide {
       p('The map view joins the original sheets and insets facing north. Small gaps and offsets remain. Sheet 1 of 1921 includes June 1939 corrections pasted on in 1946.'),
       section('What the records tell us'),
       p('Sanborn surveyors recorded fire risks. Their maps give outlines, storeys, materials and some heights. A circle on a roof can mean slate or tin. County plats set the street grid. Main Street is 100 feet wide, Second Street 66.'),
-      p('Dark labels mark family connections. Deeds can establish ownership. Identifying a home also takes census and family evidence. A question mark means the connection is uncertain.'),
+      p('Dark labels mark places connected with the Isaaks. Open a place to see the family connection and what stood there in the selected year.'),
       p('The town of 2026 was measured from the air. A federal laser survey of April 2022 gives the outlines, heights and roof shapes of the buildings, the trees and the ground. An aerial photograph taken on July 14, 2025 gives the pavement, its painted lines and most of the colors. Satellite pictures and the city council’s minutes show what changed up to December 2026. Business names come from the city’s website and other records.'),
       note('To share a place or building, open its panel and copy the address from your browser. The link includes the survey year.'),
       p('The older years use modern, smoothed terrain from USGS elevation data via Terrain Tiles. Their crop patterns, trees, weather, people and traffic are imagined. Most of their paint, windows and roof shapes are estimates. In 2026 the people, the cars and most walls, paint, doors, windows and signs are imagined.'));

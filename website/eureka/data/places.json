@@ -1,8 +1,8 @@
 {
-  "about": "Stories attached to places on the maps. 'buildings' names the building record in each survey; 'spot' (feet east and south of Main and Second) locates the site in years without one. The where field gives a historical locator. Sanborn numbers can change between surveys. 'certainty' is documented, probable or possible, and says how sure we are that the family connection belongs to this spot. The order is the order of the list and of the Next button.",
+  "about": "Stories attached to places on the maps. 'buildings' names the building record in each survey; 'spot' (feet east and south of Main and Second) locates the site in years without one. The where field gives a historical locator. Sanborn numbers can change between surveys. 'certainty' describes the family connection to the site. Each pin names the place shown in that year. The order is the order of the list and of the Next button.",
   "places": [
     {
-      "id": "store", "kind": "family", "pin": "Isaak store", "pins": { "2026": "Old Isaak store?" }, "title": "The Mewing & Isaak store", "spot": [-47, -86], "certainty": "documented",
+      "id": "store", "kind": "family", "pin": "Isaak store", "pins": { "2026": "Isaak store site" }, "title": "The Mewing & Isaak store", "spot": [-47, -86], "certainty": "documented",
       "where": "Main Street, at Second", "today": "northwest corner of G Avenue and 8th Street",
       "buildings": { "1893": "main-310", "1898": "main-310", "1904": "main-310", "1913": "main-310", "1921": "main-310", "2026": "main-310" },
       "story": [
@@ -15,7 +15,7 @@
         "1904": "Hardware, with the implement platform next door. That December David advertised stock medicines and feed in his own name.",
         "1913": "Now a general store with a second, one-storey shop on the west side and a warehouse at the alley. A 1909 sale advertisement offered flannel, towels, trousers, overshoes, steel shovels and stovepipe.",
         "1921": "Marked “Variety” on the map. David had died in December 1917. The map draws an iron canopy over the sidewalk and a separate building for a car at the back.",
-        "2026": "The corner building at 802 G Avenue has the outline of the store on the 1921 and 1939 maps and the height printed in 1898 and 1904. The 1939 map prints 20 feet, which doesn’t fit. It looks like the same building. In pictures from the street, a stair is closed in along the east wall, where the 1893 map has an open one. They can’t show how much of the original remains. The city’s website lists a realty company here."
+        "2026": "The corner building at 802 G Avenue has the outline of the store on the 1921 and 1939 maps and the height printed in 1898 and 1904. The 1939 map gives a different height of 20 feet. An enclosed stair runs along the east wall where the 1893 map shows an open one. How much of the original store survives is unclear. The city’s website lists a realty company here."
       },
       "model": "The early photo supplies the name panel, window pairs and stair. A later view shows the same corner with a plain cornice and a wide awning. We use that appearance in 1921. The transition date, paint colors and purpose of the roof poles are uncertain. The stair is inferred between the 1893 and 1913 drawings. Through 1904 the people and wagon out front follow the early photo.",
       "photos": [
@@ -39,17 +39,17 @@
         "1898": "One storey, about 28 by 35 feet, with a shingle roof.",
         "1913": "There is a one-and-a-half-storey auto house on the lot, facing Third.",
         "1921": "David had died in December 1917. Hannah received his father’s share of the store while a widow.",
-        "2026": "A house stands on David’s lot. The 1921 outline fits loosely. It could be the same house, altered, or a later one. The porch, the woman in the rocking chair and her twelve cats are imagined."
+        "2026": "The house on David’s lot extends beyond the 1921 outline. We don’t know how much of the old house survives. The porch, the woman in the rocking chair and her twelve cats are imagined."
       },
       "sources": ["deeds", "census-1900-david", "herreid", "david-sketch", "dossier"]
     },
     {
-      "id": "gottlieb", "kind": "family", "pin": "Gottlieb & Louise Isaak", "pins": { "2026": "Gottlieb & Louise’s lot?" }, "title": "Gottlieb and Louise Isaak’s house", "spot": [-480, 438], "always": [2026], "certainty": "probable",
+      "id": "gottlieb", "kind": "family", "pin": "Gottlieb & Louise Isaak", "pins": { "2026": "Gottlieb & Louise’s lot" }, "title": "Gottlieb and Louise Isaak’s house", "spot": [-480, 438], "always": [2026], "certainty": "documented",
       "where": "408 Pfeffer Street", "today": "south side of the line of H Avenue, just west of 9th Street",
       "buildings": { "1898": "pfeffer-408", "1904": "pfeffer-408", "1913": "pfeffer-408", "1921": "pfeffer-408" },
       "story": [
-        "A replacement deed names [David’s](/family-tree/#person/c207) father Gottlieb as the buyer of this lot in 1892. In 1900 the census found him and [Louise](/family-tree/#person/c152s) on Pfeffer Street in a house they owned free of debt. This is probably that house.",
-        "Louise died on 1 May 1905. That September Gottlieb sold the lot to Jacob Stegmeier for $870. The couple had owned a second, smaller house in town too. Nobody has worked out where it stood."
+        "[David’s](/family-tree/#person/c207) father Gottlieb bought this lot in 1892. The 1898 fire map shows his house at 408 Pfeffer, just west of the church. In 1900 the census taker recorded Gottlieb and [Louise](/family-tree/#person/c152s) on Pfeffer Street in a home they owned free of debt.",
+        "Louise died on 1 May 1905. That September Gottlieb sold the lot to Jacob Stegmeier for $870. The couple also owned a smaller house in town. Its location is unknown."
       ],
       "years": {
         "1893": "On Pfeffer Street the map ends at Third, just short of Gottlieb’s lot.",
@@ -59,7 +59,7 @@
         "1921": "The map still shows a dwelling here. Gottlieb had died at Tripp in January.",
         "2026": "The school covers most of the lot. The house stood about where a patch of lawn now fills an angle of the building, beside the drop-off loop."
       },
-      "sources": ["deeds", "census-1900-gottlieb", "memoir", "louise-obituary", "gottlieb-obituary", "wedding", "dossier"]
+      "sources": ["deeds", "plats", "map-1898", "census-1900-gottlieb", "memoir", "louise-obituary", "gottlieb-obituary", "wedding", "dossier"]
     },
     {
       "id": "zion", "kind": "family", "pin": "German Lutheran church", "title": "The church of the golden wedding", "pins": { "1921": "Zion Lutheran Church", "2026": "Zion Lutheran Church" }, "spot": [-672, 90], "certainty": "documented",
@@ -97,7 +97,7 @@
       "sources": ["wedding", "photo-market", "photo-band", "gallery", "photo-notes", "dossier"]
     },
     {
-      "id": "elevator", "kind": "family", "pin": "Solomon Isaak elevator", "pins": { "2026": "Solomon’s elevator?" }, "title": "Solomon Isaak’s grain elevator", "spot": [499, -310], "certainty": "documented",
+      "id": "elevator", "kind": "family", "pin": "Solomon Isaak elevator", "pins": { "2026": "Solomon’s elevator site" }, "title": "Solomon Isaak’s grain elevator", "spot": [499, -310], "certainty": "documented",
       "where": "beside the railway, north of Main Street", "today": "south side of F Avenue, just east of 7th Street",
       "buildings": { "1913": "f4-elevator-1", "1921": "f4-elevator-1", "2026": "f4-elevator-1" },
       "story": [
@@ -109,35 +109,35 @@
         "1904": "An older elevator stands here, run by the Eureka Flour, Feed & Grain Co.",
         "1913": "A gasoline engine lifted the grain. The building rises 66 feet above the ground.",
         "1921": "The elevator now runs on electricity. In 1937 Life magazine published pictures of Solomon and Maria at home and of the row of elevators by the track.",
-        "2026": "An elevator with the slant, crib and cupola of the 1921 and 1939 maps stands on the spot and appears to be the same one. The 1939 map gives its year as 1916, so it may have replaced the elevator of 1910. A visit or a photograph from the street could settle it."
+        "2026": "The elevator here matches the angle, crib and cupola on the 1921 and 1939 maps. The 1939 map dates it to 1916, so it may have replaced Solomon’s original elevator."
       },
       "sources": ["map-1913", "solomon-sketch", "life-1937", "dossier"]
     },
     {
-      "id": "feed", "kind": "family", "pin": "Flour & feed store", "pins": { "1921": "Farm implements", "2026": "Old feed store?" }, "title": "Flour and feed on Market Street", "spot": [430, 123], "certainty": "possible",
+      "id": "feed", "kind": "family", "pin": "Flour & feed store", "pins": { "1921": "Farm implements", "2026": "Feed store site" }, "title": "Flour and feed on Market Street", "spot": [430, 123], "certainty": "possible",
       "where": "Market Street, south of Main", "today": "east side of 7th Street, south of G Avenue",
       "buildings": { "1893": "market-203", "1898": "market-203", "1904": "market-203-204", "1913": "market-203-204", "1921": "market-203-204", "2026": "market-203-204" },
       "story": [
         "[Solomon Isaak](/family-tree/#person/c220) dealt in flour and feed with the Keim brothers. A county index ties the partners to these lots in December 1902, and by 1904 a new iron-clad flour and feed store stood on them.",
-        "It may be theirs. But a county history of 1904 puts their store on Main Street and gives it different measurements, so the question is open."
+        "A county history from 1904 puts their store on Main Street and gives different dimensions. It’s unclear which shop they ran."
       ],
       "years": {
         "1893": "The shop here sold flour, feed and farm implements. The partnership evidence comes later.",
         "1898": "The survey shows a flour and feed shop at 203 and a feed wareroom behind the office at 204. The county index entry comes four years later.",
         "1921": "This frontage is now marked for farm implements.",
-        "2026": "705 7th Street has the outline of the two-storey building mapped in 1921 and is probably the same one."
+        "2026": "The building at 705 7th Street still matches the outline of the two-storey shop on the 1921 map."
       },
       "sources": ["deeds", "robinson", "solomon-sketch", "dossier"]
     },
     {
-      "id": "solomon", "kind": "family", "pin": "Solomon & Maria Isaak?", "title": "Perhaps Solomon and Maria Isaak’s house", "spot": [-306, -706], "certainty": "possible",
+      "id": "solomon", "kind": "family", "pin": "Solomon & Maria’s lot", "title": "Solomon and Maria Isaak’s house", "spot": [-306, -706], "certainty": "documented",
       "where": "First Avenue, at Third", "today": "southeast corner of E Avenue and 9th Street",
       "buildings": { "1893": "third-103-b", "1898": "third-103", "1904": "third-103", "1913": "third-103", "1921": "third-103", "2026": "third-103" },
       "story": [
-        "In 1900 [Solomon](/family-tree/#person/c220) and [Maria Isaak](/family-tree/#person/c220s) lived on First Avenue. A county index connects Solomon with this corner lot in 1905, and the maps show a dwelling there. The index does not say whether he bought or sold the lot. We don’t yet know that it was already their home then."
+        "By 1937 [Solomon](/family-tree/#person/c220) and [Maria Isaak](/family-tree/#person/c220s) lived on this corner, once set aside for a water tower. The 1900 census places them on First Avenue and the 1905 deed index names Solomon for this lot. Their move-in date is unknown."
       ],
-      "years": { "2026": "The house on this lot fits the 1921 outline closely and is still two storeys high. The jubilee book puts Solomon’s home on the lot in 1937." },
-      "sources": ["census-1900-solomon", "deeds", "dossier"]
+      "years": { "2026": "The house on this lot fits the 1921 outline closely and is still two storeys high." },
+      "sources": ["jubilee-book", "census-1900-solomon", "deeds", "dossier"]
     },
     {
       "id": "klein", "kind": "family", "pin": "John Klein’s lot", "title": "John Klein’s lot", "spot": [-584, 688], "certainty": "possible",
@@ -241,11 +241,11 @@
       "sources": ["map-1893", "map-1913", "map-1921", "miller-1900"]
     },
     {
-      "id": "light", "kind": "town", "pin": "Electric light plant", "pins": { "2026": "Old power house?" }, "title": "Electric light", "spot": [298, 1313],
+      "id": "light", "kind": "town", "pin": "Electric light plant", "pins": { "2026": "Power house site" }, "title": "Electric light", "spot": [298, 1313],
       "where": "Market Street in 1913, Main Street East in 1921", "today": "north side of G Avenue, east of 6th Street (the plant of 1913 was on 7th Street, north of K Avenue)",
       "buildings": { "1913": "market-16", "1921": "main-e-401", "2026": "main-e-401" },
       "story": ["By December 1913 the old creamery site at the south end of Market held an electric light plant with two gas-engine generators. The map notes that men were on duty at all hours. The streets still had no public lights."],
-      "years": { "1921": "The Eureka Light & Power Co. now makes the town’s electricity on Main Street, east of the tracks.", "2026": "A building with the outline of the 1921 power house stands on the spot, next to the substation. It could be the same one." },
+      "years": { "1921": "The Eureka Light & Power Co. now makes the town’s electricity on Main Street, east of the tracks.", "2026": "The building beside the substation matches the outline of the 1921 power house." },
       "sources": ["map-1913", "map-1921"]
     },
     {

@@ -29,9 +29,6 @@ export class Markers {
       const { place, spot } = t;
       const el = button(t.pin, () => this.guide.select(t, true), 'pin ' + place.kind);
       el.dataset.place = place.id;
-      // the pins written for 2026 say for themselves what is uncertain
-      const settled = this.guide.measured && place.pins?.[year];
-      if (place.certainty && place.certainty !== 'documented' && !settled && !t.pin.endsWith('?')) el.textContent += '?';
       if (selection === t) el.classList.add('selected');
       root.append(el);
       this.pins.push({ el, spot, target: t });
