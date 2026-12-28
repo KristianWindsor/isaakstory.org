@@ -1,7 +1,7 @@
 import * as THREE from '/eureka/vendor/three-0.188.0.min.js';
 import { clamp, ease, lonLat, along, mix, smooth, distance, vector } from './geo.js';
 import { Journey, CERTAINTY, MODES, FIRST, LAST, dateAt, daysBetween, dayName, yearOf } from './journey.js';
-import { View, WHOLE, restTilt } from './view.js';
+import { View, WHOLE, CLOSEST, WIDEST, restTilt } from './view.js';
 import { Ground } from './ground.js';
 import { Tracks } from './tracks.js';
 import { Labels } from './labels.js';
@@ -246,6 +246,7 @@ function around(points, least = 60) {
     return { lon: c[0], lat: c[1] + (wide > 4000 ? 6 : 0), span, tilt: restTilt(span) };
 }
 function target() {
+    if (at.mode === 'map' && at.view) return at.view;
     if (at.mode === 'journey') return viewOf(stops[at.index]);
     if (at.mode === 'people' && at.id) return around([...journey.lifeOf(at.id).map(s => journey.place.get(s.place).at), ...journey.routesOf(at.id).flatMap(r => r.line)], 120);
     if (at.mode === 'places' && at.id) { const p = journey.place.get(at.id), span = Math.max(70, (p.area ?? 0) * 5); return { lon: p.at[0], lat: p.at[1], span, tilt: restTilt(span) }; }
@@ -340,14 +341,20 @@ function follow(to) {
     if (!seen) view.fly(to, { instant: calm.matches });
 }
 
-// ---- Addresses: #journey/mosel, #person/c152, #place/kulm, #year/1860
+// ---- Addresses: #journey/mosel, #person/c152, #place/kulm, #year/1860, #view/41.73/41.7/92
 function hash() {
     const { mode, id, index } = at;
+    if (mode === 'map' && at.view) return '#view/' + [at.view.lon, at.view.lat, at.view.span].join('/');
     if (mode === 'intro') return '#overview';
     return mode === 'journey' ? '#journey/' + stops[index].id : mode === 'people' ? id ? '#person/' + id : '#people' : mode === 'places' ? id ? '#place/' + id : '#places' : mode === 'years' ? '#year/' + year : '';
 }
 function follows() {
-    const [kind, id] = location.hash.slice(1).split('/'), index = stops.findIndex(s => s.id === id);
+    const [kind, id, ...args] = location.hash.slice(1).split('/'), index = stops.findIndex(s => s.id === id);
+    if (kind === 'view' && id && args.length === 2 && args.every(Boolean)) {
+        const [lon, lat, span] = [id, ...args].map(Number);
+        if (Math.abs(lon) <= 180 && lat >= -78 && lat <= 82 && span >= CLOSEST && span <= WIDEST)
+            return { mode: 'map', view: { lon, lat, span, tilt: restTilt(span) } };
+    }
     if (kind === 'overview') return { mode: 'intro' };
     if (kind === 'journey') return { mode: 'journey', index: Math.max(0, index) };
     if (kind === 'people' || kind === 'person') return { mode: 'people', id: journey.person.has(id) ? id : undefined };
@@ -359,7 +366,10 @@ function follows() {
 // ---- Controls
 const strip = new Strip($('strip'), journey, y => go({ mode: 'years', id: y }));
 const dismiss = () => go({ mode: 'map' });
-const reset = () => view?.fly(WHOLE, { instant: calm.matches });
+const reset = () => {
+    if (at.view) dismiss();
+    view?.fly(WHOLE, { instant: calm.matches });
+};
 for (const button of tabs) {
     button.onclick = event => {
         if (button.ariaExpanded === 'true' && !document.body.classList.contains('flat')) return dismiss();

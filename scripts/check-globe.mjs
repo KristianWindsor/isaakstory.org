@@ -283,12 +283,39 @@ for (const { name, width, height } of relief) {
     // The builder writes grayscale lossy WebP with a single VP8 frame.
     check(file.toString('ascii', 8, 16) === 'WEBPVP8 ' && file.readUInt16LE(26) === width && file.readUInt16LE(28) === height, name + ': incorrect relief dimensions');
 }
+// Check the far shores, state corners and joins where a faded sheet could
+// leave the coarse background visible even inside the nominal bounds.
+const coasts = {
+    california: [[-124.21, 42], [-120, 42], [-122.48, 37.81], [-119.58, 37.74], [-120, 39],
+        [-118.4, 34.05], [-120.38, 34.03], [-117.13, 32.54], [-114.63, 32.73], [-114.14, 34.3]],
+    'black-sea': [[27.47, 42.49], [29.06, 41.12], [32.4, 41.75], [35.13, 42], [36.31, 41.31],
+        [39.73, 41], [41.73, 41.7], [39.72, 43.59], [38.31, 46.73], [34.17, 44.55], [30.73, 46.47]],
+};
+function fineReliefAt(view, [lon, lat]) {
+    return select(relief, view).some(({ item, alpha }) => {
+        const [w, s, e, n] = item.bounds, dx = (e - w) * .1, dy = (n - s) * .1;
+        const meters = item.resolution * 111195 * Math.cos(lat * Math.PI / 180);
+        return alpha > .9 && meters < 100 && inside([w + dx, s + dy, e - dx, n - dy], [lon, lat]);
+    });
+}
+for (const [region, points] of Object.entries(coasts)) for (const [lon, lat] of points) {
+    const view = { lon, lat, span: 75 };
+    check(fineReliefAt(view, [lon, lat]), region + ': soft terrain near ' + [lon, lat]);
+    check(select(water, view).some(({ item, alpha }) => alpha > .9 && inside(item.bounds, [lon, lat])), region + ': no waterways near ' + [lon, lat]);
+}
+check(fineReliefAt({ lon: -121.4, lat: 36.24, span: 100 }, [-121.85, 36.6]), 'soft seam near Monterey');
+check(fineReliefAt({ lon: 40.14, lat: 44.16, span: 100 }, [39.64, 43.8]), 'soft seam near Sochi');
+for (const [lon, lat] of [[-122, 47], [-112, 33], [-91, 34], [-81, 28], [-3, 40], [14, 42], [38, 41], [47, 43]]) {
+    check(select(relief, { lon, lat, span: 1400 }).some(({ item, alpha }) => alpha > .8 && inside(item.bounds, [lon, lat])), 'missing regional relief near ' + [lon, lat]);
+}
 // Check polygon coverage where omitting a river area, lake or estuary
 // from the source query would leave just a centerline at close range.
 const crossings = {
     budjak: [[30.383, 46.22]],
     hudson: [[-73.894, 41.12], [-74.018, 40.74]],
     knife: [[-100.822, 46.811]],
+    california: [[-122.3, 37.77], [-120.02, 39.08], [-117.25, 32.65]],
+    'black-sea': [[29.065, 41.116], [35.14, 42.12], [41.5, 41.7], [36.72, 46.02]],
 };
 function wet({ water, unit }, [lon, lat]) {
     const x = lon * unit, y = lat * unit;
@@ -306,8 +333,12 @@ function wet({ water, unit }, [lon, lat]) {
         return odd;
     });
 }
-for (const { name, bounds, osm } of water) {
+for (const { name, bounds, osm, regional } of water) {
     const local = data('water-' + name + '.json');
+    if (regional) {
+        const sea = readFileSync(at('website/globe/data/sea-' + name + '.webp'));
+        check(sea.toString('ascii', 8, 16) === 'WEBPVP8L', name + ': missing shore distances');
+    }
     for (const point of crossings[name] ?? []) check(wet(local, point), name + ': missing open water at ' + point);
     check(local.credits.some(c => c.includes('OpenStreetMap')) === osm, name + ': check credit');
     check(local.water.length && local.banks.length && local.rivers.length === 3 && local.rivers.some(group => group.length), name + ': incomplete water layer');
@@ -333,6 +364,7 @@ for (const f of labels.features) if (f.properties.region) {
 for (const { id, view: [lon, lat, span] } of stops) {
     const layers = select(relief, { lon, lat, span });
     check(layers.some(({ item, alpha }) => inside(item.bounds, [lon, lat]) && alpha > .5), id + ': no relief');
+    if (id === 'kulm') check(layers.some(({ item }) => item.name === 'kulm'), 'regional maps crowd out the Kulm sheet');
 }
 
 // ---- The background

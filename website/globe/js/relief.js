@@ -2,7 +2,8 @@
 // Select by the ground covered by the view, independent of the screen resolution.
 import { smooth } from './geo.js';
 
-export const SLOTS = 4;
+// Four adjoining close sheets can meet over a regional and continental sheet.
+export const SLOTS = 6;
 const mercator = lat => Math.asinh(Math.tan(lat * Math.PI / 180)) * 180 / Math.PI;
 
 export function sheet(entry) {
@@ -11,22 +12,62 @@ export function sheet(entry) {
     return { ...entry, box, resolution: (e - w) / width };
 }
 
-/** At most four sheets, coarsest first. A small sheet enters the mix only
- * when it would fill a significant part of the map. */
+// Near a join, several broad maps may cover the center while the next
+// mountain range needs a different close sheet. Sample farther north to
+// allow for the camera tilt. Each pick should add detail somewhere in view.
+const samples = [-.48, -.24, 0, .36, .8].flatMap(y => [-.65, -.34, 0, .34, .65].map(x => [x, y]));
+function acrossView(candidates, lon, lat, span) {
+    const best = new Float64Array(samples.length), chosen = [];
+    const maps = candidates.map(({ item, alpha }) => {
+        const [w, s, e, n] = item.box;
+        const pixelsPerDegree = 1 / item.resolution;
+        return samples.map(([dx, dy]) => {
+            const x = (lon + span * dx - w) / (e - w), y = (lat + span * dy - s) / (n - s);
+            const fade = smooth(0, .13, Math.min(x, 1 - x, y, 1 - y));
+            return alpha * fade * pixelsPerDegree * (dx || dy ? 1 : 4);
+        });
+    });
+    while (chosen.length < SLOTS) {
+        let pick = 0, most = -1;
+        for (let i = 0; i < maps.length; i++) {
+            let gain = 0;
+            for (let j = 0; j < best.length; j++) gain += Math.max(0, maps[i][j] - best[j]);
+            if (gain > most) { most = gain; pick = i; }
+        }
+        chosen.push(candidates.splice(pick, 1)[0]);
+        const added = maps.splice(pick, 1)[0];
+        for (let j = 0; j < best.length; j++) best[j] = Math.max(best[j], added[j]);
+    }
+    return chosen;
+}
+
+/** Coarsest first. Ignore a sheet if a finer one covers even the tilted
+ * edges of the view. Distance is negative inside the sheet. */
 export function select(sheets, { lon, lat, span }) {
-    if (span >= 1900 || Math.abs(lat) >= 70) return [];
+    if (span >= 3000 || Math.abs(lat) >= 70) return [];
     const y = mercator(lat), km = 111.195 * Math.cos(lat * Math.PI / 180);
     const wanted = [];
+    let covered = Infinity;
     for (const item of sheets) {
+        if (item.failed) continue;
         const [w, s, e, n] = item.box;
         const size = Math.min(e - w, n - s) * km;
         const outside = Math.max(w - lon, lon - e, s - y, y - n) * km;
-        // A few distant river segments at the edge would be too small to
-        // resolve. Wait longer to fetch those than the shaded relief.
-        const near = item.width ? smooth(.24, .95, size / span) : smooth(.43, .82, size / span);
-        const alpha = (1 - smooth(1100, 1900, span)) * near * (1 - smooth(.40, .80, outside / span));
-        if (alpha > .01) wanted.push({ item, alpha, score: alpha + (outside <= 0 ? 2 : 0) });
+        const regional = item.regional || e - w >= 13;
+        const near = regional ? smooth(.17, .43, size / span)
+            : item.width ? smooth(.24, .95, size / span) : smooth(.43, .82, size / span);
+        const far = regional ? smooth(1650, 3000, span) : smooth(1100, 1900, span);
+        const alpha = (1 - far) * near * (1 - smooth(.40, .80, outside / span));
+        if (alpha <= .01) continue;
+        const margin = -outside - .13 * Math.max(e - w, n - s) * km;
+        if (alpha === 1 && margin > 1.6 * span) covered = Math.min(covered, item.resolution);
+        // Prefer the center and avoid giving slots to the faded edge of a sheet.
+        const score = alpha + smooth(.4, 0, outside / span) + smooth(-.05, .15, margin / span);
+        wanted.push({ item, alpha, score });
     }
-    return wanted.sort((a, b) => b.score - a.score || a.item.resolution - b.item.resolution)
-        .slice(0, SLOTS).sort((a, b) => b.item.resolution - a.item.resolution);
+    const candidates = wanted.filter(w => w.item.resolution <= covered)
+        .sort((a, b) => b.score - a.score || a.item.resolution - b.item.resolution);
+    const layers = candidates.length > SLOTS && candidates[0].item.width
+        ? acrossView(candidates, lon, y, span / km) : candidates.slice(0, SLOTS);
+    return layers.sort((a, b) => b.item.resolution - a.item.resolution);
 }

@@ -32,18 +32,28 @@ const SPOT = /* glsl */`
     }
     vec2 uv(vec2 at, vec4 box) { return (at - box.xy) / (box.zw - box.xy); }`;
 
-const seaShader = /* glsl */`${SPOT}
-    uniform sampler2D uWorld, uEurope; uniform vec4 uWorldBox, uEuropeBox; uniform vec3 uPaper, uSea, uInk;
-    float shore(vec2 at) {
-        float v = texture2D(uWorld, uv(at, uWorldBox)).r, near = within(at, uEuropeBox);
-        if (near > 0.) v = mix(v, texture2D(uEurope, uv(at, uEuropeBox)).r, near);
-        return 800. * v * v;
-    }
+const SHORE = /* glsl */`
     // Lines beside the shore, spaced for the zoom and thinning out toward open water
     float engraved(float km, float gap, float px) {
         float n = km / gap, line = abs(fract(n) - .5) * gap / px;
         float w = mix(.62, .3, clamp(n / 9., 0., 1.)) * uRatio;
         return step(.5, n) * smoothstep(w + .6, w - .4, (.5 * gap / px) - line) * smoothstep(10., 1.5, n);
+    }
+    vec3 shoreline(vec3 color, vec3 ink, float km, float px, float slant) {
+        float level = log2(max(px * 5.5 * uRatio, .35)), whole = floor(level), part = level - whole;
+        float gap = exp2(whole);
+        float lines = mix(engraved(km, gap, px), engraved(km, gap * 2., px), smoothstep(.55, 1., part));
+        color = mix(color, ink, lines * .5 * smoothstep(.1, .3, slant));
+        color *= 1. - .1 * exp(-km / (px * 26. * uRatio));
+        return color;
+    }`;
+
+const seaShader = /* glsl */`${SPOT}${SHORE}
+    uniform sampler2D uWorld, uEurope; uniform vec4 uWorldBox, uEuropeBox; uniform vec3 uPaper, uSea, uInk;
+    float shore(vec2 at) {
+        float v = texture2D(uWorld, uv(at, uWorldBox)).r, near = within(at, uEuropeBox);
+        if (near > 0.) v = mix(v, texture2D(uEurope, uv(at, uEuropeBox)).r, near);
+        return 800. * v * v;
     }
     void main() {
         vec3 p, ray; float miss;
@@ -60,11 +70,7 @@ const seaShader = /* glsl */`${SPOT}
         float slant = max(-dot(normalize(p), ray), .08), px = uPixel * length(p - uEye) / slant * 6371.;
         vec3 color = uSea;
         float km = shore(at);
-        float level = log2(max(px * 5.5 * uRatio, .35)), whole = floor(level), part = level - whole;
-        float gap = exp2(whole);
-        float lines = mix(engraved(km, gap, px), engraved(km, gap * 2., px), smoothstep(.55, 1., part));
-        color = mix(color, uInk, lines * .5 * smoothstep(.1, .3, slant));
-        color *= 1. - .1 * exp(-km / (px * 26. * uRatio));
+        color = shoreline(color, uInk, km, px, slant);
         // Meridians and parallels every ten degrees
         vec2 g = abs(fract(at / 10. + .5) - .5) * 10. * 111. * vec2(max(cos(at.y * PI / 180.), .02), 1.) / px;
         float grid = (abs(at.y) < 80.5 ? 1. - smoothstep(0., 1.1 * uRatio, g.x) : 0.) + 1. - smoothstep(0., 1.1 * uRatio, g.y);
@@ -74,6 +80,11 @@ const seaShader = /* glsl */`${SPOT}
     }`;
 
 const landShader = /* glsl */`${SPOT}
+    #ifdef REGIONAL_SEA
+        ${SHORE}
+        uniform sampler2D uDistance;
+        uniform vec3 uInk;
+    #endif
     #ifdef LOCAL
         uniform vec4 uRegion;
         uniform float uOpacity;
@@ -112,7 +123,23 @@ const landShader = /* glsl */`${SPOT}
         #ifdef LOCAL
             vec2 d = uv(at, uRegion);
             d = min(d, 1. - d);
-            alpha = uOpacity * smoothstep(0., .12, min(d.x, d.y));
+            float feather = uRegion.z - uRegion.x > 6. ? .045 : .12;
+            alpha = uOpacity * smoothstep(0., feather, min(d.x, d.y));
+            #ifdef REGIONAL_SEA
+                // Match the engraving on the world map until individual
+                // distance samples would become visible at close range.
+                float slant = max(-dot(normalize(p), ray), .08);
+                float px = uPixel * length(p - uEye) / slant * 6371.;
+                float v = texture2D(uDistance, uv(at, uRegion)).r;
+                // Don't blend a stripe of paper into open sea along the
+                // rectangle where both local ground and water fade out.
+                if (uFlat == 0.) {
+                    alpha *= 1. - smoothstep(.01, .05, v);
+                } else {
+                    float lines = smoothstep(.25, .8, px * uRatio) * smoothstep(0., .025, v);
+                    color = mix(color, shoreline(color, uInk, 800. * v * v, px, slant), lines);
+                }
+            #endif
         #endif
         gl_FragColor = vec4(color, alpha);
     }`;
@@ -187,10 +214,8 @@ class Relief {
         const wanted = select(this.sheets, view.now);
         this.blend.fill(0);
         this.textures.fill(null);
-        let slot = 0;
-        for (const { item, alpha } of wanted) {
+        for (const { item } of wanted) {
             if (!item.texture) {
-                if (item.failed) continue;
                 item.texture = new THREE.TextureLoader().load('/globe/data/relief-' + item.name + '.webp', () => {
                     item.loaded = performance.now();
                     this.redraw();
@@ -198,20 +223,35 @@ class Relief {
                     item.failed = true;
                     item.texture.dispose();
                     item.texture = null;
+                    this.redraw();
                     console.warn('Local relief unavailable', item.name);
                 });
                 // The source is grayscale. One channel also keeps the GPU cache small.
                 item.texture.format = THREE.RedFormat;
             }
-            if (!item.loaded) continue;
+        }
+        // Keep the previous level under a finer sheet while it downloads
+        // and fades in, without requesting extra files or using extra slots.
+        const active = wanted.filter(w => w.item.loaded);
+        if (active.length < SLOTS && wanted.some(w => !w.item.loaded || !view.calm && time - w.item.loaded < 280)) {
+            const ready = this.sheets.filter(item => item.loaded && (view.calm || time - item.loaded >= 280));
+            for (const w of select(ready, view.now)) {
+                if (!active.some(a => a.item === w.item)) active.push(w);
+                if (active.length === SLOTS) break;
+            }
+            active.sort((a, b) => b.item.resolution - a.item.resolution);
+        }
+        let slot = 0;
+        for (const { item, alpha } of active) {
             const fade = view.calm ? 1 : smooth(0, 280, time - item.loaded);
             if (fade < 1) this.redraw();
+            if (!fade) continue;
             this.textures[slot] = item.texture;
             this.bounds[slot].fromArray(item.box);
             this.blend[slot++] = alpha * fade;
         }
         for (const item of this.sheets) {
-            if (!item.loaded || wanted.some(w => w.item === item)) continue;
+            if (!item.loaded || active.some(w => w.item === item)) continue;
             item.texture.dispose();
             item.texture = null;
             item.loaded = null;
@@ -221,30 +261,48 @@ class Relief {
 
 // A closer hydrography layer replaces all the coarse ink in its window.
 // Covering the old lines also lets a river change shape without doubling.
-function waterways(scene, surface, bounds, { unit, water, banks, rivers }) {
+function waterways(scene, surface, { name, bounds, regional, data }, redraw) {
+    const { unit, water, banks, rivers } = data;
     const region = new THREE.Vector4(...bounds), layers = [];
     const [w, s, e, n] = bounds;
     const cells = [];
     for (let x = w; x < e; x += .25) for (let y = s; y < n; y += .25) {
         cells.push([[x, y, .25, 0, 0, .25, -.25, 0, 0, -.25]]);
     }
-    const areas = [mesh(cells, 1, surface(LAND, 0, region), 4.1), mesh(water, unit, surface(SEA, 1, region), 4.2)];
+    // The local estuary around Akkerman takes precedence over the sea chart.
+    const order = regional ? 4.1 : 4.5;
+    const areas = [mesh(cells, 1, surface(LAND, 0, region), order), mesh(water, unit, surface(SEA, 1, region), order + .1)];
+    const distance = regional ? image('sea-' + name, redraw) : null;
+    if (distance) {
+        distance.format = THREE.RedFormat;
+        for (const { material } of areas) {
+            material.defines.REGIONAL_SEA = 1;
+            material.uniforms.uDistance = { value: distance };
+            material.uniforms.uInk = { value: rgb('#4f6d70') };
+        }
+    }
     const ink = (paths, width, color, opacity, limit) => {
         if (!paths.length) return;
-        const m = new Lines(paths.map(path => ({ points: decode(path, unit).map(vector), width })), { order: 4.3, region, color });
+        const m = new Lines(paths.map(path => ({ points: decode(path, unit).map(vector), width })), { order: order + .2, region, color });
         layers.push({ m, opacity, limit });
     };
-    ink(banks, .8, '#5e8186', .77, 400);
-    ink(rivers[2], 1.65, '#547f8c', .95, 450);
-    ink(rivers[1], 1.15, '#65909a', .9, 350);
+    ink(banks, .8, '#5e8186', .77, regional ? 4600 : 400);
+    ink(rivers[2], 1.65, '#547f8c', .95, regional ? 3200 : 450);
+    ink(rivers[1], 1.15, '#65909a', .9, regional ? 950 : 350);
     // Mountain catchments have thousands of short streams. Reveal those
     // later than the more widely spaced tributaries on the plains.
-    ink(rivers[0], .84, '#79969b', .70, rivers[0].length > 1500 ? 84 : 140);
+    ink(rivers[0], .84, '#79969b', .70, regional ? 360 : rivers[0].length > 1500 ? 84 : 140);
     const objects = [...areas, ...layers.map(l => l.m)];
     scene.add(...objects);
     return {
+        hide() {
+            for (const m of objects) m.visible = false;
+        },
         draw(alpha, span, scale) {
-            for (const m of areas) m.material.uniforms.uOpacity.value = alpha;
+            for (const m of areas) {
+                m.visible = true;
+                m.material.uniforms.uOpacity.value = alpha;
+            }
             // Limit density by screen space, especially on narrow phones.
             const width = Math.max(span, 720 / scale);
             for (const { m, opacity, limit } of layers) {
@@ -255,6 +313,7 @@ function waterways(scene, surface, bounds, { unit, water, banks, rivers }) {
         },
         dispose() {
             scene.remove(...objects);
+            distance?.dispose();
             for (const m of objects) {
                 m.geometry.dispose();
                 m.material.dispose();
@@ -281,19 +340,36 @@ class Water {
         for (const item of this.regions) {
             const entry = wanted.find(w => w.item === item);
             if (!entry) {
-                item.layer?.dispose();
-                item.layer = null;
+                if (!item.layer || item.release) continue;
+                const release = () => {
+                    item.layer.dispose();
+                    item.layer = item.release = null;
+                };
+                // Avoid triangulating an entire coastline again when a
+                // visitor zooms out and immediately comes back.
+                if (item.regional) {
+                    item.layer.hide();
+                    item.release = setTimeout(release, 5000);
+                } else release();
                 continue;
+            }
+            if (item.release) {
+                clearTimeout(item.release);
+                item.release = null;
             }
             if (!item.request) {
                 item.request = mapData('water-' + item.name).then(data => {
                     item.data = data;
                     this.redraw();
-                }).catch(error => console.warn('Waterways unavailable', item.name, error));
+                }).catch(error => {
+                    item.failed = true;
+                    this.redraw();
+                    console.warn('Waterways unavailable', item.name, error);
+                });
             }
             if (!item.data) continue;
             if (!item.layer) {
-                item.layer = waterways(this.scene, this.surface, item.bounds, item.data);
+                item.layer = waterways(this.scene, this.surface, item, this.redraw);
                 item.loaded = time;
             }
             const fade = view.calm ? 1 : smooth(0, 300, time - item.loaded);
@@ -399,7 +475,7 @@ export class Ground {
         const { camera, now: { span }, scale } = view;
         this.relief.update(view, time);
         this.osm = this.water.update(view, time);
-        this.detailed = this.relief.blend.some(weight => weight > 0) || this.water.regions.some(r => r.layer);
+        this.detailed = this.relief.blend.some(weight => weight > 0) || this.water.regions.some(r => r.layer && !r.release);
         const far = smooth(Math.log(2500), Math.log(12000), Math.log(span));
         this.coast.u.uWiden.value = -.55 * far;
         this.coast.u.uOpacity.value = .85 - .3 * far;

@@ -29,7 +29,7 @@ const vertex = /* glsl */`
             vec2 ll = degrees(vec2(atan(pt.x, pt.z), asin(pt.y)));
             vec2 d = (ll - uRegion.xy) / (uRegion.zw - uRegion.xy);
             d = min(d, 1. - d);
-            vFade = smoothstep(0., .12, min(d.x, d.y));
+            vFade = smoothstep(0., uRegion.z - uRegion.x > 6. ? .045 : .12, min(d.x, d.y));
         #endif
         vec4 p = projectionMatrix * viewMatrix * vec4(a, 1.), q = projectionMatrix * viewMatrix * vec4(b, 1.);
         gl_Position = vec4(2., 2., 2., 1.);
