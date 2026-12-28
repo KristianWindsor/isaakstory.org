@@ -12,6 +12,7 @@ aliases:
 related_ids:
   - "gottlieb-isaak-1834"
   - "bessarabia-to-dakota-1874"
+  - johann-isaak-1842
   - "eureka-south-dakota"
 dates:
   - "1878–1888"
@@ -26,7 +27,7 @@ places:
 
 # The Isaak homesteads in Milltown Township, Hutchinson County
 
-Last researched 2026-12-25.
+Last researched 2026-12-27.
 
 The 1888 patents to Gottlieb Isaak and David Isaak fit together exactly. Each man received **160 acres**, and their two L-shaped tracts fill the **north half of section 33, Township 99 North, Range 59 West, Fifth Principal Meridian**, Dakota Territory.[^gottlieb][^david] The land is now in Milltown Township, Hutchinson County, South Dakota, about 8½ miles east-southeast of Parkston.[^atlas][^distances]
 
@@ -188,11 +189,12 @@ The atlas labels the next strip south, bordering Jakob’s land, “Simon Schult
 
 ## Where was brother Johann's land?
 
-Gottlieb says [his brother Johann](../events/bessarabia-to-dakota-1874.md#which-johann-met-them) met them at Yankton and sheltered them until they found their half section.[^arrival] Johann, 34, had landed on 1 May 1876 with Caroline and six children, and his obituary says he settled in Hutchinson County that year.[^mosel-1876][^john-obit] Several Johann Isaaks held land there. We can't yet say which tract was his.
+Gottlieb says [his brother Johann](../events/bessarabia-to-dakota-1874.md#which-johann-met-them) met them at Yankton and sheltered them until they found their half section.[^arrival] Johann, 34, had reached New York on 30 April 1876[^news76] with Caroline and six children, and his obituary says he settled in Hutchinson County that year.[^mosel-1876][^john-obit] Several Johann Isaaks held land there. We can't yet say which tract was his. The [shipmates and later maps](../people/johann-isaak-1842.md#which-farm) now strengthen the first candidate. The pioneer map puts Daniel Gross directly east in §17 and the census identifies a likely shipmate in that township. On the day Johann filed second papers, an August Meisenholder did too.[^gross76]
 
 - **A candidate by date.** T97N R58W §18 E½E½, homestead 1633 / 786, patented 1 June 1882.[^johann-18] The citizenship index lists a Johann Isaak on 16 August 1881. Compare Philipp Reiszwig, naturalized four days earlier, whose homestead certificate was 1656. That proximity cannot date Johann’s proof.[^second-papers][^reiszwig] A five-year term ending in 1881 would fit a settler of 1876, but the date of certificate 1633 is unknown. The tract is about 10 miles from section 33 and 5 miles north of Scotland.[^distances] If the family stayed there first, that would explain David's obituary.
 - **Against it.** The 1880 census search found no Isaak in that township. The earlier search reported reading the name columns on 65 pages in the county’s districts 29, 30 and 31.[^census-search] He may have been missed, misread or living elsewhere.
 - **Unlikely match.** John Isaack, 28, and Lois, 25, at dwelling 17 differ in age and family composition from Johann, 38, and Caroline with their children.[^census][^mosel-1876][^john-obit]
+- **A competing neighborhood.** The incomplete Springfield cash record [439](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D7402627569952334201) includes land in §7 of T97 R59. Compare the Friedrich families on the [Kaylor map](https://webgen1files1.revize.com/hutchinsoncntysd/Register%20of%20Deeds/Hutchinson%20County%201989%20Centennial%20Atlas.pdf#page=14) and the [1876 and 1877 parties](../people/johann-isaak-1842.md#which-farm). This unsigned document dated only to 1880 cannot establish occupancy.[^table]
 - **Also unresolved.** Johann Isaac in §§26 and 27 (cash 1804, 1884) and Johann Isaak in §§25 and 26 (homestead 5553 / 8038, 1890).[^table]
 
 ## Later land and namesakes
@@ -331,3 +333,6 @@ The [patent table](../../sources/dakota/federal-land-patents-isaak-schulz-1880-1
 [^tracts]: National Archives, [*Research in the Land Entry Files of the General Land Office*](https://www.archives.gov/files/publications/ref-info-papers/rip114.pdf#page=10), western tract books and note 5, RG 49, MLR UD2321. Compare [RG 49, §49.9.25](https://www.archives.gov/research/guide-fed-records/groups/049.html), Yankton land office, and the [FamilySearch tract books description](https://www.familysearch.org/en/search/collection/2074276), accessed 24 December 2026. Browsing the books may require sign-in.
 [^nara]: National Archives, [Accessing Land Entry Records](https://www.archives.gov/research/land/accessing-land-entry-files), "Pre-1908 Land Entry Files".
 [^nps]: National Park Service, [Homestead Records](https://www.nps.gov/home/learn/historyculture/homesteadrecords.htm), “What can I learn from the records?” and “How can I find Homestead Records?”, accessed 24 December 2026. South Dakota is absent from the list of ten digitized states.
+
+[^news76]: [Hamburg shipping news](../../sources/dakota/newspapers/hamburgischer-correspondent-1876-05-02-mosel-de.md), New York dispatch dated 1 May, “gestern Morgen um 8 Uhr”. [2 May 1876, p. 6](https://img.sub.uni-hamburg.de/kitodo/PPN689065124_18760502/PDF/PPN689065124_18760502.pdf#page=7). The customs oath was taken on 1 May.
+[^gross76]: [*Mosel*](../../sources/dakota/mosel-1876-05-01-passenger-manifest.md), 125, 128, 154–159. [Census, ED 30 dwelling 77](../../sources/dakota/1880-census-hutchinson-county-ed-30-gross-schultz.md), [Capital map](https://webgen1files1.revize.com/hutchinsoncntysd/Register%20of%20Deeds/Hutchinson%20County%201989%20Centennial%20Atlas.pdf#page=5) and [second papers](https://sdgenweb.atwebpages.com/Hutchinson/misc_Hutchinson%20County%20South%20Dakota%20Naturalization%20Second%20Papers%201876-1948.pdf#page=21), volume 346 pp. 17–18.
