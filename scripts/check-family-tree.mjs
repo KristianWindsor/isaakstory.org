@@ -64,6 +64,12 @@ for (const id of ['gottlieb1867','gotthilf1874','nathaniel1879']) {
 for (const id of ['jakob1869','david1871']) {
     assert.ok(route('c133',id).some(s=>s.edge.status==='possible'));
 }
+// Christian of Kulm, North Dakota, had children by two wives.
+assert.deepEqual(get('c74').parents.map(p=>p.id),['c60','karoline1823']);
+assert.deepEqual(get('c90').parents.map(p=>p.id),['c60','wilhelmine1827']);
+assert.equal(years(get('c60')),'1821–1912');
+assert.equal(get('c62').born,'December 9, 1849');
+assert.ok(searchFamily(tree.people,'Karolina Kuehn').includes(get('karoline1823')));
 assert.equal(get('c319').parents[0].id,'c297');
 assert.equal(get('c625').parents[0].id,'c475');
 assert.equal(get('c912').parents[0].id,'c910');
