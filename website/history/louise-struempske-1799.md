@@ -4,7 +4,7 @@ aliases: Louise Isaak; Louisa Strimske; Elisabeth Stremsky; Anna Louisa Striemsk
 novel: kolonne; the-capping; give-us-this-day; the-same-stars; the-locked-wells; the-quiet-son
 facts:
   Spouse: "[Karl Isaak](karl-isaak-1796.md)"
-  Children: 13 identified
+  Children: 13
   Family: Great-great-grandmother of Allegra McBirney
   Other names: Anna Elisabeth Isaak, Louisa Strimske, Elisabeth Stremsky, Anna Louisa Striemske
 ---
@@ -26,7 +26,7 @@ Two other Struempskes of her generation lived in the colony. Samuel (1807–1880
 
 She married Karl Isaak on February 4, 1816,[^book] in the colony of Tarutino according to Arthur Flegel’s genealogy.[^flegel] He was nineteen and held [farm no. 93](karl-isaak-1796.md#farm-93), one of the first 108 in the village.[^farms]
 
-Their [thirteen known children](karl-isaak-1796.md#children) were born between 1820 and 1847, the last when Louise was 48. Karl Ludwig died at the age of three, Johann Samuel at eight weeks, Justine at six weeks and Louise, who had her mother’s name, at 25 days. Eight sons grew up: Gottfried, Andreas, Carl, Gottlieb, August, Johann, Daniel and Martin.[^children]
+Their [thirteen children](karl-isaak-1796.md#children) were born between 1820 and 1847, the last when Louise was 48. Karl Ludwig died at the age of three, Johann Samuel at eight weeks, Justine at six weeks and Louise, who had her mother’s name, at 25 days. Eight sons grew up: Gottfried, Andreas, Carl, Gottlieb, August, Johann, Daniel and Martin.[^children]
 
 ## Widowhood
 

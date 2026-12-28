@@ -4,7 +4,7 @@ aliases: Karl Isak
 novel: the-year-of-the-locust; frozen-ghosts; the-tsars-manifesto; kolonne; the-capping; give-us-this-day; the-same-stars
 facts:
   Spouse: "[Louise Struempske](louise-struempske-1799.md)"
-  Children: 13 identified
+  Children: 13
   Occupation: Farmer
   Family: Great-great-grandfather of Allegra McBirney
 ---
