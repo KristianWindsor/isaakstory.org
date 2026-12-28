@@ -201,7 +201,8 @@ async function start() {
     for (const t of [before, next]) {
       if (!t?.building) continue;
       const i = shown.town.survey.buildings.indexOf(t.building);
-      if (i !== -1) shown.town.set(i, 'glow', t === target ? .54 : t === hover ? .85 : 0);
+      // Close views can soften the gold selection tint to keep dark panes legible.
+      if (i !== -1) shown.town.set(i, 'glow', t === target ? (t.spot.view?.glow ?? .54) : t === hover ? .85 : 0);
     }
   }
   function clearHover() {
@@ -245,7 +246,7 @@ async function start() {
     const size = t.building ? Math.max(...dimensions(t.building._main || t.building.parts[0]), top) : 110;
     const yaw = t.spot.yaw ?? { s: .48, w: -1.4, n: Math.PI - .45, e: 1.16 }[t.building?.faces] ?? -.84;
     const factor = compact() ? 1.55 : 1;
-    if (view && !controls.map) { const { stand, mapSize, ...from } = view; controls.fly({ ...from, dist: from.dist * factor }, 1.1); return; }
+    if (view && !controls.map) { const { stand, mapSize, glow, ...from } = view; controls.fly({ ...from, dist: from.dist * factor }, 1.1); return; }
     const dist = controls.map ? (view?.mapSize || Math.max(225, size * 3)) : Math.max(125, size * 2.4, t.spot.yaw == null ? 0 : top * 3.15);
     controls.fly({ x, z, dist: dist * factor, pitch: .51, yaw }, 1.1);
   }

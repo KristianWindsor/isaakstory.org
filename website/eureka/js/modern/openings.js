@@ -7,6 +7,17 @@ export const VINYL = rgb(0xf5f5f2), BRONZE = rgb(0x3b3531), SILVER = rgb(0xb4b9b
 
 /** Glass with a room behind it. Wide shop windows repeat the room every eight feet, turned round every other time. */
 export function pane(m, w, s0, s1, y0, y1, off = .02, what = 'dark') {
+  // Muted gray-green behind a fine screen, lighter where it catches the sky.
+  if (what === 'screen') {
+    const low = rgb(0x485353), high = rgb(0x87969b);
+    const vertex = (s, y, u, v, tint) => m.v(...w.at(s, y, off), w.n[0], 0, w.n[1], u, v, S.window, tint);
+    // Use only the fabric at the left edge of the curtain tile so the
+    // narrow sashes don't each repeat a whole pair of bright curtains.
+    const a = vertex(s0, y0, .016, .53, low), b = vertex(s1, y0, .1, .53, low);
+    const c = vertex(s1, y1, .1, .965, high), d = vertex(s0, y1, .016, .965, high);
+    m.t(a, b, c); m.t(a, c, d);
+    return;
+  }
   const [u, v] = PANE[what], n = Math.max(1, Math.round((s1 - s0) / 8.5)), k = (s1 - s0) / n, e = .012;
   for (let i = 0; i < n; i++) w.quad(m, s0 + i * k, s0 + (i + 1) * k, y0, y1, off, S.window, CLEAR, 1, (i % 2 ? [[1, 0], [0, 0], [0, 1], [1, 1]] : flat).map(([p, q]) => [(u + e + p * (.5 - 2 * e)) * 8, (v + e + q * (.5 - 2 * e)) * 8]));
 }

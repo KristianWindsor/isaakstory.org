@@ -8,7 +8,7 @@ import { VINYL, door, sash } from './openings.js';
 const DECK = rgb(0x968677), WHITE = VINYL, TERRA = rgb(0xb4674a), LEAF = rgb(0x4d7a3a), BLOOM = rgb(0xc8323a);
 const rect = (x0, z0, x1, z1) => [[x0, z0], [x1, z0], [x1, z1], [x0, z1]];
 
-export function porch(h) {
+export function porch(h, windowStyle) {
   const { m, t, ground } = h, { look, b } = t, q = t.hand.porch, { x0, x1, back, front, steps, posts } = q;
   const y = t.floor - .2, beam = y + q.up, g = ground((steps[0] + steps[1]) / 2, front + 1);
   b._porch = { ...q, y, step: (y + g) / 2 };
@@ -16,7 +16,7 @@ export function porch(h) {
   box(rect(x0, back - .1, x1, front), g - .75, y - .1, look.base, S.concrete);
   box(rect(x0, back, x1 + .12, front + .12), y - .12, y, DECK, S.deck);
   box(rect(steps[0], front, steps[1], front + q.tread), g - .4, b._porch.step, DECK, S.concrete);
-  h.body(t.parts[4].p, { open: true, roof: S.asphalt, cover: rgb(0x947459), over: .55, trim: WHITE });
+  h.body(t.parts[4].p, { open: true, roof: S.asphalt, cover: t.hand.shingles, over: .55, trim: WHITE });
   // An open entry beside the gable, then a low wall beneath the two dark bays.
   for (const x of posts) box(rect(x - .21, front - .56, x + .21, front - .04), y, beam, look.color);
   box(rect(x0, front - .58, x1, front), beam, beam + .5, WHITE);
@@ -33,7 +33,7 @@ export function porch(h) {
   box(rect(center - .075, front - .38, center + .075, front - .22), y + q.rail, beam, DECK);
   const wall = new Wall([x1, back], [x0, back]), at = (x) => x - x0;
   door(m, wall, at(q.door), y + .05, { color: rgb(0x575442), trim: look.trim, high: 6.45, glass: 'half' });
-  sash(m, wall, at(q.window), y + 2, 3.5, 3.7, { trim: look.trim, glass: 'curtains' });
+  sash(m, wall, at(q.window), y + 2, 3.5, 3.7, windowStyle);
   wall.block(m, at(q.door) + 2.1, at(q.door) + 2.4, y + 4.9, y + 5.6, .3, S.paint, rgb(0x2b2c2e));
   box(rect(q.door - 1.3, back + .35, q.door + 1.3, back + 1.9), y, y + .05, rgb(0x6d5a44));
   // food and water, geraniums, and a small table with a glass of iced tea

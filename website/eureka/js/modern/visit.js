@@ -169,9 +169,10 @@ function warehouse(h) {
 // The 9th Street roof is a long narrow gable with one window above
 // another at each end. The wing to its east has a lower porch facing H.
 function david(h) {
-  const { t } = h, { color, porch: q } = t.hand, trim = rgb(0x484640);
+  const { t } = h, { color, shingles, porch: q } = t.hand;
+  const trim = rgb(0x474e49), frame = rgb(0x909184), sash = { trim, frame, glass: 'screen' };
   const main = t.parts[0].p, wing = t.parts[3].p;
-  const style = { color, wall: S.wide, trim: rgb(0x716d5e), cover: rgb(0xb49368), over: .55 };
+  const style = { color, wall: S.wide, trim: rgb(0x685a4b), cover: shingles, over: .55 };
   h.body(main, style);
   // Extend the cross gable to meet the pitch of the main roof. Keep the
   // two measured footprints separate on the plan.
@@ -183,33 +184,60 @@ function david(h) {
   west.skin(307.85, 347.45, -1, .8, S.concrete, t.look.base);
   for (const z of [322.6, 337.2]) {
     west.skin(z - 3.3, z + 3.3, 2.6, 8.2, S.paint, trim);
-    for (const d of [-2, 0, 2]) west.glaze(z + d, 2.96, 1.65, 4.92, { rows: 2, frame: SILVER, trim, edge: .12, glass: 'curtains' });
+    for (const d of [-2, 0, 2]) west.glaze(z + d, 2.96, 1.65, 4.92, { ...sash, rows: 2, bar: .09, edge: .12 });
   }
-  west.sash(313.3, 5, 2.2, 2.8, { trim });
-  south.glaze(ridge, 2.5, 3.65, 5.9, { trim, frame: trim, edge: .32 });
+  west.sash(313.3, 5, 2.2, 2.8, sash);
+  south.glaze(ridge, 2.5, 3.65, 5.9, { ...sash, edge: .28 });
   south.block(ridge - 1.85, ridge + 1.85, 6.85, 7.04, .16, trim);
-  south.glaze(ridge, 11.25, 2.7, 3.25, { trim, frame: trim, glass: 'curtains', edge: .32 });
+  south.glaze(ridge, 11.25, 2.7, 3.25, { ...sash, edge: .28 });
   h.box(ridge - 1.8, 344.6, ridge - 1, 345.6, 15.9, 17.1, GRAY);
   dish(h);
-  porch(h);
+  porch(h, sash);
 
   // The chimney is outside the north wall, tight against the back door.
-  north.sash(ridge, 4.6, 2.15, 3.2, { trim, frame: trim });
-  north.sash(ridge, 10.45, 2.25, 3.25, { trim, frame: GRAY, glass: 'dark' });
-  h.chimney(-319.2, 306.85, -.6, 19.7, 2, rgb(0x974735));
+  north.sash(ridge, 4.6, 2.15, 3.2, sash);
+  north.sash(ridge, 10.45, 2.25, 3.25, sash);
+  const brick = rgb(0x894735);
+  h.chimney(-319.2, 306.85, -.6, 19.7, 2, brick);
   const entry = h.wall('w', 2), rear = h.wall('n', 2);
   entry.door(304.1, 1.95, { wide: 2.8, glass: 'full', color: WHITE, trim, high: 6.5 });
-  entry.steps(304.1, 1.95, { rail: false, deep: 1.25, wide: 4.1 });
-  rear.glaze(-314, 3.3, 4.2, 4.95, { cols: 2, frame: trim });
+  entry.block(302.91, 305.29, 2.63, 3.65, .09, WHITE);
+  entry.block(302.91, 305.29, 5.68, 5.76, .09, frame);
+  backSteps(h, brick);
+  rear.glaze(-314, 3.3, 4.2, 4.95, { ...sash, cols: 2, bar: .1 });
   rear.block(-316.4, -311.6, 3, 3.3, .3, trim);
   const pipe = rear.w.plan(rear.s(-314.4), .42);
   h.bar([pipe[0], -.25, pipe[1]], [pipe[0], 9.75, pipe[1]], .22, WHITE);
   rear.block(-318.45, -303.6, 9.52, 9.9, .55, WHITE);
   entry.block(297.35, 306, 9.5, 9.88, .5, WHITE);
-  const shed = h.side('w', -301.2, 293.7, 296.9);
-  shed.door(295.2, .1, { glass: 'none', wide: 2.45, color: rgb(0x41584b), trim });
-  shed.skirt(293.6, 296.8, 7, 7.85, 1.3, rgb(0x82634b));
-  h.side('e', -303.95, 320, 339).sash(326, 3.3, 2.8, 4.5, { trim });
+  // Carry the mint siding to the edges of the little return, leaving a
+  // reveal on either side of the green door and above its shingled hood.
+  h.box(-301.64, 293.2, -300.7, 297.32, -.65, 8.6, color, { layer: S.wide });
+  const shed = h.side('w', -301.64, 293.2, 297.32), green = rgb(0x395442);
+  shed.block(293.2, 297.32, -.65, .26, .07, t.look.base);
+  shed.door(295.26, .22, { glass: 'none', wide: 2.32, high: 6.45, color: green, trim: shade(green, .88) });
+  shed.block(295.19, 295.33, .42, 6.52, .035, green, { from: .065 });
+  shed.skirt(293.72, 296.8, 7.18, 7.96, 1.08, shingles);
+  h.side('e', -303.95, 320, 339).sash(326, 3.3, 2.8, 4.5, sash);
+}
+
+// Three brick steps fan out from the chimney base. The fence partly hides
+// the outline in the photograph, so the curve is an estimate.
+function backSteps(h, brick) {
+  const wall = -318.4, corner = 307.8, top = h.g + 1.91;
+  const ground = h.ground(-322.5, 302.5), rise = (top - ground) / 3;
+  for (let i = 0; i < 3; i++) {
+    const x = -320.65 - i * .96, z = 302.26 - i * .9, radius = .85 + i * .92;
+    const plan = [[wall, corner], [x + .32, corner], [x, corner - .32]];
+    for (let j = 0; j <= 5; j++) {
+      const angle = j * Math.PI / 10;
+      plan.push([x + radius * (1 - Math.cos(angle)), z + radius * (1 - Math.sin(angle))]);
+    }
+    plan.push([wall, z]);
+    const y = top - i * rise;
+    h.m.prism(plan, y - rise - (i === 2 ? .4 : 0), y - .1, S.brick, brick, { top: false });
+    h.m.prism(plan, y - .1, y, S.concrete, rgb(0xb69e89));
+  }
 }
 
 // Shallow dish with a rim and feed arm, on a bracket beside the entry.

@@ -30,7 +30,7 @@
     {
       "id": "david", "kind": "family", "pin": "David & Hannah Isaak", "pins": { "2026": "David & Hannah’s lot" }, "title": "David and Hannah Isaak’s house", "spot": [-316, 318], "certainty": "documented",
       "where": "501 Pfeffer Street, at Third", "today": "northeast corner of H Avenue and 9th Street",
-      "modernWalks": { "From 9th Street": [-378, 324, -1.61, 0.07], "From H Avenue": [-352, 389, -0.68, 0.06], "Behind the house": [-356, 273, -2.32, 0.08] },
+      "modernWalks": { "From 9th Street": [-378, 324, -1.61, 0.07], "From H Avenue": [-352, 389, -0.68, 0.06], "Behind the house": [-363, 267, -2.2, 0.08] },
       "buildings": { "1893": "pfeffer-501", "1898": "pfeffer-501", "1904": "pfeffer-501", "1913": "pfeffer-501", "1921": "pfeffer-501", "2026": "house-313w-321s" },
       "story": [
         "David’s $100 deed to this corner is dated 30 November 1891. It was filed nearly 29 years later. In 1900 the census taker found David, [Hannah](/family-tree/#person/c207r) and four children, including [Albert](/family-tree/#person/c210), on Pfeffer Street. Two households earlier he had visited lawyer Charles N. Herreid, who became governor of South Dakota the following January.",
