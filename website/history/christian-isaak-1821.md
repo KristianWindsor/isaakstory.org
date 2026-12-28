@@ -33,7 +33,7 @@ Wilhelmine gave birth to a stillborn daughter on March 6, 1867. She died the nex
 
 Christian married Caroline Weikum on December 8, 1867.[^remarriage] She was born Karoline Kuehn. With her first husband, Michael Weikum, she had lived in the neighboring colony of Leipzig. Three of their children died there within ten days in the winter of 1862. A fourth died in January 1864, and Michael that October.[^weikum]
 
-Karoline and Christian’s son **Gottfried** was born in Kulm in September 1868.[^births] Family trees give 1823 as the year of Karoline’s birth, while another account gives 1831. She died before June 1900, when the census recorded Christian as a widower.[^kuehn][^census]
+Karoline and Christian’s son **Gottfried** was born in Kulm in September 1868.[^births] Genealogies date Karoline’s birth to 1823 or 1831. She died before June 1900, when the census recorded Christian as a widower.[^kuehn][^census]
 
 ## Emigration
 
@@ -41,7 +41,7 @@ Christian’s son Johann went to America first. According to Gottlieb he left in
 
 Gottlieb’s account names both his parents among the travelers and calls his mother Wilhelmina, who had died nineteen years before.[^memoir][^wilhelmine] The woman may have been his stepmother, Karoline. A local history mentions only Christian and his two sons.[^kulm]
 
-The family spent the first winter in the summer kitchen on Johann’s farm. In May 1887 they went north by rail to Ellendale and on by wagon to what is now McIntosh County, North Dakota. Christian and Gottlieb filed for land at Hoskins that June, and Christian helped his son build a sod house.[^memoir] In 1891 Christian bought 160 acres in the same section as Gottlieb’s tree claim, just across the line in Dickey County.[^patent]
+The family spent the first winter in the summer kitchen on Johann’s farm. In May 1887 Christian and Gottlieb’s family went north by rail to Ellendale and on by wagon to McIntosh County, in what is now North Dakota. Christian and Gottlieb filed for land at Hoskins that June, and Christian helped his son build a sod house.[^memoir] Gottfried stayed near Parkston and joined them after the winter of 1888.[^kulm] In 1891 Christian received the patent to 160 acres he had bought in the same section as Gottlieb’s tree claim, just across the line in Dickey County.[^patent]
 
 ## Later years
 
