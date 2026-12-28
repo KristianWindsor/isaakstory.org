@@ -8,6 +8,8 @@ aliases:
   - "Karl August Isaak"
   - "Isaak, Carl"
 related_ids:
+  - "johann-michael-isaak-1794"
+  - "georg-roloff-1797"
   - august-isaak-1839
   - founding-of-kulm-1815
   - tarutino-uprising-1815
@@ -19,8 +21,6 @@ related_ids:
   - "louise-struempske-isaak-1799"
   - "pabianice-poland"
   - "kulm-bessarabia"
-  - "johann-michael-isaak-1794"
-  - "georg-roloff-1797"
 dates: "12 August 1796 (preferred) – 25 August 1853"
 places:
   - "Brandenburg (uncertain)"
