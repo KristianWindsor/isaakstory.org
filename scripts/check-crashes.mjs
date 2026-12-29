@@ -194,6 +194,41 @@ await withScripts(async (load) => {
     }
   }
 
+  // Use the standing town before any walls come down. Both Next and Back
+  // fly through the destination survey, even when the year changes.
+  const { Viewfinder } = await load('viewfinder.js');
+  const { stops, crossings } = data('tour');
+  Object.assign(globalThis, { innerWidth: 1200, innerHeight: 800 });
+  function checkFlights(town, terrain) {
+    const controls = { site: town.site, terrain, el: { clientWidth: 1200, clientHeight: 800 } };
+    const finder = new Viewfinder({ terrain, controls, crossings });
+    finder.town = town;
+    finder.rect = { left: 400, top: 50, width: 750, height: 550 };
+    for (const [i, stop] of stops.entries()) {
+      if (stop.year !== town.year) continue;
+      const to = views.find(v => v.id === stop.photo);
+      for (const neighbor of [stops[i - 1], stops[i + 1]]) {
+        if (!neighbor) continue;
+        const from = views.find(v => v.id === neighbor.photo);
+        const end = finder.pose(to), move = finder.flight(finder.pose(from), end, [to, from]);
+        const leg = `${from.id} to ${to.id} in ${town.year}`;
+        check(move, `No clear flight from ${leg}`);
+        move.to = end; // normally set by look() when it takes the path
+        const middle = finder.advance(move, move.seconds / 2);
+        check(Number.isFinite(middle.focal + middle.cy + middle.q.w), `Invalid camera during ${leg}`);
+        const landmark = crossings.find(({ between }) => between.every(id => id === from.id || id === to.id));
+        if (landmark) {
+          const { pitch, bearing, midpoint } = landmark, direction = new Vector3(0, 0, -1).applyQuaternion(middle.q);
+          if (midpoint) check(Math.hypot(middle.p.x - midpoint[0], middle.p.z - midpoint[1]) < .001, `Missed the midpoint from ${leg}`);
+          const target = new Vector3().setFromSphericalCoords(1, (90 - pitch) * Math.PI / 180, (180 - bearing) * Math.PI / 180);
+          check(direction.angleTo(target) < .00001, `Lost the landmark from ${leg}`);
+        }
+        const landed = finder.advance(move, move.seconds / 2);
+        check(landed.p.distanceTo(end.p) < .001 && landed.q.angleTo(end.q) < .00001, `Missed the lens from ${leg}`);
+      }
+    }
+  }
+
   const kinds = new Set(), sound = { scream() {}, crash() {}, land() {} };
   let flown = 0, launched = 0;
   const asked = process.argv.slice(2).map(Number), years = asked.length ? asked : [1893, 1898, 1904, 1913, 1921, 2026];
@@ -201,6 +236,7 @@ await withScripts(async (load) => {
     const { survey, town, life } = open(year), eye = new Vector3(0, 10, 0), height = (x, z) => life.h(x, z), box = { x0: -4000, x1: 4500, z0: -2800, z1: SOUTH }, land = landscape(height, box);
     checkCemetery(life, year, box);
     checkHouses(survey, town);
+    checkFlights(town, life.terrain);
     if (year === 2026) {
       const origin = new Vector3(-124, height(-124, -60) + 5.6, -60);
       const roof = town.pick({ origin, direction: new Vector3(0, 1, 0) });

@@ -10,12 +10,15 @@ export class Tour {
   /**
    * `album` opens, closes, marks and mixes photographs, and `finder` flies the
    * camera. `year` and `show` read and change the survey, `fetch` loads one
-   * ahead of time and `label` names it. `clear` puts away a panel, map or ride,
+   * ahead of time and `label` names it. `beside` stands the visitor by a
+   * photographer. `clear` puts away a panel, map or ride,
    * and `busy` tells whether one is out. `say` shows a hint.
    */
-  constructor({ tour, sources, controls, album, finder, year, show, fetch, label, clear, busy, compact, say }) {
-    Object.assign(this, { sources, controls, album, finder, year, show, fetch, label, clear, busy, compact, say });
-    Object.assign(this, tour); // stops, places, minutes
+  constructor({ tour, sources, controls, album, finder, year, show, fetch, label, beside, clear, busy, compact, say }) {
+    Object.assign(this, { sources, controls, album, finder, year, show, fetch, label, beside, clear, busy, compact, say });
+    this.places = tour.places;
+    this.minutes = tour.minutes;
+    this.stops = tour.stops;
     this.index = -1;     // the stop reached so far, remembered while the visitor wanders
     this.open = false;   // the tour has the visitor, and its card is on the screen
     this.moving = false; // on the way to a stop
@@ -36,17 +39,18 @@ export class Tour {
 
   get stop() { return this.stops[this.index]; }
 
+  get count() { return (this.index + 1) + ' of ' + this.stops.length; }
+
   // ---- Going from stop to stop --------------------------------------------
 
   async visit(index, focus) {
     const trip = ++this.trip, current = () => trip === this.trip;
-    const { album, finder, controls } = this, stop = this.stops[index];
+    const { album, finder } = this, stop = this.stops[index];
     this.clear(); // first, because closing a panel moves the focus
     this.show(this.year()); // forget any other survey still loading
     this.index = index;
     this.open = this.moving = true;
     this.leaving = album.dialog.open ? album.view.id : null;
-    this.here = this.place(stop);
     this.tell(stop);
     if (focus) $('tour-title').focus({ preventScroll: true });
     const photo = album.views.find(v => v.id === stop.photo);
@@ -62,23 +66,20 @@ export class Tour {
         return;
       }
       if (this.year() !== stop.year) { this.pause(); return; }
-      // The visitor's own place goes ahead, and the camera makes a single flight:
-      // to the photograph if there is one, otherwise to where they stand.
+      // Leave the visitor beside the tripod. The camera flies straight to the photograph.
       finder.touring = true;
       if (!finder.held) finder.hold();
-      this.take(this.here);
-      let done = !photo; // or given up, with a message where the photograph would be
-      if (photo) this.steady(() => album.open(photo, stop.year).then(() => { done = true; }));
-      else if (album.dialog.open) {
-        this.leaving = null;
-        this.steady(() => album.close());
-      }
-      else finder.leave();
+      if (stop.place) this.take(this.place(stop));
+      else this.beside(photo);
+      // Opening the photograph moves focus. Keep the keyboard on the tour card.
+      const focused = document.activeElement;
+      let done = false;
+      album.open(photo, stop.year).then(() => { done = true; });
+      if ($('tour').contains(focused)) focused.focus({ preventScroll: true });
       $('hint').hidden = true;
-      const gone = () => photo && !album.dialog.open;
-      await until(() => !current() || gone() || !finder.held && !finder.move && (done || finder.view === photo));
+      await until(() => !current() || !album.dialog.open || !finder.held && !finder.move && (done || finder.view === photo));
       if (!current()) return;
-      if (gone()) { this.pause(); return; } // the visitor put the photograph away on the way there
+      if (!album.dialog.open) { this.pause(); return; }
       finder.touring = this.moving = false;
       this.leaving = null;
       this.date();
@@ -99,26 +100,10 @@ export class Tour {
     else c.hover(here);
   }
 
-  /** Opening or closing a photograph moves the focus. Keep the keyboard on Next. */
-  steady(action) {
-    const focused = document.activeElement;
-    action();
-    if ($('tour').contains(focused)) focused.focus({ preventScroll: true });
-  }
-
   /** Where to stand for a stop. The card leaves less room beside it in a smaller window. */
   place({ place }) {
     const { narrow, medium, ...wide } = this.places[place];
-    const size = this.compact() ? 'narrow' : innerWidth < 1200 ? 'medium' : 'wide', key = place + size;
-    if (this.spot?.key !== key) this.spot = { key, at: { ...wide, ...{ narrow, medium }[size] } };
-    return this.spot.at;
-  }
-
-  /** Is the visitor still at this stop, give or take some looking around? */
-  near() {
-    const { here, controls: { view, walking } } = this, far = Math.hypot(view.x - here.x, view.z - here.z);
-    if (walking !== 'look' in here) return false;
-    return walking ? far < 90 : far < here.dist * .5 && view.dist > here.dist * .45 && view.dist < here.dist * 2;
+    return { ...wide, ...(this.compact() ? narrow : innerWidth < 1200 ? medium : null) };
   }
 
   /** Every frame: step aside once the visitor goes off on their own. */
@@ -127,9 +112,9 @@ export class Tour {
     const { stop, album, stuck, leaving, controls: { view } } = this, photo = album.dialog.open ? album.view.id : null;
     $('tour-show').disabled = !album.ready || photo !== stop.photo;
     if (this.busy() || photo && photo !== stop.photo && photo !== leaving) { this.pause(); return; }
-    if (leaving && !photo || stuck && Math.hypot(view.x - stuck.x, view.z - stuck.z) > 150) this.pause();
+    if (leaving && !photo || stuck && Math.hypot(view.x - stuck.x, view.z - stuck.z) > 150) { this.pause(); return; }
     if (this.moving || stuck) return;
-    if (stop.photo ? !photo : !this.near() || this.year() !== stop.year) { this.pause(); return; }
+    if (!photo) { this.pause(); return; }
     // Dragging across to the town finds the answer too.
     if ($('tour-found').hidden && stop.when === 'model' && album.ready && album.showing < this.middle(stop)) this.answer();
   }
@@ -164,9 +149,9 @@ export class Tour {
   }
 
   invite() {
-    const { index, stops } = this, begun = index >= 0;
+    const begun = this.index >= 0;
     $('tour-start').querySelector('strong').textContent = begun ? 'Resume the tour' : 'Take a guided tour';
-    $('tour-start').querySelector('small').textContent = begun ? 'Stop ' + (index + 1) + ' of ' + stops.length : stops.length + ' stops · about ' + this.minutes + ' minutes';
+    $('tour-start').querySelector('small').textContent = begun ? 'Photo ' + this.count : this.stops.length + ' photos · about ' + this.minutes + ' minutes';
     $('tour-restart').hidden = !begun;
     $('tour-invite').hidden = this.open;
   }
@@ -187,11 +172,11 @@ export class Tour {
   // ---- The card -----------------------------------------------------------
 
   tell(stop) {
-    const { index, stops, album } = this;
+    const { index, album } = this;
     this.stuck = null;
     album.mark();
-    $('tour-count').textContent = index + 1 + ' of ' + stops.length;
-    $('tour-progress').style.width = (index + 1) / stops.length * 100 + '%';
+    $('tour-count').textContent = this.count;
+    $('tour-progress').style.width = (index + 1) / this.stops.length * 100 + '%';
     $('tour-title').textContent = stop.title;
     fill($('tour-story'), stop.text, { tab: true }); // the tour waits here
     $('tour-try').textContent = stop.try || '';
@@ -207,8 +192,6 @@ export class Tour {
     }));
     $('tour-back').hidden = !index;
     $('tour-next').querySelector('span').textContent = stop.next;
-    // With a photograph open the arrow keys move its divider. Otherwise they walk the visitor.
-    $('tour').toggleAttribute('data-keys', !!stop.photo);
     $('tour').hidden = false;
     $('tour-text').scrollTop = 0;
     document.body.classList.add('touring');
@@ -219,8 +202,8 @@ export class Tour {
   date() {
     const { stop, album, label } = this, now = this.year(), photo = album.views.find(v => v.id === stop.photo);
     const town = this.moving && now !== stop.year ? label(now) + ' → ' + label(stop.year) : label(this.moving ? stop.year : now);
-    const taken = photo && (/photograph|postcard/i.test(photo.date) ? photo.date : 'Photograph: ' + lower(photo.date));
-    const text = photo ? taken + ' · Town: ' + town : town;
+    const taken = /photograph|postcard/i.test(photo.date) ? photo.date : 'Photograph: ' + lower(photo.date);
+    const text = taken + ' · Town: ' + town;
     if ($('tour-when').textContent !== text) $('tour-when').textContent = text;
   }
 

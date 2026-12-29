@@ -148,6 +148,11 @@ if (!$pages || count($pages) !== count(array_unique($pages))) {
 if (!str_contains(body('/robots.txt'), "\nSitemap: https://isaakstory.org/sitemap.xml\n")) {
     $problems[] = 'robots.txt doesn’t name the sitemap';
 }
+// Visitors find every page at the top level from the homepage. The novel is left out on purpose.
+preg_match_all('~ href="(/[^"?#]*)~', body('/'), $links);
+foreach (array_diff(preg_grep('~^/[^/]+/?$~', $pages), $links[1], ['/novel/']) as $page) {
+    $problems[] = "The homepage doesn’t link to $page";
+}
 foreach ($pages as $page) {
     [$status, , $html] = get($page);
     preg_match_all('~<link rel="canonical" href="([^"]*)">~', $html, $canonical);

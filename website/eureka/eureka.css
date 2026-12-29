@@ -424,7 +424,7 @@ body:has(#album[open]) #experience > :not(#view, #atlas, #still) { opacity: 0; v
 #tour-back { border: 1px solid #bcb39c; }
 #tour-next { flex: 1; font-weight: 650; }
 
-/* A stop of the tour with a photograph: the card replaces the album's own way around. */
+/* The tour card replaces the album’s own way around. */
 .touring .album-nav, .touring #exit-photo { display: none; }
 .touring #album { padding-left: calc(2 * var(--gap) + min(365px, 38vw)); }
 .touring #plate-area { margin: 0 14px 0 0; }
