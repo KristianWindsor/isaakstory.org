@@ -1,5 +1,5 @@
 import { clamp, lerp, smooth } from './kit.js';
-import { rides, aimedAt, obstacles, roadAt, clearStart, touches } from './traffic.js';
+import { rides, aimedAt, obstacles, roadAt, clearStart, touches, touchesWall } from './traffic.js';
 import { Motion, approached, mph } from './motion.js';
 import { Mount, park, take } from './mount.js';
 import { Trail } from './ride-effects.js';
@@ -44,7 +44,7 @@ export class Riding {
     };
     $('boost').onclick = () => { this.flatOut = !this.flatOut; };
     $('seat').onclick = () => {
-      if (this.crash) this.crash.tracking = false;
+      if (this.crash?.begun) this.crash.tracking = false;
       this.first = !this.first;
       this.look = this.tilt = 0;
       $('seat').setAttribute('aria-pressed', this.first);
@@ -63,7 +63,7 @@ export class Riding {
       if (key === ' ' && e.target.tagName === 'BUTTON') return;
       if (!e.repeat) this.enableAudio();
       const action = { escape: 'dismount', e: 'dismount', c: 'seat', h: 'call', m: 'sound' }[key]
-        || (this.crash && { f: 'follow-house', j: 'jump', r: 'town-reset' }[key]);
+        || (this.crash?.begun && { f: 'follow-house', j: 'jump', r: 'town-reset' }[key]);
       if (action || [' ', '/', '-', '+', '='].includes(key)) {
         e.preventDefault();
         e.stopImmediatePropagation();
@@ -116,8 +116,30 @@ export class Riding {
     this.blocked = null;
   }
 
+  /** A building of somebody else's has come back. Don't leave anyone inside its walls. */
+  makeWay(life) {
+    const c = this.c, m = this.motion;
+    life.wreckage.returned = false;
+    if (m) {
+      if (!touchesWall(life.site, m.car, m.x, m.z, m.yaw)) return;
+      Object.assign(m, this.crash?.lastClear);
+      m.speed = m.side = 0;
+      clearStart(life, m, c.box);
+    } else if (c.walking && !c.flight && !c.free(c.view.x, c.view.z)) {
+      c.stop();
+      const [x, z] = c.clear(c.view.x, c.view.z);
+      for (const v of [c.view, c.goal]) Object.assign(v, { x, z });
+    }
+  }
+
+  /** Something of somebody else's crashes or lands. */
+  notice(what, x, z) {
+    if (this.motion) this.sound.far(what, Math.hypot(x - this.motion.x, z - this.motion.z));
+  }
+
   update(dt, life, panel) {
     const c = this.c;
+    if (life?.wreckage?.returned) this.makeWay(life);
     if (this.motion) {
       this.drive(dt);
       return;
@@ -254,10 +276,7 @@ export class Riding {
     m.update(dt, { drive, steer, brake, boost, still: c.still, playing: !!this.crash?.houses.length }, clear, this.model.slope || 0);
     if (this.quietPerson && !touches(m, this.quietPerson, 1)) this.quietPerson = null;
     if (m.crash && !c.still) {
-      if (!this.crash) {
-        this.crash = new Crash(this);
-        $('play').hidden = false;
-      }
+      this.crash ??= new Crash(this);
       this.crash.launch(this);
     } else if (m.crash?.thing) {
       // Reduced motion keeps the person in place. Holding the throttle
@@ -270,7 +289,10 @@ export class Riding {
       this.sound.crash(m.car, true);
       m.impact = 0;
     }
+    // Somebody else's building can be hit as well, even if nothing here has been knocked loose yet.
+    if (!c.still && life.wreckage?.houses.size) this.crash ??= new Crash(this);
     this.crash?.advance(dt, this);
+    if (this.crash?.begun && $('play').hidden) $('play').hidden = false;
     // Step out of the driver's seat to watch, but not for every sign and sapling.
     if (this.first && this.crash?.following) {
       this.first = false;
@@ -299,6 +321,7 @@ export class Riding {
       m.speed = m.side = 0;
     }
     m.lift = m.vy = 0;
+    m.turns = Math.ceil(m.turns);
     this.crash = null;
     this.invalidateShadow();
     $('play').hidden = true;
@@ -359,7 +382,7 @@ export class Riding {
   display(road, boost) {
     const m = this.motion;
     const put = (id, value) => { if ($(id).textContent !== value) $(id).textContent = value; };
-    if (this.crash) {
+    if (this.crash?.begun) {
       put('ride-message', this.crash.message);
       if ($('follow-house').getAttribute('aria-pressed') !== String(this.crash.following)) {
         $('follow-house').setAttribute('aria-pressed', this.crash.following);

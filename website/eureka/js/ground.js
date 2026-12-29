@@ -1,7 +1,7 @@
 // Terrain, streets and countryside. Streets, tracks and yards are painted into a mask from the town and
 // survey data; the shader turns the mask into dirt, grass, ballast and snow.
 import * as THREE from 'three';
-import { air, HAZE } from './materials.js';
+import { air, HAZE, LOOK } from './materials.js';
 import { bounds, centroid, clamp, lerp, smooth, area } from './kit.js';
 import { paintStrip, readStrip, SOUTH } from './cemetery-plan.js';
 
@@ -137,21 +137,28 @@ export class Ground extends THREE.Mesh {
       Object.assign(s.uniforms, air, u);
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWorld;').replace('#include <project_vertex>', 'vWorld = transformed;\n#include <project_vertex>');
       s.fragmentShader = s.fragmentShader.replace('#include <common>', /* glsl */`#include <common>
-        precision highp sampler2DArray; varying vec3 vWorld; uniform sampler2DArray uGround, uRelief; uniform vec3 uMean[8]; uniform sampler2D uMainA, uMainB, uAuxA, uAuxB, uNoise; uniform vec4 uFrame, uLakeBox; uniform sampler2D uLake; uniform vec3 uSection, uGrassA, uGrassB, uStraw, uSoil, uDirt; uniform float uBlend, uGreen, uCrop, uSnow, uCloud, uTime, uVeil, uAlt; ${HAZE}
+        precision highp sampler2DArray; varying vec3 vWorld; uniform sampler2DArray uGround, uRelief; uniform vec3 uMean[8]; uniform sampler2D uMainA, uMainB, uAuxA, uAuxB, uNoise; uniform vec4 uFrame, uLakeBox; uniform sampler2D uLake; uniform vec3 uSection, uGrassA, uGrassB, uStraw, uSoil, uDirt; uniform float uBlend, uGreen, uCrop, uSnow, uCloud, uTime, uVeil, uAlt; ${HAZE} ${LOOK}
         uniform sampler2D uZion;
         float gAo; vec2 gBump; float gShade; float gWater;
         float hash( vec2 p ) { vec3 q = fract( vec3( p.xyx ) * 0.1031 ); q += dot( q, q.yzx + 33.33 ); return fract( ( q.x + q.y ) * q.z ); }
-        float gFar;
-        vec4 pick( float layer, vec2 a, vec2 b, float m, inout vec2 bump, float w ) { vec4 c = mix( texture( uGround, vec3( a, layer ) ), texture( uGround, vec3( b, layer ) ), m ); c.rgb = mix( c.rgb, uMean[ int( layer ) ], gFar ); vec4 r = texture( uRelief, vec3( a, layer ) ); bump += ( r.rg * 2.0 - 1.0 ) * w; c.rgb /= uMean[ int( layer ) ]; return c; }`)
+        float gFar, gBumpy;
+        // Most of the ground is one or two materials. Look each one up only where it shows, because this shader is most of the work of a frame.
+        vec3 pick( float layer, vec2 a, vec4 da, vec2 b, vec4 db, float m, inout vec2 bump, float w ) {
+          vec3 mean = uMean[ int( layer ) ], c = mix( look( uGround, layer, a, da ).rgb, look( uGround, layer, b, db ).rgb, m );
+          if ( gBumpy > 0.0 ) bump += ( look( uRelief, layer, a, da ).rg * 2.0 - 1.0 ) * w;
+          return mix( c, mean, gFar ) / mean;
+        }`)
         .replace('#include <map_fragment>', /* glsl */`
         vec2 w = vWorld.xz, mk = ( w - uFrame.xy ) / uFrame.zw; float far = length( vWorld - cameraPosition ), inMask = step( 0.0, min( min( mk.x, mk.y ), min( 1.0 - mk.x, 1.0 - mk.y ) ) );
-        vec4 mask = mix( texture2D( uMainA, mk ), texture2D( uMainB, mk ), uBlend ) * inMask, aux = mix( texture2D( uAuxA, mk ), texture2D( uAuxB, mk ), uBlend ) * inMask;
+        vec4 mask = texture2D( uMainA, mk ), aux = texture2D( uAuxA, mk );
+        if ( uBlend > 0.0 ) { mask = mix( mask, texture2D( uMainB, mk ), uBlend ); aux = mix( aux, texture2D( uAuxB, mk ), uBlend ); }
+        mask *= inMask; aux *= inMask;
         ${readStrip}
         mask.rg = max( mask.rg, zion.rg );
         aux.b = max( aux.b, zion.b );
         vec4 n1 = texture2D( uNoise, w / 2300.0 ), n2 = texture2D( uNoise, w / 310.0 ), n3 = texture2D( uNoise, w / 37.0 );
-        gFar = smoothstep( 500.0, 2600.0, far ) * 0.92; vec2 ta = w / 24.0, tb = mat2( 0.8, 0.6, -0.6, 0.8 ) * w / 57.0; float tm = smoothstep( 0.35, 0.65, n2.b );
-        gBump = vec2( 0.0 ); vec2 none = vec2( 0.0 );
+        gFar = smoothstep( 500.0, 2600.0, far ) * 0.92; gBumpy = 1.0 - smoothstep( 60.0, 900.0, far ); vec2 ta = w / 24.0, tb = mat2( 0.8, 0.6, -0.6, 0.8 ) * w / 57.0; float tm = smoothstep( 0.35, 0.65, n2.b ); vec4 da = slopes( ta ), db = slopes( tb );
+        gBump = vec2( 0.0 );
         // open country: sod, stubble and plowed land in the quarter-sections of the federal survey
         vec2 sc = ( w - uSection.xy ) / uSection.z, q = sc * 4.0, cell = floor( q ), f = fract( q ); vec2 quarter = floor( sc * 2.0 );
         float outside = smoothstep( 120.0, 420.0, max( max( -1750.0 - w.x, w.x - 1790.0 ), max( -1560.0 - w.y, w.y - 1640.0 ) ) );
@@ -163,37 +170,46 @@ export class Ground extends THREE.Mesh {
         vec2 toLine = abs( fract( sc + 0.5 ) - 0.5 ) * uSection.z; float lane = min( toLine.x, toLine.y );
         float track = outside * ( 1.0 - smoothstep( 7.0, 13.0, lane + ( n2.g - 0.5 ) * 7.0 ) ) * 0.62 * smoothstep( 1.5, 4.0, lane + 1.4 );
         float dirt = max( track, smoothstep( 0.2, 0.62, mask.r + ( n3.r - 0.5 ) * 0.36 + ( n2.r - 0.5 ) * 0.16 ) ), yard = smoothstep( 0.12, 0.5, mask.g + ( n3.g - 0.5 ) * 0.3 ) * ( 1.0 - dirt ), cinder = smoothstep( 0.32, 0.72, mask.b + ( n3.b - 0.5 ) * 0.34 );
-        // grass
-        float dry = clamp( 0.5 + ( n1.r - 0.5 ) * 0.9 + ( n2.g - 0.5 ) * 0.8 + ( n3.a - 0.5 ) * 0.35, 0.0, 1.0 );
-        vec3 sod = mix( uGrassA, uGrassB, dry );
-        vec3 col = mix( pick( 1.0, ta, tb, tm, gBump, 1.0 - uGreen ).rgb, pick( 7.0, ta, tb, tm, gBump, uGreen ).rgb, uGreen ) * sod;
-        if ( tilled > 0.0 ) {
-          vec2 rows = hash( quarter + 3.1 ) < 0.5 ? w.yx : w.xy; vec3 land = mix( pick( 5.0, rows / 24.0, rows / 24.0, 0.0, none, 0.0 ).rgb * mix( uStraw, uGrassA, uCrop * 0.7 ), pick( 6.0, rows / 24.0, rows / 24.0, 0.0, none, 0.0 ).rgb * uSoil, isPlow );
-          col = mix( col, land * ( 0.86 + 0.28 * hash( quarter + strip ) ) * ( 0.88 + 0.24 * n2.a ), tilled * max( isPlow, isStubble ) );
-        }
-        col = mix( col, pick( 2.0, ta, tb, tm, gBump, yard ).rgb * mix( sod, uDirt, 0.45 ), yard * 0.8 );
-        vec2 warp = 0.095 * ( n3.gb - 0.5 );
-        vec3 grit = pick( 0.0, ta + warp, tb * 1.4 - warp, tm, gBump, dirt * 0.38 ).rgb;
-        vec3 earth = mix( vec3(1.0), grit, 0.48 ) * uDirt * vec3(1.08, 1.03, 0.97);
-        float ruts = mask.g * ( 1.0 - smoothstep( 110.0, 670.0, far ) );
-        earth *= ( 0.78 + 0.34 * n2.b + 0.13 * n3.a ) * ( 1.0 - 0.40 * ruts * (0.25 + n3.r) );
-        col = mix( col, earth, dirt ); col = mix( col, pick( 3.0, ta, tb, 0.3, gBump, cinder ).rgb * vec3( 0.17, 0.145, 0.12 ), cinder );
-        col = mix( col, col * vec3( 0.86, 1.02, 0.8 ), aux.b );
-        // finer grain close to the eye
-        float near = 1.0 - smoothstep( 12.0, 90.0, far );
-        if ( near > 0.0 ) {
-          float k = dirt > 0.5 ? 0.0 : cinder > 0.5 ? 3.0 : uGreen > 0.5 ? 7.0 : yard > 0.5 ? 2.0 : 1.0;
-          vec3 g = vec3( tb * 9.7 + 0.37 + warp, k );
-          col *= mix( vec3( 1.0 ), texture( uGround, g ).rgb / uMean[ int( k ) ], near * (0.72 - 0.49 * dirt) );
-          gBump += ( texture( uRelief, g ).rg * 2.0 - 1.0 ) * near * 0.4;
+        // snow lies thinner where traffic wore it down, and hides everything where it's deep
+        float cover = uSnow * smoothstep( 0.05, 0.5, 1.15 - dirt * 0.62 - cinder * 0.5 - yard * 0.12 - isPlow * tilled * 0.35 + ( n3.r - 0.5 ) * 1.0 + ( n2.a - 0.5 ) * 0.5 - aux.r * 0.5 );
+        vec2 warp = 0.095 * ( n3.gb - 0.5 ); vec4 bend = slopes( warp ); vec3 col = vec3( 0.0 );
+        if ( cover < 1.0 ) {
+          // grass
+          float dry = clamp( 0.5 + ( n1.r - 0.5 ) * 0.9 + ( n2.g - 0.5 ) * 0.8 + ( n3.a - 0.5 ) * 0.35, 0.0, 1.0 );
+          vec3 sod = mix( uGrassA, uGrassB, dry );
+          if ( uGreen < 1.0 ) col += pick( 1.0, ta, da, tb, db, tm, gBump, 1.0 - uGreen ) * ( 1.0 - uGreen );
+          if ( uGreen > 0.0 ) col += pick( 7.0, ta, da, tb, db, tm, gBump, uGreen ) * uGreen;
+          col *= sod;
+          if ( tilled > 0.0 ) {
+            bool turned = hash( quarter + 3.1 ) < 0.5; vec2 rows = turned ? ta.yx : ta; vec4 dr = turned ? da.yxwz : da;
+            float layer = 5.0 + isPlow; vec3 mean = uMean[ int( layer ) ], land = mix( look( uGround, layer, rows, dr ).rgb, mean, gFar ) / mean * mix( mix( uStraw, uGrassA, uCrop * 0.7 ), uSoil, isPlow );
+            col = mix( col, land * ( 0.86 + 0.28 * hash( quarter + strip ) ) * ( 0.88 + 0.24 * n2.a ), tilled * max( isPlow, isStubble ) );
+          }
+          if ( yard > 0.0 ) col = mix( col, pick( 2.0, ta, da, tb, db, tm, gBump, yard ) * mix( sod, uDirt, 0.45 ), yard * 0.8 );
+          if ( dirt > 0.0 ) {
+            vec3 grit = pick( 0.0, ta + warp, da + bend, tb * 1.4 - warp, db * 1.4 - bend, tm, gBump, dirt * 0.38 );
+            vec3 earth = mix( vec3(1.0), grit, 0.48 ) * uDirt * vec3(1.08, 1.03, 0.97);
+            float ruts = mask.g * ( 1.0 - smoothstep( 110.0, 670.0, far ) );
+            earth *= ( 0.78 + 0.34 * n2.b + 0.13 * n3.a ) * ( 1.0 - 0.40 * ruts * (0.25 + n3.r) );
+            col = mix( col, earth, dirt );
+          }
+          if ( cinder > 0.0 ) col = mix( col, pick( 3.0, ta, da, tb, db, 0.3, gBump, cinder ) * vec3( 0.17, 0.145, 0.12 ), cinder );
+          col = mix( col, col * vec3( 0.86, 1.02, 0.8 ), aux.b );
+          // finer grain close to the eye
+          float near = 1.0 - smoothstep( 12.0, 90.0, far );
+          if ( near > 0.0 ) {
+            float k = dirt > 0.5 ? 0.0 : cinder > 0.5 ? 3.0 : uGreen > 0.5 ? 7.0 : yard > 0.5 ? 2.0 : 1.0;
+            vec2 g = tb * 9.7 + 0.37 + warp; vec4 dg = db * 9.7 + bend;
+            col *= mix( vec3( 1.0 ), look( uGround, k, g, dg ).rgb / uMean[ int( k ) ], near * (0.72 - 0.49 * dirt) );
+            gBump += ( look( uRelief, k, g, dg ).rg * 2.0 - 1.0 ) * near * 0.4;
+          }
         }
         // Eureka Lake: open water, or ice under the winter's snow
         vec2 lk = ( w - uLakeBox.xy ) / uLakeBox.zw; vec4 lake = texture2D( uLake, lk ) * step( 0.0, min( min( lk.x, lk.y ), min( 1.0 - lk.x, 1.0 - lk.y ) ) );
         gWater = smoothstep( 0.42, 0.58, lake.r + ( n3.r - 0.5 ) * 0.1 );
         col = mix( col, uSoil * ( 0.7 + 0.5 * n3.g ), lake.g * 0.75 * ( 1.0 - gWater ) );
-        // snow, thinner where traffic wore it down
-        float cover = uSnow * smoothstep( 0.05, 0.5, 1.15 - dirt * 0.62 - cinder * 0.5 - yard * 0.12 - isPlow * tilled * 0.35 + ( n3.r - 0.5 ) * 1.0 + ( n2.a - 0.5 ) * 0.5 - aux.r * 0.5 );
-        vec2 sb = vec2( 0.0 ); vec3 white = mix( vec3( 1.0 ), pick( 4.0, ta, tb, tm, sb, 1.0 ).rgb, 0.8 ) * vec3( 0.84, 0.88, 0.95 ); col = mix( col, white, cover ); gBump = mix( gBump, sb, cover );
+        // snow
+        vec2 sb = vec2( 0.0 ); vec3 white = uSnow > 0.0 ? mix( vec3( 1.0 ), pick( 4.0, ta, da, tb, db, tm, sb, 1.0 ), 0.8 ) * vec3( 0.84, 0.88, 0.95 ) : vec3( 0.0 ); col = mix( col, white, cover ); gBump = mix( gBump, sb, cover );
         vec3 ice = mix( vec3( 0.34, 0.41, 0.46 ), white, smoothstep( 0.38, 0.66, n2.r * 0.6 + n3.g * 0.4 ) );
         col = mix( col, mix( vec3( 0.035, 0.05, 0.05 ), ice, uSnow ), gWater ); gBump *= 1.0 - gWater; gWater *= 1.0 - uSnow;
         // land outside the survey: hatched like a blank on the map, fading into open country
@@ -205,7 +221,7 @@ export class Ground extends THREE.Mesh {
         float veil = blank * ( 1.0 - lake.r ) * ( 0.36 + 0.55 * smoothstep( 10.0, 220.0, uAlt ) );
         col = mix( col, (paper * 0.68 + vec3(0.22, 0.20, 0.16)) * (1.0 - 0.27 * hatch), veil );
         gShade = 1.0 - 0.32 * uCloud * smoothstep( 0.5, 0.72, texture2D( uNoise, w / 9000.0 + vec2( uTime * 0.0011, uTime * 0.0004 ) ).r );
-        gAo = 1.0 - 0.72 * clamp( aux.r * 1.25, 0.0, 1.0 ); gBump *= 1.0 - smoothstep( 60.0, 900.0, far );
+        gAo = 1.0 - 0.72 * clamp( aux.r * 1.25, 0.0, 1.0 ); gBump *= gBumpy;
         diffuseColor.rgb = col * ( 0.6 + 0.4 * gAo );`)
         .replace('#include <normal_fragment_maps>', 'normal = normalize( normal + ( viewMatrix * vec4( gBump.x, 0.0, - gBump.y, 0.0 ) ).xyz * 0.75 );')
         .replace('#include <aomap_fragment>', 'reflectedLight.indirectDiffuse *= gAo; reflectedLight.indirectSpecular *= gAo * 0.5; reflectedLight.directDiffuse *= gShade;')

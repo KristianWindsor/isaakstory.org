@@ -19,7 +19,7 @@ related_ids:
 
 # August Isaak Sr. and Christine Ziegler
 
-Last researched 28 December 2026.
+Last researched 29 December 2026.
 
 **Two different fathers.** August Sr. of Tarutino was Johann’s son. [Gottlieb](gottlieb-isaak-1834.md) and his brother August of Kulm were Karl’s sons. Richard’s chart would make August Sr. and Gottlieb paternal first cousins. The missing proof is one generation above them.[^parents][^marry][^kulm][^chart]
 
@@ -82,6 +82,8 @@ Dates in the first column follow the local indexes where available. The age colu
 Christian’s son appears as Emanuel G. on the sheet, Emanuel C. on the family list and E.C. among his brother Gottlieb’s siblings in a candidate profile. The county transcription names both parents for **Emanuel Christian** on 10 May 1895. The candidate profile and list fit that entry. The same family list has Jacob H. (1892–1944) and Gotthilf (1887–1954). The Mercer cemetery index and GRHS give 25 August 1954 for Gotthilf. The latter adds 5 February 1887. Compare Gottlieb of Dodge, 7 November 1883 to 25 August 1961. The legislative directory lists uncle and nephew successively under Isaak.[^christian][^ik][^dodge][^grhs]
 
 In Fred’s family, the county births name Frederic and Magdalene Hildebrand for William Frederic on 9 October 1898 and Frederik and Magdalene for Bernard Leo on 15 September 1902. The lists have William Frederick and Bernhard. These are the two sons who fit the count in 1929. Keep them separate from William and Marie’s children.[^fred][^frednews][^ik][^chart]
+
+**An Albert who husked corn.** Albert Isaak of Hutchinson County came second in South Dakota’s cornhusking contest at Valley Springs on 31 October 1933, with 19 bushels net in 80 minutes. He picked 50 pounds more than the winner and lost the lead to penalties for corn left behind. On 9 November “Albert Isaak, Parkston” was eighth in the national contest at West Point, Nebraska, with 23.71 bushels, before about 45,000 spectators.[^husking] Two Parkston men fit, and both were 24. **William and Marie’s son Albert** was born on 12 August 1909 and died in 1935. The family list has 1912 for his birth. **Nathaniel’s son Albert Edis,** born on 19 September 1909, was the son of a farmer and trucker there. The chart has 1910.[^two-alberts] No record read so far connects either one to the contest. The Albert Edward of the GRHS index, 1903–1934, was a son of [Gottlieb of Kulm, North Dakota](christian-isaak-1821.md#gottlieb-18601947).
 
 ## The farm southwest of Parkston
 
@@ -161,6 +163,8 @@ Checked 27–28 December 2026. Footnotes give the precise editions and entry poi
 [^john]: [Johann’s family](https://ndgenweb.com/mercer/Isaak/JohannIsaakhistory.htm), opening and ten children from Fred through Helen, NDGenWeb, Fred S. Isaak’s notes.
 [^christian]: [Christian’s family](https://ndgenweb.com/mercer/Isaak/ChristianIsaakhistory.htm), opening dates and children from Gottlieb to Dorothy, NDGenWeb, Betty Perkins and Fred S. Isaak. [Mercer cemetery index](https://ndgenweb.com/mercer/Cemeteries/CountyCemIndex_I_J.html), Christian of Dodge, 8 February 1858 to 16 February 1911.
 [^fred]: [Friedrich’s family](https://ndgenweb.com/mercer/Isaak/FriedrichIsaak1859history.htm), opening and Mary through Gertrude, Fred S. Isaak’s notes. A search result for [FamilySearch 2H29-LY1](https://ancestors.familysearch.org/en/2H29-LY1/freiderich-isaak-1859-1929) suggests 15 November instead of December 5 for the wedding. Unopened lead only.
+[^two-alberts]: [William and Marie](https://ndgenweb.com/mercer/Isaak/WilliamIsaakhistory.htm), NDGenWeb, list of children, and the chart of 1952, [first son Johann Michel](../../sources/dakota/isaak-family-tree-1952.md#first-son-johann-michel), under John and Nathaniel. The birthdays are on WikiTree, for [William’s son](https://www.wikitree.com/wiki/Isaak-178) from Flegel’s genealogy and for [Albert Edis](https://www.wikitree.com/wiki/Isaak-269) from his grave. See the [audit](../topics/isaak-family-tree.md#readings-that-disagree).
+[^husking]: *Evening Huronite*, Huron, [1 November 1933, p. 3](https://newspaperarchive.com/huron-evening-huronite-nov-01-1933-p-3/) and [10 November 1933, p. 3](https://newspaperarchive.com/huron-evening-huronite-nov-10-1933-p-3/), reports by the Associated Press. The heading of the second page misprints its date as 9 November.
 [^frednews]: *Parkston Advance*, [21 February 1929](https://parkstonsd.historyarchives.online/viewer?fn=parkston_advance_usa_south_dakota_parkston_19290221_english_5&df=1&dt=5&cid=3064), p. 5 “Fred Issak”, and [28 February](https://parkstonsd.historyarchives.online/viewer?fn=parkston_advance_usa_south_dakota_parkston_19290228_english_5&df=1&dt=5&cid=3064), p. 5, Personal, Yankton, Welch and Krem items. [Transcription](../../sources/dakota/newspapers/parkston-advance-1929-02-21-fred-isaak.md).
 [^ik]: [Hutchinson birth transcriptions, I–K](https://genealogytrails.com/sdak/hutchinson/birthsIK.html), Richard A., Emanuel Christian, Richard, William Frederic, Bernard Leo and Edward Friedrich Isaak. Genealogy Trails, no filing dates.
 [^h]: [Hutchinson births, H](https://genealogytrails.com/sdak/hutchinson/birthsH.html), Hildebrand, Sophia through Leo, notably Bertha Louise, 4 November 1902.

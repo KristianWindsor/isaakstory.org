@@ -69,6 +69,23 @@ export function park(life, actor) {
   life.add(model);
 }
 
+/** Take a ride off the ground after its model has been placed there. A car turns somersaults, and a horse rears. */
+export function vault(model, { car, yaw, lift, turns }, firstPerson) {
+  model.position.y += lift;
+  const share = turns % 1;
+  if (share && car && !firstPerson) {
+    const spin = -turn * smooth(0, 1, share);
+    model.position.y += 3 * (1 - Math.cos(spin));
+    model.position.x -= Math.sin(yaw) * 3 * Math.sin(spin);
+    model.position.z -= Math.cos(yaw) * 3 * Math.sin(spin);
+    model.rotation.z += spin;
+  } else if (!car) {
+    const rear = clamp(lift / 5, 0, 1) * .78;
+    model.rotation.z += rear;
+    model.rider.rotation.z -= rear * .65;
+  }
+}
+
 export class Mount extends THREE.Group {
   constructor(life, ride) {
     super();

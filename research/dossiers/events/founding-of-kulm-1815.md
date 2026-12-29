@@ -30,7 +30,7 @@ related_ids:
 
 # Founding Kulm on the Kogilnik
 
-Last researched 2026-12-28.
+Last researched 2026-12-29.
 
 **The village dates to spring 1815.** People who had spent the winter in Moldavian villages began with huts in the valley. The families asked to build uphill. By the **1818** count, 624 people lived at Kulm, 75 houses were finished and another 33 were nearly ready. The settlers held the tract together. Officials counted 134 families by origin but only **108 after grouping**. An allotment number need not stand for all the people or even all the couples living there.[^treichel][^straub][^early][^common]
 
@@ -76,7 +76,7 @@ The best evidence is a **single row** in a table of former and present colony na
 | Office | Павловская (*Pavlovskaya*) | Corresponds in position and the name Paul to *Paulsberg*. The Russian form lacks the German “mountain”. The 1848 report calls Paulsberg the first official title and gives it about a year. The 1968 chapter notes its absence from parish books. The supposed dedication to Paul I is speculative.[^straub][^book] |
 | Imperial | Кульмская (*Kulmskaya*) | *Kulm*, also *Culm*. Treichel says after a few months, in memory of the 1813 battle in Bohemia. The report says the minister changed it but gives no reason. Dizanova dates the group order to autumn 1817. The near-contemporary survey says 1818. Prefer **in official use by 1818**. Kubyakin dates the order for Elisabeth to 16 October 1817. This is a lead for a group order, not yet a specific order for Kulm. Check the interval before local implementation.[^order][^officers][^dizanova][^road][^association] |
 
-Do not turn a form of the name into a different settlement or a separate party of immigrants. The first survey describes the village in two lines 2¼ versts long and 2¼ versts up from the river. The later one says 2½ for both. The copied description and identical land total argue against counting these as independent evidence of another move.[^early][^later]
+Do not turn a form of the name into a different settlement or a separate party of immigrants. The first survey describes the village in two lines 2¼ versts long and 2¼ versts up from the river. The later one says 2½ for both. A German printing of the first keeps 2¼ for the length but has a larger, blurred fraction for the distance, ⅓ or ½.[^early-german] The copied description and identical land total argue against counting these as independent evidence of another move.[^early][^later]
 
 ## What it took to build a house
 
@@ -220,6 +220,7 @@ Online texts, catalogues and scans checked December 27–28, 2026. Citations bel
 | Source | Contribution | Access and limitations |
 |---|---|---|
 | 1818 return printed in *Сынъ Отечества*, 1823[^early][^common][^road][^crops][^trades] | Contemporary houses, grouping, agriculture, trades, common possession and official names | Read the page images of both installments. Anonymous print. Scope and date from opening, not the scan’s file name. |
+| The same return in German, Kulm entry only[^early-german] | German wording for the 1818 figures, probably translated from the Russian. All agree with it except the distance from the river | One page in Fraktur without the name or date of its journal. |
 | Office table and Kornilovich survey in Sapozhnykov, 2026[^office][^manuscript] | Three names on a single row, pastoral districts, fuller land categories | Russian documents in Ukrainian edition, searchable text. Original inventory for 1245, not the handwritten table. The survey and 1823 publication overlap. |
 | Drefs, Kulm and Tarutino indexes, personal and death registers[^births][^deaths][^parish][^kin][^family] | Earliest named families, sponsors and holding | Indexes are derivative. Reused project transcriptions for the two register images. No private genealogy needed. |
 | 1848 community report and 1968 book[^straub][^book] | Move, rations, leader and competing family traditions | Read Konrad’s translation. The report has its own date and signatories. The later chapters draw on Treichel. |
@@ -241,6 +242,7 @@ Online texts, catalogues and scans checked December 27–28, 2026. Citations bel
 ## Citations
 
 [^early]: “Статистическія свѣдѣнія о Варшавскихъ колоніяхъ…”, *Сынъ Отечества* 87, no. 33 (1823), [opening p. 293](https://upload.wikimedia.org/wikipedia/commons/0/0a/%D0%A1%D1%8B%D0%BD_%D0%9E%D1%82%D0%B5%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%B0_1823_%D0%A2%D0%BE%D0%BC_087_688_%D1%81..pdf#page=299) with “нынѣ (1818)” and [Kulm pp. 308–10](https://upload.wikimedia.org/wikipedia/commons/0/0a/%D0%A1%D1%8B%D0%BD_%D0%9E%D1%82%D0%B5%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%B0_1823_%D0%A2%D0%BE%D0%BC_087_688_%D1%81..pdf#page=314). [Russian transcription](../../sources/bessarabia/kulm-1818-survey-ru.md) · [English translation](../../sources/bessarabia/kulm-1818-survey-en.md).
+[^early-german]: [“Kulm”](https://web138.webgo24-server52.de/siedlungen/kulm.pdf), one page from an unidentified German periodical, on a private site, read 29 December 2026. It begins “Sie ward 1815 angelegt.” The *St. Petersburgische Zeitschrift* 14 (1824) printed an account of the [Mennonite colonies on the Dnieper](https://neu.chortitza.org/wp-content/uploads/2023/07/St_Petersburgische_Zeitschrift_1824.pdf) in the same terms, *Deßjatinen*, *Faden* and *zum Ackerbau untaugliches Land*, so its volumes are the first place to look. That account names its Russian source, the *Severny Arkhiv* for 1824, nos. 3 and 4.
 [^common]: [Same, pp. 296–97](https://upload.wikimedia.org/wikipedia/commons/0/0a/%D0%A1%D1%8B%D0%BD_%D0%9E%D1%82%D0%B5%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%B0_1823_%D0%A2%D0%BE%D0%BC_087_688_%D1%81..pdf#page=302), colony heads and office, [pp. 300–302](https://upload.wikimedia.org/wikipedia/commons/0/0a/%D0%A1%D1%8B%D0%BD_%D0%9E%D1%82%D0%B5%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%B0_1823_%D0%A2%D0%BE%D0%BC_087_688_%D1%81..pdf#page=306), population, schools, redistribution and tenure. Square sazhen conversion also follows the stated yard equivalence in the Heimatbuch.
 [^road]: [Same, pp. 296–99](https://upload.wikimedia.org/wikipedia/commons/0/0a/%D0%A1%D1%8B%D0%BD_%D0%9E%D1%82%D0%B5%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%B0_1823_%D0%A2%D0%BE%D0%BC_087_688_%D1%81..pdf#page=302), imperial names, western group distances, river and roads.
 [^crops]: [Same, pp. 303–306](https://upload.wikimedia.org/wikipedia/commons/0/0a/%D0%A1%D1%8B%D0%BD_%D0%9E%D1%82%D0%B5%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%B0_1823_%D0%A2%D0%BE%D0%BC_087_688_%D1%81..pdf#page=309), left and right halves of sowing table, Kulm below Tarutino, meadow and oak brush.

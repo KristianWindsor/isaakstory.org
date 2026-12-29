@@ -13,7 +13,7 @@ fail() { echo "FAIL: $1"; php_errors; exit 1; }
 for file in $(git ls-files '*.php'); do php -l "$file"; done
 
 # The Dockerfile's command, on a free local port. Its workers would outlive it.
-PHP_CLI_SERVER_WORKERS=4 php -S 127.0.0.1:0 -t website website/index.php >"$log" 2>&1 &
+PHP_CLI_SERVER_WORKERS=4 php -d display_errors=0 -d log_errors=1 -S 127.0.0.1:0 -t website website/index.php >"$log" 2>&1 &
 disown # so that Bash doesn't report the kill below
 trap 'rm "$log"; pkill -P $!; kill $! 2>/dev/null' EXIT
 trap 'exit 131' QUIT # the one signal that skips the EXIT trap
@@ -64,6 +64,7 @@ if command -v deno >/dev/null; then
     deno run --no-config --no-lock --allow-read --allow-write --allow-env scripts/match-buildings.mjs --check
     deno run --no-config --no-lock --allow-read --allow-write --allow-env scripts/check-rides.mjs
     deno run --no-config --no-lock --allow-read --allow-write --allow-env scripts/check-multiplayer.mjs
+    deno run --no-config --no-lock --allow-read --allow-write --allow-env scripts/check-shared-crashes.mjs
     deno run --no-config --no-lock --allow-read --allow-write --allow-env scripts/check-crashes.mjs
     deno run --no-config --no-lock --allow-read --allow-write --allow-env scripts/check-modern-town.mjs
     deno run --no-config --no-lock --allow-read=website/eureka/data scripts/check-photographs.mjs
@@ -75,6 +76,7 @@ elif command -v node >/dev/null && [[ $(node -p 'parseInt(process.versions.node)
     node scripts/match-buildings.mjs --check
     node scripts/check-rides.mjs
     node scripts/check-multiplayer.mjs
+    node scripts/check-shared-crashes.mjs
     node scripts/check-crashes.mjs
     node scripts/check-modern-town.mjs
     node scripts/check-photographs.mjs
@@ -86,6 +88,7 @@ elif command -v node >/dev/null && node --experimental-default-type=module --ver
     node --experimental-default-type=module scripts/match-buildings.mjs --check
     node --experimental-default-type=module scripts/check-rides.mjs
     node --experimental-default-type=module scripts/check-multiplayer.mjs
+    node --experimental-default-type=module scripts/check-shared-crashes.mjs
     node --experimental-default-type=module scripts/check-crashes.mjs
     node --experimental-default-type=module scripts/check-modern-town.mjs
     node --experimental-default-type=module scripts/check-photographs.mjs

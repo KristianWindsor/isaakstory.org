@@ -81,10 +81,18 @@ export class RideSound {
     this.play('collapse', .57, this.effects, 0, short ? 1.35 : undefined);
   }
 
-  land(i) {
+  land(i, share = 1) {
     if (!this.ctx || this.ctx.currentTime - this.lastLanding < .28) return;
     this.lastLanding = this.ctx.currentTime;
-    this.play('collapse', .38 / (i + 1), this.effects, i ? 0 : 1.47, .93);
+    this.play('collapse', .38 / (i + 1) * share, this.effects, i ? 0 : 1.47, .93);
+  }
+
+  /** Somebody else's crash or landing, so many feet away. */
+  far(what, feet) {
+    const share = 1 / (1 + (feet / 170) ** 2);
+    if (share < .04) return;
+    if (what === 'crash') this.play('collapse', .5 * share);
+    else this.land(1, share);
   }
 
   endCrash() {

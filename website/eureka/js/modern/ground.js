@@ -1,6 +1,6 @@
 // The ground of 2026: lawns, walks, gravel and fields colored from the aerial photograph, and streets of asphalt with curbs.
 import * as THREE from 'three';
-import { air, HAZE } from '../materials.js';
+import { air, HAZE, LOOK } from '../materials.js';
 import { bounds, clamp, smooth } from '../kit.js';
 import { FRAME, FIELD, along } from './streets.js';
 import { paintStrip, readStrip } from '../cemetery-plan.js';
@@ -18,15 +18,15 @@ const outline = (g, poly, k) => { g.beginPath(); poly.forEach(([x, z], i) => g[i
 
 const SHARED = /* glsl */`
   precision highp sampler2DArray; varying vec3 vWorld; uniform sampler2DArray uGround, uRelief; uniform vec3 uMean[8];
-  uniform sampler2D uCover, uLawn, uPave, uShade, uCountry, uWet, uNoise; uniform vec4 uFrame; uniform float uCloud, uTime; ${HAZE}
+  uniform sampler2D uCover, uLawn, uPave, uShade, uCountry, uWet, uNoise; uniform vec4 uFrame; uniform float uCloud, uTime; ${HAZE} ${LOOK}
   vec2 gBump; float gAo, gShade, gRough, gWater;
-  vec3 skin( float layer, vec2 uv, float w ) { gBump += ( texture( uRelief, vec3( uv, layer ) ).rg * 2.0 - 1.0 ) * w; return texture( uGround, vec3( uv, layer ) ).rgb / uMean[ int( layer ) ]; }
+  vec3 skin( float layer, vec2 uv, vec4 d, float w ) { if ( w > 0.0 ) gBump += ( look( uRelief, layer, uv, d ).rg * 2.0 - 1.0 ) * w; return look( uGround, layer, uv, d ).rgb / uMean[ int( layer ) ]; }
   float edgeOf( vec4 c ) { return ( c.b * 255.0 - 128.0 ) / 5.0; }
   // How much of a pixel px feet wide is covered by a line of a given half width at distance s.
   float stripe( float s, float half_, float px ) { return clamp( ( s + half_ ) / px + 0.5, 0.0, 1.0 ) - clamp( ( s - half_ ) / px + 0.5, 0.0, 1.0 ); }
-  vec3 concrete( vec2 w, vec3 c, float far, float size ) {
-    vec4 a = texture2D( uNoise, w * 0.9 ), b = texture2D( uNoise, w / 23.0 ); float near = 1.0 - smoothstep( 15.0, 130.0, far );
-    vec2 q = abs( fract( w / size ) - 0.5 ) * size, px = max( fwidth( w ), vec2( 0.012 ) );
+  vec3 concrete( vec2 w, vec4 dw, vec3 c, float far, float size ) {
+    vec4 a = look( uNoise, w * 0.9, dw * 0.9 ), b = look( uNoise, w / 23.0, dw / 23.0 ); float near = 1.0 - smoothstep( 15.0, 130.0, far );
+    vec2 q = abs( fract( w / size ) - 0.5 ) * size, px = max( abs( dw.xy ) + abs( dw.zw ), vec2( 0.012 ) );
     float joint = max( stripe( size * 0.5 - q.x, 0.035, px.x ), stripe( size * 0.5 - q.y, 0.035, px.y ) );
     vec2 slab = floor( w / size ); float tone = fract( sin( dot( slab, vec2( 12.9898, 78.233 ) ) ) * 43758.5453 );
     gRough = 0.9; gBump += ( a.rg - 0.5 ) * 0.10 * near;
@@ -159,21 +159,33 @@ export class ModernGround extends THREE.Group {
       vec3 lawn = mix( vec3( .105, .125, .044 ), vec3( .215, .191, .089 ), n2.r );
       turf = mix( turf, lawn * ( .94 + .12 * n3.b ), zion.b );
       float lush = smoothstep( -0.02, 0.10, ( turf.g - turf.r ) / ( turf.g + turf.r ) ), close = 1.0 - smoothstep( 700.0, 2600.0, far ), near = 1.0 - smoothstep( 10.0, 85.0, far );
-      vec2 ta = w / 17.0, tb = mat2( 0.8, 0.6, -0.6, 0.8 ) * w / 41.0; float tm = smoothstep( 0.35, 0.65, n2.b );
+      vec2 ta = w / 17.0, tb = mat2( 0.8, 0.6, -0.6, 0.8 ) * w / 41.0; float tm = smoothstep( 0.35, 0.65, n2.b ), bumpy = 1.0 - smoothstep( 60.0, 900.0, far ), seen = step( 0.0001, bumpy );
+      vec4 dw = slopes( w ), da = dw / 17.0, db = slopes( tb );
+      float px = clamp( fwidth( w.x ) + fwidth( w.y ), 0.0, 3.0 ), slack = 0.10 + px * 0.12, wob = ( n3.r - 0.5 ) * 0.10; float hard = smoothstep( 0.5 - slack, 0.5 + slack, cover.r + wob * 0.5 ) * inTown, loose = smoothstep( 0.38, 0.62, cover.g + ( n3.b - 0.5 ) * 0.25 );
       // the picture gives the tone, the turf texture the blades
       turf = plain( turf, 1.16 ) * vec3( 1.36, 1.36, 1.10 );
-      vec3 blades = mix( skin( 1.0, ta, 0.55 * ( 1.0 - lush ) ), skin( 7.0, ta, 0.8 * lush ), 0.35 + 0.65 * lush ) * mix( vec3( 1.0 ), skin( 7.0, tb, 0.0 ), tm * 0.6 );
-      turf *= mix( vec3( 1.0 ), blades, close * 0.85 ); turf *= mix( vec3( 1.0 ), skin( 7.0, tb * 7.3 + 0.37, near * 0.5 ), near * 0.8 ); turf *= 0.9 + 0.2 * n3.g;
+      // Look a texture up only where it shows, because this shader is much of the work of a frame.
+      if ( hard < 1.0 && close > 0.0 ) {
+        vec3 blades = mix( skin( 1.0, ta, da, 0.55 * ( 1.0 - lush ) * seen ), skin( 7.0, ta, da, 0.8 * lush * seen ), 0.35 + 0.65 * lush );
+        if ( tm > 0.0 ) blades *= mix( vec3( 1.0 ), skin( 7.0, tb, db, 0.0 ), tm * 0.6 );
+        turf *= mix( vec3( 1.0 ), blades, close * 0.85 );
+        if ( near > 0.0 ) turf *= mix( vec3( 1.0 ), skin( 7.0, tb * 7.3 + 0.37, db * 7.3, near * 0.5 ), near * 0.8 );
+      }
+      turf *= 0.9 + 0.2 * n3.g;
       turf = mix( turf, vec3( 0.115, 0.092, 0.066 ) * ( 0.7 + 0.6 * n3.r ), shade.b * 0.75 * inTown );
       // walks, drives and lots
-      float px = clamp( fwidth( w.x ) + fwidth( w.y ), 0.0, 3.0 ), slack = 0.10 + px * 0.12, wob = ( n3.r - 0.5 ) * 0.10; float hard = smoothstep( 0.5 - slack, 0.5 + slack, cover.r + wob * 0.5 ) * inTown, loose = smoothstep( 0.38, 0.62, cover.g + ( n3.b - 0.5 ) * 0.25 );
-      vec3 photo = texture2D( uPave, mk ).rgb; vec2 was = gBump; gBump = vec2( 0.0 ); gRough = 1.0;
-      vec3 walk = concrete( w, plain( photo, 0.42 ) * vec3( 1.17, 1.16, 1.14 ), far, 5.0 );
-      vec3 grit = skin( 0.0, w / 6.5, 0.5 ) * 0.5 + skin( 0.0, tb * 5.1, 0.3 ) * 0.5; vec3 gravel = plain( photo, 0.72 ) * mix( vec3( 1.0 ), grit, 0.35 + 0.5 * near ) * ( 0.84 + 0.3 * n3.a ) * 0.93;
-      vec3 stone = mix( walk, gravel, loose ); float rough = mix( gRough, 1.0, loose ); gBump = mix( was, gBump, hard ); gRough = mix( 1.0, rough, hard );
       // grass grows over the edges of the concrete
-      col = mix( turf * ( 1.0 - 0.32 * smoothstep( 0.08, 0.42, cover.r ) * ( 1.0 - loose ) * near ), stone, hard );
+      col = turf * ( 1.0 - 0.32 * smoothstep( 0.08, 0.42, cover.r ) * ( 1.0 - loose ) * near );
       float wheel = smoothstep( .28, .85, zion.r + ( n3.r - .5 ) * .29 );
+      vec2 was = gBump; gBump = vec2( 0.0 ); gRough = 1.0; vec3 grit = vec3( 1.0 ); vec4 dp = dw / uFrame.zwzw;
+      if ( hard > 0.0 || wheel > 0.0 || inTown < 1.0 ) grit = skin( 0.0, w / 6.5, dw / 6.5, 0.5 * seen ) * 0.5 + skin( 0.0, tb * 5.1, db * 5.1, 0.3 * seen ) * 0.5;
+      if ( hard > 0.0 ) {
+        vec3 photo = look( uPave, mk, dp ).rgb;
+        vec3 walk = concrete( w, dw, plain( photo, 0.42 ) * vec3( 1.17, 1.16, 1.14 ), far, 5.0 );
+        vec3 gravel = plain( photo, 0.72 ) * mix( vec3( 1.0 ), grit, 0.35 + 0.5 * near ) * ( 0.84 + 0.3 * n3.a ) * 0.93;
+        col = mix( col, mix( walk, gravel, loose ), hard ); gRough = mix( 1.0, mix( gRough, 1.0, loose ), hard );
+      }
+      gBump = mix( was, gBump, hard );
       vec3 track = vec3( .48, .37, .255 ) * mix( vec3( 1.0 ), grit, .4 + .44 * near );
       col = mix( col, track * ( .81 + .36 * n3.a - .18 * zion.g ), wheel );
       // highways beyond the town
@@ -185,7 +197,7 @@ export class ModernGround extends THREE.Group {
         col = mix( mix( col, vec3( 0.24, 0.215, 0.18 ) * grit, on * 0.7 * ( 1.0 - smoothstep( 14.0, 17.0, abs( o ) + ( n3.r - 0.5 ) * 4.0 ) ) ), tar, on * lane ); gRough = mix( 1.0, rt, on * lane );
       }
       gWater = max( smoothstep( 0.42, 0.58, shade.g ), smoothstep( 0.45, 0.6, texture2D( uWet, wk ).r + ( n3.r - 0.5 ) * 0.12 ) * ( 1.0 - inTown ) );
-      col = mix( col, vec3( 0.022, 0.034, 0.028 ), gWater ); gBump *= ( 1.0 - gWater ) * ( 1.0 - smoothstep( 60.0, 900.0, far ) ); gRough = mix( gRough, 1.0, gWater );
+      col = mix( col, vec3( 0.022, 0.034, 0.028 ), gWater ); gBump *= ( 1.0 - gWater ) * bumpy; gRough = mix( gRough, 1.0, gWater );
       gAo = 1.0 - 0.62 * clamp( shade.r * 1.25, 0.0, 1.0 ) - 0.25 * shade.b; col *= 0.66 + 0.34 * gAo;`, {
       head: `uniform vec4 uRoads[ ${many} ]; uniform float uFresh[ ${many} ]; uniform sampler2D uZion;`,
       finish: /* glsl */`if ( gWater > 0.0 ) { vec3 eye = normalize( vWorld - cameraPosition ); float dip = clamp( - eye.y + ( texture2D( uNoise, vWorld.xz / 90.0 + uTime * 0.004 ).r - 0.5 ) * 0.05, 0.0, 1.0 );
@@ -208,7 +220,7 @@ export class ModernGround extends THREE.Group {
       col = asphalt( w, plain( photo, 0.8 ) * vec3( 0.75, 0.70, 0.605 ), far, vFresh );
       if ( vCurb > 0.5 && far < 1500.0 ) { // the concrete gutter
         float s = abs( g.x ) > abs( g.y ) ? w.y : w.x, px = max( fwidth( s ), 0.012 ), pw = max( fwidth( d ), 0.02 ), pan = smoothstep( -1.55 - pw, -1.55, d ); vec4 n = texture2D( uNoise, w / 3.1 ); float r = gRough;
-        vec3 mix_ = concrete( w, plain( photo, 0.4 ) * 1.02, far, 400.0 ) * ( 1.0 - 0.45 * stripe( 5.0 - abs( fract( s / 10.0 ) - 0.5 ) * 10.0, 0.03, px ) ) * ( 0.72 + 0.28 * smoothstep( 0.0, -1.0, d ) ) * ( 0.85 + 0.3 * n.g );
+        vec3 mix_ = concrete( w, slopes( w ), plain( photo, 0.4 ) * 1.02, far, 400.0 ) * ( 1.0 - 0.45 * stripe( 5.0 - abs( fract( s / 10.0 ) - 0.5 ) * 10.0, 0.03, px ) ) * ( 0.72 + 0.28 * smoothstep( 0.0, -1.0, d ) ) * ( 0.85 + 0.3 * n.g );
         col = mix( col, mix_, pan ); gRough = mix( r, 0.92, pan ); col *= 1.0 - 0.35 * stripe( abs( d + 1.58 ), 0.05, pw );
       }
       gAo = 1.0 - 0.45 * clamp( shade.r, 0.0, 1.0 ) - 0.22 * shade.b; gBump *= 1.0 - smoothstep( 40.0, 400.0, far );`, { head: 'varying float vCurb, vFresh;', vertex: 'attribute float curb, fresh; varying float vCurb, vFresh;//main vCurb = curb; vFresh = fresh;' });
@@ -248,8 +260,8 @@ export class ModernGround extends THREE.Group {
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('run', new THREE.Float32BufferAttribute(run, 2)); g.setIndex(idx);
     const m = surface('curbs', this.u, /* glsl */`
       vec2 mk = ( w - uFrame.xy ) / uFrame.zw; vec3 photo = texture2D( uPave, mk ).rgb; float loose = texture2D( uCover, mk ).g, px = max( fwidth( vRun.x ), 0.012 ); vec4 n = texture2D( uNoise, w / 2.7 + vWorld.y ), big = texture2D( uNoise, w / 31.0 );
-      vec3 stone = plain( photo, 0.42 ) * 1.15; col = concrete( w, stone, far, 400.0 ) * ( 1.0 - 0.45 * stripe( 5.0 - abs( fract( vRun.x / 10.0 ) - 0.5 ) * 10.0, 0.03, px ) ) * ( 0.8 + 0.3 * n.g ) * ( 0.86 + 0.28 * big.r );
-      if ( vRun.y < 0.5 ) { vec3 dust = plain( photo, 0.7 ) * skin( 0.0, w / 6.5, 0.4 ); col = mix( concrete( w, stone, far, 5.0 ), dust, smoothstep( 0.4, 0.6, loose ) ); }
+      vec3 stone = plain( photo, 0.42 ) * 1.15; vec4 dw = slopes( w ); col = concrete( w, dw, stone, far, 400.0 ) * ( 1.0 - 0.45 * stripe( 5.0 - abs( fract( vRun.x / 10.0 ) - 0.5 ) * 10.0, 0.03, px ) ) * ( 0.8 + 0.3 * n.g ) * ( 0.86 + 0.28 * big.r );
+      if ( vRun.y < 0.5 ) { vec3 dust = plain( photo, 0.7 ) * skin( 0.0, w / 6.5, dw / 6.5, 0.4 ); col = mix( concrete( w, dw, stone, far, 5.0 ), dust, smoothstep( 0.4, 0.6, loose ) ); }
       // from far off a curb is thinner than a pixel, so let it take the tone of the street
       col = mix( col, plain( photo, 0.5 ) * 0.8, smoothstep( 250.0, 900.0, far ) ); vec4 dim = texture2D( uShade, mk ); gAo = 1.0 - 0.62 * clamp( dim.r * 1.25, 0.0, 1.0 ) - 0.25 * dim.b; col *= 0.66 + 0.34 * gAo;`, { head: 'varying vec2 vRun;', vertex: 'attribute vec2 run; varying vec2 vRun;//main vRun = run;' });
     m.side = THREE.DoubleSide; const mesh = new THREE.Mesh(g, m); mesh.receiveShadow = true; this.curbMesh = mesh; return mesh;
