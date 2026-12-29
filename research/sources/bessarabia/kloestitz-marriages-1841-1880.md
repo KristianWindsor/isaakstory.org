@@ -9,9 +9,9 @@ publisher: "Black Sea German Research (BSGR)"
 place: "Klöstitz parish, Bessarabia"
 period: "1841–1880"
 scope: "Index of 524 marriages, alphabetical by groom, with ages and fathers. It covers only 1841–1844, 1849–1850, 1865–1866, 1871 (one entry), 1872–1873 and 1880."
-transcription: "Table cells extracted from the PDF’s text layer by position. A second extraction gave the same rows. Remarks that wrap in the PDF run on one line here. Not compared with the registers."
+transcription: "Table cells extracted from the PDF’s text layer by position and checked cell by cell against a second reading of the PDF and the page images, with no differences. Remarks that wrap in the PDF run on one line here. Not compared with the registers."
 relevance: "Gives ages and fathers for the marriages of Karolina Isaak Borth’s children Justina in 1866 and Friedrich in 1873. No Isaak appears."
-note: "“Groom” and “Bride” are added to the names of the two age columns. Blank cells, incomplete dates and spelling variants are as printed."
+note: "An index, with misreadings of its own: Judith Walker’s index has another date for 7% of the marriages found in both. “Groom” and “Bride” are added to the names of the two age columns. Blank cells, incomplete dates and spelling variants are as printed."
 related:
   - "kloestitz-marriages-1834-1843.md: BSGR’s index of the parish, mostly from other films. It includes all 35 marriages given here for 1841–1843, twelve of them from the same film, 1768397-2."
 pages:
