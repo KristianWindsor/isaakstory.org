@@ -97,7 +97,8 @@ export class Players {
         // Somebody to talk to
         p.near = people.filter(q => q !== p && Math.hypot(q.x - p.x, q.z - p.z) < 6.5 && Math.abs(q.y - p.y) < 1.5)
           .sort((a, b) => Math.hypot(a.x - p.x, a.z - p.z) - Math.hypot(b.x - p.x, b.z - p.z)).slice(0, 3);
-        if (p.stay || p.rig || p.stroll) continue;
+        // Someone up on a step or a bench stays there. `floors` tells how far a porch goes.
+        if (p.stay || p.rig || p.stroll || p.on > .8 && !p.building) continue;
         p.spots = this.spots(p, people, taken, rooms.get(scene));
         for (const spot of p.spots) taken.push([p, [p.mark.x, p.mark.z], spot]);
         if (p.spots[1]) taken.push([p, ...p.spots]);

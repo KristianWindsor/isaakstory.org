@@ -47,6 +47,7 @@ await withScripts(async load => {
       if (!crowded) return;
       for (const p of players.list) {
         if (p.rig || p.y - life.h(p.x, p.z) > 3.5 || Math.hypot(p.x - p.mark.x, p.z - p.mark.z) < .3) continue;
+        if (!p.building && !p.stroll && p.on > .8) fail(`${here}: ${names.get(p)} steps off into the air`);
         if (!p.building && life.site.at(p.x, p.z, true)) fail(`${here}: ${names.get(p)} walks into a building at ${p.x.toFixed(1)}, ${p.z.toFixed(1)}`);
         for (const q of wagons) if (inWagon(q, p.x, p.z)) fail(`${here}: ${names.get(p)} walks into a wagon at ${p.x.toFixed(1)}, ${p.z.toFixed(1)}`);
         for (const o of players.groups.get(p.scene)) if (o !== p && !o.stroll && !o.rig && close(o, p) < Math.min(.95, Math.hypot(o.mark.x - p.mark.x, o.mark.z - p.mark.z) * .8)) fail(`${here}: ${names.get(p)} and ${names.get(o)} bump into each other`);
