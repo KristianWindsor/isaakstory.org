@@ -55,6 +55,7 @@ git ls-files -- 'research/sources/*.md'
 git grep -il -e sofiental -e sophiental -e софиенталь -- research/sources
 ```
 
+- Look for a saved copy before calling a source blocked. The original checkout keeps some in two folders that Git ignores and you may read. `research/bsg_pdfs_/` has Black Sea German Research’s parish lists under the filenames in their web addresses. `research/saved_pages_/` has pages saved from other sites that refuse scripts. Cite the original address.
 - Read around matches. In the April 1878 [*Mosel* manifest](sources/dakota/mosel-1878-04-13-passenger-manifest.md), a surname search finds two of the eleven Isaaks because of ditto marks. The [searchable table](sources/dakota/mosel-1878-04-13-passenger-manifest-formatted.md) finds all eleven. Check readings against the transcription.
 - Work through any supplied files or inventory systematically. In the original checkout, search the same folder read-only with `rg -il -t md 'sofiental|sophiental' research/sources`. Respect ignore rules. Treat uncommitted material as private leads. Mention it only in the conversation.
 

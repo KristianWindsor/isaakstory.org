@@ -63,7 +63,7 @@ The January and July 1919 editions of the *Rand McNally Bankers Directory* list 
 
 **Two later names can mislead.** The Comptroller reports a receiver for First National on 20 August 1920. The January 1921 directory dates **Guaranty State Bank** to 1920. Its later listings carry the same 78-166 transit number as German Bank. **Eureka State Bank** dated its own opening to 2 March 1931. Both banks came too late for the courtship.[^banks][^charter][^later][^club]
 
-**Both buildings seem to be standing.** German Bank put up a brick building at 229 Market in 1907. It is now 702 7th Street. Farmers & Merchants built at 112–113 Market the same year. The state’s building survey names it at 610 7th Street, then the VFW hall and now a bar and grill, and noted that the bank vault remained inside. [The Eureka dossier](../places/eureka-south-dakota.md#two-banks-and-a-drugstore) has the maps and measurements.[^bank-buildings]
+**Both buildings are standing.** German Bank put up a brick building at 229 Market in 1907. It is now 702 7th Street. Farmers & Merchants built at 112–113 Market the same year. The state’s building survey names it at 610 7th Street, then the VFW hall and now a bar and grill, and noted that the bank vault remained inside. [The Eureka dossier](../places/eureka-south-dakota.md#two-banks-and-a-drugstore) has the maps and measurements.[^bank-buildings]
 
 Guaranty’s vice president was **A. F. Isaak** in January 1922, July 1923, January 1925 and July 1930. The July 1921 printing looks like “A. F. Isook.” This is very probably Albert. He is the only adult Isaak with that initial in the 1920 census of the town, and the initials match his marriage return. On 12 July 1920 the Commercial Club elected A. F. Isaak, Fred Hepperle, Philip Schamber and Carl Vorlander to the same board. Hepperle became one of Guaranty’s first officers that autumn. Organizing papers with a signature would settle it.[^listings][^workers][^wedding][^club]
 
@@ -170,7 +170,7 @@ Web pages and catalogs checked 26 December 2026. On 27 December rechecked the Sa
 
 ## Citations
 
-[^parents]: BSGR, *Glueckstal Births & Marriages*, [Rösch group 3668](https://blackseagr.org/pdfs/st-petes/Glueckstal_bm%20-%20Q-Z.pdf#page=62), 1867 no. 99, and [Trefz group 4515](https://www.blackseagr.org/pdfs/st-petes/Glueckstal_bm%20-%20Q-Z.pdf#page=267), 1869 no. 6. [State birth entries](../../sources/dakota/grosz-jutzy-roesch-birth-index-1890-1925.md) for the Grosz and Jutzy households.
+[^parents]: BSGR, *Glueckstal Births & Marriages*, [Rösch group 3668](https://blackseagr.org/pdfs/st-petes/Glueckstal_bm%20-%20Q-Z.pdf#page=62), 1867 no. 99, and [Trefz group 4515](https://www.blackseagr.org/pdfs/st-petes/Glueckstal_bm%20-%20Q-Z.pdf#page=271), 1869 no. 6. [Transcription](../../sources/bessarabia/glueckstal-roesch-trefz-1833-1900.md#glueckstal-births--marriages). [State birth entries](../../sources/dakota/grosz-jutzy-roesch-birth-index-1890-1925.md) for the Grosz and Jutzy households.
 
 [^cousins]: [Northern State interview](https://digitalcollections.northern.edu/digital/api/collection/oralhistories/id/3618/download), RB-100_0185 near 01:00 and RB-100_0186 at 22:00–26:00. The lost child and the 1902 namesake are separate.
 
