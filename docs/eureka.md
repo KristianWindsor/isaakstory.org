@@ -56,12 +56,13 @@ There is one town and one camera. [viewfinder.js](../website/eureka/js/viewfinde
 
 ### What a photograph shows
 
-Open [Main Street in 1913](http://localhost:8000/eureka/#1913/photo/main-west) and press and hold the picture. The awnings, the heights of the fronts and the two low shops on the site of Straub’s store come from it. The survey files keep what the map says, so put a measurement here instead, with a `why`:
+Open [Main Street in 1913](http://localhost:8000/eureka/#1913/photo/main-west) and press and hold the picture. The awnings, the heights of the fronts and the two low shops on the site of Straub’s store come from it. The survey files keep what the map says, so put a measurement here instead, with a `why`. Give it to every survey in which the same building stands, so that a shop or an elevator doesn’t change shape from year to year:
 
-- **Shopfronts.** In `looks.json`, `cornice` gives the top of a front for each survey and `awning` a canvas awning (`top`, `edge` and how far `out`). Both are feet above the ground at the front.
-- **Elevators.** `measured` gives the `eaves`, roof `pitch` and `top` of the cupola, in feet above the ground at the middle of the body. `cupola` moves its middle. `plan` is a single outline for a body and sheds under one roof.
-- **Trees, poles, lamps and fences.** Add them to `pictured` in `town.json`. A `lamp` is a lantern on a post, a `standard` has a globe and a `fence` follows a `line`, with optional heights for its `rails` and a `gap` between posts. `winter` names the photograph in which a tree is bare. It has leaves the rest of the time.
-- **Things from another year.** A scene’s `without` names mapped buildings and `pictured` items that can’t be seen in the photograph. `before` adds buildings that stood there instead. They change over while the camera moves, and the map’s buildings return when the picture closes.
+- **Shopfronts.** In `looks.json`, `cornice` gives the top of a front for each survey and `awning` a canvas awning (`top`, `edge` and how far `out`). Both are feet above the ground at the front. `until` ends a color with the last survey before another building took the place.
+- **Elevators.** `measured` gives the `eaves`, roof `pitch` and `top` of the cupola, in feet above the ground at the middle of the body. `cupola` moves its middle, and `turned` runs its ridge the other way. `plan` is a single outline for a body and sheds under one roof. A granary that later became the elevator takes the same eaves and pitch.
+- **Trees, poles, lamps and fences.** Add them to `pictured` in `town.json`. A `lamp` is a lantern on a post, a `standard` has a globe and a `fence` follows its `lines`, with optional heights for its `rails` and a `gap` between posts. Close a fence around the whole yard, and carry a row of lamps to its end. Panels leave room for the sheds on the map.
+- **One tree in every year.** A tree keeps its limbs from survey to survey, and only its height and leaves change. `wide` sets the spread of the crown and `forks` how often the limbs divide. `winter` names a photograph that shows the tree bare. With `only`, it’s seen in that photograph and nowhere else.
+- **Things from another year.** A scene’s `without` names mapped buildings and `pictured` items that can’t be seen in the photograph. `before` adds buildings that stood there instead. They change over while the camera moves, and the map’s buildings return when the picture closes. Use the mapped building’s ID as the `seed` of one that stood there in other years, so that it keeps the same paint and windows.
 
 ### People and things in a photograph
 

@@ -138,7 +138,7 @@
     {
       "view": "rail",
       "why": "John Ell’s tall elevator burned on 20 July 1896, and the map of October 1898 has a lower one in its place. The 1893 map gives the plan of the tall one and the photograph its height. The map also has the Bazaar and Vorlander elevators, an office and an ice house that don’t show in the photograph. One boxcar stands between the two nearest elevators. The cars beyond are approximate.",
-      "clear": [[[694, 90], [715, 90], [882, 689], [860, 689]]],
+      "clear": [[[694, 90], [715, 90], [882, 689], [956, 955], [934, 955], [860, 689]]],
       "rigs": [["boxcar", 812.3, 708.5, 335.4]],
       "without": ["f6-elevator-1", "f6-office-1", "f5-elevator-2", "g5-elevator-1", "f7-ice-1"],
       "before": [{"id": "f6-elevator-1-before", "seed": "f6-elevator-1", "use": "", "kind": "elevator", "eaves": 43, "tower": {"top": 75, "roof": "gable", "poly": [[714.5, 466.4], [717.0, 475.0], [728.5, 471.8], [726.0, 463.2]]}, "look": {"measured": {"years": [1898], "eaves": 35.5, "pitch": 0.81, "top": 54.6, "turned": true}}, "parts": [{"poly": [[727.5, 454.8], [707.9, 460.3], [714.2, 482.7], [733.8, 477.2]], "storeys": 1}, {"poly": [[719.5, 426.2], [699.9, 431.7], [707.9, 460.3], [727.5, 454.8]], "storeys": 1, "height_photo": ["photo-market", 28.5]}, {"poly": [[707.6, 460.0], [695.2, 463.4], [707.3, 506.7], [719.7, 503.3]], "porch": true}, {"poly": [[698.3, 477.2], [685.5, 480.7], [688.2, 490.2], [701.0, 486.6]], "storeys": 1}]}]
