@@ -34,7 +34,7 @@ related_ids:
 
 # Sophiental, Akkerman district, Bessarabia
 
-Last researched 2026-12-28 for the Schulz households.
+Last researched 2026-12-28 for the Schulz households and 2026-12-29 for the rules of 1871.
 
 **There was a settlement at the wells before the Isaaks came.** The imperial list compiled from 1859 returns calls it Karpenko, gives it a second name very close to Sophiental and counts 18 yards and 72 people. Its alphabetical index explicitly sends the reader from *Софіенталь* to that same entry. The official comparison of 1870 and 1875 puts the village 18 versts from Akkerman, with 36 houses in the first year and 42 in the second.[^early][^returns]
 
@@ -206,7 +206,7 @@ Gottlieb called election as village head a misfortune. He understood that the co
 
 Deferral was possible elsewhere. At Hoffnungsfeld the second lease in 1878 reportedly provided for paying only half the 4,000 rubles in bad harvests during the first three years and making up the balance with 6% in the last two. Even Neu-Posttal's own history has conflicting first terms, ten years at 1.10 and twelve at 1.18. None supplies the wording for Sophiental.[^credit][^posttal]
 
-**The newest law pointed back to the lease.** Article 15 of the rules of 4 June 1871 covers former colonists still registered in their home communities who had settled in separate villages on private estates under term contracts. Their contracts were to settle their land relations. Sophiental fits, since the parish still called Gottlieb a Kulm colonist in 1869. See [what the law said](../events/sofiental-rent-dispute-1873.md#what-the-law-said).[^rules1871]
+**The newest law left the land question to the lease.** Article 15 of the rules of 4 June 1871 covers former colonists still registered in their home communities who had settled in separate villages on private estates under term contracts. Their contracts were to settle their land relations. Sophiental fits. The parish called Gottlieb a Kulm colonist in 1869 and still a Kulm settler in 1876. See [what the law said](../events/sofiental-rent-dispute-1873.md#what-the-law-said).[^rules1871]
 
 **Which court?** Egunov's Postal heading prints justice sections **1—2—4**, with separate numbers for the peace mediator and the investigator. The 1874 calendar prepared in September 1873 names Tabuch, Brunovsky and Puzinsky in sections 1, 2 and 4. Brunovsky chaired the congress. Those names may help locate the papers. There is no evidence those three sat together, that the later boundaries applied that September or even that the congress heard the case. The old Akkerman uezd court had ceased in 1869.[^returns][^bench][^izmail]
 

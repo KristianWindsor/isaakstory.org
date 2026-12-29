@@ -12,7 +12,7 @@ place: "Bessarabia oblast; Akkerman town and uezd"
 period: "About 1873 (compilation date not stated)"
 scope: "Extract: every entry headed Akkerman town or uezd, plus the governor, the oblast board for settlers' affairs, the circuit court's president and the senior notary."
 relevance: "Names Akkerman's officials around the time of the rent hearing in Gottlieb Isaak's memoir: 5 district and 19 honorary justices of the peace, the peace mediators, the zemstvo board and the notaries."
-note: "Kept as printed: the misprints 'Участа' (p. 56), 'Секрегарь' (p. 33) and 'Өеодороровичъ' (p. 123), and the variant spellings Баласъ/Балласъ, Мелишевъ/Мелешевъ and Өеодоровичъ/Федоровичъ. 'Лешпа-Македонъ' (p. 42) is an uncertain reading. Printed page N is PDF page N + 6."
+note: "Kept as printed: 'Участа' (p. 56), 'Секрегарь' (p. 33), 'Өеодороровичъ' (p. 123), 'Буришкевичъ' (p. 124, for Пуришкевичъ) and the variants Баласъ/Балласъ, Мелишевъ/Мелешевъ and Өеодоровичъ/Федоровичъ. 'Лешпа-Македонъ' (p. 42) is an uncertain reading. Names to recheck against the scan, since both Novorossiisk calendars differ: Гишинскій, Тарновскій and Георгій Станчуловъ (p. 41), Билинскій (p. 42) and Василій Киріенко (p. 61). Printed page N is PDF page N + 6."
 related:
   - "bessarabian-address-calendar-1873-trimmed-akkerman-en.md: English translation."
   - "justices-of-the-peace-brockhaus-efron-1896-ru.md: how the justices and their congress worked."

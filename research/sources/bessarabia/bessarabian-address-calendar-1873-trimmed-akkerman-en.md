@@ -13,7 +13,7 @@ place: "Bessarabia oblast; Akkerman town and uezd"
 period: "About 1873 (compilation date not stated)"
 scope: "Extract: every entry headed Akkerman town or uezd, plus the governor, the oblast board for settlers' affairs, the circuit court's president and the senior notary."
 relevance: "Names Akkerman's officials around the time of the rent hearing in Gottlieb Isaak's memoir: 5 district and 19 honorary justices of the peace, the peace mediators, the zemstvo board and the notaries."
-note: "Misprints are listed in the Russian file. '(Otk.)' (p. 103) is left unexplained, as printed."
+note: "Misprints and names to recheck are listed in the Russian file. '(Otk.)' (p. 103) is left unexplained, as printed."
 related:
   - "bessarabian-address-calendar-1873-trimmed-akkerman-ru.md: Russian original."
   - "justices-of-the-peace-brockhaus-efron-1896-trimmed-en.md: how the justices and their congress worked."
@@ -45,7 +45,7 @@ ADDRESS-CALENDAR.
 
 Governor: Major General of His Imperial Majesty's Suite Nikolai Ignatyevich Shebeko.
 
-Vice-Governor: Actual State Counsellor Sergei Feodorovich Tansky.
+Vice-Governor: Actual State Councillor Sergei Feodorovich Tansky.
 
 […]
 
@@ -69,7 +69,7 @@ a) Appointed with Imperial consent:
 
 Major General Aleksei Vasilyevich Novogorodtsev.
 
-Court Counsellor Aristid Pavlovich Sinesko.
+Court Councillor Aristid Pavlovich Sinesko.
 
 b) Chosen by the Marshals of the Nobility:
 
@@ -113,7 +113,7 @@ Collegiate Secretary Ivan Yakovlevich Melishev.
 
 Secretary
 
-Titular Counsellor Andrei Petrovich Radulov.
+Titular Councillor Andrei Petrovich Radulov.
 
 <!-- source_page: 34 -->
 
@@ -147,21 +147,21 @@ Collegiate Registrar Ivan Vasilyevich Popov.
 
 Ispravnik [uezd police chief]
 
-Collegiate Counsellor Yegor Alekseyevich Derozhinsky.
+Collegiate Councillor Yegor Alekseyevich Derozhinsky.
 
 Assistant Ispravnik
 
-Court Counsellor Andrei Andreyevich Leikht.
+Court Councillor Andrei Andreyevich Leykht.
 
 <!-- source_page: 41 -->
 
 Permanent Assessor
 
-Titular Counsellor Konstantin Fomich Vyrgolich.
+Titular Councillor Konstantin Fomich Vyrgolich.
 
 Secretary
 
-Titular Counsellor Demosfen Kiriakovich Anastasyev.
+Titular Councillor Demosfen Kiriakovich Anastasyev.
 
 Pristavs [rural police officers]:
 
@@ -195,9 +195,9 @@ Collegiate Assessor Vasily Klementyevich Bilinsky.
 
 Assistant Pristavs:
 
-Titular Counsellor Andrei Kirillovich Ginkov.
+Titular Councillor Andrei Kirillovich Ginkov.
 
-Titular Counsellor Stepan Kassiyanovich Girzhev.
+Titular Councillor Stepan Kassiyanovich Girzhev.
 
 Gubernial Secretary Ivan Yegorovich Leshpa-Makedon.
 
@@ -253,7 +253,7 @@ Peace Mediators:
 
 Of the 1st Section
 
-Titular Counsellor Konstantin Grigoryevich Grosu.
+Titular Councillor Konstantin Grigoryevich Grosu.
 
 Of the 2nd Section
 
@@ -261,7 +261,7 @@ Nobleman Konstantin Vasilyevich Laskari.
 
 His deputy [kandidat]
 
-Titular Counsellor Nikolai Nikolayevich Donich.
+Titular Councillor Nikolai Nikolayevich Donich.
 
 b) For Akkerman uezd:
 
@@ -375,7 +375,7 @@ e) Akkerman.
 
 Treasurer
 
-Court Counsellor Yakov Mikhailovich Sukhino.
+Court Councillor Yakov Mikhailovich Sukhino.
 
 Assistant Treasurer
 
@@ -401,7 +401,7 @@ e) Akkerman Customs Post.
 
 Manager
 
-Titular Counsellor Petr Khrisanfovich Petechinsky.
+Titular Councillor Petr Khrisanfovich Petechinsky.
 
 Assistant Manager
 
@@ -435,7 +435,7 @@ Andrei Ivanovich Solon-Babkin.
 
 Collegiate Assessor Ivan Feodorovich Shcherbina.
 
-Titular Counsellor Aleksandr Plyatsidovich Korzun.
+Titular Councillor Aleksandr Plyatsidovich Korzun.
 
 Clerk and Bookkeeper
 
@@ -451,7 +451,7 @@ Khristofor Stepanovich Mukhin.
 
 President
 
-Actual State Counsellor Feodor Ivanovich Proskuryakov.
+Actual State Councillor Feodor Ivanovich Proskuryakov.
 
 […]
 
@@ -477,7 +477,7 @@ Of the 2nd Section.
 
 Senior Notary
 
-(Acting) Titular Counsellor Viktor Apollonovich Lukashevich.
+(Acting) Titular Councillor Viktor Apollonovich Lukashevich.
 
 Notaries:
 
@@ -513,7 +513,7 @@ Major Frants Avgustovich Puzinsky.
 
 Gubernial Secretary Konstantin Feodorovich Teut.
 
-Collegiate Counsellor Grigory Romanovich Tabuch.
+Collegiate Councillor Grigory Romanovich Tabuch.
 
 Honorary Justices of the Peace:
 
@@ -523,7 +523,7 @@ Rittmeister Dimitry Feodorovich Krupensky.
 
 Hereditary Honorary Citizen Yakov Yermolayevich Germanson.
 
-Collegiate Counsellor Aleksandr Afanasyevich Ballas.
+Collegiate Councillor Aleksandr Afanasyevich Ballas.
 
 <!-- source_page: 124 -->
 
@@ -537,7 +537,7 @@ Collegiate Secretary Nikolai Grigoryevich Navrotsky.
 
 Collegiate Assessor Viktor Yakovlevich Germanson.
 
-Titular Counsellor Anton Petrovich Markov.
+Titular Councillor Anton Petrovich Markov.
 
 Collegiate Secretary Mitrofan Vasilyevich Burishkevich.
 
@@ -551,7 +551,7 @@ Settler Mikhail Ivanovich Vagner.
 
 Voiskovoi Starshina [Cossack rank] Vasily Demyanovich Dyakov.
 
-Court Counsellor Pavel Yuryevich Mandrashi.
+Court Councillor Pavel Yuryevich Mandrashi.
 
 <!-- source_page: 125 -->
 
@@ -591,7 +591,7 @@ Teachers:
 
 Holding 12th-class rank, Vasily Petrovich Gachkevich.
 
-Titular Counsellor Konstantin Vikentyevich Seletsky.
+Titular Councillor Konstantin Vikentyevich Seletsky.
 
 Gubernial Secretary Aleksandr Valentinovich Berdyayev.
 
@@ -609,7 +609,7 @@ Sigizmund Roshten.
 
 Physician
 
-Collegiate Counsellor Aleksandr Yegorovich Kogan.
+Collegiate Councillor Aleksandr Yegorovich Kogan.
 
 […]
 
