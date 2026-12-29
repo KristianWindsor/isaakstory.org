@@ -100,7 +100,9 @@ export function nameplates(rules) {
                     rules.standing(q)>(rules.standing(plate.p)>2 && !family ? 2 : 1) || (family && (rules.standing(q) || rules.landmark(q)))));
         }
         function choices(plate) {
-            const {roomy,crown}=plate.text;
+            const {crown}=plate.text;
+            // Several relatives on a selected path can share one row on a phone.
+            const roomy=plate.text.roomy || rules.standing(plate.p)>1;
             const sides=plate.p.screen.x<view.cx ? ['left','right'] : ['right','left'];
             const list=[...sides,'above','below',...sides.map(s=>s+' up'),...sides.map(s=>s+' down')];
             if (crown) list.unshift('above fitted');

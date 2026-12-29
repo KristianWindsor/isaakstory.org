@@ -1,4 +1,4 @@
-import {familyTree, searchFamily, years} from './family.js';
+import {familyTree, rootPath, searchFamily, years} from './family.js';
 import {connectionHash, parseConnection, groupConnection, evidence} from './connections.js';
 import {connectionPanel} from './connection-panel.js';
 import {scene} from './scene.js';
@@ -303,7 +303,7 @@ const photos = {
 // Three ways to see the selected person in the tree.
 function show(p,mode) {
     const highest = mode==='branch' ? tree.generations :
-        Math.max(p.generation,...(mode==='line' ? [] : p.edges.map(s=>s.person.generation)));
+        Math.max(p.generation,...(mode==='line' ? rootPath(tree,p) : p.edges).map(s=>s.person.generation));
     if (highest>lastGeneration) showThrough(highest);
     if (mode==='branch') view.isolate(p);
     else view.focusOn(p,mode==='line');
@@ -426,7 +426,7 @@ function guide() {
         node('p','Start at the roots. Each dot marks a person. Follow a branch upward to the next generation. Select the count under the title to grow the tree one generation at a time.'),
         node('p','Scroll or pinch toward a person or fork to move in among the branches. More names appear as they draw apart. Up close, turning goes around the part you moved to. Zoom out to see the whole tree again.'),
         node('p','Pick a name or dot to move in on that person’s immediate family. The leaves and the rest of the tree fade back, and the color of each name tells parents, siblings, spouse and children apart. The panel lists the same people under the same colors. Choose one to move to their family. With a mouse, point at a name to read the relation and dates, or at someone in the panel to find them in the tree. The back arrow returns to the view you left.'),
-        node('p','In the panel, Ancestors lights the path from Michael Andreas to that person and Descendants sets their branch apart.'),
+        node('p','Ancestors lights the path from Michael Andreas. For relatives connected through a marriage, look for the name of the spouse or Isaak connection. Descendants sets a branch apart.'),
         node('p','Use Find connection to select two people, then Add person for each additional line. Choose the closest known ancestor shown for anyone outside the public tree. Pick a numbered name to inspect its line or Fit all to see the group. Copy link shares just the public entries. The numbered connection button resumes your group while you explore.'),
         node('p','Use the leaf button to switch between evening light and a blue tree at nightfall. Drag sideways to turn the tree. Use the turn or pan button to choose what dragging does. Hold Shift for the other mode. Use the arrow keys to move, + and − to zoom and Home to start over. With a name focused by Tab, + moves toward that person.'));
     section('Reading the lines');

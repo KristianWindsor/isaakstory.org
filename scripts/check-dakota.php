@@ -51,6 +51,9 @@ $checkRefs = function (?array $refs, string $what) use ($sources, &$used): void 
 
 $owners = [];
 foreach ($all as $id => $h) {
+    if (isset($h['article'])) {
+        checkDakota(is_file("website/history/{$h['article']}.md"), "$id links to a missing biography");
+    }
     $checkRefs($h['near']['refs'] ?? [], $id);
     if (isset($h['near'])) {
         checkDakota(in_array($h['near']['grade'], ['documented', 'probable', 'village', 'none', 'unknown'], true) && $h['near']['why'] !== '', "$id has no reason for its grade");

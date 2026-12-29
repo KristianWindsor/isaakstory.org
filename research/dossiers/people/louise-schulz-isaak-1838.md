@@ -9,6 +9,9 @@ aliases:
   - Frau Gottlieb Isaak
   - Louise Isaak née Schultz
 related_ids:
+  - simon-schulz-1846
+  - wilhelm-schulz-1834
+  - schulz-family
   - gottlieb-isaak-1834
   - kulm-bessarabia
   - sofiental-bessarabia
@@ -32,7 +35,7 @@ places:
 
 # Louise (Schulz) Isaak (1838–1905)
 
-Last researched 2026-12-28.
+Last researched 2026-12-29. See [Simon](simon-schulz-1846.md) and [Wilhelm](wilhelm-schulz-1834.md) for the later Dakota households.
 
 Louise left no letter, no memoir and no quoted sentence. What survives is a trail of parish entries, lists and newspaper lines, most of which name her through a father, a husband or a child. Followed by way of **her own family** instead, they say a good deal. She was the daughter born at Kulm on 25 February 1838 to **Johann Schulz and Christina Winter**, one of at least eleven children.[^birth][^siblings] Between Christmas 1854 and January 1859 she lost a younger sister, very probably an older sister and a brother, and her own second child.[^rosina][^justine][^christoph][^simon] In Bessarabia at least two sisters lived on the next estate.[^souls] In 1878 she crossed the Atlantic with both parents, a brother and very probably three sisters on the same ship.[^mosel]
 
@@ -69,7 +72,7 @@ An online family tree by Brent Pedersen independently picks the same child. It g
 
 One point against. The same census page enters Russia, not Poland, as the birthplace of Louisa’s parents. That column is a run of ditto marks and may only repeat the line above.[^census1880]
 
-**The Winters and Schulzes.** Treichel’s list of Kulm’s first families has Winter from Brokowa in Poland and Schultze from Pomerania. The farmholders of 1816–17 include Johann Schulz at no. 31, W. Martin Winter at 33 and Johann Winter at 42.[^farmholders] A Johann Schulz was mayor in 1829–31 and 1835–41.[^mayor] The name was common, and nothing ties the farm or the office to her father. Martin Winter died in January 1863 at 86. His wife Anna Hopp had died in 1839.[^winters] They are the right age to be Christina’s parents. No record says they were.
+**The Winters and Schulzes.** Treichel’s list of Kulm’s first families has Winter from Brokowa in Poland and Schultze from Pomerania. The farmholders of 1816–17 include Johann Schulz at no. 31, W. Martin Winter at 33 and Johann Winter at 42.[^farmholders] A Johann Schulz was mayor in 1829–31 and 1835–41.[^mayor] The [family book index](../topics/schulz-family.md#house-31) ties her father Johann (1799) and her brothers Simon (1846) and Wilhelm (1834) to house 31. It leaves open whether he held it already in 1816–17 or served as mayor.[^house31] Martin Winter died in January 1863 at 86. His wife Anna Hopp had died in 1839.[^winters] They are the right age to be Christina’s parents. No record says they were.
 
 ## Brothers and sisters
 
@@ -156,7 +159,7 @@ This is new. **Neu-Posttal**, some 13 km west of Sofiental on Prince Kochubey’
 
 - The founders’ list opens with **no. 1, Johann Schulz of Kulm, and no. 2, Martin Leischner of Kulm**. Farther down is no. 39, Johann Isack of Kulm.[^founders] Martin had married Maria Schulz the year before.[^maria] He fits the Martin born on 2 November 1840 to a Johann Leischner, and a Johann Leischner farmed no. 92 at Kulm, next to the Isaaks at 93.[^leischner] A father-in-law and son-in-law side by side would make sense, and Johann Schulz would then be Louise’s father, about 64. **The name is too common to say so.** At least one other Johann Schulz of Kulm was married about then.[^other-johann] There was a second Martin Leischner too. He married Justine Doberstein on 9 December 1856, but their children were registered at Kulm from 1859 to 1878, so he isn’t the Posttal farmer.[^other-martin]
 - Maria’s first known child, Salomea, was born at Posttal on 1 May 1864. Salomea died on New Year’s Eve 1866. Another Maria lived eight days in February 1867, and Magdalena three days in March 1868. A fourth daughter, Wilhelmina, was born at Neu-Posttal on 9 April 1871 and isn’t on the ship. She probably died young too, though no death entry has turned up.[^maria]
-- Simon Schulz had a daughter at Schabolat in 1867 and one at Posttal in 1869, then children at Sofiental in 1874 and 1876.[^simon-schulz] For a time Louise’s youngest brother lived in her own village.
+- Simon Schulz had a daughter in 1867 ([Chabalatt or Alt Posttal](../topics/schulz-family.md#two-simons) in the two indexes), one at Posttal in 1869 and children at Sofiental in 1874 and 1876.[^place1867][^simon-schulz] For a time Louise’s youngest brother lived in her own village.
 - Friederike came later. A child of hers was still registered at Kulm in February 1869. Her daughter Martha was born at Posttal on 23 March 1875, and her son Daniel died there on 17 February 1877.[^friederike]
 
 **The head count of 13 August 1875 fits the two households.** It lists only the farmer’s name and the number of males and females.
@@ -183,7 +186,7 @@ They landed at New York on 13 April 1878.[^mosel] The ages below are the ship’
 | 264–270 | Martin and **Maria Leischner** with five children | 34 | 33 |
 | 271–275 | August and **Friderike Radke** with three children | 42 | 42 |
 
-The Tiede children match births to Karl Tiede and Karolina Schulz at Kulm on 13 January 1857, 13 June 1859 and 2 June 1864, to the year.[^tiede] The one doubt about Karoline is an obituary index that gives her birth as 26 May 1824.[^tiede-obit] With her the list would hold **five of the children of Johann and Christina, and both parents**, in one steerage. Counting the family in this way is our reconstruction. The manifest states no kinship beyond each household.
+The Tiede children match births to Karl Tiede and Karolina Schulz at Kulm on 13 January 1857, 13 June 1859 and 2 June 1864, to the year.[^tiede] In 1880 Karoline was 56 and both her parents were entered as born in Poland. The 1900 census gives April 1824 and Russia for her parents. Both years favor 1824, as does an obituary index that gives 26 May 1824.[^tiedes][^tiede-obit] With her the list would hold **five of the children of Johann and Christina, and both parents**, in one steerage. Counting the family in this way is our reconstruction. The manifest states no kinship beyond each household.
 
 Louise had nine children with her, from Regina, 22, to Antonia, listed as twelve months and in fact nearly two.
 
@@ -193,7 +196,9 @@ In June 1880 the census found the Isaaks in dwelling 22 in what is now Milltown 
 
 Louise, 42, had a month-old son, Emanuel.
 
-The federal land records put the family side by side. Gottlieb and David held land in section 33 of T99N R59W, Wilhelm Schulz and the *heirs* of a Johan or Johana Schulz in section 32, and Simon Schulz in 21 and 32.[^land] The heirs’ patent of 3 August 1888 sits next to Wilhelm’s, which fits the old father, who would have died before it was issued. The clerk’s spelling leaves the given name uncertain.
+The federal land records put the family side by side. Gottlieb and David held land in section 33 of T99N R59W, Wilhelm Schulz and the *heirs* of a Johan or Johana Schulz in section 32, and tracts in the name of Simon Schulz in 21 and 32.[^land] Either [Louise’s brother or her nephew](../topics/schulz-family.md#two-simons) could have bought the strip in 32. The heirs’ patent of 3 August 1888 sits next to Wilhelm’s, which fits the old father, who would have died before it was issued. The clerk’s spelling leaves the given name uncertain.
+
+The [Gross and Tiede families](../topics/schulz-family.md#where-they-settled) were in T98 R58 in 1880. Martin Tiede and his parents reappear in German precinct in 1900.[^tiedes]
 
 The move to Mercer County in 1886 took her away from that circle. There her work shows for once in Gottlieb’s account. In their first fall there so many visitors came “that during every meal two servings had to be made,” and they slept on hay on the floor.[^mercer] He doesn’t say who cooked.
 
@@ -248,7 +253,7 @@ These are his words, in translation, nine years after her death. They show how h
 1. **Marriage no. 80 of 1854**, original image. FamilySearch film 1884075, item 1.
 2. **Obituaries of her sisters and brothers.** Karoline Tiede (d. 19 October 1906, in the GRHS index), Friederike Radke, Wilhelm and Simon Schulz. A list of surviving or dead siblings would test everything here.
 3. **Johann and Christina Schulz’s deaths**, after June 1880. Tripp and Parkston Lutheran books. Homestead file 3983 should name the heirs.
-4. **A Kulm revision list** for 1835, 1850 or 1858, which would show the household.
+4. **Kulm house 31** in the [personal book and revision lists](../topics/schulz-family.md#search-notes-and-open-questions), especially the sons born before 1824.
 5. **The *Eureka Post* in English**, first half of May 1905, for another notice.
 
 ### Searched
@@ -314,3 +319,7 @@ These are his words, in translation, nine years after her death. They show how h
 [^golden-english]: “Mr. and Mrs. Gottlieb Isaak Married Fifty Years,” *Eureka Post*, 23 December 1904, [p. 1](https://www.loc.gov/resource/sn99062853/1904-12-23/ed-1/?sp=1).
 [^visitors]: *Die Eureka Post*, [3 May](../../sources/dakota/newspapers/die-eureka-post-1905-05-03.md#eureka-und-umgegend) and [10 May 1905](../../sources/dakota/newspapers/die-eureka-post-1905-05-10.md#eureka-und-umgegend), p. 5.
 [^portrait]: [Scan from NDGenWeb](../../sources/dakota/img/gottlieb-isaak-family-eureka.jpeg), with the typed caption, reproduced with the [autobiography](../../sources/dakota/gottlieb-isaak-1834-1921-autobiography.md).
+
+[^house31]: Dale Wahl, [family book index](https://www.odessa3.org/collections/bess/bessind/link/bipart2.txt), Kulm, 1768288/1, Schulz, house 31, pp. 197, 201, frames 202 and 206.
+[^tiedes]: [1880 census, T9/112, ED 31, p. 16](https://archive.org/download/10thcensus0112unit/10thcensus0112unit.pdf#page=729), lines 10–21. [Extract](../../sources/dakota/1880-census-hutchinson-county-ed-31-gross-tiede.md). [1900, T623/1550, ED 190, sheet 1B](https://archive.org/download/12thcensusofpopu1550unit/12thcensusofpopu1550unit.pdf#page=727), lines 60–66.
+[^place1867]: BSGR, [Arzis parish, Alt Posttal births](https://www.blackseagr.org/pdfs/st-petes/alt-posttal-births-arzis-1864-1867.pdf#page=2), 828-14/154 pp. 249–50, images 34–35. Compare R. Drefs, [1860s births](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt), 1884091/3, same pages, Chabalatt.

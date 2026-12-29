@@ -3,7 +3,7 @@
   "people": [
     {"id": "c46", "name": "Andreas or Johann Michel Isaak", "short": "Andreas or Johann Michel", "born": "About 1751", "died": "1835", "years": [1751, 1835], "color": "#6b625a", "initials": "?", "article": "andreas-isaak-1751", "about": "Family histories disagree on the name of Karl’s father. Andreas died at Kulm on September 20, 1835, aged 84. The family tree of 1952 begins with Johann Michel, born about 1758. They may be one man."},
     {"id": "c117", "name": "Karl Isaak", "short": "Karl", "born": "August 12, 1796", "died": "August 25, 1853", "years": [1796, 1853], "color": "#1f5fa8", "initials": "K", "article": "karl-isaak-1796", "parent": "c46", "possible": true, "about": "Karl came to Bessarabia as a young man and became one of the first farmers of Kulm. He and Louise Struempske had thirteen children."},
-    {"id": "c152", "name": "Gottlieb Isaak", "short": "Gottlieb", "born": "October 24, 1834", "died": "January 20, 1921", "years": [1834, 1921], "color": "#c23b22", "face": "face-gottlieb", "article": "gottlieb-isaak-1834", "parent": "c117", "about": "Gottlieb brought the family to America. He and Louise Schulz rented land at Sofiental, crossed the Atlantic with nine children in 1878 and started over more than once in Dakota."},
+    {"id": "c152", "name": "Gottlieb Isaak", "short": "Gottlieb", "born": "October 24, 1834", "died": "January 20, 1921", "years": [1834, 1921], "color": "#c23b22", "face": "face-gottlieb", "article": "gottlieb-isaak-1834", "parent": "c117", "about": "Gottlieb and Louise Schulz rented land at Sofiental. They crossed the Atlantic in 1878 with nine children and Louise’s parents and started over more than once in Dakota."},
     {"id": "c207", "name": "David Isaak", "short": "David", "born": "April 17, 1860", "died": "December 21, 1917", "years": [1860, 1917], "color": "#1b8a6b", "face": "face-david", "article": "david-isaak-1860", "parent": "c152", "about": "David was seventeen when the family landed in New York. He and Hanna Hetzler gave up farming for a hardware store in Eureka."},
     {"id": "c210", "name": "Albert Isaak", "short": "Albert", "born": "June 13, 1887", "died": "April 16, 1975", "years": [1887, 1975], "color": "#7a45a0", "face": "face-albert", "article": "albert-isaak-1887", "parent": "c207", "about": "Albert was born on the way north and grew up in Eureka. He came home from the war in France in 1919 and ran the store with his brother Edward and his wife, Eva Roesch."},
     {"id": "c211", "name": "Allegra McBirney", "short": "Allegra", "born": "1927", "died": "2020", "years": [1927, 2020], "color": "#b8790a", "face": "face-allegra", "article": "allegra-mcbirney-1927", "parent": "c210", "about": "Allegra Isaak grew up in the apartment above the store. The family left for Iowa in 1935, the year she turned eight."}
@@ -23,7 +23,7 @@
     {"person": "c152", "place": "tripp", "from": 1915, "to": 1921, "text": "Lived with his daughter Magdalena.", "about": true},
     {"person": "c207", "place": "kulm", "from": 1860, "to": 1861, "text": "Born here."},
     {"person": "c207", "place": "sofiental", "from": 1861, "to": 1878, "text": "Grew up on rented land.", "about": true},
-    {"person": "c207", "place": "milltown", "from": 1878, "to": 1886, "text": "Homesteaded beside his father."},
+    {"person": "c207", "place": "milltown", "from": 1878, "to": 1886, "text": "Homesteaded beside his father and his uncle Wilhelm Schulz."},
     {"person": "c207", "place": "hetzler", "from": 1886, "to": 1887, "text": "Spent the winter with Hanna’s parents, as the town history tells it."},
     {"person": "c207", "place": "stanton", "from": 1887, "to": 1889, "text": "Farmed near the town."},
     {"person": "c207", "place": "eureka", "from": 1890, "to": 1917, "text": "Kept the hardware store."},
@@ -135,7 +135,7 @@
       "title": "Too many sons for one farm",
       "next": "Down to the sea",
       "handoff": {"from": "c117", "to": "c152", "text": "Gottlieb was born in Kulm on October 24, 1834. Karl died on August 25, 1853."},
-      "text": "Eight of Karl and Louise’s sons grew up. A farm in Kulm passed undivided to one son, normally the youngest. The others had to learn a trade, work for someone else or look for land outside the colony. Gottlieb was eighteen when his father died. He married [Louise Schulz](/history/louise-schulz-isaak-1838) the next year.",
+      "text": "Eight of Karl and Louise’s sons grew up. A farm in Kulm passed undivided to one son, normally the youngest. The others had to learn a trade, work for someone else or look for land outside the colony. Gottlieb was eighteen when his father died. The next year he married [Louise Schulz](/history/louise-schulz-isaak-1838), whose family had house 31.",
       "why": ["Why they left", "“We lived in Kulm for five years, troubled and burdened, primarily because of the shortage of land,” Gottlieb wrote. The village grew, and its land did not."],
       "chart": {"title": "Land for each person in Kulm", "unit": "acres", "rows": [[1827, 23], [1859, 12], [1875, 8]], "note": "The village had about 17,200 acres for 762 people in 1827, 1,454 in 1859 and 2,202 in 1875."},
       "view": [29.05, 46.26, 34, 52],
@@ -144,6 +144,7 @@
         "[Kulm births, 1824–43](https://www.blackseagr.org/pdfs/st-petes/kulm-births-1824-1843.pdf), Gottlieb Isaak, October 24, 1834 · [Parish records](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/bessarabia/kulm-parish-records-1824-1885.md)",
         "[Klöstitz marriages, 1834–43](https://www.blackseagr.org/pdfs/kloestitz-marr-1834-1843.pdf), Johann Borth and Karolina Isaak, March 17, 1843 · [Transcription](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/bessarabia/kloestitz-marriages-1834-1843.md) · [Research notes](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/people/karolina-isaak-borth-1823.md)",
         "[Kulm death register, 1853](https://www.familysearch.org/ark:/61903/3:1:S3HY-DT67-566?wc=M6V), no. 19 · [English translation](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/bessarabia/kulm-death-register-1853-p287-entries-11-21-en.md)",
+        "Dale Wahl, [Kulm family book index](https://www.odessa3.org/collections/bess/bessind/link/bipart2.txt), house 31, pp. 197 and 201 · [Research notes](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/topics/schulz-family.md#house-31)",
         "Kulm in the surveys of 1827, 1859 and 1870–75 · [Research notes](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/places/kulm-bessarabia.md)"
       ],
       "links": [
@@ -212,12 +213,14 @@
       "legs": ["sofiental-odessa", "odessa-cracow", "cracow-bremen", "bremen-bremerhaven"],
       "also": {"title": "The other line through Jassy", "legs": ["odessa-lemberg-south"]},
       "text": "In the spring of 1878 Gottlieb, Louise and nine children left Sofiental. The family’s trail runs out there and picks up again on the passenger list of the *Mosel*, which left Bremen on March 31. Gottlieb wrote nothing about the way between, and no ticket has been found.",
-      "why": ["Why Dakota", "Families from Sofiental had been leaving for Dakota Territory since 1874. Gottlieb’s brother [Johann](/history/johann-isaak-1842) had sailed in 1876, also on the *Mosel*. He met them at Yankton and gave them shelter."],
+      "why": ["Why Dakota", "Daniel and Dorothea Schulz of Sofiental had gone in 1874. Gottlieb’s brother [Johann](/history/johann-isaak-1842) sailed on the *Mosel* in 1876 with August and Louise Schultz. Louise Isaak’s brother [Simon Schulz](/history/simon-schulz-1846) took the *Vaderland* in 1877."],
       "figures": ["landing"],
       "view": [8.6, 53.7, 210, 40],
       "records": [
-        "*Mosel*, passenger list, New York, April 13, 1878, [nos. 235–238](https://archive.org/details/passengerlistsof0412unit/page/n199/mode/1up) and [239–245](https://archive.org/details/passengerlistsof0412unit/page/n200/mode/1up) · [Transcription](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/mosel-1878-04-13-passenger-manifest.md)",
-        "*Mosel*, passenger list, May 1, 1876, [Johann Isaak, no. 194](https://archive.org/details/passengerlistsof0403unit/page/n8/mode/1up) · [Transcription](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/mosel-1876-05-01-passenger-manifest.md)",
+        "*Mosel*, passenger list, New York, April 13, 1878, [nos. 199–220 and 235–238](https://archive.org/details/passengerlistsof0412unit/page/n199/mode/1up) and [239–245 and 254–275](https://archive.org/details/passengerlistsof0412unit/page/n200/mode/1up) · [Transcription](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/mosel-1878-04-13-passenger-manifest.md)",
+        "*Mosel*, passenger list, sworn May 1, 1876, [Schultz family, nos. 160–165](https://archive.org/details/passengerlistsof0403unit/page/n7/mode/1up) and [Isaak family, nos. 194–201](https://archive.org/details/passengerlistsof0403unit/page/n8/mode/1up) · [Transcription](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/mosel-1876-05-01-passenger-manifest.md)",
+        "[1900 census](https://archive.org/download/12thcensusofpopu1550unit/12thcensusofpopu1550unit.pdf#page=612), Daniel Schulz and family, lines 30–36 · [Extract](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/schulz-gross-tiede-1900-census.md)",
+        "*Vaderland*, May 1877, [nos. 159–164](https://archive.org/details/passengerlistsof0408unit/page/n643/mode/1up) and [165](https://archive.org/details/passengerlistsof0408unit/page/n644/mode/1up) · [Transcription](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/vaderland-1877-05-17-passenger-manifest.md)",
         "John Murray, [*Handbook for Travellers in Russia*](https://archive.org/details/handbookfortrave00john_26/page/296/mode/2up), 1875, pp. 296–297",
         "[Research notes on the route](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/events/bessarabia-to-dakota-1874.md)"
       ],
@@ -235,16 +238,17 @@
       "title": "Thirteen days on the Mosel",
       "next": "West by rail",
       "legs": ["mosel-channel", "mosel-atlantic", "hoboken-newyork"],
-      "text": "The [*Mosel*](/history/mosel) left Bremen on a Sunday and called at Southampton on April 3. On April 9 she passed a large iceberg, and a girl named Martha Erdmann was born in steerage. The ship reached New York on Saturday, April 13, with 472 passengers. The Isaaks take up eleven lines of the list. David was four days short of eighteen.",
+      "text": "The [*Mosel*](/history/mosel) left Bremen on a Sunday and called at Southampton on April 3. On April 9 she passed a large iceberg, and a girl named Martha Erdmann was born in steerage. The ship reached New York on Saturday, April 13, with 472 passengers. David was four days short of eighteen. His grandparents Johann Schulz and Christina Winter, his uncle [Wilhelm](/history/wilhelm-schulz-1834) and the Tiede, Radke and Leischner families were all in steerage.",
       "why": ["Why they crossed", "“In the year of 1878 this slavery ended,” Gottlieb wrote of his life as a tenant. In America a settler could claim 160 acres and own it."],
       "figures": ["mosel", "manifest"],
       "view": [-73.6, 40.75, 260, 36],
       "records": [
-        "*Mosel*, passenger list, New York, April 13, 1878, [nos. 235–238](https://archive.org/details/passengerlistsof0412unit/page/n199/mode/1up) and [239–245](https://archive.org/details/passengerlistsof0412unit/page/n200/mode/1up) · [Transcription](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/mosel-1878-04-13-passenger-manifest.md)",
+        "*Mosel*, passenger list, New York, April 13, 1878, [nos. 199–220 and 235–238](https://archive.org/details/passengerlistsof0412unit/page/n199/mode/1up) and [239–245 and 254–275](https://archive.org/details/passengerlistsof0412unit/page/n200/mode/1up) · [Transcription](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/mosel-1878-04-13-passenger-manifest.md)",
         "[*New York Herald*](https://archive.org/details/new-york-herald-1878-04-14/page/n13/mode/1up), April 14, 1878, p. 14, “Arrivals” · [Transcription](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/newspapers/new-york-herald-1878-04-14-mosel.md)",
         "Gottlieb Isaak, [autobiography](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 1914, translated by Otto Wenzel · [Archived copy](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)"
       ],
       "links": [
+        ["The Schulz family in steerage", "/history/schulz-family#aboard-the-mosel"],
         ["The *Mosel* passenger lists", "/history/mosel#isaak-passengers"],
         ["Gottlieb’s family in Dakota", "/history/gottlieb-isaak-1834#emigration-to-dakota"],
         ["The novel: “The Crossing”", "/novel/chapter11-the-crossing"]
@@ -260,7 +264,7 @@
       "next": "Out to the homestead",
       "legs": ["newyork-chicago", "chicago-siouxcity", "siouxcity-yankton"],
       "also": {"title": "West through Pittsburgh", "legs": ["newyork-chicago-south"]},
-      "text": "Johann picked the family up at [Yankton](/history/yankton-dakota-territory), at the end of the railroad, and gave them shelter. A train brought twenty-seven families from Bessarabia to Yankton on April 17. The local paper reported their arrival the next day without naming them. On April 23 Gottlieb and his daughter Regina filed their first papers for citizenship.",
+      "text": "Gottlieb’s brother Johann Isaak picked the family up at [Yankton](/history/yankton-dakota-territory), at the end of the railroad, and gave them shelter. A train brought twenty-seven families from Bessarabia to Yankton on April 17. The local paper reported their arrival the next day without naming them. On April 23 Gottlieb, his daughter Regina and his brother-in-law Wilhelm Schulz filed their first papers for citizenship.",
       "why": ["Why here", "Friends and relatives had settled to the north in Hutchinson County. Yankton stood at the end of the railroad and had the land office where they would file their claims."],
       "figures": ["rush"],
       "view": [-97.3, 42.95, 170, 42],
@@ -283,7 +287,7 @@
       "title": "Land of their own",
       "next": "Go north with David",
       "legs": ["yankton-milltown"],
-      "text": "Gottlieb and David claimed neighboring homesteads of 160 acres in what became Milltown Township. The children hired out and brought home their wages. Within four years the family had paid its debts in Russia. “With the labor of our hands we obtained a home and a barn,” Gottlieb wrote.",
+      "text": "Gottlieb and David claimed 160 acres apiece in Milltown Township. His uncle [Wilhelm Schulz](/history/wilhelm-schulz-1834#the-farm-in-milltown) farmed along David’s western boundary. The Radkes and Leischners held land to the north. August Isaak had followed his brother Gottlieb in November 1878 and settled to the east. The children hired out and brought home their wages. Within four years the family had paid its debts in Russia. “With the labor of our hands we obtained a home and a barn,” Gottlieb wrote.",
       "why": ["Why they left", "Land ran short again. The first half section had been hard to find, and by the time the younger sons wanted homesteads there was nothing left nearby. “Children, if you are going to leave, I too, do not wish to remain here,” Gottlieb told them, and he sold the farm."],
       "figures": ["patent", "family"],
       "view": [-97.8, 43.33, 48, 54],
@@ -291,9 +295,12 @@
         "Homestead patents of [Gottlieb](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D1657931066370212501) and [David Isaak](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D4989614267130798539), 1888 · [Patent register](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/federal-land-patents-isaak-schulz-1880-1913.md)",
         "Gottlieb Isaak, [autobiography](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 1914, translated by Otto Wenzel · [Archived copy](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)",
         "[1880 census, Armstrong County](https://archive.org/details/10thcensus0112unit/page/n738/mode/1up), p. 3 · [Transcription](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/1880-census-armstrong-county-ed-93.md)",
+        "[Hutchinson County Centennial Atlas](https://webgen1files1.revize.com/hutchinsoncntysd/Register%20of%20Deeds/Hutchinson%20County%201989%20Centennial%20Atlas.pdf#page=17), Milltown, sections 21, 28–29 and 32–34",
+        "[*Mosel*, November 1878](https://archive.org/details/passengerlistsof0415unit/page/n869/mode/1up), August Isaac and family · [Transcription](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/mosel-1878-11-09-passenger-manifest.md)",
         "[Research notes on the two homesteads](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/topics/isaak-homesteads-milltown-township.md)"
       ],
       "links": [
+        ["Map of the farms in Dakota", "/history/schulz-family#the-farms-in-dakota"],
         ["Gottlieb’s biography", "/history/gottlieb-isaak-1834"],
         ["The novel: “Wide Open Spaces”", "/novel/chapter12-wide-open-spaces"]
       ]

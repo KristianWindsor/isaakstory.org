@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1092" width="960" height="1092" role="img" aria-labelledby="title desc">
+  <title id="title">The farms at Milltown in Hutchinson County, South Dakota</title>
+  <desc id="desc">Selected original holdings on a simplified section grid, north up. David Isaak’s farm in section 33 touches the lands of Wilhelm Schulz and the Schulz heirs to the west, August Radke to the north and Gottlieb Isaak to the east. An inset locates other Schulz and Tiede families in the county. Sources are the 1989 Hutchinson County Centennial Atlas and federal land patents.</desc>
+  <style>
+    text { font: 26px Georgia,serif; fill: #253932; text-anchor: middle }
+    .head { font: bold 37px Georgia,serif; text-anchor: start }
+    .small { font: 21px Arial,sans-serif; text-anchor: start }
+    .cap { font: bold 19px Arial,sans-serif; letter-spacing: 2px; text-anchor: start; fill: #426555 }
+    .num { font: bold 18px Arial,sans-serif; fill: #fdf9ee }
+    .section { fill: none; stroke: #314d43; stroke-width: 3 }
+    .lot { stroke: #466054; stroke-width: 1.8; stroke-linejoin: round }
+    .isaak { fill: #b3d6c9 }
+    .schulz { fill: #f3cb8e }
+    .radke { fill: #edb6a4 }
+    .leischner { fill: #c2d6ec }
+  </style>
+  <rect width="960" height="1092" fill="#fcf8ef"/>
+  <text class="cap" x="30" y="36">HUTCHINSON COUNTY  ·  SOUTH DAKOTA</text>
+  <text class="head" x="30" y="85">Farms in Milltown Township</text>
+  <path fill="#314d43" d="M887 87l15-48 15 48-15-11z"/>
+  <text x="902" y="31">N</text>
+  <g transform="translate(30 117)">
+    <path fill="#f1ebdd" d="M0 0H600V600H900V900H0Z"/>
+    <g class="lot">
+      <path class="leischner" d="M0 150H150V300H0Z M300 150H450V300H300Z M450 0H525V300H450Z"/>
+      <path class="schulz" d="M525 0H600V300H525Z"/>
+      <path class="leischner" d="M0 300H150V450H0Z M300 300H450V450H300Z M450 300H600V450H450Z"/>
+      <path class="radke" d="M0 450H150V600H0Z M300 450H600V600H300Z"/>
+      <path class="schulz" d="M0 600H300V675H0Z M0 675H300V750H0Z M0 750H300V825H0Z"/>
+      <path class="isaak" d="M300 600H525V675H375V750H300Z M525 600H600V750H375V675H525Z M300 750H450V900H300Z M600 600H750V750H600Z M600 750H750V900H600Z"/>
+    </g>
+    <path class="section" d="M0 0H600V600H900V900H0Z M0 300H600 M0 600H600 M300 0V900 M600 600V900"/>
+    <g>
+      <text x="75" y="218">Daniel<tspan x="75" dy="32">Leischner</tspan></text>
+      <text x="375" y="218">Martin<tspan x="375" dy="32">Leischner</tspan></text>
+      <text transform="translate(496 150) rotate(-90)">Martin Leischner</text>
+      <text transform="translate(571 150) rotate(-90)">Simon Schulz</text>
+      <text x="75" y="370">John<tspan x="75" dy="32">Leischner</tspan></text>
+      <text x="375" y="370">Daniel<tspan x="375" dy="32">Leischner</tspan></text>
+      <text x="525" y="370">John<tspan x="525" dy="32">Leischner</tspan></text>
+      <text x="75" y="519">Simon<tspan x="75" dy="32">Radke</tspan></text>
+      <text x="450" y="537">August Radke</text>
+      <text x="155" y="647">Schulz heirs</text>
+      <text x="150" y="721">Wilhelm Schulz</text>
+      <text x="150" y="796">Simon Schulz</text>
+      <text x="424" y="647">David Isaak</text>
+      <text x="487" y="721">Gottlieb Isaak</text>
+      <text x="375" y="819">Jakob<tspan x="375" dy="32">Isaak</tspan></text>
+      <text x="675" y="674">August<tspan x="675" dy="32">Isaak</tspan></text>
+      <text x="675" y="819">Wilhelm<tspan x="675" dy="32">Isaak</tspan></text>
+    </g>
+    <g fill="#314d43">
+      <path d="M0 0h36v32H0z M300 0h36v32h-36z M0 300h36v32H0z M300 300h36v32h-36z M0 600h36v32H0z M300 600h36v32h-36z M600 600h36v32h-36z"/>
+      <text class="num" x="18" y="23">20</text><text class="num" x="318" y="23">21</text>
+      <text class="num" x="18" y="323">29</text><text class="num" x="318" y="323">28</text>
+      <text class="num" x="18" y="623">32</text><text class="num" x="318" y="623">33</text>
+      <text class="num" x="618" y="623">34</text>
+    </g>
+    <g transform="translate(634 0)">
+      <text class="cap" x="0" y="21">LATER TOWNSHIPS</text>
+      <g transform="translate(1 43)">
+        <path fill="#ede5d4" d="M0 0H264V198H0Z"/>
+        <path fill="#314d43" d="M66 0h66v66H66Z"/>
+        <path fill="#f3cb8e" d="M66 132h66v66H66Z M198 132h66v66h-66Z"/>
+        <path fill="#c2d6ec" d="M132 66h66v66h-66Z M0 66h66v66H0Z"/>
+        <path fill="none" stroke="#6b7c70" stroke-width="2" d="M0 0H264V198H0Z M0 66H264 M0 132H264 M66 0V198 M132 0V198 M198 0V198"/>
+        <text x="99" y="43" style="fill:#fff">M</text>
+        <text x="231" y="174">1</text><text x="99" y="174">2</text>
+        <text x="165" y="108">3</text><text x="33" y="108">4</text>
+      </g>
+      <text class="small" x="0" y="277">M  Milltown · detail at left</text>
+      <text class="small" x="0" y="325">1   Sweet, 1880<tspan x="30" dy="26">Daniel Schulz</tspan></text>
+      <text class="small" x="0" y="391">2   Kaylor, 1880<tspan x="30" dy="26">August Schultz</tspan></text>
+      <text class="small" x="0" y="457">3   Wittenberg, 1880<tspan x="30" dy="26">Gross and Tiede</tspan></text>
+      <text class="small" x="0" y="523">4   German, 1900<tspan x="30" dy="26">Carl and Martin Tiede</tspan></text>
+    </g>
+  </g>
+  <text class="small" x="30" y="1061">Selected holdings · Each numbered section is about a mile square.</text>
+</svg>

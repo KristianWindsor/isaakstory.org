@@ -221,6 +221,11 @@ function linkWorks(string $href, string $html): bool
         $anchors[$match[1]] ??= (new ArticleMarkdown())->article(historyArticles()[$match[1]])[0];
         return $hash === '' || str_contains($anchors[$match[1]], "id=\"$hash\"");
     }
+    if ($path === '/dakota/' && $hash !== '') {
+        $map = json_decode(file_get_contents("$site/dakota/data/settlement.json"), true, 512, JSON_THROW_ON_ERROR);
+        $homes = json_decode(file_get_contents("$site/dakota/data/homes.json"), true, 512, JSON_THROW_ON_ERROR);
+        return in_array($hash, array_column([...$map['households'], ...$map['shipmates'], ...$homes], 'id'), true);
+    }
     if ($hash !== '' && preg_match('~^/(eureka|borders|family-tree)/?$~', $path, $match)) {
         return viewExists($match[1], $hash);
     }
