@@ -4,11 +4,33 @@ Each Markdown file in [website/history](../website/history/) is an article. `web
 
 ## Choosing a subject
 
-What would a reader look up here without having read the novel? Even a small village or a single family can merit an article if the sources support a distinct history. Give it a title that fits the evidence. If a section elsewhere would serve the reader just as well, use it.
+What would a reader look up without having read the novel or the research assignment? Start with the name of a person, place, business, ship, event or historical topic. Even a small village or a single family can merit an article if the sources support a distinct history. If a section elsewhere would serve the reader just as well, use it.
 
-A dossier or chapter can connect several subjects. For example, a family's voyage may need only a paragraph in a biography and a row in the ship's history. Tell each part once and link across.
+Don't invent a subject to match the scope of a dossier. One dossier can cover “the Keim brothers.” In the encyclopedia, give John Keim and Jacob Keim separate biographies when the evidence supports each one. Their partnership with Solomon Isaak belongs in the history of the business. Use its recorded name, such as Isaak & Keim Brothers. Tell each part once and link across.
 
 ## Writing the article
+
+Start with one `#` title. In the first paragraph identify the subject and say what makes it worth looking up. That paragraph also appears on its own as a plain-text preview. Use `##` for sections. An article with four or more gets a list of contents.
+
+### Tell what happened
+
+Write in a neutral, encyclopedic voice. Say who did what. Let the footnote tell the reader where the information came from. Keep the citation when you cut a phrase like “an account says” or “the census lists.”
+
+| Draft | Article |
+|---|---|
+| An account of Solomon’s early years puts the family in a sod house fourteen feet by twenty near Krem. | Solomon’s family lived in a sod house fourteen feet by twenty near Krem. |
+| The 1910 census lists Solomon as a grain dealer. | In 1910 Solomon dealt in grain. |
+| John Keim played an important role in banking in Eureka. | In 1907 John Keim became vice president of the Farmers & Merchants State Bank. |
+
+**Qualify only what is in doubt.** Apply the [site’s evidence standard](../AGENTS.md#project) to the opening, facts, text and captions alike. A missing record alone doesn't call for “probably.” The Isaaks’ continuous residence in the village supports “Solomon was born in Sofiental.” Explain the gap in the birth index and the reasoning in the dossier.
+
+Keep the limits of the evidence when you rewrite. If a September 12 newspaper says Robb has sold his share, write “By September 12, Robb had sold his share.” The day of the sale is still unknown. A typical journey doesn't establish a particular family's route.
+
+**Keep attribution when it matters.** Name the speaker for a quotation or recollection, as in “Gottlieb remembered that visitors slept on hay spread over the floor.” Attribute disputed claims and explain significant disagreements briefly. Keep the search, comparisons of sources and open questions in the dossier.
+
+**Cut filler.** Replace praise and broad claims about importance with the work someone did, a decision they made or what changed as a result. Give family connections only the space they need to explain the subject. Save imagined scenes and dialogue for the novel.
+
+### Links, references and pictures
 
 ```markdown
 # David Isaak
@@ -24,8 +46,6 @@ David Isaak (1860–1917) ran a hardware store in [Eureka](eureka-south-dakota.m
 [^sketch]: “David Isaak,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 129. · [Transcription](../../research/sources/dakota/david-isaak-1860-1917-biographical-sketch.md)
 ```
 
-- **Opening:** Start with one `#` title. The first paragraph is also the preview, shown elsewhere as plain text, so it has to make sense alone. Use `##` for sections. An article with four or more gets a list of contents.
-- **Voice:** Write in a neutral, encyclopedic voice. Give family connections only the space they need to explain the subject. Follow the [site’s evidence standard](../AGENTS.md#project) in summaries, facts and captions too. Attribute recollections and explain significant disagreements briefly. A typical journey doesn't establish a particular family's route. Keep evidence comparisons and open leads in the dossier. Save imagined scenes and dialogue for the novel.
 - **Links:** Write paths relative to the file, so they work on GitHub too. Paths into `research/` open on GitHub. A link to an article that doesn't exist yet appears as ordinary text and starts working once that article is published. Each article lists the others that link to it.
 - **References:** Use footnotes as above, or cite `[1]` from a numbered list under `## References`. The site numbers them and links both ways.
 - **Sources:** Link each reference to the source itself, as close to the exact page as you can: the scan, newspaper page, record or online book. Write it as a plain citation, without explaining the research.
@@ -34,7 +54,8 @@ David Isaak (1860–1917) ran a hardware store in [Eureka](eureka-south-dakota.m
   - Give more than one link when you can, since websites disappear. Put “(subscription required)” after a link that needs one.
   - If our copy is the only one online, link the title to it.
   - A dossier is our own reasoning, not a source. Link it last, as `Research notes`, and only where the answer comes from weighing several records.
-- **Pictures:** Put the files in `website/img/`. Give each one alt text and, just below it, a caption in italics with its credit.
+- **Pictures.** When the text discusses a photograph, show that photograph beside the passage. A different portrait of the same person won't do. Put the file in `website/img/`. Describe what is visible in the alt text. Put the caption in italics just below the picture, with its credit and a link to the original when available.
+  - Follow the [image selection rules](../research/AGENTS.md#image-selection). Honor decisions the user has already made. Raise genuine doubts about publication rights with the user. If the photograph can't be reproduced, link directly to it or its exact page in the passage, or cut the passing mention. Keep the source citation in the dossier.
 
 HTML isn't supported. An HTML comment keeps the whole article off the site.
 
@@ -104,6 +125,17 @@ Check names, dates and claims against the sources. Check that related articles, 
 Run `php scripts/check-articles.php`. It reports broken links and citations, missing pictures, alt text or captions, and unknown or shared records. It checks the links in the texts and galleries above too. It also notes references that link only to our copy of a source that's online, or only to a dossier. It doesn't contact other websites. A file that isn't a complete article, for example one without a title or with an unknown key, never appears on the site. The check explains why.
 
 To read it, run `php -S localhost:8000 -t website website/index.php` and open `localhost:8000/history/`. [Gottlieb Isaak](../website/history/gottlieb-isaak-1834.md) shows most of the format in use.
+
+### Editorial review
+
+Before opening or updating a PR, read each new or revised article in full on the rendered page. Do this separately from checking the evidence and running the scripts. Read straight through without following the footnotes.
+
+1. Read the title and opening on their own. Would someone look up this subject? Does the opening explain who or what it is and why it matters?
+2. Read the headings and each paragraph in order. Cut repetition and sentences that add no history. For each mention of a source, ask what would be lost by moving it to a note.
+3. Check each “probably,” “may have” and “according to.” What exactly is uncertain? Whose account matters here? Keep only the words the reader needs.
+4. For every photograph mentioned in the text, find that picture beside the passage. If a direct link takes its place, open it and check what the reader sees. Compare each picture with its alt text, caption, identifications and credit.
+
+Fix what the pass turns up. Recheck any claim whose meaning, precision or attribution changed against the cited source.
 
 ## Show previews elsewhere
 

@@ -153,6 +153,10 @@ Apply the [root review workflow](../AGENTS.md#workflow) to the requested files. 
 - Check citations in both directions, source links and heading links. Record access failures. Check the summary, detailed evidence and any chronology for agreement. Verify that a fresh reader can locate the key sources and resume the next search without the conversation.
 - Give a fresh reviewer the assignment, dossier and diff without your reasoning. Ask them to reopen the evidence behind the main claims, identity decisions, exclusions and disputes, and check the cited passages, dates, places, names and figures. Have them look for missed contradictory accounts, dependent sources, invented details, lost findings and private or restricted material. Report issues with exact passages and list what could not be reopened. Resolve findings and report checks honestly.
 
+**For encyclopedia articles**
+
+Check the facts against the records, then give each new or revised article a separate [editorial review](../docs/history.md#editorial-review). In a fresh review, ask for the exact passages and captions that need rewriting. Fix them before opening or updating the PR.
+
 **Delivery**
 
 Submit the verified, shareable changes together in one PR. Keep the research findings and source inventory in the dossier. Summarize discoveries, changed conclusions, unresolved issues and access needs in the review guide. For preservation alone, submit just the source changes and rank the sources added or updated in the review guide with their contributions, limits and any blocked or rejected leads. Include the image review table when applicable.

@@ -15,7 +15,7 @@ IsaakStory.org researches the German Lutheran Isaak family’s migration from Pr
 - “Write this new chapter” means [write the whole chapter and open a PR](docs/novel.md#write-a-new-chapter). Make the editorial choices and proceed without waiting for approval unless the user asks for it. For insertion, replacement, renaming or renumbering alone, go straight to [Finalize a chapter](docs/novel.md#finalize-a-chapter).
 - `website/novel/chapterNN-slug.md` holds the novel's chapters. `website/index.php` lists every `chapter*.md` there, even ignored files when serving locally. Published chapters appear at `/novel/<slug>` using the filename without `.md`. If the words after a chapter's number change, [redirect the old ones](docs/addresses.md).
 - **Across the encyclopedia, tree, maps and tours**, state a fact plainly when a reliable record or several clues together support one clear conclusion. No single document has to spell it out. Qualify only the detail that remains in real doubt. For example, name a family's house even if its move-in date is unknown. Keep the reasoning in the dossier.
-- Before writing for the encyclopedia, read [how to choose and write an article](docs/history.md). Merging `website/history/<slug>.md` publishes it, so add only finished, reviewed articles. Cite original sources first, with our copies second.
+- **Before writing or revising an encyclopedia article**, read [the article guide](docs/history.md). Choose a subject readers would look up in its own right. Tell what happened in the text and cite the original sources in the notes, with our copies second. Merging `website/history/<slug>.md` publishes it, so add only finished, reviewed articles.
 - Drafts and outlines sit beside the chapters under git-ignored names, like `chapter10-outline-v2.md` or `chapter10-the-contract--v2--notes.md`. Don't add a trailing `_` to new files' names.
 - Keep each shared `SKILL.md` identical in `.claude/skills/` (Claude Code) and `.agents/skills/` (Codex). Both sets point to the same [research](research/PROCEDURE.md) and [novel](docs/novel.md) instructions.
 - To run the site locally: `php -S localhost:8000 -t website website/index.php`.
@@ -33,6 +33,7 @@ An explicit assignment (to implement something, write a new chapter, conduct res
 2. Understand the assignment and the existing work it touches. Any uncommitted work of the user's exists only in the original checkout, so look there too, read-only. If something there matters, tell the user in your reply, but keep it out of the PR unless asked.
 3. Implement the complete assignment.
 4. Test the result, including with `scripts/check.sh`, then review the full diff, including new files, against the assignment. For substantial changes, historical research and anything that could lose or corrupt data, have a fresh subagent that hasn't seen your reasoning do it, if one is available. Otherwise do it yourself and say so in the review comment. Fix what the review finds.
+   - Give every new or revised encyclopedia article a separate [editorial review](docs/history.md#editorial-review) before opening or updating the PR. Include this pass in any fresh reviewer's assignment.
 5. Stage only the changes that belong to the assignment.
 6. Make meaningful commits.
 7. Push the task branch.
