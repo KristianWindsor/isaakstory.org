@@ -27,7 +27,7 @@ Johann and Karolina lived at house 81.[^wahl]
 
 | Child | Born | Later life |
 |---|---|---|
-| Louisa | Summer 1844 | Died July 9, 1848 |
+| Louisa | August 6, 1844 | Died July 9, 1848 |
 | Wilhelmina | January 11, 1846 | |
 | Justina | December 12, 1847 | Married Gottfried Ergetzinger in 1866 |
 | Christina | December 30, 1849 | Married Ludwig Schiefelbein in 1869, died July 25, 1874 |
@@ -38,7 +38,7 @@ Johann and Karolina lived at house 81.[^wahl]
 | Ludwig | April 30, 1860 | |
 | Maria | February 22, 1862 | Married Friedrich Kuest in 1879 |
 
-All ten were born in Klöstitz.[^children][^later]
+All ten were born in Klöstitz.[^book][^children][^later]
 
 ## Widowhood
 
@@ -48,7 +48,7 @@ On January 9, 1864, Karolina married Ludwig Kuest, the son of another Klöstitz 
 
 ## References
 
-[^book]: Evangelical Lutheran Church, Klöstitz, [personal book of 1847](https://www.blackseagr.org/pdfs/konrad/Kloestitz%20Personnel%20Book%201847.pdf), Black Sea German Research, translated by Allen E. Konrad, 167:81a. · [Research notes](../../research/dossiers/people/karolina-isaak-borth-1823.md#whose-daughter-was-she)
+[^book]: Evangelical Lutheran Church, Klöstitz, [personal book of 1847](https://www.blackseagr.org/pdfs/konrad/Kloestitz%20Personnel%20Book%201847.pdf), Black Sea German Research, translated by Allen E. Konrad, 167:81a. · [Transcription](../../research/sources/bessarabia/kloestitz-personnel-book-1847-borth-kuest.md) · [Research notes](../../research/dossiers/people/karolina-isaak-borth-1823.md#whose-daughter-was-she)
 [^godmother]: Index of [Kulm births, 1824–43](https://www.blackseagr.org/pdfs/st-petes/kulm-births-1824-1843.pdf), Black Sea German Research, “Graumann, Louisa,” December 7, 1842. · [Parish records](../../research/sources/bessarabia/kulm-parish-records-1824-1885.md#births)
 [^marriage]: Indexes of [Klöstitz marriages, 1834–43](https://www.blackseagr.org/pdfs/kloestitz-marr-1834-1843.pdf), Black Sea German Research, and [Bessarabian marriages, 1840–49](https://www.odessa3.org/collections/stpete/bess/link/bess184m.txt), Odessa Digital Library, “Bort, Johann.” · [Transcription](../../research/sources/bessarabia/kloestitz-marriages-1834-1843.md) · [Research notes](../../research/dossiers/people/karolina-isaak-borth-1823.md#whose-daughter-was-she)
 [^klostitz]: [*Kulm Community Homeland Book*](https://www.blackseagr.org/pdfs/konrad/Kulm%20Community%20Homeland%20Book.pdf), 1968, translated by Allen E. Konrad. · Transcriptions: [homeland book](../../research/sources/bessarabia/kulm-community-homeland-book.md), [early settlement of Bessarabia](../../research/sources/bessarabia/early-settlement-of-bessarabia.md)
@@ -57,7 +57,7 @@ On January 9, 1864, Karolina married Ludwig Kuest, the son of another Klöstitz 
 [^mother]: Index of [Bessarabian marriages, 1815–32](https://www.odessa3.org/collections/bess/early/link/marriage.txt), Odessa Digital Library, “Wiederspohn, Johann,” February 6, 1830.
 [^wahl]: Dale Wahl, [index to the Bessarabian family books](https://www.odessa3.org/collections/bess/bessind/link/bipart1.txt), Klöstitz, house 81. · [Research notes](../../research/dossiers/people/karolina-isaak-borth-1823.md#johann-borth)
 [^children]: Indexes of Bessarabian births, [1840s](https://www.odessa3.org/collections/stpete/bess/link/bes184xb.txt), [1850s](https://www.odessa3.org/collections/stpete/bess/link/bes185xb.txt) and [1860s](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt), and deaths, [1840s](https://www.odessa3.org/collections/stpete/bess/link/bes184xd.txt) and [1850s](https://www.odessa3.org/collections/stpete/bess/link/bes185xd.txt), Odessa Digital Library, “Borth.” · [Research notes](../../research/dossiers/people/karolina-isaak-borth-1823.md#children)
-[^later]: Judith Walker, [Klöstitz marriages, 1854–80](https://www.odessa3.org/collections/bess/klos/link/klosmarr.txt), and indexes of Bessarabian deaths, [1870s](https://www.odessa3.org/collections/stpete/bess/link/bes187xd.txt) and [1880s](https://www.odessa3.org/collections/stpete/bess/link/bes188xd.txt), Odessa Digital Library. · [Research notes](../../research/dossiers/people/karolina-isaak-borth-1823.md#children)
+[^later]: Judith Walker, [Klöstitz marriages, 1854–80](https://www.odessa3.org/collections/bess/klos/link/klosmarr.txt), index of [Klöstitz marriages, 1841–80](https://www.blackseagr.org/pdfs/st-petes/kloestitz-marr-1841-1880.pdf), Black Sea German Research, and indexes of Bessarabian deaths, [1870s](https://www.odessa3.org/collections/stpete/bess/link/bes187xd.txt) and [1880s](https://www.odessa3.org/collections/stpete/bess/link/bes188xd.txt), Odessa Digital Library. · [Transcription](../../research/sources/bessarabia/kloestitz-marriages-1841-1880.md) · [Research notes](../../research/dossiers/people/karolina-isaak-borth-1823.md#children)
 [^death]: Index of [Bessarabian deaths, 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xd.txt), Odessa Digital Library, “Borth, Johann,” July 18, 1861.
 [^kuest]: Walker, [Klöstitz marriages](https://www.odessa3.org/collections/bess/klos/link/klosmarr.txt), no. 394. Index of [Bessarabian births, 1840–49](https://www.odessa3.org/collections/stpete/bess/link/bes184xb.txt), Odessa Digital Library, “Kuest, Ludwig,” March 13, 1841.
 [^heck]: Walker, [Klöstitz marriages](https://www.odessa3.org/collections/bess/klos/link/klosmarr.txt), no. 1300. · [Research notes](../../research/dossiers/people/karolina-isaak-borth-1823.md#widow-and-second-wife)

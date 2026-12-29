@@ -186,7 +186,7 @@ export class Life extends THREE.Group {
   /** Trees, poles and lamps placed from photographs. town.json gives the source of each. */
   pictured(batch, shared, town) {
     const { year } = this.survey, trees = [], { fence } = makers;
-    for (const { id, kind, at: [x, z] = [], lines, height, guard, wide, winter, only, lean, forks, rails, gap, head = 1 } of town.pictured) {
+    for (const { id, kind, at: [x, z] = [], lines, height, guard, arm, wide, winter, only, lean, forks, rails, gap, head = 1 } of town.pictured) {
       const size = height[year];
       if (!size) continue;
       // Leave out of a photograph what can't be seen in it.
@@ -212,8 +212,10 @@ export class Life extends THREE.Group {
         trees.push([x, z]);
         cuts.take(standing(x, z, Math.max(.3, size * .019), size, size * .5));
       } else if (kind === 'pole') {
-        m.cylinder(x, z, y - 1, y + size, .55, .4, 9, L.weathered, [.9, .82, .7]);
-        cuts.take(post(x, z, .55, size, .2));
+        const thick = size * .55 / 32, wood = [.9, .82, .7];
+        m.cylinder(x, z, y - 1, y + size, thick, size * .0125, 9, L.weathered, wood);
+        if (arm) m.beam([x - arm / 2, y + size - .8, z - thick], [x + arm / 2, y + size - .8, z - thick], .3, L.weathered, wood, .38);
+        cuts.take(post(x, z, thick, size, .2, arm && { boxes: [[0, size / 2, 0, 2 * thick, size, 2 * thick], [0, size - .8, 0, arm, .5, .8]] }));
       } else if (kind === 'standard') { // one globe on a tapered iron post
         const iron = rgb(0x4d4a44), glass = rgb(0xf1ecda);
         for (const [a, b, r, s] of [[-.5, .35, .75, .75], [.35, 1.5, .6, .3], [1.5, size - 1.75, .26, .17], [size - 1.75, size - 1.45, .17, .3]]) m.cylinder(x, z, y + a, y + b, r, s, 10, L.paint, iron);

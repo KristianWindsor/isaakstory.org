@@ -451,7 +451,7 @@
   {"ids":{"1913":"market-218-d","1921":"market-218-d"},"kind":"lumber","faces":"w"},
   {"ids":{"1913":"market-22-b","1921":"market-22-b"},"kind":"dwelling","faces":"e"},
   {"ids":{"1913":"market-220","1921":"market-220","2026":"market-220"},"kind":"livery","faces":"w"},
-  {"ids":{"1913":"market-229","1921":"market-229","2026":"market-229"},"kind":"bank","special":true,"faces":"e"},
+  {"ids":{"1913":"market-229","1921":"market-229","2026":"market-229"},"kind":"bank","special":true,"faces":"e","drawn":{"2026":{"0":{"poly":[[250,49.4],[334.4,49.4],[334.4,75.1],[250,75.1]]}}}},
   {"ids":{"1913":"market-230","1921":"market-230","2026":"market-230"},"kind":"store","faces":"e"},
   {"ids":{"1913":"market-231","1921":"market-231"},"kind":"store","faces":"e"},
   {"ids":{"1913":"market-233-234","1921":"market-233-234"},"kind":"store","faces":"e"},

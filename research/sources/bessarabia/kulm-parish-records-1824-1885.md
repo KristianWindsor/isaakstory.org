@@ -3,6 +3,8 @@ title: "Kulm Births, Marriages, and Deaths, 1824–1885"
 source_type: "parish_register_index"
 source_url:
   births-1824-1843: "https://www.blackseagr.org/pdfs/st-petes/kulm-births-1824-1843.pdf"
+  births-184x: "https://www.blackseagr.org/pdfs/st-petes/kulm-births-184x.pdf"
+  births-185x: "https://www.blackseagr.org/pdfs/st-petes/kulm-births-185x.pdf"
   births-misc: "https://www.blackseagr.org/pdfs/st-petes/kulm-births-misc.pdf"
   births-186x: "https://www.blackseagr.org/pdfs/st-petes/kulm-births-186x.pdf"
   births-187x: "https://www.blackseagr.org/pdfs/st-petes/kulm-births-187x.pdf"
@@ -21,15 +23,15 @@ copyright_url: "https://www.blackseagr.org/share.html"
 compiler: "Black Sea German Research (BSGR); Elli Wise; R. Reuben Drefs Collection"
 place: "Kulm, Tarutino parish, Bessarabia"
 period: "1824–1885"
-scope: "2,744 birth/baptism rows, 84 marriages, and 1,834 death/burial rows; incomplete coverage."
+scope: "3,685 birth/baptism rows, 84 marriages, and 1,834 death/burial rows; incomplete coverage."
 coverage:
-  births: "1824–1844, 1849, 1859–1871, 1873–1885"
+  births: "1824–1871, 1873–1885"
   marriages: "1824–1832"
   deaths: "1824–1829, 1833–1871, 1873–1885"
 familysearch_image_url: "https://www.familysearch.org/search/image/index?owc=M6VL-D6L%3A295802701%2C295802702%2C299399301%3Fcc%3D1469151"
-transcription: "AI-assisted consolidation checked against 13 PDF indexes, not original registers; dates reformatted without calendar conversion, overlaps merged with variants retained, and inferred parent/place fields supplied from surnames, remarks, or list context."
+transcription: "AI-assisted consolidation of 15 PDF indexes, with every field compared with them twice. Not compared with the registers. Dates reformatted without calendar conversion. Entries found in two lists are merged, and the last column keeps the differences. The lists of births and deaths give a father’s first name only, so his surname here repeats the child’s unless the remarks give another. Some mothers and places come from remarks or a list’s title."
 relevance: "Records of Karl August Isaak and his brothers' families in Kulm, birthplace of Karl's son Gottlieb (1834–1921) and grandson David (1860–1917)."
-note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/stillborn values retained. Gottfried Kupke (1839-10-11): mother's maiden name follows Remarks; source Mother column reads Puepke."
+note: "An index, with misreadings of its own: R. Reuben Drefs’s older index has another date for 5% of the same entries and another maiden name for 7% of the mothers. Hoffmann son (1878): impossible 29 February date and conflicting 9d/stillborn values retained. Gottfried Kupke (1839-10-11): mother's maiden name follows Remarks; source Mother column reads Puepke."
 ---
 
 # Kulm Births, Marriages, and Deaths, 1824–1885
@@ -49,16 +51,27 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Banko | Augustina | 1839-10-31 | Kulm | Christian | Banko | Justine | Guse | Wilhelm Fredrich; Wilhelm Henneberg; Eva Guse |  | births-1824-1843 film 1766535-2 p.266 |  |
 | Banko | Maria | 1842-03-27 | Kulm | Christian | Banko | Justina | Guse | Friedrich Hoenke; Friedrich Radke; Maria Hoenke |  | births-1824-1843 film 1766535-2 p.274; births-misc film 1766535-2 p.274 |  |
 | Banko | Wilhelm | 1844-03-05 | Kulm | Christian | Banko | Justina | Guse | Johann Gross; Wihelm Fredrich; Dorothea Guse |  | births-misc film 1766537-5 p.95 |  |
+| Banko | Enoch | 1845-04-27 | Kulm | Christian | Banko | Justina | Guse |  |  | births-184x vol 828-14/44, image 10, reg 28, Chbk p.49 |  |
+| Banko | August | 1847-07-23 | Kulm | Christian | Banko | Justina | Guse |  |  | births-184x vol 828-14/50, image 9, reg 25, Chbk p.195 |  |
 | Banko | Martin | 1849-09-04 | Kulm | Christian | Banko | Justine | Guse | Johann Gross; Christine Henke; Wilhelmine Fredrich |  | births-misc film 1766537-5 p.111 |  |
+| Banko | Wilhelmina | 1853-01-10 | Kulm | Christian | Banko | Justina | Guse |  |  | births-185x vol 828-14/78, image 19, reg 1, Chbk p.260 |  |
+| Banko | Justina | 1857-10-16 | Kulm | Daniel | Banko | Justina | Boettcher |  |  | births-185x vol 828-14/92, image 40, reg 73, Chbk p.395 |  |
 | Banko | Magdalena | 1860-01-29 | Kulm | Daniel | Banko | Justine | Boettcher |  |  | births-186x vol 828-14/107, image 22, reg 19, Chbk p.358 |  |
 | Banko | Marie | 1863-11-09 | Kulm | Daniel | Banko | Julianne | Doering |  |  | births-186x vol 828-14/131, image 32, reg 69, Chbk p.358 |  |
 | Banko | Ludwig | 1865-01-22 | Kulm | Daniel | Banko | Karolina | Goetz | Ludwig Knopp; Johann Kroll; Wilhelmine Guse |  | births-misc film 1768035 p.383 |  |
+| Banko | Wilhelmina | 1850-12-01 | Kulm | Gottlieb | Banko | Karolina | Mauer |  |  | births-185x vol 828-14/63, image 2, reg 53, Chbk p.246 |  |
+| Banko | Louise | 1852-08-10 | Kulm | Gottlieb | Banko | Karolina | Mauer |  |  | births-185x vol 828-14/71, image 19, reg 40, Chbk p.257 |  |
+| Banko | Christian | 1854-10-25 | Kulm | Gottlieb | Banko | Carolina | Mauer |  |  | births-185x vol 828-14/79, image 39, reg 62, Chbk p.545 |  |
+| Banko | Martin | 1857-07-06 | Kulm | Gottlieb | Banko | Karolina | Mauer |  |  | births-185x vol 828-14/92, image 39, reg 44, Chbk p.394 |  |
+| Banko | Karolina | 1859-08-19 | Kulm | Gottlieb | Banko | Karolina | Mauer |  |  | births-185x vol 828-14/98, image 29, reg 63, Chbk p.83 |  |
 | Banko | Gottlieb | 1862-03-24 | Kulm | Gottlieb | Banko | Karoline | Mauer |  |  | births-186x vol 828-14/120, image 28, reg 19, Chbk p.327 |  |
 | Banko | David | 1866-12-28 | Kulm | Gottlieb | Banko | Karoline | Mauer |  |  | births-186x vol 828-14/154, image 25, reg 80, Chbk p.379 |  |
 | Banko | Sophie | 1869-07-31 | Kulm | Gottlieb | Banko | Karoline | Mauer |  |  | births-186x vol 828-14/169, image 25, reg 40, Chbk p.359 |  |
 | Banko | Michael | 1871-09-30 | Kulm | Gottlieb | Banko | Karoline | Mauer |  |  | births-187x vol 828-14/175, image 23, reg 53, Chbk p.392 |  |
 | Banko | Helene | 1874-04-20 | Kulm | Gottlieb | Banko | Karoline | Mauer |  |  | births-187x vol 828-14/199, image 25, reg 33, Chbk p.262 |  |
 | Banko | Justine | 1878-01-16 | Kulm | Gottlieb | Banko | Karoline | Mauer |  |  | births-187x vol 828-14/224, image 32, reg 4, Chbk p.332 |  |
+| Banko | Christian | 1857-03-09 | Kulm | Imanuel | Banko | Justina | Lobe |  |  | births-185x vol 828-14/92, image 37, reg 23, Chbk p.392 |  |
+| Banko | Ludwig | 1858-11-21 | Kulm | Immanuel | Banko | Justina | Lobe |  |  | births-185x vol 828-14/98, image 24, reg 66, Chbk p.78 |  |
 | Banoehr | Anna Karoline | 1825-04-04 | Kulm | Gottfried | Banoehr | Sophie | Schmoll | Johann Radach; Gottlieb Milas; Charlotte Schulz; David Schwabe; Friedrich Mueller; Karoline Krueger | births-1824-1843: recorded as Banehr | births-1824-1843 film 1766535-2 p.20; births-misc film 1766535 p.20 | births-misc: surname = Banehr |
 | Banoehr | Anna Rosine | 1825-04-04 | Kulm | Gottfried | Banoehr | Sophie | Schmoll | Johann Radach; Gottlieb Milas; Charlotte Schulz; David Schwabe; Friedrich Mueller; Karoline Krueger | births-1824-1843: recorded as Banehr | births-1824-1843 film 1766535-2 p.20; births-misc film 1766535 p.20 | births-misc: surname = Banehr |
 | Banoehr | Anna Justine | 1829-05-08 | Kulm | Gottfried | Banoehr | Anna | Schmoll(en) | Gottlieb Millas; Michael Schimke; Rosine Gross |  | births-1824-1843 film 1766535-2 p.64; births-misc film 1766535 p.64 |  |
@@ -76,26 +89,34 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Bartel | Justine | 1875-01-30 | Kulm | Ludwig | Bartel | Justine | Haase |  |  | births-187x vol 828-14/202 pt. 1, image 22, reg 7, Chbk p.304 |  |
 | Bartel | Michael | 1828-09-27 | Kulm | Martin | Bartel | Eva | Hinz | Jacob Hinz; Michael Buech; Luise Kroll |  | births-1824-1843 film 1766535-2 p.54; births-misc film 1766535 p.54 |  |
 | Bartel | Ludwig | 1838-01-09 | Kulm | Martin | Bartel | Eva | Burgemeister | Johann Kroll; Gottfried Hirschmann,m Wilhelmine Bartel |  | births-1824-1843 film 1766535-2 p.261 |  |
-| Bartel | Wilhelmine | 1840-03-19 | Kulm | Martin | Bartel | Christina | Burgemeister | Daniel Berkholz; Christoph Kison Wilhelmina Hirschkorn | Bertel? | births-1824-1843 film 1766535-2 p.268 |  |
-| Bartel | Friederika | 1840-03-19 | Kulm | Martin | Bartel | Christina | Burgemeister | Daniel Berkholz; Christoph Kison Wilhelmina Hirschkorn |  | births-1824-1843 film 1766535-2 p.268 |  |
+| Bartel | Wilhelmine | 1840-03-19 | Kulm | Martin | Bartel | Christina | Burgemeister | Daniel Berkholz; Christoph Kison Wilhelmina Hirschkorn | births-1824-1843: Bertel?; births-184x: twin | births-1824-1843 film 1766535-2 p.268; births-184x vol 828-14/25, image 11, reg 13, Chbk p.62 | births-184x: given name = Wilhelmina / mother maiden = Burgermeister / mother given = Eva |
+| Bartel | Friederika | 1840-03-19 | Kulm | Martin | Bartel | Christina | Burgemeister | Daniel Berkholz; Christoph Kison Wilhelmina Hirschkorn | births-184x: twin | births-1824-1843 film 1766535-2 p.268; births-184x vol 828-14/25, image 11, reg 14, Chbk p.62 | births-184x: mother maiden = Burgermeister / mother given = Eva |
 | Bartel | Louisa | 1842-12-02 | Kulm | Martin | Bartel | Eva | Burgermeister | Johann Kroll; Friedrich Buech; Karolina Boettcher |  | births-1824-1843 film 1766535-2 p.276; births-misc film 1766535-2 p.276 |  |
+| Bartel | Friedrich | 1845-05-16 | Kulm | Martin | Bartel | Eva | Burgermeister |  |  | births-184x vol 828-14/44, image 10, reg 30, Chbk p.49 |  |
+| Bartel | Carolina | 1847-09-16 | Kulm | Martin | Bartel | Eva | Burgermeister |  | recorded as Burgemeister | births-184x vol 828-14/50, image 9, reg 32, Chbk p.195 |  |
+| Bartel | Daniel | 1851-05-10 | Kulm | Martin | Bartel | Eva | Buergemeister |  |  | births-185x vol 828-14/63, image 3, reg 27, Chbk p.247 |  |
 | Bartel | Ludwig | 1827-03-02 | Kulm | Michael | Bartel | Eva | Hinz | Johann Braun; Johann Kroll; Anna Mertins |  | births-1824-1843 film 1766535-2 p.42; births-misc film 1766535 p.42 |  |
 | Bartel | Daniel | 1849-09-25 | Kulm | Michael | Bartel | Justine | Hoffmann | Gottlieb Stelter; August Hoffmann; Wilhelmine Stelter |  | births-misc film 1766537-5 p.111 |  |
+| Bartel | Christian | 1850-11-28 | Kulm | Michael | Bartel | Wilhelmina | Stelter |  |  | births-185x vol 828-14/59, image 17, reg 52, Chbk p.231 |  |
+| Bartel | Wilhelmina | 1852-10-16 | Kulm | Michael | Bartel | Wilhelmina | Stelter |  |  | births-185x vol 828-14/71, image 20, reg 60, Chbk p.258 |  |
+| Bartel | Johann | 1855-02-12 | Kulm | Michael | Bartel | Wilhelmina | Stelter |  |  | births-185x vol 828-14/84, image 28, reg 12, Chbk p.578 |  |
+| Bartel | Rosina | 1856-07-10 | Kulm | Michael | Bartel | Wilhelmina | Erdmann |  |  | births-185x vol 828-14/87, image 40, reg 41, Chbk p.320 |  |
 | Barthel | Anna Rosina | 1824-09-05 | Kulm | Johann | Barthel | Rosine |  | Christian Doering; Jacob Henke; Christine Mueller; Susanne Schimke | births-1824-1843: recorded as Parthel / births-misc: aka Bartel | births-1824-1843 film 1766535-2 p.7; births-misc film 1766535 p.7 | births-misc: surname = Parthel |
 | Bauch | Rosine | 1829-11-03 | Kulm | Andreas | Bauch | Karoline | Mueller | Christoph Radke; Anna Luise Prewzel?; Karl Isaak |  | births-1824-1843 film 1766535-2 p.65; births-misc film 1766535 p.65 |  |
+| Bech | Jakob | 1848-10-22 | Kulm | Johann | Bech | Barbara | Martin |  |  | births-184x vol 828-14/54, image 22, reg 38, Chbk p.231 |  |
 | Beglau | Johann | 1878-01-17 | Kulm | Christian | Beglau | Wilhelmine | Justawitz |  |  | births-187x vol 828-14/224, image 32, reg 5, Chbk p.332 |  |
 | Beglau | Christian | 1879-10-19 | Kulm | Christian | Beglau | Wilhelmine | Justawitz |  |  | births-187x vol 828-14/231, image 32, reg 45, Chbk p.441 |  |
 | Beglau | Daniel | 1882-02-19 | Kulm | Christian | Beglau | Wilhelmine | Justawitz |  |  | births-188x vol 828-14/251, image 39, reg 20, Chbk p.461 |  |
 | Beglau | Gottfried | 1884-02-24 | Kulm | Christian | Beglau | Katharina | Weiss |  |  | births-188x vol 828-14/261, image 38, reg 12, Chbk p.470 |  |
 | Beglau | Gottfried | 1884-05-02 | Kulm | Christian | Beglau | Wilhelmine | Justawitz |  |  | births-188x vol 828-14/261, image 40, reg 27, Chbk p.472 |  |
 | Beglau | Marie | 1885-04-27 | Kulm | Johann | Beglau | Louise | Guse |  |  | births-188x vol 828-14/274, image 28;29, reg 26, Chbk p.495 |  |
-| Berkholz | Friedrich | 1841-02-23 | Kulm | August | Berkholz | Julianna | Brunsch | Ernst Berkholz; christoph Zahn; Rosina Zahn |  | births-1824-1843 film 1766535-2 p.271 |  |
+| Berkholz | Friedrich | 1841-02-23 | Kulm | August | Berkholz | Julianna | Brunsch | Ernst Berkholz; christoph Zahn; Rosina Zahn | births-184x: recorded as Berkholz | births-1824-1843 film 1766535-2 p.271; births-184x vol 828-14/30, image 12, reg 20, Chbk p.137 | births-184x: surname = Birkholz / date = 1841-03-23 / mother given = Juliane |
 | Berkholz | Louise | 1832-04-15 | Kulm | Karl | Berkholz | Elisabeth | Bartel | Michael Bich; Martin Bartel; Maria Mewes | births-1824-1843: recorded as Bergholz | births-1824-1843 film 1766535-2 p.102; births-misc film 1766535 p.102 | births-misc: surname = Bergholz / father = Carl |
 | Berkholz | Friedrich August | 1834-06-10 | Kulm | Karl | Berkholz | Elisabeth | Bartel | Samuel Struemske; Heinrich Lobe; Rosine Guenther | recorded as Bergholz | births-1824-1843 film 1766535-2 p.248 |  |
 | Berkholz | Martin | 1836-10-28 | Kulm | Karl | Berkholz | Elisabeth | Bartel | Johann Mueller; Ludwig Berkholz; Karoline Berkholz |  | births-1824-1843 film 1766535-2 p.256 |  |
 | Berkholz | Wilhelmine | 1838-10-02 | Kulm | Karl | Berkholz | Elisabeth | Bartel | Martin Schelske; Eva Bartel; Wilhelmine Hirschmann |  | births-1824-1843 film 1766535-2 p.263 |  |
-| Berkholz | Justina | 1840-08-09 | Kulm | Karl | Berkholz | Elisabeth | Bartel | Martin Bartel; Ernst Schulz?; Friederika Zahn |  | births-1824-1843 film 1766535-2 p.269 |  |
-| Berkholz | Karolina | 1841-01-14 | Kulm | Ludwig | Berkholz | Eva | Zahn | ? Fredrich; Ernst Berkholz; Rosina Zahn |  | births-1824-1843 film 1766535-2 p.271 |  |
+| Berkholz | Justina | 1840-08-09 | Kulm | Karl | Berkholz | Elisabeth | Bartel | Martin Bartel; Ernst Schulz?; Friederika Zahn | births-184x: recorded as Berkholz | births-1824-1843 film 1766535-2 p.269; births-184x vol 828-14/25, image 12, reg 27, Chbk p.63 | births-184x: surname = Birkholz / mother given = Elisabetha |
+| Berkholz | Karolina | 1841-01-14 | Kulm | Ludwig | Berkholz | Eva | Zahn | ? Fredrich; Ernst Berkholz; Rosina Zahn | births-184x: recorded as Berkholz | births-1824-1843 film 1766535-2 p.271; births-184x vol 828-14/30, image 12, reg 10, Chbk p.137 | births-184x: surname = Birkholz / given name = Carolina |
 | Berkholz | Wilhelm | 1842-10-16 | Kulm | Ludwig | Berkholz | Eva | Zahn | Johann Birkholz; Michael Birkholz; Wilhelmina Birkholz | births-1824-1843: recorded as Birkholz | births-1824-1843 film 1766535-2 p.276; births-misc film 1766535-2 p.276 | births-misc: surname = Birkholz |
 | Berkholz | Wilhelmine | 1826-01-17 | Kulm | Michael | Berkholz | Charlotte | Maers | Michael Schimke; Christine Hirschmann; Anna Sophie Fanselau | births-1824-1843: recorded as Birkholz | births-1824-1843 film 1766535-2 p.31; births-misc film 1766535 p.31 | births-misc: surname = Birkholz |
 | Berkholz | Ludwig | 1837-06-15 | Beresina | Michael | Berkholz | Karoline | Floeter | Gottlieb Adam; Ludwig Berkholz; Elisabeth Berkholz |  | births-1824-1843 film 1766535-2 p.258 |  |
@@ -110,12 +131,21 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Bich | Daniel | 1878-02-13 | Kulm | August | Bich | Dorothea | Brunsch |  |  | births-187x vol 828-14/224, image 33, reg 13, Chbk p.333 |  |
 | Bich | Salome | 1882-10-20 | Kulm | August | Bich | Dorothea | Brunsch |  |  | births-188x vol 828-14/251, image 44, reg 71, Chbk p.466 |  |
 | Bich | Mathilde | 1885-07-05 | Kulm | August | Bich | Dorothea | Brunsch |  |  | births-188x vol 828-14/274, image 30, reg 38, Chbk p.496 |  |
+| Bich | Friedrich | 1853-09-06 | Kulm | Christian | Bich | Maria | Treichel |  | recorded as Dreichelt | births-185x vol 828-14/78, images 21–22, reg 33, Chbk p.262 |  |
+| Bich | Maria | 1856-12-16 | Kulm | Christian | Bich | Maria | Treichel |  | recorded as Treichelt | births-185x vol 828-14/92, image 36, reg 67, Chbk p.391 |  |
+| Bich | Christian | 1859-03-17 | Kulm | Christian | Bich | Maria | Treichel |  | recorded as Treichelt | births-185x vol 828-14/98, image 27, reg 31, Chbk p.81 |  |
 | Bich | Christian | 1861-05-21 | Kulm | Christian | Bich | Justine | Kroll |  |  | births-186x vol 828-14/118, image 36, reg 37, Chbk p.37 |  |
 | Bich | Caroline | 1861-11-14 | Kulm | Christian | Bich | Maria | Treichel |  |  | births-186x vol 828-14/118, image 38, reg 80, Chbk p.39 |  |
 | Bich | Daniel | 1863-04-16 | Kulm | Christian | Bich | Justine | Kroll |  |  | births-186x vol 828-14/131, image 29, reg 27, Chbk p.355 |  |
 | Bich | Wilhelmine | 1867-11-20 | Kulm | Christian | Bich | Justine | Kroll |  |  | births-186x vol 828-14/154, image 32, reg 81, Chbk p.385 |  |
 | Bich | Marie | 1869-11-24 | Kulm | Christian | Bich | Justine | Kroll |  |  | births-186x vol 828-14/169, image 27, reg 71, Chbk p.361 |  |
 | Bich | Gottlieb | 1871-02-26 | Kulm | Christian | Bich | Justine | Kroll |  |  | births-187x vol 828-14/175, image 21, reg 13, Chbk p.390 |  |
+| Bich | Wilhelmina | 1850-11-20 | Kulm | Gottfried | Bich | Wilhelmina | Wudel |  |  | births-185x vol 828-14/59, image 17, reg 48, Chbk p.231 |  |
+| Bich | Johann | 1852-11-17 | Kulm | Gottfried | Bich | Wilhelmina | Wudel |  |  | births-185x vol 828-14/71, image 20, reg 64, Chbk p.258 |  |
+| Bich | Samuel | 1853-10-30 | Kulm | Gottfried | Bich | Wilhelmina | Wudel |  |  | births-185x vol 828-14/78, image 23, reg 50, Chbk p.263 |  |
+| Bich | Louise | 1855-04-04 | Kulm | Gottfried | Bich | Wilhelmina | Wudel |  |  | births-185x vol 828-14/84, image 29, reg 19, Chbk p.579 |  |
+| Bich | Maria | 1857-02-17 | Kulm | Gottfried | Bich | Friederike | Wittchen |  |  | births-185x vol 828-14/92, image 37, reg 15, Chbk p.392 |  |
+| Bich | Louise | 1859-07-25 | Kulm | Gottfried | Bich | Friederike | Wittchen |  |  | births-185x vol 828-14/98, image 28, reg 57, Chbk p.82 |  |
 | Bich | Johann | 1862-01-04 | Kulm | Gottfried | Bich | Friederike | Wittchen |  |  | births-186x vol 828-14/120, image 27, reg 3, Chbk p.326 |  |
 | Bich | Gottfried | 1864-03-21 | Kulm | Gottfried | Bich | Friederike | Wittchen |  |  | births-186x vol 828-14/135, image 24, reg 20, Chbk p.372 |  |
 | Bich | Magdalene | 1868-02-20 | Kulm | Gottlieb | Bich | Marie | Boettcher |  |  | births-186x vol 828-14/155, image 25, reg 12, Chbk p.334 |  |
@@ -129,7 +159,13 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Bich | Wilhelmine | 1870-09-03 | Kulm | Jakob | Bich | Justine | Knopp |  |  | births-187x vol 828-14/170, image 24, reg 50, Chbk p.376 |  |
 | Bich | Justine | 1876-06-20 | Kulm | Jakob | Bich | Justine | Knopp |  |  | births-187x vol 828-14/213, image 27, reg 34, Chbk p.301 |  |
 | Bich | Helene | 1878-08-05 | Kulm | Jakob | Bich | Justine | Knopp |  |  | births-187x vol 828-14/224, image 35, reg 43, Chbk p.335 |  |
-| Bich | Daniel | 1849-12-16 | Kulm | Johann | Bich | Justina | Fischer | Johann Samuel Fischer; Gottfried Bich; Wilhelmina Hirschmann |  | births-misc film 1766537-5 p.113 |  |
+| Bich | Daniel | 1849-12-16 | Kulm | Johann | Bich | Justina | Fischer | Johann Samuel Fischer; Gottfried Bich; Wilhelmina Hirschmann |  | births-misc film 1766537-5 p.113; births-185x vol 828-14/59, image 15, reg 63, Chbk p.229 | births-185x: mother given = Carolina |
+| Bich | Samuel | 1851-01-02 | Kulm | Johann | Bich | Justina | Fischer |  |  | births-185x vol 828-14/63, image 2, reg 1, Chbk p.246 |  |
+| Bich | Johann Friedrich | 1852-06-25 | Kulm | Johann | Bich | Justina | Fischer |  |  | births-185x vol 828-14/71, image 19, reg 31, Chbk p.257 |  |
+| Bich | Friedrich | 1854-04-28 | Kulm | Johann | Bich | Justina | Fischer |  |  | births-185x vol 828-14/79, image 37, reg 26, Chbk p.543 |  |
+| Bich | Wilhelmina | 1855-12-05 | Kulm | Johann | Bich | Justina | Fischer |  |  | births-185x vol 828-14/87, image 37, reg 64, Chbk p.317 |  |
+| Bich | Wilhelm | 1857-02-11 | Kulm | Johann | Bich | Justina | Fischer |  |  | births-185x vol 828-14/92, image 37, reg 13, Chbk p.392 |  |
+| Bich | Gottlieb | 1859-01-09 | Kulm | Johann | Bich | Justina | Fischer |  |  | births-185x vol 828-14/98, image 25, reg 4, Chbk p.79 |  |
 | Bich | Daniel | 1861-04-15 | Kulm | Johann | Bich | Justine | Fischer |  |  | births-186x vol 828-14/118, image 35, reg 26, Chbk p.36 |  |
 | Bich | Louise | 1862-09-11 | Kulm | Johann | Bich | Justine | Fischer |  |  | births-186x vol 828-14/120, image 30, reg 50, Chbk p.329 |  |
 | Bich | David | 1864-08-24 | Kulm | Johann | Bich | Justine | Fischer |  |  | births-186x vol 828-14/135, image 25, reg 48, Chbk p.373 |  |
@@ -141,8 +177,17 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Bich | Marie | 1879-03-30 | Kulm | Karl | Bich | Wilhelmine | Knopp |  |  | births-187x vol 828-14/231, image 29, reg 12, Chbk p.438 |  |
 | Bich | Nathanael | 1882-03-02 | Kulm | Karl | Bich | Wilhelmine | Knopp |  |  | births-188x vol 828-14/251, image 39, reg 23, Chbk p.461 |  |
 | Bich | Johann | 1884-11-02 | Kulm | Karl | Bich | Wilhelmine | Knopp |  |  | births-188x vol 828-14/261, image 44, reg 77, Chbk p.476 |  |
+| Bich | Wilhelmina | 1852-10-11 | Kulm | Ludwig | Bich | Friederika | Worach |  |  | births-185x vol 828-14/71, image 20, reg 56, Chbk p.258 |  |
+| Bich | Louise | 1854-07-10 | Kulm | Ludwig | Bich | Friederika | Worach |  |  | births-185x vol 828-14/79, image 38, reg 37, Chbk p.544 |  |
+| Bich | Benjamin | 1857-01-23 | Kulm | Ludwig | Bich | Friederika | Worach |  |  | births-185x vol 828-14/92, image 37, reg 8, Chbk p.392 |  |
+| Bich | Louise | 1858-10-17 | Kulm | Ludwig | Bich | Friederika | Worach |  |  | births-185x vol 828-14/96, image 24, reg 59, Chbk p.306 |  |
 | Bich | Otto | 1876-09-24 | Kulm | Ludwig | Bich | Louise | Schulz |  | twin | births-187x vol 828-14/213, image 29, reg 60, Chbk p.303 |  |
 | Bich | David | 1876-09-24 | Kulm | Ludwig | Bich | Louise | Schulz |  | twin | births-187x vol 828-14/213, image 29, reg 61, Chbk p.303 |  |
+| Bich | August | 1851-12-16 | Kulm | Michael | Bich | Eleonore | Grams |  |  | births-185x vol 828-14/71, image 18, reg 62, Chbk p.256 |  |
+| Bich | Justina | 1854-07-16 | Kulm | Michael | Bich | Eleonore | Grams |  | twin | births-185x vol 828-14/79, image 38, reg 39, Chbk p.544 |  |
+| Bich | Juliana | 1854-07-16 | Kulm | Michael | Bich | Eleonore | Grams |  | twin | births-185x vol 828-14/79, image 38, reg 40, Chbk p.544 |  |
+| Bich | dau | 1857-02-24 | Kulm | Michael | Bich | Eleonore | Grams |  | stillborn | births-185x vol 828-14/92, image 37, reg 20, Chbk p.392 |  |
+| Bich | Samuel | 1858-09-09 | Kulm | Michael | Bich | Eleonore | Grams |  |  | births-185x vol 828-14/96, image 23, reg 54, Chbk p.305 |  |
 | Biech | Michael | 1842-11-22 | Kulm | Christian | Biech | Maria | Treichler | Ludwig Treichler; Friedrich Hund; Anna Rosina Buech | births-1824-1843: recorded as Buech | births-1824-1843 film 1766535-2 p.276; births-misc film 1766535-2 p.276 | births-misc: surname = Buech |
 | Biech | Christian | 1839-07-17 | Kulm | Christoph | Biech | Eleonore | Grams | Christoph Boettcher; Johann Rauther; Carolina Raugust | recorded as Bieg | births-1824-1843 film 1766535-2 p.265 |  |
 | Biech | Johann | 1825-05-06 | Kulm | Jakob | Biech | Euphrosine | Hinz | Martin Burstal?; Gottlieb Hofmann; Christine Mueller | births-1824-1843: recorded as Bieg | births-1824-1843 film 1766535-2 p.20; births-misc film 1766535 p.20 | births-misc: surname = Biez / father = Jacob |
@@ -152,11 +197,13 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Biech | Anna Louise | 1834-05-05 | Kulm | Jakob | Biech | Rosine | Hinz | Martin Bartel; Gottfried Hirschmann; Louise Krol | recorded as Bich | births-1824-1843 film 1766535-2 p.247 |  |
 | Biech | August | 1836-08-04 | Kulm | Jakob | Biech | Anna Rosine | Hinz | Martin Bartel; Gottfried Hirschmann; Justine Quaschnik |  | births-1824-1843 film 1766535-2 p.255 |  |
 | Biech | Karl | 1839-03-18 | Kulm | Jakob | Biech | Rosine | Hinz | Gottfried Hoffmann; Gottfried Hirschmann; Elisabeth Berkholz | recorded as Bieg | births-1824-1843 film 1766535-2 p.264 |  |
-| Biech | Justina | 1843-06-09 | Kulm | Jakob | Biech | Rosina | Hintz | Martin Bartel; Anna Eleonore Buech; Wihelmina Hirschmann | recorded as Buech | births-1824-1843 film 1766535-2 p.278 |  |
+| Biech | Justina | 1843-06-09 | Kulm | Jakob | Biech | Rosina | Hintz | Martin Bartel; Anna Eleonore Buech; Wihelmina Hirschmann | births-1824-1843: recorded as Buech | births-1824-1843 film 1766535-2 p.278; births-184x vol 828-14/38, image 12, reg 22, Chbk p.12 | births-184x: surname = Buech |
 | Biech | Johann | 1836-08-25 | Kulm | Michael | Biech | Leonore | Grams | Martin Bartel; Johann Raugust; Susanne Lobe |  | births-1824-1843 film 1766535-2 p.255 |  |
 | Biech | Gottlieb | 1842-10-22 | Kulm | Michael | Biech | ? | Grams | Johann Kroll; Gottfried Buech; Christina Grams | births-1824-1843: recorded as Buech | births-1824-1843 film 1766535-2 p.276; births-misc film 1766535-2 p.276 | births-misc: surname = Buech |
 | Bieg | Caroline | 1849-06-08 | Kulm | Michael | Bieg | Eleonora | Grams | Ludwig Bieg; Rosine Bieg; Rosina Hoffmann |  | births-misc film 1766537-5 p.110 |  |
 | Birkholz | Christina | 1844-01-14 | Kulm | August | Birkholz | Juliana | Brunsch | Johann Birkholz; Friederika Zahn; Eva Rosina Goetz |  | births-misc film 1766537-5 p.95 |  |
+| Birkholz | Simon | 1846-03-15 | Kulm | August | Birkholz | Juliana | Brunsch |  |  | births-184x vol 828-14/48, image 11, reg 19, Chbk p.27 |  |
+| Birkholz | Wilhelmina | 1846-09-06 | Kulm | August | Birkholz | Karolina | Roeder |  |  | births-184x vol 828-14/48, image 12, reg 37, Chbk p.28 |  |
 | Birkholz | Magdalene | 1874-01-20 | Kulm | August | Birkholz | Louise | Boettcher |  |  | births-187x vol 828-14/199, image 23, reg 8, Chbk p.260 |  |
 | Birkholz | Nathanael | 1876-09-21 | Kulm | August | Birkholz | Louise | Boettcher |  |  | births-187x vol 828-14/213, image 28, reg 59, Chbk p.302 |  |
 | Birkholz | Justine | 1879-01-10 | Kulm | August | Birkholz | Louise | Boettcher |  |  | births-187x vol 828-14/231, image 29, reg 3, Chbk p.438 |  |
@@ -166,13 +213,32 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Birkholz | Wilhelmine | 1882-07-03 | Kulm | Daniel | Birkholz | Louise | Winter |  |  | births-188x vol 828-14/251, image 41, reg 43, Chbk p.463 |  |
 | Birkholz | Johann | 1885-02-05 | Kulm | Daniel | Birkholz | Louise | Winter |  |  | births-188x vol 828-14/274, image 26, reg 6, Chbk p.493 |  |
 | Birkholz | August | 1849-08-20 | Kulm | Ernst | Birkholz | Caroline | Roeder | August Birkholz; Gottlieb Zahn; Caroline Zahn |  | births-misc film 1766537-5 p.111 |  |
+| Birkholz | Wilhelm | 1845-04-16 | Kulm | Ernst? | Birkholz | Karolina | Roeder |  |  | births-184x vol 828-14/44, image 9, reg 26, Chbk p.48 |  |
+| Birkholz | Catharina | 1846-10-21 | Kulm | Johann | Birkholz | Otilia | Haerter |  | recorded as Herder | births-184x vol 828-14/48, image 12, reg 47, Chbk p.28 |  |
+| Birkholz | Rosina | 1847-10-23 | Kulm | Johann | Birkholz | Ottilia | Haerter |  | recorded as Herder | births-184x vol 828-14/50, image 10, reg 37, Chbk p.196 |  |
 | Birkholz | Jakob | 1849-10-30 | Kulm | Johann | Birkholz | Ottilie | Haerter | Jakob Haerter; Johann Mueck; Katharina Speidel |  | births-misc film 1766537-5 p.112 |  |
+| Birkholz | Christian | 1851-09-30 | Kulm | Johann | Birkholz | Ottilia | Haerter |  |  | births-185x vol 828-14/63, image 5, reg 46, Chbk p.249 |  |
+| Birkholz | Gottlieb | 1857-02-21 | Kulm | Johann | Birkholz | Ottilia | Haerter |  |  | births-185x vol 828-14/92, image 37, reg 18, Chbk p.392 |  |
 | Birkholz | Ottilie | 1861-05-17 | Kulm | Johann | Birkholz | Ottilie | Haerter |  |  | births-186x vol 828-14/118, image 36, reg 36, Chbk p.37 |  |
 | Birkholz | Salome | 1877-12-15 | Kulm | Johann | Birkholz | Julianne | Roloff |  | recorded with married name Birkholz | births-187x vol 828-14/224, image 32, reg 71, Chbk p.332 |  |
 | Birkholz | Gustav | 1879-10-01 | Kulm | Johann | Birkholz | Julianne | Roloff |  |  | births-187x vol 828-14/231, image 31, reg 41, Chbk p.440 |  |
 | Birkholz | Mathilde | 1883-03-01 | Kulm | Johann | Birkholz | Juliana | Roloff |  |  | births-188x vol 828-14/259, image 27, reg 10, Chbk p.478 |  |
+| Birkholz | Justina | 1845-05-30 | Kulm | Ludwig | Birkholz | Eva | Zahn |  |  | births-184x vol 828-14/44, image 10, reg 32, Chbk p.49 |  |
+| Birkholz | Daniel | 1848-01-15 | Kulm | Ludwig | Birkholz | Eva | Zahn |  | twin | births-184x vol 828-14/54, image 19, reg 2, Chbk p.228 |  |
+| Birkholz | Wilhelmina | 1848-01-15 | Kulm | Ludwig | Birkholz | Eva | Zahn |  | twin | births-184x vol 828-14/54, image 19, reg 3, Chbk p.228 |  |
+| Birkholz | Juliana | 1851-05-23 | Kulm | Ludwig | Birkholz | Eva | Zahn |  |  | births-185x vol 828-14/63, image 4, reg 29, Chbk p.248 |  |
+| Birkholz | Louise | 1854-09-21 | Kulm | Ludwig | Birkholz | Eva | Zahn |  |  | births-185x vol 828-14/79, image 39, reg 55, Chbk p.545 |  |
+| Birkholz | Samuel | 1857-02-06 | Kulm | Ludwig | Birkholz | Eva | Zahn |  |  | births-185x vol 828-14/92, image 37, reg 12, Chbk p.392 |  |
+| Birkholz | Daniel | 1859-04-02 | Kulm | Ludwig | Birkholz | Eva | Zahn |  |  | births-185x vol 828-14/98, image 27, reg 37, Chbk p.81 |  |
 | Birkholz | Friederike | 1862-03-30 | Kulm | Ludwig | Birkholz | Eva | Zahn |  |  | births-186x vol 828-14/120, image 29, reg 22, Chbk p.328 |  |
+| Birkholz | Michael | 1845-01-11 | Kulm | Michael | Birkholz | Karolina | Floeter |  |  | births-184x vol 828-14/44, image 9, reg 12, Chbk p.48 |  |
+| Birkholz | Daniel | 1847-03-17 | Kulm | Michael | Birkholz | Justina | Dallmann |  |  | births-184x vol 828-14/50, image 8, reg 12, Chbk p.194 |  |
 | Birkholz | Gottlieb | 1849-09-07 | Kulm | Michael | Birkholz | Justine | Dallmann | Gottlieb Zahn; Christoph Moewes; Justina Moewes |  | births-misc film 1766537-5 p.111 |  |
+| Birkholz | August | 1851-01-29 | Kulm | Michael | Birkholz | Justina | Dallmann |  |  | births-185x vol 828-14/63, image 2, reg 6, Chbk p.246 |  |
+| Birkholz | Louise | 1853-03-14 | Kulm | Michael | Birkholz | Justina | Dallmann |  |  | births-185x vol 828-14/78, image 19, reg 7, Chbk p.260 |  |
+| Birkholz | Johann | 1855-08-01 | Kulm | Michael | Birkholz | Justina | Dallmann |  |  | births-185x vol 828-14/84, image 32, reg 42, Chbk p.582 |  |
+| Birkholz | Samuel | 1857-05-24 | Kulm | Michael | Birkholz | Justina | Dallmann |  |  | births-185x vol 828-14/92, image 38, reg 37, Chbk p.393 |  |
+| Birkholz | Juliana | 1859-05-20 | Kulm | Michael | Birkholz | Justina | Dallmann |  |  | births-185x vol 828-14/98, image 28, reg 48, Chbk p.82 |  |
 | Birkholz | Wilhelmine | 1861-04-23 | Kulm | Michael | Birkholz | Justine | Dallmann |  |  | births-186x vol 828-14/118, image 35, reg 27, Chbk p.36 |  |
 | Birkholz | Christian | 1883-09-04 | Kulm | Samuel | Birkholz | Louise | Boettcher |  |  | births-188x vol 828-14/259, image 30, reg 47, Chbk p.481 |  |
 | Birkholz | Daniel | 1867-09-04 | Kulm | Wilhelm | Birkholz | Julianne | Koenig |  |  | births-186x vol 828-14/154, image 29;30, reg 58, Chbk p.383 |  |
@@ -186,6 +252,11 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Birkholz | Marie | 1879-01-14 | Kulm | Wilhelm | Birkholz | Julianne | Koenig |  |  | births-187x vol 828-14/231, image 29, reg 4, Chbk p.438 |  |
 | Birkholz | Gustav | 1881-08-26 | Kulm | Wilhelm | Birkholz | Julianne | Koenig |  |  | births-188x vol 828-14/243, image 29, reg 46, Chbk p.418 |  |
 | Birkholz | Wilhelmine | 1884-06-14 | Kulm | Wilhelm | Birkholz | Juliana | Koenig |  |  | births-188x vol 828-14/261, image 40, reg 36, Chbk p.472 |  |
+| Blech | Gottlieb | 1845-07-17 | Kulm | Christian | Blech | Anna Rosina | Hund |  |  | births-184x vol 828-14/44, image 10, reg 34, Chbk p.49 |  |
+| Blech | Louise | 1850-02-28 | Kulm | Christian | Blech | Rosina | Hund |  | recorded as Hundt | births-185x vol 828-14/59, image 16, reg 14b, Chbk p.230 |  |
+| Blech | August | 1852-03-17 | Kulm | Christian | Blech | Rosina | Hund |  | recorded as Hundt | births-185x vol 828-14/71, image 19, reg 19b, Chbk p.257 |  |
+| Blech | Johann | 1854-09-14 | Kulm | Christian | Blech | Rosina | Hund |  | recorded as Hundt | births-185x vol 828-14/79, image 39, reg 52b, Chbk p.545 |  |
+| Blech | Wilhelmina | 1847-10-22 | Kulm | Johann Christian | Blech | Rosina | Hund |  |  | births-184x vol 828-14/50, image 10, reg 36, Chbk p.196 |  |
 | Bobermin | Simon | 1877-07-04 | Neu Leipzig |  |  | Wilhelmine | Bobermin |  | illegitimate; mother deaf mute; born 4 Dec 1876? | births-187x vol 828-14/219, image 25, reg 34, Chbk p.287 |  |
 | Bobermin | Wilhelmine | 1827-10-07 | Kulm | August | Bobermin | Maria | Hirschmann | Johann Schulz; Peter Schulz; Anna Sophia Fanselou? |  | births-1824-1843 film 1766535-2 p.43; births-misc film 1766535 p.43 |  |
 | Bobermin | Johann | 1830-03-02 | Kulm | August | Bobermin | Maria | Hirschmann | Carl Bergholz; Friedrich Schulz; Wilhelm Bobermin |  | births-misc film 1766535-2 p.79 |  |
@@ -194,12 +265,21 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Bobermin | Justine | 1836-12-07 | Kulm | August | Bobermin | Maria | Hirschmann | Gottlieb Radke; Gottfried Hirschmann; Rosine Lobe |  | births-1824-1843 film 1766535-2 p.256 |  |
 | Bobermin | Louise | 1838-11-24 | Kulm | August | Bobermin | Maria | Hirschmann | Gottlieb Radke; Christian Bobermin; Susanna Flegel |  | births-1824-1843 film 1766535-2 p.263 |  |
 | Bobermin | August | 1844-07-28 | Kulm | Christian | Bobermin | Anna Louisa | Flato | Martin Kuhn; Gottlieb Schulz; Wilhelmina Isaak |  | births-misc film 1766537-5 p.96 |  |
-| Bobermin | Julianna | 1849-11-29 | Kulm | Christian | Bobermin | Louise | Flato | Gottlieb Flato; Wilhelmina Flato; Maria Schrank |  | births-misc film 1766537-5 p.113 |  |
+| Bobermin | Friederika | 1846-01-26 | Kulm | Christian | Bobermin | Louisa | Flath |  | recorded as Fladt | births-184x vol 828-14/48, image 10, reg 7, Chbk p.26 |  |
+| Bobermin | Wilhelmina | 1847-11-11 | Kulm | Christian | Bobermin | Louisa | Flath |  |  | births-184x vol 828-14/50, image 10, reg 41, Chbk p.196 |  |
+| Bobermin | Julianna | 1849-11-29 | Kulm | Christian | Bobermin | Louise | Flato | Gottlieb Flato; Wilhelmina Flato; Maria Schrank | births-185x: recorded as Flato | births-misc film 1766537-5 p.113; births-185x vol 828-14/59, image 15, reg 54, Chbk p.229 | births-185x: given name = Juliana / mother maiden = Flath |
+| Bobermin | Daniel | 1850-11-18 | Kulm | Christian | Bobermin | Louise | Flath |  | recorded as Flato | births-185x vol 828-14/59, image 17, reg 47, Chbk p.231 |  |
+| Bobermin | Rosina | 1853-11-13 | Kulm | Christian | Bobermin | Louise | Flath |  |  | births-185x vol 828-14/78, image 23, reg 57, Chbk p.263 |  |
+| Bobermin | Martin | 1858-05-16 | Kulm | Christian | Bobermin | Louise | Flath |  | twin | births-185x vol 828-14/96, image 22, reg 35, Chbk p.304 |  |
+| Bobermin | Johann | 1858-05-16 | Kulm | Christian | Bobermin | Louise | Flath |  | twin | births-185x vol 828-14/96, image 22, reg 36, Chbk p.304 |  |
 | Bobermin | Christian | 1860-05-08 | Kulm | Christian | Bobermin | Louise | Flath |  | twin | births-186x vol 828-14/107, image 23, reg 38, Chbk p.359 |  |
 | Bobermin | Louise | 1860-05-08 | Kulm | Christian | Bobermin | Louise | Flath |  | twin | births-186x vol 828-14/107, image 23, reg 39, Chbk p.359 |  |
 | Bobermin | Michael | 1861-07-12 | Kulm | Christian | Bobermin | Louise | Flath |  |  | births-186x vol 828-14/118, image 36, reg 45, Chbk p.37 |  |
 | Bobermin | David | 1864-10-14 | Kulm | Christian | Bobermin | Louise | Flath |  |  | births-186x vol 828-14/135, image 26, reg 58, Chbk p.374 |  |
 | Bobermin | Lydia | 1869-07-28 | Kulm | Christian | Bobermin | Louise | Flath |  |  | births-186x vol 828-14/169, image 25, reg 39, Chbk p.359 |  |
+| Bobermin | Carl | 1855-07-23 | Kulm | Friedrich | Bobermin | Maria | Fruck |  |  | births-185x vol 828-14/84, image 31, reg 37, Chbk p.581 |  |
+| Bobermin | Justina | 1857-06-02 | Kulm | Friedrich | Bobermin | Maria | Fruck |  |  | births-185x vol 828-14/92, image 38, reg 39, Chbk p.393 |  |
+| Bobermin | Karolina | 1859-03-28 | Kulm | Friedrich | Bobermin | Maria | Fruck |  |  | births-185x vol 828-14/98, image 27, reg 34, Chbk p.81 |  |
 | Bobermin | August | 1861-07-06 | Kulm | Friedrich | Bobermin | Maria | Fruck |  |  | births-186x vol 828-14/118, image 36, reg 42, Chbk p.37 |  |
 | Bobermin | Gottfried | 1863-08-28 | Kulm | Friedrich | Bobermin | Maria | Fruck |  |  | births-186x vol 828-14/131, image 31, reg 52, Chbk p.357 |  |
 | Bobermin | Michael | 1868-07-14 | Kulm | Friedrich | Bobermin | Maria | Fruck |  |  | births-186x vol 828-14/155, image 26, reg 30, Chbk p.335 |  |
@@ -209,8 +289,11 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Bobermin | Maria | 1827-06-20 | Kulm | Karl | Bobermin | Eleanore | Guse | Wilhelm Haase; Johann Thum; Karoline Haase |  | births-1824-1843 film 1766535-2 p.42; births-misc film 1766535 p.42 |  |
 | Bobermin | Johann Friedrich | 1834-05-22 | Kulm | Karl | Bobermin | Maria | Beisker | Gottlieb Bobermin; Karl Sidon; Charlotte Schulz | FB reflects Beiskern | births-1824-1843 film 1766535-2 p.248 |  |
 | Bobermin | Eleonore | 1836-06-20 | Kulm | Karl | Bobermin | Maria | Paisker | Karl Sidon; Johann Flato; Friederike Graumann | FB reflects Beiskern | births-1824-1843 film 1766535-2 p.254 |  |
-| Bobermin | Karl Michael | 1840-10-02 | Kulm | Karl | Bobermin | Marianna | Preissker | Christian Bobermin; Karl Sidon; Rosina Lempke | FB reflects Beiskern | births-1824-1843 film 1766535-2 p.270 |  |
-| Bobermin | Anna Justina | 1843-09-04 | Kulm | Karl | Bobermin | Maria | Prissger | Christian Bobermin; Karl Sidon; Anna Louisa Flato | FB reflects Beiskern | births-1824-1843 film 1766535-2 p.279 |  |
+| Bobermin | Karl Michael | 1840-10-02 | Kulm | Karl | Bobermin | Marianna | Preissker | Christian Bobermin; Karl Sidon; Rosina Lempke | births-1824-1843: FB reflects Beiskern; births-184x: recorded as Preissker | births-1824-1843 film 1766535-2 p.270; births-184x vol 828-14/25, image 12, reg 35, Chbk p.63 | births-184x: mother maiden = Brisske |
+| Bobermin | Anna Justina | 1843-09-04 | Kulm | Karl | Bobermin | Maria | Prissger | Christian Bobermin; Karl Sidon; Anna Louisa Flato | births-1824-1843: FB reflects Beiskern; births-184x: recorded as Prissger | births-1824-1843 film 1766535-2 p.279; births-184x vol 828-14/38, image 12, reg 31, Chbk p.12 | births-184x: mother maiden = Brisske |
+| Boettcher | Michael | 1857-09-26 | Kulm | Christian | Boettcher | Beata | Gross |  |  | births-185x vol 828-14/92, image 40, reg 66, Chbk p.395 |  |
+| Boettcher | August | 1858-12-18 | Kulm | Christian | Boettcher | Susanna | Hund |  | recorded as Hundt | births-185x vol 828-14/98, image 24, reg 78, Chbk p.78 |  |
+| Boettcher | Johann | 1859-11-02 | Kulm | Christian | Boettcher | Beata | Gross |  |  | births-185x vol 828-14/98, image 29, reg 75, Chbk p.83 |  |
 | Boettcher | Johann | 1860-01-20 | Kulm | Christian | Boettcher | Susanna | Hund |  | recorded as Hundt | births-186x vol 828-14/107, image 21, reg 16, Chbk p.357 |  |
 | Boettcher | Louise | 1861-11-26 | Kulm | Christian | Boettcher | Beata | Gross |  |  | births-186x vol 828-14/120, image 27, reg 82, Chbk p.326 |  |
 | Boettcher | Louise | 1861-12-06 | Kulm | Christian | Boettcher | Susanna | Hund |  |  | births-186x vol 828-14/120, image 27, reg 84, Chbk p.326 |  |
@@ -234,11 +317,27 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Boettcher | Christian | 1838-04-25 | Kulm | Christoph | Boettcher | Eva | Schimke | Heinrich Lobe; Gottlieb Stern; Caroline Boetticher | recorded as Boetticher | births-1824-1843 film 1766535-2 p.262 |  |
 | Boettcher | Justine | 1839-11-18 | Kulm | Christoph | Boettcher | Eva | Schimke | Johann Boettcher; Georg Rolof; Eleonore Bieg | FB reflects Beiskern | births-1824-1843 film 1766535-2 p.267 |  |
 | Boettcher | Johann | 1842-02-16 | Kulm | Christoph | Boettcher | Eva | Schimke | Gottlieb Hass; Johann Raugust; Carolina Roloff |  | births-1824-1843 film 1766535-2 p.274; births-misc film 1766535-2 p.274 |  |
+| Boettcher | Martin | 1845-04-26 | Kulm | Christoph | Boettcher | Eva | Schimke |  |  | births-184x vol 828-14/44, image 9, reg 27, Chbk p.48 |  |
+| Boettcher | Daniel | 1851-02-12 | Kulm | Christoph | Boettcher | Eva | Schimke |  |  | births-185x vol 828-14/63, image 2, reg 12, Chbk p.246 |  |
+| Boettcher | Karolina | 1854-04-05 | Kulm | Christoph | Boettcher | Eva | Schimke |  |  | births-185x vol 828-14/79, image 37, reg 22, Chbk p.543 |  |
+| Boettcher | August | 1858-01-18 | Kulm | Christoph | Boettcher | Eva | Schimke |  |  | births-185x vol 828-14/96, image 20, reg 4, Chbk p.302 |  |
 | Boettcher | Christine | 1881-09-25 | Kulm | Daniel | Boettcher | Dorothea | Raugust |  |  | births-188x vol 828-14/243, image 29, reg 55, Chbk p.418 |  |
+| Boettcher | Juliana | 1847-07-27 | Kulm | Gottfried | Boettcher | Wilhelmina | Hoffmann |  |  | births-184x vol 828-14/50, image 9, reg 27, Chbk p.195 |  |
 | Boettcher | Justine | 1837-12-19 | Kulm | Johann | Boettcher | Karoline | Rauhut | Heinrich Lobe; Martin Boettger; Eleonore Biech | recorded as Boettger | births-1824-1843 film 1766535-2 p.260 |  |
-| Boettcher | Christian | 1840-02-11 | Kulm | Johann | Boettcher | Karoline | Rauhut | Heinrich Lobe; Christoph Boettcher; Eleonora Bieg |  | births-1824-1843 film 1766535-2 p.268 |  |
+| Boettcher | Christian | 1840-02-11 | Kulm | Johann | Boettcher | Karoline | Rauhut | Heinrich Lobe; Christoph Boettcher; Eleonora Bieg |  | births-1824-1843 film 1766535-2 p.268; births-184x vol 828-14/25, image 11, reg 8, Chbk p.62 | births-184x: mother given = Karolina |
 | Boettcher | Wilhelmine | 1842-10-04 | Kulm | Johann | Boettcher | Carolina | Rauhut | Christoph Boettcher; Carolina ?; Eva Bartel |  | births-1824-1843 film 1766535-2 p.276; births-misc film 1766535-2 p.276 |  |
+| Boettcher | Maria | 1845-03-25 | Kulm | Johann | Boettcher | Karolina | Rauhut |  | recorded as Raugust | births-184x vol 828-14/44, image 9, reg 22, Chbk p.48 |  |
+| Boettcher | Carolina | 1847-09-08 | Kulm | Johann | Boettcher | Karolina | Rauhut |  |  | births-184x vol 828-14/50, image 9, reg 31, Chbk p.195 |  |
 | Boettcher | Daniel | 1849-08-09 | Kulm | Johann | Boettcher | Wilhelmine | Worrech | Christian Gross; Karl Roloff; Wilhelmine Boettcher |  | births-misc film 1766537-5 p.111 |  |
+| Boettcher | Christina | 1850-09-15 | Kulm | Johann | Boettcher | Carolina | Rauhut |  |  | births-185x vol 828-14/59, image 17, reg 38, Chbk p.231 |  |
+| Boettcher | Martin | 1851-11-01 | Kulm | Johann | Boettcher | Wilhelmina | Worach |  |  | births-185x vol 828-14/63, image 5, reg 52, Chbk p.249 |  |
+| Boettcher | Justina | 1853-09-19 | Kulm | Johann | Boettcher | Wilhelmina | Worach |  |  | births-185x vol 828-14/78, images 21–22, reg 36, Chbk p.262 |  |
+| Boettcher | Louise | 1853-09-28 | Kulm | Johann | Boettcher | Carolina | Rauhut |  |  | births-185x vol 828-14/78, images 21–22, reg 40, Chbk p.262 |  |
+| Boettcher | Johann | 1855-11-18 | Kulm | Johann | Boettcher | Wilhelmina | Worach |  |  | births-185x vol 828-14/87, image 37, reg 59, Chbk p.317 |  |
+| Boettcher | Susanna | 1856-07-19 | Kulm | Johann | Boettcher | Karolina | Rauhut |  |  | births-185x vol 828-14/87, image 40, reg 42, Chbk p.320 |  |
+| Boettcher | Johann | 1856-11-18 | Kulm | Johann | Boettcher | Wihelmina | nn |  | should be reg# 69 | births-185x vol 828-14/87, image 42, reg 59b, Chbk p.322 |  |
+| Boettcher | Louise | 1857-10-03 | Kulm | Johann | Boettcher | Wilhelmina | Worach |  |  | births-185x vol 828-14/92, image 40, reg 69, Chbk p.395 |  |
+| Boettcher | Juliana | 1859-11-02 | Kulm | Johann | Boettcher | Wilhelmina | Worach |  |  | births-185x vol 828-14/98, image 29, reg 74, Chbk p.83 |  |
 | Boettcher | Daniel | 1860-07-01 | Kulm | Johann | Boettcher | Karoline | Rauhut |  |  | births-186x vol 828-14/107, image 23, reg 44, Chbk p.359 |  |
 | Boettcher | Johann Gottlieb | 1862-03-14 | Kulm | Johann | Boettcher | Wilhelmine | Worach |  |  | births-186x vol 828-14/120, image 28, reg 17, Chbk p.327 |  |
 | Boettcher | Christine | 1863-04-11 | Kulm | Johann | Boettcher | Wilhelmine | Worach |  |  | births-186x vol 828-14/131, image 29, reg 26, Chbk p.355 |  |
@@ -285,7 +384,10 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Bomm | Johann Gottlieb | 1831-09-15 | Kulm | "teacher" | Bomm | Anna Justine | Schultz | Johann Rauther; Johann Mueller; Susanne Schimke |  | births-1824-1843 film 1766535-2 p.92; births-misc film 1766535 p.92 |  |
 | Braun | Mathile | 1885-08-24 | Kulm | Ferdinand | Braun | Magdalena | Fredrich |  |  | births-188x vol 828-14/274, image 30, reg 46, Chbk p.496 |  |
 | Buchfink | Marie | 1879-10-25 | Kulm | Friedrich | Buchfink | Rosine | Schulz |  |  | births-187x vol 828-14/231, image 32, reg 46, Chbk p.441 |  |
+| Buech | Carolina | 1846-11-19 | Kulm | Gottfried | Buech | Wilhelmina | Wudel |  |  | births-184x vol 828-14/48, image 12, reg 50, Chbk p.28 |  |
+| Buech | Justina | 1848-11-11 | Kulm | Gottfried | Buech | Wilhelmina | Wudel |  | recorded as Bich | births-184x vol 828-14/54, image 22, reg 40, Chbk p.231 |  |
 | Buech | Daniel | 1844-08-12 | Kulm | Michael | Buech | Eleonora | Krams | Gottfried Hirschmann; Christina Hartmann; Wilhelmina Hoffmann |  | births-misc film 1766537-5 p.96 |  |
+| Buech | Wilhelmina | 1846-12-27 | Kulm | Michael | Buech | Eleonora | Grams |  |  | births-184x vol 828-14/50, image 8, reg 58, Chbk p.194 |  |
 | Buss | Luise | 1824-01-10 | Kulm | Christian | Buss | Eleonore | Weiss | Martin Winter and wife Anna; Sophie Fanselau; Susanne Sch? |  | births-1824-1843 film 1766535-2 p.7; births-misc film 1766535 p.7 | births-misc: surname = Lass |
 | Buss | Friederike | 1826-01-12 | Kulm | Christian | Buss | Eleonore | Weiss | Karl Schoeppe; Michael Schimke; Maria Bobermin |  | births-1824-1843 film 1766535-2 p.31; births-misc film 1766535 p.31 | births-misc: surname = Luss |
 | Buss | Johann | 1827-04-25 | Kulm | Christian | Buss | Wilhelmine | Weiss | Michael Schimke; Ludwig Hinz; Friederike Birkholz |  | births-1824-1843 film 1766535-2 p.42; births-misc film 1766535 p.42 |  |
@@ -304,11 +406,16 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Dickhoff | Johann | 1871-02-09 | Kulm | Daniel | Dickhoff | Justine | Schimke |  |  | births-187x vol 828-14/175, image 21, reg 10, Chbk p.390 |  |
 | Dickhoff | Louise | 1874-03-14 | Kulm | Daniel | Dickhoff | Justine | Schimke |  |  | births-187x vol 828-14/199, image 24, reg 19, Chbk p.261 |  |
 | Dickhoff | Gottlieb | 1837-05-19 | Kulm | Johann | Dickhoff | Karoline | Mueller | Johann Winter; Friedrich Schimke; Caroline Schimke |  | births-1824-1843 film 1766535-2 p.258 |  |
-| Dickhoff | Johann | 1840-09-08 | Kulm | Johann | Dickhoff | Caroline | Mueller | Johann Goetz; Johann Priess; Wilhelmina Mueller |  | births-1824-1843 film 1766535-2 p.269 |  |
+| Dickhoff | Johann | 1840-09-08 | Kulm | Johann | Dickhoff | Caroline | Mueller | Johann Goetz; Johann Priess; Wilhelmina Mueller |  | births-1824-1843 film 1766535-2 p.269; births-184x vol 828-14/25, image 12, reg 31, Chbk p.63 | births-184x: mother given = Karolina |
+| Dickhoff | Friedrich | 1845-08-28 | Kulm | Johann | Dickhoff | Karolina | Mueller |  |  | births-184x vol 828-14/44, image 10, reg 39, Chbk p.49 |  |
+| Dickhoff | August | 1847-07-05 | Kulm | Johann | Dickhoff | Karolina | Mueller |  | recorded as Dickhof | births-184x vol 828-14/50, image 9, reg 23, Chbk p.195 |  |
 | Dickhoff | Caroline | 1849-11-12 | Kulm | Johann | Dickhoff | Karolina | Mueller | Martin Winter; Ludwig Schimke; Justine Mueller |  | births-misc film 1766537-5 p.112 |  |
+| Dickhoff | Christian | 1851-02-11 | Kulm | Johann | Dickhoff | Carolina | Mueller |  |  | births-185x vol 828-14/63, image 2, reg 11, Chbk p.246 |  |
+| Dickhoff | Carl | 1852-09-22 | Kulm | Johann | Dickhoff | Carolina | Mueller |  |  | births-185x vol 828-14/71, image 20, reg 51, Chbk p.258 |  |
 | Dickhoff | Magdalene | 1874-01-13 | Kulm | Karl | Dickhoff | Justine | Schulz |  |  | births-187x vol 828-14/199, image 23, reg 3, Chbk p.260 |  |
 | Dickhoff | Wilhelmine | 1876-01-18 | Kulm | Karl | Dickhoff | Justine | Schulz |  |  | births-187x vol 828-14/213, image 25, reg 4, Chbk p.299 |  |
 | Dickhoff | Sophie | 1878-02-28 | Kulm | Karl | Dickhoff | Justine | Schulz |  |  | births-187x vol 828-14/224, image 34, reg 19, Chbk p.334 |  |
+| Dickhoff | Johann | 1859-01-10 | Kulm | Wilhelm | Dickhoff | Wilhelmina | Hildebrand |  |  | births-185x vol 828-14/98, image 25, reg 5, Chbk p.79 |  |
 | Dickhoff | Daniel | 1859-12-13 | Kulm | Wilhelm | Dickhoff | Wilhelmine | Hildebrand |  |  | births-186x vol 828-14/107, image 21, reg 6, Chbk p.357 |  |
 | Dickhoff | Karoline | 1861-12-13 | Kulm | Wilhelm | Dickhoff | Wilhelmine | Hildebrand |  |  | births-186x vol 828-14/120, image 27, reg 88, Chbk p.326 |  |
 | Dickhoff | Simon | 1864-02-07 | Kulm | Wilhelm | Dickhoff | Wilhelmine | Hildebrand |  |  | births-186x vol 828-14/135, image 23, reg 11, Chbk p.371 |  |
@@ -319,14 +426,16 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Dickhoff | Nathanael | 1877-06-10 | Kulm | Wilhelm | Dickhoff | Christine | Hinz |  |  | births-187x vol 828-14/219, image 25, reg 27, Chbk p.287 |  |
 | Dickoff | Christine | 1832-10-01 | Kulm | Johann | Dickoff | Caroline | Mueller | Friedrich Schimke; Johann Winter; Fiedrika Winter geb. Bussert | births-1824-1843: recorded as Dikoff | births-1824-1843 film 1766535-2 p.102; births-misc film 1766535 p.102 | births-misc: surname = Dikoff |
 | Dickoff | Wilhelmine | 1838-05-08 | Kulm | Johann | Dickoff | Karoline | Mueller | Gottfried Hoffmann; Wilhelmine Winter; Louise Mueller |  | births-1824-1843 film 1766535-2 p.262 |  |
-| Dickoff | Daniel | 1843-03-19 | Kulm | Johann | Dickoff | Karolina | Mueller | Christoph Schimke; Martin Winter; Wilhelmina Priess | recorded as Dikoff | births-1824-1843 film 1766535-2 p.278 |  |
+| Dickoff | Daniel | 1843-03-19 | Kulm | Johann | Dickoff | Karolina | Mueller | Christoph Schimke; Martin Winter; Wilhelmina Priess | births-1824-1843: recorded as Dikoff; births-184x: recorded as Dikoff | births-1824-1843 film 1766535-2 p.278; births-184x vol 828-14/38, image 11, reg 13, Chbk p.11 | births-184x: surname = Dickhoff |
 | Dieno | Louise | 1838-10-08 | Kulm | Johann | Dieno | Wilhelmine | Banoer | Friedrich Dieno; Johann Rauter; Louisa_? |  | births-1824-1843 film 1766535-2 p.263 |  |
 | Dietrich | Mathilde | 1883-03-30 | Kulm | Gottlieb | Dietrich | Christina | Haase |  |  | births-188x vol 828-14/259, image 28, reg 16, Chbk p.479 |  |
 | Dobberstein | Johann | 1837-06-03 | Kulm | Ludwig | Dobberstein | Karoline | Bock | Michael Knop; Johann Kroll; Caroline Haase |  | births-1824-1843 film 1766535-2 p.258 |  |
+| Doberstein | Daniel | 1858-01-25 | Kulm | Johann | Doberstein | Rosina | Gross |  | recorded as Dobberstein | births-185x vol 828-14/96, image 21, reg 10, Chbk p.303 |  |
 | Doberstein | Louise | 1860-03-05 | Kulm | Johann | Doberstein | Rosine | Gross |  | recorded as Dobberstein | births-186x vol 828-14/107, image 22, reg 27, Chbk p.358 |  |
 | Doberstein | Justina | 1839-12-11 | Kulm | Ludwig | Doberstein | Karoline | Bock | Friedrich Mewis; Johann Zahn; Justine Banko |  | births-1824-1843 film 1766535-2 p.267 |  |
 | Doberstein | Ludwig | 1842-10-01 | Kulm | Ludwig | Doberstein | Carolina | Bock | Andreas Wudel; Johann Strimske; Wilhelmine Knapp |  | births-1824-1843 film 1766535-2 p.276; births-misc film 1766535-2 p.276 |  |
 | Doering | Karoline | 1826-08-16 | Kulm | Christian | Doering | Susanne | Detzlaff | Johann Kolowetzki?; Anna Dorothea Doering; Gottlieb Doering |  | births-1824-1843 film 1766535-2 p.31; births-misc film 1766535 p.31 |  |
+| Doering | Louise | 1859-02-19 | Kulm | Christian | Doering | Wilhelmina | Dickhoff |  |  | births-185x vol 828-14/98, image 26, reg 22, Chbk p.80 |  |
 | Doering | Louise | 1860-10-29 | Kulm | Christian | Doering | Wilhelmine | Winter |  |  | births-186x vol 828-14/107, image 24, reg 74, Chbk p.360 |  |
 | Doering | Daniel | 1862-06-17 | Kulm | Christian | Doering | Wilhelmine | Winter |  |  | births-186x vol 828-14/120, image 29, reg 33, Chbk p.328 |  |
 | Doering | Nathanael | 1877-02-06 | Kulm | Daniel | Doering | Louise | Roloff |  |  | births-187x vol 828-14/219, image 24, reg 11, Chbk p.286 |  |
@@ -344,18 +453,24 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Doering | Gottlieb | 1833-01-23 | Kulm | Friedrich | Doering | Mariana | Kroll | Andreas Wudel; Wilhelm Haase; Karoline Wudel |  | births-1824-1843 film 1766535-2 p.245 |  |
 | Doering | Christian | 1835-11-23 | Kulm | Friedrich | Doering | Mariana | Kroll | Andreas Wudel; Gottlieb Doering; Caroline Haase |  | births-1824-1843 film 1766535-2 p.252 |  |
 | Doering | Justina | 1838-05-12 | Kulm | Friedrich | Doering | Maria | Kroll | Johann Kroll; Johann Knauz; Minna Knauz |  | births-1824-1843 film 1766535-2 p.262 |  |
-| Doering | Samuel | 1840-06-20 | Kulm | Friedrich | Doering | Mariana | Kroll | Johann Hase; Ludwig Knop; Wilhelmina Knop |  | births-1824-1843 film 1766535-2 p.269 |  |
+| Doering | Samuel | 1840-06-20 | Kulm | Friedrich | Doering | Mariana | Kroll | Johann Hase; Ludwig Knop; Wilhelmina Knop |  | births-1824-1843 film 1766535-2 p.269; births-184x vol 828-14/25, image 12, reg 22, Chbk p.63 | births-184x: mother given = Marianna |
 | Doering | Karoline | 1828-09-13 | Kulm | Gottlieb | Doering | Anna Rosina | Mauer | Gottlieb Mauer; Gottlieb Koenig; Martin Tortel?; Charlotte Kison; Anna Dobberstein |  | births-1824-1843 film 1766535-2 p.54; births-misc film 1766535 p.54 |  |
 | Doering | Luise | 1830-09-03 | Kulm | Gottlieb | Doering | Anna Rosine | Mauer | Martin Bartel; Johann Martin; Eva Bartel |  | births-1824-1843 film 1766535-2 p.85; births-misc film 1766535 p.85 |  |
 | Doering | Karl | 1834-06-21 | Kulm | Gottlieb | Doering | Karoline | Tiel | Martin Tiede; Ludwig Dobberstein; Louise Tiede |  | births-1824-1843 film 1766535-2 p.248 |  |
 | Doering | Christian | 1838-03-07 | Kulm | Gottlieb | Doering | Karoline | Lobe | August Winter; Johann Rauter; Henriette Lobe |  | births-1824-1843 film 1766535-2 p.261 |  |
 | Doering | Christina | 1839-12-25 | Kulm | Gottlieb | Doering | Karoline | Lobe | Johann Reuther; Louise Wegner; Elisabeth Schelske |  | births-1824-1843 film 1766535-2 p.267 |  |
-| Doering | Gottlieb | 1841-11-17 | Kulm | Gottlieb | Doering | Karoline | Kroll | Martin Schelsky; Ferdinand Schulz; Elisabetha Mueller |  | births-1824-1843 film 1766535-2 p.273 |  |
-| Doering | Louisa | 1843-01-16 | Kulm | Gottlieb | Doering | Karolina | Loobe | Ferdinand Schulz; Elisabetha Schelske; Anna Rosina Loobe |  | births-1824-1843 film 1766535-2 p.277 |  |
+| Doering | Gottlieb | 1841-11-17 | Kulm | Gottlieb | Doering | Karoline | Kroll | Martin Schelsky; Ferdinand Schulz; Elisabetha Mueller |  | births-1824-1843 film 1766535-2 p.273; births-184x vol 828-14/30, image 13, reg 48, Chbk p.138 |  |
+| Doering | Louisa | 1843-01-16 | Kulm | Gottlieb | Doering | Karolina | Loobe | Ferdinand Schulz; Elisabetha Schelske; Anna Rosina Loobe | births-184x: recorded as Loobe | births-1824-1843 film 1766535-2 p.277; births-184x vol 828-14/38, image 11, reg 5, Chbk p.11 | births-184x: mother maiden = Lobe / mother given = Karoline |
 | Doering | Karolina | 1844-03-19 | Kulm | Gottlieb | Doering | Karolina | Loobe | Martin Schelsky; Karolina Schulz; Wilhelmina Loobe | aka Lobe | births-misc film 1766537-5 p.95 |  |
+| Doering | Daniel | 1846-02-01 | Kulm | Gottlieb | Doering | Karoline | Lobe |  | recorded as Loobe | births-184x vol 828-14/48, image 11, reg 12, Chbk p.27 |  |
+| Doering | Ludwig | 1852-12-01 | Kulm | Gottlieb | Doering | Christina | Priess |  |  | births-185x vol 828-14/78, image 19, reg 67, Chbk p.260 |  |
+| Doering | Daniel | 1856-06-04 | Kulm | Gottlieb | Doering | Christina | Priess |  |  | births-185x vol 828-14/87, image 39, reg 29, Chbk p.319 |  |
+| Doering | Louise | 1858-08-16 | Kulm | Gottlieb | Doering | Christina | Priess |  |  | births-185x vol 828-14/96, image 23, reg 49, Chbk p.305 |  |
 | Doering | Wilhelm | 1861-01-17 | Kulm | Gottlieb | Doering | Christine | Priess |  |  | births-186x vol 828-14/118, image 33, reg 2, Chbk p.34 |  |
 | Doering | Wilhelmine | 1861-11-07 | Kulm | Gottlieb | Doering | Julianne | Lemke |  |  | births-186x vol 828-14/118, image 38, reg 78, Chbk p.39 |  |
 | Doering | Wilhelmine | 1863-08-11 | Kulm | Gottlieb | Doering | Christine | Priess |  |  | births-186x vol 828-14/131, image 30, reg 46, Chbk p.356 |  |
+| Doering | Johann | 1857-05-14 | Kulm | Karl | Doering | Justina | Hensel |  |  | births-185x vol 828-14/92, image 38, reg 35, Chbk p.393 |  |
+| Doering | Daniel | 1859-04-27 | Kulm | Karl | Doering | Justina | Hensel |  |  | births-185x vol 828-14/98, image 27, reg 44, Chbk p.81 |  |
 | Doering | David | 1860-11-07 | Kulm | Karl | Doering | Justine | Hensel |  |  | births-186x vol 828-14/107, image 25, reg 77, Chbk p.361 |  |
 | Doering | Gottlieb | 1862-12-09 | Kulm | Karl | Doering | Justine | Hensel |  |  | births-186x vol 828-14/131, image 27, reg 72, Chbk p.353 |  |
 | Doering | Julianne | 1862-01-01 | Kulm | Ludwig | Doering | Friederike | Gerling |  |  | births-186x vol 828-14/120, image 27, reg 1, Chbk p.326 |  |
@@ -366,7 +481,14 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Doering | Rosine | 1867-06-20 | Kulm | Ludwig | Doering | Louise | Mueller |  |  | births-186x vol 828-14/154, image 27, reg 35, Chbk p.381 |  |
 | Doering | Dorothea | 1868-09-15 | Kulm | Ludwig | Doering | Friederike | Gerling |  |  | births-186x vol 828-14/155, image 28;29, reg 46, Chbk p.337 |  |
 | Doering | Immanuel | 1842-03-03 | Kulm | Martin | Doering | Eva | Gusin | Samuel Guse; Christian ?; Carolina Hass |  | births-1824-1843 film 1766535-2 p.274; births-misc film 1766535-2 p.274 |  |
-| Doering | Louisa | 1843-05-12 | Kulm | Martin | Doering | Eva | Guse | Johann Puepke; Justina Banko; Eva Guse |  | births-1824-1843 film 1766535-2 p.278 |  |
+| Doering | Louisa | 1843-05-12 | Kulm | Martin | Doering | Eva | Guse | Johann Puepke; Justina Banko; Eva Guse |  | births-1824-1843 film 1766535-2 p.278; births-184x vol 828-14/38, image 11, reg 20, Chbk p.11 |  |
+| Doering | Johann David | 1846-01-14 | Kulm | Martin | Doering | Eva | Guse |  |  | births-184x vol 828-14/48, image 10, reg 3, Chbk p.26 |  |
+| Doering | Gottlieb | 1848-02-14 | Kulm | Martin | Doering | Eva | Guse |  |  | births-184x vol 828-14/54, image 19, reg 6, Chbk p.228 |  |
+| Doering | Daniel | 1850-02-12 | Kulm | Martin | Doering | Eva | Guse |  |  | births-185x vol 828-14/59, image 16, reg 12, Chbk p.230 |  |
+| Doering | Matthias | 1852-02-17 | Kulm | Martin | Doering | Eva | Guse |  |  | births-185x vol 828-14/71, image 18, reg 10, Chbk p.256 |  |
+| Doering | Justina | 1854-04-17 | Kulm | Martin | Doering | Eva | Guse |  |  | births-185x vol 828-14/79, image 37, reg 24, Chbk p.543 |  |
+| Doering | Christian | 1857-01-15 | Kulm | Martin | Doering | Eva | Guse |  |  | births-185x vol 828-14/92, image 36, reg 3, Chbk p.391 |  |
+| Doering | Ludwig | 1858-05-21 | Kulm | Martin | Doering | Eva | Guse |  |  | births-185x vol 828-14/96, image 22, reg 37, Chbk p.304 |  |
 | Doering | Maria | 1860-08-18 | Kulm | Martin | Doering | Eva | Guse |  |  | births-186x vol 828-14/107, image 24, reg 57, Chbk p.360 |  |
 | Doering | Michael | 1862-02-14 | Kulm | Samuel | Doering | Christine | Birkholz |  |  | births-186x vol 828-14/120, image 28, reg 13, Chbk p.327 |  |
 | Doering | Christian | 1864-07-07 | Kulm | Samuel | Doering | Christine | Birkholz |  |  | births-186x vol 828-14/135, image 25, reg 37, Chbk p.373 |  |
@@ -382,14 +504,19 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Domdei | Gottlieb | 1871-05-30 | Kulm | Johann | Domdei | Julianne | Stein |  |  | births-187x vol 828-14/175, image 22, reg 30, Chbk p.391 |  |
 | Domdei | Caroline | 1874-01-28 | Kulm | Johann | Domdei | Julianne | Stein |  |  | births-187x vol 828-14/199, image 23, reg 10, Chbk p.260 |  |
 | Domdei | Sophie | 1875-10-27 | Kulm | Johann | Domdei | Julianne | Stein |  |  | births-187x vol 828-14/202 pt. 1, image 27, reg 70, Chbk p.309 |  |
-| Dumdei | Susanna | 1841-08-18 | Kulm | Franz | Dumdei | Karoline | Hartmann | Friedrich Lang; Susanna Rall; Karl _? |  | births-1824-1843 film 1766535-2 p.272 |  |
+| Dumdei | Susanna | 1841-08-18 | Kulm | Franz | Dumdei | Karoline | Hartmann | Friedrich Lang; Susanna Rall; Karl _? | births-184x: recorded as Dumdey | births-1824-1843 film 1766535-2 p.272; births-184x vol 828-14/30, image 13, reg 40, Chbk p.138 | births-184x: surname = Domdei / date = 1841-08-14 / mother given = Carolina |
 | Dumdey | Karl | 1835-04-10 | Kulm | Franz | Dumdey | Caroline | Hartmann | Carl Albrecht; Rosine Schew |  | births-1824-1843 film 1766535-2 p.250 |  |
-| Eckert | Christina Friederika | 1843-04-01 | Kulm | Jakob | Eckert | Christina | Necker | Johannes Schaal; Christina Wilhelmina Jesse; Dorothea Necker; Karolina Augst |  | births-1824-1843 film 1766535-2 p.278 |  |
+| Eckert | Christina Friederika | 1843-04-01 | Kulm | Jakob | Eckert | Christina | Necker | Johannes Schaal; Christina Wilhelmina Jesse; Dorothea Necker; Karolina Augst |  | births-1824-1843 film 1766535-2 p.278; births-184x vol 828-14/38, image 11, reg 16, Chbk p.11 |  |
+| Eckert | Wilhelmina | 1845-01-18 | Kulm | Jakob Friedrich | Eckert | Christina | Necker |  |  | births-184x vol 828-14/44, image 9, reg 18, Chbk p.48 |  |
 | Ehmann | Daniel | 1869-09-05 | Kulm | Friedrich | Ehmann | Marie | Priess |  |  | births-186x vol 828-14/169, image 26, reg 47, Chbk p.360 |  |
 | Ehmann | Caroline | 1869-02-18 | Kulm | Gottlieb | Ehmann | Wilhelmine | Quaschnik |  |  | births-186x vol 828-14/169, image 23, reg 8, Chbk p.357 |  |
 | Ehmann | Daniel | 1871-01-29 | Kulm | Gottlieb | Ehmann | Wilhelmine | Quaschnik |  |  | births-187x vol 828-14/175, image 21, reg 8, Chbk p.390 |  |
 | Erdmann | Regine | 1861-09-19 | Kulm | Daniel | Erdmann | Louise | Knopp |  |  | births-186x vol 828-14/118, image 37, reg 60, Chbk p.38 |  |
 | Erdmann | Wilhelmine | 1863-06-14 | Kulm | Daniel | Erdmann | Louise | Knopp |  |  | births-186x vol 828-14/131, image 29, reg 34, Chbk p.355 |  |
+| Erdmann | Friederika | 1853-09-27 | Kulm | Friedrich | Erdmann | Juliana | Flegel |  |  | births-185x vol 828-14/78, images 21–22, reg 39, Chbk p.262 |  |
+| Erdmann | Daniel | 1855-06-07 | Kulm | Friedrich | Erdmann | Juliana | Flegel |  |  | births-185x vol 828-14/84, image 31, reg 33, Chbk p.581 |  |
+| Erdmann | Louise | 1857-06-25 | Kulm | Friedrich | Erdmann | Juliana | Flegel |  |  | births-185x vol 828-14/92, image 38, reg 40, Chbk p.393 |  |
+| Erdmann | Friedrich | 1859-04-16 | Kulm | Friedrich | Erdmann | Juliana | Flegel |  |  | births-185x vol 828-14/98, image 27, reg 40, Chbk p.81 |  |
 | Erdmann | Anna Christine | 1824-10-08 | Kulm | Johann | Erdmann | Anna Elisabeth | Flegel | Gottlieb Hoffmann; Friedrich Waldinger?; Dorothea Flegel |  | births-1824-1843 film 1766535-2 p.8; births-misc film 1766535 p.8 |  |
 | Erdmann | Anna Karoline | 1827-01-06 | Kulm | Johann | Erdmann | Anna Elisabeth | Flegel | Jacob Jacobowitsch; Anton Lobe; Rosine Flegel |  | births-1824-1843 film 1766535-2 p.42; births-misc film 1766535 p.42 |  |
 | Erdmann | Anna Justine | 1828-10-11 | Kulm | Johann | Erdmann | Elisabeth | Flegel | Christoph Janke; Christian Busse |  | births-1824-1843 film 1766535-2 p.54; births-misc film 1766535 p.54 |  |
@@ -398,9 +525,12 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Erdmann | Johann | 1834-04-04 | Kulm | Johann | Erdmann | Anna Elisabeth | Flegel | Michael Flegel; Heinrich Lobe; Eleonore Grams |  | births-1824-1843 film 1766535-2 p.247 |  |
 | Erdmann | Karl | 1836-04-05 | Kulm | Johann | Erdmann | Anna Elisabeth | Flegel | Friedrich Schulz; Gottfried Hirschmann; Dorothea Flegel |  | births-1824-1843 film 1766535-2 p.254 |  |
 | Erdmann | Rosine | 1838-03-14 | Kulm | Johann | Erdmann | Anna Elisabeth | Flegel | Johann Kroll; Susanna Flegel; Rosine Hoffmann |  | births-1824-1843 film 1766535-2 p.262 |  |
-| Erdmann | Daniel | 1840-03-20 | Kulm | Johann | Erdmann | Elisabeth Susanna | Flegel | Friedrich Hoffmann; Gottfried Hirschkorn; Susanna Flegel | recorded as Ertmann | births-1824-1843 film 1766535-2 p.268 |  |
+| Erdmann | Daniel | 1840-03-20 | Kulm | Johann | Erdmann | Elisabeth Susanna | Flegel | Friedrich Hoffmann; Gottfried Hirschkorn; Susanna Flegel | births-1824-1843: recorded as Ertmann | births-1824-1843 film 1766535-2 p.268; births-184x vol 828-14/25, image 11, reg 15, Chbk p.62 | births-184x: mother given = Elisabetha Susanna |
 | Erdmann | August | 1842-03-22 | Kulm | Johann | Erdmann | Elisabetha | Flegel | Gottfried Hirschmann; Wilhelm?; Carolina Schulz |  | births-1824-1843 film 1766535-2 p.274; births-misc film 1766535-2 p.274 |  |
 | Erdmann | Justina | 1844-05-01 | Kulm | Johann | Erdmann | Elisabeth | Flegel | Gottfried Hirschmann; Karl Hoffmann; Wilhelmina Schulz |  | births-misc film 1766537-5 p.95 |  |
+| Erdmann | Friederika | 1846-06-20 | Kulm | Johann | Erdmann | Elisabeth | Flegel |  |  | births-184x vol 828-14/48, image 11, reg 22, Chbk p.27 |  |
+| Erdmann | Louise | 1856-08-06 | Kulm | Johann | Erdmann | Wilhelmina | Lobe |  |  | births-185x vol 828-14/87, image 40, reg 46, Chbk p.320 |  |
+| Erdmann | Justina | 1858-05-27 | Kulm | Johann | Erdmann | Wilhelmina | Lobe |  |  | births-185x vol 828-14/96, image 22, reg 38, Chbk p.304 |  |
 | Erdmann | Wilhelmine | 1860-04-19 | Kulm | Johann | Erdmann | Wilhelmine | Lobe |  |  | births-186x vol 828-14/107, image 22, reg 35, Chbk p.358 |  |
 | Erdmann | Martin | 1863-11-05 | Kulm | Johann | Erdmann | Wilhelmine | Lobe |  |  | births-186x vol 828-14/131, image 32, reg 66, Chbk p.358 |  |
 | Erdmann | Daniel | 1868-02-01 | Kulm | Johann | Erdmann | Wilhelmine | Lobe |  |  | births-186x vol 828-14/155, image 25, reg 7, Chbk p.334 |  |
@@ -419,6 +549,10 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Fitz | Margarete | 1829-03-16 | Kulm | Jacob | Fitz | Maria | Heger | Johann Monsberger?; Gottfried Fribus; Maria Frass? |  | births-1824-1843 film 1766535-2 p.64; births-misc film 1766535 p.64 |  |
 | Flaig | Marie | 1876-10-11 | Kulm | Joseph | Flaig | Anna Maria | Gaeckle |  |  | births-187x vol 828-14/213, image 29, reg 68, Chbk p.303 |  |
 | Flaig | Daniel | 1878-09-22 | Kulm | Joseph | Flaig | Anna Maria | Gaeckle |  |  | births-187x vol 828-14/224, image 37, reg 58, Chbk p.337 |  |
+| Flath | Justina | 1853-10-05 | Kulm | Gottlieb | Flath | Elisabetha | Henke |  |  | births-185x vol 828-14/78, images 21–22, reg 42, Chbk p.262 |  |
+| Flath | Wilhelmina | 1855-12-14 | Kulm | Gottlieb | Flath | Elisabetha | Henke |  |  | births-185x vol 828-14/87, image 37, reg 68, Chbk p.317 |  |
+| Flath | Karolina | 1857-11-09 | Kulm | Gottlieb | Flath | Elisabetha | Henke |  |  | births-185x vol 828-14/96, image 20, reg 76, Chbk p.302 |  |
+| Flath | Louise | 1859-11-20 | Kulm | Gottlieb | Flath | Elisabetha | Henke |  |  | births-185x vol 828-14/98, image 30, reg 82, Chbk p.84 |  |
 | Flath | Julianne | 1861-12-05 | Kulm | Gottlieb | Flath | Elisabeth | Henke |  |  | births-186x vol 828-14/120, image 27, reg 85, Chbk p.326 |  |
 | Flath | Rosine | 1864-01-04 | Kulm | Gottlieb | Flath | Elisabeth | Henke |  |  | births-186x vol 828-14/135, image 23, reg 2, Chbk p.371 |  |
 | Flath | Johann | 1868-08-08 | Kulm | Gottlieb | Flath | Elisabeth | Henke |  |  | births-186x vol 828-14/155, image 27, reg 34, Chbk p.336 |  |
@@ -437,12 +571,14 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Flato | Anna | 1836-05-19 | Kulm | Johann | Flato | Anna | Wegner | Karl Sidon; Andreas Wegner; Henriette Roloff |  | births-1824-1843 film 1766535-2 p.254 |  |
 | Flato | Karoline | 1837-10-26 | Kulm | Johann | Flato | Anna Juliane | Wegner | Karl Sido; Christian Bobermin; Henriette Roloff |  | births-1824-1843 film 1766535-2 p.259 |  |
 | Flato | August | 1839-02-16 | Kulm | Johann | Flato | Anna | Wegner | Christian Lobe; Karl Sidon; Amalia Wegner |  | births-1824-1843 film 1766535-2 p.264 |  |
-| Flato | Christian | 1840-04-30 | Kulm | Johann | Flato | Anna | Wegner | Christian Lobe; Gottlieb Schulz; Rosina Wegner |  | births-1824-1843 film 1766535-2 p.269 |  |
+| Flato | Christian | 1840-04-30 | Kulm | Johann | Flato | Anna | Wegner | Christian Lobe; Gottlieb Schulz; Rosina Wegner | births-184x: recorded as Waegner | births-1824-1843 film 1766535-2 p.269; births-184x vol 828-14/25, image 11, reg 17, Chbk p.62 | births-184x: mother maiden = Wagner |
 | Flato | Christine | 1841-12-03 | Kulm | Johann | Flato | Anna | Wegner | Karl Isaak; Gottlieb Graumann; Christina Raugust | recorded as Waegner | births-1824-1843 film 1766535-2 p.273 |  |
 | Flato | Friederika | 1844-09-22 | Kulm | Johann | Flato | Juliana | Waegner | Martin Kuhn; Karl Isaak; Wilhelmina Isaak |  | births-misc film 1766537-5 p.96 |  |
 | Flegel | August | 1881-10-01 | Kulm | August | Flegel | Christine | Rieger |  | recorded as Rieker | births-188x vol 828-14/243, image 30, reg 58, Chbk p.419 |  |
 | Flegel | Johann | 1883-06-16 | Kulm | August | Flegel | Christina | Rieger |  |  | births-188x vol 828-14/259, image 28, reg 23, Chbk p.479 |  |
 | Flegel | Mathilde | 1884-09-17 | Kulm | August | Flegel | Christina | Rieger |  |  | births-188x vol 828-14/261, image 43, reg 62, Chbk p.475 |  |
+| Flegel | Friedrich | 1858-01-20 | Kulm | Christian | Flegel | Karolina | Klukas |  | recorded as Gluckas | births-185x vol 828-14/96, image 20, reg 5, Chbk p.302 |  |
+| Flegel | Christian | 1859-04-14 | Kulm | Christian | Flegel | Karolina | Klukas |  | recorded as Gluckas | births-185x vol 828-14/98, image 27, reg 39, Chbk p.81 |  |
 | Flegel | August | 1860-07-27 | Kulm | Christian | Flegel | Karoline | Klukas |  | recorded as Glukas | births-186x vol 828-14/107, image 23, reg 51, Chbk p.359 |  |
 | Flegel | Maria | 1861-09-27 | Kulm | Christian | Flegel | Karoline | Klukas |  | recorded as Gluckas | births-186x vol 828-14/118, image 37, reg 62, Chbk p.38 |  |
 | Flegel | Rosine | 1863-01-12 | Kulm | Christian | Flegel | Karoline | Klukas |  | recorded as Gluckas | births-186x vol 828-14/131, image 28, reg 6, Chbk p.354 |  |
@@ -467,15 +603,31 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Flegel | Alwine | 1884-09-21 | Kulm | Friedrich | Flegel | Lydia | Flegel |  |  | births-188x vol 828-14/261, image 43, reg 63, Chbk p.475 |  |
 | Flegel | Gottfried | 1885-11-06 | Kulm | Friedrich | Flegel | Louise | Kraft |  |  | births-188x vol 828-14/274, image 31, reg 55, Chbk p.497 |  |
 | Flegel | Johann | 1839-10-17 | Kulm | Gottlieb | Flegel | Susanne | Hirschmann | Gottfried Hoffmann; Johann Erdmann; Maria Bobermin |  | births-1824-1843 film 1766535-2 p.266 |  |
-| Flegel | Louise | 1841-08-16 | Kulm | Gottlieb | Flegel | Susanne | Hirschmann | ? Hoffmann; Wilhelmine Stelter; Johann Dikof |  | births-1824-1843 film 1766535-2 p.272 |  |
+| Flegel | Louise | 1841-08-16 | Kulm | Gottlieb | Flegel | Susanne | Hirschmann | ? Hoffmann; Wilhelmine Stelter; Johann Dikof |  | births-1824-1843 film 1766535-2 p.272; births-184x vol 828-14/30, image 13, reg 38, Chbk p.138 | births-184x: mother given = Susanna |
+| Flegel | Friederika | 1845-01-20 | Kulm | Gottlieb | Flegel | Susanna | Hirschmann |  |  | births-184x vol 828-14/44, image 9, reg 13, Chbk p.48 |  |
 | Flegel | Daniel | 1849-07-13 | Kulm | Gottlieb | Flegel | Christine | Hartmann | Gottlieb Graumann; Johann Flegel; Dorothea Hartmann |  | births-misc film 1766537-5 p.110 |  |
 | Flegel | Justina | 1849-11-08 | Kulm | Gottlieb | Flegel | Susanna | Hirschmann | Gottlieb Radke; Wilhelm Radke; Dorothea Marks |  | births-misc film 1766537-5 p.112 |  |
+| Flegel | Wilhelmina | 1850-11-23 | Kulm | Gottlieb | Flegel | Christina | Hartmann |  |  | births-185x vol 828-14/59, image 17, reg 49, Chbk p.231 |  |
+| Flegel | Simon | 1851-12-23 | Kulm | Gottlieb | Flegel | Susanna | Hirschmann |  |  | births-185x vol 828-14/71, image 18, reg 64, Chbk p.256 |  |
+| Flegel | Wilhelm | 1852-10-09 | Kulm | Gottlieb | Flegel | Christina | Hartmann |  |  | births-185x vol 828-14/71, image 20, reg 55, Chbk p.258 |  |
+| Flegel | Susanna | 1854-02-26 | Kulm | Gottlieb | Flegel | Christina | Hartmann |  |  | births-185x vol 828-14/79, image 37, reg 17, Chbk p.543 |  |
+| Flegel | Dorothea | 1855-09-01 | Kulm | Gottlieb | Flegel | Christina | Hartmann |  |  | births-185x vol 828-14/84, image 32, reg 46, Chbk p.582 |  |
+| Flegel | Christina | 1857-03-26 | Kulm | Gottlieb | Flegel | Christina | Hartmann |  |  | births-185x vol 828-14/92, image 38, reg 26, Chbk p.393 |  |
+| Flegel | Beata | 1859-03-27 | Kulm | Gottlieb | Flegel | Christina | Hartmann |  |  | births-185x vol 828-14/98, image 27, reg 33, Chbk p.81 |  |
 | Flegel | Gottlieb | 1861-07-07 | Kulm | Gottlieb | Flegel | Christine | Hartmann |  |  | births-186x vol 828-14/118, image 36, reg 43, Chbk p.37 |  |
 | Flegel | Rosine | 1863-03-09 | Kulm | Gottlieb | Flegel | Christine | Hartmann |  |  | births-186x vol 828-14/131, image 28, reg 19, Chbk p.354 |  |
 | Flegel | Dorothea | 1867-07-16 | Kulm | Gottlieb | Flegel | Christine | Hartmann |  |  | births-186x vol 828-14/154, image 28, reg 41, Chbk p.382 |  |
 | Flegel | Mathilde | 1874-01-15 | Kulm | Gottlieb | Flegel | Justine | Hartmann |  |  | births-187x vol 828-14/199, image 23, reg 5, Chbk p.260 |  |
 | Flegel | Lydia | 1874-07-04 | Kulm | Gottlieb | Flegel | Susanne | Hund |  |  | births-187x vol 828-14/199, image 25, reg 43, Chbk p.262 |  |
 | Flegel | Regine | 1884-02-27 | Kulm | Gottlieb | Flegel | Katharina | Hess |  |  | births-188x vol 828-14/261, image 39, reg 15, Chbk p.471 |  |
+| Flegel | Wilhelmina | 1851-02-13 | Kulm | Johann | Flegel | Carolina | Hartmann |  |  | births-185x vol 828-14/63, image 3, reg 14, Chbk p.247 |  |
+| Flegel | Daniel | 1852-08-21 | Kulm | Johann | Flegel | Carolina | Erdmann |  |  | births-185x vol 828-14/71, image 19, reg 43, Chbk p.257 |  |
+| Flegel | Christian | 1853-07-19 | Kulm | Johann | Flegel | Carolina | Erdmann |  |  | births-185x vol 828-14/78, image 20, reg 23, Chbk p.261 |  |
+| Flegel | Louise | 1854-11-12 | Kulm | Johann | Flegel | Carolina | Sauer |  |  | births-185x vol 828-14/79, image 39, reg 65, Chbk p.545 |  |
+| Flegel | Wilhelmina | 1855-11-24 | Kulm | Johann | Flegel | Karolina | Erdmann |  |  | births-185x vol 828-14/87, image 37, reg 61, Chbk p.317 |  |
+| Flegel | Christian | 1856-12-23 | Kulm | Johann | Flegel | Karolina | Sauer |  |  | births-185x vol 828-14/92, image 36, reg 68, Chbk p.391 |  |
+| Flegel | Louise | 1858-05-13 | Kulm | Johann | Flegel | Karolina | Erdmann |  |  | births-185x vol 828-14/96, image 22, reg 34, Chbk p.304 |  |
+| Flegel | Justina | 1859-04-03 | Kulm | Johann | Flegel | Karolina | Sauer |  |  | births-185x vol 828-14/98, image 27, reg 38, Chbk p.81 |  |
 | Flegel | Friedrich | 1860-08-15 | Kulm | Johann | Flegel | Karoline | Erdmann |  |  | births-186x vol 828-14/107, image 23, reg 56, Chbk p.359 |  |
 | Flegel | Friederike | 1861-01-01 | Kulm | Johann | Flegel | Karoline | Sauer |  |  | births-186x vol 828-14/118, image 33, reg 1, Chbk p.34 |  |
 | Flegel | Wilhelmine | 1863-03-12 | Kulm | Johann | Flegel | Christine | Sauer |  |  | births-186x vol 828-14/131, image 28, reg 20, Chbk p.354 |  |
@@ -498,6 +650,8 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Flegel | Salome | 1881-05-15 | Kulm | Johann | Flegel | Karoline | Mutschall |  |  | births-188x vol 828-14/243, image 28, reg 32, Chbk p.417 |  |
 | Flegel | son | 1882-01-27 | Kulm | Johann | Flegel | Louise | Sauer |  | stillborn | births-188x vol 828-14/251, image 38, reg 12, Chbk p.460 |  |
 | Flegel | Gottlieb | 1883-09-25 | Kulm | Johann | Flegel | Karoline | Mutschall |  | recorded as Mutschal | births-188x vol 828-14/259, image 30, reg 52, Chbk p.481 |  |
+| Flegel | Christian | 1857-01-21 | Kulm | Martin | Flegel | Wilhelmina | Wittchen |  |  | births-185x vol 828-14/92, image 36, reg 6, Chbk p.391 |  |
+| Flegel | Andreas | 1858-12-08 | Kulm | Martin | Flegel | Wilhelmina | Wittchen |  |  | births-185x vol 828-14/98, image 24, reg 73, Chbk p.78 |  |
 | Flegel | Louise | 1860-08-24 | Kulm | Martin | Flegel | Wilhelmine | Wittchen |  |  | births-186x vol 828-14/107, image 24, reg 60, Chbk p.360 |  |
 | Flegel | Justine | 1862-02-05 | Kulm | Martin | Flegel | Wilhelmine | Wittchen |  |  | births-186x vol 828-14/120, image 28, reg 10, Chbk p.327 |  |
 | Flegel | Magdalene | 1863-07-21 | Kulm | Martin | Flegel | Wilhelmine | Wittchen |  |  | births-186x vol 828-14/131, image 30, reg 44, Chbk p.356 |  |
@@ -522,15 +676,28 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Flegel | Gottlieb | 1835-09-02 | Kulm | Philipp | Flegel | Karoline | Maertins | Johann Hinz; Gottfried Hoffmann; Anna Christine Maertins |  | births-1824-1843 film 1766535-2 p.252 |  |
 | Flegel | Justine | 1837-05-19 | Kulm | Philipp | Flegel | Karoline | Mertins | Gottlieb Keller; Friedrich Maertins; Eva Hinz |  | births-1824-1843 film 1766535-2 p.258 |  |
 | Flegel | Daniel | 1839-03-20 | Kulm | Philipp | Flegel | Karoline | Mertins | Friedrich Mertins; Johann Hinz; Elisabeth Erdmann |  | births-1824-1843 film 1766535-2 p.264 |  |
-| Flegel | Friedrich | 1841-01-20 | Kulm | Philipp | Flegel | Karoline | Mertins | Gottlieb Kaehler; Johann Hintz; Eva Guse |  | births-1824-1843 film 1766535-2 p.271 |  |
-| Flegel | Karolina | 1843-02-05 | Kulm | Philipp | Flegel | Karolina | Maertins | Johann Erdmann; Karl Hoffmann; Dorothea Kaehler | recorded as Floegel | births-1824-1843 film 1766535-2 p.277 |  |
+| Flegel | Friedrich | 1841-01-20 | Kulm | Philipp | Flegel | Karoline | Mertins | Gottlieb Kaehler; Johann Hintz; Eva Guse | births-184x: recorded as Martin | births-1824-1843 film 1766535-2 p.271; births-184x vol 828-14/30, image 12, reg 11, Chbk p.137 | births-184x: mother maiden = Martins / mother given = Karolina |
+| Flegel | Karolina | 1843-02-05 | Kulm | Philipp | Flegel | Karolina | Maertins | Johann Erdmann; Karl Hoffmann; Dorothea Kaehler | births-1824-1843: recorded as Floegel | births-1824-1843 film 1766535-2 p.277; births-184x vol 828-14/38, image 11, reg 9, Chbk p.11 | births-184x: mother maiden = Martins |
+| Flegel | August | 1846-11-28 | Kulm | Philipp | Flegel | Karolina | Martins |  |  | births-184x vol 828-14/48, image 12, reg 51, Chbk p.28 |  |
 | Flegel | Anna Dorothea | 1825-12-20 | Kulm | Wilhelm | Flegel | Dorothea | Roeschke | Jacob Jacobowitsch; Philipp Flegel; Anna Dorothea Wolek? |  | births-1824-1843 film 1766535-2 p.21; births-misc film 1766535 p.21 | births-misc: mother maiden = Raschke? |
 | Flegel | Johann | 1828-03-26 | Kulm | Wilhelm | Flegel | Dorothea | Reschke | Johann Erdmann; Jacob Bich; Christine Hofmann | births-1824-1843: recorded as Roschky | births-1824-1843 film 1766535-2 p.53; births-misc film 1766535 p.53 | births-misc: mother maiden = Roschky? |
 | Flegel | Martin | 1831-11-01 | Kulm | Wilhelm | Flegel | Anna Dorothea | Albrecht | Christian Klinger; Anton Lobe; Justine Quaschnik |  | births-1824-1843 film 1766535-2 p.92; births-misc film 1766535 p.92 |  |
 | Flegel | Susanne | 1834-04-18 | Kulm | Wilhelm | Flegel | Dorothea | Reske | Gottfried Hoffmann; Gottfried Hirschmann; Eleonore Graumann |  | births-1824-1843 film 1766535-2 p.247 |  |
-| Flegel | Johann | 1843-04-17 | Kulm | Wilhelm | Flegel | Karolina | Glaessmann | Johann Erdmann; Gottlieb Flegel; Susanna Flegel |  | births-1824-1843 film 1766535-2 p.278 |  |
+| Flegel | Johann | 1843-04-17 | Kulm | Wilhelm | Flegel | Karolina | Glaessmann | Johann Erdmann; Gottlieb Flegel; Susanna Flegel |  | births-1824-1843 film 1766535-2 p.278; births-184x vol 828-14/38, image 11, reg 18, Chbk p.11 |  |
 | Flegel | Wilhelmina | 1844-08-16 | Kulm | Wilhelm | Flegel | Karolina | Glaessmann | Johann Erdmann; Wilhelmina Hoffmann; Wilhelmina Flegel |  | births-misc film 1766537-5 p.96 |  |
+| Flegel | Daniel | 1846-02-20 | Kulm | Wilhelm | Flegel | Karolina | Glaessmann |  | recorded as Glesmann | births-184x vol 828-14/48, image 11, reg 14, Chbk p.27 |  |
+| Flegel | Justina | 1848-05-24 | Kulm | Wilhelm | Flegel | Karolina | Glaessmann |  | twin; recorded as Glessmann | births-184x vol 828-14/54, image 20, reg 16, Chbk p.229 |  |
+| Flegel | Carolina | 1848-05-24 | Kulm | Wilhelm | Flegel | Karolina | Glaessmann |  | twin; recorded as Glessmann | births-184x vol 828-14/54, image 20, reg 17, Chbk p.229 |  |
+| Flegel | Michael | 1850-09-17 | Kulm | Wilhelm | Flegel | Carolina | Glessmann |  |  | births-185x vol 828-14/59, image 17, reg 37, Chbk p.231 |  |
+| Flegel | Maria | 1853-03-20 | Kulm | Wilhelm | Flegel | Carolina | Glessmann |  |  | births-185x vol 828-14/78, image 20, reg 8, Chbk p.261 |  |
+| Flegel | August | 1854-07-04 | Kulm | Wilhelm | Flegel | Karolina | Glessmann |  |  | births-185x vol 828-14/79, image 38, reg 36, Chbk p.544 |  |
+| Flegel | Friedrich | 1856-09-29 | Kulm | Wilhelm | Flegel | Karolina | Glessmann |  | twin | births-185x vol 828-14/87, image 41, reg 55, Chbk p.321 |  |
+| Flegel | Gottlieb | 1856-09-29 | Kulm | Wilhelm | Flegel | Karolina | Glessmann |  | twin | births-185x vol 828-14/87, image 41, reg 56, Chbk p.321 |  |
+| Flegel | Louise | 1859-01-08 | Kulm | Wilhelm | Flegel | Karolina | Glessmann |  |  | births-185x vol 828-14/98, image 25, reg 3, Chbk p.79 |  |
 | Flegel | Simeon | 1861-05-14 | Kulm | Wilhelm | Flegel | Karoline | Glaesmann |  |  | births-186x vol 828-14/118, image 35, reg 35, Chbk p.36 |  |
+| Fredrich | Wilhelmina | 1853-12-06 | Kulm | Christian | Fredrich | Justina | Graumann |  |  | births-185x vol 828-14/79, image 36, reg 63, Chbk p.542 |  |
+| Fredrich | Daniel | 1855-04-29 | Kulm | Christian | Fredrich | Justina | Graumann |  |  | births-185x vol 828-14/84, image 30, reg 27, Chbk p.580 |  |
+| Fredrich | Johann | 1858-02-25 | Kulm | Christian | Fredrich | Justina | Graumann |  |  | births-185x vol 828-14/96, image 21, reg 15, Chbk p.303 |  |
 | Fredrich | Karoline | 1860-02-21 | Kulm | Christian | Fredrich | Justine | Graumann |  |  | births-186x vol 828-14/107, image 22, reg 24, Chbk p.358 |  |
 | Fredrich | Louise | 1862-02-15 | Kulm | Christian | Fredrich | Justine | Graumann |  |  | births-186x vol 828-14/120, image 28, reg 12, Chbk p.327 |  |
 | Fredrich | Simon | 1864-10-09 | Kulm | Christian | Fredrich | Justine | Graumann |  |  | births-186x vol 828-14/135, image 26, reg 57, Chbk p.374 |  |
@@ -555,14 +722,19 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Fredrich | Martin | 1833-10-30 | Kulm | Gottlieb | Fredrich | Eva | Banko | Johann Priess; Christoph Zahn; Justine Banko geb. Gusse |  | births-1824-1843 film 1766535-2 p.246 |  |
 | Fredrich | Wilhelmine | 1835-12-17 | Kulm | Gottlieb | Fredrich | Eva | Banko | Friedrich Hoenke; Johann Priess; Justine Banko |  | births-1824-1843 film 1766535-2 p.252 |  |
 | Fredrich | Daniel | 1838-06-10 | Kulm | Gottlieb | Fredrich | Eva | Banko | Johann Schulz; Wilhelm Henneberg; Friederika Zahn geb. Berkholz |  | births-1824-1843 film 1766535-2 p.262 |  |
-| Fredrich | Justina | 1840-08-21 | Kulm | Gottlieb | Fredrich | Eva | Banko | Christian Banko; Wilhelm Priess; Karolina Priess |  | births-1824-1843 film 1766535-2 p.269 |  |
-| Fredrich | Enoch | 1843-06-13 | Kulm | Gottlieb | Fredrich | Eva | Banko | Christia Balko; Johann Priess; Karolina Tiede | recorded as Balko Kulm FB reflects Banko | births-1824-1843 film 1766535-2 p.278 |  |
+| Fredrich | Justina | 1840-08-21 | Kulm | Gottlieb | Fredrich | Eva | Banko | Christian Banko; Wilhelm Priess; Karolina Priess |  | births-1824-1843 film 1766535-2 p.269; births-184x vol 828-14/25, image 12, reg 29, Chbk p.63 |  |
+| Fredrich | Enoch | 1843-06-13 | Kulm | Gottlieb | Fredrich | Eva | Banko | Christia Balko; Johann Priess; Karolina Tiede | births-1824-1843: recorded as Balko Kulm FB reflects Banko; births-184x: recorded as Balko | births-1824-1843 film 1766535-2 p.278; births-184x vol 828-14/38, image 12, reg 23, Chbk p.12 |  |
 | Fredrich | Daniel | 1849-01-23 | Kulm | Johann | Fredrich | Wilhelmine | Priess | Johann Priess; Ludwiig Fredrich; Caroline Fredrich |  | births-misc film 1766537-5 p.109 |  |
+| Fredrich | Enoch | 1851-09-05 | Kulm | Johann | Fredrich | Wilhelmina | Priess |  |  | births-185x vol 828-14/63, image 4, reg 44, Chbk p.248 |  |
+| Fredrich | Louise | 1854-01-01 | Kulm | Johann | Fredrich | Wilhelmina | Priess |  |  | births-185x vol 828-14/79, image 36, reg 1, Chbk p.542 |  |
+| Fredrich | Justina | 1856-06-05 | Kulm | Johann | Fredrich | Wilhelmina | Priess |  |  | births-185x vol 828-14/87, image 39, reg 30, Chbk p.319 |  |
+| Fredrich | Martin | 1858-10-22 | Kulm | Johann | Fredrich | Wilhelmina | Priess |  |  | births-185x vol 828-14/96, image 24, reg 62, Chbk p.306 |  |
 | Fredrich | Johann | 1860-07-15 | Kulm | Johann | Fredrich | Wilhelmine | Priess |  |  | births-186x vol 828-14/107, image 23, reg 47, Chbk p.359 |  |
 | Fredrich | Christine | 1862-12-20 | Kulm | Johann | Fredrich | Wilhelmine | Priess |  |  | births-186x vol 828-14/131, image 27, reg 75, Chbk p.353 |  |
 | Fredrich | Caroline | 1869-05-30 | Kulm | Johann | Fredrich | Wilhelmine | Priess |  | twin | births-186x vol 828-14/169, image 25, reg 27, Chbk p.359 |  |
 | Fredrich | Magdalene | 1869-05-30 | Kulm | Johann | Fredrich | Wilhelmine | Priess |  | twin | births-186x vol 828-14/169, image 25, reg 28, Chbk p.359 |  |
 | Fredrich | Daniel | 1842-08-09 | Kulm | Ludwig | Fredrich | Louise | Dalmann | Daniel Schulz; Martin Kuhn; Christina Raugust |  | births-1824-1843 film 1766535-2 p.275; births-misc film 1766535-2 p.275 |  |
+| Fredrich | Gottlieb | 1858-02-10 | Kulm | Ludwig | Fredrich | Louise | Justawitz |  |  | births-185x vol 828-14/96, image 21, reg 13, Chbk p.303 |  |
 | Fredrich | Maria | 1859-12-01 | Kulm | Ludwig | Fredrich | Louise | Justawitz |  |  | births-186x vol 828-14/107, image 21, reg 2, Chbk p.357 |  |
 | Fredrich | Magdalena | 1862-01-27 | Kulm | Ludwig | Fredrich | Louise | Justawitz |  |  | births-186x vol 828-14/120, image 28, reg 8, Chbk p.327 |  |
 | Fredrich | Martha | 1863-12-19 | Kulm | Ludwig | Fredrich | Louise | Justawitz |  |  | births-186x vol 828-14/135, image 22, reg 76, Chbk p.370 |  |
@@ -572,14 +744,20 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Fredrich | Louise | 1876-10-08 | Kulm | Ludwig | Fredrich | Louise | Justawitz |  |  | births-187x vol 828-14/213, image 29, reg 67, Chbk p.303 |  |
 | Fredrich | Wilhelmine | 1830-09-21 | Kulm | Michael | Fredrich | Anna Elisabeth | Schulz | Johann Kuhn; Mariane Fechner; Katharine Rost |  | births-1824-1843 film 1766535-2 p.85; births-misc film 1766535 p.85 |  |
 | Fredrich | Johann | 1844-04-08 | Kulm | Wilhelm | Fredrich | Wilhelmina | Tiede | Johann Fredrich; Christina Eckert; Karolina Tiede |  | births-misc film 1766537-5 p.95 |  |
-| Fredrich | Martin | 1849-11-27 | Kulm | Wilhelm | Fredrich | Wilhelmina | Tiede | Martin Winter; Gottlieb Teschner; Wilhelmine Fredrich |  | births-misc film 1766537-5 p.112 |  |
+| Fredrich | Carolina | 1846-09-18 | Kulm | Wilhelm | Fredrich | Wilhelmina | Tiede |  |  | births-184x vol 828-14/48, image 12, reg 42, Chbk p.28 |  |
+| Fredrich | Daniel | 1847-10-14 | Kulm | Wilhelm | Fredrich | Wilhelmina | Tiede |  |  | births-184x vol 828-14/50, image 10, reg 33, Chbk p.196 |  |
+| Fredrich | Martin | 1849-11-27 | Kulm | Wilhelm | Fredrich | Wilhelmina | Tiede | Martin Winter; Gottlieb Teschner; Wilhelmine Fredrich |  | births-misc film 1766537-5 p.112; births-185x vol 828-14/59, image 15, reg 52, Chbk p.229 |  |
 | Fredrich | Gottfried | 1861-09-24 | Krasna | Wilhelm | Fredrich | Karoline | Hirschkorn |  |  | births-186x vol 828-14/118, image 37, reg 61, Chbk p.38 |  |
 | Fredrich | Jakob | 1863-08-13 | Krasna | Wilhelm | Fredrich | Karoline | Hirschkorn |  |  | births-186x vol 828-14/131, image 31, reg 58, Chbk p.357 |  |
 | Freier | Johann | 1875-04-20 | Kulm | Benjamin | Freier | Susanne | Justawitz |  |  | births-187x vol 828-14/202 pt. 1, image 24, reg 33, Chbk p.306 |  |
 | Frey | Emilie Johanna | 1881-06-13 | Kulm | Friedrich | Frey | Christiane | Koch |  |  | births-188x vol 828-14/243, image 28, reg 37, Chbk p.417 |  |
 | Frey | Bertha Amalie | 1885-02-26 | Kulm | Friedrich | Frey | Christiane | Koch |  |  | births-188x vol 828-14/274, image 26, reg 12, Chbk p.493 |  |
-| Fried | Daniel | 1840-11-18 | Kulm | Johann | Fried | Maria | Hirschmann | Daniel Schulz; Christian Bobermin; Maria Gueter |  | births-1824-1843 film 1766535-2 p.270 |  |
-| Fried | Friederika | 1843-04-30 | Kulm | Johann | Fried | Maria | Hirschmann | Gottlieb Radke; Christian Bobermin; Wilhelmina Hirschmann |  | births-1824-1843 film 1766535-2 p.278 |  |
+| Fried | Daniel | 1840-11-18 | Kulm | Johann | Fried | Maria | Hirschmann | Daniel Schulz; Christian Bobermin; Maria Gueter |  | births-1824-1843 film 1766535-2 p.270; births-184x vol 828-14/25, image 13, reg 43, Chbk p.64 |  |
+| Fried | Friederika | 1843-04-30 | Kulm | Johann | Fried | Maria | Hirschmann | Gottlieb Radke; Christian Bobermin; Wilhelmina Hirschmann |  | births-1824-1843 film 1766535-2 p.278; births-184x vol 828-14/38, image 11, reg 19, Chbk p.11 |  |
+| Fried | Christina | 1846-06-05 | Kulm | Johann | Fried | Maria | Hirschmann |  |  | births-184x vol 828-14/48, image 11, reg 21, Chbk p.27 |  |
+| Fried | Magdalena | 1848-10-17 | Kulm | Johann | Fried | Maria | Hirschmann |  |  | births-184x vol 828-14/54, image 22, reg 35, Chbk p.231 |  |
+| Fried | Maria | 1850-11-15 | Kulm | Johann | Fried | Maria | Hirschmann |  |  | births-185x vol 828-14/59, image 17, reg 46, Chbk p.231 |  |
+| Fried | Johann | 1854-01-13 | Kulm | Johann | Fried | Maria | Hirschmann |  |  | births-185x vol 828-14/79, image 36, reg 7, Chbk p.542 |  |
 | Fried | Daniel | 1874-02-16 | Kulm | Johann | Fried | Friederike | Roloff |  |  | births-187x vol 828-14/199, image 24, reg 16, Chbk p.261 |  |
 | Fried | Marie | 1875-09-03 | Kulm | Johann | Fried | Friederike | Roloff |  |  | births-187x vol 828-14/202 pt. 1, image 25, reg 51, Chbk p.307 |  |
 | Fried | Johann | 1877-07-09 | Kulm | Johann | Fried | Friederike | Roloff |  |  | births-187x vol 828-14/219, image 25, reg 32, Chbk p.287 |  |
@@ -592,6 +770,12 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Gellert | Henriette | 1830-06-09 | Kulm | Gottfried | Gellert | Karoline | Roloff | Karl Schulz; Andreas Kison; Dorothea Rolof |  | births-1824-1843 film 1766535-2 p.85; births-misc film 1766535 p.85 |  |
 | Gerstenberger | Salome | 1882-09-14 | Kulm | Friedrich | Gerstenberger | Friederika | Bauer |  |  | births-188x vol 828-14/251, image 43, reg 64, Chbk p.465 |  |
 | Gerstenberger | Christina | 1883-11-12 | Kulm | Friedrich | Gerstenberger | Friederika | Bauer |  |  | births-188x vol 828-14/259, image 31, reg 59, Chbk p.482 |  |
+| Goetz | Wilhelmina | 1858-10-11 | Kulm | Friedrich | Goetz | Rosina | Erdmann |  |  | births-185x vol 828-14/96, image 24, reg 58b, Chbk p.306 |  |
+| Graumann | Daniel | 1850-07-06 | Kulm | August | Graumann | Christina | Schulz |  |  | births-185x vol 828-14/59, image 16, reg 26, Chbk p.230 |  |
+| Graumann | Rosina | 1852-10-18 | Kulm | August | Graumann | Christina | Schulz |  |  | births-185x vol 828-14/71, image 20, reg 61, Chbk p.258 |  |
+| Graumann | August | 1855-02-02 | Kulm | August | Graumann | Christina | Schulz |  |  | births-185x vol 828-14/84, image 28, reg 9, Chbk p.578 |  |
+| Graumann | Ludwig | 1848-09-06 | Kulm | Carl | Graumann | Louise | Raugust |  |  | births-184x vol 828-14/54, image 21, reg 30, Chbk p.230 |  |
+| Graumann | Louise | 1850-10-23 | Kulm | Carl | Graumann | Louise | Raugust |  |  | births-185x vol 828-14/59, image 17, reg 43, Chbk p.231 |  |
 | Graumann | August | 1825-12-28 | Kulm | Gottfried | Graumann | Christine | Krueger | Johann Schustak?; Elisabeth Ruge |  | births-1824-1843 film 1766535-2 p.21; births-misc film 1766535 p.21 |  |
 | Graumann | Karl Christian | 1826-11-14 | Kulm | Gottfried | Graumann | Friederike | Krueger | Wilhelm Mueller; Ferdinand Flato; Anna Mueller |  | births-1824-1843 film 1766535-2 p.32; births-misc film 1766535 p.32 |  |
 | Graumann | Johann Friedrich | 1827-12-01 | Kulm | Gottfried | Graumann | Friederike | Krueger | Ludwig Lemke; Martin Schueler; Anna Sophie Fanselou |  | births-1824-1843 film 1766535-2 p.43; births-misc film 1766535 p.43 |  |
@@ -600,9 +784,17 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Graumann | Justina | 1833-11-02 | Kulm | Gottfried | Graumann | Friederike | Krueger | Christian Schelske; Carl Mueller; Hanna Flato geb. Wegner |  | births-1824-1843 film 1766535-2 p.246 |  |
 | Graumann | Christian | 1836-04-03 | Kulm | Gottfried | Graumann | Christine Friederike | Krueger | Martin Raugust; Gottlieb Graumann; Christine Bobermin |  | births-1824-1843 film 1766535-2 p.254 |  |
 | Graumann | Michael | 1838-09-01 | Kulm | Gottfried | Graumann | Christina | Krueger | Gottlieb Graumann; Johann Flato; Rosina Mueller |  | births-1824-1843 film 1766535-2 p.263 |  |
-| Graumann | Christina | 1840-12-14 | Kulm | Gottfried | Graumann | Christine | Krueger | Friedrich Isaak; Karl Graumann; Louise Flato |  | births-1824-1843 film 1766535-2 p.270 |  |
+| Graumann | Christina | 1840-12-14 | Kulm | Gottfried | Graumann | Christine | Krueger | Friedrich Isaak; Karl Graumann; Louise Flato |  | births-1824-1843 film 1766535-2 p.270; births-184x vol 828-14/30, image 11, reg 4, Chbk p.136 | births-184x: mother given = Christiana |
 | Graumann | Louisa | 1842-12-07 | Kulm | Gottfried | Graumann | Friederika | Krueger | Martin Kuhn; Christian Raugust?; Karolina Isaak |  | births-1824-1843 film 1766535-2 p.276; births-misc film 1766535-2 p.276 |  |
+| Graumann | Daniel | 1845-09-23 | Kulm | Gottfried | Graumann | Friederika | Krueger |  |  | births-184x vol 828-14/44, image 10, reg 42, Chbk p.49 |  |
+| Graumann | Martin | 1846-11-10 | Kulm | Gottfried | Graumann | Christina | Krueger |  |  | births-184x vol 828-14/48, image 12, reg 49, Chbk p.28 |  |
 | Graumann | Johann | 1849-09-26 | Kulm | Gottfried | Graumann | Christine | Krueger | Gottlieb Flatho; Christian Fredrich; Caroline Graumann |  | births-misc film 1766537-5 p.111 |  |
+| Graumann | Wilhelmina | 1850-03-02 | Kulm | Gottfried | Graumann | Karolina | Fredrich |  |  | births-185x vol 828-14/59, image 16, reg 15, Chbk p.230 |  |
+| Graumann | Magdalena | 1852-01-02 | Kulm | Gottfried | Graumann | Karolina | Fredrich |  |  | births-185x vol 828-14/71, image 18, reg 2, Chbk p.256 |  |
+| Graumann | Samuel | 1852-06-18 | Kulm | Gottfried | Graumann | Christina | Krueger |  |  | births-185x vol 828-14/71, image 19, reg 27, Chbk p.257 |  |
+| Graumann | Karolina | 1857-01-22 | Kulm | Gottfried | Graumann | Christina | Stern |  |  | births-185x vol 828-14/92, image 36, reg 7, Chbk p.391 |  |
+| Graumann | Gottfried | 1859-01-20 | Kulm | Gottfried | Graumann | Christina | Stern |  | twin | births-185x vol 828-14/98, image 25, reg 12, Chbk p.79 |  |
+| Graumann | August | 1859-01-20 | Kulm | Gottfried | Graumann | Christina | Stern |  | twin | births-185x vol 828-14/98, image 25, reg 13, Chbk p.79 |  |
 | Graumann | Lidia | 1860-11-21 | Kulm | Gottfried | Graumann | Christine | Stern |  |  | births-186x vol 828-14/118, image 33, reg 75, Chbk p.34 |  |
 | Graumann | David | 1862-10-17 | Kulm | Gottfried | Graumann | Christine | Stern |  |  | births-186x vol 828-14/120, image 31, reg 59, Chbk p.330 |  |
 | Graumann | Nathanael | 1865-02-04 | Kulm | Gottfried | Graumann | Christine | Stern | Gottlieb Graumann; Johann Henke; Louise Schuetz |  | births-misc film 1768035 p.383 |  |
@@ -615,20 +807,37 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Graumann | Gottlieb | 1877-11-25 | Kulm | Gottfried | Graumann | Katharina | Bender |  |  | births-187x vol 828-14/224, image 32, reg 66, Chbk p.332 |  |
 | Graumann | Gottfried | 1882-04-22 | Kulm | Gottfried | Graumann | Katharina | Bender |  |  | births-188x vol 828-14/251, image 40, reg 31, Chbk p.462 |  |
 | Graumann | Christina | 1839-01-18 | Kulm | Gottlieb | Graumann | Anna | Briske | Wilhelm Hammel; Christine Graumann; Karoline Haas |  | births-1824-1843 film 1766535-2 p.264 |  |
-| Graumann | Friedrich | 1841-07-19 | Kulm | Gottlieb | Graumann | Anna Maria | Brisske | Karolina Raugust; Gottlieb Vogel; Louisa Raugust |  | births-1824-1843 film 1766535-2 p.272 |  |
+| Graumann | Friedrich | 1841-07-19 | Kulm | Gottlieb | Graumann | Anna Maria | Brisske | Karolina Raugust; Gottlieb Vogel; Louisa Raugust | births-184x: recorded as Briske | births-1824-1843 film 1766535-2 p.272; births-184x vol 828-14/30, image 13, reg 34, Chbk p.138 | births-184x: mother given = Anna |
+| Graumann | Gottfried | 1846-08-26 | Kulm | Gottlieb | Graumann | Wilhelmina | Flegel |  |  | births-184x vol 828-14/48, image 12, reg 33, Chbk p.28 |  |
 | Graumann | Rosine | 1849-01-14 | Kulm | Gottlieb | Graumann | Wilhelmine | Flegel | Gottlieb Flegel; Caroline Graumann; Wilhelmine Stelter |  | births-misc film 1766537-5 p.109 |  |
+| Graumann | Daniel | 1850-09-30 | Kulm | Gottlieb | Graumann | Wilhelmina | Flegel |  |  | births-185x vol 828-14/59, image 17, reg 41, Chbk p.231 |  |
+| Graumann | Carl | 1852-02-14 | Kulm | Gottlieb | Graumann | Wilhelmina | Flegel |  |  | births-185x vol 828-14/71, image 18, reg 8, Chbk p.256 |  |
+| Graumann | Louise | 1854-01-23 | Kulm | Gottlieb | Graumann | Wilhelmina | Flegel |  |  | births-185x vol 828-14/79, image 37, reg 12, Chbk p.543 |  |
+| Graumann | Gottlieb | 1857-01-26 | Kulm | Gottlieb | Graumann | Wilhelmina | Flegel |  |  | births-185x vol 828-14/92, image 37, reg 10, Chbk p.392 |  |
+| Graumann | Karolina | 1859-06-17 | Kulm | Gottlieb | Graumann | Wilhelmina | Flegel |  |  | births-185x vol 828-14/98, image 28, reg 53, Chbk p.82 |  |
 | Graumann | Christine | 1861-10-12 | Kulm | Gottlieb | Graumann | Wilhelmine | Flegel |  |  | births-186x vol 828-14/118, image 37, reg 67, Chbk p.38 |  |
-| Graumann | Gottlieb | 1843-12-07 | Kulm | Karl | Graumann | Louisa | Raugust | Gottlieb Graumann; Johann Raugust; Justina Raugust |  | births-1824-1843 film 1766535-2 p.280 |  |
+| Graumann | Gottlieb | 1843-12-07 | Kulm | Karl | Graumann | Louisa | Raugust | Gottlieb Graumann; Johann Raugust; Justina Raugust |  | births-1824-1843 film 1766535-2 p.280; births-184x vol 828-14/38, image 12, reg 37, Chbk p.12 |  |
+| Graumann | Wilhelmina | 1845-11-27 | Kulm | Karl | Graumann | Louisa | Raugust |  |  | births-184x vol 828-14/44, image 10, reg 46, Chbk p.49 |  |
+| Graumann | Carolina | 1847-03-23 | Kulm | Karl | Graumann | Louisa | Raugust |  |  | births-184x vol 828-14/50, image 8, reg 13, Chbk p.194 |  |
 | Graumann | Johann | 1874-10-11 | Kulm | Karl | Graumann | Karoline | Roloff |  |  | births-187x vol 828-14/199, image 27, reg 63, Chbk p.264 |  |
 | Graumann | Emilie | 1876-04-26 | Kulm | Karl | Graumann | Karoline | Roloff |  |  | births-187x vol 828-14/213, image 26, reg 18, Chbk p.300 |  |
 | Graumann | Gustav | 1877-10-10 | Kulm | Karl | Graumann | Karoline | Roloff |  |  | births-187x vol 828-14/219, image 27, reg 55, Chbk p.289 |  |
 | Graumann | Caroline | 1879-04-08 | Kulm | Karl | Graumann | Karoline | Roloff |  |  | births-187x vol 828-14/231, image 30, reg 19, Chbk p.439 |  |
 | Graumann | Daniel | 1881-01-16 | Kulm | Karl | Graumann | Karoline | Roloff |  |  | births-188x vol 828-14/243, image 26, reg 3, Chbk p.415 |  |
+| Gross | Martin | 1851-11-01 | Kulm | Adam | Gross | Wilhelmina | Henke |  |  | births-185x vol 828-14/63, image 5, reg 53, Chbk p.249 |  |
+| Gross | Daniel | 1857-09-25 | Kulm | Adam | Gross | Wilhelmina | Fredrich |  |  | births-185x vol 828-14/92, image 40, reg 65, Chbk p.395 |  |
 | Gross | Martha | 1859-12-19 | Kulm | Adam | Gross | Wilhelmine | Fredrich |  |  | births-186x vol 828-14/107, image 21, reg 8, Chbk p.357 |  |
 | Gross | Gottfried | 1862-02-24 | Kulm | Adam | Gross | Wilhelmine | Fredrich |  |  | births-186x vol 828-14/120, image 28, reg 14, Chbk p.327 |  |
 | Gross | Wilhelmine | 1865-01-18 | Kulm | Adam | Gross | Wilhelmine | Fredrich | Gottfried Leischner; Justina Roloff; Justina Leischner |  | births-misc film 1768035 p.383 |  |
 | Gross | Mathilde | 1876-10-03 | Kulm | August | Gross | Justine | Breitkreuz |  |  | births-187x vol 828-14/213, image 29, reg 63, Chbk p.303 |  |
 | Gross | Otto | 1878-03-17 | Kulm | August | Gross | Christine | Breitkreuz |  |  | births-187x vol 828-14/224, image 34, reg 20, Chbk p.334 |  |
+| Gross | Carl | 1848-10-20 | Kulm | Carl | Gross | Carolina | Bock |  |  | births-184x vol 828-14/54, image 22, reg 37, Chbk p.231 |  |
+| Gross | Carolina | 1850-11-27 | Kulm | Carl | Gross | Carolina | Bock |  |  | births-185x vol 828-14/59, image 17, reg 50, Chbk p.231 |  |
+| Gross | Gottlieb | 1853-09-04 | Kulm | Carl | Gross | Carolina | Bock |  |  | births-185x vol 828-14/78, images 21–22, reg 31, Chbk p.262 |  |
+| Gross | Louise | 1850-03-20 | Kulm | Christian | Gross | Carolina | Schulz |  |  | births-185x vol 828-14/59, image 16, reg 19, Chbk p.230 |  |
+| Gross | Daniel | 1853-05-20 | Kulm | Christian | Gross | Carolina | Schulz |  |  | births-185x vol 828-14/78, image 20, reg 18, Chbk p.261 |  |
+| Gross | Johann | 1856-06-07 | Kulm | Christian | Gross | Karolina | Schulz |  |  | births-185x vol 828-14/87, image 39, reg 31, Chbk p.319 |  |
+| Gross | Christian | 1858-12-12 | Kulm | Christian | Gross | Karolina | Schulz |  |  | births-185x vol 828-14/98, image 24, reg 76, Chbk p.78 |  |
 | Gross | Caroline | 1861-03-10 | Kulm | Christian | Gross | Karoline | Gross |  |  | births-186x vol 828-14/118, image 34, reg 17, Chbk p.35 |  |
 | Gross | Gottlieb | 1863-08-15 | Kulm | Christian | Gross | Karolina | Schulz |  |  | births-186x vol 828-14/131, image 30, reg 48, Chbk p.356 |  |
 | Gross | Martin | 1867-07-29 | Kulm | Christian | Gross | Karolina | Schulz |  |  | births-186x vol 828-14/154, image 28, reg 47, Chbk p.382 |  |
@@ -644,7 +853,13 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Gross | Justina | 1842-08-01 | Kulm | Johann | Gross | Friederika | Schulz | ? Selcha; Gottlieb Schulz; Christina Schulz |  | births-1824-1843 film 1766535-2 p.275; births-misc film 1766535-2 p.275 |  |
 | Gross | Martin | 1844-08-23 | Kulm | Johann | Gross | Friederika | Schulz | Friedrich Selcho; Gottlieb Schulz; Wilhelmina Leischner |  | births-misc film 1766537-5 p.96 |  |
 | Gross | Daniel | 1844-08-25 | Kulm | Johann | Gross | Wilhelmina | Zahn | Jakob Friedrich Eckert; Martin Schwab; Karolina Gross |  | births-misc film 1766537-5 p.96 |  |
+| Gross | Johann | 1846-02-26 | Kulm | Johann | Gross | Wilhelmina | Zahn |  |  | births-184x vol 828-14/48, image 11, reg 15, Chbk p.27 |  |
+| Gross | Carolina | 1848-09-10 | Kulm | Johann | Gross | Friederika | Schulz |  | recorded as Schultz | births-184x vol 828-14/54, image 21, reg 31, Chbk p.230 |  |
 | Gross | Louise | 1849-04-22 | Kulm | Johann | Gross | Wilhelmine | Zahn | Gottlieb Schulz; Caroline Gross; Wilhelmine Moewes |  | births-misc film 1766537-5 p.110 |  |
+| Gross | August | 1852-03-02 | Kulm | Johann | Gross | Wilhelmina | Zahn |  |  | births-185x vol 828-14/71, image 18, reg 15, Chbk p.256 |  |
+| Gross | Johann | 1854-07-30 | Kulm | Johann | Gross | Friederika | Schulz |  |  | births-185x vol 828-14/79, image 38, reg 45, Chbk p.544 |  |
+| Gross | Wilhelmina | 1855-03-16 | Kulm | Johann | Gross | Wilhelmina | Zahn |  |  | births-185x vol 828-14/84, image 29, reg 17, Chbk p.579 |  |
+| Gross | Regina | 1858-07-19 | Kulm | Johann | Gross | Wilhelmina | Zahn |  |  | births-185x vol 828-14/96, image 23, reg 45, Chbk p.305 |  |
 | Gross | Johann | 1867-09-04 | Kulm | Johann | Gross | Christine | Gaeckle |  |  | births-186x vol 828-14/154, image 29;30, reg 57, Chbk p.383 |  |
 | Gross | Daniel | 1869-10-10 | Kulm | Johann | Gross | Christine | Gaeckle |  |  | births-186x vol 828-14/169, image 27, reg 61, Chbk p.361 |  |
 | Gross | son | 1874-10-18 | Kulm | Johann | Gross | Karoline | Radke |  | stillborn | births-187x vol 828-14/199, image 27, reg 66, Chbk p.264 |  |
@@ -658,8 +873,11 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Gross | Wilhelmine | 1831-01-08 | Kulm | Karl | Gross | Maria | Leischner | Karl Sido; Samuel Struemske; Wilhelmine Sperling |  | births-1824-1843 film 1766535-2 p.91; births-misc film 1766535 p.91 |  |
 | Gross | Martin | 1833-05-13 | Kulm | Karl | Gross | Maria | Leischner | Carl Sidon; Gottfried Sperling; Charlotte Leischner |  | births-1824-1843 film 1766535-2 p.245 |  |
 | Gross | Louise | 1836-07-31 | Kulm | Karl | Gross | Maria | Leischner | Martin Boettger; Jakob Hoenke; Beate Marks |  | births-1824-1843 film 1766535-2 p.254 |  |
-| Gross | Anna Rosina | 1840-01-06 | Kulm | Karl | Gross | Anna Maria | Leischner | Martin Boettcher; Rosina ?; Anna Steuke |  | births-1824-1843 film 1766535-2 p.268 |  |
+| Gross | Anna Rosina | 1840-01-06 | Kulm | Karl | Gross | Anna Maria | Leischner | Martin Boettcher; Rosina ?; Anna Steuke |  | births-1824-1843 film 1766535-2 p.268; births-184x vol 828-14/25, image 11, reg 2, Chbk p.62 |  |
 | Gross | Martin | 1844-04-25 | Kulm | Karl | Gross | Karolina | Bock | Martin Mewes; Wilhelmina Gross; Wilhelmina Knopp |  | births-misc film 1766537-5 p.95 |  |
+| Gross | Samuel | 1846-07-05 | Kulm | Karl | Gross | Karolina | Bock |  |  | births-184x vol 828-14/48, image 11, reg 26, Chbk p.27 |  |
+| Gross | August | 1856-09-24 | Kulm | Karl | Gross | Louise | Schulz |  |  | births-185x vol 828-14/87, image 41, reg 54, Chbk p.321 |  |
+| Gross | Johann | 1859-09-05 | Kulm | Karl | Gross | Louise | Schulz |  |  | births-185x vol 828-14/98, image 29, reg 66, Chbk p.83 |  |
 | Gross | Christian | 1861-08-25 | Kulm | Karl | Gross | Louise | Schulz |  |  | births-186x vol 828-14/118, image 37, reg 53, Chbk p.38 |  |
 | Gross | Wilhelmine | 1863-10-24 | Kulm | Karl | Gross | Louise | Schulz |  |  | births-186x vol 828-14/131, image 31, reg 64, Chbk p.357 |  |
 | Gross | Lydia | 1867-01-29 | Kulm | Karl | Gross | Louise | Schulz |  |  | births-186x vol 828-14/154, image 26, reg 8, Chbk p.380 |  |
@@ -674,15 +892,24 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Gross | Susanne | 1833-08-17 | Kulm | Martin | Gross | Rosine | Leischner | Carl Gross; Rosine Kison geb. Grams; Maria Selcho |  | births-1824-1843 film 1766535-2 p.246 |  |
 | Gross | Juliane | 1836-12-13 | Kulm | Martin | Gross | Rosine | Leischner | Martin Steuk; Beata Marx; Rosine Lobe |  | births-1824-1843 film 1766535-2 p.256 |  |
 | Gross | Beata | 1839-02-05 | Kulm | Martin | Gross | Anna Rosine | Leischner | Christian Sauer; Gottfried Marks; Wilhelmine Leischner |  | births-1824-1843 film 1766535-2 p.264 |  |
+| Gross | Wilhelmina | 1853-10-08 | Kulm | Martin | Gross | Carolina | Kison |  |  | births-185x vol 828-14/78, image 23, reg 43, Chbk p.263 |  |
+| Gross | Daniel | 1855-08-23 | Kulm | Martin | Gross | Karolina | Kison |  |  | births-185x vol 828-14/84, image 32, reg 44, Chbk p.582 |  |
+| Gross | August | 1857-04-15 | Kulm | Martin | Gross | Karolina | Kison |  |  | births-185x vol 828-14/92, image 38, reg 32, Chbk p.393 |  |
+| Gross | Regina | 1859-06-02 | Kulm | Martin | Gross | Karolina | Kison |  |  | births-185x vol 828-14/98, image 28, reg 49, Chbk p.82 |  |
 | Gross | Caroline | 1861-07-20 | Kulm | Martin | Gross | Karoline | Kison |  |  | births-186x vol 828-14/118, image 36, reg 47, Chbk p.37 |  |
 | Gross | Otto | 1874-10-14 | Kulm | Martin | Gross | Wilhelmine | Tiede |  |  | births-187x vol 828-14/199, image 27, reg 64, Chbk p.264 |  |
 | Gross | Gustav | 1876-08-22 | Kulm | Martin | Gross | Wilhelmine | Tiede |  |  | births-187x vol 828-14/213, image 28, reg 50, Chbk p.302 |  |
 | Guenter | Gottlieb | 1825-12-28 | Kulm | Johann | Guenter | Rosine | Strohschein | Gottfried Ruge; Eva Schustak |  | births-1824-1843 film 1766535-2 p.21; births-misc film 1766535 p.21 |  |
 | Guenter | Anna Christine | 1826-08-26 | Kulm | Johann | Guenter | Anna Rosine | Strohschein | Ludwig Lemke; Andreas Guenter; Rosine Hensel |  | births-1824-1843 film 1766535-2 p.31; births-misc film 1766535 p.31 |  |
 | Guenter | Karl Ludwig | 1827-09-27 | Kulm | Johann | Guenter | Anna Rosina | Strohschein | Karl Ludwig Lemke; Friedrich Guenther; Christine Guenther |  | births-1824-1843 film 1766535-2 p.42; births-misc film 1766535 p.42 |  |
+| Guenther | Carolina | 1850-02-25 | Kulm | Gottlieb | Guenther | Friederika | Jesske |  | recorded as Guenter | births-185x vol 828-14/59, image 16, reg 14, Chbk p.230 |  |
+| Guenther | Wilhelm | 1852-07-28 | Kulm | Gottlieb | Guenther | Friederika | Jesske |  |  | births-185x vol 828-14/71, image 19, reg 37, Chbk p.257 |  |
+| Guenther | Louise | 1855-04-16 | Kulm | Gottlieb | Guenther | Friederika | Jesske |  |  | births-185x vol 828-14/84, image 30, reg 22, Chbk p.580 |  |
 | Guenther | Johann | 1860-09-14 | Kulm | Gottlieb | Guenther | Friederike | Jeske |  | recorded as Jesske | births-186x vol 828-14/107, image 24, reg 67, Chbk p.360 |  |
 | Guenther | Rosina | 1832-02-01 | Kulm | Johann | Guenther | Rosine | Strohschein | Michael Dalmann; Christian Lemke; Susanne Heiz? |  | births-1824-1843 film 1766535-2 p.102; births-misc film 1766535 p.102 |  |
 | Guenther | Martin | 1834-01-31 | Kulm | Johann | Guenther | Rosine | Strohscherer | Martin Schelsky; Karl Berkholz; Christine Struempsky |  | births-1824-1843 film 1766535-2 p.246 |  |
+| Guse | Wilhelmina | 1857-11-13 | Kulm | Christian | Guse | Louise | Schimke |  |  | births-185x vol 828-14/96, image 20, reg 77, Chbk p.302 |  |
+| Guse | Justina | 1858-11-21 | Kulm | Christian | Guse | Louise | Schimke |  |  | births-185x vol 828-14/98, image 24, reg 65, Chbk p.78 |  |
 | Guse | Daniel | 1860-08-07 | Kulm | Christian | Guse | Louise | Schimke |  |  | births-186x vol 828-14/107, image 23, reg 52, Chbk p.359 |  |
 | Guse | Sophie | 1867-11-01 | Kulm | Daniel | Guse | Rosina | Hinz |  |  | births-186x vol 828-14/154, image 31, reg 77, Chbk p.384 |  |
 | Guse | Louise | 1869-12-03 | Kulm | Daniel | Guse | Rosine | Hinz |  |  | births-187x vol 828-14/170, image 20, reg 74, Chbk p.372 |  |
@@ -713,9 +940,16 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Guse | Nathanael | 1875-09-07 | Kulm | Gottlieb | Guse | Wilhelmine | Haase |  |  | births-187x vol 828-14/202 pt. 1, image 25, reg 52, Chbk p.307 |  |
 | Guse | Justine | 1876-10-18 | Kulm | Gottlieb | Guse | Elisabeth | Dietrich |  |  | births-187x vol 828-14/213, image 29, reg 70, Chbk p.303 |  |
 | Guse | Daniel | 1878-12-10 | Kulm | Gottlieb | Guse | Elisabeth | Dietrich |  |  | births-187x vol 828-14/231, image 28, reg 80, Chbk p.437 |  |
+| Guse | Imanuel | 1845-01-05 | Kulm | Imanuel | Guse | Eva | Wudel |  | twin | births-184x vol 828-14/44, image 9, reg 6, Chbk p.48 |  |
+| Guse | Daniel | 1845-01-05 | Kulm | Imanuel | Guse | Eva | Wudel |  | twin | births-184x vol 828-14/44, image 9, reg 7, Chbk p.48 |  |
+| Guse | Gottlieb | 1847-07-23 | Kulm | Imanuel | Guse | Eva | Wudel |  |  | births-184x vol 828-14/50, image 9, reg 26, Chbk p.195 |  |
 | Guse | Justina | 1838-12-14 | Kulm | Immanuel | Guse | Eva | Wudel | Rosina Zahn; Ludwig Doberstein; Martin Kauz |  | births-1824-1843 film 1766535-2 p.263 |  |
-| Guse | Wilhelmine | 1840-01-20 | Kulm | Immanuel | Guse | Eva | Wudel | Ludwig Guse; Christian Glass; Dorothea Guse |  | births-1824-1843 film 1766535-2 p.268 |  |
+| Guse | Wilhelmine | 1840-01-20 | Kulm | Immanuel | Guse | Eva | Wudel | Ludwig Guse; Christian Glass; Dorothea Guse |  | births-1824-1843 film 1766535-2 p.268; births-184x vol 828-14/25, image 11, reg 4, Chbk p.62 | births-184x: given name = Wilhelmina |
 | Guse | Martin | 1842-06-03 | Kulm | Immanuel | Guse | Rosina | Wudel | Johann Wudel; Martin Doering; Carolina Harse |  | births-1824-1843 film 1766535-2 p.275; births-misc film 1766535-2 p.275 |  |
+| Guse | Carolina | 1850-02-10 | Kulm | Immanuel | Guse | Eva | Wudel |  |  | births-185x vol 828-14/59, image 16, reg 11, Chbk p.230 |  |
+| Guse | Johann | 1852-12-30 | Kulm | Immanuel | Guse | Eva | Wudel |  |  | births-185x vol 828-14/78, image 19, reg 75, Chbk p.260 |  |
+| Guse | Jacob | 1855-07-24 | Kulm | Immanuel | Guse | Eva | Wudel |  |  | births-185x vol 828-14/84, image 31, reg 39, Chbk p.581 |  |
+| Guse | Ludwig | 1858-01-10 | Kulm | Immanuel | Guse | Eva | Wudel |  |  | births-185x vol 828-14/96, image 20, reg 3, Chbk p.302 |  |
 | Guse | Louise | 1860-03-28 | Kulm | Immanuel | Guse | Eva | Wudel |  |  | births-186x vol 828-14/107, image 22, reg 29, Chbk p.358 |  |
 | Guse | Immanuel | 1862-07-11 | Kulm | Immanuel | Guse | Eva | Wudel |  |  | births-186x vol 828-14/120, image 30, reg 37, Chbk p.329 |  |
 | Guse | David | 1877-05-04 | Kulm | Jakob | Guse | Wilhelmine | Hund |  | illegitimate | births-187x vol 828-14/219, image 24, reg 22, Chbk p.286 |  |
@@ -739,13 +973,14 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Guse | David | 1879-11-14 | Kulm | Martin | Guse | Karoline | Hinz |  |  | births-187x vol 828-14/231, image 32, reg 53, Chbk p.441 |  |
 | Guse | Mathilde | 1882-02-13 | Kulm | Martin | Guse | Karolina | Hinz |  |  | births-188x vol 828-14/251, image 39, reg 16, Chbk p.461 |  |
 | Gust | Andreas | 1838-11-29 | Kulm | Adam | Gust | Anna Elisabeth | Klim | Jakob Henke; Johann Gross; Maria Selchau |  | births-1824-1843 film 1766535-2 p.263 |  |
-| Gust | Wilhelmine | 1840-02-02 | Kulm | Adam | Gust | Elisabeth | Kliem | Karolina Mueller; Christoph ?; Maria Kliem |  | births-1824-1843 film 1766535-2 p.268 |  |
-| Gust | Karolina | 1841-06-11 | Kulm | Adam | Gust | Elisabeth | Kliem | Jakob Hintz; Karl Tiede; Louisa Tiede |  | births-1824-1843 film 1766535-2 p.272 |  |
+| Gust | Wilhelmine | 1840-02-02 | Kulm | Adam | Gust | Elisabeth | Kliem | Karolina Mueller; Christoph ?; Maria Kliem |  | births-1824-1843 film 1766535-2 p.268; births-184x vol 828-14/25, image 11, reg 7, Chbk p.62 | births-184x: given name = Wilhelmina / mother given = Elisabetha |
+| Gust | Karolina | 1841-06-11 | Kulm | Adam | Gust | Elisabeth | Kliem | Jakob Hintz; Karl Tiede; Louisa Tiede |  | births-1824-1843 film 1766535-2 p.272; births-184x vol 828-14/30, image 13, reg 30, Chbk p.138 | births-184x: given name = Carolina / mother given = Elisabetha |
+| Gust | Justina | 1847-04-01 | Kulm | Adam | Gust | Elisabeth | Kliem |  |  | births-184x vol 828-14/50, image 8, reg 14, Chbk p.194 |  |
 | Gust | Daniel | 1849-10-11 | Kulm | Adam | Gust | Elisabeth | Kliem | Carl Isaak; Rosina Leischner; Louise Gross |  | births-misc film 1766537-5 p.112 |  |
 | Gust | Johann | 1871-09-17 | Kulm | Karl | Gust | Eleonore | Wegner |  |  | births-187x vol 828-14/175, image 23, reg 49, Chbk p.392 |  |
 | Gust | Magdalene | 1874-11-05 | Kulm | Karl | Gust | Eleonore | Wegner |  |  | births-187x vol 828-14/199, image 27, reg 68, Chbk p.264 |  |
 | Haas | Karl | 1834-09-08 | Kulm | Christian | Haas | Friederike | Tetz | Johann Tetz; Gottfried Lange & wife Friederike |  | births-1824-1843 film 1766535-2 p.248 |  |
-| Haas | Augustine | 1841-11-15 | Kulm | Johann | Haas | Karoline | Kroll | Martin Doering; Caroline Haas; Johann Wudel |  | births-1824-1843 film 1766535-2 p.273 |  |
+| Haas | Augustine | 1841-11-15 | Kulm | Johann | Haas | Karoline | Kroll | Martin Doering; Caroline Haas; Johann Wudel | births-184x: recorded as Haas & Grole | births-1824-1843 film 1766535-2 p.273; births-184x vol 828-14/30, image 13, reg 47, Chbk p.138 | births-184x: surname = Haase / given name = Augustina |
 | Haase | Karoline | 1837-04-29 | Kulm | Christian | Haase | Friederike | Lange | August Haase; Caroline Haase |  | births-1824-1843 film 1766535-2 p.257 |  |
 | Haase | Friederika | 1839-11-14 | Kulm | Christian | Haase | Friederike | ? | Johann Haase; Ludwig Haase; Karolina Haase |  | births-1824-1843 film 1766535-2 p.266 |  |
 | Haase | Christoph | 1842-07-11 | Kulm | Christian | Haase | Friederika | Tiedser | Ludwig Haase; Johann Wudel; Caroline Haase |  | births-1824-1843 film 1766535-2 p.275; births-misc film 1766535-2 p.275 |  |
@@ -772,6 +1007,7 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Haase | Friedrich | 1836-08-29 | Kulm | Johann | Haase | Karoline | Kroll | Gottlieb Guse; Martin Kautz; Eva Wudel |  | births-1824-1843 film 1766535-2 p.255 |  |
 | Haase | Johann | 1839-03-17 | Kulm | Johann | Haase | Karoline | Kroll | Ludwig Haase; Johann Knopp; Wilhelmine Knopp |  | births-1824-1843 film 1766535-2 p.264 |  |
 | Haase | Martin | 1844-11-03 | Kulm | Johann | Haase | Karolina | Kroll | Christian Banko; Friedrich Doehring; Eva Doehring |  | births-misc film 1766537-5 p.96 |  |
+| Haase | Christian | 1846-12-26 | Kulm | Johann | Haase | Karoline | Kroll |  |  | births-184x vol 828-14/50, image 8, reg 57, Chbk p.194 |  |
 | Haase | Daniel | 1871-08-13 | Kulm | Johann | Haase | Margaretha | Enssminger |  |  | births-187x vol 828-14/175, image 22, reg 41, Chbk p.391 |  |
 | Haase | Marie | 1877-02-06 | Kulm | Johann | Haase | Margaretha | Enssminger |  | recorded as Ensswinger | births-187x vol 828-14/219, image 24, reg 10, Chbk p.286 |  |
 | Haase | Johann | 1882-07-21 | Kulm | Johann | Haase | Margaretha | Ensminger |  | recorded as Enssminger | births-188x vol 828-14/251, image 42, reg 50, Chbk p.464 |  |
@@ -782,11 +1018,17 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Haase | Katharina | 1833-09-26 | Kulm | Ludwig | Haase | Anna Maria | Seiler | Christine Seiler; Jakob Doelker; Anna Maria Nittel |  | births-1824-1843 film 1766535-2 p.246 |  |
 | Haase | Wilhelm | 1836-01-28 | Kulm | Ludwig | Haase | Karoline | Wudel | Ludwig Dobberstein; Michael Knopp; Karoline Hansch |  | births-1824-1843 film 1766535-2 p.253 |  |
 | Haase | Johann | 1837-12-11 | Kulm | Ludwig | Haase | Karoline | Wudel | Johann Kroll; Christian Banko; Caroline Haase |  | births-1824-1843 film 1766535-2 p.260 |  |
-| Haase | Ludwig | 1843-11-23 | Kulm | Ludwig | Haase | Karolina | Wudel | Johann Puepke; Johann Wudel; Eva Guse |  | births-1824-1843 film 1766535-2 p.280 |  |
+| Haase | Ludwig | 1843-11-23 | Kulm | Ludwig | Haase | Karolina | Wudel | Johann Puepke; Johann Wudel; Eva Guse |  | births-1824-1843 film 1766535-2 p.280; births-184x vol 828-14/38, image 12, reg 36, Chbk p.12 | births-184x: mother given = Karoline |
+| Haase | Daniel | 1846-02-28 | Kulm | Ludwig | Haase | Karoline | Wudel |  |  | births-184x vol 828-14/48, image 11, reg 16, Chbk p.27 |  |
+| Haase | Justina | 1848-02-24 | Kulm | Ludwig | Haase | Karolina | Wudel |  |  | births-184x vol 828-14/54, image 20, reg 8, Chbk p.229 |  |
+| Haase | Wilhelmina | 1850-09-02 | Kulm | Ludwig | Haase | Carolina | Wudel |  |  | births-185x vol 828-14/59, image 16, reg 32, Chbk p.230 |  |
+| Haase | Christoph | 1853-06-18 | Kulm | Ludwig | Haase | Carolina | Wudel |  |  | births-185x vol 828-14/78, image 20, reg 21, Chbk p.261 |  |
+| Haase | Friedrich | 1855-05-21 | Kulm | Ludwig | Haase | Karolina | Wudel |  |  | births-185x vol 828-14/84, image 30, reg 30, Chbk p.580 |  |
 | Haase | Karl | 1833-03-19 | Kulm | Wilhelm | Haase | Karoline | Kloest | Wilhelm Mueller; Johann Schulz; Caroline Schelske |  | births-1824-1843 film 1766535-2 p.245 |  |
 | Haase | Louise | 1835-10-30 | Kulm | Wilhelm | Haase | Karoline | Kloest | Johann Kuhn; Friederike Mueller; Eva Wudel |  | births-1824-1843 film 1766535-2 p.252 |  |
 | Haase | Anna Maria | 1838-01-23 | Kulm | Wilhelm | Haase | Karoline | Kloest | Daniel Zeitner; Caroline Radach; Marianna Kuhn |  | births-1824-1843 film 1766535-2 p.261 |  |
-| Haase | Maria | 1840-02-02 | Kulm | Wilhelm | Haase | Karoline | Kloest | Gottlieb Graumann; Friederike ?; Daniel Zeitner |  | births-1824-1843 film 1766535-2 p.268 |  |
+| Haase | Maria | 1840-02-02 | Kulm | Wilhelm | Haase | Karoline | Kloest | Gottlieb Graumann; Friederike ?; Daniel Zeitner | births-184x: recorded as Kloesst | births-1824-1843 film 1766535-2 p.268; births-184x vol 828-14/25, image 11, reg 6, Chbk p.62 | births-184x: surname = Hase / mother maiden = Kleist / mother given = Karolina |
+| Haase | Daniel | 1858-09-27 | Kulm | Wilhelm | Haase | Justina | Priess |  |  | births-185x vol 828-14/96, image 24, reg 57, Chbk p.306 |  |
 | Haase | Johann | 1860-10-04 | Kulm | Wilhelm | Haase | Louise | Priess |  |  | births-186x vol 828-14/107, image 24, reg 69, Chbk p.360 |  |
 | Haase | Friedrich | 1862-12-02 | Kulm | Wilhelm | Haase | Justine | Priess |  |  | births-186x vol 828-14/131, image 27, reg 70, Chbk p.353 |  |
 | Haass | Wilhelm | 1842-05-10 | Kulm | Gottlieb | Haass | Louisa | Pelz | Johann Leischner; Friedrich Koth; Carlotte Leischner |  | births-1824-1843 film 1766535-2 p.274; births-misc film 1766535-2 p.274 | births-misc: sponsors = Johann Leischner; Friedrich ?; Carlotte Leischner |
@@ -795,6 +1037,7 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Hartmann | Salome | 1882-01-31 | Kulm | Daniel | Hartmann | Christina | Kuhn |  |  | births-188x vol 828-14/251, image 38, reg 13, Chbk p.460 |  |
 | Hartmann | Justine | 1884-03-22 | Kulm | Daniel | Hartmann | Christina | Kuhn |  |  | births-188x vol 828-14/261, image 39, reg 21, Chbk p.471 |  |
 | Hartmann | Daniel | 1844-10-29 | Kulm | Gottfried | Hartmann | Christina | Grams | Wilhelm Hartmann; Christian Loobe; Karolina Hartmann |  | births-misc film 1766537-5 p.96 |  |
+| Hartmann | Wilhelmina | 1846-02-05 | Kulm | Gottfried | Hartmann | Wilhelmina | Krank? |  |  | births-184x vol 828-14/48, image 11, reg 13, Chbk p.27 |  |
 | Hartmann | Katharine | 1881-11-28 | Kulm | Gottfried | Hartmann | Rosine | Loch |  |  | births-188x vol 828-14/243, image 30, reg 64, Chbk p.419 |  |
 | Hartmann | Karoline | 1825-06-03 | Kulm | Johann | Hartmann | Dorothea | Wittchen | Johann Mittcher; Gottfried Hirschmann?; Anna Sophie Fanselau | names appears to read Mittchen | births-1824-1843 film 1766535-2 p.20; births-misc film 1766535 p.20 |  |
 | Hartmann | Christine | 1828-07-03 | Kulm | Johann | Hartmann | Rosine Dorothea | Witchen | Adam Fanselau; Johann Friedrich Witchen; Friederike Birkholz; Karoline Haas |  | births-1824-1843 film 1766535-2 p.53; births-misc film 1766535 p.53 |  |
@@ -807,8 +1050,12 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Hartmann | Wilhelm | 1864-06-23 | Kulm | Johann | Hartmann | Louise | Leischner |  |  | births-186x vol 828-14/135, image 25, reg 35, Chbk p.373 |  |
 | Hartmann | Justine | 1867-02-06 | Kulm | Johann | Hartmann | Louise | Leischner |  |  | births-186x vol 828-14/154, image 26, reg 10, Chbk p.380 |  |
 | Hartmann | Dorothea | 1869-12-06 | Kulm | Johann | Hartmann | Louise | Leischner |  |  | births-187x vol 828-14/170, image 20, reg 76, Chbk p.372 |  |
-| Hartmann | Wilhelm | 1849-12-03 | Kulm | Wilhelm | Hartmann | Louise | Winter | Martin Winter; Karolina Birkholz; Dorothea Hartmann |  | births-misc film 1766537-5 p.113 |  |
-| Hase | Christian | 1840-12-09 | Kulm | Ludwig | Hase | Karoline | Wudel | Ludwig Doberstein; Immanuel Guse; Karolina Hase |  | births-1824-1843 film 1766535-2 p.270 |  |
+| Hartmann | Wilhelm | 1849-12-03 | Kulm | Wilhelm | Hartmann | Louise | Winter | Martin Winter; Karolina Birkholz; Dorothea Hartmann |  | births-misc film 1766537-5 p.113; births-185x vol 828-14/59, image 15, reg 55, Chbk p.229 | births-185x: given name = Wilhelmina / mother given = Louisa |
+| Hartmann | Justina | 1851-09-01 | Kulm | Wilhelm | Hartmann | Louisa | Winter |  |  | births-185x vol 828-14/63, image 4, reg 42, Chbk p.248 |  |
+| Hartmann | Christian | 1853-11-26 | Kulm | Wilhelm | Hartmann | Louisa | Winter |  |  | births-185x vol 828-14/79, image 36, reg 60, Chbk p.542 |  |
+| Hartmann | Carolina | 1854-10-14 | Kulm | Wilhelm | Hartmann | Louisa | Winter |  |  | births-185x vol 828-14/79, image 39, reg 59, Chbk p.545 |  |
+| Hartmann | Louise | 1857-09-24 | Kulm | Wilhelm | Hartmann | Wilhelmina | Hildebrand |  |  | births-185x vol 828-14/92, image 40, reg 64, Chbk p.395 |  |
+| Hase | Christian | 1840-12-09 | Kulm | Ludwig | Hase | Karoline | Wudel | Ludwig Doberstein; Immanuel Guse; Karolina Hase |  | births-1824-1843 film 1766535-2 p.270; births-184x vol 828-14/30, image 11, reg 3, Chbk p.136 | births-184x: surname = Haase |
 | Hass | Lydia | 1869-11-18 | Kulm | August | Hass | Wilhelmine | Raugust |  |  | births-186x vol 828-14/169, image 27, reg 67, Chbk p.361 |  |
 | Hass | Justine | 1871-08-22 | Kulm | August | Hass | Wilhelmine | Raugust |  |  | births-187x vol 828-14/175, image 23, reg 43, Chbk p.392 |  |
 | Hass | Nathanael | 1874-11-16 | Kulm | August | Hass | Wilhelmine | Raugust |  |  | births-187x vol 828-14/199, image 27, reg 74, Chbk p.264 |  |
@@ -820,9 +1067,14 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Hass | Wilhelmine | 1834-01-31 | Kulm | Gottlieb | Hass | Louise | Pelz | Johann Rauther; Johann Schulz; Maria Krueger geb. Flato |  | births-1824-1843 film 1766535-2 p.246 |  |
 | Hass | Gottlieb | 1836-05-12 | Kulm | Gottlieb | Hass | Louise | Pelz | Johann Leischner; Michael Dallmann; Christine Schulz |  | births-1824-1843 film 1766535-2 p.254 |  |
 | Hass | Samuel | 1838-07-23 | Kulm | Gottlieb | Hass | Louise | Pelz | Johann Rauter; Daniel Winter; Karolina Boettiger |  | births-1824-1843 film 1766535-2 p.262 |  |
-| Hass | Justina | 1840-12-05 | Kulm | Gottlieb | Hass | Louise | Pelz | Friedrich Koth; Michael Radke; Karolina Radke |  | births-1824-1843 film 1766535-2 p.270 |  |
+| Hass | Justina | 1840-12-05 | Kulm | Gottlieb | Hass | Louise | Pelz | Friedrich Koth; Michael Radke; Karolina Radke |  | births-1824-1843 film 1766535-2 p.270; births-184x vol 828-14/30, image 11, reg 2, Chbk p.136 |  |
 | Hass | Karolina | 1844-10-07 | Kulm | Gottlieb | Hass | Louisa | Pelz | Johann Leischner; Christina Koth; Christina Radke |  | births-misc film 1766537-5 p.96 |  |
+| Hass | August | 1846-09-28 | Kulm | Gottlieb | Hass | Louise | Pelz |  | recorded as Haas & Belz | births-184x vol 828-14/48, image 12, reg 43, Chbk p.28 |  |
 | Hass | Daniel | 1849-10-15 | Kulm | Gottlieb | Hass | Louise | Pelz | Johann Leischner; Ludwig Fredrich; Louise Hildebrand |  | births-misc film 1766537-5 p.112 |  |
+| Hass | Rosina | 1852-03-15 | Kulm | Gottlieb | Hass | Louise | Pelz |  |  | births-185x vol 828-14/71, image 18, reg 18, Chbk p.256 |  |
+| Hass | Louise | 1855-08-23 | Kulm | Gottlieb | Hass | Louise | Pelz |  |  | births-185x vol 828-14/84, image 32, reg 45, Chbk p.582 |  |
+| Hass | David | 1858-04-23 | Kulm | Gottlieb | Hass | Louise | Pelz |  |  | births-185x vol 828-14/96, image 22, reg 32, Chbk p.304 |  |
+| Hass | Johann | 1859-11-18 | Kulm | Gottlieb | Hass | Louise | Bobermin |  |  | births-185x vol 828-14/98, image 29, reg 80, Chbk p.83 |  |
 | Hass | David | 1861-02-13 | Kulm | Gottlieb | Hass | Louise | Bobermin |  |  | births-186x vol 828-14/118, image 34, reg 9, Chbk p.35 |  |
 | Hass | Lidia | 1863-04-21 | Kulm | Gottlieb | Hass | Louise | Bobermin |  |  | births-186x vol 828-14/131, image 29, reg 28, Chbk p.355 |  |
 | Hass | Sophie | 1868-01-03 | Kulm | Gottlieb | Hass | Louise | Bobermin |  |  | births-186x vol 828-14/155, image 25, reg 2, Chbk p.334 |  |
@@ -831,6 +1083,10 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Hass | Christian | 1839-03-26 | Kulm | Johann | Hass | Christine | Pul | Michael Dalmann; Friedrich Koth; Louisa Hass; Karoline Boettcher | Pohl? | births-1824-1843 film 1766535-2 p.264 |  |
 | Hass | Karoline | 1839-03-26 | Kulm | Johann | Hass | Christine | Pul | Michael Dalmann; Friedrich Koth; Louisa Hass; Karoline Boettcher |  | births-1824-1843 film 1766535-2 p.264 |  |
 | Hass | Christina | 1844-11-28 | Kulm | Johann | Hass | Elisabeth | Krueger | Ludwig Fredrich; Martin Hensel; Christina Koth |  | births-misc film 1766537-5 p.97 |  |
+| Hass | Wilhelmina | 1846-09-02 | Kulm | Johann | Hass | Elisabeth | Krueger |  |  | births-184x vol 828-14/48, image 12, reg 34, Chbk p.28 |  |
+| Hass | Friedrich | 1850-04-04 | Kulm | Johann | Hass | Elisabetha | Krueger |  |  | births-185x vol 828-14/59, image 16, reg 23, Chbk p.230 |  |
+| Hass | Carolina | 1851-12-01 | Kulm | Johann | Hass | Elisabetha | Krueger |  |  | births-185x vol 828-14/63, image 5, reg 56, Chbk p.249 |  |
+| Hass | Louise | 1853-09-06 | Kulm | Johann | Hass | Elisabetha | Krueger |  |  | births-185x vol 828-14/78, images 21–22, reg 32, Chbk p.262 |  |
 | Hass | Robert | 1862-09-23 | Kulm | Samuel | Hass | Christine | Selcho |  |  | births-186x vol 828-14/120, image 31, reg 54, Chbk p.330 |  |
 | Hass | Christine | 1868-09-14 | Kulm | Samuel | Hass | Christine | Selcho |  |  | births-186x vol 828-14/155, image 27, reg 45, Chbk p.336 |  |
 | Hass | Reinhold | 1871-02-11 | Kulm | Samuel | Hass | Christina | Selcho |  |  | births-187x vol 828-14/175, image 21, reg 11, Chbk p.390 |  |
@@ -861,6 +1117,9 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Hein | Wilhelmine | 1832-02-03 | Kulm | Johann | Hein | Anna | Priess | Michael Justawitz; Johann Preiss; Justine Kison |  | births-1824-1843 film 1766535-2 p.102; births-misc film 1766535 p.102 |  |
 | Hein | Gottlieb | 1834-08-22 | Kulm | Johann | Hein | Anna | Priess | Christian Roloff; Martin Kison; Henriette Roloff |  | births-1824-1843 film 1766535-2 p.248 |  |
 | Hein | Johannes | 1883-12-11 | Kulm | Michael | Hein | Dorothea | Sept |  |  | births-188x vol 828-14/259, image 31, reg 65, Chbk p.482 |  |
+| Henke | Juliana | 1853-10-27 | Kulm | Christian | Henke | Carolina | Hinz |  |  | births-185x vol 828-14/78, image 23, reg 48, Chbk p.263 |  |
+| Henke | Justina | 1855-12-31 | Kulm | Christian | Henke | Karolina | Hinz |  |  | births-185x vol 828-14/87, image 37, reg 73, Chbk p.317 |  |
+| Henke | Juliana | 1857-12-21 | Kulm | Christian | Henke | Karolina | Hinz |  |  | births-185x vol 828-14/96, image 20, reg 83, Chbk p.302 |  |
 | Henke | Helene | 1871-08-07 | Kulm | Christoph | Henke | Louise | Banko |  |  | births-187x vol 828-14/175, image 22, reg 39, Chbk p.391 |  |
 | Henke | Daniel | 1876-02-12 | Kulm | Christoph | Henke | Louise | Banko |  |  | births-187x vol 828-14/213, image 25, reg 9, Chbk p.299 |  |
 | Henke | Karoline | 1878-01-29 | Kulm | Christoph | Henke | Louise | Banko |  |  | births-187x vol 828-14/224, image 33, reg 9, Chbk p.333 |  |
@@ -873,14 +1132,20 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Henke | Gottfried | 1878-04-14 | Kulm | Daniel | Henke | Katharina | Sawall |  |  | births-187x vol 828-14/224, image 34, reg 23, Chbk p.334 |  |
 | Henke | Johann | 1882-06-30 | Kulm | Daniel | Henke | Katharina | Sawall |  | recorded as Shawal | births-188x vol 828-14/251, image 41, reg 42, Chbk p.463 |  |
 | Henke | Gottlieb | 1884-05-02 | Kulm | Daniel | Henke | Katharina | Sawall |  |  | births-188x vol 828-14/261, image 40, reg 28, Chbk p.472 |  |
+| Henke | Gottlieb | 1850-01-10 | Kulm | Friedrich | Henke | Maria | Banko |  |  | births-185x vol 828-14/59, image 15, reg 3, Chbk p.229 |  |
+| Henke | Louise | 1851-08-12 | Kulm | Friedrich | Henke | Maria | Banko |  |  | births-185x vol 828-14/63, image 4, reg 35, Chbk p.248 |  |
+| Henke | Johann | 1858-01-25 | Kulm | Friedrich | Henke | Karolina | Sawall |  |  | births-185x vol 828-14/96, image 21, reg 8, Chbk p.303 |  |
 | Henke | Wilhelmine | 1859-11-25 | Kulm | Friedrich | Henke | Karoline | Sawall |  |  | births-186x vol 828-14/107, image 21, reg 1, Chbk p.357 |  |
 | Henke | Louise | 1861-08-31 | Kulm | Friedrich | Henke | Karoline | Sawall |  |  | births-186x vol 828-14/118, image 37, reg 56, Chbk p.38 |  |
 | Henke | Magdalene | 1864-01-17 | Kulm | Friedrich | Henke | Karoline | Sawall |  |  | births-186x vol 828-14/135, image 23, reg 3, Chbk p.371 |  |
 | Henke | Magdalene | 1867-07-26 | Kulm | Friedrich | Henke | Justine | Flegel |  |  | births-186x vol 828-14/154, image 28, reg 44, Chbk p.382 |  |
 | Henke | Johann | 1869-08-01 | Kulm | Friedrich | Henke | Justine | Flegel |  |  | births-186x vol 828-14/169, image 25, reg 41, Chbk p.359 |  |
 | Henke | Sophie | 1871-07-31 | Kulm | Friedrich | Henke | Justine | Flegel |  |  | births-187x vol 828-14/175, image 22, reg 36, Chbk p.391 |  |
+| Henke | Justina | 1851-10-15 | Kulm | Jacob | Henke | Elisabetha | Kalmuss |  |  | births-185x vol 828-14/63, image 5, reg 50, Chbk p.249 |  |
 | Henke | Christoph | 1849-02-14 | Kulm | Jakob | Henke | Elisabeth | Kalmus | Christian Stelter; Christian Gross; Wilhelmine Stelter |  | births-misc film 1766537-5 p.109 |  |
 | Henke | Sophie | 1870-07-26 | Kulm | Jakob | Henke | Justine | Hoffmann |  |  | births-187x vol 828-14/170, image 23, reg 44, Chbk p.375 |  |
+| Henke | Carolina | 1851-01-06 | Kulm | Johann | Henke | Wilhelmina | Erdmann |  |  | births-185x vol 828-14/63, image 2, reg 3, Chbk p.246 |  |
+| Henke | Johann | 1852-10-07 | Kulm | Johann | Henke | Wilhelmina | Erdmann |  |  | births-185x vol 828-14/71, image 20, reg 54, Chbk p.258 |  |
 | Henke | Lydia | 1867-08-19 | Kulm | Johann | Henke | Rosine | Roloff |  |  | births-186x vol 828-14/154, image 29;30, reg 52, Chbk p.383 |  |
 | Henke | Wilhelmine | 1869-07-27 | Kulm | Johann | Henke | Rosine | Roloff |  |  | births-186x vol 828-14/169, image 25, reg 38, Chbk p.359 |  |
 | Henke | Louise | 1870-09-17 | Kulm | Johann | Henke | Rosine | Roloff |  |  | births-187x vol 828-14/170, image 24, reg 53, Chbk p.376 |  |
@@ -896,14 +1161,27 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Henneberg | Eva Katharina | 1825-11-03 | Kulm | Christian | Henneberg | Maria | Mazz? | Michael Krieger; Luise Hirschmann |  | births-1824-1843 film 1766535-2 p.20; births-misc film 1766535 p.20 | births-misc: given name = Eva Catharina |
 | Henneberg | Ludwig | 1829-03-12 | Kulm | Christian | Henneberg | Maria | Mohzahn | Michael Krueger; Johann Hartmann; Justine ? |  | births-1824-1843 film 1766535-2 p.64; births-misc film 1766535 p.64 |  |
 | Henneberg | Wilhelmine | 1849-02-20 | Kulm | Ludwig | Henneberg | Justine | Schweitz | Gottlieb Zahn; Dorothea Hartmann; Caroline Schweitz |  | births-misc film 1766537-5 p.109 |  |
+| Henneberg | Michael | 1850-10-04 | Kulm | Ludwig | Henneberg | Justina | Schweitz |  | recorded as Schweiz | births-185x vol 828-14/59, image 17, reg 42, Chbk p.231 |  |
+| Henneberg | Louise | 1852-07-04 | Kulm | Ludwig | Henneberg | Justina | Schweitz |  | recorded as Schweiz | births-185x vol 828-14/71, image 19, reg 35, Chbk p.257 |  |
+| Henneberg | Carolina | 1854-01-20 | Kulm | Ludwig | Henneberg | Justina | Schweitz |  |  | births-185x vol 828-14/79, image 36, reg 10, Chbk p.542 |  |
+| Henneberg | Ludwig | 1856-04-18 | Kulm | Ludwig | Henneberg | Justina | Schweitz |  |  | births-185x vol 828-14/87, image 39, reg 24, Chbk p.319 |  |
+| Henneberg | Justina | 1858-03-24 | Kulm | Ludwig | Henneberg | Justina | Schweitz |  |  | births-185x vol 828-14/96, image 22, reg 25, Chbk p.304 |  |
 | Henneberg | Maria | 1860-09-13 | Kulm | Ludwig | Henneberg | Justine | Schweitz |  |  | births-186x vol 828-14/107, image 24, reg 66, Chbk p.360 |  |
 | Henneberg | Sophie | 1862-10-16 | Kulm | Ludwig | Henneberg | Justine | Schweitz |  |  | births-186x vol 828-14/120, image 31, reg 58, Chbk p.330 |  |
 | Henneberg | Regine | 1864-10-20 | Kulm | Ludwig | Henneberg | Justine | Schweitz |  |  | births-186x vol 828-14/135, image 26, reg 59, Chbk p.374 |  |
 | Henneberg | August | 1867-03-27 | Kulm | Ludwig | Henneberg | Justine | Schweitz |  |  | births-186x vol 828-14/154, image 27, reg 22, Chbk p.381 |  |
 | Henneberg | Gottfried | 1870-03-20 | Kulm | Ludwig | Henneberg | Justine | Schweitz |  |  | births-187x vol 828-14/170, image 21, reg 11, Chbk p.373 |  |
 | Henneberg | Johann | 1877-05-09 | Kulm | Michael | Henneberg | Regine | Gross |  |  | births-187x vol 828-14/219, image 25, reg 23, Chbk p.287 |  |
+| Henneberg | Daniel | 1845-09-22 | Kulm | Wilhelm | Henneberg | Justina | Radke |  |  | births-184x vol 828-14/44, image 10, reg 41, Chbk p.49 |  |
+| Henneberg | Louise | 1848-02-06 | Kulm | Wilhelm | Henneberg | Justina | Radke |  |  | births-184x vol 828-14/54, image 19, reg 4, Chbk p.228 |  |
+| Henneberg | August | 1850-03-06 | Kulm | Wilhelm | Henneberg | Justina | Radke |  |  | births-185x vol 828-14/59, image 16, reg 17, Chbk p.230 |  |
+| Henneberg | Christina | 1852-08-31 | Kulm | Wilhelm | Henneberg | Justina | Radke |  |  | births-185x vol 828-14/71, image 20, reg 49, Chbk p.258 |  |
+| Henneberg | Carolina | 1854-11-16 | Kulm | Wilhelm | Henneberg | Justina | Radke |  |  | births-185x vol 828-14/79, image 39, reg 68, Chbk p.545 |  |
+| Henneberg | Maria | 1856-06-08 | Kulm | Wilhelm | Henneberg | Justina | Radke |  |  | births-185x vol 828-14/87, image 39, reg 32, Chbk p.319 |  |
+| Henneberg | Rosina | 1858-09-20 | Kulm | Wilhelm | Henneberg | Justina | Radke |  |  | births-185x vol 828-14/96, image 24, reg 55, Chbk p.306 |  |
 | Henneberg | Regine | 1861-02-15 | Kulm | Wilhelm | Henneberg | Justine | Radke |  |  | births-186x vol 828-14/118, image 34, reg 10, Chbk p.35 |  |
 | Henneberg | Euphrosine | 1863-07-10 | Kulm | Wilhelm | Henneberg | Justine | Radke |  |  | births-186x vol 828-14/131, image 30, reg 38, Chbk p.356 |  |
+| Hensel | Wilhelmina | 1857-10-16 | Kulm | Christian | Hensel | Justina | Isaak |  |  | births-185x vol 828-14/92, image 40, reg 74, Chbk p.395 |  |
 | Hensel | Marie | 1877-11-06 | Kulm | Daniel | Hensel | Marie | Habelmann |  |  | births-187x vol 828-14/219, image 27, reg 63, Chbk p.289 |  |
 | Hensel | Justine | 1879-11-05 | Kulm | Daniel | Hensel | Marie | Habelmann |  | recorded as Habermann | births-187x vol 828-14/231, image 32, reg 48, Chbk p.441 |  |
 | Hensel | Wilhelmine | 1825-09-11 | Kulm | Martin | Hensel | Susanne | Hass | Karl Sidon; Gottlieb Hass; Charlotte Leischner |  | births-1824-1843 film 1766535-2 p.20; births-misc film 1766535 p.20 |  |
@@ -911,6 +1189,11 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Hensel | Martin | 1830-03-16 | Kulm | Martin | Hensel | Susanna | Hass | Carl Ludwig Lempke; Johann Leischner; Justina Sidan |  | births-misc film 1766535-2 p.79 |  |
 | Hensel | Christine | 1832-06-29 | Kulm | Martin | Hensel | Susanne | Hass | Johann Leischner; Wilhelm Koth; Louise Dalmann |  | births-1824-1843 film 1766535-2 p.102; births-misc film 1766535 p.102 |  |
 | Hensel | Justine | 1835-07-06 | Kulm | Martin | Hensel | Susanne | Hass | Friedrich Koth; Michael Dallmann; Charlotte Leischner | recorded as Haensel | births-1824-1843 film 1766535-2 p.251 |  |
+| Hensel | Daniel | 1850-11-01 | Kulm | Martin | Hensel | Dorothea | Nickel |  |  | births-185x vol 828-14/59, image 17, reg 44, Chbk p.231 |  |
+| Hensel | Wilhelmina | 1852-08-18 | Kulm | Martin | Hensel | Dorothea | Nickel |  | recorded as Nikel | births-185x vol 828-14/71, image 19, reg 42, Chbk p.257 |  |
+| Hensel | Martin | 1854-09-15 | Kulm | Martin | Hensel | Dorothea | Nickel |  |  | births-185x vol 828-14/79, image 39, reg 54, Chbk p.545 |  |
+| Hensel | Justina | 1856-12-26 | Kulm | Martin | Hensel | Dorothea | Nickel |  |  | births-185x vol 828-14/92, image 36, reg 69, Chbk p.391 |  |
+| Hensel | Gottlieb | 1859-08-14 | Kulm | Martin | Hensel | Elisabetha | Nickel |  |  | births-185x vol 828-14/98, image 28, reg 61, Chbk p.82 |  |
 | Hensel | Karoline | 1862-01-17 | Kulm | Martin | Hensel | Dorothea | Nickel |  |  | births-186x vol 828-14/120, image 28, reg 7, Chbk p.327 |  |
 | Hensel | Sophie | 1867-03-14 | Kulm | Martin | Hensel | Dorothea | Nickel |  |  | births-186x vol 828-14/154, image 27, reg 21, Chbk p.381 |  |
 | Hensel | Johann | 1869-07-24 | Kulm | Martin | Hensel | Dorothea | Nickel |  |  | births-186x vol 828-14/169, image 25, reg 36, Chbk p.359 |  |
@@ -923,7 +1206,14 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Hildebrand | David | 1869-07-09 | Kulm | Gottlieb | Hildebrand | Wilhelmine | Hoffmann |  |  | births-186x vol 828-14/169, image 25, reg 34, Chbk p.359 |  |
 | Hildebrand | Daniel | 1875-04-19 | Kulm | Gottlieb | Hildebrand | Wilhelmine | Hoffmann |  |  | births-187x vol 828-14/202 pt. 1, image 24, reg 31, Chbk p.306 |  |
 | Hildebrand | Simon | 1877-10-28 | Kulm | Gottlieb | Hildebrand | Wilhelmine | Hoffmann |  |  | births-187x vol 828-14/219, image 27, reg 60, Chbk p.289 |  |
+| Hildebrand | Louisa | 1846-10-08 | Kulm | Johann | Hildebrand | Louisa | Radke |  |  | births-184x vol 828-14/48, image 12, reg 46, Chbk p.28 |  |
 | Hildebrand | Johann Gottlieb | 1829-11-18 | Kulm | Michael | Hildebrand | Karoline | Hensel | Karl Fischer; Jacob Krueger; Justine Sidon |  | births-1824-1843 film 1766535-2 p.65; births-misc film 1766535 p.65 |  |
+| Hildebrand | Rosina | 1851-12-24 | Kulm | Michael | Hildebrand | Louise | Radke |  |  | births-185x vol 828-14/71, image 18, reg 66, Chbk p.256 |  |
+| Hildebrand | Daniel | 1853-02-16 | Kulm | Michael | Hildebrand | Louise | Radke |  |  | births-185x vol 828-14/78, image 19, reg 5, Chbk p.260 |  |
+| Hildebrand | Gottlieb | 1855-05-16 | Kulm | Michael | Hildebrand | Louise | Marks |  |  | births-185x vol 828-14/84, image 30, reg 28, Chbk p.580 |  |
+| Hildebrand | Martin | 1855-06-28 | Kulm | Michael | Hildebrand | Louise | Radke |  |  | births-185x vol 828-14/84, image 31, reg 35, Chbk p.581 |  |
+| Hildebrand | Christina | 1857-08-17 | Kulm | Michael | Hildebrand | Louise | Radke |  |  | births-185x vol 828-14/92, image 39, reg 50, Chbk p.394 |  |
+| Hildebrand | Daniel | 1858-04-21 | Kulm | Michael | Hildebrand | Louise | Marks |  |  | births-185x vol 828-14/96, image 22, reg 31, Chbk p.304 |  |
 | Hildebrand | Sophia | 1860-08-13 | Kulm | Michael | Hildebrand | Louise | Marks |  |  | births-186x vol 828-14/107, image 23, reg 54, Chbk p.359 |  |
 | Hildebrand | Caroline | 1863-01-10 | Kulm | Michael | Hildebrand | Louise | Marks |  |  | births-186x vol 828-14/131, image 27, reg 4, Chbk p.353 |  |
 | Hildebrand | Louise | 1864-09-19 | Kulm | Michael | Hildebrand | Louise | Marks |  |  | births-186x vol 828-14/135, image 26, reg 50, Chbk p.374 |  |
@@ -931,6 +1221,8 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Hildebrandt | Juliane | 1849-03-06 | Kulm | Michael | Hildebrandt | Louise | Radke | Gottfried Marks; Wilhelm Flegel; Christian Hoffmann |  | births-misc film 1766537-5 p.109 |  |
 | Hille | Salome | 1881-07-16 | Kulm | Adam | Hille | Karoline | Stelter |  |  | births-188x vol 828-14/243, image 28, reg 41, Chbk p.417 |  |
 | Hille | Gottfried | 1884-12-26 | Kulm | Adam | Hille | Karoline | Stelter |  |  | births-188x vol 828-14/261, image 45, reg 88, Chbk p.477 |  |
+| Hille | Daniel | 1851-10-26 | Kulm | Carl | Hille | Wilhelmina | Flath |  |  | births-185x vol 828-14/63, image 5, reg 51, Chbk p.249 |  |
+| Hille | Maria | 1853-04-09 | Kulm | Carl | Hille | Wilhelmina | Flath |  |  | births-185x vol 828-14/78, image 20, reg 12, Chbk p.261 |  |
 | Hille | Johann | 1870-07-16 | Kulm | Daniel | Hille | Karoline | Thum |  |  | births-187x vol 828-14/170, image 23, reg 40, Chbk p.375 |  |
 | Hille | dau | 1873-12-06 | Kulm | Daniel | Hille | Karoline | Thum |  | stillborn | births-187x vol 828-14/199, image 22, reg 65, Chbk p.259 |  |
 | Hille | Salome | 1874-11-06 | Kulm | Daniel | Hille | Karoline | Thum |  |  | births-187x vol 828-14/199, image 27, reg 69, Chbk p.264 |  |
@@ -940,23 +1232,43 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Hille | Karoline Friederike | 1830-09-09 | Kulm | Gottlieb | Hille | Karoline | Busse | Matthaeus Kalmust; Michael Justawitz; Friederike Bom? |  | births-1824-1843 film 1766535-2 p.85; births-misc film 1766535 p.85 |  |
 | Hille | Adam | 1835-05-22 | Kulm | Gottlieb | Hille | Karoline | Busse | Gottfried Wittke; Michael Justawitz & wife Maria |  | births-1824-1843 film 1766535-2 p.251 |  |
 | Hille | dau | 1835-05-22 | Kulm | Gottlieb | Hille | Karoline | Busse |  |  | births-1824-1843 film 1766535-2 p.251 |  |
+| Hille | Daniel | 1846-06-26 | Kulm | Gottlieb | Hille | Wilhelmina | Leischner |  |  | births-184x vol 828-14/48, image 11, reg 25, Chbk p.27 |  |
+| Hille | Johann | 1848-07-16 | Kulm | Gottlieb | Hille | Wilhelmina | Leischner |  |  | births-184x vol 828-14/54, image 21, reg 24, Chbk p.230 |  |
+| Hille | Johann | 1850-06-20 | Kulm | Gottlieb | Hille | Wilhelmina | Leischner |  |  | births-185x vol 828-14/59, image 16, reg 25, Chbk p.230 |  |
+| Hille | Gottlieb | 1852-02-22 | Kulm | Gottlieb | Hille | Wilhelmina | Leischner |  |  | births-185x vol 828-14/71, image 18, reg 12, Chbk p.256 |  |
+| Hille | Martin | 1854-05-08 | Kulm | Gottlieb | Hille | Wilhelmina | Leischner |  |  | births-185x vol 828-14/79, image 37, reg 27, Chbk p.543 |  |
+| Hille | Louise | 1856-08-10 | Kulm | Gottlieb | Hille | Wilhelmina | Leischner |  |  | births-185x vol 828-14/87, image 40, reg 49, Chbk p.320 |  |
+| Hille | Johann | 1858-01-24 | Kulm | Gottlieb | Hille | Louise | Leischner |  |  | births-185x vol 828-14/96, image 21, reg 7, Chbk p.303 |  |
+| Hille | Gottlieb | 1858-12-10 | Kulm | Gottlieb | Hille | Wilhelmina | Leischner |  |  | births-185x vol 828-14/98, image 24, reg 75, Chbk p.78 |  |
 | Hille | David | 1861-05-31 | Kulm | Gottlieb | Hille | Wilhelmine | Leischner |  |  | births-186x vol 828-14/118, image 36, reg 39, Chbk p.37 |  |
 | Hille | Gottfried | 1863-01-18 | Kulm | Gottlieb | Hille | Wilhelmine | Leischner |  |  | births-186x vol 828-14/131, image 28, reg 8, Chbk p.354 |  |
 | Hille | Simon | 1868-03-29 | Kulm | Gottlieb | Hille | Wilhelmine | Leischner |  |  | births-186x vol 828-14/155, image 26, reg 16, Chbk p.335 |  |
+| Hille | Justina | 1852-06-24 | Kulm | Johann | Hille | Carolina | Graumann |  |  | births-185x vol 828-14/71, image 19, reg 30, Chbk p.257 |  |
+| Hille | Carolina | 1854-10-23 | Kulm | Johann | Hille | Carolina | Graumann |  |  | births-185x vol 828-14/79, image 39, reg 61, Chbk p.545 |  |
+| Hille | Louise | 1856-11-14 | Kulm | Johann | Hille | Karolina | Graumann |  |  | births-185x vol 828-14/87, image 41, reg 64, Chbk p.321 |  |
+| Hille | Wilhelmina | 1858-10-02 | Kulm | Johann | Hille | Karolina | Graumann |  |  | births-185x vol 828-14/96, image 24, reg 58, Chbk p.306 |  |
 | Hille | Louise | 1882-02-15 | Kulm | Johann | Hille | Maria | Roloff |  |  | births-188x vol 828-14/251, image 39, reg 19, Chbk p.461 |  |
 | Hille | Daniel | 1883-05-14 | Kulm | Johann | Hille | Maria | Roloff |  |  | births-188x vol 828-14/259, image 28, reg 20, Chbk p.479 |  |
 | Hille | Daniel | 1885-01-20 | Kulm | Johann | Hille | Maria | Roloff |  |  | births-188x vol 828-14/274, image 26, reg 2, Chbk p.493 |  |
+| Hille | Martin | 1855-01-05 | Kulm | Karl | Hille | Wilhelmina | Flath |  |  | births-185x vol 828-14/84, images 26–27, reg 2, Chbk p.577 |  |
+| Hille | Juliana | 1857-03-09 | Kulm | Karl | Hille | Wilhelmina | Flath |  |  | births-185x vol 828-14/92, image 37, reg 22, Chbk p.392 |  |
+| Hille | Wilhelmina | 1859-01-27 | Kulm | Karl | Hille | Wilhelmina | Flath |  |  | births-185x vol 828-14/98, image 26, reg 17, Chbk p.80 |  |
 | Hille | Johann | 1861-02-25 | Kulm | Karl | Hille | Wilhelmine | Flath |  |  | births-186x vol 828-14/118, image 34, reg 11, Chbk p.35 |  |
 | Hille | David | 1863-05-28 | Kulm | Karl | Hille | Wilhelmine | Flath |  |  | births-186x vol 828-14/131, image 29, reg 32, Chbk p.355 |  |
 | Hille | Simon | 1871-07-24 | Kulm | Karl | Hille | Wilhelmine | Flath |  |  | births-187x vol 828-14/175, image 22, reg 33, Chbk p.391 |  |
 | Hille | Gottlieb | 1849-04-04 | Kulm | Wilhelm | Hille | Caroline | Kroll | Gottlieb Hille; Michael Bartel; Caroline Stelter |  | births-misc film 1766537-5 p.110 |  |
+| Hille | Wilhelmina | 1850-07-10 | Kulm | Wilhelm | Hille | Carolina | Kroll |  |  | births-185x vol 828-14/59, image 16, reg 27, Chbk p.230 |  |
+| Hille | Carolina | 1852-09-03 | Kulm | Wilhelm | Hille | Carolina | Kroll |  |  | births-185x vol 828-14/71, image 20, reg 50, Chbk p.258 |  |
+| Hille | Wilhelm | 1854-11-15 | Kulm | Wilhelm | Hille | Carolina | Kroll |  |  | births-185x vol 828-14/79, image 39, reg 67, Chbk p.545 |  |
+| Hille | Louise | 1857-09-22 | Kulm | Wilhelm | Hille | Karolina | Kroll |  |  | births-185x vol 828-14/92, image 40, reg 62, Chbk p.395 |  |
+| Hille | Magdalena | 1859-09-28 | Kulm | Wilhelm | Hille | Karolina | Kroll |  |  | births-185x vol 828-14/98, image 29, reg 69, Chbk p.83 |  |
 | Hille | Alfred | 1864-04-02 | Kulm | Wilhelm | Hille | Karoline | Kroll |  |  | births-186x vol 828-14/135, image 24, reg 23, Chbk p.372 |  |
 | Hille | Mathilde | 1880-12-04 | Kulm | Wilhelm | Hille | Maria | Hirschmann |  |  | births-188x vol 828-14/243, image 26, reg 78, Chbk p.415 |  |
 | Hille | Maria | 1882-06-06 | Kulm | Wilhelm | Hille | Maria | Hirschmann |  |  | births-188x vol 828-14/251, image 41, reg 39, Chbk p.463 |  |
 | Hille | Magdalena | 1884-12-14 | Kulm | Wilhelm | Hille | Maria | Hirschmann |  |  | births-188x vol 828-14/261, image 45, reg 86, Chbk p.477 |  |
 | Hiller | Johann Friedrich | 1824-04-26 | Kulm | Gottlieb | Hiller | Karoline |  | Michael Gustawitz; Maria Baehr; Anna Elisabeth Kallmuss |  | births-1824-1843 film 1766535-2 p.7; births-misc film 1766535 p.7 |  |
 | Hiller | Karl Ludwig | 1827-01-24 | Kulm | Gottlieb | Hiller | Karoline | Buss | Michael Gustawitz; Matthias Kalmuss; Eva Baer | births-1824-1843: recorded as Hueller | births-1824-1843 film 1766535-2 p.42; births-misc film 1766535 p.42 | births-misc: surname = Hoeller |
-| Hintz | Christine | 1849-12-08 | Kulm | Christian | Hintz | Wilhelmina | Mueller | Gottfried Hoffmann; Rosina Wudel; Christine Mueller |  | births-misc film 1766537-5 p.113 |  |
+| Hintz | Christine | 1849-12-08 | Kulm | Christian | Hintz | Wilhelmina | Mueller | Gottfried Hoffmann; Rosina Wudel; Christine Mueller |  | births-misc film 1766537-5 p.113; births-185x vol 828-14/59, image 15, reg 59, Chbk p.229 | births-185x: surname = Hinz / given name = Christina |
 | Hintz | August | 1844-10-17 | Kulm | Jakob | Hintz | Justina | Loobe | Christian Hintz; Louisa Winter; Wilhelmina Leischner |  | births-misc film 1766537-5 p.96 |  |
 | Hintz | Michael | 1849-10-12 | Kulm | Jakob | Hintz | Justine | Lobe | Christian Hintz; Friedrich Leischner; Rosina Hintz |  | births-misc film 1766537-5 p.112 |  |
 | Hintz | Karolina | 1844-06-23 | Kulm | Johann | Hintz | Rosina | Tiede | Christian Banko; Louisa Winter; Karolina Tiede |  | births-misc film 1766537-5 p.96 |  |
@@ -967,6 +1279,10 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Hinz | Mathilde | 1879-02-11 | Kulm | August | Hinz | Wilhelmine | Gerling |  |  | births-187x vol 828-14/231, image 29, reg 8, Chbk p.438 |  |
 | Hinz | Bertha Johanna | 1881-07-31 | Kulm | August | Hinz | Wilhelmine | Sperling |  |  | births-188x vol 828-14/243, image 28, reg 43, Chbk p.417 |  |
 | Hinz | Otto | 1883-02-19 | Kulm | August | Hinz | Wilhelmine | Sperling |  |  | births-188x vol 828-14/259, image 27, reg 4, Chbk p.478 |  |
+| Hinz | Rosina | 1846-10-08 | Kulm | Christian | Hinz | Wilhelmina | Mueller |  | recorded as Hintz | births-184x vol 828-14/48, image 12, reg 45, Chbk p.28 |  |
+| Hinz | Wilhelmina | 1852-03-16 | Kulm | Christian | Hinz | Wilhelmina | Mueller |  |  | births-185x vol 828-14/71, image 18, reg 19, Chbk p.256 |  |
+| Hinz | Louise | 1854-06-11 | Kulm | Christian | Hinz | Wilhelmina | Mueller |  |  | births-185x vol 828-14/79, image 38, reg 32, Chbk p.544 |  |
+| Hinz | Martin | 1856-11-03 | Kulm | Christian | Hinz | Wilhelmina | Mueller |  |  | births-185x vol 828-14/87, image 41, reg 63, Chbk p.321 |  |
 | Hinz | Maria | 1882-02-13 | Kulm | Daniel | Hinz | Wilhelmine | Quast |  |  | births-188x vol 828-14/251, image 39, reg 17, Chbk p.461 |  |
 | Hinz | Daniel | 1883-07-16 | Kulm | Daniel | Hinz | Wilhelmine | Quast |  |  | births-188x vol 828-14/259, image 29, reg 32, Chbk p.480 |  |
 | Hinz | Johann | 1885-10-10 | Kulm | Daniel | Hinz | Wilhelmine | Quast |  |  | births-188x vol 828-14/274, image 31, reg 51, Chbk p.497 |  |
@@ -979,19 +1295,36 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Hinz | Christian | 1876-08-11 | Kulm | Friedrich | Hinz | Friederike | Schimke |  |  | births-187x vol 828-14/213, image 28, reg 46, Chbk p.302 |  |
 | Hinz | Maria | 1825-05-06 | Kulm | Jacob | Hinz | Anna | Schmidt | Christian Balko and wife Maria; Susanne Zahn |  | births-1824-1843 film 1766535-2 p.20; births-misc film 1766535 p.20 |  |
 | Hinz | Wilhelmine | 1827-09-07 | Kulm | Jacob | Hinz | Anna | Scheidt | Martin Bartel; Wilhelmine Balko; Anna Sophie Fanselau |  | births-1824-1843 film 1766535-2 p.42; births-misc film 1766535 p.42 |  |
+| Hinz | Carolina | 1852-06-09 | Kulm | Jacob | Hinz | Justina | Lobe |  |  | births-185x vol 828-14/71, image 19, reg 26, Chbk p.257 |  |
+| Hinz | Justina | 1854-05-15 | Kulm | Jacob | Hinz | Justina | Lobe |  |  | births-185x vol 828-14/79, image 38, reg 29, Chbk p.544 |  |
 | Hinz | Gottlieb | 1834-07-09 | Kulm | Jakob | Hinz | Christine | Bobermin |  | died shortly after emergency baptism | births-1824-1843 film 1766535-2 p.248 |  |
 | Hinz | Louise | 1837-04-17 | Kulm | Jakob | Hinz | Justine | Lobe | Gottlieb Radke; Georg Marks; Rosine Lobe |  | births-1824-1843 film 1766535-2 p.257 |  |
 | Hinz | Friedrich | 1839-07-29 | Kulm | Jakob | Hinz | Justine | Lobe | Johann Hinz; Friedrich Teschner; Charlotte Leischner |  | births-1824-1843 film 1766535-2 p.265 |  |
 | Hinz | Daniel | 1841-12-28 | Kulm | Jakob | Hinz | Justine | Lobe | Michael Schimke; Christian Lobe; Sofina Waegner | recorded as Hinss | births-1824-1843 film 1766535-2 p.273 |  |
-| Hinz | Wilhelmina | 1841-06-16 | Kulm | Johann | Hinz | Rosina | Tiede | Peter Knop; Martin Doering; Karolina Doberstein | recorded as Hintz | births-1824-1843 film 1766535-2 p.272 |  |
+| Hinz | Wilhelmina | 1847-06-14 | Kulm | Jakob | Hinz | Justina | Lobe |  |  | births-184x vol 828-14/50, image 9, reg 19, Chbk p.195 |  |
+| Hinz | Wilhelmina | 1841-06-16 | Kulm | Johann | Hinz | Rosina | Tiede | Peter Knop; Martin Doering; Karolina Doberstein | births-1824-1843: recorded as Hintz | births-1824-1843 film 1766535-2 p.272; births-184x vol 828-14/30, image 13, reg 31, Chbk p.138 |  |
+| Hinz | Daniel | 1846-09-11 | Kulm | Johann | Hinz | Rosina | Tiede |  | recorded as Hintz | births-184x vol 828-14/48, image 12, reg 38, Chbk p.28 |  |
+| Hinz | Carolina | 1848-06-12 | Kulm | Johann | Hinz | Wilhelmina | Mueller |  |  | births-184x vol 828-14/54, image 20, reg 19, Chbk p.229 |  |
+| Hinz | Justina | 1851-02-09 | Kulm | Johann | Hinz | Rosina | Tiede |  |  | births-185x vol 828-14/63, image 2, reg 10, Chbk p.246 |  |
+| Hinz | Louise | 1853-01-12 | Kulm | Johann | Hinz | Rosina | Tiede |  |  | births-185x vol 828-14/78, image 19, reg 2, Chbk p.260 |  |
+| Hinz | Maria | 1855-01-25 | Kulm | Johann | Hinz | Rosina | Tiede |  |  | births-185x vol 828-14/84, image 28, reg 5, Chbk p.578 |  |
+| Hinz | Regina | 1857-04-04 | Kulm | Johann | Hinz | Rosina | Tiede |  |  | births-185x vol 828-14/92, image 38, reg 29, Chbk p.393 |  |
+| Hinz | Martin | 1859-03-13 | Kulm | Johann | Hinz | Rosina | Tiede |  |  | births-185x vol 828-14/98, image 27, reg 30, Chbk p.81 |  |
 | Hinz | Nathanael | 1875-11-02 | Kulm | Martin | Hinz | Karoline | Flath |  |  | births-187x vol 828-14/202 pt. 1, image 27, reg 73, Chbk p.309 |  |
 | Hinz | Salome | 1876-10-14 | Kulm | Martin | Hinz | Karoline | Flath |  |  | births-187x vol 828-14/213, image 29, reg 69, Chbk p.303 |  |
 | Hinz | Emilie | 1878-12-02 | Kulm | Martin | Hinz | Karoline | Flath |  |  | births-187x vol 828-14/231, image 28, reg 76, Chbk p.437 |  |
 | Hinz | Daniel | 1869-12-21 | Kulm | Michael | Hinz | Louise | Goetz |  |  | births-187x vol 828-14/170, image 20, reg 81, Chbk p.372 |  |
-| Hirschmann | Daniel | 1840-06-21 | Kulm | Gottfried | Hirschmann | Wilhelmine | Bartel | Gottlieb Flegel; Martin Bartel; Eleonora Bieg |  | births-1824-1843 film 1766535-2 p.269 |  |
+| Hirschmann | Daniel | 1840-06-21 | Kulm | Gottfried | Hirschmann | Wilhelmine | Bartel | Gottlieb Flegel; Martin Bartel; Eleonora Bieg |  | births-1824-1843 film 1766535-2 p.269; births-184x vol 828-14/25, image 12, reg 23, Chbk p.63 | births-184x: mother given = Wilhelmina |
 | Hirschmann | Johann | 1842-06-07 | Kulm | Gottfried | Hirschmann | Wilhelmine | Bartel | Johann Fried; Friedrich Buch; Carolina Schulz |  | births-1824-1843 film 1766535-2 p.275; births-misc film 1766535-2 p.275 |  |
 | Hirschmann | Friederika | 1844-05-23 | Kulm | Gottfried | Hirschmann | Wilhelmina | Bartel | Gottlieb Radke; Eva Bartel; Wilhelmina Bobermin |  | births-misc film 1766537-5 p.96 |  |
+| Hirschmann | Wilhelmina | 1845-12-19 | Kulm | Gottfried | Hirschmann | Wilhelmina | Bartel |  |  | births-184x vol 828-14/48, image 10, reg 50, Chbk p.26 |  |
+| Hirschmann | Justina | 1847-10-21 | Kulm | Gottfried | Hirschmann | Wilhelmina | Bartel |  |  | births-184x vol 828-14/50, image 10, reg 35, Chbk p.196 |  |
 | Hirschmann | Daniel | 1849-06-03 | Kulm | Gottfried | Hirschmann | Wilhelmine | Bartel | Gottfried Bieg; Ludwig Bieg; Rosine Bieg |  | births-misc film 1766537-5 p.110 |  |
+| Hirschmann | Carolina | 1851-04-23 | Kulm | Gottfried | Hirschmann | Wilhelmina | Bartel |  |  | births-185x vol 828-14/63, image 3, reg 25, Chbk p.247 |  |
+| Hirschmann | Johann | 1852-11-02 | Kulm | Gottfried | Hirschmann | Wilhelmina | Bartel |  |  | births-185x vol 828-14/71, image 20, reg 63, Chbk p.258 |  |
+| Hirschmann | Martin | 1854-04-15 | Kulm | Gottfried | Hirschmann | Wilhelmina | Bartel |  |  | births-185x vol 828-14/79, image 37, reg 23, Chbk p.543 |  |
+| Hirschmann | Gottfried | 1856-01-15 | Kulm | Gottfried | Hirschmann | Wilhelmina | Bartel |  |  | births-185x vol 828-14/87, image 38, reg 2, Chbk p.318 |  |
+| Hirschmann | Maria | 1857-05-16 | Kulm | Gottfried | Hirschmann | Wilhelmina | Bartel |  |  | births-185x vol 828-14/92, image 38, reg 36, Chbk p.393 |  |
 | Hirschmann | Regine | 1860-09-06 | Kulm | Gottfried | Hirschmann | Wilhelmine | Bartel |  |  | births-186x vol 828-14/107, image 24, reg 63, Chbk p.360 |  |
 | Hirschmann | Sophia | 1862-07-06 | Kulm | Gottfried | Hirschmann | Wilhelmine | Bartel |  |  | births-186x vol 828-14/120, image 29, reg 35, Chbk p.328 |  |
 | Hirschmann | David | 1864-05-04 | Kulm | Gottfried | Hirschmann | Wilhelmine | Bartel |  |  | births-186x vol 828-14/135, image 24, reg 29, Chbk p.372 |  |
@@ -1007,20 +1340,27 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Hoenke | Christian | 1830-12-21 | Kulm | Friedrich | Hoenke | Maria | Banko | Christian Schulz; Martin Bartel; Elisabeth Bartel |  | births-1824-1843 film 1766535-2 p.85; births-misc film 1766535 p.85 |  |
 | Hoenke | Friedrich | 1834-01-08 | Kulm | Friedrich | Hoenke | Maria | Banko | Gottlieb Fredrich; Justine Banko geb. Guse; Martin Bartel |  | births-1824-1843 film 1766535-2 p.246 |  |
 | Hoenke | Maria | 1837-01-19 | Kulm | Friedrich | Hoenke | Maria | Banko | Martin Bartel; Justine Banko; Rosine Zahn |  | births-1824-1843 film 1766535-2 p.257 |  |
-| Hoenke | Karolina | 1841-05-22 | Kulm | Friedrich | Hoenke | Maria | Banko | Wilhelm Fredrich; Carolina Schulz; Christina Maertins |  | births-1824-1843 film 1766535-2 p.272 |  |
-| Hoenke | Daniel | 1843-01-20 | Kulm | Friedrich | Hoenke | Maria | Balko | Johann Fredrich; Gottlieb Flegel; Christina Balko |  | births-1824-1843 film 1766535-2 p.277 |  |
+| Hoenke | Karolina | 1841-05-22 | Kulm | Friedrich | Hoenke | Maria | Banko | Wilhelm Fredrich; Carolina Schulz; Christina Maertins | births-184x: recorded as Henke | births-1824-1843 film 1766535-2 p.272; births-184x vol 828-14/30, image 13, reg 27, Chbk p.138 | births-184x: given name = Carolina |
+| Hoenke | Daniel | 1843-01-20 | Kulm | Friedrich | Hoenke | Maria | Balko | Johann Fredrich; Gottlieb Flegel; Christina Balko | births-184x: recorded as Balko | births-1824-1843 film 1766535-2 p.277; births-184x vol 828-14/38, image 11, reg 6, Chbk p.11 | births-184x: mother maiden = Banko |
+| Hoenke | Justina | 1845-03-18 | Kulm | Friedrich | Hoenke | Maria | Banko |  |  | births-184x vol 828-14/44, image 9, reg 21, Chbk p.48 |  |
 | Hoenke | Karoline | 1828-08-29 | Kulm | Jacob | Hoenke | Anna Elisabeth | Kalmus | Jacob Fitz; Susanne Henke; Maria Balko | births-1824-1843: reorded as Henke | births-1824-1843 film 1766535-2 p.54; births-misc film 1766535 p.54 | births-misc: surname = Henke |
 | Hoenke | Wilhelmine | 1830-12-01 | Kulm | Jacob | Hoenke | Anna Elisabeth | Kalmus | Johann Boettiger; Gottlieb Lobe; Beate Ruge |  | births-1824-1843 film 1766535-2 p.85; births-misc film 1766535 p.85 |  |
 | Hoenke | stillborn | 1842-03-12 | Kulm | Jacob | Hoenke | Anna Elisabetha |  |  |  | births-1824-1843 film 1766535-2 p.274; births-misc film 1766535-2 p.274 |  |
 | Hoenke | Anna Louise | 1834-03-25 | Kulm | Jakob | Hoenke | Anna Louise | Kalmus | Wilhelm Hille; August Vogel; Maria Gross |  | births-1824-1843 film 1766535-2 p.247 |  |
 | Hoenke | Susanne | 1836-10-24 | Kulm | Jakob | Hoenke | Johanna | Kalmus | Johann Boettger; Christian Stelter; Dorothea Marks |  | births-1824-1843 film 1766535-2 p.255 |  |
 | Hoenke | Martin | 1839-03-09 | Kulm | Jakob | Hoenke | Anna Elisabeth | Kalmus | Michael Raugust; August Vogel; Anna Rosina Stelter | reorded as Henke | births-1824-1843 film 1766535-2 p.264 |  |
-| Hoenke | Johann | 1843-08-24 | Kulm | Jakob | Hoenke | Anna Elisabeth | Kalmus | Gottlieb Vogel; Christian Gross; Christina Vogel |  | births-1824-1843 film 1766535-2 p.279 |  |
+| Hoenke | Johann | 1843-08-24 | Kulm | Jakob | Hoenke | Anna Elisabeth | Kalmus | Gottlieb Vogel; Christian Gross; Christina Vogel |  | births-1824-1843 film 1766535-2 p.279; births-184x vol 828-14/38, image 12, reg 29, Chbk p.12 | births-184x: mother given = Elisabeth |
+| Hoenke | Jacob | 1846-01-30 | Kulm | Jakob | Hoenke | Anna Elisabeth | Kalmus |  |  | births-184x vol 828-14/48, image 10, reg 10, Chbk p.26 |  |
+| Hoffmann | Johann | 1854-03-15 | Kulm | August | Hoffmann | Justina | Schulz |  |  | births-185x vol 828-14/79, image 37, reg 19, Chbk p.543 |  |
+| Hoffmann | Louise | 1857-02-25 | Kulm | August | Hoffmann | Justina | Bobermin |  |  | births-185x vol 828-14/92, image 37, reg 21, Chbk p.392 |  |
+| Hoffmann | Magdalena | 1858-12-03 | Kulm | August | Hoffmann | Justina | Bobermin |  |  | births-185x vol 828-14/98, image 24, reg 69, Chbk p.78 |  |
 | Hoffmann | Marie | 1860-11-21 | Kulm | August | Hoffmann | Justina | Bobermin |  |  | births-186x vol 828-14/118, image 33, reg 74, Chbk p.34 |  |
 | Hoffmann | Fridoline | 1863-03-07 | Kulm | August | Hoffmann | Justina | Bobermin |  |  | births-186x vol 828-14/131, image 28, reg 18, Chbk p.354 |  |
 | Hoffmann | Daniel | 1868-01-28 | Kulm | August | Hoffmann | Justina | Bobermin |  |  | births-186x vol 828-14/155, image 25, reg 6, Chbk p.334 |  |
 | Hoffmann | Johann | 1870-06-04 | Kulm | August | Hoffmann | Justine | Bobermin |  |  | births-187x vol 828-14/170, image 22, reg 29, Chbk p.374 |  |
 | Hoffmann | Lydia | 1882-02-27 | Kulm | August | Hoffmann | Justina | Bobermin |  |  | births-188x vol 828-14/251, image 39, reg 22, Chbk p.461 |  |
+| Hoffmann | Wilhelmina | 1848-05-21 | Kulm | Carl | Hoffmann | Justina | Radke |  |  | births-184x vol 828-14/54, image 20, reg 15, Chbk p.229 |  |
+| Hoffmann | Johann | 1851-01-30 | Kulm | Carl | Hoffmann | Christina | Radke |  |  | births-185x vol 828-14/63, image 2, reg 7, Chbk p.246 |  |
 | Hoffmann | son | 1878-02-27 | Kulm | Christian | Hoffmann | Karoline | Banko |  | stillborn | births-187x vol 828-14/224, image 33, reg 18, Chbk p.333 |  |
 | Hoffmann | Mathilde | 1879-05-21 | Kulm | Christian | Hoffmann | Karoline | Banko |  |  | births-187x vol 828-14/231, image 30, reg 23, Chbk p.439 |  |
 | Hoffmann | Johann | 1882-02-02 | Kulm | Daniel | Hoffmann | Magdalena | Roloff |  |  | births-188x vol 828-14/251, image 39, reg 14, Chbk p.461 |  |
@@ -1033,10 +1373,18 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Hoffmann | Johann | 1831-06-24 | Kulm | Gottfried | Hoffmann | Luise | Spuk(en) | Samuel Doering; Ludwig Moritz; Luise Henneberg |  | births-1824-1843 film 1766535-2 p.92; births-misc film 1766535 p.92 |  |
 | Hoffmann | August | 1833-05-01 | Kulm | Gottfried | Hoffmann | Louise | Spiek | Friedrich Maertins; Christian Henneberg Elisabeth Zahn |  | births-1824-1843 film 1766535-2 p.245 |  |
 | Hoffmann | Karoline | 1839-01-10 | Kulm | Gottfried | Hoffmann | Rosine | Mueller | Jakob Bieg; Johann Kroll; Karoline Dickhoff |  | births-1824-1843 film 1766535-2 p.264 |  |
-| Hoffmann | Wilhelmine | 1840-01-26 | Kulm | Gottfried | Hoffmann | Rosine | Mueller | Johann Erdmann; Johanna ?; Karolina Dickhof |  | births-1824-1843 film 1766535-2 p.268 |  |
-| Hoffmann | Johann | 1841-08-18 | Kulm | Gottfried | Hoffmann | Rosina | Mueller | Friedrich Lang; Susanna Rall; Karl _? |  | births-1824-1843 film 1766535-2 p.272 |  |
-| Hoffmann | Gottfried | 1843-03-25 | Kulm | Gottfried | Hoffmann | Rosina | Mueller | Martin Winter; Johann Dikoff; Wilhelmina Mueller |  | births-1824-1843 film 1766535-2 p.278 |  |
-| Hoffmann | Louisa | 1844-12-15 | Kulm | Gottfried | Hoffmann | Rosina | Mueller | Karl Hoffmann; Henriette Loobe; Wilhelmina Mueller |  | births-misc film 1766537-5 p.97 |  |
+| Hoffmann | Wilhelmine | 1840-01-26 | Kulm | Gottfried | Hoffmann | Rosine | Mueller | Johann Erdmann; Johanna ?; Karolina Dickhof |  | births-1824-1843 film 1766535-2 p.268; births-184x vol 828-14/25, image 11, reg 5, Chbk p.62 | births-184x: given name = Wilhelmina / mother given = Rosina |
+| Hoffmann | Johann | 1841-08-18 | Kulm | Gottfried | Hoffmann | Rosina | Mueller | Friedrich Lang; Susanna Rall; Karl _? |  | births-1824-1843 film 1766535-2 p.272; births-184x vol 828-14/30, image 13, reg 39, Chbk p.138 |  |
+| Hoffmann | Gottfried | 1843-03-25 | Kulm | Gottfried | Hoffmann | Rosina | Mueller | Martin Winter; Johann Dikoff; Wilhelmina Mueller |  | births-1824-1843 film 1766535-2 p.278; births-184x vol 828-14/38, image 11, reg 14, Chbk p.11 |  |
+| Hoffmann | Louisa | 1844-12-15 | Kulm | Gottfried | Hoffmann | Rosina | Mueller | Karl Hoffmann; Henriette Loobe; Wilhelmina Mueller |  | births-misc film 1766537-5 p.97; births-184x vol 828-14/44, image 9, reg 4, Chbk p.48 |  |
+| Hoffmann | Friederika | 1845-12-20 | Kulm | Gottfried | Hoffmann | Rosina | Mueller |  | recorded as Hirschmann | births-184x vol 828-14/48, image 10, reg 52, Chbk p.26 |  |
+| Hoffmann | Daniel | 1847-07-12 | Kulm | Gottfried | Hoffmann | Rosina | Mueller |  |  | births-184x vol 828-14/50, image 9, reg 24, Chbk p.195 |  |
+| Hoffmann | Rosina | 1848-09-16 | Kulm | Gottfried | Hoffmann | Rosina | Mueller |  |  | births-184x vol 828-14/54, image 21, reg 32, Chbk p.230 |  |
+| Hoffmann | Justina | 1851-02-05 | Kulm | Gottfried | Hoffmann | Rosina | Mueller |  |  | births-185x vol 828-14/63, image 2, reg 9, Chbk p.246 |  |
+| Hoffmann | Gottlieb | 1852-12-30 | Kulm | Gottfried | Hoffmann | Rosina | Mueller |  |  | births-185x vol 828-14/78, image 19, reg 74, Chbk p.260 |  |
+| Hoffmann | Christian | 1854-10-23 | Kulm | Gottfried | Hoffmann | Rosina | Mueller |  |  | births-185x vol 828-14/79, image 39, reg 60, Chbk p.545 |  |
+| Hoffmann | Juliana | 1856-10-09 | Kulm | Gottfried | Hoffmann | Rosina | Mueller |  |  | births-185x vol 828-14/87, image 41, reg 58, Chbk p.321 |  |
+| Hoffmann | Magdalena | 1858-02-09 | Kulm | Gottfried | Hoffmann | Rosina | Mueller |  |  | births-185x vol 828-14/96, image 21, reg 12, Chbk p.303 |  |
 | Hoffmann | Maria | 1860-02-25 | Kulm | Gottfried | Hoffmann | Rosine | Mueller |  |  | births-186x vol 828-14/107, image 22, reg 25, Chbk p.358 |  |
 | Hoffmann | Sophia | 1861-05-09 | Kulm | Gottfried | Hoffmann | Rosine | Mueller |  |  | births-186x vol 828-14/118, image 35, reg 34, Chbk p.36 |  |
 | Hoffmann | Gottfried | 1868-09-05 | Kulm | Gottfried | Hoffmann | Rosine | Schuetz |  |  | births-186x vol 828-14/155, image 27, reg 40, Chbk p.336 |  |
@@ -1047,12 +1395,17 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Hoffmann | Carl Ludwig | 1824-08-26 | Kulm | Gottlieb | Hoffmann | Christine | Flegel | Gottfried Flegel; Ludwig Burgemeister; Anna Rosine Burgemeister |  | births-1824-1843 film 1766535-2 p.7; births-misc film 1766535 p.7 |  |
 | Hoffmann | Wilhelmine | 1828-09-13 | Kulm | Gottlieb | Hoffmann | Anna Christine | Flegel | Johann Erdmann; Philipp Flegel; Anton Lobe; Anna Dorothea Flegel |  | births-1824-1843 film 1766535-2 p.54; births-misc film 1766535 p.54 |  |
 | Hoffmann | Gottlieb | 1834-05-29 | Kulm | Gottlieb | Hoffmann | Christine | Flegel | Friedrich Janke; Andreas Janke; Karoline Flegel |  | births-1824-1843 film 1766535-2 p.248 |  |
+| Hoffmann | Johann | 1854-11-17 | Kulm | Gottlieb | Hoffmann |  | Radke Justina |  |  | births-185x vol 828-14/79, image 39, reg 69, Chbk p.545 |  |
+| Hoffmann | Karolina | 1857-02-15 | Kulm | Gottlieb | Hoffmann | Justina | Radke |  |  | births-185x vol 828-14/92, image 37, reg 14, Chbk p.392 |  |
+| Hoffmann | Gottlieb | 1859-08-15 | Kulm | Gottlieb | Hoffmann | Justina | Radke |  |  | births-185x vol 828-14/98, image 28, reg 62, Chbk p.82 |  |
 | Hoffmann | Daniel | 1862-02-05 | Kulm | Gottlieb | Hoffmann | Justine | Radke |  |  | births-186x vol 828-14/120, image 28, reg 9, Chbk p.327 |  |
 | Hoffmann | Marie | 1864-08-21 | Kulm | Gottlieb | Hoffmann | Justine | Radke |  |  | births-186x vol 828-14/135, image 25, reg 47, Chbk p.373 |  |
 | Hoffmann | Gottfried | 1866-12-26 | Kulm | Gottlieb | Hoffmann | Justine | Radke |  |  | births-186x vol 828-14/154, image 25, reg 78, Chbk p.379 |  |
 | Hoffmann | Christian | 1869-04-13 | Kulm | Gottlieb | Hoffmann | Justine | Radke |  |  | births-186x vol 828-14/169, image 24, reg 15, Chbk p.358 |  |
 | Hoffmann | David | 1871-08-31 | Kulm | Gottlieb | Hoffmann | Justina | Radke |  |  | births-187x vol 828-14/175, image 23, reg 46, Chbk p.392 |  |
 | Hoffmann | Salome | 1874-04-17 | Kulm | Gottlieb | Hoffmann | Justina | Radke |  |  | births-187x vol 828-14/199, image 25, reg 32, Chbk p.262 |  |
+| Hoffmann | Carolina | 1852-08-28 | Kulm | Johann | Hoffmann | Wilhelmina | Schimke |  |  | births-185x vol 828-14/71, image 20, reg 48, Chbk p.258 |  |
+| Hoffmann | Louise | 1854-07-20 | Kulm | Johann | Hoffmann | Wilhelmina | Schimke |  |  | births-185x vol 828-14/79, image 38, reg 43, Chbk p.544 |  |
 | Hoffmann | Marie | 1862-12-10 | Kulm | Johann | Hoffmann | Louise | Knopp |  |  | births-186x vol 828-14/131, image 27, reg 73, Chbk p.353 |  |
 | Hoffmann | Gottlieb | 1864-08-12 | Kulm | Johann | Hoffmann | Wilhelmine | Knopp |  |  | births-186x vol 828-14/135, image 25, reg 43, Chbk p.373 |  |
 | Hoffmann | Lydia | 1874-02-02 | Kulm | Johann | Hoffmann | Julianne | Sperling |  |  | births-187x vol 828-14/199, image 23, reg 11, Chbk p.260 |  |
@@ -1064,26 +1417,45 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Hoffmann | Otto | 1882-07-25 | Kulm | Johann | Hoffmann | Julianna | Sperling |  |  | births-188x vol 828-14/251, image 42, reg 52, Chbk p.464 |  |
 | Hoffmann | Johann | 1884-01-24 | Kulm | Johann | Hoffmann | Louise | Hinz |  |  | births-188x vol 828-14/261, image 38, reg 5, Chbk p.470 |  |
 | Hoffmann | Reinhold | 1884-08-27 | Kulm | Johann | Hoffmann | Julianna | Sperling |  |  | births-188x vol 828-14/261, image 42, reg 51, Chbk p.474 |  |
+| Hoffmann | Daniel | 1853-12-13 | Kulm | Karl | Hoffmann | Christina | Radke |  |  | births-185x vol 828-14/79, image 36, reg 66, Chbk p.542 |  |
+| Hoffmann | Juliana | 1856-10-25 | Kulm | Karl | Hoffmann | Christina | Radke |  |  | births-185x vol 828-14/87, image 41, reg 62, Chbk p.321 |  |
+| Hoffmann | Gottfried | 1859-01-12 | Kulm | Karl | Hoffmann | Christina | Radke |  |  | births-185x vol 828-14/98, image 25, reg 6, Chbk p.79 |  |
 | Hoffmann | August | 1861-04-05 | Kulm | Karl | Hoffmann | Christine | Radke |  |  | births-186x vol 828-14/118, image 35, reg 21, Chbk p.36 |  |
 | Hoffmann | Louise | 1863-11-12 | Kulm | Karl | Hoffmann | Christine | Radke |  |  | births-186x vol 828-14/131, image 32, reg 70, Chbk p.358 |  |
-| Hund | Gottlieb | 1841-10-10 | Kulm | Gottfried | Hund | Katharina | Fuersten | Karl Sidon; Martin Gross; Maria Kliem |  | births-1824-1843 film 1766535-2 p.273 |  |
+| Hund | Gottlieb | 1841-10-10 | Kulm | Gottfried | Hund | Katharina | Fuersten | Karl Sidon; Martin Gross; Maria Kliem |  | births-1824-1843 film 1766535-2 p.273; births-184x vol 828-14/30, image 13, reg 45, Chbk p.138 | births-184x: mother maiden = Fuerst / mother given = Catharina |
+| Hund | Johann | 1846-01-19 | Kulm | Gottfried | Hund | Anna Katharina | Fuerst |  |  | births-184x vol 828-14/48, image 10, reg 4, Chbk p.26 |  |
 | Hund | Gottfried | 1870-03-24 | Kulm | Johann | Hund | Karoline | Janke |  |  | births-187x vol 828-14/170, image 21, reg 12, Chbk p.373 |  |
 | Hund | dau | 1871-10-26 | Kulm | Johann | Hund | Karoline | Janke |  | stillborn | births-187x vol 828-14/175, image 24, reg 61, Chbk p.393 |  |
 | Hund | Samuel | 1873-12-01 | Kulm | Johann | Hund | Karoline | Janke |  |  | births-187x vol 828-14/199, image 22, reg 62, Chbk p.259 |  |
+| Hund | Gottfried | 1857-12-01 | Kulm | Samuel | Hund | Christina | Schulz |  | recorded as Hundt | births-185x vol 828-14/96, image 20, reg 78b, Chbk p.302 |  |
+| Hund | Wilhelmina | 1859-02-18 | Kulm | Samuel | Hund | Christina | Schulz |  | recorded as Hundt | births-185x vol 828-14/98, image 26, reg 21b, Chbk p.80 |  |
 | Hund | Gottlieb | 1861-10-17 | Kulm | Samuel | Hund | Christine | Schulz |  |  | births-186x vol 828-14/118, image 38, reg 70, Chbk p.39 |  |
 | Hund | Daniel | 1864-07-21 | Kulm | Samuel | Hund | Christine | Schulz |  |  | births-186x vol 828-14/135, image 25, reg 41, Chbk p.373 |  |
 | Hund | Regine | 1869-10-03 | Kulm | Samuel | Hund | Christine | Schulz |  |  | births-186x vol 828-14/169, image 26, reg 57, Chbk p.360 |  |
 | Hund | Magdalene | 1876-05-30 | Kulm | Samuel | Hund | Christine | Schulz |  |  | births-187x vol 828-14/213, image 26, reg 28, Chbk p.300 |  |
+| Isaak | Christina | 1851-12-24 | Kulm | Andreas | Isaak | Wilhelmina | Hein |  |  | births-185x vol 828-14/71, image 18, reg 65, Chbk p.256 |  |
+| Isaak | Daniel | 1855-02-12 | Kulm | Andreas | Isaak | Wilhelmina | Hein |  |  | births-185x vol 828-14/84, image 29, reg 13, Chbk p.579 |  |
+| Isaak | Karolina | 1857-01-12 | Kulm | Andreas | Isaak | Wilhelmina | Hein |  | recorded as Isaack | births-185x vol 828-14/92, image 36, reg 1, Chbk p.391 |  |
+| Isaak | Andreas | 1859-01-13 | Kulm | Andreas | Isaak | Wilhelmina | Hein |  | recorded as Heim | births-185x vol 828-14/98, image 25, reg 7, Chbk p.79 |  |
 | Isaak | Johann | 1861-01-16 | Dennewitz | Andreas | Isaak | Wilhelmine | Hein |  | recorded as Heim | births-186x vol 828-14/118, image 34, reg 4, Chbk p.35 |  |
 | Isaak | Wilhelmine | 1864-02-03 | Kulm | Andreas | Isaak | Wilhelmine | Hein |  |  | births-186x vol 828-14/135, image 23, reg 8, Chbk p.371 |  |
 | Isaak | Louise | 1867-06-07 | Kulm | Andreas | Isaak | Wilhelmine | Hein |  |  | births-186x vol 828-14/154, image 27, reg 28, Chbk p.381 |  |
 | Isaak | August | 1870-03-15 | Kulm | Andreas | Isaak | Wilhelmine | Heim |  |  | births-187x vol 828-14/170, image 21, reg 10, Chbk p.373 |  |
+| Isaak | Wilhelmina | 1859-11-02 | Kulm | August | Isaak | Louise | Wittchen |  |  | births-185x vol 828-14/98, image 29, reg 76, Chbk p.83 |  |
 | Isaak | Carl | 1832-02-06 | Kulm | Carl | Isaak | Anna Elisabeth | Struempske | Christian Stelter; Georg Roloff; Friederike Graumann |  | births-1824-1843 film 1766535-2 p.102; births-misc film 1766535 p.102 |  |
+| Isaak | Carl | 1850-07-14 | Kulm | Carl | Isaak | Wilhelmina | Roloff |  |  | births-185x vol 828-14/59, image 16, reg 28, Chbk p.230 |  |
+| Isaak | Johann | 1852-02-23 | Kulm | Carl | Isaak | Wilhelmina | Roloff |  |  | births-185x vol 828-14/71, image 18, reg 13, Chbk p.256 |  |
+| Isaak | Louise | 1855-01-29 | Kulm | Carl | Isaak | Justina | Lobe |  |  | births-185x vol 828-14/84, image 28, reg 7, Chbk p.578 |  |
 | Isaak | Karoline Wilhelmine | 1824-09-25 | Kulm | Christian | Isaak | Anna Maria | Jeske | Johann Hain; Dorothea Elisabeth Flegel; Beate Betken |  | births-1824-1843 film 1766535-2 p.8; births-misc film 1766535 p.8 | births-misc: surname = Isaac |
 | Isaak | Wilhelmine | 1826-02-11 | Kulm | Christian | Isaak | Maria | Jeske | Georg Jeske; Johan Hege; Anna Dorothea Lobe | births-1824-1843: recorded as Isak | births-1824-1843 film 1766535-2 p.31; births-misc film 1766535 p.31 | births-misc: surname = Isak |
 | Isaak | Johann | 1828-05-01 | Kulm | Christian | Isaak | Maria | Jesky | Georg Jesky; Heinrich Lobe; Elisabeth Schlusting |  | births-1824-1843 film 1766535-2 p.53; births-misc film 1766535 p.53 |  |
 | Isaak | Christine | 1836-05-20 | Kulm | Christian | Isaak | Anna Maria | Jeske | Joseph Glass; Daniel Zeitner; Maria Justawitz |  | births-1824-1843 film 1766535-2 p.254 |  |
-| Isaak | Daniel | 1849-12-09 | Kulm | Christian | Isaak | Wilhelmina | Selcho | Karl Isaak; Friedrich Selcho; Christina Mueller |  | births-misc film 1766537-5 p.113 |  |
+| Isaak | Carolina | 1846-07-23 | Kulm | Christian | Isaak | Wilhelmina | Selcho |  |  | births-184x vol 828-14/48, image 11, reg 28, Chbk p.27 |  |
+| Isaak | Johann | 1848-10-27 | Kulm | Christian | Isaak | Wilhelmina | Selcho |  |  | births-184x vol 828-14/54, image 22, reg 39, Chbk p.231 |  |
+| Isaak | Daniel | 1849-12-09 | Kulm | Christian | Isaak | Wilhelmina | Selcho | Karl Isaak; Friedrich Selcho; Christina Mueller |  | births-misc film 1766537-5 p.113; births-185x vol 828-14/59, image 15, reg 60, Chbk p.229 |  |
+| Isaak | Johann | 1852-06-27 | Kulm | Christian | Isaak | Wilhelmina | Selcho |  |  | births-185x vol 828-14/71, image 19, reg 32, Chbk p.257 |  |
+| Isaak | Christina | 1854-12-25 | Kulm | Christian | Isaak | Wilhelmina | Selcho |  | recorded as Isaack | births-185x vol 828-14/84, images 26–27, reg 75, Chbk p.577 |  |
+| Isaak | Christian | 1858-01-21 | Kulm | Christian | Isaak | Wilhelmina | Selcho |  |  | births-185x vol 828-14/96, image 21, reg 6, Chbk p.303 |  |
 | Isaak | Gottlieb | 1860-06-22 | Kulm | Christian | Isaak | Wilhelmine | Selcho |  |  | births-186x vol 828-14/107, image 23, reg 42, Chbk p.359 |  |
 | Isaak | dau | 1867-03-06 | Kulm | Christian | Isaak | Wilhelmine | Selcho |  | stillborn | births-186x vol 828-14/154, image 26, reg 18, Chbk p.380 |  |
 | Isaak | Gottfried | 1868-09-19 | Kulm | Christian | Isaak | Karoline | Kuehn |  |  | births-186x vol 828-14/155, image 28;29, reg 48, Chbk p.337 |  |
@@ -1092,12 +1464,23 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Isaak | Gottfried | 1876-10-05 | Kulm | Daniel | Isaak | Louise | Hinz |  | twin | births-187x vol 828-14/213, image 29, reg 64, Chbk p.303 |  |
 | Isaak | Rebecka | 1876-10-05 | Kulm | Daniel | Isaak | Louise | Hinz |  | twin | births-187x vol 828-14/213, image 29, reg 65, Chbk p.303 |  |
 | Isaak | Nathanael | 1877-11-03 | Kulm | Daniel | Isaak | Louise | Hinz |  |  | births-187x vol 828-14/219, image 27, reg 62, Chbk p.289 |  |
+| Isaak | Louisa | 1846-10-02 | Kulm | Gottfried | Isaak | Rosina | Vogel |  |  | births-184x vol 828-14/48, image 12, reg 44, Chbk p.28 |  |
+| Isaak | Rosina | 1848-08-03 | Kulm | Gottfried | Isaak | Christina | Vogel |  |  | births-184x vol 828-14/54, image 21, reg 25, Chbk p.230 |  |
+| Isaak | Carolina | 1851-08-29 | Kulm | Gottfried | Isaak | Wilhelmina | Vogel |  |  | births-185x vol 828-14/63, image 4, reg 41, Chbk p.248 |  |
+| Isaak | Christina | 1852-12-18 | Kulm | Gottfried | Isaak | Christina | Vogel |  |  | births-185x vol 828-14/78, image 19, reg 71, Chbk p.260 |  |
+| Isaak | Daniel | 1854-08-18 | Kulm | Gottfried | Isaak | Christina | Vogel |  |  | births-185x vol 828-14/79, image 39, reg 50, Chbk p.545 |  |
+| Isaak | Wilhelmina | 1856-06-25 | Kulm | Gottfried | Isaak | Christina | Vogel |  |  | births-185x vol 828-14/87, image 39, reg 37, Chbk p.319 |  |
+| Isaak | Justina | 1858-08-12 | Kulm | Gottfried | Isaak | Christina | Vogel |  |  | births-185x vol 828-14/96, image 23, reg 48, Chbk p.305 |  |
 | Isaak | Regine | 1860-09-18 | Kulm | Gottfried | Isaak | Christine | Vogel |  |  | births-186x vol 828-14/107, image 24, reg 68, Chbk p.360 |  |
 | Isaak | Johann | 1863-05-16 | Kulm | Gottfried | Isaak | Christine | Vogel |  |  | births-186x vol 828-14/131, image 29, reg 31, Chbk p.355 |  |
 | Isaak | Magdalene | 1868-03-20 | Kulm | Gottfried | Isaak | Christine | Vogel |  |  | births-186x vol 828-14/155, image 25, reg 15, Chbk p.334 |  |
 | Isaak | Lydia | 1871-04-19 | Kulm | Gottfried | Isaak | Christina | Vogel |  |  | births-187x vol 828-14/175, image 21, reg 23, Chbk p.390 |  |
+| Isaak | Regina | 1856-02-07 | Kulm | Gottlieb | Isaak | Louise | Schulz |  |  | births-185x vol 828-14/87, image 38, reg 11, Chbk p.318 |  |
+| Isaak | Simon | 1857-07-29 | Kulm | Gottlieb | Isaak | Louise | Schulz |  |  | births-185x vol 828-14/92, image 39, reg 48, Chbk p.394 |  |
+| Isaak | Jacob | 1858-12-07 | Kulm | Gottlieb | Isaak | Louise | Schulz |  |  | births-185x vol 828-14/98, image 24, reg 72, Chbk p.78 |  |
 | Isaak | David | 1860-04-17 | Kulm | Gottlieb | Isaak | Louise | Schulz |  |  | births-186x vol 828-14/107, image 22, reg 34, Chbk p.358 |  |
 | Isaak | Regine | 1878-03-18 | Kulm | Johann | Isaak | Louise | Flegel |  | illegitimate | births-187x vol 828-14/224, image 34, reg 21, Chbk p.334 |  |
+| Isaak | Daniel | 1847-09-07 | Kulm | Johann Karl | Isaak | Wilhelmina | Roloff |  |  | births-184x vol 828-14/50, image 9, reg 30, Chbk p.195 |  |
 | Isaak | Johann | 1828-07-24 | Kulm | Johann Michael | Isaak | Anna Elisabeth | Tumm | Gottlieb Laub; Christian Isaak; Anna Juliane Flato |  | births-1824-1843 film 1766535-2 p.54; births-misc film 1766535 p.54 |  |
 | Isaak | Gottlieb | 1830-12-12 | Kulm | Johann Michael | Isaak | Anna Luise | Thum | Christian Lobe; Martin Schieler; Rosine Zahn |  | births-1824-1843 film 1766535-2 p.85; births-misc film 1766535 p.85 |  |
 | Isaak | Johann Samuel | 1828-05-23 | Kulm | Karl | Isaak | Elisabeth | Stremsky | Samuel Stremsky; Joh. Leischner Sophie Fanselau |  | births-1824-1843 film 1766535-2 p.53; births-misc film 1766535 p.53 |  |
@@ -1109,6 +1492,13 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Isaak | Johann | 1842-04-17 | Kulm | Karl | Isaak | Louisa | Strimske | Friedrich Koth; Gottlieb Graumann; Wilhelmine Leischner |  | births-1824-1843 film 1766535-2 p.274; births-misc film 1766535-2 p.274 |  |
 | Isaak | Johann | 1844-02-01 | Kulm | Karl | Isaak | Wilhelmina | Rolloff | Gottfried Isaak; Christian Isaak; Wilhelmine Selcho |  | births-misc film 1766537-5 p.95 |  |
 | Isaak | Daniel | 1844-10-24 | Kulm | Karl | Isaak | Anna Louisa | Striemske | Gottlieb Graumann; Gottlieb Flato; Wilhelmina Leischner |  | births-misc film 1766537-5 p.96 |  |
+| Isaak | August | 1846-03-26 | Kulm | Karl | Isaak | Wilhelmina | Roloff |  | recorded as Rohloff | births-184x vol 828-14/48, image 11, reg 20, Chbk p.27 |  |
+| Isaak | Martin | 1847-08-09 | Kulm | Karl | Isaak | Elisabeth | Strimske |  | recorded as Striemsky | births-184x vol 828-14/50, image 9, reg 29, Chbk p.195 |  |
+| Isaak | Justina | 1854-07-03 | Kulm | Karl | Isaak | Wilhelmina | Roloff |  |  | births-185x vol 828-14/79, image 38, reg 34, Chbk p.544 |  |
+| Isaak | Louise | 1856-02-24 | Kulm | Karl | Isaak | Wilhelmina | Roloff |  |  | births-185x vol 828-14/87, image 38, reg 16, Chbk p.318 |  |
+| Isaak | Karolina | 1857-07-26 | Kulm | Karl | Isaak | Wilhelmina | Roloff |  |  | births-185x vol 828-14/92, image 39, reg 47, Chbk p.394 |  |
+| Isaak | Daniel | 1857-09-10 | Kulm | Karl | Isaak | Justina | Lobe |  |  | births-185x vol 828-14/92, image 39, reg 59, Chbk p.394 |  |
+| Isaak | Rosina | 1859-06-02 | Kulm | Karl | Isaak | Wilhelmina | Roloff |  |  | births-185x vol 828-14/98, image 28, reg 50, Chbk p.82 |  |
 | Isaak | Gottlieb | 1860-01-18 | Kulm | Karl | Isaak | Justine | Lobe |  |  | births-186x vol 828-14/107, image 21, reg 14, Chbk p.357 |  |
 | Isaak | son | 1861-04-08 | Kulm | Karl | Isaak | Justine | Lobe |  | twin; died before baptism | births-186x vol 828-14/118, image 35, reg 23, Chbk p.36 |  |
 | Isaak | son | 1861-04-08 | Kulm | Karl | Isaak | Justine | Lobe |  | twin; died before baptism | births-186x vol 828-14/118, image 35, reg 24, Chbk p.36 |  |
@@ -1142,6 +1532,7 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Jeske | Rosalie | 1871-08-01 | Kulm | Gottlieb | Jeske | Louise | Grueneich |  |  | births-187x vol 828-14/175, image 22, reg 38, Chbk p.391 |  |
 | Jeske | Gottfried | 1878-12-31 | Kulm | Gottlieb | Jeske | Louise | Grueneich |  |  | births-187x vol 828-14/231, image 28, reg 87, Chbk p.437 |  |
 | Jeske | Gustav | 1882-01-25 | Kulm | Gottlieb | Jeske | Louise | Grueneich |  |  | births-188x vol 828-14/251, image 38, reg 10, Chbk p.460 |  |
+| Jeske | Carolina | 1846-12-27 | Kulm | Johann | Jeske | Justina | Hund |  | recorded as Jesky | births-184x vol 828-14/50, image 8, reg 59, Chbk p.194 |  |
 | Jeske | Louise | 1860-12-31 | Kulm | Johann | Jeske | Justine | Hund |  | recorded as Jesske | births-186x vol 828-14/118, image 33, reg 83, Chbk p.34 |  |
 | Jeske | Justine | 1861-10-11 | Kulm | Johann | Jeske | Justine | Sauer |  | recorded as Jesske | births-186x vol 828-14/118, image 37, reg 66, Chbk p.38 |  |
 | Jeske | Magdalene | 1863-08-13 | Kulm | Johann | Jeske | Justine | Hund |  | recorded as Jesske | births-186x vol 828-14/131, image 30, reg 47, Chbk p.356 |  |
@@ -1155,9 +1546,21 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Jeske | Gustav | 1881-10-12 | Kulm | Johann | Jeske | Justine | Sauer |  |  | births-188x vol 828-14/243, image 30, reg 62, Chbk p.419 |  |
 | Jeske | Johannes | 1884-07-20 | Kulm | Johann | Jeske | Justine | Sauer |  |  | births-188x vol 828-14/261, image 41, reg 41, Chbk p.473 |  |
 | Jeske | Karl Ludwig | 1826-03-15 | Kulm | Karl | Jeske | Anna Elisabeth | Stremizki | Karl Sidon; Johann Mueller; Karoline Heisel? |  | births-1824-1843 film 1766535-2 p.31; births-misc film 1766535 p.31 |  |
+| Jesske | Daniel | 1852-06-24 | Kulm | Christian | Jesske | Rosina | Boettcher |  |  | births-185x vol 828-14/71, image 19, reg 29, Chbk p.257 |  |
+| Jesske | Martin | 1855-03-11 | Kulm | Christian | Jesske | Rosina | Boettcher |  |  | births-185x vol 828-14/84, image 29, reg 16, Chbk p.579 |  |
+| Jesske | Louise | 1857-10-03 | Kulm | Christian | Jesske | Rosina | Boettcher |  |  | births-185x vol 828-14/92, image 40, reg 70, Chbk p.395 |  |
 | Jesske | Christina | 1844-09-26 | Kulm | Johann | Jesske | Justina | Hund | Karl Sidon; Christian Jesske; Karolina Bauch |  | births-misc film 1766537-5 p.96 |  |
+| Jesske | Daniel | 1850-01-12 | Kulm | Johann | Jesske | Justina | Hund |  | recorded as Hundt | births-185x vol 828-14/59, image 15, reg 5, Chbk p.229 |  |
+| Jesske | Wilhelmina | 1852-06-21 | Kulm | Johann | Jesske | Justina | Hund |  | recorded as Hundt | births-185x vol 828-14/71, image 19, reg 28, Chbk p.257 |  |
+| Jesske | Gottlieb | 1855-04-16 | Kulm | Johann | Jesske | Justina | Hund |  | recorded as Hundt | births-185x vol 828-14/84, image 30, reg 23, Chbk p.580 |  |
+| Jesske | Samuel | 1858-03-26 | Kulm | Johann | Jesske | Justina | Hund |  | recorded as Hundt | births-185x vol 828-14/96, image 22, reg 26, Chbk p.304 |  |
 | Justawitz | Wilhelmine | 1882-08-24 | Kulm | Gottlieb | Justawitz | Dorothea | Freier |  |  | births-188x vol 828-14/251, image 43, reg 59, Chbk p.465 |  |
 | Justawitz | Friederike | 1885-05-09 | Kulm | Gottlieb | Justawitz | Dorothea | Freier |  |  | births-188x vol 828-14/274, image 28;29, reg 29, Chbk p.495 |  |
+| Justawitz | Susanna | 1850-09-29 | Kulm | Johann | Justawitz | Wilhelmina | Brisske |  |  | births-185x vol 828-14/59, image 17, reg 40, Chbk p.231 |  |
+| Justawitz | Wilhelm | 1851-10-13 | Kulm | Johann | Justawitz | Wilhelmina | Brisske |  |  | births-185x vol 828-14/63, image 5, reg 48, Chbk p.249 |  |
+| Justawitz | August | 1852-08-08 | Kulm | Johann | Justawitz | Wilhelmina | Brisske |  |  | births-185x vol 828-14/71, image 19, reg 39, Chbk p.257 |  |
+| Justawitz | Wilhelmina | 1856-01-12 | Kulm | Johann | Justawitz | Elisabetha | Reinke |  |  | births-185x vol 828-14/87, image 37, reg 1, Chbk p.317 |  |
+| Justawitz | Johann | 1858-06-01 | Kulm | Johann | Justawitz | Elisabetha | Reinke |  |  | births-185x vol 828-14/96, image 22, reg 39, Chbk p.304 |  |
 | Justawitz | Friedrich | 1859-12-19 | Kulm | Johann | Justawitz | Elisabeth | Reinke |  | recorded as Rinnke | births-186x vol 828-14/107, image 21, reg 9, Chbk p.357 |  |
 | Justawitz | Gottlieb | 1862-05-13 | Kulm | Johann | Justawitz | Elisabeth | Reinke |  |  | births-186x vol 828-14/120, image 29, reg 26, Chbk p.328 |  |
 | Justawitz | Caroline | 1867-10-17 | Kulm | Johann | Justawitz | Elisabeth | Reinke |  |  | births-186x vol 828-14/154, image 31, reg 71, Chbk p.384 |  |
@@ -1169,7 +1572,7 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Justawitz | Louise | 1837-04-09 | Kulm | Michael | Justawitz | Maria | Fraske | Karl Selcho; Christoph Kison; Eva Kison |  | births-1824-1843 film 1766535-2 p.257 |  |
 | Justawitz | Friederika | 1839-10-25 | Kulm | Michael | Justawitz | Maria | Fraske | Christoph Kison; Jakob Kraft; Wilhelmina Roloff |  | births-1824-1843 film 1766535-2 p.266 |  |
 | Justawitz | stillborn | 1842-02-03 | Kulm | Michael | Justawitz | Maria | Fross |  | births-1824-1843: recorded as Gustawitz | births-1824-1843 film 1766535-2 p.273; births-misc film 1766535-2 p.273 | births-misc: surname = Gustawitz |
-| Justawitz | Friederika | 1843-02-28 | Kulm | Michael | Justawitz | Maria | Frass | Christoph Kison; Gottlieb Huelle; Karolina Kraft | recorded as Gustawitz | births-1824-1843 film 1766535-2 p.277 |  |
+| Justawitz | Friederika | 1843-02-28 | Kulm | Michael | Justawitz | Maria | Frass | Christoph Kison; Gottlieb Huelle; Karolina Kraft | births-1824-1843: recorded as Gustawitz; births-184x: recorded as Gustawitz & Frass | births-1824-1843 film 1766535-2 p.277; births-184x vol 828-14/38, image 11, reg 11, Chbk p.11 | births-184x: mother maiden = Frasske |
 | Kaelert | Louise | 1839-03-17 | Kulm | Gottlieb | Kaelert | Rosine | Glas | Christian Glas; Eva Guse; Susanna Kalert |  | births-1824-1843 film 1766535-2 p.264 |  |
 | Kelm | Gottfried | 1828-06-06 | Kulm | Christian | Kelm | Rosine | Steinke | Michael Ragust; Heinrich Lobe; Anna Sophie Fanselau |  | births-1824-1843 film 1766535-2 p.53; births-misc film 1766535 p.53 |  |
 | Kelm | Gottlieb | 1831-03-07 | Kulm | Christian | Kelm | Rosine | Steinke | Johann Mueller; Anton Lobe; Rosine Kison |  | births-1824-1843 film 1766535-2 p.91; births-misc film 1766535 p.91 |  |
@@ -1179,6 +1582,11 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Kison | Mathilde | 1881-01-20 | Kulm | August | Kison | Justine | Tiede |  |  | births-188x vol 828-14/243, image 26, reg 5, Chbk p.415 |  |
 | Kison | Johann | 1883-06-23 | Kulm | August | Kison | Justina | Tiede |  |  | births-188x vol 828-14/259, image 28, reg 25, Chbk p.479 |  |
 | Kison | son | 1885-06-19 | Kulm | August | Kison | Justina | Tiede |  | stillborn | births-188x vol 828-14/274, image 28;29, reg 33, Chbk p.495 |  |
+| Kison | Daniel | 1850-01-07 | Kulm | Christian | Kison | Louisa | Radke |  |  | births-185x vol 828-14/59, image 15, reg 2, Chbk p.229 |  |
+| Kison | August | 1852-02-01 | Kulm | Christian | Kison | Louisa | Radke |  |  | births-185x vol 828-14/71, image 18, reg 7, Chbk p.256 |  |
+| Kison | Wilhelmina | 1854-01-23 | Kulm | Christian | Kison | Louise | Radke |  |  | births-185x vol 828-14/79, image 37, reg 11, Chbk p.543 |  |
+| Kison | Christian | 1855-12-23 | Kulm | Christian | Kison | Louise | Radke |  |  | births-185x vol 828-14/87, image 37, reg 71, Chbk p.317 |  |
+| Kison | Enoch | 1858-03-13 | Kulm | Christian | Kison | Louise | Radke |  |  | births-185x vol 828-14/96, image 21, reg 23, Chbk p.303 |  |
 | Kison | Martin | 1860-11-20 | Kulm | Christian | Kison | Louise | Radke |  |  | births-186x vol 828-14/107, image 25, reg 84, Chbk p.361 |  |
 | Kison | Simon | 1863-07-16 | Kulm | Christian | Kison | Louise | Radke |  |  | births-186x vol 828-14/131, image 30, reg 41, Chbk p.356 |  |
 | Kison | Caroline | 1832-07-14 | Kulm | Christoph | Kison | Justine | Fraske | Michael Justawitz; Christoph Rad?; Caroline Heim |  | births-1824-1843 film 1766535-2 p.102; births-misc film 1766535 p.102 |  |
@@ -1186,7 +1594,11 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Kison | Johann Christoph | 1839-07-12 | Kulm | Christoph | Kison | Justine | Fraske | Christian Schulz; Jakob Kraft; Maria Bobermin |  | births-1824-1843 film 1766535-2 p.265 |  |
 | Kison | Johann | 1842-01-13 | Kulm | Christoph | Kison | Justine | Frass | Jakob Kraft; Wilhelm Priess; Susanna Schulz |  | births-1824-1843 film 1766535-2 p.273; births-misc film 1766535-2 p.273 | births-misc: mother maiden = Fross |
 | Kison | Michael | 1844-09-16 | Kulm | Christoph | Kison | Anna Justina | Frasske | Christian Schulz; Martin Bartel; Wilhelmina Priess |  | births-misc film 1766537-5 p.96 |  |
+| Kison | Justina | 1847-02-13 | Kulm | Christoph | Kison | Justina | Frasske |  |  | births-184x vol 828-14/50, image 8, reg 4, Chbk p.194 |  |
 | Kison | Wilhelmine | 1849-07-14 | Kulm | Christoph | Kison | Justine | Frasske | Christian Kison; Carolina Mauer; Wilhelmine Priess |  | births-misc film 1766537-5 p.110 |  |
+| Kison | Enoch | 1852-01-14 | Kulm | Christoph | Kison | Justina | Frasske |  |  | births-185x vol 828-14/71, image 18, reg 4, Chbk p.256 |  |
+| Kison | Louise | 1854-07-11 | Kulm | Christoph | Kison | Justina | Frasske |  |  | births-185x vol 828-14/79, image 38, reg 38, Chbk p.544 |  |
+| Kison | Anna Rosina | 1855-12-19 | Kulm | Christoph | Kison | Justina | Frasske |  |  | births-185x vol 828-14/87, image 37, reg 69, Chbk p.317 |  |
 | Kison | Gottfried | 1871-05-11 | Kulm | Daniel | Kison | Wilhelmine | Hille |  |  | births-187x vol 828-14/175, image 22, reg 28, Chbk p.391 |  |
 | Kison | Daniel | 1863-01-26 | Kulm | Friedrich | Kison | Christine | Stern |  |  | births-186x vol 828-14/131, image 28, reg 10, Chbk p.354 |  |
 | Kison | Gottfried | 1867-07-26 | Kulm | Friedrich | Kison | Christine | Stern |  |  | births-186x vol 828-14/154, image 28, reg 45, Chbk p.382 |  |
@@ -1198,6 +1610,9 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Kison | Caroline | 1884-10-17 | Kulm | Friedrich | Kison | Rosina | Radke |  |  | births-188x vol 828-14/261, image 43, reg 72, Chbk p.475 |  |
 | Kison | Michael | 1885-03-17 | Kulm | Friedrich | Kison | Christina | Stern |  |  | births-188x vol 828-14/274, image 27, reg 16, Chbk p.494 |  |
 | Kison | Anna Christine | 1834-11-19 | Kulm | Johann Christoph | Kison | Justine | Froske | Johann Dieno; Maria Bobermin; Karoline Hein |  | births-1824-1843 film 1766535-2 p.249 |  |
+| Kison | Wilhelmina | 1856-01-19 | Kulm | Ludwig | Kison | Christina | Radke |  |  | births-185x vol 828-14/87, image 38, reg 5, Chbk p.318 |  |
+| Kison | Daniel | 1857-10-06 | Kulm | Ludwig | Kison | Christina | Radke |  |  | births-185x vol 828-14/92, image 40, reg 71, Chbk p.395 |  |
+| Kison | August | 1858-10-18 | Kulm | Ludwig | Kison | Christina | Radke |  |  | births-185x vol 828-14/96, image 24, reg 60, Chbk p.306 |  |
 | Kison | Friedrich | 1861-03-02 | Kulm | Ludwig | Kison | Christine | Radke |  |  | births-186x vol 828-14/118, image 34, reg 14, Chbk p.35 |  |
 | Kison | Gottlieb | 1863-11-21 | Kulm | Ludwig | Kison | Christine | Radke |  |  | births-186x vol 828-14/135, image 22, reg 71, Chbk p.370 |  |
 | Kison | Caroline | 1868-01-18 | Kulm | Ludwig | Kison | Christine | Radke |  |  | births-186x vol 828-14/155, image 25, reg 4, Chbk p.334 |  |
@@ -1207,7 +1622,7 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Kison | Ludwig | 1830-10-12 | Kulm | Martin | Kison | Anna Rosine | Grams | Karl Selcho; Gottlieb Lobe; Rosine Gross |  | births-1824-1843 film 1766535-2 p.85; births-misc film 1766535 p.85 |  |
 | Kison | Samuel | 1833-03-31 | Kulm | Martin | Kison | Rosine | Grams | Martin Gross; Christian Lobe; Anna Hein |  | births-1824-1843 film 1766535-2 p.245 |  |
 | Kison | Gottlieb | 1836-01-20 | Kulm | Martin | Kison | Anna Rosine | Grams | Christoph Kiso; Gottlieb Biech; Wilhelmine Gross | recorded as Kiso | births-1824-1843 film 1766535-2 p.253 |  |
-| Kison | Karolina | 1841-04-09 | Kulm | Martin | Kison | Rosina | Grams | Christian Sauer; Jakob Kraft; Karolina Gross |  | births-1824-1843 film 1766535-2 p.272 |  |
+| Kison | Karolina | 1841-04-09 | Kulm | Martin | Kison | Rosina | Grams | Christian Sauer; Jakob Kraft; Karolina Gross |  | births-1824-1843 film 1766535-2 p.272; births-184x vol 828-14/30, image 12, reg 24, Chbk p.137 | births-184x: given name = Carolina / mother maiden = Krams |
 | Kison | Johann | 1868-11-06 | Kulm | Michael | Kison | Elisabeth | Breitkreuz |  |  | births-186x vol 828-14/155, image 28;29, reg 58, Chbk p.337 |  |
 | Kison | Martin | 1870-10-21 | Kulm | Michael | Kison | Elisabeth | Breitkreuz |  |  | births-187x vol 828-14/170, image 25, reg 63, Chbk p.377 |  |
 | Kison | Rebecka | 1875-09-29 | Kulm | Michael | Kison | Elisabeth | Breitkreuz |  |  | births-187x vol 828-14/202 pt. 1, image 26, reg 61, Chbk p.308 |  |
@@ -1215,10 +1630,19 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Kison | Wilhelmine | 1882-01-24 | Kulm | Michael | Kison | Elisabeth | Breitkreuz |  |  | births-188x vol 828-14/251, image 38, reg 9, Chbk p.460 |  |
 | Kison | Gustav | 1884-02-02 | Kulm | Michael | Kison | Elisabeth | Breitkreuz |  |  | births-188x vol 828-14/261, image 38, reg 6, Chbk p.470 |  |
 | Kison | Salome | 1885-12-16 | Kulm | Michael | Kison | Elisabeth | Breitkreuz |  |  | births-188x vol 828-14/274, image 32, reg 64, Chbk p.498 |  |
+| Kison | Wilhelm | 1845-12-28 | Kulm | Wilhelm | Kison | Anna Dorothea | Glass |  |  | births-184x vol 828-14/48, image 10, reg 53, Chbk p.26 |  |
+| Kison | Martin | 1847-11-04 | Kulm | Wilhelm | Kison | Anna | Glass |  | recorded as Klass | births-184x vol 828-14/50, image 10, reg 40, Chbk p.196 |  |
 | Kison | Caroline | 1849-02-15 | Kulm | Wilhelm | Kison | Dorothea | Glass | Johann Hinz; August Radke; Maria Radke |  | births-misc film 1766537-5 p.109 |  |
+| Kison | August | 1851-04-21 | Kulm | Wilhelm | Kison | Dorothea | Glass |  |  | births-185x vol 828-14/63, image 3, reg 24, Chbk p.247 |  |
+| Kison | Justina | 1853-07-08 | Kulm | Wilhelm | Kison | Dorothea | Glass |  |  | births-185x vol 828-14/78, image 20, reg 22, Chbk p.261 |  |
+| Kison | Carolina | 1854-10-08 | Kulm | Wilhelm | Kison | Wilhelmina | Lobe |  |  | births-185x vol 828-14/79, image 39, reg 58, Chbk p.545 |  |
 | Kisse | Gottlieb | 1885-09-03 | Kulm | Martin | Kisse | Wilhelmina | Radach |  |  | births-188x vol 828-14/274, image 30, reg 48, Chbk p.496 |  |
-| Kliem | Juliana | 1840-07-25 | Kulm | Friedrich | Kliem | Christine | Hoffmann | Wilhelm Tiede; Anna Graumann; Elisabeth Gust | recorded as Klien | births-1824-1843 film 1766535-2 p.269 |  |
+| Kliem | Juliana | 1840-07-25 | Kulm | Friedrich | Kliem | Christine | Hoffmann | Wilhelm Tiede; Anna Graumann; Elisabeth Gust | births-1824-1843: recorded as Klien | births-1824-1843 film 1766535-2 p.269; births-184x vol 828-14/25, image 12, reg 24, Chbk p.63 | births-184x: mother given = Christina |
 | Kliem | Wilhelmine | 1838-12-18 | Kulm | Wilhelm | Kliem | Maria | Briske | Wilhelmina Tiede; Maria Selcho; Jakob Henke |  | births-1824-1843 film 1766535-2 p.263 |  |
+| Kliem | Carolina | 1846-01-04 | Kulm | Wilhelm | Kliem | Maria | Brisske |  |  | births-184x vol 828-14/48, image 10, reg 1, Chbk p.26 |  |
+| Kliem | Wilhelm | 1847-05-23 | Kulm | Wilhelm | Kliem | Karolina | Brisske |  | recorded as Risske | births-184x vol 828-14/50, image 9, reg 17, Chbk p.195 |  |
+| Kliem | Susanna | 1850-02-04 | Kulm | Wilhelm | Kliem | Maria | Brisske |  |  | births-185x vol 828-14/59, image 16, reg 10, Chbk p.230 |  |
+| Kliem | Friedrich | 1854-05-15 | Kulm | Wilhelm | Kliem | Maria | Brisske |  |  | births-185x vol 828-14/79, image 38, reg 30, Chbk p.544 |  |
 | Kliem | Michael | 1869-09-17 | Kulm | Wilhelm | Kliem | Julianne | Wittchen |  |  | births-186x vol 828-14/169, image 26, reg 54, Chbk p.360 |  |
 | Kliem | Rosine | 1871-04-16 | Kulm | Wilhelm | Kliem | Julianne | Wittchen |  |  | births-187x vol 828-14/175, image 21, reg 22, Chbk p.390 |  |
 | Kliem | Johann | 1874-11-13 | Kulm | Wilhelm | Kliem | Julianne | Wittchen |  |  | births-187x vol 828-14/199, image 27, reg 72, Chbk p.264 |  |
@@ -1232,8 +1656,12 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Klinger | Wilhelmine | 1834-09-06 | Kulm | Christian | Klinger | Anna Elisabeth | Albrecht | Friedrich Schulz; Christian Bich; Anna Mueller |  | births-1824-1843 film 1766535-2 p.248 |  |
 | Klinger | Johann | 1837-07-20 | Kulm | Christian | Klinger | Elisabeth | Albrecht | Johann Erdmann; Peter Knop; Maria Hoenke |  | births-1824-1843 film 1766535-2 p.258 |  |
 | Klinger | Gottlieb | 1839-06-13 | Kulm | Christian | Klinger | Anna Elisabeth | Albrecht | Gottlieb Koenig; Johann Erdmann & wife Karoline |  | births-1824-1843 film 1766535-2 p.265 |  |
-| Klinger | Daniel | 1841-02-15 | Kulm | Christian | Klinger | Anna | Albrecht | Gottfried Hirschmann; Karl Lang; Eva Bartel |  | births-1824-1843 film 1766535-2 p.271 |  |
-| Klinger | Michael | 1843-09-29 | Kulm | Christian | Klinger | Anna Elisabeth | Albrecht | Christian Quast; Anna Maria Schrank; Wilhelmina Erdmann |  | births-1824-1843 film 1766535-2 p.279 |  |
+| Klinger | Daniel | 1841-02-15 | Kulm | Christian | Klinger | Anna | Albrecht | Gottfried Hirschmann; Karl Lang; Eva Bartel |  | births-1824-1843 film 1766535-2 p.271; births-184x vol 828-14/30, image 12, reg 18, Chbk p.137 |  |
+| Klinger | Michael | 1843-09-29 | Kulm | Christian | Klinger | Anna Elisabeth | Albrecht | Christian Quast; Anna Maria Schrank; Wilhelmina Erdmann |  | births-1824-1843 film 1766535-2 p.279; births-184x vol 828-14/38, image 12, reg 34, Chbk p.12 |  |
+| Klinger | Wilhelm | 1846-09-14 | Kulm | Christian | Klinger | Elisabeth | Albrecht |  |  | births-184x vol 828-14/48, image 12, reg 40, Chbk p.28 |  |
+| Klinger | Daniel | 1855-11-06 | Kulm | Friedrich | Klinger | Louise | Wirsche |  |  | births-185x vol 828-14/84, image 33, reg 55, Chbk p.583 |  |
+| Klinger | Johann | 1857-05-01 | Kulm | Friedrich | Klinger | Louise | Wirsche |  |  | births-185x vol 828-14/92, image 38, reg 34, Chbk p.393 |  |
+| Klinger | Karolina | 1859-01-20 | Kulm | Friedrich | Klinger | Louise | Wirsche |  |  | births-185x vol 828-14/98, image 25, reg 14, Chbk p.79 |  |
 | Klinger | Wilhelmine | 1862-07-29 | Kulm | Friedrich | Klinger | Louise | Wiersche |  |  | births-186x vol 828-14/120, image 30, reg 40, Chbk p.329 |  |
 | Klinger | Friedrich | 1864-08-20 | Kulm | Friedrich | Klinger | Louise | Wiersche |  |  | births-186x vol 828-14/135, image 25, reg 46, Chbk p.373 |  |
 | Klinger | Gottlieb | 1867-09-28 | Kulm | Friedrich | Klinger | Louise | Wiersche |  |  | births-186x vol 828-14/154, image 31, reg 68, Chbk p.384 |  |
@@ -1241,9 +1669,11 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Klukas | Eduard | 1878-09-09 | Kulm | Gottfried | Klukas | Friederike | Beierbach |  |  | births-187x vol 828-14/224, image 36, reg 54, Chbk p.336 |  |
 | Knoll | Salome | 1874-03-26 | Kulm | Karl | Knoll | Wilhelmine | Schelske |  |  | births-187x vol 828-14/199, image 24, reg 25, Chbk p.261 |  |
 | Knoll | Lydia | 1875-02-14 | Kulm | Karl | Knoll | Wilhelmine | Schelske |  |  | births-187x vol 828-14/202 pt. 1, image 23, reg 18, Chbk p.305 |  |
+| Knoll | Wilhelm | 1855-10-13 | Kulm | Wilhelm | Knoll | Wilhelmina | Krause |  |  | births-185x vol 828-14/84, image 33, reg 51, Chbk p.583 |  |
 | Knopp | Johann | 1881-10-04 | Kulm | August | Knopp | Regine | Moewes |  |  | births-188x vol 828-14/243, image 30, reg 59, Chbk p.419 |  |
 | Knopp | Maria | 1882-12-19 | Kulm | August | Knopp | Regine | Moewes |  |  | births-188x vol 828-14/251, image 44, reg 79, Chbk p.466 |  |
 | Knopp | Daniel | 1885-07-09 | Kulm | August | Knopp | Regine | Moewes |  |  | births-188x vol 828-14/274, image 30, reg 39, Chbk p.496 |  |
+| Knopp | Susanna | 1858-10-23 | Kulm | Christian | Knopp | Karolina | Hartfelder |  |  | births-185x vol 828-14/96, image 24, reg 63, Chbk p.306 |  |
 | Knopp | Daniel | 1870-09-02 | Kulm | Christian | Knopp | Justine | Koenig |  |  | births-187x vol 828-14/170, image 24, reg 49, Chbk p.376 |  |
 | Knopp | Johann | 1875-07-27 | Kulm | Christian | Knopp | Justine | Koenig |  | twin | births-187x vol 828-14/202 pt. 1, image 25, reg 45, Chbk p.307 |  |
 | Knopp | Michael | 1875-07-27 | Kulm | Christian | Knopp | Justine | Koenig |  | twin | births-187x vol 828-14/202 pt. 1, image 25, reg 46, Chbk p.307 |  |
@@ -1257,6 +1687,12 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Knopp | David | 1876-05-19 | Kulm | Immanuel | Knopp | Beate | Schulz |  |  | births-187x vol 828-14/213, image 26, reg 24, Chbk p.300 |  |
 | Knopp | Justine | 1879-01-08 | Kulm | Immanuel | Knopp | Beate | Schulz |  |  | births-187x vol 828-14/231, image 29, reg 2, Chbk p.438 |  |
 | Knopp | Karoline | 1824-02-21 | Kulm | Johann | Knopp | Rosine | Raddig | Christoph Kison; Susanna Schimke; Anna Sophie Fanselau | births-1824-1843: recorded as Knopff | births-1824-1843 film 1766535-2 p.7; births-misc film 1766535 p.7 |  |
+| Knopp | Karolina | 1845-03-08 | Kulm | Johann | Knopp | Amalia | Riss |  |  | births-184x vol 828-14/44, image 9, reg 20, Chbk p.48 |  |
+| Knopp | Wilhelmina | 1847-02-27 | Kulm | Johann | Knopp | Amalia | Riss |  | recorded as Friss | births-184x vol 828-14/50, image 8, reg 9, Chbk p.194 |  |
+| Knopp | August | 1850-01-19 | Kulm | Johann | Knopp | Amalia | Riss |  |  | births-185x vol 828-14/59, image 15, reg 7, Chbk p.229 |  |
+| Knopp | Magdalena | 1852-11-18 | Kulm | Johann | Knopp | Amalia | Riss |  |  | births-185x vol 828-14/71, image 20, reg 65, Chbk p.258 |  |
+| Knopp | Justina | 1855-04-07 | Kulm | Johann | Knopp | Amalia | Riss |  |  | births-185x vol 828-14/84, image 29, reg 20, Chbk p.579 |  |
+| Knopp | Maria | 1857-07-21 | Kulm | Johann | Knopp | Amalia | Riss |  |  | births-185x vol 828-14/92, image 39, reg 46, Chbk p.394 |  |
 | Knopp | Simon | 1859-12-01 | Kulm | Johann | Knopp | Amalia | Riss |  |  | births-186x vol 828-14/107, image 21, reg 3, Chbk p.357 |  |
 | Knopp | Christian | 1860-01-11 | Kulm | Johann | Koenig | Rosine | Worach |  | father's surname recorded as Koenig | births-186x vol 828-14/107, image 21, reg 13, Chbk p.357 |  |
 | Knopp | Marie | 1863-07-17 | Kulm | Johann | Knopp | Amalia | Riss |  |  | births-186x vol 828-14/131, image 30, reg 42, Chbk p.356 |  |
@@ -1279,7 +1715,13 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Knopp | Justine | 1884-05-09 | Kulm | Martin | Knopp | Louise | Bich |  |  | births-188x vol 828-14/261, image 40, reg 30, Chbk p.472 |  |
 | Knopp | Ludwig | 1837-05-19 | Kulm | Michael | Knopp | Wilhelmine | Bock | Ludwig Dobberstein; Johann Knopp; Rosine Knop |  | births-1824-1843 film 1766535-2 p.258 |  |
 | Knopp | Daniel | 1838-12-25 | Kulm | Michael | Knopp | Wilhelmine | Bock | Ludwig Hase; Peter Kurz; Karolina Doberstein |  | births-1824-1843 film 1766535-2 p.263 |  |
-| Knopp | Karolina | 1841-06-18 | Kulm | Michael | Knopp | Wilhelmine | Bock | Johann Rauter; Johann Raugust; Elisabetha Schelske | recorded as Knop | births-1824-1843 film 1766535-2 p.272 |  |
+| Knopp | Karolina | 1841-06-18 | Kulm | Michael | Knopp | Wilhelmine | Bock | Johann Rauter; Johann Raugust; Elisabetha Schelske | births-1824-1843: recorded as Knop | births-1824-1843 film 1766535-2 p.272; births-184x vol 828-14/30, image 13, reg 32, Chbk p.138 | births-184x: given name = Carolina |
+| Knopp | Wilhelmina | 1845-11-24 | Kulm | Michael | Knopp | Wilhelmina | Bock |  |  | births-184x vol 828-14/48, image 10, reg 47, Chbk p.26 |  |
+| Knopp | Martin | 1848-10-06 | Kulm | Michael | Knopp | Wilhelmina | Bock |  |  | births-184x vol 828-14/54, image 22, reg 34, Chbk p.231 |  |
+| Knopp | Justina | 1851-08-24 | Kulm | Michael | Knopp | Wilhelmina | Bock |  |  | births-185x vol 828-14/63, image 4, reg 38, Chbk p.248 |  |
+| Knopp | Louise | 1854-01-01 | Kulm | Michael | Knopp | Wilhelmina | Bock |  |  | births-185x vol 828-14/79, image 36, reg 3, Chbk p.542 |  |
+| Knopp | Michael | 1856-07-06 | Kulm | Michael | Knopp | Wilhelmina | Bock |  |  | births-185x vol 828-14/87, image 40, reg 40, Chbk p.320 |  |
+| Knopp | Gottlieb | 1859-07-20 | Kulm | Michael | Knopp | Wilhelmina | Bock |  |  | births-185x vol 828-14/98, image 28, reg 56, Chbk p.82 |  |
 | Knopp | Magdalene | 1868-02-16 | Kulm | Michael | Knopp | Louise | Isaak |  |  | births-186x vol 828-14/155, image 25, reg 11, Chbk p.334 |  |
 | Knopp | Justine | 1869-08-27 | Kulm | Michael | Knopp | Louise | Isaak |  |  | births-186x vol 828-14/169, image 26, reg 45, Chbk p.360 |  |
 | Knopp | Daniel | 1871-08-11 | Kulm | Michael | Knopp | Louise | Isaak |  |  | births-187x vol 828-14/175, image 22, reg 40, Chbk p.391 |  |
@@ -1297,18 +1739,24 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Knopp | Christian | 1833-10-18 | Kulm | Peter | Knopp | Rosine | Zahn | Martin Bartel; Wilhelm Winter; Maria Mewes |  | births-1824-1843 film 1766535-2 p.246 |  |
 | Knopp | Ludwig | 1836-01-25 | Kulm | Peter | Knopp | Rosine | Zahn | Michael Knopp; Ludwig Dobberstein; Rosine Wudel |  | births-1824-1843 film 1766535-2 p.253 |  |
 | Knopp | Daniel | 1838-04-05 | Kulm | Peter | Knopp | Rosine | Zahn | Ludwig Doberstein; Johann Knopf; Wilhelmine Winter | recorded as Knopf | births-1824-1843 film 1766535-2 p.262 |  |
-| Knopp | Michael | 1841-02-08 | Kulm | Peter | Knopp | Rosine | Zahn | Friederika Winter; Michael Knop; Karolina Dickhoff |  | births-1824-1843 film 1766535-2 p.271 |  |
-| Knopp | Wilhelmina | 1843-09-18 | Kulm | Peter | Knopp | Rosina | Zahn | Johann Gross; Michael Knopp; Eva Guse |  | births-1824-1843 film 1766535-2 p.279 |  |
+| Knopp | Michael | 1841-02-08 | Kulm | Peter | Knopp | Rosine | Zahn | Friederika Winter; Michael Knop; Karolina Dickhoff | births-184x: recorded as Knoop | births-1824-1843 film 1766535-2 p.271; births-184x vol 828-14/30, image 12, reg 15, Chbk p.137 | births-184x: mother given = Rosina |
+| Knopp | Wilhelmina | 1843-09-18 | Kulm | Peter | Knopp | Rosina | Zahn | Johann Gross; Michael Knopp; Eva Guse |  | births-1824-1843 film 1766535-2 p.279; births-184x vol 828-14/38, image 12, reg 32, Chbk p.12 |  |
+| Knopp | Imanuel | 1846-07-08 | Kulm | Peter | Knopp | Rosina | Zahn |  |  | births-184x vol 828-14/48, image 11, reg 27, Chbk p.27 |  |
 | Knopp | Gottlieb | 1849-04-08 | Kulm | Peter | Knopp | Rosine | Zahn | Michael Knopp; Johann Gross; Amalia Knopp |  | births-misc film 1766537-5 p.110 |  |
+| Knopp | Justina | 1851-12-04 | Kulm | Peter | Knopp | Rosina | Zahn |  |  | births-185x vol 828-14/63, image 5, reg 57, Chbk p.249 |  |
+| Knopp | Louise | 1854-07-19 | Kulm | Peter | Knopp | Rosina | Zahn |  |  | births-185x vol 828-14/79, image 38, reg 41, Chbk p.544 |  |
+| Knopp | August | 1858-04-09 | Kulm | Peter | Knopp | Rosina | Zahn |  |  | births-185x vol 828-14/96, image 22, reg 28, Chbk p.304 |  |
 | Knopp | Susanne | 1861-07-17 | Kulm | Peter | Knopp | Rosine | Zahn |  |  | births-186x vol 828-14/118, image 36, reg 46, Chbk p.37 |  |
 | Koenig | Wilhelm | 1827-10-22 | Kulm | Gottlieb | Koenig | Wilhelmine | Doehring | Johann Rauter; Johann Mueller; Justine Schulz |  | births-1824-1843 film 1766535-2 p.43; births-misc film 1766535 p.43 |  |
 | Koenig | Anna Rosine | 1828-10-04 | Kulm | Gottlieb | Koenig | Wilhelmine | Doering | Friedrich Mueller; Wilhelm Rauter; Rosine Doering |  | births-1824-1843 film 1766535-2 p.54; births-misc film 1766535 p.54 |  |
 | Koenig | Hanna Juliane | 1832-01-28 | Kulm | Gottlieb | Koenig | Wilhelmine | Doering | Johann Schulz; Johann Doering; Caroling Doering |  | births-1824-1843 film 1766535-2 p.102; births-misc film 1766535 p.102 |  |
 | Koenig | Anna Christine | 1836-01-24 | Kulm | Gottlieb | Koenig | Anna Dorothea | Kujat | Johann Friedrich Schulz; Anna Dorothea Schulz; Karoline Wirsch |  | births-1824-1843 film 1766535-2 p.253 |  |
 | Koenig | Wilhelmine | 1839-03-23 | Kulm | Gottlieb | Koenig | Anna Dorothea | Kujad | Johann Wirsch; Wilhelmine Burgemeister; Eva Bartel |  | births-1824-1843 film 1766535-2 p.264 |  |
-| Koenig | Christian | 1840-09-19 | Kulm | Gottlieb | Koenig | Dorothea | Kujath | Wilhelm Mottschall; Andreas Kujath; Eva Bartel |  | births-1824-1843 film 1766535-2 p.270 |  |
-| Koenig | Michael | 1843-01-24 | Kulm | Gottlieb | Koenig | Anna Dorothea | Kujath | Johann Kujath; Karolina Boettcher; Wilhelmine Kujath |  | births-1824-1843 film 1766535-2 p.277 |  |
+| Koenig | Christian | 1840-09-19 | Kulm | Gottlieb | Koenig | Dorothea | Kujath | Wilhelm Mottschall; Andreas Kujath; Eva Bartel |  | births-1824-1843 film 1766535-2 p.270; births-184x vol 828-14/25, image 12, reg 33, Chbk p.63 |  |
+| Koenig | Michael | 1843-01-24 | Kulm | Gottlieb | Koenig | Anna Dorothea | Kujath | Johann Kujath; Karolina Boettcher; Wilhelmine Kujath |  | births-1824-1843 film 1766535-2 p.277; births-184x vol 828-14/38, image 11, reg 7, Chbk p.11 |  |
 | Koenig | Louise | 1860-12-24 | Kulm | Gottlieb | Koenig | Dorothea | Kujath |  |  | births-186x vol 828-14/118, image 33, reg 81, Chbk p.34 |  |
+| Koenig | Daniel | 1856-01-17 | Kulm | Johann | Koenig | Rosina | Worach |  |  | births-185x vol 828-14/87, image 38, reg 3, Chbk p.318 |  |
+| Koenig | Johann | 1857-12-22 | Kulm | Johann | Koenig | Rosina | Worach |  |  | births-185x vol 828-14/96, image 20, reg 84, Chbk p.302 |  |
 | Koenig | Christine | 1862-02-25 | Kulm | Johann | Koenig | Rosine | Worach |  |  | births-186x vol 828-14/120, image 28, reg 15, Chbk p.327 |  |
 | Koenig | Alfred | 1863-10-29 | Kulm | Peter | Koenig | Caroline | Leischner |  |  | births-186x vol 828-14/131, image 31, reg 64b, Chbk p.357 |  |
 | Koenig | Emilie | 1867-09-05 | Kulm | Peter | Koenig | Caroline | Leischner |  |  | births-186x vol 828-14/154, image 29;30, reg 59, Chbk p.383 |  |
@@ -1320,12 +1768,18 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Kosel | Luise | 1825-01-24 | Kulm | Matthias | Kosel | Philippine | Dietrich | Karl Isak; Johann Flato and wife Louise |  | births-1824-1843 film 1766535-2 p.20; births-misc film 1766535 p.20 |  |
 | Koth | Wilhelmine | 1837-12-16 | Kulm | Friedrich | Koth | Christine | Haensel | Johann Leischner; Michael Radke; Rosine Sperling |  | births-1824-1843 film 1766535-2 p.260 |  |
 | Koth | Louise | 1839-08-13 | Kulm | Friedrich | Koth | Christine | Hensel | Johann Leischner; Louise Haase; Louise Dalmann |  | births-1824-1843 film 1766535-2 p.265 |  |
-| Koth | Justine | 1841-08-08 | Kulm | Friedrich | Koth | Christina | Haensel | Johann Hoenke; Anna Dorothea Flegel; Johanna Frinder |  | births-1824-1843 film 1766535-2 p.272 |  |
+| Koth | Justine | 1841-08-08 | Kulm | Friedrich | Koth | Christina | Haensel | Johann Hoenke; Anna Dorothea Flegel; Johanna Frinder |  | births-1824-1843 film 1766535-2 p.272; births-184x vol 828-14/30, image 13, reg 37, Chbk p.138 | births-184x: given name = Justina / mother maiden = Hensel |
 | Koth | Karolina | 1844-06-14 | Kulm | Friedrich | Koth | Christina | Hensel | Gottlieb Guss; Rosina Schimke; Wilhelmina Leischner |  | births-misc film 1766537-5 p.96 |  |
+| Koth | Friedrich | 1846-12-20 | Kulm | Friedrich | Koth | Christina | Hensel |  |  | births-184x vol 828-14/50, image 8, reg 56, Chbk p.194 |  |
 | Koth | Daniel | 1849-02-08 | Kulm | Friedrich | Koth | Christine | Hensel | Martin Hensel; Rosine Leischner; Louise Hass |  | births-misc film 1766537-5 p.109 |  |
+| Koth | August | 1851-03-27 | Kulm | Friedrich | Koth | Christina | Hensel |  |  | births-185x vol 828-14/63, image 3, reg 19, Chbk p.247 |  |
+| Koth | Johann | 1853-10-20 | Kulm | Friedrich | Koth | Christina | Koth |  |  | births-185x vol 828-14/78, image 23, reg 46, Chbk p.263 |  |
+| Koth | Gottlieb | 1856-02-19 | Kulm | Friedrich | Koth | Christina | Hensel |  |  | births-185x vol 828-14/87, image 38, reg 13, Chbk p.318 |  |
+| Koth | Daniel | 1859-02-05 | Kulm | Friedrich | Koth | Christina | Hensel |  |  | births-185x vol 828-14/98, image 26, reg 20, Chbk p.80 |  |
 | Koth | David | 1861-10-16 | Kulm | Friedrich | Koth | Christine | Hensel |  |  | births-186x vol 828-14/118, image 38, reg 69, Chbk p.39 |  |
 | Koth | Martin | 1832-09-29 | Kulm | Wilhelm | Koth | Anna | Pelz | Michael Dalmann; Friedrich Wolf; Susanne Hensel |  | births-1824-1843 film 1766535-2 p.102; births-misc film 1766535 p.102 |  |
 | Koth | Justine | 1834-10-26 | Kulm | Wilhelm | Koth | Anna | Pelz | Gottlieb Hass; Christoph Boettger & wife Susanne |  | births-1824-1843 film 1766535-2 p.249 |  |
+| Kraehenbring | Ferdinand | 1848-05-18 | Kulm | Friedrich | Kraehenbring | Dorothea | Kaldun |  | recorded as Gregenbruenck | births-184x vol 828-14/54, image 20, reg 14, Chbk p.229 |  |
 | Kraehenbring | Friedrich | 1871-09-10 | Kulm | Ludwig | Kraehenbring | Rosine | Mueller |  |  | births-187x vol 828-14/175, image 23, reg 48, Chbk p.392 |  |
 | Kraft | Regine | 1863-12-25 | Kulm | Gottlieb | Kraft | Christine | Zahn |  |  | births-186x vol 828-14/135, image 22, reg 82, Chbk p.370 |  |
 | Kraft | Louise | 1867-08-28 | Kulm | Gottlieb | Kraft | Christine | Zahn |  |  | births-186x vol 828-14/154, image 29;30, reg 56, Chbk p.383 |  |
@@ -1334,11 +1788,16 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Kraft | Marie | 1875-04-20 | Kulm | Gottlieb | Kraft | Christine | Zahn |  |  | births-187x vol 828-14/202 pt. 1, image 24, reg 34, Chbk p.306 |  |
 | Kraft | Salome | 1878-02-09 | Kulm | Gottlieb | Kraft | Christine | Zahn |  |  | births-187x vol 828-14/224, image 33, reg 12, Chbk p.333 |  |
 | Kraft | Gottfried | 1882-12-10 | Kulm | Gottlieb | Kraft | Christina | Zahn |  |  | births-188x vol 828-14/251, image 44, reg 78, Chbk p.466 |  |
-| Kraft | Gottlieb | 1842-12-31 | Kulm | Jacob | Kraft | Carolina | Hein | Christoph Kison; Gottlieb Huelle; Wilhelmina Priess |  | births-1824-1843 film 1766535-2 p.277; births-misc film 1766535-2 p.277 |  |
+| Kraft | Gottlieb | 1842-12-31 | Kulm | Jacob | Kraft | Carolina | Hein | Christoph Kison; Gottlieb Huelle; Wilhelmina Priess |  | births-1824-1843 film 1766535-2 p.277; births-misc film 1766535-2 p.277; births-184x vol 828-14/38, image 11, reg 4, Chbk p.11 | births-184x: father = Jakob / mother given = Karolina |
+| Kraft | Johann | 1851-01-05 | Kulm | Jacob | Kraft | Carolina | Hein |  |  | births-185x vol 828-14/63, image 2, reg 2, Chbk p.246 |  |
+| Kraft | Christina | 1853-08-19 | Kulm | Jacob | Kraft | Carolina | Hein |  |  | births-185x vol 828-14/78, images 21–22, reg 28, Chbk p.262 |  |
+| Kraft | Jacob | 1858-03-01 | Kulm | Jacob | Kraft | Karolina | Hein |  |  | births-185x vol 828-14/96, image 21, reg 20, Chbk p.303 |  |
 | Kraft | Friedrich | 1836-04-07 | Kulm | Jakob | Kraft | Karoline | Hein | Christian Roloff; Wilhelm Kliem; Henriette Roloff |  | births-1824-1843 film 1766535-2 p.254 |  |
 | Kraft | Justine | 1837-10-22 | Kulm | Jakob | Kraft | Karoline | Hein | Michael Flegel; Wilhelmine Roloff; Elisabeth Kliem |  | births-1824-1843 film 1766535-2 p.259 |  |
 | Kraft | Christian | 1839-05-01 | Kulm | Jakob | Kraft | Karoline | Hein | Christoph Kison; Wilhelm Brieske; Louise Wittiche |  | births-1824-1843 film 1766535-2 p.264 |  |
-| Kraft | Michael | 1840-09-07 | Kulm | Jakob | Kraft | Karoline | Hein | Christoph Kison; Wilhelm Priess; Anna Flegel |  | births-1824-1843 film 1766535-2 p.269 |  |
+| Kraft | Michael | 1840-09-07 | Kulm | Jakob | Kraft | Karoline | Hein | Christoph Kison; Wilhelm Priess; Anna Flegel |  | births-1824-1843 film 1766535-2 p.269; births-184x vol 828-14/25, image 12, reg 30, Chbk p.63 | births-184x: mother given = Karolina |
+| Kraft | Wilhelmina | 1845-11-29 | Kulm | Jakob | Kraft | Karolina | Hein |  |  | births-184x vol 828-14/48, image 10, reg 48, Chbk p.26 |  |
+| Kraft | Daniel | 1847-04-26 | Kulm | Jakob | Kraft | Karolina | Hein |  |  | births-184x vol 828-14/50, image 9, reg 15, Chbk p.195 |  |
 | Kraft | Gottlieb | 1861-03-08 | Kulm | Michael | Kraft | Katharine | Jeske |  | recorded as Jesske | births-186x vol 828-14/118, image 34, reg 16, Chbk p.35 |  |
 | Kraft | Karoline | 1862-03-30 | Kulm | Michael | Kraft | Katharine | Jeske |  | recorded as Jesske | births-186x vol 828-14/120, image 29, reg 21, Chbk p.328 |  |
 | Kraft | Jacob | 1864-01-25 | Kulm | Michael | Kraft | Katharine | Jeske |  |  | births-186x vol 828-14/135, image 23, reg 5, Chbk p.371 |  |
@@ -1351,6 +1810,10 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Kroll | Martin | 1875-09-28 | Kulm | August | Kroll | Louise | Doering |  |  | births-187x vol 828-14/202 pt. 1, image 26, reg 60, Chbk p.308 |  |
 | Kroll | Johann | 1876-11-28 | Kulm | August | Kroll | Louise | Doering |  |  | births-187x vol 828-14/219, image 23, reg 82, Chbk p.285 |  |
 | Kroll | Salome | 1878-02-25 | Kulm | August | Kroll | Louise | Doering |  |  | births-187x vol 828-14/224, image 33, reg 15, Chbk p.333 |  |
+| Kroll | Wilhelmina | 1852-10-14 | Kulm | Christoph | Kroll | Catharina | Klaiber |  |  | births-185x vol 828-14/71, image 20, reg 58, Chbk p.258 |  |
+| Kroll | Louise | 1853-10-19 | Kulm | Christoph | Kroll | Catharina | Klaiber |  |  | births-185x vol 828-14/78, image 23, reg 45, Chbk p.263 |  |
+| Kroll | Christina | 1856-05-19 | Kulm | Christoph | Kroll | Catharina | Klaiber |  |  | births-185x vol 828-14/87, image 39, reg 28, Chbk p.319 |  |
+| Kroll | Justina | 1858-07-02 | Kulm | Christoph | Kroll | Catharina | Klaiber |  |  | births-185x vol 828-14/96, image 23, reg 42, Chbk p.305 |  |
 | Kroll | Otto | 1876-02-29 | Kulm | Daniel | Kroll | Louise | Doering |  |  | births-187x vol 828-14/213, image 25, reg 11, Chbk p.299 |  |
 | Kroll | Magdalene | 1877-10-28 | Kulm | Daniel | Kroll | Justine | Zahn |  |  | births-187x vol 828-14/219, image 27, reg 61, Chbk p.289 |  |
 | Kroll | Nathanael | 1878-12-13 | Kulm | Daniel | Kroll | Justine | Zahn |  |  | births-187x vol 828-14/231, image 28, reg 82, Chbk p.437 |  |
@@ -1371,8 +1834,13 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Kroll | Daniel | 1833-06-28 | Kulm | Johann | Kroll | Louise | Radke | Johann Haase; Rosine Schimke geb. Heinschel | recorded as Krol | births-1824-1843 film 1766535-2 p.245 |  |
 | Kroll | August | 1835-11-26 | Kulm | Johann | Kroll | Louise | Radke | Martin Bartel; Friedrich Schimke; Rosine Schimke |  | births-1824-1843 film 1766535-2 p.252 |  |
 | Kroll | Johann | 1838-03-01 | Kulm | Johann | Kroll | Louise | Radke | Johann Erdmann; Michael Schimke; Rosine Hoffmann |  | births-1824-1843 film 1766535-2 p.261 |  |
-| Kroll | Justina | 1840-05-08 | Kulm | Johann | Kroll | Louise | Radke | Johann Erdmann; Johann Hase; Eleonore Bieg |  | births-1824-1843 film 1766535-2 p.269 |  |
-| Kroll | Gottlieb | 1843-02-16 | Kulm | Johann | Kroll | Louisa | Radke | Michael Buech; Samuel Roedel; Christina Wolf |  | births-1824-1843 film 1766535-2 p.277 |  |
+| Kroll | Justina | 1840-05-08 | Kulm | Johann | Kroll | Louise | Radke | Johann Erdmann; Johann Hase; Eleonore Bieg |  | births-1824-1843 film 1766535-2 p.269; births-184x vol 828-14/25, image 12, reg 19, Chbk p.63 | births-184x: mother given = Louisa |
+| Kroll | Gottlieb | 1843-02-16 | Kulm | Johann | Kroll | Louisa | Radke | Michael Buech; Samuel Roedel; Christina Wolf |  | births-1824-1843 film 1766535-2 p.277; births-184x vol 828-14/38, image 11, reg 10, Chbk p.11 |  |
+| Kroll | Christina Maria | 1845-10-12 | Kulm | Johann | Kroll | Louisa | Radke |  |  | births-184x vol 828-14/44, image 10, reg 44, Chbk p.49 |  |
+| Kroll | Michael | 1848-09-06 | Kulm | Johann | Kroll | Louise | Radke |  |  | births-184x vol 828-14/54, image 21, reg 29, Chbk p.230 |  |
+| Kroll | Jacob | 1851-08-01 | Kulm | Johann | Kroll | Louisa | Radke |  |  | births-185x vol 828-14/63, image 4, reg 34, Chbk p.248 |  |
+| Kroll | Daniel | 1853-08-27 | Kulm | Johann | Kroll | Louise | Radke |  |  | births-185x vol 828-14/78, images 21–22, reg 29, Chbk p.262 |  |
+| Kroll | Karolina | 1858-02-26 | Kulm | Johann | Kroll | Louise | Radke |  |  | births-185x vol 828-14/96, image 21, reg 17, Chbk p.303 |  |
 | Kroll | Gottlieb | 1863-11-30 | Kulm | Johann | Kroll | Katharina | Goetz |  |  | births-186x vol 828-14/135, image 22, reg 72, Chbk p.370 |  |
 | Kroll | Christian | 1867-01-04 | Kulm | Johann | Kroll | Katharina | Goetz |  |  | births-186x vol 828-14/154, image 25, reg 1, Chbk p.379 |  |
 | Kroll | Johann | 1869-09-25 | Kulm | Johann | Kroll | Katharina | Goetz |  |  | births-186x vol 828-14/169, image 26, reg 56, Chbk p.360 |  |
@@ -1381,7 +1849,7 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Krueger | Anna Elisabeth | 1828-04-20 | Kulm | Michael | Krueger | Anna Elisabeth | Brandenburger | Johann Zahn; Michael Isaak; Anna Krueger |  | births-1824-1843 film 1766535-2 p.53; births-misc film 1766535 p.53 |  |
 | Krueger | Johann | 1830-06-28 | Kulm | Michael | Krueger | Anna Elisabeth | Brandenburger | Friedrich Mewes; Johann Priess; Eva Rosine Zahn |  | births-1824-1843 film 1766535-2 p.85; births-misc film 1766535 p.85 |  |
 | Krueger | Maria | 1833-01-26 | Kulm | Michael | Krueger | Anna Elisabeth | Brandenburger | Friedrich Schulz; Michael Mueck; Maria Hoenke |  | births-1824-1843 film 1766535-2 p.245 |  |
-| Kuebler | Eva | 1841-09-25 | Kulm | Gottlieb | Kuebler | Rosina | Glass | Christian Glass; Eva Jess; Rosina Hinz |  | births-1824-1843 film 1766535-2 p.273 |  |
+| Kuebler | Eva | 1841-09-25 | Kulm | Gottlieb | Kuebler | Rosina | Glass | Christian Glass; Eva Jess; Rosina Hinz |  | births-1824-1843 film 1766535-2 p.273; births-184x vol 828-14/30, image 13, reg 44, Chbk p.138 |  |
 | Kuhn | David | 1869-10-08 | Kulm | August | Kuhn | Louise | Lobe |  |  | births-186x vol 828-14/169, image 27, reg 60, Chbk p.361 |  |
 | Kuhn | Nathanael | 1874-03-22 | Kulm | August | Kuhn | Louise | Lobe |  |  | births-187x vol 828-14/199, image 24, reg 23, Chbk p.261 |  |
 | Kuhn | Salome | 1876-07-08 | Kulm | August | Kuhn | Louise | Lobe |  |  | births-187x vol 828-14/213, image 27, reg 40, Chbk p.301 |  |
@@ -1389,13 +1857,19 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Kuhn | dau | 1881-08-25 | Kulm | August | Kuhn | Louise | Lobe |  | stillborn | births-188x vol 828-14/243, image 29, reg 45, Chbk p.418 |  |
 | Kuhn | Ottilie | 1882-12-09 | Kulm | August | Kuhn | Louise | Lobe |  |  | births-188x vol 828-14/251, image 44, reg 77, Chbk p.466 |  |
 | Kuhn | Emilie | 1885-08-31 | Kulm | August | Kuhn | Louise | Lobe |  |  | births-188x vol 828-14/274, image 30, reg 47, Chbk p.496 |  |
-| Kuhn | Samuel | 1843-03-14 | Kulm | Martin | Kuhn | Henriette | Raugust | Samuel Kuhn; Karl Isaak; Christina Raugust |  | births-1824-1843 film 1766535-2 p.277 |  |
+| Kuhn | Samuel | 1843-03-14 | Kulm | Martin | Kuhn | Henriette | Raugust | Samuel Kuhn; Karl Isaak; Christina Raugust |  | births-1824-1843 film 1766535-2 p.277; births-184x vol 828-14/38, image 11, reg 12, Chbk p.11 |  |
+| Kuhn | August | 1845-01-09 | Kulm | Martin | Kuhn | Henriette | Raugust |  |  | births-184x vol 828-14/44, image 9, reg 10, Chbk p.48 |  |
+| Kuhn | Wilhelmina | 1847-07-27 | Kulm | Martin | Kuhn | Henriette | Raugust |  |  | births-184x vol 828-14/50, image 9, reg 28, Chbk p.195 |  |
+| Kuhn | Christina | 1850-03-27 | Kulm | Martin | Kuhn | Heinriette | Raugust |  |  | births-185x vol 828-14/59, image 16, reg 22, Chbk p.230 |  |
+| Kuhn | Carolina | 1852-08-24 | Kulm | Martin | Kuhn | Heinriette | Raugust |  |  | births-185x vol 828-14/71, image 20, reg 45, Chbk p.258 |  |
+| Kuhn | Justina | 1855-02-09 | Kulm | Martin | Kuhn | Heinriette | Raugust |  |  | births-185x vol 828-14/84, image 28, reg 11, Chbk p.578 |  |
+| Kuhn | Juliana | 1857-08-24 | Kulm | Martin | Kuhn | Heinriette | Raugust |  |  | births-185x vol 828-14/92, image 39, reg 55, Chbk p.394 |  |
 | Kuhn | Louise | 1860-04-01 | Kulm | Martin | Kuhn | Heinriette | Raugust |  |  | births-186x vol 828-14/107, image 22, reg 30, Chbk p.358 |  |
 | Kuhn | Marie | 1861-06-16 | Kulm | Martin | Kuhn | Henriette | Raugust |  |  | births-186x vol 828-14/118, image 36, reg 40, Chbk p.37 |  |
 | Kuhn | Magdalene | 1864-03-25 | Kulm | Martin | Kuhn | Henriette | Raugust |  |  | births-186x vol 828-14/135, image 24, reg 22, Chbk p.372 |  |
 | Kuhn | Johann | 1871-04-13 | Kulm | Samuel | Kuhn | Karoline | Raugust |  |  | births-187x vol 828-14/175, image 21, reg 21, Chbk p.390 |  |
 | Kupke | Christina | 1838-01-05 | Kulm | Johann | Kupke | Louise | Dobberstein | Christian Banko; Jakob Hinz; Eva Schimke | illegitimate; Louise is widowed Puepke, parents not married | births-1824-1843 film 1766535-2 p.261 |  |
-| Kupke | Gottfried | 1839-10-11 | Kulm | Johann | Kupke | Louise | Doberstein | Johann Doberstein; Jakob Hintz; Louisa Hoffmann | Louise is widowed Puepke, maiden name Doberstein | births-1824-1843 film 1766535-2 p.266 |  |
+| Kupke | Gottfried | 1839-10-11 | Kulm | Johann | Kupke | Louise | Doberstein | Johann Doberstein; Jakob Hintz; Louisa Hoffmann | Louise is widowed Puepke, maiden name Doberstein | births-1824-1843 film 1766535-2 p.266 | births-1824-1843: mother maiden = Puepke |
 | Kurz | Salome | 1882-11-20 | Kulm | Friedrich | Kurz | Margaretha | Gross |  |  | births-188x vol 828-14/251, image 44, reg 75, Chbk p.466 |  |
 | Kurz | Christian | 1879-04-02 | Kulm | Jakob | Kurz | Elisabeth | Stepper |  |  | births-187x vol 828-14/231, image 29, reg 14, Chbk p.438 |  |
 | Laengner | Karl Friedrich | 1826-03-09 | Kulm | Daniel | Laengner | Karoline | Lobe | Christian Mueller; Karl Sidon; Anna Sophie Fanselau |  | births-1824-1843 film 1766535-2 p.31; births-misc film 1766535 p.31 |  |
@@ -1414,14 +1888,22 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Leischner | Lydie | 1885-02-12 | Kulm | Daniel | Leischner | Karolina | Sperling |  |  | births-188x vol 828-14/274, image 26, reg 10, Chbk p.493 |  |
 | Leischner | Caroline | 1885-12-12 | Kulm | Daniel | Leischner | Karolina | Graumann |  |  | births-188x vol 828-14/274, image 32, reg 62, Chbk p.498 |  |
 | Leischner | Louise | 1849-09-05 | Kulm | Friedrich | Leischner | Rosine | Mueller | Gottfried Marks; Adam Gross; Louise Leischner |  | births-misc film 1766537-5 p.111 |  |
-| Leischner | Justina | 1841-04-28 | Kulm | Gottfried | Leischner | Rosina | Mueller | Gottlieb Graumann; Wilhelmina Leischner; Wilhelmina Mueller |  | births-1824-1843 film 1766535-2 p.272 |  |
-| Leischner | Rosina | 1843-07-03 | Kulm | Gottfried | Leischner | Rosina | Mueller | Gottfried Marks; Gottlieb Sperling; Beata Boettcher |  | births-1824-1843 film 1766535-2 p.279 |  |
+| Leischner | Justina | 1841-04-28 | Kulm | Gottfried | Leischner | Rosina | Mueller | Gottlieb Graumann; Wilhelmina Leischner; Wilhelmina Mueller | births-184x: recorded as Leuschner | births-1824-1843 film 1766535-2 p.272; births-184x vol 828-14/30, image 12, reg 25, Chbk p.137 |  |
+| Leischner | Rosina | 1843-07-03 | Kulm | Gottfried | Leischner | Rosina | Mueller | Gottfried Marks; Gottlieb Sperling; Beata Boettcher |  | births-1824-1843 film 1766535-2 p.279; births-184x vol 828-14/38, image 12, reg 27, Chbk p.12 |  |
+| Leischner | Johann | 1847-06-25 | Kulm | Gottfried | Leischner | Rosina | Mueller |  |  | births-184x vol 828-14/50, image 9, reg 21, Chbk p.195 |  |
+| Leischner | Wilhelmina | 1852-02-24 | Kulm | Gottfried | Leischner | Rosina | Mueller |  |  | births-185x vol 828-14/71, image 18, reg 14, Chbk p.256 |  |
+| Leischner | Beata | 1854-08-10 | Kulm | Gottfried | Leischner | Rosina | Mueller |  |  | births-185x vol 828-14/79, image 38, reg 48, Chbk p.544 |  |
+| Leischner | Daniel | 1857-01-17 | Kulm | Gottfried | Leischner | Rosina | Mueller |  |  | births-185x vol 828-14/92, image 36, reg 5, Chbk p.391 |  |
+| Leischner | Louise | 1859-10-24 | Kulm | Gottfried | Leischner | Rosina | Mueller |  |  | births-185x vol 828-14/98, image 29, reg 73, Chbk p.83 |  |
 | Leischner | Gottfried | 1862-09-09 | Kulm | Gottfried | Leischner | Rosine | Mueller |  |  | births-186x vol 828-14/120, image 30, reg 49, Chbk p.329 |  |
 | Leischner | Gottlieb | 1825-06-28 | Kulm | Gottlieb | Leischner | Dorothea | Hiller | Johann Marks; Gottlieb Sperling; Beate Marks |  | births-1824-1843 film 1766535-2 p.20; births-misc film 1766535 p.20 |  |
 | Leischner | Johann | 1827-12-03 | Kulm | Gottlieb | Leischner | Dorothea | Hueller | Gottlieb Sperling; Karl Sidon; Wilhelmine Werling? |  | births-1824-1843 film 1766535-2 p.43; births-misc film 1766535 p.43 |  |
 | Leischner | Justine | 1829-09-08 | Kulm | Gottlieb | Leischner | Dorothea | Hueller | Georg Marks; Martin Boettcher; Juliane Schulz |  | births-1824-1843 film 1766535-2 p.64; births-misc film 1766535 p.64 |  |
 | Leischner | Louise | 1832-02-06 | Kulm | Gottlieb | Leischner | Anna Dorothea | Hille | Johann Gross; Gottlieb Lobe; Justine Sidon |  | births-1824-1843 film 1766535-2 p.102; births-misc film 1766535 p.102 |  |
 | Leischner | Martin | 1835-01-01 | Kulm | Gottlieb | Leischner | Dorothea | Hille | Christian Lobe; Johann Gross; Christina Lobe |  | births-1824-1843 film 1766535-2 p.249 |  |
+| Leischner | Daniel | 1856-08-14 | Kulm | Gottlieb | Leischner | Louise | Gross |  |  | births-185x vol 828-14/87, image 40, reg 50, Chbk p.320 |  |
+| Leischner | Johann | 1857-12-07 | Kulm | Gottlieb | Leischner | Louise | Gross |  |  | births-185x vol 828-14/96, image 20, reg 79, Chbk p.302 |  |
+| Leischner | Regina | 1859-01-25 | Kulm | Gottlieb | Leischner | Louise | Gross |  |  | births-185x vol 828-14/98, image 26, reg 16, Chbk p.80 |  |
 | Leischner | David | 1861-02-26 | Kulm | Gottlieb | Leischner | Louise | Gross |  |  | births-186x vol 828-14/118, image 34, reg 12, Chbk p.35 |  |
 | Leischner | Louise | 1863-03-22 | Kulm | Gottlieb | Leischner | Louise | Gross |  |  | births-186x vol 828-14/131, image 29, reg 23, Chbk p.355 |  |
 | Leischner | Marie | 1867-09-06 | Kulm | Gottlieb | Leischner | Louise | Gross |  |  | births-186x vol 828-14/154, image 29;30, reg 60, Chbk p.383 |  |
@@ -1434,13 +1916,17 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Leischner | Gottlieb | 1832-09-26 | Kulm | Johann | Leischner | Charlotte | Sido | Carl Gross; Michael Marks; Dorothea Leischner |  | births-1824-1843 film 1766535-2 p.102; births-misc film 1766535 p.102 |  |
 | Leischner | Johann | 1835-02-14 | Kulm | Johann | Leischner | Charlotte | Sidon | Martin Hensel; Carl Sidon; Anna Louise Isaak |  | births-1824-1843 film 1766535-2 p.250 |  |
 | Leischner | Louise | 1838-03-26 | Kulm | Johann | Leischner | Charlotte | Sidon | Gottlieb Hass; Anna Elisabeth Isaak; Christine Koth |  | births-1824-1843 film 1766535-2 p.262 |  |
-| Leischner | Martin | 1840-11-02 | Kulm | Johann | Leischner | Charlotte | Sidon | Friedrich Koth; Karl Sidon; Maria Gross |  | births-1824-1843 film 1766535-2 p.270 |  |
-| Leischner | Daniel | 1843-06-24 | Kulm | Johann | Leischner | Charlotte | Sidon | Karl Isaak; Christina Koth; Justina Sidon |  | births-1824-1843 film 1766535-2 p.279 |  |
+| Leischner | Martin | 1840-11-02 | Kulm | Johann | Leischner | Charlotte | Sidon | Friedrich Koth; Karl Sidon; Maria Gross |  | births-1824-1843 film 1766535-2 p.270; births-184x vol 828-14/25, image 13, reg 42, Chbk p.64 | births-184x: mother given = Charlotta |
+| Leischner | Daniel | 1843-06-24 | Kulm | Johann | Leischner | Charlotte | Sidon | Karl Isaak; Christina Koth; Justina Sidon |  | births-1824-1843 film 1766535-2 p.279; births-184x vol 828-14/38, image 12, reg 25, Chbk p.12 | births-184x: mother given = Charlotta |
+| Leischner | Justina | 1847-02-21 | Kulm | Johann | Leischner | Charlotta | Sidon |  |  | births-184x vol 828-14/50, image 8, reg 7, Chbk p.194 |  |
+| Leischner | Christina | 1850-09-14 | Kulm | Johann | Leischner | Charlotte | Sidon |  |  | births-185x vol 828-14/59, image 17, reg 35, Chbk p.231 |  |
+| Leischner | Daniel | 1858-08-20 | Kulm | Johann | Leischner | Maria | Warnke |  |  | births-185x vol 828-14/96, image 23, reg 50, Chbk p.305 |  |
 | Leischner | David | 1860-11-08 | Kulm | Johann | Leischner | Maria | Warnke |  | twin | births-186x vol 828-14/107, image 25, reg 78, Chbk p.361 |  |
 | Leischner | Julianne | 1860-11-08 | Kulm | Johann | Leischner | Maria | Warnke |  | twin | births-186x vol 828-14/107, image 25, reg 79, Chbk p.361 |  |
 | Leischner | Karoline | 1862-05-29 | Kulm | Johann | Leischner | Justine | Hass |  |  | births-186x vol 828-14/120, image 29, reg 29, Chbk p.328 |  |
 | Leischner | Lydia | 1864-01-19 | Kulm | Johann | Leischner | Justine | Hass |  |  | births-186x vol 828-14/135, image 23, reg 4, Chbk p.371 |  |
 | Leischner | Caroline | 1884-09-03 | Kulm | Johann | Leischner | Louise | Schulz |  |  | births-188x vol 828-14/261, image 42, reg 54, Chbk p.474 |  |
+| Leischner | Daniel | 1858-02-28 | Kulm | Martin | Leischner | Justina | Doberstein |  | recorded as Dobberstein | births-185x vol 828-14/96, image 21, reg 19, Chbk p.303 |  |
 | Leischner | Johann | 1859-12-31 | Kulm | Martin | Leischner | Justina | Doberstein |  | recorded as Dobberstein | births-186x vol 828-14/107, image 21, reg 11, Chbk p.357 |  |
 | Leischner | Gottlieb | 1862-06-16 | Kulm | Martin | Leischner | Justina | Doberstein |  |  | births-186x vol 828-14/120, image 29, reg 32, Chbk p.328 |  |
 | Leischner | Louise | 1867-01-08 | Kulm | Martin | Leischner | Justina | Doberstein |  |  | births-186x vol 828-14/154, image 25, reg 3, Chbk p.379 |  |
@@ -1459,12 +1945,21 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Lemke | Christian Friedrich | 1839-12-13 | Kulm | Ludwig | Lemke | Rosine | Noetzel | Heinrich Lobe; Eleonore Bieg; Carolina Raugust | recorded as Lempke | births-1824-1843 film 1766535-2 p.267 |  |
 | Lemke | Anna Christina | 1842-04-07 | Kulm | Ludwig | Lemke | Anna Rosina | Nezel | Ludwig Fredrich; Karl Bobermin; Johanna Flatin | births-1824-1843: reocrded as Lemge & Nezel / births-misc: aka Noetzel | births-1824-1843 film 1766535-2 p.274; births-misc film 1766535-2 p.274 | births-misc: surname = Lemge |
 | Lemke | Daniel | 1844-11-12 | Kulm | Ludwig | Lemke | Rosina | Netzel | Ludwig Fredrich; Gottlieb Flato; Louisa Bobermin | aka Noetzel | births-misc film 1766537-5 p.96 |  |
+| Lemke | Susanna | 1847-03-05 | Kulm | Ludwig | Lemke | Rosina | Noetzel |  | recorded as Notzel | births-184x vol 828-14/50, image 8, reg 10, Chbk p.194 |  |
+| Lemke | August | 1850-01-04 | Kulm | Ludwig | Lemke | Rosina | Noetzel |  |  | births-185x vol 828-14/59, image 15, reg 1, Chbk p.229 |  |
+| Lemke | Christina | 1851-12-04 | Kulm | Ludwig | Lemke | Rosina | Noetzel |  |  | births-185x vol 828-14/63, image 5, reg 58, Chbk p.249 |  |
 | Lemke | Friedrich | 1839-02-22 | Kulm | Michael | Lemke | Anna Dorothea | Schulz | Gottlieb Schulz; Andreas Wegner; Louisa Dalmann | recorded as Lempke | births-1824-1843 film 1766535-2 p.264 |  |
-| Lemke | Julianna | 1841-01-11 | Kulm | Michael | Lemke | Dorothea | Schulz | Gottfried Wittchen; Rosina Stelter; Rosina Lempke | recorded as Lempke | births-1824-1843 film 1766535-2 p.271 |  |
-| Lemke | Gottfried | 1843-11-17 | Kulm | Michael | Lemke | Anna Dorothea | Schulz | Gottlieb Graumann; Ludwig Lemke; Christina Stern |  | births-1824-1843 film 1766535-2 p.280 |  |
+| Lemke | Julianna | 1841-01-11 | Kulm | Michael | Lemke | Dorothea | Schulz | Gottfried Wittchen; Rosina Stelter; Rosina Lempke | births-1824-1843: recorded as Lempke | births-1824-1843 film 1766535-2 p.271; births-184x vol 828-14/30, image 12, reg 9, Chbk p.137 | births-184x: given name = Juliana |
+| Lemke | Gottfried | 1843-11-17 | Kulm | Michael | Lemke | Anna Dorothea | Schulz | Gottlieb Graumann; Ludwig Lemke; Christina Stern |  | births-1824-1843 film 1766535-2 p.280; births-184x vol 828-14/38, image 12, reg 35, Chbk p.12 |  |
+| Lemke | Wilhelm | 1846-03-01 | Kulm | Michael | Lemke | Dorothea | Schulz |  |  | births-184x vol 828-14/48, image 11, reg 17, Chbk p.27 |  |
+| Lemke | Daniel | 1848-11-18 | Kulm | Michael | Lemke | Dorothea | Schulz |  | recorded as Schultz | births-184x vol 828-14/54, image 22, reg 43, Chbk p.231 |  |
+| Lemke | Johann | 1850-03-26 | Kulm | Michael | Lemke | Dorothea | Schulz |  |  | births-185x vol 828-14/59, image 16, reg 21, Chbk p.230 |  |
+| Lemke | Daniel | 1852-01-02 | Kulm | Michael | Lemke | Dorothea | Schulz |  |  | births-185x vol 828-14/71, image 18, reg 1, Chbk p.256 |  |
+| Lemke | Daniel | 1853-09-22 | Kulm | Michael | Lemke | Dorothea | Schulz |  |  | births-185x vol 828-14/78, images 21–22, reg 37, Chbk p.262 |  |
+| Lemke | Michael | 1856-09-08 | Kulm | Michael | Lemke | Dorothea | Schulz |  |  | births-185x vol 828-14/87, image 40, reg 52, Chbk p.320 |  |
 | Lemke | David | 1860-04-24 | Kulm | Michael | Lemke | Dorothea | Schulz |  | recorded as Laemke | births-186x vol 828-14/107, image 22, reg 36, Chbk p.358 |  |
 | Lemke | Beata | 1860-10-16 | Kulm | Wilhelm | Lemke | Rosine | Marks |  | recorded as Laemke | births-186x vol 828-14/107, image 24, reg 72, Chbk p.360 |  |
-| Lentz | Wilhelmina | 1841-08-24 | Kulm | Karl | Lentz | Elisabeth | Quast | Christian Grams; Karoline Boettger; Wilhelm Riske |  | births-1824-1843 film 1766535-2 p.272 |  |
+| Lentz | Wilhelmina | 1841-08-24 | Kulm | Karl | Lentz | Elisabeth | Quast | Christian Grams; Karoline Boettger; Wilhelm Riske |  | births-1824-1843 film 1766535-2 p.272; births-184x vol 828-14/30, image 13, reg 41, Chbk p.138 | births-184x: surname = Lantz |
 | Littau | Dorothea | 1870-10-23 | Kulm | Christoph | Littau | Susanne | Warnke |  |  | births-187x vol 828-14/170, image 25, reg 64, Chbk p.377 |  |
 | Lobe | Christine | 1828-12-18 | Kulm | Anton | Lobe | Anna Rosine | Flegel | Daniel Langner; Johann Erdmann; Karoline Flegel |  | births-1824-1843 film 1766535-2 p.54; births-misc film 1766535 p.54 | births-misc: father = Andreas |
 | Lobe | Christian | 1830-11-25 | Kulm | Anton | Lobe | Rosine | Flegel | Johann Kroll; Christian Kupke; Anna Elisabeth Albrecht |  | births-1824-1843 film 1766535-2 p.85; births-misc film 1766535 p.85 |  |
@@ -1473,11 +1968,16 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Lobe | Justine | 1835-12-08 | Kulm | Anton | Lobe | Rosine | Flegel | Martin Kison; Gottlieb Flegel; Eleonore Bich |  | births-1824-1843 film 1766535-2 p.252 |  |
 | Lobe | Karoline | 1837-12-02 | Kulm | Anton | Lobe | Rosine | Flegel | Martin Kison; Susanna Lobe; Susanna Schulz |  | births-1824-1843 film 1766535-2 p.260 |  |
 | Lobe | Johann Gottlieb | 1838-12-13 | Kulm | Anton | Lobe | Rosine | Flegel | Christoph Boettcher; Elisabeth Erdmann; Eleonora Bieg |  | births-1824-1843 film 1766535-2 p.263 |  |
-| Lobe | Maria Louisa | 1841-03-25 | Kulm | Anton | Lobe | Rosine | Flegel | Gottlieb Flegel; Christina Grams; Eleonore Baerg |  | births-1824-1843 film 1766535-2 p.271 |  |
+| Lobe | Maria Louisa | 1841-03-25 | Kulm | Anton | Lobe | Rosine | Flegel | Gottlieb Flegel; Christina Grams; Eleonore Baerg |  | births-1824-1843 film 1766535-2 p.271; births-184x vol 828-14/30, image 12, reg 23, Chbk p.137 | births-184x: given name = Louise / mother given = Rosina |
 | Lobe | Wilhelmine | 1842-05-01 | Kulm | Anton | Lobe | Rosina | Flegel | Gottlieb Flegel; Carolina Schulz; Christina Gramsin |  | births-1824-1843 film 1766535-2 p.274; births-misc film 1766535-2 p.274 |  |
+| Lobe | Louisa | 1846-08-02 | Kulm | Anton | Lobe | Louisa | Flegel |  | recorded as Loobe | births-184x vol 828-14/48, image 11, reg 29, Chbk p.27 |  |
+| Lobe | Friederika | 1851-07-04 | Kulm | Anton | Lobe | Rosina | Flegel |  |  | births-185x vol 828-14/63, image 4, reg 31, Chbk p.248 |  |
+| Lobe | Carolina | 1854-07-26 | Kulm | Anton | Lobe | Rosina | Flegel |  |  | births-185x vol 828-14/79, image 38, reg 44, Chbk p.544 |  |
 | Lobe | Ottilie | 1879-09-01 | Kulm | August | Lobe | Rosine | Isaak |  |  | births-187x vol 828-14/231, image 31, reg 39, Chbk p.440 |  |
 | Lobe | Gustav | 1881-07-23 | Kulm | August | Lobe | Rosine | Isaak |  |  | births-188x vol 828-14/243, image 28, reg 42, Chbk p.417 |  |
 | Lobe | dau | 1883-12-02 | Kulm | August | Lobe | Rosine | Isaak |  | stillborn | births-188x vol 828-14/259, image 31, reg 62, Chbk p.482 |  |
+| Lobe | Wilhelmina | 1852-05-09 | Kulm | Carl | Lobe | Maria | Warnke |  |  | births-185x vol 828-14/71, image 19, reg 23, Chbk p.257 |  |
+| Lobe | Justina | 1854-07-20 | Kulm | Carl | Lobe | Maria | Warnke |  |  | births-185x vol 828-14/79, image 38, reg 42, Chbk p.544 |  |
 | Lobe | Karl | 1825-08-29 | Kulm | Christian | Lobe | Anna Rosina | Hoffmann | Gottlieb Milas; Johann Radach; Charlotte Leischner |  | births-1824-1843 film 1766535-2 p.20; births-misc film 1766535 p.20 |  |
 | Lobe | Johann Friedrich | 1828-08-03 | Kulm | Christian | Lobe | Rosine | Hofmann | Johann Radach; Gottlieb Huelle; Gottlieb Milas; Eva Baer; Rosine Kison |  | births-1824-1843 film 1766535-2 p.54; births-misc film 1766535 p.54 |  |
 | Lobe | Friedrich | 1829-11-01 | Kulm | Christian | Lobe | Eva | Henke | Johann Radach; Gottlieb Schulz; Rosine Gross |  | births-1824-1843 film 1766535-2 p.65; births-misc film 1766535 p.65 |  |
@@ -1486,6 +1986,20 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Lobe | Samuel | 1834-06-07 | Kulm | Christian | Lobe | Rosine | Hoenke | Martin Kison; Martin Gross; Karoline Lobe |  | births-1824-1843 film 1766535-2 p.248 |  |
 | Lobe | Karoline | 1839-08-07 | Kulm | Christian | Lobe | Henriette | Roloff | Gottlieb Selcho; Anna Flato; Wilhelmine Roloff |  | births-1824-1843 film 1766535-2 p.265 |  |
 | Lobe | Wilhelmine | 1842-01-07 | Kulm | Christian | Lobe | Heinricke | Roloff | Karl Isaak; Rosina Lobe; Carolina Doering |  | births-1824-1843 film 1766535-2 p.273; births-misc film 1766535-2 p.273 | births-misc: sponsors = Karl Stark; Rosina Lobe; Carolina Doering |
+| Lobe | Friederika | 1847-11-28 | Kulm | Christian | Lobe | Karolina | Tiede |  |  | births-184x vol 828-14/54, image 19, reg 43, Chbk p.228 |  |
+| Lobe | Justina | 1848-10-18 | Kulm | Christian | Lobe | Carolina | Tiede |  |  | births-184x vol 828-14/54, image 22, reg 36, Chbk p.231 |  |
+| Lobe | Louise | 1850-11-09 | Kulm | Christian | Lobe | Carolina | Tiede |  |  | births-185x vol 828-14/59, image 17, reg 45, Chbk p.231 |  |
+| Lobe | Daniel | 1851-02-12 | Kulm | Christian | Lobe | Dorothea | Bobermin |  |  | births-185x vol 828-14/63, image 3, reg 13, Chbk p.247 |  |
+| Lobe | Daniel | 1851-12-16 | Kulm | Christian | Lobe | Justina | Tiede |  |  | births-185x vol 828-14/71, image 18, reg 61, Chbk p.256 |  |
+| Lobe | Christian | 1852-10-27 | Kulm | Christian | Lobe | Dorothea | Bobermin |  |  | births-185x vol 828-14/71, image 20, reg 62, Chbk p.258 |  |
+| Lobe | Christian | 1852-12-23 | Kulm | Christian | Lobe | Carolina | Tiede |  |  | births-185x vol 828-14/78, image 19, reg 72, Chbk p.260 |  |
+| Lobe | Gottlieb | 1853-11-27 | Kulm | Christian | Lobe | Justina | Tiede |  |  | births-185x vol 828-14/79, image 36, reg 61, Chbk p.542 |  |
+| Lobe | Gottlieb | 1854-05-11 | Kulm | Christian | Lobe | Dorothea | Bobermin |  |  | births-185x vol 828-14/79, image 38, reg 28, Chbk p.544 |  |
+| Lobe | Justina | 1855-01-10 | Kulm | Christian | Lobe | Carolina | Tiede |  |  | births-185x vol 828-14/84, images 26–27, reg 3, Chbk p.577 |  |
+| Lobe | Justina | 1855-06-01 | Kulm | Christian | Lobe | Dorothea | Bobermin |  |  | births-185x vol 828-14/84, image 31, reg 32, Chbk p.581 |  |
+| Lobe | Louise | 1856-09-09 | Kulm | Christian | Lobe | Justina | Tiede |  |  | births-185x vol 828-14/87, image 41, reg 53, Chbk p.321 |  |
+| Lobe | Gottlieb | 1858-07-23 | Kulm | Christian | Lobe | Karolina | Tiede |  |  | births-185x vol 828-14/96, image 23, reg 46, Chbk p.305 |  |
+| Lobe | son | 1859-05-12 | Kulm | Christian | Lobe | Justina | Tiede |  | stillborn | births-185x vol 828-14/98, image 28, reg 47, Chbk p.82 |  |
 | Lobe | Christian | 1860-06-29 | Kulm | Christian | Lobe | Justine | Tiede |  |  | births-186x vol 828-14/107, image 23, reg 43, Chbk p.359 |  |
 | Lobe | Sophia | 1860-08-14 | Kulm | Christian | Lobe | Karoline | Tiede |  |  | births-186x vol 828-14/107, image 23, reg 55, Chbk p.359 |  |
 | Lobe | David | 1862-11-14 | Kulm | Christian | Lobe | Karoline | Tiede |  |  | births-186x vol 828-14/120, image 31, reg 66, Chbk p.330 |  |
@@ -1518,6 +2032,8 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Lobe | Caroline | 1832-03-02 | Kulm | Heinrich | Lobe | Susanne | Klinge | Michael Raugust; Anton Lobe; Maria Boettger |  | births-1824-1843 film 1766535-2 p.102; births-misc film 1766535 p.102 |  |
 | Lobe | Justine | 1835-04-30 | Kulm | Heinrich | Lobe | Susanne | Kling | Johann Rauther; Karoline Raugust; Michael Raugust |  | births-1824-1843 film 1766535-2 p.251 |  |
 | Lobe | Louise | 1837-08-10 | Kulm | Heinrich | Lobe | Susanne | Klinge | Christian Lobe; Caroline Raugust; Eva Boettger |  | births-1824-1843 film 1766535-2 p.258 |  |
+| Lobe | Karl | 1855-11-14 | Kulm | Karl | Lobe | Maria | Warnke |  |  | births-185x vol 828-14/87, image 37, reg 56, Chbk p.317 |  |
+| Lobe | Karl | 1856-11-14 | Kulm | Karl | Lobe | Maria | Warnke |  | should be reg# 66 | births-185x vol 828-14/87, image 42, reg 56b, Chbk p.322 |  |
 | Lobe | Gustav | 1878-07-29 | Kulm | Karl | Lobe | Magdalene | Hoffmann |  |  | births-187x vol 828-14/224, image 35, reg 41, Chbk p.335 |  |
 | Lobe | Salome | 1881-05-12 | Kulm | Samuel | Lobe | Wilhelmine | Wegner |  |  | births-188x vol 828-14/243, image 28, reg 31, Chbk p.417 |  |
 | Lobe | Johannes | 1884-05-06 | Kulm | Samuel | Lobe | Wilhelmine | Wegner |  |  | births-188x vol 828-14/261, image 40, reg 29, Chbk p.472 |  |
@@ -1534,6 +2050,7 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Lukas | Ottilie | 1882-03-14 | Kulm | Jakob | Lukas | Maria | Loeffelbein |  | recorded as Luckas | births-188x vol 828-14/251, image 40, reg 27, Chbk p.462 |  |
 | Lukas | Jakob | 1883-12-21 | Kulm | Jakob | Lukas | Maria | Loeffelbein |  | recorded as Luckas | births-188x vol 828-14/259, image 32, reg 66, Chbk p.483 |  |
 | Lukas | Marie | 1885-12-07 | Kulm | Jakob | Lukas | Maria | Loeffelbein |  | recorded as Luckas | births-188x vol 828-14/274, image 32, reg 61, Chbk p.498 |  |
+| Lutz | Wilhelmina | 1854-12-15 | Kulm | Martin | Lutz | Wilhelmina | Wirsche |  |  | births-185x vol 828-14/84, images 26–27, reg 72, Chbk p.577 |  |
 | Malefin | Anna Sophia | 1824-02-03 | Kulm | Friedrich | Malefin | Anna Dorothea | Raedel | Gottlieb Teschner; Anna Sophia Fanzelau; Christine Mueller | births-1824-1843: recorded as Malef | births-1824-1843 film 1766535-2 p.7; births-misc film 1766535 p.7 | births-misc: surname = Welck / mother maiden = Radel |
 | Malefin | Ludewig | 1825-10-09 | Kulm | Friedrich | Malefin | Anna Dorothea | Raedele | August Lobe; Johann Schulz; Maria Hirschmann |  | births-1824-1843 film 1766535-2 p.20; births-misc film 1766535 p.20 | births-misc: surname = Walestin |
 | Malfin | Christine | 1826-12-26 | Kulm | Friedrich | Malfin | Dorothea | Raedel | Johann Ehmann; Christian Bauss?; Christine Schulz |  | births-1824-1843 film 1766535-2 p.32; births-misc film 1766535 p.32 | births-misc: surname = Wolfin? |
@@ -1541,11 +2058,20 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Marks | Justine | 1832-07-08 | Kulm | Georg | Marks | Anna Dorothea | Stelter | Johann Schulz; Friedrich Rauer; Rosine Schimke |  | births-1824-1843 film 1766535-2 p.102; births-misc film 1766535 p.102 |  |
 | Marks | Christian | 1836-09-10 | Kulm | Georg | Marks | Dorothea | Stelzer | Samuel Struemsky; Gottlieb Leischner; Juliane Schulz |  | births-1824-1843 film 1766535-2 p.255 |  |
 | Marks | Martin | 1838-11-26 | Kulm | Georg | Marks | Dorothea | Stelter | Samuel Strimske; Peter Schulz; Friederika_? |  | births-1824-1843 film 1766535-2 p.263 |  |
-| Marks | Friedrich | 1840-10-27 | Kulm | Georg | Marks | Dorothea | Stelter | Jakob Hintz; Johann Fried; Caroline Tiede |  | births-1824-1843 film 1766535-2 p.270 |  |
-| Marks | Louise | 1840-10-27 | Kulm | Georg | Marks | Dorothea | Stelter | Jakob Hintz; Johann Fried; Caroline Tiede |  | births-1824-1843 film 1766535-2 p.270 |  |
+| Marks | Friedrich | 1840-10-27 | Kulm | Georg | Marks | Dorothea | Stelter | Jakob Hintz; Johann Fried; Caroline Tiede | births-184x: twin | births-1824-1843 film 1766535-2 p.270; births-184x vol 828-14/25, image 13, reg 39, Chbk p.64 | births-184x: given name = Friederika / date = 1840-10-26 |
+| Marks | Louise | 1840-10-27 | Kulm | Georg | Marks | Dorothea | Stelter | Jakob Hintz; Johann Fried; Caroline Tiede | births-184x: twin | births-1824-1843 film 1766535-2 p.270; births-184x vol 828-14/25, image 13, reg 40, Chbk p.64 | births-184x: given name = Louisa / date = 1840-10-26 |
+| Marks | Wilhelm | 1845-05-21 | Kulm | Georg | Marks | Dorothea | Stelter |  |  | births-184x vol 828-14/44, image 10, reg 29, Chbk p.49 |  |
 | Marks | Gottlieb | 1842-11-17 | Kulm | Gottfried | Marks | Carolina | Radke | Gottfried Widcher; Michael Radke; Rosina Marks |  | births-1824-1843 film 1766535-2 p.276; births-misc film 1766535-2 p.276 |  |
 | Marks | Christina | 1844-07-28 | Kulm | Gottfried | Marks | Karolina | Radke | August Schulz; Rosina Sperling; Christina Radke |  | births-misc film 1766537-5 p.96 |  |
-| Marks | Gottlieb | 1849-11-28 | Kulm | Gottfried | Marks | Karolina | Radke | Gottfried Leischner; Gottfried Stelter; Beata Marks |  | births-misc film 1766537-5 p.112 |  |
+| Marks | Johann | 1846-09-15 | Kulm | Gottfried | Marks | Karolina | Radke |  |  | births-184x vol 828-14/48, image 12, reg 41, Chbk p.28 |  |
+| Marks | Gottlieb | 1849-11-28 | Kulm | Gottfried | Marks | Karolina | Radke | Gottfried Leischner; Gottfried Stelter; Beata Marks |  | births-misc film 1766537-5 p.112; births-185x vol 828-14/59, image 15, reg 53, Chbk p.229 | births-185x: mother given = Carolina |
+| Marks | Beata | 1851-04-13 | Kulm | Gottfried | Marks | Carolina | Radke |  |  | births-185x vol 828-14/63, image 3, reg 20, Chbk p.247 |  |
+| Marks | Justina | 1852-10-05 | Kulm | Gottfried | Marks | Carolina | Radke |  |  | births-185x vol 828-14/71, image 20, reg 53, Chbk p.258 |  |
+| Marks | dau | 1855-05-24 | Kulm | Gottfried | Marks | Karolina | Radke |  | stillborn | births-185x vol 828-14/84, image 31, reg 31, Chbk p.581 |  |
+| Marks | Martin | 1856-12-11 | Kulm | Gottfried | Marks | Karolina | Radke |  |  | births-185x vol 828-14/92, image 36, reg 66, Chbk p.391 |  |
+| Marks | Gottfried | 1858-07-18 | Kulm | Gottfried | Marks | Karolina | Radke |  |  | births-185x vol 828-14/96, image 23, reg 44, Chbk p.305 |  |
+| Marks | Wilhelmina | 1854-08-20 | Kulm | Gottlieb | Marks | Louise | Tiede |  |  | births-185x vol 828-14/79, image 39, reg 51, Chbk p.545 |  |
+| Marks | Daniel | 1857-09-20 | Kulm | Gottlieb | Marks | Louise | Tiede |  |  | births-185x vol 828-14/92, image 39, reg 61, Chbk p.394 |  |
 | Marks | Friedrich | 1860-02-13 | Kulm | Gottlieb | Marks | Magdalena | Hehn |  | recorded as Hoehn | births-186x vol 828-14/107, image 22, reg 22, Chbk p.358 |  |
 | Marks | Gottlieb | 1860-07-24 | Kulm | Gottlieb | Marks | Louise | Tiede |  |  | births-186x vol 828-14/107, image 23, reg 50, Chbk p.359 |  |
 | Marks | Johannes | 1861-12-10 | Kulm | Gottlieb | Marks | Magdalena | Hehn |  |  | births-186x vol 828-14/120, image 27, reg 86, Chbk p.326 |  |
@@ -1579,7 +2105,7 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Mertins | Wilhelmine | 1832-12-21 | Kulm | Friedrich | Mertins | Christine | Hoffmann | Samuel Doering; Ludwig Moritz; Eva Burgemeister | recorded as Maertins | births-1824-1843 film 1766535-2 p.245 |  |
 | Mertins | Christina | 1835-05-20 | Kulm | Friedrich | Mertins | Christine | Hoffmann | Peter Knopp; Gottlieb Doering; Friederike Zahn | recorded as Maertins | births-1824-1843 film 1766535-2 p.251 |  |
 | Mertins | Karoline | 1837-09-25 | Kulm | Friedrich | Mertins | Christine | Hoffmann | Gottlieb Doering; Wilhelm Pries; Anna Elisabeth Erdmann | recorded as Maertins | births-1824-1843 film 1766535-2 p.259 |  |
-| Mertins | Friedrich | 1840-08-01 | Kulm | Friedrich | Mertins | Christine | Hoffmann | Johann Priess; Friedrich Hoenke; Caroline Flegel |  | births-1824-1843 film 1766535-2 p.269 |  |
+| Mertins | Friedrich | 1840-08-01 | Kulm | Friedrich | Mertins | Christine | Hoffmann | Johann Priess; Friedrich Hoenke; Caroline Flegel |  | births-1824-1843 film 1766535-2 p.269; births-184x vol 828-14/25, image 12, reg 25, Chbk p.63 | births-184x: surname = Martins / mother given = Christina |
 | Mertins | Karl | 1824-11-29 | Kulm | Johann | Mertins | Rosina | Noetzel | Philipp Flegel; Christian Mertins; Susanne Schimke |  | births-1824-1843 film 1766535-2 p.8; births-misc film 1766535 p.8 |  |
 | Mertins | Wilhelmine | 1827-05-04 | Kulm | Johann | Mertins | Anna | Noetzel | Martin Bartel; Karl Mueller; Elisabeth Moebs (Moewes?) |  | births-1824-1843 film 1766535-2 p.42; births-misc film 1766535 p.42 |  |
 | Mertins | Karoline | 1830-06-04 | Kulm | Johann | Mertins | Anna | Noetzel | Johann Erdmann; Friedrich Schulz; Christine Janke |  | births-1824-1843 film 1766535-2 p.85; births-misc film 1766535 p.85 |  |
@@ -1593,7 +2119,12 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Milas | Charlotte Wilhelmine | 1824-09-17 | Kulm | Gottlieb | Milas | Rosine | Mueller | Anna Taissa Loobe; Anna Maria Brimm?; Michael Krausse |  | births-1824-1843 film 1766535-2 p.7; births-misc film 1766535 p.7 |  |
 | Milas | Anna Dorothea | 1826-02-21 | Kulm | Gottlieb | Milas | Anna Rosine | Mueller | Gottlieb Brenohr?; Justine Kothe? |  | births-1824-1843 film 1766535-2 p.31; births-misc film 1766535 p.31 |  |
 | Millas | Anna Justine | 1828-04-05 | Kulm | Gottlieb | Millas | Rosine | Mueller | Gottlieb Lobe; Karl Mueller; Karoline Koenig |  | births-1824-1843 film 1766535-2 p.53; births-misc film 1766535 p.53 |  |
+| Moewes | Daniel | 1853-01-13 | Kulm | Christoph | Moewes | Wilhelmina | Stelter |  |  | births-185x vol 828-14/78, image 19, reg 3, Chbk p.260 |  |
+| Moewes | Justina | 1854-08-15 | Kulm | Christoph | Moewes | Wilhelmina | Stelter |  |  | births-185x vol 828-14/79, image 38, reg 49, Chbk p.544 |  |
+| Moewes | Christian | 1857-02-24 | Kulm | Christoph | Moewes | Wilhelmina | Stelter |  |  | births-185x vol 828-14/92, image 37, reg 19, Chbk p.392 |  |
+| Moewes | Wilhelmina | 1858-11-06 | Kulm | Christoph | Moewes | Wilhelmina | Stelter |  |  | births-185x vol 828-14/98, image 24, reg 64, Chbk p.78 |  |
 | Moewes | Louise | 1860-11-03 | Kulm | Christoph | Moewes | Wilhelmine | Stelter |  |  | births-186x vol 828-14/107, image 25, reg 76, Chbk p.361 |  |
+| Moewes | Regina | 1859-06-03 | Kulm | Friedrich | Moewes | Wilhelmina | Bartel |  |  | births-185x vol 828-14/98, image 28, reg 51, Chbk p.82 |  |
 | Moewes | Gottlieb | 1861-07-09 | Kulm | Friedrich | Moewes | Wilhelmine | Bartel |  |  | births-186x vol 828-14/118, image 36, reg 44, Chbk p.37 |  |
 | Moewes | Sophie | 1863-11-07 | Kulm | Friedrich | Moewes | Wilhelmine | Bartel |  |  | births-186x vol 828-14/131, image 32, reg 68, Chbk p.358 |  |
 | Moewes | Magdalene | 1865-01-26 | Kulm | Friedrich | Moewes | Wilhelmine | Bartel | Friedrich Bartel; Christine Vogel; Justine Stelter |  | births-misc film 1768035 p.383 |  |
@@ -1602,12 +2133,20 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Moewes | Emilie | 1875-01-30 | Kulm | Friedrich | Moewes | Wilhelmine | Bartel |  |  | births-187x vol 828-14/202 pt. 1, image 22, reg 6, Chbk p.304 |  |
 | Moewes | Otto | 1877-03-15 | Kulm | Friedrich | Moewes | Wilhelmine | Bartel |  |  | births-187x vol 828-14/219, image 24, reg 18, Chbk p.286 |  |
 | Moewes | Gottfried | 1879-11-05 | Kulm | Friedrich | Moewes | Wilhelmine | Bartel |  |  | births-187x vol 828-14/231, image 32, reg 49, Chbk p.441 |  |
+| Moewes | Daniel | 1855-07-03 | Kulm | Gottlieb | Moewes | Justina | Schimke |  |  | births-185x vol 828-14/84, image 31, reg 36, Chbk p.581 |  |
+| Moewes | Johann | 1856-10-18 | Kulm | Gottlieb | Moewes | Justina | Schimke |  |  | births-185x vol 828-14/87, image 41, reg 61, Chbk p.321 |  |
+| Moewes | Christian | 1859-01-17 | Kulm | Gottlieb | Moewes | Justina | Schimke |  |  | births-185x vol 828-14/98, image 25, reg 10, Chbk p.79 |  |
 | Moewes | son | 1861-05-06 | Kulm | Gottlieb | Moewes | Justine | Schimke |  | stillborn | births-186x vol 828-14/118, image 35, reg 32, Chbk p.36 |  |
 | Moewes | Marie | 1862-06-17 | Kulm | Gottlieb | Moewes | Justine | Schimke |  |  | births-186x vol 828-14/120, image 29, reg 34, Chbk p.328 |  |
 | Moewes | dau | 1868-02-24 | Kulm | Gottlieb | Moewes | Justine | Schimke |  | stillborn | births-186x vol 828-14/155, image 25, reg 13, Chbk p.334 |  |
 | Moewes | Johann | 1882-03-02 | Kulm | Johann | Moewes | Regina | Hinz |  |  | births-188x vol 828-14/251, image 39, reg 24, Chbk p.461 |  |
 | Moewes | Rebecka | 1883-07-10 | Kulm | Johann | Moewes | Christina | Hinz |  |  | births-188x vol 828-14/259, image 29, reg 30, Chbk p.480 |  |
 | Moewes | Johann | 1885-08-07 | Kulm | Johann | Moewes | Christina | Hinz |  |  | births-188x vol 828-14/274, image 30, reg 43, Chbk p.496 |  |
+| Moewes | Christina | 1848-09-04 | Kulm | Martin | Moewes | Wilhelmina | Vogel |  |  | births-184x vol 828-14/54, image 21, reg 28, Chbk p.230 |  |
+| Moewes | Louise | 1850-03-20 | Kulm | Martin | Moewes | Wilhelmina | Vogel |  |  | births-185x vol 828-14/59, image 16, reg 18, Chbk p.230 |  |
+| Moewes | Daniel | 1852-01-05 | Kulm | Martin | Moewes | Wilhelmina | Vogel |  |  | births-185x vol 828-14/71, image 18, reg 3, Chbk p.256 |  |
+| Moewes | Charlotte | 1853-10-22 | Kulm | Martin | Moewes | Wilhelmina | Vogel |  |  | births-185x vol 828-14/78, image 23, reg 47, Chbk p.263 |  |
+| Moewes | Johann | 1855-01-29 | Kulm | Martin | Moewes | Wilhelmina | Vogel |  |  | births-185x vol 828-14/84, image 28, reg 6, Chbk p.578 |  |
 | Moewes | Ludwig | 1861-09-16 | Kulm | Martin | Moewes | Wilhelmine | Vogel |  |  | births-186x vol 828-14/118, image 37, reg 59, Chbk p.38 |  |
 | Moewes | son | 1863-07-13 | Kulm | Martin | Moewes | Wilhelmine | Vogel |  | stillborn | births-186x vol 828-14/131, image 30, reg 39, Chbk p.356 |  |
 | Moewes | Christine | 1868-05-24 | Kulm | Martin | Moewes | Wilhelmine | Vogel |  |  | births-186x vol 828-14/155, image 26, reg 22, Chbk p.335 |  |
@@ -1626,7 +2165,11 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Moritz | Johann | 1838-04-17 | Kulm | Ludwig | Moritz | Dorothea | Redel | Christoph Boettiger; Johann Raugust; Eleonore Bieg; Caroline Raugust |  | births-1824-1843 film 1766535-2 p.262 |  |
 | Moritz | Christoph | 1838-04-17 | Kulm | Ludwig | Moritz | Dorothea | Redel | Christoph Boettiger; Johann Raugust; Eleonore Bieg; Caroline Raugust |  | births-1824-1843 film 1766535-2 p.262 |  |
 | Moritz | Karoline | 1839-12-20 | Kulm | Ludwig | Moritz | Dorothea | Redel | Johann Flato; Johann Schueller; Carl Sidon |  | births-1824-1843 film 1766535-2 p.267 |  |
-| Moritz | Wilhelmina | 1843-04-11 | Kulm | Ludwig | Moritz | Dorothea | Roedel | August Winter; Christian Bobermin; Anna Radke |  | births-1824-1843 film 1766535-2 p.278 |  |
+| Moritz | Wilhelmina | 1843-04-11 | Kulm | Ludwig | Moritz | Dorothea | Roedel | August Winter; Christian Bobermin; Anna Radke |  | births-1824-1843 film 1766535-2 p.278; births-184x vol 828-14/38, image 11, reg 17, Chbk p.11 |  |
+| Moritz | Christina | 1845-03-29 | Kulm | Ludwig | Moritz | Anna Dorothea | Roedel |  | recorded as Redel | births-184x vol 828-14/44, image 9, reg 23, Chbk p.48 |  |
+| Mueller | Johann | 1857-12-19 | Kulm | August | Mueller | Wilhelmina | Moewes |  | twin | births-185x vol 828-14/96, image 20, reg 80, Chbk p.302 |  |
+| Mueller | Louise | 1857-12-19 | Kulm | August | Mueller | Wilhelmina | Moewes |  | twin | births-185x vol 828-14/96, image 20, reg 81, Chbk p.302 |  |
+| Mueller | Karolina | 1859-04-23 | Kulm | August | Mueller | Wilhelmina | Moewes |  |  | births-185x vol 828-14/98, image 27, reg 42, Chbk p.81 |  |
 | Mueller | Justine | 1861-05-08 | Kulm | August | Mueller | Wilhelmine | Moewes |  |  | births-186x vol 828-14/118, image 35, reg 33, Chbk p.36 |  |
 | Mueller | Sophie | 1863-04-25 | Kulm | August | Mueller | Wilhelmine | Moewes |  |  | births-186x vol 828-14/131, image 29, reg 29, Chbk p.355 |  |
 | Mueller | Sophie | 1864-07-07 | Kulm | August | Mueller | Wilhelmine | Moewes |  |  | births-186x vol 828-14/135, image 25, reg 38, Chbk p.373 |  |
@@ -1634,6 +2177,7 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Mueller | Marie | 1876-08-26 | Kulm | August | Mueller | Wilhelmine | Grueneich |  |  | births-187x vol 828-14/213, image 28, reg 52, Chbk p.302 |  |
 | Mueller | Christine | 1877-09-22 | Kulm | August | Mueller | Wilhelmine | Grueneich |  |  | births-187x vol 828-14/219, image 26, reg 49, Chbk p.288 |  |
 | Mueller | Carl | 1849-01-03 | Kulm | Carl | Mueller | Wilhelmina | Hille | Johann Hille; Rosine Leischner; Caroline Hille |  | births-misc film 1766537-5 p.109 |  |
+| Mueller | Rosina | 1851-08-18 | Kulm | Carl | Mueller | Wilhelmina | Hille |  |  | births-185x vol 828-14/63, image 4, reg 37, Chbk p.248 |  |
 | Mueller | Wilhelmine | 1824-10-27 | Kulm | Christian | Mueller | Maria Elisabeth | Theiss | Johann Schulz; Christoph Ratke; Beate Bottger |  | births-1824-1843 film 1766535-2 p.8; births-misc film 1766535 p.8 |  |
 | Mueller | Wilhelmine | 1827-11-02 | Kulm | Christian | Mueller | Anna Dorothea | Kliem | Daniel Laengner; Anton Lobe; Sophia Fanselou |  | births-1824-1843 film 1766535-2 p.43; births-misc film 1766535 p.43 |  |
 | Mueller | Luise | 1829-07-20 | Kulm | Christian | Mueller | Dorothea | Kliem | Karl Kison; Daniel Laengner; Charlotte Kaldun; Maria Putau |  | births-1824-1843 film 1766535-2 p.64; births-misc film 1766535 p.64 |  |
@@ -1651,6 +2195,7 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Mueller | Johann | 1879-03-22 | Kulm | Christian | Mueller | Justine | Braun |  |  | births-187x vol 828-14/231, image 29, reg 11, Chbk p.438 |  |
 | Mueller | Jakob | 1881-01-21 | Kulm | Christian | Mueller | Justine | Braun |  |  | births-188x vol 828-14/243, image 26, reg 6, Chbk p.415 |  |
 | Mueller | Gottlieb | 1883-07-18 | Kulm | Christian | Mueller | Justine | Braun |  |  | births-188x vol 828-14/259, image 29, reg 33, Chbk p.480 |  |
+| Mueller | Louise | 1859-01-21 | Kulm | Christoph | Mueller | Juliana | Kliem |  |  | births-185x vol 828-14/98, image 25, reg 14b, Chbk p.79 |  |
 | Mueller | Wilhelmine | 1861-04-10 | Kulm | Christoph | Mueller | Julianne | Kliem |  |  | births-186x vol 828-14/118, image 35, reg 25b, Chbk p.36 |  |
 | Mueller | Karoline | 1862-08-26 | Kulm | Christoph | Mueller | Julianne | Kliem |  |  | births-186x vol 828-14/120, image 30, reg 44b, Chbk p.329 |  |
 | Mueller | Friederike | 1864-10-29 | Kulm | Christoph | Mueller | Julianne | Kliem |  |  | births-186x vol 828-14/135, image 26, reg 60b, Chbk p.374 |  |
@@ -1675,9 +2220,15 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Mueller | Christina | 1839-09-29 | Kulm | Ferdinand | Mueller | Karoline | Vogel | Gottlieb Stern; Justina Raugust; Christina Vogel |  | births-1824-1843 film 1766535-2 p.266 |  |
 | Mueller | Wilhelmine | 1842-06-19 | Kulm | Ferdinand | Mueller | Carolina | Vogel | Michael Raugust; Rosina ?; Wilhelmine Vogel |  | births-1824-1843 film 1766535-2 p.275; births-misc film 1766535-2 p.275 |  |
 | Mueller | Johann Gottlieb | 1844-02-25 | Kulm | Ferdinand | Mueller | Karolina | Vogel | Gottlieb Vogel; Christina Vogel; Justina Raugust |  | births-misc film 1766537-5 p.95 |  |
+| Mueller | Justina | 1845-07-05 | Kulm | Ferdinand | Mueller | Karolina | Vogel |  |  | births-184x vol 828-14/44, image 10, reg 33, Chbk p.49 |  |
+| Mueller | August | 1847-02-16 | Kulm | Ferdinand | Mueller | Rosina | Zastro |  |  | births-184x vol 828-14/50, image 8, reg 5, Chbk p.194 |  |
 | Mueller | Rosine | 1849-01-06 | Kulm | Ferdinand | Mueller | Caroline | Vogel | Gottlieb Vogel; Christina Isaak Caroline Raugust | twin | births-misc film 1766537-5 p.109 |  |
 | Mueller | Charlotte | 1849-01-06 | Kulm | Ferdinand | Mueller | Caroline | Vogel | Gottlieb Vogel; Christina Isaak Caroline Raugust | twin | births-misc film 1766537-5 p.109 |  |
 | Mueller | Christian | 1849-06-01 | Kulm | Ferdinand | Mueller | Rosine | Jastro | Christian Stern; Louise Stern; Maria Kliem |  | births-misc film 1766537-5 p.110 |  |
+| Mueller | Carl | 1853-05-27 | Kulm | Ferdinand | Mueller | Carolina | Vogel |  |  | births-185x vol 828-14/78, image 20, reg 20, Chbk p.261 |  |
+| Mueller | Martin | 1853-09-01 | Kulm | Ferdinand | Mueller | Rosina | Jastro |  |  | births-185x vol 828-14/78, images 21–22, reg 30, Chbk p.262 |  |
+| Mueller | Wilhelm | 1855-09-06 | Kulm | Ferdinand | Mueller | Rosina | Jastro |  |  | births-185x vol 828-14/84, image 32, reg 48, Chbk p.582 |  |
+| Mueller | Carolina | 1855-09-09 | Kulm | Ferdinand | Mueller | Karolina | Vogel |  |  | births-185x vol 828-14/84, image 33, reg 49, Chbk p.583 |  |
 | Mueller | Christine Wilhelmine | 1824-06-01 | Kulm | Friedrich | Mueller | Justine | Millner | Friedrich Schimke; Dienegott Maurer; Christiane Mueller |  | births-1824-1843 film 1766535-2 p.7; births-misc film 1766535 p.7 |  |
 | Mueller | Friederike | 1826-02-24 | Kulm | Friedrich | Mueller | Justine | Willmer | Gottfried Brenohr?; Martin Bartel; Anna Rosine Maurer |  | births-1824-1843 film 1766535-2 p.31; births-misc film 1766535 p.31 |  |
 | Mueller | Friedrich Ferdinand | 1828-01-26 | Kulm | Friedrich | Mueller | Justine | Willmer | Gottfried Bohner; Martin Tiede; Rosine Tiede |  | births-1824-1843 film 1766535-2 p.53; births-misc film 1766535 p.53 |  |
@@ -1685,6 +2236,12 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Mueller | Gottlieb | 1832-10-24 | Kulm | Friedrich | Mueller | Justine | Wilmar | Johann Triede; Gottfried Remin; Friederike Banoehr |  | births-1824-1843 film 1766535-2 p.102; births-misc film 1766535 p.102 |  |
 | Mueller | Anna Rosine | 1832-11-12 | Kulm | Friedrich | Mueller | Christine | Flato | Wilhelm Reinke; Johann Radach |  | births-1824-1843 film 1766535-2 p.102; births-misc film 1766535 p.102 |  |
 | Mueller | Daniel | 1849-10-27 | Kulm | Gottlieb | Mueller | Christina | Kraft | Michael Mueller; Johann Mueller; Karolina Wittchen |  | births-misc film 1766537-5 p.112 |  |
+| Mueller | Wilhelm | 1852-02-14 | Kulm | Gottlieb | Mueller | Christina | Kraft |  |  | births-185x vol 828-14/71, image 18, reg 9, Chbk p.256 |  |
+| Mueller | Daniel | 1853-12-15 | Kulm | Gottlieb | Mueller | Louise | Schimke |  |  | births-185x vol 828-14/79, image 36, reg 67, Chbk p.542 |  |
+| Mueller | Christian | 1854-07-03 | Kulm | Gottlieb | Mueller | Christina | Kraft |  |  | births-185x vol 828-14/79, image 38, reg 35, Chbk p.544 |  |
+| Mueller | Wilhelmina | 1856-01-30 | Kulm | Gottlieb | Mueller | Louise | Schimke |  |  | births-185x vol 828-14/87, image 38, reg 9, Chbk p.318 |  |
+| Mueller | Gottlieb | 1858-05-09 | Kulm | Gottlieb | Mueller | Louise | Schimke |  |  | births-185x vol 828-14/96, image 22, reg 33, Chbk p.304 |  |
+| Mueller | Maria | 1859-04-17 | Kulm | Gottlieb | Mueller | Christina | Kraft |  |  | births-185x vol 828-14/98, image 27, reg 41, Chbk p.81 |  |
 | Mueller | Justine | 1860-07-16 | Kulm | Gottlieb | Mueller | Louise | Schimke |  |  | births-186x vol 828-14/107, image 23, reg 48, Chbk p.359 |  |
 | Mueller | Justine | 1861-11-17 | Kulm | Gottlieb | Mueller | Christine | Kraft |  |  | births-186x vol 828-14/118, image 38, reg 81, Chbk p.39 |  |
 | Mueller | Louise | 1862-11-17 | Kulm | Gottlieb | Mueller | Louise | Schimke |  |  | births-186x vol 828-14/120, image 31, reg 67, Chbk p.330 |  |
@@ -1704,8 +2261,13 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Mueller | Justine | 1834-08-13 | Kulm | Johann | Mueller | Elisabeth | Kaldun | Johann Rauther; Michael Raugust; Anna Dorothea Ring |  | births-1824-1843 film 1766535-2 p.248 |  |
 | Mueller | Friedrich | 1837-05-08 | Kulm | Johann | Mueller | Elisabeth | Kaldun | Johann Rauther; Michael Raugust; Wilhelmine Dieno |  | births-1824-1843 film 1766535-2 p.258 |  |
 | Mueller | Christian | 1839-03-10 | Kulm | Johann | Mueller | Elisabeth | Kaldun | Johann Rauter; Johann Dieno Regina Wittche |  | births-1824-1843 film 1766535-2 p.264 |  |
-| Mueller | Louisa | 1841-07-18 | Kulm | Johann | Mueller | Elisabetha | Kaldun | Martin Steuck; Maria Kliem; Wilhelmina Briske |  | births-1824-1843 film 1766535-2 p.272 |  |
+| Mueller | Louisa | 1841-07-18 | Kulm | Johann | Mueller | Elisabetha | Kaldun | Martin Steuck; Maria Kliem; Wilhelmina Briske |  | births-1824-1843 film 1766535-2 p.272; births-184x vol 828-14/30, image 13, reg 33, Chbk p.138 | births-184x: given name = Louise / mother given = Elisabeth |
 | Mueller | Daniel | 1844-11-18 | Kulm | Johann | Mueller | Elisabeth | Kaldun | Johann Friedrich Widchen; Elisabeth Schelske; Anna Maria Bobermin |  | births-misc film 1766537-5 p.97 |  |
+| Mueller | Maria | 1847-06-19 | Kulm | Johann | Mueller | Elisabeth | Kaldun |  |  | births-184x vol 828-14/50, image 9, reg 20, Chbk p.195 |  |
+| Mueller | Justina | 1853-12-08 | Kulm | Johann | Mueller | Wilhelmina | Hass |  |  | births-185x vol 828-14/79, image 36, reg 64, Chbk p.542 |  |
+| Mueller | Louise | 1855-11-16 | Kulm | Johann | Mueller | Wilhelmina | Hass |  |  | births-185x vol 828-14/87, image 37, reg 57, Chbk p.317 |  |
+| Mueller | Louise | 1856-11-16 | Kulm | Johann | Mueller | Wilhelmina | Hass |  | should be reg# 67 | births-185x vol 828-14/87, image 42, reg 57b, Chbk p.322 |  |
+| Mueller | Rebecka | 1857-09-01 | Kulm | Johann | Mueller | Wilhelmina | Hass |  |  | births-185x vol 828-14/92, image 39, reg 56, Chbk p.394 |  |
 | Mueller | Maria | 1860-03-25 | Kulm | Johann | Mueller | Wilhelmine | Hass |  |  | births-186x vol 828-14/107, image 22, reg 28, Chbk p.358 |  |
 | Mueller | Magdalena | 1862-09-16 | Kulm | Johann | Mueller | Wilhelmine | Hass |  |  | births-186x vol 828-14/120, image 31, reg 52, Chbk p.330 |  |
 | Mueller | Gottfried | 1877-12-17 | Kulm | Johann | Mueller | Wilhelmine | Mueller |  |  | births-187x vol 828-14/224, image 32, reg 72, Chbk p.332 |  |
@@ -1717,9 +2279,16 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Mueller | Justine | 1837-08-20 | Kulm | Karl | Mueller | Wilhelmine | Hille | Christian Mueller; Maria Radke; Rosine Mueller |  | births-1824-1843 film 1766535-2 p.259 |  |
 | Mueller | Johann | 1839-07-10 | Kulm | Karl | Mueller | Wilhelmine | Huelle | Friedrich Leischner; Gottlieb Graumann; Rosina Mueller |  | births-1824-1843 film 1766535-2 p.265 |  |
 | Mueller | Louise | 1841-01-09 | Kulm | Karl | Mueller | Wilhelmine | Huelle | Gottlieb Graumann; Karolina Radke; Elisabetha Isaak |  | births-1824-1843 film 1766535-2 p.271 |  |
-| Mueller | Wilhelmina | 1843-06-25 | Kulm | Karl | Mueller | Wilhelmina | Huelle | Gottlieb Sperling; Friederika Graumann; Christina Radke |  | births-1824-1843 film 1766535-2 p.279 |  |
+| Mueller | Karl | 1841-01-09 | Kulm | Karl | Mueller | Wilhelmine | Hille |  | recorded as Huelle | births-184x vol 828-14/30, image 12, reg 7, Chbk p.137 |  |
+| Mueller | Wilhelmina | 1843-06-25 | Kulm | Karl | Mueller | Wilhelmina | Huelle | Gottlieb Sperling; Friederika Graumann; Christina Radke | births-184x: recorded as Huelle | births-1824-1843 film 1766535-2 p.279; births-184x vol 828-14/38, image 12, reg 26, Chbk p.12 | births-184x: mother maiden = Hille / mother given = Wilhelmine |
+| Mueller | Carolina | 1845-12-19 | Kulm | Karl | Mueller | Wilhelmina | Hille |  |  | births-184x vol 828-14/48, image 10, reg 51, Chbk p.26 |  |
+| Mueller | Christian | 1854-01-05 | Kulm | Karl | Mueller | Wilhelmina | Hille |  |  | births-185x vol 828-14/79, image 36, reg 5, Chbk p.542 |  |
+| Mueller | Beata | 1855-05-17 | Kulm | Karl | Mueller | Wilhelmina | Hille |  |  | births-185x vol 828-14/84, image 30, reg 29, Chbk p.580 |  |
+| Mueller | Juliana | 1857-01-29 | Kulm | Karl | Mueller | Rosina | Hund |  | recorded as Hundt | births-185x vol 828-14/92, image 37, reg 11, Chbk p.392 |  |
+| Mueller | Samuel | 1858-12-28 | Kulm | Karl | Mueller | Rosina | Hund |  | recorded as Hundt | births-185x vol 828-14/98, image 24, reg 80, Chbk p.78 |  |
 | Mueller | Ludwig | 1860-11-21 | Kulm | Karl | Mueller | Rosine | Hund |  |  | births-186x vol 828-14/118, image 33, reg 76, Chbk p.34 |  |
 | Mueller | Gottfried | 1862-10-28 | Kulm | Karl | Mueller | Rosine | Hund |  |  | births-186x vol 828-14/120, image 31, reg 61, Chbk p.330 |  |
+| Mueller | Justina | 1858-10-20 | Kulm | Michael | Mueller | Wilhelmina | Guse |  |  | births-185x vol 828-14/96, image 24, reg 61, Chbk p.306 |  |
 | Mueller | Friederike | 1860-05-22 | Kulm | Michael | Mueller | Wilhelmine | Guse |  |  | births-186x vol 828-14/107, image 23, reg 40, Chbk p.359 |  |
 | Mueller | Jakob | 1862-07-22 | Kulm | Michael | Mueller | Wilhelmine | Guse |  |  | births-186x vol 828-14/120, image 30, reg 39, Chbk p.329 |  |
 | Mueller | Christine | 1877-03-11 | Kulm | Wilhelm | Mueller | Wilhelmine | Hoffmann |  |  | births-187x vol 828-14/219, image 24, reg 17, Chbk p.286 |  |
@@ -1730,7 +2299,7 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Muese | Maria | 1826-01-12 | Kulm | Wilhelm | Muese | Rosine | Glass | Philipp Flegel; Jacob Hinz; Luise Giese |  | births-1824-1843 film 1766535-2 p.31; births-misc film 1766535 p.31 |  |
 | Neubauer | Johann | 1861-12-24 | Kulm | Karl | Neubauer | Karolina | Bobermin |  |  | births-186x vol 828-14/120, image 27, reg 89b, Chbk p.326 |  |
 | Neumann | Johann | 1837-01-30 | Kulm | Gottlieb | Neumann | Karoline | Hoffmann | Joseph Glass; Karl Tiede; Louise Winter |  | births-1824-1843 film 1766535-2 p.257 |  |
-| Neumann | Julianna | 1841-03-17 | Kulm | Gottlieb | Neumann | Karoline | Hoffmann | Christian Banko; Louisa Kupke; Friederike Zahn |  | births-1824-1843 film 1766535-2 p.271 |  |
+| Neumann | Julianna | 1841-03-17 | Kulm | Gottlieb | Neumann | Karoline | Hoffmann | Christian Banko; Louisa Kupke; Friederike Zahn |  | births-1824-1843 film 1766535-2 p.271; births-184x vol 828-14/30, image 12, reg 21, Chbk p.137 | births-184x: given name = Juliana / mother given = Christina |
 | Nickel | Samuel | 1860-11-25 | Kulm | Martin | Nickel | Katharine | Berger |  |  | births-186x vol 828-14/118, image 33, reg 79, Chbk p.34 |  |
 | Nill | Christine | 1881-05-11 | Kulm | Gottlieb | Nill | Magdalene | Schwarz |  | recorded as Schwartz | births-188x vol 828-14/243, image 28, reg 30, Chbk p.417 |  |
 | Nill | Magdalena | 1883-06-09 | Kulm | Gottlieb | Nill | Magdalena | Schwarz |  |  | births-188x vol 828-14/259, image 28, reg 21, Chbk p.479 |  |
@@ -1738,6 +2307,7 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Ost | Mathilde | 1879-02-03 | Kulm | Johann | Ost | Louise | Tiede |  |  | births-187x vol 828-14/231, image 29, reg 7, Chbk p.438 |  |
 | Ost | Alwine | 1882-09-08 | Kulm | Johann | Ost | Louise | Tiede |  |  | births-188x vol 828-14/251, image 43, reg 62, Chbk p.465 |  |
 | Ost | Nathanael | 1884-11-24 | Kulm | Johann | Ost | Louise | Tiede |  |  | births-188x vol 828-14/261, image 44, reg 82, Chbk p.476 |  |
+| Pflugrad | Daniel | 1847-03-15 | Kulm | Andreas | Pflugrad | Christina | Sauer |  |  | births-184x vol 828-14/50, image 8, reg 11, Chbk p.194 |  |
 | Pflugrad | Louise | 1860-10-30 | Kulm | Andreas | Pflugrad | Christine | Roloff |  |  | births-186x vol 828-14/107, image 25, reg 75, Chbk p.361 |  |
 | Pflugrad | Caroline | 1864-01-31 | Kulm | Andreas | Pflugrad | Christine | Roloff |  |  | births-186x vol 828-14/135, image 23, reg 7, Chbk p.371 |  |
 | Pflugrad | Johann | 1878-08-20 | Kulm | August | Pflugrad | Wilhelmine | Haase |  |  | births-187x vol 828-14/224, image 36, reg 49, Chbk p.336 |  |
@@ -1752,7 +2322,14 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Pflugrad | Salome | 1878-12-02 | Kulm | Gottlieb | Pflugrad | Louise | Zeller |  |  | births-187x vol 828-14/231, image 28, reg 77, Chbk p.437 |  |
 | Pflugrad | Mathilde | 1882-07-08 | Kulm | Gottlieb | Pflugrad | Louise | Zeller |  |  | births-188x vol 828-14/251, image 41, reg 45, Chbk p.463 |  |
 | Pflugrad | Gottfried | 1885-04-03 | Kulm | Gottlieb | Pflugrad | Louise | Zeller |  |  | births-188x vol 828-14/274, image 27, reg 21, Chbk p.494 |  |
+| Pflugradt | August | 1852-12-09 | Kulm | Andreas | Pflugradt | Christina | Roloff |  |  | births-185x vol 828-14/78, image 19, reg 69, Chbk p.260 |  |
+| Pflugradt | Wilhelmina | 1855-07-25 | Kulm | Andreas | Pflugradt | Christina | Roloff |  |  | births-185x vol 828-14/84, image 32, reg 40, Chbk p.582 |  |
+| Pflugradt | Wilhelm | 1858-04-19 | Kulm | Andreas | Pflugradt | Christina | Roloff |  |  | births-185x vol 828-14/96, image 22, reg 29, Chbk p.304 |  |
 | Priess | Lydia | 1874-06-16 | Kulm | Enoch | Priess | Louise | Kroll |  |  | births-187x vol 828-14/199, image 25, reg 39, Chbk p.262 |  |
+| Priess | Jacob | 1852-05-04 | Kulm | Friedrich | Priess | Catharina | Blum |  |  | births-185x vol 828-14/71, image 19, reg 22, Chbk p.257 |  |
+| Priess | Christian | 1853-10-17 | Kulm | Friedrich | Priess | Catharina | Blum |  |  | births-185x vol 828-14/78, image 23, reg 44, Chbk p.263 |  |
+| Priess | Louise | 1855-10-02 | Kulm | Friedrich | Priess | Christina | Kosanke |  |  | births-185x vol 828-14/84, image 33, reg 50, Chbk p.583 |  |
+| Priess | August | 1857-08-24 | Kulm | Friedrich | Priess | Christina | Kosanke |  |  | births-185x vol 828-14/92, image 39, reg 54, Chbk p.394 |  |
 | Priess | Justine | 1860-01-02 | Kulm | Friedrich | Priess | Christine | Kosanke |  |  | births-186x vol 828-14/107, image 21, reg 12, Chbk p.357 |  |
 | Priess | Julianne | 1862-04-24 | Kulm | Friedrich | Priess | Christine | Kosanke |  |  | births-186x vol 828-14/120, image 29, reg 25, Chbk p.328 |  |
 | Priess | Daniel | 1867-01-27 | Kulm | Friedrich | Priess | Christine | Kosanke |  |  | births-186x vol 828-14/154, image 26, reg 7, Chbk p.380 |  |
@@ -1771,12 +2348,19 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Priess | Christina | 1833-06-25 | Kulm | Johann | Priess | Karoline | Dickhoff | Christoph Zahn; Johann Dickhoff; Justine Kison geb. Banko |  | births-1824-1843 film 1766535-2 p.245 |  |
 | Priess | Ludwig | 1835-10-18 | Kulm | Johann | Priess | Karoline | Dickhoff | Wilhelm Fredrich; Christoph Kison; Rosine Mueller |  | births-1824-1843 film 1766535-2 p.252 |  |
 | Priess | Daniel | 1838-06-15 | Kulm | Johann | Priess | Karoline | Dickhoff | Friedrich Mertins; Jakob Kraft; Justina Kison |  | births-1824-1843 film 1766535-2 p.262 |  |
-| Priess | Justina | 1840-02-25 | Kulm | Johann | Priess | Karoline | Dickhoff | Jakob Kraft; Wilhelm Fredrich; Justina Kison | recorded as Briess | births-1824-1843 film 1766535-2 p.268 |  |
+| Priess | Justina | 1840-02-25 | Kulm | Johann | Priess | Karoline | Dickhoff | Jakob Kraft; Wilhelm Fredrich; Justina Kison | births-1824-1843: recorded as Briess; births-184x: recorded as Dickhof | births-1824-1843 film 1766535-2 p.268; births-184x vol 828-14/25, image 11, reg 11, Chbk p.62 | births-184x: mother given = Karolina |
 | Priess | Gottfried | 1842-02-27 | Kulm | Johann | Priess | Carolina | Preusen | Christoph Kison; Wilhelm Henneberg; Carolina Dikoff |  | births-1824-1843 film 1766535-2 p.274; births-misc film 1766535-2 p.274 |  |
+| Priess | Daniel | 1850-09-29 | Kulm | Johann | Priess | Maria | Radke |  |  | births-185x vol 828-14/59, image 17, reg 39, Chbk p.231 |  |
+| Priess | Johann | 1852-07-01 | Kulm | Johann | Priess | Maria | Radke |  |  | births-185x vol 828-14/71, image 19, reg 33, Chbk p.257 |  |
+| Priess | Wilhelmina | 1854-01-31 | Kulm | Johann | Priess | Maria | Radke |  |  | births-185x vol 828-14/79, image 37, reg 14, Chbk p.543 |  |
+| Priess | Louise | 1856-01-18 | Kulm | Johann | Priess | Maria | Radke |  |  | births-185x vol 828-14/87, image 38, reg 4, Chbk p.318 |  |
+| Priess | Justina | 1857-10-01 | Kulm | Johann | Priess | Maria | Radke |  |  | births-185x vol 828-14/92, image 40, reg 68, Chbk p.395 |  |
+| Priess | Christian | 1858-12-15 | Kulm | Johann | Priess | Maria | Radke |  |  | births-185x vol 828-14/98, image 24, reg 77, Chbk p.78 |  |
 | Priess | August | 1860-09-13 | Kulm | Johann | Priess | Maria | Radke |  | twin | births-186x vol 828-14/107, image 24, reg 64, Chbk p.360 |  |
 | Priess | Friedrich | 1860-09-13 | Kulm | Johann | Priess | Maria | Radke |  | twin | births-186x vol 828-14/107, image 24, reg 65, Chbk p.360 |  |
 | Priess | Christine | 1862-09-01 | Kulm | Johann | Priess | Maria | Radke |  |  | births-186x vol 828-14/120, image 30, reg 47, Chbk p.329 |  |
 | Priess | Caroline | 1864-04-28 | Kulm | Johann | Priess | Maria | Radke |  |  | births-186x vol 828-14/135, image 24, reg 26, Chbk p.372 |  |
+| Priess | Daniel | 1859-03-01 | Kulm | Ludwig | Priess | Karolina | Birkholz |  |  | births-185x vol 828-14/98, image 26, reg 26, Chbk p.80 |  |
 | Priess | Louise | 1860-08-12 | Kulm | Ludwig | Priess | Karoline | Birkholz |  |  | births-186x vol 828-14/107, image 23, reg 53, Chbk p.359 |  |
 | Priess | Wilhelmine | 1863-02-02 | Kulm | Ludwig | Priess | Karoline | Birkholz |  |  | births-186x vol 828-14/131, image 28, reg 11, Chbk p.354 |  |
 | Priess | Marie | 1867-07-25 | Kulm | Ludwig | Priess | Karoline | Birkholz |  |  | births-186x vol 828-14/154, image 28, reg 43, Chbk p.382 |  |
@@ -1793,13 +2377,26 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Priess | Marie | 1867-01-05 | Kulm | Martin | Priess | Wilhelmine | Boettcher |  |  | births-186x vol 828-14/154, image 25, reg 2, Chbk p.379 |  |
 | Priess | Pauline | 1868-06-02 | Kulm | Martin | Priess | Wilhelmine | Boettcher |  |  | births-186x vol 828-14/155, image 26, reg 25, Chbk p.335 |  |
 | Priess | Louise | 1874-03-30 | Kulm | Martin | Priess | Wilhelmine | Boettcher |  |  | births-187x vol 828-14/199, image 24, reg 26, Chbk p.261 |  |
+| Priess | Daniel | 1847-10-19 | Kulm | Wilhelm | Priess | Wilhelmina | Wittchen |  | recorded as Briss | births-184x vol 828-14/50, image 10, reg 34, Chbk p.196 |  |
 | Priess | Christian | 1849-01-02 | Kulm | Wilhelm | Priess | Wilhelmina | Wittchen | Christoph Kison; Johann Priess; Caroline Dickoff | twin | births-misc film 1766537-5 p.109 |  |
 | Priess | Gottlieb | 1849-01-02 | Kulm | Wilhelm | Priess | Wilhelmina | Wittchen | Christoph Kison; Johann Priess; Caroline Dickoff | twin | births-misc film 1766537-5 p.109 |  |
+| Priess | Maria | 1850-03-25 | Kulm | Wilhelm | Priess | Wilhelmina | Wittchen |  |  | births-185x vol 828-14/59, image 16, reg 20, Chbk p.230 |  |
+| Priess | Enoch | 1852-04-01 | Kulm | Wilhelm | Priess | Wilhelmina | Wittchen |  |  | births-185x vol 828-14/71, image 19, reg 20, Chbk p.257 |  |
+| Priess | Justina | 1854-01-14 | Kulm | Wilhelm | Priess | Wilhelmina | Wittchen |  |  | births-185x vol 828-14/79, image 36, reg 8, Chbk p.542 |  |
+| Puepke | Carolina | 1850-02-19 | Kulm | Christian | Puepke | Elisabetha | Sucko |  |  | births-185x vol 828-14/59, image 16, reg 13, Chbk p.230 |  |
+| Puepke | Daniel | 1852-11-20 | Kulm | Christian | Puepke | Elisabetha | Sucko |  | recorded as Suckut | births-185x vol 828-14/71, image 20, reg 66, Chbk p.258 |  |
+| Puepke | Maria | 1854-03-27 | Kulm | Christian | Puepke | Elisabetha | Sucko |  |  | births-185x vol 828-14/79, image 37, reg 20, Chbk p.543 |  |
+| Puepke | Johann | 1856-10-10 | Kulm | Christian | Puepke | Elisabetha | Sucko |  |  | births-185x vol 828-14/87, image 41, reg 59, Chbk p.321 |  |
+| Puepke | Ludwig | 1859-02-01 | Kulm | Christian | Puepke | Elisabetha | Sucko |  |  | births-185x vol 828-14/98, image 26, reg 19, Chbk p.80 |  |
 | Puepke | Christian | 1861-03-28 | Kulm | Christian | Puepke | Elisabeth | Hannemann |  |  | births-186x vol 828-14/118, image 34, reg 19, Chbk p.35 |  |
 | Puepke | Regine | 1863-08-15 | Kulm | Christian | Puepke | Elisabeth | Hannemann |  |  | births-186x vol 828-14/131, image 30, reg 49, Chbk p.356 |  |
 | Puepke | August | 1867-03-07 | Kulm | Christian | Puepke | Elisabeth | Hannemann |  |  | births-186x vol 828-14/154, image 26, reg 19, Chbk p.380 |  |
 | Puepke | Louise | 1869-11-04 | Kulm | Christian | Puepke | Elisabeth | Hannemann |  |  | births-186x vol 828-14/169, image 27, reg 66, Chbk p.361 |  |
 | Puepke | Justina | 1844-11-16 | Kulm | Johann | Puepke | Karolina | Doehring | Johann Wudel; Imanuel Gues; Eva Doehring |  | births-misc film 1766537-5 p.97 |  |
+| Puepke | Wilhelmina | 1848-04-12 | Kulm | Johann | Puepke | Carolina | Doering |  |  | births-184x vol 828-14/54, image 20, reg 11, Chbk p.229 |  |
+| Puepke | Louise | 1852-12-26 | Kulm | Johann | Puepke | Carolina | Doering |  |  | births-185x vol 828-14/78, image 19, reg 73, Chbk p.260 |  |
+| Puepke | Ludwig | 1856-02-23 | Kulm | Johann | Puepke | Karolina | Doering |  |  | births-185x vol 828-14/87, image 38, reg 15, Chbk p.318 |  |
+| Puepke | Maria | 1859-07-12 | Kulm | Johann | Puepke | Karolina | Doering |  |  | births-185x vol 828-14/98, image 28, reg 55, Chbk p.82 |  |
 | Puepke | Heinrich | 1862-07-15 | Kulm | Johann | Puepke | Karoline | Doering |  |  | births-186x vol 828-14/120, image 30, reg 38, Chbk p.329 |  |
 | Puepke | Alwine | 1864-04-14 | Kulm | Johann | Puepke | Karoline | Doering |  |  | births-186x vol 828-14/135, image 24, reg 24, Chbk p.372 |  |
 | Puepke | Sophie | 1871-02-28 | Kulm | Johann | Puepke | Karoline | Doering |  |  | births-187x vol 828-14/175, image 21, reg 14, Chbk p.390 |  |
@@ -1809,6 +2406,7 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Puepke | Karl | 1830-06-25 | Kulm | Ludwig | Puepke | Luise | Doberstein | Peter Knop; Michael Berkholz; Rosine Zahn | births-1824-1843: recorded as Pueptke | births-1824-1843 film 1766535-2 p.85; births-misc film 1766535 p.85 | births-misc: surname = Priztke |
 | Puepke | Wilhelmine | 1830-06-25 | Kulm | Ludwig | Puepke | Luise | Doberstein | Peter Knop; Michael Berkholz; Rosine Zahn | births-1824-1843: recorded as Pueptke | births-1824-1843 film 1766535-2 p.85; births-misc film 1766535 p.85 | births-misc: surname = Priztke |
 | Puepke | Friedrich | 1833-11-03 | Kulm | Ludwig | Puepke | Louise | Doberstein | Andreas Wudel; Michael Knopp; Eva Hinz | recorded as Pueptke | births-1824-1843 film 1766535-2 p.246 |  |
+| Puepke | Karolina | 1859-01-07 | Kulm | Ludwig | Puepke | Wilhelmine | Kliem |  |  | births-185x vol 828-14/98, image 24, reg 2, Chbk p.78 |  |
 | Puepke | Christine | 1860-11-18 | Kulm | Ludwig | Puepke | Wilhelmine | Kliem |  |  | births-186x vol 828-14/107, image 25, reg 83, Chbk p.361 |  |
 | Puepke | Johann | 1863-01-22 | Kulm | Ludwig | Puepke | Wilhelmine | Kliem |  |  | births-186x vol 828-14/131, image 28, reg 9, Chbk p.354 |  |
 | Puepke | Ludwig | 1867-01-31 | Kulm | Ludwig | Puepke | Wilhelmine | Kliem |  |  | births-186x vol 828-14/154, image 26, reg 9, Chbk p.380 |  |
@@ -1820,12 +2418,24 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Quaschnik | Johann | 1835-08-10 | Kulm | Gottlieb | Quaschnik | Justine | Dumdey | August Winter; Gottlieb Bobermin; Justine Hinz |  | births-1824-1843 film 1766535-2 p.251 |  |
 | Quaschnik | Karoline | 1837-09-30 | Kulm | Gottlieb | Quaschnik | Justine | Dumdey | Michael Flegel; Jakob Hinz; Louise Quaschnik |  | births-1824-1843 film 1766535-2 p.259 |  |
 | Quaschnik | Daniel | 1838-08-18 | Kulm | Gottlieb | Quaschnik | Justine | Dumdey | Gottlieb Bobermin; Rosina Lobe; Christian _? |  | births-1824-1843 film 1766535-2 p.263 |  |
-| Quaschnik | Martin | 1840-11-08 | Kulm | Gottlieb | Quaschnik | Justine | Dumdey | Andreas Wegner; Christina Bobermin; Johanna Radke |  | births-1824-1843 film 1766535-2 p.270 |  |
+| Quaschnik | Martin | 1840-11-08 | Kulm | Gottlieb | Quaschnik | Justine | Dumdey | Andreas Wegner; Christina Bobermin; Johanna Radke |  | births-1824-1843 film 1766535-2 p.270; births-184x vol 828-14/25, image 13, reg 41, Chbk p.64 | births-184x: mother maiden = Domdei / mother given = Justina |
 | Quaschnik | Justine | 1849-01-22 | Kulm | Gottlieb | Quaschnik | Justine | Dumday | Johann Boettcher; Carl Wittke; Caroline Zahn |  | births-misc film 1766537-5 p.109 |  |
+| Quaschnik | Justina | 1854-12-04 | Kulm | Gottlieb | Quaschnik | Anna | Flaig |  |  | births-185x vol 828-14/84, images 26–27, reg 71, Chbk p.577 |  |
+| Quaschnik | August | 1856-01-27 | Kulm | Gottlieb | Quaschnik | Anna | Flaig |  |  | births-185x vol 828-14/87, image 38, reg 7, Chbk p.318 |  |
 | Quast | Wilhelm | 1839-10-15 | Kulm | Christian | Quast | Elisabeth | Lenz | Christian Paul; Andreas Wegner; Maria Bobermin |  | births-1824-1843 film 1766535-2 p.266 |  |
 | Quast | Wilhelmina | 1842-02-02 | Kulm | Christian | Quast | Elisabeth | Lenzin | Friedrich Paul; Anna Justina Lenzen; Elisabetha Lenzen |  | births-1824-1843 film 1766535-2 p.273; births-misc film 1766535-2 p.273 |  |
 | Quast | Christian | 1844-01-22 | Kulm | Christian | Quast | Elisabeth | Lenz | Christian Loobe; Christian Klinger; Wilhelmina Widchen |  | births-misc film 1766537-5 p.95 |  |
+| Radach | Christoph | 1848-03-16 | Kulm | Christian | Radach | Carolina | Lambrecht |  |  | births-184x vol 828-14/54, image 20, reg 9, Chbk p.229 |  |
 | Radach | Friedrich | 1849-03-27 | Kulm | Christian | Radach | Caroline | Lamprecht | Friedrich Radach; Ferdinand Mueller; Rosina Radach |  | births-misc film 1766537-5 p.110 |  |
+| Radach | Wilhelmina | 1850-09-15 | Kulm | Christian | Radach | Carolina | Lambrecht |  |  | births-185x vol 828-14/59, image 17, reg 36, Chbk p.231 |  |
+| Radach | Justina | 1852-03-04 | Kulm | Christian | Radach | Carolina | Lambrecht |  |  | births-185x vol 828-14/71, image 18, reg 16, Chbk p.256 |  |
+| Radach | Juliana | 1853-11-24 | Kulm | Christian | Radach | Carolina | Lambrecht |  |  | births-185x vol 828-14/79, image 36, reg 59, Chbk p.542 |  |
+| Radach | Carl | 1855-04-27 | Kulm | Christian | Radach | Karolina | Lambrecht |  |  | births-185x vol 828-14/84, image 30, reg 25, Chbk p.580 |  |
+| Radach | Johann | 1859-01-14 | Kulm | Christian | Radach | Christina | Schoelske |  |  | births-185x vol 828-14/98, image 25, reg 8, Chbk p.79 |  |
+| Radach | Carolina | 1852-01-30 | Kulm | Friedrich | Radach | Justina | Justawitz |  |  | births-185x vol 828-14/71, image 18, reg 6, Chbk p.256 |  |
+| Radach | Karl | 1854-01-24 | Kulm | Friedrich | Radach | Justina | Justawitz |  |  | births-185x vol 828-14/79, image 37, reg 13, Chbk p.543 |  |
+| Radach | Louise | 1855-03-27 | Kulm | Friedrich | Radach | Justina | Justawitz |  |  | births-185x vol 828-14/84, image 29, reg 18, Chbk p.579 |  |
+| Radach | August | 1857-09-08 | Kulm | Friedrich | Radach | Justina | Justawitz |  |  | births-185x vol 828-14/92, image 39, reg 58, Chbk p.394 |  |
 | Radach | Maria | 1860-06-11 | Kulm | Friedrich | Radach | Justine | Justawitz |  |  | births-186x vol 828-14/107, image 23, reg 41, Chbk p.359 |  |
 | Radach | Justine | 1862-10-01 | Kulm | Friedrich | Radach | Justine | Justawitz |  |  | births-186x vol 828-14/120, image 31, reg 57, Chbk p.330 |  |
 | Radach | Magdalene | 1867-12-30 | Kulm | Friedrich | Radach | Justine | Justawitz |  |  | births-186x vol 828-14/155, image 24, reg 94, Chbk p.333 |  |
@@ -1838,13 +2448,21 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Radach | Rosine | 1833-05-09 | Kulm | Johann | Radach | Elisabeth | Hass | Johann Pueschel; Gottfried Banoehr; Christine Mueller |  | births-1824-1843 film 1766535-2 p.245 |  |
 | Radach | Justine | 1836-02-20 | Kulm | Johann | Radach | Anna Louise | Hass | Johann Schulz; Christian Lobe; Friederike Banoer |  | births-1824-1843 film 1766535-2 p.253 |  |
 | Radach | August | 1838-06-07 | Kulm | Johann | Radach | Anna Louise | Hass | Gottlieb Tiede; Gottlieb Doering; Carolina _? |  | births-1824-1843 film 1766535-2 p.262 |  |
-| Radach | Gottlieb | 1840-11-24 | Kulm | Johann | Radach | Louise | Hass | Ferdinand Mueller; Samuel Strimske; Karolina Hase |  | births-1824-1843 film 1766535-2 p.270 |  |
+| Radach | Gottlieb | 1840-11-24 | Kulm | Johann | Radach | Louise | Hass | Ferdinand Mueller; Samuel Strimske; Karolina Hase |  | births-1824-1843 film 1766535-2 p.270; births-184x vol 828-14/30, image 11, reg 1, Chbk p.136 | births-184x: surname = Radies / date = 1840-12-05 |
 | Radach | Gotthilf | 1882-12-27 | Kulm | Johann | Radach | Justina | Rauther |  |  | births-188x vol 828-14/251, image 45, reg 82, Chbk p.467 |  |
 | Radach | Eduard | 1883-11-27 | Kulm | Johann | Radach | Justina | Rauther |  |  | births-188x vol 828-14/259, image 31, reg 61, Chbk p.482 |  |
 | Radach | son | 1885-03-20 | Kulm | Johann | Radach | Justina | Rauther |  | stillborn | births-188x vol 828-14/274, image 27, reg 18, Chbk p.494 |  |
+| Radach | Daniel | 1853-11-20 | Kulm | Wilhelm | Radach | Dorothea | Hartmann |  |  | births-185x vol 828-14/79, image 36, reg 58, Chbk p.542 |  |
+| Radach | Gottfried | 1857-02-21 | Kulm | Wilhelm | Radach | Dorothea | Hartmann |  | twin | births-185x vol 828-14/92, image 37, reg 16, Chbk p.392 |  |
+| Radach | Juliana | 1857-02-21 | Kulm | Wilhelm | Radach | Dorothea | Hartmann |  | twin | births-185x vol 828-14/92, image 37, reg 17, Chbk p.392 |  |
+| Radach | Johann | 1859-01-22 | Kulm | Wilhelm | Radach | Dorothea | Hartmann |  |  | births-185x vol 828-14/98, image 25, reg 15, Chbk p.79 |  |
 | Radach | Christian | 1860-12-23 | Kulm | Wilhelm | Radach | Anna Dorothea | Hartmann |  |  | births-186x vol 828-14/118, image 33, reg 80, Chbk p.34 |  |
 | Radach | Gottfried | 1864-11-05 | Kulm | Wilhelm | Radach | Dorothea | Hartmann |  |  | births-186x vol 828-14/135, image 26, reg 63, Chbk p.374 |  |
 | Radach | David | 1869-03-30 | Kulm | Wilhelm | Radach | Dorothea | Hartmann |  |  | births-186x vol 828-14/169, image 24, reg 14, Chbk p.358 |  |
+| Radke | Wilhelmina | 1855-11-20 | Kulm | August | Radke | Friederika | Schulz |  |  | births-185x vol 828-14/87, image 37, reg 60, Chbk p.317 |  |
+| Radke | Regina | 1857-04-16 | Kulm | August | Radke | Friederika | Schulz |  |  | births-185x vol 828-14/92, image 38, reg 33, Chbk p.393 |  |
+| Radke | Daniel | 1858-12-25 | Kulm | August | Radke | Louise | Vogel |  |  | births-185x vol 828-14/98, image 24, reg 79, Chbk p.78 |  |
+| Radke | Wilhelmina | 1859-01-15 | Kulm | August | Radke | Friederika | Schulz |  |  | births-185x vol 828-14/98, image 25, reg 9, Chbk p.79 |  |
 | Radke | Simon | 1861-06-27 | Kulm | August | Radke | Friederike | Schulz |  |  | births-186x vol 828-14/118, image 36, reg 41, Chbk p.37 |  |
 | Radke | Daniel | 1869-02-22 | Kulm | August | Radke | Friederike | Schulz |  |  | births-186x vol 828-14/169, image 23, reg 9, Chbk p.357 |  |
 | Radke | Gustav | 1879-07-01 | Kulm | August | Radke | Christina | Vogel |  |  | births-187x vol 828-14/231, image 30, reg 28, Chbk p.439 |  |
@@ -1854,6 +2472,8 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Radke | Friedrich | 1832-02-19 | Kulm | Christoph | Radke | Maria | Hasse | Gottlieb Sperling; Carl Mueller; Maria Elisabeth Mueller |  | births-1824-1843 film 1766535-2 p.102; births-misc film 1766535 p.102 |  |
 | Radke | Justine | 1834-10-12 | Kulm | Christoph | Radke | Maria | Hass | Gottlieb Sperling; Karl Mueller; Louisa Hass |  | births-1824-1843 film 1766535-2 p.249 |  |
 | Radke | Martin | 1836-10-20 | Kulm | Christoph | Radke | Maria | Hass | Friedrich Schimke; Karl Mueller; Henriette Roloff |  | births-1824-1843 film 1766535-2 p.255 |  |
+| Radke | Johann | 1856-12-31 | Kulm | Daniel | Radke | Justina | Tiede |  |  | births-185x vol 828-14/92, image 36, reg 70, Chbk p.391 |  |
+| Radke | Martin | 1859-10-15 | Kulm | Daniel | Radke | Justina | Tiede |  |  | births-185x vol 828-14/98, image 29, reg 71, Chbk p.83 |  |
 | Radke | Simon | 1861-07-31 | Kulm | Daniel | Radke | Justine | Tiede |  |  | births-186x vol 828-14/118, image 36, reg 50, Chbk p.37 |  |
 | Radke | Louise | 1863-09-02 | Kulm | Daniel | Radke | Justine | Tiede |  |  | births-186x vol 828-14/131, image 31, reg 54, Chbk p.357 |  |
 | Radke | David | 1868-04-16 | Kulm | Daniel | Radke | Justine | Tiede |  |  | births-186x vol 828-14/155, image 26, reg 19, Chbk p.335 |  |
@@ -1871,9 +2491,12 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Radke | Eva | 1835-12-18 | Kulm | Friedrich | Radke | Eva Rosine | Winter | Gottlieb Radke; Johann Hinz; Dorothea Gusse; Eva Hinz |  | births-1824-1843 film 1766535-2 p.252 |  |
 | Radke | Christine | 1835-12-18 | Kulm | Friedrich | Radke | Eva Rosine | Winter | Gottlieb Radke; Johann Hinz; Dorothea Gusse; Eva Hinz |  | births-1824-1843 film 1766535-2 p.252 |  |
 | Radke | Daniel | 1838-01-31 | Kulm | Friedrich | Radke | Rosine | Winter | Christian Banko; Johann Hinz; Dorothea Guse |  | births-1824-1843 film 1766535-2 p.261 |  |
-| Radke | Karoline | 1840-01-12 | Kulm | Friedrich | Radke | Rosine | Winter | August Winter; Gottfried Hund; Justina Banko |  | births-1824-1843 film 1766535-2 p.268 |  |
+| Radke | Karoline | 1840-01-12 | Kulm | Friedrich | Radke | Rosine | Winter | August Winter; Gottfried Hund; Justina Banko |  | births-1824-1843 film 1766535-2 p.268; births-184x vol 828-14/25, image 11, reg 3, Chbk p.62 | births-184x: given name = Karolina / mother given = Rosina |
 | Radke | stillborn | 1842-02-22 | Kulm | Friedrich | Radke | Rosina | Winter |  |  | births-1824-1843 film 1766535-2 p.274; births-misc film 1766535-2 p.274 |  |
-| Radke | Ludwig | 1843-07-11 | Kulm | Friedrich | Radke | Euphrosina | Winter | Wilhelm Henneberg; Wilhelm Kison; Anna Dorothea Guse |  | births-1824-1843 film 1766535-2 p.279 |  |
+| Radke | Ludwig | 1843-07-11 | Kulm | Friedrich | Radke | Euphrosina | Winter | Wilhelm Henneberg; Wilhelm Kison; Anna Dorothea Guse |  | births-1824-1843 film 1766535-2 p.279; births-184x vol 828-14/38, image 12, reg 28, Chbk p.12 |  |
+| Radke | Johann | 1855-01-01 | Kulm | Friedrich | Radke | Eleonore | Bobermin |  |  | births-185x vol 828-14/84, images 26–27, reg 1, Chbk p.577 |  |
+| Radke | Karolina | 1857-01-16 | Kulm | Friedrich | Radke | Eleonore | Bobermin |  |  | births-185x vol 828-14/92, image 36, reg 4, Chbk p.391 |  |
+| Radke | Daniel | 1859-01-06 | Kulm | Friedrich | Radke | Eleonore | Bobermin |  |  | births-185x vol 828-14/98, image 24, reg 1, Chbk p.78 |  |
 | Radke | Wilhelmine | 1861-02-11 | Kulm | Friedrich | Radke | Eleonore | Bobermin |  |  | births-186x vol 828-14/118, image 34, reg 8, Chbk p.35 |  |
 | Radke | Louise | 1863-02-19 | Kulm | Friedrich | Radke | Eleonore | Bobermin |  |  | births-186x vol 828-14/131, image 28, reg 14, Chbk p.354 |  |
 | Radke | Gottfried | 1865-02-22 | Kulm | Friedrich | Radke | Eleonore | Bobermin | Gottlieb Radke; Gottlieb Schulz; Maria Flatho |  | births-misc film 1768035 p.384 |  |
@@ -1888,9 +2511,18 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Radke | August | 1834-02-07 | Kulm | Gottlieb | Radke | Johanna | Hirschmann | Johann Schulz; August Bobermin; Dorothea Teschner |  | births-1824-1843 film 1766535-2 p.247 |  |
 | Radke | Karoline | 1836-05-22 | Kulm | Gottlieb | Radke | Anna | Hirschmann | Gottfried Hirschmann; Daniel Winter; Karoline Schimke |  | births-1824-1843 film 1766535-2 p.254 |  |
 | Radke | Daniel | 1838-12-16 | Kulm | Gottlieb | Radke | Johanna | Hirschmann | ? Bobermin; Michael Radke; Wilhelmine Winter |  | births-1824-1843 film 1766535-2 p.263 |  |
-| Radke | Johann | 1840-01-02 | Kulm | Gottlieb | Radke | Johanna | Hirschmann | Johann Fried; Gottlieb Flegel; Louise Winter |  | births-1824-1843 film 1766535-2 p.268 |  |
+| Radke | Johann | 1840-01-02 | Kulm | Gottlieb | Radke | Johanna | Hirschmann | Johann Fried; Gottlieb Flegel; Louise Winter | births-184x: recorded as Herschmann | births-1824-1843 film 1766535-2 p.268; births-184x vol 828-14/25, image 11, reg 1, Chbk p.62 |  |
 | Radke | Martin | 1842-08-01 | Kulm | Gottlieb | Radke | Anna | Hirschkorn | August Winter; Maria Fried; ? Schrankin |  | births-1824-1843 film 1766535-2 p.275; births-misc film 1766535-2 p.275 |  |
+| Radke | Karl | 1845-02-04 | Kulm | Gottlieb | Radke | Anna | Hirschmann |  |  | births-184x vol 828-14/44, image 9, reg 15, Chbk p.48 |  |
+| Radke | Imanuel | 1847-06-02 | Kulm | Gottlieb | Radke | Justina | Hirschmann |  |  | births-184x vol 828-14/50, image 9, reg 18, Chbk p.195 |  |
 | Radke | Louise | 1849-08-02 | Kulm | Gottlieb | Radke | Anna | Hirschmann | Gottlieb Flegel; Gottlieb Schulz; Justine Hildebrand |  | births-misc film 1766537-5 p.111 |  |
+| Radke | Johann | 1851-08-28 | Kulm | Gottlieb | Radke | Carolina | Graumann |  |  | births-185x vol 828-14/63, image 4, reg 40, Chbk p.248 |  |
+| Radke | Daniel | 1852-05-14 | Kulm | Gottlieb | Radke | Anna | Hirschmann |  |  | births-185x vol 828-14/71, image 19, reg 24, Chbk p.257 |  |
+| Radke | Daniel | 1853-05-25 | Kulm | Gottlieb | Radke | Carolina | Graumann |  |  | births-185x vol 828-14/78, image 20, reg 19, Chbk p.261 |  |
+| Radke | Justina | 1855-07-31 | Kulm | Gottlieb | Radke | Anna | Hirschmann |  |  | births-185x vol 828-14/84, image 32, reg 41, Chbk p.582 |  |
+| Radke | Wilhelm | 1855-10-13 | Kulm | Gottlieb | Radke | Karolina | Graumann |  |  | births-185x vol 828-14/84, image 33, reg 52, Chbk p.583 |  |
+| Radke | Daniel | 1857-03-31 | Kulm | Gottlieb | Radke | Anna | Hirschmann |  |  | births-185x vol 828-14/92, image 38, reg 28, Chbk p.393 |  |
+| Radke | Louise | 1858-01-25 | Kulm | Gottlieb | Radke | Karolina | Graumann |  |  | births-185x vol 828-14/96, image 21, reg 9, Chbk p.303 |  |
 | Radke | Martin | 1860-11-09 | Kulm | Gottlieb | Radke | Karoline | Graumann |  |  | births-186x vol 828-14/107, image 25, reg 81, Chbk p.361 |  |
 | Radke | Jakob | 1863-02-26 | Kulm | Gottlieb | Radke | Louise | Schelske |  |  | births-186x vol 828-14/131, image 28, reg 15, Chbk p.354 |  |
 | Radke | Lydia | 1864-09-22 | Kulm | Gottlieb | Radke | Louise | Schelske |  | twin | births-186x vol 828-14/135, image 26, reg 52, Chbk p.374 |  |
@@ -1928,12 +2560,25 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Radke | Gottfried | 1877-08-25 | Kulm | Karl | Radke | Justina | Radke |  |  | births-187x vol 828-14/219, image 26, reg 43, Chbk p.288 |  |
 | Radke | Lydia | 1878-08-16 | Kulm | Karl | Radke | Justine | Doering |  |  | births-187x vol 828-14/224, image 36, reg 47, Chbk p.336 |  |
 | Radke | Johann | 1884-02-05 | Kulm | Martin | Radke | Eva | Henke |  |  | births-188x vol 828-14/261, image 38, reg 9, Chbk p.470 |  |
+| Radke | Justina | 1845-09-11 | Kulm | Michael | Radke | Karolina | Raugust |  |  | births-184x vol 828-14/44, image 10, reg 40, Chbk p.49 |  |
+| Radke | Wilhelmina | 1847-02-23 | Kulm | Michael | Radke | Karolina | Raugust |  |  | births-184x vol 828-14/50, image 8, reg 8, Chbk p.194 |  |
+| Radke | Rosina | 1850-12-24 | Kulm | Michael | Radke | Carolina | Raugust |  |  | births-185x vol 828-14/63, image 2, reg 54, Chbk p.246 |  |
+| Radke | Juliana | 1853-08-13 | Kulm | Michael | Radke | Carolina | Raugust |  |  | births-185x vol 828-14/78, images 21–22, reg 26, Chbk p.262 |  |
+| Radke | Jacob | 1856-07-02 | Kulm | Michael | Radke | Karolina | Raugust |  |  | births-185x vol 828-14/87, image 39, reg 39, Chbk p.319 |  |
+| Radke | Louise | 1859-10-11 | Kulm | Michael | Radke | Karolina | Raugust |  |  | births-185x vol 828-14/98, image 29, reg 70, Chbk p.83 |  |
 | Raugust | Wilhelm Karl | 1824-03-23 | Kulm | Jacob | Raugust | Anna Christine | Kujat | Johann Rauter; Johann Mueller; Karoline Loobe |  | births-1824-1843 film 1766535-2 p.7; births-misc film 1766535 p.7 |  |
 | Raugust | Ludwig | 1825-09-17 | Kulm | Jacob | Raugust | Christine | Kujat | Karl Schoeppe; Anton Lobe; Justine Koethe? |  | births-1824-1843 film 1766535-2 p.20; births-misc film 1766535 p.20 |  |
 | Raugust | Maria | 1828-03-28 | Kulm | Jacob | Raugust | Christine | Kujat | Karl Schuetze; Heinrich Lobe; Christine Kothe? | births-1824-1843: recorded as Ragust & Kojat | births-1824-1843 film 1766535-2 p.53; births-misc film 1766535 p.53 | births-misc: surname = Ragust / mother maiden = Kojat |
 | Raugust | Alfried | 1885-11-12 | Kulm | Jakob | Raugust | Louise | Mutschall |  |  | births-188x vol 828-14/274, image 31, reg 57, Chbk p.497 |  |
 | Raugust | Gottlieb | 1844-10-24 | Kulm | Johann | Raugust | Rosina | Loobe | Karl Graumann; Krolina Doehring; Wilhelmina Loobe |  | births-misc film 1766537-5 p.96 |  |
+| Raugust | Wilhelmina | 1846-06-25 | Kulm | Johann | Raugust | Anna | Lobe |  | recorded as Loobe | births-184x vol 828-14/48, image 11, reg 24, Chbk p.27 |  |
 | Raugust | Daniel | 1849-11-06 | Kulm | Johann | Raugust | Rosina | Lobe | Wilhelm Tiede; Christina Lobe; Louise Striemske |  | births-misc film 1766537-5 p.112 |  |
+| Raugust | Wilhelmina | 1851-11-18 | Kulm | Johann | Raugust | Rosina | Lobe |  |  | births-185x vol 828-14/63, image 5, reg 55, Chbk p.249 |  |
+| Raugust | Johann | 1853-11-09 | Kulm | Johann | Raugust | Rosina | Lobe |  | twin | births-185x vol 828-14/78, image 23, reg 54, Chbk p.263 |  |
+| Raugust | Justina | 1853-11-09 | Kulm | Johann | Raugust | Rosina | Lobe |  | twin | births-185x vol 828-14/78, image 23, reg 55, Chbk p.263 |  |
+| Raugust | Juliana | 1855-12-26 | Kulm | Johann | Raugust | Rosina | Lobe |  |  | births-185x vol 828-14/87, image 37, reg 72, Chbk p.317 |  |
+| Raugust | Christian | 1857-10-11 | Kulm | Johann | Raugust | Rosina | Lobe |  |  | births-185x vol 828-14/92, image 40, reg 72, Chbk p.395 |  |
+| Raugust | Gottlieb | 1859-02-25 | Kulm | Johann | Raugust | Rosina | Lobe |  |  | births-185x vol 828-14/98, image 26, reg 25, Chbk p.80 |  |
 | Raugust | David | 1860-07-09 | Kulm | Johann | Raugust | Rosine | Lobe |  |  | births-186x vol 828-14/107, image 23, reg 45, Chbk p.359 |  |
 | Raugust | Magdalena | 1863-02-07 | Kulm | Johann | Raugust | Rosine | Lobe |  |  | births-186x vol 828-14/131, image 28, reg 13, Chbk p.354 |  |
 | Raugust | Louise | 1863-10-19 | Kulm | Johann | Raugust | Justine | Leischner |  |  | births-186x vol 828-14/131, image 31, reg 62, Chbk p.357 |  |
@@ -1943,6 +2588,12 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Raugust | Johann | 1875-03-14 | Kulm | Johann | Raugust | Louise | Mutschall |  |  | births-187x vol 828-14/202 pt. 1, image 24, reg 24, Chbk p.306 |  |
 | Raugust | Karl Heinrich | 1863-03-21 | Kulm | Karl | Raugust | Dorothea | Kubatzke |  |  | births-186x vol 828-14/131, image 29, reg 22, Chbk p.355 |  |
 | Raugust | Catharine | 1849-09-17 | Kulm | Ludwig | Raugust | Maria | Flaig | Carl Raugust; Elisabeth Nill; Elisabeth Flaig |  | births-misc film 1766537-5 p.111 |  |
+| Raugust | Dorothea | 1851-01-28 | Kulm | Ludwig | Raugust | Maria | Flaig |  |  | births-185x vol 828-14/63, image 2, reg 5, Chbk p.246 |  |
+| Raugust | Louise | 1852-09-22 | Kulm | Ludwig | Raugust | Maria | Flaig |  |  | births-185x vol 828-14/71, image 20, reg 52, Chbk p.258 |  |
+| Raugust | Christina | 1854-01-19 | Kulm | Ludwig | Raugust | Maria | Flaig |  |  | births-185x vol 828-14/79, image 36, reg 9, Chbk p.542 |  |
+| Raugust | Jacob | 1855-12-06 | Kulm | Ludwig | Raugust | Maria | Flaig |  |  | births-185x vol 828-14/87, image 37, reg 65, Chbk p.317 |  |
+| Raugust | Karolina | 1857-12-19 | Kulm | Ludwig | Raugust | Maria | Flaig |  |  | births-185x vol 828-14/96, image 20, reg 82, Chbk p.302 |  |
+| Raugust | Johann | 1859-09-02 | Kulm | Ludwig | Raugust | Maria | Flaig |  |  | births-185x vol 828-14/98, image 29, reg 65, Chbk p.83 |  |
 | Raugust | dau | 1861-04-07 | Kulm | Ludwig | Raugust | Anna Maria | Flaig |  | died before baptism | births-186x vol 828-14/118, image 35, reg 22, Chbk p.36 |  |
 | Raugust | Gottlieb | 1862-03-08 | Kulm | Ludwig | Raugust | Anna Maria | Flaig |  |  | births-186x vol 828-14/120, image 28, reg 16, Chbk p.327 |  |
 | Raugust | Justine | 1863-12-22 | Kulm | Ludwig | Raugust | Anna Maria | Flaig |  |  | births-186x vol 828-14/135, image 22, reg 78, Chbk p.370 |  |
@@ -1954,6 +2605,7 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Raugust | Johann Friedrich | 1829-01-22 | Kulm | Martin | Raugust | Charlotte | Mueller | Gottlieb Graumann; Johann Zahn; Christian Schulz; Wilhelmine Rolof | births-1824-1843: recorded as Ragust | births-1824-1843 film 1766535-2 p.64; births-misc film 1766535 p.64 | births-misc: surname = Ragust |
 | Raugust | Rosine | 1833-01-09 | Kulm | Martin | Raugust | Charlotte | Mueller | Gottfried Graumann; Christine Schulz; Wilhelmine Roloff |  | births-1824-1843 film 1766535-2 p.245 |  |
 | Raugust | Martin | 1834-02-16 | Kulm | Martin | Raugust | Charlotte | Mueller | Johann Flath; Michael Raugust; Wilhelmine Roloff geb. Selcho |  | births-1824-1843 film 1766535-2 p.247 |  |
+| Raugust | Johann | 1857-09-24 | Kulm | Martin | Raugust | Dorothea | Bobermin |  |  | births-185x vol 828-14/92, image 40, reg 63, Chbk p.395 |  |
 | Raugust | Gottfried | 1860-02-07 | Kulm | Martin | Raugust | Dorothea | Bobermin |  |  | births-186x vol 828-14/107, image 22, reg 21, Chbk p.358 |  |
 | Raugust | Friedrich | 1862-06-10 | Kulm | Martin | Raugust | Dorothea | Bobermin |  |  | births-186x vol 828-14/120, image 29, reg 31, Chbk p.328 |  |
 | Raugust | Magdalene | 1864-05-06 | Kulm | Martin | Raugust | Dorothea | Bobermin |  |  | births-186x vol 828-14/135, image 24, reg 30, Chbk p.372 |  |
@@ -1963,15 +2615,27 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Raugust | Nathanael | 1874-10-22 | Kulm | Martin | Raugust | Christine | Flaig |  |  | births-187x vol 828-14/199, image 27, reg 67, Chbk p.264 |  |
 | Raugust | Wilhelmine | 1838-07-06 | Kulm | Michael | Raugust | Justine | Vogel | Johann Mueller; Anna Elisabeth Henke; Karoline Raugust |  | births-1824-1843 film 1766535-2 p.262 |  |
 | Raugust | Johann | 1839-08-15 | Kulm | Michael | Raugust | Justine | Vogel | Johann Raugust; August Vogel; Elisabeth Hoenke |  | births-1824-1843 film 1766535-2 p.265 |  |
-| Raugust | Julianna | 1841-07-20 | Kulm | Michael | Raugust | Justina | Vogel | Gottlieb Quaschnik; Martin _?; Rosina Wegner |  | births-1824-1843 film 1766535-2 p.272 |  |
+| Raugust | Julianna | 1841-07-20 | Kulm | Michael | Raugust | Justina | Vogel | Gottlieb Quaschnik; Martin _?; Rosina Wegner |  | births-1824-1843 film 1766535-2 p.272; births-184x vol 828-14/30, image 13, reg 35, Chbk p.138 | births-184x: given name = Juliana |
 | Raugust | Michael | 1842-12-23 | Kulm | Michael | Raugust | Justina | Vogel | Johann Raugust; Gottlieb Graumann; Friederika Steuck |  | births-1824-1843 film 1766535-2 p.277; births-misc film 1766535-2 p.277 |  |
+| Raugust | Christian | 1842-12-23 | Kulm | Michael | Raugust | Justina | Vogel |  |  | births-184x vol 828-14/38, image 11, reg 2, Chbk p.11 |  |
+| Raugust | Karolina | 1845-07-30 | Kulm | Michael | Raugust | Justina | Vogel |  |  | births-184x vol 828-14/44, image 10, reg 35, Chbk p.49 |  |
+| Raugust | Louise | 1848-07-01 | Kulm | Michael | Raugust | Christina | Vogel |  |  | births-184x vol 828-14/54, image 21, reg 21, Chbk p.230 |  |
+| Raugust | Christina | 1851-04-15 | Kulm | Michael | Raugust | Justina | Vogel |  |  | births-185x vol 828-14/63, image 3, reg 22, Chbk p.247 |  |
+| Raugust | Justina | 1853-08-14 | Kulm | Michael | Raugust | Justina | Vogel |  |  | births-185x vol 828-14/78, images 21–22, reg 27, Chbk p.262 |  |
+| Raugust | Rosina | 1855-04-08 | Kulm | Michael | Raugust | Justina | Vogel |  |  | births-185x vol 828-14/84, image 29, reg 21, Chbk p.579 |  |
+| Raugust | Jacob | 1857-07-07 | Kulm | Michael | Raugust | Justina | Vogel |  |  | births-185x vol 828-14/92, image 39, reg 45, Chbk p.394 |  |
 | Raugust | Daniel | 1861-09-28 | Kulm | Michael | Raugust | Justine | Vogel |  |  | births-186x vol 828-14/118, image 37, reg 63, Chbk p.38 |  |
 | Rauschenberger | Johannes | 1883-01-23 | Kulm | Andreas | Rauschenberger | Christina | Stickel |  |  | births-188x vol 828-14/259, image 27, reg 1, Chbk p.478 |  |
 | Rauschenberger | Andreas | 1885-03-23 | Kulm | Andreas | Rauschenberger | Christina | Stickel |  |  | births-188x vol 828-14/274, image 27, reg 19, Chbk p.494 |  |
 | Rauschenberger | Gottfried | 1883-11-01 | Kulm | Konrad | Rauschenberger | Regina | Hirschmann |  |  | births-188x vol 828-14/259, image 31, reg 57, Chbk p.482 |  |
 | Rauschenberger | Anna Marie | 1885-08-05 | Kulm | Konrad | Rauschenberger | Regina | Hirschmann |  |  | births-188x vol 828-14/274, image 30, reg 42, Chbk p.496 |  |
+| Rauter | Louise | 1854-09-22 | Kulm | Gottlieb | Rauter | Louise | Strimske |  |  | births-185x vol 828-14/79, image 39, reg 56, Chbk p.545 |  |
 | Rauther | Johann | 1883-11-20 | Kulm | Daniel | Rauther | Karolina | Mueller |  |  | births-188x vol 828-14/259, image 31, reg 60, Chbk p.482 |  |
 | Rauther | Marie | 1884-12-09 | Kulm | Daniel | Rauther | Karolina | Mueller |  |  | births-188x vol 828-14/261, image 44, reg 85, Chbk p.476 |  |
+| Rauther | Wilhelmina | 1856-01-27 | Kulm | Gottlieb | Rauther | Justina | Strimske |  |  | births-185x vol 828-14/87, image 38, reg 8, Chbk p.318 |  |
+| Rauther | Johann | 1857-04-05 | Kulm | Gottlieb | Rauther | Justina | Strimske |  |  | births-185x vol 828-14/92, image 38, reg 30, Chbk p.393 |  |
+| Rauther | Wilhelmina | 1858-09-26 | Kulm | Gottlieb | Rauther | Justina | Strimske |  |  | births-185x vol 828-14/96, image 24, reg 56, Chbk p.306 |  |
+| Rauther | Daniel | 1859-09-14 | Kulm | Gottlieb | Rauther | Justina | Strimske |  |  | births-185x vol 828-14/98, image 29, reg 67, Chbk p.83 |  |
 | Rauther | Gottlieb | 1861-04-29 | Kulm | Gottlieb | Rauther | Justine | Strimske |  |  | births-186x vol 828-14/118, image 35, reg 31, Chbk p.36 |  |
 | Rauther | Justine | 1863-07-14 | Kulm | Gottlieb | Rauther | Justine | Strimske |  |  | births-186x vol 828-14/131, image 30, reg 40, Chbk p.356 |  |
 | Rauther | David | 1867-03-14 | Kulm | Gottlieb | Rauther | Justine | Strimske |  |  | births-186x vol 828-14/154, image 26, reg 20, Chbk p.380 |  |
@@ -1985,8 +2649,8 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Rauther | Louise | 1833-02-07 | Kulm | Johann | Rauther | Katharine | Borth | Johann Mueller; Michael Raugust; Karoline Koth |  | births-1824-1843 film 1766535-2 p.245 |  |
 | Rauther | Gottlieb | 1835-02-11 | Kulm | Johann | Rauther | Katharine | Bauer | Gottlieb Binder; Michael Raugust; Louise Mueller | Bautge? | births-1824-1843 film 1766535-2 p.250 |  |
 | Rauther | Ludwig | 1837-07-09 | Kulm | Johann | Rauther | Katharina | Borth | Johann Dieno; Michael Raugust; Elisabeth Mueller |  | births-1824-1843 film 1766535-2 p.258 |  |
-| Rauther | Karl | 1840-05-06 | Kulm | Johann | Rauther | Anna | Borth | Daniel Winter; Johann Raugust; Maria Mueller |  | births-1824-1843 film 1766535-2 p.269 |  |
-| Rauther | Michael | 1841-09-19 | Kulm | Johann | Rauther | Katharina | Borth | Anton Raugust; Martin Schelsky; Elisabetha Mueller | recorded as Rauter | births-1824-1843 film 1766535-2 p.273 |  |
+| Rauther | Karl | 1840-05-06 | Kulm | Johann | Rauther | Anna | Borth | Daniel Winter; Johann Raugust; Maria Mueller | births-184x: recorded as Rauter | births-1824-1843 film 1766535-2 p.269; births-184x vol 828-14/25, image 11, reg 18, Chbk p.62 |  |
+| Rauther | Michael | 1841-09-19 | Kulm | Johann | Rauther | Katharina | Borth | Anton Raugust; Martin Schelsky; Elisabetha Mueller | births-1824-1843: recorded as Rauter; births-184x: recorded as Rauter & Bord | births-1824-1843 film 1766535-2 p.273; births-184x vol 828-14/30, image 13, reg 43, Chbk p.138 |  |
 | Rauther | Gottlieb | 1885-07-03 | Kulm | Johann | Rauther | Maria | Funk |  |  | births-188x vol 828-14/274, image 30, reg 37, Chbk p.496 |  |
 | Rauther | Johann | 1863-01-11 | Kulm | Michael | Rauther | Karoline | Priebe |  |  | births-186x vol 828-14/131, image 27, reg 5, Chbk p.353 |  |
 | Rauther | Michael | 1865-01-08 | Kulm | Michael | Rauther | Karolina | Priebe | Johann Leischner; Gottlieb Wittchen; Wilhelmine Mueller |  | births-misc film 1768035 p.383 |  |
@@ -1999,8 +2663,8 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Rauther | Michael | 1884-10-25 | Kulm | Michael | Rauther | Karolina | Priebe |  |  | births-188x vol 828-14/261, image 44, reg 75, Chbk p.476 |  |
 | Redel | Christian | 1835-01-28 | Kulm | Johann | Redel | Rosine | Schulz | Christian Mueller; Johann Schulz; Eva Rosine Jeschke |  | births-1824-1843 film 1766535-2 p.249 |  |
 | Redel | Rosine | 1837-08-12 | Kulm | Johann | Redel | Rosine | Schulz | Johann Mueller; Justine Quaschnik; Karoline Moritz |  | births-1824-1843 film 1766535-2 p.259 |  |
-| Redel | Ludwig | 1840-02-19 | Kulm | Johann | Redel | Rosine | Schulz | Gottlieb Stein; Samuel Stein; Susanna Schulz |  | births-1824-1843 film 1766535-2 p.268 |  |
-| Redel | Christina | 1843-01-31 | Kulm | Johann | Redel | Rosina | Schulz | Christian Loobe; Christina Grams; Eva Boettcher | recorded as Roedel | births-1824-1843 film 1766535-2 p.277 |  |
+| Redel | Ludwig | 1840-02-19 | Kulm | Johann | Redel | Rosine | Schulz | Gottlieb Stein; Samuel Stein; Susanna Schulz | births-184x: recorded as Redel | births-1824-1843 film 1766535-2 p.268; births-184x vol 828-14/25, image 11, reg 10, Chbk p.62 | births-184x: surname = Roedel / mother given = Rosina |
+| Redel | Christina | 1843-01-31 | Kulm | Johann | Redel | Rosina | Schulz | Christian Loobe; Christina Grams; Eva Boettcher | births-1824-1843: recorded as Roedel | births-1824-1843 film 1766535-2 p.277; births-184x vol 828-14/38, image 11, reg 8, Chbk p.11 | births-184x: surname = Roedel |
 | Redel | Gottfried | 1869-12-22 | Kulm | Ludwig | Redel | Wilhelmine | Schulz |  |  | births-187x vol 828-14/170, image 20, reg 82, Chbk p.372 |  |
 | Redel | Ludwig | 1874-07-24 | Kulm | Ludwig | Redel | Wilhelmine | Schulz |  |  | births-187x vol 828-14/199, image 26, reg 48, Chbk p.263 |  |
 | Redel | Wilhelmine | 1876-09-12 | Kulm | Ludwig | Redel | Wilhelmine | Schulz |  |  | births-187x vol 828-14/213, image 28, reg 55, Chbk p.302 |  |
@@ -2009,6 +2673,11 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Redel | Eduard | 1882-09-22 | Kulm | Ludwig | Redel | Wilhelmine | Schulz |  |  | births-188x vol 828-14/251, image 43, reg 66, Chbk p.465 |  |
 | Reimann | Christian | 1839-05-22 | Kulm | Christoph | Reimann | Anna Rosine | Marschall | Friedrich Wittche; Maria Mueller; Beate Boettcher |  | births-1824-1843 film 1766535-2 p.265 |  |
 | Reimann | Gottfried | 1839-09-03 | Kulm | Georg | Reimann | Louise | Schulz | Michael Isaak; Johann Wittche; Wilhelmina Rohloff |  | births-1824-1843 film 1766535-2 p.266 |  |
+| Renk | Jacob | 1855-12-08 | Kulm | Friedrich | Renk | Justina | Kraehenbring |  | recorded as Kraehenbrink | births-185x vol 828-14/87, image 37, reg 67, Chbk p.317 |  |
+| Renk | Johann | 1858-06-22 | Kulm | Friedrich | Renk | Justina | Kraehenbring |  |  | births-185x vol 828-14/96, image 23, reg 41, Chbk p.305 |  |
+| Renk | Magdalena | 1856-04-08 | Kulm | Wilhelm | Renk | Elisabetha | Kliem |  |  | births-185x vol 828-14/87, image 39, reg 23, Chbk p.319 |  |
+| Renk | Juliana | 1857-07-06 | Kulm | Wilhelm | Renk | Elisabetha | Kliem |  |  | births-185x vol 828-14/92, image 39, reg 43, Chbk p.394 |  |
+| Renk | Maria | 1858-12-09 | Kulm | Wilhelm | Renk | Elisabetha | Kliem |  |  | births-185x vol 828-14/98, image 24, reg 74, Chbk p.78 |  |
 | Renke | Louise | 1860-10-07 | Kulm | Friedrich | Renke | Justine | Kraehenbring |  | recorded as Rienke | births-186x vol 828-14/107, image 24, reg 70, Chbk p.360 |  |
 | Renke | Caroline | 1863-06-17 | Kulm | Friedrich | Renke | Justine | Kraehenbring |  |  | births-186x vol 828-14/131, image 29, reg 35, Chbk p.355 |  |
 | Renke | Wilhelmine | 1867-09-15 | Kulm | Friedrich | Renke | Justine | Kraehenbring |  |  | births-186x vol 828-14/154, image 29;30, reg 63, Chbk p.383 |  |
@@ -2018,7 +2687,8 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Renke | Friedrich | 1833-01-15 | Kulm | Wilhelm | Renke | Rosine | Mueller | Bernhard Ring; Wilhelm Kliem; Friederika Banoer | recorded as Reinke; FB reflects Renke | births-1824-1843 film 1766535-2 p.245 |  |
 | Renke | Susanne | 1836-01-14 | Kulm | Wilhelm | Renke | Rosine | Mueller | Ferdinand Mueller; Gottfried Banoer; Susanne Krause | recorded as Ring; FB reflects Renke | births-1824-1843 film 1766535-2 p.253 |  |
 | Renke | Johann | 1838-10-14 | Kulm | Wilhelm | Renke | Rosine | Mueller | Martin Steuk; Johann Renk; Rosina Mueller | recorded as Renk; FB reflects Renke | births-1824-1843 film 1766535-2 p.263 |  |
-| Renke | Karolina | 1841-04-27 | Kulm | Wilhelm | Renke | Rosine | Mueller | Gottfried Bannoer; Martin Gross; Eva Sauer | recorded as Ring; FB reflects Renke | births-1824-1843 film 1766535-2 p.272 |  |
+| Renke | Karolina | 1841-04-27 | Kulm | Wilhelm | Renke | Rosine | Mueller | Gottfried Bannoer; Martin Gross; Eva Sauer | births-1824-1843: recorded as Ring; FB reflects Renke; births-184x: recorded as Ring | births-1824-1843 film 1766535-2 p.272; births-184x vol 828-14/30, image 12, reg 26, Chbk p.137 | births-184x: given name = Carolina / date = 1841-04-07 |
+| Renke | Rosina | 1845-02-09 | Kulm | Wilhelm | Renke | Rosina | Mueller |  |  | births-184x vol 828-14/44, image 9, reg 17, Chbk p.48 |  |
 | Renke | Christine | 1860-11-29 | Kulm | Wilhelm | Renke | Louise | Kliem |  |  | births-186x vol 828-14/118, image 33, reg 77, Chbk p.34 |  |
 | Renke | Louise | 1865-02-07 | Kulm | Wilhelm | Renke | Elisabeth | Kliem | Friedrich Hinz; Wilhelmine Puepke; Friederika Kliem |  | births-misc film 1768035 p.383 |  |
 | Retzlaff | Nathanael | 1875-09-09 | Kulm | Karl | Retzlaff | Marie | Flegel |  |  | births-187x vol 828-14/202 pt. 1, image 26, reg 54, Chbk p.308 |  |
@@ -2029,6 +2699,7 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Richter | Julianne | 1877-04-07 | Kulm | Jakob | Richter | Justine | Bunk |  |  | births-187x vol 828-14/219, image 24, reg 20, Chbk p.286 |  |
 | Ring | Christian | 1834-12-05 | Kulm | Bernhard | Ring | Anna Dorothea | Wittchen | Gottlieb Teschner; Gottfried Wittchen; Wilhelmine Hartmann |  | births-1824-1843 film 1766535-2 p.249 |  |
 | Ring | Karl | 1837-05-01 | Kulm | Bernhard | Ring | Johanna Dorothea | Wittchen | ? Ring; Gottfried Wittchen; Anna Elisabeth Flegel |  | births-1824-1843 film 1766535-2 p.257 |  |
+| Roedel | Wilhelmina | 1846-01-20 | Kulm | Johann | Roedel | Rosina | Schulz |  | recorded as Redel | births-184x vol 828-14/48, image 10, reg 6, Chbk p.26 |  |
 | Roedel | Johann | 1868-02-04 | Kulm | Ludwig | Roedel | Wilhelmine | Schulz |  | recorded as Redel | births-186x vol 828-14/155, image 25, reg 8, Chbk p.334 |  |
 | Roehl | Louise | 1883-07-04 | Kulm | Christian | Roehl | Regina | Poeppke |  | recorded as Puepke | births-188x vol 828-14/259, image 29, reg 29, Chbk p.480 |  |
 | Roehl | Marie | 1885-02-16 | Kulm | Christian | Roehl | Regina | Poeppke |  | recorded as Puepke | births-188x vol 828-14/274, image 26, reg 11, Chbk p.493 |  |
@@ -2055,6 +2726,8 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Roloff | Maria | 1882-07-15 | Kulm | August | Roloff | Dorothea | Beglau |  |  | births-188x vol 828-14/251, image 41, reg 47, Chbk p.463 |  |
 | Roloff | David | 1884-01-20 | Kulm | August | Roloff | Dorothea | Beglau |  |  | births-188x vol 828-14/261, image 38, reg 3, Chbk p.470 |  |
 | Roloff | Daniel | 1849-01-14 | Kulm | Carl | Roloff | Wilhelmine | Hinz | Johann Raugust; Caroline Roloff; Wilhelmine Isaak |  | births-misc film 1766537-5 p.109 |  |
+| Roloff | Louise | 1850-04-27 | Kulm | Carl | Roloff | Wilhelmina | Hinz |  |  | births-185x vol 828-14/59, image 16, reg 24, Chbk p.230 |  |
+| Roloff | Carolina | 1851-12-10 | Kulm | Carl | Roloff | Wilhelmina | Hinz |  |  | births-185x vol 828-14/71, image 18, reg 59, Chbk p.256 |  |
 | Roloff | Maria | 1825-03-25 | Kulm | Christian | Roloff | Wilhelmine | Selcho | Gottlieb Bender; Beate Ruge |  | births-1824-1843 film 1766535-2 p.20; births-misc film 1766535 p.20 |  |
 | Roloff | Johann | 1826-06-11 | Kulm | Christian | Roloff | Wilhelmine | Selcho | Martin Raugust; Eva Baer |  | births-1824-1843 film 1766535-2 p.31; births-misc film 1766535 p.31 |  |
 | Roloff | Georg Adam | 1828-01-17 | Kulm | Christian | Roloff | Wilhelmine | Selcho | Karl Schuetze; Martin Rogust; Beate Boettcher |  | births-1824-1843 film 1766535-2 p.53; births-misc film 1766535 p.53 |  |
@@ -2062,21 +2735,36 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Roloff | Samuel | 1832-05-08 | Kulm | Christian | Roloff | Wilhelmine | Selgo | Johann Flath; Martin Raugust; Beate Boettger |  | births-1824-1843 film 1766535-2 p.102; births-misc film 1766535 p.102 |  |
 | Roloff | Juliane | 1834-12-17 | Kulm | Christian | Roloff | Wilhelmine | Selcho | Gottlieb Leischner; Gottfried Sperling; Caroline Hein |  | births-1824-1843 film 1766535-2 p.249 |  |
 | Roloff | August | 1837-07-26 | Kulm | Christian | Roloff | Wilhelmine | Selcho | Georg Roloff; Christian Radke; Beata Boettger |  | births-1824-1843 film 1766535-2 p.258 |  |
-| Roloff | Friedrich | 1840-08-10 | Kulm | Christian | Roloff | Wilhelmine | Selcho | Karl Isaak; Gottfried Boettcher; Henriette Raugust |  | births-1824-1843 film 1766535-2 p.269 |  |
+| Roloff | Friedrich | 1840-08-10 | Kulm | Christian | Roloff | Wilhelmine | Selcho | Karl Isaak; Gottfried Boettcher; Henriette Raugust |  | births-1824-1843 film 1766535-2 p.269; births-184x vol 828-14/25, image 12, reg 28, Chbk p.63 | births-184x: mother given = Wilhelmina |
 | Roloff | Mathilde | 1883-09-14 | Kulm | Daniel | Roloff | Louise | Radke |  |  | births-188x vol 828-14/259, image 30, reg 49, Chbk p.481 |  |
 | Roloff | Mathilde Melite | 1885-02-11 | Kulm | Daniel | Roloff | Louise | Radke |  |  | births-188x vol 828-14/274, image 26, reg 9, Chbk p.493 |  |
+| Roloff | Daniel | 1859-09-24 | Kulm | Friedrich | Roloff | Katharina | Klaiber |  |  | births-185x vol 828-14/98, image 29, reg 68, Chbk p.83 |  |
 | Roloff | Mathilde | 1884-09-25 | Kulm | Friedrich | Roloff | Susanne | Mittelstaedt |  |  | births-188x vol 828-14/261, image 43, reg 64, Chbk p.475 |  |
 | Roloff | Samuel | 1832-12-11 | Kulm | Georg | Roloff | Anna Elisabeth | Thun | Johann Laengner; Johann Rauther; Wilhelmine Roloff |  | births-1824-1843 film 1766535-2 p.102; births-misc film 1766535 p.102 |  |
 | Roloff | Johann Friedrich | 1835-02-16 | Kulm | Georg | Roloff | Elisabeth | Trumm? | Christian Lobe; Michael Bieg; Eleonore Grams |  | births-1824-1843 film 1766535-2 p.250 |  |
 | Roloff | Georg Adam | 1837-04-06 | Kulm | Georg | Roloff | Anna Elisabeth | Thumm | Christian Lobe; Henriette Rologg; Karl Isaak |  | births-1824-1843 film 1766535-2 p.257 |  |
 | Roloff | Wilhelmine | 1839-03-23 | Kulm | Georg | Roloff | Karoline | Schimke | Samuel Strimske; Michael Mueller; Wilhelmine Roloff |  | births-1824-1843 film 1766535-2 p.264 |  |
-| Roloff | August | 1840-02-18 | Kulm | Georg | Roloff | Rosine | Schulz | Johann Erdmann; Gottlieb Flegel; Maria Henke |  | births-1824-1843 film 1766535-2 p.268 |  |
-| Roloff | Wilhelmine | 1841-10-25 | Kulm | Georg | Roloff | Karoline | Schimke | Samuel Strmske; Christoph Boettcher; Elisabetha Mueller |  | births-1824-1843 film 1766535-2 p.273 |  |
+| Roloff | August | 1840-02-18 | Kulm | Georg | Roloff | Rosine | Schulz | Johann Erdmann; Gottlieb Flegel; Maria Henke | births-184x: recorded as Rolof; mother recorded as Rosina Schulz - clerk error? | births-1824-1843 film 1766535-2 p.268; births-184x vol 828-14/25, image 11, reg 9, Chbk p.62 | births-184x: mother maiden = Schimke / mother given = Karoline |
+| Roloff | Wilhelmine | 1841-10-25 | Kulm | Georg | Roloff | Karoline | Schimke | Samuel Strmske; Christoph Boettcher; Elisabetha Mueller | births-184x: recorded as Rolof | births-1824-1843 film 1766535-2 p.273; births-184x vol 828-14/30, image 13, reg 46, Chbk p.138 | births-184x: given name = Wilhelmina |
+| Roloff | Carolina | 1846-01-11 | Kulm | Georg | Roloff | Karoline | Schimke |  | recorded as Rohloff & Schiemke | births-184x vol 828-14/48, image 10, reg 2, Chbk p.26 |  |
+| Roloff | Rosina | 1848-02-23 | Kulm | Georg | Roloff | Karolina | Schimke |  |  | births-184x vol 828-14/54, image 19, reg 7, Chbk p.228 |  |
+| Roloff | Louise | 1850-07-20 | Kulm | Georg | Roloff | Carolina | Schimke |  |  | births-185x vol 828-14/59, image 16, reg 29, Chbk p.230 |  |
+| Roloff | Daniel | 1851-07-14 | Kulm | Georg | Roloff | Carolina | Schimke |  |  | births-185x vol 828-14/63, image 4, reg 32, Chbk p.248 |  |
+| Roloff | Friederika | 1853-03-09 | Kulm | Georg | Roloff | Carolina | Schimke |  |  | births-185x vol 828-14/78, image 19, reg 6, Chbk p.260 |  |
+| Roloff | Heinriette | 1855-03-08 | Kulm | Georg | Roloff | Karolina | Schimke |  |  | births-185x vol 828-14/84, image 29, reg 15, Chbk p.579 |  |
+| Roloff | Juliana | 1857-07-02 | Kulm | Georg | Roloff | Karolina | Schimke |  |  | births-185x vol 828-14/92, image 39, reg 42, Chbk p.394 |  |
+| Roloff | Johann | 1859-04-24 | Kulm | Georg | Roloff | Karolina | Schimke |  |  | births-185x vol 828-14/98, image 27, reg 43, Chbk p.81 |  |
 | Roloff | Rebecka | 1862-08-09 | Kulm | Georg | Roloff | Karoline | Schimke |  |  | births-186x vol 828-14/120, image 30, reg 43, Chbk p.329 |  |
 | Roloff | dau | 1882-09-20 | Kulm | Gottlieb | Roloff | Julianna | Bich |  | stillborn | births-188x vol 828-14/251, image 43, reg 65, Chbk p.465 |  |
 | Roloff | Reinhold | 1884-01-12 | Kulm | Gottlieb | Roloff | Julianna | Bich |  |  | births-188x vol 828-14/261, image 38, reg 2, Chbk p.470 |  |
 | Roloff | Mathilde | 1882-11-24 | Kulm | Johann | Roloff | Karolina | Schlenker |  |  | births-188x vol 828-14/251, image 44, reg 76, Chbk p.466 |  |
 | Roloff | Marie | 1884-04-09 | Kulm | Johann | Roloff | Karolina | Schlenker |  |  | births-188x vol 828-14/261, image 39, reg 24, Chbk p.471 |  |
+| Roloff | Carolina | 1854-01-01 | Kulm | Karl | Roloff | Christina | Schoelske |  |  | births-185x vol 828-14/79, image 36, reg 2, Chbk p.542 |  |
+| Roloff | Justina | 1854-01-12 | Kulm | Karl | Roloff | Wilhelmina | Hinz |  |  | births-185x vol 828-14/79, image 36, reg 6, Chbk p.542 |  |
+| Roloff | Juliana | 1856-01-22 | Kulm | Karl | Roloff | Christina | Schoelske |  |  | births-185x vol 828-14/87, image 38, reg 6, Chbk p.318 |  |
+| Roloff | Louise | 1856-02-08 | Kulm | Karl | Roloff | Wilhelmina | Hinz |  |  | births-185x vol 828-14/87, image 38, reg 12, Chbk p.318 |  |
+| Roloff | Johann | 1858-02-26 | Kulm | Karl | Roloff | Christina | Schoelske |  |  | births-185x vol 828-14/96, image 21, reg 16, Chbk p.303 |  |
+| Roloff | Wilhelmina | 1859-11-18 | Kulm | Karl | Roloff | Wilhelmina | Hinz |  |  | births-185x vol 828-14/98, image 30, reg 81, Chbk p.84 |  |
 | Roloff | August | 1860-02-21 | Kulm | Karl | Roloff | Christine | Schelske |  | recorded as Schoelske | births-186x vol 828-14/107, image 22, reg 23, Chbk p.358 |  |
 | Roloff | Karoline | 1862-01-10 | Kulm | Karl | Roloff | Wilhelmine | Hinz |  |  | births-186x vol 828-14/120, image 27, reg 4, Chbk p.326 |  |
 | Roloff | Karl | 1862-02-12 | Kulm | Karl | Roloff | Christine | Schelske |  |  | births-186x vol 828-14/120, image 28, reg 11, Chbk p.327 |  |
@@ -2091,6 +2779,8 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Roloff | Johann | 1875-10-26 | Kulm | Karl | Roloff | Marie | Baelder |  |  | births-187x vol 828-14/202 pt. 1, image 27, reg 69, Chbk p.309 |  |
 | Roloff | Marie | 1876-12-05 | Kulm | Karl | Roloff | Christine | Schelske |  |  | births-187x vol 828-14/219, image 23, reg 83, Chbk p.285 |  |
 | Roloff | Gustav | 1878-06-11 | Kulm | Karl | Roloff | Christine | Schelske |  |  | births-187x vol 828-14/224, image 35, reg 37, Chbk p.335 |  |
+| Roloff | Christian | 1857-10-24 | Kulm | Samuel | Roloff | Justina | Fredrich |  |  | births-185x vol 828-14/96, image 20, reg 75, Chbk p.302 |  |
+| Roloff | Gottlieb | 1859-05-04 | Kulm | Samuel | Roloff | Justina | Fredrich |  |  | births-185x vol 828-14/98, image 27, reg 45, Chbk p.81 |  |
 | Roloff | Magdalena | 1861-05-29 | Kulm | Samuel | Roloff | Justine | Fredrich |  |  | births-186x vol 828-14/118, image 36, reg 38, Chbk p.37 |  |
 | Roloff | Samuel | 1863-09-07 | Kulm | Samuel | Roloff | Justine | Fredrich |  |  | births-186x vol 828-14/131, image 31, reg 56, Chbk p.357 |  |
 | Roloff | Daniel | 1868-04-07 | Kulm | Samuel | Roloff | Justine | Fredrich |  |  | births-186x vol 828-14/155, image 26, reg 17, Chbk p.335 |  |
@@ -2108,29 +2798,41 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Sackmann | Christine | 1884-04-03 | Kulm | Johannes | Sackmann | Christina | Schmied |  |  | births-188x vol 828-14/261, image 39, reg 22, Chbk p.471 |  |
 | Sackmann | Christine | 1884-07-13 | Kulm | Johannes | Sackmann | Elisabeth | Schlenker |  |  | births-188x vol 828-14/261, image 41, reg 40, Chbk p.473 |  |
 | Sackmann | Jacob | 1885-11-09 | Kulm | Johannes | Sackmann | Christina | Schmied |  |  | births-188x vol 828-14/274, image 31, reg 56, Chbk p.497 |  |
+| Sauer | Carolina | 1852-10-14 | Kulm | August | Sauer | Eleonore | Hinz |  |  | births-185x vol 828-14/71, image 20, reg 59, Chbk p.258 |  |
+| Sauer | Daniel | 1854-11-18 | Kulm | August | Sauer | Eleonore | Hinz |  |  | births-185x vol 828-14/79, image 40, reg 70, Chbk p.546 |  |
+| Sauer | Louise | 1856-10-15 | Kulm | August | Sauer | Christina | Justawitz |  |  | births-185x vol 828-14/87, image 41, reg 60, Chbk p.321 |  |
+| Sauer | Juliana | 1858-08-22 | Kulm | August | Sauer | Christina | Justawitz |  |  | births-185x vol 828-14/96, image 23, reg 51, Chbk p.305 |  |
 | Sauer | Justine | 1860-05-07 | Kulm | August | Sauer | Christine | Justawitz |  |  | births-186x vol 828-14/107, image 23, reg 37, Chbk p.359 |  |
 | Sauer | Magdalena | 1862-04-20 | Kulm | August | Sauer | Christine | Justawitz |  |  | births-186x vol 828-14/120, image 29, reg 24, Chbk p.328 |  |
 | Sauer | Jacob | 1864-07-20 | Kulm | August | Sauer | Christine | Justawitz |  |  | births-186x vol 828-14/135, image 25, reg 42, Chbk p.373 |  |
 | Sauer | Marie | 1867-07-05 | Kulm | August | Sauer | Christine | Justawitz |  |  | births-186x vol 828-14/154, image 28, reg 37, Chbk p.382 |  |
 | Sauer | Gottlieb | 1836-10-03 | Kulm | Christian | Sauer | Eva | Hoenke | Daniel Zeitner; Gottlieb Sauer; Rosine Kison |  | births-1824-1843 film 1766535-2 p.255 |  |
 | Sauer | Christian | 1838-03-24 | Kulm | Christian | Sauer | Eva | Hoenke | Christian Lobe; Christoph Kosanke; Caroline Gross |  | births-1824-1843 film 1766535-2 p.262 |  |
-| Sauer | Karoline | 1840-05-18 | Kulm | Christian | Sauer | Eva | Henke | Martin Kison; Johann Gross; Karolina Gross |  | births-1824-1843 film 1766535-2 p.269 |  |
+| Sauer | Karoline | 1840-05-18 | Kulm | Christian | Sauer | Eva | Henke | Martin Kison; Johann Gross; Karolina Gross | births-184x: recorded as Henke | births-1824-1843 film 1766535-2 p.269; births-184x vol 828-14/25, image 12, reg 21, Chbk p.63 | births-184x: given name = Karolina / mother maiden = Hoenke |
 | Sauer | Justina | 1842-12-01 | Kulm | Christian | Sauer | Eva | Hoenke | Friedrich Kison; Wilhelm Kison; Friederika Gross |  | births-1824-1843 film 1766535-2 p.276; births-misc film 1766535-2 p.276 |  |
-| Sauer | Johann | 1844-12-01 | Kulm | Christian | Sauer | Eva | Hoenke | Johann Gross; Daniel Zeitner; Karolina Hoenke |  | births-misc film 1766537-5 p.97 |  |
+| Sauer | Johann | 1844-12-01 | Kulm | Christian | Sauer | Eva | Hoenke | Johann Gross; Daniel Zeitner; Karolina Hoenke |  | births-misc film 1766537-5 p.97; births-184x vol 828-14/44, image 9, reg 1, Chbk p.48 |  |
+| Sauer | Martin | 1846-12-19 | Kulm | Christian | Sauer | Eva | Hoenke |  |  | births-184x vol 828-14/50, image 8, reg 55, Chbk p.194 |  |
 | Sauer | Daniel | 1849-10-02 | Kulm | Christian | Sauer | Eva | Henke | Daniel Zeitner; Adam Gross; Wilhelmine Henke |  | births-misc film 1766537-5 p.111 |  |
+| Sauer | Wilhelmina | 1855-10-19 | Kulm | Christian | Sauer | Justina | Mueller |  | illegitimate | births-185x vol 828-14/84, image 33, reg 53, Chbk p.583 |  |
 | Sauer | Rebecka | 1881-08-30 | Kulm | Daniel | Sauer | Wilhelmine | Mayer |  | recorded as Maier | births-188x vol 828-14/243, image 29, reg 49, Chbk p.418 |  |
 | Sauer | Johann | 1883-06-14 | Kulm | Daniel | Sauer | Wilhelmina | Mayer |  |  | births-188x vol 828-14/259, image 28, reg 22, Chbk p.479 |  |
 | Sauer | Otto | 1885-01-26 | Kulm | Daniel | Sauer | Wilhelmina | Mayer |  |  | births-188x vol 828-14/274, image 26, reg 3, Chbk p.493 |  |
 | Sauer | Martin | 1838-01-27 | Kulm | Friedrich | Sauer | Justine | Hund | Christian Sauer; Gottlieb Sauer; Friederike Schulz |  | births-1824-1843 film 1766535-2 p.261 |  |
 | Sauer | Gottlieb | 1839-04-16 | Kulm | Friedrich | Sauer | Justine | Hund | Georg Marks; Peter Schulz; Karolina Stelter |  | births-1824-1843 film 1766535-2 p.264 |  |
-| Sauer | Johann | 1840-10-24 | Kulm | Friedrich | Sauer | Justine | Hund | Johann Stelter; Georg Marks; Juliana Schulz |  | births-1824-1843 film 1766535-2 p.270 |  |
+| Sauer | Johann | 1840-10-24 | Kulm | Friedrich | Sauer | Justine | Hund | Johann Stelter; Georg Marks; Juliana Schulz |  | births-1824-1843 film 1766535-2 p.270; births-184x vol 828-14/25, image 13, reg 38, Chbk p.64 | births-184x: mother given = Justina |
 | Sauer | Anna Christine | 1824-02-08 | Kulm | Gottfried | Sauer | Elisabeth | Schulz | Friedrich Welsch?; Anna Sophia Fanzelau; Christine Mueller |  | births-1824-1843 film 1766535-2 p.7; births-misc film 1766535 p.7 |  |
 | Sauer | August | 1826-02-20 | Kulm | Gottfried | Sauer | Maria Elisabeth | Schulz | Christian Buda; Friedrich Moldenhau???; Anna Sophie Fanselau |  | births-1824-1843 film 1766535-2 p.31; births-misc film 1766535 p.31 |  |
 | Sauer | Anna Karoline | 1828-07-22 | Kulm | Gottfried | Sauer | Elisabeth | Schulz | Adam Fanselou; Micheal Bobermin; Justine Schulz; Dorothea Wolfinger |  | births-1824-1843 film 1766535-2 p.53; births-misc film 1766535 p.53 | births-misc: mother maiden = Schuetz |
 | Sauer | Wilhelm | 1830-11-22 | Kulm | Gottfried | Sauer | Maria Elisabeth | Schulz | Michael Bobermin; Johann Marks; Friederike Schulz |  | births-1824-1843 film 1766535-2 p.85; births-misc film 1766535 p.85 |  |
 | Sauer | Ferdinand | 1833-04-21 | Kulm | Gottfried | Sauer | Maria Elisabeth | Schulz | Michael Bobermin; Anna Dorothea Marx; Juliane Schulz |  | births-1824-1843 film 1766535-2 p.245 |  |
 | Sauer | Louise | 1835-06-20 | Kulm | Gottfried | Sauer | Elisabeth | Schulz | Johann Christian Dieno; Maria Schulz; Eva Rosine Sauer |  | births-1824-1843 film 1766535-2 p.251 |  |
+| Sauer | Friederika | 1845-05-19 | Kulm | Gottlieb | Sauer | Karolina | Retzlaff |  | recorded as Rotzlaff | births-184x vol 828-14/44, image 10, reg 31, Chbk p.49 |  |
+| Sauer | Carolina | 1846-12-14 | Kulm | Gottlieb | Sauer | Wilhelmina | Retzlaff |  | recorded as Ratzlaff | births-184x vol 828-14/50, image 8, reg 54, Chbk p.194 |  |
 | Sauer | Justine | 1849-04-03 | Kulm | Gottlieb | Sauer | Caroline | Retzlaff | Gottlieb Schulz; Justine Schulz; Christian Schuetz |  | births-misc film 1766537-5 p.110 |  |
+| Sauer | Louise | 1851-08-25 | Kulm | Gottlieb | Sauer | Carolina | Retzlaff |  |  | births-185x vol 828-14/63, image 4, reg 39, Chbk p.248 |  |
+| Sauer | Rosina | 1853-12-09 | Kulm | Gottlieb | Sauer | Carolina | Retzlaff |  |  | births-185x vol 828-14/79, image 36, reg 65, Chbk p.542 |  |
+| Sauer | Gottlieb | 1856-06-16 | Kulm | Gottlieb | Sauer | Karolina | Retzlaff |  |  | births-185x vol 828-14/87, image 39, reg 36, Chbk p.319 |  |
+| Sauer | Rebecka | 1858-12-06 | Kulm | Gottlieb | Sauer | Karolina | Retzlaff |  |  | births-185x vol 828-14/98, image 24, reg 71, Chbk p.78 |  |
 | Sauer | David | 1861-08-03 | Kulm | Gottlieb | Sauer | Karoline | Retzlaff |  |  | births-186x vol 828-14/118, image 36, reg 51, Chbk p.37 |  |
 | Sauer | Johann | 1865-01-17 | Kulm | Gottlieb | Sauer | Karolina | Retzlaff | Karl Schulz; Christine Pflugrad; Gottlieb Pflugrad |  | births-misc film 1768035 p.383 |  |
 | Sauer | Wilhelmine | 1865-02-11 | Kulm | Gottlieb | Sauer | Louise | Bich | Daniel Banko; Immanuel Knopp; Wilhelmina Hoffmann |  | births-misc film 1768035 p.384 |  |
@@ -2143,6 +2845,9 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Sauer | Magdalene | 1876-05-02 | Kulm | Johann | Sauer | Wilhelmine | Redel |  |  | births-187x vol 828-14/213, image 26, reg 20, Chbk p.300 |  |
 | Sauer | Johann | 1877-08-31 | Kulm | Johann | Sauer | Wilhelmine | Redel |  |  | births-187x vol 828-14/219, image 26, reg 46, Chbk p.288 |  |
 | Sauer | son | 1879-11-06 | Kulm | Johann | Sauer | Wilhelmine | Redel |  | stillborn | births-187x vol 828-14/231, image 32, reg 50, Chbk p.441 |  |
+| Sauer | Daniel | 1854-11-14 | Kulm | Wilhelm | Sauer | Justina | Wittchen |  |  | births-185x vol 828-14/79, image 39, reg 66, Chbk p.545 |  |
+| Sauer | Johann | 1856-05-13 | Kulm | Wilhelm | Sauer | Justina | Wittchen |  |  | births-185x vol 828-14/87, image 39, reg 27, Chbk p.319 |  |
+| Sauer | Louise | 1858-08-23 | Kulm | Wilhelm | Sauer | Justina | Wittchen |  |  | births-185x vol 828-14/96, image 23, reg 52, Chbk p.305 |  |
 | Schal | Johann Gottlieb | 1824-03-01 | Kulm | Christian | Schal | Friederike | Mueller | Gottlieb Teschner; Christine Mueller; Anna Sophie Fanselau |  | births-1824-1843 film 1766535-2 p.7; births-misc film 1766535 p.7 |  |
 | Scheller | Mathilde Emilie | 1868-09-13 | Kulm | Friedrich | Scheller | Emilie | Hoffmann |  |  | births-186x vol 828-14/155, image 27, reg 43, Chbk p.336 |  |
 | Scheller | Emma | 1870-06-10 | Kulm | Friedrich | Scheller | Emilie | Hoffmann |  |  | births-187x vol 828-14/170, image 23, reg 31, Chbk p.375 |  |
@@ -2163,6 +2868,8 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Schelske | Andreas | 1882-08-08 | Kulm | Friedrich | Schelske | Susanna | Bohnet |  |  | births-188x vol 828-14/251, image 42, reg 54, Chbk p.464 |  |
 | Schelske | Caroline | 1832-05-23 | Kulm | Gottlieb | Schelske | Elisabeth | Stern | Johann Witmer; Jakob Goekle |  | births-1824-1843 film 1766535-2 p.102; births-misc film 1766535 p.102 |  |
 | Schelske | Louisa | 1844-05-12 | Kulm | Johann | Schelske | Karolina | Batzer | Georg Lang; Louisa Arndt; Elisabeth Schelsky | aka Schelzke | births-misc film 1766537-5 p.95 |  |
+| Schelske | Carl | 1846-01-28 | Kulm | Johann | Schelske | Karolina | Patzer |  | also recorded as Schelsky & Schelzke | births-184x vol 828-14/48, image 10, reg 8, Chbk p.26 |  |
+| Schelske | Karolina | 1847-12-16 | Kulm | Johann | Schelske | Karolina | Patzer |  | recorded as Schoelske & Batzer | births-184x vol 828-14/54, image 19, reg 44, Chbk p.228 |  |
 | Schelske | Jacob | 1860-08-21 | Kulm | Johann | Schelske | Karoline | Puepke |  | recorded as Schoelske | births-186x vol 828-14/107, image 24, reg 59, Chbk p.360 |  |
 | Schelske | Johann Friedrich | 1862-09-09 | Kulm | Johann | Schelske | Karoline | Patzer |  |  | births-186x vol 828-14/120, image 30, reg 48, Chbk p.329 |  |
 | Schelske | Magdalene | 1865-02-07 | Kulm | Johann | Schelske | Karolina | Patzer | Gottlieb Flegel; Dorothea Radach; Christine Jeske |  | births-misc film 1768035 p.384 |  |
@@ -2176,6 +2883,8 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Schelske | Gottfried | 1838-10-31 | Kulm | Martin | Schelske | Elisabeth | Tiel | Johann Rauther; Johann Raugust; Karolina Doering |  | births-1824-1843 film 1766535-2 p.263 |  |
 | Schelske | Johann Michael | 1839-10-02 | Kulm | Martin | Schelske | Elisabeth | Tiel | Johann Rauter; Johann Raugust; Elisabeth Mueller |  | births-1824-1843 film 1766535-2 p.266 |  |
 | Schelske | Wilhelm | 1842-06-06 | Kulm | Martin | Schelske | Elisabeth | Thiel | Johann Raugust; Johann Mueller; Carolina Doering |  | births-1824-1843 film 1766535-2 p.275; births-misc film 1766535-2 p.275 |  |
+| Schelske | Ludwig | 1845-03-03 | Kulm | Martin | Schelske | Elisabetha | Thiel |  | recorded as Schelzky | births-184x vol 828-14/44, image 9, reg 19, Chbk p.48 |  |
+| Schelske | Daniel | 1847-10-28 | Kulm | Martin | Schelske | Elisabeth | Thiel |  | recorded as Schelsky & Tiel | births-184x vol 828-14/50, image 10, reg 38, Chbk p.196 |  |
 | Schelske | Caroline | 1862-12-23 | Kulm | Wilhelm | Schelske | Rosine | Schulz |  |  | births-186x vol 828-14/131, image 27, reg 76, Chbk p.353 |  |
 | Schelske | Justine | 1863-12-26 | Kulm | Wilhelm | Schelske | Karoline | Kison |  |  | births-186x vol 828-14/135, image 22, reg 83, Chbk p.370 |  |
 | Schelske | Emil | 1868-06-19 | Kulm | Wilhelm | Schelske | Karoline | Kison |  |  | births-186x vol 828-14/155, image 26, reg 26, Chbk p.335 |  |
@@ -2189,6 +2898,11 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Scherin | Nathanael | 1885-04-01 | Kulm | Friedrich | Scherin | Christina | Fandrich |  |  | births-188x vol 828-14/274, image 27, reg 20, Chbk p.494 |  |
 | Scheuchner | Johann | 1876-11-14 | Kulm | Samuel | Scheuchner | Dorothea | Flaig |  |  | births-187x vol 828-14/213, image 30, reg 79, Chbk p.304 |  |
 | Schimke | Daniel | 1849-10-15 | Kulm | Christoph | Schimke | Charlotte | Vogel | Johann Dickhoff; Ludwig Tiede; Rosina Schimke |  | births-misc film 1766537-5 p.112 |  |
+| Schimke | Martin | 1851-12-15 | Kulm | Christoph | Schimke | Charlotte | Vogel |  |  | births-185x vol 828-14/71, image 18, reg 60, Chbk p.256 |  |
+| Schimke | Wilhelmina | 1853-09-16 | Kulm | Christoph | Schimke | Charlotte | Vogel |  |  | births-185x vol 828-14/78, images 21–22, reg 35, Chbk p.262 |  |
+| Schimke | Christian | 1856-03-18 | Kulm | Christoph | Schimke | Charlotte | Vogel |  |  | births-185x vol 828-14/87, image 38, reg 21, Chbk p.318 |  |
+| Schimke | Johann | 1857-11-20 | Kulm | Christoph | Schimke | Charlotte | Vogel |  |  | births-185x vol 828-14/96, image 20, reg 78, Chbk p.302 |  |
+| Schimke | Justina | 1859-01-30 | Kulm | Christoph | Schimke | Charlotte | Vogel |  |  | births-185x vol 828-14/98, image 26, reg 18, Chbk p.80 |  |
 | Schimke | Gottlieb | 1860-04-12 | Kulm | Christoph | Schimke | Charlotte | Vogel |  |  | births-186x vol 828-14/107, image 22, reg 32, Chbk p.358 |  |
 | Schimke | Sophie | 1863-01-02 | Kulm | Christoph | Schimke | Charlotte | Vogel |  |  | births-186x vol 828-14/131, image 27, reg 1, Chbk p.353 |  |
 | Schimke | Gottfried | 1869-09-10 | Kulm | Christoph | Schimke | Charlotte | Vogel |  |  | births-186x vol 828-14/169, image 26, reg 48, Chbk p.360 |  |
@@ -2202,11 +2916,20 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Schimke | Louise | 1837-12-29 | Kulm | Friedrich | Schimke | Susanne | Radke | Gottlieb Tiede; Caroline Dickhof; Wilhelmine Winter |  | births-1824-1843 film 1766535-2 p.260 |  |
 | Schimke | Justina | 1838-09-27 | Kulm | Friedrich | Schimke | Eva | Hinz | Friedrich Radke; Johann Hinz; Justine Banko |  | births-1824-1843 film 1766535-2 p.263 |  |
 | Schimke | Wilhelmine | 1839-09-09 | Kulm | Friedrich | Schimke | Eva | Hinz | Andreas Nickel; Mariane Repnack; Rosina Nickel |  | births-1824-1843 film 1766535-2 p.266 |  |
-| Schimke | Christian | 1840-09-16 | Kulm | Friedrich | Schimke | Susanne | Radke | Johann Dickhoff; Johann Winter; Karolina Tiede |  | births-1824-1843 film 1766535-2 p.270 |  |
-| Schimke | Friederika | 1843-06-13 | Kulm | Friedrich | Schimke | Susanna | Radke | Gottlieb Tiede; Johann Winter; Karolina Dikoff |  | births-1824-1843 film 1766535-2 p.279 |  |
+| Schimke | Christian | 1840-09-16 | Kulm | Friedrich | Schimke | Susanne | Radke | Johann Dickhoff; Johann Winter; Karolina Tiede |  | births-1824-1843 film 1766535-2 p.270; births-184x vol 828-14/25, image 12, reg 32, Chbk p.63 | births-184x: mother given = Susanna |
+| Schimke | Friederika | 1843-06-13 | Kulm | Friedrich | Schimke | Susanna | Radke | Gottlieb Tiede; Johann Winter; Karolina Dikoff |  | births-1824-1843 film 1766535-2 p.279; births-184x vol 828-14/38, image 12, reg 24, Chbk p.12 |  |
+| Schimke | Rosina | 1846-08-05 | Kulm | Friedrich | Schimke | Christina | Radke |  |  | births-184x vol 828-14/48, image 11, reg 30, Chbk p.27 |  |
+| Schimke | Wilhelmina | 1856-07-30 | Kulm | Gottlieb | Schimke | Louise | Moewes |  |  | births-185x vol 828-14/87, image 40, reg 44, Chbk p.320 |  |
+| Schimke | Justina | 1859-02-21 | Kulm | Gottlieb | Schimke | Louise | Moewes |  |  | births-185x vol 828-14/98, image 26, reg 23, Chbk p.80 |  |
 | Schimke | Johann | 1861-04-02 | Kulm | Gottlieb | Schimke | Louise | Moewes |  |  | births-186x vol 828-14/118, image 35, reg 20, Chbk p.36 |  |
 | Schimke | Sophie | 1863-10-30 | Kulm | Gottlieb | Schimke | Louise | Moewes |  |  | births-186x vol 828-14/131, image 32, reg 65, Chbk p.358 |  |
+| Schimke | Gottlieb | 1857-09-11 | Kulm | Johann | Schimke | Karolina | Winter |  |  | births-185x vol 828-14/92, image 39, reg 60, Chbk p.394 |  |
+| Schimke | Wilhelmina | 1859-07-29 | Kulm | Johann | Schimke | Karolina | Winter |  |  | births-185x vol 828-14/98, image 28, reg 58, Chbk p.82 |  |
 | Schimke | Friederike | 1860-08-20 | Kulm | Johann | Schimke | Karoline | Schimke |  |  | births-186x vol 828-14/107, image 24, reg 58, Chbk p.360 |  |
+| Schimke | Daniel | 1851-10-14 | Kulm | Ludwig | Schimke | Carolina | Roeder |  |  | births-185x vol 828-14/63, image 5, reg 49, Chbk p.249 |  |
+| Schimke | Justina | 1853-10-01 | Kulm | Ludwig | Schimke | Carolina | Roeder |  |  | births-185x vol 828-14/78, images 21–22, reg 41, Chbk p.262 |  |
+| Schimke | Carolina | 1855-08-03 | Kulm | Ludwig | Schimke | Karolina | Roeder |  |  | births-185x vol 828-14/84, image 32, reg 43, Chbk p.582 |  |
+| Schimke | Johann | 1858-04-03 | Kulm | Ludwig | Schimke | Karolina | Roeder |  |  | births-185x vol 828-14/96, image 22, reg 27, Chbk p.304 |  |
 | Schimke | Christian | 1860-01-25 | Kulm | Ludwig | Schimke | Karoline | Roeder |  |  | births-186x vol 828-14/107, image 21, reg 18, Chbk p.357 |  |
 | Schimke | Simon | 1861-10-21 | Kulm | Ludwig | Schimke | Karoline | Roeder |  |  | births-186x vol 828-14/118, image 38, reg 71, Chbk p.39 |  |
 | Schimke | Marie | 1863-12-30 | Kulm | Ludwig | Schimke | Karoline | Roeder |  |  | births-186x vol 828-14/135, image 22, reg 86, Chbk p.370 |  |
@@ -2219,8 +2942,13 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Schimke | Louise | 1834-09-26 | Kulm | Michael | Schimke | Rosine | Hensel | Christoph Boettger; Friedrich Schimke; Anna Renate Marks | Heinsel? | births-1824-1843 film 1766535-2 p.248 |  |
 | Schimke | Christian | 1836-08-19 | Kulm | Michael | Schimke | Rosine | Hensel | Friedrich Schimke; Gottlieb Radke; Christine Hensel |  | births-1824-1843 film 1766535-2 p.255 |  |
 | Schimke | Michael | 1838-10-16 | Kulm | Michael | Schimke | Rosine | Hensel | Friedrich Koth; Johann Hinz; Louisa Hass |  | births-1824-1843 film 1766535-2 p.263 |  |
-| Schimke | Karolina | 1841-01-06 | Kulm | Michael | Schimke | Rosine | Haensel | Gottlieb Radke; Jakob Hintz; Christina Schulz |  | births-1824-1843 film 1766535-2 p.271 |  |
+| Schimke | Karolina | 1841-01-06 | Kulm | Michael | Schimke | Rosine | Haensel | Gottlieb Radke; Jakob Hintz; Christina Schulz |  | births-1824-1843 film 1766535-2 p.271; births-184x vol 828-14/30, image 11, reg 6, Chbk p.136 | births-184x: given name = Caroline / mother maiden = Hensel / mother given = Rosina |
 | Schimke | Daniel | 1842-01-23 | Kulm | Michael | Schimke | Rosina | Hensel | Daniel Schulz; Justina Priess; Christina Koth |  | births-1824-1843 film 1766535-2 p.273; births-misc film 1766535-2 p.273 |  |
+| Schimke | Justina | 1846-01-29 | Kulm | Michael | Schimke | nn | Hensel |  | recorded as Hinzel | births-184x vol 828-14/48, image 10, reg 9, Chbk p.26 |  |
+| Schimke | Wilhelm | 1848-05-26 | Kulm | Michael | Schimke | Carolina | Hensel |  |  | births-184x vol 828-14/54, image 20, reg 18, Chbk p.229 |  |
+| Schimke | Simon | 1850-09-05 | Kulm | Michael | Schimke | Rosina | Hensel |  |  | births-185x vol 828-14/59, image 17, reg 33, Chbk p.231 |  |
+| Schimke | Friedrich | 1853-04-07 | Kulm | Michael | Schimke | Rosina | Hensel |  |  | births-185x vol 828-14/78, image 20, reg 11, Chbk p.261 |  |
+| Schimke | Juliana | 1856-06-11 | Kulm | Michael | Schimke | Rosina | Hensel |  |  | births-185x vol 828-14/87, image 39, reg 35, Chbk p.319 |  |
 | Schimke | Gottlieb | 1861-12-24 | Kulm | Michael | Schimke | Justine | Tiede |  |  | births-186x vol 828-14/120, image 27, reg 89, Chbk p.326 |  |
 | Schimke | Louise | 1863-09-04 | Kulm | Michael | Schimke | Justine | Tiede |  |  | births-186x vol 828-14/131, image 31, reg 55, Chbk p.357 |  |
 | Schimke | Sophie | 1868-10-11 | Kulm | Michael | Schimke | Justine | Tiede |  |  | births-186x vol 828-14/155, image 28;29, reg 54, Chbk p.337 |  |
@@ -2250,19 +2978,39 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Schmierer | Gottlieb | 1884-07-23 | Kulm | Johann | Schmierer | Katharina | Speidel |  |  | births-188x vol 828-14/261, image 41, reg 43, Chbk p.473 |  |
 | Schmierer | Friedrich | 1882-02-06 | Kulm | Wilhelm | Schmierer | Katharina | Bauer |  |  | births-188x vol 828-14/251, image 39, reg 15, Chbk p.461 |  |
 | Schoelske | Gottfried | 1849-09-09 | Kulm | Johann | Schoelske | Caroline | Patzer | Ferdinand Schulz; Christine and Caroline Schoelske |  | births-misc film 1766537-5 p.111 |  |
+| Schoelske | Gottlieb | 1850-11-27 | Kulm | Johann | Schoelske | Carolina | Patzer |  |  | births-185x vol 828-14/59, image 17, reg 51, Chbk p.231 |  |
+| Schoelske | Christina | 1852-02-20 | Kulm | Johann | Schoelske | Carolina | Patzer |  |  | births-185x vol 828-14/71, image 18, reg 11, Chbk p.256 |  |
+| Schoelske | Friederika | 1854-02-11 | Kulm | Johann | Schoelske | Carolina | Patzer |  |  | births-185x vol 828-14/79, image 37, reg 15, Chbk p.543 |  |
+| Schoelske | Rosina | 1855-04-17 | Kulm | Johann | Schoelske | Karolina | Patzer |  |  | births-185x vol 828-14/84, image 30, reg 24, Chbk p.580 |  |
+| Schoelske | August | 1857-08-21 | Kulm | Johann | Schoelske | Karolina | Patzer |  |  | births-185x vol 828-14/92, image 39, reg 51, Chbk p.394 |  |
 | Schoelske | August | 1849-11-05 | Kulm | Martin | Schoelske | Elisabeth | Thiel | Gottlieb Schoelske; Karolina Schoelske; Justina Mueller |  | births-misc film 1766537-5 p.112 |  |
+| Schoelske | Wilhelmina | 1852-04-08 | Kulm | Martin | Schoelske | Elisabetha | Thiel |  |  | births-185x vol 828-14/71, image 19, reg 21, Chbk p.257 |  |
 | Schoettle | Christine | 1881-02-16 | Kulm | Joseph | Schoettle | Katharine | Flaig |  |  | births-188x vol 828-14/243, image 27, reg 14, Chbk p.416 |  |
 | Schoettle | Imanuel | 1885-11-27 | Kulm | Joseph | Schoettle | Katharine | Flaig |  |  | births-188x vol 828-14/274, image 31, reg 59, Chbk p.497 |  |
 | Schramm | Johann | 1882-06-19 | Kulm | Matthaeus | Schramm | Louise | Wutzke |  |  | births-188x vol 828-14/251, image 41, reg 41, Chbk p.463 |  |
 | Schrank | Louise | 1842-10-27 | Kulm | Johann | Schrank | Anna | Moritz | Christian Lobermann; Anna Radke; Christina Moritz |  | births-1824-1843 film 1766535-2 p.276; births-misc film 1766535-2 p.276 |  |
+| Schrank | Christina | 1845-08-12 | Kulm | Johann | Schrank | Anna | Moritz |  |  | births-184x vol 828-14/44, image 10, reg 36, Chbk p.49 |  |
 | Schrank | Rosine | 1849-07-26 | Kulm | Johann | Schrank | Maria | Moritz | Martin Schrank; Caroline Wudel; Regine Mueller |  | births-misc film 1766537-5 p.110 |  |
-| Schueler | Wilhelmina | 1841-01-05 | Kulm | Johann | Schueler | Karoline | Hoch | Karl Sidon; Friedrich Marks; Rosina Lempke |  | births-1824-1843 film 1766535-2 p.271 |  |
-| Schueler | Louisa | 1843-05-19 | Kulm | Johann | Schueler | Karolina | Hach | Karl Sidon; Anna Flato; Louisa Flato |  | births-1824-1843 film 1766535-2 p.278 |  |
+| Schrank | Wilhelm | 1852-08-24 | Kulm | Johann | Schrank | Maria | Moritz |  |  | births-185x vol 828-14/71, image 20, reg 46, Chbk p.258 |  |
+| Schrank | Justina | 1854-12-24 | Kulm | Martin | Schrank | Anna | Treichel |  | recorded as Treichelt | births-185x vol 828-14/84, images 26–27, reg 74, Chbk p.577 |  |
+| Schrank | Daniel | 1856-10-03 | Kulm | Martin | Schrank | Anna | Treichel |  | recorded as Treichelt | births-185x vol 828-14/87, image 41, reg 57, Chbk p.321 |  |
+| Schueler | Wilhelmina | 1841-01-05 | Kulm | Johann | Schueler | Karoline | Hoch | Karl Sidon; Friedrich Marks; Rosina Lempke |  | births-1824-1843 film 1766535-2 p.271; births-184x vol 828-14/30, image 11, reg 5, Chbk p.136 |  |
+| Schueler | Louisa | 1843-05-19 | Kulm | Johann | Schueler | Karolina | Hach | Karl Sidon; Anna Flato; Louisa Flato | births-184x: recorded as Hach | births-1824-1843 film 1766535-2 p.278; births-184x vol 828-14/38, image 11, reg 21, Chbk p.11 | births-184x: mother maiden = Hoch |
+| Schueler | Christina | 1845-10-01 | Kulm | Johann | Schueler | Karoline | Hoch |  |  | births-184x vol 828-14/44, image 10, reg 43, Chbk p.49 |  |
+| Schueler | Maria | 1850-01-25 | Kulm | Johann | Schueler | Carolina | Hoch |  |  | births-185x vol 828-14/59, image 15, reg 8, Chbk p.229 |  |
+| Schueler | Juliana | 1852-08-12 | Kulm | Johann | Schueler | Carolina | Hoch |  |  | births-185x vol 828-14/71, image 19, reg 41, Chbk p.257 |  |
+| Schueler | Wilhelmina | 1853-07-30 | Kulm | Johann | Schueler | Carolina | Wittchen |  |  | births-185x vol 828-14/78, image 20, reg 24, Chbk p.261 |  |
+| Schueler | Daniel | 1854-09-14 | Kulm | Johann | Schueler | Carolina | Hoch |  |  | births-185x vol 828-14/79, image 39, reg 53, Chbk p.545 |  |
 | Schueler | Anna Karoline | 1825-11-16 | Kulm | Martin | Schueler | Anna Rosine | Noetzel | Ferdinand Flato; Wilhelm Mueller; Karoline Krieger | births-misc: aka Noetzel | births-1824-1843 film 1766535-2 p.20; births-misc film 1766535 p.20 | births-misc: mother maiden = Noesel |
 | Schueler | Johann Friedrich | 1827-06-12 | Kulm | Martin | Schueler | Rosine | Noetzel | Johann Krieger; Ludwig Lemke; Anna Sophie Fanselau |  | births-1824-1843 film 1766535-2 p.42; births-misc film 1766535 p.42 |  |
 | Schueler | Luise | 1832-03-15 | Kulm | Martin | Schueler | Rosine | Noetzel | Carl Bobermin; Christian Jeske; Justine Sidon | births-1824-1843: recorded as Schieler & Noesel | births-1824-1843 film 1766535-2 p.102; births-misc film 1766535 p.102 | births-misc: surname = Schieler / mother maiden = Netzel |
 | Schuetz | Johann Friedrich | 1882-11-05 | Kulm | August | Schuetz | Katharina | Ginsburg |  | recorded as Gensburg | births-188x vol 828-14/251, image 44, reg 74, Chbk p.466 |  |
 | Schuetz | Alfried | 1884-09-25 | Kulm | August | Schuetz | Katharina | Ginsburg |  |  | births-188x vol 828-14/261, image 43, reg 65, Chbk p.475 |  |
+| Schuetz | Gottlieb | 1848-11-16 | Kulm | Carl | Schuetz | Justina | Raugust |  |  | births-184x vol 828-14/54, image 22, reg 42, Chbk p.231 |  |
+| Schuetz | August | 1851-04-14 | Kulm | Carl | Schuetz | Christina | Raugust |  |  | births-185x vol 828-14/63, image 3, reg 21, Chbk p.247 |  |
+| Schuetz | Carolina | 1853-03-25 | Kulm | Carl | Schuetz | Christina | Raugust |  |  | births-185x vol 828-14/78, image 20, reg 10, Chbk p.261 |  |
+| Schuetz | Karolina | 1856-03-08 | Kulm | Christian | Schuetz | Louise | Stern |  |  | births-185x vol 828-14/87, image 38, reg 18, Chbk p.318 |  |
+| Schuetz | Johann | 1858-06-17 | Kulm | Christian | Schuetz | Louise | Stern |  |  | births-185x vol 828-14/96, image 22, reg 40, Chbk p.304 |  |
 | Schuetz | Karl | 1862-01-15 | Kulm | Christian | Schuetz | Louise | Stern |  |  | births-186x vol 828-14/120, image 28, reg 6, Chbk p.327 |  |
 | Schuetz | Enoch | 1868-10-15 | Kulm | Christian | Schuetz | Louise | Stern |  |  | births-186x vol 828-14/155, image 28;29, reg 55, Chbk p.337 |  |
 | Schuetz | Justine | 1874-11-15 | Kulm | Gottlieb | Schuetz | Karoline | Kuhn |  |  | births-187x vol 828-14/199, image 27, reg 73, Chbk p.264 |  |
@@ -2274,16 +3022,33 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Schuetz | David | 1883-12-22 | Kulm | Gottlieb | Schuetz | Karoline | Kuhn |  |  | births-188x vol 828-14/259, image 32, reg 67, Chbk p.483 |  |
 | Schuetz | Marie | 1884-02-09 | Kulm | Gottlieb | Schuetz | Sophia | Lobe |  |  | births-188x vol 828-14/261, image 38, reg 10, Chbk p.470 |  |
 | Schuetz | Mathilde | 1885-12-26 | Kulm | Gottlieb | Schuetz | Sophia | Lobe |  |  | births-188x vol 828-14/274, image 32, reg 67, Chbk p.498 |  |
+| Schuetz | Rosina | 1845-01-11 | Kulm | Johann | Schuetz | Christina | Schulz |  | recorded as Schuetz; clerk error? | births-184x vol 828-14/44, image 9, reg 11, Chbk p.48 |  |
+| Schuetz | Justina | 1846-09-12 | Kulm | Johann | Schuetz | Justina | Schulz |  |  | births-184x vol 828-14/48, image 12, reg 39, Chbk p.28 |  |
+| Schuetz | Daniel | 1848-09-25 | Kulm | Johann | Schuetz | Christina | Schulz |  | recorded as Schultz | births-184x vol 828-14/54, image 21, reg 33, Chbk p.230 |  |
+| Schuetz | Christian | 1851-05-04 | Kulm | Johann | Schuetz | Christina | Schulz |  |  | births-185x vol 828-14/63, image 3, reg 26, Chbk p.247 |  |
+| Schuetz | Johan | 1853-10-28 | Kulm | Johann | Schuetz | Christina | Schulz |  |  | births-185x vol 828-14/78, image 23, reg 49, Chbk p.263 |  |
+| Schuetz | Gottlieb | 1855-07-24 | Kulm | Johann | Schuetz | Christina | Schulz |  |  | births-185x vol 828-14/84, image 31, reg 38, Chbk p.581 |  |
+| Schuetz | Martin | 1857-08-22 | Kulm | Johann | Schuetz | Christina | Schulz |  |  | births-185x vol 828-14/92, image 39, reg 53, Chbk p.394 |  |
+| Schuetz | August | 1859-11-13 | Kulm | Johann | Schuetz | Christina | Schulz |  |  | births-185x vol 828-14/98, image 29, reg 78, Chbk p.83 |  |
 | Schuetz | Rebecka | 1862-08-27 | Kulm | Johann | Schuetz | Christine | Schulz |  |  | births-186x vol 828-14/120, image 30, reg 46, Chbk p.329 |  |
 | Schuetz | David | 1866-12-19 | Kulm | Johann | Schuetz | Christine | Schulz |  |  | births-186x vol 828-14/154, image 25, reg 76, Chbk p.379 |  |
 | Schuetz | Wilhelmine | 1842-06-21 | Kulm | Karl | Schuetz | Susanna | Bauch | Samuel Strimske; Johann Goetz; Anna Rosina Lobe |  | births-1824-1843 film 1766535-2 p.275; births-misc film 1766535-2 p.275 |  |
-| Schuetz | August | 1844-12-12 | Kulm | Karl | Schuetz | Anna Christina | Raugust | Karl Isaak; Karolina Rolloff; Wilhelmina Loobe |  | births-misc film 1766537-5 p.97 |  |
+| Schuetz | August | 1844-12-12 | Kulm | Karl | Schuetz | Anna Christina | Raugust | Karl Isaak; Karolina Rolloff; Wilhelmina Loobe |  | births-misc film 1766537-5 p.97; births-184x vol 828-14/44, image 9, reg 3, Chbk p.48 | births-184x: mother given = Christina |
+| Schuetz | Wilhelmina | 1846-03-10 | Kulm | Karl | Schuetz | Anna Christina | Raugust |  |  | births-184x vol 828-14/48, image 11, reg 18, Chbk p.27 |  |
+| Schuetz | Daniel | 1856-06-10 | Kulm | Karl | Schuetz | Christina | Raugust |  |  | births-185x vol 828-14/87, image 39, reg 33, Chbk p.319 |  |
+| Schuetz | Ludwig | 1859-03-07 | Kulm | Karl | Schuetz | Christina | Raugust |  |  | births-185x vol 828-14/98, image 26, reg 27, Chbk p.80 |  |
 | Schuetz | Louise | 1861-03-06 | Kulm | Karl | Schuetz | Christine | Raugust |  |  | births-186x vol 828-14/118, image 34, reg 15, Chbk p.35 |  |
 | Schuetz | Karl | 1863-06-22 | Kulm | Karl | Schuetz | Christine | Raugust |  |  | births-186x vol 828-14/131, image 30, reg 36, Chbk p.356 |  |
 | Schuetz | Christine | 1867-10-30 | Kulm | Karl | Schuetz | Christine | Raugust |  |  | births-186x vol 828-14/154, image 31, reg 74, Chbk p.384 |  |
 | Schuetze | Maria Sophie | 1825-02-04 | Kulm | Karl | Schuetze | Maria | Tiez | Gottlieb Lobe; Gottlieb Mueller; Sophia Fanzelau | births-1824-1843: recorded as Schuezze | births-1824-1843 film 1766535-2 p.20; births-misc film 1766535 p.20 | births-misc: surname = Schoeppe |
 | Schuetze | Christian | 1827-12-09 | Kulm | Karl | Schuetze | Maria | Tiez (en) | Michael Schimpke; Gottlieb Lobe; Anna Sophia Fanselou |  | births-1824-1843 film 1766535-2 p.43; births-misc film 1766535 p.43 |  |
 | Schuler | Wilhelmine | 1830-01-01 | Kulm | Martin | Schuler | Rosine | Noetzel | Ferdinand Flato; Christian Jeske; Anna Mueller | aka Schueler | births-misc film 1766535-2 p.76 |  |
+| Schulz | Wilhelmina | 1846-02-01 | Kulm | August | Schulz | Rosina | Marks |  |  | births-184x vol 828-14/48, image 10, reg 11, Chbk p.26 |  |
+| Schulz | Johann | 1848-06-21 | Kulm | August | Schulz | Rosina | Marks |  | recorded as Schultz | births-184x vol 828-14/54, image 21, reg 20, Chbk p.230 |  |
+| Schulz | Louise | 1851-08-01 | Kulm | August | Schulz | Rosina | Marks |  |  | births-185x vol 828-14/63, image 4, reg 33, Chbk p.248 |  |
+| Schulz | David | 1854-03-09 | Kulm | August | Schulz | Rosina | Marks |  |  | births-185x vol 828-14/79, image 37, reg 18, Chbk p.543 |  |
+| Schulz | Gottfried | 1856-08-07 | Kulm | August | Schulz | Rosina | Marks |  |  | births-185x vol 828-14/87, image 40, reg 48, Chbk p.320 |  |
+| Schulz | Sophia | 1859-03-12 | Kulm | August | Schulz | Rosina | Marks |  |  | births-185x vol 828-14/98, image 26, reg 28, Chbk p.80 |  |
 | Schulz | Simon | 1861-09-04 | Kulm | August | Schulz | Rosine | Marks |  |  | births-186x vol 828-14/118, image 37, reg 57, Chbk p.38 |  |
 | Schulz | Anna Dorothea | 1861-10-09 | Kulm | August | Schulz | Louise | Seitz |  |  | births-186x vol 828-14/118, image 37, reg 64, Chbk p.38 |  |
 | Schulz | Friederike | 1862-12-01 | Kulm | August | Schulz | Louise | Seitz |  |  | births-186x vol 828-14/131, image 27, reg 69, Chbk p.353 |  |
@@ -2306,19 +3071,37 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Schulz | Justine | 1836-05-20 | Kulm | Christian | Schulz | Susanne | Sperling | Friedrich Sauer; Ferdinand Schulz; Juliane Schulz |  | births-1824-1843 film 1766535-2 p.254 |  |
 | Schulz | Friedrich | 1837-10-28 | Kulm | Christian | Schulz | Susanne | Sperling | Gottlieb Schulz; Michael Bobermin; Rosine Sperling |  | births-1824-1843 film 1766535-2 p.259 |  |
 | Schulz | Anna Rosina | 1839-10-04 | Kulm | Christian | Schulz | Susanne | Sperling | Peter Schulz; Wilhelmina Schulz; Rosina Sperling |  | births-1824-1843 film 1766535-2 p.266 |  |
-| Schulz | August | 1841-02-07 | Kulm | Christian | Schulz | Susanne | Sperling | Gottlieb Schulz; Gottlieb Sperling; Justina Kison |  | births-1824-1843 film 1766535-2 p.271 |  |
-| Schulz | Christian | 1842-12-20 | Kulm | Christian | Schulz | Susanna | Sperling | Christoph Kison; Gottlieb Schulz; Susanna Sperling |  | births-1824-1843 film 1766535-2 p.277; births-misc film 1766535-2 p.277 |  |
+| Schulz | August | 1841-02-07 | Kulm | Christian | Schulz | Susanne | Sperling | Gottlieb Schulz; Gottlieb Sperling; Justina Kison |  | births-1824-1843 film 1766535-2 p.271; births-184x vol 828-14/30, image 12, reg 14, Chbk p.137 | births-184x: mother given = Susanna |
+| Schulz | Christian | 1842-12-20 | Kulm | Christian | Schulz | Susanna | Sperling | Christoph Kison; Gottlieb Schulz; Susanna Sperling |  | births-1824-1843 film 1766535-2 p.277; births-misc film 1766535-2 p.277; births-184x vol 828-14/38, image 11, reg 1, Chbk p.11 |  |
+| Schulz | Louisa | 1845-02-17 | Kulm | Christian | Schulz | Susanna | Sperling |  |  | births-184x vol 828-14/44, image 9, reg 16, Chbk p.48 |  |
+| Schulz | Ludwig | 1847-01-19 | Kulm | Christian | Schulz | Susanna | Sperling |  |  | births-184x vol 828-14/50, image 8, reg 1, Chbk p.194 |  |
 | Schulz | Caroline | 1849-06-05 | Kulm | Christian | Schulz | Susanna | Sperling | Christoph Kison; Gottlieb Schulz; Rosina Sperling |  | births-misc film 1766537-5 p.110 |  |
+| Schulz | Daniel | 1851-03-26 | Kulm | Christian | Schulz | Susanna | Sperling |  |  | births-185x vol 828-14/63, image 3, reg 18, Chbk p.247 |  |
+| Schulz | Martin | 1853-11-10 | Kulm | Christian | Schulz | Susanna | Sperling |  |  | births-185x vol 828-14/78, image 23, reg 56, Chbk p.263 |  |
+| Schulz | Rosina | 1855-02-07 | Kulm | Christian | Schulz | Susanna | Sperling |  |  | births-185x vol 828-14/84, image 28, reg 10, Chbk p.578 |  |
+| Schulz | Michael | 1857-09-27 | Kulm | Christian | Schulz | Susanna | Sperling |  |  | births-185x vol 828-14/92, image 40, reg 67, Chbk p.395 |  |
 | Schulz | Caroline | 1867-09-14 | Kulm | Christian | Schulz | Wilhelmine | Kuhn |  |  | births-186x vol 828-14/154, image 29;30, reg 62, Chbk p.383 |  |
 | Schulz | Magdalene | 1870-08-23 | Kulm | Christian | Schulz | Wilhelmine | Kuhn |  |  | births-187x vol 828-14/170, image 24, reg 47, Chbk p.376 |  |
 | Schulz | Justine | 1875-06-18 | Kulm | Christian | Schulz | Wilhelmine | Kuhn |  |  | births-187x vol 828-14/202 pt. 1, image 25, reg 42, Chbk p.307 |  |
+| Schulz | Wilhelmina | 1852-08-02 | Kulm | Christoph | Schulz | Justina | Hildebrand |  | recorded as Hildebrandt | births-185x vol 828-14/71, image 19, reg 38, Chbk p.257 |  |
+| Schulz | Carolina | 1853-09-25 | Kulm | Christoph | Schulz | Justina | Hildebrand |  |  | births-185x vol 828-14/78, images 21–22, reg 38, Chbk p.262 |  |
+| Schulz | Daniel | 1856-03-09 | Kulm | Christoph | Schulz | Justina | Hildebrand |  |  | births-185x vol 828-14/87, image 38, reg 19, Chbk p.318 |  |
+| Schulz | Sophia | 1857-05-26 | Kulm | Christoph | Schulz | Justina | Hildebrand |  |  | births-185x vol 828-14/92, image 38, reg 38, Chbk p.393 |  |
+| Schulz | Louise | 1858-08-01 | Kulm | Christoph | Schulz | Justina | Hildebrand |  |  | births-185x vol 828-14/96, image 23, reg 47, Chbk p.305 |  |
+| Schulz | Magdalena | 1857-03-27 | Kulm | Daniel | Schulz | Dorothea | Schulz |  |  | births-185x vol 828-14/92, image 38, reg 27, Chbk p.393 |  |
+| Schulz | David | 1859-03-29 | Kulm | Daniel | Schulz | Dorothea | Schulz |  |  | births-185x vol 828-14/98, image 27, reg 35, Chbk p.81 |  |
 | Schulz | Magdalene | 1874-12-10 | Kulm | Daniel | Schulz | Karoline | Kison |  |  | births-187x vol 828-14/202 pt. 1, image 22, reg 84, Chbk p.304 |  |
 | Schulz | Nathanael | 1875-01-09 | Kulm | Daniel | Schulz | Maria | Schulz |  |  | births-187x vol 828-14/202 pt. 1, image 22, reg 2, Chbk p.304 |  |
 | Schulz | Johann | 1881-09-21 | Kulm | Daniel | Schulz | Louise | Graumann |  |  | births-188x vol 828-14/243, image 29, reg 54, Chbk p.418 |  |
 | Schulz | Daniel | 1883-08-22 | Kulm | Daniel | Schulz | Louise | Graumann |  |  | births-188x vol 828-14/259, image 30, reg 43, Chbk p.481 |  |
 | Schulz | Salome | 1885-05-08 | Kulm | Daniel | Schulz | Louise | Graumann |  |  | births-188x vol 828-14/274, image 28;29, reg 28, Chbk p.495 |  |
 | Schulz | Christian | 1844-09-13 | Kulm | Ferdinand | Schulz | Karolina | Krueger | Gottlieb Schulz; Christina Schuetz; Wilhelmina Doehring |  | births-misc film 1766537-5 p.96 |  |
+| Schulz | August | 1845-11-30 | Kulm | Ferdinand | Schulz | Karolina | Krueger |  |  | births-184x vol 828-14/48, image 10, reg 49, Chbk p.26 |  |
 | Schulz | Johann | 1849-01-10 | Kulm | Ferdinand | Schulz | Caroline | Krueger | Johann Gross; Gottlieb Schulz; Wilhelmine Doering |  | births-misc film 1766537-5 p.109 |  |
+| Schulz | Daniel | 1851-08-18 | Kulm | Ferdinand | Schulz | Carolina | Krueger |  |  | births-185x vol 828-14/63, image 4, reg 36, Chbk p.248 |  |
+| Schulz | Ferdinand | 1853-11-28 | Kulm | Ferdinand | Schulz | Carolina | Krueger |  |  | births-185x vol 828-14/79, image 36, reg 62, Chbk p.542 |  |
+| Schulz | Gottfried | 1856-04-27 | Kulm | Ferdinand | Schulz | Karolina | Krueger |  |  | births-185x vol 828-14/87, image 39, reg 25, Chbk p.319 |  |
+| Schulz | Gottlieb | 1859-02-10 | Kulm | Ferdinand | Schulz | Karolina | Krueger |  |  | births-185x vol 828-14/98, image 26, reg 21, Chbk p.80 |  |
 | Schulz | Wilhelmine | 1860-12-31 | Kulm | Ferdinand | Schulz | Karoline | Krueger |  |  | births-186x vol 828-14/118, image 33, reg 84, Chbk p.34 |  |
 | Schulz | Louise | 1864-07-04 | Kulm | Ferdinand | Schulz | Karoline | Krueger |  |  | births-186x vol 828-14/135, image 25, reg 36, Chbk p.373 |  |
 | Schulz | Anna Christine | 1824-01-20 | Kulm | Friedrich | Schulz | Susanne | Hirschmann | Gottlieb Hirschmann; Jacob Penke?; Christian Mueller |  | births-1824-1843 film 1766535-2 p.7; births-misc film 1766535 p.7 |  |
@@ -2328,6 +3111,7 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Schulz | Johann Friedrich | 1833-02-06 | Kulm | Friedrich | Schulz | Susanne | Hirschmann | August Bobermin; Gottfried Radke; Maria Hoenke geb. Banko |  | births-1824-1843 film 1766535-2 p.245 |  |
 | Schulz | Anna Dorothea | 1835-03-30 | Kulm | Friedrich | Schulz | Susanne | Hirschmann | Gottfried Hirschmann; Gottfried Schulz; Anna Dorothea Schulz | recorded as Schultz | births-1824-1843 film 1766535-2 p.250 |  |
 | Schulz | August | 1837-11-07 | Kulm | Friedrich | Schulz | Susanne | Hirschmann | Anton Lobe; Gottfried Hirschmann; Wilhelmine Bartel |  | births-1824-1843 film 1766535-2 p.259 |  |
+| Schulz | Justina | 1858-03-09 | Kulm | Friedrich | Schulz | Eva | Seitz |  |  | births-185x vol 828-14/96, image 21, reg 22, Chbk p.303 |  |
 | Schulz | Wilhelmine | 1861-07-20 | Kulm | Friedrich | Schulz | Eva | Seitz |  |  | births-186x vol 828-14/118, image 36, reg 48, Chbk p.37 |  |
 | Schulz | Karoline | 1862-10-28 | Kulm | Friedrich | Schulz | Karoline | Krueger |  |  | births-186x vol 828-14/120, image 31, reg 62, Chbk p.330 |  |
 | Schulz | Johann | 1864-01-29 | Kulm | Friedrich | Schulz | Eva | Seitz |  |  | births-186x vol 828-14/135, image 23, reg 6, Chbk p.371 |  |
@@ -2344,11 +3128,32 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Schulz | Louise | 1837-08-29 | Kulm | Gottlieb | Schulz | Susanne | Hoenke | Christian Sauer; Anna Elisabeth Hoenke; Maria Teschner |  | births-1824-1843 film 1766535-2 p.259 |  |
 | Schulz | Rosine | 1838-09-25 | Kulm | Gottlieb | Schulz | Wilhelmine | Gross | Christian Sauer; Susanna Schulz; Karolina _? |  | births-1824-1843 film 1766535-2 p.263 |  |
 | Schulz | Anna Karolina | 1839-06-11 | Kulm | Gottlieb | Schulz | Anna Christina | Bobermin | Gottfried Wittche; August Schulz; Karolina Isaak |  | births-1824-1843 film 1766535-2 p.265 |  |
-| Schulz | Gottlieb | 1840-05-12 | Kulm | Gottlieb | Schulz | Wilhelmine | Gross | Johann Gross; Johann Schulz; Susanna Schulz |  | births-1824-1843 film 1766535-2 p.269 |  |
-| Schulz | Anna Justina | 1841-02-09 | Kulm | Gottlieb | Schulz | Anna | Bobermin | August Schulz; Michael Lempke; Dorothea Bobermin |  | births-1824-1843 film 1766535-2 p.271 |  |
+| Schulz | Gottlieb | 1840-05-12 | Kulm | Gottlieb | Schulz | Wilhelmine | Gross | Johann Gross; Johann Schulz; Susanna Schulz |  | births-1824-1843 film 1766535-2 p.269; births-184x vol 828-14/25, image 12, reg 20, Chbk p.63 | births-184x: mother given = Wilhelmina |
+| Schulz | Anna Justina | 1841-02-09 | Kulm | Gottlieb | Schulz | Anna | Bobermin | August Schulz; Michael Lempke; Dorothea Bobermin |  | births-1824-1843 film 1766535-2 p.271; births-184x vol 828-14/30, image 12, reg 16, Chbk p.137 | births-184x: given name = Justina / mother maiden = Lobe |
 | Schulz | stillborn | 1842-02-14 | Kulm | Gottlieb | Schulz | Wilhelmine | Gross |  |  | births-1824-1843 film 1766535-2 p.274; births-misc film 1766535-2 p.274 |  |
-| Schulz | Johann | 1843-03-26 | Kulm | Gottlieb | Schulz | Wilhelmina | Gross | Johann Gross; Ferdinand Schulz; Christina Schulz |  | births-1824-1843 film 1766535-2 p.278 |  |
-| Schulz | Daniel | 1849-12-07 | Kulm | Gottlieb | Schulz | Wilhelmina | Gross | Martin Gross; Johann Schuetz; Justina Schulz |  | births-misc film 1766537-5 p.113 |  |
+| Schulz | Johann | 1843-03-26 | Kulm | Gottlieb | Schulz | Wilhelmina | Gross | Johann Gross; Ferdinand Schulz; Christina Schulz |  | births-1824-1843 film 1766535-2 p.278; births-184x vol 828-14/38, image 11, reg 15, Chbk p.11 | births-184x: given name = Johannes |
+| Schulz | Martin | 1845-04-12 | Kulm | Gottlieb | Schulz | Wilhelmina | Gross |  |  | births-184x vol 828-14/44, image 9, reg 25, Chbk p.48 |  |
+| Schulz | Friederika | 1846-10-28 | Kulm | Gottlieb | Schulz | Justina | Banoer |  |  | births-184x vol 828-14/48, image 12, reg 48, Chbk p.28 |  |
+| Schulz | Wilhelmina | 1847-01-28 | Kulm | Gottlieb | Schulz | Wilhelmina | Gross |  |  | births-184x vol 828-14/50, image 8, reg 3, Chbk p.194 |  |
+| Schulz | Johann | 1848-08-05 | Kulm | Gottlieb | Schulz | Justina | Banoer |  | recorded as Schultz | births-184x vol 828-14/54, image 21, reg 26, Chbk p.230 |  |
+| Schulz | Daniel | 1849-12-07 | Kulm | Gottlieb | Schulz | Wilhelmina | Gross | Martin Gross; Johann Schuetz; Justina Schulz |  | births-misc film 1766537-5 p.113; births-185x vol 828-14/59, image 15, reg 58, Chbk p.229 |  |
+| Schulz | Rosina | 1850-09-08 | Kulm | Gottlieb | Schulz | Justina | Banoer |  |  | births-185x vol 828-14/59, image 17, reg 34, Chbk p.231 |  |
+| Schulz | Daniel | 1851-01-16 | Kulm | Gottlieb | Schulz | Wilhelmina | Gross |  |  | births-185x vol 828-14/63, image 2, reg 4, Chbk p.246 |  |
+| Schulz | Louise | 1851-11-02 | Kulm | Gottlieb | Schulz | Wilhelmina | Gross |  |  | births-185x vol 828-14/63, image 5, reg 54, Chbk p.249 |  |
+| Schulz | Wilhelmina | 1852-07-02 | Kulm | Gottlieb | Schulz | Justina | Banoer |  |  | births-185x vol 828-14/71, image 19, reg 34, Chbk p.257 |  |
+| Schulz | Carolina | 1852-08-27 | Kulm | Gottlieb | Schulz | Justina | Lobe |  |  | births-185x vol 828-14/71, image 20, reg 47, Chbk p.258 |  |
+| Schulz | August | 1853-04-19 | Kulm | Gottlieb | Schulz | Wilhelmina | Gross |  |  | births-185x vol 828-14/78, image 20, reg 15, Chbk p.261 |  |
+| Schulz | Wilhelmina | 1853-11-04 | Kulm | Gottlieb | Schulz | Wilhelmina | Gross |  |  | births-185x vol 828-14/78, image 23, reg 51, Chbk p.263 |  |
+| Schulz | Daniel | 1854-07-01 | Kulm | Gottlieb | Schulz | Justina | Banoer |  |  | births-185x vol 828-14/79, image 38, reg 33, Chbk p.544 |  |
+| Schulz | Daniel | 1854-08-04 | Kulm | Gottlieb | Schulz | Justina | Lobe |  |  | births-185x vol 828-14/79, image 38, reg 47, Chbk p.544 |  |
+| Schulz | Justina | 1855-01-31 | Kulm | Gottlieb | Schulz | Wilhelmina | Gross |  |  | births-185x vol 828-14/84, image 28, reg 8, Chbk p.578 |  |
+| Schulz | Gottlieb | 1855-12-21 | Kulm | Gottlieb | Schulz | Justina | Lobe |  |  | births-185x vol 828-14/87, image 37, reg 70, Chbk p.317 |  |
+| Schulz | Maria | 1856-02-23 | Kulm | Gottlieb | Schulz | Wilhelmina | Gross |  |  | births-185x vol 828-14/87, image 38, reg 14, Chbk p.318 |  |
+| Schulz | Gottfried | 1856-08-07 | Kulm | Gottlieb | Schulz | Justina | Banoer |  |  | births-185x vol 828-14/87, image 40, reg 47, Chbk p.320 |  |
+| Schulz | Friedrich | 1857-04-13 | Kulm | Gottlieb | Schulz | Wilhelmina | Gross |  |  | births-185x vol 828-14/92, image 38, reg 31, Chbk p.393 |  |
+| Schulz | Justina | 1858-03-06 | Kulm | Gottlieb | Schulz | Wilhelmina | Gross |  |  | births-185x vol 828-14/96, image 21, reg 21, Chbk p.303 |  |
+| Schulz | Louise | 1859-04-01 | Kulm | Gottlieb | Schulz | Justina | Banoer |  |  | births-185x vol 828-14/98, image 27, reg 36, Chbk p.81 |  |
+| Schulz | Karl | 1859-10-17 | Kulm | Gottlieb | Schulz | Wilhelmina | Gross |  |  | births-185x vol 828-14/98, image 29, reg 72, Chbk p.83 |  |
 | Schulz | Julianne | 1861-08-15 | Eigenheim | Gottlieb | Schulz | Justine | Banoer |  |  | births-186x vol 828-14/118, image 38, reg 76, Chbk p.39 |  |
 | Schulz | Magdalena | 1861-08-25 | Kulm | Gottlieb | Schulz | Wilhelmine | Gross |  |  | births-186x vol 828-14/118, image 37, reg 52, Chbk p.38 |  |
 | Schulz | Wilhelmine | 1862-07-11 | Kulm | Gottlieb | Schulz | Justina | Bobermin |  |  | births-186x vol 828-14/120, image 29, reg 36, Chbk p.328 |  |
@@ -2369,8 +3174,9 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Schulz | Wilhelm | 1834-04-21 | Kulm | Johann | Schulz | Christine | Winter | Johann Tiede; Martin Bomm; Katharina Tiede |  | births-1824-1843 film 1766535-2 p.247 |  |
 | Schulz | Friederike | 1836-03-07 | Kulm | Johann | Schulz | Christine | Winter | August Winter; Katharine Tiede; Maria Bobermin |  | births-1824-1843 film 1766535-2 p.254 |  |
 | Schulz | Louise | 1838-02-25 | Kulm | Johann | Schulz | Christina | Winter | August Bobermin; Louise Winter; Johanna Radke |  | births-1824-1843 film 1766535-2 p.261 |  |
-| Schulz | Anna Rosina | 1840-10-13 | Kulm | Johann | Schulz | Christina | Winter | Johann Fried; Gottlieb Radke; Maria Winter |  | births-1824-1843 film 1766535-2 p.270 |  |
+| Schulz | Anna Rosina | 1840-10-13 | Kulm | Johann | Schulz | Christina | Winter | Johann Fried; Gottlieb Radke; Maria Winter |  | births-1824-1843 film 1766535-2 p.270; births-184x vol 828-14/25, image 13, reg 36, Chbk p.64 |  |
 | Schulz | Maria | 1844-06-07 | Kulm | Johann | Schulz | Christina | Winter | August Winter; Maria Fried; Anna Radke |  | births-misc film 1766537-5 p.96 |  |
+| Schulz | Simon | 1846-08-20 | Kulm | Johann | Schulz | Christina | Winter |  |  | births-184x vol 828-14/48, image 12, reg 32, Chbk p.28 |  |
 | Schulz | Johann | 1867-06-14 | Kulm | Johann | Schulz | Karoline | Stelter |  |  | births-186x vol 828-14/154, image 27, reg 32, Chbk p.381 |  |
 | Schulz | Magdalene | 1869-04-29 | Kulm | Johann | Schulz | Karoline | Stelter |  |  | births-186x vol 828-14/169, image 24, reg 18, Chbk p.358 |  |
 | Schulz | Wilhelmine | 1871-04-27 | Kulm | Johann | Schulz | Karolina | Stelter |  |  | births-187x vol 828-14/175, image 22, reg 25, Chbk p.391 |  |
@@ -2391,10 +3197,12 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Schulz | Justine | 1833-06-23 | Kulm | Peter | Schulz | Juliane | Bobermin | Gottlieb Teschner; Jakob Hinz; Maria Bobermin geb. Hirschmann |  | births-1824-1843 film 1766535-2 p.245 |  |
 | Schulz | Louise | 1835-12-09 | Kulm | Peter | Schulz | Juliane | Bobermin | Gottlieb Teschner; Ferdinand Schulz; Justine Hinz | aka Schultz | births-1824-1843 film 1766535-2 p.252 |  |
 | Schulz | Anna Dorothea | 1838-01-07 | Kulm | Peter | Schulz | Juliane | Bobermin | Gottlieb Bobermin; Maria Bobermin; Rosine Lobe |  | births-1824-1843 film 1766535-2 p.261 |  |
-| Schulz | Karl | 1840-08-06 | Kulm | Peter | Schulz | Juliane | Bobermin | Ferdinand Schulz; Christian Bobermin; Wilhelmine Schulz |  | births-1824-1843 film 1766535-2 p.269 |  |
+| Schulz | Karl | 1840-08-06 | Kulm | Peter | Schulz | Juliane | Bobermin | Ferdinand Schulz; Christian Bobermin; Wilhelmine Schulz |  | births-1824-1843 film 1766535-2 p.269; births-184x vol 828-14/25, image 12, reg 26, Chbk p.63 | births-184x: mother given = Juliana |
 | Schulz | Rosina | 1842-11-22 | Kulm | Peter | Schulz | Juliane | Bobermin | Johann Eckert; Christian Lobermann; Christina Sauer | births-1824-1843: recorded as Bobermaenn | births-1824-1843 film 1766535-2 p.276; births-misc film 1766535-2 p.276 | births-misc: mother maiden = Lobermann / mother given = ? |
+| Schulz | August | 1845-08-16 | Kulm | Peter | Schulz | Friederika | Banoer |  |  | births-184x vol 828-14/44, image 10, reg 37, Chbk p.49 |  |
 | Schulz | Wilhelmine | 1828-06-24 | Kulm | Philipp | Schulz | Juliane | Bobermin | Adam Fanselau; Gottlieb Teschner; Gottlieb Schulz; Justine Schulz; Karoline Schulz |  | births-1824-1843 film 1766535-2 p.53; births-misc film 1766535 p.53 |  |
 | Schulz | Karoline | 1830-12-18 | Kulm | Philipp | Schulz | Juliane | Bobermin | Johann Witchen; Gottlieb Teschner; Anna Mueller |  | births-1824-1843 film 1766535-2 p.85; births-misc film 1766535 p.85 |  |
+| Schulz | Friedrich | 1859-11-14 | Kulm | Wilhelm | Schulz | Susanna | Henke |  |  | births-185x vol 828-14/98, image 29, reg 79, Chbk p.83 |  |
 | Schulz | Daniel | 1862-01-15 | Kulm | Wilhelm | Schulz | Susanna | Henke |  |  | births-186x vol 828-14/120, image 27, reg 5, Chbk p.326 |  |
 | Schulz | Simon | 1864-02-21 | Kulm | Wilhelm | Schulz | Susanna | Henke |  |  | births-186x vol 828-14/135, image 23, reg 15, Chbk p.371 |  |
 | Schulz | Wilhelmine | 1867-08-25 | Kulm | Wilhelm | Schulz | Susanna | Henke |  |  | births-186x vol 828-14/154, image 29;30, reg 55, Chbk p.383 |  |
@@ -2409,10 +3217,15 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Schwab | Daniel | 1884-10-02 | Kulm | Gottlob | Schwab | Louise | Birkholz |  |  | births-188x vol 828-14/261, image 43, reg 68, Chbk p.475 |  |
 | Schwarz | Gottfried | 1882-01-24 | Kulm | Johannes | Schwarz | Elisabeth | Engel |  |  | births-188x vol 828-14/251, image 38, reg 8, Chbk p.460 |  |
 | Schwarz | Johannes | 1883-12-07 | Kulm | Johannes | Schwarz | Elisabeth | Engel |  |  | births-188x vol 828-14/259, image 31, reg 64, Chbk p.482 |  |
+| Schweitz | Georg | 1855-06-24 | Kulm | Joseph | Schweitz | Maria | Schmitt |  |  | births-185x vol 828-14/84, image 31, reg 34, Chbk p.581 |  |
 | Selcho | Simon | 1881-07-07 | Kulm | Christian | Selcho | Louise | Radke |  |  | births-188x vol 828-14/243, image 28, reg 40, Chbk p.417 |  |
 | Selcho | Mathilde | 1882-07-14 | Kulm | Christian | Selcho | Louise | Radke |  |  | births-188x vol 828-14/251, image 42, reg 48, Chbk p.464 |  |
 | Selcho | Salome | 1884-07-06 | Kulm | Christian | Selcho | Louise | Radke |  |  | births-188x vol 828-14/261, image 41, reg 39, Chbk p.473 |  |
 | Selcho | Nathanael | 1884-09-14 | Kulm | Daniel | Selcho | Salome | Leischner |  |  | births-188x vol 828-14/261, image 42, reg 59, Chbk p.474 |  |
+| Selcho | Louise | 1851-09-14 | Kulm | Friedrich | Selcho | Rosina | Leischner |  |  | births-185x vol 828-14/63, image 5, reg 45, Chbk p.249 |  |
+| Selcho | Gottlieb | 1853-03-24 | Kulm | Friedrich | Selcho | Rosina | Leischner |  |  | births-185x vol 828-14/78, image 20, reg 9, Chbk p.261 |  |
+| Selcho | Louise | 1855-10-21 | Kulm | Friedrich | Selcho | Rosina | Leischner |  |  | births-185x vol 828-14/84, image 33, reg 54, Chbk p.583 |  |
+| Selcho | Daniel | 1858-12-01 | Kulm | Friedrich | Selcho | Rosina | Leischner |  |  | births-185x vol 828-14/98, image 24, reg 67, Chbk p.78 |  |
 | Selcho | Wilhelmine | 1861-12-12 | Kulm | Friedrich | Selcho | Rosine | Leischner |  |  | births-186x vol 828-14/120, image 27, reg 87, Chbk p.326 |  |
 | Selcho | Simon | 1869-12-08 | Kulm | Friedrich | Selcho | Rosine | Leischner |  |  | births-187x vol 828-14/170, image 20, reg 77, Chbk p.372 |  |
 | Selcho | Jakob | 1862-11-04 | Kulm | Gottlieb | Selcho | Wilhelmine | Mueller |  |  | births-186x vol 828-14/120, image 31, reg 63, Chbk p.330 |  |
@@ -2438,7 +3251,10 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Selcho | Gottlieb | 1833-10-11 | Kulm | Karl | Selcho | Maria | Puto | Christian Roloff; Gottfried Sperling; Friederike Putau |  | births-1824-1843 film 1766535-2 p.246 |  |
 | Selcho | Johann | 1836-01-28 | Kulm | Karl | Selcho | Maria | Puto | Heinrich Teige; Henriette Roloff; Johann Gross |  | births-1824-1843 film 1766535-2 p.253 |  |
 | Selcho | Julianna | 1838-05-05 | Kulm | Karl | Selcho | Maria | Pudo | Christian Lobe; Rosina Rast; Daniel Zeitner |  | births-1824-1843 film 1766535-2 p.262 |  |
-| Selcho | Gottlieb | 1841-01-10 | Kulm | Karl | Selcho | Maria | Pudo | Christian Roloff; Johann Gross; Wilhelmina Roloff |  | births-1824-1843 film 1766535-2 p.271 |  |
+| Selcho | Gottlieb | 1841-01-10 | Kulm | Karl | Selcho | Maria | Pudo | Christian Roloff; Johann Gross; Wilhelmina Roloff | births-184x: recorded as Schelloch & Butau | births-1824-1843 film 1766535-2 p.271; births-184x vol 828-14/30, image 12, reg 8, Chbk p.137 | births-184x: mother maiden = Budau |
+| Selcho | Johann | 1854-04-18 | Kulm | Karl | Selcho | Karoline | Schoelske |  |  | births-185x vol 828-14/79, image 37, reg 25, Chbk p.543 |  |
+| Selcho | Gottlieb | 1855-12-04 | Kulm | Karl | Selcho | Karoline | Schoelske |  |  | births-185x vol 828-14/87, image 37, reg 63, Chbk p.317 |  |
+| Selcho | Christian | 1858-02-27 | Kulm | Karl | Selcho | Karoline | Schoelske |  |  | births-185x vol 828-14/96, image 21, reg 18, Chbk p.303 |  |
 | Selcho | Jacob | 1860-08-28 | Kulm | Karl | Selcho | Karoline | Schelske |  | recorded as Schoelske | births-186x vol 828-14/107, image 24, reg 61, Chbk p.360 |  |
 | Selcho | Daniel | 1862-11-07 | Kulm | Karl | Selcho | Karolina | Schelske |  |  | births-186x vol 828-14/120, image 31, reg 65, Chbk p.330 |  |
 | Selcho | Gottfried | 1865-02-12 | Kulm | Karl | Selcho | Karolina | Schelske | Johann Selcho; Johann Raugust; Christine Jeske |  | births-misc film 1768035 p.384 |  |
@@ -2451,6 +3267,7 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Sept | Justine | 1881-01-29 | Kulm | Christoph | Sept | Karoline | Stahl |  |  | births-188x vol 828-14/243, image 26, reg 8, Chbk p.415 |  |
 | Sidon | Karoline | 1827-11-02 | Kulm | Karl | Sidon | Justine | Guetter | Anton Lobe; Johann Leischner; Rosine Hensel |  | births-1824-1843 film 1766535-2 p.43; births-misc film 1766535 p.43 | births-misc: mother maiden = Huetter |
 | Sidon | Luise | 1829-03-15 | Kulm | Karl | Sidon | Justine | Guetter | Michael Hildebrand; Johann Flato; Rosine Hensel | births-1824-1843: recorded as Gitter | births-1824-1843 film 1766535-2 p.64; births-misc film 1766535 p.64 | births-misc: mother maiden = Hitter |
+| Sperling | Daniel | 1852-08-23 | Kulm | Christian | Sperling | Rosina | Radach |  |  | births-185x vol 828-14/71, image 20, reg 44, Chbk p.258 |  |
 | Sperling | Gottfried | 1881-03-29 | Kulm | Daniel | Sperling | Maria | Rempfer |  | recorded as Roempfer | births-188x vol 828-14/243, image 27, reg 26, Chbk p.416 |  |
 | Sperling | Carolina | 1882-04-22 | Kulm | Daniel | Sperling | Anna Maria | Rempfer |  | recorded as Roempfer | births-188x vol 828-14/251, image 40, reg 32, Chbk p.462 |  |
 | Sperling | Johann | 1883-10-03 | Kulm | Daniel | Sperling | Maria | Rempfer |  |  | births-188x vol 828-14/259, image 31, reg 53, Chbk p.482 |  |
@@ -2461,6 +3278,13 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Sperling | Beata | 1837-08-11 | Kulm | Gottlieb | Sperling | Rosine | Radke | Carl Mueller; Rosine Mueller; Maria Gross |  | births-1824-1843 film 1766535-2 p.258 |  |
 | Sperling | Martin | 1839-11-15 | Kulm | Gottlieb | Sperling | Rosine | Radke | Gottlieb Leischner; Susanne Brunsch?; Carolina Radke |  | births-1824-1843 film 1766535-2 p.267 |  |
 | Sperling | Johann | 1841-12-05 | Kulm | Gottlieb | Sperling | Rosine | Radke | Gottfried Leischner; Johann Sperling; Susanna Schulz |  | births-1824-1843 film 1766535-2 p.273 |  |
+| Sperling | Gottlieb | 1846-01-23 | Kulm | Gottlieb | Sperling | Rosina | Radke |  |  | births-184x vol 828-14/48, image 10, reg 5, Chbk p.26 |  |
+| Sperling | Wilhelmina | 1848-08-20 | Kulm | Gottlieb | Sperling | Rosina | Radke |  |  | births-184x vol 828-14/54, image 21, reg 27, Chbk p.230 |  |
+| Sperling | Juliana | 1851-02-03 | Kulm | Gottlieb | Sperling | Rosina | Radke |  |  | births-185x vol 828-14/63, image 2, reg 8, Chbk p.246 |  |
+| Sperling | Carl | 1852-12-08 | Kulm | Gottlieb | Sperling | Rosina | Radke |  |  | births-185x vol 828-14/78, image 19, reg 68, Chbk p.260 |  |
+| Sperling | Gottfried | 1856-06-28 | Kulm | Gottlieb | Sperling | Louise | Damaschke |  |  | births-185x vol 828-14/87, image 39, reg 38, Chbk p.319 |  |
+| Sperling | Daniel | 1858-03-16 | Kulm | Gottlieb | Sperling | Louise | Damaschke |  |  | births-185x vol 828-14/96, image 22, reg 24, Chbk p.304 |  |
+| Sperling | Louise | 1859-09-01 | Kulm | Gottlieb | Sperling | Louise | Damaschke |  |  | births-185x vol 828-14/98, image 29, reg 64, Chbk p.83 |  |
 | Sperling | Caroline | 1861-04-08 | Kulm | Gottlieb | Sperling | Louise | Damaschke |  |  | births-186x vol 828-14/118, image 35, reg 25, Chbk p.36 |  |
 | Sperling | Marie | 1874-11-18 | Kulm | Gottlieb | Sperling | Christine | Jasmann |  |  | births-187x vol 828-14/199, image 27, reg 75, Chbk p.264 |  |
 | Sperling | Marie | 1875-01-21 | Kulm | Johann | Sperling | Louise | Tiede |  |  | births-187x vol 828-14/202 pt. 1, image 22, reg 3, Chbk p.304 |  |
@@ -2483,8 +3307,10 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Stelter | Wilhelmine | 1831-02-13 | Kulm | Christian | Stelter | Anna Rosina | Struempske | Martin Boettiger; Martin Gross; Elisabeth Henke |  | births-1824-1843 film 1766535-2 p.91; births-misc film 1766535 p.91 |  |
 | Stelter | Karl | 1834-04-18 | Kulm | Christian | Stelter | Rosine | Struemske | Karl Isaak; August Vogel; Dorothea Flegel |  | births-1824-1843 film 1766535-2 p.247 |  |
 | Stelter | Michael | 1837-08-01 | Kulm | Christian | Stelter | Anna Rosine | Struempske | Michael Flegel; August Vogel; Justine Raugust |  | births-1824-1843 film 1766535-2 p.258 |  |
-| Stelter | August | 1840-04-06 | Kulm | Christian | Stelter | Rosine | Strimske | Michael Flegel; August Vogel; Elisabetha Flegel |  | births-1824-1843 film 1766535-2 p.268 |  |
+| Stelter | August | 1840-04-06 | Kulm | Christian | Stelter | Rosine | Strimske | Michael Flegel; August Vogel; Elisabetha Flegel | births-184x: recorded as Steinske | births-1824-1843 film 1766535-2 p.268; births-184x vol 828-14/25, image 11, reg 16, Chbk p.62 | births-184x: mother given = Rosina |
 | Stelter | Johann | 1842-04-23 | Kulm | Christian | Stelter | Rosina | Strimske | Gottlieb Vogel; Gottfried Isaak; Elisabetha Vogel |  | births-1824-1843 film 1766535-2 p.274; births-misc film 1766535-2 p.274 |  |
+| Stelter | Anna Rosina | 1845-01-06 | Kulm | Christian | Stelter | Anna Rosina | Strimske |  | recorded as Striemske | births-184x vol 828-14/44, image 9, reg 9, Chbk p.48 |  |
+| Stelter | Martin | 1848-04-20 | Kulm | Christian | Stelter | Rosina | Strimske |  |  | births-184x vol 828-14/54, image 20, reg 13, Chbk p.229 |  |
 | Stelter | Sophia | 1860-11-09 | Kulm | Christian | Stelter | Beata | Marks |  |  | births-186x vol 828-14/107, image 25, reg 80, Chbk p.361 |  |
 | Stelter | Michael | 1862-09-28 | Kulm | Friedrich | Stelter | Justine | Zarbock |  |  | births-186x vol 828-14/120, image 31, reg 56, Chbk p.330 |  |
 | Stelter | Christine | 1864-07-14 | Kulm | Friedrich | Stelter | Justine | Zarbock |  |  | births-186x vol 828-14/135, image 25, reg 39, Chbk p.373 |  |
@@ -2493,15 +3319,22 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Stelter | Magdalene | 1874-09-29 | Kulm | Friedrich | Stelter | Justine | Zarbock |  |  | births-187x vol 828-14/199, image 26, reg 59, Chbk p.263 |  |
 | Stelter | David | 1876-08-25 | Kulm | Friedrich | Stelter | Justine | Zarbock |  |  | births-187x vol 828-14/213, image 28, reg 51, Chbk p.302 |  |
 | Stelter | Wilhelm | 1882-10-02 | Kulm | Friedrich | Stelter | Friederika | Lobe |  |  | births-188x vol 828-14/251, image 43, reg 68, Chbk p.465 |  |
+| Stelter | Justina | 1850-08-26 | Kulm | Gottfried | Stelter | Justina | Marks |  |  | births-185x vol 828-14/59, image 16, reg 31, Chbk p.230 |  |
+| Stelter | Daniel | 1852-12-11 | Kulm | Gottfried | Stelter | Justina | Marks |  |  | births-185x vol 828-14/78, image 19, reg 70, Chbk p.260 |  |
+| Stelter | Gottlieb | 1855-03-04 | Kulm | Gottfried | Stelter | Justina | Marks |  |  | births-185x vol 828-14/84, image 29, reg 14, Chbk p.579 |  |
+| Stelter | Louise | 1857-03-17 | Kulm | Gottfried | Stelter | Justina | Lobe |  |  | births-185x vol 828-14/92, image 37, reg 24, Chbk p.392 |  |
 | Stelter | Justine | 1860-07-24 | Kulm | Gottfried | Stelter | Justine | Lobe |  |  | births-186x vol 828-14/107, image 23, reg 49, Chbk p.359 |  |
 | Stelter | Gottfried | 1863-03-04 | Kulm | Gottfried | Stelter | Justine | Lobe |  |  | births-186x vol 828-14/131, image 28, reg 17, Chbk p.354 |  |
+| Stelter | Christina | 1859-08-05 | Kulm | Gottlieb | Stelter | Wilhelmina | Hinz |  |  | births-185x vol 828-14/98, image 28, reg 59, Chbk p.82 |  |
 | Stelter | Johann | 1828-03-15 | Kulm | Johann | Stelter | Karoline | Hund | Christian Schuetz and wife Karolina; Anna Sophia Fanselau |  | births-1824-1843 film 1766535-2 p.53; births-misc film 1766535 p.53 |  |
 | Stelter | Anna Rosine | 1829-09-22 | Kulm | Johann | Stelter | Karoline | Hund | Gottlieb Teschner; Georg Marks; Juliane Schulz |  | births-1824-1843 film 1766535-2 p.64; births-misc film 1766535 p.64 |  |
 | Stelter | Wilhelmine | 1831-07-16 | Kulm | Johann | Stelter | Karoline | Hund | Gottlieb Teschner; Peter Schulz; Justine Bom |  | births-1824-1843 film 1766535-2 p.92; births-misc film 1766535 p.92 |  |
 | Stelter | Gottlieb | 1833-02-26 | Kulm | Johann | Stelter | Karoline | Hundt | Gottfried Teschner; Georg Marks; Justine Bomm |  | births-1824-1843 film 1766535-2 p.245 |  |
 | Stelter | Justine | 1834-12-29 | Kulm | Johann | Stelter | Karoline | Hund | Johann Dieno; Gottlieb Teschner; Rosine Stelter |  | births-1824-1843 film 1766535-2 p.249 |  |
 | Stelter | Friedrich | 1838-02-10 | Kulm | Johann | Stelter | Karoline | Hund | Gottlieb Teschner; Peter Schulz; Anna Rosine Stelter |  | births-1824-1843 film 1766535-2 p.261 |  |
-| Stelter | Martin | 1841-09-14 | Kulm | Johann | Stelter | Karoline | Hund | Christian Stelter; Peter Schulz; Friederike Schulz |  | births-1824-1843 film 1766535-2 p.272 |  |
+| Stelter | Martin | 1841-09-14 | Kulm | Johann | Stelter | Karoline | Hund | Christian Stelter; Peter Schulz; Friederike Schulz |  | births-1824-1843 film 1766535-2 p.272; births-184x vol 828-14/30, image 13, reg 42, Chbk p.138 | births-184x: mother given = Karolina |
+| Stelter | Carolina | 1847-05-20 | Kulm | Johann | Stelter | Karolina | Hund |  |  | births-184x vol 828-14/50, image 9, reg 16, Chbk p.195 |  |
+| Stelter | Wilhelm | 1852-01-26 | Kulm | Johann | Stelter | Carolina | Hund |  | recorded as Hundt | births-185x vol 828-14/71, image 18, reg 5, Chbk p.256 |  |
 | Stelter | Daniel | 1864-09-19 | Kulm | Johann | Stelter | Karoline | Tiede |  |  | births-186x vol 828-14/135, image 26, reg 51, Chbk p.374 |  |
 | Stelter | Louise | 1867-08-19 | Kulm | Johann | Stelter | Karoline | Tiede |  |  | births-186x vol 828-14/154, image 29;30, reg 51, Chbk p.383 |  |
 | Stelter | Johann | 1869-11-20 | Kulm | Johann | Stelter | Karoline | Tiede |  |  | births-186x vol 828-14/169, image 27, reg 68, Chbk p.361 |  |
@@ -2518,15 +3351,22 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Steltzer | Magdalene | 1874-12-14 | Kulm | August | Steltzer | Julianne | Hoffmann |  |  | births-187x vol 828-14/202 pt. 1, image 22, reg 86, Chbk p.304 |  |
 | Steltzer | Marie | 1878-12-08 | Kulm | Gottfried | Steltzer | Christine | Isaak |  |  | births-187x vol 828-14/231, image 28, reg 78, Chbk p.437 |  |
 | Stelzer | Johann | 1829-08-30 | Kulm | Gottfried | Stelzer | Karoline | Quasnik | Gottfried Quasnik; Gottfried Rauhut; Rosine Kraft |  | births-1824-1843 film 1766535-2 p.64; births-misc film 1766535 p.64 |  |
+| Stern | August | 1858-07-18 | Kulm | Andreas | Stern | Justina | Boettcher |  |  | births-185x vol 828-14/96, image 23, reg 43, Chbk p.305 |  |
 | Stern | Louise | 1860-08-29 | Kulm | Andreas | Stern | Justine | Boettcher |  |  | births-186x vol 828-14/107, image 24, reg 62, Chbk p.360 |  |
 | Stern | Johann | 1862-03-29 | Kulm | Andreas | Stern | Justine | Boettcher |  |  | births-186x vol 828-14/120, image 28, reg 20, Chbk p.327 |  |
 | Stern | Daniel | 1864-07-18 | Kulm | Andreas | Stern | Justine | Boettcher |  |  | births-186x vol 828-14/135, image 25, reg 40, Chbk p.373 |  |
 | Stern | Caroline | 1867-12-08 | Kulm | Andreas | Stern | Justine | Boettcher |  |  | births-186x vol 828-14/155, image 24, reg 85, Chbk p.333 |  |
 | Stern | Gottfried | 1869-05-10 | Kulm | Andreas | Stern | Justine | Boettcher |  |  | births-186x vol 828-14/169, image 24, reg 20, Chbk p.358 |  |
+| Stern | Daniel | 1851-05-22 | Kulm | Christian | Stern | Susanna | Moewes |  | recorded as Mewes | births-185x vol 828-14/63, image 4, reg 28, Chbk p.248 |  |
+| Stern | Gottfried | 1853-04-14 | Kulm | Christian | Stern | Susanna | Moewes |  |  | births-185x vol 828-14/78, image 20, reg 13, Chbk p.261 |  |
+| Stern | Louise | 1854-08-02 | Kulm | Christian | Stern | Susanna | Moewes |  |  | births-185x vol 828-14/79, image 38, reg 46, Chbk p.544 |  |
+| Stern | Karolina | 1856-06-11 | Kulm | Christian | Stern | Susanna | Moewes |  |  | births-185x vol 828-14/87, image 39, reg 34, Chbk p.319 |  |
+| Stern | August | 1858-01-04 | Kulm | Christian | Stern | Susanna | Moewes |  |  | births-185x vol 828-14/96, image 20, reg 1, Chbk p.302 |  |
+| Stern | Wilhelmina | 1859-03-25 | Kulm | Christian | Stern | Susanna | Moewes |  |  | births-185x vol 828-14/98, image 27, reg 32, Chbk p.81 |  |
 | Stern | Johann | 1860-04-14 | Kulm | Christian | Stern | Susanna | Moewes |  |  | births-186x vol 828-14/107, image 22, reg 33, Chbk p.358 |  |
 | Stern | Samuel | 1861-04-24 | Kulm | Christian | Stern | Susanna | Moewes |  |  | births-186x vol 828-14/118, image 35, reg 28, Chbk p.36 |  |
 | Stern | Lidia | 1862-12-31 | Kulm | Christian | Stern | Susanna | Moewes |  |  | births-186x vol 828-14/131, image 27, reg 77, Chbk p.353 |  |
-| Stern | Johann | 1840-09-21 | Kulm | Gottlieb | Stern | Amalia | Wegner | Johann Flato; Andreas Wegner; Louise Flato |  | births-1824-1843 film 1766535-2 p.270 |  |
+| Stern | Johann | 1840-09-21 | Kulm | Gottlieb | Stern | Amalia | Wegner | Johann Flato; Andreas Wegner; Louise Flato |  | births-1824-1843 film 1766535-2 p.270; births-184x vol 828-14/25, image 12, reg 34, Chbk p.63 | births-184x: mother maiden = Wagner |
 | Stern | Christine | 1842-02-21 | Kulm | Gottlieb | Stern | Carolina | Waegner | Andreas Waegner; Christian ?; Louise Plato |  | births-1824-1843 film 1766535-2 p.274; births-misc film 1766535-2 p.274 |  |
 | Stern | Christian Friedrich | 1828-02-18 | Kulm | Lucas | Stern | Christine | Jesky | Friedrich Mueller; Karl Selcho; Dorothea Jesky geb. Heck |  | births-1824-1843 film 1766535-2 p.53; births-misc film 1766535 p.53 |  |
 | Stern | Anna Christine | 1826-06-04 | Kulm | Lukas | Stern | Anna Christine | Jeske | Georg Jeske; Johann Haase; Christiane Mueller |  | births-1824-1843 film 1766535-2 p.31; births-misc film 1766535 p.31 |  |
@@ -2535,10 +3375,18 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Stern | Andreas | 1835-02-07 | Kulm | Lukas | Stern | Christine | Jeske | Johann Gross; Johann Radach; Rosine Gross |  | births-1824-1843 film 1766535-2 p.249 |  |
 | Steuck | Carl | 1842-06-06 | Kulm | Martin | Steuck | Friederika | Bannoer | Michael Raugust; Johann Gross; ? Graumann |  | births-1824-1843 film 1766535-2 p.275; births-misc film 1766535-2 p.275 | births-misc: sponsors = ? Raugust; Johann Gross; ? Graumann |
 | Steuk | Louise | 1839-02-12 | Kulm | Martin | Steuk | Friederike | Banoer | Ludwig Steuk; Wilhelmine Dieno; Karoline Gross |  | births-1824-1843 film 1766535-2 p.264 |  |
-| Steuk | Gottfried | 1841-02-02 | Kulm | Martin | Steuk | Friederike | Bannoer | Gottlieb Graumann; Michael Raugust; Rosina Gross |  | births-1824-1843 film 1766535-2 p.271 |  |
+| Steuk | Gottfried | 1841-02-02 | Kulm | Martin | Steuk | Friederike | Bannoer | Gottlieb Graumann; Michael Raugust; Rosina Gross | births-184x: recorded as Steig & Banner | births-1824-1843 film 1766535-2 p.271; births-184x vol 828-14/30, image 12, reg 13, Chbk p.137 | births-184x: mother maiden = Banoer |
+| Steuk | son | 1845-08-19 | Kulm | Martin | Steuk | Friederika | Banoer |  | stillborn; recorded as Steug | births-184x vol 828-14/44, image 10, reg 38, Chbk p.49 |  |
 | Stickel | Dorothea | 1879-06-07 | Kulm | Friedrich | Stickel | Susanna | Bohnet |  |  | births-187x vol 828-14/231, image 30, reg 25, Chbk p.439 |  |
 | Stickel | Lydie | 1884-10-16 | Kulm | Friedrich | Stickel | Susanna | Bohnet |  |  | births-188x vol 828-14/261, image 43, reg 73, Chbk p.475 |  |
-| Straub | Louise | 1849-12-26 | Kulm | Christian | Straub | Dorothea | Bross | Johann Fried; Elisabeth Mueller; Justina Kison |  | births-misc film 1766537-5 p.113 |  |
+| Straub | Johann | 1848-02-09 | Kulm | Christian | Straub | Dorothea | Bross |  |  | births-184x vol 828-14/54, image 19, reg 5, Chbk p.228 |  |
+| Straub | Louise | 1849-12-26 | Kulm | Christian | Straub | Dorothea | Bross | Johann Fried; Elisabeth Mueller; Justina Kison |  | births-misc film 1766537-5 p.113; births-185x vol 828-14/59, image 15, reg 64, Chbk p.229 |  |
+| Straub | Samuel | 1854-04-03 | Kulm | Christian | Straub | Dorothea | Bross |  |  | births-185x vol 828-14/79, image 37, reg 21, Chbk p.543 |  |
+| Straub | Jacob | 1856-03-21 | Kulm | Christian | Straub | Dorothea | Bross |  |  | births-185x vol 828-14/87, image 38, reg 22, Chbk p.318 |  |
+| Straub | Maria | 1858-01-18 | Kulm | Christian | Straub | Dorothea | Bross |  |  | births-185x vol 828-14/96, image 20, reg 4b, Chbk p.302 |  |
+| Straub | Louise | 1856-02-03 | Kulm | Jacob | Straub | Justina | Mueller |  |  | births-185x vol 828-14/87, image 38, reg 10, Chbk p.318 |  |
+| Straub | Magdalena | 1857-06-23 | Kulm | Jacob | Straub | Justina | Mueller |  |  | births-185x vol 828-14/92, image 38, reg 39b, Chbk p.393 |  |
+| Straub | Daniel | 1859-06-01 | Kulm | Jacob | Straub | Justina | Mueller |  |  | births-185x vol 828-14/98, image 28, reg 48b, Chbk p.82 |  |
 | Straub | Johann | 1861-02-08 | Kulm | Jakob | Straub | Justine | Mueller |  |  | births-186x vol 828-14/118, image 34, reg 7, Chbk p.35 |  |
 | Straub | Wilhelmine | 1863-06-13 | Kulm | Jakob | Straub | Justine | Mueller |  |  | births-186x vol 828-14/131, image 29, reg 33, Chbk p.355 |  |
 | Straub | Christian | 1870-06-29 | Kulm | Jakob | Straub | Justine | Mueller |  |  | births-187x vol 828-14/170, image 23, reg 37, Chbk p.375 |  |
@@ -2553,8 +3401,10 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Teschner | Christian | 1833-06-29 | Kulm | Gottlieb | Teschner | Maria | Marks | Andreas Wittchen; Peter Schulz; Justine Bomm |  | births-1824-1843 film 1766535-2 p.246 |  |
 | Teschner | Justine | 1835-09-23 | Kulm | Gottlieb | Teschner | Anna Maria | Marx | Peter Schulz; Johann Dieno; Anna Dorothea Ring |  | births-1824-1843 film 1766535-2 p.252 |  |
 | Teschner | Ludwig | 1838-02-02 | Kulm | Gottlieb | Teschner | Anna Maria | Baier | Johann Wittchen; Peter Schulz; Anna Dorothea Ring |  | births-1824-1843 film 1766535-2 p.261 |  |
-| Teschner | Gottlieb | 1840-10-20 | Kulm | Gottlieb | Teschner | Anna | Beier | Johann Wittchen; Peter Schulz; Anna Stelter |  | births-1824-1843 film 1766535-2 p.270 |  |
+| Teschner | Gottlieb | 1840-10-20 | Kulm | Gottlieb | Teschner | Anna | Beier | Johann Wittchen; Peter Schulz; Anna Stelter | births-184x: aka Beier | births-1824-1843 film 1766535-2 p.270; births-184x vol 828-14/25, image 13, reg 37, Chbk p.64 | births-184x: mother maiden = Baier |
 | Teschner | Johann | 1844-04-30 | Kulm | Gottlieb | Teschner | Anna Maria | Beuerle | Wilhelm Fredrich; Johann Friedrich Wittchen; Juliana Schulz |  | births-misc film 1766537-5 p.95 |  |
+| Teschner | Carolina | 1847-01-20 | Kulm | Gottlieb | Teschner | Maria | Beierle |  |  | births-184x vol 828-14/50, image 8, reg 2, Chbk p.194 |  |
+| Teschner | Gottfried | 1850-08-14 | Kulm | Gottlieb | Teschner | Maria | Beierle |  |  | births-185x vol 828-14/59, image 16, reg 30, Chbk p.230 |  |
 | Teschner | Oskar | 1881-03-17 | Kulm | Gottlieb | Teschner | Emilie | Wiegner |  |  | births-188x vol 828-14/243, image 27, reg 21, Chbk p.416 |  |
 | Teschner | Johann | 1868-08-25 | Kulm | Johann | Teschner | Wilhelmine | Hinz |  |  | births-186x vol 828-14/155, image 27, reg 37, Chbk p.336 |  |
 | Teschner | Marie | 1870-09-21 | Kulm | Johann | Teschner | Wilhelmine | Hinz |  |  | births-187x vol 828-14/170, image 24, reg 55, Chbk p.376 |  |
@@ -2568,10 +3418,15 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Teschner | Marie | 1878-12-25 | Kulm | Ludwig | Teschner | Rosine | Stelter |  | twin | births-187x vol 828-14/231, image 28, reg 84, Chbk p.437 |  |
 | Teschner | Emilie | 1878-12-25 | Kulm | Ludwig | Teschner | Rosine | Stelter |  | twin | births-187x vol 828-14/231, image 28, reg 85, Chbk p.437 |  |
 | Teschner | Gustav | 1881-03-28 | Kulm | Ludwig | Teschner | Rosine | Stelter |  |  | births-188x vol 828-14/243, image 27, reg 24, Chbk p.416 |  |
+| Thumm | Johann | 1851-03-25 | Kulm | Johann | Thumm | Louise | Krause |  | recorded as Thom | births-185x vol 828-14/63, image 3, reg 17, Chbk p.247 |  |
+| Thumm | Daniel | 1854-11-10 | Kulm | Johann | Thumm | Louise | Krause |  | recorded as Thum | births-185x vol 828-14/79, image 39, reg 64, Chbk p.545 |  |
+| Thumm | Wilhelmina | 1859-07-01 | Kulm | Johann | Thumm | Louise | Krause |  |  | births-185x vol 828-14/98, image 28, reg 54, Chbk p.82 |  |
 | Thun | Johannes | 1826-08-20 | Kulm | Johann | Thun | Eva | Kromer | Ferdinand Roloff; Adam Fanselau?; Justine Schulz |  | births-1824-1843 film 1766535-2 p.31; births-misc film 1766535 p.31 |  |
 | Tiede | Christine | 1829-12-15 | Kulm | Carl | Tiede | Anna Rosina | Schielberger | Martin Tiede; Friedrich Mueller; Justine Bomm |  | births-1824-1843 film 1766535-2 p.65; births-misc film 1766535 p.65 |  |
 | Tiede | Justine | 1831-08-19 | Kulm | Carl | Tiede | Anna Rosine | Schilberg | Johann Schultz; Gottfried Remin; Karoline Tiede |  | births-1824-1843 film 1766535-2 p.92; births-misc film 1766535 p.92 |  |
 | Tiede | Gottlieb | 1832-10-09 | Kulm | Carl | Tiede | Anna Rosine | Schilberg | Gottlieb Tiede; Samuel Doering; Catharina Tiede |  | births-1824-1843 film 1766535-2 p.102; births-misc film 1766535 p.102 |  |
+| Tiede | Louise | 1852-06-03 | Kulm | Carl | Tiede | Carolina | Schulz |  |  | births-185x vol 828-14/71, image 19, reg 25, Chbk p.257 |  |
+| Tiede | Christian | 1854-10-03 | Kulm | Carl | Tiede | Carolina | Schulz |  |  | births-185x vol 828-14/79, image 39, reg 57, Chbk p.545 |  |
 | Tiede | Wilhelmine | 1824-04-01 | Kulm | Gottlieb | Tiede | Caroline | Radach | Johann Marks; Karl Tiede; Susanne Schimke |  | births-1824-1843 film 1766535-2 p.7; births-misc film 1766535 p.7 |  |
 | Tiede | Anna Rosine | 1826-05-18 | Kulm | Gottlieb | Tiede | Karoline | Radach | Michael Schimke; Gottlieb Lobe; Anna Sophie Fanselau |  | births-1824-1843 film 1766535-2 p.31; births-misc film 1766535 p.31 |  |
 | Tiede | Caroline | 1828-06-02 | Kulm | Gottlieb | Tiede | Karoline | Radach | Michael Schimpke; Friederike Birkholz; Anna Sophie Fanselau |  | births-1824-1843 film 1766535-2 p.53; births-misc film 1766535 p.53 |  |
@@ -2580,7 +3435,13 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Tiede | Louise | 1837-01-15 | Kulm | Gottlieb | Tiede | Karoline | Radach | Karl Tiede; Martin Tiede; Friederike Winter |  | births-1824-1843 film 1766535-2 p.257 |  |
 | Tiede | Christian | 1839-09-12 | Kulm | Gottlieb | Tiede | Karoline | Radach | Martin Tiede; Samuel Strimske; Susanna Schimke |  | births-1824-1843 film 1766535-2 p.266 |  |
 | Tiede | Justina | 1842-08-03 | Kulm | Gottlieb | Tiede | Carolina | Radach | Friedrich Schimke; Gottlieb?; Friederika Winter |  | births-1824-1843 film 1766535-2 p.275; births-misc film 1766535-2 p.275 |  |
-| Tiede | Johann | 1849-12-14 | Kulm | Gottlieb | Tiede | Karolina | Radach | Johann Winter; Susanna Schimke; Karolina Birkholz |  | births-misc film 1766537-5 p.113 |  |
+| Tiede | Daniel | 1845-01-03 | Kulm | Gottlieb | Tiede | Karolina | Radach |  |  | births-184x vol 828-14/44, image 9, reg 5, Chbk p.48 |  |
+| Tiede | Friederika | 1846-09-05 | Kulm | Gottlieb | Tiede | Karolina | Radach |  |  | births-184x vol 828-14/48, image 12, reg 36, Chbk p.28 |  |
+| Tiede | Johann | 1849-12-14 | Kulm | Gottlieb | Tiede | Karolina | Radach | Johann Winter; Susanna Schimke; Karolina Birkholz |  | births-misc film 1766537-5 p.113; births-185x vol 828-14/59, image 15, reg 62, Chbk p.229 | births-185x: mother given = Carolina |
+| Tiede | Martin | 1851-04-20 | Kulm | Gottlieb | Tiede | Carolina | Radach |  |  | births-185x vol 828-14/63, image 3, reg 23, Chbk p.247 |  |
+| Tiede | Wilhelmina | 1853-11-09 | Kulm | Gottlieb | Tiede | Rosina | Winter |  |  | births-185x vol 828-14/78, image 23, reg 53, Chbk p.263 |  |
+| Tiede | Wilhelm | 1856-07-29 | Kulm | Gottlieb | Tiede | Rosina | Winter |  |  | births-185x vol 828-14/87, image 40, reg 43, Chbk p.320 |  |
+| Tiede | Johann | 1859-05-11 | Kulm | Gottlieb | Tiede | Rosina | Winter |  |  | births-185x vol 828-14/98, image 27, reg 46, Chbk p.81 |  |
 | Tiede | Simeon | 1861-08-28 | Kulm | Gottlieb | Tiede | Euphrosine | Winter |  |  | births-186x vol 828-14/118, image 37, reg 54, Chbk p.38 |  |
 | Tiede | Daniel | 1863-12-20 | Kulm | Gottlieb | Tiede | Rosine | Winter |  |  | births-186x vol 828-14/135, image 22, reg 77, Chbk p.370 |  |
 | Tiede | David | 1868-04-25 | Kulm | Gottlieb | Tiede | Rosine | Winter |  |  | births-186x vol 828-14/155, image 26, reg 20, Chbk p.335 |  |
@@ -2591,10 +3452,19 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Tiede | Wilhelmine | 1825-05-30 | Kulm | Karl | Tiede | Anna Rosine | Schiltberg | Friedrich Mueller; Martin Minter; Katharine Tiede |  | births-1824-1843 film 1766535-2 p.20; births-misc film 1766535 p.20 |  |
 | Tiede | Friederike | 1827-02-10 | Kulm | Karl | Tiede | Rosine | Schillberg | Michael Schimke; Eva Hecke; Anna Sophie Fanselau |  | births-1824-1843 film 1766535-2 p.42; births-misc film 1766535 p.42 |  |
 | Tiede | Wilhelm | 1835-06-28 | Kulm | Karl | Tiede | Rosine | Schilberg | Gottlieb Tiede; Friedrich Mueller; Christine Schulz |  | births-1824-1843 film 1766535-2 p.251 |  |
-| Tiede | Daniel | 1844-12-04 | Kulm | Karl | Tiede | Karolina | Schulz | Wilhelm Schulz; Johann Hintz; Louisa Winter |  | births-misc film 1766537-5 p.97 |  |
-| Tiede | Justine | 1849-12-12 | Kulm | Karl | Tiede | Karolina | Schulz | August Winter; Ludwig Tiede; Rosina Hintz |  | births-misc film 1766537-5 p.113 |  |
+| Tiede | Daniel | 1844-12-04 | Kulm | Karl | Tiede | Karolina | Schulz | Wilhelm Schulz; Johann Hintz; Louisa Winter |  | births-misc film 1766537-5 p.97; births-184x vol 828-14/44, image 9, reg 2, Chbk p.48 |  |
+| Tiede | Wilhelmina | 1847-10-29 | Kulm | Karl | Tiede | Karolina | Schulz |  |  | births-184x vol 828-14/50, image 10, reg 39, Chbk p.196 |  |
+| Tiede | Justine | 1849-12-12 | Kulm | Karl | Tiede | Karolina | Schulz | August Winter; Ludwig Tiede; Rosina Hintz |  | births-misc film 1766537-5 p.113; births-185x vol 828-14/59, image 15, reg 61, Chbk p.229 | births-185x: given name = Justina / father = Carl / mother given = Carolina |
+| Tiede | Johann | 1857-01-13 | Kulm | Karl | Tiede | Karolina | Schulz |  |  | births-185x vol 828-14/92, image 36, reg 2, Chbk p.391 |  |
+| Tiede | Martin | 1859-06-13 | Kulm | Karl | Tiede | Karolina | Schulz |  |  | births-185x vol 828-14/98, image 28, reg 52, Chbk p.82 |  |
 | Tiede | Magdalena | 1862-12-17 | Kulm | Karl | Tiede | Karolina | Schulz |  |  | births-186x vol 828-14/131, image 27, reg 74, Chbk p.353 |  |
 | Tiede | Alwine | 1864-06-02 | Kulm | Karl | Tiede | Karolina | Schulz |  |  | births-186x vol 828-14/135, image 25, reg 34, Chbk p.373 |  |
+| Tiede | Louise | 1852-07-17 | Kulm | Ludwig | Tiede | Wilhelmina | Schulz |  |  | births-185x vol 828-14/71, image 19, reg 36, Chbk p.257 |  |
+| Tiede | Daniel | 1853-05-16 | Kulm | Ludwig | Tiede | Louise | Strimske |  |  | births-185x vol 828-14/78, image 20, reg 17, Chbk p.261 |  |
+| Tiede | Regina | 1853-09-07 | Kulm | Ludwig | Tiede | Wilhelmina | Schulz |  |  | births-185x vol 828-14/78, images 21–22, reg 34, Chbk p.262 |  |
+| Tiede | Justina | 1854-12-20 | Kulm | Ludwig | Tiede | Louise | Strimske |  |  | births-185x vol 828-14/84, images 26–27, reg 73, Chbk p.577 |  |
+| Tiede | Gottlieb | 1856-09-07 | Kulm | Ludwig | Tiede | Louise | Strimske |  |  | births-185x vol 828-14/87, image 40, reg 51, Chbk p.320 |  |
+| Tiede | Ludwig | 1858-12-05 | Kulm | Ludwig | Tiede | Louise | Strimske |  |  | births-185x vol 828-14/98, image 24, reg 70, Chbk p.78 |  |
 | Tiede | Wilhelm | 1861-04-25 | Kulm | Ludwig | Tiede | Louise | Strimske |  |  | births-186x vol 828-14/118, image 35, reg 29, Chbk p.36 |  |
 | Tiede | Johann | 1882-09-27 | Kulm | Ludwig | Tiede | Wilhelmine | Radke |  |  | births-188x vol 828-14/251, image 43, reg 67, Chbk p.465 |  |
 | Tiede | Daniel | 1884-10-14 | Kulm | Ludwig | Tiede | Wilhelmine | Radke |  |  | births-188x vol 828-14/261, image 43, reg 71, Chbk p.475 |  |
@@ -2607,23 +3477,42 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Tiede | Mathilde | 1882-05-28 | Kulm | Martin | Tiede | Katharina | Goehner |  |  | births-188x vol 828-14/251, image 41, reg 38, Chbk p.463 |  |
 | Tiede | Louise | 1884-11-05 | Kulm | Martin | Tiede | Katharina | Goehner |  |  | births-188x vol 828-14/261, image 44, reg 79, Chbk p.476 |  |
 | Tiede | Emilie | 1885-10-08 | Kulm | Martin | Tiede | Katharina | Goehner |  |  | births-188x vol 828-14/274, image 31, reg 50, Chbk p.497 |  |
-| Tiede | Justine | 1849-12-05 | Kulm | Wilhelm | Tiede | Wilhelmina | Lobe | August Winter; Johann Raugust; Karolina Lobe |  | births-misc film 1766537-5 p.113 |  |
+| Tiede | Karolina | 1847-11-26 | Kulm | Wilhelm | Tiede | Wilhelmina | Lobe |  |  | births-184x vol 828-14/54, image 19, reg 42, Chbk p.228 |  |
+| Tiede | Justine | 1849-12-05 | Kulm | Wilhelm | Tiede | Wilhelmina | Lobe | August Winter; Johann Raugust; Karolina Lobe |  | births-misc film 1766537-5 p.113; births-185x vol 828-14/59, image 15, reg 56, Chbk p.229 | births-185x: given name = Justina |
+| Tiede | Wilhelmina | 1850-12-31 | Kulm | Wilhelm | Tiede | Wilhelmina | Lobe |  |  | births-185x vol 828-14/63, image 2, reg 55, Chbk p.246 |  |
+| Tiede | Christian | 1854-01-01 | Kulm | Wilhelm | Tiede | Wilhelmina | Lobe |  |  | births-185x vol 828-14/79, image 36, reg 4, Chbk p.542 |  |
+| Tiede | Louise | 1856-11-18 | Kulm | Wilhelm | Tiede | Wilhelmina | Lobe |  |  | births-185x vol 828-14/87, image 41, reg 65, Chbk p.321 |  |
+| Tiede | Louise | 1858-12-02 | Kulm | Wilhelm | Tiede | Wilhelmina | Lobe |  |  | births-185x vol 828-14/98, image 24, reg 68, Chbk p.78 |  |
 | Tiede | Martin | 1861-02-26 | Kulm | Wilhelm | Tiede | Wilhelmine | Lobe |  |  | births-186x vol 828-14/118, image 34, reg 13, Chbk p.35 |  |
 | Tiede | Sophie | 1877-12-11 | Kulm | Wilhelm | Tiede | Justine | Schimke |  |  | births-187x vol 828-14/224, image 32, reg 70, Chbk p.332 |  |
 | Tiede | Simon | 1884-07-22 | Kulm | Wilhelm | Tiede | Magdalena | Zahn |  |  | births-188x vol 828-14/261, image 41, reg 42, Chbk p.473 |  |
-| Vogel | Louise | 1841-02-13 | Kulm | August | Vogel | Anna Elisabeth | Flegel | Michael Raugust; Karolina Mueller; Christiana Vogel |  | births-1824-1843 film 1766535-2 p.271 |  |
+| Tomm | Carolina | 1848-11-15 | Kulm | Johann | Tomm | Louise | Krause |  |  | births-184x vol 828-14/54, image 22, reg 41, Chbk p.231 |  |
+| Vogel | Louise | 1841-02-13 | Kulm | August | Vogel | Anna Elisabeth | Flegel | Michael Raugust; Karolina Mueller; Christiana Vogel |  | births-1824-1843 film 1766535-2 p.271; births-184x vol 828-14/30, image 12, reg 17, Chbk p.137 | births-184x: father = Adam / mother given = Anna |
 | Vogel | Johann | 1842-10-11 | Kulm | August | Vogel | Elisabetha | Flegel | Gottlieb Vogel; Paul Schulz; Amalia Stern |  | births-1824-1843 film 1766535-2 p.276; births-misc film 1766535-2 p.276 |  |
+| Vogel | Karolina | 1845-01-09 | Kulm | August | Vogel | Dorothea | Stern |  |  | births-184x vol 828-14/44, image 9, reg 8, Chbk p.48 |  |
+| Vogel | Christina | 1847-02-19 | Kulm | August | Vogel | Dorothea | Stern |  |  | births-184x vol 828-14/50, image 8, reg 6, Chbk p.194 |  |
+| Vogel | Gottlieb | 1853-04-19 | Kulm | August | Vogel | Eva | Burgemeister |  |  | births-185x vol 828-14/78, image 20, reg 14, Chbk p.261 |  |
+| Vogel | August | 1854-09-13 | Kulm | August | Vogel | Eva | Burgemeister |  |  | births-185x vol 828-14/79, image 39, reg 52, Chbk p.545 |  |
 | Vogel | Johann | 1859-12-07 | Kulm | August | Vogel | Eva | Burgemeister |  |  | births-186x vol 828-14/107, image 21, reg 5, Chbk p.357 |  |
 | Vogel | Charlotte | 1862-04-03 | Kulm | August | Vogel | Eva | Burgemeister |  |  | births-186x vol 828-14/120, image 29, reg 23, Chbk p.328 |  |
+| Vogel | Wilhelmina | 1846-09-03 | Kulm | Gottlieb | Vogel | Christina | Stein |  |  | births-184x vol 828-14/48, image 12, reg 35, Chbk p.28 |  |
 | Vogel | Louise | 1849-01-11 | Kulm | Gottlieb | Vogel | Christine | Stern | Christoph Schimke; Christian Isaak; Louise Stern |  | births-misc film 1766537-5 p.109 |  |
+| Vogel | Rosina | 1851-03-10 | Kulm | Gottlieb | Vogel | Christina | Stern |  |  | births-185x vol 828-14/63, image 3, reg 16, Chbk p.247 |  |
+| Vogel | Johann | 1853-05-06 | Kulm | Gottlieb | Vogel | Christina | Stern |  |  | births-185x vol 828-14/78, image 20, reg 16, Chbk p.261 |  |
+| Vogel | Juliana | 1855-04-28 | Kulm | Gottlieb | Vogel | Christina | Stern |  |  | births-185x vol 828-14/84, image 30, reg 26, Chbk p.580 |  |
 | Vogel | Christine | 1824-03-25 | Kulm | Johann | Vogel | Charlotte | Radach | Michael Marks; Gottlieb Loobe; Dorothea Flegel |  | births-1824-1843 film 1766535-2 p.7; births-misc film 1766535 p.7 |  |
 | Vogel | Wilhelmine | 1827-05-24 | Kulm | Johann | Vogel | Charlotte | Radach | Gottfried Schulz; Jacob Fitz; Anna Schulz |  | births-1824-1843 film 1766535-2 p.42; births-misc film 1766535 p.42 |  |
 | Vogel | Charlotte | 1829-02-11 | Kulm | Johann | Vogel | Charlotte | Radach | Gottlieb Schulz; Samuel Schulz; Karoline Schulz |  | births-1824-1843 film 1766535-2 p.64; births-misc film 1766535 p.64 |  |
 | Vogel | Daniel | 1875-05-19 | Kulm | Johann | Vogel | Justine | Raugust |  |  | births-187x vol 828-14/202 pt. 1, image 24, reg 38, Chbk p.306 |  |
 | Vogel | Johann | 1877-08-25 | Kulm | Johann | Vogel | Justine | Raugust |  |  | births-187x vol 828-14/219, image 26, reg 44, Chbk p.288 |  |
 | Wackerhut | Alfred | 1882-07-29 | Kulm | Friedrich | Wackerhut | Rosina | Schelske |  |  | births-188x vol 828-14/251, image 42, reg 53, Chbk p.464 |  |
-| Wegner | Louise | 1841-02-21 | Kulm | Andreas | Wegner | Rosine | Lobe | Karl Sidon; Jakob Hintz; Charlotte Leischner |  | births-1824-1843 film 1766535-2 p.271 |  |
-| Wegner | Daniel | 1843-09-28 | Kulm | Andreas | Wegner | Rosina | Loobe | Johann Flato; Gottlieb Stern; Wilhelmina Laechelt |  | births-1824-1843 film 1766535-2 p.279 |  |
+| Wegner | Louise | 1841-02-21 | Kulm | Andreas | Wegner | Rosine | Lobe | Karl Sidon; Jakob Hintz; Charlotte Leischner |  | births-1824-1843 film 1766535-2 p.271; births-184x vol 828-14/30, image 12, reg 19, Chbk p.137 | births-184x: date = 1841-03-21 / mother given = Rosina |
+| Wegner | Daniel | 1843-09-28 | Kulm | Andreas | Wegner | Rosina | Loobe | Johann Flato; Gottlieb Stern; Wilhelmina Laechelt | births-184x: recorded as Loobe | births-1824-1843 film 1766535-2 p.279; births-184x vol 828-14/38, image 12, reg 33, Chbk p.12 | births-184x: mother maiden = Lobe |
+| Wegner | Wilhelmina | 1846-06-18 | Kulm | Andreas | Wegner | Rosina | Lobe |  | recorded as Loobe | births-184x vol 828-14/48, image 11, reg 23, Chbk p.27 |  |
+| Wegner | Carolina | 1851-09-01 | Kulm | Andreas | Wegner | Wilhelmina | Wolf |  |  | births-185x vol 828-14/63, image 4, reg 43, Chbk p.248 |  |
+| Wegner | Johann | 1853-08-12 | Kulm | Andreas | Wegner | Christina | Wolf |  |  | births-185x vol 828-14/78, images 21–22, reg 25, Chbk p.262 |  |
+| Wegner | Gottlieb | 1855-12-07 | Kulm | Andreas | Wegner | Christina | Wolf |  |  | births-185x vol 828-14/87, image 37, reg 66, Chbk p.317 |  |
+| Wegner | Karolina | 1858-01-05 | Kulm | Andreas | Wegner | Christina | Wolf |  |  | births-185x vol 828-14/96, image 20, reg 2, Chbk p.302 |  |
 | Wegner | Christian | 1859-12-18 | Kulm | Andreas | Wegner | Christina | Wolf |  |  | births-186x vol 828-14/107, image 21, reg 7, Chbk p.357 |  |
 | Wegner | David | 1861-10-26 | Kulm | Andreas | Wegner | Christina | Wolf |  |  | births-186x vol 828-14/118, image 38, reg 74, Chbk p.39 |  |
 | Wegner | Simon | 1864-02-03 | Kulm | Andreas | Wegner | Christina | Wolf |  |  | births-186x vol 828-14/135, image 23, reg 9, Chbk p.371 |  |
@@ -2642,9 +3531,18 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Widmer | Reinhold | 1885-08-17 | Kulm | Jakob | Widmer | Dorothea | Finkbeiner |  |  | births-188x vol 828-14/274, image 30, reg 44, Chbk p.496 |  |
 | Winter | Friederike | 1837-03-12 | Kulm | August | Winter | Louise | Tiede | Johann Schulz; Friederike Winter; Caroline Tiede |  | births-1824-1843 film 1766535-2 p.257 |  |
 | Winter | Wilhelm | 1838-10-13 | Kulm | August | Winter | Louise | Tiede | Christian Banko; Gottlieb Radke; Maria Winter |  | births-1824-1843 film 1766535-2 p.263 |  |
-| Winter | Wilhelmina | 1841-01-27 | Kulm | August | Winter | Louise | Tiede | Johann Schulz; Johann Hintz; Johanna Ratke |  | births-1824-1843 film 1766535-2 p.271 |  |
-| Winter | Karolina | 1843-08-30 | Kulm | August | Winter | Louisa | Tiede | Jakob Friedrich Eckert; Karl Tiede; Anna Radke |  | births-1824-1843 film 1766535-2 p.279 |  |
+| Winter | Wilhelmina | 1841-01-27 | Kulm | August | Winter | Louise | Tiede | Johann Schulz; Johann Hintz; Johanna Ratke |  | births-1824-1843 film 1766535-2 p.271; births-184x vol 828-14/30, image 12, reg 12, Chbk p.137 | births-184x: father = Adam |
+| Winter | Karolina | 1843-08-30 | Kulm | August | Winter | Louisa | Tiede | Jakob Friedrich Eckert; Karl Tiede; Anna Radke |  | births-1824-1843 film 1766535-2 p.279; births-184x vol 828-14/38, image 12, reg 30, Chbk p.12 | births-184x: mother given = Louise |
+| Winter | Daniel | 1845-10-18 | Kulm | August | Winter | Louise | Tiede |  |  | births-184x vol 828-14/44, image 10, reg 45, Chbk p.49 |  |
+| Winter | Martin | 1848-01-09 | Kulm | August | Winter | Louise | Tiede |  |  | births-184x vol 828-14/54, image 19, reg 1, Chbk p.228 |  |
+| Winter | Simon | 1850-03-02 | Kulm | August | Winter | Louise | Tiede |  |  | births-185x vol 828-14/59, image 16, reg 16, Chbk p.230 |  |
+| Winter | August | 1851-12-17 | Kulm | August | Winter | Louise | Tiede |  |  | births-185x vol 828-14/71, image 18, reg 63, Chbk p.256 |  |
+| Winter | Louise | 1855-09-06 | Kulm | August | Winter | Louise | Tiede |  |  | births-185x vol 828-14/84, image 32, reg 47, Chbk p.582 |  |
+| Winter | Magdalena | 1857-07-01 | Kulm | August | Winter | Louise | Tiede |  |  | births-185x vol 828-14/92, image 38, reg 41, Chbk p.393 |  |
 | Winter | August | 1861-09-13 | Kulm | August | Winter | Karoline | Lobe |  |  | births-186x vol 828-14/118, image 37, reg 58, Chbk p.38 |  |
+| Winter | Daniel | 1856-04-29 | Kulm | Christian | Winter | Louise | Tiede |  |  | births-185x vol 828-14/87, image 39, reg 26, Chbk p.319 |  |
+| Winter | Ludwig | 1857-08-04 | Kulm | Christian | Winter | Louise | Tiede |  |  | births-185x vol 828-14/92, image 39, reg 49, Chbk p.394 |  |
+| Winter | Gottlieb | 1859-08-13 | Kulm | Christian | Winter | Louise | Tiede |  |  | births-185x vol 828-14/98, image 28, reg 60, Chbk p.82 |  |
 | Winter | Johann | 1861-07-26 | Kulm | Christian | Winter | Louise | Tiede |  |  | births-186x vol 828-14/118, image 36, reg 49, Chbk p.37 |  |
 | Winter | Jacob | 1863-12-06 | Kulm | Christian | Winter | Louise | Tiede |  |  | births-186x vol 828-14/135, image 22, reg 73, Chbk p.370 |  |
 | Winter | Wilhelmine | 1868-09-11 | Kulm | Christian | Winter | Louise | Tiede |  |  | births-186x vol 828-14/155, image 27, reg 42, Chbk p.336 |  |
@@ -2664,10 +3562,15 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Winter | Eva Rosine | 1833-09-07 | Kulm | Johann | Winter | Friederike | Busserl | Johann Gottfried Pueschel; Martin Tiede; Susanne Schimke |  | births-1824-1843 film 1766535-2 p.246 |  |
 | Winter | Karoline | 1837-11-19 | Kulm | Johann | Winter | Friederike | Bossert | Friedrich Radke; Caroline Tiede; Wilhelmine Tiede |  | births-1824-1843 film 1766535-2 p.260 |  |
 | Winter | Daniel | 1839-08-03 | Kulm | Johann | Winter | Friederike | Bossert | Gottlieb Tiede; Johann Dickhoff; Susanna Schimke |  | births-1824-1843 film 1766535-2 p.265 |  |
-| Winter | Justina | 1841-05-28 | Kulm | Johann | Winter | Friederike | Bossert | Friedrich Schimke; Wilhelm Tiede; Wilhelmina _? |  | births-1824-1843 film 1766535-2 p.272 |  |
-| Winter | Friederika | 1841-05-28 | Kulm | Johann | Winter | Friederike | Bossert | Johann Gross; Karolina Gross; Maria Kliem |  | births-1824-1843 film 1766535-2 p.272 |  |
+| Winter | Justina | 1841-05-28 | Kulm | Johann | Winter | Friederike | Bossert | Friedrich Schimke; Wilhelm Tiede; Wilhelmina _? | births-184x: recorded as Boosert; twin | births-1824-1843 film 1766535-2 p.272; births-184x vol 828-14/30, image 13, reg 28, Chbk p.138 | births-184x: mother given = Friederika |
+| Winter | Friederika | 1841-05-28 | Kulm | Johann | Winter | Friederike | Bossert | Johann Gross; Karolina Gross; Maria Kliem | births-184x: recorded as Boosert; twin | births-1824-1843 film 1766535-2 p.272; births-184x vol 828-14/30, image 13, reg 29, Chbk p.138 | births-184x: mother given = Friederika |
 | Winter | Otto | 1862-07-29 | Alt Arzis | Karl | Winter | Rebecka | Schulz |  |  | births-186x vol 828-14/120, image 30, reg 45, Chbk p.329 |  |
-| Winter | Daniel | 1849-12-06 | Kulm | Martin | Winter | Karolina | Winter | Wilhelm Hartmann; Rosina Hoffmann; Ludwig Tiede |  | births-misc film 1766537-5 p.113 |  |
+| Winter | Daniel | 1849-12-06 | Kulm | Martin | Winter | Karolina | Winter | Wilhelm Hartmann; Rosina Hoffmann; Ludwig Tiede |  | births-misc film 1766537-5 p.113; births-185x vol 828-14/59, image 15, reg 57, Chbk p.229 | births-185x: mother maiden = Tiede / mother given = Carolina |
+| Winter | August | 1851-02-22 | Kulm | Martin | Winter | Carolina | Tiede |  |  | births-185x vol 828-14/63, image 3, reg 15, Chbk p.247 |  |
+| Winter | Wilhelmina | 1853-01-25 | Kulm | Martin | Winter | Carolina | Tiede |  |  | births-185x vol 828-14/78, image 19, reg 4, Chbk p.260 |  |
+| Winter | Gottlieb | 1855-01-10 | Kulm | Martin | Winter | Karolina | Tiede |  |  | births-185x vol 828-14/84, image 28, reg 4, Chbk p.578 |  |
+| Winter | Simon | 1857-01-25 | Kulm | Martin | Winter | Karolina | Tiede |  |  | births-185x vol 828-14/92, image 37, reg 9, Chbk p.392 |  |
+| Winter | Johann | 1859-01-18 | Kulm | Martin | Winter | Karolina | Tiede |  |  | births-185x vol 828-14/98, image 25, reg 11, Chbk p.79 |  |
 | Winter | Martin | 1861-01-29 | Kulm | Martin | Winter | Karoline | Tiede |  |  | births-186x vol 828-14/118, image 33, reg 3, Chbk p.34 |  |
 | Winter | Justine | 1863-03-04 | Kulm | Martin | Winter | Karoline | Tiede |  |  | births-186x vol 828-14/131, image 28, reg 16, Chbk p.354 |  |
 | Winter | Magdalene | 1867-09-20 | Kulm | Martin | Winter | Karoline | Tiede |  |  | births-186x vol 828-14/154, image 29;30, reg 65, Chbk p.383 |  |
@@ -2688,15 +3591,29 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Wirsch | Martin | 1830-11-01 | Kulm | Wilhelm | Wirsch | Rosine | Glass | Jacob Hinz; Michael Knop; Karoline Rug |  | births-1824-1843 film 1766535-2 p.85; births-misc film 1766535 p.85 |  |
 | Wirsch | Karoline | 1833-02-24 | Kulm | Wilhelm | Wirsch | Rosine | Glass | Friedrich Gue; Michael Knopf; Karoline Flegel |  | births-1824-1843 film 1766535-2 p.245 |  |
 | Wirsch | Justine | 1836-02-18 | Kulm | Wilhelm | Wirsch | Anna Rosine | Glass | Gottfried Guse; Michael Knopp; Caroline Flegel |  | births-1824-1843 film 1766535-2 p.253 |  |
+| Wirsche | Justina | 1854-09-01 | Kulm | Johann | Wirsche | Carolina | Koenig |  |  | births-185x vol 828-14/79, image 39, reg 51b, Chbk p.545 |  |
 | Wittche | Caroline | 1830-01-21 | Kulm | Johann | Wittche | Christine | Mueller | Ludwig Haase; Gottlieb Teschner; Charlotte Kaldun |  | births-misc film 1766535-2 p.76 |  |
+| Wittchen | Jakob | 1848-07-09 | Kulm | Friedrich | Wittchen | Regina | Pomerenke |  | twin; recorded as Bommerinke | births-184x vol 828-14/54, image 21, reg 22, Chbk p.230 |  |
+| Wittchen | Regina | 1848-07-09 | Kulm | Friedrich | Wittchen | Regina | Pomerenke |  | twin; recorded as Bommerinke | births-184x vol 828-14/54, image 21, reg 23, Chbk p.230 |  |
 | Wittchen | Anna Dorothea | 1831-03-25 | Kulm | Gottfried | Wittchen | Charlotte | Schulz | Karl Schulz; Johann Schulz; Karoline Jose |  | births-1824-1843 film 1766535-2 p.91; births-misc film 1766535 p.91 |  |
 | Wittchen | Wilhelmine | 1832-08-28 | Kulm | Gottfried | Wittchen | Charlotte | Schulz | Bernhard Ring; Johann Schulz; Barbara Schmid | births-1824-1843: recorded as Wittche | births-1824-1843 film 1766535-2 p.102; births-misc film 1766535 p.102 | births-misc: surname = Wittche |
 | Wittchen | Justine | 1833-09-13 | Kulm | Gottfried | Wittchen | Charlotte | Schulz | Bernhard Ring; Johann Schulz; Susanne Schulz geb. Hirschmann |  | births-1824-1843 film 1766535-2 p.246 |  |
 | Wittchen | Gottfried | 1835-11-19 | Kulm | Gottfried | Wittchen | Charlotte | Schulz | Michael Marks; Gottlieb Schulz; Dorothea Elisabeth Flegel |  | births-1824-1843 film 1766535-2 p.252 |  |
 | Wittchen | Christina | 1838-01-29 | Kulm | Gottfried | Wittchen | Charlotte | Schulz | Gottlieb Hille; Dorothea Elisabeth Flegel; Beata Marks |  | births-1824-1843 film 1766535-2 p.261 |  |
 | Wittchen | Louise | 1839-08-15 | Kulm | Gottfried | Wittchen | Charlotte | Schulz | Gottlieb Huelle; Beata Banko; Anna Lempke | recorded as Wittche | births-1824-1843 film 1766535-2 p.265 |  |
-| Wittchen | August | 1841-03-21 | Kulm | Gottfried | Wittchen | Charlotte | Schulz | Gottlieb Schulz; Dorothea Schulz; Rosina Marks |  | births-1824-1843 film 1766535-2 p.271 |  |
-| Wittchen | Gottlieb | 1842-12-26 | Kulm | Gottfried | Wittchen | Charlotte | Schulz | Gottlieb Huelle; August Schulz; Anna Rosina Marks | births-1824-1843: recorded as Widchen | births-1824-1843 film 1766535-2 p.277; births-misc film 1766535-2 p.277 | births-misc: surname = Widchen |
+| Wittchen | August | 1841-03-21 | Kulm | Gottfried | Wittchen | Charlotte | Schulz | Gottlieb Schulz; Dorothea Schulz; Rosina Marks | births-184x: recorded as Wittche | births-1824-1843 film 1766535-2 p.271; births-184x vol 828-14/30, image 12, reg 22, Chbk p.137 |  |
+| Wittchen | Gottlieb | 1842-12-26 | Kulm | Gottfried | Wittchen | Charlotte | Schulz | Gottlieb Huelle; August Schulz; Anna Rosina Marks | births-1824-1843: recorded as Widchen; births-184x: recorded as Widchen | births-1824-1843 film 1766535-2 p.277; births-misc film 1766535-2 p.277; births-184x vol 828-14/38, image 11, reg 3, Chbk p.11 | births-misc: surname = Widchen |
+| Wittchen | Wilhelm | 1846-08-16 | Kulm | Gottfried | Wittchen | Charlotte | Schulz |  |  | births-184x vol 828-14/48, image 11, reg 31, Chbk p.27 |  |
+| Wittchen | Daniel | 1848-04-13 | Kulm | Gottfried | Wittchen | Charlotte | Schulz |  | recorded as Schultz | births-184x vol 828-14/54, image 20, reg 12, Chbk p.229 |  |
+| Wittchen | Juliana | 1850-01-29 | Kulm | Gottfried | Wittchen | Charlotte | Schulz |  |  | births-185x vol 828-14/59, image 15, reg 9, Chbk p.229 |  |
+| Wittchen | Wilhelmina | 1851-10-05 | Kulm | Gottfried | Wittchen | Charlotte | Schulz |  |  | births-185x vol 828-14/63, image 5, reg 47, Chbk p.249 |  |
+| Wittchen | Rosina | 1852-10-12 | Kulm | Gottfried | Wittchen | Charlotte | Schulz |  |  | births-185x vol 828-14/71, image 20, reg 57, Chbk p.258 |  |
+| Wittchen | Samuel | 1854-02-26 | Kulm | Gottfried | Wittchen | Charlotte | Schulz |  |  | births-185x vol 828-14/79, image 37, reg 16, Chbk p.543 |  |
+| Wittchen | Louise | 1855-11-18 | Kulm | Gottfried | Wittchen | Charlotte | Schulz |  |  | births-185x vol 828-14/87, image 37, reg 58, Chbk p.317 |  |
+| Wittchen | Louise | 1856-11-18 | Kulm | Gottfried | Wittchen | Charlotte | Schulz |  |  | births-185x vol 828-14/87, image 42, reg 58b, Chbk p.322 |  |
+| Wittchen | Daniel | 1857-08-22 | Kulm | Gottfried | Wittchen | Heinriette | Joerge |  |  | births-185x vol 828-14/92, image 39, reg 52, Chbk p.394 |  |
+| Wittchen | Samuel | 1858-02-04 | Kulm | Gottfried | Wittchen | Charlotte | Schulz |  |  | births-185x vol 828-14/96, image 21, reg 11, Chbk p.303 |  |
+| Wittchen | Johann | 1859-03-12 | Kulm | Gottfried | Wittchen | Heinriette | Joerge |  |  | births-185x vol 828-14/98, image 26, reg 29, Chbk p.80 |  |
 | Wittchen | Nathanael | 1876-06-30 | Kulm | Gottfried | Wittchen | Henriette | Joerke |  |  | births-187x vol 828-14/213, image 27, reg 37, Chbk p.301 |  |
 | Wittchen | Pauline | 1878-12-11 | Kulm | Gottfried | Wittchen | Henriette | Joerke |  |  | births-187x vol 828-14/231, image 28, reg 81, Chbk p.437 |  |
 | Wittchen | David | 1869-09-19 | Kulm | Gottlieb | Wittchen | Katharine | Maier |  |  | births-186x vol 828-14/169, image 26, reg 55, Chbk p.360 |  |
@@ -2716,15 +3633,18 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Wittchen | Reinhold | 1885-10-25 | Kulm | Johann | Wittchen | Karoline | Radke |  |  | births-188x vol 828-14/274, image 31, reg 52, Chbk p.497 |  |
 | Wittchen | Christian | 1826-09-05 | Kulm | Johann Friedrich | Wittchen | Christine | Mueller | Gottlieb Schulz; Christian Mueller; Anna Sophie Fanselau |  | births-1824-1843 film 1766535-2 p.31; births-misc film 1766535 p.31 | births-misc: surname = Wittcher |
 | Wittchen | Wilhelmine | 1828-01-20 | Kulm | Johann Friedrich | Wittchen | Christine | Mueller | Wilhelm Haase; Gottlieb Schulz; Anna Sophia Fanselau |  | births-1824-1843 film 1766535-2 p.53; births-misc film 1766535 p.53 |  |
+| Wittchen | Rosina | 1845-01-22 | Kulm | Johann Friedrich | Wittchen | Regina | Pomerenke |  | recorded as Widchen & Bomerenke | births-184x vol 828-14/44, image 9, reg 14, Chbk p.48 |  |
 | Wittchen | Daniel | 1871-11-18 | Kulm | Wilhelm | Wittchen | Justine | Boettcher |  |  | births-187x vol 828-14/175, image 24, reg 68, Chbk p.393 |  |
 | Wittchen | David | 1875-10-20 | Kulm | Wilhelm | Wittchen | Justine | Boettcher |  |  | births-187x vol 828-14/202 pt. 1, image 26, reg 65, Chbk p.308 |  |
 | Wittke | Johann | 1838-09-20 | Kulm | Johann | Wittke | Regina | Pommerinke | Johann Mueller; Gottfried Wittke; Maria Teschner |  | births-1824-1843 film 1766535-2 p.263 |  |
+| Wittke | Juliana | 1857-03-18 | Kulm | Johann | Wittke | Rosina | Radach |  |  | births-185x vol 828-14/92, image 38, reg 25, Chbk p.393 |  |
+| Wittke | Justina | 1859-02-22 | Kulm | Johann | Wittke | Rosina | Radach |  |  | births-185x vol 828-14/98, image 26, reg 24, Chbk p.80 |  |
 | Wittke | Friederika | 1835-02-02 | Kulm | Johann Friedrich | Wittke | Regina | Pomerink | Johann Gottfried Wittchen; Michael Mueller; Anna Maria Teschner | recorded as Wittchen 7 Bomerink | births-1824-1843 film 1766535-2 p.249 |  |
 | Wittke | Louise | 1837-02-15 | Kulm | Johann Friedrich | Wittke | Regina | Pommerink | Johann Mueller; Bernhard Ring; Anna Maria Teschner | recorded as Wittchen | births-1824-1843 film 1766535-2 p.257 |  |
-| Wittke | August | 1840-03-04 | Kulm | Johann Friedrich | Wittke | Regina | Pommerenke | Gottfried Wittche; Johann Mueller; Maria Teschner | recorded as Wittche | births-1824-1843 film 1766535-2 p.268 |  |
+| Wittke | August | 1840-03-04 | Kulm | Johann Friedrich | Wittke | Regina | Pommerenke | Gottfried Wittche; Johann Mueller; Maria Teschner | births-1824-1843: recorded as Wittche; births-184x: recorded as Wittche | births-1824-1843 film 1766535-2 p.268; births-184x vol 828-14/25, image 11, reg 12, Chbk p.62 | births-184x: surname = Wittchen / mother maiden = Pomerenke |
 | Wittke | Gottfried | 1842-04-27 | Kulm | Johann Friedrich | Wittke | Regina | Pommerinke | Gottlieb Teschner; Gottfried Widchen; Elisabetha Mueller | births-1824-1843: recorded as Widchen & Bommeringe | births-1824-1843 film 1766535-2 p.274; births-misc film 1766535-2 p.274 | births-misc: surname = Widchen / mother maiden = Bommeringe |
 | Wittke | Johann | 1828-01-02 | Kulm | Karl | Wittke | Luise | Burgermeister | Johann Kison; Dienegott Mauer; Dorothea Fraske; Luise Rauser |  | births-1824-1843 film 1766535-2 p.53; births-misc film 1766535 p.53 |  |
-| Wittke | August | 1841-08-04 | Kulm | Karl | Wittke | Louise | Burgemeister | Gottlieb Hass; Charlotte Leischner; Louise Fredrich |  | births-1824-1843 film 1766535-2 p.272 |  |
+| Wittke | August | 1841-08-04 | Kulm | Karl | Wittke | Louise | Burgemeister | Gottlieb Hass; Charlotte Leischner; Louise Fredrich | births-184x: recorded as Wittche | births-1824-1843 film 1766535-2 p.272; births-184x vol 828-14/30, image 13, reg 36, Chbk p.138 | births-184x: surname = Wittchen |
 | Wolf | Karl | 1834-12-25 | Kulm | Johann | Wolf | Charlotte | Henke | Martin Kison; Christian Sauer; Rosine Gross |  | births-1824-1843 film 1766535-2 p.249 |  |
 | Wonneberg | Juliane | 1844-12-21 | Kulm | Ferdinand | Wonneberg | Carolina | Radke | Christina Doering; Louise Uttke; Louise Doering |  | births-misc film 1766537-5 p.97 |  |
 | Worach | Justine | 1827-07-21 | Kulm | Martin | Worach | Juliane | Brunsch | Gottfried Moritz; Peter Zinn; Katharine Dide |  | births-1824-1843 film 1766535-2 p.42; births-misc film 1766535 p.42 | births-misc: surname = Madach |
@@ -2738,15 +3658,27 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Wudel | Christine | 1834-03-22 | Kulm | Andreas | Wudel | Rosine | Doberstein | Johann Haase; Friedrich Doering; Eva Rosina Zahn |  | births-1824-1843 film 1766535-2 p.247 |  |
 | Wudel | Friedrich | 1837-02-02 | Kulm | Andreas | Wudel | Rosine | Dobberstein | Michael Knopp; Johann Zahn; Caroline Haase |  | births-1824-1843 film 1766535-2 p.257 |  |
 | Wudel | Christian | 1839-12-11 | Kulm | Andreas | Wudel | Rosine | Doberstein | Michale Knop; Friedrich Doering; Jakob Hintz |  | births-1824-1843 film 1766535-2 p.267 |  |
+| Wudel | Daniel | 1853-11-05 | Kulm | Christoph | Wudel | Louise | Zahn |  |  | births-185x vol 828-14/78, image 23, reg 52, Chbk p.263 |  |
+| Wudel | Wilhelmina | 1856-03-01 | Kulm | Christoph | Wudel | Louise | Zahn |  |  | births-185x vol 828-14/87, image 38, reg 17, Chbk p.318 |  |
+| Wudel | Johann | 1858-09-07 | Kulm | Christoph | Wudel | Louise | Zahn |  |  | births-185x vol 828-14/96, image 23, reg 53, Chbk p.305 |  |
 | Wudel | Louise | 1861-04-30 | Kulm | Christoph | Wudel | Louise | Zahn |  |  | births-186x vol 828-14/118, image 35, reg 30, Chbk p.36 |  |
 | Wudel | Justine | 1863-10-07 | Kulm | Christoph | Wudel | Louise | Zahn |  |  | births-186x vol 828-14/131, image 31, reg 60, Chbk p.357 |  |
 | Wudel | Simon | 1869-05-22 | Kulm | Christoph | Wudel | Louise | Zahn |  |  | births-186x vol 828-14/169, image 24, reg 24, Chbk p.358 |  |
 | Wudel | David | 1873-12-15 | Kulm | Christoph | Wudel | Louise | Zahn |  |  | births-187x vol 828-14/199, image 22, reg 66, Chbk p.259 |  |
 | Wudel | dau | 1875-03-09 | Kulm | Christoph | Wudel | Louise | Zahn |  | stillborn | births-187x vol 828-14/202 pt. 1, image 23, reg 20, Chbk p.305 |  |
 | Wudel | Otto | 1876-06-28 | Kulm | Christoph | Wudel | Louise | Zahn |  |  | births-187x vol 828-14/213, image 27, reg 36, Chbk p.301 |  |
+| Wudel | Friederika | 1846-11-29 | Kulm | Johann | Wudel | Karolina | Hoenke |  |  | births-184x vol 828-14/48, image 12, reg 52, Chbk p.28 |  |
+| Wudel | Christoph | 1848-03-17 | Kulm | Johann | Wudel | Carolina | Hoenke |  | recorded as Henke | births-184x vol 828-14/54, image 20, reg 10, Chbk p.229 |  |
+| Wudel | Wilhelmina | 1850-01-12 | Kulm | Johann | Wudel | Carolina | Henke |  |  | births-185x vol 828-14/59, image 15, reg 4, Chbk p.229 |  |
+| Wudel | Justina | 1851-06-24 | Kulm | Johann | Wudel | Carolina | Henke |  |  | births-185x vol 828-14/63, image 4, reg 30, Chbk p.248 |  |
+| Wudel | Martin | 1853-12-16 | Kulm | Johann | Wudel | Carolina | Henke |  |  | births-185x vol 828-14/79, image 36, reg 68, Chbk p.542 |  |
+| Wudel | Louise | 1856-07-31 | Kulm | Johann | Wudel | Maria | Haase |  |  | births-185x vol 828-14/87, image 40, reg 45, Chbk p.320 |  |
+| Wudel | Martin | 1858-02-20 | Kulm | Johann | Wudel | Maria | Haase |  |  | births-185x vol 828-14/96, image 21, reg 14, Chbk p.303 |  |
 | Wudel | Johann | 1860-04-02 | Kulm | Johann | Wudel | Maria | Haase |  |  | births-186x vol 828-14/107, image 22, reg 31, Chbk p.358 |  |
 | Wudel | Wilhelmine | 1862-08-04 | Kulm | Johann | Wudel | Maria | Haase |  |  | births-186x vol 828-14/120, image 30, reg 41, Chbk p.329 |  |
 | Wudel | Wilhelmine | 1831-03-18 | Kulm | Martin | Wudel | Rosine | Doberstein | Johann Knop; Johann Zahn; Maria Klempner |  | births-1824-1843 film 1766535-2 p.91; births-misc film 1766535 p.91 |  |
+| Xanke | Louise | 1851-08-11 | Kulm | Friedrich | Xanke | Carolina | Klinger |  |  | births-185x vol 828-14/63, image 4, reg 34b, Chbk p.248 |  |
+| Xanke | Samuel | 1853-06-26 | Kulm | Friedrich | Xanke | Carolina | Klinger |  |  | births-185x vol 828-14/78, image 20, reg 21b, Chbk p.261 |  |
 | Xanke | son | 1882-01-12 | Kulm | Johann | Xanke | Katharina | Schaefer |  | stillborn | births-188x vol 828-14/251, image 38, reg 5, Chbk p.460 |  |
 | Zahn | Gottfried | 1874-06-19 | Kulm | Christian | Zahn | Wilhelmine | Kison |  |  | births-187x vol 828-14/199, image 25, reg 40, Chbk p.262 |  |
 | Zahn | Marie | 1876-07-30 | Kulm | Christian | Zahn | Wilhelmine | Kison |  |  | births-187x vol 828-14/213, image 27, reg 43, Chbk p.301 |  |
@@ -2758,6 +3690,13 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Zahn | Michael | 1838-09-27 | Kulm | Christoph | Zahn | Friederike | Berkholz | Michael Berkholz; Gottlieb Hund; Eva Fredrich |  | births-1824-1843 film 1766535-2 p.263 |  |
 | Zahn | Justina | 1839-10-31 | Kulm | Christoph | Zahn | Henriette | Berkholz | August Berkholz; Elisabeth Berkholz; Rosina Zahn |  | births-1824-1843 film 1766535-2 p.266 |  |
 | Zahn | Daniel | 1842-12-06 | Kulm | Christoph | Zahn | Friederika | Birkholz | Johann Gross; Martin Mewes; Karolina Birkholz |  | births-1824-1843 film 1766535-2 p.276; births-misc film 1766535-2 p.276 |  |
+| Zahn | Christina | 1845-04-10 | Kulm | Christoph | Zahn | Friederika | Birkholz |  |  | births-184x vol 828-14/44, image 9, reg 24, Chbk p.48 |  |
+| Zahn | Wilhelm | 1847-07-04 | Kulm | Christoph | Zahn | Friederika | Birkholz |  |  | births-184x vol 828-14/50, image 9, reg 22, Chbk p.195 |  |
+| Zahn | Christian | 1850-01-15 | Kulm | Christoph | Zahn | Friederika | Birkholz |  |  | births-185x vol 828-14/59, image 15, reg 6, Chbk p.229 |  |
+| Zahn | Juliana | 1852-03-12 | Kulm | Christoph | Zahn | Friederika | Birkholz |  |  | births-185x vol 828-14/71, image 18, reg 17, Chbk p.256 |  |
+| Zahn | August | 1854-06-10 | Kulm | Christoph | Zahn | Friederika | Birkholz |  |  | births-185x vol 828-14/79, image 38, reg 31, Chbk p.544 |  |
+| Zahn | Daniel | 1855-11-29 | Kulm | Christoph | Zahn | Karolina | Radke |  |  | births-185x vol 828-14/87, image 37, reg 62, Chbk p.317 |  |
+| Zahn | Justina | 1857-09-03 | Kulm | Christoph | Zahn | Karolina | Radke |  |  | births-185x vol 828-14/92, image 39, reg 57, Chbk p.394 |  |
 | Zahn | Louise | 1859-12-02 | Kulm | Christoph | Zahn | Karoline | Radke |  |  | births-186x vol 828-14/107, image 21, reg 4, Chbk p.357 |  |
 | Zahn | Johann | 1860-11-10 | Kulm | Christoph | Zahn | Karoline | Radke |  |  | births-186x vol 828-14/107, image 25, reg 82, Chbk p.361 |  |
 | Zahn | Magdalena | 1862-11-05 | Kulm | Christoph | Zahn | Karoline | Radke |  |  | births-186x vol 828-14/120, image 31, reg 64, Chbk p.330 |  |
@@ -2774,6 +3713,10 @@ note: "Hoffmann son (1878): impossible 29 February date and conflicting 9d/still
 | Zahn | Simon | 1871-10-27 | Kulm | Daniel | Zahn | Karoline | Knopp |  |  | births-187x vol 828-14/175, image 24, reg 63, Chbk p.393 |  |
 | Zahn | Ottilie | 1875-08-19 | Kulm | Daniel | Zahn | Karoline | Knopp |  |  | births-187x vol 828-14/202 pt. 1, image 25, reg 49, Chbk p.307 |  |
 | Zahn | Alwine | 1877-12-08 | Kulm | Daniel | Zahn | Karoline | Zahn |  |  | births-187x vol 828-14/224, image 32, reg 69, Chbk p.332 |  |
+| Zahn | Louise | 1854-10-27 | Kulm | Gottlieb | Zahn | Catharina | Zeh |  |  | births-185x vol 828-14/79, image 39, reg 63, Chbk p.545 |  |
+| Zahn | Wilhelmina | 1856-03-11 | Kulm | Gottlieb | Zahn | Catharina | Zeh |  |  | births-185x vol 828-14/87, image 38, reg 20, Chbk p.318 |  |
+| Zahn | Jacob | 1858-04-20 | Kulm | Gottlieb | Zahn | Catharina | Zeh |  |  | births-185x vol 828-14/96, image 22, reg 30, Chbk p.304 |  |
+| Zahn | Regina | 1859-11-13 | Kulm | Gottlieb | Zahn | Katharina | Zeh |  |  | births-185x vol 828-14/98, image 29, reg 77, Chbk p.83 |  |
 | Zahn | Justine | 1876-08-20 | Kulm | Gottlieb | Zahn | Katharine | Zeh |  |  | births-187x vol 828-14/213, image 28, reg 48, Chbk p.302 |  |
 | Zahn | Wilhelmine Rosine | 1826-02-06 | Kulm | Johann | Zahn | Euphrosine | Klempler | Michael Schimke; Christian Balko; Wilhelmine Doering |  | births-1824-1843 film 1766535-2 p.31; births-misc film 1766535 p.31 |  |
 | Zahn | Wilhelm | 1885-09-21 | Kulm | Johann | Zahn | Maria | Braun |  |  | births-188x vol 828-14/274, image 31, reg 49, Chbk p.497 |  |
