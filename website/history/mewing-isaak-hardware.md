@@ -5,7 +5,7 @@ aliases: Mewing and Isaak; David Isaak & Co.; David Isaak and Sons; David Isaakâ
 eureka: store
 novel: the-hardware-store; the-beloved-journeys; the-corporal; the-childrens-hour; tante-frieda; apparel-art
 facts:
-  Founders: [Charles Mewing](charles-mewing.md) and [David Isaak](david-isaak-1860.md)
+  Founders: "[Charles Mewing](charles-mewing.md) and [David Isaak](david-isaak-1860.md)"
   Building: 1892, west half added in 1913
   Location: Main and Second Streets, now G Avenue and 8th Street
   Managers from 1935: "[Edward Isaak](edward-isaak-1889.md) and Hulda Droste"
