@@ -3,7 +3,8 @@
   "minutes": 10,
   "crossings": [
     { "between": ["zion-east", "zion"], "bearing": 201, "pitch": 11, "midpoint": [-647, -6] },
-    { "between": ["catholic", "college"], "bearing": 26, "pitch": -14 }
+    { "between": ["catholic", "german-bank"], "bearing": 285, "pitch": -12 },
+    { "between": ["german-bank", "college"], "bearing": 10, "pitch": -14 }
   ],
   "places": {
     "above": { "x": 330, "z": 60, "dist": 800, "yaw": 0.66, "pitch": 0.32, "narrow": { "x": 450, "dist": 1050, "yaw": 0.8, "pitch": 0.4 } },
@@ -61,44 +62,31 @@
       "try": "Can you find the water tower at the far end?",
       "found": "It’s the dark tank on legs near the left edge. The map we’re using dates to December 1913, just a month before the wooden tank burned down.",
       "ring": [0.15, 0.39, 0.065, 0.35],
-      "next": "Turn left to the bank",
+      "next": "Step up to the hotel",
       "sources": ["jubilee-book", "map-1913", "photo-notes"]
-    },
-    {
-      "id": "german-bank",
-      "title": "The new brick bank",
-      "year": 1913,
-      "photo": "german-bank",
-      "text": "Here on the southwest corner is the [German Bank](/history/first-national-bank-eureka#the-1907-building). In 1907 it moved from across Market into this new brick building, which is still a bank today. A leafy tree hides most of the doorway. Watch the tree as we go back to 1898.",
-      "try": "Where would you go for a shave?",
-      "found": "Look for the striped pole at the curb. The barber’s shop was in the basement of the bank.",
-      "ring": [0.726, 0.65, 0.042, 0.19],
-      "loupe": [0.9, 0.015, 0.085],
-      "next": "See the same corner in 1898",
-      "sources": ["german-bank", "jubilee-book", "map-1913"]
-    },
-    {
-      "id": "bank",
-      "title": "A door on the corner",
-      "year": 1898,
-      "photo": "bank",
-      "text": "It’s 1898 in town, and a young tree in a wooden guard stands in the same spot. Before the brick bank there was this wooden one, the [Bank of Eureka](/history/bank-of-eureka). Charles Pfeffer opened it and put his brother-in-law William Bramaier in charge. The two men also went into the flour business together.",
-      "try": "Does the bank door face Main or Market?",
-      "found": "Both. The builders cut across the corner so the door looks straight into the intersection.",
-      "ring": [0.385, 0.465, 0.185, 0.34],
-      "next": "Look across Main to the hotel",
-      "sources": ["jubilee-book", "map-1898"]
     },
     {
       "id": "hotel",
       "title": "In the shade at the Knickerbocker",
       "year": 1898,
       "photo": "hotel",
-      "text": "Here’s the Knickerbocker up close, on the northwest corner. Eureka’s first water main ran from the tower at the far end of Main to this intersection. People sit in the shade outside George and Sarah Knickerbocker’s hotel. The trees hide most of the porch.",
+      "text": "It’s 1898 at Main and Market. Here’s the Knickerbocker up close on the northwest corner. Eureka’s first water main ran from that tower to this intersection. People sit in the shade outside George and Sarah Knickerbocker’s hotel. The trees hide most of the porch.",
       "try": "Can you read the end of the hotel’s name?",
       "found": "“BOCKER” peeks over the roof, just to the right of the pole.",
       "ring": [0.3, 0.126, 0.18, 0.085],
       "loupe": [0.45, 0.52, 0.39],
+      "next": "Look across Main",
+      "sources": ["jubilee-book", "map-1898"]
+    },
+    {
+      "id": "bank",
+      "title": "A door on the corner",
+      "year": 1898,
+      "photo": "bank",
+      "text": "Turn to the southwest corner of the same intersection. Across Main from the hotel stands the [Bank of Eureka](/history/bank-of-eureka). Charles Pfeffer opened it and put his brother-in-law William Bramaier in charge. The two men also went into the flour business together.",
+      "try": "Does the bank door face Main or Market?",
+      "found": "Both. The builders cut across the corner so the door looks straight into the intersection.",
+      "ring": [0.385, 0.465, 0.185, 0.34],
       "next": "Follow Main west to Zion",
       "sources": ["jubilee-book", "map-1898"]
     },
@@ -240,15 +228,28 @@
       "try": "What tells you it was taken later?",
       "found": "The steeple. It went up in 1897, and the bell finally had a place above the door.",
       "ring": [0.535, 0.065, 0.285, 0.42],
-      "next": "Go north to the college",
+      "next": "Follow Main back to Market",
       "sources": ["jubilee-book", "map-1898"]
+    },
+    {
+      "id": "german-bank",
+      "title": "Same corner, new bank",
+      "year": 1913,
+      "photo": "german-bank",
+      "text": "We’re back at Main and Market, but it’s 1913 and Charles Pfeffer’s wooden bank is gone. In 1907 the [German Bank](/history/first-national-bank-eureka#the-1907-building) moved from across Market into this new brick building. It’s still a bank today. Remember the young tree in its wooden guard? A tree in the same spot now hides most of the doorway.",
+      "try": "Where would you go for a shave?",
+      "found": "Look for the striped pole at the curb. The barber’s shop was in the basement of the bank.",
+      "ring": [0.726, 0.65, 0.042, 0.19],
+      "loupe": [0.9, 0.015, 0.085],
+      "next": "Go north to the college",
+      "sources": ["german-bank", "jubilee-book", "map-1913"]
     },
     {
       "id": "college",
       "title": "Across the college lawn",
       "year": 1913,
       "photo": "college",
-      "text": "Our last stop is north of Main, still east of the tracks. It’s 1913 in town. Remember the double wedding at Zion? [Heinrich Reinhardt](/history/heinrich-reinhardt), the pastor who married the two couples, helped raise the money to build Eureka Lutheran College here.",
+      "text": "Our last stop is north of Main, on the other side of the tracks. Remember the double wedding at Zion? [Heinrich Reinhardt](/history/heinrich-reinhardt), the pastor who married the two couples, helped raise the money to build Eureka Lutheran College here.",
       "try": "Where did they fit a third floor?",
       "found": "Up under the roof. Follow the row of dormer windows from one end to the other.",
       "ring": [0.233, 0.244, 0.564, 0.195],
