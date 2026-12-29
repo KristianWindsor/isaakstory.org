@@ -80,8 +80,8 @@
       "id": "zion-east", "place": "zion", "building": "main-201", "years": [1898, 1904],
       "title": "Zion from the northeast", "date": "Before 1907", "match": "Camera matched to the map",
       "src": "/eureka/archive/p195-pioneer-zion.jpg", "size": [1830, 1351], "credit": "Eureka 1887–1937 · p. 195", "source": "jubilee-book",
-      "alt": "A long line of people stands in front of the same wooden church.",
-      "text": "A large crowd has gathered outside. This is the same church from the other side of its front door, again without the side wings. Follow the roof back to the chimney. The model leaves out the crowd.",
+      "alt": "A crowd stands outside Zion Lutheran Church. One person is up in the open belfry.",
+      "text": "Zion’s side wings haven’t been built yet. Follow the roof back from the steeple to the chimney. The model leaves out the crowd.",
       "position": [-580.4, -26.1, 4.66], "bearing": 227.77, "pitch": 8.22, "roll": -0.43, "fov": 27.74, "center": 0.5, "shift": 0.6
     },
     {

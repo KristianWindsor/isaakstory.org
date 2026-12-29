@@ -23,10 +23,11 @@ export class Viewfinder {
    * `still` covers the town with its last frame during a dissolve. `area` is
    * the room for a photograph on the screen and `plate` the photograph itself.
    * `overlay` paints that photograph into the last frame. `returned` runs when
-   * the visitor has the camera back.
+   * the visitor has the camera back. `crossings` aim the tour at landmarks
+   * between photographs where the shortest turn would lose sight of town.
    */
-  constructor({ renderer, scene, camera, controls, terrain, sun, atlas, still, area, plate, overlay, returned }) {
-    Object.assign(this, { renderer, scene, camera, controls, terrain, sun, atlas, still, area, plate, overlay, returned });
+  constructor({ renderer, scene, camera, controls, terrain, sun, atlas, still, area, plate, overlay, returned, crossings = [] }) {
+    Object.assign(this, { renderer, scene, camera, controls, terrain, sun, atlas, still, area, plate, overlay, returned, crossings });
     this.view = null;     // the photograph in the viewfinder
     this.move = null;     // the camera on its way to it, or back
     this.operator = null; // the photographer who has stepped out of the way
@@ -198,14 +199,31 @@ export class Viewfinder {
     const { passing: before } = this, aged = this.was !== this.town;
     // In mid-flight, leave from a little farther along the old course. Setting off from here would pull the camera back.
     if (before) a = this.ahead(before, .5);
-    const far = a.p.distanceTo(b.p), turn = a.q.angleTo(b.q);
+    // Follow the same landmark in either direction. A new destination
+    // chosen partway there takes the short turn from the current heading.
+    const [to, from] = views, e = facing(a.q), f = facing(b.q);
+    const via = !before && from && to && from !== to && this.crossings.find(({ between }) => between.includes(from.id) && between.includes(to.id));
+    const yaw = via ? -via.bearing * radians : e.y + around(e.y, f.y) / 2;
+    const sweep = around(e.y, yaw) + around(yaw, f.y);
+    const pan = around(e.y, yaw) - sweep / 2;
+    const far = a.p.distanceTo(b.p), turn = via ? Math.abs(sweep) : a.q.angleTo(b.q);
     const rise = Math.max(0, clamp((far - 80) * .2, 0, 170) - Math.abs(a.p.y - b.p.y) / 2);
-    const seconds = far + turn < .1 ? .3 : clamp(Math.max(1 + Math.sqrt(far) * .105, .5 + turn * 1.35), 1.4, 4.8);
+    const seconds = far + turn < .1 ? .3 : clamp(Math.max(1 + Math.sqrt(far) * .105, .5 + turn * 1.35), 1.4, via ? 5.5 : 4.8);
     // Swing round what the camera faces on the way, instead of passing over it.
-    const e = facing(a.q), way = b.p.clone().sub(a.p).setY(0).normalize(), yaw = e.y + around(e.y, facing(b.q).y) / 2;
+    const way = b.p.clone().sub(a.p).setY(0).normalize();
     const out = new THREE.Vector3(Math.sin(yaw), 0, Math.cos(yaw)).projectOnPlane(way).multiplyScalar(Math.min(far * .4, 120) * smooth(0, 1.5, turn));
-    // Failing that, higher, or dropping more steeply at the lower end.
-    for (const [part, up, more, swing] of [[.5, .5, 0, 1], [.5, .5, 15, 1], [.5, .5, 0, 0], [.5, .5, 15, 0], [.35, .75, 0, 0], [.15, .9, 0, 0], [.02, .96, 0, 0], [.5, .5, 40, 0], [.5, .5, 80, 0], [.5, .5, 140, 0]]) {
+    if (via?.midpoint) {
+      // At Zion, pass between the church and the water tower. A quadratic
+      // curve travels half the control point's offset at its midpoint.
+      const [x, z] = via.midpoint;
+      out.set(2 * x - a.p.x - b.p.x, 0, 2 * z - a.p.z - b.p.z);
+    }
+    // If a lens is close to a wall, try a higher arc or a steeper climb at either end.
+    for (const [part, up, more, swing] of [
+      [.5, .5, 0, 1], [.5, .5, 15, 1], [.5, .5, 0, 0], [.5, .5, 15, 0],
+      [.35, .75, 0, 0], [.15, .9, 0, 0], [.02, .96, 0, 0], [.94, .5, 0, 0],
+      [.5, .5, 40, 0], [.5, .5, 80, 0], [.5, .5, 140, 0],
+    ]) {
       const bend = this.bend(a.p, b.p, part, up).addScaledVector(out, swing);
       bend.y += 2 * (rise + more);
       if (this.open(a.p, bend, b.p, views)) {
@@ -214,7 +232,8 @@ export class Viewfinder {
         const swap = aged ? 0 : far > NEAR ? .5 : before ? 1 : 0;
         if (swap && this.plain) this.uncover();
         const dissolve = aged ? .6 : this.cover ? .3 : 0;
-        return { from: a, bend, seconds, ease: sway, dissolve, swap, set: this.set,
+        const overlook = via ? 1 : views.every(v => v && !v.elevated) ? smooth(100, 160, rise) : 0;
+        return { from: a, bend, seconds, ease: sway, dissolve, swap, set: this.set, overlook, via, sweep, pan,
           tour: true, dip: Math.min(.22, 1.2 * (rise + more) / Math.max(far, 1)), lit: this.lit, before, rate: before?.rate };
       }
     }
@@ -371,8 +390,18 @@ export class Viewfinder {
     along(pose.p, a.p, bend, b.p, s);
     if (!move.tour) return pose;
     // Turn like someone looking round, level and never head over heels, and look down a little from the top.
-    const e = facing(a.q), f = facing(b.q);
-    pose.q.setFromEuler(new THREE.Euler(lerp(e.x, f.x, s) - move.dip * Math.sin(Math.PI * s), e.y + around(e.y, f.y) * s, lerp(e.z, f.z, s), 'YXZ'));
+    const e = facing(a.q), f = facing(b.q), arc = Math.sin(Math.PI * s);
+    let pitch = lerp(e.x, f.x, s) - move.dip * arc;
+    // A church photographer's lens points up. On a long crossing, open
+    // out over the streets, then ease back into the next print's framing.
+    if (move.overlook) {
+      const t = move.overlook * arc, { top, height } = this.rect;
+      pose.focal = blend(pose.focal, Math.min(pose.focal, .5 / Math.tan(usualLens() * radians / 2)), t);
+      pose.cy = lerp(pose.cy, (top + height / 2) / this.screen().height, t);
+      pitch = lerp(pitch, move.via ? move.via.pitch * radians : -.56, t);
+    }
+    const yaw = move.via ? move.sweep * s + move.pan * arc : around(e.y, f.y) * s;
+    pose.q.setFromEuler(new THREE.Euler(pitch, e.y + yaw, lerp(e.z, f.z, s), 'YXZ'));
     pose.near = Math.max(pose.near, (pose.p.y - this.terrain.height(pose.p.x, pose.p.z) - 8) * .04);
     if (!before) return pose;
     // Another stop was chosen in mid-flight. Bend from the old course into the new one.

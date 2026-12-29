@@ -15,6 +15,7 @@ related_ids:
   - "gottlieb-isaak-1834"
   - "andreas-isaak-c1751"
   - "pabianice-poland"
+  - karolina-isaak-borth-1823
 dates: "10 April 1799 – 12 June 1882 (both probable)"
 places:
   - "Poland"
@@ -117,7 +118,7 @@ They could equally have met on the journey, during the winter in Moldavian villa
 
 ## Her children
 
-The [Karl dossier](karl-isaak-1796.md#children-and-namesakes) sets out the evidence for each child. In summary, Gottfried was born in July 1820, Karolina about 1823, Karl Ludwig in 1826, Johann Samuel in 1828, Andreas in 1829, Carl in 1832, Gottlieb in 1834, Justine in 1837, Louise in 1838, August in 1839, Johann in 1842, Daniel in 1844 and Martin in 1847.
+The [Karl dossier](karl-isaak-1796.md#children-and-namesakes) sets out the evidence for each child. In summary, Gottfried was born in July 1820, [Karolina](karolina-isaak-borth-1823.md) in December 1823, Karl Ludwig in 1826, Johann Samuel in 1828, Andreas in 1829, Carl in 1832, Gottlieb in 1834, Justine in 1837, Louise in 1838, August in 1839, Johann in 1842, Daniel in 1844 and Martin in 1847.
 
 Four died young. Johann Samuel lived eight weeks, Justine six weeks and Louise 25 days. Karl Ludwig died at three. A boy Andreas who died in 1825, aged seven, may have been a fifth and the couple’s first child. The other eight sons all probably married. Gottlieb, August, Johann and Martin emigrated to America.[^births][^deaths][^emigration]
 

@@ -36,7 +36,7 @@ It was a plain wooden building at Main and Fourth, about 28 by 40 feet, with a s
 
 ## Music
 
-Reinhardt taught Johannes Klein, a middle-aged blacksmith married to Gottlieb’s daughter Regina, to read music. Klein became the church’s organist and choir leader.[^klein] David’s daughter Josephine, a music teacher, took up the post about 1903. The congregation honored her for forty-five years of service in 1948.[^1964]
+Reinhardt taught Johannes Klein, a middle-aged blacksmith married to Gottlieb’s daughter Regina, to read music. Klein became the church’s organist and choir leader.[^klein] David’s daughter [Josephine Isaak](josephine-isaak-1885.md), a music teacher, began playing the organ at Zion about 1903. The congregation honored her for forty-five years of service in 1948.[^1964]
 
 ## The golden wedding
 
