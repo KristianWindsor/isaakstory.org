@@ -23,7 +23,7 @@ places:
 
 # Zion Lutheran Church, Eureka, South Dakota
 
-Last researched 2026-12-26.
+Last researched 2026-12-29.
 
 Zion was the German Lutheran congregation of the Isaaks in Eureka. It was founded on **3 February 1889**, opened a wooden church on **26 June 1892** and replaced it with the present brick one on **7 November 1926**.[^book][^h1964] The [cemetery](zion-lutheran-cemetery-eureka.md) came between them, in March 1894. These are three histories with three starting dates, and the captions in the 1937 town book blur them by dating the wooden church 1889.
 
@@ -212,6 +212,7 @@ Dates are from Wahl's indexes, which cover the parish and don't state where a ce
 | 17 February 1902 | Marriage of Paulina Isaak and Christian Liedle |
 | 17 December 1904 | Golden wedding of Gottlieb and Louise. **Baptism of Hilda Ottilie Liedle** the same day. |
 | About 11 August 1904 | Otto Bruntsch, Gottlieb's son-in-law and a pastor at Jewell, stands in for Reinhardt at a funeral.[^bruntsch] |
+| 31 December 1904 | After the evening service Reinhardt read out the year’s totals: **29 births, 8 deaths and 6 weddings**.[^report-1904] |
 | 3 May 1905 | Funeral of Louise. Reinhardt preached. |
 | 13 June 1905 | Burial of Anna Netzer, aged ten |
 | 18 March and 2 December 1906 | Marriages of Magdalena and Therese Klein to Eduard and Andreas Stickel. Johannes Klein's sketch names both couples. |
@@ -221,12 +222,14 @@ Dates are from Wahl's indexes, which cover the parish and don't state where a ce
 | 1 June 1920 | Marriage of Dr. R. Henry Isaak and Lorchen Schamber |
 | January 1921 | Burial of Gottlieb in Eureka |
 
+**How complete is the index?** For 1904 it matches the pastor’s own count exactly. The baptisms of that year run from no. 995 to 1023, which makes 29. The deaths are nos. 203–210 and the marriages nos. 176–181. One more baptism of October 1904 stands out of order at no. 1079. This is one year’s test. It gives some weight to a missing entry, but the index still has to be read against the films.[^report-1904][^births][^deaths][^marriages]
+
 ### The golden wedding
 
 *Die Eureka Post* of 21 December 1904 gives the fullest account. See the [translation](../../sources/dakota/gottlieb-isaak-golden-wedding-1904.md) and [Gottlieb's dossier](../people/gottlieb-isaak-1834.md).
 
 - **At church**, Saturday 17 December, 7:30 in the evening. Every seat was taken. Louise wore a golden wreath and Gottlieb a golden boutonniere, sent by their youngest son from Sheboygan. Reinhardt gave them a Bible from the congregation.
-- **At the city hall**, supper for about 200, with the Eureka band and the boys of the Neuherz Orchestra, then games and dancing. They received $125.
+- **At the city hall**, supper for about 200, with the Eureka band and the boys of the Neuherz Orchestra, then games and dancing. They received $125. Their teacher, Franz Neuherz, had left for Aberdeen on 5 December to start a music school there.[^neuherz]
 - **In Gottlieb's words**, it was “the first ever in Eureka,” “the entire town took part in it,” and it “had been arranged by the Evangelical Lutheran Zion Church.”[^memoir] He is the only one to say who organized it.
 - **For others**, Reinhardt collected $25 for the orphanage at Sioux Falls.
 - The English *Eureka Post* adds that Mrs. John Klein escorted her father and Mr. Klein his mother-in-law.[^post-en]
@@ -283,6 +286,10 @@ Dates are from Wahl's indexes, which cover the parish and don't state where a ce
 [^schamber]: *Eureka 1887–1937*, [“Philip Schamber”](../../sources/dakota/eureka-1887-1937.md#philip-schamber), pp. 151–52, “arrived here with two carloads.”
 
 [^memoir]: Gottlieb Isaak, [autobiography](../../sources/dakota/gottlieb-isaak-1834-1921-autobiography.md), paragraph beginning “So with this we, mother and I.” The details are in parentheses in the translation, so they may be Gottlieb's or a later hand's.
+
+[^report-1904]: *Die Eureka Post*, [4 January 1905, p. 5](https://www.loc.gov/resource/sn99062854/1905-01-04/ed-1/?sp=5), column 2, “Pastor H. Reinhardt von der hiesigen luth. Zionsgemeide,” read on the scan: “29 Geburten, 8 Todesfälle und 6 Trauungen.” The Saturday was 31 December.
+
+[^neuherz]: *Die Eureka Post*, [7 December 1904, p. 5](https://www.loc.gov/resource/sn99062854/1904-12-07/ed-1/?sp=5), “Prof. Franz Neuherz begab sich am Montag nach Aberdeen.”
 
 [^bruntsch]: *Die Eureka Post*, [10 August 1904, p. 5](https://www.loc.gov/resource/sn99062854/1904-08-10/ed-1/?sp=5), obituary of Mr. Stückle, “Pastor Otto Bruntsch von Jewell.” Machine-read text only. It says the funeral is “tomorrow.”
 

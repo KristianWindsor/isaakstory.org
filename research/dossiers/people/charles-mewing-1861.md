@@ -24,13 +24,13 @@ places:
 
 # Charles Hermann Mewing (1861–1907)
 
-Last researched 2026-12-26.
+Last researched 2026-12-29.
 
 Mewing was [David Isaak’s](david-isaak-1860.md) partner in [the hardware store at Eureka](../places/mewing-isaak-hardware.md). His life can now be followed from paper to paper, and the store was one chapter of it. **He had opened his own hardware shop in 1884, five years before he came to Eureka.** A Big Stone City newspaper reports him settling there and shipping his stock on **3 April 1889**.[^arrive] He later built a flour mill at Mound City, supplied the Standing Rock Agency, kept the post office at Herreid and died in Seattle aged 45.[^obit]
 
 **What we still can’t say.** Nobody recorded how he and David met, what each put into the business in 1890, or when Mewing sold his share. He was called “of Mound City” by May 1897. The change of firm reached a trade paper only in May 1899.[^yates][^iron]
 
-**Resume here.** Ask for the deeds to Lot 1, Block 2, Eureka, from 1889 to 1899 at the McPherson County Register of Deeds. They could date both the purchase and Mewing’s exit. Then search the Bureau of Land Management’s records for the “claim adjoining that town” he was said to have secured in May 1889.[^claim]
+**Resume here.** Ask for the deeds to Lot 1, Block 2, Eureka, from 1889 to 1899 at the McPherson County Register of Deeds. They could date both the purchase and Mewing’s exit. Then search the Bureau of Land Management’s records for the “claim adjoining that town” he was said to have secured in May 1889. A 1904 advertisement says where to look, [half a mile north of Eureka](#the-mewing-property).[^claim][^property]
 
 ## One man, two first names
 
@@ -75,6 +75,10 @@ He was brought to America as a child. The obituary says at age two, with the fam
 
 The *Herald* puts Eureka in Campbell County. It is in McPherson.
 
+### The Mewing property
+
+From 28 September to 28 December 1904 Dr. W. C. Boteler of Frederick, Maryland, advertised **two quarter sections half a mile north of Eureka**, “known as the Mewing property.” They were also only half a mile from the depot. The town herd had always been pastured there. The land bordered on John Keim’s, had two wells and had a hundred acres under the plow. The name and the distance both suit the claim of May 1889. Two quarters would be more than one homestead entry. Boteler was an eye, ear, nose and throat specialist who visited Eureka to see patients. How he came to own the land is unknown. Search patents in T127N R73W around Section 35 under Mewing, then the deeds from Mewing to Boteler.[^property]
+
 ## When did he leave the store?
 
 - **February 1894.** The milling press still calls the owners of the new Mound City mill “Mewing & Bohlander **of Eureka**”.[^mill]
@@ -106,6 +110,8 @@ What became of the mill after 1900 is unknown. Mewing wrote to the grain press f
 
 In September 1901 he was among the directors of a new bank at Herreid, on the Soo Line.[^bank] The obituary puts the family’s move in 1903, and has him keeping the post office and a grocery. He is postmaster in the 1906–07 gazetteer.[^obit][^polk]
 
+**A juror at Deadwood.** On Friday, 12 May 1905, he came through Artas and Eureka on his way to Deadwood, where he was to serve on a jury in the federal court.[^jury]
+
 **The move west was in March 1907.** The obituary says “last year”. The February paper has the family in Linton until 2 March, then bound for Vancouver, British Columbia.[^vancouver] By October he was in Seattle and home after three weeks in hospital.[^hospital]
 
 **24 or 25 November?** The first report says he died on Sunday, which was the 24th. The obituary gives the 25th, a Monday, as does the grave memorial.[^telegram][^obit][^grave] The article follows the obituary. The cause was given as uræmia.
@@ -118,8 +124,8 @@ He married Caroline Britzius at Oak Ridge, Minnesota, on 12 September 1882.[^obi
 
 | Name | Born | Notes |
 |---|---|---|
-| Rozetta L. | September 1884 | Married Earl T. Atha of Linton at Herreid, 18 September 1904.[^census][^wedding] |
-| Lillian (Lilly L.) | May 1886 or 1887 | Married Jakob A. Lang at Mound City by June 1905.[^lang] The *Herald* of 6 May 1887 reports “another girl baby”, so 1887 is likely.[^baby] |
+| Rozetta L. | September 1884 | Married Earl T. Atha of Linton at Herreid, 18 September 1904.[^census][^wedding] Early in June 1905 Caroline went to Linton to meet a new grandchild. It was probably Rozetta’s, as Lillian had only just married.[^lang] |
+| Lillian (Lilly L.) | May 1886 or 1887 | Visited her brother-in-law Earl Atha at Linton in April 1905. Married Jakob A. Lang, who managed the lumber yard there, at Mound City by 7 June.[^visit-1905][^lang] The *Herald* of 6 May 1887 reports “another girl baby”, so 1887 is likely.[^baby] |
 | Walter W. | October 1891 | Born during the Eureka years.[^census] |
 | Earl M. | November 1896 | Born during the Eureka years.[^census] |
 | Leona | October 1899 | The obituary has Leone, 9.[^census][^obit] |
@@ -175,7 +181,10 @@ Two store photographs carry his name in later handwriting. Outside, it is writte
 [^grain]: *The Grain Dealers Journal*, [10 September 1902, p. 252](../../sources/dakota/newspapers/charles-mewing-notices-1884-1908.md#10-september-1902).
 [^census]: [1900 census, Mound City](../../sources/dakota/1900-census-mound-city-charles-mewing.md), sheet 10B, lines 66–75. H. H. Drews is on line 56 of the [same sheet](https://archive.org/details/12thcensusofpopu1547unit/page/n579/mode/1up).
 [^wedding]: *Emmons County Record*, [23 September 1904, p. 2](../../sources/dakota/newspapers/charles-mewing-notices-1884-1908.md#23-september-1904).
-[^lang]: *Die Eureka Post*, [7 June 1905, p. 5](https://www.loc.gov/resource/sn99062854/1905-06-07/ed-1/?sp=5), read from the text layer. J. H. Fischer married them at Mound City.
+[^lang]: *Die Eureka Post*, [7 June 1905, p. 5](https://www.loc.gov/resource/sn99062854/1905-06-07/ed-1/?sp=5), read on the scan: “Frau C. H. Mewing hat sich nach Linton begeben um Bekanntschaft mit ihrem neuen Enkelkind zu machen. Jakob A. Lang von Linton und Lillian Mewing von Herreid wurden in Mound City von Richter J. H. Fischer getraut und haben sich in Linton häuslich niedergelassen, wo der Bräutigam Manager der Lumber Yard ist.”
+[^visit-1905]: *Die Eureka Post*, [26 April 1905, p. 5](https://www.loc.gov/resource/sn99062854/1905-04-26/ed-1/?sp=5): “Frl. Lillie Mewing von Herreid ist auf Besuch bei ihrem Schwager Earl Atha in Linton.”
+[^jury]: *Die Eureka Post*, [17 May 1905, p. 5](https://www.loc.gov/resource/sn99062854/1905-05-17/ed-1/?sp=5): “C. H. Mewing von Herreid kam letzten Freitag über Artas nach Eureka um sich nach Deadwood, S. D. zu begeben, wo er als Geschworener am Vereinigten Staaten Gericht fungiren soll.”
+[^property]: *Die Eureka Post*, [21 December 1904, p. 8](https://www.loc.gov/resource/sn99062854/1904-12-21/ed-1/?sp=8), [“Zu verkaufen 320 Acker Land”](../../sources/dakota/newspapers/die-eureka-post-1904-12-21.md#zu-verkaufen-320-acker-land). On the doctor see the issue of [3 May 1905](../../sources/dakota/newspapers/die-eureka-post-1905-05-03.md#dr-wm-c-boteler).
 [^vancouver]: *Emmons County Record*, [21 February 1907, p. 3](../../sources/dakota/newspapers/charles-mewing-notices-1884-1908.md#21-february-1907).
 [^hospital]: *Emmons County Record*, [24 October 1907, p. 3](../../sources/dakota/newspapers/charles-mewing-notices-1884-1908.md#24-october-1907).
 [^telegram]: *Emmons County Record*, [28 November 1907, p. 3](../../sources/dakota/newspapers/charles-mewing-notices-1884-1908.md#28-november-1907).

@@ -208,9 +208,11 @@ They moved to Eureka in 1892.[^obituary] In 1900 the couple lived alone, probabl
 
 **17 December 1904.** At Zion Lutheran Church she wore a golden wreath that Emanuel had sent from Sheboygan. Her son-in-law John Klein escorted her. About two hundred guests ate at the city hall. The paper gave her age as 67 and counted nine children, forty grandchildren and two great-grandchildren.[^golden][^golden-english] Hilda Liedle, probably one of the two, was [baptized that day](../places/zion-lutheran-church-eureka.md#the-golden-wedding).
 
+**April 1905.** On 7 April her daughter Antonia had a son at Jewell, North Dakota. Daniel was living there with Antonia and Otto Bruntsch. He spent Good Friday, 21 April, with his parents in Eureka. The *Post* of 26 April puts “his mother” on the sick list.[^april]
+
 **1 May 1905.** She died at eight on a Monday morning.[^obituary] Gottlieb says she had been in pain “for years” and that it became “almost intolerable” and kept her in bed.[^illness] No cause is named. The funeral was on Wednesday, 3 May, with Pastor H. Reinhardt. The notices don’t name the cemetery. The [directory at Zion Lutheran Cemetery](../../sources/dakota/zion-lutheran-cemetery-eureka-isaak-entries.md) now places Louise and Gottlieb together in Block 2, Lot 5. That confirms the earlier inference from his return for burial. Its entry for Louise gives March 1, but [the contemporary notice and church index favor May](../places/zion-lutheran-cemetery-eureka.md#reading-the-directory). The obituary misprints April. See [the evidence for the date](gottlieb-isaak-1834.md#when-was-louises-funeral). Emanuel had arrived on the Monday. Magdalena came from Manhaven with two children on the Friday, too late.[^visitors]
 
-The obituary calls her “the wife of Gottlieb Isaak” and never gives her first name. It closes with a poem in the voice of the dead, asking the family not to weep.[^obituary]
+The obituary opens with “the wife of Gottlieb Isaak, **Louise née Schulz**.” It is the only newspaper notice found so far that gives her maiden name. An earlier transcription missed the words, and this dossier used to say that the paper never named her. The notice closes with a poem in the voice of the dead, asking the family not to weep.[^obituary]
 
 ## The portrait
 
@@ -273,7 +275,8 @@ These are his words, in translation, nine years after her death. They show how h
 [^dedication]: Gottlieb Isaak, [autobiography](../../sources/dakota/gottlieb-isaak-1834-1921-autobiography.md), Eureka, 17 March 1914, trans. Otto Wenzel, dateline and the paragraph “I desire to dedicate.”
 [^census1900]: 1900 U.S. census, Eureka, ward 3, ED 232, [sheet 5A, lines 33–34](https://archive.org/details/12thcensusofpopu1552unit/page/n89/mode/1up), dwelling 88.
 [^zion]: Dale Lee Wahl, [*Eureka SD Lutheran Death Records*](https://odessa3.org/collections/churches/link/eurekad.txt), Odessa Digital Library, 1999, no. 219, p. 356.
-[^obituary]: “Gestorben,” *Die Eureka Post*, 3 May 1905, [p. 4](https://www.loc.gov/resource/sn99062854/1905-05-03/ed-1/?sp=4). [Translation](../../sources/dakota/louise-schulz-isaak-1838-1905-obituary.md).
+[^obituary]: “Gestorben,” *Die Eureka Post*, 3 May 1905, [p. 4](https://www.loc.gov/resource/sn99062854/1905-05-03/ed-1/?sp=4). [Translation](../../sources/dakota/louise-schulz-isaak-1838-1905-obituary.md). The faint opening lines, with “Louise geb. Schulz,” were reread on the scan on 29 December 2026.
+[^april]: *Die Eureka Post*, 26 April 1905, [p. 5](https://www.loc.gov/resource/sn99062854/1905-04-26/ed-1/?sp=5), “In der Familie von Rev. Otto Bruntsch” and “Daniel Isaak.” The paper spells the pastor’s name Brunch in the second item. [German](../../sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910-de.md#26-april-1905) and [English](../../sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910.md#april-26-1905).
 [^pedersen]: Brent Pedersen, [family tree, person I13613](https://www.brpedersen.com/genealogy/getperson.php?personID=I13613), last changed March 2026, read 26 December 2026.
 [^census1880]: 1880 U.S. census, Armstrong County, Dakota Territory, [ED 93](../../sources/dakota/1880-census-armstrong-county-ed-93.md#page-no-3), pp. 3–4, dwellings 22–24, 30 and 32.
 [^farmholders]: David Treichel, [list of the first farmholders](../../sources/bessarabia/kulm-first-farmholders-1816-1817-de.md). On origins see [the founding of Kulm](../places/kulm-bessarabia.md#a-valley-then-a-hill).

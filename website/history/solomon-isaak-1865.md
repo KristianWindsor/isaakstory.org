@@ -42,7 +42,9 @@ In 1910 Solomon built [a new elevator](/eureka/#1913/elevator) with room for 20,
 
 ## Public office
 
-Solomon was a charter member of the Eureka Fire Company in 1896. He represented the first ward on the city council in 1904. Three men sought the nomination for his seat that April. Solomon withdrew after the first ballot, leaving John Liedle and Christian Wentz in the running. The following year the ward elected him to the school board.[^fire][^office]
+Solomon was a charter member of the Eureka Fire Company in 1896. He represented the first ward on the city council in 1904. Three men sought the nomination for his seat that April. Solomon withdrew after the first ballot, leaving John Liedle and Christian Wentz in the running.[^fire][^office]
+
+In April 1905 the ward elected him to the school board. Five weeks later the voters approved $10,000 for a new schoolhouse by a majority of four, but the brick school went up only after a second vote in 1909. Solomon was elected to the board again in 1906.[^school]
 
 ## The family on Third Street
 
@@ -86,7 +88,8 @@ Solomon died on December 29, 1941. Maria died on May 21, 1952. They share a ston
 [^threshers]: *Eureka Post*, [August 12, 1904](https://www.loc.gov/resource/sn99062853/1904-08-12/ed-1/?sp=1), p. 1, column 2. · [Transcription](../../research/sources/dakota/newspapers/eureka-post-grain-trade-1902-1906.md#august-12-1904)
 [^build]: [*The American Elevator and Grain Trade*, September 15, 1910, p. 146](https://archive.org/details/CAT31053470211/page/n37/mode/1up). Sanborn, [December 1913, sheet 1](https://www.loc.gov/resource/g4184em.g082301913/?sp=1). · [Transcription](../../research/sources/dakota/eureka-elevator-notices-1892-1926.md#september-15-1910)
 [^fire]: “The Eureka Fire Department,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 213. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#the-eureka-fire-department)
-[^office]: *Die Eureka Post*, [April 13, 1904](https://www.loc.gov/resource/sn99062854/1904-04-13/ed-1/?sp=4) and [May 3, 1905](https://www.loc.gov/resource/sn99062854/1905-05-03/ed-1/?sp=4), p. 4. *Eureka Post*, [April 15, 1904, p. 1](https://www.loc.gov/resource/sn99062853/1904-04-15/ed-1/?sp=1), “Mass Convention.” · [English translation](../../research/sources/dakota/newspapers/die-eureka-post-1904-04-13-city-council.md) · [Transcription](../../research/sources/dakota/newspapers/die-eureka-post-1905-05-03.md)
+[^office]: [*Die Eureka Post*, April 13, 1904, p. 4](https://www.loc.gov/resource/sn99062854/1904-04-13/ed-1/?sp=4). [*Eureka Post*, April 15, 1904, p. 1](https://www.loc.gov/resource/sn99062853/1904-04-15/ed-1/?sp=1), “Mass Convention.” · [English translation](../../research/sources/dakota/newspapers/die-eureka-post-1904-04-13-city-council.md)
+[^school]: *Die Eureka Post*, [May 3, 1905, p. 4](https://www.loc.gov/resource/sn99062854/1905-05-03/ed-1/?sp=4), [May 24, 1905, p. 5](https://www.loc.gov/resource/sn99062854/1905-05-24/ed-1/?sp=5), and [April 25, 1906, p. 5](https://www.loc.gov/resource/sn99062854/1906-04-25/ed-1/?sp=6). [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), pp. 183–184. · [English translation](../../research/sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910.md) · [Research notes](../../research/dossiers/people/solomon-isaak-1865.md#a-seat-on-the-city-council)
 [^house]: [*Eureka Post*, January 20, 1905, p. 1](https://www.loc.gov/resource/sn99062853/1905-01-20/ed-1/?sp=1). · [Transcription](../../research/sources/dakota/newspapers/eureka-post-1905-isaak-houses.md)
 [^home]: U.S. census, Eureka, [1930, sheet 3A, lines 20–23](https://archive.org/details/15thcensus2227unit/page/n12/mode/1up) and [1940, sheet 6B, lines 47–52](https://catalog.archives.gov/medialz/census-1940/T627/SD/m-t0627-03861/m-t0627-03861-00583.jpg).
 [^band]: [Eureka City Band, 1922](https://digitalcollections.northern.edu/digital/collection/Eureka/id/771/rec/1), Eureka Pioneer Museum Collection. · [Photograph and roster](/photo-gallery)

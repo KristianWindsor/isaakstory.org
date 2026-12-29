@@ -270,7 +270,7 @@ Another five-and-ten, the **Ben Franklin Store**, advertised in the next availab
 [^booster]: Eureka High School, [1951 yearbook, p. 50](https://core-docs.s3.amazonaws.com/documents/asset/uploaded_file/1366953/1951.pdf#page=54), PDF image 54, “EHS Boosters,” fourth notice down on the right opposite Eureka Equity Exchange. [School archive](https://www.eureka.k12.sd.us/browse/227631).
 
 [^cream]: [*Die Eureka Post*, 14 November 1906, image 6](https://www.loc.gov/resource/sn99062854/1906-11-14/ed-1/?sp=6), Albert’s notice above Emma Schwalen.
-[^cream1910]: [*Die Eureka Post*, 30 June 1910, p. 5](https://www.loc.gov/resource/sn99062854/1910-06-30/ed-1/?sp=5), “An die Rahmproduzenten von Eureka und Umgegend!”
+[^cream1910]: [*Die Eureka Post*, 30 June 1910, p. 5](https://www.loc.gov/resource/sn99062854/1910-06-30/ed-1/?sp=5), “An die Rahmproduzenten von Eureka und Umgegend!” [German](../../sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910-de.md#30-juni-1910) and [English](../../sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910.md#june-30-1910).
 
 [^ten]: [1910, Eureka, ED 299, 3B](https://archive.org/details/13thcensus1910po1483unit/page/n394/mode/1up), lines 84–88. [Extract](../../sources/dakota/1910-census-eureka-david-isaak.md).
 

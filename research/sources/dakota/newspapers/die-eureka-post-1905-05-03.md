@@ -12,6 +12,9 @@ relevance: "Includes the death notice of Louise Isaak née Schulz, the wife of G
 transcription: "AI-assisted transcription from the Library of Congress page scans (Fraktur), cleaned and re-paragraphed. Pages 4, 5 and 8 were reread against the full-resolution scans. The other pages were not and may contain serious misreadings. Uncertain readings are in [brackets], illegible ones marked [unleserlich]."
 pages: 8
 note: "The obituary on p. 4 prints “3. April” for the funeral, but the Klein notice on 10 May (p. 5, column 2) points to Wednesday, 3 May 1905. The scan of page 8 is a double exposure."
+related:
+  - "die-eureka-post-isaak-keim-notices-1904-1910.md: English translation of the council reports and the Isaak & Gebrüder Keim advertisement."
+  - "../louise-schulz-isaak-1838-1905-obituary.md: English translation of the death notice."
 ---
 
 <!-- source_page: 1 -->

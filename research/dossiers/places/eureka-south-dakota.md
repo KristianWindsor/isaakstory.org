@@ -126,7 +126,7 @@ A one-storey dwelling is on Lot 7 by 1893. In 1898 its number is 501. In 1900 Da
 
 Richard A. Isaak’s chart calls David’s daughter **Josephine** a music teacher. The jubilee book names her as Zion’s organist in 1937.[^zion-book] In **1948** the congregation honored its organist Josephine Isaak for 45 years of service. The [church](zion-lutheran-church-eureka.md) and [cemetery](zion-lutheran-cemetery-eureka.md) have their own dossiers. Zion’s 1964 history puts David on the [committee considering a church building](../people/david-isaak-1860.md#the-funeral-and-the-return-to-camp) in summer **1891**, before the November date of his deed. Neither item gives an address.[^chart][^church][^deed-1891]
 
-**Solomon and Maria.** The enumerator put the flour and feed dealer on First Avenue in the first ward. The revised dwelling number 201 sits one line above his name. They hadn’t yet moved to Lot 6, at Third. C. B. Foncannon [sold them that house in January 1905](../people/solomon-isaak-1865.md#bought-from-c-b-foncannon-in-1905), and their address of 1900 is unknown.[^foncannon] The east half of Lot 5 on the same block appears separately in 1914 and 1934. The west half intervenes between that strip and Lot 6. The 1905 city election returns also put Salomon Isaak in the first ward, elected to fill a school board vacancy with 15 votes.[^school][^c1900-s][^deed-list][^plats][^sb-1898-3][^sb-1913-2]
+**Solomon and Maria.** The enumerator put the flour and feed dealer on First Avenue in the first ward. The revised dwelling number 201 sits one line above his name. They hadn’t yet moved to Lot 6, at Third. C. B. Foncannon [sold them that house in January 1905](../people/solomon-isaak-1865.md#bought-from-c-b-foncannon-in-1905), and their address of 1900 is unknown.[^foncannon] The east half of Lot 5 on the same block appears separately in 1914 and 1934. The west half intervenes between that strip and Lot 6. The 1905 city election returns also put Salomon Isaak in the first ward, elected to fill a school board vacancy with 18 votes.[^school][^c1900-s][^deed-list][^plats][^sb-1898-3][^sb-1913-2]
 
 The 1937 town history identifies Lot 6 as Solomon’s residence. The Milwaukee Land Company donated it for a proposed water tower. The city built elsewhere and the writer says “The Solomon Isaak residence now stands on this site.” A one-storey house already stood on the lot in November 1893.[^water-book][^sb-1893]
 
@@ -681,6 +681,29 @@ The adjacent 1904 profiles of Salomon Isaak and John Keim date the partnership t
 - **Elevators.** The 1898 map labels Wm. Robb’s elevator. The 1913 sheet explicitly dates the Solomon Isaak elevator to **1910**, too late to be the original purchase in the 1900–01 accounts. It shows crib construction, capacity 20,000 bushels, a gasoline engine, one cleaner and no lights. The crib is roughly 23 × 32 feet in plan, and 23 × 30 on the 1921 sheet. Preserve the separate height markings of 42 and 66 feet. In 1921 the capacity is the same, power electric, and the drawing marks 42 and 60 feet. Page 278 dates demolition and replacement to 1910 too. Its claim that John Keim and Solomon bought an elevator from William **Rapp** in 1902 needs a separate test from the feed-store story. See [the competing business accounts](../people/solomon-isaak-1865.md#which-elevators-belonged-to-the-firm).[^trade-book] The revised sheet 4 names S. Isaak Grain Co. but gives **1916** as the build year. An Isaak elevator was already there in 1913. A replacement remains possible. An old elevator [stands there now](#the-isaak-elevator). None of these maps proves continuous ownership of the site.[^revision39][^sb-1898-3][^sb-1913-1][^sb-1921-4]
 - **Later management.** In 1910 Solomon was a grain dealer and David a general merchant. The 1937 biography says Walter J. took over in 1920 and died in 1935. *Life* describes Solomon bedridden at 72 and refers to a son managing the company without naming him. The [company history](../../sources/dakota/eureka-1887-1937.md#isaak-grain-company) names **Theo. and Edwin S. Isaak** as general managers across three towns in 1937. It puts Walter’s partnership in 1920 and his father’s withdrawal several years later. [Which son the magazine meant](../people/solomon-isaak-1865.md#who-took-over) remains open.[^trade-book] The 1939 index still lists the company. The name on a building cannot establish who managed it. The elevator passage in the introduction to Gottlieb’s memoir is a later contributor’s comment.[^c1910-sons][^solomon][^life-21][^sb-1921-1][^memoir]
 
+### The saloon votes
+
+The city history says the sale of liquor was put to the voters “for the first time” in 1907. The council’s returns in the German *Post* show the question on the ballot in **1905** and **1906** too. Those votes answered “Shall intoxicating liquors be sold at retail.” The book describes the later ones as votes on forbidding it, so the winning side changes from yes to no.[^saloon-returns][^saloon-book]
+
+| Election | For the saloons | Against | Source |
+|---|---|---|---|
+| 18 April 1905 | [53] | 10 | *Post*[^saloon-returns] |
+| 17 April 1906 | 35 | 8 | *Post*[^saloon-returns] |
+| 1907 | 104 | 11 | City history[^saloon-book] |
+| 1909 | 103 | 20 | City history |
+| 1910 | 147 | 45 | City history |
+| 1911 | 138 | 52 | City history |
+| 1912 | 115 | 33 | City history |
+| 1914 | 108 | 21 | City history |
+| 1915 | 104 | 45 | City history |
+| 1916 | 98 | 117 | City history, “voted dry for the first time” |
+
+The book mentions no liquor vote in 1908 or 1913. Its silence doesn’t rule one out. Earlier returns, especially 1902–04, are unread.[^saloon-book]
+
+### Council and school business, 1904–06
+
+The [council reports in the German *Post*](../../sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910.md) give details that the city history leaves out. In June 1905 the council contracted for crossings at Market and Main, 368 feet if the blurred figure is read correctly, and gave the owners of the **windmill and tank on Market Square** a choice between repairing and removing them. It bought a strip four rods wide along the south side of the NW¼ of Section 35 from Jakob Keim for a road. In December 1904 it insured the fire hall for $1,000. For the school board and the bond vote see [Solomon’s dossier](../people/solomon-isaak-1865.md#a-seat-on-the-city-council).[^council-1905][^school]
+
 ### News and radio
 
 A useful distinction for local searches is the two editions of the *Post*. Richter describes a four-page English paper and an eight-page German one, with local items on page 5 of his German example. The property notices here are in German. The 1906 household report is in English.[^richter][^stegmeier][^return]
@@ -909,7 +932,13 @@ The notes below give the individual pages and entries. Web sources checked 24–
 [^register]: Bureau of Navigation, *Amateur Radio Stations of the United States*, 30 June 1920, [p. 95](https://leehite.org/callbooks/Amateur_Radio_Stations_of_the_US_June_1920.pdf#page=95), [p. 99](https://leehite.org/callbooks/Amateur_Radio_Stations_of_the_US_June_1920.pdf#page=99) and [p. 109](https://leehite.org/callbooks/Amateur_Radio_Stations_of_the_US_June_1920.pdf#page=109). [Transcription](../../sources/dakota/eureka-wireless-call-books-1920-1925.md#edition-june-30-1920).
 [^last]: *Amateur Radio Stations of the United States*, 9PI, [30 June 1923, p. 282](https://leehite.org/callbooks/Amateur_Radio_Stations_of_the_US_June_1923.pdf#page=284), [30 June 1924, p. 263](https://leehite.org/callbooks/Amateur_Radio_Stations_of_the_US_June_1924.pdf#page=265) and [30 June 1925, p. 258](https://leehite.org/callbooks/Amateur_Radio_Stations_of_the_US_June_1925.pdf#page=262). [Transcription](../../sources/dakota/eureka-wireless-call-books-1920-1925.md#edition-june-30-1923).
 [^watkins]: [*Die Eureka Post*, 21 December 1904](../../sources/dakota/newspapers/die-eureka-post-1904-12-21.md), [p. 5](https://www.loc.gov/resource/sn99062854/1904-12-21/ed-1/?sp=5), far right, “Sehr wichtig für alle”, signed David Isaak.
-[^school]: [*Die Eureka Post*, 3 May 1905](../../sources/dakota/newspapers/die-eureka-post-1905-05-03.md), [p. 4](https://www.loc.gov/resource/sn99062854/1905-05-03/ed-1/?sp=4), column 3, council returns of the 18 April election, “Für Mitglied des Schulraths” and “Auf Antrag wurden”.
+[^school]: [*Die Eureka Post*, 3 May 1905](../../sources/dakota/newspapers/die-eureka-post-1905-05-03.md), [p. 4](https://www.loc.gov/resource/sn99062854/1905-05-03/ed-1/?sp=4), column 3, council returns of the 18 April election, “Für Mitglied des Schulraths” and “Auf Antrag wurden”. [English](../../sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910.md#may-3-1905).
+
+[^saloon-returns]: Same returns, “Die Frage.” The number 53 is hard to read. *Die Eureka Post*, 25 April 1906, [printed p. 5, image 6](https://www.loc.gov/resource/sn99062854/1906-04-25/ed-1/?sp=6), “Stadtrath.” [English](../../sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910.md#april-25-1906).
+
+[^saloon-book]: *Eureka 1887–1937*, [city history](../../sources/dakota/eureka-1887-1937.md#history-of-the-city-of-eureka), pp. 23–25, the paragraphs beginning “The election of 1907,” “The spring election of 1909,” “The election of 1910,” and so on through 1916.
+
+[^council-1905]: *Die Eureka Post*, 7 December 1904, [p. 4](https://www.loc.gov/resource/sn99062854/1904-12-07/ed-1/?sp=4), council of 5 December, and 7 June 1905, [p. 4](https://www.loc.gov/resource/sn99062854/1905-06-07/ed-1/?sp=4), council of 3 June. [English](../../sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910.md#june-7-1905).
 [^views]: [Eureka photographs and postcards](../../sources/dakota/eureka-views.md), reference pp. 26 and 30 (Eureka Pioneer Museum 328 and 95, names on mounts), pp. 31 and 33 (CardCow 434083 and 415650) and p. 35 (photographer unknown, posting attributed in the collection). The catalog links are leads supplied with the reproductions.
 [^yard]: Sanborn, [November 1893, sheet 2](https://www.loc.gov/resource/g4184em.g082301893/?sp=2), east side of Market, Block 4, 203, 205½ and 207½, railway strip opposite Pfeffer and Jno. Ell & Co. Compare [sheet 1](https://www.loc.gov/resource/g4184em.g082301893/?sp=1), City Hall, and [October 1898, sheet 1](https://www.loc.gov/resource/g4184em.g082301898/?sp=1) for later elevator heights.
 [^college-plan]: Sanborn, [1913, sheet 5](https://www.loc.gov/resource/g4184em.g082301913/?sp=5), college inset, and [1921, sheet 1](https://www.loc.gov/resource/g4184em.g082301921/?sp=1), revised inset.

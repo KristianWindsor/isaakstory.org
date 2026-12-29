@@ -12,6 +12,9 @@ scope: "Complete eight-page issue: Associated Press wire news, feuilleton, South
 relevance: "The local-news section reports the golden wedding of Gottlieb Isaak and his wife (Eureka, 17 December 1904), prints the couple's Danksagung, and names Pastor Otto Bruntsch, Imanuel Isaak, Jakob and Gottlieb Klein, and Jakob Hezel; a David Isaak advertisement appears nearby. Page 2 has an advertisement of his brother Solomon's firm, Isaak & Gebrüder Keim."
 transcription: "AI-assisted transcription from the Library of Congress page scans (Fraktur), cleaned and re-paragraphed. Page 5, the masthead, the first advertisement on page 2 and the local advertisements on pages 7 and 8 were reread against the scans. The rest was not and may contain serious misreadings. Uncertain readings are in [brackets], illegible ones marked [unleserlich]."
 pages: 8
+related:
+  - "die-eureka-post-isaak-keim-notices-1904-1910.md: English translation of the Isaak & Gebrüder Keim advertisement."
+  - "../gottlieb-isaak-golden-wedding-1904.md: English translation of the golden wedding article and local notices."
 ---
 
 <!-- source_page: 1 -->
