@@ -222,6 +222,19 @@
       "url": "https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/people/august-isaak-1833.md",
       "links": []
     },
+    "john-k-land": {
+      "title": "1910 plat map index, Hutchinson County",
+      "url": "https://www.odessa3.org/collections/land/sodak/link/hutch-sd.txt",
+      "links": [["Research notes", "https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/people/johann-isaak-1852.md#the-farm"]]
+    },
+    "johann-1852": {
+      "title": "Johann and Louise Isaak in the 1900 census",
+      "url": "https://archive.org/details/12thcensusofpopu1550unit/page/n738/mode/1up",
+      "links": [
+        ["Transcription", "https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/johann-and-gottfried-isaak-census-1900-1940.md#johann-isaak-dwelling-93"],
+        ["Research notes", "https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/people/johann-isaak-1852.md#one-man-in-five-sets-of-records"]
+      ]
+    },
     "johann-1842": {
       "title": "Research notes on Johann Isaak",
       "url": "https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/people/johann-isaak-1842.md",
@@ -614,16 +627,18 @@
     },
     {
       "id": "isaak-john",
-      "name": "John Isaack",
+      "article": "johann-isaak-1852",
+      "name": "John K. Isaak",
       "dwellings": [17],
       "people": [["John Isaack", "28", "Head", "Russia"], ["Lois Isaack", "25", "Wife", "Russia"]],
       "census": [["census", "p. 3, lines 10–11", "https://archive.org/details/10thcensus0112unit/page/n738/mode/1up"]],
       "occupation": "Farmer",
-      "also": ["Isaak", "Isaac", "Louise Hass"],
+      "also": ["Johann Isaak", "Isaac", "Louise Hass"],
       "near": {
         "grade": "village",
-        "why": "He was probably the Johann Isaak who lived at Mannsburg with his wife Louise Hass from 1875 to 1879. August Isaak had a house there in 1863 and a child registered there in 1867. No record puts the two together. His parents aren’t established, so his relationship to August and Gottlieb is open.",
+        "why": "Johann and his wife Louise Hass lived at Mannsburg from 1875 to 1879. August Isaak had a house there in 1863 and a child registered there in 1867. No record puts the two households together there.",
         "refs": [
+          ["johann-1852", "ED 190, sheet 7B, lines 61–67"],
           ["births-1870s", "film 1884064/1, p. 778, no. 38"],
           ["mannsburg", "the 74 tenants by house number, p. 3"],
           ["sd-births", "John K. Isaak, 18 November 1880", "https://genealogytrails.com/sdak/hutchinson/birthsIK.html"]
@@ -631,16 +646,15 @@
       },
       "stays": [
         {
-          "place": "dennewitz",
-          "years": "1851",
-          "text": "Birth of a Johann Isaak, son of Johann and Dorothea Hehr. Only the name and rough age fit.",
-          "refs": [["births-1850s", "film 1883181/1, p. 195, no. 7"]],
-          "sure": false
+          "place": "kulm",
+          "years": "1852",
+          "text": "Johann was born here in June 1852.",
+          "refs": [["johann-1852", "line 61 and family comparison"]]
         },
         {
           "place": "mannsburg",
           "years": "1875–1879",
-          "text": "Four daughters of Johann Isaak and Louise Hass, from Salome in December 1875 to Rosalia in August 1879. All died as infants. That fits John and “Lois”, 25, who had no children in June 1880. Johann Isaak and Louisa Hasz had a son John in Hutchinson County that November.",
+          "text": "Johann and Louise had four daughters at Mannsburg between December 1875 and August 1879. All four died in infancy. Their son John was born in Hutchinson County in November 1880.",
           "refs": [
             ["births-1870s", "film 1884064/1, p. 778, no. 38"],
             ["births-1870s", "film 1895629/1, pp. 849, 854 and 866"],
@@ -650,12 +664,14 @@
         }
       ],
       "voyage": {
-        "text": "The passenger list hasn’t been found. If this is the Mannsburg couple, they crossed after their daughter Rosalia died there on 28 September 1879.",
-        "refs": [["deaths-1870s", "film 1895629/1, p. 1012, no. 12"]]
+        "text": "Johann and Louise came to Dakota in 1880, after their daughter Rosalia died at Mannsburg on 28 September 1879.",
+        "refs": [["deaths-1870s", "film 1895629/1, p. 1012, no. 12"], ["johann-1852", "lines 61–63"]]
       },
       "home": {"kind": "unknown"},
+      "land": ["11646098932787890404", "1158183198122159894"],
       "maybeLand": ["11259737162822034814", "6178418962672809582"],
-      "landNote": "Johann Isaac and Johann Isaak received land in sections 25–27 in 1884 and 1890. Neither patent has been tied to this household."
+      "landNote": "John K. Isaak later farmed in sections 8 and 9 of Kulm Township. The 1880 census places him in Milltown Township. Another Johann may have received the grants in sections 25–27 there.",
+      "landRefs": [["john-k-land", "John K. and Nath. K. Isaak, T98N R61W"]]
     },
     {
       "id": "hass",
@@ -771,6 +787,7 @@
     },
     {
       "id": "isaak-august",
+      "article": "august-isaak-1839",
       "name": "August Isaak",
       "dwellings": [21],
       "people": [
@@ -819,17 +836,18 @@
     },
     {
       "id": "isaak-gottlieb",
+      "article": "gottlieb-isaak-1834",
       "name": "Gottlieb Isaak",
       "dwellings": [22],
       "people": [
         ["Gotlieb Isaack", "45", "Head", "Russia"],
-        ["Louisa Isaack", "42", "Wife", "Russia"],
+        ["Louisa Isaack", "42", "Wife", "Russia", "louise-schulz-isaak-1838"],
         ["Jacob Isaack", "21", "Son", "Russia"],
-        ["Dauphet Isaack", "20", "Son", "Russia"],
+        ["Dauphet Isaack", "20", "Son", "Russia", "david-isaak-1860"],
         ["Daniel Isaack", "18", "Son", "Russia"],
-        ["Solomon Isaack", "15", "Son", "Russia"],
+        ["Solomon Isaack", "15", "Son", "Russia", "solomon-isaak-1865"],
         ["Wilhelmina Isaack", "13", "Daughter", "Russia"],
-        ["Magdalene Isaack", "10", "Daughter", "Russia"],
+        ["Magdalene Isaack", "10", "Daughter", "Russia", "magdalena-isaak-sailer-1869"],
         ["Amelia Isaack", "8", "Daughter", "Russia"],
         ["Antonia Isaack", "4", "Daughter", "Russia"],
         ["Emanuel Isaack", "1/12", "Son", "Dakota Territory"]

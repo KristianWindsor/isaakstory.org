@@ -28,6 +28,12 @@ People are edited by hand in two files. Record the evidence in the dossier first
 - `colony` names the Hutterite colony the family lived in. It replaces `home`. The map puts the colony at the average position of its `colony` grants.
 - `note` and `noteRefs` add a sentence and its sources.
 
+## Link a biography
+
+Use the biography’s filename without `.md`. Put `"article": "simon-schulz-1846"` on the household for the person in its heading. For someone else in the household, append the slug to that person’s census row, for example `["Dauphet Isaack", "20", "Son", "Russia", "david-isaak-1860"]`. Keep the census spelling.
+
+Both `settlement.json` and `homes.json` work this way. The name on the map panel links to the biography. The [encyclopedia](history.md#links-from-the-rest-of-the-site) adds a button back to the household. A biography belongs to just one household. Check the family and ages before linking namesakes.
+
 ## Rebuild the land
 
 [build-dakota.py](../scripts/build-dakota.py) writes `land.json`, `county.json`, `addresses.json` and `relief.webp`. It never touches the two files above. A grant’s `id` is made from its place and year, so check the households again after a rebuild with new downloads.

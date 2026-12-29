@@ -1,6 +1,7 @@
 // Test the 1880 map's filters, search, places and links against the published data.
 import {readFileSync} from 'node:fs';
 import {strict as assert} from 'node:assert';
+import {showHousehold} from '../website/dakota/js/panel.js';
 import {arrange, findAddresses, finds, inside, isLate, isNeighbor, matches, middle, miles, onMosel, origin, plain, readHash, samePerson, today, totals, unpack, writeHash} from '../website/dakota/js/data.js';
 
 const read = name => JSON.parse(readFileSync(`website/dakota/data/${name}.json`, 'utf8'));
@@ -69,6 +70,25 @@ assert.deepEqual([...now.corner.streets].sort(), ['278th St', '419th Ave']);
 for (const a of addresses) assert.ok(!a.farm || book.land[a.farm].includes(a.id), `${a.label} belongs to land that doesn't list it`);
 const davids = today(data.grants['99-59-33-nenw-1888'], land);
 assert.ok(davids.here.length === 0 && davids.nearest.miles < 1);
+
+// Biographies for the heading and individual census rows. Namesakes can share a household.
+function panel(id) {
+    const root = {};
+    showHousehold(root, data.byId[readHash('#' + id, data).id], data, land, {});
+    return root.innerHTML;
+}
+assert.match(panel('schulz-simon'), /href="\/history\/simon-schulz-1846">Simon Schulz</);
+assert.match(panel('schulz-wilhelm'), /href="\/history\/wilhelm-schulz-1834">Wilhelm Schulz</);
+assert.doesNotMatch(panel('schulz-wilhelm'), /simon-schulz-1846/);
+assert.match(panel('isaak-gottlieb'), /href="\/history\/david-isaak-1860">Dauphet Isaack</);
+assert.match(panel('93-198'), /august-isaak-1833.*august-isaak-1870/s);
+assert.match(panel('isaak-john'), /johann-isaak-1852/);
+assert.match(panel('isaak-johann'), /johann-isaak-1842/);
+assert.equal(data.byId['isaak-john'].home.kind, 'unknown');
+for (const grant of ['98-61-8-nene-1888', '98-61-9-nenw-1892']) {
+    assert.deepEqual(data.parcel[grant].claims.map(c => c.h.id), ['isaak-john']);
+}
+assert.equal(data.parcel['98-61-13-nene-1888'].kind, 'shared');
 
 // Both roads of a crossroads really run through it
 const runsBy = (road, at) => road.lines.some(line => unpack(line).some((b, i, all) => {

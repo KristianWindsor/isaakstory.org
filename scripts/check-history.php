@@ -12,11 +12,11 @@ function exampleSite(): string
 {
     $root = sys_get_temp_dir() . '/isaakstory-' . bin2hex(random_bytes(6));
     $site = "$root/website";
-    foreach (['history', 'family-tree/js', 'family-tree/data', 'lib', 'img'] as $name) {
+    foreach (['history', 'family-tree/js', 'family-tree/data', 'dakota/data', 'lib', 'img'] as $name) {
         mkdir("$site/$name", 0777, true);
     }
     symlink(realpath('research'), "$root/research");
-    foreach ([...array_diff(glob('website/*', GLOB_ONLYDIR), ['website/history', 'website/family-tree', 'website/lib', 'website/img']),
+    foreach ([...array_diff(glob('website/*', GLOB_ONLYDIR), ['website/history', 'website/family-tree', 'website/dakota', 'website/lib', 'website/img']),
         ...glob('website/img/*', GLOB_ONLYDIR)] as $directory) {
         symlink(realpath($directory), $site . substr($directory, strlen('website')));
     }
@@ -24,6 +24,12 @@ function exampleSite(): string
         copy($file, $site . substr($file, strlen('website')));
     }
     file_put_contents("$site/family-tree/js/main.js", "// A tree without links to people\n");
+    file_put_contents("$site/dakota/data/settlement.json", json_encode(['households' => [
+        ['id' => 'muster', 'article' => 'example', 'people' => [
+            ['David', '20', 'Head', 'Russia'], ['Anna', '30', 'Sister', 'Russia', 'anna-muster-1850'],
+        ]],
+    ], 'shipmates' => []]));
+    file_put_contents("$site/dakota/data/homes.json", '[]');
     return $site;
 }
 
@@ -149,6 +155,8 @@ contains('/history/anna-muster-1850', '<title>Anna Muster (1850–c. 1921) | Isa
     '<sup id="cite-1"><a href="#ref-1" aria-label="Reference 1">[1]</a></sup>', '<li id="ref-2"><a href="https://example.com">Letter</a> of 1884. <span class="more">·&nbsp;<a ', '>Transcription</a> ·&nbsp;Notes: <a href="https://example.com/1">one</a>, <a href="https://example.com/2">two</a></span>&nbsp;<a class="back"',
     'href="https://github.com/KristianWindsor/isaakstory.org/blob/main/research/templates/dossier-example.md"',
     '<dt>Occupation</dt><dd>Shopkeeper in <a href="/history/musterdorf">Musterdorf</a><sup', '<dd>Anna Beispiel, Änne Mustar</dd>');
+contains('/history/anna-muster-1850', '<p class="visits"><a href="/dakota/#muster">Anna Muster in Dakota, 1880</a>');
+check(!str_contains(page('/history/anna-muster-1881'), '/dakota/'), 'The map link went to a namesake');
 // A short one, with a numbered list of references and a way into the town
 check($index['muster-beispiel-store']['summary'] === 'Muster & Beispiel was a store opened by Anna Muster.', 'A citation left a space');
 contains('/history/muster-beispiel-store', 'Anna Muster</a><sup', '<a href="#ref-2" aria-label="Reference 2">[2]</a>', '<li id="ref-1">Trade directory',
@@ -341,7 +349,8 @@ check($index['example'] === ['title' => 'Example', 'summary' => 'See the tree.',
 contains('/history/example', '<dt>Born</dt><dd>April 17, 1860 · Kulm, Bessarabia</dd>', 'href="/borders/#1815/kulm"');
 check(!str_contains(page('/history/example'), '#person/'), 'The page links to a person before the tree can open one');
 file_put_contents("$site/family-tree/js/main.js", 'const [, id] = location.hash.match(/^#person\/(\w+)$/) ?? [];');
-contains('/history/example', '<a href="/family-tree/#person/c207">the tree</a>', '">David Isaak in the family tree</a>');
+contains('/history/example', '<a href="/family-tree/#person/c207">the tree</a>',
+    '">David Isaak in the family tree</a> <a href="/dakota/#muster">Example in Dakota, 1880</a>');
 check(problems() === '', 'Links to people should now work: ' . problems());
 article('example.md', null);
 
