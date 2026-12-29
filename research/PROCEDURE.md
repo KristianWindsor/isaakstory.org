@@ -54,7 +54,7 @@ git grep -il -e sofiental -e sophiental -e софиенталь -- research/sour
 ```
 
 - Read around matches. In the April 1878 [*Mosel* manifest](sources/dakota/mosel-1878-04-13-passenger-manifest.md), a surname search finds two of the eleven Isaaks because of ditto marks. The [searchable table](sources/dakota/mosel-1878-04-13-passenger-manifest-formatted.md) finds all eleven. Check readings against the transcription.
-- Work through any supplied files or inventory systematically. In the original checkout, search the same folder read-only with `rg -il -t md 'sofiental|sophiental' research/sources`. Respect ignore rules. Treat uncommitted material as private leads. Mention it only in the conversation.
+- Work through any supplied files or inventory systematically. In the original checkout, [search local files](../AGENTS.md#reading-local-files) read-only, including ignored and untracked sources. For example, `rg --hidden --no-ignore -il -t md 'sofiental|sophiental' research/sources` includes ignored Markdown sources. Treat uncommitted material as private leads. Mention it only in the conversation.
 
 ### Follow the wider story
 
@@ -165,6 +165,6 @@ For an outline, prose or an editorial review, follow the [novel guide](../docs/n
 
 When preparing chapter research, create or update the relevant **tracked subject dossier** using the same procedure. Preserve verified historical context, including details such as distances, prices, weather and procedures. Distinguish regional conditions from documented family experiences. Skim published chapters only for narrative context.
 
-Keep scene choices, plot ideas and other writing notes in the private, ignored `research/chapterNN-<topic>-research-dossier.md`. Open such a file only if the user names it, asks for that chapter's preparation or invokes a skill pointing to it. This grants the corresponding exception under the [root rules](../AGENTS.md#git-ignored-files-dont-read-them). Treat any historical claims there as leads. Verify them independently before recording findings in a tracked dossier. Never cite, quote or mention private notes in public work.
+Keep scene choices, plot ideas and other writing notes in the private, ignored `research/chapterNN-<topic>-research-dossier.md`. Treat any historical claims there as leads. Verify them independently before recording findings in a tracked dossier. Never cite, quote or mention private notes in public work.
 
 For private chapter notes, follow the root rules on the original checkout and keeping ignored files. Confirm new names with `git check-ignore`. Add a dated section to existing notes and mark superseded conclusions where they appear. This append-only convention applies just to private chapter notes.

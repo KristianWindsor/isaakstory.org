@@ -105,15 +105,16 @@ nohup php -S localhost:<port> -t website website/index.php >/dev/null 2>&1 &
 - Never invent test results, provenance or review findings.
 - The repository is public, and so is everything you push or post: every commit, PR description, comment, research report, screenshot and attachment. Before each push or post, check all of it (for commits, `git log -p origin/main..HEAD`) for unrelated changes, credentials, private details (especially about living people), local file paths and anything that may not be published. Keep sensitive findings, local paths and any mention of the user's uncommitted or git-ignored files in the private conversation.
 
-## Git-ignored files: don't read them
+## Reading local files
 
-The repo is full of git-ignored clutter: old drafts, PDFs, and scratch copies. Most of these files are stale or superseded, so keep them out of your context.
+You may search and read **any local file in this repository** without asking, including in the user's original checkout. This includes hidden files, ignored files, untracked files and uncommitted changes, whether staged or unstaged. You don't need the user to name the file first.
 
-- Decide whether a file is ignored by asking Git, not by its filename. Run `git check-ignore -v <path>` if unsure. Ignored paths include anything ending in `_` (e.g. `compiled_notes_/`), `delme/`, and chapter outlines and drafts like `chapter10-outline-v2.md` and `chapter10-the-contract--v2--opus55-decisions.md`.
-- Leave ignored files out of searches and reading. Use searches that respect `.gitignore`, or `git ls-files` and `git grep`. Don't break this rule just because a filename looks relevant.
-- Exceptions: a file the user names, a file a skill or instruction points you to, or a file you created in this session. If an ignored file still looks important, ask before reading it. This should be rare.
-- **Untracked** (but not ignored) files are fine to read. Treat them as new and unconfirmed, not final.
-- **A new worktree has none of the ignored files.** They stay in the original checkout. When an exception applies, read the file there; to change it, edit a copy in your worktree. Ignored files never reach a PR, and removing a worktree deletes them without warning. As soon as you create one worth keeping, list it in an untracked `KEEP.md` in the worktree, so that Git refuses to remove the worktree and Claude Code asks first. End your reply with the files' full paths and a command that copies them to the original checkout, under a new name where one is already taken.
+- Look in the original checkout for material missing from a new worktree. To include ignored and hidden files in a search, use `rg --hidden --no-ignore` with a relevant directory or file.
+- Treat drafts, scratch copies and uncommitted material as leads. Check which version is current before relying on it.
+- Keep the original checkout read-only. Permission to read doesn't authorize editing, staging or publishing the user's local work. Keep private material out of commits and public discussions.
+- If asked to change an ignored file, edit a copy in your task's worktree. Use `git check-ignore -v <path>` to check what Git will omit.
+
+Ignored files never reach a PR, and removing a worktree deletes them without warning. As soon as you create one worth keeping, list it in an untracked `KEEP.md` in the worktree, so that Git refuses to remove the worktree and Claude Code asks first. End your reply with the files' full paths and a command that copies them to the original checkout, under a new name where one is already taken.
 
 ## Deleting, renaming, overwriting
 
