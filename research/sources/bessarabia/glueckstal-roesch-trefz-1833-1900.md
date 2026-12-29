@@ -10,7 +10,7 @@ place: "Glückstal, Bergdorf, Kassel and Neudorf and their daughter colonies, no
 period: "1833–1900"
 scope: "All 142 births and marriages and 64 deaths with Roesch or Trefz as a family, maiden or widow’s name in two volumes of version 3 (February 2026), births Q–Z and deaths L–Z. Entries under other letters are in volumes not read."
 transcription: "Table cells extracted from the PDFs’ text layers by position, with every word in each row accounted for. The deaths have more columns here than in the PDF. Links to the images are left out. Not compared with the registers."
-relevance: "Follows the parents of Friedrich Roesch and Rosina Trefz of Eureka, whose daughter Eva married Edward Isaak, and names their families’ birthplaces in Württemberg."
+relevance: "Follows the parents of Friedrich Roesch and Rosina Trefz of Edmunds County, South Dakota, whose daughter Eva married Albert Isaak, and names their families’ birthplaces in Württemberg."
 note: "A slash separates two lines of one cell. The second line of a surname is the spelling in the register. pb# is the page in the parish’s family book, which hasn’t been found. BSGR suggests using it to assemble families, and warns that the numbers changed with each new book and rarely fit in 1861. The initials RWS mark the compiler’s notes."
 citation_requested: "“Glueckstal Colonies Births, Marriages, & Deaths,” Black Sea German Research (www.blackseagr.org), version 3, February 2026, https://www.blackseagr.org/research_church_stpetes.html"
 pages:
