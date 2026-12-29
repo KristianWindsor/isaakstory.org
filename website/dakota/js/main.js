@@ -29,9 +29,11 @@ const state = { filters: { near: false, mosel: false }, origin: null, id: HOME, 
 const credit = $('credit').textContent;
 const map = atlas($('atlas'), { data, county, addresses, relief: picture }, {
     onSelect(found) {
+        const opened = found && !found.town && panel(true);
         if (found?.parcel) { const p = found.parcel; select(p.kind === 'home' ? p.h.id : p.id, { stay: true }); }
         else if (found?.address) openAddress(found.address.id, { stay: true });
         else if (found?.town) { clear(); $('search').value = state.query = found.town; state.listing = true; open(true); render(); }
+        if (opened) map.uncover();
     },
     onHover(found, at) {
         const p = found?.parcel, said = found?.address ? found.address.label : p && !['later', 'reserve'].includes(p.kind) ? p.name : null;
@@ -184,13 +186,22 @@ function thread(cam) {
 
 // On a phone the sheet opens at the selected household. The search is above it.
 function open(on, top = state.listing) {
+    if (on) panel(true);
     document.body.classList.toggle('open', on); $('grip').setAttribute('aria-expanded', on);
     if (on && !wide.matches) $('sheet').scrollTop = top ? 0 : $('household').offsetTop - 6;
 }
-function resize() {
+function resize(shift = 0) {
     const box = $('map').getBoundingClientRect();
-    map.resize(box.width, box.height, wide.matches ? 0 : 84);
+    map.resize(box.width, box.height, wide.matches ? 0 : 84, shift);
     place();
+}
+// On a wide screen the panel can be closed to leave the window to the map
+function panel(on) {
+    if (document.body.classList.contains('closed') !== on) return false;
+    const middle = () => { const box = $('map').getBoundingClientRect(); return box.left + box.width / 2; }, before = middle();
+    document.body.classList.toggle('closed', !on);
+    resize(middle() - before);
+    return true;
 }
 
 for (const name of ['near', 'mosel']) $(name).addEventListener('click', () => {
@@ -223,6 +234,8 @@ $('closer').addEventListener('click', () => map.zoom(1.8));
 $('farther').addEventListener('click', () => map.zoom(1 / 1.8));
 $('county').addEventListener('click', () => map.county());
 $('isaaks').addEventListener('click', () => { clear(); select(HOME, { always: true }); });
+$('shut').addEventListener('click', () => { panel(false); $('reveal').focus({ preventScroll: true }); });
+$('reveal').addEventListener('click', () => { panel(true); render(); $('shut').focus({ preventScroll: true }); });
 $('later').addEventListener('change', e => map.later(e.target.checked));
 $('more').addEventListener('click', () => $('about').showModal());
 $('about').addEventListener('click', e => { if (e.target === $('about')) $('about').close(); });
@@ -255,7 +268,7 @@ addEventListener('hashchange', () => start(false));
 $('summary').textContent = `The Isaaks landed in 1878. Two years later, ${count(t.mosel, 'other household')} from their ship lived in the same county, most of them within eight miles. ${count(t.near, 'household')} nearby were documented or probable neighbors from Bessarabia.`;
 for (const name of ['near', 'mosel']) $(name).querySelector('b').textContent = t[name];
 $('legend').open = wide.matches;
-new ResizeObserver(resize).observe($('map'));
+new ResizeObserver(() => resize()).observe($('map'));
 wide.addEventListener('change', render);
 resize();
 start(true);

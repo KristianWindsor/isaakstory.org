@@ -111,7 +111,7 @@ export function atlas(canvas, { data, county, addresses, relief }, { onSelect, o
         parts.push([p.name]);
         if (all.length > 1) parts.push([all.slice(0, -1).join(' '), all.at(-1)]);
         if (all.length > 2) parts.push([all[0], all.slice(1).join(' ')], all.length === 3 ? all : [all.slice(0, 2).join(' '), all.slice(2).join(' ')]);
-        parts.push([p.short ??= surname(p.name.replace(/ (\?|and others)$/, ''))]);
+        parts.push([p.short ??= surname(p.name.replace(/ and others$/, ''))]);
         let best = null;
         for (const rows of parts) for (const upright of [false, true]) {
             const marked = rows.length === 1 && !upright && p.kind === 'home' && (onMosel(p.h) || isNeighbor(p.h)) ? 26 : 0, [long, high] = upright ? [h, w] : [w - marked, h];
@@ -128,7 +128,7 @@ export function atlas(canvas, { data, county, addresses, relief }, { onSelect, o
             const gap = [0, 1].map(i => Math.max(p.box[i], q.box[i]) - Math.min(p.box[i + 2], q.box[i + 2]));
             return gap[0] < 2 && gap[1] < -4 || gap[1] < 2 && gap[0] < -4;
         };
-        const kin = p => p.kind === 'home' || p.kind === 'also' ? p.h.id : ['shared', 'early'].includes(p.kind) ? p.name : p.id;
+        const kin = p => p.kind === 'home' || p.kind === 'also' ? p.h.id : ['shared', 'early'].includes(p.kind) ? `${p.kind} ${p.name}` : p.id;
         const list = [], done = new Set();
         for (const p of named) if (!p.hidden && !done.has(p)) {
             const group = [p];
@@ -568,7 +568,17 @@ export function atlas(canvas, { data, county, addresses, relief }, { onSelect, o
     return {
         view, redraw,
         get township() { return townships.find(t => cam.x > t.box[0] && cam.x < t.box[2] && cam.y > t.box[1] && cam.y < t.box[3]); },
-        resize(w, h, covered = 0) { if (w !== width || h !== height) stamp++; width = w; height = h; below = covered; redraw(); },
+        // When the window's middle moves by a shift, the land stays where it was on the screen, unless the whole county shows
+        resize(w, h, covered = 0, shift = 0) {
+            if (w !== width || h !== height) stamp++;
+            if (shift && cam.k > least() * 1.7) { halt(); cam.x += shift / cam.k; }
+            width = w; height = h; below = covered; limit(); redraw();
+        },
+        // Bring selected land out from under the panel
+        uncover() {
+            const x = selected?.parcel && screen({ ...cam, w: width, h: height, below }, selected.parcel.at)[0];
+            if (x < 60) go({ x: cam.x + (x - width * .2) / cam.k, y: cam.y, k: cam.k });
+        },
         light(households) { if (!lit && !households) return; lit = households; dimmed = new Map(); change(); },
         later(on) { showLater = on; change(); },
         zoom: factor => { const k = Math.max(least(), Math.min(2 ** 5, cam.k * factor)); go({ x: cam.x, y: cam.y, k }); },

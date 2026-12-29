@@ -104,7 +104,7 @@ export function arrange({ places, voyages, sources, households, shipmates }, hom
         const mine = claims[grant.id] ?? [], h = owner[grant.id];
         const kind = grant.kind === 'allotment' ? 'reserve' : h ? 'home' : mine.some(c => c.grade === 'colony') ? 'colony' : !mine.length ? provedUp(grant) ? 'early' : 'later' : mine.length > 1 || ['shared', 'maybe'].includes(mine[0].grade) ? 'shared' : 'also';
         const name = h ? h.name : grant.names[0] + (grant.names.length > 1 ? ' and others' : '');
-        return { id: grant.id, grant, kind, h: h ?? mine[0]?.h, claims: mine, name: kind === 'shared' ? `${name} ?` : name, late: kind === 'home' && isLate(grant), weak: kind === 'home' && mine.find(c => c.h === h)?.grade === 'next' };
+        return { id: grant.id, grant, kind, h: h ?? mine[0]?.h, claims: mine, name, late: kind === 'home' && isLate(grant), weak: kind === 'home' && mine.find(c => c.h === h)?.grade === 'next' };
     });
     const byId = Object.fromEntries(all.map(h => [h.id, h]));
     for (const s of shipmates) if (s.homes) byId[s.id] = byId[s.homes[0]];

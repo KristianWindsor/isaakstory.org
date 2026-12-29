@@ -24,7 +24,7 @@ People are edited by hand in two files. Record the evidence in the dossier first
 - `id` is the enumeration district and dwelling, as in `31-121`. `census` adds the page and the leaf of the scan.
 - `name` is the spelling to show, usually the one on the land patent. `as` is the census spelling where it differs.
 - `people` lists the household where it was read in full. `also` has other grown men in the dwelling.
-- `home` is the grant where the household probably lived. `land` lists every grant that may be theirs. The grade is `township` for a match in the same township, `next` for one in a neighboring township, `shared` for a name that several households had, `maybe` for a doubtful match such as a different middle initial, and `colony` for a colony member’s grant beside the others’.
+- `home` is the grant where the household probably lived. `land` lists every grant that may be theirs. The grade is `township` for a match in the same township, `next` for one in a neighboring township, `shared` for a name that several households had, `maybe` for a doubtful match such as a different middle initial, and `colony` for a colony member’s grant beside the others’. Land with nothing better than `shared` or `maybe` gets a pale, slanted name, and its card says why.
 - `colony` names the Hutterite colony the family lived in. It replaces `home`. The map puts the colony at the average position of its `colony` grants.
 - `note` and `noteRefs` add a sentence and its sources.
 

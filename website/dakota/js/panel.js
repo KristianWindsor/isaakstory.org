@@ -127,14 +127,16 @@ export function showParcel(root, parcel, data, land, { back, address }) {
         reserve: 'This was part of the Yankton Reservation in 1880. It was allotted to members of the Yankton tribe in the 1890s.',
         early: `${safe(g.names.join(' and '))} received this homestead in ${g.date.slice(0, 4)}. The law asked for five years on the land first, so they probably lived here around 1880, though the census search didn’t find them.`,
         later: 'Nobody counted in the 1880 census has been tied to this land.',
-        shared: `The name fits ${count(claims.length, 'household')} counted nearby in 1880.`,
+        shared: parcel.kind === 'shared' && `${safe(g.names.join(' and '))} received this land${g.date ? ` in ${g.date.slice(0, 4)}` : ''}. ${claims.length > 1
+            ? `${count(claims.length, 'household')} counted nearby in 1880 had someone of this name, and the grant doesn’t say which one it was:`
+            : `The closest match in the 1880 census is the household of ${safe(claims[0].name)}, but that isn’t certain.${claims[0].landNote ? ' ' + prose(claims[0].landNote) : ''}`}`,
         also: parcel.kind === 'also' && also(parcel, data),
         colony: `This was land of the ${claims[0]?.colony}, a Hutterite colony. The members took it out in their own names.`,
         home: '',
     }[parcel.kind];
     root.innerHTML = `
         <div class="steps">${back ? `<button type="button" data-back>‹ ${safe(back)}</button>` : ''}</div>
-        <h2 tabindex="-1">${parcel.kind === 'later' || parcel.kind === 'reserve' ? 'Unnamed in 1880' : safe(parcel.name.replace(/ \?$/, ''))}</h2>
+        <h2 tabindex="-1">${parcel.kind === 'later' || parcel.kind === 'reserve' ? 'Unnamed in 1880' : safe(parcel.name)}</h2>
         <p>${said}</p>
         ${claims.length ? `<ul class="people">${claims.map(h => `<li><button type="button" data-id="${h.id}"><i style="background:${originTint(h)}"></i>${safe(h.name)}, ${safe(where(h))}</button></li>`).join('')}</ul>` : ''}
         ${pictures}${now(parcel, land, address)}

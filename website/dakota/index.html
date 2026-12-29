@@ -14,6 +14,7 @@
     <header>
         <a href="/">IsaakStory.org</a>
         <h1>Who lived here in 1880?</h1>
+        <button type="button" id="shut" aria-label="Close the panel">×</button>
     </header>
     <main id="map">
         <canvas id="atlas" tabindex="0" role="application" aria-label="Map of Hutchinson County in 1880 and today. Arrow keys move it, plus and minus zoom. The list of households gives the same information."></canvas>
@@ -31,6 +32,7 @@
             <button type="button" id="isaaks">Isaaks</button>
         </div>
         <button type="button" id="seek" aria-label="Search and filter"></button>
+        <button type="button" id="reveal">Search and details</button>
         <p id="place" hidden></p>
         <p id="tip" hidden></p>
         <p id="credit" hidden>Aerial photographs: USDA, USGS The National Map</p>
@@ -38,7 +40,7 @@
             <summary>Key</summary>
             <p>Head of the household born in</p>
             <ul id="origins"></ul>
-            <p id="faint">Lighter: land granted later, so perhaps settled after 1880. Palest, with a slanted name: less certain, or a second piece of land.</p>
+            <p id="faint">Lighter: land granted later, so perhaps settled after 1880. Palest, with a slanted name: a second piece of land, or an owner who can’t be tied to one household.</p>
             <label><input type="checkbox" id="later"> Name people who came later</label>
         </details>
         <figure id="inset">
@@ -70,7 +72,7 @@
         <form method="dialog"><button aria-label="Close">×</button></form>
         <h2 id="about-title">How accurate is this?</h2>
         <p>The 1880 census lists every household by township. Outside the villages it doesn’t say where in the township anyone lived. Farms are therefore placed by matching the people counted that June to the land the government granted them. Homesteaders had to live on a claim for five years first, so a homestead granted by mid-1885 usually shows where they lived in 1880. Later grants show where they went, and many of those families may already have been there. A match by name can still be wrong.</p>
-        <p>The strongest color marks a homestead granted by mid-1885 or land bought by 1882. A lighter color marks the best match among later grants. The palest land, with a slanted name, is less certain. It may be a second piece of land, a match in the next township, a name that two people shared, or a homestead whose owner wasn’t found in the census. Land without a name isn’t tied to anyone counted in 1880.</p>
+        <p>The strongest color marks a homestead granted by mid-1885 or land bought by 1882. A lighter color marks the best match among later grants. The palest land, with a slanted name, is less certain. It may be a second piece of land, a match in the next township, a name that two people shared, or a homestead whose owner wasn’t found in the census. These names come from the land grants and are easy to read. What isn’t certain is which household of 1880 they belong to. Land without a name isn’t tied to anyone counted in 1880.</p>
         <p>“Neighbors in both places” needs a record from Bessarabia that puts the family near Gottlieb or August Isaak, and a home in the same Dakota township or about six miles from Gottlieb’s farm. Sharing a large village such as Kulm isn’t enough. Documented and probable matches are marked separately.</p>
         <p>“On the <i>Mosel</i> with the Isaaks” means the ship that reached New York on 13 April 1878. August Isaak came on the same ship’s November voyage, and Simon Schulz on the <i>Vaderland</i> in 1877, so they aren’t included. The other families of the county haven’t been checked for their ships or villages.</p>
         <p>The census numbers families in the northern half. In the southern half only dwellings were counted here, and some held several families. So the 1,094 households are a mix of both. Three Hutterite colonies, Wolf Creek, Elm Springs and Tripp, are drawn on the adjoining land their members took out in their own names.</p>

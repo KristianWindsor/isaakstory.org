@@ -39,7 +39,7 @@ ul, ol { padding: 0; list-style: none; }
 #credit { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); white-space: nowrap; padding: 0 .4rem; background: rgb(251 245 228 / .85); font-size: .75rem; }
 #credit.broken { bottom: auto; top: 70px; padding: .4rem 1rem; white-space: normal; background: var(--paper); font-size: 1rem; }
 
-#view, #zoom button, #legend, #inset { border: 1px solid var(--ink); background: var(--paper); box-shadow: 0 1px 6px rgb(51 38 27 / .3); }
+#view, #zoom button, #legend, #inset, #reveal { border: 1px solid var(--ink); background: var(--paper); box-shadow: 0 1px 6px rgb(51 38 27 / .3); }
 #view { position: absolute; top: 14px; left: 50%; display: flex; transform: translateX(-50%); }
 #view button { min-width: 88px; min-height: 42px; padding: 0 1rem; border: 0; border-right: 1px solid var(--line); background: none; font-size: 1.05rem; }
 #view button:last-child { border: 0; }
@@ -98,7 +98,10 @@ i.ring { border: 3px solid var(--red); background: #fffaf0; }
 .village.mine text { fill: var(--ink); font-size: 6px; font-weight: bold; }
 
 /* The panel */
-header { grid-area: 1 / 1; padding: .7rem 1.1rem .3rem; }
+header { position: relative; grid-area: 1 / 1; padding: .7rem 1.1rem .3rem; }
+#shut { position: absolute; top: 10px; right: 1.1rem; width: 36px; height: 36px; padding: 0; border: 1px solid var(--line); border-radius: 3px; background: var(--paper); font: 1.6rem/1 system-ui, sans-serif; }
+#shut:hover { border-color: var(--ink); }
+#reveal { display: none; position: absolute; left: 14px; top: 14px; min-height: 42px; padding: 0 1rem; }
 #panel { grid-area: 2 / 1; min-height: 0; }
 #grip { display: none; }
 #sheet { height: 100%; padding: 0 1.1rem 2rem; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
@@ -188,11 +191,20 @@ dialog h3 { margin-top: 1rem; }
 
 @media (max-width: 1150px) and (min-width: 860px) {
     body { grid-template-columns: 340px minmax(0, 1fr); }
+    h1 { font-size: 1.45rem; }
     #inset { width: 230px; }
     #legend { width: 215px; }
     #place { top: 68px; }
 }
 @media (max-height: 760px) and (min-width: 860px) { #inset { width: 220px; } }
+/* With the panel closed the map has the whole window */
+@media (min-width: 860px) {
+    .closed { grid-template-columns: 0 minmax(0, 1fr); }
+    .closed header, .closed #panel { display: none; }
+    .closed #map { margin-left: 10px; }
+    .closed #reveal { display: block; }
+    .closed #place { top: 68px; }
+}
 
 /* On a phone the map fills the screen and the panel slides up over it */
 @media (max-width: 859px) {
@@ -200,6 +212,7 @@ dialog h3 { margin-top: 1rem; }
     header { position: fixed; inset: 0 0 auto; z-index: 1; display: flex; align-items: baseline; justify-content: space-between; gap: .8rem; height: 38px; padding: .35rem .8rem; border-bottom: 1px solid var(--ink); background: var(--page); white-space: nowrap; }
     h1 { font-size: 1.12rem; }
     header a { font-size: .9rem; }
+    #shut { display: none; }
     #map { position: fixed; inset: 38px 0 0; margin: 0; border: 0; outline: 0; }
     #panel { position: fixed; inset: auto 0 0; z-index: 2; height: min(82dvh, 82vh); border-top: 2px solid var(--ink); background: var(--page); box-shadow: 0 -2px 14px rgb(51 38 27 / .35); transform: translateY(calc(100% - 84px - env(safe-area-inset-bottom))); transition: transform .3s; }
     .open #panel { transform: none; }

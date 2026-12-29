@@ -34,6 +34,7 @@ const named = id => data.parcels.filter(p => p.kind === 'home' && p.h.id === id)
 for (const id of ['isaak-gottlieb', 'isaak-august', 'isaak-johann', 'radke', '31-55']) assert.equal(named(id).length, 1, id);
 for (const p of data.parcels) {
     assert.equal(['home', 'also', 'shared', 'colony'].includes(p.kind), p.claims.length > 0 && p.grant.kind !== 'allotment', p.id);
+    assert.ok(!p.name.includes('?'), `${p.id} looks as if its name couldn’t be read`);
     assert.ok(p.kind !== 'home' || p.claims.some(c => c.h === p.h && !['shared', 'maybe', 'colony'].includes(c.grade)), `${p.id} is a farm on doubtful evidence`);
 }
 
