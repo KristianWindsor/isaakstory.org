@@ -36,8 +36,11 @@ function serveFile(string $file, string $type, string $otherwise = 'no-cache'): 
         return;
     }
     if ($text && str_contains($_SERVER['HTTP_ACCEPT_ENCODING'] ?? '', 'gzip')) {
+        $contents = compressed($file, $hash);
         header('Content-Encoding: gzip');
-        $file = compressed($file, $hash);
+        header('Content-Length: ' . strlen($contents));
+        echo $contents;
+        return;
     }
     header('Content-Length: ' . filesize($file));
     readfile($file);
@@ -47,12 +50,17 @@ function serveFile(string $file, string $type, string $otherwise = 'no-cache'): 
 function compressed(string $file, string $hash): string
 {
     $copy = sys_get_temp_dir() . "/isaakstory-$hash.gz";
-    if (!is_file($copy)) {
-        $new = tempnam(sys_get_temp_dir(), 'isaakstory-');
-        file_put_contents($new, gzencode(file_get_contents($file)));
-        rename($new, $copy); // in one step, so that no request reads half a file
+    if (is_file($copy)) {
+        return file_get_contents($copy);
     }
-    return $copy;
+    $contents = gzencode(file_get_contents($file));
+    // Put the copy in place in one step and only if all of it was written, so that no request gets half a file.
+    // Without room for it, the site just compresses the file again next time.
+    $new = @tempnam(sys_get_temp_dir(), 'isaakstory-');
+    if ($new !== false && !(@file_put_contents($new, $contents) === strlen($contents) && @rename($new, $copy))) {
+        @unlink($new);
+    }
+    return $contents;
 }
 
 // An address in a page or script, such as ../../history/links.js, as a path from the top of the site

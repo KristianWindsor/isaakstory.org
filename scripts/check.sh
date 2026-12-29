@@ -12,12 +12,12 @@ fail() { echo "FAIL: $1"; php_errors; exit 1; }
 
 for file in $(git ls-files '*.php'); do php -l "$file"; done
 
-# The Dockerfile's command, on a free local port
-php -S 127.0.0.1:0 -t website website/index.php >"$log" 2>&1 &
+# The Dockerfile's command, on a free local port. Its workers would outlive it.
+PHP_CLI_SERVER_WORKERS=4 php -S 127.0.0.1:0 -t website website/index.php >"$log" 2>&1 &
 disown # so that Bash doesn't report the kill below
-trap 'rm "$log"; kill $! 2>/dev/null' EXIT
+trap 'rm "$log"; pkill -P $!; kill $! 2>/dev/null' EXIT
 trap 'exit 131' QUIT # the one signal that skips the EXIT trap
-until url=$(grep -o 'http://[0-9.:]*' "$log"); do
+until url=$(grep -om1 'http://[0-9.:]*' "$log"); do
     kill -0 $! 2>/dev/null || fail "the server didn't start: $(cat "$log")"
     sleep 0.1
 done
