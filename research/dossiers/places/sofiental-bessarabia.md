@@ -34,7 +34,7 @@ related_ids:
 
 # Sophiental, Akkerman district, Bessarabia
 
-Last researched 2026-12-28 for the Schulz households and 2026-12-29 for the rules of 1871.
+Last researched 2026-12-28 for the Schulz households and 2026-12-29 for the rules of 1871 and the later parish and district.
 
 **There was a settlement at the wells before the Isaaks came.** The imperial list compiled from 1859 returns calls it Karpenko, gives it a second name very close to Sophiental and counts 18 yards and 72 people. Its alphabetical index explicitly sends the reader from *Софіенталь* to that same entry. The official comparison of 1870 and 1875 puts the village 18 versts from Akkerman, with 36 houses in the first year and 42 in the second.[^early][^returns]
 
@@ -145,6 +145,10 @@ This also explains how the Isaaks fit a village remembered as Swabian. In the en
 
 **The parish transition crosses a calendar year.** Pauline Kludt, 23 August 1867, is among the Arzis entries. Wilhelmine Maas, 9 November 1867, is already in the Benkendorf file headed 1868–69. The directory prepared in 1873 names Gustav Shomburg at Benkendorf, Paul Bauman at Arzis and a Shomburg as adjunct at Sarata. This identifies offices. We do not know who baptized any particular Isaak child or how often a pastor came.[^arzis][^benk][^bench]
 
+**The pastor’s seat later moved to Neu-Posttal.** Otto Hettig, writing in 1984, names Sofiental as one of five main communities served from there. The pastor held services every fourth or fifth Sunday. On the others the sextons read a service, and they baptized and buried. Weddings, confirmations and communion waited for the pastor. In spring the confirmands of the whole parish went to Neu-Posttal for a two-week class. He says the office was still at Benkendorf in 1872 and quotes a letter of **Pastor G. Schomburg** dated 12 March of that year. The Isaaks may have left before the move. The rhythm of services fits a parish of scattered tenant villages in their time too, but nothing dates it that early.[^hettig]
+
+**The district office.** A. Krämer’s list of 1918 puts Sofiental in the volost of Neu-Posttal with Benkendorf, Pawlowka, Schabolat and Mannsburg. Egunov’s list of 1878 already has it in the Postal volost.[^returns] The volost court had a chairman and three judges, elected for three years. It could jail a man for up to a month and heard civil cases up to 600 rubles, with an appeal to the district congress. Krämer recalled the last decades before 1918, so these limits can’t be read back into Gottlieb’s case of 1873.[^kraemer]
+
 ### Louise’s family on two estates
 
 Simon Schulz, whose children were born here in 1874 and 1876, was the youngest recorded brother of [Louise Isaak](../people/louise-schulz-isaak-1838.md#brothers-and-sisters). The [family book index](../topics/schulz-family.md#house-31) puts Simon and Wilhelm at 31 with Johann.[^house31] A daughter was registered at Posttal in 1869. The 1867 entry for Wilhelmine is [indexed in two different villages](../topics/schulz-family.md#two-simons).[^place1867] Two of her probable sisters, Maria Leischner and Friederike Radke, lived at **Neu-Posttal**, about 13 km to the west. The Posttal head count of 13 August 1875 fits both households, if one Leischner daughter had died by then. The founders’ list there begins with a Johann Schulz and a Martin Leischner of Kulm. [Her dossier](../people/louise-schulz-isaak-1838.md#sisters-on-the-next-estate) has the evidence and the doubts.[^posttal]
@@ -254,7 +258,7 @@ The notes give the editions, access paths and exact passages. Changing pages che
 | Four passenger lists, arrival report, 1880 households and Kulm, North Dakota, history[^ship][^sailing][^vader][^lydia][^dakota][^menno] | Tests ages, sequence, kin and earlier emigrants | Travel together alone proves no kinship |
 | Odessa calendars, Izmail guide, Odesa catalogue and Lutheran duplicate collection[^road][^bench][^izmail][^odarchive][^access] | Contemporary offices, transport, finding aids | No record of the family's hearing or crossing |
 | Hiller after Mayer, estate essay, biographical compilations[^hiller][^buyers][^estate][^bios] | Settlement fabric, candidate landlord, later sale | Conflicts on identity, soil and dates. The book itself remains to be checked |
-| Arzis parish history, 1921 list, Pawlowka, Mannsburg, Neu-Posttal and Hoffnungsfeld histories[^parish][^leaders][^pawlowka][^mannsburg][^posttal][^credit] | Parish transfer, tenants' origins, parallels for the crisis | Retrospective and often about other settlements |
+| Arzis parish history, 1921 list, Pawlowka, Mannsburg, Neu-Posttal and Hoffnungsfeld histories, Krämer on the district offices[^parish][^leaders][^pawlowka][^mannsburg][^posttal][^hettig][^kraemer][^credit] | Parish transfer, tenants' origins, parallels for the crisis | Retrospective and often about other settlements |
 | Ukrainian decrees, maps, German directories, Diesendorf, DAI lists and Ungureanu[^ukraine][^map][^directories][^lexicon][^dai][^ungureanu] | Disambiguation, founding claims, district comparison | Repeated figures and dates can derive from earlier lists |
 
 ## Search notes and open questions
@@ -356,6 +360,8 @@ The notes give the editions, access paths and exact passages. Changing pages che
 
 [^parish]: Pastor August Hermann, [*Kirchspiel Arzis*](https://alt.bessarabien.de/upload/geschichte_arzis.pdf), paragraph beginning “Mit der Gründung der Tochtergemeinden”, particularly “vom Kirchspiel Großliebental losgelösten”, and list of pastors. Later history, no transfer document.
 
+[^hettig]: Otto Hettig, [“In Memory of Neu-Posttal, Founded in 1864”](https://www.blackseagr.org/pdfs/konrad/Neu-Posttal-Founded-1864.pdf), *Bessarabischer Heimatkalender* 1984, pp. 46–53, trans. Allen E. Konrad, 2026.
+[^kraemer]: A. Krämer, [“Wolost”](https://www.blackseagr.org/pdfs/konrad/Wolost.pdf), *Bessarabischer Heimatkalender* 1961, pp. 97–102, trans. Allen E. Konrad, 2025, no. 11 in the list and the paragraphs on the Wolost Court.
 [^leaders]: [*Deutscher Volkskalender für Bessarabien* 1921](https://www.blackseagr.org/pdfs/konrad/List%20of%20German%20Bessarabian%20Villages%20and%20Church%20Leaders%201921.pdf#page=4), pp. 30–33, Konrad's 2015 transcription, column key on PDF p. 1, §7 Posttal, Sofiental between Benkendorf and Mannsburg.
 
 [^hiller]: Amanda Hiller, [Sofiental, part 1](https://www.bessarabia.altervista.org/deu/6dt_kolonien/sofiental/1_sofiental.html), [German text](../../sources/bessarabia/sofiental-a-daughter-colony-in-bessarabia-de.md), “Die Entstehung”, “Der Bau” and “Der Verkauf”. In particular “Laut Pachtvertrag” and “Warum die Pächter”. Hiller credits Berthold Mayer, 1973, and adds her own family references.
