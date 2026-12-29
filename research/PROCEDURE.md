@@ -56,7 +56,7 @@ git grep -il -e sofiental -e sophiental -e софиенталь -- research/sour
 ```
 
 - Read around matches. In the April 1878 [*Mosel* manifest](sources/dakota/mosel-1878-04-13-passenger-manifest.md), a surname search finds two of the eleven Isaaks because of ditto marks. The [searchable table](sources/dakota/mosel-1878-04-13-passenger-manifest-formatted.md) finds all eleven. Check readings against the transcription.
-- Work through any supplied files or inventory systematically. In the original checkout, search the same folder read-only with `rg -il -t md 'sofiental|sophiental' research/sources`. Respect ignore rules. Treat uncommitted material as private leads. Mention it only in the conversation.
+- Work through any supplied files or inventory systematically. Before fetching a source, check the [shared research cache](../AGENTS.md#shared-research-cache) and other files in the original checkout. Use `rg --files --hidden --no-ignore` on relevant folders to include files Git skips. Treat uncommitted material as private leads. Mention it only in the conversation.
 
 ### Follow the wider story
 
@@ -68,7 +68,11 @@ A paragraph of family history may cover years of life. Investigate the event and
 
 Search in English and the languages of the records, including German, Russian, Ukrainian, Polish and Romanian as appropriate. Follow footnotes, bibliographies, archive references and companion volumes. Start with familiar collections in `source_url` and go beyond them. A village history, memoir or study may lead to a register, revision list, deed, lease, court file, map, newspaper, travel account, statistical return or law.
 
-Open the source itself. Download PDFs to temporary storage outside the repository, extract text and read scans directly when needed. Check important readings against page images. For blocked material, try a browser, another edition, a mirror or an archived copy. Respect access restrictions. Bundle requests for account access or missing pages with exact titles, links and locators. Continue with other leads.
+Open the source itself. If a local copy has the right edition, pages and resolution, use it even when the online viewer requires a login. Fetch only what’s missing. Check important readings against page images and cite the underlying source. Keep local paths and private copies out of Git.
+
+Save reusable downloads in the shared cache once you’ve checked that they open. Use the archive’s item ID, page number or a stable source URL to help the next researcher find them. Keep temporary crops and conversions in scratch space.
+
+If access is still blocked, try a browser, another edition, a mirror or an archived copy. Respect access restrictions. Bundle requests for account access or missing pages with exact titles, links and locators. Continue with other leads.
 
 Follow promising leads while they strengthen the evidence, add meaningful detail or reveal connections, even after the central question has an answer. End a thread when it yields duplicates, weak analogies or diminishing returns. Respect agreed limits and record where you stopped. There is no source quota.
 
@@ -171,6 +175,6 @@ For an outline, prose or an editorial review, follow the [novel guide](../docs/n
 
 When preparing chapter research, create or update the relevant **tracked subject dossier** using the same procedure. Preserve verified historical context, including details such as distances, prices, weather and procedures. Distinguish regional conditions from documented family experiences. Skim published chapters only for narrative context.
 
-Keep scene choices, plot ideas and other writing notes in the private, ignored `research/chapterNN-<topic>-research-dossier.md`. Open such a file only if the user names it, asks for that chapter's preparation or invokes a skill pointing to it. This grants the corresponding exception under the [root rules](../AGENTS.md#git-ignored-files-dont-read-them). Treat any historical claims there as leads. Verify them independently before recording findings in a tracked dossier. Never cite, quote or mention private notes in public work.
+Keep scene choices, plot ideas and other writing notes in the private, ignored `research/chapterNN-<topic>-research-dossier.md`. Treat any historical claims there as leads. Verify them independently before recording findings in a tracked dossier. Never cite, quote or mention private notes in public work.
 
 For private chapter notes, follow the root rules on the original checkout and keeping ignored files. Confirm new names with `git check-ignore`. Add a dated section to existing notes and mark superseded conclusions where they appear. This append-only convention applies just to private chapter notes.
