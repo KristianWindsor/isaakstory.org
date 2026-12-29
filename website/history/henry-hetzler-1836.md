@@ -3,18 +3,18 @@ tree: henryhetzler
 aliases: Rev. Hetzler
 novel: the-quiet-son
 facts:
-  Spouses: Mary (1840–1890) and Maria (born 1850)
+  Spouses: "[Mary Brünger](mary-bruenger-hetzler-1840.md) and Maria (born 1850)"
   Children: 7
   Occupation: Carpenter, Congregational minister
   Family: Great-grandfather of Allegra McBirney
 ---
 # Henry Hetzler
 
-Henry Hetzler (1836–1903) was a carpenter from Prussia who became a German Congregational minister. He preached in Iowa and then among German settlers from Russia in Dakota Territory, where he served churches around Scotland and [Eureka](eureka-south-dakota.md). He and his first wife, Mary (1840–1890), were the parents of [Hanna](hanna-hetzler-isaak-1861.md), who married [David Isaak](david-isaak-1860.md).
+Henry Hetzler (1836–1903) was a carpenter from Prussia who became a German Congregational minister. He preached in Iowa and then among German settlers from Russia in Dakota Territory, where he served churches around Scotland and [Eureka](eureka-south-dakota.md). He and his first wife, [Mary Brünger](mary-bruenger-hetzler-1840.md), were the parents of [Hanna](hanna-hetzler-isaak-1861.md), who married [David Isaak](david-isaak-1860.md).
 
 ## Carpenter at La Grange
 
-Henry came to America about 1853, when he was seventeen.[^census-1900] By 1860 he was a carpenter at La Grange, Missouri, a town on the Mississippi River in Lewis County. He owned $700 in real estate. His wife, Mary, was also from Prussia.[^census-1860]
+Henry came to America about 1853, when he was seventeen.[^census-1900] On November 1, 1857, he married [Mary Brünger](mary-bruenger-hetzler-1840.md), who was also from Prussia. She lived at La Grange, Missouri, a town on the Mississippi River in Lewis County.[^marriage] By 1860 Henry was a carpenter there and owned $700 in real estate.[^census-1860]
 
 Their first five children, Mary, Hanna, Henry, Matilda and Amelia, were born in Missouri. August and Eli were born in Iowa.[^census-1870][^census-1880]
 
@@ -36,11 +36,7 @@ In August 1886 the society appointed Henry to McPherson County, where new settle
 
 In 1889 he received title to two quarter sections north of Eureka.[^land] When Fred Mehlhaff and Margaretha Bochee came to town to be married, they were told that the minister was out on his claim. They drove out, couldn’t find him and had a justice of the peace perform the ceremony.[^mehlhaff]
 
-## Mary’s illness
-
-Mary fell gravely ill about 1888. Henry gave up the seven places where he was then preaching to stay with her. He took her to Scotland and then to Chicago, where she had an operation in a hospital. She came home in May 1889, “something beyond all my expectations,” he wrote. That fall she grew worse again, “suffering untold pain.” She died on January 31, 1890.[^letter]
-
-Henry married again about 1891. His second wife, Maria, was born in Ohio.[^census-1900]
+About 1888 Mary fell gravely ill, and Henry gave up his churches to [care for her](mary-bruenger-hetzler-1840.md#illness). She died on January 31, 1890.[^letter] He married again about 1891. His second wife, Maria, was born in Ohio.[^census-1900]
 
 ## Sod-house churches
 
@@ -56,6 +52,7 @@ By 1900 Henry had retired and owned a house on Fourth Street in Eureka.[^census-
 
 ## References
 
+[^marriage]: Lewis County MOGenWeb, [marriages, 1851–1860](https://lewis.mogenweb.org/mgs1851-1860.html), Marriage Book 2, p. 264, under Wetzler. · [Transcription](../../research/sources/dakota/lewis-county-missouri-hetzler-bruenger-marriages-1857.md)
 [^census-1860]: [1860 census, La Grange, Missouri](https://archive.org/details/populationschedu629unit/page/n279/mode/1up), dwellings 870–871. · [Transcription](../../research/sources/dakota/henry-hetzler-family-census-1860-1900.md)
 [^census-1870]: [1870 census, La Grange, Missouri](https://archive.org/details/populationschedu0787unit/page/n533/mode/1up), p. 16, lines 32–37. · [Transcription](../../research/sources/dakota/henry-hetzler-family-census-1860-1900.md)
 [^census-1880]: [1880 census, Muscatine, Iowa](https://archive.org/details/10thcensus0358unit/page/n347/mode/1up), Second Ward, p. 16, lines 25–31. · [Transcription](../../research/sources/dakota/henry-hetzler-family-census-1860-1900.md)

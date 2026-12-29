@@ -30,7 +30,7 @@ Last researched 2026-12-29.
 
 Hanna was the wife of [David Isaak](david-isaak-1860.md), the grandmother of Allegra McBirney and the daughter of [Rev. Henry Hetzler and his wife Mary](henry-hetzler-1836.md). She was born on 24 February 1861 at **La Grange, Missouri**. Her obituary says LaGrange, *Illinois*, which I take to be a mistake. She kept a stake in the family store after David died and lived in Eureka until her death on **8 February 1944**.[^obit][^census][^directory]
 
-**Resume here.** Open the [Lewis County births](https://lewis.mogenweb.org/BirthandDeath.html) in a browser and look for a Hetzler, Hezler or Wetzler child of February 1861. It should give her full name and explain “K. F.” Then request her two entries in the state’s [Pioneer Daughters collection](https://history.sd.gov/archives/gfwc_maiden.aspx), H97-056.
+**Resume here.** Look for a Hetzler, Hezler or Wetzler child of February 1861 in the baptisms of the German church at La Grange. The entry should give her full name and explain “K. F.” The county site’s births page [is gone](henry-hetzler-1836.md#marriage-and-marys-family). Then request her two entries in the state’s [Pioneer Daughters collection](https://history.sd.gov/archives/gfwc_maiden.aspx), H97-056.
 
 ## Born in Missouri, not Illinois
 
@@ -50,7 +50,7 @@ Her parents were in La Grange, Missouri, on 1 October 1860, less than five month
 
 **Annie is Hanna.** The 1880 household has Annie, 18, and Matilda, 12, daughters of a German Congregational minister named Henry Hetzler. The accounts of Matilda’s and Hanna’s weddings both name Rev. and Mrs. Henry Hetzler. No other daughter fits a birth in February 1861. She was 9 in August 1870 and 19 in June 1880, so both censuses are a year out, in opposite directions.[^census][^obit][^matilda]
 
-**The name.** “Hannah K. F. Hetzler” is how the family has it.[^memoir] No record I have seen spells out K. F.
+**The name.** “Hannah K. F. Hetzler” is how the family has it.[^memoir] No record I have seen spells out K. F. She may be named for Hannah Bringer, [very likely her grandmother](henry-hetzler-1836.md#marriage-and-marys-family).
 
 ## Before Eureka
 

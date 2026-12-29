@@ -32,9 +32,11 @@ Last researched 2026-12-29.
 
 Henry was a carpenter from Prussia who became a German Congregational minister. He and Mary raised their children at **La Grange, Missouri**, not Illinois, then moved through Iowa parsonages to Dakota. Their daughter [Hanna](hanna-hetzler-isaak-1861.md) married David Isaak. The household can be followed through four censuses, and Henry’s own letter of 1895 gives the day Mary died, **31 January 1890**.[^census][^letter]
 
-Four things remain unproven: Mary’s maiden name, his army service, the day he died and where either of them is buried.
+Mary was born **Maria Brünger** and married him at the start of November 1857.[^marriage]
 
-**Resume here.** Open the two [Lewis County pages](#marriage-and-marys-family) by hand. They hold the marriage and the children’s births, and I could read them only as quoted by a search engine. The article and family tree leave out the wedding date and the name Brünger until someone has seen them. Look for Hanna’s entry of February 1861 and what “K. F.” stood for. Then ask the South Dakota State Archives what is in the [Reverend Henry Hetzler Collection](#search-notes-and-open-questions).
+Four things remain unproven: Mary’s parents, his army service, the day he died and where either of them is buried.
+
+**Resume here.** Look for the baptisms of the German church at La Grange, on FamilySearch or through the [Lewis County site](https://lewis.mogenweb.org/index.html), since its [births page](#marriage-and-marys-family) is gone. Look for Hanna’s entry of February 1861 and what “K. F.” stood for. Then ask the South Dakota State Archives what is in the [Reverend Henry Hetzler Collection](#search-notes-and-open-questions).
 
 ## Is this one man?
 
@@ -50,7 +52,7 @@ The family knows him as John Henry Hetzler, 1836–1903. Most records say only H
 | 1895 letter from Eureka: his wife died 31 January 1890[^letter] | Matches Mary’s 1890 |
 | 1900, Eureka: Henry, born May 1836, “Superannuated Minister,” married nine years to a second Mary[^census] | Matches his 1836 |
 
-This is **established**. The name John Henry rests on the 1860 census and the Lewis County index.[^census][^lewis]
+This is **established**. The name John Henry rests on the 1860 census and the Lewis County marriage index.[^census][^marriage]
 
 **1903 is family information.** I found no notice of his death. It fits what is on record. He gave $2.50 to the foreign missions in the list printed in December 1902. The Congregational yearbooks list him through the 1904 volume and drop him in 1905. The 1904 book marks ministers who had died and doesn’t mark him, so he may have died late in 1903 or after the list closed. On 19 January 1904 a church meeting was held at the home of “Mrs. Maria Hetzler.”[^herald][^yearbooks][^stpaul]
 
@@ -70,16 +72,31 @@ I found no village. The church registers behind the Lewis County page may name o
 
 ## Marriage and Mary’s family
 
-The county’s marriage index has John Henry “Wetzler” and **Maria Brunger**, both of La Grange, on **1 November 1857**. A page of births has:
+The county’s marriage index, now read in a saved copy of the page, has two entries of 1857:[^marriage]
+
+- “WETZLER, John Henry to **Maria BRUNGER**, of Lagrange LC; Mg Date: **1 Nov 1857**; page 264”
+- “LOEHR, Franz of Quincy to **Anna Wilhelmina BRUNGER** of Lagrange; Mg Date: 28 Jan 1857; page 263”
+
+The marriage is **established**. Wetzler is a misreading of Hetzler. The groom’s first names, the bride’s and the town match the census of 1860, and their eldest child was born ten months later. The original is in Marriage Book 2. It may name the minister.
+
+The births page of the same site returned “Not Found” when it was opened by hand on 29 December 2026. A search engine still quotes it:[^lewis]
 
 - Anna Marie Hetzler, born 22 August 1858 to John Henry Hetzler and **Anna Marie Bruenger**
-- an entry of 13 March 1868 naming Henrick Hetzler and Marie Brunger as parents[^lewis]
+- Friederika Louise Mathilde Hetzler, born 13 March 1868 to Henrick Hetzler and Marie Brunger
+- Maria Wilhelmina Hetzler, born 23 September 1858 to Carl Hetzler and Marie Wagener. Carl is probably the Charles of Canton
 
-I haven’t seen either page. The site refused my request, and these readings come from a search engine’s summary on 29 December 2026. They fit the census well. Mary, 2, in 1860 was born in 1858, and Matilda, 2, in 1870 was born about 1868.[^census]
+These are leads, though they fit the census. No entry for Hanna in 1861 turned up. The long names look like a baptismal register, perhaps of the German church at La Grange. Hanna’s “K. F.” could be explained there.
 
-**The family next door in 1860 is very likely Mary’s.** Dwelling 871 held Casper H. Bringer, 52, a laborer from Germany, Anna, 52, Mena, 16, Frederick, 13, and Matilda, 9. Mary was 21. Bringer is how an American would write Brünger. The Hetzlers later named a daughter Matilda.[^census] No record yet calls Casper her father.
+**The family next door in 1860 is very likely Mary’s.** Dwelling 871 held Casper H. Bringer, 52, a laborer from Germany, Anna, 52, Mena, 16, Frederick, 13, and Matilda, 9. In 1870 they were still at La Grange as Casper, 61, **Hannah**, 61, Fred, 22, a clerk in a store, and Matilda, 19, all born in Prussia.[^census]
 
-Mary was about 17 or 18 when she married. She was 21 in the 1860 census, 30 in 1870 and 40 in 1880, which puts her birth between 1838 and 1840.
+- **Bringer is Brünger.** The same search quoted a marriage of “Mr. Fredrish” Brunger to Bertha Hetzler or Ketzler on 26 February 1871, and an 1884 birth to Fred H. **Bringer** and Bertha Hetzler.[^fred] Neither page has been opened.
+- **The ages fit.** Mary was 21 when Casper and his wife were 52.
+- **The names fit.** The Hetzlers called two daughters Hanna and Matilda, like Mrs. Bringer and her youngest.
+- **Mary’s sister?** Anna Wilhelmina of La Grange, who married in January 1857, was too old to be Mena, 16 and at home in 1860. She may be another daughter.
+
+No record calls Casper her father. Other Bringers lived in the area, so Mary could be a niece. The article says only that the Bringers lived next door and that the names are one. The tree gives her no parents.
+
+Mary was about 17 to 19 when she married. She was 21 in the 1860 census, 30 in 1870 and 40 in 1880, which puts her birth between 1838 and 1840.
 
 ## Children
 
@@ -88,7 +105,7 @@ Mary was about 17 or 18 when she married. She was 21 in the 1860 census, 30 in 1
 | Mary (Anna Marie) | 22 August 1858[^lewis] | At school at 12 in 1870. Not with the family in 1880[^census] |
 | [Hanna](hanna-hetzler-isaak-1861.md) | 24 February 1861[^hanna] | “Annie” in 1870 and 1880. Married David Isaak in 1883 |
 | Henry | About 1862 | 8 in 1870. Not with the family in 1880.[^census] Probably the Heinrich who had a son Johannes baptized at Zion in Eureka on 31 December 1891 with Helene Schamber[^zion] |
-| Matilda | About March 1868 | Married the merchant Fred W. Schamber on 13 December 1885. Two sons, Edwin and Arthur, lived.[^schamber] Zion’s index adds Friedrich Wilhelm, who died at three[^zion] |
+| Matilda | 13 March 1868[^lewis] | Married the merchant Fred W. Schamber on 13 December 1885. Two sons, Edwin and Arthur, lived.[^schamber] Zion’s index adds Friedrich Wilhelm, who died at three[^zion] |
 | Amelia | About 1871, Missouri | 9 in 1880.[^census] Perhaps the daughter whose wedding Henry performed shortly before the 1895 letter[^letter] |
 | August | About 1873, Iowa | 7 in 1880[^census] |
 | Eli | About 1875, Iowa | 5 in 1880.[^census] See below |
@@ -175,7 +192,8 @@ He opposed secret societies. In September 1890 the *Christian Cynosure* printed 
 | Censuses, 1860–1900[^census] | The household, trades and birthplaces | Ages rounded. No parents named | Extract here, images on Internet Archive |
 | *Congregational Year-Book*, 1880–1905[^yearbooks] | Where he was each year | Printed early in the year. OCR read, not every page image | Internet Archive |
 | Eisenach, 1938[^eisenach] | Pastorates and early Dakota work | Search excerpts only | Borrow at Internet Archive |
-| Lewis County transcriptions[^lewis] | Marriage, Mary’s maiden name | A lead. Seen only as quoted by a search engine | Open in a browser |
+| Lewis County marriage index[^marriage] | Wedding day and Mary’s maiden name | A volunteer’s index. Spells him Wetzler | Preserved here. The book is on FamilySearch |
+| Lewis County births[^lewis] | Two children’s full names | A lead. Seen only as quoted by a search engine | Page gone |
 
 ## Search notes and open questions
 
@@ -191,7 +209,9 @@ He opposed secret societies. In September 1890 the *Christian Cynosure* printed 
 [^census]: [Extract from the 1860, 1870, 1880 and 1900 censuses](../../sources/dakota/henry-hetzler-family-census-1860-1900.md), with links to each page image. Compare the 1880 index cards, [T750, images n860–861](https://archive.org/details/soundex1880ia030/page/n860/mode/1up).
 [^letter]: Rev. Henry Hetzler, [“A Five-Dollar Marriage Fee,”](https://archive.org/details/homemissionaryma68amer/page/n253/mode/1up) *The Home Missionary* 68, October 1895, pp. 336–338. [Transcription](../../sources/dakota/henry-hetzler-home-missionary-letter-1895.md).
 [^goodspeed]: [*History of Lewis, Clark, Knox and Scotland Counties, Missouri*](https://archive.org/details/historyoflewiscl00good/page/n199/mode/1up) (Goodspeed, 1887), p. 192, “Salem Church, La Grange,” page image checked, and p. 103 on the companies.
-[^lewis]: Lewis County MOGenWeb, [marriages, 1851–1860](https://lewis.mogenweb.org/mgs1851-1860.html), and [births and deaths](https://lewis.mogenweb.org/BirthandDeath.html). Not opened. Readings from a search engine’s summary, 29 December 2026.
+[^marriage]: [Hetzler and Brunger marriages, 1857](../../sources/dakota/lewis-county-missouri-hetzler-bruenger-marriages-1857.md), from Lewis County MOGenWeb, [marriages, 1851–1860](https://lewis.mogenweb.org/mgs1851-1860.html). No other Hetzler, Brunger or Bringer entries on the page.
+[^lewis]: Lewis County MOGenWeb, [births and deaths](https://lewis.mogenweb.org/BirthandDeath.html), “Not Found” on 29 December 2026. Readings from search engine results of the same day.
+[^fred]: Lewis County MOGenWeb, [marriages, 1871–1880](https://lewis.mogenweb.org/Mgs1871-1880.html), and [births before 1910](https://mogenweb.org/lewis/births_Lewis%20County%20Missouri%20Pre-1910%20Births%20at%20Sec%20of%20State%20Archives.pdf). Search excerpts only.
 [^schamber]: Doane Robinson, [*History of South Dakota*](https://archive.org/details/historyofsouthda02robi/page/n930/mode/1up) 2 (1904), p. 1756, end of the sketch of Fred W. Schamber, and [*Eureka 1887–1937*](../../sources/dakota/eureka-1887-1937.md#fred-w-schamber), p. 70.
 [^hanna]: [“Eureka Woman Dies,”](../../sources/dakota/hanna-hetzler-isaak-1861-1944-obituary.md) *Sioux City Journal*, 13 February 1944, p. 23.
 [^herald]: [*Missionary Herald* 98, no. 12](https://archive.org/details/missionary-herald_1902-12_98_12), December 1902, South Dakota donations, Eureka.
