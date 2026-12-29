@@ -95,6 +95,7 @@
     },
     {
       "view": "variety",
+      "without": ["second-lamp"],
       "why": "No clear figures in the photograph (eureka-views, p35).",
       "clear": [[[28, 37], [17, 37], [-62, -36], [-62, -51], [-20, -51], [-18, -30]]]
     },
@@ -107,6 +108,22 @@
     {"view": "hotel", "why": "About twenty people sit and stand under the trees, p. 71. Leaves and shadow hide many of them, so the model leaves the porch empty.", "clear": [[[374, -41], [326, -43], [344, -80], [374, -42]]]},
     {"view": "mill", "why": "The wagons and crowd on p. 113 are too dense to count, so the model leaves the yard open.", "clear": [[[349, 824], [531, 872], [434, 993], [348, 825]]]},
     {"view": "straub", "why": "The people on the porch, p. 34, are too small to place.", "clear": [[[-108, 325], [-72, 411], [-144, 411], [-109, 325]]]},
-    {"view": "main-west", "why": "The street on p. 22 is empty.", "clear": [[[447, 15], [119, 9], [154, -135], [447, 14]]]}
+    {
+      "view": "main-west",
+      "why": "The street on p. 22 is empty. It shows the two low shops that Straub’s new store of 1912 replaced. The 1904 map gives their plans and p. 22 their heights and awnings. The paint is a guess.",
+      "clear": [[[447, 15], [119, 9], [154, -135], [447, 14]]],
+      "without": ["main-316"],
+      "before": [{
+        "id": "main-316-before", "use": "", "kind": "store", "faces": "s", "since": 1893,
+        "look": { "paint": "#e9e5d8", "trim": "#5b4a3c", "plainSides": true, "cornice": { "1913": 18 }, "awning": { "years": [1913], "top": 11.1, "edge": 6.8, "out": 6 } },
+        "parts": [{ "poly": [[134.4, -112], [134.4, -50.3], [157.7, -50.3], [157.7, -58.4], [160.6, -58.4], [160.6, -112]], "storeys": 1, "height": 10, "roof": "composition" }]
+      }, {
+        "id": "main-317-before", "use": "", "kind": "store", "faces": "s", "since": 1893,
+        "look": { "paint": "#b9b2a3", "trim": "#4b4238", "plainSides": true, "cornice": { "1913": 14.6 }, "awning": { "years": [1913], "top": 10.3, "edge": 7, "out": 5 } },
+        "parts": [{ "poly": [[174.5, -104.1], [160.6, -104.1], [160.6, -50.3], [174.5, -50.3]], "storeys": 1, "height": 10, "roof": "composition" }]
+      }]
+    },
+    {"view": "zion-east", "why": "The crowd on p. 195 is too dense to count. The street lamp on p. 193 can’t be seen, but the crowd would hide most of it.", "without": ["zion-lamp"]},
+    {"view": "rail", "why": "Nobody can be made out in the photograph (miller-1900, p. 425). It lacks the ice house of the 1898 map.", "without": ["f7-ice-1"]}
   ]
 }

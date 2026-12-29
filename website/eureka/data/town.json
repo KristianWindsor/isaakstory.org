@@ -84,7 +84,12 @@
     {"kind": "tree", "at": [334.5, -71], "height": {"1893": 22, "1898": 25, "1904": 27, "1913": 30}, "why": "As above. Page 22 shows leaves at 25 to 30 feet about 1911."},
     {"kind": "tree", "at": [334.5, -82], "height": {"1893": 17, "1898": 19, "1904": 22, "1913": 27}, "why": "As above."},
     {"kind": "tree", "at": [-43, 452], "height": {"1921": 13}, "why": "Pollarded tree beside the Baptist church, p. 200."},
-    {"kind": "tree", "at": [-773.8, 825.1], "height": {"1921": 11}, "why": "Tree beside the Congregational church, p. 203. The photograph is undated, so the tree is drawn smaller for 1921."}
+    {"kind": "tree", "at": [-762, 841.5], "height": {"1921": 32}, "wide": 1.7, "winter": "congregational", "lean": [0, -0.25], "why": "Large tree in front of the Congregational church, p. 203. Its trunk leans in from beyond the left edge, so the place is an estimate. The winter photograph is undated and the tree may have been smaller in 1921."},
+    {"kind": "tree", "at": [-803, 797], "height": {"1921": 23}, "wide": 1.4, "winter": "congregational", "why": "Tree behind the Congregational church, p. 203. Only its branches show, at the right edge."},
+    {"kind": "pole", "at": [855.3, 838.8], "height": {"1898": 19.5}, "why": "Pole beside the railroad, miller-1900, p. 425."},
+    {"id": "zion-fence", "kind": "fence", "line": [[-590, 193], [-541, 193]], "height": {"1898": 4.3, "1904": 4.3}, "rails": [1.2, 3.2, 4.2], "gap": 8, "why": "Fence of three rails behind Zion, p. 193. If its posts stood about 8 feet apart it was some 190 feet south of Main, along the alley. The church hides its right end."},
+    {"id": "zion-lamp", "kind": "lamp", "at": [-674.5, 37.1], "height": {"1898": 11.4, "1904": 11.4}, "head": 0.6, "why": "Street lamp in front of Zion, p. 193. Grass hides its foot, so the distance is an estimate. The lamp by the bank looks the same."},
+    {"id": "second-lamp", "kind": "standard", "at": [0, -2.7], "height": {"1921": 12.7}, "why": "Lamp in the middle of Main on the postcard (main-card). The line of sight crosses Second Street there, and 12.7 feet is its height at that distance."}
   ],
   "depot_grounds": {"west": 200, "east": 100, "note": "width of the railway land each side of the main track, from the plat"}
 }

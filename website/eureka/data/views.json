@@ -33,8 +33,8 @@
       "title": "Along the elevator row", "date": "Published February 1900", "match": "Elevator row identified",
       "src": "/eureka/archive/p425-grain-warehouses.jpg", "size": [790, 500], "credit": "The Northwestern Miller · p. 425", "source": "miller-1900",
       "alt": "Freight cars, switches and a row of gabled grain buildings with taller elevators behind them.",
-      "text": "The long row on the left and the single elevator on the right match the October 1898 map. The tracks climb to a rise near Main Street. John Ell’s tall elevator, third from the left, had been cut down by the time of that map, so the photograph is probably a few years older than the article.",
-      "position": [916.9, 924.4, 4.96], "bearing": 335.66, "pitch": -1.37, "roll": 1.56, "fov": 21.11, "center": 0.514, "shift": 0.813
+      "text": "The long row on the left and the single elevator on the right match the October 1898 map. The tracks climb to a rise near Main Street. John Ell’s tall elevator, third from the left, had been cut down by the time of that map, so the photograph is probably a few years older than the article. The two nearest elevators and the one on the right take their heights from this picture.",
+      "position": [902.9, 920.1, 3.01], "bearing": 336.98, "pitch": 0.15, "roll": 1.24, "fov": 19.46, "center": 0.5, "shift": 0.75
     },
     {
       "id": "hotel", "place": "hotel", "building": "main-320-321", "years": [1893, 1898],
@@ -65,7 +65,7 @@
       "title": "Frey and Straub’s store", "date": "Undated photograph", "match": "Camera matched to the map",
       "src": "/eureka/archive/p034-straub-store.jpg", "size": [830, 491], "credit": "Eureka 1887–1937 · p. 34", "source": "jubilee-book",
       "alt": "A two-storey store with German lettering along its porch and people outside.",
-      "text": "The German sign along the porch advertises furniture and joinery. Match the two shop entrances, the doors that open onto the porch roof and the pair of crests above the cornice.",
+      "text": "The German sign along the porch advertises furniture and joinery. Match the two shop entrances, the upstairs doors that open onto the flat deck of the porch and the pair of crests above the cornice.",
       "position": [-108.3, 323.1, 5.26], "bearing": 179.83, "pitch": 4.25, "roll": -0.31, "fov": 17.37, "center": 0.5, "shift": 0.5
     },
     {
@@ -121,7 +121,7 @@
       "title": "West along Main Street", "date": "About 1911", "match": "Camera matched to the map",
       "src": "/eureka/archive/p022-main-street-west.jpg", "size": [2160, 952], "credit": "Eureka 1887–1937 · p. 22", "source": "jubilee-book",
       "alt": "A wide dirt street with a white hotel on the right and a water tower in the distance.",
-      "text": "The Knickerbocker is on the right and the water tower stands at the far end. Match the hotel’s windows, front door and two chimneys. The 1913 map shows Straub’s new furniture store, which isn’t in the photograph yet. The smaller shopfronts are approximate.",
+      "text": "The Knickerbocker is on the right and the water tower stands at the far end. Match the hotel’s windows, front door and two chimneys, then the awnings down the block. Straub’s new furniture store of 1912 isn’t in the photograph yet. While the picture is open, the town shows the two low shops that stood there before.",
       "position": [448.6, 14.7, 4.95], "bearing": 283.94, "pitch": -0.24, "roll": -0.06, "fov": 16.04, "center": 0.496, "shift": 0.716
     },
     {

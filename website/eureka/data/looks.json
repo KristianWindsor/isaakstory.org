@@ -120,11 +120,16 @@
     },
     "f6-elevator-2": {
       "evenEaves": [1898, 1904],
-      "why": "A photograph of the elevator row published in February 1900 (miller-1900, p. 425) shows the front section under the same roof line. Only the main section has a printed height."
+      "measured": { "years": [1898, 1904], "eaves": 12, "pitch": 0.6, "top": 31, "cupola": [752.1, 605.3] },
+      "why": "A photograph of the elevator row published in February 1900 (miller-1900, p. 425) shows the front section under the same roof line. The eaves, roof and cupola are measured from it. The maps print 20 and 32 feet, but the 20 is nearer the ridge than the eaves in the photograph. The cupola stands about 22 feet farther south in the photograph than on the map."
     },
     "f6-elevator-3": {
-      "evenEaves": [1898],
-      "why": "A photograph of the elevator row published in February 1900 (miller-1900, p. 425) shows the front section under the same roof line. Only the main section has a printed height."
+      "measured": { "years": [1898], "eaves": 17, "pitch": 0.74, "top": 33.2, "cupola": [780.8, 714.1], "plan": [[754.3, 667.4], [777.6, 750.5], [802.5, 743.5], [779.2, 660.5]] },
+      "why": "A photograph of the elevator row published in February 1900 (miller-1900, p. 425) shows the body and its horse-power shed under one roof, with a straight east wall. The eaves, roof and cupola are measured from it. The 1898 map steps the shed back 3½ feet from the body and prints 24 and 38 feet. The cupola stands about 20 feet farther south in the photograph, which is probably a few years older than the map."
+    },
+    "g5-elevator-2": {
+      "measured": { "years": [1898, 1904], "eaves": 27.4, "pitch": 0.62, "top": 45 },
+      "why": "The eaves and cupola are measured from the photograph of the elevator row published in February 1900 (miller-1900, p. 425). The maps print 40 and 56 feet, which would stand well above the roofs in the picture."
     },
     "f4-elevator-1": {
       "ridgeWithCupola": [1913, 1921],
@@ -134,7 +139,7 @@
     "main-310": {
       "inscription": "1892",
       "hardwareInterior": [1893, 1898, 1904],
-      "plainCornice": [1921],
+      "plainCornice": [1913, 1921],
       "roofPoles": [1921],
       "walk": {
         "years": [1893, 1898, 1904],
@@ -145,8 +150,25 @@
           [[-34.4, -44.2, 0.34], [-30.8, -44.3, 0.34], [-30.8, -36, 0.1], [-34.4, -36, 0.1]]
         ]
       },
-      "streetLamp": { "year": 1921, "at": [0, -2.5], "height": 18, "posts": [[-55, 44], [45, -44]] },
-      "why": "The early store photograph (photo-store) shows a name panel and a worn date, either 1892 or 1893. The model shows 1892. The later views (main-card and eureka-views, p35) show a plain cornice. Only the latter shows the tall poles clearly. The choice of survey for these details is an estimate."
+      "streetLamp": { "year": 1921, "view": "variety", "at": [0, -2.5], "height": 18, "posts": [[-55, 44], [45, -44]] },
+      "why": "The early store photograph (photo-store) shows a name panel and a worn date, either 1892 or 1893. The model shows 1892. The later views (main-card and eureka-views, p35) show a plain cornice. So does p. 22 of Eureka 1887–1937, from about 1911. Only eureka-views, p35, shows the tall poles and the hanging lamp clearly. The postcard has a lamp standard at the same crossing, so the hanging lamp is drawn only with its own photograph. The choice of survey for these details is an estimate."
+    },
+    "main-311": {
+      "cornice": { "1913": 22.2, "1921": 21.5 }, "plainSides": true,
+      "awning": { "years": [1913], "top": 14.4, "edge": 6, "out": 7 },
+      "why": "Two photographs give this one-storey shop a front about 22 feet high: p. 22 of Eureka 1887–1937, from about 1911, and the later postcard (main-card), which also shows a blank west wall. The 1913 and 1921 maps print no height for it. Page 22 shows the awning. Feet are above the ground at the front."
+    },
+    "main-313": {
+      "cornice": { "1913": 16.2 },
+      "why": "The front is about 16 feet high on p. 22 of Eureka 1887–1937, from about 1911. The 1913 and 1921 maps print 12 feet for the walls."
+    },
+    "main-314-315": {
+      "cornice": { "1913": 23.6 },
+      "why": "Page 22 of Eureka 1887–1937, from about 1911, shows the front about 23½ feet high. That agrees with the 22 feet printed on the 1921 map, and not with the 26 on the 1913 map."
+    },
+    "main-318": {
+      "awning": { "years": [1913], "top": 12.3, "edge": 6.6, "out": 5.5 },
+      "why": "Page 22 of Eureka 1887–1937, from about 1911, shows a long white awning over the walk. The height of the front agrees with the 12 feet printed on the 1904 map."
     },
     "g2-school-1": {
       "dormers": [-43, -25, 0, 25, 43],
@@ -176,6 +198,7 @@
       "why": "All five fire maps show a porch recessed into the southeast corner. We use the gable and chimney seen in August 2026 as guides to the earlier house. The old roof, paint, openings and chimney are estimates. The low rear additions appear only in 2026."
     },
     "pfeffer-403-b": {
+      "bells": { "years": [1898, 1904], "at": [-466.4, 303], "top": 24.5, "wide": 3.6, "why": "An open bell turret stands near the south end of the long wooden school behind Zion on p. 193 of Eureka 1887–1937. Its place and height are estimates." },
       "jubilee": {
         "form": "brickSchool", "viewFrom": 135, "years": [1913, 1921],
         "why": "The brick school replaced the wooden one in 1909. The photograph on p. 183 of Eureka 1887–1937 shows five windows on each side of a corner entrance. We put the entrance and tower on the clipped southeast corner, with a dark roof and light trim. The colors are estimates."

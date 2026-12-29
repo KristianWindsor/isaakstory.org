@@ -71,7 +71,30 @@ foreach ($index['surveys'] as $info) {
         }
     }
 }
+// Heights measured in photographs, in feet above the ground
+$checkLook = function (string $id, array $look, array $known) use ($years): void {
+    $used = array_merge(array_keys($look['cornice'] ?? []), $look['awning']['years'] ?? [], $look['measured']['years'] ?? [], $look['bells']['years'] ?? []);
+    foreach ($used as $year) {
+        checkEureka(in_array($year, $years, true) && in_array($year, $known, true), "Missing $year building $id for its measurements");
+    }
+    checkEureka(min([1, ...array_values($look['cornice'] ?? [])]) > 0, "Invalid cornice on $id");
+    if (isset($look['awning'])) {
+        ['top' => $top, 'edge' => $edge, 'out' => $out] = $look['awning'];
+        checkEureka(!empty($look['awning']['years']) && $top > $edge && $edge > 0 && $out > 0, "Invalid awning on $id");
+    }
+    if (isset($look['measured'])) {
+        $seen = $look['measured'];
+        checkEureka(!empty($seen['years']) && $seen['top'] > $seen['eaves'] && $seen['eaves'] > 0 && $seen['pitch'] > 0
+            && (!isset($seen['cupola']) || numbers($seen['cupola'], 2))
+            && (!isset($seen['plan']) || (count($seen['plan']) >= 4 && count(array_filter($seen['plan'], fn($spot) => numbers($spot, 2))) === count($seen['plan']))), "Invalid measurements for $id");
+    }
+    if (isset($look['bells'])) {
+        checkEureka(!empty($look['bells']['why']) && numbers($look['bells']['at'], 2) && $look['bells']['top'] > 0 && $look['bells']['wide'] > 0, "Invalid bell turret on $id");
+    }
+};
 foreach ($looks as $id => $look) {
+    checkEureka(!empty($look['why']) || !array_intersect(['cornice', 'awning', 'measured'], array_keys($look)), "Unexplained measurements for $id");
+    $checkLook($id, $look, array_values(array_filter($years, fn($year) => isset($buildings[$year][$id]))));
     if (!isset($look['jubilee'])) {
         continue;
     }
@@ -104,11 +127,22 @@ foreach (['david', 'gottlieb', 'solomon'] as $id) {
         checkEureka(!str_ends_with($pin, '?'), "Doubtful label for a known family site: $pin");
     }
 }
-foreach (townData('town')['pictured'] as $item) {
-    checkEureka(in_array($item['kind'], ['tree', 'pole', 'lamp'], true) && numbers($item['at'], 2) && !empty($item['why'])
-        && !array_diff(array_keys($item['height']), $years) && min($item['height']) > 0, 'Invalid tree, pole or lamp from a photograph');
-}
 $views = townData('views')['views'];
+$viewYears = array_column($views, 'years', 'id');
+$lamp = $looks['main-310']['streetLamp'];
+checkEureka(in_array($lamp['year'], $viewYears[$lamp['view']] ?? [], true), 'The hanging lamp needs its photograph');
+$pictured = [];
+foreach (townData('town')['pictured'] as $item) {
+    $spots = $item['kind'] === 'fence' ? $item['line'] : [$item['at']];
+    checkEureka(in_array($item['kind'], ['tree', 'pole', 'lamp', 'standard', 'fence'], true) && !empty($item['why'])
+        && count(array_filter($spots, fn($spot) => numbers($spot, 2))) === ($item['kind'] === 'fence' ? 2 : 1)
+        && !array_diff(array_keys($item['height']), $years) && min($item['height']) > 0, 'Invalid tree, pole, lamp or fence from a photograph');
+    checkEureka(!isset($item['winter']) || array_intersect($viewYears[$item['winter']] ?? [], array_keys($item['height'])), 'A bare tree needs a photograph from its own years');
+    if (isset($item['id'])) {
+        checkEureka(!isset($pictured[$item['id']]), "Repeated {$item['id']} from a photograph");
+        $pictured[$item['id']] = array_keys($item['height']);
+    }
+}
 foreach ($views as $view) {
     $id = $view['id'];
     checkEureka(!empty($id) && !isset($ids[$id]) && !empty($view['years']), "Duplicate or empty view $id");
@@ -267,6 +301,22 @@ foreach (townData('scenes')['scenes'] as $scene) {
     $id = $scene['view'];
     checkEureka(isset($views[$id]) && !isset($staged[$id]) && !empty($scene['why']), "Unknown, repeated or unexplained scene $id");
     $staged[$id] = true;
+    foreach ($scene['without'] ?? [] as $gone) {
+        foreach ($views[$id]['years'] as $year) {
+            checkEureka(isset($buildings[$year][$gone]) || in_array($year, $pictured[$gone] ?? [], true), "Missing $year $gone to leave out of $id");
+        }
+    }
+    foreach ($scene['before'] ?? [] as $b) {
+        checkEureka(!empty($scene['without']) && !empty($b['parts']) && !isset($standIns[$b['id']]), "Invalid or repeated earlier building in $id");
+        $standIns[$b['id']] = true;
+        foreach ($views[$id]['years'] as $year) {
+            checkEureka(!isset($buildings[$year][$b['id']]), "Earlier building {$b['id']} is already on the $year map");
+        }
+        foreach ($b['parts'] as $part) {
+            checkEureka(count($part['poly']) >= 3 && count(array_filter($part['poly'], fn($spot) => numbers($spot, 2))) === count($part['poly']), "Invalid earlier building in $id");
+        }
+        $checkLook($b['id'], $b['look'] ?? [], $views[$id]['years']);
+    }
     foreach ($scene['clear'] ?? [] as $ground) {
         checkEureka(count($ground) >= 3, "Invalid clearing for $id");
     }
