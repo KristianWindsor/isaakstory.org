@@ -79,7 +79,8 @@
         "why": "The pioneer plat and key in Eureka 1887–1937 (pp. 14–15, B1) put the Bank of Eureka on this corner. We matched the camera of the undated photograph on p. 113, so the angled doorway, windows, dark cornice, lettering and braced pole are measured from it. They make the walls about 16 feet high, where the 1904 map prints 12 and calls the building an office. The paint colors are guesses."
       },
       "marketFront": { "1913": "cornerBank", "1921": "cornerBank" },
-      "why": "The 1920 First National Bank photograph shows a long two-storey corner building, a good fit for this bank at Main. The brick bank already stands on the 1913 map, so it looks the same there. The identification and spacing of the windows are estimates."
+      "viewFrom": 46,
+      "why": "The 1920 First National Bank photograph shows a long two-storey corner building, a good fit for this bank at Main. The brick bank already stands on the 1913 map, so it looks the same there. The four upper windows facing Market and the lintels follow the standing building photographed in August 2026. Their earlier spacing is an estimate."
     },
     "market-113-b": {
       "marketFront": { "1921": "arches" },
@@ -125,6 +126,11 @@
       "evenEaves": [1898],
       "why": "A photograph of the elevator row published in February 1900 (miller-1900, p. 425) shows the front section under the same roof line. Only the main section has a printed height."
     },
+    "f4-elevator-1": {
+      "ridgeWithCupola": [1913, 1921],
+      "viewFrom": 116,
+      "why": "The fire maps show the cupola’s narrow end facing the railway. The model puts the main ridge parallel to the cupola’s, as in the August 2026 photographs. The earlier roof could have differed."
+    },
     "main-310": {
       "inscription": "1892",
       "hardwareInterior": [1893, 1898, 1904],
@@ -147,6 +153,28 @@
       "porches": [-17, 17],
       "why": "Offsets in feet from the center on the long west front. The college postcard (college-card) shows five dormer groups under a cupola and stairs to doors on each side of the central projection. The 1921 inset places both porches."
     },
+    "pfeffer-501": {
+      "paint": "#b6d4c5", "trim": "#566359",
+      "stands": {
+        "years": [1893, 1898, 1904, 1913, 1921],
+        "view": { "x": -317.5, "z": 344, "dist": 52, "yaw": -0.22, "pitch": 0.16, "stand": [-309.6, 358.35, -0.09, -0.035] },
+        "align1921": [
+          [[-303.95, 307.85], [-331.85, 307.85], [-331.85, 344.1], [-314.95, 344.1], [-314.95, 338.85], [-303.95, 338.85]],
+          [[-303.95, 338.85], [-314.95, 338.85], [-314.95, 344.1], [-303.95, 344.1]]
+        ],
+        "crossGable": { "eave": 10.2, "ridge": 17.7, "wing": 17.1 },
+        "chimney": [-319.2, 306.85, 2, 19.7],
+        "shingles": "#80593f",
+        "porch": 8.45, "porchPitch": 0.12,
+        "windows": {
+          "n": [["sash", -323.4, 4.6, 2.15, 3.2], ["sash", -323.4, 10.45, 2.25, 3.25], ["sash", -310, 3.2, 2.6, 4.6]],
+          "s": [["sash", -323.4, 2.7, 3, 5.3], ["sash", -323.4, 11.25, 2.5, 3.2], ["door", -312.1, 1.5, 2.9, 6.6], ["sash", -307.3, 3.5, 2.6, 4.2]],
+          "w": [["sash", 313.3, 4.2, 2.3, 3.6], ["sash", 322.6, 3.1, 2.8, 4.8], ["sash", 337.2, 3.1, 2.8, 4.8]],
+          "e": [["sash", 315, 3.3, 2.6, 4.5], ["sash", 326, 3.3, 2.8, 4.5]]
+        }
+      },
+      "why": "All five fire maps show a porch recessed into the southeast corner. We use the gable and chimney seen in August 2026 as guides to the earlier house. The old roof, paint, openings and chimney are estimates. The low rear additions appear only in 2026."
+    },
     "pfeffer-403-b": {
       "jubilee": {
         "form": "brickSchool", "viewFrom": 135, "years": [1913, 1921],
@@ -156,15 +184,23 @@
     "main-401-b": {
       "stands": {
         "years": [1913, 1921],
-        "chimney": [-309, 91, 1.9],
+        "label1921": "115 Main Street (1921)",
+        "view": { "x": -309, "z": 77, "dist": 78, "pitch": 0.21, "yaw": 2.76, "stand": [-293, 36, 2.82, 0.14] },
+        "align1921": [
+          [[-296.95, 78.75], [-321.15, 78.75], [-321.15, 103.25], [-296.95, 103.25]],
+          [[-298.55, 71.15], [-321.15, 71.15], [-321.15, 78.75], [-298.55, 78.75]]
+        ],
+        "chimney": [-309, 91, 2, 28.6],
+        "shingles": "#473c37",
+        "porch": 10.3, "porchPitch": 0.065,
         "windows": {
-          "n": [["sash", -316, 11.8, 2.5, 2.9], ["sash", -302.6, 11.8, 2.5, 2.9], ["sash", -316, 3.2, 2.6, 4.6], ["door", -309.6, 1.5, 2.9, 6.7], ["sash", -303.2, 3.2, 2.6, 4.6]],
+          "n": [["sash", -316, 11.8, 2.5, 2.9], ["sash", -302.6, 11.8, 2.5, 2.9], ["sash", -316, 3.2, 2.6, 4.6], ["door", -310.4, 1.5, 2.9, 6.7], ["sash", -303.2, 3.2, 2.6, 4.6]],
           "w": [["sash", 83.8, 3.6, 2.6, 4.6], ["sash", 96.6, 3.6, 2.6, 4.6]],
           "s": [["sash", -301.6, 12, 2.4, 2.4], ["sash", -306.4, 3.8, 2.6, 2.8], ["door", -301.2, 1.5, 2.8, 6.6]],
-          "e": [["sash", 86, 3.6, 2.6, 4.2], ["sash", 97, 3.6, 2.6, 4.2], ["sash", 91, 11.4, 2.5, 2.9]]
+          "e": [["sash", 86, 3.6, 2.6, 4.2], ["sash", 97, 3.6, 2.6, 4.2]]
         }
       },
-      "why": "A house on this spot still fits the outline of 1921, so the model gives this one its height, roof, chimney, paint and most of its window places, from an aerial survey and street-level pictures. The wide windows and boards there now are later, so ordinary sashes and narrow boards stand in for them. Its old color is a guess."
+      "why": "The two-storey house fits the present roof closely. The model borrows its hipped roof and central chimney from the house in the August 2026 photographs. The 1921 map shows an open front porch. We estimate the early colors and window positions."
     },
     "third-103": {
       "stands": {
@@ -177,12 +213,12 @@
           "w": [["sash", -723, 14, 2.5, 3], ["sash", -709.6, 14, 2.5, 3], ["sash", -723, 3.8, 2.6, 3.2], ["sash", -709.6, 2.8, 2.6, 5]],
           "e": [["sash", -722.6, 14, 2.5, 3], ["sash", -710.7, 14, 2.5, 3], ["sash", -723.1, 3.2, 2.6, 5]],
           "s": [["sash", -298, 14, 2.5, 3]],
-          "w1": [["sash", -699, 3.4, 2.7, 3.2], ["sash", -692.4, 3.4, 2.7, 3.2]],
-          "s1": [["door", -301, 1.5, 2.8, 6.6], ["sash", -310, 3.4, 2.7, 3.2]],
+          "w1": [["sash", -697.8, 4.6, 2.7, 3.2], ["sash", -692.3, 4.6, 2.7, 3.2]],
+          "s1": [["door", -298.6, 1.5, 2.8, 6.6], ["sash", -315.2, 4.6, 2.6, 3.4]],
           "e1": [["sash", -696, 3.4, 2.7, 3.2]]
         }
       },
-      "why": "The house on this lot still fits the outline of 1921 and has its bay window, so the model gives this one its height, roof, chimney, paint and window places, from an aerial survey and street-level pictures. The walls that no picture shows are imagined. Its old color is a guess."
+      "why": "The house on this lot still fits the outline of 1921 and has its bay window, so the model gives this one its height, roof, chimney, paint and window places, from an aerial survey and street-level pictures. The rear door and windows follow the August 2026 photographs, adjusted to the earlier wing. Their dates and the old paint color are unknown."
     },
     "market-130-131": { "belfry": [1913, 1921], "why": "The Fourth of July photograph reproduced in South Dakota History 51 (2021), p. 260, appears to show this building. The upper openings, front gable and belfry are inferred for the later surveys. See photo-notes." },
     "main-412-413": { "siding": "batten", "paint": "#a3957e", "trim": "#cfc6b2", "why": "The largest building in town in 1898. No photograph of it is known, so it gets a quiet, unpainted-looking finish instead of a striking one." }

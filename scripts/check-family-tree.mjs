@@ -16,7 +16,11 @@ import {bottom, overhead, top} from '../website/family-tree/js/air.js';
 import {familyCard} from '../website/family-tree/js/card.js';
 import {closeFamily, gather} from '../website/family-tree/js/kin.js';
 
-const data = JSON.parse(readFileSync('website/family-tree/data/family.json','utf8'));
+const raw = readFileSync('website/family-tree/data/family.json','utf8');
+const data = JSON.parse(raw);
+// JSON keeps only the last of two equal keys, so a reused one would replace another person's source.
+const sourceKeys = [...raw.matchAll(/^    "([^"]+)": \{"title"/gm)].map(m=>m[1]);
+assert.deepEqual(sourceKeys.toSorted(), Object.keys(data.sources).toSorted(), 'Duplicate or misplaced source key');
 const ids = new Set(data.people.map(p=>p.id));
 assert.equal(ids.size, data.people.length, 'Duplicate person ID');
 for (const p of data.people) {
@@ -64,6 +68,12 @@ for (const id of ['gottlieb1867','gotthilf1874','nathaniel1879']) {
 for (const id of ['jakob1869','david1871']) {
     assert.ok(route('c133',id).some(s=>s.edge.status==='possible'));
 }
+// Christian of Kulm, North Dakota, had children by two wives.
+assert.deepEqual(get('c74').parents.map(p=>p.id),['c60','karoline1823']);
+assert.deepEqual(get('c90').parents.map(p=>p.id),['c60','wilhelmine1827']);
+assert.equal(years(get('c60')),'1821–1912');
+assert.equal(get('c62').born,'December 9, 1849');
+assert.ok(searchFamily(tree.people,'Karolina Kuehn').includes(get('karoline1823')));
 assert.equal(get('c319').parents[0].id,'c297');
 assert.equal(get('c625').parents[0].id,'c475');
 assert.equal(get('c912').parents[0].id,'c910');

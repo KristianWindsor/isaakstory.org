@@ -89,7 +89,7 @@ When Gottlieb died he had 54 living grandchildren and 45 great-grandchildren.[^o
 
 Gottlieb dated his [autobiography](gottlieb-isaak-autobiography.md) March 17, 1914, in Eureka. He wrote it in German and dedicated it to his marriage to Louise. Magdalena found the manuscript in her parents’ golden wedding Bible.[^memoir] The American Historical Society of Germans from Russia published excerpts of Otto Wenzel’s English translation in 1977.[^issue]
 
-It isn’t the only memoir by a Gottlieb Isaak from Kulm. Another man of that name (1860–1947), the son of Christian and Wilhelmine Isaak, came to Dakota in 1886 and left an account that was published in 1999.[^younger] A third, [Gottlieb Isaak of Dodge](/family-tree/#person/c410) (1883–1961), was a grandson of August Sr. Like his uncle [August Jr.](august-isaak-1870.md#public-office), he represented District 48 in the North Dakota legislature.[^legislator][^district]
+It isn’t the only memoir by a Gottlieb Isaak from Kulm. [Another man of that name](gottlieb-isaak-1860.md) (1860–1947), a son of [Christian Isaak](christian-isaak-1821.md), came to Dakota in 1886 and left an account that was published in 1999.[^younger] A third, [Gottlieb Isaak of Dodge](/family-tree/#person/c410) (1883–1961), was a grandson of August Sr. Like his uncle [August Jr.](august-isaak-1870.md#public-office), he represented District 48 in the North Dakota legislature.[^legislator][^district]
 
 ## References
 

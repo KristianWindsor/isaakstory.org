@@ -86,7 +86,7 @@ Cholera killed twenty people in July 1831, and an earthquake in 1839 dried up so
 
 ## Later history
 
-From the 1870s many families left for Dakota Territory, where settlers gave the name Kulm to a town in what is now North Dakota. Bessarabia became Romanian in 1918 and Soviet in June 1940. That fall the remaining Germans were resettled under an agreement between Germany and the Soviet Union. The last service in the church was held on September 29, 1940.[^resettlement]
+From the 1870s many families left for Dakota Territory, where settlers gave the name Kulm to a town in what is now North Dakota. [Christian Isaak](christian-isaak-1821.md), a nephew of Karl, settled south of it in 1887 with his son [Gottlieb](gottlieb-isaak-1860.md). Bessarabia became Romanian in 1918 and Soviet in June 1940. That fall the remaining Germans were resettled under an agreement between Germany and the Soviet Union. The last service in the church was held on September 29, 1940.[^resettlement]
 
 ## References
 

@@ -26,10 +26,10 @@ He outlived his wife, whose name is not recorded. He died at Kulm at about five 
 The genealogist Arthur Flegel listed five children of Andreas, all born at *Blaka*, a place that has not been identified.[^flegel]
 
 - **Andreas** (1789–c. 1821) married Mariana Kroll.
-- **Johann Michael**, called Michel (1794–1831), was born in Cremzow, Pomerania, according to his descendants.[^younger] He married Anna Elisabeth Thum. After his death she married Georg Roloff, on October 18, 1831.[^roloff] Michel’s grandson Gottlieb Isaak (1860–1947) emigrated to Dakota and wrote [an account of the journey](../../research/sources/dakota/gottlieb-isaak-1860-1947-from-russia-to-america.md).
+- **[Johann Michael](johann-michael-isaak-1794.md)**, called Michel (1794–1831), was born in Cremzow, Pomerania, according to his descendants.[^younger] He married Anna Elisabeth Thum. After his death she married Georg Roloff, on October 18, 1831.[^roloff] Michel’s grandson [Gottlieb Isaak](gottlieb-isaak-1860.md) (1860–1947) emigrated to Dakota and left an account of the journey.
 - **[Karl](karl-isaak-1796.md)** (1796–1853) farmed at Kulm.
 - **Dorothea** was born about 1803.
-- **Christian** was born about 1808 and died before 1840.
+- **[Christian](christian-isaak-1800.md)** was born about 1800. He married Maria Jeske in 1825 and later worked as a blacksmith in Bucharest.
 
 ## Andreas and Johann Michel
 

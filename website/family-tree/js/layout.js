@@ -174,7 +174,7 @@ function grow(parent,angle,span,placed,random) {
         // The last fork on the highlighted line faces the opening camera.
         // Give siblings room across the screen even in a narrow family sector.
         const lastFork=p.direct && p.limbs.length>1 && p.limbs.every(child=>!child.limbs.length);
-        grow(p,center,lastFork ? Math.max(arc,0.36) : arc,placed,random);
+        grow(p,center,lastFork ? Math.max(arc,0.42) : arc,placed,random);
     }
 }
 
@@ -278,7 +278,7 @@ export function layout(tree) {
             let best=-1;
             for (const side of [sign,-sign]) {
                 const angle=clamp(theta+side*delta,-sector.span*0.49,sector.span*0.49);
-                for (const spread of [0,gap,-gap,2*gap,-2*gap]) {
+                for (const spread of [0,gap,-gap,2*gap,-2*gap,3*gap,-3*gap]) {
                     const pos=polar(Math.PI/2-sector.yaw-angle,r+spread,p.pos.y);
                     let space=gap;
                     for (const q of placed) {

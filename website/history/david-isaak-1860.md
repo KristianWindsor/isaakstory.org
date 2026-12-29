@@ -33,15 +33,15 @@ David’s health was already poor. He complained that farm work was too hard for
 
 ## Storekeeper
 
-David and Mewing went into business in 1890 and built their store at Main and Second two years later. His father, his brother Solomon and his brother-in-law [Adam Sailer](adam-sailer-1864.md) all became partners, but the [store couldn’t support them all](mewing-isaak-hardware.md#the-partners). By 1901 David was the only owner. His children worked for him, and in 1913 he built an addition that doubled the shop’s width.[^store]
+David and Mewing went into business in 1890 and built their store at Main and Second two years later. His father, his brother Solomon and his brother-in-law [Adam Sailer](adam-sailer-1864.md) all became partners, but the [store couldn’t support them all](mewing-isaak-hardware.md#the-partners). After his last partner, J. E. Hetzler, left in 1901, David ran the business with his children’s help. In 1913 he built an addition that doubled the shop’s width.[^store]
 
-He bought a lot at Third and Pfeffer Streets, a block from the store, for $100 and received the deed in November 1891.[^house] The family’s first house there had two rooms. It was later built into a bigger one.[^sketch] In 1900 the census taker called on a lawyer named Charles N. Herreid two houses before he reached the Isaaks. Herreid became governor of South Dakota the next year.[^census][^herreid]
+He bought a lot at Third and Pfeffer Streets, a block from the store, for $100 and received the deed in November 1891.[^house] The family’s first house there had two rooms. It was later built into a bigger one.[^sketch] Among their neighbors in the second ward in 1900 was Charles N. Herreid, a lawyer who became governor of South Dakota the next year.[^census][^herreid]
 
-The town’s German newspaper caught glimpses of him. In September 1905 he and Hanna went to St. Paul for the Minnesota State Fair. The same week he was the man to see about a new Krell piano and “a fine, good organ.”[^fair] In June 1910 he had his house and stable painted.[^paint]
+In September 1905 David and Hanna went to St. Paul for the Minnesota State Fair. The same week he advertised a new Krell piano and “a fine, good organ” for sale.[^fair] In June 1910 he had his house and stable painted.[^paint]
 
 ## Church and town
 
-David is on the list of charter members of [Zion Lutheran Church](zion-lutheran-church-eureka.md), founded in 1889.[^charter] In 1891 he was one of seven men chosen to raise money for its first building. In December 1894 he, Christian Wentz and Christian Doering approached the mayor, Charles Pfeffer, about a road to the new [Zion Lutheran Cemetery](zion-lutheran-cemetery-eureka.md).[^zion]
+David helped found [Zion Lutheran Church](zion-lutheran-church-eureka.md) in Eureka.[^charter][^funeral] In 1891 he was one of seven men chosen to raise money for its first building. In December 1894 he, Christian Wentz and Christian Doering approached the mayor, Charles Pfeffer, about a road to the new [Zion Lutheran Cemetery](zion-lutheran-cemetery-eureka.md).[^zion]
 
 He was elected to the city council in 1893.[^council] All the same, his pastor remembered him as “naturally of a quiet and retiring disposition,” a man who was regularly at services and never missed the Lord’s Supper.[^funeral]
 
@@ -61,11 +61,11 @@ David and Hanna had five children.[^sketch]
 
 | Child | Life |
 |---|---|
-| Josephine | Born March 30, 1885.[^josephine] A music teacher,[^census-1910] honored in 1948 for 45 years as Zion’s organist[^organist] |
-| Albert | Born June 13, 1887.[^births] Ran the store with his wife, [Eva](eva-roesch-isaak-1900.md), after the First World War. The father of Allegra McBirney |
-| Edward | Born December 13, 1889.[^births] Kept the store going after his father’s death and built [a radio station](mewing-isaak-hardware.md#the-radio-workshop) there |
-| Richard | November 15, 1892 – January 12, 1893[^zion-index] |
-| Anna | January 19, 1897 – July 20, 1900[^zion-index] |
+| [Josephine](josephine-isaak-1885.md) | Born March 30, 1885.[^josephine] A music teacher,[^census-1910] honored in 1948 for 45 years as Zion’s organist[^organist] |
+| [Albert](albert-isaak-1887.md) | Born June 13, 1887.[^births] Ran the store with his wife, [Eva](eva-roesch-isaak-1900.md), after the First World War. The father of Allegra McBirney |
+| [Edward](edward-isaak-1889.md) | Born December 13, 1889.[^births] Kept the store going after his father’s death and built [a radio station](mewing-isaak-hardware.md#the-radio-workshop) there |
+| [Richard](/family-tree/#person/richard) | November 15, 1892 – January 12, 1893[^zion-index] |
+| [Anna](/family-tree/#person/anna) | January 19, 1897 – July 20, 1900[^zion-index] |
 
 ## Death
 
