@@ -131,7 +131,7 @@ function problems(): string
 contains('/history/', 'href="/history/anna-muster-1850">Anna Muster</a> <span class="dates">1850–c. 1921</span>',
     'href="/history/ss-beispiel">SS <em>Beispiel</em></a>', '<h2 id="ship">Ships</h2>', '<h2 id="more">More articles</h2>');
 check(get('/history')[0] === 301, '/history should redirect to /history/');
-contains('/', 'href="/history/"', '<li>Musterdorf</li>');
+contains('/', 'href="/history/"', 'src="/home/encyclopedia.webp"');
 
 // The lookup that other pages read
 $index = json_decode(page('/history/index.json'), true, 512, JSON_THROW_ON_ERROR);

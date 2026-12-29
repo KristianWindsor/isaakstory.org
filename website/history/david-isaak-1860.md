@@ -33,7 +33,7 @@ David’s health was already poor. He complained that farm work was too hard for
 
 ## Storekeeper
 
-David and Mewing went into business in 1890 and built their store at Main and Second two years later. His father, his brother Solomon and his brother-in-law [Adam Sailer](adam-sailer-1864.md) all became partners, but the [store couldn’t support them all](mewing-isaak-hardware.md#the-partners). After his last partner, J. E. Hetzler, left in 1901, David ran the business with his children’s help. In 1913 he built an addition that doubled the shop’s width.[^store]
+David and Mewing went into business in 1890 and built their store at Main and Second two years later. His father, his brother [Solomon](solomon-isaak-1865.md) and his brother-in-law [Adam Sailer](adam-sailer-1864.md) all became partners, but the [store couldn’t support them all](mewing-isaak-hardware.md#the-partners). After his last partner, J. E. Hetzler, left in 1901, David ran the business with his children’s help. In 1913 he built an addition that doubled the shop’s width.[^store]
 
 He bought a lot at Third and Pfeffer Streets, a block from the store, for $100 and received the deed in November 1891.[^house] The family’s first house there had two rooms. It was later built into a bigger one.[^sketch] Among their neighbors in the second ward in 1900 was Charles N. Herreid, a lawyer who became governor of South Dakota the next year.[^census][^herreid]
 
@@ -53,7 +53,11 @@ He was elected to the city council in 1893.[^council] All the same, his pastor r
 
 “D Isaak” is written on an [early photograph of the store](mewing-isaak-hardware.md#the-photographs), below a man in a dark suit and cap who stands in the doorway. A second man in a cap stands beside him. Only Mewing’s name has a line pointing to a particular man. The picture was printed without the names in 1937.[^print]
 
-In a photograph of the store’s interior, David stands behind the counter on the far left. His name is written beneath him.[^inside] His granddaughter Allegra, who was born about ten years after he died, picked out the same man. “He looks exactly like my dad!” she wrote.[^allegra]
+![Men stand behind the counters of the hardware store, with rows of drawers at left and lamps overhead](../../research/sources/dakota/img/eureka-views/p26-hardware-interior.jpg)
+
+*David behind the counter at far left. Eureka Pioneer Museum, no. 328.[^inside]*
+
+In the interior view, David’s name is written beneath him. His granddaughter Allegra, who was born about ten years after he died, picked out the same man. “He looks exactly like my dad!” she wrote.[^allegra]
 
 ## Family
 
