@@ -24,15 +24,15 @@ places:
 
 # Karolina Isaak Borth (1823 – by March 1877) and Johann Borth
 
-Last researched 28 December 2026.
+Last researched 29 December 2026.
 
 **The Karolina Isaak who married Johann Borth in 1843 was Karl’s daughter.** A Black Sea German Research index of the Klöstitz marriages gives her age as 18, her father as **Karl** and her home as **Kulm**. The groom was 21, son of Jakob, from Klöstitz.[^marriage] The Klöstitz personal book of 1847 dates her birth **5 December 1823**.[^book] That makes her an older sister of [Gottlieb](gottlieb-isaak-1834.md). The rival, Christian Isaak’s daughter Karoline Wilhelmine, very probably [died at the age of one](christian-isaak-c1800.md#the-household-in-the-parish-books).
 
 She and Johann had **ten** recorded children. He died in July 1861, seven months before the last was born. In January 1864 she married **Ludwig Kuest**, a man of 22.[^kuest] She had died by March 1877, when he appears to have married again.[^wives]
 
-**What remains weak.** I read the decisive index row only in a search engine’s copy of the PDF, and the page itself is still to be seen. Her death hasn’t been found. One granddaughter is [followed at Klöstitz](#did-any-of-the-family-leave) to 1897, and nobody has been traced out of Bessarabia.
+**What remains weak.** The marriage index has now been read in full, and the row names Karl. The register behind it is still to be seen. Her death hasn’t been found. One granddaughter is [followed at Klöstitz](#did-any-of-the-family-leave) to 1897, and nobody has been traced out of Bessarabia.
 
-**Resume here.** Open the [marriage PDF](https://www.blackseagr.org/pdfs/kloestitz-marr-1834-1843.pdf) and the [personal book](https://www.blackseagr.org/pdfs/konrad/Kloestitz%20Personnel%20Book%201847.pdf) at **167:81a** in a browser. Confirm *Karl*, the ages and the birth date. Open the [marriages of 1841–80](https://www.blackseagr.org/pdfs/st-petes/kloestitz-marr-1841-1880.pdf) too. That index has columns for ages and fathers, so it may give Karolina’s age in 1864, Ludwig’s status in 1877 and the fathers of the Borth children who married. Then ask for film **1766558**, item 2, p. **171**, the later family book, which should show Karolina, both husbands and her date of death.
+**Resume here.** Open the [personal book](https://www.blackseagr.org/pdfs/konrad/Kloestitz%20Personnel%20Book%201847.pdf) at **167:81a** in a browser and confirm the birth date. Open the [marriages of 1841–80](https://www.blackseagr.org/pdfs/st-petes/kloestitz-marr-1841-1880.pdf) too. That index has columns for ages and fathers, so it may give Karolina’s age in 1864, Ludwig’s status in 1877 and the fathers of the Borth children who married. Then ask for film **1766558**, item 2, p. **171**, the later family book, which should show Karolina, both husbands and her date of death.
 
 ## Whose daughter was she?
 
@@ -112,7 +112,7 @@ None found. Karolina’s brothers began emigrating to Dakota in 1876, probably a
 
 | Source | What it adds | Limits | How to access |
 |---|---|---|---|
-| BSGR, Klöstitz marriages, 1834–43[^marriage] | Her father, age and home | Read in a search engine’s copy on 28 December 2026, twice, with the same wording. PDF page unknown | Opens in a browser. The site blocks automated requests |
+| BSGR, Klöstitz marriages, 1834–43[^marriage] | Her father, age and home | An index in translation. The register, film 1768378-2 p. 3, not seen | [Transcription](../../sources/bessarabia/kloestitz-marriages-1834-1843.md) of all 247 marriages. The PDF opens in a browser |
 | Klöstitz personal book, 1847, translated by Allen E. Konrad[^book] | Birth dates of both spouses, the wedding, his death and seven children | The same limit. Columns may have shifted in the copy | As above |
 | Drefs collection[^drefs-marriage][^children][^johann] | The second record of the wedding, nine births and the deaths | Index only | Open text files |
 | Walker, Klöstitz marriages, 1854–80[^kuest] | The second marriage and the children’s weddings | Extracted index. Few ages or fathers | Open text file |
@@ -128,7 +128,7 @@ None found. Karolina’s brothers began emigrating to Dakota in 1876, probably a
 
 ## Citations
 
-[^marriage]: BSGR, [Klöstitz marriages, 1834–43](https://www.blackseagr.org/pdfs/kloestitz-marr-1834-1843.pdf): “Borth Johann 21 Jakob 17-Mar 1843 Alt Posttal Isaak Karolina 18 Karl 1768378-2 3 groom from Kloestitz; bride from Kulm.” Search-engine copy of the text, 28 December 2026.
+[^marriage]: BSGR, [Klöstitz marriages, 1834–43](https://www.blackseagr.org/pdfs/kloestitz-marr-1834-1843.pdf): “Borth Johann 21 Jakob 17-Mar 1843 Alt Posttal Isaak Karolina 18 Karl 1768378-2 3 groom from Kloestitz; bride from Kulm,” PDF p. 2. [Transcription](../../sources/bessarabia/kloestitz-marriages-1834-1843.md).
 [^book]: Evangelical Lutheran Church, Klöstitz, [*Personnel Book*, 1847](https://www.blackseagr.org/pdfs/konrad/Kloestitz%20Personnel%20Book%201847.pdf), translated by Allen E. Konrad, 167:81a, Borth. Johann, 17 June 1821, married 17 March 1843, died 18 July 1861. Karolina Isaak, 5 December 1823. Search-engine copy of the text, 28 December 2026.
 [^drefs-marriage]: Drefs collection, [marriages, 1840s](https://www.odessa3.org/collections/stpete/bess/link/bess184m.txt), Bort–Isaak, Klöstitz, 1882594/3 p. 45 no. 10.
 [^census]: GRHS and Heimatmuseum der Deutschen aus Bessarabien, *Kulm, Bessarabia 1835 Census* (2002), family 136, as cited on WikiTree, [Karl Isaak](https://www.wikitree.com/wiki/Isaak-174). Volume not seen.
