@@ -105,7 +105,8 @@ The entries could reflect copied notices, overlapping pastoral care or how a com
 Two checks reach back another year or more.
 
 - **Louise Schulz.** Grossliebental lists Louisa, 15 May 1861, baptism 19 May, father Daniel, “Kulm colonist”, mother blank. The Sophiental death on 26 June 1862 names Daniel, gives an age of one year one month and lists Sophiental twice. The interval is one year, one month and eleven days. The fit is good. Given the place discrepancy, the death alone does not prove where she was born.[^louise]
-- **Jakob Ahner.** A child of Just, listed as born in Sophiental, died 4 November 1863 aged three. Grossliebental lists Jakob, born 15 October 1860, to Just Ahner and Barbara Widmaier. The Sophiental births later give Philipp to August (Just) and Barbara Widmaier, then Christian to Just and Barbara. This makes Jakob a good candidate, without resolving birthplace. By contrast there are *two* Friedrich Hensels with father Christian at Grossliebental, born August 1860 and December 1861. Neither fits the Sophiental death age of two years three months in September 1863 closely. Keep them apart.[^ahner]
+- **Jakob Ahner.** A child of Just, listed as born in Sophiental, died 4 November 1863 aged three. Grossliebental lists Jakob, born 15 October 1860, to Just Ahner and Barbara Widmaier. The Sophiental births later give Philipp to August (Just) and Barbara Widmaier, then Christian to Just and Barbara. This makes Jakob a good candidate, without resolving birthplace. By contrast there are *two* Friedrich Hensels with father Christian at Grossliebental, born 11 August 1860 and 9 December 1861. Neither fits the Sophiental death age of two years three months in September 1863 closely. Keep them apart.[^ahner]
+- **Perhaps another Isaak nearby.** The mother of both Friedrichs is Justine or Justina *Isaak*, a sister of [August Isaak of Dennewitz](../people/august-isaak-1833.md), who had married Christian Hensel of Kulm in 1856. If these two entries came from the new colonies like the others here, she lived near Gottlieb and Louise in their first years at Sofiental. A son Christian was born at Schabolat on 13 January 1867, and by 1868 the family was at Neu-Posttal. The death entry of 1863 doesn’t name the mother.[^ahner]
 
 ## The Isaaks between Kulm and Akkerman
 
@@ -287,7 +288,7 @@ The notes give the editions, access paths and exact passages. Changing pages che
 
 [^louise]: Grossliebental births, [p. 36](https://www.blackseagr.org/pdfs/st-petes/grossliebental-births-186x.pdf#page=36), 828-14/116 p. 298 no. 135. Compare Arzis deaths, /120 p. 227 no. 5, 26 June 1862.
 
-[^ahner]: Grossliebental births pp. 1 and 13, 828-14/107 p. 161 no. 218 and p. 158 no. 163, /116 p. 306 no. 263. Compare Arzis births /120 p. 207 no. 11 and /131 p. 219 no. 20, deaths /135 p. 275 no. 7 and /131 p. 243 no. 6. These are index comparisons only.
+[^ahner]: Grossliebental births pp. 1 and 13, 828-14/107 p. 161 no. 218 and p. 158 no. 163, /116 p. 306 no. 263. Christian Hensel: Drefs, [births 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt), Chabalatt, 1884091/3 p. 249 no. 1. Compare Arzis births /120 p. 207 no. 11 and /131 p. 219 no. 20, deaths /135 p. 275 no. 7 and /131 p. 243 no. 6. These are index comparisons only.
 
 [^earlier]: BSGR, [Grossliebental births, 1850s](https://www.blackseagr.org/pdfs/st-petes/grossliebental-births-185x.pdf#page=56), 30 March 2020 version, PDF pp. 56–57, Schoepp rows, especially 828-14/92 p. 758 no. 118. Checked indexed PDF text.
 

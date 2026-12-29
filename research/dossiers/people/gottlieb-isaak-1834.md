@@ -426,7 +426,7 @@ Gottlieb’s “we” went south to Yankton, then to St. Paul and on the Norther
 
 ### The wagons leaving Hebron
 
-C. B. Heinemeyer’s 1932 history separates a caravan of about **thirty** wagons leaving Scotland from a smaller party leaving a camp north of Hebron. Daniel Schimke and William Priebe led the first group through Mitchell, Aberdeen, Williamsport and Bismarck, across the Missouri by ferry to Mandan, then along the Northern Pacific right of way. The account describes high wheels, canvas covers, ox teams and a hand plow. It first names the Isaaks in the **second** party.[^heinemeyer]
+C. B. Heinemeyer’s 1932 history separates a caravan of about **thirty** wagons leaving Scotland from a smaller party leaving a camp north of Hebron. Daniel Schimke and William Priebe led the first group through Mitchell, Aberdeen, Williamsport and Bismarck, across the Missouri by ferry to Mandan, then along the Northern Pacific right of way. The account describes high wheels, canvas covers, ox teams and a hand plow. It first names the Isaaks in the **second** party.[^heinemeyer] Gottlieb’s niece Karoline was married to a [Daniel Schimke](karl-isaak-1796.md#testing-gottfrieds-place-in-the-family) who farmed one township west of Gottlieb in 1880. He could be this leader.
 
 At the camp, according to this account, assessor H. C. Loy and surveyor Stephen Card traded venison for bread. Loy suggested looking north of the Knife River. Schimke and William Richter took ponies and a compass, crossed at Charles Dolan’s place and followed the Morgan trail. Gottlieb credits **Solomon and Johann Klein** with finding the land. Both scouting trips are possible. The sources give no way to put them in sequence.[^heinemeyer][^mercer]
 

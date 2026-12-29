@@ -41,7 +41,7 @@ Karoline Kuehn was the second wife of [Christian Isaak](christian-isaak-1821.md)
 
 No single record says that Caroline Weikum was born Kuehn. The chain is: a Karoline Kuehn became Mrs. Weikum, was widowed in 1864, a Caroline Weikum married Christian in December 1867, and nine months later his wife is Karoline Kuehn. No other Caroline Weikum of the right age is in the indexes. Philipp Weikum's daughter Caroline Wilhelmine died in 1856.[^philipp] I consider the identification **well supported**.
 
-A trace of the move may survive. Her daughter **Justina Weikum**, born in 1853, isn't among the deaths. A Justina or Justine Weikum was the wife of Daniel Lobe **at Kulm** by February 1875.[^justina] She is the only Justina Weikum of the right age in the indexes. The other was born in 1873. She probably came to Kulm at fourteen with her mother and married there. The marriage itself isn't indexed.
+**Her daughter Justina came to Kulm too.** Justine Lobe, née Weikum, died there on 16 December 1878, aged 25 years and 2 months, born at Leipzig. That counts back exactly to Justina, born on 16 October 1853. She was the wife of Daniel Lobe by February 1875 and died on the day their son was stillborn.[^justina] She was fourteen when her mother married Christian, and most likely came with her. The marriage to Daniel isn't indexed.
 
 ## The Weikum family at Leipzig
 
@@ -50,7 +50,7 @@ Michael Weikum was born at Rohrbach in the Beresan colonies around January 1829.
 | Child | Born | Died |
 |---|---|---|
 | Johann | 27 August 1852 | Not traced. The mother is written *Kuss* |
-| Justina | 16 October 1853 | Probably married Daniel Lobe of Kulm |
+| Justina | 16 October 1853 | Married Daniel Lobe of Kulm. Died there 16 December 1878 |
 | Friedrich | 24 January 1856 | 5 February 1862, aged 6 |
 | Daniel | 28 July 1857 | 27 January 1862 |
 | Catharina | 14 May 1861 | 2 February 1862, eight months |
@@ -108,12 +108,12 @@ The date of 1873 can't be tested in the indexes. Kulm deaths are missing altoget
 
 [^m1851]: Drefs and collaborators, [marriages 1850–59](https://www.odessa3.org/collections/stpete/bess/link/bess185m.txt), Weikum–Kuehn, 1883181/1 p. 260 no. 59. BSGR’s list agrees, 828-14/63, image 12. [Transcription](../../sources/bessarabia/tarutino-marriages-1850-1869.md).
 [^m1867]: [Marriages 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bess186m.txt), Isaak–Weikum, 1884091/3 p. 399 no. 52. BSGR’s list agrees, 828-14/154, image 45. [Transcription](../../sources/bessarabia/tarutino-marriages-1850-1869.md).
-[^m1867b]: Same file, Isaak–Weidner, 1884092/1 p. 352 no. 53.
+[^m1867b]: Same file, Isaak–Weidner, 1884092/1 p. 352 no. 53. The [numbers of the two volumes](christian-isaak-1821.md#remarriage-in-1867) show that it is the same entry.
 [^kids]: Drefs, births [1850–59](https://www.odessa3.org/collections/stpete/bess/link/bes185xb.txt), 1883185/1 p. 263 no. 45, 1883188/1 p. 269 no. 55, 1884101/1 p. 323 no. 5 and 1884105/2 p. 312 no. 51, and [1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt), 1884094/2 p. 47 no. 43 and 1884099/3 p. 363 no. 34.
 [^michael]: Drefs, [deaths 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xd.txt), Weikum, Michael, 1884124/2 p. 410 no. 36, *35y8m25d; married*, *pb 38*.
 [^dead]: Same file, Waikum, 1884095/3 p. 371 nos. 11, 14 and 16, and Weikum, Christina, 1884124/2 p. 408 no. 8.
 [^philipp]: Drefs, [deaths 1850–59](https://www.odessa3.org/collections/stpete/bess/link/bes185xd.txt), Weikum, Caroline Wilhelmine.
-[^justina]: Drefs, [births 1870–79](https://www.odessa3.org/collections/stpete/bess/link/bes187xb.txt), Lobe with mother Weikum, Kulm, 1875, 1876 and 1878.
+[^justina]: Drefs, [births 1870–79](https://www.odessa3.org/collections/stpete/bess/link/bes187xb.txt), Lobe with mother Weikum, Kulm, 10 February 1875, 4 July 1876 and 16 December 1878, the first and last stillborn, and [Kulm deaths](../../sources/bessarabia/kulm-parish-records-1824-1885.md#deaths), Lobe, Justine, 828-14/231 no. 56.
 [^gottfried]: [Kulm births](../../sources/bessarabia/kulm-parish-records-1824-1885.md#births), Isaak, Gottfried, 828-14/155 no. 48, and Drefs, [births 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt), 1884092/1 p. 337 no. 48.
 [^b1823]: Drefs, [births 1815–32](https://www.odessa3.org/collections/bess/early/link/births.txt), Kuhn, Karolina, 1766535-1 p. 34, and Kuhn, Karoline, p. 38. [Deaths 1815–32](https://www.odessa3.org/collections/bess/early/link/deaths.txt), Kuhn, Karoline, Tarutino, 4 August 1824.
 [^b1831]: Webtrees database of deutsche-kolonisten.de, Karolina Kühn, read in a search summary on 28 December 2026. The parents' other children are in Drefs, [births 1815–32](https://www.odessa3.org/collections/bess/early/link/births.txt), Kuehn with mother Harmel, Leipzig, 1828, 1830 and 1832.

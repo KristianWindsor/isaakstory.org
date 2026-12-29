@@ -72,7 +72,7 @@ A [newspaper notice of October 1885](../topics/isaak-homesteads-milltown-townshi
 |---|---|---|
 | Census images, 1900 and 1910[^town][^north][^nephew] | Locate both men at the same dates in separate households | Read across faint lines. Search by the daughter or the sons, then check the images. |
 | *Vaderland* and *Mosel*[^ship][^mosel] | Separate arrivals and children in transit | The oath dates can differ from the arrivals. |
-| Parish indexes and Wahl[^birth][^house][^mar][^villages][^sof] | Parents, wife, children and moves between villages | Different transcriptions of one register are dependent. The marriage PDF did not open in full. |
+| Parish indexes and Wahl[^birth][^house][^mar][^villages][^sof] | Parents, wife, children and moves between villages | Different transcriptions of one register are dependent. |
 | 1880 census and state files[^arm][^sd] | Household and cross-check of both mothers | The state filings were made in 1940–42. The county list repeats these data. |
 | Court and land records[^court][^land] | Likely naturalization and homestead | Neither gives the wife’s name in the index. |
 | Later profiles and local history[^leads][^later] | Candidate deaths, cemetery and married children | Research leads, with no inspected death certificate. |

@@ -1,7 +1,7 @@
 ---
 id: caroline-leischner-isaak-1871
 type: person
-title: "Caroline Leischner Isaak (born 1871)"
+title: "Caroline Leischner Isaak (1871–1960)"
 aliases:
   - "Karolina Leischner"
   - "Carolina Isaak"
@@ -10,7 +10,7 @@ aliases:
 related_ids:
   - "gottfried-isaak-1868"
   - "john-t-isaak-1900"
-dates: "5 August 1871 – after 16 September 1956"
+dates: "5 August 1871 – 1960"
 places:
   - "Seimental, Bessarabia"
   - "Eigenfeld, Bessarabia"
@@ -18,13 +18,13 @@ places:
   - "Aberdeen, South Dakota"
 ---
 
-# Caroline Leischner Isaak (born 1871)
+# Caroline Leischner Isaak (1871–1960)
 
 Last researched 2026-12-29.
 
-Caroline was born on **5 August 1871 at Seimental** to Johann Leischner and Louise Gross.[^birth] Her father died when she was fourteen. She came to America in 1888 and married [Gottfried Isaak](gottfried-isaak-1868.md) about [1889](gottfried-isaak-1868.md#marriage-1889-not-1887). She bore eleven children. **Her death date is unknown.** Gottfried’s obituary names her as his surviving widow in September 1956.[^out]
+Caroline was born on **5 August 1871 at Seimental** to Johann Leischner and Louise Gross.[^birth] Her father died when she was fourteen. She came to America in 1888 and married [Gottfried Isaak](gottfried-isaak-1868.md) about [1889](gottfried-isaak-1868.md#marriage-1889-not-1887). She bore eleven children. Gottfried’s obituary names her as his surviving widow in September 1956.[^out] **She died in 1960.** The year is on the stone she shares with him in the Seventh-Day Adventist Cemetery, Dickey County, North Dakota.[^stone] The day isn’t confirmed.
 
-**Resume here.** Check the Aberdeen newspaper of 20–24 October 1960. [Geneastar](https://en.geneastar.org/genealogy/isaakchrist/chris-isaak) gives 1960 for Karolina G. Leischner. The indexed [WikiTree Leischner list](https://www.wikitree.com/genealogy/LEISCHNER) gives 20 October in Aberdeen but calls it Dakota Territory. Both are leads only, checked 29 December 2026. The WikiTree page itself was blocked. If unsuccessful, search from September 1956 and check [Gottfried’s memorial](https://www.findagrave.com/memorial/120803996/gottfried-isaak) for a link to hers.
+**Resume here.** Check the Aberdeen newspaper of 20–24 October 1960 for her obituary. The indexed [WikiTree Leischner list](https://www.wikitree.com/genealogy/LEISCHNER) gives 20 October in Aberdeen but calls it Dakota Territory. It is only a lead, checked 29 December 2026. The WikiTree page itself was blocked.
 
 ## Which Caroline?
 
@@ -87,6 +87,7 @@ The middle initial *J.* comes from the online genealogies.[^ec] Bidwell calls he
 
 [^out]: A. T. Bidwell, [“Isaak,” *Northern Union Outlook*, vol. 20, no. 21, 9 October 1956](https://documents.adventistarchives.org/Periodicals/NUO/NUO19561009-V20-21.pdf#page=11), p. 11, first column, “Obituaries.” Bidwell assisted at the service. The notice does not name its informant for the early dates.
 
+[^stone]: [Gottfried Isaak, memorial 120803996](https://www.findagrave.com/memorial/120803996/gottfried-isaak), photograph of the stone, *Caroline 1871–1960*. [Extract](../../sources/dakota/find-a-grave-isaak-mewing-memorials.md#gottfried-isaak).
 [^birth]: Drefs, [births 1870–79](https://www.odessa3.org/collections/stpete/bess/link/bes187xb.txt), Leischner, Karolina, Seimental, 1884125/2 p. 203 no. 16.
 [^marriage]: Drefs, [marriages 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bess186m.txt), Leischner–Gross, 1884091/3 p. 398 no. 15.
 [^father]: Drefs, [deaths 1880–85](https://www.odessa3.org/collections/stpete/bess/link/bes188xd.txt), Leischner, Johann, Eigenfeld, 1897695/1 p. 667 no. 4.
