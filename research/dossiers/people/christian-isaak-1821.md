@@ -164,7 +164,7 @@ The memoir calls the wife *Katherine* near the end. That is an error in the prin
 
 ## Gottfried (1868–1956)
 
-Gottfried has [his own dossier](gottfried-isaak-1868.md), as does his wife, [Caroline Leischner](caroline-leischner-isaak-1871.md). He was born on 19 September 1868 in the register, 17 September in the family’s version.[^births][^kulm57] The couple married on 3 January **1889**, two years later than the printed sketch has it. They went north in time for their first child to be born in North Dakota that December, so Gottfried was **not** on the move of May 1887.[^kulm57][^census] Christian lived with them on the farm eighteen miles southwest of Kulm. Gottfried died on 16 September 1956.[^kulm67]
+Gottfried has [his own dossier](gottfried-isaak-1868.md), as does his wife, [Caroline Leischner](caroline-leischner-isaak-1871.md). He was born on 19 September 1868 in the register, 17 September in the family’s version.[^births][^kulm57] The couple [married about 1889](gottfried-isaak-1868.md#marriage-1889-not-1887). They went north in time for their first child to be born in North Dakota in December 1889, so Gottfried was **not** on the move of May 1887.[^kulm57][^census] Christian lived with them on the farm eighteen miles southwest of Kulm. Gottfried died on 16 September 1956.[^kulm67]
 
 His daughter Emma’s husband, Reinhold Roloff, was [probably a distant cousin](georg-roloff-1797.md#daniel-roloff-of-north-dakota).
 

@@ -3,7 +3,7 @@ aliases: Gottfried C. Isaak
 tree: c74
 facts:
   Parents: "[Christian Isaak](christian-isaak-1821.md) and [Karoline Kuehn](christian-isaak-1821.md#karoline-kuehn)"
-  Spouse: "[Caroline Leischner](#caroline-leischner) (m. 1889)"
+  Spouse: "[Caroline Leischner](#caroline-leischner) (m. c. 1889)"
   Children: 11
   Occupation: Farmer
 ---
@@ -17,7 +17,7 @@ Gottfried was born in [Kulm](kulm-bessarabia.md), Bessarabia, on September 19, 1
 
 ## Caroline Leischner
 
-On January 3, 1889, Gottfried married Caroline Leischner.[^marriage] She was born in the colony of Seimental, Bessarabia, on August 5, 1871, a daughter of Johann Leischner and Louise Gross.[^caroline] The family later moved to Eigenfeld, where her father died in 1885 at 38.[^leischner] Caroline came to America three years later.[^census00]
+Gottfried married Caroline Leischner in Parkston around 1889.[^marriage][^out] She was born in the colony of Seimental, Bessarabia, on August 5, 1871, a daughter of Johann Leischner and Louise Gross.[^caroline] The family later moved to Eigenfeld, where her father died in 1885 at 38.[^leischner] Caroline came to America three years later.[^census00]
 
 ## The homestead
 
@@ -29,7 +29,7 @@ Gottfried became a citizen in 1891.[^census20] He received the patent to a tree 
 
 ## Children
 
-Caroline had eleven children, two of whom died too young to be named in any census.[^census00][^census10] The other nine were:[^kulm][^kulm67][^oscar]
+Caroline had eleven children, two of whom died too young to be named in any census.[^census00][^census10] Nine children are known by name.[^kulm][^kulm67][^oscar]
 
 | Child | Born | Later life |
 |---|---|---|
@@ -37,18 +37,22 @@ Caroline had eleven children, two of whom died too young to be named in any cens
 | Nathaniel | February 1892 | Served in France with the military police in the First World War. Baker in Aberdeen, South Dakota |
 | Emma | August 1896 | Married Reinhold Roloff in 1916. Lived in Portland, Oregon |
 | Lydia | October 1898 | Married D. B. Brenneis. Lived in Rapid City, South Dakota |
-| [John](john-t-isaak-1900.md) | December 26, 1900 | Painter. Lived in Stockton, California |
+| [John](john-t-isaak-1900.md) | December 26, 1900[^john] | House painter in Baker, Montana. Later lived in Stockton, California[^baker][^out] |
 | Ernest | February 4, 1903 | Painter, then farmer and rancher on the family farm |
-| William | August 5, 1905 | Died March 1, 1940 |
+| William | August 5, 1905 | Died March 1, 1940, after a car accident near Cathay, North Dakota[^william] |
 | Oscar | May 19, 1909 | Lived in Aberdeen |
 | Edna | 1912 | Lived with her parents in Ashley and Aberdeen |
 
 ## Later years
 
-In 1938 Gottfried and Caroline left the farm for a house in Ashley, North Dakota. Ernest bought the land in 1942. After six years in Ashley the couple moved to Greenway, South Dakota, and then to Aberdeen.[^kulm][^census40][^kulm67] Gottfried died on September 16, 1956, three days before his 88th birthday.[^kulm67]
+Gottfried joined the Seventh-day Adventist Church in 1933.[^out] In 1938 he and Caroline left the farm for a house in Ashley, North Dakota. Ernest bought the land in 1942. After six years in Ashley the couple moved to Greenway, South Dakota, and then to Aberdeen in 1949.[^out][^kulm][^census40][^kulm67] Gottfried died on September 16, 1956, three days before his 88th birthday.[^kulm67]
 
 ## References
 
+[^baker]: [1940 U.S. census](https://nara-1940-census.s3.amazonaws.com/population-schedules/mt/fallon-county/ed/13-10/m-t0627-02218-00064.jpg), Baker, Montana, ED 13-10, sheet 15B, line 50. · [Transcription](../../research/sources/dakota/1940-census-baker-john-isaak.md)
+[^john]: [North Dakota birth index](https://statemuseum.nd.gov/births/details?UNIQUE%20ID=dd7e590f02ad11f29bbb00224843a3b6), John T. Isaak, McIntosh County.
+[^william]: [“Hold Rites for Crash Victims,”](https://ellendalehistoricalsociety.historyarchives.online/viewer?fn=dickey_county_leader_usa_north_dakota_ellendale_19400314_english_1&df=1&dt=10&cid=2967) *Dickey County Leader*, March 14, 1940, p. 1, column 5.
+[^out]: A. T. Bidwell, [“Isaak,”](https://documents.adventistarchives.org/Periodicals/NUO/NUO19561009-V20-21.pdf#page=11) *Northern Union Outlook*, October 9, 1956, p. 11.
 [^birth]: [Bessarabian births, 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt), Odessa Digital Library, “Isaak, Gottfried,” p. 337, no. 48. · [Parish records](../../research/sources/bessarabia/kulm-parish-records-1824-1885.md#births)
 [^memoir]: Gottlieb Isaak, [“From Russia to America,”](https://www.ancestry.com/mediaui-viewer/collection/1030/tree/1307170/person/-1848050511/media/9f43011e-fa7c-4d32-aaf5-76176b677ec0) in *The Way It Was: The North Dakota Frontier Experience*, book 4 (Fessenden, N.D., 1999), pp. 33–40 (subscription required). · [Transcription](../../research/sources/dakota/gottlieb-isaak-1860-1947-from-russia-to-america.md)
 [^marriage]: [*1892 to 1957 Kulm, N. Dak.*](https://www.odessa3.org/collections/towns/link/kulm57.txt), transcribed by Allen E. Konrad, Odessa Digital Library, sketch 120, which prints 1887. · [Research notes](../../research/dossiers/people/gottfried-isaak-1868.md#marriage-1889-not-1887)
