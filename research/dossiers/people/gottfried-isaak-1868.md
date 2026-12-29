@@ -1,0 +1,136 @@
+---
+id: gottfried-isaak-1868
+type: person
+title: "Gottfried Isaak (1868–1956)"
+aliases:
+  - "Gottfried C. Isaak"
+  - "Gottfred Isaak"
+  - "Godfried Isaak"
+related_ids:
+  - "caroline-leischner-isaak-1871"
+  - "john-t-isaak-1900"
+  - "christian-isaak-1821"
+  - "karoline-kuehn-weikum-isaak-1823"
+dates: "19 September 1868 – 16 September 1956"
+places:
+  - "Kulm, Bessarabia"
+  - "Parkston, South Dakota"
+  - "Coldwater Township, McIntosh County, North Dakota"
+  - "Ashley, North Dakota"
+  - "Aberdeen, South Dakota"
+---
+
+# Gottfried Isaak (1868–1956)
+
+Last researched 2026-12-29.
+
+Gottfried was the only known child of [Christian Isaak](christian-isaak-1821.md) and [Karoline Kuehn](karoline-kuehn-weikum-isaak-1823.md). He came to Dakota at 17, married [Caroline Leischner](caroline-leischner-isaak-1871.md) and farmed for half a century in McIntosh County, where his father spent his last years with him. The sequence is well documented by five censuses, two patents and a sketch written in his lifetime. The sketch’s wedding date of **1887 should be 1889**.
+
+**Resume here.** Homestead file 7870 and tree-claim file 1826 (Bismarck) at the National Archives should date his move north, his marriage and his house. Then an Aberdeen newspaper of 17–19 September 1956 for the obituary.
+
+## Birth
+
+| Source | Date |
+|---|---|
+| Kulm register, two indexes[^birth] | 19 September 1868 |
+| Kulm, N.D., 1957 and 1967[^kulm57][^kulm67] | 17 September 1868 |
+| 1900 census[^c1900] | September 1868 |
+
+I use the register. The mother is Karoline Kuehn or *Kehn*. Christian was 47, and his first wife had died eighteen months before.
+
+## To Dakota, 1886
+
+He came with his father and his half-brother Gottlieb in April 1886 and slept in the aisle of the train. That summer he worked on a farm near Parkston for 75 cents a day.[^memoir] The sketch says he worked for the **Winter Bros.**[^kulm57] In 1910 a Gottlieb Winter managed a hardware store in Parkston. His wife was Wilhelmina Isaak, Gottfried’s second cousin, the mother of [Lydia Winter](lydia-winter-1882.md). Whether he was one of the brothers is unproven. Three other Winters, David M., Nathaniel D. and Nathaniel G., farmed near Johann’s sons in 1920. Nathaniel G., 35, was next door to John K. Jr. and fits a son of this Gottlieb.[^c1920johann]
+
+The three adult answers on immigration are 1886 (1900), 1885 (1910) and 1886 (1920). The memoir decides for 1886.
+
+## Marriage: 1889, not 1887
+
+The sketch says he married Caroline Leischner on **3 January 1887**.[^kulm57] Everything else points two years later.
+
+| Evidence | Implies |
+|---|---|
+| She arrived in **1888**[^c1900] | After 1887 |
+| Married 11 years in June 1900[^c1900] | June 1888 to June 1889 |
+| Married 20 years in May 1910[^c1910] | 1889–90 |
+| 1930: first married at 20 and 18[^c1930] | He was 20 from September 1888 to September 1889 |
+| First child, December 1889[^c1900] | Early 1889 |
+| In January 1887 she was 15, in Bessarabia | Impossible |
+
+If the day is right, the wedding was on **3 January 1889**. The answer of 1910 and her own of 1930 would fit a little later in 1889 better. He was 20 and she was 17. The figure 18 for her in 1930 is off by a year. A misread 9 would explain the sketch. The article and tree state 3 January 1889.
+
+## North
+
+The sketch says that the couple lived through the blizzard of January 1888 in South Dakota and went north “after some time” to join his father and brother.[^kulm57] She may not have been there yet for the blizzard. Their first child was born in North Dakota in December 1889, so the move falls **in 1889**, or in 1888 if he went ahead.[^c1900] They went by way of Ellendale. In the sketch their nearest neighbors were Daniel Patzer, Mike Henneberg, Knopps and Irions. In 1920 Gottfried Knopp and Friedrich Irion are still the farms before and after his.[^c1920]
+
+He and Caroline gathered buffalo bones and horns and hauled them to Ellendale, about a week’s trip with oxen. Once the thirsty team pulled the load into a lake with both of them on it.[^kulm57]
+
+## The farm
+
+| Claim | Land | Patent |
+|---|---|---|
+| Timber culture 1826 / 4474 | T130N R67W §1 S½NW¼, N½SW¼ | 20 January 1903 |
+| Homestead 7870 / 12066 | T130N R67W §12 S½NW¼, NW¼NW¼ and §1 SW¼SW¼ | 21 June 1906 |
+
+Together that is 320 acres in one connected piece.[^patent] He was naturalized in 1891 by the census of 1920.[^c1920] The first application for a tree claim must date from before March 1891, when Congress repealed the law. The memoir of the family’s son Ernest has the farm as land *Christian* filed on.[^kulm67] The patents are in Gottfried’s name, and Christian’s purchase was some miles north, in section 6 of T131N R66W.
+
+Censuses find the family there in 1900, 1910, 1920 and 1930. The heading of the 1930 sheet reads *Range 69*, which must be a slip or a combined district. Ernest, a laborer in the next house that year, bought his father’s place in 1942.[^kulm67]
+
+## Children
+
+Caroline had borne ten by 1910, of whom seven lived.[^c1910] Edna came later, which makes eleven. Two are unidentified. One had died by June 1900, when she had borne five and four were living. The other was born and died in the next ten years.[^c1900]
+
+| Child | Born | Later |
+|---|---|---|
+| Gottfried | December 1889 | Alive in June 1900. Dead by May 1910 |
+| Nathaniel N. | February 1892 | Inducted at Terry, Montana, 22 July 1918. Military police, nine months in France, discharged 26 July 1919. Baker in Aberdeen |
+| Emma | August 1896 | Married Reinhold Roloff, 16 March 1916. Portland, Oregon |
+| Lydia | October 1898 | Mrs. D. B. Brenneis. Aberdeen, then Rapid City |
+| [John T.](john-t-isaak-1900.md) | 26 December 1900 | Painter. Stockton, California |
+| Ernest | 4 February 1903 | Married Madeline Kayner, 25 November 1927. Painter, then rancher on the home place |
+| William P. | 5 August 1905 | Died 1 March 1940 |
+| Oscar Emil | 19 May 1909 | Aberdeen |
+| Edna | 1912 | With her parents in 1940 and about 1952 |
+
+**William.** The Kulm supplement lists under 1940 a *W. P. Isaak* who died on 1 March, born 5 August 1905 at Kulm.[^kulm67] Gottfried’s William was 4 in May 1910 and 14 in January 1920, which requires a birth between January 1905 and January 1906. The 1952 chart marks him dead.[^chart] The sketch of 1957 leaves him out too, but it also omits Ernest, who was alive. Gottlieb’s William, born in 1900, was alive in 1957. The match is **well supported**.
+
+**Edna** was 7 on 1 January 1920 and 17 on 1 April 1930, so she was born between April and December 1912.
+
+Oscar’s exact birthday is from an online tree, and he was entered as 1 in April 1910, a month early.[^gedbas]
+
+## Later years
+
+They left the farm in **1938**.[^kulm57] On 16 April 1940 they owned a house worth $800 in Ashley. He was 71, unable to work, with some income other than wages. The census says they had lived in rural McIntosh County in 1935. Edna, 27, was looking for housework.[^c1940]
+
+The sketch gives six years in Ashley, a few at Greenway, South Dakota, and then 510 North Penn Street, Aberdeen.[^kulm57] The 1952 chart has him in Aberdeen already.[^chart] He died on **16 September 1956**, three days before his 88th birthday.[^kulm67] The online tree has Aberdeen as the place.[^gedbas] The 1957 book writes of him as living, so the sketch was composed before then.
+
+## Source inventory
+
+| Source | What it adds | Limits | How to access |
+|---|---|---|---|
+| Kulm, N.D., history, 1957[^kulm57] | Fullest account, from the family | Wedding year wrong. No republication | Odessa Digital Library |
+| [Census, 1900 and 1910](../../sources/dakota/christian-isaak-family-census-1900-1910.md) and [1920–40](../../sources/dakota/johann-and-gottfried-isaak-census-1900-1940.md) | Children, marriage, naturalization, Ashley | Informants unknown | Repository |
+| [Patents](../../sources/dakota/federal-land-patents-isaak-schulz-1880-1913.md)[^patent] | The land | No filing dates | Repository and BLM |
+| Kulm supplement, 1967[^kulm67] | Deaths, Ernest, William | From the newspaper | Odessa Digital Library |
+| [Memoir](../../sources/dakota/gottlieb-isaak-1860-1947-from-russia-to-america.md)[^memoir] | Journey and first wages | Printed text has errors | Repository |
+
+## Search notes and open questions
+
+- 29 December 2026: the 1950 census name index shows no Gottfried Isaak in Brown County, S.D. He may be misindexed at Greenway or Aberdeen.
+- Burial: [Find a Grave 120803996](https://www.findagrave.com/memorial/120803996/gottfried-isaak), known only from search summaries. Look up the cemetery, and Caroline beside him.
+
+## Citations
+
+[^birth]: [Kulm births](../../sources/bessarabia/kulm-parish-records-1824-1885.md#births), Isaak, Gottfried, 828-14/155 no. 48, and Drefs, [births 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt), 1884092/1 p. 337 no. 48.
+[^kulm57]: [*1892 to 1957 Kulm, N. Dak.*](https://www.odessa3.org/collections/towns/link/kulm57.txt), transcribed by Allen E. Konrad, sketch 120.
+[^kulm67]: [Kulm Diamond Jubilee supplement, 1892–1967](https://www.odessa3.org/collections/towns/link/kulm67.txt), transcribed by Allen E. Konrad, marriages of 1916, deaths of 1940 and 1956, and sketch 123, Ernest Isaak.
+[^c1900]: 1900 census, McIntosh County, ED 218, [sheet 11A, lines 48–50](https://archive.org/details/12thcensusofpopu1229unit/page/n422/mode/1up). · [Transcription](../../sources/dakota/christian-isaak-family-census-1900-1910.md#gottfried-isaak-dwelling-154)
+[^c1910]: 1910 census, McIntosh County, ED 80, [sheet 17A, lines 14–22](https://archive.org/details/13thcensus1910po1143unit/page/n1292/mode/1up). · [Transcription](../../sources/dakota/christian-isaak-family-census-1900-1910.md#gottfried-isaak-dwelling-3)
+[^c1920]: 1920 census, McIntosh County, Beresina Precinct, ED 191, [sheet 4B, lines 71–78](https://archive.org/details/14thcensusofpopu1336unit/page/n576/mode/1up). · [Transcription](../../sources/dakota/johann-and-gottfried-isaak-census-1900-1940.md#gottfried-isaak-farm-dwelling-50-family-57)
+[^c1920johann]: 1920 census, Hutchinson County, Kulm Township, [sheet 7A](https://archive.org/details/14thcensusofpopu1720unit/page/n918/mode/1up).
+[^c1930]: 1930 census, McIntosh County, ED 26-15, [sheet 2A, lines 13–15](https://archive.org/details/15thcensus1737unit/page/n1139/mode/1up). · [Transcription](../../sources/dakota/johann-and-gottfried-isaak-census-1900-1940.md#gottfried-isaak-dwelling-22-family-22)
+[^c1940]: 1940 census, Ashley, ED 26-1, [sheet 11A, lines 36–38](https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/nd/mcintosh-county/ed/26-1/m-t0627-03005-00821.jpg). · [Transcription](../../sources/dakota/johann-and-gottfried-isaak-census-1900-1940.md#gottfried-isaak-household-214)
+[^memoir]: [Gottlieb Isaak, “From Russia to America”](../../sources/dakota/gottlieb-isaak-1860-1947-from-russia-to-america.md), paragraphs beginning “That same night” and “My brother, Gottfried, got a job.”
+[^patent]: BLM, [timber culture 1826](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D724550770913390701) and [homestead 7870](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D3013671276413973351). · [Patent register](../../sources/dakota/federal-land-patents-isaak-schulz-1880-1913.md)
+[^chart]: [Isaak family tree of 1952](../../sources/dakota/isaak-family-tree-1952.md), fourth generation, Gottfried.
+[^gedbas]: GEDBAS, [person 1445144856](https://gedbas.genealogy.net/person/show/1445144856), read 29 December 2026. Compiled tree.

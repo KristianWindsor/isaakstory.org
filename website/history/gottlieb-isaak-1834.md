@@ -44,7 +44,7 @@ When the younger sons were ready to homestead, no land was left nearby. Gottlieb
 
 At Hebron he and Louise took one look at the hills and agreed, “In this place we do not want to die.” They built a sod house and planted fifty acres, but drought ruined the crop.[^memoir] A Mercer County history places Gottlieb among a party of eight wagons leaving the camp north of Hebron for Stanton in 1886. A shorter list attributed to H. C. Loy names only Solomon among the Isaaks.[^wagons]
 
-His son Solomon and son-in-law Johannes Klein found better land sixty miles away in Mercer County, near the Knife and Missouri rivers, and the family settled there that fall. Gottlieb bought his land from a company, while his children claimed homesteads. So many visitors came that first fall that every meal had to be served twice, and the guests slept on hay spread over the floor.
+His son [Solomon](solomon-isaak-1865.md) and son-in-law Johannes Klein found better land sixty miles away in Mercer County, near the Knife and Missouri rivers, and the family settled there that fall. Gottlieb bought his land from a company, while his children claimed homesteads. So many visitors came that first fall that every meal had to be served twice, and the guests slept on hay spread over the floor.
 
 He became a county commissioner, the only German among the five. “Oh, what a time I had,” he wrote. The county was badly in debt, but the commissioners approved one bill after another. It was always yes, he remembered, “but most of the time I said ‘no.’”[^memoir]
 
@@ -76,7 +76,7 @@ Two of the twelve children, both boys, died in Russia.[^obituary] Simon was thir
 | Jacob | Born December 7, 1858. Farmed near Pollock, South Dakota |
 | [David](david-isaak-1860.md) | April 17, 1860 – December 21, 1917. Kept the store in Eureka |
 | Daniel | Born May 11, 1862. Homesteaded in Mercer County |
-| Solomon | 1865–1941. Farmed in Mercer County, then dealt in grain in Eureka |
+| [Solomon](solomon-isaak-1865.md) | 1865–1941. Farmed in Mercer County, then dealt in grain in Eureka |
 | Wilhelmine | Born about 1866, died January 9, 1899. Married Samuel Sprecher |
 | [Magdalena](magdalena-isaak-sailer-1869.md) | February 9, 1869 – June 23, 1940. Married [Adam Sailer](adam-sailer-1864.md), a partner in the store.[^magdalena] |
 | Emilie | Born 1872, died June 23, 1914. Married Friedrich Netzer |

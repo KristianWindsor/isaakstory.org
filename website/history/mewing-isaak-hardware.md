@@ -22,7 +22,7 @@ Mewing & Isaak Hardware was a store in [Eureka, South Dakota](eureka-south-dakot
 
 In April 1889 Mewing shipped a stock of hardware to Eureka from Big Stone City, where he had run his own shop.[^arrival] David, who had a farm in Mercer County, decided to move to the new town that fall.[^sketch] In 1890 they went into business together, selling farm machinery and hardware, and in 1892 they put up a two-story building at Main and Second.[^history]
 
-David’s relatives bought in one after another: his father, [Gottlieb](gottlieb-isaak-1834.md), in 1892, his brother-in-law [Adam Sailer](adam-sailer-1864.md) in 1893 and his brother Solomon in 1894.[^memoir][^history] Most of their customers were new settlers with little money. “Of course, you will have to write this up on a charge,” they would say. Three or four years later the partners would hear that this one or that one had moved away, leaving the bill unpaid. “There was not enough work and income for all of us,” Gottlieb wrote.[^memoir]
+David’s relatives bought in one after another: his father, [Gottlieb](gottlieb-isaak-1834.md), in 1892, his brother-in-law [Adam Sailer](adam-sailer-1864.md) in 1893 and his brother [Solomon](solomon-isaak-1865.md) in 1894.[^memoir][^history] Most of their customers were new settlers with little money. “Of course, you will have to write this up on a charge,” they would say. Three or four years later the partners would hear that this one or that one had moved away, leaving the bill unpaid. “There was not enough work and income for all of us,” Gottlieb wrote.[^memoir]
 
 Mewing moved to Mound City in 1897.[^obituary] The next year he, Sailer and Solomon gave up their shares,[^history] and the firm became David Isaak & Co.[^names][^renamed] Gottlieb left around 1900.[^census-1900] J. E. Hetzler was David’s partner from 1898 to 1901, and David carried on the business after Hetzler left.[^history]
 
@@ -44,7 +44,7 @@ Fire insurance maps show how the corner changed.
 | 1913 | General store, with a new west half | An empty lot |
 | 1921 | Variety store | An empty lot |
 
-A plan of the early town labels the warehouse beside the hardware store “S. Isaak and Sprecher Grain House.”[^plan] In 1913 David built a one-story addition where the implement platform had been, which doubled the width of the shop.[^maps][^history]
+Solomon and his partner Sprecher ran the grain warehouse next door.[^plan] In 1902 [Isaak & Sprecher](isaak-grain-company.md#the-store-on-market-street) combined their flour and feed business with William Robb’s.[^combine] In 1913 David built a one-story addition where the implement platform had been, which doubled the width of the shop.[^maps][^history]
 
 ## The photographs
 
@@ -123,6 +123,7 @@ By April 1950 Edward had retired to Texas.[^texas] The store continued to trade 
 [^renamed]: “Among the Hardware Trade,” *The Iron Age*, [May 18, 1899](https://archive.org/details/sim_chiltons-iron-age_1899-05-18_63_20/page/n60/mode/1up), p. 53. · [Transcription](../../research/sources/dakota/newspapers/charles-mewing-notices-1884-1908.md#18-may-1899)
 [^photo]: [Photograph of the store](../img/photos/1892-eureka-hardware-store.jpg), Eureka Pioneer Museum, no. 70, with the notes on its mount. · [Research notes](../../research/dossiers/places/mewing-isaak-hardware.md#when-was-the-exterior-photograph-taken)
 [^straub]: “Henry Straub and Family,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 149. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#henry-straub-and-family)
+[^combine]: *Eureka Post*, [June 20, 1902](https://www.loc.gov/resource/sn99062853/1902-06-20/ed-1/?sp=1), p. 1. · [Transcription](../../research/sources/dakota/newspapers/eureka-post-grain-trade-1902-1906.md#june-20-1902)
 [^plan]: “Pioneer Business Firms of Eureka,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), pp. 14–15, Block C. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#block-c)
 [^maps]: Sanborn fire insurance maps of Eureka: [November 1893, sheet 1](https://www.loc.gov/resource/g4184em.g082301893/?sp=1), [October 1898, sheet 3](https://www.loc.gov/resource/g4184em.g082301898/?sp=3), [February 1904, sheet 3](https://www.loc.gov/resource/g4184em.g082301904/?sp=3), [December 1913, sheet 2](https://www.loc.gov/resource/g4184em.g082301913/?sp=2) and [June 1921, sheet 4](https://www.loc.gov/resource/g4184em.g082301921/?sp=4). · [Archived copies](../../research/sources/dakota/eureka-sanborn-fire-insurance-maps-1893-1921.md)
 [^inside]: [Photograph inside the store](../../research/sources/dakota/eureka-views.md), Eureka Pioneer Museum, no. 328.

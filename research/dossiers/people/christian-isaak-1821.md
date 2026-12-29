@@ -11,6 +11,8 @@ related_ids:
   - "georg-roloff-1797"
   - "karoline-kuehn-weikum-isaak-1823"
   - "karl-isaak-1796"
+  - "johann-isaak-1852"
+  - "gottfried-isaak-1868"
   - "johann-isaak-1842"
   - "isaak-homesteads-milltown-township"
   - "migration-routes"
@@ -23,7 +25,7 @@ places:
 
 # Christian Isaak (1821–1912)
 
-Last researched 2026-12-28.
+Last researched 2026-12-29.
 
 Christian Isaak was a farmer and blacksmith of Kulm, the son of [Johann Michael Isaak](johann-michael-isaak-1794.md) and [Anna Elisabeth Thum](anna-elisabeth-thum-isaak-roloff-1799.md). His first wife, **Wilhelmine Selcho**, died in March 1867. Nine months later he married the widow [Karoline Weikum, née Kuehn](karoline-kuehn-weikum-isaak-1823.md), the mother of Gottfried. In 1886, aged about 65, he emigrated with his sons Gottlieb and Gottfried.
 
@@ -139,16 +141,14 @@ The list of 1967 mixes exact days with "week of" entries, as one would expect fr
 
 ## Johann (1852) and the older brother in Dakota
 
-Gottlieb wrote that his older brother Johann went to America in **1877** and homesteaded about ten miles west of the Schultz farm.[^memoir] The best candidate is John Isaak of Parkston:
+**Settled on 29 December 2026.** The older brother of the memoir is **Johann (John K.) Isaak** of Parkston, husband of Louise Hass. The 1900 census has them in T98N R61W, born in June 1852 and August 1855, twenty-six years married, twelve children of whom five lived, both in America since **1880**.[^c1900j] Flegel’s dates, the Mannsburg register, the homestead patent and the Hoffnungsberg graves agree.[^flegel][^mann][^patent][^stones] The evidence is now in [his own dossier](johann-isaak-1852.md).
 
-- Flegel gives Johann, born 27 June 1852, husband of Louise Hass or Hasz, died 13 January 1907 at Parkston.[^flegel] Wahl's index has a Johann of 1852 in the Kulm book, p. 92.[^wahl]
-- Johann Isaak patented the NE¼ of section 8, T98N R61W, in 1888.[^patent] The list of graves at Hoffnungsberg Cemetery, in the same county, has John K. Isaak, 1907, aged 54, and Mrs. John K., 1930, aged 75.[^stones]
-- John and Lois Isaack, 28 and 25, are at dwelling 17 in Armstrong County in 1880. The family next door, at 18, is David **Hass**.[^c1880]
-- The 1952 chart has him as Christian's son John, *1858*–1907. The year probably comes from his brother Christian, born in 1858.
+Two points in the earlier version of this section changed:
 
-**The difficulty is the date.** Johann Isaak and Louise Hass had children at **Mannsburg** until 1879: Salome (December 1875), Mathilde (June 1877), Lydia (August 1878) and Rosalia, who died on 28 September 1879. All four died as infants.[^mann] If these are the parents of the Parkston family, he left in late 1879 or 1880, or went ahead in 1877 and came back, or the memoir's year is wrong. The son John K. was born in Dakota on 18 November 1880. The [comparison with Karl's son Johann](johann-isaak-1842.md) covers the other candidates. The 1900 census of T98N R61W, Hutchinson County (roll 1550), gives a year of immigration and is the best test. I couldn't read the township headings on the online scan.
+- **The memoir’s 1877 is wrong.** Children were born to the couple at Mannsburg in August 1878 and August 1879. See [when he emigrated](johann-isaak-1852.md#when-he-emigrated).[^memoir]
+- **Regine, born at Kulm in 1878** to a Johannes Isaak and Louise Flegel, died that November at Mannsburg, where Johann lived. He was [most likely the father](johann-isaak-1852.md#regine-flegel-1878).[^regine]
 
-A Regine was born at Kulm on 18 March 1878 to a Johannes Isaak and Louise Flegel, with a reference to family register page 92, the page of the Johann of 1852.[^regine] The index marks her **illegitimate**. No other Isaak–Flegel couple is indexed. If the father was this Johann, he was still in Kulm in the summer of 1877, or the page reference is a mistake. Read the page before drawing any conclusion.
+The chart’s year *1858* for John probably comes from his brother Christian, who was born that year.
 
 ## Gottlieb (1860–1947)
 
@@ -164,9 +164,9 @@ The memoir calls the wife *Katherine* near the end. That is an error in the prin
 
 ## Gottfried (1868–1956)
 
-Born 19 September 1868 in the register, 17 September in the family's version.[^births][^kulm57] He worked for the Winter brothers at Parkston. The sketch dates his marriage to Caroline Leischner to **3 January 1887**. In 1900 the couple reported eleven years of marriage, her arrival in **1888** and a first child in December 1889, which points to **about 1889**.[^census] The couple lived through the blizzard of January 1888 in South Dakota and went north "after some time" to join his father and brother, so he was **not** on the move of May 1887.[^kulm57] They homesteaded eighteen miles southwest of Kulm and moved to Ashley in 1938. He died on 16 September 1956, a day before his 88th birthday as the family reckoned it.[^kulm67]
+Gottfried has [his own dossier](gottfried-isaak-1868.md), as does his wife, [Caroline Leischner](caroline-leischner-isaak-1871.md). He was born on 19 September 1868 in the register, 17 September in the family’s version.[^births][^kulm57] The couple married on 3 January **1889**, two years later than the printed sketch has it. They went north in time for their first child to be born in North Dakota that December, so Gottfried was **not** on the move of May 1887.[^kulm57][^census] Christian lived with them on the farm eighteen miles southwest of Kulm. Gottfried died on 16 September 1956.[^kulm67]
 
-His children in the censuses are Gottfried (December 1889), Nathaniel (February 1892), Emma (August 1896), Lydia (October 1898), John, Ernest (4 February 1903), William and Oscar. Edna came later. In 1910 Caroline had borne ten children, of whom seven were living. Seven were at home, so the son Gottfried, ten in 1900, had died. Emma's husband Reinhold Roloff was [probably a distant cousin](georg-roloff-1797.md#daniel-roloff-of-north-dakota).
+His daughter Emma’s husband, Reinhold Roloff, was [probably a distant cousin](georg-roloff-1797.md#daniel-roloff-of-north-dakota).
 
 ## Source inventory
 
@@ -207,8 +207,8 @@ His children in the censuses are Gottfried (December 1889), Nathaniel (February 
 [^grave]: [Gottfried Isaak, memorial 120803996](https://www.findagrave.com/memorial/120803996/gottfried-isaak), read in a search summary on 28 December 2026.
 [^patent]: [Federal land patents of the Isaak and Schulz families](../../sources/dakota/federal-land-patents-isaak-schulz-1880-1913.md), North and South Dakota tables.
 [^stones]: E. Morrison, [Hutchinson County cemeteries](https://www.odessa3.org/collections/cemeteries/sodak/link/hutchsd.txt), Tripp vicinity, Hoffnungsberg Cemetery, Isaak. Two infants are listed with them, Mary (1885, nine days) and Gottlieb (1892, five months), without parents.
-[^c1880]: [1880 census, Armstrong County, ED 93](../../sources/dakota/1880-census-armstrong-county-ed-93.md), dwellings 17 and 18.
+[^c1900j]: 1900 census, Hutchinson County, S.D., ED 190, [sheet 7B, lines 61–67](https://archive.org/details/12thcensusofpopu1550unit/page/n738/mode/1up). · [Transcription](../../sources/dakota/johann-and-gottfried-isaak-census-1900-1940.md#johann-isaak-dwelling-93)
 [^mann]: Drefs, births and deaths 1870–79, Mannsburg, Isaak with mother Hass, Louise or Louisa.
-[^regine]: Drefs, [births 1870–79](https://www.odessa3.org/collections/stpete/bess/link/bes187xb.txt), Isaak, Regine, 1895623/2 p. 334 no. 21.
+[^regine]: Drefs, [births 1870–79](https://www.odessa3.org/collections/stpete/bess/link/bes187xb.txt), Isaak, Regine, 1895623/2 p. 334 no. 21, and [deaths 1870–79](https://www.odessa3.org/collections/stpete/bess/link/bes187xd.txt), Flegel, Regina, 1895629/1 p. 1007 no. 36.
 [^bich]: Drefs, [births 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt), Bich, Christine, 1884080/1 p. 375 no. 14.
 [^otto1]: Drefs, [deaths 1880–85](https://www.odessa3.org/collections/stpete/bess/link/bes188xd.txt), Isaak, Otto, 1895617/1 p. 621 no. 3, and [births 1880–85](https://www.odessa3.org/collections/stpete/bess/link/bes188xb.txt), Isaak, Mathilde, 1895610/1 p. 558 no. 20, and Otto, 1897695/1 p. 615 no. 17.

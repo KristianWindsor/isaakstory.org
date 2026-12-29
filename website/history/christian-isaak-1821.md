@@ -22,7 +22,7 @@ On May 29, 1845, Christian married Wilhelmine Selcho.[^marriage] She was born in
 | Caroline | July 23, 1846 | Married Gottlieb Mueller in 1864. Died at Gnadenfeld in 1896 |
 | Johann | October 27, 1848 | Died November 24, 1848 |
 | Daniel | December 9, 1849 | Married Louise Hinz. Died in Kulm on May 1, 1879 |
-| Johann (John) | June 27, 1852 | Farmed near Parkston, South Dakota. Died January 13, 1907 |
+| [Johann (John)](johann-isaak-1852.md) | June 27, 1852 | Emigrated in 1880. Farmed near Parkston, South Dakota. Died January 13, 1907 |
 | Christina | December 25, 1854 | Married Gottfried Steltzer in 1878 |
 | Christian | January 21, 1858 | Died May 30, 1862 |
 | [Gottlieb](gottlieb-isaak-1860.md) | June or July 1860 | Emigrated in 1886. Died at Kulm, North Dakota, in 1947 |
@@ -33,25 +33,21 @@ Wilhelmine gave birth to a stillborn daughter on March 6, 1867. She died the nex
 
 Christian married Caroline Weikum on December 8, 1867.[^remarriage] She was born Karoline Kuehn. With her first husband, Michael Weikum, she had lived in the neighboring colony of Leipzig. Three of their children died there within ten days in the winter of 1862. A fourth died in January 1864, and Michael that October.[^weikum]
 
-Karoline and Christian’s son **Gottfried** was born in Kulm in September 1868.[^births] Genealogies date Karoline’s birth to 1823 or 1831. She died before June 1900, when the census recorded Christian as a widower.[^kuehn][^census]
+Karoline and Christian’s son [Gottfried](gottfried-isaak-1868.md) was born in Kulm in September 1868.[^births] Karoline was born between 1823 and 1831 and had died by June 1900.[^kuehn][^census]
 
 ## Emigration
 
-Christian’s son Johann went to America first. According to Gottlieb he left in 1877 and homesteaded near Parkston in Dakota Territory. In April 1886 Christian followed with Gottlieb, Gottlieb’s wife and two children, and the seventeen-year-old Gottfried. They took a train to Hamburg and a steamship to Baltimore. On the train west the three men slept in the aisle to leave the seats for the women and children. The family reached Scotland, Dakota Territory, on May 5.[^memoir]
+Christian’s son [Johann](johann-isaak-1852.md) went to America first. He left in 1880 and homesteaded near Parkston in Dakota Territory.[^johann] In April 1886 Christian followed with Gottlieb, Gottlieb’s wife and two children, and the seventeen-year-old Gottfried. They took a train to Hamburg and a steamship to Baltimore. On the train west the three men slept in the aisle to leave the seats for the women and children. The family reached Scotland, Dakota Territory, on May 5.[^memoir]
 
-Gottlieb’s account names both his parents among the travelers and calls his mother Wilhelmina, who had died nineteen years before.[^memoir][^wilhelmine] The woman may have been his stepmother, Karoline. A local history mentions only Christian and his two sons.[^kulm]
-
-The family spent the first winter in the summer kitchen on Johann’s farm. In May 1887 Christian and Gottlieb’s family went north by rail to Ellendale and on by wagon to McIntosh County, in what is now North Dakota. Christian and Gottlieb filed for land at Hoskins that June, and Christian helped his son build a sod house.[^memoir] Gottfried stayed near Parkston and joined them after the winter of 1888.[^kulm] In 1891 Christian received the patent to 160 acres he had bought in the same section as Gottlieb’s tree claim, just across the line in Dickey County.[^patent]
+The family spent the first winter in the summer kitchen on Johann’s farm. In May 1887 Christian and Gottlieb’s family went north by rail to Ellendale and on by wagon to McIntosh County, in what is now North Dakota. Christian and Gottlieb filed for land at Hoskins that June, and Christian helped his son build a sod house.[^memoir] Gottfried stayed near Parkston and had joined them by December 1889.[^kulm][^gottfried] In 1891 Christian received the patent to 160 acres he had bought in the same section as Gottlieb’s tree claim, just across the line in Dickey County.[^patent]
 
 ## Later years
 
 “Here is land enough for my children’s children’s children,” Christian is said to have remarked when he saw the prairie. He taught Gottlieb the blacksmith’s trade and joined the Seventh-day Adventist church twelve miles south of Kulm, North Dakota.[^kulm]
 
-He made his home with Gottfried. The census of June 1900 found him there at 79 with Gottfried, his wife Caroline Leischner and four of their children. Christian could read and write but spoke no English.[^census] He often walked the seven miles to Gottlieb’s farm and preferred oxen to horses. In 1909 his grandson Otto drove him home in an automobile, the first he had seen.[^kulm]
+He made his home with Gottfried. In June 1900, at 79, he was living there with Gottfried, Gottfried’s wife [Caroline Leischner](gottfried-isaak-1868.md#caroline-leischner) and four of their children. Christian could read and write but spoke no English.[^census] He often walked the seven miles to Gottlieb’s farm and preferred oxen to horses. In 1909 his grandson Otto drove him home in an automobile, the first he had seen.[^kulm]
 
-Christian died on September 21, 1912, at the age of 91.[^death] Gottlieb’s published account places his father’s death in 1897, but Christian was alive three years later.[^memoir][^census]
-
-Gottfried farmed eighteen miles southwest of Kulm until 1938. He died on September 16, 1956.[^kulm][^gottfried]
+Christian died on September 21, 1912, at the age of 91.[^death]
 
 ## References
 
@@ -69,4 +65,5 @@ Gottfried farmed eighteen miles southwest of Kulm until 1938. He died on Septemb
 [^kulm]: [*1892 to 1957 Kulm, N. Dak.*](https://www.odessa3.org/collections/towns/link/kulm57.txt), transcribed by Allen E. Konrad, Odessa Digital Library, sketches 119–121.
 [^patent]: Bureau of Land Management, [cash entry 11562](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D6770364713389635752), May 4, 1891. · [Patent register](../../research/sources/dakota/federal-land-patents-isaak-schulz-1880-1913.md)
 [^death]: [Kulm Diamond Jubilee supplement, 1892–1967](https://www.odessa3.org/collections/towns/link/kulm67.txt), transcribed by Allen E. Konrad, Odessa Digital Library, deaths of 1912. · [Research notes](../../research/dossiers/people/christian-isaak-1821.md#death)
-[^gottfried]: [Kulm Diamond Jubilee supplement, 1892–1967](https://www.odessa3.org/collections/towns/link/kulm67.txt), deaths of 1956.
+[^johann]: [1900 U.S. census](https://archive.org/details/12thcensusofpopu1550unit/page/n738/mode/1up), Hutchinson County, South Dakota, enumeration district 190, sheet 7B, dwelling 93. · [Transcription](../../research/sources/dakota/johann-and-gottfried-isaak-census-1900-1940.md#johann-isaak-dwelling-93) · [Research notes](../../research/dossiers/people/johann-isaak-1852.md#when-he-emigrated)
+[^gottfried]: 1900 U.S. census, sheet [11A](https://archive.org/details/12thcensusofpopu1229unit/page/n422/mode/1up), lines 48–50. · [Research notes](../../research/dossiers/people/gottfried-isaak-1868.md#marriage-1889-not-1887)
