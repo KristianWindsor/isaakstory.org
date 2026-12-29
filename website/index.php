@@ -230,7 +230,7 @@ if ($contentFile !== null) {
 <?php endif; ?>
     <link rel="stylesheet" href="/style.css">
 <?php if ($pageType === 'home'): ?>
-    <meta name="description" content="How Allegra McBirney’s family came from Prussia through Poland and Bessarabia to Eureka, South Dakota, told through a 3D town, a family tree, a novel, maps and photographs.">
+    <meta name="description" content="How Allegra McBirney’s family came from Prussia through Poland and Bessarabia to Eureka, South Dakota, told through a 3D town, a family tree, maps and photographs.">
     <link rel="stylesheet" href="/home/home.css">
 <?php endif; ?>
 </head>
@@ -318,19 +318,6 @@ if ($contentFile !== null) {
             <div>
                 <h2><a href="/history/">The Encyclopedia</a></h2>
                 <p>Look up the people, places and events behind the family’s story.</p>
-            </div>
-        </section>
-        <section class="entry">
-            <figure>
-                <img src="/home/novel.webp" width="960" height="720" loading="lazy"
-                     alt="A pale castle with a jagged parapet, standing in the snow.">
-                <figcaption>Pabianice Castle, digitally reconstructed</figcaption>
-            </figure>
-            <div>
-                <h2><a href="/novel/">The Novel</a></h2>
-                <p>What was it like to live alongside them? My historical novel, still in
-                    progress, opens near Pabianice, Poland, in 1812, as Napoleon prepares to
-                    invade Russia.</p>
             </div>
         </section>
         <section class="entry">
