@@ -4,10 +4,10 @@ import { inside, isNeighbor, onMosel, samePerson, surname, unpack } from './data
 
 const SERIF = '"Hoefler Text", Baskerville, "Palatino Linotype", Palatino, Georgia, serif';
 const INK = '#35271a', RED = '#9b2c1a', BLUE = '#1d5c88', PAPER = '#f4ead1', WATER = '#8fb3b8';
-export const TINTS = { isaak: '#e3a21a', russia: '#e58f74', german: '#ecc45f', nordic: '#8dbccb', british: '#a9c37e', american: '#c0a6c9', none: '#cdbb9a' };
-const EDGES = { isaak: '#9a5b00', russia: '#b54a30', german: '#a97c14', nordic: '#3f7d92', british: '#5f8135', american: '#7f5d8c', none: '#8a7654' };
+export const TINTS = { isaak: '#e3a21a', russia: '#e58f74', german: '#7f9ad0', nordic: '#6fb8ab', british: '#a9c37e', american: '#c9a3c4', none: '#cdbb9a' };
+const EDGES = { isaak: '#9a5b00', russia: '#b54a30', german: '#48619c', nordic: '#357a6c', british: '#5f8135', american: '#855a80', none: '#8a7654' };
 // Behind a name that crosses the line between two tracts
-const HALOS = { isaak: '#ecc774cc', russia: '#e9b69bcc', german: '#ecd595cc', nordic: '#b5cfcccc', british: '#c7d09dcc', american: '#d3c0bfcc', none: '#dfd0b2cc' };
+const HALOS = { isaak: '#ecc774cc', russia: '#e9b69bcc', german: '#b7bcbecc', nordic: '#afc9afcc', british: '#c7d09dcc', american: '#dac0b9cc', none: '#dfd0b2cc' };
 
 // World positions are pixels at zoom 12, counted from a corner near the county
 const BASE = 256 * 2 ** 12;
