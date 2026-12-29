@@ -33,7 +33,7 @@ It was a mixed place. The count of 1827 lists Ukrainians and Russians, Moldavian
 
 ![Oval photograph of wagons loaded with sacks at a pier, with a paddle steamer and barges beyond](../img/photos/1800s-akkerman-steamship-landing.jpg)
 
-*Wagons at the Russian Steam Navigation and Trading Company’s landing in Akkerman, late nineteenth century. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ропит_в_Аккермане.jpg), CC BY-SA 4.0.*
+*Wagons at the Russian Steam Navigation and Trading Company’s landing in Akkerman in 1869. Photograph by Karl Migursky, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ропит_в_Аккермане.jpg), CC BY-SA 4.0.*
 
 Produce from the German colonies was among the main goods sold in the town, along with salt, fish, wool, tallow and local wine. A large fair was held each December.[^semenov] Swiss winegrowers, who spoke French, had a colony nearby at Shabo.[^shabo]
 
