@@ -11,6 +11,8 @@ scope: "Complete arrival report, including its subheading."
 relevance: "Records the arrival of twenty-seven Bessarabian Lutheran families the previous evening and describes their plans for land and supplies."
 transcription: "Checked against the Yankton newspaper scan, including the last lines of the column."
 alternate_url: "https://www.loc.gov/resource/sn84022144/1878-04-18/ed-1/?sp=4"
+related:
+  - "daily-press-and-dakotaian-1878-04-17-storm-and-landslide.md: the tornado and landslide of the same day, from the same page."
 ---
 
 # RUSH OF RUSSIANS.
