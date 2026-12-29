@@ -34,7 +34,7 @@ Caroline had eleven children, two of whom died too young to be named in any cens
 | Child | Born | Later life |
 |---|---|---|
 | Gottfried | December 1889 | Died between 1900 and 1910 |
-| Nathaniel | February 1892 | Served in France with the military police in the First World War. Baker in Aberdeen, South Dakota. Died in 1966 |
+| Nathaniel | February 1892 | Served in France with the military police in the First World War. Baker in Aberdeen, South Dakota. Died in 1967 |
 | Emma | August 1896 | Married Reinhold Roloff in 1916. Lived in Portland, Oregon. Died in 1974 |
 | Lydia | October 1898 | Married D. B. Brenneis. Lived in Rapid City, South Dakota. Died in 1990 |
 | [John](john-t-isaak-1900.md) | December 26, 1900[^john] | House painter in Baker, Montana. Later lived in Stockton, California. Died in 1974[^baker][^out] |
@@ -62,7 +62,7 @@ Gottfried joined the Seventh-day Adventist Church in 1933.[^out] In 1938 he and 
 [^kulm]: [*1892 to 1957 Kulm, N. Dak.*](https://www.odessa3.org/collections/towns/link/kulm57.txt), sketch 120.
 [^census20]: [1920 U.S. census](https://archive.org/details/14thcensusofpopu1336unit/page/n576/mode/1up), McIntosh County, enumeration district 191, sheet 4B. · [Transcription](../../research/sources/dakota/johann-and-gottfried-isaak-census-1900-1940.md#gottfried-isaak-farm-dwelling-50-family-57)
 [^patents]: Bureau of Land Management, [timber culture certificate 1826](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D724550770913390701), January 20, 1903, and [homestead certificate 7870](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D3013671276413973351), June 21, 1906. · [Patent register](../../research/sources/dakota/federal-land-patents-isaak-schulz-1880-1913.md)
-[^kulm67]: [Kulm Diamond Jubilee supplement, 1892–1967](https://www.odessa3.org/collections/towns/link/kulm67.txt), transcribed by Allen E. Konrad, Odessa Digital Library, marriages of 1916, deaths of 1912, 1940 and 1956, and sketch 123.
+[^kulm67]: [Kulm Diamond Jubilee supplement, 1892–1967](https://www.odessa3.org/collections/towns/link/kulm67.txt), transcribed by Allen E. Konrad, Odessa Digital Library, marriages of 1916, deaths of 1912, 1940, 1956 and 1967, and sketch 123.
 [^grave]: [Gottfried Isaak](https://www.findagrave.com/memorial/120803996/gottfried-isaak), Find a Grave, memorial 120803996. · [Transcription](../../research/sources/dakota/find-a-grave-isaak-mewing-memorials.md#gottfried-isaak)
 [^census10]: [1910 U.S. census](https://archive.org/details/13thcensus1910po1143unit/page/n1292/mode/1up), McIntosh County, enumeration district 80, sheet 17A. · [Transcription](../../research/sources/dakota/christian-isaak-family-census-1900-1910.md#gottfried-isaak-dwelling-3) · [Research notes](../../research/dossiers/people/gottfried-isaak-1868.md#children)
 [^oscar]: Oscar’s birthday is from [Oscar Emil Isaak](https://gedbas.genealogy.net/person/show/1445144856), GEDBAS. · [Research notes](../../research/dossiers/people/gottfried-isaak-1868.md#children)
