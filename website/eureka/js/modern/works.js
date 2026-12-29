@@ -31,7 +31,10 @@ export const make = {
     for (let i = 1; i < f.line.length; i++) deck(f.line[i - 1], f.line[i], f.width); if (f.head) deck(...f.head, f.width);
   },
   reservoir(m, f, ground) {
-    const [x, z] = f.at, y = ground(x, z), r = f.across / 2; m.cylinder(x, z, y - 1, y + f.height, r - .8, r - .8, 40, S.concrete, [.98, .97, .94], { cap: false, ao0: .7 }); m.cylinder(x, z, y + f.height - .5, y + f.height - .1, r, r, 40, S.paint, [.9, .9, .87], { cap: false }); m.cylinder(x, z, y + f.height - .1, y + f.top - 1, r, 1.2, 40, S.membrane, [.93, .94, .94], { cap: false }); m.cylinder(x, z, y + f.top - 1.2, y + f.top, 1.2, .5, 12, S.seam, STEEL);
+    const [x, z] = f.at, y = ground(x, z), r = f.across / 2; m.cylinder(x, z, y - 1, y + f.height, r - .8, r - .8, 40, S.concrete, [.98, .97, .94], { cap: false, ao0: .7 }); m.cylinder(x, z, y + f.height - .5, y + f.height - .1, r, r, 40, S.paint, [.9, .9, .87], { cap: false }); m.cylinder(x, z, y + f.height - .1, y + f.top - 1, r, 1.2, 40, S.seam, [.93, .94, .94], { cap: false }); m.cylinder(x, z, y + f.top - 1.2, y + f.top, 1.2, .5, 12, S.seam, STEEL);
+    for (const [u, v] of circle(0, 0, 1, 28)) {
+      m.beam([x + u * r, y + f.height - .06, z + v * r], [x + u * 1.2, y + f.top - 1, z + v * 1.2], .12, S.paint, STEEL);
+    }
   },
   steel_watertower(m, f, ground, signs) {
     const [x, z] = f.at, y = ground(x, z), R = f.across / 2, low = f.walk - 2, sky = [.93, .95, .96], n = 40;
@@ -144,6 +147,32 @@ export const make = {
     }); if (!uv) return;
     for (const k of [1, -1]) { const e = (s) => [x + u[0] * s * k + n[0] * .13 * k, z + u[1] * s * k + n[1] * .13 * k], w = new Wall(e(-half), e(half)); signs.put(m, w, 0, w.len, y + h - tall, y + h, .01, uv); }
   },
+  // The last four feet form a wire gate. White strips run diagonally on
+  // the gate, vertically on the fixed section along 9th Street.
+  garden_gate(m, f, ground) {
+    const [a, b] = f.line, length = Math.hypot(b[0] - a[0], b[1] - a[1]), hinge = length - 4;
+    const frame = new Frame(Math.atan2(b[1] - a[1], b[0] - a[0]), ...a);
+    const at = (s, y, out = 0) => {
+      const [x, z] = frame.from(s, out);
+      return [x, ground(x, z) + y, z];
+    };
+    const high = f.height, green = rgb(0x38604b);
+    for (const s of [0, hinge, length]) m.beam(at(s, -.2), at(s, high + .2), .15, S.paint, green);
+    for (let s = 0; s < length; s += .4) m.beam(at(s, .1), at(s, high), .035, S.paint, STEEL);
+    for (let y = .18; y < high; y += .45) m.beam(at(0, y), at(length, y), .035, S.paint, STEEL);
+    for (const y of [.13, high]) m.beam(at(hinge, y), at(length, y), .13, S.paint, POLE);
+    for (let s = .48; s < hinge; s += .94) {
+      m.beam(at(s, .2, .08), at(s, high, .08), .26, S.paint, WHITE);
+      m.beam(at(s + .35, .2, .08), at(s + .35, high, .08), .13, S.paint, green);
+    }
+    for (let s = hinge - 1.5; s < length - .2; s += .95) {
+      const lo = Math.max(0, (hinge + .16 - s) / 2), hi = Math.min(1, (length - .16 - s) / 2);
+      const pt = k => at(s + 2 * k, high - .24 - (high - .5) * k, .08);
+      m.beam(pt(lo), pt(hi), .26, S.paint, WHITE);
+      if (lo > 0 || hi < 1) continue;
+      m.beam(at(s - .3, high - .24, .08), at(s + 1.7, .26, .08), .19, S.paint, green);
+    }
+  },
   /** A low wall of stones along a line. */
   stone_wall(m, f, ground) { const [a, b] = f.line, l = Math.hypot(b[0] - a[0], b[1] - a[1]), fr = new Frame(Math.atan2(b[1] - a[1], b[0] - a[0]), ...a), y = Math.min(ground(...a), ground(...b)); m.prism(fr.rect([0, -.6, l, .6]), y - 1, y + f.height, S.block, [.80, .76, .68]); m.prism(fr.rect([0, -.75, l, .75]), y + f.height, y + f.height + .3, S.concrete, [.86, .83, .76], { bottom: true }); },
   /** The face of a raised lot: concrete that leans back against the bank, or upright red block with a railing. */
@@ -194,6 +223,11 @@ const thing = {
   dumpster: ({ at: [x, z], bearing }) => ({ x, z, dx: Math.sin(bearing * DEG), dz: -Math.cos(bearing * DEG), half: 3, width: 1.7, tall: 4.3, mass: bulk(6, 2.4, 2.4), boxes: [[0, 2.2, 0, 6, 4.2, 3.4]] }),
   mailbox: ({ at: [x, z] }) => post(x, z, .95, 4.3, .4, { boxes: [[0, 2.2, 0, 1.9, 4.2, 1.7]] }),
   road_sign: ({ at: [x, z], height }) => post(x, z, .3, height, .06, { boxes: [[0, height / 2, 0, .4, height, .4], [0, height - 1.3, 0, 1.8, 2.5, 1.8]] }),
+  garden_gate: ({ line: [a, b], height }) => {
+    const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    return { x: (a[0] + b[0]) / 2, z: (a[1] + b[1]) / 2, dx: (b[0] - a[0]) / l, dz: (b[1] - a[1]) / l,
+      half: l / 2, width: .2, tall: height, mass: bulk(l, height, .25), boxes: [[0, height / 2, 0, l, height, .4]] };
+  },
   stone_wall: ({ line: [a, b], height }) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]); return { x: (a[0] + b[0]) / 2, z: (a[1] + b[1]) / 2, dx: (b[0] - a[0]) / l, dz: (b[1] - a[1]) / l, half: l / 2, width: .75, tall: height + .3, mass: bulk(l, height, 1.4) * 2, boxes: [[0, height / 2, 0, l, height, 1.4]] }; },
   welcome_sign: ({ at: [x, z], toward, across, height }) => post(x, z, .4, height, .12, { dx: Math.cos(toward * DEG), dz: Math.sin(toward * DEG), half: across / 2, boxes: [[0, height / 2, 0, across, height, .6]] }),
   tank: (f) => drum(...f.at, f.across, f.top || f.height * 1.05),
