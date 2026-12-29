@@ -211,12 +211,11 @@
       "year": 1898,
       "photo": "rail",
       "text": "Turn north along the tracks. Remember the wheat market at the beginning of the tour? The best match for that photographer’s perch is the roof of John Ell’s grain elevator. Here we can see it from the ground.",
-      "try": "Which elevator is shorter when you uncover the town?",
-      "found": "The third one on the left. Ell’s elevator had already been cut down by the time of the 1898 map.",
-      "when": "model",
+      "try": "Which one do you think it was?",
+      "found": "The tall one, third from the left. It burned down one night in July 1896, so this picture is probably older than that.",
       "ring": [0.473, 0.378, 0.12, 0.202],
       "next": "Follow the tracks to Main",
-      "sources": ["miller-1900", "map-1898", "photo-notes"]
+      "sources": ["miller-1900", "elevator-fire", "map-1893", "map-1898", "photo-notes"]
     },
     {
       "id": "catholic",

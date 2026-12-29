@@ -118,17 +118,25 @@
       "onPosts": [1893],
       "why": "Marked on posts in 1893. The bracing, side door and windows follow the probable match at left in the 1892 wheat market photograph. The 1898 plan shows an extra half storey and wings."
     },
+    "f5-elevator-1": {
+      "measured": { "years": [1898, 1904], "eaves": 21, "pitch": 0.7, "top": 38, "cupola": [658.5, 240.3] },
+      "why": "The photograph of the elevator row published in February 1900 (miller-1900, p. 425) agrees with the 22 and 40 feet printed on the 1898 map to within 2 feet. It puts the cupola in the middle of the body."
+    },
+    "f6-elevator-1": {
+      "measured": { "years": [1893], "eaves": 35.5, "pitch": 0.81, "top": 54.6, "turned": true },
+      "why": "John Ell’s tall elevator burned on 20 July 1896. We take the third building on the left in miller-1900, p. 425, for it. The ridge comes out about 44 feet up and the cupola 55, where the 1893 map prints 75. That puts the ridge just below the camera of the 1892 wheat market photograph. The lower building on the maps of 1898 and 1904 came after the fire."
+    },
     "f6-elevator-2": {
       "evenEaves": [1898, 1904],
-      "measured": { "years": [1898, 1904], "eaves": 12, "pitch": 0.6, "top": 31, "cupola": [752.1, 605.3] },
+      "measured": { "years": [1893, 1898, 1904], "eaves": 13.9, "pitch": 0.67, "top": 35.7, "cupola": [752.3, 606.2] },
       "why": "A photograph of the elevator row published in February 1900 (miller-1900, p. 425) shows the front section under the same roof line. The eaves, roof and cupola are measured from it. The maps print 20 and 32 feet, but the 20 is nearer the ridge than the eaves in the photograph. The cupola stands about 22 feet farther south in the photograph than on the map."
     },
     "f6-elevator-3": {
-      "measured": { "years": [1898], "eaves": 17, "pitch": 0.74, "top": 33.2, "cupola": [780.8, 714.1], "plan": [[754.3, 667.4], [777.6, 750.5], [802.5, 743.5], [779.2, 660.5]] },
+      "measured": { "years": [1893, 1898], "eaves": 20, "pitch": 0.8, "top": 37.7, "cupola": [780.8, 716.3], "plan": [[752, 668.1], [775.3, 751.2], [802.5, 743.5], [779.2, 660.5]] },
       "why": "A photograph of the elevator row published in February 1900 (miller-1900, p. 425) shows the body and its horse-power shed under one roof, with a straight east wall. The eaves, roof and cupola are measured from it. The 1898 map steps the shed back 3½ feet from the body and prints 24 and 38 feet. The cupola stands about 20 feet farther south in the photograph, which is probably a few years older than the map."
     },
     "g5-elevator-2": {
-      "measured": { "years": [1898, 1904], "eaves": 27.4, "pitch": 0.62, "top": 45 },
+      "measured": { "years": [1898, 1904], "eaves": 27, "pitch": 0.62, "top": 46.7 },
       "why": "The eaves and cupola are measured from the photograph of the elevator row published in February 1900 (miller-1900, p. 425). The maps print 40 and 56 feet, which would stand well above the roofs in the picture."
     },
     "f4-elevator-1": {
@@ -154,21 +162,37 @@
       "why": "The early store photograph (photo-store) shows a name panel and a worn date, either 1892 or 1893. The model shows 1892. The later views (main-card and eureka-views, p35) show a plain cornice. So does p. 22 of Eureka 1887–1937, from about 1911. Only eureka-views, p35, shows the tall poles and the hanging lamp clearly. The postcard has a lamp standard at the same crossing, so the hanging lamp is drawn only with its own photograph. The choice of survey for these details is an estimate."
     },
     "main-311": {
-      "cornice": { "1913": 22.2, "1921": 21.5 }, "plainSides": true,
+      "cornice": { "1913": 22, "1921": 22 }, "plainSides": true,
       "awning": { "years": [1913], "top": 14.4, "edge": 6, "out": 7 },
       "why": "Two photographs give this one-storey shop a front about 22 feet high: p. 22 of Eureka 1887–1937, from about 1911, and the later postcard (main-card), which also shows a blank west wall. The 1913 and 1921 maps print no height for it. Page 22 shows the awning. Feet are above the ground at the front."
     },
     "main-313": {
-      "cornice": { "1913": 16.2 },
-      "why": "The front is about 16 feet high on p. 22 of Eureka 1887–1937, from about 1911. The 1913 and 1921 maps print 12 feet for the walls."
+      "cornice": { "1893": 16.2, "1898": 16.2, "1904": 16.2, "1913": 16.2, "1921": 16.2 },
+      "why": "The front is about 16 feet high on p. 22 of Eureka 1887–1937, from about 1911. The maps print 10 feet in 1904 and 12 in 1913 and 1921 for the walls behind it. We keep one front in every year."
     },
     "main-314-315": {
-      "cornice": { "1913": 23.6 },
+      "cornice": { "1913": 23.6, "1921": 23.6 },
       "why": "Page 22 of Eureka 1887–1937, from about 1911, shows the front about 23½ feet high. That agrees with the 22 feet printed on the 1921 map, and not with the 26 on the 1913 map."
     },
     "main-318": {
-      "awning": { "years": [1913], "top": 12.3, "edge": 6.6, "out": 5.5 },
-      "why": "Page 22 of Eureka 1887–1937, from about 1911, shows a long white awning over the walk. The height of the front agrees with the 12 feet printed on the 1904 map."
+      "cornice": { "1893": 16.3, "1898": 16.3, "1904": 16.3, "1913": 16.3, "1921": 16.3 },
+      "awning": { "years": [1893, 1898, 1913, 1921], "top": 12.3, "edge": 6.6, "out": 5.5 },
+      "why": "Page 22 of Eureka 1887–1937, from about 1911, shows a long white awning over the walk and a front about 16 feet high. That agrees with the 12 feet printed for the walls on the 1904 map. We keep both in every year, without the awning in the winter of 1904."
+    },
+    "main-316": {
+      "until": 1904, "paint": "#e9e5d8", "trim": "#5b4a3c",
+      "cornice": { "1893": 18, "1898": 18, "1904": 18 },
+      "why": "Page 22 of Eureka 1887–1937, from about 1911, still shows this low shop, with a front about 18 feet high. Straub’s new store replaced it in 1912. The maps of 1893 to 1904 show the same shop. The paint is a guess."
+    },
+    "main-317": {
+      "paint": "#b9b2a3", "trim": "#4b4238",
+      "cornice": { "1898": 14.6, "1904": 14.6 },
+      "why": "Page 22 of Eureka 1887–1937, from about 1911, still shows this drugstore, with a front about 14½ feet high. Straub’s new store replaced it in 1912. The paint is a guess."
+    },
+    "main-317-b": {
+      "paint": "#b9b2a3", "trim": "#4b4238",
+      "cornice": { "1893": 14.6 },
+      "why": "The 1893 map draws the drugstore 3½ feet wider than later ones. It is probably the same shop, so it takes the front and paint of 317 Main."
     },
     "g2-school-1": {
       "dormers": [-43, -25, 0, 25, 43],

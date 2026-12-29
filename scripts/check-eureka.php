@@ -78,6 +78,7 @@ $checkLook = function (string $id, array $look, array $known) use ($years): void
         checkEureka(in_array($year, $years, true) && in_array($year, $known, true), "Missing $year building $id for its measurements");
     }
     checkEureka(min([1, ...array_values($look['cornice'] ?? [])]) > 0, "Invalid cornice on $id");
+    checkEureka(!isset($look['until']) || in_array($look['until'], $known, true), "Paint on $id ends in a year without it");
     if (isset($look['awning'])) {
         ['top' => $top, 'edge' => $edge, 'out' => $out] = $look['awning'];
         checkEureka(!empty($look['awning']['years']) && $top > $edge && $edge > 0 && $out > 0, "Invalid awning on $id");
@@ -133,11 +134,14 @@ $lamp = $looks['main-310']['streetLamp'];
 checkEureka(in_array($lamp['year'], $viewYears[$lamp['view']] ?? [], true), 'The hanging lamp needs its photograph');
 $pictured = [];
 foreach (townData('town')['pictured'] as $item) {
-    $spots = $item['kind'] === 'fence' ? $item['line'] : [$item['at']];
+    $fence = $item['kind'] === 'fence';
+    $spots = $fence ? array_merge(...$item['lines']) : [$item['at']];
     checkEureka(in_array($item['kind'], ['tree', 'pole', 'lamp', 'standard', 'fence'], true) && !empty($item['why'])
-        && count(array_filter($spots, fn($spot) => numbers($spot, 2))) === ($item['kind'] === 'fence' ? 2 : 1)
+        && count(array_filter($spots, fn($spot) => numbers($spot, 2))) === count($spots)
+        && (!$fence || min(array_map('count', $item['lines'])) > 1) && in_array($item['forks'] ?? 4, range(3, 7), true)
         && !array_diff(array_keys($item['height']), $years) && min($item['height']) > 0, 'Invalid tree, pole, lamp or fence from a photograph');
     checkEureka(!isset($item['winter']) || array_intersect($viewYears[$item['winter']] ?? [], array_keys($item['height'])), 'A bare tree needs a photograph from its own years');
+    checkEureka(!isset($item['only']) || isset($item['winter']), 'A tree seen only with a photograph needs its name in winter');
     if (isset($item['id'])) {
         checkEureka(!isset($pictured[$item['id']]), "Repeated {$item['id']} from a photograph");
         $pictured[$item['id']] = array_keys($item['height']);
@@ -321,7 +325,7 @@ foreach (townData('scenes')['scenes'] as $scene) {
         checkEureka(count($ground) >= 3, "Invalid clearing for $id");
     }
     foreach (array_merge($scene['rigs'] ?? [], $scene['crowd'] ?? []) as $rig) {
-        checkEureka(in_array($rig[0], ['load', 'driven', 'bare', 'oxen', 'idle'], true)
+        checkEureka(in_array($rig[0], ['load', 'driven', 'bare', 'oxen', 'idle', 'boxcar'], true)
             && numbers(array_slice($rig, 1, 3), 3), "Invalid wagon in $id");
     }
     foreach ($scene['things'] ?? [] as $thing) {

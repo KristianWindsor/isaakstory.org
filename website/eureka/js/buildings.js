@@ -121,8 +121,9 @@ export class Builder {
     else if (wall === 'adobe') { layer = L.stucco; color = rgb(0xb59a74); trim = rgb(0x6b4a36); }
     if (/stuccoed/.test(note)) { layer = L.stucco; color = tone.pick([rgb(0xf0e6d2), rgb(0xe2dccf), rgb(0xd9cbb0)]); }
     if (/concrete block/.test(note) && wall === 'concrete') layer = L.concrete;
-    const set = this.looks[b.id]; // appearances chosen by hand, with their reasons, in data/looks.json
-    if (set && !p.wall) { if (set.siding) layer = L[set.siding]; if (set.paint) color = hex(set.paint); if (set.trim) trim = hex(set.trim); }
+    // Appearances chosen by hand, with their reasons, in data/looks.json. `until` is the last survey before another building took the place.
+    const set = this.looks[b.id];
+    if (set && !p.wall && !(this.year > set.until)) { if (set.siding) layer = L[set.siding]; if (set.paint) color = hex(set.paint); if (set.trim) trim = hex(set.trim); }
     const cover = p.roof || 'shingle', laid = p.laid || cover; // `laid` is the covering that decided the slope
     return {
       wall: layer, wallColor: color, trim, door,
@@ -188,6 +189,9 @@ export class Builder {
     // A cornice in data/looks.json counts from the ground at the front, as the photographs show it.
     const cornice = shop && this.looks[b.id]?.cornice?.[this.year], grade = shop && this.grade(main.poly, face);
     if (cornice) main.shown = Math.max(8, grade + cornice - (look.masonry ? .6 : 3.4) - lv.floor);
+    // Sheds and granaries take their walls and roof from the same photographs as the elevators that they became.
+    const seen = shop ? null : this.looks[b.id]?.measured;
+    if (seen?.years.includes(this.year)) { look.pitch = seen.pitch; for (const p of solid) p.shown = this.ground(...centroid(main.poly)) + seen.eaves - lv.floor; }
     if (reference?.align1921) lv.floor = Math.max(lv.floor - 1, this.ground(...centroid(main.poly)) + 1.5);
     const info = { b, look, face, main, lv, grade, cornice: cornice && grade + cornice, top: lv.floor + wallHeight(b, main) };
     if (shop && k !== 'office' && k !== 'power' && k !== 'creamery') this.shop(info, main);
@@ -206,7 +210,7 @@ export class Builder {
     const h = cross ? cross.eave - 1.5 : wallHeight(b, p), top = lv.floor + h, f = new Frame(gridAngle(p.poly), ...p.poly[0]), local = f.poly(p.poly), rects = rectangles(local);
     const list = this.shell(p.poly, lv.foot, lv.floor, top, look, { corners: k !== 'shed' || Math.abs(area(p.poly)) > 120 });
     const n = p.storeys || 1, pitch = k === 'dwelling' ? (n === 1.5 ? 0.86 : n >= 2 ? 0.62 : 0.62) : k === 'church' ? 0.95 : k === 'school' ? 0.55 : n === 1.5 ? 0.75 : 0.52;
-    const slant = this.looks[b.id]?.pitch || (principal ? b.line?.roof : this.stands(b)?.wing)?.pitch || (look.low ? Math.min(pitch, 0.36) : pitch), style = { ...look, barge: k === 'dwelling' || k === 'church' || k === 'school', soffit: look.masonry ? rgb(0xcfc3a8) : shade(look.trim, 0.92), edge: look.trim };
+    const slant = look.pitch || this.looks[b.id]?.pitch || (principal ? b.line?.roof : this.stands(b)?.wing)?.pitch || (look.low ? Math.min(pitch, 0.36) : pitch), style = { ...look, barge: k === 'dwelling' || k === 'church' || k === 'school', soffit: look.masonry ? rgb(0xcfc3a8) : shade(look.trim, 0.92), edge: look.trim };
     if (k === 'shed' || k === 'stable' || k === 'autohouse') { style.edge = shade(look.wallColor, 0.8); style.soffit = [0.42, 0.38, 0.33]; }
     const ridge = cross ? this.crossGable(info, top, style, cross) : this.roof(f, rects, top, slant, style, info, p, h);
     if (k === 'dwelling' && principal) this.stack(f, rects[0], ridge, info);

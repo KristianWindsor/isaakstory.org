@@ -24,7 +24,7 @@ function fieldCamera(view) {
     if (ground > 0) m.pos[i*3+1] += ground * Math.max(0, 1 - y / 5);
   }
   if (view.boards !== undefined) {
-    // Level planks along the slope, propped on the side away from the ridge.
+    // Level planks above the slope, on posts that end in the roof.
     // The roof supplies the place, not the footing.
     const turn = (view.boards - view.bearing) * radians, c = Math.cos(turn), s = Math.sin(turn);
     const at = (along, out) => [1.02 + along * c - out * s, along * s + out * c];
@@ -35,7 +35,7 @@ function fieldCamera(view) {
     for (const along of [-4.6, -1.8, 1.1]) {
       const [x, z] = at(along, 3.1), [i, k] = at(along, -.4);
       beam([i, ground - .27, k], [x, ground - .27, z], .13, rgb(0x7b6046));
-      beam([x, ground - .27, z], [x, ground - 2.5, z], .13, rgb(0x7b6046));
+      for (const [u, v] of [[x, z], [i, k]]) beam([u, ground - .27, v], [u, ground - 9, v], .19, rgb(0x7b6046));
     }
   }
   if (ground < -.3) {

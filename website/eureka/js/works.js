@@ -61,17 +61,19 @@ export const make = {
       cuts.take(block(fr, [u0, v0, u1, v1], y, ground, h));
     }
   },
-  /** Each panel comes loose by itself, with the post at its start. The last one takes the end post along. */
+  /** Each panel comes loose by itself, with the post at its start. The last one before a gap takes the end post along. */
   fence(m, f, ground, rnd, cuts) {
     const pens = f.height < 6;
     for (let i = 0; i + 1 < f.line.length; i++) {
       const a = f.line[i], b = f.line[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(l / (f.gap || 9))), dx = (b[0] - a[0]) / l, dz = (b[1] - a[1]) / l;
+      const spot = k => [lerp(a[0], b[0], k / n), lerp(a[1], b[1], k / n)], open = k => f.open?.(...spot(k + .5)); // a shed takes the place of a panel
       for (let k = 0; k < n; k++) {
-        const p = [lerp(a[0], b[0], k / n), lerp(a[1], b[1], k / n)], q = [lerp(a[0], b[0], (k + 1) / n), lerp(a[1], b[1], (k + 1) / n)], y0 = ground(...p), y1 = ground(...q);
+        if (open(k)) continue;
+        const p = spot(k), q = spot(k + 1), y0 = ground(...p), y1 = ground(...q);
         m.beam([p[0], y0 - 0.5, p[1]], [p[0], y0 + f.height + 0.2, p[1]], 0.42, L.weathered, shade(RAW, 0.6));
         if (pens) for (const h of f.rails || [1, 2.2, 3.4, 4.6]) m.beam([p[0], y0 + h, p[1]], [q[0], y1 + h, q[1]], 0.14, L.weathered, shade(RAW, 0.8), 0.5);
         else { const s = l / n, P = (h, r, e) => { const c = r ? q : p, y = r ? y1 : y0, nx = -(b[1] - a[1]) / l * e, nz = (b[0] - a[0]) / l * e; return [c[0] + nx, y + h, c[1] + nz]; }; m.face([P(0, 0, 0.12), P(0, 1, 0.12), P(f.height, 1, 0.12), P(f.height, 0, 0.12)].reverse(), [[0, 0], [s, 0], [s, f.height], [0, f.height]].reverse(), L.batten, shade([0.66, 0.6, 0.52], 1), 0.9); m.face([P(0, 0, -0.12), P(0, 1, -0.12), P(f.height, 1, -0.12), P(f.height, 0, -0.12)], [[0, 0], [s, 0], [s, f.height], [0, f.height]], L.batten, shade([0.66, 0.6, 0.52], 1), 0.9); m.beam([p[0], y0 + f.height, p[1]], [q[0], y1 + f.height, q[1]], 0.36, L.weathered, shade(RAW, 0.72), 0.16); }
-        if (k === n - 1) { const y = ground(...b); m.beam([b[0], y - 0.5, b[1]], [b[0], y + f.height + 0.2, b[1]], 0.42, L.weathered, shade(RAW, 0.6)); }
+        if (k === n - 1 || open(k + 1)) { const y = ground(...q); m.beam([q[0], y - 0.5, q[1]], [q[0], y + f.height + 0.2, q[1]], 0.42, L.weathered, shade(RAW, 0.6)); }
         cuts.take({ x: (p[0] + q[0]) / 2, z: (p[1] + q[1]) / 2, dx, dz, half: l / n / 2, width: .2, tall: f.height, mass: .12, boxes: [[0, f.height / 2, 0, l / n, f.height, .4]] });
       }
     }

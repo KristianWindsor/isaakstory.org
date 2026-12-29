@@ -196,7 +196,8 @@ function canopy(t, [x0, z0, x1, z1], y, trim, named) {
 
 /** Grain elevator: tall crib or frame body, cupola with the leg and spouts, attached sheds.
  *  `measured` in data/looks.json gives heights from a photograph, in feet above the ground at the middle of the body.
- *  Its `plan` is one outline for a body and sheds under a single roof, and `cupola` the middle of the cupola. */
+ *  Its `plan` is one outline for a body and sheds under a single roof, `cupola` the middle of the cupola,
+ *  and `turned` a cupola whose ridge runs across its longer side. */
 function elevator(t, b, rnd) {
   const own = t.looks[b.id]?.measured, seen = own?.years.includes(t.year) ? own : null;
   const m = t.m, main = seen?.plan ? { ...b.parts[0], poly: seen.plan } : b.parts[0], iron = main.wall === 'iron', low = b.eaves < 24;
@@ -206,10 +207,10 @@ function elevator(t, b, rnd) {
   if (seen) lv.floor = lv.foot + 1.2; // the siding runs down to the ground
   const eave = seen ? grade + seen.eaves : lv.floor + b.eaves - (low ? 0 : 1);
   const rectPoly = f.rect(r), list = t.shell(rectPoly, lv.foot, lv.floor, eave, look), style = { ...look, edge: look.trim, soffit: shade(look.wallColor, 0.7), barge: false };
-  const c = b.tower, [px, pz] = centroid(c.poly), [qx, qz] = seen?.cupola ?? [px, pz], cr = bounds(f.poly(c.poly.map(([x, z]) => [x + qx - px, z + qz - pz]))), cu = cr[2] - cr[0], cv = cr[3] - cr[1], crown = cu > cv ? 'u' : 'v';
+  const c = b.tower, [px, pz] = centroid(c.poly), [qx, qz] = seen?.cupola ?? [px, pz], cr = bounds(f.poly(c.poly.map(([x, z]) => [x + qx - px, z + qz - pz]))), cu = cr[2] - cr[0], cv = cr[3] - cr[1], crown = cu > cv === !seen?.turned ? 'u' : 'v';
   const axis = t.looks[b.id]?.ridgeWithCupola?.includes(t.year) ? crown : along;
   const hipped = b.roof_shape === 'hip', ridge = hipped ? hip(m, f, r, eave, 0.55, style, { over: 1 }) : gable(m, f, r, eave, axis, slope, style, { over: 0.9 });
-  const half = Math.min(cu, cv) / 2, rise = half * 0.6, cTop = Math.max((seen ? grade + seen.top : lv.floor + c.top) - rise, ridge + 1.5);
+  const half = (seen?.turned ? Math.max(cu, cv) : Math.min(cu, cv)) / 2, rise = half * 0.6, cTop = Math.max((seen ? grade + seen.top : lv.floor + c.top) - rise, ridge + 1.5);
   // the cupola rises through the roof
   const cp = walls(f.rect(cr)), from = eave - 1.5;
   for (const w of cp) {

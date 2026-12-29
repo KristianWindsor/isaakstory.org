@@ -33,8 +33,8 @@
       "title": "Along the elevator row", "date": "Published February 1900", "match": "Elevator row identified",
       "src": "/eureka/archive/p425-grain-warehouses.jpg", "size": [790, 500], "credit": "The Northwestern Miller · p. 425", "source": "miller-1900",
       "alt": "Freight cars, switches and a row of gabled grain buildings with taller elevators behind them.",
-      "text": "The long row on the left and the single elevator on the right match the October 1898 map. The tracks climb to a rise near Main Street. John Ell’s tall elevator, third from the left, had been cut down by the time of that map, so the photograph is probably a few years older than the article. The two nearest elevators and the one on the right take their heights from this picture.",
-      "position": [902.9, 920.1, 3.01], "bearing": 336.98, "pitch": 0.15, "roll": 1.24, "fov": 19.46, "center": 0.5, "shift": 0.75
+      "text": "The two nearest elevators and the one on the right match the October 1898 map. The tracks climb to a rise near Main Street. The tall elevator, third from the left, is probably John Ell’s. It burned on 20 July 1896 and the map has a lower one in its place, so the photograph is probably a few years older than the article. The model takes the heights of these elevators from the picture.",
+      "position": [918.8, 941.3, 4.78], "bearing": 336.08, "pitch": 0.15, "roll": 1.17, "fov": 19.53, "center": 0.5, "shift": 0.74
     },
     {
       "id": "hotel", "place": "hotel", "building": "main-320-321", "years": [1893, 1898],
@@ -74,7 +74,7 @@
       "src": "/eureka/archive/p193-first-lutheran.jpg", "size": [1327, 1830], "credit": "Eureka 1887–1937 · p. 193", "source": "jubilee-book",
       "alt": "A wooden church with a tall steeple, an open belfry and pointed windows.",
       "text": "[David Isaak](/family-tree/#person/c207) was on the committee that raised money for this church in 1891. Match the open belfry, the small window over the doors and the pointed windows down the side. The wings of 1907–08 haven’t been built yet.",
-      "position": [-712.0, -22.7, 4.28], "bearing": 154.91, "pitch": 12.6, "roll": 0.45, "fov": 41.92, "center": 0.5, "shift": 0.5
+      "position": [-709.8, -15.8, 3.49], "bearing": 154.55, "pitch": 10.91, "roll": 0.41, "fov": 44.81, "center": 0.509, "shift": 0.566
     },
     {
       "id": "zion-east", "place": "zion", "building": "main-201", "years": [1898, 1904],
