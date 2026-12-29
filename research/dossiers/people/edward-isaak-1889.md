@@ -9,6 +9,7 @@ aliases:
   - Eddie Isaak
   - Edward Isaac
 related_ids:
+  - eureka-wireless-station
   - david-isaak-1860
   - albert-isaak-1887
   - josephine-isaak-1885
@@ -28,7 +29,7 @@ Last researched 2026-12-29.
 
 **Edward R. Isaak died on 18 July 1978 in Hidalgo County, Texas.** His wife **Hulda Droste Isaak** died there on 26 July 1980. The [two Texas entries](#deaths-in-hidalgo-county) supply the dates and strengthen the identification of the couple near McAllen.[^tx78][^tx80][^texas]
 
-Edward was the first to finish Eureka’s tenth grade, helped build amateur station **9TZ**, ran the store during [Albert’s](albert-isaak-1887.md) service and later worked there with **Hulda**. The August **1916** licensing list names both owners of 9TZ. The 1940 census distinguishes the employer from his unpaid wife. The 1950 census strongly identifies them **outside McAllen, Texas**, with Edward retired. Yet the store still advertised in 1951.[^school][^license][^town][^joint][^texas][^booster]
+Edward was the first to finish Eureka’s tenth grade, helped build the [Eureka Wireless Station](../topics/eureka-wireless-station.md) (**9TZ**, later **9PI**), ran the store during [Albert’s](albert-isaak-1887.md) service and later worked there with **Hulda**. The August **1916** licensing list names both owners of 9TZ. The 1940 census distinguishes the employer from his unpaid wife. The 1950 census strongly identifies them **outside McAllen, Texas**, with Edward retired. Yet the store still advertised in 1951.[^school][^license][^town][^joint][^texas][^booster]
 
 **Resume here.** Find the outgoing deed and transfer of the stock separately. See [the store](../places/mewing-isaak-hardware.md#who-ran-the-store-after-1917). Look for the couple’s marriage and for notices in the McAllen *Monitor* beginning 18 July 1978. Obituaries may identify a burial place, the move from Eureka or the buyer of the business.[^tx78]
 
@@ -58,11 +59,15 @@ All three older children were at school for nine months according to the 1900 sh
 
 The town book begins with receiving experiments **in 1910** by Edward and John A. Gardner, the telephone manager. It places their shop on the **rear platform**, with Dr. J. O. F. Kraushaar hand-winding coils and discussions and work late into the night. Wik begins construction **in 1912**. Both are retrospective and could describe different stages. Keep the distinction between the workshop and the studio. No room number for the latter emerges.[^radio][^wik]
 
-The best date so far is on a page printed eight months later. Under **August 1916**, “Ninth District,” the *Electrical Experimenter* puts **both** John A. Gardner and Edward R. Isaak in Eureka at **9TZ**, one kilowatt. The scan reads Isaak despite indexed “Isaac.” The column calls them station owners. This dates the license listing, not the first signal or the power actually used.[^license]
+Under **August 1916**, “Ninth District,” the *Electrical Experimenter* puts **both** John A. Gardner and Edward R. Isaak in Eureka at **9TZ**, one kilowatt. The scan reads Isaak despite indexed “Isaac.” The column calls them station owners. This dates the license listing, not the first signal or the power actually used.[^license]
 
-Wik quotes the *Northwest Blade* of **8 February 1917** on wireless contact while trains were interrupted. His account of the earlier Morse traffic, German war news and Good Friday shutdown draws on later reporting. After the war he describes an hour of recorded music each evening and special programs. In **November 1923** Gardner & Isaak at Eureka appear under **9PI**. Wik dates closure to **1925**. See [the 1920 advertisement still using 9TZ](../places/eureka-south-dakota.md#news-and-radio), not independently dated here. The exact date of the switch and the audience for individual transmissions remain open. No evidence that Josephine played on air.[^wik][^calls][^radio]
+On **27 October 1916** both men received a message during the Presidential Amateur Radio Relay. The published results have E. R. **Isaac** at 9TZ. The [two lists on p. 685](../topics/eureka-wireless-station.md#licensing-and-the-war) disagree about the error check but agree on reception. H. E. Rawson reported regular exchanges between his Idaho ranch and 9TZ the following winter. Wik quotes the 8 February 1917 *Northwest Blade* on wireless contact while trains were interrupted. The German war news and Good Friday shutdown come through later reporting.[^contest][^idaho][^wik]
 
-**Photograph.** The Eureka pennant, the clock, the receiver on the table, the central chair back and the man in profile on the right match Wik’s p. 95 and the [museum print](../../sources/dakota/img/eureka-views/p30-wireless-room.jpg). Wik identifies Gardner with his back to the camera and Edward at far right, consistent with the mount. One image, not two independent sightings. The writing combines “1914” and 9PI. Neither securely dates the photograph. The two men at left are less secure.[^wik][^photo]
+**By February 1920** 9PI at Eureka regularly worked two North Dakota towns using a Ford coil. E. R. Isaak was the named operator at the southern end of the daylight route from Minnesota via Valley City and Ellendale. He alone appears in the June 1920–22 federal listings, then both men in 1923 and 1924. The [July 1920 advertisement](../topics/eureka-wireless-station.md#when-9pi-replaced-9tz) still has 9TZ, already assigned elsewhere. The date of the new license remains unknown.[^route][^register][^joint-radio][^last][^calls]
+
+Wik describes an hour of recorded music each evening, programs for fairs and closure in **1925**. Harold Demmer’s station in Ellendale worked 9PI by voice in April 1922. Clifford J. Dow on Maui heard 9PI in Morse code in October. Neither report names the man at the microphone or key. No evidence that Josephine played on air. See [who heard 9PI](../topics/eureka-wireless-station.md#who-heard-9pi).[^wik][^voice][^hawaii]
+
+**Photograph.** The Eureka pennant, the clock, the receiver on the table, the central chair back and the man in profile on the right match Wik’s p. 95 and the [museum print](../../sources/dakota/img/eureka-views/p30-wireless-room.jpg). Wik identifies Gardner with his back to the camera and Edward at far right, consistent with the mount. One image, not two independent sightings. The display label identifies C. S. Suddarth and Henry Isaak at left, and places the room upstairs. The 1914 date fits Suddarth’s school term. The use of 9PI for the earlier scene is retrospective.[^wik][^photo][^room]
 
 ## Store, war and Chicago
 
@@ -72,7 +77,7 @@ In January 1920 the census called **Hannah** a clerk in her own store, Edward a 
 
 No service record has been identified for Edward. The wireless shutdown alone supplies no evidence of a military posting. The Legion adjutant **Ed. S.** is a poor match for Ed R. and the charter member **R. H.** is another man. The search of the [South Dakota military guide](https://history.sd.gov/archives/docs/MilitaryRecords_WorldWar1.pdf) reached collection descriptions only, including restricted bonus files. Compare the brothers in McPherson County [WWI registrations](https://www.ancestry.com/search/collections/6482/) (subscription required), 1917, birthdays 13 December 1889 and 13 June 1887. No cards in hand and no basis for an exemption story.[^legion][^birth]
 
-The station history says Edward moved to **Chicago** after the reopening. A gap in his store duties during 1925–30 fits, but cannot date the move. The 1923 call book identifies a station, not necessarily a residence. A niece in Edward’s household in 1940 had lived in Chicago in 1935. That helps target a family search. It does not put the couple there in 1935. The 1940 couple reported the same house in Eureka five years before.[^radio][^town][^calls][^joint]
+The station history says Edward moved to **Chicago** after the reopening. A gap in his store duties during 1925–30 fits, but cannot date the move. The 1923–24 call books locate the station. In 1925 **9PI in Chicago belonged to Abraham M. Hartman**. His address tells us nothing about Edward’s residence.[^last] A niece in Edward’s household in 1940 had lived in Chicago in 1935. That helps target a family search. It does not put the couple there in 1935. The 1940 couple reported the same house in Eureka five years before.[^radio][^town][^calls][^joint]
 
 ## Edward and Hulda
 
@@ -104,7 +109,7 @@ The year alone was initially tentative because GRHS supplied no locality and gav
 | Census images and instructions[^home][^widow][^albert][^joint][^texas][^instructions] | Family and work, names across changes of residence. Resolve the Texas match against the chart and both names. |
 | English and German *Post*[^papers][^schoolnews][^spell][^stage][^two][^koch][^car][^cream][^eddie] | Event notices, criticism and companions, including the possible namesake. Repeated editions and programs are not separate witnesses to a performance. |
 | Deeds and local histories[^return][^town][^civic][^school][^legion][^leave][^booster] | Distinguish management, title, service, civic appointments and later trade name. The many 1937 entries share a publication. |
-| Licensing lists, museum mount and radio history[^license][^calls][^photo][^wik][^radio] | Exact call signs and the photograph. Wik used interviews and the local paper, not a technical log. |
+| Licensing lists, relay reports, museum captions and radio history[^license][^calls][^photo][^room][^wik][^radio][^route][^last] | [Station dossier](../topics/eureka-wireless-station.md). The records separate work as a relay operator from music recalled decades later. |
 | Birth, family and obituary records[^birth][^tree][^years][^others] | Parents, dates and namesakes. Birth filing is delayed. No original death notice. |
 
 ## Search coverage
@@ -143,7 +148,25 @@ Shared searches for all three siblings on 28 December 2026. The Hidalgo County e
 
 [^radio]: [*Eureka 1887–1937*, p. 247](../../sources/dakota/eureka-1887-1937.md#the-eureka-radio-station9pi), “Owners of radio sets,” “The work shop” and “After the war.”
 
-[^license]: [*Electrical Experimenter*, April 1917, p. 910](https://www.worldradiohistory.com/Archive-Electrical-Experimenter/EE-1917-04.pdf#page=48), upper table, Bureau of Navigation licenses for August 1916, Ninth District, both 9TZ entries. Read the image.
+[^license]: [*Electrical Experimenter*, April 1917, p. 910](https://archive.org/download/electricalexperi04gern/electricalexperi04gern.pdf#page=540), upper table, Bureau of Navigation licenses for August 1916, Ninth District, both 9TZ entries. [Individual issue](https://www.worldradiohistory.com/Archive-Electrical-Experimenter/EE-1917-04.pdf#page=48).
+
+[^contest]: “The Presidential Amateur Radio Relay,” *Electrical Experimenter*, January 1917, [p. 648](https://archive.org/download/electricalexperi04gern/electricalexperi04gern.pdf#page=362), first and last paragraphs of column 1 and top of column 2, and [p. 685](https://archive.org/download/electricalexperi04gern/electricalexperi04gern.pdf#page=397), left column under “These stations received” and under 9YA. “Latest List of Additions to American Radio Relay League Stations,” [*QST*, March 1916, p. 60](https://archive.org/download/sim_qst_1916-03_1_4/sim_qst_1916-03_1_4.pdf#page=26), Iowa City, 9YA.
+
+[^idaho]: H. E. Rawson, 7ZR, [“7ZR Has Moved East,” *QST*, August 1917, p. 33](https://archive.org/download/sim_qst_1917-08_2_9/sim_qst_1917-08_2_9.pdf#page=35), upper right, “We worked regularly.”
+
+[^route]: R. H. G. Mathews, “Central Division,” [*QST*, April 1920, p. 33](https://archive.org/download/sim_qst_1920-04_3_9/sim_qst_1920-04_3_9.pdf#page=35), and R. H. Pray, “Dakota Division,” [June 1920, p. 31](https://archive.org/download/sim_qst_1920-06_3_11/sim_qst_1920-06_3_11.pdf#page=33), route ending at 9PI, E. R. Isaak.
+
+[^register]: Bureau of Navigation, *Amateur Radio Stations of the United States*, 30 June 1920, [p. 95](https://leehite.org/callbooks/Amateur_Radio_Stations_of_the_US_June_1920.pdf#page=95), [p. 99](https://leehite.org/callbooks/Amateur_Radio_Stations_of_the_US_June_1920.pdf#page=99) and [p. 109](https://leehite.org/callbooks/Amateur_Radio_Stations_of_the_US_June_1920.pdf#page=109). [Transcription](../../sources/dakota/eureka-wireless-call-books-1920-1925.md#edition-june-30-1920).
+
+[^joint-radio]: *Amateur Radio Stations of the United States*, 9PI, [30 June 1921, p. 192](https://leehite.org/callbooks/Amateur_Radio_Stations_of_the_US_June_1921.pdf#page=190) and [30 June 1922, p. 270](https://leehite.org/callbooks/Amateur_Radio_Stations_of_the_US_June_1922.pdf#page=268). [Transcription](../../sources/dakota/eureka-wireless-call-books-1920-1925.md#edition-june-30-1921).
+
+[^last]: *Amateur Radio Stations of the United States*, 9PI, [30 June 1923, p. 282](https://leehite.org/callbooks/Amateur_Radio_Stations_of_the_US_June_1923.pdf#page=284), [30 June 1924, p. 263](https://leehite.org/callbooks/Amateur_Radio_Stations_of_the_US_June_1924.pdf#page=265) and [30 June 1925, p. 258](https://leehite.org/callbooks/Amateur_Radio_Stations_of_the_US_June_1925.pdf#page=262). [Transcription](../../sources/dakota/eureka-wireless-call-books-1920-1925.md#edition-june-30-1923).
+
+[^voice]: *QST*, [June 1922, p. 60](https://archive.org/download/sim_qst_1922-06_5_11/sim_qst_1922-06_5_11.pdf#page=62), April heading and instruction 2, [p. 65](https://archive.org/download/sim_qst_1922-06_5_11/sim_qst_1922-06_5_11.pdf#page=67), lower right, [July 1922, p. 59](https://archive.org/download/sim_qst_1922-07_5_12/sim_qst_1922-07_5_12.pdf#page=61), May heading, and [p. 63](https://archive.org/download/sim_qst_1922-07_5_12/sim_qst_1922-07_5_12.pdf#page=65), top left. Both lists under 9AHC, Ellendale, “Fones.” The June issue puts 9PI in parentheses, indicating contact. [June 1922 federal directory, p. 238](https://leehite.org/callbooks/Amateur_Radio_Stations_of_the_US_June_1922.pdf#page=236), Harold Demmer, Ellendale.
+
+[^hawaii]: [“A Few Minutes at 6ZAC,” *QST*, December 1922, p. 89](https://archive.org/download/sim_qst_1922-12_6_5/sim_qst_1922-12_6_5.pdf#page=91), 28 and 29 October, and [p. 87](https://archive.org/download/sim_qst_1922-12_6_5/sim_qst_1922-12_6_5.pdf#page=89), Wailuku, Maui. [Log transcription](../../sources/dakota/qst-1922-12-maui-log.md).
+
+[^room]: Eureka Pioneer Museum, [no. 95](../../sources/dakota/img/eureka-views/p30-wireless-room.jpg), [typed display label](https://www.facebook.com/groups/1666202603460170/posts/26788015704185513/) (sign-in may be required) and [school principal’s term](../../sources/dakota/eureka-1887-1937.md#history-of-eureka-public-schools), p. 185. See [the wireless room](../topics/eureka-wireless-station.md#the-wireless-room) for the identification and limits.
 
 [^calls]: [*Citizens Radio Call Book*, November 1923, p. 116](https://leehite.org/callbooks/Call-Book-1923-Nov.pdf#page=80), 9PI between 9PH and 9PJ. Check the page image, not the OCR alignment.
 
