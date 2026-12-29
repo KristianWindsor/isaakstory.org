@@ -90,9 +90,8 @@ function bank(h) {
   const { g, m, t } = h, brick = t.hand.color, stone = rgb(0xb3a591), sand = rgb(0xc5ad95), cover = rgb(0xd5cbbb);
   const x = 334.4, z = 49.4, back = 250, south = 75.1, a = x - BANK.recess, b = z + BANK.recess, ceiling = 11.6;
   const east = h.side('e', x, z, south), north = h.side('n', z, back, x);
-  // Street photographs show one straight wall on G Avenue under a level parapet. The laser survey, with a point
-  // every few feet, turned the corner early and followed the roof, which falls toward the back.
-  h.body({ ...t.main.p, poly: [[back, z], [x, z], [x, south], [back, south]] }, { from: ceiling, wall: S.brick, color: brick, over: 0, roof: S.membrane, cover: rgb(0x6e7d7f), trim: stone });
+  // Street photographs show a level parapet. The laser survey followed the roof, which falls toward the back.
+  h.body(t.main.p, { from: ceiling, wall: S.brick, color: brick, over: 0, roof: S.membrane, cover: rgb(0x6e7d7f), trim: stone });
   for (const [x0, z0, x1, z1] of [[back, z - .04, x + .04, z + .9], [x - .9, z - .04, x + .04, south], [back, south - .9, x + .04, south + .04]]) {
     h.box(x0, z0, x1, z1, 25.8, BANK.top, brick, { layer: S.brick });
     h.box(x0 - .06, z0 - .06, x1 + .06, z1 + .06, BANK.top, BANK.top + .2, stone, { layer: S.concrete });

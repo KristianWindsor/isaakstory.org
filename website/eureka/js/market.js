@@ -94,7 +94,7 @@ function cornerBank(t, b) {
     t.signs?.board(m, north, 6.35, 21.25, up(11.55), up(13.25), .37, 'GERMAN BANK', null, 'dark');
   }
   if (/barber/.test(b.use)) {
-    const [px, pz] = north.plan(31 * across, 9.4), g = t.ground(px, pz);
+    const [px, pz] = north.plan(21 * across, 9.4), g = t.ground(px, pz);
     for (let i = 0; i < 15; i++) m.cylinder(px, pz, g + .5 * i - .3, g + .5 * i + .2, .27, .27, 8, L.paint, [rgb(0xf3efe4), rgb(0xa8352b), rgb(0xf3efe4), rgb(0x33477a)][i % 4], { cap: false });
     m.cylinder(px, pz, g + 7.2, g + 7.8, .4, .2, 8, L.paint, rgb(0xf3efe4));
   }

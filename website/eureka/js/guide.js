@@ -341,8 +341,9 @@ export class Guide {
         const [east, south] = b.moved, across = Math.abs(east) > Math.abs(south);
         d.append(note(`Shown about ${Math.round(Math.hypot(east, south))} feet ${across ? (east > 0 ? 'east' : 'west') : (south > 0 ? 'south' : 'north')} of where this survey draws it, to line up with the other surveys.`));
       }
-      if (b.parts.some(part => part.traced)) d.append(note(this.townData.looks[b.id]?.stands?.align1921 && year === 1921
-        ? 'The 3D model aligns the walls with the house on this lot today. The map and dimensions keep the survey’s own outline.'
+      if (b.parts.some(part => part.traced)) d.append(note(measured
+        ? 'The 3D model corrects the walls from street photographs. The map keeps the outline measured from the air.'
+        : this.townData.looks[b.id]?.stands?.align1921 && year === 1921 ? 'The 3D model aligns the walls with the house on this lot today. The map and dimensions keep the survey’s own outline.'
         : 'Drawn in 3D with the outline of another survey, which is within about 4 feet of this one.'));
       if (b.parts.some(part => part.height_from)) {
         const dates = [...new Set(b.parts.filter(part => part.height_from).map(part => part.height_from[0]))].filter(y => y < 2000);
