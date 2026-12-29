@@ -9,6 +9,8 @@ aliases:
   - Frau Gottlieb Isaak
   - Louise Isaak née Schultz
 related_ids:
+  - simon-schulz-1846
+  - wilhelm-schulz-1834
   - schulz-family
   - gottlieb-isaak-1834
   - kulm-bessarabia
@@ -33,7 +35,7 @@ places:
 
 # Louise (Schulz) Isaak (1838–1905)
 
-Last researched 2026-12-28.
+Last researched 2026-12-29. See [Simon](simon-schulz-1846.md) and [Wilhelm](wilhelm-schulz-1834.md) for the later Dakota households.
 
 Louise left no letter, no memoir and no quoted sentence. What survives is a trail of parish entries, lists and newspaper lines, most of which name her through a father, a husband or a child. Followed by way of **her own family** instead, they say a good deal. She was the daughter born at Kulm on 25 February 1838 to **Johann Schulz and Christina Winter**, one of at least eleven children.[^birth][^siblings] Between Christmas 1854 and January 1859 she lost a younger sister, very probably an older sister and a brother, and her own second child.[^rosina][^justine][^christoph][^simon] In Bessarabia at least two sisters lived on the next estate.[^souls] In 1878 she crossed the Atlantic with both parents, a brother and very probably three sisters on the same ship.[^mosel]
 
@@ -194,7 +196,7 @@ In June 1880 the census found the Isaaks in dwelling 22 in what is now Milltown 
 
 Louise, 42, had a month-old son, Emanuel.
 
-The federal land records put the family side by side. Gottlieb and David held land in section 33 of T99N R59W, Wilhelm Schulz and the *heirs* of a Johan or Johana Schulz in section 32, and Simon Schulz in 21 and 32.[^land] The heirs’ patent of 3 August 1888 sits next to Wilhelm’s, which fits the old father, who would have died before it was issued. The clerk’s spelling leaves the given name uncertain.
+The federal land records put the family side by side. Gottlieb and David held land in section 33 of T99N R59W, Wilhelm Schulz and the *heirs* of a Johan or Johana Schulz in section 32, and tracts in the name of Simon Schulz in 21 and 32.[^land] Either [Louise’s brother or her nephew](../topics/schulz-family.md#two-simons) could have bought the strip in 32. The heirs’ patent of 3 August 1888 sits next to Wilhelm’s, which fits the old father, who would have died before it was issued. The clerk’s spelling leaves the given name uncertain.
 
 The [Gross and Tiede families](../topics/schulz-family.md#where-they-settled) were in T98 R58 in 1880. Martin Tiede and his parents reappear in German precinct in 1900.[^tiedes]
 

@@ -34,7 +34,7 @@ related_ids:
 
 # Sophiental, Akkerman district, Bessarabia
 
-Last researched 2026-12-27.
+Last researched 2026-12-28 for the Schulz households.
 
 **There was a settlement at the wells before the Isaaks came.** The imperial list compiled from 1859 returns calls it Karpenko, gives it a second name very close to Sophiental and counts 18 yards and 72 people. Its alphabetical index explicitly sends the reader from *Софіенталь* to that same entry. The official comparison of 1870 and 1875 puts the village 18 versts from Akkerman, with 36 houses in the first year and 42 in the second.[^early][^returns]
 

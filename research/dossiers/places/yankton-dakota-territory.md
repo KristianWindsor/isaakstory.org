@@ -19,7 +19,7 @@ related_ids:
 
 # Yankton and the Black Sea German migrations, 1872–1879
 
-Last researched 2026-12-27. Online material checked on that date.
+Last researched 2026-12-28 for the Schulz census comparison. Earlier online checks on 27 December.
 
 Yankton offered rail access, a land office, supplies and contacts with settlers beyond the tracks. For Gottlieb the decisive contact was his brother. The route had developed over several years. The **Johannestal** story below belongs to an earlier group from the Kherson region. The earliest **Sofiental** party identified so far is Daniel and Dorothea Schulz's, in 1874.[^sweet00][^reunion][^scouts][^train][^bis][^schulz]
 
