@@ -21,13 +21,13 @@ David Isaak (1860–1917) was a storekeeper in [Eureka, South Dakota](eureka-sou
 
 David was born on April 17, 1860, in [Kulm](kulm-bessarabia.md), to [Gottlieb Isaak](gottlieb-isaak-1834.md) and [Louise Schulz](louise-schulz-isaak-1838.md).[^birth] The next year or so the family moved to [Sofiental](sofiental-bessarabia.md), a village of tenant farmers, and David grew up on rented land. He was thirteen when the harvest failed completely and his father had to [answer to a court](sofiental-rent-dispute-1873.md) for the village’s rent.
 
-The family reached New York aboard the [*Mosel*](mosel.md#isaak-passengers) on April 13, 1878, four days before David’s eighteenth birthday.[^mosel] They settled near what became Parkston, South Dakota. The children hired themselves out, and their wages helped pay the debts their father had left in Russia.[^memoir]
+The family reached New York aboard the [*Mosel*](mosel.md#isaak-passengers) on April 13, 1878, four days before David’s eighteenth birthday.[^mosel] His maternal grandparents, [Johann Schulz and Christina Winter](schulz-family.md), crossed with them.[^funeral][^mosel] They settled near what became Parkston, South Dakota. The children hired themselves out, and their wages helped pay the debts their father had left in Russia.[^memoir]
 
-David filed his first papers for citizenship a month after he turned 21.[^papers] On August 30, 1883, he married Hanna Hetzler in Scotland, South Dakota.[^hanna] Her father, Henry Hetzler, was a traveling preacher who had fought in the Civil War. The family told how a New Testament in his shirt pocket had stopped a bullet.[^allegra] David claimed a homestead of 160 acres beside his father’s and received the patent in 1888.[^patent]
+David filed his first papers for citizenship a month after he turned 21.[^papers] On August 30, 1883, he married Hanna Hetzler in Scotland, South Dakota.[^hanna] Her father, Henry Hetzler, was a traveling preacher who had fought in the Civil War. The family told how a New Testament in his shirt pocket had stopped a bullet.[^allegra] David claimed a homestead of 160 acres beside his father’s and received the patent in 1888.[^patent] His uncle [Wilhelm Schulz](wilhelm-schulz-1834.md) farmed along [David’s western boundary](schulz-family.md#the-farms-in-dakota).[^schulz-land]
 
 ## Going north
 
-By then he had left. About 1886 David and Hanna set out for the north with their baby, Josephine. They crossed the empty prairie where Eureka would soon stand and spent the winter and spring with Hanna’s parents, five miles beyond it. Albert was born in June 1887.[^births] That summer they went on to a farm near Stanton, in what is now Mercer County, North Dakota.[^sketch]
+David had left the farm by the time he received the patent. About 1886 he and Hanna set out for the north with their baby, Josephine. They crossed the empty prairie where Eureka would soon stand and spent the winter and spring with Hanna’s parents, five miles beyond it. Albert was born in June 1887.[^births] That summer they went on to a farm near Stanton, in what is now Mercer County, North Dakota.[^sketch]
 
 David’s health was already poor. He complained that farm work was too hard for him, and he longed for a different occupation.[^herold] In the fall of 1889 he decided to try the new town he had seen as open ground.[^sketch]
 
@@ -67,7 +67,7 @@ David and Hanna had five children.[^sketch]
 |---|---|
 | [Josephine](josephine-isaak-1885.md) | Born March 30, 1885.[^josephine] A music teacher,[^census-1910] honored in 1948 for 45 years as Zion’s organist[^organist] |
 | [Albert](albert-isaak-1887.md) | Born June 13, 1887.[^births] Ran the store with his wife, [Eva](eva-roesch-isaak-1900.md), after the First World War. The father of Allegra McBirney |
-| [Edward](edward-isaak-1889.md) | Born December 13, 1889.[^births] Kept the store going after his father’s death and built [a radio station](mewing-isaak-hardware.md#the-radio-workshop) there |
+| [Edward](edward-isaak-1889.md) | Born December 13, 1889.[^births] Kept the store going after his father’s death and built [a radio station](eureka-wireless-station.md) there |
 | [Richard](/family-tree/#person/richard) | November 15, 1892 – January 12, 1893[^zion-index] |
 | [Anna](/family-tree/#person/anna) | January 19, 1897 – July 20, 1900[^zion-index] |
 
@@ -80,7 +80,7 @@ He was survived by Hanna, three of their children and his father, who was 83. Al
 ## References
 
 [^birth]: Index of [Bessarabian births, 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt), Odessa Digital Library, “Isaak, David,” Culm, April 17, 1860. · [Parish records](../../research/sources/bessarabia/kulm-parish-records-1824-1885.md)
-[^mosel]: Passenger list of the *Mosel*, New York, April 13, 1878, [no. 238](https://archive.org/details/passengerlistsof0412unit/page/n199/mode/1up). · [Transcription](../../research/sources/dakota/mosel-1878-04-13-passenger-manifest.md)
+[^mosel]: Passenger list of the *Mosel*, New York, April 13, 1878, [nos. 219–220 and 238](https://archive.org/details/passengerlistsof0412unit/page/n199/mode/1up). · [Transcription](../../research/sources/dakota/mosel-1878-04-13-passenger-manifest.md)
 [^memoir]: [Autobiography of Gottlieb Isaak](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 1914, translated by Otto Wenzel. · [Archived copy](../../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)
 [^papers]: Index of [Hutchinson County first papers](https://sdgenweb.atwebpages.com/Hutchinson/misc_Hutchinson%20County%20South%20Dakota%20Naturalization%20First%20Papers%201876-1941.pdf#page=32), May 25, 1881. · [Transcription](../../research/sources/dakota/hutchinson-county-naturalization-first-papers-1876-1941.md)
 [^hanna]: [“Eureka Woman Dies,”](https://www.newspapers.com/article/the-sioux-city-journal-obituary-for-hann/115555953/) *Sioux City Journal*, February 13, 1944, p. 23. · [Transcription](../../research/sources/dakota/hanna-hetzler-isaak-1861-1944-obituary.md)
@@ -107,3 +107,4 @@ He was survived by Hanna, three of their children and his father, who was 83. Al
 [^notice]: *Emmons County Record* (Linton, North Dakota), [January 3, 1918](https://www.loc.gov/resource/sn87096040/1918-01-03/ed-1/?sp=2), p. 2.
 [^grave]: [David Isaak](https://www.findagrave.com/memorial/75650440/david-isaak) on Find a Grave and the [index of Eureka Lutheran deaths](https://odessa3.org/collections/churches/link/eurekad.txt), no. 376.
 [^zion-index]: Index of Eureka Lutheran [births](https://odessa3.org/collections/churches/link/eurekab.txt), nos. 359 and 705, and [deaths](https://odessa3.org/collections/churches/link/eurekad.txt), nos. 55 and 169.
+[^schulz-land]: Yankton land office, [Wilhelm Schulz, 3990](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D3697218151823612354), [Schulz heirs, 3983](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D13422142275090057038) and [David Isaak, 4231](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D4989614267130798539), August 1888. · [Patent register](../../research/sources/dakota/federal-land-patents-isaak-schulz-1880-1913.md) · [Research notes](../../research/dossiers/topics/isaak-homesteads-milltown-township.md#relatives-nearby)

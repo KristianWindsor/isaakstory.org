@@ -19,12 +19,12 @@ export function familyCard(p,{mode,onChoose,onMode,onPoint}) {
     card.setAttribute('aria-label','Immediate family');
     const {grandparents,parents,siblings,partners,children,grandchildren}=household(p);
 
-    // A spouse has no ancestors here, only the line and branch married into.
-    const [host]=p.parents.length || p.grandparents.length ? [] : p.partners;
+    const host=p.partners.find(q=>q.id===p.partner);
     const of=host && host.name.replace(/^Dr\. /,'').split(' ')[0]+'’s ';
     const modes=[['family','Family'],
-        (parents.length || grandparents.length || host) && ['line',host ? of+'line' : 'Ancestors'],
-        (host || parents.length || grandparents.length) && (children.length || grandchildren.length) && ['branch',host ? of+'branch' : 'Descendants']].filter(Boolean);
+        (parents.length || grandparents.length || host || p.via) &&
+            ['line',host && !host.byMarriage ? of+'line' : p.byMarriage ? 'Isaak connection' : 'Ancestors'],
+        (host || parents.length || grandparents.length || p.via) && (children.length || grandchildren.length) && ['branch',host ? of+'branch' : 'Descendants']].filter(Boolean);
     const views=el('div','','views');
     views.setAttribute('role','group');
     views.setAttribute('aria-label','Show in the tree');
@@ -74,7 +74,7 @@ export function familyCard(p,{mode,onChoose,onMode,onPoint}) {
     // Say where the record is silent. It doesn't make anyone a half sibling.
     const missing='The other parent isn’t recorded here.';
     group('grandparent','Grandparents',grandparents,{note:grandparents.length && 'The parent between isn’t shown.'});
-    group('parent',parents.length===1 ? 'Parent' : 'Parents',parents,{note:host ? 'Parents and siblings aren’t on this tree.' :
+    group('parent',parents.length===1 ? 'Parent' : 'Parents',parents,{note:host && !parents.length && !grandparents.length ? 'Parents and siblings aren’t on this tree.' :
         parents.length===1 ? missing : ''});
     // The selected person keeps a place among the siblings, so the row stays
     // the same while a reader moves along it.

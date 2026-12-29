@@ -53,7 +53,7 @@
         "borders": "kulm",
         "article": "kulm-bessarabia",
         "image": "kulm-map-1855",
-        "text": "A German colony founded in the spring of 1815. Karl Isaak held farm no. 93 of 108, and Gottlieb and David were born here.",
+        "text": "A German colony founded in the spring of 1815. Karl Isaak held farm 93 of 108 beside the Leischners at 92. Gottlieb and David were born here. Louise Schulz’s family had house 31.",
         "located": "The village, now Pidhirne. Checked against the 1855 map, on which it lies between Leipzig and Tarutino."
       },
       "geometry": {"type": "Point", "coordinates": [29.0464, 46.25]}
@@ -68,7 +68,7 @@
         "borders": "sofiental",
         "article": "sofiental-bessarabia",
         "image": "sofia-demidova-1859",
-        "text": "A village of German tenants on a private estate near the Black Sea. Gottlieb and Louise rented land here from about 1861 until 1878.",
+        "text": "A village of German tenants on a private estate near the Black Sea. Gottlieb and Louise rented land here from about 1861 until 1878. Her brother Simon Schulz lived here before he sailed in 1877.",
         "located": "The village, now Sofiivka. An official list of 1870–75 puts it 18 versts by road from Akkerman."
       },
       "geometry": {"type": "Point", "coordinates": [30.2894, 46.0492]}
@@ -177,7 +177,7 @@
         "region": "The Dakotas",
         "article": "gottlieb-isaak-1834",
         "image": "gottlieb-patent-1888",
-        "text": "Gottlieb and David claimed neighboring homesteads of 160 acres each. After four years the family had a house and a barn and was out of debt.",
+        "text": "Gottlieb and David claimed neighboring homesteads of 160 acres each. David’s land bordered his uncle Wilhelm Schulz’s to the west. The Radkes farmed to the north.",
         "located": "The north half of section 33, T99N R59W, from the two land patents"
       },
       "geometry": {"type": "Point", "coordinates": [-97.8269, 43.3528]}

@@ -34,11 +34,17 @@ export function familyTree(data) {
         for (const id of row.grandparents || []) link(byId.get(id), person, 'gap', row.link);
         if (row.partner) link(byId.get(row.partner), person, 'partner', row.link);
     }
+    // A second family can join the chart through a married child. Its
+    // oldest parent is one level below that child, with no invented ancestor.
+    const joins=people.filter(p=>p.id!==data.line[0] && !p.partner && !p.parents.length && !p.grandparents.length);
+    for (const p of joins) p.via=p.children.find(c=>c.partner && c.parents[0]===p);
     function generation(p) {
         if (!p.generation) {
             p.generation = p.partner ? generation(byId.get(p.partner))
                 : p.grandparents.length ? generation(p.grandparents[0]) + 2
-                : p.parents.length ? generation(p.parents[0]) + 1 : 1;
+                : p.parents.length ? generation(p.parents[0]) + 1
+                : p.via ? generation(p.via)-1 : 1;
+            p.byMarriage=!!(p.via || p.partner || p.parents[0]?.byMarriage);
         }
         return p.generation;
     }
@@ -52,7 +58,7 @@ export function familyTree(data) {
     const line = data.line.map(id => byId.get(id));
     const root = line[0];
     const generations = Math.max(...people.map(p=>p.generation));
-    return {people, edges, byId, line, root, generations, sources: data.sources};
+    return {people, edges, byId, line, root, joins:joins.filter(p=>p.via), generations, sources: data.sources};
 }
 
 const birth=p=>Number(p.born?.match(/\d{4}/)?.[0]) || Infinity;
@@ -83,12 +89,12 @@ export function household(p) {
     };
 }
 
-// Follow the chart branch up to the common root. Enter a spouse’s
-// branch through the marriage and preserve any skipped parent as a gap.
+// Follow the physical route from the trunk. A marriage can lead to
+// the spouse’s own parents. This path describes layout, not descent.
 export function rootPath(tree,p) {
     const steps=[];
     while (p!==tree.root) {
-        const origin = p.parents[0] || p.grandparents[0] || tree.byId.get(p.partner);
+        const origin = tree.byId.get(p.partner) || p.parents[0] || p.grandparents[0] || p.via;
         const step = origin.edges.find(s=>s.person===p);
         steps.unshift(step);
         p=origin;

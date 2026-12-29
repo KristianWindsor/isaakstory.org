@@ -2,11 +2,15 @@ import {turn} from './layout.js';
 import {halo} from './sky.js';
 
 // The path from the root uses one physical branch per fork, including the
-// portions shared by several siblings. A marriage is a separate final step.
+// portions shared by several siblings. Walk back down a spouse’s
+// branch when the next stop is their parent.
 export function routePoints(tree,steps) {
-    return steps.flatMap(({edge})=>tree.branches
-        .filter(b=>b.partner ? b.edges[0]===edge : b.edges.includes(edge))
-        .flatMap(b=>b.points));
+    return steps.flatMap(({edge,person})=>{
+        const points=tree.branches
+            .filter(b=>b.partner ? b.edges[0]===edge : b.edges.includes(edge))
+            .flatMap(b=>b.points);
+        return person===edge.a ? points.reverse() : points;
+    });
 }
 
 // Keep the pulse on its own transparent layer. The renderer and the label

@@ -305,7 +305,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
     const importance = {self:130,sibling:112,parent:118,partner:115,child:92,grandparent:92,grandchild:80};
     const prominence = {self:3,sibling:2,parent:2,partner:2,child:1,grandparent:1,grandchild:1};
     const standing = p => kin ? prominence[kin.role(p)] || 0 : p===selected || active.has(p) ? 2 : focus.has(p) ? 1 : 0;
-    const landmark = p => !kin && (p.direct || (p.generation===2 && !p.partner));
+    const landmark = p => !kin && (p.direct || (p.generation===2 && !p.byMarriage));
     const names = nameplates({standing,landmark,admits,text,clear:p=>unblocked(p)});
 
     // Smaller families are named as the view moves in. A name already up
@@ -317,7 +317,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         if (route || kin) return false;
         if (scope) return true;
         const early=p===tree.root || tree.sectors[p.branch].person.mass<=4;
-        const threshold = early || (p.generation<=2 && !p.partner) || p.direct || p.mass>=9 || p.generation===tree.generations ? 0.44 :
+        const threshold = early || (p.generation<=2 && !p.byMarriage) || p.direct || p.mass>=9 || p.generation===tree.generations ? 0.44 :
             p.generation===lastGeneration && lastGeneration<tree.generations ? 0.65 :
             p.partner ? 1.52 : p.mass>1 ? 1.26 : 2.15;
         return detail>=threshold;
@@ -366,7 +366,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         const w = Math.ceil(Math.max(ctx.measureText(name).width,subtitle.length*6.35))+14;
         const h = size+(subtitle ? 24 : 10);
         const roomy = near || !compact || (scope && scope.members.size<=9) || p.mass>8 || p.generation===2;
-        return {name,subtitle,size,w,h,roomy,through:p.direct || active.has(p),crown:lastGeneration===2 && p.generation===2 && !p.partner};
+        return {name,subtitle,size,w,h,roomy,through:p.direct || active.has(p),crown:lastGeneration===2 && p.generation===2 && !p.byMarriage};
     }
 
     function plate({p,l,t,w,h,spot,text,alpha,up}) {
@@ -494,7 +494,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
             const household = selected && (selected.children.includes(p) || selected.partners.includes(p));
             s.rank = compared ? 100+(route.numbers.has(p) ? 25 : 0)+(route.detail?.has(p) ? 40 : 0) :
                 role ? importance[role]+s.depth/160 : p===selected ? 120 : active.has(p) ? (p===tree.root ? 110 : 100) : household ? 90 : focus.has(p) ? 80 :
-                (p===tree.root ? 21 : p.generation===2 && !p.partner ? 11 : p.direct ? 9 : 0)
+                (p===tree.root ? 21 : p.generation===2 && !p.byMarriage ? 11 : p.direct ? 9 : 0)
                 + Math.log(p.mass+1)*2 + zone.label*5 + s.depth/160 - Math.hypot(s.x-cx,s.y-cy)/200;
         }
         tiers(lens,view);

@@ -9,6 +9,7 @@ aliases:
   - Sandusky party
   - Odessa settlement
 related_ids:
+  - schulz-family
   - bessarabia-to-dakota-1874
   - johann-isaak-1842
   - gottlieb-isaak-1834
@@ -18,9 +19,9 @@ related_ids:
 
 # Yankton and the Black Sea German migrations, 1872–1879
 
-Last researched 2026-12-27. Online material checked on that date.
+Last researched 2026-12-28 for the Schulz census comparison. Earlier online checks on 27 December.
 
-Yankton offered rail access, a land office, supplies and contacts with settlers beyond the tracks. For Gottlieb the decisive contact was his brother. The route had developed over several years. The **Johannestal** story below belongs to an earlier group from the Kherson region. The earliest **Sofiental** party identified so far is Daniel and Dorothea Schulz's, probably in 1874.[^reunion][^scouts][^train][^bis][^schulz]
+Yankton offered rail access, a land office, supplies and contacts with settlers beyond the tracks. For Gottlieb the decisive contact was his brother. The route had developed over several years. The **Johannestal** story below belongs to an earlier group from the Kherson region. The earliest **Sofiental** party identified so far is Daniel and Dorothea Schulz's, in 1874.[^sweet00][^reunion][^scouts][^train][^bis][^schulz]
 
 **Resume here.** Seek a list of people or a ticket agent’s report for the evening train of 17 April 1878. Compare the advance announcement with the 18 April report. For 1876 start with the issues around [11 May](#news-before-the-train), for 1873 with the two dates below. Neither the size of a party nor a surname on its own is a passenger identification.[^news][^rush][^may]
 
@@ -66,7 +67,7 @@ The western schedules printed on 17 April offer a daytime change at Sioux City, 
 |---|---|
 | Family account, Solomon and local press[^reunion][^solomon][^news][^rush][^may][^cattle] | Witness to reception, later figures and contemporary but anonymous notices. The paper scans and their machine text are the same evidence. |
 | Mutschelknaus and Bischoff[^bette][^voyage][^scouts][^claim][^bis] | Two translated retrospective accounts, one a participant. No assumption of independence for information repeated in the community. |
-| Census, parish, biographies and filings[^schulz][^dates][^local][^papers] | Strong for interlocking households, much weaker for itinerary. Earlier year rests on the sketch. |
+| Census, parish, biographies and filings[^schulz][^dates][^local][^papers] | Strong for interlocking households, much weaker for itinerary. The [1900 return](../topics/schulz-family.md#daniel-and-dorothea-in-1874) gives 1874 for five members of Daniel’s family.[^sweet00] |
 | Timetables, territorial law and Tiede memoir[^train][^house][^tiede] | Connections, proposed accommodation and a parallel reception. None names an Isaak traveler. |
 
 For the 1876 run I searched Library of Congress page OCR for Russian, immigrant, emigrant, Mennonite, Bessarabia, Isaak, Schulz and Hutchinson on pp. 3–4, 3–7, 9, 11–14 and 16 May, with poor recognition. See [12 May p. 4](#news-before-the-train). The 10 May issue did not resolve. Try the State Historical Society of North Dakota [reel 06815+](https://www.history.nd.gov/archives/mnsdpapers/yankton_sd.html), beginning 2 May, for missed columns. The 1878 frames are from a different reel. For named buyers try ledgers of the firms in the 18 April business directory. For the earliest correspondence look for the Johannestal report read from the pulpit. Compare both translations with the *Dakota Freie Presse*, 8 July 1909 for Bischoff and 11 and 18 November 1924 for Mutschelknaus.[^bette] The [search for an Isaak letter](../people/johann-isaak-1842.md#receiving-gottlieb) remains open.[^bis][^news]
@@ -92,3 +93,5 @@ For the 1876 run I searched Library of Congress page OCR for Russian, immigrant,
 [^cattle]: [19 April, p. 4](https://www.loc.gov/resource/sn84022144/1878-04-19/ed-1/?sp=4), “Local Laconics”, frame 0878. [Item](../../sources/dakota/newspapers/daily-press-and-dakotaian-1878-04-19-cattle.md).
 [^train]: [17 April 1878, p. 3](https://www.loc.gov/resource/sn84022144/1878-04-17/ed-1/?sp=3), col. 1, Illinois Central and Dakota Southern advertisements, frame 0869. Compare [15 April](https://tile.loc.gov/storage-services/service/ndnp/sdhi/batch_sdhi_bearcat_ver02/data/sn84022144/00415665441/1878041501/0861.jp2) and [16 April](https://tile.loc.gov/storage-services/service/ndnp/sdhi/batch_sdhi_bearcat_ver02/data/sn84022144/00415665441/1878041601/0865.jp2). [Extracts](../../sources/dakota/newspapers/daily-press-and-dakotaian-1878-04-17-railroads.md).
 [^tiede]: Joseph W. Tiede, [*The Tiede Family History*](https://www.brpedersen.com/genealogy/documents/Tiede%20Family%20History%20v1.1.pdf#page=5), 30 March 1966, p. 5, paragraphs on Hamburg and “At Yankton”.
+
+[^sweet00]: [1900 census, T623/1550, ED 184, sheet 8A](https://archive.org/download/12thcensusofpopu1550unit/12thcensusofpopu1550unit.pdf#page=612), lines 30–36. [Extract](../../sources/dakota/schulz-gross-tiede-1900-census.md).
