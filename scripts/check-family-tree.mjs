@@ -104,10 +104,11 @@ for (const parent of alice.parents) {
 }
 assert.equal(kinship(route('alice1921','c211')),'Shared parent');
 assert.equal(searchFamily(tree.people,'Alice Lamson')[0],alice);
-assert.equal(years(get('c609')),'b. 1929');
+assert.equal(years(get('c609')),'1929–2017');
+assert.equal(years(get('c641')),'b. 1926');
 assert.ok(!get('c430'),'The revised birth year puts this entry beyond the publication cutoff');
 assert.equal(get('c743').born,'December 24, 1928');
-for (const [id,year,source] of [['c714',2003,'isaakIndex'],['c799',1975,'richterIndex']]) {
+for (const [id,year,source] of [['c613',1996,'grhs37'],['c714',2003,'reubenObit'],['c799',1975,'richterIndex']]) {
     assert.ok(get(id).died.endsWith(String(year)));
     assert.ok(get(id).sources.includes(source));
 }
@@ -131,7 +132,7 @@ assert.equal(searchFamily(tree.people,'salmon isaak').length,2);
 // Keep chart readings and documented variants searchable on the same profile.
 for (const [id,name,variant] of [
     ['c175','Elizabeth Pfeifer'], ['c175s','Phil Pfeifer'], ['c176s','Minnie Albrecht'],
-    ['c276s','Louisa Pittschler','Louise W. Pitzschler'], ['c342s','… Nesler'],
+    ['c276s','Louisa Pittschler','Louise W. Pitzschler'], ['c342s','Emma Nesper','Nesler'],
     ['c384','Jacob (Jakie) Isaak','Jakie'], ['c484','Reinhold Isaak','Reinhold L. Isaak'],
     ['c683s','Martha Wiedrich','Martha Wiedrick'], ['c741s','Emma Machau','Emma Mauchau'],
     ['c831s','Lea Wegerle','Lea Wergala'], ['c631s','Reinhold Guenthner','Reinhold Guenther'],
