@@ -13,6 +13,10 @@ facts:
 
 Edith Allegra Isaak McBirney (1927–2020) was an American writer, illustrator and missionary. She wrote more than fifty books for children and adults and presented the radio program [*A Time for Sharing*](a-time-for-sharing.md). In the 1960s she and her husband, [Jack McBirney](jack-mcbirney-1928.md), helped establish [Faith Bible Chapel](faith-bible-chapel-st-johns.md) in St. John’s, Newfoundland.[^home][^voice][^assembly]
 
+![Color portrait of Allegra wearing a flower in her hair and looking back over one shoulder](../img/photos/allegra-isaak-portrait.jpg)
+
+*Allegra Isaak. Portrait signed “Austin.” McBirney family collection.*
+
 ## Above the store in Eureka
 
 Allegra was born in South Dakota on July 2, 1927, the younger daughter of [Albert Isaak](/family-tree/#person/c210) and [Eva Roesch](eva-roesch-isaak-1900.md). Her sister Alice was six years older. The girls grew up in [Eureka](eureka-south-dakota.md), in the [apartment above the hardware store](mewing-isaak-hardware.md#the-home-upstairs) their grandfather [David Isaak](david-isaak-1860.md) had helped found.[^va][^eureka][^store][^shop]
@@ -22,6 +26,10 @@ Allegra was born in South Dakota on July 2, 1927, the younger daughter of [Alber
 *The store in the 1890s, a generation before Allegra lived upstairs. Eureka Pioneer Museum, no. 70.*
 
 While Eva worked downstairs, a German immigrant woman looked after Allegra upstairs. Allegra helped her learn English and remembered how often they laughed over the pronunciation of words. In return, the woman taught her to sew at five. She also taught Allegra to pray. When the woman left to marry a widower two years later, Allegra grieved for someone she knew was still alive. She remembered her quiet father crying with her the day her canary died.[^store][^letters]
+
+![A little girl with a bow in her hair and a single button at the neck of her dress](../img/photos/allegra-isaak-child.jpg)
+
+*Allegra Isaak as a child. McBirney family collection.*
 
 After church on Sundays the Isaaks often went to the [Roesch farm](roesch-family.md#sundays-on-the-farm) north of Roscoe, where Eva’s parents, [Friedrich Roesch](friedrich-roesch-1867.md) and [Rosina Trefz](rosina-trefz-roesch-1869.md), lived. Allegra and her cousins were forbidden to sew or use scissors on Sundays. In her memoir she described how they dressed their dolls anyway. They wrapped scraps of cloth around them and tied the dresses with string.[^sundays][^farm]
 
@@ -35,13 +43,25 @@ Friedrich died in November 1930, when Allegra was three. She remembered that he 
 
 In 1935, the year Allegra turned eight, the Isaaks moved to Cedar Falls, Iowa. Her parents ran [Apparel Art](apparel-art.md), a women’s clothing shop on Main Street. As a teenager she waited on customers, designed the window displays and dressed the mannequins.[^shop][^iowa][^store]
 
+![Allegra smiles, one hand at the dog’s collar and the other under its jaw](../img/photos/allegra-isaak-with-dog.jpg)
+
+*Allegra Isaak in a striped skirt, kneeling beside a dog. McBirney family collection.*
+
 Allegra wrote music and became a church organist at fifteen. “I wanted my music to be noticed,” she recalled. One piece she played could leave the congregation silent. Years later, convinced she was playing it for her own glory, she threw the music into the fire.[^store][^organ]
 
 As a girl she wrote stories in the attic, using pencil stubs and the backs of old school papers. The student directory of Iowa State Teachers College in Cedar Falls listed her as Edith Isaak in 1945 and Edith Allegra Isaak in 1946. That spring she made the honor roll.[^letters][^oldgold][^college]
 
 Allegra chose Stanford University for the chance to study writing. By October 1946 she was one of the women from Roble Hall scheduled to run the polls in a student election. In January 1947, after two weeks of tryouts, she became one of fourteen new reporters on *The Stanford Daily*.[^store][^polls][^reporters]
 
+![A student behind a stack of books. The sign reads “Please DO NOT DISTURB. Sure hate To make you SCRAM, But gotta CRAM: --EXAM”](../img/photos/1950-allegra-isaak-exam-sign.jpg)
+
+*“Please Do Not Disturb,” a sign for exam time. © 1950 Allegra Isaak. McBirney family collection.*
+
 On January 10, 1950, the *Daily* printed an announcement from Lagunita Court of her engagement to [John Connor “Jack” McBirney](/family-tree/#person/c211s), a civil engineering student. Allegra earned her A.B. in English with distinction that year, and the two married.[^engagement][^distinction][^stanford][^letters]
+
+![Allegra ducks and Jack laughs in the doorway](../img/photos/1950-mcbirney-wedding-doorway.jpg)
+
+*Allegra and Jack on their wedding day, 1950. McBirney family collection.*
 
 In February 1951 the *Daily* published a letter signed Allegra McBirney defending the Swedish film *The Children* against two of the paper’s critics. She admired the film’s simplicity. “Seems it’s a sign of weakness to give credit to anything like that once you’re in college,” she wrote. One critic spent part of the weekend in the library looking for other reviews and answered her in Tuesday’s paper.[^critics]
 
@@ -64,6 +84,10 @@ The wind kept blowing the figures off their flannel board. Some children listene
 Through [Jack’s training and correspondence](jack-mcbirney-1928.md#the-decision-to-go-to-newfoundland), the couple learned of a need for Bible teachers for children in Newfoundland. They made a short visit in 1963 and moved to St. John’s with their five children in 1964.[^interview]
 
 The family lived on Topsail Road. Working with the Canadian Sunday School Mission, they ran clubs and day camps, worked with teenagers and held Bible studies for adults in private homes. Allegra wrote that the children shared in the work and that she and Jack never asked for donations. They trusted God to provide for them through other Christians.[^topsail][^assembly][^family][^letters]
+
+![Two adults and five children stand beside a van](../img/photos/mcbirney-family-mission-van.jpg)
+
+*The McBirneys with the Canadian Sunday School Mission van. McBirney family collection.*
 
 In August 1966 Billy Graham’s magazine *Decision* published Allegra’s account of their work, “A World Turned Upside Right.” George F. C. Taylor, a Newfoundlander living in Massachusetts, objected in a letter to the St. John’s *Daily News*. He thought the article gave the impression that the islanders had scarcely heard of Christianity. He attributed the children’s curiosity about the family van to its license plates from a state 4,000 miles away.[^taylor]
 

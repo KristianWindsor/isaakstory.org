@@ -31,7 +31,7 @@ places:
 
 # Albert Isaak (1887–1975)
 
-Last researched 2026-12-28.
+Last researched 2026-12-29.
 
 **Albert**, son of [David Isaak](david-isaak-1860.md) and Hanna Hetzler, was born **13 June 1887** in McPherson County, Dakota Territory. He married **Eva Roesch on 11 November 1919**. The return gives **Hosmer in Edmunds County** for the ceremony. Their daughters were Alice and Edith Allegra. Eva signed the application for Albert’s grave marker four days after his death on **16 April 1975**.[^births][^marriage][^family40][^marker]
 
@@ -86,6 +86,8 @@ According to the jubilee history’s account of the 1912 council, the mayor appo
 These are probable identifications. The second ward fits David’s household in 1910 and the initials match the name in a 1917 land purchase. The first two notices give no middle initial. Council minutes or a signed warrant could confirm whether both appointments and the election belong to the same man.[^family10][^farm][^civic]
 
 ## What happened to Albert in France?
+
+The family identified [Albert in uniform](../../../website/img/photos/albert-isaak-in-uniform.jpg). The photograph is undated. See the [McBirney family photographs](allegra-isaak-mcbirney-1927.md#mcbirney-family-photographs) for provenance.
 
 | Date | Record and what it establishes |
 |---|---|
@@ -188,6 +190,8 @@ In Cedar Falls in 1940, Albert, 52, and Eva, 39, both appear under **Proprietor*
 The house was recorded as owned, valued at **$5,000**. The address reads **1021 West 2nd**. The street is crowded on the return sheet, but the house numbers and serials help. The previous run on West 2nd ends with 1105, serial 680. The enumerator fitted 1021 and 1015, serials 681–82, on sheet 61B. The regular run resumes with serial 683 on West 1st. That establishes a 1940 address. It leaves the first Iowa address open.[^family40][^street]
 
 Allegra names the business **Apparel Art**. In September 1939 Northwestern Bell listed it at 217 Main. The 1940 listing for Albert F. gives the same West Second Street address as the census.[^cedar] She recalled rose-tinted mirrors, lighted display boxes and dressing the mannequins herself as a teenager. She remembered her father hiring an architect. The magazine feature she thought she remembered still needs identification.[^memoir]
+
+The [storefront](../../../website/img/photos/apparel-art-storefront.jpg), [shop interior](../../../website/img/photos/apparel-art-interior.jpg) and [hat counter](../../../website/img/photos/apparel-art-hat-counter.jpg) offer details to compare if the magazine feature turns up. Look for the curved central counter and the pair of stools under the hat display.
 
 Two patents explain a practical problem Albert worked on. A clerk could hang a dress without first opening and then refastening the neck. In the **1939 application**, the drawings show one end of the hanger going into a sleeve. A hook and eye close the two shoulders. The inventor expressly mentioned the time saved where large numbers of garments had to be handled. In **1944** he proposed a smaller, cheaper design with a slot entering from one shoulder and a raised lip at its mouth. He cited the earlier patent as his own.[^hanger][^second]
 
