@@ -47,7 +47,7 @@ Christian was ten when his father died and sixteen when his mother died. The [sh
 
 He and Wilhelmine Selcho appear side by side as sponsors on 1 February 1844, fifteen months before their wedding, for Johann, son of Christian's brother Karl.[^sponsor]
 
-**Occupation.** The memoir says that he farmed near Kulm and did blacksmith work. The history of Kulm, North Dakota, calls him skilled at the trade and says he taught it to Gottlieb.[^memoir][^kulm57] The [Christian of the 1952 chart](../topics/isaak-family-tree.md) who was a blacksmith in Bucharest belongs a generation earlier.
+**Occupation.** The memoir says that he farmed near Kulm and did blacksmith work. The history of Kulm, North Dakota, calls him skilled at the trade and says he taught it to Gottlieb.[^memoir][^kulm57] The [Christian of the 1952 chart](christian-isaak-c1800.md) who was a blacksmith in Bucharest belongs a generation earlier.
 
 ## Wilhelmine Selcho (1827–1867)
 
