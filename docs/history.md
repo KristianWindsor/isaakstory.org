@@ -62,7 +62,7 @@ David Isaak (1860–1917) ran a hardware store in [Eureka](eureka-south-dakota.m
   - If our copy is the only one online, link the title to it.
   - A dossier is our own reasoning, not a source. Link it last, as `Research notes`, and only where the answer comes from weighing several records.
 - **Pictures.** When the text discusses a photograph, show that photograph beside the passage. A different portrait of the same person won't do. Describe what is visible in the alt text. Put the caption in italics just below the picture, with its credit and a link to the original when available.
-  - Put new files in `website/img/`. For a picture already served by the [Eureka archive](../website/lib/eureka-archive.php), use its relative path, such as `../../research/sources/dakota/img/eureka-views/p30-wireless-room.jpg`. This lets GitHub and the site display the same file.
+  - Put new files in `website/img/`. If one is over 250 KB, run `scripts/shrink-photos.sh` to [make a copy for the screen](loading.md#photographs), and keep linking to the original. For a picture already served by the [Eureka archive](../website/lib/eureka-archive.php), use its relative path, such as `../../research/sources/dakota/img/eureka-views/p30-wireless-room.jpg`. This lets GitHub and the site display the same file.
   - Follow the [image selection rules](../research/AGENTS.md#image-selection). Honor decisions the user has already made. Raise genuine doubts about publication rights with the user. If the photograph can't be reproduced, link directly to it or its exact page in the passage, or cut the passing mention. Keep the source citation in the dossier.
 
 HTML isn't supported. An HTML comment keeps the whole article off the site.

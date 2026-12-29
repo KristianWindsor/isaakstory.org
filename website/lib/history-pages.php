@@ -1,5 +1,6 @@
 <?php
 // Serves everything under /history/ except its stylesheets and scripts
+require_once __DIR__ . '/assets.php';
 require_once __DIR__ . '/history.php';
 
 function serveHistory(string $uri): void
@@ -32,7 +33,7 @@ function serveHistory(string $uri): void
         $article = historyArticles()[$slug];
         [$body, $facts] = (new ArticleMarkdown())->article($article);
         preg_match('/<img [^>]*src="([^"]*)"/', $body, $image);
-        historyPage(historyLabel($article), fn() => historyArticle($article, $body, $facts), [
+        historyPage(historyLabel($article), fn() => historyArticle($article, screenCopies($body), $facts), [
             'description' => $article['summary'],
             'path' => "/history/$slug",
             'image' => html_entity_decode($image[1] ?? ''),
@@ -59,8 +60,10 @@ function historyPage(string $title, callable $content, array $about = []): void
     <meta property="og:image" content="<?= htmlspecialchars('https://isaakstory.org' . $about['image']) ?>">
 <?php endif; ?>
 <?php endif; ?>
-    <link rel="stylesheet" href="/style.css">
-    <link rel="stylesheet" href="/history/history.css">
+    <link rel="stylesheet" href="<?= assetUrl('/style.css') ?>">
+    <link rel="stylesheet" href="<?= assetUrl('/history/history.css') ?>">
+    <?= FETCH_ON_HOVER ?>
+
 </head>
 <body>
     <nav class="top-nav" aria-label="Site">
@@ -105,7 +108,7 @@ function historyIndex(string $query): void
     }
     echo "</p>\n    <div id=\"articles\">\n";
     $query === '' ? historyBrowse() : historyResults($named, $mentions);
-    echo "    </div>\n    <script defer src=\"/history/search.js\"></script>\n";
+    echo "    </div>\n    <script defer src=\"" . assetUrl('/history/search.js') . "\"></script>\n";
 }
 
 function historyResults(array $named, array $mentions): void

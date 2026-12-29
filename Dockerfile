@@ -22,4 +22,7 @@ COPY research/sources/dakota/img/eureka-1887-1937/p022-main-street-west.jpg \
      research/sources/dakota/img/eureka-1887-1937/p204-catholic-church.jpg \
      research/sources/dakota/img/eureka-1887-1937/
 
+# A process sends one file at a time, so with a single one a slow download would hold up every other visitor
+ENV PHP_CLI_SERVER_WORKERS=4
+
 CMD ["php", "-S", "0.0.0.0:8000", "-t", "website", "website/index.php"]
