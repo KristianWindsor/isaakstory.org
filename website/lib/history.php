@@ -201,12 +201,37 @@ function historyTreeOpensPeople(): bool
         implode('', array_map('file_get_contents', glob(__DIR__ . '/../family-tree/js/*.js'))));
 }
 
+// The map links the head of a household in its heading and other people in
+// the census rows. Several biographies can lead to the same household.
+function historyDakotaHousehold(string $slug): ?string
+{
+    static $ids;
+    if ($ids === null) {
+        $ids = [];
+        $dir = __DIR__ . '/../dakota/data/';
+        $map = json_decode(file_get_contents($dir . 'settlement.json'), true);
+        $homes = json_decode(file_get_contents($dir . 'homes.json'), true);
+        foreach ([...$map['households'], ...$homes] as $home) {
+            if (isset($home['article'])) {
+                $ids[$home['article']] = $home['id'];
+            }
+            foreach (array_column($home['people'] ?? [], 4) as $member) {
+                $ids[$member] = $home['id'];
+            }
+        }
+    }
+    return $ids[$slug] ?? null;
+}
+
 // Address => label for the article's subject in the interactive pages
 function historyVisits(array $article): array
 {
     $visits = [];
     if (($person = historyPerson($article)) && historyTreeOpensPeople()) {
         $visits["/family-tree/#person/{$person['id']}"] = "{$person['name']} in the family tree";
+    }
+    if ($article['kind'] === 'person' && ($household = historyDakotaHousehold($article['slug']))) {
+        $visits["/dakota/#$household"] = "{$article['title']} in Dakota, 1880";
     }
     $first = $article['eureka'][0] ?? '';
     if ($first === 'town') {

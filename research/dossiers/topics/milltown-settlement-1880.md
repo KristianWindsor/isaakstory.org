@@ -13,6 +13,7 @@ related_ids:
   - bessarabia-to-dakota-1874
   - gottlieb-isaak-1834
   - johann-isaak-1842
+  - johann-isaak-1852
   - louise-schulz-isaak-1838
   - kulm-bessarabia
   - sofiental-bessarabia
@@ -27,7 +28,7 @@ places:
 
 Last researched 2026-12-29.
 
-In June 1880, **17 of the 51 households in T99N R59W came from families traced to named Bessarabian villages**. They held 109 of the township’s 290 people.[^census] Two were the Isaak brothers’ households, and a third was probably another Isaak from Mannsburg. Of the other 14, two are documented neighbors of the brothers in Bessarabia and six are probable ones. Six had crossed with Gottlieb Isaak on the *Mosel* that reached New York on 13 April 1878.[^mosel] Five did both. Two more households had a Russian-born head whose village isn’t established.
+In June 1880, **17 of the 51 households in T99N R59W came from families traced to named Bessarabian villages**. They held 109 of the township’s 290 people.[^census] Two were the Isaak brothers’ households. A third was that of Johann Isaak and Louise Hass from Mannsburg.[^john1900] Of the other 14, two are documented neighbors of the brothers in Bessarabia and six are probable ones. Six had crossed with Gottlieb Isaak on the *Mosel* that reached New York on 13 April 1878.[^mosel] Five did both. Two more households had a Russian-born head whose village isn’t established.
 
 **Most of the April *Mosel* party settled within about twelve miles of Gottlieb.** Beyond the township, 13 more entries on the passenger list match 15 households in the next districts south, with matching wives and children, usually two to four years older. The closest were the Haag, Kern and Schlenker farms, two to four miles away. [Table](#the-april-mosel-party)
 
@@ -69,7 +70,7 @@ The Drefs index adds notes such as “pb 93” to births from 1860 on, and sever
 | 147 | Simon Schulz | Kulm, Neu-Posttal, Sofiental | Probable | *Vaderland*, May 1877[^vaderland] |
 | 14 | Martin Henke | Kulm, Mannsburg | Probable | Not found |
 | 16 | Ludwig Klaus | Leipzig, Josephsdorf, Mannsburg | Probable | Not found, after July 1878 |
-| 17 | John Isaack | Mannsburg, probably | Village only | Not found, after September 1879 |
+| 17 | John Isaack | Kulm, Mannsburg | Village only | 1880, ship unknown |
 | 20 | Christoph Janke junior | Plotzk, Mannsburg | Village only | Not found, after November 1877 |
 | 13 | Gottlieb Kroll | Kulm | Village only | Not found |
 | 29 | Christian Brost | Dennewitz, Neu-Posttal | None | April *Mosel* |
@@ -91,9 +92,9 @@ The Drefs index adds notes such as “pb 93” to births from 1860 on, and sever
 
 **Janke junior.** Christoph and Justina had daughters registered at Mannsburg on 13 December 1876 and 13 November 1877. The younger, Christina, fits the census’s Christiana, 2.[^janke] August Isaak’s last known entry at Mannsburg is from 1867, and in 1874 a son was born at a place called Danielfeld. So the two families share the village, but not yet the years.
 
-**John Isaack, dwelling 17,** aged 28, with “Lois,” 25, and no children. A Johann Isaak and Louise Hass had four daughters at Mannsburg between December 1875 and August 1879, and all four died as infants. The last, Rosalia, died on 28 September 1879.[^mannsburg-johann] Johann Isaak and Louisa Hasz then had a son John in Hutchinson County on 18 November 1880.[^births-sd] A couple in their twenties without children in June 1880 fits between the two. The match is probable. It rules out the John Isaac, 22, who landed from the *Vaderland* in May 1877.
+**John Isaack, dwelling 17,** aged 28, with “Lois,” 25, and no children. A Johann Isaak and Louise Hass had four daughters at Mannsburg between December 1875 and August 1879, and all four died as infants. The last, Rosalia, died on 28 September 1879.[^mannsburg-johann] Johann Isaak and Louisa Hasz then had a son John in Hutchinson County on 18 November 1880.[^births-sd] A couple in their twenties without children in June 1880 fits between the two. The [comparison of five records](../people/johann-isaak-1852.md#one-man-in-five-sets-of-records) identifies the couple. The 1900 census gives June 1852 and August 1855 for their births, 1880 for both arrivals and November 1880 for their son John’s birth. That rules out the John Isaac, 22, who landed from the *Vaderland* in May 1877.[^john1900]
 
-His parents are unknown. A Johann was born at Dennewitz on 5 March 1851 to Johann and Dorothea Hehr. Another was born at Kulm on 12 February 1855 to Andreas and Wilhelmina Hein, but they named another son Johann in January 1861, so the first had probably died.[^johns] Louise may be the Louise Hass born at Kulm on 23 August 1855 to Gottlieb and Louise Pelz, which would make her David Hass’s sister. That is only a lead.
+The birth month and year distinguish Christian’s son Johann from two earlier candidates. A Johann was born at Dennewitz on 5 March 1851 to Johann and Dorothea Hehr. Another was born at Kulm on 12 February 1855 to Andreas and Wilhelmina Hein, but they named another son Johann in January 1861, so the first had probably died.[^johns] Louise’s birth month and year match Louise Hass, born at Kulm on 23 August 1855 to Gottlieb and Louise Pelz. Her brother David was in dwelling 18.[^census][^johns][^john1900]
 
 **Brost.** Christian was from Neu-Posttal, about 8 miles from Sofiental. His wife Wilhelmina was August Radke’s daughter. The birth record of their son John, 19 November 1880, names the mother as Wilhelmina Radke.[^births-sd] That makes her very probably Louise Isaak’s niece, but it doesn’t make the Brosts neighbors.
 
@@ -144,6 +145,8 @@ The census places only the village. Page 2 ends the list for “the Town of Mill
 **Dwellings 23 and 24 were one household.** The top of page 4 has a new number, but the people are William Schultz’s three youngest children and his parents. The enumerator numbered 52 dwellings and the township had 51 households.
 
 The land records add a later layer. All 156 patents to individuals in the township are in one [table](../../sources/dakota/federal-land-patents-milltown-township.md). For 36 farm households a patent names the head or a member of the family. The tracts used to place them on the map were granted between 1882 and 1889. A homestead patent normally came at least five years after the claim, so many of these families were probably on their land in 1880, but the patents don’t say so. The [homestead dossier](isaak-homesteads-milltown-township.md#were-they-on-the-land-by-june-1880) discusses that gap for the Isaaks.
+
+**John K. Isaak’s later farm.** The name John Isaack occurs in dwelling 17 and again in dwelling 198. The latter was August’s son, 24, a single homesteader. His quarter in section 28 of T99N R61W met his father’s.[^august-son] The two adjoining grants in **T98N R61W**, sections 8 and 9, belong with the married Johann in dwelling 17. The 1900 return puts his family in that township. The 1910 plat index lists John K. in both sections and Nath.K. in 8, matching the sons who stayed on their [father’s farm](../people/johann-isaak-1852.md#the-farm). The previous map matched the grants to August’s household in the next township. The later grants do not locate Johann’s home in 1880. The separate cash purchase in section 13 is still ambiguous.[^john1900][^john-land]
 
 Several later grants went to people counted in 1880 as children or relatives. David, Jakob and Wilhelm Isaak match sons of the two brothers. Simon Ratke, Daniel Leischner, David Honke and Daniel Bottcher may match younger members of four other households. The map lists all of these except David’s and Jakob’s as possible.
 
@@ -229,7 +232,7 @@ Of the 410 homesteads granted from June 1880 to June 1885, 358 match somebody co
 - The passenger lists of the Kroll, Henke, Klaus, Janke, Reimann, Stickel and Bremaer families haven’t been found. Ludwig Klaus had a daughter born at Mannsburg on 1 July 1878 and filed first papers on 14 February 1879. Andreas Reimann had a son born at Plotzk on 22 June 1878 and filed on 8 February 1879. Search arrivals between August 1878 and January 1879.
 - Most parish entries were read in indexes. Order the images for the entries that carry a match, starting with the 1835 and 1838 Leischner baptisms.
 - The BLM patent images weren’t read for the township table, apart from those in the earlier Isaak and Schulz abstracts.
-- Who were the parents of the Johann Isaak in dwelling 17, and which land was his? Find his arrival between October 1879 and June 1880. Compare the patents of 1884 and 1890 in sections 25–27 with the [relatives in the homestead dossier](isaak-homesteads-milltown-township.md#relatives-nearby).
+- Find the 1880 arrival of Johann and Louise in dwelling 17. Their [later farm](../people/johann-isaak-1852.md#the-farm) in Kulm Township does not locate their first home in Milltown. Compare the patents of 1884 and 1890 in sections 25–27 with the [relatives in the homestead dossier](isaak-homesteads-milltown-township.md#relatives-nearby).
 
 ## Citations
 
@@ -248,6 +251,9 @@ Of the 410 homesteads granted from June 1880 to June 1885, 358 match somebody co
 [^klaus]: R. Drefs, [*Bessarabian Village Birth Records, 186x*](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt), Wilhelmine Klaus, film 1884095, item 3, p. 340, no. 7, and August Isaak’s child, film 1884099, item 3, p. 369, no. 17.
 [^kroll]: Drefs, births, [184x](https://www.odessa3.org/collections/stpete/bess/link/bes184xb.txt), film 1882594, item 3, p. 11, no. 10, and [187x](https://www.odessa3.org/collections/stpete/bess/link/bes187xb.txt), film 1895622, item 1, p. 286, no. 9.
 [^births-sd]: Hutchinson County birth records, Genealogy Trails: [John Brost, 19 November 1880](https://genealogytrails.com/sdak/hutchinson/birthsAB.html), and [John K. Isaak, 18 November 1880](https://genealogytrails.com/sdak/hutchinson/birthsIK.html).
+[^august-son]: [1880 census, ED 93, p. 27](../../sources/dakota/1880-census-armstrong-county-ed-93.md#page-no-27), dwelling 198, lines 25–34. [Yankton patent register](../../sources/dakota/federal-land-patents-isaak-schulz-1880-1913.md), John Isaak, 26 January 1887, and August Isaak, section 28.
+[^john-land]: [Yankton patent register](../../sources/dakota/federal-land-patents-isaak-schulz-1880-1913.md), homestead 4651, timber 1091 and cash 2978. Chris Burkart, [1910 plat map index, Hutchinson County](https://www.odessa3.org/collections/land/sodak/link/hutch-sd.txt), film 9510, revised December 1999, entries for Isaak, John K and Nath.K., checked 29 December 2026. Compare [Johann’s dossier](../people/johann-isaak-1852.md#the-farm) and its 1920 Kulm Township references, ED 102, [John](https://archive.org/details/14thcensusofpopu1720unit/page/n917/mode/1up) and [Nathaniel](https://archive.org/details/14thcensusofpopu1720unit/page/n918/mode/1up).
+[^john1900]: [1900 census, Hutchinson County](https://archive.org/details/12thcensusofpopu1550unit/page/n738/mode/1up), ED 190, sheet 7B, lines 61–67. [Transcription](../../sources/dakota/johann-and-gottfried-isaak-census-1900-1940.md#johann-isaak-dwelling-93). Compare Arthur E. Flegel, *Extended Relationships of the Kulm, Leipzig, Tarutino Communities* (2005), p. 320, as cited in [Johann’s dossier](../people/johann-isaak-1852.md#citations). The book itself was not inspected.
 [^johns]: Drefs, births, [185x](https://www.odessa3.org/collections/stpete/bess/link/bes185xb.txt), film 1883181, item 1, p. 195, no. 7, and film 1884075, item 1, p. 579, no. 13. Louise Hass is on p. 582, no. 45. The younger Johann is in [186x](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt), film 1884094, item 2, p. 35, no. 4.
 [^mannsburg-johann]: Drefs, births, [187x](https://www.odessa3.org/collections/stpete/bess/link/bes187xb.txt): Salome, film 1884064, item 1, p. 778, no. 38; Mathilde, Lydia and Rosalia, film 1895629, item 1, pp. 849, 854 and 866. Deaths, [187x](https://www.odessa3.org/collections/stpete/bess/link/bes187xd.txt): film 1884070, item 1, p. 907, no. 1, and film 1895629, item 1, pp. 1002, 1006 and 1012.
 [^janke]: Drefs, births, [187x](https://www.odessa3.org/collections/stpete/bess/link/bes187xb.txt), film 1884070, item 1, p. 842, no. 49, and film 1895629, item 1, p. 851, no. 29.

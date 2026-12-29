@@ -5,6 +5,7 @@ import { originTint } from './atlas.js';
 const safe = text => String(text).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const prose = text => safe(text).replace(/\*([^*]+)\*/g, '<i>$1</i>');
 const link = (url, text) => `<a href="${safe(url)}">${text}</a>`;
+const biography = (name, article) => article ? link('/history/' + article, safe(name)) : safe(name);
 export const count = (n, one, many = one + 's') => `${n.toLocaleString('en-US')} ${n === 1 ? one : many}`;
 const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const day = iso => { if (!iso) return 'date unknown'; const [y, m, d] = iso.split('-'); return `${d ? +d + ' ' : ''}${months[m - 1]} ${y}`; };
@@ -76,7 +77,7 @@ function census(h, data) {
     return `<section><h3>June 1880</h3>
         ${h.after ? `<p>${prose(h.after.text)}</p>` : ''}
         <p>${full ? `${count(h.people.length, 'person', 'people')} in ${h.dwellings.length === 1 ? 'dwelling' : 'dwellings'} ${h.dwellings.join(' and ')}` : `${safe(h.as ?? h.name)}, ${safe(h.age)}, headed dwelling ${h.dwellings[0]}`}, ${area(h)}.${others} ${lived}</p>
-        ${full && h.people.length > 1 ? `<details><summary>Who was counted</summary><table><tbody>${h.people.map(([name, age, relation, born]) => `<tr><td>${safe(name)}</td><td>${safe(age.includes('/') ? `${age.split('/')[0]} mo.` : age)}</td><td>${safe(relation || '—')}</td><td>${safe(born)}</td></tr>`).join('')}</tbody></table></details>` : ''}
+        ${full && h.people.length > 1 ? `<details><summary>Who was counted</summary><table><tbody>${h.people.map(([name, age, relation, born, article]) => `<tr><td>${biography(name, article)}</td><td>${safe(age.includes('/') ? `${age.split('/')[0]} mo.` : age)}</td><td>${safe(relation || '—')}</td><td>${safe(born)}</td></tr>`).join('')}</tbody></table></details>` : ''}
         ${sources(h.after ? [...h.after.refs, ...h.census.filter(c => !h.after.refs.some(r => r[0] === c[0]))] : h.census, data)}</section>
         ${farms}`;
 }
@@ -101,7 +102,7 @@ export function showHousehold(root, h, data, land, { position, total, among, bac
     if (onMosel(h)) tags.push(['april', 'April 1878 <i>Mosel</i>']);
     root.innerHTML = `
         <div class="steps">${back ? `<button type="button" data-back>‹ ${safe(back)}</button>` : ''}<span></span>${total > 1 ? `<button type="button" data-step="-1" aria-label="Previous household">‹</button><small>${position ? `${position.toLocaleString('en-US')} of ${total.toLocaleString('en-US')} ${safe(among)}` : ''}</small><button type="button" data-step="1" aria-label="Next household">›</button>` : ''}</div>
-        <h2 tabindex="-1">${h.article ? link('/history/' + h.article, safe(h.name)) : safe(h.name)}</h2>
+        <h2 tabindex="-1">${biography(h.name, h.article)}</h2>
         <p class="born">${h.shipmate ? safe(h.people) : `Born in ${safe(h.born)}${h.as && h.as !== h.name ? ` · “${safe(h.as)}” in the census` : ''}`}</p>
         ${tags.length ? `<p class="tags">${tags.map(([kind, text]) => `<span class="${kind}">${text}</span>`).join('')}</p>` : ''}
         ${h.note ? `<p>${prose(h.note)}</p>` : ''}${sources(h.noteRefs, data)}

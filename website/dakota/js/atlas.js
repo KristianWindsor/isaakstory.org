@@ -16,7 +16,6 @@ const CORNER = mercator(-98.2, 43.6);
 export const world = ([lon, lat]) => { const [x, y] = mercator(lon, lat); return [(x - CORNER[0]) * BASE, (y - CORNER[1]) * BASE]; };
 const earth = (x, y) => [(x / BASE + CORNER[0]) * 360 - 180, Math.atan(Math.sinh(Math.PI * (1 - 2 * (y / BASE + CORNER[1])))) * 180 / Math.PI];
 const trace = (path, points, close) => { points.forEach((p, i) => path[i ? 'lineTo' : 'moveTo'](...world(p))); if (close) path.closePath(); return path; };
-const SHIP = new Path2D('M-8 2.5H8L5.5 7H-5.5Z M.6 1.5V-8L7 1.5Z M-.8 1.5V-6L-6 1.5Z');
 
 // An acre in world units around the middle of the county
 const ACRE = 4046.86 / (40075016.7 * Math.cos(43.33 * Math.PI / 180) / BASE) ** 2;
@@ -30,6 +29,7 @@ function flight([ax, ay, aw], [bx, by, bw]) {
 }
 
 export function atlas(canvas, { data, county, addresses, relief }, { onSelect, onMove, onHover, onPhotos }) {
+    const SHIP = new Path2D('M-8 2.5H8L5.5 7H-5.5Z M.6 1.5V-8L7 1.5Z M-.8 1.5V-6L-6 1.5Z');
     const ctx = canvas.getContext('2d'), measure = document.createElement('canvas').getContext('2d');
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
     let broken = false, small = null;
