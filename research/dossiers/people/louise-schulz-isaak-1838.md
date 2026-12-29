@@ -251,7 +251,7 @@ These are his words, in translation, nine years after her death. They show how h
 ### Next records
 
 1. **Marriage no. 80 of 1854**, original image. FamilySearch film 1884075, item 1.
-2. **Obituaries of her sisters and brothers.** Karoline Tiede (d. 19 October 1906, in the GRHS index), Friederike Radke, Wilhelm and Simon Schulz. A list of surviving or dead siblings would test everything here.
+2. **Obituaries of her sisters and brothers.** Karoline Tiede (d. 19 October 1906) and Friederike Radke (d. March 1908), both in the [GRHS index](../topics/schulz-family.md), Wilhelm and Simon Schulz. A list of surviving or dead siblings would test everything here.
 3. **Johann and Christina Schulz’s deaths**, after June 1880. Tripp and Parkston Lutheran books. Homestead file 3983 should name the heirs.
 4. **Kulm house 31** in the [personal book and revision lists](../topics/schulz-family.md#search-notes-and-open-questions), especially the sons born before 1824.
 5. **The *Eureka Post* in English**, first half of May 1905, for another notice.

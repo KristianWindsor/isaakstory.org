@@ -83,18 +83,20 @@ Caroline had borne ten by 1910, of whom seven lived.[^c1910] Edna came later, wh
 | Child | Born | Later |
 |---|---|---|
 | Gottfried | December 1889 | Alive in June 1900. Dead by May 1910 |
-| Nathaniel N. | February 1892 | Inducted at Terry, Montana, 22 July 1918. Military police, nine months in France, discharged 26 July 1919. Baker in Aberdeen |
-| Emma | August 1896 | Married Reinhold Roloff, 16 March 1916. Portland, Oregon |
-| Lydia | October 1898 | Mrs. D. B. Brenneis. Aberdeen, then Rapid City |
-| [John T.](john-t-isaak-1900.md) | 26 December 1900[^john] | Painter. Baker, Montana, then Stockton, California[^w40][^out] |
-| Ernest | 4 February 1903 | Married Madeline Kayner, 25 November 1927. Painter, then rancher on the home place |
+| Nathaniel N. | 13 February 1892 | Inducted at Terry, Montana, 22 July 1918. Military police, nine months in France, discharged 26 July 1919. Baker in Aberdeen. Died 18 December 1966 |
+| Emma | 14 August 1896 | Married Reinhold Roloff, 16 March 1916. Portland, Oregon. Died 23 March 1974 |
+| Lydia | 8 October 1898 | Mrs. D. B. Brenneis. Aberdeen, then Rapid City. Died 9 November 1990 |
+| [John T.](john-t-isaak-1900.md) | 26 December 1900[^john] | Painter. Baker, Montana, then Stockton, California. Died 14 August 1974[^w40][^out] |
+| Ernest | 4 February 1903 | Married Madeline Kayner, 25 November 1927. Painter, then rancher on the home place. Died 22 September 1986 |
 | William P. | 5 August 1905 | Died 1 March 1940 after a collision near Cathay, North Dakota[^w40][^crash] |
-| Oscar Emil | 19 May 1909 | Aberdeen |
-| Edna | 1912 | With her parents in 1940 and about 1952 |
+| Oscar Emil | 19 May 1909 | Aberdeen. Died 7 March 2008 |
+| Edna Esther | 29 October 1912 | With her parents in 1940 and about 1952. Later Mrs. Weller. Died 29 November 1973 |
+
+**The full dates** of Nathaniel, Emma, Lydia and Edna are on WikiTree’s profile of Caroline. It cites a California death record for Nathaniel, which names his mother, and nothing for the sisters. The GRHS index agrees on Edna Weller, on Ernest and on Oscar. It has a Nathaniel, born about 1891, who died in January 1967, and the Kulm supplement lists that death on 11 January. The California record is closer to the event.[^deaths][^kulm67]
 
 **William.** The Kulm supplement lists under 1940 a *W. P. Isaak* who died on 1 March, born 5 August 1905 at Kulm.[^kulm67] Gottfried’s William was 4 in May 1910 and 14 in January 1920, which requires a birth between January 1905 and January 1906. The 1952 chart marks him dead.[^chart] The sketch of 1957 leaves him out too, but it also omits Ernest, who was alive. Gottlieb’s William, born in 1900, was alive in 1957. The *Dickey County Leader* resolves the identification. Its 7 March report calls him W. P., a brother of N. N., and the funeral account a week later gives William’s birthday, his father’s name and his brother John’s home in Baker. The first account says he died at Harvey after the car hit a train near Cathay. The second calls one brother Oswald. Compare Oscar in the census and the 1956 obituary before assuming another son.[^crash][^w40][^c1910][^out]
 
-**Edna** was 7 on 1 January 1920 and 17 on 1 April 1930, so she was born between April and December 1912.
+**Edna** was 7 on 1 January 1920 and 17 on 1 April 1930, which fits 29 October 1912.
 
 An online tree and the indexed text of Oscar’s obituary give 19 May 1909. He was entered as 1 in the 1910 census. The obituary names Gottfried and Caroline (Liechner) and gives seven brothers and two sisters who died before him. Compare the eleven births above and the three sisters in the 1956 list. The obituary counts only siblings who had already died.[^gedbas][^oscar][^c1910][^out]
 
@@ -123,6 +125,7 @@ The sketch gives six years in Ashley, a few at Greenway, South Dakota, and then 
 
 ## Citations
 
+[^deaths]: [WikiTree, Karolina Leischner](https://www.wikitree.com/wiki/Leischner-31), read 29 December 2026. GRHS obituary index, [I, pp. 37 and 41](https://www.grhs.org/Documents/Uploads/obit_i_1_may_2024.pdf#page=41), and [W, p. 518](https://www.grhs.org/Documents/Uploads/obit_w_1_may_2024.pdf#page=518). [Extract](../../sources/dakota/grhs-obituary-indexes-isaak-family-tree.md).
 [^oscar]: [Oscar E. Isaak, Legacy Remembers](https://www.legacy.com/us/obituaries/legacyremembers/oscar-isaak-obituary?id=27274382), 9 March 2008, paragraphs beginning “Oscar Emil Isaak was born” and “He was preceded”. Indexed text read 29 December 2026. Direct page blocked.
 
 [^out]: A. T. Bidwell, [“Isaak,” *Northern Union Outlook*, vol. 20, no. 21, 9 October 1956](https://documents.adventistarchives.org/Periodicals/NUO/NUO19561009-V20-21.pdf#page=11), p. 11, first column, “Obituaries.” Bidwell assisted at the service. The notice does not name its informant for the early dates.

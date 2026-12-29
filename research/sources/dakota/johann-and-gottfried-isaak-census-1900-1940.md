@@ -22,7 +22,7 @@ people:
   - "Johann Isaak (1852–1907)"
   - "Louise Hass Isaak (born 1855)"
   - "Gottfried Isaak (1868–1956)"
-  - "Caroline Leischner Isaak (born 1871)"
+  - "Caroline Leischner Isaak (1871–1960)"
   - "John T. Isaak (1900–1974)"
   - "Helen Schneider Isaak (1906–1998)"
   - "Gottlieb Winter and Wilhelmina Isaak Winter (1856–1947)"

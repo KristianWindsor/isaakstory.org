@@ -48,6 +48,8 @@ Page  Surname, Given Name                      Birth Date     Death Date
 ```text
 Page  Surname, Given Name                      Birth Date     Death Date
 229   Fischer, Christine (Bertsch)             25 Aug 1886    20 Nov 1930
+243   Fischer, Helene (Isack)                  (1873)         Apr (1939)
+383   Ford, Verna Viola (Isaak)                23 May 1922    13 Dec 2010
 488   Freier, Emma B. (Isaak)                  29 Feb 1904    13 Dec 1977
 ```
 
@@ -55,8 +57,11 @@ Page  Surname, Given Name                      Birth Date     Death Date
 
 ```text
 Page  Surname, Given Name                      Birth Date     Death Date
+6     Gabel, Hazel Susan (Isaak)               17 Oct 1929    6 Jun 2014
 657   Guenthner, Adam J.                       (27 May 1899)  (13 Apr 1936)
 657   Guenthner, Alvin A.                      16 Jul 1923    16 Nov 2014
+657   Guenthner, Byron Theodore                13 Jun 1931    4 Feb 2021
+657   Guenthner, Duane David                   13 Jun 1931    22 Feb 2021
 657   Guenthner, Elizabeth (Isaak)             1 Nov 1895     6 Mar 1992
 658   Guenthner, Paul A.                       (1 Jan 1928)   31 Jan (1985)
 658   Guenthner, Raymond "Ray" A.              17 Mar 1929    (3 Apr 1976)
@@ -73,6 +78,7 @@ Page  Surname, Given Name                      Birth Date     Death Date
 826   Hiller, Mary                             (1890)         26 Aug 1980
 861   Hintz, Emilie (Leischner)                21 Sep 1874    12 Nov (1936)
 885   Hirschkorn, Christina (Isaak)            (25 Nov 1869)  6 Jul 1907
+912   Hoefel, Bertha (Isaak)                   (not given)    (6 May 1916)
 1205  Huber, Anna "Ann" L. (Isaak)             9 Mar 1911     3 Feb 1999
 1240  Huber, Theo "Ted" H.                     22 Dec 1911    25 Jul 2004
 ```
@@ -143,6 +149,7 @@ Page  Surname, Given Name                      Birth Date     Death Date
 41    Isaak, Magdalena                         1 Oct 1887     29 Jul (1957)
 41    Isaak, Maria (Mueller)                   20 Sep 1869    (21 May 1952)
 41    Isaak, Martha Magdelina (Wiedrich)       22 Jan 1904    3 Feb 1999
+41    Isaak, Mary Ann                          3 Mar 1940     23 Jun (1953)
 41    Isaak, Mrs. (Neubauer) Hoffmann          25 May 1841    11 Jul 1920
 41    Isaak, Nathaniel                         (1891)         (Jan 1967)
 41    Isaak, Nathaniel                         4 Oct 1875     22 Dec 1908
@@ -183,6 +190,8 @@ Page  Surname, Given Name                      Birth Date     Death Date
 
 ```text
 Page  Surname, Given Name                      Birth Date     Death Date
+101   Lang, Wilma Irene (Isaak)                11 Aug 1931    28 Jul 2016
+144   Larson, Emma (Isaak)                     13 Apr 1923    12 Feb 1998
 300   Leischner, Antonia (Isaak)               1878           1932
 302   Leischner, Emanuel                       22 Mar 1876    5 Jun 1946
 303   Leischner, Gustav M.                     15 Aug 1869    11 Mar 1941
@@ -226,6 +235,7 @@ Page  Surname, Given Name                      Birth Date     Death Date
 205   Reidlinger, Emilia (Isaak)               23 Apr 1886    15 Apr 1958
 215   Reiman, Lydia (Schulz)                   11 Dec 1865    22 Mar (1947)
 216   Reiman, William                          1 Jun 1864     24 Sep 1945
+415   Richau, Erna (Isaak)                     28 Oct 1917    5 Mar 2000
 420   Richter, Bernice (Guenthner)             28 Jan 1932    8 Oct 1975
 512   Rist, Maria (Borth)                      22 Feb 1862    21 Jun 1916
 630   Roloff, Magdalena (Isaak)                21 Mar 1868    13 Sep 1938
@@ -262,6 +272,13 @@ Page  Surname, Given Name                      Birth Date     Death Date
 899   Schulz, Simon                            5 Mar 1864     29 Jun (1939)
 ```
 
+## [Obituary "Sci-So" Index](https://www.grhs.org/Documents/Uploads/obit_sci-so_1_may_2024.pdf)
+
+```text
+Page  Surname, Given Name                      Birth Date     Death Date
+46    Seidel, Irma Katherine (Isaak)           22 Apr 1914    20 Jun 2006
+```
+
 ## [Obituary "Sp-Sz" Index](https://www.grhs.org/Documents/Uploads/obit_sp-sz_1_may_2024.pdf)
 
 ```text
@@ -296,7 +313,9 @@ Page  Surname, Given Name                      Birth Date     Death Date
 
 ```text
 Page  Surname, Given Name                      Birth Date     Death Date
+55    Wagner, Lorene K. (Isaak)                12 Jul 1926    23 Jan 2014
 167   Wallender, Hildegard (Isaak) Sailer      17 Jul 1921    28 Nov 2014
+407   Weigum, Hulda (Isaak)                    22 Oct 1916    23 Jun 2011
 492   Weisz, Carolina (Isaak)                  2 Feb 1885     (20) Dec 1955
 494   Weisz, Lorentina W. (Isaak)              9 Jun 1918     10 Jan 2011
 518   Weller, Edna Esther (Isaak)              29 Oct 1912    29 Nov 1973

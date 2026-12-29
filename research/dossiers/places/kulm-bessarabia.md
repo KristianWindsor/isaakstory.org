@@ -32,11 +32,11 @@ places:
 
 # Kulm, Akkerman district, Bessarabia
 
-Last researched 2026-12-27.
+Last researched 2026-12-29.
 
 **Kulm had good soil, its own land and too little of it almost from the start.** German-speaking Lutherans, most of them from Poland, settled the slope above the Kogilnik river in 1815. The Crown gave the community about 6,358 usable desyatinas (roughly 6,950 ha). The [1818 return](../events/founding-of-kulm-1815.md#counting-families-and-land) already found a shortfall for 108 grouped households.[^first] A government survey using figures for 1827 set that against 60 desyatinas for each of 120 families and found land missing for 15 of them.[^survey] The allotment stayed the same while the population grew from about 762 in 1827 to 1,454 in the 1859 returns and 2,202 in 1875.[^survey][^list1859][^egunov]
 
-That is the background to [Gottlieb Isaak’s](../people/gottlieb-isaak-1834.md#the-cost-of-a-bad-harvest) one-line reason for leaving, the “shortage of land.” [Karl Isaak](../people/karl-isaak-1796.md) held farm no. 93 of 108. He had at least seven sons.[^memoir][^farms] The biggest gap is Kulm’s own paperwork. No land register, revision list or farm inventory has been read that shows how no. 93 passed on or what the landless married sons lived on.
+That is the background to [Gottlieb Isaak’s](../people/gottlieb-isaak-1834.md#the-cost-of-a-bad-harvest) one-line reason for leaving, the “shortage of land.” [Karl Isaak](../people/karl-isaak-1796.md) held farm no. 93 of 108. [Eight of his ten sons](../people/karl-isaak-1796.md#children-and-namesakes) grew up.[^memoir][^farms] The biggest gap is Kulm’s own paperwork. No land register, revision list or farm inventory has been read that shows how no. 93 passed on or what the landless married sons lived on.
 
 **Resume here.** Look for a *Hofsbeschreibung* (farm inventory) of Kulm from 1856–57. A 2024 family study cites the one for neighboring Leipzig as State Archive of Odesa Oblast, 6-1a-139, and quotes livestock, tools and a wealth rating for each household from it.[^leipzig] A Kulm file should stand near it. It would describe Karl’s farm three years after his death and Gottlieb and Louise three or four years before they left.
 

@@ -201,6 +201,7 @@ Of the 410 homesteads granted from June 1880 to June 1885, 358 match somebody co
 ## How the map was made
 
 - [settlement.json](../../../website/dakota/data/settlement.json) holds the researched households, their grades, reasons and record references. [homes.json](../../../website/dakota/data/homes.json) has the other households of the county, and [land.json](../../../website/dakota/data/land.json) every grant with its record numbers. The [editing guide](../../../docs/dakota.md) explains the fields and the downloads.
+- The scans of ED 93 include two blank forms, at n759 and n771. Page 1 is n736, page 24 is n760 and page 35 is n772. The first version of the map missed this, so 320 households in pages 24 to 61 were linked one or two scans early. Corrected on 29 December 2026 from the page numbers on the scans.
 - Areas agree with the patents within 6 percent in Milltown Township, apart from two very small lots.
 - David and Gottlieb Isaak’s tracts use the coordinates in the [homestead dossier](isaak-homesteads-milltown-township.md#which-land-was-theirs).
 - Present-day street addresses come from the county’s parcels and address points of December 2026. An address belongs to a piece of land if most of its parcel lies there, or if the parcel covers at least a fifth of the land. The points themselves stand at driveways, often across the road. By that rule 41863 278th St is on Gottlieb’s homestead, with 98 percent of its parcel. No names were kept, and the map says nothing about who lives there now.

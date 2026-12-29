@@ -29,7 +29,7 @@ places:
 
 # The Isaak homesteads in Milltown Township, Hutchinson County
 
-Last researched 2026-12-28.
+Last researched 2026-12-29.
 
 The 1888 patents to Gottlieb Isaak and David Isaak fit together exactly. Each man received **160 acres**, and their two L-shaped tracts fill the **north half of section 33, Township 99 North, Range 59 West, Fifth Principal Meridian**, Dakota Territory.[^gottlieb][^david] The land is now in Milltown Township, Hutchinson County, South Dakota, about 8½ miles east-southeast of Parkston.[^atlas][^distances]
 
@@ -212,7 +212,7 @@ The [patent table](../../sources/dakota/federal-land-patents-isaak-schulz-1880-1
 | Gottlieb Isaak, McIntosh and Dickey counties, 1898 | Fits Gottlieb (1860–1947), who "both homesteaded and filed a tree claim" in that area[^memoir] |
 | David Isaak, Dickey County, 1903 | Unidentified. Our David was in business at Eureka[^obit-david] |
 | David Isaac, Marshall County, S.D., 1887 | Unidentified, and outside the table[^marshall] |
-| Jacob and Jakob Isaak, McPherson County, T127N R73W §6, 1889 and 1895 | Candidates for David’s brother. Eureka is in this survey township. Check for Almer in conveyances against [Jacob’s family in the church indexes](../places/eureka-south-dakota.md#jacobs-family). The chart places him near Pollock without a date.[^eureka][^tree] |
+| Jacob and Jakob Isaak, McPherson County, T127N R73W §6, 1889 and 1895 | Candidates for David’s brother. Eureka is in this survey township. Check for Almer in conveyances against [Jacob’s family in the church indexes](../places/eureka-south-dakota.md#jacobs-family). The chart places him near Pollock, where he died in November 1920.[^eureka][^tree] |
 | Henry Hetzler, Bon Homme County, 1887, and T127N R73W §§2 and 11, 1889 | Candidates for Hanna’s father. See the [comparison of the two northern tracts](../places/eureka-south-dakota.md#five-miles-north-of-eureka) with David’s sketch.[^david-sketch] The Bon Homme tract is about 8 miles southwest of Scotland, where she and David married.[^distances][^obit-hanna] |
 | Daniel Isaak, Douglas County, 1889 | Candidate for Gottlieb's son, born 11 May 1862. A Daniel Isaac declared in Hutchinson County on 19 June 1883, about a month after that son turned 21[^daniel] |
 | August Isaak and sons John, Christian and Frederick, T99N R61W §§27, 28 and 34 | A different household about 12 miles west. August was 47 in 1880. The enumerator calls each of the three sons a homesteader.[^other-august] |

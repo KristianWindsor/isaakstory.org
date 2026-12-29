@@ -37,8 +37,8 @@ Christian, Gottlieb and Gottfried had reached Johann’s farm that same month, t
 
 - **Wilhelmina Isaak** was born at Kulm on 25 June 1856 to Gottfried Isaak and Christina Vogel.[^wbirth] The tree has her death at Yankton on 25 August 1947, and burial at Parkston.[^gedbasw]
 - **Gottlieb Winter** is best matched by the Gottlieb born at Kulm on 10 January 1855 to Martin Winter and Karolina Tiede. Martin and Caroline, 53 and 52, were living a few farms away in 1880.[^c1880][^gbirth] A cousin of the same name, born in 1859, was still single then.
-- **Marriage.** January 1877. The tree has the 10th, the index the 14th, with the bride as *Justine* Isaak.[^marriage] Justine, born in 1858, was Wilhelmina’s sister. The later births and every American record have Wilhelmine, so I take *Justine* for a mistake in the entry or index. **Check the film.**
-- **Emigration.** Magdalena was born at Kulm on 1 September 1878. In June 1880 the couple was in Armstrong County with her, one year old.[^c1880][^magdalena] In 1910 both gave 1880 as the year they came.[^c1910]
+- **Marriage.** January 1877. The tree has the 10th, the index the 14th, with the bride as *Justine* Isaak.[^marriage] Justine, born in 1858, was Wilhelmina’s sister. The later births and every American record have Wilhelmine, so I take *Justine* for a mistake in the entry or index. The real Justine [married Friedrich Schulz in 1878](karl-isaak-1796.md#gottfrieds-daughters-in-the-obituary-index). **Check the film.**
+- **Emigration.** Magdalena was born at Kulm on 1 September 1878. In June 1880 the couple was in Armstrong County with her, one year old.[^c1880][^magdalena] Wilhelmina’s sisters Justina Schulz and Karolina Schimke were next door and four doors away.[^c1880] In 1910 both gave 1880 as the year they came.[^c1910]
 - **Parkston.** In 1910 Gottlieb managed a hardware store and employed others. The family lived on Walnut Street in a house owned free. Four children were at home: John, 20, Dena, 18, Gotthilf, 16, and Solomon, 13. Wilhelmina had six living. The number born looks like *4* and is probably 14.[^c1910]
 - Gottlieb died in 1917, listed as 63, and is in the Protestant cemetery at Parkston.[^stones]
 
@@ -62,5 +62,5 @@ I found no Lydia Winter married to an Isaak. The marriages between the families 
 [^gbirth]: Same file, Winter, Gottlieb, 1884075/1 p. 578 no. 4, and 13 August 1859, 1884093/2 p. 82 no. 60.
 [^marriage]: Drefs, [marriages 1870–79](https://www.odessa3.org/collections/stpete/bess/link/bess187m.txt), Winter–Isaak, Tarutino, 1895622/1 p. 305 no. 2.
 [^magdalena]: Drefs, [births 1870–79](https://www.odessa3.org/collections/stpete/bess/link/bes187xb.txt), Winter, Magdalene, mother Wilhelmine Isaak, 1895623/2 p. 336 no. 52.
-[^c1880]: [1880 census, Armstrong County, ED 93](../../sources/dakota/1880-census-armstrong-county-ed-93.md), dwellings 171, 186 and 187.
+[^c1880]: [1880 census, Armstrong County, ED 93](../../sources/dakota/1880-census-armstrong-county-ed-93.md), dwellings 167, 170, 171, 186 and 187.
 [^c1910]: 1910 census, Parkston, ED 231, [sheet 11A, lines 40–45](https://archive.org/details/13thcensus1910po1482unit/page/n227/mode/1up). · [Transcription](../../sources/dakota/johann-and-gottfried-isaak-census-1900-1940.md#gottlieb-winter-walnut-street-dwelling-63)
