@@ -26,7 +26,7 @@ A diphtheria epidemic struck the district a few years afterward. Pastor [Heinric
 
 ## The Isaak family
 
-The directory at the gate lists the Isaaks in four lots in Block 2. David and Hanna’s infant son Richard Arthur died on January 12, 1893, fourteen months before Harr gave the land. He was buried the next day. The directory lists him in Lot 17 with his sisters Anna and Josephine. Where he was first buried is unknown.[^directory][^richard]
+Four lots in Block 2 hold members of the Isaak family. David and Hanna’s infant son Richard Arthur died on January 12, 1893, fourteen months before Harr gave the land. He was buried the next day. Zion’s burial directory places him in Lot 17 with his sisters Anna and [Josephine](josephine-isaak-1885.md). Where he was first buried is unknown.[^directory][^richard]
 
 David and Hanna lost their daughter Anna Rosette, aged three, in July 1900.[^deaths] David’s mother, [Louise](louise-schulz-isaak-1838.md), was buried on May 3, 1905, after a service led by Reinhardt.[^louise] Her granddaughter Anna Netzer, aged ten, followed six weeks later.[^anna]
 

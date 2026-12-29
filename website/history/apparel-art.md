@@ -12,7 +12,7 @@ Apparel Art was a women’s clothing store at 217 Main Street in Cedar Falls, Io
 
 ## From dry goods to ready-to-wear
 
-In 1930 Albert and his brother Edward divided the work at the family’s [store in Eureka](mewing-isaak-hardware.md#the-variety-store). Edward and his wife took over home goods. Albert and Eva kept the dry goods department and added a line of ready-made women’s clothes. In 1935 Albert and Eva bought a store in Cedar Falls and specialized in women’s clothing.[^shop][^store][^iowa]
+In 1930 Albert and his brother [Edward](edward-isaak-1889.md) divided the work at the family’s [store in Eureka](mewing-isaak-hardware.md#the-variety-store). Edward and his wife took over home goods. Albert and Eva kept the dry goods department and added a line of ready-made women’s clothes. In 1935 Albert and Eva bought a store in Cedar Falls and specialized in women’s clothing.[^shop][^store][^iowa]
 
 Both Albert and Eva worked all 52 weeks of 1939. By 1940 the couple lived with their daughters Alice and [Allegra](allegra-mcbirney-1927.md) at 1021 West Second Street. Allegra remembered the house as a change from the apartment above the store in Eureka. In Cedar Falls the family lived a mile from work.[^iowa][^cfhouses][^store]
 
@@ -20,7 +20,7 @@ Both Albert and Eva worked all 52 weeks of 1939. By 1940 the couple lived with t
 
 Allegra recalled that her father hired an architect to design the shop. She remembered the contrast of chrome and glass with imported woods and rich fabrics, the rose-tinted mirrors and the lighted display boxes. As a teenager Allegra worked as a clerk. She designed the window displays and chose the outfits for the mannequins.[^store]
 
-In August 1944 the Cedar Falls telephone directory listed Apparel Art and Willoughby’s Dry Goods & Ready-to-Wear under women’s apparel shops. Babe’s Beauty Shop, at 217½ Main, advertised its location simply as “Above Apparel Art Shop.”[^cfcatalog][^cfsalon]
+In 1944 Apparel Art and Willoughby’s Dry Goods & Ready-to-Wear both sold women’s clothing in Cedar Falls. Upstairs at 217½ Main, Babe’s Beauty Shop advertised its location simply as “Above Apparel Art Shop.”[^cfcatalog][^cfsalon]
 
 ## Albert Isaak’s hangers
 

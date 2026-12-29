@@ -546,6 +546,22 @@ final class ArticleMarkdown extends Parsedown
         ]];
     }
 
+    // GitHub reads the relative file path. Serve the same photograph through the
+    // town archive only if the full path matches one of its published plates.
+    protected function inlineImage($Excerpt)
+    {
+        $image = parent::inlineImage($Excerpt);
+        $src = $image['element']['attributes']['src'] ?? '';
+        if (str_starts_with($src, HISTORY_REPO . 'research/')) {
+            $name = basename($src);
+            $file = eurekaPlate($name);
+            if ($file !== null && str_ends_with($file, '/' . substr($src, strlen(HISTORY_REPO)))) {
+                $image['element']['attributes']['src'] = '/eureka/archive/' . $name;
+            }
+        }
+        return $image;
+    }
+
     protected function inlineLink($Excerpt)
     {
         $link = parent::inlineLink($Excerpt);

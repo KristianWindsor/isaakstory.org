@@ -7,14 +7,22 @@ Each entry has a picture, a link and a sentence or two. The link’s clickable a
 - The encyclopedia’s picture is a list of its first five [articles](history.md).
 - The Map Gallery link goes away when `website/img/map-gallery.md` is removed.
 
+## Add an entry
+
+Every page at the top level of the site needs one, except the novel.
+
+1. Copy a `<section class="entry">` in index.php and put it beside related pages. Write its link, text and alt text.
+2. Add its picture to `website/home/` and to the table below.
+
 ## Replace a picture
 
-Pictures are 960 × 720 WebP files under 100 KB. Four are screenshots, so take them again if the page they show changes noticeably.
+Pictures are 960 × 720 WebP files under 100 KB. Five are screenshots, so take them again if the page they show changes noticeably.
 
 | File | Source |
 |---|---|
 | `eureka.webp` | [The store comparison](http://localhost:8000/eureka/#1893/photo/hardware), without the slider’s handle |
 | `globe.webp` | [The globe](http://localhost:8000/globe/#journey/europe) in a 600 × 450 window, just after the *Mosel* leaves Southampton, without anything over the map |
+| `dakota.webp` | [The 1880 map](http://localhost:8000/dakota/) in Compare, with the side panel closed, cropped to 4:3 around the divider, without the other controls |
 | `family-tree.webp` | [The family tree](http://localhost:8000/family-tree/) in a 600 × 450 window, without its header and footer |
 | `borders.webp` | [The map in 1815](http://localhost:8000/borders/#1815/kulm) in a 600 × 640 window, without the buttons on the map |
 | `novel.webp` | Pabianice Castle from chapter three, `website/img/photos/1814-pabianice-castle.jpg` |

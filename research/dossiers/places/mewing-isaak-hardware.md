@@ -12,6 +12,8 @@ related_ids:
   - charles-mewing-1861
   - david-isaak-1860
   - albert-isaak-1887
+  - edward-isaak-1889
+  - josephine-isaak-1885
   - gottlieb-isaak-1834
   - solomon-isaak-1865
   - eureka-south-dakota
@@ -21,13 +23,13 @@ related_ids:
 
 Last researched 2026-12-28.
 
-The store stood on the northwest corner of Main and Second in [Eureka](eureka-south-dakota.md), today G Avenue and 8th Street, on Lot 1, Block 2 of the Original Plat. David Isaak and Charles Mewing started the business in 1890 and put up the two-storey building in 1892.[^shop] The family still ran a shop in it in 1937. Keep four things apart: **the building, the land, the firm and the home upstairs**. They changed on different dates.
+The store stood on the northwest corner of Main and Second in [Eureka](eureka-south-dakota.md), today G Avenue and 8th Street, on Lot 1, Block 2 of the Original Plat. David Isaak and Charles Mewing started the business in 1890 and put up the two-storey building in 1892.[^shop] Edward and Hulda were still in the variety trade in 1940. Edward was retired near McAllen by April 1950, yet **Isaak’s Variety Store advertised in 1951**.[^joint][^texas][^booster] Keep four things apart: **the building, the land, the firm and the home upstairs**. They changed on different dates.
 
 **New finding.** The famous [exterior photograph](../../../website/img/photos/1892-eureka-hardware-store.jpg) matches neither early fire map. It shows open ground west of the store where the survey of November 1893 has three shops and that of October 1898 a grain warehouse. It was taken [before the shops went up or after they were gone](#when-was-the-exterior-photograph-taken).
 
-**Still unknown.** No deed shows how the firm got the lot. No record made at the time dates the apartment. We don’t know what happened to the building after 1942, or whether it still stands.
+**Still unknown.** No deed shows how the firm got the lot. No record made at the time dates the apartment. We don’t know when the family relinquished the stock, who next held the building after 1942 or how much still stands.
 
-**Resume here.** Ask the McPherson County Register of Deeds for the grantee index to **Lot 1, Block 2, Original Plat**, for 1887–1900 and from 1942 on. The first range could name the partners who bought it and date each one’s exit. The second would show who followed Edward.
+**Resume here.** Ask the McPherson County Register of Deeds for the grantee index to **Lot 1, Block 2, Original Plat**, for 1887–1900 and the grantor index under Edward R., Hulda and their possible successors from 1942 on. The first range could name the partners who bought it and date each one’s exit. The second could identify who followed Edward as owner of the lot.
 
 ## The corner, survey by survey
 
@@ -65,7 +67,21 @@ The name on the building is **MEWING & ISAAK**, in raised letters under a worn d
 
 **Why it broke up.** Customers bought on credit, and “after three or four years” the partners learned that this one or that had moved away. “There was not enough work and income for all of us.” Sailer and Solomon got back a few notes and a small part of their shares. Gottlieb “left the business empty handed”.[^memoir]
 
-**After David.** Edward ran the store alone until Albert returned from France in 1919. Albert and Eva managed it from 1925 to 1930, and the two couples divided it from 1930 to 1935. Then Edward and his wife carried on.[^shop] See [Albert’s dossier](../people/albert-isaak-1887.md#two-couples-in-one-store).
+### Who ran the store after 1917?
+
+The last two generations can now be followed past the retrospective account. No instrument here conveys merchandise or specifies partnership fractions.
+
+| Date | Work in the business | What it establishes about ownership |
+|---|---|---|
+| 1901–17 | After Hetzler’s departure, all three older children helped. A 1905 ad puts North American Storage’s cream station in the building. Polk calls Albert its manager. His own offer in November 1906 was 23c. The April 1910 census has two clerks and one music teacher.[^shop][^storage][^polk][^cream][^ten] | David is called sole owner immediately before Hetzler joined in 1898. A return to sole ownership after 1901 is likely. The “and Sons” name cannot date the sons’ financial participation. |
+| December 1917–1919 | David’s pastor said father and sons managed it together. At the sudden death on 21 December, Albert was in the Army and Edward operated the shop alone until his return in 1919.[^funeral][^herold][^shop] | A change of operator. “David Isaak’s Sons” in the later advertisement does not show who inherited the inventory or assumed the debts.[^names] |
+| January–September 1920 | Line 48 in ward 2 has **Hannah**, widowed, “Clerk” and what reads “Store (Own)” with OA. Daughter Josephine taught at home and Edward was a clerk. In ward 1, Albert was a wage clerk in a general store.[^widow][^c20] | The strongest evidence that Hanna worked on her own account in the family shop. No shop is named and the last lines are dark. It does not distinguish sole ownership from a family interest. In September Gottlieb separately conveyed an interest in the **lot** to her.[^d1920] |
+| 1921–30 | Variety stock by June 1921. Albert and Eva managed in 1925–30, with Albert recorded as manager of a five-and-ten in April 1930. The separate wireless history puts Edward in Chicago for an undated interval.[^sb21][^shop][^c30][^radio] | Albert’s **$800** in the home column belongs to a residence. Even if it was the upstairs apartment, it is no valuation of the whole store.[^homevalue] |
+| 1930–40 | Edward and his wife took home goods. Albert and Eva kept dry goods and added women’s ready-to-wear. They bought in Iowa in 1935. Edward and his wife managed the remodeled Eureka shop. In April 1940 Ed R. was a variety-store proprietor and **Hulda** a saleswoman. Each had worked 48 hours in the reference week.[^shop][^joint] | E is employer, NP unpaid family worker. The census thus puts Edward in business for himself by 1940. Their home was recorded at $900. Zero wages on both lines cannot supply store income.[^instructions] |
+| 1942 | Hannah, Josephine, Albert F. and Eva deeded their undivided interests in Lot 1 to Edward R.[^d1942] | The consideration includes blood and affection, $1 and other valuable consideration. A **second** instrument on that page conveys a farm quarter to all three siblings. No basis to call $1 a shop price or to regard the farm as settlement of a buyout. |
+| 1950–51 | [Edward and Hulda in Texas](../people/edward-isaak-1889.md#outside-mcallen), retired husband, in April 1950. Next year a school booster advertised **“ISAAK'S VARIETY STORE”** as “School Supply Headquarters,” phone 120. The family chart describes Edward’s Eureka career in the past tense.[^texas][^booster][^tree] | The trading name outlasted Edward’s reported retirement. The notice names no proprietor or address. It cannot place Edward in the shop or settle who owned the premises in 1951. |
+
+See [Albert and Eva’s department](../people/albert-isaak-1887.md#two-couples-in-one-store) and [Josephine’s own studio](../people/josephine-isaak-1885.md#her-studio-her-household-and-her-property).
 
 ### Names, claimed and seen
 
@@ -160,6 +176,14 @@ Who used the upper floor before 1919 is unknown.
 
 From 1910 Edward Isaak and J. A. Gardner of the telephone company built wireless sets in a workshop “on the rear platform” of the store. Dr. J. O. F. Kraushaar wound the coils. The government ordered the station dismantled when the United States entered the war.[^radio] The call signs and dates conflict. See [News and radio](eureka-south-dakota.md#news-and-radio).
 
+## A possible successor in 1950
+
+**Check Ellis Sherburn first.** A week before the Hidalgo sheet began, the 1950 Eureka enumerator recorded a variety-store proprietor working 48 hours, **Ellis J. Sherburn**. His household is serial 62, not a street number. The name fits the husband in Jewel Sherburn’s obituary. Neither item names the store. A search for Sherburn, Sherburne, Isaak, variety and Ben Franklin has yet to tie him directly to the Isaaks.[^sherburn][^texas]
+
+There is a geographical clue. In 1940 Edward’s household (77) was followed after two intervening households by photographer Emanuel Heilman (80), whose son Lester was at home, and chiropractor Walter Wolf (81). In 1950 the three households following Sherburn were Lester Heilman, Walter Wolf and Emanuel Heilman. The studio history puts Emanuel’s purchase of the Golinski building west of Isaak’s. The schedules are **residential**. Even a match to the upstairs home would not establish a transfer of the business.[^neighborhood][^sherburn]
+
+Another five-and-ten, the **Ben Franklin Store**, advertised in the next available school annual in 1958. Compare R. A. Snell and AT-4-2412 in 1958 with “R. A. Small” and 4-2412 in 1959, then Snell again in 1960. In 1961 the ad named John and Adeline Haller and gave 4-4811. The 1960 and 1961 ads echo the school-supply slogan of 1951. The words are generic and the telephone system had changed. These notices alone cannot connect either store or site. Check the town papers for these names and Ellis Sherburn between the two runs of yearbooks.[^franklin][^booster]
+
 ## After Edward
 
 - The building was “remodeled and redecorated” in 1935.[^shop]
@@ -170,6 +194,7 @@ From 1910 Edward Isaak and J. A. Gardner of the telephone company built wireless
 
 | Source | What it adds | Limits | How to access |
 |---|---|---|---|
+| 1920–50 federal schedules, school advertisements and family chart[^sherburn][^neighborhood][^franklin][^widow][^c20][^c30][^joint][^texas][^booster][^tree] | Shift from clerks to proprietors, retirement, continued name | Household occupations rarely identify the firm. The 1951 notice gives the number, not the owner | Scans linked below |
 | [Fire insurance maps, 1893–1921](../../sources/dakota/eureka-sanborn-fire-insurance-maps-1893-1921.md)[^sb93] | Size, height, use and neighbors on five dates | Show uses, not owners. Upstairs homes may be missed | Library of Congress |
 | [Town history, 1937](../../sources/dakota/eureka-1887-1937.md#isaaks-variety-store)[^shop] | The only full list of partners, dates and departments | No byline. The book warns that it relies on hearsay | Repository transcription |
 | [Gottlieb’s memoir](../../sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)[^memoir] | A partner’s account of the failure | Written 1914, read in translation | Repository |
@@ -184,7 +209,8 @@ From 1910 Edward Isaak and J. A. Gardner of the telephone company built wireless
 - **Directories.** The 1888 Polk gazetteer predates the firm. The 1906–07 edition lists “Isaac David, hardware and grocer”.[^polk] The editions between them are not on the Internet Archive.
 - **A picture of the rival store:** a web search on December 27, 2026 turned up “The Golden Rule Department Store in Eureka, South Dakota” at the [University of Minnesota](https://umedia.lib.umn.edu/item/p16022coll88:940). It hasn’t been opened, because the site refuses scripts. Check its date and rights in a browser.
 - **Museum links:** Northern State University [moved its collections](https://about.jstor.org/news/northern-state-joins-jstor-stewardship-charter-program/) to [JSTOR](https://www.jstor.org/site/northern-state-university/), and the old addresses end in “not found”. Search there in a browser for “Mewing and Isaak Building” (no. 70), “Isaak & Mewing Hardware Store Interior” (328), “Eureka Wheat Market” (768) and “Eureka Band” (771). Then link the articles, the photo gallery and the 3D town’s `sources.json` to the new addresses. Other dossiers still cite the old ones by number.
-- **Try next:** letterheads or invoices, the 1902–1916 state gazetteers, Rock Island Plow Company dealer lists, and the *Northwest Blade* for 1935 and 1942.
+- **Search on 28 December 2026.** The [school archive](https://www.eureka.k12.sd.us/browse/227631) jumps from 1951 to 1958. Text searches and a check of the Ben Franklin ads in 1958–61 found no secure continuation of the Isaak name or number. OCR misses ads. Dr. Richard Isaak is a different advertiser. No negative inference about a closing date. For the earlier decades see [newspaper coverage](../people/edward-isaak-1889.md#search-coverage).
+- **Try next.** At the [McPherson Clerk of Courts](https://dakotaathome.sd.gov/search/f4c5bd7c-e7ac-538e-938f-7abdb0e8ff36), ask for David Isaak’s probate index entry from December 1917 through 1920, inventory, outstanding accounts, any authority to continue trading and final distribution. Repeat for Hannah, February 1944. A catalog search did not produce the files. Check Eureka telephone directories for **120** from 1942 through 1958, including the reverse or business section. A change at the same number would target weeks to check in the *Northwest Blade* for a change of management, sale or new address. Start with 1935, 1942 and 1949–52. Compare letterheads or invoices, the 1902–16 state gazetteers and Rock Island Plow Company dealer lists.
 
 ## Citations
 
@@ -220,3 +246,29 @@ From 1910 Edward Isaak and J. A. Gardner of the telephone company built wireless
 [^c00]: 1900 census, Eureka, ward 3, [sheet 5A](https://archive.org/details/12thcensusofpopu1552unit/page/n89/mode/1up), dwelling 88.
 [^c20]: [1920 census](../../sources/dakota/1920-census-eureka-albert-isaak.md), Eureka, ward 1, sheet 4B, dwelling 97.
 [^c30]: [1930 census](../../sources/dakota/1930-census-eureka-albert-isaak.md), Eureka, ward 1, sheet 2B, dwelling 48.
+
+[^widow]: 1920 census, Eureka, ward 2, ED 220, [7A, lines 48–50](https://archive.org/details/14thcensusofpopu1718unit/page/n491/mode/1up), family 161, especially cols. 26–28. [Household at the end of the bank extract](../../sources/dakota/1920-census-eureka-bank-workers.md). A dark stripe crosses the bottom. The previous family ends with Otilla Sprick’s “none.”
+
+[^tree]: Richard A. Isaak, [*Isaak Familytree*](../../sources/dakota/isaak-family-tree-1952.md#david-isaak-of-eureka), dated 8 March 1952, Second Son Karl → Gottlieb → David. Family compilation with later additions. “Now” need not refer to the date on the chart.
+
+[^instructions]: U.S. Bureau of the Census, 1940 instructions, [paras. 467–68](https://www.archives.gov/files/research/census/1940/complete-instructions.pdf#page=53) on grade or equivalent, [482](https://www.archives.gov/files/research/census/1940/complete-instructions.pdf#page=57) on 1935 residence, [569](https://www.archives.gov/files/research/census/1940/complete-instructions.pdf#page=75) on E, OA and NP, [576 and 584](https://www.archives.gov/files/research/census/1940/complete-instructions.pdf#page=79) on weeks and wages, [591–93](https://www.archives.gov/files/research/census/1940/complete-instructions.pdf#page=81) on the $50 question. Hours on the form refer to 24–30 March 1940.
+
+[^joint]: 1940 census, Eureka, ED 45-2, T627 roll 3861, [5A lines 25–27](https://nara-1940-census.s3.amazonaws.com/population-schedules/sd/mcpherson-county/ed/45-2/m-t0627-03861-00580.jpg), dwelling 77. [Two households](../../sources/dakota/1940-census-eureka-isaak-households.md), including Ed R. and Hulda, omitting the niece.
+
+[^texas]: 1950 census, Hidalgo County, Texas, [ED 108-44, sheet 16, lines 17–18](https://nara-1950-census.s3.amazonaws.com/1950census/43290879-Texas/43290879-Texas-124779/43290879-Texas-124779-0017.jpg), schedule 5968385, dwelling serial 117. [Extract](../../sources/dakota/1950-census-hidalgo-edward-isaak.md). [NARA Texas guide](https://nara-1950-census.s3.amazonaws.com/metadata/html/tx.html), search 108-44 for boundaries.
+
+[^booster]: Eureka High School, [1951 yearbook, p. 50](https://core-docs.s3.amazonaws.com/documents/asset/uploaded_file/1366953/1951.pdf#page=54), PDF image 54, “EHS Boosters,” fourth notice down on the right opposite Eureka Equity Exchange. [School archive](https://www.eureka.k12.sd.us/browse/227631).
+
+[^cream]: [*Die Eureka Post*, 14 November 1906, image 6](https://www.loc.gov/resource/sn99062854/1906-11-14/ed-1/?sp=6), Albert’s notice above Emma Schwalen.
+
+[^ten]: [1910, Eureka, ED 299, 3B](https://archive.org/details/13thcensus1910po1483unit/page/n394/mode/1up), lines 84–88. [Extract](../../sources/dakota/1910-census-eureka-david-isaak.md).
+
+[^funeral]: [Life of David Isaak](../../sources/dakota/david-isaak-1860-1917-obituary.md), read 23 December, paragraphs beginning “Three years after” and “David Isaak is survived.” Header year conflicts with the [church index](https://www.odessa3.org/collections/churches/link/eurekad.txt), no. 376.
+
+[^homevalue]: [1930, Eureka, ED 45-2, 2B](https://archive.org/details/15thcensus2227unit/page/n11/mode/1up), Albert F. Isaak, line 66, cols. 7–9, O, 800, R. These columns are outside the extract.
+
+[^sherburn]: 1950, Eureka, [ED 45-2, sheet 6](https://nara-1950-census.s3.amazonaws.com/1950census/43290879-South_Dakota/43290879-South_Dakota-054633/43290879-South_Dakota-054633-0007.jpg), started 4 April, line 19, cols. 7 and 19–20c, then lines 23, 26 and 30. Compare [Jewel Sherburn’s obituary](https://www.schoolerfuneralhome.com/obituaries/jewel-sherburn), Schooler Funeral Home, paragraph naming her husband. No store identification. Accessed 28 December 2026.
+
+[^neighborhood]: [1940, ED 45-2, sheet 5A](https://nara-1940-census.s3.amazonaws.com/population-schedules/sd/mcpherson-county/ed/45-2/m-t0627-03861-00580.jpg), lines 25–39, and [*Eureka 1887–1937*, p. 275](../../sources/dakota/eureka-1887-1937.md#heilmans-studio), “Heilman’s Studio,” opening paragraph.
+
+[^franklin]: Eureka High School yearbooks, Ben Franklin Store advertisements. [1958, p. 48](https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/2122/Esd/8b59f1b4-db9f-40fd-bf3e-99b1af1b8a59/1958.pdf?disposition=inline#page=50), right column, [1959, p. 46](https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/2122/Esd/aef3e4d0-c882-4bf1-94cc-c319a6b2daf1/1959.pdf?disposition=inline#page=50), center, [1960, p. 48](https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/2122/Esd/f8eaa341-5758-41f3-a91b-c41456bfeee8/1960.pdf?disposition=inline#page=52), top center, [1961, p. 59](https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/2122/Esd/effbea4b-72ec-4886-8fe9-9f8d9ec5492e/1961.pdf?disposition=inline#page=63), lower left. Scans checked 28 December 2026. Compare the telephone number across the spelling change.
