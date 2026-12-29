@@ -1,6 +1,6 @@
 # Photo Gallery
 
-[The Isaaks](/photo-gallery#isaaks) · [Apparel Art](/photo-gallery#apparel-art) · [Jack and Allegra](/photo-gallery#mcbirneys) · [Album portraits](/photo-gallery#portraits)
+[The Isaaks](/photo-gallery#isaaks) · [Apparel Art](/photo-gallery#apparel-art) · [Album portraits](/photo-gallery#portraits) · [Jack and Allegra](/photo-gallery#mcbirneys)
 
 ---
 
@@ -122,7 +122,7 @@ Albert and Eva bought a store in Cedar Falls in 1935. As a teenager, Allegra arr
 
 ---
 
-<h2 id="mcbirneys">Jack and Allegra</h2>
+<h2 id="portraits">Album portraits</h2>
 
 ![Allegra kneels on a sidewalk, holding a large dog by the collar](/img/photos/allegra-isaak-with-dog.jpg)
 
@@ -139,6 +139,26 @@ Albert and Eva bought a store in Cedar Falls in 1935. As a teenager, Allegra arr
 ![Jack wears a checked jacket and a green tie](/img/photos/jack-mcbirney-portrait.jpg)
 
 *[Jack McBirney](/history/jack-mcbirney-1928). Portrait signed “Austin.” McBirney family collection.*
+
+---
+
+![Jack smiles in a checked jacket and tie against a shaded backdrop](/img/photos/mcbirney-album-studio-portrait.jpg)
+
+*Studio portrait of Jack McBirney. McBirney family collection.*
+
+---
+
+![Jack in uniform props himself on one elbow on a blanket outdoors](/img/photos/mcbirney-album-army-uniform.jpg)
+
+*Jack McBirney in his Army uniform. McBirney family collection.*
+
+---
+
+<h2 id="mcbirneys">Jack and Allegra</h2>
+
+![Allegra in a floral dress and Jack in a double-breasted suit stand in front of a parked car](/img/photos/mcbirney-album-couple-by-car.jpg)
+
+*[Allegra](/history/allegra-mcbirney-1927) and [Jack McBirney](/history/jack-mcbirney-1928) beside a car. Flowers decorate the corners of the print. McBirney family collection.*
 
 ---
 
@@ -181,25 +201,5 @@ Source: [ELCA Archives on Flickr](https://www.flickr.com/photos/elcaarchives/481
 *The McBirneys with the Canadian Sunday School Mission van. McBirney family collection.*
 
 Jack used a van to hold [Bible classes for children in St. John’s](/history/faith-bible-chapel-st-johns#casey-street), Newfoundland.
-
----
-
-<h2 id="portraits">Other portraits from the McBirney family album</h2>
-
-![A woman in a floral dress and a man in a double-breasted suit stand in front of a parked car](/img/photos/mcbirney-album-couple-by-car.jpg)
-
-*A couple beside a car. Flowers decorate the corners of the print. McBirney family collection.*
-
----
-
-![Studio portrait of a smiling young man in a checked jacket and tie](/img/photos/mcbirney-album-studio-portrait.jpg)
-
-*A young man in a checked jacket and tie. McBirney family collection.*
-
----
-
-![A young man in uniform props himself on one elbow in front of a line of trees](/img/photos/mcbirney-album-army-uniform.jpg)
-
-*A soldier resting on a blanket. McBirney family collection.*
 
 ---

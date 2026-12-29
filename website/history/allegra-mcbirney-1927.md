@@ -65,6 +65,10 @@ On January 10, 1950, the *Daily* printed an announcement from Lagunita Court of 
 
 In February 1951 the *Daily* published a letter signed Allegra McBirney defending the Swedish film *The Children* against two of the paper’s critics. She admired the film’s simplicity. “Seems it’s a sign of weakness to give credit to anything like that once you’re in college,” she wrote. One critic spent part of the weekend in the library looking for other reviews and answered her in Tuesday’s paper.[^critics]
 
+![Allegra wears a floral dress and Jack a double-breasted suit as they pose in front of a car](../img/photos/mcbirney-album-couple-by-car.jpg)
+
+*Allegra and Jack McBirney. Flowers decorate the corners of the print. McBirney family collection.*
+
 ## Writing in Santa Barbara
 
 The McBirneys settled in Santa Barbara, California, where Jack worked as a civil engineer. They raised six children. Allegra turned her notes on what the children said and did into [*Little Stories from Mike’s House*](little-stories-from-mikes-house.md), published by Moody Press in 1960.[^obit][^family][^cupboard][^mike]

@@ -25,9 +25,17 @@ Stanley was an agricultural engineer. He headed the U.S. Department of Agricultu
 
 By 1946 Jack and Jim were seniors at Fort Collins High School. The school yearbook lists both brothers in basketball and track. Jack served as secretary of the school’s Hi-Y club and Jim as treasurer.[^lambkin]
 
+![Jack in uniform lies on a blanket outdoors, leaning on one elbow](../img/photos/mcbirney-album-army-uniform.jpg)
+
+*Jack McBirney in his Army uniform.[^va] McBirney family collection.*
+
 ## Stanford and Santa Barbara
 
 At Stanford University, James studied industrial engineering and Jack studied civil engineering. Jack played on the freshman basketball team in 1948. Coming off the bench against Mission High School, he tied teammate Paul Watson for the scoring lead with nine points.[^stanford][^frosh]
+
+![Jack smiles in a checked jacket and tie against a shaded backdrop](../img/photos/mcbirney-album-studio-portrait.jpg)
+
+*Studio portrait of Jack McBirney. McBirney family collection.*
 
 Both brothers joined Phi Delta Theta. In a 1949 bowling match, Jack’s spare on the last ball gave the fraternity a one-point win.[^phi][^bowling]
 
