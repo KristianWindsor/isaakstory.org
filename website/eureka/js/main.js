@@ -594,6 +594,8 @@ async function start() {
     if (!album.dialog.open) riding.update(dt, shown.life, guide.page);
     // Nobody breaks the town while a visitor compares it with a photograph or takes the tour.
     others.update(dt, now, riding, controls.still, controls.still || tour.open || finder.active || finder.held || album.dialog.open);
+    // Once nobody moves any more, each page puts back what its visitor has knocked over, and so the whole town is reset.
+    if (riding.crash?.begun && others.quiet(now)) riding.endCrash();
     // On the way to a stop, wait for the camera to set off and make it one move.
     const waiting = tour.moving && !finder.active;
     if (!waiting && (controls.offsetX !== aside.x || controls.offsetY !== aside.y)) slide(controls.still ? 1 : 1 - Math.exp(-dt * 8));

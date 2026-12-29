@@ -167,12 +167,13 @@ await withScripts(async (load) => {
     frame() {
       const { riding, others } = this;
       if (riding.motion) {
-        riding.motion.speed = others.out || this.parked ? 0 : 1; // it has to set off once
+        riding.motion.speed = this.rolling || !others.out && !this.parked ? 1 : 0; // it has to set off once
         if (this.life.wreckage.houses.size) riding.crash ??= new Crash(riding);
         riding.crash?.advance(FRAME, riding);
       }
       others.update(FRAME, clock, riding, false, !!this.tour);
       if (others.line?.readyState === 0 && !this.offline) others.line.open();
+      if (Page.tidy && riding.crash?.begun && others.quiet(clock)) this.reset(); // as main.js does
       check(this.town.site.displaced.size === (this.tour ? 0 : this.loose.size), 'The empty lots are those of the loose buildings');
     }
   }
@@ -472,6 +473,26 @@ await withScripts(async (load) => {
   pass(2);
   const loose = agree('After the chaos');
   check(hits > 3 && taken && loose.length, `Not much of a chaos: ${hits} hits, ${taken} taken over, ${loose.length} loose`);
+
+  // Once nobody has moved for a minute, the town is whole again, although all of them are still there. A single rider who
+  // still moves keeps everything as it is.
+  ann.ram(index);
+  settle();
+  Page.tidy = true;
+  const roll = (page) => { page.rolling = true; pass(.5); page.rolling = false; };
+  roll(ann);
+  pass(15);
+  roll(ben);
+  pass(50);
+  check(agree('While somebody moves').includes(index), 'Nothing is put back within a minute of Ben’s last move');
+  pass(12);
+  for (const page of pages) check(page.whole() && page.riding.motion, 'After a minute of quiet the town is whole');
+  check(!service.owners.size, 'and the service knows');
+  roll(ann);
+  ann.ram(index);
+  settle();
+  check(agree('After the quiet').includes(index), 'It can be knocked over again');
+  Page.tidy = false;
 
   // In the end everyone gets off, and every town is as it was.
   for (const page of pages) page.leave();

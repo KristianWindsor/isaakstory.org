@@ -114,6 +114,7 @@ export class Crash {
       const { person, thing } = body.plan;
       if (type === 'release') {
         if (thing) this.loosen(thing, body);
+        else if (this.theirs.houses.get(body.key)?.model) this.houses.push(this.theirs.give(body.key, body));
         else {
           this.theirs.forget(body.key); // somebody has just hit it too, but that hasn't been seen yet
           this.houses.push(new FlyingBuilding(life.town, body));

@@ -18,6 +18,7 @@ const REPEAT = 5000;   // between two reports of a building at rest, in case the
 const HAND = 120;      // how long a report is kept in hand, so that the next one is there when it's needed
 const CARRY = 300;     // how long a ride goes on without news
 const GONE = 5000;     // until a ride is over that one hears nothing more of
+const QUIET = 60000;   // without anybody moving, until the town is put back
 const ASK = 15000;     // between two messages that ask for an answer, to know that the line still works
 const ANSWER = 8000;   // how long to wait for one
 const SOON = 1000;     // until the first try to get a lost line back. Each one after that waits twice as long
@@ -26,6 +27,10 @@ const SELDOM = 120000; // at most
 const ASLEEP = 2; // how cannon-es marks a body at rest
 const angle = a => Math.atan2(Math.sin(a), Math.cos(a));
 const round = (v, places) => +v.toFixed(places);
+
+/** Is a ride under way, going by two reports of its place, heading, speed and so on? Being put somewhere else, as when
+ *  a building comes back where it stood, isn't moving. */
+const moves = ([, , yaw, speed, , lift], last) => !last || speed !== 0 || lift !== 0 || Math.abs(yaw - last[2]) > 1e-3;
 
 /** A local preview keeps the service 1,000 ports above the site. */
 function address() {
@@ -47,10 +52,11 @@ class Ride {
     this.age = 0; // in seconds, as far as there was anything to see
   }
 
+  /** Returns whether the ride has moved. */
   hear(report, now) {
     this.heard = now;
     const last = this.reports.at(-1), late = now - report[0];
-    if (last?.[0] >= report[0]) return;
+    if (last?.[0] >= report[0]) return false;
     if (last) report[3] = last[3] + angle(report[3] - last[3]);
     // A ride that stood while the line was stuck sets off here only now.
     if (last?.[4] === 0 && this.time > report[0]) this.time = report[0];
@@ -60,6 +66,7 @@ class Ride {
     this.best = Math.min(late, (this.best ?? late) + .1);
     this.lag = this.age < 1 ? this.best : Math.min(Math.max(late, this.lag - 3), this.best + 400);
     this.reports.push(report);
+    return moves(report.slice(1), last?.slice(1));
   }
 
   update(dt, now, still) {
@@ -116,8 +123,13 @@ export class Others {
   /** Show who rides in this year. Whoever was seen in the last one stays there. */
   visit(year, life) {
     this.leave();
-    Object.assign(this, { year, life, wreckage: wreckageOf(life) });
+    Object.assign(this, { year, life, wreckage: wreckageOf(life), stirred: performance.now() });
     this.ask(performance.now());
+  }
+
+  /** Has no ride moved for a minute, neither the visitor's nor anybody else's? */
+  quiet(now) {
+    return now - this.stirred > QUIET;
   }
 
   /** Everything of theirs has to be gone before a town is taken down. */
@@ -173,7 +185,7 @@ export class Others {
   report(now, { motion: m, chosen, crash }) {
     if (!m) {
       if (this.out) this.putBack({ ride: null });
-      this.out = this.crash = null;
+      this.out = this.crash = this.place = null;
       return;
     }
     // The visitor has put everything back.
@@ -183,6 +195,8 @@ export class Others {
     if (!this.out && !m.speed && !m.turn && !crash?.houses.length) return;
     if (!this.out) this.since = now; // each ride has a clock of its own, so that nobody can link two of them
     const place = [round(m.x, 2), round(m.z, 2), round(angle(m.yaw), 4), round(m.speed, 2), round(m.steer, 2), round(m.lift, 2), round(m.turns, 3)];
+    if (moves(place, this.place)) this.stirred = now;
+    this.place = place;
     // `at` is what the page has heard of so far. The service needs it to tell who was the first to hit a building.
     // Until it has said where to begin, nobody hears of any.
     const { line, at } = this, moved = at === null ? [] : crash?.moved(line, now - REPEAT) ?? [];
@@ -222,7 +236,7 @@ export class Others {
       // Cars have changed since, and horses have gone.
       if (this.life.meet ? !RIGS[kind]?.car?.modern : kind !== 'auto' && kind !== 'saddle') continue;
       if (!this.rides.has(id)) this.rides.set(id, new Ride(this.life, kind, own, report));
-      this.rides.get(id).hear(report, now);
+      if (this.rides.get(id).hear(report, now)) this.stirred = now;
     }
     for (const id of gone) this.part(id);
     if (this.at === null) return;
