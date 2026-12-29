@@ -73,6 +73,7 @@ What scenes.json describes is the moment of the photograph. The rest of the time
 - `stroll` is a closed walk for people who go together, like the women with the baby carriage. It has to pass through their marks. `strolls` puts a person or a thing on it, and `walks` is their place in the party, in feet ahead and to the right.
 - [bustle.js](../website/eureka/js/bustle.js) moves the wagons and the everyday townspeople. Each of the `rounds` names a wagon by its place in `rigs`, counting from 0 and on into `crowd`. `up` backs it up so many feet and brings it forward again. `wide`, `on` and `back` send it round a loop instead, with a `left` turn if asked.
 - The graphics card bends the limbs. [figures.js](../website/eureka/js/figures.js) and [posed.js](../website/eureka/js/posed.js) mark which part of the body each corner belongs to as they draw it. Whatever moves has its shadow in a second, smaller map that is drawn afresh in every frame.
+- Nobody sets out on a `stroll` or a long round while the tour’s camera is flying, because the visitor may turn back. If somebody still needs longer to get to their mark, [viewfinder.js](../website/eureka/js/viewfinder.js) slows the flight a little.
 - With reduced motion everyone stays as in the photographs.
 
 Run `scripts/check-people.mjs`, with a year for a single town, after moving anyone. It lets the towns run for a while and brings the camera to every photograph, and fails if somebody walks through a wall, a wagon or a neighbor, jumps, or misses a mark.

@@ -153,7 +153,7 @@
       "why": "Wagons and people in the yard, p. 113, placed by their size and their column in the photograph. The yard in the model lies about five feet higher than in the picture, so the nearest rigs stand a fifth closer than they were. The crowd stands for the teams farther back.",
       "clear": [[[347, 822], [400, 800], [470, 850], [535, 872], [480, 920], [434, 993], [352, 872], [346, 826]]],
       "rigs": [
-        ["load", 380, 852.3, 131, "white"], ["load", 374.2, 859.9, 160, "white"], ["bare", 393.8, 849.4, 288, "black"], ["load", 405.1, 844, 40, "brown"],
+        ["load", 380, 852.3, 131, "white"], ["load", 374.2, 859.9, 160, "white"], ["team", 393.2, 850.2, 280, "black"], ["load", 405.1, 844, 40, "brown"],
         ["load", 402.5, 861.6, 39, "bay"], ["load", 385.7, 875.2, 68, "black"], ["load", 400.6, 882.9, 219, "bay"], ["load", 421.6, 901.3, 39, "white"],
         ["load", 401, 903, 39, "black"], ["load", 432.2, 873.8, 39, "grey"], ["load", 438.9, 898.7, 129, "brown"], ["load", 422.9, 856.8, 219, "brown"]
       ],
@@ -178,8 +178,9 @@
         { "who": "Child on the sacks", "at": [381.3, 854.9], "on": 5.35, "tall": 4, "hat": "charcoal cap", "coat": "charcoal jacket", "legs": "charcoal trousers", "buttoned": true },
         { "who": "Man in a long coat on the sacks", "at": [375.1, 860.6], "on": 5.35, "tall": 5.7, "hat": "black cap", "coat": "charcoal overcoat", "hem": 1.1, "legs": "charcoal trousers" },
         { "who": "Man in a dark suit on the sacks", "at": [374.2, 862.7], "on": 5.35, "tall": 5.9, "hat": "black visor", "coat": "black jacket", "legs": "black trousers", "vest": "black", "hands": ["down", "hip"] },
-        { "who": "Woman in a dark shawl on the wagon", "at": [395.2, 849], "on": 4.2, "seated": true, "face": 300, "tall": 5.2, "woman": true, "shirt": "charcoal", "legs": "charcoal trousers", "shawl": "charcoal", "hair": "black", "collar": "none", "hands": ["lap", "lap"] },
-        { "who": "Child in a pale headscarf", "at": [394.7, 850.5], "on": 4.2, "seated": true, "face": 300, "tall": 4.1, "woman": true, "shirt": "pale", "legs": "grey trousers", "shawl": "cream", "hair": "brown", "collar": "none", "hands": ["lap", "lap"] },
+        { "who": "Woman in a dark shawl on the wagon", "at": [394.6, 849.55], "on": 4.2, "seated": true, "face": 300, "tall": 5.2, "woman": true, "shirt": "charcoal", "legs": "charcoal trousers", "shawl": "charcoal", "hair": "black", "collar": "none", "hands": ["lap", "lap"] },
+        { "who": "Someone in a dark cap between the two", "at": [393.8, 850.35], "on": 4.2, "seated": true, "face": 300, "tall": 5.5, "hat": "black cap", "coat": "charcoal jacket", "buttoned": true, "legs": "charcoal trousers", "hands": ["lap", "lap"] },
+        { "who": "Someone in a pale headscarf", "at": [394.15, 851.4], "on": 4.2, "seated": true, "face": 300, "tall": 5.1, "woman": true, "shirt": "pale", "legs": "grey trousers", "shawl": "cream", "hair": "brown", "collar": "none", "hands": ["lap", "lap"] },
         { "who": "Man between two sacks", "at": [388.1, 874.7], "on": 5.35, "tall": 5.7, "hat": "black brim", "coat": "charcoal jacket", "legs": "charcoal trousers", "vest": "charcoal" },
         { "who": "Man seated on the load", "at": [384.1, 876.1], "on": 5.35, "seated": true, "tall": 5.5, "hat": "charcoal cap", "coat": "charcoal jacket", "legs": "charcoal trousers", "buttoned": true, "hands": ["lap", "lap"] },
         { "who": "Man behind the loaded wagon", "at": [388.5, 881.3], "tall": 5.6, "hat": "charcoal visor", "coat": "charcoal jacket", "legs": "charcoal trousers", "vest": "charcoal" },

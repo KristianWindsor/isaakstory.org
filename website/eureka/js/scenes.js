@@ -302,7 +302,6 @@ export function stage(life, scenes, views) {
     const party = (players.groups.get(s.view) || []).filter(p => p.stroll);
     if (party.length) {
       const mean = k => party.reduce((n, p) => n + p.mark[k], 0) / party.length, stroll = new Stroll(s.stroll, [mean('x'), mean('z')]), { x, z, dx, dz } = stroll.at(0);
-      stroll.lead = party[0];
       for (const p of party) Object.assign(p, { stroll, beside: [(p.mark.x - x) * dx + (p.mark.z - z) * dz, (p.mark.z - z) * dx - (p.mark.x - x) * dz] });
     }
     rooms.set(s.view, { solid, room: s.floors });

@@ -210,7 +210,7 @@ export class Viewfinder {
     const pan = around(e.y, yaw) - sweep / 2;
     const far = a.p.distanceTo(b.p), turn = via ? Math.abs(sweep) : a.q.angleTo(b.q);
     const rise = Math.max(0, clamp((far - 80) * .2, 0, 170) - Math.abs(a.p.y - b.p.y) / 2);
-    const seconds = far + turn < .1 ? .3 : clamp(Math.max(1 + Math.sqrt(far) * .105, .5 + turn * 1.35), 1.4, via ? 5.5 : 4.8);
+    let seconds = far + turn < .1 ? .3 : clamp(Math.max(1 + Math.sqrt(far) * .105, .5 + turn * 1.35), 1.4, via ? 5.5 : 4.8);
     // Swing round what the camera faces on the way, instead of passing over it.
     const way = b.p.clone().sub(a.p).setY(0).normalize();
     const out = new THREE.Vector3(Math.sin(yaw), 0, Math.cos(yaw)).projectOnPlane(way).multiplyScalar(Math.min(far * .4, 120) * smooth(0, 1.5, turn));
@@ -234,6 +234,8 @@ export class Viewfinder {
         const swap = aged ? 0 : far > NEAR ? .5 : before ? 1 : 0;
         // Someone who can't walk to the picture in time has to change places under the last frame.
         if (swap && this.plain && (!to || this.punctual(to.id, seconds))) this.uncover();
+        // Nothing can cover them in mid-flight. Turning back to people in full view, take a little longer.
+        if (before && to && this.set?.view?.id === to.id) while (seconds < 6 && !this.punctual(to.id, seconds)) seconds += .2;
         const dissolve = aged ? .6 : this.cover ? .3 : 0;
         const overlook = via ? 1 : views.every(v => v && !v.elevated) ? smooth(100, 160, rise) : 0;
         return { from: a, bend, seconds, ease: sway, dissolve, swap, set: this.set, overlook, via, sweep, pan,

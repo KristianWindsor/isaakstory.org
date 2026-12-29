@@ -13,7 +13,7 @@ const faults = new Set(), fail = text => { if (faults.size < 40) faults.add(text
 const count = { people: 0, wagons: 0, walkers: 0, arrivals: 0 };
 
 await withScripts(async load => {
-  const [{ Town }, { Life }, { Terrain }, { addPhotographers }, { rides }, { take }] = await Promise.all(['town.js', 'life.js', 'ground.js', 'photographs.js', 'traffic.js', 'mount.js'].map(load));
+  const [{ Town }, { Life }, { Terrain }, { addPhotographers }, { rides }, { take }, { Surroundings }] = await Promise.all(['town.js', 'life.js', 'ground.js', 'photographs.js', 'traffic.js', 'mount.js', 'things.js'].map(load));
   const { views } = data('views'), skins = { color: null, relief: null, mean: [] }, terrain = new Terrain(data('terrain'));
   const place = { ...data('town'), looks: data('looks').buildings, continuity: data('continuity').buildings, scenes: data('scenes').scenes.map(s => ({ ...s, years: views.find(v => v.id === s.view).years })) };
   for (const year of years) for (const density of [1, .5]) {
@@ -37,10 +37,11 @@ await withScripts(async load => {
     const close = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
     let last = null;
     const watch = (hurry, crowded) => {
-      const now = new Map([...players.list, ...wagons, ...bustle.walkers].map(p => [p, [p.x, p.z]]));
-      if (last) for (const [p, [x, z]] of now) {
-        const [a, b] = last.get(p), far = Math.hypot(x - a, z - b) / STEP;
+      const now = new Map([...players.list, ...wagons, ...bustle.walkers].map(p => [p, [p.x, p.z, p.yaw ?? Math.atan2(p.dz, p.dx)]]));
+      if (last) for (const [p, [x, z, yaw]] of now) {
+        const [a, b, was] = last.get(p), turn = Math.abs(Math.atan2(Math.sin(yaw - was), Math.cos(yaw - was))), far = Math.hypot(x - a, z - b) / STEP;
         if (far > hurry * (p.rig || wagons.includes(p) ? 1.5 : 1)) fail(`${here}: ${names.get(p) || p.name} moves at ${far.toFixed(1)} feet per second`);
+        if (turn > .45) fail(`${here}: ${names.get(p) || p.name} spins round by ${turn.toFixed(1)} in a moment`);
       }
       last = now;
       if (!crowded) return;
@@ -63,7 +64,8 @@ await withScripts(async load => {
     for (const scene of scenes) for (const time of density < 1 ? [4] : [1.2, 4, 9]) {
       const punctual = life.punctual(scene, time), group = players.groups.get(scene) || [], rigs = life.photographed.get(scene);
       last = null;
-      for (let t = time; t > 1e-9; t -= STEP) { life.update(STEP, 5, eye, { scene, left: t }); if (punctual && t < time) watch(9.5, false); }
+      watch(0, false);
+      for (let t = time; t > 1e-9; t -= STEP) { life.update(STEP, 5, eye, { scene, left: t }); if (punctual) watch(9.5, false); }
       life.update(STEP, 5, eye, { scene, left: 0 });
       if (punctual) watch(9.5, false);
       for (const p of group) {
@@ -77,7 +79,50 @@ await withScripts(async load => {
       if (!same(held, state())) fail(`${here}: something moves while ${scene} is open`);
       count.arrivals++;
       last = null;
+      watch(0, false);
       for (let t = 0; t < 12; t += STEP) { life.update(STEP, 5, eye); watch(4.6, false); }
+    }
+
+    // The camera turns back soon after it has set off for somewhere else. viewfinder.js gives it more time if somebody needs it.
+    for (const scene of scenes) for (const out of [.5, 1.5, 2.5]) {
+      for (const left of [1, 0]) life.update(STEP, 5, eye, { scene, left });
+      last = null;
+      watch(0, false);
+      for (let t = 0; t < out; t += STEP) { life.update(STEP, 5, eye, { scene: 'elsewhere', left: 4 - t }); watch(4.6, false); }
+      let time = 1.4;
+      while (time < 6 && !life.punctual(scene, time)) time += .2;
+      if (time >= 6) fail(`${here}: somebody at ${scene} can't get back in time`);
+      else for (let t = time; t > 1e-9; t -= STEP) { life.update(STEP, 5, eye, { scene, left: t }); watch(9.5, false); }
+      count.back = Math.max(count.back || 0, time);
+    }
+
+    // Flying debris has to find the wagons where they are now, not where they stood when the crash began.
+    const around = new Surroundings(life);
+    for (let t = 0; t < 30; t += STEP) life.update(STEP, 5, eye);
+    for (const [i, q] of wagons.entries()) if (q.course && ![...around.near(q.x, q.z, 2)].some(([thing, moves]) => thing === q && moves)) fail(`${here}: a crash doesn't find wagon ${i}`);
+
+    // A wagon on its round stops for a rider in its way, though the camera is farther back and higher up.
+    const round = wagons.find(q => q.course && !q.course.up);
+    if (round) {
+      for (let t = 0; t < 90 && !(round.speed > 2); t += STEP) life.update(STEP, 5, eye);
+      const rider = { x: round.x + round.dx * 22, z: round.z + round.dz * 22 };
+      for (let t = 0; t < 20; t += STEP) life.update(STEP, 20, eye, null, rider);
+      if (round.speed || close(round, rider) < 9) fail(`${here}: a wagon drives into a rider`);
+    }
+
+    // A ride knocks the baby carriage away. Whoever walked with it stops, and still poses for the photograph.
+    const carriage = players.list.find(p => p.stroll && !p.person);
+    if (carriage) {
+      const { stroll, scene } = carriage, party = players.groups.get(scene).filter(p => p.stroll && p.person);
+      for (let t = 0; t < 60 && !(stroll.s > 5 && stroll.speed > 2); t += STEP) life.update(STEP, 5, eye);
+      carriage.flying = true;
+      for (let t = 0; t < 3; t += STEP) life.update(STEP, 5, eye);
+      const before = party.map(p => [p.x, p.z, p.phase]);
+      for (let t = 0; t < 3; t += STEP) life.update(STEP, 5, eye);
+      if (party.some((p, i) => [p.x, p.z, p.phase].some((n, k) => n !== before[i][k]))) fail(`${here}: the women walk on without their carriage`);
+      for (const left of [3, 2, 1, 0]) life.update(STEP, 5, eye, { scene, left });
+      if (party.some(p => close(p, p.mark) > 1e-6)) fail(`${here}: the women miss their marks without their carriage`);
+      carriage.flying = false;
     }
 
     // A visitor rides off on a horse while its wagon is away from its mark. Whoever stands on the wagon stays on it.

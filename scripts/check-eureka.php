@@ -271,7 +271,7 @@ foreach (townData('scenes')['scenes'] as $scene) {
         checkEureka(count($ground) >= 3, "Invalid clearing for $id");
     }
     foreach (array_merge($scene['rigs'] ?? [], $scene['crowd'] ?? []) as $rig) {
-        checkEureka(in_array($rig[0], ['load', 'driven', 'bare', 'oxen', 'idle'], true)
+        checkEureka(in_array($rig[0], ['load', 'driven', 'bare', 'team', 'oxen', 'idle'], true)
             && numbers(array_slice($rig, 1, 3), 3), "Invalid wagon in $id");
     }
     foreach ($scene['things'] ?? [] as $thing) {

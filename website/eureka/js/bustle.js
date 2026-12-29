@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { distanceToEdge, inside, lerp, seeded, smooth } from './kit.js';
 import { RIGS } from './figures.js';
-import { hits } from './players.js';
+import { hits, turning } from './players.js';
 
 const PULL = 4.2, HURRY = 9; // feet per second: a team at a walk and at a trot
 const around = (a, b) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
@@ -107,7 +107,7 @@ export class Bustle {
             q.s = back ? q.s * (1 - part) : q.course.total - togo * (1 - part);
           }
         }
-      } else if (dt && !(due && !due.left)) this.drive(q, dt, eye, low);
+      } else if (dt && !(due && !due.left) && (q.s || !due || q.course.up)) this.drive(q, dt, eye, low); // nobody sets out on a long round while the camera flies off, as it may turn back
       this.place(q, fresh && mine ? 0 : q.s - from, dt);
     }
     if (dt && this.calm) for (const q of this.walkers) if (!q.flying) this.walk(q, dt, eye, low);
@@ -156,10 +156,10 @@ export class Bustle {
       do q.goal = random() * q.long; while (Math.abs(q.goal - q.s) < Math.min(4, q.long * .4));
     } else {
       const turn = around(q.yaw, heading);
-      q.yaw += turn * Math.min(1, dt * 6);
+      q.yaw += turning(turn, dt, 6);
       q.speed = Math.min(q.speed + dt * 5, q.gait, Math.sqrt(Math.abs(togo) * 5) + .1) * (Math.abs(turn) > 1.2 ? 0 : 1);
     }
-    if (q.wait > 0 && q.rest != null) q.yaw += around(q.yaw, q.rest) * Math.min(1, dt * 2.5);
+    if (q.wait > 0 && q.rest != null) q.yaw += turning(around(q.yaw, q.rest), dt, 2.5);
     const moved = Math.min(Math.abs(togo), q.speed * dt * this.calm);
     q.s += moved * way;
     q.phase += moved * 1.9;

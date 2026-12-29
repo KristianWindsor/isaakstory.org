@@ -11,10 +11,13 @@ import { FlyingMesh } from './loose.js';
 import { PART } from './posed.js';
 
 const WALK = 3.1, HASTE = 6.2; // feet per second: a stroll, and the most that nobody would notice
+const POSE = .35;               // the seconds kept for taking up the pose
 const HIP = 2.95, KNEE = 1.55, SHOULDER = 4.5, NECK = 4.9; // in the figure's own feet, before `scale`
 const ROOM = 1.5, SPREAD = 9;  // how close people pass each other, and how far they stray
 const TAU = Math.PI * 2, X = new THREE.Vector3();
 const around = (a, b) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
+/** How much of a turn somebody makes in a moment. Turning right round takes over half a second. */
+export const turning = (far, dt, rate) => clamp(far * Math.min(1, dt * rate), -6 * dt, 6 * dt);
 
 /** How the texture moves a vertex. `limb` is the person, the part of the body and how far a seat has lowered it. */
 export const PLAY = /* glsl */`
@@ -25,15 +28,15 @@ void bend( inout vec2 p, inout vec2 n, vec2 pivot, float a ) {
 void play( inout vec3 p, inout vec3 n ) {
   int who = int( limb.x + 0.5 ), part = int( limb.y + 0.5 );
   vec4 at = texelFetch( uPlayers, ivec2( 0, who ), 0 ), go = texelFetch( uPlayers, ivec2( 1, who ), 0 ), mood = texelFetch( uPlayers, ivec2( 2, who ), 0 );
-  float k = go.w, side = part == 2 || part == 4 ? 1.0 : -1.0, low = limb.z, turn = go.x + ( side > 0.0 ? 3.14159265 : 0.0 ), swing = go.y * sin( turn );
+  float k = go.w, size = max( k, 0.1 ), side = part == 2 || part == 4 ? 1.0 : -1.0, low = limb.z, turn = go.x + ( side > 0.0 ? 3.14159265 : 0.0 ), swing = go.y * sin( turn );
   if ( part == 7 ) bend( p.xy, n.xy, ease.xy, - go.x );
   else { p += ease * go.z; n = normalize( mix( n, easeNormal, go.z ) + 1e-5 ); }
   if ( part == 1 || part == 2 ) {
-    float knee = - 1.5 * go.y * max( 0.0, cos( turn ) ) * smoothstep( ${KNEE + .2} * k, ${KNEE - .2} * k, p.y );
+    float knee = - 1.5 * go.y * max( 0.0, cos( turn ) ) * ( 1.0 - smoothstep( ${KNEE - .2} * size, ${KNEE + .2} * size, p.y ) );
     bend( p.xy, n.xy, vec2( 0.05 * k, ${KNEE} * k ), knee ); bend( p.xy, n.xy, vec2( 0.0, ${HIP} * k ), swing );
   } else if ( part == 3 || part == 4 ) bend( p.xy, n.xy, vec2( 0.0, ${SHOULDER} * k + low ), - 0.8 * swing * go.z );
   else if ( part == 5 ) { bend( p.xy, n.xy, vec2( 0.0, ${NECK} * k + low ), mood.y ); bend( p.xz, n.xz, vec2( 0.0 ), mood.x ); }
-  else if ( part == 6 ) p.x += max( 0.0, ${HIP} * k - p.y ) * 0.7 * tan( go.y * sin( go.x ) ) * clamp( - p.z / ( 0.3 * k ), - 1.0, 1.0 );
+  else if ( part == 6 ) p.x += max( 0.0, ${HIP} * k - p.y ) * 0.7 * tan( go.y * sin( go.x ) ) * clamp( - p.z / ( 0.3 * size ), - 1.0, 1.0 );
   if ( part != 7 ) { p.y -= ${HIP} * k * ( 1.0 - cos( go.y * sin( go.x ) ) ); p.xz += mood.zw * max( 0.0, p.y + low ); }
   float c = cos( at.w ), s = sin( at.w );
   p = vec3( p.x * c - p.z * s, p.y, p.x * s + p.z * c ) * step( 0.001, k ) + at.xyz; n.xz = vec2( n.x * c - n.z * s, n.x * s + n.z * c );
@@ -59,7 +62,7 @@ class Player {
 
   get lift() { return this.y - this.cast.life.h(this.x, this.z); }
   /** It moves about, so a crash looks for it every time and a parked ride need not wait for it. */
-  get path() { return this.spots?.length || this.stroll; }
+  get path() { return this.spots?.length || this.stroll || this.rig?.course; }
 
   toggle() { this.cast.write(this); }
   model(life, body) { return this.cast.loose(this, body); }
@@ -145,6 +148,7 @@ export class Players {
     this.due = due;
     const held = due && !due.left;
     if (dt) this.time += dt;
+    this.frame = (this.frame || 0) + 1;
     for (const [scene, group] of this.groups) {
       const mine = due?.scene === scene;
       for (const p of group) {
@@ -161,13 +165,13 @@ export class Players {
 
   /** Can everybody get to their marks in time without running? */
   punctual(scene, seconds) {
-    return (this.groups.get(scene) || []).every(p => p.flying || this.away(p) * 1.25 <= HASTE * Math.max(0, seconds - .3));
+    return (this.groups.get(scene) || []).every(p => p.flying || this.away(p) * 1.25 <= HASTE * Math.max(0, seconds - POSE));
   }
   away(p) { return p.stroll ? p.stroll.left(p.stroll.s) : p.rig ? 0 : Math.hypot(p.x - p.mark.x, p.z - p.mark.z); }
 
   /** A camera sets off for this photograph. Whoever is out of its sight, or too far, starts from where a stroll brings them there in time. */
   call({ scene, left }, visible) {
-    const time = Math.max(0, left - .35), reach = WALK * time / 1.25, moved = new Set();
+    const time = Math.max(0, left - POSE), reach = WALK * time / 1.25, moved = new Set();
     for (const p of this.groups.get(scene) || []) {
       if (p.flying) continue;
       if (p.stroll) {
@@ -175,7 +179,7 @@ export class Players {
         if (moved.has(stroll) || visible && stroll.left(stroll.s) * 1.25 <= HASTE * time) continue;
         moved.add(stroll);
         stroll.s = stroll.total - Math.min(reach, stroll.total * .8);
-        stroll.wait = 0;
+        stroll.wait = stroll.posed = 0;
       } else if (p.spots?.length && (!visible || this.away(p) * 1.25 > HASTE * time)) {
         const [x, z] = p.random.pick(p.spots), { mark } = p, d = Math.hypot(x - mark.x, z - mark.z), t = p.random() < .75 ? Math.min(1, reach * p.random.range(.6, 1) / d) : 0;
         this.put(p, [lerp(mark.x, x, t), lerp(mark.z, z, t)]);
@@ -200,7 +204,7 @@ export class Players {
     const { stroll, mark } = p, step = before - left;
     if (!left) {
       p.home();
-      if (stroll) stroll.s = 0;
+      if (stroll) Object.assign(stroll, { s: 0, posed: 1 });
       if (p.rig) this.ride(p);
       return;
     }
@@ -212,15 +216,14 @@ export class Players {
     // Whatever is a share of the time left comes out even at the end.
     const share = Math.min(1, step / before), near = left < .55;
     if (stroll) {
-      if (stroll.lead === p) {
+      if (this.leads(p)) {
         const togo = stroll.left(stroll.s);
-        stroll.was = stroll.s;
-        if (togo) stroll.s = stroll.total - togo * (1 - Math.min(1, 1.25 * share));
+        if (togo) this.along(stroll, togo * Math.min(1, 1.25 * share));
       }
-      const heading = this.follow(p, smooth(1.4, 0, left));
-      this.pace(p, stroll.s - stroll.was, step, near ? 0 : 1);
-      if (!p.person) p.yaw = heading + around(heading, mark.yaw) * smooth(.9, 0, left);
-      else p.yaw += left < .9 ? around(p.yaw, mark.yaw) * share : around(p.yaw, heading) * Math.min(1, step * 8);
+      stroll.posed = Math.max(stroll.posed, 1 - left / 1.4);
+      const heading = this.follow(p);
+      this.pace(p, p.moved, step, near ? 0 : 1);
+      p.yaw += left < .9 ? around(p.yaw, mark.yaw) * share : turning(around(p.yaw, heading), step, 8);
     } else if (p.spots?.length) {
       const a = mark.x - p.x, b = mark.z - p.z, togo = Math.hypot(a, b), time = Math.max(step, before - .3);
       p.goal = null;
@@ -242,25 +245,38 @@ export class Players {
     for (const key of ['relax', 'look', 'nod', 'lean', 'bow', 'stride']) p[key] *= 1 - share;
   }
 
+  /** The first of a party to take a step in this frame moves the whole party along. */
+  leads({ stroll }) {
+    if (stroll.frame === this.frame) return false;
+    stroll.frame = this.frame;
+    return true;
+  }
+  /** Over the first steps away from the marks they give up the places they had in the photograph. */
+  along(stroll, far) {
+    stroll.s += far;
+    stroll.posed = Math.max(0, stroll.posed - far / 8);
+  }
+
   /** Nobody is taking a picture. */
   live(p, dt, eye) {
     p.going = false;
     if (p.stroll) {
       const { stroll } = p;
-      if (stroll.lead === p) {
-        stroll.was = stroll.s;
+      if (this.leads(p)) {
         stroll.wait -= dt;
-        if (stroll.wait < 0) {
+        // They stop if a ride knocks one of them down, and don't set out while the camera is flying off. It may turn back.
+        const stay = !stroll.s && this.due || this.groups.get(p.scene).some(q => q.stroll === stroll && q.flying);
+        if (stay) stroll.speed = 0;
+        else if (stroll.wait < 0) {
           stroll.speed = Math.min(2.7, (stroll.speed || 0) + dt * 2.5);
-          stroll.s += stroll.speed * dt;
-          if (stroll.s >= stroll.total) { stroll.s -= stroll.total; stroll.was -= stroll.total; }
+          this.along(stroll, stroll.speed * dt);
+          if (stroll.s >= stroll.total) stroll.s = this.due ? 0 : stroll.s - stroll.total;
           if (stroll.wait < -stroll.until) { stroll.wait = p.random.range(2, 5); stroll.until = p.random.range(9, 22); stroll.speed = 0; }
         }
       }
-      const moved = stroll.s - stroll.was;
-      const heading = this.follow(p, 0);
-      this.pace(p, moved, dt, 1);
-      p.yaw += around(p.yaw, heading) * Math.min(1, dt * (moved ? 5 : 1.5));
+      const heading = this.follow(p);
+      this.pace(p, p.moved, dt, 1);
+      p.yaw += turning(around(p.yaw, heading), dt, p.moved ? 5 : 1.5);
       p.relax += (1 - p.relax) * Math.min(1, dt * 4);
       this.idle(p, dt, true);
       return;
@@ -318,7 +334,7 @@ export class Players {
     p.bow += ((mood.bow || 0) + .004 * Math.sin(t * 1.4) - p.bow) * Math.min(1, dt * 1.6);
   }
 
-  face(p, heading, dt, rate) { p.yaw += around(p.yaw, heading) * Math.min(1, dt * rate); p.mood.yaw = p.yaw; }
+  face(p, heading, dt, rate) { p.yaw += turning(around(p.yaw, heading), dt, rate); p.mood.yaw = p.yaw; }
 
   /** Swing the legs as far as somebody moves, so that a foot stays where it is set down. */
   pace(p, moved, dt, share) {
@@ -341,12 +357,14 @@ export class Players {
     p.yaw = p.mark.yaw + p.swing;
   }
 
-  /** Someone strolling with others keeps their place in the party, and takes the one in the photograph as `posing` nears 1. Returns the way they go. */
-  follow(p, posing) {
-    const { stroll } = p, [a, b] = p.beside, [c, d] = p.walks || p.beside, v = lerp(d, b, posing), { x, z, dx, dz } = stroll.at(stroll.s + lerp(c, a, posing));
+  /** Someone strolling with others keeps their place in the party, or the one in the photograph as far as they are `posed`. Returns the way they face. */
+  follow(p) {
+    const { stroll } = p, posing = smooth(0, 1, stroll.posed), was = [p.x, p.z], [a, b] = p.beside, [c, d] = p.walks || p.beside, v = lerp(d, b, posing), { x, z, dx, dz } = stroll.at(stroll.s + lerp(c, a, posing));
     p.x = x - dz * v; p.z = z + dx * v;
+    p.moved = Math.hypot(p.x - was[0], p.z - was[1]);
     this.stand(p);
-    return Math.atan2(dz, dx);
+    const way = Math.atan2(dz, dx);
+    return way + around(way, p.mark.yaw) * posing;
   }
 
   // ---- Drawing ------------------------------------------------------------
@@ -413,7 +431,7 @@ export class Stroll {
     this.from = 0;
     let best = Infinity;
     for (let s = 0; s < this.total; s += .1) { const [x, z] = this.place(s), d = Math.hypot(x - at[0], z - at[1]); if (d < best) { best = d; this.from = s; } }
-    Object.assign(this, { s: 0, was: 0, wait: 3, until: 12 });
+    Object.assign(this, { s: 0, posed: 1, wait: 3, until: 12 }); // `posed` is 1 in the photograph and 0 on the way
   }
   place(s) {
     s = ((s % this.total) + this.total) % this.total;

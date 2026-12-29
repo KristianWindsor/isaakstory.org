@@ -159,12 +159,13 @@ export class Life extends THREE.Group {
   where(q, s) { s = ((s % q.total) + q.total) % q.total; let i = 1; while (q.ds[i] < s) i++; const t = (s - q.ds[i - 1]) / (q.ds[i] - q.ds[i - 1] || 1), a = q.path[i - 1], b = q.path[i]; return [lerp(a[0], b[0], t), lerp(a[1], b[1], t)]; }
   /** This mesh throws a moving shadow. */
   casts(mesh, dark) { mesh.userData.dark = dark; this.casting.push(mesh); }
-  /** `due` is the photograph that the camera is at or on its way to, if any, and the seconds it still needs. */
-  update(dt, high, eye, due = null) {
+  /** `due` is the photograph that the camera is at or on its way to, if any, and the seconds it still needs. `ride` is where the visitor rides. */
+  update(dt, high, eye, due = null, ride = null) {
     // Were the people of a photograph on the screen until now?
     const seen = scene => this.staged?.children.some(q => q.visible && q.userData.view.id === scene) && high < 1100;
-    this.bustle.update(dt, due, seen, eye, eye && high < 14);
-    this.players.update(dt, due, seen, eye && high < 14 ? eye : null);
+    const visitor = ride || (high < 14 && eye) || null;
+    this.bustle.update(dt, due, seen, visitor, !!visitor);
+    this.players.update(dt, due, seen, visitor);
     let k = 0;
     for (const f of this.fleet) {
       f.list.forEach((q, i) => {

@@ -612,7 +612,7 @@ async function start() {
       }
       const elapsed = controls.still ? 0 : dt, high = camera.position.y - terrain.height(camera.position.x, camera.position.z);
       air.uTime.value += elapsed;
-      shown.life.update(elapsed, high, camera.position, finder.due);
+      shown.life.update(elapsed, high, camera.position, finder.due, riding.motion);
       finder.stage(shown.life);
       ground.u.uAlt.value = high;
       const f = finder.focus();
