@@ -11,7 +11,7 @@ period: "1751–1956"
 scope: "The dates, places, relatives and inscriptions on three memorial pages."
 transcription: "From pages saved on 29 December 2026. The inscriptions are read from the photographs on them. Gottfried’s page also has a summary of his 1900 census entry, left out here."
 relevance: "Shows what contributors say about Karl Isaak’s father, and gives the gravestones of Karl’s grandnephew Gottfried and of Charles Mewing, David Isaak’s partner."
-note: "Family links and dates that aren’t on a stone come from contributors, who name no records. A second photograph on Gottfried’s page, an obituary card from Der Staats-Anzeiger of 5 October 1956, is too small to transcribe."
+note: "Family links and dates that aren’t on a stone come from contributors, who name no records. A second photograph on Gottfried’s page, a German obituary from Der Staats-Anzeiger of 5 October 1956, is only partly legible in the saved copy and left out."
 related:
   - "charles-hermann-mewing-1860-1907-obituary.md: Charles Mewing’s obituary, which gives another birth year."
   - "johann-and-gottfried-isaak-census-1900-1940.md: Gottfried’s households in the census."
