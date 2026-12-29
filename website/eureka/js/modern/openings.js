@@ -1,5 +1,6 @@
 // Windows, doors and shopfronts of 2026. Walls are flat, and these pieces stand a few inches proud of them.
 import { shade, rgb } from '../kit.js';
+import { mutedPane } from '../carpentry.js';
 import { SKIN as S } from './looks.js';
 
 const PANE = { curtains: [0, .5], blinds: [.5, .5], dark: [0, 0], goods: [.5, 0] }, CLEAR = [1, 1, 1];
@@ -7,6 +8,7 @@ export const VINYL = rgb(0xf5f5f2), BRONZE = rgb(0x3b3531), SILVER = rgb(0xb4b9b
 
 /** Glass with a room behind it. Wide shop windows repeat the room every eight feet, turned round every other time. */
 export function pane(m, w, s0, s1, y0, y1, off = .02, what = 'dark') {
+  if (what === 'screen') return mutedPane(m, w, s0, s1, y0, y1, off);
   const [u, v] = PANE[what], n = Math.max(1, Math.round((s1 - s0) / 8.5)), k = (s1 - s0) / n, e = .012;
   for (let i = 0; i < n; i++) w.quad(m, s0 + i * k, s0 + (i + 1) * k, y0, y1, off, S.window, CLEAR, 1, (i % 2 ? [[1, 0], [0, 0], [0, 1], [1, 1]] : flat).map(([p, q]) => [(u + e + p * (.5 - 2 * e)) * 8, (v + e + q * (.5 - 2 * e)) * 8]));
 }
@@ -44,11 +46,11 @@ export function overhead(m, w, s, y, wide, high, { color = VINYL, trim = VINYL, 
   ring(m, w, a, b, y, y + high, .3, .14, trim, { sill: false });
 }
 /** Concrete steps with an iron rail. */
-export function stoop(m, w, s, floor, ground, { wide = 4.6, deep = 3.6, rail = true } = {}) {
+export function stoop(m, w, s, floor, ground, { wide = 4.6, deep = 3.6, rail = true, color = CEMENT } = {}) {
   const up = floor - ground; if (up < .3) return;
   const n = Math.max(1, Math.round(up / .62)), rise = up / n, a = s - wide / 2, b = s + wide / 2, iron = [.16, .16, .17];
-  w.block(m, a, b, ground - .6, floor - .08, deep, S.concrete, CEMENT, 0, { under: false, ao: .9 });
-  for (let i = 1; i < n; i++) w.block(m, a, b, ground - .6, floor - .08 - i * rise, .95, S.concrete, CEMENT, deep + (i - 1) * .95, { under: false, ao: .86 });
+  w.block(m, a, b, ground - .6, floor - .08, deep, S.concrete, color, 0, { under: false, ao: .9 });
+  for (let i = 1; i < n; i++) w.block(m, a, b, ground - .6, floor - .08 - i * rise, .95, S.concrete, color, deep + (i - 1) * .95, { under: false, ao: .86 });
   if (rail && up > 1.5) for (const q of [a + .18, b - .18]) { const end = deep + (n - 1) * .95 - .3; for (const [d, h] of [[.4, 0], [deep - .2, 0], [end, up - rise]]) m.beam(w.at(q, floor - h - .1, d), w.at(q, floor - h + 2.85, d), .1, S.paint, iron); m.beam(w.at(q, floor + 2.85, .4), w.at(q, floor + 2.85, deep - .2), .12, S.paint, iron); m.beam(w.at(q, floor + 2.85, deep - .2), w.at(q, floor - up + rise + 2.85, end), .12, S.paint, iron); }
 }
 /** Plate glass in metal frames from a low base, with a glass door in it. */

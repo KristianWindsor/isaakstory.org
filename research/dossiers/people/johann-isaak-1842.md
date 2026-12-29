@@ -17,6 +17,7 @@ related_ids:
   - mosel-1872
   - yankton-dakota-territory
   - isaak-homesteads-milltown-township
+  - christian-isaak-1821
 ---
 
 # Johann Isaak (1842–1926)
@@ -67,6 +68,8 @@ Johann, 34, farmer, Caroline, 33, wife, and the six young people lead a fresh sh
 
 The 1880 return in ED 30 supplies an unusual test. Several groups of passengers recur in two adjoining ranges in the southern part of the county. The sequence of the children helps distinguish several households with similar names.[^party][^census][^neighbors]
 
+Johann himself is still missing. No head of household or other grown man in the county’s four districts, ED 29–31 and 93, fits him. The [county reading](../topics/milltown-settlement-1880.md#the-rest-of-the-county) covers men’s names only in ED 29–31, so his wife and children could still turn up there under a badly misread surname.
+
 | 1876 list | Before and after |
 |---|---|
 | 154–159 Daniel and Gustine Groß | The Lydia of 5 September 1868 and Gottfried of 4 September 1870 at Neu-Posttal and Nathanael of 7 March 1874 at Seimental were born to Daniel and Justina Dietrich. The ship lists Litia, Gottfried, Magdalene and Nathan in that order, the last only eleven months. In T97 R58, dwelling 77, Daniel and Justina have Lydia, Gottfried, Magdalena and Nathanael, 12, 10, 8 and **6**, then Dakota-born Sophia and Johan. The 1880 age supports the 1874 birth over the ship age. ED 93 dwelling 190 is another Daniel with Caroline and two small sons.[^gross][^party][^census][^other] |
@@ -89,7 +92,7 @@ The naturalization index provides a second test. Among the five second-papers en
 
 The 1910 South Part of Olivet map in T97 R58 has M. M. Fike and Jacob Hoffer on the relevant ground. It would be a mistake to assume successive direct sales. Look up the grantor index under Isaak, Isaac and Isack and the grantees in reverse. The 1910 map of South Milltown has John Isaak Jr. and Sr. labels in and near §§27, 34 and 35. The patrons' list gives John **K.** in Oak Hollow with 1880. It cannot identify the man born in 1842.[^atlas10]
 
-Another couple, Johann Isaak and Louisa Hasz, had a son John K. on 18 November 1880. Compare John, 28, with Lois, 25, dwelling 17 in Armstrong County, and the Mannsburg children of Johann and Louisa Hass through 1879. Salome, Mathilde, Lydia and Rosalia all have corresponding Mannsburg deaths by September 1879. This helps explain a couple with no children in the June 1880 household. Their identity across the two sources is still conjectural.[^infants] The 24-year-old John in dwelling 198 is a son of the older August and Christina. See [other Johanns](../events/bessarabia-to-dakota-1874.md#two-more-families-sent-a-johann-ahead) and [other parcels](../topics/isaak-homesteads-milltown-township.md#where-was-brother-johanns-land).[^births][^mann][^other][^chart]
+Another couple, Johann Isaak and Louisa Hasz, had a son John K. on 18 November 1880. Compare John, 28, with Lois, 25, dwelling 17 in Armstrong County, and the Mannsburg children of Johann and Louisa Hass through 1879. Salome, Mathilde, Lydia and Rosalia all have corresponding Mannsburg deaths by September 1879. This helps explain a couple with no children in the June 1880 household. Their identity across the two sources is still conjectural.[^infants] The household next to John and Lois is that of David **Hass**. [Christian Isaak’s son Johann](christian-isaak-1821.md#johann-1852-and-the-older-brother-in-dakota) is the best candidate for this John. The 24-year-old John in dwelling 198 is a son of the older August and Christina. See [other Johanns](../events/bessarabia-to-dakota-1874.md#two-more-families-sent-a-johann-ahead) and [other parcels](../topics/isaak-homesteads-milltown-township.md#where-was-brother-johanns-land).[^births][^mann][^other][^chart]
 
 ## Receiving Gottlieb
 

@@ -221,7 +221,10 @@ check(str_contains(get('/history/anna-muster')[2], 'href="/history/anna-muster-1
 
 // Formats that an author who hasn't read docs/history.md might use
 $picture = '![A view](/img/photos/1892-eureka-wheat-market.jpg';
+$plate = '../../research/sources/dakota/img/eureka-views/p30-wireless-room.jpg';
 $formats = [
+    "Open.\n\n![A radio set]($plate)\n\n*Radio. Museum.*\n\n[Original]($plate)" =>
+        ['Open.', 'src="/eureka/archive/p30-wireless-room.jpg"', 'href="https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/img/eureka-views/p30-wireless-room.jpg"'],
     "Open.[^1]\n\n[^1]: A note" => ['Open.', '<h2 id="references">References</h2>', '<li id="ref-1">A note'],
     "Came in [1893] [1].\n\n## Sources\n\nThe sources:\n\n1. One\n   more\n\n2. Two" => ['Came in [1893].', 'in [1893]<sup id="cite-1">',
         "<p>The sources:</p>\n<ol", '<li id="ref-1">One' . "\nmore", '<li id="ref-2">Two</li>'],
@@ -241,6 +244,7 @@ foreach ($formats as $text => $expected) {
 
 // Broken references keep an article readable, but fail the check
 $faults = [
+    "was here.\n\n![Radio](../../research/wrong/p30-wireless-room.jpg)\n\n*Radio. Museum.*" => 'The site has no image',
     'cites a source [^9].' => '[^9] has no reference',
     'cites a source [7].' => '[7] has no reference',
     "was here.[^a]\n\n[^a]: One\n[^a]: Two" => 'defined more than once',

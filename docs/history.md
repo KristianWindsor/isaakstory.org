@@ -34,7 +34,7 @@ David Isaak (1860–1917) ran a hardware store in [Eureka](eureka-south-dakota.m
   - Give more than one link when you can, since websites disappear. Put “(subscription required)” after a link that needs one.
   - If our copy is the only one online, link the title to it.
   - A dossier is our own reasoning, not a source. Link it last, as `Research notes`, and only where the answer comes from weighing several records.
-- **Pictures:** Put the files in `website/img/`. Give each one alt text and, just below it, a caption in italics with its credit.
+- **Pictures:** Put new files in `website/img/`. For a picture already served by the [Eureka archive](../website/lib/eureka-archive.php), use its relative path, such as `../../research/sources/dakota/img/eureka-views/p30-wireless-room.jpg`. This lets GitHub and the site display the same file. Give each picture alt text and, just below it, a caption in italics with its credit.
 
 HTML isn't supported. An HTML comment keeps the whole article off the site.
 

@@ -201,15 +201,17 @@ function elevator(t, b, rnd) {
   const look = t.look(b, main, rnd); if (paint) { [look.wall, look.wallColor] = paint; look.trim = look.wall === L.weathered ? shade(look.wallColor, 0.84) : rgb(0xe4ddcb); }
   const f = new Frame(gridAngle(main.poly), ...main.poly[0]), r = bounds(f.poly(main.poly)), wu = r[2] - r[0], wv = r[3] - r[1], along = wu > wv ? 'u' : 'v', span = Math.min(wu, wv), lv = t.level(main.poly, 1.6), eave = lv.floor + b.eaves - (low ? 0 : 1);
   const rectPoly = f.rect(r), list = t.shell(rectPoly, lv.foot, lv.floor, eave, look), style = { ...look, edge: look.trim, soffit: shade(look.wallColor, 0.7), barge: false };
-  const hipped = b.roof_shape === 'hip', ridge = hipped ? hip(m, f, r, eave, 0.55, style, { over: 1 }) : gable(m, f, r, eave, along, low ? 0.5 : 0.62, style, { over: 0.9 });
-  const c = b.tower, cr = bounds(f.poly(c.poly)), cu = cr[2] - cr[0], cv = cr[3] - cr[1], half = Math.min(cu, cv) / 2, rise = half * 0.6, cTop = Math.max(lv.floor + c.top - rise, ridge + 1.5);
+  const c = b.tower, cr = bounds(f.poly(c.poly)), cu = cr[2] - cr[0], cv = cr[3] - cr[1], crown = cu > cv ? 'u' : 'v';
+  const axis = t.looks[b.id]?.ridgeWithCupola?.includes(t.year) ? crown : along;
+  const hipped = b.roof_shape === 'hip', ridge = hipped ? hip(m, f, r, eave, 0.55, style, { over: 1 }) : gable(m, f, r, eave, axis, low ? 0.5 : 0.62, style, { over: 0.9 });
+  const half = Math.min(cu, cv) / 2, rise = half * 0.6, cTop = Math.max(lv.floor + c.top - rise, ridge + 1.5);
   // the cupola rises through the roof
   const cp = walls(f.rect(cr)), from = eave - 1.5;
   for (const w of cp) {
     w.quad(m, 0, w.len, from, cTop, 0, look.wall, look.wallColor); for (const [a, q] of [[-0.05, 0.36], [w.len - 0.36, w.len + 0.05]]) w.block(m, a, q, from, cTop, 0.08, L.paint, look.trim, 0, { under: false });
     if (w.len > 4.5) { const wy = Math.max(cTop - 5.2, ridge + 0.6); if (cTop - wy > 3) for (const s of w.len > 14 ? [w.len * 0.25, w.len * 0.75] : [w.len / 2]) sash(m, w, s, wy, 2.2, Math.min(3.4, cTop - wy - 0.8), { trim: look.trim, bars: 2, glass: 'dark' }); }
   }
-  if (c.roof === 'hip') hip(m, f, cr, cTop, 0.6, style, { over: 0.7 }); else gable(m, f, cr, cTop, cu > cv ? 'u' : 'v', 0.6, style, { over: 0.7 });
+  if (c.roof === 'hip') hip(m, f, cr, cTop, 0.6, style, { over: 0.7 }); else gable(m, f, cr, cTop, crown, 0.6, style, { over: 0.7 });
   // track side: loading spout and a row of small doors; gable windows
   const [tx, tz] = [0.9629, -0.2698], [cx, cz] = centroid(main.poly), d = 0.9629 * (cx - 663) - 0.2698 * cz, sgn = d < 0 ? 1 : -1;
   for (const w of list) {
