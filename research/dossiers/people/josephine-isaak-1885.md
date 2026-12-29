@@ -16,14 +16,15 @@ related_ids:
 places:
   - Hutchinson County, Dakota Territory
   - Eureka, South Dakota
+  - Linton, North Dakota
   - Minneapolis, Minnesota
 ---
 
 # Josephine Maria Magdalena Isaak (1885–1965)
 
-Last researched 2026-12-28.
+Last researched 2026-12-29.
 
-**Josie Isaak** was a pianist, classroom teacher, independent music teacher and church organist. A reviewer in 1906 thought she should go to a conservatory. She was teaching music by 1910 and did go to one in **1912**. The 1940 census actually says **“Own Studio.”** How she trained before 1906, where she taught after her mother died and when she stopped playing for Zion remain open.[^stage][^home][^conservatory][^studio][^zion]
+**Josie Isaak** was a pianist, classroom teacher, independent music teacher and church organist. A reviewer in 1906 thought she should go to a conservatory. She was teaching music by 1910, gave lessons in **Linton, North Dakota**, in 1911 and studied at the Northwestern Conservatory in **1912**. By 1940 she was working in her own studio. How she trained before 1906, where she taught after her mother died and when she stopped playing for Zion remain open.[^stage][^home][^linton][^conservatory][^studio][^zion]
 
 **Resume here.** Get the [Pioneer Daughters entry](#search-notes-and-open-questions) under her own name first. Ask for its reverse and attachments. Look for teachers and pupils, then compare the wording of the 1948 tribute and her July 1965 obituary.[^pioneer][^zion][^end]
 
@@ -46,7 +47,13 @@ In May 1904 Josephine and Albert were among those at the first meeting and banqu
 | April 1910 | “music teacher” on the daughter’s line, with what reads as OA in col. 20. Both brothers were clerks. Her music teaching was already an occupation before the reported Minneapolis trip.[^home] |
 | 26 January 1911 | **Josie, secretary** of a new society of about 45 Lutheran young people. Martha Haar was vice president and Dr. F. Kraushaar president. The membership grew too large for meetings at home. They planned fortnightly music and literature in the Lutheran college hall. Albert and Henry Isaak were on the constitution committee. The June report on the Luther League’s picnic names Albert’s orchestra. It does not put Josephine on stage there.[^club][^papers] |
 
-**Lessons across the state line.** The *Emmons County Record* of 8 June 1911 said “Miss Isaak, of Eureka, who is giving music lessons in Linton, was here Monday.” Her place, surname, occupation and unmarried title make Josephine the likely teacher. The paper supplies no given name, instrument or duration. Solomon’s musical daughters are a possible source of confusion, but none in the records checked has this combination of occupation and date. Start with spring and summer 1911 Linton school and local columns for a studio, pupils or schedule.[^linton][^home][^orchestra]
+**Josephine taught music in Linton, North Dakota.** On 8 June 1911 the *Emmons County Record* said “Miss Isaak, of Eureka, who is giving music lessons in Linton, was here Monday.” The notice establishes an ongoing activity and a visit that week. The Milwaukee line already linked the towns by then. How Josephine traveled is unknown.[^rail] It gives neither instrument nor frequency. The first reading left the identification open because the paper omitted the given name. Comparing her work and residence with the other family branches supports identifying her by name.[^linton][^home][^cousins]
+
+Josephine, 26, had played publicly in 1906 and was single and teaching music in Eureka in 1910. Richard’s family chart also describes her as “Music Teacher, Eureka, S.D.”[^tree] Solomon’s daughters grew up in a musical family too. But the eldest at home, Lydia, was only fifteen in June 1911. The next was Matilda, twelve. Both were still pupils with no occupation on the 1910 sheet.[^birth][^stage][^home][^orchestra][^cousins]
+
+There were other Isaak girls of teaching age in the wider family. Zion’s index names Elisabeth and Amanda, daughters of Jakob Isaak and Katharine Almer, born in 1890 and 1894. The family chart has daughters of those names in Jacob’s branch near Pollock. The baptisms alone do not put either in Eureka in 1911. Neither has been identified as a music teacher. Josephine is the one woman found who fits the surname, town and profession together.[^jacob][^home][^linton]
+
+On 29 June the same column places “Miss Josephine Isaac, of Aberdeen” in Linton on Monday and Tuesday. The weekday, given name and close spelling are suggestive. The different town and lack of an occupation prevent using this as confirmation of the earlier visit, evidence of a move to Aberdeen or a regular two-day teaching schedule.[^aberdeen]
 
 “Josie” is especially secure. The English program uses Josie in May, the German report Josephine in June. The two autumn school notices supply both forms for the same activity. In January 1912 the paper pairs Josie with **her brother Albert**. Nothing connects Josephine Giedt of the younger school lists to this pianist. Similarly, the niece Allegra’s statement that she was a church organist concerns her own work in Iowa.[^recital][^stage][^term][^conservatory][^niece]
 
@@ -77,14 +84,16 @@ Her service spans the old church and the brick church dedicated in 1926. Young p
 | Sources in order of contribution | Value, independence and access |
 |---|---|
 | English and German *Eureka Post* and Linton’s *Record*[^linton][^papers][^recital][^stage][^class][^term][^club][^conservatory][^hotel] | Dated names, music, commentary, school and travel. Scans linked by issue below. Parallel editions and forecasts count once. |
-| Federal schedules, 1900–40[^home][^widow][^thirty][^studio][^instructions] | Successive occupations, household and work. Age differences and limits of income questions above. Public images. |
-| Church history and jubilee volume[^zion][^board][^town] | Length of service and a roster within the period. Retrospective narratives with some shared material. |
+| Federal schedules, 1900–40[^home][^cousins][^widow][^thirty][^studio][^instructions] | Successive occupations, household and work. Age differences and limits of income questions above. Public images. |
+| Church history and jubilee volume[^zion][^board][^town][^orchestra] | Length of service and a roster within the period. Retrospective narratives with some shared material. |
 | Deeds, county birth transcription, cemetery and obituary indexes[^return][^birth][^end] | Named parties and dates. No birth image or underlying obituary. |
 | Funeral, chart, niece’s memoir, institutional background and finding aids[^town][^north][^tree][^niece][^minneapolis][^pioneer] | Family accounts and search leads. The memoir is not an account by Josephine. |
 
 ## Search notes and open questions
 
-Web sources accessed 28 December 2026. See [shared search coverage](edward-isaak-1889.md#search-coverage) for newspaper identifiers, variants, archives and census gaps. No secure 1950 entry, spouse, courtship account, signed letter or identified portrait emerged. The unmarried descriptions and surname extend through the 1948 honor and burial listing. They do not establish her private attachments.
+Web sources accessed 28 December 2026, Linton and both 1910 households rechecked 29 December. See [shared search coverage](edward-isaak-1889.md#search-coverage) for newspaper identifiers, variants, archives and census gaps. No secure 1950 entry, spouse, courtship account, signed letter or identified portrait emerged. The unmarried descriptions and surname extend through the 1948 honor and burial listing. They do not establish her private attachments.
+
+- **Linton, 29 December.** Searched the *Record* under Isaak, Isaac and music. Checked the newspaper images for both June notices. Searched the OCR of twenty 1911 page images (image 3 in each issue), including 8 and 29 June. Rate limits prevented a complete run. Spot checks of “In Town and Out” on [1 June](https://www.loc.gov/resource/sn87096040/1911-06-01/ed-1/?sp=3), [15 June](https://www.loc.gov/resource/sn87096040/1911-06-15/ed-1/?sp=3), [6 July](https://www.loc.gov/resource/sn87096040/1911-07-06/ed-1/?sp=3) and [13 July](https://www.loc.gov/resource/sn87096040/1911-07-13/ed-1/?sp=3) added no details about pupils or instruments. Look next for recitals and lesson advertisements rather than assuming she was there every Monday.
 
 1. The state’s maiden-name index lists **Isaak, Josephine**, McPherson, plus Hetzler, Hanna and Hannah under Mrs. David. The digital collection returned a browser check. Request all three under H97-056, comparing handwriting, dates and whether an account was recorded in her own words. No claim about contents yet.[^pioneer]
 2. Seek board minutes and district warrants from October 1906 through March 1907 south of Eureka near John Klundt, then the Eureka board in January–February 1910. Search Josie, Josephine, Josephina, Josefine, Isaak, Isaac, Musiklehrerin, Klavier and Organistin. Search the conservatory’s 1911–12 winter term attendance and recital programs under both siblings. The April 4 local-page OCR did not supply a return notice.[^conservatory]
@@ -143,3 +152,11 @@ Web sources accessed 28 December 2026. See [shared search coverage](edward-isaak
 [^linton]: [*Emmons County Record*, 8 June 1911, image 3](https://www.loc.gov/resource/sn87096040/1911-06-08/ed-1/?sp=3), “In Town and Out,” first column between the Ladies’ Store and A. Olson Rudy. Read the scan.
 
 [^orchestra]: [*Eureka 1887–1937*, Solomon Isaak](../../sources/dakota/solomon-isaak-biography-1937.md), account of the family orchestra. Different household.
+
+[^cousins]: 1910 census, Eureka, ED 299, [sheet 2A, lines 31–42](https://archive.org/details/13thcensus1910po1483unit/page/n391/mode/1up), Lydia and Matilda on lines 35 and 37. [South Dakota birth index](https://apps.sd.gov/PH14Over100BirthRec/index.aspx), [Isaak files 574139 and 558577](../../sources/dakota/mcpherson-county-isaak-birth-index-1887-1915.md), 2 September 1895 and 31 August 1898.
+
+[^aberdeen]: [*Emmons County Record*, 29 June 1911, image 3](https://www.loc.gov/resource/sn87096040/1911-06-29/ed-1/?sp=3), first column, between Jennie Meier and Weatherby. Checked against the scan.
+
+[^rail]: [*Eureka 1887–1937*, pp. 22 and 231](https://www.odessa3.org/collections/towns/link/eureka37.txt), 1902, [city history](../../sources/dakota/eureka-1887-1937.md#history-of-the-city-of-eureka), “It was during this time,” and [wheat market](../../sources/dakota/eureka-1887-1937.md#eureka-the-worlds-greatest-wheat-market).
+
+[^jacob]: Dale Lee Wahl, [Eureka Lutheran baptism index](https://www.odessa3.org/collections/churches/link/eurekab.txt), Elisabeth Isaak 198/47 and Amanda Isaak 546/74, and Richard A. Isaak’s [Jacob of Pollock branch](../../sources/dakota/isaak-family-tree-1952.md#jacob-isaak-of-pollock), Elizabeth Pfeifer and Amanda Hoff. See [Jacob’s family](../places/eureka-south-dakota.md#jacobs-family) for the identification limits.

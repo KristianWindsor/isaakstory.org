@@ -1,7 +1,7 @@
 ---
 id: edward-isaak-1889
 type: person
-title: "Edward R. Isaak (1889–probably 1978)"
+title: "Edward R. Isaak (1889–1978)"
 aliases:
   - Ed R. Isaak
   - Edward Rudolph Isaak
@@ -19,15 +19,18 @@ places:
   - Eureka, South Dakota
   - Chicago, Illinois
   - McAllen, Texas
+  - Hidalgo County, Texas
 ---
 
-# Edward R. Isaak (1889–probably 1978)
+# Edward R. Isaak (1889–1978)
 
-Last researched 2026-12-28.
+Last researched 2026-12-29.
+
+**Edward R. Isaak died on 18 July 1978 in Hidalgo County, Texas.** His wife **Hulda Droste Isaak** died there on 26 July 1980. The [two Texas entries](#deaths-in-hidalgo-county) supply the dates and strengthen the identification of the couple near McAllen.[^tx78][^tx80][^texas]
 
 Edward was the first to finish Eureka’s tenth grade, helped build amateur station **9TZ**, ran the store during [Albert’s](albert-isaak-1887.md) service and later worked there with **Hulda**. The August **1916** licensing list names both owners of 9TZ. The 1940 census distinguishes the employer from his unpaid wife. The 1950 census strongly identifies them **outside McAllen, Texas**, with Edward retired. Yet the store still advertised in 1951.[^school][^license][^town][^joint][^texas][^booster]
 
-**Resume here.** Find the outgoing deed and transfer of the stock separately. See [the store](../places/mewing-isaak-hardware.md#who-ran-the-store-after-1917). The couple’s marriage and the identification of the 1978 death need independent records. The highest yield may be an obituary naming both a former business and Hulda.[^years]
+**Resume here.** Find the outgoing deed and transfer of the stock separately. See [the store](../places/mewing-isaak-hardware.md#who-ran-the-store-after-1917). Look for the couple’s marriage and for notices in the McAllen *Monitor* beginning 18 July 1978. Obituaries may identify a burial place, the move from Eureka or the buyer of the business.[^tx78]
 
 ## Which Edward?
 
@@ -36,7 +39,7 @@ Edward was the first to finish Eureka’s tenth grade, helped build amateur stat
 | South Dakota file 487059 | **13 December 1889**, McPherson County, son of David Isaak and Hanna Hetzler. Both boys’ returns were filed 24 January 1939. No town on the index. The move from the farm near Stanton would fit, though the town sketch dates the decision to move, not the arrival.[^birth][^town] |
 | 1900 through 1920 | December **1888**, age eleven in June 1900, disagrees. Age twenty in April 1910, thirty in January 1920 and fifty in April 1940 all fit December **1889**. The widowed mother and Josephine in family 161 connect the clerk to the prewar household. The deed explicitly supplies the middle initial R.[^home][^widow][^joint][^return] |
 | Alternatives | Two **Hutchinson** births are too late. Edward, born 2 November **1897**, was Gotthilf and Katherina’s son. Edward Friedrich, born 6 December **1900**, was Wilhelm and Maria’s son. Solomon’s Edwin Samuel was born in 1897. He could not have been the 1904 commencement speaker, and the 1937 book distinguishes Edwin S., a grain man, and Edward R. on the committees. The chart’s Parkston Edward of 1889 was born **18 November**, associated with Zap and Washington, and died in 1956.[^others][^civic] |
-| The last year | The GRHS index lists Edward R. **1890–1978** with no relatives or locality. FamilySearch under David gives Edward Rudolph **1889–1978**. Both readings fit a man of sixty in April 1950. They could derive from the same record. Use **probably 1978**, with no exact date or place. Keep the R. of the deed and license. The full middle name is a search lead.[^years][^texas] |
+| Death and middle name | GRHS gives Edward R. **1890–1978**, without relatives or locality. FamilySearch under David gives Edward Rudolph **1889–1978**. They could share a source. The [Texas entry](#deaths-in-hidalgo-county) settles the day, month, year and county of death, and agrees with **R.** on the deed and license. It gives no birth date and does not expand the initial.[^years][^tx78][^return][^license] |
 
 ## School and companions
 
@@ -49,7 +52,7 @@ All three older children were at school for nine months according to the 1900 sh
 - **November 1905.** Eduard and Albert are listed in the new Koch orchestra with Edwin Koch, B. Davis, Ed. Maag and Wm. Crawley. The notice gives no instruments. Maag is a fellow player, not a variant of the second Isaak. The newspaper also lists the town band as a separate attraction.[^koch][^papers]
 - **March 1906.** Eureka high school sent four boys to spell at Ipswich, Jimmie Guhin, Curt Schamber, Eddie Isaak and Charley Haftel. The young Edwin explanation fails on school level. Eureka’s reporter complained of spectators throwing paper wads down from the gallery. The complaint concerns the delegation. No individual placing for Eddie is given.[^spell]
 - **31 May 1906.** His sister [Josephine](josephine-isaak-1885.md) played first. The topic usually given as preservation of Niagara Falls was specifically about threatened loss of natural beauty through water-power development. The reviewer praised the orator and attributed faults of delivery to stage fright. The jubilee account identifies the first and sole tenth-grade graduate. Match by name, date and topic. On the 1940 return the school entry has competing marks. The local record is better evidence of the actual 1906 course.[^stage][^school][^joint]
-- **November 1911.** The brothers inspected and bought a car in Roscoe. It reached Eureka the next day **by sleigh**. No make, cause, price, driver or allocation of cost is stated. The trip supplies no evidence of an introduction to Eva Roesch.[^car]
+- **November 1911.** The brothers left for Roscoe on Monday to inspect a car and bought it. It reached Eureka on Tuesday **by sleigh**. The notice gives no day for the purchase itself. No make, cause, price, driver or allocation of cost is stated. The trip supplies no evidence of an introduction to Eva Roesch.[^car]
 
 ## Working on the wireless
 
@@ -73,9 +76,9 @@ The station history says Edward moved to **Chicago** after the reopening. A gap 
 
 ## Edward and Hulda
 
-**Marriage window.** Edward was single in January 1920. The 1937 account already refers to “Mr. and Mrs. Edward Isaak” in describing the 1930 division of departments, probably a married couple by then. A retrospective label could anticipate a marriage. The April 1940 return explicitly names **Hulda**, wife, and marks her as respondent. The best maiden-name match is **Droste**. The wedding date remains open. The family of Solomon also had a Hulda, born in South Dakota in 1907. Exclude that child as the Iowa-born wife, age 42. The GRHS entries for Huldas born in 1909 and 1927 are also poor fits.[^widow][^town][^joint][^others][^years]
+**Marriage window.** Edward was single in January 1920. The 1937 account already refers to “Mr. and Mrs. Edward Isaak” in describing the 1930 division of departments, probably a married couple by then. A retrospective label could anticipate a marriage. The April 1940 return explicitly names **Hulda**, wife, and marks her as respondent. The [Texas index](#deaths-in-hidalgo-county) confirms **Droste** as part of her name.[^tx80] The wedding date remains open. The family of Solomon also had a Hulda, born in South Dakota in 1907. Exclude that child as the Iowa-born wife, age 42. The GRHS entries for Huldas born in 1909 and 1927 are also poor fits.[^widow][^town][^joint][^others][^years]
 
-**Hulda Bertha Droste.** The third person at dwelling 77 was a niece surnamed **Droste**, born in Illinois and in Chicago in 1935. Edward’s siblings cannot readily account for that surname. Josephine was single and Albert’s two daughters were with him in Iowa. The index has **Hulda Bertha (Droste) Isaak**, 4 October 1898 to 26 July 1980. The Texas wife has middle initial B. The combination of both surnames, matching given name and initial, and roughly the right generation make this very likely the same woman. The index would make her 41 and 51 on the two census dates, against 42 and 53. It has no husband or place. Use the name, keep her exact dates provisional and seek the underlying notice for an explicit link.[^joint][^years][^texas][^return][^iowa]
+**Hulda Bertha Droste.** The third person at dwelling 77 was a niece surnamed **Droste**, born in Illinois and in Chicago in 1935. Edward’s siblings cannot readily account for that surname. Josephine was single and Albert’s two daughters were with him in Iowa. The GRHS index has **Hulda Bertha (Droste) Isaak**, 4 October 1898 to 26 July 1980. The Texas wife has middle initial B. The combination of both surnames, matching given name and initial, and roughly the right generation make this very likely the same woman. The index would make her 41 and 51 on the two census dates, against 42 and 53. It has no husband or place. The Texas entry matches the GRHS death date exactly. Her birthday still needs confirmation.[^joint][^years][^texas][^return][^iowa][^tx80]
 
 Edward and his wife handled home goods from 1930, the Eureka shop from 1935. The town book puts Edward R. on the Civic Club board and in charge of decorating and signs for the jubilee. The town book names **Mrs. E. R. Isaak** as PTA president in 1933–35 and places her in the hospital auxiliary photograph. The office gives a firmer married-name date than the retrospective store entry alone. Neither a bare “Hulda Isaak” elsewhere in the book nor a portrait label by itself settles kinship.[^town][^civic]
 
@@ -87,10 +90,17 @@ The National Archives search returns “Isaak Edward B” and “Hueda B.” On 
 
 The Texas dwelling is marked as on a farm. Edward is **retired**, with no farm occupation. Follow the slope from line 17 to the word on the right, then compare the second retired man on line 19. The “not at home” referral to sheet 75 is for line 16 in the preceding dwelling. The schedule narrows the move to after the October 1942 deed calling him of Eureka and by April 1950, assuming the deed residence was current. A school ad a year later still used the store name and phone 120. Compare [Ellis Sherburn, a proprietor in Eureka in 1950](../places/mewing-isaak-hardware.md#a-possible-successor-in-1950). Do not use it to put him back behind the counter.[^texas][^return][^booster]
 
+## Deaths in Hidalgo County
+
+**Edward died on 18 July 1978, aged 88. Hulda died on 26 July 1980.** The county lists compiled from Texas Department of Health data have one Isaak entry apiece in those years. In 1978 it is Edward R., in 1980 Hulda Droste. Both give dates of death, not filing dates. The county is the most precise place established. Neither list gives a town, residence, cemetery, age, spouse or parents.[^tx78][^tx80][^birth]
+
+The year alone was initially tentative because GRHS supplied no locality and gave a different birth year. The **combination** now identifies the two people. The 1942 deed connects Edward R. with the Eureka family. Richard’s chart places the merchant in McAllen. In 1950 Edward and Hulda were just outside that city. The apparently different initial on that schedule carries less weight than the pair of names, the husband’s age and birthplace and the geographical match. The county deaths supply his usual initial and her distinctive Droste name, the same surname as the niece in Eureka in 1940. GRHS and the family timeline agree on his year of death. The other Edward who died in 1989 had a different birth date and parents.[^return][^tree][^texas][^joint][^tx78][^tx80][^years][^others]
+
 ## Source inventory
 
 | Evidence | Contribution and limits |
 |---|---|
+| Texas Department of Health data by county[^tx78][^tx80] | Exact death dates and county for both spouses. Public USGenWeb transcriptions via TXGenWeb. No certificate images. |
 | Census images and instructions[^home][^widow][^albert][^joint][^texas][^instructions] | Family and work, names across changes of residence. Resolve the Texas match against the chart and both names. |
 | English and German *Post*[^papers][^schoolnews][^spell][^stage][^two][^koch][^car][^cream][^eddie] | Event notices, criticism and companions, including the possible namesake. Repeated editions and programs are not separate witnesses to a performance. |
 | Deeds and local histories[^return][^town][^civic][^school][^legion][^leave][^booster] | Distinguish management, title, service, civic appointments and later trade name. The many 1937 entries share a publication. |
@@ -99,14 +109,19 @@ The Texas dwelling is marked as on a farm. Edward is **retired**, with no farm o
 
 ## Search coverage
 
-Accessed 28 December 2026. Shared searches for all three siblings.
+Shared searches for all three siblings on 28 December 2026. The Hidalgo County entries and follow-up searches below were checked on 29 December.
 
 - Searched the four source folders for Albert, A. F., Edward, Ed., Josephine, Josefine, Josie, Isaak/Isaac, 9PI, variety, music and related names. The relevant records were in Dakota. Rechecked the store memoir, church and cemetery records, the family chart, the band and wireless pictures, the deed and the census extracts. [GRHS’s Eureka newspaper correspondence index](https://www.grhs.org/Documents/Uploads/eureka-idx.html), Isaak, turned up August and a Gottlieb obituary, no attributable letter from the siblings. The index is selective. The contemporary German [family notice](../../sources/dakota/newspapers/deutscher-herold-1918-01-10-eureka-news-de.md) was recoverable. Several *Herold* page files returned errors.
 - In Chronicling America, start with [English Isaak](https://www.loc.gov/collections/chronicling-america/?fa=number_lccn:sn99062853&q=Isaak) and [German Jsaak](https://www.loc.gov/collections/chronicling-america/?fa=number_lccn:sn99062854&q=Jsaak). Searched English pages from 1902–07 and German from 1904–12, including Isaac, Josie, Josephine, Eduard, Eddie, Konservatorium and OCR variants such as Jsnak, Jofie and lofie. Checked page images for the cited items. Search was by indexed hits, not a continuous read. Use both half pages at the column break for 4 January 1912. The local OCR loses entire names. Statewide exact-name searches missed items found by surname alone. Searching the *Emmons County Record* (sn87096040) for “Miss Isaak,” “Albert Isaak” and “Edward Isaak” produced no hits even though the [issue of 8 June 1911](https://www.loc.gov/resource/sn87096040/1911-06-08/ed-1/?sp=3) clearly has “Miss Isaak.” See [the Linton lesson notice](josephine-isaak-1885.md#the-pianist-and-the-classroom-teacher).
-- [NARA 1950](https://1950census.archives.gov/search/?state=TX&county=Hidalgo&name=Isaak), Texas, Hidalgo, Isaak, returned ED 108-44. McPherson County’s Isaak name hit was in 45-13. Also tried Josephine in the county, Josie in 45-2 and 45-3 and visually screened Eureka name columns there. No confident Josephine. Santa Barbara County’s Isaak results still did not identify Albert with Eva. [Texas death index](https://www.familysearch.org/en/search/collection/1375599) record search unavailable. FamilySearch’s public timeline for David opened, the linked records did not. Searches for Edward R., Rudolph, Hulda, Chicago, McAllen and obituaries produced no verified marriage, courtship, Chicago job, personal letters or death certificate.
-- **Next.** Work back from the wife and niece on sheet 5A. Check Cook County marriage indexes, 1920–30, Droste with Isaak/Isaac, then Chicago directories under Edward R., Edward B. and Hulda. Check South Dakota and Iowa too. Find the Texas couple in McAllen directories from 1949 and the *Monitor* around the 1978 index year. Compare the *Monitor* for 26 July–2 August 1980 under Hulda B. Order the Hulda Bertha and Edward R. items from [GRHS](https://www.grhs.org/pages/obits) and look for his wife, occupation and birth date before extending the line. For radio, the *Northwest Blade* issues of 8 February 1917 and 21 June 1962 are known here through Wik only. Look for a first-person account and reports of the move to Chicago.
+- [NARA 1950](https://1950census.archives.gov/search/?state=TX&county=Hidalgo&name=Isaak), Texas, Hidalgo, Isaak, returned ED 108-44. McPherson County’s Isaak name hit was in 45-13. Also tried Josephine in the county, Josie in 45-2 and 45-3 and visually screened Eureka name columns there. No confident Josephine. Santa Barbara County’s Isaak results still did not identify Albert with Eva. The FamilySearch [Texas death index](https://www.familysearch.org/en/search/collection/1375599) record viewer was unavailable. FamilySearch’s public timeline for David opened, the linked records did not. Searches for Edward R., Rudolph, Hulda, Chicago, McAllen and obituaries produced no verified marriage, courtship, Chicago job, personal letters or death certificate.
+- **Hidalgo County.** The original USGenWeb directory timed out. From [TXGenWeb’s county archive](https://www.txgenwebcounties.net/archives/hidalgo/vitals/deaths/) open 1978 and 1980, then the A and B text files for each year. Searched Isaak, Isaac, Izak, Edward and Hulda. Checked the entries against the headers and neighbors in the A files. The contributor restricts republication, so cite the data in place. Searches for the names with the exact dates and McAllen did not turn up either original notice.[^tx78][^tx80]
+- **Next.** Work back from the wife and niece on sheet 5A. Check Cook County marriage indexes, 1920–30, Droste with Isaak/Isaac, then Chicago directories under Edward R., Edward B. and Hulda. Check South Dakota and Iowa too. Find the Texas couple in McAllen directories from 1949 and the *Monitor* for 18–25 July 1978. Compare the *Monitor* for 26 July–2 August 1980 under Hulda B. Order the Hulda Bertha and Edward R. items from [GRHS](https://www.grhs.org/pages/obits) and check for funeral arrangements, the wedding and Edward’s occupation in Chicago. For radio, the *Northwest Blade* issues of 8 February 1917 and 21 June 1962 are known here through Wik only. Look for a first-person account and reports of the move to Chicago.
 
 ## Citations
+
+[^tx78]: Texas Department of Health, [Hidalgo County deaths, 1978, first file](https://www.txgenwebcounties.net/archives/hidalgo/vitals/deaths/1978/hidad78a.txt), Edward R. Isaak, line 720 between Irvin and Isabella. Chuck H. Mahaffey, USGenWeb Archives, 23 August 2001. Also checked the [second file](https://www.txgenwebcounties.net/archives/hidalgo/vitals/deaths/1978/hidad78b.txt).
+
+[^tx80]: Texas Department of Health, [Hidalgo County deaths, 1980, first file](https://www.txgenwebcounties.net/archives/hidalgo/vitals/deaths/1980/hidad80a.txt), Hulda Droste Isaak, line 776 between Irlas and Jaklitsch. Same compiler and date. Also checked the [second file](https://www.txgenwebcounties.net/archives/hidalgo/vitals/deaths/1980/hidad80b.txt).
 
 [^birth]: South Dakota [birth search](https://apps.sd.gov/PH14Over100BirthRec/index.aspx), [Isaak 487058 and 487059](../../sources/dakota/mcpherson-county-isaak-birth-index-1887-1915.md). Read the state index extract, not certificates.
 

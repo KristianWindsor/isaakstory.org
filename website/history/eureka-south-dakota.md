@@ -40,7 +40,7 @@ Everyone knew that the railroad would move on some day. “Everything was tempor
 
 A rival railroad, the Soo Line, already ran to the north. In 1902 it reached Pollock, to the west, and Eureka’s own line was extended to Linton, North Dakota.[^linton] “Overnight a migration began,” Reinhardt wrote. People left for the new towns along the lines and took their furniture, their houses and even their stores with them. Those who stayed could plan for the long run at last. They put up buildings of brick and stone, and telephones, electric light and running water followed.[^reinhardt]
 
-The census shows where the boom ended. The town had exactly as many people in 1910 as in 1900.[^population]
+Eureka’s population stood at 961 in both 1900 and 1910. By 1920 it had grown to 1,200.[^population]
 
 | Year | Population |
 |---|---|
