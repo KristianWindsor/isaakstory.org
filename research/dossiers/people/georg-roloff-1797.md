@@ -1,0 +1,133 @@
+---
+id: georg-roloff-1797
+type: person
+title: "Georg Roloff (c. 1797–1881)"
+aliases:
+  - "Georg Rolloff"
+  - "Georg Rolof"
+related_ids:
+  - "anna-elisabeth-thum-isaak-roloff-1799"
+  - "johann-michael-isaak-1794"
+  - "christian-isaak-1821"
+  - "karl-isaak-1796"
+  - "founding-of-kulm-1815"
+dates: "c. March 1797 – 3 May 1881"
+places:
+  - "Poland"
+  - "Parlin (Kulm origin table)"
+  - "Tarutino, Bessarabia"
+  - "Kulm, Bessarabia"
+---
+
+# Georg Roloff (c. 1797–1881)
+
+Last researched 2026-12-28.
+
+Georg Roloff of farm 21 in Kulm was the second husband of [Anna Elisabeth Thum](anna-elisabeth-thum-isaak-roloff-1799.md) and so the stepfather of [Christian Isaak](christian-isaak-1821.md). The indexes show **three marriages and at least eighteen children between 1825 and 1862**, with Anna Dorothea Lengner, Anna Elisabeth Thum and Karoline Schimke. He outlived all three and died at Kulm on 3 May 1881, aged 84.[^births][^marr][^death]
+
+**The biggest uncertainty** is whether all of this is one man. His recorded ages disagree by about six years. See [one Georg or two](#one-georg-or-two).
+
+**Resume here.** Read page **176** of the Kulm family book, film **1768288/1**, house 21, for Georg's full birth date, parents and wives. It is the page cited for him in Wahl's index, and the same number appears with his third wife's death in 1864.[^wahl][^schimke] Then page 21 of the earlier book, which holds births from both the [Isaak and Roloff families](#a-shared-page-with-christian-isaak).
+
+## Origins and farm
+
+His death entry gives **Poland** and an age of 84 years and 2 months, for a birth around March 1797.[^death] The marriage of 1837 also gives Poland and names his late father **Johann**.[^marr] A list of the founders' origins in Kulm's community history has *Roloff from Parlin*.[^origin] I haven't identified it securely.
+
+David Treichel's list of the first farmholders has *21. Georg Roloff* and *13. Christian Roloff*.[^farms] Our Georg was about nineteen or twenty when it was drawn up. A single man of that age might hold a farm, as Karl Isaak did at no. 93 at about the same age. An older Georg is also possible. The house number stayed with the family. Wahl places Georg (1797) and five younger Roloffs there: Karl (1825), Samuel (1832), Adam (1837), August (1841) and Johann (1859). All but August match children indexed to Georg by year and name.[^wahl]
+
+The indexes of his first children say **Tarutino**, and the marriage index of 1831 says the groom came *from Tarutino*. If he held no. 21 from the start he may have lived there for a while with his wife's family, or another man may have held the farm first.[^births][^widow]
+
+## Marriages and children
+
+### 1. Anna Dorothea Lengner (Laengner)
+
+Children, all born at Tarutino: Ludwig Karl (8 February 1825), Michael Ferdinand (7 February 1827, died at Kulm 2 August 1840) and Christine (8 January 1830).[^births][^kdeaths] She is **probably the Anna Dorothea *Rohlof*** who died at Tarutino on **19 July 1831**, aged 31, three months before Georg remarried. The index names no husband.[^rohlof]
+
+### 2. Anna Elisabeth Thum, widow of Johann Michael Isaak
+
+Married at Kulm on 18 October 1831. Children: Samuel (11 December 1832), Johann Friedrich (16 February 1835) and Georg Adam (6 April 1837). She died on 9 August 1837. Details and sponsors are in [her dossier](anna-elisabeth-thum-isaak-roloff-1799.md#remarriage).[^widow]
+
+### 3. Karoline Schimke
+
+Married at Tarutino on **30 September 1837**, seven weeks after Anna Elisabeth's death. The bride was 18, daughter of Friedrich Schimke. The groom was a widower of 34, born in Poland, son of the late Johann.[^marr] Indexed children: Wilhelmine (1839, died at thirteen days), Wilhelmine (1841), Justina (1844–45), Karoline (died 1849 aged three), Rosina (1848), Louise (1850, died at three weeks), Daniel (1851–52), Friederika (1853), Henrietta (1855), Julianna (1857), Johann (1859) and Rebecka (1862).[^births][^kdeaths] She died on 26 June 1864, aged 48 according to the index.[^schimke] At 18 in 1837 she would have been about 45.
+
+### A fourth wife?
+
+His death entry calls him **married**, seventeen years after Karoline's death.[^death] No later marriage has been found. The word may be careless, or a marriage is missing from the indexes.
+
+An August Roloff was born at Kulm on 18 February 1840 to a Georg and **Rosine Schulz**, between two of Karoline Schimke's children.[^births] Wahl puts an August born in 1841 at house 21.[^wahl] Check the mother's name in the original.
+
+## One Georg or two
+
+| Evidence | Implied birth |
+|---|---|
+| Death, 1881, 84 years 2 months[^death] | March 1797 |
+| Wahl's index, house 21[^wahl] | 1797 |
+| Marriage, 1837, age 34[^marr] | c. 1803 |
+| Farm 21 in 1816–17[^farms] | probably before 1800 |
+
+A misread or careless age is the simplest explanation. Other links hold the marriages together. The groom of 1837 was a widower seven weeks after Georg's wife had died, and page 21 of the personal book was used for Rebecka, daughter of Karoline Schimke, as well as for a child of Adam, son of Anna Elisabeth.[^pb21] Wahl puts children of all three wives at house 21: Karl (1825), Samuel and Adam, and Johann (1859).[^wahl] I think it is one man. A family page would prove it.
+
+## A shared page with Christian Isaak
+
+The entry for **Gottlieb Isaak**, Christian's son born in 1860, carries the note *PB 21*, meaning page 21 of the personal book. The same page is cited for Ferdinand Roloff (son of Adam, 1861), Karoline Roloff (daughter of Karl, 1862) and Rebecka Roloff (Georg's daughter, 1862). Karl Isaak and Wilhelmine Roloff's child of 1861 is on page 20.[^pb21]
+
+The pages seem to follow the house numbers. Christian Roloff's family of house 13 is on page 13, the Selchos of 107 on page 107 and [Karl Isaak of 93](karl-isaak-1796.md) on page 93. So page 21 probably means that Christian's family was entered at **Georg's house** in 1860. By 1862 they had moved on. The death of Christian's son Christian on 30 May that year cites page **127**.[^pb127]
+
+The revision lists show the same thing. Roloff and Isaak share household number **32 in 1835** and **24 in 1850**. In 1859 the Isaaks at 46–47 follow the Roloffs at 42–45.[^rev] Together these make it **probable that Christian Isaak grew up in his stepfather's household and was still entered at his house at the age of 39**. The published indexes give surnames and numbers only. No image has been read.
+
+## Daniel Roloff of North Dakota
+
+The two families met again in Dakota. Gottfried Isaak's daughter Emma married a **Reinhold Roloff** at Kulm, North Dakota, on 16 March 1916.[^emma] Daniel Roloff, who farmed north of the Isaaks, had a son Reinhold at home in the 1910 census.[^r1910]
+
+Daniel's biography, written down for the state historical society, gives his parents as Fredrich and Catherina (*Klieble*), a birth at Tarutino on 1 April 1862, a wedding at Kulm, and a journey from Kulm to Parkston in the fall of 1885. He went on to Ellendale and the Lake Hoskins country in 1886, a year before Gottlieb Isaak took the same route.[^daniel] The indexes supply the rest:
+
+1. Georg and Anna Elisabeth's son **Johann Friedrich** was born on 16 February 1835. Wahl has a Friedrich Roloff born in 1835 at house 80.[^births][^wahl]
+2. **Friedrich Roloff** married Catharina *Kroll* at Tarutino on 12 December 1858.[^kroll]
+3. **Daniel** was born at Kulm on 24 September 1859 to Friedrich Roloff and Katharina ***Klaiber***. *Kroll*, *Klaiber* and *Klieble* look like one surname.[^kroll]
+4. Daniel Roloff married Louise Radke at Tarutino on 2 October 1881, the wedding date in the biography.[^kroll]
+
+So Daniel was **probably a grandson of Georg Roloff and Anna Elisabeth Thum**, and a half-nephew of Christian Isaak. If Emma's husband was his son, the couple were half-second cousins. The weak steps are the first, because it matches Friedrich on year alone, and the identity of Reinhold. A Reinhold born at Kulm to Gottlieb Roloff and Julianna Bich on 12 January 1884 is ruled out, because he died twelve days later.[^reinhold] The birth date in the biography is also two and a half years late.
+
+## Christian Roloff of no. 13
+
+Christian Roloff married a **Wilhelmine Selcho**, who died at Kulm on 12 April 1867, aged 74. She is a generation older than Christian Isaak's wife of the same name, who had died five weeks earlier.[^selcho] The Roloffs and Selchos were therefore connected before Christian Isaak married into the Selchos. Georg was sponsor to this couple's son August in 1837.[^births] Christian and Georg may have been brothers. No record says so.
+
+## Source inventory
+
+| Source | What it adds | Limits | How to access |
+|---|---|---|---|
+| Drefs and collaborators, Odessa files[^births][^marr][^death] | Marriages, children, death | Index readings. No republication | Odessa Digital Library |
+| [Kulm parish records table](../../sources/bessarabia/kulm-parish-records-1824-1885.md) | Sponsors | Kulm only | Repository |
+| Wahl, Bessarabian Index[^wahl] | House 21, book page 176, birth year | Year only | Odessa Digital Library |
+| [First farmholders](../../sources/bessarabia/kulm-first-farmholders-1816-1817-de.md)[^farms] | No. 21 | Printed in 1932 from an older list | Repository |
+
+## Search notes and open questions
+
+- Daniel's full biography (four or more pages on the BSGR site) was read only in a search summary. Open it for neighbors and kin. The uncle he stayed with near Parkston was Carl Radke.[^daniel]
+- Searched on 28 December 2026 under Roloff, Rolloff, Rolof, Rollof, Rohlof and Rohloff, 1815–85.
+- Karl Roloff and Karoline Schroeder of Tarutino were the likely parents of the Wilhelmina who married [Karl Isaak in 1842](johann-michael-isaak-1794.md#karl-18191874-and-wilhelmina-roloff). Their relation to Georg is open.
+- Wahl lists two Samuel Roloffs born in 1832, at houses 13 and 21. Attribute later Samuels carefully.[^wahl] A Samuel *Rohloff* lost his wife Louise, née Schappe, at Tarutino on 29 August 1857 and married Caroline Lobe there on 20 December. A Samuel of house 13 was having children with Justine Fredrich in 1861.[^samuels]
+
+## Citations
+
+[^births]: [Kulm births](../../sources/bessarabia/kulm-parish-records-1824-1885.md#births), Roloff and Rolloff, and Drefs, births [1815–32](https://www.odessa3.org/collections/bess/early/link/births.txt), films 1766535-1 pp. 43 and 76, [1833–39](https://www.odessa3.org/collections/stpete/bess/link/bes183xb.txt), [1840–49](https://www.odessa3.org/collections/stpete/bess/link/bes184xb.txt), [1850–59](https://www.odessa3.org/collections/stpete/bess/link/bes185xb.txt) and [1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt), Roloff with father Georg.
+[^kdeaths]: [Kulm deaths](../../sources/bessarabia/kulm-parish-records-1824-1885.md#deaths), Roloff, father Georg, 1839–52.
+[^marr]: Drefs, [marriages 1833–39](https://www.odessa3.org/collections/stpete/bess/link/bess183m.txt), Roloff–Schimke, 1882647/3 p. 53 no. 108.
+[^widow]: Drefs, [marriages 1815–32](https://www.odessa3.org/collections/bess/early/link/marriage.txt), Roloff–Isaak, 1766564-2 p. 9.
+[^death]: Drefs, [deaths 1880–85](https://www.odessa3.org/collections/stpete/bess/link/bes188xd.txt), Roloff, Georg, 1897592/2 p. 451 no. 8.
+[^rohlof]: Drefs, [deaths 1815–32](https://www.odessa3.org/collections/bess/early/link/deaths.txt), Rohlof, Anna Dorothea, 1768270-4 p. 7.
+[^pb127]: Drefs, [deaths 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xd.txt), Isaak, Christian, 1884095/3 p. 367 no. 20, *pb 127*. House pages: births 1860–69, Roloff and Selcho, remarks.
+[^reinhold]: Drefs, [deaths 1880–85](https://www.odessa3.org/collections/stpete/bess/link/bes188xd.txt), Roloff, Reinhold, 24 January 1884, 1895617/1 p. 506 no. 4.
+[^samuels]: Drefs, [deaths 1850–59](https://www.odessa3.org/collections/stpete/bess/link/bes185xd.txt), Rohloff, Louise, 1884103/2 p. 351 no. 27, [marriages 1850–59](https://www.odessa3.org/collections/stpete/bess/link/bess185m.txt), Rohloff–Lobe, 1884105/2 p. 316 no. 11, and [births 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt), Roloff, Magdalena, 1884094/2 p. 37 no. 38.
+[^schimke]: Drefs, [deaths 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xd.txt), Roloff, Caroline, 26 June 1864, 1884124/2 p. 406 no. 13, *pb 176; 48y*.
+[^wahl]: Dale Wahl, [Bessarabian Index, phase 2, part 2](https://www.odessa3.org/collections/bess/bessind/link/bipart2.txt), Roloff, Kulm, film 1768288/1.
+[^farms]: [First farmholders of Kulm](../../sources/bessarabia/kulm-first-farmholders-1816-1817-de.md), nos. 13 and 21.
+[^origin]: [*Kulm Community Homeland Book*](../../sources/bessarabia/kulm-community-homeland-book.md), “From Poland.” See the [comparison of the origin lists](../events/founding-of-kulm-1815.md).
+[^pb21]: Drefs, [births 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt), remarks for Isaak, Gottlieb, Isaak, Wilhelmine, and Roloff, Ferdinand, Karoline and Rebecka.
+[^rev]: GRHS surname indexes for Kulm, [1835](https://www.grhs.org/store/census-d/kulm35.html), [1850](https://www.grhs.org/store/census-d/kulm50.html) and [1859](https://www.grhs.org/store/census-d/kulm59.html).
+[^emma]: [Kulm Diamond Jubilee supplement, 1892–1967](https://www.odessa3.org/collections/towns/link/kulm67.txt), weddings, 16 March 1916. See [Gottfried](christian-isaak-1821.md#gottfried-18681956).
+[^daniel]: Otto H. Sperling, [biography of Daniel Roloff](https://www.blackseagr.org/pdfs/roloff-bio.pdf), WPA pioneer biographies, State Historical Society of North Dakota. Read in a search engine's summary, 28 December 2026.
+[^r1910]: 1910 census, McIntosh County, N.D., T132 R67, in [NARA T624, roll 1143](https://archive.org/details/13thcensus1910po1143unit). Leaf not noted.
+[^kroll]: Drefs and collaborators, [marriages 1850–59](https://www.odessa3.org/collections/stpete/bess/link/bess185m.txt), Roloff–Kroll, 1884093/2 p. 86 no. 73, [births 1850–59](https://www.odessa3.org/collections/stpete/bess/link/bes185xb.txt), Roloff, Daniel, 1884093/2 p. 83 no. 68, and [marriages 1880–85](https://www.odessa3.org/collections/stpete/bess/link/bess188m.txt), Roloff–Radke, 1897593/1 p. 436 no. 71.
+[^selcho]: Drefs, [deaths 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xd.txt), Roloff, Wilhelmine, 1884091 p. 418 no. 20, and Isaak, Wilhelmine, p. 417 no. 14.

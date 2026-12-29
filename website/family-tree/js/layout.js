@@ -258,7 +258,7 @@ export function layout(tree) {
             let best=-1;
             for (const side of [sign,-sign]) {
                 const angle=clamp(theta+side*delta,-sector.span*0.49,sector.span*0.49);
-                for (const spread of [0,gap,-gap,2*gap,-2*gap]) {
+                for (const spread of [0,gap,-gap,2*gap,-2*gap,3*gap,-3*gap]) {
                     const pos=polar(Math.PI/2-sector.yaw-angle,r+spread,p.pos.y);
                     let space=gap;
                     for (const q of placed) {
