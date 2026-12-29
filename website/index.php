@@ -200,21 +200,13 @@ if ($chapter !== null) {
     $pageTitle = 'Page not found | IsaakStory.org';
 }
 
-// The homepage lists a few of the encyclopedia's articles, and a chapter those on its history
-$articleTitles = $behind = [];
-if ($pageType === 'home' || $pageType === 'chapter') {
-    require_once __DIR__ . '/lib/history.php';
-    if ($pageType === 'home') {
-        $articleTitles = array_column(historyPreviews(), 'title');
-    } else {
-        $behind = historyBehind($chapter);
-    }
-}
-
+$behind = [];
 $content = '';
 if ($contentFile !== null) {
     $content = renderMarkdown($contentFile);
     if ($pageType === 'chapter') {
+        require_once __DIR__ . '/lib/history.php';
+        $behind = historyBehind($chapter);
         $content = addDropCap($content);
     }
 }
@@ -319,11 +311,8 @@ if ($contentFile !== null) {
             </div>
         </section>
         <section class="entry">
-            <ul class="titles" aria-label="Some of the articles">
-            <?php foreach (array_slice($articleTitles, 0, 5) as $title): ?>
-                <li><?= htmlspecialchars($title) ?></li>
-            <?php endforeach; ?>
-            </ul>
+            <img src="/home/encyclopedia.webp" width="960" height="720" loading="lazy"
+                 alt="A catalog card for Gottlieb Isaak (1834–1921) with a family portrait and references to Kulm, Louise Schulz and the steamship Mosel.">
             <div>
                 <h2><a href="/history/">The Encyclopedia</a></h2>
                 <p>Look up the people, places and events behind the family’s story.</p>
