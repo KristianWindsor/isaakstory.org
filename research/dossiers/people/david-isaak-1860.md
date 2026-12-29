@@ -9,6 +9,8 @@ related_ids:
   - gottlieb-isaak-1834
   - solomon-isaak-1865
   - albert-isaak-1887
+  - josephine-isaak-1885
+  - edward-isaak-1889
   - bessarabia-to-dakota-1874
   - isaak-homesteads-milltown-township
   - eureka-south-dakota
@@ -25,7 +27,7 @@ places:
 
 # David Isaak (1860–1917)
 
-Last researched 2026-12-28.
+Last researched 2026-12-29.
 
 David Isaak, son of Gottlieb Isaak and Louise Schulz, was born at Kulm on 17 April 1860. He reached New York on 13 April 1878, married Hanna Hetzler in 1883 and went from farming in Dakota Territory to selling hardware in Eureka. **David was there before his father.** Two church histories put him on a building committee in summer 1891, with the earlier one specifying 23 August.[^history][^zion-book] A deed calls him “of Eureka” that November.[^house] Gottlieb recalled accepting an invitation from David and Mewing and coming in 1892.[^kulm][^ship][^life][^partners]
 
@@ -146,7 +148,7 @@ By December 1913 the map calls 309–310 a general store. Both fronts fit within
 
 ### Who ran the store after David died?
 
-According to the store history, Edward ran the shop alone from David’s death in **December 1917** until Albert returned from France in **1919**. Allegra connects her father’s return with the war ending in 1918. Keep the end of the war separate from the date he resumed work. The book next mentions a change to variety stock. The June 1921 map already labels the premises “Variety”. Who managed the store between Albert’s return and 1925 remains unclear.[^shop-history][^allegra][^variety]
+According to the store history, Edward ran the shop alone from David’s death in **December 1917** until Albert returned from France in **1919**. Allegra connects her father’s return with the war ending in 1918. Keep the end of the war separate from the date he resumed work. The book next mentions a change to variety stock. The June 1921 map already labels the premises “Variety”. The January 1920 schedule now points to Hanna working on her own account at the store alongside the two clerks. The exact management arrangement from Albert’s return to 1925 remains unclear. See [the household entries and later transfer](../places/mewing-isaak-hardware.md#who-ran-the-store-after-1917).[^own][^shop-history][^allegra][^variety]
 
 The [wireless account](../../sources/dakota/eureka-1887-1937.md#the-eureka-radio-station9pi) reports that Edward Isaak moved to Chicago after the station reopened following the war. The store connection and the initials in Wik’s history favor David’s son. The passage gives no year or length of absence. The 1937 jubilee committee lists Edward R. Isaak as chairman for decorating and signs. The caption of his portrait on p. 11 reads “DECORATING”.[^chairs] Check Eureka and Chicago directories for Edward R. between 1919 and 1930 before assuming continuous work in Eureka.[^wireless][^shares]
 
@@ -162,9 +164,9 @@ Richard A. Isaak gives David **three** lines, Josephine, Albert and Edward. They
 
 | Child | How to identify them |
 |---|---|
-| Josephine | Born March 1885. Both the county transcription and the GRHS index give the 30th. She was 15 and at school in 1900. The 1910 age looks like 22, about three years short. The occupation reads across two columns as “music teacher.” Richard gives her the same occupation. Zion’s 1937 roster names her as organist. The church honored her in 1948 for 45 years of service. She is probably the “Miss Isaak, of Eureka, who is giving music lessons in Linton” of June 1911.[^linton-1911][^zion-book][^chart][^history][^zero][^ten][^josephine][^grhs] |
-| Albert | June 1887, 12 and at school on 11 June 1900. The index gives an Albert Frederick born **13 June**. The 1910 age of 21 is about a year low. A clerk, later in military service and identified as Albert F. in the family conveyance.[^zero][^ten][^grhs][^life][^shares] |
-| Edward | December 1888, 11 in 1900. Age 20 in April 1910 fits December 1889 better. The FamilySearch profile gives 1889 and an Edward R. in the obituary index has 1890. Keep all three years in view. The school history names Edward Isaak as the only tenth-grade graduate on 31 May 1906, speaking on Niagara Falls. The age fits this son, though the entry omits his parents.[^public] The 1900 schedule, funeral account and deed all support **Edward**, with the deed adding R.[^zero][^ten][^tree][^grhs][^life][^shares] |
+| [Josephine](josephine-isaak-1885.md) | Born March 1885. Both the county transcription and the GRHS index give the 30th. She was 15 and at school in 1900. The 1910 age looks like 22, about three years short. The occupation reads across two columns as “music teacher.” Richard gives her the same occupation. Zion’s 1937 roster names her as organist. The church honored her in 1948 for 45 years of service. She also [gave music lessons in Linton, North Dakota](josephine-isaak-1885.md#the-pianist-and-the-classroom-teacher), in June 1911. The notice identifies the teacher by surname, town and occupation.[^linton-1911][^zion-book][^chart][^history][^zero][^ten][^josephine][^grhs] |
+| [Albert](albert-isaak-1887.md) | June 1887, 12 and at school on 11 June 1900. The index gives an Albert Frederick born **13 June**. The 1910 age of 21 is about a year low. A clerk, later in military service and identified as Albert F. in the family conveyance.[^zero][^ten][^grhs][^life][^shares] |
+| [Edward](edward-isaak-1889.md) | December 1888, 11 in 1900. Age 20 in April 1910 fits December 1889 better. The FamilySearch profile gives 1889 and an Edward R. in the obituary index has 1890. Keep all three years in view. The school history names Edward Isaak as the only tenth-grade graduate on 31 May 1906, speaking on Niagara Falls. The [school program and review](edward-isaak-1889.md#school-and-companions) put brother and sister on the same program, strongly supporting this identification.[^exercises][^public] The 1900 schedule, funeral account and deed all support **Edward**, with the deed adding R. He [died in Hidalgo County](edward-isaak-1889.md#deaths-in-hidalgo-county) on 18 July 1978.[^txdeath][^zero][^ten][^tree][^grhs][^life][^shares] |
 | Richard | Named by the jubilee sketch. Probably the one already lost by June 1900. Zion has **Richard Arthur** born **15 November 1892**, baptized 12 December, died **12 January 1893**, buried the 13th. Compare the age problem below.[^children] The Mercer County Richard born 9 April 1892 has a Mueller mother. That exact birth date appears in the index for Richard Henry, who lived to 1957. Solomon’s sketch names his surviving son Richard Henry. Keep that birth out of David’s household.[^jubilee][^zero][^tree][^richard][^grhs] |
 | Anna or Annie | The 1900 return shows a daughter Anna born January 1897 and still alive at three. This contradicts a literal reading of the sketch’s “dying in infancy” for both younger children. Zion gives **Anna Rosette** a birth on **19 January 1897**, baptism on 16 March, death on **20 July 1900** and burial on the 21st. David Isaak and Hanna Hetzler appear in both entries. The indexed death agrees with the tree lead.[^children][^zero][^jubilee][^tree] |
 
@@ -350,3 +352,9 @@ The Library of Congress viewer and some direct downloads returned access checks.
 [^pioneer]: South Dakota State Archives, [GFWC Pioneer Daughters Collection, H97-056](https://history.sd.gov/archives/gfwc.aspx), [married-name index](https://history.sd.gov/archives/gfwc_married.aspx), Isaak, Mrs. David, and [maiden-name index](https://history.sd.gov/archives/gfwc_maiden.aspx), Hetzler and Isaak. Catalog entries only.
 
 [^press]: State Historical Society of North Dakota, [McPherson County microfilm](https://www.history.nd.gov/archives/mnsdpapers/mcpherson_sd.html), *Eureka Rundschau*, rolls 11996++, 13221++ and 13222++. Edward Bischoff, [letters index, 1915–29](https://www.grhs.org/Documents/Uploads/eureka-idx.html), introductory scope and Isaak entries. No inference about all local news.
+
+[^own]: 1920 census, ED 220, [7A, lines 48–50](https://archive.org/details/14thcensusofpopu1718unit/page/n491/mode/1up), [household 161](../../sources/dakota/1920-census-eureka-bank-workers.md), and [4B, lines 84–85](https://archive.org/details/14thcensusofpopu1718unit/page/n486/mode/1up), [household 97](../../sources/dakota/1920-census-eureka-albert-isaak.md).
+
+[^exercises]: *Die Eureka Post*, [30 May 1906, p. 5](https://www.loc.gov/resource/sn99062854/1906-05-30/ed-1/?sp=5), opening numbers, and [6 June, p. 5](https://www.loc.gov/resource/sn99062854/1906-06-06/ed-1/?sp=5), [report](../../sources/dakota/newspapers/die-eureka-post-isaak-siblings-1905-1912-de.md), “Die Feier” and “Prediger Herringer.”
+
+[^txdeath]: Texas Department of Health, [Hidalgo County deaths, 1978](https://www.txgenwebcounties.net/archives/hidalgo/vitals/deaths/1978/hidad78a.txt), first file, Edward R. Isaak, line 720. USGenWeb Archives, accessed 29 December 2026.
