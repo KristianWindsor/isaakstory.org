@@ -177,7 +177,7 @@ export class Life extends THREE.Group {
         }
         cuts.take(standing(x, z, Math.max(.3, size * .019), size, size * .5));
       } else if (kind === 'pole') {
-        const thick = size * .0172, wood = [.9, .82, .7];
+        const thick = size * .55 / 32, wood = [.9, .82, .7];
         m.cylinder(x, z, y - 1, y + size, thick, size * .0125, 9, L.weathered, wood);
         if (arm) m.beam([x - arm / 2, y + size - .8, z - thick], [x + arm / 2, y + size - .8, z - thick], .3, L.weathered, wood, .38);
         cuts.take(post(x, z, thick, size, .2, arm && { boxes: [[0, size / 2, 0, 2 * thick, size, 2 * thick], [0, size - .8, 0, arm, .5, .8]] }));

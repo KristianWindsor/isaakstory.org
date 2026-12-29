@@ -61,7 +61,7 @@ There is one town and one camera. [viewfinder.js](../website/eureka/js/viewfinde
 - Keep `who` a description (“Man in a bow tie”). A name needs a source that says which person it is.
 - Pose and dress people from the photograph. Faces and colors are imagined, and the captions say so.
 - `crowd` fills in teams that are too dense to count. Phones leave it out.
-- `clear` keeps the everyday town out of the picture, and out of the tour’s way where two cameras stand close together. `building` ties someone to a roof or stair, so they disappear if the ride knocks it over.
+- `clear` keeps the everyday town out of the picture. `building` ties someone to a roof or stair, so they disappear if the ride knocks it over.
 - A person’s `on` is feet above grade, or `stairs` or `floor` at the store. The measured walk in front of the store is `walk` in `looks.json`.
 
 ## The guided tour
