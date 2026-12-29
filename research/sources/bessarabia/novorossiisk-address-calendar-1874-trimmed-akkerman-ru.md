@@ -16,6 +16,7 @@ note: "Kept as printed: 'Мершанъ' for Мерманъ (p. 41), 'Держи
 related:
   - "novorossiisk-address-calendar-1874-trimmed-akkerman-en.md: English translation."
   - "justices-of-the-peace-brockhaus-efron-1896-ru.md: how the justices and their congress worked."
+  - "bessarabian-address-calendar-1873-trimmed-akkerman-ru.md: the province's own directory from between the two calendars, with a fifth district justice."
 ---
 
 <!-- source_page: 35 -->
