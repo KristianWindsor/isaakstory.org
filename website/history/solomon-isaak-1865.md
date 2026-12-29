@@ -12,7 +12,7 @@ Solomon Isaak (1865–1941) was a grain merchant in [Eureka, South Dakota](eurek
 
 ![Maria wearing a cross and Solomon in a striped tie, in paired portraits](../img/photos/maria-solomon-isaak.jpg)
 
-*Maria and Solomon Isaak. [Eureka 1887–1937](../../research/sources/dakota/eureka-1887-1937.md#solomon-isaak), p. 89. [Maria at Solomon’s bedside](https://books.google.com/books?id=o0UEAAAAMBAJ&pg=PA21) appears at lower left on page 21 of _Life_, August 2, 1937.[^life]*
+*Maria and Solomon Isaak. [Eureka 1887–1937](../../research/sources/dakota/eureka-1887-1937.md#solomon-isaak), p. 89.*
 
 ## From Bessarabia to Dakota
 
@@ -54,7 +54,15 @@ Solomon and Maria had fourteen children. For a time the family had an orchestra 
 
 *The Eureka City Band in 1922. In the back row Solomon’s son Otto is second from the left and Walter is at the far right. Edwin is second from the right in front. [Eureka Pioneer Museum, no. 771](https://digitalcollections.northern.edu/digital/collection/Eureka/id/771/rec/1).[^band]*
 
-Arthritis confined Solomon to bed in 1934. Maria cared for him and friends stopped by to talk. In 1940 the Isaaks had three lodgers, two women who worked at the telephone exchange and a schoolteacher.[^sketch][^home]
+## Later years
+
+Arthritis confined Solomon to bed in 1934. Maria cared for him and friends stopped by to talk.[^sketch]
+
+![Solomon sits propped up in bed, looking up at Maria as she stands beside him.](../img/photos/1937-solomon-and-maria-isaak.jpg)
+
+*Maria at Solomon’s bedside in Eureka, 1937. In its story on Eureka’s wheat trade, _Life_ paired this portrait of the 72-year-old grain merchant with [a view of the family elevator](https://books.google.com/books?id=o0UEAAAAMBAJ&pg=PA21). Photograph by William Vandivert.[^life]*
+
+In 1940 the Isaaks had three lodgers, two women who worked at the telephone exchange and a schoolteacher.[^home]
 
 Solomon died on December 29, 1941. Maria died on May 21, 1952. They share a stone at [Zion Lutheran Cemetery](zion-lutheran-cemetery-eureka.md).[^dates][^maria]
 
@@ -65,7 +73,6 @@ Solomon died on December 29, 1941. Maria died on May 21, 1952. They share a ston
 [^polk]: R. L. Polk & Co., *Minnesota, North and South Dakota and Montana Gazetteer*, 1906–07, pp. [2110](https://archive.org/details/minnesotanorthso155unse/page/2110/mode/1up) and [3057](https://archive.org/details/minnesotanorthso156unse/page/n942/mode/1up). · [Transcription](../../research/sources/dakota/eureka-flour-feed-and-grain-1906-1907.md)
 [^maps]: Sanborn fire insurance maps, Eureka, [1904, sheet 1](https://www.loc.gov/resource/g4184em.g082301904/?sp=1), [1904, sheet 3](https://www.loc.gov/resource/g4184em.g082301904/?sp=3). · [Scans](../../research/sources/dakota/eureka-sanborn-fire-insurance-maps-1893-1921.md)
 [^firm]: “Isaak Grain Company,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 278. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#isaak-grain-company)
-[^life]: [*Life*, August 2, 1937, p. 21](https://books.google.com/books?id=o0UEAAAAMBAJ&pg=PA21), photographs by William Vandivert.
 [^dates]: [Zion Lutheran Cemetery, Eureka, posted directory](../../research/sources/dakota/zion-lutheran-cemetery-eureka-isaak-entries.md), Block 2, lots 4 and 5.
 [^village]: Elli Wise, Sofiental birth indexes, [1862](https://www.blackseagr.org/pdfs/st-petes/sofiental-births-1862-1867-arzis.pdf), entry 5, and [1869](https://www.blackseagr.org/pdfs/st-petes/sofiental-births-1868-1869.pdf), entry 2. · [Parish records](../../research/sources/bessarabia/sofiental-births-deaths-1862-1885.md#births) · [Research notes](../../research/dossiers/people/solomon-isaak-1865.md#from-bessarabia-to-the-dakotas)
 [^memoir]: [Autobiography of Gottlieb Isaak](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), March 17, 1914, translated by Otto Wenzel. · [Archived copy](../../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)
@@ -83,3 +90,4 @@ Solomon died on December 29, 1941. Maria died on May 21, 1952. They share a ston
 [^house]: [*Eureka Post*, January 20, 1905, p. 1](https://www.loc.gov/resource/sn99062853/1905-01-20/ed-1/?sp=1). · [Transcription](../../research/sources/dakota/newspapers/eureka-post-1905-isaak-houses.md)
 [^home]: U.S. census, Eureka, [1930, sheet 3A, lines 20–23](https://archive.org/details/15thcensus2227unit/page/n12/mode/1up) and [1940, sheet 6B, lines 47–52](https://catalog.archives.gov/medialz/census-1940/T627/SD/m-t0627-03861/m-t0627-03861-00583.jpg).
 [^band]: [Eureka City Band, 1922](https://digitalcollections.northern.edu/digital/collection/Eureka/id/771/rec/1), Eureka Pioneer Museum Collection. · [Photograph and roster](/photo-gallery)
+[^life]: William Vandivert, [*Life*, August 2, 1937, p. 21](https://books.google.com/books?id=o0UEAAAAMBAJ&pg=PA21), lower left and center. [Photo credits, p. 68](https://books.google.com/books?id=o0UEAAAAMBAJ&pg=PA68).

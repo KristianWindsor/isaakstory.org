@@ -22,7 +22,7 @@ related_ids:
 
 # Eureka, South Dakota
 
-Last researched 2026-12-28.
+Last researched 2026-12-29.
 
 In 1898 a person standing at Third and Pfeffer could see David Isaak’s house on the northeast corner, the German Presbyterian church on the southwest corner and a smaller house beside the church. That last dwelling, **408 on the fire map**, stood on the lot deeded to Gottlieb Isaak (1834–1921). The 1900 census puts both men on Pfeffer. The deeds identify the parcels more securely than we can identify who slept in each house in a given year.[^sb-1898-2][^deed-1891][^deed-1905q][^c1900-g][^c1900-d]
 
@@ -640,12 +640,12 @@ Page numbers follow the reference collection. Numbers beside museum entries are 
 
 ## Life magazine, 2 August 1937
 
-The four Eureka pages in *Life*, vol. 3, no. 5, form part of a longer feature on wheat. Page 20 is headed “Eureka, S. D. Was Once the World’s Wheat Mart”. The picture credits on p. 68 assign the sequence to Wm. Vandivert except the top of p. 20. Follow the page links or open the [issue](https://books.google.com/books/about/LIFE.html?id=o0UEAAAAMBAJ) and navigate by printed page number. The photographs remain with the publisher.[^life-20][^life-68]
+The four Eureka pages in *Life*, vol. 3, no. 5, form part of a longer feature on wheat. Page 20 is headed “Eureka, S. D. Was Once the World’s Wheat Mart”. The picture credits on p. 68 assign the sequence to Wm. Vandivert except the top of p. 20. Follow the page links or open the [issue](https://books.google.com/books/about/LIFE.html?id=o0UEAAAAMBAJ) and navigate by printed page number. The only clipping from this issue is the [bedside portrait on p. 21](../people/solomon-isaak-1865.md#the-photograph-in-life).[^life-20][^life-68]
 
 | Page | Photograph guide | What to check against the maps |
 |---|---|---|
 | [20](https://books.google.com/books?id=o0UEAAAAMBAJ&pg=PA20) | At top, the wheat market in 1892. Below, an aerial view at the time of the jubilee. | The wagons, central roofed structure and right-hand roof edge match the [museum view already in the gallery](../../../website/img/photos/1892-eureka-wheat-market.jpg). These are two reproductions of one exposure. In the aerial, the lake in front and railway beyond the centre suggest a view generally eastward.[^photo-store][^sb-1921-1] |
-| [21](https://books.google.com/books?id=o0UEAAAAMBAJ&pg=PA21) | A farm three miles north, Solomon and Maria Isaak at home, the elevator row with locomotive, and a farmer with a tractor. | The caption identifies the couple and says one son manages Isaak Grain Co. The sign and siding help with the silhouette. The picture does not identify the home lot or prove that the elevator is unchanged since 1913.[^life-21] |
+| [21](https://books.google.com/books?id=o0UEAAAAMBAJ&pg=PA21) | A farm three miles north, [Solomon and Maria Isaak at home](../../../website/img/photos/1937-solomon-and-maria-isaak.jpg), the elevator row with locomotive, and a farmer with a tractor. | The caption identifies the couple and says one son manages Isaak Grain Co. The sign and siding help with the silhouette. The picture does not identify the home lot or prove that the elevator is unchanged since 1913.[^life-21] |
 | [22](https://books.google.com/books?id=o0UEAAAAMBAJ&pg=PA22) | Portrait of Wilhelm Schumacher, 92. | A named contemporary portrait, useful for dress and the magazine’s account of settlement. |
 | [23](https://books.google.com/books?id=o0UEAAAAMBAJ&pg=PA23) | Pond and livestock, Golden Jubilee parade, Shawl Club, a couple at table and a closer view of shawls. | The parade caption dates the opening to 16 June. Compare the filling-station sign, storefronts and distant elevator before assigning Market Street. That identification remains tentative. |
 
@@ -727,7 +727,7 @@ The [jubilee account](../../sources/dakota/eureka-1887-1937.md#the-eureka-radio-
 
 ## Source inventory
 
-The notes below give the individual pages and entries. Web sources checked 24–28 December 2026. A linked catalog record can help locate a scan even where the viewer requires access.
+The notes below give the individual pages and entries. Web sources checked 24–29 December 2026. A linked catalog record can help locate a scan even where the viewer requires access.
 
 | Source | Contribution and limit | Access |
 |---|---|---|
