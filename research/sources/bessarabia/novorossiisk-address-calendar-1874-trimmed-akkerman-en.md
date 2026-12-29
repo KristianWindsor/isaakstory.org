@@ -16,6 +16,7 @@ note: "Misprints are kept as printed and listed in the Russian file (e.g. 'Mersh
 related:
   - "novorossiisk-address-calendar-1874-trimmed-akkerman-ru.md: Russian original."
   - "justices-of-the-peace-brockhaus-efron-1896-trimmed-en.md: how the justices and their congress worked."
+  - "bessarabian-address-calendar-1873-trimmed-akkerman-en.md: the province's own directory from between the two calendars, with a fifth district justice."
 ---
 
 <!-- source_page: 35 -->
