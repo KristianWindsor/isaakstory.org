@@ -212,8 +212,7 @@ export class Viewfinder {
     // Swing round what the camera faces on the way, instead of passing over it.
     const way = b.p.clone().sub(a.p).setY(0).normalize();
     const out = new THREE.Vector3(Math.sin(yaw), 0, Math.cos(yaw)).projectOnPlane(way).multiplyScalar(Math.min(far * .4, 120) * smooth(0, 1.5, turn));
-    // Failing that, higher, or steeper at either end. At Frey and Straub's
-    // the higher lens is only a few feet from a roof on the way to Zion.
+    // If a lens is close to a wall, try a higher arc or a steeper climb at either end.
     for (const [part, up, more, swing] of [
       [.5, .5, 0, 1], [.5, .5, 15, 1], [.5, .5, 0, 0], [.5, .5, 15, 0],
       [.35, .75, 0, 0], [.15, .9, 0, 0], [.02, .96, 0, 0], [.94, .5, 0, 0],
