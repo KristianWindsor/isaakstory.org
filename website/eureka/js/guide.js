@@ -329,7 +329,8 @@ export class Guide {
       d.append(plan(b, measured));
       const [old] = b.match_1921 || [];
       if (old && !place) {
-        d.append(p(old[0] !== b.id ? 'It loosely fits an outline on the 1921 map. It could be the same building, altered.'
+        d.append(p(b.same_1921 ? 'The same building is on the 1921 map.'
+          : old[0] !== b.id ? 'It loosely fits an outline on the 1921 map. It could be the same building, altered.'
           : old[1] < .7 ? 'Two outlines on the 1921 map together fit its front, so it may be the same building.'
           : 'It closely fits an outline on the 1921 map, so it may be the same building.'));
         if (!compareYear) d.append(button('See it in 1921', () => this.chooseYear(1921), 'inline'));
@@ -367,7 +368,7 @@ export class Guide {
     if (kept?.length) d.append(note('The model takes its ' + (kept.length > 2 ? kept[0] + ', ' + kept[1] : kept[0]) + (kept.length > 1 ? ' and ' + kept.at(-1) : '') + ' from the house of 2026, which may be the same one.'));
     if (b && !measured) d.append(note('Measurements span the main section, including projections. Map numbers were assigned by the surveyor. The outlines alone cannot establish who lived here or when a building went up.'));
     if (measured) this.sourcesFor([...this.records(b || water), ...(place?.sources || [])]);
-    else this.sourcesFor([...(place?.sources || []), ...(jubilee ? ['jubilee'] : []), ...(fromPhoto ? ['photo-notes'] : []), ...(stands ? ['dossier'] : []), 'maps', 'plats'], sheet);
+    else this.sourcesFor([...(place?.sources || []), ...(jubilee ? ['jubilee'] : []), ...(fromPhoto ? ['photo-notes', ...(look.sources || [])] : []), ...(stands ? ['dossier'] : []), 'maps', 'plats'], sheet);
     const actions = $('actions');
     actions.hidden = false;
     actions.append(button(this.controls.map ? 'See in 3D' : 'See on map', () => this.map(!this.controls.map)),

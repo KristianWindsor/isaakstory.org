@@ -5,6 +5,7 @@ import { SKIN as S, WHITE } from './looks.js';
 import { BRONZE, SILVER, VINYL, pane, ring } from './openings.js';
 import { offset } from './roofs.js';
 import { porch } from './porch.js';
+import { BANK } from '../market.js';
 
 const IRON = rgb(0x393636), GRAY = rgb(0x737b80), ZINC = rgb(0xc8c9c6);
 const side = (poly, i) => new Wall(poly[i], poly[(i + 1) % poly.length]);
@@ -86,12 +87,17 @@ function elevator(h) {
 // The steps turn the corner under the second floor. Leave the entry open on
 // both streets so the column, the soffit and the recessed door read in silhouette.
 function bank(h) {
-  const { g, m, t } = h, brick = t.hand.color, stone = rgb(0xb3a591), sand = rgb(0xc5ad95);
-  const x = 334.4, z = 49.4, a = x - 7.6, b = z + 7.6, ceiling = 11.6;
-  const east = h.side('e', x, z, 75.1), north = h.side('n', z, 265.5, x);
-  h.body(t.main.p, { from: ceiling, wall: S.brick, color: brick, over: 0, roof: S.membrane, cover: rgb(0x6e7d7f), trim: stone });
-  h.box(250, 52.5, 265.5, 75.1, -1, ceiling, brick, { layer: S.brick });
-  h.box(265.5, z, a, 75.1, -1, ceiling, brick, { layer: S.brick });
+  const { g, m, t } = h, brick = t.hand.color, stone = rgb(0xb3a591), sand = rgb(0xc5ad95), cover = rgb(0xd5cbbb);
+  const x = 334.4, z = 49.4, back = 250, south = 75.1, a = x - BANK.recess, b = z + BANK.recess, ceiling = 11.6;
+  const east = h.side('e', x, z, south), north = h.side('n', z, back, x);
+  // Street photographs show one straight wall on G Avenue under a level parapet. The laser survey, with a point
+  // every few feet, turned the corner early and followed the roof, which falls toward the back.
+  h.body({ ...t.main.p, poly: [[back, z], [x, z], [x, south], [back, south]] }, { from: ceiling, wall: S.brick, color: brick, over: 0, roof: S.membrane, cover: rgb(0x6e7d7f), trim: stone });
+  for (const [x0, z0, x1, z1] of [[back, z - .04, x + .04, z + .9], [x - .9, z - .04, x + .04, south], [back, south - .9, x + .04, south + .04]]) {
+    h.box(x0, z0, x1, z1, 25.8, BANK.top, brick, { layer: S.brick });
+    h.box(x0 - .06, z0 - .06, x1 + .06, z1 + .06, BANK.top, BANK.top + .2, stone, { layer: S.concrete });
+  }
+  h.box(back, z, a, south, -1, ceiling, brick, { layer: S.brick });
   h.box(a, b, x, 75.1, -1, ceiling, sand, { layer: S.stucco });
   h.box(a, z, x, b, ceiling - .28, ceiling, rgb(0x724b38), { bottom: true, layer: S.deck });
   h.box(a, z, x, b, -.6, 1.3, GRAY);
@@ -102,12 +108,12 @@ function bank(h) {
   h.rail([[a, 1.3, b - .24], [x, 1.3, b - .24]], { rows: 1 });
   h.rail([[a + .32, 1.3, b], [a + .32, 1.3, z]], { rows: 1 });
   h.box(x - 1.7, z - .4, x + .4, z + 1.7, -.1, 1.55, stone, { layer: S.concrete });
-  for (const [low, high, r, s] of [[1.55, 1.9, .89, .8], [1.9, 2.2, .78, .64], [2.2, 10.6, .64, .56], [10.6, 11, .64, .88], [11, 11.5, .92, .94]]) {
+  for (const [low, high, r, s] of BANK.column) {
     m.cylinder(x - .65, z + .65, g + low, g + high, r, s, 16, S.concrete, stone);
   }
   for (const [w, start, stop, upper] of [
-    [east, z, 75.1, [54.8, 59.6, 64.4, 69.2]],
-    [north, 265.5, x, [270, 275, 282, 287, 294, 299, 306, 311, 318, 323, 329]],
+    [east, z, south, BANK.upstairs.market.map(d => z + d)],
+    [north, back, x, BANK.upstairs.main.map(d => x - d)],
   ]) {
     for (const [y, high, deep] of [[13.4, .38, .46], [13.8, .32, .66], [16, .32, .25], [26.4, .6, .3], [27, .5, .55], [27.5, .45, .86]]) {
       w.block(start, stop, y, y + high, deep, y > 26 && y < 27.5 ? brick : stone, { layer: y > 26 && y < 27.5 ? S.brick : S.concrete });
@@ -117,12 +123,19 @@ function bank(h) {
       w.block(v - 1.95, v + 1.95, 23.85, 25.15, .16, stone, { layer: S.concrete });
     }
   }
-  for (const [w, v, wide] of [[east, 65.6, 9.4], [north, 320, 6.6], [north, 309.8, 6.6]]) {
+  for (const [w, v, wide] of [...BANK.glass.market.map(([d, wide]) => [east, z + d, wide]), ...BANK.glass.main.map(([d, wide]) => [north, x - d, wide])]) {
     w.glaze(v, 3.2, wide, 6.2, { frame: SILVER, cols: wide > 8 ? 2 : 1, glass: 'blinds', edge: .16 });
-    w.skin(v - wide / 2, v + wide / 2, 9.6, 12, S.stucco, rgb(0xd5cbbb));
+    w.skin(v - wide / 2, v + wide / 2, 9.6, 12, S.stucco, cover);
   }
-  for (const v of [270, 276, 282, 288, 294, 300]) north.sash(v, 3.2, 3, 6.5, { trim: SILVER, glass: 'blinds' });
-  for (const [w, start, stop] of [[east, b, 75.1], [north, 265.5, a]]) {
+  // The tops of the narrow windows and of the side door have been filled in too.
+  for (const d of BANK.narrow) {
+    north.sash(x - d, 3.2, 2.7, 6.2, { trim: SILVER, glass: 'blinds' });
+    north.skin(x - d - 1.45, x - d + 1.45, 9.75, 11.9, S.stucco, cover);
+  }
+  north.door(x - BANK.door, .3, { color: rgb(0xcfc4ae), trim: stone, glass: 'none', wide: 3, high: 7.3 });
+  north.skin(x - BANK.door - 1.5, x - BANK.door + 1.5, 8.1, 11.9, S.stucco, cover);
+  north.block(x - BANK.box - 1.3, x - BANK.box + 1.3, 17.6, 21, .9, rgb(0x4a2624));
+  for (const [w, start, stop] of [[east, b, south], [north, back, x - BANK.door - 2], [north, x - BANK.door + 2, a]]) {
     w.block(start, stop, 2.6, 3.05, .38, stone, { layer: S.concrete });
   }
   north.block(301, 322, -1.6, 2.8, 1.1, rgb(0xc19272), { layer: S.brick, from: 3.5 });
