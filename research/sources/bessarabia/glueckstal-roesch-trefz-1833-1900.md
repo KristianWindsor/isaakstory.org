@@ -8,10 +8,10 @@ copyright: "Genealogical facts are not copyrightable under U.S. law; original ed
 publisher: "Black Sea German Research (BSGR)"
 place: "Glückstal, Bergdorf, Kassel and Neudorf and their daughter colonies, north of Odessa"
 period: "1833–1900"
-scope: "All 142 births and marriages and 64 deaths with Roesch or Trefz as a family, maiden or widow’s name in two volumes of version 3 (February 2026), births Q–Z and deaths L–Z. Entries under other letters are in volumes not read."
+scope: "All 142 births and marriages and 65 deaths with Roesch or Trefz as a family, maiden or widow’s name in two volumes of version 3 (February 2026), births Q–Z and deaths L–Z. Entries under other letters are in volumes not read."
 transcription: "Table cells extracted from the PDFs’ text layers by position, with every word in each row accounted for. The deaths have more columns here than in the PDF. Links to the images are left out. Not compared with the registers."
 relevance: "Follows the parents of Friedrich Roesch and Rosina Trefz of Edmunds County, South Dakota, whose daughter Eva married Albert Isaak, and names their families’ birthplaces in Württemberg."
-note: "A slash separates two lines of one cell. The second line of a surname is the spelling in the register. pb# is the page in the parish’s family book, which hasn’t been found. BSGR suggests using it to assemble families, and warns that the numbers changed with each new book and rarely fit in 1861. The initials RWS mark the compiler’s notes."
+note: "A slash separates two lines of one cell. The second line of a surname is the spelling in the register. pb# is the page in the parish’s family book, which hasn’t been found. BSGR suggests using it to assemble families, and warns that the numbers changed with each new book and rarely fit in 1861. The initials RWS mark the compiler’s notes. Left out: a birth of 1836 in family 3563, where the register calls the mother Rösch and the compiler Rost, and three births that name a Rosch only as godparent (families 3781, 3850 and 4440)."
 citation_requested: "“Glueckstal Colonies Births, Marriages, & Deaths,” Black Sea German Research (www.blackseagr.org), version 3, February 2026, https://www.blackseagr.org/research_church_stpetes.html"
 pages:
   - "Births PDF p. 21: family 3470"
@@ -30,6 +30,7 @@ pages:
   - "Births PDF p. 272: families 4515–4519"
   - "Births PDF p. 273: families 4520–4522"
   - "Births PDF p. 374: family 4920"
+  - "Deaths PDF p. 11: Laessle, Christina Karolina (dr# 8611)"
   - "Deaths PDF p. 38: Liedle, Barbara (dr# 2546)"
   - "Deaths PDF p. 155: Roesch, Anna Maria (dr# 1162) to Roesch, Catharina (dr# 6697)"
   - "Deaths PDF p. 156: Roesch, Christina (dr# 54) to Roesch, Rosina Maria (dr# 1281)"
@@ -192,6 +193,7 @@ pages:
 
 | dr# | Adult or child | Todnachname | Vornamen | Geburts Familienname | Others | Death date | Birth place | Death place | Age at death | Status in record | pb# | Register | Remarks | Item-image | Page/reg | Old film# | New DGS# |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 8611 | child | Laessle / Läßle | Christina Karolina |  | fa: Johann / mo: Rosina geb. Rösch (Roesch) | 22-Dec-1882 | Glueckstal | Glueckstal | 1y 1m 21d | child | 242 | Glueckstal 1882 deaths |  | 121-1-0177 | 183/092 | 1895610 | 4265438 |
 | 2546 | adult | Liedle | Barbara | Roesch / Rösch | sp: Jacob | 5-Aug-1852 | Glueckstal | Glueckstal Parish | 25y 10m 29d | married | 81 | Glueckstal 1852 deaths (incl Berg, Neud) |  | 032-1-0264 | 334/069 | 1883185 | 4280448 |
 | 1162 | adult | Roesch / Rösch | Anna Maria | Bergmann | sp: Friedrich (alt) | 30-Nov-1842 | Freudenstadt Württemberg | Glueckstal | 65y 8m 15d | married | 119 | Glueckstal 1842 deaths (incl Berg, Kass, Neud) | RWS: sp (Friedrich) is a Glueckstal colonist; original extraction has wrong film # | 013-2-0641 | 305/146 | 1883193 | 4280452 |
 | 2143 | adult | Roesch / Rösch | Barbara | Strobel | sp: Frederich | 11-Sep-1848 | Endersbach (Waiblingen) Württemberg | Glueckstal Parish | 48y 19d | married | 120 | Glueckstal 1848 deaths (incl Berg, Kass, Neud) |  | 023-2-0477 | 369/217 | 1882641 | 4280439 |

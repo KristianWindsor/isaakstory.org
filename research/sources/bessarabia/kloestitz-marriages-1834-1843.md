@@ -13,7 +13,7 @@ transcription: "Table cells extracted from the PDF's text layer by position and 
 relevance: "Names Karl Isaak as the father of Karolina, 18, from Kulm, who married Johann Borth of Klöstitz on 17 March 1843."
 note: "“Groom” and “Bride” are added to the column names, which the PDF prints under those two headings. Pg is the page on the film. Blank cells and misprints such as “gtoom,” “iin” and “Tautino” are as printed."
 related:
-  - "kloestitz-marriages-1841-1880.md: the Drefs index of the same parish from other films, with 35 of the marriages of 1841–1843 and later years."
+  - "kloestitz-marriages-1841-1880.md: the Drefs index of the same parish, with 35 of the marriages of 1841–1843 and later years. Twelve of 1842 come from the same film, 1768397-2."
 pages:
   - "PDF p. 1: Adam, Daniel to Boettcher, Ludwig"
   - "PDF p. 2: Boger, Friedrich to Dorsch, Georg Michael"

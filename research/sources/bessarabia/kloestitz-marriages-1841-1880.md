@@ -13,7 +13,7 @@ transcription: "Table cells extracted from the PDF’s text layer by position. A
 relevance: "Gives ages and fathers for the marriages of Karolina Isaak Borth’s children Justina in 1866 and Friedrich in 1873. No Isaak appears."
 note: "“Groom” and “Bride” are added to the names of the two age columns. Blank cells, incomplete dates and spelling variants are as printed."
 related:
-  - "kloestitz-marriages-1834-1843.md: an index by BSGR from other films of the parish. It includes all 35 marriages given here for 1841–1843."
+  - "kloestitz-marriages-1834-1843.md: BSGR’s index of the parish, mostly from other films. It includes all 35 marriages given here for 1841–1843, twelve of them from the same film, 1768397-2."
 pages:
   - "PDF p. 1: Adam, Daniel to Bietz, Johannes"
   - "PDF p. 2: Binder, Wilhelm to Buerst, Andreas Johann"

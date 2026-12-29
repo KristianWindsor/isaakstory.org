@@ -61,6 +61,11 @@ Parents:
 
 Spouse: Karolina J “Caroline” Leischner Isaak, 1871–1960
 
+Half siblings:
+
+- John K. “Johann” Isaak Sr, 1852–1907
+- Gottlieb Isaak, 1860–1947
+
 Children (known):
 
 1. Gottfried Isaak (born abt 1899, age 10 on 1900 U.S. N Dakota Census)
