@@ -26,7 +26,7 @@ By 1883 her father was at Scotland, South Dakota,[^scotland] where he preached t
 
 ## Going north
 
-Their first child, [Josephine](josephine-isaak-1885.md), was born in March 1885.[^josephine] About 1886 the three left for the north. They spent the winter with Hanna’s parents five miles beyond the place where Eureka would be founded.[^sketch] [Albert](albert-isaak-1887.md) was born in June 1887,[^births] and that summer the family moved on to a farm near Stanton, in what is now North Dakota.[^sketch]
+Their first child, [Josephine](josephine-isaak-1885.md), was born in March 1885.[^josephine] In 1886 the three left for the north. They spent the winter with Hanna’s parents five miles beyond the place where Eureka would be founded.[^sketch] [Albert](albert-isaak-1887.md) was born in June 1887,[^births] and that summer the family moved on to a farm near Stanton, in what is now North Dakota.[^sketch]
 
 In the fall of 1889 David decided to go into business in Eureka.[^sketch] Hanna’s mother was gravely ill on the Hetzlers’ farm near the town.[^letter] [Edward](edward-isaak-1889.md) was born in McPherson County on December 13,[^births] and Mary Hetzler died seven weeks later.[^letter]
 
