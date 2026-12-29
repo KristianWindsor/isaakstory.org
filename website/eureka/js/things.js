@@ -40,7 +40,7 @@ export const drum = (x, z, across, tall) => post(x, z, across / 2, tall, bulk(ac
   floor: [Array.from({ length: 28 }, (_, i) => [x + Math.cos(i * Math.PI / 14) * across * .49, z + Math.sin(i * Math.PI / 14) * across * .49])],
 });
 /** Does it move about by itself? */
-const roams = thing => !!(thing.path || thing.round);
+const roams = thing => !!(thing.path || thing.round || thing.course);
 
 /** One part of a rig: the wagon, a horse or whoever holds the reins. It goes where the rig goes. */
 class Piece {

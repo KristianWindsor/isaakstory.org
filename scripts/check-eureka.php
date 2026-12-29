@@ -271,14 +271,24 @@ foreach (townData('scenes')['scenes'] as $scene) {
         checkEureka(count($ground) >= 3, "Invalid clearing for $id");
     }
     foreach (array_merge($scene['rigs'] ?? [], $scene['crowd'] ?? []) as $rig) {
-        checkEureka(in_array($rig[0], ['load', 'driven', 'bare', 'oxen', 'idle'], true)
+        checkEureka(in_array($rig[0], ['load', 'driven', 'bare', 'team', 'oxen', 'idle'], true)
             && numbers(array_slice($rig, 1, 3), 3), "Invalid wagon in $id");
     }
     foreach ($scene['things'] ?? [] as $thing) {
-        checkEureka(in_array($thing['kind'], ['touring car', 'farm wagon', 'ducks', 'shotgun'], true)
+        checkEureka(in_array($thing['kind'], ['touring car', 'farm wagon', 'ducks', 'shotgun', 'chair', 'bench', 'slab', 'sack', 'baby carriage'], true)
             && numbers($thing['at'], 2), "Invalid object in $id");
     }
-    foreach ($scene['people'] ?? [] as $person) {
+    foreach ($scene['rounds'] ?? [] as $round) {
+        checkEureka(isset(array_merge($scene['rigs'] ?? [], $scene['crowd'] ?? [])[$round['rig']])
+            && (isset($round['up']) ? $round['up'] > 0 : numbers([$round['wide'], $round['on']], 2)), "Invalid round for a wagon in $id");
+    }
+    foreach ($scene['floors'] ?? [] as $building => $floor) {
+        checkEureka(numbers($floor, 4) && $floor[0] < $floor[2] && $floor[1] < $floor[3]
+            && in_array($building, array_column($scene['people'], 'building'), true), "Invalid floor in $id");
+    }
+    $strolling = array_filter([...$scene['people'] ?? [], ...$scene['things'] ?? []], fn($one) => !empty($one['strolls']));
+    checkEureka(count($scene['stroll'] ?? []) >= 3 === (bool) $strolling, "A walk needs people, and people who stroll need a walk, in $id");
+    foreach (array_merge($scene['people'] ?? [], $scene['others'] ?? []) as $person) {
         $who = $person['who'] ?? '';
         $on = $person['on'] ?? 0;
         checkEureka($who !== '' && numbers($person['at'], 2), "Invalid person in $id");
