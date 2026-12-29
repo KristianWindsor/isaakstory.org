@@ -10,7 +10,7 @@ aliases:
 related_ids:
   - "gottfried-isaak-1868"
   - "john-t-isaak-1900"
-dates: "5 August 1871 – after 1952"
+dates: "5 August 1871 – after 16 September 1956"
 places:
   - "Seimental, Bessarabia"
   - "Eigenfeld, Bessarabia"
@@ -22,9 +22,9 @@ places:
 
 Last researched 2026-12-29.
 
-Caroline was born on **5 August 1871 at Seimental** to Johann Leischner and Louise Gross.[^birth] Her father died when she was fourteen. She came to America in 1888 and married [Gottfried Isaak](gottfried-isaak-1868.md) on 3 January [1889](gottfried-isaak-1868.md#marriage-1889-not-1887). She bore eleven children. **Her death date is unknown.** She was still living in Aberdeen when the family’s sketch for the Kulm history of 1957 was written, before September 1956.
+Caroline was born on **5 August 1871 at Seimental** to Johann Leischner and Louise Gross.[^birth] Her father died when she was fourteen. She came to America in 1888 and married [Gottfried Isaak](gottfried-isaak-1868.md) about [1889](gottfried-isaak-1868.md#marriage-1889-not-1887). She bore eleven children. **Her death date is unknown.** Gottfried’s obituary names her as his surviving widow in September 1956.[^out]
 
-**Resume here.** The memorial of Gottfried on [Find a Grave](https://www.findagrave.com/memorial/120803996/gottfried-isaak) should link to hers. Then the Aberdeen paper from 1956 on. Neither can be searched automatically.
+**Resume here.** Check the Aberdeen newspaper of 20–24 October 1960. [Geneastar](https://en.geneastar.org/genealogy/isaakchrist/chris-isaak) gives 1960 for Karolina G. Leischner. The indexed [WikiTree Leischner list](https://www.wikitree.com/genealogy/LEISCHNER) gives 20 October in Aberdeen but calls it Dakota Territory. Both are leads only, checked 29 December 2026. The WikiTree page itself was blocked. If unsuccessful, search from September 1956 and check [Gottfried’s memorial](https://www.findagrave.com/memorial/120803996/gottfried-isaak) for a link to hers.
 
 ## Which Caroline?
 
@@ -71,18 +71,21 @@ Her years on the farm, the bones and the oxen are with [Gottfried](gottfried-isa
 - **Ashley, 1940.** Keeping house at 68 for Gottfried and Edna.[^c1940]
 - **Aberdeen.** With Gottfried and Edna when Richard Isaak drew his chart in 1952, and again in the 1957 history.[^chart][^kulm57]
 
-The middle initial *J.* comes from the online genealogies.[^ec]
+The middle initial *J.* comes from the online genealogies.[^ec] Bidwell calls her Karolina G. Leischner and gives the wedding as 1 January 1888 at Parkston. The [comparison of marriage dates](gottfried-isaak-1868.md#marriage-1889-not-1887) favors 1889 but no longer retains 3 January as secure.[^out][^kulm57][^c1900][^c1930]
 
 ## Source inventory
 
 | Source | What it adds | Limits | How to access |
 |---|---|---|---|
 | Drefs indexes | Birth, parents, siblings, father’s death | Index readings. No republication | Odessa Digital Library |
-| [Census 1900–10](../../sources/dakota/christian-isaak-family-census-1900-1910.md) and [1920–40](../../sources/dakota/johann-and-gottfried-isaak-census-1900-1940.md) | August 1871, 1888, eleven years married | 1930 has her first married at 18, a year late | Repository |
+| [Census 1900–10](../../sources/dakota/christian-isaak-family-census-1900-1910.md) and [1920–40](../../sources/dakota/johann-and-gottfried-isaak-census-1900-1940.md) | August 1871, 1888, eleven years married | Age 18 at first marriage fits late 1889 | Repository |
 | Kulm, N.D., 1957[^kulm57] | Wedding, pioneer years, last address | Wedding year wrong | Odessa Digital Library |
+| Bidwell, October 1956[^out] | Widow, surname and children | Wedding date conflicts with the censuses | Adventist Archives |
 | EthniCelebs[^ec] | The family’s own version of her parents | Compiled | Free |
 
 ## Citations
+
+[^out]: A. T. Bidwell, [“Isaak,” *Northern Union Outlook*, vol. 20, no. 21, 9 October 1956](https://documents.adventistarchives.org/Periodicals/NUO/NUO19561009-V20-21.pdf#page=11), p. 11, first column, “Obituaries.” Bidwell assisted at the service. The notice does not name its informant for the early dates.
 
 [^birth]: Drefs, [births 1870–79](https://www.odessa3.org/collections/stpete/bess/link/bes187xb.txt), Leischner, Karolina, Seimental, 1884125/2 p. 203 no. 16.
 [^marriage]: Drefs, [marriages 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bess186m.txt), Leischner–Gross, 1884091/3 p. 398 no. 15.
