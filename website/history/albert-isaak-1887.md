@@ -44,11 +44,19 @@ On June 4, 1918, Albert sailed from New York aboard the *Khyber* as a corporal i
 
 Albert was gassed in early November as the 89th Division advanced to the Meuse.[^gas] He returned to the United States aboard the *Pueblo* in January 1919, by then a private. The army discharged him on February 14.[^back][^marker]
 
+![Albert in a side cap, buttoned tunic and leggings, standing on a sidewalk](../img/photos/albert-isaak-in-uniform.jpg)
+
+*Albert Isaak in his U.S. Army uniform. McBirney family collection.*
+
 ## The apartment above the store
 
 Albert met [Eva Roesch](eva-roesch-isaak-1900.md) while she was working at a bank in Eureka. They married at Hosmer on November 11, 1919, the first anniversary of the armistice.[^memoir][^marriage] Early in 1920 Albert was earning wages as a store clerk. In October he and Eva deeded his farmland to his mother.[^clerk][^land]
 
 Albert built an apartment above the store, where he and Eva raised their daughters [Alice](/family-tree/#person/alice1921) and Allegra. Allegra remembered her father as a big, quiet man. When her canary died, he cried with her.[^manager][^memoir]
+
+![A girl in a ruffled dress stands before a painted garden backdrop](../img/photos/alice-isaak-child.jpg)
+
+*[Alice Isaak](/family-tree/#person/alice1921), Albert and Eva’s elder daughter. McBirney family collection.*
 
 Albert became a director of Eureka’s Commercial Club in 1920. By 1922 he was a vice president of the [Guaranty State Bank](first-national-bank-eureka.md#successors), an office he still held in 1930.[^civic][^bank]
 
@@ -57,6 +65,10 @@ From 1925 to 1930 Albert and Eva managed the family’s variety store. When Edwa
 ## Dresses and garment hangers
 
 In 1935 Albert and Eva bought a women’s clothing store in Cedar Falls, Iowa. At [Apparel Art](apparel-art.md) they installed chrome and glass fixtures, rose-tinted mirrors and lighted display boxes. As a teenager Allegra dressed the mannequins and designed the window displays.[^shop][^memoir] By 1940 the family owned a home valued at $5,000.[^iowa]
+
+![Flower arrangements flank a curved counter, with hats on display at the back of the shop](../img/photos/apparel-art-interior.jpg)
+
+*Inside Albert and Eva’s shop in Cedar Falls. McBirney family collection.*
 
 Albert designed a hanger that saved a clerk the trouble of unfastening a dress at the neck and doing it up again. Its shoulders opened and closed with a hook and eye. In a second design the collar slipped through a slot in one shoulder. He received patents in 1941 and 1946.[^patents]
 

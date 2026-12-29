@@ -22,6 +22,10 @@ Eva was born on July 10, 1900, in Edmunds County, South Dakota, to [Frederick Ro
 
 Eva was the first of seven children born in South Dakota who grew up on the farm. The youngest, [Anne](anne-roesch-larson-1913.md), was nearly thirteen years her junior.[^birth][^larson] When the census taker came in 1910, he put down German for the parents and English for Eva, then nine and in school. She finished the eighth grade.[^census-1910][^census-1940]
 
+![Oval portrait of a girl in a plaid dress with a ribbon in her hair, with Eva written below](../img/photos/eva-roesch-portrait.jpg)
+
+*Eva Roesch as a girl. The [back of the card](../img/photos/eva-roesch-portrait-back.jpg) advertises a dozen copies for 25 cents. Stanton Photo Novelty Co., McBirney family collection.*
+
 ## Bank work and marriage
 
 Eva’s daughter Allegra recalled that Eva was working in a bank in Eureka when she met Albert Isaak.[^store-memoir] Allegra did not name the bank. Eureka had two at the time, the [German Bank](first-national-bank-eureka.md) and the [Farmers & Merchants State Bank](farmers-merchants-state-bank-eureka.md).[^directory] Albert had come home from the war in France in 1919 to run the store of his late father, [David](david-isaak-1860.md).[^store-book]
@@ -43,6 +47,10 @@ Eva helped start several of the town’s organizations. She was the first treasu
 ## Cedar Falls and Santa Barbara
 
 In 1935 Eva and Albert moved with their daughters to Cedar Falls, Iowa, where they bought a store.[^store-book][^census-1940] Their shop, Apparel Art, was at 217 Main Street. By 1940 they lived at 1021 West Second Street.[^cedar] Allegra thought her parents worked “literally day and night” partly to give her the university education they had never had.[^store-memoir] Both worked all 52 weeks of 1939.[^census-1940]
+
+![Two stools face a counter with rows of hats behind it and tall mirrors on either side](../img/photos/apparel-art-hat-counter.jpg)
+
+*The hat counter at [Apparel Art](apparel-art.md#the-shop-on-main-street). McBirney family collection.*
 
 Eva and Albert later settled in Santa Barbara, California, where Allegra and her husband [Jack McBirney](jack-mcbirney-1928.md) also lived. Albert’s address in the 1953 directory was still Eva’s in 1975.[^santa-barbara][^marker] Albert died on April 16, 1975, and four days later Eva applied for the military marker for his grave.[^marker] She died in Santa Barbara on March 9, 1978, aged 77.[^death]
 
