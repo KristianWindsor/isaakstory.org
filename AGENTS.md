@@ -29,8 +29,8 @@ An explicit assignment (to implement something, write a new chapter, conduct res
 
 **One task, one pull request.** When the user asks for feedback or improvements on a task that already has an open PR, iterate on that PR, however big the change is and whichever session opened it. Never open a second PR for the same task. Open a new one only for an independent assignment, or for a follow-up after the user has merged the old PR.
 
-1. Run `gh pr list`. If the task already has an open PR, continue from the latest commit on its branch, in that branch's worktree if it has one. Otherwise, make a clean worktree and branch for the assignment from the current `origin/main`. The original checkout, which `git worktree list` shows first, is the user's: change nothing in it. If you were started there, run `git status --short` to see the user's uncommitted work, then go to the worktree, creating it yourself if needed, and follow its `AGENTS.md`, which may be newer.
-2. Understand the assignment and the existing work it touches. Any uncommitted work of the user's exists only in the original checkout, so look there too, read-only. If something there matters, tell the user in your reply, but keep it out of the PR unless asked.
+1. Run `gh pr list`. If the task already has an open PR, continue from the latest commit on its branch, in that branch's worktree if it has one. Otherwise, make a clean worktree and branch for the assignment from the current `origin/main`. The original checkout, which `git worktree list` shows first, belongs to the user. Leave it unchanged except for additions to the [shared research cache](#shared-research-cache). If you were started there, run `git status --short` to see the user's uncommitted work, then go to the worktree, creating it yourself if needed, and follow its `AGENTS.md`, which may be newer.
+2. Understand the assignment and the existing work it touches. Look for the user's uncommitted work in the original checkout and read it in place. If something there matters, tell the user in your reply, but keep it out of the PR unless asked.
 3. Implement the complete assignment.
 4. Test the result, including with `scripts/check.sh`, then review the full diff, including new files, against the assignment. For substantial changes, historical research and anything that could lose or corrupt data, have a fresh subagent that hasn't seen your reasoning do it, if one is available. Otherwise do it yourself and say so in the review comment. Fix what the review finds.
 5. Stage only the changes that belong to the assignment.
@@ -105,13 +105,15 @@ nohup php -S localhost:<port> -t website website/index.php >/dev/null 2>&1 &
 - Never invent test results, provenance or review findings.
 - The repository is public, and so is everything you push or post: every commit, PR description, comment, research report, screenshot and attachment. Before each push or post, check all of it (for commits, `git log -p origin/main..HEAD`) for unrelated changes, credentials, private details (especially about living people), local file paths and anything that may not be published. Keep sensitive findings, local paths and any mention of the user's uncommitted or git-ignored files in the private conversation.
 
-## Local research material
+## Shared research cache
 
-The original checkout (typically `~/dev/isaakstory.org/`) contains downloaded PDFs, JP2 scans, photographs and other research material that may be missing from a fresh worktree. Feel free to search and read any local files as needed, regardless of Git status.
+The user often drops PDFs, JP2 scans, photographs and other sources into the original checkout. You can search and read any local files as needed, regardless of Git status. Before downloading a full-size scan or retrying a blocked site, check the cache, loose files and other Git-ignored folders for a usable copy.
+
+Use `research/cache_/` in the **original checkout** so all worktrees can reuse the same downloads. Git ignores folders ending in `_`. Group new files by collection and document, for example `research/cache_/newspapers/eureka-post/1906-05-18/`. Leave existing files in place and never overwrite them.
 
 ## Keeping ignored files
 
-If asked to change an ignored file, edit a copy in your worktree. Ignored files never reach a PR, and removing a worktree deletes them without warning. As soon as you create one worth keeping, list it in an untracked `KEEP.md` in the worktree, so that Git refuses to remove the worktree and Claude Code asks first. End your reply with the files' full paths and a command that copies them to the original checkout, under a new name where one is already taken.
+If asked to change an ignored file, edit a copy in your worktree. Ignored files never reach a PR, and removing a worktree deletes them without warning. As soon as you create an ignored file worth keeping in a task worktree, list it in an untracked `KEEP.md` there, so that Git refuses to remove the worktree and Claude Code asks first. End your reply with the files' full paths and a command that copies them to the original checkout, under a new name where one is already taken.
 
 ## Deleting, renaming, overwriting
 
