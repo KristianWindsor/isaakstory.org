@@ -8,10 +8,10 @@ copyright: "Public domain (published 1905 in the United States); digitized by th
 place: "Eureka, McPherson County, South Dakota"
 period: "May 1905"
 scope: "Complete eight-page issue with international and national news, serialized fiction, Eureka-area news, city council proceedings, and advertisements."
-relevance: "Includes the obituary of Gottlieb Isaak's wife, Salomon Isaak's election to the school board, and Imanuel Isaak's arrival for his mother's funeral."
-transcription: "AI-assisted transcription from the Library of Congress page scans (Fraktur), cleaned and re-paragraphed; illegible readings are marked [unleserlich]."
+relevance: "Includes the death notice of Louise Isaak née Schulz, the wife of Gottlieb Isaak, Salomon Isaak's election to the school board, David Isaak's appointment as an election judge, and Imanuel Isaak's arrival for his mother's funeral."
+transcription: "AI-assisted transcription from the Library of Congress page scans (Fraktur), cleaned and re-paragraphed. Pages 4, 5 and 8 were reread against the full-resolution scans. The other pages were not and may contain serious misreadings. Uncertain readings are in [brackets], illegible ones marked [unleserlich]."
 pages: 8
-note: "The obituary on p. 4 prints “3. April” for the funeral, but the Klein notice on 10 May (p. 5, column 2) points to Wednesday, 3 May 1905. Page 8 is heavily faded and affected by bleed-through."
+note: "The obituary on p. 4 prints “3. April” for the funeral, but the Klein notice on 10 May (p. 5, column 2) points to Wednesday, 3 May 1905. The scan of page 8 is a double exposure."
 ---
 
 <!-- source_page: 1 -->
@@ -787,88 +787,104 @@ Sie entledigten sich der [unleserlich], trugen den Todten durch die Küche und l
 
 ## Die Eureka Post
 
-G. J. [unleserlich], Herausgeber.
+O. J. Roe, Herausgeber.
 
-Eureka, Süd-Dakota.
+Eureka - Süd-Dakota.
 
-Erscheint wöchentlich jeden Mittwoch.  
-Abonnementspreis: [unleserlich].
+Erscheint wöchentlich jeden Mittwoch.
 
-### [Fortsetzung eines Artikels]
+Abonnementspreis:  
+Ver. Staaten und Canada, per Jahr $1.50  
+Rußland, Deutschland usw., „ „ 2.00
 
-[Seitenrand beschädigt] … in der Person des Pastors [unleserlich] erhalten. Letzterer weilt augenblicklich in den Arbeitervierteln redenschwingend. Die Behörden erachten ihn für so gefährlich, daß sie ihm fernere Ansprachen an die Arbeiter verboten.
+Der Pope Gapon hat einen Nachfolger in der Person des Paters Nikolaus erhalten. Letzterer hielt allabendlich in den Arbeitervierteln flammende Reden. Die Behörden erachten ihn für so gefährlich, daß sie ihm fernere Ansprachen an die Arbeiter verboten.
 
-*Warschau, 26. April.*
+Warschau, 26. April. Eine jüdische Sozialisten-Organisation, „Der Bund“ genannt, hat ein Manifest erlassen, in welchem die Mitglieder dringend ersucht werden, sich am 1. Mai nicht an Demonstrationen zu betheiligen, da dieselben leicht zu antisemitischen Skandalen führen können. Die Annahme des „Bund“ hält man nicht für unbegründet, denn das Bombenwerfen und andere Gewaltakte von Sozialisten, deren Organisation meistens aus Juden besteht, haben die Polen wüthend gemacht und dieselben erklären, daß solche Verbrechen nicht im Sinne der polnischen Nation sind. Die Polizei hat angeordnet, daß alle Hausbesitzer in Warschau für die nächsten Tage Extrathürhüter anstellen müssen. Die Garnison in Warschau wurde kürzlich durch vier Regimenter Infanterie und zwei Kosaken-Regimenter verstärkt, wodurch die Gesammtstärke der Garnison auf 57,000 Mann gebracht wird.
 
-Eine jüdische revolutionäre Organisation, „Der Bund“ genannt, hat ein Manifest erlassen, in welchem die Mitglieder dringend ersucht werden, sich am 1. Mai nicht zu betheiligen, da die Gefahr von Zusammenstößen besteht. Die Behauptung, die Bombenwerfer und andere Gewalttäter von der Organisation gestellt zu sein, ist unbegründet; dennoch sind die Behörden auf ihrer Hut. In St. Petersburg, Moskau und anderen Städten, in denen die Streikbewegung an Umfang zugenommen hat, befinden sich größere Truppenabtheilungen. Die Regierung glaubt, während der Osterwoche die Ordnung vollständig aufrechterhalten zu können.
+St. Petersburg, 30. April. Das Osterfest, Rußlands größtes Fest des Friedens und der Freude, wurde heute morgen eingeläutet ohne die Unruhen und Gewaltthätigkeiten, welche vorausgesagt worden waren. Wie dies seit Jahrhunderten der Fall gewesen ist, sammelten sich um Mitternacht die Gläubigen in den Cathedralen und Kirchen, um den Auferstandenen zu grüßen und das Ende der Fasten zu feiern. Alle Straßen waren illuminirt, die Kirchenglocken läuteten und überall wurden Hallelujahs gesungen.
 
-### Nicht mit der Zeit vorwärts
+Obwohl schon seit mehreren Tagen das Volk durch die Meldung, daß die Terroristen die Gelegenheit benutzen und mit Bomben den Tag einweihen würden, in Schrecken gesetzt wurde, so hat bis um 3 Uhr heute Morgen nichts sich zugetragen, was diese Gerüchte rechtfertigen könnte. Nicht ein einziger Fall ist gemeldet worden, woraus man schließen könnte, daß die Terroristen einen solchen Plan gefaßt hätten. Man glaubt in Folge dessen, daß die Gerüchte auf Unwahrheit beruhten; aber trotzdem sind die Behörden auf ihrer Hut, und in St. Petersburg, Moskau und anderen Städten, in denen die Streikbewegung an Umfang zugenommen hat, befinden sich große Truppenabtheilungen, welche für jeden Nothfall in Bereitschaft gehalten werden. Die Gouverneure fast aller Provinzen haben Proklamationen erlassen, in welchen erklärt wird, daß kein Grund für irgendwelche Befürchtungen bestände, und die Regierung hat erklärt, daß sie vollständig im Stande sei, während der Osterwoche die Ord[nung aufrecht zu erhalten].
 
-Ein Farmer vom Lande stritt kürzlich mit einem französischen Ingenieur, der mit seiner Maschine im Wirthshause hielt, über die Vorzüge von Pferd und Automobil.
+— Ein Farmer von Cambridgeshire stritt kürzlich mit einem französischen Chauffeur, der mit seiner Maschine am Wirthshause hielt, über die Vorzüge von Pferd und Automobil.
 
-„Ich halt's mit den Pferden,“ meinte der Farmer, „mit Euren wackelnden Gummireifen ist mir die Geschichte zu ungewiß.“
+„Ich halt's mit den Pferden,“ meinte der Farmer, „mit Euren wandenden [sic] Oelkisten ist mir die Geschichte zu ungewiß.“
 
-„Das ist Vorurtheil,“ sagte der Franzose. „Ihr Engländer geht nicht mit dem Laufe der Zeit vorwärts; Ihr werdet noch einmal anders denken.“
+„Das ist Vorurtheil,“ sagte der Franzose. „Ihr Engländer geht nicht mit dem Laufe der Zeit vorwärts; Ihr wedet [sic] noch einmal anders denken.“
 
-„Nicht mit der Zeit vorwärts?“ höhnte der Bauer. „Vielleicht legen sich die Preußen wieder einmal vor Paris, da könnt Ihr Euch aus den Gummireifen Eurer Maschinen Beefsteaks braten. Wenn Ihr Euch dann die Zähne ausbeißt, werdet Ihr Euch sagen, daß Ihr so ‚mit der Zeit‘ gegangen seid. Ich bleibe bei meinen Pferden.“
+„Nicht mit der Zeit vorwärts!?“ höhnte der Bauer, „vielleicht legen sich die Preußen wieder einmal vor Paris, da könnt Ihr Euch aus den Gummireifen Eurer Maschinen Beefsteaks braten. Wenn Ihr Euch dann die Zähne ausbeißt, werdet Ihr Euch wünschen, daß Ihr so „mit der Zeit vorwärts“ gegangen seid.— Ich bleib [bei] meinem Pferde.“
 
-### [unleserlich]
+### Abdallah und sein Schüler.
 
-„Und worüber wunderte sich der Lehrer?“
+Abdallah, der Lehrer, saß als der Tag sich zum Ende neigte auf den Stufen von Cairo, [unleserlich] der Wissenschaften Aegyptens, umgeben von seinen Schülern, welche auf dem stark abgenutzten Pflaster im Halbkreise sich niedergesetzt hatten.
+
+„Was hast du heute gelernt, mein Sohn,“ fragte der Lehrer einen kleinen, dunkelbraunen Knaben mit lockigem Haar, der zu seiner Rechten saß.
+
+„Ich habe manche Sachen für das körperliche Wohlbefinden gelernt,“ antwortete ehrfurchtsvoll der Schüler.
+
+„Und worüber handelten diese Lehren?“
 
 „Ueber Gesundheit, Kraft, Schönheit und viele andere Dinge.“
 
-„Und welches hältst du für die größte Wohlthat?“
+„Und welches hältst du für die größere Wohlthat?“
 
-„Man kann nicht sagen, daß das Eine oder das Andere besser ist, da sie alle gut und gleich wünschenswerth sind,“ antwortete Hafed.
+„Man kann nicht sagen, daß das Eine oder das Andere besser ist, da sie alle gut und gleich wünschenswert sind,“ antwortete Hafed.
 
-„Was wollen wir davon denken? Daß es kein körperliches Wohl giebt, welches der Menschheit wünschenswerther erscheinen sollte, als die anderen?“ fragte der Lehrer.
+„Was wollen wir dann damit sagen? Daß es kein körperliches Wohl giebt, welches der Menschheit wünschenswerther erscheinen sollte, als die anderen?“ fragte der Lehrer.
 
-„Nein, ich glaube, es giebt eins, welches besser ist als irgendein anderes.“
+„Nein, ich glaube es giebt eins, welches besser ist als irgend ein anderes.“
 
-„Und welches, meinst du, ist das?“
+„Und welches, meinst du, ist das beste von allen?“
 
-„Die Gesundheit.“
+„Gesundheit.“
 
-„Wie? Welcher Gesundheit fehlt es, wenn man die anderen beiden besitzt?“
+„Warum glaubst du, daß Gesundheit wünschenswerter ist als Kraft oder Schönheit?“
 
-„Mein Sohn, du hast es gut gesagt. Suche daher, ehe du vom Leben gehst, über dein Gelerntes gut zu wachen.“
+„Weil derjenige, welcher Gesundheit besitzt auch die anderen beiden hat: ohne Gesundheit kann er keine der anderen beiden besitzen.“
 
-### Der Frühling
+„Mein Sohn, du hast es gut gemacht und darfst den heutigen Tag als deinen besten betrachten, da du wirklich das große Geheimniß glücklich zu leben und ein hohes Alter zu erreichen erfaßt hast. Suche daher, Hafed, von dem Gelernten guten Gebrauch zu machen.“
 
-Der Winter ist verflogen;  
-Die Vöglein singen ihre Lieder  
-In dem schönsten, reinsten Ton.  
-Aus dem Land vom Sonnenschein  
-Bei dem alten Bauernheim.
+Wir aber, die wir uns auf höherer Stufe der Kultur stehend betrachten, können uns diese orientalische Lektion sehr gut zu Herzen nehmen und sie stets vor den Augen behalten. Aber was ist die erste Bedingung guter Gesundheit? Reines, reiches Blut. Die Lebensflüssigkeit muß rein und gesund erhalten werden, sonst hört alles körperliche Wohlbefinden auf. Forni's Alpenkräuter-Blutbeleber wird dieses für Euch besser wie jede andere Medizin tun, da er die Lebensquellen bereichert und reinigt und dadurch Gesundheit, Kraft und Schön[heit] möglich macht.
 
-Die Lerche läßt aufs neue  
+### Der Frühling.
+
+Frühlingslüfte wehen wieder  
+Und der Winter ist verflohn;  
+Vöglein singen ihre Lieder,  
+In dem schönsten, reinsten Ton.
+
+Auch die Schwalben kehren wieder,  
+Aus dem Land von Sonnenschein.  
+Lassen sich aufs neue nieder  
+Bei dem alten Bauern-Heim.
+
+Auch die Lerche läßt aufs neue,  
 Ihren Sang erschallen jetzt,  
 Preiset Gottes Güte, Treue,  
-Die die Nacht dem Tag ersetzt.  
+Bis die Nacht den Tag ersetzt.
+
 Auf der Wiese grünt es wieder,  
 Blümlein blühen überall.  
-Gott läßt sich zu uns hernieder  
+Gott läßt sich zu uns hernieder,  
 Von dem hohen Himmelssaal.
 
 Auf den Bergen, in den Wäldern,  
-Wo es jüngst noch dürr und kahl,  
+War es jüngst noch still und kahl,  
 In den Thälern, auf den Feldern  
-Lebt und keimt jetzt überall.
+Lebt und grünt jetzt überall.
 
-Ja, in der Natur wir lernen,  
+Ja, in der Natur wir lernen  
 Gott, Dich kennen und auch sehn,  
 Blickst so freundlich gleich den Sternen  
-Uns einst, wo wir gehn und stehn.
+Uns an, wo wir gehn und stehn.
 
 Wer ist, der Dich nicht erkennet  
-In dem Buch, das um uns ist,  
-Wer dies nicht „das Leben“ nennet,  
-Ist fürwahr kein wahrer Christ.
+In dem Buch, das um uns ist.  
+Wer Dich nicht „Das Leben“ nennet,  
+Ist Fürwahr kein wahrer Christ.
 
-Das Leben und das Weben  
-Kommt von Dir, o Vater, nur,  
-Hast uns Augen—Licht—gegeben  
+Ja, das Leben und das Weben  
+Kommt von Dir, O Vater nur,  
+Hast uns Augen - Licht gegeben  
 Dich zu schau'n in der Natur.
 
 Du mein Herz wollst dich ergötzen  
@@ -878,100 +894,95 @@ Für die Zeit und Ewigkeit.
 
 ### Wie steht es mit Deinem Appetit?
 
-Wenn Dein Appetit nicht gerade recht ist oder Du irgendeine Beschwerde mit Deinem Magen oder der Leber hast, so nimm Push-kuro, das beste Stärkungsmittel in der Welt.
+Wenn Dein Appetit nicht gerade recht ist oder Du irgend eine Beschwerde mit Deinem Magen oder der Leber hast, so nimm Push-kuro. Es ist das beste Stärkungsmittel in der Welt.
 
-Du kannst ohne Zeitverlust und mit geringen Unkosten mit Push-kuro geheilt werden. Operation ist keine nöthig. Wenn Dein Blut und Deine Nerven wieder in Ordnung gebracht sind, werden die anderen Störungen bald verschwinden. Alle chronischen Erkrankungen sind eine Folge von unreinem Blut, verbunden mit Nervenstörung. Push-kuro reinigt das Blut und beruhigt die Nerven, beseitigt Schwäche und allgemeine Erschlaffung, heilt Rheumatismus, Hautausschlag und Verdauungsbeschwerden.
+Abonnirt auf Die Eureka Post.
 
-### Stadtraths-Verhandlungen
+### Stadtrath Verhandlungen.
 
-*Eureka, S. D., 14. April 1905.*
+Eureka, S. D., 14. April 1905.
 
-Der Stadtrath [versammelte sich in Spezial-Sitzung], betreffend Ernennung von Wahlrichtern für die jährliche Wahl, welche am 18. April gehalten werden soll.
+Der Stadtrath von der Stadt Eureka versammelte sich in Spezial Sitzung im Rathszimmer, zwecks Ernennung von Wahlrichtern für die jährliche Wahl, welche am 18. April, abgehalten werden soll.
 
-Anwesend waren: Mayor Hooper, Aldermänner Schön, Schaaf und [unleserlich].
+Anwesend waren: Mayor Hepperle, Aldermänner Gibson, Schall, Blesener und Serr.
 
 Auf Antrag wurden folgende Bürger der Stadt Eureka als Wahlrichter ernannt:
 
-Erste Ward — G. Benz, J. R. Diederichs und C. B. Hindsdale.
+Erste Ward—C. Wentz, J. M. Diederichs und E. W. Hinsdale.
 
-Zweite Ward — C. G. Werre[r] und Jakob L. Hoffmann.
+Zweite Ward—G. G. Werre, David Isaak und Jakob L. Hoffmann.
 
-Dritte Ward — John Klipfel, [unleserlich] Kuhlmann und Fred Duftorf.
-
-Auf Antrag vertagte sich der Rath.
-
-John R. Brundage,  
-Stadt-Auditor.
-
-*Eureka, S. D., 17. April 1905.*
-
-Der Stadtrath versammelte sich in regulärer Sitzung. Anwesend waren: Mayor Hooper, die Aldermänner [unleserlich], Stadt-Treasurer [unleserlich] und Stadt-Auditor John R. Brundage.
-
-Die Sitzung wurde folgendermaßen erledigt: Rechnungen und Anträge [unleserlich].
+Dritte Ward—John Klipfel, Christian Kußmaul und Fred Dufloth.
 
 Auf Antrag vertagte sich der Rath.
 
-John R. Brundage,  
+John N. Brundage,  
 Stadt-Auditor.
 
-*Eureka, S. D., 20. April 1905.*
+Eureka, S. D., 20. April, 1905.
 
-Der Stadtrath der Stadt Eureka versammelte sich im Rathszimmer in Spezial-Sitzung als eine Wahlbehörde, zwecks Zählung der Stimmenabgabe bei der am 18. April 1905 abgehaltenen Stadtwahl.
+Der Stadtrath der Stadt Eureka versammelte sich im Rathszimmer in Spezial-Sitzung als eine Wahlbehörde, zwecks Zählung der Stimmenabgabe bei der am 18. April, 1905, abgehaltenen Stadtwahl.
 
-Folgendes Resultat ergab:
+Anwesend: Mayor Hepperle, Aldermänner Wentz, Schall, Blesener, Pietz u. Serr.
 
-Für Schatzmeister erhielt Frank H. Hooper 63 Stimmen.
+Der Stadtrath schritt alsdann zur Zählung der Stimmenabgabe, welche Zählung folgendes Resultat ergab:
 
-Für Aldermann von der ersten Ward erhielt Heinrich Kirschler 19 Stimmen.
+Für Schulschatzmeister erhielt Frank H Hooper, 65 Stimmen.
 
-Für Mitglied des Schulraths von der ersten Ward erhielt O. H. Gerdes 15 Stimmen.
+Für Aldermann von der ersten Ward erhielt Heinrich Kusler alt, 19 Stimmen.
 
-Für Mitglied des Schulraths von der ersten Ward, um die Vakanz zu füllen, erhielt Salomon Isaak 15 Stimmen.
+Für Mitglied des Schulraths von der ersten Ward erhielt O. H. Gerdes 18 Stimmen.
 
-Für Aldermann von der zweiten Ward erhielt Jakob Schaaf 11 Stimmen und John Smith 9 Stimmen, da bloß 9 von diesen als gesetzliche Stimmgeber gezählt wurden, und alle Stimmen für Jakob Schaaf gezählt werden.
+Für Mitglied des Schulraths von der ersten Ward, um die Vakanz zu füllen, erhielt Salomon Isaak 18 Stimmen.
 
-Für Mitglied des Schulraths von der zweiten Ward erhielt J. R. Guthin 19 Stimmen.
+Für Aldermann von der zweiten Ward erhielt Jakob Schall 11 Stimmen, und John Smith 9 Stimmen, da blos 9 von dieser Zahl als gesetzliche Stimmgeber gezählt wurden, und alle Stimmen für Jakob Schall gezählt werden.
 
-Für Mitglied des Schulraths von der zweiten Ward, um die Vakanz zu füllen, erhielt J. R. Brundage 18 Stimmen.
+Für Mitglied des Schulraths von der zweiten Ward erhielt J. W. Guhin [10] Stimmen.
 
-Für Aldermann von der dritten Ward erhielt Heinrich Straub 24 Stimmen.
+Für Mitglied des Schulraths von der zweiten Ward, um die Vakanz zu füllen, erhielt J. N. Brundage 18 Stimmen.
 
-Für Mitglied des Schulraths von der dritten Ward erhielt Lyman T. Boucher 27 Stimmen.
+Für Aldermann von der dritten Ward, erhielt Heinrich Straub [29] Stimmen.
 
-Die Frage: „Sollten berauschende Getränke im Kleinhandel in der Stadt Eureka verkauft werden,“ erhielt 54 Stimmen dafür und 109 Stimmen dagegen.
+Für Mitglied des Schulraths von der dritten Ward, erhielt Lymon T. Boucher 27 Stimmen.
 
-Auf Antrag wurden folgende Beamten als gewählt erklärt und bestätigt: Frank H. Hooper als Schatzmeister; Heinrich Kirschler als Aldermann von der ersten Ward; Jakob Schaaf als Aldermann von der zweiten Ward; Heinrich Straub als Aldermann von der dritten Ward; O. H. Gerdes als Schulraths-Mitglied von der ersten Ward; Salomon Isaak als Mitglied des Schulraths von der ersten Ward, um Vakanz zu füllen; J. R. Guthin als Mitglied des Schulraths von der zweiten Ward; J. R. Brundage als Mitglied des Schulraths von der zweiten Ward, um die Vakanz zu füllen; Lyman T. Boucher als Mitglied des Schulraths von der dritten Ward; und die Frage, betreffs Verkauf von berauschenden Getränken, wurde als angenommen erklärt.
+Die Frage: „Sollten berauschende Getränke im Kleinhandel in der Stadt Eureka verkauft werden,“ erhielt [53] Stimmen dafür und 10 Stimmen dagegen.
+
+Auf Antrag wurden folgende Beamten als erwählt erklärt und bestätigt: Frank H. Hooper als Schulschatzmeister; Heinrich Kusler alt, als Aldermann von der ersten Ward; Jakob Schall als Aldermann von der zweiten Ward; Heinrich Straub als Aldermann von der dritten Ward; O. H. Gerdes als Schulraths-Mitglied von der ersten Ward; Salomon Isaak als Mitglied des Schulraths von der ersten Ward um Vakanz zu füllen; J. W. Guhin als Mitglied des Schulraths von der zweiten Ward; J. N. Brundage als Mitglied des Schulraths von der zweiten Ward, um die Vakanz zu füllen; Lyman T. Boucher als Mitglied des Schulraths von der dritten Ward; und die Frage, betreffs Verkauf von berauschenden Getränken wurde als angenommen erklärt.
 
 Auf Antrag vertagte sich der Rath.
 
-J. R. Brundage,  
+J. N. Brundage,  
 Stadt-Auditor.
 
-### Verkaufen
+---
 
-Am 14. April, ein zwei Jahre altes braunes Mähren-Füllen mit Halfter.
+Du kannst ohne Zeitverlust und mit geringen Unkosten mit Push-kuro geheilt werden. Operation ist keine nöthig. Wenn Dein Blut und Deine Nerven wieder in Ordnung gebracht sind, werden die anderen Störungen bald verschwinden. Alle chronischen Erkrankungen sind eine Folge von unreinem Blut verbunden mit Nervenstörung. Push-kuro reinigt das Blut und beruhigt die Nerven, beseitigt Schwäche und allgemeine Erschlaffung, heilt Rheumatismus, Hautausschlag und Verdauungsbeschwerden.
 
-Ein einjähriges schwarzes Mähren-Füllen mit Halfter.
+---
 
-Der Finder ist gebeten, auf günstige Belohnung, es in der „Eureka Post“ oder bei dem Unterzeichneten Eigenthümer selbst zu melden. 4 Meilen Ost von Eureka.
+Verlaufen:— Am 14. April, ein zwei Jahre altes braunes Mähr-Füllen mit Halfter.
 
-Andreas Kaltenberger.  
-apr26–mai10.
+Ein einjähriges schwarzes Mähr-Füllen mit Halfter.
 
-### Fürchterlicher Wettlauf mit dem Tode
+Der Finder ist gebeten auf günstige Belohnung, es in der „Eureka Post“, oder bei dem Unterzeichneten Eigenthümer selbst zu melden. 4 Meilen Ost von Eureka.
 
-„Der Tod näherte sich gar schnell,“ schreibt Rolphy J. Fernandez, von Tampa, Fla., seinen fürchterlichen Wettlauf mit dem Tode beschreibend, infolge von Leberleiden und Herzkrankheit, welches mich alles Schlafs und alles Interesse im Leben beraubte. Ich versuchte es mit etlichen Aerzten und Medizinen, erhielt aber keine Hülfe, bis ich endlich anfing Electric Bitters zu gebrauchen. So wunderbar war die Wirkung, daß ich in drei Tagen wie ein neuer Mensch fühlte, und heute bin ich all meiner Gebrechen frei. Garantirt von jedem Apotheker; Preis 50c.
+Andreas Kallenberger.  
+apr26–mai10
+
+### Fürchterlicher Wettlauf mit dem Tode.
+
+„Der Tod näherte sich gar schnell,“ schreibt Rolph F. Fernandez, von Tampa, Fla., seinen fürchterlichen Wettlauf mit dem Tode beschreibend, „infolge von Leberleiden, und Herzkrankheit, welches mich alles Schlafs und alles Interessen im Leben beraubte. Ich versuchte es mit etlichen Aerzten und Medizinen, erhielt aber keine Hülfe, bis ich endlich anfing Electric Bitters zu gebrauchen. So wunderbar war die Wirkung, daß ich in drei Tagen wie ein neuer Mensch fühlte, und heute bin ich aller meiner Gebrächen kurirt. Garantirt von jedem Apotheker; Preis 50c.
 
 ### Gestorben.
 
-Am Montag, den 1. Mai, morgens um 8 Uhr, starb die Ehefrau von Gottlieb Isaak [unleserlich]. Sie wurde geboren im Jahre 1838, den 12. Mai, in Kulm, Süd-Rußland, und verheirathete sich mit Gottlieb Isaak im Jahre 1855. Sie wanderten dann nach Amerika aus im Jahre 1878, und wohnten 8 Jahre lang in Parkston, S. D., und 6 Jahre in Mercer Co., N. D., wo sie sich dann in Eureka niederließen, und 13 Jahre ununterbrochen hier wohnten.
+Am Montag, den 1. Mai morgens 8 Uhr starb die Ehefrau von Gottlieb Isaak, Louise geb. Schulz. Sie wurde geboren im Jahre 1838, den 12. Mai in Kulm, Süd-Rußland, und verheirathete sich mit Gottlieb Isaak im Jahre 1855. Sie wanderten nach Amerika aus im Jahre 1878, und wohnten 8 Jahre lang in Parkston, S. D., und 6 Jahre in Mercer Co. N. D., wo sie sich dann in Eureka niederließen, und 13 Jahre ununterbrochen hier wohnten.
 
-Die Beerdigung fand am Mittwoch den 3. April, Nachmittags 2 Uhr statt. Pastor H. Reinhardt, von der luth. Gemeinde hielt die Leichenpredigt. Sie brachte ihr Alter auf 67 Jahr, und hinterläßt 9 verheirathete Kinder, eine Anzahl Enkelkinder und 2 Urenkel, sammt ihrem trauernden Gatten. Ruhe ihrer Asche!
+Die Beerdigung fand am Mittwoch den 3. April, Nachmittags 2 Uhr statt. Pastor H. Reinhardt, von der luth. Gemeinde hielt die Leichenpredigt. Sie brachte ihr Alter auf 67 Jahr, und hinterläßt 9 verheirathete Kinder, eine Anzahl Enkelkinder und 2 Uhrenkel, sammt ihren trauernden Gatten. Ruhe ihrer Asche!
 
 Geliebte, wenn mein Geist geschieden,  
 So weint mir keine Thränen nach.  
 Denn wo ich weile, da ist Frieden,  
-Dort leuchtet mir ein ewiger Tag.  
+Dort leuchtet mir ein ewiger Tag  
 Wo aller Erdengram verschwunden,  
 Soll Euer Bild mir nicht vergehn,  
 Und Linderung für Eure Wunden,  
@@ -981,45 +992,50 @@ Der Friede über's Weltenreich,
 So denkt nicht mehr an meinen Hügel,  
 Denn von den Sternen grüß' ich Euch.
 
-### De gröttste Held
+### De gröttste Held.
 
-Wer is de allergrößtste Held  
+Wer is de allergröttste Held  
 Up disse schöne grote Welt?  
-Is't de, de mit den Hunnerttritt  
-Dußende Soldaten schritt?  
-De den „Achtung“ Alles steit,  
-„Rechts“ un „Links“ un „Vorwärts“ geit?  
-Is ein Kerl mit'n stolz Gesicht—  
-Doch'n Held is he noch lange nich!
+Is't de, de mit den Hanentritt  
+For dusende Soldaten schritt?  
+Up den sin „Achtung“ Alles steit  
+Un „Rechts“ un „Links“ un „Vorwärts“ geit?  
+He is en Kerl mit'n stolz Gesich—  
+Doch'n Held is he noch lange nich?
 
 Wenn de't nich is—in alle Welt—  
-Wee dröp is denn de gröttste Held?  
-[unleserlich]  
-Demagog mit schöne Wör—  
+Wo dräp ik denn den gröttsten Held?  
+Is't de, de up de Bühne [steit]  
+Un mit sin Red' de Köpp [verdreiht?]  
+For den da Alles—Kleen un Grot—  
+En Bückling makt unlüft' den Hot?  
+En Demagog mit schöne Wör—  
 Doch wieder is he garnix mehr!
 
 Doch willst du sehn den gröttsten Held  
 Up disse schöne grote Welt,  
-Denn, wo'n Fru bi'n Awen steit  
-Un gode Mahltid maken deit;  
+Ga hen, wo'n Fru bi'n Awen steit  
+Un'n gode Mahltid maken deit;  
 Wo de Mann up't Feld den Samen streut  
-Und mit'n Sichel Halme meiht.  
-Dar up disse schöne Welt  
-Bist Du de Heldin um den Held!—
+Un mit sin Sichel Halme meiht.  
+Ja, dar up disse schöne Welt  
+Siehst Du de Heldin um den Held!—
 
-### Gerettet durch Dynamit
+### Gerettet durch Dynamit.
 
-Sehr oft wird eine in Flammen stehende Stadt dadurch gerettet, indem man einen Flächenraum sprengt, den das Feuer nicht kreuzen kann. Oft hält der Husten so lange an, daß man meint, nur durch Dynamit kann ihm ein Ende gemacht werden. J. T. Gray, von Calhoun, Ga., schreibt: „Meine Gattin hatte einen sehr bösen Husten, welcher sie Nachts wach hielt. Zwei Aerzte konnten ihr nicht helfen; dann nahm sie Dr. King's New Discovery für Schwindsucht, Husten und Erkältungen, welches ihren Husten linderte, ihr Schlaf verschaffte, und sie zuletzt kurirte.“ Eine strikte wissenschaftliche Kur für Bronchitis und La Grippe. Bei allen Apothekern zu haben für 50c und $1; garantirt. Versuchsflasche frei.
+Sehr oft wird eine in Flammen stehende Stadt dadurch gerettet, indem man einen Flächenraum sprengt, den das Feuer nicht kreuzen kann. Oefters hält der Husten so lange an, daß man meint nur durch Dynamit kann ihm ein Ende gemacht werden. Z. T Gray, von Calhoun, Ga., schreibt: Meine Gattin hatte einen sehr bösen Husten, welcher sie Nachts wach hielt. Zwei Aerzte konnten ihr nicht helfen; da nahm sie Dr. Kings New Diskovery für Schwindsucht, Husten und Erkältungen, welches ihren Husten linderte, ihr Schlaf verschaffte, und sie zuletzt kurirte. Eine strikte wissenschaftliche Kur für Bronchitis und La Grippe. Bei allen Apothekern zu haben für 50c. und $1; garantirt. Versuchsflasche frei.
 
-— Dieser Tage hat die Universität in Utrecht einen Arzt als „fertig“ nach Hause geschickt, wie wohl nur wenige Studenten schon in Universitätsstädten während der langen Dauer ihres Bestehens promovirt worden sind. Es handelt sich um einen Studiosus, der in der ganzen Stadt bekannt war, besonders der Polizei und in den Bierkneipen. Siebzig Semester hindurch hat er, wahrscheinlich nicht stets mit emsigem Fleiß, die Collegien besucht. Unzählige Male wurde er—so ist der Spitzname des „jungen“ Arztes—gewogen und zu leicht gefunden, was ihn jedoch nie verhindert hat, es immer wieder von neuem zu versuchen. Jetzt hat er endlich sein Ziel erreicht!
+---
 
-— Die Frauen wilder Völkerschaften haben oft eine Pelzgarderobe, die einen Werth von $5,000 bis $10,000 repräsentirt. Der Forschungsreisende Grundmann berichtet von einer Grönländer Schönen, welche ein Kleid von Sealskin und eine Kapuze von dem kostbaren Silberfuchs trug. Das Kleid war garnirt mit dem [Seitenrand beschädigt].
+— Dieser Tage hat die Universität in Utrecht einen Arzt als „fertig“ nach Hause geschickt, wie wohl nur wenige Studenten schon in Universitätsstädten während der langen Dauer ihres Bestehens promovirt worden sind. Es handelt sich um einen Studiosus, der in der ganzen Stadt bekannt war, besonders bei der Polizei und in den Bierkneipen. Siebzig Semester hindurch hat er, wahrscheinlich nicht stets mit emsigem Fleiß, die Collegien besucht. Unzählige Male wurde [Jät] — so ist der Spitzname des „jungen“ Arztes — gewogen und zu leicht befunden, was ihn jedoch nie verhindert hat, es immer wieder von neuem zu versuchen. Jetzt hat er endlich sein Ziel erreicht!
 
-### Für Auswanderer, Schiffsfahrten und Passage
+— Die Frauen wilder Völkerschaften haben oft eine Pelzgarderobe, die einen Werth von $5,000 bis $10,000 repräsentirt. Der Forschungsreisende Grundmann berichtet von einer Grönländer Schönen, welche ein Kleid von Sealskin und eine Kapuze von dem kostbaren Silberfuchs trug. Das Kleid war garnirt mit dem Pelz von jungen Seeottern und mit Polarwolfschwänzen.
 
-Das von der Kaiserlichen Regierung zum Betriebe des Schiffsfahrten konzessionirte Handelshaus
+---
 
-Alexander Ruppelt  
+Das von der russischen Regierung zum Verkaufe von Schiffskarten konzessionirte Handelshaus
+
+**Alexander Rapoport**  
 Odessa, Südrußland, Ekaterinen-Straße Nummer 85.
 
 Dieses Handelshaus, welches mit ganz Südrußland einschließlich der Halbinsel Krym und des Kaukasus die weitverzweigtesten Verbindungen unterhält, wünscht mit soliden Reisebureaus in den Vereinigten Staaten und in Canada, die sich in Gegenden befinden, wo viele deutsche Familien ansässig sind, in Geschäftsverbindung zu treten.
@@ -1030,15 +1046,15 @@ Auch Leute, die ihre südrussischen Angehörigen nach Amerika gut expedirt haben
 
 von Washington, D. C.
 
-Der Augen-, Ohren-, Nase- und Hals-Spezialist wird seine beständige Office im Parkhurst Hotel in Eureka, S. D., aufschlagen. Er kommt ungefähr am 1. Juni.
+der Augen- Ohren- Nase- und Hals-Spezialist, wird seine beständige Office im Parkhurst Hotel in Eureka, S. D., aufschlagen. Er kommt ungefähr am 1. Juni.
 
-Der Erfolg von Doktor Boteler in den Behandlungen von verschiedenen Krankheiten unter den deutschen Ansiedlern in Süd-Dakota während den letzten zwölf Jahren hat ihm eine nationale Ehre und Berühmtheit verschafft, und Jedermann, der einen Spezialisten in den obengenannten Krankheiten nothwendig hat, soll sich sofort an den Doktor wenden.
+Der Erfolg von Doktor Boteler in den Behandlungen von verschiedenen Krankheiten unter den deutschen Ansiedler in Süd-Dakota während den letzten zwölf Jahren, hatte ihm eine nationale Ehre und Berühmtheit verschafft, und Jederman, der einen Spezialisten in den obengenannten Krankheiten nothwendig hat, soll sich sofort an den Doktor wenden.
 
 ### Gruß vom Juden-Store
 
-Wir haben soeben erhalten eine große Auswahl in Schnittwaaren, Männer- und Knaben-Anzüge, Stiefel und Schuhe für Männer, Frauen, Knaben und Mädchen. Dürre von allen Größen. Frische neue Eßwaaren. Noch viele andere Waaren, wo Ihr jeden Tag gebraucht. Kommt und überzeugt Euch, daß wir jetzt billiger verkaufen als je zuvor.
+Wir haben soeben erhalten eine große Auswahl in Schnittwaaren, Männer und Knaben Anzüge, Stiefel und Schuhe für Männer, Frauen, Knaben und Mädchen. Hüte von allen Größen. Frische neue Eßwaaren. Noch viele andere Waaren, wo Ihr jeden Tag gebraucht. Kommt und überzeugt Euch, daß wir jetzt billiger verkaufen als je zuvor.
 
-Wir garantiren alle Waaren, die wir verkaufen. Wenn Ihr mit unseren Waaren zufrieden seid, erzählt es euren Nachbarn. Wenn Ihr nicht zufrieden seid, kommt zurück und wir werden euch zufriedenstellen.
+Wir garantiren alle Waaren, die wir verkaufen. Wenn Ihr mit unseren Waaren zufrieden seid, erzählt es euren Nachbarn. Wenn Ihr nicht zufrieden seid, kommt zurück und wir werden euch zufrieden stellen.
 
 Wir bezahlen den höchsten Preis für Eier, Butter, Häute, Felle und alle Farmprodukte.
 
@@ -1047,35 +1063,35 @@ Achtungsvoll,
 Jacob Braufman,  
 Eureka, S. D.
 
-### Cold-Push
+---
 
-Es ist gefährlich, eine Erkältung zu vernachlässigen. Nichts wird so häufig versäumt, und doch giebt es kein Leiden, dem schließlich so viele Todesfälle zuzuschreiben sind. Nichts eilt so schnell als wie Cold-Push. In Apotheken zu haben.
+Es ist gefährlich, eine Erkältung zu vernachlässigen. Nichts wird so häufig versäumt, und doch giebt es kein Leiden, dem schließlich so viele Todesfälle zuzuschreiben sind. Nichts heilt so schnell, als wie Cold-Push. In Apotheken zu haben.
 
-### Notiz
+### Notiz.
 
-Nächsten Sonntag, den 7. Mai, wird in der Baptisten-Kirche zu Eureka Predigt sein. Alle sind freundlichst eingeladen.
+Nächsten Sonntag, den 7 Mai, wird in der baptisten Kirche zu Eureka Predigt sein. Alle sind freundlichst eingeladen.
 
 A. Heringer, Pastor.
 
-### In den Gewölben des alten Berliner Doms
+---
 
-In den Gewölben des alten Berliner Doms, die als Gruft der Hohenzollern seit dem Jahre 1745 benutzt wurden, standen bis zum Abbruche des Domes 97 Särge. Einer dieser Särge, der 1875 auf dem Schloßplatze bei dem Kanalisiren gefunden worden war, enthält eine unbekannte Leiche. Die ältesten Särge stammen aus dem 14. und 15. Jahrhundert, der jüngste ist der des Prinzen Adalbert, geboren am 29. Oktober 1811, gestorben am 6. Juni 1873. [Seitenrand beschädigt]
+In den Gewölben des alten Berliner Doms, die als Gruft der Hohenzollern seit dem Jahre 1749 benutzt wurden, standen bis zum Abbruche des Domes 97 Särge. Einer dieser Särge, der 1875 auf dem Schloßplatze bei dem Kanalisiren gefunden worden war, enthält eine unbekannte Leiche. Die ältesten Särge stammen aus dem 14. und 15. Jahrhundert, der jüngste ist der des Prinzen Adalbert, geboren am 29. 10. 1811, gestorben am 6. Juni 1873, Sohn des Prinzen Friedrich Wilhelm Karl von Preußen.
 
-### Verloren oder gestohlen
+### Verloren oder Gestohlen.
 
 Anfangs letzter Woche entkam mir eine große, schwere 16 Fuß lange Log-Kette. Der Finder wird gebeten, mir dieselbe zurückzubringen nach meiner Farm, Sec. 4, Twp. 125, Rg. 71.
 
 Jakob B. Kränzler.
 
-### Notiz
+### Notiz.
 
 Nächsten Sonntag, den 7. Mai, wird Abends 8 Uhr in der deutschen congregational Kirche Predigt sein. Alle sind freundlichst eingeladen.
 
 J. Morach, Pastor.
 
-### Zum Streit bereit
+### Zum Streit bereit.
 
-Wenn der Körper zum Kampf bereit ist durch Dr. King's Neue Lebenspillen, kann es an der Blüthe der Wangen bemerkt werden—die Augen klar und munter, die kräftigen Muskeln und gesundes Fleisch, die jugendliche Frische des Gehirns. Leichteste Kur. Zu haben bei allen Apothekern für 25 Cents.
+Wenn der Körper zum Kampf bereit ist durch Dr. Kings Neue Lebenspillen, kann es an der Blüthe der Wangen bemerkt werden.—Die Augen klar und munter. Die kräftigen Muskeln und gesundes Fleisch, die Jugendliche Frische des Gehirns. Versucht sie. In irgend einer Apotheke zu haben zu 25 Cents.
 
 <!-- source_page: 5 -->
 
@@ -1089,61 +1105,61 @@ Wenn der Körper zum Kampf bereit ist durch Dr. King's Neue Lebenspillen, kann e
 
 — Doktor Snow besorgt aller Art Zahnarzt-Arbeit, und garantirt dieselbe. Sprechet bei ihm vor.
 
-— Gotthilf Stickel und John Glaser von nahe Leola, waren am Montag geschäftshalber in der Stadt.
+— Gotthilf Stickel und John Glasser von nahe Leola, waren am Montag geschäftshalber in der Stadt.
 
 — L. H. Klyburn von Herreid, ist gestern Nachmittag um ½2 Uhr gestorben. Näheres ist uns unbekannt.
 
 — Herr Fred Hepperle ist seit Donnerstag letzter Woche an das Krankenbett gefesselt, wünschen ihm baldige Besserung.
 
-— Herr Theo. J. P. Giedt, welcher etliche Tage geschäftshalber im Osten verweilte, kehrte am letzten Freitag wieder hierher zurück.
+— Herr Theo. J. P. Giedt, welcher etliche Tagen geschäftshalber im Osten verweilte, kehrte am letzten Freitag wieder hierher zurück.
 
-Am Sonntag wird die Jagdgesellschaft dann einem Gottesdienste in dem „kleinen Schulhause“ drei Meilen vom Jagdlager beiwohnen.
+Am Sonntag wird die Jagdgesellschaft dann einem Gottesdienste in dem „aleinen [sic] Schulhause“ drei Meilen vom Jagdlager beiwohnen.
 
-— Herr Christ Vorlander erhielt am Dienstag von Minnesota 100 Stück Hühner, welche von dem Incubator ausgebrütet wurden.
+— Herr Christ Vorlander erhielt am Dienstag von Minnesota 100 Stück Hühner, welche von dem Incupator ausgebrütet wurden.
 
 — Herr Jakob Aldinger ließ sich gegenwärtig auf seiner Farm 6 Meilen südwest von Eureka, einen Brunnen stoßen von Jakob Springer jung.
 
 — Georg Klaaß vom Staate Texas befindet sich hier bei Verwandten auf Besuch. Diese Gegend gefällt Herrn Klaaß besser als Texas.
 
-— Das Baseball-Spiel am Sonntag in Ashley zwischen den Eureka Neun und den dortigen Neun, hatte einen Score 12 zu 13 zu Gunsten Ashley.
+— Das Baseball-Spiel am Sonntag in Ashley zwischen den Eureka Neun und den dortigen Neun, hat einen Scor 12 zu 13 zu Gunsten Ashley.
 
-— Herr und Frau John Stickel waren am Sonntag besuchshalber auf der Farm bei Herrn und Frau Jakob Pfeifle, wo sie ein gemütliches Stündchen verlebten.
+— Herr und Frau John Stickel waren am Sonntag besuchshalber auf der Farm bei Herrn und Frau Jakob Pfeifle, wo sie ein gemüthliches Stündchen verlebten.
 
-— Herr Imanuel Isaak von Sheboygan, Wisconsin, kam am Montag hier an um an dem Begräbniß seiner Mutter, Frau Gottlieb Isaak Theil zu nehmen.
+— Herr Imanuel Isaak von Scheboygan, Wisconsin, kam am Montag hier an um an dem Begräbniß seiner Mutter, Frau Gottlieb Isaak Theil zu nehmen.
 
 — Herr John Kraminsky hat die Lot nahe der Creamery von John Klipfel käuflich erworben. Herr Kraminsky hat jetzt 4 Lotten, welche ihm einen großen Hofplatz machen.
 
-— Der Judenstore verkauft für nur 4 Wochen Frauen- und Mädchen-Schuhe, regulärer Preis von $2 bis $2.25, jetzt 98 Cents.
+— Der Judenstore verkauft für nur 4 Wochen Frauen u. Mädchen Schuhe, regular Preis von $2 bis $2.25, jetzt 98 Cents.
 
-— Herr Pastor Prügel, welcher als Reiseprediger in dieser Umgegend angestellt ist, kam am Donnerstag letzter Woche von Mitchell mit Frau und zwei Kindern hier an.
+— Herr Pastor Prügel, welcher als als [sic] Reiseprediger in dieser Umgegend angestellt ist, kam am donnerstag letzter Woche von Mitchell mit Frau und zwei Kindern hier an.
 
-— Alle Mitglieder des Eureka Stadtfriedhofs-Verein sind ersucht, Samstag, den 6. Mai, 8 Uhr Abends, zu einer Spezial-Versammlung im John Pietz Store sich einzustellen.
+— Alle Mitglieder des Eureka Stadtkirchhofs-Verein sind ersucht, Samstag, den 6 Mai, 8 Uhr Abends, zu einer Spezial Versammlung im John Pietz Store sich einzustellen.
 
 — In Borosiv, Gouv. Minsk, haben zweitausend Soldaten, die nach Ostasien abfahren sollten, die Schnapshandlungen geplündert und zerstört, die Thüren und Fenster verruinirt.
 
-— Herr Theodor J. P. Giedt und Frau waren am Sonntag besuchshalber bei Herrn und Frau Franz Schiman auf der Farm, wo sie ein gemütliches Stündchen miteinander verlebten.
+— Herr Theodor J. P. Giedt und Frau waren am Sonntag besuchshalber bei Herrn und Frau Franz Haman auf der Farm, wo sie ein gemüthliches Stündchen mit einander verlebten.
 
-— Der Judenstore in Eureka verkauft für 4 Wochen Männer- und Knaben-Anzüge, regulärer Preis $6 und $7.50, jetzt nur $2.98.
+— Der Judenstore in Eureka verkauft für 4 Wochen Männer und Knaben Anzüge, regular Preis $6 u. $7.50, jetzt nur $2.98.
 
 — Ein Prairiefeuer brannte einen guten Theil des Landes nordwestlich von Leola ab. Ebenfalls zerstörte es mehrere Gebäulichkeiten, unter denen etliche, welche Martin Stickel angehörten.
 
-— Herr John Smith hat seine alte Wirthschaft so viel wie möglich ausgebessert und wird mit seiner Familie darin eine Zeitlang wohnen. Das Wohnhaus wird verbessert und verschönert werden.
+— Herr John Smith hat seine alte Wirthschaft so viel wie möglich ausgebessert und wird mit seiner Familie darin eine Zeitlang wohnen. Sein Wohnhaus wird verbessert und verschönert werden.
 
 — Die Herren Thomas Starr und Robert Klipfel von der hiesigen Schwarzkunstbude begaben sich am Sonntag nach Ashley, wo sie dem Baseball-Spiel zwischen Eureka und Ashley beiwohnten.
 
-— Frau McCormick von Linton, N. D., kam letzte Woche von Iowa City hierdurch, und berichtete, daß in der Umgegend von Iowa 3 Tage ununterbrochen geregnet hatte, und alles unter Wasser steht.
+— Frau McCormick von Linton, N. D., kam letzte Woche von Iowa City, hierdurch, und berichtete, daß es in der Umgegend von Iowa 3 Tage ununterbrochen geregnet hatte, und alles unter Wasser steht.
 
-— Wie uns gesagt wurde, hat Heinrich Ernst das Schlächtergeschäft in Hague, N. D., von dem dortigen Metzger gekauft, und gedenkt in nächster Zeit dort ein Metzgergeschäft anzufangen. Glück dazu, Heinrich!
+— Wie uns gesagt wurde, hat Heinrich Ernst das Schlachtgeschirr in Hague, N. D., vom dortigen Metzger gekauft, und gedenkt in nächster Zeit dort ein Metzgergeschäft anzufangen. Glück dazu, Heinrich!
 
-— Herr und Frau Andreas Bischke von Artas waren am Samstag in Eureka, und besuchten auch zu gleicher Zeit unser Sanctum. Herr Bischke weiß immer etwas Neues, ist allezeit fröhlich und munter. Recht so!
+— Herr und Frau Andreas Bischke von Artas waren am Samstag in Eureka, und besuchten auch zu gleicher Zeit unser Sanktum. Herr Bischke weiß immer etwas Neues, ist allezeit fröhlich und munter. Recht so!
 
 — Das Säen in dieser Umgegend ist schon meistens beendet. Dies Jahr werden unsere Farmer mit der Frühjahrsarbeit bald fertig, und warten jetzt mit Sehnsucht auf einen erfrischenden Regen und warmes Wetter.
 
-— Der „Stern,“ welcher in den verflossenen Monaten in unserer Office leuchtete, und unser Jupiter war, wurde plötzlich „unsichtbar,“ und soll mit seinem Glanz gegenwärtig den „McIntosh Republicaner“ erhellen.
+— Der „Stern,“ welcher in den verflossenen Monaten in unserer Office leuchtete, und unser Jupiter war, wurde plötzlich „unsichtbar,“ und soll mit seinem Glanz gegenwärtig den „McIntosh Republikaner“ erhellen.
 
 — Der kleine fünfjährige Hans wird zum ersten Male in die Kinderschule geschickt. Als er nach Hause kommt, fragt ihn die Mutter, wie es ihm gefallen habe. „Es war schön, Mutti, aber ich kann doch auch zu Hause brav sein!“
 
-— John D. Quaschnik verlor am Donnerstag letzter Woche auf dem Heimwege von Artas $140. Am nächsten Morgen begab sich er und seine Frau auf die Suche und hatten das Glück, das Geld im Grase bei dem Wege zu finden.
+— John D. Quaschnik verlor am Donnerstag letzter Woche auf dem Heimwege von Artas $140. Am nächsten Morgen begab sich er und seine Frau auf die Suche und hatten das Glück, das Geld im Grase neben dem Wege zu finden.
 
 — Die besten Frauen sind diejenigen, von welchen man am wenigsten hört. Wenn dieser oft angeführte Spruch richtig ist, muß Frl. Alice Roosevelt eine vorzügliche Dame sein. Von der hört man höchstens einmal jeden Tag irgend etwas.
 
@@ -1151,49 +1167,49 @@ Am Sonntag wird die Jagdgesellschaft dann einem Gottesdienste in dem „kleinen 
 
 — Herr John Stoller und seine älteste Tochter Emilie begaben sich am Sonntag nach Java, wo sie bei Jakob und Frau Stoller einen Besuch abstatteten. Emilie wird dort in der Post eine Anstellung als Gehülfs-Postmeisterin übernehmen.
 
-— Am letzten Samstag war es sehr kalt. Es kam früh ein Farmer in die Stadt und hatte das rechte Ohr zugebunden. Als man ihn fragte, was ihm fehlte, gab er zur Antwort: „Nu ja, frag du noch; ich habe mein Ohr verfroren und will es jetzt ausbessern lassen.“
+— Am letzten Samstag war es sehr kalt. Es kam früh ein Farmer in die [sic] und hatte das rechte Ohr zugebunden. Als man ihn fragte, was ihm fehlte, gab er zur Antwort: Nu ja, frag du noch; ich habe mein Ohr verfroren und will es jetzt ausbessern lassen.
 
-— Die Linton Construction Co. hat bereits 900 Cement-Backsteine fertig für das Martel-Gebäude. Es erfordert noch etwa 600 mehr. Dem Aussehen nach zu urtheilen, werden wir nicht allein dauerhaft sein, sondern auch ein zierendes Gebäude haben.
+— Die Linton Construction Co. hat bereits 900 Cement-Backsteine fertig für das Martel-Gebäude. Es erfordert noch etwa 600 mehr. Dem Aussehen nach zu urtheilen, werden sie nicht allein dauerhaft sein, sondern auch ein zierendes Gebäude bilden.
 
 — Die kleinen Knaben von Fred und Frau Schamber, Edwin und Arthur, feierten am Montag, den 1. Mai, gemeinschaftlich ihren Geburtstag. Herrn Morach und Familie waren dazu eingeladen, und wurden mit einem Imbiß freundlich bewirthet.
 
-— Wie uns berichtet wurde, soll sich nahe Ipswich ein Unglück ereignet haben, indem zwei Knaben auf der Hasenjagd waren, wurden sie von irgend Jemand geschossen; einer Namens Opp, wenn richtig, erhielt den Schuß durch den Leib. Näheres unbekannt.
+— Wie uns berichtet wurde, soll sich nahe Ipswich ein Unglück ereignet haben, indem zwei Knaben auf der Erdhasenjagd waren, wurden sie von irgend Jemand geschossen; einer Namens Opp, wenn richtig, erhielt den Schuß durch den Leib. Näheres unbekannt.
 
-— Der „Orowoc-Verein“ wird am Mittwoch Abend, den 10. Mai, in der Stadthalle einen „Ice-Cream- und Strohbeeren-Sociable“ veranstalten, zu welchem ein jeder freundlichst eingeladen ist. Die Einnahme zum Flügel an das Waisenhaus zu Stone Falls.
+— Der „Orowoc-Verein“ wird am Mittwoch Abend, den 10. Mai, in der Stadthalle einen „Ice-Cream- und Strohbeeren-Sociable“ veranstalten, zu welchem ein jeder freundlichst eingeladen ist. Die Einnahmen fließen an das Waisenhaus zu Sioux Falls.
 
-— Die Sachen von Anton Beisch wurden am Montag nach Harvey, N. D., geschickt, und die Familie wird sich heute auf die Reise begeben, wo sie ihre neue Heimath aufschlagen werden. Wie schon bekannt, ist Herr Beisch dort am Herald als Schriftsetzer beschäftigt.
+— Die Sachen von Anton Vetsch wurden am Montag nach Harvey, N. D., geschickt, und die Familie wird sich heute auf die Reise begeben, wo sie ihre neue Heimath aufschlagen werden. Wie schon bekannt, ist Herr Vetsch dort am Herald als Schriftsetzer beschäftigt.
 
-— Drei Mitglieder des Schulraths besuchten am Montag die Schulen, und unter Anderem setzten sie die Burschen in Fräulein Fiddler's Schulzimmer in Kenntniß, daß sie, und nicht die Lehrerin, für Aufrechthaltung der Ordnung verantwortlich sein würden.
+— Drei Mitglieder des Schulraths besuchten am Montag die Schulen, und unter Anderem setzten sie die Burschen in Fräulein Fiddlers Schulzimmer in Kenntniß, daß sie, und nicht die Lehrerin, für Aufrechterhaltung der Ordnung verantwortlich sein würden.
 
-— Herr Casper Haß von Yankton wird in Aberdeen an Main Straße und Erste Avenue ein 100 bei 142 Fuß großes, fünf Stockwerke und ein Erdgeschoß enthaltendes Gebäude erbauen lassen, von welchen die zwei unteren Stockwerke für einen Department-Store benutzt werden sollen.
+— Herr Casper Hatz von Yankton wird in Aberdeen an Main Straße und Erster Avenue ein 100 bei 142 Fuß großes, fünf Stockwerke und ein Erdgeschoß enthaltendes Gebäude errichten lassen, von welchen die zwei ersten Stockwerke für einen Departement Store benutzt werden sollen.
 
-— Herr Thomas Starr, welcher eine geraume Zeit in der Eureka Post als Schriftsetzer thätig war, begab sich am Dienstag nach Ashley, und falls Sie ihn in unserer Bude nicht mehr lesen sollten: er hat am Ashley Republicaner als Schriftsetzer eine Stelle angenommen. Glück dazu, Thom!
+— Herr Thomas Starr, welcher eine geraume Zeit in der Eureka Post als Schriftsetzer thätig war, begab sich am Sonntag nach Ashley, und hat sich in unserer Bude nicht mehr sehen lassen. Er hat am Ashley Republikaner als Schriftsetzer eine Stelle angenommen. Glück dazu, Tham!
 
-— Wollt Ihr eure alten faulen Zähne und Wurzeln schmerzlos ausgezogen haben? Sprecht vor bei Dr. J. S. Goodmanson, dem schmerzlosen Zahnarzt, im Knickerbocker Hotel, am 11., 12. und 13. Mai. Nur drei Tage.
+— Wollt Ihr eure alten faulen Zähne und Wurzeln schmerzlos ausgezogen haben? Sprecht vor bei Dr. J. S. Goodmanson, der schmerzlose Zahnarzt, im Knickerbocker Hotel, am 11., 12. und 13. Mai. Nur drei Tage.
 
-„Die Lage in Rußland ist äußerst ernst. Rußland sieht sich nicht nur der großen Masse der Unzufriedenen gegenüber, die in den Städten versammelt sind, sondern auch einer schrecklichen Bauernbewegung. Dabei wächst der Klassenhaß. Es ist unumgänglich nothwendig, eine Volksvertretung zusammenzuberufen.“
+„Die Lage in Rußland ist äußerst ernst. Rußland sieht sich nicht nur der großen Masse der Unzufriedenen gegenüber, die in den Städten versammelt sind, sondern auch einer schrecklichen Bauernbewegung. Dabei wächst der Klassenhaß. Es ist unumgänglich nothwendig, eine Volksvertretung einzuberufen.“
 
-— Präsident Roosevelt wird schon am 8. Mai das Jagdlager verlassen, eine Woche eher, als ursprünglich geplant war. Und dann wird es ohne Unterbrechung nach Washington zurückgehen mit alleinigem kurzen Aufenthalt in Denver und in Chicago, wo die Daten seines Besuches um einen Tag eher angesetzt wurden. Die Jagd war bis so weit recht erfolgreich und dürfte für die nächste Woche noch reiche Beute bringen. Der Präsident genießt seine Ferien mit ungetrübtem Behagen. Er erlegte drei von den sechs bis jetzt getödteten Bären und Dr. Alexander Lambert aber die anderen drei.
+— Präsident Roosevelt wird schon am 8. Mai das Jagdlager verlassen, eine Woche eher, als ursprünglich geplant war. Und dann wird es ohne Unterbrechung nach Washington zurückgehen mit alleinigem kurzen Aufenthalt in Denver und in Chicago, wo die Daten seines Besuches um acht Tage eher angesetzt wurden. Die Jagd war bis so weit recht erfolgreich und dürfte für die nächste Woche noch reiche Beute bringen. Der Präsident genießt seine Ferien mit ungetrübtem Behagen. Er erlegte drei von den sechs bis jetzt getödeten Bären und Dr. Alexander Lambert die anderen drei.
 
-— Letzte Woche erhielten wir ein interessantes Exemplar von der neuen deutschen Zeitung von New Salem, N. D., unter dem Titelnamen „Der Deutsche Pionier“, herausgegeben von Herrn Oppenheim. Die neue Zeitung hat interessanten und lehrreichen Lesestoff und lobt ihren mechanischen Meister. Wir wünschen dem Herausgeber viel Glück zu seinem Unternehmen.
+— Letzte Woche erhielten wir ein Exemplar von der neuen deutschen Zeitung von New Salem, N. D., unter dem Titelnamen „Der Deutsche Pionier“, herausgegeben von Herrn Oppenheim. Die neue Zeitung hat interessanten und lehrreichen Lesestoff und lobt ihren mechanischen Meister. Wir wünschen dem Herausgeber viel Glück zu seinem Unternehmen.
 
-— In New York hat eine Frau um Ehescheidung nachgesucht, weil ihr Mann mit der Erfindung einer Maschine beschäftigt ist, welche das Perpetuum mobile herstellen soll, und deshalb keine Zeit für sie übrig hat. Narr aber! Die Frau könnte ihrem Manne doch mit Leichtigkeit auf den Weg helfen. Warum stellt sie ihm nicht einfach ihre Zunge zur Verfügung?
+— In New York hat eine Frau um Ehescheidung nachgesucht, weil ihr Mann mit der Erfindung einer Maschine beschäftigt ist, welche das Perpetuum mobile herstellen soll, und deshalb keine Zeit für sie übrig hat. Aber, aber! Die Frau könnte ihrem Manne doch mit Leichtigkeit auf den Weg helfen. Warum stellt sie ihm nicht einfach ihre Zunge zur Verfügung?
 
 — Aehrenlese aus Aufsatzheften einer Volksschulklasse. Das Rind. Das Rind gehört zu den Hausthieren, weil sein Stall gewöhnlich nahe am Haus ist. Seinen Körper bedecken Haare, welche verschieden gefärbt sind. Bei der Familie Rindvieh ist der Mann der Ochs. Die Frau heißt Kuh. Die Kinder sind ihre Kälber. Die meisten Ochsen kommen vom Land. In der Stadt findet man sie nur bei den Metzgern.
 
-— Ihr alle wißt, daß Dr. Goodmanson die beste Zahnarzt-Arbeit macht, welche in Eureka gemacht wird. Er ist hier jeden Monat und übergleicht seine Arbeit. Sprecht vor und seht ihn am 11., 12. und 13. Mai im Knickerbocker Hotel.
+— Ihr alle wißt, daß Dr. Goodmanson die beste Zahnarzt-Arbeit macht, welche in Eureka gemacht wird. Er ist hier jeden Monat und jeder gleicht seine Arbeit. Sprecht vor und seht ihm am 11., 12. und 13. Mai im Knickerbocker Hotel.
 
-— In New York hat es eine Frau, Josephine Muriet, fertig gebracht, mit Kerosin anstatt mit Oel angemachten Salat zu essen, ohne den Unterschied zu bemerken; jetzt aber liegt sie an den Folgen des verschluckten Brennöls auf den Tod erkrankt darnieder. Der Grocer Nathan Klein, welcher angeblich der Frau irrthümlich Kerosin statt Salatöl verabreichte, wurde verhaftet. Geruchs- und Geschmacksnerven scheint diese Frau gewiß nicht zu besitzen.
+— In New York hat es eine Frau, Josephine Murietz, fertig gebracht, mit Kerosin anstatt mit Oel angemachten Salat zu essen, ohne den Unterschied zu bemerken; jetzt aber liegt sie an den Folgen des verschluckten Brennöls auf den Tod erkrankt darnieder. Der Grocer Nathan Weinstein, welcher angeblich der Frau irrthümlich Kerosin statt Salatöl verabreichte, wurde verhaftet. Geruchs- und Geschmacksnerven scheint diese Frau Murietz nicht zu besitzen.
 
-— Bald kommt die Zeit zum Schafscheren; kauft euch Woll-Twine, es ist zu eurem Vortheil, und macht schöne Bündel mit den Vliesen, die Bauchseite, d. h. die Seite, die am Körper ist, nach außen. Viele der hiesigen Farmer haben schon die Erfahrung gemacht, daß sie mehr dafür für ihre Wolle bekommen, wenn die Bündel in guter Ordnung sind. Ueberhaupt da die Wolle dieses Jahr einen hohen Preis hat, wird man streng darauf sehen.
+— Bald kommt die Zeit zum Schaf scheeren; kauft euch Woll-Twine, es ist zu eurem Vorteil, und macht schöne Bündel mit den Fließen, die Bauchseite, d. h. die Seite, die am Körper ist, nach außen. Viele der hiesigen Farmer haben schon die Erfahrung gemacht, daß sie mehr dadurch für ihre Wolle bekommen, wenn die Bündel in guter Ordnung sind. Ueberhaupt da die Wolle dieses Jahr einen hohen Preis hat, wird man streng darauf sehen.
 
-— In Warschau feuerte vorige Woche des Abends ein betrunkener Soldat in den Straßen auf die Passanten, tödtete eine Person und verwundete 6, von denen eine wahrscheinlich tödtlich verletzt ist. Eine Patrouille hatte versucht, den Mann zu verhaften, aber ohne Erfolg, und als er floh, feuerte er seinen Revolver in allen Richtungen ab. Unter den Verwundeten befinden sich zwei Soldaten, ein Polizist und zwei Civile, Vater und Sohn. Ein Arzt nahm schließlich den Burschen fest.
+— In Warschau feuerte vorige Woche des Abends ein betrunkener Soldat in den Straßen auf die Passanten, tödtete eine Person und verwundete 6, von denen eine wahrscheinlich tödtlich verletzt ist. Eine Patrouille hatte versucht, den Mann zu verhaften, aber ohne Erfolg, und als er floh, feuerte er seinen Revolver in allen Richtungen ab. Unter den Verwundeten befinden sich zwei Soldaten, ein Polizist und zwei Juden, Vater und Sohn. Ein Arbeiter nahm schließlich den Burschen fest.
 
-— Das Töchterlein von Fred und Frau Kloß, ungefähr 8 Jahre alt, verunglückte letzte Woche beim Arbeiten auf dem Felde. Herr Zellmer, der Nachbar zu Kloß, kam geschäftshalber auf das Feld, um Kloß nach Hause zu nehmen, indem er der Aeltesten angab, mit dem Rasenschneider zu fahren. Als Kloß und Zellmer eine kurze Strecke entfernt waren, kam ein Geschrei von hinten nach; im selben Augenblick kehrten sie um, als sie hinkamen lag das kleine Mädchen unter dem Rasenschneider. Zu rechter Zeit war Hülfe da, denn sie war dem Tode nahe, und konnte noch mit Mühe zum Bewußtsein gebracht werden. Dieses eine Warnung, daß Kinder zur Maschinerie hinzugelassen werden sollten?
+— Das Töchterlein von Fred und Frau Klotz, ungefähr 8 Jahre alt, verunglückte letzte Woche beim Arbeiten auf dem Felde. Herr Zellmer, der Nachbar zu Klotz, kam geschäftshalber auf das Feld, um Klotz nach Hause zu nehmen, indem er der Aeltesten angab, mit dem Rasenschneider zu fahren. Als Klotz und Zellmer eine kurze Strecke entfernt waren, kam ein Geschrei von hinten nach; im selben Augenblick kehrten sie um, als sie hinkamen lag das kleine Mädchen unter dem Rasenschneider. Zu rechter Zeit war Hülfe da, denn sie war dem Tode nahe, und konnte noch mit Mühe zum Bewußtsein gebracht werden. Wieder eine Warnung, daß Kinder nicht zur Maschinerie hinzugelassen werden sollten.
 
-— In Simianowitz, Preußisch-Schlesien, badete eine Frau ihr zweijähriges Kind. Da sie etwas vom Kaufmann holen wollte, stellte sie, um das Wasser warm zu halten, die Badewanne mit dem darin sitzenden Kinde auf die Mitte des Küchenherdes, in dem anscheinend ein schwaches Feuer brannte, auf das sie kurz zuvor frische Kohlen gelegt hatte. Unterwegs wurde die Frau von Freundinnen in ein interessantes Gespräch verwickelt, so daß sie Kind und Badewasser vergaß. Als die Mutter nach etwa einer halben Stunde in die Wohnung zurückkehrte, siedete das Wasser in der Badewanne, und in derselben lag das Kind, buchstäblich gekocht, als Leiche.
+— In Simianowitz, Preußisch-Schlesien, badete eine Frau ihr zweijähriges Kind. Da sie etwas vom Kaufmann holen wollte, stellte sie, um das Wasser warm zu halten, die Badewanne mit dem darin sitzenden Kinde auf die Mitte des Küchenofens, in dem anscheinend ein schwaches Feuer brannte, auf das sie aber kurz zuvor frische Kohlen gelegt hatte. Unterwegs wurde die Frau von Freundinnen in ein interessantes Gespräch verwickelt, so daß sie Kind und Badewasser vergaß. Als die Mutter nach etwa einer halben Stunde in die Wohnung zurückkehrte, siedete das Wasser in der Badewanne, und in derselben lag das Kind, buchstäblich gekocht, als Leiche.
 
-— Der Mensch hat viel vom Ochsen. Zum Beispiel das Fleisch, das Fett, die Haut und anderes. Der Ochs ist ein Ochs; er heißt nur so. Jedes Vieh nährt sich von Pflanzen. Bauern und die Ochsen pflügen die Felder. Die Kühe gehen mit den Hirtenmädchen auf die Weide. Eine Kuh ist nicht schön; je mehr es aber sind, desto schöner werden sie. Die Ochsen werden im schönsten Mannesalter geschlachtet. Von der Kuh erhalten die Milchfrauen ihre Milch. Das Rind hilft auch Lichter und Seife bereiten mit seinem Fett. Es hat einmal ein Volk gegeben, dem sein Gott war ein Ochs. Das schöne Rindvieh ist der größte Stolz der Bauern. Mancher Bauer hat Ochsen, die so groß sind wie er.
+— Der Mensch hat viel vom Ochsen. Zum Beispiel das Fleisch, das Fett, die Haut und anderes. Der Ochs ist kein Ochs; er heißt nur so. Jedes Rindvieh nährt sich von Pflanzen. Die Bauern und die Ochsen pflügen die Felder. Die Kühe gehen mit den Bauernmädchen auf die Weide. Eine Kuh ist nicht schön; je mehr es aber sind, desto schöner werden sie. Die Ochsen werden im schönsten Mannesalter geschlachtet. Von der Kuh erhalten die Milchfrauen ihre Milch. Das Rind hilft auch Lichter und Seife bereiten mit seinem Fett. Es hat einmal ein Volk gegeben, dem sein Gott war ein Ochs. Das schöne Rindvieh ist der größte Stolz der Bauern. Mancher Bauer hat Ochsen, die so groß sind wie er.
 
 ### Haus zu verkaufen
 
@@ -1203,7 +1219,7 @@ Gottlieb Stadel, im Eureka Bazaar.
 
 ### Ein kriechender Tod
 
-Blutvergiftung kriecht herauf gegen das Herz, Tod verursachend. J. C. Evans, Belle Plaine, Minn., schreibt, daß ein Freund seine Hand fürchterlich beschädigte, und sie schwoll an als ob sie vergiftet wäre. Bucklen's Arnica-Salbe zog das Gift heraus, heilte die Wunde, und rettete sein Leben. Bestes in der Welt für Brandwunden und Geschwüre. 25c in jeder Apotheke.
+Blutvergiftung kriecht herauf gegen das Herz, Tod verursachend. J. E. Stearns, Belle Plaine, Minn., schreibt, daß ein Freund seine Hand fürchterlich beschädigte, und sie schwoll als ob sie vergiftet wäre. Bucklen's Arnica-Salbe zog das Gift heraus, heilte die Wunde, und rettete sein Leben. Bestes in der Welt für Brandwunden und Geschwürre. 25c in jeder Apotheke.
 
 ### Knickerbocker Hotel Wirthschaft
 
@@ -1224,7 +1240,7 @@ Sprecht bei mir vor.
 
 können wir noch nicht verkaufen, aber wir verkaufen die besten
 
-Wagons und Springwagen.
+Buggys und Springwagen.
 
 Jetzt wenn die schwere Arbeit des Frühjahrs vorüber ist, sollte man sich ausruhen, und wenn Sie nach der Stadt fahren, sollten Sie in einem schönen neuen Buggy fahren.
 
@@ -1364,17 +1380,17 @@ In weit späteren Jahren schrieb Göthe dem Freunde den Nachruf, den „Epilog z
 
 Wir werden von jetzt an alle unsere Winterwaaren wie Flanell, Unterkleider, Ueberzieher, Anzüge, Große-Tücher sowie auch Winterschuhe und Kappen, zu sehr heruntergesetzten Preisen verkaufen, um Raum zu bekommen für unsere Sommerwaaren. Wir haben auch Heizöfen, welche ebenfalls zu sehr niedrigen Preisen verkauft werden. Kommt, und versäumt diese Gelegenheit nicht.
 
-Neuharth, Preszler & Pietz,
+Neuharth, Preßler & Pietz,
 
 Eureka, Süd-Dakota.
 
 ### Bauholz! Bauholz!
 
-Wenn ihr ein Wohnhaus, Stall oder sonst etwas bauen wollt, dann kommt zu uns. Wir haben ebenfalls auch gute Hausfarbe und Netz-Fenzdraht.
+Wenn ihr ein Wohnhaus, Stall oder sonst etwas bauen wollt, dann kommt zu uns. Wir haben ebenfalls auch gute Hausbarbe [sic] und Netz-Fenzdraht.
 
 Hollandsworth-Hart Lum. Co.
 
-T. Rittisch, Geschäftsführer, Eureka, S. D.
+T. Nickisch, Geschäftsführer, Eureka, S. D.
 
 ### Farmen zum Verkauf.
 
@@ -1396,7 +1412,7 @@ Häute und Pelze zum höchsten Marktpreis gekauft. Geflügel verlangt.
 
 Um geneigten Zuspruch bittet,
 
-Peter Schentenberger.
+Peter Schenkenberger.
 
 ### Die Bevölkerung von Marokko.
 
@@ -1420,7 +1436,7 @@ Charles E. Hands, ein englischer Korrespondent, hat nun seinen angekündigten Be
 
 „‚Zolotaya Kladowaya‘ oder Goldgewölbe No. 1 heißt dieser Speicher. Jeder Sack enthält, wie der Direktor versichert, 30,000 Goldrubel. ‚Möchten Sie einen zählen?‘ fragt er. ‚Thun Sie ganz nach Ihrem Belieben.‘ Ich wollte auf alle Fälle den Inhalt eines Sackes sehen, worauf zwei kräftige Wächter den von mir gewählten Sack, der goldene Zehnrubelstücke enthielt, auf den Tisch leerten. Von dem Haufen Geld, den ich sah, kann ich bestätigen, daß der Sack echte goldene Zehnrubelstücke enthielt; aber obwohl ich sie zählen durfte, so glaubte ich dem Direktor auch ohnedies auf's Wort, daß es genau 30,000 Stücke waren.
 
-„Was die Anzahl der Säcke anbetrifft, so kann ich nur die Zahlen des offiziellen Tagesberichtes geben, von dem man mir ein Exemplar überreichte. Danach waren es 8698 Säcke mit russischem Geld und 3883 Säcke mit ausländischen Goldmünzen. Nach dem Bericht liegen in diesem Gewölbe 652,591,639 Rubel und 95½ Kopeken. Davon sind 259,501,702 Rubel in russischem Gold und 140,166,938 Rubel 71½ Kopeken in ausländischem Gold vorhanden. Gold aus allen Ländern liegt aufgestapelt, englisches, deutsches, französisches, spanisches, italienisches, und sogar das schwer erhältliche chilenische Gold ist da. Goldbarren gab es im Werthe von 252,922,990 Rubel 14 Kopeken. Diese Zahlen beziehen sich auf Sonnabend den 25. März.“
+„Was die Anzahl der Säcke anbetrifft, so kann ich nur die Zahlen des offiziellen Tagesberichtes geben, von dem man mir ein Exemplar überreichte. Danach waren es 8698 Säcke mit russischem Geld und 3883 Säcke mit ausländischen Goldmünzen. Nach dem Bericht liegen in diesem Gewölbe 652,591,639 Rubel und 95½ Kopeken. Davon sind 259,501,702 Rubel in russischem Gold und 140,166,938 Rubel 71½ Kopeken in ausländischem Gold vorhanden. Gold aus allen Ländern liegt aufgestapelt, englisches, deutsches, französisches, spanisches, japanisches, und sogar das schwer erhältliche chilenische Gold ist da. Goldbarren gab es im Werthe von 252,922,990 Rubel 14 Kopeken. Diese Zahlen beziehen sich auf Sonnabend den 25. März.“
 
 ### Eureka Meat Market.
 
@@ -1444,7 +1460,7 @@ C. Vorlander, Cassirer.
 
 ### Deutsche Apotheke.
 
-Wir halten die besten Drogen, Arzneien, Bücher und Schreibmaterialien, Farben, Oel, Glas, Toilet-Artikel und Parfumerien.
+Wir halten die besten Droguen, Arzneien, Büchern und Schreibmaterialien, Farben, Oel, Glas, Toilet-Artikel und Parfumerien.
 
 Wir sind die alleinigen Agenten für das berühmte Schröder's Blutreinigungs-Bitters.
 
@@ -1486,214 +1502,280 @@ In Canada wird Push-kuro zoll- und portofrei zugesandt. [unleserlich]
 
 <!-- source_page: 8 -->
 
-### Bier, Wein und Liquor
+Einen kühlen Trunk
 
-bekommt man bei
+### Bier, Wein und Liqueur
 
-Carl Ballinger
+bekommt man beim
 
+Karl Bollinger  
 in Artas an der Soo.
 
 Beste Cigarren in der Stadt.
 
-### Der wohlbekannte Wirth-Reisiger
+### Der vollkommenste Blut-Reiniger
 
-[unleserlich]
+der zu haben ist, ist
 
-### Matt. J. Johnson
+Matt. J. Johnson's  
+6088
 
-6038
-
-### Eureka Drug Company
-
-Gegen die Krankheiten des Blutes, der Leber und Nieren, Gallen- und Rheumatismus, durch eine Mischung [unleserlich], welche alle Unreinheiten ausscheidet. [unleserlich]
+Curirt alle Krankheiten des Blutes, der Leber und Nieren, Catarrh und Rheumatismus, durch seine Wirkung auf das Blut Leber und Nieren, es enthält Medizin welche alle Unreinigkeiten ausscheiden. Nur zu verkaufen und garantirt von der
 
 Eureka Drug Company.
 
-### Theod. J. P. Giedt
+### Theo. J. P. Giedt,
 
 Deutscher Advokat.
 
-Praktizirt in allen Staatsgerichten, [unleserlich] und vor dem Vereinigten Staaten Land-Departement.
+Praktizirt in allen Staatsgerichtshöfen und vor dem Vereinigten Staaten Land-Department.
 
 Eureka, Süd-Dakota.
 
-### William [unleserlich] Stage-Linie
+### Missouri River Linie.
 
 Soo-Fahrplan.
 
-Fährt jeden Tag in der Woche. [unleserlich]
+Fährt jeden Tag in der Woche.
 
-C. H. Malloy, Agent, Artas, S. D.
+```text
+Westlich laufend               Oestlich laufend
+     No. 99.                        No. 98.
+Ab 3:00 Nachm     Wishek       A 11:55 Vorm
+   4:20   „       Ashley         10:45   „
+   5:00   „       Venturia       10:00   „
+   5:50   „       Artas           9:00   „
+   6:40   „       Herreid         8:10   „
+An 7:25   „       Pollock      Ab 7:30   „
+```
+
+E. A. Malloy, Agent,  
+Artas, S. D.
 
 ### Wollen Sie eine englische tägliche Zeitung?
 
-Abonniren Sie die St. Paul Daily News auf ein Jahr gegen nur $1.00. Dieses ist die billigste tägliche Zeitung, die gedruckt wird. Die Zeitung enthält täglich gute und interessante Lesestoffe.
+Ich kann ihnen die „St. Paul Daily News“ auf ein Jahr geben für $1.00. Dieses ist die billigste tägliche Zeitung, die gedruckt wird. Die Zeitung enthält acht Seiten guten und interessanten Lesestoff.
 
-C. J. Roe.
+O. J. Roe.
 
-### Schüttige [unleserlich] auszuräumen
+### Sehr wichtig für Farmer in der Umgegend von 30 bis 40 Meilen.
 
-bei Umfang von 30 bis 40 Meilen.
+Hier ist eine wirkliche und vollständige Ausstellung der besten Farmmaschinen, sowie Rasenschneider mit Drill oder „Seeder-Attachment“, der beste doppelte Gangpflug, Eggen, Stoppel- u. Brechpflüge, u. Säedrill. Kurz alles, was ein Farmer haben muß in diesem Fach. Wir kaufen unsere Maschinen für Baar, können und werden sie auch billiger wie irgend eine Firm der Umgegend verkaufen.
 
-Nicht eine punktliche und vollständige Ausstellung der besten Farmmaschinen, gute [unleserlich], mit Drill oder Säemaschinen; der beste doppelte, leichtzügige Sager, [unleserlich] Bindfaden u. s. w. Alles, was ein Farmer haben muß in dieser Zeit. Wir kaufen und verkaufen Maschinen, repariren dieselben und bezahlen die höchsten Preise.
+Kommt und seht euch unsere Waaren an, ehe ihr anderswo kauft.
 
-Kommt und seht euch unsere Waaren an; dieselben werden euch gefallen.
-
-Haag & Gebrüder Hein,
-
+Isaak & Gebrüder Keim,  
 Eureka, Süd-Dakota.
 
-### Dr. C. Kellner
+### Dr. C. Kettner,
 
-Arzt und Wundarzt.
-
+Arzt und Wundarzt,  
 Hosmer, Süd-Dakota.
 
-### Dr. C. C. Snow
+### Dr. E. E. Snow,
 
-Zahn-Arzt.
+Zahn-Arzt Kunde in allen Fächern betrieben.
 
-Zähne schmerzlos ausziehen.
+Zähne schmerzlos ausgezogen.
 
-Office im Gebäude von [unleserlich], der Deutschen Bank, Eureka, Süd-Dakota.
+Office im Herreid Gebäude, Ost von der Deutschen Bank.  
+Eureka, South Dakota.
 
-Abonnirt auf die „Eureka Post“.
-
-### [Bildwitz: modische Hüte]
-
-„Darf Sie mein Buch über meine neuesten modischen Hüte [unleserlich].“
-
-### Generalprobe.
-
-Meine Frau besteht darauf, daß ich heute zur Generalprobe eines neuen Stückes mitgehe. Ich werde ganz bestimmt krank. — O, ich werde heute Abend ganz sicher sterben. — So wollen Sie also jetzt auch nur die Hälfte Ihres Schmerzes?
-
-### Die Freundin.
-
-[unleserlich]
-
-### Heute mußte ich so lachen!
-
-Konditormeister vorüber — man glaubt nicht, wie lächerlich darin das Gesicht aussieht.
-
-Freundin: „Meinst Du, daß es kein gewöhnlicher Spiegel war?“
-
-### Beim Heirathsvermittler.
-
-Fräulein: „Der Herr hat ja so krumme Beine, wie der Stuhl da!“
-
-Heirathsvermittler: „Nehmen Sie den Stuhl in ein anderes Zimmer; dann sieht es moderner aus.“
-
-### Die Neugierige.
-
-[unleserlich]
-
-### Kleines Mißverständniß.
-
-Der Herr Hauptmann hält [unleserlich] und [unleserlich] mit den Worten: „Sie dürfen nicht so [unleserlich].“
+Abonnirt auf die Eureka Post.
 
 ### [unleserlich]
 
-„Diese Männer sehen gar zum Fürchten aus.“
+<!-- Image omitted: Two stout men in conversation. -->
 
-[unleserlich]
+„Denk' Dir mein Pech, lieber Freund. . . . . Sitz' ich da gestern im Café einem sehr auffällig gekleideten Herrn gegenüber. Ich spreche kein Wort. . . natürlich denk' ich mir aber meinen Theil! . . . Plötzlich springt der Herr auf und schreit mich wüthend an: „Ich werde Sie wegen Beleidigung verklagen — ich bin Gedankenleser . . . !“
 
-### Der Pantoffelheld.
+— Ein Musikalischer. — „Meine Frau besteht darauf, daß unser Aloisi 's Geigenspiel lernt. Da ist ihr nichts zu viel — die Stund' kostet sie zehn Mark!“ — „Herrschaft! . . . Für so einen Buben that's doch die Hälfte!“ — „Ja wissen Sie, der Lehrer kostet auch nur die Hälfte; die andern fünf Mark krieg' ich als Schmerzensgeld!“
 
-[unleserlich]
+— Drastischer Rapport. — „Seit der Privatier Mooshuber beim Spiritisten-Klub ist, traut er sich keine Nacht mehr heim!“ — „Wieso denn?“ — „Wissen Sie, in der letzten Sitzung haben wir den Geist seiner verstorbenen Frau citirt, und als wir Rapporte verlangten, ist ihm sein Waschgeschirr nebst einem Stiefelzieher an den Kopf geflogen!“
 
-### Der kleine [unleserlich].
+### Die Freundin.
 
-„[unleserlich] — nur um aufzupassen.“
+<!-- Image omitted: Two women in large hats and furs. -->
 
-### Zweideutig.
+„Heute mußte ich so lachen! — Ich ging bei einem Glaser an einem Konverspiegel [sic] vorüber — man glaubt nicht, wie lächerlich darin das Gesicht aussieht.“
 
-Chef zum Kommis: „Herr Schmidt, wie lange man die Buchung [unleserlich]. Ich werde das Geschäft aufgeben [unleserlich]. Sie sind der richtige Hochstapler.“
+Freundin: „Weißt Du auch sicher, daß es kein gewöhnlicher Spiegel war?“
 
-### Großmäulig.
+— Umschreibung. „. . . Warum ich so sparsam geworden bin, fragen Sie und meinen, es wär' kein Grund dafür vorhanden?! . . . Ich sag' Ihnen, ich hab' zu Hause sieben ausgewachs'ne Gründ' dazu!“
 
-Professor im Kreise [unleserlich]: „Die Weste ist zu kurz, [unleserlich].“
+— Auch modern. Sie: „Vor einer Stunde hast du dir Schnaps holen lassen und jetzt gehst du wieder in die Destille?“ Er „Det verstehst de nich, Olle — jetzt trink' ick bloß meinen five o clock-Nordhäuser!“
 
-### Nachwirkungen.
+— Beim Denkmalsfabrikanten. „Gnädige Frau, als Inschrift klingt recht gut: Meinem unvergeßlichen Gatten.“ Professorin: Ach nein, das geht nicht; mein Mann war nämlich furchtbar vergeßlich.
 
-Dame: „Das Trauerspiel gestern hat mich so ergriffen, daß ich die ganze Nacht nicht schlafen konnte.“
+— Der Naturfreund. Vater (der seinen studirenden Sohn besucht): Wie ich hörte, sollst Du sehr oft erst früh nach Hause kommen?! Sohn: Weißt Papa, ich schwärme halt gar so für den Sonnenaufgang!
 
-Herr: „Das beste Mittel [unleserlich].“
+### Generalprobe.
 
-### Wohlfeile Reklame.
+<!-- Image omitted: A man declaims to two seated women. -->
 
-[unleserlich]
+Vorsitzender des Wahlcomites (zu Hause vor Frau und Tochter seine Wahlrede einübend, mit Pathos): „Ja, er ist ein Mann von gediegenem, vortrefflichem Charakter, ein Mann, der eine hochgeachtete, unabhängige Stellung einnimmt, denn er ist vermögend, ein Mann in den besten Jahren, großherzig, klug, brav, es binden ihn keine Familienrücksichten, denn er ist noch ledig . . .“
 
-### Zur Sache.
+Frau (ihren Mann begeistert unterbrechend): „Aber Karl, das wäre ja ein Mann für unsere Amalie!“
 
-Schneider (der seine Frau bei der Arbeit stört): „[unleserlich]“
+— Einfach. Mutter (zu ihrem kleinen Sohn, der in den Schmutz gefallen ist): Was soll ich jetzt nur mit Dir machen? „Weißt Du, Muttchen — putz' mich doch ab!“
 
-### Noch billiger.
+— In der Kunstausstellung. Fleischhauer (vor einem Bild stehend, welches zwei Schafe darstellt): Achthundert Kronen sollen diese Schafe kosten! Uj je, da krieg' i' schon zwei fette Ochsen dafür.
 
-[unleserlich]
+— Vielleicht. — „Wenn so ein Heuschreckenschwarm einfällt, ist der Mensch wehrlos! Weder Waffen noch Feuer nützen etwas!“ — „Hat man es schon mit den Autlern versucht?“
 
-### Gemüthlich.
+— Nichts Neues. A.: Denken Sie sich, jetzt ist ein Oberhemd erfunden worden, an dem man keine Knöpfe nöthig hat. B.: Ach, so lang' ich verheirathet bin, habe ich immer Oberhemden ohne Knöpfe getragen!
 
-Spezialhausfrau (zu einer Dame, die strömenden Regens über die Straße geht): „Meine Röcke können Sie bei jedem Wetter tragen!“
+### Die Nervöse.
 
-### Sehr wohl wird's genommen.
+<!-- Image omitted: A man offers a rose to a seated woman while others play the piano. -->
 
-[unleserlich]
+„Riecht die Rose nicht wunderbar, gnädige Frau?“
 
-### John Smith
+„Ach Gott, bei dem Lärm kann man ja gar nicht riechen!“
 
-hat bekommen einen [unleserlich]. Ich behaupte, daß John die besten Zigarren in der Stadt hält. Wenn Sie also einen guten kühlen Rauch haben wollen, dann gehen Sie nur zu
+### [unleserlich]
+
+<!-- Image omitted: A man and a woman in armchairs. -->
+
+„Sag' Moritz, warum hast Du denn so 'ne Abneigung gegen das Theater?“
+
+„Hör' mir auf mit dem Theater! . . . Was bist Du denn im Theater? . . . Nix als Publikum!“
+
+### Frech.
+
+<!-- Image omitted: A young woman gives a coin to an old beggar. -->
+
+Bettler (der von einer jungen Frau einen Pfennig erhalten hat): „Soll ich Ihnen eine Quittung geben, damit Ihr Mann nicht etwa denkt, Sie hätten das Geld vernascht?“
+
+— Zweideutig. Chef zum Kommis: Herr Gumpel, wie kann man die Stoffe nur bis zur Decke hoch stapeln? Wissen Sie, Sie sind der reine Hochstapler!
+
+— Schlußfolgerung. Professor (in seiner Privatsammlung): „Dieser altägyptische Papyros enthält ein ärztliches Rezept.“ Arzttochter (zu Besuch): „Ja, ja, drum kann man auch keinen Buchstaben davon lesen.“
+
+### Kleines Mißverständniß.
+
+<!-- Image omitted: An officer points at soldiers with rifles. -->
+
+Der Herr Leutnant läßt Zielübungen machen. Soldat Schnackl hat seinen Kolben in eine Pfütze gesetzt und will nun anschlagen.
+
+Leutnant: „Wischen Sie den Kolben ab!“
+
+(Schnackl sieht den Leutnant erstaunt an.)
+
+Leutnant: „Sie sollen Ihren Kolben abwischen!“
+
+(Schnackl grinst.)
+
+Leutnant: „Donnerwetter, wischen Sie jetzt Ihren Kolben ab oder nicht?!“
+
+Schnackl: „Wenn Herr Leutnant es durchaus wünschen — —!“
+
+— Praktischer Gesichtspunkt. Kindermädchen (zur Köchin): „Du hast dir jetzt einen Schatz vom Train angeschafft?“ — „Ja, weißt du: die verstehn sich besser aufs Kinderwagen-Fahren!“
+
+### Beim Heirathsvermittler.
+
+<!-- Image omitted: A marriage broker and a young woman beside a chair. -->
+
+Fräulein: „Der Herr hat ja so krumme Beine, wie der Stuhl da!“
+
+Heirathsvermittler: „Erlauben Sie, der Stuhl ist aber sehr modern.“
+
+— Nachwirkungen. Tante: Das Trauerspiel gestern hat mich so ergriffen, daß ich die ganze Nacht nicht schlafen konnte. Der kleine Neffe: Ach, Tante, mir hat's gerade so gegangen — als ich gestern im Flohtheater war.
+
+— Angenehme Aussicht.— „Sagen Sie Herr Bader, ziehen Sie auch Zähne?“ „Dös schon, aber da müssen's mit hinüber nach der Kegelbahn kimma, hier in der Stuben hab' i kan Platz dazu.“
+
+— In der Leihbibliothek. Dienstmädchen: Heute möchte ich aber endlich das rechte Buch haben. Gehilfe: Nun, ich habe Ihnen doch jedesmal das richtige Buch gegeben. Dienstmädchen: Aber wieso denn? Ich habe es ja jedesmal umtauschen müssen!
+
+— Schnelles Ende. „Warum hat sich denn Euer kleiner Verein schon wieder aufgelöst?“ — „Das ist so gekommen: Wir waren acht Mann. Als ich nun durch das Loos zum Vorstand gewählt war, sind die andern sieben, die auch alle auf diesen Posten spekulirt hatten, ausgetreten!“
+
+### Zu spät.
+
+<!-- Image omitted: A man with a beer mug at a table. -->
+
+„Sakra, sakra, i' hab' schon die sechst' Maß — und jetzt fallt mir erst ein, daß mir mein Doktor nur a' Quartl erlaubt hat!“
+
+— Mißverständniß. Untersuchungsrichter: Außerdem erstreckt sich die Anklage auf eine Reihe gelungener Taschendiebstähle. Angeklagter: Sehr verbunden für die Anerkennung.
+
+— Anspielung. „Nun, wie gefällt Ihnen die Aussicht von meinem Balkon?“ „Ein reizender Platz. Hier oben sitzen, ein belegtes Brot essen, eine Havana rauchen und eine gute Flasche Wein trinken, muß ein schönes Vergnügen sein!“
+
+### Guter Tag.
+
+<!-- Image omitted: A man at a desk among scattered papers, with a woman beside him. -->
+
+Dichterling (den seine Frau bei der Arbeit stört): „Ach laß' mich jetzt in Ruh' . . . . ich bin heute keinen Augenblick sicher, daß mir nicht was einfällt!“
+
+— Noch mehr! „Nun, heirathest Du doch noch Müllers Lotte? . . . . Sagte der Herr Papa gleich ja?“ — „Sogar Halleluja!“
+
+— Von der Schmiere. Direktor: „Die Bauern wollen durchaus, daß bei der heutigen Vorstellung von „Wilhelm Tell“ in Wirklichkeit nach dem Apfel geschossen wird. Was thun wir nur, damit nichts passirt?“ Regisseur: „Da nehmen wir halt einen Kürbis!“
+
+### Galant.
+
+<!-- Image omitted: A man and a woman outdoors. -->
+
+Speditionskutscher (zu einer Dame, bei strömendem Regen): „Darf ich Ihnen meinen Möbelwagen anbieten, Fräulein?“
+
+---
+
+<!-- Image omitted: Head of a laughing man. -->
+
+Dieser Mann geht hin zum John darum lacht er auch so, weil er weiß daß er einen kühlen Trunk
+
+### Bier, Wein und Liqueur
+
+bei ihm bekommen kann. Ebenfalls wird behauptet daß John die besten Cigarren in der Stadt hält. Wenn Ihr also einen guten kühlen Trunk haben wollt, dann geht hin zum
 
 John Smith.
 
-### Dr. H. Gerdes
+### O. H. Gerdes,
 
-Arzt und Wundarzt.
+Arzt u. Wundarzt
 
-Office im Gebäude von Wm. Becker, der Deutschen Bank gegenüber.
-
+Office im Gebäude von der Deutschen Bank gegenüber.  
 Eureka, Süd-Dakota.
 
-### Artas-Eureka Stage-Linie
+### Artas-Eureka Stage Linie.
 
-Verläßt Artas: 9 Uhr morgens.
+Verläßt Artas, 9 Uhr Vorm.  
+Ankunft in Eureka, 11 „ Vorm.  
+Verläßt Eureka, 2 „ Nachm.  
+Ankunft in Artas, 4 „ Nachm.
 
-Ankunft in Eureka: 11 Uhr vormittags.
+Jeden Tag ausgenommen am Sonntag.
 
-Verläßt Eureka: 2:30 nachmittags.
+Fahrpreis für einen Weg $1.00.
 
-Ankunft in Artas: 4:45 nachmittags.
+☞ Guten Leihstall in Verbindung.
 
-Jeden Tag, ausgenommen am Sonntag.
+Harry Fiddler,  
+Artas, Süd-Dakota.
 
-Jahrespreis für einen Weg $10.00.
+### Parkhurst Hotel und Restaurant.
 
-[unleserlich], Artas, Süd-Dakota.
+Kost bei Tag oder Woche.
 
-### Wirthschaft, Hotel und Restaurant
+Saloon nächste Thür.
 
-von dem altbekannten Wirth.
+Nahe beim Bahnhof.
 
-Johann [unleserlich].
+[J. R. Edick],  
+Eureka, S. Dak.
 
-Eureka, Süd-Dakota.
+### Junior Toilettes
 
-### Butterick
+The Fashion and Pattern Magazine for Young Folks.
 
-Smart and useful and refined.
+<!-- Image omitted: Children in fashionable dress. -->
 
-15c A Copy, $2.00 A Year.
+10c. a copy, $1.00 a year.
 
-For sale by booksellers and newsdealers.
+For sale by booksellers and newsdealers
 
 Paper Patterns exclusive, stylish, practical and modest in price.
 
 If you cannot get Junior Toilettes from your bookseller write for sample copy or send your subscription to
 
-Toilettes Fashion Co.
+Toilettes Fashion Co.  
+172 Fifth Ave., Cor. 22d St., New York.
 
-72 Fifth Ave., Cor. 22d St., New York.
+### Zur Beachtung!
 
-### Zur Beachtung.
-
-Unsere Leser sind gebeten, bei dem Bezuge ihrer Waaren Alles, was die eine oder andere Anzeige angeboten wird, stets darauf Bezug zu nehmen, daß sie die Anzeige in der „Eureka Post“ gelesen haben. Die Geschäftsleute erkennen dadurch die gute Wirkung unserer Zeitung.
+Unsere Leser sind ersucht, bei dem Wechsel ihrer Postoffice-Adresse stets die alte und neue Adresse anzugeben, damit keine Unterbrechung im Empfang der Zeitung entsteht.
