@@ -12,12 +12,12 @@ fail() { echo "FAIL: $1"; php_errors; exit 1; }
 
 for file in $(git ls-files '*.php'); do php -l "$file"; done
 
-# The Dockerfile's command, on a free local port
-php -S 127.0.0.1:0 -t website website/index.php >"$log" 2>&1 &
+# The Dockerfile's command, on a free local port. Its workers would outlive it.
+PHP_CLI_SERVER_WORKERS=4 php -S 127.0.0.1:0 -t website website/index.php >"$log" 2>&1 &
 disown # so that Bash doesn't report the kill below
-trap 'rm "$log"; kill $! 2>/dev/null' EXIT
+trap 'rm "$log"; pkill -P $!; kill $! 2>/dev/null' EXIT
 trap 'exit 131' QUIT # the one signal that skips the EXIT trap
-until url=$(grep -o 'http://[0-9.:]*' "$log"); do
+until url=$(grep -om1 'http://[0-9.:]*' "$log"); do
     kill -0 $! 2>/dev/null || fail "the server didn't start: $(cat "$log")"
     sleep 0.1
 done
@@ -45,15 +45,18 @@ home=$(curl -fsS "$url/") || fail "the home page isn't served"
 novel=$(curl -fsS "$url/novel/") || fail "the novel index isn't served"
 [[ $home != *'href="/novel'* && $home != *'href="/chapter'* ]] || fail "the home page links to the novel"
 [[ $novel == *'href="/"'* ]] || fail "the novel index doesn't link home"
-[[ $home == *'href="/home/home.css"'* && $novel != *'/home/'* ]] || fail "only the home page should load home.css"
+[[ $home == *'href="/home/home.css?v='* && $novel != *'/home/'* ]] || fail "only the home page should load home.css"
 for path in $(grep -oE '/home/[a-z.-]+' <<<"$home"); do
     curl -fsS "$url$path" | cmp -s - "website$path" || fail "incorrect response for $path"
 done
 
 check_redirect novel novel/
 
+# How files reach a browser, and what each interactive page and the homepage list in advance
+php scripts/check-loading.php "$url"
+scripts/shrink-photos.sh --check
+
 [[ $home == *'href="/eureka/"'* ]] || fail "the home page doesn't link to /eureka/"
-[[ $(curl -fsS "$url/eureka/") == "$(cat website/eureka/index.html)" ]] || fail "/eureka/ isn't served"
 check_redirect eureka eureka/
 php scripts/check-eureka.php
 php scripts/check-multiplayer.php
@@ -93,7 +96,7 @@ elif command -v node >/dev/null && node --experimental-default-type=module --ver
 else
     echo "Skipping ride motion, multiplayer page, 2026 traffic, photograph, family tree, 1880 map, link and globe tests (requires Deno or Node with ES module support)"
 fi
-for file in website/eureka/{js/*.js,js/modern/*.js,data/*.json,vendor/*.js,audio/*.mp3,textures/2026/*.webp}; do
+for file in website/eureka/{js/*.js,js/modern/*.js,data/*.json,vendor/*.js,audio/*.mp3,textures/{,2026/}*.webp}; do
     curl --compressed -fsS "$url/${file#website/}" | cmp -s - "$file" || fail "incorrect response for $file"
 done
 for file in research/sources/dakota/img/eureka-sanborn-fire-insurance-maps-1893-1921/*.jpg \
@@ -107,14 +110,12 @@ done
 [[ $(curl -sS -o /dev/null -w '%{http_code}' "$url/eureka/archive/1898-sheet-6.jpg") == 404 ]] || fail "unknown survey sheet should return 404"
 
 [[ $home == *'href="/borders/"'* ]] || fail "the home page doesn't link to /borders/"
-[[ $(curl -fsS "$url/borders/") == "$(cat website/borders/index.html)" ]] || fail "/borders/ isn't served"
 check_redirect borders borders/
 php scripts/check-borders.php
 for file in website/borders/{borders.css,js/*.js,data/*.json}; do
     curl --compressed -fsS "$url/${file#website/}" | cmp -s - "$file" || fail "incorrect response for $file"
 done
 
-[[ $(curl -fsS "$url/dakota/") == "$(cat website/dakota/index.html)" ]] || fail "/dakota/ isn't served"
 check_redirect dakota dakota/
 php scripts/check-dakota.php
 for file in website/dakota/{dakota.css,js/*.js,data/*.{json,webp}}; do
@@ -122,13 +123,11 @@ for file in website/dakota/{dakota.css,js/*.js,data/*.{json,webp}}; do
 done
 
 [[ $home == *'href="/family-tree/"'* ]] || fail "the home page doesn't link to /family-tree/"
-[[ $(curl -fsS "$url/family-tree/") == "$(cat website/family-tree/index.html)" ]] || fail "/family-tree/ isn't served"
 check_redirect family-tree family-tree/
 for file in website/family-tree/{tree.css,js/*.js,data/*.json,img/*.webp}; do
     curl --compressed -fsS "$url/${file#website/}" | cmp -s - "$file" || fail "incorrect response for $file"
 done
 
-[[ $(curl -fsS "$url/globe/") == "$(cat website/globe/index.html)" ]] || fail "/globe/ isn't served"
 check_redirect globe globe/
 for file in website/globe/{globe.css,js/*.js,data/*,img/*.webp}; do
     curl --compressed -fsS "$url/${file#website/}" | cmp -s - "$file" || fail "incorrect response for $file"
@@ -148,12 +147,14 @@ for file in website/history/{history.css,search.js,links.js,links.css}; do
     curl -fsS "$url/${file#website/}" | cmp -s - "$file" || fail "incorrect response for $file"
 done
 
-# Each page must hold exactly its file's text, as HTML. The class that
-# marks the drop cap is left out.
+# Each page must hold exactly its file's text, as HTML. The class that marks
+# the drop cap is left out, and so is what lib/assets.php and index.php add to a picture.
 check_page() {
     local file=$1 path=$2 html
     html=$(render <"$file")
-    page=$(curl -fsS "$url$path" | sed 's/<p class="drop-cap">/<p>/') || fail "$path isn't served"
+    page=$(curl -fsS "$url$path" | sed -E 's/<p class="drop-cap">/<p>/
+        s~<a href="(/img/[^"]+)"><img ([^>]*)src="/img/screen/[^"]+"([^>]*)></a>~<img \2src="\1"\3>~
+        s~<img width="[0-9]+" height="[0-9]+" (loading="lazy" )?src=~<img src=~') || fail "$path isn't served"
     [[ -n $html && $page == *"<div id=\"content\">$html</div>"* ]] || fail "$path doesn't show $file as HTML"
     [[ $page == *'href="/"'* ]] || fail "$path doesn't link home"
 }
