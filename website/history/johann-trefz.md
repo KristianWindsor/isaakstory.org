@@ -1,5 +1,6 @@
 ---
 kind: person
+moved: a-shoemakers-household > barbara-and-the-children
 aliases: Johann Friedrich Trefz; Johann Trefs
 dates: 1833–1877
 facts:
