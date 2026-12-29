@@ -15,6 +15,14 @@ vec3 haze( vec3 c, vec3 world ) {
 }
 `;
 
+/** Texture lookups for use inside an if, where a surface skips what a pixel doesn't show. There the graphics card can't
+ *  tell how fast the coordinates change from pixel to pixel, so work out their slopes beforehand: across in xy, down in zw. */
+export const LOOK = /* glsl */`
+vec4 slopes( vec2 p ) { return vec4( dFdx( p ), dFdy( p ) ); }
+vec4 look( sampler2D t, vec2 p, vec4 d ) { return textureGrad( t, p, d.xy, d.zw ); }
+vec4 look( sampler2DArray t, float layer, vec2 p, vec4 d ) { return textureGrad( t, vec3( p, layer ), d.xy, d.zw ); }
+`;
+
 const MATTER = [ // roughness, metalness, relief, how well it holds snow
   [0.72, 0, 1, 0.2], [0.92, 0, 1.1, 0.4], [0.85, 0, 1, 0.3], [0.55, 0.12, 1, 0.1], [0.45, 0.35, 1, 0.6], [0.9, 0, 1, 0.2], [0.95, 0, 1.2, 0.4], [0.92, 0, 1, 0.3],
   [0.95, 0, 1.2, 1], [0.42, 0.45, 1, 0.9], [0.98, 0, 1, 1], [0.93, 0, 1, 0.75], [0.93, 0, 1, 0.3], [0.93, 0, 1.2, 0.8], [0.68, 0, 0, 0.35], [0.09, 0, 0, 0], [0.75, 0, 0, 0.1],
