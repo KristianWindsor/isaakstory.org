@@ -35,12 +35,19 @@ export function marketBuilding(t, b, rnd, kind) {
     if (kind === 'cornerBank') {
       // The long north wall has many upstairs windows and fewer below.
       for (const w of [front, list.find(w => w.n[1] < -.9)]) {
-        const n = w === front ? 3 : Math.round(w.len / 8); // the map of 1913 marks off the rear
+        // Four upper openings still face 7th. Keep the shop level independent
+        // of them and the rear section separate where the 1913 map divides it.
+        const upper = w === front ? 4 : Math.round(w.len / 6.3);
         w.block(m, 0, w.len, y + 11.5, y + 12.3, .45, L.paint, trim);
-        for (let i = 0; i < n; i++) {
-          const s = (i + .5) * w.len / n;
-          window(w, s, 14.4, 3.6, 6.1, 2);
-          if (i === n - 1) {
+        for (let i = 0; i < upper; i++) {
+          const s = (i + .5) * w.len / upper;
+          window(w, s, 14.4, 3.1, 6.1, 2);
+          w.block(m, s - 1.95, s + 1.95, y + 20.8, y + 21.7, .22, L.stone, trim);
+        }
+        const lower = w === front ? 3 : Math.round(w.len / 8);
+        for (let i = 0; i < lower; i++) {
+          const s = (i + .5) * w.len / lower;
+          if (i === lower - 1) {
             if (w === front) entrance(w, s);
           } else if (i % 2 || w === front) window(w, s, 2.8, 5.4, 6.9, 2);
         }

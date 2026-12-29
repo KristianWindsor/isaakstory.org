@@ -1,48 +1,41 @@
-// The covered porch on David Isaak's old lot, facing H Avenue. The roof is the measured one: its front slope comes down
-// low enough to shelter a porch. The porch below it is imagined, like the walls of the other houses.
-import { Wall, bounds, rgb, shade } from '../kit.js';
+// H Avenue, 2026. The porch occupies the east end of the front, under
+// a roof of its own. The woman, cats and furnishings belong to the scene.
+import { Wall, rgb, shade } from '../kit.js';
 import { SKIN as S } from './looks.js';
+import { heightAt, planes } from './roofs.js';
 import { VINYL, door, sash } from './openings.js';
-import { profile } from './roofs.js';
 
-const DECK = rgb(0xb9ab97), WHITE = VINYL, TERRA = rgb(0xb4674a), LEAF = rgb(0x4d7a3a), BLOOM = rgb(0xc8323a);
+const DECK = rgb(0x968677), WHITE = VINYL, TERRA = rgb(0xb4674a), LEAF = rgb(0x4d7a3a), BLOOM = rgb(0xc8323a);
 const rect = (x0, z0, x1, z1) => [[x0, z0], [x1, z0], [x1, z1], [x0, z1]];
 
-/** Keep a corner of the rooms under this roof behind the porch. */
-export const recess = (q, [x, z]) => [x, Math.min(z, q.back)];
-export const sheltered = (q, part) => { const [x0, , x1, z1] = bounds(part.poly); return x0 > q.x0 - .5 && x1 < q.x1 + 2 && z1 > q.back; };
-
-export function porch(builder, t) {
-  const m = builder.m, q = t.hand.porch, { look, b } = t, y = t.floor - .2, { x0, x1, back, front } = q, ground = (x, z) => builder.ground(x, z), g = Math.min(ground(x0, front), ground(x1, front), ground(x1, back)), beam = y + q.up, roofs = t.parts.filter((p) => sheltered(q, p.p));
-  b._porch = { ...q, y, step: (y + ground((q.steps[0] + q.steps[1]) / 2, front + 1)) / 2 };
-  const box = (list, y0, y1, c, layer = S.paint, o = {}) => m.prism(list, y0, y1, layer, c, { bottom: true, ...o });
-  // floor, its nosing and the step down to the sidewalk
-  box(rect(x0, back - .1, x1, front), g - .6, y - .1, shade(WHITE, .92)); box(rect(x0, back - .1, x1 + .12, front + .12), y - .12, y, DECK, S.deck);
-  box(rect(q.steps[0], front, q.steps[1], front + q.tread), g - .6, b._porch.step - .1, shade(WHITE, .92)); box(rect(q.steps[0] - .06, front, q.steps[1] + .06, front + q.tread + .1), b._porch.step - .12, b._porch.step, DECK, S.deck);
-  // posts, beams and ceiling
-  for (const x of q.posts) { box(rect(x - .2, front - .5, x + .2, front - .1), y, beam, WHITE); for (const [a, c] of [[y, y + .55], [beam - .35, beam]]) box(rect(x - .27, front - .57, x + .27, front - .03), a, c, WHITE); }
-  box(rect(x0, front - .52, x1, front), beam, beam + .5, WHITE); box(rect(x1 - .5, back, x1, front - .52), beam, beam + .5, WHITE);
-  m.face([[x0, beam + .46, back], [x1, beam + .46, back], [x1, beam + .46, front], [x0, beam + .46, front]], [[0, 0], [18, 0], [18, 7], [0, 7]], S.paint, rgb(0xdfe9ea), .72);
-  // siding between the beam and the roof
-  const fill = (w, roof, y0) => { const line = profile(w, roof).map(([s, h]) => [s, Math.max(y0 + .02, h - .08)]), pts = [[0, y0], [w.len, y0], ...line.reverse()]; m.face(pts.map(([s, h]) => w.at(s, h)), pts.map(([s, h]) => [s + w.len * .37, h - t.floor]), look.wall, look.color); };
-  for (const { p, roof } of roofs) {
-    const [a, , c] = bounds(p.poly), edge = Math.min(c, x1);
-    fill(new Wall([edge, front], [a, front]), roof, beam + .5); fill(new Wall([edge, back], [edge, front]), roof, beam + .5);
-  }
-  // the side of the next room, and the front door and a window under the roof
-  const side = new Wall([x0, back], [x0, front]), wall = new Wall([x1, back + .04], [x0, back + .04]), at = (x) => x - x0;
-  side.quad(m, 0, side.len, y, beam + .5, .03, look.wall, look.color, [.7, .7, .85, .85]); wall.quad(m, 0, wall.len, y, beam + .5, 0, look.wall, look.color, [.72, .72, .85, .85]); wall.quad(m, -.02, .36, y, beam + .5, .07, S.paint, look.trim);
-  door(m, wall, at(q.door), y + .1, { color: rgb(0x2f4257), trim: look.trim, high: 6.2, glass: 'half' });
-  sash(m, wall, at(q.window), y + 2.1, 4.6, 3.7, { trim: look.trim, style: 'picture', glass: 'curtains' });
-  wall.block(m, at(q.door) + 2.1, at(q.door) + 2.4, y + 4.9, y + 5.6, .3, S.paint, rgb(0x2b2c2e)); // lamp
+export function porch(h, windowStyle) {
+  const { m, t, ground } = h, { look, b } = t, q = t.hand.porch, { x0, x1, back, front, steps, posts } = q;
+  const y = t.floor - .2, beam = y + q.up, g = ground((steps[0] + steps[1]) / 2, front + 1);
+  b._porch = { ...q, y, step: (y + g) / 2 };
+  const box = (list, y0, y1, c, layer = S.paint) => m.prism(list, y0, y1, layer, c, { bottom: true });
+  box(rect(x0, back - .1, x1, front), g - .75, y - .1, look.base, S.concrete);
+  box(rect(x0, back, x1 + .12, front + .12), y - .12, y, DECK, S.deck);
+  box(rect(steps[0], front, steps[1], front + q.tread), g - .4, b._porch.step, DECK, S.concrete);
+  h.body(t.parts[4].p, { open: true, roof: S.asphalt, cover: t.roofTone, over: .55, trim: WHITE });
+  // An open entry beside the gable, then a low wall beneath the two dark bays.
+  for (const x of posts) box(rect(x - .21, front - .56, x + .21, front - .04), y, beam, look.color);
+  box(rect(x0, front - .58, x1, front), beam, beam + .5, WHITE);
+  // Fill the triangular space above the side beam up to the porch roof.
+  const roof = planes(t.parts[4].p, h.g), side = new Wall([x1, back], [x1, front]);
+  const high = z => heightAt(roof, x1, z) - .38;
+  m.face([side.at(0, beam), side.at(side.len, beam), side.at(side.len, high(back)), side.at(0, high(front))],
+    [[0, 0], [8, 0], [8, 1], [0, 1]], S.paint, WHITE);
+  box(rect(posts[1], front - .53, x1, front - .07), y, y + q.rail, look.color, S.wide);
+  box(rect(x1 - .53, back, x1 - .07, front - .3), y, y + q.rail, look.color, S.wide);
+  box(rect(posts[1], front - .62, x1, front), y + q.rail - .14, y + q.rail, look.trim);
+  box(rect(x1 - .62, back, x1, front - .6), y + q.rail - .14, y + q.rail, look.trim);
+  const center = (posts[1] + posts[2]) / 2;
+  box(rect(center - .075, front - .38, center + .075, front - .22), y + q.rail, beam, DECK);
+  const wall = new Wall([x1, back], [x0, back]), at = (x) => x - x0;
+  door(m, wall, at(q.door), y + .05, { color: rgb(0x575442), trim: look.trim, high: 6.45, glass: 'half' });
+  sash(m, wall, at(q.window), y + 2, 3.5, 3.7, windowStyle);
+  wall.block(m, at(q.door) + 2.1, at(q.door) + 2.4, y + 4.9, y + 5.6, .3, S.paint, rgb(0x2b2c2e));
   box(rect(q.door - 1.3, back + .35, q.door + 1.3, back + 1.9), y, y + .05, rgb(0x6d5a44));
-  // railing: along the front beside the steps, and down the east side
-  const run = (a, c) => {
-    const l = Math.hypot(c[0] - a[0], c[1] - a[1]), n = Math.round(l / .46), P = (k, h) => [a[0] + (c[0] - a[0]) * k / n, y + h, a[1] + (c[1] - a[1]) * k / n];
-    m.beam(P(0, q.rail - .05), P(n, q.rail - .05), .46, S.paint, WHITE, .1); m.beam(P(0, q.rail - .17), P(n, q.rail - .17), .14, S.paint, WHITE, .16); m.beam(P(0, .32), P(n, .32), .14, S.paint, WHITE, .16);
-    for (let k = 1; k < n; k++) m.beam(P(k, .36), P(k, q.rail - .2), .1, S.paint, WHITE);
-  };
-  run([q.posts[1] + .2, front - .3], [q.posts[2] - .2, front - .3]); run([x1 - .3, back + .05], [x1 - .3, front - .5]);
   // food and water, geraniums, and a small table with a glass of iced tea
   q.bowls.forEach(([x, z], i) => { m.cylinder(x, z, y, y + .16, .3, .25, 14, S.paint, i ? rgb(0x6f8fae) : rgb(0xb9bec1), { cap: false }); m.cylinder(x, z, y, y + .1, .24, .24, 14, S.paint, i ? rgb(0x7f5a3c) : rgb(0xa9c3cf)); });
   for (const [x, z, k] of q.pots) {

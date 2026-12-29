@@ -307,7 +307,7 @@ export function nameplates(rules) {
     }
     return {
         arrange,
-        up:p=>!!plates.get(p)?.up,
+        up:p=>!fresh && !!plates.get(p)?.up,
         // Start over at the end of a flight, so a view that a reader returns
         // to with a button always has its names in the same places.
         refresh() {fresh=true;}
