@@ -18,6 +18,7 @@ IsaakStory.org researches the German Lutheran Isaak family’s migration from Pr
 - Before writing for the encyclopedia, read [how to choose and write an article](docs/history.md). Merging `website/history/<slug>.md` publishes it, so add only finished, reviewed articles. Cite original sources first, with our copies second.
 - Drafts and outlines sit beside the chapters under git-ignored names, like `chapter10-outline-v2.md` or `chapter10-the-contract--v2--notes.md`. Don't add a trailing `_` to new files' names.
 - Keep each shared `SKILL.md` identical in `.claude/skills/` (Claude Code) and `.agents/skills/` (Codex). Both sets point to the same [research](research/PROCEDURE.md) and [novel](docs/novel.md) instructions.
+- **A new page** isn’t finished until visitors can find it. In the same PR, link it from the homepage and make sure it’s in `/sitemap.xml`, following [Add a page](docs/addresses.md#add-a-page). If the assignment says to leave the homepage alone, tell the user in your final reply that nothing links to the page yet. Chapters and articles are listed on their own index pages instead.
 - To run the site locally: `php -S localhost:8000 -t website website/index.php`.
 - To check it: `scripts/check.sh`. Every pull request runs the same command as `PR check`.
 

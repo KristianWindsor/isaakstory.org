@@ -301,6 +301,15 @@ if ($contentFile !== null) {
             </div>
         </section>
         <section class="entry">
+            <img src="/home/dakota.webp" width="960" height="720" loading="lazy"
+                 alt="Gottlieb and August Isaak’s neighborhood, half on a map of 1880 with a name on each farm and half in an aerial photograph of today.">
+            <div>
+                <h2><a href="/dakota/">Who Lived Here in 1880?</a></h2>
+                <p>Find the Isaaks’ farms on the Dakota prairie and the neighbors who had
+                    crossed the ocean with them. Then see the same land today.</p>
+            </div>
+        </section>
+        <section class="entry">
             <img src="/home/family-tree.webp" width="960" height="720" loading="lazy"
                  alt="A tree in tall green grass beneath a sunlit storm cloud. A gold line climbs through Karl, Gottlieb, David and Albert to Allegra McBirney.">
             <div>
