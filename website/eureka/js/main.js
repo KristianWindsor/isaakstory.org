@@ -540,8 +540,8 @@ async function start() {
     renderer.shadowMap.type = THREE.PCFShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     [walls, soil] = await Promise.all([
-      skins('/eureka/textures/walls', 4, 4, small ? 256 : 512, small ? 4 : 8, 2.2),
-      skins('/eureka/textures/ground', 4, 2, small ? 256 : 512, small ? 4 : 8, 1.25),
+      skins('/eureka/textures/walls' + (small ? '-small' : ''), 4, 4, small ? 256 : 512, small ? 4 : 8, 2.2),
+      skins('/eureka/textures/ground' + (small ? '-small' : ''), 4, 2, small ? 256 : 512, small ? 4 : 8, 1.25),
     ]);
     air.uNoise.value = noiseTexture();
     ground = new Ground(terrain, soil, townData.lake);

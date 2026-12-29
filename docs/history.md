@@ -62,7 +62,7 @@ David Isaak (1860–1917) ran a hardware store in [Eureka](eureka-south-dakota.m
   - If our copy is the only one online, link the title to it.
   - A dossier is our own reasoning, not a source. Link it last, as `Research notes`, and only where the answer comes from weighing several records.
 - **Pictures.** When the text discusses a photograph, show that photograph beside the passage. A different portrait of the same person won't do. Describe what is visible in the alt text. Put the caption in italics just below the picture, with its credit and a link to the original when available.
-  - Put new files in `website/img/`. For a picture already served by the [Eureka archive](../website/lib/eureka-archive.php), use its relative path, such as `../../research/sources/dakota/img/eureka-views/p30-wireless-room.jpg`. This lets GitHub and the site display the same file.
+  - Put new files in `website/img/`. If one is over 250 KB, run `scripts/shrink-photos.sh` to [make a copy for the screen](loading.md#photographs), and keep linking to the original. For a picture already served by the [Eureka archive](../website/lib/eureka-archive.php), use its relative path, such as `../../research/sources/dakota/img/eureka-views/p30-wireless-room.jpg`. This lets GitHub and the site display the same file.
   - Follow the [image selection rules](../research/AGENTS.md#image-selection). Honor decisions the user has already made. Raise genuine doubts about publication rights with the user. If the photograph can't be reproduced, link directly to it or its exact page in the passage, or cut the passing mention. Keep the source citation in the dossier.
 
 HTML isn't supported. An HTML comment keeps the whole article off the site.
@@ -99,6 +99,8 @@ facts:
 To find a building's number, open it in the town and copy it from the address.
 
 ## Links from the rest of the site
+
+The [1880 Dakota map](dakota.md#link-a-biography) supplies its own links. A biography listed with a household gets a button such as “Simon Schulz in Dakota, 1880” beside the family tree button. Several biographies can open the same household.
 
 The family tree, the 3D town and the border map find articles by themselves. When a visitor opens a person, place or building, [links.js](../website/history/links.js) looks for a published article with that ID. The panel offers “Read biography” or “Read history” only when it finds one. A link from a house to a resident's biography names the resident. The map also offers the link when a visitor taps a place.
 
