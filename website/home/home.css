@@ -57,21 +57,6 @@
     margin-top: .5rem;
 }
 
-.titles {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    align-content: space-evenly;
-    aspect-ratio: 4 / 3;
-    padding: .8rem 1.8rem;
-    background: #f1ebe0;
-}
-
-.titles li {
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-}
-
 .home footer { font-size: .85rem; }
 
 @media (max-width: 700px) {
