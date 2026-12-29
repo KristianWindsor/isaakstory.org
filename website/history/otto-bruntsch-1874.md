@@ -32,7 +32,7 @@ In August 1933 Magdalena gave him Gottlieb’s [handwritten account](gottlieb-is
 
 In 1934 Bruntsch went to the German Lutheran parish in Mercer, North Dakota. The parish included Hope in town, Zion to the south and Emmanuel eighteen miles to the northeast.[^mercer]
 
-Bruntsch served for years as district secretary and wrote for the *Kirchenbote*. He was writing a history of the Lutheran Church in the Dakotas when he died on September 2, 1936. He was buried in Bismarck. Antonia and five of their ten children survived him. Antonia died on September 20, 1958.[^andreas][^dates]
+Bruntsch served for years as district secretary and wrote for the *Kirchenbote*. He was writing a history of the Lutheran Church in the Dakotas when he died on September 2, 1936. Antonia and five of their ten children survived him.[^andreas][^dates] His gravestone stands in [Zion Lutheran Cemetery](zion-lutheran-cemetery-eureka.md) in Eureka, near those of Antonia’s family.[^stone] Antonia died on September 20, 1958.[^dates]
 
 ## References
 
@@ -41,6 +41,7 @@ Bruntsch served for years as district secretary and wrote for the *Kirchenbote*.
 [^mercer]: Mercer Historical Society, [*Mercer Memories*, 1905–2005](https://www.odessa3.org/collections/towns/link/mercer05.txt), “German Lutheran Church in Mercer,” transcribed by Roger W. Ehrich, January 27, 2008. · [Research notes](../../research/dossiers/topics/isaak-bible-and-autobiography.md#where-bruntsch-went-after-new-leipzig)
 [^ledger]: [Obituary of Gottlieb Isaak](../../research/sources/dakota/gottlieb-isaak-1834-1921-obituary.md), *Tripp Ledger*, January 27, 1921.
 [^dates]: Germans from Russia Heritage Society, [obituary index](https://www.grhs.org/Documents/Uploads/obit_b_1_may_2024.pdf#page=1252), Bruntsch, Otto and Antonia (Isaak).
+[^stone]: Gravestone of Franz O. Bruntsch, Zion Lutheran Cemetery, Eureka, photographed in August 2026. · [Research notes](../../research/dossiers/places/zion-lutheran-cemetery-eureka.md#reading-the-directory)
 [^note]: Otto Bruntsch, [postscript to Gottlieb Isaak’s autobiography](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), and Otto Wenzel’s translator’s note. · [Archived copy](../../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md#eureka-sd-march-17-1914)
 [^church]: Dale Lee Wahl, Eureka Lutheran indexes, [marriages](https://odessa3.org/collections/churches/link/eurekam.txt), no. 122, and [births and baptisms](https://odessa3.org/collections/churches/link/eurekab.txt), no. 798.
 [^peter]: Frieda Martel, ed., [*Salem-Emmanuel Lutheran Church, 50th Anniversary*](https://genealogytrails.com/sdak/mcpherson/emmanlutheran.html), Long Lake, South Dakota, 1966, “St. Peter Congregation”.
