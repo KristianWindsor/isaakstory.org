@@ -54,7 +54,7 @@ git grep -il -e sofiental -e sophiental -e софиенталь -- research/sour
 ```
 
 - Read around matches. In the April 1878 [*Mosel* manifest](sources/dakota/mosel-1878-04-13-passenger-manifest.md), a surname search finds two of the eleven Isaaks because of ditto marks. The [searchable table](sources/dakota/mosel-1878-04-13-passenger-manifest-formatted.md) finds all eleven. Check readings against the transcription.
-- Work through any supplied files or inventory systematically. In the original checkout, [search local files](../AGENTS.md#reading-local-files) read-only, including ignored and untracked sources. For example, `rg --hidden --no-ignore -il -t md 'sofiental|sophiental' research/sources` includes ignored Markdown sources. Treat uncommitted material as private leads. Mention it only in the conversation.
+- Work through any supplied files or inventory systematically. Check [local research material](../AGENTS.md#local-research-material) as needed. Treat uncommitted material as private leads. Mention it only in the conversation.
 
 ### Follow the wider story
 

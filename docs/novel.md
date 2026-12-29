@@ -41,7 +41,7 @@ For a narrow edit or critique, start with the passage and just enough surroundin
 
 For preparation and writing, the chapter skills point only to the matching `website/novel/chapterNN-outline*` and [private chapter notes](../research/PROCEDURE.md#8-chapter-work) at `research/chapterNN-<topic>-research-dossier.md`. When asked to revise or insert an existing draft, use the version identified by the request and its matching decisions file. Read these in the task worktree or, if absent, read-only in the original checkout. Treat any historical claims as leads.
 
-For an unspecified outline, prefer the latest matching numbered version and say which one you used. Include older `.md_` names in version checks. Ask which existing draft to use only if the request and context leave a material ambiguity. You may [read local drafts and archives](../AGENTS.md#reading-local-files) without asking. Leave the originals intact.
+For an unspecified outline, prefer the latest matching numbered version and say which one you used. Include older `.md_` names in version checks. Ask which existing draft to use only if the request and context leave a material ambiguity.
 
 ## Outline a chapter
 
@@ -76,7 +76,7 @@ Save under `website/novel/` in the task worktree. Check filenames in both checko
 - `chapterNN-title-slug--vV--MODEL-first-version.md` or `chapterNN-title-slug--vV--MODEL-revision.md`
 - `chapterNN-title-slug--vV--MODEL-decisions.md`
 
-Confirm each name with `git check-ignore -v` before writing. Preserve prior files. Immediately list each new file in an untracked `KEEP.md` at the worktree root. Follow the [root instructions](../AGENTS.md#reading-local-files) for full paths and non-overwriting copy commands in the reply.
+Confirm each name with `git check-ignore -v` before writing. Preserve prior files. Immediately list each new file in an untracked `KEEP.md` at the worktree root. Follow the [instructions for keeping ignored files](../AGENTS.md#keeping-ignored-files) for full paths and non-overwriting copy commands in the reply.
 
 Keep these private files out of commits and PRs. Git ignores these names, but the local PHP server lists `chapter*.md` from disk and can serve files directly. Run site checks before creating private copies or in a clean copy of the tracked site. Review private outputs directly against the request and any earlier version.
 

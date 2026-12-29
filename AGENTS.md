@@ -105,16 +105,13 @@ nohup php -S localhost:<port> -t website website/index.php >/dev/null 2>&1 &
 - Never invent test results, provenance or review findings.
 - The repository is public, and so is everything you push or post: every commit, PR description, comment, research report, screenshot and attachment. Before each push or post, check all of it (for commits, `git log -p origin/main..HEAD`) for unrelated changes, credentials, private details (especially about living people), local file paths and anything that may not be published. Keep sensitive findings, local paths and any mention of the user's uncommitted or git-ignored files in the private conversation.
 
-## Reading local files
+## Local research material
 
-You may search and read **any local file in this repository** without asking, including in the user's original checkout. This includes hidden files, ignored files, untracked files and uncommitted changes, whether staged or unstaged. You don't need the user to name the file first.
+The original checkout (typically `~/dev/isaakstory.org/`) contains downloaded PDFs, JP2 scans, photographs and other research material that may be missing from a fresh worktree. Feel free to search and read any local files as needed, regardless of Git status.
 
-- Look in the original checkout for material missing from a new worktree. To include ignored and hidden files in a search, use `rg --hidden --no-ignore` with a relevant directory or file.
-- Treat drafts, scratch copies and uncommitted material as leads. Check which version is current before relying on it.
-- Keep the original checkout read-only. Permission to read doesn't authorize editing, staging or publishing the user's local work. Keep private material out of commits and public discussions.
-- If asked to change an ignored file, edit a copy in your task's worktree. Use `git check-ignore -v <path>` to check what Git will omit.
+## Keeping ignored files
 
-Ignored files never reach a PR, and removing a worktree deletes them without warning. As soon as you create one worth keeping, list it in an untracked `KEEP.md` in the worktree, so that Git refuses to remove the worktree and Claude Code asks first. End your reply with the files' full paths and a command that copies them to the original checkout, under a new name where one is already taken.
+If asked to change an ignored file, edit a copy in your worktree. Ignored files never reach a PR, and removing a worktree deletes them without warning. As soon as you create one worth keeping, list it in an untracked `KEEP.md` in the worktree, so that Git refuses to remove the worktree and Claude Code asks first. End your reply with the files' full paths and a command that copies them to the original checkout, under a new name where one is already taken.
 
 ## Deleting, renaming, overwriting
 
