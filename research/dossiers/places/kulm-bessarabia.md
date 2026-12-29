@@ -208,7 +208,7 @@ Our tables copy the lists of Black Sea German Research (BSGR). On 29 December 20
 
 - **BSGR is usually the better reading.** Entries were numbered roughly in order of date. For the Kulm and Dennewitz lists, that settles 21 of the disputed dates, and BSGR is right in 18.
 - **It still makes mistakes.** The [register page of 1853](../../sources/bessarabia/kulm-death-register-1853-p287-entries-11-21-de.md) that records Karl Isaak’s death agrees with BSGR in ten of its eleven entries. In the other, BSGR has Wilhelmina Kroll dying at two months. The page appears to say nine, which fits her birth on 14 October 1852. [Justina Isaak’s](../people/johann-michael-isaak-1794.md#karl-18191874-and-wilhelmina-roloff) age shows that BSGR’s date for her death is a month early.
-- **The family tree.** It has 91 dates of birth or death with a row in our tables. The older indexes give the same date for 86 and don’t cover the other five.
+- **The family tree.** It has 91 dates of birth or death with a row in our tables. The older indexes give the same date for 85 and don’t cover five. They differ on one, [Rosina Schulz’s](../people/louise-schulz-isaak-1838.md#brothers-and-sisters) death on 24 December 1854. Drefs has 1855, but the numbering of the page supports 1854.
 
 Look at the register image before resting an argument on one date or one maiden name.
 
