@@ -13,7 +13,7 @@ fail() { echo "FAIL: $1"; php_errors; exit 1; }
 for file in $(git ls-files '*.php'); do php -l "$file"; done
 
 # The Dockerfile's command, on a free local port. Its workers would outlive it.
-PHP_CLI_SERVER_WORKERS=4 php -S 127.0.0.1:0 -t website website/index.php >"$log" 2>&1 &
+PHP_CLI_SERVER_WORKERS=4 php -d display_errors=0 -d log_errors=1 -S 127.0.0.1:0 -t website website/index.php >"$log" 2>&1 &
 disown # so that Bash doesn't report the kill below
 trap 'rm "$log"; pkill -P $!; kill $! 2>/dev/null' EXIT
 trap 'exit 131' QUIT # the one signal that skips the EXIT trap
