@@ -13,7 +13,7 @@ August Isaak Sr. (1833–1927) was a Black Sea German farmer and Lutheran teache
 
 ## Early life in Bessarabia
 
-August was born in Tarutino on February 14, 1833, by the Julian calendar then in use in the Russian Empire. He was baptized the next day. His birthday fell on February 26 by the Gregorian calendar. By 1835 his parents, Johann Isaak and Louisa Mueller, had moved to Dennewitz.[^birth][^calendar] In the autumn of 1852, when August was nineteen, three of his brothers died there within five weeks. Karl Ludwig, the eldest, was a week short of 27. He left a widow, who gave birth to a son that winter. Friedrich was eight and Daniel eleven.[^brothers]
+August was born in Tarutino on February 14, 1833, by the Julian calendar then in use in the Russian Empire. He was baptized the next day. His birthday fell on February 26 by the Gregorian calendar. By 1835 his parents, Johann Isaak and Louisa Mueller, had moved to Dennewitz.[^birth][^calendar] In the autumn of 1852, when August was nineteen, three of his brothers died there between September 4 and October 10. Karl Ludwig, the eldest, was a week short of 27. He left a widow, who gave birth to a son that winter. Friedrich was eight and Daniel eleven.[^brothers]
 
 Family tradition identifies August and [Gottlieb Isaak](gottlieb-isaak-1834.md) of [Kulm](kulm-bessarabia.md) as first cousins. August’s grandson [Richard A. Isaak](richard-isaak-1894.md) drew their fathers, Johann and [Karl](karl-isaak-1796.md), as brothers on his family tree. Whether the two men were brothers remains uncertain.[^kin]
 
