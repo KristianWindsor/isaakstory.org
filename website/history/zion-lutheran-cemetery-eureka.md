@@ -34,7 +34,7 @@ David died in December 1917.[^david] Gottlieb spent his last years in Tripp, and
 
 In Lot 4 a single flat stone bears the names of David’s brother [Solomon](solomon-isaak-1865.md) and his wife Maria, spelled Marie on the stone. Their sons Theodore and Dr. Richard Henry Isaak are in the same lot. The doctor’s name appears twice, once on a flat stone of his own and once on an upright he shares with his son Richard S. Isaak.[^directory][^solomon]
 
-David’s sister Regina shares a stone with her husband, the blacksmith Johannes Klein. Flat markers beside it name their eldest son, Jacob, and his wife, Carolina. A few yards from David’s marker stands the stone of [Otto Bruntsch](otto-bruntsch-1874.md), a Lutheran pastor and the husband of his sister Antonia.[^inlaws]
+David’s sister Regina shares a stone with her husband, the blacksmith Johannes Klein. Flat markers beside it name their eldest son, Jacob, and his wife, Carolina. A few yards from David’s marker stands the stone of [Otto Bruntsch](otto-bruntsch-1874.md), a Lutheran pastor and the husband of David’s sister Antonia.[^inlaws]
 
 The family’s neighbors are nearby. Hepperle, a rival hardware merchant and mayor, was buried there in 1924, and Harr in 1936.[^hepperle][^harr]
 
