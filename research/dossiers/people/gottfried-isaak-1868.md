@@ -83,7 +83,7 @@ Caroline had borne ten by 1910, of whom seven lived.[^c1910] Edna came later, wh
 | Child | Born | Later |
 |---|---|---|
 | Gottfried | December 1889 | Alive in June 1900. Dead by May 1910 |
-| Nathaniel N. | February 1892 | Inducted at Terry, Montana, 22 July 1918. Military police, nine months in France, discharged 26 July 1919. Baker in Aberdeen |
+| Nathaniel N. | February 1892 | Homesteaded 320 acres in Prairie County, Montana, patented 8 May 1917.[^nathaniel] Inducted at Terry, the county seat, 22 July 1918. Military police, nine months in France, discharged 26 July 1919. Baker in Aberdeen |
 | Emma | August 1896 | Married Reinhold Roloff, 16 March 1916. Portland, Oregon |
 | Lydia | October 1898 | Mrs. D. B. Brenneis. Aberdeen, then Rapid City |
 | [John T.](john-t-isaak-1900.md) | 26 December 1900[^john] | Painter. Baker, Montana, then Stockton, California[^w40][^out] |
@@ -134,6 +134,7 @@ The sketch gives six years in Ashley, a few at Greenway, South Dakota, and then 
 [^john]: [North Dakota birth index](https://statemuseum.nd.gov/births/details?UNIQUE%20ID=dd7e590f02ad11f29bbb00224843a3b6), John T. Isaak, McIntosh County, mother LESCHNER.
 
 [^birth]: [Kulm births](../../sources/bessarabia/kulm-parish-records-1824-1885.md#births), Isaak, Gottfried, 828-14/155 no. 48, and Drefs, [births 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt), 1884092/1 p. 337 no. 48.
+[^nathaniel]: General Land Office, Miles City, [serial 017537, patent 583499](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D5349367854825410721), T16N R45E §30 E½, Montana Meridian, to Nathaniel N. Isaak. The name, the middle initial and the county all fit the soldier inducted at Terry. [Patent register](../../sources/dakota/federal-land-patents-isaak-schulz-1880-1913.md).
 [^kulm57]: [*1892 to 1957 Kulm, N. Dak.*](https://www.odessa3.org/collections/towns/link/kulm57.txt), transcribed by Allen E. Konrad, sketch 120.
 [^kulm67]: [Kulm Diamond Jubilee supplement, 1892–1967](https://www.odessa3.org/collections/towns/link/kulm67.txt), transcribed by Allen E. Konrad, marriages of 1916, deaths of 1940 and 1956, and sketch 123, Ernest Isaak.
 [^c1900]: 1900 census, McIntosh County, ED 218, [sheet 11A, lines 48–50](https://archive.org/details/12thcensusofpopu1229unit/page/n422/mode/1up). · [Transcription](../../sources/dakota/christian-isaak-family-census-1900-1910.md#gottfried-isaak-dwelling-154)
