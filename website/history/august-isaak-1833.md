@@ -23,7 +23,7 @@ On October 13, 1855, August married Christine Ziegler in the Lutheran parish of 
 
 The first eight children were born in Dennewitz between 1856 and 1868. The couple lost an infant son, August, in January 1862. Their daughter Dorothea died in March 1866 at seventeen months. They named two daughters Christina, one in 1862 and one in 1866. The younger one grew up to marry Henry Bertsch.[^early][^later][^loss][^chart]
 
-In 1868 the family moved to Michaelsfeld in the Caucasus. Richard wrote that his grandfather helped survey new villages there. The settlement was probably the Lutheran colony founded that year on the Dzhiga River north of Anapa, in the Kuban region. Its first settlers came from Bessarabia and Taurida. In 1870 the Isaaks had another son there, [August Jr.](august-isaak-1870.md).[^chart][^kuban]
+In 1868 the family moved to Michaelsfeld in the Caucasus. Richard wrote that his grandfather helped survey new villages there. The settlement was probably the Lutheran colony founded that year on the Dzhiga River north of Anapa, in the Kuban region. Its first settlers came from Bessarabia and Taurida. In 1870 another son, [August Jr.](august-isaak-1870.md), was born there.[^chart][^kuban]
 
 The Isaaks came to Dakota Territory by way of [Yankton](yankton-dakota-territory.md). August Jr. remembered the crossing in 1878. His father’s obituary dates it to 1879 and places the family in Hutchinson County on May 3 of that year.[^son][^kuban][^death]
 
