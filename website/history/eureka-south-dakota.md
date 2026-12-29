@@ -30,7 +30,7 @@ At first there was no other railroad nearby. Farmers from the farthest places sp
 
 ![Dozens of wagons loaded with sacks, some pulled by oxen, spread across a wide street between wooden warehouses](../img/photos/1892-eureka-wheat-market.jpg)
 
-*The [wheat market in 1892](eureka-wheat-market.md), probably seen from John Ell’s elevator. Eureka Pioneer Museum, no. 768.[^view]*
+*Wagons at the [wheat market in 1892](eureka-wheat-market.md). The granary on posts stood behind the shops on Market Street. Eureka Pioneer Museum, no. 768.[^view]*
 
 The money didn’t all go home with the farmers. Eureka had sixteen saloons and eight livery stables, and sold about fifty threshing machines a year. When the hotels were full, stores spread hay on their floors. Clerks sat up all night to guard the goods, while “the floor space, the counters, were covered with snoring, bearded farmers.” In the morning the hay was swept into the street.[^wheat]
 

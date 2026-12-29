@@ -34,7 +34,7 @@ Solomon began farming on his own in 1888. On December 23, 1889, he married Maria
 
 In Eureka Solomon worked four years as a clerk. In 1894 he invested in [Mewing & Isaak Hardware](mewing-isaak-hardware.md), the store his older brother [David](david-isaak-1860.md) ran with Charles Mewing. Customers bought on credit and some moved away owing the store money. When Solomon withdrew from the partnership, he got back only a fraction of his investment, part of it in notes still to be collected.[^profile][^store][^memoir]
 
-Solomon spent two years buying and shipping livestock. During those years he also began buying grain. By 1900 he was dealing in flour and feed.[^profile][^census] In June 1902 he and his partner Sprecher combined their business with William Robb’s. By September [John Keim](john-keim-1863.md) and his brother [Jacob](jacob-keim-1859.md) had bought Robb’s half of the firm.[^post]
+Solomon spent two years buying and shipping livestock. In 1897 he and [John Keim](john-keim-1863.md) began buying grain in a warehouse in Eureka.[^profile][^firm] By 1900 Solomon was dealing in flour and feed.[^census] In June 1902 he and his partner Sprecher combined their business with William Robb’s. By September John and his brother [Jacob Keim](jacob-keim-1859.md) had bought Robb’s half of the firm.[^post]
 
 By 1904 the partners owned three elevators along the tracks in Eureka.[^polk][^maps] They also sold farmers the machinery to plant and harvest their crops. That summer several farmers around Eureka paid $3,000 to $3,200 apiece for threshing outfits. Isaak & Keim made most of the sales.[^threshers]
 
@@ -60,7 +60,7 @@ Arthritis confined Solomon to bed in 1934. Maria cared for him and friends stopp
 
 ![Solomon sits propped up in bed, looking up at Maria as she stands beside him.](../img/photos/1937-solomon-and-maria-isaak.jpg)
 
-*Maria at Solomon’s bedside in Eureka, 1937. In its story on Eureka’s wheat trade, _Life_ paired this portrait of the 72-year-old grain merchant with [a view of the family elevator](https://books.google.com/books?id=o0UEAAAAMBAJ&pg=PA21). Photograph by William Vandivert.[^life]*
+*Maria at Solomon’s bedside in Eureka. Photograph by William Vandivert, [Life, August 2, 1937, p. 21](https://books.google.com/books?id=o0UEAAAAMBAJ&pg=PA21).[^life]*
 
 In 1940 the Isaaks had three lodgers, two women who worked at the telephone exchange and a schoolteacher.[^home]
 

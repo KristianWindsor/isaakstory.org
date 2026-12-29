@@ -22,13 +22,13 @@ The partners advertised plows, harrows and seed drills in German to farmers with
 
 ## Three elevators in Eureka
 
-By 1904 the partners owned three [grain elevators](eureka-elevator-row.md) in Eureka. The one just south of the passenger depot had belonged to Robb. It held 12,000 bushels, with a seven-horsepower gasoline engine in the office and a coal shed at the south end.[^north][^polk]
+By 1904 the partners owned three [grain elevators](eureka-elevator-row.md) in Eureka with room for 42,000 bushels. The one just south of the passenger depot had belonged to Robb. It held 12,000 bushels, with a seven-horsepower gasoline engine in the office and a coal shed at the south end.[^north][^south][^polk]
 
 The other two stood south of Main Street, with Daniel Mettler’s and John Pietz’s elevators in between. Each held 15,000 bushels. The one nearest Main stood idle in February 1904.[^south]
 
-In 1905 the partners bought the Crown elevator at Hosmer, where William Keim was to buy grain. Its reported capacity was 25,000 bushels. The following year they enlarged an elevator office in Eureka to make room for a feed grinder and installed scales that could tip a wagon to unload it.[^hosmer][^scales]
+In 1905 the partners bought the Crown elevator at Hosmer, where William Keim was to buy grain. Its reported capacity was 25,000 bushels.[^hosmer]
 
-The three Eureka elevators together could hold 42,000 bushels. The partners advertised 80,000 bushels of storage in 1906–07. The capacities reported for the three Eureka houses and the Hosmer elevator add up to 67,000.[^north][^south][^hosmer][^polk]
+In September 1906 the partners were enlarging an elevator office in Eureka to make room for a feed grinder. They also installed scales that could tip a wagon to unload it.[^scales] In 1906–07 the firm advertised a total storage capacity of 80,000 bushels.[^polk]
 
 ## Solomon’s elevator
 
@@ -40,11 +40,11 @@ Solomon bought out John Keim’s interest in the grain business. In 1910 he tore
 
 The scales stood outside the office. Wagons drove between the office and the bins, which held 20,000 bushels. The building had a gasoline engine and a grain cleaner but no lights. The cupola rose 66 feet above the ground. Solomon had been selling coal since 1902 and kept it in sheds at either end of the elevator.[^plans][^coal]
 
-By 1921 electricity drove the machinery and the cupola stood six feet lower. The storage capacity stayed the same. A later insurance plan dates the building to 1916, possibly the year of a second rebuilding.[^plans][^later]
+By 1921 electricity drove the machinery and the cupola stood six feet lower. The bins still held 20,000 bushels.[^plans][^later]
 
 ## Walter, Edwin and Theodore Isaak
 
-Solomon rented the business to Fred Strobel in 1919. His son Walter joined him as a partner in 1920 and took over the coal trade. Solomon retired over the next few years.[^grain][^coal]
+Solomon rented the business to Fred Strobel in 1919. In 1920 he took his son Walter into partnership. Walter took over the coal trade and ran the whole business after Solomon retired a few years later.[^grain][^coal]
 
 In 1926 Walter bought the elevator of M. Prezler & Co. at Hillsview. Four years later Walter managed an elevator in Eureka and his brother Edwin bought grain in Hillsview.[^hills][^sons] August Bender took over the coal business in 1931 and kept his office at the Isaak elevator.[^coal]
 

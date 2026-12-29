@@ -7,9 +7,9 @@ eureka: 1898/depot; 1898/fire
 
 Grain elevators lined both sides of the Chicago, Milwaukee & St. Paul Railway in [Eureka, South Dakota](eureka-south-dakota.md). For fifteen years, from 1887 to 1902, the tracks ended here. Trains brought settlers, farm machinery and coal to Eureka and carried wheat and flaxseed out.[^milwaukee][^out][^fuel]
 
-![Switches and freight cars between a long row of wooden grain buildings and an elevator across the tracks](../img/photos/eureka-elevator-row.jpg)
+![Switches and freight cars between a long row of wooden grain buildings and an elevator across the tracks](../../research/sources/dakota/img/eureka-south-dakota-northwestern-miller-1900/p425-grain-warehouses.jpg)
 
-*[The view along the tracks](/eureka/#1898/photo/rail), probably toward Main Street in the 1890s. [The Northwestern Miller, February 28, 1900](https://books.google.com/books?id=B6HAkaPWybAC&pg=PA425).[^yard]*
+*[The view along the tracks toward Main Street](/eureka/#1898/photo/rail). The freight cars stand on the sidings beside the grain houses. Published in [The Northwestern Miller, February 28, 1900](https://books.google.com/books?id=B6HAkaPWybAC&pg=PA425).[^yard]*
 
 ## The end of the line
 
@@ -31,7 +31,7 @@ The [wheat market](eureka-wheat-market.md) gave farmers a second source of incom
 
 At eleven on the night of July 20, 1896, a fire destroyed John Ell & Co.’s elevator and a neighboring warehouse. The fire consumed 600 bushels of flaxseed and 500 of wheat. Insurance covered the $7,000 loss on the elevator and its contents. On July 5, 1898, [three grain warehouses on Market Street](/eureka/#1898/fire) burned.[^ellfire][^map]
 
-In November 1905 [John Pietz’s](eureka-roller-mills.md) elevator collapsed. The rush of wheat overturned a freight car full of bran on the switch. The *American Elevator and Grain Trade* put the spill at 12,000 bushels, more than twice the building’s capacity the year before. Only about 250 bushels suffered damage.[^fall][^map]
+In November 1905 [John Pietz’s](eureka-roller-mills.md) elevator collapsed. The rush of wheat overturned a freight car full of bran on the switch. The reported spill of 12,000 bushels was more than twice the elevator’s capacity the year before. Only about 250 bushels suffered damage.[^fall][^map]
 
 The Exchange Grain Company’s elevator north of the depot was known locally as the Guhin elevator. During a thunderstorm on August 1, 1906, a flash of lightning struck a pole at a lumber shed. Around half past twelve Willie Guhin smelled smoke. Inside the elevator the air looked blue and smelled of sulfur. A second search took seven men to the top. They too could find no fire.[^burn]
 
@@ -41,7 +41,7 @@ At about half past two smoke came out of the west side of the cupola. The fireme
 
 The Soo Line built west to Pollock in 1901. In 1902 the Milwaukee extended its line north from Eureka toward Linton, North Dakota. Even before the new line was finished, merchants were following it. By August the Minneapolis firm of McCaul, Webster & Co. had bought Owens & Perry’s warehouse and elevator at the south end of the row. The firm planned to move the building to Greenway, the first town on the new line.[^rail][^move]
 
-Farmers along the new line could now deliver grain closer to home. By December the *American Elevator and Grain Trade* predicted that Eureka would lose its lead as a wheat market. The trade in town continued. In 1910 Jacob Kiesz paid $5,500 for an elevator north of the depot. That same year Solomon Isaak built a new one south of the station.[^change][^build][^newmap]
+Farmers along the new line could now deliver grain closer to home.[^change] Grain dealers still invested in Eureka. In 1910 Jacob Kiesz paid $5,500 for an elevator north of the depot. That same year Solomon Isaak built a new one south of the station.[^build][^newmap]
 
 ## References
 

@@ -9,13 +9,13 @@ From 1887 to 1902 the railway ended at [Eureka, South Dakota](eureka-south-dakot
 
 ![Loaded wagons crowd a yard overlooked by a granary on posts and a building under scaffolding](../img/photos/1892-eureka-wheat-market.jpg)
 
-*[Eureka in 1892](/eureka/#1893/photo/wheat), probably looking northwest from John Ell & Co.’s elevator. [Eureka Pioneer Museum, no. 768](https://digitalcollections.northern.edu/digital/collection/Eureka/id/768). The same view appeared in print in June 1893.[^view]*
+*The railway yard in 1892, [looking northwest from John Ell & Co.’s elevator](/eureka/#1893/photo/wheat). The granary on posts stands just left of center. [Eureka Pioneer Museum, no. 768](https://digitalcollections.northern.edu/digital/collection/Eureka/id/768).[^view]*
 
 ## Bringing in a crop
 
 Farmers loaded their wagons with sacks of wheat or flaxseed and hitched up teams of horses or oxen. Those who came farthest, from the country northwest of Eureka, spent two days on the road before they reached town. Flaxseed accounted for about a fifth of the 2.68 million bushels of the two crops that farmers brought to Eureka between the harvest of 1892 and the following May.[^miller][^view][^jub]
 
-Families often traveled together, bringing food, blankets and quilts. One merchant let them sleep on his floor. During the fall rush his store looked like a barracks, E. S. Rollins wrote, and by morning the air was heavy with pipe smoke. Storekeeper Gottfried Werre remembered people finishing their shopping late at night, unrolling their bedding on the floor and setting out again at dawn.[^miller][^werre]
+Families often traveled together, bringing food, blankets and quilts. After shopping late into the evening, they spread their bedding on the floors of the stores. During the fall rush one store was so crowded with overnight guests that it looked like a barracks. The families set out again at dawn.[^miller][^werre]
 
 ![Wagons converge on a roofed bandstand as men stand on top of the loads](../img/photos/1891-eureka-grain-market.jpg)
 
@@ -29,9 +29,9 @@ There was another choice at [Eureka Roller Mills](eureka-roller-mills.md). John 
 
 ## How buyers set a price
 
-“Wheat took a tumble Monday and tumbled some more since that day,” the *Eureka Post* reported on March 10, 1905. The day before, No. 1 wheat had brought 90 cents a bushel in Eureka.[^quotes]
+“Wheat took a tumble Monday and tumbled some more since that day,” the *Eureka Post* reported on March 10, 1905. On March 9 buyers in Eureka paid 90 cents a bushel for No. 1 wheat.[^quotes]
 
-The same issue carried the March 8 quotations from Minneapolis and Duluth. In Minneapolis, buyers paid 110⅞ cents a bushel for No. 1 Northern wheat in railway cars and 106⅜ cents for No. 2 Northern. A single grade made a difference of four and a half cents.[^quotes]
+A day earlier, on March 8, the Minneapolis price for wheat in railway cars was 110⅞ cents a bushel for No. 1 Northern and 106⅜ cents for No. 2 Northern. A single grade made a difference of four and a half cents.[^quotes]
 
 Country buyers worked back from the price they could get at a terminal like Minneapolis. They deducted the freight and allowed a margin for handling, commonly two cents a bushel in Minnesota in 1902. Competition for a load could cut that margin still further. A buyer could sell the day’s purchases by telegraph for later delivery, fixing the price before the wheat left town.[^gregg][^wire][^miller]
 
@@ -62,9 +62,11 @@ Grain dealers called Eureka the world’s greatest primary market for spring whe
 | August through December 1897 | 1,402 cars | 175 cars |
 | September through December 1899 | 999 cars | 47 cars |
 
-At the height of the 1892 rush the warehouses filled up and wheat lay piled on the railway’s right of way.[^rush] At 650 bushels to a car, the 1,402 cars of wheat shipped in the last five months of 1897 carried about 911,000 bushels. In 1899 Rollins reckoned on 800 bushels per car.[^view][^primary][^miller]
+At the height of the 1892 rush the warehouses filled up and wheat lay piled on the railway’s right of way.[^rush]
 
-When the [railway extended north](eureka-elevator-row.md#new-shipping-points), farmers acquired other places to sell. By 1905 the *Post* was keeping track of another product coming in from the farms. “Eureka has dropped her wheat record and taken up cream.”[^cream]
+At 650 bushels to a car, the 1,402 cars of wheat shipped in the last five months of 1897 would have carried about 911,000 bushels. At 800 bushels to a car, the 999 cars shipped from September through December 1899 would have carried nearly 800,000.[^view][^primary][^miller]
+
+When the [railway extended north](eureka-elevator-row.md#new-shipping-points), farmers could sell grain closer to home. In 1905 the *Eureka Post* announced that “Eureka has dropped her wheat record and taken up cream.”[^cream]
 
 ## References
 

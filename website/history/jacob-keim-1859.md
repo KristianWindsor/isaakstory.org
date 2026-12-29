@@ -31,7 +31,7 @@ The brothers hired out on a threshing machine for a dollar a day, then took farm
 
 In 1902 Jacob bought a house on the east side of the tracks in Eureka to move to his farm. By September he and John had bought William Robb’s half of Robb & Isaak. The brothers and [Solomon Isaak](solomon-isaak-1865.md) owned [grain elevators, a feed mill and an implement business](isaak-grain-company.md).[^house][^sale][^profile][^polk]
 
-In December 1904 Jacob bought Joe Worthy’s place north of Eureka. For $1,000 he got forty acres, the buildings and two wells. The next spring he had the house painted. He told *Die Eureka Post* he wanted a good job because the house was so easy to see from town.[^worthy][^paint]
+In December 1904 Jacob bought Joe Worthy’s place north of Eureka. For $1,000 he got forty acres, the buildings and two wells. The next spring he had the house painted. He wanted the painter to do a good job because the house was so easy to see from town.[^worthy][^paint]
 
 ## John J. Keim
 

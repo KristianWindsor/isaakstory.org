@@ -53,7 +53,11 @@ He was elected to the city council in 1893.[^council] All the same, his pastor r
 
 “D Isaak” is written on an [early photograph of the store](mewing-isaak-hardware.md#the-photographs), below a man in a dark suit and cap who stands in the doorway. A second man in a cap stands beside him. Only Mewing’s name has a line pointing to a particular man. The picture was printed without the names in 1937.[^print]
 
-In a photograph of the store’s interior, David stands behind the counter on the far left. His name is written beneath him.[^inside] His granddaughter Allegra, who was born about ten years after he died, picked out the same man. “He looks exactly like my dad!” she wrote.[^allegra]
+![Men stand behind the counters of the hardware store, with rows of drawers at left and lamps overhead](../../research/sources/dakota/img/eureka-views/p26-hardware-interior.jpg)
+
+*David behind the counter at far left. Eureka Pioneer Museum, no. 328.[^inside]*
+
+In the interior view, David’s name is written beneath him. His granddaughter Allegra, who was born about ten years after he died, picked out the same man. “He looks exactly like my dad!” she wrote.[^allegra]
 
 ## Family
 

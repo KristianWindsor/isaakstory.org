@@ -10,15 +10,15 @@ facts:
 
 Eureka Roller Mills opened in 1888 at the south end of [Eureka, South Dakota](eureka-south-dakota.md). Farmers could sell their wheat to the mill or trade it for flour to take home. The mill shipped flour by the carload to towns along the railway in North Dakota.[^start][^exchange][^flour]
 
-![Teams with loaded wagons outside the mill, with a spout running to a long warehouse and stacks behind the roof](../img/photos/eureka-roller-mills.jpg)
+![Teams with loaded wagons outside the mill, with a spout running to a long warehouse and stacks behind the roof](../../research/sources/dakota/img/eureka-1887-1937/p113-roller-mill.jpg)
 
-*[Wagons at the mill](/eureka/#1898/photo/mill), probably before the fire of 1903. The sloping spout connects the mill with the warehouse to the left. [Eureka 1887–1937](../../research/sources/dakota/eureka-1887-1937.md#charles-pfeffer), p. 113.[^early][^fire]*
+*[Wagons at the mill](/eureka/#1898/photo/mill) before the fire of 1903. The sloping spout connects the mill with the warehouse to the left. [Eureka 1887–1937](../../research/sources/dakota/eureka-1887-1937.md#charles-pfeffer), p. 113.[^early][^fire]*
 
 ## A steam mill
 
 Charles Pfeffer and William Bramaier, the two men behind the [Bank of Eureka](bank-of-eureka.md), started the mill in 1888. The mill stood on the public highway and ran on steam. In 1893 the mill burned coal and straw for fuel. In 1898 a pile of manure ten feet high stood ready to feed the boilers.[^start][^early]
 
-The mill could produce a hundred barrels of flour a day. A spout carried grain between the mill and a 22,000-bushel warehouse toward the tracks. The miller later owned a [grain elevator](eureka-elevator-row.md#fires-and-a-collapse) farther up the siding.[^early][^maps]
+The mill could produce a hundred barrels of flour a day. A spout carried grain between the mill and a 22,000-bushel warehouse toward the tracks.[^early]
 
 ## Fire and rebuilding
 
@@ -26,7 +26,7 @@ John Pietz bought the mill from Pfeffer in the fall of 1902. On February 28, 190
 
 By June, Pietz and his partner Huether had three carloads of building material on the way. They ordered new machinery from Allis, Chalmers & Co. of Milwaukee, which promised to install it within thirty days. In August, while the mill was still under construction, Emil Pietz stepped on a loose board and fell from the second floor. His injuries were minor.[^fire]
 
-The rebuilt mill had a smutter in the basement to clean the wheat. Five sets of double rollers and the flour packer stood on the first floor. The upper floors held machinery for sifting and purifying the flour and collecting dust.[^maps]
+The rebuilt mill had a smutter in the basement to clean the wheat. Five sets of double rollers and the flour packer stood on the first floor. The upper floors held machinery for sifting and purifying the flour and collecting dust. By 1904 John Pietz also owned a [5,000-bushel grain elevator](eureka-elevator-row.md#fires-and-a-collapse) farther up the siding.[^maps]
 
 ## Selling flour
 
