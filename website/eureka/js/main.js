@@ -55,7 +55,7 @@ async function start() {
   const guide = new Guide({ places, sources, controls, townData, select, go, walk, map, chooseYear, close, clearSelection, churchRide });
   const markers = new Markers(guide);
   const riding = new Riding(controls, townData.streets, () => { sun.shadow.needsUpdate = true; });
-  const others = new Others();
+  const others = new Others(() => { sun.shadow.needsUpdate = true; }, (...news) => riding.notice(...news));
   const finder = new Viewfinder({
     scene, camera, controls, terrain, crossings: stops.crossings, atlas: $('atlas'), still: $('still'), area: $('plate-area'), plate: $('plate'),
     overlay: (...frame) => album.overlay(...frame),
@@ -459,6 +459,7 @@ async function start() {
     let town, life, masks;
     if (renderer) {
       riding.reset();
+      others.leave();
       terrain.own = modern?.streets;
       town = new Town(survey, place, terrain, walls, modern?.trades);
       masks = modern ? null : paintMasks(survey, townData, small ? .5 : 1);
@@ -591,7 +592,10 @@ async function start() {
     last = now;
     // The visitor's own controls keep working while the camera is handed back.
     if (!album.dialog.open) riding.update(dt, shown.life, guide.page);
-    others.update(dt, now, riding, controls.still);
+    // Nobody breaks the town while a visitor compares it with a photograph or takes the tour.
+    others.update(dt, now, riding, controls.still, controls.still || tour.open || finder.active || finder.held || album.dialog.open);
+    // Once nobody moves any more, each page puts back what its visitor has knocked over, and so the whole town is reset.
+    if (riding.crash?.begun && others.quiet(now)) riding.endCrash();
     // On the way to a stop, wait for the camera to set off and make it one move.
     const waiting = tour.moving && !finder.active;
     if (!waiting && (controls.offsetX !== aside.x || controls.offsetY !== aside.y)) slide(controls.still ? 1 : 1 - Math.exp(-dt * 8));

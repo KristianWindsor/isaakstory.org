@@ -193,10 +193,13 @@ The [old car horn](https://freesound.org/people/craigsmith/sounds/480002/) and [
 
 ## Other visitors
 
-Whoever rides is seen by everyone else who has the same year open. [others.js](../website/eureka/js/others.js) reports one’s own ride to [a small service](../multiplayer/server.php) and shows the rides that it hears of. The service is [deployed separately](deployment.md#the-multiplayer-service).
+Whoever rides is seen by everyone else who has the same year open, and so are the buildings that the ride knocks loose. Anyone who rides can hit those as well. [others.js](../website/eureka/js/others.js) reports one’s own ride to [a small service](../multiplayer/server.php) and shows the rides that it hears of. [wreckage.js](../website/eureka/js/wreckage.js) shows the buildings. The service is [deployed separately](deployment.md#the-multiplayer-service).
 
-- **What is shared:** the kind and color of the ride, its place, heading, speed and steering. Each ride gets a random number, and nothing is stored. There are no names, accounts or messages.
-- **What stays in one’s own town:** crashes, jumps, sounds and the ambient traffic. Another visitor’s car can therefore drive through a wagon, or through a house that they have knocked over. It can’t be hit or mounted, and the car that they took still stands at the curb. Photographs hide other riders along with the rest of the traffic.
+- **What is shared:** the kind and color of the ride, its place, heading, speed, steering, jumps and somersaults, and where its loose buildings are. Each ride gets a random number, and nothing is stored. There are no names, accounts or messages.
+- **What stays in one’s own town:** people, wagons, trees and everything else that a crash moves, and the ambient traffic. Another visitor’s car can therefore drive through a wagon. It can’t be hit or mounted, and the car that they took still stands at the curb.
+- **Whose a building is.** The browser of whoever hit it last works out how it flies, and everyone else’s only shows it. In the [physics](../website/eureka/js/town-physics.js) of the others it is a guest: their own loose buildings bounce off it, and once their ride hits or pushes it, it becomes theirs. A guest that hardly moves is as firm as the ground. Otherwise two buildings of different owners that lie on each other would keep each other trembling.
+- **When buildings return.** Resetting the town puts back one’s own buildings, for everyone. So does getting off, changing the year or closing the page. Once no ride has moved for a minute, every page puts back its own, and the whole town is reset. Whoever walks doesn’t count, because nobody else hears of them. If somebody stands or drives where a building comes back, they are moved out of its walls.
+- **Where the town stays whole:** in photographs, on the guided tour and with reduced motion. Photographs also hide other riders along with the rest of the traffic.
 - **Without the service** the town is as it was for one visitor alone. The page tries again after a few seconds, then less and less often, down to once every two minutes. It says nothing about it, except in the browser’s console.
 
 To try it, run the service 1,000 ports above the site and open the town in two browsers:
@@ -213,10 +216,19 @@ The two sides exchange short JSON messages over a WebSocket at `/eureka/live`:
 | From | Message | Meaning |
 |---|---|---|
 | Page | `{"year":1913}` | It shows this year. It repeats this every 15 seconds to see that the line still works. |
-| Service | `{"year":1913}` | The answer |
-| Page | `{"ride":["auto",10048565,81234,-63.5,31.2,-1.47,25.3,0.4]}` | Its own ride: kind, color, milliseconds since it began, feet east and south of Main and Second, heading in radians to the left of north, speed in feet per second and steering from −1 to 1. This comes ten times a second, or once a second from a ride that stands. `null` means that the visitor got off. |
-| Service | `{"year":1913,"rides":[[7,"auto",…]],"gone":[5]}` | The rides that have moved, each after its number, and those that are over |
+| Service | `{"year":1913,"start":7,"hands":[…],"loose":[…]}` | The first answer: how often buildings have changed hands so far, and all that are loose |
+| Service | `{"year":1913}` | Any later answer |
+| Page | `{"ride":["auto",10048565,81234,-63.5,31.2,-1.47,25.3,0.4,0,1]}` | Its own ride: kind, color, milliseconds since it began, feet east and south of Main and Second, heading in radians to the left of north, speed in feet per second, steering from −1 to 1, feet above the ground and somersaults so far. This comes ten times a second, or once a second if nothing moves. `null` means that the visitor got off. |
+| Page | `{"ride":[…],"at":7,"loose":[[34,-61,22.5,40,0,0,0,1,60,12,0]]}` | The same with the loose buildings that have moved: number in the survey, center (feet east, up and south), rotation as a quaternion and velocity. `at` is the last count of changes that the page has heard. |
+| Page | `{"reset":true}` | The visitor has put their buildings back. |
+| Service | `{"year":1913,"rides":[[5,"auto",…]],"gone":[3]}` | The rides that have moved, each after its number, and those that are over |
+| Service | `{"year":1913,"at":8,"hands":[[34,5]],"loose":[[34,81234,…]]}` | Building 34 now belongs to ride 5, or has gone home if that is 0. A loose building’s number is followed by the time of its ride. Empty lists are left out. |
+| Service | `{"year":1913,"full":true}` | There is no room for this ride at the moment, so nobody hears of it. |
 
-A ride is shown about a fifth of a second late, so that it can move evenly from one report to the next. On a slow connection the page waits longer by itself. A ride that isn’t reported for four seconds is over. A page also removes any ride that it hasn’t heard of for five seconds. A year holds 16 rides, and the service 200 visitors. Nobody else sees a seventeenth ride, and any further visitor has the town to themselves.
+**Two riders can hit the same building at once.** The first report to arrive counts. Whoever reports somebody else’s building takes it over, unless it has changed hands since the `at` that the page gives. The page then hears whose it is and lets go of it.
 
-`scripts/check-multiplayer.php` tests the service and `scripts/check-multiplayer.mjs` the page. Both are part of `scripts/check.sh`.
+A ride is shown about a fifth of a second late, so that it can move evenly from one report to the next. Its buildings go by the same clock. Between two reports, `between()` in `wreckage.js` works out where a building has bounced. On a slow connection the page waits longer by itself. A ride that isn’t reported for four seconds is over. A page also removes any ride that it hasn’t heard of for five seconds. A year holds 16 rides and 120 loose buildings, and the service 200 visitors. Nobody else sees a seventeenth ride or a 121st building until there is room, which is why a page repeats every five seconds where its buildings lie. Any further visitor has the town to themselves.
+
+If a page loses its line, it soon has a new one and reports its buildings again. They go home only if the service still took the old line for alive, as it may for up to four seconds after a phone has changed networks.
+
+`scripts/check-multiplayer.php` tests the service, `scripts/check-multiplayer.mjs` the page and `scripts/check-shared-crashes.mjs` three visitors who knock over the same buildings. Add a number to the last command for another course of events. All three are part of `scripts/check.sh`.

@@ -40,6 +40,7 @@ export class Motion {
     this.snow = snow;
     this.speed = this.side = this.steer = this.turn = 0;
     this.lift = this.vy = 0;
+    this.turns = 0; // somersaults so far
     this.pitch = this.roll = this.travel = this.phase = this.impact = 0;
     this.gear = 1;
     this.gait = gaits[0];
