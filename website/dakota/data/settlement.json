@@ -195,6 +195,11 @@
       "url": "https://www.odessa3.org/collections/stpete/bess/link/bess185m.txt",
       "links": []
     },
+    "tarutino-grooms": {
+      "title": "Tarutino marriages, 1841–1900",
+      "url": "https://blackseagr.org/pdfs/drefs/tarutino%20marriages%201841-1900.pdf#page=57",
+      "links": []
+    },
     "marriages-1860s": {
       "title": "St. Petersburg marriage index, Bessarabia, 1860s",
       "url": "https://www.odessa3.org/collections/stpete/bess/link/bess186m.txt",
@@ -868,6 +873,7 @@
     },
     {
       "id": "schulz-wilhelm",
+      "article": "wilhelm-schulz-1834",
       "name": "Wilhelm Schulz",
       "dwellings": [23, 24],
       "people": [
@@ -1031,7 +1037,7 @@
       "also": ["Brosz", "Radke"],
       "near": {
         "grade": "none",
-        "why": "Christian grew up at Neu-Posttal, about 8 miles from the Isaaks at Sofiental. That is too far to count as a neighbor. His wife Wilhelmina was very probably the daughter of August Radke who sailed with him, and so Louise Isaak’s niece.",
+        "why": "Christian grew up at Neu-Posttal, about 8 miles from the Isaaks at Sofiental. That is too far to count as a neighbor. His wife Wilhelmina, daughter of August Radke, sailed on the same ship. She was probably Louise Isaak’s niece.",
         "refs": [
           ["births-1850s", "film 1884101/1, p. 245, no. 23"],
           ["posttal", "head count, 13 August 1875, no. 1"],
@@ -1039,7 +1045,7 @@
           [
             "sd-births",
             "John Brost, 19 November 1880, to Christian Brost and Wilhelmina Radke",
-            "https://genealogytrails.com/sdak/hutchinson/birthsAB.html"
+            "https://apps.sd.gov/PH14Over100BirthRec/resultDetail.aspx?args=B7173D5000910C4994EA3F84564802223E7BA1C0F2B1CBEFA2E94CE3F838AEA3CEC599D057AA146DDDE35226FE87B541"
           ]
         ]
       },
@@ -1222,6 +1228,7 @@
     },
     {
       "id": "schulz-simon",
+      "article": "simon-schulz-1846",
       "name": "Simon Schulz",
       "dwellings": [147],
       "people": [
@@ -1237,7 +1244,7 @@
       ],
       "census": [["census", "p. 21, lines 1–9", "https://archive.org/details/10thcensus0112unit/page/n756/mode/1up"]],
       "occupation": "Farmer",
-      "also": ["Schultz", "Karolina Gross", "Carolina Grosz"],
+      "also": ["Schultz", "Karolina Gross", "Carolina Grosz", "Robert Schulz"],
       "near": {
         "grade": "probable",
         "why": "Simon was Louise Isaak’s youngest brother. The two families lived at Sofiental, a village of 42 houses. Their daughters Augusta Schulz and Antonia Isaak appear on the same page of the 1876 birth register.",
@@ -1247,8 +1254,8 @@
         {
           "place": "kulm",
           "years": "1846–1866",
-          "text": "Simon’s birth and his marriage to Karoline Gross on 16 December 1866.",
-          "refs": [["births-1840s", "film 1882638/1, p. 28, no. 32"], ["louise", ""]]
+          "text": "Simon was born here. The parish at Tarutino registered his marriage to Karolina Gross on 16 December 1866.",
+          "refs": [["births-1840s", "film 1882638/1, p. 28, no. 32"], ["tarutino-grooms", "film 1766565/2, p. 19"], ["louise", ""]]
         },
         {"place": "neu-posttal", "years": "1869", "text": "Daughter Magdalena’s birth.", "refs": [["births-1860s", "film 1884111/1, p. 633, no. 18"]]},
         {

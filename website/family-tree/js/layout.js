@@ -274,23 +274,24 @@ export function layout(tree) {
             const delta=Math.min(clearance/r,sector.span*0.38);
             // A spouse can otherwise land inside a neighboring fork when
             // a family gains or loses a member. Try both sides at this level.
-            const gap=24;
+            // Keep a pin clear of nearby leaf clusters as well as the bark.
+            const gap=24, room=42;
             let best=-1;
             for (const side of [sign,-sign]) {
                 const angle=clamp(theta+side*delta,-sector.span*0.49,sector.span*0.49);
                 for (const spread of [0,gap,-gap,2*gap,-2*gap,3*gap,-3*gap]) {
                     const pos=polar(Math.PI/2-sector.yaw-angle,r+spread,p.pos.y);
-                    let space=gap;
+                    let space=room;
                     for (const q of placed) {
                         if (pos.y===q.y) space=Math.min(space,Math.hypot(pos.x-q.x,pos.z-q.z));
                     }
                     if (space>best) {
                         best=space;
                         partner.pos=pos;
-                        if (best===gap) break;
+                        if (best===room) break;
                     }
                 }
-                if (best===gap) break;
+                if (best===room) break;
             }
             placed.push(partner.pos);
             partner.mass=1;

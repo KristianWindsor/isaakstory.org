@@ -101,7 +101,7 @@ export function showHousehold(root, h, data, land, { position, total, among, bac
     if (onMosel(h)) tags.push(['april', 'April 1878 <i>Mosel</i>']);
     root.innerHTML = `
         <div class="steps">${back ? `<button type="button" data-back>‹ ${safe(back)}</button>` : ''}<span></span>${total > 1 ? `<button type="button" data-step="-1" aria-label="Previous household">‹</button><small>${position ? `${position.toLocaleString('en-US')} of ${total.toLocaleString('en-US')} ${safe(among)}` : ''}</small><button type="button" data-step="1" aria-label="Next household">›</button>` : ''}</div>
-        <h2 tabindex="-1">${safe(h.name)}</h2>
+        <h2 tabindex="-1">${h.article ? link('/history/' + h.article, safe(h.name)) : safe(h.name)}</h2>
         <p class="born">${h.shipmate ? safe(h.people) : `Born in ${safe(h.born)}${h.as && h.as !== h.name ? ` · “${safe(h.as)}” in the census` : ''}`}</p>
         ${tags.length ? `<p class="tags">${tags.map(([kind, text]) => `<span class="${kind}">${text}</span>`).join('')}</p>` : ''}
         ${h.note ? `<p>${prose(h.note)}</p>` : ''}${sources(h.noteRefs, data)}
