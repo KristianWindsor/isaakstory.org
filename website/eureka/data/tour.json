@@ -3,8 +3,8 @@
   "minutes": 10,
   "crossings": [
     { "between": ["zion-east", "zion"], "bearing": 201, "pitch": 11, "midpoint": [-647, -6] },
-    { "between": ["catholic", "german-bank"], "bearing": 285, "pitch": -12 },
-    { "between": ["german-bank", "college"], "bearing": 10, "pitch": -14 }
+    { "between": ["catholic", "college"], "bearing": 26, "pitch": -14 },
+    { "between": ["college", "german-bank"], "bearing": 10, "pitch": -14 }
   ],
   "places": {
     "above": { "x": 330, "z": 60, "dist": 800, "yaw": 0.66, "pitch": 0.32, "narrow": { "x": 450, "dist": 1050, "yaw": 0.8, "pitch": 0.4 } },
@@ -228,33 +228,33 @@
       "try": "What tells you it was taken later?",
       "found": "The steeple. It went up in 1897, and the bell finally had a place above the door.",
       "ring": [0.535, 0.065, 0.285, 0.42],
-      "next": "Follow Main back to Market",
-      "sources": ["jubilee-book", "map-1898"]
-    },
-    {
-      "id": "german-bank",
-      "title": "Same corner, new bank",
-      "year": 1913,
-      "photo": "german-bank",
-      "text": "We’re back at Main and Market, but it’s 1913 and Charles Pfeffer’s wooden bank is gone. In 1907 the [German Bank](/history/first-national-bank-eureka#the-1907-building) moved from across Market into this new brick building. It’s still a bank today. Remember the young tree in its wooden guard? A tree in the same spot now hides most of the doorway.",
-      "try": "Where would you go for a shave?",
-      "found": "Look for the striped pole at the curb. The barber’s shop was in the basement of the bank.",
-      "ring": [0.726, 0.65, 0.042, 0.19],
-      "loupe": [0.9, 0.015, 0.085],
       "next": "Go north to the college",
-      "sources": ["german-bank", "jubilee-book", "map-1913"]
+      "sources": ["jubilee-book", "map-1898"]
     },
     {
       "id": "college",
       "title": "Across the college lawn",
       "year": 1913,
       "photo": "college",
-      "text": "Our last stop is north of Main, on the other side of the tracks. Remember the double wedding at Zion? [Heinrich Reinhardt](/history/heinrich-reinhardt), the pastor who married the two couples, helped raise the money to build Eureka Lutheran College here.",
+      "text": "We’re north of Main now, still east of the tracks. It’s 1913 in town. Remember the double wedding at Zion? [Heinrich Reinhardt](/history/heinrich-reinhardt), the pastor who married the two couples, helped raise the money to build Eureka Lutheran College here.",
       "try": "Where did they fit a third floor?",
       "found": "Up under the roof. Follow the row of dormer windows from one end to the other.",
       "ring": [0.233, 0.244, 0.564, 0.195],
-      "next": "Explore on your own",
+      "next": "Go back to Main and Market",
       "sources": ["college-card", "map-1913", "jubilee-book", "zion-1964"]
+    },
+    {
+      "id": "german-bank",
+      "title": "Same corner, new bank",
+      "year": 1913,
+      "photo": "german-bank",
+      "text": "For our last stop we’re back at Main and Market. Charles Pfeffer’s wooden bank is gone. In 1907 the [German Bank](/history/first-national-bank-eureka#the-1907-building) moved from across Market into this new brick building. It’s still a bank today. Remember the young tree in its wooden guard? A tree in the same spot now hides most of the doorway.",
+      "try": "Where would you go for a shave?",
+      "found": "Look for the striped pole at the curb. The barber’s shop was in the basement of the bank.",
+      "ring": [0.726, 0.65, 0.042, 0.19],
+      "loupe": [0.9, 0.015, 0.085],
+      "next": "Explore on your own",
+      "sources": ["german-bank", "jubilee-book", "map-1913"]
     }
   ]
 }

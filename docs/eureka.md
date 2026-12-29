@@ -70,11 +70,11 @@ There is one town and one camera. [viewfinder.js](../website/eureka/js/viewfinde
 
 Use one list of `stops`, one for each outdoor photograph. **Back** and **Resume the tour** follow that same order and count. Only the last photograph offers **Explore on your own**.
 
-Open at the wheat market and go straight to the Isaak hardware store. Compare the two views of that corner before backing down Main Street to Market. The route loops past the churches to see Main from the other direction, then heads out to the mill and follows the tracks north to Main. It comes back to Market for the new bank and ends at the college.
+Open at the wheat market and go straight to the Isaak hardware store. Compare the two views of that corner before backing down Main Street to Market. The route loops past the churches to see Main from the other direction, then heads out to the mill and follows the tracks north toward the college. It ends in the middle of town, at the new bank on Main and Market.
 
 When adding a photograph, compare both the distance between camera positions and how far the lens turns. Tie each view to the next with a detail the visitor can follow, like the awning behind the hunters. Where possible, change years while the camera faces a building that stands in both surveys. From the hotel through both views of Zion, the town stays in 1898. It changes to 1921 in front of the Presbyterian church on Fourth.
 
-Show an old building before the one that replaced it, and don’t change the year for one stop and back, which makes the town seem to jump. That is why the brick bank doesn’t follow the wooden one directly. It waits until the town changes to 1913 at the Catholic church, on the way to the college.
+Show an old building before the one that replaced it, and don’t change the year for one stop and back, which makes the town seem to jump. That is why the brick bank doesn’t follow the wooden one directly. It waits for the end of the tour, after the town has changed to 1913 at the Catholic church for the college.
 
 On a long flight between street photographs the lens opens out and looks down at the streets. If the shortest turn loses sight of a landmark, add a direction to `crossings`. Give the two neighboring photo IDs in `between`, a compass `bearing` and a `pitch` in degrees (negative looks down). The camera faces that way halfway through the flight in either direction. On the way out to the college it keeps the school in view. To guide the path as well, give a `midpoint` in feet east and south of Main and Second. At Zion this takes the camera along Main between the church and the water tower.
 
