@@ -16,17 +16,23 @@ Start with one `#` title. In the first paragraph identify the subject and say wh
 
 Write in a neutral, encyclopedic voice. Say who did what. Let the footnote tell the reader where the information came from. Keep the citation when you cut a phrase like “an account says” or “the census lists.”
 
+Use the [site’s evidence standard](../AGENTS.md#project) in the opening, facts, text and captions alike. Before dropping a qualification, check that the evidence points to one clear answer. A typical journey doesn't establish a particular family's route.
+
 | Draft | Article |
 |---|---|
 | An account of Solomon’s early years puts the family in a sod house fourteen feet by twenty near Krem. | Solomon’s family lived in a sod house fourteen feet by twenty near Krem. |
 | The 1910 census lists Solomon as a grain dealer. | In 1910 Solomon dealt in grain. |
+| Two genealogies count Christian among Karl’s brothers. | Christian was Karl’s brother. |
+| Christian was probably the Bucharest blacksmith on Richard Isaak’s family tree. | Christian later worked as a blacksmith in Bucharest. |
 | John Keim played an important role in banking in Eureka. | In 1907 John Keim became vice president of the Farmers & Merchants State Bank. |
 
-**Qualify only what is in doubt.** Apply the [site’s evidence standard](../AGENTS.md#project) to the opening, facts, text and captions alike. A missing record alone doesn't call for “probably.” The Isaaks’ continuous residence in the village supports “Solomon was born in Sofiental.” Explain the gap in the birth index and the reasoning in the dossier.
+**Qualify only what is in doubt.** A missing record alone doesn't call for “probably.” Solomon’s parents lived in Sofiental before and after his birth. Write “Solomon was born in Sofiental.” Explain the gap in the birth index and the reasoning in the dossier.
 
-Keep the limits of the evidence when you rewrite. If a September 12 newspaper says Robb has sold his share, write “By September 12, Robb had sold his share.” The day of the sale is still unknown. A typical journey doesn't establish a particular family's route.
+- If the evidence is evenly split on a point that matters, give both answers in one phrase and cite each one, as in `born in either Brandenburg[^book] or Pabianice[^death]`. Keep the comparison of sources in the dossier.
+- Be as precise as the evidence allows. If a September 12 newspaper says Robb has sold his share, write “By September 12, Robb had sold his share.” The day of the sale is still unknown.
+- Leave out what isn't known unless the gap itself matters to the story. Leave a table cell blank if the answer would be “Not known.”
 
-**Keep attribution when it matters.** Name the speaker for a quotation or recollection, as in “Gottlieb remembered that visitors slept on hay spread over the floor.” Attribute disputed claims and explain significant disagreements briefly. Keep the search, comparisons of sources and open questions in the dossier.
+**Put sources in the footnotes.** Name a source in the text only to quote someone, tell a story in their own words, attribute an allegation or discuss the source itself. A fact drawn from a memoir needs only a footnote. If the opening already names Christian as Karl’s brother, cite both genealogies there and cut the repeated sentence.
 
 **Cut filler.** Replace praise and broad claims about importance with the work someone did, a decision they made or what changed as a result. Give family connections only the space they need to explain the subject. Save imagined scenes and dialogue for the novel.
 
@@ -132,8 +138,8 @@ To read it, run `php -S localhost:8000 -t website website/index.php` and open `l
 Before opening or updating a PR, read each new or revised article in full on the rendered page. Do this separately from checking the evidence and running the scripts. Read straight through without following the footnotes.
 
 1. Read the title and opening on their own. Would someone look up this subject? Does the opening explain who or what it is and why it matters?
-2. Read the headings and each paragraph in order. Cut repetition and sentences that add no history. For each mention of a source, ask what would be lost by moving it to a note.
-3. Check each “probably,” “may have” and “according to.” What exactly is uncertain? Whose account matters here? Keep only the words the reader needs.
+2. Read the headings and each paragraph in order. Cut repetition and sentences that add no history.
+3. Search the draft, including the opening, facts and captions, for “probably,” “may have,” “according to,” “an account” and “not known.” Check every sentence about a source too. [Write about the subject](#tell-what-happened) or cut the sentence. Keep only the qualifications and attributions the evidence requires.
 4. For every photograph mentioned in the text, find that picture beside the passage. If a direct link takes its place, open it and check what the reader sees. Compare each picture with its alt text, caption, identifications and credit.
 
 Fix what the pass turns up. Recheck any claim whose meaning, precision or attribution changed against the cited source.
