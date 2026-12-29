@@ -12,7 +12,7 @@ Digital reconstruction based on an [1869 archival photograph](https://www.pabjan
 
 ![Eureka Wheat Market](/img/photos/1892-eureka-wheat-market.jpg)
 
-*[Wheat Market](/history/eureka-south-dakota#the-wheat-market), Eureka, South Dakota, 1892.*
+*[Wheat Market](/history/eureka-wheat-market), Eureka, South Dakota, 1892.*
 
 See [the same view in 3D](/eureka/#1893/photo/wheat).
 
