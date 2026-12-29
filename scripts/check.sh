@@ -4,6 +4,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+git ls-files -z -- '*.md' | ruby scripts/check-front-matter.rb
+
 log=$(mktemp)
 php_errors() { grep -E 'PHP (Warning|Fatal error)' "$log"; }
 fail() { echo "FAIL: $1"; php_errors; exit 1; }
