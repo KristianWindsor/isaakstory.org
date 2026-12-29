@@ -21,7 +21,7 @@ places:
 
 # Georg Roloff (c. 1797–1881)
 
-Last researched 2026-12-28.
+Last researched 2026-12-29.
 
 Georg Roloff of farm 21 in Kulm was the second husband of [Anna Elisabeth Thum](anna-elisabeth-thum-isaak-roloff-1799.md) and so the stepfather of [Christian Isaak](christian-isaak-1821.md). The indexes show **three marriages and at least eighteen children between 1825 and 1862**, with Anna Dorothea Lengner, Anna Elisabeth Thum and Karoline Schimke. He outlived all three and died at Kulm on 3 May 1881, aged 84.[^births][^marr][^death]
 
@@ -55,7 +55,7 @@ Married at Tarutino on **30 September 1837**, seven weeks after Anna Elisabeth's
 
 His death entry calls him **married**, seventeen years after Karoline's death.[^death] No later marriage has been found. The word may be careless, or a marriage is missing from the indexes.
 
-An August Roloff was born at Kulm on 18 February 1840 to a Georg and **Rosine Schulz**, between two of Karoline Schimke's children.[^births] Wahl puts an August born in 1841 at house 21.[^wahl] Check the mother's name in the original.
+An August Roloff was born at Kulm on 18 February 1840 to a Georg and **Rosine Schulz**, between two of Karoline Schimke's children.[^births] BSGR's index of the 1840s enters the mother as Karoline Schimke and notes “recorded as Rosina Schulz - clerk error?” That is the indexer's judgment, not the register's. Wahl puts an August born in 1841 at house 21.[^wahl] Check the mother's name in the original.
 
 ## One Georg or two
 
@@ -78,16 +78,20 @@ The revision lists show the same thing. Roloff and Isaak share household number 
 
 ## Daniel Roloff of North Dakota
 
-The two families met again in Dakota. Gottfried Isaak's daughter Emma married a **Reinhold Roloff** at Kulm, North Dakota, on 16 March 1916.[^emma] Daniel Roloff, who farmed north of the Isaaks, had a son Reinhold at home in the 1910 census.[^r1910]
+The two families met again in Dakota. Gottfried Isaak's daughter Emma married a **Reinhold Roloff** at Kulm, North Dakota, on 16 March 1916.[^emma] Daniel Roloff, who farmed north of the Isaaks, had a son Reinhold at home in the 1910 census, and his biography lists **Reinhold** among the five children born on the farm nine miles southwest of Kulm.[^r1910][^daniel]
 
-Daniel's biography, written down for the state historical society, gives his parents as Fredrich and Catherina (*Klieble*), a birth at Tarutino on 1 April 1862, a wedding at Kulm, and a journey from Kulm to Parkston in the fall of 1885. He went on to Ellendale and the Lake Hoskins country in 1886, a year before Gottlieb Isaak took the same route.[^daniel] The indexes supply the rest:
+The biography, taken down in June 1938 when he was 76, gives his parents as Fredrich and Catherina (*Klieble*), a birth at Tarutino on 1 April 1862, and a wedding with Louisa Radke at Kulm in 1884, with Reverend Fischer officiating. The couple left Kulm in the fall of 1885 and spent the winter with her uncle Carl Radke, a mile east of Parkston. In the spring of 1886, “together with the **Gottlieb Isaak**, Gottlieb Mund, Gottlieb Schneider, and Carl Hillius families,” they went by train to Ellendale and on to Hoskins.[^daniel]
+
+**The two accounts can't both be right about that journey.** [Gottlieb Isaak](../../../website/history/gottlieb-isaak-1860.md) dated his arrival at Scotland, Dakota, to 5 May 1886 and his trip north to early May 1887, in a boxcar shared with Ludwig and Michael Henneberg.[^memoir] In spring 1886 he was still on his way from Russia. Daniel says he filed in March 1886, and the centennial book of Kulm also has him arriving that spring. So he probably misremembered the companions, not the year. Hillius and Schneider were his neighbors by May 1887, when they dug a well together. His filing in the land records would settle it. The township was later named for him.[^township]
+
+The indexes supply the rest of his family:
 
 1. Georg and Anna Elisabeth's son **Johann Friedrich** was born on 16 February 1835. Wahl has a Friedrich Roloff born in 1835 at house 80.[^births][^wahl]
 2. **Friedrich Roloff** married Catharina *Kroll* at Tarutino on 12 December 1858.[^kroll]
 3. **Daniel** was born at Kulm on 24 September 1859 to Friedrich Roloff and Katharina ***Klaiber***. *Kroll*, *Klaiber* and *Klieble* look like one surname.[^kroll]
-4. Daniel Roloff married Louise Radke at Tarutino on 2 October 1881, the wedding date in the biography.[^kroll]
+4. Daniel Roloff married Louise Radke at Tarutino on 2 October 1881. The biography puts the wedding at Kulm three years later.[^kroll]
 
-So Daniel was **probably a grandson of Georg Roloff and Anna Elisabeth Thum**, and a half-nephew of Christian Isaak. If Emma's husband was his son, the couple were half-second cousins. The weak steps are the first, because it matches Friedrich on year alone, and the identity of Reinhold. A Reinhold born at Kulm to Gottlieb Roloff and Julianna Bich on 12 January 1884 is ruled out, because he died twelve days later.[^reinhold] The birth date in the biography is also two and a half years late.
+So Daniel was **probably a grandson of Georg Roloff and Anna Elisabeth Thum**, and a half-nephew of Christian Isaak. If Emma's husband was his son, the couple were half-second cousins. The weak step is the first, because it matches Friedrich on year alone. The biography now names a Reinhold of the right place and age, which makes Emma's husband very probably Daniel's son. A Reinhold born at Kulm to Gottlieb Roloff and Julianna Bich on 12 January 1884 is ruled out, because he died twelve days later.[^reinhold] The biography makes Daniel two and a half years younger than the parish index and dates his wedding three years late, so its other early dates need care too.
 
 ## Christian Roloff of no. 13
 
@@ -104,7 +108,8 @@ Christian Roloff married a **Wilhelmine Selcho**, who died at Kulm on 12 April 1
 
 ## Search notes and open questions
 
-- Daniel's full biography (four or more pages on the BSGR site) was read only in a search summary. Open it for neighbors and kin. The uncle he stayed with near Parkston was Carl Radke.[^daniel]
+- Daniel's biography has been read and [transcribed in full](../../sources/dakota/daniel-roloff-wpa-pioneer-biography-1938.md). It names no Roloff relative in Dakota. He had three sisters and a brother. Next, his land entry in section 26, T132 R67, and the 1916 marriage record of Reinhold and Emma for the groom's parents.
+- Read all 1,350 Tarutino marriages of 1850–64 and 1867–69 under Roloff and Rohloff, as groom and bride. Beside those above, they have August with Louise Mueller (1860) and with Friederike Justawitz (1863), Adam with Caroline Fischer (1861), and August with **Caroline Roloff** (7 November 1869). None gives parents.[^tarmarr]
 - Searched on 28 December 2026 under Roloff, Rolloff, Rolof, Rollof, Rohlof and Rohloff, 1815–85.
 - Karl Roloff and Karoline Schroeder of Tarutino were the likely parents of the Wilhelmina who married [Karl Isaak in 1842](johann-michael-isaak-1794.md#karl-18191874-and-wilhelmina-roloff). Their relation to Georg is open.
 - Wahl lists two Samuel Roloffs born in 1832, at houses 13 and 21. Attribute later Samuels carefully.[^wahl] A Samuel *Rohloff* lost his wife Louise, née Schappe, at Tarutino on 29 August 1857 and married Caroline Lobe there on 20 December. A Samuel of house 13 was having children with Justine Fredrich in 1861.[^samuels]
@@ -127,7 +132,10 @@ Christian Roloff married a **Wilhelmine Selcho**, who died at Kulm on 12 April 1
 [^pb21]: Drefs, [births 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt), remarks for Isaak, Gottlieb, Isaak, Wilhelmine, and Roloff, Ferdinand, Karoline and Rebecka.
 [^rev]: GRHS surname indexes for Kulm, [1835](https://www.grhs.org/store/census-d/kulm35.html), [1850](https://www.grhs.org/store/census-d/kulm50.html) and [1859](https://www.grhs.org/store/census-d/kulm59.html).
 [^emma]: [Kulm Diamond Jubilee supplement, 1892–1967](https://www.odessa3.org/collections/towns/link/kulm67.txt), weddings, 16 March 1916. See [Gottfried](christian-isaak-1821.md#gottfried-18681956).
-[^daniel]: Otto H. Sperling, [biography of Daniel Roloff](https://www.blackseagr.org/pdfs/roloff-bio.pdf), WPA pioneer biographies, State Historical Society of North Dakota. Read in a search engine's summary, 28 December 2026.
+[^daniel]: Otto H. Sperling, [biography of Daniel Roloff](https://www.blackseagr.org/pdfs/roloff-bio.pdf), June 1938, WPA pioneer biographies, State Historical Society of North Dakota. [Transcription](../../sources/dakota/daniel-roloff-wpa-pioneer-biography-1938.md).
+[^memoir]: [Gottlieb Isaak's own account](../../sources/dakota/gottlieb-isaak-1860-1947-from-russia-to-america.md), “During the first part of May 1887” through the filing at Hoskins.
+[^township]: Alice Hollan, “Roloff Township,” in *Kulm Centennial 1892–1992*, p. 42, as cited in Carolyn Schott, [*The Billigmeier Family*](../../sources/bessarabia/billigmeier-family-black-sea-germans-to-north-dakota-2024.md), 2024, note 206. Ludwig Billigmeier made the same journey by train to Ellendale and wagon to section 14 in May 1886.
+[^tarmarr]: BSGR, Tarutino marriages, [1850s](https://www.blackseagr.org/pdfs/st-petes/tarutino-marr-185x.pdf) and [1860s](https://www.blackseagr.org/pdfs/st-petes/tarutino-marr-186x.pdf). [Transcription](../../sources/bessarabia/tarutino-marriages-1850-1869.md).
 [^r1910]: 1910 census, McIntosh County, N.D., T132 R67, in [NARA T624, roll 1143](https://archive.org/details/13thcensus1910po1143unit). Leaf not noted.
-[^kroll]: Drefs and collaborators, [marriages 1850–59](https://www.odessa3.org/collections/stpete/bess/link/bess185m.txt), Roloff–Kroll, 1884093/2 p. 86 no. 73, [births 1850–59](https://www.odessa3.org/collections/stpete/bess/link/bes185xb.txt), Roloff, Daniel, 1884093/2 p. 83 no. 68, and [marriages 1880–85](https://www.odessa3.org/collections/stpete/bess/link/bess188m.txt), Roloff–Radke, 1897593/1 p. 436 no. 71.
+[^kroll]: Drefs and collaborators, [marriages 1850–59](https://www.odessa3.org/collections/stpete/bess/link/bess185m.txt), Roloff–Kroll, 1884093/2 p. 86 no. 73, [births 1850–59](https://www.odessa3.org/collections/stpete/bess/link/bes185xb.txt), Roloff, Daniel, 1884093/2 p. 83 no. 68, also in the [Kulm births](../../sources/bessarabia/kulm-parish-records-1824-1885.md#births), and [marriages 1880–85](https://www.odessa3.org/collections/stpete/bess/link/bess188m.txt), Roloff–Radke, 1897593/1 p. 436 no. 71.
 [^selcho]: Drefs, [deaths 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xd.txt), Roloff, Wilhelmine, 1884091 p. 418 no. 20, and Isaak, Wilhelmine, p. 417 no. 14.
