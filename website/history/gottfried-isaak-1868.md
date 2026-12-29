@@ -34,7 +34,7 @@ Caroline had eleven children, two of whom died too young to be named in any cens
 | Child | Born | Later life |
 |---|---|---|
 | Gottfried | December 1889 | Died between 1900 and 1910 |
-| Nathaniel | February 1892 | Served in France with the military police in the First World War. Baker in Aberdeen, South Dakota. Died in 1967 |
+| Nathaniel | February 1892 | Served in France with the military police in the First World War. Baker in Aberdeen, South Dakota. Died in 1967[^kulm67] |
 | Emma | August 1896 | Married Reinhold Roloff in 1916. Lived in Portland, Oregon. Died in 1974 |
 | Lydia | October 1898 | Married D. B. Brenneis. Lived in Rapid City, South Dakota. Died in 1990 |
 | [John](john-t-isaak-1900.md) | December 26, 1900[^john] | House painter in Baker, Montana. Later lived in Stockton, California. Died in 1974[^baker][^out] |
