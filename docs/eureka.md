@@ -71,9 +71,23 @@ Open [Main Street in 1913](http://localhost:8000/eureka/#1913/photo/main-west) a
 
 - Keep `who` a description (“Man in a bow tie”). A name needs a source that says which person it is.
 - Pose and dress people from the photograph. Faces and colors are imagined, and the captions say so.
-- `crowd` fills in teams that are too dense to count. Phones leave it out.
+- `crowd` fills in teams that are too dense to count, and `others` does the same for people. Phones leave both out. `plain` draws someone far from the camera with fewer details.
+- Whoever has an `on` of more than 3 feet beside a wagon stands on it and goes where it goes. So does an upright `sack`.
 - `clear` keeps the everyday town out of the picture. `building` ties someone to a roof or stair, so they disappear if the ride knocks it over.
 - A person’s `on` is feet above grade, or `stairs` or `floor` at the store. The measured walk in front of the store is `walk` in `looks.json`.
+
+### Everyone moves until the camera arrives
+
+What scenes.json describes is the moment of the photograph. The rest of the time the people in it stroll, talk and look about, and the wagons pull up and back. While the camera is on its way, where somebody stands follows from the seconds it still needs, so that everybody is on their mark when it gets there. They hold still for as long as the photograph is open.
+
+- [players.js](../website/eureka/js/players.js) moves the people in the photographs. It finds each of them two places nearby that they can reach without walking into anyone or anything. Someone who sits, holds on to something or stands in a dense crowd only turns their head or shifts their weight. So does anyone up on a step or a bench. `stay` keeps anyone else in place. `floors` gives the part of a porch or a step where people may walk, as west, north, east and south in feet.
+- `stroll` is a closed walk for people who go together, like the women with the baby carriage. It has to pass through their marks. `strolls` puts a person or a thing on it, and `walks` is their place in the party, in feet ahead and to the right.
+- [bustle.js](../website/eureka/js/bustle.js) moves the wagons and the everyday townspeople. Each of the `rounds` names a wagon by its place in `rigs`, counting from 0 and on into `crowd`. `up` backs it up so many feet and brings it forward again. `wide`, `on` and `back` send it round a loop instead, with a `left` turn if asked.
+- The graphics card bends the limbs. [figures.js](../website/eureka/js/figures.js) and [posed.js](../website/eureka/js/posed.js) mark which part of the body each corner belongs to as they draw it. Whatever moves has its shadow in a second, smaller map that is drawn afresh in every frame.
+- Nobody sets out on a `stroll` or a long round while the tour’s camera is flying, because the visitor may turn back. If somebody still needs longer to get to their mark, [viewfinder.js](../website/eureka/js/viewfinder.js) slows the flight a little.
+- With reduced motion everyone stays as in the photographs.
+
+Run `scripts/check-people.mjs`, with a year for a single town, after moving anyone. It lets the towns run for a while and brings the camera to every photograph, and fails if somebody walks through a wall, a wagon or a neighbor, jumps, or misses a mark.
 
 ## The guided tour
 

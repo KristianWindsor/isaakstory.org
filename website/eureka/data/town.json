@@ -83,7 +83,7 @@
     {"kind": "pole", "at": [344.6, 38.2], "height": {"1898": 32}, "why": "Pole outside the bank, p. 113. Its top is out of the picture."},
     {"kind": "lamp", "at": [335.4, 39.1], "height": {"1898": 9.8, "1904": 9.8}, "why": "Street lamp outside the bank, p. 113. The book says the city put up 24 gasoline lamps about 1899."},
     {"kind": "pole", "at": [337.2, -52.8], "height": {"1893": 32, "1898": 32}, "why": "Pole at the hotel corner, p. 71. Its top is out of the picture."},
-    {"kind": "tree", "at": [334.5, -60], "height": {"1893": 16, "1898": 18, "1904": 21, "1913": 26, "1921": 28}, "why": "Row of trees along the hotel porch, p. 71. The foliage hides the trunks, so their number is a guess. The street photograph of 1922, p. 24, still shows trees along this curb."},
+    {"kind": "tree", "at": [334.5, -62.3], "height": {"1893": 16, "1898": 18, "1904": 21, "1913": 26, "1921": 28}, "why": "Row of trees along the hotel porch, p. 71. The foliage hides the trunks, so their number is a guess. The street photograph of 1922, p. 24, still shows trees along this curb."},
     {"kind": "tree", "at": [334.5, -71], "height": {"1893": 22, "1898": 25, "1904": 27, "1913": 30, "1921": 31}, "why": "As above. Page 22 shows leaves at 25 to 30 feet about 1911."},
     {"kind": "tree", "at": [334.5, -82], "height": {"1893": 17, "1898": 19, "1904": 22, "1913": 27, "1921": 29}, "why": "As above."},
     {"kind": "tree", "at": [-262, 42], "height": {"1913": 29, "1921": 31}, "why": "Dark tree south of Main at the left of p. 22, about 1911. It is placed at the curb, where it would be 29 feet tall."},

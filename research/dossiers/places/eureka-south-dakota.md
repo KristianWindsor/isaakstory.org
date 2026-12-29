@@ -641,9 +641,18 @@ The model gives each photographer a figure and stands people where the pictures 
 | Inside | Two men behind the counter, four in the aisle and three behind the stock | The last is half hidden by a lampshade. The room is a reconstruction, so the spacing is too.[^views] |
 | Wheat market | Thirteen people and thirty teams or wagons near the camera | Fourteen more teams stand for the dense crowd farther up the yard.[^photo-store] |
 | Hunters | Two men with shotguns, a car hung with about twenty ducks, and two blurred figures under the awning | The bundles overlap, so the count is approximate. We don’t know who the men were or whose car it was.[^photo-store] |
+| Bank, p. 113 | Seven men in front of the bank | Two more in the distance are left out.[^book-copy] |
+| Knickerbocker Hotel, p. 71 | Twenty people: seven men standing on the left half and at the right end, eight sitting on chairs and a bench, a woman, a girl in a white dress, two other children and a man in the deep shade | Leaves and shadow hide the legs of most of those on the right. One more at the left edge is cut off.[^book-copy] |
+| Zion from the northeast, p. 195 | Sixty-six of the congregation: about forty by the church, among them five women at the far left and five boys standing higher than the rest, twenty-six men and boys to the right and one person in the belfry | Many more stand behind them. What raises the boys is hidden, so the bench under them is a guess.[^book-copy] |
+| Presbyterian church, p. 199 | Two women in white blouses and long dark skirts, with a baby carriage at left | The women are about 140 feet from the camera if they are 5 feet 2 to 5 feet 5 tall.[^book-copy] |
+| Straub’s store, p. 34 | Eight men on the porch | The faces are too small to compare with a portrait.[^book-copy] |
+| Roller mill, p. 113 | Twelve wagons and about twenty-five people, most of them men and boys | Five more teams and six people stand for the dense rows by the long warehouse.[^book-copy] |
+| Catholic church, p. 204 | Four men in dark suits on the top step | None is named in the book.[^book-copy] |
 | German Bank | A bareheaded man beside the tree, one at the side door and two in hats on the walk | A railing crosses the legs of the man at the door, so his place is less certain. The vehicle cut off by the right edge is left out. |
 
-The other four views have no figures clear enough to place.
+Two of these groups don’t stand on the model’s ground. People of ordinary height show how far away they were, and the line of sight to their feet then gives the ground. **At Zion** it was about two feet higher by the church than in the model and about four feet higher on Main, at 640 west and 12 south. **At the mill** the yard about 50 feet in front of the camera was some five feet lower. The model keeps the lidar’s ground, so its figures stand too low at Zion and too high at the mill. Correct the ground there before measuring anything else from these two pictures.
+
+The other views have no figures clear enough to place.
 
 The hunting postcard also carries faint writing. White script at lower right, about x 1095–1450 and y 860–950 on the 1,553 × 961 copy, may read “old picture”. Dark marks near x 690–780 and y 900–945 could be figures of a date. A sharper scan might settle both.[^photo-store]
 

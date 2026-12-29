@@ -2,6 +2,8 @@
 // from data/scenes.json. The models are period types, not portraits.
 import * as THREE from 'three';
 import { Figure, RIGS, animal, loft, wagon, wheel } from './figures.js';
+import { sweep } from './bustle.js';
+import { Stroll } from './players.js';
 import { place, sitter } from './posed.js';
 import { LAYER as L, Cuts, rgb, shade, lerp, seeded } from './kit.js';
 
@@ -116,12 +118,65 @@ function team(m, o) {
   });
 }
 
+/** A plain wooden chair. Whoever sits on it faces the same way. */
+function chair(m, o) {
+  const wood = rgb(o.pale ? 0x8b6f4d : 0x4a3626), seat = 1.28;
+  m.prism([[-.72, -.7], [.72, -.78], [.72, .78], [-.72, .7]], seat - .1, seat, P, wood, { bottom: true }); fixed(m, 0);
+  for (const s of [-1, 1]) {
+    bar(m, [.62, 0, s * .66], [.58, seat - .08, s * .62], .11, wood); bar(m, [-.78, 0, s * .62], [-.64, seat, s * .58], .11, wood); bar(m, [-.64, seat, s * .58], [-.92, 3.1, s * .62], .1, wood);
+    for (const y of [.45, .85]) bar(m, [.6, y, s * .64], [-.72, y, s * .6], .06, wood);
+    bar(m, [-.68, 1.3, s * .2], [-.86, 2.8, s * .21], .07, wood);
+  }
+  for (const y of [.5, .9]) bar(m, [.6, y, -.64], [.6, y, .64], .06, wood);
+  bar(m, [-.91, 3, -.68], [-.91, 3, .68], .07, wood, .3);
+}
+
+/** A bench without a back, `long` feet from side to side. */
+function bench(m, { long }) {
+  const wood = rgb(0x8c7a60);
+  m.prism([[-.6, -long / 2], [.6, -long / 2], [.6, long / 2], [-.6, long / 2]], 1.14, 1.28, L.plank, wood, { bottom: true }); fixed(m, 0);
+  for (const z of [-long / 2 + .5, long / 2 - .5]) bar(m, [0, 0, z], [0, 1.16, z], .9, shade(wood, .8), .12);
+}
+
+/** A pale board or slab leaning against the shop behind it. */
+function slab(m, { wide = 2.2, tall = 2.2 }) {
+  const pale = rgb(0xd3ccbb), a = [.55, 0, -wide / 2], b = [.55, 0, wide / 2], c = [0, tall, wide / 2], d = [0, tall, -wide / 2], back = p => [p[0] - .16, p[1], p[2]], uv = [[0, 0], [wide, 0], [wide, tall], [0, tall]];
+  for (const q of [[b, a, d, c], [back(a), back(b), back(c), back(d)], [d, back(d), back(c), c], [a, back(a), back(d), d], [back(b), b, c, back(c)]]) m.face(q, uv, L.stucco, pale, KEEP);
+  m.fill();
+}
+
+/** A wicker baby carriage on wooden wheels, with its handle behind. */
+function carriage(m) {
+  const wicker = rgb(0xa98a5c), frame = rgb(0x2f2926), quilt = rgb(0xe9e3d3);
+  loft(m, [[-1.25, 2.35, 0, .3, .1], [-1.1, 2.1, 0, .56, .34], [-.4, 1.92, 0, .62, .46], [.6, 1.92, 0, .6, .42], [1.35, 2.1, 0, .5, .28], [1.6, 2.35, 0, .3, .1]], 12, L.stucco, wicker, KEEP);
+  loft(m, [[-.7, 2.42, 0, .42, .1], [-.1, 2.5, 0, .55, .17], [.9, 2.46, 0, .52, .17], [1.55, 2.34, 0, .4, .1], [1.68, 2.1, 0, .36, .05]], 10, L.stucco, quilt, KEEP);
+  loft(m, [[-.85, 2.6, 0, .12, .1], [-.75, 2.68, 0, .22, .2], [-.6, 2.66, 0, .16, .14]], 8, L.stucco, quilt, KEEP); // a bonnet on the pillow
+  // The hood is folded halfway back.
+  loft(m, [[-1.5, 2.3, 0, .55, .1], [-1.55, 3, 0, .6, .34], [-1.2, 3.42, 0, .62, .3], [-.7, 3.5, 0, .6, .08]], 12, P, rgb(0x3c332f), KEEP, { across: [0, 0, 1] });
+  for (const s of [-1, 1]) {
+    bar(m, [-1.1, 2.2, s * .5], [-2.25, 3.05, s * .5], .06, frame); bar(m, [-.9, .85, s * .52], [.95, .75, s * .52], .07, frame);
+    for (const x of [-.8, .9]) bar(m, [x, .8, s * .52], [x * .9, 1.7, s * .5], .05, frame);
+    for (const [x, r] of [[-.9, .92], [.95, .72]]) { const from = m.n; wheel(m, r, s * .68, { x, spokes: 10, wide: .08, tyre: frame, wood: rgb(0x5a4430) }); m.turns('wheel', from, x, r, 0); }
+  }
+  for (const [x, y] of [[-.9, .92], [.95, .72]]) bar(m, [x, y, -.68], [x, y, .68], .06, frame);
+  bar(m, [-2.25, 3.05, -.5], [-2.25, 3.05, .5], .09, rgb(0x7a5a3a));
+}
+
+/** A full sack set on end, its neck tied. */
+function sack(m, { tall = 2.6 }) {
+  loft(m, [[0, 0, 0, .5, .44], [.02, .25, 0, .6, .5], [0, tall * .55, .03, .58, .48], [.03, tall * .86, 0, .5, .42], [.02, tall * .95, 0, .3, .26], [.03, tall, 0, .16, .14], [.04, tall + .16, .02, .24, .16]], 10, L.stucco, rgb(0xd9ccb0), KEEP);
+}
+
 const THINGS = {
+  sack, chair, bench, slab, 'baby carriage': carriage,
   'touring car': m => touring(m),
   'farm wagon': (m, o) => team(m, o),
   ducks: (m, o, local) => ducks(m, o.line.map(local), o.count),
   shotgun: (m, o, local) => shotgun(m, local(o.muzzle)),
 };
+
+/** What a crash and a passer-by run into. Whatever isn't here hangs or leans on something else. */
+const SIZES = { chair: { half: .8, width: .8, mass: .05 }, bench: { half: .7, width: 2.4, mass: .08 }, slab: { half: .4, width: 1.1, mass: .06 }, 'touring car': { half: 5.6, width: 2.7, tall: 6, mass: .3 }, 'farm wagon': { half: 5.2, width: 2.65, mass: .35 } };
 
 /** How far away someone in a picture still answers a tap. A roof is seen from the air. */
 export const reachOf = view => view.elevated ? 300 : 125;
@@ -130,45 +185,97 @@ export const reachOf = view => view.elevated ? 300 : 125;
 export function reserve(life, scenes, views) {
   life.clearings = scenes.flatMap(s => s.clear || []);
   life.posts = [];
+  life.photographed = new Map(); // the wagons of each photograph, in the order of scenes.json
   for (const v of views) if (!v.inside && !v.elevated) {
     const [x, z] = v.position, a = turned(v.bearing), dx = Math.cos(a), dz = Math.sin(a);
-    life.placed.push({ x: x - dx * 1.6, z: z - dz * 1.6, dx, dz, long: 7, wide: 4, r: 4.5 });
+    life.placed.push({ x: x - dx * 1.6, z: z - dz * 1.6, dx, dz, long: 7, wide: 4, r: 4.5, tripod: true });
     life.posts.push([x, z], [x - dx * 3.3, z - dz * 3.3]);
   }
-  for (const s of scenes) for (const [kind, x, z, heading, hide] of [...(s.rigs || []), ...(life.density < 1 ? [] : s.crowd || [])]) {
-    const a = turned(heading);
-    life.put(kind, x, z, Math.cos(a), Math.sin(a), { force: true, photo: s.view, color: HIDES[hide] ?? null, lift: kind === 'boxcar' ? .75 : 0 });
+  for (const s of scenes) {
+    const rigs = [];
+    for (const [kind, x, z, heading, hide] of [...(s.rigs || []), ...(life.density < 1 ? [] : s.crowd || [])]) {
+      const a = turned(heading);
+      life.put(kind, x, z, Math.cos(a), Math.sin(a), { force: true, photo: s.view, color: HIDES[hide] ?? null, lift: kind === 'boxcar' ? .75 : 0 });
+      rigs.push(life.lists.get(kind).at(-1));
+    }
+    life.photographed.set(s.view, rigs);
+    // Keep the way free for those that back up or drive round.
+    for (const round of s.rounds || []) if (rigs[round.rig]) for (const [x, z, dx, dz] of sweep(rigs[round.rig], round)) life.placed.push({ x, z, dx, dz, long: 13, wide: 6.5, r: 7.5, way: true });
   }
+}
+
+const point = new THREE.Vector3();
+/** What a tap on somebody can hit, wherever they are just now. */
+const around = p => p.person ? new THREE.Box3(new THREE.Vector3(p.x - .9, p.y - (p.low ? 1.7 : .1), p.z - .9), new THREE.Vector3(p.x + .9, p.y + (p.low ? 3.4 : p.tall + .5), p.z + .9))
+  : new THREE.Box3(new THREE.Vector3(p.x - 1.8, p.y, p.z - 1.8), new THREE.Vector3(p.x + 1.8, p.y + 3.4, p.z + 1.8));
+/** And on a wagon and its team. */
+function yoked(life, q) {
+  const y = life.h(q.x, q.z), reach = RIGS[q.name].long > 12 ? 13 : 5.5, r = 2.6;
+  return new THREE.Box3().setFromPoints([-5.3, reach].flatMap(u => [-r, r].map(v => new THREE.Vector3(q.x + q.dx * u - q.dz * v, y, q.z + q.dz * u + q.dx * v)))).expandByPoint(point.set(q.x, y + 7, q.z));
 }
 
 /** Build the posed figures. Everyone standing on a building leaves the scene with it. */
 export function stage(life, scenes, views) {
-  const group = new THREE.Group(), levels = life.town.levels || {};
+  const group = new THREE.Group(), levels = life.town.levels || {}, rooms = new Map(), { players } = life;
   life.fixtures = [];
   for (const s of scenes) {
     const view = views.find(v => v.id === s.view), [lensX, lensZ, above] = view.position, lens = life.h(lensX, lensZ) + above, layers = new Map();
-    const layer = on => { if (!layers.has(on)) { const m = new Figure(); layers.set(on, { m, hits: [], cuts: new Cuts(m) }); } return layers.get(on); };
+    // What stands still and who moves, on the ground and on each building
+    const layer = on => {
+      if (!layers.has(on)) { const m = new Figure(), acting = new Figure(); layers.set(on, { m, acting, still: [], moving: [], cuts: new Cuts(m), parts: new Cuts(acting), limb: [], ease: [], easeNormal: [] }); }
+      return layers.get(on);
+    };
+    const level = o => { const [x, z] = o.at; return o.on === 'stairs' ? levels.stairs(z) : o.on === 'floor' ? levels.floor : life.h(x, z) + (o.on || 0); };
+    const loose = o => !o.building && o.on !== 'floor', rigs = life.photographed.get(s.view), solid = [];
     const add = (o, draw, reach, hung) => {
-      const { m, hits, cuts } = layer(o.building || ''), first = m.n, [x, z] = o.at;
-      const y = o.on === 'stairs' ? levels.stairs(z) : o.on === 'floor' ? levels.floor : life.h(x, z) + (o.on || 0);
+      const { m, still, cuts } = layer(o.building || ''), first = m.n, [x, z] = o.at, y = level(o);
       draw(m, x, y, z);
       const box = new THREE.Box3(), p = new THREE.Vector3();
       for (let i = first; i < m.n; i++) box.expandByPoint(p.fromArray(m.pos, i * 3));
-      hits.push(box.expandByScalar(.15));
-      // Keep the photograph batched until this particular sitter or car is hit.
+      still.push(box.expandByScalar(.15));
+      // Keep the photograph batched until this particular car or chair is hit.
       const q = cuts.piece({ x, z, lift: y - life.h(x, z), ...reach });
-      if (!hung && !o.building && o.on !== 'floor') life.fixtures.push(q);
+      if (!hung && loose(o)) life.fixtures.push(q);
       return q;
     };
+    /** Somebody who moves, drawn on the spot and facing +x. `draw` returns the scale. */
+    const act = (o, draw, more) => {
+      const { acting: m, parts, limb, ease, easeNormal, moving } = layer(o.building || ''), first = m.n, index = players.list.length, [x, z] = o.at, y = level(o);
+      Object.assign(m, { limbs: [[first, 0]], eased: [], coarse: o.plain ? .55 : 0 });
+      const scale = draw(m), low = o.seated ? -2.62 * scale : 0;
+      m.fill();
+      for (let i = 0; i < m.limbs.length; i++) for (let k = m.limbs[i][0], to = m.limbs[i + 1]?.[0] ?? m.n; k < to; k++) { limb.push(index, m.limbs[i][1], low); ease.push(0, 0, 0); easeNormal.push(m.nor[k * 4], m.nor[k * 4 + 1], m.nor[k * 4 + 2], 0); }
+      for (const { first: a, count, from, relaxed } of m.eased) for (let k = 0; k < count; k++) for (let j = 0; j < 3; j++) {
+        ease[(a + k) * 3 + j] = relaxed.pos[(from + k) * 3 + j] * scale - m.pos[(a + k) * 3 + j];
+        easeNormal[(a + k) * 4 + j] = relaxed.nor[(from + k) * 4 + j];
+      }
+      for (const { from, to, pivot } of m.moves.splice(0)) for (let k = from; k < to; k++) { limb[k * 3 + 1] = 7; ease.splice(k * 3, 3, ...pivot); }
+      const p = players.add({ scene: s.view, building: o.building, on: o.on || 0, scale, tall: o.tall || 5.6, low, ...more, mark: { x, y, z, yaw: more.yaw } });
+      parts.piece(p);
+      moving.push(p);
+      if (loose(o)) life.fixtures.push(p);
+      return p;
+    };
+    /** Whatever stands on a wagon goes with it. */
+    const aboard = ({ on, at: [x, z] }) => on > 3 && rigs.find(q => { const a = x - q.x, b = z - q.z; return Math.abs(a * q.dx + b * q.dz) < 5.4 && Math.abs(b * q.dx - a * q.dz) < 2.2; });
+    const board = (p, rig) => Object.assign(p, { rig, angle: Math.atan2(rig.dz, rig.dx), fixed: true, at: point.copy(p.mark).applyMatrix4(new THREE.Matrix4().copy(rig.m).invert()).toArray() });
     let car;
     for (const o of s.things || []) {
-      const a = turned(o.heading ?? 90), c = Math.cos(a), d = Math.sin(a), size = { 'touring car': { half: 5.6, width: 2.7, tall: 6, mass: .3 }, 'farm wagon': { half: 5.2, width: 2.65, mass: .35 } }[o.kind], from = new Figure(), horses = from.pieces = [];
+      const under = aboard(o);
+      if (under) { board(act(o, m => { THINGS[o.kind](m, o); return 1; }, { kind: 'prop', person: false, yaw: turned(o.heading ?? 90), mass: .06, boxes: [[0, 1.3, 0, 1.2, 2.6, 1.2]] }), under); continue; }
+      if (o.strolls) { // pushed along by whoever strolls with it
+        act(o, m => { THINGS[o.kind](m, o); return 1; }, { kind: 'prop', person: false, yaw: turned(o.heading ?? 90), mass: .08, wheel: 1, walks: o.walks, stroll: true, boxes: [[0, 1.5, 0, 3.6, 3, 1.8]] });
+        continue;
+      }
+      const a = turned(o.heading ?? 90), c = Math.cos(a), d = Math.sin(a), size = SIZES[o.kind], from = new Figure(), horses = from.pieces = [];
       const q = add(o, (m, x, y, z) => {
         const first = m.n; // A fresh figure keeps shared builders away from what is already drawn.
         THINGS[o.kind](from, o, ([px, pz, up]) => [(px - x) * c + (pz - z) * d, life.h(px, pz) + up - y, (pz - z) * c - (px - x) * d]);
         from.fill();
         append(m, from); place(m, first, { x, y, z, turn: a });
       }, { dx: c, dz: d, ...(size || { mass: .05 }) }, !size);
+      // Nobody walks through it.
+      if (size) for (const u of size.half > 2 ? [-size.half * .6, 0, size.half * .6] : [0]) solid.push({ x: o.at[0] + c * u, z: o.at[1] + d * u, r: Math.max(size.width, size.half > 2 ? size.half * .4 : size.half) + .7 });
       if (o.kind === 'touring car') { car = q; car.pieces = [car]; }
       else if (!size && !o.building) car?.pieces.push(q); // the ducks hang from the car and the guns lean on it
       if (horses.length) {
@@ -181,30 +288,44 @@ export function stage(life, scenes, views) {
         layer(o.building || '').cuts.ranges.push(...q.pieces.map(p => p.range));
       }
     }
-    for (const o of s.people || []) add(o, (m, x, y, z) => {
-      const face = o.face === undefined ? Math.atan2(lensZ - z, lensX - x) : turned(o.face), c = Math.cos(face), d = Math.sin(face), first = m.n;
+    // A phone shows a crowd with fewer people in it.
+    for (const o of [...(s.people || []), ...(life.density < 1 ? [] : s.others || [])]) {
+      const [x, z] = o.at, y = level(o), face = o.face === undefined ? Math.atan2(lensZ - z, lensX - x) : turned(o.face), c = Math.cos(face), d = Math.sin(face);
       // Most people look at the camera. Otherwise `look` gives the compass heading of the face.
       const aim = o.look === undefined ? Math.atan2(lensZ - z, lensX - x) : turned(o.look), look = Math.max(-1.25, Math.min(1.25, Math.atan2(Math.sin(aim - face), Math.cos(aim - face))));
-      const tall = o.tall || 5.6, k = tall / (4.94 + .77 * (tall < 3.9 ? 1.24 : tall < 4.9 ? 1.1 : 1));
+      const tall = o.tall || 5.6, k = tall / (4.94 + .77 * (tall < 3.9 ? 1.24 : tall < 4.9 ? 1.1 : 1)), touching = (o.hands || []).some(Array.isArray);
       const hands = (o.hands || ['down', 'down']).map(q => Array.isArray(q) ? [((q[0] - x) * c + (q[1] - z) * d) / k, (life.h(q[0], q[1]) + q[2] - y) / k, ((q[1] - z) * c - (q[0] - x) * d) / k] : q);
-      sitter(m, o, hands, look);
-      place(m, first, { x, y, z, turn: face });
-    }, { person: true, dx: 1, dz: 0, half: .6, width: .6, tall: o.tall || 5.6 });
-    if (s.rigs) {
-      const { hits } = layer('');
-      for (const list of life.lists.values()) for (const q of list) if (q.photo === s.view) {
-        const y = life.h(q.x, q.z), reach = RIGS[q.name].long > 12 ? 13 : 5.5, r = 2.6;
-        hits.push(new THREE.Box3().setFromPoints([-5.3, reach].flatMap(u => [-r, r].map(v => new THREE.Vector3(q.x + q.dx * u - q.dz * v, y, q.z + q.dz * u + q.dx * v)))).expandByPoint(new THREE.Vector3(q.x, y + 7, q.z)));
+      const fixed = touching || o.seated || typeof o.on === 'string', rig = aboard(o);
+      const p = act(o, m => sitter(m, touching && !o.strolls ? { ...o, holds: true } : o, hands, look), { kind: 'person', person: true, yaw: face, fixed, stay: fixed || o.stay, long: /skirt/.test(o.legs) || /overcoat/.test(o.coat), stroll: !!o.strolls, walks: o.walks });
+      if (rig) board(p, rig);
+    }
+    const party = (players.groups.get(s.view) || []).filter(p => p.stroll);
+    if (party.length) {
+      const mean = k => party.reduce((n, p) => n + p.mark[k], 0) / party.length, stroll = new Stroll(s.stroll, [mean('x'), mean('z')]), { x, z, dx, dz } = stroll.at(0);
+      for (const p of party) Object.assign(p, { stroll, beside: [(p.mark.x - x) * dx + (p.mark.z - z) * dz, (p.mark.z - z) * dx - (p.mark.x - x) * dz] });
+    }
+    rooms.set(s.view, { solid, room: s.floors });
+    layers.forEach(({ m, acting, still, moving, cuts, parts, limb, ease, easeNormal }, on) => {
+      const perch = on ? life.survey.buildings.findIndex(b => b.id === on) : -1, wagons = on || !rigs.length ? [] : rigs;
+      const show = (mesh, hits) => { mesh.receiveShadow = true; mesh.userData = { view, far: reachOf(view), perch, get hits() { return hits(); } }; group.add(mesh); return mesh; };
+      if (m.n || wagons.length) {
+        const mesh = show(new THREE.Mesh(m.geometry(), life.plain), () => [...still, ...wagons.filter(q => !q.flying && !q.claimed).map(q => yoked(life, q))]);
+        cuts.on(mesh);
+        mesh.castShadow = true;
       }
-    }
-    for (const [on, { m, hits, cuts }] of layers) {
-      const mesh = new THREE.Mesh(m.geometry(), life.plain);
-      cuts.on(mesh);
-      mesh.castShadow = mesh.receiveShadow = true;
-      mesh.userData = { view, hits, far: reachOf(view), perch: on ? life.survey.buildings.findIndex(b => b.id === on) : -1 };
-      group.add(mesh);
-    }
+      if (!acting.n) return;
+      const g = acting.geometry();
+      g.setAttribute('limb', new THREE.Float32BufferAttribute(limb, 3));
+      g.setAttribute('ease', new THREE.Float32BufferAttribute(ease, 3));
+      g.setAttribute('easeNormal', new THREE.BufferAttribute(new Int8Array(easeNormal), 4, true));
+      const mesh = show(new THREE.Mesh(g, life.acting), () => moving.filter(p => !p.flying).map(around));
+      parts.on(mesh);
+      // They walk away from where they were drawn, so three.js can't tell whether they are in sight.
+      mesh.frustumCulled = false;
+      life.casts(mesh, life.darkPlayers);
+    });
   }
+  players.ready(rooms);
   life.staged = group;
   life.add(group);
 }

@@ -1,5 +1,7 @@
 // The one material that covers buildings, vehicles and fences, and the haze shared with ground and sky.
 import * as THREE from 'three';
+import { live } from './light.js';
+import { PLAY } from './players.js';
 
 /** Uniforms every surface shares. */
 export const air = {
@@ -28,23 +30,55 @@ const MATTER = [ // roughness, metalness, relief, how well it holds snow
   [0.95, 0, 1.2, 1], [0.42, 0.45, 1, 0.9], [0.98, 0, 1, 1], [0.93, 0, 1, 0.75], [0.93, 0, 1, 0.3], [0.93, 0, 1.2, 0.8], [0.68, 0, 0, 0.35], [0.09, 0, 0, 0], [0.75, 0, 0, 0.1],
 ];
 
+/**
+ * How horses, wagons and people of the everyday town move. `gait` says what a vertex belongs to: 1 a limb (reach, hip
+ * and side), 2 a wheel (its center), 3 a horse's neck, 4 its tail and 5 somebody's head (each with its pivot).
+ * `stride` swings the limbs of whatever never stops. `stir` is set every frame instead (see bustle.js).
+ */
+const GAIT = /* glsl */`
+attribute vec4 gait, stir; attribute vec2 stride;
+void swing( inout vec2 p, vec2 pivot, float a ) { float c = cos( a ), s = sin( a ); p -= pivot; p = pivot + vec2( p.x * c - p.y * s, p.x * s + p.y * c ); }
+void tread( inout vec3 p, float time ) {
+  float who = float( gl_InstanceID ) * 1.7 + gait.z * 2.3, now = smoothstep( 0.82, 1.0, sin( time * 0.31 + who * 1.9 ) ) * stir.w;
+  if ( gait.w < 1.5 ) {
+    float up = max( gait.y - p.y, 0.0 ), side = gait.z * 3.1416, turn = stir.y + side;
+    p.x += ( sin( time * stride.x + stride.y + side ) * step( 0.01, stride.x ) + sin( turn ) * stir.x ) * gait.x * up * 0.36;
+    if ( gait.x > 0.0 ) p.y += up / gait.y * 0.42 * ( stir.x * max( 0.0, cos( turn ) ) + ( gait.x > 0.9 && gait.z < 0.1 && p.x > 0.0 ? now * max( 0.0, sin( time * 5.0 ) ) : 0.0 ) );
+  } else if ( gait.w < 2.5 ) swing( p.xy, gait.xy, - stir.z / gait.y );
+  else if ( gait.w < 3.5 ) {
+    float a = 0.07 * sin( time * 0.8 + who ) + 0.05 * sin( time * 1.9 + who * 2.0 ) - 0.3 * smoothstep( 0.35, 0.9, sin( time * 0.17 + who ) ) + 0.13 * now * sin( time * 6.0 );
+    float far = smoothstep( 0.0, 2.2, length( p.xy - gait.xy ) );
+    swing( p.xy, gait.xy, ( a * stir.w + 0.06 * stir.x * sin( stir.y * 2.0 ) ) * far ); p.z += 0.22 * far * stir.w * sin( time * 0.43 + who * 1.3 );
+  } else if ( gait.w < 4.5 ) p.z += max( 0.0, gait.y - p.y ) * stir.w * ( 0.05 * sin( time * 1.1 + who ) + 0.34 * smoothstep( 0.3, 0.9, sin( time * 0.7 + who * 2.7 ) ) * sin( time * 5.5 + who ) );
+  else swing( p.xz, gait.xz, 0.75 * stir.w * sin( time * 0.37 + who ) * sin( time * 0.23 + who * 2.0 ) );
+}
+`;
+
 function patch(material, state) {
   material.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, air, material.userData.uniforms);
+    Object.assign(s.uniforms, air, live, material.userData.uniforms);
     s.vertexShader = s.vertexShader.replace('#include <common>', /* glsl */`#include <common>
       attribute vec4 tint; attribute vec2 meta; uniform highp sampler2D uState;
       varying vec4 vTint; varying vec2 vSkin; varying vec3 vWorld; varying vec3 vUp; flat varying float vLayer; flat varying vec4 vState;
       #ifdef USE_GAIT
-        attribute vec3 gait; attribute vec2 stride; uniform float uTime;
+        uniform float uTime; ${GAIT}
+      #endif
+      #ifdef USE_PLAYERS
+        ${PLAY}
       #endif`)
-      .replace('#include <begin_vertex>', /* glsl */`#include <begin_vertex>
+      .replace('#include <beginnormal_vertex>', /* glsl */`#include <beginnormal_vertex>
+      vec3 stood = position, facing = objectNormal;
+      #ifdef USE_PLAYERS
+        play( stood, facing ); objectNormal = facing;
+      #endif`)
+      .replace('#include <begin_vertex>', /* glsl */`vec3 transformed = stood;
       vState = texelFetch( uState, ivec2( int( meta.y + 0.5 ), 0 ), 0 ); transformed.y = mix( vState.w, transformed.y, vState.x );
       #ifdef USE_GAIT
-        transformed.x += sin( uTime * stride.x + stride.y + gait.z * 3.1416 ) * gait.x * max( gait.y - transformed.y, 0.0 ) * 0.36 * step( 0.01, stride.x );
+        tread( transformed, uTime );
       #endif
       vTint = vec4( pow( tint.rgb, vec3( 2.2 ) ), tint.a ); vSkin = uv; vLayer = meta.x;`)
       .replace('#include <project_vertex>', /* glsl */`
-      vec4 wp = vec4( transformed, 1.0 ); vec3 wn = normal;
+      vec4 wp = vec4( transformed, 1.0 ); vec3 wn = facing;
       #ifdef USE_INSTANCING
         wp = instanceMatrix * wp; wn = mat3( instanceMatrix ) * wn;
       #endif
@@ -86,11 +120,24 @@ function patch(material, state) {
 }
 
 export class TownMaterial extends THREE.MeshStandardMaterial {
-  constructor(skins, state, signs = null, walks = false, matter = MATTER) {
-    super({ fog: false }); if (walks) this.defines.USE_GAIT = 1;
-    this.userData.uniforms = { uWalls: { value: skins.color }, uRelief: { value: skins.relief }, uState: { value: state }, uSigns: { value: signs }, uMatter: { value: matter.map((m) => new THREE.Vector4(...m)) } };
+  /** `moves` is 'gait' for the everyday town on its feet and 'players' for the people of the photographs. */
+  constructor(skins, state, signs = null, moves = null, matter = MATTER) {
+    super({ fog: false }); this.defines.USE_LIVE = 1; if (moves) this.defines['USE_' + moves.toUpperCase()] = 1;
+    this.userData.uniforms = { uWalls: { value: skins.color }, uRelief: { value: skins.relief }, uState: { value: state }, uSigns: { value: signs }, uMatter: { value: matter.map((m) => new THREE.Vector4(...m)) }, ...(moves === 'players' && { uPlayers: { value: null } }) };
     patch(this);
   }
+}
+
+/** What the moving shadows are drawn with. It bends a figure the same way. */
+export function darkness(moves, uniforms) {
+  const m = new THREE.MeshBasicMaterial({ colorWrite: false });
+  m.onBeforeCompile = (s) => {
+    Object.assign(s.uniforms, air, uniforms);
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + (moves === 'players' ? PLAY : ''))
+      .replace('#include <begin_vertex>', moves === 'players' ? 'vec3 transformed = position, facing = normal; play( transformed, facing );' : '#include <begin_vertex>');
+  };
+  m.customProgramCacheKey = () => 'darkness-' + moves;
+  return m;
 }
 
 /** Depth pass that follows the same rising and sinking of buildings. */

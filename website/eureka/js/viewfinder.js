@@ -25,9 +25,11 @@ export class Viewfinder {
    * `overlay` paints that photograph into the last frame. `returned` runs when
    * the visitor has the camera back. `crossings` aim the tour at landmarks
    * between photographs where the shortest turn would lose sight of town.
+   * `punctual` tells whether everybody can walk to their place in a picture in
+   * so many seconds.
    */
-  constructor({ renderer, scene, camera, controls, terrain, sun, atlas, still, area, plate, overlay, returned, crossings = [] }) {
-    Object.assign(this, { renderer, scene, camera, controls, terrain, sun, atlas, still, area, plate, overlay, returned, crossings });
+  constructor({ renderer, scene, camera, controls, terrain, sun, atlas, still, area, plate, overlay, returned, crossings = [], punctual = () => true }) {
+    Object.assign(this, { renderer, scene, camera, controls, terrain, sun, atlas, still, area, plate, overlay, returned, crossings, punctual });
     this.view = null;     // the photograph in the viewfinder
     this.move = null;     // the camera on its way to it, or back
     this.operator = null; // the photographer who has stepped out of the way
@@ -208,7 +210,7 @@ export class Viewfinder {
     const pan = around(e.y, yaw) - sweep / 2;
     const far = a.p.distanceTo(b.p), turn = via ? Math.abs(sweep) : a.q.angleTo(b.q);
     const rise = Math.max(0, clamp((far - 80) * .2, 0, 170) - Math.abs(a.p.y - b.p.y) / 2);
-    const seconds = far + turn < .1 ? .3 : clamp(Math.max(1 + Math.sqrt(far) * .105, .5 + turn * 1.35), 1.4, via ? 5.5 : 4.8);
+    let seconds = far + turn < .1 ? .3 : clamp(Math.max(1 + Math.sqrt(far) * .105, .5 + turn * 1.35), 1.4, via ? 5.5 : 4.8);
     // Swing round what the camera faces on the way, instead of passing over it.
     const way = b.p.clone().sub(a.p).setY(0).normalize();
     const out = new THREE.Vector3(Math.sin(yaw), 0, Math.cos(yaw)).projectOnPlane(way).multiplyScalar(Math.min(far * .4, 120) * smooth(0, 1.5, turn));
@@ -230,7 +232,10 @@ export class Viewfinder {
         // From afar nobody sees the people of a photograph come and go, so let them change halfway there.
         // Nearby they change under the fade, or on landing if the camera is moving already.
         const swap = aged ? 0 : far > NEAR ? .5 : before ? 1 : 0;
-        if (swap && this.plain) this.uncover();
+        // Someone who can't walk to the picture in time has to change places under the last frame.
+        if (swap && this.plain && (!to || this.punctual(to.id, seconds))) this.uncover();
+        // Nothing can cover them in mid-flight. Turning back to people in full view, take a little longer.
+        if (before && to && this.set?.view?.id === to.id) while (seconds < 6 && !this.punctual(to.id, seconds)) seconds += .2;
         const dissolve = aged ? .6 : this.cover ? .3 : 0;
         const overlook = via ? 1 : views.every(v => v && !v.elevated) ? smooth(100, 160, rise) : 0;
         return { from: a, bend, seconds, ease: sway, dissolve, swap, set: this.set, overlook, via, sweep, pan,
@@ -445,6 +450,12 @@ export class Viewfinder {
     if (wanted()) this.fresh = true; // the new town will stall the next frame
   }
 
+  /** The photograph to pose for, and the seconds until the camera gets there. None are left once it has. */
+  get due() {
+    const { view, move } = this;
+    return view && { scene: view.id, left: move ? (1 - move.t) * move.seconds : 0 };
+  }
+
   /** The photograph whose people are in the street just now, if any, and the photographer out of the way. */
   get cast() {
     const { move, view, operator } = this;
@@ -506,7 +517,7 @@ export class Viewfinder {
   /** On open ground a step to one side of the tripod, still facing the picture. */
   beside(view, life) {
     const c = this.controls, [x, z] = view.position, { yaw, look } = aim(view), from = offset(view);
-    const things = [...life.fixtures.filter(q => q.x !== undefined), ...life.placed.filter(q => q.long < 34)];
+    const things = [...life.fixtures.filter(q => q.x !== undefined), ...life.placed.filter(q => q.long < 34 && !q.way)];
     const open = ([a, b]) => c.free(a, b, 2.4) && c.free((a + x) / 2, (b + z) / 2, 1)
       && things.every(q => Math.hypot(q.x - a, q.z - b) > Math.min(q.half || q.r || 1, 6) + 2);
     const spots = [[2.5, 4.5], [2.5, -4.5], [0, 6], [0, -6], [6, 7], [6, -7], [-3, 8], [-3, -8], [-10, 5], [-10, -5], [-16, 0]].map(q => from(...q));

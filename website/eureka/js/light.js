@@ -4,7 +4,20 @@ import * as THREE from 'three';
 
 const chunk = THREE.ShaderChunk.shadowmap_pars_fragment, from = chunk.indexOf('float getSunShadow('), to = chunk.indexOf('#endif', chunk.indexOf('return shadow;', chunk.indexOf('SUN_LIGHT_CASCADES - 1')));
 THREE.ShaderChunk.shadowmap_pars_fragment = chunk.slice(0, from) + /* glsl */`
-float getSunShadow(
+#ifdef USE_LIVE
+uniform highp sampler2DShadow uLive; uniform mat4 uToLive; uniform float uLiveTexel;
+// Whoever moves has a small shadow map to themselves, drawn afresh for every frame.
+float liveShadow( vec3 p ) {
+  vec4 q = uToLive * vec4( p, 1.0 );
+  if ( q.w < 0.5 ) return 1.0;
+  vec2 e = abs( q.xy * 2.0 - 1.0 ); float edge = max( e.x, e.y ), r = uLiveTexel * 0.8, z = q.z - 0.0002;
+  if ( edge > 1.0 || z > 1.0 ) return 1.0;
+  float s = texture( uLive, vec3( q.xy + vec2( r, r * 0.4 ), z ) ) + texture( uLive, vec3( q.xy + vec2( - r * 0.4, r ), z ) )
+    + texture( uLive, vec3( q.xy - vec2( r, r * 0.4 ), z ) ) + texture( uLive, vec3( q.xy - vec2( - r * 0.4, r ), z ) );
+  return mix( s * 0.25, 1.0, smoothstep( 0.85, 1.0, edge ) );
+}
+#endif
+float stillShadow(
   #if defined( SHADOWMAP_TYPE_PCF )
     sampler2DShadow shadowMap,
   #else
@@ -19,6 +32,19 @@ float getSunShadow(
   if ( ia > 0.97 ) return wide;
   float close = getShadow( shadowMap, s.shadowMapSize, s.shadowIntensity, s.shadowBias, s.shadowRadius, a );
   return mix( close, wide, smoothstep( 0.82, 0.97, ia ) );
+}
+float getSunShadow(
+  #if defined( SHADOWMAP_TYPE_PCF )
+    sampler2DShadow shadowMap,
+  #else
+    sampler2D shadowMap,
+  #endif
+  SunLightShadow s, int k ) {
+  float shadow = stillShadow( shadowMap, s, k );
+  #ifdef USE_LIVE
+    if ( shadow > 0.0 ) shadow = min( shadow, liveShadow( vSunShadowWorldPosition.xyz + vSunShadowWorldNormal * 0.05 ) );
+  #endif
+  return shadow;
 }
 ` + chunk.slice(to);
 
@@ -65,6 +91,44 @@ export class Sun extends THREE.Light {
     if (gx === n.x && gz === n.z && n.w === step) return false;
     n.x = gx; n.z = gz; n.w = n.d = step; s.needsUpdate = true; return true;
   }
+}
+
+/** What a surface needs to show the moving shadows. The matrix is empty while there are none. */
+export const live = { uLive: { value: null }, uToLive: { value: new THREE.Matrix4().multiplyScalar(0) }, uLiveTexel: { value: 1 / 2048 } };
+
+/** The shadows of the people and wagons that move, round the place the visitor looks at. */
+export class LiveShadow {
+  constructor(size) {
+    this.size = size;
+    this.map = new THREE.WebGLRenderTarget(size, size, { depthTexture: new THREE.DepthTexture(size, size) });
+    Object.assign(this.map.depthTexture, { compareFunction: THREE.LessEqualCompare, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
+    this.camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 1, 800);
+    this.dark = new THREE.Scene();
+  }
+
+  /** `list` has meshes, and in `userData.dark` the material that each casts its shadow with. `y` is the height of the ground there. */
+  draw(renderer, sun, { x, y, z, reach }, list) {
+    const { camera, dark, map, size } = this, dir = P.copy(sun.position).normalize().clone(), half = Math.min(210, Math.max(75, reach * .62)), texel = 2 * half / size;
+    X.crossVectors(UP, dir).normalize(); Y.crossVectors(dir, X);
+    P.set(x, y, z);
+    const u = Math.round(P.dot(X) / texel) * texel, v = Math.round(P.dot(Y) / texel) * texel;
+    Object.assign(camera, { left: -half, right: half, top: half, bottom: -half });
+    camera.position.copy(X).multiplyScalar(u).addScaledVector(Y, v).addScaledVector(dir, P.dot(dir) + 400);
+    camera.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, Y, dir));
+    camera.updateProjectionMatrix(); camera.updateMatrixWorld(true);
+    live.uToLive.value.makeTranslation(.5, .5, .5).scale(X.setScalar(.5)).multiply(camera.projectionMatrix).multiply(camera.matrixWorldInverse);
+    live.uLive.value = map.depthTexture; live.uLiveTexel.value = 1 / size;
+    const own = list.map(mesh => mesh.material);
+    list.forEach(mesh => { mesh.material = mesh.userData.dark; });
+    dark.children = list;
+    renderer.setRenderTarget(map); renderer.render(dark, camera); renderer.setRenderTarget(null);
+    list.forEach((mesh, i) => { mesh.material = own[i]; });
+    dark.children = [];
+  }
+
+  static off() { live.uToLive.value.multiplyScalar(0); }
+
+  dispose() { LiveShadow.off(); live.uLive.value = null; this.map.depthTexture.dispose(); this.map.dispose(); }
 }
 
 /** Direction to the sun at Eureka, 45.77 N, for a date and local solar time. x east, y up, z south. */
