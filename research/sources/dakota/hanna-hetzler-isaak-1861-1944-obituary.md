@@ -7,6 +7,7 @@ alternate_url: "https://www.newspapers.com/article/the-sioux-city-journal-obitua
 language: en
 copyright: "Copyright status undetermined; retained for research."
 transcription: "Screenshot of newspaper clipping transcribed by ChatGPT."
+note: "The birthplace conflicts with the censuses, which put her parents at La Grange, Missouri, in 1860 and 1870."
 place: "Eureka, South Dakota"
 period: "1861–1944"
 people:
