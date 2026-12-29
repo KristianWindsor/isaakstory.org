@@ -9,7 +9,7 @@ const HIDE = [1, 1, 1], LEATHER = rgb(0x3a2a20), MANE = rgb(0x231c18), HOOF = rg
 
 /** Smooth body through elliptical rings: [x, y, z, half-width, half-depth]. */
 export function loft(m, rings, sides, layer, c, ao = OWN, { across = null, tag = null } = {}) {
-  if (m.fill) m.fill(); const first = m.n, P3 = rings.map((r) => r.slice(0, 3));
+  if (m.fill) m.fill(); if (m.coarse) sides = Math.max(5, Math.round(sides * m.coarse)); const first = m.n, P3 = rings.map((r) => r.slice(0, 3));
   rings.forEach((r, i) => {
     const a = P3[Math.max(0, i - 1)], b = P3[Math.min(rings.length - 1, i + 1)], t = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], l = Math.hypot(...t) || 1; t[0] /= l; t[1] /= l; t[2] /= l;
     let s = across || [0, 0, 1]; const d = s[0] * t[0] + s[1] * t[1] + s[2] * t[2]; s = [s[0] - t[0] * d, s[1] - t[1] * d, s[2] - t[2] * d]; const sl = Math.hypot(...s) || 1; s = s.map((q) => q / sl);
@@ -24,7 +24,17 @@ export function loft(m, rings, sides, layer, c, ao = OWN, { across = null, tag =
 }
 /** A mesher that also records how each vertex swings when the figure walks. */
 export class Figure extends Mesher {
-  constructor() { super(6000); this.gait = []; }
+  constructor() { super(6000); this.gait = []; this.moves = []; }
+  /** Everything since vertex `from` turns about a pivot: a `wheel`, or the `neck`, `tail` or `head` of a horse or person. */
+  turns(what, from, x, y, z) { this.moves.push({ code: { wheel: 2, neck: 3, tail: 4, head: 5 }[what], from, to: this.n, pivot: [x, y, z] }); }
+  /** The `gait` of every vertex, as materials.js wants it. */
+  gaits() {
+    const a = new Float32Array(this.n * 4);
+    this.fill();
+    for (let i = 0; i < this.n; i++) { for (let k = 0; k < 3; k++) a[i * 4 + k] = this.gait[i * 3 + k]; a[i * 4 + 3] = 1; }
+    for (const { code, from, to, pivot } of this.moves) for (let i = from; i < to; i++) a.set([...pivot, code], i * 4);
+    return a;
+  }
   /** Note where a horse or a person begins, if anyone wants to know. A crash parts them from their wagon there. */
   begin(what, u, v) { if (this.pieces) { this.fill(); this.pieces.push({ what, u, v, start: this.n, firstIndex: this.m }); } }
   v(...a) { const n = super.v(...a); return n; }
@@ -54,12 +64,15 @@ export function animal(m, ox, x, z, { yoke = false, phase = 0, saddle = false } 
   const K = ox ? OX : HORSE, at = (r, dz = 0) => r.map(([a, b, w, h]) => [a + x, b, z + dz, w, h]); loft(m, at(K.body), 10, P, HIDE);
   parts.neck = m.n;
   loft(m, at(K.neck), 8, P, HIDE); loft(m, at(K.head), 8, P, HIDE);
+  const pivot = ox ? [x + 1.7, 4, z] : [x + 1.45, 4.6, z];
+  m.turns?.('neck', parts.neck, ...pivot);
   parts.tail = m.n;
   loft(m, at(K.tail), 5, P, ox ? HIDE : MANE, ox ? OWN : KEEP);
+  m.turns?.('tail', parts.tail, x + K.tail[0][0], K.tail[0][1], z);
   parts.legs = [];
   [[K.fore, 0.42, 0], [K.fore, -0.42, 1], [K.hind, 0.44, 1], [K.hind, -0.44, 0]].forEach(([r, dz, ph]) => { parts.legs.push(m.n); const low = r.length - 2; loft(m, at(r.slice(0, low + 1), dz), 6, P, HIDE, OWN, { tag: [1, 3.4, ph + phase] }); loft(m, at(r.slice(low), dz), 6, P, HOOF, KEEP, { tag: [1, 3.4, ph + phase] }); });
   parts.ears = m.n;
-  if (ox) { for (const s of [-1, 1]) loft(m, [[x + 2.8, 4.85, z + s * 0.3, 0.09], [x + 2.85, 5, z + s * 0.75, 0.075], [x + 3.05, 5.35, z + s * 0.95, 0.03]], 5, P, rgb(0xd8ccb0), KEEP, { across: [1, 0, 0] }); if (yoke) return; return; }
+  if (ox) { for (const s of [-1, 1]) loft(m, [[x + 2.8, 4.85, z + s * 0.3, 0.09], [x + 2.85, 5, z + s * 0.75, 0.075], [x + 3.05, 5.35, z + s * 0.95, 0.03]], 5, P, rgb(0xd8ccb0), KEEP, { across: [1, 0, 0] }); m.turns?.('neck', parts.ears, ...pivot); return; }
   for (const s of [-1, 1]) loft(m, [[x + 2.62, 6.7, z + s * 0.14, 0.07, 0.09], [x + 2.6, 7.02, z + s * 0.17, 0.015, 0.02]], 4, P, HIDE, OWN, { across: [0, 0, 1] });
   loft(m, [[x + 1.35, 5.5, z, 0.05, 0.12], [x + 1.75, 5.95, z, 0.06, 0.18], [x + 2.3, 6.5, z, 0.06, 0.16], [x + 2.62, 6.82, z, 0.04, 0.05]], 4, P, MANE, KEEP);
   // Bridle, eyes and browband
@@ -69,6 +82,7 @@ export function animal(m, ox, x, z, { yoke = false, phase = 0, saddle = false } 
     bar(m, [x + 2.59, 6.68, cheek], [x + 3.57, 5.23, z + side * .22], .055, LEATHER);
   }
   bar(m, [x + 3.67, 5.61, z - .22], [x + 3.67, 5.61, z + .22], .075, LEATHER);
+  m.turns?.('neck', parts.ears, ...pivot);
   parts.back = m.n;
   if (saddle) {
     loft(m, [[x - 1.26, 4.85, z, .82, .3], [x - .92, 4.95, z, .94, .36],
@@ -126,9 +140,11 @@ export function person(m, x, y, z, { woman = false, child = false, seated = fals
       loft(m, R([[.02, 5.98, s * 1.41, .14], [.04, 6.26, s * 1.45, .1]]), 6, P, SKIN, KEEP, { tag });
     }
   } else for (const s of [-1, 1]) { const f = riding ? 1.15 : seated ? 1.28 : 0.12, tag = seated ? null : [0.45, 4.6 * k, (s > 0 ? 0 : 1) + phase]; loft(m, R([[0, 4.62 + b, s * 0.68, 0.17, 0.19], [seated ? 0.15 : -0.05, 3.75 + b, s * 0.82, 0.15, 0.17], [f, (seated ? 3.69 : 2.95) + b, s * (seated ? 0.46 : 0.78), 0.11, 0.12]]), 6, P, c, tint, { tag }); loft(m, R([[f, (seated ? 3.69 : 2.95) + b, s * (seated ? 0.46 : 0.78), 0.1], [f + (seated ? .2 : .06), (seated ? 3.66 : 2.65) + b, s * (seated ? 0.5 : 0.78), 0.05]]), 5, P, SKIN, KEEP, { tag }); }
+  const top = m.n;
   loft(m, R([[0, 4.92 + b, 0, 0.16], [0.02, 5.1 + b, 0, 0.17], [0.05, 5.2 + b, 0, 0.26, 0.29], [0.05, 5.45 + b, 0, 0.31, 0.35], [0.02, 5.68 + b, 0, 0.27, 0.31], [0, 5.8 + b, 0, 0.1, 0.12]]), 9, P, SKIN, KEEP);
   if (woman) loft(m, R([[-0.08, 5 + b, 0, 0.3, 0.32], [-0.1, 5.3 + b, 0, 0.37, 0.36], [-0.06, 5.62 + b, 0, 0.34, 0.36], [-0.04, 5.86 + b, 0, 0.13, 0.15]]), 9, P, hat ? rgb(0x5c4a3c) : rgb(0x39363a), KEEP);
   else { const h = hat ? rgb(0x2b2725) : rgb(0x6b5a46); loft(m, R([[0, 5.6 + b, 0, hat ? 0.52 : 0.62, hat ? 0.58 : 0.68], [0, 5.64 + b, 0, hat ? 0.52 : 0.62, hat ? 0.58 : 0.68], [0, 5.66 + b, 0, 0.33, 0.37], [0, 6.05 + b, 0, 0.3, 0.33], [0, 6.12 + b, 0, 0.16, 0.18]]), 10, P, h, KEEP); }
+  if (!alarmed && !focusing) m.turns?.('head', top, x, y, z);
   // place and turn
   const ct = Math.cos(turn), st = Math.sin(turn); for (let i = first; i < m.n; i++) { const q = i * 3, n = i * 4, px = m.pos[q], pz = m.pos[q + 2], nx = m.nor[n], nz = m.nor[n + 2]; m.pos[q] = x + px * ct + pz * st; m.pos[q + 1] += y; m.pos[q + 2] = z - px * st + pz * ct; m.nor[n] = nx * ct + nz * st; m.nor[n + 2] = -nx * st + nz * ct; }
   m.fill();
@@ -248,6 +264,8 @@ export const RIGS = {
   load: { horses: pair, build(m) { wagon(m, { ...MARKET, seed: 'l' }); fixed(m, 0); animal(m, false, TEAM, 1.55); animal(m, false, TEAM, -1.55, { phase: 0.4 }); }, wheels: [[3.3, 1.9], [-3.4, 2.2]], track: 2.45, long: 20 },
   driven: { horses: pair, build(m) { wagon(m, { ...MARKET, seed: 'd' }); fixed(m, 0); animal(m, false, TEAM, 1.55); animal(m, false, TEAM, -1.55, { phase: 0.4 }); person(m, 2.1, 5.65, 0.2, { seated: true, hat: 1, tint: KEEP }); }, wheels: [[3.3, 1.9], [-3.4, 2.2]], track: 2.45, long: 20 },
   bare: { horses: pair, build(m) { wagon(m, { ...MARKET, load: 'none' }); fixed(m, 0); animal(m, false, TEAM, 1.55); animal(m, false, TEAM, -1.55, { phase: 0.3 }); person(m, 3, 5.2, -0.5, { seated: true, hat: 1, tint: KEEP }); }, wheels: [[3.3, 1.9], [-3.4, 2.2]], track: 2.45, long: 20 },
+  // The same without its driver, for people who are placed on it one by one.
+  team: { horses: pair, build(m) { wagon(m, { ...MARKET, load: 'none' }); fixed(m, 0); animal(m, false, TEAM, 1.55); animal(m, false, TEAM, -1.55, { phase: 0.3 }); }, wheels: [[3.3, 1.9], [-3.4, 2.2]], track: 2.45, long: 20 },
   oxen: { build(m) { wagon(m, { ...MARKET, seed: 'o' }); fixed(m, 0); animal(m, true, TEAM - 0.4, 1.6); animal(m, true, TEAM - 0.4, -1.6, { phase: 0.5 }); }, wheels: [[3.3, 1.9], [-3.4, 2.2]], track: 2.45, long: 20 },
   idle: { build(m) { wagon(m, { load: 'none', low: true, idle: true, green: MARKET.green }); fixed(m, 0); }, wheels: [[3.3, 1.9], [-3.4, 2.2]], track: 2.45, long: 11 },
   heaped: { build(m) { wagon(m, { load: 'sacks', seed: 'k' }); fixed(m, 0); animal(m, true, TEAM - 0.4, 1.6); animal(m, true, TEAM - 0.4, -1.6, { phase: 0.5 }); person(m, 9, 0, 4.4, { hat: 0, tint: KEEP, turn: -0.4 }); }, wheels: [[3.3, 1.9], [-3.4, 2.2]], track: 2.45, long: 20 },
@@ -261,7 +279,7 @@ export const RIGS = {
 export function figure(name, still = true, unhitched, pieces) {
   const m = new Figure(), r = RIGS[name]; m.unhitched = unhitched; m.pieces = pieces;
   // The wheels come first: everything before the first horse or person is the wagon.
-  if (still) for (const [x, q] of r.wheels) for (const s of [-1, 1]) wheel(m, q, s * r.track, r.rubber ? { x, spokes: 12, wide: 0.34, tyre: rgb(0xb9b2a4), wood: rgb(0x2b2a29) } : { x });
+  if (still) for (const [x, q] of r.wheels) for (const s of [-1, 1]) { const from = m.n; wheel(m, q, s * r.track, r.rubber ? { x, spokes: 12, wide: 0.34, tyre: rgb(0xb9b2a4), wood: rgb(0x2b2a29) } : { x }); m.turns('wheel', from, x, q, s * r.track); }
   r.build(m); m.fill(); return m;
 }
 export function wheelFigure(rubber) { const m = new Figure(); wheel(m, 1, 0, rubber ? { spokes: 12, rubber: true, wide: 0.27, tyre: rgb(0xb9b2a4), wood: rgb(0x2b2a29), y: 0 } : { wide: 0.1, y: 0 }); m.fill(); return m; }

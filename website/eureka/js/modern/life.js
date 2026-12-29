@@ -28,7 +28,7 @@ export class Life extends THREE.Group {
     super();
     Object.assign(this, { survey, terrain, streets, site: built.site, town: built, density, small, actors: [], movers: [], fixtures: [], people: [], placed: [], posts: [], clearings: [], walkers: [], staged: new THREE.Group(), photographers: new THREE.Group(), moving: new THREE.Group(), dress: resident });
     this.rnd = seeded('life2026'); this.state = stateTexture(0); this.signs = new ModernSigns(1024);
-    this.material = new TownMaterial(skins, this.state, this.signs.texture, true); this.plain = new TownMaterial(skins, this.state, this.signs.texture);
+    this.material = new TownMaterial(skins, this.state, this.signs.texture, 'gait'); this.plain = new TownMaterial(skins, this.state, this.signs.texture);
     this.hard = hardness(ground.textures[0]); this.loose = hardness(ground.textures[0], 1);
     this.trees = new Trees((x, z) => this.h(x, z), [...survey.trees.map((t) => this.root(t)), ...evergreens()], { small, free: (x, z) => !built.site.at(x, z) });
     this.fleet = new Fleet((x, z) => this.h(x, z), { small });
