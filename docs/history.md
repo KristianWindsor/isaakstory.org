@@ -16,7 +16,7 @@ Start with one `#` title. In the first paragraph identify the subject and say wh
 
 Write in a neutral, encyclopedic voice. Say who did what. Let the footnote tell the reader where the information came from. Keep the citation when you cut a phrase like “an account says” or “the census lists.”
 
-Use the [site’s evidence standard](../AGENTS.md#project) in the opening, facts, text and captions alike. Before dropping a qualification, check that the evidence points to one clear answer. A typical journey doesn't establish a particular family's route.
+Use the [site’s evidence standard](../AGENTS.md#project) in the opening, facts, text and captions alike. Base each claim on evidence about the subject. A typical journey doesn't establish a particular family's route.
 
 | Draft | Article |
 |---|---|
@@ -26,9 +26,10 @@ Use the [site’s evidence standard](../AGENTS.md#project) in the opening, facts
 | Christian was probably the Bucharest blacksmith on Richard Isaak’s family tree. | Christian later worked as a blacksmith in Bucharest. |
 | John Keim played an important role in banking in Eureka. | In 1907 John Keim became vice president of the Farmers & Merchants State Bank. |
 
-**Qualify only what is in doubt.** A missing record alone doesn't call for “probably.” Solomon’s parents lived in Sofiental before and after his birth. Write “Solomon was born in Sofiental.” Explain the gap in the birth index and the reasoning in the dossier.
+**Qualify only the unresolved detail.** When the evidence clearly favors one reading, state it plainly, even if another remains possible. Absolute certainty is unnecessary. Explain the reasoning and remaining doubts in the dossier. Flag important inferences in the PR’s review guide.
 
-- If the evidence is evenly split on a point that matters, give both answers in one phrase and cite each one, as in `born in either Brandenburg[^book] or Pabianice[^death]`. Keep the comparison of sources in the dossier.
+- A missing record alone doesn't call for “probably.” Solomon’s parents lived in Sofiental before and after his birth. Write “Solomon was born in Sofiental.” Explain the gap in the birth index in the dossier.
+- If two readings are about equally plausible and the difference matters, give both in one phrase and cite each one, as in `born in either Brandenburg[^book] or Pabianice[^death]`.
 - Be as precise as the evidence allows. If a September 12 newspaper says Robb has sold his share, write “By September 12, Robb had sold his share.” The day of the sale is still unknown.
 - Leave out what isn't known unless the gap itself matters to the story. Leave a table cell blank if the answer would be “Not known.”
 
@@ -139,7 +140,7 @@ Before opening or updating a PR, read each new or revised article in full on the
 
 1. Read the title and opening on their own. Would someone look up this subject? Does the opening explain who or what it is and why it matters?
 2. Read the headings and each paragraph in order. Cut repetition and sentences that add no history.
-3. Search the draft, including the opening, facts and captions, for “probably,” “may have,” “according to,” “an account” and “not known.” Check every sentence about a source too. [Write about the subject](#tell-what-happened) or cut the sentence. Keep only the qualifications and attributions the evidence requires.
+3. Search the draft, including the opening, facts and captions, for “probably,” “may have,” “according to,” “an account” and “not known.” Drop the hedge when the evidence clearly favors one reading. Check each sentence about a source against the [rules for attribution](#tell-what-happened). Move routine attributions to footnotes.
 4. For every photograph mentioned in the text, find that picture beside the passage. If a direct link takes its place, open it and check what the reader sees. Compare each picture with its alt text, caption, identifications and credit.
 
 Fix what the pass turns up. Recheck any claim whose meaning, precision or attribution changed against the cited source.
