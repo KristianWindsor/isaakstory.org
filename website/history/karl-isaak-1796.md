@@ -37,7 +37,7 @@ Johann Leischner farmed no. 92 and Gottfried Graumann no. 94.[^farms] Both were 
 | Child | Born | Later life |
 |---|---|---|
 | Gottfried | July 1820 | Married Christina Vogel in 1844 |
-| Karolina | c. 1823 | Living at home in 1835 |
+| [Karolina](karolina-isaak-borth-1823.md) | December 5, 1823 | Married Johann Borth of Klöstitz in 1843 |
 | Karl Ludwig | March 15, 1826 | Died May 7, 1829 |
 | Johann Samuel | May 23, 1828 | Died July 17, 1828 |
 | Andreas | September 1, 1829 | Married Wilhelmina Heim in 1850 |
@@ -50,7 +50,7 @@ Johann Leischner farmed no. 92 and Gottfried Graumann no. 94.[^farms] Both were 
 | Daniel | October 24, 1844 | Married Anna Maria Schuler in 1865 |
 | Martin | August 9, 1847 | Settled at Anamoose, North Dakota |
 
-The births and early deaths are in the Kulm church records[^births][^martin] and the marriages in those of Tarutino.[^marriages] August’s death is recorded in Idaho,[^august] and Johann’s was reported in Parkston.[^johann] Gottfried’s birth comes from the family’s page in the church book[^book] and Karolina’s from the census of 1835.[^karolina] The birth index lists Karl Ludwig under Jeske, with Anna Elisabeth Stremizki as his mother. The death index records him as Karl Ludwig Isaak, aged three.[^births] The 1952 tree names another possible son, Friedrich.[^chart]
+The births and early deaths are in the Kulm church records[^births][^martin] and the marriages in those of Tarutino.[^marriages] August’s death is recorded in Idaho,[^august] and Johann’s was reported in Parkston.[^johann] Gottfried’s birth comes from the family’s page in the church book[^book] and Karolina’s from the church book of Klöstitz, her husband’s colony.[^karolina] The birth index lists Karl Ludwig under Jeske, with Anna Elisabeth Stremizki as his mother. The death index records him as Karl Ludwig Isaak, aged three.[^births] The 1952 tree names another possible son, Friedrich.[^chart]
 
 ## Death
 
@@ -80,7 +80,7 @@ Land in Kulm grew scarce for the next generation. Gottlieb moved to the tenant v
 [^milltown]: [1880 census, Armstrong County, district 93](https://archive.org/details/10thcensus0112unit/page/n738/mode/1up), p. 3, dwellings 21 and 22. · [Transcription](../../research/sources/dakota/1880-census-armstrong-county-ed-93.md#page-no-3)
 [^august]: Idaho death index, [August Isaak](https://archives.byui.edu/family-history/deaths/14910/detail), October 23, 1922, certificate 040142. [FamilySearch](https://www.familysearch.org/ark:/61903/1:1:FLBZ-JY9).
 [^johann]: [Obituary of John Isaak](https://parkstonsd.historyarchives.online/viewer?fn=parkston_advance_usa_south_dakota_parkston_19260429_english_1&df=1&dt=5&cid=3064), *Parkston Advance*, April 29, 1926, p. 3. · [Transcription](../../research/sources/dakota/newspapers/parkston-advance-1926-04-29.md)
-[^karolina]: *Kulm, Bessarabia 1835 Census* (Germans from Russia Heritage Society, 2002), family 136, as cited on [WikiTree](https://www.wikitree.com/wiki/Isaak-174).
+[^karolina]: Evangelical Lutheran Church, Klöstitz, [personal book of 1847](https://www.blackseagr.org/pdfs/konrad/Kloestitz%20Personnel%20Book%201847.pdf), translated by Allen E. Konrad, 167:81a, and the index of [Klöstitz marriages, 1834–43](https://www.blackseagr.org/pdfs/kloestitz-marr-1834-1843.pdf), Black Sea German Research. · [Transcription](../../research/sources/bessarabia/kloestitz-marriages-1834-1843.md) · [Research notes](../../research/dossiers/people/karolina-isaak-borth-1823.md#whose-daughter-was-she)
 [^wahl]: Dale Wahl, [index to the Bessarabian family books](https://www.odessa3.org/collections/bess/bessind/link/bipart1.txt), Kulm, 1861–80, house 93.
 [^widow]: Indexes of [Bessarabian deaths, 1880–89](https://www.odessa3.org/collections/stpete/bess/link/bes188xd.txt), Odessa Digital Library, and [Kulm deaths, 1880s](https://www.blackseagr.org/pdfs/st-petes/kulm-deaths-188x.pdf), Black Sea German Research, “Isaak, Anna Elisabeth,” June 12, 1882. · [Parish records](../../research/sources/bessarabia/kulm-parish-records-1824-1885.md#deaths)
 [^memoir]: [Autobiography of Gottlieb Isaak](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 1914, translated by Otto Wenzel. · [Archived copy](../../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)

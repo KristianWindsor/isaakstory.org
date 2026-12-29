@@ -4,6 +4,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+git ls-files -z -- '*.md' | ruby scripts/check-front-matter.rb
+
 log=$(mktemp)
 php_errors() { grep -E 'PHP (Warning|Fatal error)' "$log"; }
 fail() { echo "FAIL: $1"; php_errors; exit 1; }
@@ -64,6 +66,7 @@ if command -v deno >/dev/null; then
     deno run --no-config --no-lock --allow-read --allow-write --allow-env scripts/check-modern-town.mjs
     deno run --no-config --no-lock --allow-read=website/eureka/data scripts/check-photographs.mjs
     deno run --no-config --no-lock --allow-read=website/family-tree scripts/check-family-tree.mjs
+    deno run --no-config --no-lock --allow-read=website/dakota scripts/check-dakota.mjs
     deno run --no-config --no-lock --allow-read=website/history scripts/check-links.mjs
     deno run --no-config --no-lock --allow-read=website,research scripts/check-globe.mjs
 elif command -v node >/dev/null && [[ $(node -p 'parseInt(process.versions.node)') -ge 23 ]]; then
@@ -74,6 +77,7 @@ elif command -v node >/dev/null && [[ $(node -p 'parseInt(process.versions.node)
     node scripts/check-modern-town.mjs
     node scripts/check-photographs.mjs
     node scripts/check-family-tree.mjs
+    node scripts/check-dakota.mjs
     node scripts/check-links.mjs
     node scripts/check-globe.mjs
 elif command -v node >/dev/null && node --experimental-default-type=module --version >/dev/null 2>&1; then
@@ -84,10 +88,11 @@ elif command -v node >/dev/null && node --experimental-default-type=module --ver
     node --experimental-default-type=module scripts/check-modern-town.mjs
     node --experimental-default-type=module scripts/check-photographs.mjs
     node --experimental-default-type=module scripts/check-family-tree.mjs
+    node --experimental-default-type=module scripts/check-dakota.mjs
     node --experimental-default-type=module scripts/check-links.mjs
     node --experimental-default-type=module scripts/check-globe.mjs
 else
-    echo "Skipping ride motion, multiplayer page, 2026 traffic, photograph, family tree, link and globe tests (requires Deno or Node with ES module support)"
+    echo "Skipping ride motion, multiplayer page, 2026 traffic, photograph, family tree, 1880 map, link and globe tests (requires Deno or Node with ES module support)"
 fi
 for file in website/eureka/{js/*.js,js/modern/*.js,data/*.json,vendor/*.js,audio/*.mp3,textures/2026/*.webp}; do
     curl --compressed -fsS "$url/${file#website/}" | cmp -s - "$file" || fail "incorrect response for $file"
@@ -107,6 +112,13 @@ done
 check_redirect borders borders/
 php scripts/check-borders.php
 for file in website/borders/{borders.css,js/*.js,data/*.json}; do
+    curl --compressed -fsS "$url/${file#website/}" | cmp -s - "$file" || fail "incorrect response for $file"
+done
+
+[[ $(curl -fsS "$url/dakota/") == "$(cat website/dakota/index.html)" ]] || fail "/dakota/ isn't served"
+check_redirect dakota dakota/
+php scripts/check-dakota.php
+for file in website/dakota/{dakota.css,js/*.js,data/*.{json,webp}}; do
     curl --compressed -fsS "$url/${file#website/}" | cmp -s - "$file" || fail "incorrect response for $file"
 done
 

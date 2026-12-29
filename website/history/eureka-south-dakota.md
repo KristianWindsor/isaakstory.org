@@ -40,7 +40,7 @@ Everyone knew that the railroad would move on some day. “Everything was tempor
 
 A rival railroad, the Soo Line, already ran to the north. In 1902 it reached Pollock, to the west, and Eureka’s own line was extended to Linton, North Dakota.[^linton] “Overnight a migration began,” Reinhardt wrote. People left for the new towns along the lines and took their furniture, their houses and even their stores with them. Those who stayed could plan for the long run at last. They put up buildings of brick and stone, and telephones, electric light and running water followed.[^reinhardt]
 
-The census shows where the boom ended. The town had exactly as many people in 1910 as in 1900.[^population]
+Eureka’s population stood at 961 in both 1900 and 1910. By 1920 it had grown to 1,200.[^population]
 
 | Year | Population |
 |---|---|
@@ -64,19 +64,19 @@ In 1909 the city council limited the “self-moving creatures” that had appear
 
 *The first school, built in 1888, with the pupils of 1890 and their teacher, Mrs. McKeever. [Eureka 1887–1937](../../research/sources/dakota/eureka-1887-1937.md#history-of-eureka-public-schools), p. 181.*
 
-The school bell first rang late in 1888. Mrs. McKeever, the teacher, had 47 pupils, and most of them knew no English. A few years later the school was also teaching it to adults at night. In 1906 the first and only graduate of the tenth grade, David Isaak’s son Edward, gave a speech on the preservation of Niagara Falls.[^school] A Lutheran college opened east of the tracks in 1910 and closed in 1933.[^college]
+The school bell first rang late in 1888. Mrs. McKeever, the teacher, had 47 pupils, and most of them knew no English. A few years later the school was also teaching it to adults at night. In 1906 the first and only graduate of the tenth grade, David Isaak’s son [Edward](edward-isaak-1889.md), gave a speech on the preservation of Niagara Falls.[^school] A Lutheran college opened east of the tracks in 1910 and closed in 1933.[^college]
 
 By 1906 there were seven churches, among them [Zion Lutheran Church](zion-lutheran-church-eureka.md), where the Isaaks worshipped. Three weekly newspapers came out, one of them in German.[^directory-1906]
 
 ![Twenty-five musicians in white shirts, most of them in straw hats, with a bass drum lettered “Eureka Concert Band”](../img/photos/1922-eureka-band.jpg)
 
-*The Eureka Concert Band in 1922. Albert Isaak kneels at the left end of the front row, and four of his cousins are in the picture too. Eureka Pioneer Museum, no. 771.*
+*The Eureka Concert Band in 1922. [Albert Isaak](albert-isaak-1887.md) kneels at the left end of the front row, and four of his cousins are in the picture too. Eureka Pioneer Museum, no. 771.*
 
 ## The Isaaks
 
 [David Isaak](david-isaak-1860.md) and [Charles Mewing](charles-mewing.md) opened their hardware store in 1890. David’s parents, [Gottlieb](gottlieb-isaak-1834.md) and [Louise](louise-schulz-isaak-1838.md), moved to town in 1892, and by the next year his brother Solomon and three of his sisters had followed with their families.[^memoir]
 
-They were soon part of the place. Johannes Klein, the husband of David’s sister Regina, was a blacksmith and the organist of Zion Lutheran Church,[^klein] a post that David’s daughter Josephine later held for 45 years.[^organist] Solomon and a partner began buying grain in 1897, and in 1910 he put up [a new elevator](/eureka/#1913/elevator).[^grain]
+They were soon part of the place. Johannes Klein, the husband of David’s sister Regina, was a blacksmith and the organist of Zion Lutheran Church,[^klein] a post that David’s daughter [Josephine](josephine-isaak-1885.md) later held for at least 45 years.[^organist] Solomon and a partner began buying grain in 1897, and in 1910 he put up [a new elevator](/eureka/#1913/elevator).[^grain]
 
 In 1937, the year of the town’s golden jubilee, *Life* magazine printed four pages of photographs from Eureka. One shows Solomon and his wife, Maria, at home.[^life] Solomon had bought [their house](/eureka/#1913/solomon) at First Avenue and Third Street in 1905. By 1913 it had two stories, and it still stands.[^solomon-house] By 1939 First Avenue had been renamed Isaak Avenue.[^avenue] David’s granddaughter Allegra McBirney spent her early childhood [above the store](mewing-isaak-hardware.md#the-home-upstairs).
 
