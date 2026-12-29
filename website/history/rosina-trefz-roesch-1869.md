@@ -17,7 +17,7 @@ Rosina Trefz Roesch (1869–1954) was a shoemaker’s daughter from [Glückstal]
 
 Rosina was born on January 18, 1869, the fifth of the seven children of [Johann Trefz](johann-trefz.md) and Barbara Kürner.[^parish][^dates] Her father died in September 1877, when she was eight. Her grandfather Johann Georg, also a shoemaker, had come to the colony from Oberbrüden in Württemberg.[^father]
 
-Katharina married Johann Jutzy in 1882. Both sisters came to America in 1898. When the census taker began his rounds in Sangamon Township in June 1900, the Jutzys were the first family on his list. The Roesches were the twenty-third.[^sister][^first]
+Her older sister Katharina married Johann Jutzy in 1882. Both sisters came to America in 1898. When the census taker began his rounds in Sangamon Township in June 1900, the Jutzys were the first family on his list. The Roesches were the twenty-third.[^sister][^first]
 
 Rosina and Friedrich had brought [John](john-roesch-1892.md) and [Rose](rose-roesch-schumacher-1896.md) with them from Russia. The census also listed an adopted daughter, Christina. Of the six children Rosina had borne by then, two were living. [Eva](eva-roesch-isaak-1900.md) was born the following month.[^first][^birth] Allegra remembered hearing of fourteen births altogether and five children who died young, three in Russia and two in South Dakota.[^memoir]
 

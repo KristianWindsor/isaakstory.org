@@ -15,7 +15,7 @@ Friedrich Roesch (1867–1930) was a German farmer from [Glückstal](glueckstal.
 
 ## Childhood in Glückstal
 
-Friedrich was born on October 7, 1867, to Friedrich Rösch and [Christina Scheuffele](christina-scheuffele-roesch.md). His mother was the widow of Johann Herrmann when she married the elder Friedrich on January 19, 1864. The couple’s first daughter, Friederika, was born that October. Two younger girls, Eva and Marie, were born in 1869 and 1870.[^parish][^dates] His grandfather, also named Friedrich, had come to the colony from Kirchheim am Neckar in Württemberg.[^kirchheim]
+Friedrich was born on October 7, 1867, to Friedrich Rösch and [Christina Scheuffele](christina-scheuffele-roesch.md). His grandfather, also named Friedrich, had come to the colony from Kirchheim am Neckar in Württemberg.[^kirchheim] His mother was the widow of Johann Herrmann when she married the elder Friedrich on January 19, 1864. The couple’s first daughter, Friederika, was born that October. Two younger girls, Eva and Marie, were born in 1869 and 1870.[^parish][^dates]
 
 According to a story his daughter [Anne](anne-roesch-larson-1913.md) passed on to her niece Sally, Friedrich was adopted as a child. As a boy he sometimes waited until the women had swept out their kitchens and went from door to door looking for crumbs. Anne told the story to explain why she saved even the last crust of bread.[^child]
 

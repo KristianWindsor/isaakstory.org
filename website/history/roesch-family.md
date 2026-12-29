@@ -13,7 +13,7 @@ The Roesch family came to South Dakota from the German colony of [Glückstal](gl
 
 ## In Glückstal
 
-The family pronounced Roesch much like “Rush.” In the Lutheran church books of Glückstal, the name appears as Rösch.[^arrival][^father] Christoph Friedrich Rösch, born in 1766 at Kirchheim am Neckar in Württemberg, emigrated to Russia in 1821 with his wife, Anna Maria Bergmann. Their son Friedrich married Barbara Strobel, who was born at Endersbach, near Waiblingen.[^kirchheim]
+The family pronounced Roesch much like “Rush.” In the Lutheran church books of Glückstal, the name appears as Rösch.[^arrival][^father] Christoph Friedrich Rösch, born in 1766 at Kirchheim am Neckar in Württemberg, emigrated to Russia in 1821. He died at Glückstal in March 1843, four months after his wife, Anna Maria Bergmann. His son Friedrich married Barbara Strobel, who was born at Endersbach, near Waiblingen.[^kirchheim]
 
 Friedrich and Barbara’s son, a third Friedrich, lost his first wife, Rosina Jundt, in August 1863. Five months later he married [Christina Scheuffele](christina-scheuffele-roesch.md), the widow of Johann Herrmann. Their son, the Friedrich who went to America, was born in 1867.[^father][^widower]
 
