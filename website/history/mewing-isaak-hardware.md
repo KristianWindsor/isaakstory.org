@@ -44,7 +44,7 @@ Fire insurance maps show how the corner changed.
 | 1913 | General store, with a new west half | An empty lot |
 | 1921 | Variety store | An empty lot |
 
-A plan of the early town labels the warehouse beside the hardware store “S. Isaak and Sprecher Grain House.”[^plan] In 1902 [Isaak & Sprecher](isaak-grain-company.md#from-the-store-to-the-tracks) combined their flour and feed business with William Robb’s.[^combine] In 1913 David built a one-story addition where the implement platform had been, which doubled the width of the shop.[^maps][^history]
+Solomon and his partner Sprecher ran the grain warehouse next door.[^plan] In 1902 [Isaak & Sprecher](isaak-grain-company.md#the-store-on-market-street) combined their flour and feed business with William Robb’s.[^combine] In 1913 David built a one-story addition where the implement platform had been, which doubled the width of the shop.[^maps][^history]
 
 ## The photographs
 

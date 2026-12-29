@@ -5,7 +5,7 @@ eureka: 1893/wheat
 ---
 # Eureka’s wheat market
 
-From 1887 to 1902 the railway ended at [Eureka, South Dakota](eureka-south-dakota.md). Farmers brought thousands of wagonloads of wheat there to sell. In December 1892 a grain journal reported a day when the town took in 41,000 bushels of grain. Another 244 loads were still waiting in the streets.[^queue][^rail]
+From 1887 to 1902 the railway ended at [Eureka, South Dakota](eureka-south-dakota.md). Farmers hauled wheat there from as far away as sixty-five miles. On one day in 1892 the town took in 41,000 bushels of grain and shipped out 101 carloads. Another 244 wagonloads were still waiting in the streets.[^miller][^queue][^rail]
 
 ![Loaded wagons crowd a yard overlooked by a granary on posts and a building under scaffolding](../img/photos/1892-eureka-wheat-market.jpg)
 
@@ -13,17 +13,17 @@ From 1887 to 1902 the railway ended at [Eureka, South Dakota](eureka-south-dakot
 
 ## Bringing in a crop
 
-Farmers came with teams of oxen or horses from as far as sixty-five miles to the northwest. Some spent two days on the road before they got to town. Wheat came in sacks. Farmers brought flaxseed too. Of the 2.68 million bushels of wheat and flaxseed from the 1892 crop marketed by the following May, about a fifth was flaxseed.[^miller][^view][^jub]
+Farmers loaded their wagons with sacks of wheat or flaxseed and hitched up teams of horses or oxen. Those who came farthest, from the country northwest of Eureka, spent two days on the road before they reached town. Flaxseed accounted for about a fifth of the 2.68 million bushels of the two crops that farmers brought to Eureka between the harvest of 1892 and the following May.[^miller][^view][^jub]
 
-Families often traveled together, bringing food, blankets and quilts. A merchant opened his store to overnight guests. In the fall the place looked like a barracks, the writer E. S. Rollins reported, and the smoke from so many pipes made the air heavy by morning. Storekeeper Gottfried Werre remembered people finishing their shopping late at night, unrolling their bedding on the floor and setting out again at dawn.[^miller][^werre]
+Families often traveled together, bringing food, blankets and quilts. One merchant let them sleep on his floor. During the fall rush his store looked like a barracks, E. S. Rollins wrote, and by morning the air was heavy with pipe smoke. Storekeeper Gottfried Werre remembered people finishing their shopping late at night, unrolling their bedding on the floor and setting out again at dawn.[^miller][^werre]
 
 ![Wagons converge on a roofed bandstand as men stand on top of the loads](../img/photos/1891-eureka-grain-market.jpg)
 
-*Wagons around the bandstand, probably at Main and Market, 1891. [The American Elevator and Grain Trade, June 15, 1893](https://archive.org/details/CAT31053470030/page/n7/mode/1up).[^stand]*
+*Wagons around the bandstand in 1891. [The American Elevator and Grain Trade, June 15, 1893](https://archive.org/details/CAT31053470030/page/n7/mode/1up).[^stand]*
 
 ## Selling a load
 
-A farmer could sell his wheat faster than he could unload it. Rollins counted twenty-seven warehouses and elevators buying and shipping grain in 1900, each with several buyers. Men climbed onto the wagons to inspect the wheat and bid against one another. A boy left to mind the oxen might spend hours keeping warm beside the team.[^miller][^jub]
+A farmer could sell his wheat faster than he could unload it. In 1900 twenty-seven warehouses and elevators bought and shipped grain in Eureka. Each employed several buyers, who climbed onto the wagons to inspect the wheat and bid against one another. While a farmer looked for a place to unload, his son might spend hours minding the oxen.[^miller][^jub]
 
 There was another choice at [Eureka Roller Mills](eureka-roller-mills.md). John Pietz would buy good wheat or trade flour for it. He paid John Klundt 85 cents a bushel for the first wheat of the 1904 season, a small lot gathered from the box of his harvesting machine.[^mill][^first]
 
@@ -31,21 +31,21 @@ There was another choice at [Eureka Roller Mills](eureka-roller-mills.md). John 
 
 “Wheat took a tumble Monday and tumbled some more since that day,” the *Eureka Post* reported on March 10, 1905. The day before, No. 1 wheat had brought 90 cents a bushel in Eureka.[^quotes]
 
-A few columns over, the paper printed the March 8 quotations from Minneapolis and Duluth. In Minneapolis, wheat on the tracks brought 110⅞ cents a bushel for No. 1 Northern and 106⅜ cents for No. 2 Northern. A single grade made a difference of four and a half cents. The local and Minneapolis prices were a day apart in a falling market, so the difference between them tells us little about a dealer’s profit.[^quotes]
+The same issue carried the March 8 quotations from Minneapolis and Duluth. In Minneapolis, buyers paid 110⅞ cents a bushel for No. 1 Northern wheat in railway cars and 106⅜ cents for No. 2 Northern. A single grade made a difference of four and a half cents.[^quotes]
 
-In 1902 the Minnesota writer O. C. Gregg described how a country elevator worked back from the price at Minneapolis. The buyer deducted the freight and allowed another two cents a bushel for handling. A buyer could sell a day’s purchases by telegraph for delivery later, reducing the risk of a price fall while the wheat was still in the bins. How close the farmer came to the terminal price also depended on who else was bidding for the load.[^gregg][^wire][^miller]
+Country buyers worked back from the price they could get at a terminal like Minneapolis. They deducted the freight and allowed a margin for handling, commonly two cents a bushel in Minnesota in 1902. Competition for a load could cut that margin still further. A buyer could sell the day’s purchases by telegraph for later delivery, fixing the price before the wheat left town.[^gregg][^wire][^miller]
 
 ## At the scales
 
-For wheat, sixty pounds counted as a bushel. With a wagon scale the clerk could weigh the wagon loaded and again empty. A difference of 3,000 pounds, for example, meant fifty bushels before any deductions.[^weight]
+At a wagon scale the clerk weighed the loaded wagon and weighed it again empty. Sixty pounds of wheat counted as a bushel. A difference of 3,000 pounds meant fifty bushels, worth $45 at Eureka’s price of 90 cents.[^weight][^quotes]
 
-Farmers had reason to watch the scales. In the town’s jubilee history, some agents for chains of elevators had a reputation for bidding high and then shorting the farmer on pounds. In 1909 Daniel Mettler and Martin Stickel advertised in German that anyone selling to their Eureka Elevator Company could count on a good test, accurate weight and the highest market price.[^jub][^promise]
+Eureka’s jubilee history accused some agents for elevator chains of bidding high and then cheating the farmer on the weight. In 1909 Daniel Mettler and Martin Stickel advertised in German that anyone selling to their Eureka Elevator Company could count on a good test, accurate weight and the highest market price.[^jub][^promise]
 
 ## From the warehouse to the train
 
 In a low warehouse called a flat house, laborers wheeled sacks in on hand trucks, rolled them up planks fitted with crosspieces for a foothold, emptied them into bins and returned the sacks. If the warehouse stood away from the railway, the grain had to be hauled again. Men shoveled it into boxcars. Much of the loading went on at night when the arrivals slowed.[^king][^jub]
 
-In an elevator, men emptied the sacks into a weighing hopper. A series of moving buckets carried the grain up above the bins, where it could be directed into storage. By 1906 [Solomon Isaak](solomon-isaak-1865.md) and the [Keim brothers](keim-brothers.md) were installing [scales at their elevator](isaak-grain-company.md) that let a wagon tip its load.[^jub][^dump]
+In an elevator, men emptied the sacks into a weighing hopper. A series of moving buckets carried the grain up above the bins, where it could be directed into storage. In 1906 [Solomon Isaak](solomon-isaak-1865.md), [John Keim](john-keim-1863.md) and [Jacob Keim](jacob-keim-1859.md) installed scales at [their elevator](isaak-grain-company.md) that could tip a wagon to unload it.[^jub][^dump]
 
 ![A large group of men pose in rows against a clapboard building](../img/photos/eureka-grain-dealers.jpg)
 
@@ -53,7 +53,7 @@ In an elevator, men emptied the sacks into a weighing hopper. A series of moving
 
 ## The size of the market
 
-In the grain trade Eureka had a reputation as the world’s greatest primary market for spring wheat. What distinguished it from a great milling center like Minneapolis was the first sale. The grain arrived directly from the farms. At a terminal it might already have changed hands once or more.[^primary][^miller]
+Grain dealers called Eureka the world’s greatest primary market for spring wheat. A primary market was where the farmer first sold the crop. All the wheat came into Eureka by wagon, straight from the farms. By the time it reached Minneapolis it might have changed hands several times.[^primary][^miller]
 
 | Crop or shipping period | Wheat | Flax |
 |---|---|---|
@@ -62,7 +62,7 @@ In the grain trade Eureka had a reputation as the world’s greatest primary mar
 | August through December 1897 | 1,402 cars | 175 cars |
 | September through December 1899 | 999 cars | 47 cars |
 
-The contemporary accounts distinguish grain marketed in town from grain already shipped. They also use different estimates for a carload, from 650 bushels in the 1897 report to 800 in 1899.[^view][^primary][^miller]
+At the height of the 1892 rush the warehouses filled up and wheat lay piled on the railway’s right of way.[^rush] At 650 bushels to a car, the 1,402 cars of wheat shipped in the last five months of 1897 carried about 911,000 bushels. In 1899 Rollins reckoned on 800 bushels per car.[^view][^primary][^miller]
 
 When the [railway extended north](eureka-elevator-row.md#new-shipping-points), farmers acquired other places to sell. By 1905 the *Post* was keeping track of another product coming in from the farms. “Eureka has dropped her wheat record and taken up cream.”[^cream]
 
@@ -85,4 +85,5 @@ When the [railway extended north](eureka-elevator-row.md#new-shipping-points), f
 [^king]: “When Wheat Was King,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 263. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#when-wheat-was-king)
 [^dump]: *The American Elevator and Grain Trade*, [September 15, 1906, p. 145](https://archive.org/details/CAT31053470163/page/n36/mode/1up). · [Transcription](../../research/sources/dakota/eureka-elevator-notices-1892-1926.md)
 [^primary]: [“The Greatest Primary Wheat Market,”](https://archive.org/details/CAT31053470080/page/n11/mode/1up) *The American Elevator and Grain Trade*, February 15, 1898, p. 288. · [Transcription](../../research/sources/dakota/eureka-primary-wheat-market-1898.md)
+[^rush]: “History of the City of Eureka,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 18. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#history-of-the-city-of-eureka)
 [^cream]: *Eureka Post*, [June 30, 1905](https://www.loc.gov/resource/sn99062853/1905-06-30/ed-1/?sp=1), p. 1, column 2. · [Transcription](../../research/sources/dakota/newspapers/eureka-post-grain-trade-1902-1906.md#june-30-1905)

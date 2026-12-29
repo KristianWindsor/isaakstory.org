@@ -8,7 +8,7 @@ facts:
 ---
 # Eureka Roller Mills
 
-Eureka Roller Mills gave farmers another way to sell their wheat in [Eureka, South Dakota](eureka-south-dakota.md). While buyers on the [elevator row](eureka-elevator-row.md) shipped grain out by rail, the mill bought wheat to grind into flour or accepted it in exchange for flour to take home.[^exchange][^trade]
+Eureka Roller Mills opened in 1888 at the south end of [Eureka, South Dakota](eureka-south-dakota.md). Farmers could sell their wheat to the mill or trade it for flour to take home. The mill shipped flour by the carload to towns along the railway in North Dakota.[^start][^exchange][^flour]
 
 ![Teams with loaded wagons outside the mill, with a spout running to a long warehouse and stacks behind the roof](../img/photos/eureka-roller-mills.jpg)
 
@@ -16,15 +16,15 @@ Eureka Roller Mills gave farmers another way to sell their wheat in [Eureka, Sou
 
 ## A steam mill
 
-Charles Pfeffer and William Bramaier, the two men behind the [Bank of Eureka](bank-of-eureka.md), started the mill in 1888. It stood south of town on the public highway. In 1893 its steam plant burned coal and straw. By 1898 the fire insurance surveyor recorded a further source of fuel, a pile of manure ten feet high.[^start][^early]
+Charles Pfeffer and William Bramaier, the two men behind the [Bank of Eureka](bank-of-eureka.md), started the mill in 1888. The mill stood on the public highway and ran on steam. In 1893 the mill burned coal and straw for fuel. In 1898 a pile of manure ten feet high stood ready to feed the boilers.[^start][^early]
 
-The mill could produce a hundred barrels of flour a day. A grain warehouse toward the tracks held 22,000 bushels. It was separate from the elevator farther up the siding that later belonged to the miller.[^early][^maps]
+The mill could produce a hundred barrels of flour a day. A spout carried grain between the mill and a 22,000-bushel warehouse toward the tracks. The miller later owned a [grain elevator](eureka-elevator-row.md#fires-and-a-collapse) farther up the siding.[^early][^maps]
 
 ## Fire and rebuilding
 
-In October 1902 the *Eureka Post* reported that John Pietz had bought the mill from Pfeffer. On February 28, 1903, the mill burned down.[^purchase][^fire]
+John Pietz bought the mill from Pfeffer in the fall of 1902. On February 28, 1903, it burned down.[^purchase][^fire]
 
-In June three carloads of building material were on their way. A representative of Allis, Chalmers & Co. of Milwaukee took the order for machinery and promised to have it installed within thirty days. In August, with construction still under way, Emil Pietz stepped on a loose board and fell from the second floor. He escaped with injuries that the paper thought would keep him off work for a few days.[^fire]
+By June, Pietz and his partner Huether had three carloads of building material on the way. They ordered new machinery from Allis, Chalmers & Co. of Milwaukee, which promised to install it within thirty days. In August, while the mill was still under construction, Emil Pietz stepped on a loose board and fell from the second floor. His injuries were minor.[^fire]
 
 The rebuilt mill had a smutter in the basement to clean the wheat. Five sets of double rollers and the flour packer stood on the first floor. The upper floors held machinery for sifting and purifying the flour and collecting dust.[^maps]
 
@@ -32,12 +32,11 @@ The rebuilt mill had a smutter in the basement to clean the wheat. Five sets of 
 
 In July 1905 Pietz shipped a car of flour to Strasburg, North Dakota, and another to the Linton Bazaar. Orders were coming in faster than he could fill them.[^flour] By 1909 H. Soper was going as far as Baker, Montana, to sell Eureka flour. At home the mill advertised in German, “Wir mahlen den Weizen, durch welchen Eureka berühmt wurde” (“We grind the wheat that made Eureka famous”).[^ad]
 
-The December 1913 survey names Fred W. Homeyer as proprietor. The mill ran day and night most of the year and had a daily capacity of 125 barrels. By 1921 electric lights had replaced the oil lamps. Steam still drove the machinery.[^later][^maps]
+By December 1913 Fred W. Homeyer ran the mill. It worked day and night most of the year and could turn out 125 barrels of flour a day. By 1921 electric lights had replaced the oil lamps. Steam still drove the machinery.[^later][^maps]
 
 ## References
 
 [^exchange]: [*Die Eureka Post*, May 10, 1905, p. 2](https://www.loc.gov/resource/sn99062854/1905-05-10/ed-1/?sp=2), “Eureka Rollermühle.” · [Transcription](../../research/sources/dakota/newspapers/die-eureka-post-1905-05-10.md#eureka-rollermühle)
-[^trade]: E. S. Rollins, “Eureka, South Dakota,” [*The Northwestern Miller*, February 28, 1900, p. 425](https://books.google.com/books?id=B6HAkaPWybAC&pg=PA425). · [Transcription](../../research/sources/dakota/eureka-south-dakota-northwestern-miller-1900.md)
 [^early]: Sanborn fire insurance maps, Eureka, [1893, sheet 2](https://www.loc.gov/resource/g4184em.g082301893/?sp=2), [1898, sheet 3](https://www.loc.gov/resource/g4184em.g082301898/?sp=3). · [Scans](../../research/sources/dakota/eureka-sanborn-fire-insurance-maps-1893-1921.md) · [Research notes](../../research/dossiers/topics/eureka-wheat-market.md#where-the-photographer-stood)
 [^fire]: *Eureka Post*, [June 19, 1903](https://www.loc.gov/resource/sn99062853/1903-06-19/ed-1/?sp=1), [August 14, 1903](https://www.loc.gov/resource/sn99062853/1903-08-14/ed-1/?sp=1), p. 1, “Mill will be rebuilt” and the notice about Emil Pietz. · [Transcription](../../research/sources/dakota/newspapers/eureka-post-grain-trade-1902-1906.md#june-19-1903)
 [^start]: “History of the City of Eureka” and “Charles Pfeffer,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), pp. 18 and 113. · [Transcriptions](../../research/sources/dakota/eureka-1887-1937.md#history-of-the-city-of-eureka)

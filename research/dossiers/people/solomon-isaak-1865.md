@@ -21,7 +21,7 @@ related_ids:
   - "zion-lutheran-cemetery-eureka"
 dates: "1865–1941"
 places:
-  - "Sofiental, Bessarabia (probable)"
+  - "Sofiental, Bessarabia"
   - "Milltown Township, Dakota Territory"
   - "Mercer County, North Dakota"
   - "Eureka, McPherson County, South Dakota"
@@ -29,9 +29,9 @@ places:
 
 # Solomon Isaak and his family
 
-Last researched 2026-12-28.
+Last researched 2026-12-29.
 
-Solomon Isaak was about thirteen when he crossed the Atlantic in 1878 with his parents, [Gottlieb Isaak](gottlieb-isaak-1834.md) and Louise Schulz. In Dakota Territory he helped find the family’s next farm. Later, his willingness to leave it helped Gottlieb decide to join Solomon’s older brother David in Eureka. Solomon invested in the family store that David’s son **Albert** would one day manage.[^ship][^kin][^scouts][^business][^allegra][^albert30]
+Solomon Isaak was thirteen when he crossed the Atlantic in 1878 with his parents, [Gottlieb Isaak](gottlieb-isaak-1834.md) and Louise Schulz. In Dakota Territory he helped find the family’s next farm. Later, his willingness to leave it helped Gottlieb decide to join Solomon’s older brother David in Eureka. Solomon invested in the family store that David’s son **Albert** would one day manage.[^ship][^kin][^scouts][^business][^allegra][^albert30]
 
 Solomon married **Maria Mueller** in December 1889. They had **fourteen children**. Thirteen can be named. Their sons and daughters worked in grain, pharmacy, optometry, dentistry, nursing and sewing. The [Eureka City Band roster](#growing-up-in-solomon-and-marias-house) places several of their sons alongside Albert. Which Henry played with them is less certain. The family continued to gather for reunions long after the children scattered.[^profiles][^sketch][^home][^maria][^band][^namesakes][^lydia][^hulda]
 
@@ -39,7 +39,7 @@ Solomon married **Maria Mueller** in December 1889. They had **fourteen children
 
 **Solomon bought his house in January 1905.** The *Eureka Post* named the seller, C. B. Foncannon, and the street, [Third](#bought-from-c-b-foncannon-in-1905).[^foncannon] The town’s jubilee book locates [the house](#the-house-on-isaak-avenue) on Lot 6 and names **two sons**, Theo. and Edwin S., as [general managers of Isaak Grain Company](#who-took-over) in 1937. It also gives us [portraits of Solomon and Maria](../../sources/dakota/img/eureka-1887-1937/p089-solomon-isaak.jpg) and a [view inside their son’s drugstore](../../sources/dakota/img/eureka-1887-1937/p206-eureka-drug.jpg).[^jub-house][^grain-book][^sketch][^drug-book]
 
-**The 1902 partnership can now be followed in the local paper.** Isaak & Sprecher combined with William Robb in June. In September John and Jacob Keim bought Robb’s half. The [Keim families](../topics/isaak-keim-partnership.md#two-sets-of-brothers-and-sisters) and [railway buildings](../topics/eureka-wheat-market.md#following-the-buildings) can be traced separately. The partners bought at Hosmer as well as Eureka. In September 1910 a trade paper reported construction of Solomon’s new elevator almost through the cribbing stage.[^post-sale][^post-hosmer][^build10]
+**The 1902 partnership can now be followed in the local paper.** Isaak & Sprecher combined with William Robb in June. By September John and Jacob Keim had bought Robb’s half. The [Keim families](../topics/isaak-keim-partnership.md#two-sets-of-brothers-and-sisters) and [railway buildings](../topics/eureka-wheat-market.md#following-the-buildings) can be traced separately. The partners bought at Hosmer as well as Eureka. In September 1910 a trade paper reported construction of Solomon’s new elevator almost through the cribbing stage.[^post-sale][^post-hosmer][^build10]
 
 **Resume here.** Look for the missing child in the years before June 1900. Check Zion’s burial register and the 1941 *McPherson County Herald* on roll 3192 for Solomon. The best leads for the story of [Albert and Eva’s introduction](#did-henry-introduce-albert-and-eva) are two family folders in Aberdeen.[^rolls][^larson]
 
@@ -49,7 +49,7 @@ Solomon married **Maria Mueller** in December 1889. They had **fourteen children
 
 **Birth.** The year **1865** fits the fifteen-year-old son in 1880, the birth year on the 1900 return, age 72 in *Life* and age 75 in 1940. The account titled “Autobiography of Solomon Isaak” gives 28 February at Odessa. It is in the third person, with no named interviewer or dated manuscript. The 1900 month looks like “Mar.” Robinson says near Odessa. The posted cemetery directory also gives 28 February 1865. That makes February 28 the better supported family date. There is no indication of calendar or evidence here that the census month reflects conversion.[^directory][^c80][^c00][^life][^c40][^account][^profiles]
 
-[Sofiental](../people/gottlieb-isaak-1834.md#the-cost-of-a-bad-harvest) is the likeliest birthplace. Gottlieb remembered moving there from Kulm. The Arzis and Benkendorf indexes place children of Gottlieb Isaak and Louise Schulz there on either side of 1865, Daniel in 1862 and Magdalena in 1869. The Sofiental birth index skips 1865 and the broader Drefs compilation lacks both 1865 and 1866. There is no baptism here to fix Solomon’s day or birthplace.[^parents][^parish][^drefs]
+**Birthplace.** The family chronology supports [Sofiental](../places/sofiental-bessarabia.md) for Solomon. Gottlieb recalled the move from Kulm, the years on rented land and the crop failure of 1873. Children of Gottlieb Isaak and Louise Schulz appear in the Sofiental births on both sides of 1865, Daniel in 1862, Magdalena in 1869 and Antonia in 1876. There is no sign of an intervening move. “At Odessa” in the undated account is best understood as a regional description, like “near Odessa” in the earlier profile. Keep those readings in the sources. The village identification rests on the household’s continuous residence. The Sofiental index skips 1865 and the broader Drefs compilation lacks both 1865 and 1866. No individual baptism has turned up for Solomon.[^parents][^parish][^drefs][^account][^profiles]
 
 Solomon was about eight when the 1873 crop failed. His parents were renting land. Gottlieb, the village head, recalled being summoned to Akkerman to answer for the rent. He put his own debt from that year at 330 rubles. These are his father’s memories. We have no account of what Solomon himself saw of the dispute.[^parents]
 
@@ -63,7 +63,7 @@ On the [farm near Milltown](../topics/isaak-homesteads-milltown-township.md#were
 
 Heinemeyer dates the wagon party from Scotland to May 1886 but first names the Isaaks on the **later leg** from the Hebron camp to Stanton. He gives the scouting trip to Daniel Schimke and William Richter. Solomon, Daniel, David and Gottlieb Isaak appear with them in the eight-wagon party a few days later. These could be separate searches. Neither story establishes who first found the site. Compare [Gottlieb’s route and the wagon accounts](../people/gottlieb-isaak-1834.md#how-did-they-reach-hebron).[^wagons][^scouts]
 
-The account attributed to Solomon puts a **fourteen-by-twenty sod house** near Krem and recalls the family bringing about a hundred head of cattle north. Gottlieb remembered the shortage of feed and visitors sleeping on hay spread on the floor. His earlier sod house at Hebron is a separate episode.[^account][^scouts]
+The family built a **fourteen-by-twenty-foot sod house** about five miles south of Krem. The account attributed to Solomon gives the dimensions and recalls the family bringing about a hundred head of cattle north. Gottlieb remembered the shortage of feed and visitors sleeping on hay spread on the floor. His earlier sod house at Hebron is a separate episode.[^account][^scouts]
 
 Solomon’s account describes a fifty-mile haul to the railroad. It took **two or three days** to get wheat to New Salem, where it brought 30 to 50 cents a bushel. Gottlieb’s obituary makes that haul sixty miles. The two accounts may measure from different starting points. Solomon’s account estimates about $400 from gathering buffalo bones in 1886–88, sold to Henry Munn at $12–14 a ton. The $13.50 that Heinemeyer gives is for a particular load sold at Hebron by the scouts. Those are different markets and units.[^account][^wagons][^kin]
 
@@ -202,6 +202,8 @@ The sketch says Walter’s wife drowned in Florida on 21 January 1935 and Walter
 ## The photograph in Life
 
 In the lower left picture on **page 21**, Solomon sits up in bed. Maria stands beside him. The caption calls him a “Pioneer grain merchant,” gives his age as 72 and says the couple had fourteen children. The next picture shows freight cars beside tall grain elevators and a locomotive facing the camera. Its caption points to “Isaak Grain Co. (left)” and says one of Solomon’s sons manages it. The magazine leaves the son unnamed. The aerial farm view at the top is an example from three miles north of town. Nothing in the caption connects that farm to the Isaaks.[^life]
+
+**Where to see the pictures.** The [reader opens directly to page 21](https://books.google.com/books?id=o0UEAAAAMBAJ&pg=PA21). The two lower pictures of the couple and the elevator are separate exposures. The paired head portraits on [p. 89 of the jubilee book](../../sources/dakota/img/eureka-1887-1937/p089-solomon-isaak.jpg) are different pictures again. Time renewed the magazine issue in 1965. No separate grant to reproduce the bedside photograph was located. On 29 December 2026 the Google Books reader displayed the page and the embedded version returned a blank panel in Chrome.[^life][^renewal][^home]
 
 The photographs are part of a feature on wheat. Page 20 pairs a view of Eureka’s wagon traffic in 1892 with an aerial photograph from its jubilee year. The pictures on pp. 22–23 turn to other families and the parade. The full-page portrait opposite the parade is Wilhelm Schumacher. The credit list assigns p. 21 to Wm. Vandivert. The caption gives neither the date the photograph was taken nor the address.[^feature]
 
@@ -354,7 +356,7 @@ The east side of Market already had flour and feed at 203–204 in 1898. The 190
 
 ## Source inventory
 
-Sources checked 25–28 December 2026. The notes give exact images, rows and access routes. Translations and searchable versions are grouped with their originals.
+Sources checked 25–29 December 2026. The notes give exact images, rows and access routes. Translations and searchable versions are grouped with their originals.
 
 | Record | Contribution and limits | Access |
 |---|---|---|
@@ -373,7 +375,7 @@ Sources checked 25–28 December 2026. The notes give exact images, rows and acc
 | Sanborn’s 1939 revision and earlier surveys | Locates 346, numbers nearby and the named elevators. The pasted correction gives a conflicting build date. | Library of Congress, Geography and Map Division, [earlier sheets](../../sources/dakota/eureka-sanborn-fire-insurance-maps-1893-1921.md), revised set g082301939, sheets 1, 2 and 4.[^revision][^rev4][^maps04][^map13][^map21] |
 | McPherson County plats, index and record books | Lot boundaries, joint names and repeat transactions. Only other relatives’ deeds are reproduced. | Register of Deeds, Leola. Use the [book and page table](#the-twelve-county-entries).[^plats][^index][^corner] |
 | Polk, 1906–07 | Links three men to the name on three elevators and distinguishes a similarly named competitor. Capacity advertised. | Scans and [directory extract](../../sources/dakota/eureka-flour-feed-and-grain-1906-1907.md).[^polk][^garrison] |
-| *Life*, 2 August 1937 | Identified couple, family size, elevators and a son managing the company. The issue supplies no title records. | Google Books, vol. 3, no. 5, printed pp. 20–23, 68. Use the issue viewer if a page link fails.[^life][^feature] |
+| *Life*, 2 August 1937, and the Copyright Office register | Identified couple, family size, elevators and a son managing the company. The issue supplies no property records. | Google Books, vol. 3, no. 5, printed pp. 20–23, 68. Issue renewal in the 1965 catalog.[^life][^feature][^renewal] |
 | *Eureka Post* and *Die Eureka Post* | City officials, vacancy, vote, family visit and the firm’s advertisement. The roll call uses surnames only. | Chronicling America, English sn99062853 and German sn99062854. German notices and a new English translation linked below.[^roster][^council][^school][^advert][^visit] |
 | 1900, 1910, 1930 and 1950 schedules | Tenure, children and sons’ occupations. The 1950 identification is probable. | Internet Archive census reels and National Archives 1950 scans.[^c00][^c10][^c30][^sons30][^c50] |
 | Robinson, 1904, and both NDGenWeb texts | Contemporary business profiles, later family memories and the separate undated narrative. Repeated passages carry little independent weight. | Scans, pp. 1782–83, and Mercer County NDGenWeb. Only the first web sketch is in the [collection](../../sources/dakota/solomon-isaak-biography-1937.md).[^profiles][^sketch][^account][^home] |
@@ -411,6 +413,8 @@ Sources checked 25–28 December 2026. The notes give exact images, rows and acc
 [^keim-index]: Black Sea German Research, *Glueckstal Births & Marriages*, [family 2085](https://www.blackseagr.org/pdfs/st-petes/Glueckstal_bm%20-%20I-P.pdf#page=54), Johann, 485/096, and [2089](https://www.blackseagr.org/pdfs/st-petes/Glueckstal_bm%20-%20I-P.pdf#page=55), Johann and Christiane, 177.5/058.
 
 [^life]: *Life*, vol. 3, no. 5, 2 August 1937, [p. 21](https://books.google.com/books?id=o0UEAAAAMBAJ&pg=PA21), “A typical wheat farm,” lower left “Pioneer grain merchant” and lower center “Eureka’s grain elevators.” Read from the page image. [Issue record](https://books.google.com/books/about/LIFE.html?id=o0UEAAAAMBAJ).
+
+[^renewal]: U.S. Copyright Office, *Catalog of Copyright Entries*, third series, 19, part 2, Periodicals, January–December 1965, [p. 362](https://archive.org/details/catalogofcopy19653192libr/page/362/mode/1up), center column, *Life*, Time, Inc., vol. 3, no. 5, 2 August 1937. Registration B345600, 29 July 1937, renewed 15 January 1965, R353666. Read from the scan. See [LIFE Picture Collection](https://www.life.com/life-picture-collection/), “Using Our Content”, and the [Google Books preview documentation](https://developers.google.com/books/docs/preview-wizard), accessed 29 December 2026.
 
 [^feature]: *Life*, same issue, [p. 20](https://books.google.com/books?id=o0UEAAAAMBAJ&pg=PA20), “Eureka, S. D. Was Once the World’s Wheat Mart,” [p. 22](https://books.google.com/books?id=o0UEAAAAMBAJ&pg=PA22), Schumacher caption, [p. 23](https://books.google.com/books?id=o0UEAAAAMBAJ&pg=PA23), jubilee, and [p. 68](https://books.google.com/books?id=o0UEAAAAMBAJ&pg=PA68), “Life’s Pictures,” entries for 20–21 and 22–23. The exception for the top of p. 20 does not extend to p. 21.
 
@@ -526,7 +530,7 @@ Sources checked 25–28 December 2026. The notes give exact images, rows and acc
 
 [^wagons]: C. B. Heinemeyer, [*Historical Data of Mercer County, North Dakota*](https://digitalhorizonsonline.org/digital/collection/ndsl-books/id/123879) (1932), [pp. 37 and 39](https://digitalhorizonsonline.org/digital/api/collection/ndsl-books/id/123879/download#page=40), PDF pp. 40 and 42. “One fine morning in May 1886,” “Some days later Schimke” and “A few days later eight wagons.”
 
-[^parish]: Elli Wise, [Sofiental births](../../sources/bessarabia/sofiental-births-deaths-1862-1885.md#births), Daniel Isaak, 11 May 1862, Arzis 828-14/120, image 30, reg. 5, p. 207, and Magdalena Isaak, 9 February 1869, Benkendorf 1884111/1, p. 637, reg. 2. Compare coverage in the file header and [Kulm births](../../sources/bessarabia/kulm-parish-records-1824-1885.md#births), David Isaak, 17 April 1860, 828-14/107, image 22, reg. 34. Used the compiled indexes. The [Arzis PDF](https://www.blackseagr.org/pdfs/st-petes/sofiental-births-1862-1867-arzis.pdf) did not reopen.
+[^parish]: Elli Wise, [Sofiental births](../../sources/bessarabia/sofiental-births-deaths-1862-1885.md#births), Daniel Isaak, 11 May 1862, Arzis 828-14/120, image 30, reg. 5, p. 207, Magdalena Isaak, 9 February 1869, Benkendorf 1884111/1, p. 637, reg. 2, and Antonia Isaak, 17 May 1876, Benkendorf 1884070/1, p. 847, reg. 8 (mother Louisa). Compare coverage in the file header and [Kulm births](../../sources/bessarabia/kulm-parish-records-1824-1885.md#births), David Isaak, 17 April 1860, 828-14/107, image 22, reg. 34. Used the compiled indexes. The [Arzis PDF](https://www.blackseagr.org/pdfs/st-petes/sofiental-births-1862-1867-arzis.pdf) did not reopen.
 
 [^ship]: S.S. *Mosel*, New York customs list 334, 13 April 1878, NARA M237 roll 412. [Transcription](../../sources/dakota/mosel-1878-04-13-passenger-manifest.md) and [expanded table](../../sources/dakota/mosel-1878-04-13-passenger-manifest-formatted.md), nos. 209–218 and 235–245. [First four Isaaks on n199](https://archive.org/details/passengerlistsof0412unit/page/n199/mode/1up) and [continuation on n200](https://archive.org/details/passengerlistsof0412unit/page/n200/mode/1up), reel PDF pp. 200–201.
 

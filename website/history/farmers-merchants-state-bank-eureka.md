@@ -15,7 +15,7 @@ The Farmers & Merchants State Bank was one of two banks in [Eureka, South Dakota
 
 ## Founding
 
-The bank was organized in early 1907 with $10,000 in capital. John Stoller was president, [John Keim](keim-brothers.md) vice president and G. G. Klein cashier.[^directory][^dun] Keim was a partner of [Solomon Isaak](solomon-isaak-1865.md) in the [Eureka Flour, Feed & Grain Company](isaak-grain-company.md).[^flour-feed] Since the early 1900s the German Bank, as First National was first called, had been the only bank in town.[^directory]
+The bank was organized in early 1907 with $10,000 in capital. John Stoller was president, [John Keim](john-keim-1863.md) vice president and G. G. Klein cashier.[^directory][^dun] Keim was a partner of [Solomon Isaak](solomon-isaak-1865.md) in the [Eureka Flour, Feed & Grain Company](isaak-grain-company.md).[^flour-feed] Since the early 1900s the German Bank, as First National was first called, had been the only bank in town.[^directory]
 
 It grew slowly at first, with $64,610 in deposits after two years against the German Bank’s $250,000.[^directory] In 1909 it bought the $9,300 bond issue that helped pay for Eureka’s new brick school.[^school]
 
