@@ -13,9 +13,9 @@ The editable files are in [website/eureka/data](../website/eureka/data/). To cha
 - `surveys.json` orders the surveys, sets the initial date and supplies the timeline text. Each year has an independent file of plans, railway lines, features, coverage and sheet alignments. [2026](#the-2026-file) is measured from the air and drawn by [its own code](#how-the-2026-town-is-drawn).
 - `places.json` links stories to buildings by year. `spot` locates an area or a site beyond coverage. `always` lists years to mark a place without a building, such as the market. `pins` can override the short label by year. Name the site on the pin. If the original building may be gone, label the lot and explain what survives in `years`. `today` says where to look now, and every place needs it. `certainty` describes the family’s connection to the site. Distinguish ownership from occupancy. Use `years` for dated details and `model` for specific assumptions.
 - Cite sources by key in `sources.json` with either a URL or a path from the repository root. Give photographs alt text, a caption and a credit. An optional `years` list limits when an image is shown. Check publication rights first.
-- `town.json` holds the street grid, alleys and park. `since` is the first survey using a segment in the model. `today` is an approximate modern alignment. `lake` is the shoreline on the 1935 plat. `pictured` lists trees, poles and lamps placed from photographs, with a height for each survey. `terrain.json` holds three nested grids from USGS 3DEP lidar (2022). Later earthworks are filled, and heights near matched photographs were adjusted by a few feet to agree with them. The model infers fields, wheel tracks, trees, traffic, weather and lighting.
+- `town.json` holds the street grid, alleys and park. `since` is the first survey using a segment in the model. `today` is an approximate modern alignment. `lake` is the shoreline on the 1935 plat. `pictured` lists trees, poles, lamps and fences placed from photographs, with a height for each survey. `terrain.json` holds three nested grids from USGS 3DEP lidar (2022). Later earthworks are filled, and heights near matched photographs were adjusted by a few feet to agree with them. The model infers fields, wheel tracks, trees, traffic, weather and lighting.
 - `continuity.json` lists the buildings that stand on more than one survey. [A script writes it](#one-building-through-the-years).
-- `looks.json` specifies individual visual decisions, with reasons. `pitch` sets a roof’s slope. The renderer supplies period finishes and a small set of custom structures, including the store in [landmarks.js](../website/eureka/js/landmarks.js).
+- `looks.json` specifies individual visual decisions, with reasons. `pitch` sets a roof’s slope. [Heights measured in a photograph](#what-a-photograph-shows) go here too. The renderer supplies period finishes and a small set of custom structures, including the store in [landmarks.js](../website/eureka/js/landmarks.js).
 
 For [buildings in the jubilee book](../research/dossiers/places/eureka-south-dakota.md#golden-jubilee-photographs), `jubilee.years` limits the model and its guide note to the matching surveys. The same ID can refer to different structures. Try the [wooden school](http://localhost:8000/eureka/#1898/school), then select 1913. The brick school uses the ID of an earlier wooden building next door.
 
@@ -53,6 +53,15 @@ There is one town and one camera. [viewfinder.js](../website/eureka/js/viewfinde
 - The photographer, passing traffic and other pictures’ groups leave the scene while a photograph is open. `stage()` decides this afresh every frame, so nothing needs putting back.
 - Closing returns to the visitor’s earlier place. **Walk from here**, a movement key or a drag beside the picture goes on from next to the tripod.
 - Other controls can call `album.open(view, year)`, `album.close()` and `album.close('walk')`, in any order. The year is optional. `close` hands the controls back before it returns, though the camera may still be gliding. `album.dialog` is open exactly while a photograph is, and fires `close` a moment later.
+
+### What a photograph shows
+
+Open [Main Street in 1913](http://localhost:8000/eureka/#1913/photo/main-west) and press and hold the picture. The awnings, the heights of the fronts and the two low shops on the site of Straub’s store come from it. The survey files keep what the map says, so put a measurement here instead, with a `why`:
+
+- **Shopfronts.** In `looks.json`, `cornice` gives the top of a front for each survey and `awning` a canvas awning (`top`, `edge` and how far `out`). Both are feet above the ground at the front.
+- **Elevators.** `measured` gives the `eaves`, roof `pitch` and `top` of the cupola, in feet above the ground at the middle of the body. `cupola` moves its middle. `plan` is a single outline for a body and sheds under one roof.
+- **Trees, poles, lamps and fences.** Add them to `pictured` in `town.json`. A `lamp` is a lantern on a post, a `standard` has a globe and a `fence` follows a `line`, with optional heights for its `rails` and a `gap` between posts. `winter` names the photograph in which a tree is bare. It has leaves the rest of the time.
+- **Things from another year.** A scene’s `without` names mapped buildings and `pictured` items that can’t be seen in the photograph. `before` adds buildings that stood there instead. They change over while the camera moves, and the map’s buildings return when the picture closes.
 
 ### People and things in a photograph
 
