@@ -68,6 +68,8 @@ The school bell first rang late in 1888. Mrs. McKeever, the teacher, had 47 pupi
 
 By 1906 there were seven churches, among them [Zion Lutheran Church](zion-lutheran-church-eureka.md), where the Isaaks worshipped. Three weekly newspapers came out, one of them in German.[^directory-1906]
 
+When the trains stopped running for more than a week in the winter of 1917, Edward Isaak and John Gardner kept the town in touch by [wireless](eureka-wireless-station.md).[^wireless]
+
 ![Twenty-five musicians in white shirts, most of them in straw hats, with a bass drum lettered “Eureka Concert Band”](../img/photos/1922-eureka-band.jpg)
 
 *The Eureka Concert Band in 1922. [Albert Isaak](albert-isaak-1887.md) kneels at the left end of the front row, and four of his cousins are in the picture too. Eureka Pioneer Museum, no. 771.*
@@ -118,3 +120,5 @@ The streets have been renamed since. These links open the places in a 3D model o
 [^life]: *Life*, August 2, 1937, [pp. 20–23](https://books.google.com/books?id=o0UEAAAAMBAJ&pg=PA21).
 [^solomon-house]: *Eureka Post*, January 20, 1905, [p. 1](https://www.loc.gov/resource/sn99062853/1905-01-20/ed-1/?sp=1), and Sanborn maps of [1904](https://www.loc.gov/resource/g4184em.g082301904/?sp=3) and [1913](https://www.loc.gov/resource/g4184em.g082301913/?sp=2). · [Transcription](../../research/sources/dakota/newspapers/eureka-post-1905-isaak-houses.md) · [Research notes](../../research/dossiers/people/solomon-isaak-1865.md#bought-from-c-b-foncannon-in-1905)
 [^avenue]: Sanborn map of 1921, corrected to June 1939, [sheet 2](https://tile.loc.gov/image-services/iiif/service:gmd:gmd418m:g4184m:g4184em:g082301939:08230_1939-0002/full/pct:50/0/default.jpg), “Isaak Av. W. (1st Av.).” · [Research notes](../../research/dossiers/places/eureka-south-dakota.md#street-names-then-and-now)
+
+[^wireless]: Reynold M. Wik, [“Radio in the 1920s,”](https://www.sdhspress.com/journal/south-dakota-history-11-2/radio-in-the-1920s-a-social-force-in-south-dakota/vol-11-no-2-radio-in-the-1920s.pdf#page=2) *South Dakota History* 11, no. 2 (1981), pp. 94–95, notes 4 and 6 and photograph caption quoting the *Northwest Blade*, February 8, 1917.

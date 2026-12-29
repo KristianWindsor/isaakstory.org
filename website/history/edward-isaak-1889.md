@@ -7,7 +7,7 @@ facts:
 ---
 # Edward Isaak
 
-Edward R. Isaak (1889–1978) was a merchant and amateur radio operator in [Eureka, South Dakota](eureka-south-dakota.md). He and John A. Gardner built one of the first wireless stations in the state. In 1917, when his father died and his older brother was away in the army, Edward took charge of the [family store](mewing-isaak-hardware.md).[^radio][^wireless][^shop]
+Edward R. Isaak (1889–1978) was a merchant and amateur radio operator in [Eureka, South Dakota](eureka-south-dakota.md). He and John A. Gardner built the [Eureka Wireless Station](eureka-wireless-station.md), one of the first in the state. In 1917, when his father died and his older brother was away in the army, Edward took charge of the [family store](mewing-isaak-hardware.md).[^radio][^wireless][^shop]
 
 ## School in Eureka
 
@@ -25,13 +25,13 @@ By 1910 Edward and Albert were both clerks in their father’s store.[^ten][^fun
 
 In the early 1910s Edward and Gardner, the manager of the local telephone office, began building wireless receivers on the store’s rear platform. Dr. J. O. F. Kraushaar joined them, winding coils by hand. The three men often worked late into the night.[^radio][^wireless]
 
-![Four men wearing headphones beside radio equipment under a Eureka pennant](../../research/sources/dakota/img/eureka-views/p30-wireless-room.jpg)
+![Four men beside radio equipment under a Eureka pennant](../../research/sources/dakota/img/eureka-views/p30-wireless-room.jpg)
 
-*John A. Gardner has his back to the camera. Edward Isaak sits at the far right. Eureka Pioneer Museum, no. 95.[^photo]*
+*Edward, at far right, in the wireless room above the store, about 1914. The others, from left, are C. S. Suddarth, Henry Isaak and John A. Gardner. Eureka Pioneer Museum, no. 95.[^photo][^wireless]*
 
-In August 1916 Edward and Gardner received a license for their one-kilowatt station, **9TZ**. They sent and received messages in Morse code. When trains stopped running to Eureka in the winter of 1917, the wireless kept the town in touch with the outside world.[^license][^wireless]
+In August 1916 Edward and Gardner received a license for their one-kilowatt station, **9TZ**.[^license] That October the two men took part in a national radio contest. They picked up a Morse code message from the University of Iowa in Iowa City.[^contest] When trains stopped running to Eureka in the winter of 1917, the wireless kept the town in touch with the outside world.[^wireless]
 
-The federal government shut down the station when the United States entered the First World War. After the war the two men turned to voice and music. They broadcast an hour of recorded music each evening and put on special programs for fairs. By November 1923 they were using the call sign **9PI**. The station closed in 1925.[^wireless][^calls]
+The federal government shut down the station when the United States entered the First World War.[^wireless] By February 1920 Edward was back on the air as **9PI**. He took messages from Ellendale, North Dakota, on a relay route that began in northern Minnesota.[^route][^reg] He and Gardner also broadcast an hour of recorded music each evening and put on special programs for fairs. The station closed in 1925.[^wireless][^calls]
 
 ## David Isaak’s Sons
 
@@ -66,9 +66,12 @@ Edward died in Hidalgo County, Texas, on July 18, 1978, at the age of eighty-eig
 [^ten]: [1910 census, Eureka](https://archive.org/details/13thcensus1910po1483unit/page/n394/mode/1up), sheet 3B, lines 84–88. · [Transcription](../../research/sources/dakota/1910-census-eureka-david-isaak.md)
 [^funeral]: [Life of David Isaak](https://www.ancestry.com/search/collections/62188/records/4999509) (subscription required), read by the Rev. L. Seehase, December 23, 1917. · [Transcription](../../research/sources/dakota/david-isaak-1860-1917-obituary.md)
 [^car]: [*Die Eureka Post*, November 23, 1911, p. 5](https://www.loc.gov/resource/sn99062854/1911-11-23/ed-1/?sp=5), Roscoe trip. · [Transcription](../../research/sources/dakota/newspapers/die-eureka-post-isaak-siblings-1905-1912-de.md) · [English translation](../../research/sources/dakota/newspapers/die-eureka-post-isaak-siblings-1905-1912.md)
-[^photo]: [Wireless room, Eureka Pioneer Museum, no. 95](../../research/sources/dakota/img/eureka-views/p30-wireless-room.jpg), and [Wik, p. 95](https://www.sdhspress.com/journal/south-dakota-history-11-2/radio-in-the-1920s-a-social-force-in-south-dakota/vol-11-no-2-radio-in-the-1920s.pdf#page=3).
-[^license]: “Amateur Radio Stations Licensed by the Bureau of Navigation During the Month of August, 1916,” [*Electrical Experimenter*, April 1917, p. 910](https://www.worldradiohistory.com/Archive-Electrical-Experimenter/EE-1917-04.pdf#page=48), Ninth District, 9TZ.
-[^calls]: [*Citizens Radio Call Book*, November 1923, p. 116](https://leehite.org/callbooks/Call-Book-1923-Nov.pdf#page=80), 9PI.
+[^photo]: Eureka Pioneer Museum, [wireless room, no. 95](../../research/sources/dakota/img/eureka-views/p30-wireless-room.jpg) and [exhibit label](https://www.facebook.com/groups/1666202603460170/posts/26788015704185513/) (Facebook sign-in may be required). “History of Eureka Public Schools,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 185. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#history-of-eureka-public-schools) · [Research notes](../../research/dossiers/topics/eureka-wireless-station.md#the-wireless-room)
+[^license]: “Amateur Radio Stations Licensed by the Bureau of Navigation During the Month of August, 1916,” [*Electrical Experimenter*, April 1917, p. 910](https://archive.org/download/electricalexperi04gern/electricalexperi04gern.pdf#page=540), Ninth District, 9TZ.
+[^contest]: “The Presidential Amateur Radio Relay,” *Electrical Experimenter*, January 1917, [p. 648](https://archive.org/download/electricalexperi04gern/electricalexperi04gern.pdf#page=362) and [p. 685](https://archive.org/download/electricalexperi04gern/electricalexperi04gern.pdf#page=397), 9TZ and 9YA. “Latest List of Additions to American Radio Relay League Stations,” [*QST*, March 1916, p. 60](https://archive.org/download/sim_qst_1916-03_1_4/sim_qst_1916-03_1_4.pdf#page=26), Iowa City, 9YA.
+[^route]: R. H. G. Mathews, “Central Division,” [*QST*, April 1920, p. 33](https://archive.org/download/sim_qst_1920-04_3_9/sim_qst_1920-04_3_9.pdf#page=35), and R. H. Pray, “Dakota Division,” [June 1920, p. 31](https://archive.org/download/sim_qst_1920-06_3_11/sim_qst_1920-06_3_11.pdf#page=33).
+[^reg]: Bureau of Navigation, [*Amateur Radio Stations of the United States*, June 30, 1920, p. 99](https://leehite.org/callbooks/Amateur_Radio_Stations_of_the_US_June_1920.pdf#page=99), and [p. 109](https://leehite.org/callbooks/Amateur_Radio_Stations_of_the_US_June_1920.pdf#page=109). · [Transcription](../../research/sources/dakota/eureka-wireless-call-books-1920-1925.md#edition-june-30-1920)
+[^calls]: Bureau of Navigation, *Amateur Radio Stations of the United States*, [June 30, 1923, p. 282](https://leehite.org/callbooks/Amateur_Radio_Stations_of_the_US_June_1923.pdf#page=284), [June 30, 1924, p. 263](https://leehite.org/callbooks/Amateur_Radio_Stations_of_the_US_June_1924.pdf#page=265), and [June 30, 1925, p. 258](https://leehite.org/callbooks/Amateur_Radio_Stations_of_the_US_June_1925.pdf#page=262), 9PI. · [Transcription](../../research/sources/dakota/eureka-wireless-call-books-1920-1925.md#edition-june-30-1923)
 [^leave]: “McPherson County,” [*Deutscher Herold*, January 10, 1918, p. 2](https://www.loc.gov/resource/sn98069091/1918-01-10/ed-1/?sp=2). · [Transcription](../../research/sources/dakota/newspapers/deutscher-herold-1918-01-10-eureka-news-de.md) · [English translation](../../research/sources/dakota/newspapers/deutscher-herold-1918-01-10-eureka-news.md)
 [^widow]: [1920 census, Eureka](https://archive.org/details/14thcensusofpopu1718unit/page/n491/mode/1up), sheet 7A, lines 48–50. · [Transcription](../../research/sources/dakota/1920-census-eureka-bank-workers.md)
 [^hulda]: [Hidalgo County deaths, 1980](https://www.txgenwebcounties.net/archives/hidalgo/vitals/deaths/1980/hidad80a.txt), Hulda Droste Isaak, and [Germans from Russia Heritage Society obituary index](https://www.grhs.org/Documents/Uploads/obit_i_1_may_2024.pdf#page=39), May 2024, p. 39. · [Research notes](../../research/dossiers/people/edward-isaak-1889.md#edward-and-hulda)

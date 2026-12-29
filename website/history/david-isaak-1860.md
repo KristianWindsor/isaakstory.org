@@ -63,7 +63,7 @@ David and Hanna had five children.[^sketch]
 |---|---|
 | [Josephine](josephine-isaak-1885.md) | Born March 30, 1885.[^josephine] A music teacher,[^census-1910] honored in 1948 for 45 years as Zion’s organist[^organist] |
 | [Albert](albert-isaak-1887.md) | Born June 13, 1887.[^births] Ran the store with his wife, [Eva](eva-roesch-isaak-1900.md), after the First World War. The father of Allegra McBirney |
-| [Edward](edward-isaak-1889.md) | Born December 13, 1889.[^births] Kept the store going after his father’s death and built [a radio station](mewing-isaak-hardware.md#the-radio-workshop) there |
+| [Edward](edward-isaak-1889.md) | Born December 13, 1889.[^births] Kept the store going after his father’s death and built [a radio station](eureka-wireless-station.md) there |
 | [Richard](/family-tree/#person/richard) | November 15, 1892 – January 12, 1893[^zion-index] |
 | [Anna](/family-tree/#person/anna) | January 19, 1897 – July 20, 1900[^zion-index] |
 

@@ -68,9 +68,9 @@ In October 1909 David announced “The First Real, Big, Cheap Sale!” The town 
 
 ## The radio workshop
 
-David’s son [Edward](edward-isaak-1889.md) and J. A. Gardner, the manager of the telephone office, experimented with wireless receivers on the store’s rear platform in the early 1910s.[^radio] Dr. J. O. F. Kraushaar wound the coils by hand, and the three of them often worked into the small hours. Their signals eventually reached New York, Texas and the Pacific coast.
+David’s son [Edward](edward-isaak-1889.md) and J. A. Gardner, the manager of the telephone office, experimented with wireless receivers on the store’s rear platform in the early 1910s.[^radio] Dr. J. O. F. Kraushaar wound the coils by hand, and the three of them often worked into the small hours. The [Eureka Wireless Station](eureka-wireless-station.md) occupied a room upstairs. In a photograph taken about 1914, four men sit around the set beneath a Eureka pennant.[^room]
 
-In August 1916 Edward and Gardner received a license for their station, 9TZ.[^license] When the United States entered the First World War, the government ordered the station dismantled.[^radio] It operated after the war as 9PI.[^calls]
+In August 1916 Edward and Gardner received a license for their station, 9TZ.[^license] When the United States entered the First World War, the government ordered the station dismantled.[^radio] By February 1920 the station was back on the air as 9PI, exchanging messages with operators in North Dakota.[^calls][^route]
 
 ## The variety store
 
@@ -140,7 +140,9 @@ By April 1950 Edward had retired to Texas.[^texas] The store continued to trade 
 
 [^cream-price]: [*Die Eureka Post*, November 14, 1906, image 6](https://www.loc.gov/resource/sn99062854/1906-11-14/ed-1/?sp=6), Albert Isaak’s notice above the item about Emma Schwalen.
 [^lot]: McPherson County, [deed book 45, p. 103](../../research/sources/dakota/img/mcpherson-county-isaak-deeds-1891-1942/book-45-p103.png), September 26, 1920. · [Summaries](../../research/sources/dakota/mcpherson-county-isaak-deeds-1891-1942.md)
-[^license]: “Amateur Radio Stations Licensed by the Bureau of Navigation During the Month of August, 1916,” [*Electrical Experimenter*, April 1917, p. 910](https://www.worldradiohistory.com/Archive-Electrical-Experimenter/EE-1917-04.pdf#page=48), Ninth District, 9TZ.
+[^license]: “Amateur Radio Stations Licensed by the Bureau of Navigation During the Month of August, 1916,” [*Electrical Experimenter*, April 1917, p. 910](https://archive.org/download/electricalexperi04gern/electricalexperi04gern.pdf#page=540), Ninth District, 9TZ.
+[^room]: Eureka Pioneer Museum, [wireless room, no. 95](../../research/sources/dakota/img/eureka-views/p30-wireless-room.jpg) and [exhibit label](https://www.facebook.com/groups/1666202603460170/posts/26788015704185513/) (Facebook sign-in may be required). “History of Eureka Public Schools,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 185. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#history-of-eureka-public-schools) · [Research notes](../../research/dossiers/topics/eureka-wireless-station.md#the-wireless-room)
+[^route]: R. H. G. Mathews, “Central Division,” [*QST*, April 1920, p. 33](https://archive.org/download/sim_qst_1920-04_3_9/sim_qst_1920-04_3_9.pdf#page=35).
 [^clerks]: [1910 census, Eureka](https://archive.org/details/13thcensus1910po1483unit/page/n394/mode/1up), sheet 3B, lines 84–88. · [Transcription](../../research/sources/dakota/1910-census-eureka-david-isaak.md)
 [^death]: [Life of David Isaak](https://www.ancestry.com/search/collections/62188/records/4999509) (subscription required), December 23, 1917, and [Albert Isaak’s headstone application](https://www.ancestry.com/imageviewer/collections/2375/images/2375_08_01052-02407) (subscription required), April 20, 1975. · [Funeral address](../../research/sources/dakota/david-isaak-1860-1917-obituary.md)
 [^widow]: [1920 census, Eureka](https://archive.org/details/14thcensusofpopu1718unit/page/n491/mode/1up), sheet 7A, lines 48–50. · [Transcription](../../research/sources/dakota/1920-census-eureka-bank-workers.md)
