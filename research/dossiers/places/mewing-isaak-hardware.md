@@ -9,6 +9,7 @@ aliases:
   - "Isaak’s Variety Store"
   - "Isaak’s 5 & 10¢ Store"
 related_ids:
+  - eureka-wireless-station
   - charles-mewing-1861
   - david-isaak-1860
   - albert-isaak-1887
@@ -21,7 +22,7 @@ related_ids:
 
 # Mewing & Isaak Hardware
 
-Last researched 2026-12-28.
+Last researched 2026-12-29.
 
 The store stood on the northwest corner of Main and Second in [Eureka](eureka-south-dakota.md), today G Avenue and 8th Street, on Lot 1, Block 2 of the Original Plat. David Isaak and Charles Mewing started the business in 1890 and put up the two-storey building in 1892.[^shop] Edward and Hulda were still in the variety trade in 1940. Edward was retired near McAllen by April 1950, yet **Isaak’s Variety Store advertised in 1951**.[^joint][^texas][^booster] Keep four things apart: **the building, the land, the firm and the home upstairs**. They changed on different dates.
 
@@ -170,11 +171,13 @@ Allegra wrote that her father built an apartment above the store “in preparati
 
 **What the census adds.** In January 1920 Albert and Eva had a household of their own, no. 97, apart from his mother. In 1930 they were in the same ward. Neither sheet gives a street address.[^c20][^c30]
 
-Who used the upper floor before 1919 is unknown.
+Who lived on the upper floor before 1919 remains unknown. A museum photograph places the wireless room there before the war.[^room]
 
 ## The radio station
 
-From 1910 Edward Isaak and J. A. Gardner of the telephone company built wireless sets in a workshop “on the rear platform” of the store. Dr. J. O. F. Kraushaar wound the coils. The government ordered the station dismantled when the United States entered the war.[^radio] The call signs and dates conflict. See [News and radio](eureka-south-dakota.md#news-and-radio).
+From 1910 Edward Isaak and J. A. Gardner of the telephone company built wireless sets in a workshop “on the rear platform” of the store. Dr. J. O. F. Kraushaar wound the coils. The government ordered the station dismantled when the United States entered the war.[^radio] The display label on [museum no. 95](../../sources/dakota/img/eureka-views/p30-wireless-room.jpg) places the **wireless room on the second floor**, about 1914. The later store name on the label cannot date the conversion to variety goods. The workshop and the operating room had different uses. No photograph yet ties a particular roof pole to the aerial.[^room]
+
+The [Eureka Wireless Station](../topics/eureka-wireless-station.md) operated as 9TZ before the war and 9PI by February 1920. The old call in the [July 1920 advertisement](eureka-south-dakota.md#news-and-radio) cannot establish a later switch. Edward took relay messages in 1920. A 1924 joint entry with Gardner locates the station without establishing where either man lived.[^route][^last]
 
 ## A possible successor in 1950
 
@@ -198,6 +201,7 @@ Another five-and-ten, the **Ben Franklin Store**, advertised in the next availab
 | [Fire insurance maps, 1893–1921](../../sources/dakota/eureka-sanborn-fire-insurance-maps-1893-1921.md)[^sb93] | Size, height, use and neighbors on five dates | Show uses, not owners. Upstairs homes may be missed | Library of Congress |
 | [Town history, 1937](../../sources/dakota/eureka-1887-1937.md#isaaks-variety-store)[^shop] | The only full list of partners, dates and departments | No byline. The book warns that it relies on hearsay | Repository transcription |
 | [Gottlieb’s memoir](../../sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)[^memoir] | A partner’s account of the failure | Written 1914, read in translation | Repository |
+| Museum no. 95 and radio listings[^room][^route][^last] | Upstairs use and dates | Label uses the later store name | [Wireless station dossier](../topics/eureka-wireless-station.md) |
 | Photographs, museum nos. 70 and 328[^photo][^inside] | Front, stair, stock and two named men | Undated, labels later | Northern State University |
 | [1909 advertisement](../../sources/dakota/newspapers/die-eureka-post-1909-10-28.md)[^sale] | Prices and departments | One sale | Library of Congress |
 | [Deeds](../../sources/dakota/mcpherson-county-isaak-deeds-1891-1942.md)[^d1920] | Shares in the lot | Isaak entries only, and nothing before 1920 for this lot | County office copies |
@@ -219,6 +223,12 @@ Another five-and-ten, the **Ben Franklin Store**, advertised in the next availab
 [^plat]: *Eureka 1887–1937*, [pioneer business firms](../../sources/dakota/eureka-1887-1937.md#block-c), pp. 14–15, Block C, nos. 1 and 2.
 [^straub]: *Eureka 1887–1937*, [Henry Straub and Family](../../sources/dakota/eureka-1887-1937.md#henry-straub-and-family), p. 149, “In 1892 employment”.
 [^radio]: *Eureka 1887–1937*, [“The Eureka Radio Station—9PI”](../../sources/dakota/eureka-1887-1937.md#the-eureka-radio-station9pi), p. 247.
+
+[^room]: Eureka Pioneer Museum, [no. 95](../../sources/dakota/img/eureka-views/p30-wireless-room.jpg), [typed display label](https://www.facebook.com/groups/1666202603460170/posts/26788015704185513/) (sign-in may be required) and [school principal’s term](../../sources/dakota/eureka-1887-1937.md#history-of-eureka-public-schools), p. 185. See [the wireless room](../topics/eureka-wireless-station.md#the-wireless-room) for the identification and limits.
+
+[^route]: R. H. G. Mathews, “Central Division,” [*QST*, April 1920, p. 33](https://archive.org/download/sim_qst_1920-04_3_9/sim_qst_1920-04_3_9.pdf#page=35), and R. H. Pray, “Dakota Division,” [June 1920, p. 31](https://archive.org/download/sim_qst_1920-06_3_11/sim_qst_1920-06_3_11.pdf#page=33), route ending at 9PI, E. R. Isaak.
+
+[^last]: *Amateur Radio Stations of the United States*, 9PI, [30 June 1923, p. 282](https://leehite.org/callbooks/Amateur_Radio_Stations_of_the_US_June_1923.pdf#page=284), [30 June 1924, p. 263](https://leehite.org/callbooks/Amateur_Radio_Stations_of_the_US_June_1924.pdf#page=265) and [30 June 1925, p. 258](https://leehite.org/callbooks/Amateur_Radio_Stations_of_the_US_June_1925.pdf#page=262). [Transcription](../../sources/dakota/eureka-wireless-call-books-1920-1925.md#edition-june-30-1923).
 [^photo]: Eureka Pioneer Museum, [store exterior](../../../website/img/photos/1892-eureka-hardware-store.jpg), [no. 70](https://digitalcollections.northern.edu/digital/collection/Eureka/id/70), Northern State University. By December 27, 2026, this address redirected to JSTOR and ended in “not found”. The [web archive copy of May 15, 2026](http://web.archive.org/web/20260515131219/https://digitalcollections.northern.edu/digital/collection/Eureka/id/70/) opens blank, but its source keeps the description: “Black and white photograph mounted on tan paper. The oldest building in Eureka built in 1892. The date on the pediment is 1873, leading one to believe that that David Isaak and Charles Mewing had been in business elsewhere prior to this Written above photograph in blue ink "Isaak and Mewing" written in blue ink on lower part of photograph with indications "Isaak" - "Mewing". Written in black ink below photograph "1st job for Henry Straub - building onside stairway". Photograph is faded and dirty.” The reading 1873 can’t be right, because the town was founded in 1887.
 [^inside]: Eureka Pioneer Museum, [store interior](../../sources/dakota/img/eureka-views/p26-hardware-interior.jpg), [no. 328](https://digitalcollections.northern.edu/digital/collection/Eureka/id/328). Description in the source of the [web archive copy of January 18, 2026](http://web.archive.org/web/20260118152324/https://digitalcollections.northern.edu/digital/collection/Eureka/id/328/): “Black and white photograph of the interior of a hardware store with merchandise and people. David Isaak, left and Charles Mewing, third from the left. The photograph is mounted on Manilla paper. Below photograph written in blue ink: "David Isaak - Mewing" There is a blue arrow pointing down from man in photograph to word "Mewing". Photograph is faded.”
 [^views]: [Eureka photographs and postcards](../../sources/dakota/eureka-views.md), pp. 31 and 35, and the [duck-hunt postcard](../../../website/img/photos/1900s-eureka-duck-hunt.jpg).
