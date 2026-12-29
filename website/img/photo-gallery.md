@@ -1,5 +1,7 @@
 # Photo Gallery
 
+[The Isaaks](/photo-gallery#isaaks) · [Apparel Art](/photo-gallery#apparel-art) · [Jack and Allegra](/photo-gallery#mcbirneys) · [Album portraits](/photo-gallery#portraits)
+
 ---
 
 ![Pabianice Castle, 1814](/img/photos/1814-pabianice-castle.jpg)
@@ -54,6 +56,34 @@ Source: Eureka Pioneer Museum Collection, no. 771
 
 ---
 
+![Children in two rows wear matching caps and hold instruments including a drum and triangle](/img/photos/eureka-childrens-band.jpg)
+
+*A children’s band in [Eureka](/history/eureka-south-dakota#town-life). McBirney family collection.*
+
+---
+
+<h2 id="isaaks">The Isaak family</h2>
+
+![Eva in a plaid dress, in an oval portrait on a card marked Stanton Photo Co.](/img/photos/eva-roesch-portrait.jpg)
+
+*[Eva Roesch](/history/eva-roesch-isaak-1900) as a girl. Stanton Photo Novelty Co., McBirney family collection.*
+
+Someone wrote “Eva” on both sides. The [back of the card](/img/photos/eva-roesch-portrait-back.jpg) offers a dozen “Trilby Photos” for 25 cents.
+
+---
+
+![Albert Isaak in a buttoned tunic, leggings and a side cap, standing outside a shop](/img/photos/albert-isaak-in-uniform.jpg)
+
+*[Albert Isaak](/history/albert-isaak-1887#the-first-world-war) in uniform. McBirney family collection.*
+
+---
+
+![A girl in a light dress with rows of ruffles stands in front of a painted garden backdrop](/img/photos/alice-isaak-child.jpg)
+
+*[Alice Isaak](/family-tree/#person/alice1921), Albert and Eva’s elder daughter. McBirney family collection.*
+
+---
+
 ![Edith Allegra Isaak with her Roesch grandparents, 1930](/img/photos/1930-allegra-roesch-grandparents.jpg)
 
 *[Allegra](/family-tree/#person/c211) with her [Roesch grandparents](/history/roesch-family#sundays-on-the-farm), near Eureka, South Dakota, 1930.*
@@ -64,6 +94,78 @@ Source: McBirney family collection. Digitally restored.
 
 ---
 
+![Close-up of a little girl with light hair and a dark bow](/img/photos/allegra-isaak-child.jpg)
+
+*Alice’s younger sister [Allegra Isaak](/history/allegra-mcbirney-1927#above-the-store-in-eureka). McBirney family collection.*
+
+---
+
+<h2 id="apparel-art">Apparel Art in Cedar Falls</h2>
+
+![A striped awning covers the entrance between two deep display windows](/img/photos/apparel-art-storefront.jpg)
+
+*[Apparel Art](/history/apparel-art), 217 Main Street, Cedar Falls, Iowa. McBirney family collection.*
+
+Albert and Eva bought a store in Cedar Falls in 1935. As a teenager, Allegra arranged the window displays.
+
+---
+
+![Bouquets stand in front of curved counters and lighted displays](/img/photos/apparel-art-interior.jpg)
+
+*Inside the Isaaks’ shop, looking toward the hat counter. McBirney family collection.*
+
+---
+
+![Two stools at a curved counter, with rows of hats behind it](/img/photos/apparel-art-hat-counter.jpg)
+
+*The hat counter, with a mirror on either side. McBirney family collection.*
+
+---
+
+<h2 id="mcbirneys">Jack and Allegra</h2>
+
+![Allegra kneels on a sidewalk, holding a large dog by the collar](/img/photos/allegra-isaak-with-dog.jpg)
+
+*[Allegra Isaak](/history/allegra-mcbirney-1927) with a dog. McBirney family collection.*
+
+---
+
+![Allegra looks over one shoulder, a flower tucked in her hair](/img/photos/allegra-isaak-portrait.jpg)
+
+*Allegra Isaak. Portrait signed “Austin.” McBirney family collection.*
+
+---
+
+![Jack wears a checked jacket and a green tie](/img/photos/jack-mcbirney-portrait.jpg)
+
+*[Jack McBirney](/history/jack-mcbirney-1928). Portrait signed “Austin.” McBirney family collection.*
+
+---
+
+![A student peers over a stack of books. “Please DO NOT DISTURB. Sure hate To make you SCRAM, But gotta CRAM: --EXAM”](/img/photos/1950-allegra-isaak-exam-sign.jpg)
+
+*Allegra’s exam sign, from [the year she graduated from Stanford](/history/allegra-mcbirney-1927#cedar-falls-and-stanford). © 1950 Allegra Isaak. McBirney family collection.*
+
+---
+
+![Allegra in a veil and Jack in a white dinner jacket pose between two banks of candles](/img/photos/1950-mcbirney-wedding.jpg)
+
+*Allegra Isaak and Jack McBirney on their wedding day, 1950. McBirney family collection.*
+
+---
+
+![Allegra ducks and Jack laughs on the steps outside a pair of tall doors](/img/photos/1950-mcbirney-wedding-doorway.jpg)
+
+*Leaving the ceremony, 1950. McBirney family collection.*
+
+---
+
+![Two parents and a smiling baby look up to the left](/img/photos/mcbirney-family-portrait.jpg)
+
+*Jack and Allegra with their baby. McBirney family collection.*
+
+---
+
 ![Jack, Allegra, and Mike McBirney, 1955](/img/photos/1955-jack-allegra-mike-mcbirney.jpg)
 
 *Jack, Allegra, and Mike McBirney, College Station, Texas, August 1955.*
@@ -71,5 +173,33 @@ Source: McBirney family collection. Digitally restored.
 Taken during the ALC Luther League Convention.
 
 Source: [ELCA Archives on Flickr](https://www.flickr.com/photos/elcaarchives/4813206952)
+
+---
+
+![Two adults and five children pose on the grass beside a white van](/img/photos/mcbirney-family-mission-van.jpg)
+
+*The McBirneys with the Canadian Sunday School Mission van. McBirney family collection.*
+
+Jack used a van to hold [Bible classes for children in St. John’s](/history/faith-bible-chapel-st-johns#casey-street), Newfoundland.
+
+---
+
+<h2 id="portraits">Other portraits from the McBirney family album</h2>
+
+![A woman in a floral dress and a man in a double-breasted suit stand in front of a parked car](/img/photos/mcbirney-album-couple-by-car.jpg)
+
+*A couple beside a car. Flowers decorate the corners of the print. McBirney family collection.*
+
+---
+
+![Studio portrait of a smiling young man in a checked jacket and tie](/img/photos/mcbirney-album-studio-portrait.jpg)
+
+*A young man in a checked jacket and tie. McBirney family collection.*
+
+---
+
+![A young man in uniform props himself on one elbow in front of a line of trees](/img/photos/mcbirney-album-army-uniform.jpg)
+
+*A soldier resting on a blanket. McBirney family collection.*
 
 ---
