@@ -1,4 +1,5 @@
 <?php
+require __DIR__ . '/lib/assets.php';
 $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 
 // A path with // or .. could reach a file past the rules below, such as an unpublished article
@@ -16,20 +17,7 @@ if (str_starts_with($uri, '/eureka/archive/')) {
         http_response_code(404);
         exit;
     }
-    header('Content-Type: image/jpeg');
-    header('Cache-Control: public, max-age=86400');
-    readfile($plate);
-    exit;
-}
-
-// Compress interactive data and JavaScript on the PHP server.
-if (preg_match('~^/(?:eureka|borders|dakota|family-tree|globe)/(?:data|vendor|js)/[a-z0-9.-]+\.(js|json|geojson)$~D', $uri, $asset) && is_file(__DIR__ . $uri)) {
-    header('Content-Type: ' . (['js' => 'text/javascript', 'json' => 'application/json', 'geojson' => 'application/geo+json'][$asset[1]]));
-    header('Vary: Accept-Encoding');
-    if (function_exists('ob_gzhandler')) {
-        ob_start('ob_gzhandler');
-    }
-    readfile(__DIR__ . $uri);
+    serveFile($plate, 'image/jpeg', 'public, max-age=86400');
     exit;
 }
 
@@ -50,8 +38,15 @@ if ($asked === '' && preg_match('~^(/(?:[a-z-]+/)?)index\.(?:php|html)$~D', $uri
 }
 
 if (is_file(__DIR__ . $uri) && !preg_match('~\.php$~i', $uri)) {
-    return false;
+    $type = FILE_TYPES[pathinfo($uri, PATHINFO_EXTENSION)] ?? null;
+    if ($type === null) {
+        return false;
+    }
+    serveFile(__DIR__ . $uri, $type);
+    exit;
 }
+
+ob_start('ob_gzhandler'); // Everything below is a page
 
 $novelDir = __DIR__ . '/novel/';
 $imgDir   = __DIR__ . '/img/';
@@ -69,7 +64,7 @@ if (in_array($slug, $interactive, true)) {
         header("Location: /$slug/", true, 301);
         exit;
     }
-    readfile(__DIR__ . "/$slug/index.html");
+    echo interactivePage($slug);
     exit;
 }
 
@@ -177,6 +172,21 @@ function addDropCap(string $html): string {
     }, $html, 1);
 }
 
+// The pictures of a chapter or gallery load as the reader nears them, so keep their places
+function sizeImages(string $html): string {
+    $first = true;
+    return preg_replace_callback('~<img (src="(/img/[^"]+)")~', function ($match) use (&$first) {
+        $size = is_file(__DIR__ . $match[2]) ? getimagesize(__DIR__ . $match[2]) : false;
+        if (!$size) {
+            return $match[0];
+        }
+        $width = min(608, $size[0]); // as wide as the text
+        $lazy = $first ? '' : 'loading="lazy" ';
+        $first = false;
+        return sprintf('<img width="%d" height="%d" %s%s', $width, round($size[1] * $width / $size[0]), $lazy, $match[1]);
+    }, $html);
+}
+
 $prevChapter = $nextChapter = null;
 $prevTitle   = $nextTitle   = '';
 $pageTitle   = 'The Isaak Family Story | IsaakStory.org';
@@ -209,6 +219,7 @@ if ($contentFile !== null) {
         $behind = historyBehind($chapter);
         $content = addDropCap($content);
     }
+    $content = screenCopies(sizeImages($content));
 }
 ?>
 <!DOCTYPE html>
@@ -220,11 +231,13 @@ if ($contentFile !== null) {
 <?php if ($pageType !== 'missing'): ?>
     <link rel="canonical" href="https://isaakstory.org<?= $uri ?>">
 <?php endif; ?>
-    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="<?= assetUrl('/style.css') ?>">
 <?php if ($pageType === 'home'): ?>
     <meta name="description" content="How Allegra McBirney’s family came from Prussia through Poland and Bessarabia to Eureka, South Dakota, told through a 3D town, a family tree, maps and photographs.">
-    <link rel="stylesheet" href="/home/home.css">
+    <link rel="stylesheet" href="<?= assetUrl('/home/home.css') ?>">
 <?php endif; ?>
+    <?= FETCH_ON_HOVER ?>
+
 </head>
 <body<?= $pageType === 'home' ? ' class="home"' : '' ?>>
 <?php if ($pageType !== 'home'): ?>
@@ -341,6 +354,26 @@ if ($contentFile !== null) {
 <?php if (is_file($imgDir . 'map-gallery.md')): ?>
     <footer><a href="/map-gallery">Map Gallery</a></footer>
 <?php endif; ?>
+    <template id="ahead">
+        <?= fetchAhead('eureka') ?>
+
+<?php foreach (['-small' => '(max-width: 800px), (pointer: coarse)', '' => '(min-width: 801px) and (pointer: fine)'] as $size => $screen): ?>
+<?php foreach (['walls', 'ground'] as $texture): ?>
+        <link rel="prefetch" href="/eureka/textures/<?= $texture . $size ?>.webp" as="image" media="<?= $screen ?>">
+        <link rel="prefetch" href="/eureka/textures/<?= $texture . $size ?>-height.webp" as="image" media="<?= $screen ?>">
+<?php endforeach; ?>
+<?php endforeach; ?>
+    </template>
+    <script>
+        // Once this page has loaded, fetch the 3D town's files in the background, unless data is slow or being saved
+        addEventListener('load', () => {
+            const { saveData, effectiveType = '4g' } = navigator.connection ?? {};
+            if (saveData || effectiveType !== '4g') return;
+            for (const link of document.getElementById('ahead').content.querySelectorAll('link')) {
+                if (matchMedia(link.media).matches) document.head.append(link); // prefetching itself ignores media
+            }
+        });
+    </script>
 <?php elseif ($pageType === 'novel'): ?>
     <header class="site-header">
         <h1 class="site-title">The Novel</h1>
