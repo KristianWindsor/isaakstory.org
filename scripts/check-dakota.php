@@ -1,6 +1,7 @@
 <?php
 // Validate the 1880 settlement map's data: its links, its places and the evidence behind each match.
 chdir(dirname(__DIR__));
+require 'website/lib/history.php';
 
 function checkDakota(bool $ok, string $message): void {
     if (!$ok) {
@@ -49,11 +50,25 @@ $checkRefs = function (?array $refs, string $what) use ($sources, &$used): void 
     }
 };
 
+// A household can have several biographies. Each must lead back to this household alone.
+$articles = historyArticles();
+$linked = [];
+foreach ([...$households, ...$homes] as $h) {
+    $id = $h['id'];
+    $slugs = array_column($h['people'] ?? [], 4);
+    if (isset($h['article'])) {
+        $slugs[] = $h['article'];
+    }
+    foreach ($slugs as $slug) {
+        checkDakota(($articles[$slug]['kind'] ?? null) === 'person', "$id links to a missing biography: $slug");
+        checkDakota(!isset($linked[$slug]), "$slug has more than one entry on the map");
+        $linked[$slug] = $id;
+        checkDakota(isset(historyVisits($articles[$slug])["/dakota/#$id"]), "$slug has no button for $id");
+    }
+}
+
 $owners = [];
 foreach ($all as $id => $h) {
-    if (isset($h['article'])) {
-        checkDakota(is_file("website/history/{$h['article']}.md"), "$id links to a missing biography");
-    }
     $checkRefs($h['near']['refs'] ?? [], $id);
     if (isset($h['near'])) {
         checkDakota(in_array($h['near']['grade'], ['documented', 'probable', 'village', 'none', 'unknown'], true) && $h['near']['why'] !== '', "$id has no reason for its grade");
@@ -124,6 +139,9 @@ foreach ($homes as $id => $h) {
 }
 checkDakota($counted === 2608 - 290, 'District 93 counted 2,608 people');
 foreach ($shipmates as $s) {
+    if (isset($s['article'])) {
+        checkDakota(($articles[$s['article']]['kind'] ?? null) === 'person', "$s[id] links to a missing biography");
+    }
     foreach ($s['homes'] ?? [] as $id) {
         checkDakota(isset($homes[$id]), "{$s['id']} lives with an unknown household");
     }
