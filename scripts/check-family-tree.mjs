@@ -509,6 +509,15 @@ for (const [i,sector] of tree.sectors.entries()) {
 }
 assert.equal(assigned.size,tree.people.length-1);
 assert.equal(familyBranch(tree,get('c211')).root,get('c210'));
+// A spouse's branch can lead back to the trunk through a marriage bar.
+for (const p of tree.people) {
+    const scope=familyBranch(tree,p);
+    if (!scope) continue;
+    for (const {edge} of rootPath(tree,scope.root)) {
+        const trail=tree.branches.filter(b=>b.partner ? b.edges[0]===edge : b.edges.includes(edge));
+        assert.ok(trail.length && trail.every(b=>scope.branches.has(b)),p.id+' disconnected from the trunk');
+    }
+}
 const schulzes=familyBranch(tree,get('johannschulz')).members;
 assert.ok(schulzes.has(get('c152s')) && schulzes.has(get('c207')));
 assert.ok(schulzes.has(get('martinleischner')) && !schulzes.has(get('c117')));

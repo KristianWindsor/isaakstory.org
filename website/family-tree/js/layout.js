@@ -259,7 +259,7 @@ export function layout(tree) {
         const angle=sector.yaw+sector.span*0.8*((peers.indexOf(p)+0.5)/peers.length-0.5);
         p.pos=polar(Math.PI/2-angle,434,levelHeight(p.generation));
         placed.push(p.pos);
-        grow(p,sector.yaw,sector.span*0.95,placed,sequence(1878));
+        grow(p,sector.yaw,sector.span*0.95,placed,sequence(197));
     }
     for (const p of tree.people) {
         if (!p.partners.length || p.partner) continue;

@@ -74,7 +74,7 @@ export function familyBranch(tree,person) {
     } else visit(root);
     const path=new Set(rootPath(tree,root).map(s=>s.edge));
     const branches=new Set(tree.branches.filter(b=>members.has(b.parent) ||
-        (!b.partner && b.edges.some(e=>path.has(e)))));
+        (b.partner ? path.has(b.edges[0]) : b.edges.some(e=>path.has(e)))));
     const center={x:0,y:0,z:0};
     for (const p of members) {
         center.x+=p.pos.x/members.size;
