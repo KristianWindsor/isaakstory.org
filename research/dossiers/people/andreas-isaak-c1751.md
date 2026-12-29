@@ -436,7 +436,7 @@ The church lists follow one Ernst Isaak through two marriages. None of them name
 | Date | Event |
 |---|---|
 | 23 January 1831 | Ernst, of Neu-Elft, marries Friederike Richter |
-| 1832–39 | Children at Neu-Elft: Johann, 20 September 1832, Christian, 8 March 1834, Caroline, 18 October 1836, Louise, 3 June 1838, and Wilhelmina, 5 December 1839. Louise died on 2 February 1839 |
+| 1832–39 | Children at Neu-Elft: Johann, 20 September 1832, Christian, 8 March 1834, Gottlieb, 21 March 1835, Caroline, 18 October 1836, Louise, 3 June 1838, and Wilhelmina, 5 December 1839. Louise died on 2 February 1839 and Gottlieb on 24 April 1848, aged 13 years 1 month |
 | 12 August 1848 | Ernst, 37, born at *Lischo*, marries again. The Alt-Elft index calls the bride Busch. Later entries call her Dorothea Schuett, so one of the names is probably from an earlier marriage |
 | 21 June 1849 | Johann born at Friedenstal to Ernst and Dorothea Schuett |
 | 4 January 1855 | Karolina marries Peter Krueger. They have children at Neu-Elft in the 1860s |
