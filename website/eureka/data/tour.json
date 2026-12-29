@@ -86,8 +86,21 @@
       "try": "Does the bank door face Main or Market?",
       "found": "Both. The builders cut across the corner so the door looks straight into the intersection.",
       "ring": [0.385, 0.465, 0.185, 0.34],
-      "next": "Follow Main west to Zion",
+      "next": "See the new bank in 1913",
       "sources": ["jubilee-book", "map-1898"]
+    },
+    {
+      "id": "german-bank",
+      "title": "Same corner, new bank",
+      "year": 1913,
+      "photo": "german-bank",
+      "text": "The wooden bank is gone. In 1907 its old rival, the [German Bank](/history/first-national-bank-eureka#the-1907-building), moved across Market into this new brick building. It’s still a bank today. Remember the young tree in its wooden guard? A tree in the same spot now hides most of the doorway.",
+      "try": "Where would you go for a shave?",
+      "found": "Look for the striped pole at the curb. The barber’s shop was in the basement of the bank.",
+      "ring": [0.726, 0.65, 0.042, 0.19],
+      "loupe": [0.9, 0.015, 0.085],
+      "next": "Follow Main west to Zion",
+      "sources": ["german-bank", "jubilee-book", "map-1913"]
     },
     {
       "id": "church",
@@ -95,7 +108,7 @@
       "place": "church",
       "year": 1898,
       "photo": "zion-east",
-      "text": "Here at Main and Fourth is [Zion Lutheran Church](/history/zion-lutheran-church-eureka). David Isaak helped raise the money to build it. In December 1904 every seat was taken for his parents’ [golden wedding](/history/zion-lutheran-church-eureka#the-golden-wedding). The congregation gave them the [family Bible](/history/isaak-family-bible). I don’t know what brought out the crowd in this picture.",
+      "text": "We’re back in 1898. Here at Main and Fourth is [Zion Lutheran Church](/history/zion-lutheran-church-eureka). David Isaak helped raise the money to build it. In December 1904 every seat was taken for his parents’ [golden wedding](/history/zion-lutheran-church-eureka#the-golden-wedding). The congregation gave them the [family Bible](/history/isaak-family-bible). I don’t know what brought out the crowd in this picture.",
       "try": "One person isn’t standing with the others. Can you spot them?",
       "found": "Somebody is up in the open belfry. Keep an eye on it as we cross in front of the church.",
       "ring": [0.424, 0.4, 0.04, 0.075],

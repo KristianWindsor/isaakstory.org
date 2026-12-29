@@ -463,7 +463,7 @@ For the 3D comparison I used the same chimney positions and roof shapes at each 
 
 The [drawing coordinates](../../../website/eureka/data/looks.json) adjust each traced corner by less than four feet along either axis. At 501, for example, the 1921 front moves from 340.2 to 344.1 feet south of Main. It still falls about three feet short of the photographed front. The [map](../../../website/eureka/data/1921.json) retains the survey positions. The colors chosen for the older houses are estimates.
 
-**Earlier surveys.** The 1913 and 1921 sheets show a long narrow cupola across the direction of the tracks. The main roof of the standing elevator rises to a ridge parallel to the cupola. The model uses this arrangement on those two sheets. Neither the angle nor today’s patches date the crib.[^sb-1913-1][^sb-1921-4] At 229 Market the two-storey brick bank already occupies the corner in 1913.[^sb-1913-3][^sb-1921-4] The [postcard of about 1910](../topics/eureka-banks-1887-1937.md#the-postcard-of-about-1910) gives its thirteen upstairs windows on Main, the shop windows, the side door, the rails and the entrance behind the column. The model uses those positions in every year, with the four windows on Market from the August visit, and the height measured today. The map of 1913 divides the building at 61 feet from Market and gives no height for the back part. The postcard shows no break there. The double door behind the column, the back wall and the shade of brick are estimates. The one-storey rear wing and east bay at Solomon and Maria’s house occur on both plans. The model fits the rear openings in the photographs to the earlier wing. Their exact dates and the early paint color remain unknown.[^sb-1913-2][^sb-1921-2] Both early views retain the porch on the fire maps. The modern slab and rear deck cannot establish the earlier form.
+**Earlier surveys.** The 1913 and 1921 sheets show a long narrow cupola across the direction of the tracks. The main roof of the standing elevator rises to a ridge parallel to the cupola. The model uses this arrangement on those two sheets. Neither the angle nor today’s patches date the crib.[^sb-1913-1][^sb-1921-4] At 229 Market the two-storey brick bank already occupies the corner in 1913.[^sb-1913-3][^sb-1921-4] The [postcard of about 1910](../topics/eureka-banks-1887-1937.md#the-postcard-of-about-1910) gives its thirteen upstairs windows on Main, the shop windows, the side door, the rails and the entrance behind the column. It also gives the four windows on Market and [the heights](#the-german-bank-postcard). The model uses those measurements in every year. The map of 1913 divides the building at 61 feet from Market and gives no height for the back part. The postcard shows no break there. The double door behind the column, the back wall and the shade of brick are estimates. The one-storey rear wing and east bay at Solomon and Maria’s house occur on both plans. The model fits the rear openings in the photographs to the earlier wing. Their exact dates and the early paint color remain unknown.[^sb-1913-2][^sb-1921-2] Both early views retain the porch on the fire maps. The modern slab and rear deck cannot establish the earlier form.
 
 ## Photographs and camera positions
 
@@ -604,8 +604,24 @@ Open [the camera records](../../../website/eureka/data/views.json) beside the [d
 | Variety store | 1921 | 22, 31, 6 | 323° | Same corner at a greater distance |
 | Main | 1921 | −186, 4, 5 | 81° | Canopy end, posts and upstairs window pairs |
 | Hunters | 1921 | −146, −37, 5 | 90° | Sign and canopy edge behind the car |
+| German Bank | 1913 | 405, −4, 4 | 236° | [Corner, roof line, cornice and the windows on both streets](#the-german-bank-postcard) |
 
 For the corner fits, start with an east section of 24½ by 71½ feet, the printed 28 feet and the stair. Forward-project corners and openings onto the full scan. Vary position, bearing, tilt, focal length and centre to reduce squared differences, then check the rendered outlines. In a 1,130 × 938 copy of the hardware scan the near corner is at about x 445 between y 296 and 796. The far east wall ends near x 965. The fitted points miss by about 3 pixels at that size. Lens and crop are unknown, so even a good fit cannot identify one exact spot. The operators and field cameras are guides. They have no documented identity.[^sb-1898-3][^photo-store]
+
+#### The German Bank postcard
+
+The [postcard of about 1910](../topics/eureka-banks-1887-1937.md#the-postcard-of-about-1910) shows the bank from the northeast, across the crossing of Main and Market. Its camera was fitted to the vertical edges of the building and to the long lines of the roof, cornice, windows and sills, with their heights left free. They miss by about one pixel, on a card 936 pixels wide. The town history dates the building to 1907, so the 1913 map is the nearest one that has it.
+
+**A check on the window places.** The street photograph of July 2012 shows the same thirteen upstairs windows. Fitting that camera to the windows alone leaves errors of at most two pixels. It then predicts the ends of the wall at x 426 and 1328 on the 1,400-pixel copy, and they are at about 427 and 1327.
+
+What the picture adds to the map, in feet east and south of the middle of Main and Second:
+
+- **The young tree at the bank.** A tree stands at 345 east and 49 south, within a foot of the one in a wooden guard on p. 113. It is about 20 feet tall with a crown 19 feet wide. It may be the same tree, or a replacement in the same spot.
+- **A second tree** at 346 east and 75 south, about 24 feet tall.
+- **A pole** at 345 east and 39 south, about 23 feet tall, with one crossarm. The taller pole on p. 113 stood within a foot or two.
+- **The barber’s pole** at 314 east and 41 south, about six and a half feet tall.
+
+A foot or two of error is likely for anything standing in the street, because the camera is less than five feet above it and about 80 feet away.
 
 ### People and things in the pictures
 
@@ -619,6 +635,7 @@ The model gives each photographer a figure and stands people where the pictures 
 | Inside | Two men behind the counter, four in the aisle and three behind the stock | The last is half hidden by a lampshade. The room is a reconstruction, so the spacing is too.[^views] |
 | Wheat market | Thirteen people and thirty teams or wagons near the camera | Fourteen more teams stand for the dense crowd farther up the yard.[^photo-store] |
 | Hunters | Two men with shotguns, a car hung with about twenty ducks, and two blurred figures under the awning | The bundles overlap, so the count is approximate. We don’t know who the men were or whose car it was.[^photo-store] |
+| German Bank | A bareheaded man beside the tree, one at the side door and two in hats on the walk | A railing crosses the legs of the man at the door, so his place is less certain. The vehicle cut off by the right edge is left out. |
 
 The other four views have no figures clear enough to place.
 

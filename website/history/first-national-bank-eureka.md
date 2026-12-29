@@ -33,7 +33,7 @@ In the spring of 1907 the bank put up a two-story brick building on the southwes
 
 ![Two-story light brick building on a street corner, with a column at the entrance, a row of upstairs windows and the sign German Bank along its side](../img/photos/1910-eureka-german-bank.jpg)
 
-*The German Bank about 1910, seen across Main and Market, with a barber’s pole at the curb. Postcard, [Society of Paper Money Collectors](https://banknotehistory.spmc.org/wiki/File:SD-Eureka-GermanBank-PreFNB-cc1910.jpg).*
+*The German Bank about 1910, seen across Main and Market, with a barber’s pole at the curb. Postcard, [Society of Paper Money Collectors](https://banknotehistory.spmc.org/wiki/File:SD-Eureka-GermanBank-PreFNB-cc1910.jpg). The [3D model of Eureka](/eureka/#1913/photo/german-bank) shows the same view.*
 
 ## A new name
 

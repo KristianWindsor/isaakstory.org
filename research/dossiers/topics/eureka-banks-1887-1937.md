@@ -96,17 +96,21 @@ In the 1930s it was the **Farmers Investment building**, with the telephone exch
 The view is from the northeast, across the crossing of Main and Market. The paper-money society dates it about 1910. The building went up in 1907 and lost the name in 1919.[^spmc]
 
 - **Front on Market.** Four upstairs windows over one wide plate-glass window.
-- **Corner.** The entrance is cut back under the upper floor, as it is today. A column on a stone block carries the corner. A tree hides its upper part.
+- **Corner.** The entrance is cut back under the upper floor, as it is today. A column on a stone block carries the corner. A tree hides its upper part. A flagpole rises behind the corner of the roof.
 - **Side on Main.** From the corner back, the upstairs windows run one, two, two, two, two, one, two, one. Below are two plate-glass windows, two pairs of narrow ones, a door about three quarters of the way back, another pair and a single.
 - **Sign.** GERMAN BANK in white capitals on a dark board on the Main side, just around the corner.
-- **Street.** Iron railings stand along both fronts, as they would beside basement stairs. A striped barber’s pole is on the Main curb. The 1913 map has “Barber B.” below the bank.[^sb-1913]
+- **Street.** Iron railings about two and a half feet high stand three to four feet out from both fronts, around dark openings in the walk. One leaves a gap beside the entrance, where stairs could go down to the barber. Two more flank the side door, which is a step or two above the walk. A striped barber’s pole is on the Main curb. The 1913 map has “Barber B.” below the bank.[^sb-1913]
+- **People.** Four men, none of them named. One stands bareheaded beside the tree, one is at the side door and two in dark suits and hats are on the walk. Part of a vehicle shows at the right edge.
+- **Not identified.** A small pale object hangs beside the side door, perhaps a lamp or a sign.
 
-**The same building stands today.** A street photograph of July 2012 on the society’s page has the same cornice, the same column and the same openings in the same order on both floors. A dark box hangs between the second and third groups of windows in both pictures.[^spmc] Measured from the corner as a share of the long wall, the thirteen upstairs windows come out within about one percent of each other:
+**Measured from the picture.** With its [camera matched to the model](../places/eureka-south-dakota.md#the-german-bank-postcard), the front on Market is 31.2 feet high at the corner. In feet above the walk there, the upstairs windows run from 17.8 to 24.3, the plate glass from 4 to 12.9 and the narrow windows from 4.1 to 12.5. The maps print 28 feet for the building in 1913 and 24 in 1921. The laser survey of 2022 has its roof at 31.[^sb-1913][^sb-1921]
+
+**The same building stands today.** A street photograph of July 2012 on the society’s page has the same cornice, the same column and the same openings in the same order on both floors. A dark box hangs between the second and third groups of windows in both pictures.[^spmc] The centers of the thirteen upstairs windows, measured from the corner as a share of the long wall, agree within one percent:
 
 | Window | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| About 1910 | .07 | .16 | .21 | .31 | .37 | .46 | .52 | .60 | .66 | .73 | .80 | .86 | .96 |
-| July 2012 | .07 | .15 | .20 | .31 | .36 | .45 | .51 | .60 | .65 | .73 | .80 | .86 | .97 |
+| About 1910 | .07 | .16 | .21 | .31 | .37 | .46 | .51 | .59 | .65 | .72 | .79 | .84 | .94 |
+| July 2012 | .07 | .15 | .21 | .31 | .37 | .45 | .51 | .59 | .65 | .72 | .79 | .84 | .94 |
 
 ### Why 201 Market is the first German Bank
 

@@ -53,6 +53,15 @@
       "position": [371.1, 26.0, 5.58], "bearing": 237.89, "pitch": 6.18, "roll": 0.71, "fov": 38.82, "center": 0.5, "shift": 0.5
     },
     {
+      "id": "german-bank", "building": "market-229", "years": [1913],
+      "title": "The German Bank", "date": "Postcard of about 1910", "match": "Camera matched to the map",
+      "src": "/img/photos/1910-eureka-german-bank.jpg", "size": [936, 600], "credit": "Society of Paper Money Collectors", "source": "german-bank",
+      "alt": "A two-storey brick bank behind a leafy tree on a street corner, with four men outside and a barber’s pole at the curb.",
+      "text": "This brick bank took the place of the wooden Bank of Eureka in 1907. Match the column under the open corner, the cornice and the uneven spacing of the upstairs windows. The trees are bare in the town because the 1913 map dates to December. We don’t know who the men were. Faces and colors are imagined.",
+      "position": [404.5, -4.1, 4.39], "bearing": 236.11, "pitch": 0.77, "roll": -1.1, "fov": 24.93, "center": 0.5547, "shift": 0.6902,
+      "print": [0, 0, 1, 0.926]
+    },
+    {
       "id": "mill", "place": "mill", "building": "highway-538", "years": [1898],
       "title": "Wagons at the roller mill", "date": "Between October 1898 and February 1904", "match": "Camera matched to the map",
       "src": "/eureka/archive/p113-roller-mill.jpg", "size": [1990, 1213], "credit": "Eureka 1887–1937 · p. 113", "source": "jubilee-book",
