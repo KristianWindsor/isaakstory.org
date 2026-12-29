@@ -110,7 +110,7 @@ export function pickPhoto(life, town, ray) {
   let match, feet, best = Infinity;
   for (const { visible, userData } of [...life.photographers.children, ...life.staged.children]) {
     if (!visible) continue;
-    for (const box of userData.hits) {
+    for (const box of userData.hits) { // where they are just now
       if (!ray.intersectBox(box, hit)) continue;
       const d = ray.origin.distanceTo(hit);
       if (d < best && d < userData.far) { best = d; match = userData; feet = box.min.y; }

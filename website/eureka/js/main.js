@@ -57,7 +57,7 @@ async function start() {
   const riding = new Riding(controls, townData.streets, () => { sun.shadow.needsUpdate = true; });
   const others = new Others(() => { sun.shadow.needsUpdate = true; }, (...news) => riding.notice(...news));
   const finder = new Viewfinder({
-    scene, camera, controls, terrain, crossings: stops.crossings, atlas: $('atlas'), still: $('still'), area: $('plate-area'), plate: $('plate'),
+    scene, camera, controls, terrain, crossings: stops.crossings, punctual: (photo, seconds) => shown?.life.punctual?.(photo, seconds) ?? true, atlas: $('atlas'), still: $('still'), area: $('plate-area'), plate: $('plate'),
     overlay: (...frame) => album.overlay(...frame),
     returned: usual,
   });
@@ -612,12 +612,12 @@ async function start() {
       }
       const elapsed = controls.still ? 0 : dt, high = camera.position.y - terrain.height(camera.position.x, camera.position.z);
       air.uTime.value += elapsed;
-      shown.life.update(elapsed, high, camera.position);
+      shown.life.update(elapsed, high, camera.position, finder.due);
       finder.stage(shown.life);
       ground.u.uAlt.value = high;
       const f = finder.focus();
       sun.follow(f.x, f.z, f.reach);
-      shown.life.prepare?.(renderer, camera, sun);
+      shown.life.prepare?.(renderer, camera, sun, f);
       finder.paint();
     }
     if (!controls.riding && !finder.view) markers.draw(target);

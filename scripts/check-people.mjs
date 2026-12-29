@@ -1,0 +1,102 @@
+// The people, horses and wagons in the photographs move about until the camera comes. This runs the towns
+// for a while and checks that nobody walks through anything or jumps, and that everybody is exactly on their
+// mark when the camera arrives.
+//   deno run --allow-read --allow-write --allow-env scripts/check-people.mjs [year ...]
+import process from 'node:process';
+import { data, withScripts } from './town-scripts.mjs';
+
+const asked = process.argv.slice(2).map(Number), years = [1893, 1898, 1904, 1913, 1921].filter(y => !asked.length || asked.includes(y));
+const canvas = () => { const painter = new Proxy({}, { get: (own, key) => own[key] ?? (key === 'measureText' ? s => ({ width: String(s).length * 10 }) : /ImageData$/.test(key) ? (...size) => { const [w, h] = size.slice(-2); return { data: new Uint8ClampedArray(w * h * 4 || 4), width: w, height: h }; } : () => ({ addColorStop() {} })), set: (own, key, value) => { own[key] = value; return true; } }); return { width: 1, height: 1, getContext: () => painter }; };
+Object.assign(globalThis, { document: { createElement: canvas, getElementById: () => null }, matchMedia: () => ({ matches: false }) });
+
+const faults = new Set(), fail = text => { if (faults.size < 40) faults.add(text); }, STEP = .05;
+const count = { people: 0, wagons: 0, walkers: 0, arrivals: 0 };
+
+await withScripts(async load => {
+  const [{ Town }, { Life }, { Terrain }, { addPhotographers }, { rides }, { take }] = await Promise.all(['town.js', 'life.js', 'ground.js', 'photographs.js', 'traffic.js', 'mount.js'].map(load));
+  const { views } = data('views'), skins = { color: null, relief: null, mean: [] }, terrain = new Terrain(data('terrain'));
+  const place = { ...data('town'), looks: data('looks').buildings, continuity: data('continuity').buildings, scenes: data('scenes').scenes.map(s => ({ ...s, years: views.find(v => v.id === s.view).years })) };
+  for (const year of years) for (const density of [1, .5]) {
+    const survey = data(year), photos = views.filter(v => v.years.includes(year)), town = new Town(survey, place, terrain, skins), life = new Life(survey, place, terrain, town, skins, { density, photos });
+    addPhotographers(life, photos);
+    const { players, bustle } = life, here = `${year}${density < 1 ? ' on a phone' : ''}`, scenes = [...life.photographed.keys()];
+    const names = new Map(players.list.map(p => [p, `${p.kind} ${p.index} of ${p.scene}`]));
+    if (density === 1) { count.people += players.list.length; count.wagons += bustle.rigs.length; count.walkers += bustle.walkers.length; }
+    const wagons = scenes.flatMap(s => life.photographed.get(s));
+    const state = () => [...players.list.flatMap(p => [p.x, p.y, p.z, p.yaw, p.phase, p.stride, p.relax, p.look, p.nod, p.bow, p.lean]), ...wagons.flatMap(q => [q.x, q.z, q.dx, q.dz, ...q.m.elements]), ...bustle.walkers.flatMap(q => [q.x, q.z, q.dx, q.dz])];
+    const same = (a, b) => a.every((n, i) => Object.is(n, b[i]) || Math.abs(n - b[i]) < 1e-9);
+    const drawn = state();
+    if (drawn.some(n => !Number.isFinite(n))) fail(`${here}: somebody has no place`);
+
+    // Time standing still, for whoever asks for less motion
+    life.update(0, 5, { x: 0, z: 0 });
+    if (!same(drawn, state())) fail(`${here}: something moves without time passing`);
+
+    /** Is this place inside a wagon or its team? */
+    const inWagon = (q, x, z) => { const a = x - q.x - q.dx * 3.7, b = z - q.z - q.dz * 3.7, idle = q.name === 'idle'; return Math.abs((idle ? x - q.x : a) * q.dx + (idle ? z - q.z : b) * q.dz) < (idle ? 5 : 9.6) && Math.abs(b * q.dx - a * q.dz) < 2.2; };
+    const close = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
+    let last = null;
+    const watch = (hurry, crowded) => {
+      const now = new Map([...players.list, ...wagons, ...bustle.walkers].map(p => [p, [p.x, p.z]]));
+      if (last) for (const [p, [x, z]] of now) {
+        const [a, b] = last.get(p), far = Math.hypot(x - a, z - b) / STEP;
+        if (far > hurry * (p.rig || wagons.includes(p) ? 1.5 : 1)) fail(`${here}: ${names.get(p) || p.name} moves at ${far.toFixed(1)} feet per second`);
+      }
+      last = now;
+      if (!crowded) return;
+      for (const p of players.list) {
+        if (p.rig || p.y - life.h(p.x, p.z) > 3.5 || Math.hypot(p.x - p.mark.x, p.z - p.mark.z) < .3) continue;
+        if (!p.building && life.site.at(p.x, p.z, true)) fail(`${here}: ${names.get(p)} walks into a building at ${p.x.toFixed(1)}, ${p.z.toFixed(1)}`);
+        for (const q of wagons) if (inWagon(q, p.x, p.z)) fail(`${here}: ${names.get(p)} walks into a wagon at ${p.x.toFixed(1)}, ${p.z.toFixed(1)}`);
+        for (const o of players.groups.get(p.scene)) if (o !== p && !o.stroll && !o.rig && close(o, p) < Math.min(.95, Math.hypot(o.mark.x - p.mark.x, o.mark.z - p.mark.z) * .8)) fail(`${here}: ${names.get(p)} and ${names.get(o)} bump into each other`);
+      }
+      for (const q of bustle.walkers) for (const w of wagons) if (inWagon(w, q.x, q.z)) fail(`${here}: somebody of the town walks into a wagon at ${q.x.toFixed(1)}, ${q.z.toFixed(1)}`);
+      for (const [i, q] of wagons.entries()) if (q.course) for (const [j, o] of wagons.entries()) if (i !== j && close(o, q) < 32) for (const u of [-5, 0, 6, 12.5]) for (const v of [-2, 2]) if (o.name !== 'idle' && inWagon(o, q.x + q.dx * u - q.dz * v, q.z + q.dz * u + q.dx * v) && !(inWagon(o.mark || o, 1e6, 0))) fail(`${here}: wagons ${i} and ${j} run into each other`);
+    };
+
+    // The town goes about its business, with a visitor somewhere out of the way
+    const eye = { x: 5000, z: 5000 };
+    for (let t = 0; t < (density < 1 ? 20 : 90); t += STEP) { life.update(STEP, 5, eye); watch(4.6, Math.round(t / STEP) % 4 === 0); }
+    if (players.list.some(p => p.spots?.length) && same(drawn, state())) fail(`${here}: nobody moves`);
+
+    // Every photograph, reached in different times
+    for (const scene of scenes) for (const time of density < 1 ? [4] : [1.2, 4, 9]) {
+      const punctual = life.punctual(scene, time), group = players.groups.get(scene) || [], rigs = life.photographed.get(scene);
+      last = null;
+      for (let t = time; t > 1e-9; t -= STEP) { life.update(STEP, 5, eye, { scene, left: t }); if (punctual && t < time) watch(9.5, false); }
+      life.update(STEP, 5, eye, { scene, left: 0 });
+      if (punctual) watch(9.5, false);
+      for (const p of group) {
+        const off = p.rig ? 0 : Math.max(Math.abs(p.x - p.mark.x), Math.abs(p.y - p.mark.y), Math.abs(p.z - p.mark.z), Math.abs(p.yaw - p.mark.yaw));
+        if (off > 1e-6 || [p.stride, p.relax, p.look, p.nod, p.bow, p.lean].some(Boolean)) fail(`${here}: ${names.get(p)} isn't on the mark after ${time} seconds`);
+        if (p.rig && Math.hypot(p.x - p.mark.x, p.y - p.mark.y, p.z - p.mark.z) > 1e-3) fail(`${here}: ${names.get(p)} has shifted on the wagon`);
+      }
+      for (const [i, q] of rigs.entries()) if (q.mark && Math.hypot(q.x - q.mark.x, q.z - q.mark.z) + Math.abs(q.dx - q.mark.dx) + Math.abs(q.dz - q.mark.dz) > 1e-6) fail(`${here}: wagon ${i} of ${scene} isn't on its mark after ${time} seconds`);
+      const held = state();
+      for (let i = 0; i < 20; i++) life.update(STEP, 5, eye, { scene, left: 0 });
+      if (!same(held, state())) fail(`${here}: something moves while ${scene} is open`);
+      count.arrivals++;
+      last = null;
+      for (let t = 0; t < 12; t += STEP) { life.update(STEP, 5, eye); watch(4.6, false); }
+    }
+
+    // A visitor rides off on a horse while its wagon is away from its mark. Whoever stands on the wagon stays on it.
+    const carried = players.list.find(p => p.rig?.course?.total > 8 && rides(life).some(r => r.actor === p.rig)); // nobody rides an ox
+    if (carried) {
+      const { rig, scene } = carried, from = [carried.x - rig.x, carried.z - rig.z];
+      for (let t = 0; t < 60 && close(rig, rig.mark) < 3; t += STEP) life.update(STEP, 5, eye);
+      const ride = rides(life).find(r => r.actor === rig);
+      if (!ride || close(rig, rig.mark) < 3) fail(`${here}: no wagon to take a horse from`);
+      else {
+        take(life, ride);
+        const { x, z } = rig;
+        for (const left of [2, 1, 0]) life.update(STEP, 5, eye, { scene, left });
+        if (close(rig, { x, z }) > 1e-6 || Math.hypot(carried.x - rig.x, carried.z - rig.z) > Math.hypot(...from) + .5) fail(`${here}: ${names.get(carried)} doesn't stay on the wagon`);
+        count.taken = (count.taken || 0) + 1;
+      }
+    }
+    life.dispose?.();
+  }
+});
+if (faults.size) { console.error([...faults].join('\n')); process.exit(1); }
+console.log(`Followed ${count.people} people and things from the photographs, ${count.wagons} of their wagons and ${count.walkers} townspeople. Everybody was in place at ${count.arrivals} arrivals${count.taken ? `, and nobody fell off a wagon that lost a horse` : ''}.`);

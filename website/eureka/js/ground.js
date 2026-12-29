@@ -1,6 +1,7 @@
 // Terrain, streets and countryside. Streets, tracks and yards are painted into a mask from the town and
 // survey data; the shader turns the mask into dirt, grass, ballast and snow.
 import * as THREE from 'three';
+import { live } from './light.js';
 import { air, HAZE, LOOK } from './materials.js';
 import { bounds, centroid, clamp, lerp, smooth, area } from './kit.js';
 import { paintStrip, readStrip, SOUTH } from './cemetery-plan.js';
@@ -133,8 +134,9 @@ export class Ground extends THREE.Mesh {
       uGrassA: { value: new THREE.Color(0xbfa164) }, uGrassB: { value: new THREE.Color(0x97824e) }, uStraw: { value: new THREE.Color(0xd2b571) }, uSoil: { value: new THREE.Color(0x6a5642) }, uDirt: { value: new THREE.Color(0xa89173) }, uGreen: { value: 0 }, uCrop: { value: 0 }, uVeil: { value: 1 }, uAlt: { value: 500 },
     };
     const mat = new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0, fog: false });
+    mat.defines.USE_LIVE = 1;
     mat.onBeforeCompile = (s) => {
-      Object.assign(s.uniforms, air, u);
+      Object.assign(s.uniforms, air, live, u);
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWorld;').replace('#include <project_vertex>', 'vWorld = transformed;\n#include <project_vertex>');
       s.fragmentShader = s.fragmentShader.replace('#include <common>', /* glsl */`#include <common>
         precision highp sampler2DArray; varying vec3 vWorld; uniform sampler2DArray uGround, uRelief; uniform vec3 uMean[8]; uniform sampler2D uMainA, uMainB, uAuxA, uAuxB, uNoise; uniform vec4 uFrame, uLakeBox; uniform sampler2D uLake; uniform vec3 uSection, uGrassA, uGrassB, uStraw, uSoil, uDirt; uniform float uBlend, uGreen, uCrop, uSnow, uCloud, uTime, uVeil, uAlt; ${HAZE} ${LOOK}

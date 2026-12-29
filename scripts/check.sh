@@ -66,6 +66,7 @@ if command -v deno >/dev/null; then
     deno run --no-config --no-lock --allow-read --allow-write --allow-env scripts/check-multiplayer.mjs
     deno run --no-config --no-lock --allow-read --allow-write --allow-env scripts/check-shared-crashes.mjs
     deno run --no-config --no-lock --allow-read --allow-write --allow-env scripts/check-crashes.mjs
+    deno run --no-config --no-lock --allow-read --allow-write --allow-env scripts/check-people.mjs
     deno run --no-config --no-lock --allow-read --allow-write --allow-env scripts/check-modern-town.mjs
     deno run --no-config --no-lock --allow-read=website/eureka/data scripts/check-photographs.mjs
     deno run --no-config --no-lock --allow-read=website/family-tree scripts/check-family-tree.mjs
@@ -78,6 +79,7 @@ elif command -v node >/dev/null && [[ $(node -p 'parseInt(process.versions.node)
     node scripts/check-multiplayer.mjs
     node scripts/check-shared-crashes.mjs
     node scripts/check-crashes.mjs
+    node scripts/check-people.mjs
     node scripts/check-modern-town.mjs
     node scripts/check-photographs.mjs
     node scripts/check-family-tree.mjs
@@ -90,6 +92,7 @@ elif command -v node >/dev/null && node --experimental-default-type=module --ver
     node --experimental-default-type=module scripts/check-multiplayer.mjs
     node --experimental-default-type=module scripts/check-shared-crashes.mjs
     node --experimental-default-type=module scripts/check-crashes.mjs
+    node --experimental-default-type=module scripts/check-people.mjs
     node --experimental-default-type=module scripts/check-modern-town.mjs
     node --experimental-default-type=module scripts/check-photographs.mjs
     node --experimental-default-type=module scripts/check-family-tree.mjs
