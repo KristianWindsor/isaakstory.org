@@ -18,11 +18,11 @@ In December 1880 Gottlieb married Christina Bich, who was born at Josephsdorf on
 
 ## Emigration
 
-Letters from America told of free land, and Gottlieb feared being drafted into the Russian army. In April 1886 he set out with Christina, their children Mathilda and Otto, his father and his brother Gottfried. They took only clothing, bedding and some money. The train to Hamburg took three days and the Atlantic crossing twelve. Gottlieb remembered storms, musty sleeping quarters and food that was hardly fit to eat.[^memoir]
+Letters from America told of free land, and Gottlieb feared being drafted into the Russian army. In April 1886 he set out with Christina, their children Mathilda and Otto, his father and his half-brother [Gottfried](gottfried-isaak-1868.md). They took only clothing, bedding and some money. The train to Hamburg took three days and the Atlantic crossing twelve. Gottlieb remembered storms, musty sleeping quarters and food that was hardly fit to eat.[^memoir]
 
 They landed at Baltimore at the end of April and boarded a train for Dakota Territory the same night. When they reached Scotland on May 5 he had thirty-five cents left. The trip had cost about 300 rubles, or $150.[^memoir]
 
-Gottlieb’s older brother Johann had a homestead near Parkston with a two-story house. The newcomers lived in its summer kitchen. Gottlieb worked in the hay and harvest fields and on threshing crews for 75 cents a day.[^memoir]
+Gottlieb’s older brother [Johann](johann-isaak-1852.md) had a homestead near Parkston with a two-story house. The newcomers lived in its summer kitchen. Gottlieb worked in the hay and harvest fields and on threshing crews for 75 cents a day.[^memoir]
 
 ## The homestead
 
