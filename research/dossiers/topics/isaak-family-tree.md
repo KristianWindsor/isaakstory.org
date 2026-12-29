@@ -23,7 +23,7 @@ related_ids:
 
 # The Isaak family tree of 1952
 
-Last researched 28 December 2026.
+Last researched 29 December 2026.
 
 **[Richard A. Isaak](#how-richard-built-the-tree) was August Jr.’s son.** The byline dates the sheet to 8 March 1952. A family account mentions telephone calls. The use of directories to locate strangers remains unverified.[^chart][^compiler][^richard-birth]
 
@@ -69,7 +69,7 @@ Two entries born after 1929 appear in generation six with deaths recorded elsewh
 | Second son Karl | Eight sons on the sheet. The household page gives seven recognizable sons. Friederich remains a chart claim. The lower group on page 93 suggests an older Gottfried. Three short lives missing from the chart are discussed below.[^book][^kulm] |
 | Third son Johann | Eight children including August Sr. and Karolina Brost. The Brost line leads to David and Mike. The group of three daughters belongs under Christian alongside Johann. The seven lines from August Sr. include Christina Bertsch and Katharina Hildebrand. Their two daughters named Sophia Wudel occupy separate positions.[^chart][^august] |
 | Fourth son Christian | The blacksmith in Bucharest has an unnamed son and daughter. He is probably the [Christian who married Maria Jeske](../people/christian-isaak-c1800.md#the-blacksmith-in-bucharest) at Kulm in 1825. One son and one daughter of theirs have no death on record, and the family disappears from the Bessarabian indexes after 1839. No record from the time places them in Bucharest. The site shows Maria as his wife and gives the chart’s unnamed son and daughter the names of the two survivors, Johann and Christine.[^chart][^kulm] |
-| Fifth son Ernst | The sheet places him in Neu Elft and his son Christian near Scotland, South Dakota. Retain this attribution pending an independent match.[^chart] |
+| Fifth son Ernst | The sheet places him in Neu Elft and his son Christian near Scotland, South Dakota. The church lists have [one Ernst at Neu-Elft](../people/andreas-isaak-c1751.md#ernsts-household-at-neu-elft), married in 1831 and 1848, with a son Christian born on 8 March 1834. They don’t name his parents, so his place among Johann Michel’s sons still rests on the chart.[^chart] |
 
 Follow connectors where the generation circles diverge. Preserve the written number separately. Martin’s three children have the same number as Jacob’s children. Bertha Johnson at c464 carries a ⑥ but her line joins the other children of Katharina and David Hildebrand in generation five. In John Jr.’s family Walter intervenes before the three marked ⑥. Compare entries c247–c261 under Erna, c877–c880 under Esther and c927 under Wilhelm. The last two groups have particularly doubtful generational links.[^chart]
 
@@ -120,7 +120,7 @@ The comparison used the numbered branches and the line numbers of the [preserved
 
 The notes below group a source with its later copies. I checked the supplied chart, repository records and indexes and searched across all four source folders for Isaak, Isaack, Isaac, Iſaak, Исаак, Johann Michel, Michael Andreas, Albert and Allegra. Regional mentions did not independently resolve descent. The cross-check concentrates on the trunk, namesakes and the largest collateral families. Later handwritten twigs remain chart readings. No independent register search was made for recent generations.
 
-Web checks on December 25, 2026 reached NDGenWeb, the David family profile, Allegra’s site and the memorial tribute. FamilySearch did not serve the original frames for the 1835 death or page 93 here. I used the repository transcriptions. The separate 1850s BSGR birth and marriage PDFs were inaccessible, so Regina’s, Simon’s and Jacob’s birth months and the alternate wedding date retain the [Gottlieb dossier’s attribution](../people/gottlieb-isaak-1834.md#citations). The 1842 marriage comparison follows the [Karl dossier](../people/karl-isaak-1796.md#three-men-called-karl-and-three-boys-called-august). Further links for Albert led to a script-only tree page and inaccessible member trees. A cemetery search result for Allegra led to a verification page. I left its day and month out.[^dates]
+Web checks on December 25, 2026 reached NDGenWeb, the David family profile, Allegra’s site and the memorial tribute. FamilySearch did not serve the original frames for the 1835 death or page 93 here. I used the repository transcriptions. The 1850s BSGR lists, read on December 29, give Regina 7 February 1856, Simon 29 July 1857 and Jacob 7 December 1858, all at Kulm, and the wedding on 26 November 1854. See the [Gottlieb dossier](../people/gottlieb-isaak-1834.md#citations). The 1842 marriage comparison follows the [Karl dossier](../people/karl-isaak-1796.md#three-men-called-karl-and-three-boys-called-august). Further links for Albert led to a script-only tree page and inaccessible member trees. A cemetery search result for Allegra led to a verification page. I left its day and month out.[^dates]
 
 ## Citations
 

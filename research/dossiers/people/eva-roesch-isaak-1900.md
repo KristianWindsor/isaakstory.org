@@ -168,7 +168,7 @@ Web pages and catalogs checked 26 December 2026. On 27 December rechecked the Sa
 
 ## Citations
 
-[^parents]: BSGR, *Glueckstal Births & Marriages*, [Rösch group 3668](https://blackseagr.org/pdfs/st-petes/Glueckstal_bm%20-%20Q-Z.pdf#page=62), 1867 no. 99, and [Trefz group 4515](https://www.blackseagr.org/pdfs/st-petes/Glueckstal_bm%20-%20Q-Z.pdf#page=267), 1869 no. 6. [State birth entries](../../sources/dakota/grosz-jutzy-roesch-birth-index-1890-1925.md) for the Grosz and Jutzy households.
+[^parents]: BSGR, *Glueckstal Births & Marriages*, [Rösch group 3668](https://blackseagr.org/pdfs/st-petes/Glueckstal_bm%20-%20Q-Z.pdf#page=62), 1867 no. 99, and [Trefz group 4515](https://www.blackseagr.org/pdfs/st-petes/Glueckstal_bm%20-%20Q-Z.pdf#page=271), 1869 no. 6. [Transcription](../../sources/bessarabia/glueckstal-roesch-trefz-1833-1900.md#glueckstal-births--marriages). [State birth entries](../../sources/dakota/grosz-jutzy-roesch-birth-index-1890-1925.md) for the Grosz and Jutzy households.
 
 [^cousins]: [Northern State interview](https://digitalcollections.northern.edu/digital/api/collection/oralhistories/id/3618/download), RB-100_0185 near 01:00 and RB-100_0186 at 22:00–26:00. The lost child and the 1902 namesake are separate.
 
