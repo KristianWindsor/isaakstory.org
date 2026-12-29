@@ -295,8 +295,7 @@ foreach (townData('scenes')['scenes'] as $scene) {
 checkEureka(count($available) === count($years) - 1 && !isset($available[2026]), 'Each fire map needs an opening photograph');
 $tour = townData('tour');
 checkEureka($index['start'] === $tour['stops'][0]['year'], 'The town should open in the year the tour starts');
-checkEureka(count($tour['stops']) === 5 && !empty($tour['more']), 'Offer the longer tour after the first five stops');
-checkEureka(count(array_column($tour['more'], 'photo')) === count($tour['more']), 'Each extra stop should show a photograph');
+checkEureka(!isset($tour['more']), 'Keep all the photographs in one tour');
 foreach ($tour['places'] as $name => $spot) {
     $keys = isset($spot['look']) ? ['x', 'z', 'yaw', 'look'] : ['x', 'z', 'dist', 'yaw', 'pitch'];
     foreach ([$spot['medium'] ?? [], $spot['narrow'] ?? [], array_diff_key($spot, ['medium' => 1, 'narrow' => 1])] as $i => $part) {
@@ -305,7 +304,7 @@ foreach ($tour['places'] as $name => $spot) {
 }
 $fits = fn($box) => numbers($box, 4) && min($box) >= 0 && $box[2] > 0 && $box[3] > 0;
 $seenPhotos = [];
-foreach (array_merge($tour['stops'], $tour['more']) as $stop) {
+foreach ($tour['stops'] as $stop) {
     $id = $stop['id'];
     checkEureka(!isset($visited[$id]) && !empty($stop['title']) && !empty($stop['text']) && !empty($stop['next']), "Repeated or incomplete tour stop $id");
     $visited[$id] = true;
@@ -313,14 +312,12 @@ foreach (array_merge($tour['stops'], $tour['more']) as $stop) {
     checkEureka(!empty($stop['sources']) && !array_diff($stop['sources'], array_keys($sources)), "Missing or unknown source for tour stop $id");
     // Something to look for needs a way to be shown it, and an answer.
     checkEureka(isset($stop['try']) === isset($stop['found']) && isset($stop['try']) === isset($stop['ring']), "Incomplete question at tour stop $id");
-    $view = isset($stop['photo']) ? $views[$stop['photo']] ?? [] : null;
-    checkEureka($view === null || in_array($stop['year'], $view['years'] ?? [], true), "No {$stop['year']} photograph for tour stop $id");
-    if ($view) {
-        checkEureka(empty($view['inside']) && !isset($seenPhotos[$view['id']]), "Indoor or repeated photograph at tour stop $id");
-        $seenPhotos[$view['id']] = true;
-    }
+    $view = $views[$stop['photo'] ?? ''] ?? null;
+    checkEureka($view && in_array($stop['year'], $view['years'], true), "No {$stop['year']} photograph for tour stop $id");
+    checkEureka(empty($view['inside']) && !isset($seenPhotos[$view['id']]), "Indoor or repeated photograph at tour stop $id");
+    $seenPhotos[$view['id']] = true;
     // Visitors can step away beside a street camera. A rooftop needs its own safe landing.
-    if (isset($stop['place']) || !$view || !empty($view['elevated'])) {
+    if (isset($stop['place']) || !empty($view['elevated'])) {
         checkEureka(isset($tour['places'][$stop['place'] ?? '']), "Missing or unknown place for tour stop $id");
     }
     if (isset($stop['ring'])) {
@@ -330,7 +327,7 @@ foreach (array_merge($tour['stops'], $tour['more']) as $stop) {
             $boxes[] = [...$stop['loupe'], $stop['loupe'][2] * $stop['ring'][3] / $stop['ring'][2]];
         }
         foreach ($boxes as $box) {
-            checkEureka($view && $fits($box) && $box[0] >= $x && $box[1] >= $y
+            checkEureka($fits($box) && $box[0] >= $x && $box[1] >= $y
                 && $box[0] + $box[2] <= $x + $w && $box[1] + $box[3] <= $y + $h, "Ring or loupe outside the print at tour stop $id");
         }
     }
@@ -342,6 +339,7 @@ $order = array_keys($seenPhotos);
 foreach ($tour['crossings'] as $crossing) {
     [$a, $b] = $crossing['between'];
     checkEureka(isset($seenPhotos[$a], $seenPhotos[$b]) && abs(array_search($a, $order) - array_search($b, $order)) === 1
+        && (!isset($crossing['midpoint']) || numbers($crossing['midpoint'], 2))
         && numbers([$crossing['bearing'], $crossing['pitch']], 2) && abs($crossing['pitch']) < 90, "Invalid tour crossing between $a and $b");
 }
 echo 'Checked Eureka surveys, ' . count($places) . ' place histories, ' . count($views) . " viewpoints, $posed people posed for them and " . count($visited) . " tour stops.\n";

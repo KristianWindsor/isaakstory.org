@@ -212,6 +212,12 @@ export class Viewfinder {
     // Swing round what the camera faces on the way, instead of passing over it.
     const way = b.p.clone().sub(a.p).setY(0).normalize();
     const out = new THREE.Vector3(Math.sin(yaw), 0, Math.cos(yaw)).projectOnPlane(way).multiplyScalar(Math.min(far * .4, 120) * smooth(0, 1.5, turn));
+    if (via?.midpoint) {
+      // At Zion, pass between the church and the water tower. A quadratic
+      // curve travels half the control point's offset at its midpoint.
+      const [x, z] = via.midpoint;
+      out.set(2 * x - a.p.x - b.p.x, 0, 2 * z - a.p.z - b.p.z);
+    }
     // If a lens is close to a wall, try a higher arc or a steeper climb at either end.
     for (const [part, up, more, swing] of [
       [.5, .5, 0, 1], [.5, .5, 15, 1], [.5, .5, 0, 0], [.5, .5, 15, 0],

@@ -197,18 +197,18 @@ await withScripts(async (load) => {
   // Use the standing town before any walls come down. Both Next and Back
   // fly through the destination survey, even when the year changes.
   const { Viewfinder } = await load('viewfinder.js');
-  const { stops, more, crossings } = data('tour'), route = [...stops, ...more];
+  const { stops, crossings } = data('tour');
   Object.assign(globalThis, { innerWidth: 1200, innerHeight: 800 });
   function checkFlights(town, terrain) {
     const controls = { site: town.site, terrain, el: { clientWidth: 1200, clientHeight: 800 } };
     const finder = new Viewfinder({ terrain, controls, crossings });
     finder.town = town;
     finder.rect = { left: 400, top: 50, width: 750, height: 550 };
-    for (const [i, stop] of route.entries()) {
-      if (stop.year !== town.year || !stop.photo) continue;
+    for (const [i, stop] of stops.entries()) {
+      if (stop.year !== town.year) continue;
       const to = views.find(v => v.id === stop.photo);
-      for (const neighbor of [route[i - 1], route[i + 1]]) {
-        if (!neighbor?.photo) continue;
+      for (const neighbor of [stops[i - 1], stops[i + 1]]) {
+        if (!neighbor) continue;
         const from = views.find(v => v.id === neighbor.photo);
         const end = finder.pose(to), move = finder.flight(finder.pose(from), end, [to, from]);
         const leg = `${from.id} to ${to.id} in ${town.year}`;
@@ -218,7 +218,8 @@ await withScripts(async (load) => {
         check(Number.isFinite(middle.focal + middle.cy + middle.q.w), `Invalid camera during ${leg}`);
         const landmark = crossings.find(({ between }) => between.every(id => id === from.id || id === to.id));
         if (landmark) {
-          const { pitch, bearing } = landmark, direction = new Vector3(0, 0, -1).applyQuaternion(middle.q);
+          const { pitch, bearing, midpoint } = landmark, direction = new Vector3(0, 0, -1).applyQuaternion(middle.q);
+          if (midpoint) check(Math.hypot(middle.p.x - midpoint[0], middle.p.z - midpoint[1]) < .001, `Missed the midpoint from ${leg}`);
           const target = new Vector3().setFromSphericalCoords(1, (90 - pitch) * Math.PI / 180, (180 - bearing) * Math.PI / 180);
           check(direction.angleTo(target) < .00001, `Lost the landmark from ${leg}`);
         }
