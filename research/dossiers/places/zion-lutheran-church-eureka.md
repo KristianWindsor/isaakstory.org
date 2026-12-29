@@ -268,7 +268,7 @@ Dates are from Wahl's indexes, which cover the parish and don't state where a ce
 5. **Theodore F. Straub, *The Autobiography of Theodore Friedrich Straub*** (St. Paul, 1981). Try this first for the wartime closing, on p. 53, then for the organ fund and 1926. Next, the *Report of the South Dakota State Council of Defense, 1917–1919*, p. 71, and Darrell R. Sawyer, “Anti-German Sentiment in South Dakota during World War I,” *South Dakota Historical Collections* 38 (1976).
 6. **Eureka Pioneer Museum**, for photographs of the church with its wings and of the interior. None has been found.
 
-**Blocked:** the Library of Congress item pages, Northern State University's search and the Historical Marker Database refused automated access. The local German paper for 1904–05 was read only in part. See the [cemetery dossier](zion-lutheran-cemetery-eureka.md#search-notes-and-open-questions).
+**Blocked:** the Library of Congress item pages, Northern State University's collection, now [on JSTOR](https://www.jstor.org/site/northern-state-university/), and the Historical Marker Database refused automated access. The local German paper for 1904–05 was read only in part. See the [cemetery dossier](zion-lutheran-cemetery-eureka.md#search-notes-and-open-questions).
 
 ## Citations
 

@@ -29,23 +29,23 @@ Gottfried became a citizen in 1891.[^census20] He received the patent to a tree 
 
 ## Children
 
-Caroline had eleven children, two of whom died too young to be named in any census.[^census00][^census10] Nine children are known by name.[^kulm][^kulm67][^oscar]
+Caroline had eleven children, two of whom died too young to be named in any census.[^census00][^census10] Nine children are known by name.[^kulm][^kulm67][^oscar][^grave]
 
 | Child | Born | Later life |
 |---|---|---|
 | Gottfried | December 1889 | Died between 1900 and 1910 |
-| Nathaniel | February 1892 | Served in France with the military police in the First World War. Baker in Aberdeen, South Dakota |
-| Emma | August 1896 | Married Reinhold Roloff in 1916. Lived in Portland, Oregon |
-| Lydia | October 1898 | Married D. B. Brenneis. Lived in Rapid City, South Dakota |
-| [John](john-t-isaak-1900.md) | December 26, 1900[^john] | House painter in Baker, Montana. Later lived in Stockton, California[^baker][^out] |
-| Ernest | February 4, 1903 | Painter, then farmer and rancher on the family farm |
+| Nathaniel | February 1892 | Served in France with the military police in the First World War. Baker in Aberdeen, South Dakota. Died in 1966[^nathaniel] |
+| Emma | August 1896 | Married Reinhold Roloff in 1916. Lived in Portland, Oregon. Died in 1974 |
+| Lydia | October 1898 | Married D. B. Brenneis. Lived in Rapid City, South Dakota. Died in 1990 |
+| [John](john-t-isaak-1900.md) | December 26, 1900[^john] | House painter in Baker, Montana. Later lived in Stockton, California. Died in 1974[^baker][^out] |
+| Ernest | February 4, 1903 | Painter, then farmer and rancher on the family farm. Died in 1986 |
 | William | August 5, 1905 | Died March 1, 1940, after a car accident near Cathay, North Dakota[^william] |
-| Oscar | May 19, 1909 | Lived in Aberdeen |
-| Edna | 1912 | Lived with her parents in Ashley and Aberdeen |
+| Oscar | May 19, 1909 | Lived in Aberdeen. Died in 2008 |
+| Edna | 1912 | Lived with her parents in Ashley and Aberdeen. Married Willie Weller. Died in 1973 |
 
 ## Later years
 
-Gottfried joined the Seventh-day Adventist Church in 1933.[^out] In 1938 he and Caroline left the farm for a house in Ashley, North Dakota. Ernest bought the land in 1942. After six years in Ashley the couple moved to Greenway, South Dakota, and then to Aberdeen in 1949.[^out][^kulm][^census40][^kulm67] Gottfried died on September 16, 1956, three days before his 88th birthday.[^kulm67]
+Gottfried joined the Seventh-day Adventist Church in 1933.[^out] In 1938 he and Caroline left the farm for a house in Ashley, North Dakota. Ernest bought the land in 1942. After six years in Ashley the couple moved to Greenway, South Dakota, and then to Aberdeen in 1949.[^out][^kulm][^census40][^kulm67] Gottfried died on September 16, 1956, three days before his 88th birthday.[^kulm67] Caroline died in 1960. They share a gravestone in the Seventh-Day Adventist Cemetery in Dickey County, North Dakota.[^grave]
 
 ## References
 
@@ -61,8 +61,10 @@ Gottfried joined the Seventh-day Adventist Church in 1933.[^out] In 1938 he and 
 [^census00]: 1900 U.S. census, McIntosh County, North Dakota, enumeration district 218, sheets [11A](https://archive.org/details/12thcensusofpopu1229unit/page/n422/mode/1up) and [11B](https://archive.org/details/12thcensusofpopu1229unit/page/n423/mode/1up), dwelling 154. · [Transcription](../../research/sources/dakota/christian-isaak-family-census-1900-1910.md#gottfried-isaak-dwelling-154)
 [^kulm]: [*1892 to 1957 Kulm, N. Dak.*](https://www.odessa3.org/collections/towns/link/kulm57.txt), sketch 120.
 [^census20]: [1920 U.S. census](https://archive.org/details/14thcensusofpopu1336unit/page/n576/mode/1up), McIntosh County, enumeration district 191, sheet 4B. · [Transcription](../../research/sources/dakota/johann-and-gottfried-isaak-census-1900-1940.md#gottfried-isaak-farm-dwelling-50-family-57)
-[^patents]: Bureau of Land Management, [timber culture 4474](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D724550770913390701), January 20, 1903, and [homestead 12066](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D3013671276413973351), June 21, 1906. · [Patent register](../../research/sources/dakota/federal-land-patents-isaak-schulz-1880-1913.md)
+[^patents]: Bureau of Land Management, [timber culture certificate 1826](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D724550770913390701), January 20, 1903, and [homestead certificate 7870](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D3013671276413973351), June 21, 1906. · [Patent register](../../research/sources/dakota/federal-land-patents-isaak-schulz-1880-1913.md)
 [^kulm67]: [Kulm Diamond Jubilee supplement, 1892–1967](https://www.odessa3.org/collections/towns/link/kulm67.txt), transcribed by Allen E. Konrad, Odessa Digital Library, marriages of 1916, deaths of 1912, 1940 and 1956, and sketch 123.
+[^grave]: [Gottfried Isaak](https://www.findagrave.com/memorial/120803996/gottfried-isaak), Find a Grave, memorial 120803996. · [Transcription](../../research/sources/dakota/find-a-grave-isaak-mewing-memorials.md#gottfried-isaak)
 [^census10]: [1910 U.S. census](https://archive.org/details/13thcensus1910po1143unit/page/n1292/mode/1up), McIntosh County, enumeration district 80, sheet 17A. · [Transcription](../../research/sources/dakota/christian-isaak-family-census-1900-1910.md#gottfried-isaak-dwelling-3) · [Research notes](../../research/dossiers/people/gottfried-isaak-1868.md#children)
 [^oscar]: Oscar’s birthday is from [Oscar Emil Isaak](https://gedbas.genealogy.net/person/show/1445144856), GEDBAS. · [Research notes](../../research/dossiers/people/gottfried-isaak-1868.md#children)
+[^nathaniel]: [California county death records](https://www.familysearch.org/ark:/61903/1:1:DHCY-H52M), FamilySearch, “Nathaniel Isaak,” 1966, mother Caroline Leischner, as cited on [WikiTree](https://www.wikitree.com/wiki/Leischner-31). · [Research notes](../../research/dossiers/people/gottfried-isaak-1868.md#children)
 [^census40]: [1940 U.S. census](https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/nd/mcintosh-county/ed/26-1/m-t0627-03005-00821.jpg), Ashley, North Dakota, enumeration district 26-1, sheet 11A. · [Transcription](../../research/sources/dakota/johann-and-gottfried-isaak-census-1900-1940.md#gottfried-isaak-household-214)

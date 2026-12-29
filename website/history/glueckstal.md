@@ -13,7 +13,7 @@ Glückstal was a German farming village near the Dniester River in the Russian E
 
 The first settlers from Württemberg arrived in 1804. In Grigoriopol some lived with Armenian families while houses were built for them. In the spring of 1809 the authorities moved the colonists to the Moldavian village of Glinoi. Its inhabitants in turn moved into the houses the Germans had occupied in Grigoriopol.[^founding][^place]
 
-The settlers found ten wells, a stone church and 118 houses in the village they renamed Glückstal. They laid out new yards and built two-room houses of earth or sun-dried brick. The hills along the valley supplied stone for the more substantial houses that followed. Families bound for Bergdorf, Neudorf and Kassel stayed in Glückstal while they waited to take up land of their own.[^founding]
+The settlers found ten wells, a stone church and 118 houses in the village they renamed Glückstal. They laid out new yards and built two-room houses of earth or sun-dried brick. The hills along the valley supplied stone for the more substantial houses that followed. Families bound for Bergdorf, Neudorf and Kassel stayed in Glückstal while they waited to take up land of their own.[^founding] Settlers from Württemberg went on arriving for years. The Rösch family came from Kirchheim am Neckar in 1821, and by 1833 the Trefz family had come from Oberbrüden, near Backnang.[^later]
 
 ## Pasture and vineyards
 
@@ -36,8 +36,9 @@ The [Roesches](roesch-family.md) followed in 1898. Their daughter [Rose](rose-ro
 ## References
 
 [^place]: Glückstal Colonies Research Association, [“Glückstal,”](https://www.glueckstal.net/colonies/gluckstal) location, history and chronology, 1857–66.
-[^births]: Black Sea German Research, *Glueckstal Births & Marriages*, [group 3668](https://blackseagr.org/pdfs/st-petes/Glueckstal_bm%20-%20Q-Z.pdf#page=62), 1867, no. 99, and [group 4515](https://www.blackseagr.org/pdfs/st-petes/Glueckstal_bm%20-%20Q-Z.pdf#page=267), 1861, 1863 and 1869.
+[^births]: Black Sea German Research, *Glueckstal Births & Marriages*, [group 3668](https://blackseagr.org/pdfs/st-petes/Glueckstal_bm%20-%20Q-Z.pdf#page=62), 1867, no. 99, and [group 4515](https://www.blackseagr.org/pdfs/st-petes/Glueckstal_bm%20-%20Q-Z.pdf#page=271), 1861, 1863 and 1869. · [Transcription](../../research/sources/bessarabia/glueckstal-roesch-trefz-1833-1900.md#glueckstal-births--marriages)
 [^founding]: Christian Rapp, [“Glueckstal,”](https://www.odessa3.org/collections/history/link/glukstal.txt) April 25, 1848, sections I–II, English text from Joseph S. Height’s *Homesteaders on the Steppe*.
+[^later]: Black Sea German Research, *Glueckstal Deaths*, [Rösch](https://www.blackseagr.org/pdfs/st-petes/Glueckstal_d%20-%20L-Z.pdf#page=155), records 1162, 1251 and 2880, and [Trefz](https://www.blackseagr.org/pdfs/st-petes/Glueckstal_d%20-%20L-Z.pdf#page=253), record 8021. Elli Wise, [index to Karl Stumpp’s emigration lists](https://www.odessa3.org/collections/ships/link/sindex.txt), Roesch, Christoph. · [Transcription](../../research/sources/bessarabia/glueckstal-roesch-trefz-1833-1900.md#glueckstal-death-records) · [Research notes](../../research/dossiers/people/friedrich-roesch-1867.md#back-to-kirchheim-am-neckar)
 [^rapp]: Rapp, [“Glueckstal,”](https://www.odessa3.org/collections/history/link/glukstal.txt) section II, “Plantations” and “Community Enterprises.”
 [^church]: Rapp, [“Glueckstal,”](https://www.odessa3.org/collections/history/link/glukstal.txt) section IV and “Community Buildings.”
 [^party]: “Wilhelm Schumacher,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), pp. 131–32. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#wilhelm-schumacher)
