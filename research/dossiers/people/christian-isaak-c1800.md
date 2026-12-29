@@ -14,6 +14,7 @@ aliases:
 dates: "about 1800 (or 1808) – after 4 September 1839"
 related_ids:
   - andreas-isaak-c1751
+  - christian-isaak-1821
   - karl-isaak-1796
   - karolina-isaak-borth-1823
   - isaak-family-tree
@@ -132,7 +133,7 @@ Richard’s whole entry reads: “Christian — A blacksmith. Lived in Bucharest
 - Another [Christian Isaak](#four-men-called-christian), Michael’s son, was called a blacksmith too.[^kulm-nd] The trade could have moved from nephew to uncle in the telling.
 - Traeger names no Isaak. The questionnaires that Dobruja Germans filled in around 1940 trace the Isaaks of **Cogealac** to Kulm through Daniel (1855), son of Andreas, and through a Johann. None claims this Christian.[^koblenz]
 
-I would call the identification **probable but unproved**. The tree shows it with that note.
+I would call the identification **probable but unproved**. It is the one clear reading of the clues, so the article and the family tree state it as fact. They also treat Johann and Christine as the chart’s unnamed son and daughter, and follow Richard on his father and place among the brothers.
 
 **A false trail.** One questionnaire gives Justine Isak of Dennewitz, wife of Christian Hensel, a father called *Christian*.[^koblenz] The church records give a different father. Justine was born at Dennewitz on 30 December 1835 to **Johann** Isaak and Luise Mueller, less than five months before Christine’s birth at Kulm. When Justina Isaak of Dennewitz, 20, married in November 1856, her father was again Johann.[^hensel] The informant may have been thinking of her brother Christian. For that family see [August’s dossier](august-isaak-1833.md).
 
@@ -176,7 +177,7 @@ Daniel is old enough to be the father of all four, and he died in the town where
 | Man | Parents | Wife | Keep apart by |
 |---|---|---|---|
 | **Christian, about 1800** | Andreas or Johann Michel | Maria Jeske, 1825 | Children 1824–39, Kulm and Tarutino. |
-| **Christian, 1820 or 1821 – 1912** | Johann Michael and Anna Elisabeth Tumm | Wilhelmine Selcho, 29 May 1845, then Karoline Kuehn | A farmer and blacksmith who emigrated to Dakota in 1886. He was about three when Karoline Wilhelmine was born. Two index entries of December 1867, for a bride *Weikum* on the 8th and *Weidner* on the 15th, are probably both his second wedding.[^selcho][^nephew][^kulm-nd] |
+| [**Christian, 1820 or 1821 – 1912**](christian-isaak-1821.md) | Johann Michael and Anna Elisabeth Tumm | Wilhelmine Selcho, 29 May 1845, then Karoline Kuehn | A farmer and blacksmith who emigrated to Dakota in 1886. He was about three when Karoline Wilhelmine was born. Two index entries of December 1867, for a bride *Weikum* on the 8th and *Weidner* on the 15th, are probably both his second wedding.[^selcho][^nephew][^kulm-nd] |
 | **Christian, 3 September 1830** | Johann and Luise Mueller | Justina Fischer, 1 November 1851 | Tarutino and Dennewitz.[^others] |
 | **Christian, 8 March 1834** | Ernst and Friederike Richter | Katharina Kraft or Herrmann, 23 February 1856 | Neu-Elft. The Alt-Elft index has the bride as Karolina Kraft, 36, a widow, so Herrmann may be her birth name.[^altelft] |
 
