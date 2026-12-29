@@ -74,6 +74,10 @@ When the trains stopped running for more than a week in the winter of 1917, Edwa
 
 *The Eureka Concert Band in 1922. [Albert Isaak](albert-isaak-1887.md) kneels at the left end of the front row, and four of his cousins are in the picture too. Eureka Pioneer Museum, no. 771.*
 
+![Fourteen children in matching uniforms and tall caps hold drums, a triangle and other instruments](../img/photos/eureka-childrens-band.jpg)
+
+*A children’s band in Eureka. McBirney family collection.*
+
 ## The Isaaks
 
 [David Isaak](david-isaak-1860.md) and [Charles Mewing](charles-mewing.md) opened their hardware store in 1890. David’s parents, [Gottlieb](gottlieb-isaak-1834.md) and [Louise](louise-schulz-isaak-1838.md), moved to town in 1892, and by the next year his brother [Solomon](solomon-isaak-1865.md) and three of his sisters had followed with their families.[^memoir]

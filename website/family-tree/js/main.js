@@ -295,9 +295,12 @@ function search(type,query='') {
 }
 
 const photos = {
-    store: ['1892-eureka-hardware-store','David’s hardware store, Eureka, 1892. The handwritten D. Isaak marks the man at the left.'],
-    band: ['1922-eureka-band','Albert sits at the far left of the front row in the Eureka City Band, 1922.'],
-    allegra: ['1930-allegra-roesch-grandparents','Allegra with her Roesch grandparents near Eureka, 1930.']
+    store: ['1892-eureka-hardware-store','David’s hardware store, Eureka, 1892. The handwritten D. Isaak marks the man at the left.',true],
+    band: ['1922-eureka-band','Albert kneels at the far left of the front row in the Eureka City Band, 1922.',true],
+    eva: ['eva-roesch-portrait','Eva Roesch as a girl. Stanton Photo Novelty Co., McBirney family collection.',true],
+    alice: ['alice-isaak-child','Alice Isaak as a child. McBirney family collection.',true],
+    allegra: ['1930-allegra-roesch-grandparents','Allegra with her Roesch grandparents near Eureka, 1930.'],
+    jack: ['jack-mcbirney-portrait','Jack McBirney. McBirney family collection.',true]
 };
 
 // Three ways to see the selected person in the tree.
@@ -337,12 +340,12 @@ function profile(p,mode='family',back=false) {
     // Someone moving through the family by keyboard stays in the list.
     if (following) (family.querySelector('[aria-current]') || family.querySelector('.views button'))?.focus({preventScroll:true});
     if (p.photo) {
-        const [file,desc] = photos[p.photo];
+        const [file,desc,hasScreenCopy] = photos[p.photo];
         const a = link('', '/img/photos/'+file+'.jpg');
         a.className = 'photo '+p.photo;
         const img = node('img');
         img.alt = desc;
-        img.src = a.href;
+        img.src = hasScreenCopy ? '/img/screen/'+file+'.webp' : a.href;
         a.replaceChildren(img);
         content.append(a,node('small',desc+' Open photograph ↗','caption'));
     }

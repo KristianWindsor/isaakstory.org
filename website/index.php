@@ -173,17 +173,18 @@ function addDropCap(string $html): string {
 }
 
 // The pictures of a chapter or gallery load as the reader nears them, so keep their places
-function sizeImages(string $html): string {
+function sizeImages(string $html, bool $gallery): string {
     $first = true;
-    return preg_replace_callback('~<img (src="(/img/[^"]+)")~', function ($match) use (&$first) {
+    return preg_replace_callback('~<img (src="(/img/[^"]+)")~', function ($match) use (&$first, $gallery) {
         $size = is_file(__DIR__ . $match[2]) ? getimagesize(__DIR__ . $match[2]) : false;
         if (!$size) {
             return $match[0];
         }
-        $width = min(608, $size[0]); // as wide as the text
+        // Fit a whole portrait and its caption on the gallery page.
+        $scale = min(1, 608 / $size[0], $gallery ? 608 / $size[1] : 1);
         $lazy = $first ? '' : 'loading="lazy" ';
         $first = false;
-        return sprintf('<img width="%d" height="%d" %s%s', $width, round($size[1] * $width / $size[0]), $lazy, $match[1]);
+        return sprintf('<img width="%d" height="%d" %s%s', round($size[0] * $scale), round($size[1] * $scale), $lazy, $match[1]);
     }, $html);
 }
 
@@ -219,7 +220,7 @@ if ($contentFile !== null) {
         $behind = historyBehind($chapter);
         $content = addDropCap($content);
     }
-    $content = screenCopies(sizeImages($content));
+    $content = screenCopies(sizeImages($content, $pageType === 'gallery'));
 }
 ?>
 <!DOCTYPE html>
