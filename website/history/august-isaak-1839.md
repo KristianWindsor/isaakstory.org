@@ -28,13 +28,13 @@ They probably had two more sons in Berlin, a German village in the Russian provi
 
 ## A farm beside Gottlieb’s
 
-Johann, Gottlieb and August all took the [*Mosel*](mosel.md#isaak-passengers) to New York. Johann went first, in 1876. Gottlieb reached New York in April 1878 with his wife Louise Schulz, their children and [her parents and brother Wilhelm](schulz-family.md#aboard-the-mosel).[^april-party] August and Louise followed that autumn. The ship left Bremen on October 27 and Southampton on October 30. That day, off the coast of Cornwall, she passed the *Barbarossa* coming the other way from New York. The *Mosel* reached New York on November 9.[^voyages][^ship][^nov-herald]
+Johann, Gottlieb and August all took the [*Mosel*](mosel.md#isaak-passengers) to New York. Johann went first, in 1876. Gottlieb reached New York in April 1878 with his wife Louise Schulz, their children and [her parents](schulz-family.md#aboard-the-mosel) and brother [Wilhelm](wilhelm-schulz-1834.md).[^april-party] August and Louise followed that autumn. The ship left Bremen on October 27 and Southampton on October 30. That day, off the coast of Cornwall, she passed the *Barbarossa* coming the other way from New York. The *Mosel* reached New York on November 9.[^voyages][^ship][^nov-herald]
 
 The passenger list names six boys with August and Louise. The eldest were Johann, Wilhelm and Gottlieb. The three youngest are listed as Jacob, Gottfried and David. According to a later newspaper account, Gotthilf came to America at four. His name is missing from the family’s entry. He appears as Gothelf in the 1880 census. By then he had a baby brother, Nathaniel, born in Dakota Territory in October 1879.[^ship][^dakota][^press]
 
 August acquired 240 acres in Milltown Township, near present-day Parkston, South Dakota. He bought eighty acres in section 34 and homesteaded another 160 acres there and in section 27 to the north. His land shared a boundary with Gottlieb’s in section 33. The government issued the brothers’ homestead patents on the same day, August 8, 1888.[^patents]
 
-In June 1900 August owned his farm free of mortgage. The census lists John, Wilhelm and Gotthilf as farm laborers. Ten years later Louise’s census entry recorded eleven children born and three still living.[^milltown][^idaho]
+In June 1900 August owned his farm free of mortgage. His sons John, Wilhelm and Gotthilf worked as farm laborers. By 1910 only three of Louise’s eleven children were still living.[^milltown][^idaho]
 
 ## The farms near Neeley
 

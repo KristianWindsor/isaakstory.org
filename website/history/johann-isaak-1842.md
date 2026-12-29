@@ -23,7 +23,7 @@ By December 1866 Johann and Karoline were in Berlin, a German village in Kherson
 
 ## The voyage of 1876
 
-The [*Mosel*](mosel.md) left Bremen on April 15 and called at Southampton. Johann and Karoline traveled in steerage with six children. The passenger list gives her name as Caroline and the children’s as Johann, Lidia, Helene, Jacob, Louise and Friedrich. Two other families on the ship, those of Daniel Gross and [August Schultz and Louise Gross](schulz-family.md#who-went-ahead), also settled in Hutchinson County.[^departures][^may][^families][^august]
+The [*Mosel*](mosel.md) left Bremen on April 15 and called at Southampton. Johann and Karoline traveled in steerage with six children. The passenger list gives her name as Caroline and the children’s as Johann, Lidia, Helene, Jacob, Louise and Friedrich. Daniel Gross’s family and the family of [August Schultz and Louise Gross](schulz-family.md#who-went-ahead) took the same ship and also settled in Hutchinson County.[^departures][^may][^families][^august]
 
 The ship arrived at New York at eight on the morning of Sunday, April 30. Captain Neynaber swore to the passenger list on Monday, May 1.[^dispatch][^may]
 

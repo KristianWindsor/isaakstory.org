@@ -23,11 +23,11 @@ David was born on April 17, 1860, in [Kulm](kulm-bessarabia.md), to [Gottlieb Is
 
 The family reached New York aboard the [*Mosel*](mosel.md#isaak-passengers) on April 13, 1878, four days before David’s eighteenth birthday.[^mosel] His maternal grandparents, [Johann Schulz and Christina Winter](schulz-family.md), crossed with them.[^funeral][^mosel] They settled near what became Parkston, South Dakota. The children hired themselves out, and their wages helped pay the debts their father had left in Russia.[^memoir]
 
-David filed his first papers for citizenship a month after he turned 21.[^papers] On August 30, 1883, he married Hanna Hetzler in Scotland, South Dakota.[^hanna] Her father, Henry Hetzler, was a traveling preacher who had fought in the Civil War. The family told how a New Testament in his shirt pocket had stopped a bullet.[^allegra] David claimed a homestead of 160 acres beside his father’s and received the patent in 1888.[^patent] His uncle Wilhelm Schulz’s land met [David’s western boundary](schulz-family.md#the-farms-in-dakota).[^schulz-land]
+David filed his first papers for citizenship a month after he turned 21.[^papers] On August 30, 1883, he married Hanna Hetzler in Scotland, South Dakota.[^hanna] Her father, Henry Hetzler, was a traveling preacher who had fought in the Civil War. The family told how a New Testament in his shirt pocket had stopped a bullet.[^allegra] David claimed a homestead of 160 acres beside his father’s and received the patent in 1888.[^patent] His uncle [Wilhelm Schulz](wilhelm-schulz-1834.md) farmed along [David’s western boundary](schulz-family.md#the-farms-in-dakota).[^schulz-land]
 
 ## Going north
 
-By then he had left. About 1886 David and Hanna set out for the north with their baby, Josephine. They crossed the empty prairie where Eureka would soon stand and spent the winter and spring with Hanna’s parents, five miles beyond it. Albert was born in June 1887.[^births] That summer they went on to a farm near Stanton, in what is now Mercer County, North Dakota.[^sketch]
+David had left the farm by the time he received the patent. About 1886 he and Hanna set out for the north with their baby, Josephine. They crossed the empty prairie where Eureka would soon stand and spent the winter and spring with Hanna’s parents, five miles beyond it. Albert was born in June 1887.[^births] That summer they went on to a farm near Stanton, in what is now Mercer County, North Dakota.[^sketch]
 
 David’s health was already poor. He complained that farm work was too hard for him, and he longed for a different occupation.[^herold] In the fall of 1889 he decided to try the new town he had seen as open ground.[^sketch]
 

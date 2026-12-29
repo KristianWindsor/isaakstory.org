@@ -30,13 +30,13 @@ Gottlieb traced his desire to emigrate to the hearing. He also wrote that the ts
 
 ## Emigration to Dakota
 
-“In the year of 1878 this slavery ended,” Gottlieb wrote of his life as a tenant.[^memoir] He, Louise and nine of their children arrived in New York on April 13 aboard the [*Mosel*](mosel.md#isaak-passengers).[^mosel] Louise’s parents, Johann Schulz and Christina Winter, and her brother Wilhelm were [on the same ship](schulz-family.md#aboard-the-mosel). Her brother Simon had crossed on the *Vaderland* the year before.[^relatives][^vaderland]
+“In the year of 1878 this slavery ended,” Gottlieb wrote of his life as a tenant.[^memoir] He, Louise and nine of their children arrived in New York on April 13 aboard the [*Mosel*](mosel.md#isaak-passengers).[^mosel] Louise’s parents, Johann Schulz and Christina Winter, and her brother [Wilhelm](wilhelm-schulz-1834.md) were [on the same ship](schulz-family.md#aboard-the-mosel). Her brother [Simon](simon-schulz-1846.md) had crossed on the *Vaderland* the year before.[^relatives][^vaderland]
 
 Gottlieb’s younger brother [Johann](johann-isaak-1842.md), who had emigrated two years earlier,[^johann] met them in [Yankton, Dakota Territory](yankton-dakota-territory.md), and gave them shelter.[^memoir] On April 23, ten days after landing, Gottlieb and his daughter Regina filed papers in Hutchinson County declaring their intention to become American citizens.[^county]
 
 Gottlieb recalled that the family had no money. He and the children hired themselves out for wages. In a patch of newly broken ground they raised cucumbers, pumpkins and watermelons “the likes of which we never again had.” A favorable exchange rate helped him repay his Russian debts with interest, and within four years the family owed nothing. They had a house and a barn of their own.[^memoir]
 
-They settled in Milltown Township, near what became Parkston. Their youngest child, Emanuel, was born there in May 1880.[^census-1880] The census taker listed Louise’s parents and Wilhelm’s family immediately after the Isaaks.[^relatives] Gottlieb’s younger brother [August](august-isaak-1839.md) and his wife Louisa farmed next door. [August Isaak Sr.](august-isaak-1833.md) and Christine Ziegler lived about twelve miles west.[^neighbors] Gottlieb and David claimed neighboring homesteads of 160 acres each and received the patents in 1888.[^patents]
+They settled in Milltown Township, near what became Parkston. Their youngest child, Emanuel, was born there in May 1880.[^census-1880] Louise’s parents lived with Wilhelm’s family nearby.[^relatives] Gottlieb’s younger brother [August](august-isaak-1839.md) and his wife Louisa farmed next door. [August Isaak Sr.](august-isaak-1833.md) and Christine Ziegler lived about twelve miles west.[^neighbors] Gottlieb and David claimed neighboring homesteads of 160 acres each and received the patents in 1888.[^patents]
 
 ## Mercer County
 

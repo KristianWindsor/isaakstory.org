@@ -18,7 +18,7 @@ Louise Schulz (1838–1905) was a Black Sea German farm woman who was born in th
 
 ## Childhood
 
-Louise was the daughter of Johann Schulz and Christina Winter. She was born in Kulm on February 25, 1838,[^birth] one of at least eleven children in the [Schulz family](schulz-family.md#house-31-at-kulm).[^siblings] The family had house 31 at Kulm.[^house] The Dakota census gives Poland as the birthplace of both parents.[^census-1880] Winters and Schulzes were among the families who founded the colony.[^founding]
+Louise was the daughter of Johann Schulz and Christina Winter. She was born in Kulm on February 25, 1838,[^birth] one of at least eleven children in the [Schulz family](schulz-family.md#house-31-at-kulm).[^siblings] The family had house 31 at Kulm.[^house] Both parents were born in Poland.[^census-1880] Winters and Schulzes were among the families who founded the colony.[^founding]
 
 She was eight when a new schoolteacher arrived from Klöstitz. He had 250 pupils, who came to school only in winter, when there was no field work.[^school] Louise learned to read and write.[^census-1900] Outside school, girls learned to spin, weave and sew, and they helped in the fields.[^women]
 
@@ -34,29 +34,29 @@ Her second, Simon, died in August 1858, when he was thirteen months old. Louise�
 
 There wasn’t enough land in Kulm for young families. Louise and Gottlieb decided together to leave, “in harmony of minds,” as he put it.[^memoir] About 1861 they moved to [Sofiental](sofiental-bessarabia.md), some sixty miles to the east, where they rented land near [Akkerman](akkerman-bessarabia.md).
 
-By 1864 Maria Leischner and her husband Martin were farming at Neu-Posttal, eight miles away. Maria lost three small daughters between 1866 and 1868. Friederike Radke settled there with her family. Maria and Friederike were probably Louise’s sisters. Her brother Simon Schulz lived there before moving to Sofiental.[^nearby]
+By 1864 Maria Leischner and her husband Martin were farming at Neu-Posttal, eight miles away. Maria lost three small daughters between 1866 and 1868. Friederike Radke settled there with her family. Maria and Friederike were probably Louise’s sisters. Her brother [Simon Schulz](simon-schulz-1846.md) lived at Postthal in 1869 and at Sofiental by 1874.[^nearby]
 
 Louise had six more children during these years: Daniel, Solomon, Wilhelmine, Magdalena, Emilie and Antonia. Another son, whose name is lost, also died young in Russia.[^children] The harvests were poor, and most years the family sold animals to pay the rent. In 1873 the crop failed completely, and there was nothing left to eat, to feed the animals or to sow.[^memoir] Louise had eight living children, the youngest not yet two, when the village was ordered to pay its rent or leave. The [rent dispute](sofiental-rent-dispute-1873.md) left the family in debt and set them on the way to America.
 
 ## Emigration
 
-The steamship [*Mosel*](mosel.md#isaak-passengers) reached New York on April 13, 1878. Louise, who was forty, had nine children with her, from Regina, who was twenty-two, to Antonia, not quite two. The [passenger list](schulz-family.md#aboard-the-mosel) also includes several generations of her family.[^mosel]
+The steamship [*Mosel*](mosel.md#isaak-passengers) reached New York on April 13, 1878. Louise, who was forty, had nine children with her, from Regina, who was twenty-two, to Antonia, not quite two. Several generations of [Louise’s family](schulz-family.md#aboard-the-mosel) traveled with them.[^mosel]
 
 - her parents, Johann Schulz, 78, and Christina Winter, 73
-- her brother Wilhelm Schulz, with his wife and eight children
+- her brother [Wilhelm Schulz](wilhelm-schulz-1834.md), with his wife and eight children
 - three probable sisters, Karoline Tiede, Friederike Radke and Maria Leischner, with their husbands and eleven children between them
 
-[Simon Schulz](/family-tree/#person/simonschulz1846) and Karolina Gross had crossed on the *Vaderland* with five children in May 1877. The Simon on the *Mosel* was their nephew, Wilhelm’s son.[^simon][^younger]
+Simon Schulz and Karolina Gross had crossed on the *Vaderland* with five children in May 1877. The Simon on the *Mosel* was their nephew, Wilhelm’s son.[^simon][^younger]
 
 ## Dakota
 
-The family settled in Milltown Township, near what became Parkston, South Dakota. In June 1880 the census taker listed Wilhelm Schulz’s family and his parents immediately after the Isaaks. Simon and Karolina lived in the same township. The Radkes and Leischners [farmed nearby](schulz-family.md#the-farms-in-dakota). Martin Leischner was by then a widower with four children, the youngest four years old. Louise, at forty-two, had a month-old son, Emanuel, her last child.[^census-1880]
+The family settled in Milltown Township, near what became Parkston, South Dakota. By June 1880 Louise’s parents lived nearby with Wilhelm and Susanne. Simon and Karolina, the Radkes and the Leischners [farmed in the same township](schulz-family.md#the-farms-in-dakota). Martin Leischner was by then a widower with four children, the youngest four years old. Louise, at forty-two, had a month-old son, Emanuel, her last child.[^census-1880]
 
 In 1886 she moved again to follow her grown children to Mercer County in what is now North Dakota.[^move-north] Gottlieb remembered going by train to Hebron. His obituary says the family traveled by ox wagon while the livestock and implements went by rail.[^train] When she and Gottlieb saw the hills there, they agreed: “In this place we do not want to die.”[^memoir] They wintered instead on new land near the Missouri River. So many visitors came through that fall that every meal had to be served in two sittings, and guests slept on hay spread over the floor.[^memoir]
 
 ## Eureka
 
-In 1892 the couple moved to [Eureka, South Dakota](eureka-south-dakota.md). By 1900 her children were grown, and she lived alone with her husband. The census taker noted that she could read and write but spoke no English.[^census-1900] Her daughter Wilhelmine Sprecher had died the year before, at thirty-two.[^wilhelmine]
+In 1892 the couple moved to [Eureka, South Dakota](eureka-south-dakota.md). By 1900 her children were grown, and she lived alone with her husband. She could read and write but spoke no English.[^census-1900] Her daughter Wilhelmine Sprecher had died the year before, at thirty-two.[^wilhelmine]
 
 On December 17, 1904, [Zion Lutheran Church](zion-lutheran-church-eureka.md) held the first golden wedding in Eureka. Louise wore a golden wreath sent by Emanuel, who was teaching in Wisconsin, and walked in on the arm of her son-in-law Johannes Klein. The congregation gave the couple a [Bible](isaak-family-bible.md), and some two hundred people sat down to supper at the city hall. By then she had forty grandchildren and two great-grandchildren.[^golden] One of them, Hilda Liedle, was baptized the same day.[^hilda]
 

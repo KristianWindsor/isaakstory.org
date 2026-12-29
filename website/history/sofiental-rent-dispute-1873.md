@@ -55,7 +55,7 @@ He was still in debt when he left Russia in 1878. By then war with Turkey had we
 
 ## Aftermath
 
-The tenants kept their village. It had more people, horses and cattle in 1875 than in 1870.[^egunov] Several [families who had lived in Sofiental](sofiental-bessarabia.md#leaving) settled in Dakota Territory over the course of the 1870s. Gottlieb’s brother [Johann](johann-isaak-1842.md) crossed the Atlantic in 1876, Louise Isaak’s brother [Simon Schulz](schulz-family.md#who-went-ahead) in 1877 and [Gottlieb and Louise](gottlieb-isaak-1834.md#emigration-to-dakota) in 1878.[^departures]
+The tenants kept their village. It had more people, horses and cattle in 1875 than in 1870.[^egunov] Several [families who had lived in Sofiental](sofiental-bessarabia.md#leaving) settled in Dakota Territory over the course of the 1870s. Gottlieb’s brother [Johann](johann-isaak-1842.md) crossed the Atlantic in 1876, Louise Isaak’s brother [Simon Schulz](simon-schulz-1846.md) in 1877 and [Gottlieb and Louise](gottlieb-isaak-1834.md#emigration-to-dakota) in 1878.[^departures]
 
 “Oh, how this gave me the urge to emigrate,” Gottlieb wrote of the hearing. It wasn’t the only reason. He also feared that his sons would be taken for the tsar’s wars. But in his autobiography the years as a tenant are “slavery” and “servitude.” In Dakota the family got a house and a barn and could say, “How this is ours.”[^memoir]
 
