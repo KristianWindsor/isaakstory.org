@@ -51,9 +51,30 @@ The [Andreas investigation](andreas-isaak-c1751.md#flegels-reconstruction) repor
 
 ## From Tarutino to the Kuban
 
-The couple Johann Isaak and Luise Mueller appear at Tarutino with Karl Ludwig (1825), Johann (1828), Christian (1830) and August. They appear in Dennewitz by Justine’s birth on 30 December 1835. Wilhelmine (1839), Daniel (1841) and Friedrich (1844) followed. This series brackets a probable move during August’s early childhood. It distinguishes these parents from Johann and Dorothea Hehr in the same village. The indexed Wilhelmine is missing from Richard’s list. The Brost entries support a Karolina Isaak married to Michael but by themselves do not supply her father.[^early][^parents][^den][^chart]
+### Johann and Luise’s children
 
-**His eldest brother died at Dennewitz in 1852.** Karl Isaak, born at Tarutino, died there on 4 September 1852 aged 26 years, 11 months and 23 days. That counts back to 11 September 1825, Karl Ludwig’s birthday. With Katharina Schmied he had Louise, 10 November 1847, and Justina, 29 June 1851. Their son Karl was born on 11 February 1853, five months after his father’s death, and died on 23 November 1855. Friedrich Isaak, son of Karl, born at Dennewitz about 1849, is probably another of theirs. He married Katharina Fink on 21 December 1872.[^karl-ludwig]
+The church lists give Johann Isaak and Luise Mueller ten children. Ralph Ruff’s index of Alt Elft marriages names the father, age and birthplace of six of them when they married, so it ties the weddings to the births.[^early][^parents][^den][^siblings]
+
+| Child | Born | Later |
+|---|---|---|
+| Rosina | Kulm, about August 1823 | Died at Dennewitz 5 February 1838, aged 14 years 6 months. The entry names both parents |
+| Karl Ludwig | Tarutino, 11 September 1825 | Married Katharina Schmied 22 May 1847. Died 4 September 1852 |
+| Johann | Tarutino, 25 January 1828 | Married Dorothea Hehr 7 October 1848. Eight children at Dennewitz, 1851–64 |
+| Christian | Tarutino, 3 September 1830 | Married Justina Fischer 1 November 1851. Children at Dennewitz, 1853–78 |
+| **August** | Tarutino, 14 February 1833 | Married Christina Ziegler 13 October 1855 |
+| Justina | Dennewitz, 30 December 1835 | Married Christian Hensel of Kulm 23 November 1856. Children at Neu-Posttal into the 1870s |
+| Wilhelmina | Dennewitz, 30 August 1839 | Died 21 April 1840 |
+| Daniel | Dennewitz, 21 June 1841 | Died 10 October 1852, aged 11 years 3 months |
+| Friedrich | Dennewitz, 23 January 1844 | Died 5 October 1852, aged 8 years 8 months |
+| Karolina | About 1845 | Married Michael Brost 15 February 1863, aged 17, daughter of Johann |
+
+**The family was at Kulm in 1823, at Tarutino by 1825 and at Dennewitz by the end of 1835.** Rosina’s birthplace comes from her death entry. The Kulm birth lists start in 1824, so no birth is on record. It is the only church record found so far that puts Johann in Karl’s village, where Richard also has him settle in 1815.[^siblings][^chart]
+
+**Three sons died within five weeks in 1852.** Karl Ludwig was a week short of 27, Friedrich was eight and Daniel eleven. Karl Ludwig’s age at death, 26 years, 11 months and 23 days, counts back to his birthday. With Katharina he had Louise, 10 November 1847, and Justina, 29 June 1851. Their son Karl was born on 11 February 1853, five months after his father’s death, and died on 23 November 1855. Friedrich Isaak, son of Karl, born at Dennewitz about 1849, is probably another of theirs. He married Katharina Fink on 21 December 1872. The widow married Jakob Bohnet on 29 December 1853. Louise married Gottfried Joerke at 17, on 20 November 1864.[^karl-ludwig][^siblings]
+
+**Where the chart needs correcting.** Richard has Justina die in childhood. The bride of 1856 was Justina, 20, daughter of Johann, born at Dennewitz, which fits the birth of 1835. He lists Daniel and Fred without descendants, and they died as boys. Rosina and Wilhelmina are missing. For Christian’s son Johann he gives 26 January 1869, where the birth lists have 26 February. A Johann, 17, son of Christian, married Christine Jeske on 29 January 1888.[^chart][^sixties][^siblings]
+
+**Karolina is the least certain.** The index names her father, which the births of her Brost children didn’t. It gives Katzbach as her birthplace, the same as the groom’s, and no birth entry has turned up in either village.[^siblings]
 
 August, 22, and Christina Ziegler, 21, married in Alt Elft parish on **13 October 1855**. Both fathers are described as from Dennewitz. Adam’s daughter Christine was born on 12 March 1834 at Beresina, baptized 15 March. The mother’s name appears as Catharina Tramnitzkye and Katharina Tramnitsky. The fathers’ names, birth villages and ages fit independently of the later tree.[^marry][^parents][^ziegler]
 
@@ -146,6 +167,7 @@ Checked 27–28 December 2026. Footnotes give the precise editions and entry poi
 
 [^parents]: R. Reuben Drefs and collaborators, Odessa Digital Library, [1833–39 births](https://www.odessa3.org/collections/stpete/bess/link/bes183xb.txt), Tarutino August 1883193/2 p. 94 no. 14, Beresina Christine 1882643/1 p. 154 no. 100, Kulm Gottlieb on the same film p. 167 no. 323. Compare *Isak* August in 1839, 1882649/3 p. 125 no. 35, mother indexed Steinke.
 [^karl-ludwig]: Drefs, [deaths, 1850s](https://www.odessa3.org/collections/stpete/bess/link/bes185xd.txt), 1883185/1 p. 232 no. 12 and 1884075/1 p. 373 no. 26, the child of “Karl (deceased)”. BSGR, [Dennewitz births, 1840s](https://www.blackseagr.org/pdfs/st-petes/dennewitz-births-184x.pdf), 828-14/50 p. 171 no. 33. [Births of 1851 and 1853](../../sources/bessarabia/dennewitz-births-1850-1869.md). [Sarata parish marriages, 1842–91](https://www.blackseagr.org/pdfs/st-petes/sarata-1842-1891.pdf#page=15), film 1768267 p. 94. The marriage names no mother.
+[^siblings]: Ralph Ruff, [Alt Elft marriages](https://www.odessa3.org/collections/bess/altelft/link/ae18xxm.txt), grooms Isaak, Carl (1847, “Father is Colonist”), Johann (1848) and Christian (1851), Hensel, Christian (1856), Brost, Michael (1863), Joerke, Gottfried (1864), Bohnet, Jakob (1853), and Isaak, Johann (1888). Deaths: BSGR, [Dennewitz, 1838–39](https://www.blackseagr.org/pdfs/st-petes/dennewitz-1838-39-deaths.pdf), Rosina, 828-14/18, and Drefs, [1840s](https://www.odessa3.org/collections/stpete/bess/link/bes184xd.txt), Wilhelmine, 1883190/4 p. 43 no. 4, and [1850s](https://www.odessa3.org/collections/stpete/bess/link/bes185xd.txt), Friedrich and Daniel, 1883185/1 p. 232 nos. 14–15. Births: Drefs, [1830s](https://www.odessa3.org/collections/stpete/bess/link/bes183xb.txt), Justine and Wilhelmina, [1840s](https://www.odessa3.org/collections/stpete/bess/link/bes184xb.txt), Daniel, 1883192/2 p. 109 no. 22, and [1870s](https://www.odessa3.org/collections/stpete/bess/link/bes187xb.txt), Friedrich, 27 June 1878, son of Christian. Hensel children, [1860s](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt) and 1870s.
 [^marry]: Ralph Ruff, [Alt Elft marriages 1820–99](https://www.odessa3.org/collections/bess/altelft/link/ae18xxm.txt), groom Isaak, August, 13 Oct 1855, bride on next line, film 1768314. Index gives parish, not exact building.
 [^kulm]: [Kulm birth index](https://www.blackseagr.org/pdfs/st-petes/kulm-births-1824-1843.pdf), 1766535-2 pp. 249 and 265, Isaak, Gottlieb and August, mothers and sponsors. [Collection copy](../../sources/bessarabia/kulm-parish-records-1824-1885.md#births). [Household 93](../../sources/bessarabia/kulm-family-register-isaak-93-de.md), sons, [frame 113](https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSZT-V9LF-8). Used local texts. The uncertain February and August days on 93 carry less weight than the birth entries.
 [^chart]: Richard A. Isaak, [*Isaak Familytree*](../../sources/dakota/isaak-family-tree-1952.md), Bismarck, 8 March 1952, [annotated sheet](../../sources/dakota/img/isaak-family-tree-1952.png), bottom inscription and calendar note, Second Son Karl through David of Eureka, Third Son Johann through August Sr. and all seven child headings, including each first level of bullets. Later additions extend past 1952.

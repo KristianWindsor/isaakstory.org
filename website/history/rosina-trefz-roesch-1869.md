@@ -15,7 +15,7 @@ Rosina Trefz Roesch (1869–1954) was a shoemaker’s daughter from [Glückstal]
 
 ## Two sisters
 
-Rosina was born on January 18, 1869. Her parents, [Johann Trefz](johann-trefz.md) and Barbara Kürner, had married in November 1857. Johann’s trade appears in the baptismal records of two older daughters, Christiana and Katharina.[^parish][^dates]
+Rosina was born on January 18, 1869, the fifth of the seven children of [Johann Trefz](johann-trefz.md) and Barbara Kürner.[^parish][^dates] Her father died in September 1877, when she was eight. Her grandfather Johann Georg, also a shoemaker, had come to the colony from Oberbrüden in Württemberg.[^father]
 
 Katharina married Johann Jutzy in 1882. Both sisters came to America in 1898. When the census taker began his rounds in Sangamon Township in June 1900, the Jutzys were the first family on his list. The Roesches were the twenty-third.[^sister][^first]
 
@@ -39,11 +39,12 @@ Her youngest daughter, [Anne Larson](anne-roesch-larson-1913.md), kept a memory 
 
 ## References
 
-[^parish]: Black Sea German Research, [*Glueckstal Births & Marriages*](https://www.blackseagr.org/pdfs/st-petes/Glueckstal_bm%20-%20Q-Z.pdf#page=267), group 4515, marriage 36 of 1857 and births 76, 120 and 6. · [Research notes](../../research/dossiers/people/rosina-trefz-roesch-1869.md#the-shoemakers-household)
+[^parish]: Black Sea German Research, [*Glueckstal Births & Marriages*](https://www.blackseagr.org/pdfs/st-petes/Glueckstal_bm%20-%20Q-Z.pdf#page=271), group 4515. · [Transcription](../../research/sources/bessarabia/glueckstal-roesch-trefz-1833-1900.md#glueckstal-births--marriages) · [Research notes](../../research/dossiers/people/rosina-trefz-roesch-1869.md#the-shoemakers-household)
 [^farm]: Northern State University, [*The Anne Roesch Larson Collection*](https://nsudigital.org/wp-content/uploads/Anne_Roesch_Larson.pdf#page=2), biographical note.
 [^memoir]: Allegra McBirney, [“Grandma’s and Grandpa’s Sunday Events”](../../research/sources/dakota/grandmas-and-grandpas-sunday-events.md), 2002.
 [^voices]: Northern State University, [Melvin Roesch and Sally Roesch Wagner](https://digitalcollections.northern.edu/digital/api/collection/oralhistories/id/3618/download), part 2, 22:00–26:00 and 37:00–39:00.
 [^dates]: [Glückstal births, 1869](https://www.odessa3.org/collections/stpete/gluc/link/gluc186b.txt), Trefs, Rosina, no. 6. [GRHS obituary index](https://www.grhs.org/Documents/Uploads/obit_r_1_may_20240.pdf#page=585), Roesch, Rosina (Trefts).
+[^father]: Black Sea German Research, [*Glueckstal Deaths*](https://www.blackseagr.org/pdfs/st-petes/Glueckstal_d%20-%20L-Z.pdf#page=253), records 7458, Johann Friedrich Trefz, and 8021, Johann Georg Trefz. · [Transcription](../../research/sources/bessarabia/glueckstal-roesch-trefz-1833-1900.md#glueckstal-death-records) · [Research notes](../../research/dossiers/people/rosina-trefz-roesch-1869.md#another-generation-of-shoemakers)
 [^sister]: [Glückstal marriages, 1882](https://www.odessa3.org/collections/stpete/gluc/link/gluc188m.txt), Jutzy, no. 55. [South Dakota birth index](https://apps.sd.gov/PH14Over100BirthRec/index.aspx), Jutzy 464824–26. [1900 census, Sangamon](https://archive.org/details/12thcensusofpopu1549unit/page/n491/mode/1up), sheet 1A. · [Transcription](../../research/sources/dakota/1900-census-sangamon-jutzy.md) · [Research notes](../../research/dossiers/people/rosina-trefz-roesch-1869.md#katharina-in-the-next-generation)
 [^first]: [1900 census, Sangamon Township](https://archive.org/details/12thcensusofpopu1549unit/page/n493/mode/1up), Edmunds County, sheet 2A, lines 19–23. · [Transcription](../../research/sources/dakota/1900-census-sangamon-fred-roesch.md)
 [^birth]: [South Dakota birth index](https://apps.sd.gov/PH14Over100BirthRec/index.aspx), Edmunds County, Roesch 495201–05, 43425 and 495207. · [Transcription](../../research/sources/dakota/roesch-family-birth-index-1900-1924.md)

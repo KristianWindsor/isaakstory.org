@@ -29,7 +29,11 @@ Christian Vorlander, born in Hessen-Nassau, Germany, in 1862,[^vorlander] was as
 
 *The former First National Bank in June 1921, at the corner of Main (top) and Market (right). Pink marks brick. Sanborn Map Company, [Library of Congress](https://www.loc.gov/item/sanborn08230_005/).*
 
-In the spring of 1907 the bank put up a two-story brick building on the southwest corner of Main and Market, where the Bank of Eureka had stood.[^building] It was about 25 feet wide on Market and 85 feet deep along Main. The banking room and its vault were on the ground floor, with a barber in the basement and doctors’ offices at the back.[^map-1913] The brick drugstore built against its south wall the same year later belonged to R. H. Isaak, a son of Solomon Isaak.[^drugstore]
+In the spring of 1907 the bank put up a two-story brick building on the southwest corner of Main and Market, where the Bank of Eureka had stood.[^building] It was about 25 feet wide on Market and 85 feet deep along Main. The entrance was cut back into the corner beneath the upper floor, behind a single column, and the name ran along the Main side in white capitals.[^postcard] The banking room and its vault were on the ground floor, with a barber in the basement and doctors’ offices at the back.[^map-1913] The brick drugstore built against its south wall the same year later belonged to R. H. Isaak, a son of Solomon Isaak.[^drugstore]
+
+![Two-story light brick building on a street corner, with a column at the entrance, a row of upstairs windows and the sign German Bank along its side](../img/photos/1910-eureka-german-bank.jpg)
+
+*The German Bank about 1910, seen across Main and Market, with a barber’s pole at the curb. Postcard, [Society of Paper Money Collectors](https://banknotehistory.spmc.org/wiki/File:SD-Eureka-GermanBank-PreFNB-cc1910.jpg).*
 
 ## A new name
 
@@ -47,7 +51,7 @@ The receiver, Paul C. Keyes, paid creditors 30 percent of their claims in Februa
 
 The Guaranty State Bank took First National’s place in the autumn of 1920. [Albert Isaak](albert-isaak-1887.md) was its vice president throughout the decade.[^directory] It closed in December 1930, along with the [Farmers & Merchants State Bank](farmers-merchants-state-bank-eureka.md).[^closed] The new Eureka State Bank took over its remaining accounts and opened on March 2, 1931.[^eureka-state]
 
-By the 1930s the brick corner was called the Farmers Investment building. It housed the telephone exchange, a dentist, a tin shop and R. H. Isaak’s optometry office.[^tenants]
+By the 1930s the brick corner was called the Farmers Investment building. It housed the telephone exchange, a dentist, a tin shop and R. H. Isaak’s optometry office.[^tenants] The building still stands at 702 7th Street and is a branch of Great Plains Bank.[^today]
 
 ## References
 
@@ -60,6 +64,7 @@ By the 1930s the brick corner was called the Farmers Investment building. It hou
 [^ad-1909]: [“Zum Tode verurteilt!”](https://www.loc.gov/resource/sn99062854/1909-10-28/ed-1/?sp=5) *Die Eureka Post*, October 28, 1909, p. 5. · [Transcription](../../research/sources/dakota/newspapers/die-eureka-post-1909-10-28.md#zum-tode-verurteilt)
 [^vorlander]: “Christian Vorlander,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 171. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#christian-vorlander)
 [^building]: “History of the City of Eureka,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 22. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#history-of-the-city-of-eureka) · [Research notes](../../research/dossiers/topics/eureka-banks-1887-1937.md#where-each-bank-stood)
+[^postcard]: [Postcard of the German Bank](https://banknotehistory.spmc.org/wiki/File:SD-Eureka-GermanBank-PreFNB-cc1910.jpg), about 1910, Society of Paper Money Collectors. · [Research notes](../../research/dossiers/topics/eureka-banks-1887-1937.md#the-postcard-of-about-1910)
 [^map-1913]: Sanborn map, [1913](https://www.loc.gov/item/sanborn08230_004/), sheet 3, 229 Market.
 [^drugstore]: “The Eureka Drug Company,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 278. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#the-eureka-drug-company)
 [^banker]: *Northwestern Banker*, [February 1920](https://fraser.stlouisfed.org/files/docs/publications/nfr/nwbanker/nwbanker_192002.pdf#page=62), South Dakota news.
@@ -73,3 +78,4 @@ By the 1930s the brick corner was called the Farmers Investment building. It hou
 [^closed]: History of the public schools, “Ferdinand Hochhalter, Supt.,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 187. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#september-1925may-1930-ferdinand-hochhalter-supt)
 [^eureka-state]: [“A Home Owned Institution,”](../../research/sources/dakota/eureka-1887-1937.md#a-home-owned-institution) advertisement in *Eureka 1887–1937*, p. 172, omitted from the [online edition](https://www.odessa3.org/collections/towns/link/eureka37.txt).
 [^tenants]: “Dakota Central Telephone Company,” “Dr. P. W. Treick” and “The Eureka Drug Company,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt). · Transcriptions: [telephone company](../../research/sources/dakota/eureka-1887-1937.md#dakota-central-telephone-company), [Treick](../../research/sources/dakota/eureka-1887-1937.md#dr-p-w-treick), [drug company](../../research/sources/dakota/eureka-1887-1937.md#the-eureka-drug-company)
+[^today]: [City business directory](https://web.archive.org/web/20190724002559/https://www.eurekasd.com/businesses/business-directory/list-of-businesses), archived July 24, 2019, and the Society of Paper Money Collectors’ [photograph of July 2012](https://banknotehistory.spmc.org/wiki/File:SD-Eureka-Ch11527-FNB-BankPhoto-2012.jpg). · [Research notes](../../research/dossiers/topics/eureka-banks-1887-1937.md#the-postcard-of-about-1910)
