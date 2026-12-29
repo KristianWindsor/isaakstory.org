@@ -61,7 +61,7 @@ There is one town and one camera. [viewfinder.js](../website/eureka/js/viewfinde
 - Keep `who` a description (“Man in a bow tie”). A name needs a source that says which person it is.
 - Pose and dress people from the photograph. Faces and colors are imagined, and the captions say so.
 - `crowd` fills in teams that are too dense to count. Phones leave it out.
-- `clear` keeps the everyday town out of the picture. `building` ties someone to a roof or stair, so they disappear if the ride knocks it over.
+- `clear` keeps the everyday town out of the picture, and out of the tour’s way where two cameras stand close together. `building` ties someone to a roof or stair, so they disappear if the ride knocks it over.
 - A person’s `on` is feet above grade, or `stairs` or `floor` at the store. The measured walk in front of the store is `walk` in `looks.json`.
 
 ## The guided tour
@@ -72,7 +72,7 @@ Use one list of `stops`, one for each outdoor photograph. **Back** and **Resume 
 
 Open at the wheat market and go straight to the Isaak hardware store. Compare the two views of that corner before backing down Main Street to Market. The route loops past the churches to see Main from the other direction, then heads out to the mill and follows the tracks north toward the college.
 
-When adding a photograph, compare both the distance between camera positions and how far the lens turns. Tie each view to the next with a detail the visitor can follow, like the awning behind the hunters. Where possible, change years while the camera faces a building that stands in both surveys. At Main and Market the wooden bank dissolves into the brick one that replaced it, and back again before the flight to Zion. Both views of Zion stay in 1898. The town changes to 1921 in front of the Presbyterian church on Fourth.
+When adding a photograph, compare both the distance between camera positions and how far the lens turns. Tie each view to the next with a detail the visitor can follow, like the awning behind the hunters. Where possible, change years while the camera faces a building that stands in both surveys. Keep stops of the same year together, because a year that changes for one stop and back makes the town seem to jump. At Main and Market the brick bank of 1913 dissolves into the wooden one that stood there in 1898. The town then stays in 1898 through both views of Zion. The town changes to 1921 in front of the Presbyterian church on Fourth.
 
 On a long flight between street photographs the lens opens out and looks down at the streets. If the shortest turn loses sight of a landmark, add a direction to `crossings`. Give the two neighboring photo IDs in `between`, a compass `bearing` and a `pitch` in degrees (negative looks down). The camera faces that way halfway through the flight in either direction. On the way out to the college it keeps the school in view. To guide the path as well, give a `midpoint` in feet east and south of Main and Second. At Zion this takes the camera along Main between the church and the water tower.
 
