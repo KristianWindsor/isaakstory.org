@@ -33,13 +33,11 @@ Wilhelmine gave birth to a stillborn daughter on March 6, 1867. She died the nex
 
 Christian married Caroline Weikum on December 8, 1867.[^remarriage] She was born Karoline Kuehn. With her first husband, Michael Weikum, she had lived in the neighboring colony of Leipzig. Three of their children died there within ten days in the winter of 1862. A fourth died in January 1864, and Michael that October.[^weikum]
 
-Karoline and Christian’s son [Gottfried](gottfried-isaak-1868.md) was born in Kulm in September 1868.[^births] Genealogies date Karoline’s birth to 1823 or 1831. She died before June 1900, when the census recorded Christian as a widower.[^kuehn][^census]
+Karoline and Christian’s son [Gottfried](gottfried-isaak-1868.md) was born in Kulm in September 1868.[^births] Karoline was born between 1823 and 1831 and had died by June 1900.[^kuehn][^census]
 
 ## Emigration
 
 Christian’s son [Johann](johann-isaak-1852.md) went to America first. He left in 1880 and homesteaded near Parkston in Dakota Territory.[^johann] In April 1886 Christian followed with Gottlieb, Gottlieb’s wife and two children, and the seventeen-year-old Gottfried. They took a train to Hamburg and a steamship to Baltimore. On the train west the three men slept in the aisle to leave the seats for the women and children. The family reached Scotland, Dakota Territory, on May 5.[^memoir]
-
-Gottlieb’s account names both his parents among the travelers and calls his mother Wilhelmina, who had died nineteen years before.[^memoir][^wilhelmine] The woman may have been his stepmother, Karoline. A local history mentions only Christian and his two sons.[^kulm]
 
 The family spent the first winter in the summer kitchen on Johann’s farm. In May 1887 Christian and Gottlieb’s family went north by rail to Ellendale and on by wagon to McIntosh County, in what is now North Dakota. Christian and Gottlieb filed for land at Hoskins that June, and Christian helped his son build a sod house.[^memoir] Gottfried stayed near Parkston and had joined them by December 1889.[^kulm][^gottfried] In 1891 Christian received the patent to 160 acres he had bought in the same section as Gottlieb’s tree claim, just across the line in Dickey County.[^patent]
 
@@ -47,9 +45,9 @@ The family spent the first winter in the summer kitchen on Johann’s farm. In M
 
 “Here is land enough for my children’s children’s children,” Christian is said to have remarked when he saw the prairie. He taught Gottlieb the blacksmith’s trade and joined the Seventh-day Adventist church twelve miles south of Kulm, North Dakota.[^kulm]
 
-He made his home with Gottfried. The census of June 1900 found him there at 79 with Gottfried, his wife [Caroline Leischner](gottfried-isaak-1868.md#caroline-leischner) and four of their children. Christian could read and write but spoke no English.[^census] He often walked the seven miles to Gottlieb’s farm and preferred oxen to horses. In 1909 his grandson Otto drove him home in an automobile, the first he had seen.[^kulm]
+He made his home with Gottfried. In June 1900, at 79, he was living there with Gottfried, Gottfried’s wife [Caroline Leischner](gottfried-isaak-1868.md#caroline-leischner) and four of their children. Christian could read and write but spoke no English.[^census] He often walked the seven miles to Gottlieb’s farm and preferred oxen to horses. In 1909 his grandson Otto drove him home in an automobile, the first he had seen.[^kulm]
 
-Christian died on September 21, 1912, at the age of 91.[^death] Gottlieb’s published account places his father’s death in 1897, but Christian was alive three years later.[^memoir][^census]
+Christian died on September 21, 1912, at the age of 91.[^death]
 
 ## References
 

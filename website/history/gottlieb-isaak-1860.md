@@ -34,7 +34,7 @@ In 1896 the family made bricks from clay on a neighbor’s land, mixing it with 
 
 ## Family and later life
 
-Christina had twelve children, nine of whom were living in 1910.[^census]
+Christina had twelve children, nine of whom were living in 1910.[^census][^children][^kulm][^chart]
 
 | Child | Born | Later life |
 |---|---|---|
@@ -49,13 +49,11 @@ Christina had twelve children, nine of whom were living in 1910.[^census]
 | William | March 20, 1900 | Farmer and painter at Kulm |
 | Albert | c. 1903 | Died before 1957 |
 
-The children’s births are from the church records, the census and the local histories, and their occupations from [Richard A. Isaak’s family tree](richard-isaak-1894.md#the-isaak-family-tree).[^children][^census][^kulm][^chart]
-
-Like his father, Gottlieb was known as a skilled blacksmith who could weld the tine of a hay fork. In 1919 he and Christina sold their equipment and moved to a new house in Kulm.[^kulm] She died on November 30, 1930. Arthur Flegel’s genealogy records a second marriage, to the widow Julia Neumann.[^flegel] Gottlieb died on September 8, 1947, at the age of 87.[^deaths]
+Like his father, Gottlieb was known as a skilled blacksmith who could weld the tine of a hay fork. In 1919 he and Christina sold their equipment and moved to a new house in Kulm.[^kulm] She died on November 30, 1930. He later married the widow Julia Neumann.[^flegel] Gottlieb died on September 8, 1947, at the age of 87.[^deaths]
 
 ## The memoir
 
-Gottlieb’s account appeared as “From Bessarabia to Northern Dakota: A Family’s Journey” in *The Way It Was*, a series of North Dakota pioneers’ recollections edited by Everett C. Albers and D. Jerome Tweton. The published text contains some errors. It says that his father died in 1897, though the census found Christian living with Gottfried in 1900. It also names his mother, Wilhelmina, on the voyage of 1886.[^memoir][^father]
+Gottlieb’s account appeared as “From Bessarabia to Northern Dakota: A Family’s Journey” in *The Way It Was*, a series of North Dakota pioneers’ recollections edited by Everett C. Albers and D. Jerome Tweton. The published text contains some errors. It says that his father died in 1897, though the census found Christian living with Gottfried in 1900. It also puts his mother on the voyage of 1886, nineteen years after her death.[^memoir][^father]
 
 ## References
 
@@ -67,7 +65,7 @@ Gottlieb’s account appeared as “From Bessarabia to Northern Dakota: A Family
 [^kulm]: [*1892 to 1957 Kulm, N. Dak.*](https://www.odessa3.org/collections/towns/link/kulm57.txt), transcribed by Allen E. Konrad, Odessa Digital Library, sketches 86 and 121–124.
 [^patents]: Bureau of Land Management, [homestead 3669](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D118777027934575403), March 15, 1898, and [timber culture 1843](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D8232985238496375699), November 16, 1898. · [Patent register](../../research/sources/dakota/federal-land-patents-isaak-schulz-1880-1913.md)
 [^census]: U.S. census, McIntosh County, North Dakota, [1900](https://archive.org/details/12thcensusofpopu1229unit/page/n438/mode/1up), enumeration district 219, sheet 3, dwelling 36, and [1910](https://archive.org/details/13thcensus1910po1143unit/page/n1187/mode/1up), enumeration district 77, sheet 8B, dwelling 92. · [Transcription](../../research/sources/dakota/christian-isaak-family-census-1900-1910.md)
-[^chart]: Richard A. Isaak, [Isaak family tree](../../research/sources/dakota/isaak-family-tree-1952.md), Bismarck, March 8, 1952.
+[^chart]: [Richard A. Isaak](richard-isaak-1894.md#the-isaak-family-tree), [Isaak family tree](../../research/sources/dakota/isaak-family-tree-1952.md), Bismarck, March 8, 1952.
 [^flegel]: Arthur E. Flegel, *Extended Relationships of the Kulm, Leipzig, Tarutino Communities in Bessarabia, Russia* (Fargo: North Dakota State University Libraries, 2005), p. 322, as cited on [WikiTree](https://www.wikitree.com/wiki/Isaak-169).
 [^deaths]: [Kulm Diamond Jubilee supplement, 1892–1967](https://www.odessa3.org/collections/towns/link/kulm67.txt), transcribed by Allen E. Konrad, Odessa Digital Library, deaths of 1930, 1943 and 1947.
 [^father]: 1900 U.S. census, McIntosh County, enumeration district 218, [sheet 11B](https://archive.org/details/12thcensusofpopu1229unit/page/n423/mode/1up), line 54. [Bessarabian deaths, 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xd.txt), “Isaak, Wilhelmine.” · [Transcription](../../research/sources/dakota/christian-isaak-family-census-1900-1910.md) · [Research notes](../../research/dossiers/people/christian-isaak-1821.md#emigration-in-1886)
