@@ -91,7 +91,7 @@
     {"kind": "tree", "at": [-762, 841.5], "height": {"1913": 28, "1921": 32}, "wide": 1.7, "forks": 6, "winter": "congregational", "lean": [0, -0.25], "why": "Large tree in front of the Congregational church, p. 203. Its trunk leans in from beyond the left edge, so the place is an estimate. The winter photograph is undated and the tree may have been smaller in both years."},
     {"kind": "tree", "at": [-803, 797], "height": {"1913": 20, "1921": 23}, "wide": 1.4, "forks": 6, "winter": "congregational", "why": "Tree behind the Congregational church, p. 203. Only its branches show, at the right edge."},
     {"kind": "tree", "at": [-870, 830.5], "height": {"1913": 19, "1921": 22}, "wide": 1.2, "forks": 5, "winter": "congregational", "why": "Tree with several trunks behind the shed at the left of p. 203. The distance is an estimate."},
-    {"kind": "tree", "at": [-777.2, 825], "height": {"1921": 20}, "wide": 0.16, "forks": 5, "winter": "congregational", "only": true, "why": "Slim tree at the corner of the tower, p. 203. The book says a minister who came in June 1922 had trees planted here, so it is seen only with the photograph."},
+    {"kind": "tree", "at": [-775.2, 825.3], "height": {"1921": 20}, "wide": 0.16, "forks": 5, "winter": "congregational", "only": true, "why": "Slim tree at the corner of the tower, p. 203. The book says a minister who came in June 1922 had trees planted here, so it is seen only with the photograph."},
     {"kind": "pole", "at": [849.4, 827], "height": {"1898": 27.7}, "why": "Pole beside the railroad, miller-1900, p. 425."},
     {"id": "zion-fence", "kind": "fence", "lines": [[[-600, 125], [-500, 125], [-500, 192], [-600, 192], [-600, 125]], [[-550, 125], [-550, 192]], [[-525, 125], [-525, 192]], [[-587, 350], [-600, 350], [-600, 208], [-500, 208], [-500, 350], [-534, 350]], [[-583, 350], [-538, 350]], [[-550, 208], [-550, 350]], [[-525, 208], [-525, 275]], [[-550, 275], [-500, 275]]], "height": {"1898": 4.3, "1904": 4.3}, "rails": [1.2, 3.2, 4.2], "gap": 9, "why": "Fenced yards on both sides of the alley behind Zion. Page 193 shows the two fences along the alley, with posts about 9 feet apart. The panorama on p. 20 shows the fences on the lot lines 500, 525 and 550 feet west, the one behind the house and the one along Pfeffer. The line at 600 feet west, the north side and the gates are estimates that close the yards."},
     {"id": "zion-lamp", "kind": "lamp", "at": [-675, 37.1], "height": {"1898": 10.6, "1904": 10.6}, "head": 0.55, "why": "Street lamp in front of Zion, p. 193. Grass hides its foot, so the distance is an estimate. The lamp by the bank looks the same."},
@@ -99,8 +99,7 @@
     {"kind": "standard", "at": [122, -2.7], "height": {"1921": 12.7}, "why": "Second lamp on the postcard. A spacing of 122 feet, three lamps to a block, fits the tops of the four that can be told apart."},
     {"kind": "standard", "at": [244, -2.7], "height": {"1921": 12.7}, "why": "Third lamp on the postcard."},
     {"kind": "standard", "at": [366, -2.7], "height": {"1921": 12.7}, "why": "Fourth lamp on the postcard, at Market."},
-    {"kind": "standard", "at": [488, -2.7], "height": {"1921": 12.7}, "why": "The row continued at the same spacing to the railroad. The postcard is too small to show the lamps past Market."},
-    {"kind": "standard", "at": [610, -2.7], "height": {"1921": 12.7}, "why": "As above."}
+    {"kind": "standard", "at": [488, -2.7], "height": {"1921": 12.7}, "why": "One more lamp at the same spacing, short of the railroad. The postcard is too small to show whether the row went on past Market."}
   ],
   "depot_grounds": {"west": 200, "east": 100, "note": "width of the railway land each side of the main track, from the plat"}
 }

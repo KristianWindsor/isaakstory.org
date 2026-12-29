@@ -122,14 +122,15 @@
     },
     "f5-elevator-1": {
       "measured": { "years": [1898, 1904], "eaves": 21, "pitch": 0.7, "top": 38, "cupola": [658.5, 240.3] },
-      "why": "The photograph of the elevator row published in February 1900 (miller-1900, p. 425) agrees with the 22 and 40 feet printed on the 1898 map to within 2 feet. It puts the cupola in the middle of the body."
+      "why": "The photograph of the elevator row published in February 1900 (miller-1900, p. 425) agrees with the 22 and 40 feet printed on the 1898 map to within 2 feet. It puts the cupola in the middle of the body. The 1893 map prints 60 feet for Aug. Pein & Son’s elevator here, and the 1892 wheat market photograph shows it rising past 50. It was probably rebuilt or cut down before the later photograph, so 1893 keeps the tall one."
     },
     "f6-elevator-1": {
       "measured": { "years": [1893], "eaves": 35.5, "pitch": 0.81, "top": 54.6, "turned": true },
-      "why": "John Ell’s tall elevator burned on 20 July 1896. We take the third building on the left in miller-1900, p. 425, for it. The ridge comes out about 44 feet up and the cupola 55, where the 1893 map prints 75. That puts the ridge just below the camera of the 1892 wheat market photograph. The lower building on the maps of 1898 and 1904 came after the fire."
+      "why": "John Ell’s tall elevator burned on 20 July 1896. We take the third building on the left in miller-1900, p. 425, for it. The ridge comes out about 44 feet up and the cupola 55, where the 1893 map prints 75. That leaves the ridge about 10 feet below the camera of the 1892 wheat market photograph, so the photographer would have needed a platform or the cupola. The lower building on the maps of 1898 and 1904 came after the fire."
     },
     "f6-elevator-2": {
       "evenEaves": [1898, 1904],
+      "siding": "clapboard", "paint": "#d9d0ba", "trim": "#e4ddcb",
       "measured": { "years": [1893, 1898, 1904], "eaves": 13.9, "pitch": 0.67, "top": 35.7, "cupola": [752.3, 606.2] },
       "why": "A photograph of the elevator row published in February 1900 (miller-1900, p. 425) shows the front section under the same roof line. The eaves, roof and cupola are measured from it. The maps print 20 and 32 feet, but the 20 is nearer the ridge than the eaves in the photograph. The cupola stands about 22 feet farther south in the photograph than on the map."
     },
@@ -183,8 +184,10 @@
     },
     "main-316": {
       "until": 1904, "paint": "#e9e5d8", "trim": "#5b4a3c",
-      "cornice": { "1893": 18, "1898": 18, "1904": 18 },
-      "why": "Page 22 of Eureka 1887–1937, from about 1911, still shows this low shop, with a front about 18 feet high. Straub’s new store replaced it in 1912. The maps of 1893 to 1904 show the same shop. The paint is a guess."
+      "cornice": { "1893": 18, "1898": 18, "1904": 18, "1913": 27.5, "1921": 27.5 },
+      "floors": { "1913": 2 },
+      "awning": { "years": [1921], "top": 11.6, "edge": 8, "out": 6 },
+      "why": "Page 22 of Eureka 1887–1937, from about 1911, still shows the low shop of the maps of 1893 to 1904, with a front about 18 feet high. Its paint is a guess. Straub’s new store replaced it in 1912 and still stands, 24.6 feet to the roof and 27.8 at the top. The 1913 map prints 27 feet and one storey, the 1921 map 24 feet and two. We take them for the same front. The later postcard (main-card) shows its upstairs windows and awning."
     },
     "main-317": {
       "paint": "#b9b2a3", "trim": "#4b4238",

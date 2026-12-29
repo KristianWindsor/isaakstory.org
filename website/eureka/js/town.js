@@ -26,7 +26,7 @@ export class Town extends THREE.Group {
       const start = builder.m.n, firstIndex = builder.m.m;
       try { builder.raise(b, shared); } catch (e) { console.error('Could not raise', b.id, e); }
       this.ranges.push({ cell: builder.m, start, count: builder.m.n - start, firstIndex, indices: builder.m.m - firstIndex });
-      const measured = look?.measured?.years.includes(survey.year) ? look.measured : null; b.crown = measured?.top ?? b.tower?.top;
+      const measured = b.tower && look?.measured?.years.includes(survey.year) ? look.measured : null; b.crown = measured?.top ?? b.tower?.top;
       const top = measured?.top ?? Math.max(...b.parts.map((p) => (p.porch ? 9 : wallHeight(b, p)))) + (b.tower ? b.tower.top - b.eaves : 7);
       this.state.image.data[(i + 1) * 4 + 3] = ground(x, z) - 1; b.spot = { x, z, y: ground(x, z), top, view: shared?.view ?? b._view };
       // Frame the photographed elevation, including spires and stacks

@@ -191,7 +191,7 @@ export class Builder {
     if (cornice) main.shown = Math.max(8, grade + cornice - (look.masonry ? .6 : 3.4) - lv.floor);
     // Sheds and granaries take their walls and roof from the same photographs as the elevators that they became.
     const seen = shop ? null : this.looks[b.id]?.measured;
-    if (seen?.years.includes(this.year)) { look.pitch = seen.pitch; for (const p of solid) p.shown = this.ground(...centroid(main.poly)) + seen.eaves - lv.floor; }
+    if (seen?.years.includes(this.year)) { look.pitch = seen.pitch; lv.floor = lv.foot + 1.2; for (const p of solid) p.shown = this.ground(...centroid(main.poly)) + seen.eaves - lv.floor; }
     if (reference?.align1921) lv.floor = Math.max(lv.floor - 1, this.ground(...centroid(main.poly)) + 1.5);
     const info = { b, look, face, main, lv, grade, cornice: cornice && grade + cornice, top: lv.floor + wallHeight(b, main) };
     if (shop && k !== 'office' && k !== 'power' && k !== 'creamery') this.shop(info, main);
@@ -543,7 +543,7 @@ export class Builder {
   }
   /** Business building: glazed shopfront under a false front or cornice, plain body behind. */
   shop(info, p) {
-    const { b, look, lv, face } = info, m = this.m, k = b.form || b.kind, rnd = this.roll(b, 'shop'), h = wallHeight(b, p), n = Math.max(1, Math.floor(p.storeys || 1));
+    const { b, look, lv, face } = info, m = this.m, k = b.form || b.kind, rnd = this.roll(b, 'shop'), h = wallHeight(b, p), n = Math.max(1, Math.floor(this.looks[b.id]?.floors?.[this.year] || p.storeys || 1));
     const f = new Frame(gridAngle(p.poly), ...p.poly[0]), local = f.poly(p.poly), rects = rectangles(local), list = walls(p.poly);
     const fu = face[0] * f.c + face[1] * f.s, fv = -face[0] * f.s + face[1] * f.c, dir = Math.abs(fu) > Math.abs(fv) ? (fu > 0 ? 'u+' : 'u-') : fv > 0 ? 'v+' : 'v-';
     // the front is the widest wall on the street side

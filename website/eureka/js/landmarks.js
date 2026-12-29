@@ -202,7 +202,7 @@ function elevator(t, b, rnd) {
   const own = t.looks[b.id]?.measured, seen = own?.years.includes(t.year) ? own : null;
   const m = t.m, main = seen?.plan ? { ...b.parts[0], poly: seen.plan } : b.parts[0], iron = main.wall === 'iron', low = b.eaves < 24;
   const paint = iron ? null : rnd.pick([[L.weathered, shade(RAW, 1.2)], [L.weathered, shade(RAW, 1.05)], [L.clapboard, rgb(0x8d4434)], [L.clapboard, rgb(0x97503d)], [L.clapboard, rgb(0xd9d0ba)]]);
-  const look = t.look(b, main, rnd); if (paint) { [look.wall, look.wallColor] = paint; look.trim = look.wall === L.weathered ? shade(look.wallColor, 0.84) : rgb(0xe4ddcb); }
+  const look = t.look(b, main, rnd); if (paint && !t.looks[b.id]?.paint) { [look.wall, look.wallColor] = paint; look.trim = look.wall === L.weathered ? shade(look.wallColor, 0.84) : rgb(0xe4ddcb); }
   const f = new Frame(gridAngle(main.poly), ...main.poly[0]), r = bounds(f.poly(main.poly)), wu = r[2] - r[0], wv = r[3] - r[1], along = wu > wv ? 'u' : 'v', span = Math.min(wu, wv), lv = t.level(main.poly, 1.6), grade = t.ground(...centroid(main.poly)), slope = seen?.pitch ?? (low ? 0.5 : 0.62);
   if (seen) lv.floor = lv.foot + 1.2; // the siding runs down to the ground
   const eave = seen ? grade + seen.eaves : lv.floor + b.eaves - (low ? 0 : 1);
