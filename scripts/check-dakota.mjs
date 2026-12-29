@@ -45,6 +45,13 @@ for (const query of ['Wölfle', 'wolfle', 'woelfle']) assert.ok(search(query).in
 assert.ok(search('Slenker').includes('31-121') && search('Schlenker').includes('31-121'));
 assert.ok(search('Alvina Tiede').includes('31-128') && search('David Isaak').includes('isaak-gottlieb'));
 assert.ok(search('Sofiental').includes('schulz-simon') && search('torke').includes('torke'));
+assert.ok(search('Christina Winter').includes('schulz-wilhelm'));
+assert.ok(search('Karolina Gross').includes('schulz-simon'));
+assert.ok(search('Nathanael Schulz').includes('29-11'));
+assert.ok(search('Lidia Schultz').includes('30-118'));
+assert.equal(data.byId['30-118'].voyage.id, 'mosel-1876-04');
+assert.ok(!onMosel(data.byId['30-118']));
+assert.equal(data.byId['schulz-simon'].land.find(([id]) => id.startsWith('99-59-32-'))[1], 'maybe');
 assert.deepEqual(search('zzz'), []);
 const addresses = book.points.map(([x, y, number, street, farm], id) => ({id, farm, at: [x / 1e5, y / 1e5], label: `${number} ${book.streets[street]}`})).map(a => ({...a, text: ' ' + plain(a.label)}));
 const corners = county.corners.map(([x, y, a, b]) => ({at: [x / 1e5, y / 1e5], streets: [county.roads[a].name, county.roads[b].name]}));

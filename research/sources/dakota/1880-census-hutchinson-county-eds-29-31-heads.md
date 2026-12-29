@@ -12,6 +12,9 @@ transcription: "AI-assisted reading of names, ages and birthplaces from the Inte
 notation: "Surname first, as on the page. A second surname in square brackets is the spelling on a land patent that probably belongs to the same person. A question mark in brackets means a doubtful reading. The leaf is the number in the scan's address, as in /page/n669/. Township and range come from each page heading, which sometimes changed a few dwellings late."
 related:
   - "1880-census-armstrong-county-ed-93.md: the northern half of the present county, in full."
+  - "1880-census-hutchinson-county-ed-29-schulz.md: Family and occupations of Daniel Schulz in dwelling 11."
+  - "1880-census-hutchinson-county-ed-30-gross-schultz.md: Both families in dwellings 77 and 118."
+  - "1880-census-hutchinson-county-ed-31-gross-tiede.md: Occupations and parents’ birthplaces in dwellings 127 and 128."
   - "mosel-1878-04-13-passenger-manifest.md: the passenger list the last section can be compared with."
 ---
 

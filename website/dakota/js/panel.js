@@ -68,7 +68,7 @@ function census(h, data) {
     const farms = h.land.length ? `<section><h3>Land in their name</h3>${grants(h.land.map(([id, grade]) => [id, doubt(id, grade, data)]), data)}${h.landNote ? `<p>${prose(h.landNote)}</p>` : ''}${sources(h.landRefs, data)}</section>` : '';
     if (h.uncounted) return farms;
     const others = h.others ? ` The dwelling also held ${safe(h.others.map(o => o.replace(/^(.*) (\d+)$/, '$1, $2')).join('; '))}.` : '';
-    const full = h.census[0][0] === 'census' || h.after;
+    const full = h.census[0][0] === 'census' || h.after || h.people.length > 1;
     const lived = h.colony ? `This family lived in the ${h.colony}, one of three Hutterite colonies in the county. The census lists the whole colony as one dwelling. The map puts it on the adjoining land its members had bought.`
         : h.home.town ? `The census puts them in the village of ${h.home.town}. It doesn’t say which house.`
         : h.home.grant ? `The census names only the township. The map puts them on ${h.home.grant && data.grants[h.home.grant].kind === 'homestead' ? 'their homestead' : 'land they bought'}, which became theirs in ${data.grants[h.home.grant].date.slice(0, 4)}.${isLate(data.grants[h.home.grant]) && !h.isaak ? ' They may have moved there after June 1880.' : ''}${h.home.miles ? ` It lies ${distance(h.home.miles).replace('next to it', 'next')} from Gottlieb Isaak’s farm.`.replace('lies next from', 'lies next to') : ''}`

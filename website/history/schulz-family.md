@@ -59,7 +59,7 @@ In June 1880 the enumerator in what became Milltown Township went from August Is
 
 ![A map of the adjoining Schulz, Isaak, Radke and Leischner holdings in Milltown, with the other families’ townships to the south.](../img/schulz-settlement.svg)
 
-*Selected holdings in Milltown Township, with the families’ census locations shown under later township names. Simplified from the 1989 Hutchinson County Centennial Atlas and federal land patents. [Enlarge the map](../img/schulz-settlement.svg).*
+*Selected holdings in Milltown Township, with the families’ census locations shown under later township names. Simplified from the 1989 Hutchinson County Centennial Atlas and federal land patents. [Enlarge the map](../img/schulz-settlement.svg) or [explore the county from Wilhelm’s farm](/dakota/#schulz-wilhelm).*
 
 The Schulz and Isaak farms met at the line between sections 32 and 33. David’s west boundary touched two strips of land, Wilhelm’s and a second granted to Schulz heirs. The county atlas names Johann on the second strip. To the north August Radke’s land bordered both David’s and Gottlieb’s. Farther north, Simon Schulz and Martin Leischner held adjoining strips in section 21. A second strip in Simon’s name, south of Wilhelm’s, could have belonged to either uncle or nephew.[^atlas][^land]
 

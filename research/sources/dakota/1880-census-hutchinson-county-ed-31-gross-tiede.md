@@ -9,6 +9,7 @@ place: "Hutchinson County, Dakota Territory, T98N R58W"
 period: "June 1880"
 transcription: "Selected columns of families 129–131 read and rechecked on enlarged images. Headings shortened, dashes for repeated surnames and brackets for doubtful readings."
 related:
+  - "1880-census-hutchinson-county-eds-29-31-heads.md: County index with the same households but without the occupations or the birthplaces of the parents."
   - "mosel-1878-04-13-passenger-manifest.md: Compare passengers 199–208."
   - "schulz-gross-tiede-1900-census.md: Carl, Carolina and Martin Tiede twenty years later."
 ---

@@ -35,7 +35,7 @@
     {"id": "mosel-1876-04", "ship": "Mosel", "arrived": "1876-04-30", "label": "Mosel, 30 April 1876", "source": "mosel-1876"},
     {"id": "mosel-1878-04", "ship": "Mosel", "arrived": "1878-04-13", "label": "Mosel, 13 April 1878", "source": "mosel-april"},
     {"id": "mosel-1878-11", "ship": "Mosel", "arrived": "1878-11-09", "label": "Mosel, 9 November 1878", "source": "mosel-november"},
-    {"id": "vaderland-1877-05", "ship": "Vaderland", "arrived": "1877-05", "label": "Vaderland, May 1877", "source": "vaderland"}
+    {"id": "vaderland-1877-05", "ship": "Vaderland", "arrived": "1877-05-16", "label": "Vaderland, 16 May 1877", "source": "vaderland"}
   ],
   "sources": {
     "census": {
@@ -129,6 +129,21 @@
       ]
     },
     "sd-births": {"title": "Hutchinson County birth records", "url": "https://genealogytrails.com/sdak/hutchinson/births.html", "links": []},
+    "kulm-houses": {
+      "title": "Dale Wahl’s index of Kulm family books",
+      "url": "https://www.odessa3.org/collections/bess/bessind/link/bipart2.txt",
+      "links": [["Research notes", "https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/topics/schulz-family.md#house-31"]]
+    },
+    "schulz-1900": {
+      "title": "1900 census, Hutchinson County",
+      "url": "https://archive.org/download/12thcensusofpopu1550unit/12thcensusofpopu1550unit.pdf#page=612",
+      "links": [["Extracts", "https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/schulz-gross-tiede-1900-census.md"]]
+    },
+    "schulz-sofiental": {
+      "title": "Sofiental births, 1870s",
+      "url": "https://www.blackseagr.org/pdfs/st-petes/sofiental-births-187x.pdf#page=4",
+      "links": [["Parish records", "https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/bessarabia/sofiental-births-deaths-1862-1885.md"]]
+    },
     "louise": {
       "title": "Research notes on Louise Schulz Isaak’s family",
       "url": "https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/people/louise-schulz-isaak-1838.md#brothers-and-sisters",
@@ -792,7 +807,7 @@
       },
       "home": {"kind": "land", "patent": "9499577179069922023"},
       "land": ["9499577179069922023", "8522543980437807516"],
-      "note": "Very probably Gottlieb’s younger brother.",
+      "note": "Gottlieb’s younger brother. Their families appear one after the other in the census.",
       "landRefs": [["homesteads", ""]],
       "maybeLand": ["4364076966721272468"],
       "landNote": "Wilhelm Isaak was probably August’s son, 15 in 1880."
@@ -816,7 +831,7 @@
       ],
       "census": [["census", "p. 3, lines 31–41", "https://archive.org/details/10thcensus0112unit/page/n738/mode/1up"]],
       "occupation": "Farmer",
-      "also": ["David Isaak", "Jakob Isaak", "Emilie Isaak"],
+      "also": ["David Isaak", "Jakob Isaak", "Emilie Isaak", "Louise Schulz"],
       "isaak": true,
       "stays": [
         {
@@ -838,8 +853,13 @@
       ],
       "voyage": {
         "id": "mosel-1878-04",
-        "text": "Gottlieb, 43, and Louise, 40, with nine children.",
-        "refs": [["mosel-april", "nos. 235–245", "https://archive.org/details/passengerlistsof0412unit/page/n199/mode/1up"], ["crossing", ""]]
+        "text": "Gottlieb and Louise sailed with nine children. Louise’s parents and her brother Wilhelm were on board. Her brother Simon had crossed the year before.",
+        "refs": [
+          ["mosel-april", "nos. 209–220 and 235–238", "https://archive.org/details/passengerlistsof0412unit/page/n199/mode/1up"],
+          ["mosel-april", "nos. 239–245", "https://archive.org/details/passengerlistsof0412unit/page/n200/mode/1up"],
+          ["vaderland", "Simon Schultz, no. 159", "https://archive.org/details/passengerlistsof0408unit/page/n643/mode/1up"],
+          ["crossing", ""]
+        ]
       },
       "home": {"kind": "land", "patent": "1657931066370212501"},
       "land": ["1657931066370212501", "4989614267130798539", "16096458033998715289"],
@@ -870,11 +890,13 @@
         ["census", "p. 4, lines 1–5", "https://archive.org/details/10thcensus0112unit/page/n739/mode/1up"]
       ],
       "occupation": "Farmer",
-      "also": ["Schultz"],
+      "also": ["Schultz", "Johann Schulz", "Christina Winter", "Susanne Henke", "Simon Schulz"],
       "near": {
         "grade": "probable",
-        "why": "Wilhelm was born at Kulm in 1834 to Johann Schulz and Christina Winter, very probably the parents of Louise Isaak. The two families were at Kulm together until about 1860. His parents, Johann and Christine, lived with him in Dakota.",
+        "why": "Wilhelm was Louise Isaak’s brother. Their family had house 31 at Kulm. In Dakota their parents, Johann Schulz and Christina Winter, lived with Wilhelm. His farm bordered his nephew David Isaak’s.",
         "refs": [
+          ["kulm-houses", "house 31, pp. 197 and 201"],
+          ["atlas", "sections 32 and 33"],
           ["kulm-parish", "Wilhelm Schulz, 21 April 1834, film 1766535/2, p. 247"],
           ["kulm-parish", "Louise Schulz, 25 February 1838, film 1766535/2, p. 261"],
           ["louise", ""]
@@ -894,8 +916,11 @@
       ],
       "voyage": {
         "id": "mosel-1878-04",
-        "text": "Wilhelm, 44, Susanne, eight children and his parents Johann, 78, and Christine, 73. The Isaaks are fifteen lines below.",
-        "refs": [["mosel-april", "nos. 209–220", "https://archive.org/details/passengerlistsof0412unit/page/n199/mode/1up"]]
+        "text": "Wilhelm and Susanne crossed with eight children and his parents Johann, 78, and Christine, 73. Their son Simon was thirteen on the list. His uncle Simon had sailed in 1877.",
+        "refs": [
+          ["mosel-april", "nos. 209–220", "https://archive.org/details/passengerlistsof0412unit/page/n199/mode/1up"],
+          ["vaderland", "no. 159", "https://archive.org/details/passengerlistsof0408unit/page/n643/mode/1up"]
+        ]
       },
       "home": {"kind": "land", "patent": "3697218151823612354", "miles": 0.25},
       "land": ["3697218151823612354"],
@@ -1052,7 +1077,7 @@
       ],
       "census": [["census", "p. 4, lines 28–31", "https://archive.org/details/10thcensus0112unit/page/n739/mode/1up"]],
       "occupation": "Farmer",
-      "also": ["Ratke"],
+      "also": ["Ratke", "Friederike Schulz"],
       "near": {
         "grade": "probable",
         "why": "August’s wife was Friederike Schulz, very probably Louise Isaak’s sister. The two couples married in 1854 and lived at Kulm until the Isaaks left about 1860. By 1875 the Radkes were at Neu-Posttal, about 8 miles from the Isaaks.",
@@ -1161,7 +1186,7 @@
       ],
       "census": [["census", "p. 4, lines 45–49", "https://archive.org/details/10thcensus0112unit/page/n739/mode/1up"]],
       "occupation": "Farmer",
-      "also": ["Leuschner"],
+      "also": ["Leuschner", "Maria Schulz"],
       "near": {
         "grade": "documented",
         "why": "Martin was Johann’s younger brother, from farm 92 at Kulm, next to the Isaaks at 93. Karl Isaak and Anna Elisabeth Isaak were sponsors for other children of the family. His wife was Maria Schulz, very probably Louise Isaak’s sister.",
@@ -1212,11 +1237,11 @@
       ],
       "census": [["census", "p. 21, lines 1–9", "https://archive.org/details/10thcensus0112unit/page/n756/mode/1up"]],
       "occupation": "Farmer",
-      "also": ["Schultz"],
+      "also": ["Schultz", "Karolina Gross", "Carolina Grosz"],
       "near": {
         "grade": "probable",
-        "why": "Simon’s family lived at Sofiental, the Isaaks’ village of 42 houses. His child August, *Augusta* in the census, and Antonia Isaak are nos. 1 and 8 on the same page of the 1876 birth register. He was very probably Louise Isaak’s youngest brother.",
-        "refs": [["births-1870s", "film 1884070/1, p. 847, nos. 1 and 8"], ["sofiental-houses", "no. 1118"], ["louise", ""]]
+        "why": "Simon was Louise Isaak’s youngest brother. The two families lived at Sofiental, a village of 42 houses. Their daughters Augusta Schulz and Antonia Isaak appear on the same page of the 1876 birth register.",
+        "refs": [["kulm-houses", "house 31, p. 197"], ["schulz-sofiental", "Augusta, p. 847, no. 1"], ["births-1870s", "film 1884070/1, p. 847, nos. 1 and 8"], ["sofiental-houses", "no. 1118"], ["louise", ""]]
       },
       "stays": [
         {
@@ -1235,11 +1260,18 @@
       ],
       "voyage": {
         "id": "vaderland-1877-05",
-        "text": "Simon, Karoline and five children crossed on the *Vaderland* in May 1877, eleven months before the Isaaks.",
-        "refs": [["vaderland", "nos. 159–165", "https://archive.org/details/passengerlistsof0408unit/page/n643/mode/1up"]]
+        "text": "Simon, Karolina and five children reached New York eleven months before Louise and Gottlieb. The youngest is listed as a boy named August on the ship and a daughter named Augusta in Dakota.",
+        "refs": [
+          ["vaderland", "nos. 159–164", "https://archive.org/details/passengerlistsof0408unit/page/n643/mode/1up"],
+          ["vaderland", "no. 165", "https://archive.org/details/passengerlistsof0408unit/page/n644/mode/1up"],
+          ["vaderland", "arrival date", "https://archive.org/details/passengerlistsof0408unit/page/n650/mode/1up"]
+        ]
       },
       "home": {"kind": "land", "patent": "6335329796644960705", "miles": 0.99},
-      "land": ["6335329796644960705", "17053415640223398558"]
+      "land": ["6335329796644960705"],
+      "maybeLand": ["17053415640223398558"],
+      "landNote": "Simon’s homestead in section 21 adjoined Martin Leischner’s. Either Simon or his nephew of the same name could have bought the strip in section 32.",
+      "landRefs": [["homesteads", "Relatives nearby"]]
     },
     {
       "id": "hays",
@@ -1561,7 +1593,7 @@
       "name": "Martin Gross",
       "people": "Martin, 34, Wilhelmine, 30, and three sons",
       "voyage": {"id": "mosel-1878-04", "refs": [["mosel-april", "nos. 199–203", "https://archive.org/details/passengerlistsof0412unit/page/n199/mode/1up"]]},
-      "also": ["Grosz"],
+      "also": ["Grosz", "Wilhelmine Tiede"],
       "near": {
         "grade": "village",
         "why": "Martin came from Kulm, where the Isaaks lived until about 1860, and helped found Neu-Posttal in 1864. No record puts the two families together. His wife Wilhelmine was probably a daughter of Karl and Karoline Tiede, the next family on the passenger list, and so a niece of Louise Isaak.",
@@ -1592,6 +1624,7 @@
     {
       "id": "tiede",
       "name": "Karl Tiede",
+      "also": ["Karoline Schulz"],
       "people": "Karl, 57, Karoline, 53, Johann, Martin and Alwine",
       "voyage": {"id": "mosel-1878-04", "refs": [["mosel-april", "nos. 204–208", "https://archive.org/details/passengerlistsof0412unit/page/n199/mode/1up"]]},
       "near": {
@@ -1608,9 +1641,10 @@
         }
       ],
       "after": {
-        "text": "He filed first papers in Hutchinson County on 23 April 1878, ten days after landing. In June 1880 Karl, 60, and Karoline, 56, still had Martin and Alwine at home. Johann, 22, and his wife Sophia shared the dwelling as a second family.",
+        "text": "He filed first papers in Hutchinson County on 23 April 1878, ten days after landing. In June 1880 Karl, 60, and Karoline, 56, still had Martin and Alwine at home. Johann, 22, and his wife Sophia shared the dwelling as a second family. Martin Gross and Wilhelmine Tiede appear immediately before the Tiedes, as on the ship. By 1900 Karl and Karoline were listed next to their son Martin Tiede’s family in German precinct.",
         "refs": [
-          ["ed31", "p. 16, dwelling 128", "https://archive.org/details/10thcensus0112unit/page/n728/mode/1up"],
+          ["ed31", "p. 16, dwellings 127–128", "https://archive.org/details/10thcensus0112unit/page/n728/mode/1up"],
+          ["schulz-1900", "ED 190, sheet 1B, lines 60–66", "https://archive.org/download/12thcensusofpopu1550unit/12thcensusofpopu1550unit.pdf#page=727"],
           ["first-papers", "location 345, pp. 8–9, 23 April 1878"]
         ]
       },

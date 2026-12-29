@@ -8,6 +8,7 @@ aliases:
   - Milltown Township households
   - Hutchinson County in 1880
 related_ids:
+  - schulz-family
   - isaak-homesteads-milltown-township
   - bessarabia-to-dakota-1874
   - gottlieb-isaak-1834
@@ -24,7 +25,7 @@ places:
 
 # The Bessarabian settlement around Milltown, 1880
 
-Last researched 2026-12-28.
+Last researched 2026-12-29.
 
 In June 1880, **17 of the 51 households in T99N R59W came from families traced to named Bessarabian villages**. They held 109 of the township’s 290 people.[^census] Two were the Isaak brothers’ households, and a third was probably another Isaak from Mannsburg. Of the other 14, two are documented neighbors of the brothers in Bessarabia and six are probable ones. Six had crossed with Gottlieb Isaak on the *Mosel* that reached New York on 13 April 1878.[^mosel] Five did both. Two more households had a Russian-born head whose village isn’t established.
 
@@ -78,7 +79,9 @@ The Drefs index adds notes such as “pb 93” to births from 1860 on, and sever
 
 **Leischner.** Farm 92 lay next to 93 in the list. Anna Louise Isaak was a sponsor for Johann in February 1835. A Johann Leischner, probably his father, was one for Gottlieb Isaak in October 1834 and August in 1839. Karl Isaak sponsored Daniel Leischner in 1843, and Gottlieb Hass and Anna Elisabeth Isaak both sponsored Louise Leischner in 1838.[^sponsors] Martin was their brother.[^martin] Anna Louise and Anna Elisabeth were probably one woman, Karl’s wife. The [Karl Isaak dossier](../people/karl-isaak-1796.md#the-sponsors-on-either-side) follows these families through the register. Johann’s wife has three names: Wilhelmine on the ship, *Enestina* in the census and Justine in the parish entries.
 
-**Schulz and Radke.** Wilhelm and Simon Schulz were children of Johann Schulz and Christina Winter, and so, very probably, were Louise Isaak, Friederike Radke and Maria Leischner. The [Louise dossier](../people/louise-schulz-isaak-1838.md#brothers-and-sisters) sets out that case, which is why these households stay probable. Simon also lived at Sofiental, a village of 42 houses in 1875. His child August and Gottlieb’s Antonia are nos. 1 and 8 on one page of the 1876 register.[^augusta] The ship’s list also has a boy, but the census has *Augusta*.
+**Schulz and Radke.** Wilhelm and Simon Schulz were Louise Isaak’s brothers. The [family book index](schulz-family.md#house-31) puts both men and Johann at Kulm house 31. The parents named in the birth indexes are Johann Schulz and Christina Winter. Friederike Radke and Maria Leischner were probably their daughters too. See [Louise’s siblings](../people/louise-schulz-isaak-1838.md#brothers-and-sisters). The map still counts the Schulz households as probable neighbors. Kinship alone does not locate the farms. Simon lived at Sofiental, a village of 42 houses in 1875. His daughter Augusta and Gottlieb’s Antonia are nos. 1 and 8 on the same page of the 1876 register. Drefs and the passenger list read August. The [Sofiental index](../../sources/bessarabia/sofiental-births-deaths-1862-1885.md#births) and the 1880 census have Augusta.[^house31][^augusta][^vaderland][^census]
+
+**Two Simons.** The 1887 homestead in §21 fits the adult head of dwelling 147 better than Wilhelm’s son, sixteen in 1880. Both could have made the 1889 cash purchase in §32. Neither the patent nor the 1900 census distinguishes the buyer. Keep the latter parcel tentative. See [the homesteads](isaak-homesteads-milltown-township.md#relatives-nearby) and [both households](schulz-family.md#two-simons).[^two-simons]
 
 **Hass.** A David Hass was born at Kulm on 23 April 1858 to Gottlieb Hass and Louise Pelz.[^david-hass] He would have been 19 on the ship and 22 in the census, as both say, but no Dakota record found so far names David’s parents. He was a small child when Gottlieb Isaak left, between April 1860 and May 1862. The match concerns the families: farm 89 against 93, and the shared baptism of 1838. A Gottlieb Hass who died at Kulm in 1865, aged 60, was too young to be the farmholder of 1816 and was probably David’s father. The farmholder would then be his grandfather. Another David Hass, born on 13 February 1861 to Gottlieb and Louise Bobermin, was only 17 in April 1878. The passenger was 19.
 
@@ -154,7 +157,7 @@ The map covers all 24 townships of today’s county, T97–100N, R56–61W. In J
 
 The unit isn’t the same everywhere. ED 93 was counted by family. For ED 29–31 only dwellings were counted, and some held several families. One in ED 30, dwelling 162, had eleven.
 
-**Heads of households.** ED 93 was already transcribed. For ED 29–31 the heads and the other grown men noted with them were read from the page images.[^south] Women and children there are unread, apart from the party above and the [Gross and Schultz pages](../../sources/dakota/1880-census-hutchinson-county-ed-30-gross-schultz.md).
+**Heads of households.** ED 93 was already transcribed. For ED 29–31 the heads and the other grown men noted with them were read from the page images.[^south] Full households include the party above, the [Gross and Schultz pages](../../sources/dakota/1880-census-hutchinson-county-ed-30-gross-schultz.md) and [Daniel Schulz’s family](../../sources/dakota/1880-census-hutchinson-county-ed-29-schulz.md). The map gives the 1874 immigration year for Daniel’s family from five 1900 entries, and identifies August Schultz’s family on Johann Isaak’s ship in 1876. Neither is a confirmed sibling of Louise.[^earlier]
 
 **Three Hutterite colonies.** Fifty-five of the families in ED 93 lived in two colonies that the enumerator entered as single dwellings. Dwelling 52 in T100N R59W is the “Elm Springs Russian Colony,” with Jacob “Whiff” (Wipf) as president, 22 families and 112 people. Dwelling 255 in T99N R57W is the “Wolf Creek Russian Mennonite Colony” under Darius Walter, with 33 families and 136 people.[^colonies] Their members bought land in their own names, and it lies together: sections 11–14 of T100N R59W for Elm Springs, and sections 29–32 of T99N R57W with sections 5 and 6 of T98N R57W and section 1 of T98N R58W for Wolf Creek. Most of those grants date from 1877 to 1882.
 
@@ -190,7 +193,7 @@ Of the 410 homesteads granted from June 1880 to June 1885, 358 match somebody co
 
 **Johann Isaak (1842–1926)** is one of those 52. No head or grown man in the four districts fits him. His homestead in T97N R58W §18 was granted on 1 June 1882, which implies a claim by 1877. He is on the map with that explanation. See [his dossier](../people/johann-isaak-1842.md).
 
-**Leads.** Two Gross families from the November 1878 *Mosel* fit ED 93, dwellings 190 and 193. Karl, Martin and Johann Tiede received homesteads in T98N R60W §6 in 1888–89, though the family was counted in R58. The other sailings of the 1870s haven’t been compared with the county.
+**Leads.** Two Gross families from the November 1878 *Mosel* fit ED 93, dwellings 190 and 193. Karl, Martin and Johann Tiede received homesteads in T98N R60W §6 in 1888–89, though the family was counted in R58. The [1900 census](schulz-family.md#where-they-settled) places Karl and Martin together in R60 then. Keep the two John Tiedes in mind before assigning the later land. Compare ED 31 dwellings 64–65 with 127–128. The other sailings have only been compared selectively.[^tiede-houses]
 
 ## How the map was made
 
@@ -239,7 +242,7 @@ Of the 410 homesteads granted from June 1880 to June 1885, 358 match somebody co
 [^pb]: R. Drefs, [*Bessarabian Village Birth Records, 186x*](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt): David Isaak, 17 April 1860; David Hass, 13 February 1861; Daniel Schulz, 15 January 1862; David Leischner, 26 February 1861; David Koth, 16 October 1861.
 [^sponsors]: [Kulm births](../../sources/bessarabia/kulm-parish-records-1824-1885.md#births), film 1766535, item 2: Gottlieb Isaak, 24 October 1834, p. 249; Johann Leischner, 14 February 1835, p. 250; Louise Leischner, 26 March 1838, p. 262; August Isaak, 20 August 1839, p. 265; Daniel Leischner, 24 June 1843, p. 279.
 [^martin]: Same table, Martin Leischner, 2 November 1840, p. 270.
-[^augusta]: R. Drefs, [*Bessarabian Village Birth Records, 187x*](https://www.odessa3.org/collections/stpete/bess/link/bes187xb.txt), film 1884070, item 1, p. 847, nos. 1 and 8. House count from [Egunov’s village list](../../sources/bessarabia/sofiental-1870-1875-settlement-list-en.md), no. 1118.
+[^augusta]: R. Drefs, [*Bessarabian Village Birth Records, 187x*](https://www.odessa3.org/collections/stpete/bess/link/bes187xb.txt), film 1884070, item 1, p. 847, nos. 1 and 8. Compare the [BSGR birth index](https://www.blackseagr.org/pdfs/st-petes/sofiental-births-187x.pdf#page=4), Augusta, no. 1. House count from [Egunov’s village list](../../sources/bessarabia/sofiental-1870-1875-settlement-list-en.md), no. 1118.
 [^david-hass]: R. Drefs, [*Bessarabian Village Birth Records, 185x*](https://www.odessa3.org/collections/stpete/bess/link/bes185xb.txt), film 1884105, item 2, p. 304, no. 32. The death is in [Kulm deaths](../../sources/bessarabia/kulm-parish-records-1824-1885.md#deaths), Gottlieb Hass, 22 March 1865, film 1768271, item 1, p. 188.
 [^mannsburg]: [*History of Mannsburg*](../../sources/bessarabia/history-of-mannsburg-1938.md), 1938, list of 74 tenants by house number, p. 3.
 [^klaus]: R. Drefs, [*Bessarabian Village Birth Records, 186x*](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt), Wilhelmine Klaus, film 1884095, item 3, p. 340, no. 7, and August Isaak’s child, film 1884099, item 3, p. 369, no. 17.
@@ -263,3 +266,8 @@ Of the 410 homesteads granted from June 1880 to June 1885, 358 match somebody co
 [^posttal]: [Village chronicle of Neu-Posttal](../../sources/bessarabia/neu-posttal-village-chronicle.md), founders’ list and head count of 13 August 1875.
 [^atlas]: [Hutchinson County atlas, 1989](../../sources/dakota/hutchinson-county-centennial-atlas-1989.md#milltown), Milltown Township, sections 26, 34 and 35, labels “Janke Sr.” and “Janke Jr.”
 [^gazetteer]: U.S. Census Bureau, [2024 gazetteer, South Dakota places](https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_gaz_place_46.txt).
+
+[^house31]: Dale Wahl, [family book index](https://www.odessa3.org/collections/bess/bessind/link/bipart2.txt), Kulm, 1768288/1 pp. 197 and 201. [Kulm births](../../sources/bessarabia/kulm-parish-records-1824-1885.md#births), pp. 247 and 261. [Drefs, 1846](https://www.odessa3.org/collections/stpete/bess/link/bes184xb.txt), Simon Schulz, 1882638/1 p. 28 no. 32.
+[^two-simons]: [Federal patents](../../sources/dakota/federal-land-patents-isaak-schulz-1880-1913.md), Yankton 3473 and 4537. [1880 census](../../sources/dakota/1880-census-armstrong-county-ed-93.md), dwellings 23 and 147. [1900 census](../../sources/dakota/schulz-gross-tiede-1900-census.md), ED 193, sheet 2B, lines 65 and 76.
+[^earlier]: [1900 census](../../sources/dakota/schulz-gross-tiede-1900-census.md), ED 184, sheet 8A, lines 30–36, and ED 189, sheet 2A, lines 7–16. [1876 passenger list](../../sources/dakota/mosel-1876-05-01-passenger-manifest.md), nos. 160–165 and 194–201. [Sofiental births](../../sources/bessarabia/sofiental-births-deaths-1862-1885.md), Nathanael and Otto Schulz.
+[^tiede-houses]: [1880 census, ED 31](../../sources/dakota/1880-census-hutchinson-county-ed-31-gross-tiede.md), p. 16, families 129–131. [1900 census](../../sources/dakota/schulz-gross-tiede-1900-census.md), ED 190, sheet 1B, lines 60–66. Joseph W. Tiede, [*The Tiede Family History*](https://www.brpedersen.com/genealogy/documents/Tiede%20Family%20History%20v1.1.pdf#page=7), 1966, pp. 2, 5 and 7.
