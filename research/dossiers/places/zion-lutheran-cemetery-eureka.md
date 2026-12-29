@@ -102,7 +102,7 @@ A 3D scene should use the real terrain. A steep hill with the town below it woul
 
 ## Who is buried here
 
-Find a Grave lists 1,260 memorials, 97% with photographs.[^fag] The site bars automated tools, so its pages weren't opened. The memorials cited below come from search engine results.
+Find a Grave lists 1,279 memorials, 97% with photographs, on a front page saved on 29 December 2026.[^fag] The site bars automated tools, and the memorials cited below come from search engine results.
 
 ### The Isaaks and their relatives
 
@@ -267,7 +267,7 @@ The early model had put a 264-by-165-foot rectangle immediately south of the mid
 | Obituaries of Hanna, Gottlieb and Louise[^hanna][^gottlieb][^louise] | Burial statements | Only Hanna's names the cemetery |
 | GNIS, BLM survey, 3DEP, TIGER, NAIP and USGS maps[^gnis][^blm][^dem][^tiger][^naip][^topo] | Position, terrain, road and layout | Public domain. Present-day evidence only |
 | SDGenWeb photographs[^photos] | Entrance, trees and stones around 2004 | Undated, photographer not named, rights unknown |
-| Find a Grave, through search results[^fag] | Memorials for David, Walter and Harr, total count | Pages not opened. Contributor-supplied |
+| Find a Grave[^fag] | Total count from the saved front page. Memorials for David, Walter and Harr through search results | Memorials not opened. Contributor-supplied |
 | 1987 centennial book[^b1987] | Later burials | Transcription. Free online |
 | 1911 plat map index[^plat1911] | Harr in section 3, Fred Netzer in section 2 | Index only. The map itself wasn't seen |
 
@@ -344,7 +344,7 @@ The early model had put a 264-by-165-foot rectangle immediately south of the mid
 
 [^photos]: McPherson County SDGenWeb, [Zion Lutheran Cemetery](https://sdgenweb.atwebpages.com/mcpherson/Cemetery_Photos/zion_lutheran_cemetery.html), four photographs, and the [county cemetery list](https://sdgenweb.atwebpages.com/mcpherson/mcpherson_co_cemeteries.html), last updated 1 July 2004.
 
-[^fag]: Find a Grave, [Zion Lutheran Cemetery](https://www.findagrave.com/cemetery/97840/zion-lutheran-cemetery) and memorials [75650440](https://www.findagrave.com/memorial/75650440/david-isaak), [129184266](https://www.findagrave.com/memorial/129184266/walter-isaak) and [97863316](https://www.findagrave.com/memorial/97863316/johann-jacob-harr). Read only as search engine results, 26 December 2026.
+[^fag]: Find a Grave, [Zion Lutheran Cemetery](https://www.findagrave.com/cemetery/97840/zion-lutheran-cemetery) and memorials [75650440](https://www.findagrave.com/memorial/75650440/david-isaak), [129184266](https://www.findagrave.com/memorial/129184266/walter-isaak) and [97863316](https://www.findagrave.com/memorial/97863316/johann-jacob-harr). The cemetery's front page was read in a copy saved on 29 December 2026, the memorials only as search engine results on 26 December.
 
 [^gottlieb]: [Obituary of Gottlieb Isaak](../../sources/dakota/gottlieb-isaak-1834-1921-obituary.md), *Tripp Ledger*, 27 January 1921, last paragraph.
 

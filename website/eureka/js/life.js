@@ -208,19 +208,21 @@ export class Life extends THREE.Group {
   /** Trees, poles and lamps placed from photographs. town.json gives the source of each. */
   pictured(m, cuts, town) {
     const { year } = this.survey, trees = [];
-    for (const { kind, at: [x, z], height, bare, guard } of town.pictured) {
-      const size = height[year], y = this.h(x, z);
+    for (const { kind, at: [x, z], height, bare, guard, arm } of town.pictured) {
+      const size = height[year], fence = guard?.[year], y = this.h(x, z);
       if (!size) continue;
       if (kind === 'tree') {
         tree(m, seeded('pictured-' + x + z), x, y, z, size, bare ? 1904 : year);
         trees.push([x, z]);
-        if (guard) for (const [dx, dz] of [[1, 0], [0, 1], [-1, 0], [0, -1]]) for (let h = .5; h < guard; h += .62) {
+        if (fence) for (const [dx, dz] of [[1, 0], [0, 1], [-1, 0], [0, -1]]) for (let h = .5; h < fence; h += .62) {
           m.beam([x + (dx - dz) * .8, y + h, z + (dz + dx) * .8], [x + (dx + dz) * .8, y + h, z + (dz - dx) * .8], .1, L.paint, rgb(0xe9e5da), .3);
         }
         cuts.take(standing(x, z, Math.max(.3, size * .019), size, size * .5));
       } else if (kind === 'pole') {
-        m.cylinder(x, z, y - 1, y + size, .55, .4, 9, L.weathered, [.9, .82, .7]);
-        cuts.take(post(x, z, .55, size, .2));
+        const thick = size * .55 / 32, wood = [.9, .82, .7];
+        m.cylinder(x, z, y - 1, y + size, thick, size * .0125, 9, L.weathered, wood);
+        if (arm) m.beam([x - arm / 2, y + size - .8, z - thick], [x + arm / 2, y + size - .8, z - thick], .3, L.weathered, wood, .38);
+        cuts.take(post(x, z, thick, size, .2, arm && { boxes: [[0, size / 2, 0, 2 * thick, size, 2 * thick], [0, size - .8, 0, arm, .5, .8]] }));
       } else {
         const iron = rgb(0x262624), glass = rgb(0x8d938c);
         m.cylinder(x, z, y - 1, y + size - 3, .16, .1, 8, L.paint, iron);

@@ -66,7 +66,7 @@ An older Wilhelmine Selcho, wife of [Christian Roloff](georg-roloff-1797.md#chri
 | Caroline | 23 July 1846 | Married Gottlieb Mueller 1 October 1864. At least seven children at Kulm. Died at Gnadenfeld in 1896, according to Flegel |
 | Johann | 27 October 1848 | Died 24 November 1848 |
 | Daniel | 9 December 1849 | Married Louise Hinz. Died at Kulm 1 May 1879, aged 29 |
-| [Johann](#johann-1852-and-the-older-brother-in-dakota) | 27 June 1852 (Flegel) | Farmed near Parkston, South Dakota. Died 13 January 1907 |
+| [Johann](#johann-1852-and-the-older-brother-in-dakota) | 27 June 1852 | Farmed near Parkston, South Dakota. Died 13 January 1907 |
 | Christina | 25 December 1854 | Married Gottfried Steltzer 3 February 1878. Children at Kulm in 1878 and Gnadenfeld in 1884 |
 | Christian | 21 January 1858 | Died 30 May 1862 |
 | [Gottlieb](#gottlieb-18601947) | 22 June 1860 (register) | Emigrated 1886. Died 8 September 1947 |
@@ -86,7 +86,7 @@ The memoir calls Gottlieb "their sixth of seven children." Leaving out the Johan
 | Marriage, Tarutino, 15 December 1867, no. 53[^m2] | Christian Isaak and Caroline **Weidner** |
 | Birth, Kulm, 19 September 1868, no. 48[^births] | Gottfried, son of Christian Isaak and Karoline **Kuehn** (*Kehn*) |
 
-These come from two volumes of the St. Petersburg copies. I read them as **one marriage reported twice**. *Weidner* is a likely misreading of *Weikum*, and Weikum was the bride's name as a widow. A Caroline Kuehn had married Michael Weikum in 1851, and he died at Leipzig in October 1864. Gottfried was born nine months after the wedding. [Karoline's dossier](karoline-kuehn-weikum-isaak-1823.md) sets out the identification, which I consider **well supported**. Nine months passed between Wilhelmine's death and the wedding.
+The first two are **one marriage copied twice**. The second volume of the St. Petersburg copies repeats the marriages of December 1867 with every number one higher. Sixteen couples in a row, nos. 46 to 61, come back as nos. 47 to 62, and Christian's no. 52 is no. 53 there.[^m2] So *Weidner* is a misreading of *Weikum*, the bride's name as a widow. The volumes also differ on the day, 8 or 15 December, as they do by a few days for two other couples. A Caroline Kuehn had married Michael Weikum in 1851, and he died at Leipzig in October 1864. Gottfried was born nine months after the wedding. [Karoline's dossier](karoline-kuehn-weikum-isaak-1823.md) sets out the identification, which I consider **well supported**. A daughter of Michael Weikum's lived and died at Kulm too. Nine months passed between Wilhelmine's death and the wedding.
 
 The Kulm history of 1957 says that Christian "was a widower and never attempted to remarry." It is describing his years in Dakota, where his neighbors knew him as an old man living with his son. It isn't evidence against the marriage of 1867.[^kulm57]
 
@@ -105,7 +105,7 @@ The Kulm history of 1957 says that Christian "was a widower and never attempted 
 **Who was the Wilhelmina of 1886?** Wilhelmine Selcho had been dead nineteen years. The possibilities are:
 
 1. **Karoline Kuehn**, given the wrong name by an editor who supplied Gottlieb's birth mother from a family tree. She had raised him from the age of seven, and "my parents" would be natural.
-2. **A third wife** named Wilhelmina, married between about 1873 and 1886. An online memorial dates Karoline's death to 1873, without a source.[^grave] No third marriage was found, but the indexes for those years are patchy.
+2. **A third wife** named Wilhelmina, married between about 1873 and 1886. Gottfried’s online memorial gives Karoline the years 1823–1873, without a source.[^grave] No third marriage was found, but the indexes for those years are patchy.
 3. **No wife at all**, if the passage was filled out later. The memoir does say that his *parents* lived in Johann's summer kitchen, meant to live with him in the sod house, and died in the new house. That is a lot of detail to be wrong.
 
 I lean toward the first or second. Christian was **widowed** by June 1900, which agrees with a wife's death in 1898.[^census] The memoir's sentence reads "My parents passed away in the new house, father in 1897, mother in 1898." It is wrong about the father by fifteen years. The printed book of 1999 may differ from our text, and Gottlieb's own words may have reached the editors through an interviewer. I have not seen the original interview.
@@ -137,7 +137,7 @@ The sketch says that he belonged to the **Seventh-day Adventist church** twelve 
 | Kulm history, 1957, sketch of Christian[^kulm57] | 1913 |
 | Memoir, narrative[^memoir] | 1897 |
 
-The list of 1967 mixes exact days with "week of" entries, as one would expect from someone reading a weekly newspaper. The supplement says that its weddings were compiled that way from *The Kulm Messenger*. It is the best source available, though still a compilation. Flegel may have used it. **21 September 1912, at 91, is well supported.** No grave or death certificate has been seen.
+The list of 1967 mixes exact days with "week of" entries, as one would expect from someone reading a weekly newspaper. The supplement says that its weddings were compiled that way from *The Kulm Messenger*. It is the best source available, though still a compilation. Flegel may have used it. **21 September 1912, at 91, is well supported.** No grave or death certificate has been seen. Gottfried and Caroline are buried in the Seventh-Day Adventist Cemetery in Dickey County.[^grave] Christian belonged to the Adventist church in that direction from Kulm, so his grave could be there too.
 
 ## Johann (1852) and the older brother in Dakota
 
@@ -199,12 +199,12 @@ His daughter Emma’s husband, Reinhold Roloff, was [probably a distant cousin](
 [^origin]: [*Kulm Community Homeland Book*](../../sources/bessarabia/kulm-community-homeland-book.md), “From Poland,” and the [comparison of the origin lists](../events/founding-of-kulm-1815.md).
 [^marriage]: Drefs and collaborators, [marriages 1840–49](https://www.odessa3.org/collections/stpete/bess/link/bess184m.txt), Isaak–Selcho, 1882636/2 p. 52 no. 28.
 [^death67]: Drefs, [deaths 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xd.txt), 1884091 p. 417 nos. 13 and 14. · [Kulm deaths](../../sources/bessarabia/kulm-parish-records-1824-1885.md#deaths)
-[^births]: [Kulm births](../../sources/bessarabia/kulm-parish-records-1824-1885.md#births), Isaak, and Drefs, births [1840–49](https://www.odessa3.org/collections/stpete/bess/link/bes184xb.txt), [1850–59](https://www.odessa3.org/collections/stpete/bess/link/bes185xb.txt) and [1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt), Isaak with mother Selcho or Kehn. The birth of the second Johann isn't indexed.
+[^births]: [Kulm births](../../sources/bessarabia/kulm-parish-records-1824-1885.md#births), Isaak, and Drefs, births [1840–49](https://www.odessa3.org/collections/stpete/bess/link/bes184xb.txt), [1850–59](https://www.odessa3.org/collections/stpete/bess/link/bes185xb.txt) and [1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt), Isaak with mother Selcho or Kehn. Drefs lacks the second Johann. The BSGR list has him, 828-14/71, image 19, no. 32, p. 257, on Flegel’s date.
 [^daniel]: [Kulm deaths](../../sources/bessarabia/kulm-parish-records-1824-1885.md#deaths), Isaak, Daniel, 1 May 1879, 828-14/231 no. 15. Drefs, [deaths 1870–79](https://www.odessa3.org/collections/stpete/bess/link/bes187xd.txt), his children, 1875–76. [Births 1870–79](https://www.odessa3.org/collections/stpete/bess/link/bes187xb.txt), mother Hinz, Louise.
 [^david]: [Kulm, 1957](https://www.odessa3.org/collections/towns/link/kulm57.txt), sketch of Mrs. Christina Kreis Isaak, death of David in May 1953 at 79.
-[^m1]: Drefs, [marriages 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bess186m.txt), Isaak–Weikum, 1884091/3 p. 399 no. 52.
-[^m2]: Same file, Isaak–Weidner, 1884092/1 p. 352 no. 53.
-[^grave]: [Gottfried Isaak, memorial 120803996](https://www.findagrave.com/memorial/120803996/gottfried-isaak), read in a search summary on 28 December 2026.
+[^m1]: Drefs, [marriages 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bess186m.txt), Isaak–Weikum, 1884091/3 p. 399 no. 52. The same entry in BSGR’s list, 828-14/154, image 45. [Transcription](../../sources/bessarabia/tarutino-marriages-1850-1869.md).
+[^m2]: Drefs, marriages 1860–69, Isaak–Weidner, 1884092/1 p. 352 no. 53. Compare Mueller–Schmied, nos. 46 and 47, Ensslen–Gaeckle, 53 and 54, and Kuehn–Puepke, 61 and 62. [BSGR’s list](https://www.blackseagr.org/pdfs/st-petes/tarutino-marr-186x.pdf) takes this volume, 828-14/155, only from no. 63, after the repeated marriages.
+[^grave]: [Gottfried Isaak, memorial 120803996](https://www.findagrave.com/memorial/120803996/gottfried-isaak), burial and parents. [Extract](../../sources/dakota/find-a-grave-isaak-mewing-memorials.md#gottfried-isaak).
 [^patent]: [Federal land patents of the Isaak and Schulz families](../../sources/dakota/federal-land-patents-isaak-schulz-1880-1913.md), North and South Dakota tables.
 [^stones]: E. Morrison, [Hutchinson County cemeteries](https://www.odessa3.org/collections/cemeteries/sodak/link/hutchsd.txt), Tripp vicinity, Hoffnungsberg Cemetery, Isaak. Two infants are listed with them, Mary (1885, nine days) and Gottlieb (1892, five months), without parents.
 [^c1900j]: 1900 census, Hutchinson County, S.D., ED 190, [sheet 7B, lines 61–67](https://archive.org/details/12thcensusofpopu1550unit/page/n738/mode/1up). · [Transcription](../../sources/dakota/johann-and-gottfried-isaak-census-1900-1940.md#johann-isaak-dwelling-93)

@@ -329,7 +329,8 @@ export class Guide {
       d.append(plan(b, measured));
       const [old] = b.match_1921 || [];
       if (old && !place) {
-        d.append(p(old[0] !== b.id ? 'It loosely fits an outline on the 1921 map. It could be the same building, altered.'
+        d.append(p(b.same_1921 ? 'The same building is on the 1921 map.'
+          : old[0] !== b.id ? 'It loosely fits an outline on the 1921 map. It could be the same building, altered.'
           : old[1] < .7 ? 'Two outlines on the 1921 map together fit its front, so it may be the same building.'
           : 'It closely fits an outline on the 1921 map, so it may be the same building.'));
         if (!compareYear) d.append(button('See it in 1921', () => this.chooseYear(1921), 'inline'));
@@ -340,8 +341,9 @@ export class Guide {
         const [east, south] = b.moved, across = Math.abs(east) > Math.abs(south);
         d.append(note(`Shown about ${Math.round(Math.hypot(east, south))} feet ${across ? (east > 0 ? 'east' : 'west') : (south > 0 ? 'south' : 'north')} of where this survey draws it, to line up with the other surveys.`));
       }
-      if (b.parts.some(part => part.traced)) d.append(note(this.townData.looks[b.id]?.stands?.align1921 && year === 1921
-        ? 'The 3D model aligns the walls with the house on this lot today. The map and dimensions keep the survey’s own outline.'
+      if (b.parts.some(part => part.traced)) d.append(note(measured
+        ? 'The 3D model corrects the walls from street photographs. The map keeps the outline measured from the air.'
+        : this.townData.looks[b.id]?.stands?.align1921 && year === 1921 ? 'The 3D model aligns the walls with the house on this lot today. The map and dimensions keep the survey’s own outline.'
         : 'Drawn in 3D with the outline of another survey, which is within about 4 feet of this one.'));
       if (b.parts.some(part => part.height_from)) {
         const dates = [...new Set(b.parts.filter(part => part.height_from).map(part => part.height_from[0]))].filter(y => y < 2000);
@@ -367,7 +369,7 @@ export class Guide {
     if (kept?.length) d.append(note('The model takes its ' + (kept.length > 2 ? kept[0] + ', ' + kept[1] : kept[0]) + (kept.length > 1 ? ' and ' + kept.at(-1) : '') + ' from the house of 2026, which may be the same one.'));
     if (b && !measured) d.append(note('Measurements span the main section, including projections. Map numbers were assigned by the surveyor. The outlines alone cannot establish who lived here or when a building went up.'));
     if (measured) this.sourcesFor([...this.records(b || water), ...(place?.sources || [])]);
-    else this.sourcesFor([...(place?.sources || []), ...(jubilee ? ['jubilee'] : []), ...(fromPhoto ? ['photo-notes'] : []), ...(stands ? ['dossier'] : []), 'maps', 'plats'], sheet);
+    else this.sourcesFor([...(place?.sources || []), ...(jubilee ? ['jubilee'] : []), ...(fromPhoto ? ['photo-notes', ...(look.sources || [])] : []), ...(stands ? ['dossier'] : []), 'maps', 'plats'], sheet);
     const actions = $('actions');
     actions.hidden = false;
     actions.append(button(this.controls.map ? 'See in 3D' : 'See on map', () => this.map(!this.controls.map)),
