@@ -41,8 +41,7 @@ check_redirect() {
 
 home=$(curl -fsS "$url/") || fail "the home page isn't served"
 novel=$(curl -fsS "$url/novel/") || fail "the novel index isn't served"
-[[ $home == *'href="/novel/"'* ]] || fail "the home page doesn't link to the novel index"
-[[ $home != *'href="/novel/chapter'* && $home != *'href="/chapter'* ]] || fail "the home page still lists chapters"
+[[ $home != *'href="/novel'* && $home != *'href="/chapter'* ]] || fail "the home page links to the novel"
 [[ $novel == *'href="/"'* ]] || fail "the novel index doesn't link home"
 [[ $home == *'href="/home/home.css"'* && $novel != *'/home/'* ]] || fail "only the home page should load home.css"
 for path in $(grep -oE '/home/[a-z.-]+' <<<"$home"); do
