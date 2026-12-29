@@ -10,7 +10,7 @@ period: "June 1900"
 transcription: "Selected columns transcribed and rechecked on the six enlarged reel images below. Short headings, dashes for repeated surnames and brackets for doubtful readings."
 scope: "Selected households in reel order. The first two blocks also preserve occupation or school attendance and home tenure."
 pages:
-  - "ED 183, sheet 7B, Liberty Township, lines 74–75, PDF p. 583."
+  - "ED 183, sheet 7B, Susquehanna, lines 74–75, PDF p. 583."
   - "ED 183, sheet 8B, Parkston town, Liberty Township, lines 82–84, PDF p. 585."
   - "ED 184, sheet 8A, T97 R57, lines 30–36, PDF p. 612."
   - "ED 189, sheet 2A, T97 R59, lines 7–16, PDF p. 710."
@@ -76,7 +76,7 @@ Line  Name                   Relation        Birth       Years married  Children
  76   Schulz Salomon         Head            Nov     1871      5                                 1879
  77   — [Theresa?]           Wife            June    1875      5             3        2          1879
  80   Schulz Gottlieb        Head            Feb     1859     18                                 1887
- 81   — [Wilhelmina?]        Wife            Feb     1859    [18?]          12       10          1877
+ 81   — [Wilhelmina?]        Wife            Feb     1859    [?]            12       10          1877
  83   — Gottfried            Son             Aug     1891
  87   Brost Theresia         [Daughter?]     Sept   [1886?]
  88   — Magdalena            [Daughter?]     March  [1887?]
