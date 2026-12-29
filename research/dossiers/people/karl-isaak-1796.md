@@ -224,7 +224,7 @@ Below Gottfried on 93, a woman with an apparent *Vogel* surname has an August 18
 | Rosina | 3 August 1848 | Married August Lobe, 30 December 1866, aged 18. They lived at Eigenheim in the 1870s and Kulm by 1879. Married Johann Bich at Tarutino, 30 January 1897, as *Rosine Lobe geb. Isaak* |
 | Johann | 16 May 1863 | Died at Kulm on 15 August 1878, aged 15 years 3 months |
 | Gottfried | About 1865, missing from the birth index | Married Magdalena Knopp, 10 December 1887, aged 22, both from Kulm |
-| Magdalene | 20 March 1868 | Married Daniel Roloff, son of Karl, 1 February 1890, aged 21, both from Kulm |
+| Magdalene | 20 March 1868. Drefs has 30 March | Married Daniel Roloff, son of Karl, 1 February 1890, aged 21, both from Kulm |
 | Lydia | 19 April 1871 | Married Jakob Braun, 12 November 1892, aged 20 |
 
 **Three daughters were neighbors in Dakota by June 1880.** They are on [one census page](../../sources/dakota/1880-census-armstrong-county-ed-93.md#page-no-24), in dwellings 167, 170 and 171: Daniel and Caroline Schimpke, Frederick and *Gustena* Schultz, and [Gottlieb and Wilhelmina Winter](lydia-winter-1882.md#her-parents). The indexes marry Karoline Isaak to Daniel Schimke on 5 February 1871 and Justine to Friedrich Schulz on 22 September 1878. The Schimkes’ Rebecca, 5, and Daniel, 1, fit a Rebecka born at Seimental on 15 September 1874 and a Daniel born at Kulm on 1 April 1879. Two cards in the GRHS obituary index repeat the Kulm birthdays: Karoline (Isaak) Schimke, 29 August 1851, died 9 January 1937, and Justina (Isaak) Schulz, 12 August 1858, died 4 January 1937.[^three-sisters]

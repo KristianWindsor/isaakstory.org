@@ -114,7 +114,7 @@ Their ten indexed children were all born at Kulm.[^births][^kdeaths]
 | Daniel | 7 September 1847, father *Johann Karl* | Very probably the Daniel, 25, son of Karl, born at Kulm, who married Friederike Wilske in Alt-Elft parish on 8 December 1872. Children at Eigenheim from 1875[^daniel] |
 | Carl | 14 July 1850 | Died 23 March 1851 |
 | Johann | 23 February 1852 | Not traced |
-| Justina | 3 July 1854 | Died 29 March 1855 |
+| Justina | 3 July 1854 | Died 29 April 1855, aged 9 months and 25 days. BSGR’s 29 March doesn’t fit that age[^justina] |
 | Louise | 24 February 1856 | Died 26 February 1856 |
 | Karolina | 26 July 1857 | Died at Eigenheim 19 June 1874 |
 | Rosina | 2 June 1859 | Married Johann Moewes at Benkendorf in 1879 |
@@ -172,6 +172,7 @@ Do not confuse this Karl with [Karl (1796–1853)](karl-isaak-1796.md) or with h
 [^wroloff]: BSGR, [Kulm births 1824–43, p. 34](https://www.blackseagr.org/pdfs/st-petes/kulm-births-1824-1843.pdf#page=34), Roloff–Selcho, film 1766535-2, Friedrich p. 269, and [Eigenheim deaths 1875–85](https://www.blackseagr.org/pdfs/st-petes/eigenheim-deaths-1875-1885.pdf), Isaak, Rosine, 828-14/251 no. 4, also in Drefs, [deaths 1880–85](https://www.odessa3.org/collections/stpete/bess/link/bes188xd.txt).
 [^moewes]: BSGR, [Sarata marriages 1842–91, p. 23](https://www.blackseagr.org/pdfs/st-petes/sarata-1842-1891.pdf#page=23), Moewes–Marks, film 1768267 p. 93, and [Eigenheim deaths 1875–85, p. 2](https://www.blackseagr.org/pdfs/st-petes/eigenheim-deaths-1875-1885.pdf#page=2), nos. 17 and 18 of 1877. Drefs, [births 1870–79](https://www.odessa3.org/collections/stpete/bess/link/bes187xb.txt), Moewes, Johann, 1884119/3 p. 34 no. 23, and [deaths 1870–79](https://www.odessa3.org/collections/stpete/bess/link/bes187xd.txt), Mowes, Johann, 1884119/3 p. 69 no. 22.
 [^kdeaths]: [Kulm deaths](../../sources/bessarabia/kulm-parish-records-1824-1885.md#deaths), Isaak, 1851, 1855, 1856 and 1861.
+[^justina]: Drefs, [deaths 1850–59](https://www.odessa3.org/collections/stpete/bess/link/bes185xd.txt), Isaak, Justina, 1884075/1 p. 621 no. 11. The age is in the [Kulm deaths](../../sources/bessarabia/kulm-parish-records-1824-1885.md#deaths) under the same page and number.
 [^daniel]: BSGR, [Alt-Elft marriages, 1820–81](https://www.blackseagr.org/pdfs/st-petes/alt-elft-marriages-1820-1881.pdf), Isaak–Wilske, film 1768315 p. 75, *groom born in Kulm*. Drefs, [births 1870–79](https://www.odessa3.org/collections/stpete/bess/link/bes187xb.txt), Isaak, Christian (1875) and Theresia (1878), Eigenheim, mother Wilske.
 [^eigen]: Drefs, [deaths 1870–79](https://www.odessa3.org/collections/stpete/bess/link/bes187xd.txt), Isaak, Carolina, Eigenheim, 19 June 1874, 1884119/3 p. 68 no. 9, *from Kulm*, Frank, Carl, 21 June 1874, same page, no. 10, and [marriages 1870–79](https://www.odessa3.org/collections/stpete/bess/link/bess187m.txt), Moewes–Isaak, Benkendorf, 5 November 1879.
 [^wahl]: Dale Wahl, [Bessarabian Index, phase 2, part 1](https://www.odessa3.org/collections/bess/bessind/link/bipart1.txt), Isaak, Kulm.
