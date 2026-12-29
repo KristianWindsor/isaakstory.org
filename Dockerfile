@@ -25,4 +25,5 @@ COPY research/sources/dakota/img/eureka-1887-1937/p022-main-street-west.jpg \
 # A process sends one file at a time, so with a single one a slow download would hold up every other visitor
 ENV PHP_CLI_SERVER_WORKERS=4
 
-CMD ["php", "-S", "0.0.0.0:8000", "-t", "website", "website/index.php"]
+# By default PHP shows its errors to the visitor, with status 200, and logs nothing
+CMD ["php", "-d", "display_errors=0", "-d", "log_errors=1", "-S", "0.0.0.0:8000", "-t", "website", "website/index.php"]
