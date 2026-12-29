@@ -23,7 +23,7 @@ places:
 
 # The Sofiental rent dispute of 1873
 
-Last researched 2026-12-26.
+Last researched 2026-12-29.
 
 **The whole case rests on one paragraph.** Gottlieb Isaak wrote it in Eureka on 17 March 1914, when he was seventy-nine. He says the tenants’ contract let them put off the rent after a crop failure, that the contract was “sold to the Crown’s broker,” that he had thirty days, and that the judges at Akkerman told him to “submit the money or leave.” The village borrowed and paid.[^court] It reaches us through his son-in-law Otto Bruntsch’s typed copy and Otto Wenzel’s English translation. Wenzel says he paraphrased in places.[^chain]
 
@@ -41,7 +41,7 @@ The order below is his.[^court] The third column says how much stands behind eac
 
 | Step | His words, in Wenzel’s English | Independent support |
 |---|---|---|
-| The harvest fails | 1873, “the bad year” | Strong for the district. Drought, hunger and relief spending are in official reports.[^crisis][^drobnyi] |
+| The harvest fails | 1873, “the bad year” | Strong for the district. Drought, hunger and relief spending are in official reports.[^crisis][^drobnyi] Mannsburg, a tenant village about 20 km to the west, had 48 deaths that year, its most between 1863 and 1938. The median was 17. Its historian gives no cause.[^mannsburg-deaths] |
 | He is head of the village | “the misfortune of being elected the village Mayor” | None by name. Tenants did elect such officers. Neu-Posttal’s were confirmed by the colonial authorities in 1864.[^posttal-mayor] |
 | Pressure | “constantly being asked to submit intelligence reports” by administrators “completely without any feeling” | None. |
 | The clause | “in case of a crop failure, the rent money to be paid would be delayed for payment during the following years” | None for Sofiental. A close parallel at Hoffnungsfeld in 1878.[^hoffnungsfeld] |
@@ -106,6 +106,7 @@ Hiller remembers the countess as kind, a giver of foundation stones.[^hiller] Go
 - **A sale didn’t cancel a lease.** The Brockhaus and Efron article of 1890 says that within its term a lease “is binding on every new owner of the estate, and equally on the lessee himself towards the new owner.”[^arenda]
 - **Colonists had a special rule on top.** Under §519 of the colonist statute, if a landowner who had settled colonists died or wanted to sell, every point of the agreement stood. Heirs or buyers couldn’t change it without the colonists’ consent.[^statute] §511–515 covered such settlements by contract, confirmed by a minister, for up to twenty years.
 - **Whether §519 covered Sofiental is unknown.** We have no sign that its contract was confirmed that way. The special colonist administration was wound up under the rules of 4 June 1871. By 1873 the villagers were “settler-proprietors,” or in Sofiental’s case settlers without property.[^law1871]
+- **The rules of 1871 made the contract decisive.** Article 15 is about villages like Sofiental. It covers former colonists still registered in their home communities who had already settled in separate villages “on the lands of private owners, under term contracts with the owners.” Their land relations “shall be determined by the contracts concluded by them” with the landowners.[^law1871-15] The parish still called Gottlieb a Kulm colonist in 1869, ten years or so after the village began.[^kulm-colonist] On this reading the newest law left everything to the lease, and the clause he had read aloud was the tenants’ main argument.
 - **The rent was still owed.** A lease set a date for payment and the lessor could demand it on that date.[^arenda] A clause that postponed the rent would have to say so clearly. If it spoke of a “complete” failure, or required the owner’s consent or an inspection, the judges might have had a reason he doesn’t report. The “intelligence reports” could have been requests for exactly that proof.
 - **Imperial civil law applied.** Bessarabia’s old local laws didn’t extend to Akkerman district.[^local]
 
@@ -113,17 +114,18 @@ The last two points are the other side of the case. His is the only version we h
 
 ## Which court was it?
 
-He says “the Akkerman Justice court” and “judges,” plural. The reformed courts had come to Bessarabia in 1869–70, only a few years before.[^local]
+He says “the Akkerman Justice court” and “judges,” plural. The reformed courts were new. The law bringing them to Bessarabia is dated 8 April 1869, and they opened that 20 December.[^local][^kalyakina]
 
 | Possibility | For | Against |
 |---|---|---|
 | A single justice of the peace | He heard contract disputes, free of charge and on an oral petition. He could spread a payment over installments according to the debtor’s means.[^jp] | One judge sat, and only up to **500 rubles** unless both sides agreed to more. |
 | **The congress of justices** | A panel. It heard appeals and sat in the district town.[^jp][^bench] | It implies an earlier decision by a single justice, which he doesn’t mention. |
 | The circuit court | Several judges. It took the larger claims. | Its seat was Kishinev.[^local] He names Akkerman. |
+| The congress of peace mediators | The rules of 1871 put former colonists under the mediators.[^law1871-15] A mediator (*мировой посредникъ*) is easily confused with a justice of the peace (*мировой судья*), and they too met as a congress. | They supervised village government. The same rules sent pending disputes to the settlers’ own administrations or the courts. The mediators’ congress served Bender uezd as well.[^bessdir] |
 
 The limit deserves attention. At Hiller’s rates the 2,785 desyatinas sold in 1899 would have brought in about 4,180 or 6,960 rubles a year. If the whole village’s rent was at stake, it was far beyond a justice of the peace. The suit may have been split by household or have concerned possession, or Gottlieb may be compressing several sittings. The acreage is a generation later, so this is only a sense of scale.
 
-The congress is the best single reading of “judges.” In 1872 its chairman was V. G. Navrotsky.[^calendar] The calendar for 1874, compiled in September 1873, gives Brunovsky as chairman, with Tabuch, Teut and Puzinsky as the other district justices. The honorary justices included two settlers, Ivan Gofman and Kondrat Rents (probably Hofmann and Rentz in German), alongside estate owners.[^bench] No record says who sat that day.
+The congress is the best single reading of “judges.” In 1872 its chairman was V. G. Navrotsky.[^calendar] The calendar for 1874, compiled in September 1873, gives Brunovsky as chairman, with Tabuch, Teut and Puzinsky as the other district justices. The honorary justices included two settlers, Ivan Gofman and Kondrat Rents (probably Hofmann and Rentz in German), alongside estate owners.[^bench] The province’s own directory of about the same time adds a fifth district justice, L. F. Klimenko, and two more settlers among the honorary ones, Karl Tardan and Mikhail Vagner (Wagner).[^bessdir] A bench drawn from this list could have included a man who understood German. No record says who sat that day.
 
 The bench was elected by the district assembly, where landowners carried weight. That gives some color to his belief that it was settled beforehand. It isn’t evidence of a fix.
 
@@ -162,7 +164,8 @@ He uses the words “slavery” and “servitude” for the tenant years and set
 | Record | Where | Status |
 |---|---|---|
 | Akkerman congress of justices and its sections | State Archive of Odesa Oblast, Izmail branch. The 1966 guide describes the district’s courts.[^izmail] | No case file or inventory seen. |
-| Leases certified by the notaries Gubkin and Gertsenshtein, 1872–75 | Same branch, notarial fonds | Names from the 1874 calendar.[^bench] |
+| Leases certified by the notaries Gubkin and Gertsenshtein, 1872–75 | Same branch, notarial fonds | Names from the 1874 calendar and the 1873 directory.[^bench][^bessdir] |
+| The election of Akkerman’s justices | Russian State Historical Archive, St Petersburg, fond 1341 (Senate, First Department), opis 122, delo 1068 | Listed in Kalyakina’s dissertation.[^kalyakina] Not seen. It would show who the justices were, not the case. |
 | Larger claims | Kishinev circuit court, National Archive of Moldova | Not searched. |
 | Estate deeds and mortgages | Under Карпенко, Рылѣева, Бенкендорф, Демидова, Кочубей and Мазаровичъ | Not found. |
 | Village head’s office | Sofiental *Schulzenamt*. Neu-Posttal’s survived long enough to be quoted.[^posttal-mayor] | No equivalent known. |
@@ -180,16 +183,19 @@ He uses the words “slavery” and “servitude” for the tenant years and set
 | [Hoffnungsfeld history](../../sources/bessarabia/history-of-hoffnungsfeld-1935.md) | A real bad-harvest clause | 1878, another landowner | In the repo |
 | [Lease](../../sources/bessarabia/lease-arenda-brockhaus-efron-1890-en.md) and [justices of the peace](../../sources/bessarabia/justices-of-the-peace-brockhaus-efron-1896-trimmed-en.md), Brockhaus and Efron | The law in outline | Encyclopedias of 1890 and 1896 | In the repo |
 | [Colonist laws](../../sources/bessarabia/colonist-laws-of-1854-de.md) | §§ 511–519 | Old code, partly superseded in 1871 | In the repo |
+| [Rules of 4 June 1871](../../sources/bessarabia/russian-state-and-military-documents-trimmed-1800-1878.md) | Article 15, tenants on private land | Says nothing about a failed harvest or a sale | In the repo |
+| [Bessarabian Address-Calendar for 1873](../../sources/bessarabia/bessarabian-address-calendar-1873-trimmed-akkerman-en.md) | The bench, mediators and notaries with full names | Compilation date not stated | In the repo |
 | [Drobnyi, 2022](../../sources/bessarabia/overcoming-crop-failures-in-odessa-uezd-in-the-1870s-drobnyi-2022-en.md) | Drought and debt in 1872–74 | Odessa district, across the estuary | In the repo |
 | [Jewell to Fish, 11 May 1874](https://history.state.gov/historicaldocuments/frus1874/d528) | Dollar value of the ruble | One quotation | Online |
 
 ## Search notes and open questions
 
 1. **What did the clause say?** Any surviving lease from an estate of the same owner would help, Posttal and Benkendorf first.
-2. **Did others describe the hearing?** Look for memoirs by Sofiental families who went to Dakota: Herrmann, Haerter, Haisch, Schulz. None found so far in the collection.
-3. **Newspapers.** The *Odessaer Zeitung* reported on the colonies in 1873. It hasn’t been searched for Sofiental. The *Бессарабскія областныя вѣдомости* printed court and auction notices.
-4. **The ruble.** The rate for 1879 comes from a modern magazine. A yearly series (M. Sobolev’s is cited in the economic literature) would be better.
-5. **Searched** the Bessarabia, Dakota and full-text collections for Sofiental with *rent*, *lease*, *Pacht*, *court*, *judge*, *Gericht*, *мировой*, *аренда*, *Dimitov* and *Demidov*. Web searches for the case itself returned only copies of the memoir.
+2. **How did Bessarabia’s justices handle lease cases?** A. P. Borshevsky’s *Мировая юстиция Бессарабии (конец 60-х – 70-е гг. XIX в.)*, Kishinev, 2008, 120 pages, covers these courts in this decade. It hasn’t been seen. No copy was found online. His other titles are in Kalyakina’s bibliography.[^kalyakina]
+3. **Did others describe the hearing?** Look for memoirs by Sofiental families who went to Dakota: Herrmann, Haerter, Haisch, Schulz. None found so far in the collection.
+4. **Newspapers.** The *Odessaer Zeitung* reported on the colonies in 1873. It hasn’t been searched for Sofiental. The *Бессарабскія областныя вѣдомости* printed court and auction notices.
+5. **The ruble.** The rate for 1879 comes from a modern magazine. A yearly series (M. Sobolev’s is cited in the economic literature) would be better.
+6. **Searched** the Bessarabia, Dakota and full-text collections for Sofiental with *rent*, *lease*, *Pacht*, *court*, *judge*, *Gericht*, *мировой*, *аренда*, *Dimitov* and *Demidov*. Web searches for the case itself returned only copies of the memoir.
 
 ## Citations
 
@@ -204,9 +210,11 @@ He uses the words “slavery” and “servitude” for the tenant years and set
 [^inventory]: Same chronicle, inventory of Christian Elhardt and Christine Joerke, certified 28 November 1872, no. 184.
 [^hoffnungsfeld]: [History of Hoffnungsfeld](../../sources/bessarabia/history-of-hoffnungsfeld-1935.md), 1935, paragraph beginning “When in 1878 the estate.”
 [^bench]: *Novorossiisk Address-Calendar for 1874*, Odessa, 1873, pp. 87 and 95. [Translation](../../sources/bessarabia/novorossiisk-address-calendar-1874-trimmed-akkerman-en.md).
+[^bessdir]: *Бессарабскій адресъ-календарь на 1873 годъ*, Kishinev, 1873, pp. 56–57, 105 and 123–125. [Translation](../../sources/bessarabia/bessarabian-address-calendar-1873-trimmed-akkerman-en.md). On its date see [the Akkerman dossier](../places/akkerman-bessarabia.md#courts-and-offices).
 [^calendar]: *Novorossiisk Calendar for 1873*, list of justices. [Translation](../../sources/bessarabia/novorossiisk-calendar-1873-trimmed-bessarabia-en.md).
 [^jp]: [“Justices of the peace”](../../sources/bessarabia/justices-of-the-peace-brockhaus-efron-1896-trimmed-en.md), Brockhaus and Efron, 1896, paragraphs on the congress and on the justice as a civil judge.
 [^local]: [“Bessarabian local laws and judicial system”](../../sources/bessarabia/bessarabian-local-laws-and-judicial-system-brockhaus-efron-1891-trimmed-en.md), Brockhaus and Efron, 1891.
+[^kalyakina]: A. V. Kalyakina, *Судебная реформа второй половины XIX века в Бессарабии*, dissertation, RUDN University, 2019, [introduction and list of sources](https://www.dissercat.com/content/sudebnaya-reforma-vtoroi-poloviny-xix-veka-v-bessarabii), nos. 66, 68, 101 and 187. Dates are Old Style.
 [^antonia]: Antonia, 17 May 1876, [Sofiental births](../../sources/bessarabia/sofiental-births-deaths-1862-1885.md#births).
 [^children]: See [the children](../people/louise-schulz-isaak-1838.md#children) in Louise’s dossier.
 [^hiller]: Amanda Hiller, [Sofiental](../../sources/bessarabia/sofiental-a-daughter-colony-in-bessarabia-de.md), part 1, “Die Entstehung der Pächterkolonie Sofiental,” “Der Bau der 1. Siedlerhäuser” and “Der Verkauf der Gemeinde Sofiental.” She credits Berthold Mayer, 1973.
@@ -215,6 +223,9 @@ He uses the words “slavery” and “servitude” for the tenant years and set
 [^settled]: On 1859 and 1863 see [how old the settlement was](../places/sofiental-bessarabia.md#how-old-was-the-settlement).
 [^statute]: [Colonist laws](../../sources/bessarabia/colonist-laws-of-1854-de.md), 1857 text, 1875 edition, §§ 511–519.
 [^law1871]: Rules of 4 June 1871, in V. F. Diesendorf, ed., *Germans in the History of Russia*, [project translation](../../sources/bessarabia/russian-state-and-military-documents-trimmed-1800-1878.md), “On the public organization and administration of settler-proprietors (former colonists).”
+[^law1871-15]: Same rules, arts. 11, 14 and 15, no. 129 in the book. [Russian text, PDF p. 514](https://imwerden.de/pdf/nemtsy_v_istorii_rossii_1652-1917_2006__ocr.pdf#page=514).
+[^kulm-colonist]: Magdalena, 9 February 1869, [Sofiental births](../../sources/bessarabia/sofiental-births-deaths-1862-1885.md#births). On the village’s age see [how old the settlement was](../places/sofiental-bessarabia.md#how-old-was-the-settlement).
+[^mannsburg-deaths]: Otto Enßlen, [“History of Mannsburg”](../../sources/bessarabia/history-of-mannsburg-1938.md), 1938, paragraph beginning “The population of the municipality.”
 [^mannsburg]: Otto Enßlen, [“History of Mannsburg”](../../sources/bessarabia/history-of-mannsburg-1938.md), 1938, trans. Allen E. Konrad, 2020, 1873 entry.
 [^jewell]: Marshall Jewell to Hamilton Fish, St Petersburg, 11 May 1874, *Papers Relating to the Foreign Relations of the United States*, 1874, [no. 526](https://history.state.gov/historicaldocuments/frus1874/d528), pp. 832–834: “a paper ruble being worth about 66 cents.” 330 × 0.66 = $217.80.
 [^ruble]: *Профиль*, [article on the ruble after the war of 1877–78](https://profile.ru/?p=135100), read 26 December 2026. A magazine, with no source given. Jewell values a metallic ruble at 38 3/64 pence, about 77 cents. 330 × 0.63 × $0.77 = $160.
