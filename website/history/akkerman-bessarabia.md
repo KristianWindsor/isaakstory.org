@@ -33,7 +33,7 @@ It was a mixed place. The count of 1827 lists Ukrainians and Russians, Moldavian
 
 ![Oval photograph of wagons loaded with sacks at a pier, with a paddle steamer and barges beyond](../img/photos/1800s-akkerman-steamship-landing.jpg)
 
-*Wagons at the Russian Steam Navigation and Trading Company’s landing in Akkerman, late nineteenth century. [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ропит_в_Аккермане.jpg), CC BY-SA 4.0.*
+*Wagons at the Russian Steam Navigation and Trading Company’s landing in Akkerman in 1869. Photograph by Karl Migursky, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ропит_в_Аккермане.jpg), CC BY-SA 4.0.*
 
 Produce from the German colonies was among the main goods sold in the town, along with salt, fish, wool, tallow and local wine. A large fair was held each December.[^semenov] Swiss winegrowers, who spoke French, had a colony nearby at Shabo.[^shabo]
 
@@ -41,7 +41,7 @@ A steamer towed barges across the estuary, about five miles of water, to Ovidiop
 
 ## Courts
 
-Elected justices of the peace came to Bessarabia with the judicial reforms of 1869.[^judicial] A justice sat alone and decided small cases without charge. Appeals went to all the justices of the district sitting together, a body called the congress of justices.[^jp] In 1873 the congress in Akkerman was chaired by Ferdinand Brunovsky. Its honorary members were mostly landowners and officials, but two were German settlers.[^bench]
+Elected justices of the peace came to Bessarabia with the judicial reforms of 1869.[^judicial] A justice sat alone and decided small cases without charge. Appeals went to all the justices of the district sitting together, a body called the congress of justices.[^jp] In 1873 the congress in Akkerman was chaired by Ferdinand Brunovsky. Its honorary members were mostly landowners and officials, but three were German settlers.[^bench][^directory]
 
 The town also had two notaries, who certified leases and sales of land.[^bench] In the 1870s, after a run of bad harvests, courts across the province were flooded with suits over unpaid rent.[^crisis] Gottlieb Isaak came in 1873 to defend the tenants of Sofiental. He left with an order to pay, and feared that saying what he thought would land him in jail.[^memoir]
 
@@ -61,5 +61,6 @@ Akkerman was Romanian from 1918 to 1940 and again during the Second World War, u
 [^judicial]: [“Bessarabian local laws and judicial system,”](https://ru.wikisource.org/w/index.php?oldid=5365724) *Brockhaus and Efron Encyclopedic Dictionary*, 1891 (in Russian). · [English translation](../../research/sources/bessarabia/bessarabian-local-laws-and-judicial-system-brockhaus-efron-1891-trimmed-en.md)
 [^jp]: [“Justices of the peace,”](https://ru.wikisource.org/w/index.php?oldid=3619452) *Brockhaus and Efron Encyclopedic Dictionary*, 1896 (in Russian). · [English translation](../../research/sources/bessarabia/justices-of-the-peace-brockhaus-efron-1896-trimmed-en.md)
 [^bench]: [*Novorossiisk Address-Calendar for 1874*](https://odnb.odessa.ua/rarities/item/795), pp. 87 and 95 (in Russian). · [English translation](../../research/sources/bessarabia/novorossiisk-address-calendar-1874-trimmed-akkerman-en.md)
+[^directory]: [*Bessarabian Address-Calendar for 1873*](https://odnb.odessa.ua/rarities/item/611), pp. 123–125 (in Russian). · [English translation](../../research/sources/bessarabia/bessarabian-address-calendar-1873-trimmed-akkerman-en.md)
 [^crisis]: A. N. Egunov, *Bessarabia Province in 1870–1875*, 1878, [preface, pp. 6–7](https://elib.rgo.ru/bitstream/123456789/218050/1/10000544_Egunov%2c%20Aleksandr%20Nikolaevich%20%281824-1897%29.%20Bessara.pdf#page=14) (in Russian). · [Research notes](../../research/dossiers/places/sofiental-bessarabia.md#the-year-of-hunger)
 [^memoir]: [Autobiography of Gottlieb Isaak](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 1914, translated by Otto Wenzel. · [Archived copy](../../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)

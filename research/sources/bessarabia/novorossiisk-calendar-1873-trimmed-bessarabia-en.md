@@ -17,6 +17,7 @@ related:
   - "lease-arenda-brockhaus-efron-1890-en.md: the lease law that the stamp-paper rules here applied to."
   - "novorossiisk-address-calendar-1874-trimmed-akkerman-en.md: the same series a year later (passed by the censor in September 1873), with the justices' sections, a new congress chairman and new mediators."
   - "novorossiisk-calendar-1873-trimmed-bessarabia-ru.md: the Russian original of this extract, with the notes on misprints and page numbering."
+  - "bessarabian-address-calendar-1873-trimmed-akkerman-en.md: the province's own directory from between the two calendars, with two district justices not listed here, Klimenko and Teut."
 ---
 
 <!-- source_page: II-85 -->

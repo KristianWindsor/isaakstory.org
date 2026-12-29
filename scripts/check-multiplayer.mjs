@@ -1,5 +1,6 @@
 // Two visitors of /eureka/ see each other ride. This tests the page's side without a browser: the clock, the network
-// and the service are stand-ins, so that every delay is known. scripts/check-multiplayer.php tests the real service.
+// and the service are stand-ins, so that every delay is known. scripts/check-multiplayer.php tests the real service,
+// and scripts/check-shared-crashes.mjs the buildings that visitors knock over together.
 import { withScripts } from './town-scripts.mjs';
 
 let clock = 0;
@@ -189,7 +190,7 @@ await withScripts(async load => {
 
   // News of rides, and of other years
   const [others, far, life] = visit(), parts = () => life.moving.children.length;
-  const at = (id, kind = 'auto', time = 1000) => [id, kind, 1, time, 5, 6, 0, 0, 0];
+  const at = (id, kind = 'auto', time = 1000) => [id, kind, 1, time, 5, 6, 0, 0, 0, 0, 0];
   far.open();
   far.hear({ year: 1913, rides: [at(1), at(2, 'saddle')], gone: [] });
   far.hear({ year: 1913, rides: [at(1, 'auto', 2000)], gone: [] });
@@ -204,7 +205,7 @@ await withScripts(async load => {
   far.hear({ year: 1921, rides: [at(4)], gone: [3] });
   far.hear({ year: 1913, rides: [at(5, 'k5'), at(6, 'grain'), at(7, 'toString')], gone: [] });
   check([...others.rides.keys()].join() === '3', 'No news from elsewhere, and no ride that this year doesn’t have');
-  const odd = [[4, 'auto', 1, 1000], [...at(4), 9], ...[3, 4, 5, 6, 7, 8].map(i => Object.assign(at(4), { [i]: i % 2 ? null : '7' }))];
+  const odd = [[4, 'auto', 1, 1000], [...at(4), 9], ...[3, 4, 5, 6, 7, 8, 9, 10].map(i => Object.assign(at(4), { [i]: i % 2 ? null : '7' }))];
   far.hear({ year: 1913, rides: [...odd, ...odd.map(([, ...rest]) => [3, ...rest])], gone: [] });
   pass(1, now => others.update(FRAME / 1000, now, ON_FOOT));
   const { x: east, z: south, yaw: heading } = others.rides.get(3).motion;
@@ -227,7 +228,7 @@ await withScripts(async load => {
   check([...others.rides.keys()].join() === '10' && modern.moving.children.length === 3, 'Only cars of today in 2026, each with its shade and trail');
   others.update(0, clock, ON_FOOT);
   const wheels = () => others.rides.get(10).model.wheels.instanceMatrix.array.join(), rest = wheels();
-  far.hear({ year: 2026, rides: [[10, 'k5', 1, 1500, 5, 0, 0, 12, 0]], gone: [] });
+  far.hear({ year: 2026, rides: [[10, 'k5', 1, 1500, 5, 0, 0, 12, 0, 0, 0]], gone: [] });
   pass(.7, now => others.update(FRAME / 1000, now, ON_FOOT));
   check(wheels() !== rest && !fleet.ride, 'They turn their wheels, and one’s own traffic doesn’t stop for them');
 
@@ -276,7 +277,7 @@ await withScripts(async load => {
   events.visibilitychange.at(-1)();
   others.update(0, clock, ON_FOOT);
   check(lines.at(-1) !== back, 'and comes back at once');
-  back.onmessage({ data: '{"year":2026,"rides":[[11,"k5",1,1,1,1,1,1,1]]}' });
+  back.onmessage({ data: '{"year":2026,"rides":[[11,"k5",1,1,1,1,1,1,1,0,0]]}' });
   check(!others.rides.size, 'An old line has nothing more to say');
 
   // A browser that won’t even try doesn’t stop the town

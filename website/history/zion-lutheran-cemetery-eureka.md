@@ -34,6 +34,8 @@ David died in December 1917.[^david] Gottlieb spent his last years in Tripp, and
 
 In Lot 4 a single flat stone bears the names of David’s brother [Solomon](solomon-isaak-1865.md) and his wife Maria, spelled Marie on the stone. Their sons Theodore and Dr. Richard Henry Isaak are in the same lot. The doctor’s name appears twice, once on a flat stone of his own and once on an upright he shares with his son Richard S. Isaak.[^directory][^solomon]
 
+David’s sister Regina shares a stone with her husband, the blacksmith Johannes Klein. Flat markers beside it name their eldest son, Jacob, and his wife, Carolina. A few yards from David’s marker stands the stone of [Otto Bruntsch](otto-bruntsch-1874.md), a Lutheran pastor and the husband of David’s sister Antonia.[^inlaws]
+
 The family’s neighbors are nearby. Hepperle, a rival hardware merchant and mayor, was buried there in 1924, and Harr in 1936.[^hepperle][^harr]
 
 ## Growth
@@ -59,6 +61,7 @@ Eureka City Cemetery, about half a mile to the northwest, is separate.
 [^gottlieb]: [Obituary of Gottlieb Isaak](../../research/sources/dakota/gottlieb-isaak-1834-1921-obituary.md), *Tripp Ledger*, January 27, 1921.
 [^hanna]: [“Eureka Woman Dies,”](https://www.newspapers.com/article/the-sioux-city-journal-obituary-for-hann/115555953/) *Sioux City Journal*, February 13, 1944, p. 23. · [Transcription](../../research/sources/dakota/hanna-hetzler-isaak-1861-1944-obituary.md)
 [^solomon]: [Matilda Isaak Mertz](https://peoplelegacy.com/matilda_isaak_mertz-2S5v7i) on PeopleLegacy, which lists her parents’ and brothers’ graves, and [Walter Isaak](https://www.findagrave.com/memorial/129184266/walter-isaak) on Find a Grave. · [Research notes](../../research/dossiers/people/solomon-isaak-1865.md#where-were-they-buried)
+[^inlaws]: Grave markers photographed in August 2026, [index of Eureka Lutheran marriages](https://odessa3.org/collections/churches/link/eurekam.txt), no. 199, and “Johannes Klein,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 162. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#johannes-klein) · [Research notes](../../research/dossiers/places/zion-lutheran-cemetery-eureka.md#the-isaaks-and-their-relatives)
 [^hepperle]: “Fred Hepperle,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt). · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#fred-hepperle)
 [^harr]: [Johann Jacob Harr](https://www.findagrave.com/memorial/97863316/johann-jacob-harr) on Find a Grave.
 [^legion]: “American Legion Auxiliary,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 209. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#american-legion-auxiliary)

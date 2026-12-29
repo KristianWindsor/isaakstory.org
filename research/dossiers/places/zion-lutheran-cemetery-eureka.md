@@ -30,7 +30,7 @@ Zion Lutheran Cemetery lies just under a mile south of the church by road, on th
 
 **The biggest gap is the paperwork.** Everything known about the founding comes from histories written in 1937 and later. The directory gives lot numbers but no burial dates or map of the lot boundaries. The deed, plot map and interment register haven't been seen.
 
-**Resume here.** Ask the congregation for the key to the asterisks, the Block 2 plan and lot cards 4, 5, 8 and 17. Look first for a transfer or a memorial entry for Richard Arthur. Ask the McPherson County Register of Deeds for Harr's 1894 deed. It could locate the original acre within today's enclosure and show who gave the road.
+**Resume here.** Ask the congregation for the key to the asterisks, the Block 2 plan, lot cards 4, 5, 8 and 17 and the entries for Bruntsch and Klein. Look first for a transfer or a memorial entry for Richard Arthur. Ask the McPherson County Register of Deeds for Harr's 1894 deed. It could locate the original acre within today's enclosure and show who gave the road.
 
 [Origins](#how-the-cemetery-began) · [The road](#the-road) · [Growth](#growth-and-care) · [Location](#where-it-is) · [Who is buried here](#who-is-buried-here) · [For a 3D reconstruction](#for-a-3d-reconstruction) · [Sources](#source-inventory) · [Search notes](#search-notes-and-open-questions)
 
@@ -121,6 +121,8 @@ Find a Grave lists 1,279 memorials, 97% with photographs, on a front page saved 
 | **Richard S. Isaak**, 1927–2004 | B2, Lot 4. Shares an upright with his father Richard H. See below.[^directory][^stones] | Confirmed |
 | **Emilie Isaak Netzer**, 1872–1914, daughter of Gottlieb | Zion no. 339, buried 25 June from the Lutheran church.[^deaths][^emilie] Her daughter is in the Lutheran cemetery. | Probable |
 | **Johannes Klein**, 1855–1920, and **Regina Isaak Klein**, 1856–1921 | Their shared stone gives 9 August 1920 and 12 December 1921. His date matches Zion no. 398 and his sketch. Her death date and birth on 7 February 1856 agree with the obituary index.[^stones][^deaths][^klein][^regina] | Confirmed |
+| **Jacob J. Klein**, 1879–1949, and **Carolina Klein**, 1879–1964 | Two flat markers beside the stone of Johannes and Regina. Jacob J. was their eldest child. Zion's register marries a Jakob Klein to Karoline Docktor in 1906. See [the Klein children](../people/gottlieb-isaak-1834.md#when-did-they-head-north).[^stones][^klein] | Strong |
+| **Rev. Franz Otto Bruntsch**, 1874–1936, husband of Gottlieb's daughter Antonia | Gray stone with a cross, a few yards from David's marker and Walter's headstone. The worn letters read “FRANZ O”, “JAN 30 187–”, “SEPT 2, 1936” and BRUNTSCH, with a line below the dates lost. The missing figure has the slanting stroke and crossbar of a 4. The obituary index gives Otto Bruntsch 30 January 1874 and 2 September 1936. A parish history says he “is buried at Bismarck.” See [below](#reading-the-directory). No stone for Antonia was photographed.[^stones][^bruntsch] | Strong |
 | **Pauline Isaak**, 1890–1897, daughter of Solomon | B2, Lot 5. The directory's death date matches Zion no. 113, buried 26 August.[^directory][^deaths] | Strong |
 | **Johanna Isaak**, 1889–1898, daughter of Jakob | B2, Lot 4. Zion no. 147 and Hoffnungstal no. 26 agree on death and burial dates.[^directory][^deaths][^hoff] | Strong |
 | **Anna Rosette Isaak**, 1897–1900, daughter of David | B2, Lot 17. Zion no. 169, buried 21 July. Her death date distinguishes her from Jakob's Anna.[^directory][^deaths][^hoff] | Strong |
@@ -137,6 +139,8 @@ The two lists photographed on 28 August 2026 put all seventeen Isaak entries in 
 **Louise in Lot 5.** Her name, year and lot with Gottlieb supply the cemetery evidence missing from the funeral notices. The directory prints **3/1/1905**. The contemporary newspaper dates her death to Monday, 1 May. Zion no. 219 and Gottlieb's obituary also give **1 May 1905**. Keep May for her death and 3 May for burial.[^directory][^louise][^deaths][^gottlieb]
 
 **The two inscriptions for the doctor.** A flat stone reads “DR. R. HENRY ISAAK / 1892 — 1957”. The double upright names the father Richard H. (Hank), 1892–1957, and son Richard S. (Deacon), 1927–2004. In Lot 4, “Henry” and “Richard Henry” share the father's years. They most likely represent the same man twice. Neither is the infant in Lot 17.[^stones][^directory]
+
+**Eureka or Bismarck for Otto Bruntsch?** The history of St. Andrews parish, his first charge, closes its sketch of him with “He is buried at Bismarck, North Dakota.” It gives no source or date. His survivors are listed there as they stood in 1936, so the writer probably worked from an obituary, and Bismarck may have been where he died or where the funeral was held. A finished stone with his own dates, beside his wife's family, is the better evidence for the grave. The directory page for B, his death certificate or the notice behind the obituary index would settle it. The stone also supports 30 January as his birthday against the parish history's 31 January.[^andreas][^bruntsch][^stones]
 
 **Two cautions about Lot 5.** Walter's directory birth date is 22 September 1893, while the baptism index gives 22 December for Walther, son of Salomon and Maria Mueller. Elizabeth's directory death date of 21 January 1934 is a year earlier than the jubilee book's account of the death of Walter's wife on 21 January 1935. Check the lot card and Florida death record before identifying Elizabeth with his wife.[^directory][^births][^walter]
 
@@ -277,7 +281,7 @@ The early model had put a 264-by-165-foot rectangle immediately south of the mid
 2. **McPherson County Register of Deeds, Leola:** grantor index under Harr and Pfeffer, 1894–1910, NE¼SW¼ of section 2, T126N R73W. Also road petitions in the county commissioners' minutes from December 1894.
 3. **State archives, Pierre, or the Germans from Russia Heritage Society, Bismarck:** the two films of Zion's registers used by Wahl. A search result also describes a Kermit Karns collection (State Historical Society of North Dakota, MSS 10399) with minutes and treasurer's records. That page didn't open.
 4. **Selma Job Lapp and Keenan Stoecker, *Researchers Guide to McPherson County, South Dakota Cemeteries***, edited by Duane Stabler (Fargo, 2005, 485 pages). Described by [its seller](https://grhc-northdakotastate-ndus.nbsstore.net/researchers-guide-to-mcpherson-county) as giving burial data and maps. Not seen.
-5. **Find a Grave**, by hand: open [the cemetery](https://www.findagrave.com/cemetery/97840/zion-lutheran-cemetery) and search Isaak, Isaac, Netzer, Klein, Sprecher, Schamber and Hetzler.
+5. **Find a Grave**, by hand: open [the cemetery](https://www.findagrave.com/cemetery/97840/zion-lutheran-cemetery) and search Isaak, Isaac, Netzer, Klein, Bruntsch, Sprecher, Schamber and Hetzler.
 
 **Searched without result**
 
@@ -292,7 +296,7 @@ The early model had put a 264-by-165-foot rectangle immediately south of the mid
 
 [^directory]: Zion Lutheran Cemetery, Eureka, posted burial directory, [Isaak entries](../../sources/dakota/zion-lutheran-cemetery-eureka-isaak-entries.md), photographed 28 August 2026. The first list ends with Marie through Anna. The adjacent list begins with Richard through Pauline. Both show the column headings.
 
-[^stones]: Zion Lutheran Cemetery, Eureka, ground photographs dated 28–29 August 2026, private collection. On the 28th, compare the view facing the large ISAAK monument with the low view across David's marker, the pair of rose granite stones with Walter behind them, the flat stones of Marie and Solomon, Theo and Dr. R. Henry, and the KLEIN monument. On the 29th, compare the view of the stump and pole with the view across David's marker toward the bouquet. Positions estimated from the views are separate from the inscriptions.
+[^stones]: Zion Lutheran Cemetery, Eureka, ground photographs dated 28–29 August 2026, private collection. On the 28th, compare the view facing the large ISAAK monument with the low view across David's marker, the pair of rose granite stones with Walter behind them, the flat stones of Marie and Solomon, Theo and Dr. R. Henry, the KLEIN monument with the two flat markers beside it, and the BRUNTSCH stone. On the 29th, compare the view of the stump and pole with the view across David's marker toward the bouquet. Positions estimated from the views are separate from the inscriptions.
 
 [^children]: [David Isaak](../../sources/dakota/eureka-1887-1937.md#david-isaak), *Eureka 1887–1937*, paragraph beginning “There were five children”, and [1900 census](../../sources/dakota/1900-census-eureka-david-isaak.md), Josephine on line 15.
 
@@ -353,6 +357,10 @@ The early model had put a 264-by-165-foot rectangle immediately south of the mid
 [^emilie]: [*Deutscher Herold*, 16 July 1914](../../sources/dakota/newspapers/deutscher-herold-1914-07-16-emilie-metzger.md), which prints her surname as Metzger.
 
 [^klein]: *Eureka 1887–1937*, [“Johannes Klein”](../../sources/dakota/eureka-1887-1937.md#johannes-klein), p. 162. Died 9 August 1920, married Regina Isaak. The index gives a widow and seven children.
+
+[^andreas]: [*St. Andreas Lutheran Church, Zeeland, ND*](https://www.odessa3.org/collections/towns/link/andreas.txt), “Pastor Otto Bruntsch,” transcribed by Roger W. Ehrich, 11 January 1997.
+
+[^bruntsch]: Germans from Russia Heritage Society, [obituary index B](https://www.grhs.org/Documents/Uploads/obit_b_1_may_2024.pdf#page=1252), PDF p. 1252, Bruntsch, Otto. Antonia (Isaak) Bruntsch, 1876–1958, is on the same page. On the couple see [Gottlieb's dossier](../people/gottlieb-isaak-1834.md).
 
 [^regina]: Germans from Russia Heritage Society, [obituary index K](https://www.grhs.org/Documents/Uploads/obit_k_1_aug_2023.pdf#page=454), PDF p. 454, Regina (Isaak) Klein. The index puts 1921 in parentheses. The stone gives the year in full.
 

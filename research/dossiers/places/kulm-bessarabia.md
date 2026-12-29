@@ -90,14 +90,15 @@ For the Isaaks this is background, not proof. Gottlieb says there was too little
 | 1815 | — | 270 | 250 | 520 | — | — | — |
 | 1818 | 75 built, 33 nearing completion | 322 | 302 | 624 | 140 | 1,288 | 200 |
 | 1827 | 107 houses | 391 | 371 | 762 | 357 | 1,714 | 987 |
+| 1837 | — | — | — | — | 270 | 2,200, and 80 oxen | 2,643 |
 | 1859 series | 137 yards | 752 | 702 | 1,454 | — | — | — |
 | 1862, parish | — | — | — | 1,487 | — | — | — |
 | 1870 | 198 houses | 997 | 1,005 | 2,002 | 986 | 1,381 | 2,065 |
 | 1875 | 201 houses | 1,099 | 1,103 | 2,202 | 780 | 1,467 | 2,760 |
 
-The 1815 row is Treichel’s estimate, the next two come from the early surveys and the rest from the imperial list, Tarutino parish report and Egunov.[^treichel][^first][^founding][^survey][^list1859][^parish1862][^egunov] The survey prints 379 women in 1827. Its two rows, 200 “Prussians” and 171 “Poles,” add up to 371. Those labels describe where the families came from. Both groups were German-speaking Lutherans. Sheep in 1870 and 1875 include goats.
+The 1815 row is Treichel’s estimate, the next two come from the early surveys and the rest from the imperial list, Tarutino parish report and Egunov.[^treichel][^first][^founding][^survey][^list1859][^parish1862][^egunov] The livestock for 1837 comes from a summary by the Bessarabiendeutscher Verein, the association of Bessarabian Germans. It mentions a record of that year without naming it.[^association] The survey prints 379 women in 1827. Its two rows, 200 “Prussians” and 171 “Poles,” add up to 371. Those labels describe where the families came from. Both groups were German-speaking Lutherans. Sheep in 1870 and 1875 include goats.
 
-In 1827 the village had 66 stone houses, 41 of unfired brick, two windmills, a mill in an earthen building and 108 newly planted vineyards and orchards, as many as the original farm numbers.[^survey] In 1859 the list notes a Lutheran prayer house and a village school. The last column is **blank** for Karpenko, the later Sofiental.[^list1859] By the 1870s Kulm had a steam mill, a school and the office of its own volost (township). Egunov rates it *well-to-do*, the middle of three grades.[^egunov]
+In 1827 the village had 66 stone houses, 41 of unfired brick, two windmills, a mill in an earthen building and 108 newly planted vineyards and orchards, as many as the original farm numbers.[^survey] In 1859 the list notes a Lutheran prayer house and a village school. The last column is **blank** for Karpenko, the later Sofiental.[^list1859] By the 1870s Kulm had a steam mill, a school and the office of its own volost (township). The homeland book counts eleven windmills in 1872 and seven mills driven by horses. **It dates the first steam mill to the turn of the century,** a generation after Egunov’s list.[^mills] Egunov rates the village *well-to-do*, the middle of three grades.[^egunov]
 
 ## Mayors, herdsmen and funds
 
@@ -178,6 +179,7 @@ Many families left for the Dakotas from the 1870s on. Settlers named Kulm, North
 | 1818 survey, 1819 office table and early registers[^first][^names][^mortality] | First households, parish and building progress | Versions and gaps in the [founding inventory](../events/founding-of-kulm-1815.md#source-inventory) | [Russian](../../sources/bessarabia/kulm-1818-survey-ru.md) · [English](../../sources/bessarabia/kulm-1818-survey-en.md) |
 | Civil survey of the Budjak, 1822–28[^survey] | People, livestock, buildings and land in 1827, and the official shortage | Female total conflicts with rows. Apparent exclusion of scrub from the shortage. Printed in 1899 | [Russian](../../sources/bessarabia/survey-of-the-budjak-1822-1828-kulm-akkerman-ru.md) · [English](../../sources/bessarabia/survey-of-the-budjak-1822-1828-kulm-akkerman-en.md) · [scan](https://archive.org/details/statisticheskoeopisaniebessarabiisobstve80) |
 | *Kulm Community Homeland Book*, 1968[^founding] | Institutions, mayors, customs, the 1848 report, parish reports | Written by former villagers, often from memory. Read in Konrad’s 2005 translation | [Text](../../sources/bessarabia/kulm-community-homeland-book.md) |
+| Bessarabiendeutscher Verein’s summary, 2014[^association] | Livestock in 1837 | Lists Kern’s homeland book, Kulm’s own and Treichel’s short history as its sources, without pages. The figures aren’t in our translation of Kulm’s book, so look in the other two | Link in the note |
 | Imperial list for 1859 and Egunov’s returns, 1870–75[^list1859][^egunov] | Comparable figures for Kulm and Sofiental | Dates of the 1859 counts vary | [1859](../../sources/bessarabia/sofiental-1859-settlement-list-en.md) · [1870–75](../../sources/bessarabia/sofiental-1870-1875-settlement-list-en.md) |
 | Kulm parish indexes, 1824–85[^kulmindex][^deaths] | Families, epidemics | Years missing. No causes of death. [Misreadings](#how-far-to-trust-the-parish-indexes) | [Combined index](../../sources/bessarabia/kulm-parish-records-1824-1885.md) |
 | Colonist statute, 1857 text in an 1875 edition[^statute] | Land and inheritance law | A general law. It doesn’t show local practice | [German](../../sources/bessarabia/colonist-laws-of-1854-de.md) |
@@ -225,6 +227,8 @@ Look at the register image before resting an argument on one date or one maiden 
 [^mortality]: Drefs, [deaths](https://www.odessa3.org/collections/bess/early/link/deaths.txt), all Kulm entries dated 1817, 1768270/3 p. 24.
 
 [^survey]: *Статистическое описаніе Бессарабіи собственно такъ называемой, или Буджака*, compiled 1822–28, Akkerman zemstvo, 1899, pp. 191–193. [Translation](../../sources/bessarabia/survey-of-the-budjak-1822-1828-kulm-akkerman-en.md#the-colony-of-kulm). Compared with the page scans.
+[^mills]: [“Craftsmen and Craft Occupations”](../../sources/bessarabia/kulm-community-homeland-book.md#craftsmen-and-craft-occupations), same book, paragraph “Milling, Industry and Trading.”
+[^association]: Bessarabiendeutscher Verein, [“Kulm”](https://alt.bessarabien.de/upload/kulm_1815), 10 October 2014, pp. 2–3, “Handel und Gewerbe.” In German.
 [^list1859]: Central Statistical Committee, *Бессарабская область*, St Petersburg, 1861, p. 22 no. 332 (PDF 59), index p. 82 (PDF 119). [Translation](../../sources/bessarabia/sofiental-1859-settlement-list-en.md), sections 3 and 5.
 [^egunov]: A. N. Egunov, *Бессарабская губернія въ 1870–1875 годахъ*, I, Kishinev, 1878, p. 108 no. 1251 and p. 99 no. 1118. [Translation](../../sources/bessarabia/sofiental-1870-1875-settlement-list-en.md). The ratings are explained in the preface, p. 3.
 [^memoir]: Gottlieb Isaak, [autobiography](../../sources/dakota/gottlieb-isaak-1834-1921-autobiography.md), Eureka, 17 March 1914, trans. Otto Wenzel, “I desire to dedicate.”
