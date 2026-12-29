@@ -206,6 +206,8 @@ Gottlieb called election as village head a misfortune. He understood that the co
 
 Deferral was possible elsewhere. At Hoffnungsfeld the second lease in 1878 reportedly provided for paying only half the 4,000 rubles in bad harvests during the first three years and making up the balance with 6% in the last two. Even Neu-Posttal's own history has conflicting first terms, ten years at 1.10 and twelve at 1.18. None supplies the wording for Sophiental.[^credit][^posttal]
 
+**The newest law pointed back to the lease.** Article 15 of the rules of 4 June 1871 covers former colonists still registered in their home communities who had settled in separate villages on private estates under term contracts. Their contracts were to settle their land relations. Sophiental fits, since the parish still called Gottlieb a Kulm colonist in 1869. See [what the law said](../events/sofiental-rent-dispute-1873.md#what-the-law-said).[^rules1871]
+
 **Which court?** Egunov's Postal heading prints justice sections **1—2—4**, with separate numbers for the peace mediator and the investigator. The 1874 calendar prepared in September 1873 names Tabuch, Brunovsky and Puzinsky in sections 1, 2 and 4. Brunovsky chaired the congress. Those names may help locate the papers. There is no evidence those three sat together, that the later boundaries applied that September or even that the congress heard the case. The old Akkerman uezd court had ceased in 1869.[^returns][^bench][^izmail]
 
 ## Leaving Sophiental
@@ -331,6 +333,7 @@ The notes give the editions, access paths and exact passages. Changing pages che
 
 [^road]: *Novorossiisk Calendar for 1873*, II pp. 85, 240, Аккерманъ and Одесско-Овидіопольскій трактъ. [Russian](../../sources/bessarabia/novorossiisk-calendar-1873-trimmed-bessarabia-ru.md) · [project translation](../../sources/bessarabia/novorossiisk-calendar-1873-trimmed-bessarabia-en.md) · [Odesa library](https://odnb.odessa.ua/rarities/item/794). Read the extracts. The two 20-verst stages give a road distance, not a travel time.
 
+[^rules1871]: Rules of 4 June 1871 on settler-proprietors, art. 15. [Russian text, PDF p. 514](https://imwerden.de/pdf/nemtsy_v_istorii_rossii_1652-1917_2006__ocr.pdf#page=514) · [English translation](../../sources/bessarabia/russian-state-and-military-documents-trimmed-1800-1878.md).
 [^bench]: *Novorossiisk Address-Calendar for 1874*, Odessa, 1873, pp. 49, 87 and 95, Lutheran pastors, notarial department, Akkerman peace circuit. [Russian](../../sources/bessarabia/novorossiisk-address-calendar-1874-trimmed-akkerman-ru.md) · [project translation](../../sources/bessarabia/novorossiisk-address-calendar-1874-trimmed-akkerman-en.md) · [Odesa library](https://odnb.odessa.ua/rarities/item/795). Used the extracts.
 
 [^izmail]: [Izmail branch guide, 1966](https://archive.od.gov.ua/wp-content/uploads/2026/05/1966_izmail-1.pdf#page=15), “Уездные суды”, and [unannotated fonds](https://archive.od.gov.ua/wp-content/uploads/2026/05/1966_izmail-1.pdf#page=79), nos. 19–21, 30–31. The printed guide predates current arrangements. The machine-readable table has missing cells.
