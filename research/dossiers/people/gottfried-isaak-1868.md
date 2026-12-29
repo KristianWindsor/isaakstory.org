@@ -24,7 +24,7 @@ places:
 
 Last researched 2026-12-29.
 
-Gottfried was the only known child of [Christian Isaak](christian-isaak-1821.md) and [Karoline Kuehn](karoline-kuehn-weikum-isaak-1823.md). He came to Dakota at 17, married [Caroline Leischner](caroline-leischner-isaak-1871.md) and farmed for half a century in McIntosh County, where his father spent his last years with him. The sequence is well documented by five censuses, two patents and a sketch written in his lifetime. The sketch’s wedding date of **1887 should be 1889**.
+Gottfried was the only known child of [Christian Isaak](christian-isaak-1821.md) and [Karoline Kuehn](karoline-kuehn-weikum-isaak-1823.md). He came to Dakota at 17, married [Caroline Leischner](caroline-leischner-isaak-1871.md) and farmed for half a century in McIntosh County, where his father spent his last years with him. The sequence is well documented by five censuses, two patents and a sketch written in his lifetime. The census evidence favors **1889** for his marriage. Two later accounts disagree about the day as well as the year.[^kulm57][^out][^c1900][^c1930]
 
 **Resume here.** Homestead file 7870 and tree-claim file 1826 (Bismarck) at the National Archives should date his move north, his marriage and his house. Then an Aberdeen newspaper of 17–19 September 1956 for the obituary.
 
@@ -46,7 +46,7 @@ The three adult answers on immigration are 1886 (1900), 1885 (1910) and 1886 (19
 
 ## Marriage: 1889, not 1887
 
-The sketch says he married Caroline Leischner on **3 January 1887**.[^kulm57] Everything else points two years later.
+The Kulm sketch gives **3 January 1887**.[^kulm57] A. T. Bidwell’s church obituary gives **1 January 1888 at Parkston**. Bidwell assisted at the funeral almost seven decades after the wedding. Neither date fits all the earlier evidence.[^out]
 
 | Evidence | Implies |
 |---|---|
@@ -57,7 +57,7 @@ The sketch says he married Caroline Leischner on **3 January 1887**.[^kulm57] Ev
 | First child, December 1889[^c1900] | Early 1889 |
 | In January 1887 she was 15, in Bessarabia | Impossible |
 
-If the day is right, the wedding was on **3 January 1889**. The answer of 1910 and her own of 1930 would fit a little later in 1889 better. He was 20 and she was 17. The figure 18 for her in 1930 is off by a year. A misread 9 would explain the sketch. The article and tree state 3 January 1889.
+The earlier reconstruction retained 3 January and changed the last digit of the year to give **3 January 1889**. The obituary supplies a competing day, and a January wedding would make Caroline 17, a year younger than her 1930 answer indicates. Taken literally the ages 20 and 18 overlap in August and September 1889, later than the duration reported in June 1900 implies. Use **about 1889** until the marriage return turns up.[^c1900][^c1930][^out]
 
 ## North
 
@@ -86,23 +86,23 @@ Caroline had borne ten by 1910, of whom seven lived.[^c1910] Edna came later, wh
 | Nathaniel N. | February 1892 | Inducted at Terry, Montana, 22 July 1918. Military police, nine months in France, discharged 26 July 1919. Baker in Aberdeen |
 | Emma | August 1896 | Married Reinhold Roloff, 16 March 1916. Portland, Oregon |
 | Lydia | October 1898 | Mrs. D. B. Brenneis. Aberdeen, then Rapid City |
-| [John T.](john-t-isaak-1900.md) | 26 December 1900 | Painter. Stockton, California |
+| [John T.](john-t-isaak-1900.md) | 26 December 1900[^john] | Painter. Baker, Montana, then Stockton, California[^w40][^out] |
 | Ernest | 4 February 1903 | Married Madeline Kayner, 25 November 1927. Painter, then rancher on the home place |
-| William P. | 5 August 1905 | Died 1 March 1940 |
+| William P. | 5 August 1905 | Died 1 March 1940 after a collision near Cathay, North Dakota[^w40][^crash] |
 | Oscar Emil | 19 May 1909 | Aberdeen |
 | Edna | 1912 | With her parents in 1940 and about 1952 |
 
-**William.** The Kulm supplement lists under 1940 a *W. P. Isaak* who died on 1 March, born 5 August 1905 at Kulm.[^kulm67] Gottfried’s William was 4 in May 1910 and 14 in January 1920, which requires a birth between January 1905 and January 1906. The 1952 chart marks him dead.[^chart] The sketch of 1957 leaves him out too, but it also omits Ernest, who was alive. Gottlieb’s William, born in 1900, was alive in 1957. The match is **well supported**.
+**William.** The Kulm supplement lists under 1940 a *W. P. Isaak* who died on 1 March, born 5 August 1905 at Kulm.[^kulm67] Gottfried’s William was 4 in May 1910 and 14 in January 1920, which requires a birth between January 1905 and January 1906. The 1952 chart marks him dead.[^chart] The sketch of 1957 leaves him out too, but it also omits Ernest, who was alive. Gottlieb’s William, born in 1900, was alive in 1957. The *Dickey County Leader* resolves the identification. Its 7 March report calls him W. P., a brother of N. N., and the funeral account a week later gives William’s birthday, his father’s name and his brother John’s home in Baker. The first account says he died at Harvey after the car hit a train near Cathay. The second calls one brother Oswald. Compare Oscar in the census and the 1956 obituary before assuming another son.[^crash][^w40][^c1910][^out]
 
 **Edna** was 7 on 1 January 1920 and 17 on 1 April 1930, so she was born between April and December 1912.
 
-Oscar’s exact birthday is from an online tree, and he was entered as 1 in April 1910, a month early.[^gedbas]
+An online tree and the indexed text of Oscar’s obituary give 19 May 1909. He was entered as 1 in the 1910 census. The obituary names Gottfried and Caroline (Liechner) and gives seven brothers and two sisters who died before him. Compare the eleven births above and the three sisters in the 1956 list. The obituary counts only siblings who had already died.[^gedbas][^oscar][^c1910][^out]
 
 ## Later years
 
 They left the farm in **1938**.[^kulm57] On 16 April 1940 they owned a house worth $800 in Ashley. He was 71, unable to work, with some income other than wages. The census says they had lived in rural McIntosh County in 1935. Edna, 27, was looking for housework.[^c1940]
 
-The sketch gives six years in Ashley, a few at Greenway, South Dakota, and then 510 North Penn Street, Aberdeen.[^kulm57] The 1952 chart has him in Aberdeen already.[^chart] He died on **16 September 1956**, three days before his 88th birthday.[^kulm67] The online tree has Aberdeen as the place.[^gedbas] The 1957 book writes of him as living, so the sketch was composed before then.
+The sketch gives six years in Ashley, a few at Greenway, South Dakota, and then 510 North Penn Street, Aberdeen.[^kulm57] Bidwell dates the move to Aberdeen to 1949 and says Gottfried joined the Seventh-day Adventist church in 1933. He names Caroline and seven surviving children, including Ernest and John.[^out] The 1952 chart has him in Aberdeen already.[^chart] He died on **16 September 1956**, three days before his 88th birthday.[^kulm67] The online tree has Aberdeen as the place.[^gedbas] The 1957 book writes of him as living, so the sketch was composed before then.
 
 ## Source inventory
 
@@ -111,6 +111,8 @@ The sketch gives six years in Ashley, a few at Greenway, South Dakota, and then 
 | Kulm, N.D., history, 1957[^kulm57] | Fullest account, from the family | Wedding year wrong. No republication | Odessa Digital Library |
 | [Census, 1900 and 1910](../../sources/dakota/christian-isaak-family-census-1900-1910.md) and [1920–40](../../sources/dakota/johann-and-gottfried-isaak-census-1900-1940.md) | Children, marriage, naturalization, Ashley | Informants unknown | Repository |
 | [Patents](../../sources/dakota/federal-land-patents-isaak-schulz-1880-1913.md)[^patent] | The land | No filing dates | Repository and BLM |
+| Ellendale reports, March 1940[^crash][^w40] | William’s identity, accident and brother John in Baker | One brother named Oswald | Ellendale Historical Society |
+| Bidwell, October 1956[^out] | Wife, children, move to Aberdeen and church membership | Gives 17 September for the birth and a different wedding date | Adventist Archives |
 | Kulm supplement, 1967[^kulm67] | Deaths, Ernest, William | From the newspaper | Odessa Digital Library |
 | [Memoir](../../sources/dakota/gottlieb-isaak-1860-1947-from-russia-to-america.md)[^memoir] | Journey and first wages | Printed text has errors | Repository |
 
@@ -120,6 +122,16 @@ The sketch gives six years in Ashley, a few at Greenway, South Dakota, and then 
 - Burial: [Find a Grave 120803996](https://www.findagrave.com/memorial/120803996/gottfried-isaak), known only from search summaries. Look up the cemetery, and Caroline beside him.
 
 ## Citations
+
+[^oscar]: [Oscar E. Isaak, Legacy Remembers](https://www.legacy.com/us/obituaries/legacyremembers/oscar-isaak-obituary?id=27274382), 9 March 2008, paragraphs beginning “Oscar Emil Isaak was born” and “He was preceded”. Indexed text read 29 December 2026. Direct page blocked.
+
+[^out]: A. T. Bidwell, [“Isaak,” *Northern Union Outlook*, vol. 20, no. 21, 9 October 1956](https://documents.adventistarchives.org/Periodicals/NUO/NUO19561009-V20-21.pdf#page=11), p. 11, first column, “Obituaries.” Bidwell assisted at the service. The notice does not name its informant for the early dates.
+
+[^w40]: [“Hold Rites for Crash Victims,” *Dickey County Leader*, 14 March 1940](https://ellendalehistoricalsociety.historyarchives.online/viewer?fn=dickey_county_leader_usa_north_dakota_ellendale_19400314_english_1&df=1&dt=10&cid=2967), p. 1, col. 5, first three paragraphs. Ellendale Historical Society, publication date ID 117612494.
+
+[^crash]: [“Car Hits Train, Two Are Killed,” *Dickey County Leader*, 7 March 1940](https://ellendalehistoricalsociety.historyarchives.online/viewer?fn=dickey_county_leader_usa_north_dakota_ellendale_19400307_english_1&df=1&dt=10&cid=2967), p. 1, col. 4, first three paragraphs. The paper credits the *Fargo Forum*.
+
+[^john]: [North Dakota birth index](https://statemuseum.nd.gov/births/details?UNIQUE%20ID=dd7e590f02ad11f29bbb00224843a3b6), John T. Isaak, McIntosh County, mother LESCHNER.
 
 [^birth]: [Kulm births](../../sources/bessarabia/kulm-parish-records-1824-1885.md#births), Isaak, Gottfried, 828-14/155 no. 48, and Drefs, [births 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt), 1884092/1 p. 337 no. 48.
 [^kulm57]: [*1892 to 1957 Kulm, N. Dak.*](https://www.odessa3.org/collections/towns/link/kulm57.txt), transcribed by Allen E. Konrad, sketch 120.
