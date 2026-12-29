@@ -10,6 +10,10 @@ facts:
 
 Apparel Art was a women’s clothing store at 217 Main Street in Cedar Falls, Iowa. [Albert Isaak](/family-tree/#person/c210) and [Eva Roesch Isaak](eva-roesch-isaak-1900.md) ran the shop after moving from Eureka, South Dakota, in 1935.[^directory][^store][^shop]
 
+![Two display windows flank a recessed entrance beneath a striped awning](../img/photos/apparel-art-storefront.jpg)
+
+*Apparel Art at 217 Main Street, Cedar Falls. McBirney family collection.*
+
 ## From dry goods to ready-to-wear
 
 In 1930 Albert and his brother [Edward](edward-isaak-1889.md) divided the work at the family’s [store in Eureka](mewing-isaak-hardware.md#the-variety-store). Edward and his wife took over home goods. Albert and Eva kept the dry goods department and added a line of ready-made women’s clothes. In 1935 Albert and Eva bought a store in Cedar Falls and specialized in women’s clothing.[^shop][^store][^iowa]
@@ -20,7 +24,15 @@ Both Albert and Eva worked all 52 weeks of 1939. By 1940 the couple lived with t
 
 Allegra recalled that her father hired an architect to design the shop. She remembered the contrast of chrome and glass with imported woods and rich fabrics, the rose-tinted mirrors and the lighted display boxes. As a teenager Allegra worked as a clerk. She designed the window displays and chose the outfits for the mannequins.[^store]
 
+![Flowers fill the foreground, with curved counters, two mannequin heads and a lighted hat display beyond](../img/photos/apparel-art-interior.jpg)
+
+*The view toward the back of the shop. A row of lights runs above the hats. McBirney family collection.*
+
 In 1944 Apparel Art and Willoughby’s Dry Goods & Ready-to-Wear both sold women’s clothing in Cedar Falls. Upstairs at 217½ Main, Babe’s Beauty Shop advertised its location simply as “Above Apparel Art Shop.”[^cfcatalog][^cfsalon]
+
+![Two stools and a foot rail at the hat counter, with chairs and full-length mirrors on either side](../img/photos/apparel-art-hat-counter.jpg)
+
+*Two customers could sit side by side at the hat counter. McBirney family collection.*
 
 ## Albert Isaak’s hangers
 

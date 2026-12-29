@@ -28,11 +28,13 @@ places:
 
 # Eva Roesch Isaak (1900–1978)
 
-Last researched 2026-12-28.
+Last researched 2026-12-29.
 
 Eva, daughter of **Frederick Roesch and Rosina Trefz**, was born **10 July 1900** in Edmunds County, South Dakota. She married [Albert F. Isaak](albert-isaak-1887.md) at **Hosmer on 11 November 1919**. They later managed a store together in Eureka and bought another in Cedar Falls.[^birth][^wedding][^store]
 
 **Her family.** [Friedrich’s family](friedrich-roesch-1867.md) and [Rosina’s](rosina-trefz-roesch-1869.md) lead to the Lutheran books of Glückstal in Kherson province. The strongest collateral identifications are the Grosz and Jutzy households. See [the family dossier](../topics/roesch-family.md) for all nine surviving children and the evidence about Christina’s adoption and the family story about Friedrich’s.[^parents]
+
+The [portrait card](../../../website/img/photos/eva-roesch-portrait.jpg) has Eva’s name on both sides. The [back](../../../website/img/photos/eva-roesch-portrait-back.jpg) gives a price for copies by mail. See the [McBirney family photographs](allegra-isaak-mcbirney-1927.md#mcbirney-family-photographs) for the identification.
 
 **Which bank?** Their daughter Allegra recalled a bank in **Eureka**. Only two were open: the **German Bank** at 229 Market and the **Farmers & Merchants State Bank** at 112–113 Market. No record names Eva at either. [The evidence now points both ways](#weighing-the-two-banks). Farmers & Merchants had the assistant cashier who later married her sister. The German Bank stood beside the drugstore of Albert’s cousin Henry, and Albert became vice president of the bank that replaced it. See [the banks’ own dossier](../topics/eureka-banks-1887-1937.md).[^memoir][^banks][^listings][^sisters]
 

@@ -16,6 +16,10 @@ Faith Bible Chapel is an evangelical, nondenominational church in St. John’s, 
 
 The McBirneys came from California to work with the Canadian Sunday School Mission. Jack used a van to hold summer classes in different parts of the city. The work expanded to include day camps, Sunday school and activities for teenagers. Adults began meeting weekly.[^conference][^interview][^assembly]
 
+![Jack, Allegra and five children stand next to a van with lettering along its side](../img/photos/mcbirney-family-mission-van.jpg)
+
+*The McBirney family with the Canadian Sunday School Mission van. McBirney family collection.*
+
 On October 1, 1965, *The Muse*, Memorial University’s student newspaper, carried an invitation to the new chapel. The congregation rented the former Elim Tabernacle at 147 Casey Street, near LeMarchant Road. Jack McBirney served as pastor. The Sunday evening service included music and Bible teaching. The following spring the chapel advertised family film nights with Ted White, the mission’s Maritime superintendent.[^elim][^muse][^interview][^site][^films]
 
 ## A site for the congregation
