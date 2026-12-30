@@ -80,7 +80,7 @@ When the trains stopped running for more than a week in the winter of 1917, Edwa
 
 ## The Isaaks
 
-[David Isaak](david-isaak-1860.md) and [Charles Mewing](charles-mewing.md) opened their hardware store in 1890. David’s parents, [Gottlieb](gottlieb-isaak-1834.md) and [Louise](louise-schulz-isaak-1838.md), moved to town in 1892, and by the next year his brother [Solomon](solomon-isaak-1865.md) and three of his sisters had followed with their families.[^memoir]
+[David Isaak](david-isaak-1860.md) became [Charles Mewing](charles-mewing.md)’s partner in the hardware business in 1890. David’s parents, [Gottlieb](gottlieb-isaak-1834.md) and [Louise](louise-schulz-isaak-1838.md), moved to town in 1892, and by the next year his brother [Solomon](solomon-isaak-1865.md) and three of his sisters had followed with their families.[^memoir]
 
 Johannes Klein, the husband of David’s sister Regina, was a blacksmith and the organist of Zion Lutheran Church.[^klein] David’s daughter [Josephine](josephine-isaak-1885.md) later played the organ there for at least 45 years.[^organist]
 

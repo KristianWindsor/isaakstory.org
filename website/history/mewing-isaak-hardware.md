@@ -12,7 +12,7 @@ facts:
 ---
 # Mewing & Isaak Hardware
 
-Mewing & Isaak Hardware was a store in [Eureka, South Dakota](eureka-south-dakota.md), opened in 1890 by [Charles Mewing](charles-mewing.md) and [David Isaak](david-isaak-1860.md). Mewing moved away in 1897. The Isaaks ran the store for at least forty more years, turning it from a hardware shop into a five-and-ten. David’s granddaughter [Allegra McBirney](allegra-mcbirney-1927.md) grew up in the apartment upstairs.
+Mewing & Isaak Hardware was a store in [Eureka, South Dakota](eureka-south-dakota.md), founded in 1890 when [David Isaak](david-isaak-1860.md) became [Charles Mewing](charles-mewing.md)’s partner. Mewing moved away in 1897. The Isaaks ran the store for at least forty more years, turning it from a hardware shop into a five-and-ten. David’s granddaughter [Allegra McBirney](allegra-mcbirney-1927.md) grew up in the apartment upstairs.
 
 ![A two-story storefront with Mewing and Isaak’s names above the windows, an outside stairway on the right, and townspeople standing along both sides](../img/photos/1892-eureka-hardware-store.jpg)
 
@@ -100,7 +100,7 @@ The awning also carried the name Isaak’s 5 & 10¢ Store.
 
 ## The home upstairs
 
-The upper floor had its own entrance by 1893, when an outside stairway ran up the Second Street side of the building.[^maps] In October 1905 Andreas Ottenbacher and his bride, Elisabeth Schmidt, made their first home in the building. The German newspaper called it their “little love nest.”[^newlyweds] The next month Andreas Kalbach, his wife and their two children, just come from South Russia, settled in the building too.[^kalbach]
+The upper floor had its own entrance by 1893, when an outside stairway ran up the Second Street side of the building.[^maps] In October 1905 Andreas Ottenbacher and his bride, Elisabeth Schmidt, made their first home in the building. The German newspaper called it their “little love nest.”[^newlyweds] The next month Andreas Kalbach, his wife and their two children, newly arrived from South Russia, settled in the building too.[^kalbach]
 
 Albert built an apartment above the store before he married [Eva Roesch](eva-roesch-isaak-1900.md) in November 1919, and their daughter Allegra grew up there. While her mother worked downstairs, a German immigrant woman looked after her, fed her goat’s milk and homemade bread, and taught her to sew when she was five. Allegra taught her English in return. They chatted, she remembered, “in our funny mixture of languages.”
 

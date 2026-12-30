@@ -18,7 +18,7 @@ In May 1902 Bruntsch helped organize the St. Peter Lutheran congregation of Forb
 
 That December Reinhardt presented Antonia’s parents with a [Bible](isaak-family-bible.md) at their [golden wedding](zion-lutheran-church-eureka.md#the-golden-wedding) in Eureka. A death in Bruntsch’s congregation kept him and Antonia away. Bruntsch came to Eureka on business the following Monday.[^wedding]
 
-A son was born to the Bruntsches in Jewell on April 7, 1905. Antonia’s brother Daniel was living with them.[^april] He carried the mail to Ashley until the post office at Jewell closed that winter.[^mail]
+A son was born to the Bruntsches in Jewell on April 7, 1905. Antonia’s brother Daniel was living with them.[^april] He carried the mail to Ashley until the post office at Jewell closed the following winter.[^mail]
 
 On April 5, 1906, Bruntsch laid the cornerstone of St. Peter’s church. He and two other pastors dedicated the building on July 22.[^peter]
 

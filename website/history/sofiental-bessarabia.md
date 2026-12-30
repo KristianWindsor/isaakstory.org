@@ -7,7 +7,7 @@ facts:
   Today: Sofiivka, Odesa region, Ukraine
   Colonists: German Lutheran tenant farmers
   Land: Rented from a private estate until 1899
-  Population: 72 (1859) · 259 (1870) · 263 (1875)
+  Population: 72 (1859) · 259 (1870) · 263 (1875) · 327 (1905)
 ---
 # Sofiental, Bessarabia
 
@@ -61,7 +61,7 @@ Several families who had lived in Sofiental emigrated to Dakota Territory in the
 
 ## Sale and later history
 
-In 1899 the estate canceled the leases and sold the land, 2,785 desyatinas (7,500 acres), for 180 rubles a desyatina. Most of the thirty tenant families who were still there had to go, and their belongings brought little at auction. Only two of the twenty-six buyers had been tenants. The new owners tore down the old houses and rebuilt the village, which became prosperous.[^hiller]
+In 1899 the estate canceled the leases and sold the land, 2,785 desyatinas (7,500 acres), for 180 rubles a desyatina. Most of the thirty tenant families who were still there had to go, and their belongings brought little at auction. Only two of the twenty-six buyers had been tenants. The new owners tore down the old houses and rebuilt the village, which became prosperous.[^hiller] By 1905 it had 327 inhabitants.[^post-1905]
 
 Like the rest of Bessarabia, Sofiental was Romanian from 1918 until 1940, when the Germans were resettled. It has been called Sofiivka since 1945.[^renamed]
 
@@ -81,5 +81,6 @@ Like the rest of Bessarabia, Sofiental was Romanian from 1918 until 1940, when t
 [^tenants]: A. N. Egunov, *Bessarabia Province in 1870–1875*, 1878, [preface, p. 3](https://elib.rgo.ru/bitstream/123456789/218050/1/10000544_Egunov%2c%20Aleksandr%20Nikolaevich%20%281824-1897%29.%20Bessara.pdf#page=11) (in Russian). · [Research notes](../../research/dossiers/places/sofiental-bessarabia.md#land-and-houses)
 [^departures]: “Nathanael Schulz,” [*History of Kulm, North Dakota*](https://www.blackseagr.org/pdfs/konrad/History%20of%20Kulm%20ND%201892-1957.pdf#page=124), 1957. Passenger lists of the *Mosel*, May 1, 1876, [no. 194](https://archive.org/details/passengerlistsof0403unit/page/n8/mode/1up), the *Vaderland*, oath of May 17, 1877, [nos. 89–98](https://archive.org/details/passengerlistsof0408unit/page/n642/mode/1up) and [159–164](https://archive.org/details/passengerlistsof0408unit/page/n643/mode/1up) and [165](https://archive.org/details/passengerlistsof0408unit/page/n644/mode/1up), and the *Mosel*, April 13, 1878, [nos. 235–245](https://archive.org/details/passengerlistsof0412unit/page/n199/mode/1up). · Transcriptions: [1876](../../research/sources/dakota/mosel-1876-05-01-passenger-manifest.md), [1877](../../research/sources/dakota/vaderland-1877-05-17-passenger-manifest.md), [1878](../../research/sources/dakota/mosel-1878-04-13-passenger-manifest.md) · [Research notes](../../research/dossiers/events/bessarabia-to-dakota-1874.md#who-left-sofiental-first)
 [^pawlowka]: Alexander Mutschaler, [“50th Year of Paveleni (Pawlowka) Community,”](https://www.blackseagr.org/pdfs/konrad/50Year_Pawlowka-Community.pdf#page=2) 1938, translated by Allen E. Konrad.
+[^post-1905]: “Die deutschen Kolonien in Süd-Rußland,” *Die Eureka Post*, [September 27, 1905](https://www.loc.gov/resource/sn99062854/1905-09-27/ed-1/?sp=4), p. 4 (in German). · [Research notes](../../research/dossiers/places/sofiental-bessarabia.md#the-village-in-figures)
 [^renamed]: [Decree on place names in Izmail oblast](https://uk.wikisource.org/wiki/%D0%A3%D0%BA%D0%B0%D0%B7_%D0%9F%D1%80%D0%B5%D0%B7%D0%B8%D0%B4%D1%96%D1%97_%D0%92%D0%B5%D1%80%D1%85%D0%BE%D0%B2%D0%BD%D0%BE%D1%97_%D0%A0%D0%B0%D0%B4%D0%B8_%D0%A3%D0%A0%D0%A1%D0%A0_%D0%B2%D1%96%D0%B4_14.11.1945_%C2%AB%D0%9F%D1%80%D0%BE_%D0%B7%D0%B1%D0%B5%D1%80%D0%B5%D0%B6%D0%B5%D0%BD%D0%BD%D1%8F_%D1%96%D1%81%D1%82%D0%BE%D1%80%D0%B8%D1%87%D0%BD%D0%B8%D1%85_%D0%BD%D0%B0%D0%B9%D0%BC%D0%B5%D0%BD%D1%83%D0%B2%D0%B0%D0%BD%D1%8C_%D1%82%D0%B0_%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B5%D0%BD%D0%BD%D1%8F_%E2%80%A6_%D0%BD%D0%B0%D0%B7%D0%B2_%E2%80%A6_%D0%86%D0%B7%D0%BC%D0%B0%D1%97%D0%BB%D1%8C%D1%81%D1%8C%D0%BA%D0%BE%D1%97_%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%96%C2%BB), November 14, 1945, § 5 (in Ukrainian). · [Research notes](../../research/dossiers/places/sofiental-bessarabia.md#the-name-at-the-wells)
 [^menno]: [1900 census](https://archive.org/download/12thcensusofpopu1550unit/12thcensusofpopu1550unit.pdf#page=612), Hutchinson County, district 184, sheet 8A, lines 30–36. [1880 census](https://archive.org/download/10thcensus0112unit/10thcensus0112unit.pdf#page=671), district 29, p. 2. [*History of Kulm, North Dakota*](https://www.blackseagr.org/pdfs/konrad/History%20of%20Kulm%20ND%201892-1957.pdf#page=124), 1957, no. 231. · [1900 extract](../../research/sources/dakota/schulz-gross-tiede-1900-census.md) · [1880 extract](../../research/sources/dakota/1880-census-hutchinson-county-ed-29-schulz.md) · [Research notes](../../research/dossiers/topics/schulz-family.md#daniel-and-dorothea-in-1874)

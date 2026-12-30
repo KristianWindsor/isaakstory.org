@@ -73,7 +73,7 @@ Two of the twelve children, both boys, died in Russia.[^obituary] Simon was thir
 | Child | Life |
 |---|---|
 | Regina | February 7, 1856 – December 12, 1921. Married Johannes Klein, a blacksmith and the organist of Zion Lutheran Church |
-| Jacob | Born December 7, 1858. Married Katharina Almer and farmed near Pollock, South Dakota |
+| Jacob | Born December 7, 1858. Married Katharina Almer and farmed near Mound City and Pollock, South Dakota |
 | [David](david-isaak-1860.md) | April 17, 1860 – December 21, 1917. Kept the store in Eureka |
 | Daniel | Born May 11, 1862. Homesteaded in Mercer County and later carried the mail from Jewell to Ashley, North Dakota[^mail] |
 | [Solomon](solomon-isaak-1865.md) | 1865–1941. Farmed in Mercer County, then dealt in grain in Eureka |
