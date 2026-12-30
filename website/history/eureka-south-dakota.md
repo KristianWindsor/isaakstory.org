@@ -78,6 +78,18 @@ When the trains stopped running for more than a week in the winter of 1917, Edwa
 
 *A children’s band in Eureka. McBirney family collection.*
 
+## The lake
+
+The lake on the west side of town is artificial.[^artificial-lake] It lies on the old homestead of John Reagan, a merchant and early mayor.[^reagan]
+
+![Houses, trees and a church steeple along a low shore, reflected in still water](../../research/sources/dakota/img/eureka-1887-1937/p245-eureka-lake.jpg)
+
+*Eureka from across the lake. [Eureka 1887–1937](../../research/sources/dakota/eureka-1887-1937.md#the-history-of-eureka-lake-and-park), p. 245.*
+
+In the early 1910s people went boating and fishing there under the guidance of August Martell. There was a ball park close by, and soft drinks were for sale. Later the town’s sewers emptied into the lake, and a hard winter and low water killed many of the fish. Most of the trees planted along the shore in 1920 and 1921 failed to grow.[^lake]
+
+In the summer of 1933 the Civic Club took up the idea of making the lake into a park. The voters approved bonds to move the sewer outlet, and the old dump on its west side was cleared away. With money from the city and the federal Public Works Administration, relief workers built a road around the lake, lined most of the shore with rock and built up an island. By 1937 there were a bridge to the island, a boat dock, a sandy bathing beach and thousands of new trees.[^lake]
+
 ## The Isaaks
 
 [David Isaak](david-isaak-1860.md) and [Charles Mewing](charles-mewing.md) opened their hardware store in 1890. David’s parents, [Gottlieb](gottlieb-isaak-1834.md) and [Louise](louise-schulz-isaak-1838.md), moved to town in 1892, and by the next year his brother [Solomon](solomon-isaak-1865.md) and three of his sisters had followed with their families.[^memoir]
@@ -120,6 +132,9 @@ The streets have been renamed since. These links open the places in a 3D model o
 [^school]: “History of Eureka Public Schools,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), pp. 181–183. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#history-of-eureka-public-schools)
 [^college]: “The Eureka Lutheran College,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 241. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#the-eureka-lutheran-college)
 [^directory-1906]: *Minnesota, North and South Dakota and Montana Gazetteer*, 1906–1907, [p. 2110](https://archive.org/details/minnesotanorthso155unse/page/n64/mode/1up). · [Transcription](../../research/sources/dakota/polk-gazetteer-eureka-1888-1906.md#eureka-1)
+[^artificial-lake]: Sanborn map of June 1921, [sheet 1](https://www.loc.gov/resource/g4184em.g082301921/?sp=1), key map, “Artificial Lake.” · [Research notes](../../research/dossiers/places/eureka-south-dakota.md#the-lake)
+[^reagan]: “John E. Reagan,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 107. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#john-e-reagan)
+[^lake]: “The History of Eureka Lake and Park,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), pp. 245 and 247. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#the-history-of-eureka-lake-and-park)
 [^memoir]: [Autobiography of Gottlieb Isaak](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 1914, translated by Otto Wenzel. · [Archived copy](../../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)
 [^klein]: “Johannes Klein,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 162. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#johannes-klein)
 [^organist]: [*History of Zion American Lutheran Church*](https://www.odessa3.org/collections/churches/link/zionhist.txt), 1964, paragraph beginning “Zion honored its organist.”
