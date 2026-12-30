@@ -14,7 +14,7 @@ Edit [family.json](../website/family-tree/data/family.json). Search the page for
 - `born`, `died`, `birthplace` and `deathplace` are optional text. Give the most precise date the records support. Use `c.` for estimates and reserve `?` for genuinely doubtful readings. Use `mark` only if the written generation differs from the one implied by descent.
 - Write the optional `bio` in [plain statements about the person](history.md#tell-what-happened). Reserve `note` for a conflict in the records or a `possible` relationship. Explain it in a sentence or two. Both fields can [link to other people and articles](history.md#links-from-the-rest-of-the-site).
 - Add citations by key to the top-level `sources` object, then reference those keys in the person’s `sources` array.
-- `photo` selects a captioned image in the site gallery. The filenames and descriptions are in [main.js](../website/family-tree/js/main.js). Use `portrait` for a link to a collection holding pictures. Check identifications and publication rights before adding photographs.
+- `photo` selects a captioned photograph from `website/img/photos/`. The filenames and descriptions are in [main.js](../website/family-tree/js/main.js). Use `portrait` for a link to a collection holding pictures. Check identifications and publication rights before adding photographs.
 
 ## Who appears
 

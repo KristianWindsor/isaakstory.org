@@ -12,7 +12,8 @@ catalog_p33: "https://www.cardcow.com/415650/lutheran-college-eureka-south-dakot
 posting_p35: "https://www.facebook.com/permalink.php?story_fbid=pfbid02J6pk8KW5b5Y7EuiCwcxfdycDwHjQXcRN2yBAiWrvzLogJd3iReH53LejUnyf2uMQl&id=100063786450281"
 related:
   - "eureka-sanborn-fire-insurance-maps-1893-1921.md: the corner store and Lutheran College plans."
-  - "../../../website/img/photo-gallery.md: the early store exterior and the west end of the later canopy."
+  - "../../../website/img/photos/1892-eureka-hardware-store.jpg: the early store exterior."
+  - "../../../website/img/photos/1900s-eureka-duck-hunt.jpg: the west end of the later canopy."
 ---
 
 <!-- source_page: 26 -->

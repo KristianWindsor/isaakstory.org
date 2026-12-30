@@ -367,3 +367,8 @@
 /eureka/textures/2020/walls-height.webp  missing
 /eureka/textures/2020/walls.webp  missing
 /eureka/textures/2020/water.webp  missing
+
+# The photo and map galleries, retired on December 30, 2026
+/photo-gallery  /history/
+/map-gallery  /borders/
+/home/photographs.webp  missing
