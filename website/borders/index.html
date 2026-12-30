@@ -3,26 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Borders of Europe, 1700–2000 | IsaakStory.org</title>
-    <meta name="description" content="Move through the years and watch the borders of Prussia, Poland, Russia, Austria and their neighbors change, from 1700 to 2000. See who ruled the towns where the Isaak family lived.">
+    <meta name="theme-color" content="#fbf7ee">
+    <title>Borders of Europe, 1700–2026 | IsaakStory.org</title>
+    <meta name="description" content="Move through the years and watch the borders of Prussia, Poland, Russia, Austria and their neighbors change, from 1700 to 2026. See who ruled the towns where the Isaak family lived.">
     <link rel="canonical" href="https://isaakstory.org/borders/">
     <link rel="stylesheet" href="/borders/borders.css">
     <link rel="stylesheet" href="/history/links.css">
     <link rel="preload" href="/borders/data/map.json" as="fetch" crossorigin>
     <link rel="preload" href="/borders/data/story.json" as="fetch" crossorigin>
+    <link rel="preload" href="/globe/data/journey.json" as="fetch" crossorigin>
+    <link rel="preload" href="/globe/data/places.geojson" as="fetch" crossorigin>
     <script type="module" src="/borders/js/main.js"></script>
 </head>
 <body>
     <header>
         <a href="/">IsaakStory.org</a>
-        <h1>Borders of Europe, 1700–2000</h1>
+        <h1>Borders of Europe, 1700–2026</h1>
     </header>
     <main>
         <div id="stage">
             <canvas id="map" tabindex="0" role="application" aria-label="Map of Europe. Arrow keys move it, plus and minus zoom. The year slider and the place list below work without the map."></canvas>
             <nav id="views" aria-label="Zoom to">
-                <button data-view="center">Poland and Prussia</button>
+                <button data-view="center">Poland<span class="long"> and Prussia</span></button>
                 <button data-view="bessarabia">Bessarabia</button>
+                <button data-view="ukraine">Ukraine</button>
                 <button data-view="europe">Europe</button>
             </nav>
             <div id="zoom">
@@ -33,12 +37,12 @@
             <p id="loading">Loading the map…<noscript><br>It needs JavaScript.</noscript></p>
         </div>
         <section id="time" aria-label="Year">
-            <button id="earlier" aria-label="Previous event" title="Previous event">‹</button>
+            <button id="earlier" aria-label="Previous event" title="Previous event"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button>
             <span id="year" aria-hidden="true">1793</span>
-            <button id="later" aria-label="Next event" title="Next event">›</button>
-            <button id="play">Play</button>
+            <button id="later" aria-label="Next event" title="Next event"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
+            <button id="play"><svg class="start" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5Z"/></svg><svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13m8-13v13"/></svg><span>Play</span></button>
             <div id="track">
-                <input id="slider" type="range" min="1700" max="2000" step="1" value="1793" aria-label="Year">
+                <input id="slider" type="range" min="1700" max="2026" step="1" value="1793" aria-label="Year">
                 <div id="marks"></div>
             </div>
         </section>
@@ -50,6 +54,11 @@
                     <h2 id="title"></h2>
                     <p id="text"></p>
                 </div>
+            </section>
+            <section id="family" aria-labelledby="family-heading">
+                <h2 id="family-heading">The Isaaks</h2>
+                <ol id="residents"></ol>
+                <p id="family-note"></p>
             </section>
             <section aria-labelledby="titles-heading">
                 <h2 id="titles-heading">Names and rulers</h2>
@@ -67,14 +76,16 @@
             </section>
             <section id="about" aria-labelledby="about-heading">
                 <h2 id="about-heading">How accurate is this?</h2>
-                <p>Each year shows the borders as they stood on 31 December.</p>
+                <p>Each year shows the borders as they stood on 31 December. For 2026 it is 28 December, the latest day in the data.</p>
                 <p>Poland, Prussia, Russia and Bessarabia were checked most closely, against treaties, old maps and published areas. The partition borders of 1772 and 1793 were redrawn from the treaties and from Russian atlas sheets of the 1820s. Expect errors of about 5 kilometers there, and up to 25 in the south of the 1793 line. Western and southern Europe had a lighter check.</p>
                 <p>The front lines of 1914–17 and 1940–44 are approximate, and so are the edges of the Ottoman districts in Bessarabia before 1812. Most other wartime occupations and the smallest states are left out. Coastlines and rivers are modern.</p>
+                <p>Since 2022 the front in Ukraine follows a daily record of who held each town and village, so it can be off by a few kilometers between them. The Debaltseve salient at the end of 2014 and the land Ukraine held in Russia’s Kursk region at the end of 2024 are drawn approximately. Occupied land keeps the color of the country it belongs to, with stripes for the occupier.</p>
                 <p>The <a href="https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/topics/changing-borders-1700-2000.md">research notes</a> list the sources, the corrections and the open questions.</p>
-                <p>Map data courtesy of the <a href="https://www.openhistoricalmap.org/copyright">OpenHistoricalMap</a> project, in the public domain unless otherwise noted, and <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</p>
+                <p>Map data courtesy of the <a href="https://www.openhistoricalmap.org/copyright">OpenHistoricalMap</a> project, in the public domain unless otherwise noted, and <a href="https://www.naturalearthdata.com/">Natural Earth</a>. The front lines since 2022 contain information from <a href="https://github.com/zhukovyuri/VIINA">VIINA</a> (Yuri Zhukov and Natalie Ayers, Georgetown University, 2023, accessed 30 December 2026), which is made available here under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License</a>.</p>
                 <details>
                     <summary>Other credits</summary>
                     <p>Some of OpenHistoricalMap’s lines come from these sources under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY</a>. They are simplified here: <a href="https://data.humdata.org/dataset/cod-ab-ukr">OCHA</a> (Ukraine), <a href="https://centrodedescargas.cnig.es/CentroDescargas/">IGN–CNIG</a> (Spain), <a href="https://www.kartverket.no/">Kartverket</a> (Norway), the Surveying and Mapping Authority of the Republic of Slovenia, the <a href="https://maps.nls.uk/">National Library of Scotland</a>, the <a href="https://www.geodaten.bayern.de/">Bayerische Vermessungsverwaltung</a> and the French cadastre. Others come from <a href="https://github.com/duckarchive/map">duckarchive/map</a> (MIT License).</p>
+                    <p>The positions of the villages around Debaltseve and Sudzha come from © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, under the Open Database License.</p>
                 </details>
             </section>
         </aside>
