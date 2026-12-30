@@ -9,6 +9,10 @@ facts:
 
 Edward R. Isaak (1889–1978) was a merchant and amateur radio operator in [Eureka, South Dakota](eureka-south-dakota.md). He and John A. Gardner built the [Eureka Wireless Station](eureka-wireless-station.md), one of the first in the state. Edward took charge of the [family store](mewing-isaak-hardware.md) in 1917, while his brother was in the army, and became its sole proprietor in 1935.[^radio][^wireless][^shop][^clipping]
 
+![A man with dark hair and wire-rimmed glasses wears a suit and tie](../../research/sources/dakota/img/eureka-1887-1937/p011-edward-isaak.jpg)
+
+*Edward R. Isaak. [Eureka 1887–1937](../../research/sources/dakota/eureka-1887-1937.md#golden-jubilee-committee-chairmen), p. 11.*
+
 ## School in Eureka
 
 Edward was born on December 13, 1889, in McPherson County, South Dakota, the third child of [David Isaak](david-isaak-1860.md) and [Hanna Hetzler](hanna-hetzler-isaak-1861.md). His father became a partner in a hardware business in Eureka the following year. In 1901 Edward, his sister [Josephine](josephine-isaak-1885.md) and his brother [Albert](albert-isaak-1887.md) began helping in the shop.[^births][^shop]

@@ -184,7 +184,7 @@ The fire company roster lists **Salomon Isaak** among active members at its orga
 
 ### Family names in the jubilee photographs
 
-Search the raw [book transcription](../../sources/dakota/eureka-1887-1937.md#committees) for the names below. The portrait labels and several group keys are in HTML comments. Use the original photographs to check positions and the household records to distinguish namesakes.[^jub-portraits]
+The [jubilee portraits](../../sources/dakota/eureka-1887-1937.md#committees) and the groups on pp. 12, 197, 208 and 210 now appear with their names in the transcription. The fire department group on p. 213 is still indexed in an HTML comment. Use the photographs to check positions and the household records to distinguish namesakes.[^jub-portraits]
 
 | Page | Who to look for |
 |---|---|

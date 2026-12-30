@@ -231,6 +231,8 @@ check(str_contains(get('/history/anna-muster')[2], 'href="/history/anna-muster-1
 $picture = '![A view](/img/photos/1892-eureka-wheat-market.jpg';
 $plate = '../../research/sources/dakota/img/eureka-views/p30-wireless-room.jpg';
 $formats = [
+    "Open.\n\n![Ladies Aid](../../research/sources/dakota/img/eureka-1887-1937/p197-lutheran-ladies-aid.jpg)\n\n*Eureka, p. 197.*" =>
+        ['Open.', '<a href="/eureka/archive/p197-lutheran-ladies-aid.jpg"><img ', 'src="/img/screen/p197-lutheran-ladies-aid.webp"'],
     "Open.\n\n![A radio set]($plate)\n\n*Radio. Museum.*\n\n[Original]($plate)" =>
         ['Open.', 'src="/eureka/archive/p30-wireless-room.jpg"', 'href="https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/img/eureka-views/p30-wireless-room.jpg"'],
     "Open.[^1]\n\n[^1]: A note" => ['Open.', '<h2 id="references">References</h2>', '<li id="ref-1">A note'],

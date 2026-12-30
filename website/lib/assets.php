@@ -147,7 +147,7 @@ const FETCH_ON_HOVER = '<script type="speculationrules">{"prefetch":[{"where":{"
 // Show the copy of a large photograph that fits the screen, from img/screen, and open the full scan with a click
 function screenCopies(string $html): string
 {
-    return preg_replace_callback('~<img ([^>]*)src="(/img/(?:photos|maps)/([\w-]+)\.(?:jpg|png))"([^>]*)>~', function ($match) {
+    return preg_replace_callback('~<img ([^>]*)src="(/(?:img/(?:photos|maps)|eureka/archive)/([\w-]+)\.(?:jpg|png))"([^>]*)>~', function ($match) {
         [$image, $before, $scan, $name, $after] = $match;
         $copy = "/img/screen/$name.webp";
         return is_file(dirname(__DIR__) . $copy) ? "<a href=\"$scan\"><img {$before}src=\"$copy\"$after></a>" : $image;
