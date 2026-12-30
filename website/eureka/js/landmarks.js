@@ -194,17 +194,24 @@ function canopy(t, [x0, z0, x1, z1], y, trim, named) {
   const end = new Wall([x0, z1], [x0, z0]); t.signs.board(m, end, 0.25, 2.8, low + 2, low + 3.05, 0.08, "ISAAK'S", null, 'awning'); t.signs.board(m, end, 0.25, deep * 0.76, low + 0.2, low + 1.75, 0.08, '5 & 10¢ STORE', null, 'awning');
 }
 
-/** Grain elevator: tall crib or frame body, cupola with the leg and spouts, attached sheds. */
+/** Grain elevator: tall crib or frame body, cupola with the leg and spouts, attached sheds.
+ *  `measured` in data/looks.json gives heights from a photograph, in feet above the ground at the middle of the body.
+ *  Its `plan` is one outline for a body and sheds under a single roof, `cupola` the middle of the cupola,
+ *  and `turned` a cupola whose ridge runs across its longer side. */
 function elevator(t, b, rnd) {
-  const m = t.m, main = b.parts[0], iron = main.wall === 'iron', low = b.eaves < 24;
+  const own = t.looks[b.id]?.measured, seen = own?.years.includes(t.year) ? own : null;
+  const m = t.m, main = seen?.plan ? { ...b.parts[0], poly: seen.plan } : b.parts[0], iron = main.wall === 'iron', low = b.eaves < 24;
   const paint = iron ? null : rnd.pick([[L.weathered, shade(RAW, 1.2)], [L.weathered, shade(RAW, 1.05)], [L.clapboard, rgb(0x8d4434)], [L.clapboard, rgb(0x97503d)], [L.clapboard, rgb(0xd9d0ba)]]);
-  const look = t.look(b, main, rnd); if (paint) { [look.wall, look.wallColor] = paint; look.trim = look.wall === L.weathered ? shade(look.wallColor, 0.84) : rgb(0xe4ddcb); }
-  const f = new Frame(gridAngle(main.poly), ...main.poly[0]), r = bounds(f.poly(main.poly)), wu = r[2] - r[0], wv = r[3] - r[1], along = wu > wv ? 'u' : 'v', span = Math.min(wu, wv), lv = t.level(main.poly, 1.6), eave = lv.floor + b.eaves - (low ? 0 : 1);
+  const look = t.look(b, main, rnd); if (paint && !t.looks[b.id]?.paint) { [look.wall, look.wallColor] = paint; look.trim = look.wall === L.weathered ? shade(look.wallColor, 0.84) : rgb(0xe4ddcb); }
+  const f = new Frame(gridAngle(main.poly), ...main.poly[0]), r = bounds(f.poly(main.poly)), wu = r[2] - r[0], wv = r[3] - r[1], along = wu > wv ? 'u' : 'v', span = Math.min(wu, wv), lv = t.level(main.poly, 1.6), grade = t.ground(...centroid(main.poly)), usual = seen?.pitch ?? (low ? 0.5 : 0.62);
+  if (seen) lv.floor = lv.foot + 1.2; // the siding runs down to the ground
+  const eave = seen ? grade + seen.eaves : lv.floor + b.eaves - (low ? 0 : 1);
   const rectPoly = f.rect(r), list = t.shell(rectPoly, lv.foot, lv.floor, eave, look), style = { ...look, edge: look.trim, soffit: shade(look.wallColor, 0.7), barge: false };
-  const c = b.tower, cr = bounds(f.poly(c.poly)), cu = cr[2] - cr[0], cv = cr[3] - cr[1], crown = cu > cv ? 'u' : 'v';
+  const c = b.tower, [px, pz] = centroid(c.poly), [qx, qz] = seen?.cupola ?? [px, pz], cr = bounds(f.poly(c.poly.map(([x, z]) => [x + qx - px, z + qz - pz]))), cu = cr[2] - cr[0], cv = cr[3] - cr[1], crown = cu > cv === !seen?.turned ? 'u' : 'v';
   const axis = t.looks[b.id]?.ridgeWithCupola?.includes(t.year) ? crown : along;
-  const hipped = b.roof_shape === 'hip', ridge = hipped ? hip(m, f, r, eave, 0.55, style, { over: 1 }) : gable(m, f, r, eave, axis, low ? 0.5 : 0.62, style, { over: 0.9 });
-  const half = Math.min(cu, cv) / 2, rise = half * 0.6, cTop = Math.max(lv.floor + c.top - rise, ridge + 1.5);
+  const slope = seen?.ridge ? (seen.ridge - seen.eaves) * 2 / (axis === 'u' ? wv : wu) : usual;
+  const hipped = b.roof_shape === 'hip', ridge = hipped ? hip(m, f, r, eave, 0.55, style, { over: 1 }) : gable(m, f, r, eave, axis, slope, style, { over: 0.9 });
+  const half = (seen?.turned ? Math.max(cu, cv) : Math.min(cu, cv)) / 2, rise = half * 0.6, cTop = Math.max((seen ? grade + seen.top : lv.floor + c.top) - rise, ridge + 1.5);
   // the cupola rises through the roof
   const cp = walls(f.rect(cr)), from = eave - 1.5;
   for (const w of cp) {
@@ -216,17 +223,17 @@ function elevator(t, b, rnd) {
   const [tx, tz] = [0.9629, -0.2698], [cx, cz] = centroid(main.poly), d = 0.9629 * (cx - 663) - 0.2698 * cz, sgn = d < 0 ? 1 : -1;
   for (const w of list) {
     const trackSide = (w.n[0] * tx + w.n[1] * tz) * sgn > 0.9;
-    if (trackSide) { const s = w.len * 0.5, y0 = lv.floor + Math.min(b.eaves * 0.62, 24), p = w.at(s, y0, 0.2), q = w.at(s, Math.max(lv.floor + 13, y0 - 8), 5.5); m.beam(p, q, 0.75, L.tin, [0.75, 0.74, 0.7]); w.block(m, s - 0.9, s + 0.9, y0 - 0.9, y0 + 0.9, 0.3, L.paint, look.trim); if (t.open(w, w.len * 0.24)) barnDoor(m, w, w.len * 0.24, lv.floor + 2.4, 4.4, 6.4, { color: shade(look.wallColor, 0.9), trim: look.trim, sliding: true, layer: look.wall === L.corrugated ? L.batten : look.wall }); }
+    if (trackSide) { const s = w.len * 0.5, y0 = lv.floor + Math.min((seen?.eaves ?? b.eaves) * 0.62, 24), p = w.at(s, y0, 0.2), q = w.at(s, Math.min(y0 - 1, Math.max(lv.floor + 13, y0 - 8)), 5.5); m.beam(p, q, 0.75, L.tin, [0.75, 0.74, 0.7]); w.block(m, s - 0.9, s + 0.9, y0 - 0.9, y0 + 0.9, 0.3, L.paint, look.trim); if (t.open(w, w.len * 0.24)) barnDoor(m, w, w.len * 0.24, lv.floor + 2.4, 4.4, 6.4, { color: shade(look.wallColor, 0.9), trim: look.trim, sliding: true, layer: look.wall === L.corrugated ? L.batten : look.wall }); }
     else if (Math.abs(w.n[0] * tx + w.n[1] * tz) < 0.3 && b.eaves > 14 && t.open(w, w.len / 2, 6)) sash(m, w, w.len / 2, eave - 1.5, 2.2, Math.min(3.2, ridge - eave - 2.6 + 2), { trim: look.trim, bars: 2, glass: 'dark' });
   }
   t.ridge = null;
   const info = { b: { ...b, kind: 'elevator', form: 'elevator' }, look, face: [-0.963 * sgn, 0.27 * sgn], main, lv: { foot: lv.foot, floor: lv.floor - 1.1 }, rnd, top: eave };
-  for (const p of b.parts) if (p !== main) {
+  for (const p of b.parts.slice(1)) if (!seen?.plan) {
     if (p.porch) t.canopy(info.b, p, rnd, look);
     else if (t.looks[b.id]?.evenEaves?.includes(t.year)) { // one roof line with the main body
       t.shell(p.poly, lv.foot, lv.floor, eave, look);
-      gable(m, f, bounds(f.poly(p.poly)), eave, along, low ? 0.5 : 0.62, style, { over: 0.9 });
-    } else t.wing({ ...info, main: { ...main, height: b.eaves } }, p); }
+      gable(m, f, bounds(f.poly(p.poly)), eave, along, slope, style, { over: 0.9 });
+    } else t.wing({ ...info, main: { ...main, height: seen?.eaves ?? b.eaves } }, p); }
 }
 
 /** Combination depot with living rooms over the office, wide bracketed eaves toward the track. */

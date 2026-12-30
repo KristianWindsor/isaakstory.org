@@ -46,6 +46,7 @@
     "census-1940": { "title": "1940 census, population of Eureka 1920–1940", "url": "https://www2.census.gov/library/publications/decennial/1940/population-volume-1/33973538v1ch08.pdf" },
     "population-2025": { "title": "Population estimates for South Dakota towns, 2020 to 2025", "note": "U.S. Census Bureau", "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025_46.csv" },
     "herreid": { "title": "Charles N. Herreid", "note": "National Governors Association", "url": "https://www.nga.org/governor/charles-n-herreid/" },
+    "elevator-fire": { "title": "American Elevator and Grain Trade, 15 August 1896, p. 57", "note": "Fire at John Ell & Co.’s elevator", "url": "https://archive.org/details/CAT31053470064/page/n18/mode/1up" },
     "miller-1900": { "title": "“Eureka, South Dakota”, Northwestern Miller, February 1900", "repo": "research/sources/dakota/eureka-south-dakota-northwestern-miller-1900.md" },
     "robinson": { "title": "Doane Robinson, History of South Dakota (1904), pp. 1782–83", "url": "https://archive.org/details/historyofsouthda02robi/page/1782/mode/1up" },
     "city-history": { "title": "City of Eureka, “From the Beginning”", "url": "https://www.eurekasd.com/our-community" },

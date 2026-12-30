@@ -9,7 +9,7 @@ Grain elevators lined both sides of the Chicago, Milwaukee & St. Paul Railway in
 
 ![Switches and freight cars between a long row of wooden grain buildings and an elevator across the tracks](../../research/sources/dakota/img/eureka-south-dakota-northwestern-miller-1900/p425-grain-warehouses.jpg)
 
-*[The view along the tracks toward Main Street](/eureka/#1898/photo/rail). The freight cars stand on the sidings beside the grain houses. Published in [The Northwestern Miller, February 28, 1900](https://books.google.com/books?id=B6HAkaPWybAC&pg=PA425).[^yard]*
+*[The view along the tracks toward Main Street](/eureka/#1893/photo/rail). The freight cars stand on the sidings beside the grain houses. Published in [The Northwestern Miller, February 28, 1900](https://books.google.com/books?id=B6HAkaPWybAC&pg=PA425).[^yard]*
 
 ## The end of the line
 
