@@ -34,20 +34,20 @@ In 1896 the family made bricks from clay on a neighbor’s land, mixing it with 
 
 ## Family and later life
 
-Christina had twelve children, nine of whom were living in 1910.[^census][^children][^kulm][^chart]
+Christina had twelve children, nine of whom were living in 1910.[^census][^children][^kulm][^deaths-index][^mary][^flegel][^chart]
 
 | Child | Born | Later life |
 |---|---|---|
 | Otto | c. 1881 | Died at Gnadenfeld on January 12, 1884 |
-| Mathilda | July 3, 1882 | Married Gottlieb Hanneld |
-| Otto | October 22, 1885 | Banker at Kulm, later in insurance at Fargo |
-| Nathaniel | February 1, 1888 | Grain dealer at Kulm |
-| Mary | March 1890 | Married name Hiller. Lived in Sacramento, California |
-| Reinhold | April 1892 | Mechanic at Ashley |
+| Mathilda | July 3, 1882 | Married Gottlieb Hanneld. Died August 5, 1968 |
+| Otto | October 22, 1885 | Banker at Kulm, later in insurance at Fargo. Died March 12, 1971 |
+| Nathaniel | February 1, 1888 | Grain dealer at Kulm. Died November 23, 1985 |
+| Mary | March 22, 1890 | Married Jacob Bader in 1909 and later John Hiller. Lived in Sacramento, California. Died August 26, 1980 |
+| Reinhold | April 23, 1892 | Mechanic at Ashley. Died in 1978 |
 | Edward | October 23, 1895 | Died February 2, 1943 |
-| John | January 15, 1898 | Watchmaker at Kulm |
-| William | March 20, 1900 | Farmer and painter at Kulm |
-| Albert | c. 1903 | Died before 1957 |
+| John | January 15, 1898 | Watchmaker at Kulm. Died May 22, 1988 |
+| William | March 20, 1900 | Farmer and painter at Kulm. Died May 2, 1977 |
+| Albert | April 11, 1903 | Died at Rochester, Minnesota, February 20, 1934 |
 
 Like his father, Gottlieb was known as a skilled blacksmith who could weld the tine of a hay fork. In 1919 he and Christina sold their equipment and moved to a new house in Kulm.[^kulm] She died on November 30, 1930. He later married the widow Julia Neumann.[^flegel] Gottlieb died on September 8, 1947, at the age of 87.[^deaths]
 
@@ -61,11 +61,13 @@ Gottlieb’s account appeared as “From Bessarabia to Northern Dakota: A Family
 [^birth]: [Bessarabian births, 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt), Odessa Digital Library, “Isaak, Gottlieb,” p. 359, no. 42. · [Parish records](../../research/sources/bessarabia/kulm-parish-records-1824-1885.md#births)
 [^christina]: [Bessarabian births, 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt), Odessa Digital Library, “Bich, Christine,” p. 375, no. 14.
 [^children]: [Bessarabian births, 1880–85](https://www.odessa3.org/collections/stpete/bess/link/bes188xb.txt), Odessa Digital Library, “Isaak, Mathilde,” p. 558, no. 20, and “Isaak, Otto,” p. 615, no. 17.
+[^deaths-index]: Germans from Russia Heritage Society, obituary index, [Mathilda (Isaak) Hanneld](https://www.grhs.org/Documents/Uploads/obit_h_1_may_2024.pdf#page=188), [Mary Hiller](https://www.grhs.org/Documents/Uploads/obit_h_1_may_2024.pdf#page=826), [Albert Edward](https://www.grhs.org/Documents/Uploads/obit_i_1_may_2024.pdf#page=36), [John](https://www.grhs.org/Documents/Uploads/obit_i_1_may_2024.pdf#page=40), [Nathaniel G.](https://www.grhs.org/Documents/Uploads/obit_i_1_may_2024.pdf#page=41), [Otto and Reinhold](https://www.grhs.org/Documents/Uploads/obit_i_1_may_2024.pdf#page=42) and [William G.](https://www.grhs.org/Documents/Uploads/obit_i_1_may_2024.pdf#page=43) Isaak. · [Transcription](../../research/sources/dakota/grhs-obituary-indexes-isaak-family-tree.md) · [Research notes](../../research/dossiers/people/christian-isaak-1821.md#gottlieb-18601947)
+[^mary]: [Maria Hiller](https://www.wikitree.com/wiki/Isaak-90), WikiTree, citing North Dakota marriage records and [Find a Grave](https://www.findagrave.com/memorial/95919709). · [Research notes](../../research/dossiers/people/christian-isaak-1821.md#gottlieb-18601947)
 [^otto]: [Bessarabian deaths, 1880–85](https://www.odessa3.org/collections/stpete/bess/link/bes188xd.txt), Odessa Digital Library, “Isaak, Otto,” p. 621, no. 3.
 [^kulm]: [*1892 to 1957 Kulm, N. Dak.*](https://www.odessa3.org/collections/towns/link/kulm57.txt), transcribed by Allen E. Konrad, Odessa Digital Library, sketches 86 and 121–124.
 [^patents]: Bureau of Land Management, [homestead 3669](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D118777027934575403), March 15, 1898, and [timber culture 1843](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D8232985238496375699), November 16, 1898. · [Patent register](../../research/sources/dakota/federal-land-patents-isaak-schulz-1880-1913.md)
 [^census]: U.S. census, McIntosh County, North Dakota, [1900](https://archive.org/details/12thcensusofpopu1229unit/page/n438/mode/1up), enumeration district 219, sheet 3, dwelling 36, and [1910](https://archive.org/details/13thcensus1910po1143unit/page/n1187/mode/1up), enumeration district 77, sheet 8B, dwelling 92. · [Transcription](../../research/sources/dakota/christian-isaak-family-census-1900-1910.md)
 [^chart]: [Richard A. Isaak](richard-isaak-1894.md#the-isaak-family-tree), [Isaak family tree](../../research/sources/dakota/isaak-family-tree-1952.md), Bismarck, March 8, 1952.
-[^flegel]: Arthur E. Flegel, *Extended Relationships of the Kulm, Leipzig, Tarutino Communities in Bessarabia, Russia* (Fargo: North Dakota State University Libraries, 2005), p. 322, as cited on [WikiTree](https://www.wikitree.com/wiki/Isaak-169).
+[^flegel]: Arthur E. Flegel, *Extended Relationships of the Kulm, Leipzig, Tarutino Communities in Bessarabia, Russia* (Fargo: North Dakota State University Libraries, 2005), pp. 320–21, as cited on [WikiTree](https://www.wikitree.com/wiki/Isaak-169).
 [^deaths]: [Kulm Diamond Jubilee supplement, 1892–1967](https://www.odessa3.org/collections/towns/link/kulm67.txt), transcribed by Allen E. Konrad, Odessa Digital Library, deaths of 1930, 1943 and 1947.
 [^father]: 1900 U.S. census, McIntosh County, enumeration district 218, [sheet 11B](https://archive.org/details/12thcensusofpopu1229unit/page/n423/mode/1up), line 54. [Bessarabian deaths, 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xd.txt), “Isaak, Wilhelmine.” · [Transcription](../../research/sources/dakota/christian-isaak-family-census-1900-1910.md) · [Research notes](../../research/dossiers/people/christian-isaak-1821.md#emigration-in-1886)

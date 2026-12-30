@@ -30,6 +30,8 @@ The first ID in `line` is the root. The remaining IDs follow Karl’s branch to 
 
 A spouse can have a family of their own. Keep the marriage on the spouse’s entry and add their parents there, as for Louise Schulz. Their family joins the same sector through the marriage. The older generation sits one level below the spouse. The path from the trunk follows the marriage and runs down the limb to the parents. The connection finder still uses the recorded parents for descent.
 
+Someone can also descend from one branch and marry into another, as Eldor Bohrer did. Enter both `partner` and `parents`. They stand beside their spouse. If that is no higher than their own parents, no limb joins them and the close view of either leaves the other out. The panel still lists them, and the connection finder draws a line between them.
+
 ## Turning and focusing the tree
 
 Drag sideways to spin the tree on its vertical axis. A quick drag coasts briefly. The arrows beside the current branch name turn to the next of the five families. Hold Shift or choose the pan tool to move across the tree. Zoom with the wheel, pinch gesture or + and − buttons.

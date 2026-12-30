@@ -68,18 +68,18 @@ From about 1915 he lived with his daughter [Magdalena Sailer](magdalena-isaak-sa
 
 ## Family
 
-Two of the twelve children, both boys, died in Russia.[^obituary] Simon was thirteen months old.[^simon] The other’s name isn’t known. The other ten grew up.[^children]
+Two of the twelve children, both boys, died in Russia.[^obituary] One, Simon, lived thirteen months.[^simon] The other ten grew up.[^children][^deaths]
 
 | Child | Life |
 |---|---|
 | Regina | February 7, 1856 – December 12, 1921. Married Johannes Klein, a blacksmith and the organist of Zion Lutheran Church |
-| Jacob | Born December 7, 1858. Farmed near Pollock, South Dakota |
+| Jacob | December 7, 1858 – November 17, 1920. Farmed near Pollock, South Dakota |
 | [David](david-isaak-1860.md) | April 17, 1860 – December 21, 1917. Kept the store in Eureka |
-| Daniel | Born May 11, 1862. Homesteaded in Mercer County |
-| [Solomon](solomon-isaak-1865.md) | 1865–1941. Farmed in Mercer County, then dealt in grain in Eureka |
-| Wilhelmine | Born about 1866, died January 9, 1899. Married Samuel Sprecher |
+| Daniel | May 11, 1862 – October 18, 1928. Homesteaded in Mercer County |
+| [Solomon](solomon-isaak-1865.md) | February 28, 1865 – December 29, 1941. Farmed in Mercer County, then dealt in grain in Eureka |
+| Wilhelmine | About 1866 – January 9, 1899. Married Samuel Sprecher |
 | [Magdalena](magdalena-isaak-sailer-1869.md) | February 9, 1869 – June 23, 1940. Married [Adam Sailer](adam-sailer-1864.md), a partner in the store.[^magdalena] |
-| Emilie | Born 1872, died June 23, 1914. Married Friedrich Netzer |
+| Emilie | 1872 – June 23, 1914. Married Friedrich Netzer |
 | [Antonia](/family-tree/#person/c161) | May 17, 1876 – September 20, 1958. Married [Otto Bruntsch](otto-bruntsch-1874.md), a Lutheran pastor.[^antonia] |
 | Emanuel | May 8, 1880 – April 3, 1949. Taught in church schools in Wisconsin and Iowa |
 
@@ -116,6 +116,7 @@ It isn’t the only memoir by a Gottlieb Isaak from Kulm. [Another man of that n
 [^wedding]: [“Die erste goldene Hochzeit in Eureka”](https://www.loc.gov/resource/sn99062854/1904-12-21/ed-1/?sp=5&r=0.284,0.116,0.234,0.153,0) (“The First Golden Wedding in Eureka”), *Die Eureka Post*, December 21, 1904, p. 5. · [English translation](../../research/sources/dakota/gottlieb-isaak-golden-wedding-1904.md)
 [^simon]: Index of [Bessarabian deaths, 1850–59](https://www.odessa3.org/collections/stpete/bess/link/bes185xd.txt), Odessa Digital Library, “Isaak, Simon,” Kulm, August 24, 1858. · [Parish records](../../research/sources/bessarabia/kulm-parish-records-1824-1885.md#deaths)
 [^children]: Indexes of Bessarabian births, [1850–59](https://www.odessa3.org/collections/stpete/bess/link/bes185xb.txt), [1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt) and [1870–79](https://www.odessa3.org/collections/stpete/bess/link/bes187xb.txt), and of [Eureka Lutheran deaths](https://odessa3.org/collections/churches/link/eurekad.txt), nos. 153 and 339, Odessa Digital Library, the Klein gravestone in [Zion Lutheran Cemetery](zion-lutheran-cemetery-eureka.md), and the [family tree of 1952](../../research/sources/dakota/isaak-family-tree-1952.md#gottlieb-and-louise-schulz). · [Research notes](../../research/dossiers/people/gottlieb-isaak-1834.md#how-many-children)
+[^deaths]: Germans from Russia Heritage Society, obituary index, [Regina (Isaak) Klein](https://www.grhs.org/Documents/Uploads/obit_k_1_may_2024.pdf#page=465) and [Daniel Isaak](https://www.grhs.org/Documents/Uploads/obit_i_1_may_2024.pdf#page=36). [Jakob Isaak](https://www.findagrave.com/memorial/102920039/jakob-isaak), Spring Valley Cemetery, Find a Grave. · [Transcription](../../research/sources/dakota/grhs-obituary-indexes-isaak-family-tree.md) · [Research notes](../../research/dossiers/people/gottlieb-isaak-1834.md#the-ten-children-on-the-chart)
 [^younger]: “From Bessarabia to Northern Dakota,” in Everett C. Albers and D. Jerome Tweton, eds., *The Way It Was: The North Dakota Frontier Experience*, book 4 (1999), pp. 33–40. For his parents, see the index of [Bessarabian births, 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt), Odessa Digital Library, “Isaak, Gottlieb,” June 22, 1860.
 [^district]: [*Dakota Lawmakers*](https://ndlegis.gov/sites/default/files/resource/library/dakota-lawmakers.pdf#page=40), p. 40, August and Gottlieb Isaak, and [North Dakota House roster, 1917](https://www.ndlegis.gov/assembly/15-1917/regular/journals/1917-house-journal.pdf#page=8), District 48.
 [^legislator]: *North Dakota Blue Book*, 1942, [p. 45](https://digitalhorizonsonline.org/digital/api/collection/ndbb/id/20724/download#page=49), and [Gottlieb Isaak, born 1883](https://ndgenweb.com/mercer/Isaak/GottliebIsaak1883history.htm), NDGenWeb. · [Research notes](../../research/dossiers/people/gottlieb-isaak-1834.md#others-with-this-name)

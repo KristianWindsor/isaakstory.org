@@ -5,7 +5,7 @@ narrator: "Gottlieb Isaak (1860–1947) — first-person immigration account"
 place: "Kulm, Bessarabia → Baltimore → Dakota Territory (Scotland, then near Ellendale / Kulm, ND)"
 period: "events 1886–1898"
 people: "Gottlieb Isaak (1860–1947) · father Christian Isaak (1821–1912) · mother Wilhelmina Selcho (1827–1867) · wife Christina Beich · brothers Gottfried (1868–1956) and Johann (emigrated 1877)"
-do_not_confuse: "This Gottlieb (1860–1947) ≠ the story's Gottlieb Isaak (1834–1921). This Gottfried (1868–1956) ≠ the story's Gottfried Isaak (1820–1890)."
+do_not_confuse: "This Gottlieb (1860–1947) ≠ the story's Gottlieb Isaak (1834–1921). This Gottfried (1868–1956) ≠ the story's Gottfried Isaak (born 1820)."
 source_citation: "'From Bessarabia to Northern Dakota: A Family's Journey,' in The Way It Was: The North Dakota Frontier Experience, Book Four: Germans from Russia Settlers, eds. Everett C. Albers & D. Jerome Tweton (Grass Roots Press, Fessenden, ND, 1999), pp. 33–40."
 shared_by: "Robert Roloff, on Ancestry, 14 Mar 2009"
 source_url: "https://www.ancestry.com/mediaui-viewer/collection/1030/tree/1307170/person/-1848050511/media/9f43011e-fa7c-4d32-aaf5-76176b677ec0"
@@ -26,7 +26,7 @@ note: "Lightly cleaned from an OCR'd book excerpt; facts/names/dates preserved, 
 >      └─ Gottlieb Isaak (1834–1921)         ← the story's Gottlieb
 > ```
 >
-> The **Gottfried Isaak (1868–1956)** here (the narrator's younger brother) is likewise **not** the story's **Gottfried Isaak (1820–1890)**.
+> The **Gottfried Isaak (1868–1956)** here (the narrator's younger brother) is likewise **not** the story's **Gottfried Isaak (born 1820)**.
 >
 > Also: *"the Schultz farm"* mentioned below may be the story's Gottlieb's in-laws (Louisa / Wilhelm Schulz) — unconfirmed.
 
