@@ -2,15 +2,16 @@
 import { inYear, project } from './geo.js';
 import { CELL, Taken, USED, code, findRoom, readCells } from './labels.js';
 
-// Soft tints of six hues that stay apart for color-blind readers, as on a hand-colored atlas. Everyone else is neutral.
+// Muted tints of six hues, as on an old hand-colored atlas. Neighbors differ in lightness as well as hue, so that
+// color-blind readers can tell them apart. Everyone else is neutral.
 export const COLORS = {
-    de: '#a2c4ea', dd: '#84a4d0', pl: '#eda8bc', cr: '#eda8bc', ru: '#629f88',
-    at: '#efd98e', tr: '#d18a58', ro: '#b4a0da',
+    de: '#b5cde1', dd: '#9ab1ca', pl: '#d4a8ae', cr: '#d4a8ae', ru: '#6e9386',
+    at: '#e3d099', tr: '#cda288', ro: '#c6c0dd',
 };
 // Deeper shades of the same hues, for the band inside each border and for stripes
 export const EDGES = {
-    de: '#5f8fca', dd: '#4a71a8', pl: '#cf6f8c', cr: '#cf6f8c', ru: '#33735b',
-    at: '#c8a33c', tr: '#a85c2c', ro: '#8467b8',
+    de: '#7395b1', dd: '#62809d', pl: '#af7780', cr: '#af7780', ru: '#396154',
+    at: '#b59e5f', tr: '#a36f54', ro: '#8f87ae',
 };
 // The globe's paper, sea and shore
 const NEUTRAL = '#e9dfc8', OUTSIDE = '#f3ecdc', SEA = '#d2dedb', SHORE = '#4f6d70', RIVER = '#6f97a3';
