@@ -113,6 +113,24 @@ Between stops the camera makes one flight, from wherever it is straight to the n
 
 From the photographs the tour uses `album.open(view, year)`, `close()`, `mix()`, `mark()` and `about()`, and reads `views`, `view`, `ready`, `split`, `showing` and `dialog`. From the viewfinder it uses `hold()` and `release()`, reads `held`, `move` and `view`, and sets `touring` while it has the camera. Another way of comparing photographs that offers the same will inherit the stops.
 
+### Change the tour
+
+Reorder, add or drop stops with [tour.mjs](../scripts/tour.mjs). It builds the towns without a browser and flies every move in a few seconds.
+
+```sh
+deno run --allow-read --allow-write --allow-env --allow-run scripts/tour.mjs order 1,2,6,7,5,3,4,8-20 --write
+```
+
+Name every stop in its new order, by ID or by its present number, and ranges such as `8-20`. For a new photograph, add its stop to tour.json first. To drop a stop, add `--drop` and take its photograph out of views.json, since every outdoor photograph has to be in the tour. Then the script:
+
+- chooses each stop’s year among its photograph’s years, so that as little as possible changes on the screen when the town changes year. `--keep-years` keeps them. The first stop stays in the year the town opens in (`start` in surveys.json), and the script says so if the first photograph doesn’t show that year.
+- drops crossings between stops that are no longer neighbors, and adds one where a move would show no town for more than about half a second either way. It leaves crossings set by hand alone unless asked to `--replace` them, and says so where no crossing helps.
+- reports every move both ways, and lists the text written for other neighbors or another year: the opening sentence, the button, an answer that leads on, any “Remember” or “We’ll see”, and sentences that name a year.
+
+Reword what it lists and run `report` again. Reworded lines drop off the list. Then film the moves that changed with [record-tour.mjs](../scripts/record-tour.mjs) for a last look. `deno run --allow-all scripts/record-tour.mjs 3-6` films every move between stops 3 and 6, both ways, from a copy of the site at http://localhost:8000. Without `--write`, the `order`, `years` and `crossings` commands save nothing. `tour.mjs check` runs with the other checks.
+
+In the report, “change” is how much of the screen beside the card changes as the old frame, photograph and all, dissolves into the town of the next year. More than 8% is a visible jump. “No town” is how long the camera shows no building large enough to notice on the way. Both measures know the buildings’ outlines and heights, but not trees, people or paint, so watch the film before calling a move smooth. `--since` names the version of tour.json the text was written for, by default `origin/main`, and `--tour` reads another file.
+
 ## Read a plan
 
 Plan points are feet east and south of the centre of Main and Second. In 3D these become X and Z, with Y up. At Second, the north edge of 100-foot Main is at −50 and the west edge of 66-foot Second at −33. Check against the plats, especially across the railroad and where the grid shifts.
