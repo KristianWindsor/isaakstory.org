@@ -535,7 +535,7 @@ export class Builder {
 
   /** An open bell turret on a ridge. `at` is its place and `top` its peak, in feet above the floor. */
   bells({ lv, look }, { at: [x, z], top, wide }) {
-    const m = this.m, f = new Frame(), r = wide / 2, peak = lv.floor + top, eave = peak - wide * .93, base = eave - wide * .78;
+    const m = this.m, f = new Frame(), r = wide / 2, peak = lv.floor + top, eave = peak - wide * .665, base = peak - wide * 1.71;
     m.prism(f.rect([x - r, z - r, x + r, z + r]), base - 3.5, base, look.wall, look.wallColor);
     for (const [u, v] of f.rect([x - r + .2, z - r + .2, x + r - .2, z + r - .2])) post(m, u, v, base, eave, look.trim, .18, true);
     bell(m, x, z, base + .3, wide * .22, eave - .1);
