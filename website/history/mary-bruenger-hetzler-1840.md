@@ -22,7 +22,7 @@ Hanna was born in February 1861,[^hanna] Henry about 1862 and Matilda about 1868
 
 By July 1873 Henry was a missionary at Sherrill’s Mound, Iowa.[^sherrill] August was born in Iowa about that time and Eli, later known as John,[^will] about 1875. In 1880 the family lived on Walnut Street in Muscatine. Mary had five children at home, from Eli, who was five, to Hanna.[^census-1880]
 
-By 1883 Henry was at Scotland, in Dakota Territory.[^scotland] Hanna married [David Isaak](david-isaak-1860.md) there that August.[^hanna] Matilda married Fred W. Schamber in December 1885.[^schamber]
+In 1882 Henry became pastor at Scotland, in Dakota Territory.[^obituary][^scotland] Hanna married [David Isaak](david-isaak-1860.md) there in August 1883.[^hanna] Matilda married Fred W. Schamber in December 1885.[^schamber]
 
 In August 1886 Henry was appointed to McPherson County.[^mcpherson] Hanna, David and their baby, [Josephine](josephine-isaak-1885.md), spent the next winter and spring with the Hetzlers, five miles north of where [Eureka](eureka-south-dakota.md) would soon be founded.[^sketch]
 

@@ -22,7 +22,7 @@ Hanna Katharina Friederika Hetzler[^family-1905] was born on February 24, 1861,[
 
 By the time she was twelve her father was a missionary preacher at Sherrill’s Mound, Iowa.[^sherrill] The family then lived in Muscatine, where Hanna was still at home at nineteen with two sisters and two brothers.[^census-1880] She had seven years of schooling.[^census-1940]
 
-By 1883 her father was at Scotland, South Dakota,[^scotland] where he preached to German settlers from Russia.[^eleven] On August 30 of that year Hanna married David Isaak, a young farmer from Bessarabia, at Scotland.[^obituary]
+In 1882 her father became pastor at Scotland, South Dakota,[^hetzler][^scotland] where he preached to German settlers from Russia.[^eleven] Hanna married David Isaak, a young farmer from Bessarabia, there on August 30, 1883.[^obituary]
 
 ## Going north
 

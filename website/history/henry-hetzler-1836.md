@@ -20,7 +20,7 @@ Their first five children, Mary, Hanna, Henry, Matilda and Amelia, were born in 
 
 ## Civil War
 
-Henry enlisted in 1861[^obituary] and served as a private in Company K of the 21st Missouri Infantry,[^soldier] a company raised in Lewis County. On April 6, 1862, at the Battle of Shiloh, the regiment marched out at about six in the morning to meet the Confederate attack.[^company] A bullet struck the New Testament in Henry’s vest pocket and glanced off, and the book saved his life. He was discharged in February 1865.[^obituary]
+Henry enlisted in 1861[^obituary] and served as a private in Company K of the 21st Missouri Infantry,[^soldier] a company raised in Lewis County. On April 6, 1862, at the Battle of Shiloh, the regiment marched out early in the morning to meet the Confederate attack.[^company] A bullet struck the New Testament in Henry’s vest pocket and glanced off, and the book saved his life. He was discharged in February 1865.[^obituary]
 
 Hanna’s granddaughter [Allegra McBirney](allegra-mcbirney-1927.md) told the story too. In her version Henry volunteered “because of his deep desire to preserve unity in his new country,” carried the book in his shirt pocket and became a preacher in gratitude.[^allegra]
 
@@ -38,7 +38,7 @@ Two of his daughters married in these years. Hanna and David Isaak were wed at S
 
 In August 1886 the society appointed Henry to McPherson County, where new settlements had no minister.[^mcpherson][^eleven] David and Hanna, on their way north with their baby, spent that winter with the Hetzlers five miles beyond the site of Eureka.[^sketch] By January 1888 his field covered four counties on both sides of what became the state line.[^four-counties] He had as many as twelve preaching stations.[^letter]
 
-In 1889 he received title to two quarter sections north of Eureka.[^land] When Fred Mehlhaff and Margaretha Bochee came to town to be married, they were told that the minister was out on his claim. They drove out, couldn’t find him and had a justice of the peace perform the ceremony.[^mehlhaff]
+In 1889 he received title to two quarter sections north of Eureka.[^land] By 1910 a lake north of the town was known as Hetzler Lake.[^lake] When Fred Mehlhaff and Margaretha Bochee came to town to be married, they were told that the minister was out on his claim. They drove out, couldn’t find him and had a justice of the peace perform the ceremony.[^mehlhaff]
 
 About 1888 Mary fell gravely ill, and Henry gave up his churches to [care for her](mary-bruenger-hetzler-1840.md#illness). She died on January 31, 1890.[^letter] Later that year he married Maria, who was born in Ohio.[^obituary][^census-1900]
 
@@ -54,9 +54,9 @@ When one of his daughters married, the minister they had asked couldn’t come, 
 
 By 1900 Henry had retired and owned a house on Fourth Street in Eureka.[^census-1900] As late as May 1903 he conducted a funeral eleven miles northwest of town.[^diede]
 
-He fell ill on October 10, 1903, and died of a hemorrhage of the lungs three days later. The funeral was held in the Presbyterian church, which he had attended regularly. One sermon was in German and one in English. Both were on a verse he had chosen about a year before: “For me to live is Christ, and to die is gain.” Six ministers carried the coffin, among them [Heinrich Reinhardt](heinrich-reinhardt.md) of Zion Lutheran Church. All seven of Henry’s children survived him.[^obituary][^will]
+He fell ill on October 10, 1903, and died of a hemorrhage of the lungs on October 13. The funeral was held in the Presbyterian church, which he had attended regularly. One sermon was in German and one in English. Both were on a verse he had chosen about a year before: “For me to live is Christ, and to die is gain.” Six ministers carried the coffin, among them [Heinrich Reinhardt](heinrich-reinhardt.md) of Zion Lutheran Church. All seven of Henry’s children survived him.[^obituary][^will]
 
-On January 19, 1904, the German Congregational St. Paul’s Church of Eureka was organized at his widow’s home. Fred Schamber gave the lot for its building.[^st-pauls] By 1910 a lake north of the town was known as Hetzler Lake.[^lake]
+On January 19, 1904, the German Congregational St. Paul’s Church of Eureka was organized at his widow’s home. Fred Schamber gave the lot for its building.[^st-pauls]
 
 ## References
 
@@ -85,7 +85,7 @@ On January 19, 1904, the German Congregational St. Paul’s Church of Eureka was
 [^four-counties]: [*The Home Missionary*](https://archive.org/details/homemissionaryma60amer/page/n558/mode/1up) 60, March 1888, p. 469.
 [^letter]: Rev. Henry Hetzler, [“A Five-Dollar Marriage Fee,”](https://archive.org/details/homemissionaryma68amer/page/n253/mode/1up) *The Home Missionary* 68, October 1895, pp. 336–338. · [Transcription](../../research/sources/dakota/henry-hetzler-home-missionary-letter-1895.md)
 [^land]: Bureau of Land Management, cash certificates [6932](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D16509010895206835794) and [9049](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D3373942822076330741), sections 2 and 11, T127N R73W. · [Patent register](../../research/sources/dakota/federal-land-patents-isaak-schulz-1880-1913.md)
+[^lake]: *Die Eureka Post*, [September 22, 1910](https://www.loc.gov/resource/sn99062854/1910-09-22/ed-1/?sp=5), p. 5 (in German).
 [^mehlhaff]: “Fred G. Mehlhaff,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 73. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#fred-g-mehlhaff)
 [^diede]: *Eureka Post*, [May 22, 1903](https://www.loc.gov/resource/sn99062853/1903-05-22/ed-1/?sp=1), p. 1. · [Transcription](../../research/sources/dakota/newspapers/eureka-post-hetzler-family-notices-1902-1907.md#may-22-1903)
 [^st-pauls]: “German Congregational Church,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 203. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#german-congregational-church)
-[^lake]: *Die Eureka Post*, [September 22, 1910](https://www.loc.gov/resource/sn99062854/1910-09-22/ed-1/?sp=5), p. 5 (in German).

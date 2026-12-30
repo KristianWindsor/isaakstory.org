@@ -48,7 +48,7 @@ In April 1905 the first ward elected Solomon to the school board, and it did so 
 
 ## The family on Third Street
 
-In January 1905 Solomon bought [a house on Third Street](/eureka/#1913/solomon) from C. B. Foncannon.[^house] That fall John Gundert bought another house of Solomon’s. He married Christina Pietz in October, and they moved in at the start of November.[^gundert] The Isaaks were already homeowners in 1900. They had no mortgage then or in 1910. They valued their home at about $4,200 in 1930 and $2,000 in 1940.[^census][^home]
+In January 1905 Solomon bought [a house on Third Street](/eureka/#1913/solomon) from C. B. Foncannon.[^house] That fall John Gundert and Christina Pietz bought another house of Solomon’s. They married on October 22 and moved in at the start of November.[^gundert] The Isaaks were already homeowners in 1900. They had no mortgage then or in 1910. They valued their home at about $4,200 in 1930 and $2,000 in 1940.[^census][^home]
 
 Solomon and Maria had fourteen children. For a time the family had an orchestra that played almost every day at home and gave concerts at public gatherings. Their son Richard Henry became a druggist and optometrist in Eureka. Otto practiced dentistry in Tyndall.[^sketch][^maria]
 

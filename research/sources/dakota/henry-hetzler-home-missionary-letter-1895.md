@@ -18,6 +18,7 @@ people:
   - Mary Hetzler
 related:
   - "henry-hetzler-family-census-1860-1900.md: the household before and after these years."
+  - "newspapers/eureka-post-hetzler-family-notices-1902-1907.md: his obituary and the notice of his will, 1903."
 ---
 
 # A Five-Dollar Marriage Fee

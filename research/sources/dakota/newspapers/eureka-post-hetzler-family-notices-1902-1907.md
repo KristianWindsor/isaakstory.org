@@ -16,8 +16,8 @@ language: en
 copyright: "Public domain in the United States (published 1902–1907)."
 place: "Eureka, Sisseton and Wilmot, South Dakota"
 period: "1902–1907"
-scope: "The complete obituary, page 1, column 2, the notice of his will, page 4, column 4, and eleven complete local notices from page 1, in date order."
-relevance: "Gives the day Henry Hetzler died, his regiment and the New Testament at Shiloh, and names all seven of his children."
+scope: "The complete obituary, page 1, column 2, the family’s card of thanks, column 3, the notice of his will, page 4, column 4, and thirteen complete local notices from page 1, in date order."
+relevance: "Gives the day Henry Hetzler died, his regiment and the story of the New Testament at Shiloh, names all seven of his children and mentions his widow’s homestead in North Dakota."
 transcription: "Located with Library of Congress OCR and transcribed from the page images. Intervening items omitted."
 note: "The obituary dates his move to Eureka to 1898. Church yearbooks list him there from 1888. The will notice was printed again on November 6, 1903, page 4. Letters worn away in the first printing are in brackets."
 people:
@@ -88,9 +88,17 @@ John Hetzler and wife, of Sisseton, S. D., were here to attend the funeral of Mr
 
 Fred Mertin and wife, came up from Wilmont [sic], S. D., Wednesday to attend the funeral of Mrs. Mertins father, Rev Henry Hetzler.
 
+### Card of Thanks.
+
+We desire to express our most heartfelt thanks to the people of Eureka and vicinity for their many acts of kindness and loving sympathy during the illness of our husband and father.
+
+Mrs. Hetzler and Family.
+
 ## October 23, 1903
 
 Mr. and Mrs. John E. Hetzler of Sisseton, S. D., and Mrs. Fred Merten, of Wilmot, S. D., who were here to attend the funeral of the Rev. Henry Hetzler, returned home to-day.
+
+Rev. J. C. Cram, of Wilmot, S. D., who came here to officiate at the funeral of the late Rev. Henry Hetzler, and on this occasion also renewing old aquaintances [sic], returned home Tuesday.
 
 ### Notice of Application for Probate of Will.
 
@@ -115,6 +123,8 @@ L. T. Boucher, Attorney for Petitioners.
 Oct 23—Nov 6
 
 ## October 7, 1904
+
+Mrs. H. Hetzler intends very soon to go to North Dakota to reside on the homestead she filed on recently.
 
 The Presbyterian Thimbebee [sic] will be entertained by Mesdames H. Hetzler and Mrs. F. W. Schamber at the home of the latter next Friday Oct. 14. A large attendance is desired, Everybody welcome.
 

@@ -43,7 +43,7 @@ Most of the families came from three old German colonies near Odessa: Großliebe
 
 The village lay in a shallow hollow, where the wells didn’t have to be dug as deep. The houses had stone foundations and walls of rammed earth or of clay mixed with straw. They were cool in summer and warm in winter, and solid enough to impress the buyers who pulled them down more than thirty years later.[^hiller] Gottlieb remembered the soil as light and sandy,[^memoir] while the village’s own history describes rich black earth.[^hiller] Harvests were often poor, and he recalled selling horses and cattle in most years to pay the rent.[^memoir]
 
-Akkerman, a day’s trip there and back by wagon, was the nearest market and the seat of the courts and district offices. There was no resident pastor. The village belonged first to the Lutheran parish of Arzis and from late 1867 to that of Benkendorf.[^registers] The parish office was still at Benkendorf in 1872 and later moved to Neu-Posttal. In that later parish the pastor came to Sofiental every fourth or fifth Sunday, and on the others a sexton read the service.[^pastor]
+Akkerman, a day’s trip there and back by wagon, was the nearest market and the seat of the courts and district offices. There was no resident pastor. The village belonged first to the Lutheran parish of Arzis and from late 1867 to that of Benkendorf.[^registers] The parish office was still at Benkendorf in 1872 and later moved to Neu-Posttal. From there the pastor came to Sofiental every fourth or fifth Sunday. On the others a sexton read the service.[^pastor]
 
 Many children died young. In 1879, the year after the Isaaks left, the church books record 57 deaths in the village, all but one of them children under twelve.[^deaths]
 
@@ -61,7 +61,7 @@ Several families who had lived in Sofiental emigrated to Dakota Territory in the
 
 ## Sale and later history
 
-In 1899 the estate canceled the leases and sold the land, 2,785 desyatinas (7,500 acres), for 180 rubles a desyatina. Most of the thirty tenant families who were still there had to go, and their belongings brought little at auction. Only two of the twenty-six buyers had been tenants. The new owners tore down the old houses and rebuilt the village, which became prosperous.[^hiller] In 1904 it had 257 inhabitants.[^diesendorf] *Die Eureka Post*, a newspaper in South Dakota, gave 327 the next year without saying when they were counted.[^post-1905]
+In 1899 the estate canceled the leases and sold the land, 2,785 desyatinas (7,500 acres), for 180 rubles a desyatina. Most of the thirty tenant families who were still there had to go, and their belongings brought little at auction. Only two of the twenty-six buyers had been tenants. The new owners tore down the old houses and rebuilt the village, which became prosperous.[^hiller] It had 257 inhabitants in 1904,[^diesendorf] though an undated count printed the next year gave 327.[^post-1905]
 
 Like the rest of Bessarabia, Sofiental was Romanian from 1918 until 1940, when the Germans were resettled. It has been called Sofiivka since 1945.[^renamed]
 

@@ -253,7 +253,7 @@ Dates from the Russian Empire are as given. The parish indexes and family histor
 | c. 1873 | Akkerman, Bessarabia | As village head challenges the demand for rent | inferred | [^court] |
 | 1876-04-30 | New York, New York | [Johann and Caroline’s ship](johann-isaak-1842.md#the-first-crossing) arrives. The captain affirms the list the next day. | reported | [^john-arrival] [^john-ship] [^john-obit] |
 | 1876-05-17 | Sofiental, Bessarabia | Birth of Antonia | recorded | [^antonia] |
-| 1878-03-31 and 1878-04-03 | Bremen and Southampton | Departures of the *Mosel*. The *Post* of December 1905 has the family board at Bremen | recorded for the ship, boarding port reported | [^herald] [^oath] [^family-1905] |
+| 1878-03-31 and 1878-04-03 | Bremen and Southampton | Departures of the *Mosel*. The *Post* of December 1905 has the family board at Bremen, meaning Bremerhaven | recorded for the ship, boarding port reported | [^herald] [^oath] [^family-1905] |
 | 1878-04-13 | New York, New York | Arrives on the *Mosel* with Louise and nine children | recorded | [^oath] [^mosel] |
 | 1878-04 | Yankton, Dakota Territory | Brother Johann meets the family | inferred | [^yankton] [^mosel] [^declarations] |
 | 1878-04-17 | Yankton, Dakota Territory | Dakota Southern brings Bessarabian families bound for Hutchinson County. Isaak presence unknown | recorded for the group | [^rush] [^solomon-arrival] |
