@@ -34,6 +34,7 @@ export class Tour {
     $('tour-show').onclick = () => this.point($('tour-show').getAttribute('aria-pressed') !== 'true');
     $('tour-retry').onclick = () => this.visit(this.index, true);
     addEventListener('keydown', e => this.key(e));
+    addEventListener('keydown', e => this.step(e), true); // ahead of walking and of the photograph's own arrows
     this.invite();
   }
 
@@ -158,15 +159,21 @@ export class Tour {
 
   key(e) {
     if (!this.open || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
-    const { album } = this, side = { ArrowLeft: -5, ArrowRight: 5 }[e.key];
+    const { album } = this;
     if (e.key === 'Escape') {
       e.preventDefault();
       if (album.dialog.open && !$('photo-info').hidden) album.about(false);
       else this.leave();
-    } else if (side && album.dialog.open && album.ready && $('tour').contains(e.target)) {
-      e.preventDefault();
-      album.mix(album.split + side);
     }
+  }
+
+  /** ← and → go to the stop before and after, from the first round to the last and back. */
+  step(e) {
+    const by = { ArrowLeft: -1, ArrowRight: 1 }[e.key], n = this.stops.length;
+    if (!by || !this.open || e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.('input, select, textarea, #photo-info')) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (!e.repeat) this.visit((this.index + by + n) % n);
   }
 
   // ---- The card -----------------------------------------------------------
