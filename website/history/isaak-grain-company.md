@@ -18,9 +18,9 @@ In June 1902 William Robb put up new awnings at his shop on Market Street. That 
 
 In May 1903 the partners added a veranda to their shop. By the following February a [two-story flour and feed store](/eureka/#1904/feed) stood on their lots on the east side of Market, just south of Main.[^store]
 
-The partners advertised in German. In April 1904 they were buying feed, corn, rye, barley, oats and millet seed, and selling grass seed that didn’t have to be sown every year. By August they had made most of the sales of large threshing outfits in the area, at $3,000 to $3,200 each.[^thresh] In December they had gang plows, buggies, Mitchell wagons, De Laval cream separators and flour from Bowdle. The next May they invited farmers from thirty or forty miles around to see their plows, harrows and seed drills. They bought the machines for cash, they told their customers, and could undersell any firm in the neighborhood.[^machines]
+The partners advertised in German. In April 1904 they were buying feed, corn, rye, barley, oats and millet seed, and selling grass seed that didn’t have to be sown every year.[^machines] By August they had made most of the sales of large threshing outfits in the area, at $3,000 to $3,200 each.[^thresh] In December they had gang plows, buggies, Mitchell wagons, De Laval cream separators and flour from Bowdle. The next May they invited farmers from thirty or forty miles around to see their plows, harrows and seed drills. They bought the machines for cash, they told their customers, and could undersell any firm in the neighborhood.[^machines]
 
-The city was a customer too. It paid them $14.75 for galvanized pipe in December 1904 and thirty cents for a pump repair the next May.[^city]
+The city was a customer too. It bought galvanized pipe from them and had them repair a pump.[^city]
 
 ## Three elevators in Eureka
 
@@ -28,7 +28,7 @@ By 1904 the partners owned three [grain elevators](eureka-elevator-row.md) in Eu
 
 The other two stood south of Main Street, with Daniel Mettler’s and John Pietz’s elevators in between. Each held 15,000 bushels. The one nearest Main stood idle in February 1904.[^south]
 
-In 1905 the partners bought the Crown elevator at Hosmer, where William Keim was to buy grain. Its reported capacity was 25,000 bushels.[^hosmer]
+In 1905 the partners bought the Crown elevator at Hosmer, where William Keim was to buy grain. Its reported capacity was 25,000 bushels.[^hosmer] That November Solomon and Jakob Keim installed a new five-horsepower engine there.[^engine]
 
 In September 1906 the partners were enlarging an elevator office in Eureka to make room for a feed grinder. They also installed scales that could tip a wagon to unload it.[^scales] In 1906–07 the firm advertised a total storage capacity of 80,000 bushels.[^polk]
 
@@ -65,6 +65,7 @@ Walter and his wife went to Florida for his health. She drowned there and Walter
 [^city]: *Die Eureka Post*, [December 7, 1904, p. 4](https://www.loc.gov/resource/sn99062854/1904-12-07/ed-1/?sp=4), and [May 17, 1905, p. 8](https://www.loc.gov/resource/sn99062854/1905-05-17/ed-1/?sp=8), city council. · [English translation](../../research/sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910.md#december-7-1904)
 [^north]: Sanborn fire insurance maps, Eureka, [1898, sheet 3](https://www.loc.gov/resource/g4184em.g082301898/?sp=3), [1904, sheet 3](https://www.loc.gov/resource/g4184em.g082301904/?sp=3). · [Scans](../../research/sources/dakota/eureka-sanborn-fire-insurance-maps-1893-1921.md) · [Research notes](../../research/dossiers/people/solomon-isaak-1865.md#which-elevators-belonged-to-the-firm)
 [^south]: Sanborn fire insurance maps, Eureka, [1904, sheet 1](https://www.loc.gov/resource/g4184em.g082301904/?sp=1). · [Scans](../../research/sources/dakota/eureka-sanborn-fire-insurance-maps-1893-1921.md)
+[^engine]: *Die Eureka Post*, [November 8, 1905](https://www.loc.gov/resource/sn99062854/1905-11-08/ed-1/?sp=5), p. 5, “Salomon Isaak und Jakob Keim.” · [Transcription](../../research/sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910-de.md#8-november-1905) · [English translation](../../research/sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910.md#november-8-1905)
 [^hosmer]: *Eureka Post*, [June 30](https://www.loc.gov/resource/sn99062853/1905-06-30/ed-1/?sp=1) and [August 18, 1905](https://www.loc.gov/resource/sn99062853/1905-08-18/ed-1/?sp=1), p. 1. [*The American Elevator and Grain Trade*, July 15, 1905, p. 36](https://archive.org/details/CAT31053470149/page/n39/mode/1up). · [Transcriptions](../../research/sources/dakota/newspapers/eureka-post-grain-trade-1902-1906.md#june-30-1905) · [Research notes](../../research/dossiers/topics/isaak-keim-partnership.md#hosmer-and-the-capacity-question)
 [^scales]: *The American Elevator and Grain Trade*, [September 15, 1906, p. 145](https://archive.org/details/CAT31053470163/page/n36/mode/1up). · [Transcription](../../research/sources/dakota/eureka-elevator-notices-1892-1926.md)
 [^construction]: *The American Elevator and Grain Trade*, [September 15, 1910, p. 146](https://archive.org/details/CAT31053470211/page/n37/mode/1up). · [Transcription](../../research/sources/dakota/eureka-elevator-notices-1892-1926.md)

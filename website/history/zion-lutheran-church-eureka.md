@@ -32,7 +32,7 @@ On August 23, 1891, the congregation chose seven men to collect money for a buil
 
 It was a plain wooden building at Main and Fourth, about 28 by 40 feet, with a square tower facing Main Street. It was heated by a stove and lit by oil lamps.[^maps] In 1894 Harr gave an acre south of town for [Zion Lutheran Cemetery](zion-lutheran-cemetery-eureka.md).[^1937]
 
-[Heinrich Reinhardt](heinrich-reinhardt.md) became pastor in 1893 and stayed for twenty years. Eureka was the end of the railroad, and immigrants arrived by the trainload. One Sunday he found the church crowded with strangers who had come to give thanks for a safe journey.[^reinhardt] On the last evening of 1904 he read out the year’s count of twenty-nine births, eight deaths and six weddings.[^report] Zion had grown enough by 1896 to become a parish of its own. Wings were added in 1907 and 1908, giving the church the shape of a cross.[^1937][^maps]
+[Heinrich Reinhardt](heinrich-reinhardt.md) became pastor in 1893 and stayed for twenty years. Eureka was the end of the railroad, and immigrants arrived by the trainload. One Sunday he found the church crowded with strangers who had come to give thanks for a safe journey.[^reinhardt] Zion had grown enough by 1896 to become a parish of its own.[^1937] In 1904 the congregation had twenty-nine births, eight deaths and six weddings.[^report] Wings were added in 1907 and 1908, giving the church the shape of a cross.[^1937][^maps]
 
 ## Music
 

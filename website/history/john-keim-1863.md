@@ -25,7 +25,7 @@ In 1897 John and Solomon began buying grain in a [flat house](eureka-wheat-marke
 
 John moved into town in 1905. In February 1906 he went to Minneapolis and St. Paul to buy machinery for the spring trade. That July he sold John Doering 320 acres northwest of Eureka for $4,100.[^john][^trade][^land]
 
-In April 1906 the first ward elected John to the city council with ten votes. It also chose him as one of its three delegates to the county convention at Leola. In 1907 he became vice president of the new [Farmers & Merchants State Bank](farmers-merchants-state-bank-eureka.md).[^ward][^bank]
+The first ward elected John to the city council in April 1906 and chose him in May as one of its three delegates to the county convention at Leola. In 1907 he became vice president of the new [Farmers & Merchants State Bank](farmers-merchants-state-bank-eureka.md).[^ward][^bank]
 
 ## Later years
 

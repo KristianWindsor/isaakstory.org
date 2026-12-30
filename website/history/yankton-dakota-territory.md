@@ -28,7 +28,7 @@ Some newcomers stayed with relatives or former neighbors. In 1878 [Gottlieb Isaa
 
 In April 1878 travelers from Chicago could change trains at Sioux City for the Dakota Southern. Its afternoon train left at 2:05 and was due in Yankton at 6:16.[^train]
 
-On April 16 the *Daily Press and Dakotaian* told readers to expect three carloads of immigrants the following evening. April 17 was a day of storms. A tornado eleven miles west of Yankton tore down houses and barns, and heavy rain set off a landslide in the bluffs near Sioux City, where the railroad had to transfer its passengers.[^storm] That night’s train brought twenty-seven families of German-speaking Lutherans from Bessarabia. The paper gave no names but reported that the families planned to settle on both banks of the James River near Olivet. Two days later the newspaper reported that recent arrivals were buying cattle in and around Yankton.[^notify][^rush][^cattle] Another group of immigrants arrived the following week.[^later]
+On April 16 the *Daily Press and Dakotaian* told readers to expect three carloads of immigrants the following evening.[^notify] April 17 was a day of storms. A tornado eleven miles west of Yankton tore down houses and barns. Heavy rain set off a landslide that broke the railroad line in the bluffs near Sioux City, and passengers had to be transferred from one train to another.[^storm] That night’s train brought twenty-seven families of German-speaking Lutherans from Bessarabia. The paper didn’t name them. They planned to settle on both banks of the James River near Olivet.[^rush] Two days later recent arrivals were buying cattle in and around Yankton.[^cattle] Another group of immigrants arrived the following week.[^later]
 
 ## References
 

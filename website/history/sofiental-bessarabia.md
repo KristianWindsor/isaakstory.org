@@ -43,7 +43,7 @@ Most of the families came from three old German colonies near Odessa: Großliebe
 
 The village lay in a shallow hollow, where the wells didn’t have to be dug as deep. The houses had stone foundations and walls of rammed earth or of clay mixed with straw. They were cool in summer and warm in winter, and solid enough to impress the buyers who pulled them down more than thirty years later.[^hiller] Gottlieb remembered the soil as light and sandy,[^memoir] while the village’s own history describes rich black earth.[^hiller] Harvests were often poor, and he recalled selling horses and cattle in most years to pay the rent.[^memoir]
 
-Akkerman, a day’s trip there and back by wagon, was the nearest market and the seat of the courts and district offices. There was no resident pastor. The village belonged first to the Lutheran parish of Arzis and from late 1867 to that of Benkendorf.[^registers] The pastor’s seat later moved to Neu-Posttal. From there he came to Sofiental every fourth or fifth Sunday, and a sexton read the service in between.[^pastor]
+Akkerman, a day’s trip there and back by wagon, was the nearest market and the seat of the courts and district offices. There was no resident pastor. The village belonged first to the Lutheran parish of Arzis and from late 1867 to that of Benkendorf.[^registers] The parish office was still at Benkendorf in 1872 and later moved to Neu-Posttal. The pastor came to Sofiental every fourth or fifth Sunday, and on the others a sexton read the service.[^pastor]
 
 Many children died young. In 1879, the year after the Isaaks left, the church books record 57 deaths in the village, all but one of them children under twelve.[^deaths]
 

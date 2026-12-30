@@ -49,7 +49,7 @@ Gottfried joined the Seventh-day Adventist Church in 1933.[^out] In 1938 he and 
 
 ## References
 
-[^nathaniel]: General Land Office, Miles City, [homestead patent 583499](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D5349367854825410721), May 8, 1917, 320 acres. · [Patent table](../../research/sources/dakota/federal-land-patents-isaak-schulz-1880-1913.md)
+[^nathaniel]: General Land Office, Miles City, [homestead patent 583499](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D5349367854825410721), May 8, 1917, 320 acres. · [Patent register](../../research/sources/dakota/federal-land-patents-isaak-schulz-1880-1913.md)
 [^baker]: [1940 U.S. census](https://nara-1940-census.s3.amazonaws.com/population-schedules/mt/fallon-county/ed/13-10/m-t0627-02218-00064.jpg), Baker, Montana, ED 13-10, sheet 15B, line 50. · [Transcription](../../research/sources/dakota/1940-census-baker-john-isaak.md)
 [^john]: [North Dakota birth index](https://statemuseum.nd.gov/births/details?UNIQUE%20ID=dd7e590f02ad11f29bbb00224843a3b6), John T. Isaak, McIntosh County.
 [^william]: [“Hold Rites for Crash Victims,”](https://ellendalehistoricalsociety.historyarchives.online/viewer?fn=dickey_county_leader_usa_north_dakota_ellendale_19400314_english_1&df=1&dt=10&cid=2967) *Dickey County Leader*, March 14, 1940, p. 1, column 5.
