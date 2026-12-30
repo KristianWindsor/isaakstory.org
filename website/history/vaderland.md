@@ -39,7 +39,7 @@ Simon’s parents, his brother [Wilhelm](wilhelm-schulz-1834.md) and Louise’s 
 
 The *Vaderland* carried passengers from Antwerp to New York and Philadelphia for nearly twelve more years.[^bonsor] In 1889 Bossière Frères of Le Havre bought her and changed her name to *Géographique*.[^tyne]
 
-On October 2, 1889, she was off the island of St. Pierre, south of Newfoundland, with cattle, sheep and grain from Montreal. At two in the morning she collided with the *Minnie Swift*, a Nova Scotian sailing ship that had recently taken twelve sailors from the rigging of a wrecked bark. The *Minnie Swift* went down within minutes, and ten men, two women and three children drowned. Then the captain of the *Géographique* found that his own ship was sinking and ordered the boats out. Another sailing ship, the *Petitcodiac*, picked up survivors.[^collision][^swift]
+On October 2, 1889, she was off the island of St. Pierre, south of Newfoundland, with cattle, sheep and grain from Montreal. At two in the morning she collided with the *Minnie Swift*, a sailing ship that had recently taken twelve sailors from the rigging of a wrecked bark. The *Minnie Swift* went down within minutes, and ten men, two women and three children drowned. Then the captain of the *Géographique* found that his own ship was sinking and ordered the boats out. Another sailing ship, the *Petitcodiac*, picked up survivors. Two boats with thirty-five people were still missing on October 4.[^collision][^swift]
 
 ## References
 

@@ -112,6 +112,8 @@ A museum record is reported to say that the church had 2,000 seats and was partl
 | August Isaak and Louise Wittchen | 21 November 1858 | [Dossier](../people/august-isaak-1839.md) |
 | August Isaak, born to Johann and Louisa Mueller | 14 February 1833 | Birth in the village. By 1835 the family was at Dennewitz.[^august] |
 
+**Weddings.** The Kulm homeland book says that couples drove to the parsonage in Tarutino three weeks before the wedding to be examined on the catechism, until Kulm had its own pastor in October 1939. The wedding itself could be held in Tarutino or at home. So the index can’t show where a couple was married.[^wedding]
+
 Georg Roloff, who married the widow of Johann Michael Isaak in 1831, also came from Tarutino. See [his dossier](../people/georg-roloff-1797.md). The parish index has 1,350 marriages for 1850–69 with no villages, ages or parents, so other Isaak ties in it need the registers.[^marriages]
 
 ## Schools and press
@@ -171,6 +173,7 @@ Soviet troops took Bessarabia in June 1940. The Germans were resettled that fall
 [^marriages]: [Tarutino parish marriages, 1850–1869](../../sources/bessarabia/tarutino-marriages-1850-1869.md), Black Sea German Research, [1850s](https://www.blackseagr.org/pdfs/st-petes/tarutino-marr-185x.pdf#page=10) and [1860s](https://www.blackseagr.org/pdfs/st-petes/tarutino-marr-186x.pdf). For 1845 the [1840s list](https://www.blackseagr.org/pdfs/st-petes/tarutino-marr-184x.pdf#page=5), 828-14/44, p. 52, no. 28.
 [^august]: R. Reuben Drefs, [births, 1830s](https://www.odessa3.org/collections/stpete/bess/link/bes183xb.txt), Tarutino, 1883193/2, p. 94, no. 14, and Dennewitz no. 219 in 1835, as cited in [August’s dossier](../people/august-isaak-1833.md).
 [^trade]: E. Selcho, “Trading,” [*Kulm Community Homeland Book*](../../sources/bessarabia/kulm-community-homeland-book.md#craftsmen-and-craft-occupations).
+[^wedding]: “The Wedding,” [*Kulm Community Homeland Book*](../../sources/bessarabia/kulm-community-homeland-book.md#the-wedding), 1968, first paragraph, and “When the wedding was to be in Tarutino”.
 [^geese]: Th. Weiß, [“An Example of a Robbery”](../../sources/bessarabia/kulm-community-homeland-book.md#an-example-of-a-robbery), second story. The theft was on a Sunday and “the next day was market day in Tarutino”.
 [^boys]: “Daniel Wölfle,” [*Kulm Community Homeland Book*](../../sources/bessarabia/kulm-community-homeland-book.md#biographical-sketches-of-deserving-personalities-from-kulm).
 [^bross]: “Johann Georg Broß,” same section, last paragraph.

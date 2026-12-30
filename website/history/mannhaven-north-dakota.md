@@ -8,7 +8,7 @@ facts:
 ---
 # Mannhaven, North Dakota
 
-Mannhaven was a steamboat landing and town on the Missouri River in Mercer County, North Dakota. From 1897 farmers hauled their wheat there to be shipped by river to the railroad at Bismarck. In 1914 a railroad reached the country behind the town, and Mannhaven emptied. [Adam Sailer](adam-sailer-1864.md), a son-in-law of [Gottlieb Isaak](gottlieb-isaak-1834.md), kept a store there and helped start a bank.[^albers][^county]
+Mannhaven was a steamboat landing and town on the Missouri River in Mercer County, North Dakota. From 1897 farmers hauled their wheat there to be shipped down the river. In 1914 a railroad reached the country behind the town, and Mannhaven emptied. [Adam Sailer](adam-sailer-1864.md), a son-in-law of [Gottlieb Isaak](gottlieb-isaak-1834.md), kept a store there and helped start a bank.[^albers][^county]
 
 ## The landing
 
@@ -20,7 +20,7 @@ At first the wheat came in sacks, which men carried aboard by hand. Later the la
 
 ## Stores and a bank
 
-Two merchants named Adam Sailer, born a year apart in the same Crimean parish, kept stores in Mannhaven. The elder was the husband of [Magdalena Isaak](magdalena-isaak-sailer-1869.md). He helped Fred Bohrer and another man start the Mercer County State Bank, which had $59,120 in deposits in January 1910. In 1907 he and four other men of the town founded the Slope Mercantile Company with $100,000 in capital stock.[^county][^bank][^slope]
+Two merchants named Adam Sailer, born ten months apart in the same Crimean parish, kept stores in Mannhaven. The elder was the husband of [Magdalena Isaak](magdalena-isaak-sailer-1869.md). He helped Fred Bohrer and another man start the Mercer County State Bank, which had $59,120 in deposits in January 1910. In 1907 he and four other men of the town founded the Slope Mercantile Company with $100,000 in capital stock.[^county][^bank][^slope]
 
 After [Louise Isaak](louise-schulz-isaak-1838.md) died, her husband Gottlieb spent several months of the winter of 1905–06 in Mannhaven.[^gottlieb] Adam Sailer died there in April 1910, and Magdalena moved away.[^adam]
 
@@ -30,7 +30,7 @@ A stage carried the mail between Mannhaven and Stanton, the county seat, and was
 
 In 1914 the Northern Pacific completed a line up the valleys of the Knife River and Spring Creek to Killdeer. Farmers could now sell their grain at towns along the tracks, and the landing lost its trade.[^albers][^zap] August Isaak had sold the railroad thirty acres for a line along the Missouri past his farm. It was never built.[^august]
 
-By 1919 little remained of Mannhaven.[^ghost] John Young, the newspaper’s founder, was its last resident.[^albers] The site lies about two miles below Garrison Dam.[^wick] In 2003 members of the Isaak family still owned the land around it.[^owners]
+By 1919 little remained of Mannhaven.[^ghost] John Young, who had published the newspaper, was its last resident.[^albers] The site lies about two miles below Garrison Dam.[^wick] In 2003 members of the Isaak family still owned the land around it.[^owners]
 
 ## References
 

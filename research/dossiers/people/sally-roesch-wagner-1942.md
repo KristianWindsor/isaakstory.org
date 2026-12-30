@@ -54,6 +54,7 @@ These are recollections at second hand. For John’s story the tape itself would
 | 1970 | Meets Matilda Jewell Gage in Aberdeen, granddaughter of Matilda Joslyn Gage and a friend of her mother | Syracuse.com[^syracuse] |
 | 1978 | Doctorate | See [below](#doctorate) |
 | 1970s | One of the founders of the women’s studies program at Sacramento | [^monument] |
+| Until 2025 | Later taught at Syracuse University. Fifty-one years of teaching women’s studies in all | [^monument] |
 | 1992 | Humanist Heroine, American Humanist Association | Wikipedia[^wikipedia] |
 | 2002 | Gage’s house in Fayetteville opens as the Gage Center | [^ffrf][^gage] |
 | 2019 | Penguin anthology | [^monument] |

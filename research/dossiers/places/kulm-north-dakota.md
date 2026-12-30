@@ -53,7 +53,7 @@ The homeland book of the Bessarabian village says of emigrants to America, “In
 
 | Date | Event |
 |---|---|
-| May 1886 | Ludwig Billigmeier files claims in Roloff Township, about ten miles southwest of the later town. His provisions came from Ashley, a round trip that kept him away overnight. The study puts Ashley about 30 miles off.[^billigmeier] |
+| May 1886 | Ludwig Billigmeier files claims in Roloff Township, about ten miles southwest of the later town. By December he had made twelve overnight trips “to town” for provisions. The study takes the town for Ashley, about 30 miles off. Roloff bought his food at Ellendale, and both he and Gottlieb Isaak filed at Hoskins, near the later site of Ashley. The article gives the distance and no town.[^billigmeier][^roloff][^gottlieb] |
 | 1886 | Gnadenfeld Church. It later joined the Congregational church in Kulm.[^billigmeier] |
 | 1887 | First school in Roloff Township.[^billigmeier] |
 | May–June 1887 | Gottlieb and Christian Isaak come by rail from Parkston to Ellendale and file at Hoskins.[^gottlieb] |

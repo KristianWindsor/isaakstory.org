@@ -24,19 +24,23 @@ It cost a dollar to join the whisker club and three dollars to get out of it. Th
 
 ## The book
 
-The organizers wanted to write down the settlers’ stories while people could still tell them. Volunteers collected the biographies and wrote short histories of the churches, schools, clubs and shops. Fred J. Homeyer edited the book with help from the Federal Writers’ Project. In the foreword he apologized for its grammar and warned that it was “based largely on hearsay.”[^foreword][^title]
+The organizers wanted the pioneers’ hardships and joys on record for later generations. Volunteers collected the biographies and wrote short histories of the churches, schools, clubs and shops. Fred J. Homeyer edited the book with help from the Federal Writers’ Project. In the foreword he apologized for its grammar and warned that it was “based largely on hearsay.”[^foreword][^title]
 
 Advertisements paid for the printing of 4,000 copies, which were sold for a dollar each. People who had moved away ordered the book from almost every part of the country before it was finished.[^program] *Eureka 1887–1937* was printed again in 1985.[^title]
 
 ## Three days in June
 
-The churches held anniversary services on Sunday, June 13.[^program] The celebration began on Wednesday, June 16, with a parade.[^life] The day was set aside for the pioneers. Beds, places to rest and a banquet had been arranged for them.[^program]
+The churches set aside Sunday, June 13, for anniversary services.[^program] The celebration began on Wednesday, June 16, with a parade.[^life] The first day was devoted to the pioneers. Beds, places to rest and a banquet had been arranged for them.[^program]
 
-The second day was to be Governor’s Day. Leslie Jensen of South Dakota and William Langer of North Dakota were invited, and the line between the two states was to be symbolically taken down so that their people could meet. Horse races and a water carnival were planned for the afternoon. On the third day a special train was to bring a band, a school choir and a drum and bugle corps from Aberdeen. The program was to end that night with a parade of electric lights.[^program]
+The second day was to be Governor’s Day. Leslie Jensen of South Dakota and William Langer of North Dakota were invited, and the line between the two states was to be symbolically taken down so that their people could meet. Horse races and a water carnival were planned. On the third day a special train was to bring a band, a school choir and a drum and bugle corps from Aberdeen. The program was to end that night with a parade of electric lights.[^program]
 
 ## In Life magazine
 
-The photographer William Vandivert came to Eureka for *Life*. The magazine gave the town four pages on August 2, 1937, as part of a story about wheat. They show the parade, women of the shawl club, the elevators beside the railroad and the town from the air. One picture is of Solomon Isaak in bed at home, with [Maria](/family-tree/#person/c220s) sitting beside him.[^life]
+The photographer William Vandivert came to Eureka for *Life*. The magazine gave the town four pages on August 2, 1937, as part of a story about wheat. They show the parade, women of the shawl club, the elevators beside the railroad and the town from the air. One picture is of Solomon Isaak at home, sitting up on the edge of his bed, with [Maria](/family-tree/#person/c220s) standing beside him.[^life]
+
+![Solomon sits propped up in bed, looking up at Maria as she stands beside him.](../img/photos/1937-solomon-and-maria-isaak.jpg)
+
+*Solomon and Maria Isaak in Eureka. Photograph by William Vandivert, [Life, August 2, 1937, p. 21](https://books.google.com/books?id=o0UEAAAAMBAJ&pg=PA21).*
 
 ## References
 

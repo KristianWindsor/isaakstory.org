@@ -46,7 +46,7 @@ During the Depression the American Lutheran Church could no longer afford the sc
 
 The Good Samaritan Society bought the buildings and opened a home for old people on November 1, 1934. Theodore Straub, a Eureka businessman, helped bring it about. In 1937 forty old people and five children lived there.[^good] It became the Eureka Lutheran Home in 1938 and moved to a new building in 1989.[^survey]
 
-The old college was listed on the National Register of Historic Places in 1990. By the end of 2000 it was gone. The president’s house was still standing east of Fourth Street in 2025.[^survey]
+The old college was listed on the National Register of Historic Places in 1990. By the end of 2000 it was gone. The president’s house was still standing east of Fourth Street in July 2025.[^aerial]
 
 ## References
 
@@ -62,3 +62,4 @@ The old college was listed on the National Register of Historic Places in 1990. 
 [^richard]: [“Richard & Katherina Isaak,”](https://ndgenweb.com/mercer/Isaak/RichardIsaakHistoryMercerCounty.htm) *Hazen Jubilee 1913–1988*, Mercer County NDGenWeb.
 [^library]: “Eureka Public Library,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 217. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#eureka-public-library)
 [^good]: “Good Samaritan Home,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 218. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#good-samaritan-home)
+[^aerial]: U.S. Department of Agriculture, National Agriculture Imagery Program, [aerial photograph](https://planetarycomputer.microsoft.com/api/stac/v1/collections/naip/items/sd_m_4509912_sw_14_030_20250714), July 14, 2025. · [Cropped copy](../../research/sources/dakota/eureka-aerial-photograph-2025.md) · [Research notes](../../research/dossiers/places/eureka-south-dakota.md#the-college)

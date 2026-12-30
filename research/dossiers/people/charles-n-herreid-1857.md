@@ -55,11 +55,11 @@ He was clerk and register of deeds at Leola. The book says he and his wife kept 
 | June 1900 | Dwelling 108. David Isaak is at 110. | Census[^census] |
 | 23 February 1901 | Makes George Knickerbocker a colonel on his staff. | p. 71 |
 
-**The telephone exchange.** The book dates it to 1889 and lists Herreid, Boucher and Warner among ten investors. All three belonged to Leola until 1893, so either the year is wrong or they invested from there. The article gives no year.[^blade]
+**The telephone exchange.** The book dates it to 1889 and lists Herreid, Boucher and Warner among ten investors. All three belonged to Leola until 1893, so the year is probably wrong. The same book’s history of the city has the council grant nine men, Herreid among them, the use of the streets for telephone lines as one of the last acts of Mayor Reagan’s term, 1896–98. The article dates only that grant, to about 1898.[^blade][^council]
 
 **Office and house.** The plan of the pioneer business district puts “C. N. Herreid and Williamson, Lawyers” in block I, near the German Bank. Dr. Snow, a dentist, advertised in 1905 from the “Herreid Gebäude”, east of that bank. Henry Straub helped build his house. The book doesn’t say where it was.[^plat][^snow][^straub]
 
-His partner Williamson may be the man of Taubman & Williamson in Aberdeen, the firm he joined in 1905. This hasn’t been checked.
+His partner was **George N. Williamson**, city auditor in 1897 and later city attorney.[^council] He may be the man of Taubman & Williamson in Aberdeen, the firm Herreid joined in 1905. This hasn’t been checked.
 
 ## Offices
 
@@ -104,6 +104,7 @@ He beat Burre H. Lien in 1900. In 1902 he had 48,196 votes to John W. Martin’s
 [^book]: *Eureka 1887–1937*, pp. 35–36, [“Eureka’s Most Famous Citizen”](../../sources/dakota/eureka-1887-1937.md#eurekas-most-famous-citizen).
 [^county]: *Eureka 1887–1937*, p. 179, [“Organization of McPherson County”](../../sources/dakota/eureka-1887-1937.md#organization-of-mcpherson-county), with its bibliography.
 [^blade]: *Eureka 1887–1937*, p. 272, [“The Northwest Blade”](../../sources/dakota/eureka-1887-1937.md#the-northwest-blade) and [“Dakota Central Telephone Company”](../../sources/dakota/eureka-1887-1937.md#dakota-central-telephone-company).
+[^council]: *Eureka 1887–1937*, p. 21, [“History of the City of Eureka”](../../sources/dakota/eureka-1887-1937.md#history-of-the-city-of-eureka), “Geo. N. Williamson, later affiliated with the firm of Herried & Williamson” and “One of the closing acts of the Reagan administration”.
 [^star]: *Eureka 1887–1937*, p. 216, [Eastern Star](../../sources/dakota/eureka-1887-1937.md#eureka-chapter-no-27-o-e-s).
 [^plat]: *Eureka 1887–1937*, p. 15, [block I](../../sources/dakota/eureka-1887-1937.md#block-i), no. 1.
 [^straub]: *Eureka 1887–1937*, p. 149, [“Henry Straub and Family”](../../sources/dakota/eureka-1887-1937.md#henry-straub-and-family).

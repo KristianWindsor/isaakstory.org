@@ -26,7 +26,7 @@ She helped start the women’s studies program at California State University, S
 
 ## Books
 
-In *Sisters in Spirit* (2001) Wagner argued that the first American feminists had learned from the position of women among the Haudenosaunee, or Iroquois, the nations of upstate New York. She developed the argument through her friendship with Wakerakats:te, a clan mother of the Mohawk.[^sisters][^monument]
+In *Sisters in Spirit* (2001) Wagner argued that the first American feminists had learned from the position of women among the Haudenosaunee, or Iroquois, the nations of upstate New York.[^sisters]
 
 She also edited *Daughters of Dakota*, a series of books about pioneer women in South Dakota.[^daughters] Her anthology *The Women’s Suffrage Movement* came out as a Penguin Classic in 2019, with a foreword by Gloria Steinem.[^penguin][^monument]
 

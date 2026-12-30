@@ -22,7 +22,7 @@ Giedt was soon managing both papers, editing them and setting much of the type h
 
 Orvin J. Roe, a Vermonter who had been clerk of the courts before Giedt, bought the *Post* in October 1896.[^roe] The German edition had eight pages and came out on Wednesdays. The English one had four and came out on Fridays.[^loc] A year of the German paper cost $1.50, or $2 if it was mailed to Russia or Germany.[^masthead] In 1905 Roe wanted a thousand new readers. For $2 he offered them the *Post*, the weekly *Chicago Inter Ocean* and a choice between a gilded pen and a map of any state.[^offer]
 
-Roe left the German edition to hired editors. In July 1905 François Martin came from St. Paul to take over. He moved with his wife and daughter into rooms above [David Isaak’s store](mewing-isaak-hardware.md).[^martin]
+Roe left the German edition to hired editors. By July 1905 the editor was François Martin. That month his wife and daughter came from St. Paul, and the family took rooms above [David Isaak’s store](mewing-isaak-hardware.md).[^martin]
 
 ## Letters from the prairie
 
@@ -36,7 +36,11 @@ The front page had news of the world by telegraph. Inside were letters from read
 
 On September 27, 1905, Martin began a series called “A Walk through Eureka,” with pictures of the town and the lives of its leading men. In October he apologized for falling behind. He had too much work and too little space.[^walk]
 
-The fifth part, on December 20, was about the Isaaks. It named [Kulm](kulm-bessarabia.md) as Gottlieb’s birthplace and the [*Mosel*](mosel.md) as the ship that had brought the family to America, and it told where each of the nine living children was. A photograph showed David’s store.[^family] The last two parts, in March 1906, were about the newspaper itself.[^walk]
+The fifth part, on December 20, had sections on Theodore Giedt, the Isaaks and Fred W. Schamber. The one on the Isaaks named [Kulm](kulm-bessarabia.md) as Gottlieb’s birthplace and the [*Mosel*](mosel.md) as the ship that had brought the family to America, and it told where each of the nine living children was. A photograph showed David’s store.[^family] The last two parts, in March 1906, were about the newspaper itself.[^walk]
+
+![A two-story storefront with Mewing and Isaak’s names above the windows, an outside stairway on the right, and townspeople standing along both sides](../img/photos/1892-eureka-hardware-store.jpg)
+
+*David’s store in the 1890s, the picture printed in [Die Eureka Post](https://www.loc.gov/resource/sn99062854/1905-12-20/ed-1/?sp=8) on December 20, 1905. This copy is from the Eureka Pioneer Museum, no. 70.*
 
 ## Warner and after
 

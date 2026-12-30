@@ -52,7 +52,7 @@ A boulder of about 30,000 pounds was set up in Lake Park in 1937 in memory of Dr
 | Friday 18 June | Guest Day. Special train from Aberdeen with the Elks Band, a high school choir and the Legion’s drum and bugle corps. “Elaborate electric parade” | — |
 | Every day | Two free street shows, baseball tournament, carnival | — |
 
-The book’s last paragraphs on 13 June and the comforts for the old settlers are in the past tense. That is probably how the writer expected it to be read. The article gives the first day as fact and the other two as plans.[^program]
+The book’s last paragraphs on 13 June and the comforts for the old settlers are in the past tense. That is probably how the writer expected it to be read. The article gives the parade of 16 June as fact and everything else as what was planned.[^program]
 
 Governor Jensen wrote a message for the book. That doesn’t show that he came.[^jensen]
 
@@ -70,7 +70,7 @@ Governor Jensen wrote a message for the book. That doesn’t show that he came.[
 |---|---|---|
 | 35 | Herreid governor 1901 to 1903 | To January 1905. See [his dossier](../people/charles-n-herreid-1857.md#offices) |
 | 272 | Warner bought the *Post* in 1911 | April 1907. See [the *Post*](../topics/die-eureka-post.md#owners) |
-| 272 | Telephone exchange built in 1889 by men who then lived at Leola | Probably later |
+| 272 | Telephone exchange built in 1889, by investors three of whom then lived at Leola | About 1898. Page 21 of the same book has the council’s grant for the lines at the end of Mayor Reagan’s term, 1896–98 |
 | 241 | First director of the college “Taubert” | Probably Taeuber. See [the college](../topics/eureka-lutheran-college.md#directors-and-teachers) |
 
 ## Life in Eureka

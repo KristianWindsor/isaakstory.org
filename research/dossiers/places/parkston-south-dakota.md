@@ -67,8 +67,8 @@ Last researched 2026-12-30.
 
 ## The name
 
-- **R. S. Parke, landowner.** Federal Writers’ Project, *South Dakota Place Names* (1940), p. 54, as cited by Wikipedia. The article follows this.[^wikipedia]
-- **“Parks.”** A local railroad history says a man named Parks finished his survey by July 1886. A school web page has Edwin R. Parks.[^wright][^school]
+- **R. S. Parke, landowner.** Federal Writers’ Project, *South Dakota Place Names* (1940), p. 54, as cited by Wikipedia.[^wikipedia]
+- **“Parks.”** A local railroad history says a man named Parks finished his survey by July 1886. A school web page has Edwin R. Parks.[^wright][^school] No source of 1886 has been read for either name, so the article gives both.
 - **Kirk.** The same railroad history says the station was first announced as Kirk. A proof notice of 14 July 1887 has witnesses “all of Kirk P O Hutchinson County”, for land in township 98 north. So a Kirk post office did exist in the county a year after Parkston was founded. Whether it was at Parkston or south of it isn’t known.[^wright][^extracts]
 
 ## Business and town life

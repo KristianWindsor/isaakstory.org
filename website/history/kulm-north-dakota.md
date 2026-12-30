@@ -15,19 +15,19 @@ Kulm is a small city in LaMoure County, North Dakota. The Soo Line laid it out i
 
 Germans from Bessarabia began taking land southwest of the future town in 1886. That spring Daniel Roloff and his wife, who had married in the old Kulm, lived with their baby daughter in a hole dug to the size of their wagon box, with the box for a roof. They gathered $200 worth of old buffalo bones from the prairie and sold them at Ellendale for $10 a ton.[^roloff] Gottlieb Isaak and his father [Christian](christian-isaak-1821.md) came in 1887.[^gottlieb]
 
-The nearest town was Ashley, about thirty miles from some of the farms. The settlers in Roloff Township had a church of their own by 1886, which they called Gnadenfeld, and a school by 1887.[^farms]
+Ludwig Billigmeier, who took land in Roloff Township in May 1886, had to go about thirty miles for provisions and was away overnight each time. The settlers there had a church of their own by 1886, which they called Gnadenfeld, and a school by 1887.[^farms]
 
 ## A name for the station
 
-In 1892 Christina Buechler and her sons were moving their store and post office from Merricourt to the new townsite. Fred and Christ Flegel were digging the basement when a surveyor for the railroad asked Christ Flegel what the place should be called. Fred Buechler interpreted. Flegel chose Kulm. He had been born in the village in Bessarabia, his forebears came from a Kulm in Germany, and most of the settlers nearby came from one or the other. The railroad painted the name on a small station.[^town]
+In 1892 Christina Buechler and her sons were moving their store and post office from Merricourt to the new townsite. Fred and Christ Flegel were digging the basement when a surveyor for the railroad asked Christ Flegel what the place should be called. Fred Buechler interpreted. Flegel chose Kulm. He said that he had been born in the village in Bessarabia, that his forebears came from a Kulm in Germany and that most of the settlers nearby were from one or the other. The railroad painted the name on a small station.[^town]
 
-In 1968 people from the old village, most of them by then living in West Germany, published its history. “In the U.S.A.,” they noted, “there is even a town named after our place.”[^old]
+In 1968 people from the old village, by then scattered across Germany and overseas, published its history. “In the U.S.A.,” they noted, “there is even a town named after our place.”[^old]
 
 ## The end of the line
 
 The Soo Line bought 106 acres for the town and its tracks. For six years Kulm was the end of the branch, and the railroad put up a free shed where farmers could leave their teams. Seven grain elevators opened. In one season they took in nearly a million bushels. In 1898 the tracks were extended farther west.[^town]
 
-The Rott brothers and a partner built a flour mill in 1893. Farmers brought wheat from as far as a hundred miles away to have it ground. At busy times the mill ran day and night. In February 1901 Ludwig Billigmeier sold his 480 acres in Roloff Township and bought the mill for $8,000. Many of the customers bought on credit. By September he had sold the mill, and he went back to farming.[^mill]
+The Rott brothers and a partner built a flour mill in 1893. Farmers brought wheat from as far as a hundred miles away to have it ground. At busy times the mill ran day and night. In February 1901 Billigmeier sold his 480 acres in Roloff Township and bought the mill for $8,000. Many of the customers bought on credit. By September he had sold the mill, and he went back to farming.[^mill]
 
 ## The town
 

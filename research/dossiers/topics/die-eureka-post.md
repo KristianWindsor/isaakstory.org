@@ -67,7 +67,7 @@ The essay spells the first editor *Gliedt* and the last *Dentner*. The jubilee b
 
 ## Editors
 
-A. A. (Anton) Vetsch by December 1904, who left for a typesetter’s job at Harvey, North Dakota, in May 1905. François Martin from July 1905. The essay adds Leo Rasfe and Carl Semrath. Gustav Oestner in October 1909.[^vetsch][^martin][^warner][^loc]
+A. A. (Anton) Vetsch by December 1904, who left for a typesetter’s job at Harvey, North Dakota, in May 1905. François Martin by 7 July 1905, when the English edition calls him editor and expects his family from St. Paul. The date he began isn’t known. The essay adds Leo Rasfe and Carl Semrath. Gustav Oestner in October 1909.[^vetsch][^martin][^warner][^loc]
 
 ## The paper
 
@@ -96,7 +96,7 @@ The *Northwest Blade* came from Leola in 1893. Warner, Paul D. Kribs, L. T. Bouc
 |---|---|
 | 21 December 1904 | Golden wedding of Gottlieb and Louise |
 | 3 May 1905 | Death of Louise |
-| 27 September 1905 to 28 March 1906 | “Ein Spaziergang durch Eureka”. Part V is about the family. For the table of parts see the [Eureka dossier](../places/eureka-south-dakota.md#council-and-school-business-190406) |
+| 27 September 1905 to 28 March 1906 | “Ein Spaziergang durch Eureka”. Part V has a section on the family. For the table of parts see the [Eureka dossier](../places/eureka-south-dakota.md#council-and-school-business-190406) |
 | 28 October 1909 | David’s clearance sale |
 | 1905–12 | Josephine, Albert and Edward |
 

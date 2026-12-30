@@ -100,6 +100,7 @@ Albers calls the completion of the railroad in 1914 the “final death knell”.
 
 - Searched the source folders and dossiers for Mannhaven, Manhaven, Bohrer, Sailer and Krem.
 - **Post office.** One gazetteer says 1898. The National Archives’ appointments of postmasters would settle it. A 1907 newspaper recommends an Adam Sailer as postmaster.
+- **Where the grain went.** No source read says where the boats unloaded. Bismarck, Baker’s home port with its railroad bridge, is the likely place. The article says only that the wheat went down the river.
 - **Population.** No census figure for the village has been looked up. The 1910 census of district 104 is on the Internet Archive.
 - **Ellis Island.** Entries of about 1909 reportedly name “Adam Sailer, Mannhaven” as the contact for arriving relatives. The manifests haven’t been opened.
 
