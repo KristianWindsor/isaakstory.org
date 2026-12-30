@@ -5,6 +5,8 @@ original_title: "Die Eureka Post, 1904–1910 — Salomon Isaak, die Gebrüder K
 original_language: de
 language: en
 source_url: "https://www.loc.gov/resource/sn99062854/1904-04-13/ed-1/?sp=5"
+source_url_1904_06_22: "https://www.loc.gov/resource/sn99062854/1904-06-22/ed-1/?sp=5"
+source_url_1904_11_30: "https://www.loc.gov/resource/sn99062854/1904-11-30/ed-1/?sp=4"
 source_url_1904_12_07: "https://www.loc.gov/resource/sn99062854/1904-12-07/ed-1/?sp=4"
 source_url_1904_12_21: "https://www.loc.gov/resource/sn99062854/1904-12-21/ed-1/?sp=2"
 source_url_1905_04_26: "https://www.loc.gov/resource/sn99062854/1905-04-26/ed-1/?sp=5"
@@ -14,19 +16,25 @@ source_url_1905_05_24: "https://www.loc.gov/resource/sn99062854/1905-05-24/ed-1/
 source_url_1905_06_07: "https://www.loc.gov/resource/sn99062854/1905-06-07/ed-1/?sp=4"
 source_url_1905_06_14: "https://www.loc.gov/resource/sn99062854/1905-06-14/ed-1/?sp=5"
 source_url_1905_09_13: "https://www.loc.gov/resource/sn99062854/1905-09-13/ed-1/?sp=5"
+source_url_1905_10_18: "https://www.loc.gov/resource/sn99062854/1905-10-18/ed-1/?sp=5"
+source_url_1905_10_25: "https://www.loc.gov/resource/sn99062854/1905-10-25/ed-1/?sp=4"
+source_url_1905_11_08: "https://www.loc.gov/resource/sn99062854/1905-11-08/ed-1/?sp=5"
+source_url_1905_12_20: "https://www.loc.gov/resource/sn99062854/1905-12-20/ed-1/?sp=3"
 source_url_1906_04_25: "https://www.loc.gov/resource/sn99062854/1906-04-25/ed-1/?sp=6"
+source_url_1906_04_25_advertisement: "https://www.loc.gov/resource/sn99062854/1906-04-25/ed-1/?sp=9"
 source_url_1910_06_30: "https://www.loc.gov/resource/sn99062854/1910-06-30/ed-1/?sp=5"
 copyright: "Public domain in the United States (published 1904–1910)."
-place: "Eureka, South Dakota, and Jewell, North Dakota"
+place: "Eureka, South Dakota, and Jewell and Wilton, North Dakota"
 period: "1904–1910"
 scope: "City council reports, school notices, advertisements and family news, in date order."
-relevance: "Records Solomon’s two elections to the school board, his firm’s sales to the city, and his mother’s illness in the week before her death."
+relevance: "Records Solomon’s two elections to the school board, his firm’s sales to the city, his mother’s illness in the week before her death, what David’s store sold in 1905 and 1906, and how John Isaak’s old store became a church."
 translation: "Unofficial AI-assisted translation from the checked German extracts, without fluent-reader review. Words in brackets are uncertain in the original or explain a term."
-note: "Page 1 of the issue of April 25, 1906 was scanned twice, so its printed page 5 is image 6. The council report of May 8, 1905 is an extract, with omissions marked […]."
+note: "Page 1 of the issue of April 25, 1906 was scanned twice, so its printed pages 5 and 8 are images 6 and 9. The letter of November 24, 1904 and the council report of May 8, 1905 are extracts, with omissions marked […]. The paper prints “Callin” for Herbert B. Collins, the school principal."
 related:
   - "die-eureka-post-isaak-keim-notices-1904-1910-de.md: German transcription."
   - "die-eureka-post-1904-04-13-city-council.md: the notice of the election for Solomon’s council seat in 1904."
   - "eureka-post-grain-trade-1902-1906.md: the firm’s news in the English edition."
+  - "eureka-post-isaak-family-notices-1903-1904.md: John Isaak and his store in the English edition."
   - "../louise-schulz-isaak-1838-1905-obituary.md: his mother’s death notice, a week after the item on her illness."
 ---
 
@@ -41,6 +49,27 @@ Bring all your feed, as well as corn, rye, barley, speltz, oats and millet seed 
 
 Respectfully,  
 Isaak & Keim Brothers.
+
+## June 22, 1904
+
+<!-- source_page: 5 -->
+— The old John Isaak store building, which stood near this printing office, was moved last week by the local Congregational church to the corner lot at the section line and Fourth Street, where it will now be turned into a church.
+
+## November 30, 1904
+
+<!-- source_page: 4 -->
+**Spring Creek.**
+
+November 2[4], 1904.
+
+Dear Eureka Post!
+
+[…]
+
+Johann Isaak, a former businessman of Eureka who now lives near Wilton, N. D., recently paid me a visit. Johann still has some money to collect in North Dakota from his store, but when he came to the farmer’s place, the wife was sick in bed. When she heard that money was wanted, though, the illness suddenly took a different turn. “What, he wants money?” Out of bed she comes: “A stick, here!” Johann, naturally, holding the note in his hand, thought: better no money than a back loaded with abuse and in the end a beating too. God preserve us from such riffraff, I must hurry and get away to a place safe from sticks. Of course, under such circumstances that now means closing the account and clearing out as fast as possible. With greetings to all readers.
+
+Respectfully,  
+Johann Ottmar.
 
 ## December 7, 1904
 
@@ -243,7 +272,14 @@ Second ward — Jakob L. Hoffmann, J. Kusler and J. Haftle.
 
 Third ward — J. Klipfel, D. Mettler and Ludwig Rudolf.
 
-[…]
+On motion the auditor was instructed to advertise that bids for painting the water tank and tower will be received until June 1, 1905, the city to furnish the paint.
+
+On motion a committee of Aldermen Wentz, Serr and Blesener was instructed to negotiate with the owner of the northwest quarter of Section 35, Twp. 127, Range 73, for the purchase of a strip of land along the south side of the quarter for road purposes.
+
+On motion the council adjourned.
+
+J. N. Brundage,  
+City Auditor.
 
 ## May 24, 1905
 
@@ -328,6 +364,13 @@ Adjournment followed on motion.
 John N. Brundage,  
 City Auditor.
 
+---
+
+<!-- source_page: 5 -->
+— Charles Stenberg, manager of the North American Storage Company of this city, left for Eureka today on business. The company recently opened a branch office there, and Mr. Stenberg stayed there in its interest. (Aberdeen News.)
+
+— The four new cement street crossings at Main and Market Streets will cost the city $250. If the work is done properly, they will last for years.
+
 ## June 14, 1905
 
 <!-- source_page: 5 -->
@@ -341,11 +384,37 @@ The School Board.
 ## September 13, 1905
 
 <!-- source_page: 5 -->
-— The Eureka schools reopened on Monday. Professor Collin tells us that 177 pupils attend them.
+— The Eureka schools reopened on Monday. Professor Callin tells us that 177 pupils attend them.
 
 — Last Saturday we inspected our high school and found many improvements in it. New floors have been laid, the ceiling was renovated, and so on. New school benches will also arrive before long. The cost of these improvements amounts to about [$500].
 
-— In the last two years various citizens of our city sent their children to schools elsewhere after they had passed the 7th grade. Professor Collin, who now heads the Eureka school, has now added an 8th grade to the school. This is a great relief to our taxpayers, since in recent years the 7th grade was the highest class. The expansion of the curriculum has now remedied this drawback.
+— In the last two years various citizens of our city sent their children to schools elsewhere after they had passed the 7th grade. Professor Callin, who now heads the Eureka school, has now added an 8th grade to the school. This is a great relief to our taxpayers, since in recent years the 7th grade was the highest class. The expansion of the curriculum has now remedied this drawback.
+
+## October 18, 1905
+
+<!-- source_page: 5 -->
+— Pastor H. Reinhardt and his wife were pleasantly surprised on Thursday by the unannounced arrival of his mother-in-law and his sister-in-law with her child from Mount Morris, Ill. On Sunday evening Mayor Hepperle and his wife, Mr. and Mrs. Stoller, Mr. and Mrs. David Isaak, and Editor Martin and his wife paid a visit to the pastor’s family and their guests.
+
+## October 25, 1905
+
+<!-- source_page: 4 -->
+Last Sunday two weddings took place in Eureka. In the morning, in the Evangelical Lutheran Zion church, Mr. Andreas Ottenbacher was married to Miss Elisabeth [Schmidt]. Pastor Reinhardt performed the ceremony. The young couple has set up its little love nest in the David Isaak building. In the evening the second wedding took place in the Reformed church, that of Mr. John Gundert and Miss Christina Pietz. Pastor Zenk performed it, and also held up to the couple the duty of a rich blessing of children. Our heartiest congratulations to both couples!
+
+## November 8, 1905
+
+<!-- source_page: 5 -->
+— Salomon Isaak and Jakob Keim have installed a new engine of 5 horsepower in their elevator in Hosmer.
+
+## December 20, 1905
+
+<!-- source_page: 3 -->
+**Attention.**
+
+In the two-story, metal-clad David Isaak building on Main Street in Eureka you can get very cheap steel ranges, heating and cooking stoves, as well as various tinware and hardware. Nuts and candy for Christmas trees in stock. Also all kinds of Watkins medicines and the famous Watkins stock feed. Various sleighs and sleigh runners.
+
+Come and call on me.
+
+David Isaak.
 
 ## April 25, 1906
 
@@ -386,6 +455,17 @@ On motion the council adjourned.
 
 John N. Brundage,  
 City Auditor.
+
+<!-- source_page: 8 -->
+**Attention.**
+
+In the two-story, metal-clad David Isaak building on Main Street in Eureka you can get very cheap steel ranges, heating and cooking stoves, as well as various tinware and hardware, all kinds of Watkins medicines and the famous Watkins stock feed. Various sleighs and sleigh runners. I also always have gasoline and kerosene on hand.
+
+All kinds of fence wire can be had from me.
+
+Come and call on me.
+
+David Isaak.
 
 ## June 30, 1910
 

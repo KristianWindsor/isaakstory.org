@@ -4,6 +4,8 @@ title_en: "Die Eureka Post, 1904–1910 — Solomon Isaak, the Keim Brothers and
 source_type: newspaper
 language: de
 source_url: "https://www.loc.gov/resource/sn99062854/1904-04-13/ed-1/?sp=5"
+source_url_1904_06_22: "https://www.loc.gov/resource/sn99062854/1904-06-22/ed-1/?sp=5"
+source_url_1904_11_30: "https://www.loc.gov/resource/sn99062854/1904-11-30/ed-1/?sp=4"
 source_url_1904_12_07: "https://www.loc.gov/resource/sn99062854/1904-12-07/ed-1/?sp=4"
 source_url_1904_12_21: "https://www.loc.gov/resource/sn99062854/1904-12-21/ed-1/?sp=2"
 source_url_1905_04_26: "https://www.loc.gov/resource/sn99062854/1905-04-26/ed-1/?sp=5"
@@ -13,21 +15,27 @@ source_url_1905_05_24: "https://www.loc.gov/resource/sn99062854/1905-05-24/ed-1/
 source_url_1905_06_07: "https://www.loc.gov/resource/sn99062854/1905-06-07/ed-1/?sp=4"
 source_url_1905_06_14: "https://www.loc.gov/resource/sn99062854/1905-06-14/ed-1/?sp=5"
 source_url_1905_09_13: "https://www.loc.gov/resource/sn99062854/1905-09-13/ed-1/?sp=5"
+source_url_1905_10_18: "https://www.loc.gov/resource/sn99062854/1905-10-18/ed-1/?sp=5"
+source_url_1905_10_25: "https://www.loc.gov/resource/sn99062854/1905-10-25/ed-1/?sp=4"
+source_url_1905_11_08: "https://www.loc.gov/resource/sn99062854/1905-11-08/ed-1/?sp=5"
+source_url_1905_12_20: "https://www.loc.gov/resource/sn99062854/1905-12-20/ed-1/?sp=3"
 source_url_1906_04_25: "https://www.loc.gov/resource/sn99062854/1906-04-25/ed-1/?sp=6"
+source_url_1906_04_25_advertisement: "https://www.loc.gov/resource/sn99062854/1906-04-25/ed-1/?sp=9"
 source_url_1910_06_30: "https://www.loc.gov/resource/sn99062854/1910-06-30/ed-1/?sp=5"
 copyright: "Public domain in the United States (published 1904–1910)."
-place: "Eureka, South Dakota, and Jewell, North Dakota"
+place: "Eureka, South Dakota, and Jewell and Wilton, North Dakota"
 period: "1904–1910"
 scope: "City council reports, school notices, advertisements and family news, in date order."
-relevance: "Records Solomon’s two elections to the school board, his firm’s sales to the city, and his mother’s illness in the week before her death."
-transcription: "Read from the page scans in Fraktur. Long s rendered as s. The council report of 8 May 1905 is an extract, with omissions marked […]. The other items are complete. The top of the report of 3 June is out of focus, and the school items of 13 September are faint."
-note: "Page 1 of the issue of 25 April 1906 was scanned twice, so its printed page 5 is image 6. “Isaak Keim & in Co.” is as printed."
+relevance: "Records Solomon’s two elections to the school board, his firm’s sales to the city, his mother’s illness in the week before her death, what David’s store sold in 1905 and 1906, and how John Isaak’s old store became a church."
+transcription: "Read from the page scans in Fraktur. Long s rendered as s. The letter of 24 November 1904 and the council report of 8 May 1905 are extracts, with omissions marked […]. The other items are complete. The page with the letter and the top of the report of 3 June are out of focus, and the school items of 13 September are faint. The first lines of the wedding notice of 25 October are blurred."
+note: "Page 1 of the issue of 25 April 1906 was scanned twice, so its printed pages 5 and 8 are images 6 and 9. “Isaak Keim & in Co.” is as printed, and so is “Callin” for Herbert B. Collins, the school principal."
 related:
   - "die-eureka-post-isaak-keim-notices-1904-1910.md: English translation."
   - "die-eureka-post-1904-04-13-city-council-de.md: the notice of the election for Solomon’s council seat in 1904."
   - "die-eureka-post-1904-12-21.md: the whole issue, with the second advertisement."
   - "die-eureka-post-1905-05-03.md: the whole issue, with the council reports of 14 and 20 April and the machinery advertisement."
   - "eureka-post-grain-trade-1902-1906.md: the firm’s news in the English edition."
+  - "eureka-post-isaak-family-notices-1903-1904.md: John Isaak and his store in the English edition."
 ---
 
 # Die Eureka Post, 1904–1910
@@ -41,6 +49,27 @@ Bringt all euer Futter, sowie Korn, Roggen, Gerste, Spelz, Hafer und Milletsamen
 
 Achtungsvoll,  
 Isaak & Gebrüder Keim.
+
+## 22. Juni 1904
+
+<!-- source_page: 5 -->
+— Das alte John Isaak Storegebäude, welches nahe bei dieser Druckerei stand, wurde letzte Woche nach der Ecklot von der Sectionlinie und Vierterstraße, von der hiesigen Congregationalen Kirchengemeinde dorthin befördert, und wird dort jetzt in eine Kirche umgewandelt werden.
+
+## 30. November 1904
+
+<!-- source_page: 4 -->
+**Spring Creek.**
+
+2[4]. November 1904.
+
+Werthe Eureka Post!
+
+[…]
+
+Johann Isaak ein ehemaliger Geschäftsmann Eureka’s, jetzt aber wohnhaft nahe Wilton, N. D., war kürzlich bei mir zu Besuch. Der Johann hat noch etwas Geld in Nord Dakota zu kollektiren von seinem Store, als er aber zu dem Farmer kam war die Hausfrau krank im Bett; als sie aber hörte, das da Geld verlangt wird, nahm die Krankheit plötzlich eine andere Wendung—was Geld will der? kommt aus dem Bett heraus ein Prügel her da — — Der Johann natürlich die Note in der Hand haltend dachte lieber kein Geld, als den Buckel voll Schimpf und am Ende noch Prügel, behüt Gott vor solchem G[e]sindel, muß eilen das ich komme fort, an einen Prügelsichern Ort, freilich heißt es jetzt, unter solchen Umständen abrechnen, und so schnell wie möglich auskneifen. Mit Gruß an alle Leser.
+
+Achtungsvoll,  
+Johann Ottmar.
 
 ## 7. Dezember 1904
 
@@ -243,7 +272,14 @@ Zweite Ward — Jakob L. Hoffmann, J. Kusler u. J. Haftle.
 
 Dritte Ward — J. Klipfel, D. Mettler und Ludwig Rudolf.
 
-[…]
+Auf Antrag wurde der Auditor angewiesen, Anzeige zu machen, daß Angebote für Anstreichen des Wasserbehälters und Thurmes bis zum 1. Juni, 1905, entgegengenommen werden, die Stadt die Farbe stellend.
+
+Auf Antrag wurde ein aus Aldermänner Wentz, Serr und Blesener bestehendes Committee angewiesen, mit dem Eigenthümer des Nordwest Viertels von Sektion 35, Twp. 127, Range 73, zwecks Ankaufs eines Streifen Landes entlang der Südseite des Viertels für Wegezwecke zu unterhandeln.
+
+Auf Antrag vertagte sich der Rath.
+
+J. N. Brundage,  
+Stadt-Auditor.
 
 ## 24. Mai 1905
 
@@ -329,6 +365,13 @@ Hierauf erfolgt auf Antrag Vertagung.
 John N. Brundage,  
 Stadt Auditor.
 
+---
+
+<!-- source_page: 5 -->
+— Charles Stenberg, Manager der North American Storage Company von hiesiger Stadt, begab sich heute geschäftshalber nach Eureka. Die Gesellschaft hat kürzlich dort eine Branche-Office eröffnet und verweilte Herr Stenberg in deren Interesse dort. (Aberdeen News.)
+
+— Die vier neuen Cement Straßenübergänge an Main und Market Straßen werden der Stadt $250 kosten. Wenn die Arbeit regelrecht gemacht wird, so werden dieselben jahrelang dauern.
+
 ## 14. Juni 1905
 
 <!-- source_page: 5 -->
@@ -342,11 +385,37 @@ Der Schulrath.
 ## 13. September 1905
 
 <!-- source_page: 5 -->
-— Am Montag fand die Wiedereröffnung der Eureka Schulen statt. Wie Professor Collin uns mittheilte, besuchen 177 Schüler dieselben.
+— Am Montag fand die Wiedereröffnung der Eureka Schulen statt. Wie Professor Callin uns mittheilte, besuchen 177 Schüler dieselben.
 
 — Wir besichtigten letzten Samstag unsere Hochschule und fanden manche Verbesserungen in derselben vor. Neue Fußböden sind gelegt, die Decke wurde renovirt u. s. w. Auch neue Schulbänke werden in Bälde eintreffen. Die Kosten dieser Verbesserungen belaufen sich auf etwa [$500].
 
-— Verschiedene Bürger unserer Stadt sandten in den letzten zwei Jahren ihre Kinder, nachdem sie den 7. Grad passirt hatten, in auswärtige Schulen. Professor Collin, welcher jetzt der Eureka Schule vorsteht, hat jetzt der Schule einen 8. Grad hinzugefügt, welches für unsere Steuerzahler eine große Erleichterung bedeutet, da in den letzten Jahren der 7. Grad die höchste Klasse war. Durch die eingeführte Erweiterung des Lehrplanes ist diesem Uebelstand nun abgeholfen worden.
+— Verschiedene Bürger unserer Stadt sandten in den letzten zwei Jahren ihre Kinder, nachdem sie den 7. Grad passirt hatten, in auswärtige Schulen. Professor Callin, welcher jetzt der Eureka Schule vorsteht, hat jetzt der Schule einen 8. Grad hinzugefügt, welches für unsere Steuerzahler eine große Erleichterung bedeutet, da in den letzten Jahren der 7. Grad die höchste Klasse war. Durch die eingeführte Erweiterung des Lehrplanes ist diesem Uebelstand nun abgeholfen worden.
+
+## 18. Oktober 1905
+
+<!-- source_page: 5 -->
+— Pastor H. Reinhardt und seine Gemahlin wurden am Donnerstag durch die unangemeldete Ankunft seiner Schwiegermutter und seine [sic] Schwägerin nebst Kind von Mount Morris, Ill., angenehm überrascht. [Am] Sonntag Abend statteten Mayor Hepperle nebst Gemahlin, Herr und Frau Stoller, Herr und Frau David Isaak und Redakteur Martin nebst Gemahlin der Pastorsfamilie und deren Gästen einen Besuch ab.
+
+## 25. Oktober 1905
+
+<!-- source_page: 4 -->
+Am letzten Sonntag fanden zwei Trauungen in Eureka statt; am Vormittag in der ev.-lutherischen Zions Kirche diejenige von Herrn Andreas Ottenbacher mit Frl. Elisabeth [Schmidt]. Pastor Reinhardt vollzog dieselbe. Das junge Brautpaar hat sein Liebesnestchen im David Isaak’schen Gebäude aufgeschlagen. Am Abend fand die zweite Trauung in der Reformirten Kirche statt, nämlich Herr John Gundert mit Frl. Christina Pietz, welche Pastor Zenk vornahm und der auch dem Brautpaar einen reichen Kindersegen als Pflicht vorhielt. Den beiden Brautpaaren unsere herzlichsten Glückwünsche!
+
+## 8. November 1905
+
+<!-- source_page: 5 -->
+— Salomon Isaak und Jakob Keim haben in ihrem Elevator in Hosmer eine neue Treibmaschine von 5 Pferdekräften installirt.
+
+## 20. Dezember 1905
+
+<!-- source_page: 3 -->
+**Aufgepaßt.**
+
+In dem zweistöckigen mit Blech beschlagenem David Isaak’schen Gebäude an Main Straße in Eureka könnt Ihr sehr billige Stahlöfen, Heiz- und Kochöfen bekommen, sowie verschiedene Blech- und Eisenwaaren. Vorräthige Nüsse und Zuckerwaren für Christbäume an Hand. Ferner alle Sorten Watkin’s Medizinen und das berühmte Watkin’s Viehfutter. Verschiedene Schlitten und Schlittenläufer.
+
+Kommt und sprecht bei mir vor.
+
+David Isaak.
 
 ## 25. April 1906
 
@@ -387,6 +456,17 @@ Auf Antrag vertagte sich der Rath.
 
 John N. Brundage,  
 Stadt-Auditor.
+
+<!-- source_page: 8 -->
+**Aufgepaßt.**
+
+In dem zweistöckigen mit Blech beschlage[n]em David Isaak’schen Gebäude an Main Straße in Eureka könnt Ihr sehr billige Stahlöfen, Heiz- und Kochöfen bekommen, sowie verschiedene Blech- und Eisenwaaren, alle Sorten Watkin’s Medizinen und das berühmte Watkin’s Viehfutter. Verschiedene Schlitten und Schlittenläufer. Auch habe ich stets Gasolin und Kerosin an Hand.
+
+Alle Sorten Fenzdraht sind bei mir zu haben.
+
+Kommt und sprecht bei mir vor.
+
+David Isaak.
 
 ## 30. Juni 1910
 

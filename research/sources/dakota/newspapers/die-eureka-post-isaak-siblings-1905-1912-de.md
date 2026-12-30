@@ -3,7 +3,8 @@ title: "Die Eureka Post, 1905–1912 — Josephine, Albert und Edward Isaak"
 title_en: "Die Eureka Post, 1905–1912 — Josephine, Albert and Edward Isaak"
 source_type: newspaper
 language: de
-source_url: "https://www.loc.gov/resource/sn99062854/1905-11-08/ed-1/?sp=5"
+source_url: "https://www.loc.gov/resource/sn99062854/1905-10-25/ed-1/?sp=4"
+source_url_1905_11_08: "https://www.loc.gov/resource/sn99062854/1905-11-08/ed-1/?sp=5"
 source_url_1906_06_06: "https://www.loc.gov/resource/sn99062854/1906-06-06/ed-1/?sp=5"
 source_url_1906_10_24: "https://www.loc.gov/resource/sn99062854/1906-10-24/ed-1/?sp=5"
 source_url_1910_01_20: "https://www.loc.gov/resource/sn99062854/1910-01-20/ed-1/?sp=5"
@@ -17,11 +18,16 @@ source_url_1912_03_21: "https://www.loc.gov/resource/sn99062854/1912-03-21/ed-1/
 source_url_1912_05_30: "https://www.loc.gov/resource/sn99062854/1912-05-30/ed-1/?sp=5"
 copyright: "Original issues in the U.S. public domain."
 place: "Eureka, South Dakota, and Minneapolis, Minnesota"
-scope: "Twelve excerpts in date order, one per issue. The first is the opening sentence of a music item, the second the heading and two paragraphs on the opening performances. The rest are complete local notices."
+scope: "Thirteen excerpts in date order, one per issue. The second is the opening sentence of a music item, the third the heading and two paragraphs on the opening performances. The rest are complete local notices."
 transcription: "Located with Chronicling America OCR and transcribed from the page images in Fraktur. The January 4 notice crosses columns."
 note: "The January 11 sentence ends at widmen without a finite verb. The May 30 notice spells Conzert with z."
 related:
   - "die-eureka-post-isaak-siblings-1905-1912.md: English translation."
+---
+
+<!-- source_page: 4 (1905-10-25) -->
+— Am Dienstag, den 31. Oktober, veranstaltet das neugebildete Koch’sche Symphonie Orchester in der Stadthalle zu Eureka einen „Halloween Ball“. Tickets 50 Cents.
+
 ---
 
 <!-- source_page: 5 (1905-11-08) -->
