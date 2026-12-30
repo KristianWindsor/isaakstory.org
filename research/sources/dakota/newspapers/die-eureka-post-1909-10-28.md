@@ -235,14 +235,14 @@ welcher noch niemals in dieser Stadt und Umgegend abgehalten wurde, ohne Rücksi
 ### Schnittwaaren=Abteilung.
 
 - Flanelle, reg. Preis 65c, während dieses Großen, Billigen Ausverkaufes nur **48c**
-- Halbflanelle, reg. Preis 10c, während dieses Großen, Billigen Ausverkauf nur noch **7c**
-- Halbflanelle, reg. Preis 11c, während dieses Großen, Billigen Ausverkauf nur noch **9c**
+- Halbflanelle, reg. Preis 10c, während dieses Großen, Billigen Ausverkaufes nur noch **7c**
+- Halbflanelle, reg. Preis 11c, während dieses Großen, Billigen Ausverkaufs nur noch **9c**
 - Halbflanelle, reg. Preis 13c, während dieses Großen, Billigen Ausverkaufes nur noch **11c**
 - Fleisher's Wolle in rot, schwarz und weiß, reg. Preis per Strähne 35c, jetzt **28c**
 - Handtücher, per Stück während dieses Ersten Wirklichen, Großen Ausverkaufes **7c**
 - Handtuchzeug, während dieses Ersten Wirklichen, Großen, Billigen Ausverkaufes **6c**
 - Taschentücher, während dieses Großen, Billigen Ausverkaufes per Stück nur **2c**
-- Alle Waren in unserem gesamten Schnittwaaren=Departement werden zu ganz erstaunlich herabgesetzten Preisen verkauft.
+- Alle Waren in unserem gesamten Schnittwaren=Departement werden zu ganz erstaunlich herabgesetzten Preisen verkauft.
 - Bettdecken, die besten in der Welt, reg. Preis 2.10, während d. Verkaufes **$1.85**
 - Bettdecken, reg. Preis 1.45, während dieses Verkaufes nur noch **$1.18**
 - Bettdecken, reg. Preis 75c, während dieses Verkaufes nur noch **69c**
@@ -262,7 +262,7 @@ welcher noch niemals in dieser Stadt und Umgegend abgehalten wurde, ohne Rücksi
 - Starke, Deutsche Strümpfe, reg. Preis $1.15, während dieses Verkaufes nur **98c**
 - Starke, wollene Strümpfe, während dieses Verkaufes per Paar nur **48c**
 - Starke, wollene Strümpfe, während dieses Verkaufes per Paar nur **23c**
-- Pelzkappen für Männer, mit dunkelrotem Flanell gefüttert, in braun und schwarz, reg. Preis 3.25, während d. Verkaufes **2.98**
+- Pelzkappen für Männer, mit dunkelrotem Flanell gefüttert, in braun und schwarz, reg. Preis $3.25, während d. Verkaufes **2.98**
 - Gefütterte Dreßhandschuhe für Männer, reg. Preis $1.25, jetzt nur **98c**
 - Fausthandschuhe für Männer, mit Schafsfell gefüttert, regul. $1.75, **$1.48**
 - Fausthandschuhe, regul. Preis $1.35, während dieses Verkaufes nur noch **$1.10**
@@ -321,21 +321,21 @@ aus bestem Gummi (Rubber) werden während dieses Ersten Wirklichen, Großen, Bil
 - Nähmaschinen, reg. Preis $18, während dieses Verkaufes nur **$14.98**
 - Stahlöfen, reg. Preis $35, jetzt nur noch **$28.95**
 - An allen unseren Granitwaren geben wir während dieses Ersten Wirklichen, Großen, Billigen Ausverkaufes große Preisermäßigungen.
-- Zaundraht (schwarz) wird während dieses Ersten Wirklichen, Großen, Billigen Ausverkaufes zu nur **$2.95** verkauft. Wenn Ihr bis Frühjahr Zaundraht gebraucht, so macht es sich Euch bezahlt, jetzt zu kaufen. Gute Gelegenheit!
+- Fenzdraht (schwarz) wird während dieses Ersten Wirklichen, Großen, Billigen Ausverkaufes zu nur **$2.95** verkauft. Wenn Ihr bis Frühjahr Fenzdraht gebraucht, so macht es sich Euch bezahlt, jetzt zu kaufen. Gute Gelegenheit!
 
 ### Grocerie=Abteilung.
 
 - Der hochgradigste 15c Kaffee während dieses Verkaufes 9 Pfund zu nur **98c**
 - Hafergrütze, regul. Preis 25c, während dieses Verkaufes nur **21c**
 - Corn Flakes, regul. Preis 10c, während dieses Verkaufes nur noch **7c**
-- Yeast Foam (Hefekiechle), regul. Preis 5c, während dieses Verkaufes nur **3c**
+- Yeast Foam (Satzkiechle), regul. Preis 5c, während dieses Verkaufes nur **3c**
 - Waschseife, während dieses Verkaufes 7 Bars zu nur **25c**
 - Lauge, während dieses Ersten Wirklichen, Großen, Billigen Ausverkaufes nur **7c**
 - Getrocknete Trauben, in 50 Pfund haltenden Kisten, regul. $2.25, **$1.75**
 
 **Während dieses Verkaufes verkaufen wir die Gallone Kerosine zu ☞ 15c ☞**
 
-Trotz der niedrigen Preise verschenkten wir an eine jede Person, welche für $50.00 Waren bei uns kauft, noch einen wertvollen, dicken, wollenen Rug (Größe 27x60), in hellgrüner, weißer und roter Farbe. Diesen Rug kann jede Hausfrau gut gebrauchen, da er das feinste Zimmer ziert. Versäumt diese Gelegenheit nicht. Jeder ist eingeladen, zu uns zu kommen, ganz gleich, ob er kaufen will oder nicht, um diese billigen Preise sowie auch den wunderschönen Rug zu sehen. Für Rahm, Eier und Butter zahlen wir immer den höchsten Marktpreis. Unser Verkauf ist ein „Wirklicher, Großer, Billiger Ausverkauf" und die Prämie ist eine äußerst feine.
+Trotz der niedrigen Preise verschenken wir an eine jede Person, welche für $50.00 Waren bei uns kauft, noch einen wertvollen, dicken, wollenen Rug (Größe 27x60), in hellgrüner, weißer und roter Farbe. Diesen Rug kann jede Hausfrau gut gebrauchen, da er das feinste Zimmer ziert. Versäumt diese Gelegenheit nicht. Jeder ist eingeladen, zu uns zu kommen, ganz gleich, ob er kaufen will oder nicht, um diese billigen Preise sowie auch den wunderschönen Rug zu sehen. Für Rahm, Eier und Butter zahlen wir immer den höchsten Marktpreis. Unser Verkauf ist ein „Wirklicher, Großer, Billiger Ausverkauf" und dit [sic] Prämie ist eine äußerst feine.
 
 **David Isaak, Eureka, Süd=Dakota.**
 

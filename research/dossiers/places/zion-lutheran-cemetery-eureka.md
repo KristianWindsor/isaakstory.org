@@ -78,7 +78,7 @@ The Census road file puts the cemetery road at longitude −99.6247. Tenth Stree
 
 The enclosure traced on OpenStreetMap is 4.9 acres.[^osm] So the cemetery grew roughly fivefold. The dates of the purchases or gifts are unknown. In 2022 the north-east part was still nearly empty, which suggests it is the newest ground.
 
-**It isn't the city cemetery.** Eureka City Cemetery lies about half a mile to the north-west. The Eureka Cemetery Association ran it, and the city once bought fifteen blocks there for burying the poor.[^city-cem] The *Post* called a meeting of the *Stadtfriedhofs-Verein* (city cemetery association) in the same issue that reported Louise Isaak's death.[^verein] A burial “in Eureka” could be in either one.
+**It isn't the city cemetery.** Eureka City Cemetery lies about half a mile to the north-west. The Eureka Cemetery Association ran it, and the city once bought fifteen blocks there for burying the poor.[^city-cem] The *Post* called a meeting of the *Stadtkirchhofs-Verein* (city cemetery association) in the same issue that reported Louise Isaak's death.[^verein] A burial “in Eureka” could be in either one.
 
 ## Where it is
 
@@ -332,7 +332,7 @@ The early model had put a 264-by-165-foot rectangle immediately south of the mid
 
 [^city-cem]: *Eureka 1887–1937*, [city history](../../sources/dakota/eureka-1887-1937.md#history-of-the-city-of-eureka), “fifteen blocks in the city cemetery”. Position from GNIS 2779223, 45.76038, −99.63620.
 
-[^verein]: [*Die Eureka Post*, 3 May 1905](../../sources/dakota/newspapers/die-eureka-post-1905-05-03.md), notice beginning “Alle Mitglieder des Eureka Stadtfriedhofs-Verein”.
+[^verein]: [*Die Eureka Post*, 3 May 1905](../../sources/dakota/newspapers/die-eureka-post-1905-05-03.md), notice beginning “Alle Mitglieder des Eureka Stadtkirchhofs-Verein”.
 
 [^gnis]: U.S. Geological Survey, [Geographic Names Information System](https://edits.nationalmap.gov/apps/gaz-domestic/public/summary/1266942), feature 1266942.
 

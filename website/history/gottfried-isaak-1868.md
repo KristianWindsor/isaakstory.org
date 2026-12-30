@@ -34,7 +34,7 @@ Caroline had eleven children, two of whom died too young to be named in any cens
 | Child | Born | Later life |
 |---|---|---|
 | Gottfried | December 1889 | Died between 1900 and 1910 |
-| Nathaniel | February 13, 1892 | Served in France with the military police in the First World War. Baker in Aberdeen, South Dakota. Died in 1966[^nathaniel] |
+| Nathaniel | February 13, 1892 | Homesteaded in Prairie County, Montana.[^nathaniel-land] Served nine months in France in the First World War, in labor and supply companies.[^kulm][^roster] Baker in Aberdeen, South Dakota. Died in California in 1966[^nathaniel] |
 | Emma | August 14, 1896 | Married Reinhold Roloff in 1916. Lived in Portland, Oregon. Died in 1974 |
 | Lydia | October 8, 1898 | Married Daniel B. Brenneise. Lived in Rapid City, South Dakota. Died in 1990 |
 | [John](john-t-isaak-1900.md) | December 26, 1900[^john] | House painter in Baker, Montana. Later lived in Stockton, California. Died in 1974[^baker][^out] |
@@ -49,6 +49,7 @@ Gottfried joined the Seventh-day Adventist Church in 1933.[^out] In 1938 he and 
 
 ## References
 
+[^nathaniel-land]: General Land Office, Miles City, [homestead patent 583499](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D5349367854825410721), May 8, 1917, 320 acres. · [Patent register](../../research/sources/dakota/federal-land-patents-isaak-schulz-1880-1913.md)
 [^baker]: [1940 U.S. census](https://nara-1940-census.s3.amazonaws.com/population-schedules/mt/fallon-county/ed/13-10/m-t0627-02218-00064.jpg), Baker, Montana, ED 13-10, sheet 15B, line 50. · [Transcription](../../research/sources/dakota/1940-census-baker-john-isaak.md)
 [^john]: [North Dakota birth index](https://statemuseum.nd.gov/births/details?UNIQUE%20ID=dd7e590f02ad11f29bbb00224843a3b6), John T. Isaak, McIntosh County.
 [^william]: [“Hold Rites for Crash Victims,”](https://ellendalehistoricalsociety.historyarchives.online/viewer?fn=dickey_county_leader_usa_north_dakota_ellendale_19400314_english_1&df=1&dt=10&cid=2967) *Dickey County Leader*, March 14, 1940, p. 1, column 5.
@@ -68,5 +69,6 @@ Gottfried joined the Seventh-day Adventist Church in 1933.[^out] In 1938 he and 
 [^oscar]: Oscar’s birthday is from [Oscar Emil Isaak](https://gedbas.genealogy.net/person/show/1445144856), GEDBAS. · [Research notes](../../research/dossiers/people/gottfried-isaak-1868.md#children)
 [^caroline-death]: [Karolina Leischner](https://www.wikitree.com/wiki/Leischner-31), WikiTree, citing her memorial on Find a Grave. · [Research notes](../../research/dossiers/people/caroline-leischner-isaak-1871.md)
 [^birthdays]: [North Dakota birth index](https://statemuseum.nd.gov/births?INFANT_LAST_NAME=ISAAK), for Nathaniel, Emma and Lydia. [Edna Esther (Isaak) Weller](https://www.grhs.org/Documents/Uploads/obit_w_1_may_2024.pdf#page=518), obituary index, Germans from Russia Heritage Society, p. 518. · [Transcription of the births](../../research/sources/dakota/north-dakota-birth-index-isaak-1890-1901.md) · [Research notes](../../research/dossiers/people/gottfried-isaak-1868.md#children)
+[^roster]: *Official Roster of North Dakota Soldiers, Sailors and Marines, World War, 1917–1918*, [p. 1473](https://www.veterans.nd.gov/sites/www/files/documents/resource/I_0.pdf#page=9). · [Research notes](../../research/dossiers/people/gottfried-isaak-1868.md#children)
 [^nathaniel]: [California county death records](https://www.familysearch.org/ark:/61903/1:1:DHCY-H52M), FamilySearch, “Nathaniel Isaak,” 1966, mother Caroline Leischner, as cited on [WikiTree](https://www.wikitree.com/wiki/Leischner-31). · [Research notes](../../research/dossiers/people/gottfried-isaak-1868.md#children)
 [^census40]: [1940 U.S. census](https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/nd/mcintosh-county/ed/26-1/m-t0627-03005-00821.jpg), Ashley, North Dakota, enumeration district 26-1, sheet 11A. · [Transcription](../../research/sources/dakota/johann-and-gottfried-isaak-census-1900-1940.md#gottfried-isaak-household-214)

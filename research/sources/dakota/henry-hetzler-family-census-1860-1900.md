@@ -24,6 +24,7 @@ pages:
 related:
   - "1900-census-eureka-david-isaak.md: Hanna’s own household in the same town."
   - "henry-hetzler-home-missionary-letter-1895.md: Henry’s account of the years between 1888 and 1895."
+  - "newspapers/eureka-post-hetzler-family-notices-1902-1907.md: his obituary and the notice of his will, 1903."
 ---
 
 # Eighth Census of the United States

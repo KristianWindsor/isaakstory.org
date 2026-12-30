@@ -24,7 +24,7 @@ related_ids:
 
 Last researched 2026-12-29.
 
-The store stood on the northwest corner of Main and Second in [Eureka](eureka-south-dakota.md), today G Avenue and 8th Street, on Lot 1, Block 2 of the Original Plat. David Isaak and Charles Mewing started the business in 1890 and put up the two-storey building in 1892.[^shop] Edward and Hulda were still in the variety trade in 1940. Edward was retired near McAllen by April 1950, yet **Isaak’s Variety Store advertised in 1951**.[^joint][^texas][^booster] Keep four things apart: **the building, the land, the firm and the home upstairs**. They changed on different dates.
+The store stood on the northwest corner of Main and Second in [Eureka](eureka-south-dakota.md), today G Avenue and 8th Street, on Lot 1, Block 2 of the Original Plat. Charles Mewing brought a stock of hardware to town in 1889, David Isaak became his partner in 1890, and they put up the two-storey building in 1892.[^arrive][^family-1905][^shop] Edward and Hulda were still in the variety trade in 1940. Edward was retired near McAllen by April 1950, yet **Isaak’s Variety Store advertised in 1951**.[^joint][^texas][^booster] Keep four things apart: **the building, the land, the firm and the home upstairs**. They changed on different dates.
 
 **New finding.** The famous [exterior photograph](../../../website/img/photos/1892-eureka-hardware-store.jpg) matches neither early fire map. It shows open ground west of the store where the survey of November 1893 has three shops and that of October 1898 a grain warehouse. It was taken [before the shops went up or after they were gone](#when-was-the-exterior-photograph-taken).
 
@@ -59,12 +59,14 @@ The name on the building is **MEWING & ISAAK**, in raised letters under a worn d
 
 | Partner | In | Out | Evidence |
 |---|---|---|---|
-| [Charles Mewing](../people/charles-mewing-1861.md) | 1890. He had shipped a stock of hardware to Eureka on 3 April 1889 | Left town in 1897. The firm’s name changed in 1898 or early 1899 | *Herald*, town history, obituary, *Iron Age*[^arrive][^shop][^obit][^iron] |
-| [David Isaak](../people/david-isaak-1860.md#who-owned-the-hardware-business) | 1890 | Died 21 December 1917 | Town history, *Deutscher Herold*[^shop][^herold] |
+| [Charles Mewing](../people/charles-mewing-1861.md) | 1889. He shipped a stock of hardware to Eureka on 3 April. The *Post* of 1905 has David join “the business of C. H. Mewing” in 1890 | Left town in 1897. The firm’s name changed in 1898 or early 1899 | *Herald*, *Post*, town history, obituary, *Iron Age*[^arrive][^family-1905][^shop][^obit][^iron] |
+| [David Isaak](../people/david-isaak-1860.md#who-owned-the-hardware-business) | 1890 | Died 21 December 1917 | *Post* of 1905, town history, *Deutscher Herold*[^family-1905][^shop][^herold] |
 | [Gottlieb Isaak](../people/gottlieb-isaak-1834.md) | 1892 in his memoir, 1894 in the town history | 1898 in the town history. The 1900 census still calls him a hardware merchant | Memoir, town history, census[^memoir][^shop][^c00] |
 | Adam Sailer, his son-in-law | 1893 | 1898 | Town history. The memoir brings him to Eureka in fall 1892[^shop][^memoir] |
 | [Solomon Isaak](../people/solomon-isaak-1865.md) | 1894 | 1898 | Town history. The memoir brings him in 1893[^shop][^memoir] |
-| J. E. Hetzler | September 1898 | 1901 | Town history. Probably the merchant John Hetzler of the 1900 census, who is [possibly Hanna’s brother](../people/henry-hetzler-1836.md#j-e-hetzler-of-the-hardware-store). No record states the kinship[^shop] |
+| J. E. Hetzler | September 1898 | 1901 | Town history. John E. Hetzler, a merchant in the 1900 census and later at Sisseton. He was [Hanna’s brother](../people/henry-hetzler-1836.md#j-e-hetzler-of-the-hardware-store)[^shop][^hetzler] |
+
+**Who left first?** The town history has Sailer withdraw before Solomon, Mewing and Gottlieb. The *Post* of December 1905, the earlier account, says Mewing withdrew, David and Sailer carried on, and then David alone. That suits the obituary, which has Mewing out of town in 1897. The *Post* doesn’t mention Gottlieb, Solomon or Hetzler as partners.[^family-1905][^shop][^obit]
 
 **Why it broke up.** Customers bought on credit, and “after three or four years” the partners learned that this one or that had moved away. “There was not enough work and income for all of us.” Sailer and Solomon got back a few notes and a small part of their shares. Gottlieb “left the business empty handed”.[^memoir]
 
@@ -115,8 +117,10 @@ So Gottlieb still owned part of the ground some 20 years after he left the busin
 | 1890 | Farm machinery and hardware | Town history[^shop] |
 | Early photographs | Outside: a buggy, plows and wheels, and a sign on the stair that appears to read “ROCK ISLAND PLOWS”. Inside: bolt drawers, paint and lard pails, lamps, stoves, chairs, brooms, clocks, a horse collar and a baby buggy | Exterior and interior[^photo][^inside][^allegra] |
 | After September 1898 | Groceries | Town history[^shop] |
-| 21 December 1904 | Watkins medicines and “the famous Watkins stock feed” | *Die Eureka Post*[^watkins] |
-| September 1905 | North American Storage Co. bought cream, butter and eggs in the building. The 1906–07 directory makes **Albert**, then about 19, its manager | *Die Eureka Post*, Polk[^storage][^polk] |
+| 30 November 1904 | Watkins medicines and “the famous Watkins stock feed” | *Die Eureka Post*[^watkins] |
+| September 1905 | North American Storage Co. bought cream, butter and eggs in the building. It had opened a branch in Eureka by early June. The 1906–07 directory makes **Albert**, then about 19, its manager | *Die Eureka Post*, Polk[^storage][^polk] |
+| 20 December 1905 | Nuts and candy for Christmas trees, besides stoves, hardware, Watkins goods, sleighs and sleigh runners | *Die Eureka Post*[^ad-1906] |
+| 25 April 1906 | Steel stoves, heating and cooking stoves, tinware and hardware, Watkins goods, sleighs and sleigh runners, gasoline, kerosene and fence wire. The notice calls the building “two-story, metal-clad”, as the maps do | *Die Eureka Post*[^ad-1906] |
 | 28 October 1909 | Three departments: dry goods, hardware and groceries | [Half-page advertisement](../../sources/dakota/newspapers/die-eureka-post-1909-10-28.md)[^sale] |
 | 1913 | Dry goods in the new west half | Town history[^shop] |
 | 1919–1921 | Variety goods | Town history, survey[^shop][^sb21] |
@@ -135,14 +139,14 @@ Allegra believed her father added clothing, shoes and linens around 1919.[^alleg
 
 - **David inside is the stronger identification.** His granddaughter Allegra wrote about this picture without mentioning the labels: “In the photo my grandfather is on the far left toward the front.” The goods she lists match it.[^allegra] She never knew him, but she knew her father, and says the two looked exactly alike.
 - **David outside is probable.** A man in a cap stands between the doorway and Mewing, with no name. The label could have been meant for him.
-- **The writing is later.** Both sets look like one hand. Neither the writer nor the date is known. The jubilee book printed the exterior in 1937 without the names.[^names]
+- **The writing is later.** Both sets look like one hand. Neither the writer nor the date is known. *Die Eureka Post* printed the exterior without the names on 20 December 1905, and so did the jubilee book in 1937. They could have been added later or left out of the plate.[^family-1905][^names]
 - **Don’t settle it by comparing faces**, including with the [portrait in the jubilee book](../../sources/dakota/img/eureka-1887-1937/p129-david-isaak.jpg).
 
-The mount also says “1st job for Henry Straub – building outside stairway”. Straub took a job with the carpenters Frey & Lyher in **1892**, and his biography credits him with helping build the store.[^straub] That supports the 1892 date for the building.
+The mount also says “1st job for Henry Straub – building outside stairway”. Straub took a job with the carpenters Frey & Lyher in **1892**, and his biography credits him with helping build the store.[^straub] That supports the 1892 date for the building. The *Post* of 1905 says 1891.[^family-1905]
 
 ## When was the exterior photograph taken?
 
-It has no date of its own. The gable date belongs to the building. The stair stands, so it was taken after Straub’s job, and Mewing’s name is on the front, so probably before the firm changed in 1898–99.
+It has no date of its own. The earliest known printing is in *Die Eureka Post* of 20 December 1905, without a caption.[^family-1905] The gable date belongs to the building. The stair stands, so it was taken after Straub’s job, and Mewing’s name is on the front, so probably before the firm changed in 1898–99.
 
 **The gap west of the store narrows it.** Beyond the left corner there is sky, a gabled house with a chimney, and a low board wall. Continue the store’s own perspective lines and the side of the 1893 jewelry shop should fill that space. The three shops of 1893 weren’t there, nor was the warehouse of 1898.
 
@@ -171,7 +175,32 @@ Allegra wrote that her father built an apartment above the store “in preparati
 
 **What the census adds.** In January 1920 Albert and Eva had a household of their own, no. 97, apart from his mother. In 1930 they were in the same ward. Neither sheet gives a street address.[^c20][^c30]
 
-Who lived on the upper floor before 1919 remains unknown. A museum photograph places the wireless room there before the war.[^room]
+**Rooms were let there long before Albert’s apartment.** Eight sets of lodgers turn up in the two *Posts* between 1902 and 1909:
+
+| Reported | Who | The paper’s words |
+|---|---|---|
+| 3 October 1902 | W. F. Brown, who had a part in new banks at Hague and Linton and bought grain along the new railroad, with his family for the winter | “rooms … in the Isaak building”[^brown] |
+| 25 November 1904 | Rev. J. P. Schell | “the south west room of the Isaak building”[^schell] |
+| 24 February 1905 | Emil Dierenfeldt, who had just sold his house | “rooms in the Isaak building”[^dierenfeldt] |
+| 7 and 14 July 1905 | François Martin, editor of the German *Post*, his wife and their daughter Dora, until they could get a house | “rooms in the Isaak building”[^martin] |
+| 25 October 1905 | Andreas Ottenbacher and Elisabeth Schmidt, married at Zion on Sunday the 22nd | “set up [their] little love nest in the David Isaak building”[^newlyweds] |
+| 29 November 1905 | Andreas Kalbach, his wife and two children, just come from South Russia | “in the D. Isaak building on Main Street”[^kalbach] |
+| 22 February 1907 | Mr. and Mrs. Jacob Klein, who had moved to Eureka that Tuesday | “rooms in the David Isaak building at corner of Main and Second streets”[^klein-1907] |
+| 30 December 1909 | Mr. and Mrs. David Klein | “the second floor of the house belonging to David Isaak”[^klein-1909] |
+
+**“The Isaak building” was David’s, at least from 1904.** [John Isaak’s old store](eureka-south-dakota.md#john-isaaks-store) had been moved off Main that June, and Solomon’s place was “the Isaak & Keim Bros. building”.[^keim-building] John’s store was still on Main in 1902, so the Browns could have wintered in either.
+
+The shop filled the ground floor, so the rooms were upstairs. Four sets of lodgers in 1905 alone point to several of them.
+
+**The notice of 1909 says only “house”, but it very likely means the store.** David’s own home had one storey on every map, while his advertisement of 1906 calls the store “two-story, metal-clad”.[^ad-1906] On the same page as the notice he offered well-furnished rooms with hot-water heating.[^klein-1909] David and Rosina Klein had probably moved on by 21 April 1910, when the census lists them next door to Jacob and Karolina in the third ward.[^klein-1910]
+
+**The Kleins were very likely David’s nephews**, sons of his sister Regina. The names, ages and weddings fit, and so does their living side by side in 1910. The other Jacob Klein in town had [lived there since 1905](../../sources/dakota/eureka-1887-1937.md#jacob-l-klein). The paper doesn’t mention the kinship. See [the Klein children](../people/gottlieb-isaak-1834.md#when-did-they-head-north).
+
+**Martin wrote the [history of the Isaaks](../../sources/dakota/newspapers/die-eureka-post-1905-12-20-isaak-family.md)** that the German *Post* printed that December. As David’s lodger he could easily have learned it from the family. On Sunday, 6 August 1905, a Mr. and Mrs. Martin, very likely he and his wife, went with David and Hanna to visit a John Klein family on its farm.[^martin-visit]
+
+An Andreas Ottenbacher was a partner in the rival Golden Rule by 1909 and may be the same man.[^rival] A museum photograph places the wireless room upstairs before the war.[^room]
+
+Searches of both papers for “Isaak building” and “David Isaak”, 1898–1922, and of the English one for “Isaak” near “rooms”, found five of the eight. They missed Schell, the Ottenbachers and the Kalbachs, so there may have been more lodgers.
 
 ## The radio station
 
@@ -203,6 +232,7 @@ Another five-and-ten, the **Ben Franklin Store**, advertised in the next availab
 | [Gottlieb’s memoir](../../sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)[^memoir] | A partner’s account of the failure | Written 1914, read in translation | Repository |
 | Museum no. 95 and radio listings[^room][^route][^last] | Upstairs use and dates | Label uses the later store name | [Wireless station dossier](../topics/eureka-wireless-station.md) |
 | Photographs, museum nos. 70 and 328[^photo][^inside] | Front, stair, stock and two named men | Undated, labels later | Northern State University |
+| *Die Eureka Post*, 20 December 1905[^family-1905] | Order in which the partners joined and left. The exterior photograph in print | Dates the building to 1891. Names only Mewing, David and Sailer | [Repository](../../sources/dakota/newspapers/die-eureka-post-1905-12-20-isaak-family.md) |
 | [1909 advertisement](../../sources/dakota/newspapers/die-eureka-post-1909-10-28.md)[^sale] | Prices and departments | One sale | Library of Congress |
 | [Deeds](../../sources/dakota/mcpherson-county-isaak-deeds-1891-1942.md)[^d1920] | Shares in the lot | Isaak entries only, and nothing before 1920 for this lot | County office copies |
 | [Allegra’s memoir](../../sources/dakota/grandfather-isaaks-general-store.md)[^allegra] | The home upstairs | A childhood remembered decades later. Family-held copyright | Repository |
@@ -218,6 +248,7 @@ Another five-and-ten, the **Ben Franklin Store**, advertised in the next availab
 
 ## Citations
 
+[^hetzler]: *Eureka Post*, 16 and 23 October 1903, [notices of Henry Hetzler’s funeral and will](../../sources/dakota/newspapers/eureka-post-hetzler-family-notices-1902-1907.md#october-16-1903).
 [^shop]: *Eureka 1887–1937*, [“Isaak’s Variety Store”](../../sources/dakota/eureka-1887-1937.md#isaaks-variety-store), p. 271.
 [^names]: *Eureka 1887–1937*, [store advertisement](../../sources/dakota/eureka-1887-1937.md#evangelical-lutheran-zion-church-ladies-aid), p. 198.
 [^plat]: *Eureka 1887–1937*, [pioneer business firms](../../sources/dakota/eureka-1887-1937.md#block-c), pp. 14–15, Block C, nos. 1 and 2.
@@ -243,10 +274,23 @@ Another five-and-ten, the **Ben Franklin Store**, advertised in the next availab
 [^iron]: *The Iron Age*, [18 May 1899, p. 53](../../sources/dakota/newspapers/charles-mewing-notices-1884-1908.md#18-may-1899).
 [^herold]: *Deutscher Herold*, [10 January 1918, p. 2](../../sources/dakota/newspapers/deutscher-herold-1918-01-10-eureka-news.md).
 [^memoir]: Gottlieb Isaak, [autobiography](../../sources/dakota/gottlieb-isaak-1834-1921-autobiography.md), 1914, from “David (his son), and Mewing”.
-[^watkins]: *Die Eureka Post*, [21 December 1904, p. 5](../../sources/dakota/newspapers/die-eureka-post-1904-12-21.md#sehr-wichtig-für-alle).
-[^storage]: *Die Eureka Post*, [6 September 1905, p. 7](../../sources/dakota/newspapers/die-eureka-post-1905-09-david-isaak.md).
+[^watkins]: *Die Eureka Post*, [30 November 1904, p. 4](https://www.loc.gov/resource/sn99062854/1904-11-30/ed-1/?sp=4), “Sehr wichtig für alle”, repeated until at least [1 November 1905, p. 6](https://www.loc.gov/resource/sn99062854/1905-11-01/ed-1/?sp=6). [Text from 21 December 1904, p. 5](../../sources/dakota/newspapers/die-eureka-post-1904-12-21.md#sehr-wichtig-für-alle).
+[^storage]: *Die Eureka Post*, [6 September 1905, p. 7](../../sources/dakota/newspapers/die-eureka-post-1905-09-david-isaak.md). For the branch: 7 June 1905, [p. 5](https://www.loc.gov/resource/sn99062854/1905-06-07/ed-1/?sp=5), “Charles Stenberg”, [English](../../sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910.md#june-7-1905).
 [^polk]: R. L. Polk & Co., [Dakota gazetteer, 1906–1907](../../sources/dakota/polk-gazetteer-eureka-1888-1906.md), pp. 2110–2111.
 [^rival]: *Die Eureka Post*, [28 October 1909, p. 5](https://www.loc.gov/resource/sn99062854/1909-10-28/ed-1/?sp=5), advertisement of the Golden Rule. Read on the page scan.
+[^brown]: *Eureka Post*, 3 October 1902, [p. 1](https://www.loc.gov/resource/sn99062853/1902-10-03/ed-1/?sp=1), “Mr. W. F. Brown”. [Transcription](../../sources/dakota/newspapers/eureka-post-isaak-family-notices-1902-1907.md#october-3-1902).
+[^schell]: *Eureka Post*, 25 November 1904, [p. 1](https://www.loc.gov/resource/sn99062853/1904-11-25/ed-1/?sp=1), “Rev. J. P. Schell”. [Transcription](../../sources/dakota/newspapers/eureka-post-isaak-family-notices-1902-1907.md#november-25-1904).
+[^dierenfeldt]: *Eureka Post*, 24 February 1905, [p. 1](https://www.loc.gov/resource/sn99062853/1905-02-24/ed-1/?sp=1), “Emil Dierenfeldt moved Monday”. [Transcription](../../sources/dakota/newspapers/eureka-post-1905-isaak-houses.md#february-24).
+[^martin]: *Eureka Post*, [7 July](https://www.loc.gov/resource/sn99062853/1905-07-07/ed-1/?sp=1) and [14 July 1905](https://www.loc.gov/resource/sn99062853/1905-07-14/ed-1/?sp=1), p. 1, “The family of Editor Francois Martin” and “Mrs. Francis Martin and daughter Dora”. [Transcription](../../sources/dakota/newspapers/eureka-post-isaak-family-notices-1902-1907.md#july-7-1905).
+[^martin-visit]: *Die Eureka Post*, 9 August 1905, [p. 5](https://www.loc.gov/resource/sn99062854/1905-08-09/ed-1/?sp=5), “Herr und Frau David Isaak und Herr und Frau Martin statteten am Sonntag der Familie John Klein auf ihrer Farm einen Besuch ab.”
+[^keim-building]: *Eureka Post*, [13 April 1906, p. 1](https://www.loc.gov/resource/sn99062853/1906-04-13/ed-1/?sp=1), and [14 September 1906, p. 3](https://www.loc.gov/resource/sn99062853/1906-09-14/ed-1/?sp=3), “the Isaak & Keim Brothers’ building”, on the polling place of the second ward.
+[^klein-1907]: *Eureka Post*, 22 February 1907, [p. 1](https://www.loc.gov/resource/sn99062853/1907-02-22/ed-1/?sp=1), “Mr. and Mrs. Jacob Klein”. [Transcription](../../sources/dakota/newspapers/eureka-post-isaak-family-notices-1902-1907.md#february-22-1907).
+[^klein-1909]: *Die Eureka Post*, 30 December 1909, [p. 5](https://www.loc.gov/resource/sn99062854/1909-12-30/ed-1/?sp=5), “Herr und Frau David Klein” and “Zu vermieten.” [German](../../sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910-de.md#30-dezember-1909) and [English](../../sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910.md#december-30-1909).
+[^klein-1910]: 1910 U.S. census, Eureka, ward 3, ED 299, [sheet 5B, lines 87–91](https://archive.org/details/13thcensus1910po1483unit/page/n398/mode/1up), dwellings 102 and 103. NARA T624, roll 1483.
+[^ad-1906]: *Die Eureka Post*, 25 April 1906, p. 8, [image 9](https://www.loc.gov/resource/sn99062854/1906-04-25/ed-1/?sp=9), “Aufgepaßt.” [German](../../sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910-de.md#25-april-1906) and [English](../../sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910.md#april-25-1906). The Christmas version is in the issue of 20 December 1905, [p. 10, image 11](https://www.loc.gov/resource/sn99062854/1905-12-20/ed-1/?sp=11), [English](../../sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910.md#december-20-1905).
+[^family-1905]: *Die Eureka Post*, 20 December 1905, [image 8](https://www.loc.gov/resource/sn99062854/1905-12-20/ed-1/?sp=8), columns 4–5, “Die Familie Isaak”. [German](../../sources/dakota/newspapers/die-eureka-post-1905-12-20-isaak-family-de.md#die-familie-isaak) and [English](../../sources/dakota/newspapers/die-eureka-post-1905-12-20-isaak-family.md#the-isaak-family).
+[^kalbach]: *Die Eureka Post*, 29 November 1905, [p. 4](https://www.loc.gov/resource/sn99062854/1905-11-29/ed-1/?sp=4), “Andreas Kalbach nebst Frau”. [German](../../sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910-de.md#29-november-1905) and [English](../../sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910.md#november-29-1905).
+[^newlyweds]: *Die Eureka Post*, 25 October 1905, [p. 4](https://www.loc.gov/resource/sn99062854/1905-10-25/ed-1/?sp=4), “Am letzten Sonntag fanden zwei Trauungen”. [German](../../sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910-de.md#25-oktober-1905) and [English](../../sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910.md#october-25-1905). The bride’s surname is blurred. Zion’s [marriage index](https://odessa3.org/collections/churches/link/eurekam.txt), no. 189, has Andreas Ottenbacher, 22, and Elisabetha Schmidt, 20, on 22 October 1905. Its [birth index](https://odessa3.org/collections/churches/link/eurekab.txt) spells her Schmitt in 1908 and 1911.
 [^sale]: *Die Eureka Post*, [28 October 1909, p. 2](../../sources/dakota/newspapers/die-eureka-post-1909-10-28.md).
 [^deeds]: McPherson County [deeds](../../sources/dakota/mcpherson-county-isaak-deeds-1891-1942.md), the office’s list, books 45, p. 223, and 49, p. 73.
 [^d1920]: McPherson County [deeds](../../sources/dakota/mcpherson-county-isaak-deeds-1891-1942.md), book 45, p. 103.
@@ -270,7 +314,7 @@ Another five-and-ten, the **Ben Franklin Store**, advertised in the next availab
 [^booster]: Eureka High School, [1951 yearbook, p. 50](https://core-docs.s3.amazonaws.com/documents/asset/uploaded_file/1366953/1951.pdf#page=54), PDF image 54, “EHS Boosters,” fourth notice down on the right opposite Eureka Equity Exchange. [School archive](https://www.eureka.k12.sd.us/browse/227631).
 
 [^cream]: [*Die Eureka Post*, 14 November 1906, image 6](https://www.loc.gov/resource/sn99062854/1906-11-14/ed-1/?sp=6), Albert’s notice above Emma Schwalen.
-[^cream1910]: [*Die Eureka Post*, 30 June 1910, p. 5](https://www.loc.gov/resource/sn99062854/1910-06-30/ed-1/?sp=5), “An die Rahmproduzenten von Eureka und Umgegend!”
+[^cream1910]: [*Die Eureka Post*, 30 June 1910, p. 5](https://www.loc.gov/resource/sn99062854/1910-06-30/ed-1/?sp=5), “An die Rahmproduzenten von Eureka und Umgegend!” [German](../../sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910-de.md#30-juni-1910) and [English](../../sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910.md#june-30-1910).
 
 [^ten]: [1910, Eureka, ED 299, 3B](https://archive.org/details/13thcensus1910po1483unit/page/n394/mode/1up), lines 84–88. [Extract](../../sources/dakota/1910-census-eureka-david-isaak.md).
 

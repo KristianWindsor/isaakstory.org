@@ -20,6 +20,7 @@ people:
   - August Martel
 related:
   - "../eureka-sanborn-fire-insurance-maps-1893-1921.md: the house at 103 Third in 1893, 1898 and 1904."
+  - "eureka-post-isaak-family-notices-1902-1907.md: the tenant of June 1904."
   - "../mcpherson-county-isaak-deeds-1891-1942.md: Solomon’s Lot 6 entry of January 16, 1905."
 ---
 

@@ -34,7 +34,7 @@ related_ids:
 
 # Sophiental, Akkerman district, Bessarabia
 
-Last researched 2026-12-28 for the Schulz households and 2026-12-29 for the rules of 1871.
+Last researched 2026-12-28 for the Schulz households and 2026-12-29 for the rules of 1871 and the later parish and district.
 
 **There was a settlement at the wells before the Isaaks came.** The imperial list compiled from 1859 returns calls it Karpenko, gives it a second name very close to Sophiental and counts 18 yards and 72 people. Its alphabetical index explicitly sends the reader from *Софіенталь* to that same entry. The official comparison of 1870 and 1875 puts the village 18 versts from Akkerman, with 36 houses in the first year and 42 in the second.[^early][^returns]
 
@@ -64,7 +64,7 @@ Three distinctions matter when tracing the name across the region.
 |---|---|---|
 | 1857 | A list in the 1921 *Deutscher Volkskalender*, under Posttal, gives 1857 in the establishment column, Osk. Keller, Herb. Knauer and 80 pupils.[^leaders] | A precise early claim, printed over sixty years later. The personnel and pupils belong to the later list. |
 | About 1858 | Johannes Schoepp, son of Gottlieb, died 5 November 1862 aged four. Both place columns say Sophiental.[^deaths] | Subtracting whole years gives an approximate birth year only. See [why the birth column needs checking](#six-births-in-two-parishes). |
-| 1859 | The official list has 37 male and 35 female inhabitants. Diesendorf's *Lexikon* gives 1859 and 72.[^early][^lexicon] | Strong evidence of a named, occupied site by the returns. The list appeared in 1861. No date for the first German contract. |
+| 1859 | The official list has 37 male and 35 female inhabitants. Diesendorf's *Lexikon* gives 1859 and 72. *Die Eureka Post* of 1905 has the village founded in 1859.[^early][^lexicon][^post-1905] | Strong evidence of a named, occupied site by the returns. The list appeared in 1861. No date for the first German contract. |
 | 1860–61 | GRHS gives 1860. A death entry points back to a birth here about May 1861. A second parish complicates the reading.[^directories][^louise] | Fits an early group of tenants. We still lack a contemporary list of the first families. |
 | 1862 | Matthias Wacker, born in Brienne, died here on **17 January**. Sophia Patzer opens the birth series on **20 January**. AHSGR and a German community list use 1862.[^deaths][^arzis][^map][^dai] | The first dated local events in the indexes examined. Several families were already present. |
 | 1863 | The Pawlowka anniversary account, a second German list, Diesendorf's *Handbook* and the Bessarabiendeutscher Verein use this year. Amanda Hiller, citing Berthold Mayer, says late summer.[^pawlowka][^dai][^lexicon][^directories][^hiller] | Too late for first habitation or the first German families. A further influx or an administrative change is possible. None of these accounts identifies an act that formally constituted the village. |
@@ -82,6 +82,8 @@ The 1859 list's editor warns on p. XXXII that counts give relative size and that
 | 1875, Kulm[^returns] | 201 houses | 1,099 | 1,103 | 2,202 | 780 | 1,467 | 2,760 |
 
 The first list counts *дворы* (yards or farmsteads), the second *дома* (houses). A dash here means the earlier table has no such livestock column. In the comparable five years Sophiental gained six houses and only four inhabitants. Residents per house fell from 259 ÷ 36 ≈ 7.2 to 263 ÷ 42 ≈ 6.3. The village gained 108 horses while Kulm lost 206. These are two snapshots. They cannot tell us who owned the horses, what happened between harvests or who left.[^early][^returns]
+
+**In 1905** the editor of *Die Eureka Post* printed a list of the German villages of Bessarabia. It has “Sophienthal, founded in the year 1859, with 327 inhabitants and 2542 dessiatines of land”, with Jakob Stumpp as elder and Chr. Seib as clerk. It gives no source or date for the figures. Both of Diesendorf’s reference books have **257 inhabitants in 1904**, and one has 356 in 1939.[^lexicon] A village that size is unlikely to have gained seventy people in a year, so the 327 may count them differently or come from another year. The article gives both. Hiller has [2,785 desyatinas bought in 1899](#those-who-stayed-and-those-who-bought). Earlier parts of the serial should cover Kulm and the older colonies. They haven’t been read.[^post-1905]
 
 **Both villages carry the mark *заж.* (well-to-do)**, the middle of three grades from medical returns gathered in 1877. The mark is no measure of household cash in 1873. Both also carry a plain cross. Egunov's discussion of crosses refers to Orthodox churches. It would be unsafe to identify the building, denomination or date of a Lutheran school or prayer house from this mark. Kulm and Pavlovka have explicit school abbreviations, Sophiental has none. The absence is inconclusive.[^methods][^returns] The [1859 row](#the-name-at-the-wells) is blank too, so no official list of these years shows a school here. Hiller says the countess later gave the stone for a school and prayer house, without a date.[^hiller]
 
@@ -145,6 +147,10 @@ Hiller describes a predominantly Kherson group from Großliebental, Alexanderhil
 This also explains how the Isaaks fit a village remembered as Swabian. In the entire run of births dated 1868–78 there are **six** explicit Kulm labels. They belong to children of Daniel Schulz and Dorothea Schulz (Karl, Helena, Otto), Gottlieb Isaak and Louise Schulz (Magdalena, Antonia), and Simon Schulz and Karolina Gross (Augusta). Simon and Karoline's Maria has *Sofiental settler* in 1874. The label can change even between sisters. It would be a mistake to move the family back and forth with it.[^benk][^schulz]
 
 **The parish transition crosses a calendar year.** Pauline Kludt, 23 August 1867, is among the Arzis entries. Wilhelmine Maas, 9 November 1867, is already in the Benkendorf file headed 1868–69. The directory prepared in 1873 names Gustav Shomburg at Benkendorf, Paul Bauman at Arzis and a Shomburg as adjunct at Sarata. This identifies offices. We do not know who baptized any particular Isaak child or how often a pastor came.[^arzis][^benk][^bench]
+
+**The pastor’s seat later moved to Neu-Posttal.** Otto Hettig, writing in 1984, names Sofiental as one of five main communities served from there. The pastor held services every fourth or fifth Sunday. On the others the sextons read a service, and they baptized and buried. Weddings, confirmations and communion waited for the pastor. In spring the confirmands of the whole parish went to Neu-Posttal for a two-week class. He says the office was still at Benkendorf in 1872 and quotes a letter of **Pastor G. Schomburg** dated 12 March of that year. The Isaaks may have left before the move. The rhythm of services fits a parish of scattered tenant villages in their time too, but nothing dates it that early.[^hettig]
+
+**The district office.** A. Krämer’s list of 1918 puts Sofiental in the volost of Neu-Posttal with Benkendorf, Pawlowka, Schabolat and Mannsburg. Egunov’s list of 1878 already has it in the Postal volost.[^returns] The volost court had a chairman and three judges, elected for three years. It could jail a man for up to a month and heard civil cases up to 600 rubles, with an appeal to the district congress. Krämer recalled the last decades before 1918, so these limits can’t be read back into Gottlieb’s case of 1873.[^kraemer]
 
 ### Louise’s family on two estates
 
@@ -255,7 +261,7 @@ The notes give the editions, access paths and exact passages. Changing pages che
 | Four passenger lists, arrival report, 1880 households and Kulm, North Dakota, history[^ship][^sailing][^vader][^lydia][^dakota][^menno] | Tests ages, sequence, kin and earlier emigrants | Travel together alone proves no kinship |
 | Odessa calendars, Izmail guide, Odesa catalogue and Lutheran duplicate collection[^road][^bench][^izmail][^odarchive][^access] | Contemporary offices, transport, finding aids | No record of the family's hearing or crossing |
 | Hiller after Mayer, estate essay, biographical compilations[^hiller][^buyers][^estate][^bios] | Settlement fabric, candidate landlord, later sale | Conflicts on identity, soil and dates. The book itself remains to be checked |
-| Arzis parish history, 1921 list, Pawlowka, Mannsburg, Neu-Posttal and Hoffnungsfeld histories[^parish][^leaders][^pawlowka][^mannsburg][^posttal][^credit] | Parish transfer, tenants' origins, parallels for the crisis | Retrospective and often about other settlements |
+| Arzis parish history, 1921 list, Pawlowka, Mannsburg, Neu-Posttal and Hoffnungsfeld histories, Krämer on the district offices[^parish][^leaders][^pawlowka][^mannsburg][^posttal][^hettig][^kraemer][^credit] | Parish transfer, tenants' origins, parallels for the crisis | Retrospective and often about other settlements |
 | Ukrainian decrees, maps, German directories, Diesendorf, DAI lists and Ungureanu[^ukraine][^map][^directories][^lexicon][^dai][^ungureanu] | Disambiguation, founding claims, district comparison | Repeated figures and dates can derive from earlier lists |
 
 ## Search notes and open questions
@@ -271,6 +277,8 @@ The notes give the editions, access paths and exact passages. Changing pages che
 [^early]: A. Artemyev, ed., *Бессарабская область*, vol. III, Central Statistical Committee, St Petersburg, 1861. [Scan](https://commons.wikimedia.org/wiki/File:Списки_населённых_мест_Российской_Империи._Том_3._Бессарабская_область._1861.pdf) uploaded 5 April 2025, 124 PDF pages. Title PDF 6, caution p. XXXII (PDF 33), key PDF 37, p. 19 nos. 281–283 (PDF 56), alphabetical index pp. 81, 85 (PDF 118, 122), first column. [Russian extract](../../sources/bessarabia/sofiental-1859-settlement-list-ru.md) · [English](../../sources/bessarabia/sofiental-1859-settlement-list-en.md).
 
 [^returns]: A. N. Egunov, *Бессарабская губернія въ 1870–1875 годахъ*, I, Kishinev, 1878. Russian Geographical Society [record 218050](https://elib.rgo.ru/handle/123456789/218050), [scan 10000544](https://elib.rgo.ru/bitstream/123456789/218050/1/10000544_Egunov%2c%20Aleksandr%20Nikolaevich%20%281824-1897%29.%20Bessara.pdf#page=111). See pp. 23–24 under Рылѣева дача and Софіенталь, p. 99 nos. 1116–1120 and p. 108 no. 1251, PDF pp. 31–32, 111 and 120. [Russian](../../sources/bessarabia/sofiental-1870-1875-settlement-list-ru.md) · [English](../../sources/bessarabia/sofiental-1870-1875-settlement-list-en.md). Totals here are male plus female. In this table the dot separates thousands.
+
+[^post-1905]: *Die Eureka Post*, 27 September 1905, [p. 4](https://www.loc.gov/resource/sn99062854/1905-09-27/ed-1/?sp=4), columns 2–3, “Die deutschen Kolonien in Süd-Rußland”, part VIII, compiled by F. M. “Sophienthal, im Jahre 1859 gegründet, mit 327 Einwohner und 2542 Dessj. Landesquantum. Jakob Stumpp, Aeltester; Chr. Seib, Schreiber.”
 
 [^methods]: Egunov, *Перечень*, preface pp. 2–3 (PDF 10–11), from “Таковы именно” through the queries about 587 places and the opening paragraph of p. 3 on the crosses and the 1877 medical reporting. The list places localities by volost during compilation. The heading alone cannot establish the year of transfer.
 
@@ -357,6 +365,8 @@ The notes give the editions, access paths and exact passages. Changing pages che
 
 [^parish]: Pastor August Hermann, [*Kirchspiel Arzis*](https://alt.bessarabien.de/upload/geschichte_arzis.pdf), paragraph beginning “Mit der Gründung der Tochtergemeinden”, particularly “vom Kirchspiel Großliebental losgelösten”, and list of pastors. Later history, no transfer document.
 
+[^hettig]: Otto Hettig, [“In Memory of Neu-Posttal, Founded in 1864”](https://www.blackseagr.org/pdfs/konrad/Neu-Posttal-Founded-1864.pdf), *Bessarabischer Heimatkalender* 1984, pp. 46–53, trans. Allen E. Konrad, 2026.
+[^kraemer]: A. Krämer, [“Wolost”](https://www.blackseagr.org/pdfs/konrad/Wolost.pdf), *Bessarabischer Heimatkalender* 1961, pp. 97–102, trans. Allen E. Konrad, 2025, no. 11 in the list and the paragraphs on the Wolost Court.
 [^leaders]: [*Deutscher Volkskalender für Bessarabien* 1921](https://www.blackseagr.org/pdfs/konrad/List%20of%20German%20Bessarabian%20Villages%20and%20Church%20Leaders%201921.pdf#page=4), pp. 30–33, Konrad's 2015 transcription, column key on PDF p. 1, §7 Posttal, Sofiental between Benkendorf and Mannsburg.
 
 [^hiller]: Amanda Hiller, [Sofiental, part 1](https://www.bessarabia.altervista.org/deu/6dt_kolonien/sofiental/1_sofiental.html), [German text](../../sources/bessarabia/sofiental-a-daughter-colony-in-bessarabia-de.md), “Die Entstehung”, “Der Bau” and “Der Verkauf”. In particular “Laut Pachtvertrag” and “Warum die Pächter”. Hiller credits Berthold Mayer, 1973, and adds her own family references.

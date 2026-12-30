@@ -5,14 +5,16 @@ source_type: newspaper
 source_url: "https://www.loc.gov/resource/sn99062854/1904-12-21/ed-1/?st=gallery"
 language: de
 copyright: "Public domain (published 1904 in the United States); digitized by the Library of Congress, Chronicling America."
-publisher: "C. J. Roe, Herausgeber; E. R. Roe, Redakteur"
+publisher: "O. J. Roe, Herausgeber; A. A. Vetsch, Redakteur"
 place: "Eureka, McPherson County, South Dakota"
 period: "December 1904"
 scope: "Complete eight-page issue: Associated Press wire news, feuilleton, South Dakota and Eureka local news, reader correspondence from the Manchurian front and the Black Sea colonies, and merchant advertising."
-relevance: "The local-news section reports the golden wedding of Gottlieb Isaak and his wife (Eureka, 17 December 1904), prints the couple's Danksagung, and names Pastor Otto Bruntsch, Imanuel Isaak, Jakob and Gottlieb Klein, and Jakob Hezel; a David Isaak advertisement appears nearby."
-transcription: "AI-assisted transcription from the Library of Congress page PDFs (Fraktur), cleaned and re-paragraphed. This is not a definitive or fully verified transcription: only the front page and local-news page were checked closely, while pages 2–4 and 6–8 received spot checks; substantial OCR and reading errors may remain. Unresolved readings are marked [unleserlich]."
+relevance: "The local-news section reports the golden wedding of Gottlieb Isaak and his wife (Eureka, 17 December 1904), prints the couple's Danksagung, and names Pastor Otto Bruntsch, Imanuel Isaak, Jakob and Gottlieb Klein, and Jakob Hezel; a David Isaak advertisement appears nearby. Page 2 has an advertisement of his brother Solomon's firm, Isaak & Gebrüder Keim."
+transcription: "AI-assisted transcription from the Library of Congress page scans (Fraktur), cleaned and re-paragraphed. Page 5, the masthead, the first advertisement on page 2 and the local advertisements on pages 7 and 8 were reread against the scans. The rest was not and may contain serious misreadings. Uncertain readings are in [brackets], illegible ones marked [unleserlich]."
 pages: 8
-note: "The masthead gives C. J. Roe as Herausgeber, while the subscription notice is signed D. J. Roe. Both readings are preserved as printed. Hidden HTML comments mark source page boundaries for scan lookup and are not printed text."
+related:
+  - "die-eureka-post-isaak-keim-notices-1904-1910.md: English translation of the Isaak & Gebrüder Keim advertisement."
+  - "../gottlieb-isaak-golden-wedding-1904.md: English translation of the golden wedding article and local notices."
 ---
 
 <!-- source_page: 1 -->
@@ -293,13 +295,13 @@ Der Kaiser wird der Feier des zweihundertjährigen Jubiläums des Grenadierregim
 
 <!-- source_page: 2 -->
 
-### Warren's Bazaar
+### Achtung Farmer.
 
-[Seitenrand beschädigt] Geht alle eure Christmas Gifts [unleserlich]. Wir garantiren euch [unleserlich] Auswahl. Wir haben nur den berühmten „The Jewel“ Cream Separator, Cultivators, Mitchell Wagen, Buggies und alle Farm Machinery und erste Klasse. Das berühmte Bowle Well stets immer an Hand. Sprecht gefälligst bei uns vor, ehe Ihr sonst wo kaufen. Preise und Bedingungen richtig; man überzeugt sich selbst.
+Habt ihr einen guten doppelten Gangpflug nöthig, dann kommt zu uns, wir garantiren den [leichtge]henden und zufriedenstellenden Pflug. Auch haben wir den berühmten „The Leval“ Cream Separator, Cultivators, Mitchell Wägen, Buggies und alle Farm Machinery und erste Klasse. Das berühmte Bowdle Mehl stets immer an Hand. Sprecht gefälligst bei uns vor, ehe Sie sonst wo kaufen. Preise und Bedingungen richtig; man überzeuge sich selbst.
 
 Achtungsvoll,
 
-[unleserlich] & Gebrüder Keim.
+Isaak & Gebrüder Keim.
 
 ### Medizin frei
 
@@ -695,9 +697,9 @@ Das Bureau für Bodenuntersuchungen hat sich unter Anderem mit dem Versuch des A
 
 ## Die Eureka Post
 
-C. J. Roe, Herausgeber.
+O. J. Roe, Herausgeber.
 
-E. R. Roe, Redakteur.
+A. A. Vetsch, Redakteur.
 
 Eureka, Süd-Dakota.
 
@@ -881,7 +883,7 @@ Denjenigen, die weit von hier wohnen, möchten wir rathen, ihr Geld an uns durch
 
 Achtungsvoll,
 
-D. J. Roe,
+O. J. Roe,
 
 Herausgeber.
 
@@ -901,19 +903,19 @@ Eureka, S. D.
 
 - Jakob Fuchs hat sich letzte Woche eine Heimstätte in Campbell County aufgenommen.
 
-- Unsere Lokalschulen werden am Freitag für eine einwöchentliche Feierferien geschlossen werden.
+- Unsere Volksschulen werden am Freitag für eine einwöchentliche Feiertagsferien geschlossen werden.
 
-- Anwalt R. J. Williamson von Aberdeen wohnte der Kreisgerichtssitzung gestern und heute hier bei.
+- Anwalt G. N. Williamson von Aberdeen wohnte der Kreisgerichtssitzung gestern und heute hier bei.
 
-- Nächsten Sonntag Morgen um 10 Uhr ist Gottesdienst in der hiesigen katholischen Kirche. Alle sind freundlich eingeladen beizuwohnen.
+- Nächsten Sonntag Morgen um [10] Uhr ist Gottesdienst in der hiesigen katholischen Kirche. Alle sind freundlichst eingeladen beizuwohnen.
 
-- Herr und Frau E. H. Ainsworth von der „Northwest Blade“ gedenken am Freitag nach Ashton, N. D., zu gehen, um den Weihnachtsfeiertag mit Verwandten dort zu verleben.
+- Herr und Frau C. H. Ainsworth von der „Northwest Blade“ gedenken am Freitag nach Ashton, S. D., zu gehen, um den Weihnachtsfeiertag mit Verwandten dort zu verleben.
 
-- Herr Isador Seigist, Geschäftsführer von der McPherson County Farmers Co., kaufte letzte Woche 1500 Hasen. Herr Seigist verlangt jetzt noch 15,000 Stück dieser Langohren.
+- Herr Isador Seitzick, Geschäftsführer von der McPherson County Creamery Co., kaufte letzte Woche 650 Hasen. Herr Seitzick verlangt jetzt noch 19,000 Stück dieser Langohren.
 
-- John P. Schott, der Weizenhändler von Zeeland, war am Montag etliche Stunden in Eureka auf seinem Heimwege von Aberdeen, woselbst er etliche Tage in Geschäften zubrachte.
+- John P. Schott, der Weizenkäufer von Zeeland, war am Montag etliche Stunden in Eureka auf seinem Heimwege von Aberdeen, woselbst er etliche Tage in Geschäften zubrachte.
 
-- Gerichtsschreiber Ulrich Neve von Leola kam am Montag Abend nach Eureka, um der Kreisgerichtssitzung, welche gestern Morgen in der hiesigen Stadthalle ihren Anfang nahm, beizuwohnen.
+- Gerichtsschreiber Ulrich Reue von Leola kam am Montag Abend nach Eureka, um der Kreisgerichtssitzung, welche gestern Morgen in der hiesigen Stadthalle ihren Anfang nahm, beizuwohnen.
 
 - Der Behauptung der American Wine Growers' Association zufolge trinken wir nicht genug Wein. Die Association kann diesen Uebelstand dadurch leicht beseitigen, daß sie unsere Gehälter erhöht.
 
@@ -921,39 +923,39 @@ Eureka, S. D.
 
 - Doktor Friedrich Märcklein von Ashley und Fräulein Anna Mabel Irwin, Tochter von Herr und Frau George W. Irwin von Ellendale, N. D., werden am Mittwoch Morgen, den 28. Dezember, ehelich verbunden werden.
 
-- Seit letzter Woche ist die Stadt Surrey, N. D., eine trockene Stadt. Eine Bittschrift, die von 32 Bürgern unterschrieben war, war die Ursache, daß allen „Blindferkeln“ sowie auch den Apothekern das Verkaufen von berauschenden Getränken verboten wurde.
+- Seit letzter Woche ist die Stadt Harvey, N. D., eine trockene Stadt. Eine Bittschrift, die von 32 Bürgern unterschrieben war, war die Ursache, daß allen „Blindferkeln“ sowie auch den Apothekern das Verkaufen von berauschenden Getränken verboten wurde.
 
-- Unser Schulrath in seiner letzten Sitzung am Freitag Abend hat Fräulein Elisabeth Fiddler von Artas angestellt als Lehrerin im 5. Grade, welches Zimmer durch die Resignation von Lehrerin Wilkinson vacant ist. Fräulein Fiddler wird nächsten Monat ihre Anstellung antreten.
+- Unser Schulrath in seiner letzten Sitzung am Freitag Abend hat Fräulein Elisabetha Fiddler von Artas angestellt als Lehrerin im 5. Grade, welches Zimmer durch die Resignation von Lehrerin Wilkinson vacant war. Fräulein Fiddler wird nächsten Monat ihre Anstellung antreten.
 
-- Alle diejenigen Personen, die von Leola und Umgegend der Kreisgerichtssitzung gestern und heute hier beiwohnten waren: George Riebele, F. D. Lowry, Sam. Hunter, Christ Bugel jr., Robert Valentine, Otto Hauff, L. Franklin, Ulrich Neve, Sam. Barnes und Frank Krowe.
+- Alle diejenigen Personen, die von Leola und Umgegend der Kreisgerichtssitzung gestern und heute hier beiwohnten waren: George Riebele, F. D. Lowry, Sam. Huntley, Christ Gugel jr., Robert Valentine, Otto Hauff, T. Franklin, Ulrich Reue, Sam. Barnes und Frank Crowe.
 
-- Rev. H. Reinhardt nahm am Samstag Abend bei dem Jubiläumsfeste in der Stadthalle eine Kollekte als Weihnachtsgeschenk auf, für Kinder in der Waisenanstalt zu Sioux Falls, S. D. Er kollektirte im Ganzen $25, welche Summe er am Montag noch dorthin absandte.
+- Rev. H. Reinhardt nahm am Samstag Abend bei dem Jubiläumsfeste in der Stadthalle eine Kollekte als Weihnachtsgeschenk auf, für die Kinder in der Waisenanstalt zu Sioux Falls, S. D. Er kollektirte im Ganzen $25, welche Summe er am Montag noch dorthin absandte.
 
-- Fred. Straßer, Al. Lampe und Gottlieb Klein begaben sich gestern nach Milwaukee und Chicago und von dort werden diese Herren nach Sheboygan, Wisconsin, gehen, um Freunde zu besuchen und um die Weihnachtsfeiertage dort zu verleben. Sie gedenken nächste Woche wieder hierher zurückzukehren.
+- Fred. Strasser, Al. Lampe und Gottlieb Klein begaben sich gestern nach Milwaukee und Chicago und von dort werden diese Herren nach Sheboygan, Wisconsin, gehen, um Freunde zu besuchen und um die Weihnachtsfeiertage dort zu verleben. Sie gedenken nächste Woche wieder hierher zurückzukehren.
 
-- John J. Klein war letzte Woche theils zu Besuch und theils geschäftehalber in Nord-Dakota, um Land und Leute kennen zu lernen. Er besuchte auch seinen Schwager John M. Schauer in Darling, N. D., welchem, wie Herr Klein berichtet, es recht wohl ergeht und gut gefällt. Herr Klein spricht sich sehr lobend über jene Gegend aus.
+- John J. Klein war letzte Woche theils zu Besuch und theils geschäftehalber in Nord-Dakota, um Land und Leute können zu lernen. Er besuchte auch seinen Schwager John [A.] Schauer in Darling, N. D., welchem, wie Herr Klein berichtet, es recht wohl ergeht und gut gefällt dort. Herr Klein spricht sich sehr lobend über jene Gegend aus.
 
 - Repräsentant John Bauer wohnte gestern der Kreisgerichtssitzung als Geschworener hier bei.
 
 - Das schöne Weihnachtsfest naht heran und die Kinderwelt sieht mit Sehnsucht der Ankunft des Weihnachtsmannes entgegen.
 
-- Philipp Bender von La Moure, N. D., früher wohnhaft in diesem County, besuchte letzte Woche seine Brüder in der hiesigen Umgegend.
+- Philipp Bender von La Moure, N. D., früher wohnhaft in diesem County, besuchte letzte Woche seine Kinder in der hiesigen Umgegend.
 
-- In der Nähe der Bank von England ist letzthin Land zu $375 per Quadratfuß oder $16,335,000 per Acre verkauft worden. Aber es giebt eine Stelle in der unteren Stadt von New York, wo Land viel mehr wie $20,000,000 per Acre werth ist. Das Land im Finanzviertel von New York dürfte das werthvollste in der ganzen Welt sein.
+- In der Nähe der Bank von England ist letzthin Land zu $375 per Quatratfuß oder $16,335,000 per Acre verkauft worden. Aber es giebt Theile in der unteren Stadt von New York, wo Land viel mehr wie $20,000,000 per Acre werth ist. Das Land im Finanzviertel von New York dürfte das werthvollste in der ganzen Welt sein.
 
 - Samuel Bertsch und Frau von nahe Cold Water, N. D., kamen am Montag Abend spät nach Eureka, um Doktor Gerdes hier, ihrer geschwächten Gesundheit halber, zu konsultiren. Herr Bertsch gedenkt heute wieder zurückzukehren, während seine Gattin höchstwahrscheinlich noch längere Zeit hier bleiben muß, um von Dr. Gerdes behandelt zu werden.
 
 - Die tägliche Zeitung „Aberdeen News“ berichtete in ihrer letzten Montag-Ausgabe, daß Gouverneur C. N. Herreid sich jetzt entschlossen habe, seine zukünftige Heimath, nachdem sein Termin als Gouverneur ausgelaufen ist, in Aberdeen aufzuschlagen. Er wird, so berichtet die „News“ weiter, ein Mitglied der Advocatenfirma Taubman & Williamson von Aberdeen werden.
 
-- Herr und Frau John N. Brundage und Familie begaben sich am Sonntag nach Grand Rapids, Wisconsin, woselbst sie das Weihnachtsfest mit ihren Eltern und Verwandten zu verleben gedenken. Herr Brundage gedenkt in ungefähr einer Woche wieder hier zu sein, während Frau Brundage und Kinder ungefähr einen Monat dort verweilen werden.
+- Herr und Frau John N. Brundage und Familie begaben sich am Montag nach Grand Rapids, Wisconsin, woselbst sie das Weihnachtsfest mit ihren Eltern und Verwandten zu verleben gedenken. Herr Brundage gedenkt in ungefähr einer Woche wieder hier zu sein, während Frau Brundage und Kinder ungefähr einen Monat dort verweilen werden.
 
-- Lyman Clayton, der das Spätjahr über an dem „Linton Advocate“ als Schriftsetzer thätig war, und schon nach sechs Wochen wegen flauen Geschäften wieder entlassen wurde, begab sich am Mittwoch letzter Woche wiederum nach Linton, wo er abermals eine Anstellung als Schriftsetzer übernommen hat, und dieses Mal in der „Record“ Druckerei. Hoffen und wünschen Glück für längere Zeit, Lyman!
+- Lyman Clayton, der das Spätjahr über an dem „Linton Advocate“ als Schriftsetzer thätig war, und schon nach sechs Wochen wegen lauen Geschäften wieder entlassen wurde, begab sich am Mittwoch letzter Woche wiederum nach Linton, wo er abermals eine Anstellung als Schriftsetzer übernommen hat, und dieses Mal in der „Record“ Druckerei. Hoffen und wünschen Glück für auf längere Zeit, Lyman!
 
 - Pastor Otto Bruntsch von Jewell, N. D., war am Montag geschäftshalber in Eureka. Rev. Bruntsch ist ein Tochtermann von Herr und Frau Gottlieb Isaak, die am Samstag Abend ihre goldene Hochzeit hier feierten. Herr Bruntsch berichtete, daß er und seine Gattin herzlich gerne dem goldenen Jubiläumsfeste beigewohnt hätten, konnten aber wegen einem Todesfalle, den der Pastor in seiner Gemeinde zur Zeit dort hatte, nicht wegkommen.
 
-- Christian Lofing, der am Donnerstag letzter Woche von Süd-Rußland zu Besuch hier ankam, wird sich bis nach den Feiertagen bei Verwandten und alten Freunden in unserer Umgegend aufhalten. Dann wird Herr Lofing nach dem Staate Washington gehen, um dort seinem Schwager und Schwester, Herr und Frau Jakob Hezel, einen Besuch abzustatten. Er gedenkt bis ungefähr Monat Mai in Amerika zu verweilen.
+- Christian Losing, der am Donnerstag letzter Woche von Süd-Rußland zu Besuch hier ankam, wird sich bis nach den Feiertagen bei Verwandten und alten Freunden in unserer Umgegend aufhalten. Von hier wird Herr Losing nach dem Staate Washington gehen, um dort seinem Schwager und Schwester, Herr und Frau Jakob Hezel, einen Besuch abzustatten. Er gedenkt bis ungefähr Monat Mai in Amerika zu verweilen.
 
-- Eines unserer englischen Wechselblätter brachte kürzlich folgende interessante Geschichte von einem ihrer Abonnenten, welche lautet wie folgt: Wir hatten einen Abonnenten, der jedes Jahr seine Zeitung im Voraus bezahlte. Das Resultat davon war, daß er niemals in seinem Leben krank war; hatte niemals weder mit Hühneraugen noch Zahnweh zu kämpfen; die Kartoffelernte fiel niemals schlecht aus; seine Kinder schreien niemals bei Nacht, und er konnte immer gut schlafen; seine Frau schimpfte ihn nie, und er hatte das Glück drei volle Termine bei der Schulbehörde zu sein, ohne auch nur einmal ausgeschimpft zu werden. Also lieber Leser, wenn Sie dasselbe Glück im allgemeinen haben möchten, so müssen Sie natürlich halt Ihre Lokalzeitung von jetzt an immer im Voraus bezahlen.
+- Eines unserer englischen Wechselblätter brachte kürzlich folgende interessante Geschichte von einem ihrer Abonnenten, welche lautet wie folgt: Wir hatten einen Abonnenten, der jedes Jahr seine Zeitung im Voraus bezahlte. Das Resultat davon war, daß er niemals in seinem Leben krank war; hatte niemals weder mit Hühneraugen noch Zahnweh zu thun; seine Kartoffelernte fiel niemals schlecht aus; seine Kinder schreien niemals bei Nacht, und er konnte immer gut schlafen; seine Frau schimpfte ihn nie, und er hatte das Glück drei volle Termine bei der Schulbehörde zu sein, ohne auch nur einmal ausgeschimpft zu werden. Also lieber Leser, wenn Sie dasselbe Glück in allem haben möchten, so müssen Sie natürlich halt Ihre Lokalzeitung von jetzt an immer im Voraus bezahlen.
 
 ### Die erste goldene Hochzeit in Eureka
 
@@ -963,15 +965,15 @@ Herr und Frau Gottlieb Isaak feierten am Samstag Abend ihre goldene Hochzeit. Zu
 
 Nach dem Gottesdienste überreichte dann Pastor H. Reinhardt im Namen der Zionsgemeinde dem Brautpaare eine hochfeine und prachtvolle Bibel zum Andenken an dieses Fest, und lud alle Anwesende ein, gleich von der Kirche aus, nach der Stadthalle zu kommen, woselbst ein Delikatessen [sic] seine Gäste erwartete. An diesem Festmahle nahmen ungefähr 200 Gäste Theil.
 
-Für diese Feierlichkeit waren die Eureka Musikkapelle und das aus jungen Knaben bestehende Neuherz-Orchester engagirt, welche abwechselnd ihre schönsten und besteingeübtesten Stücken erschallen ließen. Nach dem Abendessen folgte dann eine gemütliche, echt-deutsche Hochzeitsfeier, auf der man sich bei deutscher Unterhaltung, Spiel und Tanz auf's Köstlichste amüsirte. Bei dieser Gelegenheit wurden dem Brautpaare zahlreiche Glückwünsche und verschiedene, werthvolle Geschenke überreicht. Ganz besonders zu bemerken ist das beste und schönste Geschenk, welches den alten Eheleuten von ihren zahlreichen Verwandten und Freunden in baarem Gelde überreicht wurde. Dasselbe erreichte die hübsche Zahl von $125.00.
+Für diese Feierlichkeit waren die Eureka Musikkapelle und das aus jungen Knaben bestehende Neuherz-Orchester engagirt, welche abwechselnd ihre schönsten und besteingeübtesten Stücken erschallen ließen. Nach dem Abendessen folgte dann eine gemüthliche, echt-deutsche Hochzeitsfeier, auf der man sich bei gemüthlicher Unterhaltung, Spiel und Tanz auf's Köstlichste amüsirte. Bei dieser Gelegenheit wurden dem Brautpaare zahlreiche Glückwünsche und verschiedene, werthvolle Geschenke verabreicht. Ganz besonders zu bemerken ist das beste und schönste Geschenk, welches den alten Eheleuten von ihren zahlreichen Verwandten und Freunden in baarem Gelde verabreicht wurde, dasselbe erreichte die hübsche Zahl von $125.00.
 
 Herr und Frau Isaak haben jetzt noch 9 lebende Kinder, 40 Enkelkinder und 2 Urenkel. Herr Gottlieb Isaak ist 70 und seine Gattin 67 Jahre alt.
 
-Mögen die alten Eheleute noch recht viele und mit Glück und Erfolg gekrönte Jahren [sic] verleben und ihre diamantene Hochzeit munter und gesund zusammen feiern, ist der Wunsch der „Post“.
+Mögen die alten Eheleute noch recht viele und mit Glück und Erfolg gekrönte Jahren [sic] verleben und ihre Diamantene-Hochzeit munter und gesund zusammen feiern, ist der Wunsch der „Post“.
 
 ### Danksagung
 
-Allen lieben Freunden und Bekannten, die uns bei der Feier unserer goldenen Hochzeit durch ihre zahlreiche Betheiligung und ihre reichen Geschenke eine unverhoffte, überaus große Freude bereitet haben, sagen wir hierdurch unseren allerherzlichsten Dank.
+Allen lieben Freunden und Bekannten, die uns bei der Feier unserer goldenen Hochzeit durch ihre zahlreiche Betheiligung und ihre reiche Geschenke eine unverhoffte, überaus große Freude bereitet haben, sagen wir hierdurch unseren allerherzlichsten Dank.
 
 Insbesondere danken wir auch der Musikkapelle von Eureka für ihre freundliche Mitwirkung, sowie allen denen, die in irgend einer Weise die Feier verschönern halfen.
 
@@ -1385,7 +1387,7 @@ Frische, neue Waaren erhalten wir schon jeden Tag, und in einer kurzen Zeit wird
 
 Achtungsvoll,
 
-Neuharth, Fischer & Vieh,
+Neuharth, Preßler & Pietz,
 
 Eureka, Süd-Dakota.
 
@@ -1401,11 +1403,11 @@ Aberdeen, Süd-Dakota.
 
 ### Bauholz! Bauholz!
 
-Wenn ihr ein Wohnhaus, Stall oder sonst etwas bauen wollt, dann kommt zu uns. Wir haben ebenfalls auch gute Hausfarbe und Netz-Fenzdraht.
+Wenn ihr ein Wohnhaus, Stall oder sonst etwas bauen wollt, dann kommt zu uns. Wir haben ebenfalls auch gute Hausbarbe [sic] und Netz-Fenzdraht.
 
 Hollandsworth-Hart Lum. Co.
 
-J. Mickisch, Geschäftsführer,
+T. Nickisch, Geschäftsführer,
 
 Eureka, S. D.
 
@@ -1493,7 +1495,7 @@ Achtungsvoll,
 
 Die Deutsche Bank,
 
-C. Vorlander, Cashirer.
+C. Vorlander, Cassirer
 
 ### Deutsche Apotheke
 
@@ -1567,7 +1569,7 @@ Praktizirt in allen Staatsgerichtshöfen und vor dem Vereinigten Staaten Land-De
 
 Eureka, Süd-Dakota.
 
-### D. H. Gerdes
+### O. H. Gerdes
 
 Arzt u. Wundarzt.
 
@@ -1583,11 +1585,11 @@ Ein scheugewordenes Pferd, welches wie toll die Straßen hinabrennt und die Pass
 
 Ich verkaufe zu einem niedrigen Preise, wenn sofort gekauft, meine zwei Viertelsectionen Land, eine halbe Meile nördlich von Eureka, bekannt als das Mewing Eigenthum. Dieses Land wurde immer benutzt, um die Stadtheerde darauf zu weiden, und liegt nur eine halbe Meile vom Bahnhof ab, und Kirchen, Schulen und Stores sind nahe dabei. Dieses Land grenzt an das John Keim Land und hat zwei Brunnen mit gutem Wasser, und ein hundert Acker davon sind unter Pflug. Um nähere Auskunft wende man sich brieflich an
 
-Dr. W. G. Boteler,
+Dr. W. C. Boteler,
 
 Frederick, Maryland.
 
-Sept. 28—Dec. 8.
+Sept. 28—Dec 28.
 
 ### Der Kampf wird bitter sein
 
@@ -1732,7 +1734,7 @@ Fährt jeden Tag in der Woche.
 | 6:40 | Herreid | 8:10 |
 | 7:25 | Pollock | 7:30 |
 
-G. A. Malloy, Agent,
+E. A. Malloy, Agent,
 
 Artas, S. D.
 
@@ -1768,7 +1770,7 @@ Warme Mahlzeiten zu jeder Tageszeit.
 
 Mahlzeit 25 Cents.
 
-Ich habe das alte Hotel Parkquist kürzlich übernommen, dasselbe vollständig renoviren lassen und speziell dafür eingerichtet, Lunches und Mahlzeiten schnell und gut anzurichten und zu serviren.
+Ich habe das alte Hotel Parkhurst kürzlich übernommen, dasselbe vollständig renoviren lassen und speziell dafür eingerichtet, Lunches und Mahlzeiten schnell und gut anzurichten und zu serviren.
 
 Mahlzeiten zu jeder Tageszeit.
 

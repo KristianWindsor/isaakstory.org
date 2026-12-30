@@ -32,7 +32,7 @@ On August 23, 1891, the congregation chose seven men to collect money for a buil
 
 It was a plain wooden building at Main and Fourth, about 28 by 40 feet, with a square tower facing Main Street. It was heated by a stove and lit by oil lamps.[^maps] In 1894 Harr gave an acre south of town for [Zion Lutheran Cemetery](zion-lutheran-cemetery-eureka.md).[^1937]
 
-[Heinrich Reinhardt](heinrich-reinhardt.md) became pastor in 1893 and stayed for twenty years. Eureka was the end of the railroad, and immigrants arrived by the trainload. One Sunday he found the church crowded with strangers who had come to give thanks for a safe journey.[^reinhardt] Zion had grown enough by 1896 to become a parish of its own. Wings were added in 1907 and 1908, giving the church the shape of a cross.[^1937][^maps]
+[Heinrich Reinhardt](heinrich-reinhardt.md) became pastor in 1893 and stayed for twenty years. Eureka was the end of the railroad, and immigrants arrived by the trainload. One Sunday he found the church crowded with strangers who had come to give thanks for a safe journey.[^reinhardt] Zion had grown enough by 1896 to become a parish of its own.[^1937] For 1904 Reinhardt reported twenty-nine births, eight deaths and six weddings.[^report] Wings were added in 1907 and 1908, giving the church the shape of a cross.[^1937][^maps]
 
 ## Music
 
@@ -71,6 +71,7 @@ The country congregations of Friedens and Neudorf joined Zion in 1947, and a par
 [^harr]: “Johann J. Harr,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 97. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#johann-j-harr)
 [^maps]: Sanborn maps of [1898](https://www.loc.gov/resource/g4184em.g082301898/?sp=2), [1904](https://www.loc.gov/resource/g4184em.g082301904/?sp=2) and [1913](https://www.loc.gov/resource/g4184em.g082301913/?sp=3), 201 Main. · [Archived copies](../../research/sources/dakota/eureka-sanborn-fire-insurance-maps-1893-1921.md)
 [^reinhardt]: Henry Reinhardt, “Reminiscences,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 249. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#reminiscences)
+[^report]: [*Die Eureka Post*, January 4, 1905, p. 5](https://www.loc.gov/resource/sn99062854/1905-01-04/ed-1/?sp=5), “Pastor H. Reinhardt.” · [Research notes](../../research/dossiers/places/zion-lutheran-church-eureka.md#family-events)
 [^klein]: “Johannes Klein,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 162. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#johannes-klein)
 [^memoir]: [Autobiography of Gottlieb Isaak](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 1914, translated by Otto Wenzel. · [Archived copy](../../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)
 [^english]: [“Mr. and Mrs. Gottlieb Isaak Married Fifty Years,”](https://www.loc.gov/resource/sn99062853/1904-12-23/ed-1/?sp=1) *Eureka Post*, December 23, 1904, p. 1.

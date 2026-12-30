@@ -250,13 +250,13 @@
       "title": "A store with a steeple",
       "year": 1921,
       "photo": "congregational",
-      "text": "It’s 1921, and we’ve crossed town to Fourth and Harrison. This church began as a store. The Congregationalists bought it from Jacob Isaak and held services in it. Then they moved it here, rebuilt it and dedicated the church in October 1904.",
+      "text": "It’s 1921, and we’ve crossed town to Fourth and Harrison. This church began as John Isaak’s store on Main Street. The Congregationalists bought it and held services in it. In June 1904 they moved it here, and they dedicated the rebuilt church that October.",
       "try": "Look through the branches. What’s hanging in the arch above the door?",
       "found": "You can just make out the bell through the arch.",
       "ring": [0.57, 0.36, 0.145, 0.11],
       "loupe": [0.06, 0.03, 0.31],
       "next": "Go to Second and Pfeffer",
-      "sources": ["jubilee-book", "map-1921"]
+      "sources": ["jubilee-book", "post-1904", "map-1921"]
     },
     {
       "id": "baptist",

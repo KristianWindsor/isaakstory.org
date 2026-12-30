@@ -7,7 +7,7 @@ facts:
 ---
 # Adam Sailer
 
-Adam Sailer (1864–1910) was a merchant and banker who emigrated from Crimea to Dakota Territory. He sold hardware in [Eureka, South Dakota](eureka-south-dakota.md), helped organize the Mercer County State Bank in Mannhaven, North Dakota, and served as president of the Stanton State Bank.[^birth][^zero][^shop][^store][^banks]
+Adam Sailer (1864–1910) was a merchant and banker who emigrated from Crimea to Dakota Territory. He sold hardware in [Eureka, South Dakota](eureka-south-dakota.md) and later kept a general store in Mannhaven, North Dakota. He was treasurer of Mercer County, helped organize the Mercer County State Bank and served as president of the Stanton State Bank.[^birth][^zero][^shop][^treasurer][^store][^banks]
 
 ## From Crimea to Dakota
 
@@ -25,7 +25,9 @@ Adam withdrew in 1898. Many of the store’s customers had left the district wit
 
 Back in Mercer County, Adam worked as a bookkeeper. In 1900 a cousin, Joseph Bohrer, lived with the Sailers and bought wheat for a living. At Mannhaven, wagons brought wheat down to the Missouri River for shipment by steamboat to Bismarck.[^zero][^town]
 
-Gottlieb remembered that his son-in-law prospered in Mannhaven.[^memoir] Both Adam Sailers kept stores there. One of them joined John Sailer and Michael Zeiszler in a general store called The New Store, though it is uncertain which Adam was the partner.[^jr][^store]
+Gottlieb remembered that his son-in-law prospered in Mannhaven.[^memoir] Both Adam Sailers kept stores there. One of them joined John Sailer and Michael Zeiszler in a general store called The New Store, though it is uncertain which Adam was the partner.[^jr][^store] In March 1907 the elder Adam and four other Mannhaven men founded the Slope Mercantile Company with $100,000 in capital stock.[^slope]
+
+The Republicans of Mercer County nominated Adam for county treasurer in 1902. He held the office by the spring of 1904, was nominated again that October and was still treasurer in May 1906.[^treasurer][^office]
 
 The elder Adam helped Fred Bohrer and H. L. Van Benschoten organize the Mercer County State Bank at Mannhaven. He was probably its president in January 1910, when the bank had $59,120 in deposits.[^store][^banks][^death][^jr]
 
@@ -46,6 +48,9 @@ Adam died in Mannhaven on April 13, 1910, aged forty-five, and was buried two da
 [^town]: C. B. Heinemeyer and Mrs. Ben Janssen, [*History of Mercer County, North Dakota, 1882–1960*](https://digitalhorizonsonline.org/digital/api/collection/ndsl-books/id/16207/download#page=34), pp. 33–34. Erv Albers, [“Boom but Mostly Bust in Mannhaven”](https://ndgenweb.com/mercer/TownHistories/MannhavenND.htm), *Hazen Star*, January 22, 1981.
 [^jr]: “Adam and Jacobina Sailer”, *Hazen 1913–1988*, [p. 307](https://digitalhorizonsonline.org/digital/api/singleitem/image/pdf/ndsl-books/156630/default.png) and [p. 308](https://digitalhorizonsonline.org/digital/api/singleitem/image/pdf/ndsl-books/156631/default.png). [Obituary of Adam Sailer Jr.](https://ndgenweb.com/mercer/Obituaries/SailerAdamJr.htm), 1927.
 [^store]: C. B. Heinemeyer, [*Historical Data of Mercer County, North Dakota*](https://digitalhorizonsonline.org/digital/api/collection/ndsl-books/id/123879/download#page=48), 1932, “Mannhaven”. · [Research notes](../../research/dossiers/people/adam-sailer-1864.md#dakota-eureka-and-the-river)
+[^treasurer]: [*Eureka Post*, May 6, 1904, p. 1](https://www.loc.gov/resource/sn99062853/1904-05-06/ed-1/?sp=1), “Mr. and Mrs. Adam Sailer.” · [Transcription](../../research/sources/dakota/newspapers/eureka-post-isaak-family-notices-1902-1907.md#may-6-1904)
+[^office]: *Bismarck Daily Tribune*, [July 16, 1902, p. 2](https://www.loc.gov/resource/sn85042242/1902-07-16/ed-1/?sp=2), [October 10, 1904, p. 3](https://www.loc.gov/resource/sn85042242/1904-10-10/ed-1/?sp=3), and [May 21, 1906, p. 4](https://www.loc.gov/resource/sn85042242/1906-05-21/ed-1/?sp=4). · [Research notes](../../research/dossiers/people/adam-sailer-1864.md#dakota-eureka-and-the-river)
+[^slope]: “New Incorporations Made,” [*Evening Times*](https://www.loc.gov/resource/sn85042373/1907-03-20/ed-1/?sp=3) (Grand Forks), March 20, 1907, p. 3.
 [^stanton]: [*The History of Stanton, North Dakota to 1982*](https://digitalhorizonsonline.org/digital/api/collection/ndsl-books/id/150013/download#page=25), pp. 25–26.
 [^grave]: [St. Paul’s Gemeinde Cemetery](https://ndgenweb.com/mercer/Cemeteries/StPaulsGemeinde.htm), Adam Sailer, husband of Magdalene.
 [^ten]: [1910 census, Mercer County](https://archive.org/details/13thcensus1910po1144unit/page/n622/mode/1up), district 104, sheet 1B, lines 83–91. · [Transcription](../../research/sources/dakota/sailer-households-1900-1940.md#thirteenth-census-of-the-united-states)
