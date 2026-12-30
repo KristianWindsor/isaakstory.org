@@ -14,7 +14,6 @@ The goal of this project is to reconstruct and preserve that history, understand
 |---|---|
 | [`research/`](research/) | Historical research, genealogical records, transcriptions, translations, and source material. |
 | [`website/`](website/) | Source code and content for IsaakStory.org. |
-| [`website/novel/`](website/novel/) | An unfinished historical fiction novel based on the family's history. |
 | [`website/history/`](website/history/) | The site's encyclopedia of people, places, businesses and events. See [the article format](docs/history.md). |
 | [`website/img/`](website/img/) | Family photographs, historical maps, and illustrations. |
 
@@ -46,7 +45,7 @@ Part of the project is experimenting with how to conduct historical research mor
 
 This project began as a historical novel about my grandmother's family. As the research grew, documenting the family's actual history became a project in its own right.
 
-The [novel](website/novel/) draws heavily on that research, taking creative liberties with dialogue, characters, and events to tell the family's story. It remains a work in progress.
+The novel was retired in December 2026, unfinished. Its last version remains in the repository's history, in [`website/novel/`](https://github.com/KristianWindsor/isaakstory.org/tree/1eace02a464f02acaeb010b02dbbada6ac08dbf8/website/novel).
 
 ## Running the website locally
 
