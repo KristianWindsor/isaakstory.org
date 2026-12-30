@@ -84,7 +84,7 @@ The lake on the west side of town is artificial.[^artificial-lake] It lies on th
 
 ![Houses, trees and a church steeple along a low shore, reflected in still water](../../research/sources/dakota/img/eureka-1887-1937/p245-eureka-lake.jpg)
 
-*Eureka from across the lake. [Eureka 1887–1937](../../research/sources/dakota/eureka-1887-1937.md#the-history-of-eureka-lake-and-park), p. 245.*
+*[Eureka from across the lake](/eureka/#1921/photo/lake), between 1914 and 1922. [Eureka 1887–1937](../../research/sources/dakota/eureka-1887-1937.md#the-history-of-eureka-lake-and-park), p. 245.[^lake-view]*
 
 In the early 1910s people went boating and fishing there under the guidance of August Martell. There was a ball park close by, and soft drinks were for sale. Later the town’s sewers emptied into the lake, and a hard winter and low water killed many of the fish. Most of the trees planted along the shore in 1920 and 1921 failed to grow.[^lake]
 
@@ -134,6 +134,7 @@ The streets have been renamed since. These links open the places in a 3D model o
 [^directory-1906]: *Minnesota, North and South Dakota and Montana Gazetteer*, 1906–1907, [p. 2110](https://archive.org/details/minnesotanorthso155unse/page/n64/mode/1up). · [Transcription](../../research/sources/dakota/polk-gazetteer-eureka-1888-1906.md#eureka-1)
 [^artificial-lake]: Sanborn map of June 1921, [sheet 1](https://www.loc.gov/resource/g4184em.g082301921/?sp=1), key map, “Artificial Lake.” · [Research notes](../../research/dossiers/places/eureka-south-dakota.md#the-lake)
 [^reagan]: “John E. Reagan,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 107. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#john-e-reagan)
+[^lake-view]: For the brick school, the fire at the water tower and the high school, “History of Eureka Public Schools” and “History of the City of Eureka,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), pp. 24 and 184–186. · Transcriptions: [schools](../../research/sources/dakota/eureka-1887-1937.md#history-of-eureka-public-schools), [city](../../research/sources/dakota/eureka-1887-1937.md#history-of-the-city-of-eureka) · [Research notes](../../research/dossiers/places/eureka-south-dakota.md#the-view-across-the-lake)
 [^lake]: “The History of Eureka Lake and Park,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), pp. 245 and 247. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#the-history-of-eureka-lake-and-park)
 [^memoir]: [Autobiography of Gottlieb Isaak](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 1914, translated by Otto Wenzel. · [Archived copy](../../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)
 [^klein]: “Johannes Klein,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 162. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#johannes-klein)
