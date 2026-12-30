@@ -147,6 +147,9 @@ foreach (townData('town')['railway']['lines'] as $line) {
         checkEureka($gap < 120, "The railway line {$line['name']} starts $gap feet from the main track of $year");
     }
 }
+foreach (townData('town')['railway']['wires'] as $wire) {
+    checkEureka(!empty($wire['what']) && !empty($wire['why']) && $wire['since'] < $wire['until'], "Invalid railway wire {$wire['what']}");
+}
 $views = townData('views')['views'];
 foreach (townData('town')['pictured'] as $item) {
     checkEureka(in_array($item['kind'], ['tree', 'pole', 'lamp', 'standard'], true) && numbers($item['at'], 2) && !empty($item['why']) && in_array($item['forks'] ?? 4, range(3, 7), true)
