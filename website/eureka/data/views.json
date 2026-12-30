@@ -42,7 +42,8 @@
       "src": "/img/photos/1890s-eureka-emigrant-train.jpg", "size": [1044, 714], "credit": "Eureka 1887–1937 · p. 257", "source": "jubilee-book",
       "alt": "Hundreds of people in dark winter clothes fill the ground between a two-storey station and a passenger train.",
       "text": "Match the corners, the line of the eaves and the two upstairs windows of the depot. The book dates the arrival of these seven coaches of emigrants to 13 November 1892, South Dakota History to 1898. The camera was about 18 feet up, so the model stands the photographer on a boxcar on the siding. How far along the track the camera stood is uncertain. The lower windows sit higher in the picture than in the model, and the eaves on the left reach farther.",
-      "position": [515.9, -326.5, 18.26], "bearing": 1.52, "pitch": -6.98, "roll": -0.82, "fov": 19.65, "center": 0.5, "shift": 0.5, "stand": 13.03
+      "position": [515.9, -326.5, 18.26], "bearing": 1.52, "pitch": -6.98, "roll": -0.82, "fov": 19.65, "center": 0.5, "shift": 0.5,
+      "elevated": true, "stand": 13.03, "overlook": { "from": [-42, 22, 16], "toward": [28, 0], "narrow": { "from": [-62, 18, 22], "toward": [26, 0] } }
     },
     {
       "id": "hotel", "place": "hotel", "building": "main-320-321", "years": [1893, 1898],
@@ -78,11 +79,12 @@
       "position": [347.5, 823.6, 16.47], "bearing": 128.87, "pitch": -2.33, "roll": -0.38, "fov": 27.48, "center": 0.5, "shift": 0.5, "stand": 11.24, "boards": 128.9
     },
     {
-      "id": "straub", "building": "pfeffer-533", "years": [1893],
+      "id": "straub", "building": "pfeffer-533", "years": [1893, 1898],
       "title": "Frey and Straub’s store", "date": "Undated photograph", "match": "Camera matched to the map",
       "src": "/eureka/archive/p034-straub-store.jpg", "size": [830, 491], "credit": "Eureka 1887–1937 · p. 34", "source": "jubilee-book",
       "alt": "A two-storey store with German lettering along its porch and people outside.",
-      "text": "The German sign along the porch advertises furniture and joinery. Match the two shop entrances, the upstairs doors that open onto the flat deck of the porch and the pair of crests above the cornice.",
+      "text": "The German sign along the porch advertises furniture and joinery. Match the two shop entrances, the upstairs doors that open onto the flat deck of the porch and the pair of crests above the cornice. The model keeps the painted lettering while the porch stands. We don’t know when the sign came down.",
+      "cameras": { "1898": { "position": [-108.3, 331.4, 5.31], "fov": 18.7 } },
       "position": [-108.3, 323.1, 5.31], "bearing": 179.83, "pitch": 4.25, "roll": -0.31, "fov": 17.37, "center": 0.5, "shift": 0.5
     },
     {

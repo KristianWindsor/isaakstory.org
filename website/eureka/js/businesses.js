@@ -255,8 +255,9 @@ function shopHalf(t, w, at, up, look, words) {
     const s = at(Math.min(d, 24)), [x, z] = w.plan(s, out - .1);
     m.beam([x, t.ground(x, z) - .4, z], [x, up(3.4), z], .62, L.paint, pier); m.beam([x, up(3.4), z], [x, up(11), z], .34, L.paint, dark);
     for (const k of [-1, 1]) if ((i || k > 0 !== flip) && (i < 3 || k > 0 === flip)) for (const [u, v] of [[.2, .9], [.55, .5], [.9, .22]]) w.block(m, s + (k > 0 ? 0 : -u), s + (k > 0 ? u : 0), up(10.7 - v), up(10.8), .1, L.paint, cream, out - .16, { under: true });
-    if (words && t.year === 1893 && i < 3) {
-      const [a, e] = span(d + 1.1, stops[i + 1] - 1.1), q = t.year === 1893 && flip ? words[2 - i] : words[i];
+    // Keep the painted sign for as long as the storefront has this porch.
+    if (words && i < 3) {
+      const [a, e] = span(d + 1.1, stops[i + 1] - 1.1), q = flip ? words[2 - i] : words[i];
       t.signs?.board(m, w, a, e, up(10.75), up(11.75), out, q, null, 'letters');
     }
   }

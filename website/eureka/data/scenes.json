@@ -226,7 +226,8 @@
     },
     {
       "view": "straub",
-      "why": "Eight men on the porch, p. 34, placed by their feet along its front.",
+      "years": [1893],
+      "why": "Eight men on the porch, p. 34, placed by their feet along its front. The 1898 plan divides the building and shifts the porch. The men and benches fit the 1893 plan.",
       "clear": [[[-108, 325], [-72, 411], [-83, 426], [-133, 426], [-144, 411], [-109, 325]]],
       "floors": { "pfeffer-533": [-131.3, 421, -84.6, 423.6] },
       "people": [

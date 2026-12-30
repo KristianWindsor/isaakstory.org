@@ -123,7 +123,8 @@ await withScripts(async (load) => {
   }
 
   const { views } = data('views'), looks = data('looks').buildings, continuity = data('continuity').buildings, skins = { color: null, relief: null, mean: [] };
-  const place = { ...data('town'), looks, continuity, scenes: data('scenes').scenes.map((s) => ({ ...s, years: views.find((v) => v.id === s.view).years })) };
+  const { datedScenes } = await load('scenes.js');
+  const place = { ...data('town'), looks, continuity, scenes: datedScenes(data('scenes').scenes, views) };
   const calm = { scream() {}, crash() {}, land() {} };
 
   /** One visitor's page. */
