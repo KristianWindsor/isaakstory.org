@@ -31,7 +31,7 @@ The brothers hired out on a threshing machine for a dollar a day, then took farm
 
 In 1902 Jacob bought a house on the east side of the tracks in Eureka to move to his farm. By September he and John had bought William Robb’s half of Robb & Isaak. The brothers and [Solomon Isaak](solomon-isaak-1865.md) owned [grain elevators, a feed mill and an implement business](isaak-grain-company.md).[^house][^sale][^profile][^polk]
 
-In December 1904 Jacob bought Joe Worthy’s place north of Eureka. For $1,000 he got forty acres, the buildings and two wells. The next spring he had the house painted. He wanted the painter to do a good job because the house was so easy to see from town.[^worthy][^paint]
+In December 1904 Jacob bought Joe Worthy’s place north of Eureka. For $1,000 he got forty acres, the buildings and two wells. The next spring he had the house painted. He wanted the painter to do a good job because the house was so easy to see from town.[^worthy][^paint] In June 1905 the city bought a strip of land sixty-six feet wide from him for $50 to make a road.[^strip]
 
 ## John J. Keim
 
@@ -54,6 +54,7 @@ Klein left in 1913. John J. and John P. continued as Keim & Kiesz. In 1916 Jacob
 [^polk]: R. L. Polk & Co., *Minnesota, North and South Dakota and Montana Gazetteer*, 1906–07, pp. [2110](https://archive.org/details/minnesotanorthso155unse/page/2110/mode/1up) and [3057](https://archive.org/details/minnesotanorthso156unse/page/n942/mode/1up). · [Transcription](../../research/sources/dakota/eureka-flour-feed-and-grain-1906-1907.md)
 [^worthy]: [*Eureka Post*, December 23, 1904, p. 1](https://www.loc.gov/resource/sn99062853/1904-12-23/ed-1/?sp=1), column 3, “Jakob Keim has purchased.”
 [^paint]: [*Die Eureka Post*, May 10, 1905, p. 5](https://www.loc.gov/resource/sn99062854/1905-05-10/ed-1/?sp=5), “Herr Jakob Keim.” · [Transcription](../../research/sources/dakota/newspapers/die-eureka-post-1905-05-10.md#eureka-und-umgegend)
+[^strip]: [*Die Eureka Post*, June 7, 1905, p. 4](https://www.loc.gov/resource/sn99062854/1905-06-07/ed-1/?sp=4), city council. · [English translation](../../research/sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910.md#june-7-1905)
 [^repair]: “John J. Keim Repair Shop,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 276. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#john-j-keim-repair-shop)
 [^map]: Sanborn fire insurance maps, Eureka, [1913, sheet 4](https://www.loc.gov/resource/g4184em.g082301913/?sp=4). · [Scans](../../research/sources/dakota/eureka-sanborn-fire-insurance-maps-1893-1921.md)
 [^klein]: “Frederick L. Klein,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 169. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#frederick-l-klein)

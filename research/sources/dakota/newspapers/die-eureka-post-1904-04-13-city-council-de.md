@@ -13,7 +13,7 @@ relevance: "The first ward seat held by Solomon Isaak comes up for election. Dav
 note: "The board list gives the second ward twice. Brackets mark indistinct readings and unusual spellings."
 related:
   - "die-eureka-post-1904-04-13-city-council.md: English translation."
-  - "die-eureka-post-1905-05-03.md: the following year's school board returns."
+  - "die-eureka-post-isaak-keim-notices-1904-1910-de.md: the elections of 1905 and 1906."
 ---
 
 # Notiz für Stadtwahl.

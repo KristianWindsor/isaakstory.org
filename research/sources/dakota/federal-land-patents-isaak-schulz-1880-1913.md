@@ -1,24 +1,24 @@
 ---
-title: "Federal land patents to Isaak, Schulz, Hetzler and Sailer grantees in the Dakotas, 1880–1913"
+title: "Federal land patents to Isaak, Schulz, Hetzler and Sailer grantees, 1880–1917"
 source_type: land_patent_abstracts
 source_url: "https://glorecords.blm.gov/"
 language: en
 copyright: "U.S. public domain."
-period: "1880–1913"
-place: "North and South Dakota, Fifth Principal Meridian"
-scope: "70 BLM records found under Isaak in both Dakotas, Isaac and Schulz in Hutchinson County, Henry Hetzler in South Dakota and Adam Sailer in Mercer County, North Dakota."
+period: "1880–1917"
+place: "North and South Dakota, Fifth Principal Meridian, with three tracts in Idaho and Montana on their own meridians"
+scope: "73 BLM records. 70 were found under Isaak in both Dakotas, Isaac and Schulz in Hutchinson County, Henry Hetzler in South Dakota and Adam Sailer in Mercer County, North Dakota. Three more Isaak patents are from Idaho and Montana, which weren’t searched in full."
 relevance: "The first group, T99N R59W, includes Gottlieb, David and Jakob Isaak in section 33 of Milltown Township."
 transcription: "Selected fields abstracted from the patent images with AI assistance and checked against the Bureau of Land Management index. Printed conditions, reservations and signatures are omitted."
-notation: "Numbers give the final certificate followed by the application where shown, or a serial number. E½NE¼ means east half of the northeast quarter."
+notation: "Numbers give the final certificate followed by the application where shown, or a serial number. E½NE¼ means east half of the northeast quarter. Counties come from the BLM index, because the patents don’t name the county of the land. The handwritten cash patents name the buyer’s home county instead. In the 18 checked, from 1880 to 1907, the land is in the same county. The index puts the Idaho tracts in Power County. The 1910 census has the district in Oneida County."
 note: "Certificate 3983 names the heirs of a Schulz whose given name could read Johana or Johann. BLM indexes Johana."
 record_status:
-  - "Johan Isaak, 439. The form gives 1880 but lacks a day, month and signatures. BLM shows “PATENT RECORD INCOMPLETE” and “No” under Cancelled."
+  - "Johan Isaak, 439. The form gives 1880 but lacks a day, month and signatures. BLM shows “PATENT RECORD INCOMPLETE” and “No” under Cancelled. Its Control Document Index, document 5394396211763641652, dates the entry 20 November 1880."
   - "Adam Sailer, 7418. The page replaces a cancelled patent to Adam Seiler. BLM shows “CANCELED DOCUMENT” in General Remarks and “No” under Cancelled."
 related:
   - "hutchinson-county-centennial-atlas-1989.md: maps the Hutchinson County parcels under their first owners’ names, without dates or document numbers."
 ---
 
-# Federal land patents to Isaak, Schulz, Hetzler and Sailer grantees in the Dakotas, 1880–1913
+# Federal land patents to Isaak, Schulz, Hetzler and Sailer grantees, 1880–1917
 
 ![Gottlieb Isaak’s homestead patent of 8 August 1888, page 132 of the Yankton patent book, with the handwritten description of his land in section 33.](img/gottlieb-isaak-milltown-homestead-patent-1888-p132.webp)
 
@@ -96,3 +96,6 @@ related:
 | 22 Jun 1908 | Martin Isaak | Sheridan Co., N.D. | Devils Lake | Homestead 14292 / 33596 | T149N R76W §13 SW¼SW¼ · §14 S½SE¼ · §23 NW¼NE¼ | 160 | [MV-0792-373](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D2622943039914768324) |
 | 5 May 1904 | Diedrich Isaak | Cavalier Co., N.D. | Grand Forks | Homestead 7304 / 17058 | T160N R63W §32 SW¼ | 160 | [STA-ND1680__.034](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D17388670359720173733) |
 | 3 Apr 1913 | Friedrich Isaak | Dunn Co., N.D. | Dickinson | Homestead, serial 04613 | T145N R91W §12 S½NE¼, N½SE¼ | 160 | [SER-323441](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D15458284865374253553) |
+| 13 Feb 1911 | Gotthilf Isaak | Power Co., Idaho | Blackfoot | Cash, serial 02044 | T8S R30E §27 NW¼, Boise Meridian | 160 | [SER-177786](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D776742331630815810) |
+| 9 Jun 1913 | August W. Isaak | Power Co., Idaho | Blackfoot | Homestead, serial 06243 | T8S R30E §13 S½SW¼ · §24 W½NW¼, Boise Meridian | 160 | [SER-340213](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D3022641199511844824) |
+| 8 May 1917 | Nathaniel N. Isaak | Prairie Co., Montana | Miles City | Homestead, serial 017537 | T16N R45E §30 E½, Montana Meridian | 320 | [SER-583499](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D5349367854825410721) |

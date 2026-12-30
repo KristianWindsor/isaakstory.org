@@ -83,7 +83,7 @@ Caroline had borne ten by 1910, of whom seven lived.[^c1910] Edna came later, wh
 | Child | Born | Later |
 |---|---|---|
 | Gottfried | December 1889 | Alive in June 1900. Dead by May 1910 |
-| Nathaniel N. | 13 February 1892[^ndbirths] | Died 18 December 1966.[^nathaniel] Inducted at Terry, Montana, 22 July 1918. Military police, nine months in France, discharged 26 July 1919. Baker in Aberdeen |
+| Nathaniel N. | 13 February 1892[^ndbirths] | Homesteaded 320 acres in Prairie County, Montana, patented 8 May 1917.[^nathaniel-land] Inducted at Terry, the county seat, 22 July 1918. Overseas from 7 October 1918 to 19 July 1919 and discharged on 26 July as a private first class.[^roster] See below. Baker in Aberdeen. Died 18 December 1966[^nathaniel] |
 | Emma | 14 August 1896[^ndbirths] | Married Reinhold Roloff, 16 March 1916. Portland, Oregon. Died in 1974 |
 | Lydia C. | 8 October 1898[^ndbirths] | Mrs. Daniel B. Brenneise. At Greenway, South Dakota, in 1924,[^wilma] then Aberdeen and Rapid City. Died in 1990 |
 | [John T.](john-t-isaak-1900.md) | 26 December 1900[^john] | Painter. Baker, Montana, then Stockton, California. Died 14 August 1974[^w40][^out] |
@@ -91,6 +91,8 @@ Caroline had borne ten by 1910, of whom seven lived.[^c1910] Edna came later, wh
 | William P. | 5 August 1905 | Died 1 March 1940 after a collision near Cathay, North Dakota[^w40][^crash] |
 | Oscar Emil | 19 May 1909 | Aberdeen. Died 7 March 2008 |
 | Edna Esther | 29 October 1912 | With her parents in 1940 and about 1952. Still Edna Isaak in 1956, later Mrs. Willie Weller. Died 29 November 1973[^out] |
+
+**Nathaniel’s war service.** The sketch of 1957 says he served with the military police “here in the states and nine months in France.”[^kulm57] North Dakota’s official roster agrees on the place and day of induction, the rank, the discharge and the nine months overseas. Its list of his units has no military police. He was in a depot brigade at Camp Dodge, Iowa, an administrative labor company of the Quartermaster Corps, Company D of the “Service of Supply” and a rent, reclamation and claims company.[^roster] It names no country. The article and the tree take his units from the roster and France from the sketch, since the nine months agree. Until December 2026 both repeated the sketch.
 
 **Birthdays.** The state’s birth index has Nathaniel, Emma, Lydia and John in McIntosh County, each with a mother born LESCHNER.[^ndbirths] Edna’s birthday is in the GRHS obituary index.[^grhs]
 
@@ -152,6 +154,7 @@ The sketch gives six years in Ashley, a few at Greenway, South Dakota, and then 
 [^john]: [North Dakota birth index](https://statemuseum.nd.gov/births/details?UNIQUE%20ID=dd7e590f02ad11f29bbb00224843a3b6), John T. Isaak, McIntosh County, mother LESCHNER.
 
 [^birth]: [Kulm births](../../sources/bessarabia/kulm-parish-records-1824-1885.md#births), Isaak, Gottfried, 828-14/155 no. 48, and Drefs, [births 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt), 1884092/1 p. 337 no. 48.
+[^nathaniel-land]: General Land Office, Miles City, [serial 017537, patent 583499](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D5349367854825410721), T16N R45E §30 E½, Montana Meridian, to Nathaniel N. Isaak. The name, the middle initial and the county all fit the soldier inducted at Terry. [Patent register](../../sources/dakota/federal-land-patents-isaak-schulz-1880-1913.md).
 [^kulm57]: [*1892 to 1957 Kulm, N. Dak.*](https://www.odessa3.org/collections/towns/link/kulm57.txt), transcribed by Allen E. Konrad, sketch 120.
 [^kulm67]: [Kulm Diamond Jubilee supplement, 1892–1967](https://www.odessa3.org/collections/towns/link/kulm67.txt), transcribed by Allen E. Konrad, marriages of 1916, deaths of 1940, 1956 and 1967, and sketches 123, Ernest Isaak, and 125, N. G. Isaak.
 [^c1900]: 1900 census, McIntosh County, ED 218, [sheet 11A, lines 48–50](https://archive.org/details/12thcensusofpopu1229unit/page/n422/mode/1up). · [Transcription](../../sources/dakota/christian-isaak-family-census-1900-1910.md#gottfried-isaak-dwelling-154)
@@ -164,6 +167,7 @@ The sketch gives six years in Ashley, a few at Greenway, South Dakota, and then 
 [^patent]: BLM, [timber culture 1826](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D724550770913390701) and [homestead 7870](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D3013671276413973351). · [Patent register](../../sources/dakota/federal-land-patents-isaak-schulz-1880-1913.md)
 [^chart]: [Isaak family tree of 1952](../../sources/dakota/isaak-family-tree-1952.md), fourth generation, Gottfried.
 [^grave]: [Gottfried Isaak, memorial 120803996](https://www.findagrave.com/memorial/120803996/gottfried-isaak), photograph of the stone and family links. [Extract](../../sources/dakota/find-a-grave-isaak-mewing-memorials.md#gottfried-isaak).
+[^roster]: *Official Roster of North Dakota Soldiers, Sailors and Marines, World War, 1917–1918*, p. 1473, Isaak, Nathaniel N. North Dakota Department of Veterans Affairs, [letter I, PDF p. 9](https://www.veterans.nd.gov/sites/www/files/documents/resource/I_0.pdf#page=9). Page image checked.
 [^nathaniel]: *California, County Birth and Death Records, 1800–1994*, FamilySearch, [Nathaniel Isaak, 1966](https://www.familysearch.org/ark:/61903/1:1:DHCY-H52M), as cited on WikiTree’s profile of [Caroline Leischner](https://www.wikitree.com/wiki/Leischner-31), read 29 December 2026. The entry itself wasn’t opened.
 [^grhs]: Germans from Russia Heritage Society, obituary index, May 2024, [I, PDF pp. 37 and 41](https://www.grhs.org/Documents/Uploads/obit_i_1_may_2024.pdf#page=41), Isaak, E. G., Nathaniel, Nathaniel G. and Oscar Emil, and [W, PDF p. 518](https://www.grhs.org/Documents/Uploads/obit_w_1_may_2024.pdf#page=518), Weller, Edna Esther (Isaak), and [B, PDF p. 1128](https://www.grhs.org/Documents/Uploads/obit_b_1_may_2024.pdf#page=1128), Brenneise, Daniel B. A date in parentheses [wasn’t in the obituary](https://www.grhs.org/pages/obits). [Extract](../../sources/dakota/grhs-obituary-indexes-isaak-family-tree.md).
 [^gedbas]: GEDBAS, [person 1445144856](https://gedbas.genealogy.net/person/show/1445144856), read 29 December 2026. Compiled tree.

@@ -18,11 +18,11 @@ Hanna Hetzler Isaak (1861–1944) was a minister’s daughter from Missouri who 
 
 ## A minister’s daughter
 
-Hanna was born on February 24, 1861,[^obituary] in La Grange, Missouri, on the Mississippi River.[^census-1870][^census-1900] She was the second child of [Henry Hetzler](henry-hetzler-1836.md), a carpenter, and [Mary Brünger](mary-bruenger-hetzler-1840.md), both immigrants from Prussia.[^census-1870] As a girl she went by Annie.[^census-1870][^census-1880]
+Hanna Katharina Friederika Hetzler[^family-1905] was born on February 24, 1861,[^obituary] in La Grange, Missouri, on the Mississippi River.[^census-1870][^census-1900] She was the second child of [Henry Hetzler](henry-hetzler-1836.md), a carpenter, and [Mary Brünger](mary-bruenger-hetzler-1840.md), both immigrants from Germany.[^census-1870] As a girl she went by Annie.[^census-1870][^census-1880]
 
 By the time she was twelve her father was a missionary preacher at Sherrill’s Mound, Iowa.[^sherrill] The family then lived in Muscatine, where Hanna was still at home at nineteen with two sisters and two brothers.[^census-1880] She had seven years of schooling.[^census-1940]
 
-By 1883 her father was at Scotland, South Dakota,[^scotland] where he preached to German settlers from Russia.[^eleven] On August 30 of that year Hanna married David Isaak, a young farmer from Bessarabia, at Scotland.[^obituary]
+In 1882 her father became pastor at Scotland, South Dakota,[^hetzler][^scotland] where he preached to German settlers from Russia.[^eleven] Hanna married David Isaak, a young farmer from Bessarabia, there on August 30, 1883.[^obituary]
 
 ## Going north
 
@@ -32,7 +32,7 @@ In the fall of 1889 David decided to go into business in Eureka.[^sketch] Hanna�
 
 ## Eureka
 
-The Isaaks’ first house in town had two rooms.[^sketch] Hanna’s father and stepmother later lived on Fourth Street.[^parents] Her sister Matilda was the wife of the merchant Fred W. Schamber.[^schamber]
+The Isaaks’ first house in town had two rooms.[^sketch] Hanna’s father and stepmother later lived on Fourth Street.[^parents] Her sister Matilda was the wife of the merchant Fred W. Schamber.[^schamber] Her brother John was David’s partner in the [hardware store](mewing-isaak-hardware.md) from 1898 to 1901.[^hetzler][^partner] Their father died in October 1903.[^hetzler]
 
 Hanna had two more children. Richard was born in November 1892 and lived eight weeks. Anna, born in January 1897, died in July 1900 at the age of three.[^zion]
 
@@ -63,8 +63,11 @@ Hanna died on February 8, 1944, at the age of 82. She was buried beside David in
 [^sketch]: “David Isaak,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 129. · [Transcription](../../research/sources/dakota/david-isaak-1860-1917-biographical-sketch.md)
 [^births]: [South Dakota birth records](https://apps.sd.gov/PH14Over100BirthRec/index.aspx), state file nos. 487058 and 487059, McPherson County. · [Transcription](../../research/sources/dakota/mcpherson-county-isaak-birth-index-1887-1915.md)
 [^letter]: Rev. Henry Hetzler, [“A Five-Dollar Marriage Fee,”](https://archive.org/details/homemissionaryma68amer/page/n253/mode/1up) *The Home Missionary* 68, October 1895, pp. 336–338. · [Transcription](../../research/sources/dakota/henry-hetzler-home-missionary-letter-1895.md)
+[^family-1905]: “Die Familie Isaak,” *Die Eureka Post*, [December 20, 1905](https://www.loc.gov/resource/sn99062854/1905-12-20/ed-1/?sp=8), image 8. · [Transcription](../../research/sources/dakota/newspapers/die-eureka-post-1905-12-20-isaak-family-de.md#die-familie-isaak) · [English translation](../../research/sources/dakota/newspapers/die-eureka-post-1905-12-20-isaak-family.md#the-isaak-family)
 [^schamber]: “Fred W. Schamber,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 70. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#fred-w-schamber)
 [^parents]: [1900 census, Eureka](https://archive.org/details/12thcensusofpopu1552unit/page/n86/mode/1up), sheet 3B, lines 88–89. · [Transcription](../../research/sources/dakota/henry-hetzler-family-census-1860-1900.md)
+[^hetzler]: *Eureka Post*, [October 16, 1903, p. 1](https://www.loc.gov/resource/sn99062853/1903-10-16/ed-1/?sp=1), and [October 23, 1903, p. 4](https://www.loc.gov/resource/sn99062853/1903-10-23/ed-1/?sp=4). · [Transcription](../../research/sources/dakota/newspapers/eureka-post-hetzler-family-notices-1902-1907.md#october-16-1903) · [Research notes](../../research/dossiers/people/henry-hetzler-1836.md#j-e-hetzler-of-the-hardware-store)
+[^partner]: “Isaak’s Variety Store,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 271. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#isaaks-variety-store)
 [^census-1910]: [1910 census, Eureka](https://archive.org/details/13thcensus1910po1483unit/page/n394/mode/1up), ward 2, sheet 3B. · [Transcription](../../research/sources/dakota/1910-census-eureka-david-isaak.md)
 [^organist]: [*History of Zion American Lutheran Church*](https://www.odessa3.org/collections/churches/link/zionhist.txt), 1964, paragraph beginning “Zion honored its organist.”
 [^zion]: Index of Eureka Lutheran [births](https://odessa3.org/collections/churches/link/eurekab.txt), nos. 359 and 705, and [deaths](https://odessa3.org/collections/churches/link/eurekad.txt), nos. 55 and 169.

@@ -23,11 +23,11 @@ places:
 
 # Zion Lutheran Church, Eureka, South Dakota
 
-Last researched 2026-12-26.
+Last researched 2026-12-29.
 
 Zion was the German Lutheran congregation of the Isaaks in Eureka. It was founded on **3 February 1889**, opened a wooden church on **26 June 1892** and replaced it with the present brick one on **7 November 1926**.[^book][^h1964] The [cemetery](zion-lutheran-cemetery-eureka.md) came between them, in March 1894. These are three histories with three starting dates, and the captions in the 1937 town book blur them by dating the wooden church 1889.
 
-**David Isaak helped raise the money for the first church.** He was one of seven men elected on 23 August 1891, and in December 1894 one of three sent to secure a road to the cemetery.[^book] He is also on the printed roll of charter members. That is harder to square with other accounts, which bring him to Eureka in fall 1889 or 1890. See [David and the founding](#was-david-a-founder).
+**David Isaak helped raise the money for the first church.** He was one of seven men elected on 23 August 1891, and in December 1894 one of three sent to secure a road to the cemetery.[^book] By December 1905 he had also been the congregation’s treasurer for four years.[^family-1905] He is also on the printed roll of charter members. That is harder to square with other accounts, which bring him to Eureka in fall 1889 or 1890. See [David and the founding](#was-david-a-founder).
 
 **The main uncertainty** is that both church histories were written long afterwards, in 1937 and 1964, apparently from the same minutes. The minutes haven't been seen.
 
@@ -88,11 +88,11 @@ At the January meeting Zimmermann said he had expected six or seven families. Th
 - The [life read at his funeral](../../sources/dakota/david-isaak-1860-1917-obituary.md) in 1917 says there was no Lutheran congregation when he came, and calls him a founder.
 - His 1937 sketch calls him one of the founders of Zion.[^sketch]
 
-**The date is the difficulty.** The sketch has him decide to move in fall 1889. The *Deutscher Herold* of 1918 gives 1890. See [David's dossier](../people/david-isaak-1860.md#home-and-store-in-eureka). Either way he wasn't living in Eureka on 3 February 1889, and he isn't among that evening's officers or committee members.
+**The date is the difficulty.** The sketch has him decide to move in fall 1889, and the *Post* of December 1905 also gives 1889.[^family-1905] The *Deutscher Herold* of 1918 gives 1890. See [David's dossier](../people/david-isaak-1860.md#home-and-store-in-eureka). Either way he wasn't living in Eureka on 3 February 1889, and he isn't among that evening's officers or committee members.
 
 The roll has no signatures or dates of admission. The 1987 history says “about fifty family heads were present” that night, but it cites the 1937 roll and probably took the number from it.[^h1987] **The roll includes people who came later that year.** Philip Schamber is on it, and his own sketch says he arrived on 3 September 1889, seven months after the founding.[^schamber] So it counts everyone who joined in the first year or so, and David's name on it fits an arrival in fall 1889 or 1890. The published articles therefore call him a charter member and an early leader, and don't put him at the meeting.
 
-**What is firmly attached to a date:** the fundraising committee of 1891 and the road committee of 1894.
+**What is firmly attached to a date:** the fundraising committee of 1891 and the road committee of 1894. The four years as treasurer have no dates.
 
 ## Pastors and parish life
 
@@ -114,7 +114,7 @@ He then describes a diphtheria epidemic with forty funerals in two months, and t
 
 **Lay leaders carried the services** when he was elsewhere. Zion's readers led worship and Sunday school.[^h1964] Harr read sermons before there was a regular minister.[^harr]
 
-**Mission festival.** Each fall the neighboring congregations were invited. When Dr. G. Fritschel spoke, it moved to the city hall because the church was too small.[^h1964]
+**Mission festival.** Each fall the neighboring congregations were invited. When Dr. G. Fritschel spoke, it moved to the city hall because the church was too small.[^h1964] It was in the large hall there on 1 October 1905 too, with a good crowd.[^mission-1905]
 
 **The college.** Reinhardt sat on the committee that brought Eureka Lutheran College to town. Its cornerstone was laid on 14 October 1909, and it was dedicated on 11 September 1910 with services at the church and city hall.[^h1964][^college] It closed in 1933.[^wartburg] Its pastors filled in at Zion in 1913, and it bought Zion's old parsonage.
 
@@ -145,7 +145,7 @@ The fire insurance maps and two photographs give enough for a good model.[^sanbo
 | Windows | Three pointed windows on each side and one on each side of the tower |
 | Roof | Steep gable with a chimney near the south end |
 | South end | Small rounded chancel |
-| Walls | Clapboard, painted a pale color |
+| Walls | Clapboard, painted a pale color. Freshly painted in June 1905[^paint-1905] |
 | Foundation | Stone, visible on the west side, where the ground falls away |
 | 1904 | Stove heat, oil lamps. A small one-room school stands behind, at 102 Fourth. |
 | 1913 | Cross-shaped, with a furnace and electric light. About 58 feet across the wings, which are about 24 feet wide. The body is about 38 feet north to south, or 56 with the tower and chancel. The eaves height is hard to read on our copy. |
@@ -189,7 +189,7 @@ David and Gottlieb never saw this church. Hanna, Josephine, Albert and Solomon's
 
 | Person | Role | Source |
 |---|---|---|
-| **David** | Charter roll. Building fund, 1891. Cemetery road, 1894. | [^book] |
+| **David** | Charter roll. Building fund, 1891. Cemetery road, 1894. Treasurer for four years before December 1905. | [^book][^family-1905] |
 | **Johannes Klein**, husband of Gottlieb's daughter Regina | A blacksmith who learned to read music in middle age from Pastor Reinhardt. Organist and choir leader “for a period of years.” | [^klein] |
 | **Josephine**, David's daughter | Organist. Honored in 1948 for 45 years, which points to a start about 1903, when she was 18. Still listed in 1937. | [^book][^h1964] |
 | **Maria**, Solomon's wife | First member of the 1920 Ladies Aid and still active in 1937 | [^aid] |
@@ -212,6 +212,7 @@ Dates are from Wahl's indexes, which cover the parish and don't state where a ce
 | 17 February 1902 | Marriage of Paulina Isaak and Christian Liedle |
 | 17 December 1904 | Golden wedding of Gottlieb and Louise. **Baptism of Hilda Ottilie Liedle** the same day. |
 | About 11 August 1904 | Otto Bruntsch, Gottlieb's son-in-law and a pastor at Jewell, stands in for Reinhardt at a funeral.[^bruntsch] |
+| 31 December 1904 | After the evening service Reinhardt read out the year’s totals: **29 births, 8 deaths and 6 weddings**.[^report-1904] |
 | 3 May 1905 | Funeral of Louise. Reinhardt preached. |
 | 13 June 1905 | Burial of Anna Netzer, aged ten |
 | 18 March and 2 December 1906 | Marriages of Magdalena and Therese Klein to Eduard and Andreas Stickel. Johannes Klein's sketch names both couples. |
@@ -221,12 +222,14 @@ Dates are from Wahl's indexes, which cover the parish and don't state where a ce
 | 1 June 1920 | Marriage of Dr. R. Henry Isaak and Lorchen Schamber |
 | January 1921 | Burial of Gottlieb in Eureka |
 
+**How complete is the index?** For 1904 it can be compared with the pastor’s own count of 29 births, 8 deaths and 6 weddings. The baptisms he entered that year run from no. 995 to 1023, which is also 29, so he probably counted those entries. By date the index has **31 births and 30 baptisms** in 1904. Nine of the children he baptized had been born in 1903, ten born in 1904 were baptized later, and no. 1079, baptized in October 1904, was entered out of order. The deaths are nos. 203–210 and the marriages nos. 176–181, which agree. This is one year’s test. It gives some weight to a missing entry, but the index still has to be read against the films.[^report-1904][^births][^deaths][^marriages]
+
 ### The golden wedding
 
 *Die Eureka Post* of 21 December 1904 gives the fullest account. See the [translation](../../sources/dakota/gottlieb-isaak-golden-wedding-1904.md) and [Gottlieb's dossier](../people/gottlieb-isaak-1834.md).
 
 - **At church**, Saturday 17 December, 7:30 in the evening. Every seat was taken. Louise wore a golden wreath and Gottlieb a golden boutonniere, sent by their youngest son from Sheboygan. Reinhardt gave them a Bible from the congregation.
-- **At the city hall**, supper for about 200, with the Eureka band and the boys of the Neuherz Orchestra, then games and dancing. They received $125.
+- **At the city hall**, supper for about 200, with the Eureka band and the boys of the Neuherz Orchestra, then games and dancing. They received $125. Their teacher, probably Franz Neuherz, had left for Aberdeen on 5 December to start a music school there.[^neuherz]
 - **In Gottlieb's words**, it was “the first ever in Eureka,” “the entire town took part in it,” and it “had been arranged by the Evangelical Lutheran Zion Church.”[^memoir] He is the only one to say who organized it.
 - **For others**, Reinhardt collected $25 for the orphanage at Sioux Falls.
 - The English *Eureka Post* adds that Mrs. John Klein escorted her father and Mr. Klein his mother-in-law.[^post-en]
@@ -267,6 +270,7 @@ Dates are from Wahl's indexes, which cover the parish and don't state where a ce
 4. **The congregation's 1939 history**, used by the 1964 one.
 5. **Theodore F. Straub, *The Autobiography of Theodore Friedrich Straub*** (St. Paul, 1981). Try this first for the wartime closing, on p. 53, then for the organ fund and 1926. Next, the *Report of the South Dakota State Council of Defense, 1917–1919*, p. 71, and Darrell R. Sawyer, “Anti-German Sentiment in South Dakota during World War I,” *South Dakota Historical Collections* 38 (1976).
 6. **Eureka Pioneer Museum**, for photographs of the church with its wings and of the interior. None has been found.
+7. **A paper copy of *Die Eureka Post*, 4 October 1905, p. 4.** It has a picture captioned “Die deutsche Ev.-Lutherische Zions Kirche in Eureka”. On the microfilm it is almost black.[^mission-1905]
 
 **Blocked:** the Library of Congress item pages, Northern State University's collection, now [on JSTOR](https://www.jstor.org/site/northern-state-university/), and the Historical Marker Database refused automated access. The local German paper for 1904–05 was read only in part. See the [cemetery dossier](zion-lutheran-cemetery-eureka.md#search-notes-and-open-questions).
 
@@ -274,6 +278,8 @@ Dates are from Wahl's indexes, which cover the parish and don't state where a ce
 
 [^book]: A. W. Schumacher, [“Evangelical Lutheran Zion Church”](../../sources/dakota/eureka-1887-1937.md#evangelical-lutheran-zion-church), *Eureka 1887–1937*, pp. 193–96.
 
+[^mission-1905]: *Die Eureka Post*, 4 October 1905, [p. 4](https://www.loc.gov/resource/sn99062854/1905-10-04/ed-1/?sp=4), “Das am Sonntag im großen Stadthaus Saale abgehaltene Missionsfest”, out of focus.
+[^paint-1905]: *Die Eureka Post*, 14 June 1905, [p. 5](https://www.loc.gov/resource/sn99062854/1905-06-14/ed-1/?sp=5), “Die deutsche lutherische Kirche ist frisch angestrichen worden.”
 [^h1964]: [*History of Zion American Lutheran Church*](https://www.odessa3.org/collections/churches/link/zionhist.txt), Eureka, 1964, transcribed by Elaine Becker Morrison, Odessa Digital Library, 2003.
 
 [^h1987]: [Eureka's 1987 centennial book](https://www.odessa3.org/collections/towns/link/eureka87.txt), “Zion American Lutheran Church,” Odessa Digital Library transcription.
@@ -284,6 +290,11 @@ Dates are from Wahl's indexes, which cover the parish and don't state where a ce
 
 [^memoir]: Gottlieb Isaak, [autobiography](../../sources/dakota/gottlieb-isaak-1834-1921-autobiography.md), paragraph beginning “So with this we, mother and I.” The details are in parentheses in the translation, so they may be Gottlieb's or a later hand's.
 
+[^report-1904]: *Die Eureka Post*, [4 January 1905, p. 5](https://www.loc.gov/resource/sn99062854/1905-01-04/ed-1/?sp=5), column 2, “Pastor H. Reinhardt von der hiesigen luth. Zionsgemeide,” read on the scan: “29 Geburten, 8 Todesfälle und 6 Trauungen.” The Saturday was 31 December.
+
+[^neuherz]: *Die Eureka Post*, [7 December 1904, p. 5](https://www.loc.gov/resource/sn99062854/1904-12-07/ed-1/?sp=5), “Prof. Franz Neuherz begab sich am Montag nach Aberdeen.”
+
+[^family-1905]: *Die Eureka Post*, 20 December 1905, [image 8](https://www.loc.gov/resource/sn99062854/1905-12-20/ed-1/?sp=8), columns 4–5, “Die Familie Isaak”. [German](../../sources/dakota/newspapers/die-eureka-post-1905-12-20-isaak-family-de.md#die-familie-isaak) and [English](../../sources/dakota/newspapers/die-eureka-post-1905-12-20-isaak-family.md#the-isaak-family).
 [^bruntsch]: *Die Eureka Post*, [10 August 1904, p. 5](https://www.loc.gov/resource/sn99062854/1904-08-10/ed-1/?sp=5), obituary of Mr. Stückle, “Pastor Otto Bruntsch von Jewell.” Machine-read text only. It says the funeral is “tomorrow.”
 
 [^frauen]: *Die Eureka Post*, [27 April 1904, p. 5](https://www.loc.gov/resource/sn99062854/1904-04-27/ed-1/?sp=5), “Der Frauenverein der luth. Gemeinde.” Machine-read text only.
