@@ -2,206 +2,282 @@
 
 # Wide Open Spaces
 
-Parkston, Dakota Territory — April 1878 to June 1880
+Dakota Territory — April 1878
 
 ---
 
-Johann's wife had made *Bierocks*.
+Gottlieb had eaten three of Caroline's *Bierocks* before it occurred to him that the meat in them might have been meant to last the family a week.
 
-Gottlieb ate three of them before he said a word, because he had been eating train food and ship food and emigrant-hall food for six weeks and his body recognized this meal the way a man recognizes his own language after months of listening to someone else's. The Schulzes were at the next table over, because Caroline's house was not big enough to seat twenty-one people at one table and so she had set two and pushed them close together.
+“Have another,” she said.
 
-"The soil," Gottlieb said finally. "Tell me about the soil."
+He shook his head.
 
-"Black," Johann said. "Like Kulm. The real Kulm."
+“Then give that one to your wife. She's been trying to get your eye.”
 
-"Not like Sophiental."
+At the other table Louise was sitting between her mother and little Louise, Caroline's girl. He passed the bun over. Louise broke it in two and gave half to the child.
 
-"Nothing is like Sophiental. Sophiental was God's punishment for something we did in Poland, and I am not sure what we did but it must have been spectacular."
+“The quilt,” he said to the little girl. “Your aunt says you can keep it.”
 
-Gottlieb laughed. It was the first time he had laughed since Bremen and the sound surprised him. From the Schulz table, Johann the elder looked over and his face moved into something that was almost a smile.
+“I know. I asked her.”
 
-"How deep?"
+He had to turn sideways to get back to his place. Johann had cleared a patch on the tablecloth and was laying out matches, end to end, in a square. Wilhelm Schulz had come over with his coffee.
 
-"Deep enough. You can push a rod in to your elbow and not hit clay. It has never been farmed. It has never been *anything*. Just grass, since the beginning of the world."
+“Here's the road we came in on,” Johann said. “And here's my place.”
 
-"And the rent?"
+He put a bean inside the square.
 
-"There is no rent. There is no landlord. There is a hundred and sixty acres for any family that will live on it for five years and break it and not run away. The catch" — Johann pointed his fork at Gottlieb — "is that you have to live on it. Each family on its own quarter section. No village. No neighbors on the next wall."
+“How far to the land you were telling me about?”
 
-"How far?"
+“Give me some more matches.”
 
-"A half-mile, at the closest."
+By the time Johann had finished, the dishes were up at one end of the table and Wilhelm was holding the coffeepot on his knee. There was a bean nearly everywhere Gottlieb put his finger.
 
-Wilhelm Schulz looked up from the next table. He had been quiet through most of the meal in the way Wilhelm was always quiet. "A half-mile between us?"
+“What about this piece?”
 
-"At the closest."
+“A man from Iowa came up and took it last week.”
 
-Wilhelm thought about this for a moment. "Then we file next to each other. As close as the law allows. You and us, Gottlieb. The old people in their own cabin. We do not break this family up to satisfy the United States Congress."
+“And here?”
 
-"That was already my plan," Johann said. "I have spoken to the man at the land office in Yankton. He has promised to hold four quarter sections together along the section line west of mine. He thinks I am insane. He has never met a German before."
+“That's where he put his brother.”
 
-Old Johann Schulz set down his fork. He was eighty years old and he had not, in all that time, been the kind of man who made speeches at the table.
+Gottlieb looked at the bare cloth beyond the last row of matches. The children were getting ready for bed. From behind him came a thump and a howl and his daughter's voice quite distinctly telling somebody to do it again.
 
-"In Pabianice," he said, "my father's farm and his brother's farm were separated by a wagon road. You could shout from one porch to the other and be heard. A half-mile is not a wagon road. But it is closer than an ocean."
+“Do we have to go much farther?”
 
-Christiana put her hand on his sleeve. He covered her hand with his own and did not move it.
+“I don't know,” Johann said. “We'll take a spade along in the morning.”
 
-Caroline brought more *Bierocks*.
+“What's the ground like?”
 
----
+“Black.”
 
-They broke ground three weeks later.
+“Like Kulm?”
 
-It was the second week of May. Gottlieb stood at the edge of his quarter section with his sons behind him — Jacob, twenty; David, eighteen; Daniel, fifteen — and Wilhelm Schulz beside him with his own oldest sons, and behind all of them the borrowed plow and the team of oxen Johann had loaned them until they could buy their own.
+Johann took a little while over his answer.
 
-Nobody had said anything for a few minutes. They were looking at the grass.
-
-"It's never been broken," Wilhelm said finally.
-
-"No."
-
-"Not once."
-
-"Not in ten thousand years."
-
-Wilhelm took off his hat, then put it back on. "Then we should pray first."
-
-So they prayed, six men and three boys standing in a line at the edge of a quarter section in Dakota Territory in May of 1878, with their hats off and their heads bowed and the wind moving across the unbroken grass behind them. *Vater unser im Himmel.* The wind took the words and carried them west.
-
-Then Gottlieb took the handles of the plow.
-
-The first furrow was the hardest thing he had done with his body in twenty years. The prairie sod was not soil in the way Bessarabian soil was soil. It was a living mat of roots that had been knitting itself together since the last ice age, and the plow share went in two inches and stuck. He leaned. The oxen leaned. He and Wilhelm together put their weight on the handles and shouted at the team and the share moved an inch, then another, and then with a sound like cloth tearing the sod gave way and a long curl of black earth turned up behind them, glistening, alive, smelling of something Gottlieb had not smelled in nineteen years.
-
-He let go of the handles. He walked around to the open furrow. He knelt down.
-
-The dirt was black to a depth he could not see the bottom of. He picked up a handful and held it to his nose and smelled it, and the smell was the smell of Kulm — the real Kulm, the Kulm of his childhood — and he squeezed the dirt in his fist and did not say anything.
-
-David came around the front of the team and crouched beside him. He did not say anything either. He put his own hand into the open furrow and lifted his own handful and held it up the way his father had held it, and the two of them knelt there in the broken ground for a moment without looking at each other, and then David, who was eighteen and quiet and had never been the brother who said the thing out loud, said: "*Vater. Es ist gut.*"
-
-Father. It is good.
-
-Gottlieb nodded once, hard, because his throat had closed.
-
-From behind them, fifteen-year-old Daniel said, in a voice loud enough to carry: "If you two are going to kiss the dirt, can the rest of us go home? I would like to be home for supper."
-
-Wilhelm laughed first. Then Jacob. Then Gottlieb himself, still kneeling, his hand still in the furrow, laughing into the open ground until his eyes watered. David was the last to laugh — he gave Daniel a look first, the long-suffering older-brother look — and then he laughed too, and he stood up and brushed the dirt off his knees and went back to his place behind the team.
-
-They cut the second furrow.
+“Get me out a horse before daylight,” he said, “and you can tell me yourself.”
 
 ---
 
-That first summer's *Baschtam* was extraordinary.
+They passed over the best piece of ground they saw that week and nearly let it go.
 
-*The likes of which we never again had,* Gottlieb would write thirty-six years later, and the sentence trembles with remembered abundance. The kitchen garden Louisa had planted in May went into ground that had never been asked for anything, and when she asked, it gave back with a generosity that bordered on the absurd. Melons the size of a man's head. Cucumbers longer than a child's arm. Pumpkins so heavy that Solomon, who was twelve and determined to be useful, dropped one on his foot and limped for a week.
+They came up a long pull out of a draw and saw the grass stretching away on either hand, with a little water standing in the low places and no roof anywhere between them and the sky. Gottlieb drove in the spade. He could have turned a second spadeful out of the bottom of the hole and had black earth yet.
 
-Everyone hired out at the harvest. American wages came back in dollars and silver, paid in full on the day the work was done, and Gottlieb counted the money at the kitchen table by lamplight at the end of every week, carefully, suspiciously, the way he had once counted rubles. The first time he wrote down a week's total he had to recount it twice because he could not believe the number.
+Wilhelm came up from the other side of the rise with a stake in his hand.
 
-In September he walked into the post office in Parkston and mailed a money order for the equivalent of three hundred and thirty rubles to a man in Sophiental. It was the old debt — the money he had borrowed to pay the rent the Akkerman court had told him he owed. He had carried it across an ocean. He walked out into the September sunshine and stood on the boardwalk and felt something inside his chest unlock that he had not known was locked.
+“Somebody's been here.”
 
-That night he opened the family Bible — the one they had carried from Sophiental — and wrote in the margin of the front flyleaf in his careful schoolmaster's hand:
+“Where did you get that?”
 
-*Den 14. September 1878. Die russische Schuld bezahlt.*
+“Out of the ground.”
 
-*September 14, 1878. The Russian debt paid.*
+Johann turned the stake over and ran his thumb along the cuts in the wood. “That's a section corner. Put it back just where the surveyor had it.”
 
-He closed the Bible and went to bed.
+Wilhelm went off down the slope with the stake. They spent the rest of the day driving from one piece of ground to another. At the last place the horses sank to their fetlocks and they had to back out the way they'd come.
+
+In the evening, with a candle between them and a piece of paper ruled off in squares, Johann made Wilhelm show him just where he'd pulled up the stake.
+
+“That's a good way down,” he said.
+
+“It's where I found it.”
+
+Johann put his finger on the bottom corner of a square. “The north half of this one was still open when I asked in Yankton.” He looked at Gottlieb. “Were you half a mile north of that stake when you dug your hole?”
+
+In the morning David took a length of cord, measured around the wagon wheel and figured how many turns would make half a mile. He went back with them, tied a white rag to a spoke and had Johann bring the wagon up to the stake with the rag at the bottom.
+
+They drove north. David walked beside the wheel, dropping a pebble into his pocket for every hundred turns. When they drew abreast of the hole he emptied his pocket into Gottlieb's hand and called out the remaining turns.
+
+“Drive back,” Wilhelm said.
+
+“Why?”
+
+“I got one more than you did.”
+
+David looked at him. “You called out one before the wheel moved.”
+
+Wilhelm held out his hand for the reins. “We'll see.”
+
+They drove it both ways. By either count the hole was well inside the north half.
+
+It was days yet before Gottlieb dared tell Louise they had found their ground. Even then, with the boys out cutting sod for the walls, he kept expecting somebody to come up out of the draw and ask what in God's name they thought they were doing on his land.
+
+There was room for Wilhelm's family to the west of them. His old father and mother would live with Wilhelm and Susanne. From where Louise wanted the house, Gottlieb could see the white of his mother-in-law's apron when she came out to feed the hens.
 
 ---
 
-The first winter taught them what the bargain cost.
+In the second week of May Johann lent them his oxen and a breaking plow.
 
-It came down on them in the second week of November, all at once, in a single afternoon. The sky went grey at noon and the temperature dropped thirty degrees by sundown and by midnight the snow was coming horizontally, driven by a wind that none of them had a word for. Gottlieb stood at the door of the half-finished sod house and could not see the Schulz house, four hundred yards away.
+“Which way?” Jacob asked.
 
-He shut the door. He banked the stove with the buffalo chips the children had spent all autumn gathering off the prairie. He sat down beside Louisa on the edge of the bed.
+Gottlieb had been so long looking at the ground that he had neglected to pick out a thing at the far end to steer by. He sent Daniel ahead with his coat to hang on a stick.
 
-The roof was sod laid over a frame of poles, and where the chinking had not been his best work, the snow was coming through. Not a lot. Just a fine sift of it, drifting down through the gaps and settling on the blankets and on the children's hair while they slept. Louisa held Antonie under her own coat against her own skin. The baby was warm. Louisa was not.
+The boys took off their caps. Across the grass Daniel, seeing them, took his off too.
+
+*Vater unser im Himmel.*
+
+The wind pressed his shirt against his back. When Gottlieb lifted his head he saw that Daniel had planted the stick a good twenty paces too far to the left.
+
+He moved it himself.
+
+The share went in two inches and stuck. He leaned. The oxen leaned. He and Wilhelm together put their weight on the handles and shouted at the team and the share moved an inch, then another, and then with a sound like cloth tearing the sod gave way. A long curl of black earth turned up behind them, glistening in the sun.
+
+A little way along, one of the oxen stepped out of line. Jacob went up to straighten him. Gottlieb let go of the handles and walked back to the open furrow.
+
+He knelt and picked up a handful. Damp and cool, even at the top. He squeezed it hard. When he opened his hand the creases of his palm were there in the dirt.
+
+David crouched beside him. He put his own hand into the furrow and brought some up.
+
+“It's good, Vater.”
+
+“Yes.”
+
+They were still there when Daniel called from the far end of the field.
+
+“Am I to stand here all day?”
+
+“Leave the coat!” Jacob shouted.
+
+“It's my coat!”
+
+Gottlieb laughed. He crumbled the earth between his fingers and got up to take the handles again.
+
+---
+
+They had hardly got a roof on before the boys were gone.
+
+Jacob came home on Sundays when he could. David went wherever a man would pay him to handle a team. Regina found a place for herself as she had said she would, and one morning Gottlieb went off with his scythe over his shoulder to cut another man's hay while his own stood ready.
+
+He had forgotten how long a day could be when the man who owned it was working just behind you.
+
+On Saturday night he laid his wages on the kitchen table beside the money the children had brought in. There was a little heap of silver, a few bills soft from carrying and one coin he had to take over to the lamp.
+
+“What did they pay you for the mowing?” David asked.
+
+Gottlieb told him.
+
+“For how many days?”
+
+“Four.”
+
+David made him count it again. It came out the same.
+
+“Put the oxen down first,” Gottlieb said.
+
+David had got the pen out. He dipped it, shook off a drop and went on looking at the paper.
+
+“Well?”
+
+“What do we send home?”
+
+The flour dealer's address lay folded in with the others. Gottlieb got the papers out of the chest. They worked until the little ones were asleep, allowing for the interest and what it would cost to send the money and the days of work they could count on before the frost. There was enough to make a start. He found himself going back over the figures, looking for the Sunday David might have put in by mistake.
+
+Louise came up behind them and leaned over his shoulder.
+
+“You've left two things off.”
+
+He looked at the paper.
+
+“Regina's dress,” she said.
+
+Under the table David drew his feet back.
+
+“And a pair of boots.”
+
+That fall he sent the flour dealer the first of his money, with interest. There was a good deal still to send.
+
+In the meantime they had a *Baschtam*. Louise had put in cucumbers and pumpkins and a few hills of watermelon at the end of the first strip they broke. The vines ran out into the grass and disappeared. Every time one of the children went looking for the end of a vine he came back calling for somebody to come and help him carry what he'd found.
+
+One evening Gottlieb took the knife out to the patch himself. He sat down with a melon between his knees and cut the heart out of it, the sweet middle where there were almost no seeds.
+
+He held it out to Louise.
+
+“What's the matter with it?”
+
+“Nothing.”
+
+“Then why aren't you eating it?”
+
+“I'm waiting for you to take it.”
+
+She sat down beside him in the grass. By the time they went in they had eaten the whole thing between them.
+
+---
+
+The first snow blew in through the roof.
+
+It came down so fine that for a while in the lamplight Gottlieb took it for dust. Then he saw it settling in the part of Emilie's hair. He moved the bed out from the wall. There was a worse place over the foot of it.
+
+By midnight he had the children lying crosswise and Louise had Antonia inside her coat. He fed the stove with the dry chips the children had gathered out on the prairie and went to the door again.
+
+“Can you see a light at Wilhelm's?” Louise asked.
+
+He could scarcely see the end of his arm. He shut the door with his shoulder and dropped the bar.
 
 There was a sound outside.
 
-It was not the wind. The wind was a continuous low howl that you stopped hearing after the first hour. This was something else — a higher sound, intermittent, coming from somewhere out in the dark.
+The wind had been at the house so long he heard it only when it let up a little. This was higher, coming and going.
 
-"What is it?" Louisa whispered.
+“Is that somebody calling?”
 
-"I don't know."
+He put his ear against the door. A long cry, then two short ones. He lifted the bar.
 
-"Wolves?"
+“Gottlieb,” Louise said from the bed.
 
-"Maybe."
+He could picture the way over to Wilhelm's, down the little slope and up the other side, and how easy it would be to miss the house altogether.
 
-"Coyotes?"
+He pressed his shoulder against the door. The cry stopped. He eased off a little and the wind came whistling through a crack in the jamb, right by his ear.
 
-"Maybe."
+He stuffed a rag in the crack and put the bar back.
 
-"Or just the wind in something we have not learned to listen to yet?"
+Toward morning the wind dropped. He opened the door on a drift as high as the windowsill. The air was perfectly still and so cold it hurt his face.
 
-"Maybe."
+“Louise.”
 
-They sat in the dark and listened. The sound came and went. Gottlieb did not know what was making it and he did not know how far away it was and he did not know whether the chickens were going to live until morning and he did not know whether old Johann Schulz, eighty years old and frail, was alive at this moment in his bed four hundred yards away in the dark.
+She came up beside him in her stocking feet.
 
-Toward morning the wind dropped. The sound outside stopped. Gottlieb got up and went to the door and opened it.
-
-The snow had drifted up to the windowsill on the north side. The air was perfectly still and so cold it hurt his face. Far across the prairie, through the new clean light of a winter dawn, he could see a thin column of grey smoke rising from the Schulz house.
-
-They were alive. The smoke meant the stove was lit. The stove being lit meant someone had lit it.
-
-He shut the door and went to wake the children for breakfast.
+Across the white ground a thin column of gray smoke rose straight up from the Schulz house.
 
 ---
 
-Emanuel was born on the eighth of May, 1880, in the sod house Gottlieb and David had finished re-chinking the previous October.
+On the eighth of May, 1880, Gottlieb sat on the bench outside the house with his father-in-law. Inside, from time to time, he heard Caroline asking for something and the quick steps of one of the girls.
 
-It was a long labor. Louisa was forty-two and this was her tenth child and the first one to be born in America. Caroline came from Johann's house with her midwife's bag. Susanne came from the Schulz house with hot water and clean linen. Regina sat at her mother's head and held her hand. The younger girls were sent over to the Schulz house to be out of the way.
+He had gone over the roof himself the previous October. There wasn't a place left in it where so much as a straw could come through. From the bench he could see a little green growing along the edge.
 
-Gottlieb sat on the bench outside.
+“How long has it been?” the old man asked.
 
-Wilhelm came over from the Schulz farm at midmorning and sat with him for an hour without speaking, which was the kind of company a man needed at a time like this, and then went back to his own work. Old Johann Schulz came over in the afternoon, slowly, on a cane, and sat down on the bench beside his son-in-law and put a hand on his shoulder and left it there.
+“Since before daylight.”
 
-"I have done this nine times," Gottlieb said.
+“I mean since you got here.”
 
-"Christiana did it eleven times. It is no easier the tenth time than the first."
+“Two years last month.”
 
-In the late afternoon Caroline came to the door of the sod house and lifted both her hands and clapped them together once, softly, in the gesture that meant *come*. Gottlieb stood up.
+His father-in-law nodded. He put the end of his stick against a dandelion coming up between his boots and turned it slowly until the yellow head came off.
 
-Louisa was sitting up against the pillows with the baby in her arms — a small red wrinkled thing wrapped in linen, with a fuzz of dark hair and a face that was already starting to look like a face. She looked up at her husband and her eyes were very bright.
+Inside, Louise cried out. The stick stopped turning.
 
-"A boy."
+A little later they heard the baby.
 
-"I see."
+Caroline came to the door and beckoned him in. Louise lay with her head high on the pillows. A little dark fuzz showed above the fold of linen in the crook of her arm.
 
-"He is American, Gottlieb. He is the first one."
+“A boy,” she said.
 
-Gottlieb sat down on the edge of the bed. He put one finger gently against the baby's small fist and the fist closed around it with the unthinking grip of a newborn, and Gottlieb felt the small fingers tighten on his and he understood, with a clarity that had nothing to do with words, that the journey was over.
+Gottlieb sat down on the edge of the bed. His wife tipped the bundle toward him so he could see.
 
-"What shall we call him?"
+“Born in America,” she said, and laughed a little. “I wonder what he'll make of us.”
 
-Louisa thought about it. "Emanuel."
+They called him Emanuel.
 
-"Emanuel."
+In June, when the family came to Sunday dinner, the tables stood out in the yard under a piece of canvas. Across from Gottlieb sat his brother August, who'd seen them off at Akkerman and followed them on the *Mosel* in November of '78.
 
-"*Gott mit uns*," she said. *God with us.* "Because He was."
+August's wife handed him little Nathaniel. He had scarcely got the child settled on his knee before somebody handed him another one.
 
----
+“Which is yours?” Gottlieb asked.
 
-A month later, the families gathered at Gottlieb's house for the noon meal on a Sunday in early June. It was Gottlieb's turn, and the new baby was old enough now to be passed from hand to hand without his mother panicking about it. Two long tables were set up outside under a stretched canvas because no house in the settlement was big enough to hold them all.
+August looked from one to the other. “I knew a minute ago.”
 
-They came in from the section road in twos and threes — Johann and Caroline and their five from the east; August and his Louisa and their four from the north (August had arrived in November and built his house through the winter, and his youngest, Nathaniel, was now seven months old and the size of a small turnip); the other Johann, the cousin from Kulm, who had stepped off the train in Yankton three weeks earlier with his wife and a single trunk and had filed his claim before he had unpacked it; Wilhelm and Susanne and the eight Schulz children walking the four hundred yards from the next quarter section; old Johann Schulz on his cane with Christiana on his arm, carrying their grandchildren's youngest between them.
+The old man stood to say grace. Halfway down the table Regina leaned forward to see past the boys. She had made the dress herself. There was a row of little tucks across the front, so close together Gottlieb wondered how she'd got the needle between them.
 
-Twenty-nine people. Eleven of them under the age of twelve. Five sod houses on a half-mile of section road, all of them within shouting distance, none of them more than a brisk walk from the next.
+When the prayer was over, August shifted Nathaniel to his other knee and held out Emanuel.
 
-Old Johann Schulz said the grace. He said it slowly, in the German of Pabianice, which was almost but not quite the German of Kulm, and the differences in his pronunciation reminded Gottlieb that this old man had been born in another century in another country and had carried his trunk down from the loft and had crossed an ocean at seventy-eight years of age in order to be sitting at this table on this Sunday saying grace over his daughter's husband's new son.
+“I'd like to eat,” he said.
 
-After the *Amen*, Louisa held Emanuel up so that everyone could see him.
-
-"He looks like a potato," Solomon said.
-
-"He looks like Father," Magdalena said firmly.
-
-"Father looks like a potato."
-
-"*Solomon.*"
-
-"What? It is a compliment. Potatoes are very useful."
-
-Louisa told both of them, in the voice, to be quiet and eat their bread. They were quiet. They ate their bread. The wind moved across the prairie. The grass leaned. The canvas above the tables snapped softly.
-
-Gottlieb sat at the head of the table with his wife on his right and his father-in-law on his left, and he looked down the long row of his family and his wife's family and his brother's family, and he ate his bread.
+Gottlieb took his son. He ate his dinner with his left hand.

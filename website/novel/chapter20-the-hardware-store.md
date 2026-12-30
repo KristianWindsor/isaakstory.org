@@ -2,93 +2,95 @@
 
 # The Hardware Store
 
-Mercer County, North Dakota, and Eureka, South Dakota — 1892 to 1899
+Mercer County, North Dakota — February 1892
 
 ---
 
-David came to his father in February of 1892, in the dead of a Mercer County winter, with a proposition.
+David came to his father in February of 1892 with two years of accounts and a proposition.
 
-He and Hanna had come up from Eureka with the children. He drove the last mile to Gottlieb's in a wagon that should have been a sled, because the snow was old and packed and the runners would have caught on the bare patches. They had left Josephine and Albert and the baby, Edward, with one of the Schulz girls for the afternoon, because what David had to say to his father was not going to be said in front of children.
+He and Hanna had driven the last mile in a wagon that should have been a sled. There were bare patches on the road where the runners would have caught, David said. Gottlieb had heard the wheels coming over the hard snow long before he could see the wagon.
 
-They sat at Gottlieb's kitchen table. Louisa poured coffee and then sat down at the end of the table without saying anything, which was Louisa's way of indicating that she intended to listen to every word and that she would speak when she had decided what she wanted to say.
+They sat at the kitchen table. Louise poured the coffee. David spread out the papers.
 
-"Mewing and I want you to come into the hardware business with us," David said.
+He'd been in Eureka since the fall of '89. Edward, the baby Josephine had counted on for Christmas, was two now. In the time his parents had been in the house he'd found the coal bucket, spilled half of it and gone off to find his brother Albert.
 
-Gottlieb wrapped both hands around his coffee cup.
+“Mewing and I want you to come into the hardware business with us.”
 
-"Hardware."
+“In Eureka?”
 
-"Nails, plowshares, axe heads, stove parts. Everything a settler needs that is not food. We have the inventory and two years of accounts. We are going to put up a new building this spring, two stories. We need capital and we need men we can trust. Mewing thinks four of us together — you, me, Solomon, and him — could make a real business of it."
+“Yes. We're putting up a new building this spring. Two stories.”
 
-"In Eureka."
+Gottlieb found a place for his cup between the sheets. He knew Charles Mewing a little. He had once stood in the man's store for half an hour while Mewing tried one stove lid after another against a circle a woman had cut out of a newspaper.
 
-"In Eureka. There is a railroad. There are German families pouring in from every direction — Bessarabians, Hannoveraners, Württembergers, all of them needing tools. There is a church already. There is a school. It is a town, Father. A real town, the kind of town you have been trying to live next to for fourteen years and have never quite managed."
+“Who's going to have the upstairs?”
 
-Gottlieb did not say anything for a moment. He looked into his coffee.
+“We will, if the business keeps growing.”
 
-"David."
+“And if it doesn't?”
 
-"Yes."
+“Then we'll have a good deal of room.”
 
-"I have been a farmer since I was eight years old. I know how to break ground and I know how to plant wheat and I know how to bargain for swine and I know how to read a contract for rented land. I do not know how to sell a box of nails to a man I have never met. I am fifty-seven years old and my hands are stiff in the mornings and my back hurts at night and I am tired in a way I do not remember being tired before. I have misgivings, David. I have very serious misgivings about whether your mother and I have the proper determination for this."
+Hanna handed Gottlieb a folded sheet. “Here's what it will cost.”
 
-"I know."
+He took his time over it. Then he went through the accounts. The amount of twine the two of them had sold in one summer was a thing he could understand. He knew how fast a binder went through a ball of twine. What he couldn't find was where the money had come in.
 
-"You know."
+“Turn it over,” David said.
 
-"I have been thinking about it for two years. I knew you would say exactly that. I am asking you anyway, because Mewing and I cannot do it alone, and because Solomon will come if you come, and because the four of us together can do something that none of us can do separately."
+On the other side was a list of names with a sum against each.
 
-Gottlieb looked over at Solomon, who had come in from outside during the conversation and was standing by the stove with his hat in his hands. Solomon was twenty-six. He had spent the last three years on his own quarter section near the Knife and he had broken sixty acres and he had been quietly miserable for most of it.
+“Some of these are a year old.”
 
-"Solomon."
+“Yes.”
 
-"Yes, Father."
+“Do you know them all?”
 
-"Do you want to leave Mercer County?"
+“I know where they farm.”
 
-Solomon looked his father in the eye and said the thing he had been waiting to say.
+It had been a long time since Gottlieb had gone up the hill at Sophiental with a bag of other people's money. He could have told David to the kopeck how much of it had come off Karoline Schulz's kitchen table.
 
-"At the first opportunity that comes along, I am going to leave. Klein is going to leave too. We have talked about it. The land is good but the country is empty in a way that even Bessarabians cannot live with, and the winters are killing us. If you go to Eureka, I will follow you. If you do not go, I will go anyway. I am sorry, Father, but that is the truth."
+“How many of them could you collect from tomorrow?”
 
-Gottlieb was quiet for a long moment.
+“If I had to?” David asked.
 
-"Even my own children are ready to move on."
+“If you had to.”
 
-"Yes."
+Hanna drew the paper toward her and went down it with the end of a pencil. Twice David stopped her. Once she put a mark beside a name he'd passed over.
 
-"And what does your wife say, David?"
+Gottlieb counted the marks.
 
-David looked at Hanna. Hanna had not said a word during the entire conversation, which was unusual enough that even Gottlieb had noticed.
+“I'll have to speak to your mother.”
 
-"My wife," David said, "told me in 1886 that the next house we lived in would be a house in a town. She waited four years."
+“I'm here,” Louise said.
 
-Hanna allowed herself a small dry smile.
+---
 
-"It is a town, *Vater*," she said. "It has streets and a school and a doctor. I can walk to the doctor in less than ten minutes. I can send Albert to a school where he will learn to read English. I can buy flour at a store instead of grinding it from grain that we have threshed by hand. I am not asking you to do this for me. But I am telling you that David and I are going back, and the question on the table is whether you and Mother are coming with us."
+That evening he put the matter to Solomon and to his son-in-law Johann Klein. He had expected some difficulty with Solomon. The boy had a farm of his own now and a wife and a little girl, and all winter he'd been talking about the barn he was going to build.
 
-Gottlieb looked at Louisa.
+Klein heard him out.
 
-Louisa was sitting at the end of the table with her hands folded in her lap and her face perfectly composed. She had been watching the conversation the way she watched everything — closely, without expression, with the patience of a woman who had been making decisions her entire life by listening first. Now she stood up. She walked to the cupboard against the far wall and she opened it, and she began taking down the plates — slowly, one at a time — and stacking them on the counter.
+“Do you think we want to remain here?” he asked.
 
-David and Hanna and Gottlieb watched her.
+Gottlieb looked at Solomon.
 
-She did not turn around.
+“At the first opportunity that comes along, we're going to leave,” Solomon said.
 
-"Louisa."
+“What about the barn?”
 
-"Yes, Gottlieb."
+“I've got to keep the horses somewhere till then.”
 
-"What are you doing?"
+When they had gone, Gottlieb sat a while turning David's figures over in his head. He was fifty-seven. His hands were stiff in the mornings and his back hurt at night. He wondered whether he had the determination for it, and whether Louise did.
 
-"I am taking down the plates. We are going to need to pack them, and the packing will be easier if I start with the dishes I do not use every day."
+There was a clatter at the cupboard. She had the top shelf cleared and the plates stacked on the table. She was feeling around on the next shelf, reaching up on her toes.
 
-That was all she said. She kept taking down the plates. Gottlieb looked back at his son and his daughter-in-law, and then at his fourth son standing by the stove, and then at his coffee cup, and then he sighed once — the long slow sigh of a man who has just been outvoted by his own family in his own kitchen — and he said:
+“Louise, what are you doing?”
 
-"All right. Tell Mewing we are coming."
+“Get me the big platter, will you?”
 
-David let out a breath he had not realized he was holding. Hanna reached across the table and squeezed Gottlieb's hand once and let it go. Solomon, by the stove, almost smiled.
+He got it down for her. Under the pile of plates she had spread an old apron. She brought the corners up over the top and tied them together.
 
-Behind them, Louisa kept stacking the plates.
+“We won't want these again till we're in Eureka,” she said.
+
+In the spring Gottlieb wrote to David to say they were coming. That fall Adam Sailer and Magdalena came too, and in time Solomon and Klein followed them.
 
 ---
 
@@ -100,260 +102,206 @@ Behind them, Louisa kept stacking the plates.
 
 Albert was seven years old when he counted his first wrong change.
 
-It was a morning in the spring of 1894, two years after Gottlieb and Louisa had moved to Eureka. The hardware store stood on the main street between the grain elevator and the land office, and the bell above the door rang from seven in the morning until six at night, all day, every day, except Sundays and the high holidays. The store smelled like metal and oil and fresh sawdust from the lumber stacked against the back wall, and the shelves were stacked with nails and hinges and rope and chain and plowshares and axe heads and saw blades and stove parts and the hundred other small iron necessities that held a prairie life together.
+He'd had the run of the store on the corner of Main and Second ever since the carpenters took the scaffolding down. He knew which drawer held the little brass screws, which of the stove doors would fall off if you opened it and where his father kept the key to the cash drawer. Since his birthday in June he had been allowed to use it if one of his parents was at the counter.
 
-Albert had grown up behind the counter the way other boys grew up behind a plow. He swept floors. He stacked shelves. He restocked the small wooden bins of nails when they got low — six-penny in this bin, eight-penny in this bin, ten-penny in this bin — and he had learned the difference between a horseshoe nail and a roofing nail before he had learned to read English. His father had let him handle the cash drawer for the first time on his seventh birthday, with the solemn understanding that handling the drawer was a privilege, not a right, and that if he made a mistake he was to tell his mother immediately.
+The man who came in that morning was Herr Mueller. Albert liked waiting on him. He always asked for the nails first, which gave Albert time to get the scale to balance while the man went down the aisle to look at the rope.
 
-The customer was a man named Mueller. He was a Bessarabian German from a farm eight miles south of town, and he came in every six weeks for the same things — a pound of nails, a length of rope, a bar of yellow soap. He spoke the same colony German Albert spoke at home, and he was patient with children, and Albert liked him.
+Through the front window he could see Mueller's white dog stretched out in the shade under the wagon.
 
-That morning Mueller bought his usual order. Albert added it up on the brown paper that David kept by the register for that purpose. The total came to forty-three cents. Mueller put a fifty-cent piece on the counter, and Albert opened the drawer and counted out the change.
+A pound of nails, a length of rope and a bar of yellow soap. Albert added them up on the brown paper his father kept by the drawer. Forty-three cents.
 
-He gave Mueller a nickel.
+Mueller put down a fifty-cent piece.
 
-A nickel was five cents. The change should have been seven cents. Albert was off by two cents and he did not know it, because he had counted the total as forty-five cents instead of forty-three, because he had read his own number wrong on the brown paper.
+Albert gave him a nickel.
 
-Mueller looked at the nickel in his palm. He glanced at the brown paper on the counter — Albert's small careful handwriting, the column of figures, the total at the bottom. He looked at Albert. Albert was watching him with the bright concentration of a seven-year-old who had just done a hard thing for the first time and was waiting to be told he had done it right.
+Mueller looked at the nickel in his palm. He glanced at the brown paper, then at Albert. Albert waited.
 
-Mueller closed his hand around the nickel.
+“Danke schön, Albert.”
 
-"*Danke schön, Albert.*"
+“Bitte schön, Herr Mueller.”
 
-"*Bitte schön, Herr Mueller.*"
+The bell rang as Mueller went out. Albert's father, who had been cutting a length of chain at the other end of the counter, came over and held out his hand for the key.
 
-Mueller picked up his nails and his rope and his soap and walked out of the store, and the bell above the door rang once on his way out, and Albert turned to look at his father with the small triumphant look of a boy who had just executed his first solo transaction, and David — who had been at the other end of the counter watching the whole thing without appearing to watch it — gave his son a small nod and went back to what he was doing.
+“Show me how you did it.”
 
-David did not say anything to Albert about the missing two cents.
+Albert showed him.
 
-He thought about it for a long time afterward — whether to correct it, whether to make Albert recount the slip, whether to ride out to Mueller's farm that weekend and quietly pay him back. But Mueller had seen the mistake. Mueller had seen it and had closed his hand around the nickel and had said *thank you* in the formal old-country way and had walked out, and David understood that Mueller had decided, in the half-second between looking at the nickel and closing his hand on it, that two cents was a small price to pay for the dignity of a seven-year-old boy who was learning his father's trade. Mueller had given Albert the two cents the way a man gives any small kindness to another man's child. To say anything about it now would be to undo it.
+“And what's this?”
 
-So David said nothing.
+“Forty-five.”
 
-Years later, when Albert was grown — when he was twenty and clerking for his father at the same counter, then thirty and about to ship out to France in a uniform — he would sometimes remember the morning of the wrong nickel. He never knew, until much later, that he had gotten the change wrong. By then Mueller had been dead for ten years and David had never mentioned it once, and the only reason Albert ever found out was that he was going through his father's old account books in the attic of the store and saw, in David's careful hand on a slip from June of 1894, the figures *43¢ paid 50¢ change due 7¢* with a small notation beside it: *boy gave 5. Mueller said nothing. Let it stand.*
+“Is it?”
 
-He understood then. He sat in the attic with the ledger in his lap for a long time, and he understood.
+The bottom of the three had run into a crease in the paper. When he smoothed it out the two halves came together quite plainly.
 
-But that was thirty years away. On the morning of the wrong nickel, Albert was seven years old, and the bell above the door was ringing for the next customer, and his father was reaching for a length of chain on the back shelf, and his mother was at the small desk by the window writing in the ledger, and the spring sun was coming through the front window and falling across the wooden floor in a long bright rectangle that smelled, faintly, of sawdust and oil.
+He looked toward the door. Through the glass he could see the back of Mueller's wagon already turning the corner.
 
-Albert closed the cash drawer and went to sweep up the nails he had spilled on the floor that morning before the store opened.
+“He saw it,” Albert said.
 
----
+“Did he?”
 
-Wilhelmina was thirty-three years old in the autumn of 1898, and she still lived with her parents in the larger house Gottlieb had bought when the family first moved to Eureka.
+“He looked right at it.”
 
-She was the quiet daughter. She had been the quiet daughter since the day she was born in Bessarabia, thirty years before — the second-to-youngest of Louisa's surviving girls, the one who looked most like her mother, the one who had carried the wooden doll across the Atlantic and had not let go of it until she was twelve. She had never married. There had been opportunities — a Schulz cousin had hovered around the door for a year when she was twenty, and a young Hannoveraner farmer had paid serious court when she was twenty-five — but Wilhelmina had said no to both of them in the dry quiet voice she had inherited from Louisa, and her mother had not pressed her, and her father had not pressed her, and after a while the village had stopped expecting her to marry and had begun to think of her as the daughter who would stay.
+His father turned the key in the lock and left it there.
 
-She did stay. She was indispensable. Louisa was sixty now, and her hands hurt in the cold, and her back was beginning to give her trouble, and Wilhelmina did the things a daughter does for an aging mother without anyone having to ask. She kneaded the bread in the mornings. She mended the clothes. She walked to the butcher and to the post office. She read aloud from the German newspaper in the evenings while Louisa sat in the chair by the stove with her hands folded, because Louisa had begun to find reading hard in the lamplight and she would not admit it.
+“What'll you do?”
 
-On a Wednesday afternoon in October of 1898, Wilhelmina was in the kitchen with her mother, kneading bread.
+It was eight miles out to Mueller's farm. His mother had once let him go as far as the elevator by himself.
 
-Louisa was in the chair by the stove. The afternoon light was already going gold in the way October light goes, slanting through the kitchen window across the table where Wilhelmina was working. The dough was on the third folding. The kitchen smelled like flour and yeast and the small wood fire in the stove.
+“Can I put it by for him?”
 
-Louisa was watching her daughter's hands.
+“Where he'll get it.”
 
-"Mina."
+Albert took out two pennies. He got a piece of paper, wrote *Herr Mueller* across it and folded the pennies into it. He set the packet at the back of the drawer.
 
-"Yes, *Mutter*."
+At dinner he thought of something. He'd seen three Muellers in the store the Saturday before.
 
-"You should have married the Hannoveraner."
-
-Wilhelmina did not stop kneading. She had heard this from her mother perhaps four times in the last eight years, always at unexpected moments, always in the same dry resigned voice.
-
-"Mother, the Hannoveraner is now married to a Schmidt girl from Tarutino, and they have three children."
-
-"I know. I am only saying you should have."
-
-"And I am only saying that I did not, and that he is happily married, and that I am here making your bread."
-
-Louisa was quiet for a moment.
-
-"You do not have to stay, Mina. You know that."
-
-"I know."
-
-"Your father and I are not so old that we cannot manage without you. If you wanted to go to Bismarck, or to the Sailers in Krem, or to start your own house here in Eureka — if there were a man you wanted, even now, even at thirty-three —"
-
-"Mother."
-
-"Yes."
-
-Wilhelmina folded the dough one more time and pressed it down with the heels of her hands and looked up at her mother. Her face was very calm.
-
-"I am where I want to be. I have always been where I want to be. I did not marry the Hannoveraner because I did not love him, and I did not marry the Schulz cousin because I could not bear the way he chewed, and I have not married anyone since because I have never met a man whose company I preferred to yours and Father's. That is the whole of it. I am not waiting for something. I am not regretting anything. I am here because here is where I want to be, and you are going to have to make peace with that, because I am not changing my mind."
-
-Louisa looked at her daughter for a long moment.
-
-"You are like your father."
-
-"I am like you."
-
-"You are both."
-
-"Yes, *Mutter*. I am both."
-
-Wilhelmina turned the dough into the bread pan and covered it with a clean cloth and set it on the back of the stove to rise. She wiped her hands on her apron. Then she walked over to the chair by the stove and bent down and kissed the top of her mother's head — a quick small kiss, the kind a daughter gives a mother she sees every day — and she went out into the yard to bring in the wash before the light failed.
-
-It was the last conversation Louisa would remember her having with her daughter for any specific reason. There would be others — many others, over the next ten weeks — but this was the one she would remember, because of the line about the Schulz cousin and the way he chewed, which had made Louisa laugh out loud after Wilhelmina had gone outside, the kind of small private laugh you laugh at a child who has just shown you, without meaning to, exactly who they are.
+He went back down the street, got the key from his father and added, in smaller letters, *The one with the white dog.*
 
 ---
 
-The hardware store began to fail in the autumn of 1898.
+By the third year Gottlieb knew most of the men who owed the store money. He knew which ones would come straight up to the desk on market day, which would send a boy in for what they wanted and which would stand in the doorway till they saw him go out to dinner.
 
-It had been failing for longer than that, really — David and Hanna had seen it coming for two years, in the way the ledger at Hanna's small desk by the window had begun to fill with names of men who were never going to pay. Each time a customer purchased something, it would be said: *Of course, you will have to write this up on a charge.* And David, who had grown up watching his father be told the same thing in Sophiental, who knew what it was to need a thing and not have the money for it, would say yes, of course, write it up, pay me when you can.
+One of the best of them was a man who had yet to pay him a dollar.
 
-The settlers were poor. They were German-Russians and Norwegians and Americans, all of them homesteading on the same empty prairie, all of them one bad harvest from ruin. They paid when they could. When they could not, they did not pay. And after three or four years, the news would arrive that this or that customer had moved away — to Montana, to Saskatchewan, to wherever the next promise of rain was — and the notes in Hanna's ledger became wallpaper.
+Every few weeks he came in from the country with eggs or a sack of potatoes or once a dressed goose, and went over the account with Gottlieb. They had got it down to the price of a hayfork when his wife sent him in for a length of stovepipe and an elbow.
 
-By December of 1898, the wallpaper was thick.
+“Of course, you'll have to write this up on a charge.”
 
-Gottlieb came home from the store on a Tuesday evening in the second week of December and sat down at the kitchen table without taking off his coat. Louisa was at the stove. Wilhelmina was at the table mending one of his shirts. Hanna had walked over from her own house to bring a pot of soup, because Hanna had been bringing soup to her in-laws on Tuesdays for six years now, and she was sitting at the other end of the table waiting for him to say what was clearly going to be said.
+Gottlieb put it down. The man took the pipe under his arm and stood waiting.
 
-"It is over."
+“What else?”
 
-Louisa did not turn around from the stove. Wilhelmina did not look up from the shirt. Hanna folded her hands on the table and waited.
+“I brought you a load of straw.”
 
-"Mewing wants out. Sailer is leaving for Mannhaven — he has the chance to start his own store there, and I told him to take it because he has earned it. Solomon and Raab are going to start their own implement business; they have been planning it for six months. The four of us cannot keep the partnership together because the partnership has nothing left to keep together. The notes are uncollectable. The cash is gone. We are dissolving the company."
+“Where?”
 
-Hanna looked at him very steadily.
+“Along the side. Where you told me to put it.”
 
-"What are the actual numbers, *Vater*?"
+Gottlieb went out to look. There was straw halfway up the side door. On the platform beside it a farmer had piled his sacks of wheat because there wasn't room to unload at the elevators. He was sitting on the top sack eating an apple.
 
-Gottlieb told her. The numbers were bad. They were worse than David had told her last week, which meant that David had been protecting her, which meant that David had known and had not wanted her to know until Gottlieb himself said it.
+“What do I owe you for the use of the walk?” he called.
 
-Hanna listened to all of it without changing her expression. Then she said:
+“Can you use some straw?”
 
-"What is your share when it dissolves?"
+By evening the straw was gone and Gottlieb had the money for the pipe and the elbow in the drawer.
 
-"My share is nothing. Sailer and Solomon will each get back a few notes receivable and a small portion of their original investment. I am the senior partner and I am the one who put in the most capital and I am the one who is going to walk away with the loss. That is how it falls. I am not arguing about it."
-
-"You should argue about it."
-
-"I am not going to."
-
-"*Vater* —"
-
-"Hanna." He looked at her. His face was very tired. "I have spent my life arguing with men about contracts and signatures and what is owed to whom. I argued in a stone courtroom in Akkerman in 1874 and the judge told me I was arguing so I would know how to behave myself, and I have never forgotten it, and I am not going to spend my last years in another courtroom in another country fighting for a few hundred dollars I do not need. David and Hanna will keep the store. David will run it alone, with you, and you will make it work because you are the one who can. The store is yours now. I am going home and I am going to sit on the porch and think about what kind of small house I am going to buy."
-
-Hanna was quiet for a long moment.
-
-"All right, *Vater*."
-
-"All right."
-
-Louisa, at the stove, finally turned around. She was holding a wooden spoon in one hand and a pot lid in the other and her face was perfectly calm.
-
-"Gottlieb."
-
-"Yes, Louisa."
-
-"Have you eaten today?"
-
-"No."
-
-"Then sit there and stop talking and let me feed you. We will talk about the small house tomorrow."
-
-Gottlieb sat there. He stopped talking. Louisa fed him. Wilhelmina kept mending the shirt without looking up, but the corner of her mouth had moved into something that was almost a smile, because she had been watching her mother manage her father this way for thirty-three years and it was the most reliable thing in her world.
-
-That night, after Hanna had walked home in the dark and Wilhelmina had gone up to her room and the house was quiet, Gottlieb sat on the edge of the bed in his undershirt and looked at his hands in the lamplight. They were stiff and rough and the knuckles were beginning to swell in the way old men's knuckles swelled. He flexed them. They hurt.
-
-Louisa, already in bed, watched him.
-
-"You will be all right, Gottlieb."
-
-"I know."
-
-"We have been worse off."
-
-"I know that too."
-
-"We will buy the small house and rent the larger one. The rent will be enough. We will have a quiet year."
-
-"Yes."
-
-"And then another quiet year after that."
-
-He turned and looked at her.
-
-"Louisa."
-
-"Yes."
-
-"Thank you for taking down the plates in 1892."
-
-She smiled in the lamplight — the small dry smile she had been giving him for forty-four years.
-
-"You are welcome, Gottlieb. Go to sleep."
-
-He went to sleep.
+If they'd all brought straw, he thought afterward, they might have made a go of it.
 
 ---
 
-Wilhelmina took ill in the first week of January, 1899.
+In the fall of 1898, on an afternoon when there had been hardly anybody in since dinner, David brought out the old notes. They went through them at Hanna's desk by the window.
 
-It came on quickly. She had felt poorly on a Wednesday and had stayed in bed on a Thursday, and by Friday she was running a high fever and her chest had begun to fill, and Louisa sent for the doctor on Saturday morning, and the doctor came and looked at her and gave her something for the fever and told Louisa to keep her warm and to wait. Sometimes they came through it, the doctor said. Sometimes they did not. There was no way to know.
+“Gone,” David said.
 
-It was pneumonia. The doctor did not call it that, because in 1899 in a small town in South Dakota it did not always have a name, but that is what it was. Wilhelmina lay in her bed in the upstairs room of the larger house — the house Gottlieb had not yet sold, the house they had already begun to talk about renting out — and her fever climbed for three days, and on the morning of the fourth day it broke and she was clear-headed for an hour, and Louisa sat beside her and held her hand, and Wilhelmina said:
+“Where to?”
 
-"Mother."
+“His brother thinks Montana.”
 
-"Yes, Mina."
+Gottlieb laid the note on the sill.
 
-"Tell Father not to be sad about the store. It does not matter."
+“Here's one I saw in town last week.”
 
-"I will tell him."
+“That's his son. The old man's gone too.”
 
-"And tell Magdalena I am sorry I was not at her last baby's baptism."
+They had a pile on the sill and another on the desk. When the bell rang David got up to wait on a woman with a broken hinge. Gottlieb stayed where he was, trying to remember which pile he'd put the last note on.
 
-"I will tell her."
+Adam Sailer was leaving the business. He had a chance to go into trade at Mannhaven, back in Mercer County. Solomon was going into flour and feed. Mewing was away so much of the time now that the children in the store hardly knew him.
 
-"And tell —"
+There wasn't a living in it for all of them. Gottlieb had known that for some time. What he hadn't known until this afternoon was how little there would be to divide.
 
-She did not finish the sentence. The clarity passed. The fever climbed again.
+When David came back he had two hinges in his hand.
 
-She died at dawn on the ninth of January, 1899. Louisa was in the chair beside the bed. Gottlieb was in the doorway. David had come from his own house an hour earlier, having walked the four blocks through the snow because the wagon would not have been any faster, and he was standing at the foot of the bed when his sister stopped breathing.
+“She only wanted one,” he said. “She'll have to have the pair. They don't make that size any more.”
 
-Nobody said anything for a long time.
-
-Louisa did not move from the chair. She was still holding Wilhelmina's hand. Her face was perfectly still and her eyes were dry and she did not look up when Gottlieb crossed the room and put his hand on her shoulder.
-
-After a while she said: "Bring me her hairbrush."
-
-Gottlieb went to the small dressing table by the window and brought back the hairbrush. Louisa took it without looking at him, and she began, very gently, to brush her daughter's hair — smoothing it back from her forehead the way she had smoothed it back when Mina was small and ill with one of the smaller fevers that children get, the kind of fevers they recover from. She brushed it for a long time. David and Gottlieb stood in the room and did not interrupt her.
-
-When she was done, she put the hairbrush down on the bedside table and folded her hands in her lap and looked at her daughter's face.
-
-"She was the quiet one," Louisa said. To no one in particular. "I should have told her more often that I noticed."
-
-Gottlieb sat down on the edge of the bed beside her and put his arm around her shoulders, and Louisa, who had not cried in the room, leaned her head against her husband's chest and stayed there.
-
-David went downstairs.
+He sat down. Together they went through the pile on the sill again.
 
 ---
 
-Later that morning, after the doctor had come back to fill out the certificate, after the women from the church had begun to arrive with food, after Hanna had walked over from her own house with Albert and Josephine and Edward in tow and had taken charge of the kitchen the way Hanna took charge of any room she walked into in a crisis, Gottlieb went into the small parlor where the family Bible — the old one, the one from Sophiental, the one with the Russian-debt entry on the flyleaf and the mother's-death entry below it — was sitting on the side table where it had sat for six years.
+Louise was at the stove when Gottlieb got home. Their daughter Wilhelmine had come over to help her with the baking. There was a little boy asleep on the bench with his head on his mother's folded coat. Gottlieb took off his own coat and laid it over him.
 
-He took it down. He carried it to the small writing desk by the window. He sat down. He opened it to the front flyleaf.
+“Has the doctor been for you yet, Mina?”
 
-The two entries were there in his careful schoolmaster's hand:
+“My husband's been and gone. He'll come back when the bread's done.”
 
-*Den 14. September 1878. Die russische Schuld bezahlt.*
+She was pressing the dough away from her with the heels of her hands, folding it back and pressing it out again. Louise had taught all the girls to do it and every one of them did it differently.
 
-*Den 12. Juni 1882. Meine Mutter ist gestorben in Kulm. Anna Elisabeth Luise Strümpske Isaak. Sie war 83 Jahre alt.*
+“Well?” Louise said.
 
-He dipped the pen.
+“David will keep the store.”
 
-He held it over the page. His hand was steady — steadier than it had been in years, in fact, in the strange way that grief sometimes settles a man's hands when nothing else can. The point of the pen hovered an inch above the paper. He waited for the words to come.
+She waited.
 
-The words did not come.
+“Adam and Solomon will get something back. A little money and a few of the notes.”
 
-He sat there for a very long time. The morning light moved across the desk. Downstairs, Hanna's voice was giving instructions about the soup. Upstairs, Louisa was still sitting in the chair beside her daughter's body. The pen hovered over the page.
+“And you?”
 
-He could not write it.
+He shook his head.
 
-He had written *the Russian debt is paid*. He had written *my mother died in Kulm*. Those had been hard things to write, both of them, but the words had come because the words had been the right size for the things, and a man with a pen could put those words on a page if he had the will to do it.
+Mina lifted the dough out of the bowl. She held it against her apron while Louise greased the bowl for her. Then she turned it back in and covered it with a cloth.
 
-There were no words the right size for this.
+“Nothing at all?” Louise asked.
 
-He set the pen down on the desk. He looked at the blank space below the second entry — the empty white paper where the third entry should have been — and he understood that there was not going to be a third entry. Not today. Not next week. Not ever. Some things could be written down and some things could not, and the difference was not a matter of will or of love or of memory but of whether the language was equal to the thing, and the language was not equal to this, and he was not going to pretend that it was.
+“There's the house.”
 
-He closed the Bible.
+“We live in the house.”
 
-He carried it back to the side table and set it down where it had been. Then he went upstairs to his wife.
+“I know.”
+
+The boy stirred. Mina went over to the bench and sat at his feet. She worked a little flour out of the creases of her wedding ring.
+
+“There's a smaller place for sale up the street,” she said.
+
+“I've seen it,” Gottlieb said.
+
+“So have I,” said Louise.
+
+He looked at her. “When?”
+
+“Yesterday. Mina took me through.”
+
+“And where were you going to get the money?”
+
+“Where were you going to get it?”
+
+For the first time that afternoon he felt like laughing.
+
+They sat up late that night, long after the doctor had taken his family home. They worked out what they could ask for the big house by the month, what they'd have to borrow on the little one and how much of the rent would go for interest.
+
+When Gottlieb had done the sum twice he put the pencil down.
+
+“The rent isn't high,” he said.
+
+Louise looked at him over the lamp. “You'd better ask a little more, then.”
+
+---
+
+On the morning of the ninth of January, 1899, Gottlieb went upstairs to the room where his daughter lay dead.
+
+David stood at the foot of the bed. Louise was still in the chair beside it, holding Mina's hand. Downstairs one of the children was asking for his mother. A door closed and Gottlieb could hear only the low sound of voices.
+
+He went around to his wife.
+
+“Bring me her hairbrush,” she said.
+
+He found it on the little dressing table by the window. There was a long brown hair caught in the bristles. He started to pull it free, then left it and brought her the brush.
+
+Louise laid her daughter's hand down on the coverlet. She began at the ends, working the tangles out a little at a time, holding the hair above the brush to keep it from pulling at the scalp.
+
+“Will you lift her a little?”
+
+He put his hand under Mina's head. He held it while Louise brushed the long hair out from under her neck and divided it in three.
+
+When she came to the end of the braid David reached down and picked up the ribbon that had fallen on the floor.
+
+---
+
+At home Gottlieb opened the old Bible to the flyleaf.
+
+He had put down the day they finished paying the Russian debt. Below it stood his mother's name and the date Gottfried had sent him from Kulm.
+
+He dipped the pen. A little too much ink came up on the nib. He touched it to the lip of the bottle and brought it back over the page.
+
+From the kitchen he heard Louise pull out a chair.
+
+He set the pen down. He left the book open on the desk and went in to sit with her.

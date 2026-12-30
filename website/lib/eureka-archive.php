@@ -20,7 +20,7 @@ function eurekaPlate(string $name): ?string {
         'p143-jacob-keim.jpg', 'p170-creamery.jpg', 'p182-pioneer-school.jpg',
         'p193-first-lutheran.jpg', 'p195-pioneer-zion.jpg', 'p197-lutheran-ladies-aid.jpg',
         'p199-reformed-church.jpg', 'p200-baptist-church.jpg', 'p203-congregational-church.jpg',
-        'p204-catholic-church.jpg', 'p245-eureka-lake.jpg',
+        'p204-catholic-church.jpg', 'p245-eureka-lake.jpg', 'p265-baseball-and-band.jpg',
     ], true)) {
         $dir .= 'eureka-1887-1937/';
     } else {

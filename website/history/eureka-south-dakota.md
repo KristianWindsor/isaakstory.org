@@ -78,6 +78,8 @@ By 1906 there were seven churches, among them [Zion Lutheran Church](zion-luther
 
 When the trains stopped running for more than a week in the winter of 1917, Edward Isaak and John Gardner kept the town in touch by [wireless](eureka-wireless-station.md).[^wireless]
 
+From 1903 Eureka had its own [brass band](eureka-city-band.md). In 1906 the band began playing from a new bandstand on Main Street.[^band]
+
 ![Twenty-five musicians in white shirts, most of them in straw hats, with a bass drum lettered “Eureka Concert Band”](../img/photos/1922-eureka-band.jpg)
 
 *The Eureka Concert Band in 1922. [Albert Isaak](albert-isaak-1887.md) kneels at the left end of the front row, and four of his cousins are in the picture too. Back row: Ted Keim, Otto Isaak, George Kelle, F. Schenzenbach, Reinhardt Harr, John P. Kiesz and Walther Isaak. Middle row: Otellia Kiesz, Esther Homeyer, Lillian Kiesz, E.L. Fischer, Henry Isaak, Rose Liefeld, Maude Gerdes, Ella Schamber and Alice Homeyer. Front row: Albert Isaak, Lukas Balliet, Herbert Liedle, Jake Kiesz, Emil Schenkenberger, Ervin Siegele, Paul Liefeld, Edwin Isaak and the leader, Goat Stuart. Eureka Pioneer Museum, [no. 771](https://web.archive.org/web/20260419180639/https://digitalcollections.northern.edu/digital/collection/Eureka/id/771/).*
@@ -159,3 +161,4 @@ The streets have been renamed since. These links open the places in a 3D model o
 [^avenue]: Sanborn map of 1921, corrected to June 1939, [sheet 2](https://tile.loc.gov/image-services/iiif/service:gmd:gmd418m:g4184m:g4184em:g082301939:08230_1939-0002/full/pct:50/0/default.jpg), “Isaak Av. W. (1st Av.).” · [Research notes](../../research/dossiers/places/eureka-south-dakota.md#street-names-then-and-now)
 
 [^wireless]: Reynold M. Wik, [“Radio in the 1920s,”](https://www.sdhspress.com/journal/south-dakota-history-11-2/radio-in-the-1920s-a-social-force-in-south-dakota/vol-11-no-2-radio-in-the-1920s.pdf#page=2) *South Dakota History* 11, no. 2 (1981), pp. 94–95, notes 4 and 6 and photograph caption quoting the *Northwest Blade*, February 8, 1917.
+[^band]: *Eureka Post*, [November 27, 1903, p. 1](https://www.loc.gov/resource/sn99062853/1903-11-27/ed-1/?sp=1), and [June 8, 1906, p. 1](https://www.loc.gov/resource/sn99062853/1906-06-08/ed-1/?sp=1). · [Transcription](../../research/sources/dakota/newspapers/eureka-post-band-notices-1903-1907.md)

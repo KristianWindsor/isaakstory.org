@@ -17,6 +17,7 @@ related_ids:
   - "eureka-banks-1887-1937"
   - "zion-lutheran-church-eureka"
   - "zion-lutheran-cemetery-eureka"
+  - "eureka-city-band"
   - "charles-mewing-1861"
   - "mewing-isaak-hardware"
 ---
@@ -283,7 +284,7 @@ The three dark shapes on the plan are **approximate rectangles**, measured again
 | [501 Pfeffer](https://tile.loc.gov/image-services/iiif/service:gmd:gmd418m:g4184m:g4184em:g082301898:08230_1898-0002/1600,3670,2340,1570/880,/90/default.jpg) | 28 × 35 ft | One storey, shingles, near the west boundary at Third. Trace subdivisions from the sheet. |
 | [408 Pfeffer](https://tile.loc.gov/image-services/iiif/service:gmd:gmd418m:g4184m:g4184em:g082301898:08230_1898-0002/2840,4770,1550,970/570,/90/default.jpg) | 21–22 × 25 ft | 1½ storeys, shingles, about 3 ft from the west line and 8 ft from the front. Small projection on east. |
 
-**A walk in December 1904.** On 17 December Gottlieb and Louise celebrated fifty years of marriage. Zion Lutheran filled for the service and about 200 guests attended supper at the *Stadthalle*. The German paper mentions the band and a boys’ orchestra. On the February plan the German Lutheran church is at Main and Fourth. City Hall on the east side of Market stands beside the Opera Hall at Main. These are useful endpoints for a street view. The account does not trace the guests’ route or say which rooms they occupied.[^wedding][^sb-1904-2][^sb-1904-3]
+**A walk in December 1904.** On 17 December Gottlieb and Louise celebrated fifty years of marriage. Zion Lutheran filled for the service and about 200 guests attended supper at the *Stadthalle*. The German paper mentions the [town band](../topics/eureka-city-band.md) and a boys’ orchestra. The band dossier has both bandstands, beside City Hall in 1893 and on Main Street from 1906. On the February plan the German Lutheran church is at Main and Fourth. City Hall on the east side of Market stands beside the Opera Hall at Main. These are useful endpoints for a street view. The account does not trace the guests’ route or say which rooms they occupied.[^wedding][^sb-1904-2][^sb-1904-3]
 
 **Water and light.** In 1893 Sanborn reported no water facilities. In 1898 the town had a windmill, well, mains and eight double hydrants. The 1898 and 1904 notes give a tank 26 feet across and 20 high on a 70-foot tower. The label beside the tower near Fourth reverses the dimensions, and the circle measures about 20 feet. A cylinder 20 feet across and 26 high holds about 61,000 US gallons, against 79,000 for the reverse (π × radius² × height × 7.48). The 1913 note’s 67,000 gallons on a 72-foot tower favors the narrower reading only if it was the same tank. That year the streets were level, unpaved and without public lights. In 1921 the plan shows a circular reservoir by the fire department at Fourth and Main.[^sb-1893][^sb-1898-1][^sb-1898-2][^sb-1913-1][^sb-1921-3]
 

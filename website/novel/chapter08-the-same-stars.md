@@ -46,9 +46,9 @@ She steered the boy indoors, then returned with water and a blanket. She spread 
 
 “And frighten the hens?”
 
-She sat beside him. Gottfried lay beyond the heap with his cap over his face.
+She sat beside him. Beyond the heap Gottfried pulled his cap over his face.
 
-“Wake me when it comes.”
+“Wake me when it comes,” Gottfried said from under the cap.
 
 “We'll try,” his father said.
 
@@ -278,7 +278,7 @@ His voice failed. Gottfried said the next words, and Gottlieb followed as well a
 
 His mother and Aunt Maria washed Karl and put him into a clean shirt. Gottlieb helped lift him. His head rolled against Gottlieb's arm, heavy and loose, and he held it more carefully when they lowered him again.
 
-For that night he lay straight on the bed, the sheet pulled to his chest. His beard was combed. Without the strain of breathing, his face looked strangely narrow and still. The hollows at his temples showed beneath the smoothed hair. His lips had lost their color.
+For that night he lay straight on the bed, the sheet pulled to his chest. His beard was combed. Without the strain of breathing, his face looked strangely narrow and still.
 
 Gottlieb touched his hand. It was cool already. A dark line remained beneath the thumbnail where the washing had not reached.
 
@@ -290,7 +290,7 @@ During the hymn, the lid was lifted into place. Gottlieb watched the strip of hi
 
 At the cemetery they passed the children's rows. Elisabeth looked toward Justine and Louisa's crosses but kept hold of Gottlieb's arm.
 
-Farther along were his uncle Michael's grave and Aunt Dorothea's. His grandfather Michel's cross had weathered gray. He knew his grandparents only from stories, from his father's way of saying *my mother* or *my father* and expecting the boys to understand.
+Farther along were Uncle Michael's grave and Aunt Dorothea's. His grandfather Michel's cross had weathered gray. He knew his grandparents only from stories, from his father's way of saying *my mother* or *my father* and expecting the boys to understand.
 
 Uncle Johann stood beside him at the open grave, his cap in both hands.
 

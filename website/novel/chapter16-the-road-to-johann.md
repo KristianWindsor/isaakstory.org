@@ -36,7 +36,7 @@ The man showed him where he could send a telegram.
 
 ---
 
-They had come off the *Mosel* at Hoboken and crossed the river in a little steamboat with so many people jammed in around them that when Gottlieb took his hands out of his pockets he couldn't get them back in again. Their baggage came across separately. By the time he found the two trunks among the hundreds on the wharf at Castle Garden, Louise had the younger children washed and Regina had made the acquaintance of a man who could get them all to Dakota by Wednesday.
+Earlier that afternoon they had come off the *Mosel* at Hoboken and crossed the river in a little steamboat with so many people jammed in around them that when Gottlieb took his hands out of his pockets he couldn't get them back in again. Their baggage came across separately. By the time he found the two trunks among the hundreds on the wharf at Castle Garden, Louise had the younger children washed and Regina had made the acquaintance of a man who could get them all to Dakota by Wednesday.
 
 “Does he work here?” Gottlieb asked.
 
@@ -56,7 +56,7 @@ Gottlieb looked at the clock. It was Saturday afternoon, the thirteenth of April
 
 “I'll be back,” he told Louise.
 
-He took Johann's letter over to the telegraph desk.
+Now, at the telegraph desk, he unfolded the letter Johann had sent him in Sophiental.
 
 The clerk spoke German. He read the address, asked him where the nearest telegraph office was to his brother's place, and when Gottlieb couldn't tell him, took down a book and began to turn the pages.
 
@@ -186,7 +186,7 @@ In the end Friedrich came over and settled for the extra sausages. He had bought
 
 They rode over in a great jolting omnibus, looking down into the shops along the street. It was raining a little. The lamps in the windows threw long bars of light out across the wet pavement and every wheel that went through the gutter threw a sheet of dirty water up onto the walk. Gottlieb caught himself drawing his feet back each time it happened.
 
-When they got out, a woman came running after them with a red feather bed rolled up under her arm. She'd been on the ship. Her husband came behind carrying the box he'd nailed shut in New York. He had a piece of paper in his mouth.
+When they got out, a woman came running after them with a red feather bed rolled up under her arm. She'd been on the ship. Her husband followed with the box Gottlieb had heard him nailing shut the morning they came into New York. He had a piece of paper in his mouth.
 
 “Where's the little girl?” the woman asked.
 
@@ -310,7 +310,7 @@ It took a little while to make him understand. He wanted them to lay a board dow
 
 His father-in-law was already at the end of the car looking under the seats.
 
-He went down to see what could be done. The rain ran down inside his collar as soon as he put his head out. Over to his right, up under the bluff, men with shovels were at work in a mass of yellow earth and broken brush that covered both rails. Between the foot of the slide and the water standing in the low ground there was a narrow strip of grass where the passengers were going through in single file. It was black with feet already.
+Gottlieb went down to see what could be done. The rain ran down inside his collar as soon as he put his head out. Over to his right, up under the bluff, men with shovels were at work in a mass of yellow earth and broken brush that covered both rails. Between the foot of the slide and the water standing in the low ground there was a narrow strip of grass where the passengers were going through in single file. It was black with feet already.
 
 Wilhelm had got his mother down. She stood with both hands on his arm, looking at the walk ahead. Martin Leischner came up alongside them with his youngest boy under his coat.
 
@@ -480,7 +480,7 @@ He'd come up alongside them with Solomon. His trousers were still yellow to the 
 
 ---
 
-He knew the turn off the road from the little drawing on Johann's letter. There was the creek with the elbow in it, and the way up the hill. As they came over the rise he saw a girl running down to meet them, her apron flying out behind her.
+Gottlieb knew the turn off the road from the little drawing on Johann's letter. There was the creek with the elbow in it, and the way up the hill. As they came over the rise he saw a girl running down to meet them, her apron flying out behind her.
 
 “Lydia!” Regina shouted.
 

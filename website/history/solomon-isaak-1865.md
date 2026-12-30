@@ -55,7 +55,7 @@ Solomon and Maria had fourteen children. For a time the family had an orchestra 
 
 ![Three rows of musicians with brass and woodwind instruments and a drum marked Eureka Concert Band](../img/photos/1922-eureka-band.jpg)
 
-*The Eureka City Band in 1922. In the back row Solomon’s son Otto is second from the left and Walter is at the far right. Edwin is second from the right in front. [Eureka Pioneer Museum, no. 771](https://digitalcollections.northern.edu/digital/collection/Eureka/id/771/rec/1).[^band]*
+*The [Eureka City Band](eureka-city-band.md) in 1922. In the back row Solomon’s son Otto is second from the left and Walter is at the far right. Edwin is second from the right in front. [Eureka Pioneer Museum, no. 771](https://digitalcollections.northern.edu/digital/collection/Eureka/id/771/rec/1).[^band]*
 
 ## Later years
 

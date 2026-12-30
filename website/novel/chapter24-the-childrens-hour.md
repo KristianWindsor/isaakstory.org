@@ -2,300 +2,304 @@
 
 # The Children's Hour
 
-Eureka, South Dakota — 1919 to 1928
+New York Harbor — January 1919
 
 ---
 
 The Statue of Liberty was growing.
 
-Albert stood at the rail of the USS *Pueblo* with his pack at his feet and his hat in his hand. Seven months ago he had watched her shrink. Now she was coming up out of the January harbor at the speed of a ship coming home, and the buildings of lower Manhattan were rising up behind her — the same tall buildings his father had seen at seventeen from the deck of the *Mosel* in 1878.
+Albert stood at the rail of the *Pueblo* with his pack at his feet and his hat in his hand. Seven months ago he'd watched her shrink to a point in the haze. Now he could see the folds in her dress.
 
-The buildings were taller now. They were taller every year.
+The men behind him were trying to raise a cheer loud enough to be heard on shore. He tried it once and had to lean over the rail till the coughing stopped.
 
-Around him the men on the deck were shouting and crying and holding their hats over their hearts. Albert was not shouting. His lungs were not good enough to shout. He watched the buildings come up and thought about his father at seventeen standing in this harbor without the statue in front of it, and about the winter evening in 1897 when David had said *it was very tall, the city. I did not know a country could have buildings like that.*
+By the time he straightened up they were well past her. There was the city his father had seen at seventeen, rising up beyond the water.
 
-He had crossed the Atlantic twice now, and his father was dead.
+*It was very tall, the city.*
+
+He'd had the photograph from Ed just before he sailed from Brest. His father's face was a little blurred. The minute he saw it he knew exactly how the laugh had sounded.
 
 ---
 
-The Eureka spur train came in at three o'clock on a cold blue afternoon at the end of February. Albert stepped down onto the platform with his pack on his shoulder.
+He got back to Eureka on a cold blue afternoon toward the end of February.
 
-The main street had not changed. The Schmidt brothers' bakery still had the sign in the window, painted wood now: PLEASE SPEAK ENGLISH IN THIS STORE. He walked the four blocks with his coat buttoned to the throat. His lungs made the small wet cough every thirty steps.
+At the corner of Main and Second he stopped. There were new words on the store sign.
 
-Hanna was at the top of the wooden stairs.
+*David Isaak's Sons.*
 
-She had been waiting there since morning. When she saw him at the corner she did not call out and she did not move. She watched him climb. He was slower than he had been when he left. She put both her hands on his face and looked at him for a long time.
+He stood reading them till a woman coming out with a parcel asked him to hold the door. He held it. A great smell of warm oil and leather came out at him and for a moment he was so homesick he had to turn away.
 
-"You came home."
+He went on to his mother's.
 
-"I came home, *Mutter*."
+Hanna saw him from the kitchen window. She had the door open by the time he got to it. She put both hands on his face and looked at him.
+
+“You've come home.”
+
+“I have, Mutter.”
 
 She pulled him inside.
 
-The kitchen smelled of coffee and of bread and of the small close smell of a room that had been kept warm for two days. The stove was the same stove. The table was the same table. At the head of the table was David's chair, still pulled in at the same angle, empty.
+His father's chair was drawn up to the head of the table. There was a little pile of clean dish towels on the seat. Hanna took them off, looked around for somewhere to put them and gave them to Albert to hold while she poured the coffee.
 
-Albert stopped in the doorway.
+He put them on the chair again and sat down in his old place.
 
-"I did not move it," Hanna said.
+“Did you get the picture?” she asked.
 
-"No."
+He took it out of the little Bible and slid it over to her.
 
-"I sit at my end in the morning and I look at it. That is how I have my coffee."
+“Edward said you wanted this one. I told him it was spoiled.”
 
-She poured him a cup. He sat down in his old place. He did not look at the chair at the head of the table because he was going to have to learn to look at it gradually, and this was not the afternoon for it. The coffee was bitter and hot and the same coffee his mother had made his whole life.
+“Do you remember what he was laughing at?”
 
-After a while Hanna said: "He said your name at the end. Twice. He said to tell you he was not afraid."
+She held it up close to the window.
 
-Albert held the cup with both hands.
+“Josie would know. I expect it was something one of you boys did.”
 
-"Anything else."
+There was a stamping of boots at the door. Ed came in with his apron on and his sleeves rolled up. He stopped in the doorway.
 
-"He said he loved you. He said it in German. It was the last thing he said."
+“Albert.”
 
-Albert looked down into the coffee. Outside the window the prairie wind was blowing the way it had always blown. The small ticking of the wood stove cooling at the end of its morning fire was the only sound in the kitchen.
+“Edward.”
 
-The door at the bottom of the stairs opened. Boots on the wooden steps. Ed came up into the kitchen with his apron on and his sleeves rolled up and stopped in the doorway.
+Ed crossed the kitchen in three steps and pulled him up out of the chair. He had hold of him hard enough to hurt. Albert let him.
 
-"Albert."
+“Who'd you leave in the store?” he asked at last.
 
-"Edward."
+“Nobody.”
 
-Ed crossed the kitchen in three steps and pulled him up out of the chair, and the hug was the hug of a brother who had stayed and a brother who had gone, and it lasted a long time. When Ed let go his eyes moved to Albert's chest and then back to his face.
+“You shut up?”
 
-"Your lungs."
+“I put a sign in the window.”
 
-"Not good."
+“What does it say?”
 
-"They'll get better."
+“Back in ten minutes.”
 
-"Maybe."
-
-Ed sat down at his old place. Hanna poured him a cup. The three of them drank the coffee while the afternoon lengthened toward evening, and the fourth chair at the head of the table stayed where it was.
+Hanna poured him a cup. The ten minutes went by. Then she put the pot back on to heat and they had another.
 
 ---
 
-The Rexall smelled of peppermint and of alcohol and of the small dry smell of paper from the prescription pad on the counter. Hank was behind the register.
+There was still snow enough for a sleigh ride when his cousin Hank got the old crowd together.
 
-"Albert."
+“I'd be glad to go,” Albert said. “I haven't a partner.”
 
-"Hank."
+“Call on the new girl at the bank.”
 
-"You came in."
+“I don't know the new girl at the bank.”
 
-"I came in."
+“She's in much the same fix. She doesn't know anybody. Eva Roesch. Second window.”
 
-Hank stepped out from behind the counter and looked at his cousin with the small careful look he had been giving him since February. Then he smiled, because Hank could not help smiling, and he clapped Albert on the shoulder and steered him toward the two wooden chairs by the window where the men of Eureka sat to drink the free coffee Hank had been giving away since 1915.
+Albert finished his coffee. “Has she been asked?”
 
-"Sleigh ride Saturday night. The old crowd. Walter and Edwin and Otto, and some of the girls, and the new girl from the bank. You should come."
+“Not by me.”
 
-"I do not have a partner."
+“Who are you going with?”
 
-Hank looked at him.
+Hank grinned. “I asked early.”
 
-"Go ask the new girl."
+It was quarter to four by the clock over the prescription counter when Albert left. By the clock in the bank he had eight minutes.
 
-"I do not know the new girl."
+There was a farmer at the first window counting bills into a pile. Nobody at the second. Albert took off his hat.
 
-"Her name is Eva Roesch. She works at the second window. She has been out with us twice already and she does not talk much and she does not flinch. Go ask her."
+“Miss Roesch?”
 
-"Hank."
+She looked up. She was small, with dark hair pinned up at the back and a bit of blue pencil tucked behind one ear.
 
-"Albert. Go ask her. Today. Now. The bank closes at four."
+“Yes?”
 
-Albert looked at the clock above the prescription counter. It was quarter to four. He looked at Hank. Hank was Hank — the round friendly face, the cornet-player's eyes, the small certainty of a man who had been pushing his cousins toward things their whole lives. Albert put his coffee cup down on the window sill.
+“I'm Albert Isaak.”
 
-"All right."
+“I know.”
 
-"Good boy. Wear your hat."
+This took him a little aback. He had meant to tell her where he worked and how she might know his cousin. The farmer at the next window began his count over again.
 
----
+“Hank Isaak sent me,” he said.
 
-The bank smelled of ink and of cold marble and of the faint cigar smoke from the manager's office in the back. Two windows open. An old farmer at the first, counting bills into a pile. Albert took his hat off and got into line at the second.
+She reached for the pencil. “How much did he want?”
 
-He had not been in the bank since 1917. He had not asked a woman anything in two and a half years. His heart was doing a thing it had not done since the Argonne.
+“Well, he's getting up a sleigh ride for Saturday night.”
 
-She was small. She came up to his collarbone. Dark hair pinned up in a small neat knot under the lamplight of the teller cage, grey-blue eyes, a white blouse with a dark collar, hands folded on the marble counter in the still practiced way of a woman who had been counting money all afternoon.
+She waited.
 
-"Good afternoon, sir."
+“And I'd like to know if you'd go with me.”
 
-"Miss Roesch."
+The farmer had got to forty. Albert could hear him wet his thumb.
 
-She looked up at him. Her face did not change.
+“I'd be glad to,” she said.
 
-"Mr. Isaak."
+“Would you?”
 
-"You know me."
+“Yes. Where do we start from?”
 
-"I have been hearing about you for a year. Mr. Isaak, what can I do for you at the bank."
+He didn't know. He could have told her what time the bank closed and what the farmer had in his hand to the dollar.
 
-"Hank sent me. Hank Isaak. He said there is a sleigh ride on Saturday night and that the old crowd is going and that you are going, and he said —" Albert stopped. He had not rehearsed the rest of it. "He said I should ask if you would go with me."
+“May I come back and tell you?”
 
-The farmer at the first window was still counting bills. The bank clock on the wall behind her said three-fifty-two. Eva looked at Albert across the marble counter for the length of one long breath.
+“Certainly, Mr. Isaak.”
 
-"Yes, Mr. Isaak."
+He got as far as the door.
 
-"Yes?"
+“Mr. Isaak.”
 
-"I will go with you. Pick me up at the boarding house on Cedar Street at six. It is the white one with the blue shutters." She slid a deposit slip across the counter toward him without looking down at it, and her mouth did the smallest thing at one corner — not a smile, but the ghost of one. "Was there anything else for the bank today, Mr. Isaak."
+He turned around.
 
-"No, Miss Roesch."
-
-"Saturday at six."
-
-"Saturday at six."
-
-He put his hat back on and walked out into the cold afternoon with his hands in his coat pockets and the first not-bad feeling he had had in fifteen months sitting somewhere just behind his sternum.
+“You could walk me home in a few minutes and tell me then.”
 
 ---
 
-The sleighs left the church at six-thirty. There were three of them, with bells on the harness and lanterns swinging from the front rails and buffalo robes piled high in the beds. The moon was nearly full and the snow was the dry powder snow that creaks under the runners.
+The sleighs left the church at half past six. There were three of them, with bells on the harness and lanterns swinging from the front rails and buffalo robes piled high in the beds. The moon was nearly full and the snow was the dry powder snow that creaks under the runners.
 
-Hank put them in the second sleigh. Right-hand side. Buffalo robe over their laps.
+Hank put them in the second sleigh. Eva had a knitted cap with a little white ball on top that trembled every time a runner hit a rough place. For the first mile Albert was careful to keep his shoulder clear of hers. Then a girl at the far end complained she was sitting on the tailgate and everybody moved up.
 
-For the first mile neither of them said anything. The bells of the harness and the creak of the runners and the long slow breathing of the horses were the only sounds. Eva's shoulder was warm against his through three layers of wool. Her knitted hat had a small white pompom that trembled in the wind, and her face in the lantern light was turned to the road ahead.
+The cold air started him coughing. He got his handkerchief out and turned away. When he could draw breath again Eva was holding his end of the robe up to keep the wind off him.
 
-Albert coughed. The small wet cough. He could not stop it.
+“Thank you.”
 
-Eva did not turn her head.
+“Would you sooner sit up front?”
 
-"Mr. Isaak."
+“No. I'm all right here.”
 
-"Yes."
+She settled the robe over their knees.
 
-"Hank told me about the violin."
+“Hank says you play the violin.”
 
-Albert looked at her in the lantern light.
+“Hank talks too much.”
 
-"Hank talks too much."
+“He does,” she said. “I'd like to hear you sometime.”
 
-"Hank loves you. I would like to hear it sometime."
+He'd had the violin out twice since he came home. Once to see what the crossing had done to it and once when Josie wanted him to play something with her. He'd managed a page and a half before the bow began to shake.
 
-The wind came across the prairie from the south and the moon made the snow blue. The second sleigh went up the road behind the first at a slow trot, and Eva was quiet for a long time under the robe, and Albert was quiet beside her, and the only sound was the bells.
+“My sister plays the piano,” he said.
+
+“I know. I heard her Sunday.”
+
+“She'd be glad to have you come over.”
+
+“Would you?”
+
+The team in front had slowed to a walk. One of the horses shook its head and set the bells going all up the line.
+
+“Yes,” he said. “I would.”
 
 On the way back she fell asleep on his shoulder.
 
-He held very still. The moon had moved halfway across the sky and the horses had slowed and the other girls in the other sleighs had started singing a hymn he half-remembered from church, and Eva's dark hair was soft against his jaw under the edge of the knitted hat, and Albert looked up at the stars and understood that this was the woman.
+He held very still. The moon had moved well across the sky and the girls in the sleigh behind them had begun to sing. A few strands of Eva's hair had worked loose under the edge of the cap and lay against his jaw.
 
-When they reached the church she lifted her head and rubbed her eyes and looked at him.
+When they reached the church she lifted her head and rubbed her eyes.
 
-"Mr. Isaak."
+“Oh, Mr. Isaak. How long?”
 
-"Yes."
+“Since the turn.”
 
-"I had a nice time."
+“Which turn?”
 
-He walked her to the white boarding house with the blue shutters on Cedar Street. At the door he held out his hand to say goodnight. She shook it the way she had shaken hands at the bank. Then she went inside.
+He told her. She put both hands over her face.
 
-He asked her to marry him on the first of August.
+He walked her home. At the door, before she could put out her hand, he asked if she'd come on Sunday after supper.
 
-She said yes before he had finished the question.
-
----
-
-They were married on the eleventh of November, 1919. The first anniversary of the armistice. Albert chose the date and did not explain why.
-
-Eva wore a dark blue wool dress with a high lace collar and small pearl buttons her grandmother had sewn on in the boarding house over two months. Her veil had been her grandmother's. The church was full.
-
-Albert wore his Sunday suit. The small Bible from St. Louis was in the inside pocket of his coat.
-
-Hanna sat in the front pew on the groom's side in the same dark blue dress she had worn to David's funeral. Beside her on her right hand was an empty space about the width of a man's shoulders. Hanna had insisted. For the whole of the ceremony her right hand rested on the polished wood of the bench in that empty space.
-
-In the middle of the vows Albert glanced across. Her hand was on the wood. She was looking at him. The look between them was the look of two people who had been carrying David between them for two years. Then Albert turned back to Eva and said *I will*, and the ceremony continued.
-
-Hank played the cornet for the recessional. *Nun danket alle Gott.* Now thank we all our God. He had been telling Albert he was going to play the cornet at his wedding since the morning of the fifth of June, 1917, and two and a half years later, in the choir loft of the Lutheran church in Hosmer, he kept it. His eyes were wet by the end of the hymn.
+“Tell Josie I'll bring the music,” she said.
 
 ---
 
-They started out at Hanna's house. Eva took Josie's old room and made it theirs. By January they were living in the apartment on the second floor above the store.
+Albert and Eva were married at Hosmer on the eleventh of November, 1919.
 
-Albert had built it for Eva. Three rooms — a kitchen, a small sitting room, a bedroom — with electric light from the town line and a new linoleum floor in the kitchen in a pattern of blue and white squares and a small porcelain stove by the window.
+A year to the day since the guns stopped. In the morning he'd stood a little while at the window listening to a boy trying to get a balky horse to back up. By the time he heard the wagon roll away he'd been at the window long enough for Ed to come looking for him.
 
-The day they moved in, Eva unpacked her clothes into the new wardrobe and hung her red geraniums in the window and stood in the kitchen looking at her blue and white linoleum, and Albert came up the inside stairs from the store that evening with a new cash register on his back because the old cash register had finally given up and the new cash register was electric and rang a bell when the drawer opened, and Eva laughed for the first time in Albert's hearing in their own apartment above their own store, and that was the beginning.
+Eva wore dark blue wool with a high lace collar and little pearl buttons. His mother sat in the front pew. Beside her on the right was an empty space about the width of a man's shoulders.
 
-In the evenings Eva still helped Hanna with the supper dishes, and in the mornings she went down to the store to help Ed on the floor while Albert did the ledgers in the back office. The store was already doing better than it had done before the war. The wheat prices were climbing. Men came in with money in their pockets and wanted things they had never wanted before.
+In the middle of the vows he glanced across. Her hand lay on the polished wood in that empty place. She was watching him.
 
-By spring Albert had started work on the store.
+He turned back to Eva.
 
-He hired two carpenters from Aberdeen to refit the west half of the store, the half that had gone up in 1913. When they finished six weeks later, the store had new shelves that ran from floor to ceiling, and Albert stocked the new shelves with the things he had seen selling in the Aberdeen department stores — ready-made dresses from a catalog house in Chicago, men's shoes in cardboard boxes, linens and towels in neat stacks, bottles of ink and fountain pens and writing paper in small glass cases. The sign on the front of the building was repainted. ISAAKS VARIETY STORE, it said now, in dark green letters with gold trim.
-
----
-
-Gottlieb died in Tripp on the twentieth of January, 1921. Eighty-six years old. Albert went to the funeral with Eva. They lowered the old man into the frozen ground beside Louisa.
-
-Four months later, on the eighth of May, Alice Estelle Isaak was born in the apartment above the store with the doctor from Aberdeen and Hanna and Eva's grandmother in the bedroom with her. She was a loud red baby with a great quantity of dark hair. Hanna held her first granddaughter and cried for the husband who had not lived to hold her.
-
-The Twenties came to Eureka the way they came to the rest of the country. Cars appeared on the main street. The first was the doctor's Model T. The second was the new one Otto Wenzel bought to show off at church. By 1924 there were twenty cars in Eureka and the men at the grain elevator were talking about paving the main street. The radio reached the Isaak apartment in 1925. The candy jars in the store were full. The ready-made dresses from Chicago sold out in two weeks every time Albert restocked them. Eva ran the counter in the mornings with Alice on her hip, and customers who came in for thread stayed to buy a hat and a pair of stockings and a tin of talcum powder and a small framed print of a field of poppies, and the till rang and rang and Albert in the back office kept the ledgers and watched the numbers climb.
-
-On winter evenings, when the store was closed and Alice was asleep, Albert went into the small back bedroom of the apartment and took out the violin and played for half an hour with the door closed. Eva knew. Eva did not go in. The violin was for his father, and his father was in that room when Albert played, and Eva left him to the playing and closed her own book in the sitting room and listened through the wall.
+“I will.”
 
 ---
+
+All the weeks before the wedding he'd been working after supper on the rooms above the store. He had electric lights put in and a little porcelain stove by the kitchen window, and he'd spent a whole evening getting the blue and white squares of the linoleum to come out even at the door.
+
+The first thing Eva did when she came up the stairs with her arms full of red geraniums was ask where he meant to put the table.
+
+He showed her.
+
+“Then how do I get the oven open?”
+
+They tried the table in three places. In the end they put it across the join in the linoleum he'd been at such pains to match.
+
+By January they were settled. When the bell rang downstairs they could hear it quite plainly through the floor. For a while both of them got up from breakfast every time it rang.
+
+Ed and Albert were selling down the hardware. They made up a little booth for the five-cent things and another for the ten, each with a light of its own. A woman could come in with a dime, see just what she could have for it and be on her way again before either of them had got out from behind the counter.
+
+One Saturday a little girl stood for nearly an hour between the two booths with a nickel in each hand.
+
+“What's she after?” Albert asked.
+
+“A comb,” Eva said. “And the little looking glass.”
+
+“Which did she take?”
+
+“Neither. She went home for her sister's nickel.”
+
+In January of 1921 word came from Tripp that his grandfather had died. They brought him back to Eureka for burial. Albert stood beside Eva in the frozen cemetery, looking down at the name Louise on the stone beside the open grave. He remembered the old man in his chair at the store, asking what in English you did with an egg.
+
+On the eighth of May their daughter Alice Estelle was born.
 
 ![Postcard from early 1900s](/img/photos/1900s-eureka-duck-hunt.jpg)
 
 ![Albert Isaak and the Eureka City Band, 1922](/img/photos/1922-eureka-band.jpg)
 
+By 1923 the sign said *Isaak's Variety Store*. Alice knew the way down the stairs backward on her hands and knees. They put a gate at the top. She learned to open it.
+
+In the evenings when they had her safely in bed Albert got out the violin. Sometimes Eva sat with a book in the next room. At the end of a piece he'd hear a page turn.
+
+One night he stopped halfway through and waited.
+
+“What's the matter?” she called.
+
+“I thought you were reading.”
+
+“I am. You've missed a page.”
+
+He went back and played it for her.
+
 ---
 
-Edith Allegra was born in a hospital in Aberdeen on the second of July, 1927, at ten-past-four in the morning, in a delivery room with three electric lamps and a new white-enameled metal bassinet.
+When their second daughter was born, on the second of July, 1927, Albert thought of a poem he'd learned at school. He could still hear the rise and fall of a whole roomful of children saying it together.
 
-She had blonde hair. Fine and golden and the color of wheat in August. Albert looked down at her in the bassinet and thought of the poem he had read at nine in the Eureka schoolhouse — *grave Alice, and laughing Allegra, and Edith with golden hair* — and he turned to Eva in the hospital bed and said *both of them*.
+*Grave Alice, and laughing Allegra,*
 
-Eva said *both*.
+*And Edith with golden hair.*
+
+He'd been so sure the baby would be dark like Alice. Under the light the hair on her head was as fine and fair as the silk on an ear of corn.
+
+“Well?” Eva asked him. “Which is she?”
+
+“Both,” he said.
 
 Edith Allegra Isaak.
 
-The doctor told them there would not be a third. The second pregnancy had taken too much. Albert had nodded at the doctor and had not argued because Eva was alive and Eva was the thing that mattered, and on the drive back to Eureka the next week with Edith in a wicker basket in the back seat Albert had not mentioned the poem or the third daughter that was not going to come, and Eva had looked over at him at the wheel and had known he was not mentioning it and had loved him for the not-mentioning.
+At home Alice climbed onto a chair to see into the basket. She'd been practicing both names the whole way up the stairs.
 
-Tante Frieda came a month later. A young woman from a German-Russian family south of town, twenty-three, plain-faced and patient, the kind of woman children imprinted on. Eva hired her because the store was busy and Hanna was sixty-five and the apartment above the store needed someone to watch Edith while Eva worked the counter. Tante Frieda spoke German to the girls. Alice tolerated her. Edith adored her. The first word Edith said after *Mama* was *Tante*.
+“Which one do I call her?”
 
----
+“Try them,” Eva said.
 
-The summer Edith was a year old, they drove south to the Roesch farm.
-
-Albert drove the Model T with both hands on the wheel and the wheat going past on either side of the road — high and gold and almost ready for harvest, the flat blue August sky above it the cloudless sky that only the Dakotas have in August. Alice in the front seat between her parents. Edith in the wicker basket in the back. The drive took most of the morning.
-
-Opa Roesch was in the yard when they pulled up. He had a lamb in his arms.
-
-It was a black-faced lamb, two weeks old, the runt of a late ewe. The mother had rejected it and Opa Roesch had been bottle-feeding it since the morning of its birth and the lamb had imprinted on him and cried when he set it down, and so he had been carrying it around the farm in the crook of his left arm for two weeks like a baby. The lamb looked up at him with wet black eyes.
-
-Oma Roesch came out of the house still in her apron. She went straight to the basket in the back seat without stopping to greet Albert and said *gib sie mir* — give her to me — and Eva lifted Edith out and Oma Roesch held her against her shoulder and put her face into Edith's blonde hair and breathed in.
-
-Opa Roesch came over with the lamb. He stood beside his wife in the yard with the lamb in the crook of his arm, and the four of them — grandfather, grandmother, granddaughter, lamb — stood in the August noon in a small accidental tableau. Edith on Oma Roesch's shoulder. The lamb looking up at Opa Roesch. The grandparents close together because they had been close together for forty years.
-
-Albert took the picture in his head.
-
-Lunch was bratwurst and *Knoephla* soup and dark bread, and the lamb fell asleep on Opa Roesch's lap at the table and snored faintly, and Alice tried to feed it a piece of bread, and Eva watched her older daughter laughing at the lamb and her younger daughter being held by her grandmother and her husband looking better than she had seen him look in months, and Eva thought, very privately: *this is the good day.*
-
-They drove back to Eureka in the late afternoon. The girls slept in the back. The radio played a tinny song about a girl in a red dress. The car smelled faintly of the lamb.
+Alice leaned over the basket and tried them. The baby slept through both.
 
 ---
 
-A few weeks later, on a warm summer evening, the Isaaks sat on the porch of the apartment above the store.
+One Sunday a few years later they drove south to the Roesch farm after church. Eva's father was coming in from the pasture with a lamb in his arms. Behind him at a little distance came the ewe, stopping every few steps to call.
 
-Eva was on the bench with Edith on her hip. Edith's small fat fingers were winding into the loose hair at the back of Eva's neck and tugging gently. Alice was on the top step in her white summer dress with the blue flowers, her bare feet flat on the second step, drawing a map in the dust of the top step with a long stick. Albert was in the rocking chair with his shoes off.
+“There's Opa,” Alice said.
 
-The light was going. Out across the side yard toward the open country the wheat was turning from gold to copper to a deep red to a pale grey-rose. A meadowlark was singing four notes somewhere in the wheat. The small breeze off the prairie was warm and dry and smelled of the harvest that was still two weeks off.
+The little one was trying to get over the back of the seat before Albert had the car stopped.
 
-Eva looked over at him.
+Grandma Roesch came out in her apron. “Gib sie mir,” she said, reaching for the child.
 
-"Albert."
+She settled her granddaughter on her hip and went to stand beside her husband. The lamb had its legs drawn up tight against the front of his coat. The ewe came on up to them, calling louder now. Albert could see the wet black edges of her nostrils working.
 
-"Yes."
+“Let her touch him,” Eva said.
 
-"This is a very good evening."
+Her father bent a little. A hand came out from the shelter of Grandma's apron and went into the wool clear to the knuckles.
 
-"Yes."
+The ewe called again. This time the lamb answered, right in the child's ear.
 
-"I would like to remember it."
-
-"So would I."
-
-He held out his hand. She put her free hand into his. Alice drew her map. Edith pulled her mother's hair. The meadowlark finished its four notes and began them again. The wheat went from red to grey-rose. The sun touched the rim of the prairie and began to go down behind it.
-
-Albert closed his eyes in the rocking chair to feel the warmth of the last of the light on his face. Eva watched him close his eyes and did not say anything.
-
-The porch in the long evening light was the answer to every shell hole and every canvas tent and every silence in every field hospital, and Albert was home.
-
-He did not know what was coming. Nobody on that porch knew what was coming.
-
-The meadowlark sang its four notes one more time. The light was very long and very flat and very gold, and then the light was gone.
+She drew back in astonishment. Her grandfather laughed. Then she leaned over, put her mouth up close to the lamb's ear and answered him.

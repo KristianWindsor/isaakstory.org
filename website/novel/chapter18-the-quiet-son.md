@@ -2,310 +2,324 @@
 
 # The Quiet Son
 
-Parkston, Dakota Territory — 1880 to 1887
+Hutchinson County, Dakota Territory — Autumn 1880
 
 ---
 
-David broke his own ground in the autumn of 1880, on a corner of his father's quarter section that nobody else had gotten around to.
+David broke his own ground in the autumn of 1880, on a corner of the farm nobody else had got around to.
 
-He was twenty years old. He had been working his father's land for two years and the rented fields at Sophiental for as long as he could remember before that, and he had decided, sometime in the late summer after Emanuel was born, that he wanted a piece of earth that nobody else had a claim on. Not legally — he was too young yet to file his own homestead, and the corner he picked was still officially Gottlieb's. But Gottlieb had said yes when he asked. Gottlieb had said yes the way he said most things to David, which was without making a speech about it.
+He had asked his father for the use of the team after they finished hauling. Gottlieb had said yes and asked him how much he meant to break.
 
-The corner was three quarters of an acre on the western edge of the section, where the grass grew slightly taller because of how the rain ran off the rise. David walked it once at sunrise to see what he was dealing with, and then he went back to the barn and took down the old plow — not the borrowed one, the one Gottlieb had bought in July with the *Baschtam* money — and he hitched up the team and walked them out to the corner alone.
+“Three quarters of an acre.”
 
-He stood at the edge of the grass for a moment with the handles of the plow in his hands.
+“Why three quarters?”
 
-He had watched his father do this in May of '78, with Wilhelm beside him and the boys lined up behind, and he had knelt down in the open furrow and put his hand on his father's shoulder without saying anything because there had been nothing to say. He remembered the smell of the dirt. He remembered his father's face. He had not understood, that day, that he was watching the moment his father became the man he would be in America — but he had felt it, the way you feel a door closing somewhere in a house, and he had carried the feeling with him for two years without a word for it.
+“That's where it comes up against the wet place.”
 
-He was twenty years old. He wanted his own door.
+His father knew the place. He said to take the chain along.
 
-He set the share. He spoke to the team in the low tone he had learned from his father. The oxen leaned. The plow went in.
+David was twenty. For three summers now he'd been taking a team out in the morning and bringing it home at night and putting the money into his father's hands on Saturday. He had good boots and a little money in his pocket and the use of the oxen till noon. He got them out of the yard before anybody else could think of a use for them.
 
-The first furrow on his own corner took him forty minutes, because he was working alone and the share kept catching, and twice he had to stop and lever the plow back to the surface with his shoulder under the handle. By the time he turned at the end of the row he was sweating through his shirt and the muscles in his back were singing and the cut earth behind him was a long ragged line in the grass, and it was the most beautiful thing he had ever made.
+He walked the piece once at sunrise. The grass grew a little taller here where the rain ran off the rise. At the lower end the ground still gave under his heel. He went back up and set the share.
 
-He stood there for a long minute, breathing.
+The oxen leaned. The plow went in.
 
-Then he went back to the start and cut the second furrow, and the third, and he kept cutting until the sun was directly overhead and Louisa rang the bell on the porch for dinner, and he drove the team back across the prairie toward the house with his hands shaking from the work and his mouth set in something that was not quite a smile.
+Twice in the first furrow he had to stop and lever the plow back to the surface with his shoulder under the handle. By the time he turned at the end of the row he was sweating through his shirt. The oxen stood with their flanks going like bellows. Behind him the cut earth made a long ragged line in the grass.
 
-He did not say anything about it at dinner. Magdalena, who was twelve and noticed everything, watched him eat and watched him not talk, and after the meal she followed him out to the yard and stood beside him while he washed his hands at the pump.
+It was the most beautiful thing he had ever made.
 
-"You broke ground today," she said.
+He cut the second furrow, and the third, and kept cutting until he heard his mother ring the bell for dinner. He'd meant to unhitch at the barn and go straight in. Instead he stopped at the top of the rise and looked back to see how it showed from there.
 
-"How do you know?"
+At dinner Magdalena watched him eat. Afterward she followed him out to the pump.
 
-"Your boots. There's prairie dirt on them, not the dirt from Father's field."
+“You broke ground today.”
 
-He looked at her. She was twelve years old and she had her mother's eyes and her father's stubbornness and a way of standing very still while she figured something out.
+“How do you know?”
 
-"Don't tell anyone," he said.
+“There's grass wound round the plow.”
 
-"Why not?"
+He worked the handle. She put her hands under the spout ahead of his.
 
-"Because I don't want them to come look at it yet."
+“Don't tell the boys,” he said.
 
-"Why not?"
+“Why?”
 
-He thought about it. He could have given her a dozen reasons, none of them quite right. The real one, when he found it, surprised him.
+“I don't want them to come look at it yet.”
 
-"Because right now it is mine," he said. "If they come look at it, it will be everybody's."
+“Is it crooked?”
 
-Magdalena considered this with the seriousness she brought to everything. Then she nodded once and went back inside, and she did not tell anyone, and David broke another quarter acre on his corner the next morning before breakfast.
+“A little.”
+
+She waited, shaking the water off her fingers.
+
+“Right now it's mine,” he said. “If they come look at it, it'll be everybody's.”
+
+Magdalena took hold of the pump handle and worked it for him.
+
+“Can I see it?”
+
+He took her out after supper. She walked the length of the first furrow with one foot in it, the other up on the grass. At the bend she had to make a little jump to keep her foot in.
+
+She never said a word about it, even to him.
 
 ---
 
-The letter from Bessarabia came on a Tuesday in July of 1882.
+By the summer of 1882 there was a barn, a pair of oxen of their own, a cow and a pen full of pigs. They had twenty-five acres broken. Four years after they came to Dakota, they sent the last of the money to Sophiental, interest and all.
 
-It was thinner than most letters from the old country, and the handwriting on the envelope was not Caroline's brother's, who usually wrote the Kulm news. Gottlieb opened it at the kitchen table after the children had gone out, and David, who had come in for water, saw his father's hands stop moving on the paper and knew before his father said anything.
+That night his father wrote the date on the flyleaf of the old Bible. David could read the line beneath it upside down across the table.
 
-"My mother."
+*Die russische Schuld bezahlt.*
 
-David sat down across from him.
+The Russian debt paid.
 
-"Two months ago. June twelfth. She was eighty-three." Gottlieb folded the letter in half and then in half again and laid it flat on the table and put his palm on it. "She was eighty-three and she had been ill since the winter and she went in her sleep, my brother says. He says she did not suffer at the end." He looked up at David. His eyes were dry, but the muscles around them were doing something David had not seen before. "I was not there."
+He went on sitting there after his father had put the book away.
 
-"No."
+“What now?” he asked.
 
-"I was there when my father died. I was eighteen, and I had not gone anywhere yet. This time the choice was mine. I made it in 1878. I made it the day I sent her a letter saying we had arrived in America and we were not coming back, and she wrote back and said she was glad for us, and she did not say the other thing because she was the kind of woman who did not say the other thing." His hand was still flat on the letter. "She died in the same village she walked into when she was a girl. She is in the ground next to my father, on the hill where the wind never stops. I will never see that hill again."
+Gottlieb looked at him.
 
-David did not say anything. He was twenty-two years old, and he had not yet lost anyone the way his father had just lost his mother, and he understood that the right thing to do at this moment was to be in the room and to be quiet and to let his father say the next thing if there was a next thing.
+“On Saturday. When I get paid.”
 
-After a long minute his father got up. He went to the shelf where the family Bible sat — the one from Sophiental, the one he had carried in the wooden box across the ocean — and he took it down and laid it open on the table to the front flyleaf.
+“Well, David, I expect you'll have to think of something to spend it on.”
 
-The flyleaf already had one line on it, in his careful schoolmaster's hand:
+He'd thought of a dozen things in the last four years. On Saturday he brought the money home, put it in the pocket of his Sunday coat and left it there.
 
-*Den 14. September 1878. Die russische Schuld bezahlt.*
+The letter from Kulm came in July.
 
-Below it, Gottlieb wrote a second line:
+David came in for a drink of water and found his father at the table, holding the letter close to his face. He read down to the foot of the sheet and turned it over. There was nothing on the other side.
 
-*Den 12. Juni 1882. Meine Mutter ist gestorben in Kulm. Anna Elisabeth Luise Strümpske Isaak. Sie war 83 Jahre alt.*
+“My mother,” he said.
 
-*June 12, 1882. My mother died in Kulm. Anna Elisabeth Luise Strümpske Isaak. She was 83 years old.*
+David set down the dipper.
 
-He set the pen down. He did not close the Bible right away. David watched him look at the two lines together — the debt paid and the mother dead — and he understood, with a clarity that twenty-two-year-olds do not usually have, that his father was beginning to keep a record. That this Bible was going to hold a list. That the list was going to grow.
+“On the twelfth of June. She was eighty-three.”
 
-Gottlieb closed the Bible and put it back on the shelf.
+He smoothed the paper out on the table with the flat of his hand. David sat down across from him.
 
-"Tell your mother when she comes in from the garden," he said. "I am going to walk for a while."
+“Who wrote?”
 
-He walked west, out across the broken section, toward the corner where David had been cutting his own furrows for two years now without telling anyone except Magdalena. David watched him go and then went back outside to find Louisa.
+“Gottfried.”
+
+He passed it over. The first few lines were in a large, careful hand. Halfway down the page the writing began to crowd together. At the very bottom, in a space scarcely wider than David's thumb, his uncle had put in the news of the grapes.
+
+“I was there when my father died,” Gottlieb said. “I was eighteen.”
+
+David looked up. His father was looking at the empty side of the paper.
+
+“When did you last see her?” he asked.
+
+“The morning I left Kulm. She did up the button on my coat.”
+
+He touched the place at his throat.
+
+“I'd gone over to ask her to come with us.”
+
+“Would she have come?”
+
+His father got up and went to the shelf. The Bible they'd brought across in the wooden box lay there with the strap curled up beside it. He opened it to the flyleaf and below the line about the debt he wrote his mother's name and the day she died. He waited for the ink to dry.
+
+“I never asked her,” he said.
+
+He went out across the fields, toward the corner David had broken two autumns before. David stayed long enough to read his uncle's letter again. Then he went out to the garden to find his mother.
 
 ---
 
 David met Hanna Hetzler at a wedding.
 
-It was June of 1883, and the wedding was for a Schmidt girl from a neighboring farm marrying a Wenzel boy from one of the Tarutino families that had come over the year before. The whole German-Russian community for ten miles around had turned out, because that was what you did for a wedding in the colonies, and after the church service everyone had ridden in wagons to the Schmidt farm for the meal.
+It was June of 1883. After the meal the men carried the tables to the edge of the yard and a fiddler from Yankton set up on the step. At the first tune Wilhelm Schulz, listening from the bench by the door, said the man must be getting paid by the wrong note.
 
-There were two long tables under canvas — the same kind of canvas Gottlieb had stretched over the Sunday meal three Junes earlier — and after the eating there was dancing in the yard, and the bride's father had hired a fiddler from Yankton who played the old Bessarabian tunes badly enough that Wilhelm Schulz, listening from the bench by the door, said the man was being paid by the wrong note.
+David was standing by the bread when a young woman came up and asked him something in English.
 
-David was not dancing. David did not dance. He was standing near the food table with a piece of bread in his hand, watching his younger siblings dance with the Schmidt cousins, when a young woman walked past him, stopped, walked back, and said in clear unaccented English: "Are you going to eat that bread or use it as a hat?"
+He caught the word *end*. He cut the heel off the loaf and offered it to her.
 
-David looked at her.
+She looked at the bread. Then she began to laugh.
 
-She was about his height. Brown hair pinned up under a small dark hat. A face that was not quite pretty in the way the Bessarabian girls were pretty — sharper, more angular, with a small line between her eyebrows that suggested she was used to thinking about things — and grey eyes that were looking at him directly, the way girls in the colonies almost never looked at men.
+“I wanted you to take the end of the table,” she said in German.
 
-"I was going to eat it," he said. In English. He had learned some English in the five years since they arrived, mostly from buying tools at the general store in Parkston, and his English was slow and careful.
+She had hold of the other end already. He put down the bread and lifted. They carried the table around the corner of the house, where two women were waiting with an armful of clean dishes apiece.
 
-"You were going to eat it about ten minutes ago. Now you are just standing there with it. People are starting to wonder."
+“Thank you,” she said, in English again.
 
-"What people?"
+“You're welcome,” he said.
 
-"Me. I am people."
+He could have let her go then. She had got as far as the corner when he asked her what she'd said the first time.
 
-David looked down at the bread in his hand. He looked back at her. He could not tell whether she was making fun of him or whether she was just talking, and he was not used to either possibility from a woman he had not been introduced to.
+She told him, a little more slowly.
 
-"Who are you?" he said, in German now, because he wanted to see what she would do.
+“Would you mind taking the other end?”
 
-"Hanna Hetzler," she said, in German that was perfectly fluent and slightly different from the German he spoke — softer in the consonants, no Bessarabian flatness in the vowels, a German that had grown up in a different country. "My father is Henry Hetzler. He is talking to your father over there about pigs. We came over from Scotland for the wedding because my mother knows the bride's mother from before."
+He tried it after her. The words gave him no trouble at all now that he knew what she wanted.
 
-"Scotland?"
+“Where did you learn English?” he asked.
 
-"Scotland, Dakota Territory." She tilted her head slightly. "You are one of the Isaaks. Gottlieb's son."
+“Missouri. Where did you learn yours?”
 
-"I am David."
+“Mostly from a man who kept me at work two weeks longer than I thought I'd hired on for.”
 
-"I know which one. You are the quiet one. The one who watches."
+She stopped at the corner to let a couple go by. The girl had her skirts gathered up in one hand and was running to keep up with her partner.
 
-David did not know what to say to this, because it was true, and because nobody had said it to his face before. He took a bite of the bread, partly to have something to do with his mouth.
+“I'm Hanna Hetzler,” she said. “My father's over there talking to yours.”
 
-"Where did you learn English?" he asked, after he had swallowed.
+He knew the name. The Reverend Henry Hetzler, from Scotland. His father was showing the preacher something on the palm of his hand, drawing a line across it with one finger.
 
-"I was born in it. I was born in Missouri. My parents came over from Württemberg in the fifties and they spoke German to me at home but English on the porch and English at the store and English to the neighbors, and so I have always had both. It is not unusual where I come from." She paused. "It is unusual here. Most of the people here speak German all day and English only when they have to, and badly."
+“David Isaak.”
 
-"My English is bad."
+“I know. Your sister pointed you out to me.”
 
-"Your English is slow, which is not the same as bad. You think before you speak it. That is actually the right way to learn a language. The people who learn fastest are the ones who don't care about being wrong, and they are also the people who never get past being wrong. You will be better in two years than they will be in five."
+“Which one?”
 
-She said this matter-of-factly, the way another person might tell you the weather. David stared at her.
+“The one who wanted the table moved.”
 
-"How old are you?" he asked.
+Magdalena was at the far end of the yard, her back turned to them, taking an uncommon interest in somebody's baby.
 
-"Twenty-two. Why?"
+The music stopped. Hanna stood with her head a little to one side, listening while the fiddler tried a string.
 
-"You sound older."
+“Do you dance, Mr. Isaak?”
 
-"I am the oldest of seven and my mother has been ill since I was fifteen. I sound older because I have been older for a long time." She glanced over her shoulder at the dancers. "Are you going to ask me to dance?"
+“Badly.”
 
-"I do not dance."
+“So do I, if he means to play it that fast.”
 
-"That is also unusual. Why not?"
+He asked her in English. He got it right the first time.
 
-"Because I am bad at it, and because the dancing here is the dancing my parents did in Bessarabia, and I never learned it properly."
+For the first few turns he watched his feet and did very well. Then he looked up at her and lost the step. Somebody struck him hard between the shoulders and he came down on the edge of her skirt. He felt the stitches give.
 
-"I will teach you. It is not difficult. You move your feet and you pretend you are enjoying yourself."
+“Stand still,” she said.
 
-"I am enjoying myself."
+He took his foot off. She bent to look. A good six inches of the hem hung loose.
 
-"Then you only have to move your feet."
+“My mother put that in this morning,” she said. “She'll want to know who I was dancing with.”
 
-He looked at her for a long moment. The fiddler was playing something that might have been a polka and might have been a man falling down stairs. The bread was still in his hand.
+He was getting hot all the way up to his ears. “I'm sorry.”
 
-"All right," David said. He set the bread down on the food table. "But I am going to be terrible."
+“Have you a pin?”
 
-"I know," Hanna said, and she took his hand and led him out to the dancing.
+He had one in the lining of his coat where the pocket had torn. While he worked it loose she gathered the fold of cloth between her fingers. He knelt in the dirt and pinned it for her.
 
-He was terrible. He was so terrible that after the third measure she stopped and looked at him with real curiosity and said, "How is it possible that you are this bad? I have seen oxen with better rhythm." And David, who almost never laughed in front of strangers, laughed out loud in the yard of the Schmidt farm in front of half the German-Russian community of Hutchinson County, and Hanna laughed with him, and from the bench by the door Wilhelm Schulz looked over and nudged Gottlieb in the ribs and said, "*Schau dir das an. Dein leiser Sohn.*" Look at that. Your quiet son.
+“Will that hold?”
 
-Gottlieb looked.
+She put her foot out and swung it back and forth to see.
 
-He watched his second-eldest son trying to dance with a girl he had clearly just met, and he watched the girl laughing at him without a trace of meanness in it, and he watched David — David, who never laughed in public — laughing back, and he understood, the way fathers understand these things, that something had just happened that he was going to have to make room for.
+“We'd better try it.”
 
-He turned to Henry Hetzler, who was standing beside him with a beer in his hand, and he said: "Tell me about your daughter."
+This time he looked at her from the start. When the fiddler got to the bad part she counted under her breath in English, and David, without meaning to, counted in German. By the time they got through it they were both laughing.
 
-Henry Hetzler grinned. "Which one? I have four."
+As they passed the bench he heard Uncle Wilhelm say, “Look at your quiet son, Gottlieb.”
 
-"The one who is currently embarrassing my son."
-
-"Ah. Hanna." Henry took a long pull on the beer. "Stubborn as her mother. Sharper than is good for her. Reads everything she can get her hands on. She has been waiting two years for someone to ask her to dance who was not afraid of her, and I was beginning to think nobody would." He looked at Gottlieb sideways. "Your boy does not look afraid."
-
-"My boy does not know what he is in for."
-
-"None of us do," Henry said cheerfully. "It is the only way the species continues."
+His father was looking.
 
 ---
 
-David and Hanna were married on the thirtieth of August, 1883, in the prayer house in Scotland, by a circuit-riding Lutheran pastor who served three congregations and arrived dusty from forty miles of road. David was twenty-three. Hanna was twenty-two.
+On the thirtieth of August David and Hanna were married. At the meal afterward Gottlieb got to his feet to say a few words.
 
-Gottlieb gave a short speech at the meal afterward. It was the longest speech he had ever given in his life, which was not saying much — it was four sentences — and the third sentence was: "I do not know how this happened, but I am very glad it did." Hanna laughed at this, and David laughed at this, and Louisa, who was sitting next to Gottlieb, reached under the table and squeezed his hand once, hard, the way she had been squeezing his hand at decisive moments for twenty-nine years.
+“I don't know how this happened,” he said, “but I'm very glad it did.”
 
-After the wedding, David and Hanna moved to a small house on the western edge of the Isaak section — David's corner, the corner he had broken alone in the autumn of 1880 and that he had been quietly working ever since, with Magdalena's help in the keeping of the secret. By the time he brought Hanna there as his wife, the corner was no longer a secret. It was twelve acres of broken ground with a small frame house on it that David and Jacob and Daniel had built together over the previous winter, and it was the first piece of earth in the family that belonged to a man who had broken it with his own hands without any help from his father.
+Magdalena, across the table from David, put a finger to her lips.
 
-Hanna walked into the small frame house on her wedding night and looked around the one room — bed, table, stove, two chairs, a shelf with three books on it — and she said: "It will do."
+By then there were twelve acres broken at the west end and a little frame house that David and Jacob and Daniel had put up over the winter. There was still a dirt floor. He'd got the boards for it, but first there had been the sowing and then the hay, and now the boards lay under the bed.
 
-"It will do for now."
+Hanna walked around the one room with her hat still on. At the little window she took a book down from the shelf and opened it. She walked over to the stove with the book open in her hand. Then she walked back.
 
-"It will do for as long as it has to."
+“What are you reading?” he asked.
 
-She put her hands on her hips and turned in a slow circle and looked at the walls and the small window and the dirt floor that David had not yet had time to plank over.
+“I'd like to be able to tell you.”
 
-"I am going to need a garden," she said. "And a clothesline. And I am going to need you to put a window on the south wall, because there is not enough light in here to read by. We will not be living in the dark like Bessarabian peasants. I refuse."
+He came up behind her. In the last light through the window he could just make out the print.
 
-"You are not a Bessarabian peasant."
+“Where will you sit?”
 
-"No. But you are, and you are going to have to get used to a wife who is not."
+“Over there, I thought. By the stove in winter.”
 
-David looked at her standing in the middle of the small room with her hands on her hips and her hat still on, and he felt a kind of joy he did not have words for in either language.
+He looked at the south wall. He had just finished putting up the pegs for their coats.
 
-"All right," he said. "I will put a window on the south wall."
+“I could put a window in there.”
 
-"Good. Now come help me unpack."
+“Could you?”
 
----
+“It'll have to wait till the floor's down.”
 
-Their first child was a girl, Josephine, born in March of 1885. Their second was a boy.
+She shut the book. “How long has that been waiting?”
 
-He came on the thirteenth of June, 1887, after a long quiet labor at the home of Hanna's parents in McPherson County — Hanna had refused to go anywhere, refused to let David send for the midwife until the very end, and then had delivered the baby with her mother beside her and David in the kitchen with Josephine on his lap because Hanna had told him to stay out and not come in until she said so.
+He laughed. She handed him the book and began to take the pins out of her hat.
 
-She said so at sunset.
-
-David came in. The baby was in Hanna's arms, wrapped in the linen Susanne had made for him three months ago. Hanna's hair was damp at the temples and her face was the color of chalk and her grey eyes were enormous and very, very tired.
-
-"A boy."
-
-"I see."
-
-"He is the size of a small loaf of bread, David. He is going to be tall."
-
-"What shall we call him?"
-
-"Albert. Albert Friedrich. Friedrich for the second name."
-
-"Albert Friedrich Isaak."
-
-"Yes."
-
-David sat down on the edge of the bed and looked at his son. Josephine, two years old, climbed up beside him and looked at the baby with the suspicious interest of a small child meeting her replacement, and Hanna laughed, the small tired laugh of a woman who had just done the hardest thing she would ever do and was already on the other side of it.
-
-The evening David and Hanna brought Albert home to Mercer County, Gottlieb came to see the baby. He walked the mile from his own house in the long summer twilight, and when he came in, Hanna held the bundle out to him without ceremony.
-
-"Your grandson, *Vater*."
-
-Gottlieb took the bundle. He held the baby the way old farmers hold babies — carefully, with rough hands, as if the child were something that had come up unexpectedly from good soil — and he looked down at his second-eldest son's first-born son and he did not say anything for a long moment.
-
-Then he said, in the German of the colonies: "*Albert Friedrich. Willkommen.*"
-
-The baby, who had been about to start crying, decided not to. He looked up at his grandfather with the unfocused intensity of newborns and made a small contented sound, and Gottlieb's face did something it almost never did in public, and David, watching from across the small room with Hanna's hand in his, understood that his father had just become a different kind of man for the second time in nine years.
+The window went in first.
 
 ---
 
-Back at Parkston in the autumn of 1885, after the harvest was in and the wheat was sold and the year's work was as finished as it ever got, the brothers had started to talk.
+In October of 1885, on a Sunday after harvest, Daniel came to supper at their father's house with the news that the last piece of land he'd had his eye on had gone to somebody else.
 
-It happened at supper at Gottlieb's house on a Sunday in October, with Jacob and David and Daniel and Solomon all there, and Magdalena clearing dishes, and Louisa at the head of the table refilling everyone's coffee. The conversation started with prices — wheat had been good that year — and moved to the question of next year's planting, and from there to the question of where next year's planting was going to happen, because the answer was no longer obvious.
+“Which one?” Jacob asked.
 
-"There is no land left around Parkston," Jacob said. He was twenty-six now and had a wife of his own and two children and his own claim half a mile north, and he had been thinking about this for a year. "Every quarter section is filed on. The boys coming over from Bessarabia next spring will have to go somewhere else, and the boys after them, and our own sons in another fifteen years, and there is nowhere for them to go from here."
+“Over by the school.”
 
-"There is land north," Daniel said. He was twenty-three. "The railroad is pushing into McIntosh and Logan and Emmons. They say the soil is good. Not as good as here, maybe, but good enough. And there is space."
+“That was gone in June.”
 
-"How much space?"
+“I know it now.”
 
-"All of it. Nobody is up there yet except Norwegians and a few cousins from Tarutino. We could start a new colony. Real land, real claims, our own quarter sections. Not farming on a corner of Father's section."
+David took his coffee over to the bench to make room for Hanna. Their little girl Josephine, born in March, had fallen asleep against her shoulder.
 
-He said this last part without looking at David, but David heard it anyway, and Hanna, who was sitting next to David with Josephine asleep against her shoulder, felt David's hand tighten very slightly on his coffee cup.
+Jacob had land of his own to the south of them. David had his. Daniel and Solomon had been going farther afield every season. David had spent part of the summer helping them look. He'd come home one evening after a long drive and found Daniel standing at the fence, looking over David's wheat.
 
-Gottlieb was at the other end of the table. He had been listening without saying anything, the way he listened to most things, with his coffee cup in both hands and his eyes on the middle distance.
+“There's land north,” Solomon said.
 
-"How far north?" he said.
+“How far north?” Gottlieb asked.
 
-"Hebron. About a hundred and fifty miles."
+“Out along the Northern Pacific. A man at the elevator told me to go as far as Hebron.”
 
-"By rail?"
+“And from there?”
 
-"By rail. Two days, maybe three with the family."
+“He said we'd have our pick.”
 
-Gottlieb set down his coffee. He looked around the table at his sons — Jacob, David, Daniel, Solomon — and at his sons' wives and his grandchildren and his daughters, and he was quiet for a long moment.
+His father turned his cup around in the saucer. “We've heard that before.”
 
-"If you boys are going to leave," he said finally, "I am not staying here without you."
+For a while they talked of the cost of sending a man up there and how much cheaper it would be if he could find work at the other end. They were well along toward sending Daniel when their mother asked what he was to do if he liked it.
 
-David looked up sharply. "Father —"
+“Send for me,” Solomon said.
 
-"I am past fifty. I am not too old to break new ground. I broke this ground at forty-three and I am stronger now than I was then, because the food is better and the work is mine. If you are going north, I am going north."
+“And if you like it too?”
 
-"You have the best farm of your life here."
+Solomon looked across at Daniel. His mother set the coffeepot down.
 
-"I will have a better one there."
+“Children,” Gottlieb said, “if you are going to leave, I too, do not wish to remain here.”
 
-"Father, you do not have to —"
+David looked up sharply. “Vater, you've got the best farm you ever had.”
 
-"I am not doing it because I have to, David. I am doing it because I am not going to sit on this porch and watch my sons disappear over the horizon." He looked at Louisa. "Am I?"
+“I have.”
 
-Louisa was refilling Solomon's coffee. She did not look up from the pot.
+“You'd sell it?”
 
-"No," she said. "You are not. And neither am I."
+“Do you want to buy it?”
 
-That settled it.
+He couldn't have said what answer he'd been expecting. He looked at Hanna. She was working a finger free of Josephine's fist.
 
-The conversation went on for another hour — practical questions, train schedules, who would go first, what to take, what to sell, when to leave. Hanna listened with Josephine asleep on her shoulder and watched her father-in-law and her mother-in-law and her husband and his brothers begin to plan a third move that would take them all to a place none of them had seen, and she understood that she had married into a family that was not going to stop moving, and that this was the price of the man she had chosen and that she had known the price when she chose him.
+“There's my place to think of,” he said.
 
-Later, walking back to the small frame house in the cold October dark with David, she shifted Josephine to her other shoulder and said: "How far is Hebron from a town with a school?"
+“Yes,” his father said. “There is.”
 
-"I don't know."
+They walked home that night with the wind in their faces. Halfway across the field Hanna stopped and handed him the baby so she could tie her shawl.
 
-"Find out before we go. I am not raising this child without a school."
+“How far is Hebron from a school?”
 
-"All right."
+“I don't know.”
 
-"And David."
+“Will you find out?”
 
-"Yes."
+“Yes.”
 
-"We are going to need a bigger window than the one in the bedroom. The light up there is going to be different."
+She took his arm. Josephine had got a foot out from under the shawl. He tucked it in again.
 
-David, walking beside her under the cold prairie stars, with his sleeping daughter's small foot just visible against his wife's coat, smiled in the dark where she could not see him, and said: "All right, Hanna. A bigger window."
+“We could go as far as your father's,” he said. “Spend the winter there. See what kind of a harvest they get up north before we go any farther.”
+
+“And if it's a bad one?”
+
+“Then we'll hear about it.”
+
+Hanna was quiet until they reached the house. The moon was up. In the light coming through the south window he could see her book lying open on the chair.
+
+“Who'll tell us?” she asked.
+
+“What?”
+
+“If it's a bad one. Which one of your brothers will write home and say so?”
+
+David eased the door shut with his heel. He'd have to give that some thought.
