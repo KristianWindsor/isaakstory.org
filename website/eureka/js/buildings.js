@@ -592,7 +592,8 @@ export class Builder {
     m.face([A(len, body - 0.5), B(len, body - 0.5), B(len, top), A(len, top)], [[0, 0], [back, 0], [back, 4], [0, 4]], L.paint, shade(color, 0.92));
     m.face([A(0, top), A(len, top), B(len, top), B(0, top)], [[0, 0], [len, 0], [len, back], [0, back]], L.paint, trim);
     const works = k === 'smithy' || DRIVEN.has(k);
-    if (works || !principal || len < 9 || k === 'hall' || k === 'hotel') {
+    const restaurant = principal && this.looks[b.id]?.restaurant?.includes(this.year);
+    if (works || !principal || len < 9 || k === 'hall' || (k === 'hotel' && !restaurant)) {
       quad(0, len, lv.foot, lv.floor - 0.3, 0.04, masonry ? wall : L.stone, masonry ? color : [0.8, 0.78, 0.74], [0.55, 0.55, 0.8, 0.8]);
       quad(0, len, lv.floor - 0.3, top, 0, wall, color, [0.8, 0.8, 1, 1]);
       if (works && principal) {
@@ -638,14 +639,25 @@ export class Builder {
       if (hung?.years.includes(this.year)) this.awning(w, pier * 0.6, len - pier * 0.6, info.grade + hung.top, canvas, hung);
       else if (canvas() < 0.42 && this.year !== 1904 && this.year !== 1913) this.awning(w, pier * 0.6, len - pier * 0.6, shopTop + 0.2, canvas);
     }
-    if (n > 1) for (let s = 1; s < n; s++) spaced(len, len > 34 ? 7.6 : 6.4, Math.min(4.2, len * 0.24)).forEach((q, i) => sash(m, w, q, lv.floor + s * per + 2, 2.8, Math.min(6, per - 4), { trim, bars: 2, glass: rnd(['front', s, i].join(' ')).pick(['curtains', 'shade', 'dark']), hood: true }));
+    if (restaurant) {
+      for (const middle of [.31, .72]) for (const offset of [-1.45, 1.45]) {
+        sash(m, w, len * middle + offset, lv.floor + per + 2, 2.65, 6, { trim, bars: 1, glass: 'curtains', hood: true });
+      }
+      // The painted board over the door was repeated on a post at the walk.
+      const edge = w.plan(len * .66, 7.5), inner = w.plan(len * .66, .45);
+      m.beam(w.at(len * .66, info.grade, 7.5), w.at(len * .66, shopTop + 4, 7.5), .22, L.paint, trim);
+      for (const face of [new Wall(inner, edge), new Wall(edge, inner)]) {
+        face.block(m, 0, face.len, shopTop + 2.45, shopTop + 3.85, .09, L.paint, trim);
+        this.signs?.board(m, face, 0, face.len, shopTop + 2.45, shopTop + 3.85, .11, 'RESTAURANT', null, 'white');
+      }
+    } else if (n > 1) for (let s = 1; s < n; s++) spaced(len, len > 34 ? 7.6 : 6.4, Math.min(4.2, len * 0.24)).forEach((q, i) => sash(m, w, q, lv.floor + s * per + 2, 2.8, Math.min(6, per - 4), { trim, bars: 2, glass: rnd(['front', s, i].join(' ')).pick(['curtains', 'shade', 'dark']), hood: true }));
     if (!masonry) for (const [a, c] of [[0, 0.7], [len - 0.7, len]]) w.block(m, a, c, n > 1 ? shopTop + 0.2 : lv.floor, top - 0.6, 0.14, L.paint, trim, 0, { under: false });
     // sign band and cornice
-    const text = principal ? signText(b) : '', bandTop = n > 1 ? shopTop + 2.5 : Math.min(top - 1.6, shopTop + 3.1), signH = clamp(len * 0.09, 1.3, 2.1);
+    const text = restaurant ? 'RESTAURANT' : principal ? signText(b) : '', bandTop = n > 1 ? shopTop + 2.5 : Math.min(top - 1.6, shopTop + 3.1), signH = clamp(len * 0.09, 1.3, 2.1);
     if (n > 1) { w.block(m, 0, len, shopTop, shopTop + 0.55, 0.34, L.paint, trim); }
     if (text && this.signs) {
       const wide = Math.min(len - 2.4, text.length * signH * 0.62 + 2), y1 = n > 1 ? shopTop + 0.75 + signH : bandTop, y0 = y1 - signH, a = len / 2 - wide / 2;
-      if (wide > 3 && y1 < top - 0.8) { w.block(m, a - 0.12, a + wide + 0.12, y0 - 0.12, y1 + 0.12, 0.14, L.paint, shade(trim, 0.7)); this.signs.board(m, w, a, a + wide, y0, y1, 0.16, text, rnd('sign')); }
+      if (wide > 3 && y1 < top - 0.8) { w.block(m, a - 0.12, a + wide + 0.12, y0 - 0.12, y1 + 0.12, 0.14, L.paint, shade(trim, 0.7)); this.signs.board(m, w, a, a + wide, y0, y1, 0.16, text, rnd('sign'), restaurant ? 'white' : undefined); }
     }
     const crown = rnd('cornice'), style = masonry ? 'corbel' : crown() < (n > 1 ? 0.85 : 0.5) ? 'bracket' : 'cap';
     if (style === 'corbel') { cornice(m, w, 0, len, top, 2.2, 0.75, rgb(0xcbbfa6), { brackets: 2.2, accent: shade(color, 0.8), layer: L.paint }); }

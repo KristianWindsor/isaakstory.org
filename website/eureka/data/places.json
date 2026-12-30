@@ -132,7 +132,7 @@
         "1898": "An earlier elevator near this spot bears William Robb’s name. It predates the elevator marked for Solomon.",
         "1904": "An older elevator stands here, run by the Eureka Flour, Feed & Grain Co.",
         "1913": "A gasoline engine lifted the grain. The building rises 66 feet above the ground.",
-        "1921": "The elevator now runs on electricity. In 1937 Life magazine published pictures of Solomon and Maria at home and of the row of elevators by the track.",
+        "1921": "The elevator now runs on electricity. In 1937 [Life published photographs](https://books.google.com/books?id=o0UEAAAAMBAJ&pg=PA21) of the elevator and of Solomon and Maria at home.",
         "2026": "The elevator here matches the angle, crib and cupola on the 1921 and 1939 maps. The 1939 map dates it to 1916, so it may have replaced Solomon’s original elevator."
       },
       "sources": ["map-1913", "solomon-sketch", "life-1937", "dossier"]
@@ -247,9 +247,9 @@
       "id": "school", "kind": "town", "pin": "Public school", "pins": { "2026": "Eureka School" }, "title": "The public school", "spot": [-445, 262],
       "where": "Pfeffer Street, between Third and Fourth", "today": "west side of 9th Street, between G and H Avenues",
       "buildings": { "1898": "pfeffer-403-c", "1904": "pfeffer-403-c", "1913": "pfeffer-403-b", "1921": "pfeffer-403-b", "2026": "9th-706" },
-      "story": ["Children went to school in a cluster of small wooden buildings, across the street from Gottlieb Isaak and a few steps from David’s house. By 1913 there was a brick school with steam heat and a 70-foot tower."],
+      "story": ["Children went to school in a cluster of small wooden buildings, across the street from Gottlieb Isaak and a few steps from David’s house. In 1909 a brick school with steam heat and a 70-foot tower replaced the two-story wooden one. The old schoolhouse became the [Eureka Creamery](/history/eureka-creamery)."],
       "years": { "2026": "The present school covers the site. The state’s survey of 2014 dates its gymnasium to 1955 and its main part to 1965." },
-      "sources": ["map-1898", "map-1913", "photo-notes"]
+      "sources": ["map-1898", "map-1913", "jubilee-book", "market-photos", "photo-notes"]
     },
     {
       "id": "water", "kind": "town", "pin": "Water works", "pins": { "2026": "Water tower" }, "title": "Water for fires", "spot": [-635, -50], "always": [1898, 1904, 1913, 1921, 2026],
@@ -258,10 +258,10 @@
       "years": {
         "1893": "No water works yet, and the survey didn’t reach this block.",
         "1913": "The tank holds 67,000 gallons, and a gasoline engine helps the windmill.",
-        "1921": "A 1920 newspaper caption reports that the old tower burned in January 1914. This survey shows a round reservoir of 120,000 gallons beside a brick fire station.",
+        "1921": "The old tower burned in January 1914. This survey shows a round reservoir of 120,000 gallons beside a brick fire station.",
         "2026": "The round reservoir is still in place. A steel water tower built in 1976 stands beside it."
       },
-      "sources": ["map-1893", "map-1898", "map-1913", "map-1921", "photo-notes"]
+      "sources": ["map-1893", "map-1898", "map-1913", "map-1921", "jubilee-book", "photo-notes"]
     },
     {
       "id": "hotel", "kind": "town", "pin": "Knickerbocker Hotel", "pins": { "1921": "Hotel", "2026": "Hotel site" }, "title": "The Knickerbocker Hotel", "spot": [310, -76],
@@ -276,9 +276,9 @@
       "id": "light", "kind": "town", "pin": "Electric light plant", "pins": { "2026": "Power house site" }, "title": "Electric light", "spot": [298, 1313],
       "where": "Market Street in 1913, Main Street East in 1921", "today": "north side of G Avenue, east of 6th Street (the plant of 1913 was on 7th Street, north of K Avenue)",
       "buildings": { "1913": "market-16", "1921": "main-e-401", "2026": "main-e-401" },
-      "story": ["By December 1913 the old creamery site at the south end of Market held an electric light plant with two gas-engine generators. The map notes that men were on duty at all hours. The streets still had no public lights."],
+      "story": ["In February 1904 Redwing Butter & Egg had a creamery at 16 Market. By December 1913 the site held an electric light plant with two gas-engine generators. The map notes that men were on duty at all hours. The streets still had no public lights."],
       "years": { "1921": "The Eureka Light & Power Co. now makes the town’s electricity on Main Street, east of the tracks.", "2026": "The building beside the substation matches the outline of the 1921 power house." },
-      "sources": ["map-1913", "map-1921"]
+      "sources": ["map-1904", "map-1913", "map-1921", "market-photos"]
     },
     {
       "id": "college", "kind": "town", "pin": "Lutheran College", "pins": { "2026": "College president’s house" }, "title": "Eureka Lutheran College", "spot": [1268, -1140],

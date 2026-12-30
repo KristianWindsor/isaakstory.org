@@ -363,7 +363,7 @@ async function start() {
   controls.addEventListener('hover', ({ detail: { x, y } }) => {
     if (!shown || controls.flight || controls.riding) return;
     const photo = !controls.map && pickPhoto(shown.life, shown.town, controls.rayAt(x, y));
-    const t = photo ? { pin: 'See photograph · ' + photo.title } : pick(x, y);
+    const t = photo ? { pin: (photo.plan ? 'See plan · ' : 'See photograph · ') + photo.title } : pick(x, y);
     if (!t) { clearHover(); return; }
     if (!hover || hover.building !== t.building) highlight('hover', t);
     canvas.classList.add('point');

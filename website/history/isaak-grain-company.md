@@ -38,7 +38,7 @@ Solomon bought out John Keim’s interest in the grain business. In 1910 he tore
 
 ![Plan of Solomon Isaak’s elevator, with the scales and office on the left, a drive through the middle and coal storage at either end](../img/photos/1913-solomon-isaak-elevator.jpg)
 
-*Solomon Isaak’s elevator in December 1913. The siding runs along the right side of the building. Sanborn Map Company, [Library of Congress](https://www.loc.gov/resource/g4184em.g082301913/?sp=1).*
+*[Solomon Isaak’s elevator in December 1913](/eureka/#1913/photo/grain-house). The siding runs along the right side of the building. Sanborn Map Company, [Library of Congress](https://www.loc.gov/resource/g4184em.g082301913/?sp=1).*
 
 The scales stood outside the office. Wagons drove between the office and the bins, which held 20,000 bushels. The building had a gasoline engine and a grain cleaner but no lights. The cupola rose 66 feet above the ground. Solomon had been selling coal since 1902 and kept it in sheds at either end of the elevator.[^plans][^coal]
 
@@ -51,6 +51,8 @@ Solomon rented the business to Fred Strobel in 1919. In 1920 he took his son Wal
 In 1926 Walter bought the elevator of M. Prezler & Co. at Hillsview. Four years later Walter managed an elevator in Eureka and his brother Edwin bought grain in Hillsview.[^hills][^sons] August Bender took over the coal business in 1931 and kept his office at the Isaak elevator.[^coal]
 
 Walter and his wife went to Florida for his health. She drowned there and Walter brought her home for burial. He died on March 29, 1935. The business was incorporated that year as Isaak Grain Company. By 1937 Edwin and Theodore were its general managers.[^family][^dates][^grain]
+
+In the summer of 1937, *Life* printed [a photograph of the elevator beside a portrait of Solomon and Maria](https://books.google.com/books?id=o0UEAAAAMBAJ&pg=PA21). The name ISAAK GRAIN CO. ran across the wall just below the roof, high above the freight cars.[^life]
 
 ## References
 
@@ -77,3 +79,4 @@ Walter and his wife went to Florida for his health. She drowned there and Walter
 [^sons]: U.S. census, 1930, [Eureka, sheet 11B, lines 65–68](https://archive.org/details/15thcensus2227unit/page/n29/mode/1up) and [Hillsview, sheet 1B, lines 61–63](https://archive.org/details/15thcensus2227unit/page/n39/mode/1up).
 [^family]: “Solomon Isaak,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 89. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#solomon-isaak)
 [^dates]: [Zion Lutheran Cemetery, Eureka, posted directory](../../research/sources/dakota/zion-lutheran-cemetery-eureka-isaak-entries.md), Block 2, lots 4 and 5.
+[^life]: William Vandivert, “Eureka’s grain elevators,” *Life*, August 2, 1937, [p. 21](https://books.google.com/books?id=o0UEAAAAMBAJ&pg=PA21). Picture credits, [p. 68](https://books.google.com/books?id=o0UEAAAAMBAJ&pg=PA68).

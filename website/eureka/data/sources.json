@@ -55,6 +55,10 @@
     "city-churches": { "title": "City of Eureka, churches", "url": "https://www.eurekasd.com/city-of-eureka/services/churches-and-church-info" },
     "zion-1964": { "title": "History of Zion American Lutheran Church", "note": "1964 · Odessa Digital Library", "url": "https://www.odessa3.org/collections/churches/link/zionhist.txt" },
     "college": { "title": "Former locations and consolidations", "note": "Wartburg College", "url": "https://www.wartburg.edu/175-years/locations/" },
+    "market-plan": { "title": "Sanborn, February 1904, sheet 3", "note": "West side of Market Street", "url": "https://www.loc.gov/resource/g4184em.g082301904/?sp=3" },
+    "isaak-plan": { "title": "Sanborn, December 1913, sheet 1", "note": "Solomon Isaak’s grain elevator", "url": "https://www.loc.gov/resource/g4184em.g082301913/?sp=1" },
+    "market-photos": { "title": "Photographs of Market Street businesses", "repo": "research/sources/dakota/eureka-market-street.md" },
+    "parkhurst-ad": { "title": "Parkhurst Hotel und Restaurant, Die Eureka Post, May 3, 1905, p. 8", "repo": "research/sources/dakota/newspapers/die-eureka-post-1905-05-03.md#parkhurst-hotel-und-restaurant" },
     "life-1937": { "title": "Life, 2 August 1937, p. 21", "note": "Solomon and Maria Isaak at home, and the elevator row", "url": "https://books.google.com/books?id=o0UEAAAAMBAJ&pg=PA21" }
   }
 }

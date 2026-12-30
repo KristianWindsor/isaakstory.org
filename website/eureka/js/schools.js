@@ -17,6 +17,9 @@ export function frameSchool(t, b, rnd) {
   hip(m, f, [x0, east.p[1], x1, east.q[1]], top, .3, look, { over: 1.05 });
   gable(m, f, [x0, z0, south.p[0], z1], top, 'v', .48, look, { over: 1.35 });
   gable(m, f, [x0 + 12, east.p[1], x1, east.q[1] - 10], top, 'u', .5, look, { ends: [false, true], over: 1.35 });
+  // At the new corner the paired lights still face east. The newspaper
+  // photograph looks back at the other side of the entrance, from the north.
+  const moved = b.id === 'market-242-b', creamery = b.kind === 'creamery';
   const window = (w, s, h, height = 6.6) => sash(m, w, s, y + h, 2.55, height, { trim: white, frame: dark, hood: true, glass: 'dark' });
   for (const w of list) {
     if (w.len < 5) continue;
@@ -28,10 +31,21 @@ export function frameSchool(t, b, rnd) {
       for (const s of [c - 6, c + 6]) window(w, s, 6.2, 3.4);
       for (const s of [c - 1.65, c + 1.65]) window(w, s, high);
       for (const s of [4.5, w.len - 4.7]) for (const h of [low, high]) window(w, s, h);
+    } else if (creamery && w.n[1] < -.9 && w.len > 20) {
+      for (const s of [1 / 6, .5, 5 / 6]) window(w, s * w.len, high);
+      window(w, 4.2, low);
+      window(w, w.len - 4, 7, 2.7);
+      t.signs?.board(m, w, .3, w.len - .3, y + 10.1, y + 13.8, .22, 'EUREKA CREAMERY CO. INC.', null, 'dark');
     } else {
-      const count = Math.max(1, Math.round(w.len / 8.5));
+      const count = moved && w.len < 15 ? 1 : Math.max(1, Math.round(w.len / 8.5));
       for (let i = 0; i < count; i++) for (const h of [low, high]) window(w, (i + .5) * w.len / count, h);
     }
+  }
+  chimney(m, moved ? x1 - 5 : x0 + 13, z0 + 10, top, top + 9);
+  if (moved) {
+    const info = { b, look, main: p, face: t.facing(b), lv, top, rnd };
+    for (const part of b.parts.slice(1)) t.wing(info, part);
+    return;
   }
   const x = x1 - 6, z = z1 - 7, base = top + 3.4, deck = [x - 2.6, z - 2.6, x + 2.6, z + 2.6];
   m.prism(f.rect(deck), top, base, L.clapboard, white);
@@ -40,7 +54,6 @@ export function frameSchool(t, b, rnd) {
   bell(m, x, z, base + .65, 1.1, base + 3.7);
   for (const dir of ['u', 'v']) gable(m, f, deck, base + 3.8, dir, .76, look, { over: .52, rake: .52 });
   m.cylinder(x, z, base + 5.6, base + 11.6, .095, .047, 8, L.paint, dark);
-  chimney(m, x0 + 13, z0 + 10, top, top + 9);
 }
 
 export function brickSchool(t, b, rnd) {

@@ -216,7 +216,12 @@ function elevator(t, b, rnd) {
   const cp = walls(f.rect(cr)), from = eave - 1.5;
   for (const w of cp) {
     w.quad(m, 0, w.len, from, cTop, 0, look.wall, look.wallColor); for (const [a, q] of [[-0.05, 0.36], [w.len - 0.36, w.len + 0.05]]) w.block(m, a, q, from, cTop, 0.08, L.paint, look.trim, 0, { under: false });
-    if (w.len > 4.5) { const wy = Math.max(cTop - 5.2, ridge + 0.6); if (cTop - wy > 3) for (const s of w.len > 14 ? [w.len * 0.25, w.len * 0.75] : [w.len / 2]) sash(m, w, s, wy, 2.2, Math.min(3.4, cTop - wy - 0.8), { trim: look.trim, bars: 2, glass: 'dark' }); }
+    const single = t.looks[b.id]?.singleSouthWindow && w.n[1] > .9;
+    const wy = Math.max(cTop - (single ? 8.2 : 5.2), ridge + .6);
+    if (w.len > 4.5 && cTop - wy > 3) {
+      const centers = single ? [.45] : w.len > 14 ? [.25, .75] : [.5];
+      for (const s of centers) sash(m, w, s * w.len, wy, 2.2, Math.min(single ? 2.4 : 3.4, cTop - wy - .8), { trim: look.trim, bars: 2, glass: 'dark' });
+    }
   }
   if (c.roof === 'hip') hip(m, f, cr, cTop, 0.6, style, { over: 0.7 }); else gable(m, f, cr, cTop, crown, 0.6, style, { over: 0.7 });
   // track side: loading spout and a row of small doors; gable windows

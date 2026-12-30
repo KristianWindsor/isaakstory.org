@@ -253,6 +253,47 @@
       "clear": [[[447, 15], [119, 9], [154, -135], [447, 14]]]
     },
     {
+      "view": "firemen",
+      "why": "Eureka 1887–1937, p. 33, shows men at two hose reels and a team between them. The closer view in the Pfeffer album shows the spoked wheels, handles and rolled hose. The wagon stands in for the apparatus behind the team.",
+      "clear": [[[-482, -120], [-482, -53], [-443, -53], [-443, -120]]],
+      "things": [
+        { "kind": "hose cart", "at": [-457, -73.7], "heading": 150 },
+        { "kind": "farm wagon", "at": [-465, -81], "heading": 354, "horses": ["white", "grey"] },
+        { "kind": "hose cart", "at": [-465, -103], "heading": 35 }
+      ],
+      "people": [
+        { "who": "Man at the left", "at": [-457, -64.5], "hat": "black brim", "coat": "charcoal jacket", "legs": "charcoal trousers" },
+        { "who": "Man in a vest", "at": [-457.4, -66.7], "hat": "brown brim", "vest": "charcoal", "legs": "charcoal trousers" },
+        { "who": "Man in a bow tie", "at": [-457, -68.7], "hat": "black brim", "coat": "black jacket", "tie": "bow", "legs": "charcoal trousers" },
+        { "who": "Man by the first hose reel", "at": [-457, -70.8], "hat": "black cap", "vest": "charcoal", "legs": "charcoal trousers", "stay": true },
+        { "who": "Man behind the wheel", "at": [-460, -74.7], "hat": "black brim", "vest": "charcoal", "legs": "charcoal trousers" },
+        { "who": "Man beside the wagon", "at": [-458.4, -77.4], "hat": "black cap", "coat": "charcoal jacket", "legs": "charcoal trousers" },
+        { "who": "Man standing in front of the horses", "at": [-454, -82.6], "hat": "brown brim", "vest": "charcoal", "legs": "charcoal trousers", "hands": ["hip", "down"] },
+        { "who": "Man at the horses’ heads", "at": [-465, -95.5], "hat": "black brim", "coat": "charcoal jacket", "legs": "charcoal trousers" },
+        { "who": "Man by the second reel", "at": [-464.5, -99.2], "hat": "black cap", "vest": "charcoal", "legs": "charcoal trousers" },
+        { "who": "Man on the right", "at": [-465, -109], "hat": "black brim", "vest": "charcoal", "legs": "charcoal trousers" }
+      ]
+    },
+    {
+      "view": "schoolhouse",
+      "why": "The yard is empty on p. 182 of Eureka 1887–1937.",
+      "clear": [[[-448, 314], [-448, 340], [-372, 365], [-375, 260], [-407, 260], [-407, 314]]]
+    },
+    {
+      "view": "creamery",
+      "why": "The 1920 newspaper shows men, teams and wagons along the signed wall. The print does not resolve all the people or loads. The cans illustrate the trade.",
+      "clear": [[[286, 387], [286, 416], [346, 428], [356, 399]]],
+      "things": [
+        { "kind": "farm wagon", "at": [325, 408], "heading": 92, "horses": ["black", "bay"], "cans": 4 },
+        { "kind": "farm wagon", "at": [312, 407], "heading": 272, "horses": ["white", "brown"], "cans": 3 }
+      ],
+      "people": [
+        { "who": "Man near the corner", "at": [331, 402], "hat": "brown brim", "braces": true, "legs": "charcoal trousers" },
+        { "who": "Man at a wagon", "at": [321, 404], "hat": "black brim", "vest": "charcoal", "legs": "charcoal trousers" },
+        { "who": "Man beside a team", "at": [310.5, 402], "hat": "black cap", "legs": "denim overalls" }
+      ]
+    },
+    {
       "view": "reformed",
       "why": "Two women and a baby carriage in front of the church, p. 199. Their size gives the distance. The way they come along the walk is made up.",
       "clear": [[[-745, 484], [-694, 351], [-682, 351], [-735, 488]]],
@@ -360,6 +401,12 @@
       "why": "One boxcar stands on the west siding and the string beyond it on the middle one. Their places come from the wheels and edges in miller-1900, p. 425. The number of cars in the string is an estimate.",
       "clear": [[[694, 90], [715, 90], [882, 689], [956, 955], [934, 955], [860, 689]], [[763.8, 537.7], [749.4, 541.8], [850.5, 902.9], [899.6, 889.1], [833.9, 762.1]]],
       "rigs": [["boxcar", 808.5, 713.2, 338.7], ["boxcar", 806.7, 637.8, 344.4], ["boxcar", 796.7, 601.7, 344.4], ["boxcar", 786.4, 565.6, 344.0], ["boxcar", 776.1, 529.6, 344.0], ["boxcar", 765.8, 493.5, 344.0], ["boxcar", 755.5, 457.4, 344.0]]
+    },
+    {
+      "view": "grain-house",
+      "why": "The later view on p. 21 of Life, August 2, 1937, looks up the line with freight cars on the left and a locomotive on the right. These are the town’s 1913 cars on the 1913 rails. Their positions are illustrative. The motor car and the later company name are left out.",
+      "clear": [[[498, -368], [566, -381], [617, -194], [539, -180]]],
+      "rigs": [["boxcar", 517.46, -316, 344.2], ["boxcar", 527.65, -280, 344.2], ["boxcar", 537.83, -244, 344.2], ["boxcar", 548.02, -208, 344.2], ["engine", 566.62, -344, 164.35]]
     },
     {
       "view": "station",

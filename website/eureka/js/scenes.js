@@ -163,13 +163,29 @@ function carriage(m) {
   bar(m, [-2.25, 3.05, -.5], [-2.25, 3.05, .5], .09, rgb(0x7a5a3a));
 }
 
+/** Hand hose cart in the 1896 fire department portrait. The reel and the
+ * two tall wheels turn on the same axle. The hit box includes the handles. */
+function hoseCart(m) {
+  const red = rgb(0x833124), hose = rgb(0xb99e72);
+  for (const side of [-1, 1]) {
+    wheel(m, 2.12, side * 1.65, { spokes: 16, wood: red, wide: .12 });
+    bar(m, [0, 2.12, side * 1.37], [3.75, 1.86, side * .85], .135, red);
+    bar(m, [1.6, 2, side * 1.15], [1.4, .02, side * 1.15], .12, METAL);
+  }
+  bar(m, [3.75, 1.86, -1.3], [3.75, 1.86, 1.3], .15, red);
+  const drum = (z0, z1, r, color) => loft(m, [[0, 2.12, z0, r], [0, 2.12, z1, r]], 18, P, color, KEEP, { across: [1, 0, 0] });
+  drum(-1.95, 1.95, .15, METAL);
+  for (const z of [-1.1, 1.02]) drum(z, z + .08, 1.28, red);
+  for (let i = 0; i < 10; i++) drum(i * .2 - 1, i * .2 - .8, 1.03, i % 2 ? hose : shade(hose, .8));
+}
+
 /** A full sack set on end, its neck tied. */
 function sack(m, { tall = 2.6 }) {
   loft(m, [[0, 0, 0, .5, .44], [.02, .25, 0, .6, .5], [0, tall * .55, .03, .58, .48], [.03, tall * .86, 0, .5, .42], [.02, tall * .95, 0, .3, .26], [.03, tall, 0, .16, .14], [.04, tall + .16, .02, .24, .16]], 10, L.stucco, rgb(0xd9ccb0), KEEP);
 }
 
 const THINGS = {
-  sack, chair, bench, slab, 'baby carriage': carriage,
+  sack, chair, bench, slab, 'hose cart': hoseCart, 'baby carriage': carriage,
   'touring car': m => touring(m),
   'farm wagon': (m, o) => team(m, o),
   ducks: (m, o, local) => ducks(m, o.line.map(local), o.count),
@@ -177,7 +193,7 @@ const THINGS = {
 };
 
 /** What a crash and a passer-by run into. Whatever isn't here hangs or leans on something else. */
-const SIZES = { chair: { half: .8, width: .8, mass: .05 }, bench: { half: .7, width: 2.4, mass: .08 }, slab: { half: .4, width: 1.1, mass: .06 }, 'touring car': { half: 5.6, width: 2.7, tall: 6, mass: .3 }, 'farm wagon': { half: 5.2, width: 2.65, mass: .35 } };
+const SIZES = { 'hose cart': { half: 3.7, width: 2, tall: 4.25, mass: .13 }, chair: { half: .8, width: .8, mass: .05 }, bench: { half: .7, width: 2.4, mass: .08 }, slab: { half: .4, width: 1.1, mass: .06 }, 'touring car': { half: 5.6, width: 2.7, tall: 6, mass: .3 }, 'farm wagon': { half: 5.2, width: 2.65, mass: .35 } };
 
 /** How far away someone in a picture still answers a tap. A roof is seen from the air. */
 export const reachOf = view => view.elevated ? 300 : 125;

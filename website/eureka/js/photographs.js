@@ -204,7 +204,7 @@ export class Album {
     $('plate').classList.toggle('bare', !percent);
     $('plate').style.setProperty('--split', percent + '%');
     $('mix').value = percent;
-    $('mix').setAttribute('aria-valuetext', percent + '% photograph');
+    $('mix').setAttribute('aria-valuetext', percent + (this.view?.plan ? '% plan' : '% photograph'));
     $('plate-tip').hidden = true;
     for (const [key, value] of [['show-photo', 100], ['split', 50], ['show-model', 0]]) {
       $(key).setAttribute('aria-pressed', key === 'split' ? percent > 0 && percent < 100 : value === percent);
@@ -354,7 +354,14 @@ export class Album {
     plate.hidden = true;
     plate.classList.remove('developed');
     $('comparison').inert = true;
-    this.mix(100);
+    // A plan looks down from above. Start on the street and let the visitor pull the plan across it.
+    const kind = view.plan ? 'plan' : 'photograph';
+    $('show-photo').textContent = view.plan ? 'Plan' : 'Photo';
+    $('about-photo').textContent = 'About this ' + kind;
+    $('photo-info').setAttribute('aria-label', 'About this ' + kind);
+    $('full-size').textContent = 'Full ' + kind + ' ↗';
+    $('mix').setAttribute('aria-label', 'Amount of historical ' + kind + ' shown');
+    this.mix(view.plan && finder.renderer ? 0 : 100);
     dialog.returnValue = '';
     if (!dialog.open) {
       this.opener = document.activeElement;
@@ -392,12 +399,12 @@ export class Album {
       $('comparison').hidden = $('go-photo').hidden = $('mix').hidden = $('divider').hidden = !model;
       if (!await finder.look(view) || !current()) return;
       plate.hidden = false;
-      const slow = setTimeout(() => { if (current()) status.textContent = 'Opening photograph…'; }, 350);
+      const slow = setTimeout(() => { if (current()) status.textContent = 'Opening ' + kind + '…'; }, 350);
       const good = await loaded;
       clearTimeout(slow);
       if (!current()) return;
       if (!good) {
-        status.textContent = 'The photograph could not load. Try About this photograph for the full scan, or choose another.';
+        status.textContent = 'The ' + kind + ' could not load. Try About this ' + kind + ' for the full scan, or choose another.';
         return;
       }
       status.textContent = '';
@@ -406,7 +413,7 @@ export class Album {
       $('comparison').inert = false;
       this.ready = true;
       if (model) this.copy(view, token);
-      if (model && !this.taught) setTimeout(() => {
+      if (model && !view.plan && !this.taught) setTimeout(() => {
         if (!current() || !this.ready || this.split !== 100) return;
         this.taught = true;
         $('plate-tip').hidden = false;
@@ -416,7 +423,7 @@ export class Album {
       console.error(error);
       if (!current()) return;
       finder.release();
-      status.textContent = 'This view could not load. Choose it again to retry, or choose another photograph.';
+      status.textContent = 'This view could not load. Choose it again to retry, or choose another view.';
     }
   }
 

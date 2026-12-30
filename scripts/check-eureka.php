@@ -74,7 +74,7 @@ foreach ($index['surveys'] as $info) {
 }
 // Heights measured in photographs, in feet above the ground
 $checkLook = function (string $id, array $look, array $known) use ($years): void {
-    $used = array_merge(array_keys($look['cornice'] ?? []), array_keys($look['floors'] ?? []), $look['awning']['years'] ?? [], $look['measured']['years'] ?? [], $look['bells']['years'] ?? []);
+    $used = array_merge(array_keys($look['cornice'] ?? []), array_keys($look['floors'] ?? []), $look['awning']['years'] ?? [], $look['restaurant'] ?? [], $look['measured']['years'] ?? [], $look['bells']['years'] ?? []);
     foreach ($used as $year) {
         checkEureka(in_array($year, $years, true) && in_array($year, $known, true), "Missing $year building $id for its measurements");
     }
@@ -98,6 +98,7 @@ $checkLook = function (string $id, array $look, array $known) use ($years): void
     }
 };
 foreach ($looks as $id => $look) {
+    checkEureka(!array_diff($look['sources'] ?? [], array_keys($sources)), "Missing source for the appearance of $id");
     checkEureka(!empty($look['why']) || !array_intersect(['cornice', 'awning', 'measured'], array_keys($look)), "Unexplained measurements for $id");
     $checkLook($id, $look, array_values(array_filter($years, fn($year) => isset($buildings[$year][$id]))));
     if (!isset($look['jubilee'])) {
@@ -178,6 +179,10 @@ foreach ($views as $view) {
     $id = $view['id'];
     checkEureka(!empty($id) && !isset($ids[$id]) && !empty($view['years']), "Duplicate or empty view $id");
     $ids[$id] = true;
+    if ($view['plan'] ?? false) {
+        checkEureka($view['plan'] === true && !empty($view['building']) && empty($view['inside'])
+            && count($view['years']) === 1, "Invalid plan comparison for $id");
+    }
     $place = isset($view['place']) ? $seen[$view['place']] ?? null : null;
     checkEureka(isset($sources[$view['source']]) && ($place || (!isset($view['place']) && isset($view['building']))), "Missing source, place or building for $id");
     foreach ($view['years'] as $year) {
@@ -346,7 +351,7 @@ foreach (townData('scenes')['scenes'] as $scene) {
             && numbers(array_slice($rig, 1, 3), 3), "Invalid wagon in $id");
     }
     foreach ($scene['things'] ?? [] as $thing) {
-        checkEureka(in_array($thing['kind'], ['touring car', 'farm wagon', 'ducks', 'shotgun', 'chair', 'bench', 'slab', 'sack', 'baby carriage'], true)
+        checkEureka(in_array($thing['kind'], ['touring car', 'farm wagon', 'hose cart', 'ducks', 'shotgun', 'chair', 'bench', 'slab', 'sack', 'baby carriage'], true)
             && numbers($thing['at'], 2), "Invalid object in $id");
     }
     foreach ($scene['rounds'] ?? [] as $round) {
