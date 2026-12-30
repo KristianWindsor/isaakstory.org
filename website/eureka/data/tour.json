@@ -4,7 +4,7 @@
   "crossings": [
     { "between": ["wheat", "rail"], "bearing": 312, "pitch": -12, "midpoint": [890, 600] },
     { "between": ["zion-east", "zion"], "bearing": 201, "pitch": 11, "midpoint": [-647, -6] },
-    { "between": ["congregational", "lake"], "bearing": 45, "pitch": -7 },
+    { "between": ["congregational", "lake"], "bearing": 45, "pitch": -7, "midpoint": [-1890, 1120] },
     { "between": ["catholic", "college"], "bearing": 26, "pitch": -14 },
     { "between": ["college", "german-bank"], "bearing": 10, "pitch": -14 }
   ],
@@ -16,30 +16,30 @@
   },
   "stops": [
     {
+      "id": "rail",
+      "title": "Where the railroad ended",
+      "year": 1893,
+      "photo": "rail",
+      "text": "In the 1890s the railroad ended here in Eureka, and farmers hauled their wheat in to sell. These elevators and granaries lined both sides of the tracks. Another photographer probably climbed one of them for the picture you’ll see next.",
+      "try": "Which roof would you pick for a view of the whole market?",
+      "found": "Probably the tall one, third from the left. It fits John Ell’s elevator, which burned down one night in July 1896.",
+      "ring": [0.473, 0.378, 0.12, 0.202],
+      "next": "Climb up to that roof",
+      "sources": ["miller-1900", "elevator-fire", "map-1893", "map-1898", "photo-notes"]
+    },
+    {
       "id": "wheat",
       "title": "Wagons full of wheat",
       "place": "above",
       "year": 1893,
       "photo": "wheat",
-      "text": "In 1892 the railroad ended here in Eureka. Some farmers spent two days hauling wheat to this market. The photographer seems to have been on the roof of a grain elevator, looking across the wagons toward Main Street. That’s where my family kept a hardware store.",
+      "text": "Some farmers spent two days hauling wheat to this market in 1892. The photographer seems to have been on the roof of John Ell’s elevator, looking across the wagons toward Main Street. That’s where my family kept a hardware store.",
       "try": "Find the big building wrapped in scaffolding. Then drag across the photograph to uncover the town.",
       "found": "That looks like City Hall going up. The 1893 map shows the finished hall.",
       "when": "model",
       "ring": [0.565, 0.07, 0.18, 0.165],
-      "next": "See that roof from the ground",
-      "sources": ["photo-market", "photo-notes", "miller-1900", "city-history", "map-1893", "jubilee-book"]
-    },
-    {
-      "id": "rail",
-      "title": "The roof we stood on",
-      "year": 1893,
-      "photo": "rail",
-      "text": "Here’s the elevator row from the south end of the yard. The best match for the wheat market photographer’s perch is the roof of John Ell’s elevator. This picture is a little later than our 1893 town, so the elevator at right hasn’t been built yet.",
-      "try": "Which one do you think it was?",
-      "found": "The tall one, third from the left. It burned down one night in July 1896.",
-      "ring": [0.473, 0.378, 0.12, 0.202],
       "next": "Go to the Isaak store",
-      "sources": ["miller-1900", "elevator-fire", "map-1893", "map-1898", "photo-notes"]
+      "sources": ["photo-market", "photo-notes", "miller-1900", "city-history", "map-1893", "jubilee-book"]
     },
     {
       "id": "store",

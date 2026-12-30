@@ -60,6 +60,7 @@ foreach ($index['surveys'] as $info) {
         }
         checkEureka(!isset($buildings[$year][$id]) && !empty($b['parts']), "Duplicate or empty $year building $id");
         checkEureka(!isset($b['moved']) || numbers($b['moved'], 2), "Invalid $year shift for $id");
+        checkEureka(!isset($b['added']) || (isset($sources[$b['added']]) && !empty($b['note'])), "Unexplained addition of $id to $year");
         $buildings[$year][$id] = true;
         foreach ($b['parts'] as $part) {
             checkEureka(count($part['poly']) >= 3, "Invalid $year footprint for $id");

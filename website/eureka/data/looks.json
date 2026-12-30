@@ -129,18 +129,19 @@
       "why": "John Ell’s tall elevator burned on 20 July 1896. We take the third building on the left in miller-1900, p. 425, for it. The ridge comes out about 47 feet up and the cupola 58, where the 1893 map prints 75. The camera of the 1892 wheat market photograph was about 51 feet up, as for someone standing on this roof. The lower building on the maps of 1898 and 1904 came after the fire."
     },
     "f6-elevator-2": {
-      "evenEaves": [1898, 1904],
+      "evenEaves": [1893, 1898, 1904],
       "siding": "clapboard", "paint": "#d9d0ba", "trim": "#e4ddcb",
       "measured": { "years": [1893, 1898, 1904], "eaves": 16.1, "pitch": 0.67, "top": 37.9, "cupola": [752.3, 606.2] },
       "why": "A photograph of the elevator row published in February 1900 (miller-1900, p. 425) shows the front section under the same roof line. The eaves, roof and cupola are measured from it. The maps print 20 and 32 feet, about 4 above the eaves in the photograph and 6 below the top of the cupola. The cupola stands about 22 feet farther south in the photograph than on the map."
     },
     "f6-elevator-3": {
       "measured": { "years": [1893, 1898], "eaves": 19.1, "pitch": 0.8, "top": 36.8, "cupola": [780.8, 716.3], "plan": [[752, 668.1], [775.3, 751.2], [802.5, 743.5], [779.2, 660.5]] },
-      "why": "A photograph of the elevator row published in February 1900 (miller-1900, p. 425) shows the body and its horse-power shed under one roof, with a straight east wall. The eaves, roof and cupola are measured from it. The 1898 map steps the shed back 3½ feet from the body and prints 24 and 38 feet. The cupola stands about 20 feet farther south in the photograph, which is probably a few years older than the map. In 1893 the same building was a granary, drawn with the same walls and roof and without a cupola."
+      "why": "A photograph of the elevator row published in February 1900 (miller-1900, p. 425) shows the body and its horse-power shed under one roof, with a straight east wall. The eaves, roof and cupola are measured from it. The 1898 map steps the shed back 3½ feet from the body and prints 24 and 38 feet. The cupola stands about 20 feet farther south in the photograph, which is probably a few years older than the map."
     },
     "g5-elevator-2": {
-      "measured": { "years": [1898, 1904], "eaves": 31.5, "pitch": 0.62, "top": 51.3 },
-      "why": "The eaves and cupola are measured from the photograph of the elevator row published in February 1900 (miller-1900, p. 425). The maps print 40 and 56 feet, which would stand well above the roofs in the picture."
+      "siding": "clapboard", "paint": "#d9d0ba", "trim": "#e4ddcb",
+      "measured": { "years": [1893, 1898, 1904], "eaves": 33.3, "pitch": 1.05, "top": 51.3, "cupola": [766.5, 245.5] },
+      "why": "The eaves, roof and cupola are measured from the photograph of the elevator row published in February 1900 (miller-1900, p. 425), where the walls are light. The maps print 40 and 56 feet, which would stand well above the roofs in the picture. The narrow strip to its left is Vorlander’s elevator, which stands behind it."
     },
     "f4-elevator-1": {
       "ridgeWithCupola": [1913, 1921],
