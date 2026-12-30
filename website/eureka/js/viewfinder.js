@@ -337,7 +337,6 @@ export class Viewfinder {
   // ---- Every frame --------------------------------------------------------
 
   update(dt) {
-    this.beat = dt;
     if (this.goal && this.rect && this.framed) {
       const next = {}, ease = this.controls.still ? 1 : 1 - Math.exp(-dt * 12);
       let far = 0;
@@ -470,7 +469,6 @@ export class Viewfinder {
   stage(life) {
     const { view, operator } = this.cast;
     life.moving.visible = !view;
-    if (life.arrange?.(view?.id, this.controls.still ? 1 : (this.beat || 0) * 2)) this.sun.shadow.needsUpdate = true;
     for (const q of life.photographers.children) if (view || q.userData.view.id === operator) q.visible = false;
     if (!view) return;
     for (const q of life.people) q.visible = true;

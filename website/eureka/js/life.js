@@ -38,30 +38,11 @@ export class Life extends THREE.Group {
     this.put(survey.year >= 1913 ? 'auto' : 'saddle', -64, 31, Math.cos(.105), Math.sin(.105), { color: 0x995435 });
     this.put('saddle', 63, 31, -1, 0, { color: 0x75422c });
     this.market(day); this.streets(day); this.railway(day); this.crowd(day); this.traffic(day);
-    this.parted = [];
     const extra = new Mesher(12000), cuts = new Cuts(extra); this.poles(extra, cuts, survey, town); this.trees(extra, cuts, town); if (extra.m) { const mesh = new THREE.Mesh(extra.geometry(), this.plain); mesh.castShadow = mesh.receiveShadow = true; this.add(mesh); cuts.on(mesh); }
     this.rooted = [...cuts.things, ...builtTown.things]; // poles, trees, fences and tanks, which people walk round
     this.signs.texture.needsUpdate = true; for (const s of scenes) this.bustle.rounds(s, this.photographed.get(s.view)); this.bustle.stretches(); this.build(); stage(this, scenes, photos); this.fixtures.push(...builtTown.things, ...cuts.things); this.smoke = new Smoke(this.stacks(builtTown, day)); this.add(this.smoke);
   }
   h(x, z) { return this.terrain.height(x, z); }
-  /** A mesh of its own for what comes or goes with a photograph: seen `only` in one, or in every view `but` some. */
-  part(m, { only, but = [] }) {
-    const mesh = new THREE.Mesh(m.geometry(), this.plain);
-    mesh.castShadow = mesh.receiveShadow = true;
-    mesh.visible = !only;
-    this.add(mesh);
-    this.parted.push({ mesh, only, but });
-    return mesh;
-  }
-  /** Show the town as the open photograph has it. True when the shadows need drawing again. */
-  arrange(view, step) {
-    let moved = this.town.arrange(view, step);
-    for (const { mesh, only, but } of this.parted) {
-      const seen = only ? view === only : !but.includes(view);
-      if (mesh.visible !== seen) { mesh.visible = seen; moved = true; }
-    }
-    return moved;
-  }
   /** Is there room for something `long` by `wide` standing here, clear of buildings and of everything already placed? */
   room(x, z, dx, dz, long, wide) {
     for (const a of [-0.5, 0, 0.5]) if (this.clearings.some((poly) => inside(poly, x + dx * long * a, z + dz * long * a))) return false;
@@ -225,43 +206,17 @@ export class Life extends THREE.Group {
   // Illustrative plantings only. The early market photographs show very little
   // foliage. Keep planting to the later park and scattered residential yards.
   /** Trees, poles and lamps placed from photographs. town.json gives the source of each. */
-  pictured(batch, shared, town) {
+  pictured(m, cuts, town) {
     const { year } = this.survey, trees = [];
-    for (const { id, kind, at: [x, z], height, guard, arm, wide, winter, only, lean, forks, posts, head = 1 } of town.pictured) {
+    for (const { kind, at: [x, z], height, guard, arm, wide, lean, forks, bare, head = 1 } of town.pictured) {
       const size = height[year];
       if (!size) continue;
-      // Leave out of a photograph what can't be seen in it.
-      const but = town.scenes.filter(s => id && s.without?.includes(id)).map(s => s.view).concat(winter || []);
-      const m = but.length ? new Mesher(3000) : batch, cuts = but.length ? new Cuts(m) : shared;
       const y = this.h(x, z);
-      if (kind === 'arc') { // hung over a crossing, and seen only with its photograph
-        const lamp = new Mesher(2000), h = y + size, iron = rgb(0x3b3833);
-        for (const [u, v] of posts) {
-          const foot = this.h(u, v);
-          lamp.cylinder(u, v, foot - 1, foot + 24, .37, .26, 8, L.weathered, [.9, .82, .7]);
-          lamp.beam([u, foot + 23.7, v], [x, h + 4.4, z], .02, L.paint, iron);
+      if (kind === 'tree') {
+        tree(m, 'pictured-' + x + z, x, y, z, size, year, { wide, lean, forks, bare });
+        if (guard) for (const [dx, dz] of [[1, 0], [0, 1], [-1, 0], [0, -1]]) for (let h = .5; h < guard; h += .62) {
+          m.beam([x + (dx - dz) * .8, y + h, z + (dz + dx) * .8], [x + (dx + dz) * .8, y + h, z + (dz - dx) * .8], .1, L.paint, rgb(0xe9e5da), .3);
         }
-        lamp.cylinder(x, z, h, h + .85, .2, .3, 10, L.paint, rgb(0xf3ebcb));
-        lamp.cylinder(x, z, h + .6, h + .66, .55, .55, 12, L.paint, iron);
-        lamp.cylinder(x, z, h + .85, h + 2, .31, .31, 12, L.paint, iron);
-        lamp.cylinder(x, z, h + 2, h + 2.9, .22, .06, 10, L.paint, iron);
-        lamp.cylinder(x, z, h + 2.9, h + 3.6, .03, .03, 5, L.paint, iron);
-        lamp.cylinder(x, z, h + 3.6, h + 4.5, .17, .17, 8, L.paint, iron);
-        this.part(lamp, { only });
-      } else if (kind === 'tree') {
-        const plant = (m, bare) => {
-          tree(m, 'pictured-' + x + z, x, y, z, size, year, { wide, lean, forks, bare });
-          if (guard) for (const [dx, dz] of [[1, 0], [0, 1], [-1, 0], [0, -1]]) for (let h = .5; h < guard; h += .62) {
-            m.beam([x + (dx - dz) * .8, y + h, z + (dz + dx) * .8], [x + (dx + dz) * .8, y + h, z + (dz - dx) * .8], .1, L.paint, rgb(0xe9e5da), .3);
-          }
-        };
-        if (winter) { // the photograph has the same tree without leaves
-          const branches = new Mesher(2000);
-          plant(branches, true);
-          this.part(branches, { only: winter });
-        }
-        if (only) continue;
-        plant(m);
         trees.push([x, z]);
         cuts.take(standing(x, z, Math.max(.3, size * .019), size, size * .5));
       } else if (kind === 'pole') {
@@ -282,7 +237,6 @@ export class Life extends THREE.Group {
         }
         cuts.take(post(x, z, .4, size, .1));
       }
-      if (m !== batch) { cuts.on(this.part(m, { but })); shared.things.push(...cuts.things); }
     }
     return trees;
   }
@@ -341,23 +295,6 @@ export class Life extends THREE.Group {
     const pole = (x, z, dx, dz, tall, arms) => { const y = this.h(x, z); m.cylinder(x, z, y - 1, y + tall, 0.42, 0.3, 7, L.weathered, wood); const ends = []; for (let i = 0; i < arms; i++) { const h = y + tall - 1.3 - i * 1.9; m.beam([x - dz * 2.7, h, z + dx * 2.7], [x + dz * 2.7, h, z - dx * 2.7], 0.3, L.weathered, wood, 0.35); for (const s of [-2.4, -1.1, 1.1, 2.4]) { m.cylinder(x - dz * s, z + dx * s, h + 0.18, h + 0.55, 0.11, 0.07, 5, L.paint, rgb(0x9db5a8)); ends.push([x - dz * s, h + 0.5, z + dx * s]); } } return { ends, pole: cuts.take(post(x, z, .45, tall, .22, { dx, dz, boxes: [[0, tall / 2, 0, .8, tall, .8], [0, tall - .4 - arms * .95, 0, .4, arms * 1.9, 5.4]] })) }; };
     const run = (a, b, gap, tall, arms) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), dx = (b[0] - a[0]) / l, dz = (b[1] - a[1]) / l; let last = null; for (let s = 0; s <= l; s += gap) { let x = a[0] + dx * s, z = a[1] + dz * s; for (const o of [0, 4, -4, 8, -8]) if (!this.site.at(x - dz * o, z + dx * o, true)) { x -= dz * o; z += dx * o; break; } const e = pole(x, z, dx, dz, tall, arms); const first = wires.length; if (last) e.ends.forEach((p, i) => { const q = last.ends[i]; let prev = q; for (let k = 1; k <= 6; k++) { const t = k / 6, w = [lerp(q[0], p[0], t), lerp(q[1], p[1], t) - Math.sin(Math.PI * t) * gap * 0.012, lerp(q[2], p[2], t)]; wires.push(...prev, ...w); prev = w; } }); if (last) span(first, last.pole, e.pole); last = e; } };
     const rail = (s, d) => [663 + 0.2698 * s + 0.9629 * d, 0.9629 * s - 0.2698 * d]; run(rail(1500, 74), rail(-1240, 74), 152, 24, 1); if (survey.year >= 1913) { run([286.6, -36.8], [174.6, -40.4], 111.9, 26.5, 1); if (survey.year > 1913) run([-860, 44], [345, 44], 134, 28, 2); run([388, 60], [388, 800], 134, 26, 1); }
-    // Hanging street lamp in the later store photograph. The photograph
-    // does not show the supports, so their locations are estimates. The
-    // postcard has a standard at this crossing, so this one is seen only
-    // while its own photograph is open.
-    const lamp = town.looks['main-310'].streetLamp;
-    if (survey.year === lamp.year) {
-      const m = new Mesher(4000), [x, z] = lamp.at, h = this.h(x, z) + lamp.height, metal = rgb(0x494943);
-      for (const [px, pz] of lamp.posts) {
-        const y = this.h(px, pz);
-        m.cylinder(px, pz, y - 1, y + 24, .37, .26, 8, L.weathered, wood);
-        m.beam([px, y + 23.7, pz], [x, h + 1.8, z], .05, L.paint, metal);
-      }
-      m.cylinder(x, z, h, h + 1.8, .18, .08, 8, L.paint, metal);
-      m.cylinder(x, z, h, h + .55, .83, .16, 12, L.paint, metal);
-      m.cylinder(x, z, h - .47, h, .21, .35, 10, L.paint, rgb(0xf3ebcb));
-      this.part(m, { only: lamp.view });
-    }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(wires), 3)); this.strung = g.attributes.position.array.slice(); this.wires = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0x2b2a28, transparent: true, opacity: 0.4 })); this.add(this.wires);
   }
   /** The wires between two poles are gone while either pole is loose. */

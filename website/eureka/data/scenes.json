@@ -103,7 +103,6 @@
     },
     {
       "view": "variety",
-      "without": ["second-lamp"],
       "why": "No clear figures in the photograph (eureka-views, p35).",
       "clear": [[[28, 37], [17, 37], [-62, -36], [-62, -51], [-20, -51], [-18, -30]]]
     },
@@ -249,18 +248,8 @@
     },
     {
       "view": "main-west",
-      "why": "The street on p. 22 is empty. It shows the two low shops that Straub’s new store of 1912 replaced. The 1904 map gives their plans and p. 22 their heights and awnings. The paint is a guess.",
-      "clear": [[[447, 15], [119, 9], [154, -135], [447, 14]]],
-      "without": ["main-316"],
-      "before": [{
-        "id": "main-316-before", "seed": "main-316", "use": "", "kind": "store", "faces": "s", "since": 1893,
-        "look": { "paint": "#e9e5d8", "trim": "#5b4a3c", "cornice": { "1913": 18 }, "awning": { "years": [1913], "top": 11.1, "edge": 6.8, "out": 6 } },
-        "parts": [{ "poly": [[134.4, -112], [134.4, -50.3], [157.7, -50.3], [157.7, -58.4], [160.6, -58.4], [160.6, -112]], "storeys": 1, "height": 10, "roof": "composition" }]
-      }, {
-        "id": "main-317-before", "seed": "main-317", "use": "", "kind": "store", "faces": "s", "since": 1893,
-        "look": { "paint": "#b9b2a3", "trim": "#4b4238", "cornice": { "1913": 14.6 }, "awning": { "years": [1913], "top": 10.3, "edge": 7, "out": 5 } },
-        "parts": [{ "poly": [[174.5, -104.1], [160.6, -104.1], [160.6, -50.3], [174.5, -50.3]], "storeys": 1, "height": 10, "roof": "composition" }]
-      }]
+      "why": "The street on p. 22 is empty.",
+      "clear": [[[447, 15], [119, 9], [154, -135], [447, 14]]]
     },
     {
       "view": "reformed",
@@ -290,7 +279,6 @@
     {
       "view": "zion-east",
       "why": "The congregation in front of its church, p. 195, placed by their size and their column in the photograph. The ground on Main comes from the picture too. Not everyone is shown. Those half hidden behind others are approximate, and the bench under the raised row is a guess. The street lamp on p. 193 can’t be seen here. The crowd would hide most of it.",
-      "without": ["zion-lamp"],
       "clear": [[[-579, -27], [-640, 95], [-664, 52], [-682, 50], [-664, 4], [-583, -29]]],
       "people": [
         { "who": "Man with a hand on his hip", "at": [-635.4, 17.9], "tall": 5.8, "hat": "black visor", "coat": "black jacket", "legs": "black trousers", "vest": "charcoal", "hands": ["down", "hip"], "plain": true },
@@ -368,11 +356,9 @@
     },
     {
       "view": "rail",
-      "why": "John Ell’s tall elevator burned on 20 July 1896, and the map of October 1898 has a lower one in its place. The 1893 map gives the plan of the tall one and the photograph its height. The map also has the Bazaar and Vorlander elevators, an office and an ice house that don’t show in the photograph. One boxcar stands on the west siding and the string beyond it on the middle one. The number of cars in the string is an estimate.",
+      "why": "One boxcar stands on the west siding and the string beyond it on the middle one. Their places come from the wheels and edges in miller-1900, p. 425. The number of cars in the string is an estimate.",
       "clear": [[[694, 90], [715, 90], [882, 689], [956, 955], [934, 955], [860, 689]], [[763.8, 537.7], [749.4, 541.8], [850.5, 902.9], [899.6, 889.1], [833.9, 762.1]]],
-      "rigs": [["boxcar", 808.5, 713.2, 339.0], ["boxcar", 805.1, 638.3, 342.7], ["boxcar", 793.9, 602.5, 342.7], ["boxcar", 783.4, 566.5, 344.4], ["boxcar", 773.3, 530.4, 344.4], ["boxcar", 763.3, 494.2, 344.4], ["boxcar", 753.2, 458.1, 344.4]],
-      "without": ["f6-elevator-1", "f6-office-1", "f5-elevator-2", "g5-elevator-1", "f7-ice-1"],
-      "before": [{"id": "f6-elevator-1-before", "seed": "f6-elevator-1", "use": "", "kind": "elevator", "eaves": 43, "tower": {"top": 75, "roof": "gable", "poly": [[714.5, 466.4], [717.0, 475.0], [728.5, 471.8], [726.0, 463.2]]}, "look": {"measured": {"years": [1898], "eaves": 38.8, "pitch": 0.81, "top": 57.9, "turned": true}}, "parts": [{"poly": [[727.5, 454.8], [707.9, 460.3], [714.2, 482.7], [733.8, 477.2]], "storeys": 1}, {"poly": [[719.5, 426.2], [699.9, 431.7], [707.9, 460.3], [727.5, 454.8]], "storeys": 1, "height_photo": ["photo-market", 28.5]}, {"poly": [[707.6, 460.0], [695.2, 463.4], [707.3, 506.7], [719.7, 503.3]], "porch": true}, {"poly": [[698.3, 477.2], [685.5, 480.7], [688.2, 490.2], [701.0, 486.6]], "storeys": 1}]}]
+      "rigs": [["boxcar", 808.5, 713.2, 338.7], ["boxcar", 806.7, 637.8, 344.4], ["boxcar", 796.7, 601.7, 344.4], ["boxcar", 786.4, 565.6, 344.0], ["boxcar", 776.1, 529.6, 344.0], ["boxcar", 765.8, 493.5, 344.0], ["boxcar", 755.5, 457.4, 344.0]]
     }
   ]
 }

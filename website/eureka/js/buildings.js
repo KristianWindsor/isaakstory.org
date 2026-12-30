@@ -175,10 +175,12 @@ export class Builder {
   raise(b) {
     const rnd = seeded(b.seed || b.id), special = landmark(this, b, rnd), k = b.form || b.kind;
     if (special) return;
-    const solid = b.parts.filter((p) => !p.porch), porches = b.parts.filter((p) => p.porch);
+    let solid = b.parts.filter((p) => !p.porch); const porches = b.parts.filter((p) => p.porch);
     if (!solid.length) { for (const p of porches) this.canopy(b, p, rnd, this.look(b, p, rnd)); return; }
-    const main = solid.reduce((a, p) => (Math.abs(area(p.poly)) * (p.storeys || 1) > Math.abs(area(a.poly)) * (a.storeys || 1) ? p : a));
+    let main = solid.reduce((a, p) => (Math.abs(area(p.poly)) * (p.storeys || 1) > Math.abs(area(a.poly)) * (a.storeys || 1) ? p : a));
     const face = this.facing(b), look = this.look(b, main, rnd);
+    const measured = SHOPS.has(k) ? null : this.looks[b.id]?.measured, seen = measured?.years.includes(this.year) ? measured : null;
+    if (seen?.plan) solid = [main = { ...main, poly: seen.plan }]; // one roof over the body and its sheds
     const reference = this.stands(b);
     if (reference?.shingles && look.roof === L.shingle) look.roofColor = hex(reference.shingles);
     b._main = main; b._face = face;
@@ -190,8 +192,7 @@ export class Builder {
     const cornice = shop && this.looks[b.id]?.cornice?.[this.year], grade = shop && this.grade(main.poly, face);
     if (cornice) main.shown = Math.max(8, grade + cornice - (look.masonry ? .6 : 3.4) - lv.floor);
     // Sheds and granaries take their walls and roof from the same photographs as the elevators that they became.
-    const seen = shop ? null : this.looks[b.id]?.measured;
-    if (seen?.years.includes(this.year)) { look.pitch = seen.pitch; lv.floor = lv.foot + 1.2; for (const p of solid) p.shown = this.ground(...centroid(main.poly)) + seen.eaves - lv.floor; }
+    if (seen) { look.pitch = seen.pitch; lv.floor = lv.foot + 1.2; for (const p of solid) p.shown = this.ground(...centroid(main.poly)) + seen.eaves - lv.floor; }
     if (reference?.align1921) lv.floor = Math.max(lv.floor - 1, this.ground(...centroid(main.poly)) + 1.5);
     const info = { b, look, face, main, lv, grade, cornice: cornice && grade + cornice, top: lv.floor + wallHeight(b, main) };
     if (shop && k !== 'office' && k !== 'power' && k !== 'creamery') this.shop(info, main);

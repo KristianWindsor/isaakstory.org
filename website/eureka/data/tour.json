@@ -2,6 +2,7 @@
   "about": "The guided tour, stop by stop. See “The guided tour” in docs/eureka.md before editing. Places are where the visitor stands: an orbit has x, z, dist, yaw and pitch, and a spot on the street has x, z, yaw and look. medium replaces some of those in a mid-sized window, and narrow on a phone. ring and loupe are fractions of the whole scan.",
   "minutes": 10,
   "crossings": [
+    { "between": ["wheat", "rail"], "bearing": 312, "pitch": -12, "midpoint": [890, 600] },
     { "between": ["zion-east", "zion"], "bearing": 201, "pitch": 11, "midpoint": [-647, -6] },
     { "between": ["catholic", "college"], "bearing": 26, "pitch": -14 },
     { "between": ["college", "german-bank"], "bearing": 10, "pitch": -14 }
@@ -24,8 +25,20 @@
       "found": "That looks like City Hall going up. The 1893 map shows the finished hall.",
       "when": "model",
       "ring": [0.565, 0.07, 0.18, 0.165],
-      "next": "Go to the Isaak store",
+      "next": "See that roof from the ground",
       "sources": ["photo-market", "photo-notes", "miller-1900", "city-history", "map-1893", "jubilee-book"]
+    },
+    {
+      "id": "rail",
+      "title": "The roof we stood on",
+      "year": 1893,
+      "photo": "rail",
+      "text": "Here’s the elevator row from the south end of the yard. The best match for the wheat market photographer’s perch is the roof of John Ell’s elevator. This picture is a little later than our 1893 town, so the elevator at right hasn’t been built yet.",
+      "try": "Which one do you think it was?",
+      "found": "The tall one, third from the left. It burned down one night in July 1896.",
+      "ring": [0.473, 0.378, 0.12, 0.202],
+      "next": "Go to the Isaak store",
+      "sources": ["miller-1900", "elevator-fire", "map-1893", "map-1898", "photo-notes"]
     },
     {
       "id": "store",
@@ -203,20 +216,8 @@
       "try": "What connects the tall mill to the low warehouse on the left?",
       "found": "A long spout slopes down from just below the mill sign to the warehouse roof.",
       "ring": [0.34, 0.32, 0.22, 0.135],
-      "next": "Go east to the tracks",
-      "sources": ["jubilee-book", "map-1898", "photo-notes"]
-    },
-    {
-      "id": "rail",
-      "title": "The roof we stood on",
-      "year": 1898,
-      "photo": "rail",
-      "text": "Turn north along the tracks. Remember the wheat market at the beginning of the tour? The best match for that photographer’s perch is the roof of John Ell’s grain elevator. Here we can see it from the ground.",
-      "try": "Which one do you think it was?",
-      "found": "The tall one, third from the left. It burned down one night in July 1896, so this picture is probably older than that.",
-      "ring": [0.473, 0.378, 0.12, 0.202],
       "next": "Follow the tracks to Main",
-      "sources": ["miller-1900", "elevator-fire", "map-1893", "map-1898", "photo-notes"]
+      "sources": ["jubilee-book", "map-1898", "photo-notes"]
     },
     {
       "id": "catholic",
