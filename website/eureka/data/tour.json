@@ -1,8 +1,9 @@
 {
   "about": "The guided tour, stop by stop. See “The guided tour” in docs/eureka.md before editing. Places are where the visitor stands: an orbit has x, z, dist, yaw and pitch, and a spot on the street has x, z, yaw and look. medium replaces some of those in a mid-sized window, and narrow on a phone. ring and loupe are fractions of the whole scan.",
-  "minutes": 10,
+  "minutes": 11,
   "crossings": [
     { "between": ["wheat", "rail"], "bearing": 312, "pitch": -12, "midpoint": [890, 600] },
+    { "between": ["hotel", "hardware"], "bearing": 287, "pitch": -13, "midpoint": [194, 22] },
     { "between": ["hardware", "firemen"], "bearing": 267, "pitch": -9, "midpoint": [-178, 1], "rise": 37, "seconds": 4.1, "cruise": true },
     { "between": ["firemen", "zion-east"], "bearing": 238, "pitch": -2, "midpoint": [-505, -26], "rise": 29, "seconds": 3.25, "cruise": true },
     { "between": ["zion-east", "zion"], "bearing": 201, "pitch": 11, "midpoint": [-647, -6], "seconds": 3.1 },
@@ -44,8 +45,21 @@
       "found": "That looks like City Hall going up. The 1893 map shows the finished hall.",
       "when": "model",
       "ring": [0.565, 0.07, 0.18, 0.165],
-      "next": "Head for the Isaak store",
+      "next": "Head for Main and Market",
       "sources": ["photo-market", "photo-notes", "miller-1900", "city-history", "map-1893", "jubilee-book"]
+    },
+    {
+      "id": "hotel",
+      "title": "In the shade at the Knickerbocker",
+      "year": 1893,
+      "photo": "hotel",
+      "text": "Here’s Main and Market, still in 1893. On the northwest corner is George and Sarah Knickerbocker’s hotel, and people sit in the shade outside. The trees hide most of the porch. Follow the shops along this side of Main. At the next corner, look for a white building with a staircase up the outside.",
+      "try": "Can you read the end of the hotel’s name?",
+      "found": "“BOCKER” peeks over the roof, just to the right of the pole.",
+      "ring": [0.3, 0.126, 0.18, 0.085],
+      "loupe": [0.45, 0.52, 0.39],
+      "next": "Follow Main to the Isaak store",
+      "sources": ["jubilee-book", "map-1893"]
     },
     {
       "id": "store",
@@ -182,7 +196,7 @@
       "title": "A door on the corner",
       "year": 1898,
       "photo": "bank",
-      "text": "We’ve come south from the depot to Main and Market. Across Main from the Knickerbocker Hotel stands the [Bank of Eureka](/history/bank-of-eureka). Charles Pfeffer opened it and put his brother-in-law William Bramaier in charge. They’re the two men who opened the roller mill. Keep your eye on the door as we move ahead fifteen years.",
+      "text": "We’ve come south from the depot to Main and Market. Across Main from the hotel stands the [Bank of Eureka](/history/bank-of-eureka). Charles Pfeffer opened it and put his brother-in-law William Bramaier in charge. They’re the two men who opened the roller mill. Keep your eye on the door as we move ahead fifteen years.",
       "try": "Does the bank door face Main or Market?",
       "found": "Both. The builders cut across the corner so the door looks straight into the intersection.",
       "ring": [0.385, 0.465, 0.185, 0.34],
