@@ -8,7 +8,7 @@ facts:
 ---
 # Gottlieb Isaak
 
-Gottlieb Isaak (1860–1947) was a farmer and blacksmith who emigrated from Bessarabia in 1886 and homesteaded south of Kulm, North Dakota. He left an account of the journey and his first years on the prairie, published in 1999.[^memoir] He was a son of [Christian Isaak](christian-isaak-1821.md) and a grandson of [Johann Michael Isaak](johann-michael-isaak-1794.md). [Gottlieb Isaak (1834–1921)](gottlieb-isaak-1834.md) was his father’s first cousin.
+Gottlieb Isaak (1860–1947) was a farmer and blacksmith who emigrated from Bessarabia in 1886 and homesteaded south of [Kulm, North Dakota](kulm-north-dakota.md). He left an account of the journey and his first years on the prairie, published in 1999.[^memoir] He was a son of [Christian Isaak](christian-isaak-1821.md) and a grandson of [Johann Michael Isaak](johann-michael-isaak-1794.md). [Gottlieb Isaak (1834–1921)](gottlieb-isaak-1834.md) was his father’s first cousin.
 
 ## Bessarabia
 

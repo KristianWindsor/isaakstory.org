@@ -7,7 +7,7 @@ facts:
 ---
 # Adam Sailer
 
-Adam Sailer (1864–1910) was a merchant and banker who emigrated from Crimea to Dakota Territory. He sold hardware in [Eureka, South Dakota](eureka-south-dakota.md) and later kept a general store in Mannhaven, North Dakota. He was treasurer of Mercer County, helped organize the Mercer County State Bank and served as president of the Stanton State Bank.[^birth][^zero][^shop][^treasurer][^store][^banks]
+Adam Sailer (1864–1910) was a merchant and banker who emigrated from Crimea to Dakota Territory. He sold hardware in [Eureka, South Dakota](eureka-south-dakota.md) and later kept a general store in [Mannhaven, North Dakota](mannhaven-north-dakota.md). He was treasurer of Mercer County, helped organize the Mercer County State Bank and served as president of the Stanton State Bank.[^birth][^zero][^shop][^treasurer][^store][^banks]
 
 ## From Crimea to Dakota
 

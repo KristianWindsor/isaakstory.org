@@ -29,7 +29,7 @@ By 1874 Simon Schulz and his wife Karolina Gross lived at Sofiental. Two cousins
 
 Daniel and Dorothea Schulz, whose son Nathanael was born at Sofiental, came to America in 1874. They settled three miles from the future town of Menno. In 1876 August Schultz, his wife Louise Gross and four children crossed on the same ship as Gottlieb’s younger brother [Johann Isaak](johann-isaak-1842.md). August and Louise farmed west of Menno, in what became Kaylor Township. Daniel may have been an older brother of Louise Isaak. August’s relationship to her is unknown.[^menno][^kaylor]
 
-Simon and Karolina crossed from Antwerp with five children on the *Vaderland* in May 1877. Another Sofiental couple, Martin and Dorothea Herrmann, were aboard with their children.[^vaderland][^sofia]
+Simon and Karolina crossed from Antwerp with five children on the [*Vaderland*](vaderland.md) in May 1877. Another Sofiental couple, Martin and Dorothea Herrmann, were aboard with their children.[^vaderland][^sofia]
 
 A [dispute over the rent](sofiental-rent-dispute-1873.md) after the failed harvest of 1873 convinced Gottlieb Isaak to leave. He also feared his sons would be called up for military service. When the Isaaks reached [Yankton](yankton-dakota-territory.md), it was Johann Isaak who met them and gave them shelter.[^memoir]
 

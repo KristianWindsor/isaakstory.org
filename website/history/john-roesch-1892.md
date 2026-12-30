@@ -15,7 +15,7 @@ John Roesch (1892–1982) was the eldest surviving son of [Friedrich Roesch](fri
 
 John was born on July 6, 1892. His parents left [Glückstal](glueckstal.md) in 1898 with John and his younger sister [Rose](rose-roesch-schumacher-1896.md). John was six and Rose was two.[^dates][^early][^arrival]
 
-At a reunion in a Roscoe park in the 1970s, John’s niece Sally Roesch Wagner brought a recorder. John described the wagon in which the family set out and how the hired girl hid a man under her skirt. When the relatives spoke of the little boy the family had buried in Russia, Sally remembered, everyone began to cry.[^tape]
+At a reunion in a Roscoe park in the 1970s, John’s niece [Sally Roesch Wagner](sally-roesch-wagner-1942.md) brought a recorder. John described the wagon in which the family set out and how the hired girl hid a man under her skirt. When the relatives spoke of the little boy the family had buried in Russia, Sally remembered, everyone began to cry.[^tape]
 
 ## War and farming
 

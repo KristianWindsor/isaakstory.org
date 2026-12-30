@@ -46,11 +46,11 @@ The steamship [*Mosel*](mosel.md#isaak-passengers) reached New York on April 13,
 - her brother [Wilhelm Schulz](wilhelm-schulz-1834.md), with his wife and eight children
 - three probable sisters, Karoline Tiede, Friederike Radke and Maria Leischner, with their husbands and eleven children between them
 
-Simon Schulz and Karolina Gross had crossed on the *Vaderland* with five children in May 1877. The Simon on the *Mosel* was their nephew, Wilhelm’s son.[^simon][^younger]
+Simon Schulz and Karolina Gross had crossed on the [*Vaderland*](vaderland.md) with five children in May 1877. The Simon on the *Mosel* was their nephew, Wilhelm’s son.[^simon][^younger]
 
 ## Dakota
 
-The family settled in Milltown Township, near what became Parkston, South Dakota. By June 1880 Louise’s parents lived nearby with Wilhelm and Susanne. Simon and Karolina, the Radkes and the Leischners [farmed in the same township](schulz-family.md#the-farms-in-dakota). Martin Leischner was by then a widower with four children, the youngest four years old. Louise, at forty-two, had a month-old son, Emanuel, her last child.[^census-1880]
+The family settled in Milltown Township, near what became [Parkston, South Dakota](parkston-south-dakota.md). By June 1880 Louise’s parents lived nearby with Wilhelm and Susanne. Simon and Karolina, the Radkes and the Leischners [farmed in the same township](schulz-family.md#the-farms-in-dakota). Martin Leischner was by then a widower with four children, the youngest four years old. Louise, at forty-two, had a month-old son, Emanuel, her last child.[^census-1880]
 
 In 1886 she moved again to follow her grown children to Mercer County in what is now North Dakota.[^move-north] Gottlieb remembered going by train to Hebron. His obituary says the family traveled by ox wagon while the livestock and implements went by rail.[^train] When she and Gottlieb saw the hills there, they agreed: “In this place we do not want to die.”[^memoir] They wintered instead on new land near the Missouri River. So many visitors came through that fall that every meal had to be served in two sittings, and guests slept on hay spread over the floor.[^memoir]
 
@@ -62,7 +62,7 @@ On December 17, 1904, [Zion Lutheran Church](zion-lutheran-church-eureka.md) hel
 
 She had been in pain for years, and it became so severe that she couldn’t leave her bed.[^memoir] She was ill when her son Daniel came to Eureka to spend Good Friday, April 21, 1905, with his parents. He was living in Jewell, North Dakota, with his sister Antonia and her husband, [Otto Bruntsch](otto-bruntsch-1874.md), who had a two-week-old son.[^april] Louise died at eight in the morning on Monday, May 1, at the age of sixty-seven, and was buried that Wednesday in [Zion Lutheran Cemetery](zion-lutheran-cemetery-eureka.md) after a service led by [Heinrich Reinhardt](heinrich-reinhardt.md). Emanuel reached Eureka in time. Her daughter [Magdalena](magdalena-isaak-sailer-1869.md), traveling with two children from North Dakota, arrived two days after the funeral.[^death]
 
-Her death notice in *Die Eureka Post* closed with a poem that asks the family not to weep.[^obituary]
+Her death notice in [*Die Eureka Post*](die-eureka-post.md) closed with a poem that asks the family not to weep.[^obituary]
 
 ## References
 

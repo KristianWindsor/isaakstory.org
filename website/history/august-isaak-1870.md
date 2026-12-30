@@ -30,7 +30,7 @@ The trip took about four weeks. After a stay with George Kuch and a winter at th
 
 ## Farms and river towns
 
-In the fall of 1900 the Isaaks moved to Mannhaven for better schooling for their children. August bought grain for I. P. Baker, built a ferry and owned a share of a sawmill with Adam Sailer. In 1904 he bought a farm on the former Fort Stevenson military reservation, northwest of Mannhaven, and enlarged it over the years. It came to include two adjoining 320-acre tracts just south of a bend in the Missouri. He did much of the field work with a steam engine.[^story][^notice][^obit][^atlas]
+In the fall of 1900 the Isaaks moved to [Mannhaven](mannhaven-north-dakota.md) for better schooling for their children. August bought grain for I. P. Baker, built a ferry and owned a share of a sawmill with Adam Sailer. In 1904 he bought a farm on the former Fort Stevenson military reservation, northwest of Mannhaven, and enlarged it over the years. It came to include two adjoining 320-acre tracts just south of a bend in the Missouri. He did much of the field work with a steam engine.[^story][^notice][^obit][^atlas]
 
 August and his fellow farmers built the river town of Expansion. For a boat they built there, they hauled lumber from New Salem, much of it in seventy-foot lengths. August recalled that he and a hired man hitched eight horses to a load they estimated at 9,000 pounds. He blamed the failure of the town on its managers.[^story]
 

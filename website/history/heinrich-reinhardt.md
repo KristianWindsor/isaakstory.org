@@ -25,7 +25,7 @@ A diphtheria epidemic then spread from farm to farm across the district. Reinhar
 
 ## Church and town
 
-Reinhardt taught the blacksmith Johannes Klein, Gottlieb Isaak’s son-in-law, to read music, and Klein became the church organist.[^klein] He started the first Ladies Aid in 1900 and raised money to enlarge the church.[^zion] In 1904 he was president of the school board.[^school] He was also one of the pastors who brought Eureka Lutheran College to the town. It opened in 1910 and closed in 1933.[^college]
+Reinhardt taught the blacksmith Johannes Klein, Gottlieb Isaak’s son-in-law, to read music, and Klein became the church organist.[^klein] He started the first Ladies Aid in 1900 and raised money to enlarge the church.[^zion] In 1904 he was president of the school board.[^school] He was also one of the pastors who brought [Eureka Lutheran College](eureka-lutheran-college.md) to the town. It opened in 1910 and closed in 1933.[^college]
 
 He resigned in April 1913.[^zion] Looking back in 1937, he and Rosa sent “best wishes to all of you, dear people of Eureka.”[^memoir]
 

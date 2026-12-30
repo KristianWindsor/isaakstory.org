@@ -47,7 +47,7 @@ The mill was rebuilt, and Mewing moved to Mound City to run it. He was also the 
 
 ## Herreid and Seattle
 
-In 1903 Mewing moved to Herreid, a new town on the Soo Line, where he was postmaster and kept a grocery.[^obituary] In May 1905 he came through Eureka on his way to Deadwood, where he was to serve on a federal jury.[^jury] In March 1907 he set out for Vancouver, British Columbia, with his wife, their younger children and his father, Frederick, who was 87.[^vancouver] They soon went on to Seattle, where he sold real estate. He fell ill that fall and died of kidney disease on November 25.[^died]
+In 1903 Mewing moved to Herreid, a new Soo Line town named for [the governor](charles-n-herreid.md), where he was postmaster and kept a grocery.[^obituary] In May 1905 he came through Eureka on his way to Deadwood, where he was to serve on a federal jury.[^jury] In March 1907 he set out for Vancouver, British Columbia, with his wife, their younger children and his father, Frederick, who was 87.[^vancouver] They soon went on to Seattle, where he sold real estate. He fell ill that fall and died of kidney disease on November 25.[^died]
 
 His body was brought back to Linton, North Dakota, where two of his daughters lived. His lodge, the Ancient Order of United Workmen, wouldn’t pay his insurance until two members had seen the body. Linton had only one, so another had to come up from Campbell County.[^lodge] The local paper remembered Mewing as “a man of a happy disposition,” with “a deep sense of humor” and a gift for “taking things as they come.”[^obituary]
 

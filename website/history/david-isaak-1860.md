@@ -35,7 +35,7 @@ David’s health was already poor. He complained that farm work was too hard for
 
 In 1890 David became a partner in Mewing’s hardware business.[^family-1905] Two years later they built their store at Main and Second. His father, his brother [Solomon](solomon-isaak-1865.md) and his brother-in-law [Adam Sailer](adam-sailer-1864.md) all became partners, but the [store couldn’t support them all](mewing-isaak-hardware.md#the-partners). After his last partner, Hanna’s brother John Hetzler,[^hetzler] left in 1901, David ran the business with his children’s help. In 1913 he built an addition that doubled the shop’s width.[^store]
 
-He bought a lot at Third and Pfeffer Streets, a block from the store, for $100 and received the deed in November 1891.[^house] The family’s first house there had two rooms. It was later built into a bigger one.[^sketch] Among their neighbors in the second ward in 1900 was Charles N. Herreid, a lawyer who became governor of South Dakota the next year.[^census][^herreid]
+He bought a lot at Third and Pfeffer Streets, a block from the store, for $100 and received the deed in November 1891.[^house] The family’s first house there had two rooms. It was later built into a bigger one.[^sketch] Among their neighbors in the second ward in 1900 was [Charles N. Herreid](charles-n-herreid.md), a lawyer who became governor of South Dakota the next year.[^census][^herreid]
 
 In September 1905 David and Hanna went to St. Paul for the Minnesota State Fair. The same week he advertised a new Krell piano and “a fine, good organ” for sale.[^fair] In June 1910 he had his house and stable painted.[^paint]
 

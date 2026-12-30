@@ -13,7 +13,7 @@ Fred Roesch (1902–1994) was a South Dakota banker who became senior vice presi
 
 ## From the farm to the bank
 
-Fred was born on May 22, 1902, the first surviving son born to [Friedrich](friedrich-roesch-1867.md) and [Rosina Roesch](rosina-trefz-roesch-1869.md) after they left Russia. His daughter Sally recalled that he was named for an older brother who died in Russia.[^birth][^family]
+Fred was born on May 22, 1902, the first surviving son born to [Friedrich](friedrich-roesch-1867.md) and [Rosina Roesch](rosina-trefz-roesch-1869.md) after they left Russia. His daughter [Sally](sally-roesch-wagner-1942.md) recalled that he was named for an older brother who died in Russia.[^birth][^family]
 
 At seventeen Fred worked with his older brother [John](john-roesch-1892.md) on their father’s farm north of Roscoe. His first banking job was in Barnard. He moved to the Dakota National Bank in Aberdeen and joined First National when the banks combined in 1929.[^farm][^career]
 

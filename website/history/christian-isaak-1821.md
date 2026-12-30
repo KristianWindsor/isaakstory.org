@@ -43,7 +43,7 @@ The family spent the first winter in the summer kitchen on Johann’s farm. In M
 
 ## Later years
 
-“Here is land enough for my children’s children’s children,” Christian is said to have remarked when he saw the prairie. He taught Gottlieb the blacksmith’s trade and joined the Seventh-day Adventist church twelve miles south of Kulm, North Dakota.[^kulm]
+“Here is land enough for my children’s children’s children,” Christian is said to have remarked when he saw the prairie. He taught Gottlieb the blacksmith’s trade and joined the Seventh-day Adventist church twelve miles south of [Kulm, North Dakota](kulm-north-dakota.md).[^kulm]
 
 He made his home with Gottfried. In June 1900, at 79, he was living there with Gottfried, Gottfried’s wife [Caroline Leischner](gottfried-isaak-1868.md#caroline-leischner) and four of their children. Christian could read and write but spoke no English.[^census] He often walked the seven miles to Gottlieb’s farm and preferred oxen to horses. In 1909 his grandson Otto drove him home in an automobile, the first he had seen.[^kulm]
 

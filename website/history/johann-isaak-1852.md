@@ -9,7 +9,7 @@ facts:
 ---
 # Johann Isaak
 
-Johann Isaak (1852–1907), known in America as John K. Isaak, was a farmer from Kulm in Bessarabia who emigrated to Dakota Territory in 1880 and homesteaded southwest of Parkston, South Dakota. His father, [Christian Isaak](christian-isaak-1821.md), and his brothers [Gottlieb](gottlieb-isaak-1860.md) and [Gottfried](gottfried-isaak-1868.md) joined him there in 1886. [Johann Isaak (1842–1926)](johann-isaak-1842.md), who also lived near Parkston, was his father’s first cousin.
+Johann Isaak (1852–1907), known in America as John K. Isaak, was a farmer from Kulm in Bessarabia who emigrated to Dakota Territory in 1880 and homesteaded southwest of [Parkston, South Dakota](parkston-south-dakota.md). His father, [Christian Isaak](christian-isaak-1821.md), and his brothers [Gottlieb](gottlieb-isaak-1860.md) and [Gottfried](gottfried-isaak-1868.md) joined him there in 1886. [Johann Isaak (1842–1926)](johann-isaak-1842.md), who also lived near Parkston, was his father’s first cousin.
 
 ## Bessarabia
 

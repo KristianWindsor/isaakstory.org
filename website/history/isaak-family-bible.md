@@ -13,7 +13,7 @@ In 1904 the Zion Lutheran congregation in [Eureka, South Dakota](eureka-south-da
 
 ## A gift from the congregation
 
-Pastor [Heinrich Reinhardt](heinrich-reinhardt.md) presented the Bible to the couple after the service marking [their golden wedding](zion-lutheran-church-eureka.md#the-golden-wedding) on December 17, 1904. The local German newspaper, *Die Eureka Post*, described it as “eine hochfeine und prachtvolle Bibel,” a very fine and splendid Bible. Relatives and friends made a separate gift of $125.[^wedding]
+Pastor [Heinrich Reinhardt](heinrich-reinhardt.md) presented the Bible to the couple after the service marking [their golden wedding](zion-lutheran-church-eureka.md#the-golden-wedding) on December 17, 1904. The local German newspaper, [*Die Eureka Post*](die-eureka-post.md), described it as “eine hochfeine und prachtvolle Bibel,” a very fine and splendid Bible. Relatives and friends made a separate gift of $125.[^wedding]
 
 Four days later the newspaper printed a note of thanks to the guests, signed “Gottlieb Isaak und Frau.”[^thanks]
 

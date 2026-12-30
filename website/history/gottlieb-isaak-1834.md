@@ -10,7 +10,7 @@ facts:
 ---
 # Gottlieb Isaak
 
-Gottlieb Isaak (1834–1921) was a Black Sea German farmer and merchant who emigrated from Bessarabia to Dakota Territory in 1878. He homesteaded near Parkston, South Dakota, farmed in Mercer County, North Dakota, and became a partner in his son [David](david-isaak-1860.md)’s hardware store in [Eureka, South Dakota](eureka-south-dakota.md). His [autobiography](gottlieb-isaak-autobiography.md), written in 1914, describes the family’s life in Russia and their first years in America.
+Gottlieb Isaak (1834–1921) was a Black Sea German farmer and merchant who emigrated from Bessarabia to Dakota Territory in 1878. He homesteaded near [Parkston, South Dakota](parkston-south-dakota.md), farmed in Mercer County, North Dakota, and became a partner in his son [David](david-isaak-1860.md)’s hardware store in [Eureka, South Dakota](eureka-south-dakota.md). His [autobiography](gottlieb-isaak-autobiography.md), written in 1914, describes the family’s life in Russia and their first years in America.
 
 ![Studio portrait of an older couple seated, the man with a short beard and a dark suit, with a boy and a young woman standing behind them](../img/photos/1890-gottlieb-louise-isaak-family.jpg)
 
