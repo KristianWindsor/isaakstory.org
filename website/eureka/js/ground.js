@@ -5,6 +5,7 @@ import { live } from './light.js';
 import { air, HAZE, LOOK } from './materials.js';
 import { bounds, centroid, clamp, lerp, smooth, area } from './kit.js';
 import { paintStrip, readStrip, SOUTH } from './cemetery-plan.js';
+import { RAIL_FRAME, REACH, farLines, railStrip } from './railway.js';
 
 // USGS 3DEP samples from the cemetery dossier, west to east. The 200-foot
 // township grid misses both the knoll and the hollow between it and the road.
@@ -103,7 +104,7 @@ export function paintMasks(survey, town, scale, site) {
   h.globalCompositeOperation = 'lighter';
   for (const c of survey.coverage) fill(h, c, 'rgb(0,255,0)');
   const tex = (c) => { const t = new THREE.CanvasTexture(c); t.flipY = false; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 8; return t; };
-  return { main: tex(main), aux: tex(aux), zion: tex(paintStrip(year, scale)), lake: +(year >= town.lake.since) };
+  return { main: tex(main), aux: tex(aux), zion: tex(paintStrip(year, scale)), lake: +(year >= town.lake.since), far: farLines(town.railway, year) };
 }
 
 /** The lake painted once: water in red, wet shore in green. */
@@ -116,19 +117,22 @@ function paintLake(lake) {
 }
 
 function grid() {
-  const run = (a, b, step) => { const v = []; for (let x = a; x <= b + 0.1; x += step) v.push(x); let s = step, lo = a, hi = b; while (hi < 62000) { s *= 1.17; hi += s; v.push(hi); } s = step; while (lo > -62000) { s *= 1.17; lo -= s; v.unshift(lo); } return v; };
-  return [run(-1900, 2100, 25), run(-1700, SOUTH, 25)];
+  // 25 feet over the town, then wider and wider out to the horizon. Where the rails run on past the town, out to c
+  // and d, the spacing stops growing at 100 feet. The ground nearest the town keeps its old vertices either way.
+  const run = (a, b, step, [c, d]) => { const v = []; for (let x = a; x <= b + 0.1; x += step) v.push(x); let s = step, lo = a, hi = b; while (hi < 62000) { s = hi < d ? Math.min(s * 1.17, 100) : s * 1.17; hi += s; v.push(hi); } s = step; while (lo > -62000) { s = lo > c ? Math.min(s * 1.17, 100) : s * 1.17; lo -= s; v.unshift(lo); } return v; };
+  return [run(-1900, 2100, 25, [-1900, 2900]), run(-1700, SOUTH, 25, [REACH.z0 - 200, REACH.z1 + 200])];
 }
 
 export class Ground extends THREE.Mesh {
-  constructor(terrain, skins, lake) {
+  constructor(terrain, skins, lake, railway) {
     const [xs, zs] = grid(), nx = xs.length, nz = zs.length, pos = new Float32Array(nx * nz * 3), nor = new Float32Array(nx * nz * 3), idx = new Uint32Array((nx - 1) * (nz - 1) * 6), H = (x, z) => terrain.height(x, z);
     let k = 0; for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++, k += 3) { const x = xs[i], z = zs[j], e = Math.max(12, Math.max(Math.abs(x), Math.abs(z)) * 0.012), y = H(x, z), a = (H(x - e, z) - H(x + e, z)) / (2 * e), b = (H(x, z - e) - H(x, z + e)) / (2 * e), l = Math.hypot(a, 1, b); const far = Math.hypot(x, z), drop = far > 20000 ? -Math.pow((far - 20000) / 5280, 2) * 0.67 : 0; pos[k] = x; pos[k + 1] = y + drop; pos[k + 2] = z; nor[k] = a / l; nor[k + 1] = 1 / l; nor[k + 2] = b / l; }
     k = 0; for (let j = 0; j + 1 < nz; j++) for (let i = 0; i + 1 < nx; i++) { const a = j * nx + i; idx[k++] = a; idx[k++] = a + nx; idx[k++] = a + 1; idx[k++] = a + 1; idx[k++] = a + nx; idx[k++] = a + nx + 1; }
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); geo.setIndex(new THREE.BufferAttribute(idx, 1));
     const blank = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); blank.needsUpdate = true;
-    const shore = paintLake(lake), u = {
+    const shore = paintLake(lake), strip = railStrip(railway), u = {
       uLake: { value: shore.t }, uLakeBox: { value: new THREE.Vector4(...shore.box) }, uLakeFull: { value: 0 }, uZion: { value: blank },
+      uRail: { value: strip?.texture || blank }, uRailBox: { value: new THREE.Vector4(...(strip?.box || [0, 0, 1, 1])) }, uFar: { value: new THREE.Vector2() },
       uGround: { value: skins.color }, uMean: { value: skins.mean }, uRelief: { value: skins.relief }, uMainA: { value: blank }, uMainB: { value: blank }, uAuxA: { value: blank }, uAuxB: { value: blank }, uBlend: { value: 0 },
       uFrame: { value: new THREE.Vector4(MASK.x, MASK.z, MASK.w, MASK.d) }, uSection: { value: new THREE.Vector3(SECTION.x, SECTION.z, SECTION.mile) },
       uGrassA: { value: new THREE.Color(0xbfa164) }, uGrassB: { value: new THREE.Color(0x97824e) }, uStraw: { value: new THREE.Color(0xd2b571) }, uSoil: { value: new THREE.Color(0x6a5642) }, uDirt: { value: new THREE.Color(0xa89173) }, uGreen: { value: 0 }, uCrop: { value: 0 }, uVeil: { value: 1 }, uAlt: { value: 500 },
@@ -140,8 +144,10 @@ export class Ground extends THREE.Mesh {
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWorld;').replace('#include <project_vertex>', 'vWorld = transformed;\n#include <project_vertex>');
       s.fragmentShader = s.fragmentShader.replace('#include <common>', /* glsl */`#include <common>
         precision highp sampler2DArray; varying vec3 vWorld; uniform sampler2DArray uGround, uRelief; uniform vec3 uMean[8]; uniform sampler2D uMainA, uMainB, uAuxA, uAuxB, uNoise; uniform vec4 uFrame, uLakeBox; uniform float uLakeFull; uniform sampler2D uLake; uniform vec3 uSection, uGrassA, uGrassB, uStraw, uSoil, uDirt; uniform float uBlend, uGreen, uCrop, uSnow, uCloud, uTime, uVeil, uAlt; ${HAZE} ${LOOK}
-        uniform sampler2D uZion;
-        float gAo; vec2 gBump; float gShade; float gWater;
+        uniform sampler2D uZion, uRail; uniform vec4 uRailBox; uniform vec2 uFar; ${RAIL_FRAME}
+        float gAo; vec2 gBump; float gShade; float gWater; float gRow;
+        // ballast on the railway beyond the town: d feet from the centre, f feet to a pixel
+        float railBed( float d, float f ) { d = abs( d ); return 0.53 * clamp( ( 5.5 - d ) / f + 0.5, 0.0, 1.0 ) * min( 1.0, 11.0 / f ) + 0.47 * clamp( ( 8.5 - d ) / f + 0.5, 0.0, 1.0 ) * min( 1.0, 17.0 / f ); }
         float hash( vec2 p ) { vec3 q = fract( vec3( p.xyx ) * 0.1031 ); q += dot( q, q.yzx + 33.33 ); return fract( ( q.x + q.y ) * q.z ); }
         float gFar, gBumpy;
         // Most of the ground is one or two materials. Look each one up only where it shows, because this shader is most of the work of a frame.
@@ -158,6 +164,16 @@ export class Ground extends THREE.Mesh {
         ${readStrip}
         mask.rg = max( mask.rg, zion.rg );
         aux.b = max( aux.b, zion.b );
+        // The railway past the town, south and (from 1902) north, and the strip of railway land beside it. Its
+        // texture has no mipmaps, so it can be read only where the line runs; a foot across the line is a foot
+        // of ground, so the ground's own footprint tells how wide a pixel is.
+        vec2 rf = ( railFrame( w ) - uRailBox.xy ) / uRailBox.zw; float foot = max( length( fwidth( w ) ), 0.05 ); gRow = 0.0;
+        if ( uFar.x + uFar.y > 0.0 && rf.x > 0.0 && rf.y > 0.0 && rf.x < 1.0 && rf.y < 1.0 ) {
+          vec4 r4 = textureLod( uRail, rf, 0.0 );
+          float dS = ( r4.r * 255.0 - 128.0 ) * 0.5, dN = ( r4.b * 255.0 - 128.0 ) * 0.5, kS = smoothstep( 0.85, 1.0, r4.g ) * uFar.x, kN = smoothstep( 0.85, 1.0, r4.a ) * uFar.y;
+          mask.b = max( mask.b, max( kS * railBed( dS, foot ), kN * railBed( dN, foot ) ) );
+          gRow = max( kS * ( 1.0 - smoothstep( 44.0, 52.0, abs( dS ) ) ), kN * ( 1.0 - smoothstep( 44.0, 52.0, abs( dN ) ) ) );
+        }
         vec4 n1 = texture2D( uNoise, w / 2300.0 ), n2 = texture2D( uNoise, w / 310.0 ), n3 = texture2D( uNoise, w / 37.0 );
         gFar = smoothstep( 500.0, 2600.0, far ) * 0.92; gBumpy = 1.0 - smoothstep( 60.0, 900.0, far ); vec2 ta = w / 24.0, tb = mat2( 0.8, 0.6, -0.6, 0.8 ) * w / 57.0; float tm = smoothstep( 0.35, 0.65, n2.b ); vec4 da = slopes( ta ), db = slopes( tb );
         gBump = vec2( 0.0 );
@@ -167,7 +183,7 @@ export class Ground extends THREE.Mesh {
         float strip = hash( quarter + 3.1 ) < 0.5 ? cell.x * 7.0 + floor( f.x * 2.0 ) : cell.y * 13.0 + floor( f.y * 2.0 );
         float pickField = hash( quarter * 1.7 + strip * 0.31 + 9.7 ), tilled = step( 0.42, hash( quarter + 17.0 ) ) * outside; vec2 school = step( abs( sc - vec2( 0.5, -0.5 ) ), vec2( 0.5 ) ); tilled *= 1.0 - school.x * school.y;
         vec2 e = min( f, 1.0 - f ) * uSection.z / 4.0; tilled *= smoothstep( 16.0, 30.0, min( e.x, e.y ) + ( n3.g - 0.5 ) * 9.0 );
-        tilled *= 1.0 - zion.b;
+        tilled *= ( 1.0 - zion.b ) * ( 1.0 - gRow );
         float isPlow = step( 0.66, pickField ), isStubble = step( pickField, 0.66 ) * step( 0.16, pickField );
         vec2 toLine = abs( fract( sc + 0.5 ) - 0.5 ) * uSection.z; float lane = min( toLine.x, toLine.y );
         float track = outside * ( 1.0 - smoothstep( 7.0, 13.0, lane + ( n2.g - 0.5 ) * 7.0 ) ) * 0.62 * smoothstep( 1.5, 4.0, lane + 1.4 );
@@ -240,5 +256,5 @@ export class Ground extends THREE.Mesh {
     super(geo, mat); this.receiveShadow = true; this.frustumCulled = false; this.u = u;
   }
   /** Show one survey's streets and yards, or fade between two. */
-  show(a, b = a, blend = 0) { const u = this.u; u.uMainA.value = a.main; u.uAuxA.value = a.aux; u.uMainB.value = b.main; u.uAuxB.value = b.aux; u.uBlend.value = blend; u.uZion.value = a.zion; u.uLakeFull.value = a.lake; }
+  show(a, b = a, blend = 0) { const u = this.u; u.uMainA.value = a.main; u.uAuxA.value = a.aux; u.uMainB.value = b.main; u.uAuxB.value = b.aux; u.uBlend.value = blend; u.uZion.value = a.zion; u.uLakeFull.value = a.lake; u.uFar.value.set(...a.far.map(Number)); }
 }
