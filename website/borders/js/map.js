@@ -5,13 +5,13 @@ import { CELL, Taken, USED, code, findRoom, readCells } from './labels.js';
 // Muted tints of six hues, as on an old hand-colored atlas. Neighbors differ in lightness as well as hue, so that
 // color-blind readers can tell them apart. Everyone else is neutral.
 export const COLORS = {
-    de: '#b5cde1', dd: '#9ab1ca', pl: '#d4a8ae', cr: '#d4a8ae', ru: '#6e9386',
-    at: '#e3d099', tr: '#cda288', ro: '#c6c0dd',
+    de: '#c0dbf3', dd: '#a4bfdb', pl: '#fad3db', cr: '#fad3db', ru: '#94b9ac',
+    at: '#deca97', tr: '#bb9988', ro: '#aba8ca',
 };
 // Deeper shades of the same hues, for the band inside each border and for stripes
 export const EDGES = {
-    de: '#7395b1', dd: '#62809d', pl: '#af7780', cr: '#af7780', ru: '#396154',
-    at: '#b59e5f', tr: '#a36f54', ro: '#8f87ae',
+    de: '#7aa0c0', dd: '#6688a8', pl: '#c28491', cr: '#c28491', ru: '#508071',
+    at: '#a8935d', tr: '#8d6654', ro: '#76739d',
 };
 // The globe's paper, sea and shore
 const NEUTRAL = '#e9dfc8', OUTSIDE = '#f3ecdc', SEA = '#d2dedb', SHORE = '#4f6d70', RIVER = '#6f97a3';
@@ -399,8 +399,10 @@ export class MapView {
             taken.add(x - foot, Math.min(head, y - foot), x + foot, y + foot);
         }
         this.markers.reverse();
+        // A family place stands in for a town under its marker, as Brandenburg does for Berlin
         const towns = this.cities.map(city => ({ rank: city.rank, name: inYear(city.names, year), spot: this.toScreen(city.at) }))
-            .filter(({ name, rank, spot }) => name && rank <= this.rank && within(spot, 0));
+            .filter(({ name, rank, spot }) => name && rank <= this.rank && within(spot, 0)
+                && !this.markers.some(m => Math.hypot(m.x - spot[0], m.y - spot[1]) < m.r + 2));
         // Country names keep clear of the main towns if the map is wide enough
         const kept = towns.filter(({ rank }) => rank === 1 && this.w > 700);
         for (const { spot: [x, y] } of kept) taken.add(x - 4, y - 4, x + 4, y + 4);
