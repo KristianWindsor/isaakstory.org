@@ -20,6 +20,6 @@ Choose the successor by reading both texts. If a chapter was split, that is usua
 
 ## Add a page
 
-The [router](../website/index.php) finds chapters, articles, galleries (`website/img/*.md`) and any folder with an `index.html` by itself, and `/sitemap.xml` lists what it finds. Only a page of another kind needs a route in the router and a line in [sitemap.php](../website/lib/sitemap.php). Every page names its own address in a canonical link, which an `index.html` has to include itself.
+The [router](../website/index.php) finds chapters, articles and any folder with an `index.html` by itself, and `/sitemap.xml` lists what it finds. Only a page of another kind needs a route in the router and a line in [sitemap.php](../website/lib/sitemap.php). Every page names its own address in a canonical link, which an `index.html` has to include itself.
 
 The homepage doesn’t find new pages. [Add an entry](homepage.md#add-an-entry) in the same pull request, with a picture. `scripts/check.sh` fails if a page at the top level isn’t linked there. The novel is left out on purpose, and [check-urls.php](../scripts/check-urls.php) names it as the exception.

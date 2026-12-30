@@ -49,11 +49,17 @@ if (is_file(__DIR__ . $uri) && !preg_match('~\.php$~i', $uri)) {
 ob_start('ob_gzhandler'); // Everything below is a page
 
 $novelDir = __DIR__ . '/novel/';
-$imgDir   = __DIR__ . '/img/';
 $slug     = trim($uri, '/');
 
 if ($uri === '/novel' || $uri === '/history') {
     header("Location: $uri/", true, 301);
+    exit;
+}
+
+// The photo and map galleries, retired in December 2026, lead to the pages that show their pictures now
+$retired = ['photo-gallery' => '/history/', 'map-gallery' => '/borders/'];
+if (isset($retired[$slug])) {
+    header("Location: {$retired[$slug]}", true, 301);
     exit;
 }
 
@@ -68,9 +74,6 @@ if (in_array($slug, $interactive, true)) {
     exit;
 }
 
-// Any Markdown file beside the pictures is a gallery
-$galleries = array_map(fn($f) => basename($f, '.md'), glob($imgDir . '*.md'));
-
 $files = glob($novelDir . 'chapter*.md');
 usort($files, function ($a, $b) {
     preg_match('/(\d+)/', basename($a), $ma);
@@ -81,7 +84,7 @@ $chapters = array_map(fn($f) => basename($f, '.md'), $files);
 
 if ($uri === '/sitemap.xml') {
     require __DIR__ . '/lib/sitemap.php';
-    serveSitemap($interactive, $chapters, $galleries);
+    serveSitemap($interactive, $chapters);
     exit;
 }
 
@@ -122,10 +125,7 @@ $chapter     = null;
 $contentFile = null;
 $pageType    = 'home';
 
-if (in_array($slug, $galleries, true)) {
-    $pageType    = 'gallery';
-    $contentFile = "$imgDir$slug.md";
-} elseif ($slug === 'novel') {
+if ($slug === 'novel') {
     $pageType = 'novel';
 } elseif (preg_match('~^novel/(chapter\d+(?:-[a-z0-9]+)*)$~', $slug, $match) && in_array($match[1], $chapters, true)) {
     $chapter     = $match[1];
@@ -134,11 +134,6 @@ if (in_array($slug, $galleries, true)) {
 } elseif ($slug !== '' || $asked !== '') {
     $pageType = 'missing';
     http_response_code(404);
-}
-
-if ($pageType === 'gallery' && $uri !== "/$slug") {
-    header("Location: /$slug", true, 301);
-    exit;
 }
 
 function chapterInfo(string $file): array {
@@ -172,16 +167,15 @@ function addDropCap(string $html): string {
     }, $html, 1);
 }
 
-// The pictures of a chapter or gallery load as the reader nears them, so keep their places
-function sizeImages(string $html, bool $gallery): string {
+// The pictures of a chapter load as the reader nears them, so keep their places
+function sizeImages(string $html): string {
     $first = true;
-    return preg_replace_callback('~<img (src="(/img/[^"]+)")~', function ($match) use (&$first, $gallery) {
+    return preg_replace_callback('~<img (src="(/img/[^"]+)")~', function ($match) use (&$first) {
         $size = is_file(__DIR__ . $match[2]) ? getimagesize(__DIR__ . $match[2]) : false;
         if (!$size) {
             return $match[0];
         }
-        // Fit a whole portrait and its caption on the gallery page.
-        $scale = min(1, 608 / $size[0], $gallery ? 608 / $size[1] : 1);
+        $scale = min(1, 608 / $size[0]);
         $lazy = $first ? '' : 'loading="lazy" ';
         $first = false;
         return sprintf('<img width="%d" height="%d" %s%s', round($size[0] * $scale), round($size[1] * $scale), $lazy, $match[1]);
@@ -205,8 +199,6 @@ if ($chapter !== null) {
     }
 } elseif ($pageType === 'novel') {
     $pageTitle = 'The Novel | IsaakStory.org';
-} elseif ($pageType === 'gallery') {
-    $pageTitle = ucwords(str_replace('-', ' ', $slug)) . ' | IsaakStory.org';
 } elseif ($pageType === 'missing') {
     $pageTitle = 'Page not found | IsaakStory.org';
 }
@@ -220,7 +212,7 @@ if ($contentFile !== null) {
         $behind = historyBehind($chapter);
         $content = addDropCap($content);
     }
-    $content = screenCopies(sizeImages($content, $pageType === 'gallery'));
+    $content = screenCopies(sizeImages($content));
 }
 ?>
 <!DOCTYPE html>
@@ -342,19 +334,7 @@ if ($contentFile !== null) {
                     centuries to see who ruled the places the family left behind.</p>
             </div>
         </section>
-        <section class="entry">
-            <img src="/home/photographs.webp" width="960" height="720" loading="lazy"
-                 alt="Little Allegra in her grandmother’s arms, beside her grandfather holding a lamb. A sheep blurs past in front of them.">
-            <div>
-                <h2><a href="/photo-gallery">Photographs</a></h2>
-                <p>Allegra in her grandmother’s arms, the town band her father played in, and
-                    a wheat market crowded with wagons.</p>
-            </div>
-        </section>
     </main>
-<?php if (is_file($imgDir . 'map-gallery.md')): ?>
-    <footer><a href="/map-gallery">Map Gallery</a></footer>
-<?php endif; ?>
     <template id="ahead">
         <?= fetchAhead('eureka') ?>
 
