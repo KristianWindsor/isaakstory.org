@@ -206,4 +206,14 @@ foreach ($links[1] as $file) {
     checkBorders(is_file($file), "The page links to a missing file: $file");
 }
 
+// The relief comes from the globe's files, and must sit where the globe puts it
+$base = json_decode(file_get_contents('website/globe/data/base.json'), true, 512, JSON_THROW_ON_ERROR);
+preg_match_all("~file: 'relief-([a-z]+)', box: \[([^\]]+)\]~", file_get_contents('website/borders/js/relief.js'), $sheets, PREG_SET_ORDER);
+checkBorders(count($sheets) === 2, 'The relief needs its world and European sheets');
+foreach ($sheets as [, $name, $box]) {
+    checkBorders(is_file("website/globe/data/relief-$name.webp"), "Missing relief sheet: $name");
+    checkBorders(array_map('floatval', explode(',', $box)) === array_map('floatval', $base['relief'][$name] ?? []),
+        "The relief sheet $name has other bounds in website/globe/data/base.json");
+}
+
 echo count($map['regions']), ' regions, ', count($years), ' events and ', array_sum(array_map('count', $expected)), " known rulers checked\n";

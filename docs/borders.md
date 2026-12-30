@@ -14,6 +14,12 @@ Everything readable is in [story.json](../website/borders/data/story.json). A li
 - `places` holds the family’s places. `from` and `to` are the years the family lived there, when the place gets the large pin.
 - `cities` holds the towns. A lower `rank` appears earlier when zooming in.
 
+## Change the look
+
+The page uses the paper, ink and controls of [the globe](globe.md), and [borders.css](../website/borders/borders.css) starts with the same colors. The map's colors are at the top of [map.js](../website/borders/js/map.js). Each of the six main countries has a soft tint and a deeper shade for the band inside its borders and for stripes. The tints differ in lightness as well as hue, so that readers with any common kind of color blindness can tell neighbors apart. Check a new color against its neighbors before using it.
+
+The hills come from the globe's `relief-world.webp` and `relief-europe.webp`. [relief.js](../website/borders/js/relief.js) reprojects them once the map is showing, and their bounds there must match `relief` in the globe's `base.json`. The relief fades when zoomed in closer than its pixels.
+
 ## Change a border
 
 Describe the change in a file and run the script on it. This needs [uv](https://docs.astral.sh/uv/).
@@ -38,4 +44,4 @@ The file was built from OpenHistoricalMap and Natural Earth. Coordinates are ten
 
 ## Check it
 
-Run `scripts/check.sh`. It confirms that outlines close, years are in order, every state has a name, and well-known towns have the right ruler in key years. Then open the page. Try the slider, the play button and a few places, and look at it on a narrow touchscreen.
+Run `scripts/check.sh`. It confirms that outlines close, years are in order, every state has a name, and well-known towns have the right ruler in key years. Then open the page. Try the slider, the play button and a few places, and look at it on a narrow touchscreen. Drag the map around to check that it still moves smoothly.

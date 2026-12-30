@@ -1,6 +1,7 @@
 import { Atlas } from './atlas.js';
 import { inYear, project } from './geo.js';
-import { MapView, color, marker, stripes } from './map.js';
+import { EDGES, FRAME, MapView, color, marker, stripes } from './map.js';
+import { loadRelief } from './relief.js';
 import { articleOn, fill, readingLink } from '../../history/links.js';
 
 const $ = id => document.getElementById(id);
@@ -43,6 +44,7 @@ function show(name) {
 function setYear(next, { quiet = false } = {}) {
     year = Math.min(2000, Math.max(1700, Math.round(next)));
     slider.value = year;
+    slider.style.setProperty('--now', (year - 1700) / 300);
     $('year').textContent = year;
     slider.setAttribute('aria-valuetext', `${year}`);
     map.show(year, !quiet && !still.matches);
@@ -70,6 +72,7 @@ function write() {
     $('titles').replaceChildren(...story.countries.map(country => {
         const title = inYear(country.titles, year), ruler = inYear(country.rulers, year), chip = el('span', { className: 'chip' });
         chip.style.background = color(country.id);
+        chip.style.borderColor = EDGES[country.id];
         const name = el('dd', { textContent: title, className: title.startsWith('No ') ? 'gone' : '' });
         return el('div', {}, chip, el('dt', { textContent: country.name }), name, ...ruler ? [el('dd', { className: 'ruler', textContent: ruler })] : []);
     }));
@@ -117,7 +120,8 @@ function choose(next) {
 function stop() {
     clearInterval(playing);
     playing = 0;
-    $('play').textContent = 'Play';
+    $('play').classList.remove('playing');
+    $('play').lastChild.textContent = 'Play';
     $('event').setAttribute('aria-live', 'polite');
 }
 
@@ -161,10 +165,11 @@ $('events').onchange = e => {
 
 // The key
 const sample = (own, by) => {
-    const c = el('canvas', { width: 52, height: 32, className: 'chip' }), ctx = c.getContext('2d');
+    const c = el('canvas', { width: 56, height: 36, className: 'chip' }), ctx = c.getContext('2d');
     ctx.fillStyle = color(own);
-    ctx.fillRect(0, 0, 52, 32);
-    if (by) { ctx.fillStyle = stripes(ctx, by, 2); ctx.fillRect(0, 0, 52, 32); }
+    ctx.fillRect(0, 0, 56, 36);
+    if (by) { ctx.fillStyle = stripes(ctx, by, 2); ctx.fillRect(0, 0, 56, 36); }
+    if (EDGES[own] && !by) c.style.borderColor = EDGES[own];
     return c;
 };
 const sign = home => {
@@ -246,7 +251,8 @@ $('play').onclick = () => {
     if (playing) return stop();
     if (year >= 2000) setYear(1700, { quiet: true });
     playing = setInterval(() => { if (year >= 2000) stop(); else setYear(year + 1, { quiet: true }); }, 280);
-    $('play').textContent = 'Pause';
+    $('play').classList.add('playing');
+    $('play').lastChild.textContent = 'Pause';
     $('event').setAttribute('aria-live', 'off'); // too fast to read out
 };
 
@@ -259,3 +265,5 @@ function follow() {
 addEventListener('hashchange', follow);
 show('center');
 follow();
+// The hills come after the first picture, as they take a moment to prepare
+loadRelief(FRAME).then(relief => { map.relief = relief; map.draw(); }).catch(error => console.warn('The relief is unavailable.', error));

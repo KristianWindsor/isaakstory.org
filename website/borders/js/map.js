@@ -2,26 +2,37 @@
 import { inYear, project } from './geo.js';
 import { CELL, Taken, USED, code, findRoom, readCells } from './labels.js';
 
-// Six hues that stay apart for color-blind readers. Everyone else is neutral.
+// Soft tints of six hues that stay apart for color-blind readers, as on a hand-colored atlas. Everyone else is neutral.
 export const COLORS = {
-    de: '#7ab0f2', dd: '#5b93dc', pl: '#ef92ab', cr: '#ef92ab', ru: '#349b78',
-    at: '#cbb74d', tr: '#b06d2e', ro: '#8872bd',
+    de: '#a2c4ea', dd: '#84a4d0', pl: '#eda8bc', cr: '#eda8bc', ru: '#629f88',
+    at: '#efd98e', tr: '#d18a58', ro: '#b4a0da',
 };
-const NEUTRAL = '#e6dfd2', OUTSIDE = '#f1ede4', SEA = '#d3e0e3', INK = '#2a211a', HALO = 'rgba(255, 252, 246, .82)';
-const GRAY = '#968c7e', RED = '#8c1c13', PAPER = '#fffdf8';
+// Deeper shades of the same hues, for the band inside each border and for stripes
+export const EDGES = {
+    de: '#5f8fca', dd: '#4a71a8', pl: '#cf6f8c', cr: '#cf6f8c', ru: '#33735b',
+    at: '#c8a33c', tr: '#a85c2c', ro: '#8467b8',
+};
+// The globe's paper, sea and shore
+const NEUTRAL = '#e9dfc8', OUTSIDE = '#f3ecdc', SEA = '#d2dedb', SHORE = '#4f6d70', RIVER = '#6f97a3';
+const INK = '#2f2820', BROWN = '#3d2f22', QUIET = '#6a5d4e', HALO = 'rgba(251, 247, 238, .78)';
+const GRAY = '#8f8576', RED = '#9b2c1a', DARK = '#4a2e10', PAPER = '#fffcf5';
 // Labels for groups of small states. An empty one leaves them unnamed
 const SHORT = { hre: 'Holy Roman Empire', ds: 'German states', is: '', ge: 'Georgia', ci: 'North Caucasus', ad: '', sm: '', li: '' };
 // The mapped area in map kilometers: west, north, east, south
-const FRAME = [-2560, -2200, 2050, 1950];
+export const FRAME = [-2560, -2200, 2050, 1950];
+const SEA_MARGIN = 240; // pixels of sea drawn beyond each side of the view, for panning
 const FAMILIES = "Georgia, 'Times New Roman', serif";
+// Browsers without spacing between letters leave the capitals tight
+const SPACED = 'letterSpacing' in CanvasRenderingContext2D.prototype;
 
 export const color = own => COLORS[own] ?? NEUTRAL;
 
-// Diagonal stripes in the color of the country in control, or a gray lattice for contested land
+// Diagonal stripes in the deeper color of the country in control, or a gray lattice for contested land
 export function stripes(ctx, own, scale = 1) {
     const n = Math.round(10 * scale), tile = new OffscreenCanvas(n, n), c = tile.getContext('2d');
-    c.strokeStyle = own === 'cz0' ? GRAY : COLORS[own] ?? GRAY;
-    c.lineWidth = own === 'cz0' ? scale : 3.4 * scale;
+    c.strokeStyle = own === 'cz0' ? GRAY : EDGES[own] ?? GRAY;
+    c.globalAlpha = own === 'cz0' ? 1 : .72;
+    c.lineWidth = own === 'cz0' ? scale : 2.6 * scale;
     c.beginPath();
     for (const d of [-n, 0, n]) {
         c.moveTo(d - n / 2, n * 1.5);
@@ -35,29 +46,29 @@ export function stripes(ctx, own, scale = 1) {
     return ctx.createPattern(tile, 'repeat');
 }
 
-// Marks a family place with a star in a circle of radius r. Where they lived that year it's a solid pin with its tip on the town
+// Marks a family place with a ring of radius r, like the places on the globe. Where they lived that year
+// it's a solid red pin with its tip on the town
 const NECK = 2.1; // from the tip to the middle of the pin's head, in radii
 export function marker(ctx, x, y, r, home) {
-    const head = home ? y - NECK * r : y, side = home ? Math.acos(1 / NECK) : 0, star = new Path2D();
+    const head = home ? y - NECK * r : y, side = home ? Math.acos(1 / NECK) : 0;
     ctx.beginPath();
     ctx.arc(x, head, r, Math.PI / 2 + side, Math.PI * 2.5 - side);
     if (home) ctx.lineTo(x, y);
     ctx.closePath();
     ctx.lineJoin = 'round';
-    ctx.lineWidth = 5;
+    ctx.lineWidth = home ? 4.5 : 3 + r * .45;
     ctx.strokeStyle = HALO;
     ctx.stroke();
     ctx.fillStyle = home ? RED : PAPER;
     ctx.fill();
-    ctx.lineWidth = 1.6;
-    ctx.strokeStyle = RED;
+    ctx.lineWidth = home ? 1.4 : r * .4;
+    ctx.strokeStyle = home ? '#6e1d10' : DARK;
     ctx.stroke();
-    for (let i = 0; i < 10; i++) {
-        const a = Math.PI * (i / 5 - .5), d = r * (i % 2 ? .3 : .68);
-        star.lineTo(x + d * Math.cos(a), head + d * Math.sin(a));
-    }
-    ctx.fillStyle = home ? PAPER : RED;
-    ctx.fill(star);
+    if (!home) return;
+    ctx.beginPath();
+    ctx.arc(x, head, r * .38, 0, 7);
+    ctx.fillStyle = PAPER;
+    ctx.fill();
 }
 
 export class MapView {
@@ -88,6 +99,7 @@ export class MapView {
         this.canvas.width = w * this.dpr;
         this.canvas.height = h * this.dpr;
         this.patterns.clear();
+        this.seaCache = null;
         if (this.box) this.fit(this.box); else this.draw();
     }
 
@@ -162,20 +174,40 @@ export class MapView {
         const { ctx, atlas, year, scale: k, dpr } = this, state = atlas.year(year), view = this.visible();
         const matrix = new DOMMatrix([k * dpr, 0, 0, k * dpr, (this.w / 2 - this.x * k) * dpr, (this.h / 2 - this.y * k) * dpr]);
         const onScreen = path => { const p = new Path2D(); p.addPath(path, matrix); return p; };
-        ctx.setTransform(1, 0, 0, 1, 0, 0);
-        ctx.fillStyle = SEA;
-        ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+        const px = 1 / k;
+        const line = (path, style, width, dash = []) => {
+            ctx.strokeStyle = style;
+            ctx.lineWidth = width * px;
+            ctx.setLineDash(dash.map(d => d * px));
+            ctx.stroke(path);
+        };
+
+        // Sort the lines first: the colored bands follow the borders
+        const coast = new Path2D(), border = new Path2D(), inner = new Path2D(), status = new Path2D(), bands = new Map();
+        const add = (map, key, path) => { if (!map.has(key)) map.set(key, new Path2D()); map.get(key).addPath(path); };
+        for (const { path, left, right } of atlas.arcs) {
+            if (left < 0 || right < 0) { coast.addPath(path); continue; }
+            const [a, ta] = state[left], [b, tb] = state[right];
+            if (a !== b) {
+                const u = atlas.units[a], v = atlas.units[b];
+                if (u && v && u.own === v.own && u.title === v.title) status.addPath(path);
+                else {
+                    border.addPath(path);
+                    for (const own of [u?.own, v?.own]) if (COLORS[own] && u?.own !== v?.own) add(bands, own, path);
+                }
+            } else if (ta !== tb) inner.addPath(path);
+        }
+
+        this.sea(coast);
         ctx.setTransform(matrix);
-        ctx.fillStyle = OUTSIDE;
-        ctx.fill(atlas.outside, 'evenodd');
+        ctx.lineJoin = ctx.lineCap = 'round';
 
         const fills = new Map(), over = new Map(), changed = new Path2D();
-        const add = (map, key, path) => { if (!map.has(key)) map.set(key, new Path2D()); map.get(key).addPath(path); };
         const last = this.flash ? atlas.year(Math.max(1700, year - 1)) : null;
         for (const i of view) {
             const unit = atlas.units[state[i][0]], { path } = atlas.regions[i];
             if (!unit) continue;
-            add(fills, color(unit.own), path);
+            add(fills, COLORS[unit.own] ? unit.own : '', path);
             if (unit.own === 'cz0') add(over, 'cz0', path);
             if (unit.by) add(over, unit.by, path);
             if (last && last[i][0] !== state[i][0]) {
@@ -183,9 +215,17 @@ export class MapView {
                 if (old && (old.own !== unit.own || old.by !== unit.by)) changed.addPath(path);
             }
         }
-        for (const [fill, path] of fills) {
-            ctx.fillStyle = fill;
+        for (const [own, path] of fills) {
+            ctx.fillStyle = color(own);
             ctx.fill(path, 'evenodd');
+        }
+        // A band of deeper color just inside each border
+        for (const [own, path] of bands) {
+            if (!fills.has(own)) continue;
+            ctx.save();
+            ctx.clip(fills.get(own), 'evenodd');
+            line(path, EDGES[own], 9);
+            ctx.restore();
         }
         ctx.setTransform(1, 0, 0, 1, 0, 0);
         for (const [own, path] of over) {
@@ -194,41 +234,71 @@ export class MapView {
             ctx.fill(onScreen(path), 'evenodd');
         }
         ctx.setTransform(matrix);
+        // The relief is about 1.6 km to a pixel, so it fades when zoomed in further than that
+        ctx.globalAlpha = Math.max(.3, Math.min(1, 1 - (k - 1.5) / 4));
+        for (const { canvas, box: [x0, y0, x1, y1] } of this.relief ?? []) ctx.drawImage(canvas, x0, y0, x1 - x0, y1 - y0);
+        ctx.globalAlpha = 1;
         if (this.flash) {
-            ctx.fillStyle = `rgba(255, 255, 255, ${.7 * this.flash})`;
+            ctx.fillStyle = `rgba(255, 252, 245, ${.7 * this.flash})`;
             ctx.fill(changed, 'evenodd');
         }
         ctx.fillStyle = SEA;
         ctx.fill(atlas.lakes, 'evenodd');
-        const px = 1 / k;
-        ctx.lineJoin = ctx.lineCap = 'round';
-        ctx.strokeStyle = 'rgba(92, 132, 146, .55)';
-        ctx.lineWidth = Math.min(1.6, .6 + k * .6) * px;
+        line(atlas.lakes, SHORE, .6);
+        ctx.strokeStyle = RIVER;
+        ctx.globalAlpha = .85;
+        ctx.lineWidth = Math.min(1.5, .55 + k * .55) * px;
         ctx.stroke(atlas.rivers);
+        ctx.globalAlpha = 1;
 
-        const coast = new Path2D(), border = new Path2D(), inner = new Path2D(), status = new Path2D();
-        for (const { path, left, right } of atlas.arcs) {
-            if (left < 0 || right < 0) { coast.addPath(path); continue; }
-            const [a, ta] = state[left], [b, tb] = state[right];
-            if (a !== b) {
-                const u = atlas.units[a], v = atlas.units[b];
-                (u && v && u.own === v.own && u.title === v.title ? status : border).addPath(path);
-            } else if (ta !== tb) inner.addPath(path);
-        }
-        const line = (path, style, width, dash = []) => {
-            ctx.strokeStyle = style;
-            ctx.lineWidth = width * px;
-            ctx.setLineDash(dash.map(d => d * px));
-            ctx.stroke(path);
-        };
-        line(coast, 'rgba(74, 96, 104, .8)', .8);
-        line(inner, 'rgba(42, 33, 26, .55)', 1, [4, 3]);
-        line(status, 'rgba(42, 33, 26, .75)', 1);
-        line(border, INK, Math.min(2, 1.1 + k * .5));
+        line(coast, SHORE, .9);
+        line(inner, 'rgba(61, 47, 34, .5)', .9, [3.5, 3]);
+        line(status, 'rgba(61, 47, 34, .7)', .9);
+        line(border, 'rgba(48, 36, 26, .92)', Math.min(1.7, .9 + k * .45));
         ctx.setLineDash([]);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         this.label(state, view);
         this.onpaint?.();
+    }
+
+    // The sea, with lines along the shore as on an engraved chart, and the land beyond the map. They don't
+    // change with the year, so they are drawn once for a larger area, which panning then moves around
+    sea(coast) {
+        const { ctx, dpr, scale: k } = this, old = this.seaCache;
+        const [x0, y0] = this.toMap(0, 0), [x1, y1] = this.toMap(this.w, this.h);
+        clearTimeout(this.seaTimer);
+        if (!old || old.dpr !== dpr || x0 < old.box[0] || y0 < old.box[1] || x1 > old.box[2] || y1 > old.box[3]) this.seaCache = this.drawSea(coast);
+        // While zooming in, stretch the old picture, and draw it afresh once the zoom stops
+        else if (old.scale !== k) this.seaTimer = setTimeout(() => { this.seaCache = null; this.draw(); }, 160);
+        const { canvas, box, scale } = this.seaCache, [left, top] = this.toScreen(box);
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        if (scale === k) ctx.drawImage(canvas, Math.round(left * dpr), Math.round(top * dpr));
+        else ctx.drawImage(canvas, left * dpr, top * dpr, (box[2] - box[0]) * k * dpr, (box[3] - box[1]) * k * dpr);
+    }
+
+    drawSea(coast) {
+        const { dpr, scale: k } = this, w = Math.ceil((this.w + 2 * SEA_MARGIN) * dpr), h = Math.ceil((this.h + 2 * SEA_MARGIN) * dpr);
+        const [x0, y0] = this.toMap(-SEA_MARGIN, -SEA_MARGIN), box = [x0, y0, x0 + w / dpr / k, y0 + h / dpr / k];
+        const canvas = this.seaCache?.canvas.width === w && this.seaCache.canvas.height === h ? this.seaCache.canvas : new OffscreenCanvas(w, h);
+        const c = canvas.getContext('2d'), px = 1 / k;
+        c.setTransform(1, 0, 0, 1, 0, 0);
+        c.fillStyle = SEA;
+        c.fillRect(0, 0, w, h);
+        c.setTransform(k * dpr, 0, 0, k * dpr, -x0 * k * dpr, -y0 * k * dpr);
+        c.lineJoin = c.lineCap = 'round';
+        const shore = new Path2D();
+        shore.addPath(coast);
+        shore.addPath(this.atlas.outside);
+        for (const [gap, strength] of [[19, .1], [13, .16], [7.5, .24]]) {
+            for (const [style, width] of [[`rgba(79, 109, 112, ${strength})`, 2 * gap + 1], [SEA, 2 * gap - .8]]) {
+                c.strokeStyle = style;
+                c.lineWidth = width * px;
+                c.stroke(shore);
+            }
+        }
+        c.fillStyle = OUTSIDE;
+        c.fill(this.atlas.outside, 'evenodd');
+        return { canvas, box, scale: k, dpr };
     }
 
     visible() {
@@ -259,34 +329,42 @@ export class MapView {
         return { cells: readCells(small, w, h, keys.length), keys, w, h };
     }
 
-    write(lines, x, y, size, style = '', ink = INK) {
+    // `spacing` is the room between letters, in parts of the size
+    write(lines, x, y, size, style = '', ink = INK, spacing = 0) {
         const { ctx } = this;
         ctx.font = `${style} ${size}px ${FAMILIES}`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.lineJoin = 'round';
+        if (SPACED) ctx.letterSpacing = `${spacing * size}px`;
+        // The space after the last letter would push the name off center
+        const shift = SPACED ? spacing * size / 2 : 0;
         lines.forEach((line, i) => {
             const at = y + (i - (lines.length - 1) / 2) * size * 1.1;
             ctx.strokeStyle = HALO;
-            ctx.lineWidth = Math.max(2.5, size * .22);
-            ctx.strokeText(line, x, at);
+            ctx.lineWidth = Math.max(2.5, size * .2);
+            ctx.strokeText(line, x + shift, at);
             ctx.fillStyle = ink;
-            ctx.fillText(line, x, at);
+            ctx.fillText(line, x + shift, at);
         });
+        if (SPACED) ctx.letterSpacing = '0px';
     }
 
     // Text in the shape that suits it: one line, or two when it is long
-    measure(text, style) {
+    measure(text, style, spacing = 0) {
         // On a narrow map a name may also break after a dash
         const { ctx } = this, words = text.split(this.w < 500 ? / |(?<=–)/ : ' ');
         ctx.font = `${style} 20px ${FAMILIES}`;
+        if (SPACED) ctx.letterSpacing = `${spacing * 20}px`;
         let lines = [text];
         if (text.length > 11 && words.length > 1) {
             const width = split => Math.max(words.slice(0, split).join(' ').length, words.slice(split).join(' ').length);
             const split = words.map((_, i) => i).slice(1).sort((a, b) => width(a) - width(b))[0];
             lines = [words.slice(0, split).join(' '), words.slice(split).join(' ')];
         }
-        return { lines, width: Math.max(...lines.map(l => ctx.measureText(l).width)) / 20 + .3, height: lines.length * 1.1 + .1 };
+        const width = Math.max(...lines.map(l => ctx.measureText(l).width)) / 20 + .3;
+        if (SPACED) ctx.letterSpacing = '0px';
+        return { lines, width, height: lines.length * 1.1 + .1 };
     }
 
     label(state, view) {
@@ -333,7 +411,10 @@ export class MapView {
         };
         const main = new Map();
         for (const i of view) { const n = nameOf(i); if (n) main.set(n, Boolean(COLORS[atlas.units[state[i][0]].own]) || main.get(n)); }
-        const named = this.names(view, nameOf, name => main.get(name) ? { max: 25, min: 10, style: 'bold' } : { max: 15, min: 9.5, style: '' }, taken, mark, 0);
+        // The six main countries in spaced capitals, the rest smaller
+        const named = this.names(view, nameOf, name => main.get(name)
+            ? { max: 22, min: 9.5, style: '', caps: true, spacing: .14, ink: BROWN }
+            : { max: 14, min: 9.5, style: '', ink: '#4a3c2e' }, taken, mark);
         for (const m of this.markers) {
             const land = m.home ? nameOf(m.region) : null;
             this.nameMarker(m, gap(m.x, m.y, m.home ? 6 : m.r + 4), named.includes(land) ? null : land, taken);
@@ -343,11 +424,11 @@ export class MapView {
             const { name, spot: [x, y] } = town;
             if (!kept.includes(town) && !taken.free(x - 3, y - 3, x + 3, y + 3) || !this.beside(name, x, y, gap(x, y, 6), 12, '', taken)) continue;
             ctx.beginPath();
-            ctx.arc(x, y, 2.6, 0, 7);
+            ctx.arc(x, y, 2.5, 0, 7);
             ctx.fillStyle = PAPER;
             ctx.fill();
-            ctx.lineWidth = 1.4;
-            ctx.strokeStyle = INK;
+            ctx.lineWidth = 1.5;
+            ctx.strokeStyle = DARK;
             ctx.stroke();
             taken.add(x - 4, y - 4, x + 4, y + 4);
         }
@@ -355,21 +436,24 @@ export class MapView {
         this.names(view, i => {
             const t = atlas.territories[state[i][1]];
             return t ? t.replace(/ \(.*\)$/, '') : null;
-        }, () => ({ max: 13, min: 9.5, style: 'italic' }), taken, mark, 1);
+        }, () => ({ max: 12.5, min: 9.5, style: 'italic', ink: QUIET }), taken, mark);
     }
 
     // Write the names of areas where they fit, and return those names
-    names(view, keyOf, looks, taken, mark, pass) {
+    names(view, keyOf, looks, taken, mark) {
         const { cells, keys, w, h } = this.cells(view, keyOf), wanted = new Map();
         // leave the space already used for other names free
         for (const [x0, y0, x1, y1] of taken.boxes)
             for (let y = Math.max(0, Math.floor(y0 / CELL)); y <= Math.min(h - 1, Math.floor(y1 / CELL)); y++)
                 for (let x = Math.max(0, Math.floor(x0 / CELL)); x <= Math.min(w - 1, Math.floor(x1 / CELL)); x++) cells[y * w + x] = USED;
-        keys.forEach((key, id) => { const look = looks(key); wanted.set(id, { ...this.measure(key, look.style), ...look }); });
+        keys.forEach((key, id) => {
+            const look = looks(key);
+            wanted.set(id, { ...this.measure(look.caps ? key.toUpperCase() : key, look.style, look.spacing), ...look });
+        });
         const found = findRoom(cells, w, h, wanted);
         for (const [id, { x, y, size }] of found) {
             const m = wanted.get(id);
-            this.write(m.lines, x, y, size, m.style, pass ? 'rgba(42, 33, 26, .85)' : INK);
+            this.write(m.lines, x, y, size, m.style, m.ink, m.spacing);
             mark(x, y, size, m);
         }
         return [...found.keys()].map(id => keys[id]);
@@ -405,7 +489,7 @@ export class MapView {
         const seen = spots.filter(([cx]) => cx - w > 0 && cx + w < this.w);
         const [cx, cy] = seen.find(s => !covered(s)) ?? seen.sort((a, b) => covered(a) - covered(b))[0] ?? spots[0];
         this.write([name], cx, land ? cy - 7 : cy, size, 'bold', home ? RED : INK);
-        if (land) this.write([land], cx, cy + size * .6, 12, 'bold');
+        if (land) this.write([land], cx, cy + size * .6, 12, 'bold', BROWN);
         taken.add(cx - w - 2, cy - h, cx + w + 2, cy + h);
     }
 
