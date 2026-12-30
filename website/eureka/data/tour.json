@@ -1,9 +1,8 @@
 {
   "about": "The guided tour, stop by stop. See “The guided tour” in docs/eureka.md before editing. Places are where the visitor stands: an orbit has x, z, dist, yaw and pitch, and a spot on the street has x, z, yaw and look. medium replaces some of those in a mid-sized window, and narrow on a phone. ring and loupe are fractions of the whole scan.",
-  "minutes": 12,
+  "minutes": 10,
   "crossings": [
     { "between": ["wheat", "rail"], "bearing": 312, "pitch": -12, "midpoint": [890, 600] },
-    { "between": ["hotel", "hardware"], "bearing": 287, "pitch": -13, "midpoint": [194, 22] },
     { "between": ["hardware", "firemen"], "bearing": 267, "pitch": -9, "midpoint": [-178, 1], "rise": 37, "seconds": 4.1, "cruise": true },
     { "between": ["firemen", "zion-east"], "bearing": 238, "pitch": -2, "midpoint": [-505, -26], "rise": 29, "seconds": 3.25, "cruise": true },
     { "between": ["zion-east", "zion"], "bearing": 201, "pitch": 11, "midpoint": [-647, -6], "seconds": 3.1 },
@@ -45,21 +44,8 @@
       "found": "That looks like City Hall going up. The 1893 map shows the finished hall.",
       "when": "model",
       "ring": [0.565, 0.07, 0.18, 0.165],
-      "next": "Head for Main and Market",
+      "next": "Head for the Isaak store",
       "sources": ["photo-market", "photo-notes", "miller-1900", "city-history", "map-1893", "jubilee-book"]
-    },
-    {
-      "id": "hotel",
-      "title": "In the shade at the Knickerbocker",
-      "year": 1893,
-      "photo": "hotel",
-      "text": "Here’s Main and Market, still in 1893. On the northwest corner is George and Sarah Knickerbocker’s hotel, and people sit in the shade outside. The trees hide most of the porch. Follow the shops along this side of Main. At the next corner, look for a white building with a staircase up the outside.",
-      "try": "Can you read the end of the hotel’s name?",
-      "found": "“BOCKER” peeks over the roof, just to the right of the pole.",
-      "ring": [0.3, 0.126, 0.18, 0.085],
-      "loupe": [0.45, 0.52, 0.39],
-      "next": "Follow Main to the Isaak store",
-      "sources": ["jubilee-book", "map-1893"]
     },
     {
       "id": "store",
@@ -188,28 +174,15 @@
       "try": "Which railroad brought them? Look along the nearest coach.",
       "found": "The letters read “CHICAGO, MIL…”, for the Chicago, Milwaukee & St. Paul. The rest runs off the edge of the picture.",
       "ring": [0.775, 0.27, 0.222, 0.045],
-      "next": "Walk to Parkhurst’s restaurant",
-      "sources": ["jubilee-book", "gombocz-2021", "city-history", "miller-1900", "map-1898", "photo-notes"]
-    },
-    {
-      "id": "siberian",
-      "title": "The restaurant telephone",
-      "year": 1898,
-      "photo": "siberian",
-      "text": "We’re still in 1898, on Market Street a short walk from the depot. Clarence Parkhurst stands in the doorway in a dark vest. Ida Soper, Eureka’s first telephone operator, took calls here at the [Siberian Cafe](/history/siberian-restaurant). The shop on the right was vacant in 1898. In the photograph it’s a jeweler’s.",
-      "try": "Can you find both signs that say RESTAURANT?",
-      "found": "One sign faces you above the door. The other sticks out over the sidewalk so you could read it coming down Market.",
-      "ring": [0.473, 0.48, 0.101, 0.099],
-      "loupe": [0.053, 0.032, 0.242],
       "next": "Walk south to the bank",
-      "sources": ["map-1898", "market-plan", "market-photos", "parkhurst-ad", "jubilee-book"]
+      "sources": ["jubilee-book", "gombocz-2021", "city-history", "miller-1900", "map-1898", "photo-notes"]
     },
     {
       "id": "bank",
       "title": "A door on the corner",
       "year": 1898,
       "photo": "bank",
-      "text": "We’ve followed Market south to Main. Across Main from the hotel stands the [Bank of Eureka](/history/bank-of-eureka). Charles Pfeffer opened it and put his brother-in-law William Bramaier in charge. They’re the two men who opened the roller mill. Keep your eye on the door as we move ahead fifteen years.",
+      "text": "We’ve come south from the depot to Main and Market. Across Main from the Knickerbocker Hotel stands the [Bank of Eureka](/history/bank-of-eureka). Charles Pfeffer opened it and put his brother-in-law William Bramaier in charge. They’re the two men who opened the roller mill. Keep your eye on the door as we move ahead fifteen years.",
       "try": "Does the bank door face Main or Market?",
       "found": "Both. The builders cut across the corner so the door looks straight into the intersection.",
       "ring": [0.385, 0.465, 0.185, 0.34],
@@ -238,28 +211,15 @@
       "try": "Can you find the water tower at the far end?",
       "found": "It’s the dark tank on legs near the left edge. The map we’re using dates to December 1913, just a month before the wooden tank burned down. Keep your eye on it as we move ahead to 1921.",
       "ring": [0.15, 0.39, 0.065, 0.35],
-      "next": "Go to Fourth and Harrison in 1921",
+      "next": "Go to Market and Pfeffer in 1921",
       "sources": ["jubilee-book", "map-1913", "photo-notes"]
-    },
-    {
-      "id": "congregational",
-      "title": "A store with a steeple",
-      "year": 1921,
-      "photo": "congregational",
-      "text": "It’s June 1921, and the water tower is gone. We’re at Fourth and Harrison. This church began as John Isaak’s store on Main Street. The Congregationalists bought it and held services in it. In June 1904 they moved it here, and they dedicated the rebuilt church that October.",
-      "try": "Look through the branches. What’s hanging in the arch above the door?",
-      "found": "You can just make out the bell through the arch.",
-      "ring": [0.57, 0.36, 0.145, 0.11],
-      "loupe": [0.06, 0.03, 0.31],
-      "next": "Go to Market and Pfeffer",
-      "sources": ["jubilee-book", "post-1904", "map-1921"]
     },
     {
       "id": "creamery",
       "title": "From schoolhouse to creamery",
       "year": 1921,
       "photo": "creamery",
-      "text": "Remember Henry Straub’s wooden school? The school board sold it in 1909. By 1913 a dance hall stood here at Market and Pfeffer. By 1920 the old school was home to the [Eureka Creamery](/history/eureka-creamery).",
+      "text": "It’s June 1921, and the water tower is gone. Remember Henry Straub’s wooden school? The school board sold it in 1909. By 1913 a dance hall stood here at Market and Pfeffer. By 1920 the old school was home to the [Eureka Creamery](/history/eureka-creamery).",
       "try": "Where are the two windows we saw over the school door?",
       "found": "On the left, just below the gable. The doorway is still there. Around the corner the creamery put up its sign.",
       "ring": [0.156, 0.265, 0.078, 0.25],
