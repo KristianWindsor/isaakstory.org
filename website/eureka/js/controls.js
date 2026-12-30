@@ -7,6 +7,14 @@ const TOWN = { x0: -2600, x1: 2700, z0: -4600, z1: SOUTH }; // include the road 
 const EYE = 5.6, LOW = 62, HIGH = 5200, TAU = Math.PI * 2, ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), hit = new THREE.Vector3();
 const turn = (a) => ((((a + Math.PI) % TAU) + TAU) % TAU) - Math.PI;
 
+/** Look down the tracks toward the first photograph. Other surveys open over Main. */
+export function startView(year) {
+  if (year !== 1893) return { x: 0, z: -25, dist: 605, yaw: -.83, pitch: .335 };
+  return innerWidth < innerHeight
+    ? { x: 585, z: 383, dist: 838, yaw: .565, pitch: .334 }
+    : { x: 499, z: 354, dist: 840, yaw: .651, pitch: .311 };
+}
+
 export class Controls extends EventTarget {
   constructor(camera, element, terrain) {
     super(); this.camera = camera; this.el = element; this.terrain = terrain; this.site = null; this.still = matchMedia('(prefers-reduced-motion: reduce)').matches; this.map = false; this.offsetX = this.offsetY = 0;

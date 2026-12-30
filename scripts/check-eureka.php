@@ -151,6 +151,21 @@ foreach (townData('town')['railway']['wires'] as $wire) {
     checkEureka(!empty($wire['what']) && !empty($wire['why']) && $wire['since'] < $wire['until'], "Invalid railway wire {$wire['what']}");
 }
 $views = townData('views')['views'];
+// A photographer may stand on the roof walk of a boxcar that the photograph's scene puts under the tripod.
+function onCar(array $view): bool {
+    static $scenes = null;
+    $scenes ??= array_column(townData('scenes')['scenes'], null, 'view');
+    [$x, $z] = $view['position'];
+    $a = deg2rad($view['bearing']);
+    [$x, $z] = [$x - 3 * sin($a), $z + 3 * cos($a)]; // where the operator stands, behind the lens
+    foreach ($scenes[$view['id']]['rigs'] ?? [] as [$kind, $cx, $cz, $heading]) {
+        $h = deg2rad($heading);
+        $along = ($x - $cx) * sin($h) - ($z - $cz) * cos($h);
+        $across = ($x - $cx) * cos($h) + ($z - $cz) * sin($h);
+        if ($kind === 'boxcar' && abs($along) < 15 && abs($across) < 1 && abs($view['stand'] - 13.03) < .05) return true;
+    }
+    return false;
+}
 foreach (townData('town')['pictured'] as $item) {
     checkEureka(in_array($item['kind'], ['tree', 'pole', 'lamp', 'standard'], true) && numbers($item['at'], 2) && !empty($item['why']) && in_array($item['forks'] ?? 4, range(3, 7), true)
         && !array_diff(array_keys($item['height']), $years) && min($item['height']) > 0, 'Invalid tree, pole or lamp from a photograph');
@@ -178,6 +193,10 @@ foreach ($views as $view) {
     $path = str_starts_with($src, '/eureka/archive/') ? eurekaPlate(basename($src)) : 'website' . $src;
     checkEureka(($view['size'] ?? null) === array_slice(getimagesize($path), 0, 2), "Wrong scan size for $id");
     checkEureka(count($view['position']) === 3 && $view['position'][2] > 0, "Invalid camera position for $id");
+    foreach ($view['cameras'] ?? [] as $year => $camera) {
+        checkEureka(in_array($year, $view['years'], true) && numbers($camera['position'], 3) && $camera['position'][2] > 0
+            && is_numeric($camera['fov']) && $camera['fov'] > 0 && $camera['fov'] < 180, "Invalid $year camera for $id");
+    }
     $print = $view['print'] ?? [0, 0, 1, 1];
     foreach (array_merge($view['position'], $print, [$view['fov'], $view['bearing'], $view['pitch'],
         $view['roll'] ?? 0, $view['shift'], $view['center'] ?? .5]) as $number) {
@@ -189,7 +208,7 @@ foreach ($views as $view) {
         && $x + $w <= 1 && $y + $h <= 1, "Invalid print bounds for $id");
     $stand = $view['stand'] ?? 0;
     checkEureka(is_numeric($stand) && $stand >= 0 && $stand < $view['position'][2]
-        && (!$stand || isset($view['stand_on']) || isset($view['boards'])), "Invalid footing for $id");
+        && (!$stand || isset($view['stand_on']) || isset($view['boards']) || (!empty($view['elevated']) && onCar($view))), "Invalid footing for $id");
     checkEureka(is_numeric($view['boards'] ?? 0), "Invalid boards for $id");
     checkEureka(empty($view['elevated']) || isset($view['overlook']), "Missing overlook for $id");
     foreach (array_filter([$view['overlook'] ?? null, $view['overlook']['narrow'] ?? null]) as $overlook) {
@@ -316,12 +335,14 @@ $poses = file_get_contents(__DIR__ . '/../website/eureka/js/posed.js');
 foreach (townData('scenes')['scenes'] as $scene) {
     $id = $scene['view'];
     checkEureka(isset($views[$id]) && !isset($staged[$id]) && !empty($scene['why']), "Unknown, repeated or unexplained scene $id");
+    $sceneYears = $scene['years'] ?? $views[$id]['years'];
+    checkEureka($sceneYears && !array_diff($sceneYears, $views[$id]['years']), "Invalid scene years for $id");
     $staged[$id] = true;
     foreach ($scene['clear'] ?? [] as $ground) {
         checkEureka(count($ground) >= 3, "Invalid clearing for $id");
     }
     foreach (array_merge($scene['rigs'] ?? [], $scene['crowd'] ?? []) as $rig) {
-        checkEureka(in_array($rig[0], ['load', 'driven', 'bare', 'team', 'oxen', 'idle', 'boxcar'], true)
+        checkEureka(in_array($rig[0], ['load', 'driven', 'bare', 'team', 'oxen', 'idle', 'boxcar', 'coach', 'engine'], true)
             && numbers(array_slice($rig, 1, 3), 3), "Invalid wagon in $id");
     }
     foreach ($scene['things'] ?? [] as $thing) {
@@ -346,7 +367,7 @@ foreach (townData('scenes')['scenes'] as $scene) {
             checkEureka(is_string($hand) ? preg_match('/\b' . preg_quote($hand, '/') . ': \[/', $poses) : numbers($hand, 3), "Unknown pose for $who in $id");
         }
         checkEureka(is_numeric($on) || (in_array($on, ['stairs', 'floor'], true) && ($person['building'] ?? '') === 'main-310'), "Invalid height for $who in $id");
-        foreach (isset($person['building']) ? $views[$id]['years'] : [] as $year) {
+        foreach (isset($person['building']) ? $sceneYears : [] as $year) {
             checkEureka(isset($buildings[$year][$person['building']]), "Missing $year building under $who in $id");
         }
         $posed++;
@@ -364,11 +385,14 @@ foreach ($tour['places'] as $name => $spot) {
 }
 $fits = fn($box) => numbers($box, 4) && min($box) >= 0 && $box[2] > 0 && $box[3] > 0;
 $seenPhotos = [];
+$previousYear = $index['start'];
 foreach ($tour['stops'] as $stop) {
     $id = $stop['id'];
     checkEureka(!isset($visited[$id]) && !empty($stop['title']) && !empty($stop['text']) && !empty($stop['next']), "Repeated or incomplete tour stop $id");
     $visited[$id] = true;
     checkEureka(in_array($stop['year'], $years, true), "Unknown year for tour stop $id");
+    checkEureka($stop['year'] >= $previousYear, "Tour goes back in time at $id");
+    $previousYear = $stop['year'];
     checkEureka(!empty($stop['sources']) && !array_diff($stop['sources'], array_keys($sources)), "Missing or unknown source for tour stop $id");
     // Something to look for needs a way to be shown it, and an answer.
     checkEureka(isset($stop['try']) === isset($stop['found']) && isset($stop['try']) === isset($stop['ring']), "Incomplete question at tour stop $id");
@@ -400,6 +424,9 @@ foreach ($tour['crossings'] as $crossing) {
     [$a, $b] = $crossing['between'];
     checkEureka(isset($seenPhotos[$a], $seenPhotos[$b]) && abs(array_search($a, $order) - array_search($b, $order)) === 1
         && (!isset($crossing['midpoint']) || numbers($crossing['midpoint'], 2))
+        && (!isset($crossing['rise']) || (is_numeric($crossing['rise']) && $crossing['rise'] >= 0))
+        && (!isset($crossing['seconds']) || (is_numeric($crossing['seconds']) && $crossing['seconds'] > 0))
+        && is_bool($crossing['cruise'] ?? false)
         && numbers([$crossing['bearing'], $crossing['pitch']], 2) && abs($crossing['pitch']) < 90, "Invalid tour crossing between $a and $b");
 }
 echo 'Checked Eureka surveys, ' . count($places) . ' place histories, ' . count($views) . " viewpoints, $posed people posed for them and " . count($visited) . " tour stops.\n";

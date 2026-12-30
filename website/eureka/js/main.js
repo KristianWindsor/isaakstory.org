@@ -8,7 +8,8 @@ import { Site } from './buildings.js';
 import { comparison } from './continuity.js';
 import { centroid, clamp, lerp } from './kit.js';
 import { Season } from './season.js';
-import { Controls } from './controls.js';
+import { Controls, startView } from './controls.js';
+import { datedScenes } from './scenes.js';
 import { Life } from './life.js';
 import { $, Guide, dimensions, covered } from './guide.js';
 import { Atlas } from './atlas.js';
@@ -28,7 +29,6 @@ async function load(name) {
   return r.json();
 }
 const small = matchMedia('(max-width: 800px), (pointer: coarse)').matches;
-const startView = { x: 0, z: -25, dist: 605, yaw: -.83, pitch: .335 };
 let hintTimer;
 function hint(text, duration = 5000) {
   clearTimeout(hintTimer);
@@ -42,12 +42,13 @@ async function start() {
     ['surveys', 'town', 'terrain', 'looks', 'continuity', 'places', 'sources', 'views', 'scenes', 'tour'].map(load));
   townData.looks = looks.buildings;
   townData.continuity = continuity.buildings;
-  townData.scenes = scenes.map(s => ({ ...s, years: views.find(v => v.id === s.view).years }));
+  townData.scenes = datedScenes(scenes, views);
   const canvas = $('view'), atlas = new Atlas($('atlas'));
   const camera = new THREE.PerspectiveCamera(45, 1, 1, 90000);
   const terrain = new Terrain(terrainData), controls = new Controls(camera, canvas, terrain);
-  controls.view = { ...startView };
-  controls.goal = { ...startView };
+  const address = readAddress(location.hash);
+  controls.view = startView(address.id ? null : +address.year || index.start);
+  controls.goal = { ...controls.view };
   const scene = new THREE.Scene();
   let renderer, ground, season, sun, walls, soil, transition, shown, target, hover, came;
   let request = 0, links = 0;
@@ -112,7 +113,8 @@ async function start() {
   });
   // Arrive near a photographer, as if by the street, for a visitor with no place in town yet.
   function approach(view) {
-    finder.behind(view, { compact: compact(), people: townData.scenes.find(s => s.view === view.id)?.people });
+    const scene = townData.scenes.find(s => s.view === view.id && s.years.includes(shown.year));
+    finder.behind(view, { compact: compact(), people: scene?.people });
   }
   guide.album = album;
   $('photos').onclick = () => {
@@ -384,7 +386,7 @@ async function start() {
   });
   $('home').onclick = () => {
     close();
-    controls.fly(controls.map ? { x: 0, z: 0, dist: Math.max(3450, 3700 * innerHeight / innerWidth) } : startView);
+    controls.fly(controls.map ? { x: 0, z: 0, dist: Math.max(3450, 3700 * innerHeight / innerWidth) } : startView(shown.year));
   };
   $('north').onclick = () => {
     if (controls.walking) controls.walkTo(controls.view.x, controls.view.z, 0, .65);
