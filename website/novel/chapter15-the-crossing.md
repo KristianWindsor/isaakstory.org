@@ -112,7 +112,7 @@ When she could sit up again Regina was squatting in front of her holding her bon
 
 “Where are the children?”
 
-“Papa's got them. Grandma wants you.”
+“Vater's got them. Grandma wants you.”
 
 She went back.
 
@@ -128,7 +128,7 @@ Her sister Maria was coming the other way with her little Johann at her breast. 
 
 Her mother lay perfectly still on her back with her hands crossed on her breast. She had taken her cap off. Louise could see the pink of her scalp through the fine white hair. She had no idea there was so little of it left.
 
-“Mama?”
+“Mutter?”
 
 “Get me off.”
 
@@ -174,7 +174,7 @@ He sat down on the deck in his stocking feet to take them off her. He rubbed fir
 
 Louise held the cup for her. This time she drank.
 
-“There's England, Mama,” she said when her mother had had enough. “I was thinking we might see about getting you ashore.”
+“There's England, Mutter,” she said when her mother had had enough. “I was thinking we might see about getting you ashore.”
 
 Her mother opened her eyes. She looked over at the houses and the boats going back and forth.
 
@@ -210,7 +210,7 @@ It came to her as clearly as though somebody in the next berth had spoken. *I ma
 
 She got her finger into the baby's mouth and felt along the gums. There was a new tooth coming in at the back. The child stirred, sucked at her finger and settled down again.
 
-Below her, somewhere in the dark, Gottlieb began to say the Lord's Prayer.
+Below her, somewhere in the dark, Gottlieb began to say the Vater unser.
 
 He had got as far as daily bread when she heard her father's deep voice come in with him. Then the girls, one of them a little ahead of the others. A woman across the aisle took it up. By the last petition there were people praying well down toward the stairs.
 
@@ -258,7 +258,7 @@ She was standing by herself at the rail, looking down into the water. He went ov
 
 Louise tipped her head back against the wall. There was warmth in the sun even through her dress. She stretched her legs out and crossed one ankle over the other. She could feel herself beginning to drift off when a small hard object struck her on the heel.
 
-“Very sorry, Mama,” Solomon said.
+“Very sorry, Mutter,” Solomon said.
 
 She put her foot on the spool.
 
@@ -296,7 +296,7 @@ Gottlieb was quite good at David's deep new voice.
 
 She laughed. She had to admit that on the first day out of Southampton she'd thought much the same thing.
 
-“Gottlieb,” she said after a while. “If I'd asked you to get off in England with Mama, would you have done it?”
+“Gottlieb,” she said after a while. “If I'd asked you to get off in England with my mother, would you have done it?”
 
 “I went to ask.”
 
@@ -304,7 +304,7 @@ She laughed. She had to admit that on the first day out of Southampton she'd tho
 
 “They'd have let us off. To get back on again we'd have had to buy passage all over.”
 
-“You'd have stayed with Mama?”
+“You'd have stayed with her?”
 
 “I'd have stayed with the two of you.”
 
@@ -374,7 +374,7 @@ She got to the stairs just as Regina came pushing her way down. A woman was havi
 
 By the time she got back the steps were crowded with people going up. She took Emilie by the hand and waited her turn. She could feel the cold air coming down on her face.
 
-“Look, Mama,” Magdalena said the instant her head was above the hatch. “Over there. Behind the washing.”
+“Look, Mutter,” Magdalena said the instant her head was above the hatch. “Over there. Behind the washing.”
 
 “Where?”
 
@@ -434,7 +434,7 @@ Her father came up with her mother on his arm. She had on her good black bonnet 
 
 For a long time her mother stood looking at New York.
 
-“Well, Mama?” Louise said.
+“Well, Mutter?” Louise said.
 
 Her mother drew a deep breath.
 

@@ -30,7 +30,7 @@ The Schulzes came down the street while they were loading. David could see his g
 
 His grandmother wanted down.
 
-“Mama, we're going straight on,” Wilhelm said.
+“Mutter, we're going straight on,” Wilhelm said.
 
 “I know where we're going. Let me down.”
 
@@ -88,7 +88,7 @@ By the time David went up with the last of their things he could hardly find a p
 
 “Have you ever been on a ship, Louise?” he heard her ask.
 
-“No, Mama.”
+“No, Mutter.”
 
 “Good. We will learn together.”
 
@@ -122,17 +122,7 @@ He put her up on it anyway. The wind blew her hair back off her forehead and wat
 
 On the road up from Ovidiopol they passed a string of grain wagons. Beyond Grossliebental they overtook another. By the time they came into Odessa the road was so thick with horses that a man could walk along on the wagon beds for a considerable distance without getting down. David saw one do it. He was selling rolls.
 
-They drove in past a yard with a high fence, through a gate, under an archway and into another yard entirely surrounded by houses. A woman three stories up leaned out of a window and emptied a pan of dirty water into the yard, narrowly missing the driver, who stood up on the seat and addressed her in Russian at some length. David was still grinning when his father got hold of his sleeve.
-
-“How much does he want?”
-
-“He hasn't said yet.”
-
-“What'd he say?”
-
-“He said he knows her mother.”
-
-His father looked up at the window. “So do I, from the sound of it.”
+They drove in past a yard with a high fence, through a gate, under an archway and into another yard entirely surrounded by houses. A woman three stories up leaned out of a window and emptied a pan of dirty water into the yard, narrowly missing the driver, who stood up on the seat and addressed her in Russian at some length. David had to tell his father twice that the man hadn't said a word yet about the fare.
 
 They would sleep here and go up to the railway in the morning. While the men settled with the drivers, the children crowded in under the arch to watch the street. A boy in a white apron went by carrying a tray of wineglasses on his head. A carriage bowled past so close to him it lifted a corner of his apron. He never even put up a hand.
 
@@ -160,7 +150,7 @@ In the end there were fourteen of them on the walk, including little Emilie, who
 
 Where the street came out above the harbor there was a broad flight of steps going down toward the water, wider at the bottom than the street they'd come up. Beyond it, as far as he could see along the shore, were ships.
 
-“Mama should see this,” Regina said.
+“Mutter should see this,” Regina said.
 
 He had seen a ship with two masts once at Akkerman, waiting for a wind to get her out. Here the masts stood so thick together that it took some looking to pick out which ones went with which ship. There were steamers smoking at the wharves, little boats pulling away from them with men standing up at the oars, a great black hull out beyond the breakwater with her sails up and full of sun.
 
@@ -170,7 +160,7 @@ He had seen a ship with two masts once at Akkerman, waiting for a wind to get he
 
 “Why?”
 
-“Ask Papa.”
+“Ask Vater.”
 
 She slid down his back and limped over to their father. He and Martin had found something of much greater interest to them in the street below. A line of men with sacks on their backs went up a plank and disappeared into the side of a building. A second line came out of it empty-handed, trotting.
 
@@ -180,27 +170,7 @@ She slid down his back and limped over to their father. He and Martin had found 
 
 David sat on the top step. The stone was warm through his trousers where the sun had been on it. He put his heels on the next step down and rested his elbows on his knees.
 
-Beside him Daniel Koth began to take his boots off.
-
-“What are you doing?”
-
-“I bet your brother I can get to the bottom and back before he can.”
-
-“Which brother?”
-
-“Jacob.”
-
-“You'll beat him going down,” David said.
-
-The two of them went off, Daniel taking three steps at a time in his stocking feet and Jacob right behind him, his arms going like the sails of a mill. People coming up the steps stood aside to let them by. At the first landing on the way back they were neck and neck. At the second Jacob went ahead. About halfway up, a little old man in a long coat passed them both.
-
-Regina caught David's eye. He bent his head down between his knees.
-
-They came in together, leaning on each other, unable to speak. Regina made them stand up straight so she could get a good look at them.
-
-“Well?” Daniel panted. “Who was it?”
-
-“The old man,” she said.
+Daniel Koth left his boots with him and went racing Jacob down the steps in his stocking feet. By the time they reached the bottom David could cover the pair of them with his thumb.
 
 On the walk home Emilie rode on his father's shoulders. David and Regina walked behind, looking in the windows. In one shop a woman sat making a dress on a machine with a wheel that went around so fast he could see the clock on the wall through it. Regina stopped to watch. The woman looked up, saw her there and lifted the cloth to show her the front of it, a row of little tucks stitched so close together that Regina put her nose right up to the glass to see them.
 
@@ -264,11 +234,7 @@ The poles beside the track were coming so fast he couldn't turn his head in time
 
 He was standing on the seat with one boot on the woman's skirt.
 
-He got down and begged her pardon. She pulled her skirt free. “Have you got any more at home?” she asked him.
-
-“No, ma'am.”
-
-“Thank God for that.”
+He got down and begged her pardon. She gathered her skirt in around her knees to give him room.
 
 He lifted Magdalena up. Solomon got in under his arm and Daniel leaned over the three of them. For a good long while, in spite of the cinders coming in through a crack at the top, they stayed crowded together at the window, calling things out to one another as fast as they went by.
 
@@ -362,8 +328,6 @@ On this side a man called for their things in German. His father answered. David
 
 “Yours,” she said. “You had the prettiest white curls. I cried the day your father cut them off.”
 
-Jacob was right behind him. David knew it before he turned around.
-
 ---
 
 In Galicia the country rose up on either side of them. They passed through woods so deep that at midday the light in the carriage went green. There were little strips of fields up on the hillsides and houses with steep roofs, and at one crossing a girl in a red skirt holding a goose under her arm. Jacob, who had been asleep most of the morning, woke up long enough to take his cap off to her.
@@ -400,13 +364,9 @@ He asked the sausage man how much for three.
 
 The man told him. David had to ask him again.
 
-“He thinks you're buying the pot,” Jacob said.
+“Where are you people from?” the man asked.
 
-The man grinned. “Where are you people from?”
-
-“Russia.”
-
-“He means where did you come from before that?”
+“Russia,” David said.
 
 “Sophiental,” Regina said. “In Bessarabia.”
 
@@ -422,11 +382,7 @@ The man laughed. He fished a sausage out of the hot water, laid it on a piece of
 
 “Try that,” he said to David.
 
-It had been a good while since he'd had anything hot. He took a great bite of it. The mustard went straight up the back of his nose and the tears came to his eyes.
-
-“Good?” Regina asked.
-
-He nodded. He bought two more.
+It had been a good while since he'd had anything hot. He stood there eating, breathing through his mouth on account of the mustard, while the man got the other two ready.
 
 Just down the street a team had stopped with a load of barrels. The driver jumped down, threw his reins up over the hames and went inside a big double door. The horses stood with their heads down in the middle of all that noise, a tramcar going by on one side and a brewer's wagon on the other. The near horse had lost a shoe. David could hear it every time he shifted his weight.
 
@@ -436,15 +392,11 @@ Just down the street a team had stopped with a load of barrels. The driver jumpe
 
 He was half inclined to. He liked the look of the horses. There were men going about with money in their hands, eating hot meat in the middle of the morning. The girls came down the street in dresses the like of which he had only seen at weddings.
 
-“There's Mama,” Regina said.
+“There's Mutter,” Regina said.
 
 She had come out with the little girls to look for them. He saved the last of his sausage for her, wiping the mustard off against the bread first.
 
-“Why can't we stay here?” he asked.
-
-“Here in the street?”
-
-“In Germany. I could get work here. Jacob could too.”
+“Why can't we stay here in Germany?” he asked. “I could get work here. Jacob could too.”
 
 “You might,” she said.
 
@@ -455,10 +407,6 @@ He waited for her to say something about his father or the land.
 “What?”
 
 “I want to go into Caroline's house and sit down at her table and have a good long visit with her. And for about a week afterward I want somebody to come in every few minutes that I know.”
-
-She tipped up his chin to see what was the matter with his eyes.
-
-“Mustard,” he said.
 
 ---
 
@@ -474,21 +422,11 @@ By the time they got to the lodging house most of the beds were taken. The woman
 
 In the kitchen they found the Koths eating fried potatoes. Daniel made room on the bench for David and shoved the dish over to him.
 
-“Did you get to see the ship?” Solomon asked him.
+Solomon went out to look for the ship. David finished the potatoes, wiped the grease out of the dish with a piece of bread and went out after him.
 
-“Oh, yes. It's just down the street.”
-
-“Which street?”
-
-“Take your first left. If you get your feet wet you've gone too far.”
-
-Solomon went out to look. David finished the potatoes, wiped the grease out of the dish with a piece of bread and went out after him.
-
-Regina was there already. The street was narrow, the houses so close together overhead that you could see the light of a lamp in an upstairs window reflected in the glass across the way. At the end of it was a little bridge. Beyond it the river was crowded with boats, the lamps on them going up and down in the dark.
+The street was narrow, the houses so close together overhead that you could see the light of a lamp in an upstairs window reflected in the glass across the way. He found Solomon and Regina on a little bridge at the end of it. Beyond them the river was crowded with boats, the lamps on them going up and down in the dark.
 
 “The woman upstairs says we have to take another train to get to the ship,” Regina said.
-
-Solomon looked back at the lighted kitchen window. “I might have known.”
 
 They stood with their elbows on the rail of the bridge. A man came down the steps of the quay carrying a lantern at the end of a long pole. They watched him all the way along the water until he went up another flight of steps and disappeared among the houses.
 

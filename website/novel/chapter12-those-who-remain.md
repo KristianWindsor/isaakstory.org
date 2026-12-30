@@ -20,15 +20,11 @@ She could hear him asking for a longer stick. Her mother stood over the hole wit
 
 Louise handed Antonia to her mother and went out to the shed for a bean pole. When she got back, her father had worked himself in so far that only the seat of his trousers and the soles of his boots showed above the floor. She poked him with the pole.
 
-“Here you are, Papa.”
+“Here you are, Vater.”
 
 A hand came out and took it.
 
 “He's been going to close that hole since Easter,” her mother said. “Simon used to come over and do it for me.”
-
-“Then there must be two holes.”
-
-“You tell him.”
 
 Something squealed under the stove. Antonia began to cry. A yellow hen shot out between her father's legs in a great cloud of dust and feathers and flew straight at the window.
 
@@ -50,21 +46,17 @@ They had called him Christian. In January they had buried a little boy a year ol
 
 “Has anybody heard how Simon and Karoline made out?” she asked.
 
-“She's had enough of ships,” Wilhelm said. “She says if Simon wants to come back he'll have to swim.”
-
-“Did he write you?”
-
-“Martin Herrmann wrote his father. They went over on the same ship from Antwerp. The Herrmanns were here Sunday.”
+The Herrmanns had been over on Sunday, Wilhelm told her, with a letter from their Martin. He'd gone on the same ship from Antwerp. Karoline had been so sick that Simon had to wash out the baby's things.
 
 “And the girls?”
 
-“All well. They were sick on the ship, the whole lot of them. Karoline too. Simon had to wash out the baby's things and she says he knows now how she earns her bread.”
+“Sick too, the whole lot of them. They're all well now.”
 
 Louise's mother had come out with a plate of sliced cucumbers in sour cream. She put it down by Louise and took the seat beside her.
 
 “You could have told me that, Wilhelm.”
 
-“I did, Mama. Sunday on the way home.”
+“I did, Mutter. Sunday on the way home.”
 
 “You told me what it cost from Antwerp.”
 
@@ -90,31 +82,19 @@ Her father's knife went on down the length of the cucumber. “You or Wilhelm?�
 
 In the afternoon Wilhelm's oldest boy came to take his grandfather out to the threshing floor. Susanne sent the children off with them, all but the two babies, and went indoors to get out of the flies. The four of them sat in the cool of the front room while Louise's mother went through the drawers of her chest looking for her spectacles.
 
-“We can manage till he's had the harvest money,” Wilhelm said. “After that I'll have to know. How many places do I ask for?”
+“As soon as we get the harvest money I'll have to write for our places,” Wilhelm said. “How many do I ask for?”
 
 “Ask for the two of them,” Louise said.
 
-“That's what I want to do. Your husband tells me he's taking them.”
+“Gottlieb wrote me he'd pay their way.”
 
-“He said he'd take them if you couldn't.”
+“Only if you couldn't.”
 
-“He wrote me he was taking them.”
+They were still arguing over the wording of the letter when Susanne got up and fetched the spectacles from the windowsill behind the geranium.
 
-“Get me the letter.”
+Louise's mother put them on. From the bottom of the chest she brought out a long blue stocking, emptied it onto her lap and began to count the money.
 
-“It's at the house.”
-
-“Well, go get it.”
-
-“Will one of you see if I'm sitting on them?” her mother asked.
-
-Susanne got up and took the spectacles off the windowsill behind the geranium.
-
-“Thank you, dear.”
-
-She put them on. From the bottom of the chest she brought out a long blue stocking, emptied it onto her lap and began to count the money.
-
-“Papa's got more,” she said. “He thinks I don't know where it is. When you find out what it costs, Wilhelm, tell me first.”
+“Your father's got more,” she said. “He thinks I don't know where it is. When you find out what it costs, Wilhelm, tell me first.”
 
 “Then you'll go?”
 
@@ -128,7 +108,7 @@ Wilhelm went out to find his father. Louise could hear him calling across the ya
 
 Louise watched her mother slip the coins back into the stocking one at a time. The knuckle of her first finger was swollen to twice the size of the others. She had to work the coins over to the edge of her knee to pick them up.
 
-“Does that pain you, Mama?”
+“Does that pain you, Mutter?”
 
 “When I wring things out. Will your boys be home soon?”
 
@@ -140,17 +120,15 @@ Louise watched her mother slip the coins back into the stocking one at a time. T
 
 The war with the Turks had been going on since the spring. In Sophiental there was a woman who had walked out to the post road every day for a month in the hope of seeing her boy pass with his regiment. Louise had gone out twice with her. From the rise you could see a long stretch of road to the south, white with dust, and the dust of the wagons coming up it long before you could see the horses.
 
-“Gottlieb's going out there himself if he doesn't hear soon,” she said. “He worries they'll take Jacob next. When we used to talk about Jacob five years ago, Gottlieb had him married by now and a grandchild on his knee.”
+The second time, when the woman turned for home, Louise had stayed a while longer.
 
-“Has Jacob got a girl?”
-
-“He may have half a dozen for all I see of him.”
+“Gottlieb's going out there himself if he doesn't hear soon,” she said. “He worries they'll take Jacob next.”
 
 Susanne had fallen asleep against the wall with her blouse open. The baby lay on his back across her lap, his mouth still working. Louise eased him over a little to give his head some room.
 
-“Will you come to us, Mama? While Wilhelm gets ready? You can help me with the children.”
+“Will you come to us, Mutter? While Wilhelm gets ready? You can help me with the children.”
 
-“And Papa?”
+“And your father?”
 
 “Him too, of course.”
 
@@ -180,7 +158,7 @@ They heard her father's stick on the step. He came in alone, took off his hat an
 
 He looked at Louise. She drew the edge of the shawl up over Susanne's breast.
 
-“Papa,” she said, “Wilhelm says he can take care of everything. You can come down to us in Sophiental while he sees to the sale.”
+“Vater,” she said, “Wilhelm says he can take care of everything. You can come down to us in Sophiental while he sees to the sale.”
 
 “Is he going to do it in the yard?”
 

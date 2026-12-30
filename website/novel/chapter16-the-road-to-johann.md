@@ -2,7 +2,7 @@
 
 # The Road to Johann
 
-New York — April 13, 1878
+Castle Garden, New York — April 1878
 
 ---
 
@@ -48,7 +48,7 @@ They had come off the *Mosel* at Hoboken and crossed the river in a little steam
 
 They'd been through the customs and given their names and ages, where they came from, what work they did and where they were going. All around them in the great hall people who'd been on the ship were finding their families. A woman just down the bench from Louise had been sitting with a grown son on each side of her for the better part of an hour, a hand on the knee of each, turning her head from one to the other as they talked. Both men had gray in their beards.
 
-Gottlieb looked at the clock. It was Saturday afternoon. The train they wanted left that evening, across the river they'd just come over.
+Gottlieb looked at the clock. It was Saturday afternoon, the thirteenth of April. The train they wanted left that evening, across the river they'd just come over.
 
 “How long do we have?” he asked Regina.
 
@@ -98,7 +98,7 @@ Friedrich Koth was already well up near the front in a tall black hat with a den
 
 Everybody stopped to look.
 
-The hat sailed upside down along the water, turned twice in the wash of the ferry and settled neatly on top of a floating cabbage.
+The hat floated upside down, turning slowly in the wash of the ferry.
 
 “Get on the train,” Friedrich said to his boys.
 
@@ -118,7 +118,13 @@ Daniel sat down.
 
 After a little while the door opened and a couple of the Leischner children came in looking for him.
 
-They had become very good at sleeping on a train. The smaller children lay along the seats with their heads on the laps of their elders. The boys got down on the floor wherever there was room to stretch out. Jacob lay with his feet in the aisle and drew them in every time somebody came through, even in his sleep. It was Gottlieb who had trouble. He'd doze off sitting up and wake with the conviction that the ship was going aground.
+They had become very good at sleeping on a train. The smaller children lay along the seats with their heads on the laps of their elders. The boys got down on the floor wherever there was room to stretch out. Jacob lay with his feet in the aisle and drew them in every time somebody came through, even in his sleep.
+
+It was Gottlieb who had trouble. He'd doze off sitting up and wake with the conviction that the ship was going aground.
+
+In Sophiental he'd lain awake many a night wondering where Jacob and David were sleeping.
+
+His left foot had gone numb under David's shoulder. He tried to ease it out. The boy stirred and Gottlieb left it where it was.
 
 In the small hours the man who'd been outside smoking sat down across the aisle from him. He had a great thick neck with a line of black dirt in the crease of it and a gold ring on his little finger. He produced a bottle, had a drink and offered it across the aisle.
 
@@ -130,13 +136,7 @@ The man grinned. “Good?”
 
 That was the extent of their conversation until daylight, when the man got off. He put his head in at the window from the platform, shook Gottlieb's hand and gave him directions of some kind, pointing up the track and then back the way they'd come.
 
-“Good,” Gottlieb said.
-
-The man stayed there until the train started, repeating himself louder and louder.
-
-Louise opened one eye. “What did he want?”
-
-“I wish David had learned English.”
+When the train started he walked along beside it to the end of the platform, still trying to make Gottlieb understand.
 
 ---
 
@@ -146,7 +146,7 @@ His father would have had something to say about that timber. They had gone mile
 
 Long after supper a red light came in the windows on one side of the car. It went out and came in again on the other side, bright enough to read by.
 
-“Papa,” Solomon said. “Come here.”
+“Vater,” Solomon said. “Come here.”
 
 Out across the water a row of tall chimneys stood black against an orange sky. As he watched, a great sheet of flame went up out of the dark below them. The light ran clear across the river to the bank under the train. He could see the stones in the water.
 
@@ -272,7 +272,7 @@ Across the aisle Solomon was telling one of the Leischner boys about the iceberg
 
 “I saw the side of it. Your mother saw the hole.”
 
-“Could we have gone through, Mama?”
+“Could we have gone through, Mutter?”
 
 “Possibly the once,” she said.
 
@@ -294,7 +294,7 @@ They got down one at a time into Jacob's arms and he handed them on to David. Ol
 
 Gottlieb went up after him.
 
-“Papa, shall we carry you?”
+“Vater, shall we carry you?”
 
 “Where are those boys going?”
 
@@ -316,7 +316,7 @@ Wilhelm had got his mother down. She stood with both hands on his arm, looking a
 
 “Take him back to Maria for me, will you?” he asked Wilhelm.
 
-He handed the little boy over, turned around and bent his knees in front of the old lady. “Climb up, Mama.”
+He handed the little boy over, turned around and bent his knees in front of the old lady. “Climb up, Mutter.”
 
 “Martin, what will people think?”
 
@@ -332,7 +332,7 @@ Gottlieb went along beside them. The old lady's legs swung well clear of the gro
 
 They changed off under a little cottonwood. Louise's mother put her arms around Gottlieb's neck. He hooked his hands under her knees and felt how little there was of her. She weighed scarcely more than one of the girls.
 
-“Where's Papa?” she asked in his ear.
+“Where's Vater?” she asked in his ear.
 
 “Coming behind with the boys.”
 
@@ -344,7 +344,7 @@ They changed off under a little cottonwood. Louise's mother put her arms around 
 
 She was shaking against his back. He turned his head a little.
 
-“Are you cold, Mama?”
+“Are you cold, Mutter?”
 
 She was laughing.
 
@@ -438,13 +438,13 @@ He counted it again. It came to the same.
 
 “Where's Johann?” he asked.
 
-“Looking for the other wagon.”
+“He went to see about another wagon.”
 
-“He can stop looking. We'll have to walk.”
+“We can't afford to hire one, Louise.”
 
-She gathered the money up. “He's got one already. He's looking for the man who went off with it to buy a stove.”
+“He's borrowed one,” she said, gathering up the money.
 
-They spent most of the morning getting out of town. The stove turned up first, then the man, who had gone back for the pipe. Wilhelm went off to see what a cow would cost and came back with a spade. By the time they got the children up and the old people settled, half the men who had come in on the train were out on the street pricing harness and wagons, and at every corner somebody stopped them to ask Johann a question about land.
+They spent most of the morning getting out of town. Wilhelm went off to see what a cow would cost and came back with a spade. By the time they got the children up and the old people settled, half the men who had come in on the train were out on the street pricing harness and wagons, and at every corner somebody stopped them to ask Johann a question about land.
 
 “Have you got a place for me?” Gottlieb asked when they were clear of the last houses.
 

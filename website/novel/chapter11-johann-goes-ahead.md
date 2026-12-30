@@ -14,7 +14,7 @@ Gottlieb let go of the ear.
 
 “This April?”
 
-“How many Aprils would you like?”
+Johann nodded.
 
 “Have you told Caroline?”
 
@@ -166,8 +166,6 @@ Johann took the bone out of his brother's hand, turned it over and showed him wh
 
 “Write me when you know the ship.”
 
-“Write you where?”
-
 They had Daniel's address. Johann could send word back as soon as he had one of his own. They went over who in Kulm could be depended on to get a letter to Sophiental in a hurry, and what to do if it came in the middle of harvest. Louise wanted two letters, one here and one to her father's. Johann agreed to both.
 
 “And say something about how you are,” she said. “I know what Daniel's cow is worth to the penny. I still don't know if Dorothea likes it there.”
@@ -203,10 +201,6 @@ Gottlieb had been waiting since dinner yesterday to hear him say it. Now he foun
 “I can sow the day after.”
 
 “It'll take two wagons.”
-
-“Have you seen my wife pack?”
-
-“I've seen mine.”
 
 Johann put his stick under the edge of the ice and leaned on it. A piece the size of a tabletop lifted, broke in the middle and settled back in the water.
 
@@ -312,7 +306,7 @@ Johann walked beside the wagon as it pulled out into the street. For a little wa
 
 In May Louise had her baby.
 
-It was a girl, a good big one, born in the afternoon while Gottlieb was up on the roof trying to find where the rain got in over the stove. He heard her before the woman came out to call him. In his hurry to get down he put his foot through the very place he'd been looking for and sent half a pailful of dirt down on the stove.
+It was a girl, a good big one, born in the afternoon while Gottlieb was up on the roof trying to find where the rain got in over the stove. He heard her before the woman came out to call him.
 
 They named her Antonia.
 

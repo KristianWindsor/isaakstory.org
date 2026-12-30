@@ -46,9 +46,7 @@ By noon the whole village knew what he had got for them.
 
 The first to come for his money was the man who had supplied them with flour through the winter of the bad year. He came while the family was at dinner and sat down in the spot Jacob made for him on the bench. He accepted a bowl of soup. He took off his cap to pray over it, and by the time he had finished asking the Lord to bless what he was about to receive and the house in which he was receiving it, the fat had begun to set around the edge of the bowl.
 
-Nobody had any difficulty guessing what he'd come for.
-
-“Boys,” Gottlieb said when the man had eaten. “There's oats to go over to Bühler's.”
+“Boys,” Gottlieb said as the man picked up his spoon. “There's oats to go over to Bühler's.”
 
 “We can do it after dinner,” Daniel said.
 
@@ -226,7 +224,7 @@ David had already taken Sundays out. He'd even allowed a few days for rain.
 
 It took them the better part of the afternoon. By the time they were through they had spent a good American harvest twice over and there wasn't money for a plow.
 
-“Papa,” Jacob said, “you'll have to hire out too.”
+“Vater,” Jacob said, “you'll have to hire out too.”
 
 “I should think so.”
 
@@ -246,7 +244,7 @@ Louise turned around. “Where?”
 
 “So did I,” Louise said.
 
-“I've stayed with Mama since I could carry a pail. When Jacob went to work who took his place here?”
+“I've stayed with Mutter since I could carry a pail. When Jacob went to work who took his place here?”
 
 “I did,” said Daniel.
 
@@ -273,10 +271,6 @@ David had his feet well back under the bench. Gottlieb could see one familiar to
 “If we let you have the dress,” he said, “you'll have to let David have his boots.”
 
 “Gladly,” Regina said.
-
-“And me?” said Daniel.
-
-“You can have Papa's,” said David.
 
 Louise took the coat from Regina and tried the button at the throat. “A dress and a pair of boots,” she said. “You'd better put them down, David. Before we need them for something else.”
 
@@ -342,7 +336,7 @@ He bent down to her. She held him by the sides of the face and kissed his forehe
 
 He stood there stupidly rubbing his chin. All the evening before, sitting with her by the stove after Gottfried had gone out, he'd been meaning to ask her if she wanted to come. Now the borrowed horse stood ready in the road and it was too late to ask her anything.
 
-“Mama,” he said.
+“Mutter,” he said.
 
 “I know, Gottlieb.”
 
@@ -400,9 +394,13 @@ He looked up. She stood at the open door.
 
 He took the box and went out into the yard. She closed the door behind him.
 
-The boys had the wheel off. He held up the end of the axle while they eased the wheel back on, drove the pin in and gave it a turn. It spun easily. They had packed the wagon bed with straw and he could see where Solomon had hollowed himself out a place in it.
+The boys had one end of the axle up on a block and the wheel off. He laid the box in the hollow Solomon had made for himself in the straw and helped them ease the wheel back on. David drove the pin in.
 
-When he came back to the house, Louise was sitting on the hearth, looking around the room. Across the wall where the cupboard had stood ran a line of little brown handprints, well below the height of his knee.
+The last of the sun was on the windows of the big house. It came to Gottlieb all at once that he'd never have to carry the rent up that hill again.
+
+He gave the wheel a good hard spin and stood there whistling while it went round. When he stopped for breath, David went on with the tune.
+
+When Gottlieb went back in with the box, Louise was sitting on the hearth, looking around the room. Across the wall where the cupboard had stood ran a line of little brown handprints, well below the height of his knee.
 
 “That's how big Regina was when we came,” she said.
 
