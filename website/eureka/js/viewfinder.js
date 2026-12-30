@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import { clamp, inside, lerp, smooth } from './kit.js';
 import { wallHeight } from './buildings.js';
-import { aim, fitPrint, lensOn } from './lens.js';
+import { aim, cameraFor, fitPrint, lensOn } from './lens.js';
 
 const radians = Math.PI / 180;
 const REACH = 900;  // Feet. Anything farther dissolves.
@@ -14,6 +14,14 @@ const glide = t => t * t * t * (t * (t * 6 - 15) + 10);
 const settle = t => 1 - (1 - t) ** 3;
 const sway = t => (1 - Math.cos(Math.PI * t)) / 2;
 const blend = (a, b, t) => a * (b / a) ** t;
+
+// Ease in and out over the ends of a long crossing. A steady pace through
+// the middle keeps the camera from spinning fastest above the landmark.
+function cruise(seconds) {
+  const edge = seconds > 10 ? .23 : .275;
+  const ramp = t => .5 * (t - edge / Math.PI * Math.sin(Math.PI * t / edge)) / (1 - edge);
+  return t => t < edge ? ramp(t) : t > 1 - edge ? 1 - ramp(1 - t) : (t - .5 * edge) / (1 - edge);
+}
 
 /** The visitor's usual lens, as a vertical field of view. */
 export const usualLens = () => innerWidth < innerHeight ? 58 : 45;
@@ -61,6 +69,7 @@ export class Viewfinder {
 
   /** The camera for a photograph, lined up with its place on the screen. */
   pose(view) {
+    view = cameraFor(view, this.town?.year);
     const [x, z, above] = view.position;
     return {
       p: new THREE.Vector3(x, this.terrain.height(x, z) + above, z),
@@ -204,13 +213,21 @@ export class Viewfinder {
     // Follow the same landmark in either direction. A new destination
     // chosen partway there takes the short turn from the current heading.
     const [to, from] = views, e = facing(a.q), f = facing(b.q);
-    const via = !before && from && to && from !== to && this.crossings.find(({ between }) => between.includes(from.id) && between.includes(to.id));
+    const betweenStops = !before && from && to && from !== to;
+    const via = betweenStops && this.crossings.find(({ between }) => between.includes(from.id) && between.includes(to.id));
     const yaw = via ? -via.bearing * radians : e.y + around(e.y, f.y) / 2;
     const sweep = around(e.y, yaw) + around(yaw, f.y);
     const pan = around(e.y, yaw) - sweep / 2;
     const far = a.p.distanceTo(b.p), turn = via ? Math.abs(sweep) : a.q.angleTo(b.q);
     const rise = Math.max(0, clamp((far - 80) * .2, 0, 170) - Math.abs(a.p.y - b.p.y) / 2);
     let seconds = far + turn < .1 ? .3 : clamp(Math.max(1 + Math.sqrt(far) * .105, .5 + turn * 1.35), 1.4, via ? 5.5 : 4.8);
+    if (betweenStops) {
+      // Give a wide pan enough time even if the next tripod is close by.
+      const degrees = Math.abs(around(e.y, f.y)) / radians;
+      seconds = via?.seconds ?? Math.max(seconds, degrees * .037, Math.min(7.4, far / 196));
+    } else if (!before && !from && to?.id === 'rail' && a.p.y > 200 && far < 360) {
+      seconds = 3.4; // descend from the opening view along the tracks
+    }
     // Swing round what the camera faces on the way, instead of passing over it.
     const way = b.p.clone().sub(a.p).setY(0).normalize();
     const out = new THREE.Vector3(Math.sin(yaw), 0, Math.cos(yaw)).projectOnPlane(way).multiplyScalar(Math.min(far * .4, 120) * smooth(0, 1.5, turn));
@@ -227,7 +244,7 @@ export class Viewfinder {
       [.5, .5, 40, 0], [.5, .5, 80, 0], [.5, .5, 140, 0],
     ]) {
       const bend = this.bend(a.p, b.p, part, up).addScaledVector(out, swing);
-      bend.y += 2 * (rise + more);
+      bend.y += 2 * ((via?.rise ?? rise) + more);
       if (this.open(a.p, bend, b.p, views)) {
         // From afar nobody sees the people of a photograph come and go, so let them change halfway there.
         // Nearby they change under the fade, or on landing if the camera is moving already.
@@ -236,9 +253,11 @@ export class Viewfinder {
         if (swap && this.plain && (!to || this.punctual(to.id, seconds))) this.uncover();
         // Nothing can cover them in mid-flight. Turning back to people in full view, take a little longer.
         if (before && to && this.set?.view?.id === to.id) while (seconds < 6 && !this.punctual(to.id, seconds)) seconds += .2;
-        const dissolve = aged ? .6 : this.cover ? .3 : 0;
+        // Let the wooden bank give way to the brick bank before moving back.
+        const dissolve = aged ? (far < NEAR ? 1.1 : .6) : this.cover ? .3 : 0;
+        const ease = via?.cruise ? cruise(seconds) : sway;
         const overlook = via ? 1 : views.every(v => v && !v.elevated) ? smooth(100, 160, rise) : 0;
-        return { from: a, bend, seconds, ease: sway, dissolve, swap, set: this.set, overlook, via, sweep, pan,
+        return { from: a, bend, seconds, ease, dissolve, swap, set: this.set, overlook, via, sweep, pan,
           tour: true, dip: Math.min(.22, 1.2 * (rise + more) / Math.max(far, 1)), lit: this.lit, before, rate: before?.rate };
       }
     }
@@ -423,7 +442,7 @@ export class Viewfinder {
 
   /** Where the sharpest shadows belong: at the photograph or the visitor, and below the camera on a long flight. */
   focus() {
-    const { view, move, last, controls } = this;
+    const { move, last, controls } = this, view = this.view && cameraFor(this.view, this.town.year);
     const rest = view ? { x: view.position[0], z: view.position[1], reach: 500 } : controls.focus();
     if (!move?.tour) return this.lit = rest;
     const { x: tip, y: heading } = facing(last.q), high = last.p.y - this.terrain.height(last.p.x, last.p.z);
@@ -490,6 +509,7 @@ export class Viewfinder {
 
   /** Just behind the photographer, or in the air or street outside a view from a roof or room. */
   behind(view, { compact, people }) {
+    view = cameraFor(view, this.town.year);
     const c = this.controls, [x, z, lens] = view.position, yaw = -view.bearing * radians, from = offset(view);
     if (view.inside) {
       let step = 0;
@@ -514,6 +534,7 @@ export class Viewfinder {
 
   /** On open ground a step to one side of the tripod, still facing the picture. */
   beside(view, life) {
+    view = cameraFor(view, this.town.year);
     const c = this.controls, [x, z] = view.position, { yaw, look } = aim(view), from = offset(view);
     const things = [...life.fixtures.filter(q => q.x !== undefined), ...life.placed.filter(q => q.long < 34 && !q.way)];
     const open = ([a, b]) => c.free(a, b, 2.4) && c.free((a + x) / 2, (b + z) / 2, 1)

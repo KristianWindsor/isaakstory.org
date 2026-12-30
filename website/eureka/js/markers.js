@@ -1,6 +1,7 @@
 // HTML labels stay crisp at every zoom. Lay them out only when the view changes.
 import * as THREE from 'three';
 import { $, node, button, covered } from './guide.js';
+import { cameraFor } from './lens.js';
 
 const point = new THREE.Vector3();
 
@@ -42,7 +43,7 @@ export class Markers {
       el.setAttribute('aria-label', el.title);
       el.append($('photos').querySelector('svg').cloneNode(true));
       root.append(el);
-      this.cameras.push({ el, target: v, perch: survey.buildings.findIndex(b => b.id === v.stand_on) });
+      this.cameras.push({ el, target: cameraFor(v, year), perch: survey.buildings.findIndex(b => b.id === v.stand_on) });
     }
     for (const road of townData.streets) {
       if (road.since > year) continue;

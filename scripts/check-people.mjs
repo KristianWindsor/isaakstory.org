@@ -15,11 +15,20 @@ const count = { people: 0, wagons: 0, walkers: 0, arrivals: 0 };
 await withScripts(async load => {
   const [{ Town }, { Life }, { Terrain }, { addPhotographers }, { rides }, { take }, { Surroundings }] = await Promise.all(['town.js', 'life.js', 'ground.js', 'photographs.js', 'traffic.js', 'mount.js', 'things.js'].map(load));
   const { views } = data('views'), skins = { color: null, relief: null, mean: [] }, terrain = new Terrain(data('terrain'));
-  const place = { ...data('town'), looks: data('looks').buildings, continuity: data('continuity').buildings, scenes: data('scenes').scenes.map(s => ({ ...s, years: views.find(v => v.id === s.view).years })) };
+  const { datedScenes } = await load('scenes.js');
+  const place = { ...data('town'), looks: data('looks').buildings, continuity: data('continuity').buildings, scenes: datedScenes(data('scenes').scenes, views) };
   for (const year of years) for (const density of [1, .5]) {
     const survey = data(year), photos = views.filter(v => v.years.includes(year)), town = new Town(survey, place, terrain, skins), life = new Life(survey, place, terrain, town, skins, { density, photos });
     addPhotographers(life, photos);
     const { players, bustle } = life, here = `${year}${density < 1 ? ' on a phone' : ''}`, scenes = [...life.photographed.keys()];
+    for (const photo of photos) {
+      if (photo.inside || photo.elevated) continue;
+      const [x, z] = (photo.cameras?.[year] ?? photo).position;
+      const operator = life.photographers.children.find(p => p.userData.view === photo);
+      if (operator?.position.x !== x || operator.position.z !== z || !life.posts.some(([a, b]) => a === x && b === z)) {
+        fail(`${here}: misplaced photographer or tripod for ${photo.id}`);
+      }
+    }
     const names = new Map(players.list.map(p => [p, `${p.kind} ${p.index} of ${p.scene}`]));
     if (density === 1) { count.people += players.list.length; count.wagons += bustle.rigs.length; count.walkers += bustle.walkers.length; }
     const wagons = scenes.flatMap(s => life.photographed.get(s));

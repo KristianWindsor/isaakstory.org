@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { Figure, RIGS, animal, loft, wagon, wheel } from './figures.js';
 import { sweep } from './bustle.js';
 import { Stroll } from './players.js';
+import { cameraFor } from './lens.js';
 import { place, sitter } from './posed.js';
 import { LAYER as L, Cuts, rgb, shade, lerp, seeded } from './kit.js';
 
@@ -181,13 +182,20 @@ const SIZES = { chair: { half: .8, width: .8, mass: .05 }, bench: { half: .7, wi
 /** How far away someone in a picture still answers a tap. A roof is seen from the air. */
 export const reachOf = view => view.elevated ? 300 : 125;
 
+const RAILCARS = new Set(['boxcar', 'coach', 'engine']);
+
+/** A porch may fit a photograph in more years than it fits the people standing on it. */
+export function datedScenes(scenes, views) {
+  return scenes.map(s => s.years ? s : { ...s, years: views.find(v => v.id === s.view).years });
+}
+
 /** Reserve the ground in front of each camera before the everyday town fills it. */
 export function reserve(life, scenes, views) {
   life.clearings = scenes.flatMap(s => s.clear || []);
   life.posts = [];
   life.photographed = new Map(); // the wagons of each photograph, in the order of scenes.json
   for (const v of views) if (!v.inside && !v.elevated) {
-    const [x, z] = v.position, a = turned(v.bearing), dx = Math.cos(a), dz = Math.sin(a);
+    const [x, z] = cameraFor(v, life.survey.year).position, a = turned(v.bearing), dx = Math.cos(a), dz = Math.sin(a);
     life.placed.push({ x: x - dx * 1.6, z: z - dz * 1.6, dx, dz, long: 7, wide: 4, r: 4.5, tripod: true });
     life.posts.push([x, z], [x - dx * 3.3, z - dz * 3.3]);
   }
@@ -195,7 +203,7 @@ export function reserve(life, scenes, views) {
     const rigs = [];
     for (const [kind, x, z, heading, hide] of [...(s.rigs || []), ...(life.density < 1 ? [] : s.crowd || [])]) {
       const a = turned(heading);
-      life.put(kind, x, z, Math.cos(a), Math.sin(a), { force: true, photo: s.view, color: HIDES[hide] ?? null, lift: kind === 'boxcar' ? .75 : 0 });
+      life.put(kind, x, z, Math.cos(a), Math.sin(a), { force: true, photo: s.view, color: HIDES[hide] ?? null, lift: RAILCARS.has(kind) ? .75 : 0 });
       rigs.push(life.lists.get(kind).at(-1));
     }
     life.photographed.set(s.view, rigs);
@@ -219,7 +227,8 @@ export function stage(life, scenes, views) {
   const group = new THREE.Group(), levels = life.town.levels || {}, rooms = new Map(), { players } = life;
   life.fixtures = [];
   for (const s of scenes) {
-    const view = views.find(v => v.id === s.view), [lensX, lensZ, above] = view.position, lens = life.h(lensX, lensZ) + above, layers = new Map();
+    const view = views.find(v => v.id === s.view);
+    const [lensX, lensZ, above] = cameraFor(view, life.survey.year).position, lens = life.h(lensX, lensZ) + above, layers = new Map();
     // What stands still and who moves, on the ground and on each building
     const layer = on => {
       if (!layers.has(on)) { const m = new Figure(), acting = new Figure(); layers.set(on, { m, acting, still: [], moving: [], cuts: new Cuts(m), parts: new Cuts(acting), limb: [], ease: [], easeNormal: [] }); }

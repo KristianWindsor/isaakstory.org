@@ -2,6 +2,12 @@
 // from the 3D code, so that scripts/check-photographs.mjs can test it.
 const WHOLE = [0, 0, 1, 1];
 
+/** Keep one album entry even when the survey calls for a different place to stand. */
+export function cameraFor(view, year) {
+  const lens = view.cameras?.[year];
+  return lens ? { ...view, ...lens } : view;
+}
+
 /** The largest rectangle for the print that fits the room, in the scan's own proportions. */
 export function fitPrint({ size: [width, height], print: [, , w, h] = WHOLE }, room) {
   const ratio = width * w / (height * h), across = Math.min(room.width, room.height * ratio), down = across / ratio;

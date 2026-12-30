@@ -27,7 +27,8 @@ await withScripts(async (load) => {
   const { evergreens } = await load('cemetery.js');
   const { obstacles, rides, roadAt } = await load('traffic.js');
   const skins = { color: null, relief: null, mean: [] }, { views } = data('views');
-  const place = { ...data('town'), looks: data('looks').buildings, continuity: data('continuity').buildings, scenes: data('scenes').scenes.map((s) => ({ ...s, years: views.find((v) => v.id === s.view).years })) };
+  const { datedScenes } = await load('scenes.js');
+  const place = { ...data('town'), looks: data('looks').buildings, continuity: data('continuity').buildings, scenes: datedScenes(data('scenes').scenes, views) };
 
   function open(year) {
     const survey = data(year), terrain = new Terrain(data('terrain'));
@@ -200,6 +201,8 @@ await withScripts(async (load) => {
   // Use the standing town before any walls come down. Both Next and Back
   // fly through the destination survey, even when the year changes.
   const { Viewfinder } = await load('viewfinder.js');
+  const { Controls, startView } = await load('controls.js');
+  const { Euler, Quaternion } = await load('three.js');
   const { stops, crossings } = data('tour');
   Object.assign(globalThis, { innerWidth: 1200, innerHeight: 800 });
   function checkFlights(town, terrain) {
@@ -207,21 +210,35 @@ await withScripts(async (load) => {
     const finder = new Viewfinder({ terrain, controls, crossings });
     finder.town = town;
     finder.rect = { left: 400, top: 50, width: 750, height: 550 };
+    if (town.year === stops[0].year) {
+      const first = views.find(v => v.id === stops[0].photo), end = finder.pose(first);
+      for (const [width, height] of [[390, 844], [1200, 800]]) {
+        Object.assign(globalThis, { innerWidth: width, innerHeight: height });
+        const { p, yaw, look } = Controls.prototype.orbit.call(controls, startView(town.year));
+        const from = { p: new Vector3(...p), q: new Quaternion().setFromEuler(new Euler(look, yaw, 0, 'YXZ')) };
+        const move = finder.flight(from, end, [first, null]);
+        check(move && from.p.distanceTo(end.p) < 360 && from.q.angleTo(end.q) < .5, `Lost the approach to the tracks at ${width}×${height}`);
+      }
+    }
     for (const [i, stop] of stops.entries()) {
       if (stop.year !== town.year) continue;
       const to = views.find(v => v.id === stop.photo);
       for (const neighbor of [stops[i - 1], stops[i + 1]]) {
         if (!neighbor) continue;
         const from = views.find(v => v.id === neighbor.photo);
-        const end = finder.pose(to), move = finder.flight(finder.pose(from), end, [to, from]);
+        const start = finder.pose(from), end = finder.pose(to), move = finder.flight(start, end, [to, from]);
         const leg = `${from.id} to ${to.id} in ${town.year}`;
         check(move, `No clear flight from ${leg}`);
         move.to = end; // normally set by look() when it takes the path
+        const departure = finder.advance(move, 0);
+        check(departure.p.distanceTo(start.p) < .001 && departure.q.angleTo(start.q) < .00001, `Jumped before leaving ${leg}`);
         const middle = finder.advance(move, move.seconds / 2);
         check(Number.isFinite(middle.focal + middle.cy + middle.q.w), `Invalid camera during ${leg}`);
         const landmark = crossings.find(({ between }) => between.every(id => id === from.id || id === to.id));
         if (landmark) {
-          const { pitch, bearing, midpoint } = landmark, direction = new Vector3(0, 0, -1).applyQuaternion(middle.q);
+          const { pitch, bearing, midpoint, rise, seconds } = landmark, direction = new Vector3(0, 0, -1).applyQuaternion(middle.q);
+          if (seconds) check(move.seconds === seconds, `Wrong duration from ${leg}`);
+          if (rise != null) check(Math.abs(middle.p.y - (start.p.y + end.p.y) / 2 - rise) < .001, `Wrong height from ${leg}`);
           if (midpoint) check(Math.hypot(middle.p.x - midpoint[0], middle.p.z - midpoint[1]) < .001, `Missed the midpoint from ${leg}`);
           const target = new Vector3().setFromSphericalCoords(1, (90 - pitch) * Math.PI / 180, (180 - bearing) * Math.PI / 180);
           check(direction.angleTo(target) < .00001, `Lost the landmark from ${leg}`);

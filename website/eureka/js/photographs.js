@@ -4,6 +4,7 @@ import { LAYER, clamp, rgb } from './kit.js';
 import { wallHeight } from './buildings.js';
 import { $ } from './guide.js';
 import { reachOf } from './scenes.js';
+import { cameraFor } from './lens.js';
 import { fill, introduce } from '../../history/links.js';
 
 const radians = Math.PI / 180;
@@ -90,14 +91,15 @@ function fieldCamera(view) {
 
 export function addPhotographers(life, views) {
   const group = new THREE.Group();
-  for (const v of views) {
+  for (const view of views) {
+    const v = cameraFor(view, life.survey.year);
     const [x, z] = v.position;
     const model = new THREE.Mesh(fieldCamera(v), life.plain);
     model.position.set(x, life.h(x, z) + (v.stand || 0), z);
     model.rotation.y = Math.PI / 2 - v.bearing * radians;
     model.receiveShadow = true;
     model.castShadow = true;
-    model.userData = { view: v, hits: [new THREE.Box3().setFromObject(model, true).expandByScalar(.28)], far: reachOf(v), perch: life.survey.buildings.findIndex(b => b.id === v.stand_on) };
+    model.userData = { view, hits: [new THREE.Box3().setFromObject(model, true).expandByScalar(.28)], far: reachOf(v), perch: life.survey.buildings.findIndex(b => b.id === v.stand_on) };
     if (!v.inside && !v.elevated && !v.stand_on) {
       const dx = Math.sin(v.bearing * radians), dz = -Math.cos(v.bearing * radians);
       if (v.boards === undefined) life.fixtures.push({ person: true, mesh: model, x: x - dx * 3, z: z - dz * 3, dx, dz, half: .7, width: .7, lift: v.stand || 0 });
