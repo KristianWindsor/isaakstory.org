@@ -64,7 +64,7 @@ The name on the building is **MEWING & ISAAK**, in raised letters under a worn d
 | [Gottlieb Isaak](../people/gottlieb-isaak-1834.md) | 1892 in his memoir, 1894 in the town history | 1898 in the town history. The 1900 census still calls him a hardware merchant | Memoir, town history, census[^memoir][^shop][^c00] |
 | Adam Sailer, his son-in-law | 1893 | 1898 | Town history. The memoir brings him to Eureka in fall 1892[^shop][^memoir] |
 | [Solomon Isaak](../people/solomon-isaak-1865.md) | 1894 | 1898 | Town history. The memoir brings him in 1893[^shop][^memoir] |
-| J. E. Hetzler | September 1898 | 1901 | Town history. Probably the merchant John Hetzler of the 1900 census, who is [possibly Hanna’s brother](../people/henry-hetzler-1836.md#j-e-hetzler-of-the-hardware-store). No record states the kinship[^shop] |
+| J. E. Hetzler | September 1898 | 1901 | Town history. John E. Hetzler, a merchant in the 1900 census and later at Sisseton. He was [Hanna’s brother](../people/henry-hetzler-1836.md#j-e-hetzler-of-the-hardware-store)[^shop][^hetzler] |
 
 **Who left first?** The town history has Sailer withdraw before Solomon, Mewing and Gottlieb. The *Post* of December 1905, the earlier account, says Mewing withdrew, David and Sailer carried on, and then David alone. That suits the obituary, which has Mewing out of town in 1897. The *Post* doesn’t mention Gottlieb, Solomon or Hetzler as partners.[^family-1905][^shop][^obit]
 
@@ -227,6 +227,7 @@ Another five-and-ten, the **Ben Franklin Store**, advertised in the next availab
 
 ## Citations
 
+[^hetzler]: *Eureka Post*, 16 and 23 October 1903, [notices of Henry Hetzler’s funeral and will](../../sources/dakota/newspapers/eureka-post-hetzler-family-notices-1902-1907.md#october-16-1903).
 [^shop]: *Eureka 1887–1937*, [“Isaak’s Variety Store”](../../sources/dakota/eureka-1887-1937.md#isaaks-variety-store), p. 271.
 [^names]: *Eureka 1887–1937*, [store advertisement](../../sources/dakota/eureka-1887-1937.md#evangelical-lutheran-zion-church-ladies-aid), p. 198.
 [^plat]: *Eureka 1887–1937*, [pioneer business firms](../../sources/dakota/eureka-1887-1937.md#block-c), pp. 14–15, Block C, nos. 1 and 2.

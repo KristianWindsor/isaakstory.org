@@ -17,7 +17,7 @@ related_ids:
   - "david-isaak-1860"
   - "mewing-isaak-hardware"
   - "eureka-south-dakota"
-dates: "May 1836 – 1903"
+dates: "May 1836 – 13 October 1903"
 places:
   - "La Grange, Lewis County, Missouri"
   - "Sherrill’s Mount, Iowa"
@@ -34,9 +34,11 @@ Henry was a carpenter from Prussia who became a German Congregational minister. 
 
 Mary was born **Maria Brünger** and married him at the start of November 1857.[^marriage]
 
-Four things remain unproven: Mary’s parents, his army service, the day he died and where either of them is buried.
+His obituary in the *Eureka Post* settles what this file had left open. Henry died on **Tuesday, 13 October 1903**. He had served in the **21st Missouri Infantry**, and at Shiloh a New Testament in his pocket stopped a bullet, as the family told it.[^obit] The notice of his will names all seven children. One of them, **John E. Hetzler**, was David’s partner in the [hardware store](#j-e-hetzler-of-the-hardware-store).[^will]
 
-**Resume here.** Look for the baptisms of the German church at La Grange, on FamilySearch or through the [Lewis County site](https://lewis.mogenweb.org/index.html), since its [births page](#marriage-and-marys-family) is gone. Look for Hanna’s entry of February 1861. Then ask the South Dakota State Archives what is in the [Reverend Henry Hetzler Collection](#search-notes-and-open-questions).
+Mary’s parents and both graves are still unproven.
+
+**Resume here.** Ask the McPherson County clerk of courts for Henry’s [probate file](#death-and-will) of October and November 1903. It should hold the will and may say where each child lived. Then look for the baptisms of the German church at La Grange, on FamilySearch or through the [Lewis County site](https://lewis.mogenweb.org/index.html), since its [births page](#marriage-and-marys-family) is gone. Look for Hanna’s entry of February 1861. Then ask the South Dakota State Archives what is in the [Reverend Henry Hetzler Collection](#search-notes-and-open-questions).
 
 ## Is this one man?
 
@@ -51,21 +53,20 @@ The family knows him as John Henry Hetzler, 1836–1903. Most records say only H
 | Hanna’s wedding at Scotland in 1883 and Matilda’s in 1885, daughters of Rev. and Mrs. Henry Hetzler. Matilda’s sketch adds “of Scotland”[^schamber][^hanna] | The same two daughters |
 | 1895 letter from Eureka: his wife died 31 January 1890[^letter] | Matches Mary’s 1890 |
 | 1900, Eureka: Henry, born May 1836, “Superannuated Minister,” married nine years to a second Mary[^census] | Matches his 1836 |
+| 1903, Eureka: obituary of Rev. Henry Hetzler, born in Germany in 1836, settled at La Grange, married Mary Bringer in 1857, at Scotland from 1882 and a widower in January 1890[^obit] | The towns, the marriage and Mary’s death in one account |
 | 1905, Eureka: Hanna is the daughter of “Prediger Heinrich und Marie Hetzler”, and Matilda a preacher’s daughter born in Missouri[^family-1905] | The same two daughters, with both parents’ names |
 
 This is **established**. The name John Henry rests on the 1860 census and the Lewis County marriage index.[^census][^marriage]
 
-**1903 is family information.** I found no notice of his death. It fits what is on record. He gave $2.50 to the foreign missions in the list printed in December 1902. The Congregational yearbooks list him through the 1904 volume and drop him in 1905. The 1904 book marks ministers who had died and doesn’t mark him, so he may have died late in 1903 or after the list closed. On 19 January 1904 a church meeting was held at the home of “Mrs. Maria Hetzler.”[^herald][^yearbooks][^stpaul]
-
 ### Other men of the name
 
 - **Henry Hetzler of Appanoose County, Iowa**, also born in 1836, husband of Barbara Burkheiser. He is on the same 1880 index as ours, in another county, with his own household.[^namesake]
-- **Heinrich Gustav Ludwig Hetzler of Canton, Lewis County, Missouri**, husband of Barbara Brosi, with a daughter Dora.[^dora] The 1880 index has him as **Louis Heitzler**, 38, born in Prussia, with Barbara, 31, and seven children, including Dora, 5, and John, 4.[^canton] He could be a relative. He matters for the [army question](#the-civil-war) and for [J. E. Hetzler](#j-e-hetzler-of-the-hardware-store).
+- **Heinrich Gustav Ludwig Hetzler of Canton, Lewis County, Missouri**, husband of Barbara Brosi, with a daughter Dora.[^dora] The 1880 index has him as **Louis Heitzler**, 38, born in Prussia, with Barbara, 31, and seven children, including Dora, 5, and John, 4.[^canton] He could be a relative. His son John was once a candidate for [J. E. Hetzler](#j-e-hetzler-of-the-hardware-store).
 - **Two more in Lewis County in 1880.** Charles Heitzler, 46, born in Prussia, at Canton, and Henry Hetzler, 29, born in Missouri, in Union Township.[^lewis1880]
 
 ## Origins
 
-The 1860 and 1870 censuses give **Prussia** for both Henry and Mary. Later ones say Germany. The 1900 census has him in the country for 47 years, so he came about **1853**, at seventeen. The arrival year itself is written over.[^census]
+The 1860 and 1870 censuses give **Prussia** for both Henry and Mary. Later ones say Germany. His obituary has him come to America in **1852** and settle at La Grange.[^obit] The 1900 census gives 47 years in the country, which fits a crossing late in 1852 or early in 1853. The arrival year itself is written over.[^census]
 
 A **William Hetzler, 76, born in Prussia**, was living in La Grange in 1860 at the end of the household just before dwelling 907. The family there is written Scheller or Schiller. He is old enough to be Henry’s father or grandfather. Nothing states a relationship.[^census]
 
@@ -90,7 +91,7 @@ These are leads, though they fit the census. No entry for Hanna in 1861 turned u
 
 **The family next door in 1860 is very likely Mary’s.** Dwelling 871 held Casper H. Bringer, 52, a laborer from Germany, Anna, 52, Mena, 16, Frederick, 13, and Matilda, 9. In 1870 they were still at La Grange as Casper, 61, **Hannah**, 61, Fred, 22, a clerk in a store, and Matilda, 19, all born in Prussia.[^census]
 
-- **Bringer is Brünger.** The same search quoted a marriage of “Mr. Fredrish” Brunger to Bertha Hetzler or Ketzler on 26 February 1871, and an 1884 birth to Fred H. **Bringer** and Bertha Hetzler.[^fred] Neither page has been opened.
+- **Bringer is Brünger.** Henry’s obituary calls his wife “Miss Mary Bringer.”[^obit] The same search quoted a marriage of “Mr. Fredrish” Brunger to Bertha Hetzler or Ketzler on 26 February 1871, and an 1884 birth to Fred H. **Bringer** and Bertha Hetzler.[^fred] Neither page has been opened.
 - **The ages fit.** Mary was 21 when Casper and his wife were 52.
 - **The names fit.** The Hetzlers called two daughters Hanna and Matilda, like Mrs. Bringer and her youngest.
 - **Mary’s sister?** Anna Wilhelmina of La Grange, who married in January 1857, was too old to be Mena, 16 and at home in 1860. She may be another daughter.
@@ -103,41 +104,43 @@ Mary was about 17 to 19 when she married. She was 21 in the 1860 census, 30 in 1
 
 | Child | Born | What is known |
 |---|---|---|
-| Mary (Anna Marie) | 22 August 1858[^lewis] | At school at 12 in 1870. Not with the family in 1880[^census] |
+| Mary (Anna Marie) | 22 August 1858[^lewis] | At school at 12 in 1870. Not with the family in 1880.[^census] Mary Jasman in 1903[^will] |
 | [Hanna](hanna-hetzler-isaak-1861.md) | 24 February 1861[^hanna] | “Annie” in 1870 and 1880. Married David Isaak in 1883 |
-| Henry | About 1862 | 8 in 1870. Not with the family in 1880.[^census] Probably the Heinrich who had a son Johannes baptized at Zion in Eureka on 31 December 1891 with Helene Schamber[^zion] |
+| Henry | About 1862 | 8 in 1870. Not with the family in 1880.[^census] Probably the Heinrich who had a son Johannes baptized at Zion in Eureka on 31 December 1891 with Helene Schamber.[^zion] Living in 1903[^will] |
 | Matilda | 13 March 1868[^lewis] | Married the merchant Fred W. Schamber on 13 December 1885. Two sons, Edwin and Arthur, lived.[^schamber] Zion’s index adds Friedrich Wilhelm, who died at three[^zion] |
-| Amelia | About 1871, Missouri | 9 in 1880.[^census] Perhaps the daughter whose wedding Henry performed shortly before the 1895 letter[^letter] |
-| August | About 1873, Iowa | 7 in 1880[^census] |
-| Eli | About 1875, Iowa | 5 in 1880.[^census] See below |
+| Amelia, or Emilie | About 1871, Missouri | 9 in 1880.[^census] Wife of Fred Merten of Wilmot, South Dakota, in 1903.[^obit][^will] Perhaps the daughter whose wedding Henry performed shortly before the 1895 letter[^letter] |
+| August | About 1873, Iowa | 7 in 1880.[^census] Living in 1903[^will] |
+| Eli, later John E. | About 1875, Iowa | 5 in 1880.[^census] At Sisseton, South Dakota, in 1903.[^will] See below |
 
-That makes four daughters. The state’s Pioneer Daughters index has Mrs. Fred W. Schamber as “Hetzler, Martha,” which looks like a slip for Matilda.[^pioneer]
+All seven outlived him. That makes four daughters. The state’s Pioneer Daughters index has Mrs. Fred W. Schamber as “Hetzler, Martha,” which looks like a slip for Matilda.[^pioneer]
 
 ### J. E. Hetzler of the hardware store
 
-J. E. Hetzler was David Isaak’s partner from September 1898 to 1901.[^shop] In June 1900 one Hetzler in Eureka kept a store: **John**, single, born in March 1876, “Retailer Gen Mdse,” on Main Street. He was born in Missouri and his parents in Germany.[^census] He is probably J. E. Who his parents were is **unresolved**. Two boys of 1880 fit.
+J. E. Hetzler, David Isaak’s partner from September 1898 to 1901,[^shop] was **Hanna’s brother**. In October 1903 John Hetzler of Sisseton and his wife came to Eureka for “the funeral of Mr. Hetzler’s father.” A week later the paper calls him John E. Hetzler, and the will notice lists him last among the children.[^obit][^will]
 
-| | Eli, Henry’s youngest son[^census] | John Heitzler of Canton, Lewis County[^canton] |
-|---|---|---|
-| Name | E. would be Eli. No record calls him John | Matches |
-| Age in June 1880, if born in March 1876 | 5, a year too old | 4, exact |
-| Birthplace, Missouri in 1900 | Iowa | Missouri |
-| Parents’ birthplace, Germany in 1900 | Both Germany | Father Prussia, mother Illinois |
-| Reason to be in Eureka | His father and sisters lived there | None known, unless he was a relative |
+He fits the partner. In June 1900 a John Hetzler kept a store in Eureka, “Retailer Gen Mdse,” on Main Street. He was single and the only merchant of the name.[^census] By May 1902 “Mrs. J. E. Hetzler of Sisseton” was in Eureka visiting friends and relatives.[^notices]
 
-The middle initial and the family in town favor Hanna’s brother. The name, age and birthplace favor the Canton boy. The articles therefore give no kinship. A middle name, a marriage record, or J. E. after 1901 would decide it.
+**He must be the Eli of 1880.** The will names seven children and the censuses seven. The other six match, which leaves Eli for John E. The details are a little off. Eli was 5 in June 1880 and born in Iowa. The storekeeper of 1900 gave March 1876 and Missouri.[^census]
+
+**What this overturns.** Until the notices turned up, this file called the question unresolved. John Heitzler of Canton, Lewis County, who was 4 in 1880 and born in Missouri, matched the name, age and birthplace better.[^canton] He drops out.
+
+Mrs. Pauline Hetzler of Sisseton passed through Eureka with her children in September 1906, on the way to relatives at Greenway. She may be John’s wife.[^notices]
 
 ## The Civil War
 
 Allegra McBirney wrote that her great-grandfather volunteered “because of his deep desire to preserve unity in his new country,” was shot in battle and was saved by the New Testament in his shirt pocket. She has him a farmer who became a preacher in thanks.[^allegra] The census makes him a carpenter before and after the war. He became a missionary between August 1870 and about 1872.
 
-**A Henry Hetzler served as a private in Company K, 21st Missouri Infantry.**[^nps] It is the only Missouri entry for the name in the Park Service index. Company K was the second of two companies raised in **Lewis County**.[^goodspeed] The regiment fought at Shiloh, Corinth, Tupelo and Fort Blakely.[^holman]
+**His obituary bears her out.** “In 1861 he enlisted in the 21st Missouri, receiving his discharge on Feby, 1865. At the battle of Shiloh his life was saved by the new Testament which he carried in his vest pocket, the bullet glancing harmlessly from it.”[^obit] The paper came out three days after he died, and the details must have come from him or his family. It shows that the story was already told in 1903. It isn’t a second witness to the battle. The two versions differ over the pocket.
 
-The entry adds “See also 24 Mo. Inf.” In March 1864, when the veterans went home on furlough, about a hundred men who hadn’t re-enlisted and 140 recruits were attached to the 24th Missouri. They went on the Red River Campaign and were at Pleasant Hill.[^holman] The note suggests he was one of them.
+**He is therefore the Henry Hetzler who was a private in Company K, 21st Missouri Infantry.**[^nps] It is the only Missouri entry for the name in the Park Service index. Company K was the second of two companies raised in **Lewis County**. The county history calls the regiment “the first Federal regiment to become engaged” at Shiloh, on 6 April 1862. The colonels’ reports on the same pages are more exact. It marched out at about six in the morning to support pickets of the 12th Michigan, who had already been “attacked and driven in.”[^goodspeed] It also fought at Corinth, Tupelo and Fort Blakely.[^holman]
 
-It is a strong candidate, not proof. The man at Canton had Heinrich among his names, but he went by Louis and is probably the regiment’s other Hetzler. The Henry of Union Township was only about ten when the war began. The gap between the births of Henry, about 1862, and Matilda, in 1868, leaves room for service. A Louis Hetzler served in the same regiment.[^nps]
+**The dates fit a man who served three years and didn’t re-enlist.** The regiment was formed in the winter of 1861–62 from home guards raised the summer before. Most of its men re-enlisted and served until 1866. The others were discharged when their three years were up, and two of its officers left for that reason on 11 February 1865.[^terms]
 
-The compiled service record would give an age, birthplace and trade. A pension file would settle it.
+The index entry adds “See also 24 Mo. Inf.” In March 1864, when the veterans went home on furlough, about a hundred men who hadn’t re-enlisted and 140 recruits were attached to the 24th Missouri. They went on the Red River Campaign and were at Pleasant Hill.[^holman] Henry was probably one of them. The regiments met again on 1 February 1865, when two companies of the 24th were merged into the 21st.[^terms]
+
+A Louis Hetzler served in the same regiment.[^nps] He is probably the man at Canton.
+
+The compiled service record would give Henry’s age, birthplace and trade. A pension file would name the family.
 
 ## Minister in Iowa
 
@@ -162,7 +165,7 @@ He proved up a homestead southwest of Scotland in Bon Homme County. The patent i
 
 In January 1888 his field was Campbell, Edmunds, McIntosh and McPherson Counties, an area on both sides of the later state line.[^hm1888]
 
-**His land.** Henry Hetzler bought the southeast quarters of sections 2 and 11 north of Eureka. The patents are dated 3 October and 26 December 1889. The first is about five miles from town, the second four.[^patents][^tracts] The 1895 letter mentions “my land, a quarter-section, on which I have my own home.”[^letter] Fred Mehlhaff’s sketch has him “out on his own claim.”[^mehlhaff] I now treat the patentee as the minister. Which quarter had the house is still open. In 1900 he owned a home on Fourth Street in town, free of mortgage.[^census]
+**His land.** Henry Hetzler bought the southeast quarters of sections 2 and 11 north of Eureka. The patents are dated 3 October and 26 December 1889. The first is about five miles from town, the second four.[^patents][^tracts] The 1895 letter mentions “my land, a quarter-section, on which I have my own home.”[^letter] In September 1910 a hunter shot a pelican on “Hetzler Lake, north of the town.”[^lake] Fred Mehlhaff’s sketch has him “out on his own claim.”[^mehlhaff] I now treat the patentee as the minister. Which quarter had the house is still open. A map that names the lake might show it. In 1900 he owned a home on Fourth Street in town, free of mortgage.[^census]
 
 ### Mary’s illness
 
@@ -181,14 +184,39 @@ All from his letter unless noted:[^letter]
 - 45 bushels of flax from 20 newly broken acres where he had hoped for 200 or more. The letter says “this summer” of the flax and “this coming summer” of a building, so the crop could be 1894 or 1895
 - a daughter’s wedding, with no date, for which he was paid the five dollars
 
-He married again about 1891. The second Mary, or Maria, was born in Ohio in November 1850 and had no children.[^census] She outlived him. The German Congregational church in Eureka was organized at her home on 19 January 1904, and she gave the Home Missionary Society $5 in 1908.[^stpaul][^hm1908]
+He was “superannuated” by June 1900.[^census] He gave $2.50 to the foreign missions in the list printed in December 1902,[^herald] and in May 1903 he still conducted a funeral eleven miles northwest of town.[^notices]
 
 He opposed secret societies. In September 1890 the *Christian Cynosure* printed his statement naming “the Jesuits, the Mormons, the Druids, Freemasons and Odd-fellows.”[^cynosure]
+
+### His second wife
+
+He married again in the second half of **1890**. The obituary has 1890, and in June 1900 they had been married nine years.[^obit][^census] The second Mary, or Maria, was born in Ohio in November 1850 and had no children.[^census]
+
+Her family was in Missouri. She came home from an operation in August 1902, and a niece, Ida Egbert of Wyaconda, came to keep her company. In February 1907 she heard from Missouri that her mother was dying.[^notices] Wyaconda is in Clark County, next to Lewis County. Egbert may be her maiden name or a sister’s married name.
+
+She outlived him. The German Congregational church in Eureka was organized at her home on 19 January 1904, and she gave the Home Missionary Society $5 in 1908.[^stpaul][^hm1908] In October 1904 she and her stepdaughter Matilda Schamber were to entertain the Presbyterian sewing circle.[^notices] In September 1908 she went to see to property near Leipzig, North Dakota. In May 1911 she gave an afternoon party for a Pastor Aumann and his wife, with a Mrs. Isaak among the guests. That October she went to the Congregational conference at Hosmer.[^widow] I found nothing later.
+
+### Death and will
+
+Henry fell ill on Saturday, 10 October 1903, and died of a hemorrhage of the lungs early on **Tuesday, 13 October**.[^obit] The family’s “1903” was right. The Congregational yearbook of 1904 still lists him, without the mark for a minister who had died, and the 1905 volume drops him.[^yearbooks]
+
+The funeral was at the Presbyterian church, which he had attended regularly. H. Baumann of Hosmer preached in German and J. Cairns Cram of Wilmot in English, both on Philippians 1:21, a text Henry had chosen about a year before. Zion’s pastor, H. Reinhardt, was one of the six ministers who carried him. John came from Sisseton and Emilie from Wilmot.[^obit]
+
+The county court set **6 November 1903** at Eureka for proving the will. F. W. Schamber asked that John Stoller be made executor. The notice names Mary Hetzler, the widow, and then Mary Jasman, Hanna Isaak, Mathilde Schamber, Emilie Merten, Henry Hetzler, August Hetzler and John E. Hetzler.[^will]
+
+**Where the obituary differs from other records:**
+
+| Obituary | Other records |
+|---|---|
+| To Eureka in 1898 | At Eureka in the yearbooks from 1888, with patents of 1889 and a letter written there in 1895.[^yearbooks][^patents][^letter] Probably a slip for 1888 |
+| From Scotland to Yankton, then Eureka | Scotland, Pittsburg and Long Lake in the yearbooks.[^yearbooks] No trace of him at Yankton |
+| A preacher for 21 years | That counts from Dakota in 1882. He was a missionary in Iowa by 1873[^hm1873] |
 
 ## Source inventory
 
 | Source | What it adds | Limits | How to access |
 |---|---|---|---|
+| *Eureka Post*, October 1903[^obit][^will] | Day and cause of death, army service, both marriages, all seven children | Written in three days, probably from the family. The dates for Eureka and Yankton are wrong or unsupported | Preserved here, scans at the Library of Congress |
 | Letter in *The Home Missionary*, 1895[^letter] | His own account of 1888–95 | Written to supporters. Names neither his wife nor daughter | Preserved here |
 | Censuses, 1860–1900[^census] | The household, trades and birthplaces | Ages rounded. No parents named | Extract here, images on Internet Archive |
 | *Congregational Year-Book*, 1880–1905[^yearbooks] | Where he was each year | Printed early in the year. OCR read, not every page image | Internet Archive |
@@ -199,17 +227,26 @@ He opposed secret societies. In September 1890 the *Christian Cynosure* printed 
 ## Search notes and open questions
 
 - **State archives.** The [Reverend Henry Hetzler Collection](https://sdarchives.lyrasistechnology.org/), H2009-019, dated 1895–96, is unprocessed, in box 03751 B. I know it from a search excerpt. The site refused my request. It could be sermons, letters or a diary from the year of his letter.
-- **Obituary.** Try the *Eureka Post* and *Die Eureka Post* of 1903 at [the Library of Congress](https://www.loc.gov/item/sn99062853/), which showed me a browser check. Try the *Kirchenbote*, the German Congregational paper. No necrology turned up under Hetzler in the yearbooks of 1904–06. OCR variants weren’t exhausted.
+- **Obituary.** Found in the English *Eureka Post* of 16 October 1903. Its German edition is online only from April 1904. The *Kirchenbote*, the German Congregational paper, may have printed the biographical sketch that C. Finger of Davenport read at the funeral. No necrology turned up under Hetzler in the yearbooks of 1904–06. OCR variants weren’t exhausted.
+- **The *Eureka Post*.** A full-text search for Hetzler on 29 December 2026 covered both editions from 1898 to 1912. It found eleven pages in English and nine in German, all read. The machine text misses many names, so more may be there.
 - **Graves.** Two searches of Find a Grave through a search engine found neither. The state cemetery search returned nothing even for names known to be there, so it says nothing about them.
-- **Service.** Order the compiled service record for Henry Hetzler, Co. K, 21st Missouri. The [state’s soldier database](https://s1.sos.mo.gov/records/archives/archivesdb/soldiers/) refused my request.
-- **Not searched:** land entry files for the three patents, McPherson County deeds and probate, the 1890 veterans schedule and the 1910 census for Maria.
+- **Service.** Order the compiled service record for Henry Hetzler, Co. K, 21st Missouri. It should say whether he was attached to the 24th. The [state’s soldier database](https://s1.sos.mo.gov/records/archives/archivesdb/soldiers/) refused my request.
+- **A lot in town.** A tax deed notice of 21 September 1906 is addressed to Christian Wentz and Henry Hetzler. It concerns Lot 9, Block 1 of the original plat of Eureka, sold for unpaid taxes.[^tax] Henry may have owned it. Look in the deeds.
+- **Not searched:** the probate file, land entry files for the three patents, McPherson County deeds, the 1890 veterans schedule, Mary Jasman and the 1910 census for Maria.
 - **The obituary card index** of the Germans from Russia Heritage Society has no match. The family weren’t from Russia.
 
 ## Citations
 
 [^census]: [Extract from the 1860, 1870, 1880 and 1900 censuses](../../sources/dakota/henry-hetzler-family-census-1860-1900.md), with links to each page image. Compare the 1880 index cards, [T750, images n860–861](https://archive.org/details/soundex1880ia030/page/n860/mode/1up).
 [^letter]: Rev. Henry Hetzler, [“A Five-Dollar Marriage Fee,”](https://archive.org/details/homemissionaryma68amer/page/n253/mode/1up) *The Home Missionary* 68, October 1895, pp. 336–338. [Transcription](../../sources/dakota/henry-hetzler-home-missionary-letter-1895.md).
-[^goodspeed]: [*History of Lewis, Clark, Knox and Scotland Counties, Missouri*](https://archive.org/details/historyoflewiscl00good/page/n199/mode/1up) (Goodspeed, 1887), p. 192, “Salem Church, La Grange,” page image checked, and p. 103 on the companies.
+[^obit]: *Eureka Post*, 16 October 1903, [p. 1, column 2](https://www.loc.gov/resource/sn99062853/1903-10-16/ed-1/?sp=1), “Rev. Henry Hetzler Passes Away” and two notices of guests below it. [Transcription](../../sources/dakota/newspapers/eureka-post-hetzler-family-notices-1902-1907.md#october-16-1903).
+[^will]: *Eureka Post*, 23 October 1903, [p. 4, column 4](https://www.loc.gov/resource/sn99062853/1903-10-23/ed-1/?sp=4), “Notice of Application for Probate of Will,” and [p. 1, column 1](https://www.loc.gov/resource/sn99062853/1903-10-23/ed-1/?sp=1), “Mr. and Mrs. John E. Hetzler.” [Transcription](../../sources/dakota/newspapers/eureka-post-hetzler-family-notices-1902-1907.md#october-23-1903).
+[^notices]: *Eureka Post*, 1902–07, [eleven local notices](../../sources/dakota/newspapers/eureka-post-hetzler-family-notices-1902-1907.md), with links to each page.
+[^widow]: *Die Eureka Post*, [17 September 1908, p. 5](https://www.loc.gov/resource/sn99062854/1908-09-17/ed-1/?sp=5), “Frau H. Hetzler reiste Montag nach Leipzig, N. D.”, [1 October 1908, p. 8](https://www.loc.gov/resource/sn99062854/1908-10-01/ed-1/?sp=8), her return, and [25 May 1911, p. 5](https://www.loc.gov/resource/sn99062854/1911-05-25/ed-1/?sp=5), “Eine gemüthliche Nachmittags-Unterhaltung,” and [12 October 1911, p. 5](https://www.loc.gov/resource/sn99062854/1911-10-12/ed-1/?sp=5), “Eine Konferenz der Congregationalisten-Kirche.”
+[^tax]: *Eureka Post*, 21 September 1906, [p. 1, column 6](https://www.loc.gov/resource/sn99062853/1906-09-21/ed-1/?sp=1), “Notice to Owner Before Tax Deed Shall Issue.”
+[^lake]: *Die Eureka Post*, 22 September 1910, [p. 5](https://www.loc.gov/resource/sn99062854/1910-09-22/ed-1/?sp=5), “Während Oliver Soper gestern im Hetzler Lake, nördlich der Stadt, auf der Entenjagd war.”
+[^terms]: Goodspeed, [pp. 102–103](https://archive.org/details/historyoflewiscl00good/page/n109/mode/1up), [106](https://archive.org/details/historyoflewiscl00good/page/n113/mode/1up) and [107–108](https://archive.org/details/historyoflewiscl00good/page/n114/mode/1up), “The Twenty-First Missouri Infantry” and the roster, Cols. D. Moore and Edwin Moore. Read in OCR.
+[^goodspeed]: [*History of Lewis, Clark, Knox and Scotland Counties, Missouri*](https://archive.org/details/historyoflewiscl00good/page/n199/mode/1up) (Goodspeed, 1887), p. 192, “Salem Church, La Grange,” page image checked, and [pp. 103–104](https://archive.org/details/historyoflewiscl00good/page/n110/mode/1up) on the companies and Shiloh, read in OCR.
 [^marriage]: [Hetzler and Brunger marriages, 1857](../../sources/dakota/lewis-county-missouri-hetzler-bruenger-marriages-1857.md), from Lewis County MOGenWeb, [marriages, 1851–1860](https://lewis.mogenweb.org/mgs1851-1860.html). No other Hetzler, Brunger or Bringer entries on the page.
 [^lewis]: Lewis County MOGenWeb, [births and deaths](https://lewis.mogenweb.org/BirthandDeath.html), “Not Found” on 29 December 2026. Readings from search engine results of the same day.
 [^fred]: Lewis County MOGenWeb, [marriages, 1871–1880](https://lewis.mogenweb.org/Mgs1871-1880.html), and [births before 1910](https://mogenweb.org/lewis/births_Lewis%20County%20Missouri%20Pre-1910%20Births%20at%20Sec%20of%20State%20Archives.pdf). Search excerpts only.

@@ -66,7 +66,7 @@ She married David at Scotland on **30 August 1883**.[^obit] The *Post* of 1905 g
 ## The family in Eureka
 
 - **Children.** Five born. Richard died at 58 days in January 1893 and Anna at three and a half in July 1900. See [Hanna and the five children](david-isaak-1860.md#hanna-and-the-five-children).
-- **Her relatives in town.** Her father lived on Fourth Street with his second wife. Her sister Matilda was married to the merchant Fred W. Schamber. J. E. Hetzler, David’s partner from 1898 to 1901, was [possibly her brother Eli](henry-hetzler-1836.md#j-e-hetzler-of-the-hardware-store).
+- **Her relatives in town.** Her father lived on Fourth Street with his second wife. Her sister Matilda was married to the merchant Fred W. Schamber. J. E. Hetzler, David’s partner from 1898 to 1901, was [her youngest brother](henry-hetzler-1836.md#j-e-hetzler-of-the-hardware-store), called Eli in 1880. Her father [died on 13 October 1903](henry-hetzler-1836.md#death-and-will). All six of her brothers and sisters were then living.
 - **Churches.** Her father was a Congregationalist and David a founder of Zion Lutheran. Her two youngest, Richard and Anna, are in Zion’s baptism index. The three older children aren’t. She was buried from the Lutheran church.[^obit]
 - **September 1905.** David and Hanna went to St. Paul for the state fair.[^fair]
 
