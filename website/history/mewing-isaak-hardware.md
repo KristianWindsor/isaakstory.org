@@ -58,7 +58,9 @@ Someone later wrote the partners’ names on both pictures in blue. Outside, a l
 
 ## From plows to corn flakes
 
-The first store sold plows, stoves, lamps, paint, brooms, clocks, horse collars and baby buggies.[^photo][^inside] Groceries came with Hetzler in 1898.[^history] In 1904 David was advertising Watkins medicines and stock feed in the town’s German newspaper.[^watkins] By 1905 the North American Storage Company was buying cream, butter and eggs from farmers in the building,[^cream] and David’s son [Albert](albert-isaak-1887.md) soon became its local manager.[^directory] For Christmas 1905 David stocked nuts and candy for Christmas trees.[^xmas] In April 1906 he offered steel ranges, stoves, tinware, sleighs, gasoline, kerosene and “all kinds of fence wire” in his “two-story, metal-clad” building.[^wire] That November Albert advertised an offer of 23 cents for good separator cream.[^cream-price] By 1909 David was buying cream, butter and eggs himself and promised “always the highest market price.”[^sale]
+The first store sold plows, stoves, lamps, paint, brooms, clocks, horse collars and baby buggies.[^photo][^inside] Groceries came with Hetzler in 1898.[^history] In 1904 David was advertising Watkins medicines and stock feed in the town’s German newspaper.[^watkins] In December 1905 he offered sleighs, and nuts and candy for Christmas trees.[^xmas] The next April he also had gasoline, kerosene and “all kinds of fence wire.”[^wire]
+
+By 1905 the North American Storage Company was buying cream, butter and eggs from farmers in the building,[^cream] and David’s son [Albert](albert-isaak-1887.md) soon became its local manager.[^directory] In November 1906 Albert advertised an offer of 23 cents for good separator cream.[^cream-price] By 1909 David was buying cream, butter and eggs himself and promised “always the highest market price.”[^sale]
 
 In October 1909 David announced “The First Real, Big, Cheap Sale!” The town had never seen one like it, his advertisement said, “no matter how loud our competitors’ shouting.” Children’s mittens were two cents and a steel shovel was 68. A washing machine cost $6.48. A steel range was marked down from $35 to $28.95 and corn flakes from ten cents to seven. Anyone who spent $50 took home a wool rug.[^sale] Three pages later a rival, the Golden Rule, gave five reasons why it didn’t shout about sales. The first was that it had no old goods to get rid of.[^rival]
 
@@ -98,11 +100,11 @@ The awning also carried the name Isaak’s 5 & 10¢ Store.
 
 ## The home upstairs
 
+The upper floor had its own entrance by 1893, when an outside stairway ran up the Second Street side of the building.[^maps] In October 1905 Andreas Ottenbacher and his bride, Elisabeth Schmidt, made their first home in the building. The German newspaper called it their “little love nest.”[^newlyweds]
+
 Albert built an apartment above the store before he married [Eva Roesch](eva-roesch-isaak-1900.md) in November 1919, and their daughter Allegra grew up there. While her mother worked downstairs, a German immigrant woman looked after her, fed her goat’s milk and homemade bread, and taught her to sew when she was five. Allegra taught her English in return. They chatted, she remembered, “in our funny mixture of languages.”
 
 After the move to [Cedar Falls, Iowa](apparel-art.md), she wrote, “we lived in a real house for the first time—a mile from the store … not on top of it.”[^allegra]
-
-The upper floor had its own entrance by 1893, when an outside stairway ran up the Second Street side of the building.[^maps] In October 1905 Andreas Ottenbacher and his bride, Elisabeth Schmidt, made their first home in the building. The German newspaper called it their “little love nest.”[^newlyweds]
 
 ## After 1937
 
@@ -140,7 +142,7 @@ By April 1950 Edward had retired to Texas.[^texas] The store continued to trade 
 [^deed]: McPherson County deeds, [book 53, p. 491](../../research/sources/dakota/img/mcpherson-county-isaak-deeds-1891-1942/book-53-p491.png). · [Summaries](../../research/sources/dakota/mcpherson-county-isaak-deeds-1891-1942.md)
 
 [^xmas]: *Die Eureka Post*, [December 20, 1905](https://www.loc.gov/resource/sn99062854/1905-12-20/ed-1/?sp=3), p. 3, “Aufgepaßt.” · [Transcription](../../research/sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910-de.md#20-dezember-1905) · [English translation](../../research/sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910.md#december-20-1905)
-[^newlyweds]: *Die Eureka Post*, [October 25, 1905](https://www.loc.gov/resource/sn99062854/1905-10-25/ed-1/?sp=4), p. 4, “Am letzten Sonntag.” · [Transcription](../../research/sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910-de.md#25-oktober-1905) · [English translation](../../research/sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910.md#october-25-1905)
+[^newlyweds]: *Die Eureka Post*, [October 25, 1905](https://www.loc.gov/resource/sn99062854/1905-10-25/ed-1/?sp=4), p. 4, “Am letzten Sonntag.” Dale Lee Wahl, [Eureka Lutheran marriage index](https://odessa3.org/collections/churches/link/eurekam.txt), no. 189. · [Transcription](../../research/sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910-de.md#25-oktober-1905) · [English translation](../../research/sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910.md#october-25-1905)
 [^wire]: *Die Eureka Post*, [April 25, 1906](https://www.loc.gov/resource/sn99062854/1906-04-25/ed-1/?sp=9), p. 8, “Aufgepaßt.” · [English translation](../../research/sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910.md#april-25-1906)
 [^cream-price]: [*Die Eureka Post*, November 14, 1906, image 6](https://www.loc.gov/resource/sn99062854/1906-11-14/ed-1/?sp=6), Albert Isaak’s notice above the item about Emma Schwalen.
 [^lot]: McPherson County, [deed book 45, p. 103](../../research/sources/dakota/img/mcpherson-county-isaak-deeds-1891-1942/book-45-p103.png), September 26, 1920. · [Summaries](../../research/sources/dakota/mcpherson-county-isaak-deeds-1891-1942.md)

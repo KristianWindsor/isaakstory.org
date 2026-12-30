@@ -28,7 +28,7 @@ By 1904 the partners owned three [grain elevators](eureka-elevator-row.md) in Eu
 
 The other two stood south of Main Street, with Daniel Mettler’s and John Pietz’s elevators in between. Each held 15,000 bushels. The one nearest Main stood idle in February 1904.[^south]
 
-In 1905 the partners bought the Crown elevator at Hosmer, where William Keim was to buy grain. Its reported capacity was 25,000 bushels.[^hosmer] That November Solomon and Jakob Keim installed a new five-horsepower engine there.[^engine]
+In 1905 the partners bought the Crown elevator at Hosmer, where William Keim was to buy grain. Its reported capacity was 25,000 bushels.[^hosmer] By early November they had installed a new five-horsepower engine there.[^engine]
 
 In September 1906 the partners were enlarging an elevator office in Eureka to make room for a feed grinder. They also installed scales that could tip a wagon to unload it.[^scales] In 1906–07 the firm advertised a total storage capacity of 80,000 bushels.[^polk]
 

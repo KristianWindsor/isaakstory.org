@@ -10,6 +10,7 @@ transcription: "Library of Congress ALTO text checked against the enlarged pages
 note: "The local item prints different spellings from the land notices."
 related:
   - "american-falls-press-1917-08-21-gotthilf-isaak.md: Later profile of the Neeley farm."
+  - "nachrichten-herold-isaak-notices-1906-1908.md: The brothers’ last year near Parkston."
 ---
 
 Gotthiff and John Isaaks and families, and John P. Mahlhoff, of Parkstrom, S. D., friends of John Isaaks of this place, came to American Falls Thursday night. They will look the country over and will probably file on a homestead soon.

@@ -23,7 +23,7 @@ Johann homesteaded 160 acres in what became Kulm Township, Hutchinson County, an
 
 The farm had a two-story frame house and a separate summer kitchen. In May 1886 Christian arrived from Bessarabia with Gottlieb, Gottfried, and Gottlieb’s wife and two children. Christian and Gottlieb’s family lived in the summer kitchen until they left for the north in May 1887.[^memoir]
 
-Johann became a citizen. In 1900 he could read and write but spoke no English.[^census00] In the fall of 1906 he went to Rochester, Minnesota, for an operation, but the doctors declared his case hopeless and didn’t operate. He died on the farm on January 13, 1907, at the age of 54.[^death] He was buried at Hoffnungsberg Cemetery, two miles away.[^cemetery] His sons John and Nathaniel went on farming there.[^sons]
+Johann became a citizen. In 1900 he could read and write but spoke no English.[^census00] In the fall of 1906 he went to Rochester, Minnesota, for an operation, but the doctors declared his case hopeless and didn’t operate. He died on the farm on January 13, 1907, at the age of 54.[^death] He was buried at Hoffnungsberg Cemetery, two miles away.[^cemetery] His sons John and Nathaniel went on farming the land.[^sons]
 
 ## Louise Hass
 

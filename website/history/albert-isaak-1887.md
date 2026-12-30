@@ -24,7 +24,7 @@ By the time he was nineteen, Albert managed the Eureka branch of the North Ameri
 
 ## Music and public life
 
-In 1905 Albert and Edward joined four other young men in Edwin Koch’s orchestra. That October it announced a Halloween ball at the city hall, with tickets at 50 cents. By 1911 Albert had an orchestra of his own. On Decoration Day his six-piece orchestra played for about a hundred people at a Luther League picnic in a grove eight miles west of town.[^koch][^club]
+In 1905 Albert and Edward joined four other young men in Edwin Koch’s orchestra. It planned a Halloween ball at the city hall that October, with tickets at 50 cents. By 1911 Albert had an orchestra of his own. On Decoration Day his six-piece orchestra played for about a hundred people at a Luther League picnic in a grove eight miles west of town.[^koch][^club]
 
 One of Albert’s fellow musicians in the Koch orchestra was Ed Maag. In May 1911 the two went with C. Vorländer and E. G. Wenzlaff on a trip to Lowry in Vorländer’s new Franklin. The round trip covered 96½ miles in about four hours of driving.[^ride] That November Albert and Edward bought a car of their own in Roscoe.[^car]
 

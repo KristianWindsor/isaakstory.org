@@ -37,13 +37,13 @@ David and Mewing went into business in 1890 and built their store at Main and Se
 
 He bought a lot at Third and Pfeffer Streets, a block from the store, for $100 and received the deed in November 1891.[^house] The family’s first house there had two rooms. It was later built into a bigger one.[^sketch] Among their neighbors in the second ward in 1900 was Charles N. Herreid, a lawyer who became governor of South Dakota the next year.[^census][^herreid]
 
-In June 1904 David sold his big barn to a farmer who planned to move it away.[^barn] In September 1905 he and Hanna went to St. Paul for the Minnesota State Fair. The same week he advertised a new Krell piano and “a fine, good organ” for sale.[^fair] One Sunday evening that October the couple called on Pastor [Heinrich Reinhardt](heinrich-reinhardt.md) with the mayor, the editor of the German newspaper and their wives.[^visit] In 1910 David had his house and stable painted.[^paint]
+In September 1905 David and Hanna went to St. Paul for the Minnesota State Fair. The same week he advertised a new Krell piano and “a fine, good organ” for sale.[^fair] In June 1910 he had his house and stable painted.[^paint]
 
 ## Church and town
 
-David helped found [Zion Lutheran Church](zion-lutheran-church-eureka.md) in Eureka.[^charter][^funeral] In 1891 he was one of seven men chosen to raise money for its first building. In December 1894 he, Christian Wentz and Christian Doering approached the mayor, Charles Pfeffer, about a road to the new [Zion Lutheran Cemetery](zion-lutheran-cemetery-eureka.md).[^zion]
+David helped found [Zion Lutheran Church](zion-lutheran-church-eureka.md) in Eureka.[^charter][^funeral] In 1891 he was one of seven men chosen to raise money for its first building. In December 1894 he, Christian Wentz and Christian Doering approached the mayor, Charles Pfeffer, about a road to the new [Zion Lutheran Cemetery](zion-lutheran-cemetery-eureka.md).[^zion] One Sunday evening in October 1905 he and Hanna called on Pastor [Heinrich Reinhardt](heinrich-reinhardt.md) with Mayor Hepperle, the editor of the German newspaper and their wives.[^visit]
 
-He was elected to the city council in 1893.[^council] All the same, his pastor remembered him as “naturally of a quiet and retiring disposition,” a man who was regularly at services and never missed the Lord’s Supper.[^funeral]
+He was elected to the city council in 1893.[^council] All the same, the pastor at his funeral remembered him as “naturally of a quiet and retiring disposition,” a man who was regularly at services and never missed the Lord’s Supper.[^funeral]
 
 ## The man in the doorway
 
@@ -95,7 +95,6 @@ He was survived by Hanna, three of their children and his father, who was 83. Al
 [^census]: [1900 census, Eureka](https://archive.org/details/12thcensusofpopu1552unit/page/n91/mode/1up), ward 2, sheet 6A, dwellings 108 and 110. · [Transcription](../../research/sources/dakota/1900-census-eureka-david-isaak.md)
 [^herreid]: “Eureka’s Most Famous Citizen,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 35. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#eurekas-most-famous-citizen)
 [^fair]: *Die Eureka Post*, [September 6](https://www.loc.gov/resource/sn99062854/1905-09-06/ed-1/?sp=5) and [September 13](https://www.loc.gov/resource/sn99062854/1905-09-13/ed-1/?sp=5), 1905, p. 5. · [English translation](../../research/sources/dakota/newspapers/die-eureka-post-1905-09-david-isaak.md)
-[^barn]: [*Eureka Post*, June 10, 1904, p. 1](https://www.loc.gov/resource/sn99062853/1904-06-10/ed-1/?sp=1), “David Isaak has sold his big barn.” · [Transcription](../../research/sources/dakota/newspapers/eureka-post-isaak-family-notices-1903-1904.md#june-10-1904)
 [^visit]: *Die Eureka Post*, [October 18, 1905](https://www.loc.gov/resource/sn99062854/1905-10-18/ed-1/?sp=5), p. 5, “Pastor H. Reinhardt.” · [Transcription](../../research/sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910-de.md#18-oktober-1905) · [English translation](../../research/sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910.md#october-18-1905)
 [^paint]: *Die Eureka Post*, [June 30, 1910](https://www.loc.gov/resource/sn99062854/1910-06-30/ed-1/?sp=5), p. 5. · [English translation](../../research/sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910.md#june-30-1910)
 [^charter]: A. W. Schumacher, “Evangelical Lutheran Zion Church,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 193. The founding meeting was on February 3, 1889, before David moved to town. The list has other settlers who came later that year, such as Philip Schamber (pp. 151–152). · Transcriptions: [list](../../research/sources/dakota/eureka-1887-1937.md#evangelical-lutheran-zion-church), [Schamber](../../research/sources/dakota/eureka-1887-1937.md#philip-schamber)
