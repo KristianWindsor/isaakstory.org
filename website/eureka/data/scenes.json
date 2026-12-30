@@ -403,10 +403,22 @@
       "rigs": [["boxcar", 808.5, 713.2, 338.7], ["boxcar", 806.7, 637.8, 344.4], ["boxcar", 796.7, 601.7, 344.4], ["boxcar", 786.4, 565.6, 344.0], ["boxcar", 776.1, 529.6, 344.0], ["boxcar", 765.8, 493.5, 344.0], ["boxcar", 755.5, 457.4, 344.0]]
     },
     {
+      "view": "siberian",
+      "why": "The print donated by Ted Straub identifies Parkhurst in the doorway with the man in white beside him. The poses follow the print. The colors and faces are imagined.",
+      "clear": [[[331, -316], [349, -316], [349, -266], [331, -266]]],
+      "people": [
+        { "who": "Child by the display window", "at": [333, -280.9], "on": 0.55, "tall": 3.8, "coat": "brown jacket", "legs": "charcoal trousers", "stay": true },
+        { "who": "Clarence Parkhurst", "at": [332.1, -283.2], "on": 0.55, "tall": 5.8, "vest": "black", "legs": "charcoal trousers", "beard": "moustache", "stay": true },
+        { "who": "Man in white", "at": [332.1, -286.3], "on": 0.55, "tall": 5.8, "coat": "white overcoat", "tie": "bow", "legs": "charcoal trousers", "stay": true },
+        { "who": "Man in a dark coat", "at": [333.2, -292.3], "on": 0.55, "hat": "black brim", "coat": "black jacket", "legs": "charcoal trousers", "stay": true },
+        { "who": "Man at the right", "at": [333.1, -296.1], "on": 0.55, "hat": "black brim", "coat": "charcoal jacket", "legs": "charcoal trousers", "hands": ["folded", "folded"], "stay": true }
+      ]
+    },
+    {
       "view": "grain-house",
       "why": "The later view on p. 21 of Life, August 2, 1937, looks up the line with freight cars on the left and a locomotive on the right. These are the town’s 1913 cars on the 1913 rails. Their positions are illustrative. The motor car and the later company name are left out.",
-      "clear": [[[498, -368], [566, -381], [617, -194], [539, -180]]],
-      "rigs": [["boxcar", 517.46, -316, 344.2], ["boxcar", 527.65, -280, 344.2], ["boxcar", 537.83, -244, 344.2], ["boxcar", 548.02, -208, 344.2], ["engine", 566.62, -344, 164.35]]
+      "clear": [[[498, -368], [566, -381], [659, -80], [566, -68]]],
+      "rigs": [["boxcar", 517.46, -316, 344.2], ["boxcar", 527.65, -280, 344.2], ["boxcar", 537.83, -244, 344.2], ["boxcar", 548.02, -208, 344.2], ["engine", 612.86, -179, 164.35]]
     },
     {
       "view": "station",

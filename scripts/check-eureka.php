@@ -179,10 +179,6 @@ foreach ($views as $view) {
     $id = $view['id'];
     checkEureka(!empty($id) && !isset($ids[$id]) && !empty($view['years']), "Duplicate or empty view $id");
     $ids[$id] = true;
-    if ($view['plan'] ?? false) {
-        checkEureka($view['plan'] === true && !empty($view['building']) && empty($view['inside'])
-            && count($view['years']) === 1, "Invalid plan comparison for $id");
-    }
     $place = isset($view['place']) ? $seen[$view['place']] ?? null : null;
     checkEureka(isset($sources[$view['source']]) && ($place || (!isset($view['place']) && isset($view['building']))), "Missing source, place or building for $id");
     foreach ($view['years'] as $year) {
@@ -391,12 +387,17 @@ foreach ($tour['places'] as $name => $spot) {
 $fits = fn($box) => numbers($box, 4) && min($box) >= 0 && $box[2] > 0 && $box[3] > 0;
 $seenPhotos = [];
 $previousYear = $index['start'];
+$previousId = null;
 foreach ($tour['stops'] as $stop) {
     $id = $stop['id'];
     checkEureka(!isset($visited[$id]) && !empty($stop['title']) && !empty($stop['text']) && !empty($stop['next']), "Repeated or incomplete tour stop $id");
     $visited[$id] = true;
     checkEureka(in_array($stop['year'], $years, true), "Unknown year for tour stop $id");
-    checkEureka($stop['year'] >= $previousYear, "Tour goes back in time at $id");
+    // A look back must name the stop we just left, so a reorder cannot silently introduce one.
+    $lookBack = $stop['year'] < $previousYear;
+    checkEureka($lookBack === isset($stop['lookBackFrom']) && (!$lookBack || $stop['lookBackFrom'] === $previousId),
+        "Unexpected change of direction in time at $id");
+    $previousId = $id;
     $previousYear = $stop['year'];
     checkEureka(!empty($stop['sources']) && !array_diff($stop['sources'], array_keys($sources)), "Missing or unknown source for tour stop $id");
     // Something to look for needs a way to be shown it, and an answer.

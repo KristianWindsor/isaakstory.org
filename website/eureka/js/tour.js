@@ -202,7 +202,7 @@ export class Tour {
   date() {
     const { stop, album, label } = this, now = this.year(), photo = album.views.find(v => v.id === stop.photo);
     const town = this.moving && now !== stop.year ? label(now) + ' → ' + label(stop.year) : label(this.moving ? stop.year : now);
-    const taken = photo.plan || /photograph|postcard/i.test(photo.date) ? photo.date : 'Photograph: ' + lower(photo.date);
+    const taken = /photograph|postcard/i.test(photo.date) ? photo.date : 'Photograph: ' + lower(photo.date);
     const text = taken + ' · Town: ' + town;
     if ($('tour-when').textContent !== text) $('tour-when').textContent = text;
   }

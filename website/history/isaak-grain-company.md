@@ -38,7 +38,7 @@ Solomon bought out John Keim’s interest in the grain business. In 1910 he tore
 
 ![Plan of Solomon Isaak’s elevator, with the scales and office on the left, a drive through the middle and coal storage at either end](../img/photos/1913-solomon-isaak-elevator.jpg)
 
-*[Solomon Isaak’s elevator in December 1913](/eureka/#1913/photo/grain-house). The siding runs along the right side of the building. Sanborn Map Company, [Library of Congress](https://www.loc.gov/resource/g4184em.g082301913/?sp=1).*
+*[Solomon Isaak’s elevator in December 1913](/eureka/#1913/elevator). The siding runs along the right side of the building. Sanborn Map Company, [Library of Congress](https://www.loc.gov/resource/g4184em.g082301913/?sp=1).*
 
 The scales stood outside the office. Wagons drove between the office and the bins, which held 20,000 bushels. The building had a gasoline engine and a grain cleaner but no lights. The cupola rose 66 feet above the ground. Solomon had been selling coal since 1902 and kept it in sheds at either end of the elevator.[^plans][^coal]
 
@@ -52,7 +52,9 @@ In 1926 Walter bought the elevator of M. Prezler & Co. at Hillsview. Four years 
 
 Walter and his wife went to Florida for his health. She drowned there and Walter brought her home for burial. He died on March 29, 1935. The business was incorporated that year as Isaak Grain Company. By 1937 Edwin and Theodore were its general managers.[^family][^dates][^grain]
 
-In the summer of 1937, *Life* printed [a photograph of the elevator beside a portrait of Solomon and Maria](https://books.google.com/books?id=o0UEAAAAMBAJ&pg=PA21). The name ISAAK GRAIN CO. ran across the wall just below the roof, high above the freight cars.[^life]
+![A steam locomotive faces the camera at Eureka. The Isaak Grain Co. name runs across the elevator above a line of freight cars, with the depot in the distance](../img/photos/1937-isaak-grain-company.jpg)
+
+*The [Isaak elevator and the depot](/eureka/#1913/photo/grain-house). The photograph appeared beside [a portrait of Solomon and Maria](solomon-isaak-1865.md#later-years). William Vandivert, [Life, August 2, 1937, p. 21](https://books.google.com/books?id=o0UEAAAAMBAJ&pg=PA21).[^life]*
 
 ## References
 

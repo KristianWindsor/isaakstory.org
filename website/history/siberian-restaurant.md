@@ -7,6 +7,10 @@ eureka: 1904/market-110; 1898/market-110
 
 Clarence Parkhurst’s Siberian Restaurant on Market Street housed the first telephone exchange in [Eureka, South Dakota](eureka-south-dakota.md). Ida Soper was the first operator. Frank Guhin took her place when she was off duty.[^cafe][^telephone]
 
+![A child and several men stand under an awning and a pair of restaurant signs between two one-story shops](../img/photos/eureka-siberian-restaurant.jpg)
+
+*Clarence Parkhurst, in a dark vest, stands in the doorway of the [Siberian Restaurant](/eureka/#1904/photo/siberian). Ole Thorsrud’s jewelry shop is on the right. Undated photograph donated by Ted Straub. [Photograph and caption](../../research/sources/dakota/eureka-market-street.md).*
+
 ## A line to Roscoe
 
 Ten investors put up equal shares to start the Eureka Telephone Company. In 1898 the Western Dakota Telephone Company built a line from Aberdeen to Eureka with branches to Leola and Bowdle. The last stretch followed the railroad from Roscoe.[^telephone][^zietlow]
@@ -19,13 +23,13 @@ Parkhurst bought cream, butter and eggs as well as serving meals. One of his emp
 
 ![A fire map of the west side of Market Street with a jeweler at 109, a restaurant and lodging at 110 and a saloon at 111](../img/photos/1904-parkhurst-restaurant-map.jpg)
 
-*The [restaurant at 110 Market](/eureka/#1904/photo/siberian) in February 1904. The long building ran almost to the alley. Sanborn Map Company, [Library of Congress, sheet 3](https://www.loc.gov/resource/g4184em.g082301904/?sp=3).[^site]*
+*The restaurant at 110 Market in February 1904. The long building ran almost to the alley. Sanborn Map Company, [Library of Congress, sheet 3](https://www.loc.gov/resource/g4184em.g082301904/?sp=3).[^site]*
 
 By December 1904 J. R. Edick had taken over the Parkhurst Hotel and renovated it. He charged 25 cents for a meal and stayed open until eleven at night. The following spring he advertised board by the day or week, a saloon next door and the railroad station nearby.[^edick]
 
 ## References
 
-[^cafe]: “Siberian Restaurant,” photograph mount, donor Ted Straub, [If you grew up in Eureka SD.](https://www.facebook.com/groups/1666202603460170/media), and “Pioneer Business Firms of Eureka,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), pp. 14–15, Block A. · [Photograph descriptions](../../research/sources/dakota/eureka-market-street.md) · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#block-a)
+[^cafe]: “Siberian Restaurant,” photograph mount, donor Ted Straub, [If you grew up in Eureka SD.](https://www.facebook.com/groups/1666202603460170/media), and “Pioneer Business Firms of Eureka,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), pp. 14–15, Block A. · [Photographs and caption](../../research/sources/dakota/eureka-market-street.md) · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#block-a)
 [^telephone]: “Dakota Central Telephone Company,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 272. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#dakota-central-telephone-company)
 [^zietlow]: Doane Robinson, [*History of South Dakota*, vol. 1 (1904), p. 482](https://archive.org/details/historyofsouthda01robi/page/482/mode/1up). Robert J. Perry, “South Dakota’s ‘Mister Telephone’,” [*Congressional Record*, April 26, 1985, p. 9573](https://www.govinfo.gov/content/pkg/GPO-CRECB-1985-pt7/pdf/GPO-CRECB-1985-pt7-5-1.pdf#page=8). · [Research notes](../../research/dossiers/places/eureka-south-dakota.md#parkhursts-restaurant)
 [^smith]: “Mark M. Smith,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), pp. 107–108. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#mark-m-smith)

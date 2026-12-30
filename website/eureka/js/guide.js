@@ -274,7 +274,7 @@ export class Guide {
     });
     const views = this.photos.filter(v => (place && v.place === place.id) || (b && v.building === b.id));
     for (const view of views) {
-      const compare = button(views.length > 1 ? 'Compare: ' + view.title : view.plan ? 'Compare plan' : 'Compare photo', () => this.album.open(view), 'inline');
+      const compare = button(views.length > 1 ? 'Compare: ' + view.title : 'Compare photo', () => this.album.open(view), 'inline');
       if (views.length === 1) compare.prepend($('photos').querySelector('svg').cloneNode(true));
       links.append(compare);
     }
@@ -408,7 +408,7 @@ export class Guide {
     this.content.append(p('Choose a building or search for an ancestor, trade or street. Try the Isaak store, then change the year to see how the shop grew.'),
       button('Visit the store', () => this.select(this.list[0], true), 'inline'),
       section('Photographs'),
-      p('Choose Photos, or a photographer in the street, to look through the lens. For the restaurant and Solomon’s elevator, choose Plan to see the building from above. Drag across the picture to compare it with the town, or press and hold to see what’s behind it. Walk on from the tripod, or close the picture to go back.'),
+      p('Choose Photos, or a photographer in the street, to look through the lens. Drag across the picture to compare it with the town, or press and hold to see what’s behind it. Walk on from the tripod, or close the picture to go back.'),
       note('The camera positions are estimates from the maps and pictures. Some views switch to a different survey. With a photograph open, ← and → move the divider, holding Space shows the town, W or ↑ walks on and Escape goes back.'),
       section('Moving around'),
       p('Drag to move. Scroll or pinch to zoom. In 3D, right-drag or use two fingers to turn and tilt. Choose Walk to step into the street. Drag to look around and tap the ground to walk.'),
