@@ -94,7 +94,7 @@ Caroline had borne ten by 1910, of whom seven lived.[^c1910] Edna came later, wh
 
 **Birthdays.** The state’s birth index has Nathaniel, Emma, Lydia and John in McIntosh County, each with a mother born LESCHNER.[^ndbirths] Edna’s birthday is in the GRHS obituary index.[^grhs]
 
-**Emma’s and Lydia’s deaths** are dated only by year on the tree. WikiTree’s profile of Caroline has 23 March 1974 for Emma and 9 November 1990 for Lydia, but names no record for either.[^deaths] It is usually right. Of the eleven dates it gives for their brothers and sister that other records cover, ten agree. Only William’s birthday differs, 9 August for 5 August 1905. The two days are therefore good leads.
+**Emma’s and Lydia’s deaths** are dated only by year on the tree. WikiTree’s profile of Caroline has 23 March 1974 for Emma and 9 November 1990 for Lydia, but names no record for either.[^deaths] It is usually right. Leaving aside Nathaniel’s death, which is [disputed](../topics/isaak-family-tree.md#readings-that-disagree), other records cover eleven of the dates it gives for their brothers and sister, and ten agree. Only William’s birthday differs, 9 August for 5 August 1905. The two days are therefore good leads.
 
 **The other deaths.** WikiTree cites a California death record for Nathaniel.[^nathaniel] The family links on Gottfried’s online memorial have the years for all the children, Emma and Lydia included, without naming records, and give Edna’s husband. They have John’s, 1974, and [his dossier](john-t-isaak-1900.md) has the day. Their William Paul, 1905–1940, agrees with the newspaper. The GRHS obituary index agrees on Ernest, Oscar and Edna Weller.[^grave][^grhs]
 

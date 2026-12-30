@@ -146,7 +146,7 @@ export function describeConnection(group) {
     if (!ancestors.length) {
         const reason=traditions ? 'Michael Andreas Isaak represents two family traditions. The dashed links to him are uncertain.' :
             possible ? 'The dashed links are uncertain. The tree leaves those relationships open.' :
-            marriage ? 'Marriage connects these lines. The tree shows no shared ancestor.' :
+            marriage ? 'Marriage connects these lines. The tree does not establish a shared ancestor.' :
             'These links do not establish shared descent.';
         return {title:kinship || 'No shared ancestor established',
             detail:reason+(marriage && possible ? ' The route also crosses a marriage.' : '')};

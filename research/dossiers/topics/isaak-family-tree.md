@@ -134,13 +134,15 @@ I compared the names, dates, parents and spouses on the tree with the chart tran
 - [Rebecca Winter](../people/johann-isaak-1852.md#children), wife of Nathaniel, and Samuel Sprecher, husband of Gottlieb’s daughter Wilhelmina.
 - [Nathaniel and John C.](#nathaniel-and-john-c), who were obituary cards without a place.
 
-**Parents added to people already there.**
+**Parents added to people already there.** Three of the new wives are the mothers of fifteen people who had only a father: Christina Vogel of Wilhelmina, Anna Christine Broneske of Jacob and Magdalina, and Katharina Almer of twelve. Four other people gained a parent:
 
 - Rebecca Winter is the mother of Albert and Roland. The census of 1920 lists Albert with her, and WikiTree has [both among her children](../people/johann-isaak-1852.md#children).
 - Wilhelmina Heim is the mother of [Johann, born in 1861](../people/karl-isaak-1796.md#andreas-born-in-1829). Both entries of his birth name her.
 - Ida Sailer is the mother of [Eldor Bohrer](../people/magdalena-isaak-sailer-1869.md#the-eight-children), who married August Jr.’s daughter Hilda. He descended from Gottlieb on her side.
 
-Emanuel’s four daughters, John J. and his sister, Daniel Jr., Salmon and Friederich still have only a father. The chart, their only source, doesn’t say who their mother was.
+Emanuel’s four daughters, John J. and his sister, Daniel Jr., Salmon and Friederich still have only a father, although a wife of his is on the tree. The chart, their only source, doesn’t say who their mother was.
+
+Four people have a known mother who isn’t on the tree and could be added. Walter’s was [Elisabeth Lindemann](../people/johann-isaak-1852.md#children), Sophia Leischner’s was [Justina Hass](../people/august-isaak-1839.md#wilhelm-and-sophia-leischner), John C.’s was [Katharina Herrmann](#nathaniel-and-john-c), and that of the Johann born in 1869 was [Justina Fischer](../../sources/bessarabia/dennewitz-births-1850-1869.md).
 
 ### How the obituary indexes were used
 
@@ -161,6 +163,8 @@ A date in parentheses [wasn’t in the obituary](https://www.grhs.org/pages/obit
 | Rebecca Winter | Rebecca (Winter) Isaak, 17 Oct 1885–(1967), I p. 42 | Both surnames. WikiTree has the same birthday. |
 
 There are no rows for Mathilda Koth, Martha Feil, Lydia Haag, Pauline Liedle, Elizabeth Pfeifer, Amanda Hoff, Frieda Fachs or either Theodore. An Otto Isaak without a birthday, died 28 September 1977, I p. 42, could be Solomon’s son, the dentist, born in 1900.
+
+WikiTree’s own date fields sometimes give a day of death that none of the records it quotes has. The tree then has only the month or year of the record: March 1967 for Henry, 1967 for Rebecca Winter, 1974 for Emma Roloff, 1990 for Lydia Brenneise, 1899 for Susanne Henke and 1908 for Wilhelm Schulz. Their dossiers keep the days as leads.
 
 ### Nathaniel and John C.
 
@@ -195,7 +199,7 @@ The tree keeps the date in the first column.
 | John C. | born April 29, 1857 | 28 Apr, GRHS |
 | Nathaniel, Daniel’s son | born November 3, 1877 | 4 Oct 1875, GRHS |
 | Louise Hass | died March 1933 | [15 and 16 March, and 1930](../people/louise-hass-isaak-1855.md#1930-or-1933) |
-| Susanne Henke | born October 24, 1836 | 22 October in the [family register](../people/wilhelm-schulz-1834.md#kulm-house-31) |
+| Susanne Henke | born October 24, 1836 | 22 October in the [family register and on her stone](../people/wilhelm-schulz-1834.md#kulm-house-31) |
 | Lydia Schulz | born November 28, 1865 | 11 December, her death certificate |
 | Katharina Almer | born October 12, 1863 | 1862, Find a Grave |
 | Jacob of Pollock | died November 17, 1920 | 12 November in an online tree |
@@ -268,13 +272,13 @@ These 21 people of the sixth generation are on the chart but not yet on the tree
 | c749 Wilma Lang | 11 August 1931 – 28 July 2016 | GRHS L p. 101 |
 | c758 Gordon | 20 June 1936 – 21 September 2018 | [Obituary](https://ndgenweb.com/mercer/Obituaries/IsaakGordonDalesr.htm) |
 
-The chart also marks Walter’s three children ⑥, but only because it gives Walter no number. They are the seventh generation, where the tree stops.
+The chart also marks Walter’s three children ⑥, but only because it gives Walter no number. They are the seventh generation, and the tree stops at the sixth.
 
 | Chart | Dates | Source |
 |---|---|---|
 | c102 Delores Lutz | 1 September 1929 – 14 December 1993 | GRHS L p. 647, Doris (Isaak) Lutz. WikiTree has 26 August 1932 to 27 May 1991, five months after her brother’s birth |
 | c103 Leo LeRoy | 31 March 1932 – 14 December 2023 | WikiTree |
-| c104 Oliver | 28 January 1934 – 18 April 1987 | WikiTree |
+| c104 Oliver | 28 January 1934 – 18 April 1987 | GRHS I p. 41, Ollie E. Isaak. WikiTree |
 
 The nine children of [David (c64)](../people/christian-isaak-1821.md#children) and his two wives could join the 21. The censuses of 1910 and 1925 give ages for all but Edwin, and the state’s birth index has [three birthdays](../../sources/dakota/north-dakota-birth-index-isaak-1890-1901.md). So could seven [grandchildren of John K. and Louise Hass](../people/johann-isaak-1852.md#children) who aren’t on the chart, six of them with a year of death, and the [children of Wilhelm and Sophia](../people/august-isaak-1839.md#wilhelm-and-sophia-leischner). I tried Mary, August W. and Helen. Each of them moves the branches of Karl’s family enough that two other pins crowd each other and the tree check fails.
 

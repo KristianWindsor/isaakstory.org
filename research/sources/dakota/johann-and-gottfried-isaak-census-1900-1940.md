@@ -35,7 +35,7 @@ pages:
   - "1910, Louise: NARA T624, roll 1482, Parkston, ward 3, ED 231, sheet 13A (stamped 114), lines 2–4, April 16."
   - "1910, Winter: roll 1482, Parkston, ward 2, ED 231, sheet 11A (stamped 112), lines 40–45, April 22."
   - "1920, Louise: NARA T625, roll 1720, Parkston, ward 3, ED 106, sheet 10A (stamped 207), lines 17–18."
-  - "1920, Nathaniel: roll 1720, Kulm Township, ED 102, sheet 7A (stamped 169), lines 35–40, January 28."
+  - "1920, Nathaniel: roll 1720, Kulm Township, ED 102, sheet 7A (stamped 169), lines 35–40, January 29 in the margin. The heading has January 28."
   - "1920, Gottfried: roll 1336, McIntosh County, Beresina Precinct No. 23, ED 191, sheet 4B, lines 71–78, January 24."
   - "1930, Louise: NARA T626, roll 2225, Parkston, ED 34-18, sheet 6B, line 67, April 8."
   - "1930, Gottfried: roll 1737, McIntosh County, ED 26-15, sheet 2A (stamped 260), lines 13–15, April 10. The heading reads Township 130, Range 69."

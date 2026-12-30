@@ -155,8 +155,10 @@ Page  Surname, Given Name                      Birth Date     Death Date
 41    Isaak, Nathaniel                         (1891)         (Jan 1967)
 41    Isaak, Nathaniel                         4 Oct 1875     22 Dec 1908
 41    Isaak, Nathaniel G.                      1 Feb 1888     23 Nov 1985
+41    Isaak, Ollie E.                          28 Jan 1934    18 Apr 1987
 41    Isaak, Oscar Emil                        19 May 1909    7 Mar 2008
 41    Isaak, Othmer "Ike"                      11 Aug 1926    23 Jul 1984
+42    Isaak, Otto                              13 Aug 1897    28 Nov 1970
 42    Isaak, Otto                              23 Oct 1885    12 Mar 1971
 42    Isaak, Otto                              (not given)    28 Sep 1977
 42    Isaak, Paul A.                           4 Jan 1928     20 Sep 1998

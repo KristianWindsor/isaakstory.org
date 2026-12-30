@@ -32,7 +32,7 @@ Two of Wilhelm’s sons raised families in Milltown. Simon married Magdalena Spr
 
 ## Last years
 
-Susanne died on November 8, 1899, at the age of 63 and was buried in the Kulm Cemetery in Milltown Township. Wilhelm died on October 31, 1908, and was buried at Quincy, Washington. Their daughter Lydia and her husband, William Reiman, lived in Quincy in 1910.[^graves][^lydia]
+Susanne died in 1899 at the age of 63 and was buried in the Kulm Cemetery in Milltown Township. Wilhelm died in 1908 and was buried at Quincy, Washington. Their daughter Lydia and her husband, William Reiman, lived in Quincy in 1910.[^graves][^lydia]
 
 ## References
 

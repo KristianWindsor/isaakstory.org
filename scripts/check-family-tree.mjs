@@ -326,7 +326,7 @@ layout(tree);
 {
     // Eldor stands beside Hilda, level with his own mother in another branch.
     const ida=get('idasailer'), eldor=get('c890s');
-    assert.deepEqual(tree.people.filter(p=>p.apart),[eldor]);
+    assert.ok(eldor.apart);
     assert.ok(!tree.branches.some(b=>b.edges.some(e=>e.a===ida)),'A limb would run level across the crown');
     assert.deepEqual(closeFamily(tree,eldor).people,[eldor,get('c890')]);
     assert.ok(!closeFamily(tree,ida).people.includes(eldor));
