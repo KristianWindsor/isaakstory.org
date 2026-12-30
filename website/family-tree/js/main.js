@@ -154,7 +154,7 @@ function row(p, subtext, callback, className='') {
 function section(title) {
     content.append(node('h3',title));
 }
-function choose(p) {
+function choose(p,sibling) {
     if (current?.type==='pick') {
         if (group.includes(p)) {
             $('pickStatus').textContent=p.name+' is already selected.';
@@ -165,12 +165,16 @@ function choose(p) {
         look('family');
         return;
     }
-    navigate({type:'person',p});
+    navigate({type:'person',p,siblingTop:sibling?.getBoundingClientRect().top});
 }
 // Leaving a panel notes what the tree was showing and from where. Going back
 // brings that view back along with the panel.
 function leave(next) {
     const spot = {place:view.snapshot(),generation:lastGeneration,scroll:content.scrollTop};
+    if (current?.type==='person') {
+        spot.siblingsOpen=!!content.querySelector('.sibling[open]');
+        spot.evidenceOpen=!!content.querySelector('.evidence[open]');
+    }
     if (current && current.type!=='invalid') {
         if (current.type!=='pick' || !next.people) history.push(Object.assign(current,spot));
     } else if (next.type==='person') history.push({type:'tree',...spot});
@@ -322,6 +326,8 @@ function profile(p,mode='family',back=false) {
     openPanel('Generation '+p.generation+'  ·  '+p.id.toUpperCase(),'#person/'+p.id);
     if (!back) show(p,mode);
     const family = familyCard(p,{mode,onChoose:choose,onMode:look,onPoint:view.point});
+    const siblings=family.querySelector('details.sibling');
+    if (siblings) siblings.open=back ? current.siblingsOpen : current.siblingTop!=null;
     const heading = node('div',null,'profileHeading'), identity = node('div');
     identity.append(node('h2',p.name,'person'));
     const dates = years(p);
@@ -337,8 +343,6 @@ function profile(p,mode='family',back=false) {
     const included=group.includes(p);
     const action=included ? 'Resume connection' : group.length ? 'Add to connection' : 'Find connection to…';
     content.append(heading,button(action,()=>revise(included ? group : [...group,p]),'action comparePerson'),family);
-    // Someone moving through the family by keyboard stays in the list.
-    if (following) (family.querySelector('[aria-current]') || family.querySelector('.views button'))?.focus({preventScroll:true});
     if (p.photo) {
         const [file,desc,hasScreenCopy] = photos[p.photo];
         const a = link('', '/img/photos/'+file+'.jpg');
@@ -366,23 +370,35 @@ function profile(p,mode='family',back=false) {
     }
     if (p.mark) content.append(node('p','The chart marks generation '+p.mark+'. Following the connecting lines gives generation '+p.generation+'.','note'));
     if (p.portrait) content.append(link('See the family photographs on NDGenWeb',p.portrait));
+    const sources=node('details',null,'evidence');
+    sources.open=!!current.evidenceOpen;
+    sources.append(node('summary','Relationship evidence'));
     for (const [role,title] of [['Parent',p.link==='possible' ? 'Possible parents' : 'Parents'],['Partner','Spouses'],['Child','Children'],
         ['Grandparent','Grandparents · parent omitted'],['Grandchild','Grandchildren · parent omitted']]) {
         const relatives = p.edges.filter(s=>s.role===role);
         if (!relatives.length) continue;
-        section(title);
+        sources.append(node('h3',title));
         for (const {person,edge} of relatives) {
             const type = evidence(edge);
-            content.append(row(person,[years(person),type].filter(Boolean).join(' · '),()=>choose(person),
+            sources.append(row(person,[years(person),type].filter(Boolean).join(' · '),()=>choose(person),
                 edge.status==='possible' ? 'possible' : ''));
         }
     }
+    if (p.edges.length) content.append(sources);
     section('Sources');
     if (/^c\d+[abst]?$/.test(p.id)) content.append(node('p','Richard A. Isaak, Isaak Familytree, March 8, 1952, with later annotations.'));
     for (const key of p.sources || []) {
         const {title,url} = tree.sources[key];
         content.append(url ? link(title,url) : node('p',title));
     }
+    // Keep the sibling just chosen in place even if the new heading is taller.
+    if (back) content.scrollTop=current.scroll;
+    else if (siblings?.open) {
+        const selected=siblings.querySelector('[aria-current]');
+        if (following) selected.focus({preventScroll:true});
+        content.scrollTop+=selected.getBoundingClientRect().top-current.siblingTop;
+        selected.scrollIntoView({block:'nearest'});
+    } else if (following) family.querySelector('.views button')?.focus({preventScroll:true});
 }
 
 function showPath(back,animate=true) {
@@ -434,7 +450,7 @@ function guide() {
         node('p','Use the leaf button to switch between evening light and a blue tree at nightfall. Drag sideways to turn the tree. Use the turn or pan button to choose what dragging does. Hold Shift for the other mode. Use the arrow keys to move, + and − to zoom and Home to start over. With a name focused by Tab, + moves toward that person.'));
     section('Reading the lines');
     content.append(node('p','Amber traces Allegra’s branch. Each numbered level represents one generation. Lilac lines join spouses. Mint lines trace a connection. A thicker stretch belongs to several lines. A double line shows a marriage.'),
-        node('p','The lists hold the relatives known from the chart and the records, and may be incomplete. Siblings share at least one recorded parent. A dashed outline, a hollow dot or a question mark means that the relationship is uncertain.'),
+        node('p','The lists hold the relatives known from the chart and the records, and may be incomplete. Open Siblings to see everyone who shares at least one recorded parent. Children appear under a spouse only when the tree names both parents. A dashed line, a hollow dot or a question mark means the relationship is uncertain.'),
         node('p','Dashed lines mark uncertain links. Michael Andreas is a single root in this view. The 1952 chart names Johann Michel as Karl’s father. Another account names Andreas as the younger Michel’s father. Their identities and Karl’s parentage remain open questions.','note'),
         node('p','The chart and its handwritten additions supply the branches. A solid link can still rest on the chart alone. Profiles distinguish these links from those supported by other records. A question mark flags an uncertain reading or date.'),
         link('Read the source comparisons','https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/topics/isaak-family-tree.md'));

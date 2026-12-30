@@ -439,18 +439,58 @@ input::placeholder { color: var(--faint) }
 }
 .family { margin: 0 0 20px }
 .views { display: flex; gap: 3px; padding: 3px; border: var(--border); border-radius: 12px; background: var(--field) }
-.views button { flex: auto; height: 38px; padding: 0 8px; font-size: 13px; border-radius: 9px }
-#content .group h3 { display: flex; align-items: center; gap: 8px; margin: 15px 0 7px; color: var(--ink) }
-.group h3::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--tie) }
-.group h3 small { font-size: 11px; letter-spacing: .02em; text-transform: none; color: var(--faint) }
+.views button { flex: auto; height: auto; min-height: 38px; padding: 3px 4px; font-size: 13px; white-space: normal; overflow-wrap: normal; border-radius: 9px }
+@media (min-width: 701px) and (max-width: 800px), (max-width: 340px) {
+    #panel[data-mode=person] #content { padding-inline: 14px }
+    .views button { font-size: 12px }
+}
+.group { margin-top: 16px }
+#content .group h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; color: var(--ink) }
+.group h3::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--tie) }
+.group h3 small { font-size: 12px; letter-spacing: normal; text-transform: none; color: var(--faint) }
 #content .group p { font-size: 13px; line-height: 1.45; margin: 7px 0 0; color: var(--faint) }
-.chips { display: flex; flex-wrap: wrap; gap: 6px }
-.chip { height: 36px; padding: 0 10px; gap: 6px; border: 1px solid color-mix(in srgb, var(--tie) 45%, transparent); border-radius: 9px; background: color-mix(in srgb, var(--field) 55%, transparent) }
-.chip span { font: 15px Georgia,serif }
-.chip small { font-size: 11px; color: var(--faint) }
-.chip.possible { border-style: dashed }
-.chip[aria-current] { --tie: var(--self); background: var(--chosen); color: white }
-.chip[aria-current] small { color: inherit }
+.relative {
+    display: flex;
+    width: 100%;
+    height: auto;
+    min-height: 44px;
+    padding: 7px 6px;
+    text-align: left;
+    white-space: normal;
+    border-bottom: 1px solid color-mix(in srgb, var(--faint) 17%, transparent);
+}
+.relative span { flex: 1; font: 17px/1.25 Georgia,serif }
+.relative small { font-size: 12px; color: var(--faint); font-variant-numeric: tabular-nums; white-space: nowrap }
+.relative.possible { border-bottom: 1px dashed var(--tie) }
+.group .relative[aria-current] { border-radius: 7px; background: var(--chosen); color: white }
+.relative[aria-current] small { color: inherit }
+.couple .child { margin: 10px 0 8px 6px; padding-left: 17px; border-left: 2px solid color-mix(in srgb, var(--tie) 35%, transparent) }
+.couple + .couple:has(.child), .couple:has(.child) + .couple { margin-top: 12px }
+.couple:has(.child) > .relative span { font-weight: bold }
+#content summary { display: block; cursor: pointer; border-radius: 7px }
+#content summary::-webkit-details-marker { display: none }
+#content summary:focus-visible { outline: 2px solid var(--gold) }
+details.sibling { margin-top: 4px }
+details.sibling:not([open]) + .group { margin-top: 6px }
+#content summary h3, #content .evidence summary { display: flex; align-items: center; min-height: 44px; margin: 0; padding-right: 6px }
+.evidence { margin-top: 16px; border-block: var(--border) }
+.evidence summary { color: var(--gold); font-size: 14px }
+.relative::after, summary h3::after, .evidence summary::after {
+    content: "";
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border: solid currentColor;
+    border-width: 1.5px 1.5px 0 0;
+    transform: rotate(45deg);
+    opacity: .55;
+}
+.relative[aria-current]::after { visibility: hidden }
+summary h3::after, .evidence summary::after { margin-left: auto; transform: rotate(135deg); color: var(--gold); opacity: 1 }
+details[open] summary h3::after, .evidence[open] summary::after { transform: rotate(-45deg) }
+@media (hover: hover) {
+    #content summary:hover { background: var(--hover) }
+}
 .grandparent { --tie: var(--grandparent) }
 .parent { --tie: var(--parent) }
 .sibling { --tie: var(--sibling) }
@@ -478,8 +518,7 @@ input::placeholder { color: var(--faint) }
 .legend .family i { background: var(--tie); color: var(--tie) }
 .label.parent small, .label.sibling small, .label.partner small, .label.child small, .label.grandparent small, .label.grandchild small { color: var(--tie) }
 @media (pointer: coarse) {
-    .chip { height: 40px }
-    .views button { height: 42px }
+    .views button { min-height: 42px }
 }
 
 /* The numbers on a connection follow the chosen entries, even as the tree turns. */

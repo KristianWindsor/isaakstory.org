@@ -6,13 +6,6 @@ import {relation} from './kin.js';
 // It knows nothing of the scene or the rest of the panel.
 const list=people=>people.map(short).join(', ').replace(/, ([^,]*)$/,' and $1');
 
-// The year of birth is enough to tell relatives apart in a list. Give both
-// years for a child who died young.
-function brief(p) {
-    const [from,to]=[p.born,p.died].map(date=>Number(date?.match(/\d{4}/)?.[0]));
-    return from && !(to-from<18) ? years({born:p.born}).replace(/^b\. /,'') : years(p);
-}
-
 export function familyCard(p,{mode,onChoose,onMode,onPoint}) {
     const el=(tag,text,className)=>Object.assign(document.createElement(tag),{textContent:text || '',className:className || ''});
     const card=el('section','','family');
@@ -38,16 +31,18 @@ export function familyCard(p,{mode,onChoose,onMode,onPoint}) {
     }
     if (modes.length>1) card.append(views);
 
-    function chip({person,role,possible}) {
-        const b=el('button','','chip'+(possible ? ' possible' : ''));
+    function relative({person,role,possible}) {
+        const b=el('button','','relative'+(possible ? ' possible' : ''));
         b.type='button';
         b.dataset.person=person.id;
-        b.append(el('span',short(person)+(possible ? '?' : '')),el('small',brief(person)));
+        const dates=years(person);
+        b.append(el('span',person.name+(possible ? '?' : '')));
+        if (dates) b.append(el('small',dates));
         const [word]=relation[role];
-        b.setAttribute('aria-label',[person.name,years(person),role==='self' ? 'Selected' :
+        b.setAttribute('aria-label',[person.name,dates,role==='self' ? 'Selected' :
             possible ? 'Possible '+word.toLowerCase() : word].filter(Boolean).join(', '));
         if (role==='self') b.setAttribute('aria-current','true');
-        b.onclick=()=>onChoose(person);
+        b.onclick=()=>onChoose(person,role==='sibling' ? b : null);
         if (role==='self') return b;
         b.onpointerenter=e=>{if (e.pointerType!=='touch') onPoint(person);};
         b.onpointerleave=()=>onPoint(null);
@@ -55,29 +50,29 @@ export function familyCard(p,{mode,onChoose,onMode,onPoint}) {
         b.onblur=()=>onPoint(null);
         return b;
     }
-    function group(role,title,relatives,{count,note}={}) {
+    function group(role,title,relatives,{count,note,container=card,render=relative}={}) {
         if (!relatives.length && !note) return;
-        const row=el('div','','group '+role), name=el('h3',title);
+        const fold=role==='sibling' && relatives.length;
+        const row=el(fold ? 'details' : 'div','','group '+role), name=el('h3',title);
         if (count) {
             const unsure=relatives.filter(k=>k.possible).length;
             name.append(el('small',[count-unsure && count-unsure+' known',unsure && unsure+' possible'].filter(Boolean).join(', ')));
         }
-        row.append(name);
-        if (relatives.length) {
-            const chips=el('div','','chips');
-            chips.append(...relatives.map(chip));
-            row.append(chips);
-        }
+        if (fold) {
+            const summary=el('summary');
+            summary.append(name);
+            row.append(summary);
+        } else row.append(name);
+        row.append(...relatives.map(render));
         if (note) row.append(el('p',note));
-        card.append(row);
+        container.append(row);
     }
     // Say where the record is silent. It doesn't make anyone a half sibling.
     const missing='The other parent isn’t recorded here.';
     group('grandparent','Grandparents',grandparents,{note:grandparents.length && 'The parent between isn’t shown.'});
     group('parent',parents.length===1 ? 'Parent' : 'Parents',parents,{note:host && !parents.length && !grandparents.length ? 'Parents and siblings aren’t on this tree.' :
         parents.length===1 ? missing : ''});
-    // The selected person keeps a place among the siblings, so the row stays
-    // the same while a reader moves along it.
+    // The selected person keeps a place in birth order but isn't in the count.
     const all=new Set(p.parents.flatMap(q=>q.children));
     const row=eldest([...all].map(q=>siblings.find(s=>s.person===q) || {person:q,role:'self',possible:false}));
     const partial=parents.length>1 ? siblings.filter(s=>s.shared.length===1 && !s.possible) : [];
@@ -85,10 +80,25 @@ export function familyCard(p,{mode,onChoose,onMode,onPoint}) {
     group('sibling','Siblings',siblings.length ? row : [],{count:siblings.length,note:siblings.length ?
         shared.map(([parent,people])=>'Only '+short(parent)+' is recorded as a parent shared with '+list(people)+'.').join(' ') :
         parents.length ? 'None on this tree.' : ''});
-    group('partner',partners.length>1 ? 'Spouses' : 'Spouse',partners);
-    const solo=children.filter(c=>c.person.parents.length===1), sure=solo.filter(c=>!c.possible).map(c=>c.person);
-    group('child','Children',children,{count:children.length,note:!solo.length ? '' : solo.length===children.length ? missing :
-        sure.length && 'Only '+short(p)+' is recorded as a parent of '+list(sure)+'.'});
+    // A marriage alone doesn't say who a child's other parent was.
+    const byPartner=new Map(partners.map(k=>[k.person,[]])), other=[];
+    for (const child of children) {
+        const spouse=child.person.parents.find(q=>byPartner.has(q));
+        (byPartner.get(spouse) || other).push(child);
+    }
+    function couple(partner) {
+        const pair=el('div','','couple'), together=byPartner.get(partner.person);
+        if (together.length) {
+            pair.setAttribute('role','group');
+            pair.setAttribute('aria-label','Family with '+partner.person.name);
+        }
+        pair.append(relative(partner));
+        group('child','Children',together,{count:together.length,container:pair});
+        return pair;
+    }
+    group('partner',partners.length>1 ? 'Spouses' : 'Spouse',partners,{render:couple});
+    group('child',other.length<children.length ? 'Other children' : 'Children',other,
+        {count:other.length,note:other.length && other.every(k=>k.person.parents.length===1) && missing});
     group('grandchild','Grandchildren',grandchildren,{count:grandchildren.length,note:grandchildren.length && 'The parent between isn’t shown.'});
     return card;
 }

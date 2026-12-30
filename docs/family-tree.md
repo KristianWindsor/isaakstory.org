@@ -53,7 +53,8 @@ Choosing a name, a pin or a search result shows that person’s recorded parents
 - [kin.js](../website/family-tree/js/kin.js) decides which limbs belong to the family and where to stand. It tries angles all around at several heights, arranges the names for the best of them with the same code that places them on arrival, and keeps the view that names the most people. Parents count for more than partners, then come siblings and children. Turning costs a little, so moving to a sibling hardly turns the tree.
 - Relatives in one generation stand at one height. The raised eye opens that row into a ring.
 - Keep this view calm. A large family has more than twenty names, so each stands alone, without dates or a repeated “Sibling”. Pointing at one or reaching it with Tab spells out the relation and dates. Screen readers always hear them. Only the limb of the selected person is fully lit.
-- The selected person keeps a place among the siblings in the panel, so the row stays the same while a reader moves along it. Pointing at someone there, or reaching them with Tab, rings them in the tree even when they are hidden or off screen.
+- The panel lists one relative per row. A spouse’s group includes only children who name both people as parents. Other children have a separate list. **Relationship evidence** shows which links rest on the chart alone.
+- **Siblings** starts closed and stays open when a reader follows a sibling. The selected person keeps a place in birth order but doesn’t count as a sibling. Pointing at someone in the panel, or reaching them with Tab, rings them in the tree even when they are hidden or off screen.
 - Leaving a panel notes its camera, the people it lit, the branch in focus and the generations. The back arrow brings all of them back, and finally the tree as it was before anyone was selected.
 
 ## How visibility works
