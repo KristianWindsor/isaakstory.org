@@ -46,7 +46,7 @@ export class Town extends THREE.Group {
     const memorials = yard && buildCemetery(yard, survey.year, ground, signs);
     if (yard) cells.set('cemetery', yard);
     signs.texture.needsUpdate = true; this.state.needsUpdate = true; this.site = builder.site; this.smoke = builder.smoke; this.levels = builder.levels;
-    this.material = new TownMaterial(trades.skins || skins, this.state, signs.texture, false, trades.matter); this.depth = depthMaterial(this.state); this.triangles = 0;
+    this.material = new TownMaterial(trades.skins || skins, this.state, signs.texture, null, trades.matter); this.depth = depthMaterial(this.state); this.triangles = 0;
     for (const m of cells.values()) {
       if (!m.m) continue;
       const mesh = new THREE.Mesh(m.geometry(), this.material);

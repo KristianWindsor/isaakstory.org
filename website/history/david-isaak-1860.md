@@ -4,7 +4,7 @@ moved: the-store > storekeeper
 eureka: david
 novel: it-has-been-decided; the-crossing; wide-open-spaces; the-quiet-son; in-this-place-we-do-not-want-to-die; the-hardware-store; the-golden-wedding; the-beloved-journeys; the-corporal
 facts:
-  Spouse: Hanna Hetzler
+  Spouse: "[Hanna Hetzler](hanna-hetzler-isaak-1861.md)"
   Children: 5
   Occupation: Farmer, hardware merchant
   Family: Grandfather of Allegra McBirney
@@ -23,7 +23,7 @@ David was born on April 17, 1860, in [Kulm](kulm-bessarabia.md), to [Gottlieb Is
 
 The family reached New York aboard the [*Mosel*](mosel.md#isaak-passengers) on April 13, 1878, four days before David’s eighteenth birthday.[^mosel] His maternal grandparents, [Johann Schulz and Christina Winter](schulz-family.md), crossed with them.[^funeral][^mosel] They settled near what became Parkston, South Dakota. The children hired themselves out, and their wages helped pay the debts their father had left in Russia.[^memoir]
 
-David filed his first papers for citizenship a month after he turned 21.[^papers] On August 30, 1883, he married Hanna Hetzler in Scotland, South Dakota.[^hanna] Her father, Henry Hetzler, was a traveling preacher who had fought in the Civil War. The family told how a New Testament in his shirt pocket had stopped a bullet.[^allegra] David claimed a homestead of 160 acres beside his father’s and received the patent in 1888.[^patent] His uncle [Wilhelm Schulz](wilhelm-schulz-1834.md) farmed along [David’s western boundary](schulz-family.md#the-farms-in-dakota).[^schulz-land]
+David filed his first papers for citizenship a month after he turned 21.[^papers] On August 30, 1883, he married [Hanna Hetzler](hanna-hetzler-isaak-1861.md) in Scotland, South Dakota.[^hanna] Her father, [Henry Hetzler](henry-hetzler-1836.md), was a traveling preacher. The family told how a New Testament in his shirt pocket had stopped a bullet in the Civil War.[^allegra] David claimed a homestead of 160 acres beside his father’s and received the patent in 1888.[^patent] His uncle [Wilhelm Schulz](wilhelm-schulz-1834.md) farmed along [David’s western boundary](schulz-family.md#the-farms-in-dakota).[^schulz-land]
 
 ## Going north
 
