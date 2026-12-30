@@ -1,6 +1,6 @@
 ---
 kind: place
-novel: the-crossing
+novel: the-road-to-johann
 aliases: Yankton, South Dakota
 facts:
   River: Missouri

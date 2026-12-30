@@ -1,7 +1,7 @@
 ---
 tree: c132
 moved: bessarabia > kulm-sofiental-and-berlin
-novel: the-crossing
+novel: johann-goes-ahead; the-road-to-johann
 dates: 1842–1926
 aliases: John Isaak
 facts:

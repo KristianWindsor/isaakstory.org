@@ -89,7 +89,7 @@ Allegra called her “a quiet, artistic lady” and says she gave Albert his lov
 - **Pioneer Daughters.** The index has two McPherson entries for Mrs. David Isaak, under Hetzler, Hanna and Hannah. There is one for her sister, as Schamber, Mrs. Fred W., Hetzler, *Martha*. These were often written by a daughter and could hold what is missing here.
 - **The letter to Albert.** Ask the family whether it survives.
 - **Zion’s burial entry for 1944** and a local obituary in Eureka haven’t been seen. The *Sioux City Journal* notice is short and names no survivors.
-- **The novel.** In chapter 13 Henry Hetzler says he has four daughters. The censuses agree: Mary, Hanna, Matilda and Amelia.
+- **The novel.** In chapter 18 Henry Hetzler says he has four daughters. The censuses agree: Mary, Hanna, Matilda and Amelia.
 
 ## Citations
 

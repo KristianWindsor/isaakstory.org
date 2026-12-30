@@ -1,7 +1,7 @@
 ---
 borders: sofiental
 aliases: Sophiental; Sophienthal; Sofiivka; Софіївка; Karpenko; Ryleeva-dacha; Софиенталь
-novel: the-locked-wells; it-has-been-decided; the-crossing
+novel: the-locked-wells; it-has-been-decided; johann-goes-ahead; what-we-owe; across-europe
 facts:
   Settled: About 1859
   Today: Sofiivka, Odesa region, Ukraine
