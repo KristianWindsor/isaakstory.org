@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "php \"$(git rev-parse --show-toplevel)/scripts/stop-hook.php\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

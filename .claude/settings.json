@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "php \"$CLAUDE_PROJECT_DIR/scripts/stop-hook.php\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}
