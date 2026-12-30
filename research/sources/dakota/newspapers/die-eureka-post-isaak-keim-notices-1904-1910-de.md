@@ -18,7 +18,9 @@ source_url_1905_09_13: "https://www.loc.gov/resource/sn99062854/1905-09-13/ed-1/
 source_url_1905_10_18: "https://www.loc.gov/resource/sn99062854/1905-10-18/ed-1/?sp=5"
 source_url_1905_10_25: "https://www.loc.gov/resource/sn99062854/1905-10-25/ed-1/?sp=4"
 source_url_1905_11_08: "https://www.loc.gov/resource/sn99062854/1905-11-08/ed-1/?sp=5"
-source_url_1905_12_20: "https://www.loc.gov/resource/sn99062854/1905-12-20/ed-1/?sp=3"
+source_url_1905_11_29: "https://www.loc.gov/resource/sn99062854/1905-11-29/ed-1/?sp=4"
+source_url_1905_12_20: "https://www.loc.gov/resource/sn99062854/1905-12-20/ed-1/?sp=11"
+source_url_1906_01_10: "https://www.loc.gov/resource/sn99062854/1906-01-10/ed-1/?sp=5"
 source_url_1906_04_25: "https://www.loc.gov/resource/sn99062854/1906-04-25/ed-1/?sp=6"
 source_url_1906_04_25_advertisement: "https://www.loc.gov/resource/sn99062854/1906-04-25/ed-1/?sp=9"
 source_url_1910_06_30: "https://www.loc.gov/resource/sn99062854/1910-06-30/ed-1/?sp=5"
@@ -26,14 +28,15 @@ copyright: "Public domain in the United States (published 1904–1910)."
 place: "Eureka, South Dakota, and Jewell and Wilton, North Dakota"
 period: "1904–1910"
 scope: "City council reports, school notices, advertisements and family news, in date order."
-relevance: "Records Solomon’s two elections to the school board, his firm’s sales to the city, his mother’s illness in the week before her death, what David’s store sold in 1905 and 1906, and how John Isaak’s old store became a church."
+relevance: "Records Solomon’s two elections to the school board, his firm’s sales to the city, his mother’s illness in the week before her death, what David’s store sold in 1905 and 1906, who moved into its building, who bought a house from Solomon, and how John Isaak’s old store became a church."
 transcription: "Read from the page scans in Fraktur. Long s rendered as s. The letter of 24 November 1904 and the council report of 8 May 1905 are extracts, with omissions marked […]. The other items are complete. The page with the letter and the top of the report of 3 June are out of focus, and the school items of 13 September are faint. The first lines of the wedding notice of 25 October are blurred."
-note: "Page 1 of the issue of 25 April 1906 was scanned twice, so its printed pages 5 and 8 are images 6 and 9. “Isaak Keim & in Co.” is as printed, and so is “Callin” for Herbert B. Collins, the school principal."
+note: "Page 1 of the issue of 25 April 1906 was scanned twice, so its printed pages 5 and 8 are images 6 and 9. Printed page 10 of 20 December 1905 is image 11. “Isaak Keim & in Co.” is as printed, and so is “Callin” for Herbert B. Collins, the school principal."
 related:
   - "die-eureka-post-isaak-keim-notices-1904-1910.md: English translation."
   - "die-eureka-post-1904-04-13-city-council-de.md: the notice of the election for Solomon’s council seat in 1904."
   - "die-eureka-post-1904-12-21.md: the whole issue, with the second advertisement."
   - "die-eureka-post-1905-05-03.md: the whole issue, with the council reports of 14 and 20 April and the machinery advertisement."
+  - "die-eureka-post-1905-12-20-isaak-family-de.md: the paper’s history of the family, from the issue with David’s Christmas advertisement."
   - "eureka-post-grain-trade-1902-1906.md: the firm’s news in the English edition."
   - "eureka-post-isaak-family-notices-1903-1904.md: John Isaak and his store in the English edition."
 ---
@@ -399,16 +402,25 @@ Der Schulrath.
 ## 25. Oktober 1905
 
 <!-- source_page: 4 -->
-Am letzten Sonntag fanden zwei Trauungen in Eureka statt; am Vormittag in der ev.-lutherischen Zions Kirche diejenige von Herrn Andreas Ottenbacher mit Frl. Elisabeth [Schmidt]. Pastor Reinhardt vollzog dieselbe. Das junge Brautpaar hat sein Liebesnestchen im David Isaak’schen Gebäude aufgeschlagen. Am Abend fand die zweite Trauung in der Reformirten Kirche statt, nämlich Herr John Gundert mit Frl. Christina Pietz, welche Pastor Zenk vornahm und der auch dem Brautpaar einen reichen Kindersegen als Pflicht vorhielt. Den beiden Brautpaaren unsere herzlichsten Glückwünsche!
+Am letzten Sonntag fanden zwei Trauungen in Eureka statt; am Vormittag in der ev.-lutherischen Zions Kirche diejenige von Herrn Andreas Ottenbacher mit Frl. Elisabeth [Schmitt]. Pastor Reinhardt vollzog dieselbe. Das junge Brautpaar hat sein Liebesnestchen im David Isaak’schen Gebäude aufgeschlagen. Am Abend fand die zweite Trauung in der Reformirten Kirche statt, nämlich Herr John Gundert mit Frl. Christina Pietz, welche Pastor Zenk vornahm und der auch dem Brautpaar einen reichen Kindersegen als Pflicht vorhielt. Den beiden Brautpaaren unsere herzlichsten Glückwünsche!
 
 ## 8. November 1905
 
 <!-- source_page: 5 -->
+— Herr und Frau John Gundert haben das vor Kurzem käuflich erworbene Salomon Isaak’sche Haus letzte Woche bezogen.
+
 — Salomon Isaak und Jakob Keim haben in ihrem Elevator in Hosmer eine neue Treibmaschine von 5 Pferdekräften installirt.
+
+## 29. November 1905
+
+<!-- source_page: 4 -->
+— Andreas Kalbach nebst Frau u. 2 Kinder, welche kürzlich aus Süd-Rußland hier anlangten, haben sich im D. Isaak’schen Gebäude an Main Straße niedergelassen.
+
+— Salomon Isaak begab sich am Freitag nach Harrison, N. D., wo er den neuen Elevator der Eureka Flour, Feed & Grain Co. eröffnete und John Schauer als Weizenkäufer anstellte.
 
 ## 20. Dezember 1905
 
-<!-- source_page: 3 -->
+<!-- source_page: 10 -->
 **Aufgepaßt.**
 
 In dem zweistöckigen mit Blech beschlagenem David Isaak’schen Gebäude an Main Straße in Eureka könnt Ihr sehr billige Stahlöfen, Heiz- und Kochöfen bekommen, sowie verschiedene Blech- und Eisenwaaren. Vorräthige Nüsse und Zuckerwaren für Christbäume an Hand. Ferner alle Sorten Watkin’s Medizinen und das berühmte Watkin’s Viehfutter. Verschiedene Schlitten und Schlittenläufer.
@@ -416,6 +428,11 @@ In dem zweistöckigen mit Blech beschlagenem David Isaak’schen Gebäude an Mai
 Kommt und sprecht bei mir vor.
 
 David Isaak.
+
+## 10. Januar 1906
+
+<!-- source_page: 5 -->
+— Daniel Isaak, welcher die Post von Jewell nach Ashley beförderte, wurde benachrichtigt, daß die Postoffice von Jewell eingezogen und die Postsendungen fortan nach Ashley zu adressiren seien.
 
 ## 25. April 1906
 

@@ -22,7 +22,7 @@ people:
   - Wm. Isaak Jr.
 related:
   - "nachrichten-herold-isaak-notices-1906-1908.md: English translation."
-  - "american-falls-press-1909-1910-isaak-notices.md: the arrival of Gotthilf and John in Idaho two weeks after the auctions."
+  - "american-falls-press-1909-1910-isaak-notices.md: the arrival of Gotthilf and John in Idaho two weeks after the auctions were announced."
 ---
 
 # Hutchinson County, Parkston

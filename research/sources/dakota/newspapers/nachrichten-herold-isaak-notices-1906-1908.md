@@ -45,9 +45,9 @@ Gotthelf and John Isaak have traveled to the Pacific Coast.
 
 *Parkston, June 1*
 
-Mr. Gotthilf Isaak has also sold his land and is thinking of going to Washington in the fall.
+Mr. Gotthilf Isaak has also sold his land and plans to go to Washington in the fall.
 
-Mr. John Isaak has leased out his farm and is likewise thinking of going to Washington.
+Mr. John Isaak has leased out his farm and likewise plans to go to Washington.
 
 ## December 24, 1908
 

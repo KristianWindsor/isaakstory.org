@@ -19,7 +19,9 @@ source_url_1905_09_13: "https://www.loc.gov/resource/sn99062854/1905-09-13/ed-1/
 source_url_1905_10_18: "https://www.loc.gov/resource/sn99062854/1905-10-18/ed-1/?sp=5"
 source_url_1905_10_25: "https://www.loc.gov/resource/sn99062854/1905-10-25/ed-1/?sp=4"
 source_url_1905_11_08: "https://www.loc.gov/resource/sn99062854/1905-11-08/ed-1/?sp=5"
-source_url_1905_12_20: "https://www.loc.gov/resource/sn99062854/1905-12-20/ed-1/?sp=3"
+source_url_1905_11_29: "https://www.loc.gov/resource/sn99062854/1905-11-29/ed-1/?sp=4"
+source_url_1905_12_20: "https://www.loc.gov/resource/sn99062854/1905-12-20/ed-1/?sp=11"
+source_url_1906_01_10: "https://www.loc.gov/resource/sn99062854/1906-01-10/ed-1/?sp=5"
 source_url_1906_04_25: "https://www.loc.gov/resource/sn99062854/1906-04-25/ed-1/?sp=6"
 source_url_1906_04_25_advertisement: "https://www.loc.gov/resource/sn99062854/1906-04-25/ed-1/?sp=9"
 source_url_1910_06_30: "https://www.loc.gov/resource/sn99062854/1910-06-30/ed-1/?sp=5"
@@ -27,12 +29,13 @@ copyright: "Public domain in the United States (published 1904–1910)."
 place: "Eureka, South Dakota, and Jewell and Wilton, North Dakota"
 period: "1904–1910"
 scope: "City council reports, school notices, advertisements and family news, in date order."
-relevance: "Records Solomon’s two elections to the school board, his firm’s sales to the city, his mother’s illness in the week before her death, what David’s store sold in 1905 and 1906, and how John Isaak’s old store became a church."
+relevance: "Records Solomon’s two elections to the school board, his firm’s sales to the city, his mother’s illness in the week before her death, what David’s store sold in 1905 and 1906, who moved into its building, who bought a house from Solomon, and how John Isaak’s old store became a church."
 translation: "Unofficial AI-assisted translation from the checked German extracts, without fluent-reader review. Words in brackets are uncertain in the original or explain a term."
-note: "Page 1 of the issue of April 25, 1906 was scanned twice, so its printed pages 5 and 8 are images 6 and 9. The letter of November 24, 1904 and the council report of May 8, 1905 are extracts, with omissions marked […]. The paper prints “Callin” for Herbert B. Collins, the school principal."
+note: "Page 1 of the issue of April 25, 1906 was scanned twice, so its printed pages 5 and 8 are images 6 and 9. Printed page 10 of December 20, 1905 is image 11. The letter of November 24, 1904 and the council report of May 8, 1905 are extracts, with omissions marked […]. The paper prints “Callin” for Herbert B. Collins, the school principal."
 related:
   - "die-eureka-post-isaak-keim-notices-1904-1910-de.md: German transcription."
   - "die-eureka-post-1904-04-13-city-council.md: the notice of the election for Solomon’s council seat in 1904."
+  - "die-eureka-post-1905-12-20-isaak-family.md: the paper’s history of the family, from the issue with David’s Christmas advertisement."
   - "eureka-post-grain-trade-1902-1906.md: the firm’s news in the English edition."
   - "eureka-post-isaak-family-notices-1903-1904.md: John Isaak and his store in the English edition."
   - "../louise-schulz-isaak-1838-1905-obituary.md: his mother’s death notice, a week after the item on her illness."
@@ -398,23 +401,37 @@ The School Board.
 ## October 25, 1905
 
 <!-- source_page: 4 -->
-Last Sunday two weddings took place in Eureka. In the morning, in the Evangelical Lutheran Zion church, Mr. Andreas Ottenbacher was married to Miss Elisabeth [Schmidt]. Pastor Reinhardt performed the ceremony. The young couple has set up its little love nest in the David Isaak building. In the evening the second wedding took place in the Reformed church, that of Mr. John Gundert and Miss Christina Pietz. Pastor Zenk performed it, and also held up to the couple the duty of a rich blessing of children. Our heartiest congratulations to both couples!
+Last Sunday two weddings took place in Eureka. In the morning, in the Evangelical Lutheran Zion church, Mr. Andreas Ottenbacher was married to Miss Elisabeth [Schmitt]. Pastor Reinhardt performed the ceremony. The young couple has set up its little love nest in the David Isaak building. In the evening the second wedding took place in the Reformed church, that of Mr. John Gundert and Miss Christina Pietz. Pastor Zenk performed it, and also held up to the couple the duty of a rich blessing of children. Our heartiest congratulations to both couples!
 
 ## November 8, 1905
 
 <!-- source_page: 5 -->
+— Last week Mr. and Mrs. John Gundert moved into the Salomon Isaak house, which they bought a short time ago.
+
 — Salomon Isaak and Jakob Keim have installed a new engine of 5 horsepower in their elevator in Hosmer.
+
+## November 29, 1905
+
+<!-- source_page: 4 -->
+— Andreas Kalbach with his wife and 2 children, who recently arrived here from South Russia, have settled in the D. Isaak building on Main Street.
+
+— On Friday Salomon Isaak went to Harrison, N. D., where he opened the new elevator of the Eureka Flour, Feed & Grain Co. and engaged John Schauer as wheat buyer.
 
 ## December 20, 1905
 
-<!-- source_page: 3 -->
+<!-- source_page: 10 -->
 **Attention.**
 
-In the two-story, metal-clad David Isaak building on Main Street in Eureka you can get very cheap steel ranges, heating and cooking stoves, as well as various tinware and hardware. Nuts and candy for Christmas trees in stock. Also all kinds of Watkins medicines and the famous Watkins stock feed. Various sleighs and sleigh runners.
+In the two-story, metal-clad David Isaak building on Main Street in Eureka you can get very cheap steel stoves, heating and cooking stoves, as well as various tinware and hardware. Nuts and candy for Christmas trees in stock. Also all kinds of Watkins medicines and the famous Watkins stock feed. Various sleighs and sleigh runners.
 
 Come and call on me.
 
 David Isaak.
+
+## January 10, 1906
+
+<!-- source_page: 5 -->
+— Daniel Isaak, who carried the mail from Jewell to Ashley, was notified that the Jewell post office has been discontinued and that mail is to be addressed to Ashley from now on.
 
 ## April 25, 1906
 
@@ -459,7 +476,7 @@ City Auditor.
 <!-- source_page: 8 -->
 **Attention.**
 
-In the two-story, metal-clad David Isaak building on Main Street in Eureka you can get very cheap steel ranges, heating and cooking stoves, as well as various tinware and hardware, all kinds of Watkins medicines and the famous Watkins stock feed. Various sleighs and sleigh runners. I also always have gasoline and kerosene on hand.
+In the two-story, metal-clad David Isaak building on Main Street in Eureka you can get very cheap steel stoves, heating and cooking stoves, as well as various tinware and hardware, all kinds of Watkins medicines and the famous Watkins stock feed. Various sleighs and sleigh runners. I also always have gasoline and kerosene on hand.
 
 All kinds of fence wire can be had from me.
 
