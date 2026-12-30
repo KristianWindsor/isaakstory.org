@@ -55,13 +55,14 @@ function nearest(paths,possible=false) {
     return shared.filter(p=>!earlier.has(p)).sort((a,b)=>a.id.localeCompare(b.id));
 }
 
-// An illustrative junction confers no kinship. Try the disputed parental
-// links alone first. If marriage is needed, enter through as few spouses as
-// possible and prefer the shorter route when either parent could serve.
+// An illustrative junction confers no kinship. A certain marriage says more
+// than a disputed ancestor, so try marriages alone first, then the disputed
+// parental links, then both. Enter through as few spouses as possible and
+// prefer the shorter route when either parent could serve.
 function illustration(people) {
-    for (const marriage of [false,true]) {
-        const paths=people.map(p=>ancestry(p,{possible:true,marriage}));
-        const choices=nearest(paths,true).map(person=>{
+    for (const [possible,marriage] of [[false,true],[true,false],[true,true]]) {
+        const paths=people.map(p=>ancestry(p,{possible,marriage}));
+        const choices=nearest(paths,possible).map(person=>{
             const steps=paths.flatMap(map=>map.get(person));
             const marriages=steps.filter(s=>s.role==='Partner').length;
             const length=steps.length+steps.filter(s=>s.edge.kind==='gap').length;

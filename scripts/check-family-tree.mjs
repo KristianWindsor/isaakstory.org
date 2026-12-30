@@ -198,6 +198,12 @@ const cross=compare('c211','c60','c338');
         ['c276s','c276t','Connected by marriage',[]],
         ['c910','albert1912','Parent and child',['c910']],
         ['c133','jakob1869','',[]],
+        // Eldor descends from Gottlieb and married into August’s family. The
+        // marriage comes before the disputed ancestor behind both.
+        ['idasailer','c890s','Parent and child',['idasailer']],
+        ['c152','c890s','Great-grandparent and descendant',['c152']],
+        ['c890','c890s','Spouses',[]],
+        ['c475','c890s','Connected by marriage',[]],
         ['c58','c117','',[]]
     ]) for (const pair of [compare(a,b),compare(b,a)]) {
         assert.equal(pair.kinship,kind);
@@ -295,6 +301,7 @@ for (const p of tree.people) {
         if (p.parents.length || p.grandparents.length) {
             assert.ok(!card.some(el=>el.textContent==='Parents and siblings aren’t on this tree.'),p.id+' has recorded ancestors');
         }
+        assert.ok(!card.some(el=>el.dataset.mode==='branch') || [...p.children,...p.grandchildren].some(c=>!c.apart),p.id+' has no branch to isolate');
         for (const el of card.filter(el=>el.dataset.mode)) assert.ok(!/^Dr\./.test(el.textContent),'A title is not a name');
     }
     delete globalThis.document;
@@ -315,6 +322,17 @@ layout(tree);
     const line=connectionRoute(tree,shared,shared.lines[0]);
     assert.ok([...line.limbs.values()].some(b=>b.shared && !b.muted));
     assert.ok([...line.limbs.values()].some(b=>b.muted));
+}
+{
+    // Eldor stands beside Hilda, level with his own mother in another branch.
+    const ida=get('idasailer'), eldor=get('c890s');
+    assert.deepEqual(tree.people.filter(p=>p.apart),[eldor]);
+    assert.ok(!tree.branches.some(b=>b.edges.some(e=>e.a===ida)),'A limb would run level across the crown');
+    assert.deepEqual(closeFamily(tree,eldor).people,[eldor,get('c890')]);
+    assert.ok(!closeFamily(tree,ida).people.includes(eldor));
+    const {limbs,extra}=connectionRoute(tree,compare('idasailer','c890s'));
+    assert.equal(limbs.size,1);
+    assert.deepEqual(extra[0].points,[ida.pos,eldor.pos]);
 }
 const camera = initial;
 const viewport = {cx:640,cy:420,unit:1,radial:1};
@@ -339,7 +357,7 @@ for (const p of tree.people) {
 for (const p of tree.people) {
     assert.equal(p.pos.y,levelHeight(p.generation));
     for (const child of [...p.children,...p.grandchildren]) {
-        assert.ok(p.pos.y<child.pos.y,p.id+' should be below '+child.id);
+        assert.ok(child.apart || p.pos.y<child.pos.y,p.id+' should be below '+child.id);
     }
     const steps=rootPath(tree,p);
     if (p===tree.root) {
@@ -360,7 +378,7 @@ for (const p of tree.people) {
     }
 }
 assert.equal(tree.branches.filter(b=>b.child && !b.partner).length,
-    tree.people.filter(p=>p.parents.length || p.grandparents.length).length);
+    tree.people.filter(p=>!p.apart && (p.parents.length || p.grandparents.length)).length);
 
 // The principal limbs must surround the trunk, not share a plane.
 const angles=tree.root.children.map(p=>Math.atan2(p.pos.z-tree.root.pos.z,
@@ -866,7 +884,7 @@ for (const start of [{},crowded]) {
         const blocks=panel ? [{left:43,top:27,right:323,bottom:140,width:280},{left:584,top:813,right:857,bottom:858,width:273}] :
             [{left:16,top:14,right:182,bottom:92,width:166},{left:205,top:14,right:374,bottom:50,width:169}];
         let named=0, siblings=0;
-        for (const p of tree.people.filter((p,i)=>p.direct || i%5===0)) {
+        for (const p of tree.people.filter((p,i)=>p.direct || i%5===0 || p.apart || p.children.some(c=>c.apart))) {
             const kin=closeFamily(tree,p), stage={...shape,blocks,solid:b=>!b || kin.limbs.has(b)};
             // Each limb takes the role of someone it carries, by the raw entries.
             const raw=q=>rows.get(q.id).parents || [], own=raw(p);

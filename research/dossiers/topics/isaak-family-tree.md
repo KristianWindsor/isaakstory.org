@@ -138,6 +138,7 @@ I compared the names, dates, parents and spouses on the tree with the chart tran
 
 - Rebecca Winter is the mother of Albert and Roland. The census of 1920 lists Albert with her, and WikiTree has [both among her children](../people/johann-isaak-1852.md#children).
 - Wilhelmina Heim is the mother of [Johann, born in 1861](../people/karl-isaak-1796.md#andreas-born-in-1829). Both entries of his birth name her.
+- Ida Sailer is the mother of [Eldor Bohrer](../people/magdalena-isaak-sailer-1869.md#the-eight-children), who married August Jr.’s daughter Hilda. He descended from Gottlieb on her side.
 
 Emanuel’s four daughters, John J. and his sister, Daniel Jr., Salmon and Friederich still have only a father. The chart, their only source, doesn’t say who their mother was.
 
