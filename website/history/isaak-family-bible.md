@@ -2,7 +2,6 @@
 kind: topic
 dates: 1904
 aliases: Golden wedding Bible
-novel: the-golden-wedding; the-beloved-journeys
 facts:
   Presented: December 17, 1904 · Eureka, South Dakota
   Given by: "[Zion Lutheran Church](zion-lutheran-church-eureka.md)"

@@ -215,7 +215,7 @@ Chapter numbers follow the current order. Line numbers count blank lines in the 
 
 ### 24 The Children’s Hour
 
-[Chapter 24](../../../website/novel/chapter24-the-childrens-hour.md) opens with Albert’s return. The direct evidence for Allegra begins with the family she was born into.
+[Chapter 24](https://github.com/KristianWindsor/isaakstory.org/blob/1eace02a464f02acaeb010b02dbbada6ac08dbf8/website/novel/chapter24-the-childrens-hour.md) opens with Albert’s return. The direct evidence for Allegra begins with the family she was born into.
 
 | Lines and claim | Finding | Evidence and limits |
 |---|---|---|
@@ -237,7 +237,7 @@ Chapter numbers follow the current order. Line numbers count blank lines in the 
 
 ### 25 Tante Frieda
 
-[Chapter 25](../../../website/novel/chapter25-tante-frieda.md) and the return to the lessons at [28:21](../../../website/novel/chapter28-pig-feet.md).
+[Chapter 25](https://github.com/KristianWindsor/isaakstory.org/blob/1eace02a464f02acaeb010b02dbbada6ac08dbf8/website/novel/chapter25-tante-frieda.md) and the return to the lessons at [28:21](https://github.com/KristianWindsor/isaakstory.org/blob/1eace02a464f02acaeb010b02dbbada6ac08dbf8/website/novel/chapter28-pig-feet.md).
 
 | Lines and claim | Finding | Evidence and limits |
 |---|---|---|
@@ -259,7 +259,7 @@ Chapter numbers follow the current order. Line numbers count blank lines in the 
 
 ### 26 Apparel Art
 
-[Chapter 26](../../../website/novel/chapter26-apparel-art.md). See the [move calculation](#how-old-at-the-move) and [store history](../../../website/history/apparel-art.md).
+[Chapter 26](https://github.com/KristianWindsor/isaakstory.org/blob/1eace02a464f02acaeb010b02dbbada6ac08dbf8/website/novel/chapter26-apparel-art.md). See the [move calculation](#how-old-at-the-move) and [store history](../../../website/history/apparel-art.md).
 
 | Lines and claim | Finding | Evidence and limits |
 |---|---|---|
@@ -278,7 +278,7 @@ Chapter numbers follow the current order. Line numbers count blank lines in the 
 
 ### 27 South
 
-[Chapter 27](../../../website/novel/chapter27-south.md). Distinguish the proposed summer from the records of the two colleges on either side of it.
+[Chapter 27](https://github.com/KristianWindsor/isaakstory.org/blob/1eace02a464f02acaeb010b02dbbada6ac08dbf8/website/novel/chapter27-south.md). Distinguish the proposed summer from the records of the two colleges on either side of it.
 
 #### Mexico and the name
 
@@ -359,7 +359,7 @@ Missouri Pacific’s February 10, 1946 folder actually prints **2-18-45** over c
 
 ### 28 Pig Feet
 
-[Chapter 28](../../../website/novel/chapter28-pig-feet.md). The opening dates the ministries to 1971. The travel heading moves to 1973.
+[Chapter 28](https://github.com/KristianWindsor/isaakstory.org/blob/1eace02a464f02acaeb010b02dbbada6ac08dbf8/website/novel/chapter28-pig-feet.md). The opening dates the ministries to 1971. The travel heading moves to 1973.
 
 | Lines and claim | Finding | Evidence and limits |
 |---|---|---|
@@ -409,7 +409,7 @@ The family shared these prints and a sign on December 29, 2026. The links below 
 | [Jack](../../../website/img/photos/jack-mcbirney-portrait.jpg) and [Allegra](../../../website/img/photos/allegra-isaak-portrait.jpg) | The family identified Jack. The two color portraits carry matching “Austin” signatures in opposite corners. The pairing and the photographs of the couple support the identification of Allegra. The signatures do not date the sittings. |
 | [Exam sign](../../../website/img/photos/1950-allegra-isaak-exam-sign.jpg) | The print reads “Copyright 1950 by ALLEGRA ISAAK” on two lines. The date coincides with her graduation.[^stanford] There is no school name on the sign. |
 | [Wedding portrait](../../../website/img/photos/1950-mcbirney-wedding.jpg) and [doorway](../../../website/img/photos/1950-mcbirney-wedding-doorway.jpg) | The same veil, headpiece, light dinner jacket and dark bow tie appear in both. The family chronology supplies 1950. Neither print resolves the [day or place](#from-stanford-to-santa-barbara).[^letters][^miner] |
-| [Couple with a baby](../../../website/img/photos/mcbirney-family-portrait.jpg) and [family beside the van](../../../website/img/photos/mcbirney-family-mission-van.jpg) | The family collection and the couple’s appearance support the identification of Jack and Allegra. Compare the [1955 convention photograph](../../../website/img/photos/1955-jack-allegra-mike-mcbirney.jpg).[^league] The five children and the lettering on the van fit the McBirneys’ work with the Canadian Sunday School Mission.[^interview][^conference] Keep the photograph separate from the [proposed 1973 trip](#the-1973-van-trip). The exact location is open. |
+| [Couple with a baby](../../../website/img/photos/mcbirney-family-portrait.jpg) and [family beside the van](../../../website/img/photos/mcbirney-family-mission-van.jpg) | The family collection and the couple’s appearance support the identification of Jack and Allegra. Compare the [1955 convention photograph](https://github.com/KristianWindsor/isaakstory.org/blob/1eace02a464f02acaeb010b02dbbada6ac08dbf8/website/img/photos/1955-jack-allegra-mike-mcbirney.jpg).[^league] The five children and the lettering on the van fit the McBirneys’ work with the Canadian Sunday School Mission.[^interview][^conference] Keep the photograph separate from the [proposed 1973 trip](#the-1973-van-trip). The exact location is open. |
 | [Allegra and Jack by a car](../../../website/img/photos/mcbirney-album-couple-by-car.jpg), [studio portrait of Jack](../../../website/img/photos/mcbirney-album-studio-portrait.jpg) and [Jack in uniform](../../../website/img/photos/mcbirney-album-army-uniform.jpg) | The family identified Allegra and Jack together and confirmed Jack in both individual photographs. This distinguishes him from his [twin brother](#jack-and-james). The prints are undated. The uniform does not establish where Jack served.[^va] |
 
 ## Source inventory

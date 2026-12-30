@@ -4,7 +4,7 @@ Each Markdown file in [website/history](../website/history/) is an article. `web
 
 ## Choosing a subject
 
-What would a reader look up without having read the novel or the research assignment? Start with the name of a person, place, business, ship, event or historical topic. Even a small village or a single family can merit an article if the sources support a distinct history. If a section elsewhere would serve the reader just as well, use it.
+What would a reader look up without having read the research assignment? Start with the name of a person, place, business, ship, event or historical topic. Even a small village or a single family can merit an article if the sources support a distinct history. If a section elsewhere would serve the reader just as well, use it.
 
 Don't invent a subject to match the scope of a dossier. One dossier can cover “the Keim brothers.” In the encyclopedia, give John Keim and Jacob Keim separate biographies when the evidence supports each one. Their partnership with Solomon Isaak belongs in the history of the business. Use its recorded name, such as Isaak & Keim Brothers. Tell each part once and link across.
 
@@ -35,7 +35,7 @@ Use the [site’s evidence standard](../AGENTS.md#project) in the opening, facts
 
 **Put sources in the footnotes.** Name a source in the text only to quote someone, tell a story in their own words, attribute an allegation or discuss the source itself. A fact drawn from a memoir needs only a footnote. If the opening already names Christian as Karl’s brother, cite both genealogies there and cut the repeated sentence.
 
-**Cut filler.** Replace praise and broad claims about importance with the work someone did, a decision they made or what changed as a result. Give family connections only the space they need to explain the subject. Save imagined scenes and dialogue for the novel.
+**Cut filler.** Replace praise and broad claims about importance with the work someone did, a decision they made or what changed as a result. Give family connections only the space they need to explain the subject. Leave out imagined scenes and dialogue.
 
 ### Links, references and pictures
 
@@ -90,11 +90,10 @@ facts:
 | `tree` | The person's ID in the [family tree](family-tree.md). It supplies `kind`, dates, birth, death and other names, so leave those out unless the article differs |
 | `eureka` | The subject's place ID in the [3D town](eureka.md), with an optional year: `store` or `1893/store`. A building without a place ID goes by its survey and number there, as in `1898/market-229; 1893/market-229`. The article's own link opens the first. Use `town` for Eureka itself |
 | `borders` | The ID of the place or city on the [border map](borders.md), such as `kulm` or `1835/kulm`. It supplies `kind` too |
-| `novel` | The [chapters](novel.md) that draw on the subject, by filename without the number: `the-hardware-store; the-golden-wedding` |
 | `formerly` | Old slugs that should redirect here |
 | `moved` | Old section anchors that should open a current section: `the-store > storekeeper` |
 
-`tree`, `eureka`, `borders` and `novel` link both ways: from the article to that page, and from the person, building, place or chapter to the article. Each record belongs to one article, except that a chapter can have many. Mention a record from other articles with an ordinary link such as `[the store](/eureka/#1893/store)` or `[Solomon](/family-tree/#person/c220)`.
+`tree`, `eureka` and `borders` link both ways: from the article to that page, and from the person, building or place to the article. Each record belongs to one article. Mention a record from other articles with an ordinary link such as `[the store](/eureka/#1893/store)` or `[Solomon](/family-tree/#person/c220)`.
 
 To find a building's number, open it in the town and copy it from the address.
 

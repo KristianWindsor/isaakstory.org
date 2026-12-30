@@ -95,8 +95,7 @@ function historyIndex(string $query): void
 {
     ?>
     <h1>The Encyclopedia</h1>
-    <p>The people, places and events of the Isaak family’s journey from Prussia to the Dakotas.
-        These articles follow the historical record. <a href="/novel/">The novel</a> imagines the scenes in between.</p>
+    <p>The people, places and events of the Isaak family’s journey from Prussia to the Dakotas.</p>
 <?php
     historySearchForm($query);
     [$named, $mentions] = historySearch($query);
@@ -232,13 +231,8 @@ function historyArticle(array $article, string $body, array $facts): void
     foreach (historyMentions($article['slug']) as $other) {
         $mentions["/history/{$other['slug']}"] = historyLabel($other);
     }
-    $lists = array_filter(['Mentioned in' => $mentions, 'In the novel' => historyChapters($article)]);
-    if ($lists) {
-        echo '<aside class="mentions">';
-        foreach ($lists as $heading => $links) {
-            echo "<h2>$heading</h2><p>", implode(' · ', array_map(fn($href, $label) =>
-                "<a href=\"$href\">" . htmlspecialchars($label) . '</a>', array_keys($links), $links)), '</p>';
-        }
-        echo "</aside>\n";
+    if ($mentions) {
+        echo '<aside class="mentions"><h2>Mentioned in</h2><p>', implode(' · ', array_map(fn($href, $label) =>
+            "<a href=\"$href\">" . htmlspecialchars($label) . '</a>', array_keys($mentions), $mentions)), "</p></aside>\n";
     }
 }

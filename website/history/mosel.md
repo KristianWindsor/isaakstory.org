@@ -1,6 +1,5 @@
 ---
 kind: ship
-novel: the-crossing
 dates: 1872–1882
 aliases: SS Mosel; S.S. Mosel
 facts:

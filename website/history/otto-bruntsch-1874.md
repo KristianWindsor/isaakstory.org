@@ -1,6 +1,5 @@
 ---
 tree: c161r
-novel: the-beloved-journeys
 facts:
   Spouse: "[Antonia Isaak](/family-tree/#person/c161)"
 ---

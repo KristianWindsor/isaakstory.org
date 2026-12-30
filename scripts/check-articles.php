@@ -90,11 +90,6 @@ function articleProblems(array $article): array
             }
         }
     }
-    foreach ($article['novel'] as $name) {
-        if (!historyChapters(['novel' => [$name]])) {
-            $problems[] = "The novel has no chapter named $name";
-        }
-    }
     foreach ($article['formerly'] as $slug) {
         if (historySlug($slug) !== $article['slug']) {
             $problems[] = "Its former address $slug belongs to another article";
@@ -219,8 +214,7 @@ function linkWorks(string $href, string $html): bool
     if ($hash !== '' && preg_match('~^/(eureka|borders|family-tree)/?$~', $path, $match)) {
         return viewExists($match[1], $hash);
     }
-    return in_array(rtrim($path, '/'), ['', '/novel', '/history', '/eureka', '/borders', '/family-tree'], true)
-        || (preg_match('~^/novel/chapter[a-z0-9-]+$~', $path) && is_file("$site$path.md"))
+    return in_array(rtrim($path, '/'), ['', '/history', '/eureka', '/borders', '/family-tree'], true)
         || historyImage($path) !== null;
 }
 

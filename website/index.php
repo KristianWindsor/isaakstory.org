@@ -28,16 +28,18 @@ if (preg_match('~^/history/(?!(?:history\.css|search\.js|links\.(?:js|css))$)~i'
     exit;
 }
 
-// The site's first chapter links were /?chapter=chapter06-the-crossing
-$asked = in_array($uri, ['/', '/index.php'], true) && is_string($_GET['chapter'] ?? null) ? $_GET['chapter'] : '';
+// The novel, retired in December 2026: every address its chapters had, from the first, /?chapter=chapter6-the-crossing,
+// to /novel/chapter15-the-crossing. Ahead of the files, so that drafts left in a checkout aren't served either.
+$novel = isset($_GET['chapter']) && in_array($uri, ['/', '/index.php'], true)
+    || preg_match('~^/(?:novel(?:/.*)?|story/chapter.*|chapter\d.*)$~Ds', $uri);
 
 // A folder's page has one address, without the name of its file
-if ($asked === '' && preg_match('~^(/(?:[a-z-]+/)?)index\.(?:php|html)$~D', $uri, $match) && is_file(__DIR__ . $uri)) {
+if (!$novel && preg_match('~^(/(?:[a-z-]+/)?)index\.(?:php|html)$~D', $uri, $match) && is_file(__DIR__ . $uri)) {
     header("Location: $match[1]", true, 301);
     exit;
 }
 
-if (is_file(__DIR__ . $uri) && !preg_match('~\.php$~i', $uri)) {
+if (!$novel && is_file(__DIR__ . $uri) && !preg_match('~\.php$~i', $uri)) {
     $type = FILE_TYPES[pathinfo($uri, PATHINFO_EXTENSION)] ?? null;
     if ($type === null) {
         return false;
@@ -48,10 +50,9 @@ if (is_file(__DIR__ . $uri) && !preg_match('~\.php$~i', $uri)) {
 
 ob_start('ob_gzhandler'); // Everything below is a page
 
-$novelDir = __DIR__ . '/novel/';
-$slug     = trim($uri, '/');
+$slug = trim($uri, '/');
 
-if ($uri === '/novel' || $uri === '/history') {
+if ($uri === '/history') {
     header("Location: $uri/", true, 301);
     exit;
 }
@@ -74,141 +75,22 @@ if (in_array($slug, $interactive, true)) {
     exit;
 }
 
-$files = glob($novelDir . 'chapter*.md');
-usort($files, function ($a, $b) {
-    preg_match('/(\d+)/', basename($a), $ma);
-    preg_match('/(\d+)/', basename($b), $mb);
-    return (int) $ma[1] - (int) $mb[1];
-});
-$chapters = array_map(fn($f) => basename($f, '.md'), $files);
-
 if ($uri === '/sitemap.xml') {
     require __DIR__ . '/lib/sitemap.php';
-    serveSitemap($interactive, $chapters);
+    serveSitemap($interactive);
     exit;
 }
 
-// The current name of a chapter, whatever its name or number was: null if it was removed, false if there never was one
-function currentChapter(string $old, array $chapters): string|false|null
-{
-    $renamed = require __DIR__ . '/redirects.php';
-    $name = preg_match('~^chapter\d+-(.+)$~D', $old, $match) ? $match[1] : "?chapter=$old";
-    $name = array_key_exists($name, $renamed) ? $renamed[$name] : $name;
-    if ($name === null) {
-        return null;
-    }
-    foreach ($chapters as $chapter) {
-        if (preg_replace('~^chapter\d+-~', '', $chapter) === $name) {
-            return $chapter;
-        }
-    }
-    return false;
-}
-
-// Every address a chapter has had leads to the current one. So do those of its Markdown file, once in /story/.
-$addresses = '~^/(?|(?:novel/)?(chapter\d+-[^/.]+)/?|(?:novel|story)/(chapter\d+-[^/.]+)(\.md))$~D';
-if ($asked !== '' || preg_match($addresses, $uri, $match)) {
-    $current = currentChapter($asked !== '' ? $asked : $match[1], $chapters);
-    $address = "/novel/$current" . ($match[2] ?? '');
-    if ($current === null) {
-        http_response_code(410);
-        echo '<!DOCTYPE html><html><head><title>Gone</title></head><body><h1>This chapter has been removed.</h1><p><a href="/">Return to home</a></p></body></html>';
-        exit;
-    }
-    if ($current !== false && $uri !== $address) {
-        header("Location: $address", true, 301);
-        exit;
-    }
-}
-
-$chapter     = null;
-$contentFile = null;
-$pageType    = 'home';
-
-if ($slug === 'novel') {
-    $pageType = 'novel';
-} elseif (preg_match('~^novel/(chapter\d+(?:-[a-z0-9]+)*)$~', $slug, $match) && in_array($match[1], $chapters, true)) {
-    $chapter     = $match[1];
-    $pageType    = 'chapter';
-    $contentFile = $novelDir . $chapter . '.md';
-} elseif ($slug !== '' || $asked !== '') {
-    $pageType = 'missing';
-    http_response_code(404);
-}
-
-function chapterInfo(string $file): array {
-    $lines = file($file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
-    $h2 = $h1 = $loc = '';
-    foreach ($lines as $line) {
-        if (!$h2 && str_starts_with($line, '## ')) { $h2 = substr($line, 3); continue; }
-        if (!$h1 && str_starts_with($line, '# '))  { $h1 = substr($line, 2); continue; }
-        if ($h1 && !$loc && $line !== '---' && !str_starts_with($line, '!')) {
-            $loc = str_replace('**', '', $line);
-            break;
-        }
-    }
-    return ['label' => $h2, 'title' => $h1, 'location' => $loc];
-}
-
-function renderMarkdown(string $file): string {
-    require_once __DIR__ . '/lib/Parsedown.php';
-    return (new Parsedown())->text(file_get_contents($file));
-}
-
-// Adds a drop cap to the first paragraph after the title block's divider,
-// skipping any quotes and lists that come before it. A paragraph whose only
-// markup is a single italic phrase gets none.
-function addDropCap(string $html): string {
-    $opening = '~(<hr />(?:\n<(blockquote|[ou]l)\b.*?\n</\2>)*+.*?)<p>(.*?)</p>~s';
-    return preg_replace_callback($opening, function ($match) {
-        [$original, $before, , $paragraph] = $match;
-        preg_match_all('~<[a-z]+~', $paragraph, $tags);
-        return $tags[0] === ['<em'] ? $original : $before . '<p class="drop-cap">' . $paragraph . '</p>';
-    }, $html, 1);
-}
-
-// The pictures of a chapter load as the reader nears them, so keep their places
-function sizeImages(string $html): string {
-    $first = true;
-    return preg_replace_callback('~<img (src="(/img/[^"]+)")~', function ($match) use (&$first) {
-        $size = is_file(__DIR__ . $match[2]) ? getimagesize(__DIR__ . $match[2]) : false;
-        if (!$size) {
-            return $match[0];
-        }
-        $scale = min(1, 608 / $size[0]);
-        $lazy = $first ? '' : 'loading="lazy" ';
-        $first = false;
-        return sprintf('<img width="%d" height="%d" %s%s', round($size[0] * $scale), round($size[1] * $scale), $lazy, $match[1]);
-    }, $html);
-}
-
-$prevChapter = $nextChapter = null;
-$prevTitle   = $nextTitle   = '';
-$pageTitle   = 'The Isaak Family Story | IsaakStory.org';
-if ($chapter !== null) {
-    $info      = chapterInfo($novelDir . $chapter . '.md');
-    $pageTitle = $info['title'] . ' | IsaakStory.org';
-    $idx = array_search($chapter, $chapters);
-    if ($idx > 0) {
-        $prevChapter = $chapters[$idx - 1];
-        $prevTitle   = chapterInfo($novelDir . $prevChapter . '.md')['title'];
-    }
-    if ($idx < count($chapters) - 1) {
-        $nextChapter = $chapters[$idx + 1];
-        $nextTitle   = chapterInfo($novelDir . $nextChapter . '.md')['title'];
-    }
-} elseif ($pageType === 'novel') {
-    $pageTitle = 'The Novel | IsaakStory.org';
-} elseif ($pageType === 'missing') {
+$pageType  = 'home';
+$pageTitle = 'The Isaak Family Story | IsaakStory.org';
+if ($novel) {
+    $pageType  = 'novel';
+    $pageTitle = 'The novel has been retired | IsaakStory.org';
+    http_response_code(410);
+} elseif ($slug !== '') {
+    $pageType  = 'missing';
     $pageTitle = 'Page not found | IsaakStory.org';
-}
-
-$behind = [];
-$content = '';
-if ($contentFile !== null) {
-    require_once __DIR__ . '/lib/history.php';
-    $behind = historyBehind($chapter);
-    $content = screenCopies(sizeImages(addDropCap(renderMarkdown($contentFile))));
+    http_response_code(404);
 }
 ?>
 <!DOCTYPE html>
@@ -217,7 +99,7 @@ if ($contentFile !== null) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= htmlspecialchars($pageTitle) ?></title>
-<?php if ($pageType !== 'missing'): ?>
+<?php if ($pageType === 'home'): ?>
     <link rel="canonical" href="https://isaakstory.org<?= $uri ?>">
 <?php endif; ?>
     <link rel="stylesheet" href="<?= assetUrl('/style.css') ?>">
@@ -232,37 +114,9 @@ if ($contentFile !== null) {
 <?php if ($pageType !== 'home'): ?>
     <nav class="top-nav">
         <a class="home-link" href="/">IsaakStory.org</a>
-        <?php if ($pageType === 'chapter'): ?>
-            <a class="home-link" href="/novel/">The Novel</a>
-        <?php endif; ?>
     </nav>
 <?php endif; ?>
-<?php if ($contentFile !== null): ?>
-    <div id="content"><?= $content ?></div>
-    <?php if ($behind): ?>
-    <aside class="behind">
-        <h2>The history behind this chapter</h2>
-        <p><?= implode(' · ', array_map(fn($article) => "<a href=\"/history/{$article['slug']}\">{$article['titleHtml']}</a>", $behind)) ?></p>
-    </aside>
-    <?php endif; ?>
-    <?php if ($pageType === 'chapter'): ?>
-    <nav class="bottom-nav">
-        <?php if ($prevChapter): ?>
-            <a class="nav-btn prev" href="/novel/<?= $prevChapter ?>">
-                <span class="nav-label">Previous chapter</span>
-                <span class="nav-title"><?= htmlspecialchars($prevTitle) ?></span>
-            </a>
-        <?php endif; ?>
-        <a class="home-link" href="/novel/">All chapters</a>
-        <?php if ($nextChapter): ?>
-            <a class="nav-btn next" href="/novel/<?= $nextChapter ?>">
-                <span class="nav-label">Next chapter</span>
-                <span class="nav-title"><?= htmlspecialchars($nextTitle) ?></span>
-            </a>
-        <?php endif; ?>
-    </nav>
-    <?php endif; ?>
-<?php elseif ($pageType === 'home'): ?>
+<?php if ($pageType === 'home'): ?>
     <header>
         <h1>The Isaak Family Story</h1>
         <p>My grandmother, Allegra McBirney, grew up above her family’s hardware store
@@ -352,40 +206,16 @@ if ($contentFile !== null) {
         });
     </script>
 <?php elseif ($pageType === 'novel'): ?>
-    <header class="site-header">
-        <h1 class="site-title">The Novel</h1>
-        <p>This historical novel begins in 1812 with Karl Isaak, Allegra McBirney’s
-            great-great-grandfather, and follows several generations of the Isaak
-            family from Poland through Bessarabia to America. It remains a work in progress.</p>
-        <p>A family tree tells us when our ancestors were born, whom they married, and
-            when they died. I wanted to know what it was like to live alongside them.
-            What did they eat? Who were their closest friends? What persuaded them to
-            leave everything they knew for a country they had never seen? This novel
-            is my attempt to answer those questions, drawing as closely as possible
-            on <a href="/history/">the historical record</a> while imagining some of the
-            scenes and conversations in between.</p>
-    </header>
-    <ul>
-    <?php foreach ($chapters as $name):
-        $info = chapterInfo($novelDir . $name . '.md');
-    ?>
-        <li>
-            <a href="/novel/<?= $name ?>">
-                <span class="chapter-label"><?= htmlspecialchars($info['label']) ?></span>
-                <span class="chapter-title"><?= htmlspecialchars($info['title']) ?></span>
-                <?php if ($info['location']): ?>
-                <span class="chapter-location"><?= htmlspecialchars($info['location']) ?></span>
-                <?php endif; ?>
-            </a>
-        </li>
-    <?php endforeach; ?>
-    </ul>
+    <div id="content">
+        <h1>The novel has been retired</h1>
+        <p>The historical novel that appeared here is no longer published. The family’s history is told in
+            <a href="/history/">the encyclopedia</a> and on <a href="/">the home page</a>.</p>
+    </div>
 <?php else: ?>
     <div id="content">
         <h1>Page not found</h1>
         <p>There is no page at this address. You may find what you’re looking for in
-            <a href="/novel/">the novel</a>, <a href="/history/">the encyclopedia</a>
-            or on <a href="/">the home page</a>.</p>
+            <a href="/history/">the encyclopedia</a> or on <a href="/">the home page</a>.</p>
     </div>
 <?php endif; ?>
 </body>

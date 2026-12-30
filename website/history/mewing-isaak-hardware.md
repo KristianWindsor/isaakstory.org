@@ -3,7 +3,6 @@ kind: business
 dates: founded 1890
 aliases: Mewing and Isaak; David Isaak & Co.; David Isaak and Sons; David Isaak’s Sons; Isaak’s Variety Store; Isaak’s 5 & 10¢ Store
 eureka: store
-novel: the-hardware-store; the-beloved-journeys; the-corporal; the-childrens-hour; tante-frieda; apparel-art
 facts:
   Founders: "[Charles Mewing](charles-mewing.md) and [David Isaak](david-isaak-1860.md)"
   Building: 1892, west half added in 1913

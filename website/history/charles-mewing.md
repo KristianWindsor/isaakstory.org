@@ -2,7 +2,6 @@
 kind: person
 dates: 1861–1907
 aliases: Charles Hermann Mewing; Herman Mewing; C. H. Mewing
-novel: the-hardware-store
 facts:
   Born: December 7, 1861 · Germany
   Died: November 25, 1907 · Seattle, Washington

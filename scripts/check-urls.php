@@ -80,17 +80,6 @@ function opens(string $address): bool
 }
 
 // ── Addresses that have moved or gone ──
-$chapters = []; // the-crossing => /novel/chapter15-the-crossing
-foreach (glob('website/novel/chapter*.md') as $file) {
-    $name = preg_replace('~^chapter\d+-~', '', basename($file, '.md'));
-    if (isset($chapters[$name])) {
-        $problems[] = "Two chapters are called $name, so old links can't tell them apart";
-    }
-    $chapters[$name] = '/novel/' . basename($file, '.md');
-}
-foreach (array_intersect_key(require 'website/redirects.php', $chapters) as $name => $new) {
-    $problems[] = "redirects.php sends $name elsewhere, but it is a current chapter. Give the chapter other words";
-}
 $old = [];
 foreach (preg_grep('~^/~', file('scripts/old-urls.txt', FILE_IGNORE_NEW_LINES)) as $line) {
     [$address, $expected] = preg_split('/\s+/', trim($line), 2) + [1 => ''];
@@ -114,9 +103,6 @@ foreach (preg_grep('~^/~', file('scripts/old-urls.txt', FILE_IGNORE_NEW_LINES)) 
             $problems[] = "Nothing checks that $address opens $expected";
         }
     } else {
-        if (preg_match('~^([a-z][a-z-]*)(\.md)?$~D', $expected, $match) && isset($chapters[$match[1]])) {
-            $expected = $chapters[$match[1]] . ($match[2] ?? '');
-        }
         $outcome = outcome($path);
         if ($outcome !== $expected) {
             $problems[] = "$path should lead to $expected, not $outcome";
@@ -126,12 +112,19 @@ foreach (preg_grep('~^/~', file('scripts/old-urls.txt', FILE_IGNORE_NEW_LINES)) 
 $count = count($old);
 
 // ── Addresses that never existed ──
-foreach (['/nonsense', '/chapter6', '/chapter06-nonsense', '/chapter06-the-crossing.md', '/novel/nonsense', '/novel/chapter06-nonsense',
-    '/novel/chapter06-nonsense.md', '/story/', '/story/chapter06-nonsense.md', '/story/chapter06-the-crossing', '/chapter06-chapter6',
-    '/?chapter=chapter99', '/?chapter=nonsense', '/?chapter=chapter1-' . str_repeat('a', 40000), '/index.html', '/index.php/nonsense', '/photo-gallery/nonsense', '/history/nonsense', '/eureka/nonsense',
+foreach (['/nonsense', '/novella', '/story/', '/index.html', '/index.php/nonsense', '/photo-gallery/nonsense', '/history/nonsense', '/eureka/nonsense',
     '/eureka/js/', '/borders/nonsense', '/family-tree/nonsense', '/img/', '/img/nonsense.jpg', '/redirects.php', '/lib/sitemap.php'] as $path) {
     if (outcome($path) !== 'missing') {
         $problems[] = substr($path, 0, 80) . ' should return 404, not lead to ' . substr(outcome($path), 0, 80);
+    }
+}
+
+// ── The novel, retired in December 2026 ──
+// Every address of its kind is gone, whether or not a chapter had it
+foreach (['/novel', '/novel/', '/novel/chapter06-nonsense.md', '/chapter6', '/chapter06-nonsense', '/story/chapter06-the-crossing',
+    '/?chapter=nonsense', '/?chapter=chapter1-' . str_repeat('a', 40000), '/index.php?chapter=chapter99'] as $path) {
+    if (outcome($path) !== 'gone') {
+        $problems[] = substr($path, 0, 80) . ' should return 410, not lead to ' . substr(outcome($path), 0, 80);
     }
 }
 
@@ -148,9 +141,9 @@ if (!$pages || count($pages) !== count(array_unique($pages))) {
 if (!str_contains(body('/robots.txt'), "\nSitemap: https://isaakstory.org/sitemap.xml\n")) {
     $problems[] = 'robots.txt doesn’t name the sitemap';
 }
-// Visitors find every page at the top level from the homepage. The novel is left out on purpose.
+// Visitors find every page at the top level from the homepage
 preg_match_all('~ href="(/[^"?#]*)~', body('/'), $links);
-foreach (array_diff(preg_grep('~^/[^/]+/?$~', $pages), $links[1], ['/novel/']) as $page) {
+foreach (array_diff(preg_grep('~^/[^/]+/?$~', $pages), $links[1]) as $page) {
     $problems[] = "The homepage doesn’t link to $page";
 }
 foreach ($pages as $page) {

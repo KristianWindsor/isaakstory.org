@@ -44,7 +44,7 @@ function historyParse(string $slug, string $text): array
     }
     $text = rtrim(str_replace(["\u{FEFF}", "\r\n", "\r"], ['', "\n", "\n"], $text)) . "\n";
     $article = ['slug' => $slug, 'kind' => null, 'dates' => '', 'aliases' => [], 'formerly' => [], 'moved' => [], 'facts' => [],
-        'tree' => null, 'eureka' => [], 'borders' => null, 'novel' => []];
+        'tree' => null, 'eureka' => [], 'borders' => null];
     if (str_starts_with($text, "---\n")) {
         if (!preg_match('/\A---\n(.*?)^---\n/ms', $text, $front)) {
             throw new DomainException('Its front matter has no closing ---');
@@ -95,7 +95,7 @@ function historyFrontMatter(string $text): array
             continue;
         }
         $section = $key;
-        if (!in_array($key, ['kind', 'dates', 'aliases', 'formerly', 'moved', 'facts', 'tree', 'eureka', 'borders', 'novel'], true)) {
+        if (!in_array($key, ['kind', 'dates', 'aliases', 'formerly', 'moved', 'facts', 'tree', 'eureka', 'borders'], true)) {
             throw new DomainException("Its front matter has an unknown key: $key");
         }
         if ($key === 'kind' && $value !== '' && !isset(HISTORY_KINDS[$value])) {
@@ -105,7 +105,7 @@ function historyFrontMatter(string $text): array
             throw new DomainException('List the facts on indented lines below facts:');
         }
         if ($value !== '') {
-            if (in_array($key, ['aliases', 'formerly', 'moved', 'eureka', 'novel'], true)) {
+            if (in_array($key, ['aliases', 'formerly', 'moved', 'eureka'], true)) {
                 // YAML's own [a, b] works too
                 $names = preg_match('/^\[(.*)\]$/', $value, $list) ? explode(',', $list[1]) : explode(';', $value);
                 $value = array_values(array_filter(array_map(fn($name) => trim($name, " \"'"), $names)));
@@ -300,27 +300,6 @@ function historyPreviews(): array
     ], fn($value) => !in_array($value, [null, '', []], true)), historyArticles());
 }
 
-// The novel's chapters listed in an article, as address => title. It names them without their numbers, which can change.
-function historyChapters(array $article): array
-{
-    $chapters = [];
-    foreach ($article['novel'] as $name) {
-        foreach (glob(__DIR__ . "/../novel/chapter[0-9][0-9]-$name.md") as $file) {
-            preg_match('/^# +(.+)$/m', file_get_contents($file), $title);
-            $chapters['/novel/' . basename($file, '.md')] = $title[1];
-        }
-    }
-    ksort($chapters);
-    return $chapters;
-}
-
-// The articles that list a chapter, such as chapter20-the-hardware-store
-function historyBehind(string $chapter): array
-{
-    $name = preg_replace('/^chapter\d+-/', '', $chapter);
-    return array_filter(historyArticles(), fn($article) => in_array($name, $article['novel'], true));
-}
-
 // The current slug for a slug or a former one, or null if no such article is published
 function historySlug(string $slug): ?string
 {
@@ -371,7 +350,7 @@ function historyLink(string $href): ?string
     if (rtrim($path, '/') === '/family-tree' && preg_match('~^#person/(.*)$~s', $rest, $match)) {
         return historyTreeOpensPeople() && historyRecord('tree', $match[1]) ? "/family-tree/$rest" : null;
     }
-    return preg_replace('~^(/novel/.+)\.md$~', '$1', $path) . $rest;
+    return $path . $rest;
 }
 
 // Old section => the one that replaced it, from entries such as "the-store > storekeeper"

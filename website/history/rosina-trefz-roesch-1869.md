@@ -2,7 +2,6 @@
 kind: person
 aliases: Rosina Trefs; Rosina Treftz; Rosina Trefts; Rose Treptz; Rosina Rösch
 dates: 1869–1954
-novel: the-childrens-hour; tante-frieda; apparel-art
 facts:
   Born: January 18, 1869 · Glückstal, Russian Empire
   Died: June 7, 1954

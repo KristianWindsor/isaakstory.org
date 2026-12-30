@@ -1,7 +1,6 @@
 ---
 tree: c220
 eureka: solomon
-novel: across-europe; the-crossing; the-road-to-johann
 facts:
   Spouse: Maria Mueller
   Children: 14
