@@ -544,7 +544,7 @@ async function start() {
       skins('/eureka/textures/ground' + (small ? '-small' : ''), 4, 2, small ? 256 : 512, small ? 4 : 8, 1.25),
     ]);
     air.uNoise.value = noiseTexture();
-    ground = new Ground(terrain, soil, townData.lake);
+    ground = new Ground(terrain, soil, townData.lake, townData.railway);
     const sky = new Sky();
     sun = new Sun(small ? 2048 : 4096);
     scene.add(sky, ground, sun);

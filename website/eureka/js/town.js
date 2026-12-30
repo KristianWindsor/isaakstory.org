@@ -7,12 +7,14 @@ import { works } from './works.js';
 import { Signs } from './signs.js';
 import { TownMaterial, depthMaterial, stateTexture } from './materials.js';
 import { buildCemetery } from './cemetery.js';
+import { joinRailway } from './railway.js';
 
 export class Town extends THREE.Group {
   constructor(survey, town, terrain, skins, trades = { Builder, works }) {
     super();
     const ground = (x, z) => terrain.height(x, z), n = survey.buildings.length, cells = new Map(), signs = new (trades.Signs || Signs)();
     for (const b of survey.buildings) b.year = survey.year;
+    joinRailway(survey, town.railway); // the line past the edges of the survey
     settle(survey, town.continuity);
     this.survey = survey; this.year = survey.year; this.state = stateTexture(n);
     const mesher = (x, z) => { const k = Math.floor((x + 2000) / 700) * 100 + Math.floor((z + 2000) / 700); if (!cells.has(k)) cells.set(k, new Mesher(40000)); return cells.get(k); };

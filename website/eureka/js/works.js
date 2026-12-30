@@ -9,7 +9,8 @@ const POSTS = [0.8, 0.77, 0.7];
 /** Draw them all. Returns what a ride can knock loose. Tracks, platforms, ramps and walks are part of the ground. */
 export function works(m, survey, ground, site, looks = {}) {
   const rnd = seeded('works' + survey.year), cuts = new Cuts(m);
-  for (const t of survey.tracks) track(m, t.line, ground, rnd);
+  // The line past the survey's edges has ties of its own, alike in every year it stood.
+  for (const t of survey.tracks) { track(m, t.line, ground, t.outer ? seeded('rail ' + t.name + (t.stub ? ' stub' : '')) : rnd); if (t.end) bumper(m, t.line, ground); }
   for (const f of survey.features) { cuts.skip(); make[f.type]?.(m, f, ground, rnd, cuts); }
   walks(m, survey, ground, site, looks);
   return cuts;
@@ -39,6 +40,14 @@ function track(m, line, ground, rnd) {
     const [ax, az] = line[i], [bx, bz] = line[i + 1], l = Math.hypot(bx - ax, bz - az), dx = (bx - ax) / l, dz = (bz - az) / l, n = Math.max(1, Math.ceil(l / 60));
     for (let k = 0; k < n; k++) { const p = [lerp(ax, bx, k / n), lerp(az, bz, k / n)], q = [lerp(ax, bx, (k + 1) / n), lerp(az, bz, (k + 1) / n)]; m.beam([p[0] - dz * side, ground(...p) + 0.52, p[1] + dx * side], [q[0] - dz * side, ground(...q) + 0.52, q[1] + dx * side], 0.24, L.paint, RUST, 0.4); m.beam([p[0] - dz * side, ground(...p) + 0.73, p[1] + dx * side], [q[0] - dz * side, ground(...q) + 0.73, q[1] + dx * side], 0.19, L.tin, STEEL, 0.03); }
   }
+}
+
+/** A timber bumping post where the model ends the track before 1902, braced against the prairie beyond. */
+function bumper(m, line, ground) {
+  const [bx, bz] = line[line.length - 1], [ax, az] = line[line.length - 2], l = Math.hypot(bx - ax, bz - az), dx = (bx - ax) / l, dz = (bz - az) / l, y = ground(bx, bz) + 0.32;
+  const at = (a, b, h) => [bx - dz * a + dx * b, y + h, bz + dx * a + dz * b];
+  for (const a of [-GAUGE / 2, GAUGE / 2]) { m.beam(at(a, 0.6, -0.4), at(a, 0.6, 3.6), 0.85, L.weathered, shade(TIE, 0.9)); m.beam(at(a, 0.9, 3.2), at(a, 6.5, -0.2), 0.5, L.weathered, shade(TIE, 0.8)); }
+  m.beam(at(-4.2, 0, 3.05), at(4.2, 0, 3.05), 0.95, L.weathered, shade(TIE, 1.05), 1.1);
 }
 
 const level = (poly, ground) => Math.max(...poly.map(([x, z]) => ground(x, z)));
