@@ -86,7 +86,7 @@
     },
     {
       "view": "hunters",
-      "why": "Two men, a car, a line of ducks and two shotguns in the postcard in our photo gallery. The two dark figures under the awning are blurred in the original.",
+      "why": "Two men, a car, a line of ducks and two shotguns in the postcard. The two dark figures under the awning are blurred in the original.",
       "clear": [[[-156, -30], [-156, -45], [-134, -50], [-28, -50], [-28, -22], [-118, -20]]],
       "people": [
         { "who": "Hunter in a pale cap", "at": [-130.1, -41.4], "tall": 5.6, "hat": "cream cap", "coat": "brown overcoat", "fleece": true, "hem": 0.4, "legs": "brown trousers", "hands": [[-129.95, -39.3, 4.15], "fist"], "gloves": "brown" },

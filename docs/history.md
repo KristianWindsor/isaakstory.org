@@ -122,7 +122,7 @@ Write them as `[words](address)`, on the first mention only and where a reader w
 - **Anything else:** `/history/kulm-bessarabia`, with `#section` if it helps. The words stay plain text until the article is published.
 - **Something to look at:** `/eureka/#1893/store`, `/eureka/#1898/photo/bank`, `/borders/#1815/kulm`.
 
-Where someone was born or died on the tree, a place written like an article's title becomes a link by itself. The two galleries are ordinary Markdown, so link them only to published articles.
+Where someone was born or died on the tree, a place written like an article's title becomes a link by itself.
 
 ## Slugs and namesakes
 
@@ -132,7 +132,7 @@ The filename is permanent. Keep it when a birth year is revised, and change `dat
 
 Check names, dates and claims against the sources. Check that related articles, tree entries and map labels agree, especially about namesakes.
 
-Run `php scripts/check-articles.php`. It reports broken links and citations, missing pictures, alt text or captions, and unknown or shared records. It checks the links in the texts and galleries above too. It also notes references that link only to our copy of a source that's online, or only to a dossier. It doesn't contact other websites. A file that isn't a complete article, for example one without a title or with an unknown key, never appears on the site. The check explains why.
+Run `php scripts/check-articles.php`. It reports broken links and citations, missing pictures, alt text or captions, and unknown or shared records. It checks the links in the texts above too. It also notes references that link only to our copy of a source that's online, or only to a dossier. It doesn't contact other websites. A file that isn't a complete article, for example one without a title or with an unknown key, never appears on the site. The check explains why.
 
 To read it, run `php -S localhost:8000 -t website website/index.php` and open `localhost:8000/history/`. [Gottlieb Isaak](../website/history/gottlieb-isaak-1834.md) shows most of the format in use.
 
