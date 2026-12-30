@@ -300,6 +300,34 @@
 /story/chapter22-south.md  south.md
 /story/chapter23-pig-feet.md  pig-feet.md
 
+# The five chapters inserted around The Crossing
+/novel/chapter11-the-crossing  the-crossing
+/novel/chapter11-the-crossing.md  the-crossing.md
+/novel/chapter12-wide-open-spaces  wide-open-spaces
+/novel/chapter12-wide-open-spaces.md  wide-open-spaces.md
+/novel/chapter13-the-quiet-son  the-quiet-son
+/novel/chapter13-the-quiet-son.md  the-quiet-son.md
+/novel/chapter14-in-this-place-we-do-not-want-to-die  in-this-place-we-do-not-want-to-die
+/novel/chapter14-in-this-place-we-do-not-want-to-die.md  in-this-place-we-do-not-want-to-die.md
+/novel/chapter15-the-hardware-store  the-hardware-store
+/novel/chapter15-the-hardware-store.md  the-hardware-store.md
+/novel/chapter16-the-golden-wedding  the-golden-wedding
+/novel/chapter16-the-golden-wedding.md  the-golden-wedding.md
+/novel/chapter17-the-beloved-journeys  the-beloved-journeys
+/novel/chapter17-the-beloved-journeys.md  the-beloved-journeys.md
+/novel/chapter18-the-corporal  the-corporal
+/novel/chapter18-the-corporal.md  the-corporal.md
+/novel/chapter19-the-childrens-hour  the-childrens-hour
+/novel/chapter19-the-childrens-hour.md  the-childrens-hour.md
+/novel/chapter20-tante-frieda  tante-frieda
+/novel/chapter20-tante-frieda.md  tante-frieda.md
+/novel/chapter21-apparel-art  apparel-art
+/novel/chapter21-apparel-art.md  apparel-art.md
+/novel/chapter22-south  south
+/novel/chapter22-south.md  south.md
+/novel/chapter23-pig-feet  pig-feet
+/novel/chapter23-pig-feet.md  pig-feet.md
+
 # The files behind pages
 /index.php  /
 /index.php?chapter=chapter6-the-crossing  the-crossing

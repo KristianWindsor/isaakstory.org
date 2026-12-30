@@ -80,7 +80,7 @@ function opens(string $address): bool
 }
 
 // ── Addresses that have moved or gone ──
-$chapters = []; // the-crossing => /novel/chapter11-the-crossing
+$chapters = []; // the-crossing => /novel/chapter15-the-crossing
 foreach (glob('website/novel/chapter*.md') as $file) {
     $name = preg_replace('~^chapter\d+-~', '', basename($file, '.md'));
     if (isset($chapters[$name])) {

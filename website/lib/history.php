@@ -314,7 +314,7 @@ function historyChapters(array $article): array
     return $chapters;
 }
 
-// The articles that list a chapter, such as chapter15-the-hardware-store
+// The articles that list a chapter, such as chapter20-the-hardware-store
 function historyBehind(string $chapter): array
 {
     $name = preg_replace('/^chapter\d+-/', '', $chapter);

@@ -1,7 +1,7 @@
 ---
 tree: c152
 eureka: gottlieb
-novel: give-us-this-day; a-wolf-in-the-hollow; the-same-stars; the-locked-wells; it-has-been-decided; the-crossing; wide-open-spaces; the-quiet-son; in-this-place-we-do-not-want-to-die; the-hardware-store; the-golden-wedding; the-beloved-journeys
+novel: give-us-this-day; a-wolf-in-the-hollow; the-same-stars; the-locked-wells; it-has-been-decided; johann-goes-ahead; what-we-owe; across-europe; the-crossing; the-road-to-johann; wide-open-spaces; the-quiet-son; in-this-place-we-do-not-want-to-die; the-hardware-store; the-golden-wedding; the-beloved-journeys
 facts:
   Spouse: "[Louise Schulz](louise-schulz-isaak-1838.md)"
   Children: 12

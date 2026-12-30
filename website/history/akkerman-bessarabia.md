@@ -2,7 +2,7 @@
 kind: place
 borders: 1873/bilhoroddnistrovskyi
 aliases: Akkermann; Bilhorod-Dnistrovskyi; Cetatea Albă; Аккерман; Білгород-Дністровський; Belgorod-Dnestrovsky
-novel: it-has-been-decided; the-crossing
+novel: it-has-been-decided; across-europe
 facts:
   Today: Bilhorod-Dnistrovskyi, Odesa region, Ukraine
   Role: District town of southern Bessarabia from 1818

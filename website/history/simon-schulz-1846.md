@@ -1,5 +1,6 @@
 ---
 tree: simonschulz1846
+novel: those-who-remain
 facts:
   Spouse: "[Karolina Gross](/family-tree/#person/karolinagross)"
   Children: "12, of whom nine were living in 1900[^town]"

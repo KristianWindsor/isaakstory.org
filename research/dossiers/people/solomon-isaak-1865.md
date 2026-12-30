@@ -641,5 +641,5 @@ Sources checked 25–29 December 2026. The notes give exact images, rows and acc
 
 [^rh]: McPherson County [office list](../../sources/dakota/mcpherson-county-isaak-deeds-1891-1942.md#the-offices-list-of-isaak-entries), 45/531, 1 March 1924, Richard Henry and Lorchin S. Isaak. Compare the parents on [South Dakota file 209462](https://apps.sd.gov/PH14Over100BirthRec/index.aspx), McPherson, filed 15 July 1921, Richard Isaak and Lorchen Lehamber. The surname in the state index differs from Wahl’s marriage reading.
 
-[^novel]: [Chapter 19](../../../website/novel/chapter19-the-childrens-hour.md), the pharmacy conversation naming Eva. Fiction, useful for locating the question only.
+[^novel]: [Chapter 24](../../../website/novel/chapter24-the-childrens-hour.md), the pharmacy conversation naming Eva. Fiction, useful for locating the question only.
 [^air20]: Federal aerial photographs of [19 July 2020](../../sources/dakota/eureka-aerial-photograph-2020.md) and [14 July 2025](../../sources/dakota/eureka-aerial-photograph-2025.md) and lidar of 25 April 2022, compared with the Sanborn maps of 1913, 1921 and 1939. The method, lots and limits are in [the Eureka dossier](../places/eureka-south-dakota.md#the-town-in-2026).

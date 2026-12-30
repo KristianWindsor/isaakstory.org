@@ -1,7 +1,7 @@
 ---
 tree: c159
 aliases: Magdalena Sailer
-novel: the-crossing; the-quiet-son; in-this-place-we-do-not-want-to-die; the-golden-wedding; the-beloved-journeys
+novel: across-europe; the-crossing; the-quiet-son; in-this-place-we-do-not-want-to-die; the-golden-wedding; the-beloved-journeys
 facts:
   Spouse: "[Adam Sailer](adam-sailer-1864.md)"
   Children: Eight
