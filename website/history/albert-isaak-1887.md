@@ -46,7 +46,7 @@ On May 10, 1917, Albert bought a quarter section of farmland in McPherson County
 
 On June 4, 1918, Albert sailed from New York aboard the *Khyber* as a corporal in Company A of the 340th Machine Gun Battalion. Another Eureka man, Peter Hennecke, sailed with him.[^out] Albert’s daughter [Allegra](allegra-mcbirney-1927.md) kept a letter in which Hanna urged her son to read Psalm 91 while he was in Europe.[^memoir]
 
-Albert was gassed in early November as the 89th Division advanced to the Meuse.[^gas] He returned to the United States aboard the *Pueblo* in January 1919, by then a private. The army discharged him on February 14.[^back][^marker]
+That September his company fired a machine-gun barrage at the start of the Saint-Mihiel offensive, then dug in at Xammes under shellfire.[^stmihiel] Albert was gassed in early November as the 89th Division advanced to the Meuse.[^gas] He returned to the United States aboard the *Pueblo* in January 1919, by then a private. The army discharged him on February 14.[^back][^marker]
 
 ![Albert in a side cap, buttoned tunic and leggings, standing on a sidewalk](../img/photos/albert-isaak-in-uniform.jpg)
 
@@ -117,6 +117,7 @@ Albert died on April 16, 1975, at the age of eighty-seven. Four days later Eva a
 [^funeral]: [Life of David Isaak](https://www.ancestry.com/search/collections/62188/records/4999509) (subscription required), read by the Rev. L. Seehase, December 23, 1917. · [Transcription](../../research/sources/dakota/david-isaak-1860-1917-obituary.md)
 [^leave]: “McPherson County,” [*Deutscher Herold*, January 10, 1918, p. 2](https://www.loc.gov/resource/sn98069091/1918-01-10/ed-1/?sp=2). · [Transcription](../../research/sources/dakota/newspapers/deutscher-herold-1918-01-10-eureka-news-de.md) · [English translation](../../research/sources/dakota/newspapers/deutscher-herold-1918-01-10-eureka-news.md)
 [^out]: U.S. Army Transport Service, [*Khyber*, June 4, 1918](https://www.ancestry.com/imageviewer/collections/61174/images/44509_3421606189_0259-00921) (subscription required), Company A, sheet 3, nos. 61 and 75.
+[^stmihiel]: Robert J. Tieman and Oscar Habenicht, *History of 340th Machine Gun Battalion* (1919), [p. 50](https://cdm16795.contentdm.oclc.org/iiif/2/wwiuh:2626/full/1080,/0/default.jpg), [p. 53](https://cdm16795.contentdm.oclc.org/iiif/2/wwiuh:2629/full/1080,/0/default.jpg) and [p. 55](https://cdm16795.contentdm.oclc.org/iiif/2/wwiuh:2631/full/1080,/0/default.jpg).
 [^back]: U.S. Army Transport Service, [*Pueblo*, January 1919](https://www.ancestry.com/imageviewer/collections/61174/images/46920_3421606189_0171-00019) (subscription required), sheet 1, no. 10.
 [^marriage]: [South Dakota marriage return 71412](https://www.ancestry.com/imageviewer/collections/8561/images/SDVR_M_6-3165) (subscription required), Edmunds County, November 11, 1919.
 [^clerk]: [1920 census, Eureka](https://archive.org/details/14thcensusofpopu1718unit/page/n486/mode/1up), sheet 4B, lines 84–85. · [Transcription](../../research/sources/dakota/1920-census-eureka-albert-isaak.md)
