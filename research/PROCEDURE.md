@@ -23,7 +23,7 @@ Keep the same facts consistent across the encyclopedia, tree, maps and tours. Fo
 
 ## 2. Pick up existing work
 
-1. **Find the subject.** Look for work in progress in open PRs and, read-only, in the original checkout. Search dossier titles, aliases, places, dates, headings and linked subjects using historical spellings. If there are no dossiers yet, start with the sources. Avoid duplicating work already in review.
+1. **Find the subject.** Check the open PR list for this assignment and look for related work in the original checkout, read-only. Search dossier titles, aliases, places, dates, headings and linked subjects using historical spellings. If there are no dossiers yet, start with the sources. Avoid duplicating work already in review.
 2. **Read selectively.** Start with the opening, next steps and source inventory. In a long file, scan the headings and open the sections and notes that bear on the question. Check related dossiers for leads and earlier exclusions. Avoid loading the whole collection.
 3. **Reopen the evidence.** Use earlier conclusions as leads. Follow the citations for claims you will rely on or revise. Check the edition, passage and context. If you cannot reopen something, preserve the earlier attribution, flag the gap and say what you actually checked.
 4. **Choose where to work.** Extend the existing subject file across sessions. Give a shared question one full treatment in the most relevant dossier and link to that section from others. Cite the underlying records wherever you repeat a finding. Avoid duplicate accounts or a new file per session.
@@ -36,7 +36,7 @@ git grep -il -e sofiental -e sophiental -e софиенталь -- research/doss
 git grep -n '^#' -- research/dossiers/places/sofiental-bessarabia.md
 ```
 
-State the scope in a few lines. Identify the starting clue, what is known, what the user proposes, the open questions and where you plan to continue. Carry on without waiting for approval unless an ambiguity matters under the [root guide](../AGENTS.md). Work on other leads while waiting.
+State the scope in a few lines. Identify the starting clue, what is known, what the user proposes, the open questions and where you plan to continue. Carry on without waiting for approval unless an ambiguity matters under the [root guide](../AGENTS.md). While waiting for an answer, continue any work within scope that doesn't depend on it.
 
 ## 3. Investigate
 
@@ -71,7 +71,7 @@ Search in English and the languages of the records, including German, Russian, U
 
 Open the source itself. Download PDFs to temporary storage outside the repository, extract text and read scans directly when needed. Check important readings against page images. For blocked material, try a browser, another edition, a mirror or an archived copy. Respect access restrictions. Bundle requests for account access or missing pages with exact titles, links and locators. Continue with other leads.
 
-Follow promising leads while they strengthen the evidence, add meaningful detail or reveal connections, even after the central question has an answer. End a thread when it yields duplicates, weak analogies or diminishing returns. Respect agreed limits and record where you stopped. There is no source quota.
+Follow leads within the assignment while they strengthen the evidence, add meaningful detail or reveal connections. End a thread when it yields duplicates, weak analogies or diminishing returns. There is no source quota. Once review begins, pursue new leads only to verify or correct the findings under review. Record other promising leads for later.
 
 ## 4. Weigh the evidence
 
@@ -148,17 +148,17 @@ Honor explicit requests for a full source or a particular extract where sharing 
 
 ## 7. Check and deliver
 
-Apply the [root review workflow](../AGENTS.md#workflow) to the requested files. For a standalone preservation task, review the source files against [the preparation rules](AGENTS.md#preparing-a-new-source-file) and skip the dossier checks.
+The [root review policy](../AGENTS.md#reviewing-changes) determines who reviews which changes and when. For a standalone preservation task, review the source files against [the preparation rules](AGENTS.md#preparing-a-new-source-file) and skip the dossier checks.
 
 **For a dossier**
 
 - Confirm the dossier can be tracked with `git check-ignore -v --no-index <path>` (no match). Check YAML, unique ID, filename, type, folder, aliases and any related IDs. Remove template instructions and placeholders.
 - Check citations in both directions, source links and heading links. Record access failures. Check the summary, detailed evidence and any chronology for agreement. Verify that a fresh reader can locate the key sources and resume the next search without the conversation.
-- Give a fresh reviewer the assignment, dossier and diff without your reasoning. Ask them to reopen the evidence behind the main claims, identity decisions, exclusions and disputes, and check the cited passages, dates, places, names and figures. Have them look for missed contradictory accounts, dependent sources, invented details, lost findings and private or restricted material. Report issues with exact passages and list what could not be reopened. Resolve findings and report checks honestly.
+- Reopen the evidence behind the main claims, identity decisions, exclusions and disputes under review. Check the cited passages, dates, places, names and figures. Look for missed contradictory accounts, dependent sources, invented details, lost findings and private or restricted material. Report issues with exact passages and list what could not be reopened. For an independent review, give the reviewer the assignment, relevant dossier sections, diff and these checks.
 
 **For encyclopedia articles**
 
-Check the facts against the records, then give each new or revised article a separate [editorial review](../docs/history.md#editorial-review). In a fresh review, ask for the exact passages and captions that need rewriting. Fix them before opening or updating the PR.
+Check the facts against the records, then do the [editorial review](../docs/history.md#editorial-review). Identify the exact passages and captions that need rewriting. Fix them before opening or updating the PR.
 
 **Delivery**
 
