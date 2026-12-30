@@ -2,430 +2,366 @@
 
 # Apparel Art
 
-Eureka, South Dakota, and Cedar Falls, Iowa — 1935 to 1939
+Eureka, South Dakota — Winter 1935
 
 ---
 
-Four days after the train.
+Four days after the accident Edith came into the kitchen to find her father at the table with a map and her mother standing behind him, the oatmeal spoon in her hand.
 
-Alice was upstairs in bed with the stitches still in her forehead. Edith was in the kitchen with a pencil stub and a piece of paper, writing. Albert was at the table with his hands around his coffee cup.
+“Where's this store that's for sale?” Mama asked.
 
-Eva was at the stove.
+He put his finger down.
 
-"Eva."
+“You can't tell me you can see a store on that.”
 
-"Yes."
+“I can see the town it's in.”
 
-"We're leaving."
+A drop of oatmeal fell off the spoon. Daddy took it up on the end of his finger.
 
-She did not turn around. She went on stirring the pot on the stove for another moment — a pot of oatmeal that did not need stirring — and then she set the spoon down and turned around and looked at her husband at the table.
+“Cedar Falls,” he said. “Iowa.”
 
-"Where."
+“Is there anything the matter with it?”
 
-"Cedar Falls. Iowa. I was there on the train back from Fort Riley in 1919. There is a river. There are trees. The streets are paved and the houses have running water and the wheat does not matter because nobody there grows wheat."
+“The man wants to sell.”
 
-"When."
+“I gathered that much, Albert.”
 
-"As soon as I can sell the store to Ed."
+Edith got up on the chair beside him. The town was a little black dot on a crooked blue line. The line went a long way down the map before it ran into another one.
 
-Eva looked at him for a long moment. Then she sat down across from him at the table and put her hands around her own cup of coffee.
+“Is that a river?”
 
-"All right, Albert."
+“The Cedar,” Daddy said.
 
-"That is all?"
+“Does it dry up?”
 
-"That is all. I have been waiting for you to say it since September."
+“I don't believe it does.”
 
----
+From the bedroom Alice called for somebody to come and help her wash her hair. Mama went in with the spoon still in her hand.
 
-Albert sold the store to Ed in the small back office on a Thursday morning at the end of January.
+“Are we going there?” Edith asked.
 
-He did not ask very much for it. The store in the winter of 1935 was not worth very much — half the storefronts on Main Street were dark and the wheat was still not coming up and the customers who came in were the customers who had been coming in for fifteen years and did not have any more money than they had had last month — but the store was still the store, and Ed was still the brother, and Albert sold it to him for a hundred dollars and a handshake and the promise that Ed would look after Hanna.
+Her father folded the map along a crease that ran straight through the town.
 
-Ed shook his hand.
-
-"You are sure."
-
-"I am sure."
-
-"It is a long way, Albert."
-
-"It is not so long. I went to France."
-
-Ed laughed once — the short surprised laugh of a brother who had not expected a joke at a moment like this — and then he did not laugh, and the two of them stood in the small back office with the ledgers on the shelf behind them, the same ledgers Albert had been keeping since the autumn of 1919 when he had come home from France and started running the books for his father's store. Ed put his hand on the ledgers.
-
-"I will keep them the way you kept them."
-
-"I know."
-
-Albert walked out of the back office and across the floor of the store he had run for sixteen years and out the front door onto the main street of Eureka, and he did not look back, because Albert was not a man who looked back.
+“I'm going to take a look.”
 
 ---
 
-Hanna was at the long wooden table in her kitchen the evening Albert came to say goodbye.
+By spring she was tired of people asking when they were leaving.
 
-She had made him a supper of *Knoephla* and dark bread and the bitter coffee she had been making since her own mother had taught her in a kitchen in Sophiental in 1864. The lamp on the table was the same lamp she had been lighting every evening for forty years. Her hands on the table were the hands he had known his entire life — the small strong hands that had pinned up her hair in the mornings and kneaded the bread in the afternoons and washed his face when he had come home with a scraped knee in 1895.
+Daddy had been to Iowa and come back. Mama had gone with him the second time. Aunt Hulda had come over to stay with the girls and had put the cups and saucers on the wrong shelf, and Mama had left them there because she was going to pack them any day now.
 
-She was seventy-three.
+They stayed on through the end of school. By then Mama and Daddy had bought the store in Cedar Falls.
 
-"*Mutter.*"
+Downstairs Uncle Ed and Aunt Hulda had the housewares. Mama and Daddy had the dry goods and the dresses. Now Ed and Hulda were going to have the whole store. Edith went down one afternoon to see what would become of the candy.
 
-"Eat your soup, Albert."
+“It stays,” Uncle Ed said.
 
-He ate his soup. She watched him eat. When he had finished she took the bowl and refilled it at the stove and brought it back to the table and sat down again and put her hands around her own cup.
+“All of it?”
 
-"You are going tomorrow."
+He took the lid off the jar. “How much did you have in mind?”
 
-"Tomorrow morning."
+He let her fill a little striped sack and gave her another for Alice. When she came around the corner of the counter Daddy was on the floor with his head and shoulders out of sight under the cash drawer.
 
-"You will write."
+“What are you doing?”
 
-"I will write."
+“Putting in a screw.”
 
-"Every week."
+“I thought this was Uncle Ed's store now.”
 
-"Every week, *Mutter.*"
+“So did I,” he said from under the counter.
 
-She nodded. She was not going to cry. She had not cried when David died and she had not cried when Albert had come home from France with damaged lungs and she was not going to cry now. She reached across the table and put her hand on top of his hand on the wood.
-
-"Your father would have been proud of you, Albert."
-
-"I know, *Mutter.*"
-
-"You are doing the thing he would have done. You are moving your family to where there is more than this. That is what we do. That is what the Isaaks have always done."
-
-"Yes, *Mutter.*"
-
-She did not say anything else. They finished the coffee in silence and then Albert kissed her on the top of her head the way he had kissed his father on the top of the head on the morning he had left for Camp Funston in 1917, and he walked down the wooden stairs at the side of the building and out into the cold January street, and he did not look back at that either.
-
-He had understood, sitting at the table with her hand on his, that he was not going to see his mother again. He had understood it the way he had understood most things in his life — slowly, quietly, without anyone having to tell him. The train to Cedar Falls was going to leave in the morning, and Hanna was going to stand at the top of the wooden stairs to wave him off, and he was going to wave back, and they were both going to be pretending, and both of them were going to know the other was pretending, and that was how they were going to say the real goodbye.
+Her uncle laughed. He got down on his knees beside Daddy to hold the light.
 
 ---
 
-The last drive out to Grandma Roesch's was on a Sunday afternoon in the first week of February.
+The Sunday before they left, Grandma Roesch had fried chicken as usual. Edith had expected something to be different and nothing was, right down to having to eat at the piano bench. After dinner she went out by herself to look for her house.
 
-The road was packed snow and the wind was from the north. Albert drove slowly with Eva beside him and the girls in the back seat, and Alice had her hand on her forehead against the gash that was still healing under the bandage. The wheat fields on either side of the road were brown and flat and empty. The sky was the flat grey sky of a Dakota February.
+Someone had run a wheel through the sitting room. The stones of the kitchen wall were still in a line. She gathered up the loose ones and got the house back in order. Then she took a flat gray stone from beside the door and put it in her pocket.
 
-Grandma Roesch was in the yard.
+On the way out of the yard she saw Grandma take Mama by the arms.
 
-She was in a black coat she had owned since 1928 and a headscarf the color of old cream and a pair of leather boots that had belonged to her husband. She had the collie dog at her heel. The dog was old now and mostly deaf and walked with a small limp, and Grandma had been feeding him from her own plate for two years because the dog was the last thing of Opa Roesch's that was still alive.
+“Schreib mir.”
 
-She did not cry when Eva got out of the car and came across the yard and put her arms around her.
+“Jede Woche, Mama.”
 
-She held her daughter for a long moment with her chin on Eva's shoulder and her hands on Eva's back, and then she let her go and stepped back and put one hand on Eva's cheek and said: "*Schreib mir.*" Write to me.
+Every week. Grandma Isaak had said the very same thing to Daddy the evening before, over a bowl of *Knoephla* soup at her house. Edith had asked if the two grandmas couldn't come to see each other on Sundays and read the letters out loud.
 
-"*Jede Woche, Mama.*" Every week, Mama.
+“They'd catch us,” Daddy said.
 
-"Good. Come inside. I have made chicken."
+“At what?”
 
-The girls came in from the car with their coats still on. The kitchen smelled of the chicken and of the bread Grandma had been baking that morning and of the same wood-smoke smell it had smelled of every Sunday of Edith's life. Grandma gave them each a glass of warm milk. Edith drank hers standing up by the stove and looking out the window at the brown winter yard where she had built her stone houses with the fourth room at the back that nobody else knew about.
+“Telling different stories.”
 
-She did not ask if they would come back.
+On the morning they left, Grandma Isaak and Aunt Josie came to the station. Uncle Ed came running up the platform after them with Daddy's violin.
 
-She was seven and she knew they would not.
+“I put it with the other things,” Daddy said.
 
-Grandma Roesch stood in the yard to watch the Model T pull away. The collie dog stood beside her. She did not wave. She stood very still with her hands in the pockets of her black coat and her headscarf catching the wind, and Edith turned around in the back seat and watched her grandmother get smaller and smaller through the back window, and the brown winter fields went past on either side of the road, and the farm disappeared around a bend, and Edith turned back around and sat facing forward with her hands folded in her lap.
+“You put it down to put a screw in something,” Uncle Ed said.
 
-She did not cry either.
+Edith looked up at him. He winked.
 
----
+She watched from the window until the train took them past the last of the houses. Out on the prairie the grass was brown down to the roots. At one farm the drift along the fence was nearly up to the top wire. It was the same color as the field.
 
-The train to Cedar Falls left Eureka on a Tuesday morning at nine.
-
-Hanna was at the top of the wooden stairs to wave. The Schmidt brothers came out of the bakery to wave. Hank stood on the sidewalk in front of the Rexall with his hat in his hands and did not wave — Hank did not do waves, Hank did salutes — and he gave Albert the small two-fingered cornet-player's salute he had been giving him since 1917 and Albert returned it, and the train pulled out of the station.
-
-The prairie went past.
-
-Eva sat beside Albert with Edith on her lap. Alice sat across from them with her book open and her bandaged forehead against the cold glass of the window. The train went east through the flat brown country and the flat brown country kept going and kept going the way the prairie always kept going, and sometime in the late afternoon it began to change — the flatness giving way to the low rolling hills of eastern South Dakota, then to the small wooded draws of the Missouri valley, then to the brown frozen river itself, and the train crossed the river on a long iron bridge with the water grey and slow underneath it, and Edith pressed her face to the window and watched.
-
-She had never seen a river that wide.
-
-"Look, Mama."
-
-Eva looked.
-
-"That is the Missouri, *Liebchen.*"
-
-"It is very big."
-
-"It is very big."
-
-They slept in berths on the train that night. In the morning the land outside the window was Iowa — green in places where the snow was thin, with farms closer together than the farms in South Dakota and small red barns and the silhouettes of trees along the creeks and the first towns Edith had ever seen that had two streets. The train pulled into Cedar Falls at noon on a Wednesday in February of 1935, and Albert carried the trunks off the train and the girls followed him onto the platform, and Edith looked up and saw the sky over Cedar Falls and thought — very clearly, in a small seven-year-old thought she would remember for the rest of her life — *this is a new place.*
+She got the stone out of her pocket and put it on the sill. It traveled quite briskly along the ledge until Alice stopped it with her book.
 
 ---
 
-The house was at 621 West Seventh Street.
+In Cedar Falls the front door opened right into the house.
 
-It was a small white frame house with green shutters and a maple tree in the front yard and a porch across the front with three wooden steps up to it, and it had a yard — a real yard, fenced in white pickets, with a patch of grass under the maple tree — and it had a front door that opened onto the porch and not onto a staircase, and when Albert unlocked the front door on the afternoon they arrived and pushed it open, the air that came out of the house was the smell of a house that had been closed up for two weeks and was waiting.
+There was a porch with three steps up to it and a yard with a maple tree. There was a staircase inside, but when you came down it in the morning you'd still be in the house. The store was a mile away.
 
-Edith walked inside.
+Edith went upstairs. The smaller bedroom had a blue quilt on the bed, a rag rug on the pine floor and a wooden desk under the window. Alice had already put her book down in the other room.
 
-The hallway. The sitting room. The kitchen at the back. Electric lights on the walls that came on when you turned the small brass knob by the door. A wooden staircase going up to two small bedrooms under the eaves. Edith went up the stairs by herself because Edith always went up stairs by herself, and she opened the door to the smaller of the two bedrooms at the top, and she stood in the doorway.
+“Do I get this whole one?”
 
-It had a window with a curtain. It had a small wooden bed with a blue quilt on it. It had a chair. It had a rag rug on the pine floor and a small wooden desk under the window where the light came in.
+“Unless you'd rather sleep with me.”
 
-She had never had her own room before. She had always shared with Alice.
+She shut the door to see what that would be like. Then she opened it again.
 
-She did not know what to do. She stood in the doorway for a long moment and then she went back down the stairs, and Eva was in the kitchen at the back of the house and Eva was standing at the sink, and Eva had turned on the tap, and the water was coming out of the tap into the basin, and Eva was watching the water come out, and the water did not stop.
+By the time she came down Mama had found the kitchen. She was standing at the sink with the tap running.
 
-Eva had been standing there for two minutes.
+Edith stood beside her. The water ran clear and cold, striking the bottom of the sink so hard it spattered the front of Mama's dress.
 
-"Mama."
+“You left it on,” Edith said.
 
-"Yes, *Liebchen.*"
+“I know.”
 
-"The water."
+She held her hand under the stream. The water went over her fingers and away down the drain. Back in Eureka there was a basin under the tap to catch every drop they could use again.
 
-"I know."
+Mama turned it off. She turned it on again.
 
-"It does not stop."
+Then she bent down and cupped both hands under the tap and washed her face. Her cheeks and her forehead and her closed eyelids. She did it twice. When she straightened up she had little beads of water all along her eyebrows.
 
-"I know."
+“Where did you put the towels?” she asked.
 
-Eva held her hand under the tap. The water ran over her fingers and down into the basin and down the drain and out of the house and away somewhere Eva did not have to think about, and the hand that had been washing breakfast dishes in rust-colored cistern water for four years held itself under the clean cold running water of a house in Cedar Falls, Iowa, and Eva's face did the small breaking thing her face had been holding in for four years.
+“In the trunk.”
 
-She turned the tap off. She turned it on again. She turned it off.
+“Which trunk?”
 
-Then she bent down and cupped both hands under the tap and filled them with water and brought them up and washed her face — her whole face, cheeks and forehead and eyelids — with both hands in the way a person washes her face when she has been waiting a long time to have water enough to wash with. She did it twice. Then she turned off the tap and dried her face on the dish towel and looked at Edith standing in the doorway of the kitchen and said, very quietly:
+Neither one of them knew. Mama dried her face on the hem of her dress.
 
-"We are going to take a bath tonight, *Liebchen.* A real bath. In a tub. With hot water all the way to the top."
+That night Edith had a bath in a white tub on four iron feet. Mama rinsed her hair with a tin cup and let her lie back until the water came up over her ears. She could see her mother's lips moving. She lifted her head.
 
-Edith nodded.
+“What?”
 
-She had never been in a bath with hot water all the way to the top either.
+“I said your sister's waiting.”
 
----
+She got out. Halfway down the hall she remembered something and ran back.
 
-The bath that night.
-
-The tub was in the small bathroom at the top of the stairs — a white enameled iron tub on four small iron feet, the kind of tub that had not been in any house the Isaaks had ever lived in. The water came out of the cold tap and did not stop, and Eva filled the kettle in the kitchen and boiled it on the stove and carried it up the stairs and poured the boiling water into the tub to warm the cold water, and she did this three times until the bath was warm the whole way through and the steam rose off the surface and fogged the mirror over the sink, and Eva sat down on the closed lid of the toilet and watched the tub.
-
-Edith went first because Edith was the youngest.
-
-She stepped into the warm water up to her knees and looked down at her own bare feet under the water and laughed in the small uncertain way a child laughs when she does not quite know what is happening to her, and she sat down and the water came up to her shoulders, and she slid down a little farther and the water came up to her chin, and she looked across the bathroom at her mother on the closed lid of the toilet and said: *Mama, it is warm everywhere.*
-
-"Yes."
-
-"All the way to my toes."
-
-"Yes, *Liebchen.*"
-
-"I like it."
-
-"I know you do."
-
-Eva washed Edith's hair in the bath. She used the new bar of soap she had bought at the grocery store on the way from the train station. The soap smelled of lavender. Edith had never smelled lavender soap. She closed her eyes while her mother poured warm water over her head from a clean tin cup and rinsed the soap out of her hair, and she thought about the brown cistern water in Eureka and about how the girls at school in Eureka had sometimes had hair that smelled like the cistern because there had been no water to wash it with, and she understood that she was never going to have hair that smelled like the cistern again.
-
-Alice went next. Eva boiled another kettle and carried it up and added it to the water. Alice sat down in the warm water and closed her eyes and did not say anything for a long time. Eva washed her hair too.
-
-When Alice was out of the bath and in her nightgown, Eva drained the tub and filled it again with fresh water and got in herself, and the girls went to their own beds in their own rooms, and Eva lay in the hot clean water up to her collarbone with her eyes closed for a long time. Albert knocked on the bathroom door at some point and said *are you all right, Eva*, and Eva said *yes, Albert, I am all right*, and Albert went back down the stairs to the sitting room and did not ask again.
-
-She stayed in the bath until the water went cold.
+“Alice, you can let it all out. You can have your own.”
 
 ---
 
-Albert spent the first month walking Main Street.
+The name came in the mail.
 
-He walked up one side and down the other every morning. He looked at the storefronts. He looked at what was in the windows. He counted the women going in and out of the department stores — Hansen's and the Cedar Falls Dry Goods and a small dress shop called Miller's — and he watched what they bought and how they paid and what they were wearing when they came out, and he started a small notebook in his coat pocket where he wrote down what he saw.
+There had been a contest. Mama had asked the women of Cedar Falls what they ought to call a store that sold nothing but things for women to wear, and the answers came in on postcards and sheets of good writing paper and once on the lid of a shoe box. After supper Alice opened the envelopes and Mama read the names aloud. Edith put the ones Daddy liked in a pile by his plate.
 
-The empty storefront was at 217 Main Street.
+The first night the pile was three deep. The second night he took two away.
 
-It had been a hardware store until 1933 and had been empty for two years. The landlord was a man named Henderson who had inherited the building from his father and did not know what to do with it. The rent was thirty dollars a month. Albert looked through the plate-glass front into the dusty empty space one afternoon in the third week of February and stood there for a long moment with his hands in his coat pockets, and then he went around the corner and up the outside stairs to Henderson's office and said he wanted to lease it.
+On the third evening Mama unfolded a piece of paper.
 
-Henderson looked at him over the top of his spectacles.
+“Apparel Art.”
 
-"A dress store, Mr. Isaak."
+Daddy looked up.
 
-"A dress store."
+“Read it again.”
 
-"In this economy."
+“Apparel Art.”
 
-"In this economy, Mr. Henderson, a woman will spend the last dollar in her pocket on a dress that makes her look better than she feels. The men have already stopped spending. The women are going to start spending soon. I have been watching the women on this street for three weeks and the women on this street are going to buy what I am going to sell, and I would like to sign a two-year lease on the space at two hundred and seventeen starting the first of March."
+“Let me see it.”
 
-Henderson signed the lease.
+He put the paper down on the tablecloth and for a little while nobody said anything. Then he got up to look for a pencil. By the time the dishes were done he'd printed the words six different ways, all in capitals, and was drawing a line under the one he liked.
 
-Albert walked back down the outside stairs to the main street with the lease folded in his coat pocket and the notebook in his other coat pocket and the small quiet feeling in his chest of a man who has just started a thing that is going to be the thing.
+“What's apparel?” Edith asked.
 
----
+“What you've got on,” Alice said.
 
-He hired an architect from Waterloo named Halsey.
-
-Halsey was thirty-four, trained at the Armour Institute in Chicago, and had designed three storefronts in Waterloo and none in Cedar Falls, and when Albert came to him with the empty space at 217 Main Street and said he wanted something that looked like Fifth Avenue, Halsey laughed and said that was not what Cedar Falls wanted. Albert looked at him across the small draughting table in Halsey's second-floor office and said: *Cedar Falls does not know what it wants yet. I am going to tell it.*
-
-Halsey stopped laughing.
-
-They worked on the plans for six weeks. Albert came up to Waterloo every Tuesday and Thursday on the morning bus and sat beside Halsey at the draughting table and pointed at things and said *no, like this*, and Halsey drew what Albert wanted, and sometimes Halsey pushed back and sometimes Albert pushed back, and the plans came together in the way plans come together when a man who has a picture in his head is working with a man who can draw the picture on paper.
-
-Chrome and glass fixtures. Rose-tinted mirrors along the long wall. Four lighted shadow boxes along the front window for displaying the best dresses one at a time like small lit paintings. A polished wood floor — imported walnut, which Halsey had never put into a storefront before and had to order from a supplier in Minneapolis. Three rich blue velvet curtains in the dressing rooms. A small brass bell above the front door that would ring a single clean note when a customer walked in. The whole thing lit by electric lamps with shades the color of old cream, because Albert had seen a lamp like that in the window of a restaurant in New York in 1919 and had never forgotten it.
-
-Halsey looked at the finished plans at the end of April and said: *Mr. Isaak, this is not Cedar Falls.*
-
-"It will be," Albert said.
+She looked down at the dress she'd had on since breakfast. There was a spot of gravy on the front.
 
 ---
 
-The naming contest was Eva's idea.
+The architect came with a roll of paper so long they had to clear the whole counter to spread it out. The corners kept rolling back. Daddy put a flatiron on one and a box of samples on another and Edith, who had been told to keep out of the way, was allowed to hold down the other two.
 
-She put a small advertisement in the *Cedar Falls Record* in the first week of May. *A new ladies' dress store opening this summer at 217 Main Street invites the ladies of Cedar Falls to submit names. The winning name will be chosen by Mr. A. F. Isaak, proprietor, and the winner will receive a twenty-dollar credit at the store upon opening.* The submissions came in by mail and by hand for two weeks. Albert sorted them on the kitchen table at the house on West Seventh Street in the evenings after supper, and Eva sat across the table reading each submission aloud.
+She found the door first. Two great windows slanted back toward it from the street. Inside, the long counter curved around at the end. There were little rooms in a row along the wall.
 
-Most of them were bad.
+“Where are the doors?” she asked.
 
-*Isaak's Ladies' Apparel.* *Cedar Falls Fashion Shop.* *The Style Center.* *The Dress Box.* *Main Street Millinery* — which was not even a dress store. Albert shook his head at each one. Eva kept reading.
+“Curtains,” the architect said.
 
-On the third evening of the sorting, Eva picked up a small folded note from the middle of the pile and read it aloud.
+“What color?”
 
-"*Apparel Art.*"
+He looked at Daddy.
 
-Albert looked up from the ledger he had been writing in.
+“Blue,” Daddy said.
 
-"Read it again."
+The architect took a pencil out of his pocket and marked a place on the paper. “Now, if you bring the counter out this far, will you have room to get around it with an armful of goods?”
 
-"*Apparel Art.*"
+Mama took the flatiron off the corner. The paper rolled up under Edith's chin.
 
-"Who sent it."
+“Show me where the end will be.”
 
-"A Mrs. Caroline Bjornson. She did not put an address."
+The man measured out on the floor with a folding rule. Mama loaded her arms with dresses and walked past the end of it.
 
-Albert set down his pen.
+“Put a chair there,” she said.
 
-"That is the name."
+Daddy brought up a chair.
 
-"You are sure."
+“Sit down, Albert.”
 
-"I am sure, Eva. That is the name. *Apparel Art.* I want the letters in chrome above the door and I want them tall, and I want the second word to be slightly larger than the first, and I want the *A* in *Art* to be the biggest letter of all."
+He sat. Mama went past again. A buckle on a belt caught him by the ear.
 
-Eva looked at him across the table.
+They moved the counter back six inches.
 
-"All right, Albert."
+By the time the work was done the whole store smelled of fresh wood and furniture polish. There was chrome around the glass cases and a row of mirrors with a little rose in the glass. They gave Edith pink cheeks even when she held her breath. In the lighted boxes at the front of the store a single hat on a stand could cast three shadows.
 
-"Write it down on the lease tomorrow."
+The first morning, while Daddy was still up a ladder outside, a woman in a brown coat put her head in the door.
 
-She wrote it down on the lease the next morning.
+“Are you open?”
 
----
+Mama stepped out from behind a rack of navy crepe. She had a pincushion strapped to her wrist and a tape around her neck.
 
-Apparel Art opened on the eighth of September, 1935.
+“Come in.”
 
-Albert hung the chrome letters above the door on the morning of the seventh. He stood on a wooden ladder on the sidewalk of Main Street with a wrench in his hand and installed each letter one at a time, and the chrome caught the afternoon sun, and people walking past stopped to look. By the time he had finished installing the letters, a small crowd of women had collected on the sidewalk in front of the store, looking up at the chrome and at the plate-glass windows behind which were the four lighted shadow boxes with the four best dresses displayed one at a time the way Albert had wanted, and one of the women in the crowd said to another woman: *Lord, Margaret, look at that.*
+“I just wanted to look.”
 
-Albert heard her from the top of the ladder.
+“So did I,” Mama said. “I haven't seen it with all the lights on.”
 
-He did not turn around. He tightened the last bolt on the last letter and climbed down the ladder and folded it under his arm and carried it around the corner to the alley where he had left his toolbox, and he did not look back at the crowd, and he did not look back at the chrome, because Albert had been a man who did not look back for eighteen years now and was not going to stop today.
-
-Eva was inside the store.
-
-She had been arranging the dresses on the new chrome racks all morning — the ready-made dresses Albert had ordered from wholesalers in Chicago and Minneapolis, the good dresses for Sunday church and the everyday dresses for weekday errands and the special dresses for evenings and weddings — and when Albert came in the front door the brass bell rang its single clean note above his head and Eva looked up from a rack of navy-blue crepe dresses and smiled.
-
-"It sounds nice."
-
-"I told you it would."
-
-He came across the polished walnut floor to where she was standing and looked at the dresses she had been arranging and nodded once at her arrangement — Eva was the one who knew how dresses should look on a rack, and Albert did not argue with her about it — and then he turned around and looked at the store.
-
-The long wall with the rose-tinted mirrors. The electric lamps with the shades the color of old cream. The three blue velvet curtains of the dressing rooms. The polished walnut floor. The chrome and the glass and the four lighted shadow boxes along the front window. The small brass bell above the door.
-
-He looked at it all for a long moment.
-
-He did not say anything. Eva was watching him from beside the rack of navy crepe, and she did not say anything either, because Eva knew what her husband looked like when he was trying not to cry in public and she knew that the best thing she could do was let him not cry in private.
-
-After a while Albert said, very quietly: "Eva."
-
-"Yes."
-
-"We built this."
-
-"Yes, Albert. We built this."
-
-The brass bell above the door rang. A woman came in — the first customer of the first day of Apparel Art, a woman in a brown coat with her hair pinned up under a dark hat — and she stopped just inside the door and looked up at the chrome letters and the rose-tinted mirrors and the blue velvet curtains and the lighted shadow boxes, and her face did the small astonished thing a woman's face does when she has just walked into the kind of store she had only seen before in magazines, and she said, in the small uncertain voice of a woman who was not sure if she belonged in the room:
-
-"Good morning. Is this — the new store?"
-
-Eva stepped out from behind the rack of navy crepe.
-
-"Yes, ma'am. Welcome to Apparel Art. Can I show you something?"
-
-The woman came in. Eva showed her a dress. The woman bought it.
-
-That was the first sale.
+She let Edith turn them on. The two women went around the store together. By the time Daddy came in carrying the ladder under his arm, the brown coat was hanging on a hook and a pair of stocking feet showed under the blue curtain.
 
 ---
 
-Edith at eight had her own small desk in the back office of the store behind Albert's ledger desk, where she did her homework after school every afternoon and wrote her stories in the evenings on the backs of invoices Albert brought her from the wholesalers. She had been in school in Cedar Falls for seven months by the time the store opened. Her teacher was a Miss Hoffstetter who had said, on the second day of school in February, that Edith wrote better than any seven-year-old she had ever taught, and Miss Hoffstetter had been teaching for fourteen years.
+In the back office there was a desk for Edith, made of a board laid across two packing cases. After school she did her arithmetic there. Then she turned the paper over.
 
-Edith walked to the store after school every afternoon and let herself in through the back door and sat at the small desk in the back office and did her spelling and her arithmetic, and when her homework was finished she took out whichever story she was writing that week and worked on it until Eva came to get her for supper. The stories were longer now than the stories she had been writing in Eureka. Her handwriting was better. Her pencils were still short stubs because Eva still did not throw out pencils until they were too small to hold, even in Cedar Falls where pencils were easier to come by, because some habits a woman did not give up even after the rain had come back.
+That fall she wrote a story about a girl who lived in a white house on Franklin Street. The girl had a maple tree in her yard and a bedroom of her own and a father who could fix anything. One day she came home from school and found a strange woman in the kitchen making oatmeal.
 
-She wrote a story that autumn about a girl who lived in a small white house on Franklin Street.
+She wrote three pages before she knew who the woman was.
 
-The girl in the story had a yard with a maple tree in it and a room of her own with a window and a small wooden desk, and the girl in the story took baths in a tub with hot water all the way to her shoulders, and the girl in the story wrote stories in the afternoons in the back office of her father's store. Edith wrote fourteen pages of it on the backs of invoices from a hosiery company in Milwaukee. When she finished she folded the pages in half and put them in the top drawer of the small desk in the back office, and she did not show them to anyone, because she had not shown her stories to anyone since Eva had read *The Story of Tante Frieda* on the dusty floor of the attic above the store in Eureka in April of 1934.
+At supper she asked Mama if a person who had been away a long time might forget how to speak English.
 
-But sometimes, in the evenings when Albert was closing up the store and Eva was sweeping the walnut floor, Edith looked up from her desk and watched her parents move around in the lamplight of the store her father had built, and she thought about the girl in the story she was writing.
+“I suppose so. If she never had anybody to speak it to.”
 
-The girl in the story was her.
+“Would she have to learn it all over again?”
 
-She had always known that. She had not known until Cedar Falls that she was allowed to write about herself.
+“Who are we talking about?”
 
----
+“Somebody in a story.”
 
-Edith was confirmed at St. John Lutheran Church on the sixth of April, 1941.
+“Then I guess it's up to you.”
 
-She was thirteen. She stood before the congregation in a white dress Eva had sewn for her in the evenings at the kitchen table on West Seventh Street, with the small embroidered handkerchief that had belonged to Tante Frieda folded into the pocket. She recited the catechism in English. The questions were the same questions her great-great-grandfather Gottlieb had answered in German in a country church in Kulm in 1848, and the answers were the same answers, and the God on the other end of the questions was the same God. Albert sat in the pew beside Eva and watched his younger daughter stand in the white dress at the altar rail and thought about the small Bible his father had given him at the kitchen table in Eureka in 1917, which was still in the top drawer of his dresser at home.
-
-Two years later she was the church organist.
-
-The organ at St. John was a full pipe organ — three keyboards, foot pedals, a rank of pipes that rose toward the ceiling like the interior of a cathedral compressed into a small Lutheran church in Iowa. Edith was fifteen. She practiced alone in the empty sanctuary in the afternoons after school, the great instrument responding under her hands and her feet with a sound so large it vibrated in her sternum, and she thought, *this is what it feels like to hold thunder in your hands.* She played for the service on Sunday mornings. She played *Ein feste Burg ist unser Gott* — the hymn Albert had played on the violin in the barracks at Camp Funston, the hymn his father had liked best — and Albert sat in the pew and listened to his daughter play the hymn his father had loved, and the pipes of the organ filled the church the way the field guns had filled the Argonne, and Albert did not cry in church because Albert did not cry, but he closed his eyes.
+Edith went back to the office. She sharpened the stub of her pencil over the wastebasket. In the story the girl opened the kitchen drawer and took out a spool of thread.
 
 ---
 
-The boys started leaving in the spring of 1942.
+One evening in 1939 her father put a dress over the back of her chair and told her to hang it up.
 
-Pearl Harbor had been in December. The seniors went first, volunteering before they were drafted. Then the juniors. The hallways of Cedar Falls High thinned the way the hallways of a school thin when the boys are going to a war — one desk empty at a time, then two, then a whole row. Edith watched the empty desks and said nothing, because there was nothing to say. The boys were gone. The girls who remained took the boys' seats in the front row of the classrooms and did the work the boys had been doing, and the war economy reached Cedar Falls the way it had reached every small city in the Midwest, with rationing cards and scrap drives and the strange new prosperity of a country that had turned its factories to munitions.
+She put her book down, took a hanger off the rack and undid the buttons at the back of the neck. There were eleven of them, covered in the same slippery stuff the dress was made of, with loops so tight she had to use her fingernails. She got the hanger in and fastened the buttons again.
 
-Apparel Art was thriving. Women who had not been able to afford a dress in 1934 had husbands working in the defense plants in Waterloo now, and the dresses Albert was ordering from Chicago and Minneapolis sold out as fast as he could put them on the chrome racks. Eva hired a second girl to help with the counter. Alice, now twenty-one and still thin from the scarlet fever of her childhood, worked at the store three afternoons a week between the classes she was taking at the teachers' college. Albert at fifty-five stood behind the register most mornings with his hands folded on the glass countertop and watched the women of Cedar Falls come in through the brass-belled door and walk across his polished walnut floor, and he thought sometimes about the dugout at Saint-Mihiel and about the older German farmer in the column of prisoners saying *thank God you are Americans*, and he thought that the polished walnut floor was a thing built by a man who had decided, in a canvas tent in the Argonne in November of 1918, that if he came home he was going to spend the rest of his life making beautiful rooms for other people to walk into.
+Daddy looked at his watch.
 
-Edith worked at the store too. She dressed the mannequins in the front window. She designed the shadow boxes. She wrote her stories in the back office on the backs of invoices the way she had always written them, and sometime in the spring of 1944, in the middle of her junior year of high school, she told Albert she wanted to go to college to study writing.
+“Now do it with this one.”
 
-Albert looked at his daughter across the desk in the back office.
+He handed her a contraption that came apart in the middle. He had to show her how to get one end in through the neck and out along the sleeve, then bring the other shoulder up and fasten the little hook and eye.
 
-"Writing."
+“See?”
 
-"Yes, *Papa.*"
+“Yes.”
 
-"There is a school."
+“Try it.”
 
-"The teachers' college. Right here in Cedar Falls. They have a writing program."
+“On another dress,” she said. “I'm not doing those buttons again.”
 
-"You have been planning this."
-
-"I have been planning this since Tante Frieda taught me to hold a pencil."
-
-Albert nodded. He did not say anything for a long moment. Then he reached across the desk and put his hand on top of her hand the way his mother had put her hand on top of his in her kitchen in Eureka in 1935, and he said, in the small quiet voice he used for the things that mattered most: "*Dann gehst du.*" Then you will go.
+He was so delighted with this answer that he went out to the front of the store to tell Mama.
 
 ---
 
-The war in Europe ended on the eighth of May, 1945.
+At fifteen she was the church organist.
 
-The church bells of Cedar Falls rang at noon. They rang for half an hour — every bell in every church tower in the city at once, because the news had come over the radio in the morning and the bells had been waiting for the news for three years. Albert was in the doorway of Apparel Art at 217 Main Street when the bells started. He stood there with his hands in the pockets of his coat and listened to the bells rolling over Main Street in great waves of brass sound, and the people in the street stopped walking and stood still and listened, and some of them cried and some of them did not.
+She practiced after school in the empty church, sometimes in her coat. The first time she'd tried the pedals she'd had to look down to see where her feet were. By Christmas of 1942 she could find the low notes in the dark. What she still had trouble with was letting the congregation breathe.
 
-Albert did not cry. Albert at fifty-seven, with the scarred lungs and the small Bible in the top drawer of his dresser and the memory of a canvas tent behind the lines in the Argonne, stood in the doorway of the store he had built and listened to the bells of Cedar Falls ringing for the end of the war, and he thought about the silence in the canvas tent on the eleventh of November, 1918, and about how the silence then had been the loudest silence he had ever heard, and about how the bells now were the loudest sound, and that the silence and the bells were the same thing twenty-seven years apart.
+“You're coming in too soon,” her father said one Sunday at dinner.
 
-That same month, Edith graduated from Cedar Falls High School.
+“I'm counting.”
 
-She walked across the stage in the school auditorium on a warm evening at the end of May in a white dress with her blonde hair pinned up and the small embroidered handkerchief with the blue forget-me-nots folded into the pocket, and she took her diploma from the principal and turned to face the audience, and in the third row Albert and Eva were sitting beside Alice, and Albert had his hands folded in his lap and Eva had her hands folded in her lap, and both of them were watching their younger daughter on the stage with the small private pride of parents who had brought her out of a drought and a train wreck and a scarlet-fever winter and an apartment above a dying store in a dying town, and who were now watching her take a diploma that was going to send her to the college down the street to study writing.
+“I know. Take a breath yourself.”
 
-Edith looked out at the audience.
+She tried it the next week. Just before the last line of *Ein feste Burg* she lifted her hands and drew a breath. Behind her she heard the whole congregation do it with her.
 
-She found her parents in the third row. Her father's face in the auditorium lights was the face of a man who had come home from a war and built a store and raised a daughter who was about to become the thing he had never had the chance to be. Her mother's face was the face of the woman who had stood in the kitchen of a small white house at 621 West Seventh Street in February of 1935 and watched the water come out of the tap and had washed her face in it and had known the drought was over.
+She had to look down at the keys to find her place again.
 
-Edith smiled at them from the stage.
+On weekdays she worked at 217 Main Street. By now she could fit a dress, change a window and get a mannequin's arm back into its socket without calling for help. She wrote music on the backs of old order blanks, ruling the lines herself. She kept the stories in the top drawer.
 
-Albert smiled back.
+One Friday near closing time she was in the window on her knees, trying to get a skirt to hang right. On the other side of the glass a girl about her own age stood watching. Edith waved. The girl smiled and took a step back.
 
-Outside the auditorium, the bells of Cedar Falls had been quiet for two weeks. The war in the Pacific was not yet over. Alice would marry a Waterloo boy home from the war in the autumn. Edith would start at the Iowa State Teachers College in September to study writing — the love of her life, the thing she had been doing since a German nanny had taught her to hold a pencil at the kitchen table above a five-and-dime store on the main street of a dying prairie town in the winter of 1932.
+It was the dress she wanted to see.
 
-She was seventeen.
+Edith crawled out of the window and came around to the front door.
 
-She was going to be a writer.
+“Would you like to try it on?”
 
-She had always been going to be a writer.
+“How much is it?”
 
-![Jack, Allegra, and Mike McBirney, 1955](/img/photos/1955-jack-allegra-mike-mcbirney.jpg)
+She told her.
+
+“Oh,” the girl said. “Thank you.”
+
+She went off down the street. There was a letter in her hand, the thin kind that came from overseas. Edith watched her stop at the corner and turn back for one more look.
+
+She went in and took the pins out of the skirt. She'd had it drawn in so tight at the waist that no girl she knew could have got into it.
+
+That night she began a story about the girl with the letter. At the end of the first page she had to decide what was in it.
+
+---
+
+In the spring of 1944 she told her father she wanted to go to college to study writing.
+
+He was at his desk going through a drawer for a receipt. He went on looking.
+
+“Where?”
+
+“I could start at the Teachers College.”
+
+“Here in town?”
+
+“Yes.”
+
+“And then?”
+
+She'd thought she'd have to get him used to the first part before she told him the rest.
+
+“Stanford.”
+
+He sat back. In the store Mama was sliding the hangers along the rail, counting the dresses as she went. Every ten she stopped and made a mark on a pad. Edith could have told her how many were left to go.
+
+“Have you written to them?”
+
+“Yes.”
+
+“Have they written back?”
+
+She opened the top drawer of her desk.
+
+He moved a stack of bills out of the way and pulled up a chair for her. They were still there when Mama came in to see what was keeping them.
+
+---
+
+On the eighth of May, 1945, the bells in Cedar Falls began to ring.
+
+The news had come over the radio that the war in Europe was over. People came out of the shops along Main Street. Across the way a man in a white apron was wiping both hands on the same dish towel, over and over.
+
+Her father stood in the doorway of Apparel Art. Edith came up beside him.
+
+“Was it like this last time?” she asked.
+
+“Where I was?”
+
+“Yes.”
+
+He shook his head. “It got quiet.”
+
+They stood there till the bells stopped. Then Mama called from the back that she had a customer who needed a hem taken up and would one of them please come and get the pins out of the window.
+
+Later that month Edith graduated from high school. She wore a white dress with the little handkerchief folded in the pocket. She found her parents in the third row with Alice between them. Her father had his program rolled up in one hand. When she came down off the stage he put it to his lips like a trumpet and Alice caught him by the sleeve.
+
+At home there was a suitcase open on her bed. Mama had put in two good dresses, stockings, a cake of soap in a washcloth and a little sewing case.
+
+Edith lifted out the dresses to make room for her books.

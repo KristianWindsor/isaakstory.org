@@ -2,364 +2,278 @@
 
 # In This Place We Do Not Want to Die
 
-Hebron and Mercer County, Dakota Territory — 1886 to 1889
+Hebron, Dakota Territory — May 1886
 
 ---
 
-The train pulled into Hebron at four o'clock on an afternoon in May, and Gottlieb and Louisa stepped down onto the wooden platform together and stopped.
+By the time the train pulled into Hebron, Gottlieb had been trying for the better part of an hour to catch his wife's eye.
 
-The rest of the family was still in the car. David had stayed behind to start handing the trunks down — Hanna with one-year-old Josephine on her hip; Daniel and Solomon arguing about which trunk was whose; Magdalena helping Emilie and Antonie with the smaller bundles. The conductor was waiting for the trunks to come off so he could close the car. Nobody had noticed yet that Gottlieb and Louisa had walked to the end of the platform and were not coming back.
+She was on the other side of the car with Emanuel asleep against her. Whenever the track curved he could see what she was seeing out her window. For a while he could tell himself that on his side, at least, the country would do. Then the train came around the end of a hill and there was a cut deep enough to lose a house in, and another just beyond it.
 
-They were looking at the country.
+At the station he got down first. Louise handed him the boy, gathered up her skirt and came down the steps backward. They walked to the end of the platform.
 
-It was not flat.
+The country rolled away to the west in long slow swells that broke into harder shapes farther out. Spring grass grew in patches between the bare places. A little way off a team was going up a slope with an empty wagon. The driver got down to walk.
 
-The land around the Hebron station rolled away to the west in long slow swells that broke into harder shapes further out — buttes and coulees and eroded badlands the color of old brick, with the spring grass coming up in patches between the bare places. There were no trees. The wind was the same wind. But the *land* — the land was wrong. The land buckled and rose and fell, and somewhere on the horizon a low ridge ran north to south like the spine of an animal half-buried in the ground, and beyond that ridge there was probably another ridge, and beyond that another, and none of it looked like any country either of them had ever lived in.
+“Gottlieb.”
 
-Louisa put a hand on the wooden rail of the platform.
+“I see it.”
 
-"Gottlieb."
+He shifted Emanuel to his other shoulder. The boy had got too big to carry any distance. Behind them Daniel and Solomon were arguing about which trunk was whose.
 
-"I see it."
+“In this place we do not want to die,” Louise said.
 
-"This is not Parkston."
+“No,” he said. “We do not.”
 
-"No."
-
-"This is not Kulm. This is not Sophiental. This is not anything."
-
-"No."
-
-She did not say anything for a long moment. The wind moved her shawl. Behind them, on the other end of the platform, Daniel was telling Solomon that if he dropped one more bundle he was going to throw him onto the tracks.
-
-"Gottlieb," Louisa said.
-
-"Yes."
-
-"In this place we do not want to die."
-
-He looked at her. She was looking straight out across the broken country. Her face had the particular expression he had only seen on it twice before in thirty-two years of marriage — once at the kitchen table in Sophiental when she had said *yes* without turning around, and once in the steerage bunk on the *Mosel* when she had reached down for his hand in the dark.
-
-"No," he said. "We do not."
-
-"Then we will not."
-
-"No."
-
-"We will stay long enough to know we cannot stay, and then we will go somewhere else."
-
-"All right."
-
-"Help me with the trunks."
-
-He helped her with the trunks.
+The team had stopped halfway up. For a little while they stood watching to see if it would go on.
 
 ---
 
-They built the sod house on a quarter section three miles west of the station, in country that turned out to be even harder than it looked from the platform. The soil was thin. The grass was sparse. The wind came across the buttes from a direction that did not match any wind they knew, and it had a different sound — higher, drier, with a faint whistle in it where the steppe wind had been a low continuous howl.
+They had sold the farm near Parkston almost as soon as they offered it. To get north they had gone south to Yankton, then east to St. Paul, then all the way back across Minnesota on the Northern Pacific. They had brought feed, seed, provisions enough for a good long while and a herd of swine. For most of the journey Gottlieb had been able to tell how far down the train the pigs were.
 
-Gottlieb and David and Daniel and Solomon broke fifty acres anyway, because that was what they knew how to do, and they planted potatoes — an enormous amount of potatoes, because Johann's last letter from Parkston had said that Hebron was potato country and that the soil up there was good for tubers if it was good for nothing else. They planted swine, too. They had brought a small herd from Mercer — eleven pigs, kept alive on the train through the careful labor of Solomon, who had become the family's authority on livestock by virtue of being too restless to stay in the house — and they let the pigs root through the broken sod for whatever roots and grubs the prairie would give up.
+David and Hanna had stayed behind. Later in the year they meant to go up to her father's in McPherson County. David wanted to hear how the land looked before he brought the little girl any farther.
 
-Then they waited for the rain.
+Gottlieb sat down to write him when they got the roof on.
 
-The rain did not come.
+The house was the biggest they'd built of sod. He gave David the measurements, with a little drawing to show how they'd laid the poles for the long span. He told him they'd broken fifty acres. When he came to the potatoes he had to go out to the shed to ask Daniel how many sacks they'd cut up for seed.
 
-It did not come in May. It did not come in June. By the first week of July the potato shoots that had pushed through the dry ground in May had withered back into the soil, and the grass that should have been a foot high was eight inches and brown at the tips, and the swine were thinner than they had been when they got off the train.
+“Have you told him how much rain we've had?” Daniel asked.
 
-David stood at the edge of the potato field one morning in July with Hanna beside him, and they looked at the failed crop together for a long time without speaking.
+“We'll have some before he gets the letter.”
 
-"How bad is it?" Hanna asked.
+At the end of June Gottlieb went out with the spade and opened a hill of potatoes. There was the piece he'd put in, quite hard, with a little curled white sprout about the length of an eyelash.
 
-"Bad."
+He opened another. Then he went along the row a good way and opened a third.
 
-"Bad enough that we leave?"
+Louise was coming across the field with a bowl under her arm. She'd seen him digging from the house.
 
-"Not yet. Father wants to wait through August. He thinks there is still a chance for a late rain."
+“Leave it here,” he said. “I'll bring it in.”
 
-"Is there?"
+She looked down at the holes. “I'll take it back.”
 
-David was quiet. He was twenty-six. He had spent every summer of his life watching wheat and potatoes and looking at the sky, and he had learned the difference between a dry year that turned and a dry year that did not.
+It was time to cut hay. There was scarcely grass enough on the hills to keep the stock alive while they looked for a place to cut. They drove out in a different direction every morning, taking the scythes along at first. After a week they left them at home.
 
-"No," he said.
+One evening he found Solomon at the table in his good shirt with his hair wet and his mother's ink bottle open in front of him.
 
-Josephine, a little over a year old, was crouched down in the dirt at her mother's feet picking up pebbles and putting them in a small pile.
+“Who are you writing to?”
 
-"David."
+“David.”
 
-"Yes."
+“What are you telling him?”
 
-"I am going to say something and I want you to listen to all of it before you answer."
+Solomon read it to him.
 
-"All right."
+*Dear Brother,*
 
-"I love you. I married you knowing what I was marrying. I knew your family moves. I knew it then and I know it now and I am not asking you to be a different man than the man I chose. But I am going to tell you something that I have been thinking about since we got off the train in May, and I am going to tell you once, and then I am not going to tell you again, because I am not the kind of woman who repeats herself."
+*If you still have your hay, keep it.*
 
-He waited.
+“That's as far as I've got.”
 
-"I cannot raise this child in another sod house in another empty country sixty miles from a town. I did it once. I am doing it now. I am not going to do it a third time. The next place we go has to be a town. A real town, with a school and a church and a store I can walk to in less than an hour. I do not care if the land is as good as Kulm or as bad as Hebron — I am not raising Josephine as a prairie child. She will speak English. She will read books. She will not grow up knowing only the inside of a sod house and the smell of buffalo chips burning. Do you understand me?"
+Gottlieb pulled out the bench and sat down beside him. A fly walked along the wet rim of the ink bottle. He brushed it away.
 
-"Yes."
-
-"Do you agree?"
-
-He looked at her. She was twenty-five years old, and she had her chin set the way her chin set when she had decided a thing, and her grey eyes were perfectly dry and perfectly clear.
-
-"Yes," he said. "I agree."
-
-"Then when your father decides to leave Hebron — and he will, because he is going to come to the same conclusion you have come to, he is just going to take a few more weeks to come to it — when he decides, you and I are not going wherever he goes. We are going where I say. We can go in the same direction. We can go to the same county. But the next house we live in will be a house in a town. Promise me."
-
-"I promise."
-
-"Good." She bent down and picked up Josephine, who had collected nine pebbles and was very serious about it. "Now go help your father pretend the potatoes are going to come back."
-
-David went and helped his father pretend the potatoes were going to come back. They did not come back.
+“Tell him if he can get anything for the potatoes to sell them,” he said. “We'll have to buy feed somewhere.”
 
 ---
 
-In late August, Solomon came to his father with a proposition.
+Solomon and Johann Klein went looking for land.
 
-He was twenty-one. He had been quiet for most of the summer in a way that was very unlike Solomon, and Gottlieb had noticed but had not asked, because Gottlieb had learned that Solomon would tell you what he was thinking when he was ready and not before. On a Tuesday morning, after the breakfast dishes were cleared, Solomon followed his father out to the yard where Gottlieb was sharpening a scythe blade he was not going to need this autumn, and he said:
+Klein was Regina's husband. He'd heard of good grass up toward the Knife River. When he came over after breakfast to talk about it he had his horse saddled and a second bridle over his arm.
 
-"Father. I am going to ride west with Johann Klein. We are going to look for better land."
+“How far?” Gottlieb asked.
 
-Gottlieb looked up from the scythe.
+“Sixty miles, they tell me.”
 
-"How far west?"
+“Who told you?”
 
-"As far as we have to. Sixty miles, maybe more. Klein has heard there is open country along the Knife River and the Missouri, north of the Mandan country. Some Norwegians up there. A few Germans from Hannover. Mostly empty. Good grass."
+“Two fellows who'd been up there.”
 
-"Who told Klein this?"
+“Did they come back together?”
 
-"A man at the depot. A surveyor coming back from the Black Hills. Klein bought him three drinks and got the whole map out of him."
+“No.”
 
-"Klein bought a man three drinks for a map drawn on a depot napkin and you want to ride sixty miles on it."
+“Did they tell you the same thing?”
 
-"Yes."
+“Near enough for me to go and look.”
 
-Gottlieb set down the scythe. He looked at his fourth son — restless, sunburned, twenty-one years old, with the particular set of jaw that Gottlieb recognized because it was his own jaw at twenty-one, and his grandfather's jaw, and probably the jaw of every Isaak man going back to Brandenburg who had ever decided to go look at something himself rather than wait for someone else to describe it to him.
+Gottlieb took the bridle from him. “You'll want the bay.”
 
-"How long?"
+Solomon came out of the house chewing the last of his breakfast. He had his coat rolled up under his arm. Gottlieb looked at the coat, then at his son.
 
-"Four days. Maybe five."
+“Were you going to ask me?”
 
-"You have water?"
+“I was waiting to see which horse you'd give us.”
 
-"Klein has a canteen. I have a canteen. We have hardtack and dried beef and a rifle for whatever comes up. We are not children, Father."
+They rode out before Gottlieb had finished his coffee. On the second day Gottlieb counted what was left in the feed sacks and on the third he counted the pigs, which he could have done just as well without leaving his chair. By the time they came home he had worked out which animals they could afford to keep through the winter and how long the rest would feed the family.
 
-"You are exactly children. You are twenty-one and Klein is twenty-two."
+He heard the dogs first. When he got out to the gate Solomon was already down, loosening the girth.
 
-"Then we are old enough."
+“Well?”
 
-Gottlieb almost smiled. He picked the scythe back up.
+“Wait till you see it.”
 
-"Take the bay mare. She is the only one of our horses that is still in any condition to go anywhere. And Solomon."
+Klein rode straight on to tell Regina. Solomon led the mare to water. Gottlieb followed him, asking questions at his back all the way to the trough.
 
-"Yes."
+There were people settled down along the Knife and the Missouri. Up on the higher ground they'd ridden for miles in grass with hardly a house in sight. Some of the land belonged to a company. There was government land the boys could take up, near enough for them all to be together.
 
-"If you find good land, you do not file on it without coming back here first. You come back. You tell me what you have seen. We decide together."
+“And the hay?”
 
-"Yes, Father."
+Solomon pulled a twist of grass from under the strap behind his saddle. It had dried on the ride home. He shook it out and Gottlieb took the stems at the cut end and ran his hand up to the heads.
 
-"And if you do not find good land, you come back anyway. I would rather have you back empty-handed than not have you back."
-
-"Yes, Father."
-
-Solomon left at dawn the next morning with Klein and the bay mare and a borrowed gelding from a neighbor, and Gottlieb stood in the yard and watched the two of them ride west into the broken country until they were two specks on the rim of the buttes and then they were nothing.
-
-He was gone four days.
-
-He came back on the evening of the fourth day, alone — Klein had stayed at a Norwegian farm halfway back to do something with a horse that had picked up a stone — and he came riding into the yard at sunset with dirt on his face and dust in his beard and his hat tipped back on his head, and Gottlieb saw him from the door of the sod house and walked out to meet him without a word.
-
-Solomon swung down from the bay. He was grinning the way he had grinned at the antelope on the train in 1878.
-
-"Father."
-
-"Solomon."
-
-"It is there."
-
-"Tell me."
-
-Solomon reached into his coat and pulled out a folded piece of paper. It was a depot map of central Dakota Territory with section lines penciled in, and along the lower edge of the map, in Solomon's handwriting, were a series of township and range numbers and the words *Knife River — flat — black — open*.
-
-"Sixty miles west and a little north," Solomon said. "Country flat as a table. Grass higher than the grass at Parkston was in '78. Black soil — I dug a hole with my bayonet and went in elbow-deep before I hit anything I could not push through. There are six families up there. Two of them German, four of them Norwegian. The closest town is forty miles. The land is open in every direction for as far as you want it. Klein and I sat on a rise yesterday morning and watched the sun come up over it and there was nothing — *nothing*, Father — between us and the horizon for as far as we could see. We could file ten quarter sections without filing on top of anyone."
-
-Gottlieb took the paper. He held it close to his face in the failing light.
-
-"Father."
-
-"Yes."
-
-"This is exactly what we wanted."
-
-"I know," Gottlieb said quietly. "I can see that you know. Come inside. Your mother has saved you supper."
+The mare put her nose over his arm and took the whole bunch out of his hand.
 
 ---
 
-They moved in October.
+That fall, in Mercer County, they had to feed everybody twice.
 
-They sold the Hebron house for almost nothing — there were no buyers for a sod house on a failed potato farm in a year when everyone in the county was trying to leave — and they loaded what they could carry onto two wagons and drove sixty miles west and a little north, into the country Solomon had described, and they filed claims on the land along the section lines Klein had written down on the depot map.
+At the first table the visitors ate, and as many of the family as could get a place. Then the dishes went into a pan of hot water and out again and the rest sat down. Sometimes a man who had eaten at the first table came back for the second. Louise knew them all. Gottlieb had never yet seen her turn one away.
 
-David and Hanna filed on a quarter section a mile from Gottlieb's, near the small settlement at the edge of the new county that was already being called Krem after a family of early settlers. There was a schoolhouse going up. There was talk of a church. There was a road, of a kind, to a railhead twenty miles south. It was not yet a town. It was the beginning of one.
+He and Klein had bought company land. The boys were taking up homesteads. Word had gone back about the grass, and the men who came to look stayed a night, or two, or till they could get a wagon through the snow again.
 
-Hanna did not say anything when David showed her the spot. She walked the boundary of the quarter section with Josephine running ahead of her in the grass, and when she came back to where David was waiting with the wagon, she said:
+At bedtime they spread hay over the floor. If Gottlieb wanted to get to the stove in the night he had to know where everybody's head was.
 
-"There will be a town here."
+One evening in January a man arrived with two little girls. He was trying to get to his brother's. They'd been out since morning. The older girl answered every question Gottlieb put to her father, including how old he was.
 
-"In a few years."
+Louise sat them down by the stove and got their wet stockings off. She put both pairs on the poker to dry and wrapped the girls up together in her shawl. By the time the bread was soft in the milk the younger one was asleep.
 
-"In a few years. Good. I can wait a few years if I know it is coming."
+The man sat at the table with his face in his hands. Gottlieb poured him a cup of coffee.
 
-She climbed up into the wagon beside him. They drove back to Gottlieb's claim, where the family was already setting up the first sod house of the second prairie.
+“I can't pay you,” the man said.
 
----
+“Can you hold a lamp?”
 
-The first winter in Mercer County was nothing like the first winter at Parkston.
+He raised his head.
 
-At Parkston they had been alone — eleven people in a half-finished sod house, listening to a sound in the dark that might have been wolves or might have been wind. In Mercer County they were not alone. They were never alone. From the day the snow fell in late November, settlers began arriving — singly, in pairs, in small frozen groups of two or three — German-Russians and Norwegians and the occasional American who had heard there was open land along the Knife and had come to see for themselves and had been caught by the weather before they could get back.
+“I've got a sow out there about to farrow and my boy's gone off with the lantern.”
 
-They came to Gottlieb's house because Gottlieb's house was the closest. Word had spread within a month that the Isaaks would take you in.
+The man drank his coffee. They took the lamp from the table and went out to the shed.
 
-The sod house had two rooms and a loft. By Christmas there were nineteen people sleeping in it most nights — eleven Isaaks and however many strangers were currently between somewhere and somewhere else. The strangers slept on hay spread across the floor of the larger room, body to body, with their boots near the stove to thaw. They ate at two seatings because the table only held nine. Louisa cooked. Magdalena cooked. Hanna walked the mile from her own claim every other day to bring flour and to help Louisa with the bread, because Louisa was sixty years old now and her back was beginning to give her trouble.
+He knew a good deal about pigs. By morning they had eight little ones alive and one more inside the house in a box by the stove. The girls woke up to find it there. Their father had some difficulty getting them away three days later.
 
-*During every meal two servings had to be made,* Gottlieb would write later, and the sentence has the quiet pride of a man who has learned that there is no point in hoarding food when the people who need it are sleeping on your floor.
+That night Solomon took his father out to the shed to show him how little hay was left.
 
-One night in January, in the dead of the worst week of the worst month, a man named Hofstetter showed up at the door with two small daughters and no wife. The wife had died of fever in October, in a sod house thirty miles south, and Hofstetter had been trying to get to a brother in Bismarck for two months and had not made it because every time he started, the weather turned, and the daughters were six and four, and he could not lose them too.
+“There's a good load of it going in and out of the house every week,” he said.
 
-Louisa took the daughters by the hand without saying a word and led them to the stove and stripped them out of their wet clothes and wrapped them in her own shawl and gave them bread soaked in warm milk and they fell asleep in her lap on the bench by the fire within ten minutes. Hofstetter sat at the kitchen table across from Gottlieb and put his face in his hands and did not lift his head for a long time. Gottlieb did not say anything. He poured the man a cup of coffee and pushed it across the table and waited.
+Gottlieb knew it. Each morning they took the bedding out to the stock and each morning there was more of it trampled into the dirt and left on the floor.
 
-After a while Hofstetter looked up.
+“Where would you put them?” he asked.
 
-"I cannot pay you for the food."
+“Up in the loft. The boys and I can sleep out here.”
 
-"I have not asked you to pay for the food."
+“With the pigs?”
 
-"I will pay you when I get to my brother."
+“It's warm out here.”
 
-"You will pay me by getting to your brother and by remembering that someone fed you when you needed it and by feeding the next man who needs it when it is your turn."
-
-Hofstetter looked at him.
-
-"That is not how the world works, *Herr Isaak*."
-
-"It is how the world works in my house," Gottlieb said. "Drink your coffee."
-
-Hofstetter drank his coffee. He stayed three days. The girls slept in the loft with Magdalena and Emilie and Antonie. On the fourth morning the weather broke just enough for him to go on, and he loaded the girls onto a borrowed sled and Gottlieb gave him bread for the road and a wool blanket from his own bed, and Hofstetter took both of Gottlieb's hands in both of his and stood in the doorway and could not speak for a moment, and then he said something in a thick southern German that Gottlieb did not entirely understand but that he understood completely, and then he was gone.
-
-That night, after supper, Solomon said: "Father. We are going to run out of flour by February at this rate."
-
-"Then we will run out of flour by February."
-
-"And then?"
-
-"And then we will figure out what to do in February. Pass the bread."
-
-Solomon passed the bread.
-
-They did not run out of flour. People who had stayed at Gottlieb's house through the worst of the winter and then made it to where they were going began sending things back in the spring — sacks of flour, smoked pork, a new axe head, a length of rope, once a small wooden box of dried apples from a Norwegian family forty miles away who had been at Gottlieb's table for one night in February and had not forgotten. The bread on the Isaak table never quite ran out, because the bread on the Isaak table was being baked from flour that other people kept sending, and that was the whole secret of the first winter in Mercer County, and Gottlieb would remember it for the rest of his life.
+They moved the boys' bedding that evening. Come spring, when the snow went at last and the little streams ran full, Solomon was still sleeping out there. He said he liked to have a place to himself.
 
 ---
 
-Magdalena married Adam Sailer on the twenty-seventh of October, 1889, in the Krem schoolhouse, on a Sunday afternoon two days after North Dakota became a state.
+In June of 1887 a letter came from McPherson County. Hanna had had a boy on the thirteenth. David had written his name across the top of the page in letters large enough to read at arm's length.
 
-Adam was a Bessarabian German from a family that had come over in 1882 and settled near Bismarck, and he had met Magdalena at a harvest gathering in September of '88 and had been writing her letters every two weeks since, and in August of '89 he had ridden up from Bismarck on a borrowed horse and asked Gottlieb's permission in the formal old-country way that nobody in Mercer County still bothered with except the most serious young men, and Gottlieb had said yes because Adam was steady and quiet and obviously in love with his daughter and because Magdalena, when asked, had said yes herself in the dry matter-of-fact voice she had inherited from her mother.
+*Albert Friedrich Isaak.*
 
-She was twenty-one. She had grown into a tall, serious woman with the wide watching eyes she had carried since the *Mosel*, and on the morning of her wedding she sat very still on a kitchen chair in the middle of Hanna's small frame house in Krem while Hanna did her hair.
+Below that, in a much smaller hand, came a question about the hay.
 
-Hanna had decided weeks ago what the hair was going to look like. Magdalena had not been consulted. Magdalena had not needed to be consulted, because Hanna was the only person in Mercer County who knew how to do the new style, and the new style was what Magdalena was having, and that was the end of the discussion.
+They'd spent the winter and spring at the Hetzlers'. By the time they came on to farm near Stanton that summer, Josephine could tell anybody who asked what her little brother's name was, how old he was, and who was allowed to hold him.
 
-It took an hour and forty minutes.
+“May I?” Gottlieb asked.
 
-Hanna pulled the bulk of Magdalena's brown hair back from her face and gathered it tightly into a chignon at the nape of her neck — the heavy knot, the proper knot, the knot that announced to everyone who saw it that this was a woman who had decided to be taken seriously. Then she went to work on the front. She combed out a section of hair across Magdalena's forehead, and she crimped it with a small hot iron she had bought from a catalogue in Bismarck the previous spring for exactly this purpose, and she shaped it into a short puffy textured fringe — *frizeties*, the magazines from the East called them — that sat across Magdalena's forehead like a small dark crown.
+She looked at his hands.
 
-When she was finished, she stepped back and looked at her sister-in-law in the mirror.
+“Have to wash.”
 
-"Magdalena."
+He went to the basin. She came with him to see him do it.
 
-"Yes."
+Hanna held the bundle out to him. “Your grandson, Vater.”
 
-"You look like a woman who is about to get married in 1889."
+Albert was just waking up. He got one arm out of the wrapping and struck himself in the nose. His eyes opened wide. Gottlieb held the little fist away from his face while he made up his mind whether to cry.
 
-"I am a woman who is about to get married in 1889."
+“Albert Friedrich,” he said softly. “Willkommen.”
 
-"That is exactly what I mean. Look at yourself."
+Across the room David was taking things out of a box for his wife. A lamp, two cups packed one inside the other, a stack of books wrapped in a towel.
 
-Magdalena looked. The chignon was tight and heavy and it changed the line of her neck in a way she had not expected. The frizeties were soft and dark and they framed her face like a kind of architecture. She looked, she realized, slightly older than she was, and slightly more formidable than she had thought she was, and she liked it.
+“There's your answer about the hay,” Hanna said.
 
-"Hanna."
+David looked round. “What?”
 
-"Yes."
+“Ask your father where he put the boys last winter.”
 
-"Promise me you will fix my hair like this for every important thing for the rest of my life."
+Gottlieb looked at her. “Who told you?”
 
-"I promise."
-
-"Good. Then I am ready."
-
-She stood up. Hanna handed her the small bouquet of dried prairie grass and bittersweet that Wilhelmina had made the day before, and the two of them walked out of the small frame house and across the yard to the wagon where Albert, two and a half, was sitting on his grandfather Gottlieb's lap watching the proceedings with the deep gravity of a small child who knows something important is happening but is not sure what.
+“Solomon. He writes a very good letter.”
 
 ---
 
-The Krem schoolhouse was full.
+It was some time before Gottlieb found out what a county commissioner was expected to do.
 
-Every German family within twenty miles had come — Isaaks, Schulzes, Kleins, Hofstetters (the Hofstetter girls were there with their father, who had not gone to Bismarck after all but had filed his own claim eight miles east of Gottlieb's in the spring), the Norwegian neighbors from the farms north of the Knife, the circuit-riding Lutheran pastor from Bismarck who had ridden forty miles on Saturday to be there on Sunday. The wooden benches were packed three to a bench. The windows were open because the day had turned mild and the schoolhouse with so many bodies in it was warm.
+At the first meeting he attended, the other four men said yes to nearly every bill that came before them. There were very few people in the county and it seemed to Gottlieb that a good many of them had found something to charge it for. He could follow the figures easily enough. By the time he'd made out what the money was for, the clerk was reading the next bill.
 
-Magdalena walked down the center aisle on her father's arm.
+He came home with a sentence in English he wanted Hanna to hear him say.
 
-Gottlieb was fifty-five. He had walked his daughter down the center of a room that was not a church to give her to a man she had chosen, and he had done it in a state that had been a state for two days, in a country he had been a citizen of for ten years, in a county that had not existed when he arrived in America, and he was wearing the same coat he had worn to court in Akkerman in 1874, because it was still his best coat and he was not the kind of man who bought a new coat for a wedding when the old one fit.
+“Read that again, please.”
 
-The pastor performed the ceremony. The vows were the same vows. The Bible reading was Genesis, the same Genesis that had been read at Gottlieb and Louisa's wedding in Kulm in 1854, the same words in the same German, threading backward through the family like a rope tied to a place that no longer existed.
+“That's good,” she said. “Say it a little louder.”
 
-After the *Amen*, the pastor produced a piece of paper and a pen and laid both on the small wooden table at the front of the schoolhouse, and Adam and Magdalena and the two witnesses — David for Magdalena, and a friend of Adam's named Boschee for him — came forward to sign the marriage certificate.
+He did.
 
-The certificate was new. It had been printed by the new state of North Dakota and shipped to county clerks across the western counties two weeks ago. The clerk of Mercer County, a thin Norwegian named Larsen who had ridden over from the county seat for the wedding as a personal favor, set the certificate on the table and dipped his pen and wrote the names and the date and, in the upper right corner, in a small careful hand, the number.
+“And when he's read it again?”
 
-He wrote the number 1.
+“I know how to say no.”
 
-Adam Sailer, who was twenty-four years old and had been raised in a country where forms were forms and meant nothing, glanced down at the certificate as he picked up the pen to sign it. He looked at the number. He looked at Larsen.
+After a while there were fewer bills.
 
-"Number one?"
+It was on one of these visits that he heard David was thinking of going back south. Farming had begun to take too much out of him. He'd been down to see the new town of Eureka, near the Hetzlers', where the railroad ended and the wheat wagons came in from the north.
 
-"Number one," Larsen said. "First marriage on file in Mercer County under the new state. Congratulations. You are in the books."
+“There was a man selling hardware,” David said. “I went in for a bolt. He hadn't time to wait on me.”
 
-Adam looked at Magdalena. Magdalena looked at the certificate. Then she looked up at Adam, and the small line between her eyebrows that she had inherited from her mother smoothed out, and she smiled — the first real smile she had given anyone all day, the smile she had been saving.
+“Did you get it?”
 
-"Adam."
+“I went around behind the counter and found it for him.”
 
-"Yes."
-
-"Sign the paper."
-
-Adam signed the paper. Magdalena signed the paper. David signed as a witness, and Boschee signed as a witness, and Larsen blotted the ink and folded the certificate carefully and put it in his leather satchel, and the wedding was over.
+He smiled a little. “I was back there till dinner.”
 
 ---
 
-Outside the schoolhouse, in the long yellow light of an October afternoon in a brand-new state, the families gathered for the meal. Two long tables had been set up under canvas in the schoolyard, the way two long tables were always set up under canvas for an Isaak family meal, and the women had been cooking since Friday and the food covered both tables end to end. A fiddler had come up from Bismarck with Adam — a better fiddler than the one at the Schmidt wedding six years ago, Wilhelm Schulz noted approvingly — and after the eating there was dancing.
+In the fall of 1889 Magdalena married Adam Sailer. Hanna came over early on the morning of the wedding to do her hair.
 
-Gottlieb sat on the bench by the schoolhouse door with Louisa beside him and watched.
+Gottlieb had been sent to the kitchen for the little iron they were heating on the stove. He brought it in by the wooden handle and stood watching while Hanna tried it against a scrap of paper. The paper went brown at once.
 
-He watched his daughter, whose hair was pinned in a chignon and crowned with frizeties, dancing with her new husband in a schoolyard in a state that was forty-eight hours old. He watched his second-eldest son David standing at the edge of the yard with his American wife and their American children. He watched Solomon, twenty-four now, dancing with one of the Norwegian girls from the farm by the Knife. He watched Daniel and Jacob and the older boys who were now men with wives and children of their own, and he watched the younger ones, Antonie and Emilie, running between the tables with the Hofstetter girls and the neighbor children, and he watched his wife of thirty-five years, Louisa, sitting beside him with her hands folded in her lap and her face turned toward the dancing.
+“You see?” Magdalena said.
 
-"Louisa."
+“I see,” Hanna said. “Give me another piece.”
 
-"Yes."
+He sat down with Albert on his knee. Hanna had gathered the heavy brown hair into a knot at the nape of Magdalena's neck. Across the front she'd left a fringe which she took up a little at a time in the jaws of the iron. After each curl she handed Magdalena the glass.
 
-"In Kulm, in 1854, did you imagine this?"
+“Higher?” Hanna asked.
 
-She thought about it for a long time. The fiddler started a new tune. Magdalena and Adam were laughing in the middle of the yard.
+“A little.”
 
-"No," she said finally. "But I imagined something. I do not remember exactly what. I think I imagined being old, and being with you, and watching one of our children laugh at a wedding that had nothing to do with the old country."
+When it was done Magdalena turned her head one way and then the other. She held the glass out to Albert, who looked into it and immediately turned it over to find the other boy.
 
-"And?"
+The schoolhouse was warm enough that afternoon to have the windows open. Gottlieb took his daughter's arm. From the doorway he could see down the narrow aisle to where Adam stood waiting. Adam caught sight of her and started toward them.
 
-"And here we are. Old, and together, and watching."
+The pastor put out a hand to stop him.
 
-"Are you happy, Louisa?"
+“Let him come,” Magdalena whispered.
 
-She turned her head and looked at him. Her eyes, in the long October light, were the same eyes that had looked at him at the stove in Sophiental on the morning after Simon died, the same eyes that had said *yes* without turning around, the same eyes that had said *I will not die on this ship* in a Bessarabian whisper to her own mother in steerage on the *Mosel*.
+Gottlieb slowed his step. They met halfway.
 
-"I am content," she said. "Which is better."
+After the wedding he sat on the bench outside with Louise and watched the dancing. Adam had lost his collar button. Magdalena's fine curls were coming down already. At the far end of the yard David was holding Josephine up to see over the shoulders of the grown people.
 
-She turned back to the dancing.
+“He's going,” Gottlieb said.
 
-The fiddler played on. The wind moved across the schoolyard. In the leather satchel of a Norwegian county clerk on the bench beside the door, the first marriage certificate of Mercer County, North Dakota lay folded between two sheets of blotting paper, the ink not yet entirely dry.
+“I know.”
+
+“To Eureka. He's made up his mind.”
+
+“Has she?”
+
+“Hanna? I suppose so.”
+
+His wife took a pin out of her hair and held it ready. On the next turn past the bench Magdalena broke away from her husband and came over, laughing, with both hands behind her head.
+
+“Hold still,” Louise said.
+
+She had the knot up again in a moment. Magdalena bent to kiss her and ran back to Adam.
+
+“I meant Josephine,” Louise said. “Has anybody told her?”
+
+He found the child after supper. She knew all about it. She was to have a school to go to and a baby at Christmas and she was to ride on the seat with her father all the way to town.

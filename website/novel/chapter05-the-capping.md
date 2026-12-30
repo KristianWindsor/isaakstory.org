@@ -40,15 +40,13 @@ The cold closed around his ears and slid inside his sleeves. Along the village r
 
 A few paces from the door, twelve-year-old Wilhelm Leischner was kicking at a frozen clod of dirt. He looked up at Karl, gave a solemn nod, and returned to his kicking. Karl nodded back.
 
-Gottfried Graumann came crunching up the track with a cane hung with ribbons. At seventeen he had spent much of the winter hauling and digging beside Karl; now he was going from door to door to invite the bride’s guests. He stopped and looked Karl over.
+Gottfried Graumann came crunching up the track with a cane hung with ribbons. At seventeen he had spent much of the winter hauling and digging beside Karl; now he was going from door to door to invite the bride's guests. He stopped and looked Karl over.
 
 “Cast out of your own house?”
 
 “I stood too close to a sack of fish.”
 
-“A fatal error today.” Gottfried clapped him on the shoulder and went on.
-
-Johann followed a few minutes later, hoarse from two days of delivering the invitation for the Isaaks. His own cane streamed ribbons. At every threshold he had promised schnapps, wine, roast meat, and dancing. Now he gave Karl the end of the old speech with a flourish:
+Gottfried went on. Johann followed a few minutes later, hoarse from two days of delivering the invitation for the Isaaks. His own cane streamed ribbons. At every threshold he had promised schnapps, wine, roast meat, and dancing. Now he gave Karl the end of the old speech with a flourish:
 
 “And only as long as the food holds out!”
 
@@ -58,7 +56,7 @@ He had known since Advent, when the fathers had spoken and Mother had asked him,
 
 He and Elisabeth were not strangers. The Strümpskes had come in the same column from the Duchy, and Karl had seen her muddy to the knee, carrying water with both hands. He remembered her gripping the loose canvas in the storm, telling him to give the frightened horse room.
 
-After the fathers had spoken, he had waited outside her parents’ dugout.
+After the fathers had spoken, he had waited outside her parents' dugout.
 
 “Did they ask you?”
 
@@ -72,7 +70,7 @@ She looked at him a moment. “I said yes. What did you say?”
 
 “Well, then.” She shifted her basket to her other arm. “You can walk with me.”
 
-Mother’s voice pulled him back to the cold outside his own door.
+Mother's voice pulled him back to the cold outside his own door.
 
 “Karl! Since you are outside already, bring in more fuel.”
 
@@ -96,11 +94,11 @@ Karl went to put the basket away. Behind him, the beads clicked against the tabl
 
 ---
 
-The dugout woke before the first grey light reached the steps. Karl sat on the low bench in his dark coat and good shirt, scraping frozen mud from his boot heels with his knife. Brown chips fell between his feet.
+The dugout woke before the first gray light reached the steps. Karl sat on the low bench in his dark coat and good shirt, scraping frozen mud from his boot heels with his knife. Brown chips fell between his feet.
 
-Father opened the Bible on the table. Mother covered the dough with a cloth, and Christian shut the stove door. Karl put down the knife. They bowed their heads while Father read, and afterward Karl said the Lord’s Prayer with the others. Beside him, Ernst stumbled over a word and Dorothea supplied it under her breath.
+Father opened the Bible on the table. Mother covered the dough with a cloth, and Christian shut the stove door. Karl put down the knife. They bowed their heads while Father read, and afterward Karl said the Lord's Prayer with the others. Beside him, Ernst stumbled over a word and Dorothea supplied it under her breath.
 
-When they rose, Father put something into Karl’s hand: a spare iron spike for a harrow, the wooden frame dragged over plowed soil to break it up. Its edge was cold against his palm.
+When they rose, Father put something into Karl's hand: a spare iron spike for a harrow. Its edge was cold against his palm.
 
 “For yours,” Father said.
 
@@ -136,9 +134,9 @@ Elisabeth came down the steps in her best black wool dress, one hand gathering t
 
 At the foot of the steps she looked up and found him.
 
-Mr. Strümpske brought her to Karl’s side. When he let go of her arm, she moved closer to Karl to make room for him to pass.
+Mr. Strümpske brought her to Karl's side. When he let go of her arm, she moved closer to Karl to make room for him to pass.
 
-Flegel began to read. The formal German sounded strange in the voice Karl was used to hearing across a work yard. He bowed his head with the others, but his eyes kept returning to a drop of water above Flegel’s shoulder. It swelled on the end of a reed and held there, bright with the candle flame.
+Flegel began to read. The formal German sounded strange in the voice Karl was used to hearing across a work yard. He bowed his head with the others, but his eyes kept returning to a drop of water above Flegel's shoulder. It swelled on the end of a reed and held there, bright with the candle flame.
 
 “Anna Elisabeth Louise Strümpske, will you take Karl Isaak as your husband?”
 
@@ -146,7 +144,7 @@ Her full name made Karl look at her. She stood with her hands together, the thum
 
 “Yes,” she answered, quiet and clear.
 
-In his coat pocket Karl’s thumb found the worn copper coin. He rubbed it once, let it lie, and reached into his vest for the iron ring. It was warm from being carried against his chest.
+In his coat pocket Karl's thumb found the worn copper coin. He rubbed it once, let it lie, and reached into his vest for the iron ring. It was warm from being carried against his chest.
 
 Flegel turned to him. “Karl Isaak, will you take Elisabeth as your wife?”
 
@@ -162,15 +160,15 @@ Elisabeth held out her right hand. The ring stopped at her knuckle. He eased it 
 
 Flegel began the next prayer. Karl bowed his head, still holding her hand.
 
-A drop of meltwater struck the back of his neck and ran beneath his collar. He jerked his head. Elisabeth’s fingers tightened, and he saw the corner of her mouth move before she bowed her head again.
+A drop of meltwater struck the back of his neck and ran beneath his collar. He jerked his head. Elisabeth's fingers tightened, and he saw the corner of her mouth move before she bowed her head again.
 
 ---
 
-After the last prayer, someone at the back began *Nun danket alle Gott*. Karl heard Mother take up the tune behind him, then Father’s low voice. Elisabeth was singing beside him. He joined her, the cold trickle drying against his neck, her shoulder touching his.
+After the last prayer, someone at the back began *Nun danket alle Gott*. Karl heard Mother take up the tune behind him, then Father's low voice. Elisabeth was singing beside him. He joined her, the cold trickle drying against his neck, her shoulder touching his.
 
 Then the benches scraped back. Mother folded the altar cloth while Michael called for the food.
 
-Bowls came down the steps wrapped in shawls. Steam rose as the women uncovered pork and sauerkraut; there were loops of dark garlic sausage and heavy rye loaves baked from the Crown’s flour ration. Mr. Leischner’s young pig had gone into the feast, along with food from shelves Karl had seen growing bare. The seed sacks at home remained roped shut. Nobody ate the spring.
+Bowls came down the steps wrapped in shawls. Steam rose as the women uncovered pork and sauerkraut; there were loops of dark garlic sausage and heavy rye loaves baked from the Crown's flour ration. Mr. Leischner's young pig had gone into the feast, along with food from shelves Karl had seen growing bare. The seed sacks at home remained roped shut. Nobody ate the spring.
 
 Karl sat beside Elisabeth. He had already reached for the bread when Father folded his hands. Karl drew his own back and bowed his head.
 
@@ -178,25 +176,17 @@ Karl sat beside Elisabeth. He had already reached for the bread when Father fold
 
 The room answered amen. Then Michael passed the first bowl.
 
-Karl broke the rye crust with both thumbs. The bread was dense and sour, and he dragged it through the pork fat before taking a bite. Across the boards, Ernst gnawed a strip of rind with grease shining on his chin. Hot cabbage stung Karl’s cracked lip. He ate another mouthful anyway.
+Karl broke the rye crust with both thumbs. The bread was dense and sour, and he dragged it through the pork fat before taking a bite. Across the boards, Ernst gnawed a strip of rind with grease shining on his chin. Hot cabbage stung Karl's cracked lip. He ate another mouthful anyway.
 
 A man came down the steps with a skin of wine under his arm, one of the Moldavian herdsmen Karl had seen trading at the edge of the settlement. He set it on the boards and accepted a plate. Karl shifted along the bench, but the man shook his head and stood by the wall, eating with his coat still fastened. Before Karl had finished his bread, the man had gone. The wine stayed.
 
 A clay jug of grain schnapps followed it down the table. Karl swallowed too much and felt it burn all the way into his chest. Gottfried caught his eye over a wooden cup and raised it. Karl tipped his chin in return.
 
-Elisabeth’s hand lay beside his plate, the iron ring dark against her skin. He could sit close enough for their knees to touch, and nobody told him to move.
+Elisabeth's hand lay beside his plate, the iron ring dark against her skin. He could sit close enough for their knees to touch, and nobody told him to move.
 
-“Are you eating?” he asked.
+“Feed him, Else, he's had a hard day standing still!” Michael called.
 
-She leaned toward him so he could hear her over the table.
-
-“If I eat any more cabbage, Karl, you will have to sleep outside the blanket tonight.”
-
-He laughed with a mouthful of bread and had to cover his mouth.
-
-“Feed him, Else, he’s had a hard day standing still!” Michael called.
-
-Elisabeth put a thick slice of sausage on Karl’s plate.
+Elisabeth put a thick slice of sausage on Karl's plate.
 
 ---
 
@@ -210,7 +200,7 @@ Then Roloff laid down his bow and called the households forward with their gifts
 
 Karl gathered the nails into a fold of cloth. Enough for a door, if he was careful where he drove them.
 
-Somewhere in the stamping, Elisabeth’s shoe went missing. Wilhelm came up from under the table holding it high, his face solemn. Elisabeth stood in one stocking on the packed dirt, laughing, one hand on Karl’s shoulder for balance.
+Somewhere in the stamping, Elisabeth's shoe went missing. Wilhelm came up from under the table holding it high, his face solemn. Elisabeth stood in one stocking on the packed dirt, laughing, one hand on Karl's shoulder for balance.
 
 Gottfried haggled Wilhelm down to a kopeck. Karl held out his hand for the shoe. Wilhelm put it behind his back until Gottfried had paid.
 
@@ -228,57 +218,57 @@ Late in the night, Roloff laid his fiddle across his knees. Mother beckoned Elis
 
 The older wives gathered around her in the center of the floor. Karl moved along the wall until he could see between their shoulders.
 
-Mother reached for the crown. Her fingers moved carefully among the wire pins, lifting each clear before she took the *Kranz* from Elisabeth’s head.
+Mother reached for the crown. Her fingers moved carefully among the wire pins, lifting each clear before she took the *Kranz* from Elisabeth's head.
 
-Mrs. Strümpske unfolded the white linen cap, the *Haube*, that Elisabeth would wear as a married woman. She and Mother smoothed Elisabeth’s hair and tucked it beneath the cloth. One string caught on a pin. Elisabeth held it clear while her mother tied the bow under her chin.
+Mrs. Strümpske unfolded the white linen cap, the *Haube*, that Elisabeth would wear as a married woman. She and Mother smoothed Elisabeth's hair and tucked it beneath the cloth. One string caught on a pin. Elisabeth held it clear while her mother tied the bow under her chin.
 
 Mrs. Strümpske kept hold of the ends a moment longer.
 
 “God keep you, my child.”
 
-She kissed Elisabeth’s forehead, then moved aside. The married women shifted along their bench and made room for her.
+She kissed Elisabeth's forehead, then moved aside. The married women shifted along their bench and made room for her.
 
-Mother wiped her cheeks with the heel of her hand. Katherina Leischner was smiling. Dorothea leaned forward to see the knot beneath Elisabeth’s chin.
+Mother wiped her cheeks with the heel of her hand. Katherina Leischner was smiling. Dorothea leaned forward to see the knot beneath Elisabeth's chin.
 
 Elisabeth looked toward her father. Samuel was asleep across his knees with his mouth open. She smiled, then pressed her lips together.
 
 Karl had spent the winter thinking of the space she would take beside him. He had not thought much about the space she would leave.
 
-Mother wrapped the crown in Elisabeth’s shawl. Karl waited while Elisabeth went to her father. She bent to kiss Samuel’s cheek without waking him. Mr. Strümpske put a hand against the back of her head, held it there, then let her go.
+Mother wrapped the crown in Elisabeth's shawl. Karl waited while Elisabeth went to her father. She bent to kiss Samuel's cheek without waking him. Mr. Strümpske put a hand against the back of her head, held it there, then let her go.
 
 ---
 
-Outside, the cold found the sweat beneath Karl’s collar. Snow crust broke under their boots. After the heat and noise, he could hear Elisabeth breathing beside him.
+Outside, the cold found the sweat beneath Karl's collar. Snow crust broke under their boots. After the heat and noise, he could hear Elisabeth breathing beside him.
 
-“My feet feel as though they’ve been hammered into the dirt.”
+“My feet feel as though they've been hammered into the dirt.”
 
 He shortened his stride.
 
-“I’m going to see Mother tomorrow,” she said. “Will you keep Samuel busy? I’d like to talk to her without him pulling at her.”
+“I'm going to see Mother tomorrow,” she said. “Will you keep Samuel busy? I'd like to talk to her without him pulling at her.”
 
-“I’ll take him with me for the water.”
+“I'll take him with me for the water.”
 
-“Take two pails. He’ll want his own.”
+“Take two pails. He'll want his own.”
 
 Karl took her hand. Through the gap in his mitten her fingers touched his thumb. They walked the rest of the way without speaking.
 
-He went down the steps first and held the door for her. The stove had sunk to embers. His parents, brothers, and sisters were settling into their sleeping places, and Elisabeth had to step over Ernst’s boots before she could set down her bundle.
+He went down the steps first and held the door for her. The stove had sunk to embers. His parents, brothers, and sisters were settling into their sleeping places, and Elisabeth had to step over Ernst's boots before she could set down her bundle.
 
 There was no cottage waiting for them. Until the ground thawed and Karl could build, they had the corner by the storage bins. The family had hung a heavy wool blanket and two old shawls from a rope. Behind them lay a straw pallet, barely wide enough for two.
 
 Michael was already snoring. Johann tucked Ernst beneath a sheepskin without looking up.
 
-Karl drew the blanket across the corner. Beyond it came the scrape of a heel, Mother’s quiet good night, the wind worrying at the door.
+Karl drew the blanket across the corner. Beyond it came the scrape of a heel, Mother's quiet good night, the wind worrying at the door.
 
 Elisabeth sat on the pallet and unwrapped the crown.
 
-“Will you put this somewhere safe? I don’t want it crushed.”
+“Will you put this somewhere safe? I don't want it crushed.”
 
 By the faint light beneath the blanket, Karl found an empty basket. He folded his scarf into it, laid the crown on top, and put it on the highest bin.
 
-“Out of Ernst’s reach,” he whispered.
+“Out of Ernst's reach,” he whispered.
 
-“And everyone else’s.”
+“And everyone else's.”
 
 Karl laughed. Beyond the blanket, Michael stopped snoring.
 
@@ -288,7 +278,7 @@ After a moment the snoring began again, louder than before.
 
 ---
 
-They knelt beside the pallet. Karl’s knee found a small stone under the straw. He shifted it away and folded his hands.
+They knelt beside the pallet. Karl's knee found a small stone under the straw. He shifted it away and folded his hands.
 
 He had said his evening prayer beside his brothers for as long as he could remember. Tonight Elisabeth began it with him. He could barely hear her voice, but when he paused, she was at the same place.
 
@@ -296,37 +286,16 @@ At the end he added, “Keep us this night, Lord. Teach us to be good to one ano
 
 “Amen,” she whispered.
 
-He helped her out of the heavy dress, working at the fastenings by touch. His own coat and waistcoat went over the end of the pallet. They kept their linen on and slipped beneath the sheepskin. The air caught every patch of skin they uncovered.
+They slipped beneath the sheepskin. Her hand found his in the dark.
 
-Her hand found his in the dark. Her fingers were cold, and her pulse was quick beneath his thumb. His own was no slower. He could feel it in his throat.
+“Are you cold?” he whispered.
 
-“Are you cold?”
+“I have been cold since we came down.”
 
-“I have been cold since we came down,” she whispered.
+He drew the sheepskin up over her shoulder. A moment later she took his left hand between both of hers and rubbed the thumb where the mitten had let the cold through.
 
-He pulled the sheepskin higher over her shoulder.
-
-She shifted toward him, and her bare shin slid along his. He forgot to breathe. His hand found her side through the linen, the narrow ribs, the quick rise and fall. She laid her palm on his chest, then reached up to touch his jaw and the corner of his mouth. He found the cold curve of her cheek, the tip of her nose, and kissed her for the first time as her husband. Her mouth was warm. Everything else in the world was frozen, and her mouth was warm.
-
-Their linen pushed up beneath the pelt. When his belly met hers she gasped—the cold, and, for Karl, the shock of how little of her there was, how much of what he had taken for her was wool. Then she laughed. He pressed his face into her shoulder to keep his own laugh quiet. Beyond the blanket someone turned over, and they lay still until the straw stopped rustling.
-
-Then she drew him close again.
-
-He moved over her, his knee parting hers, clumsy in the dark. Wool dragged at his calves. The straw ticked beneath his hand, and her breath came quick against his collarbone.
-
-At the first sharp pressure she stiffened. Her fingers dug into the meat of his shoulder.
-
-He stopped. “Elisabeth?”
-
-“Wait.”
-
-He held his weight off her on one arm. Beyond the blanket he could hear the others breathing and the wind at the door. His arm began to shake. He waited until her breath slowed and her hand moved down to his hip, drawing him closer.
-
-He pressed forward, and she took him in. She made one low, broken sound against his shoulder. He began to move, awkwardly at first, then less so as they found the rhythm together. Her hips rose to meet him. Straw shifted under his knees. He kissed her, trying to keep quiet, until the sudden release went through him and he held still with his face against her neck.
-
-Afterward they lay with their hearts beating against each other. He was shaking a little. So was she. He drew the linen down over her and pulled the sheepskin around their feet.
+He kissed her. Beyond the blanket someone turned over, and they lay still until the straw stopped rustling.
 
 Her cheek settled against his collarbone. Karl lay listening as her breathing slowed, his hand resting at her back. Once, when he began to drift off, the weight of her beside him woke him again.
 
 He reached for the edge of the covering and tucked it beneath her shoulder.
-

@@ -48,7 +48,7 @@ He turned around and walked the pail into the doorframe. It boomed like a drum.
 
 In his basket, baby David woke and began to cry. Louise had dough to her wrists, so Gottlieb picked him up and put him on his shoulder. David stopped crying. He went red, and still, and thoughtful.
 
-Warmth spread through Gottlieb's sleeve. It ran down the inside of his arm to the elbow and kept going. When he held the baby out to look, the cloth sagged, yellow and dripping, and something the color of mustard dropped onto the floor he had swept that morning.
+Warmth spread through Gottlieb's sleeve. It ran down the inside of his arm to the elbow and kept going.
 
 Louise laughed so hard she had to put her floury hands on her knees. “He saved that for you.”
 
@@ -72,7 +72,7 @@ He could have said more. He knew the figure the estate's man had given him, a ru
 
 Louise looked at him over the dough for a moment. Then she went back to kneading, and started the hymn again from the beginning.
 
-He took both pails down from their nails.
+He took the pail from Jacob and the other one down from its nail.
 
 “Leischner's,” said Louise. “And don't stand there all morning helping some girl with her pails.”
 
@@ -82,9 +82,9 @@ He was still smiling when he reached the street.
 
 At their neighbor Leischner's well there was a line: women with pails, girls with pails, a boy hugging a clay jug to his stomach. Someone's grandmother sat on an upturned bucket in the shade of the wall with her eyes shut, holding a place.
 
-Leischner sat on the well itself. A chain ran from its wooden lid through the handle of the crank and was fastened with a padlock as big as a fist. The key hung on a string around his neck.
+Leischner sat on the well curb. A chain ran from its wooden lid through the handle of the crank and was fastened with a padlock as big as a fist. The key hung on a string around his neck.
 
-“Two pails a house,” he said to each one who reached him.
+“Two pails a house,” he said, and turned the key.
 
 At the front of the line, Gottlieb's brother August was being charming.
 
@@ -110,7 +110,7 @@ Gottlieb was winding up the second pail when his younger brother Johann came up 
 
 “Nobody.” Johann never said more than he had to. “I looked in our well.”
 
-The brown cow stretched her neck over the lid and licked the wet boards. Leischner pushed her nose away. She put it back.
+The brown cow stretched her neck over the curb and licked the wet boards. Leischner pushed her nose away. She put it back.
 
 Their youngest brother, Martin, riding on the back of the wagon, was sent home with the two full pails.
 
@@ -118,7 +118,7 @@ They went down the hill with the sun already hot on their necks. Below the last 
 
 Far below, the Kogälnik had shrunk to a chain of brown pools in a bed of cracked mud.
 
-Halfway down, the cows smelled it. The brown cow jerked her rope loose from the wagon and broke into a trot. Johann caught the end and dug in his heels, and she dragged him ten steps with the rope burning through his fists. The heifer strained after her, pulling her own rope taut.
+Halfway down, the cows smelled it. The brown cow jerked her rope loose from the wagon and broke into a trot. Johann jumped down and caught the end and dug in his heels, and she dragged him ten steps with the rope burning through his fists. The heifer strained after her, pulling her own rope taut.
 
 “Let her go!” Gottlieb shouted.
 
@@ -128,9 +128,9 @@ Half of Kulm was already there. Horses stood knee-deep in the one pool that stil
 
 The sweeter smell was a cow.
 
-She lay at the edge of the upper pool, where she had gone in and not come out. Only her head and her swollen side showed above the mud, the hide stretched tight, and the crows had been at her eyes. Flies crawled in and out of the holes.
+She lay at the edge of the upper pool, where she had gone in and not come out. Only her head and her swollen side showed above the mud, the hide stretched tight.
 
-The brown cow went past her at a lumbering run, straight at the water, and straight into the mud. At the first step she sank to her knees. At the second she was in to her belly. She bellowed and heaved and went deeper, and green dung sprayed out behind her across the cracked mud.
+The brown cow went past her at a lumbering run, straight at the water, and straight into the mud. At the first step she sank to her knees. At the second she was in to her belly. She bellowed and heaved and went deeper.
 
 *Lord,* Gottlieb thought, *not the cow.* She was the children's milk.
 
@@ -144,7 +144,7 @@ Daniel Schulz, Louise's older brother, stood on the hard bank with a coil of rop
 
 “I know,” said Gottlieb, who had been reaching for her horns.
 
-Daniel threw the rope. It landed in the mud beside him.
+Daniel threw the rope. It landed in the mud at Gottlieb's feet. August came running down the bank behind Daniel.
 
 “Behind the front legs,” said Daniel.
 
@@ -160,7 +160,7 @@ The rope went tight. The cow bawled. Gottlieb put his shoulder under her ribs an
 
 She had been out about as long as it takes to say amen, and already she was looking at the water again.
 
-They set the trough on the hard ground near Daniel's horses. Johann went down to the pool along the edge, stepping on the old reed roots, and he did not sink. Gottlieb followed in the same steps.
+They got two pails from Daniel and set the trough on the hard ground near Daniel's horses. Johann went down to the pool along the edge, stepping on the old reed roots, and he did not sink. Gottlieb followed in the same steps.
 
 Johann filled. August carried. Gottlieb poured. The horses drank in long, loud swallows, and each pail was gone before the next one came. Sweat ran into Gottlieb's eyes. The mud on his legs dried gray and cracked and pulled at the hairs. He thought of Louise with the children, and the morning gone.
 

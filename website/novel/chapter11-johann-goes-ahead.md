@@ -86,7 +86,7 @@ The children howled.
 
 “Out,” said Caroline, and the children went tumbling over one another to get through the door.
 
-Lydia stayed to clear the dishes. At twelve she had already taken on a good deal of her mother's work, including the baby, who sat astride her hip and reached for the knives as she gathered them up. Regina took him from her. They went into the other room to see which of the things Regina had put away for the new baby would still go over his head.
+Johann's daughter Lydia stayed to clear the dishes. At twelve she had already taken on a good deal of her mother's work, including the care of her baby brother, who sat astride her hip and reached for the knives as she gathered them up. Regina took him from her. They went into the other room to see which of the things Regina had put away for the new baby would still go over his head.
 
 “When do you expect her?” Caroline asked.
 
@@ -140,7 +140,7 @@ Gottlieb had meant to ask Johann what a good hand could earn in Dakota in the su
 
 Caroline put the butter dish down for the cat. “Then we'll take you all at once.”
 
-“There's eleven of us, God willing,” he said.
+“There'll be eleven of us, God willing,” he said.
 
 “I get the same.”
 
@@ -222,7 +222,7 @@ Now Caroline came to the gate with a saucer in one hand.
 
 “Did you bring the children?”
 
-“Daniel's coming behind with Regina. They've got the other horse.”
+“Our Daniel's coming behind with Regina. They've got the other horse.”
 
 “Oh, good. Would you hold this?”
 
@@ -234,7 +234,7 @@ A yellow paw came out, felt about in the daylight and withdrew.
 
 “She'll come out for the milk,” Gottlieb said.
 
-“She won't. I've been sitting here half the morning with it. The woman next door will take her if I can catch her for her.”
+“She won't. I've been sitting here half the morning with it. The woman next door will take her if I can catch her.”
 
 He got down beside Caroline. Two round eyes stared back at him out of the dark.
 
@@ -320,7 +320,7 @@ That evening, when the children had each had a look and Regina had shooed them o
 
 He wrote the letter after supper. There was quite a bit to tell Johann about the wheat, and news from Kulm, and he wanted to know how they had got on with the little ones at sea. He turned the paper sideways and wrote up the margin about the brown.
 
-He got Daniel's address out of the Bible and copied it carefully onto the outside. In the morning he would take it up to the road himself and give it to the man who carried their mail.
+He got Daniel Schulz's address out of the Bible and copied it carefully onto the outside. In the morning he would take it up to the road himself and give it to the man who carried their mail.
 
 “Read me what you've put,” Louise called from the bed.
 
