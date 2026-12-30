@@ -253,5 +253,3 @@ He lifted her hand to his mouth and kissed it once and laid it down on the blank
 In the hall Hanna put her arms around him. He held her a while. Then she went in to David and he went through to the kitchen.
 
 The coffee had boiled over. He lifted the pot off the hot part of the stove and took a cloth to the spill. From the kitchen window he could see the rosebushes along the front of the porch. The first little red tips were coming out on the canes.
-
-He got as far as the chair by the window and sat down with the wet cloth in his hands.

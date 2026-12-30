@@ -172,7 +172,11 @@ In June of 1887 a letter came from McPherson County. Hanna had had a boy on the 
 
 Below that, in a much smaller hand, came a question about the hay.
 
-They'd spent the winter and spring at the Hetzlers'. By the time they came on to farm near Stanton that summer, Josephine could tell anybody who asked what her little brother's name was, how old he was, and who was allowed to hold him.
+---
+
+Later that summer David and Hanna left the Hetzlers', where they'd spent the winter and spring, and came north to farm near Stanton.
+
+When Gottlieb went over to see the baby, Josephine met him at the door. She told him her little brother's name, how old he was and who was allowed to hold him.
 
 “May I?” Gottlieb asked.
 
@@ -206,7 +210,7 @@ It was some time before Gottlieb found out what a county commissioner was expect
 
 At the first meeting he attended, the other four men said yes to nearly every bill that came before them. There were very few people in the county and it seemed to Gottlieb that a good many of them had found something to charge it for. He could follow the figures easily enough. By the time he'd made out what the money was for, the clerk was reading the next bill.
 
-He came home with a sentence in English he wanted Hanna to hear him say.
+He took to stopping in at David and Hanna's on his way home from the meetings. The first time he had a sentence in English he wanted Hanna to hear him say.
 
 “Read that again, please.”
 

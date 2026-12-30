@@ -94,7 +94,7 @@ Six people said it wasn't theirs.
 
 He worked it in behind her back. For the first few miles she was quite comfortable.
 
-They'd brought along a guidebook that told you where to eat cheaply and what you could see for nothing. Jack had a list of people they wanted to visit about the work they were doing with children. Connie had a list of places where there might be a letter waiting for her from Dave. She'd written them down in the order they expected to reach them.
+They'd brought along a guidebook that told you where to eat cheaply and what you could see for nothing. Jack had a list of people they wanted to visit about the work they were doing with children. Connie had a list of post offices where there might be a letter waiting for her. She'd written them down in the order they expected to reach them.
 
 “Are we going to keep to this?” she asked her father.
 
@@ -178,9 +178,9 @@ At one of the stops Connie walked back into town to ask at the post office. By t
 
 Connie shook her head.
 
-“Did you tell him where we'd be next?”
+“Where did you say to send the next one?”
 
-“I told him where we were going to be tomorrow. We went through there yesterday.”
+“To the town we're supposed to be in tomorrow. We went through there yesterday.”
 
 She took the cheese and went to sit on the wall by herself.
 

@@ -46,7 +46,9 @@ Gottfried Graumann came crunching up the track with a cane hung with ribbons. At
 
 “I stood too close to a sack of fish.”
 
-Gottfried went on. Johann followed a few minutes later, hoarse from two days of delivering the invitation for the Isaaks. His own cane streamed ribbons. At every threshold he had promised schnapps, wine, roast meat, and dancing. Now he gave Karl the end of the old speech with a flourish:
+“A fatal error today.” Gottfried clapped him on the shoulder and went on.
+
+Johann followed a few minutes later, hoarse from two days of delivering the invitation for the Isaaks. His own cane streamed ribbons. At every threshold he had promised schnapps, wine, roast meat, and dancing. Now he gave Karl the end of the old speech with a flourish:
 
 “And only as long as the food holds out!”
 

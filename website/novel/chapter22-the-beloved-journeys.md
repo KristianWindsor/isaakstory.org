@@ -64,7 +64,7 @@ He had meant to stay with Solomon and Maria a fortnight. Then there was a load o
 
 Hanna had made up a bed for him in the back room. The chimney ran up through the wall. In the morning, before he got up, he could tell by putting the flat of his hand against the plaster whether anybody had started the fire.
 
-He spent a good part of that winter down at the store.
+He spent a good part of that fall down at the store.
 
 The men who came in from the country still wanted to know his opinion of a horse or what he'd give for a wagon with a sound box and one bad wheel. Sometimes a man sat down on the bench by the door and they talked half the morning. If anybody actually wanted to buy anything, Gottlieb sent him to David.
 
@@ -162,6 +162,8 @@ Albert leaned over to look at the chain in the bottom of the keg. He reached dow
 
 “What was her name?”
 
+“Elisabeth.”
+
 ---
 
 At Magdalena's in Mannhaven there was seldom a moment when somebody wasn't coming in the door. The children called to one another through the windows. Adam came home from the store to dinner with a man who had come in on the boat, and while they ate another man came looking for the first.
@@ -192,7 +194,7 @@ When he got to Antonia's she had a list of questions for him. She'd been a baby 
 
 “She said she'd have to see. She'd been sitting on my boot the whole time and I'd been hunting all over the deck for it.”
 
-He told her about the praying in the dark. He could remember the feel of Louise's fingers moving along the board above his head, searching for his hand.
+He told her about the praying in the dark. He could still feel Louise's fingers closing around his when she reached down over the edge of her berth and he reached up to meet her.
 
 “Where was I?”
 

@@ -112,7 +112,7 @@ One of the boys had been through the train. He came back to report that the Leis
 
 “Yes.”
 
-“Then sit down here beside me. If you want to see the Leischners again you can wait till Chicago.”
+“If I see you go through that door again I'll take your trousers off you and keep them till Chicago.”
 
 Daniel sat down.
 

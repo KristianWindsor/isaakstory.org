@@ -100,6 +100,8 @@ The steward glanced at the pegs behind the door. Michael's coat was hanging ther
 
 Father said his eldest was gone—three weeks now, north to a cousin in Cremzow, across the Prussian border, before any of this.
 
+Karl had never heard his father lie. Now, two paces from the rag rug, Father did it without blinking.
+
 The steward looked at Father for a long moment.
 
 Then he wrote something small in the margin of the order and said one of the men outside would drive. The horses would come regardless.

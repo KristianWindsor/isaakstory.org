@@ -320,9 +320,7 @@ In St. John's they used the van for Bible classes. On wet days the windows steam
 
 There was generally room. They had meetings in houses and rented rooms, and in the evenings after the children were in bed there was correspondence to answer at the kitchen table on Topsail Road. Sometimes Jack came in from a meeting and found her still there with the supper dishes pushed to one end and a sheet of paper rolled into the machine.
 
-Their sixth child was born in Newfoundland. A girl. They called her Kim Allegra.
-
-By the time the new chapel opened in January of 1970 Kim was old enough to go down the aisle on her own and sit with somebody else's family. Allegra watched the little fair head go past three rows of people she knew, stop at a fourth and disappear.
+By the time the new chapel opened in January of 1970 there were six children. Kim, the youngest, was old enough to go down the aisle on her own and sit with somebody else's family. Allegra watched the little fair head go past three rows of people she knew, stop at a fourth and disappear.
 
 In March there was a farewell service and tea. The children went around getting their friends to write down their addresses. At home that night Allegra emptied out the pockets of the coats before putting them away. Out of Kim's came a folded slip of paper covered on both sides with large uneven circles and a line drawn firmly underneath.
 

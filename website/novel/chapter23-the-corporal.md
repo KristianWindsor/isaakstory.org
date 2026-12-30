@@ -218,23 +218,23 @@ A step. A long pause. Another step, a little nearer.
 
 Albert brought his rifle up and waited behind an oak.
 
-The man came out into a patch of moonlight. He was young, in a German uniform too wide for him across the shoulders. He had no helmet. He had a pack on his back. When Albert challenged him he put both hands up so fast that one of the straps slipped off his shoulder.
+The man came out into a patch of moonlight. He was young, in a German uniform too wide for him across the shoulders. He had no helmet. He was well inside the camp, looking first one way and then the other.
 
-“Bitte,” he said.
+At Albert's challenge he turned to run. A strap of his pack caught on a broken branch and jerked him back.
 
-Albert could see the dark line of the strap hanging down inside his elbow.
+“Nicht schießen!” he called over his shoulder. “Bitte, lassen Sie mich laufen.”
 
-“Bitte nicht schießen.”
+*Please, let me go.*
 
-He knew his orders. He had gone over them with the man he'd relieved. Now he stood with his finger on the trigger listening to the German come tumbling out, so fast that one word ran into the next. The man was trying to tell him something about his mother.
+Albert knew his orders. He'd gone over them with the man he'd relieved. Now he stood with his finger on the trigger listening to the German come tumbling out, so fast that one word ran into the next. The boy was trying to tell him something about his mother. All the while he was working at the strap behind his back.
 
-“Raus,” Albert said.
+“Raus,” Albert said, lowering the rifle.
 
-The man broke off.
+The boy broke off.
 
 “Verschwinde. Und komm nicht wieder.”
 
-For a second neither moved. Then the man caught the loose strap, turned and ran. Albert heard the brush crack under his feet. The sound went a long way into the trees.
+The strap came free. Albert heard the brush crack under the boy's feet. The sound went a long way into the trees.
 
 When he came off guard he had a sore place inside his cheek where he'd bitten it. He kept finding it with his tongue.
 

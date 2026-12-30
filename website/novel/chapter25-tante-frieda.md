@@ -320,7 +320,7 @@ Mama put down the spoon and went to the door. Edith could see around the side of
 
 “The car slid,” Daddy said. “We hit the side of a train.”
 
-Mama got Alice into a chair and sent Daddy to telephone for the doctor. He went as far as the door and stopped.
+Mama got Alice into a chair and sent Daddy to telephone for the doctor. He went as far as the door and stopped. His hand shook so hard the knob rattled.
 
 “Albert,” she said.
 

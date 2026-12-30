@@ -18,7 +18,7 @@ He had asked his father for the use of the team after they finished hauling. Got
 
 His father knew the place. He said to take the chain along.
 
-David was twenty. For two summers now he'd been taking a team out in the morning and bringing it home at night and putting the money into his father's hands on Saturday. He had good boots and a little money in his pocket and the use of the oxen till noon. He got them out of the yard before anybody else could think of a use for them.
+David was twenty. For three summers now he'd been taking a team out in the morning and bringing it home at night and putting the money into his father's hands on Saturday. He had good boots and a little money in his pocket and the use of the oxen till noon. He got them out of the yard before anybody else could think of a use for them.
 
 He walked the piece once at sunrise. The grass grew a little taller here where the rain ran off the rise. At the lower end the ground still gave under his heel. He went back up and set the share.
 

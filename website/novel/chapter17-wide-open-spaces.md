@@ -60,7 +60,7 @@ Johann took a little while over his answer.
 
 They passed over the best piece of ground they saw that week and nearly let it go.
 
-They'd come up a long pull out of a draw and saw the grass stretching away on either hand, with a little water standing in the low places and no roof anywhere between them and the sky. Gottlieb drove in the spade. He could have turned a second spadeful out of the bottom of the hole and had black earth yet.
+They came up a long pull out of a draw and saw the grass stretching away on either hand, with a little water standing in the low places and no roof anywhere between them and the sky. Gottlieb drove in the spade. He could have turned a second spadeful out of the bottom of the hole and had black earth yet.
 
 Wilhelm came up from the other side of the rise with a stake in his hand.
 
@@ -70,7 +70,7 @@ Wilhelm came up from the other side of the rise with a stake in his hand.
 
 “Out of the ground.”
 
-“Put it back,” Johann said.
+Johann turned the stake over and ran his thumb along the cuts in the wood. “That's a section corner. Put it back just where the surveyor had it.”
 
 Wilhelm went off down the slope with the stake. They spent the rest of the day driving from one piece of ground to another. At the last place the horses sank to their fetlocks and they had to back out the way they'd come.
 
@@ -80,9 +80,11 @@ In the evening, with a candle between them and a piece of paper ruled off in squ
 
 “It's where I found it.”
 
-“Well, if you're right about where we crossed the creek, there's the better part of half a section to the north of it.”
+Johann put his finger on the bottom corner of a square. “The north half of this one was still open when I asked in Yankton.” He looked at Gottlieb. “Were you half a mile north of that stake when you dug your hole?”
 
-They went back. This time they took David along to count the turns of the wheel. He tied a piece of white rag to a spoke and walked beside the wagon, dropping a pebble into his coat pocket for every hundred. At the end of the first stretch he emptied his pocket into Gottlieb's hand and called out the remaining turns.
+In the morning David took a length of cord, measured around the wagon wheel and figured how many turns would make half a mile. He went back with them, tied a white rag to a spoke and had Johann bring the wagon up to the stake with the rag at the bottom.
+
+They drove north. David walked beside the wheel, dropping a pebble into his pocket for every hundred turns. When they drew abreast of the hole he emptied his pocket into Gottlieb's hand and called out the remaining turns.
 
 “Drive back,” Wilhelm said.
 
@@ -90,9 +92,11 @@ They went back. This time they took David along to count the turns of the wheel.
 
 “I got one more than you did.”
 
-David looked at him. “You counted the first time it was at the bottom.”
+David looked at him. “You called out one before the wheel moved.”
 
 Wilhelm held out his hand for the reins. “We'll see.”
+
+They drove it both ways. By either count the hole was well inside the north half.
 
 It was days yet before Gottlieb dared tell Louise they had found their ground. Even then, with the boys out cutting sod for the walls, he kept expecting somebody to come up out of the draw and ask what in God's name they thought they were doing on his land.
 
@@ -204,7 +208,7 @@ It came down so fine that for a while in the lamplight Gottlieb took it for dust
 
 By midnight he had the children lying crosswise and Louise had Antonia inside her coat. He fed the stove with the dry chips the children had gathered out on the prairie and went to the door again.
 
-“Can you see them?” Louise asked.
+“Can you see a light at Wilhelm's?” Louise asked.
 
 He could scarcely see the end of his arm. He shut the door with his shoulder and dropped the bar.
 
@@ -216,11 +220,13 @@ The wind had been at the house so long he heard it only when it let up a little.
 
 He put his ear against the door. A long cry, then two short ones. He lifted the bar.
 
-“Gottlieb.”
+“Gottlieb,” Louise said from the bed.
 
-He waited for it to come again. He could picture the way over to Wilhelm's, down the little slope and up the other side, and how easy it would be to miss the house altogether.
+He could picture the way over to Wilhelm's, down the little slope and up the other side, and how easy it would be to miss the house altogether.
 
-He put the bar back.
+He pressed his shoulder against the door. The cry stopped. He eased off a little and the wind came whistling through a crack in the jamb, right by his ear.
+
+He stuffed a rag in the crack and put the bar back.
 
 Toward morning the wind dropped. He opened the door on a drift as high as the windowsill. The air was perfectly still and so cold it hurt his face.
 
@@ -260,7 +266,9 @@ Gottlieb sat down on the edge of the bed. His wife tipped the bundle toward him 
 
 They called him Emanuel.
 
-In June, when the family came to Sunday dinner, the tables stood out in the yard under a piece of canvas. August was there with his wife and little Nathaniel. He had scarcely got the child settled on his knee before somebody handed him another one.
+In June, when the family came to Sunday dinner, the tables stood out in the yard under a piece of canvas. Across from Gottlieb sat his brother August, who'd seen them off at Akkerman and followed them on the *Mosel* in November of '78.
+
+August's wife handed him little Nathaniel. He had scarcely got the child settled on his knee before somebody handed him another one.
 
 “Which is yours?” Gottlieb asked.
 
