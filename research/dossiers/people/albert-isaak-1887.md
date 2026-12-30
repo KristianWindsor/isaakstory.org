@@ -359,7 +359,7 @@ The source search covered all four regional and full-text folders, including Alb
 
 [^education]: U.S. Bureau of the Census, [1940 instructions, paragraph 446](https://www.archives.gov/files/research/census/1940/complete-instructions.pdf#page=51) on identifying the informant, [467–68](https://www.archives.gov/files/research/census/1940/complete-instructions.pdf#page=53) and [grade table](https://www.archives.gov/files/research/census/1940/complete-instructions.pdf#page=55), including equivalents.
 
-[^band]: [1922 Eureka City Band image](../../../website/img/photos/1922-eureka-band.jpg) and [gallery](../../../website/img/photo-gallery.md), “The Eureka City Band,” front row. The identifications belong to the caption. [Eureka Pioneer Museum, Northern State University, item 771](https://digitalcollections.northern.edu/digital/collection/Eureka/id/771/rec/1) returned a browser challenge.
+[^band]: [1922 Eureka City Band image](../../../website/img/photos/1922-eureka-band.jpg) and [gallery](https://github.com/KristianWindsor/isaakstory.org/blob/ed3531aecebd33e7d34b6e97c18fc143b9ecc2e7/website/img/photo-gallery.md), “The Eureka City Band,” front row. The identifications belong to the caption. [Eureka Pioneer Museum, Northern State University, item 771](https://digitalcollections.northern.edu/digital/collection/Eureka/id/771/rec/1) returned a browser challenge.
 
 [^guaranty]: [Bank directory listings for Eureka, 1888–1932](../../sources/dakota/eureka-bank-directory-listings-1888-1932.md), July 1921 through July 1930, Guaranty State Bank, vice-president column.
 

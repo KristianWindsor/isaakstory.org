@@ -68,16 +68,6 @@ foreach ($fields as $file => $names) {
         }
     }
 }
-// The galleries are plain Markdown, so their links have to work already
-foreach (glob("$site/img/*.md") as $file) {
-    preg_match_all('~(?<!!)\[[^]]+\]\(([^)]*)\)~', file_get_contents($file), $links);
-    foreach ($links[1] as $href) {
-        if (!linkWorks($href, '')) {
-            $problems['img/' . basename($file)][] = "Broken link to $href";
-        }
-    }
-}
-
 foreach (array_filter($problems) as $file => $list) {
     fwrite(STDERR, "website/$file\n  " . implode("\n  ", $list) . "\n");
 }
@@ -229,7 +219,7 @@ function linkWorks(string $href, string $html): bool
     if ($hash !== '' && preg_match('~^/(eureka|borders|family-tree)/?$~', $path, $match)) {
         return viewExists($match[1], $hash);
     }
-    return in_array(rtrim($path, '/'), ['', '/novel', '/history', '/eureka', '/borders', '/family-tree', '/photo-gallery', '/map-gallery'], true)
+    return in_array(rtrim($path, '/'), ['', '/novel', '/history', '/eureka', '/borders', '/family-tree'], true)
         || (preg_match('~^/novel/chapter[a-z0-9-]+$~', $path) && is_file("$site$path.md"))
         || historyImage($path) !== null;
 }

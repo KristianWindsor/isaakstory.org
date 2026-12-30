@@ -57,8 +57,6 @@
     margin-top: .5rem;
 }
 
-.home footer { font-size: .85rem; }
-
 @media (max-width: 700px) {
     .home h1 { font-size: 1.95rem; }
     .home header { margin-bottom: 2rem; }

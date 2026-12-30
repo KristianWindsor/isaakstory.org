@@ -1,6 +1,6 @@
 # IsaakStory.org
 
-[Website](https://isaakstory.org/) · [Research](research/) · [Photographs](https://isaakstory.org/photo-gallery) · [Maps](https://isaakstory.org/map-gallery)
+[Website](https://isaakstory.org/) · [Research](research/)
 
 IsaakStory is an ongoing family history project documenting the lives and migrations of the Isaak family over more than two centuries.
 

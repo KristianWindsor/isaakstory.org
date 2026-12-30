@@ -12,10 +12,10 @@ export class Tour {
    * camera. `year` and `show` read and change the survey, `fetch` loads one
    * ahead of time and `label` names it. `beside` stands the visitor by a
    * photographer. `clear` puts away a panel, map or ride,
-   * and `busy` tells whether one is out. `say` shows a hint.
+   * and `busy` tells whether one is out.
    */
-  constructor({ tour, sources, controls, album, finder, year, show, fetch, label, beside, clear, busy, compact, say }) {
-    Object.assign(this, { sources, controls, album, finder, year, show, fetch, label, beside, clear, busy, compact, say });
+  constructor({ tour, sources, controls, album, finder, year, show, fetch, label, beside, clear, busy, compact }) {
+    Object.assign(this, { sources, controls, album, finder, year, show, fetch, label, beside, clear, busy, compact });
     this.places = tour.places;
     this.minutes = tour.minutes;
     this.stops = tour.stops;
@@ -26,14 +26,12 @@ export class Tour {
     $('tour-start').onclick = () => this.visit(Math.max(0, this.index), true);
     $('tour-restart').onclick = () => this.visit(0, true);
     $('tour-leave').onclick = () => this.leave();
-    $('tour-back').onclick = () => this.visit(this.index - 1);
-    $('tour-next').onclick = e => {
-      if (this.index + 1 < this.stops.length) this.visit(this.index + 1);
-      else if (e.detail < 2) this.finish(); // a double click on the stop before should not end the tour
-    };
+    $('tour-back').onclick = () => this.turn(-1);
+    $('tour-next').onclick = () => this.turn(1);
     $('tour-show').onclick = () => this.point($('tour-show').getAttribute('aria-pressed') !== 'true');
     $('tour-retry').onclick = () => this.visit(this.index, true);
     addEventListener('keydown', e => this.key(e));
+    addEventListener('keydown', e => this.step(e), true); // ahead of walking and of the photograph's own arrows
     this.invite();
   }
 
@@ -55,7 +53,7 @@ export class Tour {
     if (focus) $('tour-title').focus({ preventScroll: true });
     const photo = album.views.find(v => v.id === stop.photo);
     // The next stop's scan and survey can load while the visitor reads this one.
-    const next = this.stops[index + 1], ahead = album.views.find(v => v.id === next?.photo);
+    const next = this.stops[(index + 1) % this.stops.length], ahead = album.views.find(v => v.id === next?.photo);
     if (ahead) new Image().src = ahead.src;
     if (next) this.fetch(next.year);
 
@@ -141,13 +139,6 @@ export class Tour {
     this.pause();
   }
 
-  finish() {
-    this.index = -1;
-    this.leave();
-    $('view').focus({ preventScroll: true });
-    this.say('The town is yours. ' + (this.controls.walking ? 'Tap the ground or use the arrows to walk, or press Rise to go up.' : 'Choose a building, or press Walk to step into the street.'), 9000);
-  }
-
   invite() {
     const begun = this.index >= 0;
     $('tour-start').querySelector('strong').textContent = begun ? 'Resume the tour' : 'Take a guided tour';
@@ -158,15 +149,27 @@ export class Tour {
 
   key(e) {
     if (!this.open || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
-    const { album } = this, side = { ArrowLeft: -5, ArrowRight: 5 }[e.key];
+    const { album } = this;
     if (e.key === 'Escape') {
       e.preventDefault();
       if (album.dialog.open && !$('photo-info').hidden) album.about(false);
       else this.leave();
-    } else if (side && album.dialog.open && album.ready && $('tour').contains(e.target)) {
-      e.preventDefault();
-      album.mix(album.split + side);
     }
+  }
+
+  /** Go to the stop before or after, from the first round to the last and back. */
+  turn(by) {
+    const n = this.stops.length;
+    this.visit((this.index + by + n) % n);
+  }
+
+  /** ← and → turn wherever the keyboard is. */
+  step(e) {
+    const by = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (!by || !this.open || e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.('input, select, textarea, #photo-info')) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (!e.repeat) this.turn(by);
   }
 
   // ---- The card -----------------------------------------------------------
@@ -190,7 +193,6 @@ export class Tour {
       const { title, url, repo: file } = this.sources[id];
       return [...(i ? [' · '] : []), link(title, url || repo + file)];
     }));
-    $('tour-back').hidden = !index;
     $('tour-next').querySelector('span').textContent = stop.next;
     $('tour').hidden = false;
     $('tour-text').scrollTop = 0;
