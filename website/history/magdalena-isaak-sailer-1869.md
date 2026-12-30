@@ -55,7 +55,7 @@ Albert and the four youngest were born in North Dakota. The three between them w
 
 ## References
 
-[^spring]: [*Eureka Post*, May 6, 1904, p. 1](https://www.loc.gov/resource/sn99062853/1904-05-06/ed-1/?sp=1), “Mr. and Mrs. Adam Sailer.” · [Transcription](../../research/sources/dakota/newspapers/eureka-post-isaak-family-notices-1903-1904.md#may-6-1904)
+[^spring]: [*Eureka Post*, May 6, 1904, p. 1](https://www.loc.gov/resource/sn99062853/1904-05-06/ed-1/?sp=1), “Mr. and Mrs. Adam Sailer.” · [Transcription](../../research/sources/dakota/newspapers/eureka-post-isaak-family-notices-1902-1907.md#may-6-1904)
 [^ledger]: [Obituary of Gottlieb Isaak](../../research/sources/dakota/gottlieb-isaak-1834-1921-obituary.md), *Tripp Ledger*, January 27, 1921.
 [^letter]: Erma and Otto Wenzel, [letter to the Isaak descendants](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), preceding the autobiography. · [Archived copy](../../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)
 [^birth]: [Bessarabian village births, 1860s](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt), “Isaak, Magdalena”, and [Sofiental births](https://www.blackseagr.org/pdfs/st-petes/sofiental-births-1868-1869.pdf), p. 637, no. 2. · [Parish records](../../research/sources/bessarabia/sofiental-births-deaths-1862-1885.md#births) · [Research notes](../../research/dossiers/people/magdalena-isaak-sailer-1869.md#from-sofiental-to-mannhaven)

@@ -175,11 +175,30 @@ Allegra wrote that her father built an apartment above the store “in preparati
 
 **What the census adds.** In January 1920 Albert and Eva had a household of their own, no. 97, apart from his mother. In 1930 they were in the same ward. Neither sheet gives a street address.[^c20][^c30]
 
-**A couple lived in the building in 1905.** Andreas Ottenbacher married Elisabeth Schmidt at Zion on Sunday, 22 October 1905. The *Post* wrote that they had “set up [their] little love nest in the David Isaak building”.[^newlyweds] The shop filled the ground floor, so they probably lived upstairs. If so, somebody had made rooms there long before Albert’s apartment. An Andreas Ottenbacher was a partner in the rival Golden Rule by 1909 and may be the same man.[^rival]
+**Rooms were let there long before Albert’s apartment.** Eight sets of lodgers turn up in the two *Posts* between 1902 and 1909:
 
-**A family moved in that November.** On 29 November the *Post* reported that Andreas Kalbach, his wife and two children, just come from South Russia, had settled “in the D. Isaak building on Main Street”.[^kalbach] Two households within six weeks point to several rooms upstairs, unless the Ottenbachers had already left.
+| Reported | Who | The paper’s words |
+|---|---|---|
+| 3 October 1902 | W. F. Brown, who had a part in new banks at Hague and Linton and bought grain along the new railroad, with his family for the winter | “rooms … in the Isaak building”[^brown] |
+| 25 November 1904 | Rev. J. P. Schell | “the south west room of the Isaak building”[^schell] |
+| 24 February 1905 | Emil Dierenfeldt, who had just sold his house | “rooms in the Isaak building”[^dierenfeldt] |
+| 7 and 14 July 1905 | François Martin, editor of the German *Post*, his wife and their daughter Dora, until they found a house | “rooms in the Isaak building”[^martin] |
+| 25 October 1905 | Andreas Ottenbacher and Elisabeth Schmidt, married at Zion on Sunday the 22nd | “set up [their] little love nest in the David Isaak building”[^newlyweds] |
+| 29 November 1905 | Andreas Kalbach, his wife and two children, just come from South Russia | “in the D. Isaak building on Main Street”[^kalbach] |
+| 22 February 1907 | Mr. and Mrs. Jacob Klein, who had moved to Eureka that Tuesday | “rooms in the David Isaak building at corner of Main and Second streets”[^klein-1907] |
+| 30 December 1909 | Mr. and Mrs. David Klein | “the second floor of the house belonging to David Isaak”[^klein-1909] |
 
-No other resident before 1919 is known. A museum photograph places the wireless room there before the war.[^room]
+**“The Isaak building” was David’s, at least from 1904.** [John Isaak’s old store](eureka-south-dakota.md#john-isaaks-store) had been moved off Main that June, and Solomon’s place was “the Isaak & Keim Bros. building”.[^keim-building] John’s store was still on Main in 1902, so the Browns could have wintered in either.
+
+The shop filled the ground floor, so the rooms were upstairs, as the notice of 1909 says. Four sets of lodgers in 1905 alone point to several of them.
+
+**The Kleins were very likely David’s nephews**, sons of his sister Regina. The names, ages and weddings fit, and in 1910 the two couples were neighbors. The other Jacob Klein in town had [lived there since 1905](../../sources/dakota/eureka-1887-1937.md#jacob-l-klein). The paper doesn’t mention the kinship. See [the Klein children](../people/gottlieb-isaak-1834.md#when-did-they-head-north).
+
+**Martin wrote the [history of the Isaaks](../../sources/dakota/newspapers/die-eureka-post-1905-12-20-isaak-family.md)** that the German *Post* printed that December. As David’s lodger he could easily have learned it from the family.
+
+An Andreas Ottenbacher was a partner in the rival Golden Rule by 1909 and may be the same man.[^rival] A museum photograph places the wireless room upstairs before the war.[^room]
+
+These notices came from a search of both papers for “Isaak building” and “David Isaak”, 1898–1922. The exact phrase missed three of them, so there may have been more lodgers.
 
 ## The radio station
 
@@ -257,6 +276,13 @@ Another five-and-ten, the **Ben Franklin Store**, advertised in the next availab
 [^storage]: *Die Eureka Post*, [6 September 1905, p. 7](../../sources/dakota/newspapers/die-eureka-post-1905-09-david-isaak.md). For the branch: 7 June 1905, [p. 5](https://www.loc.gov/resource/sn99062854/1905-06-07/ed-1/?sp=5), “Charles Stenberg”, [English](../../sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910.md#june-7-1905).
 [^polk]: R. L. Polk & Co., [Dakota gazetteer, 1906–1907](../../sources/dakota/polk-gazetteer-eureka-1888-1906.md), pp. 2110–2111.
 [^rival]: *Die Eureka Post*, [28 October 1909, p. 5](https://www.loc.gov/resource/sn99062854/1909-10-28/ed-1/?sp=5), advertisement of the Golden Rule. Read on the page scan.
+[^brown]: *Eureka Post*, 3 October 1902, [p. 1](https://www.loc.gov/resource/sn99062853/1902-10-03/ed-1/?sp=1), “Mr. W. F. Brown”. [Transcription](../../sources/dakota/newspapers/eureka-post-isaak-family-notices-1902-1907.md#october-3-1902).
+[^schell]: *Eureka Post*, 25 November 1904, [p. 1](https://www.loc.gov/resource/sn99062853/1904-11-25/ed-1/?sp=1), “Rev. J. P. Schell”. [Transcription](../../sources/dakota/newspapers/eureka-post-isaak-family-notices-1902-1907.md#november-25-1904).
+[^dierenfeldt]: *Eureka Post*, 24 February 1905, [p. 1](https://www.loc.gov/resource/sn99062853/1905-02-24/ed-1/?sp=1), “Emil Dierenfeldt moved Monday”. [Transcription](../../sources/dakota/newspapers/eureka-post-1905-isaak-houses.md#february-24).
+[^martin]: *Eureka Post*, [7 July](https://www.loc.gov/resource/sn99062853/1905-07-07/ed-1/?sp=1) and [14 July 1905](https://www.loc.gov/resource/sn99062853/1905-07-14/ed-1/?sp=1), p. 1, “The family of Editor Francois Martin” and “Mrs. Francis Martin and daughter Dora”. [Transcription](../../sources/dakota/newspapers/eureka-post-isaak-family-notices-1902-1907.md#july-7-1905).
+[^keim-building]: *Eureka Post*, [13 April 1906, p. 1](https://www.loc.gov/resource/sn99062853/1906-04-13/ed-1/?sp=1), and [14 September 1906, p. 3](https://www.loc.gov/resource/sn99062853/1906-09-14/ed-1/?sp=3), “the Isaak & Keim Brothers’ building”, on the polling place of the second ward.
+[^klein-1907]: *Eureka Post*, 22 February 1907, [p. 1](https://www.loc.gov/resource/sn99062853/1907-02-22/ed-1/?sp=1), “Mr. and Mrs. Jacob Klein”. [Transcription](../../sources/dakota/newspapers/eureka-post-isaak-family-notices-1902-1907.md#february-22-1907).
+[^klein-1909]: *Die Eureka Post*, 30 December 1909, [p. 5](https://www.loc.gov/resource/sn99062854/1909-12-30/ed-1/?sp=5), “Herr und Frau David Klein”. [German](../../sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910-de.md#30-dezember-1909) and [English](../../sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910.md#december-30-1909).
 [^ad-1906]: *Die Eureka Post*, 25 April 1906, p. 8, [image 9](https://www.loc.gov/resource/sn99062854/1906-04-25/ed-1/?sp=9), “Aufgepaßt.” [German](../../sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910-de.md#25-april-1906) and [English](../../sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910.md#april-25-1906). The Christmas version is in the issue of 20 December 1905, [p. 10, image 11](https://www.loc.gov/resource/sn99062854/1905-12-20/ed-1/?sp=11), [English](../../sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910.md#december-20-1905).
 [^family-1905]: *Die Eureka Post*, 20 December 1905, [image 8](https://www.loc.gov/resource/sn99062854/1905-12-20/ed-1/?sp=8), columns 4–5, “Die Familie Isaak”. [German](../../sources/dakota/newspapers/die-eureka-post-1905-12-20-isaak-family-de.md#die-familie-isaak) and [English](../../sources/dakota/newspapers/die-eureka-post-1905-12-20-isaak-family.md#the-isaak-family).
 [^kalbach]: *Die Eureka Post*, 29 November 1905, [p. 4](https://www.loc.gov/resource/sn99062854/1905-11-29/ed-1/?sp=4), “Andreas Kalbach nebst Frau”. [German](../../sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910-de.md#29-november-1905) and [English](../../sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910.md#november-29-1905).

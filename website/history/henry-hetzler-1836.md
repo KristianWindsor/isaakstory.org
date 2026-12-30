@@ -10,17 +10,17 @@ facts:
 ---
 # Henry Hetzler
 
-Henry Hetzler (1836–1903) was a carpenter from Prussia who fought for the Union in the Civil War and became a German Congregational minister. He preached in Iowa and then among German settlers from Russia in Dakota Territory, where he served churches around Scotland and [Eureka](eureka-south-dakota.md). He and his first wife, [Mary Brünger](mary-bruenger-hetzler-1840.md), were the parents of [Hanna](hanna-hetzler-isaak-1861.md), who married [David Isaak](david-isaak-1860.md).
+Henry Hetzler (1836–1903) was a carpenter from Waldeck, Germany, who fought for the Union in the Civil War and became a German Congregational minister. He preached in Iowa and then among German settlers from Russia in Dakota Territory, where he served churches around Scotland and [Eureka](eureka-south-dakota.md). He and his first wife, [Mary Brünger](mary-bruenger-hetzler-1840.md), were the parents of [Hanna](hanna-hetzler-isaak-1861.md), who married [David Isaak](david-isaak-1860.md).
 
 ## Carpenter at La Grange
 
-Henry came to America in 1852 and settled at La Grange, Missouri, a town on the Mississippi River in Lewis County.[^obituary] On November 1, 1857, he married [Mary Brünger](mary-bruenger-hetzler-1840.md), who lived there and was also from Prussia.[^marriage] By 1860 he was a carpenter and owned $700 in real estate.[^census-1860]
+Henry was born in May 1836[^census-1900] in Waldeck, a small German principality.[^roll] He came to America in 1852 and settled at La Grange, Missouri, a town on the Mississippi River in Lewis County.[^obituary] On November 1, 1857, he married [Mary Brünger](mary-bruenger-hetzler-1840.md), who lived there and was from Prussia.[^marriage][^census-1870] By 1860 he was a carpenter and owned $700 in real estate.[^census-1860]
 
 Their first five children, Mary, Hanna, Henry, Matilda and Amelia, were born in Missouri. August and Eli, later known as John, were born in Iowa.[^census-1870][^census-1880][^will]
 
 ## Civil War
 
-Henry enlisted in 1861[^obituary] and served as a private in Company K of the 21st Missouri Infantry,[^soldier] a company raised in Lewis County. On April 6, 1862, at the Battle of Shiloh, the regiment marched out early in the morning to meet the Confederate attack.[^company] A bullet struck the New Testament in Henry’s vest pocket and glanced off, and the book saved his life. He was discharged in February 1865.[^obituary]
+Henry enlisted on July 15, 1861,[^roll] and served as a private in Company K of the 21st Missouri Infantry,[^soldier] a company raised in Lewis County. On April 6, 1862, at the Battle of Shiloh, the regiment marched out early in the morning to meet the Confederate attack.[^company] A bullet struck the New Testament in Henry’s vest pocket and glanced off, and the book saved his life.[^obituary] He was discharged on February 11, 1865.[^roll]
 
 Hanna’s granddaughter [Allegra McBirney](allegra-mcbirney-1927.md) told the story too. In her version Henry volunteered “because of his deep desire to preserve unity in his new country,” carried the book in his shirt pocket and became a preacher in gratitude.[^allegra]
 
@@ -60,13 +60,14 @@ On January 19, 1904, the German Congregational St. Paul’s Church of Eureka was
 
 ## References
 
+[^census-1900]: [1900 census, Eureka](https://archive.org/details/12thcensusofpopu1552unit/page/n86/mode/1up), sheet 3B, lines 88–89. · [Transcription](../../research/sources/dakota/henry-hetzler-family-census-1860-1900.md)
+[^roll]: Descriptive roll of Company K, 21st Missouri Infantry, [privates](https://web.archive.org/web/20040523093337/http://mo21infantry.tripod.com:80/21cokpriv.htm), “Hetzler, Henry,” transcribed by Brenda Schnurrer. The censuses of 1860 and 1870 give Prussia as his birthplace. · [Research notes](../../research/dossiers/people/henry-hetzler-1836.md#origins)
 [^obituary]: [“Rev. Henry Hetzler Passes Away,”](https://www.loc.gov/resource/sn99062853/1903-10-16/ed-1/?sp=1) *Eureka Post*, October 16, 1903, p. 1. · [Transcription](../../research/sources/dakota/newspapers/eureka-post-hetzler-family-notices-1902-1907.md#october-16-1903)
 [^marriage]: Lewis County MOGenWeb, [marriages, 1851–1860](https://lewis.mogenweb.org/mgs1851-1860.html), Marriage Book 2, p. 264, under Wetzler. · [Transcription](../../research/sources/dakota/lewis-county-missouri-hetzler-bruenger-marriages-1857.md)
-[^census-1860]: [1860 census, La Grange, Missouri](https://archive.org/details/populationschedu629unit/page/n279/mode/1up), dwellings 870–871. · [Transcription](../../research/sources/dakota/henry-hetzler-family-census-1860-1900.md)
 [^census-1870]: [1870 census, La Grange, Missouri](https://archive.org/details/populationschedu0787unit/page/n533/mode/1up), p. 16, lines 32–37. · [Transcription](../../research/sources/dakota/henry-hetzler-family-census-1860-1900.md)
+[^census-1860]: [1860 census, La Grange, Missouri](https://archive.org/details/populationschedu629unit/page/n279/mode/1up), dwellings 870–871. · [Transcription](../../research/sources/dakota/henry-hetzler-family-census-1860-1900.md)
 [^census-1880]: [1880 census, Muscatine, Iowa](https://archive.org/details/10thcensus0358unit/page/n347/mode/1up), Second Ward, p. 16, lines 25–31. · [Transcription](../../research/sources/dakota/henry-hetzler-family-census-1860-1900.md)
 [^will]: “Notice of Application for Probate of Will,” *Eureka Post*, [October 23, 1903, p. 4](https://www.loc.gov/resource/sn99062853/1903-10-23/ed-1/?sp=4), and “Mr. and Mrs. John E. Hetzler,” [p. 1](https://www.loc.gov/resource/sn99062853/1903-10-23/ed-1/?sp=1). · [Transcription](../../research/sources/dakota/newspapers/eureka-post-hetzler-family-notices-1902-1907.md#october-23-1903) · [Research notes](../../research/dossiers/people/henry-hetzler-1836.md#j-e-hetzler-of-the-hardware-store)
-[^census-1900]: [1900 census, Eureka](https://archive.org/details/12thcensusofpopu1552unit/page/n86/mode/1up), sheet 3B, lines 88–89. · [Transcription](../../research/sources/dakota/henry-hetzler-family-census-1860-1900.md)
 [^allegra]: Allegra McBirney, [“Grandfather Isaak’s General Store,”](../../research/sources/dakota/grandfather-isaaks-general-store.md) family memoir.
 [^soldier]: National Park Service, Soldiers and Sailors Database, [Henry Hetzler](https://www.nps.gov/civilwar/search-soldiers-detail.htm?soldierId=F87B36A8-DC7A-DF11-BF36-B8AC6F5D926A), 21st Missouri Infantry. · [Research notes](../../research/dossiers/people/henry-hetzler-1836.md#the-civil-war)
 [^company]: [*History of Lewis, Clark, Knox and Scotland Counties, Missouri*](https://archive.org/details/historyoflewiscl00good/page/n110/mode/1up) (Goodspeed, 1887), pp. 103–104.

@@ -18,7 +18,7 @@ Hanna Hetzler Isaak (1861–1944) was a minister’s daughter from Missouri who 
 
 ## A minister’s daughter
 
-Hanna Katharina Friederika Hetzler[^family-1905] was born on February 24, 1861,[^obituary] in La Grange, Missouri, on the Mississippi River.[^census-1870][^census-1900] She was the second child of [Henry Hetzler](henry-hetzler-1836.md), a carpenter, and [Mary Brünger](mary-bruenger-hetzler-1840.md), both immigrants from Prussia.[^census-1870] As a girl she went by Annie.[^census-1870][^census-1880]
+Hanna Katharina Friederika Hetzler[^family-1905] was born on February 24, 1861,[^obituary] in La Grange, Missouri, on the Mississippi River.[^census-1870][^census-1900] She was the second child of [Henry Hetzler](henry-hetzler-1836.md), a carpenter, and [Mary Brünger](mary-bruenger-hetzler-1840.md), both immigrants from Germany.[^census-1870] As a girl she went by Annie.[^census-1870][^census-1880]
 
 By the time she was twelve her father was a missionary preacher at Sherrill’s Mound, Iowa.[^sherrill] The family then lived in Muscatine, where Hanna was still at home at nineteen with two sisters and two brothers.[^census-1880] She had seven years of schooling.[^census-1940]
 

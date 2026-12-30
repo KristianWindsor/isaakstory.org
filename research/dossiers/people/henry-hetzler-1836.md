@@ -30,11 +30,11 @@ places:
 
 Last researched 2026-12-29.
 
-Henry was a carpenter from Prussia who became a German Congregational minister. He and Mary raised their children at **La Grange, Missouri**, not Illinois, then moved through Iowa parsonages to Dakota. Their daughter [Hanna](hanna-hetzler-isaak-1861.md) married David Isaak. The household can be followed through four censuses, and Henry’s own letter of 1895 gives the day Mary died, **31 January 1890**.[^census][^letter]
+Henry was a carpenter from **Waldeck** in Germany who became a German Congregational minister. He and Mary raised their children at **La Grange, Missouri**, not Illinois, then moved through Iowa parsonages to Dakota. Their daughter [Hanna](hanna-hetzler-isaak-1861.md) married David Isaak. The household can be followed through four censuses, and Henry’s own letter of 1895 gives the day Mary died, **31 January 1890**.[^census][^letter]
 
 Mary was born **Maria Brünger** and married him at the start of November 1857.[^marriage]
 
-His obituary in the *Eureka Post* settles what this file had left open. Henry died on **Tuesday, 13 October 1903**. He had served in the **21st Missouri Infantry**, and at Shiloh a New Testament in his pocket turned a bullet aside, much as the family told it.[^obit] The notice of his will names all seven children. One of them, **John E. Hetzler**, was David’s partner in the [hardware store](#j-e-hetzler-of-the-hardware-store).[^will]
+His obituary in the *Eureka Post* settles what this file had left open. Henry died on **Tuesday, 13 October 1903**. He had served in the **21st Missouri Infantry**, as [the army’s roll](#the-civil-war) confirms, and at Shiloh a New Testament in his pocket turned a bullet aside, much as the family told it.[^obit] The notice of his will names all seven children. One of them, **John E. Hetzler**, was David’s partner in the [hardware store](#j-e-hetzler-of-the-hardware-store).[^will]
 
 Mary’s parents and both graves are still unproven.
 
@@ -47,6 +47,7 @@ The family knows him as John Henry Hetzler, 1836–1903. Most records say only H
 | Record | What ties it to the next |
 |---|---|
 | 1860, La Grange: **John H** Hetzler, 25, carpenter, Prussia, with Mary, 21, and Mary, 2[^census] | Same town, trade, wife and eldest child as 1870 |
+| 1861–65, army roll: **Henry** Hetzler, 25, married, carpenter, of La Grange[^roll] | Same town and trade, and born about 1836 |
 | 1869, La Grange: **Henry** Hetzler, a first member of the German Congregational church[^goodspeed] | Same town and denomination |
 | 1870, La Grange: Henry, 34, carpenter, with Mary, 30, Mary, Annie, Henry and Matilda[^census] | Annie and Matilda recur in 1880 |
 | 1880, Muscatine: Henry, 44, “Ger. Congregational Minister,” with Mary, 40, Amelia, Annie, Matilda, August and Eli[^census] | The yearbooks list Henry Hetzler at Muscatine, then at Scotland and Eureka |
@@ -61,16 +62,18 @@ This is **established**. The name John Henry rests on the 1860 census and the Le
 ### Other men of the name
 
 - **Henry Hetzler of Appanoose County, Iowa**, also born in 1836, husband of Barbara Burkheiser. He is on the same 1880 index as ours, in another county, with his own household.[^namesake]
-- **Heinrich Gustav Ludwig Hetzler of Canton, Lewis County, Missouri**, husband of Barbara Brosi, with a daughter Dora.[^dora] The 1880 index has him as **Louis Heitzler**, 38, born in Prussia, with Barbara, 31, and seven children, including Dora, 5, and John, 4.[^canton] He could be a relative. His son John was once a candidate for [J. E. Hetzler](#j-e-hetzler-of-the-hardware-store).
+- **Heinrich Gustav Ludwig Hetzler of Canton, Lewis County, Missouri**, husband of Barbara Brosi, with a daughter Dora.[^dora] The 1880 index has him as **Louis Heitzler**, 38, born in Prussia, with Barbara, 31, and seven children, including Dora, 5, and John, 4.[^canton] He is very likely the **Lewis Hetzler** of [Henry’s army company](#the-civil-war), a single teamster of 18 living at Canton. Lewis was born in Waldeck like Henry and enlisted on the same day, so they were probably related. No record says how.[^roll] His son John was once a candidate for [J. E. Hetzler](#j-e-hetzler-of-the-hardware-store).
 - **Two more in Lewis County in 1880.** Charles Heitzler, 46, born in Prussia, at Canton, and Henry Hetzler, 29, born in Missouri, in Union Township.[^lewis1880]
 
 ## Origins
 
-The 1860 and 1870 censuses give **Prussia** for both Henry and Mary. Later ones say Germany. His obituary has him come to America in **1852** and settle at La Grange.[^obit] The 1900 census gives 47 years in the country, which fits a crossing late in 1852 or early in 1853. The arrival year itself is written over.[^census]
+**Henry was born in Waldeck.** The army’s roll gives “Waldeck, Germany” for him and for Lewis Hetzler.[^roll] Waldeck was a small principality with a town of the same name. Prussia took over its administration in 1868 and absorbed it in 1929.[^waldeck] The censuses of 1860 and 1870 give **Prussia** for both Henry and Mary, and later ones say Germany.[^census] The roll is the better witness. It gives other Germans in the company a town and then “Prussia, Germany”, so the clerk had room for both and didn’t write Prussia for the Hetzlers.
+
+His obituary has him come to America in **1852** and settle at La Grange.[^obit] The 1900 census gives 47 years in the country, which fits a crossing late in 1852 or early in 1853. The arrival year itself is written over.[^census]
 
 A **William Hetzler, 76, born in Prussia**, was living in La Grange in 1860 at the end of the household just before dwelling 907. The family there is written Scheller or Schiller. He is old enough to be Henry’s father or grandfather. Nothing states a relationship.[^census]
 
-I found no village. The church registers behind the Lewis County page may name one.
+I found no village. The church registers behind the Lewis County page may name one. A printed list of emigrants from the town of Landau in Waldeck has no Hetzler.[^landau] It was drawn from one volume of a series of local family books, and the others may have him.
 
 ## Marriage and Mary’s family
 
@@ -132,15 +135,19 @@ Allegra McBirney wrote that her great-grandfather volunteered “because of his 
 
 **His obituary bears her out.** “In 1861 he enlisted in the 21st Missouri, receiving his discharge on Feby, 1865. At the battle of Shiloh his life was saved by the new Testament which he carried in his vest pocket, the bullet glancing harmlessly from it.”[^obit] The paper came out three days after he died, and the details must have come from him or his family. It shows that the story was already told in 1903. It isn’t a second witness to the battle. The two versions differ over the pocket.
 
-**He is therefore the Henry Hetzler who was a private in Company K, 21st Missouri Infantry.**[^nps] It is the only Missouri entry for the name in the Park Service index. Company K was the second of two companies raised in **Lewis County**. The county history calls the regiment “the first Federal regiment to become engaged” at Shiloh, on 6 April 1862. The colonels’ reports on the same pages are more exact. Five of its ten companies marched out at about six in the morning to support pickets of the 12th Michigan, who had already been “attacked and driven in.” The other five soon joined them. The reports don’t say in which half Company K was.[^goodspeed] The regiment also fought at Corinth and Tupelo, and at Fort Blakely two months after Henry’s discharge.[^holman][^terms]
+**He is therefore the Henry Hetzler who was a private in Company K, 21st Missouri Infantry.**[^nps] It is the only Missouri entry for the name in the Park Service index.
 
-**The dates fit a man who served three years and didn’t re-enlist.** The regiment was formed in the winter of 1861–62 from home guards raised the summer before. Most of its men re-enlisted and served until 1866. The others were discharged when their three years were up. Three officers left for that reason on 11 February 1865 and a fourth on 3 February.[^terms]
+**The company’s descriptive roll confirms it.** Henry was 25, a married carpenter living at La Grange, five feet eight inches tall, with light hair, gray eyes and a light complexion. He enlisted on **15 July 1861**, was mustered in at Canton on **5 February 1862** and was discharged on **11 February 1865**.[^roll] Age, trade, town and marriage match the censuses. The years of enlistment and discharge match the obituary.
+
+Company K was the second of two companies raised in **Lewis County**. The county history calls the regiment “the first Federal regiment to become engaged” at Shiloh, on 6 April 1862. The colonels’ reports on the same pages are more exact. Five of its ten companies marched out at about six in the morning to support pickets of the 12th Michigan, who had already been “attacked and driven in.” The other five soon joined them. The reports don’t say in which half Company K was.[^goodspeed] The regiment also fought at Corinth and Tupelo, and at Fort Blakely two months after Henry’s discharge.[^holman][^roll]
+
+**He served three years and didn’t re-enlist.** The regiment was formed in the winter of 1861–62 from home guards raised the summer before. Most of its men re-enlisted and served until 1866. The others were discharged when their three years were up. Of the 88 privates on the roll, 25 were discharged on the same day as Henry.[^roll] So were three of the regiment’s officers.[^terms]
 
 The index entry adds “See also 24 Mo. Inf.” In March 1864, when the veterans went home on furlough, about a hundred men who hadn’t re-enlisted and 140 recruits were attached to the 24th Missouri. They went on the Red River Campaign, were at Pleasant Hill and returned to their own regiment at Vicksburg about 21 June.[^holman] Henry was probably one of them. The regiments met again on 1 February 1865, when two companies of the 24th were merged into the 21st.[^terms]
 
-A Louis Hetzler served in the same regiment.[^nps] He is probably the man at Canton.
+Lewis Hetzler of Canton served in the same company for the same three years. The Park Service index spells him Louis. See [other men of the name](#other-men-of-the-name).[^roll][^nps]
 
-The compiled service record would give Henry’s age, birthplace and trade. A pension file would name the family.
+The compiled service record should say whether Henry was attached to the 24th. A pension file would name the family.
 
 ## Minister in Iowa
 
@@ -220,6 +227,7 @@ The county court set **6 November 1903** at Eureka for proving the will. F. W. S
 |---|---|---|---|
 | *Eureka Post*, October 1903[^obit][^will] | Day and cause of death, army service, both marriages, all seven children | Written in three days, probably from the family. The dates for Eureka and Yankton are wrong or unsupported | Preserved here, scans at the Library of Congress |
 | Letter in *The Home Missionary*, 1895[^letter] | His own account of 1888–95 | Written to supporters. Names neither his wife nor daughter | Preserved here |
+| Roll of Company K, 1861–65[^roll] | His looks, age, trade, birthplace and the days he enlisted, was mustered in and was discharged | A volunteer’s transcription from microfilm, checked against nothing yet | Archived copy. The website is gone |
 | Censuses, 1860–1900[^census] | The household, trades and birthplaces | Ages rounded. No parents named | Extract here, images on Internet Archive |
 | *Congregational Year-Book*, 1880–1905[^yearbooks] | Where he was each year | Printed early in the year. OCR read, not every page image | Internet Archive |
 | Eisenach, 1938[^eisenach] | Pastorates and early Dakota work | Search excerpts only | Borrow at Internet Archive |
@@ -232,7 +240,8 @@ The county court set **6 November 1903** at Eureka for proving the will. F. W. S
 - **Obituary.** Found in the English *Eureka Post* of 16 October 1903. Its German edition is online only from April 1904. The *Kirchenbote*, the German Congregational paper, may have printed the biographical sketch that C. Finger of Davenport read at the funeral. No necrology turned up under Hetzler in the yearbooks of 1904–06. OCR variants weren’t exhausted.
 - **The *Eureka Post*.** A full-text search for Hetzler on 29 December 2026 covered both editions from 1898 to 1912. It found eleven pages in English and nine in German, and every mention on them was read. The machine text misses many names, so more may be there.
 - **Graves.** Two searches of Find a Grave through a search engine found neither. The state cemetery search returned nothing even for names known to be there, so it says nothing about them.
-- **Service.** Order the compiled service record for Henry Hetzler, Co. K, 21st Missouri. It should say whether he was attached to the 24th. The [state’s soldier database](https://s1.sos.mo.gov/records/archives/archivesdb/soldiers/) refused my request.
+- **Service.** Order the compiled service record for Henry Hetzler, Co. K, 21st Missouri. It should say whether he was attached to the 24th. Compare the original roll on FamilySearch film 1021082. The [state’s soldier database](https://s1.sos.mo.gov/records/archives/archivesdb/soldiers/) refused my request.
+- **Waldeck.** Look for Henry, born in May 1836, and Lewis, born about 1843, in the church registers and family books there.
 - **A lot in town.** A tax deed notice of 21 September 1906 is addressed to Christian Wentz and Henry Hetzler. It concerns Lot 9, Block 1 of the original plat of Eureka, taxed in the name of L. Hum[b]ert and sold for unpaid taxes in November 19[0]3.[^tax] Henry may have owned it. Look in the deeds.
 - **Maria’s homestead.** Look for a patent to Mary or Maria Hetzler near Leipzig, North Dakota, then in Morton County, filed about 1904. The land entry file could name her family.
 - **Not searched:** the probate file, land entry files for the three patents, McPherson County deeds, the 1890 veterans schedule, Mary Jasman and the 1910 census for Maria.
@@ -242,12 +251,15 @@ The county court set **6 November 1903** at Eureka for proving the will. F. W. S
 
 [^census]: [Extract from the 1860, 1870, 1880 and 1900 censuses](../../sources/dakota/henry-hetzler-family-census-1860-1900.md), with links to each page image. Compare the 1880 index cards, [T750, images n860–861](https://archive.org/details/soundex1880ia030/page/n860/mode/1up).
 [^letter]: Rev. Henry Hetzler, [“A Five-Dollar Marriage Fee,”](https://archive.org/details/homemissionaryma68amer/page/n253/mode/1up) *The Home Missionary* 68, October 1895, pp. 336–338. [Transcription](../../sources/dakota/henry-hetzler-home-missionary-letter-1895.md).
+[^waldeck]: Wikipedia, [“Principality of Waldeck and Pyrmont”](https://en.wikipedia.org/wiki/Principality_of_Waldeck_and_Pyrmont).
+[^landau]: H. Gerlinger, [“Hessian-Waldeck Emigrants to the USA around 1850”](https://journals.ku.edu/jgas/article/download/20017/17959), *Journal of German-American Studies* 11, no. 2 (1976), from vol. 9 of the *Waldeckische Ortssippenbücher*.
 [^obit]: *Eureka Post*, 16 October 1903, [p. 1, column 2](https://www.loc.gov/resource/sn99062853/1903-10-16/ed-1/?sp=1), “Rev. Henry Hetzler Passes Away,” two notices of guests below it, and “Card of Thanks” in column 3. [Transcription](../../sources/dakota/newspapers/eureka-post-hetzler-family-notices-1902-1907.md#october-16-1903).
 [^will]: *Eureka Post*, 23 October 1903, [p. 4, column 4](https://www.loc.gov/resource/sn99062853/1903-10-23/ed-1/?sp=4), “Notice of Application for Probate of Will,” and [p. 1, column 1](https://www.loc.gov/resource/sn99062853/1903-10-23/ed-1/?sp=1), “Mr. and Mrs. John E. Hetzler.” [Transcription](../../sources/dakota/newspapers/eureka-post-hetzler-family-notices-1902-1907.md#october-23-1903).
 [^notices]: *Eureka Post*, 1902–07, [thirteen local notices](../../sources/dakota/newspapers/eureka-post-hetzler-family-notices-1902-1907.md), with links to each page.
 [^widow]: *Die Eureka Post*, [17 September 1908, p. 5](https://www.loc.gov/resource/sn99062854/1908-09-17/ed-1/?sp=5), “Frau H. Hetzler reiste Montag nach Leipzig, N. D.”, [1 October 1908, p. 8](https://www.loc.gov/resource/sn99062854/1908-10-01/ed-1/?sp=8), her return, and [25 May 1911, p. 5](https://www.loc.gov/resource/sn99062854/1911-05-25/ed-1/?sp=5), “Eine gemüthliche Nachmittags-Unterhaltung,” and [12 October 1911, p. 5](https://www.loc.gov/resource/sn99062854/1911-10-12/ed-1/?sp=5), “Eine Konferenz der Congregationalisten-Kirche.”
 [^tax]: *Eureka Post*, 21 September 1906, [p. 1, column 6](https://www.loc.gov/resource/sn99062853/1906-09-21/ed-1/?sp=1), “Notice to Owner Before Tax Deed Shall Issue.”
 [^lake]: *Die Eureka Post*, 22 September 1910, [p. 5](https://www.loc.gov/resource/sn99062854/1910-09-22/ed-1/?sp=5), “Während Oliver Soper gestern im Hetzler Lake, nördlich der Stadt, auf der Entenjagd war.”
+[^roll]: Descriptive roll of Capt. Frederick Leeser’s Company K, 21st Missouri Infantry, [privates](https://web.archive.org/web/20040523093337/http://mo21infantry.tripod.com:80/21cokpriv.htm), “Hetzler, Henry” and “Hetzler, Lewis”. Brenda Schnurrer transcribed it from FamilySearch film 1021082 for a website that is gone. Archived copy of 23 May 2004. The film wasn’t checked.
 [^terms]: Goodspeed, [pp. 102–103](https://archive.org/details/historyoflewiscl00good/page/n109/mode/1up), [106](https://archive.org/details/historyoflewiscl00good/page/n113/mode/1up), [107–108](https://archive.org/details/historyoflewiscl00good/page/n114/mode/1up) and [110–111](https://archive.org/details/historyoflewiscl00good/page/n117/mode/1up), “The Twenty-First Missouri Infantry” and the roster, Cols. D. Moore and Edwin Moore, Lts. F. A. Whittemore and Cyrenius Russell.
 [^goodspeed]: [*History of Lewis, Clark, Knox and Scotland Counties, Missouri*](https://archive.org/details/historyoflewiscl00good/page/n199/mode/1up) (Goodspeed, 1887), p. 192, “Salem Church, La Grange,” page image checked, and [pp. 103–104](https://archive.org/details/historyoflewiscl00good/page/n110/mode/1up) on the companies and Shiloh, read in OCR.
 [^marriage]: [Hetzler and Brunger marriages, 1857](../../sources/dakota/lewis-county-missouri-hetzler-bruenger-marriages-1857.md), from Lewis County MOGenWeb, [marriages, 1851–1860](https://lewis.mogenweb.org/mgs1851-1860.html). No other Hetzler, Brunger or Bringer entries on the page.

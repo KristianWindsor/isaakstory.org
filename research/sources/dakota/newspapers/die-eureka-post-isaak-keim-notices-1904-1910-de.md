@@ -23,6 +23,7 @@ source_url_1905_12_20: "https://www.loc.gov/resource/sn99062854/1905-12-20/ed-1/
 source_url_1906_01_10: "https://www.loc.gov/resource/sn99062854/1906-01-10/ed-1/?sp=5"
 source_url_1906_04_25: "https://www.loc.gov/resource/sn99062854/1906-04-25/ed-1/?sp=6"
 source_url_1906_04_25_advertisement: "https://www.loc.gov/resource/sn99062854/1906-04-25/ed-1/?sp=9"
+source_url_1909_12_30: "https://www.loc.gov/resource/sn99062854/1909-12-30/ed-1/?sp=5"
 source_url_1910_06_30: "https://www.loc.gov/resource/sn99062854/1910-06-30/ed-1/?sp=5"
 copyright: "Public domain in the United States (published 1904–1910)."
 place: "Eureka, South Dakota, and Jewell and Wilton, North Dakota"
@@ -38,7 +39,7 @@ related:
   - "die-eureka-post-1905-05-03.md: the whole issue, with the council reports of 14 and 20 April and the machinery advertisement."
   - "die-eureka-post-1905-12-20-isaak-family-de.md: the paper’s history of the family, from the issue with David’s Christmas advertisement."
   - "eureka-post-grain-trade-1902-1906.md: the firm’s news in the English edition."
-  - "eureka-post-isaak-family-notices-1903-1904.md: John Isaak and his store in the English edition."
+  - "eureka-post-isaak-family-notices-1902-1907.md: John Isaak and his store in the English edition."
 ---
 
 # Die Eureka Post, 1904–1910
@@ -484,6 +485,11 @@ Alle Sorten Fenzdraht sind bei mir zu haben.
 Kommt und sprecht bei mir vor.
 
 David Isaak.
+
+## 30. Dezember 1909
+
+<!-- source_page: 5 -->
+— Herr und Frau David Klein zogen in das zweite Stockwerk des dem David Isaak gehörigen Hauses.
 
 ## 30. Juni 1910
 
