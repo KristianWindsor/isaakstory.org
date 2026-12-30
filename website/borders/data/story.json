@@ -105,7 +105,17 @@
     {"year": 1990, "title": "Germany reunites", "text": "East Germany joins the Federal Republic on 3 October. In November Germany and Poland confirm their border on the Oder and Neisse."},
     {"year": 1991, "title": "The Soviet Union breaks up", "text": "Fifteen countries replace it. [Kulm](/history/kulm-bessarabia) and [Sofiental](/history/sofiental-bessarabia), now Pidhirne and Sofiivka, are in independent Ukraine.", "mark": "Soviet breakup"},
     {"year": 1993, "title": "Czechoslovakia splits", "text": "The Czech Republic and Slovakia separate peacefully on 1 January."},
-    {"year": 2000, "title": "After three centuries", "text": "[Pabianice](/history/pabianice) began in Poland and is back there, after Prussian, Russian and German rule. [Kulm](/history/kulm-bessarabia) has been Ottoman, Russian, Romanian, Soviet and Ukrainian."}
+    {"year": 2000, "title": "After three centuries", "text": "[Pabianice](/history/pabianice) began in Poland and is back there, after Prussian, Russian and German rule. [Kulm](/history/kulm-bessarabia) has been Ottoman, Russian, Romanian, Soviet and Ukrainian."},
+    {"year": 2003, "title": "Serbia and Montenegro", "text": "On 4 February Yugoslavia becomes a looser union of its two remaining republics."},
+    {"year": 2006, "title": "Montenegro becomes independent", "text": "Its voters choose independence on 21 May, and it declares it on 3 June. Serbia becomes the union's successor."},
+    {"year": 2008, "title": "Kosovo, Abkhazia and South Ossetia", "text": "Kosovo declares independence from Serbia on 17 February. Serbia does not recognize it. After a five-day war with Georgia in August, Russia recognizes Abkhazia and South Ossetia as independent and keeps its troops there."},
+    {"year": 2014, "title": "Russia annexes Crimea", "text": "Russian troops take over the peninsula, and Russia annexes it on 18 March. Most countries do not recognize the annexation. In the spring Russia and the forces it backs seize parts of the Donetsk and Luhansk regions.", "mark": "Crimea"},
+    {"year": 2015, "title": "A line through the Donbas", "text": "After a new ceasefire agreement at Minsk on 12 February, Russian-led forces take Debaltseve. The front then barely moves for seven years."},
+    {"year": 2022, "title": "Russia invades Ukraine", "text": "The full-scale invasion begins on 24 February. Russia withdraws from the north by April and loses ground near Kharkiv in September and at Kherson in November. On 30 September it claims to annex four regions it holds only in part. [Kulm](/history/kulm-bessarabia) and [Sofiental](/history/sofiental-bessarabia), in the Odesa region, stay in Ukrainian hands.", "mark": "Invasion"},
+    {"year": 2023, "title": "Bakhmut falls", "text": "Russian forces take the town in May. Ukraine's counteroffensive in the summer regains little ground."},
+    {"year": 2024, "title": "Ukraine crosses into Russia", "text": "Russia takes Avdiivka in February. On 6 August Ukrainian forces enter Russia's Kursk region, and at the end of the year they still hold several hundred square kilometers around Sudzha."},
+    {"year": 2025, "title": "Russia retakes the Kursk region", "text": "By March Ukrainian forces have been pushed out of it. In June Russian troops reach the Dnipropetrovsk region. By the count of the Institute for the Study of War, Russia takes 4,831 square kilometers of Ukraine during the year."},
+    {"year": 2026, "title": "The front barely moves", "text": "Russia takes Pokrovsk early in the year, and Ukraine retakes most of the land it had lost in the Dnipropetrovsk region. A three-day truce in May does not stop the fighting. By mid-December, by the count of the Institute for the Study of War, Russia has gained about 113 square kilometers. The map shows the line on 28 December."}
   ],
   "places": [
     {"id": "brandenburg", "name": "Brandenburg", "lon": 13.405, "lat": 52.52, "from": 1751, "to": 1789, "note": "Two family traditions begin here. One names [Andreas Isaak](/history/andreas-isaak-1751), born about 1751, as the father of [Karl Isaak](/family-tree/#person/c117). The other begins with Johann Michel Isaak. No village is known, so the pin marks Berlin, the center of the province."},
@@ -160,6 +170,11 @@
     {"id": "munich", "names": [[1700, "Munich"]], "lon": 11.58, "lat": 48.14, "rank": 2},
     {"id": "leipzig", "names": [[1700, "Leipzig"]], "lon": 12.37, "lat": 51.34, "rank": 3},
     {"id": "belgrade", "names": [[1700, "Belgrade"]], "lon": 20.46, "lat": 44.82, "rank": 2},
-    {"id": "athens", "names": [[1700, "Athens"]], "lon": 23.73, "lat": 37.98, "rank": 2}
+    {"id": "athens", "names": [[1700, "Athens"]], "lon": 23.73, "lat": 37.98, "rank": 2},
+    {"id": "kharkiv", "names": [[1700, "Kharkov"], [1991, "Kharkiv"]], "lon": 36.2304, "lat": 49.9935, "rank": 2},
+    {"id": "donetsk", "names": [[1869, "Yuzovka"], [1924, "Stalin"], [1929, "Stalino"], [1961, "Donetsk"]], "lon": 37.8028, "lat": 48.0159, "rank": 2},
+    {"id": "mariupol", "names": [[1778, "Mariupol"], [1948, "Zhdanov"], [1989, "Mariupol"]], "lon": 37.5498, "lat": 47.0958, "rank": 3},
+    {"id": "kherson", "names": [[1778, "Kherson"]], "lon": 32.59, "lat": 46.66, "rank": 3},
+    {"id": "kursk", "names": [[1700, "Kursk"]], "lon": 36.1874, "lat": 51.7304, "rank": 3}
   ]
 }

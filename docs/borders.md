@@ -2,7 +2,7 @@
 
 Run `php -S localhost:8000 -t website website/index.php` and open [the map](http://localhost:8000/borders/). The [research dossier](../research/dossiers/topics/changing-borders-1700-2000.md#how-the-map-was-made) gives the sources, the lines that were corrected and the known gaps.
 
-A year on the slider means the situation on **31 December**. Visitors can bookmark a year and a place, such as [Kulm in 1856](http://localhost:8000/borders/#1856/kulm). Keep the `id` of a place or city stable. If an [encyclopedia article](history.md) names that `id` under `borders`, the panel links to it.
+The map runs from 1700 to 2026, set by `FIRST` and `LAST` in [atlas.js](../website/borders/js/atlas.js) and [edit-borders.py](../scripts/edit-borders.py). A year on the slider means the situation on **31 December**, but 2026 shows 28 December, the latest day in the data. Visitors can bookmark a year and a place, such as [Kulm in 1856](http://localhost:8000/borders/#1856/kulm). Keep the `id` of a place or city stable. If an [encyclopedia article](history.md) names that `id` under `borders`, the panel links to it.
 
 ## Change the text
 
@@ -30,7 +30,7 @@ Describe the change in a file and run the script on it. This needs [uv](https://
 uv run scripts/edit-borders.py change.json
 ```
 
-The top of [edit-borders.py](../scripts/edit-borders.py) explains the file and has an example. The script edits `map.json` in place, keeps neighboring outlines joined and prints how much land each change covers. It also renumbers the outlines, so the diff is large even for a small change. Commit such an edit on its own and say in the message what moved.
+The top of [edit-borders.py](../scripts/edit-borders.py) explains the file and has an example. A change can give one outline as `area`, or several with holes as `areas`. The script edits `map.json` in place, keeps neighboring outlines joined and prints how much land each change covers. It saves nothing if rebuilding the outlines would change any state's land in any year by more than 5 km² or 0.2 percent. It also renumbers the outlines, so the diff is large even for a small change. Commit such an edit on its own and say in the message what moved.
 
 Add the evidence to the dossier. If the change concerns a town, add the town to the list in [check-borders.php](../scripts/check-borders.php).
 
@@ -43,6 +43,7 @@ The file was built from OpenHistoricalMap and Natural Earth. Coordinates are ten
 - `units` say who holds the land: the code of the state it belongs to, a title if the name in `story.json` doesn’t fit, the code of an occupier or overlord, and a note. Zero means none.
 - `territories` are provinces and autonomous areas.
 - `sides` gives the region to the left and right of each arc, or −1. `outside` holds land beyond the mapped area. `lakes` and `rivers` are drawn on top.
+- `credit` is the notice for the lines in Ukraine since 2022, which come from VIINA under the Open Database License. Keep it, and the credit on the page.
 
 ## Check it
 

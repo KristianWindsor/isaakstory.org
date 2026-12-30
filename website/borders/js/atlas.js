@@ -2,6 +2,8 @@
 import { inYear } from './geo.js';
 
 const STEP = 0.1; // map.json counts in tenths of a kilometer
+// The years on the map. A year shows the situation on 31 December
+export const FIRST = 1700, LAST = 2026;
 
 function points(deltas) {
     const p = new Float32Array(deltas.length);
@@ -69,7 +71,7 @@ export class Atlas {
             if (this.cache.size > 60) this.cache.delete(this.cache.keys().next().value);
             this.cache.set(y, this.regions.map(({ history: h }) => {
                 let at = 0;
-                while (at + 3 < h.length && h[at + 3] <= y - 1700) at += 3;
+                while (at + 3 < h.length && h[at + 3] <= y - FIRST) at += 3;
                 return [h[at + 1], h[at + 2]];
             }));
         }
@@ -89,7 +91,7 @@ export class Atlas {
     // Who held one region, as [from, to, description] for each unbroken stretch
     history(region) {
         const rows = [];
-        for (let year = 1700; year <= 2000; year++) {
+        for (let year = FIRST; year <= LAST; year++) {
             const d = this.describe(region, year), key = d && [d.name, d.territory, d.how].join('|');
             if (rows.length && rows.at(-1).key === key) rows.at(-1).to = year;
             else rows.push({ key, from: year, to: year, ...d });

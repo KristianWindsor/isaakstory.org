@@ -1,7 +1,7 @@
-import { Atlas } from './atlas.js';
+import { Atlas, FIRST, LAST } from './atlas.js';
 import { inYear, project } from './geo.js';
 import { EDGES, FRAME, MapView, color, group, marker, stripes } from './map.js';
-import { Journey, LAST } from '/globe/js/journey.js';
+import { Journey, LAST as STORY_END } from '/globe/js/journey.js';
 import { loadRelief } from './relief.js';
 import { articleOn, fill, readingLink } from '../../history/links.js';
 
@@ -19,7 +19,7 @@ const load = async path => {
 const VIEWS = {
     // Upright screens get the tall view, which keeps Kulm and Sofiental clear of the zoom buttons
     center: [[7, 57], [33, 45.5]], tall: [[13, 57], [32, 43.4]],
-    bessarabia: [[23, 50], [34, 44.2]], europe: [[-9, 62], [42, 36]],
+    bessarabia: [[23, 50], [34, 44.2]], ukraine: [[22.5, 52.6], [40.5, 44.3]], europe: [[-9, 62], [42, 36]],
 };
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const wide = matchMedia('(min-width: 900px)'); // the panel is beside the map, as in borders.css
@@ -56,9 +56,9 @@ function show(name) {
 }
 
 function setYear(next, { quiet = false } = {}) {
-    year = Math.min(2000, Math.max(1700, Math.round(next)));
+    year = Math.min(LAST, Math.max(FIRST, Math.round(next)));
     slider.value = year;
-    slider.style.setProperty('--now', (year - 1700) / 300);
+    slider.style.setProperty('--now', (year - FIRST) / (LAST - FIRST));
     $('year').textContent = year;
     slider.setAttribute('aria-valuetext', `${year}`);
     map.show(year, !quiet && !still.matches);
@@ -97,10 +97,10 @@ function write() {
         const parts = [face(p), el('span', {}, el('b', { textContent: who }), el('small', { textContent: `${place.name}. ${stay.text}` }))];
         return el('li', {}, place.inside ? el('button', { type: 'button', onclick: () => choose(familyPlace(place)) }, ...parts) : el('div', {}, ...parts));
     }));
-    const followed = year >= journey?.people[0].years[0] && year <= LAST;
+    const followed = year >= journey?.people[0].years[0] && year <= STORY_END;
     $('family-note').replaceChildren(...!journey ? [] : here.length
         ? followed ? [el('a', { href: `/globe/#year/${year}`, textContent: `Follow them on the globe in ${year}` })] : []
-        : [year < 1751 ? 'The family’s story here begins about 1751, in Brandenburg.' : `The family’s story here ends in ${LAST}, in Eureka, South Dakota.`]);
+        : [year < 1751 ? 'The family’s story here begins about 1751, in Brandenburg.' : `The family’s story here ends in ${STORY_END}, in Eureka, South Dakota.`]);
     for (const row of $('place').querySelectorAll('li button')) {
         const now = +row.dataset.from <= year && +row.dataset.to >= year;
         if (now) row.setAttribute('aria-current', 'true'); else row.removeAttribute('aria-current');
@@ -170,7 +170,7 @@ function jump(direction) {
 
 // The slider's marks
 for (const { year: y, mark, title } of events) {
-    const at = (y - 1700) / 300;
+    const at = (y - FIRST) / (LAST - FIRST);
     const node = mark
         ? el('button', { title, onclick: () => { stop(); setYear(y); } }, `${y}`, el('span', { textContent: ` ${mark}` }))
         : el('i', { title });
@@ -181,7 +181,7 @@ for (const { year: y, mark, title } of events) {
 // Label the marks that have room, the most important first
 new ResizeObserver(() => {
     const marks = [...$('marks').querySelectorAll('button')], shown = [];
-    const order = [1772, 1815, 1871, 1918, 1945, 1991, 1721, 1795, 1793, 1807, 1939, 1812];
+    const order = [1772, 1815, 1871, 1918, 1945, 2022, 1991, 1721, 1795, 1793, 1807, 1939, 2014, 1812];
     const rank = mark => (order.indexOf(+mark.dataset.year) + 1) || order.length + 1;
     marks.sort((a, b) => rank(a) - rank(b));
     for (const mark of marks) {
@@ -295,8 +295,8 @@ $('farther').onclick = () => map.zoom(1 / 1.5);
 for (const button of $('views').children) button.onclick = () => show(button.dataset.view);
 $('play').onclick = () => {
     if (playing) return stop();
-    if (year >= 2000) setYear(1700, { quiet: true });
-    playing = setInterval(() => { if (year >= 2000) stop(); else setYear(year + 1, { quiet: true }); }, 280);
+    if (year >= LAST) setYear(FIRST, { quiet: true });
+    playing = setInterval(() => { if (year >= LAST) stop(); else setYear(year + 1, { quiet: true }); }, 280);
     $('play').classList.add('playing');
     $('play').lastChild.textContent = 'Pause';
     $('event').setAttribute('aria-live', 'off'); // too fast to read out

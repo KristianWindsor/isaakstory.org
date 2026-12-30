@@ -1,7 +1,7 @@
 ---
 id: "changing-borders-1700-2000"
 type: "topic"
-title: "Changing borders around the Isaak family’s places, 1700–2000"
+title: "Changing borders around the Isaak family’s places, 1700–2026"
 aliases:
   - "Borders of Europe map"
   - "Who ruled Pabianice"
@@ -13,13 +13,16 @@ aliases:
   - "Duchy of Warsaw"
   - "Congress Poland"
   - "Bessarabia border of 1856"
+  - "Russian annexation of Crimea"
+  - "Russian-occupied territories of Ukraine"
+  - "Kursk incursion"
 related_ids:
   - "karl-isaak-1796"
   - "gottlieb-isaak-1834"
   - "bessarabia-to-dakota-1874"
   - "saxon-marches-through-pabianice-1812"
 dates:
-  - "1700–2000"
+  - "1700–2026"
 places:
   - "Pabianice"
   - "Kulm"
@@ -33,9 +36,9 @@ places:
   - "Ottoman Empire"
 ---
 
-# Changing borders around the Isaak family’s places, 1700–2000
+# Changing borders around the Isaak family’s places, 1700–2026
 
-Last researched 2026-12-25.
+Last researched 2026-12-30.
 
 This dossier traces who ruled the places where the Isaaks lived. It also records how the website’s [map of Europe’s borders](../../../website/borders/) was made and how far to trust it.
 
@@ -43,12 +46,13 @@ This dossier traces who ruled the places where the Isaaks lived. It also records
 - **The tsar’s invitation came from the occupying power.** It was addressed on 29 November 1813 to the Germans in the Duchy of Warsaw. Russian troops had held most of the duchy since early that year.[^appeal][^duchy]
 - **Kulm and the site of Sofiental stayed Russian in 1856.** The strip that went to Moldavia ended about 35 km from Kulm and 17 km from Sofiental, by [my measurement](#the-border-of-1856). A Russian government list made after the change names both villages.[^list-1859] In the spring of 1878, Izmail was a Romanian town.
 - **Prussia’s kings were kings “in” Prussia until 1772.** Before then the western half of the old Prussian lands belonged to Poland.[^king-in]
+- **Kulm and Sofiental were never occupied after 2014.** [Since 2000](#since-2000) covers the new borders and how the front lines were drawn.
 
 The least certain parts of the map don’t affect who ruled the family’s homes while they lived there. The new Russian border of 1793 could be off by about 25 km in its southern half, the line around the Budjak before 1812 is a reconstruction, and the front lines of both world wars are approximate.
 
-**Resume here.** Look for the map attached to the treaty of 22 July 1793, or another large-scale map of that decade. Check it against the [border from Nesvizh through Pinsk to Kuniv](#lines-corrected-or-drawn).
+**Resume here.** For the years since 2000, refine the Kursk area of 2024 from ISW's story map and rerun the VIINA step for 31 December 2026. For the partitions, look for the map attached to the treaty of 22 July 1793, or another large-scale map of that decade. Check it against the [border from Nesvizh through Pinsk to Kuniv](#lines-corrected-or-drawn).
 
-[Pabianice](#who-ruled-pabianice) · [Kulm and Sofiental](#who-ruled-kulm-and-sofiental) · [Prussia, Poland and Russia](#prussia-poland-and-russia-step-by-step) · [Names in records](#what-the-names-mean-in-records) · [How the map was made](#how-the-map-was-made) · [Sources](#source-inventory)
+[Pabianice](#who-ruled-pabianice) · [Kulm and Sofiental](#who-ruled-kulm-and-sofiental) · [Prussia, Poland and Russia](#prussia-poland-and-russia-step-by-step) · [Names in records](#what-the-names-mean-in-records) · [Since 2000](#since-2000) · [How the map was made](#how-the-map-was-made) · [Sources](#source-inventory)
 
 ## Who ruled Pabianice?
 
@@ -179,6 +183,85 @@ The published figures disagree with each other.[^partitions][^first-partition][^
 The 1880 census of Dakota Territory shows how loosely these words were used. Of two neighboring households, August Isaack’s gives Poland as his parents’ birthplace, and Gotlieb Isaack’s gives Russia.[^census] [Karl’s dossier](../people/karl-isaak-1796.md#from-where) discusses what that can prove.
 
 Titles changed too. The rulers of Prussia called themselves king *in* Prussia until 1772 and king *of* Prussia afterwards.[^king-in] The Final Act of Vienna let the tsar add the title “tzar, roi de Pologne” (tsar, king of Poland) to his others.[^vienna] From the late 1880s Russian officials mostly called the kingdom the Vistula Land, though some laws kept the old name.[^congress][^vistula]
+
+## Since 2000
+
+The map was extended from 2000 to 2026 on 30 December 2026. The family's old places are untouched by the changes. Pabianice stays in Poland, and Kulm and Sofiental in Ukraine.
+
+- **Kulm and Sofiental were never occupied.** VIINA's daily record has Pidhirne and Sofiivka under Ukrainian control on all 1,770 days from 24 February 2022 to 28 December 2026.[^viina] They lie in Odesa Oblast, far from the front.
+- **Russia held about 118,000 km² of Ukraine at the end of 2025 and 2026**, including Crimea and the parts of Donetsk and Luhansk it had held since 2014. That is a fifth of the 603,628 km² in [the area table](#checks).[^viina]
+- **The line barely moved in 2026.** VIINA's places give Russia 103 km² more on 28 December 2026 than a year earlier. The Institute for the Study of War (ISW) counted 112.82 km² of Russian gains up to 17 December.[^isw-2026]
+
+### Events
+
+| Date | Event | Source |
+|---|---|---|
+| 4 February 2003 | The Constitutional Charter turns the Federal Republic of Yugoslavia into the State Union of Serbia and Montenegro. | [^w-2003] |
+| 21 May and 3 June 2006 | Montenegro votes for independence, then declares it. | [^w-2006] |
+| 17 February 2008 | Kosovo's assembly declares independence. | [^w-kosovo] |
+| 12 and 26 August 2008 | A ceasefire ends the war between Russia and Georgia. Russia then recognizes Abkhazia and South Ossetia. | [^w-georgia] |
+| 18 March 2014 | Russia incorporates Crimea and Sevastopol. | [^w-crimea] |
+| 12 and 18 February 2015 | Minsk II is signed. Ukrainian forces leave Debaltseve six days later. | [^w-minsk][^w-debaltseve] |
+| 24 February 2022 | The full-scale invasion. | [^w-invasion] |
+| From 6 September 2022 | Ukraine's counteroffensive near Kharkiv. | [^w-kharkiv] |
+| 30 September 2022 | Russia declares the annexation of the Donetsk, Kherson, Luhansk and Zaporizhzhia oblasts. | [^w-annexation] |
+| 11 November 2022 | Ukrainian forces enter Kherson. | [^w-kherson] |
+| By 20 May 2023 | Russian forces have taken most of Bakhmut. | [^w-bakhmut] |
+| 17 February 2024 | Ukraine withdraws from Avdiivka. | [^w-avdiivka] |
+| 6 August 2024 | Ukrainian forces cross into Kursk Oblast. | [^w-kursk] |
+| March 2025 | Russia pushes Ukraine out of Kursk Oblast. Its troops enter Sudzha on 12 March. | [^isw-2025][^w-kursk] |
+| From 9 June 2025 | Russian forces enter Dnipropetrovsk Oblast. | [^w-dnipro] |
+| Late January 2026 | Russia completes the capture of Pokrovsk. | [^w-pokrovsk] |
+| By 10 March 2026 | Ukraine has retaken most of the Russian-held land in Dnipropetrovsk Oblast. | [^w-dnipro] |
+| 9–11 May 2026 | A truce for Victory Day. Both sides report attacks during it. | [^w-truce] |
+
+The Pokrovsk date rests on ISW's report of 25 February 2026 that it had seen no Ukrainian forces in the city since 28 January. I read that only in a summary of the article. The Dnipropetrovsk article carries a notice that it needs updating, and it contradicts itself about Novopavlivka.
+
+### How the lines were drawn
+
+The changes went through [`scripts/edit-borders.py`](../../../scripts/edit-borders.py) in one file of twenty changes. The same rules apply as before 2000. Occupied land keeps the color of the state it legally belonged to, with stripes for the occupier. A year shows 31 December, except 2026, which shows 28 December, the last day in VIINA's release of that date.
+
+- **Serbia, Montenegro and Kosovo.** OpenHistoricalMap relations 2692987 (Serbia and Montenegro, 2003–06), 2692714 (Montenegro from 2006), 2692989 (Serbia, 2006–08), 2692860 (Serbia from 2008) and 2692863 (Kosovo from 2008).[^ohm-2026] Kosovo appears as a state of its own, with a note that Serbia doesn't recognize it.
+- **Abkhazia and South Ossetia, from 2008.** Natural Earth's outlines of the two, which it describes as “self admin.; claimed by Georgia”.[^ne-disputed] OpenHistoricalMap has no outline for either after 1992.
+- **Crimea, from 2014.** OpenHistoricalMap's Republic of Crimea (2855399) and Sevastopol City (2960494), with Natural Earth's Crimea added because the Sevastopol relation came out at only about 50 km².
+- **The Donbas, 2015–21.** OpenHistoricalMap's “Contact Line” (2696572, 2015 to 24 February 2022) cuts the Donetsk (2958257) and Luhansk (2696479) oblasts. Natural Earth's outlines only say which side is which. Its own edge lies a median 4.6 km and up to 23 km from the OpenHistoricalMap line. Against OCHA's seven crossing points on the contact line in 2021, the OpenHistoricalMap line comes within 0.1 to 1.1 km of each, and Natural Earth's edge within 0.7 to 6.1 km.[^ocha]
+- **The Donbas at the end of 2014.** The same area without the Debaltseve salient, which Ukraine held until February 2015. I drew the salient round Luhanske, Vuhlehirsk, Bulavyne, Nikishyne, Ridkodub, Chornukhyne and Sanzharivka, 2 km wide of them.[^w-debaltseve][^osm] Chornukhyne's position is my own approximation. I did not trace the other differences between the lines of 2014 and 2015, such as Donetsk airport.
+- **From 2022.** VIINA gives each populated place a daily status of Ukrainian, Russian or contested, by majority vote of five sources: its own event reports, DeepStateMap, ISW, UAControlMap and Wikipedia's maps.[^viina] I joined the cells round the 33,141 places marked Russian on each date. Then I let the result reach up to 3 km farther wherever no Ukrainian or contested cell lay, so that it met the map's own border and coast. I simplified the outline to about 400 m. Contested places count as Ukrainian. They covered 410, 92, 153, 503 and 62 km² on the five dates. Within the four oblasts Russia claimed, the note says so.
+- **Kursk Oblast at the end of 2024.** VIINA covers only Ukraine. I drew the Ukrainian-held land through Nikolayevo-Darino, Leonidovo, Kruglenkoye, Pogrebki, Maryevka, Kositsa, Russkoye Porechnoye, Martynovka, Agronom, Makhnovka and Guyevo, 1.3 km wide of them, and the border.[^osm] ISW's reports of 28 to 31 December name Kruglenkoye as newly taken by Ukraine, and Makhnovka and Agronom as contested.[^isw-kursk] The recaptures that Wikipedia dates to January 2025 imply that Ukraine still held Leonidovo, Pogrebki, Maryevka and Nikolayevo-Darino at New Year. Russia had retaken Darino, Plekhovo, Novoivanovka and Cherkasskaya Konopelka in December.[^w-kursk] The result, 508 km², is close to ISW's figure of about 473 km² that Russia regained in Kursk Oblast in 2025.[^isw-2025]
+
+Writing the first version of these changes exposed a fault in `edit-borders.py`. Cutting could leave a piece of land as a mix of areas and stray lines, whose outline the script then lost, so neighboring regions merged and one 476 km² piece around Bakhmut took the history of its neighbor. The script now keeps only the areas of each piece, rounds them to its grid before joining the outlines, and refuses to save if any state's area in any year changes by more than 5 km² or 0.2 percent. A rewrite of the earlier map with no changes still comes out exact.
+
+### Checks of the new lines
+
+| Area | On the map, km² | Published, km² | Difference |
+|---|---:|---:|---:|
+| Montenegro | 13,870 | 13,883 | −0.1% |
+| Kosovo | 10,894 | 10,887 | +0.1% |
+| Abkhazia | 8,599 | 8,665 | −0.8% |
+| South Ossetia | 4,446 | 3,885 | +14.4% |
+| Crimea and Sevastopol | 27,082 | about 27,000 | +0.3% |
+
+The published figures are from the infoboxes of the Wikipedia articles.[^w-areas] Natural Earth's own outline of South Ossetia measures 4,465 km², so the difference comes from the source.
+
+| End of year | Russian-held places in VIINA, km² | On the map, km² | Change in VIINA | ISW's count of Russian gains in Ukraine |
+|---|---:|---:|---:|---:|
+| 2022 | 108,712 | 108,396 | | |
+| 2023 | 109,630 | 109,363 | +918 | |
+| 2024 | 113,798 | 113,490 | +4,168 | 3,604 |
+| 2025 | 118,046 | 117,774 | +4,248 | 4,831 |
+| 2026 (28 December) | 118,149 | 117,910 | +103 | 112.82 by 17 December |
+
+The map holds a little less than VIINA because its coastline and borders differ from the cells. The changes in VIINA are net, while ISW counts what Russia seized, so they need not agree. I did not find ISW's total for 2023.[^isw-2025][^isw-2026]
+
+`scripts/check-borders.php` now tests twenty more towns since 2000, among them Podgorica, Pristina, Sukhumi, Simferopol, Donetsk, Debaltseve, Mariupol, Kherson, Bakhmut, Avdiivka, Pokrovsk and Sudzha, each in the years either side of its change.
+
+### Simplifications and open questions
+
+- **Transnistria** is left out, as it was before 2000.
+- **The Kursk area and the Debaltseve salient** are approximate. ISW's Kursk story map, linked from its daily reports, may hold the outline for 31 December 2024. I did not open it.
+- **South Ossetia** is 14 percent too large. OpenStreetMap's outline would be the next thing to compare.
+- **Zaporizhzhia and Sevastopol** have no labels. The Zaporizhzhia article gives 1921 and “around 1930” for the end of the name Aleksandrovsk. For Sevastopol I saw the name Akhtiar from 1797 to 1826 only in a summary.[^w-cities]
+- **2026** ends on 28 December. Rerun the VIINA step when the file for 31 December is out.
 
 ## How the map was made
 
@@ -413,6 +496,11 @@ Each number opens at `https://www.openhistoricalmap.org/relation/<number>`. Smal
 | CShapes-Europe, ETH Zurich[^cshapes] | An independent check from 1816. | Independent states only. | [Project page](https://icr.ethz.ch/data/cshapes/) |
 | Cliopatria, Seshat[^cliopatria] | An independent check before 1816. | Coarse outlines. | [GitHub](https://github.com/Seshat-Global-History-Databank/cliopatria) |
 | Natural Earth[^natural-earth] | Coasts, lakes and rivers. | Modern. | [naturalearthdata.com](https://www.naturalearthdata.com/) |
+| VIINA 2.0, Georgetown University[^viina] | Who held each populated place in Ukraine on each day since 24 February 2022. The lines from 2022. | Places, not lines, so the front can be off by a few kilometers between them. Only Ukraine. A majority vote of five sources, two of them other maps. | [GitHub](https://github.com/zhukovyuri/VIINA), Open Database License |
+| Institute for the Study of War[^isw-kursk][^isw-2025][^isw-2026] | Yearly totals of Russian gains, and the Kursk salient at the end of 2024. | Daily reports in words. ISW's own maps were not used. | [criticalthreats.org](https://www.criticalthreats.org/) |
+| Natural Earth disputed areas[^ne-disputed] | Abkhazia and South Ossetia. Which side of the Donbas line Russia held. | Generalized. South Ossetia comes out 14 percent too large. | [GitHub](https://github.com/nvkelso/natural-earth-vector) |
+| OCHA crossing points, 2021[^ocha] | A test of the Donbas line before 2022. | Seven points. | [HDX](https://data.humdata.org/dataset/ukraine-entry-exit-crossing-points) |
+| OpenStreetMap[^osm] | Village positions for the Kursk area of 2024 and the Debaltseve salient. | Modern positions. | [openstreetmap.org](https://www.openstreetmap.org/copyright) |
 | Wikipedia, in English, Russian, Ukrainian, Polish, German and French | Dates of treaties, titles, rulers and the capture of towns. | A tertiary source, used where I found no better one. | The exact revisions are linked in the notes and town lists. |
 | Other records in this collection[^brockhaus][^mosel][^census][^germans] | The court district of Izmail, the landing of 1878, the parents’ birthplaces in 1880, the Prussian withdrawal of 1806. | See each file. | Links in the notes |
 
@@ -424,7 +512,9 @@ Each number opens at `https://www.openhistoricalmap.org/relation/<number>`. Smal
 - **Pabianice in 1914.** I found no dated account of the German arrival. Local newspapers and the town’s history of the First World War are the next step.
 - **Sofiental in 1940.** Look for its resettlement date in the Akkerman district lists.
 - **Blocked datasets.** Historical GIS files at heiDATA (doi:10.11588/data/10064) and the International Institute of Social History sit behind bot checks, and Harvard Dataverse refused access. I did not try to get around them.
-- **Outlines missing from OpenHistoricalMap.** It had no Russian provinces of the partition period and no Ukrainian republic of 1917.
+- **Outlines missing from OpenHistoricalMap.** It had no Russian provinces of the partition period and no Ukrainian republic of 1917. For the years since 2000 it had no front lines after February 2022, no Abkhazia or South Ossetia after 1992, and an outline of the four oblasts Russia claimed in 2022 that does not close. Its Sevastopol relation assembles to about 50 km².
+- **Front lines since 2022 that I did not use.** DeepStateMap's license claims exclusive rights in its maps. ISW's story maps were not opened. VIINA already counts both by vote.
+- **The OCHA contact line of 2018** is described in HDX search results as a shapefile under CC BY. The search on HDX did not find it, so I tested the lines against OCHA's crossing points instead.
 
 ## Citations
 
@@ -542,3 +632,30 @@ Wikipedia notes link to the revision read on 2026-12-25.
 [^cracow-1796]: Polish Wikipedia, [“Kalendarium historii Krakowa”](https://pl.wikipedia.org/w/index.php?oldid=81132850), entry for 1796.
 [^narva]: Wikipedia, [“Narva”](https://en.wikipedia.org/w/index.php?oldid=1392388208), “Modern era”.
 [^azov]: Wikipedia, [“Treaty of Niš (1739)”](https://en.wikipedia.org/w/index.php?oldid=1380131695), “Terms”.
+[^viina]: Yuri Zhukov and Natalie Ayers, “VIINA 2.0: Violent Incident Information from News Articles on the 2022 Russian Invasion of Ukraine,” Georgetown University, [GitHub](https://github.com/zhukovyuri/VIINA), files `control_latest_2022.zip` to `control_latest_2026.zip` (release of 2026-12-28, 05:06 UTC) and `gn_UA_tess.geojson`, downloaded 2026-12-30. Open Database License. The method: Yuri Zhukov, “Near-Real Time Analysis of War and Economic Activity during Russia’s Invasion of Ukraine,” *Journal of Comparative Economics* 51 (4), 2023, [doi:10.1016/j.jce.2023.06.003](https://doi.org/10.1016/j.jce.2023.06.003).
+[^isw-kursk]: Institute for the Study of War and the Critical Threats Project, “Russian Offensive Campaign Assessment,” [28](https://www.criticalthreats.org/analysis/russian-offensive-campaign-assessment-december-28-2024), [29](https://www.criticalthreats.org/analysis/russian-offensive-campaign-assessment-december-29-2024), [30](https://www.criticalthreats.org/analysis/russian-offensive-campaign-assessment-december-30-2024) and [31 December 2024](https://www.criticalthreats.org/analysis/russian-offensive-campaign-assessment-december-31-2024), sections on Ukrainian operations in Russia. On 31 December: Ukrainian forces “seized Kruglenkoye (southeast of Korenevo)”.
+[^isw-2025]: ISW and the Critical Threats Project, [“Russian Offensive Campaign Assessment, December 31, 2025”](https://www.criticalthreats.org/analysis/russian-offensive-campaign-assessment-december-31-2025): “Russian forces seized 4,831 square kilometers in Ukraine and regained roughly 473 square kilometers that Ukrainian forces had taken in Kursk Oblast in 2025”, and “Russian forces had seized 3,604 square kilometers in Ukraine in 2024.” Also: “Russian forces completed efforts to push Ukrainian forces out of Kursk Oblast in March 2025.”
+[^isw-2026]: Yuri Zoria, [“Russia’s defense minister claims 8,352 km² of Ukraine taken in 2026—ISW can find only 112.82 km²”](https://euromaidanpress.com/2026/12/18/russias-defense-minister-claims-8352-km%C2%B2-of-ukraine-taken-in-2026-isw-can-find-only-112-82-km%C2%B2/), Euromaidan Press, 18 December 2026, reporting ISW’s assessment of 17 December: “Russian forces took only 112.82 km² so far this year.”
+[^ohm-2026]: [OpenHistoricalMap](https://www.openhistoricalmap.org/) relations downloaded through its Overpass service on 2026-12-30, data as of 12:58:48 UTC.
+[^ne-disputed]: Natural Earth, 1:10 million “admin 0 disputed areas,” `geojson/ne_10m_admin_0_disputed_areas.geojson` in [nvkelso/natural-earth-vector](https://github.com/nvkelso/natural-earth-vector), master branch, downloaded 2026-12-30. Public domain. The CDN at naciscdn.org refused the download.
+[^ocha]: OCHA Ukraine, [“Ukraine: Entry/Exit Crossing Points”](https://data.humdata.org/dataset/ukraine-entry-exit-crossing-points), file of 16 August 2021, CC BY. Used for comparison only.
+[^osm]: OpenStreetMap place nodes around Sudzha and Debaltseve, read through the Overpass API on 2026-12-30. © OpenStreetMap contributors, Open Database License.
+[^w-2003]: Wikipedia, [“Serbia and Montenegro”](https://en.wikipedia.org/w/index.php?oldid=1394060483): “the Constitutional Charter of Serbia and Montenegro on 4 February 2003”.
+[^w-2006]: Wikipedia, [“2006 Montenegrin independence referendum”](https://en.wikipedia.org/w/index.php?oldid=1389232690), opening.
+[^w-kosovo]: Wikipedia, [“2008 Kosovo declaration of independence”](https://en.wikipedia.org/w/index.php?oldid=1388020083), opening.
+[^w-georgia]: Wikipedia, [“Russo-Georgian War”](https://en.wikipedia.org/w/index.php?oldid=1392649171).
+[^w-crimea]: Wikipedia, [“2014 Russian annexation of Crimea”](https://en.wikipedia.org/w/index.php?oldid=1393214805): “Russia incorporated Crimea on 18 March 2014”.
+[^w-minsk]: Wikipedia, [“Minsk agreements”](https://en.wikipedia.org/w/index.php?oldid=1391889435): “Minsk II, was signed on 12 February 2015”.
+[^w-debaltseve]: Wikipedia, [“Battle of Debaltseve”](https://en.wikipedia.org/w/index.php?oldid=1387845869): fighting “until 18 February 2015, when Ukrainian forces retreated from Debaltseve”.
+[^w-invasion]: Wikipedia, [“Russo-Ukrainian war (2022–present)”](https://en.wikipedia.org/w/index.php?oldid=1394009323): “Russian troops retreated from the north and the outskirts of Kyiv by April 2022”.
+[^w-kharkiv]: Wikipedia, [“2022 Kharkiv counteroffensive”](https://en.wikipedia.org/w/index.php?oldid=1389082977), opening.
+[^w-annexation]: Wikipedia, [“Russian annexation of Donetsk, Kherson, Luhansk and Zaporizhzhia oblasts”](https://en.wikipedia.org/w/index.php?oldid=1392414056), opening.
+[^w-kherson]: Wikipedia, [“2022 Kherson counteroffensive”](https://en.wikipedia.org/w/index.php?oldid=1393746401): “liberated the city of Kherson two days later, on 11 November”.
+[^w-bakhmut]: Wikipedia, [“Battle of Bakhmut”](https://en.wikipedia.org/w/index.php?oldid=1391315165): “By 20 May 2023, Bakhmut had been mostly captured by Russian forces”.
+[^w-avdiivka]: Wikipedia, [“Battle of Avdiivka (2023–2024)”](https://en.wikipedia.org/w/index.php?oldid=1390805248), “On 17 February 2024”.
+[^w-kursk]: Wikipedia, [“Kursk campaign”](https://en.wikipedia.org/w/index.php?oldid=1391317454). Russian troops entered Sudzha on 12 March 2025. The dated recaptures of December 2024 and January 2025 I read only in a summary of the article, not word for word.
+[^w-dnipro]: Wikipedia, [“Russian occupation of Dnipropetrovsk Oblast”](https://en.wikipedia.org/w/index.php?oldid=1388482759): “9 June 2025 – present” in the infobox, and “By 10 March, Ukraine had recaptured most of the Russian-held territories in the Dnipropetrovsk Oblast.”
+[^w-pokrovsk]: Wikipedia, [“Pokrovsk offensive”](https://en.wikipedia.org/w/index.php?oldid=1393033171): “Russian forces were reported to have captured Pokrovsk and Myrnohrad in early 2026”.
+[^w-truce]: Wikipedia, [“May 2026 Russo-Ukrainian truce”](https://en.wikipedia.org/w/index.php?oldid=1393586495).
+[^w-areas]: Wikipedia infoboxes: [Montenegro](https://en.wikipedia.org/w/index.php?oldid=1391297905), [Kosovo](https://en.wikipedia.org/w/index.php?oldid=1393016897), [Abkhazia](https://en.wikipedia.org/w/index.php?oldid=1393755824), [South Ossetia](https://en.wikipedia.org/w/index.php?oldid=1391471866), [Crimea](https://en.wikipedia.org/w/index.php?oldid=1392975631).
+[^w-cities]: Wikipedia: [Donetsk](https://en.wikipedia.org/w/index.php?oldid=1393794016), [Zaporizhzhia](https://en.wikipedia.org/w/index.php?oldid=1393801193), [Mariupol](https://en.wikipedia.org/w/index.php?oldid=1393802721), [Kherson](https://en.wikipedia.org/w/index.php?oldid=1393803965), [Sevastopol](https://en.wikipedia.org/w/index.php?oldid=1393792491), [Kharkiv](https://en.wikipedia.org/w/index.php?oldid=1393792032). The names and years of the new city labels come from these.
