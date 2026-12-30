@@ -45,9 +45,40 @@ foreach (['/style.css' => true, '/eureka/js/main.js' => true, '/home/eureka.webp
     check(str_contains(get($path, 'Accept-Encoding: gzip')[1], 'Content-Encoding: gzip') === $text, "$path has the wrong compression");
 }
 
+// The main pages, encyclopedia and interactive pages each have their own HTML head.
+function checkIcons(string $page, string $html): void
+{
+    $head = strstr($html, '</head>', true);
+    $links = [
+        '/favicon.ico' => 'icon',
+        '/favicon-96x96.png' => 'icon',
+        '/favicon.svg' => 'icon',
+        '/apple-touch-icon.png' => 'apple-touch-icon',
+        '/site.webmanifest' => 'manifest',
+    ];
+    foreach ($links as $path => $rel) {
+        check($head && str_contains($head, "<link rel=\"$rel\" href=\"$path\""), "$page doesn't link to $path");
+    }
+}
+
+checkIcons('/history/', get('/history/')[2]);
+check(str_contains(get('/favicon.ico')[1], 'Content-Type: image/vnd.microsoft.icon'), 'The ICO file has the wrong type');
+[, $headers, $body] = get('/site.webmanifest');
+check(str_contains($headers, 'Content-Type: application/manifest+json'), 'The site manifest has the wrong type');
+$icons = json_decode($body, true, flags: JSON_THROW_ON_ERROR)['icons'];
+check(in_array('maskable', array_column($icons, 'purpose'), true), 'The manifest has no maskable icon');
+foreach ($icons as $icon) {
+    $path = $icon['src'];
+    [$status, $headers, $image] = get($path);
+    check($status === 200 && str_contains($headers, 'Content-Type: image/png'), "$path isn't served as a PNG");
+    [$width, $height] = getimagesizefromstring($image);
+    check("{$width}x$height" === $icon['sizes'], "$path doesn't match its size in the manifest");
+}
+
 foreach (glob('website/*/index.html') as $file) {
     $page = '/' . basename(dirname($file)) . '/';
     [, , $html] = get($page);
+    checkIcons($page, $html);
     $source = file_get_contents($file);
     check(strstr($html, '<body') === strstr($source, '<body'), "$page doesn't show $file");
 
@@ -82,6 +113,7 @@ foreach (glob('website/*/index.html') as $file) {
 
 // What the homepage fetches in advance has to be what the 3D town asks for
 [, , $home] = get('/');
+checkIcons('/', $home);
 preg_match_all('~<link rel="prefetch" href="([^"]+)"~', $home, $ahead);
 [, , $town] = get('/eureka/');
 preg_match_all('~<link rel="(?:modulepreload|preload)" href="([^"]+)"~', $town, $needed);

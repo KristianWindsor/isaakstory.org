@@ -112,7 +112,8 @@ if ($asked !== '' || preg_match($addresses, $uri, $match)) {
     $address = "/novel/$current" . ($match[2] ?? '');
     if ($current === null) {
         http_response_code(410);
-        echo '<!DOCTYPE html><html><head><title>Gone</title></head><body><h1>This chapter has been removed.</h1><p><a href="/">Return to home</a></p></body></html>';
+        echo '<!DOCTYPE html><html><head><title>Gone</title>', SITE_ICONS,
+            '</head><body><h1>This chapter has been removed.</h1><p><a href="/">Return to home</a></p></body></html>';
         exit;
     }
     if ($current !== false && $uri !== $address) {
@@ -217,6 +218,8 @@ if ($contentFile !== null) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= htmlspecialchars($pageTitle) ?></title>
+<?= SITE_ICONS ?>
+
 <?php if ($pageType !== 'missing'): ?>
     <link rel="canonical" href="https://isaakstory.org<?= $uri ?>">
 <?php endif; ?>
