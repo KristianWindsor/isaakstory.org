@@ -100,7 +100,12 @@ export function addPhotographers(life, views) {
     model.userData = { view: v, hits: [new THREE.Box3().setFromObject(model, true).expandByScalar(.28)], far: reachOf(v), perch: life.survey.buildings.findIndex(b => b.id === v.stand_on) };
     if (!v.inside && !v.elevated && !v.stand_on) {
       const dx = Math.sin(v.bearing * radians), dz = -Math.cos(v.bearing * radians);
-      life.fixtures.push({ person: true, mesh: model, x: x - dx * 3, z: z - dz * 3, dx, dz, half: .7, width: .7, lift: v.stand || 0 });
+      if (v.boards === undefined) life.fixtures.push({ person: true, mesh: model, x: x - dx * 3, z: z - dz * 3, dx, dz, half: .7, width: .7, lift: v.stand || 0 });
+      else { // the platform under the photographer: its planks and posts, and then its operator
+        const a = Math.sin(v.boards * radians), b = -Math.cos(v.boards * radians), top = v.stand;
+        life.fixtures.push({ mesh: model, x: x + dx * 1.02 - a * 1.75 - b * 1.37, z: z + dz * 1.02 - b * 1.75 + a * 1.37, dx: a, dz: b,
+          half: 3.45, width: 1.92, tall: top + 5.9, mass: .3, boxes: [[0, top / 2, 0, 6.9, top, 3.84], [-2.27, top + 2.95, -1.37, 1.4, 5.9, 1.4]] });
+      }
     }
     group.add(model);
   }
