@@ -12,6 +12,6 @@ An ordinary rearrangement takes about five minutes. Don't work out the camera ag
 3. Reword only the lines it lists under “Text to check”, in the voice of the other stops.
 4. Run `tour.mjs diff`. A changed move should have nothing under “To look at”, or a reason you can give the user. Leave moves marked ✓ alone: they are as approved on main. Keep a crossing's midpoint, rise, seconds and cruise unless the user asks.
 5. Film only what changed: serve the site (see AGENTS.md), run `deno run --allow-all scripts/record-tour.mjs changed` and look at the sheet it makes. Never film the whole tour to check a few moves.
-6. Finish as AGENTS.md says, with `scripts/check.sh`.
+6. Finish as AGENTS.md says. Run `scripts/check.sh` once at the end, and review the diff yourself: a change to the order, years, crossings or connecting text needs no fresh reviewer.
 
 Adding a new photograph (fitting its camera, building its scene) is research work, not a reorder. Say so before starting.
