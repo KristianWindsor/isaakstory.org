@@ -487,8 +487,8 @@ await withScripts(async (load) => {
         for (const t of [s.text, s.try, s.found].flatMap(sentences).filter((t) => dated.test(t) && unchanged(s, t))) say(`in ${s.year} now, not ${old.year}`, t);
         if (prev && dated.test(prev.next) && unchanged(prev, prev.next)) say(`in ${s.year} now, and the button of ${prev.id} reads`, prev.next);
       }
-      if (!next && s.next !== 'Explore on your own') say('the last button should read “Explore on your own”, not', s.next);
-      if (next && s.next === 'Explore on your own') lines.push('no longer the last stop: give its button a destination');
+      if (!next && s.next !== 'Back to the first stop') say('the last button should read “Back to the first stop”, not', s.next);
+      if (next && s.next === 'Back to the first stop') lines.push('no longer the last stop: give its button a destination');
       if (lines.length) list.push(`${i + 1}. ${s.id}\n` + lines.map((l) => '   - ' + l).join('\n'));
     });
     console.log(list.length ? `\nText to check, compared with ${since}:\n` + list.join('\n') : `\nNo text refers to a neighbor or a year that has changed since ${since}.`);
