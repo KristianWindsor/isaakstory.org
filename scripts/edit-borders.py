@@ -12,6 +12,8 @@ The file holds a list of changes. This one gives a corner of Volhynia to Poland 
       "ruler": {"own": "pl"}, "territory": "Kingdom of Poland (the Crown)"}]
 
 area       corners as [longitude, latitude]. Draw past the old border: "where" stops at it.
+areas      instead of area, for land in several parts or with holes: a list of shapes, each a list of
+           rings of corners. The first ring of a shape is its outline and the others are holes in it.
 from, to   first and last year. A year stands for the situation on 31 December.
 where      optional: change only land that this state holds in the first year.
 ruler      optional: own (the state's code), title (if its name in story.json doesn't fit),
@@ -28,6 +30,8 @@ import shapely
 from shapely.geometry import Polygon
 
 FILE = Path(__file__).parent.parent / 'website/borders/data/map.json'
+FIRST, LAST = 1700, 2026  # as in website/borders/js/atlas.js
+YEARS = LAST - FIRST + 1
 CRUMB = 300  # Scraps under 3 square kilometers stay with their neighbor. Units are 0.1 km.
 
 
@@ -60,11 +64,16 @@ def read(data):
         for ring in sorted(rings, key=lambda r: -r.area):
             shape = shape.symmetric_difference(ring)
         h = region['h']
-        rulers = [None] * 301
+        rulers = [None] * YEARS
         for start, unit, territory in zip(h[::3], h[1::3], h[2::3]):
-            rulers[start:] = [(unit, territory)] * (301 - start)
+            rulers[start:] = [(unit, territory)] * (YEARS - start)
         pieces.append([shape, rulers])
     return pieces
+
+
+def polygons(shape):
+    """Only the areas of a shape. Cutting can leave stray lines and points, which have no outline to keep."""
+    return shapely.union_all([p for p in shapely.get_parts(shape) if p.geom_type in ('Polygon', 'MultiPolygon')])
 
 
 def number(items, item):
@@ -76,13 +85,15 @@ def number(items, item):
 
 def change(data, pieces, edit):
     """Apply one change and return the size of the land it covers, in square kilometers."""
-    if unknown := edit.keys() - {'area', 'from', 'to', 'where', 'ruler', 'territory'}:
+    if unknown := edit.keys() - {'area', 'areas', 'from', 'to', 'where', 'ruler', 'territory'}:
         sys.exit(f"Unknown setting: {', '.join(sorted(unknown))}. Nothing was saved.")
-    if not 1700 <= edit['from'] <= edit['to'] <= 2000:
-        sys.exit(f"Years must run from 1700 to 2000, not {edit['from']} to {edit['to']}. Nothing was saved.")
+    if not FIRST <= edit['from'] <= edit['to'] <= LAST:
+        sys.exit(f"Years must run from {FIRST} to {LAST}, not {edit['from']} to {edit['to']}. Nothing was saved.")
     covered = 0
-    area = Polygon([project(*corner) for corner in edit['area']])
-    years = range(edit['from'] - 1700, edit['to'] - 1699)
+    corners = lambda ring: [project(*corner) for corner in ring]
+    shapes = [[edit['area']]] if 'area' in edit else edit['areas']
+    area = shapely.union_all([Polygon(corners(rings[0]), [corners(r) for r in rings[1:]]).buffer(0) for rings in shapes])
+    years = range(edit['from'] - FIRST, edit['to'] - FIRST + 1)
     ruler, territory = edit.get('ruler'), edit.get('territory')
     if ruler:
         unit = number(data['units'], [ruler['own'], ruler.get('title', 0), ruler.get('by', 0), ruler.get('how', 0)])
@@ -98,29 +109,47 @@ def change(data, pieces, edit):
         for y in years:
             new[y] = (unit if ruler else rulers[y][0], province if ruler or territory else rulers[y][1])
         pieces.remove([shape, rulers])
-        pieces += [[shape.difference(inside), rulers], [inside, new]]
+        pieces += [[polygons(shape.difference(inside)), rulers], [polygons(inside), new]]
         covered += inside.area / 100
     return covered
+
+
+def holdings(data, pieces):
+    """The area in square kilometers that each unit holds in each year, to compare before and after writing."""
+    held = defaultdict(float)
+    for shape, rulers in pieces:
+        for y, (unit, _) in enumerate(rulers):
+            if unit >= 0:
+                held[y, json.dumps(data['units'][unit])] += shape.area / 100
+    return held
 
 
 def write(data, pieces):
     """Cut the pieces into shared arcs again."""
     groups = defaultdict(list)
     for shape, rulers in pieces:
+        # On the grid first, so that every outline still closes once its corners are rounded
+        shape = polygons(shapely.set_precision(shape, 1))
         if not shape.is_empty:
             groups[tuple(rulers)].append(shape)
     lines = shapely.union_all([shape.boundary for shapes in groups.values() for shape in shapes], grid_size=1)
     faces = shapely.polygonize([lines]).geoms
-    tree = shapely.STRtree([face.representative_point() for face in faces])
+    # Each face goes to the one group that covers most of it. Rounding can leave a sliver under two groups
+    tree, owner = shapely.STRtree(faces), {}
+    for n, shapes in enumerate(groups.values()):
+        union = shapely.union_all(shapes)
+        for i in tree.query(union, 'intersects'):
+            covered = faces[i].intersection(union).area
+            if covered > owner.get(i, (0, -1))[0]:
+                owner[i] = (covered, n)
     # The region on the left and right of each step (a, b) of the outlines
     steps = defaultdict(lambda: [-1, -1])
-    for n, shapes in enumerate(groups.values()):
-        for i in tree.query(shapely.union_all(shapes), 'intersects'):
-            face = shapely.geometry.polygon.orient(faces[i])
-            for ring in [face.exterior, *face.interiors]:
-                points = [(round(x), round(y)) for x, y in ring.coords]
-                for a, b in zip(points, points[1:]):
-                    steps[min(a, b), max(a, b)][a > b] = n
+    for i, (_, n) in owner.items():
+        face = shapely.geometry.polygon.orient(faces[i])
+        for ring in [face.exterior, *face.interiors]:
+            points = [(round(x), round(y)) for x, y in ring.coords]
+            for a, b in zip(points, points[1:]):
+                steps[min(a, b), max(a, b)][a > b] = n
     near = defaultdict(dict)
     for (a, b), (left, right) in steps.items():
         if left != right:
@@ -174,6 +203,14 @@ if __name__ == '__main__':
         if not size:
             sys.exit(f'Change {n} covers no land. Nothing was saved.')
         print(f'Change {n}: {size:,.0f} square kilometers')
+    before = holdings(data, pieces)
     write(data, pieces)
+    after = holdings(data, read(data))
+    # Rounding moves a border by at most 50 meters. Land that changes hands beyond that went astray
+    lost = sorted((abs(before[k] - after[k]), k) for k in before.keys() | after.keys() if abs(before[k] - after[k]) > max(5, before[k] / 500))
+    if lost:
+        for size, (y, unit) in lost[-5:]:
+            print(f'{FIRST + y}, {unit}: {before[(y, unit)]:,.0f} km² before, {after[(y, unit)]:,.0f} after')
+        sys.exit('The new outlines lose land. Nothing was saved.')
     FILE.write_text(json.dumps(data, separators=(',', ':'), ensure_ascii=False) + '\n')
     print(f"{len(data['regions'])} regions, {len(data['arcs'])} arcs. Now run scripts/check.sh and look at the map.")
