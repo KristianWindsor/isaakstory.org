@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")/../website/img"
 
 book=../../research/sources/dakota/img/eureka-1887-1937
-find photos maps "$book/p197-lutheran-ladies-aid.jpg" \
+find photos maps "$book/p012-golden-jubilee-organization.jpg" "$book/p197-lutheran-ladies-aid.jpg" \
     -type f \( -name '*.jpg' -o -name '*.png' \) -size +250000c | sort | while read -r scan; do
     copy=screen/$(basename "${scan%.*}").webp
     [[ -e $copy ]] && continue
