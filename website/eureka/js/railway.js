@@ -1,12 +1,13 @@
 // The railway beyond the edges of the fire-insurance surveys. The line from Roscoe came in from the
-// south-southeast in 1887 and ended a little past North Avenue until 1902, when it was carried on
-// north to Linton. town.json `railway` holds the lines, traced from the 2022 lidar.
+// south-southeast in 1887 and was carried on north toward Linton in 1902. Where it ended before then
+// isn't known; the model stops it where the key maps stop drawing it. town.json `railway` holds the
+// lines, traced from the 2022 lidar.
 import * as THREE from 'three';
 
 /** Rails, ties and telegraph poles are built this far north and south. Beyond, the ground shows the line. */
 export const REACH = { z0: -6000, z1: 6800 };
 
-/** The lines of town.json `railway` that had track in a year. `until` is the year the track came up. */
+/** The lines of town.json `railway` that had track in a year. `until` is the year the line was abandoned. */
 export const standing = (railway, year) => (railway?.lines || []).filter((l) => l.since <= year && year < l.until);
 
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
@@ -25,15 +26,16 @@ export function clip(line, { z0, z1 }) {
   return out;
 }
 
-/** Add the lines that stood in the survey's year to its tracks, each joined to where the survey's main track stops. */
+/** Add the lines that stood in the survey's year to its tracks. Where the survey's main track stops short of
+ *  a line, a stub of track joins them, so that the line itself starts at the same place in every year. */
 export function joinRailway(survey, railway) {
   if (!railway || survey.tracks.some((t) => t.outer)) return;
   const main = survey.tracks.find((t) => t.name === 'main')?.line;
   for (const l of standing(railway, survey.year)) {
-    let line = clip(l.line, REACH);
+    const line = clip(l.line, REACH);
     if (line.length < 2) continue;
     const end = main && [main[0], main[main.length - 1]].sort((a, b) => dist(a, line[0]) - dist(b, line[0]))[0];
-    if (end && dist(end, line[0]) > 0.5 && dist(end, line[0]) < 200) line = [end, ...line];
+    if (end && dist(end, line[0]) > 0.5 && dist(end, line[0]) < 200) survey.tracks.push({ name: l.name, basis: 'traced', line: [end, line[0]], outer: true, stub: true });
     survey.tracks.push({ name: l.name, basis: 'traced', line, end: !!l.end, outer: true });
   }
 }

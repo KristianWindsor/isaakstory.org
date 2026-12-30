@@ -299,7 +299,7 @@ export class Life extends THREE.Group {
     const run = (path, gap, tall, arms, last = null) => { let first = null, left = last ? gap : 0; for (let i = 0; i + 1 < path.length; i++) { const a = path[i], b = path[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]), dx = (b[0] - a[0]) / l, dz = (b[1] - a[1]) / l; let s = left; for (; s <= l + 1e-6; s += gap) { let x = a[0] + dx * s, z = a[1] + dz * s; for (const o of [0, 4, -4, 8, -8]) if (!this.site.at(x - dz * o, z + dx * o, true)) { x -= dz * o; z += dx * o; break; } const e = pole(x, z, dx, dz, tall, arms); const from = wires.length; if (last) e.ends.forEach((p, i) => { const q = last.ends[i]; let prev = q; for (let k = 1; k <= 6; k++) { const t = k / 6, w = [lerp(q[0], p[0], t), lerp(q[1], p[1], t) - Math.sin(Math.PI * t) * gap * 0.012, lerp(q[2], p[2], t)]; wires.push(...prev, ...w); prev = w; } }); if (last) span(from, last.pole, e.pole); first ??= e; last = e; } left = s - l; } return { first, last }; };
     const rail = (s, d) => [663 + 0.2698 * s + 0.9629 * d, 0.9629 * s - 0.2698 * d], line = run([rail(1500, 74), rail(-1240, 74)], 152, 24, 1);
     // Out of town the poles keep to the east side of the track, inside the railway's 100-foot strip.
-    for (const t of survey.tracks.filter((t) => t.outer && !t.end)) {
+    for (const t of survey.tracks.filter((t) => t.outer && !t.end && !t.stub)) {
       const north = t.line[t.line.length - 1][1] < 0, from = north ? rail(-1240, 74) : rail(1500, 74), beside = east(t.line, 40).filter(([, z]) => north ? z < from[1] - 300 : z > from[1] + 300);
       run([from, ...beside], 152, 24, 1, north ? line.last : line.first);
     }

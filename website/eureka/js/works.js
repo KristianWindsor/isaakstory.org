@@ -9,8 +9,8 @@ const POSTS = [0.8, 0.77, 0.7];
 /** Draw them all. Returns what a ride can knock loose. Tracks, platforms, ramps and walks are part of the ground. */
 export function works(m, survey, ground, site, looks = {}) {
   const rnd = seeded('works' + survey.year), cuts = new Cuts(m);
-  // The line past the survey's edges has ties of its own, alike in every year.
-  for (const t of survey.tracks) { track(m, t.line, ground, t.outer ? seeded('rail ' + t.name) : rnd); if (t.end) bumper(m, t.line, ground); }
+  // The line past the survey's edges has ties of its own, alike in every year it stood.
+  for (const t of survey.tracks) { track(m, t.line, ground, t.outer ? seeded('rail ' + t.name + (t.stub ? ' stub' : '')) : rnd); if (t.end) bumper(m, t.line, ground); }
   for (const f of survey.features) { cuts.skip(); make[f.type]?.(m, f, ground, rnd, cuts); }
   walks(m, survey, ground, site, looks);
   return cuts;
@@ -42,7 +42,7 @@ function track(m, line, ground, rnd) {
   }
 }
 
-/** A timber bumping post where the track ended before 1902, braced against the prairie beyond. */
+/** A timber bumping post where the model ends the track before 1902, braced against the prairie beyond. */
 function bumper(m, line, ground) {
   const [bx, bz] = line[line.length - 1], [ax, az] = line[line.length - 2], l = Math.hypot(bx - ax, bz - az), dx = (bx - ax) / l, dz = (bz - az) / l, y = ground(bx, bz) + 0.32;
   const at = (a, b, h) => [bx - dz * a + dx * b, y + h, bz + dx * a + dz * b];

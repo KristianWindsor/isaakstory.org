@@ -117,8 +117,9 @@ function paintLake(lake) {
 }
 
 function grid() {
-  // 25 feet over the town, 100 feet on the smooth ground where the rails run on past it, then wider and wider out to the horizon
-  const run = (a, b, step, [c, d]) => { const v = []; for (let x = a - 100 * Math.floor((a - c) / 100); x < a - 0.1; x += 100) v.push(x); for (let x = a; x <= b + 0.1; x += step) v.push(x); for (let x = b + 100; x <= d + 0.1; x += 100) v.push(x); let s = 100, lo = v[0], hi = v[v.length - 1]; while (hi < 62000) { s *= 1.17; hi += s; v.push(hi); } s = 100; while (lo > -62000) { s *= 1.17; lo -= s; v.unshift(lo); } return v; };
+  // 25 feet over the town, then wider and wider out to the horizon. Where the rails run on past the town, out to c
+  // and d, the spacing stops growing at 100 feet. The ground nearest the town keeps its old vertices either way.
+  const run = (a, b, step, [c, d]) => { const v = []; for (let x = a; x <= b + 0.1; x += step) v.push(x); let s = step, lo = a, hi = b; while (hi < 62000) { s = hi < d ? Math.min(s * 1.17, 100) : s * 1.17; hi += s; v.push(hi); } s = step; while (lo > -62000) { s = lo > c ? Math.min(s * 1.17, 100) : s * 1.17; lo -= s; v.unshift(lo); } return v; };
   return [run(-1900, 2100, 25, [-1900, 2900]), run(-1700, SOUTH, 25, [REACH.z0 - 200, REACH.z1 + 200])];
 }
 
