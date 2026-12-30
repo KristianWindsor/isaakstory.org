@@ -120,21 +120,22 @@ From the photographs the tour uses `album.open(view, year)`, `close()`, `mix()`,
 
 ### Change the tour
 
-Reorder, add or drop stops with [tour.mjs](../scripts/tour.mjs). It builds the towns without a browser and flies every move in a few seconds.
+Reorder, add or drop stops with [tour.mjs](../scripts/tour.mjs). It builds the towns without a browser and flies every move in a second or two. The `edit-tour` skill gives Claude and Codex the same steps.
 
 ```sh
-deno run --allow-read --allow-write --allow-env --allow-run scripts/tour.mjs order 1,2,6,7,5,3,4,8-20 --write
+deno run --allow-read --allow-write --allow-env --allow-run scripts/tour.mjs order 1,2,6,7,5,3,4,8-21 --write
 ```
 
-Name every stop in its new order, by ID or by its present number, and ranges such as `8-20`. For a new photograph, add its stop to tour.json first. To drop a stop, add `--drop` and take its photograph out of views.json, since every outdoor photograph has to be in the tour. Then the script:
+Name every stop in its new order, by ID or by its present number, and ranges such as `8-21`. For a new photograph, add its stop to tour.json first. To drop a stop, add `--drop` and take its photograph out of views.json, since every outdoor photograph has to be in the tour. Then the script:
 
-- chooses each stop’s year among its photograph’s years, so that as little as possible changes on the screen when the town changes year. `--keep-years` keeps them. The first stop stays in the year the town opens in (`start` in surveys.json), and the script says so if the first photograph doesn’t show that year.
-- drops crossings between stops that are no longer neighbors, and adds one where a move would show no town for more than about half a second either way. It leaves crossings set by hand alone unless asked to `--replace` them, and says so where no crossing helps.
+- chooses each stop’s year among its photograph’s years. The town never goes back in time, and as little as possible changes on the screen when it changes year. `--keep-years` keeps the years. If the stops can’t go forward in time in this order, it says which stop to move.
+- drops crossings between stops that are no longer neighbors, and adds one where a move would show no town for more than about half a second either way. A new crossing may pan only a little more, and turn only a little faster, than the flight without it. Crossings set by hand stay unless asked to `--replace` them, and then keep their midpoint, rise, seconds and cruise.
+- checks the result, and saves it only if every year exists, the town opens in the first stop’s year, and every move flies both ways without a jump.
 - reports every move both ways, and lists the text written for other neighbors or another year: the opening sentence, the button, an answer that leads on, any “Remember” or “We’ll see”, and sentences that name a year.
 
-Reword what it lists and run `report` again. Reworded lines drop off the list. Then film the moves that changed with [record-tour.mjs](../scripts/record-tour.mjs) for a last look. `deno run --allow-all scripts/record-tour.mjs 3-6` films every move between stops 3 and 6, both ways, from a copy of the site at http://localhost:8000. Without `--write`, the `order`, `years` and `crossings` commands save nothing. `tour.mjs check` runs with the other checks.
+Reword what it lists. Reworded lines drop off the list. `tour.mjs diff` then compares the tour with the approved one on main. Moves that are unchanged, the same two stops in the same years with the same crossing, are marked ✓ and set aside. Every changed move shows the old figures beside the new, and totals sum up the whole tour. Film only the changed moves with [record-tour.mjs](../scripts/record-tour.mjs): `deno run --allow-all scripts/record-tour.mjs changed` films them both ways from a copy of the site at http://localhost:8000, and `3-6` films the moves between stops 3 and 6. Without `--write`, `order`, `years` and `crossings` save nothing. `tour.mjs check` runs with the other checks.
 
-In the report, “change” is how much of the screen beside the card changes as the old frame, photograph and all, dissolves into the town of the next year. More than 8% is a visible jump. “No town” is how long the camera shows no building large enough to notice on the way. Both measures know the buildings’ outlines and heights, but not trees, people or paint, so watch the film before calling a move smooth. `--since` names the version of tour.json the text was written for, by default `origin/main`, and `--tour` reads another file.
+The report gives each direction of a move four figures. “Pan” is how far the camera turns in all on the way, and “turning” its fastest turn. On the approved tour no move turns faster than 44° a second. More than 60 counts as a spin, and so does panning more than 90° beyond the turn from one lens to the next. “Change” is how much of the screen beside the card changes as the old frame, photograph and all, dissolves into the town of the next year. More than 8% is a visible jump, as at the bank on purpose. “No town” is how long the camera shows no building large enough to notice. The measures know the buildings’ outlines and heights, but not trees, people or paint, so look at the film before calling a move smooth. `--since` names the approved version, by default `origin/main`, and `--tour` reads another file.
 
 ## Read a plan
 

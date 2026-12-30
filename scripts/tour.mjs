@@ -1,33 +1,39 @@
 // The guided tour of the 3D town, measured without a browser, so that stops can be
-// reordered, added or dropped in a minute. See “Change the tour” in docs/eureka.md.
+// reordered, added or dropped in a few minutes. See “Change the tour” in docs/eureka.md.
 //
 //   deno run --allow-read --allow-write --allow-env --allow-run scripts/tour.mjs [command] [options]
 //
-//   report               Every move between stops, both ways: how far and how much the camera
-//                        turns, how much of the screen changes when the year does, and how long
-//                        the camera shows no town on the way. Then the text that may need rewording.
+//   report               Every move between stops, both ways: how far the camera travels and how
+//                        much it pans in all, how fast it turns at most, how much of the screen
+//                        changes when the year does, and how long it shows no town. Moves that are
+//                        the same as in the --since version are marked approved. Then the text
+//                        that may need rewording.
+//   diff                 The same, with the --since version's figures beside every move that
+//                        changed, and totals for both.
 //   order STOPS          Put the stops in this order: stop IDs, or present numbers such as 3 or
 //                        8-20, separated by commas or spaces. Then choose the years and crossings,
 //                        as below, and report. Every stop must be named, unless --drop is given.
-//   years                Choose each stop's year among its photograph's years, for the fewest
-//                        visible changes on leaving a stop.
-//   crossings            Add a crossing to each move without one that shows no town for long,
-//                        and drop crossings between stops that are no longer neighbors.
-//   check                Fail if a stop, year or crossing is invalid or a move has no clear flight.
+//   years                Choose each stop's year among its photograph's years: never going back in
+//                        time, and with the fewest visible changes on leaving a stop.
+//   crossings            Add a crossing to each move without one that shows no town for long, if
+//                        one helps without panning or spinning more, and drop crossings between
+//                        stops that are no longer neighbors.
+//   check                Fail if a stop, year or crossing is invalid, the tour goes back in time,
+//                        or a move has no clear flight or jumps as it leaves.
 //
-//   --write              Save tour.json. Without it nothing is changed.
+//   --write              Save tour.json, if it passes the check. Without it nothing is changed.
 //   --drop               Let order drop the stops it doesn't name.
 //   --keep-years         Let order keep each stop's year.
-//   --replace            Let crossings try new ones where crossings are set by hand too.
-//   --since REF          The git version to compare the text with (default origin/main).
+//   --replace            Let crossings try new ones where crossings are set by hand too. They keep
+//                        that crossing's midpoint, rise, seconds and cruise.
+//   --since REF          The approved version to compare with (default origin/main).
 //   --tour FILE          Read and write another copy of tour.json.
-import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
 import process from 'node:process';
 import { data, withScripts } from './town-scripts.mjs';
+import { tourAt, untouched } from './tour-moves.mjs';
 
-const SCREEN = { width: 1200, height: 800 };             // a desktop window
+const SCREEN = { width: 1200, height: 800 };                  // a desktop window
 const ROOM = { left: 400, top: 50, width: 750, height: 550 }; // where the print goes in it
 const CARD = .33;     // the tour's card covers the left third of the screen
 const LOOK = 3000;    // feet: what is farther off barely changes on the screen
@@ -36,16 +42,17 @@ const FEW = 3;        // a frame shows town with this many buildings to notice,
 const LANDMARK = .03; // or one this tall on the screen
 const JUMP = .08;     // more than this much of the screen changing with the year is a visible jump
 const DULL = .6;      // seconds without town that call for a crossing
+const SPIN = 60;      // degrees a second: turning faster than this looks like a spin
+const DETOUR = 90;    // degrees of panning beyond the turn from one lens to the next
 const radians = Math.PI / 180;
 
 const args = process.argv.slice(2), flag = (name) => args.includes(name);
 const valued = ['--since', '--tour'], option = (name, fallback) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : fallback; };
 const words = args.filter((a, i) => !a.startsWith('--') && !(i && valued.includes(args[i - 1])));
 const command = words[0] || 'report';
-const REPO = fileURLToPath(new URL('..', import.meta.url));
 const FILE = option('--tour') ? new URL(option('--tour'), `file://${process.cwd()}/`) : new URL('../website/eureka/data/tour.json', import.meta.url);
-if (!['report', 'order', 'years', 'crossings', 'check'].includes(command)) {
-  console.error(`Unknown command ${command}. Use report, order, years, crossings or check.`);
+if (!['report', 'diff', 'order', 'years', 'crossings', 'check'].includes(command)) {
+  console.error(`Unknown command ${command}. Use report, diff, order, years, crossings or check.`);
   process.exit(2);
 }
 
@@ -101,9 +108,9 @@ function chosen(stops, list) {
 // ---- Measuring ----------------------------------------------------------------
 
 await withScripts(async (load) => {
-  const [{ Town }, { Terrain }, { Viewfinder }, { fitPrint }, THREE] = await Promise.all(['town.js', 'ground.js', 'viewfinder.js', 'lens.js', 'three.js'].map(load));
+  const [{ Town }, { Terrain }, { Viewfinder }, { fitPrint }, { datedScenes }, THREE] = await Promise.all(['town.js', 'ground.js', 'viewfinder.js', 'lens.js', 'scenes.js', 'three.js'].map(load));
   const { views } = data('views'), skins = { color: null, relief: null, mean: [] }, terrain = new Terrain(data('terrain')), start = data('surveys').start;
-  const place = { ...data('town'), looks: data('looks').buildings, continuity: data('continuity').buildings, scenes: data('scenes').scenes.map((s) => ({ ...s, years: views.find((v) => v.id === s.view).years })) };
+  const place = { ...data('town'), looks: data('looks').buildings, continuity: data('continuity').buildings, scenes: datedScenes(data('scenes').scenes, views) };
   const view = (stop) => views.find((v) => v.id === stop.photo);
   const towns = new Map(), finders = new Map();
   const town = (year) => {
@@ -120,7 +127,7 @@ await withScripts(async (load) => {
     }
     return finders.get(key);
   };
-  /** The lens of a photograph, with its print fitted into the room as the page fits it. */
+  /** The lens of a photograph in the finder's survey, with its print fitted into the room as the page fits it. */
   const lens = (f, v) => {
     f.rect = fitPrint(v, ROOM);
     return f.pose(v);
@@ -193,51 +200,98 @@ await withScripts(async (load) => {
     return result;
   }
 
-  /** The flight from one stop to the next through the destination's survey: whether it is clear, how long, and how long it shows no town. */
-  function fly(a, b, crossings, samples = 24) {
+  /**
+   * The flight from one stop to the next through the destination's survey, as the page flies it: whether it is
+   * clear, how far it travels, how much it pans in all and how fast it turns at most, whether it jumps as it
+   * leaves, and how long it shows no town.
+   */
+  const facing = new THREE.Vector3(), bearingOf = (q) => { facing.set(0, 0, -1).applyQuaternion(q); return Math.atan2(facing.x, -facing.z) / radians; };
+  const wrap = (d) => ((d % 360) + 540) % 360 - 180;
+  const flights = new Map();
+  function fly(a, b, crossings, samples = 48) {
+    const key = `${a.id}:${a.year}>${b.id}:${b.year}:${samples}:${JSON.stringify(crossings.filter((c) => c.between.includes(a.photo) && c.between.includes(b.photo)))}`;
+    if (flights.has(key)) return flights.get(key);
     const f = finder(b.year, crossings), from = lens(f, view(a)), to = lens(f, view(b)); // the destination's print stays fitted, as on the page
     const move = f.flight(from, to, [view(b), view(a)]);
-    if (!move) return null;
-    move.to = to;
-    let empty = 0;
-    for (let i = 1; i < samples; i++) if (!shows(town(b.year), f.advance(move, move.seconds / samples))) empty++;
-    return { seconds: move.seconds, dull: empty / samples * move.seconds, feet: from.p.distanceTo(to.p), turn: from.q.angleTo(to.q) / radians };
+    let result = null;
+    if (move) {
+      move.to = to;
+      const first = f.advance(move, 0), dt = move.seconds / samples;
+      let last = first, empty = 0, pan = 0, travel = 0, spin = 0, speed = 0;
+      for (let i = 1; i <= samples; i++) {
+        const pose = f.advance(move, dt), turned = pose.q.angleTo(last.q) / radians, moved = pose.p.distanceTo(last.p);
+        pan += Math.abs(wrap(bearingOf(pose.q) - bearingOf(last.q)));
+        spin = Math.max(spin, turned / dt);
+        speed = Math.max(speed, moved / dt);
+        travel += moved;
+        if (i < samples && !shows(town(b.year), pose)) empty++;
+        last = pose;
+      }
+      result = {
+        seconds: move.seconds, dull: empty / samples * move.seconds, pan, spin, speed, travel,
+        feet: from.p.distanceTo(to.p), turn: Math.abs(wrap(bearingOf(to.q) - bearingOf(from.q))),
+        jump: first.p.distanceTo(from.p) > .01 || first.q.angleTo(from.q) > .001,
+      };
+    }
+    flights.set(key, result);
+    return result;
   }
-  const there = (a, b, crossings) => ({ go: fly(a, b, crossings), back: fly(b, a, crossings) });
-  const worst = ({ go, back }) => go && back ? Math.max(go.dull, back.dull) : Infinity;
+  const both = (a, b, crossings, samples) => ({ go: fly(a, b, crossings, samples), back: fly(b, a, crossings, samples) });
 
-  /** The cheapest years along the route: few visible changes, fewer year changes, and the old before the new. The town opens in the first stop's year. */
+  /** The cheapest years along the route, never going back in time: few visible changes and few year changes. The town opens in the first stop's year. */
   function bestYears(stops) {
     const options = stops.map((s, i) => !i && view(s).years.includes(start) ? [start] : view(s).years);
-    const step = (i, y, z) => y === z ? 0 : change(view(stops[i]), y, z).share + .5 * change(view(stops[i + 1]), z, y).share + .01 + (z < y ? .02 : 0);
+    const step = (i, y, z) => y === z ? 0 : change(view(stops[i]), y, z).share + .5 * change(view(stops[i + 1]), z, y).share + .01;
     let costs = options[0].map((y) => ({ cost: 0, path: [y] }));
     for (let i = 1; i < stops.length; i++) {
-      costs = options[i].map((z) => costs.map(({ cost, path }) => ({ cost: cost + step(i - 1, path.at(-1), z), path: [...path, z] })).sort((p, q) => p.cost - q.cost)[0]);
+      costs = options[i].map((z) => costs.filter(({ path }) => path.at(-1) <= z).map(({ cost, path }) => ({ cost: cost + step(i - 1, path.at(-1), z), path: [...path, z] })).sort((p, q) => p.cost - q.cost)[0]).filter(Boolean);
+      if (!costs.length) throw new Error(`The tour would go back in time at ${stops[i].id}: its photograph shows only ${view(stops[i]).years.join(', ')}, earlier than the stops before it allow. Move it earlier in the order.`);
     }
     return costs.sort((p, q) => p.cost - q.cost)[0].path;
   }
 
-  /** A direction to face halfway through a move that loses sight of town. Of the best, take the one that turns least. */
-  function crossingFor(a, b, crossings) {
+  /**
+   * A direction to face halfway through a move that loses sight of town. It may pan only a little more and turn
+   * only a little faster than the flight as it is. It keeps a midpoint, rise, seconds and cruise set by hand.
+   */
+  function crossingFor(a, b, crossings, base) {
     const ids = [view(a).id, view(b).id], same = (c) => c.between.includes(ids[0]) && c.between.includes(ids[1]);
-    const others = crossings.filter((c) => !same(c)), midpoint = crossings.find(same)?.midpoint;
-    const gap = (x, y) => Math.abs(((x - y + 540) % 360) - 180);
+    const others = crossings.filter((c) => !same(c)), { between, bearing: _, pitch: __, ...kept } = crossings.find(same) || {};
+    // No more than a little extra panning, and no faster turning than a quarter above the flight as it is.
+    const limit = { pan: Math.max(base.go?.pan ?? 0, base.back?.pan ?? 0) + 20, spin: Math.min(SPIN, 1.25 * Math.max(24, base.go?.spin ?? 0, base.back?.spin ?? 0)) };
     let best = null;
     for (const pitch of [-6, -12, -18]) for (let bearing = 0; bearing < 360; bearing += 15) {
-      const c = { between: ids, bearing, pitch, ...(midpoint ? { midpoint } : {}) }, go = fly(a, b, [...others, c], 16), back = fly(b, a, [...others, c], 16);
-      if (!go || !back) continue;
-      const score = go.dull + back.dull, turn = gap(bearing, view(a).bearing) + gap(bearing, view(b).bearing);
-      if (!best || score < best.score - .05 || Math.abs(score - best.score) <= .05 && turn < best.turn) best = { crossing: c, score, turn };
+      const c = { between: ids, bearing, pitch, ...kept }, go = fly(a, b, [...others, c], 24), back = fly(b, a, [...others, c], 24);
+      if (!go || !back || go.jump || back.jump || Math.max(go.pan, back.pan) > limit.pan || Math.max(go.spin, back.spin) > limit.spin) continue;
+      const score = go.dull + back.dull, pan = go.pan + back.pan;
+      if (!best || score < best.score - .05 || Math.abs(score - best.score) <= .05 && pan < best.pan) best = { crossing: c, score, pan };
     }
     return best;
   }
 
+  /** What would keep this tour from working on the site. */
+  function problems(stops, crossings) {
+    const list = [], neighbor = (c) => stops.some((s, i) => i && [s.photo, stops[i - 1].photo].every((id) => c.between.includes(id)));
+    stops.forEach((s, i) => {
+      if (!view(s).years.includes(s.year)) list.push(`Stop ${s.id} is in ${s.year}, which its photograph doesn't show.`);
+      if (i && s.year < stops[i - 1].year) list.push(`The tour goes back in time at ${s.id}, from ${stops[i - 1].year} to ${s.year}.`);
+    });
+    if (stops[0].year !== start) list.push(`The town opens in ${start}, but the first stop is in ${stops[0].year}. Change start in surveys.json.`);
+    for (const c of crossings) if (!neighbor(c)) list.push(`The crossing between ${c.between.join(' and ')} joins stops that aren't neighbors.`);
+    for (let i = 1; i < stops.length; i++) for (const [a, b] of [[stops[i - 1], stops[i]], [stops[i], stops[i - 1]]]) {
+      const move = fly(a, b, crossings, 1);
+      if (!move) list.push(`No clear flight from ${a.id} to ${b.id}. The camera would dissolve there instead of flying.`);
+      else if (move.jump) list.push(`The camera jumps as it leaves ${a.id} for ${b.id}.`);
+    }
+    return list;
+  }
+
   // ---- The commands -------------------------------------------------------------
 
-  const file = readTour(), { tour } = file, notes = [];
+  const file = readTour(), { tour } = file, notes = [], since = option('--since', 'origin/main'), before = tourAt(since);
   let stops = tour.stops.map((s) => ({ ...s })), crossings = tour.crossings.map((c) => ({ ...c }));
   if (command === 'order') {
-    if (words.length < 2) { console.error('Name the stops in their new order, such as: order 1,2,5,3,4,6-20'); process.exitCode = 2; return; }
+    if (words.length < 2) { console.error('Name the stops in their new order, such as: order 1,2,5,3,4,6-21'); process.exitCode = 2; return; }
     try { stops = chosen(stops, words.slice(1)); }
     catch (error) { console.error(error.message); process.exitCode = 2; return; }
     for (const s of tour.stops.filter((s) => !stops.some((q) => q.id === s.id))) notes.push(`Dropped ${s.id}. Take its photograph ${s.photo} out of views.json too, or the check fails.`);
@@ -245,81 +299,104 @@ await withScripts(async (load) => {
   const missing = stops.filter((s) => !view(s)).map((s) => `Stop ${s.id} has no photograph ${s.photo}.`);
   if (missing.length) { console.error(missing.join('\n')); process.exitCode = 1; return; }
 
-  const pair = (a, b) => (c) => c.between.includes(view(a).id) && c.between.includes(view(b).id);
-  const neighbors = (c) => stops.some((s, i) => i && pair(stops[i - 1], s)(c));
+  const pair = (a, b) => (c) => c.between.includes(a.photo) && c.between.includes(b.photo);
   if (command === 'years' || command === 'order' && !flag('--keep-years')) {
-    const years = bestYears(stops);
-    stops.forEach((s, i) => { if (s.year !== years[i]) console.log(`${s.id}: ${s.year} → ${years[i]}`); s.year = years[i]; });
+    try {
+      const years = bestYears(stops);
+      stops.forEach((s, i) => { if (s.year !== years[i]) console.log(`${s.id}: ${s.year} → ${years[i]}`); s.year = years[i]; });
+    } catch (error) { console.error(error.message); process.exitCode = 1; return; }
   }
-  if (!view(stops[0]).years.includes(start)) notes.push(`The town opens in ${start}, which the first photograph doesn't show. Change start in surveys.json to ${stops[0].year}.`);
   if (command === 'order' || command === 'crossings') {
-    for (const c of crossings.filter((c) => !neighbors(c))) console.log(`Dropped the crossing between ${c.between.join(' and ')}, no longer neighbors.`);
-    crossings = crossings.filter(neighbors);
+    const neighbor = (c) => stops.some((s, i) => i && pair(stops[i - 1], s)(c));
+    for (const c of crossings.filter((c) => !neighbor(c))) console.log(`Dropped the crossing between ${c.between.join(' and ')}, no longer neighbors.`);
+    crossings = crossings.filter(neighbor);
     for (let i = 1; i < stops.length; i++) {
-      const [a, b] = [stops[i - 1], stops[i]], now = there(a, b, crossings), set = crossings.some(pair(a, b));
-      if (set && !flag('--replace') || worst(now) <= DULL) continue;
-      const best = crossingFor(a, b, crossings), was = now.go && now.back ? now.go.dull + now.back.dull : Infinity;
-      if (!best || best.score > was - .3) {
-        console.log(`No crossing helps between ${a.id} and ${b.id}. Try one with a midpoint by hand.`);
+      const [a, b] = [stops[i - 1], stops[i]], set = crossings.some(pair(a, b));
+      if (set && !flag('--replace')) continue;
+      const now = both(a, b, crossings), dull = now.go && now.back ? Math.max(now.go.dull, now.back.dull) : Infinity;
+      if (dull <= DULL) continue;
+      const base = set ? now : both(a, b, crossings.filter((c) => !pair(a, b)(c))), best = crossingFor(a, b, crossings, base);
+      const was = now.go && now.back ? now.go.dull + now.back.dull : Infinity;
+      if (!best || best.score > Math.min(was - .5, was * .6)) {
+        console.log(`No crossing keeps the town in view between ${a.id} and ${b.id} without more panning. Try one with a midpoint by hand.`);
         continue;
       }
       crossings = [...crossings.filter((c) => !pair(a, b)(c)), best.crossing];
       console.log(`Crossing between ${best.crossing.between.join(' and ')}: bearing ${best.crossing.bearing}, pitch ${best.crossing.pitch}.`);
     }
   }
+  const found = problems(stops, crossings);
   if (command === 'check') {
-    const problems = [];
-    for (const s of stops) if (!view(s).years.includes(s.year)) problems.push(`Stop ${s.id} is in ${s.year}, which its photograph doesn't allow.`);
-    if (stops[0].year !== start) problems.push(`The town opens in ${start}, but the first stop is in ${stops[0].year}. Change start in surveys.json.`);
-    for (const c of crossings) if (!neighbors(c)) problems.push(`The crossing between ${c.between.join(' and ')} joins stops that aren't neighbors.`);
-    for (let i = 1; i < stops.length; i++) {
-      if (!fly(stops[i - 1], stops[i], crossings, 1)) problems.push(`No clear flight from ${stops[i - 1].id} to ${stops[i].id}.`);
-      if (!fly(stops[i], stops[i - 1], crossings, 1)) problems.push(`No clear flight from ${stops[i].id} back to ${stops[i - 1].id}.`);
-    }
-    if (problems.length) { console.error(problems.join('\n')); process.exitCode = 1; return; }
+    if (found.length) { console.error(found.join('\n')); process.exitCode = 1; return; }
     console.log(`Checked ${stops.length} tour stops, their years and ${crossings.length} crossings, and flew every move both ways.`);
     return;
   }
-  if (flag('--write') && command !== 'report') writeTour(file, stops, crossings);
-
-  // The report
-  const pad = (s, n) => String(s).padEnd(n), left = (s, n) => String(s).padStart(n), pct = (x) => left(Math.round(x * 100) + '%', 4);
-  console.log(`\n${pad('Move', 34)}${pad('Years', 12)}${left('Feet', 6)}${left('Turn', 6)}  ${pad('Next: change / no town', 24)}${pad('Back: change / no town', 24)}Crossing`);
-  const warnings = [];
-  for (let i = 1; i < stops.length; i++) {
-    const [a, b] = [stops[i - 1], stops[i]], { go, back } = there(a, b, crossings);
-    const out = change(view(a), a.year, b.year), home = change(view(b), b.year, a.year), via = crossings.find(pair(a, b));
-    const years = a.year === b.year ? String(a.year) : `${a.year}→${b.year}`, leg = (move, ch) => move ? `${pct(ch.share)} / ${move.dull.toFixed(1)} s` : 'no clear flight';
-    console.log(`${pad(`${i}. ${a.id} → ${b.id}`, 34)}${pad(years, 12)}${left(go ? Math.round(go.feet) : '', 6)}${left(go ? Math.round(go.turn) + '°' : '', 6)}  ${pad(leg(go, out), 24)}${pad(leg(back, home), 24)}${via ? `${via.bearing}°, ${via.pitch}°${via.midpoint ? ' via ' + via.midpoint.join(', ') : ''}` : ''}`);
-    if (!go || !back) warnings.push(`${a.id} ↔ ${b.id}: no clear flight ${go ? 'back' : 'there'}. Move a stop's place or give the crossing a midpoint.`);
-    if (out.share > JUMP) warnings.push(`Leaving ${a.id} (${a.year} → ${b.year}), ${Math.round(out.share * 100)}% of the screen changes: ${out.most.join('; ')}.`);
-    if (home.share > JUMP) warnings.push(`Going back from ${b.id} (${b.year} → ${a.year}), ${Math.round(home.share * 100)}% of the screen changes: ${home.most.join('; ')}.`);
-    for (const [move, name] of [[go, `${a.id} → ${b.id}`], [back, `${b.id} → ${a.id}`]]) if (move && move.dull > DULL)
-      warnings.push(`${name} shows no town for ${move.dull.toFixed(1)} s. ${via ? 'Its crossing doesn’t keep the town in view: change it, or run crossings --replace.' : 'Run the crossings command.'}`);
+  if (flag('--write') && command !== 'report' && command !== 'diff') {
+    if (found.length) { console.error('Not saved, because the tour would not work:\n' + found.map((p) => '- ' + p).join('\n')); process.exitCode = 1; }
+    else writeTour(file, stops, crossings);
   }
-  console.log(warnings.length ? '\nTo look at:\n' + warnings.map((w) => '- ' + w).join('\n') : '\nNo visible year jumps, and every move keeps the town in view.');
+
+  // ---- The report ---------------------------------------------------------------
+
+  const proposed = { stops, crossings }, pad = (s, n) => String(s).padEnd(n), left = (s, n) => String(s).padStart(n), pct = (x) => Math.round(x * 100) + '%';
+  const measure = (t) => t.stops.slice(1).map((b, k) => {
+    const a = t.stops[k], legs = both(a, b, t.crossings);
+    return { a, b, legs, out: change(view(a), a.year, b.year), home: change(view(b), b.year, a.year), via: t.crossings.find(pair(a, b)) };
+  });
+  const moves = measure(proposed), old = command === 'diff' && before ? measure({ ...before, stops: before.stops.filter(view) }) : null;
+  const leg = (m, ch) => m ? `${left(Math.round(m.pan) + '°', 5)} ${left(Math.round(m.spin), 4)}°/s ${left(pct(ch.share), 4)} ${left(m.dull.toFixed(1), 4)} s` : 'no clear flight';
+  console.log(`\n${pad('', 4)}${pad('Move', 34)}${pad('Years', 11)}${left('Feet', 6)}${left('Turn', 6)}   ${pad('Next: pan, turning, change, no town', 37)}${pad('Back', 30)}Crossing`);
+  const warnings = [], approved = [];
+  moves.forEach(({ a, b, legs: { go, back }, out, home, via }, k) => {
+    const same = untouched(proposed, before, k), years = a.year === b.year ? String(a.year) : `${a.year}→${b.year}`;
+    const crossing = via ? `${via.bearing}°, ${via.pitch}°${via.midpoint ? ' via ' + via.midpoint.join(', ') : ''}${via.rise != null ? ` up ${via.rise}` : ''}${via.seconds ? ` ${via.seconds} s` : ''}${via.cruise ? ' cruise' : ''}` : '';
+    console.log(`${pad(same ? '  ✓' : '  •', 4)}${pad(`${k + 1}. ${a.id} → ${b.id}`, 34)}${pad(years, 11)}${left(go ? Math.round(go.feet) : '', 6)}${left(go ? Math.round(go.turn) + '°' : '', 6)}   ${pad(leg(go, out), 37)}${pad(leg(back, home), 30)}${crossing}`);
+    if (old && !same) {
+      const was = old.find((o) => o.a.id === a.id && o.b.id === b.id || o.a.id === b.id && o.b.id === a.id);
+      const flip = was && was.a.id === b.id, wgo = was && (flip ? was.legs.back : was.legs.go), wback = was && (flip ? was.legs.go : was.legs.back);
+      console.log(`${pad('', 8)}${pad(was ? `was (${was.a.year === was.b.year ? was.a.year : `${was.a.year}→${was.b.year}`})` : 'new move', 51)}${was ? pad(leg(wgo, flip ? was.home : was.out), 37) + leg(wback, flip ? was.out : was.home) : ''}`);
+    }
+    const list = same ? approved : warnings, note = (text) => list.push(text);
+    for (const [m, ch, name, y0, y1] of [[go, out, `${a.id} → ${b.id}`, a.year, b.year], [back, home, `${b.id} → ${a.id}`, b.year, a.year]]) {
+      if (!m) { note(`${name}: no clear flight, so the camera dissolves. Move a stop's place or give the crossing a midpoint.`); continue; }
+      if (m.jump) note(`${name}: the camera jumps as it leaves.`);
+      if (ch.share > JUMP) note(`${name}: ${pct(ch.share)} of the screen changes as the town goes from ${y0} to ${y1}: ${ch.most.join('; ')}.`);
+      if (m.spin > SPIN) note(`${name}: turns at up to ${Math.round(m.spin)}° a second.`);
+      if (m.pan > m.turn + DETOUR) note(`${name}: pans ${Math.round(m.pan)}° in all to turn ${Math.round(m.turn)}°.`);
+      if (m.dull > DULL) note(`${name}: shows no town for ${m.dull.toFixed(1)} s. ${via ? 'Change its crossing, or run crossings --replace.' : 'Run the crossings command.'}`);
+    }
+  });
+  console.log(warnings.length ? '\nTo look at:\n' + warnings.map((w) => '- ' + w).join('\n') : '\nNothing to look at in the moves that changed.');
+  if (approved.length) console.log(`\n${approved.length} more on moves unchanged since ${since} (✓), seen and approved there.${flag('--all') ? '\n' + approved.map((w) => '- ' + w).join('\n') : ' Add --all to list them.'}`);
+  if (old) {
+    const total = (list) => list.reduce((t, { legs: { go, back }, out, home }) => ({
+      pan: t.pan + (go?.pan || 0) + (back?.pan || 0), travel: t.travel + (go?.travel || 0), dull: t.dull + (go?.dull || 0) + (back?.dull || 0),
+      seconds: t.seconds + (go?.seconds || 0), jumps: t.jumps + (out.share > JUMP) + (home.share > JUMP),
+    }), { pan: 0, travel: 0, dull: 0, seconds: 0, jumps: 0 });
+    const [n, o] = [total(moves), total(old)], kept = moves.filter((m, k) => untouched(proposed, before, k)).length;
+    console.log(`\nCompared with ${since}: ${kept} of ${moves.length} moves unchanged.`);
+    console.log(`  flying time ${o.seconds.toFixed(0)} → ${n.seconds.toFixed(0)} s, travel ${(o.travel / 5280).toFixed(1)} → ${(n.travel / 5280).toFixed(1)} miles, panning both ways ${Math.round(o.pan)}° → ${Math.round(n.pan)}°, no town ${o.dull.toFixed(1)} → ${n.dull.toFixed(1)} s, visible year jumps ${o.jumps} → ${n.jumps}`);
+  }
+  if (found.length && command === 'report') console.log('\nThe tour would not work on the site:\n' + found.map((p) => '- ' + p).join('\n'));
   if (notes.length) console.log('\n' + notes.join('\n'));
 
   // Text that refers to the stops around it or to its year, where those have changed since the text was written
-  const since = option('--since', 'origin/main');
-  let before = null;
-  try { before = JSON.parse(execFileSync('git', ['show', `${since}:website/eureka/data/tour.json`], { cwd: REPO, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })).stops; }
-  catch { console.log(`\n(Could not read tour.json at ${since}, so the text isn't compared.)`); }
-  if (before) {
+  if (!before) console.log(`\n(Could not read tour.json at ${since}, so nothing is compared.)`);
+  else {
     const sentences = (t) => (t || '').split(/(?<=[.?!”])\s+(?=[A-Z“[])/).filter(Boolean);
     const recall = /\b(Remember|remember|We’ll|we’ll|again)\b/, dated = /\b1[89]\d\d\b|\bnow\b/, leads = /\b(Remember|remember|We’ll|we’ll|Let’s|again|same|back|still|now|next|Watch|Keep)\b/;
-    const list = [];
+    const list = [], was = before.stops;
     stops.forEach((s, i) => {
-      const j = before.findIndex((q) => q.id === s.id), old = before[j], prev = stops[i - 1], next = stops[i + 1];
+      const j = was.findIndex((q) => q.id === s.id), old = was[j], prev = stops[i - 1], next = stops[i + 1];
       if (!old) { list.push(`${i + 1}. ${s.id}\n   - new stop: check its text, and the button of the stop before it`); return; }
       const lines = [], shown = new Set(), say = (why, t) => { if (t && !shown.has(t)) { shown.add(t); lines.push(`${why}: “${t}”`); } };
       // Only what is still worded as it was at that version, so that rewording clears the list.
-      const unchanged = (q, t) => { const o = before.find((x) => x.id === q.id); return !!o && [o.text, o.try, o.found, o.next].some((w) => (w || '').includes(t)); };
-      const prevWas = before[j - 1]?.id, nextWas = before[j + 1]?.id, opening = sentences(s.text)[0];
+      const unchanged = (q, t) => { const o = was.find((x) => x.id === q.id); return !!o && [o.text, o.try, o.found, o.next].some((w) => (w || '').includes(t)); };
+      const prevWas = was[j - 1]?.id, nextWas = was[j + 1]?.id, opening = sentences(s.text)[0];
       if (prev?.id !== prevWas && opening && unchanged(s, opening)) say(`opens after ${prev?.id || 'nothing'}, not ${prevWas || 'nothing'}`, opening);
       if (next?.id !== nextWas && unchanged(s, s.next)) say(`leads to ${next?.id || 'the end'}, not ${nextWas || 'the end'}: button`, s.next);
       if (next?.id !== nextWas) for (const t of sentences(s.found).slice(-1).filter((t) => leads.test(t) && unchanged(s, t))) say('and its answer ends', t);
-      const earlier = stops.slice(0, i).map((q) => q.id).sort().join(), earlierWas = before.slice(0, j).map((q) => q.id).filter((id) => stops.some((q) => q.id === id)).sort().join();
+      const earlier = stops.slice(0, i).map((q) => q.id).sort().join(), earlierWas = was.slice(0, j).map((q) => q.id).filter((id) => stops.some((q) => q.id === id)).sort().join();
       if (earlier !== earlierWas) for (const t of [s.text, s.try, s.found].flatMap(sentences).filter((t) => recall.test(t) && unchanged(s, t))) say('other stops come before it now', t);
       if (s.year !== old.year) {
         for (const t of [s.text, s.try, s.found].flatMap(sentences).filter((t) => dated.test(t) && unchanged(s, t))) say(`in ${s.year} now, not ${old.year}`, t);
@@ -331,5 +408,5 @@ await withScripts(async (load) => {
     });
     console.log(list.length ? `\nText to check, compared with ${since}:\n` + list.join('\n') : `\nNo text refers to a neighbor or a year that has changed since ${since}.`);
   }
-  if (!flag('--write') && command !== 'report') console.log('\nNothing saved. Add --write to save tour.json.');
+  if (!flag('--write') && !['report', 'diff'].includes(command)) console.log('\nNothing saved. Add --write to save tour.json.');
 });
