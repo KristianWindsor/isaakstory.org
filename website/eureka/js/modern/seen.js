@@ -266,7 +266,6 @@ function lowBrick(h) {
 /** Barber pole and dish on the ribbed white front next door. */
 function whiteShop(h) {
   const w = h.wall('s');
-  w.skin(108.6, 133.3, 0, 21.7, S.ribbed, WHITE);
   for (const x of [114.5, 117.6, 126, 129.1]) w.sash(x, 13.4, 2.6, 4.1, { glass: 'dark' });
   w.skin(109, 133, -.5, 1.9, S.ribbed, rgb(0xd0463c), { off: .09 });
   w.glaze(113, 2, 6.2, 6.8, { cols: 2, frame: VINYL, glass: 'blinds' });
@@ -617,7 +616,7 @@ export const SEEN = {
   'g-804': { hand: { wall: 'stucco', color: rgb(0xefece3), face: 'brick', faceColor: rgb(0x795348) }, draw: clinic },
   'g-808': { hand: { wall: 'lap', color: WHITE, over: .22, skip: [1] }, draw: falseFront, view: { x: -127, z: -52, dist: 76, pitch: .16, yaw: -.23 } }, 'main-306': { hand: { wall: 'lap', color: WHITE, skip: [3] }, draw: cottage }, 'house-214w-94n': { hand: { wall: 'stucco', color: WHITE, trim: VINYL, skip: [3] }, draw: hipped },
   'g-720': { hand: { wall: 'ribbed', color: rgb(0xcdbf9d), trim: rgb(0x6d463f), parapet: false, over: 0, roofs: ['membrane', [.62, .62, .6]], dress: { 1: ['ribbed', rgb(0xbcb29b)] } }, draw: senior },
-  'g-718': { hand: brick(rgb(0xcf8a66)), draw: copper }, 'main-313': { hand: brick(rgb(0xb9705c)), draw: lowBrick }, 'main-314-315': { hand: { wall: 'block', color: WHITE }, draw: whiteShop }, 'main-316': { hand: { wall: 'wide', color: WHITE }, draw: straub },
+  'g-718': { hand: brick(rgb(0xcf8a66)), draw: copper }, 'main-313': { hand: brick(rgb(0xb9705c)), draw: lowBrick }, 'main-314-315': { hand: { wall: 'block', color: WHITE, dress: { s0: ['ribbed', WHITE] } }, draw: whiteShop }, 'main-316': { hand: { wall: 'wide', color: WHITE }, draw: straub },
   'second-302-304': { hand: { wall: 'stucco', color: YELLOW, parapet: false, roofs: ['seam', [.70, .75, .77]] }, draw: obenauer }, 'g-709': { hand: { wall: 'ribbed', color: rgb(0xb9bbb3), parapet: false, over: 0 }, draw: postOffice },
   '8th-702': { hand: { wall: 'lap', color: rgb(0xd2c7b6), trim: rgb(0x55735c), roof: 'asphalt', over: 1.5 }, draw: chapel }, 'g-805': { hand: brick(rgb(0xb98a72), { skip: [2] }), draw: theater }, 'g-807': { hand: brick(rgb(0xdcc595), { dress: { 1: ['block', WHITE], 2: ['wide', WHITE] } }), draw: lanes },
   'garage-95w-241n': { hand: { wall: 'block', color: WHITE }, draw: blockGarage }, 'f-801': { hand: { wall: 'ribbed', color: rgb(0xb4cbe0), trim: VINYL }, draw: blueShop },
