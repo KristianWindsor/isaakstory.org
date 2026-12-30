@@ -9,7 +9,7 @@ place: "Eureka, McPherson County, South Dakota"
 period: "May 1905"
 scope: "Complete eight-page issue with international and national news, serialized fiction, Eureka-area news, city council proceedings, and advertisements."
 relevance: "Includes the death notice of Louise Isaak née Schulz, the wife of Gottlieb Isaak, Salomon Isaak's election to the school board, David Isaak's appointment as an election judge, and Imanuel Isaak's arrival for his mother's funeral."
-transcription: "AI-assisted transcription from the Library of Congress page scans (Fraktur), cleaned and re-paragraphed. Pages 4, 5 and 8 were reread against the full-resolution scans. The other pages were not and may contain serious misreadings. Uncertain readings are in [brackets], illegible ones marked [unleserlich]."
+transcription: "AI-assisted transcription from the Library of Congress page scans (Fraktur), cleaned and re-paragraphed. Pages 4, 5 and 8 were reread against the full-resolution scans, and page 7 in part. The other pages were not and may contain serious misreadings. Uncertain readings are in [brackets], illegible ones marked [unleserlich]."
 pages: 8
 note: "The obituary on p. 4 prints “3. April” for the funeral, but the Klein notice on 10 May (p. 5, column 2) points to Wednesday, 3 May 1905. The scan of page 8 is a double exposure."
 related:
@@ -978,7 +978,7 @@ apr26–mai10
 
 ### Gestorben.
 
-Am Montag, den 1. Mai morgens 8 Uhr starb die Ehefrau von Gottlieb Isaak, Louise geb. Schulz. Sie wurde geboren im Jahre 1838, den 12. Mai in Kulm, Süd-Rußland, und verheirathete sich mit Gottlieb Isaak im Jahre 1855. Sie wanderten nach Amerika aus im Jahre 1878, und wohnten 8 Jahre lang in Parkston, S. D., und 6 Jahre in Mercer Co. N. D., wo sie sich dann in Eureka niederließen, und 13 Jahre ununterbrochen hier wohnten.
+Am Montag, den 1. Mai morgens 8 Uhr starb die Ehefrau, von Gottlieb Isaak [alt], Louise geb. Schulz. Sie wurde geboren im Jahre 1838, den 12. Mai in Kulm, Süd-Rußland, und verheirathete sich mit Gottlieb Isaak im Jahre 1855. Sie wanderten nach Amerika aus im Jahre 1878, und wohnten 8 Jahre lang in Parkston, S. D., und 6 Jahre in Mercer Co. N. D., wo sie sich dann in Eureka niederließen, und 13 Jahre ununterbrochen hier wohnten.
 
 Die Beerdigung fand am Mittwoch den 3. April, Nachmittags 2 Uhr statt. Pastor H. Reinhardt, von der luth. Gemeinde hielt die Leichenpredigt. Sie brachte ihr Alter auf 67 Jahr, und hinterläßt 9 verheirathete Kinder, eine Anzahl Enkelkinder und 2 Uhrenkel, sammt ihren trauernden Gatten. Ruhe ihrer Asche!
 
@@ -1439,7 +1439,7 @@ Charles E. Hands, ein englischer Korrespondent, hat nun seinen angekündigten Be
 
 „‚Zolotaya Kladowaya‘ oder Goldgewölbe No. 1 heißt dieser Speicher. Jeder Sack enthält, wie der Direktor versichert, 30,000 Goldrubel. ‚Möchten Sie einen zählen?‘ fragt er. ‚Thun Sie ganz nach Ihrem Belieben.‘ Ich wollte auf alle Fälle den Inhalt eines Sackes sehen, worauf zwei kräftige Wächter den von mir gewählten Sack, der goldene Zehnrubelstücke enthielt, auf den Tisch leerten. Von dem Haufen Geld, den ich sah, kann ich bestätigen, daß der Sack echte goldene Zehnrubelstücke enthielt; aber obwohl ich sie zählen durfte, so glaubte ich dem Direktor auch ohnedies auf's Wort, daß es genau 30,000 Stücke waren.
 
-„Was die Anzahl der Säcke anbetrifft, so kann ich nur die Zahlen des offiziellen Tagesberichtes geben, von dem man mir ein Exemplar überreichte. Danach waren es 8698 Säcke mit russischem Geld und 3883 Säcke mit ausländischen Goldmünzen. Nach dem Bericht liegen in diesem Gewölbe 652,591,639 Rubel und 95½ Kopeken. Davon sind 259,501,702 Rubel in russischem Gold und 140,166,938 Rubel 71½ Kopeken in ausländischem Gold vorhanden. Gold aus allen Ländern liegt aufgestapelt, englisches, deutsches, französisches, spanisches, japanisches, und sogar das schwer erhältliche chilenische Gold ist da. Goldbarren gab es im Werthe von 252,922,990 Rubel 14 Kopeken. Diese Zahlen beziehen sich auf Sonnabend den 25. März.“
+„Was die Anzahl der Säcke anbetrifft, so kann ich nur die Zahlen des offiziellen Tagesberichtes geben, von dem man mir ein Exemplar überreichte. Danach waren es 8698 Säcke mit russischem Geld und 3883 Säcke mit ausländischen Goldmünzen. Nach dem Bericht liegen in diesem Gewölbe 652,591,630 Rubel und 95½ Kopeken. Davon sind 259,501,702 Rubel in russischem Gold und 140,166,938 Rubel 71½ Kopeken in ausländischem Gold vorhanden. Gold aus allen Ländern liegt aufgestapelt, englisches, deutsches, französisches, spanisches, japanisches, und sogar das schwer erhältliche chilenische Gold ist da. Goldbarren gab es im Werthe von 252,922,990 Rubel 14 Kopeken. Diese Zahlen beziehen sich auf Sonnabend den 25. März.“
 
 ### Eureka Meat Market.
 

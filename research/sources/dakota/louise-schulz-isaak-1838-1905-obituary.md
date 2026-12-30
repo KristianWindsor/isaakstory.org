@@ -17,7 +17,7 @@ note: "The original prints April 3 for the funeral. The May 1 death and the Klei
 
 # Died.
 
-On Monday, May 1, at 8 o'clock in the morning, the wife of Gottlieb Isaak, Louise née Schulz, died. She was born in the year 1838, on May 12, in Kulm, South Russia, and married Gottlieb Isaak in the year 1855. They emigrated to America in the year 1878, and lived for 8 years in Parkston, S. D., and 6 years in Mercer Co., N. D., after which they settled in Eureka, and lived here 13 years without interruption.
+On Monday, May 1, at 8 o'clock in the morning, the wife of Gottlieb Isaak [Sr.], Louise née Schulz, died. She was born in the year 1838, on May 12, in Kulm, South Russia, and married Gottlieb Isaak in the year 1855. They emigrated to America in the year 1878, and lived for 8 years in Parkston, S. D., and 6 years in Mercer Co., N. D., after which they settled in Eureka, and lived here 13 years without interruption.
 
 The funeral took place on Wednesday, April 3, at 2 o'clock in the afternoon. Pastor H. Reinhardt of the Lutheran congregation delivered the funeral sermon. She reached the age of 67 years, and leaves behind 9 married children, a number of grandchildren, and 2 great-grandchildren, together with her mourning husband. Peace to her ashes!
 

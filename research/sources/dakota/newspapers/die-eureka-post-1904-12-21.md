@@ -915,7 +915,7 @@ Eureka, S. D.
 
 - John P. Schott, der Weizenkäufer von Zeeland, war am Montag etliche Stunden in Eureka auf seinem Heimwege von Aberdeen, woselbst er etliche Tage in Geschäften zubrachte.
 
-- Gerichtsschreiber Ulrich Neue von Leola kam am Montag Abend nach Eureka, um der Kreisgerichtssitzung, welche gestern Morgen in der hiesigen Stadthalle ihren Anfang nahm, beizuwohnen.
+- Gerichtsschreiber Ulrich Reue von Leola kam am Montag Abend nach Eureka, um der Kreisgerichtssitzung, welche gestern Morgen in der hiesigen Stadthalle ihren Anfang nahm, beizuwohnen.
 
 - Der Behauptung der American Wine Growers' Association zufolge trinken wir nicht genug Wein. Die Association kann diesen Uebelstand dadurch leicht beseitigen, daß sie unsere Gehälter erhöht.
 
@@ -927,7 +927,7 @@ Eureka, S. D.
 
 - Unser Schulrath in seiner letzten Sitzung am Freitag Abend hat Fräulein Elisabetha Fiddler von Artas angestellt als Lehrerin im 5. Grade, welches Zimmer durch die Resignation von Lehrerin Wilkinson vacant war. Fräulein Fiddler wird nächsten Monat ihre Anstellung antreten.
 
-- Alle diejenigen Personen, die von Leola und Umgegend der Kreisgerichtssitzung gestern und heute hier beiwohnten waren: George Riebele, F. D. Lowry, Sam. Huntley, Christ Gugel jr., Robert Valentine, Otto Hauff, T. Franklin, Ulrich Neue, Sam. Barnes und Frank Crowe.
+- Alle diejenigen Personen, die von Leola und Umgegend der Kreisgerichtssitzung gestern und heute hier beiwohnten waren: George Riebele, F. D. Lowry, Sam. Huntley, Christ Gugel jr., Robert Valentine, Otto Hauff, T. Franklin, Ulrich Reue, Sam. Barnes und Frank Crowe.
 
 - Rev. H. Reinhardt nahm am Samstag Abend bei dem Jubiläumsfeste in der Stadthalle eine Kollekte als Weihnachtsgeschenk auf, für die Kinder in der Waisenanstalt zu Sioux Falls, S. D. Er kollektirte im Ganzen $25, welche Summe er am Montag noch dorthin absandte.
 

@@ -11,7 +11,7 @@ publisher: "Daily Press and Dakotaian"
 place: "Yankton, Dakota Territory"
 period: "17–22 April 1878"
 published: "17, 18, 20 and 22 April 1878, p. 4 of each issue"
-scope: "The full tornado report of 18 April and the weather and railroad items from “Local Laconics” in the four issues. Other items in that column are left out."
+scope: "The full tornado report of 18 April and selected weather and railroad items from “Local Laconics” in the four issues. A longer item of 22 April on the storm at Fort Thompson is among those left out."
 relevance: "Describes the day a train brought twenty-seven Bessarabian families to Yankton, and the break in the line near Sioux City."
 transcription: "Read from the page images."
 note: "It was an evening paper, so “to-day” is the date of the issue."
@@ -68,6 +68,8 @@ Fortunately, so far as we have been able to learn, no lives were lost or persona
 ## 20 April 1878
 
 *Daily Press and Dakotaian*, [p. 4](https://www.loc.gov/resource/sn84022144/1878-04-20/ed-1/?sp=4), “Local Laconics”
+
+A freight train of one hundred cars, drawn by two locomotives, arrived this afternoon over the Dakota Southern.
 
 Last Wednesday's wind storm at Fort Thompson demolished several roofs and blew down a portion of the stockade.
 
