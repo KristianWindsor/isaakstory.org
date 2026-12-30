@@ -10,6 +10,7 @@ period: "1–30 June 1880"
 place: "Townships 99–100 North, Ranges 56–61 West, Armstrong County, Dakota Territory, which a note on p. 1 says was annexed to Hutchinson County (Ancestry files it under Hutchinson)."
 relevance: "Records August Isaak, Gottlieb Isaak and Wilhelm Schulz in consecutive dwellings and identifies the elder Schulzes as parents living with their son."
 transcription: "AI-assisted extraction from Ancestry's index, checked against the original scans for page totals, surnames, dwelling numbers and all Isaack and Schultz entries. Page 2, the line and family numbers, page headings, margin dates and the enumerator's notes were transcribed from the scans. Ditto marks are expanded and labels normalized following Ancestry's conventions, e.g. Homeworker for 'at Home'. Ancestry's calculated birth years are omitted. Brackets mark uncertain readings and editorial additions."
+note: "Scan page 1 is n736. Struck-out blank forms at n759 and n771 shift the rest, so page 24 is n760 and page 35 is n772."
 ---
 
 # 1880 census: Armstrong County, Dakota, enumeration district 93

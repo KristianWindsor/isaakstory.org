@@ -13,9 +13,14 @@ export const relation={
 // relative it carries, so a stem shared by several siblings leads to the
 // selected person first. The limb below the parents holds up the picture.
 export function closeFamily(tree,p) {
-    const members=new Map(Object.values(household(p)).flat().map(k=>[k.person,k]));
-    const people=[p,...members.keys()];
-    const holds=new Set([p,...people.filter(q=>members.get(q)?.role==='parent' || members.get(q)?.role==='partner')]);
+    const all=Object.values(household(p)).flat(), members=new Map(all.map(k=>[k.person,k]));
+    // The panel lists a relative who stands apart in another branch. The
+    // picture leaves them out, because no limb leads there.
+    const apart=({person,role})=>(role==='parent' || role==='sibling') && p.apart ||
+        (role==='child' || role==='sibling') && person.apart;
+    const near=new Map(all.filter(k=>!apart(k)).map(k=>[k.person,k]));
+    const people=[p,...near.keys()];
+    const holds=new Set([p,...people.filter(q=>near.get(q)?.role==='parent' || near.get(q)?.role==='partner')]);
     const limbs=new Map();
     for (const b of tree.branches) {
         const ends=b.edges.map(e=>e.b);
@@ -24,7 +29,7 @@ export function closeFamily(tree,p) {
             if (holds.has(a) && holds.has(spouse)) limbs.set(b,a===p || spouse===p ? 'partner' : 'parent');
         } else if (ends.includes(p)) limbs.set(b,'self');
         else {
-            const relative=ends.map(q=>members.get(q)).find(k=>k && k.role!=='parent' && k.role!=='partner');
+            const relative=ends.map(q=>near.get(q)).find(k=>k && k.role!=='parent' && k.role!=='partner');
             if (relative) limbs.set(b,relative.role);
             else if (ends.some(q=>holds.has(q))) limbs.set(b,'base');
         }

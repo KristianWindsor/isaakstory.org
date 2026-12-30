@@ -7,7 +7,7 @@ aliases: John Isaak
 facts:
   Died: April 24, 1926 · Parkston, South Dakota
   Parents: "[Karl Isaak](karl-isaak-1796.md) and [Louise Struempske](louise-struempske-1799.md)"
-  Spouse: Karoline Hildebrand
+  Spouses: Karoline Hildebrand (m. 1861), Eva Hoffmann (m. 1899)
 ---
 # Johann Isaak
 
@@ -39,13 +39,16 @@ Johann may have farmed north of Scotland, near Daniel Gross. The location of the
 
 Lydia married Christian Haag at Scotland in January 1881. They lived south of Tripp before moving to a farm southwest of Parkston, where they lived for the rest of Lydia’s life. She had fifteen children, two of whom died in infancy. Johann and Karoline’s son Henry was born in Hutchinson County in February 1885.[^lydia][^henry]
 
-In his last years John suffered from rheumatism. He spent about five years in Parkston with his son Fred. Fred’s wife and their daughter Helen cared for him there. He died on April 24, 1926, a week after his eighty-fourth birthday.[^obit]
+Karoline died in 1888. She had borne twelve children. In 1899 John married Eva Hoffmann, née Neubauer. They lived in the town of Scotland, South Dakota, until her death in July 1920.[^german]
 
-Five children survived him. Besides Fred, Henry and Lydia, there were Mrs. John Koenig of Albion and Mrs. John Leischner, who came from American Falls, Idaho, with her husband for the funeral. Services were held at Fred’s home and the Congregational church. Two of the children who had made the journey from Bessarabia in 1878, [Magdalena Sailer](magdalena-isaak-sailer-1869.md) and [Antonia Bruntsch](/family-tree/#person/c161), came to Parkston to bury their uncle.[^obit][^funeral][^apr]
+In his last years John suffered from rheumatism. He spent about five years in Parkston with his son Fred. Fred’s wife and their daughter Helen cared for him there. After a stroke in 1923 he was bedridden in the last year of his life. He died on April 24, 1926, a week after his eighty-fourth birthday.[^obit][^german]
+
+Five of his children survived him. Besides Fred, Henry and Lydia, there were Mrs. John Koenig of Albion and Mrs. John Leischner, who came from American Falls, Idaho, with her husband for the funeral. Services were held at Fred’s home and the Congregational church. Two of the children who had made the journey from Bessarabia in 1878, [Magdalena Sailer](magdalena-isaak-sailer-1869.md) and [Antonia Bruntsch](/family-tree/#person/c161), came to Parkston to bury their uncle.[^obit][^funeral][^apr]
 
 ## References
 
 [^obit]: “John Isaak, Octogenarian, Dies Saturday, April 24th,” [*Parkston Advance*](https://parkstonsd.historyarchives.online/viewer?fn=parkston_advance_usa_south_dakota_parkston_19260429_english_3&df=1&dt=5&cid=3064), April 29, 1926, p. 3, and local notice of the Leischners’ visit. · [Transcription](../../research/sources/dakota/newspapers/parkston-advance-1926-04-29.md)
+[^german]: “Johann Isaak,” [church-paper obituary](https://www.familysearch.org/ark:/61903/1:1:QPHP-ZCYW), 1926, FamilySearch. Scotland, Bon Homme County, in the censuses of [1900](https://familysearch.org/ark:/61903/1:1:MM5B-N54), Ward 1, family 74, [1910](https://familysearch.org/ark:/61903/1:1:MPXY-QTP), Ward 3, family 201, and [1920](https://familysearch.org/ark:/61903/1:1:M6NK-2FH), family 228. GRHS [obituary index](https://www.grhs.org/Documents/Uploads/obit_i_1_may_2024.pdf#page=41), Isaak, Mrs. Hoffmann. · [Translation](https://www.wikitree.com/wiki/Isaak-13) · [Research notes](../../research/dossiers/people/johann-isaak-1842.md#eva-hoffmann-and-the-years-in-scotland)
 [^memoir]: Gottlieb Isaak, [autobiography](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), March 17, 1914, translated by Otto Wenzel. · [Transcription](../../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)
 [^apr]: *Mosel*, New York customs list 334, April 13, 1878, [oath](https://archive.org/details/passengerlistsof0412unit/page/n195/mode/1up), [no. 135](https://archive.org/details/passengerlistsof0412unit/page/n197/mode/1up), [199–238](https://archive.org/details/passengerlistsof0412unit/page/n199/mode/1up), [239–288](https://archive.org/details/passengerlistsof0412unit/page/n200/mode/1up), [289–338](https://archive.org/details/passengerlistsof0412unit/page/n201/mode/1up) and [totals](https://archive.org/details/passengerlistsof0412unit/page/n204/mode/1up). · [Transcription](../../research/sources/dakota/mosel-1878-04-13-passenger-manifest.md)
 [^kulm]: [Kulm births, 1824–1843](https://www.blackseagr.org/pdfs/st-petes/kulm-births-1824-1843.pdf), film 1766535, item 2, pp. 249, 265, 274. · [Parish records](../../research/sources/bessarabia/kulm-parish-records-1824-1885.md)

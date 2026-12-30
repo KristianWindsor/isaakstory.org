@@ -109,14 +109,16 @@ checkDakota(array_sum(array_map(fn($h) => count($h['people']), $households)) ===
 
 // The rest of the county: every household has its census page, and its land exists
 $farms = array_flip(array_map(fn($h) => $byRecord[$h['home']['patent']], array_filter($households, fn($h) => isset($h['home']['patent']))));
-$leaves = [29 => [669, 689], 30 => [691, 712], 31 => [713, 734], 93 => [736, 796]];
+$leaves = [29 => [669, 689], 30 => [691, 712], 31 => [713, 734], 93 => [736, 798]];
+// Blank forms were filmed before pages 24 and 35 of district 93, so the scans run ahead of the page numbers
+$leaf93 = fn($page) => $page + ($page < 24 ? 735 : ($page < 35 ? 736 : 737));
 $counted = 0;
 foreach ($homes as $id => $h) {
     checkDakota(preg_match('/^[a-z0-9-]+$/D', $id) === 1, "$id can't be linked to");
     checkDakota($h['name'] !== '' && $h['born'] !== '' && $h['t'] >= 97 && $h['t'] <= 100 && $h['r'] >= 56 && $h['r'] <= 61 && [$h['t'], $h['r']] !== [99, 59], "$id has no name, birthplace or township");
     if (isset($h['census'])) {
         [$district, $page, $leaf] = $h['census'];
-        checkDakota($leaf >= $leaves[$district][0] && $leaf <= $leaves[$district][1] && $page >= 1, "$id has a wrong census page");
+        checkDakota($leaf >= $leaves[$district][0] && $leaf <= $leaves[$district][1] && $page >= 1 && ($district !== 93 || $leaf === $leaf93($page)), "$id has a wrong census page");
         $counted += $district === 93 ? count($h['people']) : 0;
     } else {
         checkDakota(isset($h['note'], $h['noteRefs'], $h['home']), "$id is neither in the census nor explained");

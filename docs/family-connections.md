@@ -53,5 +53,6 @@ if (saved?.chart) {
   selected person in direct descent. These paths use parent and grandparent
   links without disputed steps. Some links rely on the family chart alone.
   An empty array means there is no established shared ancestor in the data,
-  even if the displayed routes meet. Check `group.connected` before drawing
+  even if the displayed routes meet. Those routes use a certain marriage
+  before a disputed ancestor. Check `group.connected` before drawing
   a complete connection and use `group.kinship` only when populated.
