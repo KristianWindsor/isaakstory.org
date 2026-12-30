@@ -87,7 +87,7 @@ What scenes.json describes is the moment of the photograph. The rest of the time
 - Nobody sets out on a `stroll` or a long round while the tour’s camera is flying, because the visitor may turn back. If somebody still needs longer to get to their mark, [viewfinder.js](../website/eureka/js/viewfinder.js) slows the flight a little.
 - With reduced motion everyone stays as in the photographs.
 
-Run `scripts/check-people.mjs`, with a year for a single town, after moving anyone. It lets the towns run for a while and brings the camera to every photograph, and fails if somebody walks through a wall, a wagon or a neighbor, jumps, or misses a mark.
+Run `scripts/check-people.mjs`, with a year for a single town, after moving anyone. It lets the towns run for a while and brings the camera to every photograph, and fails if somebody walks through a wall, a wagon or a neighbor, jumps, or misses a mark. It also fails if somebody with an `on` stands above or inside the floor there, as after a change to the ground.
 
 ## The guided tour
 

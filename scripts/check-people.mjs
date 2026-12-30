@@ -28,6 +28,27 @@ await withScripts(async load => {
     const drawn = state();
     if (drawn.some(n => !Number.isFinite(n))) fail(`${here}: somebody has no place`);
 
+    // `on` counts from the ground, so a change to the ground or to a floor leaves people in the air or up to their ankles in a step
+    if (density === 1) {
+      const placed = scenes.flatMap(view => { const s = place.scenes.find(q => q.view === view); return ['people', 'others', 'things'].flatMap(k => (s[k] || []).filter(o => o.on > 0 && !o.seated && (o.building || o.on < 3)).map(o => ({ view, o, benches: (s.things || []).filter(b => b !== o && b.kind === 'bench') }))); });
+      const above = new Map(placed.map(q => [q, []]));
+      for (const { geometry } of town.children) if (geometry?.index) {
+        const { array: p } = geometry.attributes.position, { array: index } = geometry.index;
+        for (let i = 0; i < index.length; i += 3) {
+          const [a, b, c] = [index[i] * 3, index[i + 1] * 3, index[i + 2] * 3], d = (p[b + 2] - p[c + 2]) * (p[a] - p[c]) + (p[c] - p[b]) * (p[a + 2] - p[c + 2]);
+          if (Math.abs(d) > 1e-6) for (const q of placed) {
+            const [x, z] = q.o.at, u = ((p[b + 2] - p[c + 2]) * (x - p[c]) + (p[c] - p[b]) * (z - p[c + 2])) / d, v = ((p[c + 2] - p[a + 2]) * (x - p[c]) + (p[a] - p[c]) * (z - p[c + 2])) / d;
+            if (u >= 0 && v >= 0 && u + v <= 1) above.get(q).push(u * p[a + 1] + v * p[b + 1] + (1 - u - v) * p[c + 1] - life.h(x, z));
+          }
+        }
+      }
+      for (const [{ view, o, benches }, floors] of above) if (!benches.some(b => { const a = b.heading * Math.PI / 180, x = o.at[0] - b.at[0], z = o.at[1] - b.at[1]; return Math.abs(x * Math.cos(a) + z * Math.sin(a)) < b.long / 2 + 1 && Math.abs(z * Math.cos(a) - x * Math.sin(a)) < 1.5; })) {
+        const floor = Math.max(...floors.filter(h => h < o.on + 1.5), 0); // the top step, not one hidden under it
+        if (!(Math.abs(floor - o.on) < .16)) fail(`${here}: ${o.who || o.kind} at ${o.at} of ${view} should stand ${floor.toFixed(2)} feet up, not ${o.on}`);
+        count.footings = (count.footings || 0) + 1;
+      }
+    }
+
     // Time standing still, for whoever asks for less motion
     life.update(0, 5, { x: 0, z: 0 });
     if (!same(drawn, state())) fail(`${here}: something moves without time passing`);

@@ -91,8 +91,8 @@
       "people": [
         { "who": "Hunter in a pale cap", "at": [-130.1, -41.4], "tall": 5.6, "hat": "cream cap", "coat": "brown overcoat", "fleece": true, "hem": 0.4, "legs": "brown trousers", "hands": [[-129.95, -39.3, 4.15], "fist"], "gloves": "brown" },
         { "who": "Hunter in a cap with ear flaps", "at": [-130.4, -33.2], "tall": 5.75, "hat": "charcoal flaps", "coat": "olive overcoat", "fleece": true, "hem": 1.05, "legs": "olive trousers", "shoes": "brown", "hands": ["fist", [-130.2, -35, 3.75]] },
-        { "who": "Figure under the awning", "at": [-77, -46.8], "on": 0.55, "face": 200, "tall": 5.5, "hat": "black brim", "coat": "charcoal jacket", "legs": "charcoal trousers" },
-        { "who": "Figure under the awning", "at": [-72.6, -45.9], "on": 0.55, "face": 300, "tall": 5.4, "hat": "black cap", "coat": "black jacket", "legs": "black trousers" }
+        { "who": "Figure under the awning", "at": [-77, -46.8], "face": 200, "tall": 5.5, "hat": "black brim", "coat": "charcoal jacket", "legs": "charcoal trousers" },
+        { "who": "Figure under the awning", "at": [-72.6, -45.9], "face": 300, "tall": 5.4, "hat": "black cap", "coat": "black jacket", "legs": "black trousers" }
       ],
       "things": [
         { "kind": "touring car", "at": [-127.8, -35.8], "heading": 184 },
@@ -119,7 +119,7 @@
       "clear": [[[404, -3], [345, 80], [250, 45], [403, -5]]],
       "people": [
         {"who": "Man beside the tree", "at": [343.7, 47.0], "tall": 5.5, "coat": "grey jacket", "tie": "charcoal", "hands": ["down", "down"], "legs": "charcoal trousers"},
-        {"who": "Man at the side door", "at": [273.6, 50.2], "on": 1.52, "face": 10, "tall": 5.6, "hat": "charcoal brim", "coat": "charcoal jacket", "hands": ["down", "down"], "legs": "charcoal trousers"},
+        {"who": "Man at the side door", "at": [273.6, 50.2], "on": 1.68, "face": 10, "tall": 5.6, "hat": "charcoal brim", "coat": "charcoal jacket", "hands": ["down", "down"], "legs": "charcoal trousers"},
         {"who": "Man in a dark suit", "at": [281.0, 44.6], "tall": 5.4, "hat": "black brim", "coat": "black jacket", "vest": "black", "hands": ["down", "down"], "legs": "black trousers"},
         {"who": "Man walking beside him", "at": [282.3, 41.7], "face": 75, "tall": 5.1, "hat": "black brim", "coat": "black jacket", "hands": ["down", "down"], "legs": "black trousers", "step": 0.35}
       ]
@@ -167,7 +167,7 @@
       "rigs": [
         ["load", 393.3, 863.5, 131, "white"], ["load", 384.3, 874, 160, "white"], ["team", 409, 859.1, 280, "black"], ["load", 421, 849.7, 40, "brown"],
         ["load", 418.9, 872.9, 39, "bay"], ["load", 395.8, 888.8, 68, "black"], ["load", 415.2, 899.2, 219, "bay"], ["load", 427.1, 911.7, 39, "white"],
-        ["load", 411, 917.9, 39, "black"], ["load", 444.3, 880.8, 39, "grey"], ["load", 440.4, 899.9, 129, "brown"], ["load", 443.3, 865.6, 219, "brown"]
+        ["load", 412.3, 916.3, 39, "black"], ["load", 444.3, 880.8, 39, "grey"], ["load", 440.4, 899.9, 129, "brown"], ["load", 443.3, 865.6, 219, "brown"]
       ],
       "rounds": [
         { "rig": 5, "up": 4 }, { "rig": 6, "up": 11 }, { "rig": 7, "up": 14 }, { "rig": 8, "up": 14 },
@@ -197,14 +197,14 @@
         { "who": "Man seated on the load", "at": [394.2, 889.7], "on": 5.35, "seated": true, "tall": 5.5, "hat": "charcoal cap", "coat": "charcoal jacket", "legs": "charcoal trousers", "buttoned": true, "hands": ["lap", "lap"] },
         { "who": "Man behind the loaded wagon", "at": [400.6, 898.3], "tall": 5.6, "hat": "charcoal visor", "coat": "charcoal jacket", "legs": "charcoal trousers", "vest": "charcoal" },
         { "who": "Man on a load by the wall", "at": [427.1, 911.7], "on": 5.35, "tall": 5.6, "hat": "charcoal cap", "shirt": "grey", "vest": "charcoal", "legs": "charcoal trousers", "hands": ["hip", "down"], "plain": true },
-        { "who": "Man in a long coat above the others", "at": [412.1, 916.5], "on": 5.35, "tall": 5.7, "hat": "black brim", "coat": "black overcoat", "hem": 1, "legs": "black trousers", "hands": ["hip", "down"], "plain": true },
+        { "who": "Man in a long coat above the others", "at": [413.4, 914.9], "on": 5.35, "tall": 5.7, "hat": "black brim", "coat": "black overcoat", "hem": 1, "legs": "black trousers", "hands": ["hip", "down"], "plain": true },
         { "who": "Man in braces with his hands on his hips", "at": [444.6, 880.4], "on": 5.35, "tall": 5.7, "hat": "charcoal cap", "shirt": "white", "braces": true, "legs": "charcoal trousers", "hands": ["hip", "hip"], "plain": true },
         { "who": "Man on the wagon at the dock", "at": [441.2, 900.5], "on": 5.35, "tall": 5.6, "hat": "charcoal brim", "coat": "charcoal jacket", "legs": "charcoal trousers", "vest": "charcoal", "plain": true },
         { "who": "Man on a load in the row", "at": [442.7, 866.4], "on": 5.35, "tall": 5.6, "hat": "black visor", "coat": "black jacket", "legs": "black trousers", "vest": "charcoal", "plain": true },
         { "who": "Man between the wagons", "at": [441.7, 894.1], "tall": 5.6, "hat": "charcoal brim", "coat": "black jacket", "legs": "black trousers", "vest": "charcoal", "plain": true },
         { "who": "Man by the grey team", "at": [444.2, 872.9], "tall": 5.6, "hat": "black brim", "coat": "charcoal jacket", "legs": "charcoal trousers", "vest": "charcoal", "plain": true },
-        { "who": "Man on the loading dock", "at": [478.3, 925.2], "building": "highway-538", "on": 3.16, "tall": 5.6, "hat": "black cap", "coat": "charcoal jacket", "legs": "charcoal trousers", "vest": "charcoal", "plain": true },
-        { "who": "Man on the loading dock", "at": [465.8, 925.4], "building": "highway-538", "on": 3.16, "tall": 5.6, "hat": "black cap", "coat": "charcoal jacket", "legs": "charcoal trousers", "vest": "charcoal", "plain": true }
+        { "who": "Man on the loading dock", "at": [478.3, 925.2], "building": "highway-538", "on": 3.45, "tall": 5.6, "hat": "black cap", "coat": "charcoal jacket", "legs": "charcoal trousers", "vest": "charcoal", "plain": true },
+        { "who": "Man on the loading dock", "at": [465.8, 925.4], "building": "highway-538", "on": 3.36, "tall": 5.6, "hat": "black cap", "coat": "charcoal jacket", "legs": "charcoal trousers", "vest": "charcoal", "plain": true }
       ],
       "others": [
         { "who": "Man on a load in the row", "at": [456, 860.8], "on": 5.35, "tall": 5.7, "hat": "black brim", "coat": "black jacket", "legs": "black trousers", "buttoned": true, "plain": true },
@@ -231,20 +231,20 @@
       "clear": [[[-108, 325], [-72, 411], [-83, 426], [-133, 426], [-144, 411], [-109, 325]]],
       "floors": { "pfeffer-533": [-131.3, 421, -84.6, 423.6] },
       "people": [
-        { "who": "Man in a black suit", "at": [-84.2, 421.4], "tall": 5.9, "hat": "black brim", "coat": "black jacket", "open": 0.5, "vest": "black", "legs": "black trousers", "feet": 0.42, "on": 2.16, "building": "pfeffer-533" },
-        { "who": "Man leaning by the bench", "at": [-87.5, 422.3], "tall": 5.6, "hat": "black visor", "coat": "black jacket", "vest": "black", "legs": "black trousers", "hands": ["folded", "down"], "look": 20, "on": 2.11, "building": "pfeffer-533" },
-        { "who": "Man with papers in his hand", "at": [-91.1, 421.7], "tall": 5.6, "hat": "white brim", "coat": "charcoal jacket", "vest": "charcoal", "legs": "charcoal trousers", "hands": ["folded", "hip"], "step": 0.2, "on": 2.08, "building": "pfeffer-533" },
-        { "who": "Workman in a cap", "at": [-97.3, 421.7], "tall": 5.6, "hat": "black visor", "shirt": "grey", "vest": "charcoal", "legs": "denim trousers", "hands": ["down", "chin"], "collar": "none", "on": 2, "building": "pfeffer-533" },
-        { "who": "Workman in a straw hat", "at": [-99.1, 422.2], "tall": 5.1, "hat": "straw brim", "shirt": "pale", "braces": true, "legs": "charcoal trousers", "collar": "none", "on": 1.96, "building": "pfeffer-533" },
-        { "who": "Workman in a bowler", "at": [-102.1, 421.7], "tall": 5.6, "hat": "black bowler", "shirt": "charcoal", "vest": "charcoal", "legs": "denim trousers", "collar": "none", "on": 1.91, "building": "pfeffer-533" },
-        { "who": "Bearded man in braces", "at": [-105.6, 421.7], "tall": 5.6, "hat": "black brim", "shirt": "charcoal", "braces": true, "legs": "charcoal trousers", "beard": "full", "hands": ["folded", "down"], "collar": "none", "on": 1.84, "building": "pfeffer-533" },
-        { "who": "Workman in an apron", "at": [-110.3, 421.7], "tall": 5.4, "hat": "black visor", "shirt": "white", "legs": "pale overalls", "collar": "none", "look": 40, "on": 1.73, "building": "pfeffer-533" }
+        { "who": "Man in a black suit", "at": [-84.2, 421.4], "tall": 5.9, "hat": "black brim", "coat": "black jacket", "open": 0.5, "vest": "black", "legs": "black trousers", "feet": 0.42, "on": 1.76, "building": "pfeffer-533" },
+        { "who": "Man leaning by the bench", "at": [-87.5, 422.3], "tall": 5.6, "hat": "black visor", "coat": "black jacket", "vest": "black", "legs": "black trousers", "hands": ["folded", "down"], "look": 20, "on": 1.73, "building": "pfeffer-533" },
+        { "who": "Man with papers in his hand", "at": [-91.1, 421.7], "tall": 5.6, "hat": "white brim", "coat": "charcoal jacket", "vest": "charcoal", "legs": "charcoal trousers", "hands": ["folded", "hip"], "step": 0.2, "on": 1.67, "building": "pfeffer-533" },
+        { "who": "Workman in a cap", "at": [-97.3, 421.7], "tall": 5.6, "hat": "black visor", "shirt": "grey", "vest": "charcoal", "legs": "denim trousers", "hands": ["down", "chin"], "collar": "none", "on": 1.58, "building": "pfeffer-533" },
+        { "who": "Workman in a straw hat", "at": [-99.1, 422.2], "tall": 5.1, "hat": "straw brim", "shirt": "pale", "braces": true, "legs": "charcoal trousers", "collar": "none", "on": 1.56, "building": "pfeffer-533" },
+        { "who": "Workman in a bowler", "at": [-102.1, 421.7], "tall": 5.6, "hat": "black bowler", "shirt": "charcoal", "vest": "charcoal", "legs": "denim trousers", "collar": "none", "on": 1.51, "building": "pfeffer-533" },
+        { "who": "Bearded man in braces", "at": [-105.6, 421.7], "tall": 5.6, "hat": "black brim", "shirt": "charcoal", "braces": true, "legs": "charcoal trousers", "beard": "full", "hands": ["folded", "down"], "collar": "none", "on": 1.46, "building": "pfeffer-533" },
+        { "who": "Workman in an apron", "at": [-110.3, 421.7], "tall": 5.4, "hat": "black visor", "shirt": "white", "legs": "pale overalls", "collar": "none", "look": 40, "on": 1.38, "building": "pfeffer-533" }
       ],
       "things": [
-        { "kind": "bench", "at": [-87, 424.6], "heading": 0, "long": 5.6, "on": 2.08, "building": "pfeffer-533" },
-        { "kind": "bench", "at": [-109.5, 424.6], "heading": 0, "long": 6, "on": 1.71, "building": "pfeffer-533" },
-        { "kind": "slab", "at": [-100.5, 424.4], "heading": 0, "wide": 2, "tall": 2.3, "on": 1.9, "building": "pfeffer-533" },
-        { "kind": "slab", "at": [-103.7, 424.4], "heading": 0, "wide": 2.3, "tall": 2.3, "on": 1.84, "building": "pfeffer-533" }
+        { "kind": "bench", "at": [-87, 424.6], "heading": 0, "long": 5.6, "on": 3.37, "building": "pfeffer-533" },
+        { "kind": "bench", "at": [-109.5, 424.6], "heading": 0, "long": 6, "on": 1.44, "building": "pfeffer-533" },
+        { "kind": "slab", "at": [-100.5, 424.4], "heading": 0, "wide": 2, "tall": 2.3, "on": 3.18, "building": "pfeffer-533" },
+        { "kind": "slab", "at": [-103.7, 424.4], "heading": 0, "wide": 2.3, "tall": 2.3, "on": 3.13, "building": "pfeffer-533" }
       ]
     },
     {
@@ -281,10 +281,10 @@
       "clear": [[[912, 18], [999, -65], [1016, -56], [914, 22]]],
       "floors": { "main-526": [1002.8, -63, 1011.4, -58] },
       "people": [
-        { "who": "Man in the church door", "at": [1005.1, -62.6], "tall": 5.6, "coat": "black jacket", "vest": "black", "legs": "black trousers", "hair": "grey", "on": 2.9, "building": "main-526" },
-        { "who": "Man with an arm round his neighbor", "at": [1005.9, -60.6], "tall": 5.4, "coat": "black jacket", "buttoned": true, "legs": "black trousers", "hair": "grey", "beard": "full", "on": 2.91, "building": "main-526" },
-        { "who": "Dark-haired man beside him", "at": [1007.5, -60], "tall": 5.5, "coat": "black jacket", "open": 0.5, "vest": "black", "legs": "black trousers", "hair": "black", "on": 2.9, "building": "main-526" },
-        { "who": "Man with his hands behind his back", "at": [1010.4, -58.6], "tall": 5.7, "coat": "black jacket", "buttoned": true, "legs": "black trousers", "hair": "black", "feet": 0.2, "on": 2.89, "building": "main-526" }
+        { "who": "Man in the church door", "at": [1005.1, -62.6], "tall": 5.6, "coat": "black jacket", "vest": "black", "legs": "black trousers", "hair": "grey", "on": 3.61, "building": "main-526" },
+        { "who": "Man with an arm round his neighbor", "at": [1005.9, -60.6], "tall": 5.4, "coat": "black jacket", "buttoned": true, "legs": "black trousers", "hair": "grey", "beard": "full", "on": 3.64, "building": "main-526" },
+        { "who": "Dark-haired man beside him", "at": [1007.5, -60], "tall": 5.5, "coat": "black jacket", "open": 0.5, "vest": "black", "legs": "black trousers", "hair": "black", "on": 3.63, "building": "main-526" },
+        { "who": "Man with his hands behind his back", "at": [1010.4, -58.6], "tall": 5.7, "coat": "black jacket", "buttoned": true, "legs": "black trousers", "hair": "black", "feet": 0.2, "on": 3.62, "building": "main-526" }
       ]
     },
     {
@@ -331,9 +331,9 @@
         { "who": "Boy raised above the others", "at": [-651.9, 47.7], "on": 1.28, "tall": 5.2, "hat": "black bowler", "coat": "black jacket", "legs": "black trousers", "vest": "charcoal", "stay": true, "plain": true },
         { "who": "Boy raised above the others", "at": [-653.1, 47.8], "on": 1.28, "tall": 5.2, "hat": "charcoal cap", "coat": "black jacket", "legs": "black trousers", "vest": "charcoal", "stay": true, "plain": true },
         { "who": "Boy raised above the others", "at": [-654.5, 47.9], "on": 1.28, "tall": 5.2, "hat": "black visor", "coat": "black jacket", "legs": "black trousers", "vest": "charcoal", "stay": true, "plain": true },
-        { "who": "Man on the church step", "at": [-669.8, 53.4], "on": 1.7, "tall": 5.6, "hat": "black visor", "coat": "black jacket", "legs": "black trousers", "vest": "black", "stay": true, "plain": true },
-        { "who": "Man in the church door", "at": [-671.8, 53.6], "on": 1.69, "tall": 5.6, "hat": "black cap", "coat": "black jacket", "legs": "black trousers", "vest": "charcoal", "stay": true, "plain": true },
-        { "who": "Someone in the belfry", "at": [-670.1, 62.7], "building": "main-201", "on": 27.23, "tall": 5.4, "hat": "black cap", "coat": "black jacket", "legs": "black trousers", "vest": "charcoal", "stay": true, "plain": true }
+        { "who": "Man on the church step", "at": [-669.8, 55], "on": 1.15, "tall": 5.6, "hat": "black visor", "coat": "black jacket", "legs": "black trousers", "vest": "black", "stay": true, "plain": true },
+        { "who": "Man in the church door", "at": [-671.8, 55.6], "on": 1.97, "tall": 5.6, "hat": "black cap", "coat": "black jacket", "legs": "black trousers", "vest": "charcoal", "stay": true, "plain": true },
+        { "who": "Someone in the belfry", "at": [-670.1, 62.7], "building": "main-201", "on": 26.41, "tall": 5.4, "hat": "black cap", "coat": "black jacket", "legs": "black trousers", "vest": "charcoal", "stay": true, "plain": true }
       ],
       "others": [
         { "who": "Man farther back on the right", "at": [-641.2, 20.6], "tall": 5.6, "hat": "charcoal cap", "coat": "black jacket", "legs": "black trousers", "vest": "charcoal", "plain": true },
