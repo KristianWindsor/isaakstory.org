@@ -114,10 +114,10 @@
       },
       "photos": [
         { "src": "/img/photos/1892-eureka-wheat-market.jpg", "alt": "Dozens of wagons loaded with grain sacks in a wide dirt street between granaries", "caption": "The wheat market in 1892. The building under scaffolding may be the hall.", "credit": "Eureka Pioneer Museum", "years": [1893] },
-        { "src": "/img/photos/1922-eureka-band.jpg", "alt": "Three rows of Eureka musicians in white, with brass instruments and drums", "caption": "The Eureka City Band in 1922, a year after this survey. The family gallery identifies Albert Isaak at the far left of the front row. This is a later group than the one at the wedding.", "credit": "Eureka Pioneer Museum", "years": [1921] }
+        { "src": "/img/photos/1922-eureka-band.jpg", "alt": "Three rows of Eureka musicians in white, with brass instruments and drums", "caption": "The Eureka City Band in 1922, a year after this survey. Albert Isaak kneels at the far left of the front row. This is a later group than the one at the wedding.", "credit": "Eureka Pioneer Museum", "years": [1921] }
       ],
       "model": "The later front gable, belfry and paired windows follow a probable view of the hall at a Fourth of July gathering. The date of the change is unknown.",
-      "sources": ["wedding", "photo-market", "photo-band", "gallery", "photo-notes", "dossier"]
+      "sources": ["wedding", "photo-market", "photo-band", "photo-notes", "dossier"]
     },
     {
       "id": "elevator", "kind": "family", "pin": "Solomon Isaak elevator", "pins": { "2026": "Solomon’s elevator site" }, "title": "Solomon Isaak’s grain elevator", "spot": [499, -310], "certainty": "documented",

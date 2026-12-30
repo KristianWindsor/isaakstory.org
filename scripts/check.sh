@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Checks PHP syntax, navigation, every chapter and gallery page, and every redirect.
+# Checks PHP syntax, navigation, every chapter, and every redirect.
 # Every pull request runs this too.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -168,12 +168,6 @@ check_page() {
     [[ -n $html && $page == *"<div id=\"content\">$html</div>"* ]] || fail "$path doesn't show $file as HTML"
     [[ $page == *'href="/"'* ]] || fail "$path doesn't link home"
 }
-
-for file in $(git ls-files 'website/img/*.md'); do
-    path=/$(basename "$file" .md)
-    [[ $home == *"href=\"$path\""* ]] || fail "the home page doesn't link to $path"
-    check_page "$file" "$path"
-done
 
 # Check the index and both directions of chapter navigation in chapter order.
 previous=''

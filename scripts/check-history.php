@@ -12,12 +12,11 @@ function exampleSite(): string
 {
     $root = sys_get_temp_dir() . '/isaakstory-' . bin2hex(random_bytes(6));
     $site = "$root/website";
-    foreach (['history', 'family-tree/js', 'family-tree/data', 'dakota/data', 'lib', 'img'] as $name) {
+    foreach (['history', 'family-tree/js', 'family-tree/data', 'dakota/data', 'lib'] as $name) {
         mkdir("$site/$name", 0777, true);
     }
     symlink(realpath('research'), "$root/research");
-    foreach ([...array_diff(glob('website/*', GLOB_ONLYDIR), ['website/history', 'website/family-tree', 'website/dakota', 'website/lib', 'website/img']),
-        ...glob('website/img/*', GLOB_ONLYDIR)] as $directory) {
+    foreach (array_diff(glob('website/*', GLOB_ONLYDIR), ['website/history', 'website/family-tree', 'website/dakota', 'website/lib']) as $directory) {
         symlink(realpath($directory), $site . substr($directory, strlen('website')));
     }
     foreach ([...glob('website/*.*'), ...glob('website/lib/*'), ...glob('website/history/*.{css,js}', GLOB_BRACE), 'website/family-tree/data/family.json'] as $file) {
@@ -332,9 +331,6 @@ foreach (['/history/anna-muster-1850#nowhere', '/history/Anna-Muster-1850', '/hi
 }
 check(str_contains($linked('born', '[1796](/history/musterdorf)'), 'Links don’t work in “born”: /history/musterdorf'), 'scripts/check-articles.php missed a link that isn’t shown');
 file_put_contents($file, json_encode($family));
-file_put_contents("$site/img/gallery.md", "# Gallery\n\n![A view](/img/photos/1892-eureka-wheat-market.jpg)\n\n*[Musterdorf](/history/musterdorf), [later](/history/not-yet)*\n");
-check(preg_match_all('/Broken link/', problems()) === 1 && str_contains(problems(), "img/gallery.md\n  Broken link to /history/not-yet"), 'scripts/check-articles.php missed a gallery');
-unlink("$site/img/gallery.md");
 
 // References that never reach the source itself get a note
 article('example.md', "# Example\n\nOpen.[^copy][^both][^offline][^why]\n\n[^copy]: [Life](../../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)\n"
