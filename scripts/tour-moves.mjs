@@ -18,13 +18,14 @@ export const viewsAt = (ref) => dataAt(ref, 'views')?.views ?? null;
 
 // What a photograph's camera is made of. If any of it changed, so did every flight to and from it.
 const LENS = ['position', 'bearing', 'pitch', 'roll', 'fov', 'center', 'shift', 'print', 'size', 'cameras', 'stand', 'stand_on', 'elevated', 'inside'];
-const lensOf = (views, id) => { const v = views?.find((q) => q.id === id); return v ? key(Object.fromEntries(LENS.map((k) => [k, v[k] ?? null]))) : null; };
+const lensOf = (views, id) => { const v = views?.find((q) => q.id === id); return v ? canonical(Object.fromEntries(LENS.map((k) => [k, v[k] ?? null]))) : null; };
 
-const key = (value) => JSON.stringify(value, (k, v) => v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort()) : v);
+/** JSON with every object's keys sorted, so that two values compare equal however their keys are ordered. */
+export const canonical = (value) => JSON.stringify(value, (k, v) => v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort()) : v);
 /** The crossing between two stops' photographs, without regard to the order they are named in. */
 export const crossingOf = (tour, a, b) => {
   const c = tour.crossings.find(({ between }) => between.includes(a.photo) && between.includes(b.photo));
-  return c ? key({ ...c, between: [...c.between].sort() }) : null;
+  return c ? canonical({ ...c, between: [...c.between].sort() }) : null;
 };
 
 /**

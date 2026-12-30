@@ -32,7 +32,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import process from 'node:process';
 import { data, withScripts } from './town-scripts.mjs';
-import { tourAt, untouched, viewsAt } from './tour-moves.mjs';
+import { canonical, tourAt, untouched, viewsAt } from './tour-moves.mjs';
 
 const SCREEN = { width: 1200, height: 800 };                  // a desktop window
 const ROOM = { left: 400, top: 50, width: 750, height: 550 }; // where the print goes in it
@@ -72,28 +72,38 @@ Object.assign(globalThis, { document: { createElement: canvas, getElementById: (
 // ---- tour.json as text, so that a rewrite keeps its layout --------------------
 
 function readTour() {
-  const text = readFileSync(FILE, 'utf8'), tour = JSON.parse(text);
-  const [head, rest] = text.split('  "stops": [\n');
-  const cut = rest.lastIndexOf('\n  ]\n}'), blocks = rest.slice(0, cut).split(/(?<=\n {4}\}),\n(?= {4}\{)/);
-  const block = new Map(blocks.map((b) => [JSON.parse(b).id, b]));
-  if (block.size !== tour.stops.length) throw new Error(`Could not split ${FILE.pathname} into its stops.`);
-  return { tour, head, block, tail: rest.slice(cut + '\n  ]\n}'.length) };
+  const text = readFileSync(FILE, 'utf8');
+  return { tour: JSON.parse(text), text };
 }
 
-function writeTour({ head, block, tail }, stops, crossings) {
+/**
+ * Save the stops in this order with these years, and these crossings, keeping the file's layout: one crossing a
+ * line, each stop a block as written. The new text must parse to exactly the intended tour, or nothing is saved.
+ */
+function writeTour({ tour, text }, stops, crossings) {
+  const fail = () => new Error(`${FILE.pathname} would not come out as intended, so nothing is saved. The script needs its usual layout: "stops" last, each stop indented four spaces, one crossing a line.`);
+  const open = '  "stops": [\n', close = '\n  ]\n}', at = text.indexOf(open), cut = text.lastIndexOf(close);
+  if (at < 0 || cut < at) throw fail();
+  const block = new Map();
+  try { for (const b of text.slice(at + open.length, cut).split(/(?<=\n {4}\}),\n(?= {4}\{)/)) block.set(JSON.parse(b).id, b); }
+  catch { throw fail(); }
   const line = (c) => '    ' + JSON.stringify(c).replace(/^\{/, '{ ').replace(/\}$/, ' }').replace(/,"/g, ', "').replace(/":/g, '": ').replace(/,(?=[-\d])/g, ', ');
   const list = crossings.length ? `[\n${crossings.map(line).join(',\n')}\n  ]` : '[]';
-  const start = head.replace(/ {2}"crossings": (\[\]|\[[\s\S]*?\n {2}\]),\n/, `  "crossings": ${list},\n`);
-  const body = stops.map((s) => block.get(s.id).replace(/"year": \d{4}/, `"year": ${s.year}`)).join(',\n');
-  const text = start + '  "stops": [\n' + body + '\n  ]\n}' + tail, saved = JSON.parse(text);
-  if (JSON.stringify(saved.crossings) !== JSON.stringify(crossings) || saved.stops.length !== stops.length) throw new Error('tour.json would not come out as intended. Nothing saved.');
-  writeFileSync(FILE, text);
+  const head = text.slice(0, at).replace(/ {2}"crossings"\s*:\s*(\[\]|\[[\s\S]*?\n {2}\]),\n/, `  "crossings": ${list},\n`);
+  if (stops.some((s) => !block.has(s.id))) throw fail();
+  const body = stops.map((s) => block.get(s.id).replace(/"year"\s*:\s*\d+/, `"year": ${s.year}`)).join(',\n');
+  const result = head + open + body + close + text.slice(cut + close.length);
+  let saved;
+  try { saved = JSON.parse(result); } catch { throw fail(); }
+  if (canonical(saved) !== canonical({ ...tour, stops, crossings })) throw fail();
+  writeFileSync(FILE, result);
 }
 
 /** The stops named on the command line: IDs, or present numbers and ranges of them. */
 function chosen(stops, list) {
   const ids = list.flatMap((w) => w.split(',')).filter(Boolean).flatMap((w) => {
     const range = /^(\d+)-(\d+)$/.exec(w);
+    if (range && +range[2] < +range[1]) throw new Error(`${w} counts down. Write ranges from low to high, such as ${range[2]}-${range[1]}, and name stops one by one to reverse them.`);
     if (range) return Array.from({ length: Math.max(0, range[2] - range[1] + 1) }, (_, k) => stops[+range[1] + k - 1]?.id ?? `${+range[1] + k}`);
     return [/^\d+$/.test(w) ? stops[+w - 1]?.id ?? w : w];
   });
@@ -112,7 +122,13 @@ await withScripts(async (load) => {
   const [{ Town }, { Terrain }, { Viewfinder }, { fitPrint }, { datedScenes }, { Controls, startView }, THREE] = await Promise.all(['town.js', 'ground.js', 'viewfinder.js', 'lens.js', 'scenes.js', 'controls.js', 'three.js'].map(load));
   const { views } = data('views'), skins = { color: null, relief: null, mean: [] }, terrain = new Terrain(data('terrain')), start = data('surveys').start;
   const place = { ...data('town'), looks: data('looks').buildings, continuity: data('continuity').buildings, scenes: datedScenes(data('scenes').scenes, views) };
-  const view = (stop) => views.find((v) => v.id === stop.photo);
+  // A stop measured with another version's camera carries it here. The rest use the photograph's camera now.
+  const CAMERA = Symbol('camera'), view = (stop) => stop[CAMERA] ?? views.find((v) => v.id === stop.photo);
+  /** A short name for a camera, the same for cameras with the same settings, for the caches. */
+  const tags = new WeakMap(), settings = new Map(), tag = (v) => {
+    if (!tags.has(v)) { const c = canonical(v); if (!settings.has(c)) settings.set(c, settings.size); tags.set(v, settings.get(c)); }
+    return tags.get(v);
+  };
   const towns = new Map(), finders = new Map();
   const town = (year) => {
     if (!towns.has(year)) towns.set(year, new Town(data(year), place, terrain, skins));
@@ -182,7 +198,7 @@ await withScripts(async (load) => {
   const changes = new Map();
   function change(v, from, to) {
     if (from === to) return { share: 0, most: [] };
-    const key = `${v.id}:${from}:${to}`;
+    const key = `${tag(v)}:${from}:${to}`;
     if (changes.has(key)) return changes.get(key);
     const pose = lens(finder(to, []), v), a = look(town(from), pose, 40, 26), b = look(town(to), pose, 40, 26), count = new Map();
     let changed = 0;
@@ -210,7 +226,7 @@ await withScripts(async (load) => {
   const wrap = (d) => ((d % 360) + 540) % 360 - 180;
   const flights = new Map();
   function fly(a, b, crossings, samples = 48) {
-    const key = `${a.id}:${a.year}>${b.id}:${b.year}:${samples}:${JSON.stringify(crossings.filter((c) => c.between.includes(a.photo) && c.between.includes(b.photo)))}`;
+    const key = `${a.id}:${a.year}:${tag(view(a))}>${b.id}:${b.year}:${tag(view(b))}:${samples}:${JSON.stringify(crossings.filter((c) => c.between.includes(a.photo) && c.between.includes(b.photo)))}`;
     if (flights.has(key)) return flights.get(key);
     const f = finder(b.year, crossings), from = lens(f, view(a)), to = lens(f, view(b)); // the destination's print stays fitted, as on the page
     const move = f.flight(from, to, [view(b), view(a)]);
@@ -372,10 +388,10 @@ await withScripts(async (load) => {
     return;
   }
   // Only now ask git for the approved version: the check must not need permission to run programs.
-  const before = tourAt(since), lenses = [views, viewsAt(since)];
+  const before = tourAt(since), then = viewsAt(since), lenses = [views, then];
   if (flag('--write') && command !== 'report' && command !== 'diff') {
     if (found.length) { console.error('Not saved, because the tour would not work:\n' + found.map((p) => '- ' + p).join('\n')); process.exitCode = 1; }
-    else writeTour(file, stops, crossings);
+    else try { writeTour(file, stops, crossings); } catch (error) { console.error(error.message); process.exitCode = 1; }
   }
 
   // ---- The report ---------------------------------------------------------------
@@ -385,7 +401,9 @@ await withScripts(async (load) => {
     const a = t.stops[k], legs = both(a, b, t.crossings);
     return { a, b, legs, out: change(view(a), a.year, b.year), home: change(view(b), b.year, a.year), via: t.crossings.find(pair(a, b)) };
   });
-  const moves = measure(proposed), old = command === 'diff' && before ? measure({ ...before, stops: before.stops.filter(view) }) : null;
+  // The approved tour is flown with its own cameras, in the town and with the flight code as they are now.
+  const camera = (s) => then?.find((v) => v.id === s.photo) ?? views.find((v) => v.id === s.photo);
+  const moves = measure(proposed), old = command === 'diff' && before ? measure({ ...before, stops: before.stops.filter(camera).map((s) => ({ ...s, [CAMERA]: camera(s) })) }) : null;
   const leg = (m, ch) => m ? `${left(Math.round(m.pan) + '°', 5)} ${left(Math.round(m.spin), 4)}°/s ${left(pct(ch.share), 4)} ${left(m.dull.toFixed(1), 4)} s` : 'no clear flight';
   console.log(`\n${pad('', 4)}${pad('Move', 34)}${pad('Years', 11)}${left('Feet', 6)}${left('Turn', 6)}   ${pad('Next: pan, turning, change, no town', 37)}${pad('Back', 30)}Crossing`);
   const warnings = [], approved = [];

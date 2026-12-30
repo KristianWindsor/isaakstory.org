@@ -6,12 +6,13 @@
 // MOVES are stop numbers: 4 films the move from stop 4 to 5 and back, 4-7 every move between
 // stops 4 and 7, changed every move that differs from the approved version (--since, by default
 // origin/main), and all the whole tour. URL is a running copy of the site, by default
-// http://localhost:8000/eureka/ (see AGENTS.md). Each move becomes a strip of frames,
-// out/sheet.jpg if ImageMagick is installed, and out/index.html in any case.
+// http://localhost:8000/eureka/ (see AGENTS.md). It must serve this worktree's data and scripts. Each move
+// becomes a strip of frames, out/sheet.jpg if ImageMagick is installed, and out/index.html in any case.
+// The out folder must be new or empty: by default a new one in the temporary folder.
 // Chrome draws with the graphics card, which it needs for smooth frames. CHROME names another browser.
 import { Buffer } from 'node:buffer';
 import { spawn, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, relative, resolve } from 'node:path';
 import process from 'node:process';
@@ -36,14 +37,44 @@ for (const word of asked.flatMap((a) => a.split(',')).filter(Boolean)) {
   }
   only = false;
   const m = word === 'all' ? [1, local.length] : /^(\d+)(?:-(\d+))?$/.exec(word)?.slice(1).map((n) => n && +n);
-  if (!m || m[0] < 1 || m[0] >= local.length) { console.error(`${word} isn't a move: name stops 1 to ${local.length - 1}, a range such as 4-7, changed or all.`); process.exit(1); }
+  if (!m || m[0] < 1 || m[0] >= local.length || m[1] !== undefined && (m[1] <= m[0] || m[1] > local.length)) {
+    console.error(`${word} isn't a move: name stops 1 to ${local.length - 1}, a range from low to high such as 4-7, up to ${local.length}, changed or all.`);
+    process.exit(1);
+  }
   for (let i = m[0]; i < Math.min(m[1] || m[0] + 1, local.length); i++) if (!moves.includes(i)) moves.push(i);
 }
 if (!asked.length) { console.error('Name the moves to film, such as 4 or 4-7, changed or all.'); process.exit(2); }
 if (!moves.length) { console.log(only ? 'No moves to film: every move is as approved.' : 'No moves to film.'); process.exit(0); }
 moves.sort((a, b) => a - b);
 
-const out = resolve(option('--out', mkdtempSync(join(tmpdir(), 'tour-'))));
+// A new folder for every film, so that nothing already there is written over
+const named = option('--out') && resolve(option('--out'));
+if (named && existsSync(named)) {
+  let full = true;
+  try { full = readdirSync(named).length > 0; } catch { /* a file, not a folder */ }
+  if (full) { console.error(`${named} isn't an empty folder. Name a new one with --out, or leave --out off for a new one.`); process.exit(1); }
+}
+
+// The site must serve this worktree's town, its tour, cameras, scenes and code, or the film shows another version.
+const here = new URL('../website/eureka/', import.meta.url), files = [];
+const walk = (dir) => { for (const e of readdirSync(new URL(dir, here), { withFileTypes: true })) if (e.isDirectory()) walk(`${dir}${e.name}/`); else if (/\.(js|json)$/.test(e.name)) files.push(dir + e.name); };
+walk('data/'); walk('js/');
+try {
+  const differ = (await Promise.all(files.map(async (file) => {
+    const answer = await fetch(new URL(`/eureka/${file}`, url));
+    const served = answer.ok ? Buffer.from(await answer.arrayBuffer()) : await answer.body?.cancel();
+    return served && served.equals(readFileSync(new URL(file, here))) ? null : file;
+  }))).filter(Boolean);
+  if (differ.length) {
+    console.error(`The site at ${url} serves another version of ${differ.length === 1 ? differ[0] : `${differ.length} files, ${differ.slice(0, 4).join(', ')}${differ.length > 4 ? ' and more' : ''}`}. Serve this worktree: php -S localhost:8000 -t website website/index.php`);
+    process.exit(1);
+  }
+} catch (error) {
+  console.error(`No site at ${url} (${error.message}). Serve this worktree: php -S localhost:8000 -t website website/index.php`);
+  process.exit(1);
+}
+const out = named || mkdtempSync(join(tmpdir(), 'tour-'));
+mkdirSync(out, { recursive: true });
 const timers = new Set(), sleep = (ms) => new Promise((done) => { const t = setTimeout(() => { timers.delete(t); done(); }, ms); timers.add(t); });
 
 // Chrome picks a free port and writes it into its profile, so another browser's port is never used.
@@ -87,7 +118,6 @@ try {
   for (let i = 0; i < 600 && !await run(`!!globalThis.eureka?.tour && !/Building the town/.test(document.body.innerText)`); i++) await sleep(200);
   const stops = await run('eureka.tour?.stops.map((s) => s.id)');
   if (!stops) throw new Error(`No tour at ${url}. Is the site running there?`);
-  if (stops.join() !== local.join()) throw new Error(`The site at ${url} serves another tour than tour.json here. Serve this worktree.`);
 
   const strips = [];
   /** Go to a stop and keep taking pictures until the camera has landed. */
