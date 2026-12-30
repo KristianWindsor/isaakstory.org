@@ -80,7 +80,7 @@ When the trains stopped running for more than a week in the winter of 1917, Edwa
 
 ![Twenty-five musicians in white shirts, most of them in straw hats, with a bass drum lettered “Eureka Concert Band”](../img/photos/1922-eureka-band.jpg)
 
-*The Eureka Concert Band in 1922. [Albert Isaak](albert-isaak-1887.md) kneels at the left end of the front row, and four of his cousins are in the picture too. Eureka Pioneer Museum, no. 771.*
+*The Eureka Concert Band in 1922. [Albert Isaak](albert-isaak-1887.md) kneels at the left end of the front row, and four of his cousins are in the picture too. Back row: Ted Keim, Otto Isaak, George Kelle, F. Schenzenbach, Reinhardt Harr, John P. Kiesz and Walther Isaak. Middle row: Otellia Kiesz, Esther Homeyer, Lillian Kiesz, E.L. Fischer, Henry Isaak, Rose Liefeld, Maude Gerdes, Ella Schamber and Alice Homeyer. Front row: Albert Isaak, Lukas Balliet, Herbert Liedle, Jake Kiesz, Emil Schenkenberger, Ervin Siegele, Paul Liefeld, Edwin Isaak and the leader, Goat Stuart. Eureka Pioneer Museum, no. 771.*
 
 ![Fourteen children in matching uniforms and tall caps hold drums, a triangle and other instruments](../img/photos/eureka-childrens-band.jpg)
 
