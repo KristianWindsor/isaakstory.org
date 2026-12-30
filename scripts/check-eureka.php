@@ -185,7 +185,7 @@ foreach ($views as $view) {
         && $x + $w <= 1 && $y + $h <= 1, "Invalid print bounds for $id");
     $stand = $view['stand'] ?? 0;
     checkEureka(is_numeric($stand) && $stand >= 0 && $stand < $view['position'][2]
-        && (!$stand || isset($view['stand_on'])), "Invalid footing for $id");
+        && (!$stand || isset($view['stand_on']) || isset($view['boards'])), "Invalid footing for $id");
     checkEureka(is_numeric($view['boards'] ?? 0), "Invalid boards for $id");
     checkEureka(empty($view['elevated']) || isset($view['overlook']), "Missing overlook for $id");
     foreach (array_filter([$view['overlook'] ?? null, $view['overlook']['narrow'] ?? null]) as $overlook) {
