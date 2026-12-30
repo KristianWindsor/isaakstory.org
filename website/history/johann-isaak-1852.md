@@ -29,7 +29,7 @@ Johann became a citizen. In 1900 he could read and write but spoke no English.[^
 
 Louise was born in Kulm on August 23, 1855, a daughter of Gottlieb Hass and Louise Pelz.[^louise] Her father died when she was nine.[^father] Her sister Justina and her brother David also settled in Dakota. Justina and her husband, Johann Leischner, farmed twelve miles east of Louise and Johann, and Gottlieb Isaak worked for them in the summer of 1886.[^memoir][^siblings]
 
-Louise outlived Johann by more than twenty years. She moved to Parkston, where she owned her house and her daughter Martha worked as a dressmaker.[^census10] In 1930 she was living alone on Ash Street at 74. After fifty years in Dakota she spoke no English.[^census30] She died on March 15, 1933, and was buried at Hoffnungsberg.[^death]
+Louise outlived Johann by more than twenty years. She moved to Parkston, where she owned her house and her daughter Martha worked as a dressmaker.[^census10] In 1930 she was living alone on Ash Street at 74. After fifty years in Dakota she spoke no English.[^census30] She died in March 1933 and was buried at Hoffnungsberg.[^death]
 
 ## Children
 

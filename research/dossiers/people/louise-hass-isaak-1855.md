@@ -11,7 +11,7 @@ aliases:
 related_ids:
   - "johann-isaak-1852"
   - "christian-isaak-1821"
-dates: "23 August 1855 – 15 March 1933"
+dates: "23 August 1855 – March 1933"
 places:
   - "Kulm, Bessarabia"
   - "Mannsburg, Bessarabia"
@@ -22,7 +22,7 @@ places:
 
 Last researched 2026-12-29.
 
-Louise was born at Kulm on **23 August 1855** to Gottlieb Hass and Louise Pelz.[^birth] She married [Johann Isaak](johann-isaak-1852.md) about 1874, bore twelve children and saw five grow up. A widow from 1907, she lived in her own house in Parkston. She died on **15 March 1933**, by the memorial for her grave. The graves registration of 1940 has [1930](#1930-or-1933).[^memorial]
+Louise was born at Kulm on **23 August 1855** to Gottlieb Hass and Louise Pelz.[^birth] She married [Johann Isaak](johann-isaak-1852.md) about 1874, bore twelve children and saw five grow up. A widow from 1907, she lived in her own house in Parkston. She died in **March 1933**, on the 15th by the memorial for her grave and on the 16th by an online tree.[^memorial][^gedbas] The graves registration of 1940 has [1930](#1930-or-1933).
 
 **Resume here.** The *Parkston Advance* of **16, 23 and 30 March 1933** should have her obituary. The [archive](https://parkstonsd.historyarchives.online/) needs a person at the keyboard. A photograph of the stone at Hoffnungsberg would settle the year.
 
@@ -74,7 +74,7 @@ By 1930 Bessarabia belonged to Romania, and the enumerator wrote down the countr
 | For | Made ten years after the death. The age agrees with the year from 23 August on, when she turned 75 | Two exact dates a day apart. One belongs to the grave itself. A note beside the other reads like an obituary and names her church, her cemetery and the surviving children |
 | Against | Copied from a stone or a sexton’s book by a relief worker. Other entries in these lists have slips. If the last digit was misread, the age worked out from it would be wrong as well | I haven’t seen the stone or its photograph. The GEDBAS tree names no source |
 
-**I take 1933.** Two pages have the day and the month, and they differ by one day. The other year needs only one misread figure. She was alive on 8 April 1930.[^c1930] The tree and the article give 15 March 1933, and the tree notes the other dates.
+**I take March 1933.** Two pages have a date, and they differ by one day. I haven’t seen a record behind either, so the day stays open. The year 1930 needs only one misread figure. She was alive on 8 April 1930.[^c1930] The tree and the article give March 1933, and the tree notes all three readings.
 
 ## Source inventory
 

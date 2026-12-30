@@ -36,7 +36,7 @@ Caroline had eleven children, two of whom died too young to be named in any cens
 | Gottfried | December 1889 | Died between 1900 and 1910 |
 | Nathaniel | February 13, 1892 | Served in France with the military police in the First World War. Baker in Aberdeen, South Dakota. Died in 1966[^nathaniel] |
 | Emma | August 14, 1896 | Married Reinhold Roloff in 1916. Lived in Portland, Oregon. Died in 1974 |
-| Lydia | October 8, 1898 | Married D. B. Brenneis. Lived in Rapid City, South Dakota. Died in 1990 |
+| Lydia | October 8, 1898 | Married Daniel B. Brenneise. Lived in Rapid City, South Dakota. Died in 1990 |
 | [John](john-t-isaak-1900.md) | December 26, 1900[^john] | House painter in Baker, Montana. Later lived in Stockton, California. Died in 1974[^baker][^out] |
 | Ernest | February 4, 1903 | Painter, then farmer and rancher on the family farm. Died in 1986 |
 | William | August 5, 1905 | Died March 1, 1940, after a car accident near Cathay, North Dakota[^william] |
@@ -45,7 +45,7 @@ Caroline had eleven children, two of whom died too young to be named in any cens
 
 ## Later years
 
-Gottfried joined the Seventh-day Adventist Church in 1933.[^out] In 1938 he and Caroline left the farm for a house in Ashley, North Dakota. Ernest bought the land in 1942. After six years in Ashley the couple moved to Greenway, South Dakota, and then to Aberdeen in 1949.[^out][^kulm][^census40][^kulm67] Gottfried died on September 16, 1956, three days before his 88th birthday.[^kulm67] Caroline died in Aberdeen on October 20, 1960.[^birthdays] They share a gravestone in the Seventh-Day Adventist Cemetery in Dickey County, North Dakota.[^grave]
+Gottfried joined the Seventh-day Adventist Church in 1933.[^out] In 1938 he and Caroline left the farm for a house in Ashley, North Dakota. Ernest bought the land in 1942. After six years in Ashley the couple moved to Greenway, South Dakota, and then to Aberdeen in 1949.[^out][^kulm][^census40][^kulm67] Gottfried died on September 16, 1956, three days before his 88th birthday.[^kulm67] Caroline died in Aberdeen on October 20, 1960.[^caroline-death] They share a gravestone in the Seventh-Day Adventist Cemetery in Dickey County, North Dakota.[^grave]
 
 ## References
 
@@ -66,6 +66,7 @@ Gottfried joined the Seventh-day Adventist Church in 1933.[^out] In 1938 he and 
 [^grave]: [Gottfried Isaak](https://www.findagrave.com/memorial/120803996/gottfried-isaak), Find a Grave, memorial 120803996. · [Transcription](../../research/sources/dakota/find-a-grave-isaak-mewing-memorials.md#gottfried-isaak)
 [^census10]: [1910 U.S. census](https://archive.org/details/13thcensus1910po1143unit/page/n1292/mode/1up), McIntosh County, enumeration district 80, sheet 17A. · [Transcription](../../research/sources/dakota/christian-isaak-family-census-1900-1910.md#gottfried-isaak-dwelling-3) · [Research notes](../../research/dossiers/people/gottfried-isaak-1868.md#children)
 [^oscar]: Oscar’s birthday is from [Oscar Emil Isaak](https://gedbas.genealogy.net/person/show/1445144856), GEDBAS. · [Research notes](../../research/dossiers/people/gottfried-isaak-1868.md#children)
-[^birthdays]: [Karolina Leischner](https://www.wikitree.com/wiki/Leischner-31), WikiTree, for Caroline’s death and the birthdays of Nathaniel, Emma, Lydia and Edna, and [Edna Esther (Isaak) Weller](https://www.grhs.org/Documents/Uploads/obit_w_1_may_2024.pdf#page=518), obituary index, Germans from Russia Heritage Society, p. 518. · [Research notes](../../research/dossiers/people/gottfried-isaak-1868.md#children)
+[^caroline-death]: [Karolina Leischner](https://www.wikitree.com/wiki/Leischner-31), WikiTree, citing her memorial on Find a Grave. · [Research notes](../../research/dossiers/people/caroline-leischner-isaak-1871.md)
+[^birthdays]: [North Dakota birth index](https://statemuseum.nd.gov/births?INFANT_LAST_NAME=ISAAK), for Nathaniel, Emma and Lydia. · [Transcription](../../research/sources/dakota/north-dakota-birth-index-isaak-1890-1901.md) · [Edna Esther (Isaak) Weller](https://www.grhs.org/Documents/Uploads/obit_w_1_may_2024.pdf#page=518), obituary index, Germans from Russia Heritage Society, p. 518. · [Research notes](../../research/dossiers/people/gottfried-isaak-1868.md#children)
 [^nathaniel]: [California county death records](https://www.familysearch.org/ark:/61903/1:1:DHCY-H52M), FamilySearch, “Nathaniel Isaak,” 1966, mother Caroline Leischner, as cited on [WikiTree](https://www.wikitree.com/wiki/Leischner-31). · [Research notes](../../research/dossiers/people/gottfried-isaak-1868.md#children)
 [^census40]: [1940 U.S. census](https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/nd/mcintosh-county/ed/26-1/m-t0627-03005-00821.jpg), Ashley, North Dakota, enumeration district 26-1, sheet 11A. · [Transcription](../../research/sources/dakota/johann-and-gottfried-isaak-census-1900-1940.md#gottfried-isaak-household-214)

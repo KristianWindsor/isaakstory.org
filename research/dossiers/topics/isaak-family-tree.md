@@ -120,7 +120,7 @@ The comparison used the numbered branches and the line numbers of the [preserved
 
 ## Audit of 29 December 2026
 
-I compared the names, dates, parents and spouses on the tree with the chart transcription, the dossiers, the encyclopedia, the 1880 map and the parish, ship, census, cemetery and obituary records behind them. For the people who died in the twentieth century the main new sources were the GRHS obituary indexes, the obituaries on Mercer County’s NDGenWeb pages and the WikiTree profiles, which cite Flegel’s genealogy, death records and gravestones.[^audit-grhs][^audit-mercer][^audit-wikitree] Profiles that rest on a single family account weren’t checked again. The tree grew from 425 to 462 entries, and 152 others changed. Of those, 90 gained a date of death.
+I compared the names, dates, parents and spouses on the tree with the chart transcription, the dossiers, the encyclopedia, the 1880 map and the parish, ship, census, cemetery and obituary records behind them. For the people who died in the twentieth century the main new sources were the GRHS obituary indexes, the obituaries on Mercer County’s NDGenWeb pages and the WikiTree profiles, which cite Flegel’s genealogy, death records and gravestones.[^audit-grhs][^audit-mercer][^audit-wikitree] Profiles that rest on a single family account weren’t checked again. The audit added 37 entries and changed 158 others. Of those, 82 gained a first date of death.
 
 **The 37 new entries.** Most were already named or counted on our pages.
 
@@ -133,6 +133,13 @@ I compared the names, dates, parents and spouses on the tree with the chart tran
 - [Six daughters](../people/august-isaak-1870.md#the-grandchildren-in-1953) of David and Rosalia.
 - [Rebecca Winter](../people/johann-isaak-1852.md#children), wife of Nathaniel, and Samuel Sprecher, husband of Gottlieb’s daughter Wilhelmina.
 - [Nathaniel and John C.](#nathaniel-and-john-c), who were obituary cards without a place.
+
+**Parents added to people already there.**
+
+- Rebecca Winter is the mother of Albert and Roland. The census of 1920 lists Albert with her, and WikiTree has [both among her children](../people/johann-isaak-1852.md#children).
+- Wilhelmina Heim is the mother of [Johann, born in 1861](../people/karl-isaak-1796.md#andreas-born-in-1829). Both entries of his birth name her.
+
+Emanuel’s four daughters, John J. and his sister, Daniel Jr., Salmon and Friederich still have only a father. The chart, their only source, doesn’t say who their mother was.
 
 ### How the obituary indexes were used
 
@@ -149,7 +156,7 @@ A date in parentheses [wasn’t in the obituary](https://www.grhs.org/pages/obit
 | Emilie Hildebrand, April 1882 | Emilie (Isaak) Walter Hildebrand, 21 Apr 1882–13 Oct 1963, H p. 799 | The month in the 1900 census. |
 | Emma Machau | Emma L. (Machau) Isaak, 4 May 1907–17 Oct 1993, I p. 37 | See [her family](../people/august-isaak-1870.md#fourteen-children). |
 | Reinhold, April 1892 | Reinhold Isaak, 23 Apr 1892–(3 Oct 1978), I p. 42 | The month in the 1900 census. |
-| William, March 20, 1900 | William G. Isaak, 1900–2 May 1977, I p. 43 | The year and the initial. |
+| William, March 20, 1900 | William G. Isaak, 1900–2 May 1977, I p. 43 | The year and the initial. The state’s birth index calls him William Gottlieb. |
 | Rebecca Winter | Rebecca (Winter) Isaak, 17 Oct 1885–(1967), I p. 42 | Both surnames. WikiTree has the same birthday. |
 
 There are no rows for Mathilda Koth, Martha Feil, Lydia Haag, Pauline Liedle, Elizabeth Pfeifer, Amanda Hoff, Frieda Fachs or either Theodore. An Otto Isaak without a birthday, died 28 September 1977, I p. 42, could be Solomon’s son, the dentist, born in 1900.
@@ -186,7 +193,7 @@ The tree keeps the date in the first column.
 | Christina Schimke | born December 18, 1852 | 22 Dec, GRHS |
 | John C. | born April 29, 1857 | 28 Apr, GRHS |
 | Nathaniel, Daniel’s son | born November 3, 1877 | 4 Oct 1875, GRHS |
-| Louise Hass | died March 15, 1933 | [16 March, and 1930](../people/louise-hass-isaak-1855.md#1930-or-1933) |
+| Louise Hass | died March 1933 | [15 and 16 March, and 1930](../people/louise-hass-isaak-1855.md#1930-or-1933) |
 | Susanne Henke | born October 24, 1836 | 22 October in the [family register](../people/wilhelm-schulz-1834.md#kulm-house-31) |
 | Lydia Schulz | born November 28, 1865 | 11 December, her death certificate |
 | Katharina Almer | born October 12, 1863 | 1862, Find a Grave |
@@ -199,7 +206,9 @@ The tree keeps the date in the first column.
 | Otto of Kulm, N.D. | born October 22, 1885 | 23 Oct, GRHS |
 | Edward R. of Eureka | born December 13, 1889 | 1890, GRHS |
 | Nathaniel N. | born February 13, 1892, died December 18, 1966 | (1891)–(Jan 1967), GRHS. January 11, 1967, in the Kulm history |
-| William of Kulm, N.D. | born August 5, 1905 | 9 August, WikiTree |
+| William Paul of Kulm, N.D. | born August 5, 1905 | 9 August, WikiTree |
+| William, Gottlieb’s son | born March 20, 1900 | 20 April, the state’s birth index. The census agrees with March |
+| Arthur H. of Mercer County | born August 20, 1900 | 20 October in the family history. The state’s birth index has August |
 | William T. Jr. | born October 10, 1903 | 1 October, Flegel |
 | Ida Rosina Sailer Bohrer | born February 18, 1893, died April 1953 | [1892, and 20 or 28 April](../people/magdalena-isaak-sailer-1869.md#the-eight-children) |
 | Emma Nesper | died January 1944 | 3 January in GRHS, 7 in the cemetery index |
@@ -232,13 +241,10 @@ A sixth is in a town history. **Wilhelmina Isaak**, born on 24 July 1865 in “P
 
 ### Descendants who could now be added
 
-These people of the sixth generation are on the chart but not yet on the tree. Records now give their deaths. The list comes from the GRHS index, Mercer County’s pages and WikiTree and isn’t complete.[^audit-wikitree]
+These 21 people of the sixth generation are on the chart but not yet on the tree. Records now give their deaths. The list comes from the GRHS index, Mercer County’s pages and WikiTree and isn’t complete.[^audit-wikitree]
 
 | Chart | Dates | Source |
 |---|---|---|
-| c102 Delores Lutz | 1 September 1929 – 14 December 1993 | GRHS L p. 647, Doris (Isaak) Lutz. WikiTree has 26 August 1932 to 27 May 1991, five months after her brother’s birth |
-| c103 Leo LeRoy | 31 March 1932 – 14 December 2023 | WikiTree |
-| c104 Oliver | 28 January 1934 – 18 April 1987 | WikiTree |
 | c181 Verna Ford | 23 May 1922 – 13 December 2010 | GRHS F p. 383 |
 | c197 Vern Offt | 22 April 1927 – (September 1963) | GRHS O p. 53 |
 | c346 Emma Larson | 13 April 1923 – 12 February 1998 | GRHS L p. 144 |
@@ -261,7 +267,15 @@ These people of the sixth generation are on the chart but not yet on the tree. R
 | c749 Wilma Lang | 11 August 1931 – 28 July 2016 | GRHS L p. 101 |
 | c758 Gordon | 20 June 1936 – 21 September 2018 | [Obituary](https://ndgenweb.com/mercer/Obituaries/IsaakGordonDalesr.htm) |
 
-The nine children of [David (c64)](../people/christian-isaak-1821.md#children) and his two wives could join them. The censuses of 1910 and 1925 give ages for all but Edwin. So could six [grandchildren of John K. and Louise Hass](../people/johann-isaak-1852.md#children) who aren’t on the chart, and the [children of Wilhelm and Sophia](../people/august-isaak-1839.md#wilhelm-and-sophia-leischner). I tried Mary, August W. and Helen. Each of them moves the branches of Karl’s family enough that two other pins crowd each other and the tree check fails.
+The chart also marks Walter’s three children ⑥, but only because it gives Walter no number. They are the seventh generation, where the tree stops.
+
+| Chart | Dates | Source |
+|---|---|---|
+| c102 Delores Lutz | 1 September 1929 – 14 December 1993 | GRHS L p. 647, Doris (Isaak) Lutz. WikiTree has 26 August 1932 to 27 May 1991, five months after her brother’s birth |
+| c103 Leo LeRoy | 31 March 1932 – 14 December 2023 | WikiTree |
+| c104 Oliver | 28 January 1934 – 18 April 1987 | WikiTree |
+
+The nine children of [David (c64)](../people/christian-isaak-1821.md#children) and his two wives could join the 21. The censuses of 1910 and 1925 give ages for all but Edwin, and the state’s birth index has [three birthdays](../../sources/dakota/north-dakota-birth-index-isaak-1890-1901.md). So could seven [grandchildren of John K. and Louise Hass](../people/johann-isaak-1852.md#children) who aren’t on the chart, six of them with a year of death, and the [children of Wilhelm and Sophia](../people/august-isaak-1839.md#wilhelm-and-sophia-leischner). I tried Mary, August W. and Helen. Each of them moves the branches of Karl’s family enough that two other pins crowd each other and the tree check fails.
 
 ### Parish entries checked
 
