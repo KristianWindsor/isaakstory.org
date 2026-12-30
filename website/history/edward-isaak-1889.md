@@ -7,7 +7,7 @@ facts:
 ---
 # Edward Isaak
 
-Edward R. Isaak (1889–1978) was a merchant and amateur radio operator in [Eureka, South Dakota](eureka-south-dakota.md). He and John A. Gardner built the [Eureka Wireless Station](eureka-wireless-station.md), one of the first in the state. In 1917, when his father died and his older brother was away in the army, Edward took charge of the [family store](mewing-isaak-hardware.md).[^radio][^wireless][^shop]
+Edward R. Isaak (1889–1978) was a merchant and amateur radio operator in [Eureka, South Dakota](eureka-south-dakota.md). He and John A. Gardner built the [Eureka Wireless Station](eureka-wireless-station.md), one of the first in the state. Edward took charge of the [family store](mewing-isaak-hardware.md) in 1917, while his brother was in the army, and became its sole proprietor in 1935.[^radio][^wireless][^shop][^clipping]
 
 ## School in Eureka
 
@@ -39,11 +39,11 @@ David died suddenly on December 21, 1917. Albert received leave for the funeral 
 
 After the war Edward lived for a time in Chicago. From 1925 to 1930 Albert and his wife [Eva Roesch](eva-roesch-isaak-1900.md) managed the store in Eureka.[^radio][^shop]
 
-In 1930 Edward and his wife, [Hulda Droste](/family-tree/#person/huldadroste), took charge of the home goods department. Albert and Eva sold dry goods and women’s clothing. When Albert and Eva left for Iowa in 1935, Edward became sole owner of the business. He and Hulda managed it together.[^clipping][^shop][^hulda]
+In 1930 Edward and his wife, [Hulda Droste](/family-tree/#person/huldadroste), took over the home goods department. Albert and Eva kept the dry goods department and added women’s clothing.[^shop][^hulda] When they moved to Iowa in 1935, Edward became sole owner of the Eureka business. He and Hulda managed the store together.[^clipping][^shop]
 
 Hulda was president of the Parent-Teacher Association from 1933 to 1935. Edward served on the board of the Eureka Civic Club and chaired the committee that decorated the town for its fiftieth anniversary in 1937.[^civic]
 
-Hulda worked alongside the hired staff, selling merchandise without drawing a separate wage. In the last full week of March 1940 she and Edward each worked forty-eight hours.[^edward][^guide] In October 1942 Hanna, Josephine, Albert and Eva conveyed their interests in the [store lot](mewing-isaak-hardware.md#after-1937) to Edward.[^deed]
+In the last full week of March 1940 Edward and Hulda each worked forty-eight hours in the store. Hulda sold merchandise without drawing a separate wage.[^edward][^guide] On October 14, 1942, Hanna, Josephine, Albert and Eva signed over their interests in the [store lot](mewing-isaak-hardware.md#after-1937) to Edward.[^deed]
 
 ## Retirement in Texas
 

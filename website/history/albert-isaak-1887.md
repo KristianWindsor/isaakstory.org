@@ -18,7 +18,7 @@ Albert went to school in Eureka with his older sister [Josephine](josephine-isaa
 
 At fifteen Albert was one of six pupils to earn a common-school diploma in the spring of 1903. He went on to complete one year of high school.[^diploma][^iowa] He had a part in the 1903 commencement play, *The Danger Signal*, and the next year he was cast as Mr. Batch in a comedy.[^play][^diploma]
 
-Albert spoke German and English. His daughter [Allegra](allegra-mcbirney-1927.md) told how, as a teenager, he taught English to German immigrants. He brought a box of everyday objects to class and taught his pupils the words for a toothbrush, a button, an egg and the other things in the box. Then he began adding verbs and phrases.[^memoir]
+Albert spoke German and English. As a teenager he taught English to German immigrants. He brought a box of everyday objects to class and taught his pupils the words for a toothbrush, a button, an egg and the other things in the box. Then he began adding verbs and phrases.[^memoir]
 
 By the time he was nineteen, Albert managed the Eureka branch of the North American Storage Company. It bought cream, butter and eggs in David’s building. In November 1906 Albert advertised in German that he would pay 23 cents for good separator cream.[^cream]
 
@@ -26,23 +26,25 @@ By the time he was nineteen, Albert managed the Eureka branch of the North Ameri
 
 In 1905 Albert and Edward joined four other young men in Edwin Koch’s orchestra. It planned a Halloween ball at the city hall that October, with tickets at 50 cents. By 1911 Albert had an orchestra of his own. On Decoration Day his six-piece orchestra played for about a hundred people at a Luther League picnic in a grove eight miles west of town.[^koch][^club]
 
-One of Albert’s fellow musicians in the Koch orchestra was Ed Maag. In May 1911 the two went with C. Vorländer and E. G. Wenzlaff on a trip to Lowry in Vorländer’s new Franklin. The round trip covered 96½ miles in about four hours of driving.[^ride] That November Albert and Edward bought a car of their own in Roscoe.[^car] One car the brothers owned was a single-seater they bought from Dr. Gerdes. When its tires wore out, replacements were so hard to find that the brothers wound one-inch rope around the wooden rims and stapled the ends down.[^clipping]
+In May 1911 Albert and Ed Maag, a fellow musician in Koch’s orchestra, rode to Lowry with C. Vorländer and E. G. Wenzlaff in Vorländer’s new Franklin. The round trip covered 96½ miles in about four hours of driving.[^ride] That November Albert and Edward bought a car in Roscoe. It came to Eureka by sleigh.[^car]
+
+One of the brothers’ early cars was a single-seater they bought from Dr. Gerdes. It had no doors, roof or windshield. When its tires wore out, replacements in the right size were scarce. The brothers wound one-inch rope around the wooden rims and stapled the ends down.[^clipping]
 
 In January 1912 Albert left for Minneapolis to study violin and clarinet at the Northwestern Conservatory. Josephine joined him there to study piano.[^music] In May the Eureka Concert Band reorganized with Albert as manager and F. L. Sutherland as director. To recruit a cornet soloist, *Die Eureka Post* suggested that one of the town’s merchants hire a clerk who could play the part.[^band]
 
-In 1914 Albert won a seat on the city council. The election notice had failed to say which of the second ward’s two seats carried the longer term. The two winners drew lots, and C. Pleissner got the long term.[^civic] Albert served for seven years as secretary of the school board, until he entered the army in 1917.[^clipping]
+In 1914 Albert won a seat on the city council. The election notice had failed to say which of the second ward’s two seats carried the longer term. The two winners drew lots, and C. Pleissner got the long term.[^civic] Albert also served as secretary of the school board for the seven years before he entered the army in 1917.[^clipping]
 
 ![Three rows of band musicians in white, with Albert kneeling at the far left holding a woodwind](../img/photos/1922-eureka-band.jpg)
 
 *Albert kneels beside Lukas Balliet at the left end of the front row of the Eureka City Band, 1922. Eureka Pioneer Museum, no. 771.[^picture]*
 
-For an Elks convention in Aberdeen, the band recruited a young accordionist from Strasburg, North Dakota, named Lawrence Welk. There was no written part for the accordion. On the way to Aberdeen the musicians got permission to rehearse in the baggage car so Welk could learn their marches.[^clipping]
+Lawrence Welk, then a young accordionist from Strasburg, North Dakota, joined the band on the train to an Elks convention in Aberdeen. The band had no written part for the accordion, so Albert and his fellow musicians rehearsed with Welk in the baggage car.[^clipping]
 
 ## The First World War
 
 On May 10, 1917, Albert bought a quarter section of farmland in McPherson County for $5,600.[^land] He entered the army on September 21. Three months later his father died suddenly. Albert received leave for the funeral and set out again for Camp Funston, Kansas, on New Year’s Day 1918. Edward ran the store in his absence.[^marker][^funeral][^leave][^shop]
 
-On June 4, 1918, Albert sailed from New York aboard the *Khyber* as a corporal in Company A of the 340th Machine Gun Battalion. Another Eureka man, Peter Hennecke, sailed with him.[^out] Allegra kept a letter in which Hanna urged her son to read Psalm 91 while he was in Europe.[^memoir]
+On June 4, 1918, Albert sailed from New York aboard the *Khyber* as a corporal in Company A of the 340th Machine Gun Battalion. Another Eureka man, Peter Hennecke, sailed with him.[^out] Albert’s daughter [Allegra](allegra-mcbirney-1927.md) kept a letter in which Hanna urged her son to read Psalm 91 while he was in Europe.[^memoir]
 
 Albert was gassed in early November as the 89th Division advanced to the Meuse.[^gas] He returned to the United States aboard the *Pueblo* in January 1919, by then a private. The army discharged him on February 14.[^back][^marker]
 
@@ -52,11 +54,11 @@ Albert was gassed in early November as the 89th Division advanced to the Meuse.[
 
 ## The apartment above the store
 
-When his cousin Hank Isaak was organizing a sleigh ride, Albert wanted to go but had no partner. Hank suggested he call [Eva Roesch](eva-roesch-isaak-1900.md), who worked at a bank in Eureka. “I called—she said she would be glad to go,” Albert recalled.[^clipping][^memoir]
+Albert’s cousin Hank Isaak was organizing a sleigh ride. When Albert said he had no partner, Hank suggested he invite [Eva Roesch](eva-roesch-isaak-1900.md), who worked at a bank in Eureka. “I called—she said she would be glad to go,” Albert recalled.[^clipping][^memoir]
 
-Albert and Eva married at Hosmer on November 11, 1919, the first anniversary of the armistice.[^memoir][^marriage] Early in 1920 Albert was earning wages as a store clerk. In October he and Eva deeded his farmland to his mother.[^clerk][^land]
+Albert and Eva married in Hosmer on November 11, 1919, the first anniversary of the armistice.[^memoir][^marriage] Early in 1920 Albert was earning wages as a store clerk. In October he and Eva deeded his farmland to his mother.[^clerk][^land]
 
-Albert built an apartment above the store, where he and Eva raised their daughters [Alice](/family-tree/#person/alice1921) and Allegra. Allegra remembered her father as a big, quiet man. When her canary died, he cried with her.[^manager][^memoir]
+Before the wedding Albert had built an apartment above the store. There he and Eva raised their daughters [Alice](/family-tree/#person/alice1921) and Allegra. Allegra remembered her father as a big, quiet man. When her canary died, he cried with her.[^manager][^memoir]
 
 ![A girl in a ruffled dress stands before a painted garden backdrop](../img/photos/alice-isaak-child.jpg)
 
@@ -68,7 +70,9 @@ From 1925 to 1930 Albert and Eva managed the family’s variety store. When Edwa
 
 ## Dresses and garment hangers
 
-In 1935 Albert and Eva bought a women’s clothing store in Cedar Falls, Iowa. At [Apparel Art](apparel-art.md) they installed chrome and glass fixtures, rose-tinted mirrors and lighted display boxes. As a teenager Allegra dressed the mannequins and designed the window displays.[^shop][^memoir] By 1940 the family owned a home valued at $5,000.[^iowa]
+During the drought of 1935 Albert and Eva bought a store in Cedar Falls, Iowa. Edward became sole owner of the Eureka business.[^clipping][^shop]
+
+Albert hired an architect to design [Apparel Art](apparel-art.md), the couple’s new women’s clothing shop.[^memoir] By 1940 the family owned a home valued at $5,000.[^iowa]
 
 ![Flower arrangements flank a curved counter, with hats on display at the back of the shop](../img/photos/apparel-art-interior.jpg)
 
@@ -76,11 +80,13 @@ In 1935 Albert and Eva bought a women’s clothing store in Cedar Falls, Iowa. A
 
 Albert designed a hanger that saved a clerk the trouble of unfastening a dress at the neck and doing it up again. Its shoulders opened and closed with a hook and eye. In a second design the collar slipped through a slot in one shoulder. He received patents in 1941 and 1946.[^patents]
 
-Albert still had ties to Eureka. In October 1942 he and Eva returned to McPherson County and joined Hanna and Josephine in signing over their interests in the store lot to Edward. That same day Hanna deeded the farmland Albert had once owned to the three siblings.[^deed]
+On October 14, 1942, Albert, Eva, Hanna and Josephine signed over their interests in the [Eureka store lot](mewing-isaak-hardware.md#after-1937) to Edward. That same day Hanna deeded the farmland Albert had once owned to the three siblings.[^deed]
 
-In the fall of 1949 the Isaaks leased the store building and moved to Santa Barbara, California. In the March 1950 Santa Barbara telephone directory, Albert advertised for wholesale dealers to sell his patented plastic hangers.[^clipping][^hangers]
+## Santa Barbara
 
-Writing to his old neighbors in Eureka in 1962, Albert recalled the sleigh ride and said Eva had been his “partner and wife for forty two and a half years.” Alice lived with her parents and ran a gift shop downtown. Allegra and her husband, [Jack McBirney](jack-mcbirney-1928.md), lived within walking distance. In the garage Albert kept a collection of license plates, one for every year from 1910 to 1962.[^clipping]
+In the fall of 1949 Albert and Eva leased the Cedar Falls store building and moved to Santa Barbara, California.[^clipping] By March 1950 Albert was advertising for dealers to sell his patented plastic hangers.[^hangers]
+
+In his garage Albert had tacked up license plates for every year from 1910 to 1962. Writing for Eureka’s seventy-fifth anniversary, he recalled the sleigh ride with Eva, his “partner and wife for forty two and a half years.”[^clipping]
 
 Albert died on April 16, 1975, at the age of eighty-seven. Four days later Eva applied for a granite marker for his grave in Santa Barbara Cemetery.[^marker]
 
