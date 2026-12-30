@@ -176,6 +176,7 @@ for (const { year: y, mark, title } of events) {
         : el('i', { title });
     node.style.setProperty('--at', at);
     if (mark) node.dataset.year = y;
+    if (mark && at > .95) node.classList.add('end'); // its label reaches back from the end of the track
     $('marks').append(node);
 }
 // Label the marks that have room, the most important first

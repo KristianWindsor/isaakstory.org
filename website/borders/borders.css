@@ -285,6 +285,8 @@ h2 {
 #marks button:hover { background: none; color: var(--dark); }
 #marks button.now { color: var(--dark); }
 #marks button.now::before { width: 2px; margin-left: -.5px; background: var(--dark); }
+#marks button.end { transform: translateX(-88%); }
+#marks button.end::before { left: 88%; }
 #marks span { display: none; font-weight: 400; }
 #marks .crowded { z-index: 1; width: 5px; min-width: 5px; height: 9px; padding: 0; overflow: hidden; color: transparent; }
 #marks .crowded:hover { color: transparent; }
@@ -375,6 +377,10 @@ h2 {
     h1 { font-size: 18px; }
     #views button { padding: 0 9px; font-size: 13px; }
     #views .long { display: none; }
+}
+
+@media (max-width: 380px) {
+    #views button { padding: 0 7px; font-size: 12.5px; }
 }
 
 @media (min-width: 620px) {
