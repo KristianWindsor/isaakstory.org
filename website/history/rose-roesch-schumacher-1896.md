@@ -12,9 +12,9 @@ Rose Roesch Schumacher (1896–1983) came to South Dakota from Russia at the age
 
 ## From Roscoe to Eureka
 
-Two members of the [Roesch family](roesch-family.md) bore the name Rosina. In the first census after the family came to America, one was Friedrich’s wife, aged 31, and the other was the couple’s three-year-old daughter. The younger Rosina was born on July 29, 1896. She and her brother [John](john-roesch-1892.md) came to America with their parents in 1898.[^first][^dates][^arrival]
+Rose was born on July 29, 1896. She shared her mother’s given name, Rosina. She and her brother [John](john-roesch-1892.md) came to America with their parents in 1898.[^first][^dates][^arrival]
 
-In 1910 the census taker recorded German for both parents and English for John, Rose and Eva. Ten years later Rose was still single and living on the farm north of Roscoe. In Eureka, another census taker listed August Schumacher, a single bank cashier, on the same page as the newly married Eva and Albert Isaak.[^school][^home][^eureka]
+By 1910 Rose, John and Eva spoke English. Their parents spoke German. In 1920 Rose was still single and lived on the [family farm](roesch-family.md) north of Roscoe. August Schumacher, also single, worked as a bank cashier in Eureka.[^school][^home][^eureka]
 
 August and Rose married about 1921. Their parents had come from the same colony of [Glückstal](glueckstal.md). August’s parents, Wilhelm Schumacher and Rosina Schnabel, reached Eureka nine years before the Roesches came to America.[^arrival][^august][^family]
 
@@ -24,7 +24,13 @@ On May 3, 1922, seventeen women gathered at the Wenger Hotel to establish an aux
 
 Rose and August’s daughter Virginia was born on November 17, 1924. In [a letter to Jakob](rosina-trefz-roesch-1869.md#a-letter-to-jakob), probably written eight days later, Rose’s mother described a visit to her daughter after the birth of a little girl. By 1930 three daughters lived with the Schumachers in Eureka.[^letter][^family]
 
-Rose belonged to the Ladies Aid of [Zion Lutheran Church](zion-lutheran-church-eureka.md). She appears in the second row of its photograph in Eureka’s golden jubilee book, published in 1937. August compiled the history of the church printed just before it.[^aid] Rose died on March 19, 1983.[^dates]
+Rose belonged to the Ladies Aid of [Zion Lutheran Church](zion-lutheran-church-eureka.md). August compiled the church history for Eureka’s golden jubilee in 1937.[^aid]
+
+![Women in four rows pose in front of a curtain, with ten seated in front](../../research/sources/dakota/img/eureka-1887-1937/p197-lutheran-ladies-aid.jpg)
+
+*Rose Schumacher is sixth from the left in the second row from the top, wearing a broad white collar. [Eureka 1887–1937](../../research/sources/dakota/eureka-1887-1937.md#evangelical-lutheran-zion-church-ladies-aid), p. 197.*
+
+Rose died on March 19, 1983.[^dates]
 
 ## References
 

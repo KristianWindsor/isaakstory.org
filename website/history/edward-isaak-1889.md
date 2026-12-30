@@ -9,6 +9,10 @@ facts:
 
 Edward R. Isaak (1889–1978) was a merchant and amateur radio operator in [Eureka, South Dakota](eureka-south-dakota.md). He and John A. Gardner built the [Eureka Wireless Station](eureka-wireless-station.md), one of the first in the state. In 1917, when his father died and his older brother was away in the army, Edward took charge of the [family store](mewing-isaak-hardware.md).[^radio][^wireless][^shop]
 
+![A man with dark hair and wire-rimmed glasses wears a suit and tie](../../research/sources/dakota/img/eureka-1887-1937/p011-edward-isaak.jpg)
+
+*Edward R. Isaak. [Eureka 1887–1937](../../research/sources/dakota/eureka-1887-1937.md#golden-jubilee-committee-chairmen), p. 11.*
+
 ## School in Eureka
 
 Edward was born on December 13, 1889, in McPherson County, South Dakota, the third child of [David Isaak](david-isaak-1860.md) and [Hanna Hetzler](hanna-hetzler-isaak-1861.md). His father opened a hardware business in Eureka the following year. In 1901 Edward, his sister [Josephine](josephine-isaak-1885.md) and his brother [Albert](albert-isaak-1887.md) began helping in the shop.[^births][^shop]
@@ -41,7 +45,11 @@ After the war Edward lived for a time in Chicago. From 1925 to 1930 Albert and h
 
 In 1930 Edward and his wife, [Hulda Droste](/family-tree/#person/huldadroste), took charge of the home goods department. Albert and Eva sold dry goods and women’s clothing. When they left for Iowa in 1935, Edward and Hulda took over the whole store.[^shop][^hulda]
 
-Hulda was president of the Parent-Teacher Association from 1933 to 1935. Edward served on the board of the Eureka Civic Club and chaired the committee that decorated the town for its fiftieth anniversary in 1937.[^civic]
+Hulda was president of the Parent-Teacher Association from 1933 to 1935. Edward served on the board of the Eureka Civic Club and chaired the committee that decorated the town for its [golden jubilee](eureka-south-dakota.md#the-isaaks) in 1937.[^civic]
+
+![Four rows of women pose for a photograph, with a woman in a light dress seated in the center](../../research/sources/dakota/img/eureka-1887-1937/p208-hospital-auxiliary.jpg)
+
+*Hulda Isaak, fourth from the left in the back row, with the Eureka Community Hospital Auxiliary.[^edward] [Eureka 1887–1937](../../research/sources/dakota/eureka-1887-1937.md#the-eureka-community-hospital-auxiliary), p. 208.*
 
 By 1940 Edward was the proprietor of Isaak’s Variety Store. Hulda worked alongside the hired staff, selling merchandise without drawing a separate wage. In the last full week of March they each worked forty-eight hours.[^edward][^guide] In October 1942 Hanna, Josephine, Albert and Eva conveyed their interests in the [store lot](mewing-isaak-hardware.md#after-1937) to Edward.[^deed]
 

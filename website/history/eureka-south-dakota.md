@@ -102,6 +102,10 @@ Solomon and [John Keim](john-keim-1863.md) began buying grain in 1897. In 1910 S
 
 Solomon and his wife Maria lived at First Avenue and Third Street. Solomon bought [the house](/eureka/#1913/solomon) in 1905. By 1913 it had two stories, and it still stands.[^solomon-house] In 1937, the year of Eureka’s golden jubilee, [*Life* devoted four pages to the town](https://books.google.com/books?id=o0UEAAAAMBAJ&pg=PA20). By 1939 First Avenue had been renamed Isaak Avenue.[^avenue] David’s granddaughter Allegra McBirney spent her early childhood [above the store](mewing-isaak-hardware.md#the-home-upstairs).
 
+![The jubilee organizers pose in nine rows against a dark curtain](../../research/sources/dakota/img/eureka-1887-1937/p012-golden-jubilee-organization.jpg)
+
+*Eureka’s golden jubilee organizers in 1937 included [Edward Isaak](edward-isaak-1889.md) and his cousins [Richard Henry](solomon-isaak-1865.md#the-family-on-third-street), [Theodore and Edwin Isaak](isaak-grain-company.md#walter-edwin-and-theodore-isaak). [Eureka 1887–1937](../../research/sources/dakota/eureka-1887-1937.md#1937---eurekas-golden-jubilee-organization---1937), p. 12.*
+
 ## Finding the old town
 
 The streets have been renamed since. These links open the places in a 3D model of the town in 1898. The model also has [a guided tour](/eureka/) that runs from 1893 to 1921.

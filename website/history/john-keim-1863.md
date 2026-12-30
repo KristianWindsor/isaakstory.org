@@ -11,6 +11,10 @@ facts:
 
 John Keim was a farmer, grain merchant and banker in [Eureka, South Dakota](eureka-south-dakota.md). He and his brother [Jacob](jacob-keim-1859.md) owned three grain elevators in town with [Solomon Isaak](solomon-isaak-1865.md).[^north][^south][^polk]
 
+![A man with a moustache and a woman in a high-necked dress appear in adjoining portraits](../../research/sources/dakota/img/eureka-1887-1937/p129-john-keim.jpg)
+
+*John Keim and his wife, Christiana Schanzenbach. [Eureka 1887–1937](../../research/sources/dakota/eureka-1887-1937.md#john-keim), p. 129.*
+
 ## From Glückstal to Eureka
 
 Johann Keim was born on September 20, 1863, in [Glückstal](glueckstal.md), a German farming village near the Dniester River. His parents were Jacob Keim and Katharina Schaeffer.[^birth][^john] On November 27, 1884, he married Christiana Schanzenbach. Their daughter Frieda was born the following September.[^marriage]

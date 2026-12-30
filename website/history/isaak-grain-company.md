@@ -50,6 +50,10 @@ In 1926 Walter bought the elevator of M. Prezler & Co. at Hillsview. Four years 
 
 Walter and his wife went to Florida for his health. She drowned there and Walter brought her home for burial. He died on March 29, 1935. The business was incorporated that year as Isaak Grain Company. By 1937 Edwin and Theodore were its general managers.[^family][^dates][^grain]
 
+![A man with a small moustache wears a dark tie and a light shirt](../../research/sources/dakota/img/eureka-1887-1937/p011-theodore-isaak.jpg)
+
+*Theodore Isaak chaired the “New-Time Dance” committee for [Eureka’s golden jubilee](eureka-south-dakota.md#the-isaaks). [Eureka 1887–1937](../../research/sources/dakota/eureka-1887-1937.md#golden-jubilee-committee-chairmen), p. 11.*
+
 ## References
 
 [^grain]: “Isaak Grain Company,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 278. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#isaak-grain-company)
