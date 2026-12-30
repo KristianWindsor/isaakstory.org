@@ -2,7 +2,7 @@
 
 Run `php -S localhost:8000 -t website website/index.php` and open [the homepage](http://localhost:8000/). The text is in [index.php](../website/index.php). The styles and images are in [website/home](../website/home/), and no other page loads them.
 
-Each entry has a picture, a link and a sentence or two. The link’s clickable area covers the whole entry, so give each entry only one.
+The About entry is the link beside Kristian Windsor’s signature in the introduction. Each entry below it has a picture, a link and a sentence or two. The link’s clickable area covers the whole illustrated entry, so give each one only a single link.
 
 ## Add an entry
 

@@ -273,6 +273,10 @@ if ($contentFile !== null) {
             there begins in eighteenth-century Prussia and passes through Poland and the
             German colonies of Bessarabia. This site is my ongoing effort to reconstruct
             and preserve that history.</p>
+        <div class="signature">
+            <i>— Kristian Windsor</i>
+            <a href="/about/">About the project</a>
+        </div>
     </header>
     <main>
         <section class="entry">
