@@ -334,9 +334,9 @@ if ($contentFile !== null) {
     <script type="module">
         // Once this page has loaded, fetch in the background what the pages it leads to start with, in the order they are
         // listed here. If the mouse comes near a link first, its page goes first. See docs/loading.md.
-        const { saveData, effectiveType = '4g' } = navigator.connection ?? {};
         const links = [...document.querySelectorAll('.entry a')], fetched = new Map();
-        const get = address => fetch(address, { priority: 'low' });
+        let stop = new AbortController();
+        const get = address => fetch(address, { priority: 'low', signal: stop.signal });
 
         /** The styles, scripts, data and pictures that a page's own HTML lists for a screen like this one. */
         async function contents(address) {
@@ -354,17 +354,23 @@ if ($contentFile !== null) {
                 while (files.length) await (await get(files.shift())).arrayBuffer();
             }));
         }
-        const ahead = ({ href }) => fetched.get(href) ?? fetched.set(href, fetchPage(href).catch(() => {})).get(href);
+        const ahead = ({ href }) => fetched.get(href) ?? fetched.set(href, fetchPage(href).catch(() => fetched.delete(href))).get(href);
 
-        // Not on a slow connection, or for a visitor who saves data, if the browser tells
-        if (!saveData && effectiveType === '4g') addEventListener('load', async () => {
-            for (const link of links) for (const sign of ['mouseenter', 'focus']) link.addEventListener(sign, () => ahead(link), { once: true });
-            for (const link of links) {
-                const start = performance.now();
-                await ahead(link);
-                if (performance.now() - start > 10000) break; // It's a slow connection after all.
-            }
-        });
+        // Not for a visitor who has asked the browser to save data
+        if (!navigator.connection?.saveData) {
+            addEventListener('load', () => {
+                for (const link of links) for (const sign of ['mouseenter', 'focus']) link.addEventListener(sign, () => ahead(link));
+            });
+            // After loading, and again when the visitor comes back to this page
+            addEventListener('pageshow', async () => {
+                stop = new AbortController();
+                // The pictures further down this page come first.
+                await Promise.all(Array.from(document.images, picture => { picture.loading = 'eager'; return picture.decode().catch(() => {}); }));
+                for (const link of links) await ahead(link);
+            });
+            // Whoever clicks on a link needs the whole connection for that page.
+            addEventListener('click', ({ target }) => { if (target.closest('a')) stop.abort(); });
+        }
     </script>
 <?php elseif ($pageType === 'novel'): ?>
     <header class="site-header">
