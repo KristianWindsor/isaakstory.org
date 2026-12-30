@@ -48,9 +48,10 @@ The 1904 wedding report’s “C. F. Mewing” is a misprint. It names Rozetta L
 |---|---|---|
 | Obituary, December 1907[^obit] | 7 December 1860 | Written by the Linton paper within a month of his death, with the family in town. |
 | 1900 census[^census] | December 1861, age 38 | Year and age agree with each other. Taken during his lifetime at his own house. |
-| Find a Grave memorial and the FamilySearch tree[^grave][^tree] | 7 December 1861 | Both are recent compilations. They may share a source. |
+| Gravestone at Linton[^grave] | 7 December 1861 | Photographed on his Find a Grave memorial. Cut after his death. |
+| FamilySearch tree[^tree] | 7 December 1861 | A recent compilation. It may follow the stone. |
 
-**1861 is the better reading.** The census is the only record made while he could answer for himself, and the later sources side with it. The day and month never vary. The article uses 1861. A Seattle death record or a German baptism would settle it.
+**1861 is the better reading.** The census is the only record made while he could answer for himself, and the gravestone sides with it. The day and month never vary. The article uses 1861. A Seattle death record or a German baptism would settle it.
 
 He was brought to America as a child. The obituary says at age two, with the family settling at Red Wing, Minnesota. The census gives 1864 for both him and his father Frederick.[^obit][^census] No German home town has been found.
 
@@ -114,13 +115,13 @@ In September 1901 he was among the directors of a new bank at Herreid, on the So
 
 **The move west was in March 1907.** The obituary says “last year”. The February paper has the family in Linton until 2 March, then bound for Vancouver, British Columbia.[^vancouver] By October he was in Seattle and home after three weeks in hospital.[^hospital]
 
-**24 or 25 November?** The first report says he died on Sunday, which was the 24th. The obituary gives the 25th, a Monday, as does the grave memorial.[^telegram][^obit][^grave] The article follows the obituary. The cause was given as uræmia.
+**24 or 25 November?** The first report says he died on Sunday, which was the 24th. The obituary gives the 25th, a Monday, as does the gravestone.[^telegram][^obit][^grave] The article follows the obituary. The cause was given as uræmia.
 
 He was buried at Linton, where two married daughters lived. His lodge, the Ancient Order of United Workmen, needed two members to view the body before it would pay his insurance.[^lodge] His widow bought two lots in Linton in March 1908.[^lots]
 
 ## Family
 
-He married Caroline Britzius at Oak Ridge, Minnesota, on 12 September 1882.[^obit][^tree] In 1900 she had borne seven children, of whom five were living.[^census]
+He married Caroline Britzius at Oak Ridge, Minnesota, on 12 September 1882.[^obit][^tree] In 1900 she had borne seven children, of whom five were living.[^census] She died in 1923. The memorial page gives death years for five of the children, 1945 for Rozetta, 1955 for Lillian, 1959 for Walter, 1964 for Leona Malpert and 1949 for Merrill Roosevelt. It leaves out Earl.[^grave]
 
 | Name | Born | Notes |
 |---|---|---|
@@ -146,7 +147,8 @@ Two store photographs carry his name in later handwriting. Outside, it is writte
 | [1900 census](../../sources/dakota/1900-census-mound-city-charles-mewing.md)[^census] | Household, birth, immigration, owned home | Lillian’s year is probably wrong | Internet Archive |
 | [Gazetteers, 1888 and 1906](../../sources/dakota/polk-gazetteer-eureka-1888-1906.md)[^polk] | Mewing & Post, and the Herreid post office | Only these two Dakota editions are on the Internet Archive | Internet Archive |
 | [Town history, 1937](../../sources/dakota/eureka-1887-1937.md#isaaks-variety-store)[^shop] | Dates and order of the Eureka partners | Written 40 years later | Repository transcription |
-| FamilySearch tree and Find a Grave[^tree][^grave] | 7 December 1861, spouse, children’s dates | Contributed by users | Online. Find a Grave refuses automated reading. |
+| [Gravestone and memorial page](../../sources/dakota/find-a-grave-isaak-mewing-memorials.md#charles-h-mewing)[^grave] | The dates on the stone, burial at Linton, wife and five children | Contributors supplied the family links | Repository |
+| FamilySearch tree[^tree] | 7 December 1861, spouse, children’s dates | Contributed by users | Online |
 
 ## Search notes and open questions
 
@@ -195,4 +197,4 @@ Two store photographs carry his name in later handwriting. Outside, it is writte
 [^names]: *Eureka 1887–1937*, [store advertisement](../../sources/dakota/eureka-1887-1937.md#evangelical-lutheran-zion-church-ladies-aid), p. 198.
 [^david]: [David’s dossier](david-isaak-1860.md#home-and-store-in-eureka) compares his sketch with the *Deutscher Herold*.
 [^tree]: FamilySearch Family Tree, [LHDL-L6P](https://ancestors.familysearch.org/en/LHDL-L6P/charles-herman-mewing-1861-1907), viewed December 2026. It wrongly places his death at Linton.
-[^grave]: Find a Grave, [memorial 95183655](https://www.findagrave.com/memorial/95183655). Dates seen in search results only, because the page refuses automated reading.
+[^grave]: Find a Grave, [memorial 95183655](https://www.findagrave.com/memorial/95183655/charles_h-mewing), Linton Cemetery, with a photograph of the stone. Read in a copy saved on 29 December 2026. [Transcription](../../sources/dakota/find-a-grave-isaak-mewing-memorials.md#charles-h-mewing).

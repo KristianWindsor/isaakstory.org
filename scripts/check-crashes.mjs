@@ -159,6 +159,9 @@ await withScripts(async (load) => {
       const atDavid = (site, z) => survey.buildings[site.at(-320, z, true)?.index]?.id === 'pfeffer-501';
       check(atDavid(atlas, 307) && !atDavid(atlas, 343), 'The atlas should pick the original survey outline');
       check(!atDavid(town.site, 307) && atDavid(town.site, 343), 'Walking should use the aligned walls');
+    } else {
+      const atBank = (site) => survey.buildings[site.at(256, 51)?.index]?.id === 'market-229';
+      check(atBank(town.site) && !atBank(mapSite(survey)), 'Walking should stop at the straight wall of the bank, and the map should keep the laser outline');
     }
     for (const id of ['main-401-b', 'pfeffer-501']) {
       const i = survey.buildings.findIndex(b => survey.year === 1921 ? b.id === id : b.match_1921?.[0][0] === id);

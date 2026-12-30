@@ -53,11 +53,20 @@
       "position": [371.1, 26.0, 5.58], "bearing": 237.89, "pitch": 6.18, "roll": 0.71, "fov": 38.82, "center": 0.5, "shift": 0.5
     },
     {
+      "id": "german-bank", "building": "market-229", "years": [1913],
+      "title": "The German Bank", "date": "Postcard of about 1910", "match": "Camera matched to the map",
+      "src": "/img/photos/1910-eureka-german-bank.jpg", "size": [936, 600], "credit": "Society of Paper Money Collectors", "source": "german-bank",
+      "alt": "A two-storey brick bank behind a leafy tree on a street corner, with four men outside and a barber’s pole at the curb.",
+      "text": "This brick bank took the place of the wooden Bank of Eureka in 1907. Match the column under the open corner, the cornice and the uneven spacing of the upstairs windows. The trees are bare in the town because the 1913 map dates to December. We don’t know who the men were. Faces and colors are imagined.",
+      "position": [404.5, -4.1, 4.39], "bearing": 236.11, "pitch": 0.77, "roll": -1.1, "fov": 24.93, "center": 0.5547, "shift": 0.6902,
+      "print": [0, 0, 1, 0.926]
+    },
+    {
       "id": "mill", "place": "mill", "building": "highway-538", "years": [1898],
       "title": "Wagons at the roller mill", "date": "Between October 1898 and February 1904", "match": "Camera matched to the map",
       "src": "/eureka/archive/p113-roller-mill.jpg", "size": [1990, 1213], "credit": "Eureka 1887–1937 · p. 113", "source": "jubilee-book",
       "alt": "A crowd of loaded farm wagons waits in front of a mill and a long warehouse.",
-      "text": "Find the sign under the gable, the spout running down to the far warehouse and the tall smokestacks. The book dates this 1888, but the warehouse and open porch in front appear only on the 1898 map. The model leaves out the crowd of wagons.",
+      "text": "Find the sign under the gable, the spout running down to the far warehouse and the tall smokestacks. The book dates this 1888, but the warehouse and open porch in front appear only on the 1898 map. The nearest wagons and people follow the photograph, and the rows beyond are approximate. The model’s yard is about five feet too high, so everyone stands higher there.",
       "position": [347.5, 823.6, 8.42], "bearing": 128.87, "pitch": -2.33, "roll": -0.38, "fov": 27.48, "center": 0.5, "shift": 0.5
     },
     {
@@ -81,14 +90,14 @@
       "title": "Zion from the northeast", "date": "Before 1907", "match": "Camera matched to the map",
       "src": "/eureka/archive/p195-pioneer-zion.jpg", "size": [1830, 1351], "credit": "Eureka 1887–1937 · p. 195", "source": "jubilee-book",
       "alt": "A crowd stands outside Zion Lutheran Church. One person is up in the open belfry.",
-      "text": "Zion’s side wings haven’t been built yet. Follow the roof back from the steeple to the chimney. The model leaves out the crowd.",
+      "text": "Zion’s side wings haven’t been built yet. Follow the roof back from the steeple to the chimney. The people in front follow the photograph, and those behind them are approximate. The model’s ground is too low, by up to four feet at right, so they stand lower there.",
       "position": [-580.4, -26.1, 4.66], "bearing": 227.77, "pitch": 8.22, "roll": -0.43, "fov": 27.74, "center": 0.5, "shift": 0.6
     },
     {
       "id": "reformed", "building": "pfeffer-400", "years": [1898],
       "title": "The church behind Zion", "date": "Probably before 1904", "match": "Camera matched to the map",
       "src": "/eureka/archive/p199-reformed-church.jpg", "size": [841, 603], "credit": "Eureka 1887–1937 · p. 199", "source": "jubilee-book",
-      "alt": "A small wooden church with a square belfry. Another steeple and a water tower stand behind it.",
+      "alt": "Two women with a baby carriage in front of a small wooden church with a square belfry. Another steeple and a water tower stand behind it.",
       "text": "Look past this church for the back of Zion and the town water tower. The small building behind Zion on the 1904 map is missing from the photograph. The Reformed congregation bought this church from the Presbyterians in 1913.",
       "position": [-740.8, 487.4, 4.53], "bearing": 18.12, "pitch": 4.05, "roll": 0.36, "fov": 17.25, "center": 0.5, "shift": 0.5
     },
@@ -96,7 +105,7 @@
       "id": "catholic", "building": "main-526", "years": [1898, 1904],
       "title": "The Catholic church", "date": "1897 or later", "match": "Camera matched to the map",
       "src": "/eureka/archive/p204-catholic-church.jpg", "size": [426, 510], "credit": "Eureka 1887–1937 · p. 204", "source": "jubilee-book",
-      "alt": "A white wooden church with a round window, an open belfry and a cross.",
+      "alt": "Four men on the steps of a white wooden church with a round window, an open belfry and a cross.",
       "text": "Match the round window, the open belfry and the cross. The book labels the photograph 1893, but its history of the church dates the steeple to 1897.",
       "position": [911.6, 19.2, 5.4], "bearing": 43.64, "pitch": 10.98, "roll": 0.3, "fov": 25.16, "center": 0.5, "shift": 0.5
     },

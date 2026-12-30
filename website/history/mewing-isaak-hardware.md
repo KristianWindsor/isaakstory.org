@@ -76,7 +76,7 @@ In August 1916 Edward and Gardner received a license for their station, 9TZ.[^li
 
 David’s children [Josephine](josephine-isaak-1885.md), Albert and Edward began helping in the store in 1901. By 1910 Josephine taught music and the brothers worked as clerks.[^history][^clerks] David died suddenly in December 1917, three months after Albert entered the army. Edward ran the store alone until Albert came home from France in 1919.[^death][^history]
 
-The shop took the name David Isaak’s Sons in 1918.[^names] Their mother, [Hanna Hetzler](/family-tree/#person/c207r), had a stake in it too. In 1920 she worked in the store on her own account. Edward still lived with her and worked as a clerk. Albert, newly married, earned wages as a clerk.[^widow][^clerk] That September David’s father, Gottlieb, sold Hanna his interest in the corner lot for $90.[^lot]
+The shop took the name David Isaak’s Sons in 1918.[^names] Their mother, [Hanna Hetzler](hanna-hetzler-isaak-1861.md), had a stake in it too. In 1920 she worked in the store on her own account. Edward still lived with her and worked as a clerk. Albert, newly married, earned wages as a clerk.[^widow][^clerk] That September David’s father, Gottlieb, sold Hanna his interest in the corner lot for $90.[^lot]
 
 By 1921 the hardware shop had become a variety store.[^maps] Albert and his wife, [Eva](eva-roesch-isaak-1900.md), managed it from 1925 to 1930. The two couples then divided the work. Edward and [Hulda Droste](/family-tree/#person/huldadroste) took charge of home goods. Albert and Eva kept dry goods and added women’s ready-to-wear. In 1935 Albert and Eva bought [a store in Cedar Falls, Iowa](apparel-art.md). Edward and Hulda stayed in Eureka to manage the newly remodeled shop.[^history][^edward]
 

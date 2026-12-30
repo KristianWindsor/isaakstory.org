@@ -15,7 +15,7 @@ const FLOOR = 1.5; // feet from the ground to the floor of a house, as js/buildi
 const masonry = (part) => ['brick', 'tile', 'concrete', 'stone'].includes(part.wall);
 
 await withScripts(async (load) => {
-  const { area, bounds, clockwise, inside } = await load('kit.js');
+  const { area, bounds, clockwise, distanceToEdge, inside } = await load('kit.js');
   const { dressed } = await load('landmarks.js'), { wallHeight } = await load('buildings.js'), { family, idle } = await load('continuity.js');
   const { SEEN } = await load('modern/seen.js'), { HAND } = await load('modern/looks.js'), hex = (c) => '#' + c.map((v) => Math.round(v * 255).toString(16).padStart(2, '0')).join('');
   const surveys = Object.fromEntries([...YEARS, NOW].map((y) => [y, data(y)])), looks = data('looks').buildings;
@@ -168,6 +168,14 @@ await withScripts(async (load) => {
       o.note(1921, p, { poly });
     });
   }
+
+  // Photographs show a straight wall where the laser survey of today notched it.
+  const strays = (a, b) => a.some(([x, z]) => distanceToEdge(b, x, z) > DRAFTING);
+  for (const o of out) looks[o.l[NOW]?.id]?.align2026?.forEach((poly, i) => {
+    const p = o.l[NOW].parts[i];
+    if (strays(poly, p.poly) || strays(p.poly, poly)) throw new Error('Check the 2026 alignment of ' + o.l[NOW].id);
+    o.note(NOW, p, { poly });
+  });
 
   const list = out.filter((o) => o.years.length > 1 || o.l[NOW]).map(({ l, years, special, kind, faces, roof, paint, drawn }) => ({
     ids: Object.fromEntries([...years, ...(l[NOW] ? [NOW] : [])].map((y) => [y, l[y].id])), kind, ...(special && { special }), ...(faces && { faces }), ...(roof.shape && { roof }), ...paint, ...(Object.keys(drawn).length && { drawn }),

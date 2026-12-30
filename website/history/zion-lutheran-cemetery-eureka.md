@@ -20,7 +20,7 @@ There was no public road to it. That December David Isaak, Christian Wentz and C
 
 ## Early burials
 
-Among the first people buried from the church after the gift was Friedrich Wilhelm Schamber, a three-year-old nephew of David’s wife, Hanna. His funeral was on March 21, 1894, a week later.[^deaths]
+Among the first people buried from the church after the gift was Friedrich Wilhelm Schamber, a three-year-old nephew of David’s wife, [Hanna](hanna-hetzler-isaak-1861.md). His funeral was on March 21, 1894, a week later.[^deaths]
 
 A diphtheria epidemic struck the district a few years afterward. Pastor [Heinrich Reinhardt](heinrich-reinhardt.md) remembered about forty funerals in two months. The next winter he buried his own son Arthur, aged two, on a day when it was 42 degrees below zero. On the way back from the cemetery he froze his face, ears and hands.[^reinhardt]
 

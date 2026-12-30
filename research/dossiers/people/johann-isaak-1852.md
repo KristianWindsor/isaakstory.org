@@ -28,12 +28,13 @@ Johann was a son of [Christian Isaak](christian-isaak-1821.md) and Wilhelmine Se
 
 In the fall of 1906 doctors at Rochester, Minnesota, declared his case hopeless. He died at home on the farm on **13 January 1907**.[^rochester][^died] The biggest gap is a full obituary that names his parents.
 
-**Resume here.** Read the *Parkston Advance* of **17 and 24 January 1907** for a longer obituary than the two sentences in the German weekly. It could give his marriage, his voyage and the names of his parents. The paper’s [archive](https://parkstonsd.historyarchives.online/) asks for human verification, so it has to be searched by hand. Next, the Kulm family book, film 1768288/1, p. 92, where Wahl’s index has a Johann of 1852.[^wahl]
+**Resume here.** Read the *Parkston Advance* of **17 and 24 January 1907** for a longer obituary than the two sentences in the German weekly. It could give his marriage, his voyage and the names of his parents. The paper’s [archive](https://parkstonsd.historyarchives.online/) asks for human verification, so it has to be searched by hand. A page saved on 29 December 2026 held only an error message. Next, the Kulm family book, film 1768288/1, p. 92, where Wahl’s index has a Johann of 1852.[^wahl]
 
 ## One man in five sets of records
 
 | Evidence | What it says |
 |---|---|
+| Kulm births, 1852[^birth] | Johann, son of Christian Isaak and Wilhelmina Selcho, born 27 June 1852 |
 | Flegel, through WikiTree[^flegel] | Johann, son of Christian. Born 27 June 1852, married Louise Hass, died 13 January 1907 at Parkston |
 | Mannsburg register, 1875–79[^mann] | Johann Isaak and Louise Hass, four children born and buried |
 | 1880 census, dwelling 17[^c1880] | John Isaack, 28, and Lois, 25, no children |
@@ -84,14 +85,16 @@ Neighbors on arrival were relatives. David **Hass**, 22, was at dwelling 18. He 
 
 ## The farm
 
-- **Homestead.** NE¼ of section 8, T98N R61W, 160 acres. Certificate 5897, 22 September 1888.
-- **Tree claim.** NW¼ of section 9, the next quarter to the east. Certificate 4638, 8 October 1892.[^patent]
+- **Homestead.** NE¼ of section 8, T98N R61W, 160 acres. Entry 5897, certificate 4651, patented 22 September 1888.
+- **Tree claim.** NW¼ of section 9, the next quarter to the east. Entry 4638, certificate 1091, patented 8 October 1892.[^patent]
+
+He offered proof of residence on the homestead in summer 1887. The *Parkston Advance* first ran the notice on 23 June, with four witnesses from the Kirk post office: Daniel G[eigler?], Gottlieb Hildebrand, Philipp Welter and Johann Winter.[^notice] The law asked for five years on the land, so he had probably moved there by summer 1882.
 
 Together they made a block of 320 acres, a mile long and half a mile deep. The section lies in what is now Kulm Township, Hutchinson County. In 1910 the plat index still has John K. in sections 8 and 9 and Nathaniel K., with a residence, in section 8.[^map]
 
 Gottlieb called it a fair farm, with a two-story house of lumber and a summer kitchen standing apart. Christian, his son’s wife and two grandchildren lived in the summer kitchen from May 1886 to May 1887, and Gottlieb joined them after harvest.[^memoir]
 
-In 1900 the farm was owned with a mortgage. Johann had been naturalized, could read and write, and spoke no English. Among the children only eleven-year-old Martha did.[^c1900] Next door were Gottlieb Hildebrand, 45, and his wife Louise. Johann’s daughter Amelia later married a Hildebrand. I have not looked for the link.
+In 1900 the farm was owned with a mortgage. Johann had been naturalized, could read and write, and spoke no English. Among the children only eleven-year-old Martha did.[^c1900] Next door were Gottlieb Hildebrand, 45, and his wife Louise. He had been a witness for the homestead in 1887.[^notice] Johann’s daughter Amelia later married a Hildebrand. I have not looked for the link.
 
 In 1880 neither Johann nor Louise could read or write by the census. In 1900 both could.[^c1880]
 
@@ -119,7 +122,7 @@ The dates of 18 November 1880, 25 May 1884 and 5 April 1889 come from birth inde
 
 Otto Isaak, 14, was enumerated in 1920 as a *son* in the household of Gottlieb and Louise Hildebrand in Parkston (sheet 10, line 76), apparently Johann’s neighbors of 1900. His parentage is unexplained.[^c1920]
 
-Rebecca’s maiden name, *Winter*, comes only from the note in the online database.[^gedbas] In 1920 the farm beside John K. Jr. belonged to **Nathaniel G. Winter**, 35, who fits a brother of [Lydia Winter](lydia-winter-1882.md).[^c1920]
+Rebecca’s maiden name, *Winter*, comes only from the note in the online database.[^gedbas] In 1920 the farm beside John K. Jr. belonged to **Nathaniel G. Winter**, 35, who fits a brother of [Lydia Winter](lydia-winter-1882.md).[^c1920] A Johann Winter was among Johann’s witnesses in 1887.[^notice]
 
 ## Death
 
@@ -138,6 +141,7 @@ The notice of November gives no age or place. The long illness makes it almost c
 | [Census, 1900](../../sources/dakota/johann-and-gottfried-isaak-census-1900-1940.md)[^c1900] | Birth, marriage, year of arrival, children | Informant unknown | Repository and Internet Archive |
 | Drefs indexes, Mannsburg[^mann] | Keeps him in Bessarabia until late 1879 | Index readings. No republication | Odessa Digital Library |
 | [Patents](../../sources/dakota/federal-land-patents-isaak-schulz-1880-1913.md)[^patent] | The land | Filing dates not seen | Repository and BLM |
+| [Proof notice, 1887](../../sources/dakota/newspapers/isaak-dakota-city-parkston-extracts-1885-1888.md)[^notice] | The date of his proof and four neighbors | Machine-read text. Scan not compared | Repository, with a link to the page |
 | Hoffnungsberg list, 1940[^stones] | Age at death, three infants | Years only | Odessa Digital Library |
 | [Memoir](../../sources/dakota/gottlieb-isaak-1860-1947-from-russia-to-america.md)[^memoir] | The house and the winter of 1886 | Wrong year of emigration | Repository |
 | [*Nachrichten-Herold*, 1906–07](../../sources/dakota/newspapers/nachrichten-herold-isaak-notices-1906-1908.md)[^rochester][^died] | Rochester, the date and place of death, five children | Two short notices. No parents | Repository and Library of Congress |
@@ -148,7 +152,7 @@ The notice of November gives no age or place. The long illness makes it almost c
 - 29 December 2026: the 1900 household was found through the Soundex card (I-220, South Dakota, reel 18) and read on the sheet.
 - His naturalization is not identified among the later Johanns in the Hutchinson County index of second papers, vol. 346. A homestead patent of 1888 needed it.
 - Unsearched: the homestead and tree-claim files at the National Archives, which should give his arrival, family and buildings.
-- The state’s index of births over 100 years old refused an automated query. Search by hand for Isaak in Hutchinson County, mother’s maiden name Hass or Hasz, at the [Department of Health](https://apps.sd.gov/PH14Over100BirthRec/index.aspx).
+- The state’s index of births over 100 years old refused an automated query. Two searches saved from a browser on 29 December 2026 returned no records, but the pages don’t show what was entered. Try Isaak in Hutchinson County at the [Department of Health](https://apps.sd.gov/PH14Over100BirthRec/index.aspx), first without the mother’s name, then with Hass or Hasz.
 
 ## Citations
 
@@ -160,6 +164,8 @@ The notice of November gives no age or place. The long illness makes it almost c
 [^c1930]: 1930 census, Parkston, ED 34-18, [sheet 6B, line 67](https://archive.org/details/15thcensus2225unit/page/n197/mode/1up). · [Transcription](../../sources/dakota/johann-and-gottfried-isaak-census-1900-1940.md#louise-isaak-ash-street-dwelling-181-family-150)
 [^c1880]: 1880 census, Armstrong County, ED 93, [p. 3, dwellings 17 and 18](https://archive.org/download/10thcensus0112unit/10thcensus0112unit.pdf#page=739). · [Transcription](../../sources/dakota/1880-census-armstrong-county-ed-93.md)
 [^flegel]: Arthur E. Flegel, *Extended Relationships of the Kulm, Leipzig, Tarutino Communities* (2005), p. 320, as cited on [WikiTree](https://www.wikitree.com/wiki/Isaak-170), read 28 December 2026. Book not seen.
+[^birth]: Black Sea German Research, [Kulm births, 1850s](https://www.blackseagr.org/pdfs/st-petes/kulm-births-185x.pdf), 828-14/71, image 19, no. 32, p. 257. [Transcription](../../sources/bessarabia/kulm-parish-records-1824-1885.md#births).
+[^notice]: *Parkston Advance*, [14 July 1887, p. 5](https://parkstonsd.historyarchives.online/viewer?fn=parkston_advance_usa_south_dakota_parkston_18870714_english_5&df=1&dt=10&cid=3064), Johannes Isaak, NE¼ of section 8. [Search extract](../../sources/dakota/newspapers/isaak-dakota-city-parkston-extracts-1885-1888.md), machine-read.
 [^wahl]: Dale Wahl, [Bessarabian Index, phase 2, part 1](https://www.odessa3.org/collections/bess/bessind/link/bipart1.txt), Isaak, Johann, 1852, p. 92, film 1768288/1, Kulm.
 [^mann]: Drefs, [births 1870–79](https://www.odessa3.org/collections/stpete/bess/link/bes187xb.txt), Isaak, Mannsburg, 1884064/1 p. 778 no. 38 and 1895629/1 p. 849 no. 16, p. 854 no. 27 and p. 866, and [deaths 1870–79](https://www.odessa3.org/collections/stpete/bess/link/bes187xd.txt), 1884070/1 p. 907 no. 1 and 1895629/1 p. 1002 no. 23, p. 1006 no. 18 and p. 1012 no. 12.
 [^regine]: Drefs, [births 1870–79](https://www.odessa3.org/collections/stpete/bess/link/bes187xb.txt), Isaak, Regine, 1895623/2 p. 334 no. 21, *Family Registry P. 92*. · [Kulm births](../../sources/bessarabia/kulm-parish-records-1824-1885.md#births), Isaak, Regine, 18 March 1878, *illegitimate*.
@@ -167,7 +173,7 @@ The notice of November gives no age or place. The long illness makes it almost c
 [^flegel-kin]: Drefs, births 1870–79, Flegel, David, 16 October 1878, Kulm, 1895623/2 p. 337 no. 66. Rosine’s death entry is under [Louise](louise-hass-isaak-1855.md#her-family).
 [^louises]: Drefs, [births 1850–59](https://www.odessa3.org/collections/stpete/bess/link/bes185xb.txt) and [1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt), Flegel, Louisa and Louise. [Kulm deaths](../../sources/bessarabia/kulm-parish-records-1824-1885.md#deaths), 10 May 1856, two years, three months. The age is too high for a birth in November 1854.
 [^hass]: Louise’s [brothers and sisters](louise-hass-isaak-1855.md#her-family).
-[^patent]: BLM, [homestead 4651, final certificate 5897](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D11646098932787890404), and [timber culture 1091, final certificate 4638](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D1158183198122159894). · [Patent register](../../sources/dakota/federal-land-patents-isaak-schulz-1880-1913.md)
+[^patent]: BLM, [homestead certificate 4651, application 5897](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D11646098932787890404), and [timber culture certificate 1091, application 4638](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D1158183198122159894). · [Patent register](../../sources/dakota/federal-land-patents-isaak-schulz-1880-1913.md)
 [^map]: Index to the 1910 Hutchinson County plats, [Odessa Digital Library](https://www.odessa3.org/collections/land/sodak/link/hutch-sd.txt), Isaak, John K., and Isaak, Nath. K.
 [^memoir]: [Gottlieb Isaak, “From Russia to America”](../../sources/dakota/gottlieb-isaak-1860-1947-from-russia-to-america.md), paragraphs beginning “My older brother, Johann” and “My brother, Gottfried, got a job.”
 [^stones]: E. Morrison, [Hutchinson County cemeteries](https://www.odessa3.org/collections/cemeteries/sodak/link/hutchsd.txt), Tripp vicinity, Hoffnungsberg Cemetery, Kulm Twp R61 S15, from the WPA graves registration of 1940.

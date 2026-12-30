@@ -272,7 +272,7 @@ Dates are from Wahl's indexes, which cover the parish and don't state where a ce
 6. **Eureka Pioneer Museum**, for photographs of the church with its wings and of the interior. None has been found.
 7. **A paper copy of *Die Eureka Post*, 4 October 1905, p. 4.** It has a picture captioned “Die deutsche Ev.-Lutherische Zions Kirche in Eureka”. On the microfilm it is almost black.[^mission-1905]
 
-**Blocked:** the Library of Congress item pages, Northern State University's search and the Historical Marker Database refused automated access. The local German paper for 1904–05 was read only in part. See the [cemetery dossier](zion-lutheran-cemetery-eureka.md#search-notes-and-open-questions).
+**Blocked:** the Library of Congress item pages, Northern State University's collection, now [on JSTOR](https://www.jstor.org/site/northern-state-university/), and the Historical Marker Database refused automated access. The local German paper for 1904–05 was read only in part. See the [cemetery dossier](zion-lutheran-cemetery-eureka.md#search-notes-and-open-questions).
 
 ## Citations
 

@@ -80,7 +80,9 @@
       },
       "marketFront": { "1913": "cornerBank", "1921": "cornerBank" },
       "viewFrom": 46,
-      "why": "The 1920 First National Bank photograph shows a long two-storey corner building, a good fit for this bank at Main. The brick bank already stands on the 1913 map, so it looks the same there. The four upper windows facing Market and the lintels follow the standing building photographed in August 2026. Their earlier spacing is an estimate."
+      "align2026": [[[250, 49.4], [334.4, 49.4], [334.4, 75.1], [250, 75.1]]],
+      "sources": ["german-bank"],
+      "why": "A postcard of about 1910 shows the German Bank from this corner. The windows on both streets, the column at the entrance, the cornice, the sign, the rails and the barber’s pole are placed from it. The building still stands, and a street photograph of 2012 shows the same openings. The maps print 28 and 24 feet for its height, but the postcard and the laser survey of 2022 both give about 31. The doorway itself, the back wall, the flagpole’s height and the colors are estimates. By 1921 the bank had closed, so the model leaves out the sign and the poles."
     },
     "market-113-b": {
       "marketFront": { "1921": "arches" },

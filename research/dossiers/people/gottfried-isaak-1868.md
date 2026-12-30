@@ -83,14 +83,20 @@ Caroline had borne ten by 1910, of whom seven lived.[^c1910] Edna came later, wh
 | Child | Born | Later |
 |---|---|---|
 | Gottfried | December 1889 | Alive in June 1900. Dead by May 1910 |
-| Nathaniel N. | February 1892 | Homesteaded 320 acres in Prairie County, Montana, patented 8 May 1917.[^nathaniel] Inducted at Terry, the county seat, 22 July 1918. Military police, nine months in France, discharged 26 July 1919. Baker in Aberdeen |
-| Emma | August 1896 | Married Reinhold Roloff, 16 March 1916. Portland, Oregon |
-| Lydia | October 1898 | Mrs. D. B. Brenneis. Aberdeen, then Rapid City |
-| [John T.](john-t-isaak-1900.md) | 26 December 1900[^john] | Painter. Baker, Montana, then Stockton, California[^w40][^out] |
-| Ernest | 4 February 1903 | Married Madeline Kayner, 25 November 1927. Painter, then rancher on the home place |
+| Nathaniel N. | February 1892 | Homesteaded 320 acres in Prairie County, Montana, patented 8 May 1917.[^nathaniel-land] Inducted at Terry, the county seat, 22 July 1918. Military police, nine months in France, discharged 26 July 1919. Baker in Aberdeen. Died 18 December 1966[^nathaniel] |
+| Emma | August 1896 | Married Reinhold Roloff, 16 March 1916. Portland, Oregon. Died 1974 |
+| Lydia C. | October 1898 | Mrs. Daniel B. Brenneis. Aberdeen, then Rapid City. Died 1990 |
+| [John T.](john-t-isaak-1900.md) | 26 December 1900[^john] | Painter. Baker, Montana, then Stockton, California. Died 1974[^w40][^out] |
+| Ernest G. | 4 February 1903 | Married Madeline Kayner, 25 November 1927. Painter, then rancher on the home place. Died 1986 |
 | William P. | 5 August 1905 | Died 1 March 1940 after a collision near Cathay, North Dakota[^w40][^crash] |
-| Oscar Emil | 19 May 1909 | Aberdeen |
-| Edna | 1912 | With her parents in 1940 and about 1952 |
+| Oscar Emil | 19 May 1909 | Aberdeen. Died 2008 |
+| Edna Esther | 1912 | With her parents in 1940 and about 1952. Still Edna Isaak in 1956, later Mrs. Willie Weller. Died 1973[^out] |
+
+The years of death, except Nathaniel’s and William’s, and Edna’s marriage come from the family links on Gottfried’s online memorial, which names no records. Its William Paul, 1905–1940, agrees with the newspaper, and its Nathaniel N., 1892–1966, with a California record. The GRHS obituary index agrees on Oscar, who died on 7 March 2008, and on Edna Weller, 29 October 1912 – 29 November 1973.[^grave][^grhs]
+
+**When did Nathaniel die?** On **18 December 1966**. WikiTree cites a California county death record of 1966 that names Caroline Leischner as his mother, and gives 13 February 1892 for his birth. The memorial’s family links also have 1966.[^nathaniel][^grave]
+
+Two lists disagree. The Kulm supplement has a Nathaniel Isaak who “died January 11” 1967, without parents or age. The GRHS index has one who died in January 1967, born in 1891, both extrapolated.[^kulm67][^grhs] The other Nathaniels don’t fit. Gottlieb’s son Nathaniel G. was still living when the supplement was printed and died in 1985. [Johann’s son](johann-isaak-1852.md), born in January 1887, lived at Parkston. Nor is it simply the day the newspaper came out, because the dated deaths in that list fall evenly on all seven weekdays. The January date is unexplained and may belong to another man. Open the FamilySearch entry for the county, the place and the informant.
 
 **William.** The Kulm supplement lists under 1940 a *W. P. Isaak* who died on 1 March, born 5 August 1905 at Kulm.[^kulm67] Gottfried’s William was 4 in May 1910 and 14 in January 1920, which requires a birth between January 1905 and January 1906. The 1952 chart marks him dead.[^chart] The sketch of 1957 leaves him out too, but it also omits Ernest, who was alive. Gottlieb’s William, born in 1900, was alive in 1957. The *Dickey County Leader* resolves the identification. Its 7 March report calls him W. P., a brother of N. N., and the funeral account a week later gives William’s birthday, his father’s name and his brother John’s home in Baker. The first account says he died at Harvey after the car hit a train near Cathay. The second calls one brother Oswald. Compare Oscar in the census and the 1956 obituary before assuming another son.[^crash][^w40][^c1910][^out]
 
@@ -102,7 +108,7 @@ An online tree and the indexed text of Oscar’s obituary give 19 May 1909. He w
 
 They left the farm in **1938**.[^kulm57] On 16 April 1940 they owned a house worth $800 in Ashley. He was 71, unable to work, with some income other than wages. The census says they had lived in rural McIntosh County in 1935. Edna, 27, was looking for housework.[^c1940]
 
-The sketch gives six years in Ashley, a few at Greenway, South Dakota, and then 510 North Penn Street, Aberdeen.[^kulm57] Bidwell dates the move to Aberdeen to 1949 and says Gottfried joined the Seventh-day Adventist church in 1933. He names Caroline and seven surviving children, including Ernest and John.[^out] The 1952 chart has him in Aberdeen already.[^chart] He died on **16 September 1956**, three days before his 88th birthday.[^kulm67] The online tree has Aberdeen as the place.[^gedbas] The 1957 book writes of him as living, so the sketch was composed before then.
+The sketch gives six years in Ashley, a few at Greenway, South Dakota, and then 510 North Penn Street, Aberdeen.[^kulm57] Bidwell dates the move to Aberdeen to 1949 and says Gottfried joined the Seventh-day Adventist church in 1933. He names Caroline and seven surviving children, including Ernest and John.[^out] The 1952 chart has him in Aberdeen already.[^chart] He died on **16 September 1956**, three days before his 88th birthday.[^kulm67] The online tree has Aberdeen as the place.[^gedbas] He is buried in the **Seventh-Day Adventist Cemetery, Dickey County**. The stone reads GOTTFRIED 1868–1956 and CAROLINE 1871–1960.[^grave] The 1957 book writes of him as living, so the sketch was composed before then.
 
 ## Source inventory
 
@@ -113,13 +119,15 @@ The sketch gives six years in Ashley, a few at Greenway, South Dakota, and then 
 | [Patents](../../sources/dakota/federal-land-patents-isaak-schulz-1880-1913.md)[^patent] | The land | No filing dates | Repository and BLM |
 | Ellendale reports, March 1940[^crash][^w40] | William’s identity, accident and brother John in Baker | One brother named Oswald | Ellendale Historical Society |
 | Bidwell, October 1956[^out] | Wife, children, move to Aberdeen and church membership | Gives 17 September for the birth and a different wedding date | Adventist Archives |
-| Kulm supplement, 1967[^kulm67] | Deaths, Ernest, William | From the newspaper | Odessa Digital Library |
+| Kulm supplement, 1967[^kulm67] | Deaths, Ernest, Nathaniel, William | From the newspaper | Odessa Digital Library |
 | [Memoir](../../sources/dakota/gottlieb-isaak-1860-1947-from-russia-to-america.md)[^memoir] | Journey and first wages | Printed text has errors | Repository |
+| [Find a Grave](../../sources/dakota/find-a-grave-isaak-mewing-memorials.md#gottfried-isaak)[^grave] | Cemetery, gravestone and the children’s years of death | Only the stone is a record | Repository |
 
 ## Search notes and open questions
 
 - 29 December 2026: the 1950 census name index shows no Gottfried Isaak in Brown County, S.D. He may be misindexed at Greenway or Aberdeen.
-- Burial: [Find a Grave 120803996](https://www.findagrave.com/memorial/120803996/gottfried-isaak), known only from search summaries. Look up the cemetery, and Caroline beside him.
+- *Der Staats-Anzeiger*, 5 October 1956: a clipping on his memorial page can be made out in part when enlarged. It is a letter from Aberdeen of 18 September with the same facts as Bidwell’s notice, including the wedding of 1 January 1888, so it is no second witness to that date. It seems to add that he died at home after a long illness and that the funeral was at Kulm. Check these on a full-size scan.[^grave]
+- Deaths of the children: the years on the memorial need death records or obituaries. Lydia’s surname is spelled *Benneise* there.
 
 ## Citations
 
@@ -134,9 +142,9 @@ The sketch gives six years in Ashley, a few at Greenway, South Dakota, and then 
 [^john]: [North Dakota birth index](https://statemuseum.nd.gov/births/details?UNIQUE%20ID=dd7e590f02ad11f29bbb00224843a3b6), John T. Isaak, McIntosh County, mother LESCHNER.
 
 [^birth]: [Kulm births](../../sources/bessarabia/kulm-parish-records-1824-1885.md#births), Isaak, Gottfried, 828-14/155 no. 48, and Drefs, [births 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt), 1884092/1 p. 337 no. 48.
-[^nathaniel]: General Land Office, Miles City, [serial 017537, patent 583499](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D5349367854825410721), T16N R45E §30 E½, Montana Meridian, to Nathaniel N. Isaak. The name, the middle initial and the county all fit the soldier inducted at Terry. [Patent register](../../sources/dakota/federal-land-patents-isaak-schulz-1880-1913.md).
+[^nathaniel-land]: General Land Office, Miles City, [serial 017537, patent 583499](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D5349367854825410721), T16N R45E §30 E½, Montana Meridian, to Nathaniel N. Isaak. The name, the middle initial and the county all fit the soldier inducted at Terry. [Patent register](../../sources/dakota/federal-land-patents-isaak-schulz-1880-1913.md).
 [^kulm57]: [*1892 to 1957 Kulm, N. Dak.*](https://www.odessa3.org/collections/towns/link/kulm57.txt), transcribed by Allen E. Konrad, sketch 120.
-[^kulm67]: [Kulm Diamond Jubilee supplement, 1892–1967](https://www.odessa3.org/collections/towns/link/kulm67.txt), transcribed by Allen E. Konrad, marriages of 1916, deaths of 1940 and 1956, and sketch 123, Ernest Isaak.
+[^kulm67]: [Kulm Diamond Jubilee supplement, 1892–1967](https://www.odessa3.org/collections/towns/link/kulm67.txt), transcribed by Allen E. Konrad, marriages of 1916, deaths of 1940, 1956 and 1967, and sketches 123, Ernest Isaak, and 125, N. G. Isaak.
 [^c1900]: 1900 census, McIntosh County, ED 218, [sheet 11A, lines 48–50](https://archive.org/details/12thcensusofpopu1229unit/page/n422/mode/1up). · [Transcription](../../sources/dakota/christian-isaak-family-census-1900-1910.md#gottfried-isaak-dwelling-154)
 [^c1910]: 1910 census, McIntosh County, ED 80, [sheet 17A, lines 14–22](https://archive.org/details/13thcensus1910po1143unit/page/n1292/mode/1up). · [Transcription](../../sources/dakota/christian-isaak-family-census-1900-1910.md#gottfried-isaak-dwelling-3)
 [^c1920]: 1920 census, McIntosh County, Beresina Precinct, ED 191, [sheet 4B, lines 71–78](https://archive.org/details/14thcensusofpopu1336unit/page/n576/mode/1up). · [Transcription](../../sources/dakota/johann-and-gottfried-isaak-census-1900-1940.md#gottfried-isaak-farm-dwelling-50-family-57)
@@ -146,4 +154,7 @@ The sketch gives six years in Ashley, a few at Greenway, South Dakota, and then 
 [^memoir]: [Gottlieb Isaak, “From Russia to America”](../../sources/dakota/gottlieb-isaak-1860-1947-from-russia-to-america.md), paragraphs beginning “That same night” and “My brother, Gottfried, got a job.”
 [^patent]: BLM, [timber culture 1826](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D724550770913390701) and [homestead 7870](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D3013671276413973351). · [Patent register](../../sources/dakota/federal-land-patents-isaak-schulz-1880-1913.md)
 [^chart]: [Isaak family tree of 1952](../../sources/dakota/isaak-family-tree-1952.md), fourth generation, Gottfried.
+[^grave]: [Gottfried Isaak, memorial 120803996](https://www.findagrave.com/memorial/120803996/gottfried-isaak), photograph of the stone and family links. [Extract](../../sources/dakota/find-a-grave-isaak-mewing-memorials.md#gottfried-isaak).
+[^nathaniel]: *California, County Birth and Death Records, 1800–1994*, FamilySearch, [Nathaniel Isaak, 1966](https://www.familysearch.org/ark:/61903/1:1:DHCY-H52M), as cited on WikiTree’s profile of [Caroline Leischner](https://www.wikitree.com/wiki/Leischner-31), read 29 December 2026. The entry itself wasn’t opened.
+[^grhs]: Germans from Russia Heritage Society, obituary index, May 2024, [I, PDF p. 41](https://www.grhs.org/Documents/Uploads/obit_i_1_may_2024.pdf#page=41), Isaak, Nathaniel, Nathaniel G. and Oscar Emil, and [W, PDF p. 518](https://www.grhs.org/Documents/Uploads/obit_w_1_may_2024.pdf#page=518), Weller, Edna Esther (Isaak). Dates in parentheses are extrapolated.
 [^gedbas]: GEDBAS, [person 1445144856](https://gedbas.genealogy.net/person/show/1445144856), read 29 December 2026. Compiled tree.

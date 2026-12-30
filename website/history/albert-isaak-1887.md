@@ -12,7 +12,7 @@ Albert Frederick Isaak (1887–1975) was a merchant, musician and inventor from 
 
 ## Growing up in Eureka
 
-Albert was born in McPherson County, Dakota Territory, on June 13, 1887, the year Eureka was founded. His parents, [David Isaak](david-isaak-1860.md) and [Hanna Hetzler](/family-tree/#person/c207r), farmed near Stanton in what is now North Dakota before settling in the new town.[^births][^house]
+Albert was born in McPherson County, Dakota Territory, on June 13, 1887, the year Eureka was founded. His parents, [David Isaak](david-isaak-1860.md) and [Hanna Hetzler](hanna-hetzler-isaak-1861.md), farmed near Stanton in what is now North Dakota before settling in the new town.[^births][^house]
 
 Albert went to school in Eureka with his older sister [Josephine](josephine-isaak-1885.md) and younger brother [Edward](edward-isaak-1889.md). About 1901 the three began helping their father at his [store on the corner of Main and Second](mewing-isaak-hardware.md). For a time they bought cream from farmers at the back of the store.[^home][^shop]
 

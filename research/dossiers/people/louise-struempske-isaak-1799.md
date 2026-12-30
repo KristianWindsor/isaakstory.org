@@ -24,7 +24,7 @@ places:
 
 # Louise Struempske Isaak (1799–1882)
 
-Last researched 26 December 2026.
+Last researched 29 December 2026.
 
 **Louise was the wife of [Karl Isaak](karl-isaak-1796.md) of farm 93 at Kulm and the mother of [Gottlieb](gottlieb-isaak-1834.md).** The Kulm records call her Louise, Elisabeth, Anna Elisabeth and Anna Louisa. The household page brings those baptisms together under one couple. It appears to give her birth as **10 April 1799** and the marriage as **4 February 1816**.[^book][^births]
 
@@ -138,7 +138,7 @@ Four died young. Johann Samuel lived eight weeks, Justine six weeks and Louise 2
 
 - **Baptism.** Search 10 April 1799 in the Pabianice Catholic book, [film 587](andreas-isaak-c1751.md#where-to-look-before-kulm), only if its coverage reaches that year. The diocesan inventory has a gap between 1797 and 1809.
 - **Geneteka.** Searches for *Strzemski*, *Stremski* and *Strimske* before 1816 have not been made. Do them by hand. The site returned unreliable rows to repeated automated queries on 26 December 2026.
-- **Second marriages.** No remarriage of a widow Isaak born Struempske appears in the Tarutino marriage indexes for the 1850s. The widow’s surname in 1882 was still Isaak.[^later-marriages]
+- **Second marriages.** No remarriage of a widow Isaak born Struempske appears in the Tarutino marriages of 1850–64 and 1867–69, now read by bride as well as groom. The only brides named Isaak are Karolina and Louise in 1864. The only Struempskes are Louisa, who married Ludwig Tiede on 26 October 1851, and Justine, who married Gottlieb Rauther on 22 October 1853. They are probably Samuel’s two daughters. The widow’s surname in 1882 was still Isaak.[^later-marriages]
 - **Burial.** The 1882 entry, no. 20 on p. 504, may give the husband’s name, the cause of death or a page number. Compare local film 38906 or 1768288 for page 85.
 - **The Stelters.** Follow Christian and Rosina in the 1835 return at 12 or 13. A mother-in-law or brother named Struempske in the household would help.[^revision]
 
@@ -147,7 +147,7 @@ Four died young. Johann Samuel lived eight weeks, Justine six weeks and Louise 2
 [^book]: Culm, Lutheran personal book, [no. 93, German extract](../../sources/bessarabia/kulm-family-register-isaak-93-de.md), second line and the seven sons. [FamilySearch viewer](https://www.familysearch.org/ark:/61903/3:1:3Q9M-CSZT-V9LF-8), group 007948624, frame 113. The earlier transcription was used. The image was not reopened on 26 December 2026.
 [^births]: [Kulm births](../../sources/bessarabia/kulm-parish-records-1824-1885.md#births), Isaak rows 1828–44 and Jeske, Karl Ludwig, 15 March 1826, film 1766535 item 2. Compare the mother and sponsor columns.
 [^parallel]: BSGR, [Kulm 1830s births, p. 4](https://www.blackseagr.org/pdfs/st-petes/kulm-births-183x.pdf#page=4), Gottlieb, 828-14/32 no. 45, and August, /22 no. 35, remarks.
-[^forties]: BSGR, [1840s Kulm births, p. 5](https://www.blackseagr.org/pdfs/st-petes/kulm-births-184x.pdf#page=5), Martin, 828-14/50 no. 29 p. 195.
+[^forties]: BSGR, [1840s Kulm births, p. 5](https://www.blackseagr.org/pdfs/st-petes/kulm-births-184x.pdf#page=5), Martin, 828-14/50 no. 29 p. 195. [Transcription](../../sources/bessarabia/kulm-parish-records-1824-1885.md#births).
 [^farms]: [Numbered list of 1816–17](../../sources/bessarabia/kulm-first-farmholders-1816-1817-de.md), no. 93, the only Isaak.
 [^widow]: [Kulm deaths](../../sources/bessarabia/kulm-parish-records-1824-1885.md#deaths), Isaak, Anna Elisabeth, 12 June 1882, 828-14/251, image 81, no. 20 p. 504.
 [^census-1859]: GRHS, *Black Sea German Census*, vol. 2, Kulm 1858, household 205, p. 248, as quoted on WikiTree, [Johann Isaak (Isaak-13)](https://www.wikitree.com/wiki/Isaak-13), read 26 December 2026.
@@ -164,4 +164,4 @@ Four died young. Johann Samuel lived eight weeks, Justine six weeks and Louise 2
 [^others]: [Kulm births](../../sources/bessarabia/kulm-parish-records-1824-1885.md#births), Guenther, 31 January 1834, Marks, 21 June 1834, Doberstein, 1 October 1842, and Raugust, 6 November 1849, sponsors.
 [^krinke]: [Kulm deaths](../../sources/bessarabia/kulm-parish-records-1824-1885.md#deaths), Krinke, Andreas, 5 January 1853, 828-14/78 no. 2 p. 286. The [Drefs index](https://www.odessa3.org/collections/stpete/bess/link/bes185xd.txt) prints *Strumke?*, 6 January, 1883188/2 p. 286 no. 2.
 [^revision]: GRHS, [Bessarabia surname index](https://www.grhs.org/Documents/Uploads/bessind2.pdf#page=39), Isaak, Krinke, Roloff, Stelter and Strimske under Kulm, 1835, 1850 and 1859. Household numbers only.
-[^later-marriages]: BSGR, [Tarutino marriages, 1850s](https://blackseagr.org/pdfs/st-petes/tarutino-marr-185x.pdf#page=10), Isaak rows. Brides are indexed under the groom, so a full reading by bride is still needed.
+[^later-marriages]: BSGR, [Tarutino marriages, 1850s](https://blackseagr.org/pdfs/st-petes/tarutino-marr-185x.pdf#page=10), [1860s](https://www.blackseagr.org/pdfs/st-petes/tarutino-marr-186x.pdf), Isaak, Strimske, Tiede and Rauther. [Transcription](../../sources/bessarabia/tarutino-marriages-1850-1869.md).
