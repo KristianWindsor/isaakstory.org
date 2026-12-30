@@ -104,6 +104,9 @@ foreach (['david', 'gottlieb', 'solomon'] as $id) {
         checkEureka(!str_ends_with($pin, '?'), "Doubtful label for a known family site: $pin");
     }
 }
+$lake = townData('town')['lake'];
+checkEureka(in_array($lake['since'], $years, true) && count(array_filter($lake['shore'], fn($pt) => numbers($pt, 2))) === count($lake['shore'])
+    && count($lake['shore']) > 2, 'Invalid lake');
 foreach (townData('town')['pictured'] as $item) {
     checkEureka(in_array($item['kind'], ['tree', 'pole', 'lamp'], true) && numbers($item['at'], 2) && !empty($item['why'])
         && !array_diff(array_keys($item['height']), $years) && min($item['height']) > 0, 'Invalid tree, pole or lamp from a photograph');
