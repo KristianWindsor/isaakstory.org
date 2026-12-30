@@ -33,8 +33,7 @@ An explicit assignment (to implement something, write a new chapter, conduct res
 1. Run `gh pr list`. If the task already has an open PR, continue from the latest commit on its branch, in that branch's worktree if it has one. Otherwise, make a clean worktree and branch for the assignment from the current `origin/main`. The original checkout, which `git worktree list` shows first, is the user's: change nothing in it. If you were started there, run `git status --short` to see the user's uncommitted work, then go to the worktree, creating it yourself if needed, and read its `AGENTS.md` in full. The copy loaded at the start of your session comes from the original checkout and is often out of date.
 2. Understand the assignment and the existing work it touches. Any uncommitted work of the user's exists only in the original checkout, so look there too, read-only. If something there matters, tell the user in your reply, but keep it out of the PR unless asked.
 3. Implement the complete assignment.
-4. Test the result, including with `scripts/check.sh`, then review the full diff, including new files, against the assignment. For substantial changes, historical research and anything that could lose or corrupt data, have a fresh subagent that hasn't seen your reasoning do it, if one is available. Otherwise do it yourself and say so in the review comment. Fix what the review finds.
-   - Give every new or revised encyclopedia article a separate [editorial review](docs/history.md#editorial-review) before opening or updating the PR. Include this pass in any fresh reviewer's assignment.
+4. Test the result, including with `scripts/check.sh`, then [review the changes](#reviewing-changes) against the assignment. Fix what the review finds.
 5. Stage only the changes that belong to the assignment.
 6. Make meaningful commits.
 7. Push the task branch.
@@ -42,9 +41,17 @@ An explicit assignment (to implement something, write a new chapter, conduct res
 9. If anything on the site changed, however small, [start a local preview](#previewing-a-change).
 10. Reply with the preview link first, then the PR link and a concise summary. A reply about a site change is incomplete without a preview link that the user can click, and that includes every follow-up.
 
-Handle routine Git decisions yourself. Ask only when a genuine ambiguity affects the outcome, a historical identity, privacy, publication rights or the safety of existing work.
+Handle routine Git decisions yourself. Unless the user asks, leave unrelated PRs alone, including test merges and conflict checks. Ask only when a genuine ambiguity affects the outcome, a historical identity, privacy, publication rights or the safety of existing work.
 
 The user merges. Never push to `main`, force-push, merge a pull request, enable auto-merge, deploy, or change settings or credentials. Merging deploys the live site if the PR changes `website/`, the `Dockerfile` or another path listed in `.github/workflows/build-and-deploy.yml`. If the image starts using a new file, add it to that list in the same PR (see `docs/deployment.md`).
+
+### Reviewing changes
+
+- **Review the full diff once per PR**, including new files, when the assignment is complete and before opening the PR. For substantial changes, historical research or a significant risk of data loss or corruption, assign this review to one fresh subagent who hasn't seen your reasoning. If none is available, do it yourself and say so in the review guide.
+- **Review follow-ups yourself**, including fixes before the PR opens, responses to feedback and merges from `main`. Check only what changed since the last review. Compare conflict resolutions with both sides. Request another independent review only if a follow-up adds substantial new research or introduces a significant risk of data loss or corruption. Limit it to those changes.
+- Give each new or revised encyclopedia article a separate [editorial review](docs/history.md#editorial-review) before opening or updating the PR. Do this yourself or include it in the same reviewer's assignment. Only repeat it for articles changed since that pass.
+
+The [publication checks](#commits-and-pull-requests) still apply before every push or post.
 
 ### Starting, listing and resuming tasks
 
