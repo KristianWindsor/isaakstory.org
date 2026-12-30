@@ -134,11 +134,11 @@ Twelve births, nine living in 1900.[^census1900] The *Post* counted the same in 
 
 | Born | Child | Place | Died |
 |---|---|---|---|
-| 7 Feb 1856 | Regina (Klein) | Kulm | Living 1921 |
+| 7 Feb 1856 | Regina (Klein) | Kulm | 12 Dec 1921 |
 | 29 Jul 1857 | Simon | Kulm | 24 Aug 1858 |
-| 7 Dec 1858 | Jacob | Kulm | Between Dec 1917 and Jan 1921 |
+| 7 Dec 1858 | Jacob | Kulm | 17 Nov 1920 |
 | 17 Apr 1860 | David | Kulm | Dec 1917 |
-| 11 May 1862 | Daniel | Sofiental | Living 1921 |
+| 11 May 1862 | Daniel | Sofiental | 18 Oct 1928 |
 | 28 Feb 1865 | Solomon | Not indexed | 1941 |
 | About Oct 1866 | Wilhelmine (Sprecher) | Not indexed | 9 Jan 1899 |
 | 9 Feb 1869 | [Magdalena (Sailer)](magdalena-isaak-sailer-1869.md) | Sofiental | 23 Jun 1940[^daughters] |
