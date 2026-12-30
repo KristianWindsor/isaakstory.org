@@ -123,12 +123,12 @@ From the photographs the tour uses `album.open(view, year)`, `close()`, `mix()`,
 Reorder, add or drop stops with [tour.mjs](../scripts/tour.mjs). It builds the towns without a browser and flies every move in a second or two. The `edit-tour` skill gives Claude and Codex the same steps.
 
 ```sh
-deno run --allow-read --allow-write --allow-env --allow-run scripts/tour.mjs order 1,2,6,7,5,3,4,8-21 --write
+deno run --allow-read --allow-write --allow-env --allow-run scripts/tour.mjs order 1-4,6-7,5,8-26
 ```
 
-Name every stop in its new order, by ID or by its present number, and ranges such as `8-21`. For a new photograph, add its stop to tour.json first. To drop a stop, add `--drop` and take its photograph out of views.json, since every outdoor photograph has to be in the tour. Then the script:
+This example tries the firemen after the two Zion stops. Add `--write` to save a change. Name every stop in its new order, by ID or by its present number, and ranges such as `8-26`. For a new photograph, add its stop to tour.json first. To drop a stop, add `--drop` and take its photograph out of views.json, since every outdoor photograph has to be in the tour. Then the script:
 
-- chooses each stop’s year among its photograph’s years. The town never goes back in time, and as little as possible changes on the screen when it changes year. `--keep-years` keeps the years. If the stops can’t go forward in time in this order, it says which stop to move.
+- chooses each stop’s year among its photograph’s years. It keeps the years in order except for a deliberate return marked by `lookBackFrom`. That stop must follow the one it names and land in an earlier year. If you move the two apart, review the marker and the text before saving. Of the valid choices the script prefers the one with the least visible change. `--keep-years` keeps the years and still checks the direction.
 - drops crossings between stops that are no longer neighbors, and adds one where a move would show no town for more than about half a second either way. A new crossing may pan only a little more, and turn only a little faster, than the flight as it is. Crossings set by hand stay unless asked to `--replace` them, and then keep their midpoint, rise, seconds and cruise.
 - checks the result as `scripts/check-crashes.mjs` would, and saves it only if every year exists, the town opens in the first stop’s year, the opening view leads to the first stop, and every move flies both ways without a jump and keeps its crossing’s midpoint, rise and seconds. The saved file must read back as exactly that tour, or nothing is saved.
 - reports every move both ways, and lists the text written for other neighbors or another year: the opening sentence, the button, an answer that leads on, any “Remember” or “We’ll see”, and sentences that name a year.
