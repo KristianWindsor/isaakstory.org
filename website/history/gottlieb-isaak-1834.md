@@ -30,7 +30,7 @@ Gottlieb traced his desire to emigrate to the hearing. He also wrote that the ts
 
 ## Emigration to Dakota
 
-“In the year of 1878 this slavery ended,” Gottlieb wrote of his life as a tenant.[^memoir] He, Louise and nine of their children arrived in New York on April 13 aboard the [*Mosel*](mosel.md#isaak-passengers).[^mosel] Louise’s parents, Johann Schulz and Christina Winter, and her brother [Wilhelm](wilhelm-schulz-1834.md) were [on the same ship](schulz-family.md#aboard-the-mosel). Her brother [Simon](simon-schulz-1846.md) had crossed on the *Vaderland* the year before.[^relatives][^vaderland]
+“In the year of 1878 this slavery ended,” Gottlieb wrote of his life as a tenant.[^memoir] He, Louise and nine of their children boarded the [*Mosel*](mosel.md#isaak-passengers) at Bremen[^family-1905] and arrived in New York on April 13.[^mosel] Louise’s parents, Johann Schulz and Christina Winter, and her brother [Wilhelm](wilhelm-schulz-1834.md) were [on the same ship](schulz-family.md#aboard-the-mosel). Her brother [Simon](simon-schulz-1846.md) had crossed on the *Vaderland* the year before.[^relatives][^vaderland]
 
 Gottlieb’s younger brother [Johann](johann-isaak-1842.md), who had emigrated two years earlier,[^johann] met them in [Yankton, Dakota Territory](yankton-dakota-territory.md), and gave them shelter.[^memoir] On April 23, ten days after landing, Gottlieb and his daughter Regina filed papers in Hutchinson County declaring their intention to become American citizens.[^county]
 
@@ -68,16 +68,16 @@ From about 1915 he lived with his daughter [Magdalena Sailer](magdalena-isaak-sa
 
 ## Family
 
-Two of the twelve children, both boys, died in Russia.[^obituary] Simon was thirteen months old.[^simon] The other’s name isn’t known. The other ten grew up.[^children]
+Two of the twelve children, both boys, died in Russia.[^obituary] Simon was thirteen months old.[^simon] The other’s name isn’t known. The other ten grew up.[^children][^family-1905]
 
 | Child | Life |
 |---|---|
 | Regina | February 7, 1856 – December 12, 1921. Married Johannes Klein, a blacksmith and the organist of Zion Lutheran Church |
-| Jacob | Born December 7, 1858. Farmed near Pollock, South Dakota |
+| Jacob | Born December 7, 1858. Married Katharina Almer and farmed near Pollock, South Dakota |
 | [David](david-isaak-1860.md) | April 17, 1860 – December 21, 1917. Kept the store in Eureka |
-| Daniel | Born May 11, 1862. Homesteaded in Mercer County |
+| Daniel | Born May 11, 1862. Homesteaded in Mercer County and later carried the mail from Jewell to Ashley, North Dakota[^mail] |
 | [Solomon](solomon-isaak-1865.md) | 1865–1941. Farmed in Mercer County, then dealt in grain in Eureka |
-| Wilhelmine | Born about 1866, died January 9, 1899. Married Samuel Sprecher |
+| Wilhelmine | Born about 1866, died January 9, 1899. Married Samuel Sprecher, a doctor |
 | [Magdalena](magdalena-isaak-sailer-1869.md) | February 9, 1869 – June 23, 1940. Married [Adam Sailer](adam-sailer-1864.md), a partner in the store.[^magdalena] |
 | Emilie | Born 1872, died June 23, 1914. Married Friedrich Netzer |
 | [Antonia](/family-tree/#person/c161) | May 17, 1876 – September 20, 1958. Married [Otto Bruntsch](otto-bruntsch-1874.md), a Lutheran pastor.[^antonia] |
@@ -112,6 +112,8 @@ It isn’t the only memoir by a Gottlieb Isaak from Kulm. [Another man of that n
 [^neighbors]: 1880 census, Armstrong County, district 93, [p. 3](https://archive.org/details/10thcensus0112unit/page/n738/mode/1up), dwellings 21–22, and [p. 27](https://archive.org/details/10thcensus0112unit/page/n763/mode/1up), dwelling 198. · [Transcription](../../research/sources/dakota/1880-census-armstrong-county-ed-93.md#page-no-27) · [Research notes](../../research/dossiers/people/august-isaak-1833.md#the-relationship-to-gottlieb)
 [^patents]: Homestead certificates [4056](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D1657931066370212501) (Gottlieb) and [4231](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D4989614267130798539) (David), Bureau of Land Management, section 33, T99N R59W. · [Patent register](../../research/sources/dakota/federal-land-patents-isaak-schulz-1880-1913.md)
 [^census-1900]: The [1900 census](https://archive.org/details/12thcensusofpopu1552unit/page/n89/mode/1up), Eureka, ward 3, sheet 5A, dwelling 88, still lists him as a hardware merchant. [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 271, has him leaving in 1898. · Transcription: [town history](../../research/sources/dakota/eureka-1887-1937.md#isaaks-variety-store)
+[^family-1905]: “Die Familie Isaak,” *Die Eureka Post*, [December 20, 1905](https://www.loc.gov/resource/sn99062854/1905-12-20/ed-1/?sp=8), image 8. · [Transcription](../../research/sources/dakota/newspapers/die-eureka-post-1905-12-20-isaak-family-de.md#die-familie-isaak) · [English translation](../../research/sources/dakota/newspapers/die-eureka-post-1905-12-20-isaak-family.md#the-isaak-family)
+[^mail]: *Die Eureka Post*, [January 10, 1906](https://www.loc.gov/resource/sn99062854/1906-01-10/ed-1/?sp=5), p. 5, “Daniel Isaak.” · [Transcription](../../research/sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910-de.md#10-januar-1906) · [English translation](../../research/sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910.md#january-10-1906)
 [^deeds]: McPherson County deeds, [book 25, p. 43](../../research/sources/dakota/img/mcpherson-county-isaak-deeds-1891-1942/book-25-p43.png) (1905) and [book 45, p. 103](../../research/sources/dakota/img/mcpherson-county-isaak-deeds-1891-1942/book-45-p103.png) (1920). For the other house, *Die Eureka Post*, [May 10, 1905](https://www.loc.gov/resource/sn99062854/1905-05-10/ed-1/?sp=5), p. 5. · [Summaries](../../research/sources/dakota/mcpherson-county-isaak-deeds-1891-1942.md) · [Transcription](../../research/sources/dakota/newspapers/die-eureka-post-1905-05-10.md)
 [^wedding]: [“Die erste goldene Hochzeit in Eureka”](https://www.loc.gov/resource/sn99062854/1904-12-21/ed-1/?sp=5&r=0.284,0.116,0.234,0.153,0) (“The First Golden Wedding in Eureka”), *Die Eureka Post*, December 21, 1904, p. 5. · [English translation](../../research/sources/dakota/gottlieb-isaak-golden-wedding-1904.md)
 [^simon]: Index of [Bessarabian deaths, 1850–59](https://www.odessa3.org/collections/stpete/bess/link/bes185xd.txt), Odessa Digital Library, “Isaak, Simon,” Kulm, August 24, 1858. · [Parish records](../../research/sources/bessarabia/kulm-parish-records-1824-1885.md#deaths)

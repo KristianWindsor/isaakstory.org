@@ -18,7 +18,7 @@ Hanna Hetzler Isaak (1861–1944) was a minister’s daughter from Missouri who 
 
 ## A minister’s daughter
 
-Hanna was born on February 24, 1861,[^obituary] in La Grange, Missouri, on the Mississippi River.[^census-1870][^census-1900] She was the second child of [Henry Hetzler](henry-hetzler-1836.md), a carpenter, and [Mary Brünger](mary-bruenger-hetzler-1840.md), both immigrants from Prussia.[^census-1870] As a girl she went by Annie.[^census-1870][^census-1880]
+Hanna Katharina Friederika Hetzler[^family-1905] was born on February 24, 1861,[^obituary] in La Grange, Missouri, on the Mississippi River.[^census-1870][^census-1900] She was the second child of [Henry Hetzler](henry-hetzler-1836.md), a carpenter, and [Mary Brünger](mary-bruenger-hetzler-1840.md), both immigrants from Prussia.[^census-1870] As a girl she went by Annie.[^census-1870][^census-1880]
 
 By the time she was twelve her father was a missionary preacher at Sherrill’s Mound, Iowa.[^sherrill] The family then lived in Muscatine, where Hanna was still at home at nineteen with two sisters and two brothers.[^census-1880] She had seven years of schooling.[^census-1940]
 
@@ -63,6 +63,7 @@ Hanna died on February 8, 1944, at the age of 82. She was buried beside David in
 [^sketch]: “David Isaak,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 129. · [Transcription](../../research/sources/dakota/david-isaak-1860-1917-biographical-sketch.md)
 [^births]: [South Dakota birth records](https://apps.sd.gov/PH14Over100BirthRec/index.aspx), state file nos. 487058 and 487059, McPherson County. · [Transcription](../../research/sources/dakota/mcpherson-county-isaak-birth-index-1887-1915.md)
 [^letter]: Rev. Henry Hetzler, [“A Five-Dollar Marriage Fee,”](https://archive.org/details/homemissionaryma68amer/page/n253/mode/1up) *The Home Missionary* 68, October 1895, pp. 336–338. · [Transcription](../../research/sources/dakota/henry-hetzler-home-missionary-letter-1895.md)
+[^family-1905]: “Die Familie Isaak,” *Die Eureka Post*, [December 20, 1905](https://www.loc.gov/resource/sn99062854/1905-12-20/ed-1/?sp=8), image 8. · [Transcription](../../research/sources/dakota/newspapers/die-eureka-post-1905-12-20-isaak-family-de.md#die-familie-isaak) · [English translation](../../research/sources/dakota/newspapers/die-eureka-post-1905-12-20-isaak-family.md#the-isaak-family)
 [^schamber]: “Fred W. Schamber,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 70. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#fred-w-schamber)
 [^parents]: [1900 census, Eureka](https://archive.org/details/12thcensusofpopu1552unit/page/n86/mode/1up), sheet 3B, lines 88–89. · [Transcription](../../research/sources/dakota/henry-hetzler-family-census-1860-1900.md)
 [^census-1910]: [1910 census, Eureka](https://archive.org/details/13thcensus1910po1483unit/page/n394/mode/1up), ward 2, sheet 3B. · [Transcription](../../research/sources/dakota/1910-census-eureka-david-isaak.md)

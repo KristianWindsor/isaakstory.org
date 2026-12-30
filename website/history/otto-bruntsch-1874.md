@@ -18,7 +18,7 @@ In May 1902 Bruntsch helped organize the St. Peter Lutheran congregation of Forb
 
 That December Reinhardt presented Antonia’s parents with a [Bible](isaak-family-bible.md) at their [golden wedding](zion-lutheran-church-eureka.md#the-golden-wedding) in Eureka. A death in Bruntsch’s congregation kept him and Antonia away. Bruntsch came to Eureka on business the following Monday.[^wedding]
 
-A son was born to the Bruntsches in Jewell on April 7, 1905. Antonia’s brother Daniel was living with them.[^april]
+A son was born to the Bruntsches in Jewell on April 7, 1905. Antonia’s brother Daniel was living with them.[^april] He carried the mail to Ashley until the post office at Jewell closed that winter.[^mail]
 
 On April 5, 1906, Bruntsch laid the cornerstone of St. Peter’s church. He and two other pastors dedicated the building on July 22.[^peter]
 
@@ -49,6 +49,7 @@ Bruntsch served for years as district secretary and wrote for the *Kirchenbote*.
 [^peter]: Frieda Martel, ed., [*Salem-Emmanuel Lutheran Church, 50th Anniversary*](https://genealogytrails.com/sdak/mcpherson/emmanlutheran.html), Long Lake, South Dakota, 1966, “St. Peter Congregation”.
 [^jewell]: [*Eureka Post*, October 16, 1903, p. 1](https://www.loc.gov/resource/sn99062853/1903-10-16/ed-1/?sp=1), “Mrs. O. Bruntsch.”
 [^april]: [*Die Eureka Post*, April 26, 1905, p. 5](https://www.loc.gov/resource/sn99062854/1905-04-26/ed-1/?sp=5). · [English translation](../../research/sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910.md#april-26-1905)
+[^mail]: *Die Eureka Post*, [January 10, 1906](https://www.loc.gov/resource/sn99062854/1906-01-10/ed-1/?sp=5), p. 5, “Daniel Isaak.” · [Transcription](../../research/sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910-de.md#10-januar-1906) · [English translation](../../research/sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910.md#january-10-1906)
 [^wedding]: [“Die erste goldene Hochzeit in Eureka” and “Pastor Otto Bruntsch von Jewell”](https://www.loc.gov/resource/sn99062854/1904-12-21/ed-1/?sp=5), *Die Eureka Post*, December 21, 1904, p. 5. · [English translation](../../research/sources/dakota/gottlieb-isaak-golden-wedding-1904.md#local-report)
 [^funeral]: [“Tripp”](https://parkstonsd.historyarchives.online/viewer?fn=parkston_advance_usa_south_dakota_parkston_19260506_english_1&df=1&dt=5&cid=3064), *Parkston Advance*, May 6, 1926, p. 1. · [Transcription](../../research/sources/dakota/newspapers/parkston-advance-1926-05-06.md#tripp)
 [^parish]: *New Leipzig, North Dakota, 1910–1985*, [Immanuel Lutheran Church, p. 96](https://digitalhorizonsonline.org/iiif/2/ndsl-books:92715/full/1300,/0/default.jpg), and [St. Paul Lutheran of Fleak, p. 98](https://digitalhorizonsonline.org/iiif/2/ndsl-books:92717/full/950,/0/default.jpg).

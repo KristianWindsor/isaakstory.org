@@ -20,7 +20,7 @@ Mewing & Isaak Hardware was a store in [Eureka, South Dakota](eureka-south-dakot
 
 ## The partners
 
-In April 1889 Mewing shipped a stock of hardware to Eureka from Big Stone City, where he had run his own shop.[^arrival] David, who had a farm in Mercer County, decided to move to the new town that fall.[^sketch] In 1890 they went into business together, selling farm machinery and hardware, and in 1892 they put up a two-story building at Main and Second.[^history]
+In April 1889 Mewing shipped a stock of hardware to Eureka from Big Stone City, where he had run his own shop.[^arrival] David, who had a farm in Mercer County, decided to move to the new town that fall.[^sketch] In 1890 he became a partner in Mewing’s business.[^family-1905] They sold farm machinery and hardware, and in 1892 they put up a two-story building at Main and Second.[^history]
 
 David’s relatives bought in one after another: his father, [Gottlieb](gottlieb-isaak-1834.md), in 1892, his brother-in-law [Adam Sailer](adam-sailer-1864.md) in 1893 and his brother [Solomon](solomon-isaak-1865.md) in 1894.[^memoir][^history] Most of their customers were new settlers with little money. “Of course, you will have to write this up on a charge,” they would say. Three or four years later the partners would hear that this one or that one had moved away, leaving the bill unpaid. “There was not enough work and income for all of us,” Gottlieb wrote.[^memoir]
 
@@ -48,7 +48,7 @@ Solomon and his partner Sprecher ran the grain warehouse next door.[^plan] In 19
 
 ## The photographs
 
-Two early photographs of the store survive. Neither is dated. The outside view looks past the store to the west. In 1893 three shops stood 25 feet away on that side, and by 1898 there was a grain warehouse.[^maps] The picture shows neither. It was taken either before the shops went up or after they had gone, while Mewing’s name was still on the front.
+Two early photographs of the store survive. Neither is dated. The outside view, which *Die Eureka Post* printed in December 1905,[^family-1905] looks past the store to the west. In 1893 three shops stood 25 feet away on that side, and by 1898 there was a grain warehouse.[^maps] The picture shows neither. It was taken either before the shops went up or after they had gone, while Mewing’s name was still on the front.
 
 Someone later wrote the partners’ names on both pictures in blue. Outside, a line joins “Mewing” to a man in a bowler hat and bow tie, and “D Isaak” is written below [the man in the doorway](david-isaak-1860.md#the-man-in-the-doorway). Inside, an arrow runs from a man in a pale suit down to “Mewing,” and David’s name is below the man behind the counter on the far left.[^photo][^inside] The 3D town shows the store from [about where the photographer stood](/eureka/#1893/photo/hardware).
 
@@ -100,7 +100,7 @@ The awning also carried the name Isaak’s 5 & 10¢ Store.
 
 ## The home upstairs
 
-The upper floor had its own entrance by 1893, when an outside stairway ran up the Second Street side of the building.[^maps] In October 1905 Andreas Ottenbacher and his bride, Elisabeth Schmidt, made their first home in the building. The German newspaper called it their “little love nest.”[^newlyweds]
+The upper floor had its own entrance by 1893, when an outside stairway ran up the Second Street side of the building.[^maps] In October 1905 Andreas Ottenbacher and his bride, Elisabeth Schmidt, made their first home in the building. The German newspaper called it their “little love nest.”[^newlyweds] The next month Andreas Kalbach, his wife and their two children, just come from South Russia, settled in the building too.[^kalbach]
 
 Albert built an apartment above the store before he married [Eva Roesch](eva-roesch-isaak-1900.md) in November 1919, and their daughter Allegra grew up there. While her mother worked downstairs, a German immigrant woman looked after her, fed her goat’s milk and homemade bread, and taught her to sew when she was five. Allegra taught her English in return. They chatted, she remembered, “in our funny mixture of languages.”
 
@@ -141,7 +141,9 @@ By April 1950 Edward had retired to Texas.[^texas] The store continued to trade 
 [^corrected]: Sanborn map of 1921, [corrected to June 1939, sheet 4](https://tile.loc.gov/image-services/iiif/service:gmd:gmd418m:g4184m:g4184em:g082301939:08230_1939-0004/full/pct:50/0/default.jpg).
 [^deed]: McPherson County deeds, [book 53, p. 491](../../research/sources/dakota/img/mcpherson-county-isaak-deeds-1891-1942/book-53-p491.png). · [Summaries](../../research/sources/dakota/mcpherson-county-isaak-deeds-1891-1942.md)
 
-[^xmas]: *Die Eureka Post*, [December 20, 1905](https://www.loc.gov/resource/sn99062854/1905-12-20/ed-1/?sp=3), p. 3, “Aufgepaßt.” · [Transcription](../../research/sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910-de.md#20-dezember-1905) · [English translation](../../research/sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910.md#december-20-1905)
+[^xmas]: *Die Eureka Post*, [December 20, 1905](https://www.loc.gov/resource/sn99062854/1905-12-20/ed-1/?sp=11), p. 10, “Aufgepaßt.” · [Transcription](../../research/sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910-de.md#20-dezember-1905) · [English translation](../../research/sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910.md#december-20-1905)
+[^family-1905]: “Die Familie Isaak,” *Die Eureka Post*, [December 20, 1905](https://www.loc.gov/resource/sn99062854/1905-12-20/ed-1/?sp=8), image 8. · [Transcription](../../research/sources/dakota/newspapers/die-eureka-post-1905-12-20-isaak-family-de.md#die-familie-isaak) · [English translation](../../research/sources/dakota/newspapers/die-eureka-post-1905-12-20-isaak-family.md#the-isaak-family)
+[^kalbach]: *Die Eureka Post*, [November 29, 1905](https://www.loc.gov/resource/sn99062854/1905-11-29/ed-1/?sp=4), p. 4, “Andreas Kalbach.” · [Transcription](../../research/sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910-de.md#29-november-1905) · [English translation](../../research/sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910.md#november-29-1905)
 [^newlyweds]: *Die Eureka Post*, [October 25, 1905](https://www.loc.gov/resource/sn99062854/1905-10-25/ed-1/?sp=4), p. 4, “Am letzten Sonntag.” Dale Lee Wahl, [Eureka Lutheran marriage index](https://odessa3.org/collections/churches/link/eurekam.txt), no. 189. · [Transcription](../../research/sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910-de.md#25-oktober-1905) · [English translation](../../research/sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910.md#october-25-1905)
 [^wire]: *Die Eureka Post*, [April 25, 1906](https://www.loc.gov/resource/sn99062854/1906-04-25/ed-1/?sp=9), p. 8, “Aufgepaßt.” · [English translation](../../research/sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910.md#april-25-1906)
 [^cream-price]: [*Die Eureka Post*, November 14, 1906, image 6](https://www.loc.gov/resource/sn99062854/1906-11-14/ed-1/?sp=6), Albert Isaak’s notice above the item about Emma Schwalen.
