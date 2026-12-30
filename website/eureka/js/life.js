@@ -22,6 +22,14 @@ const DAYS = {
 };
 const dummy = new THREE.Object3D(), M = new THREE.Matrix4(), Q = new THREE.Matrix4(), C = new THREE.Color();
 
+/** A line `d` feet to the east of a path that runs north or south. */
+function east(path, d) {
+  return path.map((p, i) => {
+    const a = path[Math.max(0, i - 1)], b = path[Math.min(path.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]), nx = -(b[1] - a[1]) / l, nz = (b[0] - a[0]) / l, s = nx < 0 ? -1 : 1;
+    return [p[0] + nx * s * d, p[1] + nz * s * d];
+  });
+}
+
 export class Life extends THREE.Group {
   constructor(survey, town, terrain, builtTown, skins, { density = 1, photos = [] } = {}) {
     super(); const day = DAYS[survey.year]; Object.assign(this, { survey, terrain, site: builtTown.site, day, density });
@@ -245,7 +253,7 @@ export class Life extends THREE.Group {
       if (!coverage.some(poly => inside(poly, x, z)) ||
           !this.room(x, z, 1, 0, size, size) ||
           (!curb && roads.some(road => road.lines.some(line => distanceToEdge(line, x, z, false) < road.width / 2 + 1))) ||
-          tracks.some(t => distanceToEdge(t.line, x, z, false) < 25) ||
+          tracks.some(t => !t.outer && distanceToEdge(t.line, x, z, false) < 25) ||
           planted.some(([a, b]) => Math.hypot(a - x, b - z) < 20)) return;
       planted.push([x, z]);
       tree(m, rnd, x, this.h(x, z), z, height, year);
@@ -287,8 +295,15 @@ export class Life extends THREE.Group {
     const wood = [0.62, 0.52, 0.42], wires = [];
     const span = (from, ...held) => { const s = { from, to: wires.length, held }; for (const q of held) { (q.spans ??= []).push(s); q.toggle = () => q.spans.forEach(p => this.string(p)); } };
     const pole = (x, z, dx, dz, tall, arms) => { const y = this.h(x, z); m.cylinder(x, z, y - 1, y + tall, 0.42, 0.3, 7, L.weathered, wood); const ends = []; for (let i = 0; i < arms; i++) { const h = y + tall - 1.3 - i * 1.9; m.beam([x - dz * 2.7, h, z + dx * 2.7], [x + dz * 2.7, h, z - dx * 2.7], 0.3, L.weathered, wood, 0.35); for (const s of [-2.4, -1.1, 1.1, 2.4]) { m.cylinder(x - dz * s, z + dx * s, h + 0.18, h + 0.55, 0.11, 0.07, 5, L.paint, rgb(0x9db5a8)); ends.push([x - dz * s, h + 0.5, z + dx * s]); } } return { ends, pole: cuts.take(post(x, z, .45, tall, .22, { dx, dz, boxes: [[0, tall / 2, 0, .8, tall, .8], [0, tall - .4 - arms * .95, 0, .4, arms * 1.9, 5.4]] })) }; };
-    const run = (a, b, gap, tall, arms) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), dx = (b[0] - a[0]) / l, dz = (b[1] - a[1]) / l; let last = null; for (let s = 0; s <= l; s += gap) { let x = a[0] + dx * s, z = a[1] + dz * s; for (const o of [0, 4, -4, 8, -8]) if (!this.site.at(x - dz * o, z + dx * o, true)) { x -= dz * o; z += dx * o; break; } const e = pole(x, z, dx, dz, tall, arms); const first = wires.length; if (last) e.ends.forEach((p, i) => { const q = last.ends[i]; let prev = q; for (let k = 1; k <= 6; k++) { const t = k / 6, w = [lerp(q[0], p[0], t), lerp(q[1], p[1], t) - Math.sin(Math.PI * t) * gap * 0.012, lerp(q[2], p[2], t)]; wires.push(...prev, ...w); prev = w; } }); if (last) span(first, last.pole, e.pole); last = e; } };
-    const rail = (s, d) => [663 + 0.2698 * s + 0.9629 * d, 0.9629 * s - 0.2698 * d]; run(rail(1500, 74), rail(-1240, 74), 152, 24, 1); if (survey.year >= 1913) { if (survey.year === 1913) run([286.6, -36.8], [174.6, -40.4], 111.9, 26.5, 1); else run([-860, 44], [345, 44], 134, 28, 2); run([388, 60], [388, 800], 134, 26, 1); }
+    // Poles every `gap` feet along a path, strung to `last` if the line goes on from another run.
+    const run = (path, gap, tall, arms, last = null) => { let first = null, left = last ? gap : 0; for (let i = 0; i + 1 < path.length; i++) { const a = path[i], b = path[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]), dx = (b[0] - a[0]) / l, dz = (b[1] - a[1]) / l; let s = left; for (; s <= l + 1e-6; s += gap) { let x = a[0] + dx * s, z = a[1] + dz * s; for (const o of [0, 4, -4, 8, -8]) if (!this.site.at(x - dz * o, z + dx * o, true)) { x -= dz * o; z += dx * o; break; } const e = pole(x, z, dx, dz, tall, arms); const from = wires.length; if (last) e.ends.forEach((p, i) => { const q = last.ends[i]; let prev = q; for (let k = 1; k <= 6; k++) { const t = k / 6, w = [lerp(q[0], p[0], t), lerp(q[1], p[1], t) - Math.sin(Math.PI * t) * gap * 0.012, lerp(q[2], p[2], t)]; wires.push(...prev, ...w); prev = w; } }); if (last) span(from, last.pole, e.pole); first ??= e; last = e; } left = s - l; } return { first, last }; };
+    const rail = (s, d) => [663 + 0.2698 * s + 0.9629 * d, 0.9629 * s - 0.2698 * d], line = run([rail(1500, 74), rail(-1240, 74)], 152, 24, 1);
+    // Out of town the poles keep to the east side of the track, inside the railway's 100-foot strip.
+    for (const t of survey.tracks.filter((t) => t.outer && !t.end)) {
+      const north = t.line[t.line.length - 1][1] < 0, from = north ? rail(-1240, 74) : rail(1500, 74), beside = east(t.line, 40).filter(([, z]) => north ? z < from[1] - 300 : z > from[1] + 300);
+      run([from, ...beside], 152, 24, 1, north ? line.last : line.first);
+    }
+    if (survey.year >= 1913) { if (survey.year === 1913) run([[286.6, -36.8], [174.6, -40.4]], 111.9, 26.5, 1); else run([[-860, 44], [345, 44]], 134, 28, 2); run([[388, 60], [388, 800]], 134, 26, 1); }
     // Hanging street lamp in the later store photograph. The photograph
     // does not show the supports, so their locations are estimates.
     const lamp = town.looks['main-310'].streetLamp;

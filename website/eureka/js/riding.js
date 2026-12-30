@@ -1,4 +1,4 @@
-import { clamp, lerp, smooth } from './kit.js';
+import { clamp, lerp, smooth, distanceToEdge } from './kit.js';
 import { rides, aimedAt, obstacles, roadAt, clearStart, touches, touchesWall } from './traffic.js';
 import { Motion, approached, mph } from './motion.js';
 import { Mount, park, take } from './mount.js';
@@ -390,7 +390,8 @@ export class Riding {
     }
     else if (this.time - this.quietHit < 1.5) put('ride-message', 'The building has filed a complaint.');
     else if (this.time > 5) put('ride-message', this.directions?.(m) || '');
-    put('street', road ? (this.life.survey.year < 1913 && road.older) || road.name || 'Gravel road' : 'Open ground');
+    const rail = !road && this.life.survey.tracks?.find((t) => t.outer && distanceToEdge(t.line, m.x, m.z, false) < 7); // out on the line past the surveys
+    put('street', road ? (this.life.survey.year < 1913 && road.older) || road.name || 'Gravel road' : rail?.name || 'Open ground');
     put('speed', String(Math.round(mph(m.speed))));
     put('gear', m.speed < -.1 ? 'Reverse' : Math.abs(m.speed) < .1 ? (m.form?.modern ? 'Park' : m.car ? 'Idle' : 'Whoa') :
       m.form?.modern ? 'Drive' : m.car ? (m.gear === 1 ? 'Low gear' : 'High gear') : m.gait.name);

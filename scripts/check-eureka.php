@@ -108,6 +108,18 @@ foreach (townData('town')['pictured'] as $item) {
     checkEureka(in_array($item['kind'], ['tree', 'pole', 'lamp'], true) && numbers($item['at'], 2) && !empty($item['why'])
         && !array_diff(array_keys($item['height']), $years) && min($item['height']) > 0, 'Invalid tree, pole or lamp from a photograph');
 }
+// The railway past the surveys starts where the main track of every survey stops, and ran in none of 2026
+foreach (townData('town')['railway']['lines'] as $line) {
+    $points = $line['line'];
+    checkEureka(count($points) >= 2 && count(array_filter($points, fn($p) => numbers($p, 2))) === count($points)
+        && $line['since'] < $line['until'] && $line['until'] < 2026 && in_array($line['far'] ?? null, [null, 'north', 'south'], true), "Invalid railway line {$line['name']}");
+    foreach (array_slice($years, 0, -1) as $year) {
+        if ($line['since'] > $year || $year >= $line['until']) continue;
+        $main = array_column(array_filter(townData("$year")['tracks'], fn($t) => $t['name'] === 'main'), 'line')[0];
+        $gap = min(array_map(fn($end) => hypot($end[0] - $points[0][0], $end[1] - $points[0][1]), [$main[0], end($main)]));
+        checkEureka($gap < 120, "The railway line {$line['name']} starts $gap feet from the main track of $year");
+    }
+}
 $views = townData('views')['views'];
 foreach ($views as $view) {
     $id = $view['id'];
