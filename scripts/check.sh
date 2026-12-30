@@ -66,6 +66,7 @@ if command -v deno >/dev/null; then
     deno run --no-config --no-lock --allow-read --allow-write --allow-env scripts/check-multiplayer.mjs
     deno run --no-config --no-lock --allow-read --allow-write --allow-env scripts/check-shared-crashes.mjs
     deno run --no-config --no-lock --allow-read --allow-write --allow-env scripts/check-crashes.mjs
+    deno run --no-config --no-lock --allow-read --allow-write --allow-env scripts/tour.mjs check
     deno run --no-config --no-lock --allow-read --allow-write --allow-env scripts/check-people.mjs
     deno run --no-config --no-lock --allow-read --allow-write --allow-env scripts/check-modern-town.mjs
     deno run --no-config --no-lock --allow-read=website/eureka/data scripts/check-photographs.mjs
@@ -79,6 +80,7 @@ elif command -v node >/dev/null && [[ $(node -p 'parseInt(process.versions.node)
     node scripts/check-multiplayer.mjs
     node scripts/check-shared-crashes.mjs
     node scripts/check-crashes.mjs
+    node scripts/tour.mjs check
     node scripts/check-people.mjs
     node scripts/check-modern-town.mjs
     node scripts/check-photographs.mjs
@@ -92,6 +94,7 @@ elif command -v node >/dev/null && node --experimental-default-type=module --ver
     node --experimental-default-type=module scripts/check-multiplayer.mjs
     node --experimental-default-type=module scripts/check-shared-crashes.mjs
     node --experimental-default-type=module scripts/check-crashes.mjs
+    node --experimental-default-type=module scripts/tour.mjs check
     node --experimental-default-type=module scripts/check-people.mjs
     node --experimental-default-type=module scripts/check-modern-town.mjs
     node --experimental-default-type=module scripts/check-photographs.mjs
@@ -100,7 +103,7 @@ elif command -v node >/dev/null && node --experimental-default-type=module --ver
     node --experimental-default-type=module scripts/check-links.mjs
     node --experimental-default-type=module scripts/check-globe.mjs
 else
-    echo "Skipping ride motion, multiplayer page, 2026 traffic, photograph, family tree, 1880 map, link and globe tests (requires Deno or Node with ES module support)"
+    echo "Skipping ride motion, multiplayer page, 2026 traffic, tour, photograph, family tree, 1880 map, link and globe tests (requires Deno or Node with ES module support)"
 fi
 for file in website/eureka/{js/*.js,js/modern/*.js,data/*.json,vendor/*.js,audio/*.mp3,textures/{,2026/}*.webp}; do
     curl --compressed -fsS "$url/${file#website/}" | cmp -s - "$file" || fail "incorrect response for $file"

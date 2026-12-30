@@ -17,7 +17,7 @@ IsaakStory.org researches the German Lutheran Isaak family’s migration from Pr
 - **Across the encyclopedia, tree, maps and tours**, state a conclusion plainly when a reliable record or several clues clearly favor it, even if another explanation remains possible. No single document has to spell it out. Qualify only the unresolved detail. For example, name a family's house even if its move-in date is unknown. Keep the reasoning, remaining doubts and guesses in the dossier.
 - **Before writing or revising an encyclopedia article**, read [the article guide](docs/history.md). Choose a subject readers would look up in its own right. Tell what happened in the text and cite the original sources in the notes, with our copies second. Merging `website/history/<slug>.md` publishes it, so add only finished, reviewed articles.
 - Drafts and outlines sit beside the chapters under git-ignored names, like `chapter10-outline-v2.md` or `chapter10-the-contract--v2--notes.md`. Don't add a trailing `_` to new files' names.
-- Keep each shared `SKILL.md` identical in `.claude/skills/` (Claude Code) and `.agents/skills/` (Codex). Both sets point to the same [research](research/PROCEDURE.md) and [novel](docs/novel.md) instructions.
+- Keep each shared `SKILL.md` identical in `.claude/skills/` (Claude Code) and `.agents/skills/` (Codex). Both sets point to the same [research](research/PROCEDURE.md), [novel](docs/novel.md) and [tour](docs/eureka.md#change-the-tour) instructions.
 - **A new page** isn’t finished until visitors can find it. In the same PR, link it from the homepage and make sure it’s in `/sitemap.xml`, following [Add a page](docs/addresses.md#add-a-page). If the assignment says to leave the homepage alone, tell the user in your final reply that nothing links to the page yet. Chapters and articles are listed on their own index pages instead.
 - To run the site locally: `php -S localhost:8000 -t website website/index.php`.
 - To check it: `scripts/check.sh`. Every pull request runs the same command as `PR check`.
@@ -33,7 +33,9 @@ An explicit assignment (to implement something, write a new chapter, conduct res
 1. Run `gh pr list`. If the task already has an open PR, continue from the latest commit on its branch, in that branch's worktree if it has one. Otherwise, make a clean worktree and branch for the assignment from the current `origin/main`. The original checkout, which `git worktree list` shows first, is the user's: change nothing in it. If you were started there, run `git status --short` to see the user's uncommitted work, then go to the worktree, creating it yourself if needed, and read its `AGENTS.md` in full. The copy loaded at the start of your session comes from the original checkout and is often out of date.
 2. Understand the assignment and the existing work it touches. Any uncommitted work of the user's exists only in the original checkout, so look there too, read-only. If something there matters, tell the user in your reply, but keep it out of the PR unless asked.
 3. Implement the complete assignment.
-4. Test the result, including with `scripts/check.sh`, then [review the changes](#reviewing-changes) against the assignment. Fix what the review finds.
+4. Test the result and [review the changes](#reviewing-changes) against the assignment. Run `scripts/check.sh` once on the finished change, and again only if a later fix could affect what it checks. Fix what the review finds.
+   - Never wait for a background task with a fixed `sleep`. You hear when it finishes, so carry on with other work.
+   - To change the tour of the 3D town, use the `edit-tour` skill. Its scripts measure every move in seconds, so film only the moves that changed.
 5. Stage only the changes that belong to the assignment.
 6. Make meaningful commits.
 7. Push the task branch.
@@ -47,7 +49,10 @@ The user merges. Never push to `main`, force-push, merge a pull request, enable 
 
 ### Reviewing changes
 
-- **Review the full diff once per PR**, including new files, when the assignment is complete and before opening the PR. For substantial changes, historical research or a significant risk of data loss or corruption, assign this review to one fresh subagent who hasn't seen your reasoning. If none is available, do it yourself and say so in the review guide.
+**Review the full diff once per PR**, including new files. Start as soon as the assignment is complete and finish before opening the PR.
+
+- Use one fresh subagent who hasn't seen your reasoning for historical research, a new photograph or scene, changes to the 3D town's engine or camera, new tools that rewrite files, and anything else that could lose or corrupt data. Keep testing and drafting the PR while the review runs.
+- Review everything else yourself, including routine changes to the tour (its order, years, crossings and connecting text). Do the same if no subagent is available. Mention self-review in the review guide.
 - **Review follow-ups yourself**, including fixes before the PR opens, responses to feedback and merges from `main`. Check only what changed since the last review. Compare conflict resolutions with both sides. Request another independent review only if a follow-up adds substantial new research or introduces a significant risk of data loss or corruption. Limit it to those changes.
 - Give each new or revised encyclopedia article a separate [editorial review](docs/history.md#editorial-review) before opening or updating the PR. Do this yourself or include it in the same reviewer's assignment. Only repeat it for articles changed since that pass.
 
