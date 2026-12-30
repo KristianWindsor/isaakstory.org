@@ -222,7 +222,7 @@ Dates are from Wahl's indexes, which cover the parish and don't state where a ce
 | 1 June 1920 | Marriage of Dr. R. Henry Isaak and Lorchen Schamber |
 | January 1921 | Burial of Gottlieb in Eureka |
 
-**How complete is the index?** For 1904 it matches the pastor’s own count exactly. The baptisms of that year run from no. 995 to 1023, which makes 29. The deaths are nos. 203–210 and the marriages nos. 176–181. One more baptism of October 1904 stands out of order at no. 1079. This is one year’s test. It gives some weight to a missing entry, but the index still has to be read against the films.[^report-1904][^births][^deaths][^marriages]
+**How complete is the index?** For 1904 it can be compared with the pastor’s own count of 29 births, 8 deaths and 6 weddings. The baptisms he entered that year run from no. 995 to 1023, which is also 29, so he probably counted those entries. By date the index has **31 births and 30 baptisms** in 1904. Nine of the children he baptized had been born in 1903, ten born in 1904 were baptized later, and no. 1079, baptized in October 1904, was entered out of order. The deaths are nos. 203–210 and the marriages nos. 176–181, which agree. This is one year’s test. It gives some weight to a missing entry, but the index still has to be read against the films.[^report-1904][^births][^deaths][^marriages]
 
 ### The golden wedding
 

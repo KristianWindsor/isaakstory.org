@@ -58,7 +58,7 @@ Dates below follow the records. Russian parish dates are given as indexed. If Ju
 | 15 and 30 April, 1 May 1876 | Bremen service to New York | Johann and Caroline’s ship arrived at 8 a.m. on 30 April by the next day’s dispatch. The oath is dated 1 May. His obituary puts settlement in Hutchinson County in 1876.[^sailings][^may][^dispatch][^john] |
 | 17 May 1876 | Sofiental | Antonia Isaak born, 29 May if converted from Julian. Her uncle's ship had already reached America.[^village][^may] |
 | 2–16 May 1877 | Antwerp to New York | The *Vaderland* carries Simon and Carolina Schultz. The 16 May arrival report agrees with the ship’s summary. The captain swears the customs oath on 17 May.[^vader][^vader-report] |
-| 31 March, 3 and 13 April 1878 | Bremen, Southampton, New York | The *Herald* gives the two departure dates and reports the *Mosel* in New York. The customs list identifies the Isaaks. *Die Eureka Post* of December 1905 has Gottlieb’s family board the *Mosel* at **Bremen**, but in 1877.[^herald][^april][^family-1905] |
+| 31 March, 3 and 13 April 1878 | Bremen, Southampton, New York | The *Herald* gives the two departure dates and reports the *Mosel* in New York. The customs list identifies the Isaaks. *Die Eureka Post* of December 1905 has Gottlieb’s family board the *Mosel* at **Bremen**, which means [Bremerhaven](#bremen-and-embarkation), but in 1877.[^herald][^april][^family-1905] |
 | Evening of 17 April | Yankton | Likely reception of part of this migration. The Isaaks' presence that evening is an inference.[^rush][^train] |
 | 23 April and 11 May | Hutchinson County records | Gottlieb, Regina and Wilhelm appear on the first date, Jacob Isaak and Johann Schulz on the second. The index gives filing dates, without a train or named ship.[^intent] |
 | 27 October to 9 November | Bremen service to New York | August and Louise Isaac on the *Mosel*. Southampton on 30 October, New York on 9 November. An August Isaak appears in the county index on 19 November.[^nov-herald][^sailings][^nov][^intent] |
@@ -270,6 +270,8 @@ There was also a recent change close to Kulm. Until 1877, farmers there went tog
 Tarasova and Bespalko distinguish two generations of Russian coaches. Their early third-class example has ninety seats, paired benches, candles, windows opening from below and no heat or toilet. For 1865–80 they describe the introduction of stove heat in hard-seated cars, restrooms, washstands in many cars and improved lighting. Older stock could still have been in service. Neither a car diagram nor a ticket class has been identified for this family.[^cars]
 
 ### Bremen and embarkation
+
+*Die Eureka Post* wrote in December 1905 that Gottlieb’s family “took ship at Bremen.”[^family-1905] The place was **Bremerhaven**, the city’s seaport at the mouth of the Weser, where North German Lloyd’s ocean steamers loaded. The *Mosel* [was loading there](../topics/mosel-1872.md#service-and-people-aboard) when the bomb went off in December 1875. The newspaper names the port of departure, as shipping lists do.
 
 A North German Lloyd receipt for Wilhelm Wrampelmeyer in 1872 illustrates a transaction. He paid an agent 20 thalers, paid the remaining 25 in Bremen, received a passage ticket and took the train to Bremerhaven. The ticket office was inland from the seaport. No agent, lodging, baggage allowance or through ticket has been identified for the Isaaks.[^receipt][^april]
 
