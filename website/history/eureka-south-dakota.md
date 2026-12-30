@@ -80,13 +80,15 @@ When the trains stopped running for more than a week in the winter of 1917, Edwa
 
 ## The lake
 
-The lake on the west side of town is artificial.[^artificial-lake] It lies on the old homestead of John Reagan, a merchant and early mayor.[^reagan]
+The lake on the west side of town is artificial.[^artificial-lake] It was formed by damming the overflow of an artesian well.[^lake-dammed] It lies on the old homestead of John Reagan, a merchant and early mayor.[^reagan]
 
 ![Houses, trees and a church steeple along a low shore, reflected in still water](../../research/sources/dakota/img/eureka-1887-1937/p245-eureka-lake.jpg)
 
 *[Eureka from across the lake](/eureka/#1921/photo/lake), between 1914 and 1922. [Eureka 1887–1937](../../research/sources/dakota/eureka-1887-1937.md#the-history-of-eureka-lake-and-park), p. 245.[^lake-view]*
 
-In the early 1910s people went boating and fishing there under the guidance of August Martell. There was a ball park close by, and soft drinks were for sale. Later the town’s sewers emptied into the lake, and a hard winter and low water killed many of the fish. Most of the trees planted along the shore in 1920 and 1921 failed to grow.[^lake]
+In the early 1910s there was already some boating and fishing here under the guidance of August Martell. There was a ball park close by, and soft drinks were for sale. Later the town’s sewers emptied into the lake, and a hard winter and low water killed many of the fish. Most of the trees planted along the shore in 1920 and 1921 failed to grow.[^lake]
+
+The town’s old dug well ran short in dry seasons. In August 1919 the voters chose an artesian well, which flowed without pumping, and by June 1921 it was running from a depth of 2,095 feet. Overflow from the well and the sewers damaged the land nearby. Martell sued, and the city settled by buying all his land for $6,500.[^artesian]
 
 In the summer of 1933 the Civic Club took up the idea of making the lake into a park. The voters approved bonds to move the sewer outlet, and the old dump on its west side was cleared away. With money from the city and the federal Public Works Administration, relief workers built a road around the lake, lined most of the shore with rock and built up an island. By 1937 there were a bridge to the island, a boat dock, a sandy bathing beach and thousands of new trees.[^lake]
 
@@ -135,6 +137,8 @@ The streets have been renamed since. These links open the places in a 3D model o
 [^artificial-lake]: Sanborn map of June 1921, [sheet 1](https://www.loc.gov/resource/g4184em.g082301921/?sp=1), key map, “Artificial Lake.” · [Research notes](../../research/dossiers/places/eureka-south-dakota.md#the-lake)
 [^reagan]: “John E. Reagan,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 107. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#john-e-reagan)
 [^lake-view]: For the brick school, the fire at the water tower and the high school, “History of Eureka Public Schools” and “History of the City of Eureka,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), pp. 24 and 184–186. · Transcriptions: [schools](../../research/sources/dakota/eureka-1887-1937.md#history-of-eureka-public-schools), [city](../../research/sources/dakota/eureka-1887-1937.md#history-of-the-city-of-eureka) · [Research notes](../../research/dossiers/places/eureka-south-dakota.md#the-view-across-the-lake)
+[^lake-dammed]: South Dakota Writers’ Project, [*Homesteaders of McPherson County*](http://files.usgwarchives.net/sd/mcphersn/homestead.txt), “Eureka Lake, formed by damming the overflow of an artesian well.” · [Research notes](../../research/dossiers/places/eureka-south-dakota.md#the-lake)
+[^artesian]: “History of the City of Eureka,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), pp. 25–26, and the notes on water facilities on the Sanborn maps of [December 1913](https://www.loc.gov/resource/g4184em.g082301913/?sp=1) and [June 1921](https://www.loc.gov/resource/g4184em.g082301921/?sp=1). · Transcriptions: [book](../../research/sources/dakota/eureka-1887-1937.md#history-of-the-city-of-eureka), [maps](../../research/sources/dakota/eureka-sanborn-fire-insurance-maps-1893-1921.md)
 [^lake]: “The History of Eureka Lake and Park,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), pp. 245 and 247. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#the-history-of-eureka-lake-and-park)
 [^memoir]: [Autobiography of Gottlieb Isaak](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 1914, translated by Otto Wenzel. · [Archived copy](../../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)
 [^klein]: “Johannes Klein,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 162. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#johannes-klein)
