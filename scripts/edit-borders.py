@@ -114,14 +114,24 @@ def change(data, pieces, edit):
     return covered
 
 
-def holdings(data, pieces):
-    """The area in square kilometers that each unit holds in each year, to compare before and after writing."""
-    held = defaultdict(float)
+def histories(data, pieces):
+    """The land under each history of rulers and provinces. Keyed by their names, as writing renumbers them."""
+    units, territories, groups = [json.dumps(u) for u in data['units']], data['territories'], defaultdict(list)
     for shape, rulers in pieces:
-        for y, (unit, _) in enumerate(rulers):
-            if unit >= 0:
-                held[y, json.dumps(data['units'][unit])] += shape.area / 100
-    return held
+        groups[tuple((units[u] if u >= 0 else None, territories[t] if t >= 0 else None) for u, t in rulers)].append(shape)
+    return {key: shapely.union_all(shapes) for key, shapes in groups.items()}
+
+
+def moved(before, after):
+    """The areas, in square kilometers, whose history of rulers and provinces changed between two sets of histories.
+    Rounding to the grid moves an outline by at most 0.7 units, so anything beyond that went astray."""
+    out = []
+    for key in before.keys() | after.keys():
+        a, b = before.get(key, Polygon()), after.get(key, Polygon())
+        lost = a.symmetric_difference(b).area / 100
+        if lost > 1 + .07 * (a.length + b.length) / 20:
+            out.append(lost)
+    return sorted(out, reverse=True)
 
 
 def write(data, pieces):
@@ -203,14 +213,11 @@ if __name__ == '__main__':
         if not size:
             sys.exit(f'Change {n} covers no land. Nothing was saved.')
         print(f'Change {n}: {size:,.0f} square kilometers')
-    before = holdings(data, pieces)
+    before = histories(data, pieces)
     write(data, pieces)
-    after = holdings(data, read(data))
-    # Rounding moves a border by at most 50 meters. Land that changes hands beyond that went astray
-    lost = sorted((abs(before[k] - after[k]), k) for k in before.keys() | after.keys() if abs(before[k] - after[k]) > max(5, before[k] / 500))
-    if lost:
-        for size, (y, unit) in lost[-5:]:
-            print(f'{FIRST + y}, {unit}: {before[(y, unit)]:,.0f} km² before, {after[(y, unit)]:,.0f} after')
+    if lost := moved(before, histories(data, read(data))):
+        for size in lost[:5]:
+            print(f'{size:,.0f} km² would change hands')
         sys.exit('The new outlines lose land. Nothing was saved.')
     FILE.write_text(json.dumps(data, separators=(',', ':'), ensure_ascii=False) + '\n')
     print(f"{len(data['regions'])} regions, {len(data['arcs'])} arcs. Now run scripts/check.sh and look at the map.")

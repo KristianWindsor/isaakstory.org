@@ -30,7 +30,9 @@ Describe the change in a file and run the script on it. This needs [uv](https://
 uv run scripts/edit-borders.py change.json
 ```
 
-The top of [edit-borders.py](../scripts/edit-borders.py) explains the file and has an example. A change can give one outline as `area`, or several with holes as `areas`. The script edits `map.json` in place, keeps neighboring outlines joined and prints how much land each change covers. It saves nothing if rebuilding the outlines would change any state's land in any year by more than 5 km² or 0.2 percent. It also renumbers the outlines, so the diff is large even for a small change. Commit such an edit on its own and say in the message what moved.
+The top of [edit-borders.py](../scripts/edit-borders.py) explains the file and has an example. A change can give one outline as `area`, or several with holes as `areas`. The script edits `map.json` in place, keeps neighboring outlines joined and prints how much land each change covers. Before saving, it compares the outline of each history of rulers and provinces with the one it had, and saves nothing if land has moved.
+
+[build-borders-since-2000.py](../scripts/build-borders-since-2000.py) builds the changes since 2000 from downloaded data, with the front lines in Ukraine from VIINA. Its top explains how to redo a single year, such as 2026 once VIINA has 31 December. It also renumbers the outlines, so the diff is large even for a small change. Commit such an edit on its own and say in the message what moved.
 
 Add the evidence to the dossier. If the change concerns a town, add the town to the list in [check-borders.php](../scripts/check-borders.php).
 
