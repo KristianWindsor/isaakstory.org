@@ -221,10 +221,16 @@ function shopHalf(t, w, at, up, look, words) {
   const [d0, d1] = span(10.3, 14.5);
   door(m, w, (d0 + d1) / 2, up(1.1), 3.6, 7.4, { trim: dark, color: rgb(0x5a4a3c), double: true, transom: 1.7 });
 
-  // Upper floor: two windows and a door that opens on the porch roof.
+  // Upper floor: two windows and a door that opens on the deck over the porch.
   const hood = (s, half) => { w.block(m, s - half, s + half, up(20), up(20.35), .3, L.paint, dark); w.block(m, s - half - .2, s + half + .2, up(20.35), up(20.65), .55, L.paint, dark); };
   for (const d of [5.05, 19.5]) { sash(m, w, at(d), up(14), 1.9, 6, { trim: dark, bars: 1, glass: 'shade' }); hood(at(d), 1.45); }
-  door(m, w, at(12.5), up(12.6), 2.4, 6.1, { trim: dark, color: shade(dark, 1.2), transom: 1.2 }); hood(at(12.5), 1.85);
+  door(m, w, at(12.5), up(12.15), 2.4, 6.55, { trim: dark, color: shade(dark, 1.2), transom: 1.2 }); hood(at(12.5), 1.85);
+  // Diagonal boards fill the wall between the deck and the window sills, and the doors cut through them.
+  for (const [a, c] of [[0, 11.05], [13.95, 24.2]]) {
+    const [s0, s1] = span(a, c), turn = (s, h) => [(s + h) * .7071, (h - s) * .7071];
+    m.face([w.at(s0, up(12), .06), w.at(s1, up(12), .06), w.at(s1, up(13.75), .06), w.at(s0, up(13.75), .06)], [turn(s0, 12), turn(s1, 12), turn(s1, 13.75), turn(s0, 13.75)], L.clapboard, rgb(0x7f7263));
+    w.block(m, s0, s1, up(13.7), up(13.88), .16, L.paint, dark);
+  }
 
   // Cornice on brackets, with a small pedimented sign over each upper door.
   block(0, wide, 21.8, 22.4, .16, L.paint, dark); block(0, wide, 23.1, 24.1, .1, L.paint, shade(dark, .8));
@@ -238,9 +244,10 @@ function shopHalf(t, w, at, up, look, words) {
   w.block(m, c - .3, c + .3, up(24.9), up(26.6), .46, L.paint, dark);
   for (const s of [p0, p1]) { w.block(m, s - .16, s + .16, up(24.8), up(27.1), .5, L.paint, dark); m.cylinder(...w.plan(s, .2), up(27.1), up(27.7), .17, .05, 6, L.paint, dark); }
 
-  // Porch: a dark band under a sloping roof, on posts with sawn brackets.
-  const out = 5.6, [e0, e1] = [0, w.len], edge = [w.at(e0, up(11.9), out), w.at(e1, up(11.9), out), w.at(e1, up(13.8), .02), w.at(e0, up(13.8), .02)];
-  m.face(edge, [[0, 0], [w.len, 0], [w.len, 5.9], [0, 5.9]], L.tin, shade(dark, 1.7)); m.face(edge.map(([x, y, z]) => [x, y - .12, z]).reverse(), [[0, 5.9], [w.len, 5.9], [w.len, 0], [0, 0]], L.plank, shade(dark, .8), .6);
+  // Porch: a flat deck, level with the upper doors, over a dark band on posts with sawn brackets.
+  const out = 5.6, deck = [w.at(0, up(12), out), w.at(w.len, up(12), out), w.at(w.len, up(12.1), .02), w.at(0, up(12.1), .02)];
+  m.face(deck, [[0, 0], [w.len, 0], [w.len, 5.6], [0, 5.6]], L.plank, [.88, .85, .8]); m.face(deck.map(([x, y, z]) => [x, y - .14, z]).reverse(), [[0, 5.6], [w.len, 5.6], [w.len, 0], [0, 0]], L.plank, shade(dark, .8), .6);
+  for (const end of [0, w.len]) m.beam(w.at(end, up(11.8), 0), w.at(end, up(11.8), out), .16, L.paint, dark, .4);
   w.block(m, 0, w.len, up(11.75), up(12), .3, L.paint, dark, out - .2); w.block(m, 0, w.len, up(10.7), up(11.8), .18, L.paint, shade(dark, .75), out - .2);
   w.block(m, 0, w.len, up(.5), up(1.05), out + .3, L.plank, [.88, .85, .8], 0, { under: true });
   const stops = [0, 9.4, 15.5, 24.2];

@@ -298,7 +298,7 @@ const LOOKS = {
   reformed: { wallColor: rgb(0xe2d5b4), trim: rgb(0x5f4637), casing: rgb(0xece5d3), roofColor: rgb(0x574e46), shingle: rgb(0x71594a), edge: rgb(0x5f4637), soffit: rgb(0x4a3a2f), door: rgb(0x5d4030) },
 };
 // Feet from the highest ground under the walls to the foot of the siding.
-const RISE = { zion: 2.5, catholic: 1.3, congregational: 1.7, baptist: 2.2, reformed: .8 };
+const RISE = { zion: 1.6, catholic: 1.3, congregational: 1.7, baptist: 2.2, reformed: .8 };
 const DRAW = { zion, catholic, congregational, baptist, reformed };
 
 export function church(t, b, rnd, form) {

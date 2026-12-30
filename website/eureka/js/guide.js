@@ -324,7 +324,7 @@ export class Guide {
       if (now && !(measured && cemetery)) d.append(note(measured ? 'On the old maps · ' + place.where : 'Approximate location today · ' + place.today));
     }
     if (b) {
-      d.append(section(measured ? 'Measured from the air' : 'Sanborn map' + (sheet ? ' · Sheet ' + sheet : '')));
+      d.append(section(measured ? 'Measured from the air' : b.added ? 'From a photograph' : 'Sanborn map' + (sheet ? ' · Sheet ' + sheet : '')));
       if (place || b.name || b.address) d.append(p([b.address, (place || b.name) && b.use].filter(Boolean).join(' · ')));
       d.append(plan(b, measured));
       const [old] = b.match_1921 || [];
@@ -369,7 +369,7 @@ export class Guide {
     if (kept?.length) d.append(note('The model takes its ' + (kept.length > 2 ? kept[0] + ', ' + kept[1] : kept[0]) + (kept.length > 1 ? ' and ' + kept.at(-1) : '') + ' from the house of 2026, which may be the same one.'));
     if (b && !measured) d.append(note('Measurements span the main section, including projections. Map numbers were assigned by the surveyor. The outlines alone cannot establish who lived here or when a building went up.'));
     if (measured) this.sourcesFor([...this.records(b || water), ...(place?.sources || [])]);
-    else this.sourcesFor([...(place?.sources || []), ...(jubilee ? ['jubilee'] : []), ...(fromPhoto ? ['photo-notes', ...(look.sources || [])] : []), ...(stands ? ['dossier'] : []), 'maps', 'plats'], sheet);
+    else this.sourcesFor([...(b?.added || []), ...(place?.sources || []), ...(jubilee ? ['jubilee'] : []), ...(fromPhoto ? ['photo-notes', ...(look.sources || [])] : []), ...(stands ? ['dossier'] : []), 'maps', 'plats'], sheet);
     const actions = $('actions');
     actions.hidden = false;
     actions.append(button(this.controls.map ? 'See in 3D' : 'See on map', () => this.map(!this.controls.map)),
@@ -395,7 +395,7 @@ export class Guide {
     articleOn('eureka', 'town').then(article => { if (article) more.append(readingLink(article, true)); });
     this.content.append(p(info.text), more, note(info.people), note(measured
       ? count(survey.buildings.length) + ' buildings and ' + count(survey.trees.length) + ' trees, measured from the air.'
-      : survey.buildings.length + ' building records traced across ' + new Set(survey.sheets.map(s => s.sheet)).size +
+      : survey.buildings.filter(b => !b.added).length + ' building records traced across ' + new Set(survey.sheets.map(s => s.sheet)).size +
         ' sheets. Survey limits and building groupings vary by year.'),
       section('In the reconstruction'), p(info.weather),
       note(measured ? 'The cars, the people and most of the fronts are imagined.' : 'The exact day, weather and activity are imagined.'),
@@ -421,7 +421,7 @@ export class Guide {
       p('Dark labels mark places connected with the Isaaks. Open a place to see the family connection and what stood there in the selected year.'),
       p('The town of 2026 was measured from the air. A federal laser survey of April 2022 gives the outlines, heights and roof shapes of the buildings, the trees and the ground. An aerial photograph taken on July 14, 2025 gives the pavement, its painted lines and most of the colors. Satellite pictures and the city council’s minutes show what changed up to December 2026. Street views and photographs taken in August 2026 show individual shopfronts, houses and landmarks. Business names come from the city’s website and other records.'),
       note('To share a place or building, open its panel and copy the address from your browser. The link includes the survey year.'),
-      p('The older years use modern, smoothed terrain from USGS elevation data via Terrain Tiles. Their crop patterns, trees, weather, people and traffic are imagined. Most of their paint, windows and roof shapes are estimates. In 2026 the people, the cars and most walls, paint, doors, windows and signs are imagined.'));
+      p('The older years use modern, smoothed USGS elevation data, with later earthworks filled in and a few places fitted to the photographs. Their crop patterns, trees, weather, people and traffic are imagined. Most of their paint, windows and roof shapes are estimates. In 2026 the people, the cars and most walls, paint, doors, windows and signs are imagined.'));
     this.sourcesFor(['maps', 'plats', 'deeds', 'dossier']);
   }
 }
