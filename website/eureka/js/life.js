@@ -62,8 +62,14 @@ export class Life extends THREE.Group {
     this.placed.push({ x: cx, z: cz, dx, dz, long: r.long + 2, wide, r: r.long / 2 + 1 }); if (!this.lists.has(name)) this.lists.set(name, []);
     const pick = (l) => l[Math.floor(this.rnd() * l.length)], own = color ?? pick(name === 'woman' ? DRESS : /man|farmer|child/.test(name) ? COATS : name === 'boxcar' ? CARS : HORSES); this.lists.get(name).push({ x, z, dx, dz, own, lift, photo, along }); return true;
   }
-  /** Do the wagons and autos that never stop come by here? */
-  inTraffic(x, z) { return this.movers.some((q) => q.path.some(([a, b]) => Math.abs(a - x) < 6.5 && Math.abs(b - z) < 6.5)); }
+  /** Do the wagons and autos that never stop come by here? Finding places for people asks this tens of thousands of times,
+   *  and their paths have thousands of points, so keep the points by the square that they lie in and look only at those nearby. */
+  inTraffic(x, z) {
+    const near = 6.5, square = (a, b) => Math.floor(a / near) * 10000 + Math.floor(b / near), here = square(x, z);
+    if (!this.lanes) { this.lanes = new Map(); for (const q of this.movers) for (const p of q.path) { const key = square(...p); if (!this.lanes.has(key)) this.lanes.set(key, []); this.lanes.get(key).push(p); } }
+    for (const east of [-10000, 0, 10000]) for (const south of [-1, 0, 1]) if (this.lanes.get(here + east + south)?.some(([a, b]) => Math.abs(a - x) < near && Math.abs(b - z) < near)) return true;
+    return false;
+  }
   /** More wagons waiting to sell wheat, beyond the ones that scenes.json places from the photograph. */
   market(day) {
     const a = [360, -225], b = [168, -910], l = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / l, uz = (b[1] - a[1]) / l, rows = [-11, 0.5, 12]; let left = Math.round(day.grain * 0.72 * this.density);

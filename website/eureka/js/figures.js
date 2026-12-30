@@ -37,7 +37,6 @@ export class Figure extends Mesher {
   }
   /** Note where a horse or a person begins, if anyone wants to know. A crash parts them from their wagon there. */
   begin(what, u, v) { if (this.pieces) { this.fill(); this.pieces.push({ what, u, v, start: this.n, firstIndex: this.m }); } }
-  v(...a) { const n = super.v(...a); return n; }
   fill() { while (this.gait.length < this.n * 3) this.gait.push(0, 0, 0); }
 }
 const box = (m, x0, x1, y0, y1, z0, z1, layer, c, ao = KEEP, o = {}) => { m.prism([[x0, z0], [x1, z0], [x1, z1], [x0, z1]], y0, y1, layer, c, { bottom: true, ao0: ao, ao1: ao, ...o }); m.fill(); };
