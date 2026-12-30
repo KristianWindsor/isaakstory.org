@@ -13,12 +13,12 @@
 //   order STOPS          Put the stops in this order: stop IDs, or present numbers such as 3 or
 //                        8-20, separated by commas or spaces. Then choose the years and crossings,
 //                        as below, and report. Every stop must be named, unless --drop is given.
-//   years                Choose each stop's year among its photograph's years: never going back in
-//                        time, and with the fewest visible changes on leaving a stop.
+//   years                Choose years with the fewest visible changes on leaving a stop.
+//                        Only a named lookBackFrom transition goes back in time.
 //   crossings            Add a crossing to each move without one that shows no town for long, if
 //                        one helps without panning or spinning more, and drop crossings between
 //                        stops that are no longer neighbors.
-//   check                Fail if a stop, year or crossing is invalid, the tour goes back in time,
+//   check                Fail if a stop, year, look back or crossing is invalid,
 //                        or a flight would fail scripts/check-crashes.mjs.
 //
 //   --write              Save tour.json, if it passes the check. Without it nothing is changed.
@@ -258,19 +258,37 @@ await withScripts(async (load) => {
   }
   const both = (a, b, crossings, samples) => ({ go: fly(a, b, crossings, samples), back: fly(b, a, crossings, samples) });
 
-  /** The cheapest years along the route, never going back in time: few visible changes and few year changes. The town opens in the first stop's year. */
+  // A look back belongs to one pair of neighboring stops. Moving either
+  // one must not give another pair permission to run backward.
+  function yearError(previous, stop, from = previous?.year, to = stop.year) {
+    if (stop.lookBackFrom != null) {
+      if (stop.lookBackFrom !== previous?.id) return `${stop.id} must follow ${stop.lookBackFrom}. Check its lookBackFrom field.`;
+      if (to >= from) return `${stop.id} must return to an earlier year than ${previous.id}. Check its lookBackFrom field.`;
+    } else if (to < from) {
+      return `The tour goes back in time at ${stop.id}, from ${from} to ${to}.`;
+    }
+  }
+
+  /** Keep the direction of each move and minimize visible changes and year changes. */
   function bestYears(stops) {
     const options = stops.map((s, i) => !i && view(s).years.includes(start) ? [start] : view(s).years);
     const step = (i, y, z) => y === z ? 0 : change(view(stops[i]), y, z).share + .5 * change(view(stops[i + 1]), z, y).share + .01;
     let costs = options[0].map((y) => ({ cost: 0, path: [y] }));
+    let low = Math.min(...options[0]), cause = stops[0];
     for (let i = 1; i < stops.length; i++) {
-      costs = options[i].map((z) => costs.filter(({ path }) => path.at(-1) <= z).map(({ cost, path }) => ({ cost: cost + step(i - 1, path.at(-1), z), path: [...path, z] })).sort((p, q) => p.cost - q.cost)[0]).filter(Boolean);
-      if (!costs.length) {
-        // Name the stop before it that can't be any earlier, as the one to move.
-        let low = -Infinity, cause = stops[0];
-        for (let k = 0; k < i; k++) { const y = Math.min(...options[k].filter((x) => x >= low)); if (y > low) { low = y; cause = stops[k]; } }
-        throw new Error(`The tour would go back in time: ${stops[i].id} shows only ${view(stops[i]).years.join(', ')}, but comes after ${cause.id}, which can't be earlier than ${low}. Move one of them.`);
+      const stop = stops[i], previous = stops[i - 1];
+      const next = options[i].map((z) => costs
+        .filter(({ path }) => !yearError(previous, stop, path.at(-1), z))
+        .map(({ cost, path }) => ({ cost: cost + step(i - 1, path.at(-1), z), path: [...path, z] }))
+        .sort((p, q) => p.cost - q.cost)[0]).filter(Boolean);
+      if (!next.length) {
+        if (stop.lookBackFrom != null) throw new Error(yearError(previous, stop, costs[0].path.at(-1), options[i][0]));
+        throw new Error(`The tour would go back in time: ${stop.id} shows only ${options[i].join(', ')}, but comes after ${cause.id}, which can't be earlier than ${low}. Move one of them.`);
       }
+      costs = next;
+      // After a look back, the earlier year is the new lower bound.
+      const earliest = Math.min(...costs.map(({ path }) => path.at(-1)));
+      if (earliest !== low) { low = earliest; cause = stop; }
     }
     return costs.sort((p, q) => p.cost - q.cost)[0].path;
   }
@@ -299,7 +317,8 @@ await withScripts(async (load) => {
     const list = [], neighbor = (c) => stops.some((s, i) => i && [s.photo, stops[i - 1].photo].every((id) => c.between.includes(id)));
     stops.forEach((s, i) => {
       if (!view(s).years.includes(s.year)) list.push(`Stop ${s.id} is in ${s.year}, which its photograph doesn't show.`);
-      if (i && s.year < stops[i - 1].year) list.push(`The tour goes back in time at ${s.id}, from ${stops[i - 1].year} to ${s.year}.`);
+      const error = yearError(stops[i - 1], s);
+      if (error) list.push(error);
     });
     if (stops[0].year !== start) list.push(`The town opens in ${start}, but the first stop is in ${stops[0].year}. Change start in surveys.json.`);
     for (const c of crossings) if (!neighbor(c)) list.push(`The crossing between ${c.between.join(' and ')} joins stops that aren't neighbors.`);
@@ -351,7 +370,7 @@ await withScripts(async (load) => {
   const file = readTour(), { tour } = file, notes = [], since = option('--since', 'origin/main');
   let stops = tour.stops.map((s) => ({ ...s })), crossings = tour.crossings.map((c) => ({ ...c }));
   if (command === 'order') {
-    if (words.length < 2) { console.error('Name the stops in their new order, such as: order 1,2,5,3,4,6-21'); process.exitCode = 2; return; }
+    if (words.length < 2) { console.error('Name the stops in their new order, such as: order 1-4,6-7,5,8-26'); process.exitCode = 2; return; }
     try { stops = chosen(stops, words.slice(1)); }
     catch (error) { console.error(error.message); process.exitCode = 2; return; }
     for (const s of tour.stops.filter((s) => !stops.some((q) => q.id === s.id))) notes.push(`Dropped ${s.id}. Take its photograph ${s.photo} out of views.json too, or the check fails.`);

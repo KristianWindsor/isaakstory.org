@@ -243,13 +243,53 @@ function senior(h) {
 /** Orange brick over a white shopfront with round-headed openings. */
 function copper(h) {
   const w = h.side('s', -51, 61.4, 84.5), C = rgb(0xcf8a66), L = rgb(0xdc9f7c); w.block(61.4, 84.5, 11.6, 21.8, .15, C, { layer: S.brick }); w.block(61.3, 84.6, 21.2, 21.9, .55, L, { layer: S.brick }); w.block(61.4, 84.5, 20.4, 20.8, .35, L, { layer: S.brick }); for (let x = 62.4; x < 84; x += 1.5) w.block(x - .35, x + .35, 20.8, 21.2, .4, L, { layer: S.brick }); w.block(61.4, 84.5, 13.4, 13.8, .3, L, { layer: S.brick });
-  for (const x of [66, 73, 80]) { w.plate([[x - 1.3, 17.2], [x, 15.9], [x + 1.3, 17.2], [x, 18.5]], S.brick, shade(L, 1.05), .22); w.plate([[x - .5, 17.2], [x, 16.7], [x + .5, 17.2], [x, 17.7]], S.brick, C, .24); }
+  // Five small brick crosses, three above the inset panel and two inside it.
+  for (const [x, y] of [[67, 19], [73, 19], [79, 19], [67, 16], [79, 16]]) {
+    const accent = shade(C, .56);
+    w.block(x - .22, x + .22, y - .56, y + .56, .22, accent);
+    w.block(x - .56, x + .56, y - .17, y + .17, .23, accent);
+  }
   w.skin(61.4, 84.5, -.6, 11.6, S.block, [1, 1, .97], { off: .1 }); for (const x of [65.4, 80.4]) { w.arch(x, 2.2, 4, 7.6, { frame: VINYL, trim: rgb(0x9a5a42), sunk: .14 }); } w.skin(69.6, 76.4, 0, 9.6, S.paint, rgb(0x6d5b4e), { off: .13 }); h.side('s', -50.8, 61.4, 84.5).door(73, .9, { color: rgb(0x6b4a3a), glass: 'full', high: 7 }); w.steps(73, 1, { wide: 5, deep: 2, rail: true }); w.sign(73, 10, 9, 1.3, 'THE COPPER PENNY', { ink: '#8a4a22', off: .14 });
 }
-function lowBrick(h) { const w = h.wall('s', 1), C = rgb(0xb9705c); w.block(84.5, 108.6, 15.6, 16.1, .3, shade(C, 1.1), { layer: S.brick }); w.glaze(91.4, 2.6, 7.6, 6.6, { frame: SILVER, cols: 2, glass: 'blinds' }); w.door(100, .4, { color: VINYL, glass: 'full', high: 7 }); w.glaze(104.6, 3, 2.6, 5.4, { glass: 'blinds' }); }
-function whiteShop(h) {
-  const w = h.wall('s'); for (const x of [113.4, 117.4, 125.4, 129]) w.sash(x, 13.4, 2.6, 4.6, { glass: 'dark' }); w.skin(109, 133, -.5, 1.9, S.brick, rgb(0xd0463c), { off: .06 }); w.glaze(115.2, 2, 9.4, 6.8, { cols: 2, frame: VINYL, glass: 'goods' }); w.door(123, .4, { color: VINYL, glass: 'full', high: 7 }); w.glaze(128.6, 2, 5.6, 6.8, { frame: VINYL, glass: 'goods' }); w.block(109, 133, 10, 10.6, .4, VINYL); h.wall('w').sash(-74, 13.4, 2.6, 4.4, { glass: 'dark' });
+/** 716 G Avenue. The air conditioner sits in the transom above a solid door. */
+function lowBrick(h) {
+  const w = h.wall('s', 1), C = rgb(0xb9705c);
+  w.block(84.5, 108.6, 15.6, 16.1, .3, shade(C, 1.1), { layer: S.brick });
+  w.block(84.5, 108.6, 9.45, 10.05, .08, shade(C, 1.18), { layer: S.brick });
+  w.glaze(94, 2.6, 9.6, 6.6, { frame: SILVER, cols: 2, glass: 'blinds' });
+  w.door(104.6, .25, { color: VINYL, glass: 'none' });
+  w.glaze(104.6, 7.45, 3.2, 1.65, { cols: 2 });
+  w.block(103, 104.7, 7.5, 9, 1.45, VINYL);
+  for (let i = 0; i < 9; i++) w.block(103.1, 104.6, 7.6 + .15 * i, 7.7 + .15 * i, 1.49, IRON);
 }
+
+/** Barber pole and dish on the ribbed white front next door. */
+function whiteShop(h) {
+  const w = h.wall('s');
+  for (const x of [114.5, 117.6, 126, 129.1]) w.sash(x, 13.4, 2.6, 4.1, { glass: 'dark' });
+  w.skin(109, 133, -.5, 1.9, S.ribbed, rgb(0xd0463c), { off: .09 });
+  w.glaze(113, 2, 6.2, 6.8, { cols: 2, frame: VINYL, glass: 'blinds' });
+  w.door(118.3, .4, { color: VINYL, glass: 'half' });
+  w.glaze(124.6, 2, 7, 6.8, { cols: 2, frame: VINYL, glass: 'blinds' });
+  w.door(130.6, .4, { color: VINYL, glass: 'full' });
+  w.block(109, 133, 9, 9.25, .32, VINYL);
+  h.wall('w').sash(-74, 13.4, 2.6, 4.4, { glass: 'dark' });
+  const x = 120.4, z = -49.8;
+  for (const y of [5.4, 7.9]) h.bar([x, y, -51], [x, y, z], .15, IRON);
+  h.m.cylinder(x, z, h.g + 5.3, h.g + 8, .34, .34, 12, S.paint, VINYL);
+  for (let k = 0; k < 60; k++) {
+    const at = i => [x + .35 * Math.cos(i * .42), 5.5 + .038 * i, z + .35 * Math.sin(i * .42)];
+    h.bar(at(k), at(k + 1), .15, k % 30 < 15 ? rgb(0x31516a) : RED);
+  }
+  h.bar([118, 14, -51], [119.4, 16.7, -48.5], .16, IRON);
+  for (let i = 0; i < 18; i++) {
+    const rim = a => [119.4 + 1.2 * Math.cos(a), h.g + 16.8 + Math.sin(a), -48.2 - .4 * Math.sin(a)];
+    const points = [[119.4, h.g + 16.8, -48.6], rim(i * Math.PI / 9), rim((i + 1) * Math.PI / 9)];
+    h.m.face(points, [[0, 0], [1, 0], [0, 1]], S.paint, SILVER);
+    h.m.face(points.reverse(), [[0, 0], [1, 0], [0, 1]], S.paint, SILVER);
+  }
+}
+
 /** A plain white front with the name standing on its canopy. */
 function straub(h) {
   const w = h.side('s', -50.9, 133.3, 170.6); w.skin(133.3, 170.6, -.6, 10.6, S.stucco, rgb(0xd8d2c2), { off: .03 }); for (const [a, b] of [[135, 149], [157, 169.6]]) { w.block(a, b, 0, 2, .2, rgb(0xcfc7b4), { layer: S.concrete }); w.glaze((a + b) / 2, 2.1, b - a - .4, 7.2, { frame: SILVER, cols: 3, glass: 'goods' }); } w.skin(149.6, 156.4, .1, 9.6, S.paint, rgb(0x57534d), { off: .05 }); w.door(153, .3, { color: SILVER, trim: SILVER, glass: 'full', high: 7.4, twin: true });
@@ -576,7 +616,7 @@ export const SEEN = {
   'g-804': { hand: { wall: 'stucco', color: rgb(0xefece3), face: 'brick', faceColor: rgb(0x795348) }, draw: clinic },
   'g-808': { hand: { wall: 'lap', color: WHITE, over: .22, skip: [1] }, draw: falseFront, view: { x: -127, z: -52, dist: 76, pitch: .16, yaw: -.23 } }, 'main-306': { hand: { wall: 'lap', color: WHITE, skip: [3] }, draw: cottage }, 'house-214w-94n': { hand: { wall: 'stucco', color: WHITE, trim: VINYL, skip: [3] }, draw: hipped },
   'g-720': { hand: { wall: 'ribbed', color: rgb(0xcdbf9d), trim: rgb(0x6d463f), parapet: false, over: 0, roofs: ['membrane', [.62, .62, .6]], dress: { 1: ['ribbed', rgb(0xbcb29b)] } }, draw: senior },
-  'g-718': { hand: brick(rgb(0xcf8a66)), draw: copper }, 'main-313': { hand: brick(rgb(0xb9705c)), draw: lowBrick }, 'main-314-315': { hand: { wall: 'block', color: WHITE }, draw: whiteShop }, 'main-316': { hand: { wall: 'wide', color: WHITE }, draw: straub },
+  'g-718': { hand: brick(rgb(0xcf8a66)), draw: copper }, 'main-313': { hand: brick(rgb(0xb9705c)), draw: lowBrick }, 'main-314-315': { hand: { wall: 'block', color: WHITE, dress: { s0: ['ribbed', WHITE] } }, draw: whiteShop }, 'main-316': { hand: { wall: 'wide', color: WHITE }, draw: straub },
   'second-302-304': { hand: { wall: 'stucco', color: YELLOW, parapet: false, roofs: ['seam', [.70, .75, .77]] }, draw: obenauer }, 'g-709': { hand: { wall: 'ribbed', color: rgb(0xb9bbb3), parapet: false, over: 0 }, draw: postOffice },
   '8th-702': { hand: { wall: 'lap', color: rgb(0xd2c7b6), trim: rgb(0x55735c), roof: 'asphalt', over: 1.5 }, draw: chapel }, 'g-805': { hand: brick(rgb(0xb98a72), { skip: [2] }), draw: theater }, 'g-807': { hand: brick(rgb(0xdcc595), { dress: { 1: ['block', WHITE], 2: ['wide', WHITE] } }), draw: lanes },
   'garage-95w-241n': { hand: { wall: 'block', color: WHITE }, draw: blockGarage }, 'f-801': { hand: { wall: 'ribbed', color: rgb(0xb4cbe0), trim: VINYL }, draw: blueShop },

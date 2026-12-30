@@ -46,6 +46,22 @@
       "elevated": true, "stand": 13.03, "overlook": { "from": [-42, 22, 16], "toward": [28, 0], "narrow": { "from": [-62, 18, 22], "toward": [26, 0] } }
     },
     {
+      "id": "siberian", "building": "market-110", "years": [1904, 1898],
+      "title": "Parkhurst’s restaurant", "date": "Undated photograph", "match": "West side of Market",
+      "src": "/img/photos/eureka-siberian-restaurant.jpg", "size": [1536, 1056], "credit": "Siberian Restaurant · print donated by Ted Straub", "source": "market-photos",
+      "alt": "A man in a dark vest and a man in white stand in the doorway beneath two RESTAURANT signs. An awning shades the jeweler’s shop on the right.",
+      "text": "The mount identifies Clarence Parkhurst in the dark vest and Ole Thorsrud’s jewelry shop on the right. Both maps show the restaurant. In 1898 the shop next door was a vacant saloon. On the [1904 plan](/history/siberian-restaurant#meals-and-rooms) it’s a jeweler’s. The photograph itself is undated.",
+      "position": [386.2, -285, 5.8], "bearing": 269.87, "pitch": 1.47, "roll": -0.23, "fov": 33.63, "center": 0.453, "shift": 0.753
+    },
+    {
+      "id": "grain-house", "place": "elevator", "building": "f4-elevator-1", "years": [1913],
+      "title": "Solomon’s elevator", "date": "Published August 2, 1937", "match": "Elevator and depot identified",
+      "src": "/img/photos/1937-isaak-grain-company.jpg", "size": [1356, 1566], "credit": "William Vandivert · Life, August 2, 1937, p. 21", "source": "life-1937",
+      "alt": "ISAAK GRAIN CO. is painted on the tall elevator above freight cars at left. A locomotive faces the camera to the right of the depot.",
+      "text": "Compare the high window and roof of [Solomon’s elevator](/history/isaak-grain-company#solomons-elevator) with the 1913 town. The train and boxcars illustrate the later view. There’s no sign in the model because we don’t know when the name went up. The brick creamery beside the depot came in 1933.",
+      "position": [652.2, -18.9, 5.4], "bearing": 339.01, "pitch": 4.32, "roll": -2.02, "fov": 28.11, "center": 0.514, "shift": 0.492
+    },
+    {
       "id": "hotel", "place": "hotel", "building": "main-320-321", "years": [1893, 1898],
       "title": "At the Knickerbocker Hotel", "date": "Between 1893 and 1898", "match": "Camera matched to the map",
       "src": "/eureka/archive/p071-knickerbocker-hotel.jpg", "size": [837, 624], "credit": "Eureka 1887–1937 · p. 71", "source": "jubilee-book",
@@ -102,6 +118,30 @@
       "alt": "A crowd stands outside Zion Lutheran Church. One person is up in the open belfry.",
       "text": "Zion’s side wings haven’t been built yet. Follow the roof back from the steeple to the chimney. The people in front follow the photograph, and those behind them are approximate.",
       "position": [-580.4, -26.1, 4.1], "bearing": 227.77, "pitch": 8.22, "roll": -0.43, "fov": 27.74, "center": 0.5, "shift": 0.6
+    },
+    {
+      "id": "firemen", "place": "water", "years": [1898],
+      "title": "The fire department", "date": "1896", "match": "Tank and windmill identified",
+      "src": "/eureka/archive/p033-pioneer-fire-department.jpg", "size": [845, 606], "credit": "Eureka 1887–1937 · p. 33", "source": "jubilee-book",
+      "alt": "Firemen stand beside wheeled hose reels and a horse team below a wooden water tower and a windmill.",
+      "text": "Look between the men and the horses for the windmill that filled the tank. The closer print of this scene shows a ladder beside the white strip on the tank. The survey places the tank on Main Street. We’ve estimated how far back the photographer stood and shown part of the crew.",
+      "position": [-412.2, -79.5, 4.8], "bearing": 275.39, "pitch": 8.64, "roll": 0.86, "fov": 39.99, "shift": 0.5
+    },
+    {
+      "id": "schoolhouse", "place": "school", "building": "pfeffer-403-c", "years": [1898, 1904],
+      "title": "The wooden school at Third and Pfeffer", "date": "Labeled 1894", "match": "School grounds identified",
+      "src": "/eureka/archive/p182-pioneer-school.jpg", "size": [898, 566], "credit": "Eureka 1887–1937 · p. 182", "source": "jubilee-book",
+      "alt": "A two-story school with a bell above the corner stands beside a smaller school with its own belfry.",
+      "text": "Look for two narrow windows together above the entrance on Third Street. Henry Straub helped build this school. After the school board sold it in 1909, the building found another use as a [creamery](/history/eureka-creamery).",
+      "position": [-359.9, 384.4, 5.46], "bearing": 320.73, "pitch": 7.8, "roll": 1.71, "fov": 26.3, "shift": 0.5
+    },
+    {
+      "id": "creamery", "building": "market-242-b", "years": [1921],
+      "title": "The Eureka Creamery", "date": "Published July 11, 1920", "match": "Corner identified",
+      "src": "/img/photos/1920-eureka-creamery.jpg", "size": [1488, 1032], "credit": "The Aberdeen Sunday American · July 11, 1920", "source": "market-photos",
+      "alt": "Teams stand outside a clapboard building with two gables and a long Eureka Creamery Co. Inc. sign below three windows.",
+      "text": "The old school stood at Market and Pfeffer by the time this picture appeared. The pair of windows above the door at left suggests we’re looking southwest, with the sign facing Pfeffer. The print has a glare on the left gable. The roof fittings and the teams are approximate.",
+      "position": [373, 363, 6], "bearing": 223.48, "pitch": 8.12, "roll": -1.14, "fov": 26.43, "center": 0.514, "shift": 0.505
     },
     {
       "id": "reformed", "building": "pfeffer-400", "years": [1898],

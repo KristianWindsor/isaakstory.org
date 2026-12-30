@@ -48,8 +48,18 @@
       }
     },
     "market-242-b": {
-      "marketFront": { "1913": "creamery", "1921": "creamery" },
-      "why": "The Eureka Creamery Co. picture in the July 1920 Aberdeen feature fits the two-storey creamery on this corner. The cross gables, sign and upper windows follow the picture. The 1913 plan labels a dance hall here with the same outline, so the model gives it the same building without the sign."
+      "sources": ["market-photos"],
+      "jubilee": {
+        "form": "frameSchool", "viewFrom": 44, "years": [1913, 1921],
+        "why": "The school board sold the two-story school in 1909. Henry Straub’s biography on p. 149 says the school became a creamery. The stepped plans and the pair of windows over the entrance match. We use the school shell here without the bell. The sign on the north gable follows the July 1920 photograph and is absent in 1913 when this was a dance hall."
+      }
+    },
+    "market-110": {
+      "paint": "#e1d9c9", "trim": "#705243", "siding": "clapboard", "until": 1913,
+      "restaurant": [1898, 1904],
+      "awning": { "years": [1898], "top": 11.3, "edge": 9.7, "out": 6 },
+      "sources": ["market-photos", "market-plan", "parkhurst-ad"],
+      "why": "The undated Siberian Restaurant print shows two pairs of upper windows, a recessed entrance, an awning and a second sign at right angles to the wall. The neighboring jeweler matches February 1904. The October 1898 restaurant has the same plan. Paint and the date of the lettering are estimates."
     },
     "market-201": {
       "walk": {
@@ -145,9 +155,9 @@
       "why": "The eaves, roof and cupola are measured from the photograph of the elevator row published in February 1900 (miller-1900, p. 425), where the walls are light. The maps print 40 and 56 feet, which would stand well above the roofs in the picture. The narrow strip to its left is Vorlander’s elevator, which stands behind it. The 1904 map draws the body and its shed as one square, and the ridge keeps its direction."
     },
     "f4-elevator-1": {
-      "ridgeWithCupola": [1913, 1921],
+      "ridgeWithCupola": [1913, 1921], "singleSouthWindow": true,
       "viewFrom": 116,
-      "why": "The fire maps show the cupola’s narrow end facing the railway. The model puts the main ridge parallel to the cupola’s, as in the August 2026 photographs. The earlier roof could have differed."
+      "why": "The fire maps show the cupola’s narrow end facing the railway. The model puts the main ridge parallel to the cupola’s, as in the August 2026 photographs. The 1937 Life photograph and the surviving elevator both show one high window on the south side of the cupola. Its use in 1913 and 1921 is an estimate."
     },
     "main-310": {
       "inscription": "1892",

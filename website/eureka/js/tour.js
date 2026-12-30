@@ -151,7 +151,7 @@ export class Tour {
   invite() {
     const begun = this.index >= 0;
     $('tour-start').querySelector('strong').textContent = begun ? 'Resume the tour' : 'Take a guided tour';
-    $('tour-start').querySelector('small').textContent = begun ? 'Photo ' + this.count : this.stops.length + ' photos · about ' + this.minutes + ' minutes';
+    $('tour-start').querySelector('small').textContent = begun ? 'Stop ' + this.count : this.stops.length + ' stops · about ' + this.minutes + ' minutes';
     $('tour-restart').hidden = !begun;
     $('tour-invite').hidden = this.open;
   }

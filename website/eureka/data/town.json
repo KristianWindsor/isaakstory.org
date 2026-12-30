@@ -106,7 +106,7 @@
    {"name": "End of the line", "end": true, "since": 1887, "until": 1902, "line": [[374.3, -1030.3], [276.7, -1385.0]]}
   ], "wires": [
    {"what": "Western Union telegraph", "since": 1887, "until": 1984, "why": "Completed to Eureka on 25 August 1887, a month after the first train (jubilee book, p. 257). The 1888 Polk directory lists the station's railroad, express and telegraph agent. One wire is all a source shows; there may have been more."},
-   {"what": "Telephone line from Roscoe", "since": 1889, "until": 1900, "why": "Dakota Central's grounded line, a single wire along the right of way from Roscoe, used until a line from Bowdle replaced it in 1900 (jubilee book, p. 272)."}
+   {"what": "Telephone line from Roscoe", "since": 1898, "until": 1900, "why": "Robinson’s 1904 state history, vol. 1, p. 482, places the line to Eureka in 1898. The jubilee book, p. 272, gives the route along the railroad from Roscoe, the single grounded wire and its replacement by the line from Bowdle in 1900."}
   ]}
 }
 
