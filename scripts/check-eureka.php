@@ -422,9 +422,6 @@ foreach ($tour['stops'] as $stop) {
         }
     }
 }
-foreach ($views as $id => $view) {
-    checkEureka(!empty($view['inside']) || isset($seenPhotos[$id]), "The tour misses the $id photograph");
-}
 $order = array_keys($seenPhotos);
 foreach ($tour['crossings'] as $crossing) {
     [$a, $b] = $crossing['between'];

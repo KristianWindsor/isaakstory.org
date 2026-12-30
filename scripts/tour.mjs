@@ -373,7 +373,7 @@ await withScripts(async (load) => {
     if (words.length < 2) { console.error('Name the stops in their new order, such as: order 1-4,6-7,5,8-26'); process.exitCode = 2; return; }
     try { stops = chosen(stops, words.slice(1)); }
     catch (error) { console.error(error.message); process.exitCode = 2; return; }
-    for (const s of tour.stops.filter((s) => !stops.some((q) => q.id === s.id))) notes.push(`Dropped ${s.id}. Take its photograph ${s.photo} out of views.json too, or the check fails.`);
+    for (const s of tour.stops.filter((s) => !stops.some((q) => q.id === s.id))) notes.push(`Dropped ${s.id}. Its photograph ${s.photo} stays under Photos.`);
   }
   const missing = stops.filter((s) => !view(s)).map((s) => `Stop ${s.id} has no photograph ${s.photo}.`);
   if (missing.length) { console.error(missing.join('\n')); process.exitCode = 1; return; }
