@@ -1,9 +1,33 @@
-// What scripts/tour.mjs and scripts/record-tour.mjs share: another version of the tour and its
-// photographs, and which moves of the tour are the same as in it.
+// What scripts/tour.mjs and scripts/record-tour.mjs share: their command line, another version of the
+// tour and its photographs, and which moves of the tour are the same as in it.
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 export const REPO = fileURLToPath(new URL('..', import.meta.url));
+
+/**
+ * The command line: plain words, and only the options named, a value after a space or an =. An unknown
+ * option, one without its value or a value given twice is an error, so that a typo never falls back to
+ * the real tour.json or another default.
+ */
+export function readArgs(argv, { flags = [], valued = [] }) {
+  const words = [], given = new Map();
+  for (let i = 0; i < argv.length; i++) {
+    const word = argv[i];
+    if (!word.startsWith('-')) { words.push(word); continue; }
+    const at = word.indexOf('='), name = at < 0 ? word : word.slice(0, at);
+    if (flags.includes(name)) {
+      if (at >= 0) throw new Error(`${name} takes no value.`);
+      given.set(name, true);
+    } else if (valued.includes(name)) {
+      const value = at >= 0 ? word.slice(at + 1) : argv[++i];
+      if (!value || value.startsWith('-')) throw new Error(`${name} needs a value after it.`);
+      if (given.has(name)) throw new Error(`${name} is given twice.`);
+      given.set(name, value);
+    } else throw new Error(`Unknown option ${word}. The options are ${[...flags, ...valued].join(', ')}.`);
+  }
+  return { words, flag: (name) => given.has(name), option: (name, fallback) => given.get(name) ?? fallback };
+}
 
 /** A data file of the town as it was at a git version, or null if git can't show it. */
 function dataAt(ref, name) {

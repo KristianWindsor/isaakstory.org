@@ -8,7 +8,8 @@
 // origin/main), and all the whole tour. URL is a running copy of the site, by default
 // http://localhost:8000/eureka/ (see AGENTS.md). It must serve this worktree's data and scripts. Each move
 // becomes a strip of frames, out/sheet.jpg if ImageMagick is installed, and out/index.html in any case.
-// The out folder must be new or empty: by default a new one in the temporary folder.
+// The out folder must be new or empty: by default a new one in the temporary folder. An option's value
+// may follow it after a space or an =. Any other option is refused.
 // Chrome draws with the graphics card, which it needs for smooth frames. CHROME names another browser.
 import { Buffer } from 'node:buffer';
 import { spawn, spawnSync } from 'node:child_process';
@@ -16,11 +17,12 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, 
 import { tmpdir } from 'node:os';
 import { join, relative, resolve } from 'node:path';
 import process from 'node:process';
-import { tourAt, untouched, viewsAt } from './tour-moves.mjs';
+import { readArgs, tourAt, untouched, viewsAt } from './tour-moves.mjs';
 
-const args = process.argv.slice(2), option = (name, fallback) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : fallback; };
-const url = option('--url', 'http://localhost:8000/eureka/');
-const asked = args.filter((a, i) => !a.startsWith('--') && !['--url', '--out', '--since'].includes(args[i - 1]));
+let cli;
+try { cli = readArgs(process.argv.slice(2), { valued: ['--url', '--out', '--since'] }); }
+catch (error) { console.error(error.message); process.exit(2); }
+const { words: asked, option } = cli, url = option('--url', 'http://localhost:8000/eureka/');
 const chrome = process.env.CHROME || { darwin: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', win32: 'C:/Program Files/Google/Chrome/Application/chrome.exe' }[process.platform] || 'google-chrome';
 const data = (name) => JSON.parse(readFileSync(new URL(`../website/eureka/data/${name}.json`, import.meta.url), 'utf8'));
 const tour = data('tour'), local = tour.stops.map((s) => s.id);

@@ -29,10 +29,14 @@
 //   --since REF          The approved version to compare with (default origin/main).
 //   --all                List the notes on approved moves too.
 //   --tour FILE          Read and write another copy of tour.json.
+//
+// An option's value may follow it after a space or an =. Any other option is refused.
 import { readFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import process from 'node:process';
+import { pathToFileURL } from 'node:url';
 import { data, withScripts } from './town-scripts.mjs';
-import { canonical, tourAt, untouched, viewsAt } from './tour-moves.mjs';
+import { canonical, readArgs, tourAt, untouched, viewsAt } from './tour-moves.mjs';
 
 const SCREEN = { width: 1200, height: 800 };                  // a desktop window
 const ROOM = { left: 400, top: 50, width: 750, height: 550 }; // where the print goes in it
@@ -47,11 +51,11 @@ const SPIN = 60;      // degrees a second: turning faster than this looks like a
 const DETOUR = 90;    // degrees of panning beyond the turn from one lens to the next
 const radians = Math.PI / 180;
 
-const args = process.argv.slice(2), flag = (name) => args.includes(name);
-const valued = ['--since', '--tour'], option = (name, fallback) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : fallback; };
-const words = args.filter((a, i) => !a.startsWith('--') && !(i && valued.includes(args[i - 1])));
-const command = words[0] || 'report';
-const FILE = option('--tour') ? new URL(option('--tour'), `file://${process.cwd()}/`) : new URL('../website/eureka/data/tour.json', import.meta.url);
+let cli;
+try { cli = readArgs(process.argv.slice(2), { flags: ['--write', '--drop', '--keep-years', '--replace', '--all'], valued: ['--since', '--tour'] }); }
+catch (error) { console.error(error.message); process.exit(2); }
+const { words, flag, option } = cli, command = words[0] || 'report';
+const FILE = option('--tour') ? pathToFileURL(resolve(option('--tour'))) : new URL('../website/eureka/data/tour.json', import.meta.url);
 if (!['report', 'diff', 'order', 'years', 'crossings', 'check'].includes(command)) {
   console.error(`Unknown command ${command}. Use report, diff, order, years, crossings or check.`);
   process.exit(2);
