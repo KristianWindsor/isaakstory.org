@@ -125,6 +125,7 @@ export function connectionRoute(tree,group,line) {
             connect(e.a,[e],e.b.pos);
         }
     }
+    for (const e of edges) if (e.kind!=='partner' && e.b.apart) connect(e.a,[e],e.b.pos);
     return {numbers,limbs,edges,detail,extra};
 }
 

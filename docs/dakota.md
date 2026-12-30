@@ -21,7 +21,7 @@ People are edited by hand in two files. Record the evidence in the dossier first
 
 [homes.json](../website/dakota/data/homes.json) has the rest of the county, one household per line.
 
-- `id` is the enumeration district and dwelling, as in `31-121`. `census` adds the page and the leaf of the scan.
+- `id` is the enumeration district and dwelling, as in `31-121`. `census` adds the page and the leaf of the scan. In district 93 the leaf is the page plus 735. Two blank forms were filmed, so add 736 from page 24 and 737 from page 35.
 - `name` is the spelling to show, usually the one on the land patent. `as` is the census spelling where it differs.
 - `people` lists the household where it was read in full. `also` has other grown men in the dwelling.
 - `home` is the grant where the household probably lived. `land` lists every grant that may be theirs. The grade is `township` for a match in the same township, `next` for one in a neighboring township, `shared` for a name that several households had, `maybe` for a doubtful match such as a different middle initial, and `colony` for a colony member’s grant beside the others’. Land with nothing better than `shared` or `maybe` gets a pale, slanted name, and its card says why.

@@ -55,6 +55,10 @@ export function familyTree(data) {
         person.children.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));
     }
     people.forEach(generation);
+    // Someone who descends from one branch and marries into another stands
+    // with their spouse. If that is no higher than their own parents, no limb
+    // joins them. The panel and the connection finder still use the link.
+    for (const p of people) p.apart=p.parents.length>0 && p.generation<=p.parents[0].generation;
     const line = data.line.map(id => byId.get(id));
     const root = line[0];
     const generations = Math.max(...people.map(p=>p.generation));

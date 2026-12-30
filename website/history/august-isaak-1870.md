@@ -30,13 +30,13 @@ The trip took about four weeks. After a stay with George Kuch and a winter at th
 
 ## Farms and river towns
 
-In the fall of 1900 the Isaaks moved to Mannhaven for better schooling for their children. August bought grain for I. P. Baker, built a ferry and owned a share of a sawmill with Adam Sailer. His later farm included two adjoining 320-acre tracts just south of a bend in the Missouri.[^story][^notice][^atlas]
+In the fall of 1900 the Isaaks moved to Mannhaven for better schooling for their children. August bought grain for I. P. Baker, built a ferry and owned a share of a sawmill with Adam Sailer. In 1904 he bought a farm on the former Fort Stevenson military reservation, northwest of Mannhaven, and enlarged it over the years. It came to include two adjoining 320-acre tracts just south of a bend in the Missouri. He did much of the field work with a steam engine.[^story][^notice][^obit][^atlas]
 
 August and his fellow farmers built the river town of Expansion. For a boat they built there, they hauled lumber from New Salem, much of it in seventy-foot lengths. August recalled that he and a hired man hitched eight horses to a load they estimated at 9,000 pounds. He blamed the failure of the town on its managers.[^story]
 
 The Northern Pacific bought thirty acres from August for a right of way along the Missouri at $13 an acre. The railroad never built the line there.[^story]
 
-August helped build the mill at Krem. In 1922 the family moved there, and he went into business with [Richard](richard-isaak-1894.md#from-parkston-to-bismarck) selling cars and farm machinery.[^story][^anna][^richard]
+August helped build the mill at Krem. In 1922 the family moved to the town. He rented his farm to David and went into business with his sons [Richard](richard-isaak-1894.md#from-parkston-to-bismarck) and [Arthur](/family-tree/#person/c683), selling cars and farm machinery.[^story][^anna][^richard][^obit]
 
 ## Public office
 
@@ -52,7 +52,7 @@ August and Katharina had fourteen children. Emma, Benjamin, Reinhold and Lorenti
 
 On December 5, 1915, David married Rose Guenthner and [Elizabeth](/family-tree/#person/c631) married Rose’s brother Reinhold in a double wedding at Mannhaven. David and Rose kept a dairy herd and raised eleven children. David taught his children to play instruments and formed a family band. Anna remembered music at her parents’ house, too. Katharina sang and August accompanied her on the organ or accordion.[^double][^david][^anna]
 
-August died in Compton, California, on March 6, 1933. His youngest daughter Hilda had been attending school in California. Back in South Dakota, his brother William left Parkston for the funeral in North Dakota.[^chart][^cemetery][^hilda][^funeral]
+August had heart trouble for many years. In 1929 he and Katharina bought a house in Compton, California, for the milder climate and began spending their winters there. August died at home on March 6, 1933, with Katharina and two of their younger daughters at his bedside. Hilda, the youngest, had been going to school in California. August’s body was sent back to Mercer County for burial. His brother William came from Parkston for the funeral.[^obit][^cemetery][^hilda][^funeral]
 
 In the summer of 1950 Katharina gathered with her ten children and their families at Trinity Lutheran Church in Mercer County for the first August Isaak reunion. She died in Hazen on April 28, 1953. Her funeral on May 4 fell on the sixty-eighth anniversary of her confirmation. She and August are buried in Luther Gemeinde Cemetery, in the same section of land where August held two tracts in 1918.[^anna][^notice][^cemetery][^atlas]
 
@@ -79,5 +79,6 @@ Katharina left ten children, 59 grandchildren and 54 great-grandchildren. Descen
 [^double]: [Elizabeth and Reinhold Guenthner](https://ndgenweb.com/mercer/Isaak/ElizabethIsaakGuentherhistory.htm), fortieth anniversary, 1955, Mercer County NDGenWeb.
 [^david]: [David and Rosalia Isaak](https://ndgenweb.com/mercer/Isaak/DavidIsaakHistoryMercerCounty.htm), family history and reunion photographs, Mercer County NDGenWeb.
 [^hilda]: [“Eldor and Hilda Bohrer”](https://ndgenweb.com/mercer/Isaak/EldorHildaBohrerhistory.htm), *Hazen Jubilee 1913–1988*.
+[^obit]: [“August Isaak, Mercer County Pioneer, Passes On”](https://ndgenweb.com/mercer/Obituaries/IsaakAugust.htm), March 1933, Mercer County NDGenWeb. · [Research notes](../../research/dossiers/people/august-isaak-1870.md#on-the-river-and-at-krem)
 [^funeral]: [“Personal”](https://parkstonsd.historyarchives.online/viewer?fn=parkston_advance_usa_south_dakota_parkston_19330316_english_3&df=1&dt=5&cid=3064), *Parkston Advance*, March 16, 1933, p. 3, column 2.
 [^reunion]: [“The Travelers”](https://travelingwithtom.com/the-travelers-a-story-and-a-reunion/), *Traveling with Tom*, account of the 2018 reunion.

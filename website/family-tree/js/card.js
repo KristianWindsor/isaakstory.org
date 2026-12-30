@@ -24,7 +24,7 @@ export function familyCard(p,{mode,onChoose,onMode,onPoint}) {
     const modes=[['family','Family'],
         (parents.length || grandparents.length || host || p.via) &&
             ['line',host && !host.byMarriage ? of+'line' : p.byMarriage ? 'Isaak connection' : 'Ancestors'],
-        (host || parents.length || grandparents.length || p.via) && (children.length || grandchildren.length) && ['branch',host ? of+'branch' : 'Descendants']].filter(Boolean);
+        (host || parents.length || grandparents.length || p.via) && (children.some(c=>!c.person.apart) || grandchildren.length) && ['branch',host ? of+'branch' : 'Descendants']].filter(Boolean);
     const views=el('div','','views');
     views.setAttribute('role','group');
     views.setAttribute('aria-label','Show in the tree');
