@@ -46,11 +46,11 @@
       "elevated": true, "stand": 13.03, "overlook": { "from": [-42, 22, 16], "toward": [28, 0], "narrow": { "from": [-62, 18, 22], "toward": [26, 0] } }
     },
     {
-      "id": "siberian", "building": "market-110", "years": [1904],
+      "id": "siberian", "building": "market-110", "years": [1904, 1898],
       "title": "Parkhurst’s restaurant", "date": "Undated photograph", "match": "West side of Market",
       "src": "/img/photos/eureka-siberian-restaurant.jpg", "size": [1536, 1056], "credit": "Siberian Restaurant · print donated by Ted Straub", "source": "market-photos",
       "alt": "A man in a dark vest and a man in white stand in the doorway beneath two RESTAURANT signs. An awning shades the jeweler’s shop on the right.",
-      "text": "The mount identifies Clarence Parkhurst in the dark vest and Ole Thorsrud’s jewelry shop on the right. The jeweler and the restaurant stand side by side on the [1904 plan](/history/siberian-restaurant#meals-and-rooms). We’ve used the storefront for that winter. The date of the picture is uncertain.",
+      "text": "The mount identifies Clarence Parkhurst in the dark vest and Ole Thorsrud’s jewelry shop on the right. Both maps show the restaurant. In 1898 the shop next door was a vacant saloon. On the [1904 plan](/history/siberian-restaurant#meals-and-rooms) it’s a jeweler’s. The photograph itself is undated.",
       "position": [386.2, -285, 5.8], "bearing": 269.87, "pitch": 1.47, "roll": -0.23, "fov": 33.63, "center": 0.453, "shift": 0.753
     },
     {

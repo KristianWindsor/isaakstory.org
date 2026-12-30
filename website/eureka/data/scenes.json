@@ -405,7 +405,7 @@
     {
       "view": "siberian",
       "why": "The print donated by Ted Straub identifies Parkhurst in the doorway with the man in white beside him. The poses follow the print. The colors and faces are imagined.",
-      "clear": [[[331, -316], [349, -316], [349, -266], [331, -266]]],
+      "clear": [[[331, -316], [349, -316], [387, -292], [387, -277], [349, -266], [331, -266]]],
       "people": [
         { "who": "Child by the display window", "at": [333, -280.9], "on": 0.55, "tall": 3.8, "coat": "brown jacket", "legs": "charcoal trousers", "stay": true },
         { "who": "Clarence Parkhurst", "at": [332.1, -283.2], "on": 0.55, "tall": 5.8, "vest": "black", "legs": "charcoal trousers", "beard": "moustache", "stay": true },
