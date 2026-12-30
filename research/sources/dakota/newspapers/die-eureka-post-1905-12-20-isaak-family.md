@@ -55,7 +55,7 @@ In the year 1889 David Isaak settled in Eureka, where in 1890 he became a partne
 
 From his marriage came 5 children, namely Josephine, Albert, Richard (deceased), Eduard and Anna (deceased).
 
-In politics David Isaak belongs to the Republican party and in religion to the Evangelical Lutheran church. He has held office as a city councilman and as treasurer of the Evangelical Lutheran congregation, the latter for 4 years.
+In politics David Isaak belongs to the Republican party and in religion to the Evangelical Lutheran church. He held office as a city councilman and as treasurer of the Evangelical Lutheran congregation, the latter for 4 years.
 
 ## The Schamber Family.
 

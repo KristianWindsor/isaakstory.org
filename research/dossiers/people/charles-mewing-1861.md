@@ -72,7 +72,7 @@ He was brought to America as a child. The obituary says at age two, with the fam
 | Early May 1889 | He came down from Eureka to visit his family.[^visit] |
 | Week of 24 May 1889 | He moved the family to Eureka, “where he has secured a claim adjoining that town”.[^claim] |
 
-**This puts Mewing in Eureka before David.** David’s sketch has him choosing the town in fall 1889 and starting in business soon after. The town history and the *Deutscher Herold* give 1890 for the partnership.[^shop][^david] *Die Eureka Post* of 20 December 1905 puts the two facts together. David settled in Eureka in 1889 and in 1890 became a partner “in the business of C. H. Mewing”.[^family-1905] So Mewing had a store of his own there first, with the stock he brought and five years’ experience.
+**This puts Mewing in Eureka before David.** David’s sketch has him choosing the town in fall 1889 and starting in business soon after. The town history and the *Deutscher Herold* give 1890 for the partnership.[^shop][^david] *Die Eureka Post* of 20 December 1905 puts the two facts together. David settled in Eureka in 1889 and in 1890 became a partner “in the business of C. H. Mewing”.[^family-1905] So Mewing had a business of his own there first, with the stock he brought and five years’ experience.
 
 The *Herald* puts Eureka in Campbell County. It is in McPherson.
 

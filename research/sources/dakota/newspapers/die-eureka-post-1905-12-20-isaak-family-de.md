@@ -54,7 +54,7 @@ Eine der ältesten Familien in Eureka ist die Familie Isaak. Der Vater der beide
 - Emanuel, verheirathet mit Louise Bit[s]chler; Sheboygen, Wis.
 - Antonia, verheirathet mit Pastor Bruntsch, bei Jewell, N. D.
 
-Im Jahre 1877 wanderte Gottlieb Isaak mit seiner Familie aus Süd-Rußland aus und schiffte sich in Bremen auf dem Dampfer „Mosel“ nach Amerika ein, woselbst er sich im heutigen Süd Dakota niederließ. Dort nahm er 10 Meilen von Parkston, Hutchinson, Co., Regierungsland auf, auf
+Im Jahre 1877 wanderte Gottlieb Isaak mit seiner Familie aus Süd-Rußland aus und schiffte sich in Bremen auf dem Dampfer „Mosel“ nach Amerika ein, wo[s]elbst er sich im heutigen Süd Dakota niederließ. Dort nahm er 10 Meilen von Parkston, Hutchinson, Co., Regierungsland auf, auf
 
 *[Image omitted]* <!-- Image description: The two-story hardware store on its street corner, with an outside stairway on the right and people along both sides. -->
 
