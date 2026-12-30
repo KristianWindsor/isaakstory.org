@@ -94,9 +94,9 @@ She laughed, but only a little, and gave him the sleeve.
 
 ---
 
-Jacob held the lantern while they harnessed. He had expected to go, and had said nothing about it since supper. When the horses were in, he went to see to the cow without being told.
+Jacob held the lantern while they harnessed. He had expected to go in David's place. He hadn't said a word about it since supper. When the horses were in, he went to see to the cow without being told.
 
-It was bazaar day, and the road to Akkerman was full before it was light, with a horse or a cow or a pair of thin oxen tied on behind every wagon. Everyone on the road was selling. A horse lay skinned in the ditch, the meat dark and shining, and two dogs were pulling at it. David watched it until they were past. At sunrise the liman showed on their right, flat and pale, and then the town on its bluff above the water.
+It was bazaar day, and the road to Akkerman was full before it was light, with a horse or a cow or a pair of thin oxen tied on behind every wagon. Everyone on the road was selling. David sat beside Gottlieb with his feet on the feed sack, trying to get him to say *proshu* once more. At sunrise the liman showed on their right, flat and pale, and then the town on its bluff above the water.
 
 The court sat in a house near the bazaar. Gottlieb left David with the horses at the corner and went in with the sleeve buttoned inside his coat.
 
@@ -148,7 +148,7 @@ The clerk drew breath to put it into Russian, but the justice in the middle did 
 
 “So you will know how to behave yourselves, and that settles the matter.”
 
-So he had understood. All of it, the whole time: the question, the paragraph, every word Gottlieb had said in the only language he had. He had let the clerk carry it back and forth, like a man letting a boy fetch water he does not need.
+So he had understood. All of it, the whole time: the question, the paragraph. He had let the clerk carry it back and forth, like a man letting a boy fetch water he does not need.
 
 The agent was drawing on his gloves.
 
@@ -235,8 +235,6 @@ She left her finger at the foot of the column.
 The house was still theirs. The gray's stall was empty, and the heifer's, and borrowed seed stood in sacks against the shed wall where their own grain should have been. If they ate it, there was bread past Christmas. If they sowed it, there would be no bread in the house that they did not owe somebody for.
 
 “It's late for sowing,” Louise said. “And if it doesn't rain next year either?”
-
-He had no answer to that.
 
 “Jacob could hire out,” Louise said. “There must be work somewhere.”
 

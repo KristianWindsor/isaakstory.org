@@ -106,11 +106,9 @@ There were people in the yard already, speaking quietly. Gottlieb stood near the
 
 Carl's baby was about five months old. The baby's name was August—the same as Gottlieb's little brother.
 
-The baby lay in a white shirt, a cloth drawn up to the chest and the small hands resting on top. The cheeks were gray-white and waxy. A purple patch showed below one ear, disappearing beneath the collar. The baby's mouth was slightly open, the lips dark and shriveled at the edges. One eye showed through a slit between the lids, dull and filmed over.
+The baby lay in a white shirt, a cloth drawn up to the chest and the small hands resting on top.
 
-A fly landed on the baby's lower lip and crawled toward the open mouth. Gottlieb pressed his own lips together. The baby's mother, Wilhelmina, brushed it away.
-
-Up close, he could smell the new wood and, beneath it, something sweet and rotten. He swallowed and moved back half a step.
+A fly landed beside the baby's mouth. Gottlieb pressed his own lips together. The baby's mother, Wilhelmina, brushed it away.
 
 For a moment he watched the cloth, waiting for it to rise.
 
@@ -198,9 +196,9 @@ Gottlieb stopped.
 
 He had seen camels before. That did not make them look any more sensible. Each had two humps, a dangling lower lip, and enough neck to reach places a neck had no business reaching. Their winter hair was coming off in hanging patches. The nearer one shifted its feet. Even standing still, it seemed to have too many knees.
 
-A Tatar trader sat in the wagon’s shade, eating bread, with bundles of wool roped behind his seat. He said something to the drinking camel in a language Gottlieb did not understand. The animal went on drinking.
+A Tatar trader sat in the wagon's shade, eating bread, with bundles of wool roped behind his seat. He said something to the drinking camel in a language Gottlieb did not understand. The animal went on drinking.
 
-The nearer camel turned and regarded Gottlieb with one enormous brown eye. It had the longest eyelashes he had ever seen. Its lower lip hung loose, and its jaw moved from side to side as though whatever it was eating had disappointed it.
+The nearer camel turned and regarded Gottlieb with one enormous brown eye. It had the longest eyelashes he had ever seen. Its jaw moved from side to side as though whatever it was eating had disappointed it.
 
 Gottlieb let his own lip droop and chewed at nothing.
 
@@ -212,23 +210,21 @@ Louise stood behind him.
 
 “You were making its face.”
 
-“That’s how it eats.”
+“That's how it eats.”
 
 “Show me.”
 
 He did it again, a little less boldly. She laughed.
 
-The camel gave a deep, gargling groan, like an old man complaining about his dinner. Gottlieb stepped back.
-
 The trader looked from the boy to the camel. Then he slowly worked his own jaw in the same circle.
 
-Louise bent double. Gottlieb felt his ears grow hot, but the man’s eyes were creased with laughter, and he began to laugh too.
+Louise bent double. Gottlieb felt his ears grow hot, but the man's eyes were creased with laughter, and he began to laugh too.
 
 “Does it spit?” he asked.
 
 The trader nodded.
 
-“When it’s angry?”
+“When it's angry?”
 
 Another nod.
 
@@ -246,7 +242,7 @@ The trader finished his bread and brushed his hands. As he stood, Gottlieb point
 
 The man pulled a loose tuft from beneath a rope and held it out. Gottlieb took it. He had expected something coarse and prickly. It was soft.
 
-The trader patted the camel’s neck. When it swung its head toward him, he pushed its nose aside as easily as Gottlieb’s mother moved a child away from the bread.
+The trader patted the camel's neck. When it swung its head toward him, he pushed its nose aside as easily as Gottlieb's mother moved a child away from the bread.
 
 Louise touched the wool with one finger.
 

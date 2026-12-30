@@ -42,7 +42,7 @@ They ate under the acacia in the yard. Susanne came over with the baby at her br
 
 “There's time,” Wilhelm said.
 
-They had called him Christian. In January they had buried a little boy a year old, and when word came of this one's birth Louise had been afraid to ask what they had named him. She still had trouble sometimes with the name Simon. Even when it was her own mother calling in her little brother from the street, for an instant it was her boy she expected to see coming through the door.
+Wilhelm and Susanne had called him Christian. In January they had buried a little boy a year old, and when word came of this one's birth Louise had been afraid to ask what they had named him. She still had trouble sometimes with the name Simon. Back when her brother was still in Kulm, her mother would call him in from the street and for an instant it was her boy Louise expected to see coming through the door.
 
 “Has anybody heard how Simon and Karoline made out?” she asked.
 
@@ -84,7 +84,7 @@ In the afternoon Wilhelm's oldest boy came to take his grandfather out to the th
 
 “As soon as we get the harvest money I'll have to write for our places,” Wilhelm said. “How many do I ask for?”
 
-“Ask for the two of them,” Louise said.
+“Ask for Vater and Mutter,” Louise said.
 
 “Gottlieb wrote me he'd pay their way.”
 
@@ -124,7 +124,7 @@ The second time, when the woman turned for home, Louise had stayed a while longe
 
 “Gottlieb's going out there himself if he doesn't hear soon,” she said. “He worries they'll take Jacob next.”
 
-Susanne had fallen asleep against the wall with her blouse open. The baby lay on his back across her lap, his mouth still working. Louise eased him over a little to give his head some room.
+Susanne had fallen asleep against the wall. The baby lay on his back across her lap, his mouth still working. Louise eased him over a little to give his head some room.
 
 “Will you come to us, Mutter? While Wilhelm gets ready? You can help me with the children.”
 
@@ -156,7 +156,7 @@ They heard her father's stick on the step. He came in alone, took off his hat an
 
 “So did I,” he said.
 
-He looked at Louise. She drew the edge of the shawl up over Susanne's breast.
+He looked at Louise. She drew the edge of the shawl over the sleeping baby.
 
 “Vater,” she said, “Wilhelm says he can take care of everything. You can come down to us in Sophiental while he sees to the sale.”
 

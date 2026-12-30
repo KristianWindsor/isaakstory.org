@@ -26,7 +26,7 @@ Use these questions twice. While outlining, decide where the reader should spend
 
 **Let people want different things.** In [The Locked Wells](../website/novel/chapter09-the-locked-wells.md), Louise needs to see the scissors for herself. Gottlieb already has the rope around the chest twice. He has to start the knot over. Let the joke end there. Give children age-appropriate speech, neighbors work of their own and officials ordinary manners. Resist giving everyone a clever reply or turning an official into a spokesman for the injustice.
 
-**Keep the awkward seconds.** In [The Capping](../website/novel/chapter05-the-capping.md), Karl knows his answer long before he can say it. A short prayer, a ring caught at a knuckle and a drop of meltwater belong to this particular wedding. Let Lutheran faith enter daily work, fear and joy as naturally as it does here. Allow the physical truth of intimacy, sickness, violence and grief. Choose the detail the character cannot help noticing.
+**Keep the awkward seconds.** In [The Capping](../website/novel/chapter05-the-capping.md), Karl knows his answer long before he can say it. A short prayer, a ring caught at a knuckle and a drop of meltwater belong to this particular wedding. Let Lutheran faith enter daily work, fear and joy as naturally as it does here. Choose the detail the character cannot help noticing.
 
 ## What can the reader supply?
 
