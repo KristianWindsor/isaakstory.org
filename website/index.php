@@ -270,6 +270,10 @@ if ($contentFile !== null) {
             there begins in eighteenth-century Prussia and passes through Poland and the
             German colonies of Bessarabia. This site is my ongoing effort to reconstruct
             and preserve that history.</p>
+        <div class="signature">
+            <i>— Kristian Windsor</i>
+            <a href="/about/">About the project</a>
+        </div>
     </header>
     <main>
         <section class="entry">
@@ -328,15 +332,6 @@ if ($contentFile !== null) {
                 <p>In little more than twenty years, Pabianice passed from Poland to Prussia,
                     to Napoleon’s Duchy of Warsaw, and then to the tsar. Slide through three
                     centuries to see who ruled the places the family left behind.</p>
-            </div>
-        </section>
-        <section class="entry">
-            <img src="/home/about.webp" width="960" height="720" loading="lazy"
-                 alt="Allegra Isaak with her grandparents Rosina and Friedrich Roesch in 1930. Friedrich holds a lamb.">
-            <div>
-                <h2><a href="/about/">About IsaakStory</a></h2>
-                <p>I’m Kristian Windsor, Allegra’s grandson. Learn about the research
-                    behind this site and how you can contribute.</p>
             </div>
         </section>
     </main>

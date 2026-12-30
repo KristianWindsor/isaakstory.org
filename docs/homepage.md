@@ -2,7 +2,7 @@
 
 Run `php -S localhost:8000 -t website website/index.php` and open [the homepage](http://localhost:8000/). The text is in [index.php](../website/index.php). The styles and images are in [website/home](../website/home/), and no other page loads them.
 
-Each entry has a picture, a link and a sentence or two. The link’s clickable area covers the whole entry, so give each entry only one.
+The About entry is the link beside Kristian Windsor’s signature in the introduction. Each entry below it has a picture, a link and a sentence or two. The link’s clickable area covers the whole illustrated entry, so give each one only a single link.
 
 ## Add an entry
 
@@ -17,7 +17,6 @@ Pictures are 960 × 720 WebP files under 100 KB. Five are screenshots, so take t
 
 | File | Source |
 |---|---|
-| `about.webp` | [Allegra Isaak with her Roesch grandparents in 1930](../website/img/photos/1930-allegra-roesch-grandparents.jpg), McBirney family collection |
 | `eureka.webp` | [The store comparison](http://localhost:8000/eureka/#1893/photo/hardware), without the slider’s handle |
 | `globe.webp` | [The globe](http://localhost:8000/globe/#journey/europe) in a 600 × 450 window, just after the *Mosel* leaves Southampton, without anything over the map |
 | `dakota.webp` | [The 1880 map](http://localhost:8000/dakota/) in Compare, with the side panel closed, cropped to 4:3 around the divider, without the other controls |
