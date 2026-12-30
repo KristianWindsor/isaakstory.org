@@ -11,7 +11,7 @@ Josephine Isaak (1885–1965) was a pianist, organist and music teacher in [Eure
 
 ## A pianist at city hall
 
-Josephine Maria Magdalena Isaak was born on March 30, 1885, in Hutchinson County, Dakota Territory. She was the eldest child of [David Isaak](david-isaak-1860.md) and [Hanna Hetzler](/family-tree/#person/c207r).[^birth] Her parents farmed near Stanton in what is now North Dakota before settling in Eureka, where David opened a hardware store. The family’s first house in town had two rooms.[^house]
+Josephine Maria Magdalena Isaak was born on March 30, 1885, in Hutchinson County, Dakota Territory. She was the eldest child of [David Isaak](david-isaak-1860.md) and [Hanna Hetzler](hanna-hetzler-isaak-1861.md).[^birth] Her parents farmed near Stanton in what is now North Dakota before settling in Eureka, where David opened a hardware store. The family’s first house in town had two rooms.[^house]
 
 Josephine went to school in Eureka and completed eighth grade.[^home][^studio] In 1901 she and her younger brothers began helping their father in the [family store](mewing-isaak-hardware.md). In 1904 she and [Albert](albert-isaak-1887.md) attended the first banquet of the town’s school alumni in the parlors of the Knickerbocker Hotel.[^shop][^banquet]
 

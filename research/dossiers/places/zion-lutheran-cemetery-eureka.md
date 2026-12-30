@@ -50,7 +50,7 @@ Harr's own sketch confirms the gift. It says he homesteaded south of town, later
 
 **Where were people buried before March 1894?** Unknown. Zion's death index has 73 numbered entries before the grant.[^deaths] Some belong to country congregations in the same parish. David and Hanna's infant son Richard Arthur died on 12 January 1893, fourteen months before the grant. The [Lot 17 entry](#reading-the-directory) leaves open where his family first buried him.
 
-**The first burial is also unknown.** The first death entered after the grant is no. 74, Friedrich Wilhelm Schamber, aged three, who died on 19 March 1894 and was buried on the 21st. That was one week after the grant. His parents are indexed as Friedrich Schamber and Mathilde Hezler. His baptism entry, no. 158, spells her name Hetzler.[^births] She was very probably Hanna Isaak's sister Matilda, which would make him David and Hanna's nephew.[^deaths][^schamber] The index names no cemetery, so he is a candidate and no more.
+**The first burial is also unknown.** The first death entered after the grant is no. 74, Friedrich Wilhelm Schamber, aged three, who died on 19 March 1894 and was buried on the 21st. That was one week after the grant. His parents are indexed as Friedrich Schamber and Mathilde Hezler. His baptism entry, no. 158, spells her name Hetzler.[^births] She was Hanna Isaak’s sister Matilda, who is [with her in the 1880 census](../people/henry-hetzler-1836.md#children), so he was David and Hanna's nephew.[^deaths][^schamber] The index names no cemetery, so he is a candidate and no more.
 
 ## The road
 

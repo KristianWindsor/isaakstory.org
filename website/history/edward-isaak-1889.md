@@ -11,7 +11,7 @@ Edward R. Isaak (1889–1978) was a merchant and amateur radio operator in [Eure
 
 ## School in Eureka
 
-Edward was born on December 13, 1889, in McPherson County, South Dakota, the third child of [David Isaak](david-isaak-1860.md) and [Hanna Hetzler](/family-tree/#person/c207r). His father opened a hardware business in Eureka the following year. In 1901 Edward, his sister [Josephine](josephine-isaak-1885.md) and his brother [Albert](albert-isaak-1887.md) began helping in the shop.[^births][^shop]
+Edward was born on December 13, 1889, in McPherson County, South Dakota, the third child of [David Isaak](david-isaak-1860.md) and [Hanna Hetzler](hanna-hetzler-isaak-1861.md). His father opened a hardware business in Eureka the following year. In 1901 Edward, his sister [Josephine](josephine-isaak-1885.md) and his brother [Albert](albert-isaak-1887.md) began helping in the shop.[^births][^shop]
 
 Eureka’s school was adding grades as Edward went through it. In 1904 his part in the commencement exercises was to give the class history. A year later, as class prophet, he amused the audience with his predictions for his classmates. That fall he and Albert played in Edwin Koch’s six-man orchestra.[^school][^play][^prophet][^koch]
 
