@@ -46,7 +46,7 @@ Source: [Facebook](https://www.facebook.com/groups/1666202603460170/permalink/23
 
 ![The Eureka City Band, 1922](/img/photos/1922-eureka-band.jpg)
 
-*The Eureka City Band, Eureka, South Dakota, 1922.*
+*The [Eureka City Band](/history/eureka-city-band), Eureka, South Dakota, 1922.*
 
 [Albert](/family-tree/#person/c210) and his cousins Otto, Walther, Edwin, and Hank all played in the Eureka City Band.
 

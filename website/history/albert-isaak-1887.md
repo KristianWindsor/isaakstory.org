@@ -8,7 +8,7 @@ facts:
 ---
 # Albert Isaak
 
-Albert Frederick Isaak (1887–1975) was a merchant, musician and inventor from [Eureka, South Dakota](eureka-south-dakota.md). He managed the Eureka Concert Band and, after serving in France in the First World War, helped turn his father’s store into a five-and-ten. He later ran a women’s clothing shop in Iowa, where he designed and patented two garment hangers.[^band][^gas][^shop][^patents]
+Albert Frederick Isaak (1887–1975) was a merchant, musician and inventor from [Eureka, South Dakota](eureka-south-dakota.md). He managed the [Eureka Concert Band](eureka-city-band.md) and, after serving in France in the First World War, helped turn his father’s store into a five-and-ten. He later ran a women’s clothing shop in Iowa, where he designed and patented two garment hangers.[^band][^gas][^shop][^patents]
 
 ## Growing up in Eureka
 

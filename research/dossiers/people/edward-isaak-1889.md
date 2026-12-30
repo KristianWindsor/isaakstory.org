@@ -16,6 +16,7 @@ related_ids:
   - mewing-isaak-hardware
   - eureka-south-dakota
   - solomon-isaak-1865
+  - eureka-city-band
 places:
   - Eureka, South Dakota
   - Chicago, Illinois
@@ -50,7 +51,7 @@ All three older children were at school for nine months according to the 1900 sh
 
 - **May 1904.** The printed program assigns Edward the class history, Henry Kusler the prophecy and Edith Worthy the valedictory. Albert was cast in the comedy. The May 13 preliminary report mentions two grades, so a program alone cannot establish which diploma Edward received.[^schoolnews][^two]
 - **May 1905.** “Eduard Isaak the Class Prophet” made amusing predictions. The paper praised the graduates for reciting their parts rather than reading. The 1937 school history recalls four diplomas. Its September list of staff and the *Post* spell the principal’s name differently.[^schoolnews][^school][^spell]
-- **October and November 1905.** The new Koch orchestra announced a Halloween ball at the city hall for 31 October. On 8 November the paper listed Eduard and Albert among its players, with Edwin Koch, B. Davis, Ed. Maag and Wm. Crawley. The notices give no instruments. Maag is a fellow player, not a variant of the second Isaak. The newspaper also lists the town band as a separate attraction.[^koch][^papers]
+- **October and November 1905.** The new Koch orchestra announced a Halloween ball at the city hall for 31 October. On 8 November the paper listed Eduard and Albert among its players, with Edwin Koch, B. Davis, Ed. Maag and Wm. Crawley. The notices give no instruments. Maag is a fellow player, not a variant of the second Isaak. The newspaper also lists the town band as a separate attraction. On 30 November “das Symphonie Ochester” played for dancing at the band’s Thanksgiving ball. See the [band dossier](../topics/eureka-city-band.md#the-isaaks-and-the-band).[^koch][^papers]
 - **March 1906.** Eureka high school sent four boys to spell at Ipswich, Jimmie Guhin, Curt Schamber, Eddie Isaak and Charley Haftel. The young Edwin explanation fails on school level. Eureka’s reporter complained of spectators throwing paper wads down from the gallery. The complaint concerns the delegation. No individual placing for Eddie is given.[^spell]
 - **31 May 1906.** His sister [Josephine](josephine-isaak-1885.md) played first. The topic usually given as preservation of Niagara Falls was specifically about threatened loss of natural beauty through water-power development. The reviewer praised the orator and attributed faults of delivery to stage fright. The jubilee account identifies the first and sole tenth-grade graduate. Match by name, date and topic. On the 1940 return the school entry has competing marks. The local record is better evidence of the actual 1906 course.[^stage][^school][^joint]
 - **November 1911.** The brothers left for Roscoe on Monday to inspect a car and bought it. It reached Eureka on Tuesday **by sleigh**. The notice gives no day for the purchase itself. No make, cause, price, driver or allocation of cost is stated. The trip supplies no evidence of an introduction to Eva Roesch.[^car]
