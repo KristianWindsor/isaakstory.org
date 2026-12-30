@@ -31,6 +31,7 @@ Page  Surname, Given Name                      Birth Date     Death Date
 906   Bohrer, Ida Rosina (Sailer)              18 Feb 1892    28 Apr 1953
 1085  Braun, Lydia (Isaak)                     19 Apr 1871    14 Jul 1961
 1103  Brecht, Pauline (Isaak)                  10 Aug 1893    14 Feb (1979)
+1128  Brenneise, Daniel B.                     (1901)         7 Apr 1988
 1207  Brown, Elma Ann (Sailer)                 15 Dec 1907    3 Jan 1959
 1252  Bruntsch, Antonia (Isaak)                29 May 1876    20 Sep 1958
 1252  Bruntsch, Otto                           30 Jan 1874    2 Sep 1936

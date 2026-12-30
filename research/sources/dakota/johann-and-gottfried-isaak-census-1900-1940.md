@@ -6,6 +6,7 @@ source_url: "https://archive.org/details/12thcensusofpopu1550unit/page/n738/mode
 source_url_louise_1910: "https://archive.org/details/13thcensus1910po1482unit/page/n231/mode/1up"
 source_url_winter_1910: "https://archive.org/details/13thcensus1910po1482unit/page/n227/mode/1up"
 source_url_louise_1920: "https://archive.org/details/14thcensusofpopu1720unit/page/n994/mode/1up"
+source_url_nathaniel_1920: "https://archive.org/details/14thcensusofpopu1720unit/page/n918/mode/1up"
 source_url_gottfried_1920: "https://archive.org/details/14thcensusofpopu1336unit/page/n576/mode/1up"
 source_url_louise_1930: "https://archive.org/details/15thcensus2225unit/page/n197/mode/1up"
 source_url_gottfried_1930: "https://archive.org/details/15thcensus1737unit/page/n1139/mode/1up"
@@ -14,13 +15,15 @@ source_url_gottfried_1940: "https://nara-1940-census.s3.us-east-2.amazonaws.com/
 copyright: "U.S. federal records, public domain."
 place: "Hutchinson County, South Dakota, and McIntosh and Dickey counties, North Dakota"
 period: "June 1900 to April 1940"
-scope: "Johann and Louise Isaak in 1900 and Louise as a widow, Gottfried and Caroline from 1920, their son John in 1930, and the family of Gottlieb and Wilhelmina Winter in 1910."
+scope: "Johann and Louise Isaak in 1900 and Louise as a widow, their son Nathaniel in 1920, Gottfried and Caroline from 1920, their son John in 1930, and the family of Gottlieb and Wilhelmina Winter in 1910."
 relevance: "Johann and Louise reached America in 1880, not 1877. Gottfried and Caroline’s ages at marriage fit a wedding in January 1889."
 transcription: "Selected columns copied from the scans and rechecked at enlargement. Short headings, dash for repeated surnames, brackets for uncertain readings. Color, codes and later office marks omitted."
-note: "The end of the surname in 1900 is hard to read. Isaack, Luesie, Uhran and Carlina are the enumerators’ spellings. In 1910 the first figure for Wilhelmina Winter’s children looks like 4 beside 6 living and probably stands for 14."
+note: "The end of the surname in 1900 is hard to read. Isaack, Luesie, Rabecca, Uhran and Carlina are the enumerators’ spellings. In 1910 the first figure for Wilhelmina Winter’s children looks like 4 beside 6 living and probably stands for 14."
 people:
   - "Johann Isaak (1852–1907)"
   - "Louise Hass Isaak (born 1855)"
+  - "Nathaniel Isaak (1887–1981)"
+  - "Rebecca Winter Isaak (1885–1967)"
   - "Gottfried Isaak (1868–1956)"
   - "Caroline Leischner Isaak (1871–1960)"
   - "John T. Isaak (1900–1974)"
@@ -32,6 +35,7 @@ pages:
   - "1910, Louise: NARA T624, roll 1482, Parkston, ward 3, ED 231, sheet 13A (stamped 114), lines 2–4, April 16."
   - "1910, Winter: roll 1482, Parkston, ward 2, ED 231, sheet 11A (stamped 112), lines 40–45, April 22."
   - "1920, Louise: NARA T625, roll 1720, Parkston, ward 3, ED 106, sheet 10A (stamped 207), lines 17–18."
+  - "1920, Nathaniel: roll 1720, Kulm Township, ED 102, sheet 7A (stamped 169), lines 35–40, January 28."
   - "1920, Gottfried: roll 1336, McIntosh County, Beresina Precinct No. 23, ED 191, sheet 4B, lines 71–78, January 24."
   - "1930, Louise: NARA T626, roll 2225, Parkston, ED 34-18, sheet 6B, line 67, April 8."
   - "1930, Gottfried: roll 1737, McIntosh County, ED 26-15, sheet 2A (stamped 260), lines 13–15, April 10. The heading reads Township 130, Range 69."
@@ -88,6 +92,18 @@ related:
      Name             Relation  Home  Age  Mar.  Imm.  Nat.  Read Write  Birthplace    Father  Mother  English  Occupation
 17   Isaak Luesie     Head      O F    64  Wd    Un    Un    yes  yes    Russia        Russia  Russia  no       none
 18   — Martha         Daughter         30  S                 yes  yes    South Dakota  Russia  Russia  yes      none
+```
+
+## Nathaniel Isaak, farm, dwelling 117, family 118
+
+```text
+     Name              Relation  Home  Age       Mar.  School  Read Write  Birthplace    Father        Mother        English  Occupation
+35   Isaak Nathaniel   Head      O M   33        M             yes  yes    South Dakota  Russia        Russia        yes      Farmer, general farm, Em
+36   — Rabecca         Wife            34        M             yes  yes    South Dakota  Russia        Russia        yes      none
+37   — Albert          Son             10        S     yes     yes  yes    South Dakota  South Dakota  South Dakota  yes      none
+38   — Lenora          Daughter        8         S     yes                 South Dakota  South Dakota  South Dakota           none
+39   — Delphin[i]a     Daughter        6         S     yes                 South Dakota  South Dakota  South Dakota           none
+40   — Edna            Daughter        2 [8]/12  S                         South Dakota  South Dakota  South Dakota           none
 ```
 
 ## Gottfried Isaak, farm, dwelling 50, family 57
