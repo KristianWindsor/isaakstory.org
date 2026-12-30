@@ -17,6 +17,7 @@ Pictures are 960 × 720 WebP files under 100 KB. Five are screenshots, so take t
 
 | File | Source |
 |---|---|
+| `about.webp` | [Allegra Isaak with her Roesch grandparents in 1930](../website/img/photos/1930-allegra-roesch-grandparents.jpg), McBirney family collection |
 | `eureka.webp` | [The store comparison](http://localhost:8000/eureka/#1893/photo/hardware), without the slider’s handle |
 | `globe.webp` | [The globe](http://localhost:8000/globe/#journey/europe) in a 600 × 450 window, just after the *Mosel* leaves Southampton, without anything over the map |
 | `dakota.webp` | [The 1880 map](http://localhost:8000/dakota/) in Compare, with the side panel closed, cropped to 4:3 around the divider, without the other controls |

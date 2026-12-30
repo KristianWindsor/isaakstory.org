@@ -330,6 +330,15 @@ if ($contentFile !== null) {
                     centuries to see who ruled the places the family left behind.</p>
             </div>
         </section>
+        <section class="entry">
+            <img src="/home/about.webp" width="960" height="720" loading="lazy"
+                 alt="Allegra Isaak with her grandparents Rosina and Friedrich Roesch in 1930. Friedrich holds a lamb.">
+            <div>
+                <h2><a href="/about/">About IsaakStory</a></h2>
+                <p>I’m Kristian Windsor, Allegra’s grandson. Learn about the research
+                    behind this site and how you can contribute.</p>
+            </div>
+        </section>
     </main>
     <template id="ahead">
         <?= fetchAhead('eureka') ?>

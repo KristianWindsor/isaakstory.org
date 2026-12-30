@@ -51,9 +51,16 @@ foreach (glob('website/*/index.html') as $file) {
     $source = file_get_contents($file);
     check(strstr($html, '<body') === strstr($source, '<body'), "$page doesn't show $file");
 
-    preg_match_all('~<link rel="stylesheet" href="[^"]*?([\w-]+/[\w-]+\.css)">~', $source, $styles);
+    preg_match_all('~<link rel="stylesheet" href="([^"]+\.css)">~', $source, $styles);
     foreach ($styles[1] as $style) {
-        check(str_contains($html, file_get_contents("website/$style")), "$page lacks the styles in $style");
+        $path = preg_replace('~^\./~', $page, $style);
+        check(str_contains($html, file_get_contents("website$path")), "$page lacks the styles in $style");
+    }
+
+    // A page with no scripts, such as About, has no modules to preload.
+    if (!str_contains($source, '<script')) {
+        check(!is_dir(dirname($file) . '/js'), "$page has scripts but no script tag");
+        continue;
     }
 
     // The import map must come first: older browsers ignore one that follows a script or a modulepreload
