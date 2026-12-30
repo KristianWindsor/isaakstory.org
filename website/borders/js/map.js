@@ -47,29 +47,67 @@ export function stripes(ctx, own, scale = 1) {
     return ctx.createPattern(tile, 'repeat');
 }
 
-// Marks a family place with a ring of radius r, like the places on the globe. Where they lived that year
-// it's a solid red pin with its tip on the town
-const NECK = 2.1; // from the tip to the middle of the pin's head, in radii
-export function marker(ctx, x, y, r, home) {
-    const head = home ? y - NECK * r : y, side = home ? Math.acos(1 / NECK) : 0;
+// Marks a family place with a ring of radius r, like the places on the globe
+export function marker(ctx, x, y, r) {
     ctx.beginPath();
-    ctx.arc(x, head, r, Math.PI / 2 + side, Math.PI * 2.5 - side);
-    if (home) ctx.lineTo(x, y);
-    ctx.closePath();
-    ctx.lineJoin = 'round';
-    ctx.lineWidth = home ? 4.5 : 3 + r * .45;
+    ctx.arc(x, y, r, 0, 7);
+    ctx.lineWidth = 3 + r * .45;
     ctx.strokeStyle = HALO;
     ctx.stroke();
-    ctx.fillStyle = home ? RED : PAPER;
-    ctx.fill();
-    ctx.lineWidth = home ? 1.4 : r * .4;
-    ctx.strokeStyle = home ? '#6e1d10' : DARK;
-    ctx.stroke();
-    if (!home) return;
-    ctx.beginPath();
-    ctx.arc(x, head, r * .38, 0, 7);
     ctx.fillStyle = PAPER;
     ctx.fill();
+    ctx.lineWidth = r * .4;
+    ctx.strokeStyle = DARK;
+    ctx.stroke();
+}
+
+// The family members who lived at a place: portraits, or initials, in rings of their colors, as on the globe.
+// They stand on a short stem over the town at x, y, or without one are centered there. Returns the height of the
+// middle of the faces and half the width of the row
+export function group(ctx, x, y, people, r, faces, stem = true) {
+    const step = r * 1.62, head = stem ? y - r - 11 : y, mid = x;
+    const half = (people.length - 1) * step / 2 + r + 1.5;
+    if (stem) {
+        ctx.beginPath();
+        ctx.moveTo(mid - r * .42, head + r * .5);
+        ctx.lineTo(mid, y);
+        ctx.lineTo(mid + r * .42, head + r * .5);
+        ctx.closePath();
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = HALO;
+        ctx.stroke();
+        ctx.fillStyle = DARK;
+        ctx.fill();
+    }
+    people.forEach((person, i) => {
+        const cx = mid + (i - (people.length - 1) / 2) * step, image = faces?.get(person.id);
+        ctx.save();
+        ctx.shadowColor = 'rgba(40, 25, 8, .35)';
+        ctx.shadowBlur = 6;
+        ctx.shadowOffsetY = 2;
+        ctx.beginPath();
+        ctx.arc(cx, head, r + 1.5, 0, 7);
+        ctx.fillStyle = person.color;
+        ctx.fill();
+        ctx.restore();
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, head, r - 1.5, 0, 7);
+        ctx.clip();
+        ctx.fillStyle = '#efe4cd';
+        ctx.fillRect(cx - r, head - r, 2 * r, 2 * r);
+        if (image?.complete && image.naturalWidth) ctx.drawImage(image, cx - r + 1.5, head - r + 1.5, 2 * r - 3, 2 * r - 3);
+        else {
+            ctx.fillStyle = DARK;
+            ctx.font = `${Math.round(r * 1.05)}px ${FAMILIES}`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(person.initials ?? person.short[0], cx, head + 1);
+        }
+        ctx.restore();
+    });
+    return { head, half };
 }
 
 export class MapView {
@@ -386,19 +424,55 @@ export class MapView {
             ctx.stroke();
         }
         const within = ([x, y], edge) => x > -edge && y > -edge && x < this.w + edge && y < this.h + edge;
-        // The family's places, a little smaller when zoomed out. The pin comes last, so that it's on top
-        const size = Math.min(1, Math.max(.8, .55 + this.scale * .8));
-        this.markers = this.places.map(place => {
-            const home = year >= place.from && year <= place.to, r = (home ? 11 : 8) * size, [x, y] = this.toScreen(place.at);
-            return { ...place, home, r, x, y, head: home ? y - NECK * r : y };
-        }).filter(({ x, y }) => within([x, y], 40)).sort((a, b) => a.home - b.home);
-        for (const { x, y, r, head, home } of this.markers) {
-            marker(ctx, x, y, r, home);
-            taken.add(x - r, head - r, x + r, head + r);
-            const foot = gap(x, y, 6) - 3; // to clear the tip, or the ring around it
-            taken.add(x - foot, Math.min(head, y - foot), x + foot, y + foot);
+        // Where the family lived this year: their faces over the town. The family's other places get rings,
+        // a little smaller when zoomed out
+        const size = Math.min(1, Math.max(.8, .55 + this.scale * .8)), R = Math.round(Math.min(24, Math.max(16, 15 + this.scale * 8)));
+        const groups = new Map();
+        for (const { person, place } of this.family?.residents(year) ?? []) {
+            if (!groups.has(place.id)) groups.set(place.id, { place, people: [] });
+            groups.get(place.id).people.push(person);
         }
-        this.markers.reverse();
+        const homes = [...groups.values()].filter(g => g.place.inside).map(({ place, people }) => {
+            const own = this.places.find(p => p.id === place.borders) ?? { name: place.name, at: place.spot }, [x, y] = this.toScreen(own.at);
+            return { ...own, region: own.region ?? this.region(own.at), people, home: true, r: R, x, y };
+        }).filter(({ x, y }) => within([x, y], 60));
+        const rings = this.places.filter(p => !homes.some(m => m.id === p.id)).map(place => {
+            const r = 8 * size, [x, y] = this.toScreen(place.at);
+            return { ...place, r, x, y, head: y };
+        }).filter(({ x, y }) => within([x, y], 40));
+        for (const { x, y, r } of rings) {
+            marker(ctx, x, y, r);
+            taken.add(x - r, y - r, x + r, y + r);
+        }
+        for (const m of homes) {
+            Object.assign(m, group(ctx, m.x, m.y, m.people, R, this.family.faces));
+            taken.add(m.x - m.half - 2, m.head - R - 3, m.x + m.half + 2, m.head + R + 3);
+            taken.add(m.x - 5, m.head, m.x + 5, m.y + 3);
+        }
+        // Family members far from the map stand at its west edge, toward America
+        const away = [...groups.values()].filter(g => !g.place.inside);
+        this.away = null;
+        if (away.length) {
+            const people = away.flatMap(g => g.people), r = R, half = (people.length - 1) * r * .81 + r + 1.5;
+            const x = 22 + half, y = Math.max(80, this.h * .5);
+            group(ctx, x, y, people, r, this.family.faces, false);
+            ctx.beginPath();
+            ctx.moveTo(6, y);
+            ctx.lineTo(15, y - 7);
+            ctx.lineTo(15, y + 7);
+            ctx.closePath();
+            ctx.fillStyle = DARK;
+            ctx.fill();
+            // Every American home of theirs was in Dakota, but say America if that ever changes
+            const title = away.every(g => /Dakota$/.test(g.place.today ?? '')) ? 'In Dakota' : 'In America', where = away.map(g => g.place.name).join(' and ');
+            ctx.font = `12px ${FAMILIES}`;
+            const wide = Math.max(half, ctx.measureText(where).width / 2 + 2, 45), tx = Math.max(x, wide + 8);
+            this.write([title], tx, y + r + 11, 14, 'bold', DARK);
+            this.write([where], tx, y + r + 27, 12, '', INK);
+            this.away = [Math.min(x - half, tx - wide) - 4, y - r - 4, Math.max(x + half, tx + wide) + 4, y + r + 34];
+            taken.add(...this.away);
+        }
+        this.markers = [...homes, ...rings];
         // A family place stands in for a town under its marker, as Brandenburg does for Berlin
         const towns = this.cities.map(city => ({ rank: city.rank, name: inYear(city.names, year), spot: this.toScreen(city.at) }))
             .filter(({ name, rank, spot }) => name && rank <= this.rank && within(spot, 0)
@@ -490,15 +564,21 @@ export class MapView {
             [x + gap, above], [x - gap, above], [x + gap, below], [x - gap, below]];
         const covered = ([cx, cy]) => taken.covered(cx - w - 1, cy - h, cx + w + 1, cy + h);
         const seen = spots.filter(([cx]) => cx - w > 0 && cx + w < this.w);
-        const [cx, cy] = seen.find(s => !covered(s)) ?? seen.sort((a, b) => covered(a) - covered(b))[0] ?? spots[0];
+        // Where the family lived is always named. Another place goes unnamed if every spot is taken
+        const free = seen.find(s => !covered(s));
+        if (!free && !home) return;
+        const [cx, cy] = free ?? seen.sort((a, b) => covered(a) - covered(b))[0] ?? spots[0];
         this.write([name], cx, land ? cy - 7 : cy, size, 'bold', home ? RED : INK);
         if (land) this.write([land], cx, cy + size * .6, 12, 'bold', BROWN);
         taken.add(cx - w - 2, cy - h, cx + w + 2, cy + h);
     }
 
-    // The family place whose marker is at a point on the screen
+    // The family place whose marker is at a point on the screen, or { away: true } for the family in America
     markerAt([px, py]) {
-        return this.markers?.find(({ x, head, r }) => Math.hypot(px - x, py - head) < r + 3);
+        if (this.away && px >= this.away[0] && px <= this.away[2] && py >= this.away[1] && py <= this.away[3]) return { away: true };
+        return this.markers?.find(({ x, y, head, r, half, home }) => home
+            ? Math.abs(px - x) < half + 2 && py > head - r - 3 && py < Math.max(head + r + 3, y + 2)
+            : Math.hypot(px - x, py - head) < r + 3);
     }
 
     controls() {

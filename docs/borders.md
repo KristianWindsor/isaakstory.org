@@ -11,7 +11,9 @@ Everything readable is in [story.json](../website/borders/data/story.json). A li
 - `names` holds the label of each state on the map, by its code.
 - `countries` holds the titles and rulers in the panel.
 - `events` holds the timeline. Its text and the `note` of a place can [link to articles](history.md#links-from-the-rest-of-the-site). An event with a `mark` also gets a label under the slider. If the labels don’t all fit, `order` in [main.js](../website/borders/js/main.js) decides which ones stay.
-- `places` holds the family’s places. `from` and `to` are the years the family lived there, when the place gets the large pin.
+- `places` holds the family’s places, which get rings on the map. `from` and `to` are the years the family lived there, and a link from an article opens the map in the `from` year.
+
+The faces show where each member of the family lived in the chosen year. They come from the globe's [journey.json](../website/globe/data/journey.json) and [places.geojson](../website/globe/data/places.geojson), so a change to someone's homes there shows on both maps. A globe place stands over the border map's place of the same ID in its `borders` field, and otherwise at its own coordinates. Homes beyond the map, in America, gather at its west edge.
 - `cities` holds the towns. A lower `rank` appears earlier when zooming in.
 
 ## Change the look

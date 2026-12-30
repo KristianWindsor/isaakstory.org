@@ -302,6 +302,17 @@ h2 {
 #story h2 { margin: 10px 0 8px; font: 400 25px/1.2 var(--serif); }
 #story #text { margin: 0; }
 
+#residents { margin: 0; padding: 0; list-style: none; }
+#residents li > * { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 6px; border: 0; border-top: 1px solid #ece2cf; border-radius: 0; background: none; color: var(--ink); font: 15px/1.35 var(--serif); text-align: left; }
+#residents li:first-child > * { border-top: 0; }
+#residents button:hover { background: var(--soft); }
+#residents b { display: block; color: var(--dark); font: 600 15px/1.3 var(--sans); }
+#residents small { display: block; color: var(--quiet); font: 14px/1.4 var(--sans); }
+#family-note { margin: 10px 0 0; font: 14px/1.4 var(--sans); color: var(--quiet); }
+#family-note:empty { display: none; }
+.face { display: inline-grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 50%; overflow: hidden; border: 3px solid var(--color); background: #efe4cd; color: var(--dark); font: 400 19px/1 var(--serif); }
+.face img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
 #titles { margin: 0; }
 #titles div { position: relative; padding: 9px 0 9px 26px; border-top: 1px solid #ece2cf; }
 #titles div:first-child { border-top: 0; padding-top: 0; }

@@ -11,6 +11,8 @@
     <link rel="stylesheet" href="/history/links.css">
     <link rel="preload" href="/borders/data/map.json" as="fetch" crossorigin>
     <link rel="preload" href="/borders/data/story.json" as="fetch" crossorigin>
+    <link rel="preload" href="/globe/data/journey.json" as="fetch" crossorigin>
+    <link rel="preload" href="/globe/data/places.geojson" as="fetch" crossorigin>
     <script type="module" src="/borders/js/main.js"></script>
 </head>
 <body>
@@ -51,6 +53,11 @@
                     <h2 id="title"></h2>
                     <p id="text"></p>
                 </div>
+            </section>
+            <section id="family" aria-labelledby="family-heading">
+                <h2 id="family-heading">The Isaaks</h2>
+                <ol id="residents"></ol>
+                <p id="family-note"></p>
             </section>
             <section aria-labelledby="titles-heading">
                 <h2 id="titles-heading">Names and rulers</h2>
