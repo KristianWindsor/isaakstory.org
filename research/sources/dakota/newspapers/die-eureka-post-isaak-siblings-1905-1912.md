@@ -4,7 +4,8 @@ source_type: translated_primary_source
 original_title: "Die Eureka Post, 1905–1912 — Josephine, Albert und Edward Isaak"
 original_language: de
 language: en
-source_url: "https://www.loc.gov/resource/sn99062854/1905-11-08/ed-1/?sp=5"
+source_url: "https://www.loc.gov/resource/sn99062854/1905-10-25/ed-1/?sp=4"
+source_url_1905_11_08: "https://www.loc.gov/resource/sn99062854/1905-11-08/ed-1/?sp=5"
 source_url_1906_06_06: "https://www.loc.gov/resource/sn99062854/1906-06-06/ed-1/?sp=5"
 source_url_1906_10_24: "https://www.loc.gov/resource/sn99062854/1906-10-24/ed-1/?sp=5"
 source_url_1910_01_20: "https://www.loc.gov/resource/sn99062854/1910-01-20/ed-1/?sp=5"
@@ -18,10 +19,15 @@ source_url_1912_03_21: "https://www.loc.gov/resource/sn99062854/1912-03-21/ed-1/
 source_url_1912_05_30: "https://www.loc.gov/resource/sn99062854/1912-05-30/ed-1/?sp=5"
 copyright: "Original issues in the U.S. public domain."
 place: "Eureka, South Dakota, and Minneapolis, Minnesota"
-scope: "Twelve excerpts in date order, one per issue. The first is the opening sentence of a music item, the second the heading and two paragraphs on the opening performances. The rest are complete local notices."
+scope: "Thirteen excerpts in date order, one per issue. The second is the opening sentence of a music item, the third the heading and two paragraphs on the opening performances. The rest are complete local notices."
 translation: "Unofficial AI-assisted translation from the checked German extracts, without fluent-reader review. A missing verb is supplied in brackets."
 related:
   - "die-eureka-post-isaak-siblings-1905-1912-de.md: German transcription."
+---
+
+<!-- source_page: 4 (1905-10-25) -->
+— On Tuesday, October 31, the newly formed Koch Symphony Orchestra will give a “Halloween Ball” in the city hall at Eureka. Tickets 50 cents.
+
 ---
 
 <!-- source_page: 5 (1905-11-08) -->

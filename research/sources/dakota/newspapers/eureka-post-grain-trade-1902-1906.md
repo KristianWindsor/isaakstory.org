@@ -28,7 +28,7 @@ copyright: "Public domain in the United States (published 1902–1906)."
 transcription: "Selected page 1 items in date order, located with Library of Congress OCR and checked against the scans. Intervening items omitted."
 note: "Both occurrences of Cream and the figures in the June 30, 1905 issue are as printed."
 related:
-  - "die-eureka-post-1905-05-10.md: the partners’ machinery advertisement."
+  - "die-eureka-post-isaak-keim-notices-1904-1910.md: the partners’ advertisements in the German edition, 1904–1905."
   - "../eureka-flour-feed-and-grain-1906-1907.md: the firm and partners in Polk."
 ---
 

@@ -12,6 +12,8 @@ relevance: "Gives a Chicago to Sioux City connection and the scheduled 6.16 arri
 transcription: "Selected passages from the Yankton scan, with station symbols omitted. The arrival time was rechecked on Library of Congress frame 0869 against the April 15 and 16 issues."
 source_url_scan: "https://tile.loc.gov/storage-services/service/ndnp/sdhi/batch_sdhi_bearcat_ver02/data/sn84022144/00415665441/1878041701/0869.jp2"
 alternate_url: "https://www.loc.gov/resource/sn84022144/1878-04-17/ed-1/?sp=3"
+related:
+  - "daily-press-and-dakotaian-1878-04-17-storm-and-landslide.md: the landslide that broke the line that day."
 ---
 
 # Daily Press and Dakotaian

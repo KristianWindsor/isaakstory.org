@@ -13,7 +13,7 @@ translation: "Unofficial AI-assisted translation from the German transcription, 
 note: "The board list gives the second ward twice. Uncertain names follow the German transcription."
 related:
   - "die-eureka-post-1904-04-13-city-council-de.md: German text of both notices."
-  - "die-eureka-post-1905-05-03.md: the following year's school board returns."
+  - "die-eureka-post-isaak-keim-notices-1904-1910.md: the elections of 1905 and 1906."
 ---
 
 # Notice of City Election.

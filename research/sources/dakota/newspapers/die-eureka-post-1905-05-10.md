@@ -9,7 +9,7 @@ place: "Eureka, McPherson County, South Dakota"
 period: "May 1905"
 scope: "Complete eight-page issue with international and national news, serialized fiction, Eureka-area news, and advertisements."
 relevance: "Includes notices about the Isaak family and their Sailer, Klein, and Bruntsch relatives, plus an Isaak & Gebrüder Keim advertisement."
-transcription: "AI-assisted transcription from the Library of Congress page scans (Fraktur), cleaned and re-paragraphed; damaged or illegible readings are marked [unleſerlich]."
+transcription: "AI-assisted transcription from the Library of Congress page scans (Fraktur), cleaned and re-paragraphed. Page 5, the roller mill advertisement on page 2 and the Isaak & Gebrüder Keim advertisement on page 8 were checked against the scans. The rest was not. The cartoons and jokes on page 8 are left out. Damaged or illegible readings are marked [unleſerlich]."
 pages: 8
 note: "Page 4 is out of focus, and pages 2, 6, and 7 required substantial reconstruction from damaged OCR and the scans."
 ---
@@ -918,7 +918,20 @@ Praktizirt in allen Staatsgerichtshöfen und vor dem Vereinigten Staaten Land-De
 
 ### Miſſouri River Linie. Soo-Fahrplan.
 
-Fährt jeden Tag in der Woche. E. A. Malloy, Agent, Artas, S. D.
+Fährt jeden Tag in der Woche.
+
+```text
+Weſtlich laufend               Oeſtlich laufend
+     No. 99.                        No. 98.
+Ab 3:00 Nachm     Wiſhek       A 11:55 Vorm
+   4:20   „       Aſhley         10:45   „
+   5:00   „       Venturia       10:00   „
+   5:50   „       Artas           9:00   „
+   6:40   „       Herreid         8:10   „
+An 7:25   „       Pollock      Ab 7:30   „
+```
+
+E. A. Malloy, Agent, Artas, S. D.
 
 ### Sehr wichtig für Farmer in der Umgegend von 30 bis 40 Meilen.
 
