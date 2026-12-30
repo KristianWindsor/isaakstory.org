@@ -569,7 +569,7 @@ async function start() {
   }
 
   const tour = new Tour({
-    tour: stops, sources, controls, album, finder, compact, say: hint,
+    tour: stops, sources, controls, album, finder, compact,
     beside: photo => finder.beside(photo, shown.life),
     year: () => shown.year,
     label: year => index.surveys.find(s => s.year === year).label,
