@@ -26,9 +26,11 @@ Use these questions twice. While outlining, decide where the reader should spend
 
 **Let people want different things.** In [The Locked Wells](../website/novel/chapter09-the-locked-wells.md), Louise needs to see the scissors for herself. Gottlieb already has the rope around the chest twice. He has to start the knot over. Let the joke end there. Give children age-appropriate speech, neighbors work of their own and officials ordinary manners. Resist giving everyone a clever reply or turning an official into a spokesman for the injustice.
 
-**Keep the awkward seconds.** In [The Capping](../website/novel/chapter05-the-capping.md), Karl knows his answer long before he can say it. A short prayer, a ring caught at a knuckle and a drop of meltwater belong to this particular wedding. Let Lutheran faith enter daily work, fear and joy as naturally as it does here. Allow the physical truth of intimacy, sickness, violence and grief. Choose the detail the character cannot help noticing.
+**Keep the awkward seconds.** In [The Capping](../website/novel/chapter05-the-capping.md), Karl knows his answer long before he can say it. A short prayer, a ring caught at a knuckle and a drop of meltwater belong to this particular wedding. Let Lutheran faith enter daily work, fear and joy as naturally as it does here.
 
 ## What can the reader supply?
+
+**Know where to stop.** Leave gore and explicit sexual detail off the page. Choose the detail the character cannot help noticing. On their wedding night, Elisabeth warms Karl's thumb where the torn mitten let the cold through. In [The Corporal](../website/novel/chapter23-the-corporal.md), Albert dreads the squeak of the dressing cart as it moves from bed to bed.
 
 **Take out the explanation and reread.** In [The Same Stars](../website/novel/chapter08-the-same-stars.md), Gottlieb turns at the sound of his uncle singing. We know whose voice he thought he heard. The next morning two brothers fasten a strap together. A sentence explaining grief or announcing a new head of the family would compete with those actions. Keep an inner thought if it changes how we read the next choice.
 
