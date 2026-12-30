@@ -26,6 +26,8 @@ related_ids:
   - andreas-isaak-c1751
   - karl-isaak-1796
   - louise-struempske-isaak-1799
+  - tarutino-bessarabia
+  - kulm-north-dakota
 ---
 
 # Founding Kulm on the Kogilnik

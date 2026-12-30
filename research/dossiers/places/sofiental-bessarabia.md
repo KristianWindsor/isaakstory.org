@@ -30,6 +30,7 @@ related_ids:
   - akkerman-bessarabia
   - sofiental-rent-dispute-1873
   - louise-schulz-isaak-1838
+  - vaderland-1872
 ---
 
 # Sophiental, Akkerman district, Bessarabia

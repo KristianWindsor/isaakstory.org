@@ -12,6 +12,7 @@ related_ids:
   - "caroline-leischner-isaak-1871"
   - "magdalena-schneider-isaak-1906"
   - "clarence-isaak-1929"
+  - "kulm-north-dakota"
 dates: "26 December 1900 – 14 August 1974"
 places:
   - "McIntosh County, North Dakota"

@@ -16,6 +16,7 @@ related_ids:
   - "bessarabia-to-dakota-1874"
   - johann-isaak-1842
   - "eureka-south-dakota"
+  - parkston-south-dakota
 dates:
   - "1878–1888"
 places:

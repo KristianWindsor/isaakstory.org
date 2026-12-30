@@ -17,13 +17,14 @@ related_ids:
   - eureka-banks-1887-1937
   - zion-lutheran-church-eureka
   - eureka-south-dakota
+  - sally-roesch-wagner-1942
 ---
 
 # The Roesch family from Glückstal to the Dakotas
 
 Last researched 2026-12-29.
 
-[Eva](../people/eva-roesch-isaak-1900.md) was the eldest of the **seven known surviving South Dakota children** of [Friedrich Rösch](../people/friedrich-roesch-1867.md) and [Rosina Trefz](../people/rosina-trefz-roesch-1869.md). The two older children who crossed in 1898 were John and Rose. John’s son Melvin, Fred junior’s daughter Sally and Eva’s daughter Allegra left accounts of life on the farm. The 1900 household also had an **adopted daughter Christina**, 13.[^home][^birth][^archive][^oral][^memoir]
+[Eva](../people/eva-roesch-isaak-1900.md) was the eldest of the **seven known surviving South Dakota children** of [Friedrich Rösch](../people/friedrich-roesch-1867.md) and [Rosina Trefz](../people/rosina-trefz-roesch-1869.md). The two older children who crossed in 1898 were John and Rose. John’s son Melvin, Fred junior’s daughter [Sally](../people/sally-roesch-wagner-1942.md) and Eva’s daughter Allegra left accounts of life on the farm. The 1900 household also had an **adopted daughter Christina**, 13.[^home][^birth][^archive][^oral][^memoir]
 
 **Resume here.** First get the Roesch passport, immigration papers and the full [letter to Jakob](../people/rosina-trefz-roesch-1869.md#a-letter-to-jakob). Then try New York **T715 roll 36**, especially the *Kaiser Friedrich* on 20 October 1898. Look for the Jutzys as well as the two children and Christina. This could settle the last residence and person they were joining. See [archive locators](#papers-photographs-and-recordings) and [the early Eureka connections](#before-the-isaak-wedding).[^cross][^archive]
 
