@@ -10,31 +10,31 @@ From the top of the Kulm hill, a wolf hunt looked a great deal like standing sti
 
 Gottlieb had been standing still for most of an hour. The mare had been eating for all of it. Now and then she lifted her head, looked down the empty slope, and put it back down.
 
-Below them the ground fell away into burian, the dead weeds of last summer, grey and taller than a man. They grew all the way down to the reeds in the hollow. The dry stalks rattled in the wind. Two hundred paces to his left, Wilhelm Schulz sat on his father's horse. Two hundred paces to his right, cousin August waited on his own. Beyond them, more riders stood along the ridge. Wilhelm Leischner had put them there one by one and told each of them to stay.
+Below them the ground fell away into burian, the dead weeds of last summer, gray and taller than a man. They grew all the way down to the reeds in the hollow. The dry stalks rattled in the wind. Two hundred paces to his left, Wilhelm Schulz sat on his father's horse. Two hundred paces to his right, cousin August waited on his own. Beyond them, more riders stood along the ridge. Wilhelm Leischner had put them there one by one and told each of them to stay.
 
-The bailiff had come down the street at dusk the night before, calling at every gate. Riders, beaters, hunters, at the village office at eight. Two lambs gone in two nights, and a colt found in the hollow with its belly opened. At supper his father had said, "Gottlieb takes the mare," and nothing more.
+The bailiff had come down the street at dusk the night before, calling at every gate. Riders, beaters, hunters, at the village office at eight. Two lambs gone in two nights, and a colt found in the hollow with its belly opened. At supper his father had said, “Gottlieb takes the mare,” and nothing more.
 
 This morning in the yard, Gottlieb had lifted the saddle onto her back. She had walked him halfway to the shed while he tried to buckle the strap beneath her belly.
 
-"She thinks it's breakfast," his little brother August had said from the fence.
+“She thinks it's breakfast,” his little brother August had said from the fence.
 
-"She thinks everything is breakfast."
+“She thinks everything is breakfast.”
 
 His mother had come out and straightened his cap, then straightened it again. It had been Gottfried's cap.
 
-"God go with you," she had said.
+“God go with you,” she had said.
 
 His father had tested the strap with two fingers. Once Gottlieb was on her back, he had handed up the stick from beside the door, the one for the night watch. It was oak, as thick as Gottlieb's wrist, worn dark where hands had held it. It was heavier than it looked.
 
-"You're not there to catch it. You're there so it can't get past you. If she runs, let her run. And bring her home on the same legs she left on."
+“You're not there to catch it. You're there so it can't get past you. If she runs, let her run. And bring her home on the same legs she left on.”
 
 Outside the village office, cousin Christian had been turning his tall chestnut in tight circles to show what she could do.
 
-Louise Schulz had pushed between the horses with the bread her brother had forgotten. She had looked up at Gottlieb and said, "Bring me back its wool."
+Louise Schulz had pushed between the horses with the bread her brother had forgotten. She had looked up at Gottlieb and said, “Bring me back its wool.”
 
-"Wolves don't have wool."
+“Wolves don't have wool.”
 
-"Then bring me whatever they have."
+“Then bring me whatever they have.”
 
 Now he sat with the stick across his knees. The wind found the sweat under his cap and turned it cold. Down in the hollow, three vultures rose from the reeds and circled slowly. That was where the colt was. By the mare's feet a ground squirrel sat up, whistled at him, and dropped out of sight.
 
@@ -50,7 +50,7 @@ Below him, the burian was moving.
 
 ---
 
-The tops of the stalks parted and closed in a line coming up the hill. Then something yellow-grey came out onto the open grass. Gottlieb's first thought was *dog*. His second was that no dog ran like that: low and level, its head thrust forward, its tail straight out behind. It was smaller than he'd expected, no bigger than a sheepdog. It ran as though the hill belonged to it.
+The tops of the stalks parted and closed in a line coming up the hill. Then something yellow-gray came out onto the open grass. Gottlieb's first thought was *dog*. His second was that no dog ran like that: low and level, its head thrust forward, its tail straight out behind. It was smaller than he'd expected, no bigger than a sheepdog. It ran as though the hill belonged to it.
 
 It was heading for the gap between him and Wilhelm.
 
@@ -66,7 +66,7 @@ She wasn't facing home. She was facing the wolf.
 
 Her ears were flat. She stretched her neck out low and gave a squeal like a door on a bad hinge. He had never heard that sound from her, in all the years she had carried sacks and children and him. Perhaps she had faced a wolf before, out with the village herd.
 
-The wolf was still heading for the gap. Gottlieb turned the mare downhill to meet it. She pulled against the rein.
+The wolf was still heading for the gap. The mare took a step downhill. Gottlieb felt the rein go taut.
 
 *If she runs, let her run.*
 
@@ -76,7 +76,7 @@ She charged down the slope, faster than he had ever known her to go. Gottlieb le
 
 It turned across the slope toward cousin August, who was already riding down to meet it with his stick out.
 
-"Down!" August shouted. "Keep it down!"
+“Down!” August shouted. “Keep it down!”
 
 The wolf turned again, downhill, back toward the beaters and the dirt road where the wagons waited. Gottlieb and August went after it side by side. The mare's hooves slid on the wet clay, caught, slid again. Mud spattered his trousers. He had both hands in her mane and the stick clamped under one arm, and he could not have hit anything if the wolf had stopped and asked him to.
 
@@ -108,11 +108,11 @@ There was a dull crack. The wolf fell on its side. Gottfried struck again. One h
 
 Men were shouting. Gottlieb slid off the mare and stood holding her rein. His knees shook.
 
-There were burrs in the wolf's coat and ticks in its ears as fat and grey as peas. Its tongue lay in the dirt with grit on it.
+There were burrs in the wolf's coat and ticks in its ears as fat and gray as peas. Its tongue lay in the dirt with grit on it.
 
 Gottfried wiped the club on the grass. He came over, put his hand on the back of Gottlieb's neck the way their father did, and shook him once.
 
-"It's dead," he said. "You can stop looking at it."
+“It's dead,” he said. “You can stop looking at it.”
 
 ---
 
@@ -122,39 +122,35 @@ Then they came back over the ridge and down into Kulm, shouting. The horses stea
 
 Louise was at the Schulz gate. She looked straight at the wolf as it went past. Then she searched the riders until she found Gottlieb.
 
-He brought the mare alongside the wagon, leaned over, and pulled a tuft of fur from the wolf's neck. It felt coarse and greasy between his fingers. He held it down to her.
+He caught up with the wagon, leaned over, and pulled a tuft of fur from the wolf's neck. It felt coarse and greasy between his fingers. He rode back to the gate and held it down to Louise.
 
 She took it and rubbed it between her finger and thumb.
 
-"It isn't wool," she said.
+“It isn't wool,” she said.
 
-"I told you."
+“I told you.”
 
-She closed her hand around it. "It'll do."
+She closed her hand around it. “It'll do.”
 
 Behind her, Wilhelm stood holding his horse, which had run exactly as far as its own yard and then stopped to be caught.
 
-"You screamed," Wilhelm said.
+“You screamed,” Wilhelm said.
 
-"I shouted."
+“I shouted.”
 
-"I heard you from the other end of the hill."
+“I heard you from the other end of the hill.”
 
-"You *were* at the other end of the hill. You were halfway home."
-
-Cousin August, riding past, said without turning his head, "He closed the gap," and rode on.
-
-Wilhelm opened his mouth, then shut it.
+“You *were* at the other end of the hill. You were halfway home.”
 
 At the village office they pulled Gottfried off his horse and threw him in the air three times, with a roar each time. Then the mayor climbed onto the wagon and sold the hide. Old Graumann bought it and sent a boy to his cellar for wine.
 
 Cousin Christian came down the middle of the street on foot, mud to his knees and his cap in his hand. The chestnut was already tied at the hitching rail, eating someone else's hay.
 
-"Christian! Your horse beat you home!"
+“Christian! Your horse beat you home!”
 
 Christian looked at the chestnut. The chestnut did not look at Christian.
 
-"She wanted to tell it first," he said.
+“She wanted to tell it first,” he said.
 
 They threw him in the air too, for that.
 
@@ -164,33 +160,33 @@ His father was at the gate.
 
 Gottlieb had known he would be. It still caught in his throat to see him there, hands behind his back, watching the street for a brown mare. He looked at Gottlieb once. Then he looked at the mare.
 
-"How is she?"
+“How is she?”
 
-"She ran."
+“She ran.”
 
 Gottlieb slid down.
 
 His father took the rein and ran a hand down each of her legs, feeling for heat. The mare put her nose against his shoulder and left it there.
 
-"Hm," his father said. "Same legs." He straightened and laid a hand on her neck. "Leischner came by. He says you closed the gap."
+“Hm,” his father said. “Same legs.” He straightened and laid a hand on her neck. “Leischner came by. He says you closed the gap.”
 
-"She did," Gottlieb said. "I stayed on."
+“She did,” Gottlieb said. “I stayed on.”
 
 His father nodded and handed back the rein.
 
-"Rub her down. All of her. Then you can eat."
+“Rub her down. All of her. Then you can eat.”
 
 His younger brothers came running from the house as he pulled a handful of straw from the stack.
 
-"Did you see it?" August asked.
+“Did you see it?” August asked.
 
-"Did you hit it?"
+“Did you hit it?”
 
-"Gottfried did."
+“Gottfried did.”
 
-"Was it as big as the camel?" Johann asked.
+“Was it as big as the camel?” Johann asked.
 
-"Not quite."
+“Not quite.”
 
 Gottlieb went to work on the mare's shoulder, where the sweat had dried in white lines. The straw rasped over her coat. He told them as he worked, beginning with the wolf coming up through the weeds. He left out the part where he had hung off the mare with his face over the ground. Johann made him tell the bit about Christian's horse twice.
 

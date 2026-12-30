@@ -34,7 +34,7 @@ Jacob stood in the doorway, a chain of melting snow down the front of the clean 
 
 “He'll buy them.”
 
-“He's been in the stable half the evening,” Louise said. “Did you say goodbye to them, Jacob?”
+“You've been out there half the evening,” Louise said. “Did you say goodbye to them, Jacob?”
 
 His son looked down at the wet front of his shirt. “I thought I'd have till spring.”
 
@@ -216,7 +216,7 @@ Daniel gave a low whistle.
 
 “Fetch the papers. I'll show you.”
 
-They went into the house. Jacob wanted to know what they paid for threshing in Dakota and David wanted to know how many days' work a man could count on getting before the frost. The letter from Johann gave the wages on one farm for one week. David used that figure all the way down the page.
+They went into the house. David spread the papers out on the table. Jacob wanted to know what they paid for threshing in Dakota and David wanted to know how many days' work a man could count on getting before the frost. The letter from Johann gave the wages on one farm for one week. David used that figure all the way down the page.
 
 “You'll have to take Sundays out,” Gottlieb said.
 
@@ -240,7 +240,7 @@ Louise turned around. “Where?”
 
 “Wherever they'll have me. I'll get my keep and my wages too. That's another one toward the plow.”
 
-“I thought you'd stay with your mother.”
+“I thought you'd stay with your mother,” Gottlieb said.
 
 “So did I,” Louise said.
 
@@ -378,7 +378,7 @@ The woman ran a hand along the edge. “It's too long, anyway. It won't go in be
 
 They went over to the woman's house to settle where the table should go. When they came back the woman had agreed to the price and Louise had agreed to take part of it in bread for the journey. The two husbands carried the table over and spent the rest of the afternoon moving the woman's bed.
 
-For two days afterward they were setting out to put things on the table and finding themselves in the middle of the room with a dish in their hands.
+For two days afterward Gottlieb kept setting out to put things on the table and finding himself in the middle of the room with a dish in his hands.
 
 ---
 

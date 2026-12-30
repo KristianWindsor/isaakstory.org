@@ -116,11 +116,11 @@ When she could sit up again Regina was squatting in front of her holding her bon
 
 She went back.
 
-Her sister Maria was coming the other way with her little Johann at her breast. She'd had to step out into the passage to feed him.
+Her sister Maria was coming the other way with her little boy Johann at her breast. She'd had to step out into the passage to feed him.
 
 “What's the matter?” Louise asked.
 
-“The minute she hears him start to swallow, up it all comes again. I've had to change my skirt twice.”
+“The minute Mutter hears him start to swallow, up it all comes again. I've had to change my skirt twice.”
 
 “Where's Friederike?”
 
@@ -210,7 +210,7 @@ It came to her as clearly as though somebody in the next berth had spoken. *I ma
 
 She got her finger into the baby's mouth and felt along the gums. There was a new tooth coming in at the back. The child stirred, sucked at her finger and settled down again.
 
-Below her, somewhere in the dark, Gottlieb began to say the Vater unser.
+From a lower berth in the dark, Gottlieb began to say the Vater unser.
 
 He had got as far as daily bread when she heard her father's deep voice come in with him. Then the girls, one of them a little ahead of the others. A woman across the aisle took it up. By the last petition there were people praying well down toward the stairs.
 
@@ -282,7 +282,7 @@ They sat a long while after the children had gone off to find something to eat. 
 
 “She was figuring how many lengths of well rope she'd have to tie together to get a bucket down there.”
 
-A long swell lifted them. Beyond it was another, and another, farther than she could see.
+A long swell lifted them.
 
 “Did you hear the boys the other day?” he asked. “When we lost sight of England?”
 
@@ -364,7 +364,7 @@ Louise nodded.
 
 ---
 
-On Tuesday, the ninth of April, Louise was down below with Emilie when she heard somebody calling that there was ice ahead.
+On Tuesday, the ninth of April, Louise was below with Emilie when she heard somebody calling that there was ice ahead.
 
 She got to the stairs just as Regina came pushing her way down. A woman was having a baby in the next compartment. They wanted something to wrap it in. Where was the piece of flannel they'd bought in Bremen?
 

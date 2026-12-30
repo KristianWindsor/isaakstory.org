@@ -18,9 +18,9 @@ David woke to the sound of his uncle's voice in the yard. He had been sent out t
 
 In August's cart there was a sack of oats under the seat, a basket of food big enough to feed everybody in the house and a bundle of bedding on top of it. August shook the bedding out and spread it over the straw for the old people. He had turned considerably grayer since David had seen him last and grown a handsome mustache that came down over the corners of his mouth. In the time it took them to get the first trunk up, David saw him bite it twice.
 
-“Do you want the other one here too?” David asked.
+“Do you want the other one on the wagon too?” David asked.
 
-“Put it in mine. Have you got anything worth stealing in it?”
+“Put it in my cart. Have you got anything worth stealing in it?”
 
 “My Sunday suit.”
 
@@ -34,7 +34,7 @@ His grandmother wanted down.
 
 “I know where we're going. Let me down.”
 
-Friedrich jumped out to help her. She made him get the other foot out from under her skirt and stood a minute holding on to him. Then she went into the house.
+Wilhelm's son Friedrich jumped out to help her. She made him get the other foot out from under her skirt and stood a minute holding on to him. Then she went into the house.
 
 David climbed up to sit with his grandfather. His cousins were finishing their breakfast in the back of the wagon and he got the last of a sausage off Daniel Schulz for the promise of a turn driving. From up there he could see clear through the open door into the room where they had all slept on the floor last night. His mother had the baby on one arm. With the other she was helping her mother tie her shawl under her chin.
 
@@ -56,7 +56,7 @@ They were up past the well before David could get Jacob's attention. Jacob felt 
 
 “I'll be damned,” Jacob said. “I was going to give him that last night.”
 
-He got over the side while the wagon was moving and ran back down the hill. David saw him pull the awl out from under his belt and put it in Bühler's hand. Bühler was laughing. Then Bühler turned his brother around by the shoulders and gave him a great push up the road.
+He got over the side while the wagon was moving and ran back down the hill. David saw him pull the awl out from under his belt and put it in Bühler's hand. Bühler was laughing. Then Bühler turned Jacob around by the shoulders and gave him a great push up the road.
 
 ---
 
@@ -112,7 +112,7 @@ They stood at the back watching August. For a long while he stayed right where h
 
 “No. It's down in the hollow.”
 
-“Even if you stood on the box?”
+“Even if you stood on the trunk?”
 
 “Even then.”
 
@@ -252,7 +252,7 @@ The woman ladled out the soup, put a great dollop of cream in the middle and ask
 
 David ran back with the soup slopping over his knuckles. The train on the other side of the platform pulled out.
 
-He had time to eat a bowl himself, get his money back and stand around with the other young fellows looking at a wagonload of guns on a flatcar. When he got back in, Martin was telling one of his stories. David had heard it twice since Odessa. He sat down to hear the end of it a third time. Martin did the voice of the pastor so well that even his grandfather, who disapproved of the story, took his pipe out of his mouth to laugh.
+He took Martin his soup. There was time to have a bowl himself, return the spoon, get his money back and stand around with the other young fellows looking at a wagonload of guns on a flatcar. When he got back in, Martin was telling one of his stories. David had heard it twice since Odessa. He sat down to hear the end of it a third time. Martin did the voice of the pastor so well that even his grandfather, who disapproved of the story, took his pipe out of his mouth to laugh.
 
 They slept sitting up that night. He woke with a terrible pain in his neck and somebody's hot little hand inside his shirt. He worked his chin up off his chest. Emilie was curled into his side, her bad foot in his coat pocket.
 
@@ -280,7 +280,7 @@ His father unbuckled the strap of the Bible box and passed it across the sleepin
 
 “They ran them straight down into the ship. They had a wooden trough all the way down there.”
 
-He had been awake thinking about it.
+His father had been awake thinking about it.
 
 ---
 

@@ -2,146 +2,306 @@
 
 # Pig Feet
 
-Daly City, California — 1971
-
-*By the early 1970s, the Isaak family's westward migration had 
-come to rest in Daly City, California — a suburb of identical 
-pastel houses on the foggy hills above the Pacific...*
-
-*In 1971, she found one.*
+Daly City, California — September 1971
 
 ---
 
-**The Ministries**
+Allegra could hear herself talking in the front room.
 
-Allegra started a radio ministry.
+She was in the kitchen with her hands in the dishwater. There was a little hiss, a click, and her own voice began again at the beginning of the sentence. This time it got as far as the word *shepherd* before it stopped.
 
-It was not a large operation — not the kind of broadcast that reaches millions, not the kind with a studio and a staff and a toll-free number scrolling across the bottom of a television screen. It was Allegra, with a microphone and a script she had written herself, speaking into the air the way her great-great-grandfather Gottlieb had spoken into the darkness of a rocking chair at midnight in 1913 — directly, without apology, to a God she believed was listening and to an audience she hoped was too.
+“Kim, leave that alone.”
 
-She had been writing all her life. She had studied writing at Stanford. She had composed music, designed window displays, taught English to a German nanny, played a pipe organ that vibrated in her sternum. But the radio ministry was different. It was the first time she had used her voice — her actual, physical voice — to do the thing the Isaaks had been doing since Brandenburg: carry the faith forward, across whatever distance was required, to whoever was willing to hear it.
+“I'm trying to make you go faster.”
 
-That same year, she and Jack founded Grace Bible Church of Daly City. It started small — a handful of families meeting in a living room, the way David Isaak had started the Lutheran congregation in Mercer County with a handful of homesteaders in a schoolhouse. The Isaaks had been founding churches for three generations. It was, apparently, in the blood.
+She dried her hands and went in.
 
-In 1972, Allegra started the San Francisco Christian School. Because when you have built a church and a radio ministry and raised six children and graduated from Stanford with honors, the obvious next step is to build a school. The Isaaks did not do things halfway. They never had. Gottlieb had broken fifty acres of virgin prairie in his first year. Albert had designed a clothing store that belonged on Fifth Avenue. Allegra built institutions the way her ancestors had built sod houses — with whatever materials were at hand, on whatever ground was available, and with the absolute conviction that the thing being built was necessary.
+Kim was sitting on the floor with the tape recorder between her knees. On the sofa Jack had the enrollment papers for San Francisco Christian School spread out in piles. A few had slipped to the floor. His shoe was holding one down.
 
----
+“Do I go too slowly?” she asked him.
 
-**The Van — Summer 1973**
+“Do you want me to answer that in front of the children?”
 
-And then Allegra decided to take the whole family to Europe.
+“I meant on the tape.”
 
-All eight of them. Jack, Allegra, Mike, Mark, Connie, Davey, Scotty, and Kim — ages twenty-one down to seven — packed into a rented Volkswagen van with a sliding door that would become, over the course of six weeks, the most important architectural feature of their lives.
+“I know what you meant.”
 
-The trip was missionary in purpose. Jack and Allegra were exploring opportunities for overseas ministry — looking for contacts, visiting churches, scouting locations where the work they had been doing in Daly City might be needed and welcomed. The children understood this in theory. In practice, what they understood was that they were driving across Europe in a van with seven other people who did not bathe.
+He put down the sheet he'd been reading. “Play it for her, Kim.”
 
-They flew to London. They rented the van. They bought a budget guidebook — the kind that promised Europe on five and ten dollars a day — and they did everything in it. Everything. If the guidebook said a castle was worth seeing, they saw it. If it said a cathedral was free, they entered it. If it said a public park had a view, they found the view and stood in it and took a photograph and got back in the van.
+Allegra sat down on the floor beside her daughter. She listened to herself read the first verse of the twenty-third Psalm. Then there was a silence. She heard the refrigerator come on.
 
----
+“Is that on the tape?” she asked.
 
-**England and Scotland — Two Weeks**
+“Yes,” Kim said.
 
-They started in England. In a public square — the kind of cobblestoned plaza where street performers gather and tourists stop and pigeons strut with the confidence of animals who have never been told they are unwelcome — the entire McBirney family set up and played music.
+She listened a little longer.
 
-All of them. Jack and Allegra and every child who could hold an instrument or carry a tune, performing for the crowd the way Albert had performed with his cousins in the Eureka band, the way Gottlieb had sung hymns in the schoolhouse in Kulm. The music was in the family the way the farming had once been in the family — not a talent but a trait, passed down through the generations like blue eyes or stubbornness or the inability to sit still when there was work to be done.
-
-The English were polite about it. The English are polite about everything.
-
-Scotland was rain and hills and the particular greenness of a country that has never experienced a drought and cannot imagine one. They drove the van through valleys so narrow that the road was the valley, and the sheep on the hillsides watched them pass with the flat, philosophical stare of animals who have seen tourist vans before and are not impressed.
+There was the refrigerator again, this time in the kitchen.
 
 ---
 
-**The Continent — Four Weeks**
+They'd been back from Newfoundland a little over a year. Jack and the board had got the school open that September in rooms at First Covenant Church in San Francisco. On Sunday there were chairs to set out at home for the little group that met for Bible study, and on Monday there were always a few things left behind. A Bible, a sweater, once a single small rubber boot.
 
-They crossed the Channel and entered a world that was larger, older, and more confusing than anything the guidebook had prepared them for. France. Austria. Switzerland. Holland. Italy. Spain. The van became a house on wheels — sleeping quarters, dining room, changing room, argument chamber, and mobile embassy of the McBirney family to the nations of Western Europe.
+She did most of her writing early in the morning, while the house in Daly City was quiet. When she wrote something she meant to read aloud she went back over the page with a pencil, putting in long dashes where she wanted to pause and drawing a line under a word here and there. If a sentence gave her trouble twice she cut it out.
 
-They did not bathe. This is not an exaggeration. Bathing, in a VW van with eight people and a budget that measured its daily expenditure in single digits, was a luxury that ranked somewhere below fuel and food and the five-franc admission to the Eiffel Tower, which was one of the few things they actually paid for. Occasionally they found public showers — five-minute affairs, coin-operated, lukewarm at best — and they lined up and took turns with the efficiency of a family that has learned to do everything in formation. Every few days they splurged on a hotel room, and the scramble for the bathroom was competitive in a way that would have impressed the fly-killing cousins of McPherson County.
+There were people she could write to easily enough. Mama, for instance. She could see her sitting at the kitchen table in Santa Barbara with the pages spread out beside her cup. For the radio she had to pick somebody to talk to before she could get a word down. Some mornings, working on a script for *A Time for Sharing*, she picked Mama.
 
-The older kids — Mike and Mark — took turns driving, with Jack navigating from the passenger seat using a large paper map that folded and unfolded with the reluctant cooperation of a document that had been folded and unfolded too many times. The map became a character in its own right — consulted, argued with, blamed for wrong turns, and occasionally held upside down, which explained certain detours through villages that the guidebook had not mentioned because they were not worth mentioning.
+The trouble with the piece about the shepherd was that she wanted to put her grandfather in it.
 
-Scotty had sandals. Bad sandals — the kind that expose every toe and offer no protection from the dust and dirt and cobblestones and general filth of six weeks of European travel on foot. His feet got dirtier and dirtier. The dirt was not the ordinary dirt of a child who has been playing outside. It was the accumulated grime of multiple nations — French dirt, Austrian dirt, Swiss dirt, Italian dirt, layered and compressed until his feet were a geological record of the trip itself.
+She'd been three when he died. There were things she knew about him because Mama had told her and things she knew from the photograph. She could have drawn the fold in his coat where the lamb's feet came out. What she wanted was the sound he made to call the sheep when he took her out to see them.
 
-His siblings called him Pig Feet.
+She telephoned her mother.
 
-"I don't want to sit next to Scotty and his pig feet\!" became the rallying cry of the van, the daily objection, the hill upon which sibling diplomacy died and was reborn every morning. Scotty sat on the floor. The sliding door was kept open while they drove — not for the scenery, though the scenery was spectacular, but for the air, because eight unwashed people in a Volkswagen van in July produce an atmosphere that the Geneva Convention should have addressed.
+“Did he whistle?” she asked.
 
----
+“Who?”
 
-**The Castles**
+“Grandpa Roesch. For the sheep.”
 
-When they saw a castle, they pulled over.
+There was a pause on the line. “Allegra, it's seven o'clock.”
 
-This was not a policy. It was a compulsion. The European countryside was littered with castles — crumbling stone towers on hilltops, walled estates behind iron gates, medieval ruins rising from fields like the bones of a civilization that had been enormous and was now decorative. The McBirneys could not pass one without stopping. They parked the van, climbed out, and approached the castle with the cheerful determination of a family that has confused tourism with a constitutional right.
+“I know. I'm sorry.”
 
-Many of the castles were on private property. The McBirneys did not always notice this, and when they did notice, they did not always care, because the castle was *right there* and the fence was *not very high* and the sign — if there was a sign — was in a language they did not read. They trespassed. They explored. They took photographs. And then a groundskeeper or a farmer or an actual aristocrat would appear, speaking rapidly in French or German or Italian, and the McBirneys would smile apologetically and retreat to the van with the particular grace of a family that has been kicked off private property before and has developed a system for it.
+“Your father's been up since five. Hang on.”
 
----
+She heard the receiver go down on something hard. Then her father's voice, some distance away, asking what she wanted. A little later he came on the line.
 
-**Innsbruck**
+“Hello, honey.”
 
-In Innsbruck, Davey wandered off.
+“Daddy, did Grandpa whistle for the sheep?”
 
-He was fourteen. He had the Isaak tendency toward independence and the teenager's conviction that he was perfectly capable of navigating a foreign city without assistance. He left the group — to look at something, to explore a street, to follow a sound or a smell or the simple magnetic pull of a direction that seemed more interesting than the one the family was going — and then he was gone.
+He thought a while. Then he whistled into the telephone so sharply she had to hold it away from her ear.
 
-There was no way to contact him. No cell phones. No pagers. No technology of any kind that could bridge the gap between a fourteen-year-old boy and his family in a city of a hundred thousand people where nobody spoke his language. Jack and Allegra split up. The older kids fanned out. They searched the streets, the squares, the churches, the parks, the train station, the places a fourteen-year-old might go and the places he might not, and the hours passed — one, two, three, four, five — and the panic that every parent carries in the back of their mind, the panic that is always there and is usually wrong, was no longer in the back of anyone's mind.
+“Like that?”
 
-Six hours later, they found him sitting on the steps of a building in the center of town, calm and unbothered, with the serene expression of a boy who has spent an interesting afternoon in Innsbruck and does not understand what all the fuss is about.
+“I don't know,” she said. “Is that how he did it?”
 
-The fuss was considerable.
+“That's how I did it.”
 
----
-
-**Holland**
-
-In Holland, on the day before they were scheduled to leave, they discovered a camping supply store.
-
-The van was full. It had been full since France and had become fuller in every country — souvenirs, brochures, clothing that had been washed and clothing that had not, the paper map, the guidebook, the instruments, and the accumulated debris of six weeks of family travel at close quarters. There was no room for anyone to sleep comfortably, and there had not been room for several countries.
-
-The camping store had display tents — set up outside, fully assembled, the kind of demonstration models that are meant to be admired and not inhabited. The McBirneys parked the van, took the pillows from the car, walked into the display tents, and went to sleep.
-
-It was, in hindsight, one of the great triumphs of McBirney logistics — the moment when the family's refusal to spend money intersected with the camping industry's refusal to lock up its display models, and both sides got what they needed.
+She was still laughing when she went back to the typewriter. She left the whistle out. She began with the first Sunday she'd gone to the farm and nobody had taken her out to see the sheep.
 
 ---
 
-**Italy**
+In the summer of 1973 the eight of them went to Europe for six weeks.
 
-Mark found a sign.
+By the time they'd got their belongings into the Volkswagen in London, Allegra had a fair idea of what it was going to be like. She had her handbag on her knees, a box of music under her feet and the corner of somebody's suitcase pressed into the small of her back. Mike, her eldest, was standing outside with a pillow.
 
-It was a no-parking sign — the Italian variety, a cardboard placard in a plastic sleeve, the kind of bureaucratic artifact that holds no aesthetic value and possesses no intrinsic interest to any reasonable person. Mark was not a reasonable person. He was nineteen, and the sign was foreign, and foreign signs are, to a nineteen-year-old abroad, irresistible. He took it. He put it in his suitcase. He did not mention this to anyone.
+“Whose is this?”
 
-The sign got wet. Suitcases on the floor of a VW van that has been driving through Europe for five weeks get wet. The ink from the cardboard bled through the plastic and imprinted itself on Mark's clothes — a mirror-image Italian no-parking notice, transferred permanently onto his shirt, as though the Italian *polizia* had stamped him with a citation he could not remove.
+Six people said it wasn't theirs.
 
-He wore the shirt for the rest of the trip. He did not have a choice. The van was full, the laundry situation was what it was, and Mark McBirney walked through the remaining countries of Western Europe with the word *DIVIETO* printed backwards across his chest, a walking monument to the consequences of petty theft and inadequate luggage.
+“Give it to me,” Allegra said.
 
----
+He worked it in behind her back. For the first few miles she was quite comfortable.
 
-**Spain**
+They'd brought along a guidebook that told you where to eat cheaply and what you could see for nothing. Jack had a list of people they wanted to visit about the work they were doing with children. Connie had a list of post offices where there might be a letter waiting for her. She'd written them down in the order they expected to reach them.
 
-In Spain, they found a department store that sold fencing swords.
+“Are we going to keep to this?” she asked her father.
 
-Real ones. Or real enough — the kind of blunted practice foils that a sporting goods section might carry, displayed alongside soccer balls and tennis rackets and the general athletic merchandise of a country that takes its sports seriously. The McBirney children, who had been cooped up in a van for five weeks and who had the accumulated physical energy of six young people who have not bathed properly since London, regarded the fencing swords with the reverence of knights discovering Excalibur.
+“Pretty close.”
 
-Whether any swords were purchased is a matter of family debate. What is not debated is that the Spanish sporting goods section provided the McBirneys with approximately forty-five minutes of entertainment, which was, by the standards of the trip, a significant achievement.
+“How close?”
 
----
-
-Somewhere in the countryside — the country is disputed, the details are hazy, the way details always get hazy when a family of eight is telling a story and each member remembers a different version — a family of strangers invited the McBirneys into their home.
-
-They had sheep. The strangers, not the McBirneys. The sheep were in a field behind the house, and the McBirney children — city kids from Daly City, California, who had never been closer to livestock than Grandma Roesch's unnamed dogs and their brief, tragic relationship with the gravel highway — were delighted. They chased the sheep. The sheep ran. The children ran faster. The sheep ran faster still. And then the sheep were gone — scattered across the countryside, fled into hedgerows and over fences and into the kind of deep, committed hiding that prey animals achieve when they have been chased by six American children who do not understand that sheep are not toys.
-
-The strangers were less delighted than the children.
-
-The McBirneys returned to the van. They drove on. The sheep, presumably, eventually came home, because sheep do, and because the McBirneys were no longer there to chase them.
-
-Connie, throughout all of this, was waiting for a letter from Dave Tucker. Every town, every post office, every hotel lobby — she checked. The letter was coming. She was sure of it. Love letters, like sheep, find their way home eventually. Whether this particular letter arrived before the end of the trip is another matter of family debate.
+He took the map out on the hood of the van to show her. The wind got under it. Mark came around to hold down the far end and the three of them stood there a long time, each with a finger on a different place.
 
 ---
 
-They came home.
+In a square in England they got the instruments out.
 
-Eight people, six weeks, one VW van, zero consistent hygiene, an unknown number of trespassing violations, a stolen Italian sign, a flock of dispersed sheep, and enough mosquito bites to qualify as a medical event. They had played music in an English square, lost a child in Innsbruck, slept in display tents in Holland, and driven across a continent with the sliding door open because Scotty's feet smelled like a war crime.
+Allegra laid the music on a case and put her purse on it to hold it down. There were a few people on benches around the square and a little boy on a bicycle going around a fountain. He made another circuit, slowly, while they tuned up.
 
-It was the best trip any of them ever took. They would argue about the details for the rest of their lives — which country had the best castles, which country had the worst showers, who was driving when they got lost in Austria, and whether the sheep incident was in France or Switzerland or somewhere else entirely. But they would never argue about the trip itself. It was magnificent. It was ridiculous. It was the McBirneys at their most McBirney — loud, unwashed, deeply faithful, and absolutely certain that the world was theirs to explore, even the parts that had fences around them.
+“Who starts?” Scotty asked.
 
-Allegra, sitting in the passenger seat on the drive back to the airport, looked at her family — her beautiful, filthy, sunburned, mosquito-bitten family — and thought about her grandmother Louisa, who had crossed an ocean with nine children in 1878 and had not, so far as anyone knew, complained about it once.
+“You do.”
 
-Six was plenty. But she understood the impulse.
+“I thought Mike did.”
+
+“Mike comes in after you.”
+
+They tried it. Mike came in after him. So did Mark, a little early, and by the time the others had got straightened out the boy on the bicycle had stopped with one foot on the ground to watch.
+
+At home they'd been through the piece often enough to play it in their sleep. Here every note seemed to go straight up between the buildings and come back down on them a little late. Allegra could feel them getting faster. She caught Jack's eye and he began to beat time low beside his leg where only the children could see.
+
+They finished together.
+
+The boy on the bicycle clapped. So did a woman on one of the benches. When they began again a man came over from the other side of the fountain. He took his hat off and stood there holding it against the front of his coat. Halfway through the hymn his mouth began to move.
+
+Allegra looked down at the music. When she looked up again Kim had edged over to him and was holding her copy where he could see it.
+
+---
+
+In Scotland it rained. The wet clothes hung from a line stretched across the back of the van. Every time Mike put on the brakes a sleeve came forward and laid itself across the back of his neck.
+
+They crossed the Channel with the clothes still damp.
+
+In France they found a place where you could put a coin in a slot and get five minutes of hot water. It took Scotty most of his five minutes to get the water the way he liked it. He came out with wet hair and a clean stripe down the middle of each foot where the straps of his sandals had been.
+
+“Didn't you wash your feet?” Connie asked.
+
+“I was standing in the water.”
+
+“Look at them.”
+
+He looked. He seemed quite interested.
+
+The next morning, as the children were getting into the van, a voice from the back said, “I don't want to sit next to Scotty and his pig feet!”
+
+Scotty leaned out of the sliding door. “Mom, tell her she has to.”
+
+“Whose turn is it by the window?”
+
+“Mine,” said three people.
+
+Allegra got out her notebook. She drew the seats and wrote a name in each place. At the next stop everybody was to move over one. The person on the end would go around to the other side.
+
+“What about Dad?” Mark asked.
+
+“He's reading the map.”
+
+“I can read the map.”
+
+Jack handed it back to him with considerable relief.
+
+They were scarcely out of sight of the showers when Kim, beside Scotty, took off her shoes and put her feet next to his.
+
+“Look,” she said. “Mine are catching up.”
+
+---
+
+They stopped for castles.
+
+At first they stopped for every one. After a while a castle had to have a tower, a moat or at least the possibility of a place to eat lunch out of the wind. They kept a piece of bread and a knife and whatever was left of the cheese in a bag just inside the sliding door. On a good day they could have lunch spread out on the grass before Jack had found the place in the guidebook.
+
+At one of the stops Connie walked back into town to ask at the post office. By the time she came back the others had eaten all but the heel of the bread. Allegra had a piece of cheese put by for her.
+
+“Anything?”
+
+Connie shook her head.
+
+“Where did you say to send the next one?”
+
+“To the town we're supposed to be in tomorrow. We went through there yesterday.”
+
+She took the cheese and went to sit on the wall by herself.
+
+Allegra found the guidebook and worked out how far they'd have to go back. She was still trying to make the distances come out right when Jack leaned over her shoulder.
+
+“What are you looking for?”
+
+“A letter.”
+
+He took the book from her. “Which town?”
+
+---
+
+In Innsbruck they lost Davey.
+
+They had all crossed the street together. Allegra was sure of that. He'd been beside her at the curb, reading over her shoulder while she tried to make out the German on a sign. Now they were at the van and he wasn't there.
+
+“Who's seen Davey?”
+
+“He was with you,” Jack said.
+
+She walked back to the corner. There was the sign. A woman came out of the shop below it carrying a string bag full of oranges. Allegra waited for her to pass so she could see down the side street.
+
+She went to the next corner and looked both ways.
+
+By the time she got back Mike and Mark had gone to look for him. Jack was waiting to hear which way she'd been. He had a pencil out and was drawing the streets on the back of an envelope.
+
+“Stay here,” he said. “If he comes back there ought to be somebody here.”
+
+For the first half hour it was easy enough to stay. She put the lunch things away, shook out the blanket and got Kim a drink. She could see the corner from the open door.
+
+Then Mike came back alone.
+
+They divided up the streets again. This time she went. She stopped in at the shop under the sign and asked in German whether anybody had seen a boy of fourteen, about so tall, an American. The woman behind the counter asked what he'd been wearing.
+
+She knew the shirt she'd laid out for him that morning. She couldn't remember if he'd put it on.
+
+“Blue,” she said. “I think blue.”
+
+She went down to the station. A train was pulling out. She walked the length of the platform looking into the faces at the windows, though she'd just told Jack there was no reason in the world for Davey to get on a train.
+
+In the square she sat down on a bench long enough to get a stone out of her shoe. She found she'd been praying the same few words over and over, keeping time with her steps.
+
+*Lord, let me see him.*
+
+When she stopped walking, the words stopped too.
+
+She put her shoe back on.
+
+It was nearly six hours from the time they'd missed him when she came around the corner of a building in the middle of town and saw him sitting on the steps. He had his elbows on his knees and his chin in his hands. His shirt was yellow.
+
+“David.”
+
+He looked up.
+
+“Oh, hi, Mom.”
+
+She sat down on the step beside him. For a minute she could get no farther than that. He took his chin out of his hands.
+
+“Mom?”
+
+“Where have you been?”
+
+He began to tell her. He'd been up one street and down another and when he came back to the place where he thought they'd left the van, the van was gone.
+
+“Did you know where you were?”
+
+“Sure.”
+
+“Where?”
+
+“Here,” he said.
+
+She put an arm around him and pulled him over against her. He let her do it, in broad daylight, on a public street, for as long as she liked.
+
+They went back together. At the sight of him Jack stood up so fast he struck his head on the top of the door. Connie burst into tears and called Davey a name Allegra had never heard her use before.
+
+That night, after everybody had settled down, she heard Scotty say, “You can have the window tomorrow if you want it.”
+
+---
+
+By the time they got to Holland there were six weeks' worth of things in the van that hadn't been in it in London. Maps, paper bags, postcards, a damp towel nobody cared to claim. A cardboard no-parking sign from Italy had got wet in Mark's suitcase and printed itself backward across the front of his shirt.
+
+They were due to leave the next day.
+
+In front of a camping supply store stood a row of tents, all pitched, the flaps tied back and the guy ropes pegged out neatly in the grass. Mike got out to stretch his legs. He went down on his hands and knees to look into the first one.
+
+“Mark,” he called. “Bring me my pillow.”
+
+Allegra was in the store looking at a rack of enamel cups when she saw Kim go past the window carrying a blanket. By the time she got outside there was a pair of feet sticking out of each of the first two tents. In the third, Jack was lying flat on his back with his hat over his eyes.
+
+She got down beside him. There was room on both sides of her. She stretched her legs out to their full length.
+
+“Are we allowed to do this?” she asked.
+
+“I was hoping you'd find out.”
+
+She could hear the faint slap of a loose piece of canvas. Somewhere beyond the thin wall of the tent a bicycle bell rang twice. She shut her eyes.
+
+---
+
+At home in Daly City she rolled a clean sheet of paper into the typewriter.
+
+She'd promised to write up the trip for her mother. There was the guidebook with the corners turned down and Jack's envelope with the streets of Innsbruck on the back. In her notebook she had the names of the people they'd visited, the addresses of the churches and, on a page by itself, a drawing of the seats in the van.
+
+She began with London.
+
+Before she'd got them as far as the Channel, Scotty came in looking for a pair of scissors. He read down the page over her shoulder.
+
+“Are you going to put in about Pig Feet?”
+
+“Do you want me to?”
+
+“Sure. Only it was Kim that said it first.”
+
+From the other room Kim called, “It was Connie!”
+
+Connie came in to see what was being said about her. She brought a chair. By the time Jack came home they were all trying to remember which country they'd been in when the people with the sheep invited them in and who had left the gate open.
+
+Allegra pulled the page out, turned it over and put it back in the machine.
+
+“All right,” she said. “One at a time.”
+
+They all began at once.
