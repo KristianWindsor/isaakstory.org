@@ -356,7 +356,7 @@
       "try": "What can you still see of Henry Straub’s work?",
       "found": "The outside stairs on the right still lead up to the apartment.",
       "ring": [0.645, 0.615, 0.29, 0.23],
-      "next": "Explore on your own",
+      "next": "Back to the first stop",
       "sources": ["eureka-views", "photo-store", "map-1921", "allegra-memoir", "albert"]
     }
   ]

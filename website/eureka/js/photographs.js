@@ -250,7 +250,7 @@ export class Album {
   }
 
   keyboard() {
-    const steps = { arrowleft: -5, arrowright: 5 };
+    const turns = { arrowleft: -1, arrowright: 1 };
     this.dialog.addEventListener('keydown', e => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const key = e.key.toLowerCase();
@@ -262,9 +262,10 @@ export class Album {
           $('about-photo').focus();
         }
       } else if (e.target.closest('select, #photo-info')) return;
-      else if (steps[key] && e.target !== $('mix')) {
+      else if (turns[key] && e.target !== $('mix')) {
+        // The last photograph leads round to the first. The focused divider still moves with the arrows.
         e.preventDefault();
-        if (this.ready) this.mix(this.split + steps[key]);
+        if (!e.repeat) this.turn(turns[key]);
       } else if (key === ' ' && !e.target.closest('button, a')) {
         e.preventDefault();
         if (!e.repeat) this.peek(true);
