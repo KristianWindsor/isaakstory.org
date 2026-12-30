@@ -5,13 +5,13 @@ import { CELL, Taken, USED, code, findRoom, readCells } from './labels.js';
 // Muted tints of six hues, as on an old hand-colored atlas. Neighbors differ in lightness as well as hue, so that
 // color-blind readers can tell them apart. Everyone else is neutral.
 export const COLORS = {
-    de: '#c0dbf3', dd: '#a4bfdb', pl: '#fad3db', cr: '#fad3db', ru: '#94b9ac',
-    at: '#deca97', tr: '#bb9988', ro: '#aba8ca',
+    de: '#ce8886', dd: '#b87376', pl: '#c5e1f3', cr: '#c5e1f3', ru: '#97c5b8',
+    at: '#dcc795', tr: '#ad9076', ro: '#a5a2cb',
 };
 // Deeper shades of the same hues, for the band inside each border and for stripes
 export const EDGES = {
-    de: '#7aa0c0', dd: '#6688a8', pl: '#c28491', cr: '#c28491', ru: '#508071',
-    at: '#a8935d', tr: '#8d6654', ro: '#76739d',
+    de: '#9d5051', dd: '#8b4248', pl: '#78a1ba', cr: '#78a1ba', ru: '#4f8778',
+    at: '#a38e58', tr: '#7b5d40', ro: '#6b6996',
 };
 // The globe's paper, sea and shore
 const NEUTRAL = '#e9dfc8', OUTSIDE = '#f3ecdc', SEA = '#d2dedb', SHORE = '#4f6d70', RIVER = '#6f97a3';
