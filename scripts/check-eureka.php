@@ -60,7 +60,7 @@ foreach ($index['surveys'] as $info) {
         }
         checkEureka(!isset($buildings[$year][$id]) && !empty($b['parts']), "Duplicate or empty $year building $id");
         checkEureka(!isset($b['moved']) || numbers($b['moved'], 2), "Invalid $year shift for $id");
-        checkEureka(!isset($b['added']) || (isset($sources[$b['added']]) && !empty($b['note'])), "Unexplained addition of $id to $year");
+        checkEureka(!isset($b['added']) || (!array_diff($b['added'], array_keys($sources)) && !empty($b['note'])), "Unexplained addition of $id to $year");
         $buildings[$year][$id] = true;
         foreach ($b['parts'] as $part) {
             checkEureka(count($part['poly']) >= 3, "Invalid $year footprint for $id");
@@ -89,7 +89,7 @@ $checkLook = function (string $id, array $look, array $known) use ($years): void
     }
     if (isset($look['measured'])) {
         $seen = $look['measured'];
-        checkEureka(!empty($seen['years']) && ($seen['top'] ?? 0) > ($seen['eaves'] ?? 0) && ($seen['eaves'] ?? 0) > 0 && ($seen['pitch'] ?? 0) > 0
+        checkEureka(!empty($seen['years']) && ($seen['top'] ?? 0) > ($seen['eaves'] ?? 0) && ($seen['eaves'] ?? 0) > 0 && (($seen['pitch'] ?? 0) > 0 || ($seen['ridge'] ?? 0) > ($seen['eaves'] ?? 0))
             && (!isset($seen['cupola']) || numbers($seen['cupola'], 2))
             && (!isset($seen['plan']) || (count($seen['plan']) >= 4 && count(array_filter($seen['plan'], fn($spot) => numbers($spot, 2))) === count($seen['plan']))), "Invalid measurements for $id");
     }

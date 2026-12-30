@@ -60,8 +60,8 @@ export class Life extends THREE.Group {
   market(day) {
     const a = [360, -225], b = [168, -910], l = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / l, uz = (b[1] - a[1]) / l, rows = [-11, 0.5, 12]; let left = Math.round(day.grain * 0.72 * this.density);
     for (let s = 10; s < l && left > 0; s += 27) for (const o of rows) { if (left <= 0 || this.rnd() < 0.16) continue; const j = this.rnd.range(-4, 4), x = a[0] + ux * (s + j) - uz * o, z = a[1] + uz * (s + j) + ux * o; if (this.put(this.rnd() < 0.24 ? 'heaped' : 'grain', x, z, ux, uz, { wide: 7 })) left--; }
-    left = Math.round(day.grain * 0.28 * this.density); const f = [0.2698, 0.9629];
-    for (const e of this.survey.buildings.filter((q) => q.tower || q.kind === 'granary')) { if (left <= 0) break; const c = e.spot, d = this.rnd() < 0.5 ? 1 : -1; for (const gap of [24, 32, 40]) if (this.put('grain', c.x - f[1] * gap, c.z + f[0] * gap, f[0] * d, f[1] * d, { wide: 7 })) { left--; break; } }
+    left = Math.round(day.grain * 0.28 * this.density); const f = [0.2698, 0.9629]; // along the tracks. Wagons wait on the other side of each elevator.
+    for (const e of this.survey.buildings.filter((q) => q.tower || q.kind === 'granary')) { if (left <= 0) break; const c = e.spot, d = this.rnd() < 0.5 ? 1 : -1, away = f[1] * (c.x - 663) < f[0] * c.z ? 1 : -1; for (const gap of [24, 32, 40].map((q) => q * away)) if (this.put('grain', c.x - f[1] * gap, c.z + f[0] * gap, f[0] * d, f[1] * d, { wide: 7 })) { left--; break; } }
   }
   /** Rigs and autos standing along the business streets. */
   streets(day) {

@@ -203,12 +203,13 @@ function elevator(t, b, rnd) {
   const m = t.m, main = seen?.plan ? { ...b.parts[0], poly: seen.plan } : b.parts[0], iron = main.wall === 'iron', low = b.eaves < 24;
   const paint = iron ? null : rnd.pick([[L.weathered, shade(RAW, 1.2)], [L.weathered, shade(RAW, 1.05)], [L.clapboard, rgb(0x8d4434)], [L.clapboard, rgb(0x97503d)], [L.clapboard, rgb(0xd9d0ba)]]);
   const look = t.look(b, main, rnd); if (paint && !t.looks[b.id]?.paint) { [look.wall, look.wallColor] = paint; look.trim = look.wall === L.weathered ? shade(look.wallColor, 0.84) : rgb(0xe4ddcb); }
-  const f = new Frame(gridAngle(main.poly), ...main.poly[0]), r = bounds(f.poly(main.poly)), wu = r[2] - r[0], wv = r[3] - r[1], along = wu > wv ? 'u' : 'v', span = Math.min(wu, wv), lv = t.level(main.poly, 1.6), grade = t.ground(...centroid(main.poly)), slope = seen?.pitch ?? (low ? 0.5 : 0.62);
+  const f = new Frame(gridAngle(main.poly), ...main.poly[0]), r = bounds(f.poly(main.poly)), wu = r[2] - r[0], wv = r[3] - r[1], along = wu > wv ? 'u' : 'v', span = Math.min(wu, wv), lv = t.level(main.poly, 1.6), grade = t.ground(...centroid(main.poly)), usual = seen?.pitch ?? (low ? 0.5 : 0.62);
   if (seen) lv.floor = lv.foot + 1.2; // the siding runs down to the ground
   const eave = seen ? grade + seen.eaves : lv.floor + b.eaves - (low ? 0 : 1);
   const rectPoly = f.rect(r), list = t.shell(rectPoly, lv.foot, lv.floor, eave, look), style = { ...look, edge: look.trim, soffit: shade(look.wallColor, 0.7), barge: false };
   const c = b.tower, [px, pz] = centroid(c.poly), [qx, qz] = seen?.cupola ?? [px, pz], cr = bounds(f.poly(c.poly.map(([x, z]) => [x + qx - px, z + qz - pz]))), cu = cr[2] - cr[0], cv = cr[3] - cr[1], crown = cu > cv === !seen?.turned ? 'u' : 'v';
   const axis = t.looks[b.id]?.ridgeWithCupola?.includes(t.year) ? crown : along;
+  const slope = seen?.ridge ? (seen.ridge - seen.eaves) * 2 / (axis === 'u' ? wv : wu) : usual;
   const hipped = b.roof_shape === 'hip', ridge = hipped ? hip(m, f, r, eave, 0.55, style, { over: 1 }) : gable(m, f, r, eave, axis, slope, style, { over: 0.9 });
   const half = (seen?.turned ? Math.max(cu, cv) : Math.min(cu, cv)) / 2, rise = half * 0.6, cTop = Math.max((seen ? grade + seen.top : lv.floor + c.top) - rise, ridge + 1.5);
   // the cupola rises through the roof
