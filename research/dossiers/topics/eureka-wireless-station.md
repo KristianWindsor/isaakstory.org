@@ -24,7 +24,7 @@ Last researched 2026-12-29.
 
 The men did more than play records. The American Radio Relay League’s magazine *QST* puts 9PI on a working daylight route from Minnesota in 1920 and on a relay from Hartford toward Seattle in 1922. An operator on Maui [heard the station twice in October 1922](#who-heard-9pi). His log identifies the signals as telegraphy. The strongest direct evidence for voice comes from Ellendale, North Dakota.[^relay][^special][^hawaii][^voice]
 
-**Resume here.** Get the *Northwest Blade* of **21 June 1962**, roll 4882, and compare it with the paper of **8 February 1917**, roll 2550. Identify the informant for the later story. For the equipment, start with the spelling **Pavack** and check the [Pavek collection lead](#what-became-of-the-equipment). For an exact closing date seek the Ninth District’s license file under both names and both calls.[^blade][^wik]
+**Resume here.** Get the *Northwest Blade* of **21 June 1962**, roll 4882, and compare it with the paper of **8 February 1917**, roll 2550. Look for a contribution from Edward alongside [Albert’s article](../people/albert-isaak-1887.md#the-eureka-clipping). Albert names his brother as the one to tell the station story. The clipping itself has no issue date.[^clipping] For the equipment, start with the spelling **Pavack** and check the [Pavek collection lead](#what-became-of-the-equipment). For an exact closing date seek the Ninth District’s license file under both names and both calls.[^blade][^wik]
 
 ## The wireless room
 
@@ -39,7 +39,7 @@ The **second floor** comes from the Eureka Pioneer Museum’s typed exhibit labe
 | John Gardner | Back to the camera, as identified by the museum and Wik.[^display][^wik] |
 | Edward Isaak | At far right. The names, store and pairing with Gardner agree with the prewar license list and 1923–24 directories.[^display][^wik][^license][^last] |
 
-The physician helped build the sets but is absent from the list of sitters. The presence of Suddarth and Henry in the room does not establish that they operated the station. The account accompanying the exhibit photograph adds a **110-foot aerial tower** on a second-floor balcony. No measurement, dated exterior view or installation notice corroborates it. Keep the poles on the [store exterior](../../sources/dakota/img/eureka-views/p35-variety-store.jpg) unidentified.[^display][^mount]
+The physician helped build the sets but is absent from the list of sitters. The presence of Suddarth and Henry in the room does not establish that they operated the station. The account accompanying the exhibit photograph adds a **110-foot aerial tower** on a second-floor balcony. Albert also gives **110 feet** and describes helping hoist a large bulb. He heard from others that they could see it in Bowdle. The two accounts might share a source. Albert gives no balcony location, date or measured sight line.[^clipping] Keep the poles on the [store exterior](../../sources/dakota/img/eureka-views/p35-variety-store.jpg) unidentified.[^display][^mount]
 
 ## Licensing and the war
 
@@ -117,6 +117,7 @@ Checked 29 December 2026. *QST* issue links below go to the Internet Archive sca
 
 | Source | Contribution | Limits and access |
 |---|---|---|
+| Albert’s reminiscences[^clipping] | Tower height, light and operators | The report from Bowdle concerns visibility, not radio reception. |
 | Bureau of Navigation lists, 1914–26[^early][^license][^register][^joint][^last][^hartman] | Dates 9TZ and 9PI, identifies owners in and outside Eureka. [Selected annual entries](../../sources/dakota/eureka-wireless-call-books-1920-1925.md). | Scans in [Lee Hite’s collection](https://leehite.org/callbooks/) and the monthly list in the *Electrical Experimenter*. Use the month of licensing, then the June editions. Snapshots, no individual license or surrender date. |
 | *QST*, regional reports, instructions and traffic tables[^dec][^heard][^nd][^coil][^relay][^winter][^summer][^special][^tube][^traffic][^late][^feb] | Names Isaak on the route, dates the Ford coil, separates test schedules from relay work. | The managers report for earlier periods, sometimes unstated. Counts are for stations, not individual operators. |
 | Relay results, letters and listening lists[^contest][^idaho][^taylor][^voice][^hawaii][^other] | Reception at both ends of the story, from 9TZ as a listener to [9PI heard on Maui](../../sources/dakota/qst-1922-12-maui-log.md). | Reports by participants, published selectively. The magazine printed extracts from Dow’s log. |
@@ -135,6 +136,8 @@ Checked 29 December 2026. *QST* issue links below go to the Internet Archive sca
 - **Remaining records.** For transmitter licenses search by both full names in the Ninth District, Chicago, around August 1916, October 1919–February 1920 and June 1924–June 1925. Look for cancellations and reassignments as well as grants. The state archive catalog lists the *Blade* for 1919–45 as missing. The last roll before the gap ends on 27 June 1918, and the next begins on 11 April 1946. Check local bound files for postwar notices. Seek the actual 1970 Fillback interview before treating the newspaper and interview as independent testimony about music.[^blade][^wik]
 
 ## Citations
+
+[^clipping]: Albert F. Isaak, [“Albert Izaak Reminesces about early day Activities in the City of Eureka”](../../sources/dakota/newspapers/albert-isaak-eureka-reminiscences-1962.md), newspaper clipping, p. 6, written about May 1962, “Lutheran College Started,” paragraph beginning “Another thing I think,” from “Radio Station 9PI” through “other points that distance.”
 
 [^town]: *Eureka 1887–1937*, [p. 247, “The Eureka Radio Station—9PI”](../../sources/dakota/eureka-1887-1937.md#the-eureka-radio-station9pi), especially “Owners of radio sets,” “The work shop” and “After the war.” [Odessa Digital Library text](https://www.odessa3.org/collections/towns/link/eureka37.txt).
 

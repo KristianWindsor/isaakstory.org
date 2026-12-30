@@ -31,7 +31,7 @@ While Eva worked downstairs, a German immigrant woman looked after Allegra upsta
 
 *Allegra Isaak as a child. McBirney family collection.*
 
-After church on Sundays the Isaaks often went to the [Roesch farm](roesch-family.md#sundays-on-the-farm) north of Roscoe, where Eva’s parents, [Friedrich Roesch](friedrich-roesch-1867.md) and [Rosina Trefz](rosina-trefz-roesch-1869.md), lived. Allegra and her cousins were forbidden to sew or use scissors on Sundays. In her memoir she described how they dressed their dolls anyway. They wrapped scraps of cloth around them and tied the dresses with string.[^sundays][^farm]
+After church on Sundays the Isaaks often went to the [Roesch farm](roesch-family.md#sundays-on-the-farm) north of Roscoe, where Eva’s parents, [Friedrich Roesch](friedrich-roesch-1867.md) and [Rosina Trefz](rosina-trefz-roesch-1869.md), lived. Allegra and her cousins were forbidden to sew or use scissors on Sundays. To dress their dolls, they wrapped them in scraps of cloth and tied the dresses with string.[^sundays][^farm]
 
 ![Rosina holds Allegra and Friedrich holds a lamb as a sheep rushes across the foreground](../img/photos/1930-allegra-roesch-grandparents.jpg)
 
@@ -49,7 +49,9 @@ In 1935, the year Allegra turned eight, the Isaaks moved to Cedar Falls, Iowa. H
 
 Allegra wrote music and became a church organist at fifteen. “I wanted my music to be noticed,” she recalled. One piece she played could leave the congregation silent. Years later, convinced she was playing it for her own glory, she threw the music into the fire.[^store][^organ]
 
-As a girl she wrote stories in the attic, using pencil stubs and the backs of old school papers. The student directory of Iowa State Teachers College in Cedar Falls listed her as Edith Isaak in 1945 and Edith Allegra Isaak in 1946. That spring she made the honor roll.[^letters][^oldgold][^college]
+As a girl, Allegra wrote stories in an attic, using pencil stubs and the backs of old school papers.[^letters] “Even as a little child she always put everything into book form,” her father wrote.[^clipping]
+
+Allegra attended Iowa State Teachers College in Cedar Falls in 1945 and 1946. She made the honor roll in the spring of 1946.[^oldgold][^college]
 
 Allegra chose Stanford University for the chance to study writing. By October 1946 she was one of the women from Roble Hall scheduled to run the polls in a student election. In January 1947, after two weeks of tryouts, she became one of fourteen new reporters on *The Stanford Daily*.[^store][^polls][^reporters]
 
@@ -71,17 +73,21 @@ In February 1951 the *Daily* published a letter signed Allegra McBirney defendin
 
 ## Writing in Santa Barbara
 
-The McBirneys settled in Santa Barbara, California, where Jack worked as a civil engineer. They raised six children. Allegra turned her notes on what the children said and did into [*Little Stories from Mike’s House*](little-stories-from-mikes-house.md), published by Moody Press in 1960.[^obit][^family][^cupboard][^mike]
+The McBirneys settled in Santa Barbara, California, where Jack worked as a civil engineer.[^family][^obit]
 
-By then she had written *A Compass for Prayer* (1955), a book for young people, and the hymn used at the American Lutheran Church’s 1955 Luther League convention in College Station, Texas. A [convention photograph](https://www.flickr.com/photos/elcaarchives/4813206952) shows Jack and Allegra wearing ribbons, with a young son standing between them.[^compass][^league]
+In 1955 Wartburg Press published Allegra’s *A Compass for Prayer*, a book for young people.[^compass] She also wrote the hymn used at the American Lutheran Church’s 1955 Luther League convention in College Station, Texas. A [convention photograph](https://www.flickr.com/photos/elcaarchives/4813206952) shows Jack and Allegra wearing ribbons, with a young son standing between them.[^league]
 
-In 1960 Zondervan published *Jesus, Friend of Boys and Girls*. Allegra also wrote the words and music for “Prayer” (1961). Her *Christian Family Baby Book* (1961) combined religious instruction for parents with space to keep mementos of a baby’s first years.[^zondervan][^books][^prayer][^baby]
+Allegra turned her notes on what the children said and did into [*Little Stories from Mike’s House*](little-stories-from-mikes-house.md), published by Moody Press in 1960.[^cupboard][^mike] That same year Zondervan published *Jesus, Friend of Boys and Girls*.[^zondervan][^books]
+
+Allegra wrote the words and music for “Prayer,” registered in 1961.[^prayer] Published that year, *The Christian Family Baby Book* combined religious instruction for parents with space to keep mementos of a baby’s first years.[^zondervan][^baby]
+
+By 1962 the McBirneys lived within walking distance of Allegra’s parents. “Allegra always wanted fourteen children,” her father wrote that year. She and Jack had three sons and a daughter by then and went on to raise six children.[^clipping][^family][^obit]
 
 ## Why Newfoundland
 
 In the early years of their marriage, Allegra and Jack each experienced what they called being born again. Allegra described a night when, in tears, she put her trust in Christ alone for forgiveness.[^letters]
 
-Writing in *Moody Monthly* in April 1960, Allegra recalled that about three years earlier she and Jack had begun praying for a chance to become missionaries. They considered New Guinea, Africa and Formosa. At home in California they started a children’s Bible class in the dusty play yard of a trailer court.[^court]
+Around 1957 Allegra and Jack began praying for a chance to become missionaries. They considered New Guinea, Africa and Formosa. At home in California they started a children’s Bible class in the dusty play yard of a trailer court.[^court]
 
 The wind kept blowing the figures off their flannel board. Some children listened from a tree. When the McBirneys asked what sin was, a boy called down, “Sin is doing bad stuff.” They adopted his definition. When cold weather came, a girl found them a shed next to her home. She hung blankets across the open end and pinned up Bible verses she had copied by hand.[^court]
 
@@ -105,7 +111,7 @@ Back in California, Jack founded [San Francisco Christian School](san-francisco-
 
 Many of the books she published herself were small enough to bind with staples. When she couldn’t find an artist for *God’s Amazing Animals*, she painted the covers herself, working on a large scale so she could get the small details right. The St. Bernard on *The Rescuer* was her own dog.[^home][^letters]
 
-Allegra spoke at women’s gatherings across the United States. In the 1980s she and a daughter visited military families in America and Europe. In one letter she recalled a luncheon at a military base in Germany. The women met in a former morgue. Later she traveled the United States in a van that doubled as her sleeping quarters. For eleven years a Great Pyrenees named Snow Bear rode beside her.[^letters][^home]
+Allegra spoke at women’s gatherings across the United States. In the 1980s she and a daughter visited military families in America and Europe. At a military base in Germany she spoke at a women’s luncheon in the basement of a former morgue. Later she traveled the United States in a van that doubled as her sleeping quarters. For eleven years a Great Pyrenees named Snow Bear rode beside her.[^letters][^home]
 
 Allegra and Jack wanted to start a school on the San Francisco Peninsula. Jack and a group of parents opened [The King’s Academy](the-kings-academy-sunnyvale.md) in Los Altos in 1991.[^schools]
 
@@ -134,6 +140,7 @@ Allegra died on May 11, 2020, at ninety-two. She and Jack are buried together at
 [^roesch]: [South Dakota cemetery records](https://apps.sd.gov/dt58cemetery/), Morningside Cemetery, Roscoe, lot 089, Frederick Roesch. · [Transcription](../../research/sources/dakota/roscoe-morningside-roesch-lot-89.md)
 [^iowa]: [1940 census, Cedar Falls, Iowa](https://nara-1940-census.s3.amazonaws.com/population-schedules/ia/black-hawk-county/ed/7-11/m-t0627-01139-00340.jpg), sheet 61B, lines 45–48. · [Transcription](../../research/sources/dakota/1940-census-cedar-falls-albert-isaak.md)
 [^organ]: Allegra McBirney, [“Music Through the Rafters!”](https://archive.org/details/sim_moody_1959-08_59_12/page/n33/mode/1up) *Moody Monthly*, August 1959, p. 30.
+[^clipping]: Albert F. Isaak, [“Albert Izaak Reminesces about early day Activities in the City of Eureka”](../../research/sources/dakota/newspapers/albert-isaak-eureka-reminiscences-1962.md#meets-life-partner), newspaper clipping, p. 6, written about May 1962, “Meets Life Partner,” paragraph beginning “Allegra always wanted.”
 [^oldgold]: Iowa State Teachers College, *Old Gold*, student directories, [1945, p. 233](https://www.e-yearbook.com/yearbooks/Iowa_State_Teachers_College_Old_Gold_Yearbook/1945/Page_235.html) and [1946, p. 265](https://www.e-yearbook.com/yearbooks/Iowa_State_Teachers_College_Old_Gold_Yearbook/1946/Page_269.html) (subscription required for images). · [University of Northern Iowa, 1945](https://scholarworks.uni.edu/uni_yearbooks/46/) and [1946](https://scholarworks.uni.edu/uni_yearbooks/47/)
 [^college]: University of Northern Iowa, [“Spring quarter honor roll,”](https://indexuni.library.uni.edu/publications/public-relations-news-release/1946-07-29/spring-quarter-honor-roll) *IndexUNI*, July 29, 1946, news release 259, p. 1, entry for Allegra Isaak.
 [^polls]: [“ASSU Holds Elections Today,”](https://archives.stanforddaily.com/1946/10/16?page=1&section=MODSMD_ARTICLE27#article) *The Stanford Daily*, October 16, 1946, p. 1, rightmost column, Cellar, 11–12.
@@ -142,12 +149,12 @@ Allegra died on May 11, 2020, at ninety-two. She and Jack are buried together at
 [^distinction]: [“Graduation Honors Listed,”](https://archives.stanforddaily.com/1950/05/29?page=1&section=MODSMD_ARTICLE11#article) *The Stanford Daily*, May 29, 1950, p. 1, “Distinction.”
 [^stanford]: Stanford Alumni Association, [*Stanford Alumni, 1891–1955*, vol. 1](https://stacks.stanford.edu/file/xt336yr6280/00002791_mixed.pdf#page=187) (1956), p. 372, middle column, first three McBirney entries.
 [^critics]: Allegra McBirney, [“Critics Leave Her Cold,”](https://archives.stanforddaily.com/1951/02/09?page=2&section=MODSMD_ARTICLE23#article) *The Stanford Daily*, February 9, 1951, p. 2, and [“Critics Fight Back,”](https://archives.stanforddaily.com/1951/02/13?page=2&section=MODSMD_ARTICLE27#article) February 13, p. 2.
-[^obit]: [“John (Jack) McBirney,”](https://www.almanacnews.com/wp-content/uploads/2011/12/2011_12_07.alm_.section2.pdf#page=10) *The Almanac*, December 7, 2011, p. 30. · [Online obituary](https://www.almanacnews.com/community/2011/12/07/obituary-john-jack-mcbirney/)
 [^family]: [“Biography,”](https://allegramcbirney.com/biography/) compiled from Allegra McBirney’s accounts of the family, the mission, Jack’s schools and his trips to Russia.
-[^cupboard]: Allegra McBirney, [2014 letter on *Little Stories from Mike’s House*](https://allegramcbirney.com/books/little-stories-mikes-house/), “About the Book.”
-[^mike]: U.S. Copyright Office, [*Catalog of Copyright Entries*, books and pamphlets, January–June 1960](https://archive.org/details/catalogofcopyrig3141lib/page/420/mode/1up), p. 420, middle column, Allegra McBirney, A451181.
+[^obit]: [“John (Jack) McBirney,”](https://www.almanacnews.com/wp-content/uploads/2011/12/2011_12_07.alm_.section2.pdf#page=10) *The Almanac*, December 7, 2011, p. 30. · [Online obituary](https://www.almanacnews.com/community/2011/12/07/obituary-john-jack-mcbirney/)
 [^compass]: Erwin L. Lueker, [review of *A Compass for Prayer*](https://ctsfw.net/media/pdfs/CTMBookReview27-5.pdf#page=11), *Concordia Theological Monthly* 27 (1956), p. 414.
 [^league]: ELCA Archives, [Luther League convention, Texas A&M, 1955](https://www.flickr.com/photos/elcaarchives/4813206952), ALC 51/3/2, folder 9, photo 5.
+[^cupboard]: Allegra McBirney, [2014 letter on *Little Stories from Mike’s House*](https://allegramcbirney.com/books/little-stories-mikes-house/), “About the Book.”
+[^mike]: U.S. Copyright Office, [*Catalog of Copyright Entries*, books and pamphlets, January–June 1960](https://archive.org/details/catalogofcopyrig3141lib/page/420/mode/1up), p. 420, middle column, Allegra McBirney, A451181.
 [^zondervan]: U.S. Copyright Office, *Catalog of Copyright Entries*, books and pamphlets, [July–December 1960](https://archive.org/details/catalogofcopyrig3141libr/page/1425/mode/1up), p. 1425, A474894, and [July–December 1961](https://archive.org/details/catalogofcopyrig3151libr/page/1497/mode/1up), p. 1497, A517896.
 [^books]: Allegra McBirney, [*Jesus, Friend of Boys and Girls*](https://allegramcbirney.com/books/friend-boys-girls/) (1960), [*The Shepherd Psalm for a Freeway Culture*](https://allegramcbirney.com/books/shepherd-psalm/) (1976) and [*Children and Olive Trees*](https://allegramcbirney.com/books/children-olive-trees/) (1985), family catalog.
 [^prayer]: [“Prayer,”](https://www.copyrightencyclopedia.com/a-christian-perspective-of-halloween-easter-and-christmas/) EP0000152154, May 10, 1961, renewed as RE0000449116. [Hymnary tune index](https://hymnary.org/tune/as_the_children_came_for_thy_mcbirney).

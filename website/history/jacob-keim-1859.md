@@ -11,6 +11,10 @@ facts:
 
 Jacob Keim was a farmer and grain dealer in [Eureka, South Dakota](eureka-south-dakota.md). He earned 75 cents a car unloading coal in his first winter there. By the time he retired he owned 1,760 acres of land and a grain elevator in Akaska.[^jacob]
 
+![A woman in a patterned dress appears on the left and a man in a bow tie on the right](../../research/sources/dakota/img/eureka-1887-1937/p143-jacob-keim.jpg)
+
+*Katharina Schanzenbach and her husband, Jacob Keim. [Eureka 1887–1937](../../research/sources/dakota/eureka-1887-1937.md#jacob-keim), p. 143.*
+
 ## The journey to Dakota
 
 Jacob was born in July 1859 in [Glückstal](glueckstal.md), a German village in the Russian Empire. His parents were Jacob Keim and Katharina Schaeffer. At twenty-one he married Katharina Schanzenbach, a daughter of Johann Schanzenbach and Barbara Goetz. Their daughter Katharina was born in 1881 and their son Johann in 1884.[^jacob][^birth][^children]

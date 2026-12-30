@@ -35,6 +35,10 @@ In the summer of 1888 Mewing went to look at the Turtle Mountains, near the Cana
 
 The following year he took on a partner, [David Isaak](david-isaak-1860.md),[^family-1905] a farmer whose health had driven him off the land.[^herold] They called the firm Mewing & Isaak. In 1892 they put up a two-story store at Main and Second, and David’s father, brother and brother-in-law soon joined them as partners.[^store] Mewing left town in 1897[^obituary] and gave up his share the next year.[^store] By May 1899 the firm was David Isaak & Co.[^successor] His name is written below a man in a bowler hat in a [photograph of the store](mewing-isaak-hardware.md#the-photographs).
 
+![Men outside the store, with a blue line from the name Mewing to a man in a bowler hat and bow tie](../img/photos/1890s-store-names-marked.jpg)
+
+*The blue line points to Mewing outside the store in the 1890s. Detail of [Eureka Pioneer Museum, no. 70](../img/photos/1892-eureka-hardware-store.jpg).*
+
 ## The mill at Mound City
 
 While still a partner in the store, Mewing built a flour mill at Mound City, about 20 miles west of Eureka, with a man named Bohlander. It could turn out 100 barrels a day. In February 1894, after running for one week, it burned to the ground with 4,000 bushels of wheat. The loss was put at $12,000 to $14,000, and none of it was insured.[^mill]
