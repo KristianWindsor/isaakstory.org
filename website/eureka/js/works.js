@@ -113,7 +113,7 @@ function tower(m, f, ground) {
   const [x, z] = f.at, y = ground(x, z), h = f.tower, [across, tall] = f.tank, r = across / 2, wood = shade(RAW, 0.5), dark = shade(RAW, 0.36), side = 3.9, post = 10.4, foot = 19, cap = h - 3.2, tiers = 6;
   const level = (k) => 3.6 + ((cap - 3.6) * k) / tiers, rake = (u) => lerp(foot, 11.2, clamp(u / cap, 0, 1));
   const arms = [[1, 0], [0, 1], [-1, 0], [0, -1]], at = ([c, s], out, across, up) => [x + c * out - s * across, y + up, z + s * out + c * across];
-  const block = (p) => m.prism([[p[0] - 1.1, p[2] - 1.1], [p[0] + 1.1, p[2] - 1.1], [p[0] + 1.1, p[2] + 1.1], [p[0] - 1.1, p[2] + 1.1]], ground(p[0], p[2]) - 1, ground(p[0], p[2]) + 0.7, L.stone, [0.9, 0.88, 0.85]);
+  const block = (p) => m.prism([[p[0] - 1.1, p[2] - 1.1], [p[0] + 1.1, p[2] - 1.1], [p[0] + 1.1, p[2] + 1.1], [p[0] - 1.1, p[2] + 1.1]], ground(p[0], p[2]) - 0.6, ground(p[0], p[2]) + 0.7, L.stone, [0.9, 0.88, 0.85]);
   for (const a of arms) {
     m.beam(at(a, side, side, -1), at(a, side, side, cap), 0.9, L.weathered, wood); block(at(a, side, side, 0));
     for (const e of [-side, side]) {

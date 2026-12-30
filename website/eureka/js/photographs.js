@@ -24,8 +24,10 @@ function fieldCamera(view) {
     if (ground > 0) m.pos[i*3+1] += ground * Math.max(0, 1 - y / 5);
   }
   if (view.boards !== undefined) {
-    // Level planks along the slope, propped on the side away from the ridge.
-    // The roof supplies the place, not the footing.
+    // Level planks above the slope, on posts that end in the roof. The roof
+    // supplies the place, not the footing. Without a roof the posts reach the
+    // ground, with a ladder up the back.
+    const down = view.stand_on ? 9 : view.stand + .6;
     const turn = (view.boards - view.bearing) * radians, c = Math.cos(turn), s = Math.sin(turn);
     const at = (along, out) => [1.02 + along * c - out * s, along * s + out * c];
     for (const out of [-.55, .42, 1.39, 2.36]) {
@@ -35,7 +37,12 @@ function fieldCamera(view) {
     for (const along of [-4.6, -1.8, 1.1]) {
       const [x, z] = at(along, 3.1), [i, k] = at(along, -.4);
       beam([i, ground - .27, k], [x, ground - .27, z], .13, rgb(0x7b6046));
-      beam([x, ground - .27, z], [x, ground - 2.5, z], .13, rgb(0x7b6046));
+      for (const [u, v] of [[x, z], [i, k]]) beam([u, ground - .27, v], [u, ground - down, v], .19, rgb(0x7b6046));
+    }
+    if (!view.stand_on) {
+      const rung = (out, up) => { const [x, z] = at(-5.3 - (1 - up) * 2.2, out); return [x, ground - down * (1 - up), z]; };
+      for (const out of [.6, 2.1]) beam(rung(out, 0), rung(out, 1), .14, rgb(0x8f7252));
+      for (let i = 1; i < 11; i++) beam(rung(.6, i / 11), rung(2.1, i / 11), .1, rgb(0x8f7252));
     }
   }
   if (ground < -.3) {
@@ -93,7 +100,12 @@ export function addPhotographers(life, views) {
     model.userData = { view: v, hits: [new THREE.Box3().setFromObject(model, true).expandByScalar(.28)], far: reachOf(v), perch: life.survey.buildings.findIndex(b => b.id === v.stand_on) };
     if (!v.inside && !v.elevated && !v.stand_on) {
       const dx = Math.sin(v.bearing * radians), dz = -Math.cos(v.bearing * radians);
-      life.fixtures.push({ person: true, mesh: model, x: x - dx * 3, z: z - dz * 3, dx, dz, half: .7, width: .7, lift: v.stand || 0 });
+      if (v.boards === undefined) life.fixtures.push({ person: true, mesh: model, x: x - dx * 3, z: z - dz * 3, dx, dz, half: .7, width: .7, lift: v.stand || 0 });
+      else { // the platform under the photographer: its planks and posts, and then its operator
+        const a = Math.sin(v.boards * radians), b = -Math.cos(v.boards * radians), top = v.stand;
+        life.fixtures.push({ mesh: model, x: x + dx * 1.02 - a * 1.75 - b * 1.37, z: z + dz * 1.02 - b * 1.75 + a * 1.37, dx: a, dz: b,
+          half: 3.45, width: 1.92, tall: top + 5.9, mass: .3, boxes: [[0, top / 2, 0, 6.9, top, 3.84], [-2.27, top + 2.95, -1.37, 1.4, 5.9, 1.4]] });
+      }
     }
     group.add(model);
   }

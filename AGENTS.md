@@ -30,7 +30,7 @@ An explicit assignment (to implement something, write a new chapter, conduct res
 
 **One task, one pull request.** When the user asks for feedback or improvements on a task that already has an open PR, iterate on that PR, however big the change is and whichever session opened it. Never open a second PR for the same task. Open a new one only for an independent assignment, or for a follow-up after the user has merged the old PR.
 
-1. Run `gh pr list`. If the task already has an open PR, continue from the latest commit on its branch, in that branch's worktree if it has one. Otherwise, make a clean worktree and branch for the assignment from the current `origin/main`. The original checkout, which `git worktree list` shows first, is the user's: change nothing in it. If you were started there, run `git status --short` to see the user's uncommitted work, then go to the worktree, creating it yourself if needed, and follow its `AGENTS.md`, which may be newer.
+1. Run `gh pr list`. If the task already has an open PR, continue from the latest commit on its branch, in that branch's worktree if it has one. Otherwise, make a clean worktree and branch for the assignment from the current `origin/main`. The original checkout, which `git worktree list` shows first, is the user's: change nothing in it. If you were started there, run `git status --short` to see the user's uncommitted work, then go to the worktree, creating it yourself if needed, and read its `AGENTS.md` in full. The copy loaded at the start of your session comes from the original checkout and is often out of date.
 2. Understand the assignment and the existing work it touches. Any uncommitted work of the user's exists only in the original checkout, so look there too, read-only. If something there matters, tell the user in your reply, but keep it out of the PR unless asked.
 3. Implement the complete assignment.
 4. Test the result, including with `scripts/check.sh`, then review the full diff, including new files, against the assignment. For substantial changes, historical research and anything that could lose or corrupt data, have a fresh subagent that hasn't seen your reasoning do it, if one is available. Otherwise do it yourself and say so in the review comment. Fix what the review finds.
@@ -39,7 +39,8 @@ An explicit assignment (to implement something, write a new chapter, conduct res
 6. Make meaningful commits.
 7. Push the task branch.
 8. If the task already has a PR, update its description and review comment. Otherwise, open one against `main` and post its review comment.
-9. Reply with the PR link and a concise summary. After a substantial change to the site, start with a [preview link](#previewing-a-change) that the user can click.
+9. If anything on the site changed, however small, [start a local preview](#previewing-a-change).
+10. Reply with the preview link first, then the PR link and a concise summary. A reply about a site change is incomplete without a preview link that the user can click, and that includes every follow-up.
 
 Handle routine Git decisions yourself. Ask only when a genuine ambiguity affects the outcome, a historical identity, privacy, publication rights or the safety of existing work.
 
@@ -75,7 +76,7 @@ Always run that check before removing a worktree: it lists staged, unstaged, unt
 
 ### Previewing a change
 
-After a substantial change to the site, leave it running from the task's worktree so that the user can look at it right away. The port is 8000 plus the PR number, so #34 is at `http://localhost:8034/`.
+After every change to the site, however small, leave it running from the task's worktree so that the user can look at it right away. The port is 8000 plus the PR number, so #34 is at `http://localhost:8034/`.
 
 ```sh
 lsof -iTCP:<port> -sTCP:LISTEN    # prints nothing if the port is free

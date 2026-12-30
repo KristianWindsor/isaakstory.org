@@ -195,7 +195,7 @@ export function reserve(life, scenes, views) {
     const rigs = [];
     for (const [kind, x, z, heading, hide] of [...(s.rigs || []), ...(life.density < 1 ? [] : s.crowd || [])]) {
       const a = turned(heading);
-      life.put(kind, x, z, Math.cos(a), Math.sin(a), { force: true, photo: s.view, color: HIDES[hide] ?? null });
+      life.put(kind, x, z, Math.cos(a), Math.sin(a), { force: true, photo: s.view, color: HIDES[hide] ?? null, lift: kind === 'boxcar' ? .75 : 0 });
       rigs.push(life.lists.get(kind).at(-1));
     }
     life.photographed.set(s.view, rigs);

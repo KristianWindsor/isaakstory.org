@@ -7,7 +7,7 @@
       "src": "/img/photos/1892-eureka-hardware-store.jpg", "size": [4657, 3865], "credit": "Eureka Pioneer Museum · 70", "source": "photo-store",
       "alt": "The two-storey store with a tall name panel above the windows and the outside staircase on the right.",
       "text": "At Main and Second, match the two pairs of upstairs windows, then follow the steps up the east wall. The mount credits Henry Straub with building the stair. The worn date above the names could be 1892 or 1893. Someone later wrote “[D Isaak](/family-tree/#person/c207)” in blue below the man in the doorway and “[Mewing](/history/charles-mewing)” below the one in a bow tie. Faces and colors in the model are imagined.",
-      "position": [4.7, -14.4, 4.56], "bearing": 316.89, "pitch": -0.51, "roll": -1.02, "fov": 48.16, "center": 0.455, "shift": 0.751,
+      "position": [4.7, -14.4, 4.84], "bearing": 316.89, "pitch": -0.51, "roll": -1.02, "fov": 48.16, "center": 0.455, "shift": 0.751,
       "print": [0.052, 0.185, 0.917, 0.766]
     },
     {
@@ -16,7 +16,7 @@
       "src": "/eureka/archive/p26-hardware-interior.jpg", "size": [999, 793], "credit": "Eureka Pioneer Museum · 328", "source": "eureka-views",
       "alt": "A long counter at left, many small drawers, hanging lamps and chairs stacked among the goods at right.",
       "text": "[David Isaak](/family-tree/#person/c207) stands behind the counter at the far left. A blue arrow marks [Mewing](/history/charles-mewing), the man in the pale suit. Imagine standing just inside the front door, looking toward the alley. The drawers, glass counter, chair, suspended lamps and the group in the aisle come from this photograph. The aisle widths, spacing and camera position are estimates.",
-      "position": [-45.45, -57.6, 6.73], "bearing": 0, "pitch": 0, "fov": 74, "shift": 0.47,
+      "position": [-45.45, -57.6, 6.62], "bearing": 0, "pitch": 0, "fov": 74, "shift": 0.47,
       "print": [0.102, 0.174, 0.802, 0.6], "inside": true, "stand": 1.27, "stand_on": "main-310"
     },
     {
@@ -25,16 +25,16 @@
       "src": "/img/photos/1892-eureka-wheat-market.jpg", "size": [6523, 4136], "credit": "Eureka Pioneer Museum · 768", "source": "photo-market",
       "alt": "An elevated view over wagons and grain sacks toward a large building under scaffolding.",
       "text": "Look at the timbers under the granary, left of center. The next year’s map marks a granary on posts behind Market Street. The view lines up best from the roof of Jno. Ell & Co.’s elevator. The planks up there are imagined. The nearer wagons and people follow the photograph. The crowd beyond is approximate.",
-      "position": [720.8, 458.8, 53.68], "bearing": 322.89, "pitch": -13.33, "roll": -4.73, "fov": 30.14, "center": 0.501, "shift": 0.523, "elevated": true, "stand": 48.49, "boards": 344.3, "stand_on": "f6-elevator-1", "overlook": { "from": [-55, 78, 24], "toward": [133, -76], "narrow": { "from": [-104, 100, 40], "toward": [133, -75] } },
+      "position": [720.8, 458.8, 50.71], "bearing": 322.89, "pitch": -13.33, "roll": -4.73, "fov": 30.14, "center": 0.501, "shift": 0.523, "elevated": true, "stand": 45.48, "boards": 344.3, "stand_on": "f6-elevator-1", "overlook": { "from": [-55, 78, 24], "toward": [133, -76], "narrow": { "from": [-104, 100, 40], "toward": [133, -75] } },
       "print": [0.038, 0.014, 0.919, 0.958]
     },
     {
-      "id": "rail", "place": "depot", "years": [1898],
-      "title": "Along the elevator row", "date": "Published February 1900", "match": "Elevator row identified",
+      "id": "rail", "place": "depot", "years": [1893],
+      "title": "Along the elevator row", "date": "Probably between 1893 and 1896", "match": "Elevator row identified",
       "src": "/eureka/archive/p425-grain-warehouses.jpg", "size": [790, 500], "credit": "The Northwestern Miller · p. 425", "source": "miller-1900",
       "alt": "Freight cars, switches and a row of gabled grain buildings with taller elevators behind them.",
-      "text": "The long row on the left and the single elevator on the right match the October 1898 map. The tracks climb to a rise near Main Street. John Ell’s tall elevator, third from the left, had been cut down by the time of that map, so the photograph is probably a few years older than the article.",
-      "position": [916.9, 924.4, 4.96], "bearing": 335.66, "pitch": -1.37, "roll": 1.56, "fov": 21.11, "center": 0.514, "shift": 0.813
+      "text": "The photograph falls between two of our maps. The tall elevator, third from the left, is probably John Ell’s, which is on the map of November 1893 and burned on 20 July 1896. The cupolas on the two nearest roofs and the two elevators at right, one behind the other, aren’t on that map yet. The town of 1893 already has them, because they probably went up within three years. The fourth elevator keeps the 60 feet of that map, although it is lower in the picture. The Northwestern Miller printed the picture in February 1900.",
+      "position": [918.8, 941.3, 5.37], "bearing": 336.08, "pitch": 0.15, "roll": 0.71, "fov": 19.53, "center": 0.5, "shift": 0.731
     },
     {
       "id": "hotel", "place": "hotel", "building": "main-320-321", "years": [1893, 1898],
@@ -42,7 +42,7 @@
       "src": "/eureka/archive/p071-knickerbocker-hotel.jpg", "size": [837, 624], "credit": "Eureka 1887–1937 · p. 71", "source": "jubilee-book",
       "alt": "People sit and stand under leafy trees in front of a two-storey hotel.",
       "text": "Follow the roof from the chimney past the sign, which still ends in BOCKER. The low wing at left comes right up to Main Street. On the 1893 map it stands back, and by 1898 it has a second storey, so the photograph falls between the two.",
-      "position": [375.5, -40.7, 5.3], "bearing": 296.99, "pitch": 2.76, "roll": -0.52, "fov": 33.09, "center": 0.5, "shift": 0.65
+      "position": [375.5, -40.7, 5.15], "bearing": 296.99, "pitch": 2.76, "roll": -0.52, "fov": 33.09, "center": 0.5, "shift": 0.65
     },
     {
       "id": "bank", "building": "market-229", "years": [1898],
@@ -50,7 +50,7 @@
       "src": "/eureka/archive/p113-bank-of-eureka.jpg", "size": [1239, 1133], "credit": "Eureka 1887–1937 · p. 113", "source": "jubilee-book",
       "alt": "Men stand outside a corner bank with an angled entrance and a pole braced on its roof.",
       "text": "The door faces the crossing of Main and Market. Match the white lettering, the deep cornice and the pole braced on the roof. The street lamp suggests a date around 1900. We don’t know who the men were. Faces and colors are imagined.",
-      "position": [371.1, 26.0, 5.58], "bearing": 237.89, "pitch": 6.18, "roll": 0.71, "fov": 38.82, "center": 0.5, "shift": 0.5
+      "position": [371.1, 26.0, 5.08], "bearing": 237.89, "pitch": 6.18, "roll": 0.71, "fov": 38.82, "center": 0.5, "shift": 0.5
     },
     {
       "id": "german-bank", "building": "market-229", "years": [1913],
@@ -66,16 +66,16 @@
       "title": "Wagons at the roller mill", "date": "Between October 1898 and February 1904", "match": "Camera matched to the map",
       "src": "/eureka/archive/p113-roller-mill.jpg", "size": [1990, 1213], "credit": "Eureka 1887–1937 · p. 113", "source": "jubilee-book",
       "alt": "A crowd of loaded farm wagons waits in front of a mill and a long warehouse.",
-      "text": "Find the sign under the gable, the spout running down to the far warehouse and the tall smokestacks. The book dates this 1888, but the warehouse and open porch in front appear only on the 1898 map. The nearest wagons and people follow the photograph, and the rows beyond are approximate. The model’s yard is about five feet too high, so everyone stands higher there.",
-      "position": [347.5, 823.6, 8.42], "bearing": 128.87, "pitch": -2.33, "roll": -0.38, "fov": 27.48, "center": 0.5, "shift": 0.5
+      "text": "Find the sign under the gable, the spout running down to the far warehouse and the tall smokestacks. The book dates this 1888, but the warehouse and open porch in front appear only on the 1898 map. The nearest wagons and people follow the photograph, and the rows beyond are approximate. The camera was about 16 feet above the yard, beside a photographer’s shop on the map. The platform is imagined.",
+      "position": [347.5, 823.6, 16.47], "bearing": 128.87, "pitch": -2.33, "roll": -0.38, "fov": 27.48, "center": 0.5, "shift": 0.5, "stand": 11.24, "boards": 128.9
     },
     {
       "id": "straub", "building": "pfeffer-533", "years": [1893],
       "title": "Frey and Straub’s store", "date": "Undated photograph", "match": "Camera matched to the map",
       "src": "/eureka/archive/p034-straub-store.jpg", "size": [830, 491], "credit": "Eureka 1887–1937 · p. 34", "source": "jubilee-book",
       "alt": "A two-storey store with German lettering along its porch and people outside.",
-      "text": "The German sign along the porch advertises furniture and joinery. Match the two shop entrances, the doors that open onto the porch roof and the pair of crests above the cornice.",
-      "position": [-108.3, 323.1, 5.26], "bearing": 179.83, "pitch": 4.25, "roll": -0.31, "fov": 17.37, "center": 0.5, "shift": 0.5
+      "text": "The German sign along the porch advertises furniture and joinery. Match the two shop entrances, the upstairs doors that open onto the flat deck of the porch and the pair of crests above the cornice.",
+      "position": [-108.3, 323.1, 5.31], "bearing": 179.83, "pitch": 4.25, "roll": -0.31, "fov": 17.37, "center": 0.5, "shift": 0.5
     },
     {
       "id": "zion", "place": "zion", "building": "main-201", "years": [1898, 1904],
@@ -83,15 +83,15 @@
       "src": "/eureka/archive/p193-first-lutheran.jpg", "size": [1327, 1830], "credit": "Eureka 1887–1937 · p. 193", "source": "jubilee-book",
       "alt": "A wooden church with a tall steeple, an open belfry and pointed windows.",
       "text": "[David Isaak](/family-tree/#person/c207) was on the committee that raised money for this church in 1891. Match the open belfry, the small window over the doors and the pointed windows down the side. The wings of 1907–08 haven’t been built yet.",
-      "position": [-712.0, -22.7, 4.28], "bearing": 154.91, "pitch": 12.6, "roll": 0.45, "fov": 41.92, "center": 0.5, "shift": 0.5
+      "position": [-711.6, -19.1, 4.93], "bearing": 154.45, "pitch": 10.23, "roll": 0.31, "fov": 43.4, "center": 0.509, "shift": 0.566
     },
     {
       "id": "zion-east", "place": "zion", "building": "main-201", "years": [1898, 1904],
       "title": "Zion from the northeast", "date": "Before 1907", "match": "Camera matched to the map",
       "src": "/eureka/archive/p195-pioneer-zion.jpg", "size": [1830, 1351], "credit": "Eureka 1887–1937 · p. 195", "source": "jubilee-book",
       "alt": "A crowd stands outside Zion Lutheran Church. One person is up in the open belfry.",
-      "text": "Zion’s side wings haven’t been built yet. Follow the roof back from the steeple to the chimney. The people in front follow the photograph, and those behind them are approximate. The model’s ground is too low, by up to four feet at right, so they stand lower there.",
-      "position": [-580.4, -26.1, 4.66], "bearing": 227.77, "pitch": 8.22, "roll": -0.43, "fov": 27.74, "center": 0.5, "shift": 0.6
+      "text": "Zion’s side wings haven’t been built yet. Follow the roof back from the steeple to the chimney. The people in front follow the photograph, and those behind them are approximate.",
+      "position": [-580.4, -26.1, 4.1], "bearing": 227.77, "pitch": 8.22, "roll": -0.43, "fov": 27.74, "center": 0.5, "shift": 0.6
     },
     {
       "id": "reformed", "building": "pfeffer-400", "years": [1898],
@@ -99,7 +99,7 @@
       "src": "/eureka/archive/p199-reformed-church.jpg", "size": [841, 603], "credit": "Eureka 1887–1937 · p. 199", "source": "jubilee-book",
       "alt": "Two women with a baby carriage in front of a small wooden church with a square belfry. Another steeple and a water tower stand behind it.",
       "text": "Look past this church for the back of Zion and the town water tower. The small building behind Zion on the 1904 map is missing from the photograph. The Reformed congregation bought this church from the Presbyterians in 1913.",
-      "position": [-740.8, 487.4, 4.53], "bearing": 18.12, "pitch": 4.05, "roll": 0.36, "fov": 17.25, "center": 0.5, "shift": 0.5
+      "position": [-740.8, 487.4, 5.83], "bearing": 18.12, "pitch": 4.05, "roll": 0.36, "fov": 17.25, "center": 0.5, "shift": 0.5
     },
     {
       "id": "catholic", "building": "main-526", "years": [1898, 1904],
@@ -107,7 +107,7 @@
       "src": "/eureka/archive/p204-catholic-church.jpg", "size": [426, 510], "credit": "Eureka 1887–1937 · p. 204", "source": "jubilee-book",
       "alt": "Four men on the steps of a white wooden church with a round window, an open belfry and a cross.",
       "text": "Match the round window, the open belfry and the cross. The book labels the photograph 1893, but its history of the church dates the steeple to 1897.",
-      "position": [911.6, 19.2, 5.4], "bearing": 43.64, "pitch": 10.98, "roll": 0.3, "fov": 25.16, "center": 0.5, "shift": 0.5
+      "position": [911.6, 19.2, 6.13], "bearing": 43.64, "pitch": 10.98, "roll": 0.3, "fov": 25.16, "center": 0.5, "shift": 0.5
     },
     {
       "id": "lake", "place": "school", "building": "pfeffer-403-b", "years": [1921],
@@ -116,7 +116,7 @@
       "src": "/eureka/archive/p245-eureka-lake.jpg", "size": [881, 241], "credit": "Eureka 1887–1937 · p. 245", "source": "jubilee-book",
       "alt": "Houses, trees and a church steeple along a low shore, reflected in still water.",
       "text": "Match the school’s big roof and cupola, the steeple of Zion Lutheran to its left and the top of a grain elevator farther left. Many of the houses are on the 1921 map too. The town had far more trees than the model shows, and the white hut by the water stood beyond the edge of the map. The wooden water tower burned down in January 1914 and is missing here. So is the high school of 1922.",
-      "position": [-3155, 720, 5.64], "bearing": 71.52, "pitch": -0.17, "roll": 0.95, "fov": 5.837, "center": 0.5, "shift": 0.5
+      "position": [-3104, 701, 5.8], "bearing": 71.57, "pitch": -0.02, "roll": 1.06, "fov": 5.96, "center": 0.5, "shift": 0.5
     },
     {
       "id": "congregational", "building": "harrison-108", "years": [1921],
@@ -124,7 +124,7 @@
       "src": "/eureka/archive/p203-congregational-church.jpg", "size": [614, 957], "credit": "Eureka 1887–1937 · p. 203", "source": "jubilee-book",
       "alt": "A white church with an arched belfry and a cross stands behind a bare tree in snow.",
       "text": "This church began as a store. The congregation bought it from Jacob Isaak, moved it here and dedicated it in October 1904. Match the arched belfry and the ball below the cross.",
-      "position": [-679.5, 842.0, 4.5], "bearing": 280.67, "pitch": 9.01, "roll": -0.58, "fov": 25.33, "center": 0.5, "shift": 0.572
+      "position": [-679.5, 842.0, 5.58], "bearing": 280.67, "pitch": 9.01, "roll": -0.58, "fov": 25.33, "center": 0.5, "shift": 0.572
     },
     {
       "id": "baptist", "building": "pfeffer-534", "years": [1921],
@@ -132,15 +132,15 @@
       "src": "/eureka/archive/p200-baptist-church.jpg", "size": [851, 532], "credit": "Eureka 1887–1937 · p. 200", "source": "jubilee-book",
       "alt": "A low white church with a small gable over the door, in melting snow.",
       "text": "The tall gable at far left belongs to Frey and Straub’s old store next door. Match the little gable over the entrance, the steps and the chimney.",
-      "position": [13.2, 482.8, 5.31], "bearing": 306.6, "pitch": 0.5, "roll": 0.59, "fov": 19.69, "center": 0.5, "shift": 0.767
+      "position": [13.2, 482.8, 5.17], "bearing": 306.6, "pitch": 0.5, "roll": 0.59, "fov": 19.69, "center": 0.5, "shift": 0.767
     },
     {
       "id": "main-west", "place": "hotel", "building": "main-320-321", "years": [1913],
       "title": "West along Main Street", "date": "About 1911", "match": "Camera matched to the map",
       "src": "/eureka/archive/p022-main-street-west.jpg", "size": [2160, 952], "credit": "Eureka 1887–1937 · p. 22", "source": "jubilee-book",
       "alt": "A wide dirt street with a white hotel on the right and a water tower in the distance.",
-      "text": "The Knickerbocker is on the right and the water tower stands at the far end. Match the hotel’s windows, front door and two chimneys. The 1913 map shows Straub’s new furniture store, which isn’t in the photograph yet. The smaller shopfronts are approximate.",
-      "position": [448.6, 14.7, 4.95], "bearing": 283.94, "pitch": -0.24, "roll": -0.06, "fov": 16.04, "center": 0.496, "shift": 0.716
+      "text": "The Knickerbocker is on the right and the water tower stands at the far end. Match the hotel’s windows, front door and two chimneys, then the awnings down the block. Straub’s new furniture store of 1912 isn’t in the photograph yet. The town of 1913 already has it, where the picture shows two low shops.",
+      "position": [448.6, 14.7, 4.64], "bearing": 283.94, "pitch": -0.24, "roll": -0.06, "fov": 16.04, "center": 0.496, "shift": 0.716
     },
     {
       "id": "college", "place": "college", "years": [1913, 1921],
@@ -148,15 +148,15 @@
       "src": "/eureka/archive/p33-lutheran-college.jpg", "size": [600, 379], "credit": "CardCow · 415650", "source": "college-card",
       "alt": "A color postcard of the long college front with two stairways, dormers and a pointed cupola.",
       "text": "Look northeast from the campus lawn. The two flights of steps flank the projecting center of the west front. The third level is tucked into the roof. A separate newspaper picture shows the cupola in 1920. The map places the campus in an inset.",
-      "position": [1082.1, -1057.8, 7.61], "bearing": 71.57, "pitch": -1.42, "roll": -2.34, "fov": 29.88, "center": 0.664, "shift": 0.734
+      "position": [1082.1, -1057.8, 5.44], "bearing": 71.57, "pitch": -1.42, "roll": -2.34, "fov": 29.88, "center": 0.664, "shift": 0.734
     },
     {
       "id": "variety", "place": "store", "years": [1921],
       "title": "The variety store", "date": "Undated photograph", "match": "Corner identified",
       "src": "/eureka/archive/p35-variety-store.jpg", "size": [720, 960], "credit": "Isaak family reference collection · photographer unknown", "source": "eureka-views",
       "alt": "A wide awning across two storefronts, an outside staircase, poles on the roof and a suspended lamp.",
-      "text": "From across Main the big name panel is gone. The east stair remains, and a canopy shelters both storefronts. Notice the poles rising above the roof. The photograph alone cannot tell us when the changes were made or what the wires carried.",
-      "position": [22.1, 30.7, 4.62], "bearing": 323.28, "pitch": 25.09, "roll": 0.26, "fov": 43.57, "center": 0.468, "shift": 0.15
+      "text": "From across Main the big name panel is gone. The east stair remains, and a canopy shelters both storefronts. Notice the poles rising above the roof. In the picture a lamp hangs over the street, where the town has the lamp posts of the postcard of Main. The photograph alone cannot tell us when the changes were made or what the wires carried.",
+      "position": [22.1, 30.7, 5.49], "bearing": 323.28, "pitch": 25.09, "roll": 0.26, "fov": 43.57, "center": 0.468, "shift": 0.15
     },
     {
       "id": "main", "place": "store", "years": [1921],
@@ -164,7 +164,7 @@
       "src": "/eureka/archive/p31-main-street.jpg", "size": [600, 380], "credit": "CardCow · 434083", "source": "main-card",
       "alt": "The side of the Isaak awning at left and a view down the broad business street lined by shops.",
       "text": "The edge of the awning gives away the location. Put the store on the left and follow the street east toward the railroad. The angle and distance are estimates. Other shops may have changed between the survey and the picture.",
-      "position": [-186.1, 3.7, 3.93], "bearing": 80.99, "pitch": -2.12, "roll": 1.16, "fov": 25.46, "center": 0.499, "shift": 0.633
+      "position": [-186.1, 3.7, 4.39], "bearing": 80.99, "pitch": -2.12, "roll": 1.16, "fov": 25.46, "center": 0.499, "shift": 0.633
     },
     {
       "id": "hunters", "place": "store", "years": [1921],
@@ -172,7 +172,7 @@
       "src": "/img/photos/1900s-eureka-duck-hunt.jpg", "size": [1553, 961], "credit": "IsaakStory photo gallery · original owner unknown", "source": "gallery",
       "alt": "Two men and a touring car hung with ducks. Isaak’s store sign is visible above the car at left.",
       "text": "Look past the hunting party. The white letters on the west end of the canopy identify the five-and-ten-cent store. This view is much closer to the sidewalk than the Main Street postcard. The two hunters, the car and the ducks stand where the postcard shows them. We don’t know who the men were. Faces and colors are imagined.",
-      "position": [-145.5, -37.0, 4.28], "bearing": 90.11, "pitch": -1.75, "roll": -2.62, "fov": 29.75, "center": 0.451, "shift": 0.375
+      "position": [-145.5, -37.0, 4.25], "bearing": 90.11, "pitch": -1.75, "roll": -2.62, "fov": 29.75, "center": 0.451, "shift": 0.375
     }
   ]
 }

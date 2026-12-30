@@ -27,7 +27,8 @@ export class Town extends THREE.Group {
       const start = builder.m.n, firstIndex = builder.m.m;
       try { builder.raise(b, shared); } catch (e) { console.error('Could not raise', b.id, e); }
       this.ranges.push({ cell: builder.m, start, count: builder.m.n - start, firstIndex, indices: builder.m.m - firstIndex });
-      const top = Math.max(...b.parts.map((p) => (p.porch ? 9 : wallHeight(b, p)))) + (b.tower ? b.tower.top - b.eaves : 7);
+      const measured = b.tower && look?.measured?.years.includes(survey.year) ? look.measured : null; b.crown = measured?.top ?? b.tower?.top;
+      const top = measured?.top ?? Math.max(...b.parts.map((p) => (p.porch ? 9 : wallHeight(b, p)))) + (b.tower ? b.tower.top - b.eaves : 7);
       this.state.image.data[(i + 1) * 4 + 3] = ground(x, z) - 1; b.spot = { x, z, y: ground(x, z), top, view: shared?.view ?? b._view };
       // Frame the photographed elevation, including spires and stacks
       // above the survey's wall height. Leave the plan coordinates alone.
@@ -74,7 +75,7 @@ export class Town extends THREE.Group {
       const b = this.survey.buildings[q.index], tall = q.part.porch ? 9 : wallHeight(b, q.part) + 4, [x0, z0, x1, z1] = q.box;
       // Allow a tap on the ground through a covered passage. Its roof is still selectable.
       const y0 = q.part._soffit ?? b.spot.y - 1;
-      const y1 = b.spot.y + (b.tower && q.part === b.parts[0] ? b.tower.top : tall);
+      const y1 = b.spot.y + (b.tower && q.part === b.parts[0] ? b.crown : tall);
       let t0 = 0, t1 = 1e9; for (const [a, v, lo, hi] of [[o.x, d.x, x0, x1], [o.y, d.y, y0, y1], [o.z, d.z, z0, z1]]) { if (Math.abs(v) < 1e-9) { if (a < lo || a > hi) return; continue; } let p = (lo - a) / v, r = (hi - a) / v; if (p > r) [p, r] = [r, p]; t0 = Math.max(t0, p); t1 = Math.min(t1, r); if (t0 > t1) return; }
       if (best && t0 > best.t) return;
       for (let i = 0; i <= 12; i++) { const t = t0 + ((t1 - t0) * i) / 12; if (inside(q.poly, o.x + d.x * t, o.z + d.z * t)) { if (!best || t < best.t) best = { t, index: q.index, part: q.part }; return; } }

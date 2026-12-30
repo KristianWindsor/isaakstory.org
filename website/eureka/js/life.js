@@ -68,8 +68,8 @@ export class Life extends THREE.Group {
   market(day) {
     const a = [360, -225], b = [168, -910], l = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / l, uz = (b[1] - a[1]) / l, rows = [-11, 0.5, 12]; let left = Math.round(day.grain * 0.72 * this.density);
     for (let s = 10; s < l && left > 0; s += 27) for (const o of rows) { if (left <= 0 || this.rnd() < 0.16) continue; const j = this.rnd.range(-4, 4), x = a[0] + ux * (s + j) - uz * o, z = a[1] + uz * (s + j) + ux * o; if (this.put(this.rnd() < 0.24 ? 'heaped' : 'grain', x, z, ux, uz, { wide: 7 })) left--; }
-    left = Math.round(day.grain * 0.28 * this.density); const f = [0.2698, 0.9629];
-    for (const e of this.survey.buildings.filter((q) => q.tower || q.kind === 'granary')) { if (left <= 0) break; const c = e.spot, d = this.rnd() < 0.5 ? 1 : -1; for (const gap of [24, 32, 40]) if (this.put('grain', c.x - f[1] * gap, c.z + f[0] * gap, f[0] * d, f[1] * d, { wide: 7 })) { left--; break; } }
+    left = Math.round(day.grain * 0.28 * this.density); const f = [0.2698, 0.9629]; // along the tracks. Wagons wait on the other side of each elevator.
+    for (const e of this.survey.buildings.filter((q) => q.tower || q.kind === 'granary')) { if (left <= 0) break; const c = e.spot, d = this.rnd() < 0.5 ? 1 : -1, away = f[1] * (c.x - 663) < f[0] * c.z ? 1 : -1; for (const gap of [24, 32, 40].map((q) => q * away)) if (this.put('grain', c.x - f[1] * gap, c.z + f[0] * gap, f[0] * d, f[1] * d, { wide: 7 })) { left--; break; } }
   }
   /** Rigs and autos standing along the business streets. */
   streets(day) {
@@ -85,7 +85,7 @@ export class Life extends THREE.Group {
     const length = (line) => line.reduce((n, p, i) => (i ? n + Math.hypot(p[0] - line[i - 1][0], p[1] - line[i - 1][1]) : 0), 0); this.signs.known.clear();
     const main = find('main'), len = length(main.line), stop = len * 0.258; let s = stop; for (const [name, long] of [['engine', 54], ['boxcar', 40], ['boxcar', 40], ['coach', 54]]) { const p = on(main.line, s); if (p) this.put(name, p[0], p[1], -p[2], -p[3], { wide: 9, force: true, lift: 0.75 }); s += long / 2 + (name === 'engine' ? 25 : name === 'boxcar' && this.trainNext ? 27 : 21); this.trainNext = name === 'boxcar'; }
     this.engineAt = on(main.line, stop); let left = day.cars;
-    for (const n of ['west', 'east']) { const t = find(n); if (!t) continue; const l = length(t.line); let at = l * (n === 'west' ? 0.6 : 0.72); for (let i = 0; i < Math.ceil(day.cars * 0.55) && left > 0; i++) { if (this.rnd() < 0.18) at += this.rnd.range(30, 90); const p = on(t.line, at); if (!p) break; const q = on(main.line, 0); if (q && this.clearOfTrain(p)) { this.put('boxcar', p[0], p[1], p[2], p[3], { wide: 9, force: true, lift: 0.75 }); left--; } at += 37.5; } }
+    for (const n of ['west', 'east']) { const t = find(n); if (!t) continue; const l = length(t.line); let at = l * (n === 'west' ? 0.6 : 0.72); for (let i = 0; i < Math.ceil(day.cars * 0.55) && left > 0; i++) { if (this.rnd() < 0.18) at += this.rnd.range(30, 90); const p = on(t.line, at); if (!p) break; const q = on(main.line, 0); if (q && this.clearOfTrain(p) && !this.clearings.some((poly) => inside(poly, p[0], p[1]))) { this.put('boxcar', p[0], p[1], p[2], p[3], { wide: 9, force: true, lift: 0.75 }); left--; } at += 37.5; } }
   }
   clearOfTrain(p) { return this.placed.every((q) => q.long < 34 || Math.hypot(q.x - p[0], q.z - p[1]) > (q.long + 36) / 2 || Math.abs((p[0] - q.x) * -q.dz + (p[1] - q.z) * q.dx) > 10); }
   /** Townspeople near shop doors, wagons and the depot. */
@@ -216,26 +216,32 @@ export class Life extends THREE.Group {
   /** Trees, poles and lamps placed from photographs. town.json gives the source of each. */
   pictured(m, cuts, town) {
     const { year } = this.survey, trees = [];
-    for (const { kind, at: [x, z], height, bare, guard, arm } of town.pictured) {
-      const size = height[year], fence = guard?.[year], y = this.h(x, z);
+    for (const { kind, at: [x, z], height, guard, arm, wide, lean, forks, bare, head = 1 } of town.pictured) {
+      const size = height[year];
       if (!size) continue;
+      const y = this.h(x, z);
       if (kind === 'tree') {
-        tree(m, seeded('pictured-' + x + z), x, y, z, size, bare ? 1904 : year);
-        trees.push([x, z]);
-        if (fence) for (const [dx, dz] of [[1, 0], [0, 1], [-1, 0], [0, -1]]) for (let h = .5; h < fence; h += .62) {
+        tree(m, 'pictured-' + x + z, x, y, z, size, year, { wide, lean, forks, bare });
+        if (guard) for (const [dx, dz] of [[1, 0], [0, 1], [-1, 0], [0, -1]]) for (let h = .5; h < guard; h += .62) {
           m.beam([x + (dx - dz) * .8, y + h, z + (dz + dx) * .8], [x + (dx + dz) * .8, y + h, z + (dz - dx) * .8], .1, L.paint, rgb(0xe9e5da), .3);
         }
+        trees.push([x, z]);
         cuts.take(standing(x, z, Math.max(.3, size * .019), size, size * .5));
       } else if (kind === 'pole') {
         const thick = size * .55 / 32, wood = [.9, .82, .7];
         m.cylinder(x, z, y - 1, y + size, thick, size * .0125, 9, L.weathered, wood);
         if (arm) m.beam([x - arm / 2, y + size - .8, z - thick], [x + arm / 2, y + size - .8, z - thick], .3, L.weathered, wood, .38);
         cuts.take(post(x, z, thick, size, .2, arm && { boxes: [[0, size / 2, 0, 2 * thick, size, 2 * thick], [0, size - .8, 0, arm, .5, .8]] }));
+      } else if (kind === 'standard') { // one globe on a tapered iron post
+        const iron = rgb(0x4d4a44), glass = rgb(0xf1ecda);
+        for (const [a, b, r, s] of [[-.5, .35, .75, .75], [.35, 1.5, .6, .3], [1.5, size - 1.75, .26, .17], [size - 1.75, size - 1.45, .17, .3]]) m.cylinder(x, z, y + a, y + b, r, s, 10, L.paint, iron);
+        for (const [a, b, r, s] of [[1.45, 1.15, .24, .42], [1.15, .6, .42, .45], [.6, .2, .45, .28], [.2, 0, .28, .06]]) m.cylinder(x, z, y + size - a, y + size - b, r, s, 12, L.paint, glass);
+        cuts.take(post(x, z, .6, size, .12));
       } else {
         const iron = rgb(0x262624), glass = rgb(0x8d938c);
-        m.cylinder(x, z, y - 1, y + size - 3, .16, .1, 8, L.paint, iron);
+        m.cylinder(x, z, y - 1, y + size - 3 * head, .16, .1, 8, L.paint, iron);
         for (const [a, b, r, s, color] of [[3, 2.6, .2, .42, iron], [2.6, 1.5, .42, .8, glass], [1.5, 1.35, .86, .86, iron], [1.35, .4, .8, .3, iron], [.4, 0, .3, .12, iron]]) {
-          m.cylinder(x, z, y + size - a, y + size - b, r, s, 6, L.paint, color);
+          m.cylinder(x, z, y + size - a * head, y + size - b * head, r * head, s * head, 6, L.paint, color);
         }
         cuts.take(post(x, z, .4, size, .1));
       }
@@ -248,7 +254,7 @@ export class Life extends THREE.Group {
     if (!this.day.trees) return;
     const roads = town.streets.filter(s => s.since <= year);
     const yards = buildings.filter(b => b.kind === 'dwelling');
-    const plant = (x, z, rnd, height, curb = false) => {
+    const plant = (x, z, key, height, curb = false) => {
       const size = curb ? 6 : 17;
       if (!coverage.some(poly => inside(poly, x, z)) ||
           !this.room(x, z, 1, 0, size, size) ||
@@ -256,21 +262,21 @@ export class Life extends THREE.Group {
           tracks.some(t => !t.outer && distanceToEdge(t.line, x, z, false) < 25) ||
           planted.some(([a, b]) => Math.hypot(a - x, b - z) < 20)) return;
       planted.push([x, z]);
-      tree(m, rnd, x, this.h(x, z), z, height, year);
+      tree(m, key, x, this.h(x, z), z, height, year);
       cuts.take(standing(x, z, Math.max(.3, height * .019), height, height * .5));
     };
     // The 1922 street photograph shows a longer row on Market's west curb.
     const market = seeded('market-trees');
-    if (year === 1921) for (const z of [-185, -151, -121, -89, -59]) plant(338, z, market, market.range(19, 26), true);
-    if (year === 1898 || year === 1904) plant(404, 41, market, 16, true); // German Bank portrait
+    if (year >= 1913) for (const z of [-185, -151, -121]) plant(338, z, 'market' + z, market.range(23, 29) * (year === 1913 ? .85 : 1), true);
+    if (year === 1898 || year === 1904) plant(404, 41, 'bank', 16, true); // German Bank portrait
     // A sample of the college's 1912 planting (p. 241). Leave the west
     // approach and both flights of steps clear in the postcard view.
     const college = buildings.find(b => b.id === 'g2-school-1');
     if (college) {
       const [x0, z0, x1, z1] = bounds(college.parts[0].poly);
       const sapling = (x, z) => {
-        const rnd = seeded('campus-' + x + '-' + z);
-        plant(x + rnd.range(-2, 2), z + rnd.range(-2, 2), rnd, rnd.range(13, 21) * (year === 1913 ? .32 : 1));
+        const key = 'campus-' + x + '-' + z, rnd = seeded(key);
+        plant(x + rnd.range(-2, 2), z + rnd.range(-2, 2), key, rnd.range(13, 21) * (year === 1913 ? .32 : 1));
       };
       for (const z of [z0 - 28, z1 + 28]) for (let x = x0 - 24; x <= x1 + 32; x += 26) sapling(x, z);
       for (let z = z0; z <= z1; z += 26) sapling(x1 + 24, z);
@@ -278,15 +284,15 @@ export class Life extends THREE.Group {
     if (year >= town.park.since) {
       const rnd = seeded('park'), [x0, z0, x1, z1] = bounds(town.park.poly);
       for (let i = 0; i < 28; i++) {
-        const x = rnd.range(x0 + 8, x1 - 8), z = rnd.range(z0 + 8, z1 - 8);
-        if (x > -610 || z < -109) plant(x, z, rnd, rnd.range(17, 28));
+        const x = rnd.range(x0 + 8, x1 - 8), z = rnd.range(z0 + 8, z1 - 8), tall = rnd.range(17, 28);
+        if (x > -610 || z < -109) plant(x, z, 'park' + i, tall);
       }
     }
     for (const b of yards) {
       const rnd = seeded('yard-' + b.id);
       if (rnd() > this.day.trees / yards.length) continue;
       const a = rnd() * Math.PI * 2, d = rnd.range(24, 45);
-      plant(b.spot.x + d * Math.cos(a), b.spot.z + d * Math.sin(a), rnd,
+      plant(b.spot.x + d * Math.cos(a), b.spot.z + d * Math.sin(a), 'yard-' + b.id,
         rnd.range(12, 25) * (year < 1913 ? .62 : 1));
     }
   }
@@ -303,28 +309,7 @@ export class Life extends THREE.Group {
       const north = t.line[t.line.length - 1][1] < 0, from = north ? rail(-1240, 74) : rail(1500, 74), beside = east(t.line, 40).filter(([, z]) => north ? z < from[1] - 300 : z > from[1] + 300);
       run([from, ...beside], 152, 24, 1, north ? line.last : line.first);
     }
-    if (survey.year >= 1913) { if (survey.year === 1913) run([[286.6, -36.8], [174.6, -40.4]], 111.9, 26.5, 1); else run([[-860, 44], [345, 44]], 134, 28, 2); run([[388, 60], [388, 800]], 134, 26, 1); }
-    // Hanging street lamp in the later store photograph. The photograph
-    // does not show the supports, so their locations are estimates.
-    const lamp = town.looks['main-310'].streetLamp;
-    if (survey.year === lamp.year) {
-      const [x,z] = lamp.at, h = this.h(x,z) + lamp.height, metal = rgb(0x494943);
-      const from = wires.length, parts = [];
-      for (const [px,pz] of lamp.posts) {
-        const y = this.h(px,pz);
-        m.cylinder(px, pz, y - 1, y + 24, .37, .26, 8, L.weathered, wood);
-        parts.push(cuts.piece(post(px, pz, .4, 24, .18)));
-        wires.push(px, y + 23.7, pz, x, h + 1.8, z);
-      }
-      m.cylinder(x, z, h, h + 1.8, .18, .08, 8, L.paint, metal);
-      m.cylinder(x, z, h, h + .55, .83, .16, 12, L.paint, metal);
-      m.cylinder(x, z, h - .47, h, .21, .35, 10, L.paint, rgb(0xf3ebcb));
-      // The lamp and both posts come down together.
-      parts.push(cuts.piece({ x, z, lift: lamp.height - .5, mass: .06, boxes: [[0, 1.1, 0, 1.6, 2.2, 1.6]] }));
-      const whole = post(x, z, Math.max(...parts.map(q => Math.hypot(q.x - x, q.z - z))), 24, .18, { feet: parts.slice(0, -1), pieces: parts });
-      cuts.things.push(whole);
-      span(from, whole);
-    }
+    if (survey.year >= 1913) { run([[286.6, -36.8], [174.6, -40.4]], 111.9, 26.5, 1); if (survey.year > 1913) run([[-860, 44], [345, 44]], 134, 28, 2); run([[388, 60], [388, 800]], 134, 26, 1); }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(wires), 3)); this.strung = g.attributes.position.array.slice(); this.wires = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0x2b2a28, transparent: true, opacity: 0.4 })); this.add(this.wires);
   }
   /** The wires between two poles are gone while either pole is loose. */
@@ -355,37 +340,42 @@ class Smoke extends THREE.Mesh {
 }
 
 
-// Build the limbs and small, uneven clusters of leaves in the existing street mesh.
-function tree(m, rnd, x, y, z, h, year) {
-  const bare = year === 1904 || year === 1913;
+/** A tree that forks from its trunk outward, with small, uneven clusters of leaves. `key` names it: a tree has the same
+ *  limbs in every year, and only its leaves follow the season. `lean` tips it, in feet per foot of height, and `forks`
+ *  is how many times its limbs divide. Leaves hide the finer twigs, so those are drawn only on a bare tree. */
+function tree(m, key, x, y, z, h, year, { wide = 1, lean = [0, 0], forks = 4, bare = year === 1904 || year === 1913 } = {}) {
+  const rnd = seeded('tree-' + key), leaf = seeded('leaf-' + key), kind = Math.floor(leaf() * 5);
   const bark = rgb(rnd.pick([0x715745, 0x544638, 0x766155]));
-  const leaves = rgb(rnd.pick(year === 1898 ? [0xbc792b, 0xd3a346, 0x9c7438] :
-    [0x697d36, 0x576c37, 0x869044, 0x778446, 0x536635]));
-  m.cylinder(x, z, y - 1, y + h * .72, h * .019, .07, 6, L.paint, bark, { ao0: .48 });
-  for (let j = 0; j < 9; j++) {
-    const a = j * 2.4 + rnd() * .5, t = j / 9;
-    const start = [x, y + h * (.22 + t * .44), z];
-    const r = h * (.22 - .13 * t);
-    const end = [x + Math.sin(a) * r, start[1] + h * rnd.range(.14, .24), z + Math.cos(a) * r];
-    m.beam(start, end, h * .009, L.paint, bark);
-    for (let k = -1; k <= 1; k++) {
-      const b = a + k * 1.25;
-      const tip = [end[0] + Math.sin(b) * h * .08, end[1] + h * rnd.range(.06, .17), end[2] + Math.cos(b) * h * .08];
-      m.beam(end, tip, h * .004, L.paint, bark);
-      if (bare) continue;
-      const color = shade(leaves, rnd.range(.77, 1.18)), radius = h * rnd.range(.08, .15);
-      const ring = [];
-      for (let i = 0; i < 6; i++) {
-        const angle = i * Math.PI / 3, d = radius * rnd.range(.8, 1.2);
-        ring.push([tip[0] + Math.cos(angle) * d, tip[1] + radius * rnd.range(-.4, .4), tip[2] + Math.sin(angle) * d]);
-      }
-      const above = [tip[0], tip[1] + radius * 1.3, tip[2]];
-      const below = [tip[0], tip[1] - radius, tip[2]];
-      for (let i = 0; i < 6; i++) {
-        const p = ring[i], q = ring[(i + 1) % 6], uv = [[0, 0], [3, 0], [1, 3]];
-        m.face([q, p, above], uv, L.paint, color);
-        m.face([p, q, below], uv, L.paint, color, .7);
-      }
+  const leaves = rgb(year === 1898 ? [0xbc792b, 0xd3a346, 0x9c7438][kind % 3] : [0x697d36, 0x576c37, 0x869044, 0x778446, 0x536635][kind]);
+  const spread = Math.sqrt(wide), cluster = ([a, b, c]) => {
+    const color = shade(leaves, leaf.range(.77, 1.18)), radius = h * leaf.range(.08, .15) * spread, ring = [];
+    for (let i = 0; i < 6; i++) {
+      const angle = i * Math.PI / 3, d = radius * leaf.range(.8, 1.2);
+      ring.push([a + Math.cos(angle) * d * spread, b + radius * leaf.range(-.4, .4), c + Math.sin(angle) * d * spread]);
     }
-  }
+    for (let i = 0; i < 6; i++) {
+      const p = ring[i], q = ring[(i + 1) % 6], uv = [[0, 0], [3, 0], [1, 3]];
+      m.face([q, p, [a, b + radius * 1.3, c]], uv, L.paint, color);
+      m.face([p, q, [a, b - radius, c]], uv, L.paint, color, .7);
+    }
+  };
+  let first = 0; for (let i = 0; i < forks; i++) first += .76 ** i; // the limbs add up to the height, however often they divide
+  first = h * .8 / first;
+  const grow = (p, [a, b, c], long, r, depth) => {
+    const bend = () => rnd.range(-.12, .12), half = long / 2; // each limb bends a little on the way
+    const q = [p[0] + a * half, p[1] + b * half, p[2] + c * half], end = [q[0] + (a + bend()) * half, q[1] + (b + .1) * half, q[2] + (c + bend()) * half];
+    if (depth < 2) {
+      m.beam(p, q, r * 2, L.paint, bark);
+      m.beam(q, end, r * 1.7, L.paint, bark);
+    } else if (bare || depth < 4) m.beam(p, end, r * 1.9, L.paint, bark);
+    if (!bare && (depth === 2 || depth === 3)) cluster(end);
+    if (depth === forks) return;
+    const turn = rnd() * Math.PI * 2, n = depth < 2 ? 3 : 2 + (rnd() < .4);
+    for (let i = 0; i < n; i++) {
+      const s = turn + i * Math.PI * 2 / n, t = rnd.range(.35, .75) * wide, d = [a + Math.cos(s) * t, b * .85 + rnd.range(.05, .4), c + Math.sin(s) * t], l = Math.hypot(...d);
+      grow(end, d.map(v => v / l), (depth ? long : first) * rnd.range(.62, .9), r * .58, depth + 1);
+    }
+  };
+  const l = Math.hypot(lean[0], 1, lean[1]);
+  grow([x, y - .5, z], [lean[0] / l, 1 / l, lean[1] / l], h * .24, h * .021 * Math.min(1, spread), 0);
 }
