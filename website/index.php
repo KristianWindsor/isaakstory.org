@@ -322,7 +322,7 @@ if ($contentFile !== null) {
         </section>
         <section class="entry">
             <img src="/home/borders.webp" width="960" height="720" loading="lazy"
-                 alt="Map of central Europe in 1815 above a year slider. Pins mark Pabianice in the Kingdom of Poland and Kulm in the Russian Empire.">
+                 alt="Map of central Europe in 1805 above a year slider. Two members of the Isaak family stand over Pabianice, in the Kingdom of Prussia.">
             <div>
                 <h2><a href="/borders/">Europe’s Changing Borders</a></h2>
                 <p>In little more than twenty years, Pabianice passed from Poland to Prussia,
