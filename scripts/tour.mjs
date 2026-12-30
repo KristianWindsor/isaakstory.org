@@ -19,7 +19,7 @@
 //                        one helps without panning or spinning more, and drop crossings between
 //                        stops that are no longer neighbors.
 //   check                Fail if a stop, year or crossing is invalid, the tour goes back in time,
-//                        or a move has no clear flight or jumps as it leaves.
+//                        or a flight would fail scripts/check-crashes.mjs.
 //
 //   --write              Save tour.json, if it passes the check. Without it nothing is changed.
 //   --drop               Let order drop the stops it doesn't name.
@@ -27,11 +27,12 @@
 //   --replace            Let crossings try new ones where crossings are set by hand too. They keep
 //                        that crossing's midpoint, rise, seconds and cruise.
 //   --since REF          The approved version to compare with (default origin/main).
+//   --all                List the notes on approved moves too.
 //   --tour FILE          Read and write another copy of tour.json.
 import { readFileSync, writeFileSync } from 'node:fs';
 import process from 'node:process';
 import { data, withScripts } from './town-scripts.mjs';
-import { tourAt, untouched } from './tour-moves.mjs';
+import { tourAt, untouched, viewsAt } from './tour-moves.mjs';
 
 const SCREEN = { width: 1200, height: 800 };                  // a desktop window
 const ROOM = { left: 400, top: 50, width: 750, height: 550 }; // where the print goes in it
@@ -108,7 +109,7 @@ function chosen(stops, list) {
 // ---- Measuring ----------------------------------------------------------------
 
 await withScripts(async (load) => {
-  const [{ Town }, { Terrain }, { Viewfinder }, { fitPrint }, { datedScenes }, THREE] = await Promise.all(['town.js', 'ground.js', 'viewfinder.js', 'lens.js', 'scenes.js', 'three.js'].map(load));
+  const [{ Town }, { Terrain }, { Viewfinder }, { fitPrint }, { datedScenes }, { Controls, startView }, THREE] = await Promise.all(['town.js', 'ground.js', 'viewfinder.js', 'lens.js', 'scenes.js', 'controls.js', 'three.js'].map(load));
   const { views } = data('views'), skins = { color: null, relief: null, mean: [] }, terrain = new Terrain(data('terrain')), start = data('surveys').start;
   const place = { ...data('town'), looks: data('looks').buildings, continuity: data('continuity').buildings, scenes: datedScenes(data('scenes').scenes, views) };
   const view = (stop) => views.find((v) => v.id === stop.photo);
@@ -202,8 +203,8 @@ await withScripts(async (load) => {
 
   /**
    * The flight from one stop to the next through the destination's survey, as the page flies it: whether it is
-   * clear, how far it travels, how much it pans in all and how fast it turns at most, whether it jumps as it
-   * leaves, and how long it shows no town.
+   * clear, how far it travels and how fast at most, how much it pans in all and how fast it turns at most, and
+   * how long it shows no town.
    */
   const facing = new THREE.Vector3(), bearingOf = (q) => { facing.set(0, 0, -1).applyQuaternion(q); return Math.atan2(facing.x, -facing.z) / radians; };
   const wrap = (d) => ((d % 360) + 540) % 360 - 180;
@@ -216,8 +217,8 @@ await withScripts(async (load) => {
     let result = null;
     if (move) {
       move.to = to;
-      const first = f.advance(move, 0), dt = move.seconds / samples;
-      let last = first, empty = 0, pan = 0, travel = 0, spin = 0, speed = 0;
+      const dt = move.seconds / samples;
+      let last = f.advance(move, 0), empty = 0, pan = 0, travel = 0, spin = 0, speed = 0;
       for (let i = 1; i <= samples; i++) {
         const pose = f.advance(move, dt), turned = pose.q.angleTo(last.q) / radians, moved = pose.p.distanceTo(last.p);
         pan += Math.abs(wrap(bearingOf(pose.q) - bearingOf(last.q)));
@@ -230,7 +231,6 @@ await withScripts(async (load) => {
       result = {
         seconds: move.seconds, dull: empty / samples * move.seconds, pan, spin, speed, travel,
         feet: from.p.distanceTo(to.p), turn: Math.abs(wrap(bearingOf(to.q) - bearingOf(from.q))),
-        jump: first.p.distanceTo(from.p) > .01 || first.q.angleTo(from.q) > .001,
       };
     }
     flights.set(key, result);
@@ -245,7 +245,12 @@ await withScripts(async (load) => {
     let costs = options[0].map((y) => ({ cost: 0, path: [y] }));
     for (let i = 1; i < stops.length; i++) {
       costs = options[i].map((z) => costs.filter(({ path }) => path.at(-1) <= z).map(({ cost, path }) => ({ cost: cost + step(i - 1, path.at(-1), z), path: [...path, z] })).sort((p, q) => p.cost - q.cost)[0]).filter(Boolean);
-      if (!costs.length) throw new Error(`The tour would go back in time at ${stops[i].id}: its photograph shows only ${view(stops[i]).years.join(', ')}, earlier than the stops before it allow. Move it earlier in the order.`);
+      if (!costs.length) {
+        // Name the stop before it that can't be any earlier, as the one to move.
+        let low = -Infinity, cause = stops[0];
+        for (let k = 0; k < i; k++) { const y = Math.min(...options[k].filter((x) => x >= low)); if (y > low) { low = y; cause = stops[k]; } }
+        throw new Error(`The tour would go back in time: ${stops[i].id} shows only ${view(stops[i]).years.join(', ')}, but comes after ${cause.id}, which can't be earlier than ${low}. Move one of them.`);
+      }
     }
     return costs.sort((p, q) => p.cost - q.cost)[0].path;
   }
@@ -261,8 +266,8 @@ await withScripts(async (load) => {
     const limit = { pan: Math.max(base.go?.pan ?? 0, base.back?.pan ?? 0) + 20, spin: Math.min(SPIN, 1.25 * Math.max(24, base.go?.spin ?? 0, base.back?.spin ?? 0)) };
     let best = null;
     for (const pitch of [-6, -12, -18]) for (let bearing = 0; bearing < 360; bearing += 15) {
-      const c = { between: ids, bearing, pitch, ...kept }, go = fly(a, b, [...others, c], 24), back = fly(b, a, [...others, c], 24);
-      if (!go || !back || go.jump || back.jump || Math.max(go.pan, back.pan) > limit.pan || Math.max(go.spin, back.spin) > limit.spin) continue;
+      const c = { between: ids, bearing, pitch, ...kept }, go = fly(a, b, [...others, c]), back = fly(b, a, [...others, c]);
+      if (!go || !back || Math.max(go.pan, back.pan) > limit.pan || Math.max(go.spin, back.spin) > limit.spin) continue;
       const score = go.dull + back.dull, pan = go.pan + back.pan;
       if (!best || score < best.score - .05 || Math.abs(score - best.score) <= .05 && pan < best.pan) best = { crossing: c, score, pan };
     }
@@ -278,17 +283,52 @@ await withScripts(async (load) => {
     });
     if (stops[0].year !== start) list.push(`The town opens in ${start}, but the first stop is in ${stops[0].year}. Change start in surveys.json.`);
     for (const c of crossings) if (!neighbor(c)) list.push(`The crossing between ${c.between.join(' and ')} joins stops that aren't neighbors.`);
-    for (let i = 1; i < stops.length; i++) for (const [a, b] of [[stops[i - 1], stops[i]], [stops[i], stops[i - 1]]]) {
-      const move = fly(a, b, crossings, 1);
-      if (!move) list.push(`No clear flight from ${a.id} to ${b.id}. The camera would dissolve there instead of flying.`);
-      else if (move.jump) list.push(`The camera jumps as it leaves ${a.id} for ${b.id}.`);
+    for (let i = 1; i < stops.length; i++) for (const [a, b] of [[stops[i - 1], stops[i]], [stops[i], stops[i - 1]]]) list.push(...flown(a, b, crossings));
+    list.push(...opening(stops[0], crossings));
+    return list;
+  }
+
+  /** What scripts/check-crashes.mjs tests of a flight: that it leaves without a jump, keeps its crossing's timing, height, midpoint and direction, and lands on the lens. */
+  function flown(a, b, crossings) {
+    const f = finder(b.year, crossings);
+    f.rect = ROOM;
+    const start = f.pose(view(a)), end = f.pose(view(b)), move = f.flight(start, end, [view(b), view(a)]), name = `${a.id} to ${b.id}`, list = [];
+    if (!move) return [`No clear flight from ${name}. The camera would dissolve there instead of flying.`];
+    move.to = end;
+    const departure = f.advance(move, 0);
+    if (departure.p.distanceTo(start.p) >= .001 || departure.q.angleTo(start.q) >= .00001) list.push(`The camera jumps as it leaves for ${name}.`);
+    const middle = f.advance(move, move.seconds / 2), c = crossings.find((x) => x.between.includes(a.photo) && x.between.includes(b.photo));
+    if (c) {
+      if (c.seconds && move.seconds !== c.seconds) list.push(`From ${name} the flight takes ${move.seconds.toFixed(1)} s, not the crossing's ${c.seconds}.`);
+      if (c.rise != null && Math.abs(middle.p.y - (start.p.y + end.p.y) / 2 - c.rise) >= .001) list.push(`From ${name} the flight can't keep the crossing's rise of ${c.rise}: it has to climb higher to clear the town. Raise the rise or move the midpoint.`);
+      if (c.midpoint && Math.hypot(middle.p.x - c.midpoint[0], middle.p.z - c.midpoint[1]) >= .001) list.push(`From ${name} the flight misses the crossing's midpoint.`);
+      const direction = new THREE.Vector3(0, 0, -1).applyQuaternion(middle.q), target = new THREE.Vector3().setFromSphericalCoords(1, (90 - c.pitch) * radians, (180 - c.bearing) * radians);
+      if (direction.angleTo(target) >= .00001) list.push(`From ${name} the camera doesn't face the crossing's direction halfway.`);
     }
+    const landed = f.advance(move, move.seconds / 2);
+    if (landed.p.distanceTo(end.p) >= .001 || landed.q.angleTo(end.q) >= .00001) list.push(`From ${name} the camera misses the lens.`);
+    return list;
+  }
+
+  /** The first click flies from the town's opening view down to the first photograph, on a phone and on a computer. */
+  function opening(first, crossings) {
+    const f = finder(first.year, crossings), list = [], { innerWidth: w0, innerHeight: h0 } = globalThis;
+    f.rect = ROOM;
+    const end = f.pose(view(first));
+    for (const [width, height] of [[390, 844], [1200, 800]]) {
+      Object.assign(globalThis, { innerWidth: width, innerHeight: height });
+      const { p, yaw, look } = Controls.prototype.orbit.call(f.controls, startView(first.year));
+      const from = { p: new THREE.Vector3(...p), q: new THREE.Quaternion().setFromEuler(new THREE.Euler(look, yaw, 0, 'YXZ')) };
+      if (!f.flight(from, end, [view(first), null]) || from.p.distanceTo(end.p) >= 360 || from.q.angleTo(end.q) >= .5)
+        list.push(`The opening view of ${first.year} is too far from ${first.id} at ${width}×${height}. The town opens looking at the first stop: see startView in controls.js.`);
+    }
+    Object.assign(globalThis, { innerWidth: w0, innerHeight: h0 });
     return list;
   }
 
   // ---- The commands -------------------------------------------------------------
 
-  const file = readTour(), { tour } = file, notes = [], since = option('--since', 'origin/main'), before = tourAt(since);
+  const file = readTour(), { tour } = file, notes = [], since = option('--since', 'origin/main');
   let stops = tour.stops.map((s) => ({ ...s })), crossings = tour.crossings.map((c) => ({ ...c }));
   if (command === 'order') {
     if (words.length < 2) { console.error('Name the stops in their new order, such as: order 1,2,5,3,4,6-21'); process.exitCode = 2; return; }
@@ -331,6 +371,8 @@ await withScripts(async (load) => {
     console.log(`Checked ${stops.length} tour stops, their years and ${crossings.length} crossings, and flew every move both ways.`);
     return;
   }
+  // Only now ask git for the approved version: the check must not need permission to run programs.
+  const before = tourAt(since), lenses = [views, viewsAt(since)];
   if (flag('--write') && command !== 'report' && command !== 'diff') {
     if (found.length) { console.error('Not saved, because the tour would not work:\n' + found.map((p) => '- ' + p).join('\n')); process.exitCode = 1; }
     else writeTour(file, stops, crossings);
@@ -348,18 +390,18 @@ await withScripts(async (load) => {
   console.log(`\n${pad('', 4)}${pad('Move', 34)}${pad('Years', 11)}${left('Feet', 6)}${left('Turn', 6)}   ${pad('Next: pan, turning, change, no town', 37)}${pad('Back', 30)}Crossing`);
   const warnings = [], approved = [];
   moves.forEach(({ a, b, legs: { go, back }, out, home, via }, k) => {
-    const same = untouched(proposed, before, k), years = a.year === b.year ? String(a.year) : `${a.year}→${b.year}`;
+    const same = untouched(proposed, before, k, lenses), years = a.year === b.year ? String(a.year) : `${a.year}→${b.year}`;
     const crossing = via ? `${via.bearing}°, ${via.pitch}°${via.midpoint ? ' via ' + via.midpoint.join(', ') : ''}${via.rise != null ? ` up ${via.rise}` : ''}${via.seconds ? ` ${via.seconds} s` : ''}${via.cruise ? ' cruise' : ''}` : '';
     console.log(`${pad(same ? '  ✓' : '  •', 4)}${pad(`${k + 1}. ${a.id} → ${b.id}`, 34)}${pad(years, 11)}${left(go ? Math.round(go.feet) : '', 6)}${left(go ? Math.round(go.turn) + '°' : '', 6)}   ${pad(leg(go, out), 37)}${pad(leg(back, home), 30)}${crossing}`);
     if (old && !same) {
       const was = old.find((o) => o.a.id === a.id && o.b.id === b.id || o.a.id === b.id && o.b.id === a.id);
       const flip = was && was.a.id === b.id, wgo = was && (flip ? was.legs.back : was.legs.go), wback = was && (flip ? was.legs.go : was.legs.back);
-      console.log(`${pad('', 8)}${pad(was ? `was (${was.a.year === was.b.year ? was.a.year : `${was.a.year}→${was.b.year}`})` : 'new move', 51)}${was ? pad(leg(wgo, flip ? was.home : was.out), 37) + leg(wback, flip ? was.out : was.home) : ''}`);
+      const wy = was && (flip ? [was.b.year, was.a.year] : [was.a.year, was.b.year]);
+      console.log(`${pad('', 8)}${pad(was ? `was (${wy[0] === wy[1] ? wy[0] : `${wy[0]}→${wy[1]}`})` : 'new move', 51)}${was ? pad(leg(wgo, flip ? was.home : was.out), 37) + leg(wback, flip ? was.out : was.home) : ''}`);
     }
     const list = same ? approved : warnings, note = (text) => list.push(text);
     for (const [m, ch, name, y0, y1] of [[go, out, `${a.id} → ${b.id}`, a.year, b.year], [back, home, `${b.id} → ${a.id}`, b.year, a.year]]) {
       if (!m) { note(`${name}: no clear flight, so the camera dissolves. Move a stop's place or give the crossing a midpoint.`); continue; }
-      if (m.jump) note(`${name}: the camera jumps as it leaves.`);
       if (ch.share > JUMP) note(`${name}: ${pct(ch.share)} of the screen changes as the town goes from ${y0} to ${y1}: ${ch.most.join('; ')}.`);
       if (m.spin > SPIN) note(`${name}: turns at up to ${Math.round(m.spin)}° a second.`);
       if (m.pan > m.turn + DETOUR) note(`${name}: pans ${Math.round(m.pan)}° in all to turn ${Math.round(m.turn)}°.`);
@@ -372,12 +414,14 @@ await withScripts(async (load) => {
     const total = (list) => list.reduce((t, { legs: { go, back }, out, home }) => ({
       pan: t.pan + (go?.pan || 0) + (back?.pan || 0), travel: t.travel + (go?.travel || 0), dull: t.dull + (go?.dull || 0) + (back?.dull || 0),
       seconds: t.seconds + (go?.seconds || 0), jumps: t.jumps + (out.share > JUMP) + (home.share > JUMP),
-    }), { pan: 0, travel: 0, dull: 0, seconds: 0, jumps: 0 });
-    const [n, o] = [total(moves), total(old)], kept = moves.filter((m, k) => untouched(proposed, before, k)).length;
+      spin: Math.max(t.spin, go?.spin || 0, back?.spin || 0), speed: Math.max(t.speed, go?.speed || 0, back?.speed || 0),
+    }), { pan: 0, travel: 0, dull: 0, seconds: 0, jumps: 0, spin: 0, speed: 0 });
+    const [n, o] = [total(moves), total(old)], kept = moves.filter((m, k) => untouched(proposed, before, k, lenses)).length;
     console.log(`\nCompared with ${since}: ${kept} of ${moves.length} moves unchanged.`);
     console.log(`  flying time ${o.seconds.toFixed(0)} → ${n.seconds.toFixed(0)} s, travel ${(o.travel / 5280).toFixed(1)} → ${(n.travel / 5280).toFixed(1)} miles, panning both ways ${Math.round(o.pan)}° → ${Math.round(n.pan)}°, no town ${o.dull.toFixed(1)} → ${n.dull.toFixed(1)} s, visible year jumps ${o.jumps} → ${n.jumps}`);
+    console.log(`  fastest turn ${Math.round(o.spin)} → ${Math.round(n.spin)}°/s, fastest flight ${Math.round(o.speed)} → ${Math.round(n.speed)} ft/s`);
   }
-  if (found.length && command === 'report') console.log('\nThe tour would not work on the site:\n' + found.map((p) => '- ' + p).join('\n'));
+  if (found.length) console.log('\nThe tour would not work on the site:\n' + found.map((p) => '- ' + p).join('\n'));
   if (notes.length) console.log('\n' + notes.join('\n'));
 
   // Text that refers to the stops around it or to its year, where those have changed since the text was written
