@@ -334,7 +334,7 @@ if ($contentFile !== null) {
     <script type="module">
         // Once this page has loaded, fetch in the background what the pages it leads to start with, in the order they are
         // listed here. If the mouse comes near a link first, its page goes first. See docs/loading.md.
-        const { saveData, effectiveType = '4g', type } = navigator.connection ?? {};
+        const { saveData, effectiveType = '4g' } = navigator.connection ?? {};
         const links = [...document.querySelectorAll('.entry a')], fetched = new Map();
         const get = address => fetch(address, { priority: 'low' });
 
@@ -358,8 +358,6 @@ if ($contentFile !== null) {
 
         // Not on a slow connection, or for a visitor who saves data, if the browser tells
         if (!saveData && effectiveType === '4g') addEventListener('load', async () => {
-            // Only the first page on mobile data. A phone that doesn't tell might be on it.
-            if (type === 'cellular' || type !== 'wifi' && matchMedia('(pointer: coarse)').matches) return ahead(links[0]);
             for (const link of links) for (const sign of ['mouseenter', 'focus']) link.addEventListener(sign, () => ahead(link), { once: true });
             for (const link of links) {
                 const start = performance.now();
