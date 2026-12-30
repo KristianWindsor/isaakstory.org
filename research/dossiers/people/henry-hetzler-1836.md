@@ -36,7 +36,7 @@ Mary was born **Maria Brünger** and married him at the start of November 1857.[
 
 Four things remain unproven: Mary’s parents, his army service, the day he died and where either of them is buried.
 
-**Resume here.** Look for the baptisms of the German church at La Grange, on FamilySearch or through the [Lewis County site](https://lewis.mogenweb.org/index.html), since its [births page](#marriage-and-marys-family) is gone. Look for Hanna’s entry of February 1861 and what “K. F.” stood for. Then ask the South Dakota State Archives what is in the [Reverend Henry Hetzler Collection](#search-notes-and-open-questions).
+**Resume here.** Look for the baptisms of the German church at La Grange, on FamilySearch or through the [Lewis County site](https://lewis.mogenweb.org/index.html), since its [births page](#marriage-and-marys-family) is gone. Look for Hanna’s entry of February 1861. Then ask the South Dakota State Archives what is in the [Reverend Henry Hetzler Collection](#search-notes-and-open-questions).
 
 ## Is this one man?
 
@@ -51,6 +51,7 @@ The family knows him as John Henry Hetzler, 1836–1903. Most records say only H
 | Hanna’s wedding at Scotland in 1883 and Matilda’s in 1885, daughters of Rev. and Mrs. Henry Hetzler. Matilda’s sketch adds “of Scotland”[^schamber][^hanna] | The same two daughters |
 | 1895 letter from Eureka: his wife died 31 January 1890[^letter] | Matches Mary’s 1890 |
 | 1900, Eureka: Henry, born May 1836, “Superannuated Minister,” married nine years to a second Mary[^census] | Matches his 1836 |
+| 1905, Eureka: Hanna is the daughter of “Prediger Heinrich und Marie Hetzler”, and Matilda a preacher’s daughter born in Missouri[^family-1905] | The same two daughters, with both parents’ names |
 
 This is **established**. The name John Henry rests on the 1860 census and the Lewis County marriage index.[^census][^marriage]
 
@@ -85,7 +86,7 @@ The births page of the same site returned “Not Found” when it was opened by 
 - Friederika Louise Mathilde Hetzler, born 13 March 1868 to Henrick Hetzler and Marie Brunger
 - Maria Wilhelmina Hetzler, born 23 September 1858 to Carl Hetzler and Marie Wagener. Carl is probably the Charles of Canton
 
-These are leads, though they fit the census. No entry for Hanna in 1861 turned up. The long names look like a baptismal register, perhaps of the German church at La Grange. Hanna’s “K. F.” could be explained there.
+These are leads, though they fit the census. No entry for Hanna in 1861 turned up. The long names look like a baptismal register, perhaps of the German church at La Grange. Hanna’s full name, [Hanna Katharina Friederika](hanna-hetzler-isaak-1861.md#born-in-missouri-not-illinois), is in the same style.
 
 **The family next door in 1860 is very likely Mary’s.** Dwelling 871 held Casper H. Bringer, 52, a laborer from Germany, Anna, 52, Mena, 16, Frederick, 13, and Matilda, 9. In 1870 they were still at La Grange as Casper, 61, **Hannah**, 61, Fred, 22, a clerk in a store, and Matilda, 19, all born in Prussia.[^census]
 
@@ -213,6 +214,7 @@ He opposed secret societies. In September 1890 the *Christian Cynosure* printed 
 [^lewis]: Lewis County MOGenWeb, [births and deaths](https://lewis.mogenweb.org/BirthandDeath.html), “Not Found” on 29 December 2026. Readings from search engine results of the same day.
 [^fred]: Lewis County MOGenWeb, [marriages, 1871–1880](https://lewis.mogenweb.org/Mgs1871-1880.html), and [births before 1910](https://mogenweb.org/lewis/births_Lewis%20County%20Missouri%20Pre-1910%20Births%20at%20Sec%20of%20State%20Archives.pdf). Search excerpts only.
 [^schamber]: Doane Robinson, [*History of South Dakota*](https://archive.org/details/historyofsouthda02robi/page/n930/mode/1up) 2 (1904), p. 1756, end of the sketch of Fred W. Schamber, and [*Eureka 1887–1937*](../../sources/dakota/eureka-1887-1937.md#fred-w-schamber), p. 70.
+[^family-1905]: *Die Eureka Post*, 20 December 1905, [image 8](https://www.loc.gov/resource/sn99062854/1905-12-20/ed-1/?sp=8), columns 4–5, “Die Familie Isaak” and “Die Familie Schamber”. [German](../../sources/dakota/newspapers/die-eureka-post-1905-12-20-isaak-family-de.md#die-familie-isaak) and [English](../../sources/dakota/newspapers/die-eureka-post-1905-12-20-isaak-family.md#the-isaak-family).
 [^hanna]: [“Eureka Woman Dies,”](../../sources/dakota/hanna-hetzler-isaak-1861-1944-obituary.md) *Sioux City Journal*, 13 February 1944, p. 23.
 [^herald]: [*Missionary Herald* 98, no. 12](https://archive.org/details/missionary-herald_1902-12_98_12), December 1902, South Dakota donations, Eureka.
 [^yearbooks]: *Congregational Year-Book*, ministers’ lists, 1880–1906. For the ordination year see [1888](https://archive.org/details/congregationalye1888cong/page/n369/mode/1up), p. 344, “Hetzler, Henry, Ger. miss., Eureka 1874.” Last listing, [1904](https://archive.org/details/congregationalye1904cong/page/n509/mode/1up), p. 490. Not found in the OCR of 1890, 1905 or 1906.

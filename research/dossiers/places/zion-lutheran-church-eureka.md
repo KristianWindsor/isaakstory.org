@@ -27,7 +27,7 @@ Last researched 2026-12-29.
 
 Zion was the German Lutheran congregation of the Isaaks in Eureka. It was founded on **3 February 1889**, opened a wooden church on **26 June 1892** and replaced it with the present brick one on **7 November 1926**.[^book][^h1964] The [cemetery](zion-lutheran-cemetery-eureka.md) came between them, in March 1894. These are three histories with three starting dates, and the captions in the 1937 town book blur them by dating the wooden church 1889.
 
-**David Isaak helped raise the money for the first church.** He was one of seven men elected on 23 August 1891, and in December 1894 one of three sent to secure a road to the cemetery.[^book] He is also on the printed roll of charter members. That is harder to square with other accounts, which bring him to Eureka in fall 1889 or 1890. See [David and the founding](#was-david-a-founder).
+**David Isaak helped raise the money for the first church.** He was one of seven men elected on 23 August 1891, and in December 1894 one of three sent to secure a road to the cemetery.[^book] By December 1905 he had also been the congregation’s treasurer for four years.[^family-1905] He is also on the printed roll of charter members. That is harder to square with other accounts, which bring him to Eureka in fall 1889 or 1890. See [David and the founding](#was-david-a-founder).
 
 **The main uncertainty** is that both church histories were written long afterwards, in 1937 and 1964, apparently from the same minutes. The minutes haven't been seen.
 
@@ -88,11 +88,11 @@ At the January meeting Zimmermann said he had expected six or seven families. Th
 - The [life read at his funeral](../../sources/dakota/david-isaak-1860-1917-obituary.md) in 1917 says there was no Lutheran congregation when he came, and calls him a founder.
 - His 1937 sketch calls him one of the founders of Zion.[^sketch]
 
-**The date is the difficulty.** The sketch has him decide to move in fall 1889. The *Deutscher Herold* of 1918 gives 1890. See [David's dossier](../people/david-isaak-1860.md#home-and-store-in-eureka). Either way he wasn't living in Eureka on 3 February 1889, and he isn't among that evening's officers or committee members.
+**The date is the difficulty.** The sketch has him decide to move in fall 1889, and the *Post* of December 1905 also gives 1889.[^family-1905] The *Deutscher Herold* of 1918 gives 1890. See [David's dossier](../people/david-isaak-1860.md#home-and-store-in-eureka). Either way he wasn't living in Eureka on 3 February 1889, and he isn't among that evening's officers or committee members.
 
 The roll has no signatures or dates of admission. The 1987 history says “about fifty family heads were present” that night, but it cites the 1937 roll and probably took the number from it.[^h1987] **The roll includes people who came later that year.** Philip Schamber is on it, and his own sketch says he arrived on 3 September 1889, seven months after the founding.[^schamber] So it counts everyone who joined in the first year or so, and David's name on it fits an arrival in fall 1889 or 1890. The published articles therefore call him a charter member and an early leader, and don't put him at the meeting.
 
-**What is firmly attached to a date:** the fundraising committee of 1891 and the road committee of 1894.
+**What is firmly attached to a date:** the fundraising committee of 1891 and the road committee of 1894. The four years as treasurer have no dates.
 
 ## Pastors and parish life
 
@@ -189,7 +189,7 @@ David and Gottlieb never saw this church. Hanna, Josephine, Albert and Solomon's
 
 | Person | Role | Source |
 |---|---|---|
-| **David** | Charter roll. Building fund, 1891. Cemetery road, 1894. | [^book] |
+| **David** | Charter roll. Building fund, 1891. Cemetery road, 1894. Treasurer for four years before December 1905. | [^book][^family-1905] |
 | **Johannes Klein**, husband of Gottlieb's daughter Regina | A blacksmith who learned to read music in middle age from Pastor Reinhardt. Organist and choir leader “for a period of years.” | [^klein] |
 | **Josephine**, David's daughter | Organist. Honored in 1948 for 45 years, which points to a start about 1903, when she was 18. Still listed in 1937. | [^book][^h1964] |
 | **Maria**, Solomon's wife | First member of the 1920 Ladies Aid and still active in 1937 | [^aid] |
@@ -294,6 +294,7 @@ Dates are from Wahl's indexes, which cover the parish and don't state where a ce
 
 [^neuherz]: *Die Eureka Post*, [7 December 1904, p. 5](https://www.loc.gov/resource/sn99062854/1904-12-07/ed-1/?sp=5), “Prof. Franz Neuherz begab sich am Montag nach Aberdeen.”
 
+[^family-1905]: *Die Eureka Post*, 20 December 1905, [image 8](https://www.loc.gov/resource/sn99062854/1905-12-20/ed-1/?sp=8), columns 4–5, “Die Familie Isaak”. [German](../../sources/dakota/newspapers/die-eureka-post-1905-12-20-isaak-family-de.md#die-familie-isaak) and [English](../../sources/dakota/newspapers/die-eureka-post-1905-12-20-isaak-family.md#the-isaak-family).
 [^bruntsch]: *Die Eureka Post*, [10 August 1904, p. 5](https://www.loc.gov/resource/sn99062854/1904-08-10/ed-1/?sp=5), obituary of Mr. Stückle, “Pastor Otto Bruntsch von Jewell.” Machine-read text only. It says the funeral is “tomorrow.”
 
 [^frauen]: *Die Eureka Post*, [27 April 1904, p. 5](https://www.loc.gov/resource/sn99062854/1904-04-27/ed-1/?sp=5), “Der Frauenverein der luth. Gemeinde.” Machine-read text only.

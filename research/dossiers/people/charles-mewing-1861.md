@@ -72,7 +72,7 @@ He was brought to America as a child. The obituary says at age two, with the fam
 | Early May 1889 | He came down from Eureka to visit his family.[^visit] |
 | Week of 24 May 1889 | He moved the family to Eureka, “where he has secured a claim adjoining that town”.[^claim] |
 
-**This puts Mewing in Eureka before David.** David’s sketch has him choosing the town in fall 1889 and starting in business soon after. The town history and the *Deutscher Herold* give 1890 for the partnership.[^shop][^david] Mewing arrived with a stock of hardware and five years’ experience. It is a fair inference that the partnership grew around his stock, and the article says only that he brought it.
+**This puts Mewing in Eureka before David.** David’s sketch has him choosing the town in fall 1889 and starting in business soon after. The town history and the *Deutscher Herold* give 1890 for the partnership.[^shop][^david] *Die Eureka Post* of 20 December 1905 puts the two facts together. David settled in Eureka in 1889 and in 1890 became a partner “in the business of C. H. Mewing”.[^family-1905] So Mewing had a store of his own there first, with the stock he brought and five years’ experience.
 
 The *Herald* puts Eureka in Campbell County. It is in McPherson.
 
@@ -85,7 +85,7 @@ From 28 September to 28 December 1904 Dr. W. C. Boteler of Frederick, Maryland, 
 - **February 1894.** The milling press still calls the owners of the new Mound City mill “Mewing & Bohlander **of Eureka**”.[^mill]
 - **21 May 1897.** “Mr. Mewing, of Mound City” was at Fort Yates with teams of flour.[^yates]
 - **1897.** The year of his move in the obituary.[^obit]
-- **1898.** The town history lists the partners who withdrew as Sailer, then Solomon, Mewing and Gottlieb. The store’s own advertisement starts “David Isaak and Co.” in 1898.[^shop][^names]
+- **1898.** The town history lists the partners who withdrew as Sailer, then Solomon, Mewing and Gottlieb. The *Post* of 1905 has Mewing go before Sailer.[^family-1905] The store’s own advertisement starts “David Isaak and Co.” in 1898.[^shop][^names]
 - **18 May 1899.** *The Iron Age* reports that David Isaak & Co. have succeeded Mewing & Isaak.[^iron]
 
 He could have moved in 1897 and kept his share for another year. The trade notice may simply have been late.
@@ -194,6 +194,7 @@ Two store photographs carry his name in later handwriting. Outside, it is writte
 [^lots]: *Emmons County Record*, [5 March 1908, p. 4](https://www.loc.gov/resource/sn87096040/1908-03-05/ed-1/?sp=4), land transfers, read from the text layer: lots 3 and 4, block 11, for $300.
 [^father]: *Emmons County Record*, [7 May 1908, p. 3](../../sources/dakota/newspapers/charles-mewing-notices-1884-1908.md#7-may-1908).
 [^shop]: *Eureka 1887–1937*, [“Isaak’s Variety Store”](../../sources/dakota/eureka-1887-1937.md#isaaks-variety-store), p. 271.
+[^family-1905]: *Die Eureka Post*, 20 December 1905, [image 8](https://www.loc.gov/resource/sn99062854/1905-12-20/ed-1/?sp=8), columns 4–5, “Die Familie Isaak”. [German](../../sources/dakota/newspapers/die-eureka-post-1905-12-20-isaak-family-de.md#die-familie-isaak) and [English](../../sources/dakota/newspapers/die-eureka-post-1905-12-20-isaak-family.md#the-isaak-family).
 [^names]: *Eureka 1887–1937*, [store advertisement](../../sources/dakota/eureka-1887-1937.md#evangelical-lutheran-zion-church-ladies-aid), p. 198.
 [^david]: [David’s dossier](david-isaak-1860.md#home-and-store-in-eureka) compares his sketch with the *Deutscher Herold*.
 [^tree]: FamilySearch Family Tree, [LHDL-L6P](https://ancestors.familysearch.org/en/LHDL-L6P/charles-herman-mewing-1861-1907), viewed December 2026. It wrongly places his death at Linton.

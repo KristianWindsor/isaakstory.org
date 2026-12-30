@@ -130,7 +130,7 @@ She was sixteen. Gottlieb was twenty.
 
 ## Children
 
-Twelve births, nine living in 1900.[^census1900] Eleven can be named.
+Twelve births, nine living in 1900.[^census1900] The *Post* counted the same in December 1905, eleven born in Russia and one in South Dakota.[^family-1905] Eleven can be named.
 
 | Born | Child | Place | Died |
 |---|---|---|---|
@@ -212,7 +212,7 @@ They moved to Eureka in 1892.[^obituary] In 1900 the couple lived alone, probabl
 
 **1 May 1905.** She died at eight on a Monday morning.[^obituary] Gottlieb says she had been in pain “for years” and that it became “almost intolerable” and kept her in bed.[^illness] No cause is named. The funeral was on Wednesday, 3 May, with Pastor H. Reinhardt. The notices don’t name the cemetery. The [directory at Zion Lutheran Cemetery](../../sources/dakota/zion-lutheran-cemetery-eureka-isaak-entries.md) now places Louise and Gottlieb together in Block 2, Lot 5. That confirms the earlier inference from his return for burial. Its entry for Louise gives March 1, but [the contemporary notice and church index favor May](../places/zion-lutheran-cemetery-eureka.md#reading-the-directory). The obituary misprints April. See [the evidence for the date](gottlieb-isaak-1834.md#when-was-louises-funeral). Emanuel had arrived on the Monday. Magdalena came from Manhaven with two children on the Friday, too late.[^visitors]
 
-The obituary opens with “the wife of Gottlieb Isaak [Sr.], **Louise née Schulz**.” It is the only newspaper notice found so far that gives her maiden name. An earlier transcription missed the words, and this dossier used to say that the paper never named her. The notice closes with a poem in the voice of the dead, asking the family not to weep.[^obituary]
+The obituary opens with “the wife of Gottlieb Isaak [Sr.], **Louise née Schulz**.” The paper’s [history of the family](../../sources/dakota/newspapers/die-eureka-post-1905-12-20-isaak-family.md#the-isaak-family) of 20 December 1905 also gives her maiden name, as Schultz. An earlier transcription missed the words, and this dossier used to say that the paper never named her. The notice closes with a poem in the voice of the dead, asking the family not to weep.[^obituary]
 
 ## The portrait
 
@@ -268,6 +268,7 @@ These are his words, in translation, nine years after her death. They show how h
 
 ## Citations
 
+[^family-1905]: *Die Eureka Post*, 20 December 1905, [image 8](https://www.loc.gov/resource/sn99062854/1905-12-20/ed-1/?sp=8), columns 4–5, “Die Familie Isaak”. [German](../../sources/dakota/newspapers/die-eureka-post-1905-12-20-isaak-family-de.md#die-familie-isaak) and [English](../../sources/dakota/newspapers/die-eureka-post-1905-12-20-isaak-family.md#the-isaak-family).
 [^grandparents]: [David Isaak’s obituary](../../sources/dakota/david-isaak-1860-1917-obituary.md), “In the year 1877 he came to America with his parents, grandparents and brothers and sisters.” On Karl’s widow see [her dossier](louise-struempske-isaak-1799.md).
 [^birth]: [Kulm births](../../sources/bessarabia/kulm-parish-records-1824-1885.md#births), Louise Schulz, 25 February 1838, film 1766535, item 2, p. 261. A parallel index gives baptism on 6 March 1838, film 1882648, item 2, p. 66, no. 11.
 [^siblings]: Same table, all rows with father Johann Schulz and mother Christine, Christina or Anna Christine Winter, 1825–46. Simon, 20 August 1846, isn’t in that table. He is in R. Drefs, [*Bessarabian Village Birth Records, 184x*](https://www.odessa3.org/collections/stpete/bess/link/bes184xb.txt), Odessa Digital Library, film 1882638, item 1, p. 28, no. 32.
