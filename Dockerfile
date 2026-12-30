@@ -29,6 +29,7 @@ COPY research/sources/dakota/img/eureka-1887-1937/p011-edward-isaak.jpg \
      research/sources/dakota/img/eureka-1887-1937/p203-congregational-church.jpg \
      research/sources/dakota/img/eureka-1887-1937/p204-catholic-church.jpg \
      research/sources/dakota/img/eureka-1887-1937/p245-eureka-lake.jpg \
+     research/sources/dakota/img/eureka-1887-1937/p265-baseball-and-band.jpg \
      research/sources/dakota/img/eureka-1887-1937/
 
 # A process sends one file at a time, so with a single one a slow download would hold up every other visitor

@@ -19,6 +19,7 @@ related_ids:
   - "isaak-homesteads-milltown-township"
   - "zion-lutheran-church-eureka"
   - "zion-lutheran-cemetery-eureka"
+  - "eureka-city-band"
 dates: "1865–1941"
 places:
   - "Sofiental, Bessarabia"
@@ -105,7 +106,7 @@ In 1900 the census credited both Heinrich, eight, and Walter, six, with nine mon
 
 Music connected the two households with the town. Zion’s anniversary history places David on the committee looking into a church building in 1891. In 1948 the congregation honored its organist Josephine Isaak for 45 years of service. The name, place and dates fit Albert’s sister. The anniversary account gives no parents.[^zionhistory][^albert00][^kin]
 
-According to the 1937 sketch, Solomon and Maria’s family formed an orchestra. They gave concerts at home almost daily and played at public functions. Allegra remembered Albert studying classical music and playing both violin and clarinet. In the [1922 band photograph](../../../website/img/photos/1922-eureka-band.jpg), the roster puts Otto and Walther in the back row, Henry in the middle, Albert and Edwin in front. The band and the family orchestra were separate groups. The roster gives Henry no middle initial. [Two men fit the name](#richard-henry-isaak).[^home][^allegra][^band]
+According to the 1937 sketch, Solomon and Maria’s family formed an orchestra. They gave concerts at home almost daily and played at public functions. Allegra remembered Albert studying classical music and playing both violin and clarinet. In the [1922 band photograph](../../../website/img/photos/1922-eureka-band.jpg), the roster puts Otto and Walther in the back row, Henry in the middle, Albert and Edwin in front. The band and the family orchestra were separate groups. An “Isaak’s Orchestra” played the City Hall dance on the Fourth of July 1905. The notice gives no first name. In 1923 Edwin S. sang a tenor solo at the high school dedication, where the city band played. See the [band dossier](../topics/eureka-city-band.md#the-isaaks-and-the-band). The roster gives Henry no middle initial. [Two men fit the name](#richard-henry-isaak).[^home][^allegra][^band]
 
 ### How many can we name?
 
