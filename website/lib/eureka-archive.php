@@ -14,15 +14,12 @@ function eurekaPlate(string $name): ?string {
         'p33-lutheran-college.jpg', 'p35-variety-store.jpg'], true)) {
         $dir .= 'eureka-views/';
     } elseif (in_array($name, [
-        'p011-edward-isaak.jpg', 'p011-richard-henry-isaak.jpg', 'p011-theodore-isaak.jpg',
-        'p012-golden-jubilee-organization.jpg', 'p016-fred-schamber.jpg', 'p022-main-street-west.jpg',
-        'p030-august-schumacher.jpg', 'p034-straub-store.jpg', 'p071-knickerbocker-hotel.jpg',
-        'p097-johann-harr.jpg', 'p113-bank-of-eureka.jpg', 'p113-roller-mill.jpg',
-        'p129-john-keim.jpg', 'p143-jacob-keim.jpg', 'p157-fred-netzer.jpg',
+        'p011-edward-isaak.jpg', 'p022-main-street-west.jpg', 'p034-straub-store.jpg',
+        'p071-knickerbocker-hotel.jpg', 'p097-johann-harr.jpg', 'p113-bank-of-eureka.jpg',
+        'p113-roller-mill.jpg', 'p129-john-keim.jpg', 'p143-jacob-keim.jpg',
         'p193-first-lutheran.jpg', 'p195-pioneer-zion.jpg', 'p197-lutheran-ladies-aid.jpg',
         'p199-reformed-church.jpg', 'p200-baptist-church.jpg', 'p203-congregational-church.jpg',
-        'p204-catholic-church.jpg', 'p208-hospital-auxiliary.jpg', 'p210-american-legion-auxiliary.jpg',
-        'p245-eureka-lake.jpg',
+        'p204-catholic-church.jpg', 'p245-eureka-lake.jpg',
     ], true)) {
         $dir .= 'eureka-1887-1937/';
     } else {

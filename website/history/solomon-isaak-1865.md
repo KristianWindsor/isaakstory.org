@@ -38,7 +38,7 @@ Solomon spent two years buying and shipping livestock. In 1897 he and [John Keim
 
 By 1904 the partners owned three elevators along the tracks in Eureka.[^polk][^maps] They also sold farmers the machinery to plant and harvest their crops. That summer several farmers around Eureka paid $3,000 to $3,200 apiece for threshing outfits. Isaak & Keim made most of the sales.[^threshers]
 
-In 1910 Solomon built [a new elevator](/eureka/#1913/elevator) with room for 20,000 bushels of grain. His son Walter joined him as a partner in 1920. Solomon retired a few years later. After Walter died in 1935, his brothers [Theodore and Edwin](isaak-grain-company.md#walter-edwin-and-theodore-isaak) managed Isaak Grain Company.[^build][^firm]
+In 1910 Solomon built [a new elevator](/eureka/#1913/elevator) with room for 20,000 bushels of grain. His son Walter joined him as a partner in 1920. Solomon retired a few years later. After Walter died in 1935, his brothers Theodore and Edwin managed Isaak Grain Company.[^build][^firm]
 
 ## Public office
 
@@ -48,21 +48,11 @@ Solomon was a charter member of the Eureka Fire Company in 1896. He represented 
 
 In January 1905 Solomon bought [a house on Third Street](/eureka/#1913/solomon) from C. B. Foncannon. The Isaaks were already homeowners in 1900. They had no mortgage then or in 1910. They valued their home at about $4,200 in 1930 and $2,000 in 1940.[^house][^census][^home]
 
-Solomon and Maria had fourteen children. For a time the family had an orchestra that played almost every day at home and gave concerts at public gatherings.[^sketch]
+Solomon and Maria had fourteen children. For a time the family had an orchestra that played almost every day at home and gave concerts at public gatherings. Their son Richard Henry became a druggist and optometrist in Eureka. Otto practiced dentistry in Tyndall.[^sketch][^maria]
 
 ![Three rows of musicians with brass and woodwind instruments and a drum marked Eureka Concert Band](../img/photos/1922-eureka-band.jpg)
 
 *The Eureka City Band in 1922. In the back row Solomon’s son Otto is second from the left and Walter is at the far right. Edwin is second from the right in front. [Eureka Pioneer Museum, no. 771](https://digitalcollections.northern.edu/digital/collection/Eureka/id/771/rec/1).[^band]*
-
-Their son Richard Henry became a druggist and optometrist in Eureka. Otto practiced dentistry in Tyndall.[^sketch][^maria]
-
-![A man with short dark hair in a suit and tie looks slightly to one side](../../research/sources/dakota/img/eureka-1887-1937/p011-richard-henry-isaak.jpg)
-
-*Richard Henry Isaak chaired the entertainment committee for [Eureka’s golden jubilee](eureka-south-dakota.md#the-isaaks). [Eureka 1887–1937](../../research/sources/dakota/eureka-1887-1937.md#golden-jubilee-committee-chairmen), p. 11.*
-
-![Twenty women pose in three rows, with six seated in front](../../research/sources/dakota/img/eureka-1887-1937/p210-american-legion-auxiliary.jpg)
-
-*Three of Solomon and Maria’s daughters with the American Legion Auxiliary. Elaine Isaak is second from the right in the back row. In the middle row Esther Isaak is second from the left and Ann Nelson second from the right.[^sketch] [Eureka 1887–1937](../../research/sources/dakota/eureka-1887-1937.md#american-legion-auxiliary), p. 210.*
 
 ## Later years
 

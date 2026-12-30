@@ -60,10 +60,6 @@ In 1920 a plan for a larger wooden church won sixty votes to thirty-two, two sho
 
 Buechner & Orth of St. Paul designed the new one, which seats 750.[^architects] Henry Straub, who had helped build the [Mewing & Isaak store](mewing-isaak-hardware.md) as a young carpenter,[^straub] led the building committee. Solomon Isaak’s wife, Maria, belonged to the Ladies Aid, which gave the carpets, altar cloths and a stained-glass window.[^aid] The church cost about $67,000, and all of it had been raised by the dedication on November 7. Nearly three thousand people came.[^1937][^1964]
 
-![Women in four rows pose in front of a curtain, with ten seated in front](../../research/sources/dakota/img/eureka-1887-1937/p197-lutheran-ladies-aid.jpg)
-
-*Zion’s Ladies Aid. Maria Isaak is second from the right in the front row. [Rose Schumacher](rose-roesch-schumacher-1896.md) is sixth from the left in the second row from the top. [Eureka 1887–1937](../../research/sources/dakota/eureka-1887-1937.md#evangelical-lutheran-zion-church-ladies-aid), p. 197.*
-
 The country congregations of Friedens and Neudorf joined Zion in 1947, and a parish hall was added in 1960.[^1964] By 1987 the church had almost nine hundred members.[^1987]
 
 ## References

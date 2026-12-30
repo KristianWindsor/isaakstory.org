@@ -45,11 +45,7 @@ After the war Edward lived for a time in Chicago. From 1925 to 1930 Albert and h
 
 In 1930 Edward and his wife, [Hulda Droste](/family-tree/#person/huldadroste), took charge of the home goods department. Albert and Eva sold dry goods and women’s clothing. When they left for Iowa in 1935, Edward and Hulda took over the whole store.[^shop][^hulda]
 
-Hulda was president of the Parent-Teacher Association from 1933 to 1935. Edward served on the board of the Eureka Civic Club and chaired the committee that decorated the town for its [golden jubilee](eureka-south-dakota.md#the-isaaks) in 1937.[^civic]
-
-![Four rows of women pose for a photograph, with a woman in a light dress seated in the center](../../research/sources/dakota/img/eureka-1887-1937/p208-hospital-auxiliary.jpg)
-
-*Hulda Isaak, fourth from the left in the back row, with the Eureka Community Hospital Auxiliary.[^edward] [Eureka 1887–1937](../../research/sources/dakota/eureka-1887-1937.md#the-eureka-community-hospital-auxiliary), p. 208.*
+Hulda was president of the Parent-Teacher Association from 1933 to 1935. Edward served on the board of the Eureka Civic Club and chaired the committee that decorated the town for its fiftieth anniversary in 1937.[^civic]
 
 By 1940 Edward was the proprietor of Isaak’s Variety Store. Hulda worked alongside the hired staff, selling merchandise without drawing a separate wage. In the last full week of March they each worked forty-eight hours.[^edward][^guide] In October 1942 Hanna, Josephine, Albert and Eva conveyed their interests in the [store lot](mewing-isaak-hardware.md#after-1937) to Edward.[^deed]
 

@@ -35,10 +35,6 @@ Wartime prosperity lifted deposits from $107,000 in 1915 to $687,760 in January 
 
 August W. Schumacher joined as assistant cashier by January 1919 and rose to cashier by 1925.[^directory] Schumacher, who married [Rose Roesch](rose-roesch-schumacher-1896.md) about 1921,[^schumacher] was elected mayor of Eureka in 1936.[^mayor]
 
-![An octagonal frame surrounds a portrait of a man in glasses and a dark jacket](../../research/sources/dakota/img/eureka-1887-1937/p030-august-schumacher.jpg)
-
-*August W. Schumacher as mayor of Eureka. [Eureka 1887–1937](../../research/sources/dakota/eureka-1887-1937.md#eureka-council-officers1937), p. 30.*
-
 The bank also owned land north of the fairgrounds, which it leased to the town’s golf club.[^golf]
 
 ## Closure

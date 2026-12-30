@@ -34,10 +34,6 @@ In the fall of 1889 David decided to go into business in Eureka.[^sketch] Hanna�
 
 The Isaaks’ first house in town had two rooms.[^sketch] Hanna’s father and stepmother later lived on Fourth Street.[^parents] Her sister Matilda was the wife of the merchant Fred W. Schamber.[^schamber]
 
-![A man with a long moustache wears a high white collar](../../research/sources/dakota/img/eureka-1887-1937/p016-fred-schamber.jpg)
-
-*Hanna’s brother-in-law Fred W. Schamber, one of Eureka’s early mayors. [Eureka 1887–1937](../../research/sources/dakota/eureka-1887-1937.md#mayors-of-eureka), p. 16.*
-
 Hanna had two more children. Richard was born in November 1892 and lived eight weeks. Anna, born in January 1897, died in July 1900 at the age of three.[^zion]
 
 Allegra described Hanna as “a quiet, artistic lady.” Albert learned “artistic skills” from her.[^allegra] Josephine became a music teacher[^census-1910] and the organist of [Zion Lutheran Church](zion-lutheran-church-eureka.md).[^organist] In September 1905 Hanna and David traveled to St. Paul for the Minnesota State Fair.[^fair]
