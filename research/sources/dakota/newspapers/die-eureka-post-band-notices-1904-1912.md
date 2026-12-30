@@ -9,8 +9,8 @@ page_url_pattern: "https://www.loc.gov/resource/sn99062854/YYYY-MM-DD/ed-1/?sp=N
 copyright: "Original issues in the U.S. public domain."
 place: "Eureka, South Dakota"
 period: "June 1904 – January 1912"
-scope: "Eleven local notices in date order on the town band, its bandstand, the fire department’s band of 1910–1911 and the Eureka Conzert Band. Cuts are marked […]."
-translation: "Unofficial AI-assisted translation from the checked German extracts, without fluent-reader review. Musikkapelle and Kapelle are translated band, Musikpavillon bandstand. The paper’s English loanwords Band, Bande and Conzert Band are kept in quotation marks or as names."
+scope: "Twelve local notices in date order on the town band, its bandstand, the fire department’s band of 1910–1911 and the Eureka Conzert Band. Cuts are marked […]."
+translation: "Unofficial AI-assisted translation from the checked German extracts, without fluent-reader review. Musikkapelle and Kapelle are translated band, Musikpavillon bandstand, Standplatz der Musikkapelle (1911) the band’s stand. The paper’s English loanwords Band, Bande and Conzert Band are kept in quotation marks or as names."
 related:
   - "die-eureka-post-band-notices-1904-1912-de.md: German transcription."
   - "die-eureka-post-isaak-siblings-1905-1912.md: the Koch orchestra of 1905 and the reorganization of 30 May 1912 with Albert Isaak as manager."
@@ -45,6 +45,11 @@ The committee on public buildings reported that, together with a committee of th
 ---
 
 <!-- source_page: 5 (1907-05-16) -->
+— The members of the Eureka “Concert-Bande”, who went to Herreid last Friday to play for a dance there, came back on Saturday. They spoke very highly of the obliging treatment they received from the people of Herreid. Because of the bad weather the dance was not as long as the committee had intended, but everyone present had a good time and praised the music.
+
+---
+
+<!-- source_page: 5 (1907-05-16) -->
 ## The Celebration of the Fourth of July.
 
 — In fairness to the Eureka “Musikbande”, the businessmen of Eureka should decide at once whether Eureka will celebrate the Fourth of July this year or not. If a celebration is held, the “Bande” will of course help. But if there is to be no celebration, the “Bande” should be given time to consider invitations from other places where there will be one. It is not at all too early to discuss the matter. Herreid is preparing for a big celebration and would very much like to have the Eureka “Bande” for the music.
@@ -72,7 +77,7 @@ The committee on public buildings reported that, together with a committee of th
 ---
 
 <!-- source_page: 5 (1911-07-06) -->
-[…] The speeches were given right beside the band’s stand, and the band then played its best pieces until the noon break.
+[…] Two bands supplied the music during the parade. […] The speeches were given right beside the band’s stand, and the band then played its best pieces until the noon break.
 
 At half past two the crowd moved, led by our fire department’s band, to the baseball park, where the Eureka players faced those of our neighboring town of Bowdle. […]
 

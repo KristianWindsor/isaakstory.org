@@ -10,7 +10,7 @@ period: "October 1903 – February 1907"
 scope: "Thirty local notices from the English Eureka Post, in date order, on the town band from its first rehearsals to its concerts, uniforms, instruments and bandstand. Most are complete. Longer reports are cut to the passages on the band, marked […]."
 transcription: "Located with a Chronicling America full-text search for band, cornet and baud in this paper, 1900–1912, which returned 284 pages. The local paragraphs were picked out of the machine text, then each excerpt was transcribed from a crop of the page scan."
 note: "Turned letters are kept as printed, as in frout for front (27 November 1903). The cut reports are on the Fourth of July (1904, 1905, 1906), the McPherson County Creamery Company’s lunch (2 December 1904), a meeting of the Orowoc Society (17 February 1905) and the Stickel–Klein wedding (23 March 1906). The English edition is online only from 23 May 1902 to 5 April 1907."
-relevance: "The band’s founding in 1903, its leader and members, its uniforms and bandstand, and the dances where Isaak’s Orchestra and Albert Isaak’s circle played."
+relevance: "The band’s founding in 1903, its leader and members, its uniforms and bandstand, and the dance where Isaak’s Orchestra played on the Fourth of July 1905."
 related:
   - "die-eureka-post-band-notices-1904-1912-de.md: the same band in the German edition, continuing to 1912."
   - "die-eureka-post-isaak-siblings-1905-1912-de.md: the Koch orchestra and the 1912 reorganization with Albert Isaak as manager."
@@ -19,7 +19,7 @@ related:
   - "../gottlieb-isaak-golden-wedding-1904.md: the band at the golden wedding in December 1904."
 ---
 
-# Eureka Post, 1903–1907 — the Eureka band
+# Eureka Post, 1903–1907 — the Eureka brass and cornet band
 
 <!-- source_page: 1 (1903-10-30) -->
 F. W. Boettcher, of Artas, was in town Monday and also was present at the band rehearsal.
@@ -187,7 +187,9 @@ The report in the Post of last week in regard to the Pollock band furnishing the
 ---
 
 <!-- source_page: 1 (1906-07-06) -->
-[…] After meeting the train the band proceeded to the band stand where a large and attentive crowd listened to two excellent addresses by C. B. Foncanon in English and Rev. A. Herringer in German. […]
+[…] At nine o’clock the band made its appearance on the street and commenced the immense program of the day. After meeting the train the band proceeded to the band stand where a large and attentive crowd listened to two excellent addresses by C. B. Foncanon in English and Rev. A. Herringer in German. […]
+
+After supper the band gave one of their usual high class concerts which was greatly enjoyed by a large audience. […]
 
 ---
 

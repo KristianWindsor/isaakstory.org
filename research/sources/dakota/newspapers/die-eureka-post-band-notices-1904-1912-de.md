@@ -8,10 +8,10 @@ page_url_pattern: "https://www.loc.gov/resource/sn99062854/YYYY-MM-DD/ed-1/?sp=N
 copyright: "Original issues in the U.S. public domain."
 place: "Eureka, South Dakota"
 period: "June 1904 – January 1912"
-scope: "Eleven local notices in date order on the town band, its bandstand, the fire department’s band of 1910–1911 and the Eureka Conzert Band. The council minutes and the Fourth of July report of 1911 are cut to the passages on the band, marked […]."
+scope: "Twelve local notices in date order on the town band, its bandstand, the fire department’s band of 1910–1911 and the Eureka Conzert Band. The council minutes and the Fourth of July report of 1911 are cut to the passages on the band, marked […]."
 transcription: "Located with Chronicling America full-text searches for Band, Kapelle and Musikkapelle in this paper, 1904–1912, which returned 355 pages, and transcribed from crops of the page images in Fraktur. Spellings such as Comite, produziren and Musikkappelle are kept as printed."
-note: "The Fraktur machine text is too garbled to find every notice. Symphonie Ochester (29 November 1905) is printed without the r."
-relevance: "The bandstand site chosen with the band in 1906, the firemen’s band that joined the concert band in 1911, and the dance music of the orchestra in which Albert and Edward Isaak played."
+note: "The Fraktur machine text is too garbled to find every notice. Symphonie Ochester (29 November 1905) is printed without the r, and the first notice of 16 May 1907 has no full stops after zurück and Musik."
+relevance: "The bandstand site chosen with the band in 1906, the band’s name in 1907, the firemen’s band that joined the concert band in 1911, and the band’s Thanksgiving ball of 1905."
 related:
   - "die-eureka-post-band-notices-1904-1912.md: English translation."
   - "die-eureka-post-isaak-siblings-1905-1912-de.md: the Koch orchestra of 1905 and the reorganization of 30 May 1912 with Albert Isaak as manager."
@@ -48,6 +48,11 @@ Das Comite für öffentliche Gebäude berichtete, daß es einen Platz für den M
 ---
 
 <!-- source_page: 5 (1907-05-16) -->
+— Die Mitglieder der Eureka Concert-Bande, welche letzten Freitag nach Herreid gingen, um dort für einen Tanz aufzuspielen, kehrten Samstag zurück Sie sprachen sich sehr lobend aus über die entgegenkommende Behandlung seitens der Herreid Leute. Wegen dem schlechten Wetter wurde die Tanzunterhaltung nicht so ausgedehnt, wie es die Absicht des Komitees war, doch unterhielten sich alle Anwesenden gut und lobten die Musik
+
+---
+
+<!-- source_page: 5 (1907-05-16) -->
 ## Die Feier des 4. Juli.
 
 — Die Geschäftsleute von Eureka sollten, aus Gerechtigkeit gegen die Eureka Musikbande, sofort bestimmen, ob Eureka dieses Jahr den 4. Juli feiern wird oder nicht. Wenn eine Feier veranstaltet wird, so wird natürlich die Bande mithelfen. Wenn aber nicht gefeiert wird, so soll man der Bande Zeit geben, Einladungen von anderen Orten, wo gefeiert wird, in Erwägung zu ziehen. Es ist überhaupt nicht zu früh, die Sache zu besprechen. Herreid bereitet sich für eine große Feier vor und möchte gerne die Eureka Bande für die Musik haben.
@@ -75,7 +80,7 @@ Das Comite für öffentliche Gebäude berichtete, daß es einen Platz für den M
 ---
 
 <!-- source_page: 5 (1911-07-06) -->
-[…] Die Reden wurden dicht bei dem Standplatze der Musikkapelle gehalten und letztere spielte dann ihre besten Stücke bis zur Mittagspause.
+[…] Zwei Musikkapellen lieferten während der Parade die Musik. […] Die Reden wurden dicht bei dem Standplatze der Musikkapelle gehalten und letztere spielte dann ihre besten Stücke bis zur Mittagspause.
 
 Um halb drei Uhr bewegte sich die Volksmenge unter Vorantritt der Musikkapelle unserer Feuerwehr nach dem Baseball-Park, woselbst sich die Spieler von Eureka denjenigen unserer Nachbarstadt Bowdle gegenüber standen. […]
 
