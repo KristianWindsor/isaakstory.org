@@ -23,7 +23,7 @@ places:
 
 # Johann Michael Isaak (c. 1794–1831)
 
-Last researched 2026-12-28.
+Last researched 2026-12-29.
 
 Johann Michael, called Michel, is the presumed older brother of [Karl Isaak](karl-isaak-1796.md). Church indexes at Kulm name him as a father in 1828 and 1830, and by 18 October 1831 his wife [Anna Elisabeth Thum](anna-elisabeth-thum-isaak-roloff-1799.md) was a widow marrying [Georg Roloff](georg-roloff-1797.md).[^births][^widow] The remarriage confirms the year of his death in the family accounts. His birthplace, father and tie to Karl all come from genealogies written more than a century later. **No record from his lifetime that I have seen names his parents or calls Karl his brother.**
 
@@ -99,9 +99,32 @@ Flegel dates Michel's marriage to **about 1818 at Tarutino**. The word "about" s
 
 ### Karl (1819–1874) and Wilhelmina Roloff
 
-The marriage makes a second Isaak–Roloff link, and it is easy to assume that Karl married his stepsister. The evidence points elsewhere. A Wilhelmine *Rolof* born at Tarutino on **17 April 1824** to **Karl** Roloff and Karoline Schroeder has the right age. The woman who died at Eigenheim on 15 April 1882, aged 58, is indexed as *Rosine*. Georg's own known daughters called Wilhelmina were born in 1839 and 1841.[^wroloff] Karl Roloff's relation to Georg is unknown.
+The marriage makes a second Isaak–Roloff link, and it is easy to assume that Karl married his stepsister. He didn't. The index names the bride's father as **Christian** and gives her age as 21 and both homes as Kulm.[^groom] So she was born about 1821, before the Kulm birth lists begin.
 
-Their children in the indexes are Johann (1 February 1844, sponsors Gottfried Isaak, Christian Isaak and Wilhelmine Selcho; probably the Johann, son of Karl, who died on 24 June 1849 aged five), August (1846, probably the son of Carl who died on 12 July that year), Daniel (7 September 1847), Carl (died 1851, eight months), Justina (died 1855), Louise (died 1856), Karolina (died Eigenheim 19 June 1874), Rosina and Wilhelmine (died 1861). Rosina married Johann Moewes at Benkendorf in 1879. An August Lobe with a different Rosina Isaak and a Daniel Moewes with a Wilhelmina Isaak also came from Kulm to Eigenheim by 1874. Their Isaak parents have not been checked.[^births][^kdeaths][^eigen] This family moved to Eigenheim by 1874. I have not followed the descendants.
+Her father was most likely [Christian Roloff of no. 13](georg-roloff-1797.md#christian-roloff-of-no-13), born about 1788, the husband of Wilhelmine Selcho. No other Christian Roloff in the Kulm lists is old enough. Their indexed children were born from 1825 to 1840, and a Karl Isaak was sponsor to the last, Friedrich, on 10 August 1840.[^wroloff]
+
+The widow who died at Eigenheim on 15 April 1882, aged 58, is indexed as ***Rosine* Isaak**, née *Rollof*, born at Kulm. No other Isaak in the indexes has a Roloff wife, so I take her to be Wilhelmina, although her age is three years too low.[^wroloff]
+
+Their ten indexed children were all born at Kulm.[^births][^kdeaths]
+
+| Child | Born | Later |
+|---|---|---|
+| Johann | 1 February 1844. Sponsors Gottfried Isaak, Christian Isaak and Wilhelmine Selcho | Probably the Johann, son of Karl, who died on 24 June 1849 aged five. His name was used again in 1852 |
+| August | 26 March 1846 | Probably the son of Carl who died on 12 July 1846 |
+| Daniel | 7 September 1847, father *Johann Karl* | Very probably the Daniel, 25, son of Karl, born at Kulm, who married Friederike Wilske in Alt-Elft parish on 8 December 1872. Children at Eigenheim from 1875[^daniel] |
+| Carl | 14 July 1850 | Died 23 March 1851 |
+| Johann | 23 February 1852 | Not traced |
+| Justina | 3 July 1854 | Died 29 April 1855, aged 9 months and 25 days. BSGR’s 29 March doesn’t fit that age[^justina] |
+| Louise | 24 February 1856 | Died 26 February 1856 |
+| Karolina | 26 July 1857 | Died at Eigenheim 19 June 1874 |
+| Rosina | 2 June 1859 | Married Johann Moewes at Benkendorf in 1879 |
+| Wilhelmine | 11 October 1861 | Died 13 October 1861 |
+
+The household was still at Kulm in October 1861 and at Eigenheim by 1874.[^births][^eigen] I have not followed the descendants.
+
+Two married women from the Kulm families lived at Eigenheim. Rosina, wife of August Lobe, was [Gottfried's daughter](karl-isaak-1796.md#testing-gottfrieds-place-in-the-family). Rosina, wife of Johann Moewes, was Karl's own daughter.
+
+A third is a mistake. The death of Daniel Moewes's infant son Johann on 17 October 1874 names the mother as Wilhelmina *Isaak*. Daniel had married Wilhelmine **Marks**, daughter of Gottlieb, on 26 November 1872. The births of Johann on 25 August 1874 and Ottilie in August 1877 name her too. She died at Eigenheim on 9 September 1877, aged 23.[^moewes]
 
 **Karl's own death is hidden under another name.** Eigenheim death no. 9 of 1874 is Carolina, daughter of Karl Isaak and Wilhelmine Roloff, on 19 June. No. 10, on **21 June**, is indexed as *Carl **Frank***, wife Wilhelmine ***Ruff***. That is the exact date Flegel gives for Karl Isaak's death at Eigenheim. No Carl Frank with a Wilhelmine Ruff occurs in the birth or marriage files, and in German handwriting *Isaak* and *Roloff* could be misread this way. I take no. 10 to be Karl, dead two days after his daughter. Check it on film 1884119/3 p. 68.[^eigen]
 
@@ -131,7 +154,7 @@ Do not confuse this Karl with [Karl (1796–1853)](karl-isaak-1796.md) or with h
 [^births]: [Kulm births](../../sources/bessarabia/kulm-parish-records-1824-1885.md#births), film 1766535-2: Johann p. 54, Gottlieb p. 85, Krueger p. 53, Carl p. 102, Justine and Georg Adam Roloff p. 257, Reimann p. 266. Film 1766537-5: Johann p. 95, Daniel p. 113.
 [^widow]: R. Reuben Drefs, [Bessarabian marriages 1815–32](https://www.odessa3.org/collections/bess/early/link/marriage.txt), Roloff, Georg, 1766564-2 p. 9. The [Kulm marriage table](../../sources/bessarabia/kulm-parish-records-1824-1885.md#marriages) and [BSGR index](https://www.blackseagr.org/pdfs/st-petes/kulm-marr-1824-1832.pdf) have the same event.
 [^gottlieb]: Drefs and collaborators, [deaths 1833–39](https://www.odessa3.org/collections/stpete/bess/link/bes183xd.txt), Isaak, Gottlieb, 1882643/1 p. 188 no. 62. Not in our Kulm table.
-[^groom]: Drefs, [*Tarutino, Bessarabia Marriages 1841–1900*, p. 25](https://blackseagr.org/pdfs/drefs/tarutino%20marriages%201841-1900.pdf#page=25), film 1766564-2 p. 89, as reported in the [Andreas dossier](andreas-isaak-c1751.md#which-michael).
+[^groom]: Drefs, [*Tarutino, Bessarabia Marriages 1841–1900*, p. 25](https://www.blackseagr.org/pdfs/st-petes/tarutino%20marriages%201841-1900.pdf#page=25), film 1766564-2 p. 89, as reported in the [Andreas dossier](andreas-isaak-c1751.md#which-michael).
 [^farms]: [First farmholders of Kulm](../../sources/bessarabia/kulm-first-farmholders-1816-1817-de.md), nos. 21 and 93.
 [^rev]: GRHS surname and house indexes, Kulm [1835](https://www.grhs.org/store/census-d/kulm35.html), [1850](https://www.grhs.org/store/census-d/kulm50.html) and [1859](https://www.grhs.org/store/census-d/kulm59.html), under Isaak and Roloff.
 [^pb21]: Drefs, [births 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bes186xb.txt), Isaak, Gottlieb (1860), Roloff, Ferdinand (1861), Karoline (1862) and Rebecka (1862), remarks *pb 21*. The matching images should be near image 41 of FamilySearch group 007948624, which needs a login.
@@ -146,7 +169,10 @@ Do not confuse this Karl with [Karl (1796–1853)](karl-isaak-1796.md) or with h
 [^drefs-m]: Drefs, [marriages 1815–32](https://www.odessa3.org/collections/bess/early/link/marriage.txt), searched under Isaak and Thum with variants.
 [^report]: [*Kulm Community Homeland Book*](../../sources/bessarabia/kulm-community-homeland-book.md), passage on epidemics beginning “With regard to epidemic sicknesses, cholera.”
 [^kulm57]: [*1892 to 1957 Kulm, N. Dak.*](https://www.odessa3.org/collections/towns/link/kulm57.txt), transcribed by Allen E. Konrad, sketches 119 and 121.
-[^wroloff]: Drefs, [births 1815–32](https://www.odessa3.org/collections/bess/early/link/births.txt), Rolof, Wilhelmine, 1824, and [deaths 1880–85](https://www.odessa3.org/collections/stpete/bess/link/bes188xd.txt), Isaak, Rosine, Eigenheim, 1882.
+[^wroloff]: BSGR, [Kulm births 1824–43, p. 34](https://www.blackseagr.org/pdfs/st-petes/kulm-births-1824-1843.pdf#page=34), Roloff–Selcho, film 1766535-2, Friedrich p. 269, and [Eigenheim deaths 1875–85](https://www.blackseagr.org/pdfs/st-petes/eigenheim-deaths-1875-1885.pdf), Isaak, Rosine, 828-14/251 no. 4, also in Drefs, [deaths 1880–85](https://www.odessa3.org/collections/stpete/bess/link/bes188xd.txt).
+[^moewes]: BSGR, [Sarata marriages 1842–91, p. 23](https://www.blackseagr.org/pdfs/st-petes/sarata-1842-1891.pdf#page=23), Moewes–Marks, film 1768267 p. 93, and [Eigenheim deaths 1875–85, p. 2](https://www.blackseagr.org/pdfs/st-petes/eigenheim-deaths-1875-1885.pdf#page=2), nos. 17 and 18 of 1877. Drefs, [births 1870–79](https://www.odessa3.org/collections/stpete/bess/link/bes187xb.txt), Moewes, Johann, 1884119/3 p. 34 no. 23, and [deaths 1870–79](https://www.odessa3.org/collections/stpete/bess/link/bes187xd.txt), Mowes, Johann, 1884119/3 p. 69 no. 22.
 [^kdeaths]: [Kulm deaths](../../sources/bessarabia/kulm-parish-records-1824-1885.md#deaths), Isaak, 1851, 1855, 1856 and 1861.
+[^justina]: Drefs, [deaths 1850–59](https://www.odessa3.org/collections/stpete/bess/link/bes185xd.txt), Isaak, Justina, 1884075/1 p. 621 no. 11. The age is in the [Kulm deaths](../../sources/bessarabia/kulm-parish-records-1824-1885.md#deaths) under the same page and number.
+[^daniel]: BSGR, [Alt-Elft marriages, 1820–81](https://www.blackseagr.org/pdfs/st-petes/alt-elft-marriages-1820-1881.pdf), Isaak–Wilske, film 1768315 p. 75, *groom born in Kulm*. Drefs, [births 1870–79](https://www.odessa3.org/collections/stpete/bess/link/bes187xb.txt), Isaak, Christian (1875) and Theresia (1878), Eigenheim, mother Wilske.
 [^eigen]: Drefs, [deaths 1870–79](https://www.odessa3.org/collections/stpete/bess/link/bes187xd.txt), Isaak, Carolina, Eigenheim, 19 June 1874, 1884119/3 p. 68 no. 9, *from Kulm*, Frank, Carl, 21 June 1874, same page, no. 10, and [marriages 1870–79](https://www.odessa3.org/collections/stpete/bess/link/bess187m.txt), Moewes–Isaak, Benkendorf, 5 November 1879.
 [^wahl]: Dale Wahl, [Bessarabian Index, phase 2, part 1](https://www.odessa3.org/collections/bess/bessind/link/bipart1.txt), Isaak, Kulm.

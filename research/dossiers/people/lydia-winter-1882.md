@@ -17,7 +17,7 @@ places:
 
 Last researched 2026-12-29.
 
-The Lydia Winter who died in 1886 was a **child of four**, not a wife in the Isaak family. She is buried at Hoffnungsberg near Parkston, in the same cemetery as [Johann](johann-isaak-1852.md) and Louise Isaak.[^stones] She fits the daughter of **Gottlieb Winter and Wilhelmina Isaak**, which makes her a granddaughter of Gottfried Isaak (1820–1890) of [Karl’s branch](karl-isaak-1796.md).[^gedbas] The link from the grave to the parents is **well supported**, though no single record states it.
+The Lydia Winter who died in 1886 was a **child of four**, not a wife in the Isaak family. She is buried at Hoffnungsberg near Parkston, in the same cemetery as [Johann](johann-isaak-1852.md) and Louise Isaak.[^stones] She fits the daughter of **Gottlieb Winter and Wilhelmina Isaak**, which makes her a granddaughter of Gottfried Isaak, born in 1820, of [Karl’s branch](karl-isaak-1796.md).[^gedbas] The link from the grave to the parents is **well supported**, though no single record states it.
 
 **Resume here.** I don’t know whether Parkston had a newspaper that spring. Look instead for the church book of the Hoffnungsberg German Congregational Church. It would give the date and the parents.
 

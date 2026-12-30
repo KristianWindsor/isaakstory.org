@@ -181,7 +181,7 @@ Many families left for the Dakotas from the 1870s on. Settlers named Kulm, North
 | *Kulm Community Homeland Book*, 1968[^founding] | Institutions, mayors, customs, the 1848 report, parish reports | Written by former villagers, often from memory. Read in Konrad’s 2005 translation | [Text](../../sources/bessarabia/kulm-community-homeland-book.md) |
 | Bessarabiendeutscher Verein’s summary, 2014[^association] | Livestock in 1837 | Lists Kern’s homeland book, Kulm’s own and Treichel’s short history as its sources, without pages. The figures aren’t in our translation of Kulm’s book, so look in the other two | Link in the note |
 | Imperial list for 1859 and Egunov’s returns, 1870–75[^list1859][^egunov] | Comparable figures for Kulm and Sofiental | Dates of the 1859 counts vary | [1859](../../sources/bessarabia/sofiental-1859-settlement-list-en.md) · [1870–75](../../sources/bessarabia/sofiental-1870-1875-settlement-list-en.md) |
-| Kulm parish indexes, 1824–85[^kulmindex][^deaths] | Families, epidemics | Years missing. No causes of death | [Combined index](../../sources/bessarabia/kulm-parish-records-1824-1885.md) |
+| Kulm parish indexes, 1824–85[^kulmindex][^deaths] | Families, epidemics | Years missing. No causes of death. [Misreadings](#how-far-to-trust-the-parish-indexes) | [Combined index](../../sources/bessarabia/kulm-parish-records-1824-1885.md) |
 | Colonist statute, 1857 text in an 1875 edition[^statute] | Land and inheritance law | A general law. It doesn’t show local practice | [German](../../sources/bessarabia/colonist-laws-of-1854-de.md) |
 | *Early Settlement of Bessarabia*, 1857[^early] | Written by a colony secretary who saw the war and cholera | Covers all the colonies | [English](../../sources/bessarabia/early-settlement-of-bessarabia.md) |
 | Treichel’s roster of 108 farms[^farms] | Karl Isaak at no. 93 | Published in 1932 | [German](../../sources/bessarabia/kulm-first-farmholders-1816-1817-de.md) |
@@ -196,7 +196,27 @@ Many families left for the Dakotas from the 1870s on. Settlers named Kulm, North
 - **Index numbers.** The 1859 list’s alphabetical index sends both Kulm and Madar to no. 331. The entry is no. 332.
 - **Not opened.** Arthur Flegel, *Extended Relationships of the Kulm, Leipzig, Tarutino Communities* (GRHC, 2016), and Ute Schmidt, *Bessarabia* (GRHC, 2011). Library copies.
 
+### How far to trust the parish indexes
+
+Our tables copy the lists of Black Sea German Research (BSGR). On 29 December 2026 I compared those with indexes that other volunteers had made of the same parishes in the 1990s. I matched entries by page and number, and at Klöstitz by couple.[^compared] Differences in spelling are left out.
+
+| List | Entries compared | Another date | Another surname | Another maiden name for the mother |
+|---|---|---|---|---|
+| Kulm births and deaths, 1840–79 | 2,482 | 5% | 4% | 7% |
+| Dennewitz births, 1850–69 | 681 | 2% | 1% | 6% |
+| Tarutino marriages, 1850–69 | 1,184 | 4% | 1–2% | – |
+| Klöstitz marriages, 1865–80 | 329 | 7% | – | – |
+| Roesch and Trefz at Glückstal, 1833–1900 | 186 | None | – | – |
+
+- **BSGR is usually the better reading.** Entries were numbered roughly in order of date. For the Kulm and Dennewitz lists, that settles 21 of the disputed dates, and BSGR is right in 18.
+- **It still makes mistakes.** The [register page of 1853](../../sources/bessarabia/kulm-death-register-1853-p287-entries-11-21-de.md) that records Karl Isaak’s death agrees with BSGR in ten of its eleven entries. In the other, BSGR has Wilhelmina Kroll dying at two months. The page appears to say nine, which fits her birth on 14 October 1852. [Justina Isaak’s](../people/johann-michael-isaak-1794.md#karl-18191874-and-wilhelmina-roloff) age shows that BSGR’s date for her death is a month early.
+- **The family tree.** It has 91 dates of birth or death with a row in our tables. The older indexes give the same date for 85 and don’t cover five. They differ on one, [Rosina Schulz’s](../people/louise-schulz-isaak-1838.md#brothers-and-sisters) death on 24 December 1854. Drefs has 1855, but the numbering of the page supports 1854.
+
+Look at the register image before resting an argument on one date or one maiden name.
+
 ## Citations
+
+[^compared]: R. Reuben Drefs, coord., [Bessarabian births, marriages and deaths from the St. Petersburg films](https://www.odessa3.org/collections/stpete/bess/), Odessa Digital Library, 1997–99. Another 1,145 rows for Kulm and Dennewitz and 55 for Tarutino found no partner under the same page and number. Judith Walker, [Klöstitz marriages 1854–80](https://www.odessa3.org/collections/bess/klos/link/klosmarr.txt), 1996. Harold Ehrman, Glückstal [births and marriages](https://www.odessa3.org/collections/stpete/gluc/link/glueckbm.txt) and [deaths](https://www.odessa3.org/collections/stpete/gluc/link/glueckde.txt), 1996–97. BSGR’s Glückstal list was made with the earlier ones at hand.
 
 [^first]: [*Сынъ Отечества*, no. 33, 1823](https://upload.wikimedia.org/wikipedia/commons/0/0a/%D0%A1%D1%8B%D0%BD_%D0%9E%D1%82%D0%B5%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%B0_1823_%D0%A2%D0%BE%D0%BC_087_688_%D1%81..pdf#page=299), pp. 293–95, 300–302 and [308–310](https://upload.wikimedia.org/wikipedia/commons/0/0a/%D0%A1%D1%8B%D0%BD_%D0%9E%D1%82%D0%B5%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%B0_1823_%D0%A2%D0%BE%D0%BC_087_688_%D1%81..pdf#page=314). [Kulm entry](../../sources/bessarabia/kulm-1818-survey-en.md).
 [^treichel]: David Treichel, *Deutscher Volkskalender für Bessarabien*, 1932, [pp. 81–82](https://nbn-resolving.org/urn:nbn:de:bvb:355-ubr13933-0085-1), [p. 87](https://nbn-resolving.org/urn:nbn:de:bvb:355-ubr13933-0091-6) and [p. 89](https://nbn-resolving.org/urn:nbn:de:bvb:355-ubr13933-0093-8).

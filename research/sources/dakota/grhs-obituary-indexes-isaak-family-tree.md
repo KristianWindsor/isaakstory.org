@@ -7,7 +7,7 @@ language: en
 period: "Indexes revised May 1, 2024"
 scope: "Rows for people in the Isaak family tree and possible relatives, selected by name and date."
 transcription: "Extracted from the PDFs’ text layers and checked against the pages on 29 December 2026. These are index rows, not the obituaries. Page numbers count PDF pages."
-note: "The indexes warn that dates may be extrapolated or come from another source. They don’t explain the parentheses around some dates. The collection behind them includes Find a Grave extractions and researchers’ cards as well as printed obituaries."
+note: "The society explains that a date in parentheses wasn’t in the obituary. It came from another source or was worked out, for example from the age and the date of the newspaper. The collection behind them includes Find a Grave extractions and researchers’ cards as well as printed obituaries."
 related:
   - "isaak-family-tree-1952.md: The 1952 chart of the same families."
 ---

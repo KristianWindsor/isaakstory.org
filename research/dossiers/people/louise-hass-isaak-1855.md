@@ -36,10 +36,10 @@ Gottlieb Hass and Louise Pelz were married at Kulm on 24 November 1826.[^parents
 | Wilhelmine | 31 January 1834 | |
 | Gottlieb | 12 May 1836 | Married Louise **Bobermin**, 28 November 1858. Died 27 August 1871 |
 | Samuel | 23 July 1838 | |
-| Justina | 5 December 1840 | Married Johann Leischner, 30 June 1861. He employed Gottlieb Isaak near Parkston in 1886.[^memoir] Died 1 October 1913. The obituary index repeats her birthday[^obit-justina] |
+| Justina | 5 December 1840 | Married Johann Leischner, 23 or 30 June 1861. He employed Gottlieb Isaak near Parkston in 1886.[^memoir] Died 1 October 1913. The obituary index repeats her birthday[^obit-justina] |
 | Wilhelm | 10 May 1842 | |
 | Karolina | 7 October 1844 | |
-| August | 26 September 1846 | |
+| August | 26 September 1846. BSGR has 28 September | |
 | Daniel | 15 October 1849 | |
 | **Louise** | 23 August 1855 | Married Johann Isaak |
 | David | 23 April 1858 | Next door to Louise and Johann in 1880, with his wife *Frezine*, 22.[^c1880] David Hasz Sr. (died 1934, aged 76) and Euphrosyna (died 1930, aged 73) in Parkston’s Protestant cemetery fit them[^hasz] |
@@ -110,4 +110,4 @@ By 1930 Bessarabia belonged to Romania, and the enumerator wrote down the countr
 [^c1930]: 1930 census, Parkston, [sheet 6B](https://archive.org/details/15thcensus2225unit/page/n197/mode/1up). · [Transcription](../../sources/dakota/johann-and-gottfried-isaak-census-1900-1940.md#louise-isaak-ash-street-dwelling-181-family-150)
 [^gedbas]: GEDBAS, [person 1445133210](https://gedbas.genealogy.net/person/show/1445133210), “Louisa Haase,” read 29 December 2026.
 [^memorial]: WikiTree, [Louise Hass](https://www.wikitree.com/wiki/Hass-730), citing [Find a Grave 98821903](https://www.findagrave.com/memorial/98821903/louise-isaak). Read 29 December 2026.
-[^memoir]: [Gottlieb Isaak, “From Russia to America”](../../sources/dakota/gottlieb-isaak-1860-1947-from-russia-to-america.md), paragraph beginning “My brother, Gottfried, got a job.” The marriage is in Drefs, [marriages 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bess186m.txt), Leischner–Hass, 30 June 1861.
+[^memoir]: [Gottlieb Isaak, “From Russia to America”](../../sources/dakota/gottlieb-isaak-1860-1947-from-russia-to-america.md), paragraph beginning “My brother, Gottfried, got a job.” The marriage is in Drefs, [marriages 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bess186m.txt), Leischner–Hass, 30 June 1861. BSGR’s [Tarutino list](../../sources/bessarabia/tarutino-marriages-1850-1869.md) has 23 June for the same entry, no. 32 on p. 59.

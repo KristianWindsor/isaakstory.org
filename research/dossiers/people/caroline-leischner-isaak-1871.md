@@ -22,7 +22,7 @@ places:
 
 Last researched 2026-12-29.
 
-Caroline was born on **5 August 1871 at Seimental** to Johann Leischner and Louise Gross.[^birth] Her father died when she was fourteen. She came to America in 1888 and married [Gottfried Isaak](gottfried-isaak-1868.md) about [1889](gottfried-isaak-1868.md#marriage-1889-not-1887). She bore eleven children. Gottfried’s obituary names her as his surviving widow in September 1956.[^out] She died at Aberdeen on **20 October 1960** and is buried in the Seventh-Day Adventist Cemetery, Dickey County, North Dakota.[^death]
+Caroline was born on **5 August 1871 at Seimental** to Johann Leischner and Louise Gross.[^birth] Her father died when she was fourteen. She came to America in 1888 and married [Gottfried Isaak](gottfried-isaak-1868.md) about [1889](gottfried-isaak-1868.md#marriage-1889-not-1887). She bore eleven children. Gottfried’s obituary names her as his surviving widow in September 1956.[^out] She died at Aberdeen on **20 October 1960**.[^death] The stone she shares with him in the Seventh-Day Adventist Cemetery, Dickey County, North Dakota, has the year.[^stone]
 
 **Resume here.** Check the Aberdeen newspaper of 20–24 October 1960 for her obituary. The day of her death rests on two online profiles that name no record.
 
@@ -88,6 +88,7 @@ The middle initial *J.* comes from the online genealogies.[^ec] Bidwell calls he
 [^out]: A. T. Bidwell, [“Isaak,” *Northern Union Outlook*, vol. 20, no. 21, 9 October 1956](https://documents.adventistarchives.org/Periodicals/NUO/NUO19561009-V20-21.pdf#page=11), p. 11, first column, “Obituaries.” Bidwell assisted at the service. The notice does not name its informant for the early dates.
 
 [^death]: Find a Grave, [Karolina J. “Caroline” Leischner Isaak](https://www.findagrave.com/memorial/120803988), as cited on [WikiTree](https://www.wikitree.com/wiki/Leischner-31), read 29 December 2026. The memorial has 1 August 1871 for her birth.
+[^stone]: [Gottfried Isaak, memorial 120803996](https://www.findagrave.com/memorial/120803996/gottfried-isaak), photograph of the stone, *Caroline 1871–1960*. [Extract](../../sources/dakota/find-a-grave-isaak-mewing-memorials.md#gottfried-isaak).
 [^birth]: Drefs, [births 1870–79](https://www.odessa3.org/collections/stpete/bess/link/bes187xb.txt), Leischner, Karolina, Seimental, 1884125/2 p. 203 no. 16.
 [^marriage]: Drefs, [marriages 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bess186m.txt), Leischner–Gross, 1884091/3 p. 398 no. 15.
 [^father]: Drefs, [deaths 1880–85](https://www.odessa3.org/collections/stpete/bess/link/bes188xd.txt), Leischner, Johann, Eigenfeld, 1897695/1 p. 667 no. 4.

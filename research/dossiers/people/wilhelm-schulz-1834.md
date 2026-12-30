@@ -63,6 +63,8 @@ At the start of June 1880, William and Susan Schultz were 43 and 40 by the retur
 
 On 3 August 1888 the Yankton office’s 3990, application 4832, granted Wilhelm the south half of each northern quarter of section 32, T99N R59W. This made a strip one mile by a quarter mile, 160 acres. The matching northern strip was patented the same day to heirs under 3983, application 4883. BLM indexes Johana, the atlas has Johann. The combined frontage along David Isaak’s west line is half a mile. The father is a good candidate for the deceased, but the patents alone cannot supply the heirs or a death date.[^land]
 
+Wilhelm’s proof was [announced for 11 a.m. on 30 November 1885](../topics/isaak-homesteads-milltown-township.md#the-notices-of-1885-and-1886), with Gottlieb D[…]g, Christian Brost, Christian Sprecher and August Meisenholder of Milltown as witnesses. No notice for the heirs has been found.
+
 ## The widower on line 89
 
 In 1900 three successive farms in Milltown were occupied by the households of Simon, Salomon and Gottlieb Schulz. The first two men’s birth months and years, their wives and the named children identify Wilhelm’s sons. Both sons gave 1879 as immigration year. The list is dated 1878. In 1910 the order reversed, Salomon followed by Simon. The brothers’ wives both appear under their husbands’ names. Leonard and Theodore in the first family and Edward and Fred in the second are especially helpful. South Dakota’s delayed registrations give the wives as Theresa Brost and Magdalena Sprecher. One index entry reads Magdelena. The younger Simon’s first children on the 1900 return predate the four-year marriage to his present wife. His [earlier marriages](#children) explain them.[^mill][^sons][^sd][^sons-later]

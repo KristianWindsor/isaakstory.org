@@ -309,6 +309,7 @@
 
 # Links within a page, which only the page itself can read
 /history/david-isaak-1860#the-store  /history/david-isaak-1860#storekeeper
+/history/johann-trefz#a-shoemakers-household  /history/johann-trefz#barbara-and-the-children
 /history/sofiental-rent-dispute-1873#sources  /history/sofiental-rent-dispute-1873#the-hearing
 /eureka/#2020  /eureka/#2026
 /eureka/#2020/store  /eureka/#2026/store

@@ -24,13 +24,13 @@ places:
 
 # The banks of Eureka, South Dakota (1887–1937)
 
-Last researched 2026-12-26.
+Last researched 2026-12-29.
 
 Seven banks did business, or announced that they would, in Eureka’s first fifty years. **Only two were open in 1918–19**, when [Eva Roesch](../people/eva-roesch-isaak-1900.md) could have worked in one: the **German Bank** at 229 Market and the **Farmers & Merchants State Bank** at 112–113 Market. The German Bank took the name **First National Bank** one to two and a half weeks *after* her wedding. The Bank of Eureka, the one in the jubilee photograph, had gone before she was four.[^directories][^charter][^sb-1904]
 
 Both buildings are now fixed by several independent records. See [Where each bank stood](#where-each-bank-stood). The biggest gap is **who worked behind the counter**. The directories stop at assistant cashier and leave people out. A federal court heard that Martin Pufahl had been the German Bank’s assistant cashier, then vice president, then cashier, yet no directory we read has him in the first post. The only complete list of bank workers we have, the January 1920 census, was made two months after Eva married.[^census]
 
-**Resume here.** Look at the museum’s two German Bank pictures, **Eureka 177 and 777**, and read the *Eureka Rundschau* (roll 13683) and *McPherson County Herald* (roll 3188) for 11–31 August 1920. The Vorlander scandal was the town’s biggest banking story, and the reporting may name the staff.[^museum][^rolls]
+**Resume here.** Open the museum’s [four pictures of the German Bank](#pictures), now on JSTOR, and read the *Eureka Rundschau* (roll 13683) and *McPherson County Herald* (roll 3188) for 11–31 August 1920. The Vorlander scandal was the town’s biggest banking story, and the reporting may name the staff.[^museum][^rolls]
 
 ## The institutions
 
@@ -78,7 +78,7 @@ Market Street runs north and south. The numbers are the mapmaker’s, used in ev
 | **117 Market**, beside the Knickerbocker | Office | Bank | Insurance office | Gone | Gone | Exchange Bank |
 | **112–113 Market**, west side, north of Main | Two frame shops | Shops, one vacant | Two vacant shops | **New building.** Brick, one storey, 18–21 ft, about 41 × 55 ft. Office at 112, bank at 113. Vault. Printing office in the basement. | Office and bank, one storey, 18 ft | **Farmers & Merchants from 1907** |
 
-**Both bank buildings of 1907 still seem to stand.** Today 229 Market is 702 7th Street and 112–113 Market is 610 7th Street. The Eureka dossier [compares the maps with the present roofs](../places/eureka-south-dakota.md#two-banks-and-a-drugstore).
+**Both bank buildings of 1907 are still there.** Today 229 Market is 702 7th Street, where the windows [match the postcard of about 1910](#the-postcard-of-about-1910). 112–113 Market is 610 7th Street. The Eureka dossier [compares the maps with the present roofs](../places/eureka-south-dakota.md#two-banks-and-a-drugstore).
 
 ### Why 229 Market is the German Bank building
 
@@ -87,8 +87,30 @@ Market Street runs north and south. The numbers are the mapmaker’s, used in ev
 3. **The barber.** J. D. Harr was apprenticed in April 1912 to W. O. Davis, whose shop was in the basement of the Farmers Investment Building. The 1913 map has “Barber B.” under this bank and no other.[^harr][^sb-1913]
 4. **The dentist.** Dr. Snow had moved by October 1909 to new offices *über der Deutschen Bank*, above it. Dr. P. W. Treick took over an office in “the German Bank building” on 5 July 1919 and was in the Farmers Investment building in 1937.[^snow][^treick]
 5. **The drawing.** In July 1920 the Aberdeen paper drew First National as a two-storey corner building. Its narrow front is at the left and its long side runs away to the right. Only the southwest corner looks like that. The map gives the other bank building one storey.[^aberdeen-1920][^sb-1921]
+6. **The postcard.** A printed card captioned “German Bank, Eureka, S. D.” shows this brick building, with the name on a signboard and a barber’s pole at the curb.[^spmc]
 
 In the 1930s it was the **Farmers Investment building**, with the telephone exchange upstairs and a tin shop and a plumber’s office in the basement.[^telephone][^fi-tenants]
+
+### The postcard of about 1910
+
+The view is from the northeast, across the crossing of Main and Market. The paper-money society dates it about 1910. The building went up in 1907 and lost the name in 1919.[^spmc]
+
+- **Front on Market.** Four upstairs windows over one wide plate-glass window.
+- **Corner.** The entrance is cut back under the upper floor, as it is today. A column on a stone block carries the corner. A tree hides its upper part. A flagpole rises behind the corner of the roof.
+- **Side on Main.** From the corner back, the upstairs windows run one, two, two, two, two, one, two, one. Below are two plate-glass windows, two pairs of narrow ones, a door about three quarters of the way back, another pair and a single.
+- **Sign.** GERMAN BANK in white capitals on a dark board on the Main side, just around the corner.
+- **Street.** Iron railings about two and a half feet high stand three to four feet out from both fronts, around dark openings in the walk. One leaves a gap beside the entrance, where stairs could go down to the barber. Two more flank the side door, which is a step or two above the walk. A striped barber’s pole is on the Main curb. The 1913 map has “Barber B.” below the bank.[^sb-1913]
+- **People.** Four men, none of them named. One stands bareheaded beside the tree, one is at the side door and two in dark suits and hats are on the walk. Part of a vehicle shows at the right edge.
+- **Not identified.** A small pale object hangs beside the side door, perhaps a lamp or a sign.
+
+**Measured from the picture.** With its [camera matched to the model](../places/eureka-south-dakota.md#the-german-bank-postcard), the front on Market is 31.2 feet high at the corner. In feet above the walk there, the upstairs windows run from 17.8 to 24.3, the plate glass from 4 to 12.9 and the narrow windows from 4.1 to 12.5. The maps print 28 feet for the building in 1913 and 24 in 1921. The laser survey of 2022 has its roof at 31.[^sb-1913][^sb-1921]
+
+**The same building stands today.** A street photograph of July 2012 on the society’s page has the same cornice, the same column and the same openings in the same order on both floors. A dark box hangs between the second and third groups of windows in both pictures.[^spmc] The centers of the thirteen upstairs windows, measured from the corner as a share of the long wall, agree within one percent:
+
+| Window | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| About 1910 | .07 | .16 | .21 | .31 | .37 | .46 | .51 | .59 | .65 | .72 | .79 | .84 | .94 |
+| July 2012 | .07 | .15 | .21 | .31 | .37 | .45 | .51 | .59 | .65 | .72 | .79 | .84 | .94 |
 
 ### Why 201 Market is the first German Bank
 
@@ -205,8 +227,9 @@ Clerical women in town worked elsewhere: a lawyer’s stenographer, Martha Thurn
 | [Jubilee history, p. 107](../../sources/dakota/img/eureka-1887-1937/p107-exchange-bank.jpg) | Exchange Bank | In the collection |
 | Gombocz, p. 263 | German Bank with a clipped corner and a dated cornice. The doorway fits 201 Market. | Read in the article[^gombocz] |
 | Aberdeen *Sunday American*, 11 July 1920 | Drawings of both 1907 buildings | A poor copy. Get a clear scan from microfilm.[^aberdeen-1920] |
-| Museum items **177 and 777** | Titled “German Bank” | Not seen. The site showed a verification page.[^museum] |
-| Postcard, about 1910 | German Bank | On the paper-money society’s page for charter 11527. Verification page.[^spmc] |
+| Museum items titled “German Bank”, “Eureka German Bank”, “German Bank, Eureka, SD” and “German Bank, Eureka, S. Dak.” | Not seen | On JSTOR since the museum’s collection moved there. The saved results page has titles but no pictures. The old items 177 and 777 should be among them.[^museum] |
+| German Bank advertisement, 1911, and a blank check | Advertisement signed by Wenzlaff and Edw. Magg, both as cashiers | Same collection. Only the machine text of the advertisement was seen.[^museum] |
+| [Postcard, about 1910](#the-postcard-of-about-1910) | The 1907 building, name legible | In the collection as [an article picture](../../../website/img/photos/1910-eureka-german-bank.jpg), 936 pixels wide.[^spmc] |
 | “Eureka Bank” | Unknown | Listed in the RootsWeb McPherson County photo library. Access refused.[^rootsweb] |
 | Museum items 313 and 198 | Possible interiors | See the [picture leads](../places/eureka-south-dakota.md). |
 
@@ -234,7 +257,8 @@ Checked 26 December 2026.
 - **Early directories.** FRASER also holds January 1894, July 1900, July 1905 and July 1906. The web text of each breaks off before South Dakota or is unreadable. The July 1905 volume is a single [file](https://fraser.stlouisfed.org/files/docs/publications/rmbd/rmbd_190507.pdf). The 1900 volume could date the end of the Bank of Eureka and the Exchange Bank.
 - **Receivership papers.** National Archives, RG 101, charter 11527. The receiver’s correspondence might include a payroll, employee statements or depositors’ claims. Not requested.
 - **Vorlander’s daughter.** The paper says that he died at her grave. Her name and death date are unknown. She is not one of the four children who survived him.
-- **Blocked.** Northern State University’s digital collection, the paper-money society’s wiki and RootsWeb refused automated access. Open them in an ordinary browser.
+- **Blocked.** JSTOR, which now holds Northern State University’s collection, the paper-money society’s wiki and RootsWeb refuse automated access. Open them in an ordinary browser.
+- **The society’s history page**, read in a saved copy on 29 December 2026, adds little beyond the postcard. It says that a plate was made and $10 notes were printed but never issued, and shows the Smithsonian’s proof. It names Carl Vorlander as president in 1919–20 and as cashier in 1920 after A. Sprick. The president was Christian.[^spmc][^directories]
 - **Other Eurekas.** The Farmers & Merchants banks at Eureka, Nevada and Eureka, Montana, the Farmers State Bank of Eureka, Illinois, and the Bank of Eureka in California turn up in every search. None is ours.
 
 ## Citations
@@ -319,7 +343,7 @@ Checked 26 December 2026.
 
 [^nwb-1920]: *Northwestern Banker*, FRASER scans, 1920: [January, PDF p. 70](https://fraser.stlouisfed.org/files/docs/publications/nfr/nwbanker/nwbanker_192001.pdf#page=70), charter application. [February, p. 62](https://fraser.stlouisfed.org/files/docs/publications/nfr/nwbanker/nwbanker_192002.pdf#page=62), “one of a very few by that name.” [July, p. 61](https://fraser.stlouisfed.org/files/docs/publications/nfr/nwbanker/nwbanker_192007.pdf#page=61), Spreck. [October, pp. 59 and 62](https://fraser.stlouisfed.org/files/docs/publications/nfr/nwbanker/nwbanker_192010.pdf#page=59), Guarantee State Bank.
 
-[^spmc]: Society of Paper Money Collectors, [charter 11527](https://banklookup.spmc.org/bank/11527), officers and “non-issuing.” Its [Bank Note History page](https://banknotehistory.spmc.org/wiki/First_National_Bank,_Eureka,_SD_(Charter_11527)) has the postcard and did not open.
+[^spmc]: Society of Paper Money Collectors, [charter 11527](https://banklookup.spmc.org/bank/11527), officers and “non-issuing.” Its [Bank Note History page](https://banknotehistory.spmc.org/wiki/First_National_Bank,_Eureka,_SD_(Charter_11527)), revision 45917 of 29 October 2023, has the [postcard](https://banknotehistory.spmc.org/wiki/File:SD-Eureka-GermanBank-PreFNB-cc1910.jpg) and a [street photograph of July 2012](https://banknotehistory.spmc.org/wiki/File:SD-Eureka-Ch11527-FNB-BankPhoto-2012.jpg). Read in a copy saved on 29 December 2026.
 
 [^aberdeen-case]: *Keyes v. First Nat. Bank of Aberdeen*, 25 F.2d 684 (8th Cir., 29 March 1928), [opinion](https://law.justia.com/cases/federal/appellate-courts/F2/25/684/1548595/), paragraphs beginning “For a long time prior to 1916,” “The findings of the court” and “We need your assistance.”
 
@@ -357,7 +381,7 @@ Checked 26 December 2026.
 
 [^gombocz]: Istvan Gombocz, [“Whatever our language, we have the same flag”](https://www.sdhspress.com/journal/south-dakota-history-51-3/201cwhatever-our-language-we-have-the-same-flag201d-the-eureka-rundschau-191520131927/5103_gombocz.pdf), *South Dakota History* 51, no. 3 (2021), p. 263 (PDF p. 5).
 
-[^museum]: Northern State University, Eureka Pioneer Museum collection, items [177](https://digitalcollections.northern.edu/digital/collection/Eureka/id/177) and [777](https://digitalcollections.northern.edu/digital/collection/Eureka/id/777).
+[^museum]: Northern State University, Eureka Pioneer Museum collection on JSTOR: [German Bank](https://www.jstor.org/stable/community.43198952), [Eureka German Bank](https://www.jstor.org/stable/community.43198953), [German Bank Advertisement](https://www.jstor.org/stable/community.43198954), [German Bank, Eureka, SD](https://www.jstor.org/stable/community.43198956), [German Bank Blank Check](https://www.jstor.org/stable/community.43198957) and [German Bank, Eureka, S. Dak.](https://www.jstor.org/stable/community.43199032). The South Dakota Germans from Russia Collection has an [advertisement of 31 May 1905](https://www.jstor.org/stable/community.43207709). Titles from a results page saved on 29 December 2026. The numbers 177 and 777 belonged to the old site.
 
 [^rootsweb]: RootsWeb, [McPherson County Photo Library](https://sites.rootsweb.com/~sdmcpher/Photo_Library/Photo_Library.htm), list of titles seen in a search result only.
 
