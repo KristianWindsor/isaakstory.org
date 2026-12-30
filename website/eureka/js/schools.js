@@ -7,7 +7,7 @@ const white = rgb(0xf5efe0), dark = rgb(0x534137);
 
 export function frameSchool(t, b, rnd) {
   const m = t.m, p = b.parts[0], f = new Frame();
-  const [x0, z0, x1, z1] = bounds(p.poly), lv = t.level(p.poly, 1.5), y = lv.floor, top = y + 23;
+  const [x0, z0, x1, z1] = bounds(p.poly), lv = t.level(p.poly, 1.5), y = lv.floor, top = y + 24.8, [low, high] = [3.3, 15.6]; // window sills
   const look = { ...t.look(b, p, rnd), wallColor: rgb(0xe9e4d3), trim: white, barge: true,
     roofColor: rgb(0x605349), soffit: dark, edge: white };
   const list = t.shell(p.poly, lv.foot, y, top, look);
@@ -22,15 +22,15 @@ export function frameSchool(t, b, rnd) {
     if (w.len < 5) continue;
     w.block(m, 0, w.len, top - .6, top, .48, L.paint, white);
     if (w === east) {
-      const c = w.len - 11;
+      const c = w.len / 2;
       door(m, w, c, y, 4.6, 7.5, { trim: white, color: dark, double: true, transom: 1.75 });
       t.steps(w, c, lv);
-      for (const s of [c - 5, c + 5]) window(w, s, 5.6, 3.5);
-      for (const s of [c - 1.65, c + 1.65]) window(w, s, 13.4);
-      for (const s of [4.5, w.len - 3.1]) for (const h of [2.5, 13.4]) window(w, s, h);
+      for (const s of [c - 6, c + 6]) window(w, s, 6.2, 3.4);
+      for (const s of [c - 1.65, c + 1.65]) window(w, s, high);
+      for (const s of [4.5, w.len - 4.7]) for (const h of [low, high]) window(w, s, h);
     } else {
       const count = Math.max(1, Math.round(w.len / 8.5));
-      for (let i = 0; i < count; i++) for (const h of [2.5, 13.4]) window(w, (i + .5) * w.len / count, h);
+      for (let i = 0; i < count; i++) for (const h of [low, high]) window(w, (i + .5) * w.len / count, h);
     }
   }
   const x = x1 - 6, z = z1 - 7, base = top + 3.4, deck = [x - 2.6, z - 2.6, x + 2.6, z + 2.6];

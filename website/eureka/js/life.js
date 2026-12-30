@@ -9,7 +9,6 @@ import { LiveShadow } from './light.js';
 import { Players } from './players.js';
 import { reserve, stage } from './scenes.js';
 import { Signs } from './signs.js';
-import { make as makers } from './works.js';
 import { post, tree as standing } from './things.js';
 
 const HORSES = [0x6b4226, 0x5a3620, 0x7d4a28, 0x3a2b22, 0x4c3324, 0xa49a8c, 0x8a5a33, 0x2f2622], COATS = [0x3b3a3f, 0x2f3238, 0x4a3b30, 0x5a4a3a, 0x3f4a50, 0x6b5a45, 0x2b2a2a, 0x57504a], DRESS = [0x5b3f45, 0x44525f, 0x6a5648, 0x3e4a42, 0x7a6a58, 0x4b4354, 0x837262], CARS = [0x7c4636, 0x86503c, 0x6b3f33, 0x8a5a44];
@@ -227,16 +226,28 @@ export class Life extends THREE.Group {
   // foliage. Keep planting to the later park and scattered residential yards.
   /** Trees, poles and lamps placed from photographs. town.json gives the source of each. */
   pictured(batch, shared, town) {
-    const { year } = this.survey, trees = [], { fence } = makers;
-    for (const { id, kind, at: [x, z] = [], lines, height, guard, arm, wide, winter, only, lean, forks, rails, gap, head = 1 } of town.pictured) {
+    const { year } = this.survey, trees = [];
+    for (const { id, kind, at: [x, z], height, guard, arm, wide, winter, only, lean, forks, posts, head = 1 } of town.pictured) {
       const size = height[year];
       if (!size) continue;
       // Leave out of a photograph what can't be seen in it.
       const but = town.scenes.filter(s => id && s.without?.includes(id)).map(s => s.view).concat(winter || []);
       const m = but.length ? new Mesher(3000) : batch, cuts = but.length ? new Cuts(m) : shared;
-      const y = lines ? 0 : this.h(x, z);
-      if (kind === 'fence') {
-        for (const line of lines) fence(m, { line, height: size, rails, gap, open: (u, v) => !!this.site.at(u, v, true, true) }, (u, v) => this.h(u, v), null, cuts);
+      const y = this.h(x, z);
+      if (kind === 'arc') { // hung over a crossing, and seen only with its photograph
+        const lamp = new Mesher(2000), h = y + size, iron = rgb(0x3b3833);
+        for (const [u, v] of posts) {
+          const foot = this.h(u, v);
+          lamp.cylinder(u, v, foot - 1, foot + 24, .37, .26, 8, L.weathered, [.9, .82, .7]);
+          lamp.beam([u, foot + 23.7, v], [x, h + 4.4, z], .02, L.paint, iron);
+        }
+        lamp.cylinder(x, z, h, h + .85, .2, .3, 10, L.paint, rgb(0xf3ebcb));
+        lamp.cylinder(x, z, h + .6, h + .66, .55, .55, 12, L.paint, iron);
+        lamp.cylinder(x, z, h + .85, h + 2, .31, .31, 12, L.paint, iron);
+        lamp.cylinder(x, z, h + 2, h + 2.9, .22, .06, 10, L.paint, iron);
+        lamp.cylinder(x, z, h + 2.9, h + 3.6, .03, .03, 5, L.paint, iron);
+        lamp.cylinder(x, z, h + 3.6, h + 4.5, .17, .17, 8, L.paint, iron);
+        this.part(lamp, { only });
       } else if (kind === 'tree') {
         const plant = (m, bare) => {
           tree(m, 'pictured-' + x + z, x, y, z, size, year, { wide, lean, forks, bare });

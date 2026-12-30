@@ -227,7 +227,9 @@
       "why": "All five fire maps show a porch recessed into the southeast corner. We use the gable and chimney seen in August 2026 as guides to the earlier house. The old roof, paint, openings and chimney are estimates. The low rear additions appear only in 2026."
     },
     "pfeffer-403-b": {
-      "bells": { "years": [1898, 1904], "at": [-466.4, 303], "top": 24.5, "wide": 3.6, "why": "An open bell turret stands near the south end of the long wooden school behind Zion on p. 193 of Eureka 1887–1937. Its place and height are estimates." },
+      "measured": { "years": [1898, 1904], "eaves": 11.6, "pitch": 0.76, "top": 21.1 },
+      "why": "The long wooden school stands at the left on p. 182 of Eureka 1887–1937, and its roof shows behind Zion on p. 193. The height of the walls, the slope and the ridge come from p. 182. The roof fits p. 193 within about 4 pixels.",
+      "bells": { "years": [1898, 1904], "at": [-466.4, 310.8], "top": 28.5, "wide": 4, "why": "An open bell turret stands at the south gable of the long wooden school on pp. 182 and 193 of Eureka 1887–1937. Its place and height are measured from both." },
       "jubilee": {
         "form": "brickSchool", "viewFrom": 135, "years": [1913, 1921],
         "why": "The brick school replaced the wooden one in 1909. The photograph on p. 183 of Eureka 1887–1937 shows five windows on each side of a corner entrance. We put the entrance and tower on the clipped southeast corner, with a dark roof and light trim. The colors are estimates."

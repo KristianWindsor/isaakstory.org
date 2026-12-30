@@ -83,7 +83,7 @@
       "src": "/eureka/archive/p193-first-lutheran.jpg", "size": [1327, 1830], "credit": "Eureka 1887–1937 · p. 193", "source": "jubilee-book",
       "alt": "A wooden church with a tall steeple, an open belfry and pointed windows.",
       "text": "[David Isaak](/family-tree/#person/c207) was on the committee that raised money for this church in 1891. Match the open belfry, the small window over the doors and the pointed windows down the side. The wings of 1907–08 haven’t been built yet.",
-      "position": [-709.8, -15.8, 4.39], "bearing": 154.55, "pitch": 10.91, "roll": 0.41, "fov": 44.81, "center": 0.509, "shift": 0.566
+      "position": [-711.6, -19.1, 4.93], "bearing": 154.45, "pitch": 10.23, "roll": 0.31, "fov": 43.4, "center": 0.509, "shift": 0.566
     },
     {
       "id": "zion-east", "place": "zion", "building": "main-201", "years": [1898, 1904],
@@ -91,7 +91,7 @@
       "src": "/eureka/archive/p195-pioneer-zion.jpg", "size": [1830, 1351], "credit": "Eureka 1887–1937 · p. 195", "source": "jubilee-book",
       "alt": "A crowd stands outside Zion Lutheran Church. One person is up in the open belfry.",
       "text": "Zion’s side wings haven’t been built yet. Follow the roof back from the steeple to the chimney. The people in front follow the photograph, and those behind them are approximate.",
-      "position": [-580.4, -26.1, 4.07], "bearing": 227.77, "pitch": 8.22, "roll": -0.43, "fov": 27.74, "center": 0.5, "shift": 0.6
+      "position": [-580.4, -26.1, 4.1], "bearing": 227.77, "pitch": 8.22, "roll": -0.43, "fov": 27.74, "center": 0.5, "shift": 0.6
     },
     {
       "id": "reformed", "building": "pfeffer-400", "years": [1898],
