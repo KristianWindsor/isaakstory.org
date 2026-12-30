@@ -64,7 +64,7 @@ The name on the building is **MEWING & ISAAK**, in raised letters under a worn d
 | [Gottlieb Isaak](../people/gottlieb-isaak-1834.md) | 1892 in his memoir, 1894 in the town history | 1898 in the town history. The 1900 census still calls him a hardware merchant | Memoir, town history, census[^memoir][^shop][^c00] |
 | Adam Sailer, his son-in-law | 1893 | 1898 | Town history. The memoir brings him to Eureka in fall 1892[^shop][^memoir] |
 | [Solomon Isaak](../people/solomon-isaak-1865.md) | 1894 | 1898 | Town history. The memoir brings him in 1893[^shop][^memoir] |
-| J. E. Hetzler | September 1898 | 1901 | Town history. Not linked to Hanna’s family by any record[^shop] |
+| J. E. Hetzler | September 1898 | 1901 | Town history. Probably the merchant John Hetzler of the 1900 census, who is [possibly Hanna’s brother](../people/henry-hetzler-1836.md#j-e-hetzler-of-the-hardware-store). No record states the kinship[^shop] |
 
 **Why it broke up.** Customers bought on credit, and “after three or four years” the partners learned that this one or that had moved away. “There was not enough work and income for all of us.” Sailer and Solomon got back a few notes and a small part of their shares. Gottlieb “left the business empty handed”.[^memoir]
 
