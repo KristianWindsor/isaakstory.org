@@ -30,7 +30,7 @@ In the fall of 1906 doctors at Rochester, Minnesota, declared his case hopeless.
 
 **Resume here.** Read the *Parkston Advance* of **17 and 24 January 1907** for a longer obituary than the two sentences in the German weekly. It could give his marriage, his voyage and the names of his parents. The paper’s [archive](https://parkstonsd.historyarchives.online/) asks for human verification, so it has to be searched by hand. A page saved on 29 December 2026 held only an error message. Next, the Kulm family book, film 1768288/1, p. 92, where Wahl’s index has a Johann of 1852.[^wahl]
 
-## One man in five sets of records
+## One man in six sets of records
 
 | Evidence | What it says |
 |---|---|
@@ -46,6 +46,12 @@ The month and year in the census match Flegel’s birthday for Johann and the re
 The *K* in his name is unexplained. The 1910 map index uses it for the son too.[^map]
 
 **Not him:** [Johann Isaak (1842–1926)](johann-isaak-1842.md), Karl’s son, who arrived in 1876 and lived in Milltown and Parkston. John, 24, at dwelling 198 in 1880, son of the older August. John Isaac, 22, on the *Vaderland* in May 1877. The last of these is the only John Isaak of 1877 on a known list, and he is two years too young and traveled alone.
+
+## His birthday
+
+**The birth entry is no. 32 on p. 257 of 1852.** BSGR reads Johann, born at Kulm on 27 June, son of Christian *Isaak* and Wilhelmina *Selcho*. Drefs has the same day, village and given names but no surname, and *Schulz* for the mother.[^birth] BSGR’s reading agrees with Flegel, so the doubt that Drefs left is settled.
+
+GRHS has Johann Isaak, **20 June 1853** to 13 January 1907, and his Find a Grave memorial has **25 June 1852**.[^grhs][^memorials] The death day agrees with Flegel and the [newspaper](#death). The birthdays don’t agree. The census of 1900 gives June 1852, and the age of 54 in January 1907, in both the newspaper and the cemetery list, also needs 1852.[^c1900][^died][^stones] I keep 27 June 1852.
 
 ## Mannsburg
 
@@ -105,34 +111,38 @@ In 1880 neither Johann nor Louise could read or write by the census. In 1900 bot
 | Child | Born | Later |
 |---|---|---|
 | Salome, Mathilde, Lydia, Rosalia | 1875–79 | Died at Mannsburg |
-| John K. Jr. | 18 November 1880 | Married Elisabeth Lindemann, 26 February 1904. On his father’s land in 1920. Died 1952[^c1920][^gedbas][^chart] |
-| Amelia (Emilie) | April 1882 | Mrs. Hildebrand |
-| Mathilda | 25 May 1884 | Single in 1910. Mrs. Koth, Washington |
-| Mary | 1885 | Died aged nine days |
-| Nathaniel | January 1887 | Married Rebecca Winter. Farmed beside his brother in 1920, in Parkston by 1930 |
-| Martha | 5 April 1889 | Dressmaker in 1910, with her mother until at least 1920. Mrs. Feil, Lodi, California |
-| Gottlieb | 1892 | Died aged five months |
-| Solomon | 1894 | Died aged two months |
+| John K. Jr. | 18 November 1880 | Married Elisabeth Lindemann, 26 February 1904. On his father’s land in 1920. Died 23 May 1952. Buried at Tripp[^c1920][^gedbas][^chart][^grhs][^memorials] |
+| Amelia (Emilie) | 21 April 1882 | Mrs. Walter, with a son Oscar, born 24 September 1907. Then Mrs. Hildebrand of Kulm, North Dakota. Died 13 October 1963[^grhs][^memorials] |
+| Mathilda | 25 May 1884 | Single in 1910. Married John Koth at Parkston, 9 July 1911. Died at Puyallup, Washington, 17 March 1970[^memorials] |
+| Mary | 19 July 1885 | Died 28 July 1885[^memorials] |
+| Nathaniel | 14 January 1887 | Married Rebecca Winter in 1906. Farmed beside his brother in 1920, in Parkston by 1930. Died 6 December 1981[^memorials] |
+| Martha | 5 April 1889 | Dressmaker in 1910, with her mother until at least 1920. Mrs. Jacob Fiel, *Feil* on the chart, Lodi, California. Died 9 January 1982[^memorials] |
+| Gottlieb | 5 May 1892 | Died 10 October 1892. His memorial calls him Gottlob[^memorials] |
+| Solomon | 20 June 1894 | Died 16 September 1894[^memorials] |
 
 **The twelfth child.** Eleven were known before. The cemetery list has a **Solomon Isaac, 1894, two months**, spelled with a *c* and so easily missed.[^stones] Only this Isaak family is known at Hoffnungsberg in the 1890s, and Louise was 38 or 39. He brings the total to twelve, which is what she reported in 1900. He also agrees with the database note that John “was followed by 7 others.”[^gedbas] In 1910 she reported thirteen, still with five living. One of the two figures is a mistake, or she counted a stillbirth.
 
-The list also has Linda S., stillborn in 1908, who belongs to the next generation.
+The list also has Linda S., stillborn in 1908. She was Nathaniel’s first child, born on 22 March.[^memorials]
 
-The dates of 18 November 1880, 25 May 1884 and 5 April 1889 come from birth indexes and trees I could not reopen. The months agree with the census.[^c1900]
+**Exact dates.** The Hutchinson County birth index gives Mathilda, 25 May 1884, to Johann Isaak and Louisa Hass, and John K., 18 November 1880.[^hutch] The GRHS obituary index repeats John’s birthday and gives his death as 23 May 1952. It has “Hildebrand, Emilie (Isaak) Walter,” 21 April 1882 to 13 October 1963. The index puts an earlier married name after the maiden name, so she was Mrs. Walter before she was the chart’s Emilie Hildebrand.[^grhs] The state’s index has Martha on 5 April 1889. Nathaniel’s birthday and the dates of the three infants come from their memorials, whose ages match the cemetery list. All the months agree with the census.[^memorials][^c1900][^stones]
+
+**The next generation.** John Jr. and Elisabeth had Emma (29 February 1904, three days after the wedding date on the same profile), Walter (2 March 1906), Ruben (16 September 1910), Eltor (14 May 1912) and Olifa (20 October 1914). Nathaniel and Rebecca had Linda, Albert (19 September 1909), Lenora (2 October 1911), Delphina (1913), Edna (21 March 1917) and Roland (1920). The chart and the tree have only Walter, Albert and Roland.[^memorials][^chart]
+
+In January 1920 *Rabecca*, 34, was enumerated as Nathaniel’s wife, with Albert, 10, Lenora, 8, Delphinia, 6, and Edna, 2.[^c1920] Roland was born after the census. WikiTree lists him with the others, but names no record.[^memorials] The chart calls him a milkman in Denver. An index of Rapid City obituaries has a Roland Isaak who died in Denver on 21 December, once in 1974 at 54 and once in 1975 at 55. He is probably the same man, and the notice should name his parents.[^chart][^rapid]
 
 Otto Isaak, 14, was enumerated in 1920 as a *son* in the household of Gottlieb and Louise Hildebrand in Parkston (sheet 10, line 76), apparently Johann’s neighbors of 1900. His parentage is unexplained.[^c1920]
 
-Rebecca’s maiden name, *Winter*, comes only from the note in the online database.[^gedbas] In 1920 the farm beside John K. Jr. belonged to **Nathaniel G. Winter**, 35, who fits a brother of [Lydia Winter](lydia-winter-1882.md).[^c1920] A Johann Winter was among Johann’s witnesses in 1887.[^notice]
+Rebecca’s maiden name, *Winter*, is in the note in the online database and in the GRHS obituary index, which has Rebecca (Winter) Isaak, 17 October 1885 to (1967). WikiTree names her parents, John Winter (1859–1921) and Christina Fredrich (1862–1936). It has her dying at Parkston on 6 August 1967, but no record for the day, so the tree gives the year.[^gedbas][^grhs][^memorials] In 1920 the farm beside John K. Jr. belonged to **Nathaniel G. Winter**, 35. The county index has him born on 20 December 1884 to Gottlieb Winter and Wilhelmina Isaak, so he was a brother of [Lydia Winter](lydia-winter-1882.md).[^c1920][^hutch] A Johann Winter was among Johann’s witnesses in 1887.[^notice]
 
 ## Death
 
 **His illness.** On 22 November 1906 the *Nachrichten-Herold*, a German weekly in Sioux Falls, reported from Parkston that John Isaak was back from Rochester, Minnesota. He had wanted to have an operation in the hospital there. The doctors declared his case hopeless and didn’t operate.[^rochester]
 
-**His death.** The Parkston report of 21 January 1907 says that John Isaak died on **13 January** “at his home, 10 miles southwest of here, after a long illness, at the age of 54”, leaving his wife and five children.[^died] This is certainly Johann. Flegel has the same date, at Parkston. The cemetery list has 1907 and 54, which is his age on that day.[^flegel][^stones] Five children matches the 1900 census. By the section roads the farm is ten miles from Parkston, five and a half south and four and a half west.
+**His death.** The Parkston report of 21 January 1907 says that John Isaak died on **13 January** “at his home, 10 miles southwest of here, after a long illness, at the age of 54”, leaving his wife and five children.[^died] This is certainly Johann. Flegel has the same date, at Parkston. The cemetery list has 1907 and 54, which is his age on that day.[^flegel][^stones] Five children matches the 1900 census and the five [in the table above](#children) who outlived him. By the section roads the farm is ten miles from Parkston, five and a half south and four and a half west.
 
 The notice of November gives no age or place. The long illness makes it almost certainly the same man. The report of 21 January also has a John Isaak among the creamery’s directors for the new year. He must be somebody else, such as Johann’s son or August’s.
 
-**His grave.** He was buried at **Hoffnungsberg**, in the southwest corner of section 15 of the same township, about two miles from the farm. The church there was German Congregational.[^gedbas] Louise was a widow in Parkston by April 1910.[^c1910]
+**His grave.** He was buried at **Hoffnungsberg**, in the southwest corner of section 15 of the same township, about two miles from the farm. The church there was German Congregational.[^gedbas] Louise was a widow in Parkston by April 1910. She [died in 1933](louise-hass-isaak-1855.md#1930-or-1933).[^c1910]
 
 ## Source inventory
 
@@ -152,7 +162,7 @@ The notice of November gives no age or place. The long illness makes it almost c
 - 29 December 2026: the 1900 household was found through the Soundex card (I-220, South Dakota, reel 18) and read on the sheet.
 - His naturalization is not identified among the later Johanns in the Hutchinson County index of second papers, vol. 346. A homestead patent of 1888 needed it.
 - Unsearched: the homestead and tree-claim files at the National Archives, which should give his arrival, family and buildings.
-- The state’s index of births over 100 years old refused an automated query. Two searches saved from a browser on 29 December 2026 returned no records, but the pages don’t show what was entered. Try Isaak in Hutchinson County at the [Department of Health](https://apps.sd.gov/PH14Over100BirthRec/index.aspx), first without the mother’s name, then with Hass or Hasz.
+- The state’s index of births over 100 years old refused an automated query. Two searches saved from a browser on 29 December 2026 returned no records, but the pages don’t show what was entered. FamilySearch has the same index, and WikiTree cites it there for John, Mathilda, Martha and Linda.[^memorials] Try Isaak in Hutchinson County at the [Department of Health](https://apps.sd.gov/PH14Over100BirthRec/index.aspx), first without the mother’s name, then with Hass or Hasz.
 
 ## Citations
 
@@ -160,13 +170,17 @@ The notice of November gives no age or place. The long illness makes it almost c
 [^died]: *Nachrichten-Herold*, [24 January 1907, p. 4](https://www.loc.gov/resource/sn98069092/1907-01-24/ed-1/?sp=4), Parkston, 21 January. · [German](../../sources/dakota/newspapers/nachrichten-herold-isaak-notices-1906-1908-de.md#24-januar-1907) and [English](../../sources/dakota/newspapers/nachrichten-herold-isaak-notices-1906-1908.md#january-24-1907)
 [^c1900]: 1900 census, Hutchinson County, S.D., Township 98 Range 61, ED 190, [sheet 7B, lines 61–67](https://archive.org/details/12thcensusofpopu1550unit/page/n738/mode/1up). · [Transcription](../../sources/dakota/johann-and-gottfried-isaak-census-1900-1940.md#johann-isaak-dwelling-93)
 [^c1910]: 1910 census, Parkston, ED 231, [sheet 13A, lines 2–4](https://archive.org/details/13thcensus1910po1482unit/page/n231/mode/1up). · [Transcription](../../sources/dakota/johann-and-gottfried-isaak-census-1900-1940.md#louise-isaak-dwelling-27)
-[^c1920]: 1920 census, Kulm Township, ED 102, [sheet 6B, line 69](https://archive.org/details/14thcensusofpopu1720unit/page/n917/mode/1up) (John K., 39) and [sheet 7A, line 35](https://archive.org/details/14thcensusofpopu1720unit/page/n918/mode/1up) (Nathaniel, 33). Parkston, ED 106, [sheet 10B, line 76](https://archive.org/details/14thcensusofpopu1720unit/page/n995/mode/1up) (Otto).
+[^c1920]: 1920 census, Kulm Township, ED 102, [sheet 6B, line 69](https://archive.org/details/14thcensusofpopu1720unit/page/n917/mode/1up) (John K., 39) and [sheet 7A, lines 35–40](https://archive.org/details/14thcensusofpopu1720unit/page/n918/mode/1up) (Nathaniel, 33, [transcription](../../sources/dakota/johann-and-gottfried-isaak-census-1900-1940.md#nathaniel-isaak-farm-dwelling-117-family-118)). Parkston, ED 106, [sheet 10B, line 76](https://archive.org/details/14thcensusofpopu1720unit/page/n995/mode/1up) (Otto).
 [^c1930]: 1930 census, Parkston, ED 34-18, [sheet 6B, line 67](https://archive.org/details/15thcensus2225unit/page/n197/mode/1up). · [Transcription](../../sources/dakota/johann-and-gottfried-isaak-census-1900-1940.md#louise-isaak-ash-street-dwelling-181-family-150)
 [^c1880]: 1880 census, Armstrong County, ED 93, [p. 3, dwellings 17 and 18](https://archive.org/download/10thcensus0112unit/10thcensus0112unit.pdf#page=739). · [Transcription](../../sources/dakota/1880-census-armstrong-county-ed-93.md)
+[^rapid]: Rapid City Society for Genealogical Research, [obituary index](https://rcgenealogy.com/areaDeaths.php?page=1&nr=100&scl=sna&sn=Isaak), Isaak, Roland, two rows, notices of 23 December. Read 29 December 2026.
 [^flegel]: Arthur E. Flegel, *Extended Relationships of the Kulm, Leipzig, Tarutino Communities* (2005), p. 320, as cited on [WikiTree](https://www.wikitree.com/wiki/Isaak-170), read 28 December 2026. Book not seen.
-[^birth]: Black Sea German Research, [Kulm births, 1850s](https://www.blackseagr.org/pdfs/st-petes/kulm-births-185x.pdf), 828-14/71, image 19, no. 32, p. 257. [Transcription](../../sources/bessarabia/kulm-parish-records-1824-1885.md#births).
+[^birth]: Black Sea German Research, [Kulm births, 1850s](https://www.blackseagr.org/pdfs/st-petes/kulm-births-185x.pdf), 828-14/71, image 19, no. 32, p. 257. [Transcription](../../sources/bessarabia/kulm-parish-records-1824-1885.md#births). Drefs, [births 1850–59](https://www.odessa3.org/collections/stpete/bess/link/bes185xb.txt), “???, Johann,” Kulm, 1883185/1, same page and number.
 [^notice]: *Parkston Advance*, [14 July 1887, p. 5](https://parkstonsd.historyarchives.online/viewer?fn=parkston_advance_usa_south_dakota_parkston_18870714_english_5&df=1&dt=10&cid=3064), Johannes Isaak, NE¼ of section 8. [Search extract](../../sources/dakota/newspapers/isaak-dakota-city-parkston-extracts-1885-1888.md), machine-read.
 [^wahl]: Dale Wahl, [Bessarabian Index, phase 2, part 1](https://www.odessa3.org/collections/bess/bessind/link/bipart1.txt), Isaak, Johann, 1852, p. 92, film 1768288/1, Kulm.
+[^hutch]: Genealogy Trails, [Hutchinson County births, I–K](https://genealogytrails.com/sdak/hutchinson/birthsIK.html), Isaak. The page refuses scripts. Mathilda and Nathaniel G. Winter were read in a search-engine excerpt, 29 December 2026. John K. comes from an [earlier reading of the page](johann-isaak-1842.md#which-farm).
+[^grhs]: GRHS, [obituary index “I”](https://www.grhs.org/Documents/Uploads/obit_i_1_may_2024.pdf#page=39), pp. 39 and 42, and [“H”](https://www.grhs.org/Documents/Uploads/obit_h_1_may_2024.pdf#page=799), p. 799, revision 1 May 2024. Parentheses as printed. · [Transcription](../../sources/dakota/grhs-obituary-indexes-isaak-family-tree.md)
+[^memorials]: WikiTree, [Johann](https://www.wikitree.com/wiki/Isaak-283), [John K. Jr.](https://www.wikitree.com/wiki/Isaak-275), [Walter](https://www.wikitree.com/wiki/Isaak-274), [Amelia](https://www.wikitree.com/wiki/Isaak-284), [Mathilda](https://www.wikitree.com/wiki/Isaak-285), [Mary](https://www.wikitree.com/wiki/Isaak-286), [Nathaniel](https://www.wikitree.com/wiki/Isaak-287), [Martha](https://www.wikitree.com/wiki/Isaak-288), [Gottlob](https://www.wikitree.com/wiki/Isaak-289) and [Solomon](https://www.wikitree.com/wiki/Isaak-290), citing Find a Grave memorials, the state birth index and the California death index. Read 29 December 2026. The memorials were not opened.
 [^mann]: Drefs, [births 1870–79](https://www.odessa3.org/collections/stpete/bess/link/bes187xb.txt), Isaak, Mannsburg, 1884064/1 p. 778 no. 38 and 1895629/1 p. 849 no. 16, p. 854 no. 27 and p. 866, and [deaths 1870–79](https://www.odessa3.org/collections/stpete/bess/link/bes187xd.txt), 1884070/1 p. 907 no. 1 and 1895629/1 p. 1002 no. 23, p. 1006 no. 18 and p. 1012 no. 12.
 [^regine]: Drefs, [births 1870–79](https://www.odessa3.org/collections/stpete/bess/link/bes187xb.txt), Isaak, Regine, 1895623/2 p. 334 no. 21, *Family Registry P. 92*. · [Kulm births](../../sources/bessarabia/kulm-parish-records-1824-1885.md#births), Isaak, Regine, 18 March 1878, *illegitimate*.
 [^regine-death]: Drefs, [deaths 1870–79](https://www.odessa3.org/collections/stpete/bess/link/bes187xd.txt), Flegel, Regina, 1895629/1 p. 1007 no. 36.

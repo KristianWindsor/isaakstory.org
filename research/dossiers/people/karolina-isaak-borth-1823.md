@@ -30,7 +30,7 @@ Last researched 29 December 2026.
 
 She and Johann had **ten** recorded children. He died in July 1861, seven months before the last was born. In January 1864 she married **Ludwig Kuest**, a man of 22.[^kuest] She had died by March 1877, when he appears to have married again.[^wives]
 
-**What remains weak.** The marriage index and the personal book have now both been read in full, and they agree. The registers behind them are still to be seen. Her death hasn’t been found. One granddaughter is [followed at Klöstitz](#did-any-of-the-family-leave) to 1897, and nobody has been traced out of Bessarabia.
+**What remains weak.** The marriage index and the personal book have now both been read in full, and they agree. The registers behind them are still to be seen. Her death hasn’t been found. One granddaughter is [followed at Klöstitz](#did-any-of-the-family-leave) to 1897. Maria is in an American obituary index, which gives no place, and nobody else has been traced out of Bessarabia.
 
 **Resume here.** Ask for film **1766558**, item 2, the later family book. Page **171** should show Karolina, both husbands and her date of death. Page **148** should say whose daughter the [second Louise](#children) was. The marriages of 1864, 1869 and 1877–79 are missing from BSGR’s index of 1841–80, so Karolina’s age in 1864 and Ludwig’s status in 1877 need the register itself.
 
@@ -82,7 +82,7 @@ The index doesn’t give Johann’s trade. His house was no. **81**.[^wahl]
 | **Friederike** | 11 February 1856 | Died 22 January 1859[^children] |
 | **Johann** | 21 March 1858 | Married Elisabeth Schaefer, 5 November 1878. Children 1878–85[^marriages] |
 | **Ludwig** | 30 April 1860 | Not traced |
-| **Maria** | 22 February 1862, father marked deceased | Married Friedrich Kuest, 28 December 1879. Children 1882–84[^marriages] |
+| **Maria** | 22 February 1862, father marked deceased | Married Friedrich Kuest, 28 December 1879. Children 1882–84. Died 21 June 1916[^marriages][^maria] |
 
 **All ten are in the personal book**, on one page with their parents, in this order and with these birth dates. It marks the deaths of Karolina and Friederike but not Louisa’s.[^book] The birth and death rows in Drefs name Johann and usually Karolina *Isaak*. The later marriages name no parents in Walker or Drefs. BSGR’s index names Johann as the father of Justina and Friedrich. Christina, Johann and Maria married in 1869, 1878 and 1879, which that index doesn’t cover, so name, village, age and house 81 support them.[^marr-1880][^wahl]
 
@@ -104,8 +104,9 @@ An earlier wedding might narrow it. A Ludwig Kust married Dorothea Kampf on 18 J
 
 ## Did any of the family leave?
 
-None found. Karolina’s brothers began emigrating to Dakota in 1876, probably after her death.
+Perhaps Maria. Karolina’s brothers began emigrating to Dakota in 1876, probably after her death.
 
+- **Maria.** The obituary index of the Germans from Russia Heritage Society has a Maria (Borth) *Kist*, born on 22 February 1862, exactly her birthday, who died on 21 June 1916. *Kist* fits Kuest. The index gives no place, so it doesn’t show whether she had emigrated. Order the obituary.[^maria]
 - **Johann.** WikiTree has a John Borth with his birthday, 21 March 1858, who died at Klöstitz about 1920, and Elisabetha Schaefer (1857–1899). It has another Johannes Borth with the **same birthday**, born at Beresina, who died at Lind, Washington, on 23 March 1909. The Klöstitz profile fits this family. Someone may have borrowed the date for the other man. Check his obituary or gravestone.[^wikitree]
 - **Christina’s daughter.** An online Borodino genealogy has Maria Schiefelbein, born at Klöstitz on 6 December 1871 to Ludwig and Christina Borth. She married Gottlieb Dietterle there on 15 December 1888 and had children in 1892 and 1897. It puts Christina’s birth on 20 December 1849, against the 30th in Drefs. The Drefs births have two other children of the couple, in 1870 and 1874, but not Maria, so her parents rest on that list.[^remmick]
 - **Leads.** Dietterle, and obituary indexes for Ergetzinger, Schiefelbein, Kuest, Borth and Seidler born at Klöstitz from 1866 to 1885.
@@ -120,6 +121,7 @@ None found. Karolina’s brothers began emigrating to Dakota in 1876, probably a
 | Drefs collection[^drefs-marriage][^children][^johann] | The second record of the wedding, nine births and the deaths | Index only | Open text files |
 | Walker, Klöstitz marriages, 1854–80[^kuest] | The second marriage and the children’s weddings | Extracted index. Few ages or fathers, mostly for couples from Beresina | Open text file |
 | Wahl, family book index[^wahl] | House 81 and the household around Ludwig Kuest | Men’s names and years only | Open text file |
+| GRHS obituary index[^maria] | Maria’s death in 1916 | Names and dates only, no place | Open PDF |
 | WikiTree[^census][^wikitree] | The 1835 census entry and the two Johann Borths | Secondhand | Public |
 
 ## Search notes and open questions
@@ -152,4 +154,5 @@ None found. Karolina’s brothers began emigrating to Dakota in 1876, probably a
 [^louisa-test]: Drefs, [deaths, 1840s](https://www.odessa3.org/collections/stpete/bess/link/bes184xd.txt), Klöstitz, 1882641/2 pp. 285–88, nos. 45–94, with Borth no. 81 and Sauter no. 82. The other child of July 1848 whose death the [book](https://www.blackseagr.org/pdfs/konrad/Kloestitz%20Personnel%20Book%201847.pdf) doesn’t mark is Friedrich Hach. The Borth page is in [our transcription](../../sources/bessarabia/kloestitz-personnel-book-1847-borth-kuest.md). The count compares the whole book with the Klöstitz deaths of 1848 and the [1850s](https://www.odessa3.org/collections/stpete/bess/link/bes185xd.txt) by family, name and age at death. The index has 97 Klöstitz deaths for 1848, and 30 to 47 a year for 1843 and 1845–47.
 [^remmick]: Remmick-Hubert Web Site, [Borodino and Periojany genealogy list, Z](http://www.remmick.org/Borodino.Bess.Genealogy/PageZ.html), under Dietterle.
 [^friedrich]: Drefs, [deaths, 1880s](https://www.odessa3.org/collections/stpete/bess/link/bes188xd.txt), *Barth*, Friedrich, Klöstitz, 25 May 1880, husband of Christina Zeller, 1895617/1 p. 590 no. 23.
+[^maria]: GRHS, May 2024 [obituary index K](https://www.grhs.org/Documents/Uploads/obit_k_1_may_2024.pdf#page=376), Kist, Maria (Borth), PDF p. 376. The same dates stand under *Rist* in [R](https://www.grhs.org/Documents/Uploads/obit_r_1_may_20240.pdf#page=512), p. 512. [Extract](../../sources/dakota/grhs-obituary-indexes-isaak-family-tree.md).
 [^wikitree]: WikiTree, [John Borth (Borth-109)](https://www.wikitree.com/wiki/Borth-109), [Elisabetha Schaefer (Schaefer-4282)](https://www.wikitree.com/wiki/Schaefer-4282) and [Johannes Borth (Borth-58)](https://www.wikitree.com/wiki/Borth-58), names, dates and places read through the public API on 28 December 2026.

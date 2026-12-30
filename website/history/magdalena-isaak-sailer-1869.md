@@ -26,9 +26,9 @@ Adam died on April 13, 1910. Nine days later the census taker recorded Magdalena
 
 ## Tripp
 
-Gottlieb spent the last six years of his life in Magdalena’s home in Tripp. In January 1920 Daniel was living with her again, along with five of her children. Two of them worked in banking. Ernestine was a cashier and Erwin an assistant cashier.[^ledger][^twenty]
+Gottlieb spent the last six years of his life in Magdalena’s home in Tripp. Her son Otto died in December 1915, aged sixteen. In January 1920 Daniel was living with her again, along with five of her children. Two of them worked in banking. Ernestine was a cashier and Erwin an assistant cashier.[^ledger][^young][^twenty]
 
-Gottlieb died in January 1921. In August 1933, when Bruntsch visited Magdalena, she gave him the [manuscript to copy for the family](gottlieb-isaak-autobiography.md#the-german-copy).[^ledger][^letter]
+Gottlieb died in January 1921, and fifteen-year-old Hilda that July.[^ledger][^young] In August 1933, when Bruntsch visited Magdalena, she gave him the [manuscript to copy for the family](gottlieb-isaak-autobiography.md#the-german-copy).[^letter]
 
 ## Elma Sailer Brown
 
@@ -40,17 +40,17 @@ Seventeen years after Elma’s death, her son William R. Brown helped [circulate
 
 ## Children
 
-Between the births of Albert and Otto in North Dakota, the Sailers had three children in South Dakota. All three were baptized at [Zion Lutheran Church](zion-lutheran-church-eureka.md) in Eureka.[^zero][^zion]
+Albert and the four youngest were born in North Dakota. The three between them were born in South Dakota and baptized at [Zion Lutheran Church](zion-lutheran-church-eureka.md) in Eureka.[^zero][^ten][^zion]
 
 | Child | Life |
 |---|---|
-| [Albert Jacob](/family-tree/#person/albertsailer) | Born August 2, 1889 or 1890. Married Hertha Bohrer in 1912. They had five children. He died on November 3, 1934.[^albert][^zero][^grave][^albert-dates] |
+| [Albert Jacob](/family-tree/#person/albertsailer) | August 2, 1889 or 1890 – November 3, 1934. Married Hertha Bohrer in 1912. They had five children.[^albert][^zero][^grave][^albert-dates] |
 | [Ida Rosina](/family-tree/#person/idasailer) | February 18, 1893 – April 1953. Married Herbert Bohrer and lived at Mannhaven.[^zion][^albert][^ida] |
 | [Ernestine Louise](/family-tree/#person/ernestinesailer) | June 12, 1894 – January 18, 1962. Buried as Ernestine McClung in Belle Fourche, South Dakota.[^zion][^ernestine] |
 | [Erwin Richard](/family-tree/#person/erwinsailer) | November 26, 1895 – June 24, 1962. He and his wife visited Tripp from Sioux City in 1926.[^zion][^erwin] |
-| [Otto](/family-tree/#person/ottosailer) | Born in North Dakota in January 1899.[^zero] |
-| [Helena](/family-tree/#person/helenasailer) | Born in North Dakota about 1901.[^ten][^twenty] |
-| [Hilda L.](/family-tree/#person/hildasailer) | Born in North Dakota about 1905.[^ten][^twenty] |
+| [Otto Frederick](/family-tree/#person/ottosailer) | January 3, 1899 – December 5, 1915.[^zero][^young] |
+| [Helena](/family-tree/#person/helenasailer) | Born about 1901. Living in Tripp in 1920.[^ten][^twenty] |
+| [Hilda Lydia](/family-tree/#person/hildasailer) | December 17, 1905 – July 1921.[^ten][^twenty][^young] |
 | [Elma Ann](/family-tree/#person/elmasailer) | December 15, 1907 – January 3, 1959. Married J. B. Brown.[^elma][^forty] |
 
 ## References
@@ -76,5 +76,6 @@ Between the births of Albert and Otto in North Dakota, the Sailers had three chi
 [^ida]: [Mercer County Cemetery Index](https://ndgenweb.com/mercer/Cemeteries/CountyCemIndex_Bl-Bo.html), Ida R. and Herbert W. Bohrer, and [obituary index](https://www.grhs.org/Documents/Uploads/obit_b_1_may_2024.pdf#page=906), Ida Rosina (Sailer) Bohrer. · [Research notes](../../research/dossiers/people/magdalena-isaak-sailer-1869.md#the-eight-children)
 [^ernestine]: [Obituary index](https://www.grhs.org/Documents/Uploads/obit_m_1_may_2024.pdf#page=353), Ernestine Louise (Sailer) McClung, and [Pine Slope Cemetery](https://www.interment.net/data/us/sd/butte/pineslope/surnames-k-m.htm), block C, lot 111.
 [^erwin]: [Obituary index](https://www.grhs.org/Documents/Uploads/obit_s-sce_1_may_2024.pdf#page=27), Erwin Richard Sailer. [“Tripp”](https://parkstonsd.historyarchives.online/viewer?fn=parkston_advance_usa_south_dakota_parkston_19260429_english_1&df=1&dt=5&cid=3064), *Parkston Advance*, April 29, 1926, p. 1. · [Transcription](../../research/sources/dakota/newspapers/parkston-advance-1926-04-29.md#tripp)
+[^young]: Germans from Russia Heritage Society, obituary index, [Otto Frederick Sailer](https://www.grhs.org/Documents/Uploads/obit_s-sce_1_may_2024.pdf#page=33) and [Hilda Lydia Sailer](https://www.grhs.org/Documents/Uploads/obit_s-sce_1_may_2024.pdf#page=29). · [Transcription](../../research/sources/dakota/grhs-obituary-indexes-isaak-family-tree.md) · [Research notes](../../research/dossiers/people/magdalena-isaak-sailer-1869.md#the-eight-children)
 [^elma]: [Obituary index](https://www.grhs.org/Documents/Uploads/obit_b_1_may_2024.pdf#page=1207), Elma Ann (Sailer) Brown.
 [^albert-dates]: Germans from Russia Heritage Society, [obituary index](https://www.grhs.org/Documents/Uploads/obit_s-sce_1_may_2024.pdf#page=23), Albert and Albert J. Sailer. · [Research notes](../../research/dossiers/people/magdalena-isaak-sailer-1869.md#the-eight-children)

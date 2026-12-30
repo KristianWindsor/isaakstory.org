@@ -1,7 +1,7 @@
 ---
 id: louise-hass-isaak-1855
 type: person
-title: "Louise Hass Isaak (1855 – 1930 or 1933)"
+title: "Louise Hass Isaak (1855–1933)"
 aliases:
   - "Louisa Hass"
   - "Louise Hasz"
@@ -11,20 +11,20 @@ aliases:
 related_ids:
   - "johann-isaak-1852"
   - "christian-isaak-1821"
-dates: "23 August 1855 – 1930 or 16 March 1933"
+dates: "23 August 1855 – March 1933"
 places:
   - "Kulm, Bessarabia"
   - "Mannsburg, Bessarabia"
   - "Parkston, South Dakota"
 ---
 
-# Louise Hass Isaak (1855 – 1930 or 1933)
+# Louise Hass Isaak (1855–1933)
 
 Last researched 2026-12-29.
 
-Louise was born at Kulm on **23 August 1855** to Gottlieb Hass and Louise Pelz.[^birth] She married [Johann Isaak](johann-isaak-1852.md) about 1874, bore twelve children and saw five grow up. A widow from 1907, she lived in her own house in Parkston. **Her death is disputed.** The graves registration has 1930, and an online tree has 16 March 1933. She was alive on 8 April 1930.[^c1930]
+Louise was born at Kulm on **23 August 1855** to Gottlieb Hass and Louise Pelz.[^birth] She married [Johann Isaak](johann-isaak-1852.md) about 1874, bore twelve children and saw five grow up. A widow from 1907, she lived in her own house in Parkston. She died in **March 1933**, on the 15th by the memorial for her grave and on the 16th by an online tree.[^memorial][^gedbas] The graves registration of 1940 has [1930](#1930-or-1933).
 
-**Resume here.** The *Parkston Advance* of **23 and 30 March 1933**, then August to December 1930. One of the two should have her obituary. The [archive](https://parkstonsd.historyarchives.online/) needs a person at the keyboard. A photograph of the stone at Hoffnungsberg would do as well.
+**Resume here.** The *Parkston Advance* of **16, 23 and 30 March 1933** should have her obituary. The [archive](https://parkstonsd.historyarchives.online/) needs a person at the keyboard. A photograph of the stone at Hoffnungsberg would settle the year.
 
 ## Her family
 
@@ -36,7 +36,7 @@ Gottlieb Hass and Louise Pelz were married at Kulm on 24 November 1826.[^parents
 | Wilhelmine | 31 January 1834 | |
 | Gottlieb | 12 May 1836 | Married Louise **Bobermin**, 28 November 1858. Died 27 August 1871 |
 | Samuel | 23 July 1838 | |
-| Justina | 5 December 1840 | Married Johann Leischner, 23 or 30 June 1861. He employed Gottlieb Isaak near Parkston in 1886[^memoir] |
+| Justina | 5 December 1840 | Married Johann Leischner, 23 or 30 June 1861. He employed Gottlieb Isaak near Parkston in 1886.[^memoir] Died 1 October 1913. The obituary index repeats her birthday[^obit-justina] |
 | Wilhelm | 10 May 1842 | |
 | Karolina | 7 October 1844 | |
 | August | 26 September 1846. BSGR has 28 September | |
@@ -54,7 +54,7 @@ The spelling is Hass in the indexes. The family in Dakota also wrote Hasz.
 
 ## Children
 
-Twelve, listed under [Johann](johann-isaak-1852.md#children). Four died at Mannsburg before they were six weeks old, then three more in Dakota: Mary at nine days in 1885, Gottlieb at five months in 1892 and Solomon at two months in 1894. By the time she was 39 she had buried seven.[^mann][^stones] Rosalia’s death on 28 September 1879 was followed within months by the voyage. She had her first child who lived in November 1880, in Dakota.
+Twelve, listed under [Johann](johann-isaak-1852.md#children). Four died at Mannsburg before they were six weeks old, then three more in Dakota: Mary at nine days in July 1885, Gottlieb at five months in October 1892 and Solomon at two months in September 1894. By the time she was 39 she had buried seven.[^mann][^stones] Rosalia’s death on 28 September 1879 was followed within months by the voyage. She had her first child who lived in November 1880, in Dakota.
 
 ## Widow in Parkston
 
@@ -68,13 +68,13 @@ By 1930 Bessarabia belonged to Romania, and the enumerator wrote down the countr
 
 ## 1930 or 1933?
 
-| | 1930 | 16 March 1933 |
+| | 1930 | 15 or 16 March 1933 |
 |---|---|---|
-| Source | WPA graves registration of 1940, Hoffnungsberg: “Mrs. John K: 1930, 75”[^stones] | Compiled tree on GEDBAS, drawing on MyHeritage trees[^gedbas] |
-| For | Made ten years after the death. The age agrees with the year from 23 August on, when she turned 75 | An exact date. A note beside it reads like an obituary and names her church, her cemetery and the surviving children |
-| Against | Copied from a stone or a sexton’s book by a relief worker. Other entries in these lists have slips | No source given. The birth year 1855 would make her 77 |
+| Source | WPA graves registration of 1940, Hoffnungsberg: “Mrs. John K: 1930, 75”[^stones] | Find a Grave, her memorial at Hoffnungsberg, 15 March, as cited on WikiTree.[^memorial] A compiled tree on GEDBAS, drawing on MyHeritage trees, 16 March[^gedbas] |
+| For | Made ten years after the death. The age agrees with the year from 23 August on, when she turned 75 | Two exact dates a day apart. One belongs to the grave itself. A note beside the other reads like an obituary and names her church, her cemetery and the surviving children |
+| Against | Copied from a stone or a sexton’s book by a relief worker. Other entries in these lists have slips. If the last digit was misread, the age worked out from it would be wrong as well | I haven’t seen the stone or its photograph. The GEDBAS tree names no source |
 
-An exact date is hard to invent, and an age that fits is hard to get wrong by accident. **I can’t choose between them.** In the article and the tree I give both.
+**I take March 1933.** Two pages have a date, and they differ by one day. I haven’t seen a record behind either, so the day stays open. The year 1930 needs only one misread figure. She was alive on 8 April 1930.[^c1930] The tree and the article give March 1933, and the tree notes all three readings.
 
 ## Source inventory
 
@@ -83,12 +83,12 @@ An exact date is hard to invent, and an age that fits is hard to get wrong by ac
 | Drefs indexes[^birth][^mann] | Birth, parents, first four children | Index readings. No republication | Odessa Digital Library |
 | [Census, 1900–1930](../../sources/dakota/johann-and-gottfried-isaak-census-1900-1940.md) | August 1855, twelve children, 1880, widowhood | 1910 has thirteen children and 1881 | Repository and Internet Archive |
 | Hoffnungsberg list[^stones] | Grave, age | Year only | Odessa Digital Library |
-| GEDBAS[^gedbas] | Exact death date | Wrong mother, no sources | Free |
+| Find a Grave, through WikiTree[^memorial] | Exact death date and her grave | Memorial not opened. The site refuses automated requests | Free |
+| GEDBAS[^gedbas] | Death a day later | Wrong mother, no sources | Free |
 
 ## Search notes and open questions
 
 - Web searches on 29 December 2026 for “Louise Isaak,” “Louisa Hasz Isaak” and “Mrs. John K. Isaak” with Parkston, 1930 and 1933 found no notice.
-- FamilySearch is said to have 1933 as well. It may be the same tree. Not opened.
 - South Dakota death certificates are closed to browsing. The state cemetery search is another way to test the stone.
 
 ## Citations
@@ -98,6 +98,7 @@ An exact date is hard to invent, and an age that fits is hard to get wrong by ac
 [^father]: [Kulm deaths](../../sources/bessarabia/kulm-parish-records-1824-1885.md#deaths), Hass, Gottlieb, 22 March 1865, aged 60 years and 6 months, born in Poland, film 1768271-1 p. 188.
 [^rosina1829]: [Kulm deaths](../../sources/bessarabia/kulm-parish-records-1824-1885.md#deaths), Hass, Rosina, film 1766535 p. 65.
 [^rosine-kids]: Drefs, [births 1870–79](https://www.odessa3.org/collections/stpete/bess/link/bes187xb.txt) and [1880–85](https://www.odessa3.org/collections/stpete/bess/link/bes188xb.txt), Flegel, father Daniel, mother Hass: Kulm 1871, 1874, 1876 and 16 October 1878, Mannsburg 28 January 1881.
+[^obit-justina]: GRHS, [obituary index “L,” p. 304](https://www.grhs.org/Documents/Uploads/obit_l_1_may_2024.pdf#page=304), Leischner, Justina (Hasz). [Transcription](../../sources/dakota/grhs-obituary-indexes-isaak-family-tree.md).
 [^hasz]: [Hutchinson County cemeteries](https://www.odessa3.org/collections/cemeteries/sodak/link/hutchsd.txt), Odessa Digital Library, Hasz.
 [^rosine]: Drefs, [deaths 1880–85](https://www.odessa3.org/collections/stpete/bess/link/bes188xd.txt), Flegel, Rosina, 1897592/2 p. 872 no. 8, and [marriages 1870–79](https://www.odessa3.org/collections/stpete/bess/link/bess187m.txt), Flegel–Hass, 29 January 1871.
 [^pelz]: [WikiTree, Pelz-27](https://www.wikitree.com/wiki/Pelz-27), citing the Kulm family book, p. 60. Read 29 December 2026.
@@ -108,4 +109,5 @@ An exact date is hard to invent, and an age that fits is hard to get wrong by ac
 [^c1920]: 1920 census, Parkston, [sheet 10A](https://archive.org/details/14thcensusofpopu1720unit/page/n994/mode/1up). · [Transcription](../../sources/dakota/johann-and-gottfried-isaak-census-1900-1940.md#louise-isaak-dwelling-194-family-213)
 [^c1930]: 1930 census, Parkston, [sheet 6B](https://archive.org/details/15thcensus2225unit/page/n197/mode/1up). · [Transcription](../../sources/dakota/johann-and-gottfried-isaak-census-1900-1940.md#louise-isaak-ash-street-dwelling-181-family-150)
 [^gedbas]: GEDBAS, [person 1445133210](https://gedbas.genealogy.net/person/show/1445133210), “Louisa Haase,” read 29 December 2026.
+[^memorial]: WikiTree, [Louise Hass](https://www.wikitree.com/wiki/Hass-730), citing [Find a Grave 98821903](https://www.findagrave.com/memorial/98821903/louise-isaak). Read 29 December 2026.
 [^memoir]: [Gottlieb Isaak, “From Russia to America”](../../sources/dakota/gottlieb-isaak-1860-1947-from-russia-to-america.md), paragraph beginning “My brother, Gottfried, got a job.” The marriage is in Drefs, [marriages 1860–69](https://www.odessa3.org/collections/stpete/bess/link/bess186m.txt), Leischner–Hass, 30 June 1861. BSGR’s [Tarutino list](../../sources/bessarabia/tarutino-marriages-1850-1869.md) has 23 June for the same entry, no. 32 on p. 59.

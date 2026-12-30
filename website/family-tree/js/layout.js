@@ -108,7 +108,7 @@ export function projection(camera,{cx,cy,unit,radial=1,look}) {
 }
 
 function measure(p) {
-    p.limbs = [...p.children,...p.grandchildren].filter(c=>(c.parents[0] || c.grandparents[0])===p);
+    p.limbs = [...p.children,...p.grandchildren].filter(c=>(c.parents[0] || c.grandparents[0])===p && !c.apart);
     p.mass = 1;
     for (const child of p.limbs) p.mass += measure(child);
     return p.mass;
