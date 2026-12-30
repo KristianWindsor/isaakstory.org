@@ -12,12 +12,11 @@ function exampleSite(): string
 {
     $root = sys_get_temp_dir() . '/isaakstory-' . bin2hex(random_bytes(6));
     $site = "$root/website";
-    foreach (['history', 'family-tree/js', 'family-tree/data', 'dakota/data', 'lib', 'img'] as $name) {
+    foreach (['history', 'family-tree/js', 'family-tree/data', 'dakota/data', 'lib'] as $name) {
         mkdir("$site/$name", 0777, true);
     }
     symlink(realpath('research'), "$root/research");
-    foreach ([...array_diff(glob('website/*', GLOB_ONLYDIR), ['website/history', 'website/family-tree', 'website/dakota', 'website/lib', 'website/img']),
-        ...glob('website/img/*', GLOB_ONLYDIR)] as $directory) {
+    foreach (array_diff(glob('website/*', GLOB_ONLYDIR), ['website/history', 'website/family-tree', 'website/dakota', 'website/lib']) as $directory) {
         symlink(realpath($directory), $site . substr($directory, strlen('website')));
     }
     foreach ([...glob('website/*.*'), ...glob('website/lib/*'), ...glob('website/history/*.{css,js}', GLOB_BRACE), 'website/family-tree/data/family.json'] as $file) {

@@ -56,7 +56,7 @@ if ($uri === '/novel' || $uri === '/history') {
     exit;
 }
 
-// The photo and map galleries, retired in December 2026, lead to the pages that show their pictures now
+// The photo and map galleries, retired in December 2026, lead to the encyclopedia and the border map
 $retired = ['photo-gallery' => '/history/', 'map-gallery' => '/borders/'];
 if (isset($retired[$slug])) {
     header("Location: {$retired[$slug]}", true, 301);
@@ -206,13 +206,9 @@ if ($chapter !== null) {
 $behind = [];
 $content = '';
 if ($contentFile !== null) {
-    $content = renderMarkdown($contentFile);
-    if ($pageType === 'chapter') {
-        require_once __DIR__ . '/lib/history.php';
-        $behind = historyBehind($chapter);
-        $content = addDropCap($content);
-    }
-    $content = screenCopies(sizeImages($content));
+    require_once __DIR__ . '/lib/history.php';
+    $behind = historyBehind($chapter);
+    $content = screenCopies(sizeImages(addDropCap(renderMarkdown($contentFile))));
 }
 ?>
 <!DOCTYPE html>
