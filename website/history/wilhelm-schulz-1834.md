@@ -1,6 +1,5 @@
 ---
 tree: wilhelmschulz
-novel: those-who-remain; across-europe; the-road-to-johann
 facts:
   Spouse: "[Susanne Henke](/family-tree/#person/susannehenke)"
   Homestead: "[Section 32, Milltown Township](/dakota/#schulz-wilhelm)"

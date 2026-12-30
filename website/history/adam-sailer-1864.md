@@ -1,6 +1,5 @@
 ---
 tree: c159r
-novel: in-this-place-we-do-not-want-to-die; the-beloved-journeys
 facts:
   Spouse: "[Magdalena Isaak](magdalena-isaak-sailer-1869.md)"
   Occupation: Merchant and banker

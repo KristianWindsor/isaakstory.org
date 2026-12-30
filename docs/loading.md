@@ -7,12 +7,12 @@
 - **Interactive pages.** The router puts the styles of an `index.html` into the page and lists all its scripts at the top, following their imports. An import map gives the marked address of each. Write imports and `<script>` tags as usual, without marks.
 - **Data.** If a page always fetches a file at the start, add a `<link rel="preload">` for it to the `index.html`. Leave out large pictures that can wait for the scripts, because everything preloaded shares the connection.
 - **The homepage** fetches what `/eureka/` starts with, about 1.5 MB, in the background once it has loaded itself. Phones get the smaller textures. It doesn't do this on a slow connection or if the visitor saves data, and Safari doesn't support it.
-- **Links.** On the homepage and in the encyclopedia and novel, Chrome and Edge fetch a page as soon as the pointer rests on its link.
+- **Links.** On the homepage and in the encyclopedia, Chrome and Edge fetch a page as soon as the pointer rests on its link.
 - **Several visitors.** The [Dockerfile](../Dockerfile) starts four workers, because each one sends a single file at a time. For the same locally, start the server with `PHP_CLI_SERVER_WORKERS=4`.
 
 ## Photographs
 
-Articles and chapters show the copy in `website/img/screen/` of a photograph or map over 250 KB, and a click opens the full scan. The 3D town compares the full scans themselves. Run `scripts/shrink-photos.sh` after adding a picture. After replacing one, delete its old copy first, because nothing notices that it's out of date. Keep using the scan's address in Markdown.
+Articles show the copy in `website/img/screen/` of a photograph or map over 250 KB, and a click opens the full scan. The 3D town compares the full scans themselves. Run `scripts/shrink-photos.sh` after adding a picture. After replacing one, delete its old copy first, because nothing notices that it's out of date. Keep using the scan's address in Markdown.
 
 Phones load half-size copies of the 3D town's textures. After changing one in `website/eureka/textures/`, make its copy again:
 

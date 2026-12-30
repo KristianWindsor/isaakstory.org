@@ -1,6 +1,6 @@
 ---
 name: research
-description: "Research the Isaak family's history and its wider context. Use for research sessions, reports, focused investigations, finding sources, chapter research, transcription, translation and preservation. Research assignments extend a tracked working dossier in research/dossiers/. Ordinary questions stay in chat."
+description: "Research the Isaak family's history and its wider context. Use for research sessions, reports, focused investigations, finding sources, transcription, translation and preservation. Research assignments extend a tracked working dossier in research/dossiers/. Ordinary questions stay in chat."
 ---
 
 # Research

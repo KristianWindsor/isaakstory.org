@@ -25,7 +25,6 @@ Source files exist to preserve real source material faithfully. Preserving the o
 - Do not treat Volga German or Mennonite evidence as direct evidence about the Isaak family (German-speaking Lutherans, Black Sea Germans) unless a source explicitly connects it to them. State when a source concerns another German group or colony.
 - Do not assume that a later description proves an earlier practice. State the temporal gap. Do not convert regional probability into a confirmed family fact.
 - In the dossier, explain how the records fit together, what remains in doubt and what would resolve it. For publication, follow the [site’s evidence standard](../AGENTS.md#project).
-- When fact-checking a chapter, classify details as: **supported** by the sources, **contradicted** by the sources, **plausible but unverified**, or **anachronistic / geographically irrelevant**.
 
 ## Preparing a new source file
 
@@ -43,7 +42,7 @@ Preserve the source first, then curate its images for the research collection. T
 
 - **Capture all initially.** Extract/save every image belonging to the source and insert it at its original position in the Markdown, preserving captions. Do not preselect by apparent relevance; report any images that cannot be captured.
 - **Review automatically.** After preparing and verifying the document, inspect each image itself carefully alongside its source context. Present a table in the PR's review comment (or in the conversation if there is no PR), in document appearance order: number, filename, **Keep/Delete** recommendation, concise reasoning, and **High/Medium/Low** confidence in the recommendation. Keep this assessment out of the source document. Pushing publishes images: until the user decides, leave any with doubtful rights uncommitted, put the omitted-image marker in their place, and say so in the table.
-- **Judge research value.** Consider relevance to the family's places and periods, future research and visual reconstruction, evidence beyond the text, redundancy, legibility, and storage cost. Do not judge solely by usefulness to the current chapter or file count. Distinguish direct evidence from illustration; flag uncertain dates, locations, and attribution.
+- **Judge research value.** Consider relevance to the family's places and periods, future research and visual reconstruction, evidence beyond the text, redundancy, legibility, and storage cost. Do not judge solely by usefulness to the current task or file count. Distinguish direct evidence from illustration; flag uncertain dates, locations, and attribution.
 - **Apply the user's choices.** Keep images until the user decides. For approved omissions, use the omitted-image convention below, update original and translated versions consistently, and remove an image file only if no retained document references it.
 
 ### Illustrated books and advertisements

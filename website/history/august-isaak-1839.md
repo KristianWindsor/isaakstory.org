@@ -1,6 +1,5 @@
 ---
 tree: c133
-novel: give-us-this-day; the-same-stars; the-locked-wells; across-europe; wide-open-spaces
 facts:
   Parents: "[Karl Isaak](karl-isaak-1796.md) and [Louise Struempske](louise-struempske-1799.md)"
   Spouse: "[Louise Wittchen](/family-tree/#person/louisewittchen1837)"

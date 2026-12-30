@@ -1,7 +1,6 @@
 ---
 tree: c152s
 aliases: Louise Isaak; Luise Schulz; Louisa Isaack
-novel: give-us-this-day; the-locked-wells; it-has-been-decided; johann-goes-ahead; those-who-remain; what-we-owe; across-europe; the-crossing; the-road-to-johann; wide-open-spaces; the-quiet-son; in-this-place-we-do-not-want-to-die; the-hardware-store; the-golden-wedding
 facts:
   Parents: "[Johann Schulz and Christina Winter](schulz-family.md)"
   Spouse: Gottlieb Isaak

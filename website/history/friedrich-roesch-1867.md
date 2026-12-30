@@ -2,7 +2,6 @@
 kind: person
 aliases: Friedrich Rösch; Frederick Roesch; Fred Roesch Sr.; Friedrich Rosch
 dates: 1867–1930
-novel: the-childrens-hour
 facts:
   Born: October 7, 1867 · Glückstal, Russian Empire
   Died: November 25, 1930

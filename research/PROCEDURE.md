@@ -11,11 +11,10 @@ A **dossier** is the working memory for a subject. A researcher starting with a 
 | “Run a research session on Gottlieb Isaak.” “Save these findings in a dossier.” | Create or update the subject's tracked dossier. |
 | “Can you investigate how the family got to Hebron?” | Investigate and answer in chat with citations. |
 | “Find sources on Sofiental.” | List the sources and their relevance in chat. |
-| “Run a research session for Chapter 11.” | Save the historical findings in a subject dossier, creating one if needed. Keep [chapter planning](#8-chapter-work) private. |
 | “Transcribe this obituary.” “Translate these pages.” | Deliver the requested [source files](#6-preserve-selected-sources). No separate dossier is needed for transcription or translation alone. |
 | “When did Gottlieb die?” Brainstorming or reviewing existing work | Answer in chat. Leave files alone. |
 
-Follow the requested scope. An explicit research assignment counts even when phrased as a question. A simple lookup stays read-only even if it takes some searching. Honor narrower instructions such as “just tell me” or “local only.” Draft or revise the novel only when asked.
+Follow the requested scope. An explicit research assignment counts even when phrased as a question. A simple lookup stays read-only even if it takes some searching. Honor narrower instructions such as “just tell me” or “local only.”
 
 During each research session, check related encyclopedia articles for corrections or worthwhile additions. Update them when the findings materially improve the article. Create a new article only when the subject [merits one](../docs/history.md#choosing-a-subject). Preserve unrelated prose.
 
@@ -76,7 +75,7 @@ Follow leads within the assignment while they strengthen the evidence, add meani
 ## 4. Weigh the evidence
 
 - For each source, establish who created it, how they knew, when, which edition or translation you read, what it adds and where its limits lie. Check the place, time, denomination and legal status it describes. Publication and event dates may differ.
-- Dossiers, the novel, reconstructions, family trees, source-file commentary, snippets and catalog entries can suggest leads. Cite the underlying evidence. Describe an index as an index and check the register when possible. Count a translation, reprint or retelling as the same witness for the material it repeats.
+- Dossiers, reconstructions, family trees, source-file commentary, snippets and catalog entries can suggest leads. Cite the underlying evidence. Describe an index as an index and check the register when possible. Count a translation, reprint or retelling as the same witness for the material it repeats.
 - Check a law's edition, jurisdiction, effective dates and local enforcement. Preserve names, dates, calendars, amounts and measures as recorded. Label conversions, especially between Julian and Gregorian dates.
 - For disputes, set out each account, who is speaking, the time elapsed and any dependence between sources. Explain which reading the evidence favors, what remains unresolved and which record might decide it. Never blend incompatible accounts or invent a motive, route, quotation, citation or link.
 
@@ -165,13 +164,3 @@ Check the facts against the records, then do the [editorial review](../docs/hist
 Submit the verified, shareable changes together in one PR. Keep the research findings and source inventory in the dossier. Summarize discoveries, changed conclusions, unresolved issues and access needs in the review guide. For preservation alone, submit just the source changes and rank the sources added or updated in the review guide with their contributions, limits and any blocked or rejected leads. Include the image review table when applicable.
 
 Everything pushed or posted is public, including earlier commits. Keep sensitive information and restricted material out of the entire history. Dossiers under `research/` are outside the website.
-
-## 8. Chapter work
-
-For an outline, prose or an editorial review, follow the [novel guide](../docs/novel.md). A chapter research assignment alone ends with the research. If the user also requests [historical corrections](../docs/novel.md#correct-a-historical-error), distinguish a direct contradiction from a detail the sources leave open. Preserve the latter in the novel.
-
-When preparing chapter research, create or update the relevant **tracked subject dossier** using the same procedure. Preserve verified historical context, including details such as distances, prices, weather and procedures. Distinguish regional conditions from documented family experiences. Skim published chapters only for narrative context.
-
-Keep scene choices, plot ideas and other writing notes in the private, ignored `research/chapterNN-<topic>-research-dossier.md`. Open such a file only if the user names it, asks for that chapter's preparation or invokes a skill pointing to it. This grants the corresponding exception under the [root rules](../AGENTS.md#git-ignored-files-dont-read-them). Treat any historical claims there as leads. Verify them independently before recording findings in a tracked dossier. Never cite, quote or mention private notes in public work.
-
-For private chapter notes, follow the root rules on the original checkout and keeping ignored files. Confirm new names with `git check-ignore`. Add a dated section to existing notes and mark superseded conclusions where they appear. This append-only convention applies just to private chapter notes.

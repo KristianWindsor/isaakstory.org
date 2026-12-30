@@ -1,6 +1,5 @@
 ---
 tree: c319
-novel: give-us-this-day; a-wolf-in-the-hollow
 aliases: August Isaack
 facts:
   Spouse: "[Christine Ziegler](/family-tree/#person/c319s)"

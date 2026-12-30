@@ -210,8 +210,8 @@ $broken = [
 foreach ($broken as $name => $text) {
     article($name, $text);
     $slug = basename($name, '.md');
-    foreach (["/history/$name", "/history/$slug", "/history/$slug/", "/novel/../history/$name", "/./history/$name",
-        "/history/%2e/$name", "//history/$name", "//.//history/$name", "//..//history/$name", "http://localhost//history/$name", "//x//history/$name", "/HISTORY/$name", "/%68istory/$name", "/novel/..%2fhistory/$name"] as $path) {
+    foreach (["/history/$name", "/history/$slug", "/history/$slug/", "/eureka/../history/$name", "/./history/$name",
+        "/history/%2e/$name", "//history/$name", "//.//history/$name", "//..//history/$name", "http://localhost//history/$name", "//x//history/$name", "/HISTORY/$name", "/%68istory/$name", "/eureka/..%2fhistory/$name"] as $path) {
         [$status, , $body] = get($path);
         check(($status === 404 || $body === $home) && !str_contains($body, 'SECRET'), "$path returned $status or leaked $name");
     }
@@ -241,7 +241,7 @@ $formats = [
     "$picture)\n\n*The _Ems_ at sea. Museum.*\n\nOpen." => ['Open.', '<figcaption><em>The <em>Ems</em> at sea. Museum.</em></figcaption>'],
     "$picture)\n*At sea.* [Museum](https://example.com)\n\nOpen." => ['Open.', 'Museum</a></figcaption>'],
     "$picture \"At sea. Museum.\")\n\n*Mosel* sailed." => ['Mosel sailed.', '<figcaption>At sea. Museum.</figcaption>', '<p><em>Mosel</em> sailed.</p>'],
-    "> A motto.\n\nOpen.\r\n\r\n- [A map](/eureka/archive/1893-sheet-1.jpg)\n- [The novel](/novel)\n- `[^x]`" => ['Open.', '<li><code>[^x]</code></li>'],
+    "> A motto.\n\nOpen.\r\n\r\n- [A map](/eureka/archive/1893-sheet-1.jpg)\n- [The tree](/family-tree/)\n- `[^x]`" => ['Open.', '<li><code>[^x]</code></li>'],
 ];
 foreach ($formats as $text => $expected) {
     article('example.md', "---\naliases: [Dee, \"Didi\"]\nfacts:\n  1893: Built\n---\n# Example\n\n$text");
@@ -289,22 +289,17 @@ foreach (['town', '1699/kulm', '2001/kulm'] as $entry) {
     check(str_contains(problems(), "Unknown borders place: $entry"), "Accepted invalid map location $entry");
 }
 
-// An article can cover individual buildings, a city on the map and chapters of the novel.
+// An article can cover individual buildings and a city on the map.
 // The town link uses the building's name at the time, even if the article has a different title.
-[$one, $two, $three] = array_map(fn($file) => basename($file, '.md'), glob('website/novel/chapter[0-9][0-9]-*.md'));
-[$first, $second] = preg_replace('/^chapter\d+-/', '', [$one, $two]);
-article('example.md', "---\neureka: 1898/market-229; 1893/market-229\nborders: 1873/warsaw\nnovel: $second; $first\n---\n# Example\n\nOpen.\n");
+article('example.md', "---\neureka: 1898/market-229; 1893/market-229\nborders: 1873/warsaw\n---\n# Example\n\nOpen.\n");
 check(json_decode(page('/history/index.json'), true)['example'] === ['title' => 'Example', 'summary' => 'Open.', 'kind' => 'place',
     'eureka' => ['1898/market-229', '1893/market-229'], 'borders' => 'warsaw'], 'Wrong preview of buildings and a city');
-contains('/history/example', 'href="/eureka/#1898/market-229">Bank of Eureka in 3D, 1898</a>', 'href="/borders/#1873/warsaw">Warsaw on the map of Europe, 1873</a>',
-    "In the novel</h2><p><a href=\"/novel/$one\">", "</a> · <a href=\"/novel/$two\">");
-contains("/novel/$two", 'The history behind this chapter</h2>', '<p><a href="/history/example">Example</a></p>');
-check(!str_contains(page("/novel/$three"), 'The history behind'), 'A chapter without articles has an empty list of them');
-check(problems() === '', 'Buildings, cities and chapters should work: ' . problems());
+contains('/history/example', 'href="/eureka/#1898/market-229">Bank of Eureka in 3D, 1898</a>', 'href="/borders/#1873/warsaw">Warsaw on the map of Europe, 1873</a>');
+check(problems() === '', 'Buildings and cities should work: ' . problems());
 article('example.md', "---\neureka: 1898/market-117\n---\n# Example\n\nOpen.\n");
 contains('/history/example', 'href="/eureka/#1898/market-117">Example in 3D, 1898</a>');
-article('example.md', "---\neureka: store; 1898/nowhere; market-229\nborders: nowhere\nnovel: $first; $two\n---\n# Example\n\nOpen.\n");
-foreach (['store already belongs', 'eureka place: 1898/nowhere', 'eureka place: market-229', 'borders place: nowhere', "no chapter named $two"] as $problem) {
+article('example.md', "---\neureka: store; 1898/nowhere; market-229\nborders: nowhere\n---\n# Example\n\nOpen.\n");
+foreach (['store already belongs', 'eureka place: 1898/nowhere', 'eureka place: market-229', 'borders place: nowhere'] as $problem) {
     check(str_contains(problems(), $problem), "scripts/check-articles.php should report: $problem");
 }
 // A city can be younger than the year in which the map opens

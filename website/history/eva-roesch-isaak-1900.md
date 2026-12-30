@@ -2,7 +2,6 @@
 tree: c210r
 aliases: Eva Rösch; Mrs. Albert Isaak; Mrs. A. F. Isaak
 dates: 1900–1978
-novel: the-childrens-hour; tante-frieda; apparel-art; south
 facts:
   Born: July 10, 1900 · Edmunds County, South Dakota
   Died: March 9, 1978 · Santa Barbara, California

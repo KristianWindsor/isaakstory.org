@@ -1,7 +1,6 @@
 ---
 tree: henryhetzler
 aliases: Rev. Hetzler
-novel: the-quiet-son
 facts:
   Spouses: "[Mary Brünger](mary-bruenger-hetzler-1840.md) and Maria (born 1850)"
   Children: 7

@@ -1,7 +1,6 @@
 ---
 kind: person
 aliases: Henry Reinhardt; Rev. H. Reinhardt
-novel: the-golden-wedding
 facts:
   Spouse: Rosa Diehl
   Occupation: Lutheran pastor

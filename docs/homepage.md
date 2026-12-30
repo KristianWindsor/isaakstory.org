@@ -6,7 +6,7 @@ Each entry has a picture, a link and a sentence or two. The link’s clickable a
 
 ## Add an entry
 
-Every page at the top level of the site needs one, except the novel.
+Every page at the top level of the site needs one.
 
 1. Copy a `<section class="entry">` in index.php and put it beside related pages. Write its link, text and alt text.
 2. Add its picture to `website/home/` and to the table below.
@@ -23,4 +23,3 @@ Pictures are 960 × 720 WebP files under 100 KB. Five are screenshots, so take t
 | `family-tree.webp` | [The family tree](http://localhost:8000/family-tree/) in a 600 × 450 window, without its header and footer |
 | `encyclopedia.webp` | A catalog card designed for the homepage using the [family portrait](../website/img/photos/1890-gottlieb-louise-isaak-family.jpg) and details from the [Gottlieb Isaak article](../website/history/gottlieb-isaak-1834.md) |
 | `borders.webp` | [The map in 1815](http://localhost:8000/borders/#1815/kulm) in a 600 × 640 window, without the buttons on the map |
-| `novel.webp` | Pabianice Castle from chapter three, `website/img/photos/1814-pabianice-castle.jpg` |

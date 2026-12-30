@@ -6,19 +6,15 @@ The guiding rule in this repo is **never lose the user's data**, and that includ
 
 ## Project
 
-IsaakStory.org researches the German Lutheran Isaak family’s migration from Prussia through Poland and Bessarabia to the Dakotas, focusing on the lineage from Karl Isaak (born 1796) to Allegra McBirney (born 1927). The historical research is the main project. The novel draws on it.
+IsaakStory.org researches the German Lutheran Isaak family’s migration from Prussia through Poland and Bessarabia to the Dakotas, focusing on the lineage from Karl Isaak (born 1796) to Allegra McBirney (born 1927). The historical research is the main project.
 
 - **Before research work**, including source preparation, read [the evidence rules](research/AGENTS.md) and [the procedure](research/PROCEDURE.md) in full. Open them separately to avoid truncated output.
-- **Research assignments** create or extend a tracked working dossier in `research/dossiers/`, even for a single question or a chapter. Start with related dossiers, verify findings against the sources and leave enough detail to resume. Preserve selected sources separately in `research/sources/`. The website doesn't publish dossiers, but everything pushed to GitHub is public.
-- For [novel work](docs/novel.md), use `outline-chapter` to plan and `write-chapter` to draft, revise, review or finalize a chapter. Use the [revision guide](docs/revising-chapters.md) when planning or editing scenes. Chapter research follows the research procedure above.
-- The novel is historical fiction. Leave the prose alone during research unless the user asks for corrections. For [historical corrections](docs/novel.md#correct-a-historical-error), change only what direct evidence contradicts. Preserve plausible inventions and the author's wording.
-- “Write this new chapter” means [write the whole chapter and open a PR](docs/novel.md#write-a-new-chapter). Make the editorial choices and proceed without waiting for approval unless the user asks for it. For insertion, replacement, renaming or renumbering alone, go straight to [Finalize a chapter](docs/novel.md#finalize-a-chapter).
-- `website/novel/chapterNN-slug.md` holds the novel's chapters. `website/index.php` lists every `chapter*.md` there, even ignored files when serving locally. Published chapters appear at `/novel/<slug>` using the filename without `.md`. If the words after a chapter's number change, [redirect the old ones](docs/addresses.md).
+- **Research assignments** create or extend a tracked working dossier in `research/dossiers/`, even for a single question. Start with related dossiers, verify findings against the sources and leave enough detail to resume. Preserve selected sources separately in `research/sources/`. The website doesn't publish dossiers, but everything pushed to GitHub is public.
 - **Across the encyclopedia, tree, maps and tours**, state a conclusion plainly when a reliable record or several clues clearly favor it, even if another explanation remains possible. No single document has to spell it out. Qualify only the unresolved detail. For example, name a family's house even if its move-in date is unknown. Keep the reasoning, remaining doubts and guesses in the dossier.
 - **Before writing or revising an encyclopedia article**, read [the article guide](docs/history.md). Choose a subject readers would look up in its own right. Tell what happened in the text and cite the original sources in the notes, with our copies second. Merging `website/history/<slug>.md` publishes it, so add only finished, reviewed articles.
-- Drafts and outlines sit beside the chapters under git-ignored names, like `chapter10-outline-v2.md` or `chapter10-the-contract--v2--notes.md`. Don't add a trailing `_` to new files' names.
-- Keep each shared `SKILL.md` identical in `.claude/skills/` (Claude Code) and `.agents/skills/` (Codex). Both sets point to the same [research](research/PROCEDURE.md), [novel](docs/novel.md) and [tour](docs/eureka.md#change-the-tour) instructions.
-- **A new page** isn’t finished until visitors can find it. In the same PR, link it from the homepage and make sure it’s in `/sitemap.xml`, following [Add a page](docs/addresses.md#add-a-page). If the assignment says to leave the homepage alone, tell the user in your final reply that nothing links to the page yet. Chapters and articles are listed on their own index pages instead.
+- Don't add a trailing `_` to new files' names, because Git ignores them.
+- Keep each shared `SKILL.md` identical in `.claude/skills/` (Claude Code) and `.agents/skills/` (Codex). Both sets point to the same [research](research/PROCEDURE.md) and [tour](docs/eureka.md#change-the-tour) instructions.
+- **A new page** isn’t finished until visitors can find it. In the same PR, link it from the homepage and make sure it’s in `/sitemap.xml`, following [Add a page](docs/addresses.md#add-a-page). If the assignment says to leave the homepage alone, tell the user in your final reply that nothing links to the page yet. Articles are listed on their own index page instead.
 - To run the site locally: `php -S localhost:8000 -t website website/index.php`.
 - To check it: `scripts/check.sh`. Every pull request runs the same command as `PR check`.
 
@@ -26,7 +22,7 @@ IsaakStory.org researches the German Lutheran Isaak family’s migration from Pr
 
 Ordinary questions, brainstorming, planning and review requests are read-only by default. Keep investigations and source searches in chat unless the user explicitly asks to run a research session or save the findings. Honor requests for a chat-only answer.
 
-An explicit assignment (to implement something, write a new chapter, conduct research or preserve a source) follows the steps below. It also authorizes you to commit, push its task branch, and open and update its pull request, so don't ask about each step. Narrower instructions such as "local only" or "no push" win.
+An explicit assignment (to implement something, conduct research or preserve a source) follows the steps below. It also authorizes you to commit, push its task branch, and open and update its pull request, so don't ask about each step. Narrower instructions such as "local only" or "no push" win.
 
 **One task, one pull request.** When the user asks for feedback or improvements on a task that already has an open PR, iterate on that PR, however big the change is and whichever session opened it. Never open a second PR for the same task. Open a new one only for an independent assignment, or for a follow-up after the user has merged the old PR.
 

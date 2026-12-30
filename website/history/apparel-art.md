@@ -1,6 +1,5 @@
 ---
 kind: business
-novel: apparel-art
 facts:
   Location: 217 Main Street, Cedar Falls, Iowa
   Proprietors: "[Albert Isaak](albert-isaak-1887.md) and [Eva Roesch Isaak](eva-roesch-isaak-1900.md)"

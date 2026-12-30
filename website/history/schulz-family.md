@@ -1,7 +1,6 @@
 ---
 kind: topic
 aliases: Schultz family; Schulz and Winter
-novel: johann-goes-ahead; those-who-remain; across-europe; the-crossing; the-road-to-johann
 facts:
   Village: "[Kulm, Bessarabia](kulm-bessarabia.md), house 31[^house]"
   Parents: "[Johann Schulz](/family-tree/#person/johannschulz) and [Christina Winter](/family-tree/#person/christinawinter)"

@@ -2,7 +2,6 @@
 kind: topic
 aliases: Biography of Gottlieb Isaak
 dates: 1914
-novel: it-has-been-decided; what-we-owe; the-road-to-johann; wide-open-spaces; in-this-place-we-do-not-want-to-die; the-hardware-store; the-golden-wedding; the-beloved-journeys
 facts:
   Written: March 17, 1914 · Eureka, South Dakota
   Language: German

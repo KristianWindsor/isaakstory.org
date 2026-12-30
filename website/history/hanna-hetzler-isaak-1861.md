@@ -1,7 +1,6 @@
 ---
 tree: c207r
 aliases: Mrs. David Isaak; Hannah Isaak
-novel: the-quiet-son; in-this-place-we-do-not-want-to-die; the-hardware-store; the-golden-wedding; the-beloved-journeys; the-corporal; the-childrens-hour
 facts:
   Parents: "[Henry Hetzler](henry-hetzler-1836.md) and [Mary Brünger](mary-bruenger-hetzler-1840.md)"
   Spouse: "[David Isaak](david-isaak-1860.md)"

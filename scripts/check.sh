@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Checks PHP syntax, navigation, every chapter, and every redirect.
+# Checks PHP syntax, navigation, every page and every redirect.
 # Every pull request runs this too.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -24,17 +24,6 @@ done
 
 [[ $(curl -fsS "$url/style.css") == "$(cat website/style.css)" ]] || fail "/style.css isn't served"
 
-render() {
-    php -r 'require "website/lib/Parsedown.php"; $text = stream_get_contents(STDIN);
-        echo mb_check_encoding($text, "UTF-8") ? (new Parsedown)->text($text) : "";'
-}
-
-# The pages below are compared with Parsedown's own output, so check that first
-# against HTML written by hand
-markdown=$'# One\n\n---\n\n*Two* **three** [four](/4)\\!\n\n![Five](/5.jpg)'
-html=$'<h1>One</h1>\n<hr />\n<p><em>Two</em> <strong>three</strong> <a href="/4">four</a>!</p>\n<p><img src="/5.jpg" alt="Five" /></p>'
-[[ $(render <<<"$markdown") == "$html" ]] || fail "Parsedown doesn't render basic Markdown correctly"
-
 check_redirect() {
     local old=$1 new=$2 got
     got=$(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' "$url/$old")
@@ -42,15 +31,12 @@ check_redirect() {
 }
 
 home=$(curl -fsS "$url/") || fail "the home page isn't served"
-novel=$(curl -fsS "$url/novel/") || fail "the novel index isn't served"
-[[ $home != *'href="/novel'* && $home != *'href="/chapter'* ]] || fail "the home page links to the novel"
-[[ $novel == *'href="/"'* ]] || fail "the novel index doesn't link home"
-[[ $home == *'href="/home/home.css?v='* && $novel != *'/home/'* ]] || fail "only the home page should load home.css"
+retired=$(curl -sS -w '%{http_code}' "$url/novel/")
+[[ $retired == *'href="/"'*410 ]] || fail "the retired novel doesn't return 410 with a link home"
+[[ $home == *'href="/home/home.css?v='* && $retired != *'/home/'* ]] || fail "only the home page should load home.css"
 for path in $(grep -oE '/home/[a-z.-]+' <<<"$home"); do
     curl -fsS "$url$path" | cmp -s - "website$path" || fail "incorrect response for $path"
 done
-
-check_redirect novel novel/
 
 # How files reach a browser, and what each interactive page and the homepage list in advance
 php scripts/check-loading.php "$url"
@@ -155,38 +141,6 @@ php scripts/check-articles.php
 php scripts/check-history.php
 for file in website/history/{history.css,search.js,links.js,links.css}; do
     curl -fsS "$url/${file#website/}" | cmp -s - "$file" || fail "incorrect response for $file"
-done
-
-# Each page must hold exactly its file's text, as HTML. The class that marks
-# the drop cap is left out, and so is what lib/assets.php and index.php add to a picture.
-check_page() {
-    local file=$1 path=$2 html
-    html=$(render <"$file")
-    page=$(curl -fsS "$url$path" | sed -E 's/<p class="drop-cap">/<p>/
-        s~<a href="(/img/[^"]+)"><img ([^>]*)src="/img/screen/[^"]+"([^>]*)></a>~<img \2src="\1"\3>~
-        s~<img width="[0-9]+" height="[0-9]+" (loading="lazy" )?src=~<img src=~') || fail "$path isn't served"
-    [[ -n $html && $page == *"<div id=\"content\">$html</div>"* ]] || fail "$path doesn't show $file as HTML"
-    [[ $page == *'href="/"'* ]] || fail "$path doesn't link home"
-}
-
-# Check the index and both directions of chapter navigation in chapter order.
-previous=''
-for file in $(git ls-files 'website/novel/chapter*.md' | sort -V); do
-    name=$(basename "$file" .md)
-    path=/novel/$name
-    check_redirect "$name" "novel/$name"
-    check_redirect "story/$name.md" "novel/$name.md"
-    curl -fsS "$url$path.md" | cmp -s - "$file" || fail "$path.md doesn't serve the original Markdown"
-    check_page "$file" "$path"
-    [[ $novel == *"href=\"$path\""* ]] || fail "the novel index doesn't link to $path"
-    [[ $page == *'href="/novel/"'* ]] || fail "$path doesn't link to the novel index"
-    if [[ -n $previous ]]; then
-        [[ $novel == *"href=\"$previous\""*"href=\"$path\""* ]] || fail "$previous should precede $path"
-        [[ $previous_page == *"href=\"$path\""* ]] || fail "$previous doesn't link forward to $path"
-        [[ $page == *"href=\"$previous\""* ]] || fail "$path doesn't link back to $previous"
-    fi
-    previous=$path
-    previous_page=$page
 done
 
 # Every address the site has had, the sitemap, canonical links and unknown addresses

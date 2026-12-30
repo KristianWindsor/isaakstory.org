@@ -2,7 +2,6 @@
 kind: event
 dates: 1815
 aliases: Hunger revolt in Tarutino
-novel: kolonne
 facts:
   Place: Elisabeth, later Tarutino, Bessarabia
   Civil governor: Ivan Harting

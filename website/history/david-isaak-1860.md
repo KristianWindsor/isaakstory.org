@@ -2,7 +2,6 @@
 tree: c207
 moved: the-store > storekeeper
 eureka: david
-novel: it-has-been-decided; what-we-owe; across-europe; the-crossing; the-road-to-johann; wide-open-spaces; the-quiet-son; in-this-place-we-do-not-want-to-die; the-hardware-store; the-golden-wedding; the-beloved-journeys; the-corporal
 facts:
   Spouse: "[Hanna Hetzler](hanna-hetzler-isaak-1861.md)"
   Children: 5
