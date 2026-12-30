@@ -331,23 +331,40 @@ if ($contentFile !== null) {
             </div>
         </section>
     </main>
-    <template id="ahead">
-        <?= fetchAhead('eureka') ?>
+    <script type="module">
+        // Once this page has loaded, fetch in the background what the pages it leads to start with, in the order they are
+        // listed here. If the mouse comes near a link first, its page goes first. See docs/loading.md.
+        const { saveData, effectiveType = '4g', type } = navigator.connection ?? {};
+        const links = [...document.querySelectorAll('.entry a')], fetched = new Map();
+        const get = address => fetch(address, { priority: 'low' });
 
-<?php foreach (['-small' => '(max-width: 800px), (pointer: coarse)', '' => '(min-width: 801px) and (pointer: fine)'] as $size => $screen): ?>
-<?php foreach (['walls', 'ground'] as $texture): ?>
-        <link rel="prefetch" href="/eureka/textures/<?= $texture . $size ?>.webp" as="image" media="<?= $screen ?>">
-        <link rel="prefetch" href="/eureka/textures/<?= $texture . $size ?>-height.webp" as="image" media="<?= $screen ?>">
-<?php endforeach; ?>
-<?php endforeach; ?>
-    </template>
-    <script>
-        // Once this page has loaded, fetch the 3D town's files in the background, unless data is slow or being saved
-        addEventListener('load', () => {
-            const { saveData, effectiveType = '4g' } = navigator.connection ?? {};
-            if (saveData || effectiveType !== '4g') return;
-            for (const link of document.getElementById('ahead').content.querySelectorAll('link')) {
-                if (matchMedia(link.media).matches) document.head.append(link); // prefetching itself ignores media
+        /** The styles, scripts, data and pictures that a page's own HTML lists for a screen like this one. */
+        async function contents(address) {
+            const page = new DOMParser().parseFromString(await (await get(address)).text(), 'text/html');
+            const parts = [page, ...Array.from(page.querySelectorAll('template'), later => later.content)];
+            const files = parts.flatMap(part => [...part.querySelectorAll('link[rel=stylesheet], link[rel$=preload], link[rel=prefetch], script[src]')]);
+            const fitting = files.filter(({ media }) => !media || matchMedia(media).matches);
+            return [...new Set(fitting.map(file => new URL(file.getAttribute('href') ?? file.getAttribute('src'), address).href))];
+        }
+
+        /** Only a few files at a time, so that the pictures on this page can overtake them. */
+        async function fetchPage(address) {
+            const files = await contents(address);
+            await Promise.all(Array.from({ length: 6 }, async () => {
+                while (files.length) await (await get(files.shift())).arrayBuffer();
+            }));
+        }
+        const ahead = ({ href }) => fetched.get(href) ?? fetched.set(href, fetchPage(href).catch(() => {})).get(href);
+
+        // Not on a slow connection, or for a visitor who saves data, if the browser tells
+        if (!saveData && effectiveType === '4g') addEventListener('load', async () => {
+            // Only the first page on mobile data. A phone that doesn't tell might be on it.
+            if (type === 'cellular' || type !== 'wifi' && matchMedia('(pointer: coarse)').matches) return ahead(links[0]);
+            for (const link of links) for (const sign of ['mouseenter', 'focus']) link.addEventListener(sign, () => ahead(link), { once: true });
+            for (const link of links) {
+                const start = performance.now();
+                await ahead(link);
+                if (performance.now() - start > 10000) break; // It's a slow connection after all.
             }
         });
     </script>

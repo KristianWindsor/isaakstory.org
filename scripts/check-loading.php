@@ -72,21 +72,33 @@ foreach (glob('website/*/index.html') as $file) {
         check(isset($imports[$path]) || $path === '/globe/js/water-worker.js', "the import map of $page lacks $path");
     }
 
-    preg_match_all('~<link rel="preload"[^>]* href="([^"]+)"|<link rel="preload" href="([^"]+)"~', $html, $data, PREG_SET_ORDER);
-    foreach ($data as $match) {
-        $path = preg_replace('~^\./~', $page, $match[1] ?: $match[2]);
-        check(get($path)[0] === 200, "$page preloads $path, which isn't there");
+    // The data and pictures that the page lists, for itself and for the homepage to fetch ahead
+    preg_match_all('~<link rel="(preload|prefetch)"[^>]* href="([^"]+)"~', $html, $files, PREG_SET_ORDER);
+    foreach ($files as [, , $address]) {
+        checkMarked($address);
+        check(($imports[strtok($address, '?')] ?? '') === $address, "the import map of $page lacks $address");
     }
-    echo "$page starts with ", count($preloads[1]), ' scripts and ', count($data), " other files\n";
+    $later = strstr(strstr($html, '<template>') ?: '', '</template>', true);
+    check(substr_count($later, 'rel="prefetch"') === substr_count($html, 'rel="prefetch"'), "$page has a prefetch link outside its template");
+
+    // Its scripts have to look up the marked address of whatever is in the same folders, or a browser downloads it twice
+    $folders = array_map(fn($file) => dirname($file[2]) . '/', $files);
+    foreach ($scripts as $script) {
+        $code = file_get_contents($script);
+        preg_match_all('~(?:\bfetch\(|\.load\(|\.src ?= ?)(?:new URL\()?(?:\w+ \? )?[\'"`](?:\.\.?/)*([^\'"`]*/)~', $code, $plain);
+        foreach ($plain[1] as $folder) {
+            check(!in_array($folder[0] === '/' ? $folder : $page . $folder, $folders, true), "$script fetches something from $folder without import.meta.resolve");
+        }
+        check(!preg_match('~\bfetch\(\w+\)~', $code) || str_contains($code, 'import.meta.resolve('), "$script fetches something without import.meta.resolve");
+    }
+    $kinds = array_count_values(array_column($files, 1));
+    echo "$page starts with ", count($preloads[1]), ' scripts and ', $kinds['preload'] ?? 0, ' other files, and lists ', $kinds['prefetch'] ?? 0, " for later\n";
 }
 
-// What the homepage fetches in advance has to be what the 3D town asks for
+// The homepage fetches ahead whatever the pages behind its entries list
 [, , $home] = get('/');
-preg_match_all('~<link rel="prefetch" href="([^"]+)"~', $home, $ahead);
-[, , $town] = get('/eureka/');
-preg_match_all('~<link rel="(?:modulepreload|preload)" href="([^"]+)"~', $town, $needed);
-check($needed[1] && !array_diff($needed[1], $ahead[1]), "the homepage doesn't fetch everything that /eureka/ starts with");
-foreach ($ahead[1] as $address) {
-    check(get($address)[0] === 200, "the homepage fetches $address, which isn't there");
+preg_match_all('~<h2><a href="(/[^"]+)">~', $home, $entries);
+check(count($entries[1]) === substr_count($home, 'class="entry"'), "an entry of the homepage has no link to fetch ahead");
+foreach ($entries[1] as $page) {
+    check(get($page)[0] === 200, "the homepage leads to $page, which isn't there");
 }
-echo 'The homepage fetches ', count($ahead[1]), " files ahead for /eureka/\n";

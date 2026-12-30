@@ -10,7 +10,7 @@ const el = (tag, props = {}, ...children) => {
     return node;
 };
 const load = async path => {
-    const response = await fetch(path);
+    const response = await fetch(import.meta.resolve(path));
     if (!response.ok) throw new Error(`${path}: ${response.status}`);
     return response.json();
 };

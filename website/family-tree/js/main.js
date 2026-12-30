@@ -489,7 +489,7 @@ function start(data) {
 }
 
 try {
-    const response = await fetch('./data/family.json');
+    const response = await fetch(import.meta.resolve('../data/family.json'));
     if (!response.ok) throw new Error('Chart unavailable');
     start(await response.json());
     $('status').hidden = true;
