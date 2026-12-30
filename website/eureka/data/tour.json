@@ -4,6 +4,7 @@
   "crossings": [
     { "between": ["wheat", "rail"], "bearing": 312, "pitch": -12, "midpoint": [890, 600] },
     { "between": ["zion-east", "zion"], "bearing": 201, "pitch": 11, "midpoint": [-647, -6] },
+    { "between": ["congregational", "lake"], "bearing": 45, "pitch": -7 },
     { "between": ["catholic", "college"], "bearing": 26, "pitch": -14 },
     { "between": ["college", "german-bank"], "bearing": 10, "pitch": -14 }
   ],
@@ -152,15 +153,27 @@
       "found": "You can just make out the bell through the arch.",
       "ring": [0.57, 0.36, 0.145, 0.11],
       "loupe": [0.06, 0.03, 0.31],
-      "next": "Go to Second and Pfeffer",
+      "next": "Go out to the lake",
       "sources": ["jubilee-book", "map-1921"]
+    },
+    {
+      "id": "lake",
+      "title": "Eureka across the lake",
+      "year": 1921,
+      "photo": "lake",
+      "text": "Beyond the church lies [an artificial lake](/history/eureka-south-dakota#the-lake), where people went boating and fishing. From the far bank we can see much of the west side of town. The big roof on the right is the brick school, finished in 1909. The steeple to the left of it is Zion’s.",
+      "try": "Something tall used to stand just left of that steeple. Do you remember it?",
+      "found": "The water tower. The wooden tank burned down in January 1914, so this picture was taken after that.",
+      "ring": [0.55, 0.02, 0.072, 0.38],
+      "next": "Go to Second and Pfeffer",
+      "sources": ["jubilee-book", "map-1921", "photo-notes"]
     },
     {
       "id": "baptist",
       "title": "The Baptist church",
       "year": 1921,
       "photo": "baptist",
-      "text": "Two blocks east and one north, we’re at Second and Pfeffer. The Baptist church is just down Second from the Isaak store. The little peak over the church door has a much taller neighbor.",
+      "text": "We’re back in town, at Second and Pfeffer. The Baptist church is just down Second from the Isaak store. The little peak over the church door has a much taller neighbor.",
       "try": "Can you find the neighbor’s roof?",
       "found": "That gable at the upper left belongs to Henry Straub’s old furniture shop. We’ll see the front of it on our way back.",
       "ring": [0.012, 0.006, 0.21, 0.18],

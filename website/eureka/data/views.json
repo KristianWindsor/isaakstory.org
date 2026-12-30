@@ -110,6 +110,15 @@
       "position": [911.6, 19.2, 6.13], "bearing": 43.64, "pitch": 10.98, "roll": 0.3, "fov": 25.16, "center": 0.5, "shift": 0.5
     },
     {
+      "id": "lake", "place": "school", "building": "pfeffer-403-b", "years": [1921],
+      "title": "Eureka across the lake", "date": "Between 1914 and 1922",
+      "match": "Camera matched to the map",
+      "src": "/eureka/archive/p245-eureka-lake.jpg", "size": [881, 241], "credit": "Eureka 1887–1937 · p. 245", "source": "jubilee-book",
+      "alt": "Houses, trees and a church steeple along a low shore, reflected in still water.",
+      "text": "Match the school’s big roof and cupola, the steeple of Zion Lutheran to its left and the top of a grain elevator farther left. Many of the houses are on the 1921 map too. The town had far more trees than the model shows, and the white hut by the water stood beyond the edge of the map. The wooden water tower burned down in January 1914 and is missing here. So is the high school of 1922.",
+      "position": [-3104, 701, 5.8], "bearing": 71.57, "pitch": -0.02, "roll": 1.06, "fov": 5.96, "center": 0.5, "shift": 0.5
+    },
+    {
       "id": "congregational", "building": "harrison-108", "years": [1921],
       "title": "The Congregational church", "date": "Undated photograph", "match": "Camera matched to the map",
       "src": "/eureka/archive/p203-congregational-church.jpg", "size": [614, 957], "credit": "Eureka 1887–1937 · p. 203", "source": "jubilee-book",

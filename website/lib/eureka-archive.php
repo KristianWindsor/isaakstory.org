@@ -16,7 +16,7 @@ function eurekaPlate(string $name): ?string {
     } elseif (in_array($name, ['p071-knickerbocker-hotel.jpg', 'p113-bank-of-eureka.jpg', 'p113-roller-mill.jpg',
         'p034-straub-store.jpg', 'p193-first-lutheran.jpg', 'p195-pioneer-zion.jpg',
         'p199-reformed-church.jpg', 'p204-catholic-church.jpg', 'p203-congregational-church.jpg',
-        'p200-baptist-church.jpg', 'p022-main-street-west.jpg'], true)) {
+        'p200-baptist-church.jpg', 'p022-main-street-west.jpg', 'p245-eureka-lake.jpg'], true)) {
         $dir .= 'eureka-1887-1937/';
     } else {
         return null;

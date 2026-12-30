@@ -1,7 +1,7 @@
 // The two successive schools at Third and Pfeffer, photographed on
 // pp. 182–183 of Eureka 1887–1937. Dimensions are in feet.
 import { Frame, bounds, rgb, LAYER as L, walls } from './kit.js';
-import { bell, chimney, cornice, door, gable, hip, post, sash } from './carpentry.js';
+import { bell, chimney, cornice, door, gable, hip, post, sash, spire } from './carpentry.js';
 
 const white = rgb(0xf5efe0), dark = rgb(0x534137);
 
@@ -52,16 +52,21 @@ export function brickSchool(t, b, rnd) {
   const front = list.find(w => w.n[0] > .5 && w.n[1] > .5 && w.len > 10);
   const north = list.find(w => w.n[1] < -.9 && w.p[1] === z0);
   const mainZ = list.find(w => w.n[0] > .9 && w.len > 30).p[1];
-  // One hipped roof, cut back to the tower instead of several overlapping
-  // hips on the narrow rectangles either side of the diagonal.
-  const roof = [[x0 - 1.7, mainZ - 1.7], [x1 + 1.7, mainZ - 1.7], [x1 + 1.7, front.p[1] + 1],
-    [front.q[0] + 1, z1 + 1.7], [x0 - 1.7, z1 + 1.7]];
-  const peak = [(x0 + x1) / 2, top + 15, (z1 + mainZ) / 2];
-  for (const w of walls(roof)) {
-    const run = Math.hypot(peak[0] - w.p[0], peak[2] - w.p[1]);
-    m.face([w.at(0, top - .6), w.at(w.len, top - .6), peak], [[0, 0], [w.len, 0], [w.len / 2, run]], L.shingle, look.roofColor);
+  // One hipped roof, cut back just behind the bay over the entrance, rises to a
+  // railed deck. The cupola stands on it. Pages 183 and 245 show it from opposite
+  // sides, and their lines of sight cross within five feet of the middle of the roof.
+  const [ex, ez] = front.plan(front.len / 2, 1), [nx, nz] = front.n, east = x1 + 1.7, south = z1 + 1.7;
+  const roof = [[x0 - 1.7, mainZ - 1.7], [east, mainZ - 1.7], [east, ez - (east - ex) * nx / nz],
+    [ex - (south - ez) * nz / nx, south], [x0 - 1.7, south]];
+  const x = (x0 + x1) / 2, z = (z1 + mainZ) / 2, deck = y + 51;
+  const [nw, ne, se, sw] = [[-9, -9], [9, -9], [9, 9], [-9, 9]].map(([u, v]) => [x + u, deck, z + v]);
+  const slopes = [[nw, ne], [ne, se], [se], [se, sw], [sw, nw]];
+  walls(roof).forEach((w, i) => {
+    const across = c => (c[0] - w.q[0]) * w.r[0] + (c[2] - w.q[1]) * w.r[1];
+    const up = c => Math.hypot((c[0] - w.q[0]) * w.n[0] + (c[2] - w.q[1]) * w.n[1], deck - top);
+    m.face([w.at(0, top - .6), w.at(w.len, top - .6), ...slopes[i]], [[0, 0], [w.len, 0], ...slopes[i].map(c => [across(c), up(c)])], L.shingle, look.roofColor);
     w.block(m, 0, w.len, top - 1.1, top - .6, 1.85, L.paint, white, -1.85);
-  }
+  });
   hip(m, new Frame(), [north.p[0], z0, north.q[0], mainZ + 12], top, .54, look);
   for (const w of list) {
     if (w.len < 10) continue;
@@ -87,21 +92,32 @@ export function brickSchool(t, b, rnd) {
   front.block(m, c - 5.6, c + 5.6, y + 12.1, y + 14, .34, L.stone, look.trim);
   for (const s of [c - 1.73, c + 1.73]) sash(m, front, s, y + 15.5, 3.1, 7, { trim: white, bars: 1, glass: 'dark' });
 
-  // The survey's 70 feet includes the slender pole in this interpretation.
-  const [x, z] = front.plan(c, -7), f = new Frame(Math.atan2(front.r[1], front.r[0]), x, z);
-  const podium = [-7.5, -7.5, 7.5, 7.5], cap = [-4.2, -4.2, 4.2, 4.2];
-  const ledge = top + 6, stage = ledge + 3.8;
-  m.prism(f.rect(podium), top - 1.5, ledge, L.brick, look.wallColor);
-  for (const w of walls(f.rect(podium))) {
+  // The bay over the entrance reaches from one wall to the other, as on the plan.
+  const f = new Frame(Math.atan2(front.r[1], front.r[0]), ...front.plan(c));
+  const bay = [-13, -8, 12.4, 1.9], ledge = top + 6;
+  m.prism(f.rect(bay), top - 1.5, ledge, L.brick, look.wallColor, { bottom: true });
+  for (const w of walls(f.rect(bay))) {
     cornice(m, w, 0, w.len, ledge, 1.65, 1.1, look.trim, { brackets: 0 });
-    for (const s of [4, 7.5, 11]) sash(m, w, s, top + 1, 2.65, 2.9, { trim: white, glass: 'dark', bars: 1, plain: true });
+    if (w.n[0] * nx + w.n[1] * nz < .9) continue;
+    for (const s of [-3.5, 0, 3.5]) sash(m, w, 13 + s, top + 1, 2.65, 2.9, { trim: white, glass: 'dark', bars: 1, plain: true });
   }
-  hip(m, f, podium, ledge + .45, 1, look, { over: .5, deck: 4 });
-  for (const [u, v] of f.rect(cap)) post(m, u, v, stage, stage + 7, dark, .46, true);
-  m.prism(f.rect(cap), stage + 6.9, stage + 8, L.paint, dark, { bottom: true });
-  bell(m, x, z, stage + 1, 1.95, stage + 7);
-  const tip = hip(m, f, cap, stage + 8, 1.75, look, { over: .65 });
-  m.cylinder(x, z, tip - .6, lv.floor + 65.7, .2, .09, 8, L.paint, dark);
-  chimney(m, x0 + 18, mainZ + 18, top, top + 15.5, 3);
-  t.smoke.push({ x: x0 + 18, y: top + 16, z: mainZ + 18, size: 1.6, id: t.index });
+  hip(m, f, bay, ledge + .45, .5, look, { over: .5 });
+
+  // The survey's 70 feet fits the eaves of the cupola, below its flared roof.
+  const square = r => new Frame(0, x, z).rect([-r, -r, r, r]), eaves = y + 64;
+  m.prism(square(9), deck - .4, deck, L.paint, dark, { bottom: true });
+  for (const w of walls(square(8.8))) {
+    m.beam(w.at(0, deck + 2.8), w.at(w.len, deck + 2.8), .3, L.paint, look.trim);
+    for (let i = 0; i < 12; i++) post(m, ...w.plan(i * w.len / 12, 0), deck, deck + 2.8, look.trim, i % 4 ? .09 : .2, true);
+  }
+  m.prism(square(4.6), deck, eaves, L.paint, dark);
+  for (const w of walls(square(4.9))) {
+    for (let i = 0; i < 3; i++) post(m, ...w.plan(i * w.len / 3, 0), deck, eaves, i ? look.trim : dark, i ? .13 : .3, true);
+  }
+  m.prism(square(6.2), eaves - .3, eaves, L.paint, dark, { bottom: true });
+  spire(m, x, z, [[eaves, 6.2, 1], [eaves + 1.7, 4.5, 1], [eaves + 5, 3, 1], [eaves + 9, 1.3, 1], [eaves + 11, .1, 1]], { ...look, roof: L.shingle });
+  m.cylinder(x, z, eaves + 10.5, eaves + 26, .2, .09, 8, L.paint, dark);
+  // Both photographs show the chimney south of the cupola.
+  chimney(m, x + 3.5, z + 20.5, top, y + 47, 3);
+  t.smoke.push({ x: x + 3.5, y: y + 47.5, z: z + 20.5, size: 1.6, id: t.index });
 }
