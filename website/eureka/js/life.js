@@ -20,7 +20,7 @@ const DAYS = {
   1913: { grain: 5, hitched: 13, movers: ['auto', 'empty', 'buggy', 'auto', 'grain'], parked: ['auto', 'empty', 'buggy', 'auto', 'grain'], people: 64, cars: 8, smoke: 0.85, trees: 90 },
   1921: { grain: 0, hitched: 26, movers: ['auto', 'auto', 'auto', 'empty', 'auto', 'auto'], parked: ['auto', 'auto', 'auto', 'auto', 'empty'], people: 80, cars: 8, smoke: 0.14, trees: 230 },
 };
-const dummy = new THREE.Object3D(), M = new THREE.Matrix4(), Q = new THREE.Matrix4(), C = new THREE.Color();
+const dummy = new THREE.Object3D(), M = new THREE.Matrix4(), Q = new THREE.Matrix4(), C = new THREE.Color(), P = new THREE.Box3(), V = new THREE.Vector3();
 
 /** A line `d` feet to the east of a path that runs north or south. */
 function east(path, d) {
@@ -37,7 +37,7 @@ export class Life extends THREE.Group {
     this.rnd = seeded('life' + survey.year); this.placed = []; this.lists = new Map(); this.movers = []; this.state = stateTexture(0);
     this.signs = new Signs(512); this.material = new TownMaterial(skins, this.state, this.signs.texture, 'gait'); this.plain = new TownMaterial(skins, this.state, this.signs.texture);
     // Whoever poses for a photograph, and the shadows of all that move
-    this.acting = new TownMaterial(skins, this.state, this.signs.texture, 'players'); this.lively = []; this.casting = [];
+    this.acting = new TownMaterial(skins, this.state, this.signs.texture, 'players'); this.lively = []; this.casting = []; this.parties = [];
     this.players = new Players(this); this.bustle = new Bustle(this);
     this.darkGait = darkness('gait'); this.darkPlayers = darkness('players', this.acting.userData.uniforms);
     const scenes = town.scenes.filter(s => s.years.includes(survey.year)); reserve(this, scenes, photos);
@@ -48,7 +48,7 @@ export class Life extends THREE.Group {
     this.market(day); this.streets(day); this.railway(day); this.crowd(day); this.traffic(day);
     const extra = new Mesher(12000), cuts = new Cuts(extra); this.poles(extra, cuts, survey, town); this.trees(extra, cuts, town); if (extra.m) { const mesh = new THREE.Mesh(extra.geometry(), this.plain); mesh.castShadow = mesh.receiveShadow = true; this.add(mesh); cuts.on(mesh); }
     this.rooted = [...cuts.things, ...builtTown.things]; // poles, trees, fences and tanks, which people walk round
-    this.signs.texture.needsUpdate = true; for (const s of scenes) this.bustle.rounds(s, this.photographed.get(s.view)); this.bustle.stretches(); this.build(); stage(this, scenes, photos); this.fixtures.push(...builtTown.things, ...cuts.things); this.smoke = new Smoke(this.stacks(builtTown, day)); this.add(this.smoke);
+    this.signs.texture.needsUpdate = true; for (const s of scenes) this.bustle.rounds(s, this.photographed.get(s.view)); this.bustle.stretches(); this.build(); stage(this, scenes, photos); this.fixtures.push(...builtTown.things, ...cuts.things); this.smoke = new Smoke(this.stacks(builtTown, day)); this.add(this.smoke); this.muster();
   }
   h(x, z) { return this.terrain.height(x, z); }
   /** Is there room for something `long` by `wide` standing here, clear of buildings and of everything already placed? */
@@ -154,7 +154,7 @@ export class Life extends THREE.Group {
       mesh.castShadow = !moving && !roams;
       if (roams) this.casts(mesh, this.darkGait);
       mesh.receiveShadow = true;
-      mesh.frustumCulled = false;
+      this.parties.push(mesh);
       list.forEach((q, i) => {
         mesh.setColorAt(i, color(q.own, this.rnd.range(0.88, 1.12)));
         Object.assign(q, { name, mesh, index: i, person });
@@ -179,6 +179,19 @@ export class Life extends THREE.Group {
   }
   pose(x, z, dx, dz, long, lift = 0, scale = 1) { const a = this.h(x + (dx * long) / 3, z + (dz * long) / 3), b = this.h(x - (dx * long) / 3, z - (dz * long) / 3); dummy.position.set(x, this.h(x, z) + lift, z); dummy.rotation.set(0, Math.atan2(-dz, dx), long > 3 ? Math.atan2(a - b, (long * 2) / 3) : 0, 'YZX'); dummy.scale.setScalar(scale); dummy.updateMatrix(); return dummy.matrix; }
   where(q, s) { s = ((s % q.total) + q.total) % q.total; let i = 1; while (q.ds[i] < s) i++; const t = (s - q.ds[i - 1]) / (q.ds[i] - q.ds[i - 1] || 1), a = q.path[i - 1], b = q.path[i]; return [lerp(a[0], b[0], t), lerp(a[1], b[1], t)]; }
+  /** Let three.js leave out whoever is out of sight. They move about, so it has to be told where each mesh of them is by now. */
+  muster() {
+    for (const mesh of this.parties) {
+      const { players, reach, version } = mesh.userData;
+      if (players) { // the graphics card moves these, by where they are in the town
+        P.makeEmpty(); for (const p of players) P.expandByPoint(V.set(p.x, p.y, p.z));
+        P.getBoundingSphere(mesh.geometry.boundingSphere).radius += reach;
+      } else if (version !== mesh.instanceMatrix.version) {
+        mesh.userData.version = mesh.instanceMatrix.version;
+        mesh.computeBoundingSphere(); mesh.boundingSphere.radius += 3; // for swinging legs and heads
+      }
+    }
+  }
   /** This mesh throws a moving shadow. */
   casts(mesh, dark) { mesh.userData.dark = dark; this.casting.push(mesh); }
   /** `due` is the photograph that the camera is at or on its way to, if any, and the seconds it still needs. `ride` is where the visitor rides. */
@@ -215,6 +228,7 @@ export class Life extends THREE.Group {
     for (const p of this.people) p.visible = high < 1100;
     // Nobody outside can see into the store. Someone on a roof or stair leaves the view while a crash has carried off the building.
     for (const p of [...(this.staged?.children || []), ...(this.photographers?.children || [])]) p.visible = high < 1100 && !p.userData.view.inside && !this.site.displaced.has(p.userData.perch);
+    this.muster();
   }
   /** Can everybody be on their marks in so many seconds? If not, some have to start from nearer by, and the picture has to dissolve. */
   punctual(scene, seconds) { return this.bustle.punctual(scene, seconds) && this.players.punctual(scene, seconds); }

@@ -257,6 +257,7 @@ export class Ground extends THREE.Mesh {
     };
     mat.customProgramCacheKey = () => 'ground';
     super(geo, mat); this.receiveShadow = true; this.frustumCulled = false; this.u = u;
+    this.renderOrder = 1; // After the town, because it takes the most work. Where a building hides it, the graphics card can skip it.
   }
   /** Show one survey's streets and yards, or fade between two. */
   show(a, b = a, blend = 0) { const u = this.u; u.uMainA.value = a.main; u.uAuxA.value = a.aux; u.uMainB.value = b.main; u.uAuxB.value = b.aux; u.uBlend.value = blend; u.uZion.value = a.zion; u.uLakeFull.value = a.lake; u.uFar.value.set(...a.far.map(Number)); }
