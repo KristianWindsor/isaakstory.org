@@ -19,6 +19,8 @@ Isaak worked as a clerk in his father’s store. Gardner managed the local offic
 
 *The wireless room on the second floor of the store, about 1914. From left, school principal C. S. Suddarth, Henry Isaak, John Gardner and Edward Isaak. Eureka Pioneer Museum, no. 95.[^photo][^wik]*
 
+Edward’s brother [Albert](albert-isaak-1887.md) helped hoist a large light bulb up the station’s 110-foot aerial tower. People told the Isaaks they could see the light from Bowdle.[^clipping]
+
 ## Morse code at 9TZ
 
 In August 1916 Isaak and Gardner obtained a license for a one-kilowatt station with the call sign **9TZ**. On October 27 they took part in a national contest to measure the range of amateur transmitters. Each transmitting station sent the same message but repeated a letter in a word assigned to it alone. The deliberate mistake identified the sender. In Eureka, Isaak and Gardner picked up the signal from the University of Iowa in Iowa City.[^license][^contest]
@@ -51,6 +53,7 @@ In time Gardner left Eureka, Isaak moved to Chicago and Kraushaar took up practi
 
 [^town]: “The Eureka Radio Station—9PI,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 247. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#the-eureka-radio-station9pi)
 [^wik]: Reynold M. Wik, [“Radio in the 1920s,”](https://www.sdhspress.com/journal/south-dakota-history-11-2/radio-in-the-1920s-a-social-force-in-south-dakota/vol-11-no-2-radio-in-the-1920s.pdf#page=2) *South Dakota History* 11, no. 2 (1981), pp. 94–95, notes 4 and 6 and photograph caption quoting the *Northwest Blade*, February 8, 1917.
+[^clipping]: Albert F. Isaak, [“Albert Izaak Reminesces about early day Activities in the City of Eureka”](../../research/sources/dakota/newspapers/albert-isaak-eureka-reminiscences-1962.md#lutheran-college-started), newspaper clipping, p. 6, written about May 1962, “Lutheran College Started,” paragraph beginning “Another thing I think.”
 [^photo]: Eureka Pioneer Museum, [wireless room, no. 95](../../research/sources/dakota/img/eureka-views/p30-wireless-room.jpg) and [exhibit label](https://www.facebook.com/groups/1666202603460170/posts/26788015704185513/) (Facebook sign-in may be required). “History of Eureka Public Schools,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 185. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#history-of-eureka-public-schools) · [Research notes](../../research/dossiers/topics/eureka-wireless-station.md#the-wireless-room)
 [^license]: “Amateur Radio Stations Licensed by the Bureau of Navigation During the Month of August, 1916,” [*Electrical Experimenter*, April 1917, p. 910](https://archive.org/download/electricalexperi04gern/electricalexperi04gern.pdf#page=540), Ninth District, 9TZ.
 [^contest]: “The Presidential Amateur Radio Relay,” *Electrical Experimenter*, January 1917, [p. 648](https://archive.org/download/electricalexperi04gern/electricalexperi04gern.pdf#page=362) and [p. 685](https://archive.org/download/electricalexperi04gern/electricalexperi04gern.pdf#page=397), 9TZ and 9YA. “Latest List of Additions to American Radio Relay League Stations,” [*QST*, March 1916, p. 60](https://archive.org/download/sim_qst_1916-03_1_4/sim_qst_1916-03_1_4.pdf#page=26), Iowa City, 9YA.

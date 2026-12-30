@@ -7,6 +7,7 @@ aliases:
   - "Albert Frederick Isaak"
   - "Albert Friedrich Isaak"
   - "A. F. Isaak"
+  - "Albert Izaak"
 related_ids:
   - allegra-isaak-mcbirney-1927
   - david-isaak-1860
@@ -15,6 +16,7 @@ related_ids:
   - mewing-isaak-hardware
   - eva-roesch-isaak-1900
   - eureka-banks-1887-1937
+  - eureka-wireless-station
   - gottlieb-isaak-1834
   - solomon-isaak-1865
   - eureka-south-dakota
@@ -35,6 +37,8 @@ Last researched 2026-12-29.
 
 **Albert**, son of [David Isaak](david-isaak-1860.md) and Hanna Hetzler, was born **13 June 1887** in McPherson County, Dakota Territory. He married **Eva Roesch on 11 November 1919**. The return gives **Hosmer in Edmunds County** for the ceremony. Their daughters were Alice and Edith Allegra. Eva signed the application for Albert’s grave marker four days after his death on **16 April 1975**.[^births][^marriage][^family40][^marker]
 
+**Albert’s own account** names [cousin Hank](#marriage-at-hosmer) as the one who suggested inviting Eva on a sleigh ride. Albert served seven years as school board secretary, described the [store’s lighted booths](#two-couples-in-one-store) and dated the couple’s [move to Santa Barbara](#california-and-the-marker) to **fall 1949**. The newspaper and issue date are still open. [Start with the June 1962 *Northwest Blade*](#the-eureka-clipping).[^clipping]
+
 **The school and music questions now have contemporary answers.** In 1903 the *Eureka Post* lists Albert among **six common-school diploma recipients**. In 1912 he and [Josephine](josephine-isaak-1885.md) studied at the Northwestern Conservatory in Minneapolis. His choices were the violin and clarinet, exactly as his daughter remembered. That spring he managed the Eureka Concert Band.[^schoolnews][^conservatory][^manager][^memoir]
 
 Two records put dates to stories told by his daughter. The 89th Division lists Albert among the [men gassed](#what-happened-to-albert-in-france), with a date of **5 November 1918**. Eureka’s 1937 history says [Albert and Eva were already selling women’s clothing](#two-couples-in-one-store) before they bought a store in Cedar Falls in **1935**. In Iowa, Albert patented [two ways to hang a dress without undoing the neck](#apparel-art-and-two-garment-hangers).[^gas][^variety][^hanger][^second]
@@ -47,6 +51,14 @@ The best link between 1918 and 1975 is a number on three forms. The **same Army 
 
 - **Name.** The 1975 form has **ALBERT FREDERICK**, with a blue line through the middle name. The Germans from Russia Heritage Society (GRHS) index uses Frederick. The family tree uses **Friedrich**. The marriage return, transport lists, deeds and patents support **F.** The state birth index has just Albert. Keep both longer forms until a baptism, signed registration or comparable early record settles his own usage.[^marker][^grhs][^tree][^births][^marriage][^out][^farm][^hanger]
 - **Other men.** The same GRHS page lists Albert Edward (1903–1934), Albert Alexander (1906–1984) and Albert (1914–2001). None fits the boy in David’s household in June 1900 or the man aged 32 in 1919. A separate California entry under Albert Isaak, born 3 February 1891, belongs to the Napa group and has a 1967 death. The Santa Barbara County entry matches the Eureka man’s exact birthday.[^grhs][^family00][^marriage][^california]
+
+### The Eureka clipping
+
+The headline has **Albert Izaak**, the signature **Albert F. Isaak**. David, brother Ed, wife Eva, daughters Alice and Allegra and son-in-law Jack McBirney identify the writer. The Santa Barbara address agrees with the later directory listing. Read down each column across the two scans before moving right. The cut interrupts the stable fire and the band’s engagements. The surviving text gives neither the number of horses lost nor the date of the band trip.[^clipping][^father][^family40][^california-listings]
+
+The handwritten note dates the writing to **about May 1962**. The writer still had license plates through 1962 and looked forward to Eureka’s 75th anniversary. His “forty two and a half years” with Eva from 11 November 1919 gives May 1962. This dates the recollection much better than it dates the printing. One error concerns [Eva’s father’s name](eva-roesch-isaak-1900.md#what-allegra-said). For the store’s early years use the dated records alongside the memories of a man who was five in 1892.[^clipping][^marriage][^births]
+
+**Find page six.** Wik cites the *Northwest Blade* of **21 June 1962** for Edward’s radio station. Albert wrote “I’ll let Ed tell you about that.” Look for both pieces in that issue first. Wik gives neither a page nor a byline and discusses details absent here. The citation cannot identify this clipping by itself.[^blade] Check adjacent May and June issues, then the *McPherson County Herald*. Searches for Izaak and Isaak with the headline, Eureka’s anniversary and Welk’s train rehearsal found no complete page. A search of all four source folders for Albert Isaak, Izaak, Isaac, A. F. Isaak, Hank, Eva Roesch, 9PI, Welk and the Elks convention turned up no second copy. Compare the uncut columns before supplying either gap.
 
 ## David and Hanna’s household
 
@@ -80,6 +92,12 @@ Allegra credits Hanna with encouraging Albert’s music and names the violin and
 - **May 1912.** Manager of the reorganized Eureka Concert Band, alongside director F. L. Sutherland. The writer wished a merchant would hire an assistant who could double as a cornet soloist. The paper anticipated outdoor concerts. This notice does not put the 1922 band under the same leadership.[^manager][^band]
 
 **From buggy to automobile.** In June 1906 he was out on Sunday in a new top buggy. The paper in May 1911 described a trip in Vorländer’s Franklin to Lowry with Ed. Maag and E. G. Wenzlaff. Six hours away, four driving, 96½ miles by the car’s instrument. In November Albert and Edward went to Roscoe to look at a car. They bought it and it came home by sleigh. There is no price, and no indication of who drove in May. The recurring Maag name is suggestive of a social circle across music and motoring.[^ride][^car][^koch]
+
+**Dr. Gerdes’s car.** Albert remembered the doctor pushing his single-seater uphill, then selling it to the brothers. They stapled one-inch rope around the wooden rims when replacement tires proved hard to get. He next mentions a two-cylinder DeMott roadster. Neither car can be matched securely to the Roscoe purchase. His plate collection begins in 1910, but he says the Gerdes car needed no plate. The town history labels its sequence of first owners rumor and puts Gerdes third.[^clipping][^car][^earlycars]
+
+**An extra accordion.** For an Elks convention in Aberdeen the band recruited musicians from out of town, including Lawrence Welk of Strasburg. Albert took part in the rehearsal in the baggage car. There was no written accordion part. This was one engagement. The 1922 roster names Ella Schamber and Esther Homeyer, both in Albert’s account, but omits Welk and calls the leader Stuart rather than Stewart. Neither the photograph nor the 1912 notice dates the trip. Seek a convention program or an Aberdeen report naming the visiting bands.[^clipping][^band][^manager]
+
+**School board secretary.** Albert says he served seven years until he entered the Army. Counting back from September 1917 suggests about 1910. Check board minutes for his appointment alongside Rev. Reinhardt and Dr. Gerdes and look for teacher Hazel Mears in the payrolls. The story about her is secondhand. This office was separate from his council seat and does not settle whether he taught English.[^clipping][^marker][^memoir]
 
 ### On the council
 
@@ -138,7 +156,9 @@ The state **Record of Marriage**, no. **71412**, registered no. **1209**, gives 
 
 Eureka town itself was enumerated in **McPherson** two months later. Preserve the clerk’s pairing of Eureka with Edmunds. A post office can serve someone outside town, and the record could also contain a county error. The profile’s “Edmonds” is a further spelling difference. The officiant’s surname looks like **Braun**, with “Pastor” and “Lutheran Year Book” on the line. A newspaper index has an F. Braun at Hosmer in 1922. That is a lead, insufficient to expand the signature. Check Hosmer Lutheran records for the witnesses and precise venue. A search of the Eureka Zion marriage index through 1920 missed this couple.[^family20][^marriage][^braun][^zion][^tree]
 
-The wedding ages agree with the later birth filings for **13 June 1887** and **10 July 1900**. That agreement outweighs the **29 and 22** on the January 1920 census and the **31 and 18** given for first marriage in 1930. Allegra recalled the anniversary of the armistice and said Eva had been working in [a Eureka bank](eva-roesch-isaak-1900.md#which-banks-were-open) when the couple met. Where she received mail at marriage cannot settle where they met or [who introduced them](solomon-isaak-1865.md#did-henry-introduce-albert-and-eva).[^births][^family20][^family30][^memoir][^marriage]
+The wedding ages agree with the later birth filings for **13 June 1887** and **10 July 1900**. That agreement outweighs the **29 and 22** on the January 1920 census and the **31 and 18** given for first marriage in 1930. Allegra recalled the anniversary of the armistice and said Eva had been working in [a Eureka bank](eva-roesch-isaak-1900.md#which-banks-were-open) when the couple met. Her mailing address does not locate their first meeting.[^births][^family20][^family30][^memoir][^marriage]
+
+Albert supplies the missing intermediary. **“cousin Hank Isaak”** was organizing a group sleigh ride. Albert lacked a partner. Hank suggested calling “the new girl, Eva Roesch, at the bank,” and she accepted. [Richard Henry, Solomon’s son](solomon-isaak-1865.md#did-henry-introduce-albert-and-eva), is the best fit. Albert gives neither the bank’s name nor a date for the ride. “I called” does not establish a conversation at a teller’s window.[^clipping]
 
 The 1920 clerk and his wife are a strong match despite those ages. The same schedule also assigns Russia to Albert’s mother. The 1930 entry gives Missouri, as did Hanna’s own line in 1900. The 1910 household has Iowa for her. Her [obituary](../../sources/dakota/hanna-hetzler-isaak-1861-1944-obituary.md) gives Illinois, [a mistake for Missouri](hanna-hetzler-isaak-1861.md#born-in-missouri-not-illinois). The paired names, town, timing, store occupation and the deed later that year outweigh this inconsistent field. See [Hanna and the five children](david-isaak-1860.md#hanna-and-the-five-children).[^family20][^family30][^family00][^family10][^hanna][^farm]
 
@@ -156,6 +176,8 @@ The jubilee book’s account of **Isaak’s Variety Store** adds a detail missin
 
 David’s own 1909 advertisement offered flannel, towels and shoes and solicited cream, eggs and butter. The December 1913 Sanborn plan shows the general store at **309–310 Main**, both fronts on **Lot 1, Block 2**. In June 1921 the same two parts are labeled “Variety.” The stair runs along the east wall beside the street. The plan leaves no adjacent building lot on that side for an eastward doubling in 1920. An interior refit remains possible. See the [store maps and lot history](../places/eureka-south-dakota.md#the-store).[^ad][^maps][^town]
 
+Albert remembered adding **25 feet on the west**, a **50-foot plate glass display window** and separate lighted booths marked “5c only” and “10c only.” His account runs the expansion together with selling down hardware. The 1913 plan and store history date the addition before David’s death. The brothers’ later shift to variety goods is a separate change. See [the corner surveys](../places/mewing-isaak-hardware.md#the-corner-survey-by-survey).[^clipping][^maps][^variety]
+
 | When | Work and household |
 |---|---|
 | December 1917–1919 | The store history says **Edward** operated it alone until Albert returned from France in 1919. The 1937 ad gives “David Isaak’s Sons” for 1918, while Albert was in service. The history does not say who kept the books after his return.[^store-list][^variety][^gas] |
@@ -168,7 +190,7 @@ David’s own 1909 advertisement offered flannel, towels and shoes and solicited
 | 1930 | The census gives Albert, 42, as manager of a five-and-ten and a World War veteran, Eva, 29, with no occupation, and the two daughters. The town history says **Edward and his wife** took home goods and **Albert and Eva** handled dry goods and added women’s ready-to-wear. A single census entry of “None” cannot settle Eva’s contribution. Nor does the start of a regular line date the first dress sold.[^family30][^variety] |
 | 1933 | The new Eureka Community Hospital Auxiliary listed **Mrs. Albert Isaak** as its second vice president. The three organizations show how Eva’s work extended beyond the store.[^clubs] |
 | 12 May 1933 | **Alice**, just twelve, belonged to Eureka’s first Girl Scout troop. The jubilee book’s photograph names her in the center row. It says the girls first appeared in uniform that day, at a Mother’s Day program. The museum’s print of the same picture is dated 12 May 1933.[^scouts] |
-| 1935 | The Albert Isaaks bought a Cedar Falls store. Edward and Hulda managed the Eureka business thereafter. The store history dates a remodeling of the premises to 1935.[^variety] The couple’s [1940 return](edward-isaak-1889.md#edward-and-hulda) explicitly names both roles.[^joint] |
+| 1935 | Albert places the move to Cedar Falls during the drought and says “Ed became sole owner of the store.” This dates the change in the business, distinct from the 1942 deed. Edward and Hulda managed the Eureka shop thereafter.[^clipping] The store history dates a remodeling of the premises to 1935.[^variety] The couple’s [1940 return](edward-isaak-1889.md#edward-and-hulda) explicitly names both roles.[^joint] |
 
 **Were they already above the store in January 1920?** Allegra said her father built the apartment in preparation for marriage. It is a plausible home for the newlyweds in dwelling 97. The census separates them from Hanna but gives no street address, and the maps cannot date the rooms. The move-in date remains unknown. Allegra knew the arrangement firsthand later, when Eva worked downstairs and a German-speaking woman cared for her upstairs. She recalled trading English words for sewing lessons. Her recollection cannot tell us whether her father enlarged the building, the stock or both.[^memoir][^family20][^mother20][^maps]
 
@@ -204,9 +226,13 @@ Both name **Albert F. Isaak of Cedar Falls, Iowa**. The name, city, dates, occup
 
 ## California and the marker
 
-**Santa Barbara by 1950.** The March telephone directory, effective January 20, lists Albert F. Isaak at 388 Wyola Road. The classified section places him at the same address and number under “Garment Hangers,” offering patented plastic hangers and seeking dealers. His second Iowa patent explicitly discusses plastic. The name, trade and later address sequence identify him with the inventor, though the ad gives no patent number.[^classified][^second][^california-listings]
+**Fall 1949.** Albert and Eva ran their women’s shop until that fall, “when we leased the building and moved to Santa Barbara.” This puts the end of their operation before the first directory listing. It does not name a tenant, say what became of the stock or establish that the business closed. Check the fall 1949 Cedar Falls advertisements for 217 Main and the Black Hawk County records for a lease.[^clipping][^cedar]
+
+**Santa Barbara business by 1950.** The March telephone directory, effective January 20, lists Albert F. Isaak at 388 Wyola Road. The classified section places him at the same address and number under “Garment Hangers,” offering patented plastic hangers and seeking dealers. His second Iowa patent explicitly discusses plastic. The name, trade and later address sequence identify him with the inventor, though the ad gives no patent number.[^classified][^second][^california-listings]
 
 The April census is a check on what that listing proves. In ED 42-55A the odd side of Wyola appears on sheets 37–38. At **388**, on sheet 42, line 21, the enumerator struck out “no one home” and entered **Vacant**. No Isaak names are on that line. A. F. was listed there again in July 1952. His number in 1952 carries over to a new address in July 1953 which matches Eva’s address on the 1975 application. This establishes the California business connection by January 1950, without establishing residence on census day. See [both households](allegra-isaak-mcbirney-1927.md#two-households-in-santa-barbara).[^wyola][^california-listings][^marker]
+
+**The daughters in 1962.** Alice lived with her parents and operated a gift shop at a downtown attraction printed as “El Paso.” Keep that spelling pending a business listing. Albert remembered her fetching eggs from the Wellers, water from the Ehrmans and milk from the Quasts in Eureka. [Allegra and Jack lived within walking distance](allegra-isaak-mcbirney-1927.md#two-households-in-santa-barbara).[^clipping]
 
 The family profile places Albert in Santa Barbara in **1955** and **1964**, retired in the latter entry. It also reports a **27 July 1960** arrival in San Francisco. The collection title ends in **1959**. Keep that journey provisional until the passenger line and the dated header can be compared.[^tree][^port]
 
@@ -220,6 +246,7 @@ In order of usefulness for identifying Albert and following his life. The origin
 
 | Evidence | Contribution | Limits and access |
 |---|---|---|
+| Albert’s [Eureka reminiscences](#the-eureka-clipping)[^clipping][^blade] | Courtship, school board, band, cars, shop and the move west | Signed participant account. Two damaged joins. The state microfilm catalog and Wik point to issues to check. |
 | English and German *Post*, Polk, 1903–12[^schoolnews][^hotel][^post-news][^koch][^club][^conservatory][^manager][^ride][^car][^buying][^josie] | Diploma, instruments, work, associates and cars | Scans and linked transcriptions. See [search coverage](edward-isaak-1889.md#search-coverage) for the variants. |
 | Army Transport Service rolls and Eva’s marker application[^out][^home][^marker] | One soldier from Eureka to France and back, linked to his wife and dates of birth and death | Three images inspected. Ancestry collections 61174 and 2375. The application is retrospective for wartime service. |
 | Marriage return and South Dakota birth index[^marriage][^births] | Wedding, age, addresses, parents and first daughter | Inspected the return and the state’s individual index entries. Albert’s and Eva’s birth filings are late. |
@@ -261,6 +288,12 @@ The print view lists **17 entries**. It has collection titles without clickable 
 The source search covered all four regional and full-text folders, including Albert, A. F., Isaak/Isaac, Frederick/Friedrich, Roesch/Rösch, Allegra and Apparel Art. Direct evidence here came from the Dakota collection. Ancestry and FamilySearch viewers denied direct access or returned a challenge. The image citations below identify what was read separately. Unseen images, catalog records and index searches are not negative evidence for an event.
 
 ## Citations
+
+[^clipping]: Albert F. Isaak, [“Albert Izaak Reminesces about early day Activities in the City of Eureka”](../../sources/dakota/newspapers/albert-isaak-eureka-reminiscences-1962.md), newspaper clipping, p. 6, written about May 1962, opening three paragraphs, “Had Several Big Fires,” “Lutheran College Started” from “Emil Dierenfeldt” through “Another thing,” “Lawrence Welk Played in Band,” “Automobiles Came” and all of “Meets Life Partner,” including the signature. Date from the annotation.
+
+[^blade]: Reynold M. Wik, [“Radio in the 1920s”](https://www.sdhspress.com/journal/south-dakota-history-11-2/radio-in-the-1920s-a-social-force-in-south-dakota/vol-11-no-2-radio-in-the-1920s.pdf#page=2), *South Dakota History* 11 (1981), p. 94, notes 4 and 6. South Dakota State Archives, Eureka, [*Northwest-Blade*](https://history.sd.gov/archives/NewspaperInfo.aspx?ID=99062850), roll **4882**, and [*McPherson County Herald*](https://history.sd.gov/archives/NewspaperInfo.aspx?ID=85042791), **4870** through 3 May and **5482** from 10 May 1962. Checked catalogs 29 December 2026, not the films.
+
+[^earlycars]: [*Eureka, 1887–1937*, p. 23](../../sources/dakota/eureka-1887-1937.md#history-of-the-city-of-eureka), “With the introduction of automobiles.” Compare the [1911 Roscoe notice](../../sources/dakota/newspapers/die-eureka-post-isaak-siblings-1905-1912.md), 23 November, p. 5.
 
 [^births]: South Dakota Department of Health, [Birth Record Search Site](https://apps.sd.gov/PH14Over100BirthRec/index.aspx). Enter surname and state file number, then open the name. Isaak **487058**, McPherson, filed 24 January 1939, David Isaak and Hanna Hetzler. Compare [Albert and Edward, files 487058–59](../../sources/dakota/mcpherson-county-isaak-birth-index-1887-1915.md). Roesch **495201**, Edmunds, filed 13 June 1939, Frederick Roesch and Rosina Trefz. Isaak **206780**, McPherson, filed 12 May 1921, Albert Isaak and Eva Roesch. All three detail pages checked. Birth year menu through 1926.
 

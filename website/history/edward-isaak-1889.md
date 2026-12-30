@@ -39,11 +39,11 @@ David died suddenly on December 21, 1917. Albert received leave for the funeral 
 
 After the war Edward lived for a time in Chicago. From 1925 to 1930 Albert and his wife [Eva Roesch](eva-roesch-isaak-1900.md) managed the store in Eureka.[^radio][^shop]
 
-In 1930 Edward and his wife, [Hulda Droste](/family-tree/#person/huldadroste), took charge of the home goods department. Albert and Eva sold dry goods and women’s clothing. When they left for Iowa in 1935, Edward and Hulda took over the whole store.[^shop][^hulda]
+In 1930 Edward and his wife, [Hulda Droste](/family-tree/#person/huldadroste), took charge of the home goods department. Albert and Eva sold dry goods and women’s clothing. When Albert and Eva left for Iowa in 1935, Edward became sole owner of the business. He and Hulda managed it together.[^clipping][^shop][^hulda]
 
 Hulda was president of the Parent-Teacher Association from 1933 to 1935. Edward served on the board of the Eureka Civic Club and chaired the committee that decorated the town for its fiftieth anniversary in 1937.[^civic]
 
-By 1940 Edward was the proprietor of Isaak’s Variety Store. Hulda worked alongside the hired staff, selling merchandise without drawing a separate wage. In the last full week of March they each worked forty-eight hours.[^edward][^guide] In October 1942 Hanna, Josephine, Albert and Eva conveyed their interests in the [store lot](mewing-isaak-hardware.md#after-1937) to Edward.[^deed]
+Hulda worked alongside the hired staff, selling merchandise without drawing a separate wage. In the last full week of March 1940 she and Edward each worked forty-eight hours.[^edward][^guide] In October 1942 Hanna, Josephine, Albert and Eva conveyed their interests in the [store lot](mewing-isaak-hardware.md#after-1937) to Edward.[^deed]
 
 ## Retirement in Texas
 
@@ -56,6 +56,7 @@ Edward died in Hidalgo County, Texas, on July 18, 1978, at the age of eighty-eig
 [^radio]: “The Eureka Radio Station—9PI,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 247. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#the-eureka-radio-station9pi)
 [^wireless]: Reynold M. Wik, [“Radio in the 1920s,”](https://www.sdhspress.com/journal/south-dakota-history-11-2/radio-in-the-1920s-a-social-force-in-south-dakota/vol-11-no-2-radio-in-the-1920s.pdf#page=2) *South Dakota History* 11 (1981), pp. 94–95, notes 4 and 6 and caption quoting the *Northwest Blade*, February 8, 1917.
 [^shop]: “Isaak’s Variety Store,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 271. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#isaaks-variety-store)
+[^clipping]: Albert F. Isaak, [“Albert Izaak Reminesces about early day Activities in the City of Eureka”](../../research/sources/dakota/newspapers/albert-isaak-eureka-reminiscences-1962.md#meets-life-partner), newspaper clipping, p. 6, written about May 1962, “Meets Life Partner,” paragraph beginning “Our two daughters.”
 [^births]: [South Dakota birth index](https://apps.sd.gov/PH14Over100BirthRec/index.aspx), McPherson County, state files 487058–59. · [Transcription](../../research/sources/dakota/mcpherson-county-isaak-birth-index-1887-1915.md)
 [^school]: “History of Eureka Public Schools,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), pp. 182–83. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#history-of-eureka-public-schools)
 [^play]: “Annual Commencement,” [*Eureka Post*, May 20, 1904, p. 1](https://www.loc.gov/resource/sn99062853/1904-05-20/ed-1/?sp=1). · [Transcription](../../research/sources/dakota/newspapers/eureka-post-isaak-school-programs-1903-1906.md#annual-commencement)

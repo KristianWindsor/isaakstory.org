@@ -24,7 +24,9 @@ In April 1889 Mewing shipped a stock of hardware to Eureka from Big Stone City, 
 
 David’s relatives bought in one after another: his father, [Gottlieb](gottlieb-isaak-1834.md), in 1892, his brother-in-law [Adam Sailer](adam-sailer-1864.md) in 1893 and his brother [Solomon](solomon-isaak-1865.md) in 1894.[^memoir][^history] Most of their customers were new settlers with little money. “Of course, you will have to write this up on a charge,” they would say. Three or four years later the partners would hear that this one or that one had moved away, leaving the bill unpaid. “There was not enough work and income for all of us,” Gottlieb wrote.[^memoir]
 
-Mewing moved to Mound City in 1897.[^obituary] The next year he, Sailer and Solomon gave up their shares,[^history] and the firm became David Isaak & Co.[^names][^renamed] Gottlieb left around 1900.[^census-1900] John E. Hetzler, the brother of David’s wife, [Hanna](hanna-hetzler-isaak-1861.md),[^hetzler] was a partner from 1898 to 1901. David carried on the business after Hetzler left.[^history]
+Mewing moved to Mound City in 1897.[^obituary] David’s son Albert recalled that Mewing sold his share to David because the [flour mill](charles-mewing.md#the-mill-at-mound-city) took up most of his time.[^clipping] The town history dates his withdrawal and those of Sailer and Solomon to 1898.[^history] The firm became David Isaak & Co.[^names][^renamed]
+
+Gottlieb left around 1900.[^census-1900] John E. Hetzler, the brother of David’s wife, [Hanna](hanna-hetzler-isaak-1861.md),[^hetzler] was a partner from 1898 to 1901. David carried on the business after Hetzler left.[^history]
 
 ## The corner
 
@@ -44,7 +46,7 @@ Fire insurance maps show how the corner changed.
 | 1913 | General store, with a new west half | An empty lot |
 | 1921 | Variety store | An empty lot |
 
-Solomon and his partner Sprecher ran the grain warehouse next door.[^plan] In 1902 [Isaak & Sprecher](isaak-grain-company.md#the-store-on-market-street) combined their flour and feed business with William Robb’s.[^combine] In 1913 David built a one-story addition where the implement platform had been, which doubled the width of the shop.[^maps][^history]
+Solomon and his partner Sprecher ran the grain warehouse next door.[^plan] In 1902 [Isaak & Sprecher](isaak-grain-company.md#the-store-on-market-street) combined their flour and feed business with William Robb’s.[^combine] In 1913 the Isaaks built a one-story addition where the implement platform had been. It added twenty-five feet on the west and gave the store a fifty-foot plate glass display window.[^maps][^history][^clipping]
 
 ## The photographs
 
@@ -70,9 +72,11 @@ In October 1909 David announced “The First Real, Big, Cheap Sale!” The town 
 
 ## The radio workshop
 
-David’s son [Edward](edward-isaak-1889.md) and J. A. Gardner, the manager of the telephone office, experimented with wireless receivers on the store’s rear platform in the early 1910s.[^radio] Dr. J. O. F. Kraushaar wound the coils by hand, and the three of them often worked into the small hours. The [Eureka Wireless Station](eureka-wireless-station.md) occupied a room upstairs. In a photograph taken about 1914, four men sit around the set beneath a Eureka pennant.[^room]
+David’s son [Edward](edward-isaak-1889.md) and J. A. Gardner, the manager of the telephone office, experimented with wireless receivers on the store’s rear platform in the early 1910s.[^radio] Dr. J. O. F. Kraushaar wound the coils by hand, and the three of them often worked into the small hours. The [Eureka Wireless Station](eureka-wireless-station.md) occupied a room upstairs. In a [photograph taken about 1914](../../research/sources/dakota/img/eureka-views/p30-wireless-room.jpg), four men sit around the set beneath a Eureka pennant.[^room]
 
 In August 1916 Edward and Gardner received a license for their station, 9TZ.[^license] When the United States entered the First World War, the government ordered the station dismantled.[^radio] By February 1920 the station was back on the air as 9PI, exchanging messages with operators in North Dakota.[^calls][^route]
+
+The electrical experiments extended to the bench in front of the store. A metal strip along its edge could give anyone who sat down a shock behind the knees. Mr. Eckman, who ran the livery stable across the street, lost his temper when someone switched on the current. The next day he came into the store smiling and asked the Isaaks to turn it on again so he could watch his friends jump.[^clipping]
 
 ## The variety store
 
@@ -80,7 +84,9 @@ David’s children [Josephine](josephine-isaak-1885.md), Albert and Edward began
 
 The shop took the name David Isaak’s Sons in 1918.[^names] Their mother, [Hanna Hetzler](hanna-hetzler-isaak-1861.md), had a stake in it too. In 1920 she worked in the store on her own account. Edward still lived with her and worked as a clerk. Albert, newly married, earned wages as a clerk.[^widow][^clerk] That September David’s father, Gottlieb, sold Hanna his interest in the corner lot for $90.[^lot]
 
-By 1921 the hardware shop had become a variety store.[^maps] Albert and his wife, [Eva](eva-roesch-isaak-1900.md), managed it from 1925 to 1930. The two couples then divided the work. Edward and [Hulda Droste](/family-tree/#person/huldadroste) took charge of home goods. Albert and Eva kept dry goods and added women’s ready-to-wear. In 1935 Albert and Eva bought [a store in Cedar Falls, Iowa](apparel-art.md). Edward and Hulda stayed in Eureka to manage the newly remodeled shop.[^history][^edward]
+As the brothers sold off the hardware, they set up two booths, each with its own light. One sign read “5c only” and the other “10c only.” They gave more space to those goods as the business grew and later added merchandise selling for as much as a dollar.[^clipping] By 1921 the shop was a variety store.[^maps]
+
+Albert and his wife, [Eva](eva-roesch-isaak-1900.md), managed it from 1925 to 1930. The two couples then divided the work. Edward and [Hulda Droste](/family-tree/#person/huldadroste) took charge of home goods. Albert and Eva kept dry goods and added women’s ready-to-wear. In 1935 Albert and Eva bought [a store in Cedar Falls, Iowa](apparel-art.md). Edward became sole owner of the business. He and Hulda managed the newly remodeled shop together.[^clipping][^history][^edward]
 
 For Eureka’s golden jubilee in 1937, the store advertised under all five names it had used since 1890.[^names]
 
@@ -119,6 +125,7 @@ By April 1950 Edward had retired to Texas.[^texas] The store continued to trade 
 [^arrival]: *The Herald* (Big Stone City), [April 5, 1889](https://www.loc.gov/resource/sn00065152/1889-04-05/ed-1/?sp=10), image 10. · [Transcription](../../research/sources/dakota/newspapers/charles-mewing-notices-1884-1908.md#5-april-1889)
 [^sketch]: “David Isaak,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 129. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#david-isaak)
 [^history]: “Isaak’s Variety Store,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 271. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#isaaks-variety-store)
+[^clipping]: Albert F. Isaak, [“Albert Izaak Reminesces about early day Activities in the City of Eureka”](../../research/sources/dakota/newspapers/albert-isaak-eureka-reminiscences-1962.md), newspaper clipping, p. 6, written about May 1962, opening paragraphs, “Another thing I think” under “Lutheran College Started” and “Our two daughters” under “Meets Life Partner.”
 [^memoir]: [Autobiography of Gottlieb Isaak](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), 1914, translated by Otto Wenzel. He dates his own arrival to 1892. The town history has him and Solomon joining in 1894. · [Archived copy](../../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)
 [^obituary]: [“Earth to Earth,”](https://www.loc.gov/resource/sn87096040/1907-12-19/ed-1/?sp=2) *Emmons County Record* (Linton, North Dakota), December 19, 1907, p. 2. · [Transcription](../../research/sources/dakota/charles-hermann-mewing-1860-1907-obituary.md)
 [^census-1900]: The [1900 census](https://archive.org/details/12thcensusofpopu1552unit/page/n89/mode/1up), Eureka, ward 3, sheet 5A, dwelling 88, still lists him as a hardware merchant. [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 271, has him leaving in 1898. · Transcription: [town history](../../research/sources/dakota/eureka-1887-1937.md#isaaks-variety-store)

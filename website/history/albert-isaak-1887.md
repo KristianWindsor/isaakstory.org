@@ -26,15 +26,17 @@ By the time he was nineteen, Albert managed the Eureka branch of the North Ameri
 
 In 1905 Albert and Edward joined four other young men in Edwin Koch’s orchestra. It planned a Halloween ball at the city hall that October, with tickets at 50 cents. By 1911 Albert had an orchestra of his own. On Decoration Day his six-piece orchestra played for about a hundred people at a Luther League picnic in a grove eight miles west of town.[^koch][^club]
 
-One of Albert’s fellow musicians in the Koch orchestra was Ed Maag. In May 1911 the two went with C. Vorländer and E. G. Wenzlaff on a trip to Lowry in Vorländer’s new Franklin. The round trip covered 96½ miles in about four hours of driving.[^ride] That November Albert and Edward bought a car of their own in Roscoe.[^car]
+One of Albert’s fellow musicians in the Koch orchestra was Ed Maag. In May 1911 the two went with C. Vorländer and E. G. Wenzlaff on a trip to Lowry in Vorländer’s new Franklin. The round trip covered 96½ miles in about four hours of driving.[^ride] That November Albert and Edward bought a car of their own in Roscoe.[^car] One car the brothers owned was a single-seater they bought from Dr. Gerdes. When its tires wore out, replacements were so hard to find that the brothers wound one-inch rope around the wooden rims and stapled the ends down.[^clipping]
 
 In January 1912 Albert left for Minneapolis to study violin and clarinet at the Northwestern Conservatory. Josephine joined him there to study piano.[^music] In May the Eureka Concert Band reorganized with Albert as manager and F. L. Sutherland as director. To recruit a cornet soloist, *Die Eureka Post* suggested that one of the town’s merchants hire a clerk who could play the part.[^band]
 
-In 1914 Albert won a seat on the city council. The election notice had failed to say which of the second ward’s two seats carried the longer term. The two winners drew lots, and C. Pleissner got the long term.[^civic]
+In 1914 Albert won a seat on the city council. The election notice had failed to say which of the second ward’s two seats carried the longer term. The two winners drew lots, and C. Pleissner got the long term.[^civic] Albert served for seven years as secretary of the school board, until he entered the army in 1917.[^clipping]
 
 ![Three rows of band musicians in white, with Albert kneeling at the far left holding a woodwind](../img/photos/1922-eureka-band.jpg)
 
 *Albert kneels beside Lukas Balliet at the left end of the front row of the Eureka City Band, 1922. Eureka Pioneer Museum, no. 771.[^picture]*
+
+For an Elks convention in Aberdeen, the band recruited a young accordionist from Strasburg, North Dakota, named Lawrence Welk. There was no written part for the accordion. On the way to Aberdeen the musicians got permission to rehearse in the baggage car so Welk could learn their marches.[^clipping]
 
 ## The First World War
 
@@ -50,7 +52,9 @@ Albert was gassed in early November as the 89th Division advanced to the Meuse.[
 
 ## The apartment above the store
 
-Albert met [Eva Roesch](eva-roesch-isaak-1900.md) while she was working at a bank in Eureka. They married at Hosmer on November 11, 1919, the first anniversary of the armistice.[^memoir][^marriage] Early in 1920 Albert was earning wages as a store clerk. In October he and Eva deeded his farmland to his mother.[^clerk][^land]
+When his cousin Hank Isaak was organizing a sleigh ride, Albert wanted to go but had no partner. Hank suggested he call [Eva Roesch](eva-roesch-isaak-1900.md), who worked at a bank in Eureka. “I called—she said she would be glad to go,” Albert recalled.[^clipping][^memoir]
+
+Albert and Eva married at Hosmer on November 11, 1919, the first anniversary of the armistice.[^memoir][^marriage] Early in 1920 Albert was earning wages as a store clerk. In October he and Eva deeded his farmland to his mother.[^clerk][^land]
 
 Albert built an apartment above the store, where he and Eva raised their daughters [Alice](/family-tree/#person/alice1921) and Allegra. Allegra remembered her father as a big, quiet man. When her canary died, he cried with her.[^manager][^memoir]
 
@@ -74,7 +78,11 @@ Albert designed a hanger that saved a clerk the trouble of unfastening a dress a
 
 Albert still had ties to Eureka. In October 1942 he and Eva returned to McPherson County and joined Hanna and Josephine in signing over their interests in the store lot to Edward. That same day Hanna deeded the farmland Albert had once owned to the three siblings.[^deed]
 
-By 1950 Albert was seeking wholesale dealers for his patented plastic hangers in Santa Barbara, California.[^hangers] He died on April 16, 1975, at the age of eighty-seven. Four days later Eva applied for a granite marker for his grave in Santa Barbara Cemetery.[^marker]
+In the fall of 1949 the Isaaks leased the store building and moved to Santa Barbara, California. In the March 1950 Santa Barbara telephone directory, Albert advertised for wholesale dealers to sell his patented plastic hangers.[^clipping][^hangers]
+
+Writing to his old neighbors in Eureka in 1962, Albert recalled the sleigh ride and said Eva had been his “partner and wife for forty two and a half years.” Alice lived with her parents and ran a gift shop downtown. Allegra and her husband, [Jack McBirney](jack-mcbirney-1928.md), lived within walking distance. In the garage Albert kept a collection of license plates, one for every year from 1910 to 1962.[^clipping]
+
+Albert died on April 16, 1975, at the age of eighty-seven. Four days later Eva applied for a granite marker for his grave in Santa Barbara Cemetery.[^marker]
 
 ## References
 
@@ -94,6 +102,7 @@ By 1950 Albert was seeking wholesale dealers for his patented plastic hangers in
 [^club]: [*Die Eureka Post*, January 26, 1911, p. 5](https://www.loc.gov/resource/sn99062854/1911-01-26/ed-1/?sp=5), “Luther=Verein,” and [June 1, p. 5](https://www.loc.gov/resource/sn99062854/1911-06-01/ed-1/?sp=5), Luther League picnic. · [Transcriptions](../../research/sources/dakota/newspapers/die-eureka-post-isaak-siblings-1905-1912-de.md) · [English translations](../../research/sources/dakota/newspapers/die-eureka-post-isaak-siblings-1905-1912.md)
 [^ride]: “Per Automobil,” [*Die Eureka Post*, May 4, 1911, p. 4](https://www.loc.gov/resource/sn99062854/1911-05-04/ed-1/?sp=4).
 [^car]: [*Die Eureka Post*, November 23, 1911, p. 5](https://www.loc.gov/resource/sn99062854/1911-11-23/ed-1/?sp=5), Roscoe trip. · [Transcription](../../research/sources/dakota/newspapers/die-eureka-post-isaak-siblings-1905-1912-de.md) · [English translation](../../research/sources/dakota/newspapers/die-eureka-post-isaak-siblings-1905-1912.md)
+[^clipping]: Albert F. Isaak, [“Albert Izaak Reminesces about early day Activities in the City of Eureka”](../../research/sources/dakota/newspapers/albert-isaak-eureka-reminiscences-1962.md), newspaper clipping, p. 6, written about May 1962, “Lutheran College Started,” “Lawrence Welk Played in Band,” “Automobiles Came” and “Meets Life Partner.”
 [^music]: *Die Eureka Post*, [January 4, 1912, p. 5](https://www.loc.gov/resource/sn99062854/1912-01-04/ed-1/?sp=5), [January 11, p. 5](https://www.loc.gov/resource/sn99062854/1912-01-11/ed-1/?sp=5), [January 18, p. 5](https://www.loc.gov/resource/sn99062854/1912-01-18/ed-1/?sp=5) and [March 21, p. 4](https://www.loc.gov/resource/sn99062854/1912-03-21/ed-1/?sp=4), Minneapolis reports. · [Transcriptions](../../research/sources/dakota/newspapers/die-eureka-post-isaak-siblings-1905-1912-de.md) · [English translations](../../research/sources/dakota/newspapers/die-eureka-post-isaak-siblings-1905-1912.md)
 [^civic]: [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), pp. 24 and 269. · [City council](../../research/sources/dakota/eureka-1887-1937.md#history-of-the-city-of-eureka) · [Commercial Club](../../research/sources/dakota/eureka-1887-1937.md#civic-organization)
 [^picture]: [Eureka City Band photograph and roster](../img/photo-gallery.md), 1922, front row.

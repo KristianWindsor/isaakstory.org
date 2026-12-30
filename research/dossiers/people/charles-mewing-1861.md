@@ -88,7 +88,7 @@ From 28 September to 28 December 1904 Dr. W. C. Boteler of Frederick, Maryland, 
 - **1898.** The town history lists the partners who withdrew as Sailer, then Solomon, Mewing and Gottlieb. The *Post* of 1905 has Mewing go before Sailer.[^family-1905] The store’s own advertisement starts “David Isaak and Co.” in 1898.[^shop][^names]
 - **18 May 1899.** *The Iron Age* reports that David Isaak & Co. have succeeded Mewing & Isaak.[^iron]
 
-He could have moved in 1897 and kept his share for another year. The trade notice may simply have been late.
+David’s son Albert remembered that Mewing sold his share to David because the mill took up most of his time. He gives no date for the sale.[^clipping] Mewing could have moved in 1897 and kept his share for another year. The trade notice may simply have been late.
 
 ## The mill at Mound City
 
@@ -147,6 +147,7 @@ Two store photographs carry his name in later handwriting. Outside, it is writte
 | [1900 census](../../sources/dakota/1900-census-mound-city-charles-mewing.md)[^census] | Household, birth, immigration, owned home | Lillian’s year is probably wrong | Internet Archive |
 | [Gazetteers, 1888 and 1906](../../sources/dakota/polk-gazetteer-eureka-1888-1906.md)[^polk] | Mewing & Post, and the Herreid post office | Only these two Dakota editions are on the Internet Archive | Internet Archive |
 | [Town history, 1937](../../sources/dakota/eureka-1887-1937.md#isaaks-variety-store)[^shop] | Dates and order of the Eureka partners | Written 40 years later | Repository transcription |
+| [Albert Isaak’s recollections](../../sources/dakota/newspapers/albert-isaak-eureka-reminiscences-1962.md)[^clipping] | Buyer and reason for selling | Written over sixty years later, no sale date | Repository transcription |
 | [Gravestone and memorial page](../../sources/dakota/find-a-grave-isaak-mewing-memorials.md#charles-h-mewing)[^grave] | The dates on the stone, burial at Linton, wife and five children | Contributors supplied the family links | Repository |
 | FamilySearch tree[^tree] | 7 December 1861, spouse, children’s dates | Contributed by users | Online |
 
@@ -193,6 +194,7 @@ Two store photographs carry his name in later handwriting. Outside, it is writte
 [^lodge]: *Emmons County Record*, [19 December 1907, p. 3](../../sources/dakota/newspapers/charles-mewing-notices-1884-1908.md#19-december-1907).
 [^lots]: *Emmons County Record*, [5 March 1908, p. 4](https://www.loc.gov/resource/sn87096040/1908-03-05/ed-1/?sp=4), land transfers, read from the text layer: lots 3 and 4, block 11, for $300.
 [^father]: *Emmons County Record*, [7 May 1908, p. 3](../../sources/dakota/newspapers/charles-mewing-notices-1884-1908.md#7-may-1908).
+[^clipping]: Albert F. Isaak, [“Albert Izaak Reminesces about early day Activities in the City of Eureka”](../../sources/dakota/newspapers/albert-isaak-eureka-reminiscences-1962.md), newspaper clipping, p. 6, written about May 1962, second paragraph.
 [^shop]: *Eureka 1887–1937*, [“Isaak’s Variety Store”](../../sources/dakota/eureka-1887-1937.md#isaaks-variety-store), p. 271.
 [^family-1905]: *Die Eureka Post*, 20 December 1905, [image 8](https://www.loc.gov/resource/sn99062854/1905-12-20/ed-1/?sp=8), columns 4–5, “Die Familie Isaak”. [German](../../sources/dakota/newspapers/die-eureka-post-1905-12-20-isaak-family-de.md#die-familie-isaak) and [English](../../sources/dakota/newspapers/die-eureka-post-1905-12-20-isaak-family.md#the-isaak-family).
 [^names]: *Eureka 1887–1937*, [store advertisement](../../sources/dakota/eureka-1887-1937.md#evangelical-lutheran-zion-church-ladies-aid), p. 198.

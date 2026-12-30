@@ -47,6 +47,8 @@ The store stood on the northwest corner of Main and Second in [Eureka](eureka-so
 | June 1921[^sb21] | “Variety” across the same two halves. Iron canopy, stair | Lot 2 empty | Iron auto building beside a one-storey building |
 | June 1939, corrections[^rev39] | 201 and 203, both “S” for store. Stair still there | A new building at 205 | |
 
+**Three different platforms.** When grain buyers ran out of room, farmers asked to unload sacks on the wide wooden platform and sidewalk **east** of the store, along Second Street. Albert’s account of these requests is distinct from the **west** implement platform on the 1898 and 1904 maps and the **rear** platform used for radio work. Nothing here shows the Isaaks buying the grain. Albert remembers adding 25 feet on the west, with a 50-foot plate glass display window. The 1913 plan and jubilee history place the addition during David’s lifetime despite the order of events in Albert’s story.[^clipping][^sb98][^sb04][^radio][^sb13][^shop]
+
 **The numbers move.** Sanborn’s 309 is the jewelry shop on Lot 2 in 1893 and the west half of Lot 1 from 1898. The store stays 310 until 1921.
 
 **The grain warehouse next door was probably Solomon’s.** The pioneer plan in the town history puts “S. Isaak and Sprecher Grain House” immediately west of “Isaak and Mewing Hardware”.[^plat] The plan has no date. Solomon held Lot 2 later, in 1921 and 1930.[^deeds] The [20 June 1902 newspaper](https://www.loc.gov/resource/sn99062853/1902-06-20/ed-1/?sp=1) now confirms that [Isaak & Sprecher](../../sources/dakota/newspapers/eureka-post-grain-trade-1902-1906.md#june-20-1902) had dealt in flour and feed for years before combining with Robb. The [sequence of firms](../topics/isaak-keim-partnership.md#what-changed-hands-in-1902) strengthens this identification without fixing the tenant on survey day.
@@ -68,6 +70,8 @@ The name on the building is **MEWING & ISAAK**, in raised letters under a worn d
 
 **Who left first?** The town history has Sailer withdraw before Solomon, Mewing and Gottlieb. The *Post* of December 1905, the earlier account, says Mewing withdrew, David and Sailer carried on, and then David alone. That suits the obituary, which has Mewing out of town in 1897. The *Post* doesn’t mention Gottlieb, Solomon or Hetzler as partners.[^family-1905][^shop][^obit]
 
+Albert says Mewing sold his share to David because the [flour mill at Mound City](../people/charles-mewing-1861.md#when-did-he-leave-the-store) took up most of his time. He gives neither the date of sale nor any indication that the lot went with the business.[^clipping]
+
 **Why it broke up.** Customers bought on credit, and “after three or four years” the partners learned that this one or that had moved away. “There was not enough work and income for all of us.” Sailer and Solomon got back a few notes and a small part of their shares. Gottlieb “left the business empty handed”.[^memoir]
 
 ### Who ran the store after 1917?
@@ -80,11 +84,13 @@ The last two generations can now be followed past the retrospective account. No 
 | December 1917–1919 | David’s pastor said father and sons managed it together. At the sudden death on 21 December, Albert was in the Army and Edward operated the shop alone until his return in 1919.[^funeral][^herold][^shop] | A change of operator. “David Isaak’s Sons” in the later advertisement does not show who inherited the inventory or assumed the debts.[^names] |
 | January–September 1920 | Line 48 in ward 2 has **Hannah**, widowed, “Clerk” and what reads “Store (Own)” with OA. Daughter Josephine taught at home and Edward was a clerk. In ward 1, Albert was a wage clerk in a general store.[^widow][^c20] | The strongest evidence that Hanna worked on her own account in the family shop. No shop is named and the last lines are dark. It does not distinguish sole ownership from a family interest. In September Gottlieb separately conveyed an interest in the **lot** to her.[^d1920] |
 | 1921–30 | Variety stock by June 1921. Albert and Eva managed in 1925–30, with Albert recorded as manager of a five-and-ten in April 1930. The separate wireless history puts Edward in Chicago for an undated interval.[^sb21][^shop][^c30][^radio] | Albert’s **$800** in the home column belongs to a residence. Even if it was the upstairs apartment, it is no valuation of the whole store.[^homevalue] |
-| 1930–40 | Edward and his wife took home goods. Albert and Eva kept dry goods and added women’s ready-to-wear. They bought in Iowa in 1935. Edward and his wife managed the remodeled Eureka shop. In April 1940 Ed R. was a variety-store proprietor and **Hulda** a saleswoman. Each had worked 48 hours in the reference week.[^shop][^joint] | E is employer, NP unpaid family worker. The census thus puts Edward in business for himself by 1940. Their home was recorded at $900. Zero wages on both lines cannot supply store income.[^instructions] |
+| 1930–40 | Edward and his wife took home goods. Albert and Eva kept dry goods and added women’s ready-to-wear. They bought in Iowa in 1935. Edward and his wife managed the remodeled Eureka shop. In April 1940 Ed R. was a variety-store proprietor and **Hulda** a saleswoman. Each had worked 48 hours in the reference week.[^shop][^joint] | “Ed became sole owner of the store,” Albert wrote immediately after describing the 1935 move. This dates the change in ownership of the **business**. No price or terms. The census fits that reading (E for employer, NP for unpaid family worker).[^clipping] Their home was recorded at $900. Zero wages on both lines cannot supply store income.[^instructions] |
 | 1942 | Hannah, Josephine, Albert F. and Eva deeded their undivided interests in Lot 1 to Edward R.[^d1942] | The consideration includes blood and affection, $1 and other valuable consideration. A **second** instrument on that page conveys a farm quarter to all three siblings. No basis to call $1 a shop price or to regard the farm as settlement of a buyout. |
 | 1950–51 | [Edward and Hulda in Texas](../people/edward-isaak-1889.md#outside-mcallen), retired husband, in April 1950. Next year a school booster advertised **“ISAAK'S VARIETY STORE”** as “School Supply Headquarters,” phone 120. The family chart describes Edward’s Eureka career in the past tense.[^texas][^booster][^tree] | The trading name outlasted Edward’s reported retirement. The notice names no proprietor or address. It cannot place Edward in the shop or settle who owned the premises in 1951. |
 
 See [Albert and Eva’s department](../people/albert-isaak-1887.md#two-couples-in-one-store) and [Josephine’s own studio](../people/josephine-isaak-1885.md#her-studio-her-household-and-her-property).
+
+Albert describes how the five-and-ten began. The brothers sold down the hardware stock, assigned each price a separately lit booth and posted “5c only” and “10c only.” They enlarged those lines and later carried goods up to a dollar. His sequence helps explain the different names below. It supplies no dates for the booths or signs.[^clipping][^names]
 
 ### Names, claimed and seen
 
@@ -208,6 +214,8 @@ From 1910 Edward Isaak and J. A. Gardner of the telephone company built wireless
 
 The [Eureka Wireless Station](../topics/eureka-wireless-station.md) operated as 9TZ before the war and 9PI by February 1920. The old call in the [July 1920 advertisement](eureka-south-dakota.md#news-and-radio) cannot establish a later switch. Edward took relay messages in 1920. A 1924 joint entry with Gardner locates the station without establishing where either man lived.[^route][^last]
 
+**The bench.** In the same paragraph as the aerial, Albert describes a metal strip wired under the knees of people sitting outside the store. Mr. Eckman, the livery owner across the street, was angry when he got a shock. Next day he asked to see his friends jump. The jubilee sketch of Jacob L. Klein dates his sale of the livery business to Henry Eckman, Sr. & Sons to 1912. That fits the surname but leaves more than one possible sitter. Albert neither identifies who threw the switch nor dates the prank.[^clipping][^livery]
+
 ## A possible successor in 1950
 
 **Check Ellis Sherburn first.** A week before the Hidalgo sheet began, the 1950 Eureka enumerator recorded a variety-store proprietor working 48 hours, **Ellis J. Sherburn**. His household is serial 62, not a street number. The name fits the husband in Jewel Sherburn’s obituary. Neither item names the store. A search for Sherburn, Sherburne, Isaak, variety and Ben Franklin has yet to tie him directly to the Isaaks.[^sherburn][^texas]
@@ -226,6 +234,7 @@ Another five-and-ten, the **Ben Franklin Store**, advertised in the next availab
 
 | Source | What it adds | Limits | How to access |
 |---|---|---|---|
+| Albert F. Isaak’s recollections[^clipping] | Mewing’s sale to David, platform, dimensions, price booths, bench and 1935 ownership | No transaction terms or date for the addition | [Clipping transcription](../../sources/dakota/newspapers/albert-isaak-eureka-reminiscences-1962.md) |
 | 1920–50 federal schedules, school advertisements and family chart[^sherburn][^neighborhood][^franklin][^widow][^c20][^c30][^joint][^texas][^booster][^tree] | Shift from clerks to proprietors, retirement, continued name | Household occupations rarely identify the firm. The 1951 notice gives the number, not the owner | Scans linked below |
 | [Fire insurance maps, 1893–1921](../../sources/dakota/eureka-sanborn-fire-insurance-maps-1893-1921.md)[^sb93] | Size, height, use and neighbors on five dates | Show uses, not owners. Upstairs homes may be missed | Library of Congress |
 | [Town history, 1937](../../sources/dakota/eureka-1887-1937.md#isaaks-variety-store)[^shop] | The only full list of partners, dates and departments | No byline. The book warns that it relies on hearsay | Repository transcription |
@@ -247,6 +256,10 @@ Another five-and-ten, the **Ben Franklin Store**, advertised in the next availab
 - **Try next.** At the [McPherson Clerk of Courts](https://dakotaathome.sd.gov/search/f4c5bd7c-e7ac-538e-938f-7abdb0e8ff36), ask for David Isaak’s probate index entry from December 1917 through 1920, inventory, outstanding accounts, any authority to continue trading and final distribution. Repeat for Hannah, February 1944. A catalog search did not produce the files. Check Eureka telephone directories for **120** from 1942 through 1958, including the reverse or business section. A change at the same number would target weeks to check in the *Northwest Blade* for a change of management, sale or new address. Start with 1935, 1942 and 1949–52. Compare letterheads or invoices, the 1902–16 state gazetteers and Rock Island Plow Company dealer lists.
 
 ## Citations
+
+[^livery]: *Eureka 1887–1937*, [“Jacob L. Klein”](../../sources/dakota/eureka-1887-1937.md#jacob-l-klein), p. 87, “After moving to Eureka in 1905.”
+
+[^clipping]: Albert F. Isaak, [“Albert Izaak Reminesces about early day Activities in the City of Eureka”](../../sources/dakota/newspapers/albert-isaak-eureka-reminiscences-1962.md), newspaper clipping, p. 6, written about May 1962, opening three paragraphs, “Another thing I think” under “Lutheran College Started” and “Our two daughters” under “Meets Life Partner.”
 
 [^hetzler]: *Eureka Post*, 16 and 23 October 1903, [notices of Henry Hetzler’s funeral and will](../../sources/dakota/newspapers/eureka-post-hetzler-family-notices-1902-1907.md#october-16-1903).
 [^shop]: *Eureka 1887–1937*, [“Isaak’s Variety Store”](../../sources/dakota/eureka-1887-1937.md#isaaks-variety-store), p. 271.

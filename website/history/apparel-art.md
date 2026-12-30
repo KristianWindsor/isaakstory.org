@@ -8,7 +8,7 @@ facts:
 ---
 # Apparel Art
 
-Apparel Art was a women’s clothing store at 217 Main Street in Cedar Falls, Iowa. [Albert Isaak](/family-tree/#person/c210) and [Eva Roesch Isaak](eva-roesch-isaak-1900.md) ran the shop after moving from Eureka, South Dakota, in 1935.[^directory][^store][^shop]
+Apparel Art was a women’s clothing store at 217 Main Street in Cedar Falls, Iowa. [Albert Isaak](/family-tree/#person/c210) and [Eva Roesch Isaak](eva-roesch-isaak-1900.md) ran the shop from 1935 until the fall of 1949.[^directory][^store][^shop][^clipping]
 
 ![Two display windows flank a recessed entrance beneath a striped awning](../img/photos/apparel-art-storefront.jpg)
 
@@ -38,13 +38,14 @@ In 1944 Apparel Art and Willoughby’s Dry Goods & Ready-to-Wear both sold women
 
 While selling dresses in Cedar Falls, Albert designed a hanger that saved a clerk the trouble of unfastening a dress at the neck and doing it up again. In his first design the shoulders of the hanger opened and closed with a hook and eye. He patented it in 1941. His second design, patented in 1946, had a slot in one shoulder that let the collar slide into place.[^patents]
 
-By 1950 Albert was advertising for wholesale dealers in patented plastic garment hangers in Santa Barbara, California.[^hangers]
+In the fall of 1949 Albert and Eva leased the building and moved to Santa Barbara, California.[^clipping] In the March 1950 Santa Barbara telephone directory, Albert advertised for wholesale dealers to sell his patented plastic garment hangers.[^hangers]
 
 ## References
 
 [^directory]: Northwestern Bell, [*Telephone Directory, Cedar Falls, Including Waterloo*](https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:usteledirec05453:usteledirec05453_0012/full/pct:50.0/0/default.jpg) (September 1939), Cedar Falls Exchange, Apparel Art.
 [^store]: Allegra McBirney, [“Grandfather Isaak’s General Store,”](../../research/sources/dakota/grandfather-isaaks-general-store.md) family memoir, account of the apartment, Apparel Art and Stanford.
 [^shop]: “Isaak’s Variety Store,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 271. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#isaaks-variety-store)
+[^clipping]: Albert F. Isaak, [“Albert Izaak Reminesces about early day Activities in the City of Eureka”](../../research/sources/dakota/newspapers/albert-isaak-eureka-reminiscences-1962.md#meets-life-partner), newspaper clipping, p. 6, written about May 1962, “Meets Life Partner,” paragraph beginning “Our two daughters.”
 [^iowa]: [1940 census, Cedar Falls, Iowa](https://nara-1940-census.s3.amazonaws.com/population-schedules/ia/black-hawk-county/ed/7-11/m-t0627-01139-00340.jpg), sheet 61B, lines 45–48. · [Transcription](../../research/sources/dakota/1940-census-cedar-falls-albert-isaak.md)
 [^cfhouses]: Northwestern Bell, *Cedar Falls Telephone Directory*, [Apparel Art, September 1939](https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:usteledirec05453:usteledirec05453_0012/full/pct:50.0/0/default.jpg) and [Albert F. Isaak, 1940, p. 11](https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:usteledirec05453:usteledirec05453_0080/full/pct:50.0/0/default.jpg).
 [^cfcatalog]: Northwestern Bell, [*Telephone Directory, Cedar Falls, Including Waterloo*](https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:usteledirec05453:usteledirec05453_0381/full/pct:50.0/0/default.jpg) (August 1944), [Apparel Art](https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:usteledirec05453:usteledirec05453_0384/full/pct:50.0/0/default.jpg) and classified section, [“Women’s Apparel Shops,” p. 20](https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:usteledirec05453:usteledirec05453_0407/full/pct:50.0/0/default.jpg).

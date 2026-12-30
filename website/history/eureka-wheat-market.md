@@ -25,6 +25,8 @@ Families often traveled together, bringing food, blankets and quilts. After shop
 
 A farmer could sell his wheat faster than he could unload it. In 1900 twenty-seven warehouses and elevators bought and shipped grain in Eureka. Each employed several buyers, who climbed onto the wagons to inspect the wheat and bid against one another. While a farmer looked for a place to unload, his son might spend hours minding the oxen.[^miller][^jub]
 
+When the grain houses were full, farmers begged to unload their sacks on the wide wooden platform and sidewalk along the east side of the [Isaaks’ store](mewing-isaak-hardware.md#the-corner). That way they could buy supplies and start home without waiting for a place at the warehouses.[^clipping]
+
 There was another choice at [Eureka Roller Mills](eureka-roller-mills.md). John Pietz would buy good wheat or trade flour for it. He paid John Klundt 85 cents a bushel for the first wheat of the 1904 season, a small lot gathered from the box of his harvesting machine.[^mill][^first]
 
 ## How buyers set a price
@@ -75,6 +77,7 @@ When the [railway extended north](eureka-elevator-row.md#new-shipping-points), f
 [^view]: “A South Dakota Grain Market,” *The American Elevator and Grain Trade*, June 15, 1893, pp. [400](https://archive.org/details/CAT31053470030/page/n7/mode/1up) and [401](https://archive.org/details/CAT31053470030/page/n8/mode/1up). · [Transcription](../../research/sources/dakota/eureka-grain-market-1893.md) · [Research notes](../../research/dossiers/places/eureka-south-dakota.md#the-wheat-market-in-1892)
 [^miller]: E. S. Rollins, “Eureka, South Dakota,” *The Northwestern Miller*, February 28, 1900, pp. [393](https://books.google.com/books?id=B6HAkaPWybAC&pg=PA393) and [425](https://books.google.com/books?id=B6HAkaPWybAC&pg=PA425). · [Transcription](../../research/sources/dakota/eureka-south-dakota-northwestern-miller-1900.md)
 [^jub]: “Eureka, the World’s Greatest Wheat Market,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), pp. 227–31. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#eureka-the-worlds-greatest-wheat-market)
+[^clipping]: Albert F. Isaak, [“Albert Izaak Reminesces about early day Activities in the City of Eureka”](../../research/sources/dakota/newspapers/albert-isaak-eureka-reminiscences-1962.md), newspaper clipping, p. 6, written about May 1962, opening paragraph.
 [^werre]: “Gottfried G. Werre,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), pp. 97–98. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#gottfried-g-werre)
 [^stand]: Sanborn, [November 1893, sheet 1](https://www.loc.gov/resource/g4184em.g082301893/?sp=1), Main and Market. · [Research notes](../../research/dossiers/topics/eureka-wheat-market.md#where-the-photographer-stood)
 [^mill]: [*Die Eureka Post*, May 10, 1905, p. 2](https://www.loc.gov/resource/sn99062854/1905-05-10/ed-1/?sp=2), “Eureka Rollermühle.” · [Transcription](../../research/sources/dakota/newspapers/die-eureka-post-1905-05-10.md#eureka-rollermühle)

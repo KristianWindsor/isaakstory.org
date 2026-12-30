@@ -49,7 +49,9 @@ In 1935, the year Allegra turned eight, the Isaaks moved to Cedar Falls, Iowa. H
 
 Allegra wrote music and became a church organist at fifteen. “I wanted my music to be noticed,” she recalled. One piece she played could leave the congregation silent. Years later, convinced she was playing it for her own glory, she threw the music into the fire.[^store][^organ]
 
-As a girl she wrote stories in the attic, using pencil stubs and the backs of old school papers. The student directory of Iowa State Teachers College in Cedar Falls listed her as Edith Isaak in 1945 and Edith Allegra Isaak in 1946. That spring she made the honor roll.[^letters][^oldgold][^college]
+As a girl she wrote stories in the attic, using pencil stubs and the backs of old school papers.[^letters] “Even as a little child she always put everything into book form,” her father remembered.[^clipping]
+
+The student directory of Iowa State Teachers College in Cedar Falls listed her as Edith Isaak in 1945 and Edith Allegra Isaak in 1946. That spring she made the honor roll.[^oldgold][^college]
 
 Allegra chose Stanford University for the chance to study writing. By October 1946 she was one of the women from Roble Hall scheduled to run the polls in a student election. In January 1947, after two weeks of tryouts, she became one of fourteen new reporters on *The Stanford Daily*.[^store][^polls][^reporters]
 
@@ -71,7 +73,9 @@ In February 1951 the *Daily* published a letter signed Allegra McBirney defendin
 
 ## Writing in Santa Barbara
 
-The McBirneys settled in Santa Barbara, California, where Jack worked as a civil engineer. They raised six children. Allegra turned her notes on what the children said and did into [*Little Stories from Mike’s House*](little-stories-from-mikes-house.md), published by Moody Press in 1960.[^obit][^family][^cupboard][^mike]
+The McBirneys settled in Santa Barbara, California, where Jack worked as a civil engineer. By 1962 they lived within walking distance of Allegra’s parents. “Allegra always wanted fourteen children,” Albert wrote that year, when the couple had three boys and a girl. They went on to raise six.[^clipping][^family][^obit]
+
+Allegra turned her notes on what the children said and did into [*Little Stories from Mike’s House*](little-stories-from-mikes-house.md), published by Moody Press in 1960.[^cupboard][^mike]
 
 By then she had written *A Compass for Prayer* (1955), a book for young people, and the hymn used at the American Lutheran Church’s 1955 Luther League convention in College Station, Texas. A [convention photograph](https://www.flickr.com/photos/elcaarchives/4813206952) shows Jack and Allegra wearing ribbons, with a young son standing between them.[^compass][^league]
 
@@ -129,6 +133,7 @@ Allegra died on May 11, 2020, at ninety-two. She and Jack are buried together at
 [^store]: Allegra McBirney, [“Grandfather Isaak’s General Store,”](../../research/sources/dakota/grandfather-isaaks-general-store.md) family memoir, account of the apartment, Apparel Art and Stanford.
 [^shop]: “Isaak’s Variety Store,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 271. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#isaaks-variety-store)
 [^letters]: Gretchen Louise, [“Heaven is my home, earth is my business address,”](https://kindredgrace.com/allegra-mcbirney/) childhood and marriage, “Writing Stories,” “Ministry to Military Families” and excerpts from *Two Branches, One Vine* and Allegra’s letters of 1997, 2011, 2012, 2016 and 2017.
+[^clipping]: Albert F. Isaak, [“Albert Izaak Reminesces about early day Activities in the City of Eureka”](../../research/sources/dakota/newspapers/albert-isaak-eureka-reminiscences-1962.md#meets-life-partner), newspaper clipping, p. 6, written about May 1962, “Meets Life Partner,” paragraph beginning “Allegra always wanted.”
 [^sundays]: Allegra McBirney, [“Grandma’s and Grandpa’s Sunday Events”](../../research/sources/dakota/grandmas-and-grandpas-sunday-events.md) (2002), the Sunday dinners, the dolls, the sheep and the visit to her grandparents’ homeland.
 [^farm]: Northern State University, [*The Anne Roesch Larson Collection*](https://nsudigital.org/wp-content/uploads/Anne_Roesch_Larson.pdf#page=2), biographical note on the farm north of Roscoe.
 [^roesch]: [South Dakota cemetery records](https://apps.sd.gov/dt58cemetery/), Morningside Cemetery, Roscoe, lot 089, Frederick Roesch. · [Transcription](../../research/sources/dakota/roscoe-morningside-roesch-lot-89.md)
