@@ -50,6 +50,8 @@ function historyPage(string $title, callable $content, array $about = []): void
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= htmlspecialchars($title) ?> | IsaakStory.org</title>
+<?= SITE_ICONS ?>
+
 <?php if ($about): $url = 'https://isaakstory.org' . $about['path']; ?>
     <meta name="description" content="<?= htmlspecialchars($about['description']) ?>">
     <link rel="canonical" href="<?= $url ?>">
