@@ -26,9 +26,9 @@ Last researched 2026-12-29.
 
 Johann was a son of [Christian Isaak](christian-isaak-1821.md) and Wilhelmine Selcho. He married [Louise Hass](louise-hass-isaak-1855.md) about 1874, lived at Mannsburg and emigrated in **1880**. The date of 1877 in his brother Gottlieb’s memoir is [wrong](#when-he-emigrated). He farmed southwest of Parkston, and in 1886 he took in his father, two brothers and Gottlieb’s family. The 1900 census, which I had not found when I wrote [Christian’s dossier](christian-isaak-1821.md#johann-1852-and-the-older-brother-in-dakota), settles both his identity and the date.[^c1900]
 
-The biggest gap is a contemporary record of his death.
+In the fall of 1906 doctors at Rochester, Minnesota, declared his case hopeless. He died at home on the farm on **13 January 1907**.[^rochester][^died] The biggest gap is a full obituary that names his parents.
 
-**Resume here.** Read the *Parkston Advance* of **17 and 24 January 1907** for an obituary. It could give his marriage, his voyage and the names of his parents. The paper’s [archive](https://parkstonsd.historyarchives.online/) asks for human verification, so it has to be searched by hand. Next, the Kulm family book, film 1768288/1, p. 92, where Wahl’s index has a Johann of 1852.[^wahl]
+**Resume here.** Read the *Parkston Advance* of **17 and 24 January 1907** for a longer obituary than the two sentences in the German weekly. It could give his marriage, his voyage and the names of his parents. The paper’s [archive](https://parkstonsd.historyarchives.online/) asks for human verification, so it has to be searched by hand. Next, the Kulm family book, film 1768288/1, p. 92, where Wahl’s index has a Johann of 1852.[^wahl]
 
 ## One man in five sets of records
 
@@ -123,7 +123,13 @@ Rebecca’s maiden name, *Winter*, comes only from the note in the online databa
 
 ## Death
 
-Flegel has 13 January 1907 at Parkston. The cemetery list has 1907 and 54, which is his age on that day.[^flegel][^stones] He was buried at **Hoffnungsberg**, in the southwest corner of section 15 of the same township, about two miles from the farm. The church there was German Congregational.[^gedbas] Louise was a widow in Parkston by April 1910.[^c1910]
+**His illness.** On 22 November 1906 the *Nachrichten-Herold*, a German weekly in Sioux Falls, reported from Parkston that John Isaak was back from Rochester, Minnesota. He had wanted to have an operation in the hospital there. The doctors declared his case hopeless and didn’t operate.[^rochester]
+
+**His death.** The Parkston report of 21 January 1907 says that John Isaak died on **13 January** “at his home, 10 miles southwest of here, after a long illness, at the age of 54”, leaving his wife and five children.[^died] This is certainly Johann. Flegel has the same date, at Parkston. The cemetery list has 1907 and 54, which is his age on that day.[^flegel][^stones] Five children matches the 1900 census. By the section roads the farm is ten miles from Parkston, five and a half south and four and a half west.
+
+The notice of November gives no age or place. The long illness makes it almost certainly the same man. The report of 21 January also has a John Isaak among the creamery’s directors for the new year. He must be somebody else, such as Johann’s son or August’s.
+
+**His grave.** He was buried at **Hoffnungsberg**, in the southwest corner of section 15 of the same township, about two miles from the farm. The church there was German Congregational.[^gedbas] Louise was a widow in Parkston by April 1910.[^c1910]
 
 ## Source inventory
 
@@ -134,6 +140,7 @@ Flegel has 13 January 1907 at Parkston. The cemetery list has 1907 and 54, which
 | [Patents](../../sources/dakota/federal-land-patents-isaak-schulz-1880-1913.md)[^patent] | The land | Filing dates not seen | Repository and BLM |
 | Hoffnungsberg list, 1940[^stones] | Age at death, three infants | Years only | Odessa Digital Library |
 | [Memoir](../../sources/dakota/gottlieb-isaak-1860-1947-from-russia-to-america.md)[^memoir] | The house and the winter of 1886 | Wrong year of emigration | Repository |
+| [*Nachrichten-Herold*, 1906–07](../../sources/dakota/newspapers/nachrichten-herold-isaak-notices-1906-1908.md)[^rochester][^died] | Rochester, the date and place of death, five children | Two short notices. No parents | Repository and Library of Congress |
 | Flegel, 2005[^flegel] | Exact birth and death | Read through WikiTree | NDSU Libraries |
 
 ## Search notes and open questions
@@ -145,6 +152,8 @@ Flegel has 13 January 1907 at Parkston. The cemetery list has 1907 and 54, which
 
 ## Citations
 
+[^rochester]: *Nachrichten-Herold*, Sioux Falls, [22 November 1906, p. 4](https://www.loc.gov/resource/sn98069092/1906-11-22/ed-1/?sp=4), “Hutchinson County, Parkston”, “John Isaak ist von Rochester.” · [German](../../sources/dakota/newspapers/nachrichten-herold-isaak-notices-1906-1908-de.md#22-november-1906) and [English](../../sources/dakota/newspapers/nachrichten-herold-isaak-notices-1906-1908.md#november-22-1906)
+[^died]: *Nachrichten-Herold*, [24 January 1907, p. 4](https://www.loc.gov/resource/sn98069092/1907-01-24/ed-1/?sp=4), Parkston, 21 January. · [German](../../sources/dakota/newspapers/nachrichten-herold-isaak-notices-1906-1908-de.md#24-januar-1907) and [English](../../sources/dakota/newspapers/nachrichten-herold-isaak-notices-1906-1908.md#january-24-1907)
 [^c1900]: 1900 census, Hutchinson County, S.D., Township 98 Range 61, ED 190, [sheet 7B, lines 61–67](https://archive.org/details/12thcensusofpopu1550unit/page/n738/mode/1up). · [Transcription](../../sources/dakota/johann-and-gottfried-isaak-census-1900-1940.md#johann-isaak-dwelling-93)
 [^c1910]: 1910 census, Parkston, ED 231, [sheet 13A, lines 2–4](https://archive.org/details/13thcensus1910po1482unit/page/n231/mode/1up). · [Transcription](../../sources/dakota/johann-and-gottfried-isaak-census-1900-1940.md#louise-isaak-dwelling-27)
 [^c1920]: 1920 census, Kulm Township, ED 102, [sheet 6B, line 69](https://archive.org/details/14thcensusofpopu1720unit/page/n917/mode/1up) (John K., 39) and [sheet 7A, line 35](https://archive.org/details/14thcensusofpopu1720unit/page/n918/mode/1up) (Nathaniel, 33). Parkston, ED 106, [sheet 10B, line 76](https://archive.org/details/14thcensusofpopu1720unit/page/n995/mode/1up) (Otto).

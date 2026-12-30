@@ -114,7 +114,7 @@ He then describes a diphtheria epidemic with forty funerals in two months, and t
 
 **Lay leaders carried the services** when he was elsewhere. Zion's readers led worship and Sunday school.[^h1964] Harr read sermons before there was a regular minister.[^harr]
 
-**Mission festival.** Each fall the neighboring congregations were invited. When Dr. G. Fritschel spoke, it moved to the city hall because the church was too small.[^h1964]
+**Mission festival.** Each fall the neighboring congregations were invited. When Dr. G. Fritschel spoke, it moved to the city hall because the church was too small.[^h1964] It was in the large hall there on 1 October 1905 too, with a good crowd.[^mission-1905]
 
 **The college.** Reinhardt sat on the committee that brought Eureka Lutheran College to town. Its cornerstone was laid on 14 October 1909, and it was dedicated on 11 September 1910 with services at the church and city hall.[^h1964][^college] It closed in 1933.[^wartburg] Its pastors filled in at Zion in 1913, and it bought Zion's old parsonage.
 
@@ -145,7 +145,7 @@ The fire insurance maps and two photographs give enough for a good model.[^sanbo
 | Windows | Three pointed windows on each side and one on each side of the tower |
 | Roof | Steep gable with a chimney near the south end |
 | South end | Small rounded chancel |
-| Walls | Clapboard, painted a pale color |
+| Walls | Clapboard, painted a pale color. Freshly painted in June 1905[^paint-1905] |
 | Foundation | Stone, visible on the west side, where the ground falls away |
 | 1904 | Stove heat, oil lamps. A small one-room school stands behind, at 102 Fourth. |
 | 1913 | Cross-shaped, with a furnace and electric light. About 58 feet across the wings, which are about 24 feet wide. The body is about 38 feet north to south, or 56 with the tower and chancel. The eaves height is hard to read on our copy. |
@@ -229,7 +229,7 @@ Dates are from Wahl's indexes, which cover the parish and don't state where a ce
 *Die Eureka Post* of 21 December 1904 gives the fullest account. See the [translation](../../sources/dakota/gottlieb-isaak-golden-wedding-1904.md) and [Gottlieb's dossier](../people/gottlieb-isaak-1834.md).
 
 - **At church**, Saturday 17 December, 7:30 in the evening. Every seat was taken. Louise wore a golden wreath and Gottlieb a golden boutonniere, sent by their youngest son from Sheboygan. Reinhardt gave them a Bible from the congregation.
-- **At the city hall**, supper for about 200, with the Eureka band and the boys of the Neuherz Orchestra, then games and dancing. They received $125. Their teacher, Franz Neuherz, had left for Aberdeen on 5 December to start a music school there.[^neuherz]
+- **At the city hall**, supper for about 200, with the Eureka band and the boys of the Neuherz Orchestra, then games and dancing. They received $125. Their teacher, probably Franz Neuherz, had left for Aberdeen on 5 December to start a music school there.[^neuherz]
 - **In Gottlieb's words**, it was “the first ever in Eureka,” “the entire town took part in it,” and it “had been arranged by the Evangelical Lutheran Zion Church.”[^memoir] He is the only one to say who organized it.
 - **For others**, Reinhardt collected $25 for the orphanage at Sioux Falls.
 - The English *Eureka Post* adds that Mrs. John Klein escorted her father and Mr. Klein his mother-in-law.[^post-en]
@@ -270,6 +270,7 @@ Dates are from Wahl's indexes, which cover the parish and don't state where a ce
 4. **The congregation's 1939 history**, used by the 1964 one.
 5. **Theodore F. Straub, *The Autobiography of Theodore Friedrich Straub*** (St. Paul, 1981). Try this first for the wartime closing, on p. 53, then for the organ fund and 1926. Next, the *Report of the South Dakota State Council of Defense, 1917–1919*, p. 71, and Darrell R. Sawyer, “Anti-German Sentiment in South Dakota during World War I,” *South Dakota Historical Collections* 38 (1976).
 6. **Eureka Pioneer Museum**, for photographs of the church with its wings and of the interior. None has been found.
+7. **A paper copy of *Die Eureka Post*, 4 October 1905, p. 4.** It has a picture captioned “Die deutsche Ev.-Lutherische Zions Kirche in Eureka”. On the microfilm it is almost black.[^mission-1905]
 
 **Blocked:** the Library of Congress item pages, Northern State University's search and the Historical Marker Database refused automated access. The local German paper for 1904–05 was read only in part. See the [cemetery dossier](zion-lutheran-cemetery-eureka.md#search-notes-and-open-questions).
 
@@ -277,6 +278,8 @@ Dates are from Wahl's indexes, which cover the parish and don't state where a ce
 
 [^book]: A. W. Schumacher, [“Evangelical Lutheran Zion Church”](../../sources/dakota/eureka-1887-1937.md#evangelical-lutheran-zion-church), *Eureka 1887–1937*, pp. 193–96.
 
+[^mission-1905]: *Die Eureka Post*, 4 October 1905, [p. 4](https://www.loc.gov/resource/sn99062854/1905-10-04/ed-1/?sp=4), “Das am Sonntag im großen Stadthaus Saale abgehaltene Missionsfest”, out of focus.
+[^paint-1905]: *Die Eureka Post*, 14 June 1905, [p. 5](https://www.loc.gov/resource/sn99062854/1905-06-14/ed-1/?sp=5), “Die deutsche lutherische Kirche ist frisch angestrichen worden.”
 [^h1964]: [*History of Zion American Lutheran Church*](https://www.odessa3.org/collections/churches/link/zionhist.txt), Eureka, 1964, transcribed by Elaine Becker Morrison, Odessa Digital Library, 2003.
 
 [^h1987]: [Eureka's 1987 centennial book](https://www.odessa3.org/collections/towns/link/eureka87.txt), “Zion American Lutheran Church,” Odessa Digital Library transcription.

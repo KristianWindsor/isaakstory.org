@@ -115,8 +115,10 @@ So Gottlieb still owned part of the ground some 20 years after he left the busin
 | 1890 | Farm machinery and hardware | Town history[^shop] |
 | Early photographs | Outside: a buggy, plows and wheels, and a sign on the stair that appears to read “ROCK ISLAND PLOWS”. Inside: bolt drawers, paint and lard pails, lamps, stoves, chairs, brooms, clocks, a horse collar and a baby buggy | Exterior and interior[^photo][^inside][^allegra] |
 | After September 1898 | Groceries | Town history[^shop] |
-| 21 December 1904 | Watkins medicines and “the famous Watkins stock feed” | *Die Eureka Post*[^watkins] |
-| September 1905 | North American Storage Co. bought cream, butter and eggs in the building. The 1906–07 directory makes **Albert**, then about 19, its manager | *Die Eureka Post*, Polk[^storage][^polk] |
+| 30 November 1904 | Watkins medicines and “the famous Watkins stock feed” | *Die Eureka Post*[^watkins] |
+| September 1905 | North American Storage Co. bought cream, butter and eggs in the building. It had opened a branch in Eureka by early June. The 1906–07 directory makes **Albert**, then about 19, its manager | *Die Eureka Post*, Polk[^storage][^polk] |
+| 20 December 1905 | Nuts and candy for Christmas trees, besides stoves, hardware, Watkins goods, sleighs and sleigh runners | *Die Eureka Post*[^ad-1906] |
+| 25 April 1906 | Steel ranges, heating and cooking stoves, tinware and hardware, Watkins goods, sleighs and sleigh runners, gasoline, kerosene and fence wire. The notice calls the building “two-story, metal-clad”, as the maps do | *Die Eureka Post*[^ad-1906] |
 | 28 October 1909 | Three departments: dry goods, hardware and groceries | [Half-page advertisement](../../sources/dakota/newspapers/die-eureka-post-1909-10-28.md)[^sale] |
 | 1913 | Dry goods in the new west half | Town history[^shop] |
 | 1919–1921 | Variety goods | Town history, survey[^shop][^sb21] |
@@ -171,7 +173,9 @@ Allegra wrote that her father built an apartment above the store “in preparati
 
 **What the census adds.** In January 1920 Albert and Eva had a household of their own, no. 97, apart from his mother. In 1930 they were in the same ward. Neither sheet gives a street address.[^c20][^c30]
 
-Who lived on the upper floor before 1919 remains unknown. A museum photograph places the wireless room there before the war.[^room]
+**A couple lived in the building in 1905.** Andreas Ottenbacher married Elisabeth Schmidt at Zion on Sunday, 22 October 1905. The *Post* wrote that they had “set up [their] little love nest in the David Isaak building”.[^newlyweds] The shop filled the ground floor, so they probably lived upstairs. If so, somebody had made rooms there long before Albert’s apartment. An Andreas Ottenbacher was a partner in the rival Golden Rule by 1909 and may be the same man.[^rival]
+
+No other resident before 1919 is known. A museum photograph places the wireless room there before the war.[^room]
 
 ## The radio station
 
@@ -243,10 +247,12 @@ Another five-and-ten, the **Ben Franklin Store**, advertised in the next availab
 [^iron]: *The Iron Age*, [18 May 1899, p. 53](../../sources/dakota/newspapers/charles-mewing-notices-1884-1908.md#18-may-1899).
 [^herold]: *Deutscher Herold*, [10 January 1918, p. 2](../../sources/dakota/newspapers/deutscher-herold-1918-01-10-eureka-news.md).
 [^memoir]: Gottlieb Isaak, [autobiography](../../sources/dakota/gottlieb-isaak-1834-1921-autobiography.md), 1914, from “David (his son), and Mewing”.
-[^watkins]: *Die Eureka Post*, [21 December 1904, p. 5](../../sources/dakota/newspapers/die-eureka-post-1904-12-21.md#sehr-wichtig-für-alle).
-[^storage]: *Die Eureka Post*, [6 September 1905, p. 7](../../sources/dakota/newspapers/die-eureka-post-1905-09-david-isaak.md).
+[^watkins]: *Die Eureka Post*, [30 November 1904, p. 4](https://www.loc.gov/resource/sn99062854/1904-11-30/ed-1/?sp=4), “Sehr wichtig für alle”, repeated until at least [1 November 1905, p. 6](https://www.loc.gov/resource/sn99062854/1905-11-01/ed-1/?sp=6). [Text from 21 December 1904, p. 5](../../sources/dakota/newspapers/die-eureka-post-1904-12-21.md#sehr-wichtig-für-alle).
+[^storage]: *Die Eureka Post*, [6 September 1905, p. 7](../../sources/dakota/newspapers/die-eureka-post-1905-09-david-isaak.md). For the branch: 7 June 1905, [p. 5](https://www.loc.gov/resource/sn99062854/1905-06-07/ed-1/?sp=5), “Charles Stenberg”, [English](../../sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910.md#june-7-1905).
 [^polk]: R. L. Polk & Co., [Dakota gazetteer, 1906–1907](../../sources/dakota/polk-gazetteer-eureka-1888-1906.md), pp. 2110–2111.
 [^rival]: *Die Eureka Post*, [28 October 1909, p. 5](https://www.loc.gov/resource/sn99062854/1909-10-28/ed-1/?sp=5), advertisement of the Golden Rule. Read on the page scan.
+[^ad-1906]: *Die Eureka Post*, 25 April 1906, p. 8, [image 9](https://www.loc.gov/resource/sn99062854/1906-04-25/ed-1/?sp=9), “Aufgepaßt.” [German](../../sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910-de.md#25-april-1906) and [English](../../sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910.md#april-25-1906). The Christmas version is in the issue of 20 December 1905, [p. 3](https://www.loc.gov/resource/sn99062854/1905-12-20/ed-1/?sp=3), [English](../../sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910.md#december-20-1905).
+[^newlyweds]: *Die Eureka Post*, 25 October 1905, [p. 4](https://www.loc.gov/resource/sn99062854/1905-10-25/ed-1/?sp=4), “Am letzten Sonntag fanden zwei Trauungen”. [German](../../sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910-de.md#25-oktober-1905) and [English](../../sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910.md#october-25-1905). The bride’s surname is blurred.
 [^sale]: *Die Eureka Post*, [28 October 1909, p. 2](../../sources/dakota/newspapers/die-eureka-post-1909-10-28.md).
 [^deeds]: McPherson County [deeds](../../sources/dakota/mcpherson-county-isaak-deeds-1891-1942.md), the office’s list, books 45, p. 223, and 49, p. 73.
 [^d1920]: McPherson County [deeds](../../sources/dakota/mcpherson-county-isaak-deeds-1891-1942.md), book 45, p. 103.
