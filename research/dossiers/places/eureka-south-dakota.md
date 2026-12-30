@@ -117,7 +117,7 @@ Gottlieb says that after giving up the business he had a house left, bought “a
 |---|---|
 | 31 August 1892, recited in 1905 | Milwaukee Land Company warranty deed 3812 to Gottlieb covered Lot 2, Block 11. The later deed says the original was reported lost.[^deed-1905q] |
 | 1898 and 1904 | A 1½-storey dwelling at 408 stands west of the German Presbyterian church at 409. Small outbuildings and a stable run back toward the alley. The 1893 survey stopped at Third here.[^sb-1898-2][^sb-1904-2][^sb-1893-2] |
-| 30 May 1902 | “Aug. C. Schmidt and family … are occupying the Isaak residence building opposite the school house.” The public school stood across Pfeffer from 408 in 1898 and 1904, so this is very likely Lot 2, already let.[^schmidt][^sb-1898-2][^sb-1904-2] |
+| 30 May 1902 | “Aug. C. Schmidt and family … are occupying the Isaak residence building opposite the school house.” The public school stood across Pfeffer from 408 in 1898 and 1904, so this is very likely Lot 2, already let. David’s own house stood across Third from the school too, but he was living there himself in 1900.[^schmidt][^sb-1898-2][^sb-1904-2][^c1900-d] |
 | 17 June 1904 | “Attorney Theo. J. P. Giedt has rented Gottlieb Isaak’s residence on Pfeffer street.” His memoir says he rented out the larger house, so Lot 2 was the larger one and he and Louise had left it by then.[^giedt][^memoir] |
 | 24 February 1905 | “August Martel will occupy the Gottlieb Isaak residence now occupied by Theo. J. P. Giedt.”[^foncannon] |
 | By 10 May 1905 | *Die Eureka Post* reports Johan Hüther bought the elder Gottlieb’s dwelling for $300.[^post-0510] |

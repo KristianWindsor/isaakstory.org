@@ -491,6 +491,10 @@ David Isaak.
 <!-- source_page: 5 -->
 — Herr und Frau David Klein zogen in das zweite Stockwerk des dem David Isaak gehörigen Hauses.
 
+**Zu vermieten.**
+
+Gut möblierte Zimmer, mit Heißwasserheizung. Mäßige Preise. Nähere Auskunft erteilt David Isaak, Eureka, S. D.
+
 ## 30. Juni 1910
 
 <!-- source_page: 5 -->

@@ -490,6 +490,10 @@ David Isaak.
 <!-- source_page: 5 -->
 — Mr. and Mrs. David Klein moved into the second floor of the house belonging to David Isaak.
 
+**To Let.**
+
+Well-furnished rooms with hot-water heating. Moderate prices. Further information from David Isaak, Eureka, S. D.
+
 ## June 30, 1910
 
 <!-- source_page: 5 -->

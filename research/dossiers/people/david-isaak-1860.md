@@ -245,12 +245,11 @@ The most useful sources come first. The notes below link the records and give th
 
 ### Newspaper pages not yet used
 
-A search of both *Posts* for “David Isaak”, 1898–1922, on 29 December 2026 found these pages. I have read only a few lines of each, some just in the machine text. An address looks like `https://www.loc.gov/resource/sn99062853/1904-07-08/ed-1/?sp=1`, with `sn99062854` for the German paper.
+A search of both *Posts* for “David Isaak”, 1898–1922, on 29 December 2026 found these pages besides the ones already used. I have read only the lines about him, some just in the machine text. An address looks like `https://www.loc.gov/resource/sn99062853/1904-07-08/ed-1/?sp=1`, with `sn99062854` for the German paper.
 
-- **English, page 1:** 5 September 1902 (a list of men by ward), 8 July 1904 (a firecracker made him “the victim”), 1 September 1905 (a list of people, among them Pastor Reinhardt), 8 September 1905 (at the Minnesota State Fair), 15 and 29 June 1906 (the fireworks committee, and Gottlieb about to visit his youngest son at Sheboygan), 17 August 1906 (his cement walk).
-- **German, 1905:** 9 August (a piano for Josephine, property for sale), 30 August, 20 September and 27 December, all p. 5.
-- **German, 1906:** 24 January (p. 4), 14 February (p. 8), 23 May (p. 5, sidewalks at his Pfeffer Street property and a trip to St. Paul), 8 August, 19 September and 5 December (p. 5, advertisements).
-- **German, 1907–11, p. 5 unless noted:** 6 June, 11 July, 5 September, 14 and 28 November 1907, 9 and 30 January 1908, 11 November 1909 (p. 2), 22 June 1911 (p. 3, a photographer’s studio west of the store).
+- **English, page 1:** 5 September 1902 (a list of men by ward), 3 October 1902 (the school board paid “David Isaak & Co.” for supplies), 8 July 1904 (a firecracker made him “the victim”), 1 September 1905 (he, Hanna and Pastor Reinhardt among those planning to go to the Minnesota State Fair), 8 September 1905 (David and Hanna had been there), 15 and 29 June 1906 (the fireworks committee, and on the 29th Gottlieb about to visit his youngest son at Sheboygan), 17 August 1906 (his cement walk), 12 and 19 October 1906 (a watch fob lost between his building and Mrs. Fallman’s photo gallery).
+- **German, page 5 unless noted:** 9 August 1905 (a visit with the Martins to a John Klein’s farm, a piano for Josephine, and a new piano and an organ for sale), 30 August 1905 (the trip to the State Fair), 24 January 1906 (p. 4, a letter recommends a pain oil he sold), 23 May 1906 (cement sidewalks at his Pfeffer Street property and a trip to St. Paul), 8 August 1906 (400 square feet of cement walk), 6 June 1907 (drawn for the court’s jury list), 9 January 1908 (German calendars to be had from him), 22 June 1911 (p. 3, a photographer’s new studio west of his store).
+- **Only advertisements, German, page 5 unless noted:** 20 September, 1 November (p. 6) and 27 December 1905. 14 February (p. 8), 23 May, 8 August and 5 December 1906. 11 July, 5 September, 14 and 28 November 1907. 30 January 1908. 11 November 1909 (p. 2).
 
 ### Search coverage
 
