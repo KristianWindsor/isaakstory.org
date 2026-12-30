@@ -181,6 +181,8 @@ const SIZES = { chair: { half: .8, width: .8, mass: .05 }, bench: { half: .7, wi
 /** How far away someone in a picture still answers a tap. A roof is seen from the air. */
 export const reachOf = view => view.elevated ? 300 : 125;
 
+const RAILCARS = new Set(['boxcar', 'coach', 'engine']);
+
 /** Reserve the ground in front of each camera before the everyday town fills it. */
 export function reserve(life, scenes, views) {
   life.clearings = scenes.flatMap(s => s.clear || []);
@@ -195,7 +197,7 @@ export function reserve(life, scenes, views) {
     const rigs = [];
     for (const [kind, x, z, heading, hide] of [...(s.rigs || []), ...(life.density < 1 ? [] : s.crowd || [])]) {
       const a = turned(heading);
-      life.put(kind, x, z, Math.cos(a), Math.sin(a), { force: true, photo: s.view, color: HIDES[hide] ?? null, lift: kind === 'boxcar' ? .75 : 0 });
+      life.put(kind, x, z, Math.cos(a), Math.sin(a), { force: true, photo: s.view, color: HIDES[hide] ?? null, lift: RAILCARS.has(kind) ? .75 : 0 });
       rigs.push(life.lists.get(kind).at(-1));
     }
     life.photographed.set(s.view, rigs);

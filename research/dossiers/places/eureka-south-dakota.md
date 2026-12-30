@@ -597,7 +597,7 @@ The date printed under a building can be years earlier than the photograph. The 
 
 ### Cameras matched to the jubilee book
 
-Eighteen pictures in the [jubilee book](../../sources/dakota/eureka-1887-1937.md) were placed by fitting a camera to building corners on the fire maps. “Map” is the survey used. The settings follow `views.json` and apply to the whole printed picture. Position is east, south and height above the ground in feet. The heights follow the ground corrected on 29 December 2026. Dates are inferences from what each picture shows. Pages 22, 34, 71, 113 (both), 193, 195, 199, 200, 203, 204 and 245 are in the site’s photo album.
+Eighteen pictures in the [jubilee book](../../sources/dakota/eureka-1887-1937.md) were placed by fitting a camera to building corners on the fire maps. “Map” is the survey used. The settings follow `views.json` and apply to the whole printed picture. Position is east, south and height above the ground in feet. The heights follow the ground corrected on 29 December 2026. Dates are inferences from what each picture shows. Pages 22, 34, 71, 113 (both), 193, 195, 199, 200, 203, 204, 245 and 257 are in the site’s photo album.
 
 | Page | Subject | Map | Position | Bearing | Pitch | Roll | Field of view | Center, shift | Date |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -607,7 +607,7 @@ Eighteen pictures in the [jubilee book](../../sources/dakota/eureka-1887-1937.md
 | 71 | Knickerbocker Hotel | 1893 | 375.5, -40.7, 5.15 | 296.99 | 2.76 | -0.52 | 33.09 | 0.5, 0.65 | Between the 1893 and 1898 maps. The one-storey wing stands in line with the front |
 | 22 | Main Street, looking west | 1913 | 448.6, 14.7, 4.64 | 283.94 | -0.24 | -0.06 | 16.04 | 0.496, 0.716 | About 1911–12. An arc lamp hangs at Market (franchise November 1910) and Straub’s 1912 store is missing |
 | 113 | Bank of Eureka | 1898 | 371.1, 26.0, 5.08 | 237.89 | 6.18 | 0.71 | 38.82 | 0.5, 0.5 | About 1899–1903, from the street lamp |
-| 257 | Railway station | 1893 | 518.9, -326.5, 15.03 | 0.89 | -4.35 | 0.61 | 18.42 | 0.5, 0.5 | Captioned 13 November 1892. Distance along the track is uncertain |
+| 257 | Railway station | 1898 | 515.9, -326.5, 18.26 | 1.52 | -6.98 | -0.82 | 19.65 | 0.5, 0.5 | Captioned 13 November 1892. Distance along the track is uncertain. [Refitted](#the-station-refitted) |
 | 182 | Wooden school | 1898 | -359.9, 384.4, 5.46 | 320.73 | 7.80 | 1.71 | 26.30 | 0.5, 0.5 | Captioned 1894 |
 | 183 | Brick school | 1913 | -355.4, 336.8, 5.16 | 308.00 | 14.04 | -0.46 | 37.42 | 0.5, 0.5 | Captioned 1909 |
 | 245 | Town from across the lake | 1921 | -3104, 701, 5.80 | 71.57 | -0.02 | 1.06 | 5.96 | 0.5, 0.5 | [Between January 1914 and 1922](#the-view-across-the-lake) |
@@ -639,7 +639,7 @@ What the matches changed:
 
 Measured but not built yet, in feet:
 
-- **Station:** the two-storey part is the south end, about 23 to the eaves, and stood about 3 too low in the model before the ground was corrected. Measure again.
+- **Station:** the two-storey part is the south end. [Refitted on 29 December 2026](#the-station-refitted). The picture shows wider eaves on the west side, with a bracket under them, and the downstairs openings about 2 feet higher than the model’s windows.
 - **Small wooden school, 1898:** a single storey on p. 182, although the map says two. The model follows the map.
 - **Brick school:** eaves 31.3, where the model follows the 32 and 34 feet on the maps. The cupola [is built](#the-view-across-the-lake).
 - **Zion:** a plank walk along the street on p. 193 and a rail beside the front steps.
@@ -708,6 +708,12 @@ What the picture adds to the map, in feet east and south of the middle of Main a
 
 A foot or two of error is likely for anything standing in the street, because the camera is less than five feet above it and about 80 feet away.
 
+#### The station refitted
+
+On 29 December 2026 the camera for p. 257 was fitted again to the corrected ground, from the corners of the depot’s south gable, its eaves, its peak and the tops of the upstairs windows. The old camera had the depot about 45 pixels too low on the 1,044 × 714 scan. Now the walls, the east eave and the tops of the upstairs windows miss by 4 to 8 pixels. The roof does worse: the peak misses by about 15 pixels and the eave tips by 10 to 12, because the picture shows wider eaves on the west side, with a bracket under them, than the model has. The downstairs openings sit about 2 feet higher in the picture than the model’s windows. The size of eight people whose feet show, taken at ordinary heights, puts the camera 15 to 29 feet above the ground, most of them 18 to 24. A photographer on the roof of a boxcar on the siding beside the elevator would have had the lens about 18 feet up, so the model puts the camera there. That is a guess. The lens can slide along its line of sight without changing the fit much, so the distance along the track stays uncertain.
+
+Two coaches show. A joint between them is hidden behind the telegraph pole. The men in front of the coaches stand behind the rails at the lower right, so the train stood on the track east of the main one, not beside the platform. The model puts seven coaches there, with the engine out of sight to the north. On the 1893 and 1898 maps that track lies a few feet apart, so the picture is compared with the 1898 town only. The coaches are darker than the depot’s clapboard in the print, so the model paints them dark.
+
 ### People and things in the pictures
 
 The model gives each photographer a figure and stands people where the pictures show them. Follow the line of sight through someone’s feet, or a wagon’s wheels, down to level ground. The results depend on the estimated camera and can be a few feet off.
@@ -727,6 +733,7 @@ The model gives each photographer a figure and stands people where the pictures 
 | Straub’s store, p. 34 | Eight men on the porch | The faces are too small to compare with a portrait.[^book-copy] |
 | Roller mill, p. 113 | Twelve wagons and about twenty-five people, most of them men and boys | Five more teams and six people stand for the dense rows by the long warehouse.[^book-copy] |
 | Catholic church, p. 204 | Four men in dark suits on the top step | None is named in the book.[^book-copy] |
+| Station, p. 257 | Eighteen people: three boys and two men in front, three women in light skirts and aprons with two men beside them, two blurred children, a man in a bowler walking past and five men by the train. Ninety more stand for the crowd behind them, placed where their heads fall | A boxcar on the siding carries the photographer. Seven coaches stand on the east track, and the engine beyond the picture to the north. The crowd is thinner than in the picture, and some in the front row come out a little taller than they look. |
 | German Bank | A bareheaded man beside the tree, one at the side door and two in hats on the walk | A railing crosses the legs of the man at the door, so his place is less certain. The vehicle cut off by the right edge is left out. |
 
 Two of these groups also fix the ground. People of ordinary height show how far away they were, and the line of sight to their feet then gives its level. The model now follows them. **At Zion** the people on the right stood on Main 67 to 72 feet from the camera, their feet about half a foot below the lens. In the model they are 0.6 to 0.7 feet below it. The two pictures don’t settle how high the church stood above its yard. They fit equally well from 1 to 3½ feet, and the model’s siding starts 1.6 above the highest corner. **At the mill** the wheels and feet 50 to 60 feet away were 15½ to 16½ feet below the lens, so the camera was high above the yard. The 1898 map has a two-storey photographer’s shop at 253 Market, about 15 feet from the fitted spot. An upper window, a stair or a roof there would explain the height. That is an inference, because the book names no photographer. The model gives the camera a platform on posts, which is imagined.[^sb-1898-2]

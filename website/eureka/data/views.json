@@ -37,6 +37,14 @@
       "position": [918.8, 941.3, 5.37], "bearing": 336.08, "pitch": 0.15, "roll": 0.71, "fov": 19.53, "center": 0.5, "shift": 0.731
     },
     {
+      "id": "station", "place": "depot", "building": "f3-depot-1", "years": [1898],
+      "title": "Emigrants at the depot", "date": "13 November 1892 or 1898", "match": "Camera matched to the map",
+      "src": "/img/photos/1890s-eureka-emigrant-train.jpg", "size": [1044, 714], "credit": "Eureka 1887–1937 · p. 257", "source": "jubilee-book",
+      "alt": "Hundreds of people in dark winter clothes fill the ground between a two-storey station and a passenger train.",
+      "text": "Match the corners, the line of the eaves and the two upstairs windows of the depot. The book dates the arrival of these seven coaches of emigrants to 13 November 1892, South Dakota History to 1898. The camera was about 18 feet up, so the model stands the photographer on a boxcar on the siding. How far along the track the camera stood is uncertain. The lower windows sit higher in the picture than in the model, and the eaves on the left reach farther.",
+      "position": [515.9, -326.5, 18.26], "bearing": 1.52, "pitch": -6.98, "roll": -0.82, "fov": 19.65, "center": 0.5, "shift": 0.5, "stand": 13.03
+    },
+    {
       "id": "hotel", "place": "hotel", "building": "main-320-321", "years": [1893, 1898],
       "title": "At the Knickerbocker Hotel", "date": "Between 1893 and 1898", "match": "Camera matched to the map",
       "src": "/eureka/archive/p071-knickerbocker-hotel.jpg", "size": [837, 624], "credit": "Eureka 1887–1937 · p. 71", "source": "jubilee-book",

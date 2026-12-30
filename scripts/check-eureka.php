@@ -151,6 +151,21 @@ foreach (townData('town')['railway']['wires'] as $wire) {
     checkEureka(!empty($wire['what']) && !empty($wire['why']) && $wire['since'] < $wire['until'], "Invalid railway wire {$wire['what']}");
 }
 $views = townData('views')['views'];
+// A photographer may stand on the roof walk of a boxcar that the photograph's scene puts under the tripod.
+function onCar(array $view): bool {
+    static $scenes = null;
+    $scenes ??= array_column(townData('scenes')['scenes'], null, 'view');
+    [$x, $z] = $view['position'];
+    $a = deg2rad($view['bearing']);
+    [$x, $z] = [$x - 3 * sin($a), $z + 3 * cos($a)]; // where the operator stands, behind the lens
+    foreach ($scenes[$view['id']]['rigs'] ?? [] as [$kind, $cx, $cz, $heading]) {
+        $h = deg2rad($heading);
+        $along = ($x - $cx) * sin($h) - ($z - $cz) * cos($h);
+        $across = ($x - $cx) * cos($h) + ($z - $cz) * sin($h);
+        if ($kind === 'boxcar' && abs($along) < 15 && abs($across) < 1 && abs($view['stand'] - 13.03) < .05) return true;
+    }
+    return false;
+}
 foreach (townData('town')['pictured'] as $item) {
     checkEureka(in_array($item['kind'], ['tree', 'pole', 'lamp', 'standard'], true) && numbers($item['at'], 2) && !empty($item['why']) && in_array($item['forks'] ?? 4, range(3, 7), true)
         && !array_diff(array_keys($item['height']), $years) && min($item['height']) > 0, 'Invalid tree, pole or lamp from a photograph');
@@ -189,7 +204,7 @@ foreach ($views as $view) {
         && $x + $w <= 1 && $y + $h <= 1, "Invalid print bounds for $id");
     $stand = $view['stand'] ?? 0;
     checkEureka(is_numeric($stand) && $stand >= 0 && $stand < $view['position'][2]
-        && (!$stand || isset($view['stand_on']) || isset($view['boards'])), "Invalid footing for $id");
+        && (!$stand || isset($view['stand_on']) || isset($view['boards']) || onCar($view)), "Invalid footing for $id");
     checkEureka(is_numeric($view['boards'] ?? 0), "Invalid boards for $id");
     checkEureka(empty($view['elevated']) || isset($view['overlook']), "Missing overlook for $id");
     foreach (array_filter([$view['overlook'] ?? null, $view['overlook']['narrow'] ?? null]) as $overlook) {
@@ -321,7 +336,7 @@ foreach (townData('scenes')['scenes'] as $scene) {
         checkEureka(count($ground) >= 3, "Invalid clearing for $id");
     }
     foreach (array_merge($scene['rigs'] ?? [], $scene['crowd'] ?? []) as $rig) {
-        checkEureka(in_array($rig[0], ['load', 'driven', 'bare', 'team', 'oxen', 'idle', 'boxcar'], true)
+        checkEureka(in_array($rig[0], ['load', 'driven', 'bare', 'team', 'oxen', 'idle', 'boxcar', 'coach', 'engine'], true)
             && numbers(array_slice($rig, 1, 3), 3), "Invalid wagon in $id");
     }
     foreach ($scene['things'] ?? [] as $thing) {

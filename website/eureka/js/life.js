@@ -83,8 +83,16 @@ export class Life extends THREE.Group {
   railway(day) {
     const find = (n) => this.survey.tracks.find((t) => t.name === n), on = (line, s) => { for (let i = 0; i + 1 < line.length; i++) { const [ax, az] = line[i], [bx, bz] = line[i + 1], l = Math.hypot(bx - ax, bz - az); if (s <= l) return [ax + ((bx - ax) * s) / l, az + ((bz - az) * s) / l, (bx - ax) / l, (bz - az) / l]; s -= l; } return null; };
     const length = (line) => line.reduce((n, p, i) => (i ? n + Math.hypot(p[0] - line[i - 1][0], p[1] - line[i - 1][1]) : 0), 0); this.signs.known.clear();
-    const main = find('main'), len = length(main.line), stop = len * 0.258; let s = stop; for (const [name, long] of [['engine', 54], ['boxcar', 40], ['boxcar', 40], ['coach', 54]]) { const p = on(main.line, s); if (p) this.put(name, p[0], p[1], -p[2], -p[3], { wide: 9, force: true, lift: 0.75 }); s += long / 2 + (name === 'engine' ? 25 : name === 'boxcar' && this.trainNext ? 27 : 21); this.trainNext = name === 'boxcar'; }
-    this.engineAt = on(main.line, stop); let left = day.cars;
+    const main = find('main'), len = length(main.line), stop = len * 0.258, cars = [];
+    let s = stop; for (const [name, long] of [['engine', 54], ['boxcar', 40], ['boxcar', 40], ['coach', 54]]) { cars.push([name, on(main.line, s)]); s += long / 2 + (name === 'engine' ? 25 : name === 'boxcar' && this.trainNext ? 27 : 21); this.trainNext = name === 'boxcar'; }
+    // A photograph's own train takes the place of the everyday one.
+    const engine = this.lists.get('engine')?.find((q) => q.photo);
+    if (engine) this.engineAt = [engine.x, engine.z, -engine.dx, -engine.dz];
+    else if (!cars.some(([, p]) => p && this.clearings.some((poly) => inside(poly, p[0], p[1])))) {
+      for (const [name, p] of cars) if (p) this.put(name, p[0], p[1], -p[2], -p[3], { wide: 9, force: true, lift: 0.75 });
+      this.engineAt = on(main.line, stop);
+    }
+    let left = day.cars;
     for (const n of ['west', 'east']) { const t = find(n); if (!t) continue; const l = length(t.line); let at = l * (n === 'west' ? 0.6 : 0.72); for (let i = 0; i < Math.ceil(day.cars * 0.55) && left > 0; i++) { if (this.rnd() < 0.18) at += this.rnd.range(30, 90); const p = on(t.line, at); if (!p) break; const q = on(main.line, 0); if (q && this.clearOfTrain(p) && !this.clearings.some((poly) => inside(poly, p[0], p[1]))) { this.put('boxcar', p[0], p[1], p[2], p[3], { wide: 9, force: true, lift: 0.75 }); left--; } at += 37.5; } }
   }
   clearOfTrain(p) { return this.placed.every((q) => q.long < 34 || Math.hypot(q.x - p[0], q.z - p[1]) > (q.long + 36) / 2 || Math.abs((p[0] - q.x) * -q.dz + (p[1] - q.z) * q.dx) > 10); }

@@ -6,6 +6,7 @@
     { "between": ["zion-east", "zion"], "bearing": 201, "pitch": 11, "midpoint": [-647, -6] },
     { "between": ["reformed", "lake"], "bearing": 60, "pitch": -7 },
     { "between": ["lake", "main"], "bearing": 75, "pitch": -6 },
+    { "between": ["station", "catholic"], "bearing": 60, "pitch": -18, "midpoint": [700, 20] },
     { "between": ["catholic", "college"], "bearing": 26, "pitch": -14 }
   ],
   "places": {
@@ -205,8 +206,20 @@
       "try": "What connects the tall mill to the low warehouse on the left?",
       "found": "A long spout slopes down from just below the mill sign to the warehouse roof.",
       "ring": [0.34, 0.32, 0.22, 0.135],
-      "next": "Follow the tracks to Main",
+      "next": "Follow the tracks north to the depot",
       "sources": ["jubilee-book", "map-1898", "photo-notes"]
+    },
+    {
+      "id": "station",
+      "title": "Emigrants at the depot",
+      "year": 1898,
+      "photo": "station",
+      "text": "We’ve followed the tracks north to the depot. Eureka stayed the end of the line until 1902. Most of the settlers around the town were Germans from the Russian Empire, as my family were. The town history says this picture shows seven coaches of emigrants from Russia arriving on 13 November 1892. A historian has since dated it to 1898.",
+      "try": "Which railroad brought them? Look along the nearest coach.",
+      "found": "The letters read “CHICAGO, MIL…”, for the Chicago, Milwaukee & St. Paul. The rest runs off the edge of the picture.",
+      "ring": [0.775, 0.27, 0.222, 0.045],
+      "next": "Cross the tracks to the Catholic church",
+      "sources": ["jubilee-book", "gombocz-2021", "city-history", "miller-1900", "map-1898", "photo-notes"]
     },
     {
       "id": "catholic",
