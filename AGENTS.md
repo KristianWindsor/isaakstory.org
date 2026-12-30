@@ -8,19 +8,33 @@ The guiding rule in this repo is **never lose the user's data**, and that includ
 
 IsaakStory.org researches the German Lutheran Isaak family’s migration from Prussia through Poland and Bessarabia to the Dakotas, focusing on the lineage from Karl Isaak (born 1796) to Allegra McBirney (born 1927). The historical research is the main project. The novel draws on it.
 
-- **Before research work**, including source preparation, read [the evidence rules](research/AGENTS.md) and [the procedure](research/PROCEDURE.md) in full. Open them separately to avoid truncated output.
-- **Research assignments** create or extend a tracked working dossier in `research/dossiers/`, even for a single question or a chapter. Start with related dossiers, verify findings against the sources and leave enough detail to resume. Preserve selected sources separately in `research/sources/`. The website doesn't publish dossiers, but everything pushed to GitHub is public.
-- For [novel work](docs/novel.md), use `outline-chapter` to plan and `write-chapter` to draft, revise, review or finalize a chapter. Use the [revision guide](docs/revising-chapters.md) when planning or editing scenes. Chapter research follows the research procedure above.
-- The novel is historical fiction. Leave the prose alone during research unless the user asks for corrections. For [historical corrections](docs/novel.md#correct-a-historical-error), change only what direct evidence contradicts. Preserve plausible inventions and the author's wording.
-- “Write this new chapter” means [write the whole chapter and open a PR](docs/novel.md#write-a-new-chapter). Make the editorial choices and proceed without waiting for approval unless the user asks for it. For insertion, replacement, renaming or renumbering alone, go straight to [Finalize a chapter](docs/novel.md#finalize-a-chapter).
-- `website/novel/chapterNN-slug.md` holds the novel's chapters. `website/index.php` lists every `chapter*.md` there, even ignored files when serving locally. Published chapters appear at `/novel/<slug>` using the filename without `.md`. If the words after a chapter's number change, [redirect the old ones](docs/addresses.md).
 - **Across the encyclopedia, tree, maps and tours**, state a conclusion plainly when a reliable record or several clues clearly favor it, even if another explanation remains possible. No single document has to spell it out. Qualify only the unresolved detail. For example, name a family's house even if its move-in date is unknown. Keep the reasoning, remaining doubts and guesses in the dossier.
-- **Before writing or revising an encyclopedia article**, read [the article guide](docs/history.md). Choose a subject readers would look up in its own right. Tell what happened in the text and cite the original sources in the notes, with our copies second. Merging `website/history/<slug>.md` publishes it, so add only finished, reviewed articles.
-- Drafts and outlines sit beside the chapters under git-ignored names, like `chapter10-outline-v2.md` or `chapter10-the-contract--v2--notes.md`. Don't add a trailing `_` to new files' names.
-- Keep each shared `SKILL.md` identical in `.claude/skills/` (Claude Code) and `.agents/skills/` (Codex). Both sets point to the same [research](research/PROCEDURE.md), [novel](docs/novel.md) and [tour](docs/eureka.md#change-the-tour) instructions.
 - **A new page** isn’t finished until visitors can find it. In the same PR, link it from the homepage and make sure it’s in `/sitemap.xml`, following [Add a page](docs/addresses.md#add-a-page). If the assignment says to leave the homepage alone, tell the user in your final reply that nothing links to the page yet. Chapters and articles are listed on their own index pages instead.
+- Don't add a trailing `_` to new files' names, because Git ignores them. Chapter drafts and outlines have [ignored names of their own](docs/novel.md#save-private-work).
+
+### Map
+
+Find what you are about to change and read its guide in full first, from the task's worktree. The rules for each part of the repo are written only in its guide.
+
+| To work on | Files | Read first |
+|---|---|---|
+| **Research.** An assignment extends a tracked dossier and preserves selected sources | `research/dossiers/`, `research/sources/` | [Evidence rules](research/AGENTS.md), then [procedure](research/PROCEDURE.md), in full and one at a time. Skill: `research` |
+| **Encyclopedia.** Merging an article publishes it | `website/history/<slug>.md` | [Article guide](docs/history.md). Skill: `write-article` |
+| **Novel.** Historical fiction: research leaves its prose alone unless the user asks for [corrections](docs/novel.md#correct-a-historical-error) | `website/novel/chapterNN-slug.md` | [Novel guide](docs/novel.md), [revision guide](docs/revising-chapters.md). Skills: `outline-chapter`, `write-chapter` |
+| **3D town of Eureka** and its guided tour | `website/eureka/` | [Town guide](docs/eureka.md). Skill: `edit-tour` |
+| **Family tree** | `website/family-tree/` | [Tree guide](docs/family-tree.md), [family connections](docs/family-connections.md) |
+| **Border map** | `website/borders/` | [Border map guide](docs/borders.md) |
+| **1880 county map** | `website/dakota/` | [County map guide](docs/dakota.md) |
+| **Migration globe** | `website/globe/` | [Globe guide](docs/globe.md) |
+| **Homepage** | `website/index.php`, `website/home/` | [Homepage guide](docs/homepage.md) |
+| **Addresses** of new, renamed and removed pages | `website/redirects.php`, `scripts/old-urls.txt` | [Keeping old links working](docs/addresses.md) |
+| **Photographs** and how files reach the browser | `website/img/`, `website/lib/assets.php` | [How the site loads quickly](docs/loading.md) |
+| **Checks and deployment** | `scripts/`, `Dockerfile`, `.github/workflows/`, `k8s/` | [Checks and deployment](docs/deployment.md) |
+| **Tasks and worktrees** | `.claude/worktrees/<task>/` | [Tasks and worktrees](docs/tasks.md) |
+| **These instructions** | `AGENTS.md`, `docs/`, skills, rules and hooks | [Changing the instructions](docs/instructions.md) |
+
 - To run the site locally: `php -S localhost:8000 -t website website/index.php`.
-- To check it: `scripts/check.sh`. Every pull request runs the same command as `PR check`.
+- To check it: `scripts/check.sh`. Every pull request runs the same command as `PR check`. A failure often names what else the change requires, such as a homepage link, a redirect or the second copy of a skill.
 
 ## Workflow
 
@@ -40,12 +54,12 @@ An explicit assignment (to implement something, write a new chapter, conduct res
 6. Make meaningful commits.
 7. Push the task branch.
 8. If the task already has a PR, update its description and review comment. Otherwise, open one against `main` and post its review comment.
-9. If anything on the site changed, however small, [start a local preview](#previewing-a-change).
+9. If anything on the site changed, however small, run `scripts/preview.sh` to [start a local preview](#previewing-a-change).
 10. Reply with the preview link first, then the PR link and a concise summary. A reply about a site change is incomplete without a preview link that the user can click, and that includes every follow-up.
 
 Handle routine Git decisions yourself. Unless the user asks, leave unrelated PRs alone, including test merges and conflict checks. Ask only when a genuine ambiguity affects the outcome, a historical identity, privacy, publication rights or the safety of existing work.
 
-The user merges. Never push to `main`, force-push, merge a pull request, enable auto-merge, deploy, or change settings or credentials. Merging deploys the live site if the PR changes `website/`, the `Dockerfile` or another path listed in `.github/workflows/build-and-deploy.yml`. If the image starts using a new file, add it to that list in the same PR (see `docs/deployment.md`).
+The user merges. Never push to `main`, force-push, merge a pull request, enable auto-merge, deploy, or change settings or credentials. Merging deploys the live site if the PR changes `website/`, the `Dockerfile` or another path listed in `.github/workflows/build-and-deploy.yml`. If the image starts using a new file, add it to that list in the same PR (see `docs/deployment.md`). `scripts/check.sh` fails if the image copies a file that the list leaves out.
 
 ### Reviewing changes
 
@@ -58,46 +72,23 @@ The user merges. Never push to `main`, force-push, merge a pull request, enable 
 
 The [publication checks](#commits-and-pull-requests) still apply before every push or post.
 
-### Starting, listing and resuming tasks
+### Worktrees
 
-Start `claude` or `codex` in the original checkout as usual and give it the assignment. No flags are needed: the agent creates the worktree. Run these commands there too, with a new `<task>` name for every assignment.
+Every assignment gets its own worktree and branch, made from the original checkout with a new `<task>` name:
 
 ```sh
-# Create a worktree (agents do this themselves)
 git fetch origin
 git worktree add --no-track -b worktree-<task> .claude/worktrees/<task> origin/main
-
-# Continue an open PR whose branch has no worktree yet
-git worktree add .claude/worktrees/<task> <branch>
-
-# List tasks and their PRs
-git worktree list
-gh pr list
-
-# Resume a session
-claude --resume    # Ctrl+W shows sessions from every worktree
-codex resume       # add --all if the session isn't listed
-
-# Once the PR is merged: stop its preview, check, then remove
-pkill -f 'php -S localhost:<port> '
-git -C .claude/worktrees/<task> status --porcelain --ignored --untracked-files=all
-git worktree remove .claude/worktrees/<task>
 ```
 
-Always run that check before removing a worktree: it lists staged, unstaged, untracked and ignored files. If any may be worth keeping and the original checkout has no identical copy, leave the worktree in place and tell the user. Otherwise delete `KEEP.md`, if there is one, and remove the worktree without `--force`. If Claude Code offers to remove a worktree on exit, always keep it and clean up later with the commands above.
+[Tasks and worktrees](docs/tasks.md) has the commands to continue a PR whose branch has no worktree, to list and resume tasks and to clean up after a merge. Never remove a worktree before [its check](docs/tasks.md#remove-a-worktree): removal deletes untracked and ignored files without warning. If Claude Code offers to remove a worktree on exit, always keep it.
 
 ### Previewing a change
 
-After every change to the site, however small, leave it running from the task's worktree so that the user can look at it right away. The port is 8000 plus the PR number, so #34 is at `http://localhost:8034/`.
+After every change to the site, however small, run `scripts/preview.sh` in the task's worktree and put the link it prints first in your reply. It starts the preview unless one is running, on port 8000 plus the PR number, and checks that the changed pages load.
 
-```sh
-lsof -iTCP:<port> -sTCP:LISTEN    # prints nothing if the port is free
-nohup php -S localhost:<port> -t website website/index.php >/dev/null 2>&1 &
-```
-
-- Confirm that the changed pages load, then give the full URL of the page to look at first.
-- Keep the server running when you finish. It serves the worktree's current files, so follow-up changes need only a reload. Start it again if it has stopped.
-- If something else is using the port, leave it alone and pick another free one.
+- To send the user to a particular view, pass its address: `scripts/preview.sh '/eureka/#1893/store'`.
+- Keep the server running when you finish. Run the command again after every follow-up change: it checks the pages and gives that reply its link.
 
 ## Git
 
