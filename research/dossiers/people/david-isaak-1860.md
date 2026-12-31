@@ -18,6 +18,8 @@ related_ids:
   - zion-lutheran-cemetery-eureka
   - charles-mewing-1861
   - mewing-isaak-hardware
+  - charles-n-herreid-1857
+  - die-eureka-post
 places:
   - "Kulm and Sofiental, Bessarabia"
   - "Milltown Township and Scotland, Dakota Territory"

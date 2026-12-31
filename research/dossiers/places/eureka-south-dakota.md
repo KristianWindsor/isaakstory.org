@@ -20,6 +20,10 @@ related_ids:
   - "eureka-city-band"
   - "charles-mewing-1861"
   - "mewing-isaak-hardware"
+  - eureka-lutheran-college
+  - die-eureka-post
+  - eureka-golden-jubilee-1937
+  - charles-n-herreid-1857
 ---
 
 # Eureka, South Dakota
@@ -140,7 +144,7 @@ By 1913 the house at 408 has a longer footprint, with a one-storey rear section.
 
 The 1937 sketch says he decided to relocate in fall 1889 and the original two-room house survived inside the later home. The 1918 German notice gives 1890 for arrival and business founding. The *Post* of December 1905 separates the two, with the move in **1889** and the partnership with Mewing in **1890**.[^family-1905] The funeral account gives the reason for leaving farming but no arrival year. The two notices overlap closely. The sketch also places immigration in 1877 and the German paper in fall 1878, both inconsistent with the April 1878 passenger list.[^david][^herold][^funeral][^mosel]
 
-A one-storey dwelling is on Lot 7 by 1893. In 1898 its number is 501. In 1900 David, Hannah and four children including Albert occupy dwelling 110 in the second ward. Attorney Charles N. Herreid appears in dwelling 108 earlier on the sheet. The Pfeffer group begins after the Fourth Street entries. The census lists daughter Anna, three, born January 1897. Zion’s indexes give Anna Rosette, daughter of David Isaak and Hanna Hetzler, a birth on **19 January 1897**, death on **20 July 1900** and burial the next day. The [age of three years and six months](../people/david-isaak-1860.md#hanna-and-the-five-children) fits the little girl in the census. The sketch’s “in infancy” is too early for her. Richard’s chart lists only the three children named as survivors at David’s funeral.[^sb-1893-2][^sb-1898-2][^c1900-d][^david][^zion][^chart][^funeral]
+A one-storey dwelling is on Lot 7 by 1893. In 1898 its number is 501. In 1900 David, Hannah and four children including Albert occupy dwelling 110 in the second ward. Attorney [Charles N. Herreid](../people/charles-n-herreid-1857.md) appears in dwelling 108 earlier on the sheet. The Pfeffer group begins after the Fourth Street entries. The census lists daughter Anna, three, born January 1897. Zion’s indexes give Anna Rosette, daughter of David Isaak and Hanna Hetzler, a birth on **19 January 1897**, death on **20 July 1900** and burial the next day. The [age of three years and six months](../people/david-isaak-1860.md#hanna-and-the-five-children) fits the little girl in the census. The sketch’s “in infancy” is too early for her. Richard’s chart lists only the three children named as survivors at David’s funeral.[^sb-1893-2][^sb-1898-2][^c1900-d][^david][^zion][^chart][^funeral]
 
 Richard A. Isaak’s chart calls David’s daughter **Josephine** a music teacher. The jubilee book names her as Zion’s organist in 1937.[^zion-book] In **1948** the congregation honored its organist Josephine Isaak for 45 years of service. The [church](zion-lutheran-church-eureka.md) and [cemetery](zion-lutheran-cemetery-eureka.md) have their own dossiers. Zion’s 1964 history puts David on the [committee considering a church building](../people/david-isaak-1860.md#the-funeral-and-the-return-to-camp) in summer **1891**, before the November date of his deed. Neither item gives an address.[^chart][^church][^deed-1891]
 
@@ -459,7 +463,7 @@ The driveway shed is still on the west side, longer than before. The annex on th
 
 ### The college
 
-The main building is gone. The state’s record says work began in autumn 1909. A gymnasium followed in 1917, a house for the president in 1924 and two more houses in 1926. The college closed in 1933.[^college-record] The Good Samaritan Home bought the buildings and opened on 1 November 1934, according to the jubilee book. Another page of the book says 1933. The state’s record says the building reopened as the Eureka Lutheran Home in 1938 and that a new home replaced it in 1989.[^good-samaritan][^college-record] It was listed on the National Register on 25 October 1990, found missing in late 2000 and removed on 25 January 2001.[^college-record]
+For the school itself see [its dossier](../topics/eureka-lutheran-college.md). The main building is gone. The state’s record says work began in autumn 1909. A gymnasium followed in 1917, a house for the president in 1924 and two more houses in 1926. The college closed in 1933.[^college-record] The Good Samaritan Home bought the buildings and opened on 1 November 1934, according to the jubilee book. Another page of the book says 1933. The state’s record says the building reopened as the Eureka Lutheran Home in 1938 and that a new home replaced it in 1989.[^good-samaritan][^college-record] It was listed on the National Register on 25 October 1990, found missing in late 2000 and removed on 25 January 2001.[^college-record]
 
 **The president’s house appears to stand.** The state’s record describes a wood-frame bungalow of a storey and a half with wide bracketed eaves. It counts the house among the few things left on the campus, in a note written while the main building still stood. The 1939 revision of sheet 1 draws the house 33 × 28 feet with a porch on the south. A house east of 4th Street, 1,555 feet east and 1,196 north of Main and Second, has a main part of the same size that overlaps the drawing by 99%.[^sb-1921-1][^college-record]
 
@@ -811,7 +815,7 @@ Page numbers follow the reference collection. Numbers beside museum entries are 
 
 ## Life magazine, 2 August 1937
 
-The four Eureka pages in *Life*, vol. 3, no. 5, form part of a longer feature on wheat. Page 20 is headed “Eureka, S. D. Was Once the World’s Wheat Mart”. The picture credits on p. 68 assign the sequence to Wm. Vandivert except the top of p. 20. Follow the page links or open the [issue](https://books.google.com/books/about/LIFE.html?id=o0UEAAAAMBAJ) and navigate by printed page number. Two photographs from p. 21 are on the site, the [bedside portrait](../people/solomon-isaak-1865.md#the-photograph-in-life) and the [elevator view](#the-firemen-and-the-elevator).[^life-20][^life-68]
+The four Eureka pages in *Life*, vol. 3, no. 5, form part of a longer feature on wheat. For the festival see [the jubilee’s dossier](../events/eureka-golden-jubilee-1937.md). Page 20 is headed “Eureka, S. D. Was Once the World’s Wheat Mart”. The picture credits on p. 68 assign the sequence to Wm. Vandivert except the top of p. 20. Follow the page links or open the [issue](https://books.google.com/books/about/LIFE.html?id=o0UEAAAAMBAJ) and navigate by printed page number. Two photographs from p. 21 are on the site, the [bedside portrait](../people/solomon-isaak-1865.md#the-photograph-in-life) and the [elevator view](#the-firemen-and-the-elevator).[^life-20][^life-68]
 
 | Page | Photograph guide | What to check against the maps |
 |---|---|---|
@@ -874,7 +878,7 @@ The book mentions no liquor vote in 1908 or 1913. Its silence doesn’t rule one
 
 The [council reports in the German *Post*](../../sources/dakota/newspapers/die-eureka-post-isaak-keim-notices-1904-1910.md) give details that the city history leaves out. In June 1905 the council contracted for four cement crossings at Market and Main for $250, 368 feet if the blurred figure is read correctly, and gave the owners of the **windmill and tank on Market Square** a choice between repairing and removing them. It bought a strip four rods wide along the south side of the NW¼ of Section 35, T127N R73W, from Jakob Keim for a road. In December 1904 it insured the fire hall for $1,000. For the school board and the bond vote see [Solomon’s dossier](../people/solomon-isaak-1865.md#a-seat-on-the-city-council).[^council-1905][^school]
 
-**A serial about the town.** On 27 September 1905 the German *Post* began “Die deutschen Ansiedelungen in den Dakotas. Ein Spaziergang durch Eureka” (“The German Settlements in the Dakotas. A Walk through Eureka”), signed Fr. M. for the editor, François Martin, whose family had taken rooms in [David Isaak’s building](mewing-isaak-hardware.md#the-home-upstairs) that July. On 25 October he blamed too much work and too little space for the missing sequels and promised to go on. **He did, and the fifth part is about the Isaaks.**[^walk][^family-1905]
+**A serial about the town.** On 27 September 1905 the German [*Post*](../topics/die-eureka-post.md) began “Die deutschen Ansiedelungen in den Dakotas. Ein Spaziergang durch Eureka” (“The German Settlements in the Dakotas. A Walk through Eureka”), signed Fr. M. for the editor, François Martin, whose family had taken rooms in [David Isaak’s building](mewing-isaak-hardware.md#the-home-upstairs) that July. On 25 October he blamed too much work and too little space for the missing sequels and promised to go on. **He did, and the fifth part has a section on the Isaaks.**[^walk][^family-1905]
 
 | Part | Issue | Subjects |
 |---|---|---|
@@ -883,9 +887,10 @@ The [council reports in the German *Post*](../../sources/dakota/newspapers/die-e
 | III | 8 November 1905, p. 4 | The end of Hepperle’s life and the history of the Catholic church, with pictures of its outside and its altars |
 | V | 20 December 1905, image 8 | Attorney Theo. J. P. Giedt, **[Gottlieb and David Isaak](../../sources/dakota/newspapers/die-eureka-post-1905-12-20-isaak-family.md)**, with a picture of the store, and Fred W. Schamber |
 | VI | 10 January 1906, p. 4 | Julius, Emil and Philipp Schamber |
-| VII and VIII | 21 and 28 March 1906, p. 4 | The newspaper, its owner and its editor |
+| VI again | [14 March 1906, p. 4](https://www.loc.gov/resource/sn99062854/1906-03-14/ed-1/?sp=4) | The *Post* from its founding to Roe’s hiring of Martin, with the [printing office](../../../website/img/photos/1906-eureka-post-print-shop.jpg). See [the history of the paper](../topics/die-eureka-post.md#when-it-began). |
+| VII and VIII | 21 and 28 March 1906, p. 4 | Martin’s trip to Eureka and his life |
 
-Part IV hasn’t been found. It isn’t on any page of 11, 18 or 25 October, 1, 15 or 29 November or 13 December, so it may have been in the issue of 22 November or 6 December, which the film skips. Between 27 December and 28 March the machine-read text shows only parts VI to VIII, and no life of Solomon. The section on the Isaaks calls him only a businessman in Eureka.
+Part IV hasn’t been found. It isn’t on any page of 11, 18 or 25 October, 1, 15 or 29 November or 13 December, so it may have been in the issue of 22 November or 6 December, which the film skips. Between 27 December and 28 March the paper prints VI twice, then VII and VIII, and no life of Solomon. The section on the Isaaks calls him only a businessman in Eureka.
 
 ### News and radio
 

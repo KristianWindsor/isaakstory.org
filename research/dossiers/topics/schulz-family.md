@@ -23,6 +23,7 @@ related_ids:
   - kulm-bessarabia
   - sofiental-bessarabia
   - yankton-dakota-territory
+  - vaderland-1872
 ---
 
 # The Schulz family of Kulm and Hutchinson County

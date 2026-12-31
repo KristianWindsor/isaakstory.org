@@ -72,9 +72,9 @@ In 1909 the city council limited the “self-moving creatures” that had appear
 
 The school bell first rang late in 1888. Mrs. McKeever, the teacher, had 47 pupils, and most of them knew no English. A few years later the school was also teaching it to adults at night. In 1906 the first and only graduate of the tenth grade, David Isaak’s son [Edward](edward-isaak-1889.md), gave a speech on the preservation of Niagara Falls.[^school]
 
-In 1909 a brick school replaced the two-story wooden one. The old building became the [Eureka Creamery](eureka-creamery.md).[^reuse] A Lutheran college opened east of the tracks in 1910 and closed in 1933.[^college]
+In 1909 a brick school replaced the two-story wooden one. The old building became the [Eureka Creamery](eureka-creamery.md).[^reuse] A [Lutheran college](eureka-lutheran-college.md) opened east of the tracks in 1910 and closed in 1933.[^college]
 
-By 1906 there were seven churches, among them [Zion Lutheran Church](zion-lutheran-church-eureka.md), where the Isaaks worshipped. Three weekly newspapers came out, one of them in German.[^directory-1906] The [Congregational church](/eureka/#1921/harrison-108) was a converted store. It had belonged to John Isaak, who left town about 1898. The congregation had it moved from Main Street to Fourth Street in June 1904 and dedicated it that October.[^congregational]
+By 1906 there were seven churches, among them [Zion Lutheran Church](zion-lutheran-church-eureka.md), where the Isaaks worshipped. Three weekly newspapers came out, one of them, [*Die Eureka Post*](die-eureka-post.md), in German.[^directory-1906] The [Congregational church](/eureka/#1921/harrison-108) was a converted store. It had belonged to John Isaak, who left town about 1898. The congregation had it moved from Main Street to Fourth Street in June 1904 and dedicated it that October.[^congregational]
 
 When the trains stopped running for more than a week in the winter of 1917, Edward Isaak and John Gardner kept the town in touch by [wireless](eureka-wireless-station.md).[^wireless]
 
@@ -110,7 +110,7 @@ Johannes Klein, the husband of David’s sister Regina, was a blacksmith and the
 
 Solomon and [John Keim](john-keim-1863.md) began buying grain in 1897. In 1910 Solomon put up [a new elevator](/eureka/#1913/elevator).[^grain]
 
-Solomon and his wife Maria lived at First Avenue and Third Street. Solomon bought [the house](/eureka/#1913/solomon) in 1905. By 1913 it had two stories, and it still stands.[^solomon-house] In 1937, the year of Eureka’s golden jubilee, [*Life* devoted four pages to the town](https://books.google.com/books?id=o0UEAAAAMBAJ&pg=PA20). By 1939 First Avenue had been renamed Isaak Avenue.[^avenue] David’s granddaughter Allegra McBirney spent her early childhood [above the store](mewing-isaak-hardware.md#the-home-upstairs).
+Solomon and his wife Maria lived at First Avenue and Third Street. Solomon bought [the house](/eureka/#1913/solomon) in 1905. By 1913 it had two stories, and it still stands.[^solomon-house] In 1937, the year of Eureka’s [golden jubilee](eureka-golden-jubilee-1937.md), [*Life* devoted four pages to the town](https://books.google.com/books?id=o0UEAAAAMBAJ&pg=PA20). By 1939 First Avenue had been renamed Isaak Avenue.[^avenue] David’s granddaughter Allegra McBirney spent her early childhood [above the store](mewing-isaak-hardware.md#the-home-upstairs).
 
 ## Finding the old town
 

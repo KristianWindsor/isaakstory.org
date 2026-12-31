@@ -39,7 +39,7 @@ In December 1904 Jacob bought Joe Worthy’s place north of Eureka. For $1,000 h
 
 ## John J. Keim
 
-Jacob and Katharina had five children. Their daughter Katharina died before the town’s golden jubilee in 1937. The others were Maria, Lena, Martha and **John J. Keim**, the only son.[^jacob]
+Jacob and Katharina had five children. Their daughter Katharina died before the town’s [golden jubilee](eureka-golden-jubilee-1937.md) in 1937. The others were Maria, Lena, Martha and **John J. Keim**, the only son.[^jacob]
 
 John J. went into business in 1908 with Frederick L. Klein and John P. Kiesz, the husband of his cousin Frieda. He bought his father’s share in 1910. Their firm, Keim, Kiesz & Klein, sold farm implements, flour, feed and grain. Its 15,000-bushel elevator stood south of Main Street.[^jacob][^john][^repair][^map]
 

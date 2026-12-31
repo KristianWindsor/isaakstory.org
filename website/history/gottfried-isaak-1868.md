@@ -9,11 +9,11 @@ facts:
 ---
 # Gottfried Isaak
 
-Gottfried Isaak (1868–1956) emigrated from Bessarabia at seventeen and homesteaded southwest of Kulm, North Dakota, where he farmed for almost fifty years. His father, [Christian Isaak](christian-isaak-1821.md), lived with him in old age. The painter [John T. Isaak](john-t-isaak-1900.md) was his son.
+Gottfried Isaak (1868–1956) emigrated from Bessarabia at seventeen and homesteaded southwest of [Kulm, North Dakota](kulm-north-dakota.md), where he farmed for almost fifty years. His father, [Christian Isaak](christian-isaak-1821.md), lived with him in old age. The painter [John T. Isaak](john-t-isaak-1900.md) was his son.
 
 ## Early life
 
-Gottfried was born in [Kulm](kulm-bessarabia.md), Bessarabia, on September 19, 1868. He was the son of Christian and his second wife, Karoline Kuehn.[^birth] In April 1886 he emigrated with his father, his half-brother [Gottlieb](gottlieb-isaak-1860.md) and Gottlieb’s family. On the train from Baltimore to Dakota Territory the men slept in the aisle and left the seats to the women and children. Gottfried found harvest work near Parkston for 75 cents a day.[^memoir]
+Gottfried was born in [Kulm](kulm-bessarabia.md), Bessarabia, on September 19, 1868. He was the son of Christian and his second wife, Karoline Kuehn.[^birth] In April 1886 he emigrated with his father, his half-brother [Gottlieb](gottlieb-isaak-1860.md) and Gottlieb’s family. On the train from Baltimore to Dakota Territory the men slept in the aisle and left the seats to the women and children. Gottfried found harvest work near [Parkston](parkston-south-dakota.md) for 75 cents a day.[^memoir]
 
 ## Caroline Leischner
 

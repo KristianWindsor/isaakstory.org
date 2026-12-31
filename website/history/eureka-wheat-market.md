@@ -31,7 +31,7 @@ There was another choice at [Eureka Roller Mills](eureka-roller-mills.md). John 
 
 ## How buyers set a price
 
-“Wheat took a tumble Monday and tumbled some more since that day,” the *Eureka Post* reported on March 10, 1905. On March 9 buyers in Eureka paid 90 cents a bushel for No. 1 wheat.[^quotes]
+“Wheat took a tumble Monday and tumbled some more since that day,” the [*Eureka Post*](die-eureka-post.md) reported on March 10, 1905. On March 9 buyers in Eureka paid 90 cents a bushel for No. 1 wheat.[^quotes]
 
 A day earlier, on March 8, the Minneapolis price for wheat in railway cars was 110⅞ cents a bushel for No. 1 Northern and 106⅜ cents for No. 2 Northern. A single grade made a difference of four and a half cents.[^quotes]
 

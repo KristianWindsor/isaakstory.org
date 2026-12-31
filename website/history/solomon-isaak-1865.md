@@ -19,7 +19,7 @@ Solomon Isaak (1865–1941) was a grain merchant in [Eureka, South Dakota](eurek
 
 Solomon was born on February 28, 1865, in [Sofiental, Bessarabia](sofiental-bessarabia.md). His parents, [Gottlieb Isaak](gottlieb-isaak-1834.md) and [Louise Schulz](louise-schulz-isaak-1838.md), rented land there. Solomon was eight when the [harvest failed](sofiental-rent-dispute-1873.md) and his father went 330 rubles into debt.[^dates][^village][^memoir]
 
-He was thirteen when the family reached New York aboard the [*Mosel*](mosel.md#isaak-passengers) on April 13, 1878. They settled near what became Parkston, South Dakota. The children hired out for wages and turned their earnings over to their father. Within four years the family was out of debt.[^ship][^memoir]
+He was thirteen when the family reached New York aboard the [*Mosel*](mosel.md#isaak-passengers) on April 13, 1878. They settled near what became [Parkston, South Dakota](parkston-south-dakota.md). The children hired out for wages and turned their earnings over to their father. Within four years the family was out of debt.[^ship][^memoir]
 
 Solomon went to night school. He also learned to make sorghum syrup. The neighbors grew the cane and had a mill to press it. Solomon knew just how long to boil the juice. Years later he still took pleasure in having been the neighborhood’s “boss syrup maker.”[^sketch]
 

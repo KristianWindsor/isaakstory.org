@@ -13,6 +13,7 @@ related_ids:
   - "johann-isaak-1842"
   - "lydia-winter-1882"
   - "isaak-homesteads-milltown-township"
+  - "parkston-south-dakota"
 dates: "27 June 1852 – 13 January 1907"
 places:
   - "Kulm, Bessarabia"

@@ -18,7 +18,7 @@ August was born on August 20, 1839, in [Kulm](kulm-bessarabia.md) and baptized t
 
 ## Marriage and children
 
-August married Louise Wittchen on November 21, 1858, in the Lutheran parish of Tarutino. He was nineteen and she was twenty-one. Louise was the daughter of Johann Friedrich Wittchen and Regina Pommerink of Kulm.[^marriage][^kulm][^louise]
+August married Louise Wittchen on November 21, 1858, in the Lutheran parish of [Tarutino](tarutino-bessarabia.md). He was nineteen and she was twenty-one. Louise was the daughter of Johann Friedrich Wittchen and Regina Pommerink of Kulm.[^marriage][^kulm][^louise]
 
 Their daughter Wilhelmina was born in Kulm in 1859. Two years later Louise gave birth to another daughter, Louisa, in Josephsdorf. Both girls died there in 1862, Louisa in June and three-year-old Wilhelmina in December. The following June the couple had a son, Johann, known in America as John.[^girls][^john]
 
@@ -32,7 +32,7 @@ Johann, Gottlieb and August all took the [*Mosel*](mosel.md#isaak-passengers) to
 
 The passenger list names six boys with August and Louise. The eldest were Johann, Wilhelm and Gottlieb. The three youngest are listed as Jacob, Gottfried and David. According to a later newspaper account, Gotthilf came to America at four. His name is missing from the family’s entry. He appears as Gothelf in the 1880 census. By then he had a baby brother, Nathaniel, born in Dakota Territory in October 1879.[^ship][^dakota][^press]
 
-August acquired 240 acres in Milltown Township, near present-day Parkston, South Dakota. He bought eighty acres in section 34 and homesteaded another 160 acres there and in section 27 to the north. His land shared a boundary with Gottlieb’s in section 33. The government issued the brothers’ homestead patents on the same day, August 8, 1888.[^patents]
+August acquired 240 acres in Milltown Township, near present-day [Parkston, South Dakota](parkston-south-dakota.md). He bought eighty acres in section 34 and homesteaded another 160 acres there and in section 27 to the north. His land shared a boundary with Gottlieb’s in section 33. The government issued the brothers’ homestead patents on the same day, August 8, 1888.[^patents]
 
 In June 1900 August owned his farm free of mortgage. His sons John, Wilhelm and Gotthilf worked as farm laborers.[^milltown] Wilhelm had married a neighbor’s daughter, Sophia Leischner, in 1885.[^sophia] Her family had crossed on the *Mosel* with Gottlieb’s in April 1878.[^april-party] By 1910 only three of Louise’s eleven children were still living.[^idaho]
 

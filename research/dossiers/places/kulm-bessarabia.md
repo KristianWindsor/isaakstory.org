@@ -26,6 +26,8 @@ related_ids:
   - gottlieb-isaak-1834
   - louise-schulz-isaak-1838
   - sofiental-rent-dispute-1873
+  - tarutino-bessarabia
+  - kulm-north-dakota
 places:
   - "Pidhirne, Odesa region, Ukraine"
 ---

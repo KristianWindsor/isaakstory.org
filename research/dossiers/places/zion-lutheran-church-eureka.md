@@ -13,6 +13,7 @@ related_ids:
   - david-isaak-1860
   - gottlieb-isaak-1834
   - solomon-isaak-1865
+  - eureka-lutheran-college
 dates:
   - "1889-02-03 congregation founded"
   - "1892-06-26 first church dedicated"

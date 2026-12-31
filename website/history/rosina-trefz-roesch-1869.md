@@ -11,7 +11,7 @@ facts:
 ---
 # Rosina Trefz Roesch
 
-Rosina Trefz Roesch (1869–1954) was a shoemaker’s daughter from [Glückstal](glueckstal.md) who came to South Dakota in 1898. Her farm north of Roscoe became the Sunday meeting place for the [Roesch family](roesch-family.md). Three of her grandchildren, Allegra McBirney, Melvin Roesch and Sally Roesch Wagner, left accounts of her life.[^parish][^farm][^memoir][^voices]
+Rosina Trefz Roesch (1869–1954) was a shoemaker’s daughter from [Glückstal](glueckstal.md) who came to South Dakota in 1898. Her farm north of Roscoe became the Sunday meeting place for the [Roesch family](roesch-family.md). Three of her grandchildren, Allegra McBirney, Melvin Roesch and [Sally Roesch Wagner](sally-roesch-wagner-1942.md), left accounts of her life.[^parish][^farm][^memoir][^voices]
 
 ## Two sisters
 

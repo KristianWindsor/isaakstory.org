@@ -50,7 +50,7 @@ Solomon and his partner Sprecher ran the grain warehouse next door.[^plan] In 19
 
 ## The photographs
 
-Two early photographs of the store survive. Neither is dated. The [outside view](../img/photos/1892-eureka-hardware-store.jpg), which *Die Eureka Post* printed in December 1905,[^family-1905] looks past the store to the west. In 1893 three shops stood 25 feet away on that side, and by 1898 there was a grain warehouse.[^maps] The picture shows neither. It was taken either before the shops went up or after they had gone, while Mewing’s name was still on the front.
+Two early photographs of the store survive. Neither is dated. The [outside view](../img/photos/1892-eureka-hardware-store.jpg), which [*Die Eureka Post*](die-eureka-post.md) printed in December 1905,[^family-1905] looks past the store to the west. In 1893 three shops stood 25 feet away on that side, and by 1898 there was a grain warehouse.[^maps] The picture shows neither. It was taken either before the shops went up or after they had gone, while Mewing’s name was still on the front.
 
 Someone later wrote the partners’ names on both pictures in blue. Outside, a line joins “Mewing” to a man in a bowler hat and bow tie, and “D Isaak” is written below [the man in the doorway](david-isaak-1860.md#the-man-in-the-doorway).[^photo][^inside] The 3D town shows the store from [about where the photographer stood](/eureka/#1893/photo/hardware).
 
@@ -94,7 +94,7 @@ By 1921 the shop was a variety store.[^maps] Albert and his wife, [Eva](eva-roes
 
 In 1935 Albert and Eva bought [a store in Cedar Falls, Iowa](apparel-art.md). Edward became sole owner of the Eureka business.[^clipping] He and Hulda managed the newly remodeled store together.[^history][^edward]
 
-For Eureka’s golden jubilee in 1937, the store advertised under all five names it had used since 1890.[^names]
+For Eureka’s [golden jubilee](eureka-golden-jubilee-1937.md) in 1937, the store advertised under all five names it had used since 1890.[^names]
 
 | From | Name |
 |---|---|

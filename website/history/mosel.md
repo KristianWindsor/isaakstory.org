@@ -54,7 +54,7 @@ Three brothers from [Kulm](kulm-bessarabia.md) in Bessarabia took the *Mosel* to
 | March 31, 1878 | April 13, 1878[^herald] | [Gottlieb Isaak](gottlieb-isaak-1834.md), [Louise Schulz](louise-schulz-isaak-1838.md) and nine children | [472 names](../../research/sources/dakota/mosel-1878-04-13-passenger-manifest-formatted.md)[^apr] |
 | October 27, 1878 | November 9, 1878[^nov-herald] | [August Isaac](august-isaak-1839.md), Louise and six sons | [395 names](../../research/sources/dakota/mosel-1878-11-09-passenger-manifest-formatted.md)[^nov] |
 
-[Louise Schulz’s parents](schulz-family.md#aboard-the-mosel) and her brother [Wilhelm Schulz](wilhelm-schulz-1834.md) also made the April crossing. The Tiedes appear immediately before the Schulzes. Farther down, seventeen members of the two Leischner families, entered as *Leuschner*, are followed by the five Radkes. The Simon Schulz aboard was Wilhelm’s son. Louise’s brother [Simon](simon-schulz-1846.md) had crossed on the *Vaderland* in May 1877.[^apr][^simon][^younger]
+[Louise Schulz’s parents](schulz-family.md#aboard-the-mosel) and her brother [Wilhelm Schulz](wilhelm-schulz-1834.md) also made the April crossing. The Tiedes appear immediately before the Schulzes. Farther down, seventeen members of the two Leischner families, entered as *Leuschner*, are followed by the five Radkes. The Simon Schulz aboard was Wilhelm’s son. Louise’s brother [Simon](simon-schulz-1846.md) had crossed on the [*Vaderland*](vaderland.md) in May 1877.[^apr][^simon][^younger]
 
 ## Wreck off the Lizard
 

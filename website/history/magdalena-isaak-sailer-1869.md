@@ -12,7 +12,7 @@ Magdalena Isaak Sailer (1869–1940) found the handwritten [autobiography](gottl
 
 ## From Sofiental to Eureka
 
-Magdalena was born on February 9, 1869, in [Sofiental](sofiental-bessarabia.md), where Gottlieb Isaak and [Louise Schulz](louise-schulz-isaak-1838.md) farmed rented land. On April 13, 1878, she arrived in New York with her parents, [maternal grandparents](schulz-family.md#aboard-the-mosel) and eight brothers and sisters aboard the [*Mosel*](mosel.md#isaak-passengers). The passenger list gives her name as Magdalene, as does the 1880 census of the family farm near present-day Parkston, South Dakota.[^birth][^ship][^farm]
+Magdalena was born on February 9, 1869, in [Sofiental](sofiental-bessarabia.md), where Gottlieb Isaak and [Louise Schulz](louise-schulz-isaak-1838.md) farmed rented land. On April 13, 1878, she arrived in New York with her parents, [maternal grandparents](schulz-family.md#aboard-the-mosel) and eight brothers and sisters aboard the [*Mosel*](mosel.md#isaak-passengers). The passenger list gives her name as Magdalene, as does the 1880 census of the family farm near present-day [Parkston, South Dakota](parkston-south-dakota.md).[^birth][^ship][^farm]
 
 About 1890 she married [Adam Sailer](adam-sailer-1864.md), an immigrant from Crimea. Their eldest child, Albert, was born in Mercer County, North Dakota. In the fall of 1892 the Sailers followed Magdalena’s parents to [Eureka, South Dakota](eureka-south-dakota.md), where Adam joined her brother [David](david-isaak-1860.md) in the [hardware business](mewing-isaak-hardware.md).[^zero][^albert][^account][^shop]
 
@@ -20,7 +20,7 @@ About 1890 she married [Adam Sailer](adam-sailer-1864.md), an immigrant from Cri
 
 By 1900 the Sailers were back in Mercer County. Magdalena’s brother [Daniel Isaak](/family-tree/#person/c162), a mail carrier, lived with them.[^zero] In the spring of 1904 Magdalena and Adam, who was then the county treasurer, took their six children to Eureka to visit her father.[^spring]
 
-When Louise died in May 1905, Magdalena set out from Mannhaven with two children. They reached Eureka on Friday, two days after the funeral. That weekend Magdalena and her brother Emanuel visited their sister Antonia and her husband, [Otto Bruntsch](otto-bruntsch-1874.md), in Jewell, North Dakota.[^visit]
+When Louise died in May 1905, Magdalena set out from [Mannhaven](mannhaven-north-dakota.md) with two children. They reached Eureka on Friday, two days after the funeral. That weekend Magdalena and her brother Emanuel visited their sister Antonia and her husband, [Otto Bruntsch](otto-bruntsch-1874.md), in Jewell, North Dakota.[^visit]
 
 Adam died on April 13, 1910. Nine days later the census taker recorded Magdalena as head of a household of nine. Her children ranged in age from nineteen to two. He entered her occupation as “Administrator.”[^adam][^ten]
 

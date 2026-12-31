@@ -37,7 +37,7 @@ Johann may have farmed north of Scotland, near Daniel Gross. The location of the
 
 ## Children and later life
 
-Lydia married Christian Haag at Scotland in January 1881. They lived south of Tripp before moving to a farm southwest of Parkston, where they lived for the rest of Lydia’s life. She had fifteen children, two of whom died in infancy. Johann and Karoline’s son Henry was born in Hutchinson County in February 1885.[^lydia][^henry]
+Lydia married Christian Haag at Scotland in January 1881. They lived south of Tripp before moving to a farm southwest of [Parkston](parkston-south-dakota.md), where they lived for the rest of Lydia’s life. She had fifteen children, two of whom died in infancy. Johann and Karoline’s son Henry was born in Hutchinson County in February 1885.[^lydia][^henry]
 
 Karoline died in 1888. She had borne twelve children. In 1899 John married Eva Hoffmann, née Neubauer. They lived in the town of Scotland, South Dakota, until her death in July 1920.[^german]
 

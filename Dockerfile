@@ -10,6 +10,7 @@ COPY research/sources/dakota/img/eureka-aerial-photograph-2025/*.jpg research/so
 COPY research/sources/dakota/img/eureka-south-dakota-northwestern-miller-1900/*.jpg research/sources/dakota/img/eureka-south-dakota-northwestern-miller-1900/
 COPY research/sources/dakota/img/eureka-views/*.jpg research/sources/dakota/img/eureka-views/
 COPY research/sources/dakota/img/eureka-1887-1937/p011-edward-isaak.jpg \
+     research/sources/dakota/img/eureka-1887-1937/p012-golden-jubilee-organization.jpg \
      research/sources/dakota/img/eureka-1887-1937/p022-main-street-west.jpg \
      research/sources/dakota/img/eureka-1887-1937/p033-pioneer-fire-department.jpg \
      research/sources/dakota/img/eureka-1887-1937/p034-straub-store.jpg \
@@ -28,6 +29,7 @@ COPY research/sources/dakota/img/eureka-1887-1937/p011-edward-isaak.jpg \
      research/sources/dakota/img/eureka-1887-1937/p200-baptist-church.jpg \
      research/sources/dakota/img/eureka-1887-1937/p203-congregational-church.jpg \
      research/sources/dakota/img/eureka-1887-1937/p204-catholic-church.jpg \
+     research/sources/dakota/img/eureka-1887-1937/p241-lutheran-college.jpg \
      research/sources/dakota/img/eureka-1887-1937/p245-eureka-lake.jpg \
      research/sources/dakota/img/eureka-1887-1937/p265-baseball-and-band.jpg \
      research/sources/dakota/img/eureka-1887-1937/

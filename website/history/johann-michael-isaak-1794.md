@@ -35,7 +35,7 @@ Michel died in August 1831. Flegel gives August 3 and another family history Aug
 
 ## Anna Elisabeth and Georg Roloff
 
-On October 18, 1831, Anna Elisabeth married Georg Roloff, a widower from Tarutino who had three young children.[^roloff] Her son Gottlieb was ten months old. Georg was born in Poland in about 1797 and belonged to house no. 21 in Kulm.[^georg]
+On October 18, 1831, Anna Elisabeth married Georg Roloff, a widower from [Tarutino](tarutino-bessarabia.md) who had three young children.[^roloff] Her son Gottlieb was ten months old. Georg was born in Poland in about 1797 and belonged to house no. 21 in Kulm.[^georg]
 
 Georg and Anna Elisabeth had three sons:
 

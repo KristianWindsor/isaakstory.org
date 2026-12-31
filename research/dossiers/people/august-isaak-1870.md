@@ -12,6 +12,7 @@ related_ids:
   - isaak-family-tree
   - gottlieb-isaak-1834
   - bessarabia-to-dakota-1874
+  - mannhaven-north-dakota
 ---
 
 # August Isaak Jr. and Katharina Breitling

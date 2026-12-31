@@ -68,7 +68,7 @@ The village kept a grain store from 1833, which lent seed and food after bad har
 
 ## Church and school
 
-Kulm belonged to the Lutheran parish of Tarutino, seven miles away. Its first pastor, [Friedrich Schnabel](friedrich-schnabel.md), was arrested during the [uprising at Tarutino](tarutino-uprising-1815.md) in 1815. In 1819 the settlers’ office proposed putting him in charge of the district that included Kulm. The Tarutino parish recorded his death in October 1820.[^pastor]
+Kulm belonged to the Lutheran parish of [Tarutino](tarutino-bessarabia.md), seven miles away. Its first pastor, [Friedrich Schnabel](friedrich-schnabel.md), was arrested during the [uprising at Tarutino](tarutino-uprising-1815.md) in 1815. In 1819 the settlers’ office proposed putting him in charge of the district that included Kulm. The Tarutino parish recorded his death in October 1820.[^pastor]
 
 By the 1860s the pastor came about twelve times a year.[^parish] On other Sundays the schoolteacher read a sermon. He also baptized most of the children and buried most of the dead. Services were held in a stone prayer house from 1831 until a church was dedicated in 1868.[^church]
 
@@ -86,7 +86,7 @@ Cholera killed twenty people in July 1831, and an earthquake in 1839 dried up so
 
 ## Later history
 
-From the 1870s many families left for Dakota Territory, where settlers gave the name Kulm to a town in what is now North Dakota. [Christian Isaak](christian-isaak-1821.md), a nephew of Karl, settled south of it in 1887 with his son [Gottlieb](gottlieb-isaak-1860.md). Bessarabia became Romanian in 1918 and Soviet in June 1940. That fall the remaining Germans were resettled under an agreement between Germany and the Soviet Union. The last service in the church was held on September 29, 1940.[^resettlement]
+From the 1870s many families left for Dakota Territory, where settlers gave the name [Kulm](kulm-north-dakota.md) to a town in what is now North Dakota. [Christian Isaak](christian-isaak-1821.md), a nephew of Karl, settled south of it in 1887 with his son [Gottlieb](gottlieb-isaak-1860.md). Bessarabia became Romanian in 1918 and Soviet in June 1940. That fall the remaining Germans were resettled under an agreement between Germany and the Soviet Union. The last service in the church was held on September 29, 1940.[^resettlement]
 
 ## References
 

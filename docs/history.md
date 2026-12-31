@@ -132,7 +132,7 @@ The filename is permanent. Keep it when a birth year is revised, and change `dat
 
 Check names, dates and claims against the sources. Check that related articles, tree entries and map labels agree, especially about namesakes.
 
-Run `php scripts/check-articles.php`. It reports broken links and citations, missing pictures, alt text or captions, and unknown or shared records. It checks the links in the texts above too. It also notes references that link only to our copy of a source that's online, or only to a dossier. It doesn't contact other websites. A file that isn't a complete article, for example one without a title or with an unknown key, never appears on the site. The check explains why.
+Run `php scripts/check-articles.php`. It reports broken links and citations, missing pictures, alt text or captions, and unknown or shared records. It checks the links in the texts above too. It also notes references that link only to our copy of a source that's online, or only to a dossier. In the articles that your branch changes, it notes each hedge that the [editorial review](#editorial-review) looks for. It doesn't contact other websites. A file that isn't a complete article, for example one without a title or with an unknown key, never appears on the site. The check explains why.
 
 To read it, run `php -S localhost:8000 -t website website/index.php` and open `localhost:8000/history/`. [Gottlieb Isaak](../website/history/gottlieb-isaak-1834.md) shows most of the format in use.
 

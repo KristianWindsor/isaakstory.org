@@ -8,7 +8,7 @@ facts:
 ---
 # Gottlieb Isaak
 
-Gottlieb Isaak (1860–1947) was a farmer and blacksmith who emigrated from Bessarabia in 1886 and homesteaded south of Kulm, North Dakota. He left an account of the journey and his first years on the prairie, published in 1999.[^memoir] He was a son of [Christian Isaak](christian-isaak-1821.md) and a grandson of [Johann Michael Isaak](johann-michael-isaak-1794.md). [Gottlieb Isaak (1834–1921)](gottlieb-isaak-1834.md) was his father’s first cousin.
+Gottlieb Isaak (1860–1947) was a farmer and blacksmith who emigrated from Bessarabia in 1886 and homesteaded south of [Kulm, North Dakota](kulm-north-dakota.md). He left an account of the journey and his first years on the prairie, published in 1999.[^memoir] He was a son of [Christian Isaak](christian-isaak-1821.md) and a grandson of [Johann Michael Isaak](johann-michael-isaak-1794.md). [Gottlieb Isaak (1834–1921)](gottlieb-isaak-1834.md) was his father’s first cousin.
 
 ## Bessarabia
 
@@ -22,7 +22,7 @@ Letters from America told of free land, and Gottlieb feared being drafted into t
 
 They landed at Baltimore at the end of April and boarded a train for Dakota Territory the same night. When they reached Scotland on May 5 he had thirty-five cents left. The trip had cost about 300 rubles, or $150.[^memoir]
 
-Gottlieb’s older brother [Johann](johann-isaak-1852.md) had a homestead near Parkston with a two-story house. The newcomers lived in its summer kitchen. Gottlieb worked in the hay and harvest fields and on threshing crews for 75 cents a day.[^memoir]
+Gottlieb’s older brother [Johann](johann-isaak-1852.md) had a homestead near [Parkston](parkston-south-dakota.md) with a two-story house. The newcomers lived in its summer kitchen. Gottlieb worked in the hay and harvest fields and on threshing crews for 75 cents a day.[^memoir]
 
 ## The homestead
 

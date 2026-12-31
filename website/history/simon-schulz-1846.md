@@ -7,7 +7,7 @@ facts:
 ---
 # Simon Schulz
 
-Simon Schulz was a farmer from [Kulm, Bessarabia](kulm-bessarabia.md). He and his wife Karolina Gross took their five daughters to America in 1877, eleven months before his parents and his sister [Louise Isaak](louise-schulz-isaak-1838.md) arrived.[^vaderland][^mosel] He farmed near the Isaaks in Dakota Territory and retired to Parkston, South Dakota. By 1910 he lived in another Kulm, in North Dakota.[^milltown][^town][^north]
+Simon Schulz was a farmer from [Kulm, Bessarabia](kulm-bessarabia.md). He and his wife Karolina Gross took their five daughters to America in 1877, eleven months before his parents and his sister [Louise Isaak](louise-schulz-isaak-1838.md) arrived.[^vaderland][^mosel] He farmed near the Isaaks in Dakota Territory and retired to [Parkston, South Dakota](parkston-south-dakota.md). By 1910 he lived in another [Kulm, in North Dakota](kulm-north-dakota.md).[^milltown][^town][^north]
 
 ## The tenant villages
 
@@ -17,7 +17,7 @@ By May 1874, when Maria was born, the family lived at [Sofiental](sofiental-bess
 
 ## On the Vaderland
 
-The *Vaderland* sailed from Antwerp on May 2, 1877. Simon was thirty and Karolina twenty-six. They traveled in steerage with Wilhelmine, nine, Magdalena, seven, Emilie, four, Maria, three, and Augusta, one. Martin and Dorothea Herrmann of Sofiental were on the same ship. They reached New York on May 16.[^vaderland][^sofia][^girls]
+The [*Vaderland*](vaderland.md) sailed from Antwerp on May 2, 1877. Simon was thirty and Karolina twenty-six. They traveled in steerage with Wilhelmine, nine, Magdalena, seven, Emilie, four, Maria, three, and Augusta, one. Martin and Dorothea Herrmann of Sofiental were on the same ship. They reached New York on May 16.[^vaderland][^sofia][^girls]
 
 When the [*Mosel*](mosel.md#isaak-passengers) arrived the following April, it too carried a Simon Schulz. He was the teenage son of Simon’s older brother [Wilhelm](wilhelm-schulz-1834.md).[^mosel][^wilhelm] Gottlieb’s brother [Johann Isaak](johann-isaak-1842.md) met the Isaaks at Yankton and gave them shelter.[^memoir]
 
