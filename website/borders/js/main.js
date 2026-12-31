@@ -77,6 +77,8 @@ if (globe) {
     layout();
 }
 
+// The names are placed afresh once the globe has stood still for a moment. Until then they travel with it
+let shown = '', settled = true, settling = 0;
 function frame(time) {
     requestAnimationFrame(frame);
     if (!globe?.view.width || document.hidden) return;
@@ -85,7 +87,14 @@ function frame(time) {
     dirty = false;
     globe.update(time);
     globe.render();
-    labels.draw(year);
+    const { lon, lat, span } = globe.view.now, view = [lon, lat, span, globe.view.width, globe.view.height].join();
+    if (view !== shown) {
+        shown = view;
+        settled = false;
+        clearTimeout(settling);
+        settling = setTimeout(() => { settled = true; redraw(); }, 180);
+    }
+    labels.draw(year, !settled);
     tell();
 }
 requestAnimationFrame(frame);

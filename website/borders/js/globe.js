@@ -406,8 +406,11 @@ export class Globe {
     }
 
     /** The screen position of a point [longitude, latitude], or null beyond the horizon */
-    toScreen(at) {
-        const p = vector(at), { view } = this;
+    toScreen(at) { return this.screenOf(vector(at)); }
+
+    /** The same for a point of the globe given as a vector */
+    screenOf(p) {
+        const { view } = this;
         if (dot(p, view.eye) < 1) return null;
         const v = new THREE.Vector3(...p).project(view.camera);
         return [(v.x + 1) / 2 * view.width, (1 - v.y) / 2 * view.height];

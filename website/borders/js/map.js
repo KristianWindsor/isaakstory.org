@@ -1,5 +1,6 @@
 // The map's colors, and what is drawn over the globe: the names of states and provinces, towns, and the family.
 import { inYear } from './geo.js';
+import { vector } from '/globe/js/geo.js';
 import { CELL, Taken, USED, findRoom } from './labels.js';
 
 // Muted tints of seven hues, as on an old hand-colored atlas. Neighbors differ in lightness as well as hue, so that
@@ -42,6 +43,17 @@ export function stripes(ctx, own, scale = 1) {
     }
     c.stroke();
     return ctx.createPattern(tile, 'repeat');
+}
+
+// A town's dot
+function town(ctx, x, y) {
+    ctx.beginPath();
+    ctx.arc(x, y, 2.5, 0, 7);
+    ctx.fillStyle = PAPER;
+    ctx.fill();
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = DARK;
+    ctx.stroke();
 }
 
 // Marks a family place with a ring of radius r, like the places on the globe
@@ -130,12 +142,19 @@ export class Labels {
 
     toScreen(at) { return this.globe.toScreen(at); }
 
-    draw(year) {
+    /**
+     * While the globe moves, the names stay where they were last placed and travel with the land: each is tied to
+     * the point of the globe under it. Once the globe stands still they are placed afresh.
+     */
+    draw(year, moving = false) {
         const { ctx, globe, dpr } = this, units = globe.units;
         ctx.setTransform(1, 0, 0, 1, 0, 0);
         ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         if (!units) return;
+        const follow = moving && this.placed;
+        this.recorded = follow ? null : [];
+        this.anchor = null;
         const taken = new Taken();
         const mark = (x, y, size, m, pad = 2) => taken.add(x - m.width * size / 2 - pad, y - m.height * size / 2 - pad,
             x + m.width * size / 2 + pad, y + m.height * size / 2 + pad);
@@ -179,8 +198,17 @@ export class Labels {
             taken.add(m.x - 5, m.head, m.x + 5, m.y + 3);
         }
         this.markers = [...homes, ...rings];
+        if (follow) {
+            for (const item of this.placed) {
+                const spot = globe.screenOf(item.p);
+                if (!spot) continue;
+                if (item.dot) town(ctx, ...spot);
+                else this.write(item.lines, spot[0] + item.dx, spot[1] + item.dy, item.size, item.style, item.ink, item.spacing);
+            }
+            return;
+        }
         // A family place stands in for a town under its marker, as Brandenburg does for Berlin
-        const towns = this.cities.map(city => ({ rank: city.rank, name: inYear(city.names, year), spot: this.toScreen(city.at) }))
+        const towns = this.cities.map(city => ({ rank: city.rank, name: inYear(city.names, year), at: city.at, spot: this.toScreen(city.at) }))
             .filter(({ name, rank, spot }) => name && rank <= this.rank && spot && within(spot, 0)
                 && !this.markers.some(m => Math.hypot(m.x - spot[0], m.y - spot[1]) < m.r + 2));
         // Country names keep clear of the main towns if the map is wide enough
@@ -200,26 +228,25 @@ export class Labels {
             : { max: 14, min: 9.5, style: '', ink: '#4a3c2e' }, taken, mark);
         for (const m of this.markers) {
             const here = m.home ? globe.at(m.at) : null, land = here?.atlas ? nameOf(globe.pieceOf(here)) : null;
+            this.anchor = { p: vector(m.at), x: m.x, y: m.y };
             this.nameMarker(m, gap(m.x, m.y, m.home ? 6 : m.r + 4), named.includes(land) ? null : land, taken);
         }
         // Towns, unless there is no room for the name
-        for (const town of towns) {
-            const { name, spot: [x, y] } = town;
-            if (!kept.includes(town) && !taken.free(x - 3, y - 3, x + 3, y + 3) || !this.beside(name, x, y, gap(x, y, 6), 12, '', taken)) continue;
-            ctx.beginPath();
-            ctx.arc(x, y, 2.5, 0, 7);
-            ctx.fillStyle = PAPER;
-            ctx.fill();
-            ctx.lineWidth = 1.5;
-            ctx.strokeStyle = DARK;
-            ctx.stroke();
+        for (const place of towns) {
+            const { name, spot: [x, y], at } = place;
+            this.anchor = { p: vector(at), x, y };
+            if (!kept.includes(place) && !taken.free(x - 3, y - 3, x + 3, y + 3) || !this.beside(name, x, y, gap(x, y, 6), 12, '', taken)) continue;
+            town(ctx, x, y);
+            this.recorded.push({ p: vector(at), dot: true });
             taken.add(x - 4, y - 4, x + 4, y + 4);
         }
         // Provinces, once they are big enough to read
+        this.anchor = null;
         if (scale > .2) this.names(i => {
             const { territory, atlas } = units[i], t = atlas.territories[territory];
             return t ? t.replace(/ \(.*\)$/, '') : null;
         }, () => ({ max: 12.5, min: 9.5, style: 'italic', ink: QUIET }), taken, mark);
+        this.placed = this.recorded;
     }
 
     // Write the names of areas where they fit, and return those names
@@ -251,9 +278,14 @@ export class Labels {
         return [...found.keys()].map(id => keys[id]);
     }
 
-    // `spacing` is the room between letters, in parts of the size
+    // `spacing` is the room between letters, in parts of the size. A name written while placing the names is kept,
+    // tied to the point of the globe it belongs to: `anchor`, or else the one under it
     write(lines, x, y, size, style = '', ink = INK, spacing = 0) {
         const { ctx } = this;
+        if (this.recorded) {
+            const tie = this.anchor ?? { p: this.globe.view.pick(x, y), x, y };
+            if (tie.p) this.recorded.push({ p: tie.p, dx: x - tie.x, dy: y - tie.y, lines, size, style, ink, spacing });
+        }
         ctx.font = `${style} ${size}px ${FAMILIES}`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
