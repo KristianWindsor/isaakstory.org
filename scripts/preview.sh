@@ -29,7 +29,9 @@ fingerprint() {
 }
 nothing=$(git hash-object --stdin </dev/null)
 loads() { curl -fsS -o /dev/null --max-time 20 "http://localhost:$port${1%%#*}"; }
-running() { [[ $pid == [0-9]* && -n $port ]] && kill -0 "$pid" 2>/dev/null && loads /style.css 2>/dev/null; }
+# The saved number may by now belong to another program, so ask what runs under it
+ours() { [[ $pid == [0-9]* && -n $port && $(ps -p "$pid" -o command= 2>/dev/null) == *"php -S localhost:$port "* ]]; }
+running() { ours && loads /style.css 2>/dev/null; }
 
 case ${1:-} in
 --status)
@@ -50,7 +52,7 @@ case ${1:-} in
     exit 0
     ;;
 --stop)
-    if [[ $pid == [0-9]* ]] && kill "$pid" 2>/dev/null; then echo "Stopped the preview on port $port"; fi
+    if ours && kill "$pid" 2>/dev/null; then echo "Stopped the preview on port $port"; fi
     pid=stopped shown=$(fingerprint) linked=yes # nothing more is owed until the site changes again
     save
     exit 0
@@ -77,14 +79,20 @@ if ! running; then
         start "$free" || { echo "FAIL: the site doesn't start. Try: php -S localhost:$free -t website website/index.php" >&2; exit 1; }
     fi
     linked=''
+    save # now, so that a run that fails below finds this server again
 fi
 
-# A page for each changed file, the most particular first: its article or chapter, its part of the site, the homepage
+# The homepage has to work whatever changed
+loads / 2>/dev/null || { echo "FAIL: http://localhost:$port/ doesn't load" >&2; exit 1; }
+# A page for each changed file, the most particular first: its article or chapter, its part of the site if that has
+# a page of its own, and otherwise the homepage
 pages=$(changed --diff-filter=d | while IFS= read -r -d '' file; do
+    part=${file#website/} && part=${part%%/*}
     case $file in
     website/history/*.md) echo "1 /history/$(basename "$file" .md)" ;;
     website/novel/chapter*.md) echo "1 /novel/$(basename "$file" .md)" ;;
-    website/*/*) part=${file#website/} && echo "2 /${part%%/*}/" ;;
+    website/history/*) echo "2 /history/" ;;
+    website/*/*) if [[ -f website/$part/index.html ]]; then echo "2 /$part/"; else echo "3 /"; fi ;;
     *) echo "3 /" ;;
     esac
 done | sort -s -k1,1 | cut -d' ' -f2 | awk '!seen[$0]++')
@@ -92,14 +100,9 @@ urls=()
 set -f # the pages are words to split, not patterns
 for page in ${1:+"$1"} $pages; do
     if ! loads "$page" 2>/dev/null; then
-        case $page in
-        /history/?* | /novel/?* | "${1:-}")
-            echo "FAIL: http://localhost:$port$page doesn't load" >&2
-            [[ $page != /history/* ]] || echo "php scripts/check-articles.php says why an article isn't published" >&2
-            exit 1
-            ;;
-        esac
-        page=/ # a folder of pictures, styles or code has no page of its own
+        echo "FAIL: http://localhost:$port$page doesn't load" >&2
+        [[ $page != /history/?* ]] || echo "php scripts/check-articles.php says why an article isn't published" >&2
+        exit 1
     fi
     [[ " ${urls[*]-} " == *" http://localhost:$port$page "* ]] || urls+=("http://localhost:$port$page")
 done

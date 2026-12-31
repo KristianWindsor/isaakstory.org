@@ -5,7 +5,7 @@ Claude Code and Codex follow the same instructions. [AGENTS.md](../AGENTS.md) is
 - A rule for one part of the repo goes in that part's guide, which needs a row in the [map](../AGENTS.md#map).
 - A rule that a script can test goes in `scripts/check.sh`, with a message that names the fix.
 - A step that a command can do goes in a script, like `scripts/preview.sh`.
-- A step that keeps being skipped at the end of a long task needs a trigger there, such as a line in a script's output or the hook below. Repeating it in AGENTS.md doesn't help.
+- A step that keeps being skipped at the end of a long task needs a trigger there, such as a line in a script's output. Repeating it in AGENTS.md doesn't help.
 
 ## What loads when
 
@@ -16,7 +16,7 @@ Claude Code and Codex follow the same instructions. [AGENTS.md](../AGENTS.md) is
 | A guide in `docs/` | Both | When the map, a skill or another guide sends the agent to it |
 | A skill, kept in `.claude/skills/` and again in `.agents/skills/` | Both | When its description fits the request |
 | `.claude/rules/*.md` | Claude Code | When it opens a file that matches the rule's `paths`. Codex has no such trigger, so a skill and its guide have to work without the reminder |
-| `scripts/stop-hook.php`, named in `.claude/settings.json` and `.codex/hooks.json` | Both | Whenever a turn ends |
+| `scripts/stop-hook.php`, named in `.claude/settings.json` | Claude Code | Whenever a turn ends |
 
 ## Keep them in step
 
@@ -28,10 +28,10 @@ Claude Code and Codex follow the same instructions. [AGENTS.md](../AGENTS.md) is
 
 ## The hook
 
-[stop-hook.php](../scripts/stop-hook.php) gets the event as JSON on stdin. It finds the task's worktree from the session's directory or, if that is the original checkout, from the transcript. It asks `scripts/preview.sh --status` there and prints a decision only to send the agent back. To see what it would say, run this in the task's worktree:
+[stop-hook.php](../scripts/stop-hook.php) gets the event as JSON on stdin. If the session stands in a task's worktree, it asks `scripts/preview.sh --status` there. It prints a decision only to send the agent back: the site has changed since the last preview, or no reply has given the link yet. It never acts in the original checkout. To see what it would say, run this in the task's worktree:
 
 ```sh
 echo '{"last_assistant_message": "Done."}' | php scripts/stop-hook.php
 ```
 
-Codex runs a new or changed hook only after the user has approved it under `/hooks`. Claude Code picks up a change to `.claude/settings.json` by itself.
+Codex has no copy of the hook. Its hooks report the session's working directory, which stays the original checkout here, so the hook couldn't tell which task a Codex session belongs to without guessing. There the reminder in the output of `scripts/preview.sh` has to do.
