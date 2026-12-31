@@ -14,19 +14,19 @@ IsaakStory.org researches the German Lutheran Isaak family’s migration from Pr
 
 ### Map
 
-Find what you are about to change and read its guide in full first, from the task's worktree. The rules for each part of the repo are written only in its guide.
+Find what you are about to change. Read the sections of its guide that apply to the task, from the task's worktree, or the ones that its skill names. Where a row says “in full”, read all of it.
 
 | To work on | Files | Read first |
 |---|---|---|
 | **Research.** An assignment extends a tracked dossier and preserves selected sources | `research/dossiers/`, `research/sources/` | [Evidence rules](research/AGENTS.md), then [procedure](research/PROCEDURE.md), in full and one at a time. Skill: `research` |
-| **Encyclopedia.** Merging an article publishes it | `website/history/<slug>.md` | [Article guide](docs/history.md). Skill: `write-article` |
+| **Encyclopedia.** Merging an article publishes it | `website/history/<slug>.md` | [Article guide](docs/history.md), in full. Skill: `write-article` |
 | **Novel.** Historical fiction: research leaves its prose alone unless the user asks for [corrections](docs/novel.md#correct-a-historical-error) | `website/novel/chapterNN-slug.md` | [Novel guide](docs/novel.md), [revision guide](docs/revising-chapters.md). Skills: `outline-chapter`, `write-chapter` |
 | **3D town of Eureka** and its guided tour | `website/eureka/` | [Town guide](docs/eureka.md). Skill: `edit-tour` |
 | **Family tree** | `website/family-tree/` | [Tree guide](docs/family-tree.md), [family connections](docs/family-connections.md) |
 | **Border map** | `website/borders/` | [Border map guide](docs/borders.md) |
 | **1880 county map** | `website/dakota/` | [County map guide](docs/dakota.md) |
 | **Migration globe** | `website/globe/` | [Globe guide](docs/globe.md) |
-| **Homepage** | `website/index.php`, `website/home/` | [Homepage guide](docs/homepage.md) |
+| **Homepage** and the About page | `website/index.php`, `website/home/`, `website/about/` | [Homepage guide](docs/homepage.md) |
 | **Addresses** of new, renamed and removed pages | `website/redirects.php`, `scripts/old-urls.txt` | [Keeping old links working](docs/addresses.md) |
 | **Photographs** and how files reach the browser | `website/img/`, `website/lib/assets.php` | [How the site loads quickly](docs/loading.md) |
 | **Checks and deployment** | `scripts/`, `Dockerfile`, `.github/workflows/`, `k8s/` | [Checks and deployment](docs/deployment.md) |
