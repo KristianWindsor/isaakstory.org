@@ -15,6 +15,8 @@ related_ids:
   - isaak-family-tree
   - bessarabia-to-dakota-1874
   - isaak-homesteads-milltown-township
+  - parkston-south-dakota
+  - tarutino-bessarabia
 ---
 
 # August Isaak Sr. and Christine Ziegler

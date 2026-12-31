@@ -29,7 +29,7 @@ By June 1880 Wilhelm and Susanne had a daughter born in Dakota, six-month-old Ma
 
 Wilhelm’s 160 acres stretched a mile east to west across section 32. On August 3, 1888, he received title to that strip. The adjoining 160 acres to the north went to Schulz heirs the same day, possibly the heirs of his father Johann. Both strips met the western boundary of [David’s homestead](schulz-family.md#the-farms-in-dakota).[^land][^atlas]
 
-Two of Wilhelm’s sons raised families in Milltown. Simon married Magdalena Sprecher and Salomon married Theresa Brost. In both 1900 and 1910 the brothers farmed there. Their uncle Simon had retired to Parkston by 1900. Ten years later he lived in [Kulm, North Dakota](simon-schulz-1846.md#kulm-north-dakota).[^sons][^grandchildren][^retirement]
+Two of Wilhelm’s sons raised families in Milltown. Simon married Magdalena Sprecher and Salomon married Theresa Brost. In both 1900 and 1910 the brothers farmed there. Their uncle Simon had retired to [Parkston](parkston-south-dakota.md) by 1900. Ten years later he lived in [Kulm, North Dakota](simon-schulz-1846.md#kulm-north-dakota).[^sons][^grandchildren][^retirement]
 
 ## Last years
 

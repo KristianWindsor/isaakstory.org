@@ -11,6 +11,7 @@ related_ids:
   - "john-t-isaak-1900"
   - "christian-isaak-1821"
   - "karoline-kuehn-weikum-isaak-1823"
+  - "kulm-north-dakota"
 dates: "19 September 1868 – 16 September 1956"
 places:
   - "Kulm, Bessarabia"

@@ -10,9 +10,9 @@ Richard A. Isaak (1894–1977) was a North Dakota merchant who compiled a family
 
 ## From Parkston to Bismarck
 
-Richard was born at Parkston, South Dakota, on September 2, 1894, the second son of [August Isaak Jr.](august-isaak-1870.md) and Katharina Breitling. He was nineteen days old when the family set out [by covered wagon for Mercer County](august-isaak-1870.md#the-road-to-mercer-county), North Dakota. Years later he made a model of the wagon, complete with horses, harnesses and figures of his parents, his brother David and himself.[^birth][^father][^jubilee]
+Richard was born at [Parkston, South Dakota](parkston-south-dakota.md), on September 2, 1894, the second son of [August Isaak Jr.](august-isaak-1870.md) and Katharina Breitling. He was nineteen days old when the family set out [by covered wagon for Mercer County](august-isaak-1870.md#the-road-to-mercer-county), North Dakota. Years later he made a model of the wagon, complete with horses, harnesses and figures of his parents, his brother David and himself.[^birth][^father][^jubilee]
 
-Richard began school at five in his own home. The teacher lived with the family during the six-month school year. Richard later attended college in [Eureka, South Dakota](eureka-south-dakota.md), where he learned penmanship.[^jubilee]
+Richard began school at five in his own home. The teacher lived with the family during the six-month school year. Richard later attended [the college](eureka-lutheran-college.md) in [Eureka, South Dakota](eureka-south-dakota.md), where he learned penmanship.[^jubilee]
 
 On June 3, 1917, Richard married Katherine Buchfink in Stanton. They farmed about seven miles north of Krem. In the early 1920s Richard and his father went into business in Krem selling Star automobiles and Case farm machinery. They employed two mechanics. Katherine, known as Katie, sewed for customers in Krem and later in Hazen.[^chart][^jubilee]
 

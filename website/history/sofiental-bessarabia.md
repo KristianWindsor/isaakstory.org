@@ -57,7 +57,7 @@ The danger became plain in 1873, when drought destroyed the harvest and the tena
 
 ## Leaving
 
-Several families who had lived in Sofiental emigrated to Dakota Territory in the 1870s. [Daniel and Dorothea Schulz](schulz-family.md#who-went-ahead) settled near the future town of Menno in 1874.[^menno] Gottlieb’s brother [Johann](johann-isaak-1842.md) emigrated in 1876. Simon Schulz and Martin Herrmann crossed with their families on the *Vaderland* in May 1877. Gottlieb, Louise and nine children followed on the [*Mosel*](mosel.md#isaak-passengers) in 1878.[^departures] Other tenants looked for land closer by. Fourteen of them founded the village of Pawlowka, also in Bessarabia, in 1888.[^pawlowka]
+Several families who had lived in Sofiental emigrated to Dakota Territory in the 1870s. [Daniel and Dorothea Schulz](schulz-family.md#who-went-ahead) settled near the future town of Menno in 1874.[^menno] Gottlieb’s brother [Johann](johann-isaak-1842.md) emigrated in 1876. Simon Schulz and Martin Herrmann crossed with their families on the [*Vaderland*](vaderland.md) in May 1877. Gottlieb, Louise and nine children followed on the [*Mosel*](mosel.md#isaak-passengers) in 1878.[^departures] Other tenants looked for land closer by. Fourteen of them founded the village of Pawlowka, also in Bessarabia, in 1888.[^pawlowka]
 
 ## Sale and later history
 

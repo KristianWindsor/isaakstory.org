@@ -13,6 +13,7 @@ related_ids:
   - mewing-isaak-hardware
   - zion-lutheran-church-eureka
   - zion-lutheran-cemetery-eureka
+  - eureka-lutheran-college
 places:
   - Hutchinson County, Dakota Territory
   - Eureka, South Dakota

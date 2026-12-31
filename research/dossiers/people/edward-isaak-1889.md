@@ -17,6 +17,7 @@ related_ids:
   - eureka-south-dakota
   - solomon-isaak-1865
   - eureka-city-band
+  - eureka-golden-jubilee-1937
 places:
   - Eureka, South Dakota
   - Chicago, Illinois

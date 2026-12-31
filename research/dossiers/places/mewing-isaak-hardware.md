@@ -18,6 +18,7 @@ related_ids:
   - gottlieb-isaak-1834
   - solomon-isaak-1865
   - eureka-south-dakota
+  - die-eureka-post
 ---
 
 # Mewing & Isaak Hardware

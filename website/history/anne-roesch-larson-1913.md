@@ -16,7 +16,7 @@ Anna Roesch was born on April 13, 1913, on the family farm north of Roscoe. Her 
 
 Anne married Lars Larson, a railroad man, and lived in Aberdeen. Her nephew Melvin remembered her spending twenty-five years helping customers at Kessler’s. She taught Sunday school and kept track of her many nieces and nephews. If Melvin wanted to know how his cousin Allegra was doing, he knew he could call Aunt Annie.[^melvin][^papers]
 
-Her niece Sally Roesch Wagner remembered Anne’s garden and her determination to make use of every bit of food. What the family could not eat a second time went into the compost. Anne explained that she could never waste a crust because her father had gone hungry as a boy.[^sally]
+Her niece [Sally Roesch Wagner](sally-roesch-wagner-1942.md) remembered Anne’s garden and her determination to make use of every bit of food. What the family could not eat a second time went into the compost. Anne explained that she could never waste a crust because her father had gone hungry as a boy.[^sally]
 
 Anne died in September 2003.[^death]
 

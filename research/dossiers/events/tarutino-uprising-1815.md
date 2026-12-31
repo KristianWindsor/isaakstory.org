@@ -19,13 +19,14 @@ related_ids:
   - founding-of-kulm-1815
   - kulm-bessarabia
   - karl-isaak-1796
+  - tarutino-bessarabia
 ---
 
 # The Tarutino uprising and the fate of Pastor Friedrich Schnabel
 
 Last researched 2026-12-29.
 
-**The likely incident took place at Elisabeth, later Tarutino, ten versts from Kulm.** In 1815 settlers resisted the officials in charge of their supplies. General Ivan Harting brought troops, punished four alleged leaders and arrested the Lutheran pastor, Friedrich Schnabel. There is strong evidence that Schnabel helped organize resistance. He probably returned to the colonies before his death in October 1820. The account of five uninterrupted years in prison is difficult to reconcile with the settlers’ office records and the parish evidence. A formal acquittal in 1816 remains unproved.[^case][^troops][^office][^death][^distance]
+**The likely incident took place at Elisabeth, later [Tarutino](../places/tarutino-bessarabia.md), ten versts from Kulm.** In 1815 settlers resisted the officials in charge of their supplies. General Ivan Harting brought troops, punished four alleged leaders and arrested the Lutheran pastor, Friedrich Schnabel. There is strong evidence that Schnabel helped organize resistance. He probably returned to the colonies before his death in October 1820. The account of five uninterrupted years in prison is difficult to reconcile with the settlers’ office records and the parish evidence. A formal acquittal in 1816 remains unproved.[^case][^troops][^office][^death][^distance]
 
 **Resume here.** Obtain the last papers in Russian State Historical Archive (RGIA) **383/29/407**, especially after leaf 55 through 109 and the closing action of March 1821. Look for dates of custody, bail, transfer, permission to resume duties, sentence or termination on death. In parallel check the actual Tarutino book behind **1768270 item 3 p. 6** for the October date, column headings, place and any cause of death.[^case][^death][^leipzig]
 

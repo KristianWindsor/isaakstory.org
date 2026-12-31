@@ -24,7 +24,7 @@ On May 3, 1922, seventeen women gathered at the Wenger Hotel to establish an aux
 
 Rose and August’s daughter Virginia was born on November 17, 1924. In [a letter to Jakob](rosina-trefz-roesch-1869.md#a-letter-to-jakob), probably written eight days later, Rose’s mother described a visit to her daughter after the birth of a little girl. By 1930 three daughters lived with the Schumachers in Eureka.[^letter][^family]
 
-Rose belonged to the Ladies Aid of [Zion Lutheran Church](zion-lutheran-church-eureka.md). August compiled the church history for Eureka’s golden jubilee in 1937.[^aid]
+Rose belonged to the Ladies Aid of [Zion Lutheran Church](zion-lutheran-church-eureka.md). August compiled the church history for Eureka’s [golden jubilee](eureka-golden-jubilee-1937.md) in 1937.[^aid]
 
 ![Women in four rows pose in front of a curtain, with ten seated in front](../../research/sources/dakota/img/eureka-1887-1937/p197-lutheran-ladies-aid.jpg)
 

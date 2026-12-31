@@ -22,7 +22,7 @@ On May 29, 1845, Christian married Wilhelmine Selcho.[^marriage] She was born in
 | Caroline | July 23, 1846 | Married Gottlieb Mueller in 1864. Died at Gnadenfeld in 1896 |
 | Johann | October 27, 1848 | Died November 24, 1848 |
 | Daniel | December 9, 1849 | Married Louise Hinz. Died in Kulm on May 1, 1879 |
-| [Johann (John)](johann-isaak-1852.md) | June 27, 1852 | Emigrated in 1880. Farmed near Parkston, South Dakota. Died January 13, 1907 |
+| [Johann (John)](johann-isaak-1852.md) | June 27, 1852 | Emigrated in 1880. Farmed near [Parkston, South Dakota](parkston-south-dakota.md). Died January 13, 1907 |
 | Christina | December 25, 1854 | Married Gottfried Steltzer in 1878 |
 | Christian | January 21, 1858 | Died May 30, 1862 |
 | [Gottlieb](gottlieb-isaak-1860.md) | June or July 1860 | Emigrated in 1886. Died at Kulm, North Dakota, in 1947 |
@@ -43,7 +43,7 @@ The family spent the first winter in the summer kitchen on Johann’s farm. In M
 
 ## Later years
 
-“Here is land enough for my children’s children’s children,” Christian is said to have remarked when he saw the prairie. He taught Gottlieb the blacksmith’s trade and joined the Seventh-day Adventist church twelve miles south of Kulm, North Dakota.[^kulm]
+“Here is land enough for my children’s children’s children,” Christian is said to have remarked when he saw the prairie. He taught Gottlieb the blacksmith’s trade and joined the Seventh-day Adventist church twelve miles south of [Kulm, North Dakota](kulm-north-dakota.md).[^kulm]
 
 He made his home with Gottfried. In June 1900, at 79, he was living there with Gottfried, Gottfried’s wife [Caroline Leischner](gottfried-isaak-1868.md#caroline-leischner) and four of their children. Christian could read and write but spoke no English.[^census] He often walked the seven miles to Gottlieb’s farm and preferred oxen to horses. In 1909 his grandson Otto drove him home in an automobile, the first he had seen.[^kulm]
 

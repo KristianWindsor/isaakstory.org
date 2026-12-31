@@ -11,7 +11,7 @@ John T. Isaak (1900–1974) was a house painter from McIntosh County, North Dako
 
 ## Early life
 
-John was born on December 26, 1900, on his parents’ homestead southwest of Kulm, North Dakota.[^birth][^census10] [Gottfried Isaak](gottfried-isaak-1868.md) and Caroline Leischner had both come from Bessarabia in the 1880s. John spoke German as a boy. His grandfather [Christian](christian-isaak-1821.md) lived with the family. At nineteen John was still on the farm.[^census00][^census20]
+John was born on December 26, 1900, on his parents’ homestead southwest of [Kulm, North Dakota](kulm-north-dakota.md).[^birth][^census10] [Gottfried Isaak](gottfried-isaak-1868.md) and Caroline Leischner had both come from Bessarabia in the 1880s. John spoke German as a boy. His grandfather [Christian](christian-isaak-1821.md) lived with the family. At nineteen John was still on the farm.[^census00][^census20]
 
 ## Marriage and family
 
