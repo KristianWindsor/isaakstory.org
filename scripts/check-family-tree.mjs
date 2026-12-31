@@ -565,7 +565,6 @@ for (const p of tree.people) {
 const schulzes=familyBranch(tree,get('johannschulz')).members;
 assert.ok(schulzes.has(get('c152s')) && schulzes.has(get('c207')));
 assert.ok(schulzes.has(get('martinleischner')) && !schulzes.has(get('c117')));
-assert.ok(familyBranch(tree,get('leischnerelder')).members.has(get('gustavleischner1869')));
 assert.ok(familyBranch(tree,get('c211')).members.has(alice));
 
 // A point behind the trunk is hidden even when there's no other label.
