@@ -15,6 +15,9 @@ related_ids:
   - isaak-homesteads-milltown-township
   - bessarabia-to-dakota-1874
   - sofiental-bessarabia
+  - vaderland-1872
+  - parkston-south-dakota
+  - kulm-north-dakota
 ---
 
 # Simon Schulz of Sofiental, Parkston and Kulm
@@ -48,7 +51,7 @@ In 1867 Drefs reads **Chabalatt**. The alternate table groups the same entries w
 
 ## The crossing and the farm
 
-The *Vaderland* sailed from Antwerp on 2 May 1877. Simon Schultz, farmer, 30, and Carolina, 26, took five children in steerage. The last child appears on the next sheet. The arrival report printed 17 May and the ship’s own recapitulation agree on the 16th. The captain’s oath was on the 17th. Martin and Dorothea Herrmann of Sofiental were also aboard. Their names are well apart on the list.[^ship][^herr]
+The [*Vaderland*](../topics/vaderland-1872.md) sailed from Antwerp on 2 May 1877. Simon Schultz, farmer, 30, and Carolina, 26, took five children in steerage. The last child appears on the next sheet. The arrival report printed 17 May and the ship’s own recapitulation agree on the 16th. The captain’s oath was on the 17th. Martin and Dorothea Herrmann of Sofiental were also aboard. Their names are well apart on the list.[^ship][^herr]
 
 Simon was preceded by Daniel and Dorothea Schulz in 1874 and August Schultz and Louise Gross in 1876. The [comparison of the earlier emigrants](../topics/schulz-family.md#daniel-and-dorothea-in-1874) leaves their exact relationship to Louise open. The April 1878 *Mosel* brought the siblings’ parents, Wilhelm and Louise with their families. The boy at 213 was **Wilhelm’s son**. Simon’s crossing put another close relative in America before the Isaaks. It does not establish that he sent fares, advised them to depart or received them in Dakota. Gottlieb’s account names **Johann Isaak** as their host. John Schulz’s later registration is the first local event located for Simon’s own family. It cannot put them in Dakota before Louise’s arrival.[^mosel][^host][^sd]
 

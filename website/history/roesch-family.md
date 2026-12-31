@@ -21,7 +21,7 @@ The Trefz family came from Oberbrüden, near Backnang in Württemberg. Rosina’
 
 ## From Glückstal to South Dakota
 
-[John](john-roesch-1892.md), six years old when the family left, remembered the wagon that carried him, his parents and his little sister Rose. At a reunion in Roscoe he told his relatives that a hired man had ridden hidden under the skirts of the hired girl. John’s niece Sally Roesch Wagner, who recorded the gathering, understood that the man was trying to escape military service.[^wagon]
+[John](john-roesch-1892.md), six years old when the family left, remembered the wagon that carried him, his parents and his little sister Rose. At a reunion in Roscoe he told his relatives that a hired man had ridden hidden under the skirts of the hired girl. John’s niece [Sally Roesch Wagner](sally-roesch-wagner-1942.md), who recorded the gathering, understood that the man was trying to escape military service.[^wagon]
 
 One story brought the whole gathering to tears. A boy named Friedrich had died in Russia. Allegra recalled that her grandmother buried a child the day before the family sailed. The parents gave the name Friedrich to their first surviving son born in South Dakota.[^wagon][^sundays][^children]
 

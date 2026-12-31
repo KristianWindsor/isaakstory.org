@@ -17,7 +17,7 @@ Josephine went to school in Eureka and completed eighth grade.[^home][^studio] I
 
 When Clara Redmond arranged a concert for her music class at city hall on May 18, 1906, she gave Josie Isaak the opening number. Josie was also to play Eduard Holst’s *Dance of the Demons* in a trio with Miss Little and Mrs. Hooper.[^recital]
 
-Thirteen days later Josephine opened the school commencement exercises with a piano solo, *Mercedes*. Her brother [Edward](edward-isaak-1889.md) was the first pupil in Eureka to graduate from tenth grade.[^school] The reviewer for *Die Eureka Post* praised Josephine’s command of the keyboard and pedal and recommended that she study at a conservatory.[^review]
+Thirteen days later Josephine opened the school commencement exercises with a piano solo, *Mercedes*. Her brother [Edward](edward-isaak-1889.md) was the first pupil in Eureka to graduate from tenth grade.[^school] The reviewer for [*Die Eureka Post*](die-eureka-post.md) praised Josephine’s command of the keyboard and pedal and recommended that she study at a conservatory.[^review]
 
 ## Teaching and conservatory study
 
@@ -25,7 +25,7 @@ In the fall of 1906 Josephine began a five-month term teaching school five miles
 
 Josephine was teaching music privately in Eureka by the spring of 1910.[^ten] In June 1911 she also gave lessons across the state line in Linton, North Dakota. The Milwaukee Railroad had connected the two towns in 1902.[^linton][^railroad]
 
-In 1911 Josephine became secretary of a new society of Lutheran young people in Eureka. They planned to meet every other week in one another’s homes for music and literature. About forty-five people joined almost immediately, and the group arranged to use a hall at the Lutheran college instead.[^club]
+In 1911 Josephine became secretary of a new society of Lutheran young people in Eureka. They planned to meet every other week in one another’s homes for music and literature. About forty-five people joined almost immediately, and the group arranged to use a hall at the [Lutheran college](eureka-lutheran-college.md) instead.[^club]
 
 In January 1912 Josephine and Albert went to Minneapolis to study at the Northwestern Conservatory. They had planned to travel together, but neuralgia delayed Josephine’s departure by a week. Albert studied violin and clarinet. Josephine devoted the winter to the piano.[^music]
 

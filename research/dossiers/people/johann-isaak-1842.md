@@ -19,6 +19,7 @@ related_ids:
   - yankton-dakota-territory
   - isaak-homesteads-milltown-township
   - christian-isaak-1821
+  - parkston-south-dakota
 ---
 
 # Johann Isaak (1842–1926)

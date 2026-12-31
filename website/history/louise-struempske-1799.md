@@ -24,7 +24,7 @@ Two other Struempskes of her generation lived in the colony. Samuel (1807–1880
 
 ## Marriage and family
 
-She married Karl Isaak on February 4, 1816,[^book] in the colony of Tarutino according to Arthur Flegel’s genealogy.[^flegel] He was nineteen and held [farm no. 93](karl-isaak-1796.md#farm-93), one of the first 108 in the village.[^farms]
+She married Karl Isaak on February 4, 1816,[^book] in the colony of [Tarutino](tarutino-bessarabia.md) according to Arthur Flegel’s genealogy.[^flegel] He was nineteen and held [farm no. 93](karl-isaak-1796.md#farm-93), one of the first 108 in the village.[^farms]
 
 Their [thirteen children](karl-isaak-1796.md#children) were born between 1820 and 1847, the last when Louise was 48. Karl Ludwig died at the age of three, Johann Samuel at eight weeks, Justine at six weeks and Louise, who had her mother’s name, at 25 days. Nine grew up: Gottfried, [Karolina](karolina-isaak-borth-1823.md), Andreas, Carl, Gottlieb, August, Johann, Daniel and Martin.[^children] Karolina left Kulm in 1843 to marry Johann Borth of Klöstitz, and the first of their ten children was born the next year.
 

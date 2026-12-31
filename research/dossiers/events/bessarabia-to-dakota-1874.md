@@ -22,6 +22,7 @@ related_ids:
   - johann-isaak-1842
   - mosel-1872
   - yankton-dakota-territory
+  - vaderland-1872
 places:
   - "Kulm"
   - "Sofiental"
@@ -112,7 +113,7 @@ A different August Schultz, 31, Louise, 26, and Litta, Louise, Daniel and Sophie
 
 ### Simon and the Herrmanns in 1877
 
-The *New York Herald* lists the *Vaderland* under arrivals for **16 May 1877**. It names Captain Nickels, gives Antwerp on 2 May and reports “fine moderate weather throughout”. The manifest’s last page also gives New York, 16 May. The **17 May** date on the cover belongs to the customs oath. Neither record says when the families went ashore.[^vader-report][^vader]
+The *New York Herald* lists the [*Vaderland*](../topics/vaderland-1872.md) under arrivals for **16 May 1877**. It names Captain Nickels, gives Antwerp on 2 May and reports “fine moderate weather throughout”. The manifest’s last page also gives New York, 16 May. The **17 May** date on the cover belongs to the customs oath. Neither record says when the families went ashore.[^vader-report][^vader]
 
 The *Vaderland* puts Simon Schultz, 30, and Carolina, 26, beside Wilhelmine, Magdalena, Emilie, Maria and **August**, a boy of one. Compare ED 93 p. 21, dwelling 147, in **the same survey township as Gottlieb**. Simon, 34, and Caroline, 30, have Wilhelmina, Magdaline, Amelia, Maria, **Augusta**, John and Rubert. The sequence, including the two new children, substantially strengthens the identification. The sex discrepancy survives in the ship record. Sofiental records Maria on 2 May 1874 and **Augusta** on 1 January 1876 to Simon and Karolina Gross. John’s delayed birth filing names Simon Schulz and Karoline Grosz in Hutchinson County on 24 August 1878. This puts the birth in Dakota four months after Gottlieb's landing. A shared destination planned in 1877 remains conjecture.[^vader][^arm][^village][^births]
 

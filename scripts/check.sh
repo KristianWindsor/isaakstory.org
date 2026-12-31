@@ -117,8 +117,8 @@ for file in research/sources/dakota/img/eureka-sanborn-fire-insurance-maps-1893-
     research/dossiers/places/img/zion-lutheran-cemetery-aerial-2022.jpg \
     research/sources/dakota/img/eureka-aerial-photograph-2025/*.jpg \
     research/sources/dakota/img/eureka-views/*.jpg \
-    research/sources/dakota/img/eureka-1887-1937/{p011-edward-isaak,p097-johann-harr,p129-john-keim,p143-jacob-keim,p197-lutheran-ladies-aid}.jpg \
-    research/sources/dakota/img/eureka-1887-1937/{p022-main-street-west,p033-pioneer-fire-department,p034-straub-store,p071-knickerbocker-hotel,p113-bank-of-eureka,p113-roller-mill,p170-creamery,p182-pioneer-school,p193-first-lutheran,p195-pioneer-zion,p199-reformed-church,p200-baptist-church,p203-congregational-church,p204-catholic-church,p245-eureka-lake}.jpg \
+    research/sources/dakota/img/eureka-1887-1937/{p011-edward-isaak,p012-golden-jubilee-organization,p097-johann-harr,p129-john-keim,p143-jacob-keim,p197-lutheran-ladies-aid}.jpg \
+    research/sources/dakota/img/eureka-1887-1937/{p022-main-street-west,p033-pioneer-fire-department,p034-straub-store,p071-knickerbocker-hotel,p113-bank-of-eureka,p113-roller-mill,p170-creamery,p182-pioneer-school,p193-first-lutheran,p195-pioneer-zion,p199-reformed-church,p200-baptist-church,p203-congregational-church,p204-catholic-church,p241-lutheran-college,p245-eureka-lake}.jpg \
     research/sources/dakota/img/eureka-south-dakota-northwestern-miller-1900/{p393-farmers-unloading-wheat,p393-street-scene-in-the-fall,p425-grain-warehouses}.jpg; do
     curl -fsS "$url/eureka/archive/${file##*/}" | cmp -s - "$file" || fail "missing Eureka image $file"
 done

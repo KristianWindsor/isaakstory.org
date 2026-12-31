@@ -11,6 +11,7 @@ related_ids:
   - august-isaak-1839
   - bessarabia-to-dakota-1874
   - johann-isaak-1842
+  - vaderland-1872
 ---
 
 # Mosel, North German Lloyd steamship, 1872–1882

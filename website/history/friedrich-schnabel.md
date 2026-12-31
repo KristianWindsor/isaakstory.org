@@ -9,7 +9,7 @@ facts:
 ---
 # Friedrich Schnabel
 
-Friedrich Schnabel was the first Lutheran pastor of the German settlements in southern Bessarabia. He lived at Elisabeth, later Tarutino, and served the families who founded [Kulm](kulm-bessarabia.md). Russian troops arrested him in 1815 after he helped organize [resistance to the colonial officials](tarutino-uprising-1815.md).[^parish][^case]
+Friedrich Schnabel was the first Lutheran pastor of the German settlements in southern Bessarabia. He lived at Elisabeth, later [Tarutino](tarutino-bessarabia.md), and served the families who founded [Kulm](kulm-bessarabia.md). Russian troops arrested him in 1815 after he helped organize [resistance to the colonial officials](tarutino-uprising-1815.md).[^parish][^case]
 
 ## Pastor to the new colonies
 

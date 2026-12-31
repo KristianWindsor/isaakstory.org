@@ -20,6 +20,7 @@ related_ids:
   - solomon-isaak-1865
   - sofiental-bessarabia
   - mewing-isaak-hardware
+  - mannhaven-north-dakota
 dates: "9 February 1869 – 23 June 1940"
 places:
   - Sofiental, Bessarabia

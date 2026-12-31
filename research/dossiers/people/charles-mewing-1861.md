@@ -11,6 +11,7 @@ related_ids:
   - mewing-isaak-hardware
   - david-isaak-1860
   - eureka-south-dakota
+  - charles-n-herreid-1857
 places:
   - "Germany"
   - "Red Wing, Minnesota"

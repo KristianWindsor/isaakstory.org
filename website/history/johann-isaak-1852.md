@@ -9,7 +9,7 @@ facts:
 ---
 # Johann Isaak
 
-Johann Isaak (1852–1907), known in America as John K. Isaak, was a farmer from Kulm in Bessarabia who emigrated to Dakota Territory in 1880 and homesteaded southwest of Parkston, South Dakota. His father, [Christian Isaak](christian-isaak-1821.md), and his brothers [Gottlieb](gottlieb-isaak-1860.md) and [Gottfried](gottfried-isaak-1868.md) joined him there in 1886. [Johann Isaak (1842–1926)](johann-isaak-1842.md), who also lived near Parkston, was his father’s first cousin.
+Johann Isaak (1852–1907), known in America as John K. Isaak, was a farmer from Kulm in Bessarabia who emigrated to Dakota Territory in 1880 and homesteaded southwest of [Parkston, South Dakota](parkston-south-dakota.md). His father, [Christian Isaak](christian-isaak-1821.md), and his brothers [Gottlieb](gottlieb-isaak-1860.md) and [Gottfried](gottfried-isaak-1868.md) joined him there in 1886. [Johann Isaak (1842–1926)](johann-isaak-1842.md), who also lived near Parkston, was his father’s first cousin.
 
 ## Bessarabia
 
@@ -42,7 +42,7 @@ Louise bore twelve children, five of whom grew up.[^census00][^mannsburg][^cemet
 | Lydia | August 3, 1878 | Died August 15, 1878 |
 | Rosalia | August 22, 1879 | Died September 28, 1879 |
 | John | November 18, 1880 | Married Elisabeth Lindemann in 1904. Farmed on his father’s land. Died May 23, 1952 |
-| Amelia | April 21, 1882 | Married names Walter, then Hildebrand. Lived at Kulm, North Dakota. Died October 13, 1963 |
+| Amelia | April 21, 1882 | Married names Walter, then Hildebrand. Lived at [Kulm, North Dakota](kulm-north-dakota.md). Died October 13, 1963 |
 | Mathilda | May 25, 1884 | Married John Koth in 1911. Died at Puyallup, Washington, March 17, 1970 |
 | Mary | July 19, 1885 | Died July 28, 1885 |
 | Nathaniel | January 14, 1887 | Married Rebecca Winter. Farmer and trucker at Parkston. Died December 6, 1981 |

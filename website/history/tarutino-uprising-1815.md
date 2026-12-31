@@ -10,7 +10,7 @@ facts:
 ---
 # Tarutino uprising of 1815
 
-In the summer of 1815, German settlers in southern Bessarabia freed prisoners, drove out Russian officials and began giving orders of their own. The confrontation took place at Elisabeth, later called Tarutino, where the government kept supplies for the new villages. General Ivan Harting brought troops into the settlement, punished four men and arrested the Lutheran pastor, [Friedrich Schnabel](friedrich-schnabel.md).[^case][^troops][^town]
+In the summer of 1815, German settlers in southern Bessarabia freed prisoners, drove out Russian officials and began giving orders of their own. The confrontation took place at Elisabeth, later called [Tarutino](tarutino-bessarabia.md), where the government kept supplies for the new villages. General Ivan Harting brought troops into the settlement, punished four men and arrested the Lutheran pastor, [Friedrich Schnabel](friedrich-schnabel.md).[^case][^troops][^town]
 
 ## The government stores
 
