@@ -5,7 +5,7 @@
 # ///
 """Build the migration globe's closer relief sheets. See docs/globe.md.
 
-uv run scripts/build-relief.py FOLDER [--download] [--wider | --us]
+uv run scripts/build-relief.py FOLDER [--download] [--wider | --us | --only SHEET ...]
 FOLDER caches AWS Terrain Tiles (GeoTIFF, Web Mercator).
 """
 import argparse
@@ -52,6 +52,11 @@ SHEETS = {
     'tatras': (10, 18.92, 48.68, 21.33, 50.26),
     'prut': (10, 23.32, 47.55, 25.85, 49.18),
     'altoona': (10, -79.58, 39.81, -77.29, 41.35),
+    # Allegra McBirney's years in Newfoundland: the way from Nova Scotia,
+    # the island and the city of St. John's
+    'cabot-strait': (9, -64.6, 45.2, -58.6, 48),
+    'newfoundland': (9, -59.6, 46.55, -52.5, 51.7),
+    'avalon': (11, -53.35, 47.2, -52.55, 47.75),
 }
 
 
@@ -79,6 +84,7 @@ WIDER = {
     'pontic': (8, 25.3, 37.5, 36.4, 45.4),
     'caucasus': (8, 33.5, 37.8, 45, 45.6),
     'azov': (8, 29.5, 41.3, 41.8, 49.4),
+    'maritimes': (7, -68, 43, -52, 52.5),
 }
 
 
@@ -236,8 +242,10 @@ if __name__ == '__main__':
     group = parser.add_mutually_exclusive_group()
     group.add_argument('--wider', action='store_true', help='rebuild the outer and coastal sheets')
     group.add_argument('--us', action='store_true', help='rebuild the US extension to the California grid')
+    group.add_argument('--only', nargs='+', choices=[*SHEETS, *WIDER, *US], metavar='SHEET', help='rebuild just these sheets')
     args = parser.parse_args()
-    sheets = US if args.us else WIDER if args.wider else SHEETS | WIDER | US
+    every = SHEETS | WIDER | US
+    sheets = US if args.us else WIDER if args.wider else {name: every[name] for name in args.only} if args.only else every
     if args.download:
         download(args.folder, sheets)
     build(args.folder, sheets, args.jobs)

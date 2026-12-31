@@ -10,6 +10,7 @@ export const MODES = {
     walk: 'On foot', handcart: 'Handcart', rider: 'Horseback', column: 'Wagons and handcarts',
     wagon: 'Horse wagon', oxwagon: 'Covered ox wagon', caravan: 'Wagon train',
     rail: 'Steam train', steamer: 'Steamer and barge', ferry: 'Ferry', tender: 'Harbor tender', ship: 'Mosel',
+    car: 'Automobile', bus: 'Bus', streamliner: 'Passenger train', ferryboat: 'Ferryboat', van: 'Van', carferry: 'Car ferry',
 };
 
 /** Distances at which the traveler changes vehicles, measured along the same curve as the drawn line. */
@@ -19,7 +20,7 @@ function stages({ mode, transfers = [] }, at, km) {
         mode, start: km[at[i]], end: km[at[changes[n + 1]?.at ?? at.length - 1]],
     }));
 }
-export const FIRST = 1750, LAST = 1935;
+export const FIRST = 1750, LAST = 2020;
 export const yearOf = date => date == null ? null : Number(String(date).slice(0, 4));
 
 export class Journey {

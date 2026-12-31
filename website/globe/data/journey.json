@@ -5,8 +5,8 @@
     {"id": "c117", "name": "Karl Isaak", "short": "Karl", "born": "August 12, 1796", "died": "August 25, 1853", "years": [1796, 1853], "color": "#1f5fa8", "initials": "K", "article": "karl-isaak-1796", "parent": "c46", "possible": true, "about": "Karl came to Bessarabia as a young man and became one of the first farmers of Kulm. He and Louise Struempske had thirteen children."},
     {"id": "c152", "name": "Gottlieb Isaak", "short": "Gottlieb", "born": "October 24, 1834", "died": "January 20, 1921", "years": [1834, 1921], "color": "#c23b22", "face": "face-gottlieb", "article": "gottlieb-isaak-1834", "parent": "c117", "about": "Gottlieb and Louise Schulz rented land at Sofiental. They crossed the Atlantic in 1878 with nine children and Louise’s parents and started over more than once in Dakota."},
     {"id": "c207", "name": "David Isaak", "short": "David", "born": "April 17, 1860", "died": "December 21, 1917", "years": [1860, 1917], "color": "#1b8a6b", "face": "face-david", "article": "david-isaak-1860", "parent": "c152", "about": "David was seventeen when the family landed in New York. He and Hanna Hetzler gave up farming for a hardware store in Eureka."},
-    {"id": "c210", "name": "Albert Isaak", "short": "Albert", "born": "June 13, 1887", "died": "April 16, 1975", "years": [1887, 1975], "color": "#7a45a0", "face": "face-albert", "article": "albert-isaak-1887", "parent": "c207", "about": "Albert was born on the way north and grew up in Eureka. He came home from the war in France in 1919 and ran the store with his brother Edward and his wife, Eva Roesch."},
-    {"id": "c211", "name": "Allegra McBirney", "short": "Allegra", "born": "July 2, 1927", "died": "May 11, 2020", "years": [1927, 2020], "color": "#b8790a", "face": "face-allegra", "article": "allegra-mcbirney-1927", "parent": "c210", "about": "Allegra Isaak grew up in the apartment above the store. The family left for Iowa in 1935, the year she turned eight."}
+    {"id": "c210", "name": "Albert Isaak", "short": "Albert", "born": "June 13, 1887", "died": "April 16, 1975", "years": [1887, 1975], "color": "#7a45a0", "face": "face-albert", "article": "albert-isaak-1887", "parent": "c207", "about": "Albert was born on the way north and grew up in Eureka. He came home from the war in France in 1919 and ran the store with his brother Edward and his wife, Eva Roesch. In 1935 he and Eva opened a dress shop in Cedar Falls, Iowa, and in 1949 they moved to Santa Barbara, California."},
+    {"id": "c211", "name": "Allegra McBirney", "short": "Allegra", "born": "July 2, 1927", "died": "May 11, 2020", "years": [1927, 2020], "color": "#b8790a", "face": "face-allegra", "article": "allegra-mcbirney-1927", "parent": "c210", "about": "Allegra Isaak grew up above the store in Eureka and in Cedar Falls, Iowa. She studied at Stanford, married Jack McBirney and lived with him in Santa Barbara, Newfoundland and around San Francisco Bay. She wrote more than fifty books."}
   ],
   "stays": [
     {"person": "c46", "place": "prussia", "from": 1751, "to": 1795, "text": "Born in Brandenburg. The year he left is unknown.", "about": true},
@@ -30,7 +30,15 @@
     {"person": "c210", "place": "hetzler", "from": 1887, "to": 1887, "text": "Born in McPherson County on June 13."},
     {"person": "c210", "place": "stanton", "from": 1887, "to": 1889, "text": "A small child on the farm."},
     {"person": "c210", "place": "eureka", "from": 1890, "to": 1935, "text": "Grew up in the store. He was away in the army from 1917 to 1919, then ran it with Eva and his brother Edward."},
-    {"person": "c211", "place": "eureka", "from": 1927, "to": 1935, "text": "Grew up above the store."}
+    {"person": "c210", "place": "cedarfalls", "from": 1935, "to": 1949, "text": "Ran Apparel Art, a women’s clothing shop, with Eva."},
+    {"person": "c210", "place": "santabarbara", "from": 1949, "to": 1975, "text": "Offered his patented garment hangers to dealers. He lived here for the rest of his life."},
+    {"person": "c211", "place": "eureka", "from": 1927, "to": 1935, "text": "Grew up above the store."},
+    {"person": "c211", "place": "cedarfalls", "from": 1935, "to": 1946, "text": "Went to school and helped in her parents’ shop."},
+    {"person": "c211", "place": "stanford", "from": 1946, "to": 1951, "text": "Studied English and wrote for the student newspaper."},
+    {"person": "c211", "place": "santabarbara", "from": 1951, "to": 1964, "text": "Raised her children near her parents and wrote books.", "about": true},
+    {"person": "c211", "place": "stjohns", "from": 1964, "to": 1970, "text": "Held Bible classes for children with Jack."},
+    {"person": "c211", "place": "bayarea", "from": 1971, "to": 2011, "text": "Wrote, broadcast and spoke. Jack founded two Christian schools."},
+    {"person": "c211", "place": "bayarea", "from": 2011, "to": 2020, "text": "Lived in Morgan Hill in 2011 and went on writing from home.", "about": true}
   ],
   "figures": {
     "tree": {"img": "family-tree-1952", "alt": "Hand-lettered note on a family tree beneath the name Johann Michel Isaak", "caption": "The foot of the family tree that [Richard A. Isaak](/family-tree/#person/c625) drew in Bismarck in 1952. His first Isaak is Johann Michel, born in Brandenburg.", "full": "https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/isaak-family-tree-1952.md"},
@@ -50,7 +58,13 @@
     "store": {"img": "hardware-store-1892", "alt": "Two-story storefront with an outside stairway and townspeople standing along both sides", "caption": "The store in the early or mid-1890s. Eureka Pioneer Museum, no. 70.", "full": "/img/photos/1892-eureka-hardware-store.jpg"},
     "wheat": {"img": "wheat-market-1892", "alt": "Dozens of wagons loaded with sacks on a wide street between wooden warehouses", "caption": "The wheat market in 1892. Eureka Pioneer Museum, no. 768.", "full": "/img/photos/1892-eureka-wheat-market.jpg"},
     "band": {"img": "eureka-band-1922", "alt": "Twenty-five musicians in white shirts and straw hats around a bass drum", "caption": "The Eureka Concert Band in 1922. Albert kneels at the left end of the front row with his clarinet. Eureka Pioneer Museum, no. 771.", "full": "/img/photos/1922-eureka-band.jpg"},
-    "allegra": {"img": "allegra-1930", "alt": "An older couple outdoors, the woman holding a small girl and the man a lamb, as a sheep runs past", "caption": "Allegra with her mother’s parents, Rosina and Friedrich Roesch, in 1930. McBirney family collection.", "full": "/img/photos/1930-allegra-roesch-grandparents.jpg"}
+    "allegra": {"img": "allegra-1930", "alt": "An older couple outdoors, the woman holding a small girl and the man a lamb, as a sheep runs past", "caption": "Allegra with her mother’s parents, Rosina and Friedrich Roesch, in 1930. McBirney family collection.", "full": "/img/photos/1930-allegra-roesch-grandparents.jpg"},
+    "apparelart": {"img": "apparel-art-storefront", "alt": "Two display windows flank a recessed entrance beneath a striped awning", "caption": "Apparel Art at 217 Main Street, Cedar Falls. McBirney family collection.", "full": "/img/photos/apparel-art-storefront.jpg"},
+    "examsign": {"img": "allegra-exam-sign-1950", "alt": "A student behind a stack of books. The sign reads “Please DO NOT DISTURB. Sure hate To make you SCRAM, But gotta CRAM: --EXAM”", "caption": "“Please Do Not Disturb,” a sign for exam time. © 1950 Allegra Isaak. McBirney family collection.", "full": "/img/photos/1950-allegra-isaak-exam-sign.jpg"},
+    "wedding": {"img": "mcbirney-wedding-1950", "alt": "Allegra ducks and Jack laughs in the doorway", "caption": "Allegra and Jack on their wedding day, 1950. McBirney family collection.", "full": "/img/photos/1950-mcbirney-wedding-doorway.jpg"},
+    "mcbirneys": {"img": "mcbirney-family", "alt": "Jack, Allegra and a smiling baby look in the same direction", "caption": "Jack and Allegra McBirney with their baby. McBirney family collection.", "full": "/img/photos/mcbirney-family-portrait.jpg"},
+    "van": {"img": "mission-van", "alt": "Jack, Allegra and five children stand next to a van with lettering along its side", "caption": "The McBirney family with the Canadian Sunday School Mission van. McBirney family collection.", "full": "/img/photos/mcbirney-family-mission-van.jpg"},
+    "portrait": {"img": "allegra-portrait", "alt": "Color portrait of Allegra wearing a flower in her hair and looking back over one shoulder", "caption": "Allegra Isaak. Portrait signed “Austin.” McBirney family collection.", "full": "/img/photos/allegra-isaak-portrait.jpg"}
   },
   "stops": [
     {
@@ -395,10 +409,10 @@
       "year": 1930,
       "when": "1927–1935",
       "title": "Allegra, above the store",
-      "next": "See the whole journey",
+      "next": "On to Iowa",
       "handoff": {"from": "c210", "to": "c211", "text": "Allegra, the younger daughter of Albert and Eva, was born in 1927."},
       "text": "“I grew up in that apartment over the store,” Allegra wrote. A German woman who had come to town looked after her upstairs and taught her to sew, and Allegra taught the woman English. On Sundays the family drove out to dinner at the [Roesch farm](/history/roesch-family).",
-      "why": ["Where the journey ends", "Karl’s farm was granted by a tsar, Gottlieb’s fields were rented and his homestead was his own. David traded farming for a store. Allegra was the fourth generation of the family to live in Dakota. In 1935, the year she turned eight, her parents bought [a store in Cedar Falls, Iowa](/history/apparel-art), and the family left Eureka."],
+      "why": ["Leaving Dakota", "Allegra was the fourth generation of the family to live in Dakota. Her parents had sold women’s clothing in the family store since 1930, and in 1935, the year she turned eight, they bought [a store of their own in Cedar Falls, Iowa](/history/apparel-art)."],
       "figures": ["allegra"],
       "view": [-99.62145, 45.768, 16, 56],
       "records": [
@@ -413,6 +427,152 @@
         ["Allegra’s biography", "/history/allegra-mcbirney-1927"],
         ["Eva’s biography", "/history/eva-roesch-isaak-1900"],
         ["The novel: “The Children’s Hour”", "/novel/chapter24-the-childrens-hour"]
+      ]
+    },
+    {
+      "id": "cedarfalls",
+      "person": "c211",
+      "place": "cedarfalls",
+      "year": 1940,
+      "when": "1935–1946",
+      "title": "A dress shop in Iowa",
+      "next": "West to Stanford",
+      "legs": ["eureka-cedarfalls"],
+      "text": "In 1935, a year of drought, Albert and Eva bought a store in Cedar Falls, Iowa, and Albert’s brother Edward became sole owner of the store in Eureka. Albert hired an architect to design [Apparel Art](/history/apparel-art), a women’s clothing shop on Main Street with rose-tinted mirrors and lighted display boxes. As a teenager Allegra waited on customers, designed the window displays and dressed the mannequins. She became a church organist at fifteen and attended Iowa State Teachers College in 1945 and 1946.",
+      "why": ["Why Stanford", "Allegra chose Stanford University for the chance to study writing. “Even as a little child she always put everything into book form,” her father wrote."],
+      "figures": ["apparelart"],
+      "view": [-92.445, 42.528, 30, 52],
+      "records": [
+        "Albert F. Isaak, [“Albert Izaak Reminesces about early day Activities in the City of Eureka”](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/newspapers/albert-isaak-eureka-reminiscences-1962.md), written about 1962",
+        "“Isaak’s Variety Store,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 271 · [Transcription](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/eureka-1887-1937.md#isaaks-variety-store)",
+        "Northwestern Bell, *Cedar Falls Telephone Directory*, [September 1939](https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:usteledirec05453:usteledirec05453_0012/full/pct:50.0/0/default.jpg), Apparel Art, 217 Main",
+        "[1940 census, Cedar Falls, Iowa](https://nara-1940-census.s3.amazonaws.com/population-schedules/ia/black-hawk-county/ed/7-11/m-t0627-01139-00340.jpg), sheet 61B, residence in 1935 · [Transcription](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/1940-census-cedar-falls-albert-isaak.md)",
+        "Allegra McBirney, [“Grandfather Isaak’s General Store”](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/grandfather-isaaks-general-store.md), family memoir",
+        "Allegra McBirney, [“Music Through the Rafters!”](https://archive.org/details/sim_moody_1959-08_59_12/page/n33/mode/1up), *Moody Monthly*, August 1959, p. 30",
+        "Iowa State Teachers College, *Old Gold*, student directories, [1945](https://scholarworks.uni.edu/uni_yearbooks/46/) and [1946](https://scholarworks.uni.edu/uni_yearbooks/47/)"
+      ],
+      "links": [
+        ["History of Apparel Art", "/history/apparel-art"],
+        ["Albert’s biography", "/history/albert-isaak-1887#dresses-and-garment-hangers"],
+        ["Albert on the family tree", "/family-tree/#person/c210"]
+      ]
+    },
+    {
+      "id": "stanford",
+      "person": "c211",
+      "place": "stanford",
+      "year": 1947,
+      "when": "1946–1951",
+      "title": "West to Stanford",
+      "next": "To Santa Barbara",
+      "legs": ["cedarfalls-omaha", "omaha-stanford"],
+      "text": "By October 1946 Allegra was living in Roble Hall at Stanford University. In January 1947, after two weeks of tryouts, she became a reporter for *The Stanford Daily*. On January 10, 1950, the paper announced her engagement to [Jack McBirney](/history/jack-mcbirney-1928), a civil engineering student. That year she earned her degree in English with distinction, and the two married. Jack graduated in 1951.",
+      "why": ["Why Santa Barbara", "Albert and Eva had leased the store building in Cedar Falls in the fall of 1949 and moved to Santa Barbara. Allegra and Jack settled there too, and Jack went to work as a civil engineer."],
+      "figures": ["examsign", "wedding"],
+      "view": [-122.25, 37.55, 90, 48],
+      "records": [
+        "[“ASSU Holds Elections Today”](https://archives.stanforddaily.com/1946/10/16?page=1&section=MODSMD_ARTICLE27#article), *The Stanford Daily*, October 16, 1946, p. 1",
+        "[“Daily Tryoutees Win Promotions”](https://archives.stanforddaily.com/1947/01/29?page=4&section=MODSMD_ARTICLE56#article), *The Stanford Daily*, January 29, 1947, p. 4",
+        "[“Engagements”](https://archives.stanforddaily.com/1950/01/10?page=2&section=MODSMD_ARTICLE37#article), *The Stanford Daily*, January 10, 1950, p. 2",
+        "[“Graduation Honors Listed”](https://archives.stanforddaily.com/1950/05/29?page=1&section=MODSMD_ARTICLE11#article), *The Stanford Daily*, May 29, 1950, p. 1",
+        "Stanford Alumni Association, [*Stanford Alumni, 1891–1955*, vol. 1](https://stacks.stanford.edu/file/xt336yr6280/00002791_mixed.pdf#page=187) (1956), p. 372",
+        "Allegra McBirney, [“Grandfather Isaak’s General Store”](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/grandfather-isaaks-general-store.md), family memoir"
+      ],
+      "links": [
+        ["Allegra’s biography", "/history/allegra-mcbirney-1927#cedar-falls-and-stanford"],
+        ["Jack’s biography", "/history/jack-mcbirney-1928#stanford-and-santa-barbara"],
+        ["Jack on the family tree", "/family-tree/#person/c211s"]
+      ]
+    },
+    {
+      "id": "santabarbara",
+      "person": "c211",
+      "place": "santabarbara",
+      "year": 1962,
+      "when": "1949–1964",
+      "title": "Within walking distance",
+      "next": "On to Newfoundland",
+      "legs": ["stanford-santabarbara"],
+      "also": {"title": "Albert and Eva move west", "when": "1949", "legs": ["cedarfalls-santabarbara"]},
+      "text": "In Santa Barbara Albert looked for dealers to sell his patented plastic garment hangers, and Jack worked as a civil engineer. Allegra wrote for children and young people. Wartburg Press published her *A Compass for Prayer* in 1955, and Moody Press her *Little Stories from Mike’s House* in 1960. “They live within walking distance from us which is a real joy,” Albert wrote in 1962, when Allegra and Jack had three sons and a daughter. Albert died in 1975, and Eva applied for a marker for his grave in Santa Barbara Cemetery.",
+      "why": ["Why Newfoundland", "About 1957 Allegra and Jack began praying for a chance to become missionaries, and they started a Bible class for children in a trailer court at the edge of town. In 1961 Jack took a year’s leave to study at the Child Evangelism Institute in Michigan. Letters from people in Newfoundland convinced him that children on the island needed Bible teachers, and the couple made a short visit in 1963."],
+      "figures": ["mcbirneys"],
+      "view": [-119.72, 34.43, 36, 52],
+      "records": [
+        "Albert F. Isaak, [“Albert Izaak Reminesces about early day Activities in the City of Eureka”](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/newspapers/albert-isaak-eureka-reminiscences-1962.md), written about 1962",
+        "*Santa Barbara Telephone Directory*, [March 1950](https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:usteledirec03588:usteledirec03588_0244/full/pct:50.0/0/default.jpg), Albert F. Isaak, p. 35",
+        "*Santa Barbara Telephone Directory*, [March 1950](https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:usteledirec03588:usteledirec03588_0305/full/pct:50.0/0/default.jpg), “Garment Hangers,” classified p. 71",
+        "*Santa Barbara* telephone directory, [July 1952](https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:usteledirec03588:usteledirec03588_0529/full/pct:50.0/0/default.jpg), John C. McBirney, p. 48",
+        "Erwin L. Lueker, [review of *A Compass for Prayer*](https://ctsfw.net/media/pdfs/CTMBookReview27-5.pdf#page=11), *Concordia Theological Monthly* 27 (1956), p. 414",
+        "U.S. Copyright Office, [*Catalog of Copyright Entries*, January–June 1960](https://archive.org/details/catalogofcopyrig3141lib/page/420/mode/1up), p. 420, *Little Stories from Mike’s House*",
+        "Allegra McBirney, “Missionary Journey to the Edge of Town,” *Moody Monthly*, April 1960, [p. 74](https://archive.org/details/sim_moody_1960-04_60_8/page/n75/mode/1up)",
+        "[“Interview with Pastor J.C. McBirney”](https://dai.mun.ca/PDFs/telegram/EveningTelegram19660513.pdf#page=2), *Evening Telegram* (St. John’s), May 13, 1966, p. 2",
+        "[Application for Albert Frederick Isaak’s grave marker](https://www.ancestry.com/imageviewer/collections/2375/images/2375_08_01052-02407), April 20, 1975 (subscription required)"
+      ],
+      "links": [
+        ["Allegra’s biography", "/history/allegra-mcbirney-1927#writing-in-santa-barbara"],
+        ["Albert’s biography", "/history/albert-isaak-1887#santa-barbara"],
+        ["Jack’s biography", "/history/jack-mcbirney-1928#the-decision-to-go-to-newfoundland"]
+      ]
+    },
+    {
+      "id": "stjohns",
+      "person": "c211",
+      "place": "stjohns",
+      "year": 1966,
+      "when": "1964–1970",
+      "title": "Bible classes in St. John’s",
+      "next": "Back to California",
+      "legs": ["santabarbara-stjohns"],
+      "text": "In 1964 Allegra and Jack drove to Newfoundland with their five children to work with the Canadian Sunday School Mission. In summer Jack used the family van as a base for Bible classes around St. John’s. In October 1965 he became pastor of the new Bible Chapel on Casey Street, and in 1966 Allegra described the work in Billy Graham’s magazine *Decision*. The congregation turned a house on Kenmount Road into [Faith Bible Chapel](/history/faith-bible-chapel-st-johns), which formally opened in January 1970.",
+      "why": ["Why they left", "Allegra wrote that they considered their work done once a church was established. Four elders of the congregation shared the preaching, and in March 1970 the chapel invited friends to a farewell service and tea for the family."],
+      "figures": ["van"],
+      "view": [-52.86, 47.5, 70, 48],
+      "records": [
+        "[“Interview with Pastor J.C. McBirney”](https://dai.mun.ca/PDFs/telegram/EveningTelegram19660513.pdf#page=2), *Evening Telegram* (St. John’s), May 13, 1966, p. 2",
+        "[“Three-day Sunday School Mission conference concludes here today”](https://dai.mun.ca/PDFs/westernstar/WesternStar19640903.pdf#page=2), *Western Star* (Corner Brook), September 3, 1964, p. 2",
+        "[“Announcing the Opening of the Bible Chapel”](https://dai.mun.ca/PDFs/muse/TheMuse_V16N03.pdf#page=5), *The Muse*, October 1, 1965, p. 5",
+        "George F. C. Taylor, [“Defends Newfoundland From Magazine Article”](https://dai.mun.ca/PDFs/dailynews/DailyNews19660830.pdf#page=4), *Daily News* (St. John’s), August 30, 1966, on the van’s plates",
+        "[*Decision*, August 1966](https://archive.org/details/sim_decision_1966-08_7_8/mode/2up?q=McBirney), pp. 10–11, catalog and search excerpts only",
+        "[Faith Bible Chapel opening](https://dai.mun.ca/PDFs/telegram/EveningTelegram19700126.pdf#page=3), *Evening Telegram*, January 26, 1970, p. 3",
+        "[“Farewell Service and Tea”](https://dai.mun.ca/PDFs/telegram/EveningTelegram19700313.pdf#page=33), *Evening Telegram*, March 13, 1970, p. 33",
+        "Robert L. Peterson, [*A History of Some Assemblies of Christians in the United States and Canada*](https://kee-ministry-library.netlify.app/files/peterson-history-of-some-assemblies.pdf#page=761) (1999), pp. 761–62",
+        "[“Biography,”](https://allegramcbirney.com/biography/) Allegra McBirney’s family website"
+      ],
+      "links": [
+        ["History of Faith Bible Chapel", "/history/faith-bible-chapel-st-johns"],
+        ["Why they went to Newfoundland", "/history/allegra-mcbirney-1927#why-newfoundland"],
+        ["Jack in Newfoundland", "/history/jack-mcbirney-1928#the-decision-to-go-to-newfoundland"]
+      ]
+    },
+    {
+      "id": "bayarea",
+      "person": "c211",
+      "place": "bayarea",
+      "year": 1971,
+      "when": "1970–2020",
+      "title": "Home in California",
+      "next": "See the whole journey",
+      "legs": ["stjohns-amherst", "amherst-bayarea"],
+      "text": "The McBirneys left Newfoundland in 1970. In San Francisco Jack had trouble finding the kind of Christian education he wanted for their six children, and in September 1971 he opened [San Francisco Christian School](/history/san-francisco-christian-school). Allegra wrote and presented [*A Time for Sharing*](/history/a-time-for-sharing) on Family Radio and spoke at women’s gatherings across the country. In 1991 Jack helped found [The King’s Academy](/history/the-kings-academy-sunnyvale) in Los Altos and became its first principal. He died in 2011, when they lived in Morgan Hill, and Allegra in 2020. They are buried together at San Joaquin Valley National Cemetery.",
+      "why": ["Where the journey ends", "Karl’s farm was granted by a tsar, Gottlieb’s fields were rented and his homestead was his own. David traded farming for a store, and Albert and Eva moved on to a dress shop in Iowa. Allegra, who grew up above the store in Eureka, wrote more than fifty books. After the fall of the Soviet Union she and Jack preached in the region her Roesch grandparents had left more than a century earlier."],
+      "figures": ["portrait"],
+      "view": [-122.2, 37.5, 170, 44],
+      "records": [
+        "San Francisco Christian School, [“Our History”](https://www.sfchristianschool.org/about/history/)",
+        "San Francisco Christian School, [*Parent / Student Handbook*, 2018–19](https://irp.cdn-website.com/412d7f09/files/uploaded/Parent-Student%20Handbook.pdf#page=5), “History”",
+        "Gretchen Louise, [“Heaven is my home, earth is my business address”](https://kindredgrace.com/allegra-mcbirney/), *Kindred Grace*",
+        "The King’s Academy, [“TKA History”](https://www.tka.org/about/what-we-stand-for/tka-history)",
+        "[“John (Jack) McBirney”](https://www.almanacnews.com/wp-content/uploads/2011/12/2011_12_07.alm_.section2.pdf#page=10), *The Almanac*, December 7, 2011, p. 30",
+        "U.S. Department of Veterans Affairs, [John Conner McBirney and E Allegra McBirney](https://www.vlm.cem.va.gov/JOHNCONNERMCBIRNEY/4ABED8D), San Joaquin Valley National Cemetery",
+        "Allegra McBirney, [“Grandma’s and Grandpa’s Sunday Events”](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/grandmas-and-grandpas-sunday-events.md), family memoir, 2002",
+        "[“Biography,”](https://allegramcbirney.com/biography/) Allegra McBirney’s family website"
+      ],
+      "links": [
+        ["San Francisco Christian School", "/history/san-francisco-christian-school"],
+        ["The King’s Academy", "/history/the-kings-academy-sunnyvale"],
+        ["*A Time for Sharing*", "/history/a-time-for-sharing"],
+        ["Allegra on the family tree", "/family-tree/#person/c211"]
       ]
     }
   ]

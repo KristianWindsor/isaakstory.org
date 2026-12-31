@@ -1,25 +1,31 @@
 ---
 id: migration-routes
 type: topic
-title: "How the Isaaks traveled from Brandenburg to the Dakotas"
+title: "How the Isaaks traveled from Brandenburg to the Dakotas and California"
 aliases:
   - Migration globe
   - Railways and wagon roads
   - Cracow to Bremen
   - Yankton to St. Paul
+  - Overland Route 1946
+  - Cabot Strait ferry
 related_ids:
   - founding-of-kulm-1815
   - bessarabia-to-dakota-1874
   - gottlieb-isaak-1834
   - david-isaak-1860
   - eureka-south-dakota
+  - albert-isaak-1887
+  - allegra-isaak-mcbirney-1927
 ---
 
-# How the Isaaks traveled from Brandenburg to the Dakotas
+# How the Isaaks traveled from Brandenburg to the Dakotas and California
 
-Last researched 2026-12-28.
+Last researched 2026-12-30.
 
 The [globe’s lines](../../../website/globe/data/routes.geojson) combine three kinds of evidence. The *Mosel* manifest identifies the family’s **ship**. Gottlieb Isaak (1834–1921) names the **Northern Pacific** from St. Paul to Hebron, though his obituary disputes who rode. Period guides, maps and other settlers’ accounts let us reconstruct several **possible** journeys. Early accounts describe the colonists’ carts in more detail than their road.[^ship][^memoir][^ledger][^kulm]
+
+The later moves of Albert and Allegra, from Eureka to Iowa, California and Newfoundland, have endpoints in the records and almost no evidence of the way. See [after Dakota](#after-dakota). The one firm piece is Newfoundland’s own 1964 guide to the car ferry and the road across the island.[^nl64]
 
 The most useful checks are [the Bug crossing](#brandenburg-poland-and-bessarabia), [Baedeker’s three connecting routes](#a-way-from-cracow-to-bremen), [the train to Ipswich](#two-ways-north) and [the Mandan stage line](#crossing-the-missouri). No new through ticket turned up.
 
@@ -93,6 +99,85 @@ David decided on Eureka in fall 1889. Gottlieb dates his own arrival to 1892. Ne
 
 For **Tripp about 1915**, the obituary gives the last six years with Magdalena Sailer. Gottlieb’s last account of returning to Eureka is in 1913, after years of visits to his children. Even the origin of the last move is uncertain. A possible rail journey goes south to Roscoe, east to Aberdeen, then down the James valley to Mitchell and Tripp. The construction record establishes the links, not a single through service or a ticket.[^ledger][^memoir][^dakota][^rail]
 
+## After Dakota
+
+The globe follows [Albert](../people/albert-isaak-1887.md) and [Allegra](../people/allegra-isaak-mcbirney-1927.md) after 1935. Every move below has dated endpoints. None has a ticket, letter or diary describing the way. Where nothing suggests a way, the line is **unknown**: dots between the two places, with a vehicle chosen to illustrate how people traveled at the time. The train west from Omaha in 1946 and the drives of 1949, 1951 and 1964 follow the railways and roads of their years as **plausible** reconstructions.
+
+| Year | From and to | Endpoints | How the globe draws the way |
+|---|---|---|---|
+| 1935 | Eureka to Cedar Falls | Albert: “We moved to Cedar Falls, Iowa during the drought of 1935.” The 1940 census puts all four in McPherson County on April 1, 1935.[^clip62][^census40] | Unknown, by car. Albert kept a license plate from every year between 1910 and 1962, so a family car is a fair illustration, not a finding.[^clip62] |
+| 1946 | Cedar Falls to Stanford | On Stanford’s election schedule on October 16, 1946.[^polls46] | Unknown to Omaha, then plausible along the Overland Route. See [below](#the-overland-route-in-1946). |
+| 1949 | Cedar Falls to Santa Barbara (Albert and Eva) | Albert: they ran the shop “until the fall of 1949 when we leased the building and moved to Santa Barbara.” His listing there is effective January 20, 1950.[^clip62][^dir50] | Plausible: today’s fastest route on the roads of 1949. See [below](#by-road-to-santa-barbara-in-1949-and-1951). |
+| 1951 | Stanford to Santa Barbara (Allegra and Jack) | Allegra’s married letter in the *Daily* in February 1951, Jack’s degree in 1951 and his Santa Barbara listing effective May 9, 1952.[^critics51][^alumni][^dir52] | Plausible: today’s fastest route on the roads of 1951. The move could fall in late 1951 or early 1952. See [below](#by-road-to-santa-barbara-in-1949-and-1951). |
+| 1964 | Santa Barbara to St. John’s | Jack’s 1966 interview dates the move to 1964 with five children. He was listed from St. John’s at the Corner Brook conference in September 1964.[^interview66][^conference64] | Plausible: today’s fastest route on the roads of 1964, then the car ferry and the road across the island. See [below](#by-van-to-newfoundland-in-1964). |
+| 1970 | St. John’s to San Francisco | Farewell service and tea on March 15, 1970. Peterson puts the departure that year. San Francisco Christian School opened in September 1971.[^tea70][^peterson][^sfhandbook] | The same reconstruction in reverse to Amherst, then unknown. No record says how they went, or that they drove. |
+
+### The Overland Route in 1946
+
+Nothing records how Allegra reached Stanford. The [Allegra dossier](../people/allegra-isaak-mcbirney-1927.md#the-journey-with-the-twins) already worked through the Southern Pacific folder of January 4, 1948 for a different, proposed journey. The globe follows the same railroad: the Union Pacific from Omaha by way of Cheyenne and Ogden, then the Southern Pacific across the Great Salt Lake, Nevada and Donner Pass to Oakland Pier. The westbound table includes the streamliner *City of San Francisco* as well as the *San Francisco Overland* and the *Gold Coast*. Westbound trains ended at the pier, and passengers crossed by ferry to San Francisco. The folder’s transfer note advertises buses and streetcars between the Ferry Building and the Peninsula trains at Third and Townsend, so the globe shows a bus. Its table 165 lists Palo Alto. Steam still pulled the Peninsula trains until 1957, so the globe shows a steam train there. The walk at the end stands for the last two kilometers to the campus.[^sp48][^peninsula]
+
+The Overland Route was one of several ways from Iowa to California. The Santa Fe through Kansas City and the line through Denver and Salt Lake were others. The line is “plausible” in the globe’s sense, one possible way, and the band shows only that it is a reconstruction. The Omaha junction stands for the start of the Union Pacific. The way from Cedar Falls to the Union Pacific is left as dots. See the [search notes](#search-notes-and-open-questions) for the Illinois Central lead.
+
+### By road to Santa Barbara in 1949 and 1951
+
+**Albert and Eva, 1949.** No record says how they traveled. Albert kept a license plate from every year between 1910 and 1962, so the globe shows a car.[^clip62] On December 30, 2026 Google Maps gave the fastest route from Cedar Falls to Santa Barbara as 1,881 miles in 28 hours: US-20, Iowa 14 and Iowa 330 to Des Moines, then I-80, I-76, I-70 and I-15, the Foothill and Ventura Freeways and US-101.[^gmaps49] None of these Interstates existed in 1949. The Federal-Aid Highway Act that created them passed in 1956.[^ihs] The globe follows the same corridors on the roads of 1949:
+
+| Today | In 1949 | Line on the globe |
+|---|---|---|
+| US-20 west of Cedar Falls, and side roads to Iowa 14 | Iowa 57 follows the old US-20 to Parkersburg. The four-lane US-20 replaced it in 1986. Iowa 14, a state highway since 1920, has run south from Parkersburg by Grundy Center to Marshalltown since 1932.[^ia57][^ia14] | By Parkersburg and Iowa 14 |
+| Iowa 330 to Des Moines | The same diagonal road, part of Iowa 64 until 1969 and Iowa 88 before that. The article dates the change to Iowa 64 “in the 1903s” [*sic*].[^ia330] | Along Iowa 330 |
+| I-80 from Des Moines to Council Bluffs | US-6, on the line of the Great White Way of 1910, through Adel, Atlantic and Oakland.[^us6ia] | Along US-6, beside I-80 from Stuart to Adair |
+| I-80 from Omaha to Big Springs | US-6 to Lincoln, which I-80 closely parallels. US-34 by Seward, York and Aurora to Grand Island, which I-80 replaced. US-30, the Lincoln Highway, along the Platte.[^us6ne][^us34][^us30] | Beside I-80 to Lincoln, then along US-34 and US-30 |
+| I-76 to Denver | US-138 from Big Springs to Sterling, from 1926. Then US-6, which took a new road from Wiggins to Denver when it became a transcontinental highway in December 1936.[^us138][^us6x] | North of the river, on or beside US-138 within a few miles, then along US-6, beside I-76 from Brush to Brighton |
+| I-70 from Denver to Green River | US-6 over Loveland Pass, open from 1932 with its paving finished in 1949–50, over Vail Pass from 1940, then with US-24 to Grand Junction and US-50 to Green River.[^loveland][^vail][^us6x] The Eisenhower Tunnel opened in 1973.[^tunnel] | Over Loveland Pass, then beside I-70 |
+| I-70 across the San Rafael Swell, I-15 through the Virgin River Gorge | As in 1964, below: SR-10 by Price, and US-91 over the Beaver Dam Mountains.[^swell][^us6][^gorge] | By Price and Old Highway 91 |
+| I-15 from St. George to Barstow | US-91, built along the corridor of the Arrowhead Trail. From 1947 to 1965 it ran from Long Beach to Coutts, Alberta.[^us91] | Beside I-15 |
+| I-15 from Barstow to the Foothill Freeway | US-66 left the line of I-15 between Barstow and Victorville, through Lenwood, Helendale and Oro Grande. It came down Cajon Pass into San Bernardino and ran west on Foothill Boulevard. Of the route from Corona north to Devore, now I-15, only a piece south of US-60 existed in 1963.[^us66][^i15ca] | By Helendale and Oro Grande, and through San Bernardino |
+| The Foothill and Ventura Freeways, and US-101 to Ventura | Foothill Boulevard, US-66, runs beside the Foothill Freeway, which was begun in 1958. Before the Ventura Freeway opened in the San Fernando Valley in 1960, US-101 was Ventura Boulevard.[^us66][^foothill][^ventura] | Along today’s freeways, beside the old roads |
+
+Where a newer road runs beside the old one, the line keeps to the newer road, within a few miles of the old. It was routed with [OSRM](https://project-osrm.org/) on OpenStreetMap through waypoints on the old roads, which OpenStreetMap often tags as historic routes, such as “US 66 Hist” for the National Old Trails Highway. The 1949 version comes to 2,033 miles of road. Two things remain unchecked: whether all of SR-10 was paved in 1949, as for 1964, and whether the paving of Loveland Pass was finished by the fall of 1949. A Utah or Colorado highway map of 1949 would settle both.
+
+**Allegra and Jack, 1951.** No record says how or exactly when they moved. Jack’s listing in Santa Barbara is effective May 9, 1952.[^dir52] Google Maps gave the fastest route from Stanford as 297 miles in 4 hours 41 minutes: I-280 and Highway 85 to US-101, then Highway 154 over San Marcos Pass.[^gmaps51]
+
+| Today | In 1951 | Line on the globe |
+|---|---|---|
+| I-280 and Highway 85 | El Camino Real was US-101 until 1964. Its old way ran on The Alameda into San Jose, then by Market and First Streets onto Monterey Road and down it to Blossom Hill Road. I-280 past Stanford was finished in the late 1960s, and Highway 85 from Cupertino to south San Jose opened in 1991–94.[^sr82][^i280][^sr85] | Along El Camino Real, The Alameda and Monterey Road |
+| US-101 from Blossom Hill Road to Gilroy | The line keeps to Monterey Road through Coyote and Morgan Hill to San Martin. That it was US-101 south of Blossom Hill Road is inferred: the US-101 article names a Morgan Hill Bypass, but not the older road.[^us101] | Along Monterey Road to San Martin, then US-101 |
+| US-101 from Gilroy to Los Olivos | The same highway, rebuilt as a freeway in stretches from the 1940s on.[^us101] | Along today’s US-101 |
+| Highway 154 over San Marcos Pass | A state highway since 1931.[^sr154] The Cold Spring Canyon Arch Bridge opened in February 1964. Below it the Old San Marcos Pass Road, now Stagecoach Road, runs through the canyon past Cold Spring Tavern, a stagecoach stop from 1865.[^coldspring][^tavern] | By Stagecoach Road |
+
+The globe reads the bridge article as saying that Stagecoach Road carried the highway before 1964. A road map of the early 1950s would confirm it. The 1951 line was simplified to half a kilometer and comes to 300 miles of road.
+
+### By van to Newfoundland in 1964
+
+**The van.** Three independent pieces put the family on the road in a van. Jack used the family van as a base for summer Bible classes around St. John’s. George F. C. Taylor of Massachusetts explained the children’s curiosity about “a large van” by its “licence plates from a State 4,000 miles away, particularly when said van had to be transported by boat to reach its distinction” [*sic*]. The archive’s search excerpts from *Decision*, August 1966, place seven travelers on the road in 1964, with the family dog. The excerpts are from limited text windows. The full article remains to be read.[^interview66][^taylor66][^decision66]
+
+**The road to the ferry.** No record names it. On December 30, 2026 Google Maps gave the fastest route from Santa Barbara to the ferry terminal at North Sydney as 3,853 miles in 57 hours: US-101, then I-15, I-70, I-76, I-80, I-94 and I-69 across the United States, the Blue Water Bridge at Port Huron, Highways 402, 401 and 407 across Ontario, Autoroutes 20, 30 and 85 in Quebec, and the Trans-Canada Highway, New Brunswick 2 and Nova Scotia 104 and 105.[^gmaps] The globe follows that route on the roads that were open in the summer of 1964:
+
+| Today | In 1964 | Line on the globe |
+|---|---|---|
+| I-15 from Foothill Boulevard up to Devore, California | Of the route from Corona north to Devore, now I-15, only a piece south of US-60 existed in 1963. US-66 came down Cajon Pass into San Bernardino and ran west on Foothill Boulevard. By 1964 I-15, now I-215 below Devore, had replaced most or all of US-66 from San Bernardino to Barstow.[^i15ca][^us66] | Through San Bernardino, then along today’s Foothill Freeway, beside Foothill Boulevard |
+| I-15 through the Virgin River Gorge, Arizona | Not open until December 14, 1973. US-91 climbed over the Beaver Dam Mountains.[^gorge] | By Old Highway 91 and Shivwits |
+| I-70 across the San Rafael Swell, Utah | Opened in 1970. No paved road entered the Swell before. The Pavant Range had a state road, SR-13, from 1912, and SR-10 ran up Salina Canyon to Fremont Junction and on to Price.[^swell] US-6 and US-50 shared the highway from Price to Green River from 1926.[^us6] | By SR-10, Emery, Castle Dale and Price |
+| The Eisenhower Tunnel, Colorado | Opened on March 8, 1973. US-6 crossed Loveland Pass.[^tunnel] | Over Loveland Pass |
+| Highway 407 around Toronto | Opened from 1997.[^407] | Through Toronto on the 401 |
+| Highway 401, Ontario | Open from Windsor to Lancaster, east of Cornwall. The last section to the Quebec border opened on November 10, 1964.[^401] | On the 401. The last few miles were Highway 2 that summer. |
+| Autoroute 30 around Montreal | Finished in 2012.[^a30] | Through Montreal |
+| Autoroute 85, Quebec | Built from Route 185, which opened in 1972. Until the early 1970s the old Route 2 carried the Trans-Canada Highway to Edmundston.[^a85] | Along A-85, beside the old road |
+| I-69 in Michigan, Highway 402 in Ontario, Autoroute 20 in Quebec, the four-lane Trans-Canada in New Brunswick | Built or widened after 1964. Older highways ran beside them: US-27, M-78 and M-21 in Michigan, Highway 7 from Sarnia to London, roads in Quebec that included the old Route 2, and the two-lane Trans-Canada Highway of the 1960s in New Brunswick.[^i69][^402][^nb2] | Along today’s highways |
+
+The Interstates across the plains, from Denver to Chicago, were also unfinished in 1964, with older US highways beside them. The line follows today’s roads wherever an older one ran alongside, so it is right to within a few miles there, not exact. It was routed with [OSRM](https://project-osrm.org/) on OpenStreetMap through waypoints that force the 1964 roads. Where a town’s waypoint lies off today’s road, the detour into town and back is cut out, so the station sits where the line passes. The line was then simplified to about a kilometer on the mainland and half that on the island. The 1964 version comes to 4,005 miles of road to North Sydney. Two things remain unchecked: whether all of SR-10 was paved in 1964, and which road the Trans-Canada followed between Montreal and Lévis that year. A Utah or Quebec highway map of 1964 would settle both.
+
+**Nova Scotia.** The Trans-Canada Highway crossed the Canso Causeway onto Cape Breton Island from 1955.[^canso]
+
+**The ferry.** Newfoundland’s Tourist Development Office published a guide that lists one car ferry from the mainland, the Canadian National Railways service from North Sydney to Port aux Basques. In summer the ferry left North Sydney daily at 11:55 p.m. Atlantic time and arrived at 6:55 a.m. Newfoundland time. A passenger-accompanied car cost $16.00 one way. The guide mentions no car ferry to Argentia. The *William Carson* was commissioned in 1955 for this crossing. She used Argentia for her first three years while the harbor at Port aux Basques was rebuilt, and she was still on the run in October 1971.[^nl64][^carson]
+
+**The island.** The same guide gives route 1 as 587 miles from Port aux Basques to St. John’s, about 350 of them paved, and promises that “at no time will the route be entirely closed to traffic.” It warns of construction from Deer Lake past Birchy Lake to Grand Falls, and between Port Blandford and Whitbourne. Its distances are 135 miles to Corner Brook, 169 more to Grand Falls, 61 to Gander and 224 to St. John’s. Along today’s road the drawn line comes to 89–98 percent of each. The stretch from Gander to St. John’s is the shortest, because the new direct road from Port Blandford to Clarenville and Whitbourne was still being built. The guide looks ahead to the summer of 1965, so it describes the road of 1964 and early 1965. It is undated apart from the archive’s file name.[^nl64]
+
+**After 2011.** Allegra’s last documented home is Morgan Hill, where she and Jack lived when he died in 2011. Her letters of 2012–17 were written from home, and her place of death in 2020 is unknown. The globe keeps her in the Bay Area until 2020 and marks those years “about”, because no move is recorded. See the [Allegra dossier](../people/allegra-isaak-mcbirney-1927.md#chronology-and-itinerary).
+
+**The return.** Nothing says how the family left in 1970. The globe sends the van back through Newfoundland and Nova Scotia the way it came, as an illustration only, then joins Amherst to San Francisco with dots. They may have flown, or shipped the van.
+
 ## Source inventory
 
 | Evidence | What to reopen and how to weigh it |
@@ -103,12 +188,16 @@ For **Tripp about 1915**, the obituary gives the last six years with Magdalena S
 | Railway guides and maps[^baedeker][^np][^rand][^dakota][^rail][^paul][^freeport][^train][^holt][^america][^erie] | Station order, construction dates and advertised connections. Compare a map with opening dates before assuming service. |
 | European histories and road tables[^kulm][^stumpp][^kurz][^road][^calendar][^murray][^bug][^kludt][^grain][^prut] | Party transport, road lengths and a possible railhead. No household itinerary. |
 | Comparison journeys and crossing practice[^rempel][^tenders][^stevenson][^ferry] | Other travelers and later accounts. Evidence of feasibility only. |
+| Albert’s reminiscences, censuses and directories, 1935–1952[^clip62][^census40][^dir50][^dir52][^polls46][^critics51][^alumni] | Endpoints of the moves after Dakota. No travel details. |
+| St. John’s newspapers, *Decision* and Peterson[^interview66][^conference64][^taylor66][^decision66][^tea70][^peterson][^sfhandbook] | The 1964 move and 1970 departure. The van rests on three pieces, one of them search excerpts. |
+| Southern Pacific folder of 1948, Newfoundland guide of 1964, Google Maps and Wikipedia’s highway histories[^sp48][^peninsula][^nl64][^carson][^canso][^gmaps][^gorge][^swell][^us6][^tunnel][^407][^401][^a30][^a85][^i69][^402][^nb2] | Period railways, ferry and roads. Feasibility, not the family’s itinerary. |
 
 ## Search notes and open questions
 
 - Searched the four source collections for wagon parties, Kolonne, Uściług, Kattowitz, Hebron, Stanton, Mandan, Ipswich and the towns along the railways. German and Russian searches on the Warsaw colonists, Dubno and Dniester crossings did not recover a route for Radach’s party. The exhibition PDF did not yield a searchable passage. Stumpp’s PDF did on a second attempt. Krasna’s report supplies a comparison for the Bug crossing. The Kulm party remains untraced.
 - Excluded the Parkston boxcar to **Ellendale**. That traveler came via Baltimore with his father Christian. He is Gottlieb Isaak **1860–1947**.[^other] The 1878 passenger is the older man with Louise and their children.[^ship]
 - Check the original 1884–85 Polk gazetteer under *Stanton*, Loy’s annotated copy and Bismarck ferry licenses or rates for 1887–92. Only the later report of Polk and Loy was inspected. Seek passenger or freight references in the *Stanton Pilot*, especially [the surviving November 1888 issues](../people/gottlieb-isaak-1834.md#next-records). For a family residence test request Bismarck homestead certificates **2528** and **2735** as identified in the [land investigation](../people/gottlieb-isaak-1834.md#next-records). No claim files were inspected here.
+- **After Dakota.** No record names a vehicle for 1935, 1946, 1949, 1951 or 1970. For the way from Cedar Falls to the Union Pacific in 1946, the Illinois Central ran west from Waterloo and Cedar Falls to Fort Dodge. A railfan forum says its Chicago–Omaha section was cut in 1939 or 1940, citing the *Official Guide*. That is unchecked. Read a 1946 *Official Guide* or the Illinois Central and Chicago and North Western folders before drawing that stretch. For 1964, read the full *Decision* article of August 1966, pp. 10–11, which may name the route or the ferry. The Heritage Newfoundland and Labrador pages on postwar roads and ferries timed out, and CBC’s 2015 article on the 50th anniversary of the highway refused automated access. Marine Atlantic dates the first seasonal Argentia ferry, the *Ambrose Shea*, to 1967. Only a search summary of that page was seen. Checked December 30, 2026.
 - The Baedeker PDF and both North Dakota county histories were checked at the printed pages below. Murray’s PDF download failed here, so I checked the route text in the archive OCR. For the other local transcriptions cited below I used the repository copies unless noted. Links to originals are for retrieval. Changing pages consulted December 27–28, 2026.
 
 ## Citations
@@ -155,3 +244,61 @@ For **Tripp about 1915**, the obituary gives the last six years with Magdalena S
 [^menno]: [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), [Johann Knapp](../../sources/dakota/eureka-1887-1937.md#johann-knapp), p. 43, [Fred Schumacher](../../sources/dakota/eureka-1887-1937.md#fred-schumacher), p. 69, [Jacob Wolff](../../sources/dakota/eureka-1887-1937.md#jacob-wolff), p. 77. The last two describe journeys from Menno in context, without separately naming a boarding station.
 [^holt]: O. H. Holt, comp., [*Dakota*](https://genealogytrails.com/sdak/railroads.html), 1885, Milwaukee Road system as of December 1884, Sioux City & Dakota, Iowa & Dakota and Hastings & Dakota divisions. Genealogy Trails transcription accessed December 28, 2026. Compare the 1886 map’s “Meno” in Hutchinson County.
 [^stumpp]: Karl Stumpp, *The Emigration from Germany to Russia*, annotated electronic edition, [PDF p. 402](https://stumpp.foxping.com/docs/Stumpp%20Emigration%20from%20Germany%20to%20Russia%20that%20includes%20comments.pdf#page=402), Isaak, Andreas, and [p. 703](https://stumpp.foxping.com/docs/Stumpp%20Emigration%20from%20Germany%20to%20Russia%20that%20includes%20comments.pdf#page=703), Isaak group between Hund and Jeske. Viewed December 28, 2026.
+
+[^clip62]: Albert F. Isaak, [“Albert Izaak Reminesces about early day Activities in the City of Eureka”](../../sources/dakota/newspapers/albert-isaak-eureka-reminiscences-1962.md), written about May 1962, paragraphs beginning “Incidentally I still have” and “Our two daughters.”
+[^census40]: [1940 census, Cedar Falls, Iowa](https://nara-1940-census.s3.amazonaws.com/population-schedules/ia/black-hawk-county/ed/7-11/m-t0627-01139-00340.jpg), sheet 61B, lines 45–48, residence on April 1, 1935. [Transcription](../../sources/dakota/1940-census-cedar-falls-albert-isaak.md).
+[^polls46]: [“ASSU Holds Elections Today,”](https://archives.stanforddaily.com/1946/10/16?page=1&section=MODSMD_ARTICLE27#article) *The Stanford Daily*, October 16, 1946, p. 1.
+[^dir50]: *Santa Barbara Telephone Directory*, [March 1950, listings effective January 20](https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:usteledirec03588:usteledirec03588_0227/full/pct:50.0/0/default.jpg), [Albert F. Isaak, p. 35](https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:usteledirec03588:usteledirec03588_0244/full/pct:50.0/0/default.jpg).
+[^critics51]: Allegra McBirney, [“Critics Leave Her Cold,”](https://archives.stanforddaily.com/1951/02/09?page=2&section=MODSMD_ARTICLE23#article) *The Stanford Daily*, February 9, 1951, p. 2.
+[^alumni]: Stanford Alumni Association, [*Stanford Alumni, 1891–1955*, vol. 1](https://stacks.stanford.edu/file/xt336yr6280/00002791_mixed.pdf#page=187) (1956), p. 372, McBirney entries.
+[^dir52]: Santa Barbara telephone directory, [July 1952, listings effective May 9](https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:usteledirec03588:usteledirec03588_0505/full/pct:50.0/0/default.jpg), [John C. McBirney, p. 48](https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:usteledirec03588:usteledirec03588_0529/full/pct:50.0/0/default.jpg).
+[^interview66]: [“Interview with Pastor J.C. McBirney,”](https://dai.mun.ca/PDFs/telegram/EveningTelegram19660513.pdf#page=2) *Evening Telegram* (St. John’s), May 13, 1966, p. 2, opening paragraphs and the answer on summer classes.
+[^conference64]: [“Three-day Sunday School Mission conference concludes here today,”](https://dai.mun.ca/PDFs/westernstar/WesternStar19640903.pdf#page=2) *Western Star* (Corner Brook), September 3, 1964, p. 2.
+[^taylor66]: George F. C. Taylor, [“Defends Newfoundland From Magazine Article,”](https://dai.mun.ca/PDFs/dailynews/DailyNews19660830.pdf#page=4) *Daily News* (St. John’s), August 30, 1966, letters page.
+[^decision66]: [*Decision*, August 1966](https://archive.org/details/sim_decision_1966-08_7_8/mode/2up?q=McBirney), indexed pp. 10–11. Search excerpts and catalog record only. The page images and text are restricted.
+[^tea70]: [“Farewell Service and Tea,”](https://dai.mun.ca/PDFs/telegram/EveningTelegram19700313.pdf#page=33) *Evening Telegram*, March 13, 1970, p. 33.
+[^peterson]: Robert L. Peterson, [*A History of Some Assemblies of Christians in the United States and Canada*](https://kee-ministry-library.netlify.app/files/peterson-history-of-some-assemblies.pdf#page=761) (1999), “Newfoundland and Labrador,” pp. 761–62.
+[^sfhandbook]: San Francisco Christian School, [*Parent / Student Handbook*, 2018–19](https://irp.cdn-website.com/412d7f09/files/uploaded/Parent-Student%20Handbook.pdf#page=5), “History.”
+[^sp48]: Southern Pacific, form A, January 4, 1948, [table 73, p. 22](https://streamlinermemories.info/SP/SP48-1TT.pdf#page=22), *San Francisco Overland* westbound, [table 165, p. 47](https://streamlinermemories.info/SP/SP48-1TT.pdf#page=47), Peninsula trains, and [p. 39](https://streamlinermemories.info/SP/SP48-1TT.pdf#page=39), the transfer note beginning “Bus and Street Car service.” The station order on the globe follows the line, not every stop in the table.
+[^nl64]: Newfoundland Tourist Development Office, [*Transportation Services*](https://dai.mun.ca/PDFs/annuals/NewfoundlandandLabradorTransportationServicesandRoadInformation1964.pdf) [1964], Memorial University Digital Archives Initiative, PDF pp. 3–8: “Warning to Motorists,” route 1, distances, “By Rail” and “By Car.” Read in the text layer and checked against the scanned pages, December 30, 2026.
+[^carson]: [MV *William Carson*](https://en.wikipedia.org/w/index.php?title=MV_William_Carson&oldid=1319289966), *Wikipedia*, revision of October 28, 2025, opening paragraphs and the 1971 photograph caption.
+[^peninsula]: [Peninsula Commute](https://en.wikipedia.org/w/index.php?title=Peninsula_Commute&oldid=1386359665), *Wikipedia*, revision of November 18, 2026, “Rolling stock,” on the last steam-hauled commute train of January 22, 1957.
+[^gmaps]: [Google Maps](https://www.google.com/maps/dir/Santa+Barbara,+CA/North+Sydney+Ferry+Terminal,+North+Sydney,+NS/), driving directions from Santa Barbara to the North Sydney Ferry Terminal, “via I-80 E,” consulted December 30, 2026. The route changes with traffic and construction.
+[^gorge]: [Interstate 15 in Arizona](https://en.wikipedia.org/w/index.php?title=Interstate_15_in_Arizona&oldid=1390887946), *Wikipedia*, revision of December 11, 2026, opening paragraph and “History.”
+[^swell]: [Interstate 70 in Utah](https://en.wikipedia.org/w/index.php?title=Interstate_70_in_Utah&oldid=1390412223), *Wikipedia*, revision of December 9, 2026, “Planning,” “Construction” and “Route number changes.”
+[^us6]: [U.S. Route 6 in Utah](https://en.wikipedia.org/w/index.php?title=U.S._Route_6_in_Utah&oldid=1368809923), *Wikipedia*, “History,” the Springville–Colorado road numbered SR-8 and part of US-50 from 1926.
+[^tunnel]: [Eisenhower Tunnel](https://en.wikipedia.org/w/index.php?title=Eisenhower_Tunnel&oldid=1391044612), *Wikipedia*, revision of December 12, 2026, “History.”
+[^407]: [Ontario Highway 407](https://en.wikipedia.org/w/index.php?title=Ontario_Highway_407&oldid=1390405652), *Wikipedia*, revision of December 9, 2026, opening and “History.”
+[^401]: [Ontario Highway 401](https://en.wikipedia.org/w/index.php?title=Ontario_Highway_401&oldid=1394111978), *Wikipedia*, revision of December 30, 2026, “History,” paragraphs on Cornwall, Lancaster and the Quebec boundary.
+[^a30]: [Quebec Autoroute 30](https://en.wikipedia.org/w/index.php?title=Quebec_Autoroute_30&oldid=1388511105), *Wikipedia*, revision of November 28, 2026, “History.”
+[^a85]: [Quebec Autoroute 85](https://en.wikipedia.org/w/index.php?title=Quebec_Autoroute_85&oldid=1393789027), *Wikipedia*, revision of December 29, 2026, opening, “History” and the paragraph on the old Route 2.
+[^i69]: [Interstate 69 in Michigan](https://en.wikipedia.org/w/index.php?title=Interstate_69_in_Michigan&oldid=1376654765), *Wikipedia*, revision of September 25, 2026, opening and “History.”
+[^402]: [Ontario Highway 402](https://en.wikipedia.org/w/index.php?title=Ontario_Highway_402&oldid=1387024711), *Wikipedia*, revision of November 22, 2026, opening and “Route description,” Highway 7 as the predecessor between Sarnia and London.
+[^nb2]: [New Brunswick Route 2](https://en.wikipedia.org/w/index.php?title=New_Brunswick_Route_2&oldid=1393121900), *Wikipedia*, revision of December 24, 2026, opening and “History.”
+[^canso]: [Canso Causeway](https://en.wikipedia.org/w/index.php?title=Canso_Causeway&oldid=1389409704), *Wikipedia*, revision of December 3, 2026, opening paragraphs.
+[^gmaps49]: [Google Maps](https://www.google.com/maps/dir/Cedar+Falls,+IA/Santa+Barbara,+CA/), driving directions from Cedar Falls to Santa Barbara, “via I-80 W and I-70 W,” consulted December 30, 2026.
+[^gmaps51]: [Google Maps](https://www.google.com/maps/dir/Stanford+University,+CA/Santa+Barbara,+CA/), driving directions from Stanford University to Santa Barbara, “via US-101 S,” consulted December 30, 2026.
+[^ihs]: [Interstate Highway System](https://en.wikipedia.org/w/index.php?title=Interstate_Highway_System&oldid=1393907739), *Wikipedia*, revision of December 29, 2026, opening.
+[^ia57]: [Iowa Highway 57](https://en.wikipedia.org/w/index.php?title=Iowa_Highway_57&oldid=1349536249), *Wikipedia*, revision of April 17, 2026, opening and “History.”
+[^ia14]: [Iowa Highway 14](https://en.wikipedia.org/w/index.php?title=Iowa_Highway_14&oldid=1349536181), *Wikipedia*, revision of April 17, 2026, “Route description” and “History.”
+[^ia330]: [Iowa Highway 330](https://en.wikipedia.org/w/index.php?title=Iowa_Highway_330&oldid=1288669576), *Wikipedia*, revision of May 4, 2025, opening and “History.”
+[^us6ia]: [U.S. Route 6 in Iowa](https://en.wikipedia.org/w/index.php?title=U.S._Route_6_in_Iowa&oldid=1356329372), *Wikipedia*, revision of May 27, 2026, “Route description” and “History.”
+[^us6ne]: [U.S. Route 6 in Nebraska](https://en.wikipedia.org/w/index.php?title=U.S._Route_6_in_Nebraska&oldid=1347653933), *Wikipedia*, revision of April 7, 2026, opening and “History.”
+[^us34]: [U.S. Route 34 in Nebraska](https://en.wikipedia.org/w/index.php?title=U.S._Route_34_in_Nebraska&oldid=1350080902), *Wikipedia*, revision of April 20, 2026, opening, “Route description” and “History.”
+[^us30]: [U.S. Route 30 in Nebraska](https://en.wikipedia.org/w/index.php?title=U.S._Route_30_in_Nebraska&oldid=1341309498), *Wikipedia*, revision of March 2, 2026, opening.
+[^us138]: [U.S. Route 138](https://en.wikipedia.org/w/index.php?title=U.S._Route_138&oldid=1345202721), *Wikipedia*, revision of March 24, 2026, “Route description” and “History.”
+[^us6x]: [U.S. Route 6](https://en.wikipedia.org/w/index.php?title=U.S._Route_6&oldid=1385309825), *Wikipedia*, revision of November 12, 2026, “Extensions.”
+[^loveland]: [Loveland Pass](https://en.wikipedia.org/w/index.php?title=Loveland_Pass&oldid=1387322635), *Wikipedia*, revision of November 23, 2026, “History.”
+[^vail]: [Vail Pass](https://en.wikipedia.org/w/index.php?title=Vail_Pass&oldid=1374616340), *Wikipedia*, revision of September 13, 2026, opening.
+[^us91]: [U.S. Route 91](https://en.wikipedia.org/w/index.php?title=U.S._Route_91&oldid=1333471143), *Wikipedia*, revision of January 18, 2026, opening and “History.”
+[^us66]: [U.S. Route 66 in California](https://en.wikipedia.org/w/index.php?title=U.S._Route_66_in_California&oldid=1393571863), *Wikipedia*, revision of December 27, 2026, “Route description” and “History.”
+[^i15ca]: [Interstate 15 in California](https://en.wikipedia.org/w/index.php?title=Interstate_15_in_California&oldid=1375596384), *Wikipedia*, revision of September 18, 2026, “State Route 31.”
+[^foothill]: [Foothill Freeway](https://en.wikipedia.org/w/index.php?title=Foothill_Freeway&oldid=1389832862), *Wikipedia*, revision of December 5, 2026, “History.”
+[^ventura]: [Ventura Freeway](https://en.wikipedia.org/w/index.php?title=Ventura_Freeway&oldid=1392450374), *Wikipedia*, revision of December 19, 2026, “History.”
+[^sr82]: [California State Route 82](https://en.wikipedia.org/w/index.php?title=California_State_Route_82&oldid=1392447902), *Wikipedia*, revision of December 19, 2026, “History.”
+[^i280]: [Interstate 280 (California)](https://en.wikipedia.org/w/index.php?title=Interstate_280_%28California%29&oldid=1378549289), *Wikipedia*, revision of October 4, 2026, opening and “History.”
+[^sr85]: [California State Route 85](https://en.wikipedia.org/w/index.php?title=California_State_Route_85&oldid=1392448133), *Wikipedia*, revision of December 19, 2026, “History.”
+[^us101]: [U.S. Route 101 in California](https://en.wikipedia.org/w/index.php?title=U.S._Route_101_in_California&oldid=1393514411), *Wikipedia*, revision of December 27, 2026, opening and “Route description.”
+[^sr154]: [California State Route 154](https://en.wikipedia.org/w/index.php?title=California_State_Route_154&oldid=1392451086), *Wikipedia*, revision of December 19, 2026, “History.”
+[^coldspring]: [Cold Spring Canyon Arch Bridge](https://en.wikipedia.org/w/index.php?title=Cold_Spring_Canyon_Arch_Bridge&oldid=1308273469), *Wikipedia*, revision of August 28, 2025, “History.”
+[^tavern]: [Cold Spring Tavern](https://en.wikipedia.org/w/index.php?title=Cold_Spring_Tavern&oldid=1303287384), *Wikipedia*, revision of July 30, 2025, opening.

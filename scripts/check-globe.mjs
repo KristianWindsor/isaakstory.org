@@ -159,6 +159,15 @@ for (const id of ['milltown-stpaul', 'stpaul-hebron', 'hebron-mercer']) {
 for (const id of ['hetzler-stanton', 'stanton-eureka', 'mercer-eureka']) {
     check(journey.route.get(id).stages.map(s => s.mode).join() === 'oxwagon,ferry,oxwagon', `${id}: missing Missouri crossing`);
 }
+// From the Union Pacific to the campus, and both ways across the Cabot Strait
+modeAt('omaha-stanford', 'Oakland Pier', 'ferryboat');
+modeAt('omaha-stanford', 'San Francisco', 'bus');
+modeAt('omaha-stanford', 'Third and Townsend', 'rail');
+modeAt('omaha-stanford', 'Palo Alto', 'walk');
+modeAt('santabarbara-stjohns', 'North Sydney', 'carferry');
+modeAt('santabarbara-stjohns', 'Port aux Basques', 'van');
+modeAt('stjohns-amherst', 'Port aux Basques', 'carferry');
+modeAt('stjohns-amherst', 'North Sydney', 'van');
 
 // Exercise the actual models without a WebGL context, including the changes
 // of vehicle and both kinds of party. Look straight down at each midpoint.
@@ -175,7 +184,7 @@ for (const r of journey.routes) for (const { mode, start, end } of r.stages) {
     scene.updateMatrixWorld();
     check(party.length === (['column', 'caravan'].includes(mode) ? 3 : 1), `${r.id}: wrong party`);
     for (const { mover } of party) check(mover.visible && mover.matrix.determinant() > 0, `${r.id}: missing ${mode}`);
-    check(tracks.smoke.some(p => p.visible) === ['ship', 'steamer', 'rail', 'tender'].includes(mode), `${r.id}: smoke on ${mode}`);
+    check(tracks.smoke.some(p => p.visible) === ['ship', 'steamer', 'rail', 'tender', 'ferryboat', 'carferry'].includes(mode), `${r.id}: smoke on ${mode}`);
     tracks.update(view, 420, true);
     check(tracks.smoke.every(p => !p.visible), `${r.id}: smoke in reduced motion`);
     stages++;
@@ -221,7 +230,7 @@ for (const [i, s] of stops.entries()) {
     s.records.forEach(r => text(r, s.id));
     s.links.forEach(([words, href]) => { check(words, s.id); link(href, s.id); });
     check(s.links.some(([, href]) => !coming.has(href.slice(9))), `${s.id} has no link that works today`);
-    if (i === stops.length - 1) check(s.person === people.at(-1).id && s.place === 'eureka', 'the journey should end with Allegra in Eureka');
+    if (i === stops.length - 1) check(s.person === people.at(-1).id && s.place === 'bayarea', 'the journey should end with Allegra in the Bay Area');
 }
 for (const r of journey.routes) check(played.has(r.id), `${r.id}: no way to play this route`);
 check(person === people.at(-1).id && stops.filter(s => s.handoff).length === people.length - 1, 'a generation is missing');
