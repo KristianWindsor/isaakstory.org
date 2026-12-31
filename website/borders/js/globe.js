@@ -357,7 +357,7 @@ export class Globe {
     /** Before each frame: line widths for the zoom, and finer bands when close */
     update(time) {
         const { view } = this, k = view.scale;
-        this.ground.update(view, time);
+        this.ground.update(view, time, this.renderer);
         const detail = 2 ** Math.round(Math.log2(8 / k));
         if (detail !== this.detail && this.year != null) this.lines(detail);
         this.borders.u.uWiden.value = Math.min(.7, -.1 + k * .45);
