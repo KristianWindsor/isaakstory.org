@@ -8,8 +8,9 @@ const STYLE = { // pattern and widths in pixels
     known: { pattern: 0, width: 3.6 }, plausible: { pattern: 1, width: 3.4 }, unknown: { pattern: 2, width: 4 },
 };
 // Screen sizes in pixels. A rider is modeled in the same units as a wagon horse.
-const LENGTH = { ship: 110, rail: 132, wagon: 115, oxwagon: 119, rider: 175, walk: 58, handcart: 79, steamer: 95, ferry: 95, tender: 92, iceberg: 46 };
-const STACK = { ship: [.02, .35], rail: [.47, .2], steamer: [.15, .36], tender: [-.15, .36] };
+const LENGTH = { ship: 110, rail: 132, wagon: 115, oxwagon: 119, rider: 175, walk: 58, handcart: 79, steamer: 95, ferry: 95, tender: 92, iceberg: 46,
+    car: 92, van: 100, streamliner: 140, ferryboat: 100, carferry: 118 };
+const STACK = { ship: [.02, .35], rail: [.47, .2], steamer: [.15, .36], tender: [-.15, .36], ferryboat: [0, .44], carferry: [-.12, .37] };
 const PARTY = { column: ['wagon', 'handcart', 'wagon'], caravan: ['oxwagon', 'oxwagon', 'oxwagon'] };
 
 // Average over a short stretch of track so a train doesn't whip around a tight bend.
@@ -129,7 +130,7 @@ export class Tracks {
         const scale = party.length > 1 ? small * .76 : small;
         const length = LENGTH[party[0].kind] * scale;
         const heading = bearing(route, km, point, .22 * length / view.scale);
-        const water = ['ship', 'steamer', 'ferry', 'tender'].includes(now.mode);
+        const water = ['ship', 'steamer', 'ferry', 'tender', 'ferryboat', 'carferry'].includes(now.mode);
         const size = this.place(party[0].mover, { point, heading }, length, view, { roll: water && !calm ? Math.sin(time / 640) * .05 : 0 });
         if (this.ice) this.place(this.ice.mover, this.ice, LENGTH.iceberg * small, view, { aside: -1.1 });
         if (!size) return;

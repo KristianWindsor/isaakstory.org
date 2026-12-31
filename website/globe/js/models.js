@@ -299,9 +299,129 @@ function iceberg() {
     return g;
 }
 
+// A rubber tyre on a pressed-steel wheel, for the motor vehicles
+function tyre(r, x, z, hub = '#bdb6a6', speed = .42) {
+    const rubber = new THREE.Mesh(new THREE.TorusGeometry(r * .72, r * .28, 8, 18), material('#1f1d1b'));
+    rubber.rotation.y = Math.PI / 2;
+    const disc = tube(r * .5, r * .46, hub, 0, 0, 0);
+    disc.rotation.z = Math.PI / 2;
+    const g = group(rubber, disc);
+    g.position.set(x, r, z);
+    g.pose = t => { g.rotation.x = t * speed / r; };
+    return g;
+}
+
+/** A sedan of the mid-1930s: long hood, upright grille, separate fenders and running boards */
+function car() {
+    const paint = '#2c3444', glass = '#61737d', chrome = '#c9c3b6';
+    const g = group(
+        box(.34, .03, .5, '#1d2027', 0, .095, -.04),
+        box(.33, .16, .5, paint, 0, .2, -.12),
+        box(.335, .1, .36, glass, 0, .32, -.13),
+        box(.33, .035, .4, paint, 0, .385, -.14),
+        oval(.3, .2, .2, paint, 0, .22, -.36),
+        box(.25, .12, .3, paint, 0, .19, .28),
+        box(.215, .15, .03, chrome, 0, .2, .435),
+        box(.36, .025, .03, chrome, 0, .1, .49), box(.36, .025, .03, chrome, 0, .1, -.47),
+    );
+    for (const s of both) {
+        g.add(oval(.1, .13, .27, paint, s * .16, .15, .29), oval(.1, .13, .26, paint, s * .16, .15, -.29));
+        g.add(oval(.05, .05, .04, '#f6e7b4', s * .1, .25, .44));
+        g.add(tyre(.08, s * .16, .29), tyre(.08, s * .16, -.29));
+    }
+    return g;
+}
+
+/** A walk-in van of the early 1960s, tall and white like the mission van in the McBirneys' photograph */
+function van() {
+    const white = '#f1ede3', glass = '#61737d', trim = '#3b3936';
+    const g = group(
+        box(.36, .4, .9, white, 0, .36, -.04),
+        box(.365, .03, .9, trim, 0, .17, -.04),
+        box(.3, .13, .02, glass, 0, .45, .415),
+        box(.16, .05, .34, '#e6dfd0', 0, .585, -.06),
+        box(.38, .035, .04, trim, 0, .16, .43),
+        box(.38, .035, .04, trim, 0, .16, -.5),
+    );
+    for (const s of both) {
+        g.add(box(.012, .11, .12, glass, s * .181, .46, .3));
+        g.add(box(.012, .1, .32, glass, s * .181, .46, -.1));
+        g.add(box(.012, .3, .11, '#ddd5c4', s * .181, .32, .13));
+        g.add(oval(.045, .045, .03, '#f6e7b4', s * .12, .23, .415));
+        g.add(tyre(.085, s * .16, .28), tyre(.085, s * .16, -.3));
+    }
+    return g;
+}
+
+/** A hull drawn from a plan view, as for the Mosel: the outline's +y becomes the bow at +z */
+function hull(outline, h, color, y, k = 1) {
+    const m = new THREE.Mesh(new THREE.ExtrudeGeometry(outline, { depth: h, bevelEnabled: false, curveSegments: 10 }), material(color));
+    m.rotation.x = -Math.PI / 2;
+    m.rotation.z = Math.PI;
+    m.scale.set(k, k, 1);
+    m.position.y = y;
+    return m;
+}
+
+/** A car ferry of the 1950s: black hull, white decks with rows of windows and one funnel */
+function carferry() {
+    const outline = new THREE.Shape(), w = .085;
+    outline.moveTo(0, .5);
+    outline.bezierCurveTo(w * .55, .4, w, .26, w, .12);
+    outline.lineTo(w, -.42);
+    outline.bezierCurveTo(w, -.48, w * .8, -.5, w * .55, -.5);
+    outline.lineTo(-w * .55, -.5);
+    outline.bezierCurveTo(-w * .8, -.5, -w, -.48, -w, -.42);
+    outline.lineTo(-w, .12);
+    outline.bezierCurveTo(-w, .26, -w * .55, .4, 0, .5);
+    const white = '#f1ece0', glass = '#4c5a63';
+    const ship = group(hull(outline, .02, '#8c3a2a', 0, .985), hull(outline, .11, '#1f1e1d', .02), hull(outline, .006, '#b89a6a', .13),
+        box(.15, .05, .62, white, 0, .158, -.06), box(.13, .045, .46, white, 0, .205, -.03),
+        box(.14, .04, .08, white, 0, .247, .16), box(.142, .014, .082, glass, 0, .255, .16),
+        tube(.032, .12, '#1d1b1a', 0, .3, -.12, .028), tube(.0335, .022, '#a33a28', 0, .282, -.12));
+    for (const s of both) {
+        for (let i = 0; i < 9; i++) ship.add(box(.006, .014, .03, glass, s * .076, .165, -.33 + i * .065));
+        for (let i = 0; i < 6; i++) ship.add(box(.006, .012, .03, glass, s * .066, .21, -.22 + i * .065));
+        for (const z of [-.24, -.15, -.06]) ship.add(box(.02, .018, .06, '#f3ecdc', s * .078, .24, z));
+    }
+    return ship;
+}
+
+/** A double-ended ferryboat of San Francisco Bay, with a pilothouse at each end and a tall stack */
+function ferryboat() {
+    const white = '#f2ecde', glass = '#4c5a63';
+    const boat = group(oval(.26, .1, 1, '#2b2a28', 0, .035, 0), box(.27, .022, .84, '#8a5a3a', 0, .085, 0),
+        box(.22, .08, .72, white, 0, .135, 0), box(.2, .06, .56, white, 0, .205, 0),
+        tube(.026, .2, '#2a2623', 0, .33, 0, .022));
+    for (const z of both) boat.add(box(.08, .05, .07, white, 0, .26, z * .25), box(.082, .016, .072, glass, 0, .27, z * .25));
+    for (const s of both) {
+        boat.add(box(.006, .022, .62, glass, s * .111, .145, 0), box(.006, .018, .48, glass, s * .101, .21, 0));
+    }
+    return boat;
+}
+
+/** A streamlined passenger train of the 1940s: a diesel unit and three cars, yellow with gray roofs */
+function streamliner() {
+    const yellow = '#e2b032', gray = '#8f918f', red = '#a8342a', glass = '#3d4a52';
+    const g = group();
+    const coach = z => {
+        g.add(box(.075, .075, .24, yellow, 0, .07, z), box(.072, .018, .24, gray, 0, .116, z),
+            box(.077, .02, .2, glass, 0, .085, z), box(.077, .006, .24, red, 0, .056, z));
+        for (const d of [-.08, .08]) g.add(wheel(.017, .035, z + d, '#3b3936'), wheel(.017, -.035, z + d, '#3b3936'));
+    };
+    for (const z of [.1, -.15, -.4]) coach(z);
+    const unit = group(box(.075, .075, .2, yellow, 0, .07, -.02), box(.072, .018, .2, gray, 0, .116, -.02),
+        oval(.075, .1, .14, yellow, 0, .07, .08), box(.068, .022, .05, glass, 0, .1, .1), box(.077, .006, .26, red, 0, .056, .0));
+    for (const d of [-.08, .06]) unit.add(wheel(.017, .035, d, '#3b3936'), wheel(.017, -.035, d, '#3b3936'));
+    unit.position.z = .37;
+    g.add(unit);
+    return g;
+}
+
 const builders = {
     ship: steamship, rail: train, wagon, oxwagon: () => wagon(true), rider,
     walk: walker, handcart: () => walker(true), tender, ferry: () => ferry(false), steamer: () => ferry(true), iceberg,
+    car, van, carferry, ferryboat, streamliner,
 };
 
 export function model(kind) {

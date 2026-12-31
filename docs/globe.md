@@ -6,7 +6,9 @@ The globe serves its own map files under `website/globe/data/`. A visit never ca
 
 The [border map](borders.md) shows the family's homes from `journey.json` and `places.geojson`, and their faces from `website/globe/img/`. It also draws `relief-world.webp` and `relief-europe.webp`, so a rebuild that changes their bounds must change them there too. `scripts/check.sh` compares the two.
 
-Close relief covers the contiguous United States, follows the journey in Europe and wraps around the Black Sea and Sea of Azov. The terrain grid continues into Mexico and Canada. Outside the US, river coverage varies. Open a particular view with `/globe/#view/LONGITUDE/LATITUDE/SPAN`, with the span in kilometers. Try `#view/-112.13/36.12/95` for the Grand Canyon, `#view/-122.49/47.62/155` for Puget Sound or `#view/41.73/41.7/92` for the eastern shore of the Black Sea.
+Close relief covers the contiguous United States, follows the journey in Europe and wraps around the Black Sea and Sea of Azov. It also covers Newfoundland and the way there from Nova Scotia, for Allegra McBirney’s years in St. John’s. The terrain grid continues into Mexico and Canada. Outside the US, river coverage varies. Open a particular view with `/globe/#view/LONGITUDE/LATITUDE/SPAN`, with the span in kilometers. Try `#view/-112.13/36.12/95` for the Grand Canyon, `#view/-122.49/47.62/155` for Puget Sound or `#view/41.73/41.7/92` for the eastern shore of the Black Sea.
+
+The journey runs from 1750 to 2020, the years set by `FIRST` and `LAST` in [journey.js](../website/globe/js/journey.js). The border map uses `LAST` for the year the family’s story ends.
 
 The US water grid has two levels. The regional maps show large lakes and major rivers. Below a 650 km span, smaller charts bring in tributaries, islands and finer shorelines. The regional charts drop out by 175 km. California has a single chart for both levels. Local journey charts such as the Hudson and the Dniester estuary take precedence over the wider maps.
 
@@ -24,7 +26,7 @@ Use a working folder outside Git. These are optional offline build steps. The in
 uv run scripts/build-relief.py FOLDER --download
 ```
 
-The script caches [AWS Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) in `FOLDER/geotiff/ZOOM/X/Y.tif`. See [source coverage](https://github.com/tilezen/joerd/blob/master/docs/data-sources.md) and [attribution](https://github.com/tilezen/joerd/blob/master/docs/attribution.md). It fits 256- and 512-pixel tiles to a common grid **before** calculating northwestern illumination at three scales, then writes `relief.json` and the corresponding WebP files. It leaves the three original relief textures alone. Rerun without `--download` to use the cache. With other sheets present, use `--us` for the national extension to the California grid or `--wider` for the original regional, California and Black Sea sheets. Both builders accept `--jobs 4` for parallel processing.
+The script caches [AWS Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) in `FOLDER/geotiff/ZOOM/X/Y.tif`. See [source coverage](https://github.com/tilezen/joerd/blob/master/docs/data-sources.md) and [attribution](https://github.com/tilezen/joerd/blob/master/docs/attribution.md). It fits 256- and 512-pixel tiles to a common grid **before** calculating northwestern illumination at three scales, then writes `relief.json` and the corresponding WebP files. It leaves the three original relief textures alone. Rerun without `--download` to use the cache. With other sheets present, use `--us` for the national extension to the California grid, `--wider` for the original regional, California and Black Sea sheets, or `--only` with the names of particular sheets, such as `--only cabot-strait newfoundland avalon maritimes`. Both builders accept `--jobs 4` for parallel processing.
 
 ### Water
 
@@ -38,6 +40,8 @@ uv run scripts/build-water.py FOLDER --download-usgs
 ```
 
 The European regions are [Ukraine](https://download.geofabrik.de/europe/ukraine.html), [Moldova](https://download.geofabrik.de/europe/moldova.html), [Łódzkie](https://download.geofabrik.de/europe/poland/lodzkie.html), [Małopolskie](https://download.geofabrik.de/europe/poland/malopolskie.html), [Slovakia](https://download.geofabrik.de/europe/slovakia.html), [Berlin](https://download.geofabrik.de/europe/germany/berlin.html), [Brandenburg](https://download.geofabrik.de/europe/germany/brandenburg.html), [Bremen](https://download.geofabrik.de/europe/germany/bremen.html), [Niedersachsen](https://download.geofabrik.de/europe/germany/niedersachsen.html) and [Hampshire](https://download.geofabrik.de/europe/united-kingdom/england/hampshire.html).
+
+Newfoundland needs [Newfoundland and Labrador](https://download.geofabrik.de/north-america/canada/newfoundland-and-labrador.html) and [Nova Scotia](https://download.geofabrik.de/north-america/canada/nova-scotia.html), and their charts were built from the extracts of December 29, 2026 with `--only newfoundland avalon`. The island has tens of thousands of ponds and islets, so its regional chart keeps only those larger than about 3 km² (`LAKES` in the builder), and the chart around St. John’s shows the rest.
 
 The Black Sea also needs [Romania](https://download.geofabrik.de/europe/romania.html), [Bulgaria](https://download.geofabrik.de/europe/bulgaria.html), [Turkey](https://download.geofabrik.de/europe/turkey.html), [Georgia](https://download.geofabrik.de/europe/georgia.html) and the Geofabrik extracts named [south-fed-district](https://download.geofabrik.de/russia/south-fed-district.html) and [crimean-fed-district](https://download.geofabrik.de/russia/crimean-fed-district.html). The names identify the download folders. The globe draws historical borders separately.
 

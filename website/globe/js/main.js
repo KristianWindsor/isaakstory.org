@@ -129,7 +129,7 @@ function shot(route, stage) {
     const span = clamp(km * .8, 32, stage.mode === 'ship' ? 3300 : 1300);
     const tilt = clamp(restTilt(span) + 25, 46, 57);
     const duration = stage.mode === 'ship' && route.fixes ? 12500
-        : stage.mode === 'ferry' || stage.mode === 'steamer' ? 1900
+        : ['ferry', 'steamer', 'ferryboat'].includes(stage.mode) ? 1900
         : (route.stages.length > 1 ? 1850 : 3200) + 100 * Math.sqrt(km);
     return { route, ...stage, span, tilt, duration };
 }

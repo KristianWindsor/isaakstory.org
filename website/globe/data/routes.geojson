@@ -889,6 +889,320 @@
         ]
       },
       "geometry": {"type": "LineString", "coordinates": [[-99.62145, 45.76988], [-99.56, 45.67], [-99.47, 45.58], [-99.34, 45.45], [-99.03, 45.44], [-98.49, 45.46], [-98.49, 45.0], [-98.52, 44.88], [-98.47, 44.41], [-98.36, 44.18], [-98.28, 44.05], [-98.03, 43.71], [-97.98, 43.55], [-97.98, 43.4], [-97.9658, 43.2253]]}
+    },
+    {
+      "type": "Feature",
+      "id": "eureka-cedarfalls",
+      "properties": {
+        "title": "The move to Iowa",
+        "from": "eureka",
+        "to": "cedarfalls",
+        "start": 1935,
+        "end": 1935,
+        "people": ["c211", "c210"],
+        "mode": "car",
+        "certainty": "unknown",
+        "note": "Albert wrote that the family moved to Cedar Falls during the drought of 1935. They still lived in McPherson County on April 1. No record says how they traveled. Albert kept a license plate from every year between 1910 and 1962.",
+        "sources": [
+          "Albert F. Isaak, [“Albert Izaak Reminesces about early day Activities in the City of Eureka”](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/newspapers/albert-isaak-eureka-reminiscences-1962.md), written about 1962",
+          "[1940 census, Cedar Falls, Iowa](https://nara-1940-census.s3.amazonaws.com/population-schedules/ia/black-hawk-county/ed/7-11/m-t0627-01139-00340.jpg), sheet 61B, residence in 1935 · [Transcription](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/1940-census-cedar-falls-albert-isaak.md)",
+          "[Research notes on the routes](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/topics/migration-routes.md#after-dakota-1935-1970)"
+        ]
+      },
+      "geometry": {"type": "LineString", "coordinates": [[-99.62145, 45.76988], [-92.4456, 42.5366]]}
+    },
+    {
+      "type": "Feature",
+      "id": "cedarfalls-omaha",
+      "properties": {
+        "title": "To the Union Pacific",
+        "from": "cedarfalls",
+        "to": "omaha",
+        "start": 1946,
+        "end": 1946,
+        "people": ["c211"],
+        "mode": "streamliner",
+        "certainty": "unknown",
+        "note": "No record says how Allegra went to Stanford in 1946. The dots join Cedar Falls with Omaha, where the Union Pacific’s line to California began.",
+        "sources": [
+          "[“ASSU Holds Elections Today”](https://archives.stanforddaily.com/1946/10/16?page=1&section=MODSMD_ARTICLE27#article), *The Stanford Daily*, October 16, 1946, p. 1",
+          "[Research notes on the routes](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/topics/migration-routes.md#after-dakota-1935-1970)"
+        ]
+      },
+      "geometry": {"type": "LineString", "coordinates": [[-92.4456, 42.5366], [-95.9294, 41.2522]]}
+    },
+    {
+      "type": "Feature",
+      "id": "omaha-stanford",
+      "properties": {
+        "title": "The Overland Route",
+        "from": "omaha",
+        "to": "stanford",
+        "start": 1946,
+        "end": 1946,
+        "people": ["c211"],
+        "mode": "streamliner",
+        "certainty": "plausible",
+        "note": "We follow the Union Pacific and Southern Pacific through Cheyenne, Ogden and Reno, the most direct line from Omaha to San Francisco Bay. Westbound trains ended at Oakland Pier, where passengers took the ferry to San Francisco. Buses and streetcars ran from the Ferry Building to the Peninsula trains at Third and Townsend. Stanford lies just beyond the station at Palo Alto.",
+        "corridor": 20,
+        "via": [
+          {"name": "Omaha", "at": 0},
+          {"name": "Fremont", "at": 1},
+          {"name": "Columbus", "at": 2},
+          {"name": "Grand Island", "at": 3},
+          {"name": "Kearney", "at": 4},
+          {"name": "North Platte", "at": 5},
+          {"name": "Ogallala", "at": 6},
+          {"name": "Julesburg", "at": 7},
+          {"name": "Sidney", "at": 8},
+          {"name": "Cheyenne", "at": 9},
+          {"name": "Laramie", "at": 10},
+          {"name": "Rawlins", "at": 11},
+          {"name": "Rock Springs", "at": 12},
+          {"name": "Green River", "at": 13},
+          {"name": "Evanston", "at": 14},
+          {"name": "Echo", "at": 15},
+          {"name": "Ogden", "at": 16},
+          {"name": "Lucin", "at": 19},
+          {"name": "Wells", "at": 20},
+          {"name": "Elko", "at": 21},
+          {"name": "Battle Mountain", "at": 22},
+          {"name": "Winnemucca", "at": 23},
+          {"name": "Lovelock", "at": 24},
+          {"name": "Hazen", "at": 25},
+          {"name": "Reno", "at": 26},
+          {"name": "Truckee", "at": 27},
+          {"name": "Norden", "at": 28},
+          {"name": "Emigrant Gap", "at": 29},
+          {"name": "Colfax", "at": 30},
+          {"name": "Auburn", "at": 31},
+          {"name": "Roseville", "at": 32},
+          {"name": "Sacramento", "at": 33},
+          {"name": "Davis", "at": 34},
+          {"name": "Suisun", "at": 35},
+          {"name": "Martinez", "at": 36},
+          {"name": "Crockett", "at": 37},
+          {"name": "Richmond", "at": 39},
+          {"name": "Berkeley", "at": 40},
+          {"name": "Oakland Pier", "at": 41},
+          {"name": "San Francisco", "at": 42},
+          {"name": "Third and Townsend", "at": 43},
+          {"name": "South San Francisco", "at": 45},
+          {"name": "San Bruno", "at": 46},
+          {"name": "Millbrae", "at": 47},
+          {"name": "Burlingame", "at": 48},
+          {"name": "San Mateo", "at": 49},
+          {"name": "Belmont", "at": 50},
+          {"name": "Redwood City", "at": 51},
+          {"name": "Menlo Park", "at": 52},
+          {"name": "Palo Alto", "at": 53},
+          {"name": "Stanford", "at": 55}
+        ],
+        "transfers": [{"at": 41, "mode": "ferryboat"}, {"at": 42, "mode": "car"}, {"at": 43, "mode": "streamliner"}, {"at": 53, "mode": "walk"}],
+        "sources": [
+          "Southern Pacific, [timetable of January 4, 1948](https://streamlinermemories.info/SP/SP48-1TT.pdf#page=22), table 73, *San Francisco Overland*, westbound, and [table 165](https://streamlinermemories.info/SP/SP48-1TT.pdf#page=47), Peninsula trains",
+          "Same timetable, [p. 39](https://streamlinermemories.info/SP/SP48-1TT.pdf#page=39), on the bus and streetcar service between the Ferry Building and Third and Townsend",
+          "[“ASSU Holds Elections Today”](https://archives.stanforddaily.com/1946/10/16?page=1&section=MODSMD_ARTICLE27#article), *The Stanford Daily*, October 16, 1946, p. 1",
+          "[Research notes on the routes](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/topics/migration-routes.md#after-dakota-1935-1970)"
+        ]
+      },
+      "geometry": {"type": "LineString", "coordinates": [[-95.9294, 41.2522], [-96.498, 41.433], [-97.368, 41.43], [-98.342, 40.925], [-99.081, 40.7], [-100.765, 41.124], [-101.72, 41.128], [-102.264, 40.988], [-102.977, 41.142], [-104.82, 41.132], [-105.591, 41.311], [-107.238, 41.791], [-109.203, 41.587], [-109.466, 41.529], [-110.963, 41.268], [-111.44, 40.97], [-111.97, 41.223], [-112.53, 41.23], [-112.89, 41.22], [-113.906, 41.35], [-114.965, 41.111], [-115.763, 40.832], [-116.934, 40.642], [-117.736, 40.973], [-118.473, 40.179], [-119.04, 39.56], [-119.813, 39.528], [-120.183, 39.328], [-120.355, 39.317], [-120.67, 39.29], [-120.953, 39.1], [-121.076, 38.896], [-121.288, 38.752], [-121.5, 38.584], [-121.738, 38.544], [-122.04, 38.24], [-122.134, 38.019], [-122.22, 38.054], [-122.3, 38.0], [-122.35, 37.935], [-122.3, 37.87], [-122.318, 37.81], [-122.3934, 37.7955], [-122.3954, 37.7765], [-122.401, 37.709], [-122.405, 37.656], [-122.411, 37.63], [-122.387, 37.6], [-122.346, 37.58], [-122.323, 37.568], [-122.276, 37.52], [-122.232, 37.486], [-122.182, 37.455], [-122.1645, 37.4434], [-122.1697, 37.4275], [-122.1747, 37.4243]]}
+    },
+    {
+      "type": "Feature",
+      "id": "cedarfalls-santabarbara",
+      "properties": {
+        "title": "Albert and Eva move west",
+        "from": "cedarfalls",
+        "to": "santabarbara",
+        "start": 1949,
+        "end": 1949,
+        "people": ["c210"],
+        "mode": "car",
+        "certainty": "unknown",
+        "note": "Albert wrote that he and Eva leased the store building in the fall of 1949 and moved to Santa Barbara. By January 1950 he had a telephone there. No record says how they traveled.",
+        "sources": [
+          "Albert F. Isaak, [“Albert Izaak Reminesces about early day Activities in the City of Eureka”](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/newspapers/albert-isaak-eureka-reminiscences-1962.md), written about 1962",
+          "*Santa Barbara Telephone Directory*, [March 1950](https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:usteledirec03588:usteledirec03588_0244/full/pct:50.0/0/default.jpg), Albert F. Isaak, p. 35",
+          "[Research notes on the routes](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/topics/migration-routes.md#after-dakota-1935-1970)"
+        ]
+      },
+      "geometry": {"type": "LineString", "coordinates": [[-92.4456, 42.5366], [-119.7347, 34.4427]]}
+    },
+    {
+      "type": "Feature",
+      "id": "stanford-santabarbara",
+      "properties": {
+        "title": "To Santa Barbara",
+        "from": "stanford",
+        "to": "santabarbara",
+        "start": 1951,
+        "end": 1951,
+        "people": ["c211"],
+        "mode": "car",
+        "certainty": "unknown",
+        "note": "Allegra and Jack were still at Stanford in February 1951, and Jack graduated that year. By May 1952 they had a telephone in Santa Barbara. No record says how they made the move.",
+        "sources": [
+          "Allegra McBirney, [“Critics Leave Her Cold”](https://archives.stanforddaily.com/1951/02/09?page=2&section=MODSMD_ARTICLE23#article), *The Stanford Daily*, February 9, 1951, p. 2",
+          "Stanford Alumni Association, [*Stanford Alumni, 1891–1955*, vol. 1](https://stacks.stanford.edu/file/xt336yr6280/00002791_mixed.pdf#page=187) (1956), p. 372",
+          "*Santa Barbara* telephone directory, [July 1952](https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:usteledirec03588:usteledirec03588_0529/full/pct:50.0/0/default.jpg), John C. McBirney, p. 48",
+          "[Research notes on the routes](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/topics/migration-routes.md#after-dakota-1935-1970)"
+        ]
+      },
+      "geometry": {"type": "LineString", "coordinates": [[-122.1747, 37.4243], [-119.7347, 34.4427]]}
+    },
+    {
+      "type": "Feature",
+      "id": "santabarbara-amherst",
+      "properties": {
+        "title": "Across the continent",
+        "from": "santabarbara",
+        "to": "amherst",
+        "start": 1964,
+        "end": 1964,
+        "people": ["c211"],
+        "mode": "van",
+        "certainty": "unknown",
+        "note": "Seven McBirneys went to Newfoundland in 1964 in the family van. In 1966 a critic put the children’s curiosity about it down to its plates from a state 4,000 miles away. No record gives their road. The dots join Santa Barbara with Amherst, on the isthmus that is Nova Scotia’s only land link with the continent.",
+        "sources": [
+          "[“Interview with Pastor J.C. McBirney”](https://dai.mun.ca/PDFs/telegram/EveningTelegram19660513.pdf#page=2), *Evening Telegram* (St. John’s), May 13, 1966, p. 2",
+          "[*Decision*, August 1966](https://archive.org/details/sim_decision_1966-08_7_8/mode/2up?q=McBirney), pp. 10–11, catalog and search excerpts only",
+          "George F. C. Taylor, [“Defends Newfoundland From Magazine Article”](https://dai.mun.ca/PDFs/dailynews/DailyNews19660830.pdf#page=4), *Daily News* (St. John’s), August 30, 1966, on the van’s plates",
+          "[Research notes on the routes](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/topics/migration-routes.md#after-dakota-1935-1970)"
+        ]
+      },
+      "geometry": {"type": "LineString", "coordinates": [[-119.7347, 34.4427], [-64.2334, 45.8193]]}
+    },
+    {
+      "type": "Feature",
+      "id": "amherst-stjohns",
+      "properties": {
+        "title": "By ferry to Newfoundland",
+        "from": "amherst",
+        "to": "stjohns",
+        "start": 1964,
+        "end": 1964,
+        "people": ["c211"],
+        "mode": "van",
+        "certainty": "plausible",
+        "note": "Through Nova Scotia we follow the main road over the Canso Causeway to the ferry at North Sydney. The car ferry of the Canadian National Railways crossed the Cabot Strait overnight, six and a half hours to Port aux Basques. From there the road across the island ran 587 miles to St. John’s. It was being rebuilt as the Trans-Canada Highway, and about 350 miles were paved.",
+        "corridor": 16,
+        "measured": [
+          {"from": "Port aux Basques", "to": "Corner Brook", "text": "135 miles", "km": 217.3, "source": "Newfoundland Tourist Development Office, [*Transportation Services*](https://dai.mun.ca/PDFs/annuals/NewfoundlandandLabradorTransportationServicesandRoadInformation1964.pdf#page=3), 1964, warning to motorists, route 1, distances and the ferry"},
+          {"from": "Corner Brook", "to": "Grand Falls", "text": "169 miles", "km": 272.0, "source": "Newfoundland Tourist Development Office, [*Transportation Services*](https://dai.mun.ca/PDFs/annuals/NewfoundlandandLabradorTransportationServicesandRoadInformation1964.pdf#page=3), 1964, warning to motorists, route 1, distances and the ferry"},
+          {"from": "Grand Falls", "to": "Gander", "text": "61 miles", "km": 98.2, "source": "Newfoundland Tourist Development Office, [*Transportation Services*](https://dai.mun.ca/PDFs/annuals/NewfoundlandandLabradorTransportationServicesandRoadInformation1964.pdf#page=3), 1964, warning to motorists, route 1, distances and the ferry"},
+          {"from": "Gander", "to": "St. John’s", "text": "224 miles", "km": 360.5, "source": "Newfoundland Tourist Development Office, [*Transportation Services*](https://dai.mun.ca/PDFs/annuals/NewfoundlandandLabradorTransportationServicesandRoadInformation1964.pdf#page=3), 1964, warning to motorists, route 1, distances and the ferry"}
+        ],
+        "via": [
+          {"name": "Amherst", "at": 0},
+          {"name": "Truro", "at": 2},
+          {"name": "New Glasgow", "at": 4},
+          {"name": "Antigonish", "at": 5},
+          {"name": "Canso Causeway", "at": 6},
+          {"name": "Baddeck", "at": 8},
+          {"name": "North Sydney", "at": 10},
+          {"name": "Port aux Basques", "at": 14},
+          {"name": "Doyles", "at": 15},
+          {"name": "Stephenville Crossing", "at": 18},
+          {"name": "Corner Brook", "at": 21},
+          {"name": "Deer Lake", "at": 24},
+          {"name": "Birchy Lake", "at": 25},
+          {"name": "South Brook", "at": 27},
+          {"name": "Badger", "at": 28},
+          {"name": "Grand Falls", "at": 29},
+          {"name": "Bishop’s Falls", "at": 30},
+          {"name": "Gander", "at": 33},
+          {"name": "Gambo", "at": 34},
+          {"name": "Glovertown", "at": 35},
+          {"name": "Port Blandford", "at": 37},
+          {"name": "Clarenville", "at": 38},
+          {"name": "Goobies", "at": 39},
+          {"name": "Whitbourne", "at": 43},
+          {"name": "Holyrood", "at": 44},
+          {"name": "St. John’s", "at": 46}
+        ],
+        "transfers": [{"at": 10, "mode": "carferry"}, {"at": 14, "mode": "van"}],
+        "sources": [
+          "Newfoundland Tourist Development Office, [*Transportation Services*](https://dai.mun.ca/PDFs/annuals/NewfoundlandandLabradorTransportationServicesandRoadInformation1964.pdf#page=3), 1964, warning to motorists, route 1, distances and the ferry",
+          "[MV *William Carson*](https://en.wikipedia.org/w/index.php?title=MV_William_Carson&oldid=1319289966), *Wikipedia*, the car ferry commissioned in 1955 for the crossing between Port aux Basques and North Sydney",
+          "[Canso Causeway](https://en.wikipedia.org/w/index.php?title=Canso_Causeway&oldid=1389409704), *Wikipedia*, the Trans-Canada Highway’s road onto Cape Breton Island since 1955",
+          "[Research notes on the routes](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/topics/migration-routes.md#after-dakota-1935-1970)"
+        ]
+      },
+      "geometry": {"type": "LineString", "coordinates": [[-64.2334, 45.8193], [-63.85, 45.62], [-63.2865, 45.3657], [-62.95, 45.5], [-62.6484, 45.5869], [-61.9905, 45.6214], [-61.4, 45.6457], [-61.13, 45.97], [-60.7536, 46.0997], [-60.56, 46.17], [-60.2471, 46.2114], [-60.12, 46.33], [-59.62, 46.95], [-59.18, 47.52], [-59.134, 47.574], [-59.191, 47.83], [-58.95, 48.05], [-58.75, 48.2], [-58.42, 48.48], [-58.15, 48.68], [-58.02, 48.83], [-57.9474, 48.9532], [-57.85, 48.955], [-57.55, 49.02], [-57.432, 49.183], [-56.8, 49.3], [-56.3, 49.43], [-56.0866, 49.4288], [-56.044, 48.9784], [-55.6526, 48.9442], [-55.49, 49.02], [-55.27, 49.09], [-54.87, 48.99], [-54.6188, 48.9592], [-54.21, 48.78], [-54.0341, 48.674], [-53.99, 48.52], [-54.1708, 48.3387], [-53.9646, 48.168], [-53.9632, 47.9429], [-53.98, 47.8], [-53.8, 47.62], [-53.67, 47.52], [-53.5269, 47.4162], [-53.147, 47.3645], [-52.95, 47.5], [-52.751, 47.5589]]}
+    },
+    {
+      "type": "Feature",
+      "id": "stjohns-amherst",
+      "properties": {
+        "title": "Back to the mainland",
+        "from": "stjohns",
+        "to": "amherst",
+        "start": 1970,
+        "end": 1970,
+        "people": ["c211"],
+        "mode": "van",
+        "certainty": "plausible",
+        "note": "The family left Newfoundland in 1970, after a farewell at the chapel in March. No record says how they traveled. We send the van back by the Trans-Canada Highway and the car ferry to North Sydney.",
+        "corridor": 16,
+        "via": [
+          {"name": "St. John’s", "at": 0},
+          {"name": "Holyrood", "at": 2},
+          {"name": "Whitbourne", "at": 3},
+          {"name": "Goobies", "at": 7},
+          {"name": "Clarenville", "at": 8},
+          {"name": "Port Blandford", "at": 9},
+          {"name": "Glovertown", "at": 11},
+          {"name": "Gambo", "at": 12},
+          {"name": "Gander", "at": 13},
+          {"name": "Bishop’s Falls", "at": 16},
+          {"name": "Grand Falls", "at": 17},
+          {"name": "Badger", "at": 18},
+          {"name": "South Brook", "at": 19},
+          {"name": "Birchy Lake", "at": 21},
+          {"name": "Deer Lake", "at": 22},
+          {"name": "Corner Brook", "at": 25},
+          {"name": "Stephenville Crossing", "at": 28},
+          {"name": "Doyles", "at": 31},
+          {"name": "Port aux Basques", "at": 32},
+          {"name": "North Sydney", "at": 36},
+          {"name": "Baddeck", "at": 38},
+          {"name": "Canso Causeway", "at": 40},
+          {"name": "Antigonish", "at": 41},
+          {"name": "New Glasgow", "at": 42},
+          {"name": "Truro", "at": 44},
+          {"name": "Amherst", "at": 46}
+        ],
+        "transfers": [{"at": 32, "mode": "carferry"}, {"at": 36, "mode": "van"}],
+        "sources": [
+          "[“Farewell Service and Tea”](https://dai.mun.ca/PDFs/telegram/EveningTelegram19700313.pdf#page=33), *Evening Telegram*, March 13, 1970, p. 33",
+          "Robert L. Peterson, [*A History of Some Assemblies of Christians in the United States and Canada*](https://kee-ministry-library.netlify.app/files/peterson-history-of-some-assemblies.pdf#page=761) (1999), pp. 761–62",
+          "Newfoundland Tourist Development Office, [*Transportation Services*](https://dai.mun.ca/PDFs/annuals/NewfoundlandandLabradorTransportationServicesandRoadInformation1964.pdf#page=3), 1964, warning to motorists, route 1, distances and the ferry",
+          "[MV *William Carson*](https://en.wikipedia.org/w/index.php?title=MV_William_Carson&oldid=1319289966), *Wikipedia*, the car ferry commissioned in 1955 for the crossing between Port aux Basques and North Sydney",
+          "[Research notes on the routes](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/topics/migration-routes.md#after-dakota-1935-1970)"
+        ]
+      },
+      "geometry": {"type": "LineString", "coordinates": [[-52.751, 47.5589], [-52.95, 47.5], [-53.147, 47.3645], [-53.5269, 47.4162], [-53.67, 47.52], [-53.8, 47.62], [-53.98, 47.8], [-53.9632, 47.9429], [-53.9646, 48.168], [-54.1708, 48.3387], [-53.99, 48.52], [-54.0341, 48.674], [-54.21, 48.78], [-54.6188, 48.9592], [-54.87, 48.99], [-55.27, 49.09], [-55.49, 49.02], [-55.6526, 48.9442], [-56.044, 48.9784], [-56.0866, 49.4288], [-56.3, 49.43], [-56.8, 49.3], [-57.432, 49.183], [-57.55, 49.02], [-57.85, 48.955], [-57.9474, 48.9532], [-58.02, 48.83], [-58.15, 48.68], [-58.42, 48.48], [-58.75, 48.2], [-58.95, 48.05], [-59.191, 47.83], [-59.134, 47.574], [-59.18, 47.52], [-59.62, 46.95], [-60.12, 46.33], [-60.2471, 46.2114], [-60.56, 46.17], [-60.7536, 46.0997], [-61.13, 45.97], [-61.4, 45.6457], [-61.9905, 45.6214], [-62.6484, 45.5869], [-62.95, 45.5], [-63.2865, 45.3657], [-63.85, 45.62], [-64.2334, 45.8193]]}
+    },
+    {
+      "type": "Feature",
+      "id": "amherst-bayarea",
+      "properties": {
+        "title": "Back to California",
+        "from": "amherst",
+        "to": "bayarea",
+        "start": 1970,
+        "end": 1971,
+        "people": ["c211"],
+        "mode": "van",
+        "certainty": "unknown",
+        "note": "By September 1971 the family lived in San Francisco, where Jack opened a school. No record gives the way.",
+        "sources": [
+          "San Francisco Christian School, [*Parent / Student Handbook*, 2018–19](https://irp.cdn-website.com/412d7f09/files/uploaded/Parent-Student%20Handbook.pdf#page=5), “History”",
+          "[Research notes on the routes](https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/topics/migration-routes.md#after-dakota-1935-1970)"
+        ]
+      },
+      "geometry": {"type": "LineString", "coordinates": [[-64.2334, 45.8193], [-122.4251, 37.7623]]}
     }
   ]
 }

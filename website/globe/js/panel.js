@@ -63,10 +63,10 @@ function handoff(journey, { from, to, text }) {
 export function intro(journey, { start }) {
     return [
         h('h2', {}, 'The journey'),
-        h('p', { className: 'lede' }, 'Over almost two hundred years, one family of German farmers went from Prussia and Poland to the shore of the Black Sea, and from there to the American prairie.'),
+        h('p', { className: 'lede' }, 'Over more than two hundred years, one family of German farmers went from Prussia and Poland to the shore of the Black Sea, from there to the American prairie and on to California.'),
         h('button', { type: 'button', className: 'main', onclick: start }, 'Start the journey'),
         h('ol', { className: 'line' }, journey.people.map(p => h('li', {}, face(p), h('span', {}, p.short)))),
-        h('p', {}, 'The journey follows six generations in fourteen stops, from Andreas or Johann Michel Isaak to Allegra McBirney, who grew up above a store in Eureka, South Dakota.'),
+        h('p', {}, 'The journey follows six generations in nineteen stops, from Andreas or Johann Michel Isaak to Allegra McBirney, who grew up above a store in Eureka, South Dakota, and made her home in California.'),
         h('h3', {}, 'How to read the routes'),
         h('dl', { className: 'legend' }, Object.entries(CERTAINTY).flatMap(([k, c]) => [h('dt', { className: k }, c.word), h('dd', {}, c.text)])),
         h('p', { className: 'measure' }, 'The travelers illustrate the journey. Where the route is uncertain, the people and vehicles show how others traveled at the time. Open “How we know the way” at a stop to see the evidence.'),

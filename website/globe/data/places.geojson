@@ -265,6 +265,76 @@
         "located": "The town"
       },
       "geometry": {"type": "Point", "coordinates": [-97.9658, 43.2253]}
+    },
+    {
+      "type": "Feature",
+      "id": "cedarfalls",
+      "properties": {
+        "name": "Cedar Falls",
+        "today": "Iowa",
+        "region": "Iowa and California",
+        "article": "apparel-art",
+        "image": "apparel-art-storefront",
+        "text": "Albert and Eva ran Apparel Art, a women’s clothing shop on Main Street, from 1935 to 1949. In 1940 the family lived on West Second Street, a mile from the shop.",
+        "located": "Apparel Art at 217 Main Street"
+      },
+      "geometry": {"type": "Point", "coordinates": [-92.4456, 42.5366]}
+    },
+    {
+      "type": "Feature",
+      "id": "stanford",
+      "properties": {
+        "name": "Stanford University",
+        "today": "California",
+        "region": "Iowa and California",
+        "article": "allegra-mcbirney-1927",
+        "image": "allegra-exam-sign-1950",
+        "text": "Allegra came here in 1946, wrote for *The Stanford Daily* and graduated in English with distinction in 1950. That year she married Jack McBirney, a civil engineering student.",
+        "located": "Roble Hall, where Allegra lived in 1946"
+      },
+      "geometry": {"type": "Point", "coordinates": [-122.1747, 37.4243]}
+    },
+    {
+      "type": "Feature",
+      "id": "santabarbara",
+      "properties": {
+        "name": "Santa Barbara",
+        "today": "California",
+        "region": "Iowa and California",
+        "article": "albert-isaak-1887",
+        "image": "mcbirney-family",
+        "text": "Albert and Eva moved here from Cedar Falls in the fall of 1949. Allegra and Jack settled within walking distance, and Jack worked as a civil engineer until they left for Newfoundland in 1964. Albert died here in 1975.",
+        "located": "Calle Noguera, where Albert and Eva lived from 1953. In 1960 Allegra and Jack lived nearby on Calle Fresno."
+      },
+      "geometry": {"type": "Point", "coordinates": [-119.7347, 34.4427]}
+    },
+    {
+      "type": "Feature",
+      "id": "stjohns",
+      "properties": {
+        "name": "St. John’s",
+        "today": "Newfoundland and Labrador, Canada",
+        "region": "Newfoundland",
+        "article": "faith-bible-chapel-st-johns",
+        "image": "mission-van",
+        "text": "Allegra and Jack came here in 1964 to teach Bible classes for children. The congregation they gathered opened Faith Bible Chapel in 1970.",
+        "located": "Faith Bible Chapel at 43 Kenmount Road. The family lived on Topsail Road."
+      },
+      "geometry": {"type": "Point", "coordinates": [-52.751, 47.5589]}
+    },
+    {
+      "type": "Feature",
+      "id": "bayarea",
+      "properties": {
+        "name": "San Francisco Bay Area",
+        "area": 60,
+        "today": "California",
+        "region": "Iowa and California",
+        "article": "san-francisco-christian-school",
+        "text": "Jack opened San Francisco Christian School in 1971 and helped found The King’s Academy, farther down the peninsula, in 1991. By the late 1980s the family lived in Menlo Park, and in 2011 in Morgan Hill.",
+        "located": "First Covenant Church on Dorland Street in San Francisco, where the school opened in 1971. The family later lived to the south, in Menlo Park and Morgan Hill."
+      },
+      "geometry": {"type": "Point", "coordinates": [-122.4251, 37.7623]}
     }
   ]
 }
