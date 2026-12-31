@@ -40,7 +40,7 @@ places:
 
 Last researched 2026-12-30.
 
-This dossier traces who ruled the places where the Isaaks lived. It also records how the website’s [map of Europe’s borders](../../../website/borders/) was made and how far to trust it.
+This dossier traces who ruled the places where the Isaaks lived. It also records how the website’s [globe of borders](../../../website/borders/) was made and how far to trust it. Its European part is the subject of most of this file. [Beyond Europe](#beyond-europe) covers the rest of the world.
 
 - **If Karl Isaak was born at either place that *Fabianitz* could mean, he was born under the king of Prussia.** Pabianice near Łódź had been in South Prussia since 1793. The village near Złoty Potok was in New Silesia from the last partition in 1795. This holds for his preferred birth date, 12 August 1796, and for the spring of 1801 implied by his age at death. [No Polish state existed in those years](#who-ruled-pabianice).
 - **The tsar’s invitation came from the occupying power.** It was addressed on 29 November 1813 to the Germans in the Duchy of Warsaw. Russian troops had held most of the duchy since early that year.[^appeal][^duchy]
@@ -50,9 +50,9 @@ This dossier traces who ruled the places where the Isaaks lived. It also records
 
 The least certain parts of the map don’t affect who ruled the family’s homes while they lived there. The new Russian border of 1793 could be off by about 25 km in its southern half, the line around the Budjak before 1812 is a reconstruction, and the front lines of both world wars are approximate.
 
-**Resume here.** For the years since 2000, refine the Kursk area of 2024 from ISW's story map, and redo the end of 2026 once VIINA has 31 December, with `scripts/build-borders-since-2000.py FOLDER --download --only 2026`. For the partitions, look for the map attached to the treaty of 22 July 1793, or another large-scale map of that decade. Check it against the [border from Nesvizh through Pinsk to Kuniv](#lines-corrected-or-drawn).
+**Resume here.** Beyond Europe, the next step is [legal borders in North America](#beyond-europe), starting with the United States from 1783. For the years since 2000, refine the Kursk area of 2024 from ISW's story map, and redo the end of 2026 once VIINA has 31 December, with `scripts/build-borders-since-2000.py FOLDER --download --only 2026`. For the partitions, look for the map attached to the treaty of 22 July 1793, or another large-scale map of that decade. Check it against the [border from Nesvizh through Pinsk to Kuniv](#lines-corrected-or-drawn).
 
-[Pabianice](#who-ruled-pabianice) · [Kulm and Sofiental](#who-ruled-kulm-and-sofiental) · [Prussia, Poland and Russia](#prussia-poland-and-russia-step-by-step) · [Names in records](#what-the-names-mean-in-records) · [Since 2000](#since-2000) · [How the map was made](#how-the-map-was-made) · [Sources](#source-inventory)
+[Pabianice](#who-ruled-pabianice) · [Kulm and Sofiental](#who-ruled-kulm-and-sofiental) · [Prussia, Poland and Russia](#prussia-poland-and-russia-step-by-step) · [Names in records](#what-the-names-mean-in-records) · [Since 2000](#since-2000) · [How the map was made](#how-the-map-was-made) · [Beyond Europe](#beyond-europe) · [Sources](#source-inventory)
 
 ## Who ruled Pabianice?
 
@@ -482,6 +482,48 @@ Each number opens at `https://www.openhistoricalmap.org/relation/<number>`. Smal
 
 </details>
 
+## Beyond Europe
+
+Added on 30 December 2026, when the map became a globe of the whole world. map.json still holds Europe, Turkey and Russia west of the Volga, and everything above applies only to it. The rest of the land comes from **Cliopatria**, release 0.2.2 of 25 November 2026, the Seshat Global History Databank’s dataset of the world’s states.[^cliopatria] [`scripts/build-borders-world.py`](../../../scripts/build-borders-world.py) turns it into [`world.json`](../../../website/borders/data/world.json), and [docs/borders.md](../../../docs/borders.md#the-rest-of-the-world) describes how.
+
+### Why Cliopatria
+
+It covers the whole world, year by year up to 2024. Its states don’t overlap, a colony names the empire it belongs to, and it may be reused with credit. The alternatives I looked at were weaker for this purpose:
+
+- **OpenHistoricalMap**, the source of the European outlines, had 3,050 country-level boundary relations overlapping 1700–2026 on 30 December 2026, by a count of their tags through its Overpass service. Many overlap one another or leave gaps, so turning them into one map for each year would need the kind of correction Europe had.
+- **CShapes 2.0** (ETH Zurich) covers only 1886–2019, and catalogs list it under a non-commercial license.
+- **historical-basemaps** has 22 years between 1700 and 2012, under the GPL.
+
+### What it draws
+
+Cliopatria draws the land each state controlled rather than the borders that treaties gave it, which the European part follows. So in its data the American West has no state until the United States reaches it: Milltown Township from 1859 and the site of Eureka from 1870. Australia fills in from 1788 as the British colonies grew. Its outlines are coarse (the Qing state has about 800 points) and they change only in certain years, so some changes come late. The Commonwealth of Australia appears in 1905 rather than 1901, Canada only in 1932, and Alaska passes to the United States in 1868 rather than 1867. Colonies are lumped together, as “French Africa” or “British Africa”, which in 1919–31 even covers Iraq. Some sides in civil wars appear as states, such as the “Syrian Mujahideen” from 2014.
+
+### What the build repairs
+
+With the counts from the run of 30 December:
+
+- **Slips.** It dropped 158 parts of states that lay far from the rest of them in one frame only, and 2 whole frames drawn in the wrong place. One of those put the Dutch East Indies over Tehran from 1895 to 1897.
+- **Coasts and lakes.** Land within 0.2° of a state that its coarse outline leaves out joined it. 133 pieces that no outline ever covers took the history of the neighbor they share the most border with. Cliopatria draws Lakes Ontario and Erie so large that Toronto and Buffalo lie in them. 224 pieces stay without a state, Antarctica and small islands among them.
+- **Gaps.** Gaps without a state were closed: up to 8 years between two spans of the same country, perhaps under another name, and up to 3 years between any two. Mexico City is otherwise stateless in 1864 and during the revolution of 1913–19.
+- **Occupations.** A hold of up to 8 years by a country that goes on afterwards, when the land then returns to the country that held it before, became an occupation with stripes, as in Europe. Examples are Japan under the United States from 1946 to 1952, Kabul under the Soviet Union from 1979, Manila under Japan from 1942, Cairo under France from 1799 and Damascus under Egypt from 1834. The rule can’t tell a short occupation from a short conquest that was reversed, and it misses occupations that ended in a new state, such as Java under Japan from 1943.
+- **Jitter.** Pieces under 3,000 km² whose history differs from a neighbor’s by 20 years or less took the neighbor’s history. These are mostly places where Cliopatria drew a border a little differently from one frame to the next, which would otherwise make the border jump.
+- **Names.** A label uses the title of the state’s Wikipedia article when that is its formal name without the kind of state, so Republic of Peru becomes Peru.
+
+### Where the two files meet
+
+A state of Cliopatria that continues one of map.json takes its code, so that no line is drawn along the edge and the color carries on. These are Russia in all its forms, the Ottoman Empire and Turkey, Iran under each of its dynasties, Georgia, Armenia and the Caucasian Imamate, which continues map.json’s North Caucasus. The Kalmyk Khanate, a Russian protectorate, and the Chechen Republic that Cliopatria draws in 1992–95 and 2000–05 count as Russian, because map.json draws no breakaway states. The remaining lines along the edge are real borders, such as Turkey’s with Syria and Iraq and Russia’s with Kazakhstan, except for two short stretches in the Caucasus: the Khanates of the Caucasus in 1748–95 (80 km) and some land Cliopatria gives to no state before 1805 (94 km).
+
+### How it was checked
+
+[`check-borders.php`](../../../scripts/check-borders.php) confirms that every outline of world.json closes, that each piece sits on the listed side of its lines and that every state has a name. It also tests seventeen places beyond Europe in chosen years, among them the family’s Eureka, Milltown Township and Yankton, the repaired Toronto, Buffalo and Tehran, and the occupations above. I took the expected rulers from the data and compared them with the dates in general histories. They agree within Cliopatria’s frame years, except that the Soviet occupation of Kabul ends in 1982 in its data rather than in 1989. I did not check the world’s outlines against another dataset as I did for Europe.
+
+### Open questions
+
+- **Legal borders in North America.** OpenHistoricalMap has 48 country-level relations named United States. Using them from 1783 would show the land the treaties gave it, as the European part does, instead of the land it controlled. The Louisiana Purchase of 1803 and Dakota Territory, created in 1861, matter most for the family.
+- **Provinces.** World.json has no provinces or American states, so the Dakotas aren’t outlined.
+- **Small islands.** The globe’s land leaves out islands under about 250 km² in most of the world, so world.json has no state for them.
+- **After 2024.** Cliopatria’s borders of 2024 are kept to 2026.
+
 ## Source inventory
 
 | Source | What it adds | Limits | How to access |
@@ -496,7 +538,7 @@ Each number opens at `https://www.openhistoricalmap.org/relation/<number>`. Smal
 | V. P. Pyadyshev, *Geographical Atlas of the Russian Empire*, 1820–27[^pyadyshev] | Provincial borders that preserved the lines of 1772 and 1793. The Bessarabia sheet of 1821 shows Trajan’s walls and shades the lands of the German and Polish settlers. | Scans fitted to modern coordinates by hand. | Wikimedia Commons, links in the note |
 | William Faden, map of Poland and Lithuania, 1799[^faden] | A map from the time that shows all three partitions. | Reduced from a map of 1772. Small scale. | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Map_of_the_partition_of_the_Kingdom_of_Poland_and_the_Grand_Duchy_of_Lithuania_from_1799.jpg) |
 | CShapes-Europe, ETH Zurich[^cshapes] | An independent check from 1816. | Independent states only. | [Project page](https://icr.ethz.ch/data/cshapes/) |
-| Cliopatria, Seshat[^cliopatria] | An independent check before 1816. | Coarse outlines. | [GitHub](https://github.com/Seshat-Global-History-Databank/cliopatria) |
+| Cliopatria, Seshat[^cliopatria] | The borders beyond Europe, and an independent check before 1816. | The land each state controlled rather than the borders of treaties. Coarse outlines that change only in certain years. Ends in 2024. | [GitHub](https://github.com/Seshat-Global-History-Databank/cliopatria), CC BY 4.0 |
 | Natural Earth[^natural-earth] | Coasts, lakes and rivers. | Modern. | [naturalearthdata.com](https://www.naturalearthdata.com/) |
 | VIINA 2.0, Georgetown University[^viina] | Who held each populated place in Ukraine on each day from 23 February 2022. The lines from 2022. | Places, not lines, so the front can be off by a few kilometers between them. Only Ukraine. A majority vote of four sources, five in 2026, all but one of them maps. Ties go to DeepStateMap. | [GitHub](https://github.com/zhukovyuri/VIINA), Open Database License |
 | Institute for the Study of War[^isw-kursk][^isw-2025][^isw-2026] | Yearly totals of Russian gains, and the Kursk salient at the end of 2024. | Daily reports in words. ISW's own maps were not used. | [criticalthreats.org](https://www.criticalthreats.org/) |
@@ -629,7 +671,7 @@ Wikipedia notes link to the revision read on 2026-12-25. The notes for the years
 [^transnistria]: Wikipedia, [“Transnistria Governorate”](https://en.wikipedia.org/w/index.php?oldid=1392439837), opening.
 [^demarcation]: Wikipedia, [“Demarcation line (France)”](https://en.wikipedia.org/w/index.php?oldid=1370615462), opening.
 [^cshapes]: [CShapes](https://icr.ethz.ch/data/cshapes/), International Conflict Research, ETH Zurich, file `CShapes-Europe.geojson`, downloaded 2026-12-25. Used for comparison only.
-[^cliopatria]: [Cliopatria](https://github.com/Seshat-Global-History-Databank/cliopatria), Seshat: Global History Databank, CC BY 4.0, downloaded 2026-12-25. Used for comparison only.
+[^cliopatria]: [Cliopatria](https://github.com/Seshat-Global-History-Databank/cliopatria), Seshat: Global History Databank, CC BY 4.0. Release 0.2.2 of 2026-11-25, downloaded 2026-12-30, is the source of the borders beyond Europe. A copy downloaded on 2026-12-25 served to compare Europe before 1816. The dataset is described in J. S. Bennett and others, “Cliopatria – A geospatial database of world-wide political entities from 3400BCE to 2024CE,” *Scientific Data* 12, 247 (2025), [doi:10.1038/s41597-025-04516-9](https://doi.org/10.1038/s41597-025-04516-9).
 [^areas]: Wikipedia: [Duchy of Warsaw](https://en.wikipedia.org/w/index.php?oldid=1391927341), [South Prussia](https://en.wikipedia.org/w/index.php?oldid=1392436949), [Bessarabia](https://en.wikipedia.org/w/index.php?oldid=1392551492), [Kingdom of Galicia and Lodomeria](https://en.wikipedia.org/w/index.php?oldid=1379994518), [Duchy of Bukovina](https://en.wikipedia.org/w/index.php?oldid=1388381977), [German Empire](https://en.wikipedia.org/w/index.php?oldid=1392857193), [Weimar Republic](https://en.wikipedia.org/w/index.php?oldid=1391930358), [Second Polish Republic](https://en.wikipedia.org/w/index.php?oldid=1393047390), [Kingdom of Romania](https://en.wikipedia.org/w/index.php?oldid=1390665403), [Poland](https://en.wikipedia.org/w/index.php?oldid=1392799217), [Germany](https://en.wikipedia.org/w/index.php?oldid=1392558418), [Ukraine](https://en.wikipedia.org/w/index.php?oldid=1391023712). The article on the duchy also gives the area of the Kingdom of Poland.
 [^cracow-1796]: Polish Wikipedia, [“Kalendarium historii Krakowa”](https://pl.wikipedia.org/w/index.php?oldid=81132850), entry for 1796.
 [^narva]: Wikipedia, [“Narva”](https://en.wikipedia.org/w/index.php?oldid=1392388208), “Modern era”.

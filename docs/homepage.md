@@ -22,5 +22,5 @@ Pictures are 960 × 720 WebP files under 100 KB. Five are screenshots, so take t
 | `dakota.webp` | [The 1880 map](http://localhost:8000/dakota/) in Compare, with the side panel closed, cropped to 4:3 around the divider, without the other controls |
 | `family-tree.webp` | [The family tree](http://localhost:8000/family-tree/) in a 600 × 450 window, without its header and footer |
 | `encyclopedia.webp` | A catalog card designed for the homepage using the [family portrait](../website/img/photos/1890-gottlieb-louise-isaak-family.jpg) and details from the [Gottlieb Isaak article](../website/history/gottlieb-isaak-1834.md) |
-| `borders.webp` | [The map in 1805](http://localhost:8000/borders/#1805), with the family at Pabianice, in a 600 × 640 window, without the buttons on the map |
+| `borders.webp` | [The globe in 1805](http://localhost:8000/borders/#1805), with the family at Pabianice, turned to show Europe and the Atlantic, without the buttons on the map |
 | `novel.webp` | Pabianice Castle from chapter three, `website/img/photos/1814-pabianice-castle.jpg` |
