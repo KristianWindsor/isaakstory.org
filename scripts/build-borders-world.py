@@ -41,10 +41,13 @@ DENSE = 100  # steps of map.json longer than 10 km are split, as in website/bord
 FRAME = (-25600, -19500, 20500, 22000)  # map.json's area in its own units: west, south, east, north
 NEAR = 0.2  # degrees: slivers of coast and islands this close to a state's outline join it
 SLIVER = 2  # square kilometers: smaller pieces join the neighbor they share the most border with
-SLIP = 5  # years: a frame this short that touches none of its neighbors is dropped
+SLIP = 5  # years: a frame this short that touches none of the state's other frames is dropped
 GAP = 8  # years: a gap without a state this short between two spans of the same one is closed
 BRIEF = 3  # years: and this short between any two
 OCCUPATION = 8  # years: a hold this short between two others by a country that goes on is an occupation
+ENCLOSED = 25000  # square kilometers: land without a state enclosed by states and the sea joins them if it is smaller
+ISLAND, ISLE = 2.5, 10000  # degrees, square kilometers: a smaller island no outline covers goes to the state of the nearest land this close
+SEAM = 0.05  # degrees: slivers this close to the edge of map.json come here
 SMALL, JITTER = 3000, 20  # square kilometers, years: smaller pieces whose history differs this little from a neighbor's join it
 EDGE, BEYOND = -2, -3  # sides of an arc on the date line or the pole, and on the edge of map.json
 
@@ -65,6 +68,14 @@ SAME = {
     'ci': ['Caucasian Imamate'],
     'sy': ['French Mandate for Syria and Lebanon'],
 }
+# Names of colonies taken from a region, with a rough outline of the region and the empire's name for the colonies
+# elsewhere: Cliopatria calls Iraq "British Africa" in the 1920s and Réunion "French India" and "New Caledonia"
+AFRICA = Polygon([(-26, 10), (-20, 28), (-10, 37), (11, 38), (33, 32.5), (34.5, 29), (43.5, 12.5), (52, 12), (58, -20),
+                  (50, -30), (20, -37), (5, -10), (-26, 10)])
+LUMPED = {'British Africa': (AFRICA, 'British Empire'), 'French Africa': (AFRICA, 'French colonial empire'),
+          'German Africa': (AFRICA, 'German colonial empire'), 'French Indochina': (shapely.box(92, 5, 112, 26), 'French colonial empire'),
+          'Dutch East Indies': (shapely.box(90, -12, 142, 8), 'Dutch Empire'), 'French India': (shapely.box(68, 6, 92, 24), 'French colonial empire'),
+          'New Caledonia': (shapely.box(160, -25, 172, -17), 'French colonial empire')}
 # Possessions of those states, colored as theirs but under their own names
 COLONIES = {'German Africa': 'de', 'Ottoman Tripolitania': 'tr'}
 NAMED = {'ru', 'tr', 'de', 'us'}  # codes that story.json names
@@ -174,13 +185,14 @@ def europe():
     return covered, frame, outside - covered
 
 
-def land():
+def cells(name):
+    """The globe's land or lakes from base.json, which come cut into cells"""
     base = json.loads(BASE.read_text())
-    cells = []
-    for rings in base['land']:
+    pieces = []
+    for rings in base[name]:
         r = [np.asarray(deltas(ring), float) / base['unit'] for ring in rings]
-        cells.append(Polygon(r[0], r[1:]).buffer(0))
-    return shapely.union_all(cells)
+        pieces.append(Polygon(r[0], r[1:]).buffer(0))
+    return shapely.union_all(pieces)
 
 
 def download(folder):
@@ -267,10 +279,18 @@ def main():
         download(folder)
     log('reading map.json and base.json')
     covered, frame, leftover = europe()
-    world = shapely.union_all([shapely.difference(land(), frame), leftover])
-    world = shapely.set_precision(world, GRID)
+    # The globe draws its lakes over the land, so they belong to no state
+    ground = shapely.difference(cells('land'), cells('lakes'))
+    world = shapely.union_all([shapely.difference(ground, frame), leftover])
+    # Inside map.json's frame, thin slivers of land lie between its own outlines and the land it leaves to this file,
+    # as along Turkey's border with Syria or at Ceuta. Those along the edge of map.json come here
+    edge = shapely.buffer(shapely.intersection(shapely.boundary(covered), shapely.buffer(world, 3 * GRID)), SEAM)
+    gaps = shapely.difference(shapely.difference(shapely.intersection(ground, frame), covered), leftover)
+    slivers = polygons(shapely.intersection(gaps, edge))
+    world = shapely.set_precision(shapely.union_all([world, *slivers]), GRID)
     shapely.prepare(world)
-    log(f'land beyond map.json: {len(polygons(world))} pieces, {world.area:.0f} square degrees')
+    log(f'land beyond map.json: {len(polygons(world))} pieces, {world.area:.0f} square degrees, '
+        f'{len(slivers)} slivers along map.json among them')
 
     log('reading Cliopatria')
     features = json.loads((folder / 'cliopatria.geojson').read_text())['features']
@@ -287,29 +307,32 @@ def main():
             rows.append({'props': p, 'from': max(FIRST, p['FromYear']), 'to': p['ToYear'], 'geom': shapes[key]})
     log(f'{len(rows)} rows of states reach the land beyond map.json')
 
-    # A part of a state that neither the years before nor those after have anywhere near, and that lies far from the
-    # parts they confirm, is a slip in the drawing. So is a short frame with nothing they confirm, like the Dutch East
-    # Indies drawn over Persia from 1895 to 1897
+    # A part of a state that no other frame of it has anywhere near, and that lies far from the parts they confirm,
+    # is a slip in the drawing. So is a short frame with nothing the others confirm, like the Dutch East Indies drawn
+    # over Persia from 1895 to 1897
     by_name = defaultdict(list)
     for r in rows:
         by_name[r['props']['Name']].append(r)
     dropped, slips = 0, set()
     for rs in by_name.values():
-        rs.sort(key=lambda r: r['from'])
-        originals = [r['geom'] for r in rs]
+        if len(rs) < 2:
+            continue
+        parts = [(i, p) for i, r in enumerate(rs) for p in polygons(r['geom'])]
+        tree = shapely.STRtree([p for _, p in parts])
+        confirmed = set()
+        for a, b in zip(*tree.query([p for _, p in parts], predicate='dwithin', distance=.5)):
+            if parts[a][0] != parts[b][0]:
+                confirmed.add(a)
         for i, r in enumerate(rs):
-            around = [originals[j] for j in (i - 1, i + 1) if 0 <= j < len(rs)]
-            if not around:
-                continue
-            parts = polygons(originals[i])
-            confirmed = [p for p in parts if any(p.distance(g) < .5 for g in around)]
-            if not confirmed:
+            mine = [k for k, (f, _) in enumerate(parts) if f == i]
+            sure = [parts[k][1] for k in mine if k in confirmed]
+            if not sure:
                 if r['to'] - r['from'] < SLIP:
                     slips.add(id(r))
                 continue
-            keep = [p for p in parts if any(p.distance(c) < 15 for c in confirmed)]
-            if len(keep) < len(parts):
-                dropped += len(parts) - len(keep)
+            keep = [parts[k][1] for k in mine if k in confirmed or any(parts[k][1].distance(s) < 15 for s in sure)]
+            if len(keep) < len(mine):
+                dropped += len(mine) - len(keep)
                 r['geom'] = shapely.union_all(keep)
     rows = [r for r in rows if id(r) not in slips]
     log(f'dropped {dropped} stray parts and {len(slips)} frames drawn in the wrong place')
@@ -317,7 +340,8 @@ def main():
     # The years in which anything changes. The last span runs on to 2026.
     starts = sorted({FIRST} | {r['from'] for r in rows} | {r['to'] + 1 for r in rows if r['to'] < DATA_LAST})
     spans = [(a, b - 1) for a, b in zip(starts, starts[1:])] + [(starts[-1], LAST)]
-    log(f'{len(spans)} spans of years')
+    n = len(spans)
+    log(f'{n} spans of years')
 
     # Every step of every outline and of the coast, once, cut where they cross: the pieces between them each lie
     # wholly in or out of every state
@@ -332,13 +356,45 @@ def main():
     log(f'{len(faces)} faces')
     keep = shapely.contains_xy(world, *np.array([shapely.point_on_surface(f).coords[0] for f in faces]).T)
     faces = [f for f, k in zip(faces, keep) if k]
+    areas = np.array([km2(f) for f in faces])
     log(f'{len(faces)} faces on land, {sum(f.area for f in faces):.0f} square degrees')
+
+    # Which faces meet, and along how much border: both sides of a cut run through the same points
+    sides_of = defaultdict(list)
+    for fi, f in enumerate(faces):
+        for ring in [f.exterior, *f.interiors]:
+            c = ring.coords
+            for a, b in zip(c[:-1], c[1:]):
+                sides_of[(a, b) if a < b else (b, a)].append(fi)
+    meet = defaultdict(float)
+    for (a, b), fs in sides_of.items():
+        if len(fs) == 2:
+            d = math.dist(a, b)
+            meet[fs[0], fs[1]] += d
+            meet[fs[1], fs[0]] += d
+    # The date line cuts land in two, as in Chukotka: the pieces on its two sides meet along it
+    east, west = defaultdict(list), defaultdict(list)
+    for (a, b), fs in sides_of.items():
+        if len(fs) == 1 and a[0] == b[0] and abs(a[0]) == 180:
+            (east if a[0] > 0 else west)[fs[0]].append((min(a[1], b[1]), max(a[1], b[1])))
+    for i, x in east.items():
+        for j, y in west.items():
+            d = sum(max(0, min(x1, y1) - max(x0, y0)) for x0, x1 in x for y0, y1 in y)
+            if d > 0:
+                meet[i, j] += d
+                meet[j, i] += d
+    around = defaultdict(list)
+    for (i, j), d in meet.items():
+        around[i].append((d, j))
+    for i in around:
+        around[i].sort(reverse=True)
+    del sides_of, meet
 
     # Who held each face in each span: a row of Cliopatria, or -1
     geoms = [r['geom'] for r in rows]
     rtree = shapely.STRtree(geoms)
     points = [shapely.point_on_surface(f) for f in faces]
-    holder = np.full((len(faces), len(spans)), -1, np.int32)
+    holder = np.full((len(faces), n), -1, np.int32)
     span_of = {y: k for k, (a, b) in enumerate(spans) for y in range(a, b + 1)}
     for fi, ri in zip(*rtree.query(points, predicate='intersects')):
         r = rows[ri]
@@ -347,8 +403,7 @@ def main():
                 holder[fi, k] = ri
     log(f'held: {np.mean(holder >= 0):.1%} of face-spans')
 
-    # Slivers of coast and islands left out by a coarse outline join the nearest state whose outline, widened by
-    # NEAR, covers them
+    # Slivers of coast left out by a coarse outline join the nearest state whose outline, widened by NEAR, covers them
     buffered = {}
     filled = 0
     candidates = defaultdict(list)
@@ -387,35 +442,90 @@ def main():
 
     row_unit = np.array([unit_id(unit_of(r['props'])) for r in rows] + [-1])
     held = row_unit[holder]
-    n = len(spans)
 
     # Land that Cliopatria never covers, mostly where its coasts and lakes are coarse, as around Lake Ontario, takes
     # the history of the neighbor it shares the most border with
-    ftree = shapely.STRtree(faces)
-
-    def neighbors(fi):
-        out = []
-        for ni in ftree.query(faces[fi], predicate='intersects'):
-            if ni != fi:
-                shared = shapely.intersection(faces[fi].boundary, faces[ni].boundary).length
-                if shared > 0:
-                    out.append((shared, ni))
-        return sorted(out, reverse=True)
-
     never = np.all(held < 0, axis=1)
-    waiting = {fi: neighbors(fi) for fi in np.nonzero(never)[0]}
+    waiting = [fi for fi in np.nonzero(never)[0] if around[fi]]
     adopted = 0
     while True:
-        done = [fi for fi, around in waiting.items() if any(not never[ni] for _, ni in around)]
+        done = [(fi, next(ni for _, ni in around[fi] if not never[ni])) for fi in waiting if any(not never[ni] for _, ni in around[fi])]
         if not done:
             break
-        for fi in done:
-            ni = next(ni for _, ni in waiting.pop(fi) if not never[ni])
+        for fi, ni in done:
             held[fi] = held[ni]
             adopted += 1
-        for fi in done:
+        for fi, _ in done:
             never[fi] = False
-    log(f'{adopted} pieces outside every outline took a neighbor’s history, {len(waiting)} stay without a state')
+        waiting = [fi for fi in waiting if never[fi]]
+    log(f'{adopted} pieces outside every outline took a neighbor’s history')
+
+    # In each span, a small stretch of land without a state that states and the sea enclose, like a strip along the
+    # Caspian shore, goes to the state beside it. A wide one, like the American West before its settlement, stays
+    enclosed = 0
+    for k in range(n):
+        empty = set(np.nonzero(held[:, k] < 0)[0].tolist())
+        seen = set()
+        for start in list(empty):
+            if start in seen or not around[start]:
+                continue
+            group, queue = [], [start]
+            seen.add(start)
+            while queue:
+                fi = queue.pop()
+                group.append(fi)
+                for _, ni in around[fi]:
+                    if ni in empty and ni not in seen:
+                        seen.add(ni)
+                        queue.append(ni)
+            if areas[group].sum() >= ENCLOSED:
+                continue
+            left = set(group)
+            while left:
+                done = []
+                for fi in left:
+                    best = next((ni for _, ni in around[fi] if held[ni, k] >= 0), None)
+                    if best is not None:
+                        done.append((fi, held[best, k]))
+                if not done:
+                    break
+                for fi, u in done:
+                    held[fi, k] = u
+                    left.discard(fi)
+                    enclosed += 1
+    log(f'filled {enclosed} small enclosed face-spans')
+
+    # An island, or a group of islands, that no outline covers goes, in each span, to the state of the nearest land
+    # within ISLAND degrees
+    land_of, masses = {}, []
+    for start in range(len(faces)):
+        if start in land_of:
+            continue
+        mass, queue = [], [start]
+        land_of[start] = len(masses)
+        while queue:
+            fi = queue.pop()
+            mass.append(fi)
+            for _, ni in around[fi]:
+                if ni not in land_of:
+                    land_of[ni] = len(masses)
+                    queue.append(ni)
+        masses.append(mass)
+    ftree = shapely.STRtree(faces)
+    given = 0
+    for mass in masses:
+        if areas[mass].sum() >= ISLE or not np.any(np.all(held[mass] < 0, axis=0)):
+            continue
+        shore = shapely.union_all([faces[fi] for fi in mass])
+        near = sorted((shore.distance(faces[ni]), ni) for ni in ftree.query(shore, predicate='dwithin', distance=ISLAND) if ni not in mass)
+        for k in np.nonzero(np.all(held[mass] < 0, axis=0))[0]:
+            u = next((held[ni, k] for _, ni in near if held[ni, k] >= 0), -1)
+            if u >= 0:
+                held[mass, k] = u
+                given += 1
+    log(f'{given} island-spans went to the nearest state')
+    left = int(np.sum(np.all(held < 0, axis=1)))
+    log(f'{left} pieces stay without a state in every year')
 
     def runs(h):
         out, k = [], 0
@@ -453,35 +563,49 @@ def main():
                 gaps += 1
     log(f'closed {gaps} short gaps')
 
-    # A brief hold by a country that goes on afterwards, after which the land returns to the country that held it
-    # before, is an occupation, as Japan's by the United States from 1945: the land keeps the state before it,
-    # striped in the occupier's color, as in Europe
+    # A brief hold by a country that existed before it and goes on after it, after which the land returns to the
+    # country that held it before, is an occupation, as Japan's by the United States from 1945. The land keeps the
+    # state that follows, striped in the occupier's color, as in Europe. A state born in the hold, like the United
+    # States in 1776 or the Confederacy in 1861, is no occupier
     present = [{units[u][0] for u in np.unique(held[:, k]) if u >= 0} for k in range(n)]
     occupations = 0
     for fi in range(len(faces)):
         h = held[fi]
-        r = runs(h)
-        for i in range(1, len(r) - 1):
-            (k, j, b), p, after = r[i], r[i - 1][2], r[i + 1][2]
+        for k, j, b in runs(h)[1:-1]:
+            p, after = int(h[k - 1]), int(h[j])
             if b < 0 or p < 0 or after < 0 or spans[j][0] - spans[k][0] > OCCUPATION:
                 continue
             own = units[b][0]
-            if own in (units[p][0], units[after][0]) or own not in present[j] or not same(p, after):
+            if own in (units[p][0], units[after][0]) or own not in present[k - 1] or own not in present[j] or not same(p, after):
                 continue
-            h[k:j] = unit_id([units[p][0], units[p][1], own, f'Occupied by {called(units[b], spans[k][0])}'])
+            h[k:j] = unit_id([units[after][0], units[after][1], own, f'Occupied by {called(units[b], spans[k][0])}'])
             occupations += 1
     log(f'{occupations} brief holds became occupations')
 
+    # Cliopatria names some colonies after the region where most of them lay. Elsewhere they take the empire's name,
+    # so that Iraq in the 1920s isn't called British Africa, nor Réunion French Indochina
+    renamed = 0
+    middle = [shapely.point_on_surface(f) for f in faces]
+    for fi in range(len(faces)):
+        for k in range(n):
+            u = held[fi, k]
+            if u < 0 or units[u][2] or units[u][1] not in LUMPED:
+                continue
+            area, empire = LUMPED[units[u][1]]
+            if not area.contains(middle[fi]):
+                held[fi, k] = unit_id([units[u][0], empire, 0, 0])
+                renamed += 1
+    log(f'{renamed} face-spans took the name of their empire instead of a region’s')
+
     # Small pieces whose history differs from a neighbor's for only a few years are where Cliopatria drew a border
     # a little differently from one year to another. They join that neighbor
-    areas = np.array([km2(f) for f in faces])
     length = np.array([b - a + 1 for a, b in spans])
     similar = 0
     for fi in np.argsort(areas):
         if areas[fi] >= SMALL:
             break
         best = None
-        for shared, ni in neighbors(fi):
+        for shared, ni in around[fi]:
             differ = int(length[held[fi] != held[ni]].sum())
             if 0 < differ <= JITTER and (best is None or (differ, -shared) < best[0]):
                 best = ((differ, -shared), ni)
@@ -495,7 +619,7 @@ def main():
     for fi in np.argsort(areas):
         if areas[fi] >= SLIVER:
             break
-        best = next(((s, ni) for s, ni in neighbors(fi) if areas[ni] >= SLIVER), None)
+        best = next(((s, ni) for s, ni in around[fi] if areas[ni] >= SLIVER), None)
         if best:
             held[fi] = held[best[1]]
             joined += 1
@@ -594,6 +718,12 @@ def write(regions, units, covered):
                 arcs.append(arc)
                 refs.append(index[key])
         region_rings[ri].append(refs)
+    # A region whose rings all folded away in the rounding drops out
+    kept = [ri for ri in range(len(regions)) if region_rings[ri]]
+    region_rings = {new: region_rings[ri] for new, ri in enumerate(kept)}
+    histories = [regions[ri][1] for ri in kept]
+    if len(kept) < len(regions):
+        log(f'{len(regions) - len(kept)} regions too small to keep after rounding')
     sides = [[-1, -1] for _ in arcs]
     for ri, ring_list in region_rings.items():
         for refs in ring_list:
@@ -621,7 +751,7 @@ def write(regions, units, covered):
             continue
         a = np.asarray(arc, float) / UNIT
         km = float(np.sum(np.hypot(np.diff(a[:, 0]) * np.cos(np.radians(a[:-1, 1])), np.diff(a[:, 1])))) * 111.32
-        h = regions[max(sides[ai])][1]
+        h = histories[max(sides[ai])]
         for k in range(0, len(h), 3):
             end = h[k + 3] - 1 + FIRST if k + 3 < len(h) else LAST
             name = 'none' if h[k + 1] < 0 else units[h[k + 1]][1] or units[h[k + 1]][0]
@@ -645,7 +775,7 @@ def write(regions, units, covered):
                   'cut to the land beyond the border map’s own area, and held at its 2024 borders to 2026.',
         'unit': UNIT, 'years': [FIRST, LAST],
         'units': units, 'territories': [],
-        'regions': [{'r': region_rings[ri], 'h': h} for ri, (_, h) in enumerate(regions)],
+        'regions': [{'r': region_rings[ri], 'h': h} for ri, h in enumerate(histories)],
         'arcs': [encode(a) for a in arcs],
         'sides': [s for pair in sides for s in pair],
     }

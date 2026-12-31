@@ -238,8 +238,8 @@ foreach ($links[1] as $file) {
     checkBorders(is_file($file), "The page links to a missing file: $file");
 }
 
-// ---- world.json, the rest of the world, in the same form but in 1/2500 of a degree. A side of -2 is the date line
-// or the pole, and -3 the edge of map.json
+// ---- world.json, the rest of the world, in the same form but in parts of a degree given by its unit. A side of -2
+// is the date line or the pole, and -3 the edge of map.json
 $world = borderData('world');
 $worldArcs = [];
 foreach ($world['arcs'] as $i => $steps) {
@@ -255,6 +255,7 @@ checkBorders(in_array(-3, $world['sides'], true), 'world.json should meet map.js
 $worldShapes = [];
 $uses = 0;
 foreach ($world['regions'] as $n => $region) {
+    checkBorders($region['r'] !== [], "World region $n has no outline");
     foreach ($region['r'] as $ring) {
         $points = [];
         foreach ($ring as $i) {
@@ -312,8 +313,9 @@ function worldRulerAt(float $lon, float $lat, int $year): ?string {
 }
 
 // Places beyond Europe, including the family's in Dakota, and places that test the build's repairs: Toronto and
-// Buffalo lie where Cliopatria draws the Great Lakes, Tehran where it draws the Dutch East Indies in 1895-97, and
-// Tokyo, Kabul, Manila, Cairo and Damascus were occupied for a few years
+// Buffalo lie where Cliopatria draws the Great Lakes, Tehran where it draws the Dutch East Indies in 1895-97, Wrangel
+// Island beyond every outline, and Baghdad in "British Africa". Tokyo, Kabul, Manila, Cairo, Damascus and Baghdad
+// were occupied for a few years, but the United States in 1776 and the Confederacy were no occupiers
 $worldExpected = [
     'Eureka' => [-99.621, 45.77, [1890 => 'United States', 1935 => 'United States', 2026 => 'United States']],
     'Milltown Township' => [-97.827, 43.353, [1878 => 'United States']],
@@ -322,8 +324,13 @@ $worldExpected = [
     'Toronto' => [-79.38, 43.66, [1900 => 'British Colonial Empire', 1950 => 'Canada']],
     'Buffalo' => [-78.86, 42.89, [1900 => 'United States']],
     'Tehran' => [51.39, 35.69, [1850 => 'Qajar Dynasty', 1896 => 'Qajar Dynasty']],
-    'Tokyo' => [139.69, 35.69, [1800 => 'Tokugawa Shogunate', 1950 => 'Empire of Japan < us', 2000 => 'Japan']],
-    'Kabul' => [69.17, 34.53, [1980 => 'Republic of Afghanistan < ru']],
+    'Tokyo' => [139.69, 35.69, [1800 => 'Tokugawa Shogunate', 1950 => 'Japan < us', 2000 => 'Japan']],
+    'Kabul' => [69.17, 34.53, [1980 => 'Afghanistan < ru']],
+    'Philadelphia' => [-75.16, 39.95, [1776 => 'United States']],
+    'Little Rock' => [-92.29, 34.75, [1862 => 'Confederate States of America', 1870 => 'United States']],
+    'Longyearbyen' => [15.63, 78.22, [1950 => 'Norway']],
+    'Wrangel Island' => [-179.7, 71.2, [1950 => 'Soviet Union']],
+    'Baghdad' => [44.4, 33.3, [1925 => 'British Empire', 1945 => 'Kingdom of Iraq < gb']],
     'Yakutsk' => [129.73, 62.03, [1800 => 'Russian Empire', 1950 => 'Soviet Union', 2000 => 'Russia']],
     'Anchorage' => [-149.9, 61.22, [1800 => 'Russian Empire', 1900 => 'United States']],
     'Delhi' => [77.21, 28.61, [1900 => 'British Raj', 1950 => 'India']],
