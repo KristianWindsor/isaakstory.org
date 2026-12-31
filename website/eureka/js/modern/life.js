@@ -50,7 +50,7 @@ export class Life extends THREE.Group {
   /** What people in the county drive: many pickups, hardly a new Kia. */
   make() { const q = this.rnd(); return q < .38 ? 'pickup' : q < .69 ? 'suv' : q < .9 ? 'sedan' : q < .99 ? 'van' : 'k5'; }
 
-  /** A new K5 by the store, five of the cars that the photograph shows on G Avenue, and some at the houses. */
+  /** A new K5 by the store, five of the cars that the photograph shows on G Avenue, a hidden supercar and some at the houses. */
   park() {
     const put = ({ x, z, dx, dz }, name = this.make(), own = this.paint()) => {
       const spec = MODELS[name], long = spec.long[1] - spec.long[0], car = { x, z, dx, dz, long, wide: spec.across, r: long / 2 };
@@ -66,6 +66,8 @@ export class Life extends THREE.Group {
     put({ x: -69.5, z: 34.2, dx: 1, dz: 0 }, 'k5', 0x8c0f18); // the new seal covers the lines west of 8th Street
     // A southbound car alongside Zion, also available through the cemetery panel.
     if (put({ x: -748, z: 176, dx: 0, dz: 1 }, 'sedan', 0x33506e)) this.churchCar = this.fleet.parked.at(-1);
+    // Somebody keeps a supercar out of sight behind Art's Body Shop on F Avenue. It is made up, for visitors to find.
+    if (put({ x: 400, z: -612, dx: 1, dz: 0 }, 'supercar', 0xf26a10)) this.supercar = this.fleet.parked.at(-1);
     by(159, -36, 'pickup', 0xe9eaea); by(250, -36, 'suv', 0x121417); by(261, 5, 'pickup', 0x8a1a1f); by(427, -5, 'suv', 0x54585d); by(488, -35, 'sedan', 0x9a1c22);
     for (const q of drives(this.survey, this.streets, this.site, this.hard)) if (rnd() < (q.garage ? .31 : .26) * density) put(rnd() < .15 ? { ...q, dx: -q.dx, dz: -q.dz } : q);
     for (const q of curbside(this.survey, this.streets)) if (rnd() < .025 * density) put(q);

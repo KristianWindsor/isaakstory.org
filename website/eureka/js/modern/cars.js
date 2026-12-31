@@ -1,5 +1,5 @@
 // The cars of 2026. The Kia is a new K5: 193.1 by 73.2 by 56.9 inches on a 112.2 inch wheelbase, with the lamps it has had since the 2025 model.
-// The others are plain types common in the county, with no particular maker's badge. Shapes and paint are illustrative.
+// The others are plain types common in the county, with no particular maker's badge, and one made-up supercar. Shapes and paint are illustrative.
 import * as THREE from 'three';
 import { Shell, skin, wheel } from './bodies.js';
 import { Sheet, bodyMaterial } from './paintwork.js';
@@ -197,6 +197,59 @@ const VAN = {
   parts(shell, c) { mirrors(shell, c, [3.0, 3.82, 3.45], [.26, .28, .32]); for (const x of [.55, -.55]) for (const s of [-1, 1]) shell.box([x, 3.14, s * 3.2], [.27, .035, .035], c.swatch('paint')); shell.box([-.1, 1.3, 0], [7.2, .62, 2.0], c.swatch('dark')); },
 };
 
+/** A mid-engined two-seater of the late 2010s, 15 by 6.4 by 3.9 feet on an 8.8-foot wheelbase, with no maker's badge. Somebody keeps one
+ *  hidden behind the body shop on F Avenue; it is made up. Low nose, the cabin forward, the engine under a louvered deck behind the seats,
+ *  exhausts that leave through the deck, a fixed wing and a diffuser. */
+const SUPERCAR = {
+  name: 'supercar', cab: { cowl: [2.4, 2.82], head: [.25, 3.8], eye: [-1.05, 3.3], side: 1.12 },
+  long: [-7.45, 7.55], tall: 3.92, across: 6.4, axles: [4.38, -4.38], track: 2.68, flare: .16, lean: .34, inset: .36, square: 2.8, bow: [1.1, .55], pillar: .2, gap: .14, sheet: 1024, round: 2.2, soft: .3, crease: 30,
+  wheel: { radius: 1.12, width: .95, rim: .86, spokes: 5, style: 'twin' },
+  top: [[-7.4, 2.92], [-6.9, 3.12], [-6.0, 3.24], [-4.6, 3.36], [-3.3, 3.5], [-2.3, 3.78], [-1.2, 3.9], [-.2, 3.86], [.6, 3.66], [1.5, 3.25], [2.4, 2.82], [3.3, 2.62], [4.5, 2.42], [5.6, 2.18], [6.6, 1.86], [7.2, 1.55]],
+  belt: [[-7.4, 2.86], [-6.0, 3.14], [-4.6, 3.26], [-3.3, 3.16], [-1.8, 3.02], [.5, 2.94], [2.4, 2.76], [3.3, 2.56], [4.5, 2.36], [5.6, 2.12], [6.6, 1.8], [7.2, 1.48]],
+  wide: [[-7.4, 2.7], [-6.4, 3.12], [-4.6, 3.2], [-2.0, 3.02], [0, 2.92], [2.4, 2.98], [4.4, 3.08], [5.8, 2.96], [6.8, 2.68], [7.2, 2.4]],
+  sill: [[-7.4, .6], [-6.4, .46], [-4.0, .36], [4.0, .34], [6.8, .32], [7.2, .4]],
+  nose: [[.35, .28], [.7, .32], [1.1, .16], [1.45, -.12], [1.85, -.5]], tail: [[.6, -.08], [1.1, -.2], [1.7, -.16], [2.3, .02], [2.9, .14]],
+  draw(c) {
+    plain(c, this, { sill: .62, mark: 'trim', glass: [[2.35, 2.84], [1.5, 3.22], [.6, 3.6], [-.2, 3.8], [-1.2, 3.84], [-2.2, 3.72], [-2.95, 3.42], [-2.2, 3.12], [-.5, 3.0], [1.2, 2.9]], posts: [],
+      doors: [[[2.3, 2.8], [2.48, 1.8], [2.2, .9]], [[2.2, .9], [-2.1, .95]], [[-2.95, 3.4], [-2.55, 2.3], [-2.1, .95]], [[6.2, 1.7], [5.95, 1.0]]], handles: [] });
+    // the side intake that feeds the engine, and a dark sill blade under the doors
+    c.fill([[-2.45, 2.55], [-2.2, 1.3], [-3.0, 1.0], [-4.1, 1.15], [-4.35, 1.9], [-4.0, 2.75]], 'black', { soft: .7 }).fill([[-2.7, 2.3], [-2.55, 1.45], [-3.2, 1.25], [-3.95, 1.4], [-3.95, 2.3]], 'dark', { soft: .7 });
+    c.fill([[3.2, .55], [3.0, .9], [-3.0, .95], [-3.3, .55]], 'black').line([[2.9, .92], [-2.9, .97]], .04, 'satin', { alpha: .5 });
+    c.line([[4.0, 2.2], [2.6, 2.45], [-.5, 2.62], [-2.4, 2.66]], .05, 'gap', { soft: 1, alpha: .5 }); // the shoulder crease
+    c.fill([[7.25, 1.55], [6.9, 1.78], [6.2, 1.98], [6.35, 1.8], [6.85, 1.56]], 'tint').line([[7.18, 1.6], [6.3, 1.9]], .05, 'drl');
+    c.fill([[-6.9, 2.95], [-7.45, 2.95], [-7.45, 2.75], [-7.0, 2.78]], 'red').line([[-6.95, 2.9], [-7.45, 2.9]], .04, 'redlit');
+    c.view('top');
+    c.fill(both([[2.42, 0], [2.3, 1.2], [1.95, 2.1], [.6, 2.05], [.45, 1.2], [.5, 0]]), 'glass', { soft: .4 }).fill(both([[.45, 0], [.4, 1.5], [-2.0, 1.55], [-2.1, 0]]), 'glass', { soft: .3, alpha: .55 });
+    c.fill(both([[-2.6, 0], [-2.7, 1.2], [-5.6, 1.25], [-5.7, 0]]), 'tint', { soft: .3 }); for (let i = 0; i < 12; i++) c.line([[-2.9 - i * .23, -1.1], [-2.9 - i * .23, 1.1]], .07, 'black'); // louvers over the engine
+    c.fill([[6.0, 0], [5.9, .9], [4.6, 1.0], [4.4, 0]], 'black', { both: true, soft: .6, alpha: .7 }); // ducts in the bonnet
+    c.view('front');
+    c.fill(across([[0, .3], [2.95, .3], [2.95, .55], [0, .55]]), 'black').fill(across([[0, .55], [1.1, .6], [1.3, 1.05], [0, 1.1]]), 'black'); for (let i = 0; i < 4; i++) c.line([[-1.15, .66 + i * .1], [1.15, .66 + i * .1]], .02, 'trim');
+    c.fill([[1.45, .6], [2.75, .62], [2.85, 1.15], [1.6, 1.2]], 'black', { both: true }).fill([[1.6, 1.25], [2.85, 1.25], [2.7, 1.55], [1.75, 1.45]], 'tint', { both: true }).line([[1.7, 1.33], [2.75, 1.35], [2.55, 1.6]], .05, 'drl', { both: true });
+    c.fill([[-.5, 1.12], [.5, 1.12], [.5, 1.42], [-.5, 1.42]], 'trim').fill([[-.48, 1.14], [.48, 1.14], [.48, 1.4], [-.48, 1.4]], 'plate').text('EUREKA', [0, 1.24], .14, '#28406b', { wide: .8 });
+    c.view('rear');
+    c.fill(across([[0, .42], [2.9, .42], [2.6, 1.25], [0, 1.25]]), 'black'); for (const z of [-1.8, -1.1, -.4, .4, 1.1, 1.8]) c.line([[z, .45], [z, 1.2]], .06, 'trim');
+    c.fill(across([[0, 1.4], [2.4, 1.45], [2.5, 2.4], [0, 2.4]]), 'black', { alpha: .85 }); for (let i = 0; i < 6; i++) c.line([[-2.3, 1.55 + i * .14], [2.3, 1.55 + i * .14]], .025, 'trim');
+    c.fill([[2.1, 2.55], [2.95, 2.55], [2.95, 2.9], [2.35, 2.95]], 'red', { both: true }).line([[2.2, 2.75], [2.95, 2.75], [2.95, 2.4]], .05, 'redlit', { both: true });
+    c.fill([[-.5, 2.48], [.5, 2.48], [.5, 2.78], [-.5, 2.78]], 'trim').fill([[-.48, 2.5], [.48, 2.5], [.48, 2.76], [-.48, 2.76]], 'plate').text('EUREKA', [0, 2.6], .14, '#28406b', { wide: .8 });
+  },
+  parts(shell, c) {
+    mirrors(shell, c, [1.9, 3.0, 3.1], [.25, .16, .3]);
+    const black = c.swatch('black'), dark = c.swatch('dark'), satin = c.swatch('satin'), paint = c.swatch('paint');
+    // the fixed wing on two struts, and the blade of the splitter
+    for (const s of [-1, 1]) shell.box([-6.9, 3.2, s * 1.2], [.05, .18, .05], black);
+    shell.box([-6.95, 3.4, 0], [.36, .03, 2.3], paint); for (const s of [-1, 1]) shell.box([-6.95, 3.44, s * 2.31], [.4, .11, .02], black);
+    shell.box([6.95, .3, 0], [.3, .025, 2.3], black);
+    // two exhausts out of the deck, behind the cabin
+    for (const s of [-1, 1]) {
+      const ring = (y, r) => Array.from({ length: 12 }, (_, i) => [-4.3 + Math.cos(i / 12 * Math.PI * 2) * r * .9, y, s * .38 + Math.sin(i / 12 * Math.PI * 2) * r]);
+      shell.tube([ring(3.05, .17), ring(3.52, .17), ring(3.55, .14)], satin, { caps: false }); shell.tube([ring(3.55, .14), ring(3.2, .12)], dark, { caps: true });
+    }
+    // the diffuser's fins under the tail
+    for (const z of [-1.8, -1.1, -.4, .4, 1.1, 1.8]) shell.box([-6.8, .5, z], [.6, .14, .02], black);
+    shell.box([0, .55, 0], [6.4, .25, 2.0], dark);
+  },
+};
+
 /** Door mirrors on short stalks, painted outside with glass behind. */
 function mirrors(shell, c, [x, y, z], [a, b, d], finish = 'paint') {
   for (const s of [-1, 1]) {
@@ -207,7 +260,7 @@ function mirrors(shell, c, [x, y, z], [a, b, d], finish = 'paint') {
 }
 const fin = (shell, c, x, y) => { const q = c.swatch('black'); for (const s of [-1, 1]) { const p = [[x + .28, y, 0], [x - .22, y - .02, s * .07], [x - .24, y + .24, 0]]; if (s > 0) shell.tri(...p, q, q, q); else shell.tri(p[0], p[2], p[1], q, q, q); } };
 
-export const MODELS = { k5: K5, sedan: SEDAN, suv: SUV, pickup: PICKUP, van: VAN };
+export const MODELS = { k5: K5, sedan: SEDAN, suv: SUV, pickup: PICKUP, van: VAN, supercar: SUPERCAR };
 
 /** Geometry and material of one type, built when the first car of it is needed. `low` is the whole car in few triangles, for a distance. */
 export function build(name, { small = false, aniso = 8 } = {}) {

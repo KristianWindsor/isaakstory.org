@@ -1,5 +1,5 @@
 // Motion is in the same feet and seconds as the town. Yaw zero faces north.
-// The upper range of the throttle is deliberately theatrical.
+// Top speeds are those of the real vehicles. Every ride pulls away livelier than in life.
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 export const follow = (v, to, rate, dt) => v + (to - v) * (1 - Math.exp(-rate * dt));
 export const mph = fps => Math.abs(fps) * 3600 / 5280;
@@ -7,10 +7,12 @@ export const mph = fps => Math.abs(fps) * 3600 / 5280;
 export const lock = v => .58 / (1 + (v / 37) ** 2);
 
 // How a car takes up room and handles, in feet and seconds. This is the
-// Model T of the older surveys. The cars of 2026 bring their own figures.
+// Model T of the older surveys: 38 mph without Shift and with it 44, about
+// as fast as its 20 horsepower would take it. It needs every bit of that
+// to knock a building loose. The cars of 2026 bring their own figures.
 export const FORD = {
   reach: 5.6, side: 2.9, step: [5.4, 2.7], discs: [-3.1, 0, 3.1], radius: 2.65, base: 8.3, rear: 4.15, track: 2.34, sway: 1,
-  cruise: 56, flat: 132, hit: 132, back: 15, power: 23, boost: 47, brake: 46, dial: 90, range: 25,
+  cruise: 56, flat: 64.5, hit: 74, back: 15, power: 23, boost: 26, brake: 46, dial: 50, range: 25,
   seat: { left: .87, forward: -.32, height: 5.24, pitch: -.165 },
 };
 export const formOf = car => car ? (car.base ? car : FORD) : null;
@@ -134,7 +136,8 @@ export class Motion {
       while (v > form.tops[gear - 1]) gear++;
       while (gear > 1 && v < form.tops[gear - 2] * .7) gear--;
       this.gear = gear;
-      this.revs = follow(this.revs, 760 + (drive && !brake ? 700 : 0) + 2500 * v / Math.min(form.flat * 1.1, form.tops[gear - 1]), 9, dt);
+      const idle = form.idle ?? 760, span = form.span ?? 2500;
+      this.revs = follow(this.revs, idle + (drive && !brake ? span * .28 : 0) + span * v / Math.min(form.flat * 1.1, form.tops[gear - 1]), 9, dt);
     } else if (car) {
       // Two forward ratios with a short interruption of torque during the shift.
       this.shift = Math.max(0, this.shift - dt);

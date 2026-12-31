@@ -2,7 +2,7 @@
 import { withScripts } from './town-scripts.mjs';
 
 await withScripts(async load => {
-const [{ TownPhysics }, { approached, Motion, mph }, { massOf, post, tree, Surroundings }, { obstacles }] = await Promise.all(
+const [{ TownPhysics }, { approached, Motion, mph, FORD }, { massOf, post, tree, Surroundings }, { obstacles }] = await Promise.all(
   ['town-physics.js', 'motion.js', 'things.js', 'traffic.js'].map(load));
 
 function check(pass, message) {
@@ -31,7 +31,8 @@ for (const ride of [east, horse]) {
   step(normal, 8, { drive: 1 });
   step(fast, 8, full);
   step(slowFrames, 8, full, 10);
-  check(fast.speed > normal.speed * 1.5, 'Extra throttle has a distinct top speed');
+  // A horse gallops much faster than it trots. A Model T flat out is a little faster than it cruises, and no faster than the real car.
+  check(ride.car ? fast.speed > normal.speed + 4 && mph(fast.speed) <= 45 : fast.speed > normal.speed * 1.5, 'Extra throttle has a distinct top speed');
   check(Math.abs(fast.x - slowFrames.x) < .01, 'Speed must be independent of frame rate');
   check(fast.x > 300 && Math.abs(fast.z) < .01, 'Start in the direction of travel');
   check(ride.car ? fast.gear === 2 : fast.gait.name === 'Gallop', 'Top gear or gallop');
@@ -56,13 +57,13 @@ for (const ride of [east, horse]) {
   };
   for (const fps of [10, 60, 144]) {
     const hit = start();
-    hit.speed = ride.car ? 132 : 64;
+    hit.speed = ride.car ? FORD.flat : 64;
     hit.update(1 / fps, { drive: 0, steer: 0 }, building, 0);
     check(hit.crash?.building === 0 && hit.speed === 0, 'Register a full-speed building crash');
     hit.update(1 / fps, full, building, 0);
     check(!hit.crash, 'Do not repeat a crash while stopped against a wall');
     const fence = start();
-    fence.speed = ride.car ? 132 : 64;
+    fence.speed = ride.car ? FORD.flat : 64;
     fence.update(1 / fps, full, x => x < .4, 0);
     check(!fence.crash && fence.impact > 0, 'Stop at the edge of the map');
   }
@@ -93,7 +94,7 @@ for (const ride of [east, horse]) {
     for (let i = 0; i < 60 && !m.crash && !m.impact; i++) m.update(1 / 60, { drive: 1, boost: speed > normal.speed, steer: 0, still }, obstacles(life, m, open, still), 0);
     return m;
   };
-  const sign = () => post(12, 0, .3, 9, .05), elm = () => tree(12, 0, .6, 40, 20), top = ride.car ? 130 : 62;
+  const sign = () => post(12, 0, .3, 9, .05), elm = () => tree(12, 0, .6, 40, 20), top = ride.car ? FORD.flat : 62;
   check(meets(sign(), 6).crash && meets(sign(), 6).speed > 5, 'A sign gives way at a walk');
   check(!meets(elm(), 12).crash && meets(elm(), 12).impact > 0, 'A tree stops a slow ride');
   const felled = meets(elm(), top);

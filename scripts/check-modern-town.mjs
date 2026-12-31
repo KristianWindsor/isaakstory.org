@@ -8,6 +8,16 @@ await withScripts(async (load) => {
   const [{ distanceToEdge, Mesher, seeded }, { Site }, { FRAME, Streets }, { apart, at, crossings, rounds }, { Life }, { MODELS }, { Fleet }, { settled, works }, { clearStart, obstacles, rides }, { Motion }, { tree }, { Cats }, { hurdles }, { HAND, KEPT, SIGNS }, { SEEN }, { Matrix4 }] = await Promise.all(
     ['kit.js', 'buildings.js', 'modern/streets.js', 'modern/routes.js', 'modern/life.js', 'modern/cars.js', 'modern/fleet.js', 'modern/works.js', 'traffic.js', 'motion.js', 'things.js', 'modern/cats.js', 'modern/household.js', 'modern/looks.js', 'modern/seen.js', 'three.js'].map(load));
 
+  // Each car reaches the top speed that such a car is sold with. Every one pulls away harder and cruises faster than a Model T, and the supercar beats them all.
+  const { RIGS } = await load('figures.js'), { FORD, mph } = await load('motion.js'), sold = { k5: 130, sedan: 118, suv: 115, pickup: 106, van: 112, supercar: 204 };
+  const run = (car, input, seconds) => { const m = new Motion({ x: 0, z: 0, dx: 1, dz: 0, car }, false); for (let i = 0; i < seconds * 60; i++) m.update(1 / 60, { drive: 1, steer: 0, ...input }, () => true, 0); return mph(m.speed); };
+  for (const name of Object.keys(MODELS)) {
+    const car = RIGS[name].car;
+    check(Math.abs(run(car, { boost: true }, 90) - sold[name]) < 1, `The ${name} doesn't reach ${sold[name]} mph`);
+    check(run(car, {}, 2) > run(FORD, {}, 2) + 5 && run(car, {}, 30) > run(FORD, { boost: true }, 30) + 10, `The ${name} is no livelier than a Model T`);
+    if (name !== 'supercar') check(run(RIGS.supercar.car, { boost: true }, 3) > run(car, { boost: true }, 3) + 15, `The supercar is no quicker than the ${name}`);
+  }
+
   const survey = data(2026), streets = new Streets(survey, data('terrain').far), site = new Site(survey.buildings);
   // The covered walk next to the clinic is open at both ends, with the
   // shop wall on the west. The roof still belongs to the building.
