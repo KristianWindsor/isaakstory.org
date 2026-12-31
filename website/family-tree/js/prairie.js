@@ -185,7 +185,7 @@ function picture(url,ready) {
         texture.needsUpdate=true;
         ready();
     };
-    image.src=new URL('../img/'+url,import.meta.url);
+    image.src=import.meta.resolve('../img/'+url);
     return texture;
 }
 

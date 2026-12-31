@@ -8,7 +8,7 @@ The About entry is the link beside Kristian Windsor’s signature in the introdu
 
 Every page at the top level of the site needs one, except the novel.
 
-1. Copy a `<section class="entry">` in index.php and put it beside related pages. Write its link, text and alt text.
+1. Copy a `<section class="entry">` in index.php and put it beside related pages. Write its link, text and alt text. The homepage [fetches ahead](loading.md) what these pages start with, from the first entry to the last.
 2. Add its picture to `website/home/` and to the table below.
 
 ## Replace a picture

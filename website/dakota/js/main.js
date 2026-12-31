@@ -4,9 +4,9 @@ import { bessarabiaMap } from './inset.js';
 import { count, inTown, listHouseholds, showHousehold, showParcel } from './panel.js';
 
 const $ = id => document.getElementById(id);
-const load = name => fetch(`/dakota/data/${name}.json`).then(r => { if (!r.ok) throw new Error(`${name}: ${r.status}`); return r.json(); });
+const load = name => fetch(import.meta.resolve(`/dakota/data/${name}.json`)).then(r => { if (!r.ok) throw new Error(`${name}: ${r.status}`); return r.json(); });
 const picture = new Image();
-picture.src = '/dakota/data/relief.webp';
+picture.src = import.meta.resolve('/dakota/data/relief.webp');
 const [settlement, homes, grants, county, book, bess] = await Promise.all([...['settlement', 'homes', 'land', 'county', 'addresses', 'bessarabia'].map(load), picture.decode()]).catch(error => {
     $('status').textContent = 'The map didn’t load. Try reloading the page.';
     throw error;

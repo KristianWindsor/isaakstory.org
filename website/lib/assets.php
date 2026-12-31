@@ -26,10 +26,10 @@ function assetUrl(string $path): string
 function serveFile(string $file, string $type, string $otherwise = 'no-cache'): void
 {
     $hash = hash_file('xxh3', $file);
-    header("Content-Type: $type");
-    header("ETag: W/\"$hash\"");
-    header('Cache-Control: ' . (($_GET['v'] ?? '') === $hash ? 'public, max-age=31536000, immutable' : $otherwise));
     $text = !preg_match('~^(?:audio|image/(?!svg))~', $type);
+    header("Content-Type: $type");
+    header('ETag: ' . ($text ? 'W/' : '') . "\"$hash\"");
+    header('Cache-Control: ' . (($_GET['v'] ?? '') === $hash ? 'public, max-age=31536000, immutable' : $otherwise));
     if ($text) {
         header('Vary: Accept-Encoding');
     }
@@ -44,7 +44,22 @@ function serveFile(string $file, string $type, string $otherwise = 'no-cache'): 
         echo $contents;
         return;
     }
-    header('Content-Length: ' . filesize($file));
+    $size = filesize($file);
+    // If a click cuts off a picture, the browser keeps what it has and asks only for the rest
+    if (!$text) {
+        header('Accept-Ranges: bytes');
+        $same = ($_SERVER['HTTP_IF_RANGE'] ?? "\"$hash\"") === "\"$hash\"";
+        if ($same && preg_match('~^bytes=(\d+)-(\d*)$~', $_SERVER['HTTP_RANGE'] ?? '', $range) && $range[1] < $size) {
+            $start = (int) $range[1];
+            $end = $range[2] === '' ? $size - 1 : max($start, min($size - 1, (int) $range[2]));
+            http_response_code(206);
+            header("Content-Range: bytes $start-$end/$size");
+            header('Content-Length: ' . ($end - $start + 1));
+            echo file_get_contents($file, offset: $start, length: $end - $start + 1);
+            return;
+        }
+    }
+    header("Content-Length: $size");
     readfile($file);
 }
 
@@ -93,11 +108,14 @@ function pageScripts(string $main, array $names): array
         if (str_contains($path, '/vendor/')) {
             continue; // Libraries are single files
         }
-        preg_match_all('~^\s*(?:import|export)\b(?:[^;\'"()=]*\bfrom)?\s*[\'"]([^\'"]+)[\'"]|\bimport\([\'"]([^\'"]+)[\'"]\)~m',
-            file_get_contents(dirname(__DIR__) . $path), $imports, PREG_SET_ORDER);
-        foreach ($imports as $import) {
-            $address = $import[1] ?: $import[2];
-            $queue[] = [sitePath($names[$address] ?? $address, $path), $start && $import[1] !== ''];
+        // One search for both kinds would take ten times as long
+        $code = file_get_contents(dirname(__DIR__) . $path);
+        preg_match_all('~^\s*(?:import|export)\b(?:[^;\'"()=]*\bfrom)?\s*[\'"]([^\'"]+)[\'"]~m', $code, $needed);
+        preg_match_all('~\bimport\([\'"]([^\'"]+)[\'"]\)~', $code, $possible);
+        foreach ([[$needed[1], $start], [$possible[1], false]] as [$addresses, $now]) {
+            foreach ($addresses as $address) {
+                $queue[] = [sitePath($names[$address] ?? $address, $path), $now];
+            }
         }
     }
     return $scripts;
@@ -113,7 +131,8 @@ const SITE_ICONS = <<<'HTML'
 HTML;
 
 // An interactive page. Its scripts import each other several levels deep, and a browser finds each level only after
-// loading the last. So name them all at the top, with an import map that adds the mark to the address of each.
+// loading the last. So name them all at the top, with an import map that adds the mark to the address of each. The data
+// and pictures that the page lists get a mark too, which its scripts find in the same map with import.meta.resolve.
 function interactivePage(string $page): string
 {
     $html = file_get_contents(dirname(__DIR__) . "/$page/index.html");
@@ -122,13 +141,19 @@ function interactivePage(string $page): string
     $html = preg_replace_callback('~<link rel="stylesheet" href="([^"]+)">~',
         fn($link) => "<style>\n" . file_get_contents(dirname(__DIR__) . sitePath($link[1], "/$page/")) . '</style>', $html);
 
+    $files = [];
+    $html = preg_replace_callback('~(<link rel="(?:preload|prefetch)"[^>]* href=")([^"]+)~', function ($link) use ($page, &$files) {
+        $path = sitePath($link[2], "/$page/");
+        return $link[1] . $files[$path] = assetUrl($path);
+    }, $html);
+
     $names = [];
     $html = preg_replace_callback('~ *<script type="importmap">(.*?)</script>\n~s', function ($map) use (&$names) {
         $names = json_decode($map[1], true, flags: JSON_THROW_ON_ERROR)['imports'];
         return '';
     }, $html);
 
-    return preg_replace_callback('~( *)<script type="module" src="([^"]+)"></script>~', function ($script) use ($page, $names) {
+    return preg_replace_callback('~( *)<script type="module" src="([^"]+)"></script>~', function ($script) use ($page, $names, $files) {
         [, $indent, $main] = $script;
         $main = sitePath($main, "/$page/");
         $scripts = pageScripts($main, $names);
@@ -136,7 +161,7 @@ function interactivePage(string $page): string
         foreach ($scripts as $path => $start) {
             $marked[$path] = assetUrl($path);
         }
-        $imports = array_map(fn($path) => $marked[$path], $names) + $marked;
+        $imports = array_map(fn($path) => $marked[$path], $names) + $marked + $files;
         $lines = ['<script type="importmap">' . json_encode(['imports' => $imports], JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR) . '</script>'];
         foreach (array_keys(array_filter($scripts)) as $path) {
             $lines[] = "<link rel=\"modulepreload\" href=\"$marked[$path]\">";
@@ -144,13 +169,6 @@ function interactivePage(string $page): string
         $lines[] = "<script type=\"module\" src=\"$marked[$main]\"></script>";
         return $indent . implode("\n$indent", $lines);
     }, $html);
-}
-
-// The files that an interactive page starts with, for another page to fetch in advance
-function fetchAhead(string $page): string
-{
-    preg_match_all('~<link rel="(?:modulepreload|preload)"[^>]*>~', interactivePage($page), $links);
-    return preg_replace('~rel="\w+"~', 'rel="prefetch"', implode('', $links[0]));
 }
 
 // Chrome and Edge fetch a page of this site when the pointer rests on its link

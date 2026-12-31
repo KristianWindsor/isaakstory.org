@@ -345,8 +345,10 @@ export function stage(life, scenes, views) {
       g.setAttribute('easeNormal', new THREE.BufferAttribute(new Int8Array(easeNormal), 4, true));
       const mesh = show(new THREE.Mesh(g, life.acting), () => moving.filter(p => !p.flying).map(around));
       parts.on(mesh);
-      // They walk away from where they were drawn, so three.js can't tell whether they are in sight.
-      mesh.frustumCulled = false;
+      // Each is drawn round the middle of the town and then moved to where they are. `reach` is as far as that goes.
+      g.computeBoundingSphere();
+      Object.assign(mesh.userData, { players: moving, reach: g.boundingSphere.center.length() + g.boundingSphere.radius + 1 });
+      life.parties.push(mesh);
       life.casts(mesh, life.darkPlayers);
     });
   }

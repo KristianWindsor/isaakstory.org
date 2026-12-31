@@ -167,7 +167,7 @@ const landShader = /* glsl */`${SPOT}
     }`;
 
 const image = (name, onLoad) => {
-    const t = new THREE.TextureLoader().load(`/globe/data/${name}.webp`, onLoad);
+    const t = new THREE.TextureLoader().load(import.meta.resolve(`/globe/data/${name}.webp`), onLoad);
     t.generateMipmaps = false;
     t.minFilter = t.magFilter = THREE.LinearFilter;
     return t;
@@ -212,7 +212,7 @@ function thin(points, km) {
 }
 
 async function mapFile(name, signal) {
-    const r = await fetch('/globe/data/' + name + '.json', { signal });
+    const r = await fetch(import.meta.resolve('/globe/data/' + name + '.json'), { signal });
     if (!r.ok) throw new Error(name + ' ' + r.status);
     return r;
 }
@@ -242,7 +242,7 @@ class Relief {
             if (this.loading >= SLOTS) break;
             if (!item.texture) {
                 this.loading++;
-                item.texture = new THREE.TextureLoader().load('/globe/data/relief-' + item.name + '.webp', () => {
+                item.texture = new THREE.TextureLoader().load(import.meta.resolve('/globe/data/relief-' + item.name + '.webp'), () => {
                     this.loading--;
                     item.loaded = performance.now();
                     this.redraw();

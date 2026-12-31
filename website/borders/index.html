@@ -15,6 +15,11 @@
     <link rel="preload" href="/globe/data/base.json" as="fetch" crossorigin>
     <link rel="preload" href="/globe/data/journey.json" as="fetch" crossorigin>
     <link rel="preload" href="/globe/data/places.geojson" as="fetch" crossorigin>
+    <!-- What the scripts ask for a little later. See docs/loading.md. -->
+    <template>
+        <link rel="prefetch" href="/globe/data/relief-world.webp" as="image">
+        <link rel="prefetch" href="/globe/data/relief-europe.webp" as="image">
+    </template>
     <script type="module" src="/borders/js/main.js"></script>
 </head>
 <body>

@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { Terrain, Ground, paintMasks } from './ground.js';
-import { skins, noiseTexture, air } from './materials.js';
+import { skins, noiseTexture, air, TownMaterial, stateTexture } from './materials.js';
 import { Sky } from './sky.js';
 import { Sun } from './light.js';
 import { Town } from './town.js';
@@ -24,7 +24,7 @@ import { cemetery, directions } from './cemetery-plan.js';
 import { rides } from './traffic.js';
 
 async function load(name) {
-  const r = await fetch('/eureka/data/' + name + '.json');
+  const r = await fetch(import.meta.resolve('/eureka/data/' + name + '.json'));
   if (!r.ok) throw new Error('Could not load ' + name + '.json (' + r.status + ')');
   return r.json();
 }
@@ -38,19 +38,23 @@ function hint(text, duration = 5000) {
 }
 
 async function start() {
+  // The pictures of the walls and the ground take longest to arrive. Ask for them first, and build the town meanwhile.
+  const canvas = $('view'), drawable = canvas.getContext('webgl2', { antialias: true, powerPreference: 'high-performance' });
+  const surface = (name, rows, strength) => drawable && skins('/eureka/textures/' + name + (small ? '-small' : ''), 4, rows, small ? 256 : 512, small ? 4 : 8, strength);
+  const walls = surface('walls', 4, 2.2), soil = surface('ground', 2, 1.25);
   const [index, townData, terrainData, looks, continuity, { places }, { sources }, { views }, { scenes }, stops] = await Promise.all(
     ['surveys', 'town', 'terrain', 'looks', 'continuity', 'places', 'sources', 'views', 'scenes', 'tour'].map(load));
   townData.looks = looks.buildings;
   townData.continuity = continuity.buildings;
   townData.scenes = datedScenes(scenes, views);
-  const canvas = $('view'), atlas = new Atlas($('atlas'));
+  const atlas = new Atlas($('atlas'));
   const camera = new THREE.PerspectiveCamera(45, 1, 1, 90000);
   const terrain = new Terrain(terrainData), controls = new Controls(camera, canvas, terrain);
   const address = readAddress(location.hash);
   controls.view = startView(address.id ? null : +address.year || index.start);
   controls.goal = { ...controls.view };
   const scene = new THREE.Scene();
-  let renderer, ground, season, sun, walls, soil, transition, shown, target, hover, came;
+  let renderer, ground, season, sun, transition, shown, target, hover, came;
   let request = 0, links = 0;
 
   const guide = new Guide({ places, sources, controls, townData, select, go, walk, map, chooseYear, close, clearSelection, churchRide });
@@ -430,6 +434,22 @@ async function start() {
     return Modern.load(survey, { townData, far: terrainData.far, skins: soil, small });
   }
 
+  /** Have the graphics card prepare its programs while the town is still being built. A stand-in for each kind of thing in
+   *  town will do. It also keeps the program when one year's town makes way for the next. */
+  function rehearse(year) {
+    season.set(year, year, 1);
+    const shape = new THREE.PlaneGeometry(), state = stateTexture(0), cast = new THREE.Group();
+    for (const moves of [null, 'gait', 'players']) {
+      const material = new TownMaterial(walls, state, null, moves);
+      const model = moves === 'gait' ? new THREE.InstancedMesh(shape, material, 1) : new THREE.Mesh(shape, material);
+      if (moves === 'gait') model.setColorAt(0, new THREE.Color());
+      cast.add(model);
+    }
+    scene.add(cast);
+    renderer.compile(scene, camera);
+    scene.remove(cast);
+  }
+
   /** Change the survey. `ready` runs once it has loaded, just before the town changes. */
   async function show(year, ready) {
     const token = ++request;
@@ -463,11 +483,17 @@ async function start() {
       riding.reset();
       others.leave();
       terrain.own = modern?.streets;
+      season.prepare(year);
+      if (!previous) rehearse(year);
       town = new Town(survey, place, terrain, walls, modern?.trades);
       masks = modern ? null : paintMasks(survey, townData, small ? .5 : 1);
+      // The graphics card can take these in while people and wagons find their places.
+      if (masks) for (const sheet of [masks.main, masks.aux, masks.zion]) renderer.initTexture(sheet);
       life = new (modern?.Life || Life)(survey, place, terrain, town, walls, { density: small ? .5 : 1, photos });
       addPhotographers(life, photos);
-      season.prepare(year);
+      scene.add(town, life);
+      if (modern) scene.add(modern.ground);
+      renderer.compile(scene, camera); // Before the old town goes, or its programs would go with it.
       if (previous) {
         scene.remove(previous.town, previous.life);
         previous.town.dispose();
@@ -477,10 +503,8 @@ async function start() {
         previous.masks?.zion.dispose();
         if (previous.modern) { scene.remove(previous.modern.ground); previous.modern.dispose(); }
       }
-      scene.add(town, life);
       ground.visible = !modern;
-      if (modern) scene.add(modern.ground);
-      else ground.show(masks);
+      if (!modern) ground.show(masks);
       riding.streets = place.streets.concat(yard?.roads || []);
       sun.cover(modern?.edges);
       $('coverage').hidden = controls.map || !!modern; // only the old years have hatched ground
@@ -488,6 +512,7 @@ async function start() {
       season.set(year, year, 1);
       sun.shadow.needsUpdate = true;
       others.visit(year, life);
+      if (!previous) await Promise.all([walls.ready, soil.ready]); // Nobody can ask for another year yet.
     } else {
       for (const b of survey.buildings) {
         const [x, z] = centroid(b.parts[0].poly);
@@ -535,16 +560,12 @@ async function start() {
     }
   }
 
-  if (canvas.getContext('webgl2', { antialias: true, powerPreference: 'high-performance' })) {
+  if (drawable) {
     renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    [walls, soil] = await Promise.all([
-      skins('/eureka/textures/walls' + (small ? '-small' : ''), 4, 4, small ? 256 : 512, small ? 4 : 8, 2.2),
-      skins('/eureka/textures/ground' + (small ? '-small' : ''), 4, 2, small ? 256 : 512, small ? 4 : 8, 1.25),
-    ]);
     air.uNoise.value = noiseTexture();
     ground = new Ground(terrain, soil, townData.lake, townData.railway);
     const sky = new Sky();
@@ -626,6 +647,8 @@ async function start() {
     requestAnimationFrame(draw);
   }
   requestAnimationFrame(draw);
+  // While the visitor looks around, fetch the other old surveys, so that a change of year has only to build the town. 2026 is ten times as big.
+  if (!navigator.connection?.saveData) setTimeout(() => { for (const { year } of index.surveys) if (year < 2026) load(year).catch(() => {}); }, 2500);
   globalThis.eureka = { controls, renderer, show, album, finder, tour, riding, others, get shown() { return shown; } };
 }
 

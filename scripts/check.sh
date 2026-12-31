@@ -57,7 +57,7 @@ done
 
 check_redirect novel novel/
 
-# How files reach a browser, and what each interactive page and the homepage list in advance
+# How files reach a browser, and what each interactive page lists in advance
 php scripts/check-loading.php "$url"
 scripts/shrink-photos.sh --check
 

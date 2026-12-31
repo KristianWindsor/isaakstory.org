@@ -22,24 +22,27 @@ const hill = {
   ],
 };
 
+/** A smooth line through four heights, so that slopes have no creases. Everything in town asks for heights, many times a frame. */
+const curve = (p0, p1, p2, p3, t) => p1 + 0.5 * t * (p2 - p0 + t * (2 * p0 - 5 * p1 + 4 * p2 - p3 + t * (3 * (p1 - p2) + p3 - p0)));
+
 /** Ground heights from three nested grids: the town, its township and the country out to the horizon. */
 export class Terrain {
   constructor(d) {
     const make = (g) => ({ x: g.x ?? -g.extent, z: g.z ?? -g.extent, s: g.step, f: g.feet });
     this.town = make(d.town); this.near = make(d.near); this.far = make(d.far);
   }
-  sample(g, x, z) { // smooth interpolation so slopes have no creases
-    const nx = g.f[0].length, nz = g.f.length, u = clamp((x - g.x) / g.s, 0, nx - 1.001), v = clamp((z - g.z) / g.s, 0, nz - 1.001), i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j, at = (p, q) => g.f[clamp(q, 0, nz - 1)][clamp(p, 0, nx - 1)];
-    const c = (p0, p1, p2, p3, t) => p1 + 0.5 * t * (p2 - p0 + t * (2 * p0 - 5 * p1 + 4 * p2 - p3 + t * (3 * (p1 - p2) + p3 - p0)));
-    const row = (q) => c(at(i - 1, q), at(i, q), at(i + 1, q), at(i + 2, q), a);
-    return c(row(j - 1), row(j), row(j + 1), row(j + 2), b);
+  sample({ x: west, z: north, s, f }, x, z) {
+    const nx = f[0].length, nz = f.length, u = clamp((x - west) / s, 0, nx - 1.001), v = clamp((z - north) / s, 0, nz - 1.001), i = Math.floor(u), j = Math.floor(v), a = u - i;
+    const before = Math.max(i - 1, 0), after = Math.min(i + 2, nx - 1), row = (q) => { const r = f[clamp(q, 0, nz - 1)]; return curve(r[before], r[i], r[i + 1], r[after], a); };
+    return curve(row(j - 1), row(j), row(j + 1), row(j + 2), v - j);
   }
   /** Feet from a point to the edge of a grid; negative outside it. */
   edge(g, x, z) { return Math.min(x - g.x, g.x + (g.f[0].length - 1) * g.s - x, z - g.z, g.z + (g.f.length - 1) * g.s - z); }
+  /** Past the edge of town */
+  around(x, z) { const e = this.edge(this.near, x, z); return e >= 1100 ? this.sample(this.near, x, z) : e <= 0 ? this.sample(this.far, x, z) : lerp(this.sample(this.far, x, z), this.sample(this.near, x, z), smooth(0, 1100, e)); }
   height(x, z) {
     if (this.own) return this.own.height(x, z); // the ground of the survey now showing, if it has its own
-    const mix = (g, wider, band) => { const e = this.edge(g, x, z); return e >= band ? this.sample(g, x, z) : e <= 0 ? wider() : lerp(wider(), this.sample(g, x, z), smooth(0, band, e)); };
-    const base = mix(this.town, () => mix(this.near, () => this.sample(this.far, x, z), 1100), 300);
+    const e = this.edge(this.town, x, z), base = e >= 300 ? this.sample(this.town, x, z) : e <= 0 ? this.around(x, z) : lerp(this.around(x, z), this.sample(this.town, x, z), smooth(0, 300, e));
     const outside = Math.max(hill.x - x, x + 761, hill.z - z, z - 5014);
     if (outside >= 500) return base;
     // Rows are .0004° apart except between 45.7569 and 45.7566.
@@ -254,6 +257,7 @@ export class Ground extends THREE.Mesh {
     };
     mat.customProgramCacheKey = () => 'ground';
     super(geo, mat); this.receiveShadow = true; this.frustumCulled = false; this.u = u;
+    this.renderOrder = 1; // After the town, because it takes the most work. Where a building hides it, the graphics card can skip it.
   }
   /** Show one survey's streets and yards, or fade between two. */
   show(a, b = a, blend = 0) { const u = this.u; u.uMainA.value = a.main; u.uAuxA.value = a.aux; u.uMainB.value = b.main; u.uAuxB.value = b.aux; u.uBlend.value = blend; u.uZion.value = a.zion; u.uLakeFull.value = a.lake; u.uFar.value.set(...a.far.map(Number)); }

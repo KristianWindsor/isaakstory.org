@@ -19,6 +19,22 @@
     <link rel="preload" href="/eureka/data/scenes.json" as="fetch" crossorigin>
     <link rel="preload" href="/eureka/data/tour.json" as="fetch" crossorigin>
     <link rel="preload" href="/eureka/data/1893.json" as="fetch" crossorigin>
+    <!-- What the scripts ask for a little later. See docs/loading.md. -->
+    <template>
+        <link rel="prefetch" href="/eureka/textures/walls.webp" media="(min-width: 801px) and (pointer: fine)">
+        <link rel="prefetch" href="/eureka/textures/walls-height.webp" media="(min-width: 801px) and (pointer: fine)">
+        <link rel="prefetch" href="/eureka/textures/ground.webp" media="(min-width: 801px) and (pointer: fine)">
+        <link rel="prefetch" href="/eureka/textures/ground-height.webp" media="(min-width: 801px) and (pointer: fine)">
+        <link rel="prefetch" href="/eureka/textures/walls-small.webp" media="(max-width: 800px), (pointer: coarse)">
+        <link rel="prefetch" href="/eureka/textures/walls-small-height.webp" media="(max-width: 800px), (pointer: coarse)">
+        <link rel="prefetch" href="/eureka/textures/ground-small.webp" media="(max-width: 800px), (pointer: coarse)">
+        <link rel="prefetch" href="/eureka/textures/ground-small-height.webp" media="(max-width: 800px), (pointer: coarse)">
+        <!-- The town fetches the other years once it is shown. "not all" keeps the homepage from fetching them. -->
+        <link rel="prefetch" href="/eureka/data/1898.json" media="not all">
+        <link rel="prefetch" href="/eureka/data/1904.json" media="not all">
+        <link rel="prefetch" href="/eureka/data/1913.json" media="not all">
+        <link rel="prefetch" href="/eureka/data/1921.json" media="not all">
+    </template>
     <script type="importmap">{ "imports": { "three": "/eureka/vendor/three-0.188.0.min.js" } }</script>
     <script type="module" src="/eureka/js/main.js"></script>
 </head>
