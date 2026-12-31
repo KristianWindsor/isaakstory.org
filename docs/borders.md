@@ -44,7 +44,7 @@ These tools edit map.json only. Run build-borders-world.py again after a change 
 
 ## The rest of the world
 
-[build-borders-world.py](../scripts/build-borders-world.py) builds world.json from release 0.2.2 of [Cliopatria](https://github.com/Seshat-Global-History-Databank/cliopatria), the Seshat Global History Databank's dataset of the world's states, under CC BY 4.0. It takes about five minutes.
+[build-borders-world.py](../scripts/build-borders-world.py) builds world.json from release 0.2.2 of [Cliopatria](https://github.com/Seshat-Global-History-Databank/cliopatria), the Seshat Global History Databank's dataset of the world's states, under CC BY 4.0, and from the states and territories of the United States in OpenHistoricalMap. It takes about five minutes after a download of about 260 MB.
 
 ```sh
 uv run scripts/build-borders-world.py FOLDER --download
@@ -59,6 +59,8 @@ The land is the globe's, from `base.json`, without its lakes, which the globe dr
 - shows a hold of up to 8 years by a country that existed before and after it, when the land then returns to the country that held it before, as an occupation with stripes, like the American occupation of Japan,
 - names colonies after their empire where Cliopatria's regional name doesn't fit, so that Iraq in the 1920s isn't "British Africa",
 - and joins pieces under 3,000 km² whose history differs from a neighbor's by 20 years or less to that neighbor.
+
+The United States follows the treaties instead, from 1783. Within the outlines of its states and territories, which OpenHistoricalMap took from the Newberry Library's [Atlas of Historical County Boundaries](https://digital.newberry.org/ahcb/), the land is American and the state or territory is its province, with dashed lines between them. A thin gap under 2,000 km² between two outlines takes the state beside it. The land the Confederacy held has its stripes to 1864, and in the states that seceded so has the land that Cliopatria gives to no state. Disputed land, such as the Oregon Country that Britain shared, follows Cliopatria.
 
 A state that continues one of map.json, such as Russia or the Ottoman Empire, takes its code from `SAME`, so that no line is drawn where the two files meet and the color carries on. The other possessions of an empire take its code from `EMPIRES`, with a note. Labels use the title of the state's Wikipedia article when that is its formal name cut short, so Republic of Peru becomes Peru. The script lists the states along the edge of map.json in each period. Each should continue a state of map.json or border it there. Cliopatria ends in 2024, and its borders are kept to 2026.
 
@@ -75,7 +77,7 @@ The file was built from OpenHistoricalMap and Natural Earth. Coordinates are ten
 
 ## How world.json works
 
-It has the form of map.json, with these differences. Coordinates are longitude and latitude in parts of a degree, 1/1000 as given by `unit`. `territories` is empty. A region's history can name no state, −1, for land no state held. A side of −2 is the date line or the South Pole, which aren't coasts, and −3 is the edge of map.json: the page looks up the region of map.json across it. `credit` is the notice for Cliopatria. Keep it, and the credit on the page.
+It has the form of map.json, with these differences. Coordinates are longitude and latitude in parts of a degree, 1/1000 as given by `unit`. `territories` holds the American states and territories. A region's history can name no state, −1, for land no state held. A side of −2 is the date line or the South Pole, which aren't coasts, and −3 is the edge of map.json: the page looks up the region of map.json across it. `credit` is the notice for Cliopatria. Keep it, and the credit on the page.
 
 ## Check it
 
