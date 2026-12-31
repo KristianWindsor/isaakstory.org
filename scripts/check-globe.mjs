@@ -302,7 +302,7 @@ const covers = (item, [lon, lat]) => {
     const [w, s, e, n] = item.box, y = mercator(lat), fx = (e - w) * item.feather / 2, fy = (n - s) * item.feather / 2;
     return inside([w + fx, s + fy, e - fx, n - fy], [lon, y]);
 };
-check(!plan({ lon: 29, lat: 46, span: 12600 }).length, 'the world view should not request local relief');
+check(plan({ lon: 29, lat: 46, span: 12600 }).every(t => t.sources.every(s => s.name.startsWith('world-4'))), 'the world view should use only the world sheets');
 for (const view of [{ lon: -105.5, lat: 39, span: 600 }, { lon: 21, lat: 50.6, span: 1900 }, { lon: -25, lat: 38, span: 12600 }, { lon: -99, lat: 45, span: 75 }]) {
     const planned = plan(view);
     // Two screens' worth fits the atlas of 16 × 16 tiles, the smallest one the page makes, 2048 texels wide
@@ -379,6 +379,11 @@ for (const { a, b, shape, along, tint } of [chart.banks, ...chart.rivers]) {
 }
 for (const [lon, lat] of [[-122, 47], [-112, 33], [-91, 34], [-81, 28], [-3, 40], [14, 42], [38, 41], [47, 43]]) {
     check(tileAt({ lon, lat, span: 1400 }, [lon, lat])?.sources.some(item => item.regional !== false && !item.name.startsWith('world') && covers(item, [lon, lat])), 'missing regional relief near ' + [lon, lat]);
+}
+// Mountains everywhere get the world sheets: the Himalaya, Andes, Alps, East African highlands, Rockies of
+// Canada, New Zealand, Kamchatka, Patagonia and the Urals
+for (const [lon, lat] of [[86.9, 28], [-70, -15], [10, 46.5], [37.3, -3], [-117, 52], [170, -43.5], [159, 54], [-72, -50], [59.5, 60]]) {
+    check(tileAt({ lon, lat, span: 2000 }, [lon, lat])?.sources.some(item => covers(item, [lon, lat])), 'no world relief at ' + [lon, lat]);
 }
 // Check polygon coverage where omitting a river area, lake or estuary
 // from the source query would leave just a centerline at close range.
