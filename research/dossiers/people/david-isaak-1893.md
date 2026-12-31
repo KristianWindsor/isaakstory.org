@@ -67,7 +67,7 @@ Two brothers and two sisters had died before him, by the obituary: Emma (1897–
 
 ## Photographs
 
-The family page shows David and Rose with their first three children, the family about 1940, the 1950 reunion, David with grandchildren, the double anniversary of 1955 and the couple in 1959. They were contributed by grandchildren. No license is stated. The article links to the page.[^history]
+The family page shows David and Rose with their first three children, the family about 1940, the 1950 reunion, David with grandchildren, the double anniversary of 1955 and the couple in 1959. The [accordion photograph](https://ndgenweb.com/mercer/Isaak/IsaakDavidaccordianpic_1.jpg) was contributed by Dale Sailer. The caption places David in the middle of the back row. He and the boy to the viewer’s right each hold an accordion. Two photographs precede the 1959 caption. The [first one](https://ndgenweb.com/mercer/Isaak/DavidIsaakfamily/MrMrsDavidIsaakJan30_1958.jpg) bears the distinct handwritten date **30 January 1958** and names both sitters as Mr. and Mrs. David Isaak. The contributors include grandchildren. No reuse terms found. Link to the photographs and keep the scans with NDGenWeb.[^history]
 
 ## Source inventory
 

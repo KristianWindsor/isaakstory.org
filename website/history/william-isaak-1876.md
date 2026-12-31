@@ -13,13 +13,17 @@ facts:
 
 William Isaak (1876–1949) was a farmer near [Parkston, South Dakota](parkston-south-dakota.md), who served two terms in the South Dakota House of Representatives. Born in the Kuban region of Russia, he came to Dakota as a small boy, farmed his parents’ homestead for most of his life and headed a farmers’ mutual insurance company for 36 years.
 
+![William Isaak in a dark suit and vest with a white collar and patterned tie](../img/photos/william-isaak-1910.jpg)
+
+*William Isaak Jr. of Parkston. [Hutchinson County atlas, 1910](https://sdgenweb.atwebpages.com/Hutchinson/misc_1910_images.pdf#page=1), p. 79, second portrait in the top row. SDGenWeb.*
+
 ## Early life
 
-William was born on February 6, 1876, at Anapa on the Black Sea coast of the Caucasus, the youngest child of [August Isaak Sr.](august-isaak-1833.md) and [Christine Ziegler](christine-ziegler-1834.md).[^legis] The family had moved there in 1868 from Dennewitz in Bessarabia, to the new Lutheran colony of Michaelsfeld north of Anapa.[^chart][^kuban] When William was three, they emigrated to Dakota Territory and took up land southwest of what became Parkston, in Hutchinson County.[^legis][^death] In June 1880 he was the youngest of the eight children in his parents’ house.[^census]
+William was born on February 6, 1876, at Anapa on the Black Sea coast of the Caucasus, the youngest child of [August Isaak Sr.](august-isaak-1833.md) and [Christine Ziegler](christine-ziegler-1834.md).[^legis] The family had moved there in 1868 from Dennewitz in Bessarabia, to the new Lutheran colony of Michaelsfeld north of Anapa.[^chart][^kuban] In 1879, when William was three, the family settled southwest of what became Parkston, in Hutchinson County, Dakota Territory.[^legis][^death][^atlas] In June 1880 he was the youngest of the eight children in his parents’ house.[^census]
 
 ## Farmer
 
-On February 23, 1896, William married Marie Hildebrand, the daughter of Johann Gottlieb Hildebrand and Wilhelmine Hoffmann.[^will][^marie] They farmed on his parents’ land and raised livestock. For twelve years William also owned and ran a steam threshing outfit.[^legis] He served on the school board and was president of the German Mutual Farmers Insurance Company for 36 years.[^will]
+On February 23, 1896, William married Marie Hildebrand, the daughter of Johann Gottlieb Hildebrand and Wilhelmine Hoffmann.[^will][^marie] By 1910 William farmed the south half of section 28 in Susquehanna Township. Those 320 acres included his father’s original 160-acre homestead. He also held land just to the south in section 33.[^atlas][^land] William raised livestock. For twelve years he owned and ran a steam threshing outfit.[^legis] He served on the school board and was president of the German Mutual Farmers Insurance Company for 36 years.[^will]
 
 William and Marie had thirteen children between 1897 and 1923. Their son Richard managed the Farmers Elevator in Parkston for 32 years, and Edward and Otto became chiropractors.[^family][^richard][^chart] Albert, born in 1909, died in 1935, the only one of the thirteen to die before his father.[^will]
 
@@ -35,6 +39,8 @@ William retired in the early 1940s. He died at Parkston on July 17, 1949, at 73.
 
 ## References
 
+[^atlas]: Hutchinson County atlas, 1910, [*Patrons’ Reference Directory*](https://sdgenweb.atwebpages.com/Hutchinson/misc_1910_patrons_list.pdf#page=1), Wm. Isaak Jr., and [map of Susquehanna Township](https://sdgenweb.atwebpages.com/Hutchinson/maps_1910_platmaps.pdf#page=25), p. 53, sections 28 and 33. · [Transcription](../../research/sources/dakota/hutchinson-county-isaak-patrons-1910.md) · [Research notes](../../research/dossiers/people/william-isaak-1876.md#the-1910-atlas)
+[^land]: General Land Office, [Yankton homestead 3939](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D8822396825677116214), August Isaak, August 3, 1888, southeast quarter of section 28. · [Patent register](../../research/sources/dakota/federal-land-patents-isaak-schulz-1880-1913.md)
 [^legis]: South Dakota Legislature, [historical listing, “Isaak, William, Jr.”](https://sdlegislature.gov/Historical/Legislator/Profile/294), member 294, with his page in the *Biographical Directory*, vol. 1, A–K, p. 534. · [Research notes](../../research/dossiers/people/william-isaak-1876.md#the-legislative-record)
 [^chart]: Richard A. Isaak, [*Isaak Familytree*, Wilhelm and Marie Hildebrand](../../research/sources/dakota/isaak-family-tree-1952.md#wilhelm-and-marie-hildebrand), Bismarck, March 8, 1952.
 [^kuban]: V. Diesendorf, [*Die Deutschen Russlands*](https://www.soldat.ru/files/f/ortslexikon.pdf#page=293), Moscow, 2006, “Михаэльсфельд.” · [Research notes](../../research/dossiers/people/william-isaak-1876.md#birthplace-anapa-michaelsfeld-or-dennewitz)

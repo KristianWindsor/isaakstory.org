@@ -18,7 +18,7 @@ Apparel Art was a women’s clothing store at 217 Main Street in Cedar Falls, Io
 
 Albert and Eva began selling ready-made women’s clothing in 1930 at the family’s [store in Eureka, South Dakota](mewing-isaak-hardware.md#the-variety-store). They ran the dry goods department while Albert’s brother [Edward](edward-isaak-1889.md) and his wife handled home goods. Five years later Albert and Eva bought a store of their own in Cedar Falls.[^shop][^store]
 
-In Eureka the Isaaks had lived above the store. By 1940 the couple and their daughters, Alice and [Allegra](allegra-mcbirney-1927.md), lived at 1021 West Second Street, a mile from the Cedar Falls shop.[^iowa][^cfhouses][^store]
+In Eureka the Isaaks had lived above the store. By 1940 the couple and their daughters, [Alice](alice-isaak-1921.md) and [Allegra](allegra-mcbirney-1927.md), lived at 1021 West Second Street, a mile from the Cedar Falls shop.[^iowa][^cfhouses][^store]
 
 ## The shop on Main Street
 

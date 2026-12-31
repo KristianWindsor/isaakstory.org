@@ -1,52 +1,98 @@
 ---
 id: alice-isaak-1921
 type: person
-title: "Alice Isaak (born 1921)"
+title: "Alice Estelle Isaak Lamson (1921–1989)"
 aliases:
   - "Alice E. Isaak"
   - "Alice Estelle Isaak"
   - "Alice Lamson"
+  - "Alice Isaak Lamson"
+  - "Alice Estelle Lamson"
+  - "Alice E. Lamson"
 related_ids:
   - "albert-isaak-1887"
   - "eva-roesch-isaak-1900"
   - "allegra-isaak-mcbirney-1927"
-dates: "8 May 1921 –"
+dates: "8 May 1921 – 3 November 1989"
 places:
   - "Eureka, South Dakota"
   - "Cedar Falls, Iowa"
   - "Santa Barbara, California"
 ---
 
-# Alice Isaak (born 1921)
+# Alice Estelle Isaak Lamson (1921–1989)
 
 Last researched 31 December 2026.
 
-Alice was the elder daughter of [Albert Isaak and Eva Roesch](albert-isaak-1887.md) and the only sister of [Allegra McBirney](allegra-isaak-mcbirney-1927.md). **She has no encyclopedia article because no record of her death has been found.** She would be 105. The tree shows her because she was born before 1930, and its entry stays as it is.
+Alice was the elder daughter of [Albert Isaak](albert-isaak-1887.md) and [Eva Roesch](eva-roesch-isaak-1900.md) and the only sister of [Allegra McBirney](allegra-isaak-mcbirney-1927.md). She ran a gift shop in Santa Barbara. The [obituary index](#the-two-surnames) connects **Alice Isaak Lamson** with the **Alice Estelle Lamson** buried at Goleta. Her full birth date matches the South Dakota filing. She died in Santa Barbara on **3 November 1989**.[^obit][^goleta][^birth][^albert]
 
-**Resume here.** Search the California Death Index, 1940–1997, and the Social Security Death Index for **Alice Lamson** and Alice E. Isaak born 8 May 1921. FamilySearch has both, behind a sign-in. Then look for her marriage to a Lamson, probably in Santa Barbara County after 1945. A death record would allow an article.
+**Resume here.** Ask for [obituary 18B-52](https://sbgen.org/start-your-search/search-database/#/search/80593) from the Gledhill Library scrapbooks. Check for the shop, the date she came to California and a husband’s name. A second Lamson in the next numbered space is a lead.[^robert]
 
 ## What we know
 
 | Date | Event | Source |
 |---|---|---|
 | 8 May 1921 | Born in McPherson County, South Dakota, to Albert Isaak and Eva Roesch. Filed 12 May | South Dakota birth index, file 206780[^birth] |
-| 11 April 1930 | Alice E., eight, with her parents and Allegra over the five-and-ten in Eureka | 1930 census[^c30] |
-| 12 May 1933 | In Eureka’s first Girl Scout troop, center row of the photograph | *Eureka 1887–1937*, museum print[^scouts] |
-| 1940 | With her parents and Allegra in Cedar Falls, Iowa, where the family kept a ladies’ apparel shop | 1940 census[^c40] |
-| about May 1962 | Living with her parents in Santa Barbara and running a gift shop at a downtown attraction printed as “El Paso,” probably El Paseo | Albert’s reminiscences[^albert] |
+| 11 April 1930 | Alice E., eight, with her parents and Allegra over the five-and-ten in Eureka | 1930 census and Allegra’s recollection[^c30][^store] |
+| 12 May 1933 | First public program in uniform of the Meadow Lark troop. Alice is named in the center row of the group portrait | *Eureka 1887–1937*[^scouts] |
+| 1935 | Moved to Cedar Falls with the family | Albert’s recollection and the 1940 schedule[^albert][^c40] |
+| 1940 | Eighteen, attending school, H-4 completed. Parents in women’s apparel, sister in grade school | 1940 census[^c40] |
+| about May 1962 | Living with her parents in Santa Barbara and running a gift shop at a downtown attraction printed as “El Paso,” identifiable as El Paseo | Albert’s reminiscences and the telephone directory[^albert][^paseo] |
+| 3 November 1989 | Died aged 68 in Santa Barbara. Goleta Cemetery, section 6 East, lot 124, space 5 | Cemetery index[^goleta] |
 | — | Grouped as **Alice Lamson** with Albert, Eva and Allegra McBirney in folder 50 of the Anne Roesch Larson Collection | Finding aid[^larson] |
 
-The family gives her middle name as Estelle. Her later life is otherwise unknown.
+## The two surnames
+
+The 1921 index has no middle name. Alice E. in 1930 is eight, in the right household. The archive’s folder title gives the later surnames of **both** sisters with the parents. It does not name a husband or date a marriage.[^birth][^c30][^larson]
+
+The Santa Barbara County Genealogical Society has two complementary entries. The Gledhill Library’s obituary index uses **Alice Isaak Lamson**, no dates. The cemetery entry uses **Alice Estelle Lamson**, with no maiden name, but gives **8 May 1921**, **3 November 1989**, place of death Santa Barbara, and mortuary Welch-Ryce-Haider. Taken together with the family’s Estelle and folder 50, those matches settle the identity. Only the index abstracts were open. No clipping, death certificate or register image was seen.[^obit][^goleta]
+
+**April or May?** LocateAncestors gives Alice E. Lamson the same death date but **8 April 1921** and a Redwood City ZIP code. That row alone would be unsafe. Prefer the record filed four days after 8 May, independently matched by the cemetery. A ZIP code in that listing does not settle place of death. The other California Alice Lamson entries do not supply this combination of dates and names.[^locate][^birth][^goleta]
+
+**The same cemetery lot.** Robert Ward Lamson (24 October 1917 – 9 July 2004) is in space 6 of the same lot. That makes him a good candidate for the husband. Neither entry states the relationship. Avoid inferring a wedding year from her living arrangements in 1962. Compare his obituary with hers before adding a spouse.[^robert]
+
+## The two photographs
+
+- The [child portrait](../../../website/img/photos/alice-isaak-child.jpg) is from the McBirney family collection. The family confirmed the tentative label. See the [identifications](allegra-isaak-mcbirney-1927.md#mcbirney-family-photographs). No date.
+- The [troop print](../../sources/dakota/img/eureka-1887-1937/p211-girl-scouts.jpg) has seven in the back, eight in the middle including Mrs. Ottmar and nine in front including the drummer. In the center row Alice follows Darnelda Flemmer and precedes Olivia Bareither and Kathleen Olsen, so she is third from the right. The book dates the Mother’s Day appearance. The [earlier museum reading](albert-isaak-1887.md) assigns that date to print 119 too. I could recheck the book but not the museum mount. Keep the public date attached to the program.[^scouts]
+
+## The shop at El Paseo
+
+Albert wrote of his daughter meeting travelers at a downtown historic attraction. Santa Barbara’s city history places shops around the Casa de la Guerra at **El Paseo**. The July 1962 directory lists Handcrafts of the Americas there, selling gifts. This supports correcting the place in the article while retaining “El Paso” in the transcription. It does **not** connect Alice to that particular business or establish ownership.[^albert][^paseo]
+
+## Source inventory
+
+| Record | Contribution | Limits |
+|---|---|---|
+| South Dakota file 206780 and Goleta Cemetery 284433[^birth][^goleta] | Exact birth match, parents, death and burial | Indexes |
+| Obituary 18B-52 and Larson folder 50[^obit][^larson] | Isaak and Lamson together, both sisters | Index and finding aid |
+| 1930 and 1940 schedules[^c30][^c40] | Household, initial, schooling | Neither names her school |
+| Albert and Allegra’s recollections[^albert][^store] | Errands, apartment, store, move and gift shop | Later family accounts |
+| Jubilee history, p. 211[^scouts] | Portrait key and troop activities | Online text lacks pictures |
+| City history and July 1962 telephone directory[^paseo] | Identify the shopping district | No operator named |
 
 ## Searches on 31 December 2026
 
 Web searches for “Alice Lamson” with Santa Barbara, obituary and Isaak; for “Alice E. Lamson” and “Alice Estelle Lamson” with 1921; for “Alice Isaak” with Santa Barbara, gift shop and El Paseo; and for Alice Lamson with a birth date of 8 May 1921 found nothing relevant. Santa Barbara obituary sites (the *News-Press* on Legacy, Noozhawk, Edhat, Welch-Ryce-Haider) turned up only other women named Alice.
 
+The year 1989 on an [Ancestry family profile](https://www.ancestry.com/genealogy/records/albert-friedrick-isaak-24-9qbb8x) and the [PeopleLegacy cemetery listing](https://peoplelegacy.com/burial-records/alice/lamson/) led to Goleta. Profile and individual memorial access failed. Reached the local indexes by searching Lamson with Alice across all collections, then Robert. The index is free, the clippings are offered for purchase. The [California Death Index](https://www.familysearch.org/en/search/collection/2015582) results required access. No direct SSDI entry checked.
+
+Searched the Library of Congress telephone book OCR, [Santa Barbara volumes 03588](https://www.loc.gov/item/usteledirec03588/) through [03593](https://www.loc.gov/item/usteledirec03593/), for Isaak, Lamson and gifts at El Paseo, then read the July 1962 listing. No link between Alice and a shop name. Next try the business and occupational entries in a 1961–63 city directory. Iowa State Teachers College [1940](https://scholarworks.library.uni.edu/uni_yearbooks/41/) through [1944](https://scholarworks.library.uni.edu/uni_yearbooks/45/) *Old Gold* catalog pages opened, but the university blocked the PDFs. E-Yearbook’s 1940 first page was gone. The school in the census remains unidentified.
+
 ## Citations
 
+Online indexes and catalogs checked 31 December 2026.
+
+
 [^birth]: South Dakota Department of Health, [birth index over 100 years](https://apps.sd.gov/PH14Over100BirthRec/index.aspx), surname Isaak, file 206780. [Index transcription](../../sources/dakota/roesch-family-birth-index-1900-1924.md).
-[^c30]: [1930 census, Eureka](../../sources/dakota/1930-census-eureka-albert-isaak.md).
-[^scouts]: See the [Albert dossier](albert-isaak-1887.md), table of the 1920s and 1930s, 12 May 1933.
-[^c40]: [1940 census, Cedar Falls](../../sources/dakota/1940-census-cedar-falls-albert-isaak.md).
+[^c30]: [1930 census, Eureka](https://archive.org/details/15thcensus2227unit/page/n11/mode/1up), ED 45-2, sheet 2B, lines 66–69. [Extract](../../sources/dakota/1930-census-eureka-albert-isaak.md).
+[^scouts]: *Eureka 1887–1937*, p. 211, [Girl Scouts](../../sources/dakota/eureka-1887-1937.md#girl-scouts), opening paragraphs and center row. [Ehrich’s text](https://www.odessa3.org/collections/towns/link/eureka37.txt), “GIRL SCOUTS.”
+[^store]: Allegra McBirney, [“Grandfather Isaak’s General Store”](../../sources/dakota/grandfather-isaaks-general-store.md), “In preparation for marriage” and “And with the creation.”
+[^obit]: Santa Barbara County Genealogical Society, [Lamson, Alice Isaak](https://sbgen.org/start-your-search/search-database/#/search/80593), index to Gledhill Library obituary scrapbooks, 18B-52.
+[^goleta]: Santa Barbara County Genealogical Society, [Lamson, Alice Estelle](https://sbgen.org/start-your-search/search-database/#/search/284433), [Goleta Cemetery](https://sbgen.org/goleta-cemetery/), 6 East, lot 124, space 5. Allow the search application to load.
+[^robert]: Same collections, Robert Ward Lamson, [Goleta 284437](https://sbgen.org/start-your-search/search-database/#/search/284437) and [obituary 18D-88](https://sbgen.org/start-your-search/search-database/#/search/14060).
+[^locate]: LocateAncestors, [Lamson in California](https://www.locateancestors.com/lamson-california/), Alice E., died 3 November 1989. Secondary listing.
+[^paseo]: City of Santa Barbara, [“History of the City,” appendix C](https://santabarbaraca.gov/sites/default/files/documents/General%20Plan/Appendices/Appendix%20C%3A%20History%20of%20The%20City.pdf#page=8), “El Paseo (1922-24; 1928-29).” [Santa Barbara telephone directory, July 1962, p. 56](https://tile.loc.gov/image-services/iiif/public:gdcmassbookdig:usteledirec03593:usteledirec03593_0040/full/pct:50.0/0/default.jpg), center column on the left page, Handcrafts of the Americas.
+[^c40]: [1940 census, Cedar Falls](https://nara-1940-census.s3.amazonaws.com/population-schedules/ia/black-hawk-county/ed/7-11/m-t0627-01139-00340.jpg), ED 7-11, sheet 61B, lines 45–48. [Extract](../../sources/dakota/1940-census-cedar-falls-albert-isaak.md).
 [^albert]: Albert F. Isaak, [reminiscences](../../sources/dakota/newspapers/albert-isaak-eureka-reminiscences-1962.md), “Our two daughters” and “Alice makes.”
-[^larson]: Northern State University, [Anne Roesch Larson Collection](https://sdgfr.org/wp-content/uploads/2018/06/Anne_Roesch_Larson.pdf#page=5), box 1, folder 50.
+[^larson]: Northern State University, [Anne Roesch Larson Collection](https://nsudigital.org/wp-content/uploads/Anne_Roesch_Larson.pdf#page=5), box 1, folder 50.

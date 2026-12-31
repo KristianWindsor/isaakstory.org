@@ -14,7 +14,7 @@ Richard Henry Isaak (1892–1957), known in [Eureka, South Dakota](eureka-south-
 
 ## Early life
 
-Richard Henry was born in Mercer County, North Dakota, on April 9, 1892, while his parents were homesteading there.[^birth] The family moved to Eureka a few years later, and in 1900 Heinrich, as the census recorded him, was eight and living with his parents in town.[^c00] At eighteen he was already working in a drugstore as a druggist.[^c10]
+Richard Henry was born in Mercer County, North Dakota, on April 9, 1892, while his parents were homesteading there.[^birth] The family moved to Eureka a few years later, and by 1900 eight-year-old Henry lived there with his parents.[^c00] At eighteen he worked as a druggist.[^c10]
 
 ![Four men seated around a wireless set beneath a Eureka pennant](../../research/sources/dakota/img/eureka-views/p30-wireless-room.jpg)
 
@@ -36,7 +36,11 @@ Albert Isaak remembered that it was his “cousin Hank Isaak” who organized a 
 
 ## Town life
 
-Henry was one of the ten charter members of Eureka’s American Legion post, Fred Weller Post No. 186, when it received its charter on April 28, 1920.[^legion] When the Eureka Lions Club was organized in 1931, he was its “tail twister.”[^lions] For the city’s Golden Jubilee in 1937 he chaired the entertainment committee.[^jubilee]
+![A man with short dark hair in a dark suit and tie looks slightly to one side](../../research/sources/dakota/img/eureka-1887-1937/p011-richard-henry-isaak.jpg)
+
+*Richard Henry Isaak. [Eureka 1887–1937](../../research/sources/dakota/eureka-1887-1937.md#golden-jubilee-committee-chairmen), p. 11.*
+
+Henry was one of the ten charter members of Eureka’s American Legion post, Fred Weller Post No. 186, when it received its charter on April 28, 1920.[^legion] When the Eureka Lions Club was organized in 1931, he was its “tail twister.”[^lions] In 1937 he chaired the entertainment committee for the city’s [Golden Jubilee](eureka-golden-jubilee-1937.md).[^jubilee]
 
 Henry died on December 9, 1957, at 65. He is buried in [Zion Lutheran Cemetery](zion-lutheran-cemetery-eureka.md) in his parents’ lot. One stone there reads “Dr. R. Henry Isaak,” and another names him “Richard H. (Hank).”[^directory][^grhs]
 

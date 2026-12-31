@@ -13,7 +13,7 @@ August Isaak Sr. (1833–1927) was a Black Sea German farmer and Lutheran teache
 
 ## Early life in Bessarabia
 
-August was born in [Tarutino](tarutino-bessarabia.md) on February 14, 1833, by the Julian calendar then in use in the Russian Empire. He was baptized the next day. His birthday fell on February 26 by the Gregorian calendar. By 1835 his parents, [Johann Isaak](johann-isaak-1798.md) and Louisa Mueller, had moved to Dennewitz.[^birth][^calendar] In the autumn of 1852, when August was nineteen, three of his brothers died there between September 4 and October 10. Karl Ludwig, the eldest, was a week short of 27. He left a widow, who gave birth to a son that winter. Friedrich was eight and Daniel eleven.[^brothers]
+August was born in [Tarutino](tarutino-bessarabia.md) on February 14, 1833, by the Julian calendar then in use in the Russian Empire. He was baptized the next day. His birthday fell on February 26 by the Gregorian calendar. By 1835 his parents, [Johann Isaak](johann-isaak-1798.md) and [Luise Mueller](luise-mueller-1804.md), had moved to Dennewitz.[^birth][^calendar] In the autumn of 1852, when August was nineteen, three of his brothers died there between September 4 and October 10. Karl Ludwig, the eldest, was a week short of 27. He left a widow, who gave birth to a son that winter. Friedrich was eight and Daniel eleven.[^brothers]
 
 August and [Gottlieb Isaak](gottlieb-isaak-1834.md) of [Kulm](kulm-bessarabia.md) were first cousins. Their fathers, Johann and [Karl](karl-isaak-1796.md), were brothers who had come from Poland with the founders of Kulm in 1815. August’s grandson [Richard A. Isaak](richard-isaak-1894.md) drew both branches on his family tree.[^kin]
 
@@ -25,7 +25,7 @@ The first eight children were born in Dennewitz between 1856 and 1868. The coupl
 
 In 1868 the family moved to Michaelsfeld, a Lutheran colony founded that year on the Dzhiga River north of Anapa, in the Kuban region of the Caucasus. Its first settlers came from Bessarabia and Taurida. Richard wrote that his grandfather helped survey new villages there. Three more sons were born in the Kuban, [August Jr.](august-isaak-1870.md) in 1870, Gottlieb in 1872 and [William](william-isaak-1876.md), at Anapa, in 1876.[^chart][^kuban][^legis]
 
-The Isaaks came to Dakota Territory by way of [Yankton](yankton-dakota-territory.md). August Jr. remembered the crossing in 1878. His father’s obituary dates it to 1879 and places the family in Hutchinson County on May 3 of that year.[^son][^kuban][^death]
+The Isaaks came to Dakota Territory by way of [Yankton](yankton-dakota-territory.md) in 1878 or 1879. They settled in Hutchinson County in May 1879.[^son][^kuban][^death][^atlas]
 
 ## The Parkston farm
 
@@ -35,7 +35,7 @@ John’s quarter section lay directly north of his father’s, Christian’s to 
 
 August taught his children at home in German. He was one of the first members of the Lutheran congregation organized in the settlement in 1886 and served as a trustee and a teacher in the parish school. The *Parkston Advance* remembered him for his knowledge of the Bible and his ability to keep reading into his nineties.[^son][^death]
 
-The youngest son, William, took over the farm. On Sunday afternoon, October 25, 1925, the children, grandchildren and great-grandchildren surprised August and Christine there on their seventieth wedding anniversary. Pastor J. Lambertus spoke, Leonora Sprecher and Aden Isaak sang a duet, and William and Marie served supper to the family and their neighbors.[^anniversary][^william][^chart]
+The youngest son, [William](william-isaak-1876.md), took over the farm. On Sunday afternoon, October 25, 1925, the children, grandchildren and great-grandchildren surprised August and Christine there on their seventieth wedding anniversary. Pastor J. Lambertus spoke, Leonora Sprecher and Aden Isaak sang a duet, and William and Marie served supper to the family and their neighbors.[^anniversary][^william][^chart]
 
 Christine died at William’s home on September 17, 1926. August died there on December 28, 1927. Both were buried at the Eigenfeld Lutheran cemetery.[^christine][^death]
 
@@ -58,6 +58,7 @@ At August’s death the *Parkston Advance* counted 176 surviving descendants, in
 ## References
 
 [^chart]: Richard A. Isaak, [*Isaak Familytree*, August Sr. and Christine Ziegler](../../research/sources/dakota/isaak-family-tree-1952.md#august-sr-and-christine-ziegler), Bismarck, March 8, 1952, with later additions. · [Annotated sheet](../../research/sources/dakota/img/isaak-family-tree-1952.png)
+[^atlas]: [*Patrons’ Reference Directory of Hutchinson County*](https://sdgenweb.atwebpages.com/Hutchinson/misc_1910_patrons_list.pdf#page=1), 1910, explanation and Wm. Isaak Jr. · [Transcription](../../research/sources/dakota/hutchinson-county-isaak-patrons-1910.md) · [Research notes](../../research/dossiers/people/august-isaak-1833.md#the-farm-southwest-of-parkston)
 [^farm]: General Land Office, Yankton, T99N R61W, sections 27 and 28, [homestead 3939](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D8822396825677116214), August Isaak, August 3, 1888, and [timber culture 859](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D9992537956713069708), December 15, 1890. · [Patent register](../../research/sources/dakota/federal-land-patents-isaak-schulz-1880-1913.md) · [Research notes](../../research/dossiers/people/august-isaak-1833.md#the-farm-southwest-of-parkston)
 [^anniversary]: [“Seventieth Anniversary Celebrated Last Sunday”](https://parkstonsd.historyarchives.online/viewer?fn=parkston_advance_usa_south_dakota_parkston_19251029_english_5&df=1&dt=5&cid=3064), *Parkston Advance*, October 29, 1925, p. 5. · [Transcription](../../research/sources/dakota/newspapers/parkston-advance-1925-10-29-isaak-anniversary.md)
 [^birth]: R. Reuben Drefs, [Bessarabian births, 1830s](https://www.odessa3.org/collections/stpete/bess/link/bes183xb.txt), Tarutino no. 14 in 1833 and Dennewitz no. 219 in 1835, Odessa Digital Library.

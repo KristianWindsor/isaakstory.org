@@ -38,6 +38,10 @@ The main evidence for Solomon’s eldest son is in the [Solomon dossier](solomon
 - **Golf.** The pairing with Edwin, Solomon’s son Edwin S., makes this Henry very likely R. H. Jacob’s son Henry had married in Eureka in 1915 but is not otherwise placed in town. I left it out of the article until something names R. H. as the golfer.
 - **The 1921 birth.** South Dakota file 209462, McPherson County, filed 15 July 1921, names Richard Isaak and Lorchen *Lehamber* as parents. That child is not the Richard S. born in 1927. Nothing else is known of it. The article names only the son of 1927.[^birth21]
 
+## Jubilee portrait
+
+The [individual portrait](../../sources/dakota/img/eureka-1887-1937/p011-richard-henry-isaak.jpg) on p. 11 is captioned “R. H. Isaak” and “Entertainment.” The committee list gives the same initials and office. This identifies Richard Henry independently of the earlier wireless-room picture. The book dates publication to 1937. It gives no sitting date.[^jubilee]
+
 ## The wireless photograph
 
 The Eureka Pioneer Museum’s print no. 95 labels the second man from the left **Henry Isaak**, and the mount gives **Hank**. The [wireless station dossier](../topics/eureka-wireless-station.md#the-wireless-room) left the identity open between Solomon’s Richard Henry and Jacob’s Heinrich, both born in 1892.

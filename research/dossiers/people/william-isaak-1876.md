@@ -60,7 +60,7 @@ The legislative biography is the earliest of the three to name a place, though i
 | Date | Event | Source |
 |---|---|---|
 | 6 February 1876 | Born at Anapa | [^legis] |
-| 1879 | Came to Hutchinson County with his parents, aged three | [^will][^legis] |
+| 1879 | Came to Hutchinson County with his parents, aged three | [^patrons][^will][^legis] |
 | 15 June 1880 | Wilhelm, 4, in his parents’ household, T99 R61 | [^census] |
 | 23 February 1896 | Married Marie Hildebrand | [^will][^family] |
 | 1897–1923 | Thirteen children, from Richard (1897) to Leone (1923) | [^family] |
@@ -75,15 +75,28 @@ The legislative biography is the earliest of the three to name a place, though i
 
 The children are listed in the [August Sr. dossier](august-isaak-1833.md#eleven-births) and on the family page. Albert, born in 1909, died in 1935, the only one to die before his father.[^will][^family]
 
+## The 1910 atlas
+
+**Identification.** The portrait caption pairs William Isaak Jr. with Parkston. The patrons’ directory places the farmer of that name on section 28 of Susquehanna Township, with a Parkston mailing address. The plat puts **Wm. Isaak Jr.** on the south half of 28, including the southeast quarter patented by his father in 1888. The other Wm. in Burkart’s index is two ranges east. Together the suffix, address and land distinguish this man from his older namesake.[^portrait][^patrons][^plat][^land]
+
+**Extent.** The south half is marked 320 acres. The same name appears directly to the south in the northeast quarter of 33. That quarter too is marked 320, though it occupies just one quarter of the section. Do not add the two figures. No deed or transfer date inferred from the map.[^plat]
+
+**Settlement.** The explanation at the head of the directory defines the date after each name as residence in the county. William’s is **1879**. This predates the 1913 sketch of August Jr. that gives 1878 and agrees with their father’s obituary for the county move. The atlas does not date the Atlantic crossing. See the [comparison](august-isaak-1833.md#the-farm-southwest-of-parkston).[^patrons][^arrival]
+
 ## Photographs
 
-The legislative directory prints an oval head-and-shoulders portrait. The family page has a group photograph of the family in Parkston in the 1930s. Neither has a known license. The article links to both instead of reproducing them.[^legis][^family]
+The [childhood group](https://ndgenweb.com/mercer/Isaak/August_Isaak_Sr_family.JPG) has William between his sister Katharina and brother August. See [the family caption](august-isaak-1833.md#the-farm-southwest-of-parkston).
+
+The [portrait](../../../website/img/photos/william-isaak-1910.jpg) comes from p. 79 of the [1910 Hutchinson County atlas](https://sdgenweb.atwebpages.com/Hutchinson/misc.html), top row, second from left. Extracted the photograph alone at the scan’s 300 dpi. The atlas dates publication, not the sitting. The [Copyright Office](https://copyright.gov/what-is-copyright/) describes the U.S. public domain cutoff under “When can I use works that are not mine?”.[^portrait]
+
+The legislative directory prints an oval head-and-shoulders portrait. The family page has a group photograph of the family in Parkston in the 1930s. Neither has a known license. Those two remain external. The [family group](https://ndgenweb.com/mercer/Isaak/WilliamIsaakfamilyParkstonSD.JPG) is credited to contributor Fred S. Isaak.[^legis][^family]
 
 ## Source inventory
 
 | Source | What it adds | Limits |
 |---|---|---|
 | South Dakota Legislature, historical listing and biographical directory[^legis] | Both terms, party, birth date and place, threshing outfit | Directory date and compiler not stated on the page |
+| 1910 county atlas[^portrait][^patrons][^plat] | Published portrait, occupation, section and residence year | No photographer or sitting date given |
 | *Parkston Advance*, 1922, 1925, 1949[^election][^ann][^will] | Tickets, anniversary, obituary | Read by an earlier session. Archive now requires a person |
 | NDGenWeb family page[^family] | Thirteen children, the 1930s photograph | Family compilation |
 | Chart, 1952[^chart] | Michaelsfeld | Family compilation |
@@ -95,6 +108,12 @@ The legislative directory prints an oval head-and-shoulders portrait. The family
 - The *Parkston Advance* archive now asks for a person at the keyboard, so the 1904 and 1922 returns weren’t read. Search links are in [^election].
 
 ## Citations
+
+[^portrait]: Hutchinson County atlas, 1910, [Illustrations, p. 79](https://sdgenweb.atwebpages.com/Hutchinson/misc_1910_images.pdf#page=1), “William Isaak, Jr., Parkston, South Dakota.” SDGenWeb scans checked 31 December 2026.
+[^patrons]: [Patrons’ Reference Directory](https://sdgenweb.atwebpages.com/Hutchinson/misc_1910_patrons_list.pdf#page=1), explanation and first page, third column, Isaak, Wm., Jr. [Transcription](../../sources/dakota/hutchinson-county-isaak-patrons-1910.md).
+[^plat]: [Map of Susquehanna, p. 53](https://sdgenweb.atwebpages.com/Hutchinson/maps_1910_platmaps.pdf#page=25), T99N R61W §§28 and 33. Chris Burkart, [1910 plat index](https://www.odessa3.org/collections/land/sodak/link/hutch-sd.txt), Wm. and Wm. Jr.
+[^land]: [Yankton homestead 3939](https://glorecords.blm.gov/s/advanced-search?searchTerm=%2Fsearchresults%3Fdocumentid%3D8822396825677116214), 3 August 1888, T99N R61W §28 SE¼. [Patent abstract](../../sources/dakota/federal-land-patents-isaak-schulz-1880-1913.md).
+[^arrival]: [August Jr., 1913 legislative sketch](https://genealogytrails.com/ndak/mercer/bios.html), Aug. Isaak of Mannhaven, and [August Sr.’s obituary](../../sources/dakota/newspapers/parkston-advance-1928-01-05-august-isaak.md), paragraph beginning “Mr. Isaak was born.”
 
 [^legis]: South Dakota Legislature, [historical listing, “Isaak, William, Jr.,” member 294](https://sdlegislature.gov/Historical/Legislator/Profile/294), services 1905–1906 and 1923–1924, and the attached page from the *Biographical Directory*, volume 1, A–K, p. 534. Read through the Legislature’s data service on 31 December 2026 and checked against the page image.
 [^will]: *Parkston Advance*, [21 July 1949](https://parkstonsd.historyarchives.online/viewer?fn=parkston_advance_usa_south_dakota_parkston_19490721_english_1&df=1&dt=5&cid=3064), p. 1, “Funeral Rites For William Isaak Sr. Held Wednesday.” Contents as recorded in the [August Sr. dossier](august-isaak-1833.md#eleven-births), page image read 28 December 2026.

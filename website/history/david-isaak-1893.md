@@ -27,7 +27,7 @@ They raised grain and Holstein cattle and milked about thirty cows. In 1928 they
 
 ## Music
 
-David loved music and could play several instruments. He taught his children to play, so that he had a little band of his own, which mostly played old-time music. On winter evenings the whole family sang and played cards together.[^history]
+David played several instruments and taught his children to play together in a band. They mostly played old-time music. In a [family photograph](https://ndgenweb.com/mercer/Isaak/IsaakDavidaccordianpic_1.jpg), David sits on a sofa with an accordion on his knee beside a boy playing a second accordion. On winter evenings the whole family sang and played cards together.[^history]
 
 David and Rose were active in the Lutheran church of the Missouri Synod and held several church offices.[^history]
 
@@ -42,7 +42,7 @@ He left Rose, eleven children and 59 grandchildren.[^obit] Rose died in July 197
 [^obit]: [“David Isaak Rites Friday at Hazen,”](https://ndgenweb.com/mercer/Obituaries/IsaakDavidObit.htm) newspaper clipping, April 1960, Mercer County NDGenWeb. · [Research notes](../../research/dossiers/people/david-isaak-1893.md)
 [^memoir]: August Isaak Jr., [“Pioneer History of August Isaak,”](https://ndgenweb.com/mercer/Biographies/IsaakAugustBio.htm) February 21, 1926, Mercer County NDGenWeb.
 [^augobit]: [“August Isaak, Mercer County Pioneer, Passes On,”](https://ndgenweb.com/mercer/Obituaries/IsaakAugust.htm) newspaper clipping, March 1933, Mercer County NDGenWeb. · [Research notes](../../research/dossiers/people/david-isaak-1893.md#the-farm)
-[^history]: [“David Isaak family,”](https://ndgenweb.com/mercer/Isaak/DavidIsaakHistoryMercerCounty.htm) from the *Hazen, N.D., Jubilee history book, 1913–1988*, Mercer County NDGenWeb, with family photographs.
+[^history]: [“David Isaak family,”](https://ndgenweb.com/mercer/Isaak/DavidIsaakHistoryMercerCounty.htm) from the *Hazen, N.D., Jubilee history book, 1913–1988*, Mercer County NDGenWeb, with family photographs including [David and Rose on January 30, 1958](https://ndgenweb.com/mercer/Isaak/DavidIsaakfamily/MrMrsDavidIsaakJan30_1958.jpg).
 [^liz]: [Elizabeth and Reinhold Guenthner](https://ndgenweb.com/mercer/Isaak/ElizabethIsaakGuentherhistory.htm), fortieth anniversary, 1955, Mercer County NDGenWeb.
 [^rose]: [“Rosalia Isaak Services Tuesday,”](https://ndgenweb.com/mercer/Obituaries/IsaakRosaliaObit.htm) newspaper clipping, July 1977, Mercer County NDGenWeb.
 [^cem]: [Mercer County cemetery index, I–J](https://ndgenweb.com/mercer/Cemeteries/CountyCemIndex_I_J.html), Mercer County NDGenWeb, David and Rosalia Isaak, St. Matthews.

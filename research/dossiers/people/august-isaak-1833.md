@@ -7,6 +7,7 @@ aliases:
   - "August Isaak of Parkston"
   - "Christina Ziegler Isaak"
 related_ids:
+  - luise-mueller-isaak-1804
   - august-isaak-1839
   - august-isaak-1870
   - gottlieb-isaak-1834
@@ -21,7 +22,7 @@ related_ids:
 
 # August Isaak Sr. and Christine Ziegler
 
-Last researched 31 December 2026. Johann now has [his own dossier](johann-isaak-1798.md), and so does [William](william-isaak-1876.md), whose two House terms are settled. Christine’s article is [Christine Ziegler](../../../website/history/christine-ziegler-1834.md).
+Last researched 31 December 2026. See [Johann](johann-isaak-1798.md), [Luise](luise-mueller-isaak-1804.md) and [William](william-isaak-1876.md) for the family’s sponsors and William’s two House terms. Christine’s article is [Christine Ziegler](../../../website/history/christine-ziegler-1834.md).
 
 **Two different fathers.** August Sr. of Tarutino was Johann’s son. [Gottlieb](gottlieb-isaak-1834.md) and his brother August of Kulm were Karl’s sons. Richard’s chart would make August Sr. and Gottlieb paternal first cousins. The missing proof is one generation above them.[^parents][^marry][^kulm][^chart]
 
@@ -116,7 +117,11 @@ In Fred’s family, the county births name Frederic and Magdalene Hildebrand for
 
 ## The farm southwest of Parkston
 
-**Arrival probably in 1878.** The 1913 sketch gives 1878 and Yankton. August Jr. recalled 1878 in 1926 and Richard specifies May 1878 for settlement. The three could all reflect one memory. August Sr.’s obituary gives 3 May **1879** for arrival in Hutchinson County and puts the oldest son two years ahead. William’s obituary gives age three on arrival, consistent with 1879 if his stated birthday is right. Do not borrow the day from one and the year from another. The report of eleven children coming with the couple cannot be literal. At least two were already dead and the account itself sends one ahead.[^blue][^jr][^chart][^death][^will][^lost]
+**Two family pictures.** The [paired portraits](https://ndgenweb.com/mercer/Isaak/AugustSrIsaak_ChristineZiegler.JPG) show Christine in a head covering on the left and August on the right. The separate [group portrait](https://ndgenweb.com/mercer/Isaak/August_Isaak_Sr_family.JPG) shows the couple seated with three children behind them. Fred S. Isaak supplied the pictures. The caption dates the group to about 1885 and names the children from left to right as **Katharina, William and August Jr.** At that date they would have been about seventeen, nine and fifteen. The younger boy stands between the older two. Inspected both on 31 December 2026. The page gives no photographer or earlier publication history. Link to the images.[^family]
+
+**County residence from 1879.** William’s [1910 directory entry](william-isaak-1876.md#the-1910-atlas) changes the balance on settlement. The directory dates his county residence to **1879** and locates him on his father’s section. This is the earliest account found here giving a year for that move. Prefer 1879 for settlement. The crossing itself remains less certain.[^atlas10]
+
+The 1913 sketch gives 1878 and Yankton. August Jr. recalled 1878 in 1926 and Richard specifies May 1878 for settlement. The three could all reflect one memory. August Sr.’s obituary gives 3 May **1879** for arrival in Hutchinson County and puts the oldest son two years ahead. William’s obituary gives age three on arrival, consistent with 1879 if his stated birthday is right. Do not borrow the day from one and the year from another. The report of eleven children coming with the couple cannot be literal. At least two were already dead and the account itself sends one ahead.[^blue][^jr][^chart][^death][^will][^lost]
 
 Neither known *Mosel* party is this family. In April the parents were Gottlieb and Louise. In November August Isaac was 39, with Louise and six boys, led by Johann, 14, and Wilhelm, 12. Compare the older western couple with a much younger Wilhelm and two daughters. The single November 19 first-paper entry fits the November party by timing but supplies no spouse. See [the separate John candidates](../events/bessarabia-to-dakota-1874.md#two-more-families-sent-a-johann-ahead).[^ships][^papers][^census]
 
@@ -172,6 +177,8 @@ Checked 27–28 December 2026. Footnotes give the precise editions and entry poi
 - **Press and coverage.** Searched the four source folders including German and Russian variants. The bare August in the [Mannsburg founders](../../sources/bessarabia/history-of-mannsburg-1938.md) has no identifying family there. An August and Louise Wittchen had a son there in 1867.[^sixties] Searched *Advance* page text around the 1925 party, September 1926 and December 1927, February 23, 1928 and February 21 and 28, 1929. Selected March 1929 pages yielded no promised longer obituary for Fred. OCR misses the headline even on known hits. Check the unsearched pages and obtain the GRHS notices before accepting new totals.
 
 ## Citations
+
+[^atlas10]: Hutchinson County atlas, 1910, [Patrons’ Reference Directory](https://sdgenweb.atwebpages.com/Hutchinson/misc_1910_patrons_list.pdf#page=1), explanation and Wm. Isaak Jr. [Extract](../../sources/dakota/hutchinson-county-isaak-patrons-1910.md). [Susquehanna, p. 53](https://sdgenweb.atwebpages.com/Hutchinson/maps_1910_platmaps.pdf#page=25), section 28.
 
 [^parents]: R. Reuben Drefs and collaborators, Odessa Digital Library, [1833–39 births](https://www.odessa3.org/collections/stpete/bess/link/bes183xb.txt), Tarutino August 1883193/2 p. 94 no. 14, Beresina Christine 1882643/1 p. 154 no. 100, Kulm Gottlieb on the same film p. 167 no. 323. Compare *Isak* August in 1839, 1882649/3 p. 125 no. 35, mother indexed Steinke.
 [^karl-ludwig]: Drefs, [deaths, 1850s](https://www.odessa3.org/collections/stpete/bess/link/bes185xd.txt), 1883185/1 p. 232 no. 12 and 1884075/1 p. 373 no. 26, the child of “Karl (deceased)”. BSGR, [Dennewitz births, 1840s](https://www.blackseagr.org/pdfs/st-petes/dennewitz-births-184x.pdf), 828-14/50 p. 171 no. 33. [Births of 1851 and 1853](../../sources/bessarabia/dennewitz-births-1850-1869.md). [Sarata parish marriages, 1842–91](https://www.blackseagr.org/pdfs/st-petes/sarata-1842-1891.pdf#page=15), film 1768267 p. 94. The marriage names no mother.

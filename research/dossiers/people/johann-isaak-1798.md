@@ -10,6 +10,7 @@ aliases:
   - "Louisa Muller"
 related_ids:
   - "august-isaak-1833"
+  - "luise-mueller-isaak-1804"
   - "andreas-isaak-c1751"
   - "karl-isaak-1796"
   - "christian-isaak-c1800"
@@ -30,7 +31,7 @@ Johann Isaak was the third of the five sons on [Richard A. Isaak’s chart](../.
 
 **New in this session.** The Tarutino baptisms name the godparents of three of his sons. **Ernst Isaak** of Neu-Elft, the chart’s fifth son, stood for Christian in 1830. Johann himself was a godfather at Kulm in May 1834. These are the first record ties between Johann and another Isaak household. See [godparents](#godparents-and-neighbors).[^tarutino][^kulm-sponsor]
 
-**Resume here.** Open the two Dennewitz family books Wahl indexes, film **1766617 item 1 p. 127** and **1768318 item 1 p. 56**. They should give both spouses’ birth dates and places and may mark a death or a move. Then the supplementary Dennewitz deaths for 1865–66, the years missing from the Odessa death files.[^wahl][^gap]
+**Resume here.** Open the two Dennewitz family books Wahl indexes, film **1766617 item 1 p. 127** and **1768318 item 1 p. 56**. They should give both spouses’ birth dates and places and may mark a death or a move. Check the original 1865 death register against the partial coverage in the [supplement](#death).[^wahl][^gap]
 
 ## Birth and origins
 
@@ -44,7 +45,7 @@ Johann Isaak was the third of the five sons on [Richard A. Isaak’s chart](../.
 
 I take **1798**. The chart and a family-book index agree, and the 1790 of the family page is a round number shared with an unnamed grandfather in the memoir. *Blaka* or *Blacka* is unidentified. The [Andreas dossier](andreas-isaak-c1751.md#flegels-reconstruction) treats Błaszki as a spelling lead only.
 
-**Luise Mueller.** Richard gives 3 November 1804 at Schadeck, Poland, and calls her an aunt of Fred Mueller Sr., who homesteaded fourteen miles north of Hazen, North Dakota, about 1887. The family page has 1804–18??. No record of her birth or death has been found.[^chart][^family] *Schadeck* is unidentified. The baptisms of her children call her Luise or Louisa Mueller throughout.[^tarutino][^births30]
+**Luise Mueller.** Richard gives 3 November 1804 at Schadeck, Poland, and calls her an aunt of Fred Mueller Sr., who homesteaded fourteen miles north of Hazen, North Dakota, about 1887. The family page has 1804–18??. No record of her birth or death has been found.[^chart][^family] Szadek near Sieradz is a candidate. The children’s records use several spellings of Luise. See [her dossier](luise-mueller-isaak-1804.md#from-poland-to-bessarabia) for the place and the Mueller households.[^tarutino][^births30][^settlers]
 
 ## Where they lived
 
@@ -56,7 +57,7 @@ I take **1798**. The chart and a family-book index agree, and the 1790 of the fa
 | December 1835 – 1844 | Dennewitz | Justina, Wilhelmina, Daniel and Friedrich born there[^births30][^births40][^suppl] |
 | 1847–1863 | Dennewitz | His children marry in Alt-Elft parish. August’s entry of 1855 calls the father “from Dennewitz”[^altelft] |
 
-Dennewitz was founded in 1834 and belonged to the Alt-Elft parish, so the family were among its first settlers or came soon after.[^kurz] The move fits their absence from Tarutino and Kulm births after 1833.
+Dennewitz was founded in 1834 and belonged to the Alt-Elft parish, so the family were among its first settlers or came soon after.[^kurz] The move fits their absence from Tarutino and Kulm births after 1833. Schill puts Johann Isak among the additions through 1845, with Kulm and Blaka in the two origin columns. His compressed list skips the Tarutino years documented in the baptisms. Christian’s 1846 confirmation links his Tarutino birth directly to Johann and Louise Mueller of Dennewitz.[^settlers][^confirm]
 
 The family book of Dennewitz is indexed under Johann for two volumes.[^wahl] The 1850 return indexes Isaak at Dennewitz no. 34. The [August Sr. dossier](august-isaak-1833.md#search-notes-and-next-records) sets out how to compare that number with Tarutino 73 and Kulm 136 in 1835.
 
@@ -79,7 +80,7 @@ The Alt-Elft index gives the father’s name, age and birthplace of six of the c
 
 The full evidence for each line, and the chart’s errors (Justina “died in childhood”, Daniel and Fred “no record of descendents”, Rosina and Wilhelmina missing), are in the [August Sr. dossier](august-isaak-1833.md#johann-and-luises-children).
 
-**Three sons in five weeks.** Karl Ludwig died on 4 September 1852, Friedrich on 5 October and Daniel on 10 October, all at Dennewitz. The index gives no cause. A cluster like this suggests an epidemic. I haven’t checked other Dennewitz deaths of that autumn, which would show whether it struck the village or only this family.[^deaths52]
+**Three sons in 36 days.** Karl Ludwig died on 4 September 1852, Friedrich on 5 October and Daniel on 10 October, all at Dennewitz. The index gives no cause. The Drefs list has four deaths from 4 September through 10 October. The one outside this household was Gottlieb Gohnert on 1 October, no. 13. On 12 October Wilhelmina Wacker, aged four, died too. The concentration in one family is real. These entries cannot establish an epidemic. Wise’s second reading of the register gives Karl’s married status and the same dates and ages for the three brothers.[^deaths52][^wise]
 
 **Karolina’s birthplace.** The marriage index gives Katzbach, the groom’s village, and no birth entry has turned up there or at Dennewitz. Treat it as the least certain child.[^altelft]
 
@@ -105,9 +106,11 @@ The sponsors are read from BSGR’s Tarutino spreadsheet, where a long list wrap
 - **Anna Luise Isak** in 1827 is probably Luise Mueller. Karl’s wife Louise Struempske was also called Anna Luise, but she lived at Kulm. An Anna Louise Isaak at Kulm in February 1835 is more likely Karl’s wife.[^tarutino]
 - **Karolina Isak** in March 1825, an adult woman at Tarutino, is unidentified. Karl’s daughter Karolina was a year and a half old. She could be an unmarried sister of Johann.
 
+At Dennewitz Johann stood for Wilhelm and Anna Koth’s children Wilhelmine in 1836 and Daniel in 1839. Luise stood for their daughter Magdalena in 1841. See [Luise’s six sponsorships](luise-mueller-isaak-1804.md#luise-as-godmother) for the reciprocal ties, film pages and a variant reading.[^sponsors]
+
 ## Death
 
-Not found. The family page gives 1865, the only date offered.[^family] Searches of the Drefs death files for 1833–85 under Isaak, Isaac, Isack, Isak and Isaack found Johann’s children Rosina, Wilhelmina, Karl, Daniel and Friedrich and his grandchildren, but no Johann born about 1798 and no Luise or Louisa née Mueller. The Odessa files omit **1865 and 1866**.[^gap] BSGR’s Alt-Elft village deaths for 1842–1939 have no Isaak. That list covers the village of Alt-Elft only, not Dennewitz.[^altelftdeaths] A death in 1865 at Dennewitz would fall in the gap. I write **c. 1865** on the tree and in the article.
+Not found. The family page gives 1865, the only date offered.[^family] Searches of the Drefs death files for 1833–85 under Isaak, Isaac, Isack, Isak and Isaack found Johann’s children Rosina, Wilhelmina, Karl, Daniel and Friedrich and his grandchildren, but no Johann born about 1798 and no Luise or Louisa née Mueller. The Odessa files omit **1865 and 1866**.[^gap] BSGR’s Alt-Elft village deaths for 1842–1939 have no Isaak. That list covers the village of Alt-Elft only, not Dennewitz.[^altelftdeaths] The supplementary Dennewitz list does include 1865–66. The Isaak entries are Dorothea and Magdalene, both small children in 1866, and Karoline in 1872. Its limited 1865 entries do not rule out Johann’s death that year. Retain **c. 1865** pending the original.[^supp-death]
 
 Luise may have outlived him. August’s family left Dennewitz for Michaelsfeld in the Kuban about 1868. William, born there in 1876, named the place as **Anapa**, the town nearest the colony.[^legis] Whether Luise went with them is unknown.
 
@@ -132,10 +135,16 @@ Only August’s line is known to have reached America under the Isaak name. Karo
 
 - 31 December 2026: Drefs births, deaths and marriages 1815–85 and Ruff’s Alt-Elft marriages searched for Isaak, Isaac, Isack, Isak, Isaack and Iszak. BSGR’s Tarutino births 1814–32, Tarutino deaths 1830s–1870s, Dennewitz deaths 1838–39, Alt-Elft deaths 1840–42 and 1850s and Alt-Elft village deaths 1842–1939 searched for the same.
 - Earlier searches for a shared parent with Karl are in the [August Sr. dossier](august-isaak-1833.md#search-notes-and-next-records) and the [Andreas dossier](andreas-isaak-c1751.md).
-- Check the Dennewitz deaths of autumn 1852 for an epidemic. Check the Tarutino 1835 return, household 73, for Johann’s family before the move.
-- Find Fred Mueller Sr. near Hazen in the 1900 and 1910 censuses of Mercer County. His father’s Bessarabian village could identify Luise’s family.
+- For the causes of death in 1852 request image 39 of 828-14/71. Check the Tarutino 1835 return, household 73, for Johann’s family before the move.
+- Find Fred Mueller Sr. near Hazen in the 1900 and 1910 censuses of Mercer County. See the [1835 namesake who died in 1878](luise-mueller-isaak-1804.md#the-mueller-connection).
 
 ## Citations
+
+[^settlers]: Emil Schill, [“Dennewitz (1834–1984)”](https://www.blackseagr.org/pdfs/konrad/Dennewitz%20-1834-1984.pdf#page=3), *Bessarabischer Heimatkalender*, 1984, Allen E. Konrad’s translation, pp. 2–3, Isak and Müller.
+[^confirm]: Drefs Collection, [Alt Elft confirmations](https://www.blackseagr.org/pdfs/st-petes/alt-elft-confirmation-1841-1851.pdf#page=3), Christian Isaak, 1846 no. 41, 1768096-2 p. 35.
+[^sponsors]: BSGR, [Dennewitz births](https://www.blackseagr.org/pdfs/st-petes/dennewitz-births-1835-1841.pdf#page=3), Koth, 1198663-1 pp. 140, 144 and 1768093-3 p. 47.
+[^wise]: Elli Wise, trans., [Dennewitz deaths, 1850s](https://www.blackseagr.org/pdfs/st-petes/dennewitz-deaths-185x.pdf#page=3), 828-14/71, image 39, p. 232 nos. 12, 14, 15 and 15b. Compare Gohnert, no. 13 in Drefs.
+[^supp-death]: Drefs Collection, [supplementary Dennewitz deaths](https://www.blackseagr.org/pdfs/st-petes/Dennewitz-deaths.pdf), film 1768317, Isaak entries under Isaak.
 
 [^chart]: Richard A. Isaak, [*Isaak Familytree*](../../sources/dakota/isaak-family-tree-1952.md#third-son-johann), Bismarck, 8 March 1952, “Third Son Johann.”
 [^wahl]: Dale Wahl, [Bessarabian Index, phase 2, part 1](https://www.odessa3.org/collections/bess/bessind/link/bipart1.txt), ISAAK Johann, 1798, Dennewitz, film 1766617 item 1, p. 127 (frame 126), and ca1800, film 1768318 item 1, p. 56 (frame 60).
