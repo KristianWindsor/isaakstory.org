@@ -145,6 +145,13 @@ main { overflow: hidden }
 .label.line small { color: var(--line-small) }
 .label.bright, .label:hover { color: var(--lit); background: var(--lit-back); box-shadow: 0 0 0 1px var(--lit-rim) }
 .label.traced { color: var(--traced) }
+/* A name with a biography in the encyclopedia */
+.label.article span {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in srgb, currentColor 65%, transparent);
+    text-underline-offset: 3px;
+}
 header, footer {
     position: absolute;
     width: 100%;

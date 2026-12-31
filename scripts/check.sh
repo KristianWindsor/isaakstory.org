@@ -75,7 +75,7 @@ if command -v deno >/dev/null; then
     deno run --no-config --no-lock --allow-read --allow-write --allow-env scripts/check-people.mjs
     deno run --no-config --no-lock --allow-read --allow-write --allow-env scripts/check-modern-town.mjs
     deno run --no-config --no-lock --allow-read=website/eureka/data scripts/check-photographs.mjs
-    deno run --no-config --no-lock --allow-read=website/family-tree scripts/check-family-tree.mjs
+    deno run --no-config --no-lock --allow-read=website/family-tree,website/history scripts/check-family-tree.mjs
     deno run --no-config --no-lock --allow-read=website/dakota scripts/check-dakota.mjs
     deno run --no-config --no-lock --allow-read=website/history scripts/check-links.mjs
     deno run --no-config --no-lock --allow-read=website,research scripts/check-globe.mjs

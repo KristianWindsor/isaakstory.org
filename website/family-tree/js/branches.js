@@ -33,6 +33,32 @@ export function nearby(lens,pos) {
     return {pin:clear,label:clear};
 }
 
+// How close the camera comes before a name appears. The overview names the
+// root, the heads of the five branches and of large families, Allegra’s line,
+// everyone with an article, the top of the crown and the whole of a branch
+// with only a few people. A family in focus is named at any distance. A
+// placeholder for someone the chart doesn’t name never appears here, only in
+// the close view of their family, on a connection or under the pointer.
+export function namedFrom(tree,p,lastGeneration,scope=null) {
+    if (p.unnamed) return Infinity;
+    if (scope) return 0;
+    if (p===tree.root || tree.sectors[p.branch].person.mass<=4 || p.article || (p.generation<=2 && !p.byMarriage) ||
+        p.direct || p.mass>=9 || p.generation===tree.generations) return 0.44;
+    if (p.generation===lastGeneration && lastGeneration<tree.generations) return 0.65;
+    return p.partner ? 1.52 : p.mass>1 ? 1.26 : 2.15;
+}
+
+// A name’s claim on the room there is. The root, the five sons, Allegra’s
+// line and everyone with an article count for most. A photograph, a written
+// profile and a large family each add a little. The view adds how squarely a
+// name faces the reader and how near the middle it is, so an ordinary
+// relative in the middle can still win over someone with an article at the
+// edge.
+export function claim(tree,p) {
+    return (p===tree.root ? 21 : p.generation===2 && !p.byMarriage ? 11 : p.direct ? 9 : 0)+
+        (p.article ? 12 : 0)+(p.photo ? 4 : 0)+(p.bio ? 2 : 0)+Math.log(p.mass+1)*2;
+}
+
 // Whether a marked line belongs to the near side of the view.
 export function nearSide(lens,pos) {
     return pos.z*Math.cos(lens.outlook)+pos.x*Math.sin(lens.outlook)>0 ||

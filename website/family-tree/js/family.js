@@ -1,9 +1,14 @@
 // The same relationships drive profiles, search, layout and the connection finder.
-export function familyTree(data) {
+// `articles` lists the people with a published article, by ID.
+export function familyTree(data, articles=[]) {
+    const featured = new Set(articles);
     const byId = new Map(data.people.map(row => [row.id, {
         ...row, parents: [], children: [], partners: [], edges: [],
         grandparents: [], grandchildren: [],
-        direct: data.line.includes(row.id)
+        direct: data.line.includes(row.id),
+        article: featured.has(row.id),
+        // A placeholder for someone the chart counts but doesn’t name
+        unnamed: /^Unnamed\b/.test(row.name)
     }]));
     const people = [...byId.values()];
     const edges = [];

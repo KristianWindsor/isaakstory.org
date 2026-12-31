@@ -4,7 +4,7 @@ import {connectionPanel} from './connection-panel.js';
 import {scene} from './scene.js';
 import {familyCard} from './card.js';
 import {relation} from './kin.js';
-import {articleOn, fill, readingLink} from '../../history/links.js';
+import {articleOn, fill, readingLink, titlesById} from '../../history/links.js';
 
 const $ = id => document.getElementById(id);
 const panel = $('panel'), content = $('content');
@@ -440,7 +440,7 @@ function guide() {
     current = null;
     openPanel('About this tree');
     content.append(node('h2','Explore a family','person'),
-        node('p','Spin the tree sideways or use the arrows beside the branch name. Names appear as their branches turn toward you. Pale dots mark relatives coming into view.'),
+        node('p','Spin the tree sideways or use the arrows beside the branch name. Names appear as their branches turn toward you. The people with a biography in the encyclopedia are named early, with a line under the name. Pale dots mark relatives coming into view.'),
         node('p','Double-click a limb or double-tap a name to focus on that family. Use the family name to browse everyone in the branch, and Whole tree to return.'),
         node('p','Start at the roots. Each dot marks a person. Follow a branch upward to the next generation. Select the count under the title to grow the tree one generation at a time.'),
         node('p','Scroll or pinch toward a person or fork to move in among the branches. More names appear as they draw apart. Up close, turning goes around the part you moved to. Zoom out to see the whole tree again.'),
@@ -485,9 +485,9 @@ function showThrough(generation) {
     Array.from($('levels').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i+1===generation)));
 }
 
-function start(data) {
+function start(data, articles) {
     for (const [role,[,color]] of Object.entries(relation)) document.documentElement.style.setProperty('--'+role,color);
-    tree = familyTree(data);
+    tree = familyTree(data, articles);
     view = scene(tree,choose,isolate,onTurn);
     for (let g=1;g<=tree.generations;g++) {
         const level = button(String(g),()=>{
@@ -505,9 +505,13 @@ function start(data) {
 }
 
 try {
-    const response = await fetch(import.meta.resolve('../data/family.json'));
+    // The people with articles are named sooner. Their list is built on request, so it can't be preloaded,
+    // but it is small and already on its way. If it's slow, the tree starts without it.
+    const late = new Promise(resolve => setTimeout(() => resolve(new Map()), 1500));
+    const [response, articles] = await Promise.all([fetch(import.meta.resolve('../data/family.json')),
+        Promise.race([titlesById('tree'), late])]);
     if (!response.ok) throw new Error('Chart unavailable');
-    start(await response.json());
+    start(await response.json(), articles.keys());
     $('status').hidden = true;
 } catch (error) {
     $('status').textContent = 'The tree could not load. Reload the page to try again.';
