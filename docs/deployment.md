@@ -2,6 +2,11 @@
 
 Every pull request runs `scripts/check.sh` as `PR check`. Run it yourself before pushing. It doesn't build the Docker image.
 
+Once the site is up, the script runs its parts side by side, as many at a time as there are processors. That takes about 20 seconds on a recent Mac and a minute on GitHub. Each part prints its output whole when it ends. A failed part is named after its output and again at the end, and all the others still run. The last lines name the three slowest parts.
+
+- Add a new check as a part of its own: a function, a PHP script or a JavaScript check, started with `run` or `js_part` in the list at the end of the script. Keep the slowest first. A part mustn't depend on another part or change files that another part reads.
+- `CHECK_JOBS=1 scripts/check.sh` runs the parts one after another. Use it to find out whether a failure comes from parts running side by side.
+
 A push or merge to `main` deploys the site if it changes a file listed under `paths` in `.github/workflows/build-and-deploy.yml`. This includes `website/`, `multiplayer/`, the `Dockerfile`, its ignore files, the workflow and JPEGs in the Eureka source directories copied into the image. Other research and docs changes don't deploy.
 
 - When the image starts using new files, such as research that the site publishes, add them to `paths` in the same pull request. `scripts/check.sh` fails if the Dockerfile copies a file that `paths` leaves out.
