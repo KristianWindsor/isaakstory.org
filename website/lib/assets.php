@@ -4,6 +4,7 @@
 const FILE_TYPES = [
     'css' => 'text/css; charset=UTF-8',
     'geojson' => 'application/geo+json',
+    'ico' => 'image/vnd.microsoft.icon',
     'jpg' => 'image/jpeg',
     'js' => 'text/javascript; charset=UTF-8',
     'json' => 'application/json',
@@ -11,6 +12,7 @@ const FILE_TYPES = [
     'png' => 'image/png',
     'svg' => 'image/svg+xml',
     'txt' => 'text/plain; charset=UTF-8',
+    'webmanifest' => 'application/manifest+json',
     'webp' => 'image/webp',
 ];
 
@@ -101,11 +103,21 @@ function pageScripts(string $main, array $names): array
     return $scripts;
 }
 
+// List the SVG last so browsers that support it can match the tab's color scheme.
+const SITE_ICONS = <<<'HTML'
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+    <link rel="manifest" href="/site.webmanifest">
+HTML;
+
 // An interactive page. Its scripts import each other several levels deep, and a browser finds each level only after
 // loading the last. So name them all at the top, with an import map that adds the mark to the address of each.
 function interactivePage(string $page): string
 {
     $html = file_get_contents(dirname(__DIR__) . "/$page/index.html");
+    $html = str_replace('</head>', SITE_ICONS . "\n</head>", $html);
     // Put the styles in the page. As files, they would arrive among all the scripts and hold up the first picture.
     $html = preg_replace_callback('~<link rel="stylesheet" href="([^"]+)">~',
         fn($link) => "<style>\n" . file_get_contents(dirname(__DIR__) . sitePath($link[1], "/$page/")) . '</style>', $html);
