@@ -1,7 +1,9 @@
 ---
 tree: karoline1823
+dates: b. 1823–31
 aliases: Karolina Kuehn; Caroline Kuhn; Karoline Kühn; Caroline Weikum
 facts:
+  Born: Between 1823 and 1831
   Spouses: "Michael Weikum, m. 1851; [Christian Isaak](christian-isaak-1821.md), m. 1867"
   Children: 7
   Family: Mother of [Gottfried Isaak](gottfried-isaak-1868.md)
@@ -32,7 +34,7 @@ Karoline married Christian Isaak on December 8, 1867. Christian’s first wife, 
 
 Her daughter Justina, who was fourteen at the time of the wedding, came with her to Kulm. She married Daniel Lobe and died there on December 16, 1878, at 25, the day her son was stillborn.[^justina]
 
-Karoline died before June 1900, when the census recorded Christian as a widower. He had emigrated to Dakota Territory in 1886 with Gottlieb and Gottfried.[^census][^christian]
+Karoline died before June 1900. By then Christian was a widower. He had emigrated to Dakota Territory in 1886 with Gottlieb and Gottfried.[^census][^christian]
 
 ## References
 

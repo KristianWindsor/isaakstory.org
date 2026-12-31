@@ -25,7 +25,7 @@ In the mid-1880s the Kleins followed Regina’s parents north. When Gottlieb’s
 
 ## Eureka
 
-In 1893 the Kleins moved to Eureka, where Gottlieb and Regina’s brother [David](david-isaak-1860.md) had gone into business. John bought the blacksmith shop of Johannes Stickel and ran it with his son John.[^sketch] In 1894 he bought a lot in Eureka for $75, and in 1900 the family lived on Dakota Street.[^lot][^census00]
+In 1893 the Kleins moved to Eureka, where Gottlieb and Regina’s brother [David](david-isaak-1860.md) had gone into business. John bought the blacksmith shop of Johannes Stickel and ran it with his son John.[^sketch] In 1900 the family lived on Dakota Street.[^census00]
 
 In 1900 the family moved to Artas, where John kept another blacksmith shop. In 1903 they took a farm four miles west of Eureka, and in 1908 they returned to town, where John went into the plumbing and heating business.[^sketch]
 
@@ -35,7 +35,7 @@ John had no musical training. In middle age he learned to read music from Pastor
 
 ## Family
 
-Regina bore ten children. Seven were living in 1900 and all seven survived their father: Jacob, John, David, Gottlieb, Magdalena, Theresa and Edward.[^census00][^children] In 1906 Magdalena married Eduard Stickel and Theresa married Andreas Stickel.[^children]
+Regina bore ten children. Seven were living in 1900, and all seven survived their father: Jacob, John, David, Gottlieb, Magdalena, Theresa and Edward.[^census00][^kleindeath] In 1906 Magdalena married Eduard Stickel and Theresa married Andreas Stickel.[^children]
 
 John died on August 9, 1920.[^sketch] Regina died on December 12, 1921. They share a stone in [Zion Lutheran Cemetery](zion-lutheran-cemetery-eureka.md).[^grhs][^stone]
 
@@ -45,14 +45,14 @@ John died on August 9, 1920.[^sketch] Regina died on December 12, 1921. They sha
 [^mosel]: Passenger list of the *Mosel*, New York, April 13, 1878, [nos. 235–245](https://archive.org/details/passengerlistsof0412unit/page/n199/mode/1up). · [Transcription](../../research/sources/dakota/mosel-1878-04-13-passenger-manifest.md)
 [^papers]: [Hutchinson County naturalization first papers, 1876–1941](https://sdgenweb.atwebpages.com/Hutchinson/misc_Hutchinson%20County%20South%20Dakota%20Naturalization%20First%20Papers%201876-1941.pdf), location 345, p. 6. · [Transcription](../../research/sources/dakota/hutchinson-county-naturalization-first-papers-1876-1941.md) · [Research notes](../../research/dossiers/events/bessarabia-to-dakota-1874.md#ten-days-from-new-york-to-the-county-index)
 [^sketch]: “Johannes Klein,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt), p. 162. · [Transcription](../../research/sources/dakota/eureka-1887-1937.md#johannes-klein)
-[^stone]: [Zion Lutheran Cemetery](../../research/dossiers/places/zion-lutheran-cemetery-eureka.md#the-isaaks-and-their-relatives), Klein monument. Germans from Russia Heritage Society, [obituary index “K,” p. 452](https://www.grhs.org/Documents/Uploads/obit_k_1_aug_2023.pdf#page=452), John Klein.
+[^stone]: Germans from Russia Heritage Society, [obituary index “K,” p. 452](https://www.grhs.org/Documents/Uploads/obit_k_1_aug_2023.pdf#page=452), John Klein. · [Research notes](../../research/dossiers/places/zion-lutheran-cemetery-eureka.md#the-isaaks-and-their-relatives)
 [^census80]: [1880 U.S. census](https://archive.org/download/10thcensus0112unit/10thcensus0112unit.pdf#page=707), Hutchinson County, Dakota Territory, enumeration district 30, p. 16, lines 43–45. · [Research notes](../../research/dossiers/people/gottlieb-isaak-1834.md#regina-and-johannes-klein)
 [^mercer]: Gottlieb Isaak, [autobiography](https://ndgenweb.com/mercer/Biographies/IsaakGottliebBio.htm), translated by Otto Wenzel, Mercer County NDGenWeb. · [Transcription](../../research/sources/dakota/gottlieb-isaak-1834-1921-autobiography.md)
 [^solomon]: [“Autobiography of Solomon Isaak,”](https://ndgenweb.com/mercer/Biographies/IsaakSolomon.htm) Mercer County NDGenWeb, “Some of the pioneer neighbors.”
 [^census00]: [1900 U.S. census](https://archive.org/details/12thcensusofpopu1552unit/page/n87/mode/1up), Eureka, South Dakota, ward 3, enumeration district 232, sheet 4A, lines 8–16. · [Research notes](../../research/dossiers/people/gottlieb-isaak-1834.md#following-the-children-north)
 [^mercerbirth]: Angie Lietzau, [Mercer County birth records, 1884–](https://genealogytrails.com/ndak/mercer/births/birth_records.html), Genealogy Trails, “Klein, Edward,” March 23, 1890, mother’s surname Isaak.
-[^lot]: McPherson County deed record, book 43, p. 568, John Klein, October 1894. · [Transcription](../../research/sources/dakota/mcpherson-county-isaak-deeds-1891-1942.md#deed-record-pages)
 [^golden]: [“Mr. and Mrs. Gottlieb Isaak Married Fifty Years,”](https://www.loc.gov/resource/sn99062853/1904-12-23/ed-1/?sp=1) *Eureka Post*, December 23, 1904, p. 1. · [Research notes](../../research/dossiers/people/gottlieb-isaak-1834.md#the-bible-from-zion-church)
 [^church]: “History of Zion Lutheran Church,” [*Eureka 1887–1937*](https://www.odessa3.org/collections/towns/link/eureka37.txt). · [Transcription](../../research/sources/dakota/eureka-1887-1937.md)
 [^children]: Dale Lee Wahl, [Eureka Evangelical Lutheran marriage index](https://odessa3.org/collections/churches/link/eurekam.txt), Odessa Digital Library, Klein and Stickel. · [Research notes](../../research/dossiers/people/gottlieb-isaak-1834.md#following-the-children-north)
+[^kleindeath]: Dale Lee Wahl, [Eureka Evangelical Lutheran death index](https://odessa3.org/collections/churches/link/eurekad.txt), Odessa Digital Library, Johannes Klein, 1920. · [Research notes](../../research/dossiers/people/gottlieb-isaak-1834.md#regina-and-johannes-klein)
 [^grhs]: Germans from Russia Heritage Society, [obituary index “K,” p. 454](https://www.grhs.org/Documents/Uploads/obit_k_1_aug_2023.pdf#page=454), Regina (Isaak) Klein.

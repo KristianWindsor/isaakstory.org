@@ -10,7 +10,7 @@ facts:
 ---
 # Richard Henry Isaak
 
-Richard Henry Isaak (1892–1957), known in [Eureka, South Dakota](eureka-south-dakota.md), as Henry or Hank, owned the Eureka Drug Company for about fourteen years and then practiced as an optometrist. He was the eldest son of the grain dealer [Solomon Isaak](solomon-isaak-1865.md) and a first cousin of [Albert Isaak](albert-isaak-1887.md), whom he introduced to his future wife.
+Richard Henry Isaak (1892–1957), known in [Eureka, South Dakota](eureka-south-dakota.md), as Henry or Hank, owned the Eureka Drug Company from 1916 and later practiced as an optometrist. He was the eldest son of the grain dealer [Solomon Isaak](solomon-isaak-1865.md) and a first cousin of [Albert Isaak](albert-isaak-1887.md), whom he encouraged to invite his future wife on a sleigh ride.
 
 ## Early life
 
@@ -26,7 +26,7 @@ Around 1914 Henry was photographed with his cousin [Edward](edward-isaak-1889.md
 
 In 1915 H. D. Opp sold Henry a half interest in the Eureka Drug Company, and in 1916 Henry bought the rest. The store stood at 230 Market Street, next to the German Bank, in a building that John and Edward Maag had put up in 1907.[^drug][^site] It sold drugs and sundries and served lunches.[^ad]
 
-Henry owned and managed the store for fourteen years. He then hired managers to run it and gave all his time to optometry. In May 1936 he moved his equipment into the Farmers’ Investment Building, the former German Bank next door.[^drug][^office] In 1940 he was working as an optometrist in his own office.[^c40] In 1951 his office was open every day except Saturday.[^trojan]
+Henry managed the store himself for fourteen years. He then hired managers to run it and gave all his time to optometry. In May 1936 he moved his equipment into the Farmers’ Investment Building, the former German Bank next door.[^drug][^office] In 1940 he was working as an optometrist in his own office.[^c40] In 1951 his office was open every day except Saturday.[^trojan]
 
 ## Marriage
 

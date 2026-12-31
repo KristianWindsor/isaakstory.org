@@ -23,7 +23,7 @@ In 1881 Jacob married Katharina Almer at Parkston.[^obit] She was born on Octobe
 
 By the late 1880s Jacob and Katharina lived near [Eureka](eureka-south-dakota.md). Their children were baptized in Eureka’s Zion Lutheran Church from 1887.[^zion]
 
-In July 1898 three of their daughters died within eight days. Beate, eleven, and Anna, a year and a half, died on July 17 and were buried the next day. Johanna, nine, died on July 24.[^hope] A fourth child, Annette, was born that November.[^zion]
+In July 1898 three of their daughters died within eight days. Beate, eleven, and Anna, a year and a half, died on July 17 and were buried the next day. Johanna, nine, died on July 24.[^hope] Another daughter, Annette, was born that November.[^zion]
 
 By 1905 the family farmed four miles from Mound City, the seat of Campbell County.[^post] They later moved to Pollock, in the same county.[^chart][^obit]
 

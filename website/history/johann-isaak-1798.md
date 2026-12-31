@@ -18,9 +18,9 @@ Luise Mueller was born on November 3, 1804, at Schadeck, also in Poland. She was
 
 ## Kulm and Tarutino
 
-Johann and Luise’s first child, Rosina, was born in Kulm in about August 1823.[^rosina] By 1825 the couple lived in Tarutino, where four sons were born: Karl Ludwig in 1825, Johann in 1828, Christian in 1830 and August in 1833.[^tarutino][^births30]
+Johann and Luise’s eldest known child, Rosina, was born in Kulm in about August 1823.[^rosina] By 1825 the couple lived in Tarutino, where four sons were born: Karl Ludwig in 1825, Johann in 1828, Christian in 1830 and August in 1833.[^tarutino][^births30]
 
-Johann’s youngest brother, Ernst, of Neu-Elft, was godfather to Christian in September 1830, together with a Christian Mueller.[^tarutino] Johann was himself a godfather in Tarutino in 1830 and in Kulm in 1834.[^tarutino][^kulm]
+Johann’s youngest brother, Ernst, was godfather to Christian in September 1830, together with a Christian Mueller.[^tarutino] That July Johann had been a godfather himself in Tarutino.[^tarutino]
 
 ## Dennewitz
 
@@ -37,7 +37,7 @@ Johann died in about 1865.[^family]
 | Child | Born | Later life |
 |---|---|---|
 | Rosina | about August 1823 | Died February 5, 1838 |
-| Karl Ludwig | September 11, 1825 | Married Katharina Schmidt in 1847. Died September 4, 1852 |
+| Karl Ludwig | September 11, 1825 | Married Katharina Schmied in 1847. Died September 4, 1852 |
 | Johann | January 25, 1828 | Married Dorothea Hehr in 1848. Farmed in Dennewitz |
 | Christian | September 3, 1830 | Married Justina Fischer in 1851. Farmed in Dennewitz |
 | [August](august-isaak-1833.md) | February 14, 1833 | Married [Christine Ziegler](christine-ziegler-1834.md) in 1855. Settled near Parkston, South Dakota. Died 1927 |
@@ -56,7 +56,6 @@ August’s family moved to Michaelsfeld in the Kuban region in 1868 and to Dakot
 [^rosina]: [Dennewitz deaths, 1838–39](https://www.blackseagr.org/pdfs/st-petes/dennewitz-1838-39-deaths.pdf), Black Sea German Research, and [Bessarabian deaths, 1830s](https://www.odessa3.org/collections/stpete/bess/link/bes183xd.txt), Odessa Digital Library, “Isaak, Rosina,” February 5, 1838, born at Kulm, aged 14 years 6 months.
 [^tarutino]: R. Reuben Drefs, [*Tarutino Births 1814–1832*](https://www.blackseagr.org/pdfs/st-petes/Tarutino-births1814-1832-1842-1844-1849-1865-1866.pdf), Black Sea German Research, “Isaak,” “Glass” and “Milas,” film 1766535, item 1, pp. 45, 62, 78 and 79, with godparents. · [Research notes](../../research/dossiers/people/johann-isaak-1798.md#godparents-and-neighbors)
 [^births30]: Drefs, [Bessarabian births, 1830s](https://www.odessa3.org/collections/stpete/bess/link/bes183xb.txt), Odessa Digital Library, “Isaak, August,” Tarutino, 1833, “Isaac, Justine,” Dennewitz, 1835, and “Isaak, Wilhelmina,” Dennewitz, 1839.
-[^kulm]: [Kulm Lutheran births, 1824–1843](https://www.blackseagr.org/pdfs/st-petes/kulm-births-1824-1843.pdf), Black Sea German Research, “Weisspfennig, Wilhelm,” May 8, 1834, film 1766535, item 2, p. 247. · [Parish records](../../research/sources/bessarabia/kulm-parish-records-1824-1885.md#births)
 [^kurz]: Johann Georg Kurz, [“Early Settlement of Bessarabia”](https://www.blackseagr.org/pdfs/konrad/Early%20Settlement%20of%20Bessarabia.pdf), translated by Allen E. Konrad, Black Sea German Research. · [Transcription](../../research/sources/bessarabia/early-settlement-of-bessarabia.md)
 [^births40]: Drefs, [Bessarabian births, 1840s](https://www.odessa3.org/collections/stpete/bess/link/bes184xb.txt), Odessa Digital Library, “Isaak, Daniel,” Dennewitz, June 21, 1841.
 [^suppl]: [Supplementary Dennewitz births](https://www.blackseagr.org/pdfs/st-petes/Dennewitz-births.pdf), Black Sea German Research, “Isaak, Friedrich,” January 23, 1844, film 1768317, item 2, p. 31.

@@ -30,7 +30,7 @@ The family farmed a homestead southwest of Parkston. In 1886 Johann’s father a
 
 Johann died on the farm in January 1907, after doctors at Rochester, Minnesota, had declared his illness hopeless.[^johann] Their sons John and Nathaniel kept the land.[^sons]
 
-Louise moved to Parkston and owned her house there. In 1910 her daughters Mathilda, 25, and Martha, 21, lived with her, and Martha worked as a dressmaker. In 1920 Martha was still at home.[^census10][^census20] By 1930 Louise lived alone on Ash Street, in a house valued at $1,500. She could read and write, but after fifty years in Dakota she spoke no English. The census taker recorded her birthplace as Romania, which then held Bessarabia.[^census30]
+Louise moved to Parkston and owned her house there. In 1910 her daughters Mathilda, 25, and Martha, 21, lived with her, and Martha worked as a dressmaker. In 1920 Martha was still at home.[^census10][^census20] By 1930 Louise lived alone on Ash Street, in a house valued at $1,500. She could read and write, but after fifty years in Dakota she spoke no English. Her birthplace was entered as Romania, which then held Bessarabia.[^census30]
 
 Louise died in March 1933 at 77. She was buried at Hoffnungsberg Cemetery, two miles from the farm, where Johann lay.[^death][^cemetery]
 

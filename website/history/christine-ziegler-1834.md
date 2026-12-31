@@ -14,7 +14,7 @@ Christine Ziegler (1834–1926) was a Black Sea German who lived in Bessarabia, 
 
 Christine was born in the colony of Beresina on March 12, 1834, and baptized three days later. Her parents were Adam Ziegler and Katharina Tramnitsky.[^birth] By the time she married, her father lived in Dennewitz, the village where August’s family had settled.[^marriage]
 
-On October 13, 1855, at 21, she married August in the Lutheran parish of Alt Elft.[^marriage] Their first eight children were born in Dennewitz between 1856 and 1868. Three of them died as babies. August died in January 1862 at the age of a month, and Dorothea in March 1866 at seventeen months. The first of the two girls named Christina, born in December 1862, did not live to grow up.[^births][^deaths]
+On October 13, 1855, at 21, she married August in the Lutheran parish of Alt Elft.[^marriage] Their first eight children were born in Dennewitz between 1856 and 1868. Two of them died as babies: August in January 1862 at the age of a month, and Dorothea in March 1866 at seventeen months. A daughter Christina, born in December 1862, is not recorded again, and the name was given to another daughter in 1866.[^births][^deaths]
 
 ## Michaelsfeld
 
@@ -24,7 +24,7 @@ In 1868 the family moved to Michaelsfeld, a new Lutheran colony on the Dzhiga Ri
 
 The family came to Dakota Territory by way of [Yankton](yankton-dakota-territory.md) and settled in Hutchinson County in May 1879.[^death][^legis] In June 1880 Christine, 47, and August were farming southwest of what became [Parkston](parkston-south-dakota.md), with eight of their children.[^census] Gottlieb died in 1888 at sixteen.[^family]
 
-The youngest son, William, took over the farm, and Christine and August spent their last years in his house.[^anniversary][^christine] On Sunday afternoon, October 25, 1925, their children, grandchildren and great-grandchildren surprised them there on their seventieth wedding anniversary. Pastor J. Lambertus gave an address, Leonora Sprecher and Aden Isaak sang a duet, and William and Marie served supper to the family and many neighbors. Guests came from as far as Roscoe and Kaylor. The *Parkston Advance* reported both of them in good health and able to care for themselves.[^anniversary]
+The youngest son, William, took over the farm, and Christine and August spent their last years in his house.[^anniversary][^christine] On Sunday afternoon, October 25, 1925, their children, grandchildren and great-grandchildren surprised them there on their seventieth wedding anniversary. Pastor J. Lambertus gave an address, Leonora Sprecher and Aden Isaak sang a duet, and William and Marie served supper to the family and many neighbors. Guests came from as far as Roscoe and Kaylor. Both of them were in good health and still able to care for themselves.[^anniversary]
 
 Christine died at William’s home on September 17, 1926, at 92. Lambertus conducted her funeral at the Eigenfeld Lutheran church the following Monday, and she was buried in its cemetery.[^christine] August died there fifteen months later and was buried at Eigenfeld too.[^death]
 

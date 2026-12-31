@@ -42,7 +42,22 @@ The main evidence for Solomon’s eldest son is in the [Solomon dossier](solomon
 
 The Eureka Pioneer Museum’s print no. 95 labels the second man from the left **Henry Isaak**, and the mount gives **Hank**. The [wireless station dossier](../topics/eureka-wireless-station.md#the-wireless-room) left the identity open between Solomon’s Richard Henry and Jacob’s Heinrich, both born in 1892.
 
-I take him to be **Richard Henry**. The upright at Zion names the doctor “Richard H. (Hank).” Albert, writing in 1962, called the cousin who suggested the sleigh ride “Hank.” Richard Henry worked in Eureka from at least 1910, while Jacob’s family farmed near Mound City and later Pollock. The photograph is of a room over David’s store, where David’s son Edward is the other Isaak present. The nickname on two independent items is the decisive point.[^photo][^stone][^albert][^c10]
+I take him to be **Richard Henry**. The upright at Zion names the doctor “Richard H. (Hank).” Albert, writing in 1962, called the cousin who suggested the sleigh ride “Hank.” Richard Henry worked in Eureka from at least 1910, while Jacob’s family farmed near Mound City and later Pollock. The photograph is of a room over David’s store, where David’s son Edward is the other Isaak present. The nickname on two independent items favors him, though Hank was a common short form of Henry. Jacob’s son Heinrich married in Eureka in December 1915, so he too had ties to the town. The article identifies the sitter as Richard Henry, and the review guide flags it.[^photo][^stone][^albert][^c10]
+
+## Source inventory
+
+| Source | What it adds | Limits |
+|---|---|---|
+| *Eureka 1887–1937*[^legion][^lions][^jubilee][^golf] | Legion charter, Lions Club, jubilee committee, a Henry Isaak as golf president | Town history of 1937. Initials only for R. H. |
+| Eureka Pioneer Museum print no. 95[^photo] | Henry or Hank in the wireless room, about 1914 | Label and mount, no initials |
+| Zion cemetery stones and directory[^stone] | “Richard H. (Hank),” 1892–1957 | Photographed August 2026 |
+| Albert’s reminiscences, 1962[^albert] | Cousin Hank and the sleigh ride | Recollection forty years on |
+| Censuses, deeds, marriage and birth indexes | Birth, work, marriage, son | In the [Solomon dossier](solomon-isaak-1865.md#richard-henry-isaak) |
+
+## Search notes
+
+- 31 December 2026: *Eureka 1887–1937* searched for R. H., Henry and Richard Isaak. Library of Congress newspaper search for “Henry Isaak” and “H. Isaak” in the English *Eureka Post*, 1908–25, returned nothing usable.
+- Not yet searched: the *McPherson County Herald* and *Northwest Blade* of December 1957, the 1917 draft registration and South Dakota optometry licenses.
 
 ## Citations
 

@@ -17,7 +17,7 @@ Helen was born in Canada on July 8, 1906.[^c30][^ss] She came to the United Stat
 
 ## Baker
 
-By 1935 the Isaaks lived in Baker, a small town in eastern Montana. In April 1940 Helen answered the census taker’s questions for the household. She was 33, had finished eight grades of school and kept house for John and ten-year-old Clarence. They owned their home, which they valued at $500, and John was looking for work.[^c40]
+By 1935 the Isaaks lived in Baker, a small town in eastern Montana. In April 1940 Helen was 33, had finished eight grades of school and kept house for John and ten-year-old Clarence. They owned their home, which they valued at $500, and John was looking for work.[^c40]
 
 ## California
 

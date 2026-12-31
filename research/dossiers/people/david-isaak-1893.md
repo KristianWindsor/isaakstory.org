@@ -34,7 +34,7 @@ The four family sources agree on the dates. All are transcriptions on the Mercer
 | September–October 1894 | Taken north by covered wagon when the family moved to Mercer County. His father’s memoir names “David and Richard” as the two children | [^memoir] |
 | 1900 | The family moves to Mannhaven for the school | [^augobit][^memoir] |
 | 5 December 1915 | Married Rosalia Guenthner, daughter of Adam and Wilhelmina Guenthner of Mannhaven, at the Lutheran church north of Hazen. Double ceremony: his sister Elizabeth married Rose’s brother Reinhold | [^obit][^history][^rose][^liz] |
-| 1917–1935 | Eleven children, from Elsie (1917) to Jeanette (1935) | [^history] |
+| 1917–1935 | Eleven children, from Elsie (1917) to the youngest (1935) | [^history] |
 | 1923 | Rents his father’s farm when August Jr. goes into the implement business at Krem | [^augobit] |
 | 1928 | Builds a large dairy barn | [^history] |
 | summer 1933 | The barn burns, with some animals. A second large barn is built the same year | [^history] |
@@ -45,13 +45,13 @@ The four family sources agree on the dates. All are transcriptions on the Mercer
 
 ## The farm
 
-The obituary puts the farm **21 miles northeast of Hazen**, Rose’s obituary the same, and Richard’s chart **21 miles north**.[^obit][^rose][^chart] The family history calls it “the Mannhaven area along the Missouri River, which is Lake Sakakawea now, northwest of Pick City.”[^history] August Jr.’s obituary says he bought a farm on the Fort Stevenson military reservation in 1904, seven miles northwest of Mannhaven, enlarged it, and rented it to David in 1923.[^augobit] The two descriptions fit the same place. I identify David’s farm with his father’s on that basis. The 1940 census would confirm it.
+The obituary puts the farm **21 miles northeast of Hazen**, Rose’s obituary the same, and Richard’s chart **21 miles north**.[^obit][^rose][^chart] The family history calls it “the Mannhaven area along the Missouri River, which is Lake Sakakawea now, northwest of Pick City.”[^history] August Jr.’s obituary says he bought a farm on the Fort Stevenson military reservation in 1904, seven miles northwest of Mannhaven, enlarged it, and rented it to David in 1923.[^augobit] The two descriptions could fit the same place, but the obituaries have David and Rose on the 21-mile farm from their marriage in 1915, eight years before the rental. Either David farmed his father’s land from 1915 or he moved to it in 1923. The article says only that he rented his father’s farm from 1923. The 1920 and 1930 censuses would settle it.
 
 The farm grew grain and kept Holstein cattle, “always milked around 30 cows.”[^history] The barn fires are dated by the family history alone.
 
 ## Music
 
-“David just loved music and could play quite a few instruments. He taught his family how to play, so he had his little band. Mostly oldtime music was played.” In winter evenings the family sang and played cards.[^history] His father played the organ and accordion, by Anna Huber’s account of her parents.[^tribute] No newspaper report of the band playing in public has been found.
+“David just loved music and could play quite a few instruments. He taught his family how to play, so he had his little band. Mostly oldtime music was played.” In winter evenings the family sang and played cards.[^history] His father played the organ and accordion, by Anna Huber’s account of her parents.[^tribute] I haven’t searched the Hazen and Beulah newspapers for the band playing in public. That is the next place to look.
 
 ## Church and town
 

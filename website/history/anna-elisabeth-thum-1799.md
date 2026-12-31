@@ -13,7 +13,7 @@ Anna Elisabeth Thum (c. 1799–1837) was a German colonist in [Kulm](kulm-bessar
 
 ## Origins
 
-Anna Elisabeth was born in Prussia in 1798 or 1799. Her birthplace is written *Togarkle* or *Toperkle* in the index of her death record, and the place is unknown.[^death] Families named Thum, Thumm and Thun lived in Kulm and the neighboring colony of Leipzig in the 1820s.[^thum]
+Anna Elisabeth was born in Prussia in 1798 or 1799. Her birthplace is written *Togarkle* or *Toperkle* in the index of her death record.[^death]
 
 ## Marriage to Johann Michael Isaak
 
@@ -30,7 +30,7 @@ The church records call her Anna Elisabeth Tumm at Johann’s baptism and Anna L
 
 ## Marriage to Georg Roloff
 
-On October 18, 1831, less than three months after Michel’s death, Anna Elisabeth married Georg Roloff, a widower from [Tarutino](tarutino-bessarabia.md).[^roloff] He was born in Poland in about 1797 and belonged to house no. 21 in Kulm. His first wife, Anna Dorothea Lengner, had died that July and left him with three small children.[^georg]
+On October 18, 1831, less than three months after Michel’s death, Anna Elisabeth married Georg Roloff, a widower from [Tarutino](tarutino-bessarabia.md).[^roloff] He was born in Poland in about 1797, belonged to house no. 21 in Kulm and had three small children from his first marriage.[^georg]
 
 Anna Elisabeth and Georg had three sons:
 
@@ -49,7 +49,6 @@ Anna Elisabeth died in Kulm on August 9, 1837, at the age of 38, four months aft
 ## References
 
 [^death]: Kulm deaths, 1837, no. 97, in the indexes of [Black Sea German Research](https://www.blackseagr.org/pdfs/st-petes/kulm-deaths-183x.pdf) and the [Odessa Digital Library](https://www.odessa3.org/collections/stpete/bess/link/bes183xd.txt), “Roloff, Anna Elisabeth.” · [Research notes](../../research/dossiers/people/anna-elisabeth-thum-isaak-roloff-1799.md#origins)
-[^thum]: R. Reuben Drefs, Bessarabian [births](https://www.odessa3.org/collections/bess/early/link/births.txt), [marriages](https://www.odessa3.org/collections/bess/early/link/marriage.txt) and [deaths](https://www.odessa3.org/collections/bess/early/link/deaths.txt), 1815–32, Odessa Digital Library, “Thum,” “Thun” and “Tumm.” · [Research notes](../../research/dossiers/people/anna-elisabeth-thum-isaak-roloff-1799.md#possible-relatives)
 [^flegel]: Arthur E. Flegel, *Extended Relationships of the Kulm, Leipzig, Tarutino Communities in Bessarabia, Russia* (Fargo: North Dakota State University Libraries, 2005), pp. 319 and 322, as cited on WikiTree for [Michael](https://www.wikitree.com/wiki/Isaak-171) and [Christian Isaak](https://www.wikitree.com/wiki/Isaak-170).
 [^births]: [Kulm Lutheran births, 1824–1843](https://www.blackseagr.org/pdfs/st-petes/kulm-births-1824-1843.pdf), Black Sea German Research, film 1766535, item 2, pp. 54, 85, 102, 250 and 257, “Isaak” and “Roloff.” · [Parish records](../../research/sources/bessarabia/kulm-parish-records-1824-1885.md#births)
 [^report]: “Community Report of 1848,” [*Kulm Community Homeland Book*](https://www.blackseagr.org/pdfs/konrad/Kulm%20Community%20Homeland%20Book.pdf), 1968, translated by Allen E. Konrad. · [Transcription](../../research/sources/bessarabia/kulm-community-homeland-book.md)

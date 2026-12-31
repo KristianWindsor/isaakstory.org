@@ -89,6 +89,11 @@ The legislative directory prints an oval head-and-shoulders portrait. The family
 | Chart, 1952[^chart] | Michaelsfeld | Family compilation |
 | Political Graveyard[^pg] | Two entries | Splits one man |
 
+## Search notes
+
+- 31 December 2026: South Dakota Legislature historical listing, all members, searched for Isaak, Isaac and Isak. One member, no. 294. The Legislature’s data service gave the service years and the directory page.
+- The *Parkston Advance* archive now asks for a person at the keyboard, so the 1904 and 1922 returns weren’t read. Search links are in [^election].
+
 ## Citations
 
 [^legis]: South Dakota Legislature, [historical listing, “Isaak, William, Jr.,” member 294](https://sdlegislature.gov/Historical/Legislator/Profile/294), services 1905–1906 and 1923–1924, and the attached page from the *Biographical Directory*, volume 1, A–K, p. 534. Read through the Legislature’s data service on 31 December 2026 and checked against the page image.

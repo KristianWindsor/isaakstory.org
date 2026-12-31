@@ -25,11 +25,11 @@ William and Marie had thirteen children between 1897 and 1923. Their son Richard
 
 ## Legislator
 
-William was elected to the South Dakota House of Representatives as a Republican for Hutchinson County and served in the session of 1905–1906. He was elected again in 1922 and served in 1923–1924.[^legis] In the 1922 campaign he ran with H. F. Harnisch.[^election] The legislature listed him as William Isaak Jr. Another Wilhelm Isaak, a son of [August Isaak](august-isaak-1839.md) of Milltown Township, had farmed in the county since 1878.[^legis][^milltown]
+William was elected to the South Dakota House of Representatives as a Republican for Hutchinson County and served in the session of 1905–1906. He was elected again in 1922 and served in 1923–1924.[^legis] In the 1922 campaign he ran with H. F. Harnisch.[^election] He was known as William Isaak Jr. Another Wilhelm Isaak, a son of [August Isaak](august-isaak-1839.md) of Milltown Township, had lived in the county since 1878.[^legis][^milltown]
 
 ## Last years
 
-William’s parents lived with him for more than thirty years.[^chart] On October 25, 1925, he and Marie hosted the family gathering for their seventieth wedding anniversary. His mother died there in September 1926 and his father in December 1927.[^anniversary][^christine][^death]
+William’s parents lived with him for more than thirty years.[^chart] On October 25, 1925, he and Marie hosted the family gathering for his parents’ seventieth wedding anniversary. His mother died there in September 1926 and his father in December 1927.[^anniversary][^christine][^death]
 
 William retired in the early 1940s. He died at Parkston on July 17, 1949, at 73.[^will][^chart]
 
