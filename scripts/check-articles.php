@@ -20,6 +20,22 @@ foreach (array_diff(scandir("$site/history"), ['.', '..', '.DS_Store', 'history.
 }
 $count = count($problems);
 
+// A hedge in an article that this branch changes deserves a second look: see "Editorial review" in docs/history.md
+$changed = [];
+if (realpath($site) === realpath('website')) {
+    exec('git diff --name-only "$(git merge-base origin/main HEAD 2>/dev/null || echo HEAD)" -- website/history 2>/dev/null;'
+        . ' git ls-files --others --exclude-standard -- website/history 2>/dev/null', $changed);
+}
+foreach (preg_grep('/\.md$/', $changed) as $file) {
+    foreach (is_file($file) ? file($file) : [] as $number => $line) {
+        // A reference may name its source
+        if (!preg_match('/^(\[\^[\w-]+\]:|\d+\.\s)/', $line) && preg_match_all('/\b(?:probably|may have|according to|an account|not known)\b/i', $line, $hedges)) {
+            $notes[] = basename($file) . ' line ' . ($number + 1) . ' says “' . implode('” and “', array_unique(array_map(strtolower(...), $hedges[0])))
+                . '”. Keep a hedge only where the detail is unresolved';
+        }
+    }
+}
+
 // Each person, place or building leads to one article
 $claimed = [];
 foreach (historyPreviews() as $slug => $preview) {
