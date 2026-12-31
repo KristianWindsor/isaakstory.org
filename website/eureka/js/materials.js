@@ -1,12 +1,15 @@
 // The one material that covers buildings, vehicles and fences, and the haze shared with ground and sky.
 import * as THREE from 'three';
 import { live } from './light.js';
+import { AROUND, bounced } from './bounce.js';
+import { MIRROR } from './reflections.js';
 import { PLAY } from './players.js';
 
 /** Uniforms every surface shares. */
 export const air = {
   uTime: { value: 0 }, uSun: { value: new THREE.Vector3(0.4, 0.6, 0.5) }, uHaze: { value: new THREE.Color() }, uHazeSun: { value: new THREE.Color() }, uDensity: { value: 0.00006 },
-  uSnow: { value: 0 }, uNoise: { value: null }, uCloud: { value: 0 },
+  uSnow: { value: 0 }, uNoise: { value: null }, uCloud: { value: 0 }, uPlan: { value: 0 }, // 1 while the town is drawn from above, see bounce.js
+  uLeaves: { value: null }, uSunlight: { value: new THREE.Color() }, uSkyAll: { value: null }, uDrift: { value: new THREE.Vector2() }, uFine: { value: 1 }, // the color of the sunlight, the whole sky on a small picture, how far its clouds have drifted since (sky.js), and how much of the screen's height is drawn (darkroom.js)
 };
 export const HAZE = /* glsl */`
 uniform vec3 uHaze, uHazeSun, uSun; uniform float uDensity;
@@ -16,6 +19,10 @@ vec3 haze( vec3 c, vec3 world ) {
   return mix( c, mix( uHaze, uHazeSun, s ), f );
 }
 `;
+
+/** The shadows of clouds drifting over the land: how much of the sun gets through. */
+export const CLOUDED = /* glsl */`
+float clouded( vec2 w ) { return 1.0 - 0.5 * uCloud * smoothstep( 0.5, 0.7, texture2D( uNoise, w / 9000.0 + uTime * vec2( 0.0025, 0.0010 ) ).r ); }`;
 
 /** Texture lookups for use inside an if, where a surface skips what a pixel doesn't show. There the graphics card can't
  *  tell how fast the coordinates change from pixel to pixel, so work out their slopes beforehand: across in xy, down in zw. */
@@ -29,6 +36,7 @@ const MATTER = [ // roughness, metalness, relief, how well it holds snow
   [0.72, 0, 1, 0.2], [0.92, 0, 1.1, 0.4], [0.85, 0, 1, 0.3], [0.55, 0.12, 1, 0.1], [0.45, 0.35, 1, 0.6], [0.9, 0, 1, 0.2], [0.95, 0, 1.2, 0.4], [0.92, 0, 1, 0.3],
   [0.95, 0, 1.2, 1], [0.42, 0.45, 1, 0.9], [0.98, 0, 1, 1], [0.93, 0, 1, 0.75], [0.93, 0, 1, 0.3], [0.93, 0, 1.2, 0.8], [0.68, 0, 0, 0.35], [0.09, 0, 0, 0], [0.75, 0, 0, 0.1],
 ];
+const LEAVES = [0.8, 0, 0, 0.5];
 
 /**
  * How horses, wagons and people of the everyday town move. `gait` says what a vertex belongs to: 1 a limb (reach, hip
@@ -56,12 +64,12 @@ void tread( inout vec3 p, float time ) {
 
 function patch(material, state) {
   material.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, air, live, material.userData.uniforms);
+    Object.assign(s.uniforms, air, live, bounced, material.userData.uniforms);
     s.vertexShader = s.vertexShader.replace('#include <common>', /* glsl */`#include <common>
       attribute vec4 tint; attribute vec2 meta; uniform highp sampler2D uState;
-      varying vec4 vTint; varying vec2 vSkin; varying vec3 vWorld; varying vec3 vUp; flat varying float vLayer; flat varying vec4 vState;
+      varying vec4 vTint; varying vec2 vSkin; varying vec3 vWorld; varying vec3 vUp; varying float vAbove, vClear; flat varying float vLayer; flat varying vec4 vState; uniform sampler2D uLand, uNoise; uniform vec4 uPlot; uniform float uTime, uCloud; ${CLOUDED}
       #ifdef USE_GAIT
-        uniform float uTime; ${GAIT}
+        ${GAIT}
       #endif
       #ifdef USE_PLAYERS
         ${PLAY}
@@ -86,13 +94,16 @@ function patch(material, state) {
         if ( tint.a > 0.995 ) vTint.rgb *= instanceColor;
       #endif
       vWorld = ( modelMatrix * wp ).xyz; vUp = mat3( modelMatrix ) * wn;
+      vAbove = vWorld.y - textureLod( uLand, ( vWorld.xz - uPlot.xy ) * uPlot.zw, 0.0 ).a; vClear = clouded( vWorld.xz );
       #include <project_vertex>`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', /* glsl */`#include <common>
-      precision highp sampler2DArray; uniform sampler2DArray uWalls, uRelief; uniform sampler2D uSigns; uniform vec4 uMatter[17]; uniform float uSnow, uTime; uniform sampler2D uNoise;
-      varying vec4 vTint; varying vec2 vSkin; varying vec3 vWorld; varying vec3 vUp; flat varying float vLayer; flat varying vec4 vState; float gSnow; vec4 gRelief; int gLayer; ${HAZE}`)
+      precision highp sampler2DArray; uniform sampler2DArray uWalls, uRelief; uniform sampler2D uSigns, uLeaves; uniform vec4 uMatter[18]; uniform float uSnow, uTime, uPlan; uniform sampler2D uNoise;
+      varying vec4 vTint; varying vec2 vSkin; varying vec3 vWorld; varying vec3 vUp; varying float vAbove, vClear; flat varying float vLayer; flat varying vec4 vState; float gSnow, gOpen; vec4 gRelief; int gLayer; ${HAZE} ${LOOK} ${AROUND} ${MIRROR}`)
       .replace('#include <map_fragment>', /* glsl */`
       if (vState.z < 0.0) discard;
-      gLayer = int( vLayer + 0.5 ); vec3 skin = vec3( vSkin, float( gLayer ) ); vec4 tex = texture( uWalls, skin ); gRelief = texture( uRelief, skin ); if ( gLayer == 16 ) { tex = texture2D( uSigns, vSkin ); if ( tex.a < 0.4 ) discard; tex.rgb /= tex.a; }
+      gLayer = int( vLayer + 0.5 ); vec4 ds = slopes( vSkin ), tex; gRelief = vec4( 0.5 );
+      if ( gLayer > 15 ) { tex = gLayer == 16 ? look( uSigns, vSkin, ds ) : look( uLeaves, vSkin, ds ); if ( tex.a < 0.4 ) discard; tex.rgb /= tex.a; }
+      else { tex = look( uWalls, vLayer, vSkin, ds ); gRelief = look( uRelief, vLayer, vSkin, ds ); }
       float grime = texture2D( uNoise, vWorld.xz * 0.011 + vWorld.y * 0.017 ).r;
       diffuseColor.rgb = tex.rgb * vTint.rgb * ( gLayer == 15 ? 1.0 : 0.86 + 0.28 * grime );
       gSnow = uSnow * uMatter[ gLayer ].w * smoothstep( 0.28, 0.62, normalize( vUp ).y + ( grime - 0.5 ) * 0.5 ) * smoothstep( 0.55, 0.8, vTint.a );
@@ -106,14 +117,20 @@ function patch(material, state) {
         vec2 r = ( gRelief.rg * 2.0 - 1.0 ) * uMatter[ gLayer ].z * ( 1.0 - gSnow * 0.8 );
         if ( gLayer == 15 ) r = ( texture2D( uNoise, vWorld.xz * 0.05 + vWorld.y * 0.03 ).rg - 0.5 ) * 0.025;
         normal = normalize( T * ( r.x * k ) + B * ( r.y * k ) + normal * sqrt( max( 0.05, 1.0 - dot( r, r ) ) ) ); }`)
+      .replace('#include <lights_fragment_maps>', /* glsl */`
+      vec3 facing = normalize( ( vec4( normal, 0.0 ) * viewMatrix ).xyz ), lamp = glow( plot( vWorld + facing * 4.0, vAbove + facing.y * 7.0 ), facing, gOpen );
+      irradiance += PI * lamp;
+      // what shines shows the sky, and a window the houses across the street as well
+      if ( gLayer == 15 && uPlan < 0.5 ) radiance += windowpane( vWorld, facing, vAbove, step( 0.5, fract( vSkin.y * 2.0 ) ) ); else radiance += metalnessFactor > 0.05 ? sheen( vWorld, facing, lamp, gOpen, roughnessFactor ) : lamp;`)
       .replace('#include <aomap_fragment>', /* glsl */`
-      reflectedLight.indirectDiffuse *= vTint.a; reflectedLight.indirectSpecular *= vTint.a * vTint.a;
+      reflectedLight.directDiffuse *= vClear; reflectedLight.directSpecular *= vClear; reflectedLight.indirectDiffuse *= mix( 1.0, vTint.a, 0.6 ); reflectedLight.indirectSpecular *= vTint.a * vTint.a;
       // Keep the gold highlight visible across town without washing out
       // the roof and dark glass when the camera comes down to the street.
       float glow = vState.y * mix( 0.11, 1.0, smoothstep( 260.0, 650.0, length( vViewPosition ) ) );
       totalEmissiveRadiance += vec3( 1.0, 0.62, 0.22 ) * glow * ( 0.16 + 0.35 * pow( 1.0 - saturate( dot( normal, normalize( vViewPosition ) ) ), 2.0 ) );`)
       .replace('vec3 outgoingLight = totalDiffuse + totalSpecular + totalEmissiveRadiance;', 'vec3 outgoingLight = totalDiffuse + totalSpecular + totalEmissiveRadiance; outgoingLight = mix( outgoingLight, vec3( dot( outgoingLight, vec3( 0.3, 0.55, 0.15 ) ) ) * vec3( 1.02, 1.0, 0.96 ), vState.z );')
-      .replace('#include <tonemapping_fragment>', 'gl_FragColor.rgb = haze( gl_FragColor.rgb, vWorld );\n#include <tonemapping_fragment>');
+      .replace('#include <tonemapping_fragment>', `float around = dot( totalDiffuse + totalSpecular, vec3( 0.3, 0.55, 0.15 ) ); around = clamp( dot( reflectedLight.indirectDiffuse + reflectedLight.indirectSpecular, vec3( 0.3, 0.55, 0.15 ) ) / max( around, 1e-4 ), 0.0, 1.0 );
+        gl_FragColor.rgb = haze( gl_FragColor.rgb, vWorld );\n#include <tonemapping_fragment>\ngl_FragColor.a = 1.0 - 0.75 * around; if ( uPlan > 0.5 ) gl_FragColor = vec4( max( diffuseColor.rgb, 0.0 ), vWorld.y );`);
   };
   material.customProgramCacheKey = () => 'town';
   return material;
@@ -123,7 +140,7 @@ export class TownMaterial extends THREE.MeshStandardMaterial {
   /** `moves` is 'gait' for the everyday town on its feet and 'players' for the people of the photographs. */
   constructor(skins, state, signs = null, moves = null, matter = MATTER) {
     super({ fog: false }); this.defines.USE_LIVE = 1; if (moves) this.defines['USE_' + moves.toUpperCase()] = 1;
-    this.userData.uniforms = { uWalls: { value: skins.color }, uRelief: { value: skins.relief }, uState: { value: state }, uSigns: { value: signs }, uMatter: { value: matter.map((m) => new THREE.Vector4(...m)) }, ...(moves === 'players' && { uPlayers: { value: null } }) };
+    this.userData.uniforms = { uWalls: { value: skins.color }, uRelief: { value: skins.relief }, uState: { value: state }, uSigns: { value: signs }, uMatter: { value: [...matter, LEAVES].map((m) => new THREE.Vector4(...m)) }, ...(moves === 'players' && { uPlayers: { value: null } }) };
     patch(this);
   }
 }
@@ -149,6 +166,18 @@ export function depthMaterial(state) {
       .replace('#include <begin_vertex>', '#include <begin_vertex>\n{ vec4 q = texelFetch( uState, ivec2( int( meta.y + 0.5 ), 0 ), 0 ); transformed.y = mix( q.w, transformed.y, q.x ); }');
   };
   m.customProgramCacheKey = () => 'town-depth';
+  return m;
+}
+
+/** Depth pass for trees, whose leaves let the sun through between them. */
+export function leafShadow() {
+  const m = new THREE.MeshDepthMaterial();
+  m.onBeforeCompile = (s) => {
+    s.uniforms.uLeaves = air.uLeaves;
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 meta; varying vec3 vLeaf;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvLeaf = vec3( uv, meta.x );');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D uLeaves; varying vec3 vLeaf;').replace('#include <map_fragment>', 'if ( vLeaf.z > 16.5 && texture2D( uLeaves, vLeaf.xy ).a < 0.4 ) discard;');
+  };
+  m.customProgramCacheKey = () => 'leaf-depth';
   return m;
 }
 

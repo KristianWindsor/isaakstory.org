@@ -13,9 +13,9 @@
 
 ## The 3D town
 
-- **Starting.** The pictures of the walls and the ground take the longest to arrive and unpack. `skins` in [materials.js](../website/eureka/js/materials.js) does that in a worker while the page builds the town. Meanwhile the graphics card prepares its programs with the stand-ins of `rehearse` in [main.js](../website/eureka/js/main.js). A new material for the town, its people or its wagons needs a stand-in too, or the first picture waits for it.
+- **Starting.** The pictures of the walls and the ground take the longest to arrive and unpack. `skins` in [materials.js](../website/eureka/js/materials.js) does that in a worker while the page builds the town. Meanwhile the graphics card prepares its programs with the stand-ins of `rehearse` in [main.js](../website/eureka/js/main.js). A new material for the town, its people or its wagons needs a stand-in too, or the first picture waits for it. A shader over a whole picture, such as the sky's, uses `Wash` in [wash.js](../website/eureka/js/wash.js) and is prepared as soon as it exists.
 - **Finding places for people** means trying thousands of spots. Whatever checks a spot, like `inTraffic` in [life.js](../website/eureka/js/life.js) and `spots` in [players.js](../website/eureka/js/players.js), should look only at what stands nearby.
-- **Drawing.** Three.js skips whatever is out of sight, but it can't tell where people and wagons have moved to. `muster` in life.js tells it every frame, for the meshes in `life.parties`. A new mesh of them belongs on that list, or it vanishes when they leave the place where they started. The ground is drawn after the town, because it takes the most work and buildings hide much of it.
+- **Drawing.** Three.js skips whatever is out of sight, but it can't tell where people and wagons have moved to. `muster` in life.js tells it every frame, for the meshes in `life.parties`. A new mesh of them belongs on that list, or it vanishes when they leave the place where they started. The ground is drawn after the town, because it takes the most work and buildings hide much of it. [What else happens in a frame](eureka.md#light-sky-and-ground) is in the town's guide.
 
 ## Site icons
 
@@ -48,12 +48,10 @@ rmdir "$build"
 
 Articles and chapters show the copy in `website/img/screen/` of a photograph or map over 250 KB, and a click opens the full scan. The 3D town compares the full scans themselves. Run `scripts/shrink-photos.sh` after adding a picture. After replacing one, delete its old copy first, because nothing notices that it's out of date. Keep using the scan's address in Markdown.
 
-Phones load half-size copies of the 3D town's textures. After changing one in `website/eureka/textures/`, make its copy again:
+Phones load half-size copies of the 3D town's textures. `scripts/build-eureka-ground.py` makes those of the ground. After changing the walls in `website/eureka/textures/`, make their copies again:
 
 ```sh
 cd website/eureka/textures
-for name in walls ground; do
-    cwebp -q 80 -m 6 -resize 1024 0 $name.webp -o $name-small.webp
-    cwebp -q 80 -m 6 -resize 1024 0 $name-height.webp -o $name-small-height.webp
-done
+cwebp -q 80 -m 6 -resize 1024 0 walls.webp -o walls-small.webp
+cwebp -q 80 -m 6 -resize 1024 0 walls-height.webp -o walls-small-height.webp
 ```

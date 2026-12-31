@@ -151,7 +151,15 @@ export class Mesher {
     let nx = (b[1] - a[1]) * (d[2] - a[2]) - (b[2] - a[2]) * (d[1] - a[1]);
     let ny = (b[2] - a[2]) * (d[0] - a[0]) - (b[0] - a[0]) * (d[2] - a[2]);
     let nz = (b[0] - a[0]) * (d[1] - a[1]) - (b[1] - a[1]) * (d[0] - a[0]);
-    const l = Math.hypot(nx, ny, nz) || 1; nx /= l; ny /= l; nz /= l;
+    let l = Math.hypot(nx, ny, nz);
+    if (l < 1e-6) { // The first three corners lie on a line, so go by all of them.
+      for (let i = 2; i < pts.length; i++) {
+        const [px, py, pz] = pts[i - 1], [qx, qy, qz] = pts[i];
+        nx += (py - a[1]) * (qz - a[2]) - (pz - a[2]) * (qy - a[1]); ny += (pz - a[2]) * (qx - a[0]) - (px - a[0]) * (qz - a[2]); nz += (px - a[0]) * (qy - a[1]) - (py - a[1]) * (qx - a[0]);
+      }
+      l = Math.hypot(nx, ny, nz) || 1;
+    }
+    nx /= l; ny /= l; nz /= l;
     const first = this.n;
     for (let i = 0; i < pts.length; i++) this.v(pts[i][0], pts[i][1], pts[i][2], nx, ny, nz, uvs[i][0] / TILE, uvs[i][1] / TILE, layer, c, Array.isArray(ao) ? ao[i] : ao);
     for (let i = 2; i < pts.length; i++) this.t(first, first + i - 1, first + i);

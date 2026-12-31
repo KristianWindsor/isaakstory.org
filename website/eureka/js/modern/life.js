@@ -32,7 +32,7 @@ export class Life extends THREE.Group {
     this.hard = hardness(ground.textures[0]); this.loose = hardness(ground.textures[0], 1);
     this.trees = new Trees((x, z) => this.h(x, z), [...survey.trees.map((t) => this.root(t)), ...evergreens()], { small, free: (x, z) => !built.site.at(x, z) });
     this.fleet = new Fleet((x, z) => this.h(x, z), { small });
-    this.add(this.trees, this.moving, this.staged);
+    this.add(this.trees, this.moving, this.staged); this.planted = this.trees;
     // cars park clear of tanks, poles and grown trees; a bush gives way to anyone
     this.fixtures.push(...built.things, ...this.trees.spots.filter((q) => q.tall > 14));
     this.park(); this.drive(); const signs = this.furnish(); this.crowd();

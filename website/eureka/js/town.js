@@ -50,6 +50,7 @@ export class Town extends THREE.Group {
     if (yard) cells.set('cemetery', yard);
     signs.texture.needsUpdate = true; this.state.needsUpdate = true; this.site = builder.site; this.smoke = builder.smoke; this.levels = builder.levels;
     this.material = new TownMaterial(trades.skins || skins, this.state, signs.texture, null, trades.matter); this.depth = depthMaterial(this.state); this.triangles = 0;
+    this.material.shadowSide = THREE.DoubleSide; // A wall by itself is too close to the ground at its foot to shade it. The wall across from it isn't.
     for (const m of cells.values()) {
       if (!m.m) continue;
       const mesh = new THREE.Mesh(m.geometry(), this.material);

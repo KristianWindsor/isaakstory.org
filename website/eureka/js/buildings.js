@@ -560,7 +560,12 @@ export class Builder {
     if (look.flat || wide > 46) {
       for (const r of rects) { const dd = dir[0] === 'u' ? r[2] - r[0] : r[3] - r[1], s = Math.min(0.04, 2.4 / dd); leanTo(m, f, r, body + 0.9, dir, s, { ...roofLook, roof: look.flat ? look.roof : L.composition }, { over: 0.4 }); }
       crest = body + 0.9;
-    } else for (const r of rects) crest = Math.max(crest, gable(m, f, r, body, dir[0], Math.min(0.42, 7.5 / (wide / 2)), roofLook, { over: 0.6, rake: 0.5, cut: dir === 'u+' || dir === 'v+' ? [0, 0.52] : [0.52, 0] }));
+    } else {
+      // The front hides the gable behind it. Leave that out, or the two would flicker in the same plane.
+      const far = dir === 'u+' || dir === 'v+', [a, c] = dir[0] === 'u' ? [0, 1] : [1, 0], ends = f.poly([front.p, front.q]), [low, high] = [Math.min(ends[0][c], ends[1][c]), Math.max(ends[0][c], ends[1][c])];
+      const pitch = Math.min(0.42, 7.5 / (wide / 2)), rise = (r) => pitch * (r[c + 2] - r[c]) / 2, hidden = (r) => rise(r) <= (info.cornice ? info.cornice - body : 6.5) && Math.abs(r[far ? a + 2 : a] - ends[0][a]) < 0.3 && r[c] > low - 0.5 && r[c + 2] < high + 0.5;
+      for (const r of rects) crest = Math.max(crest, gable(m, f, r, body, dir[0], pitch, roofLook, { over: 0.6, rake: 0.5, ends: hidden(r) ? [far, !far] : [true, true], cut: far ? [0, 0.52] : [0.52, 0] }));
+    }
     for (const w of fronts) this.front(info, w, w === front, crest, body, n);
     // rear and side openings
     for (const w of list) {

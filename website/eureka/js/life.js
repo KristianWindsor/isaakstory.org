@@ -3,15 +3,19 @@
 import * as THREE from 'three';
 import { LAYER as L, Cuts, Mesher, rgb, lerp, clamp, bounds, area, seeded, shade, distanceToEdge, inside } from './kit.js';
 import { figure, wheelFigure, RIGS } from './figures.js';
-import { TownMaterial, darkness, stateTexture, air, HAZE } from './materials.js';
+import { TownMaterial, darkness, leafShadow, stateTexture, air, HAZE } from './materials.js';
 import { Bustle } from './bustle.js';
 import { LiveShadow } from './light.js';
 import { Players } from './players.js';
 import { reserve, stage } from './scenes.js';
 import { Signs } from './signs.js';
 import { post, tree as standing } from './things.js';
+import { twigs } from './foliage.js';
+import { bounced } from './bounce.js';
 
 const HORSES = [0x6b4226, 0x5a3620, 0x7d4a28, 0x3a2b22, 0x4c3324, 0xa49a8c, 0x8a5a33, 0x2f2622], COATS = [0x3b3a3f, 0x2f3238, 0x4a3b30, 0x5a4a3a, 0x3f4a50, 0x6b5a45, 0x2b2a2a, 0x57504a], DRESS = [0x5b3f45, 0x44525f, 0x6a5648, 0x3e4a42, 0x7a6a58, 0x4b4354, 0x837262], CARS = [0x7c4636, 0x86503c, 0x6b3f33, 0x8a5a44];
+/** Is something in the picture, along with all that it belongs to? */
+const shows = (q) => !q || (q.visible && shows(q.parent));
 /** How busy each survey month is. Wagons crowd the grain market in the 1892 photograph; autos stand in their own sheds on the maps from 1913. */
 const DAYS = {
   1893: { grain: 24, hitched: 9, movers: ['grain', 'empty', 'grain', 'heaped', 'buggy'], parked: ['empty', 'grain', 'buggy', 'heaped'], people: 74, cars: 9, smoke: 0.55, trees: 0 },
@@ -46,7 +50,7 @@ export class Life extends THREE.Group {
     this.put(survey.year >= 1913 ? 'auto' : 'saddle', -64, 31, Math.cos(.105), Math.sin(.105), { color: 0x995435 });
     this.put('saddle', 63, 31, -1, 0, { color: 0x75422c });
     this.market(day); this.streets(day); this.railway(day); this.crowd(day); this.traffic(day);
-    const extra = new Mesher(12000), cuts = new Cuts(extra); this.poles(extra, cuts, survey, town); this.trees(extra, cuts, town); if (extra.m) { const mesh = new THREE.Mesh(extra.geometry(), this.plain); mesh.castShadow = mesh.receiveShadow = true; this.add(mesh); cuts.on(mesh); }
+    const extra = new Mesher(12000), cuts = new Cuts(extra); this.poles(extra, cuts, survey, town); this.trees(extra, cuts, town); if (extra.m) { const mesh = new THREE.Mesh(extra.geometry(), this.plain); mesh.customDepthMaterial = this.leafy = leafShadow(); mesh.castShadow = mesh.receiveShadow = true; this.add(mesh); cuts.on(mesh); this.planted = mesh; }
     this.rooted = [...cuts.things, ...builtTown.things]; // poles, trees, fences and tanks, which people walk round
     this.signs.texture.needsUpdate = true; for (const s of scenes) this.bustle.rounds(s, this.photographed.get(s.view)); this.bustle.stretches(); this.build(); stage(this, scenes, photos); this.fixtures.push(...builtTown.things, ...cuts.things); this.smoke = new Smoke(this.stacks(builtTown, day)); this.add(this.smoke); this.muster();
   }
@@ -234,7 +238,7 @@ export class Life extends THREE.Group {
   punctual(scene, seconds) { return this.bustle.punctual(scene, seconds) && this.players.punctual(scene, seconds); }
   /** Draw the shadows of all that move, before the picture itself. */
   prepare(renderer, camera, sun, focus) {
-    const high = camera.position.y - this.h(camera.position.x, camera.position.z), list = this.casting.filter(mesh => mesh.visible && mesh.parent.visible);
+    const high = camera.position.y - this.h(camera.position.x, camera.position.z), list = this.casting.filter(shows);
     if (high > 420 || !list.length || !focus) { LiveShadow.off(); return; }
     this.shadow ??= new LiveShadow(this.density < 1 ? 1024 : 2048);
     this.shadow.draw(renderer, sun, { ...focus, y: this.h(focus.x, focus.z) }, list);
@@ -351,7 +355,7 @@ export class Life extends THREE.Group {
     a.needsUpdate = true;
   }
   stacks(town, day) { const rnd = seeded('smoke' + this.survey.year), out = town.smoke.filter((s) => rnd() < ((s.size || 1) > 1.4 ? 1 : day.smoke)).slice(0, 260); if (this.engineAt) { const [x, z, dx, dz] = this.engineAt; out.push({ x: x - dx * 15, z: z - dz * 15, y: this.h(x, z) + 14.6, size: 2 }); } return out; }
-  dispose() { this.traverse((o) => { if (o !== this && o.geometry) o.geometry.dispose(); if (o.isInstancedMesh) o.dispose(); }); this.material.dispose(); this.plain.dispose(); this.acting.dispose(); this.darkGait.dispose(); this.darkPlayers.dispose(); this.players.dispose(); this.shadow?.dispose(); this.state.dispose(); this.signs.texture.dispose(); this.smoke.material.dispose(); this.wires.material.dispose(); this.blobs.material.dispose(); }
+  dispose() { this.traverse((o) => { if (o !== this && o.geometry) o.geometry.dispose(); if (o.isInstancedMesh) o.dispose(); }); this.material.dispose(); this.plain.dispose(); this.leafy?.dispose(); this.acting.dispose(); this.darkGait.dispose(); this.darkPlayers.dispose(); this.players.dispose(); this.shadow?.dispose(); this.state.dispose(); this.signs.texture.dispose(); this.smoke.material.dispose(); this.wires.material.dispose(); this.blobs.material.dispose(); }
 }
 
 /** Chimney smoke: puffs that rise, drift with the wind and thin out. */
@@ -359,11 +363,11 @@ class Smoke extends THREE.Mesh {
   constructor(stacks) {
     const puffs = 7, n = stacks.length * puffs, g = new THREE.InstancedBufferGeometry(), at = new Float32Array(n * 4), age = new Float32Array(n * 2); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0]), 3)); g.setIndex([0, 1, 2, 0, 2, 3]);
     stacks.forEach((s, i) => { for (let k = 0; k < puffs; k++) { const j = i * puffs + k; at.set([s.x, s.y, s.z, s.size || 1], j * 4); age.set([k / puffs + ((i * 0.37) % 1) / puffs, (i * 0.618 + k * 0.31) % 1], j * 2); } }); g.setAttribute('at', new THREE.InstancedBufferAttribute(at, 4)); g.setAttribute('age', new THREE.InstancedBufferAttribute(age, 2)); g.instanceCount = n;
-    super(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { ...air, uWind: { value: new THREE.Vector2(5, -2.2) }, uAlpha: { value: 1 } },
+    super(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { ...air, uHeaven: bounced.uHeaven, uWind: { value: new THREE.Vector2(5, -2.2) }, uAlpha: { value: 1 } },
       vertexShader: /* glsl */`attribute vec4 at; attribute vec2 age; uniform float uTime, uAlpha; uniform vec2 uWind; varying vec2 vUv; varying float vA, vS; varying vec3 vWorld;
         void main() { float t = fract( age.x + uTime * 0.055 ), s = at.w; vec3 p = at.xyz + vec3( uWind.x * t * 9.0, ( 1.0 - exp( - t * 2.4 ) ) * 17.0 * sqrt( s ), uWind.y * t * 9.0 ); p.xz += sin( vec2( 3.1, 4.7 ) * t * 3.0 + age.y * 6.28 ) * t * 3.0; float r = ( 0.55 + t * 5.2 ) * s; vec4 v = viewMatrix * vec4( p, 1.0 ); v.xy += position.xy * r; vUv = position.xy; vS = age.y; vWorld = p; vA = uAlpha * smoothstep( 0.0, 0.06, t ) * pow( 1.0 - t, 1.6 ) * 0.36; gl_Position = projectionMatrix * v; }`,
-      fragmentShader: /* glsl */`varying vec2 vUv; varying float vA, vS; varying vec3 vWorld; uniform sampler2D uNoise; uniform float uTime; ${HAZE}
-        void main() { float n = texture2D( uNoise, vUv * 0.16 + vS * 7.0 ).r, d = length( vUv ) + ( n - 0.5 ) * 0.7, a = vA * smoothstep( 1.0, 0.15, d ); if ( a < 0.004 ) discard; vec3 c = mix( vec3( 0.36, 0.35, 0.35 ), vec3( 0.78, 0.76, 0.74 ), clamp( 0.45 + vUv.y * 0.35 + ( n - 0.5 ), 0.0, 1.0 ) ); gl_FragColor = vec4( haze( c, vWorld ), a );
+      fragmentShader: /* glsl */`varying vec2 vUv; varying float vA, vS; varying vec3 vWorld; uniform sampler2D uNoise; uniform float uTime; uniform vec3 uSunlight, uHeaven; ${HAZE}
+        void main() { float n = texture2D( uNoise, vUv * 0.16 + vS * 7.0 ).r, d = length( vUv ) + ( n - 0.5 ) * 0.7, a = vA * smoothstep( 1.0, 0.15, d ); if ( a < 0.004 ) discard; vec3 c = mix( vec3( 0.36, 0.35, 0.35 ), vec3( 0.78, 0.76, 0.74 ), clamp( 0.45 + vUv.y * 0.35 + ( n - 0.5 ), 0.0, 1.0 ) ); gl_FragColor = vec4( haze( c * ( uSunlight * 0.2 + uHeaven ), vWorld ), a );
           #include <tonemapping_fragment>
           #include <colorspace_fragment>
         }` })); this.frustumCulled = false; this.renderOrder = 8;
@@ -378,18 +382,8 @@ function tree(m, key, x, y, z, h, year, { wide = 1, lean = [0, 0], forks = 4, ba
   const rnd = seeded('tree-' + key), leaf = seeded('leaf-' + key), kind = Math.floor(leaf() * 5);
   const bark = rgb(rnd.pick([0x715745, 0x544638, 0x766155]));
   const leaves = rgb(year === 1898 ? [0xbc792b, 0xd3a346, 0x9c7438][kind % 3] : [0x697d36, 0x576c37, 0x869044, 0x778446, 0x536635][kind]);
-  const spread = Math.sqrt(wide), cluster = ([a, b, c]) => {
-    const color = shade(leaves, leaf.range(.77, 1.18)), radius = h * leaf.range(.08, .15) * spread, ring = [];
-    for (let i = 0; i < 6; i++) {
-      const angle = i * Math.PI / 3, d = radius * leaf.range(.8, 1.2);
-      ring.push([a + Math.cos(angle) * d * spread, b + radius * leaf.range(-.4, .4), c + Math.sin(angle) * d * spread]);
-    }
-    for (let i = 0; i < 6; i++) {
-      const p = ring[i], q = ring[(i + 1) % 6], uv = [[0, 0], [3, 0], [1, 3]];
-      m.face([q, p, [a, b + radius * 1.3, c]], uv, L.paint, color);
-      m.face([p, q, [a, b - radius, c]], uv, L.paint, color, .7);
-    }
-  };
+  const spread = Math.sqrt(wide), crown = { at: [x + lean[0] * h * .6, y + h * .62, z + lean[1] * h * .6], wide: h * .36 * spread, tall: h * .38 };
+  const cluster = end => twigs(m, end, h * leaf.range(.085, .15) * spread, shade(leaves, leaf.range(.8, 1.16)), leaf, crown);
   let first = 0; for (let i = 0; i < forks; i++) first += .76 ** i; // the limbs add up to the height, however often they divide
   first = h * .8 / first;
   const grow = (p, [a, b, c], long, r, depth) => {

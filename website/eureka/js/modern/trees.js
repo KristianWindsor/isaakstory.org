@@ -1,6 +1,8 @@
 // The trees of 2026. Place, height, spread and whether a tree is an evergreen are read from the air; branches and leaves are made up.
 import * as THREE from 'three';
-import { air, HAZE } from '../materials.js';
+import { air, CLOUDED, HAZE } from '../materials.js';
+import { AROUND, bounced } from '../bounce.js';
+import { twig } from '../foliage.js';
 import { clamp, lerp, seeded } from '../kit.js';
 import { FlyingCopy } from '../loose.js';
 import { tree } from '../things.js';
@@ -10,14 +12,8 @@ const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = new THREE.Vector3
 /** A picture of leaves with gaps between them: broad leaves on the left half, needles on the right, bark along the top. */
 function leaves(size) {
   const c = document.createElement('canvas'); c.width = size * 2; c.height = size; const g = c.getContext('2d'), rnd = seeded('leaves');
-  const spray = (cx, cy, r, n, long, wide, tone) => {
-    for (let i = 0; i < n; i++) {
-      const a = rnd() * 6.283, d = Math.sqrt(rnd()) * r * (.72 + .28 * Math.sin(a * 5 + cx)), x = cx + Math.cos(a) * d, y = cy + Math.sin(a) * d, l = tone * lerp(.62, 1.12, rnd()) * (1 - .22 * (y - cy) / r);
-      g.save(); g.translate(x, y); g.rotate(rnd() * 6.283); g.fillStyle = `rgb(${200 * l | 0},${226 * l | 0},${150 * l | 0})`; g.beginPath(); g.ellipse(0, 0, long, wide, 0, 0, 7); g.fill(); g.restore();
-    }
-  };
   const s = size;
-  for (const [x, y, r, n] of [[.5, .5, .40, 420], [.3, .4, .2, 130], [.68, .34, .2, 130], [.62, .7, .2, 130], [.32, .68, .19, 120]]) spray(x * s, y * s, r * s, n, s * .034, s * .019, 1);
+  twig(g, 0, s, rnd, { leaves: 640, long: .029, color: [200, 226, 150] });
   // a bough of needles reaching out from the trunk at the left
   g.lineCap = 'round';
   for (let i = 0; i < 1500; i++) {
@@ -110,24 +106,25 @@ function bush(seed, h, r, near) {
 function material(map) {
   const m = new THREE.MeshStandardMaterial({ map, alphaTest: .42, side: THREE.DoubleSide, roughness: .82, metalness: 0, fog: false });
   m.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, air);
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float deep; uniform float uTime; varying float vDeep, vLeaf, vTone; varying vec3 vWorld;')
+    Object.assign(s.uniforms, air, bounced);
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float deep; uniform float uTime, uCloud; uniform sampler2D uLand, uNoise; uniform vec4 uPlot; varying float vDeep, vLeaf, vTone, vAbove, vClear; varying vec3 vWorld;' + CLOUDED)
       .replace('#include <begin_vertex>', `#include <begin_vertex>
         vDeep = deep; vLeaf = step( -0.5, uv.x ); vTone = uv.y;
         #ifdef USE_INSTANCING
           vec3 root = instanceMatrix[ 3 ].xyz; float sway = sin( uTime * 1.1 + root.x * 0.05 + root.z * 0.07 ) + 0.5 * sin( uTime * 2.7 + position.x * 0.9 + root.z );
           transformed.xz += vec2( 0.10, 0.05 ) * sway * position.y * 0.055; transformed += normal * 0.05 * vLeaf * sin( uTime * 4.1 + dot( position, vec3( 1.7, 2.3, 1.3 ) ) );
         #endif`)
-      .replace('#include <project_vertex>', 'vec4 at = vec4( transformed, 1.0 );\n#ifdef USE_INSTANCING\n at = instanceMatrix * at;\n#endif\nvWorld = ( modelMatrix * at ).xyz;\n#include <project_vertex>');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vDeep, vLeaf, vTone; varying vec3 vWorld; uniform sampler2D uNoise;' + HAZE)
+      .replace('#include <project_vertex>', 'vec4 at = vec4( transformed, 1.0 );\n#ifdef USE_INSTANCING\n at = instanceMatrix * at;\n#endif\nvWorld = ( modelMatrix * at ).xyz; vAbove = vWorld.y - textureLod( uLand, ( vWorld.xz - uPlot.xy ) * uPlot.zw, 0.0 ).a; vClear = clouded( vWorld.xz );\n#include <project_vertex>');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vDeep, vLeaf, vTone, vAbove, vClear; varying vec3 vWorld; uniform sampler2D uNoise; uniform float uPlan; uniform vec3 uSunlight;' + HAZE + AROUND)
       .replace('#include <map_fragment>', `vec4 leaf = vLeaf > 0.5 ? texture2D( map, vMapUv ) : vec4( 1.0 ); vec3 seen = cameraPosition - vWorld, flat_ = normalize( cross( dFdx( vWorld ), dFdy( vWorld ) ) ); float facing = smoothstep( 0.06, 0.34, abs( dot( flat_, normalize( seen ) ) ) );
         diffuseColor.a = leaf.a * ( vLeaf > 0.5 ? mix( 1.0, facing, 1.0 - smoothstep( 60.0, 160.0, length( seen ) ) ) * smoothstep( 3.0, 9.0, length( seen ) - 4.0 * leaf.g ) : 1.0 ); float mottle = texture2D( uNoise, vWorld.xz * 0.045 + vWorld.y * 0.031 ).g;
         diffuseColor.rgb = vLeaf > 0.5 ? leaf.rgb * ( 0.82 + 0.36 * mottle ) : vec3( 0.145, 0.118, 0.092 ) * ( 0.7 + 0.6 * texture2D( uNoise, vec2( atan( vWorld.x, vWorld.z ) * 3.0 + vWorld.x, vWorld.y * 0.12 ) ).r );`)
       .replace('#include <color_fragment>', '#ifdef USE_COLOR\nif ( vLeaf > 0.5 ) diffuseColor.rgb *= vColor.rgb;\n#endif')
       // leaves keep the light of their crown whichever way the card faces, and glow a little with the sun behind them
       .replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nif ( ! gl_FrontFacing ) normal = - normal;')
-      .replace('#include <aomap_fragment>', 'float shut = 1.0 - vDeep * 0.95; reflectedLight.indirectDiffuse *= shut; reflectedLight.indirectSpecular *= 0.35 * shut; reflectedLight.directSpecular *= 0.4; reflectedLight.directDiffuse *= mix( 1.0, shut, 0.6 );\n#ifdef USE_COLOR\ntotalEmissiveRadiance += vLeaf * diffuseColor.rgb * vec3( 0.95, 1.0, 0.45 ) * 0.42 * pow( max( dot( normalize( vWorld - cameraPosition ), uSun ), 0.0 ), 3.0 ) * shut;\n#endif')
-      .replace('#include <tonemapping_fragment>', 'gl_FragColor.rgb = haze( gl_FragColor.rgb, vWorld );\n#include <tonemapping_fragment>');
+      .replace('#include <lights_fragment_maps>', 'float open; vec3 turned = normalize( ( vec4( normal, 0.0 ) * viewMatrix ).xyz ), lamp = glow( plot( vWorld + turned * 6.0, vAbove + 9.0 ), turned, open ); irradiance += PI * lamp; radiance += lamp;')
+      .replace('#include <aomap_fragment>', 'float shut = 1.0 - vDeep * 0.95; reflectedLight.indirectDiffuse *= shut; reflectedLight.indirectSpecular *= 0.35 * shut; reflectedLight.directSpecular *= 0.4; reflectedLight.directDiffuse *= mix( 1.0, shut, 0.6 ) * vClear;\n#ifdef USE_COLOR\ntotalEmissiveRadiance += vLeaf * diffuseColor.rgb * vec3( 0.95, 1.0, 0.45 ) * uSunlight * 0.10 * pow( max( dot( normalize( vWorld - cameraPosition ), uSun ), 0.0 ), 3.0 ) * shut;\n#endif')
+      .replace('#include <tonemapping_fragment>', 'gl_FragColor.rgb = haze( gl_FragColor.rgb, vWorld );\n#include <tonemapping_fragment>\ngl_FragColor.a = 1.0; if ( uPlan > 0.5 ) gl_FragColor = vec4( max( diffuseColor.rgb, 0.0 ), vWorld.y );');
   };
   m.customProgramCacheKey = () => 'modern-tree';
   return m;
