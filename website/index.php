@@ -343,7 +343,7 @@ if ($contentFile !== null) {
         // listed here. If the mouse comes near a link first, its page goes first. See docs/loading.md.
         const links = [...document.querySelectorAll('.entry a')], fetched = new Map();
         const get = (address, signal) => fetch(address, { priority: 'low', signal });
-        let leaving = false;
+        let leaving = false, pictures;
 
         /** The styles, scripts, data and pictures that a page's own HTML lists for a screen like this one. */
         async function contents(address, signal) {
@@ -354,12 +354,11 @@ if ($contentFile !== null) {
             return [...new Set(fitting.map(file => new URL(file.getAttribute('href') ?? file.getAttribute('src'), address).href))];
         }
 
-        /** Only a few files at a time, so that the pictures on this page can overtake them. */
+        /** Everything that a page starts with, once this page has its own pictures */
         async function fetchPage(address, signal) {
             const files = await contents(address, signal);
-            await Promise.all(Array.from({ length: 6 }, async () => {
-                while (files.length) await (await get(files.shift(), signal)).arrayBuffer();
-            }));
+            await pictures;
+            await Promise.all(files.map(async file => (await get(file, signal)).arrayBuffer()));
         }
         function ahead({ href }) {
             if (!fetched.has(href)) {
@@ -377,8 +376,8 @@ if ($contentFile !== null) {
             // After loading, and again when the visitor comes back to this page
             addEventListener('pageshow', async () => {
                 leaving = false;
-                // The pictures further down this page come first.
-                await Promise.all(Array.from(document.images, picture => { picture.loading = 'eager'; return picture.decode().catch(() => {}); }));
+                // Load the pictures further down this page now, not only when the visitor scrolls there.
+                pictures = Promise.all(Array.from(document.images, picture => { picture.loading = 'eager'; return picture.decode().catch(() => {}); }));
                 for (const link of links) if (!leaving) await ahead(link);
             });
             // Whoever clicks on a link needs the whole connection for that page.

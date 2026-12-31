@@ -45,6 +45,15 @@ foreach (['/style.css' => true, '/eureka/js/main.js' => true, '/home/eureka.webp
     check(str_contains(get($path, 'Accept-Encoding: gzip')[1], 'Content-Encoding: gzip') === $text, "$path has the wrong compression");
 }
 
+// A browser goes on with a picture that was cut off only if its mark is exact and the server sends just the rest
+$picture = '/home/eureka.webp';
+$contents = file_get_contents("website$picture");
+check(preg_match('~^ETag: ("\w+")~m', get($picture)[1], $tag) === 1, "$picture has no exact mark of its contents");
+[$status, $headers, $body] = get($picture, "Range: bytes=1000-\r\nIf-Range: $tag[1]");
+check($status === 206 && $body === substr($contents, 1000), "$picture can't be resumed");
+check(str_contains($headers, 'Content-Range: bytes 1000-' . strlen($contents) - 1 . '/' . strlen($contents)), "the rest of $picture has the wrong range");
+check(get($picture, "Range: bytes=1000-\r\nIf-Range: \"0\"")[2] === $contents, "$picture is resumed although it has changed");
+
 // The main pages, encyclopedia and interactive pages each have their own HTML head.
 function checkIcons(string $page, string $html): void
 {

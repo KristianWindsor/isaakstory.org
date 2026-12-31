@@ -45,22 +45,22 @@ function serveFile(string $file, string $type, string $otherwise = 'no-cache'): 
         return;
     }
     $size = filesize($file);
-    if ($text) {
-        header("Content-Length: $size");
-        readfile($file);
-        return;
-    }
     // If a click cuts off a picture, the browser keeps what it has and asks only for the rest
-    header('Accept-Ranges: bytes');
-    [$start, $end] = [0, $size - 1];
-    if (preg_match('~^bytes=(\d+)-(\d*)$~', $_SERVER['HTTP_RANGE'] ?? '', $range) && $range[1] < $size && ($_SERVER['HTTP_IF_RANGE'] ?? "\"$hash\"") === "\"$hash\"") {
-        $start = (int) $range[1];
-        $end = $range[2] === '' ? $end : max($start, min($end, (int) $range[2]));
-        http_response_code(206);
-        header("Content-Range: bytes $start-$end/$size");
+    if (!$text) {
+        header('Accept-Ranges: bytes');
+        $same = ($_SERVER['HTTP_IF_RANGE'] ?? "\"$hash\"") === "\"$hash\"";
+        if ($same && preg_match('~^bytes=(\d+)-(\d*)$~', $_SERVER['HTTP_RANGE'] ?? '', $range) && $range[1] < $size) {
+            $start = (int) $range[1];
+            $end = $range[2] === '' ? $size - 1 : max($start, min($size - 1, (int) $range[2]));
+            http_response_code(206);
+            header("Content-Range: bytes $start-$end/$size");
+            header('Content-Length: ' . ($end - $start + 1));
+            echo file_get_contents($file, offset: $start, length: $end - $start + 1);
+            return;
+        }
     }
-    header('Content-Length: ' . ($end - $start + 1));
-    echo file_get_contents($file, offset: $start, length: $end - $start + 1);
+    header("Content-Length: $size");
+    readfile($file);
 }
 
 // Compressing three.js takes longer than everything else in a request, so do it once and keep the result
