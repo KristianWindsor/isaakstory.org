@@ -165,6 +165,6 @@ export function years(journey, year, { onPerson, onPlace }) {
             h('span', {}, h('b', {}, p.short + (year - p.years[0] > 0 ? `, ${p.years[0] === 1751 ? 'about ' : ''}${year - p.years[0]}` : ', born this year')), h('small', {}, stay ? journey.place.get(stay.place).name + '. ' + stay.text : 'Not followed here')))))),
         moving.length > 0 && h('h3', {}, 'On the way'),
         moving.length > 0 && h('ul', { className: 'legs' }, moving.filter(r => !r.alternative).map(r => h('li', {}, badge(r.certainty), r.title))),
-        links([[`Europe’s borders in ${year}`, `/borders/#${year}` + (year < 1815 ? '/pabianice' : year < 1862 ? '/kulm' : year < 1879 ? '/sofiental' : '')]]),
+        links([[`The world’s borders in ${year}`, `/borders/#${year}` + (year < 1815 ? '/pabianice' : year < 1862 ? '/kulm' : year < 1879 ? '/sofiental' : '')]]),
     ].filter(Boolean);
 }

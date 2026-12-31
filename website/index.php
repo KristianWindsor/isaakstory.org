@@ -331,10 +331,11 @@ if ($contentFile !== null) {
             <img src="/home/borders.webp" width="960" height="720" loading="lazy"
                  alt="Map of central Europe in 1805 above a year slider. Two members of the Isaak family stand over Pabianice, in the Kingdom of Prussia.">
             <div>
-                <h2><a href="/borders/">Europe’s Changing Borders</a></h2>
+                <h2><a href="/borders/">The World’s Changing Borders</a></h2>
                 <p>In little more than twenty years, Pabianice passed from Poland to Prussia,
-                    to Napoleon’s Duchy of Warsaw, and then to the tsar. Slide through three
-                    centuries to see who ruled the places the family left behind.</p>
+                    to Napoleon’s Duchy of Warsaw, and then to the tsar. Turn the globe and slide
+                    through three centuries to see who ruled each place the family lived, from
+                    Prussia to Dakota.</p>
             </div>
         </section>
     </main>

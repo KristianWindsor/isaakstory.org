@@ -81,25 +81,29 @@ h2 {
 }
 
 /* The map */
+/* The globe, with the names on a canvas of their own above it */
 #stage {
     position: relative;
-    height: 56vh;
-    height: 56svh;
-    min-height: 300px;
-    background: var(--sea);
+    height: 62vh;
+    height: 62svh;
+    min-height: 320px;
+    background: #efe7d6;
     overflow: hidden;
-}
-
-#map {
-    display: block;
-    width: 100%;
-    height: 100%;
-    cursor: grab;
     touch-action: none;
 }
 
-#map.dragging { cursor: grabbing; }
+#map, #names {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+#map { cursor: grab; touch-action: none; }
+#map:active { cursor: grabbing; }
 #map:focus-visible { outline-offset: -4px; }
+#names { pointer-events: none; }
 
 #loading {
     position: absolute;
@@ -112,9 +116,11 @@ h2 {
 
 #views {
     position: absolute;
+    z-index: 1;
     top: 12px;
     left: 12px;
     display: flex;
+    flex-wrap: wrap;
     max-width: calc(100% - 80px);
     background: var(--card);
     border: 1px solid var(--rule);
@@ -132,11 +138,12 @@ h2 {
     font-size: 14px;
 }
 
-#views button + button { border-left: 1px solid var(--rule); }
+#views button { border-right: 1px solid var(--rule); margin-right: -1px; }
 #views button:hover { background: var(--soft); }
 
 #zoom {
     position: absolute;
+    z-index: 1;
     top: 12px;
     right: 12px;
     display: grid;
@@ -362,6 +369,7 @@ h2 {
 #place li button[aria-current] { background: #f1e4cb; box-shadow: inset 3px 0 var(--accent); }
 #place li button[aria-current] > span:first-child { color: var(--dark); }
 #place small { display: block; color: var(--quiet); font: 13px/1.4 var(--sans); }
+#place .source { margin: 10px 0 0; color: var(--quiet); font: 13px/1.4 var(--sans); }
 
 #key { margin: 0; padding: 0; list-style: none; }
 #key li { display: flex; align-items: flex-start; gap: 12px; padding: 4px 0; font: 14px/1.4 var(--sans); }
@@ -375,7 +383,8 @@ h2 {
 @media (max-width: 460px) {
     header { gap: 14px; min-height: 52px; padding-block: 4px; }
     h1 { font-size: 18px; }
-    #views button { padding: 0 9px; font-size: 13px; }
+    #views { display: grid; grid-template-columns: repeat(3, auto); }
+    #views button { padding: 0 9px; font-size: 13px; border-bottom: 1px solid var(--rule); margin-bottom: -1px; }
     #views .long { display: none; }
 }
 

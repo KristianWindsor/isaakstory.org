@@ -7,7 +7,8 @@
     "at": [[1700, "Habsburg Monarchy"], [1804, "Austrian Empire"], [1867, "Austria-Hungary"], [1918, "Austria"]],
     "tr": [[1700, "Ottoman Empire"], [1922, "Turkey"]],
     "ro": [[1859, "United Principalities"], [1866, "Romania"]],
-    "se": [[1700, "Sweden"], [1814, "Sweden and Norway"], [1905, "Sweden"]]
+    "se": [[1700, "Sweden"], [1814, "Sweden and Norway"], [1905, "Sweden"]],
+    "us": [[1776, "United States"]]
   },
   "countries": [
     {
@@ -45,6 +46,12 @@
       "name": "Moldavia, Wallachia and Romania",
       "titles": [[1700, "Moldavia and Wallachia, two principalities under the sultan"], [1859, "United Principalities, under the sultan"], [1866, "Romania, a principality under the sultan"], [1878, "Principality of Romania"], [1881, "Kingdom of Romania"], [1947, "Romanian People’s Republic"], [1965, "Socialist Republic of Romania"], [1989, "Romania"]],
       "rulers": [[1859, "Alexandru Ioan Cuza, prince"], [1866, "Carol I, prince"], [1881, "Carol I, king"], [1914, "Ferdinand I, king"], [1927, "Michael I, king, under regents"], [1930, "Carol II, king"], [1940, "Michael I, king"], [1947, ""]]
+    },
+    {
+      "id": "us",
+      "name": "United States",
+      "titles": [[1700, "No United States. English colonies line the Atlantic coast"], [1707, "No United States. British colonies line the Atlantic coast"], [1776, "United States of America, declared independent"], [1783, "United States of America"], [1861, "United States of America. Eleven Southern states have broken away as the Confederate States"], [1865, "United States of America"]],
+      "rulers": [[1789, "George Washington, president"], [1797, "John Adams, president"], [1801, "Thomas Jefferson, president"], [1809, "James Madison, president"], [1817, "James Monroe, president"], [1825, "John Quincy Adams, president"], [1829, "Andrew Jackson, president"], [1837, "Martin Van Buren, president"], [1841, "John Tyler, president"], [1845, "James K. Polk, president"], [1849, "Zachary Taylor, president"], [1850, "Millard Fillmore, president"], [1853, "Franklin Pierce, president"], [1857, "James Buchanan, president"], [1861, "Abraham Lincoln, president"], [1865, "Andrew Johnson, president"], [1869, "Ulysses S. Grant, president"], [1877, "Rutherford B. Hayes, president"], [1881, "Chester A. Arthur, president"], [1885, "Grover Cleveland, president"], [1889, "Benjamin Harrison, president"], [1893, "Grover Cleveland, president"], [1897, "William McKinley, president"], [1901, "Theodore Roosevelt, president"], [1909, "William Howard Taft, president"], [1913, "Woodrow Wilson, president"], [1921, "Warren G. Harding, president"], [1923, "Calvin Coolidge, president"], [1929, "Herbert Hoover, president"], [1933, "Franklin D. Roosevelt, president"], [1945, "Harry S. Truman, president"], [1953, "Dwight D. Eisenhower, president"], [1961, "John F. Kennedy, president"], [1963, "Lyndon B. Johnson, president"], [1969, "Richard Nixon, president"], [1974, "Gerald Ford, president"], [1977, "Jimmy Carter, president"], [1981, "Ronald Reagan, president"], [1989, "George H. W. Bush, president"], [1993, "Bill Clinton, president"], [2001, "George W. Bush, president"], [2009, "Barack Obama, president"], [2017, "Donald Trump, president"], [2021, "Joe Biden, president"], [2025, "Donald Trump, president"]]
     }
   ],
   "events": [

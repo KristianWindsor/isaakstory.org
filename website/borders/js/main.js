@@ -1,8 +1,7 @@
 import { Atlas, FIRST, LAST } from './atlas.js';
 import { inYear, project } from './geo.js';
-import { EDGES, FRAME, MapView, color, group, marker, stripes } from './map.js';
+import { EDGES, Labels, color, group, marker, stripes } from './map.js';
 import { Journey, LAST as STORY_END } from '/globe/js/journey.js';
-import { loadRelief } from './relief.js';
 import { articleOn, fill, readingLink } from '../../history/links.js';
 
 const $ = id => document.getElementById(id);
@@ -16,10 +15,10 @@ const load = async path => {
     if (!response.ok) throw new Error(`${path}: ${response.status}`);
     return response.json();
 };
+// Where the buttons over the globe look: the middle and the width of the view in kilometers
 const VIEWS = {
-    // Upright screens get the tall view, which keeps Kulm and Sofiental clear of the zoom buttons
-    center: [[7, 57], [33, 45.5]], tall: [[13, 57], [32, 43.4]],
-    bessarabia: [[23, 50], [34, 44.2]], ukraine: [[22.5, 52.6], [40.5, 44.3]], europe: [[-9, 62], [42, 36]],
+    center: { lon: 21, lat: 50.6, span: 1900 }, bessarabia: { lon: 29, lat: 47, span: 820 }, ukraine: { lon: 31.5, lat: 48.4, span: 1650 },
+    europe: { lon: 17, lat: 50, span: 4700 }, dakota: { lon: -99, lat: 45, span: 1500 }, world: { lon: -25, lat: 38, span: 12600 },
 };
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const wide = matchMedia('(min-width: 900px)'); // the panel is beside the map, as in borders.css
@@ -28,31 +27,68 @@ const wide = matchMedia('(min-width: 900px)'); // the panel is beside the map, a
 const family = Promise.all([load('/globe/data/journey.json'), load('/globe/data/places.geojson')])
     .then(([journey, places]) => new Journey(journey, places, { features: [] }))
     .catch(error => { console.warn('The family’s homes are unavailable.', error); return null; });
-const [data, story, journey] = await Promise.all([load('/borders/data/map.json'), load('/borders/data/story.json'), family]).catch(error => {
+const [europeData, worldData, story, journey] = await Promise.all([load('/borders/data/map.json'), load('/borders/data/world.json'),
+    load('/borders/data/story.json'), family]).catch(error => {
     $('loading').textContent = 'The map could not be loaded. Reload the page to try again.';
     throw error;
 });
-const atlas = new Atlas(data, story), map = new MapView($('map'), atlas, story), slider = $('slider');
-// Where each family member lived in a year, and whether it is on this map
-for (const place of journey?.places ?? []) {
-    place.spot = project(...place.at);
-    place.inside = place.spot[0] > FRAME[0] && place.spot[0] < FRAME[2] && place.spot[1] > FRAME[1] && place.spot[1] < FRAME[3];
-}
+const europe = new Atlas(europeData, story), world = new Atlas(worldData, story), slider = $('slider');
 const residents = y => journey ? journey.during(y).filter(d => d.stay).map(d => ({ ...d, place: journey.place.get(d.stay.place) })) : [];
 const faces = new Map((journey?.people ?? []).filter(p => p.face)
-    .map(p => [p.id, Object.assign(new Image(), { src: `/globe/img/${p.face}.webp`, onload: () => map.draw() })]));
-map.family = { residents, faces };
+    .map(p => [p.id, Object.assign(new Image(), { src: `/globe/img/${p.face}.webp`, onload: () => redraw() })]));
 const events = story.events, eventYears = events.map(e => e.year);
 // What the box on the map describes: the point under the mouse, or else the spot last tapped
 let hovered = null, tapped = null, placeArticle;
-let year = 1793, place = null, playing = 0, settle = 0;
-$('loading').remove();
+let year = 1793, place = null, playing = 0, settle = 0, dirty = true;
+const redraw = () => { dirty = true; };
+
+// ---- The globe. The text, the years and the list of places work without it, if the browser has no WebGL
+const stage = $('stage'), canvas = $('map');
+let globe = null, labels = null;
+try {
+    const [{ Globe }, base] = await Promise.all([import('./globe.js'), load('/globe/data/base.json')]);
+    globe = new Globe(stage, canvas, base, [europe, world], redraw);
+    labels = new Labels($('names'), globe, story);
+    labels.family = { residents, faces };
+    globe.view.calm = still.matches;
+    canvas.addEventListener('webglcontextrestored', redraw);
+} catch (error) {
+    console.warn('The globe can’t be drawn.', error);
+    globe = null;
+    $('loading').textContent = 'This browser can’t draw the globe. The years, the events and the list of places below still work.';
+}
+if (globe) $('loading').remove();
+
+function layout() {
+    if (!globe) return;
+    const w = stage.clientWidth, h = stage.clientHeight, ratio = Math.min(devicePixelRatio || 1, 2);
+    if (!w || !h) return;
+    globe.renderer.setPixelRatio(ratio);
+    globe.renderer.setSize(w, h, false);
+    globe.view.resize(w, h, { x: 0, y: 0, width: w, height: h }, ratio);
+    labels.resize(w, h, ratio);
+    redraw();
+}
+if (globe) {
+    new ResizeObserver(layout).observe(stage);
+    layout();
+}
+
+function frame(time) {
+    requestAnimationFrame(frame);
+    if (!globe?.view.width || document.hidden) return;
+    const moving = globe.view.tick(time);
+    if (!moving && !dirty) return;
+    dirty = false;
+    globe.update(time);
+    globe.render();
+    labels.draw(year);
+    tell();
+}
+requestAnimationFrame(frame);
 
 function show(name) {
-    const [[west, north], [east, south]] = VIEWS[name === 'center' && map.w < map.h ? 'tall' : name];
-    const a = project(west, north), b = project(east, north);
-    const c = project(west, south), d = project(east, south);
-    map.fit([Math.min(a[0], c[0]), Math.min(a[1], b[1]), Math.max(b[0], d[0]), Math.max(c[1], d[1])]);
+    globe?.view.fly(VIEWS[name], { instant: still.matches });
 }
 
 function setYear(next, { quiet = false } = {}) {
@@ -61,7 +97,8 @@ function setYear(next, { quiet = false } = {}) {
     slider.style.setProperty('--now', (year - FIRST) / (LAST - FIRST));
     $('year').textContent = year;
     slider.setAttribute('aria-valuetext', `${year}`);
-    map.show(year, !quiet && !still.matches);
+    globe?.show(year, !quiet && !still.matches);
+    redraw();
     // Not "disabled", which would drop the keyboard focus
     $('earlier').setAttribute('aria-disabled', year <= eventYears[0]);
     $('later').setAttribute('aria-disabled', year >= eventYears.at(-1));
@@ -95,7 +132,7 @@ function write() {
     $('residents').replaceChildren(...here.map(({ person: p, stay, place }) => {
         const age = year - p.years[0], who = `${p.short}, ${age > 0 ? `${p.years[0] === 1751 ? 'about ' : ''}${age}` : 'born this year'}`;
         const parts = [face(p), el('span', {}, el('b', { textContent: who }), el('small', { textContent: `${place.name}. ${stay.text}` }))];
-        return el('li', {}, place.inside ? el('button', { type: 'button', onclick: () => choose(familyPlace(place)) }, ...parts) : el('div', {}, ...parts));
+        return el('li', {}, el('button', { type: 'button', onclick: () => choose(familyPlace(place)) }, ...parts));
     }));
     const followed = year >= journey?.people[0].years[0] && year <= STORY_END;
     $('family-note').replaceChildren(...!journey ? [] : here.length
@@ -116,35 +153,47 @@ function face(person) {
     return span;
 }
 
-// The place in this map's own list for a family home, or else its spot
-const familyPlace = place => choices.find(p => p.id === place.borders) ?? { name: place.name, at: place.spot };
+// The place in this map's own list for a family home, or else the home itself
+const familyPlace = home => choices.find(p => p.id === home.borders) ?? { name: home.name, at: home.at };
+
+// The region at a point [longitude, latitude], in whichever map holds it
+function regionAt(at) {
+    const e = europe.at(project(...at));
+    if (e >= 0) return { atlas: europe, region: e };
+    const w = world.at([at[0], -at[1]]);
+    return w >= 0 ? { atlas: world, region: w } : null;
+}
 
 function choose(next) {
     place = next;
     placeArticle = null;
     tapped = null;
-    map.spot = place?.at ?? null;
-    const [x, y] = place ? map.toScreen(place.at) : [0, 0];
-    if (x < 0 || y < 0 || x > map.w || y > map.h) map.look(...place.at); else map.draw();
+    if (labels) labels.spot = place?.at ?? null;
+    if (place && globe) {
+        const spot = globe.toScreen(place.at), { width, height } = globe.view;
+        if (!spot || spot[0] < 0 || spot[1] < 0 || spot[0] > width || spot[1] > height) globe.view.fly({ lon: place.at[0], lat: place.at[1] }, { instant: still.matches });
+    }
+    redraw();
     $('places').value = place?.id ?? '';
     remember();
-    const region = place ? map.region(place.at) : -1;
     if (!place) return $('place').replaceChildren();
-    if (region < 0) {
-        $('place').replaceChildren(el('p', { textContent: 'That spot is outside the mapped land.' }));
+    const found = regionAt(place.at);
+    if (!found) {
+        $('place').replaceChildren(el('p', { textContent: 'That spot is in the sea.' }));
         return;
     }
-    const rows = atlas.history(region).map(row => {
+    const rows = found.atlas.history(found.region).map(row => {
         const years = row.from === row.to ? `${row.from}` : `${row.from}–${row.to}`;
         const notes = [row.territory, row.how].filter(Boolean).join('. ');
         const button = el('button', { onclick: () => { stop(); setYear(row.from); } }, el('span', { textContent: years }),
-            el('span', {}, row.name, ...notes ? [el('small', { textContent: notes })] : []));
+            el('span', {}, row.name ?? 'No state on this map', ...notes ? [el('small', { textContent: notes })] : []));
         Object.assign(button.dataset, { from: row.from, to: row.to });
         return el('li', {}, button);
     });
     const more = el('p');
+    const source = found.atlas === world ? [el('p', { className: 'source', textContent: 'Outside Europe the borders are approximate. See “How accurate is this?” below.' })] : [];
     $('place').replaceChildren(el('h3', { textContent: place.name ?? 'The spot you picked' }),
-        ...place.note ? [fill(el('p'), place.note)] : [], more, el('ol', {}, ...rows));
+        ...place.note ? [fill(el('p'), place.note)] : [], more, el('ol', {}, ...rows), ...source);
     if (place.id) articleOn('borders', place.id).then(article => {
         if (!article || !more.isConnected) return;
         placeArticle = article;
@@ -222,12 +271,19 @@ const portrait = () => {
     group(ctx, 13, 36, [journey.people.find(p => /^\p{L}$/u.test(p.initials ?? '')) ?? journey.people[0]], 10, null);
     return c;
 };
+const blank = () => {
+    const c = el('canvas', { width: 56, height: 36, className: 'chip' }), ctx = c.getContext('2d');
+    ctx.fillStyle = '#f6eedd';
+    ctx.fillRect(0, 0, 56, 36);
+    return c;
+};
 const key = [
     ...journey ? [[portrait(), 'Where members of the family lived that year, as on the globe']] : [],
     [sign(), 'The family’s places in other years'],
     ...[['de', 'Prussia, then Germany'], ['dd', 'East Germany'], ['pl', 'Poland'], ['ru', 'Russia and the Soviet Union'], ['at', 'Austria'],
-        ['tr', 'Ottoman Empire, then Turkey'], ['ro', 'Moldavia, Wallachia and Romania'], ['', 'Other countries']]
+        ['tr', 'Ottoman Empire, then Turkey'], ['ro', 'Moldavia, Wallachia and Romania'], ['us', 'United States'], ['', 'Other countries']]
         .map(([own, text]) => [sample(own), text]),
+    [blank(), 'No state on this map'],
     [sample('pl', 'ru'), 'Stripes: occupied by, or dependent on, the country in the stripe color. Gray stripes stand for any other country.'],
     [sample('cz0', 'cz0'), 'Contested, with no agreed border'],
 ];
@@ -239,37 +295,48 @@ const cities = story.cities.map(city => {
     const now = city.names.at(-1)[1], others = new Set(city.names.map(n => n[1]).filter(n => n !== now));
     return { ...city, name: others.size ? `${now} (${[...others].join(', ')})` : now };
 });
-const choices = [...story.places, ...cities].map(p => ({ ...p, at: project(p.lon, p.lat) }));
+const choices = [...story.places, ...cities].map(p => ({ ...p, at: [p.lon, p.lat] }));
 $('places').append(el('optgroup', { label: 'Isaak family places' }, ...choices.slice(0, story.places.length).map(option)),
     el('optgroup', { label: 'Cities' }, ...choices.slice(story.places.length).sort((a, b) => a.name.localeCompare(b.name)).map(option)));
 $('places').onchange = e => choose(choices.find(p => p.id === e.target.value) ?? null);
 
 const showPlace = () => $('place').parentElement.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth' });
-const showFamily = () => $('family').scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth' });
-map.onpick = (point, pointer) => {
-    if (map.markerAt(point)?.away) return showFamily();
-    const at = map.toMap(...point);
-    const near = map.markerAt(point) ?? choices.find(p => { const s = map.toScreen(p.at); return Math.hypot(s[0] - point[0], s[1] - point[1]) < 14 && (p.from || p.rank <= map.rank); });
-    choose(near ?? { at });
-    const mouse = pointer === 'mouse';
-    hovered = mouse ? point : null;
-    if (!mouse) tapped = place.at;
-    tell();
-    // A finger gets its answer on the map, so on a narrow screen the page stays where it is
-    if (mouse || wide.matches) showPlace();
-};
-map.onhover = point => { hovered = point; tell(); };
-map.onpaint = tell;
+const point = e => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+if (globe) {
+    // A drag turns the globe. The globe's own steering cancels the click that ends one
+    canvas.addEventListener('click', e => {
+        const at = point(e), mark = labels.markerAt(at), spot = globe.pick(...at);
+        const near = mark ?? (spot && choices.find(p => {
+            const s = globe.toScreen(p.at);
+            return s && Math.hypot(s[0] - at[0], s[1] - at[1]) < 14 && (p.from || p.rank <= labels.rank);
+        }));
+        if (!near && !spot) return;
+        choose(near ?? { at: spot.at });
+        const mouse = e.pointerType === 'mouse';
+        hovered = mouse ? at : null;
+        if (!mouse) tapped = place.at;
+        tell();
+        // A finger gets its answer on the map, so on a narrow screen the page stays where it is
+        if (mouse || wide.matches) showPlace();
+    });
+    canvas.addEventListener('pointermove', e => {
+        if (e.pointerType !== 'mouse' || e.buttons) { if (hovered) { hovered = null; tell(); } return; }
+        hovered = point(e);
+        tell();
+    });
+    canvas.addEventListener('pointerleave', () => { hovered = null; tell(); });
+}
 
 function tell() {
-    const tip = $('tip'), point = hovered ?? (tapped && map.toScreen(tapped));
-    if (hovered && map.markerAt(hovered)?.away) { tip.hidden = true; return; }
+    const tip = $('tip');
+    if (!globe) return;
+    const at = hovered ?? (tapped && globe.toScreen(tapped));
     // The head of a pin stands over other land, but it belongs to its town
-    const at = point && ((hovered && map.markerAt(hovered)?.at) ?? map.toMap(...point));
-    const region = point && Math.min(...point, map.w - point[0], map.h - point[1]) >= 0 ? map.region(at) : -1;
-    const d = region < 0 ? null : atlas.describe(region, year), lines = d ? [d.name, d.territory, d.how].filter(Boolean) : [];
-    tip.hidden = !d;
-    if (!d) return;
+    const spot = at && (hovered && labels.markerAt(hovered)?.at || globe.pick(...at)?.at);
+    const found = spot && regionAt(spot), d = found ? found.atlas.describe(found.region, year) : null;
+    const lines = d ? [d.name, d.territory, d.how].filter(Boolean) : found ? ['No state on this map'] : [];
+    tip.hidden = !lines.length;
+    if (!lines.length) return;
     const article = !hovered && placeArticle;
     if (article) lines.unshift(article.title);
     const shown = [...lines, hovered ? 'mouse' : 'finger', article?.url].join('\n');
@@ -282,17 +349,18 @@ function tell() {
             tip.append(actions);
         }
     }
-    const x = Math.min(point[0] + 14, map.w - tip.offsetWidth - 6), y = point[1] + 18 + tip.offsetHeight > map.h ? point[1] - tip.offsetHeight - 10 : point[1] + 18;
+    const { width: w, height: h } = globe.view;
+    const x = Math.min(at[0] + 14, w - tip.offsetWidth - 6), y = at[1] + 18 + tip.offsetHeight > h ? at[1] - tip.offsetHeight - 10 : at[1] + 18;
     tip.style.left = `${Math.max(6, x)}px`;
     tip.style.top = `${Math.max(6, y)}px`;
 }
 
 slider.oninput = () => { stop(); setYear(+slider.value, { quiet: true }); };
-slider.onchange = () => { if (!still.matches) map.startFlash(); };
+slider.onchange = () => { if (!still.matches) globe?.startFlash(); };
 $('earlier').onclick = () => jump(-1);
 $('later').onclick = () => jump(1);
-$('closer').onclick = () => map.zoom(1.5);
-$('farther').onclick = () => map.zoom(1 / 1.5);
+$('closer').onclick = () => globe?.view.step(1 / 1.6);
+$('farther').onclick = () => globe?.view.step(1.6);
 for (const button of $('views').children) button.onclick = () => show(button.dataset.view);
 $('play').onclick = () => {
     if (playing) return stop();
@@ -310,7 +378,7 @@ function follow() {
     choose(choices.find(p => p.id === id) ?? null);
 }
 addEventListener('hashchange', follow);
-show('center');
+globe?.view.fly(VIEWS.center, { instant: true });
 follow();
-// The hills come after the first picture, as they take a moment to prepare
-loadRelief(FRAME).then(relief => { map.relief = relief; map.draw(); }).catch(error => console.warn('The relief is unavailable.', error));
+// For screenshots and tests: borders.globe.view.fly({ lon, lat, span }, { instant: true })
+globalThis.borders = { globe, labels, setYear, choose };

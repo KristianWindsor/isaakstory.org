@@ -244,7 +244,7 @@ function historyVisits(array $article): array
         $names = $place['names'] ?? [[0, $place['name']]];
         $year = $place['year'] ?? $place['from'] ?? max(1793, $names[0][0]); // the map opens in 1793
         $names = array_filter($names, fn($name) => $name[0] <= $year) ?: [$names[0]];
-        $visits["/borders/#$year/{$place['id']}"] = end($names)[1] . " on the map of Europe, $year";
+        $visits["/borders/#$year/{$place['id']}"] = end($names)[1] . " on the border map, $year";
     }
     return $visits;
 }

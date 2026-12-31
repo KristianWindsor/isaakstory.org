@@ -238,14 +238,107 @@ foreach ($links[1] as $file) {
     checkBorders(is_file($file), "The page links to a missing file: $file");
 }
 
-// The relief comes from the globe's files, and must sit where the globe puts it
-$base = json_decode(file_get_contents('website/globe/data/base.json'), true, 512, JSON_THROW_ON_ERROR);
-preg_match_all("~file: 'relief-([a-z]+)', box: \[([^\]]+)\]~", file_get_contents('website/borders/js/relief.js'), $sheets, PREG_SET_ORDER);
-checkBorders(count($sheets) === 2, 'The relief needs its world and European sheets');
-foreach ($sheets as [, $name, $box]) {
-    checkBorders(is_file("website/globe/data/relief-$name.webp"), "Missing relief sheet: $name");
-    checkBorders(array_map('floatval', explode(',', $box)) === array_map('floatval', $base['relief'][$name] ?? []),
-        "The relief sheet $name has other bounds in website/globe/data/base.json");
+// ---- world.json, the rest of the world, in the same form but in 1/2500 of a degree. A side of -2 is the date line
+// or the pole, and -3 the edge of map.json
+$world = borderData('world');
+$worldArcs = [];
+foreach ($world['arcs'] as $i => $steps) {
+    checkBorders(count($steps) >= 4 && count($steps) % 2 === 0, "World arc $i is too short");
+    $x = $y = 0;
+    foreach (array_chunk($steps, 2) as [$dx, $dy]) {
+        $worldArcs[$i][] = [$x += $dx, $y += $dy];
+    }
+}
+checkBorders(count($world['sides']) === 2 * count($worldArcs), 'Every world arc needs a region on each side, or a negative number');
+checkBorders(min($world['sides']) >= -3, 'Unknown kind of side in world.json');
+checkBorders(in_array(-3, $world['sides'], true), 'world.json should meet map.json');
+$worldShapes = [];
+$uses = 0;
+foreach ($world['regions'] as $n => $region) {
+    foreach ($region['r'] as $ring) {
+        $points = [];
+        foreach ($ring as $i) {
+            $arc = $i < 0 ? array_reverse($worldArcs[~$i]) : $worldArcs[$i];
+            checkBorders($world['sides'][$i < 0 ? 2 * ~$i + 1 : 2 * $i] === $n, "World region $n isn't on the listed side of arc $i");
+            $uses++;
+            checkBorders($points === [] || end($points) === $arc[0], "World region $n has a gap in its outline");
+            array_push($points, ...$arc);
+        }
+        checkBorders($points[0] === end($points), "World region $n has an open outline");
+        $worldShapes[$n][] = $points;
+    }
+    $rulers = array_chunk($region['h'], 3);
+    checkYears($rulers, "world region $n", 0);
+    foreach ($rulers as [$from, $unit, $territory]) {
+        checkBorders($unit >= -1 && $unit < count($world['units']) && $territory === -1, "World region $n has an unknown ruler");
+        if ($unit >= 0) {
+            [$own, $title, $by] = $world['units'][$unit];
+            checkBorders($title || inYear($story['names'][$own] ?? [], 1700 + $from) !== '', "No name for $own in " . 1700 + $from);
+        }
+    }
+}
+checkBorders($uses === count(array_filter($world['sides'], fn($n) => $n >= 0)), 'An arc is missing from the outline of a world region beside it');
+checkBorders(str_contains($world['credit'], 'CC BY 4.0'), 'world.json needs its credit');
+
+function worldRulerAt(float $lon, float $lat, int $year): ?string {
+    global $world, $worldShapes, $story;
+    [$x, $y] = [$lon * $world['unit'], $lat * $world['unit']];
+    foreach ($worldShapes as $n => $rings) {
+        $inside = false;
+        foreach ($rings as $ring) {
+            for ($i = 1; $i < count($ring); $i++) {
+                [[$x0, $y0], [$x1, $y1]] = [$ring[$i - 1], $ring[$i]];
+                if ($y0 > $y !== $y1 > $y && $x < $x0 + ($y - $y0) / ($y1 - $y0) * ($x1 - $x0)) {
+                    $inside = !$inside;
+                }
+            }
+        }
+        if (!$inside) {
+            continue;
+        }
+        $current = null;
+        foreach (array_chunk($world['regions'][$n]['h'], 3) as [$from, $unit]) {
+            if ($from <= $year - 1700) {
+                $current = $world['units'][$unit] ?? null;
+            }
+        }
+        if (!$current) {
+            return 'no state';
+        }
+        [$own, $title, $by] = $current;
+        return ($title ?: inYear($story['names'][$own] ?? [], $year)) . ($by ? " < $by" : '');
+    }
+    return null;
 }
 
-echo count($map['regions']), ' regions, ', count($years), ' events and ', array_sum(array_map('count', $expected)), " known rulers checked\n";
+// Places beyond Europe, including the family's in Dakota, and places that test the build's repairs: Toronto and
+// Buffalo lie where Cliopatria draws the Great Lakes, Tehran where it draws the Dutch East Indies in 1895-97, and
+// Tokyo, Kabul, Manila, Cairo and Damascus were occupied for a few years
+$worldExpected = [
+    'Eureka' => [-99.621, 45.77, [1890 => 'United States', 1935 => 'United States', 2026 => 'United States']],
+    'Milltown Township' => [-97.827, 43.353, [1878 => 'United States']],
+    'Yankton' => [-97.397, 42.871, [1878 => 'United States']],
+    'New York' => [-74.0, 40.71, [1800 => 'United States']],
+    'Toronto' => [-79.38, 43.66, [1900 => 'British Colonial Empire', 1950 => 'Canada']],
+    'Buffalo' => [-78.86, 42.89, [1900 => 'United States']],
+    'Tehran' => [51.39, 35.69, [1850 => 'Qajar Dynasty', 1896 => 'Qajar Dynasty']],
+    'Tokyo' => [139.69, 35.69, [1800 => 'Tokugawa Shogunate', 1950 => 'Empire of Japan < us', 2000 => 'Japan']],
+    'Kabul' => [69.17, 34.53, [1980 => 'Republic of Afghanistan < ru']],
+    'Yakutsk' => [129.73, 62.03, [1800 => 'Russian Empire', 1950 => 'Soviet Union', 2000 => 'Russia']],
+    'Anchorage' => [-149.9, 61.22, [1800 => 'Russian Empire', 1900 => 'United States']],
+    'Delhi' => [77.21, 28.61, [1900 => 'British Raj', 1950 => 'India']],
+    'Sydney' => [151.21, -33.87, [1700 => 'no state', 1950 => 'Australia']],
+    'Kinshasa' => [15.31, -4.32, [1700 => 'no state', 1950 => 'Belgian Congo']],
+    'Manila' => [121.0, 14.6, [1900 => 'United States', 1943 => 'United States < w-empire-of-japan', 1950 => 'Philippines']],
+    'Cairo' => [31.24, 30.04, [1800 => 'Ottoman Empire < fr', 1810 => 'Ottoman Empire']],
+    'Damascus' => [36.3, 33.5, [1835 => 'Ottoman Empire < w-muhammad-ali-dynasty', 1950 => 'Second Syrian Republic']],
+];
+foreach ($worldExpected as $name => [$lon, $lat, $rulers]) {
+    foreach ($rulers as $year => $ruler) {
+        $got = worldRulerAt($lon, $lat, $year);
+        checkBorders($got === $ruler, "$name in $year should be $ruler, not " . ($got ?? 'outside the mapped land'));
+    }
+}
+
+echo count($map['regions']), ' regions in Europe and ', count($world['regions']), ' beyond, ', count($years), ' events and ',
+    array_sum(array_map('count', $expected)) + array_sum(array_map(fn($p) => count($p[2]), $worldExpected)), " known rulers checked\n";

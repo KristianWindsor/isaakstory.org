@@ -1,42 +1,29 @@
-// The map's data: regions that never split, each with a list of rulers by year.
+// The map's data: regions that never split, each with a list of rulers by year. map.json holds Europe and
+// world.json the rest of the world, in the same form.
 import { inYear } from './geo.js';
 
-const STEP = 0.1; // map.json counts in tenths of a kilometer
 // The years on the map. A year shows the situation on 31 December
 export const FIRST = 1700, LAST = 2026;
 
-function points(deltas) {
-    const p = new Float32Array(deltas.length);
-    let x = 0, y = 0;
-    for (let i = 0; i < deltas.length; i += 2) {
-        p[i] = (x += deltas[i]) * STEP;
-        p[i + 1] = -(y += deltas[i + 1]) * STEP;
-    }
-    return p;
-}
-
-function trace(path, p, close) {
-    path.moveTo(p[0], p[1]);
-    for (let i = 2; i < p.length; i += 2) path.lineTo(p[i], p[i + 1]);
-    if (close) path.closePath();
-}
-
-const shape = list => {
-    const path = new Path2D();
-    for (const deltas of list) trace(path, points(deltas), true);
-    return path;
-};
-
 export class Atlas {
+    /**
+     * map.json counts tenths of a kilometer in its own projection, and world.json parts of a degree, given by its
+     * `unit`. The outlines are kept in those units with y pointing down: kilometers from geo.js's project(), or
+     * longitude and minus latitude.
+     */
     constructor(map, story) {
+        this.data = map;
         this.names = story.names;
         this.territories = map.territories;
         this.units = map.units.map(([own, title, by, how]) => ({ own, title, by, how }));
-        const arcs = map.arcs.map(points);
-        this.arcs = arcs.map((p, i) => {
-            const path = new Path2D();
-            trace(path, p);
-            return { path, left: map.sides[2 * i], right: map.sides[2 * i + 1] };
+        const step = map.unit ? 1 / map.unit : .1;
+        const arcs = map.arcs.map(deltas => {
+            const p = new Float32Array(deltas.length);
+            for (let i = 0, x = 0, y = 0; i < deltas.length; i += 2) {
+                p[i] = (x += deltas[i]) * step;
+                p[i + 1] = -(y += deltas[i + 1]) * step;
+            }
+            return p;
         });
         this.regions = map.regions.map(({ r, h }) => {
             const path = new Path2D(), box = [1e9, 1e9, -1e9, -1e9];
@@ -58,11 +45,15 @@ export class Atlas {
             }
             return { path, box, history: h };
         });
-        this.outside = shape(map.outside);
-        this.lakes = shape(map.lakes);
-        this.rivers = new Path2D();
-        for (const deltas of map.rivers) trace(this.rivers, points(deltas));
+        this.ctx = new OffscreenCanvas(1, 1).getContext('2d');
         this.cache = new Map();
+    }
+
+    /** The region at a point, in the units of the outlines, or -1 */
+    at([x, y]) {
+        const { ctx } = this;
+        return this.regions.findIndex(({ box: b, path }) =>
+            x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3] && ctx.isPointInPath(path, x, y, 'evenodd'));
     }
 
     // Every region's state in one year: [unit, territory] indexes, -1 for none
@@ -88,14 +79,15 @@ export class Atlas {
         return { unit, name: this.name(unit, year), territory: this.territories[t], how: unit.how };
     }
 
-    // Who held one region, as [from, to, description] for each unbroken stretch
+    // Who held one region, as [from, to, description] for each unbroken stretch. Years when no state held it,
+    // which happens only beyond Europe, have no name
     history(region) {
         const rows = [];
         for (let year = FIRST; year <= LAST; year++) {
-            const d = this.describe(region, year), key = d && [d.name, d.territory, d.how].join('|');
+            const d = this.describe(region, year), key = d ? [d.name, d.territory, d.how].join('|') : '';
             if (rows.length && rows.at(-1).key === key) rows.at(-1).to = year;
             else rows.push({ key, from: year, to: year, ...d });
         }
-        return rows.filter(row => row.key);
+        return rows;
     }
 }

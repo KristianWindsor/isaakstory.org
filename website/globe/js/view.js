@@ -29,8 +29,10 @@ export function flight(from, to) {
 }
 
 export class View {
-    constructor(stage, canvas, redraw) {
-        Object.assign(this, { stage, canvas });
+    /** The border map keeps north straight up and stops farther out than the journey */
+    constructor(stage, canvas, redraw, { tilt = true, closest = CLOSEST, widest = WIDEST } = {}) {
+        Object.assign(this, { stage, canvas, closest, widest });
+        this.rest = tilt ? restTilt : () => 0;
         this.redraw = redraw;
         this.camera = new THREE.PerspectiveCamera(FOV, 1, .001, 10);
         this.now = { ...WHOLE };
@@ -78,7 +80,7 @@ export class View {
 
     set(view) {
         Object.assign(this.now, view);
-        this.now.span = clamp(this.now.span, CLOSEST, WIDEST);
+        this.now.span = clamp(this.now.span, this.closest, this.widest);
         this.now.lat = clamp(this.now.lat, -78, 82);
         this.apply();
     }
@@ -109,8 +111,8 @@ export class View {
 
     /** The zoom buttons. Quick clicks add up. */
     step(factor) {
-        const span = clamp((this.move?.goal ?? this.now.span) * factor, CLOSEST, WIDEST);
-        this.fly({ span, tilt: restTilt(span) }, { instant: this.calm });
+        const span = clamp((this.move?.goal ?? this.now.span) * factor, this.closest, this.widest);
+        this.fly({ span, tilt: this.rest(span) }, { instant: this.calm });
         if (this.move) this.move.goal = span;
     }
 
@@ -163,9 +165,9 @@ export class View {
 
     /** Zoom, keeping the spot under the pointer in place */
     zoom(factor, x = this.free.x + this.free.width / 2, y = this.free.y + this.free.height / 2) {
-        const before = this.pick(x, y), { span, tilt } = this.now, to = clamp(span * factor, CLOSEST, WIDEST);
+        const before = this.pick(x, y), { span, tilt } = this.now, to = clamp(span * factor, this.closest, this.widest);
         // Leave a tilt that a stop asked for behind little by little
-        const rest = restTilt(to), pull = clamp(Math.abs(Math.log(to / span)) * 1.4);
+        const rest = this.rest(to), pull = clamp(Math.abs(Math.log(to / span)) * 1.4);
         this.set({ span: to, tilt: mix(tilt, rest, pull) });
         const after = before && this.pick(x, y);
         if (!after || to > 9000) return;
