@@ -254,9 +254,13 @@ export function layout(tree) {
         const host=tree.byId.get(p.via.partner);
         p.branch=host.branch;
         const sector=tree.sectors[p.branch];
-        // Fan out separate households in the same generation.
+        // Fan out separate households in the same generation. A household
+        // alone at the sons' level stays off the middle of the sector,
+        // where its limbs would stand in front of the son.
         const peers=tree.joins.filter(q=>q.generation===p.generation);
-        const angle=sector.yaw+sector.span*0.8*((peers.indexOf(p)+0.5)/peers.length-0.5);
+        let offset=(peers.indexOf(p)+0.5)/peers.length-0.5;
+        if (peers.length===1 && p.generation===2) offset=-0.25;
+        const angle=sector.yaw+sector.span*0.8*offset;
         p.pos=polar(Math.PI/2-angle,434,levelHeight(p.generation));
         placed.push(p.pos);
         grow(p,sector.yaw,sector.span*0.95,placed,sequence(197));
