@@ -335,7 +335,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
         const number=route?.numbers?.get(p);
         return [number && 'Line '+number,p.name,years(p) || origin(p),p.id.toUpperCase(),
             word && (kin.possible(p) ? 'Possible '+word.toLowerCase() : word)+' of '+selected.name,
-            'Generation '+p.generation].filter(Boolean).join(' · ');
+            'Generation '+p.generation,p.article && 'Biography'].filter(Boolean).join(' · ');
     }
     function text(p,dated) {
         const kind=tie(p);
@@ -370,15 +370,15 @@ export function scene(tree, onSelect, onBranch, onTurn) {
             p.label=button=document.createElement('button');
             button.type='button';
             button.dataset.person=p.id;
-            button.append(document.createTextNode(''),document.createElement('small'));
+            button.append(document.createElement('span'),document.createElement('small'));
         }
-        const [name,line]=button.childNodes;
-        if (name.nodeValue!==text.name) name.nodeValue=text.name;
+        const [name,line]=button.children;
+        if (name.textContent!==text.name) name.textContent=text.name;
         if (line.textContent!==text.subtitle) line.textContent=text.subtitle;
         line.hidden=!text.subtitle;
         const label=described(p);
         if (button.getAttribute('aria-label')!==label) button.setAttribute('aria-label',label);
-        button.className='label '+spot.split(' ')[0]+(p.direct ? ' line' : '')+(p===selected || active.has(p) ? ' bright' : '')+
+        button.className='label '+spot.split(' ')[0]+(p.direct ? ' line' : '')+(p.article ? ' article' : '')+(p===selected || active.has(p) ? ' bright' : '')+
             (route?.numbers?.has(p) ? ' endpoint' : '')+
             (active.has(p) ? ' traced' : '')+(kin?.role(p) ? ' '+kin.role(p) : '')+(text.bare ? ' bare' : '');
         button.style.cssText='transform:translate('+Math.round(l)+'px,'+Math.round(t)+'px);font-size:'+text.size+'px;width:'+w+'px;height:'+h+'px';

@@ -440,7 +440,7 @@ function guide() {
     current = null;
     openPanel('About this tree');
     content.append(node('h2','Explore a family','person'),
-        node('p','Spin the tree sideways or use the arrows beside the branch name. Names appear as their branches turn toward you. Pale dots mark relatives coming into view.'),
+        node('p','Spin the tree sideways or use the arrows beside the branch name. Names appear as their branches turn toward you. The people with a biography in the encyclopedia are named early, with a line under the name. Pale dots mark relatives coming into view.'),
         node('p','Double-click a limb or double-tap a name to focus on that family. Use the family name to browse everyone in the branch, and Whole tree to return.'),
         node('p','Start at the roots. Each dot marks a person. Follow a branch upward to the next generation. Select the count under the title to grow the tree one generation at a time.'),
         node('p','Scroll or pinch toward a person or fork to move in among the branches. More names appear as they draw apart. Up close, turning goes around the part you moved to. Zoom out to see the whole tree again.'),
