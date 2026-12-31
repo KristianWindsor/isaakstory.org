@@ -1,0 +1,658 @@
+#!/usr/bin/env -S uv run
+# /// script
+# requires-python = ">=3.11"
+# dependencies = ["numpy>=2", "shapely>=2.1"]
+# ///
+"""Builds website/borders/data/world.json: the borders of the world beyond the border map's own area, 1700 to 2026.
+
+    uv run scripts/build-borders-world.py FOLDER [--download]
+
+FOLDER holds cliopatria.geojson, from Cliopatria release v0.2.2 by the Seshat Global History Databank
+(CC BY 4.0), https://github.com/Seshat-Global-History-Databank/cliopatria. --download fetches and unzips it.
+
+The land comes from the globe's base.json, so the coasts match the globe's sea. map.json keeps the land it
+covers: this file starts where that one stops, along the same line. Cliopatria ends in 2024, and its borders
+are kept to 2026. Run the script again after a change to the outer edge of map.json, which is rare: edits
+inside it don't matter here.
+"""
+import json
+import math
+import sys
+import time
+import urllib.request
+import zipfile
+from collections import defaultdict
+from pathlib import Path
+
+import numpy as np
+import shapely
+from shapely.geometry import LineString, Point, Polygon, shape
+
+ROOT = Path(__file__).resolve().parent.parent
+MAP = ROOT / 'website/borders/data/map.json'
+BASE = ROOT / 'website/globe/data/base.json'
+OUT = ROOT / 'website/borders/data/world.json'
+RELEASE = 'v0.2.2'
+SOURCE = f'https://github.com/Seshat-Global-History-Databank/cliopatria/raw/{RELEASE}/cliopatria.geojson.zip'
+UNIT = 1000  # 1/1000 of a degree, about 110 meters
+GRID = 1 / UNIT
+FIRST, LAST, DATA_LAST = 1700, 2026, 2024
+DENSE = 100  # steps of map.json longer than 10 km are split, as in website/borders/js/globe.js
+FRAME = (-25600, -19500, 20500, 22000)  # map.json's area in its own units: west, south, east, north
+NEAR = 0.2  # degrees: slivers of coast and islands this close to a state's outline join it
+SLIVER = 2  # square kilometers: smaller pieces join the neighbor they share the most border with
+SLIP = 5  # years: a frame this short that touches none of its neighbors is dropped
+GAP = 8  # years: a gap without a state this short between two spans of the same one is closed
+BRIEF = 3  # years: and this short between any two
+OCCUPATION = 8  # years: a hold this short between two others by a country that goes on is an occupation
+SMALL, JITTER = 3000, 20  # square kilometers, years: smaller pieces whose history differs this little from a neighbor's join it
+EDGE, BEYOND = -2, -3  # sides of an arc on the date line or the pole, and on the edge of map.json
+
+# Cliopatria's states that continue a state of map.json keep its code, so that no line is drawn where the
+# two files meet and the color carries on. The codes with names in story.json take those names.
+SAME = {
+    'ru': ['Tsardom of Russia', 'Russian Empire', 'Russian Republic', 'Russian State', 'Republics of the Soviet Union',
+           'Union of Soviet Socialist Republics', 'Russian Federation', 'Russian America',
+           # map.json draws these as Russian too, as it draws no breakaway states
+           'Kalmyk Khanate', 'Chechen Republic'],
+    'tr': ['Ottoman Empire', 'Republic of Turkey', 'Turkey'],
+    'de': ['German Empire', 'Nazi Germany', 'Weimar Republic'],
+    'ir': ['Safavid Dynasty', 'Hotak Dynasty', 'Afsharid Iran', 'Zand Dynasty', 'Qajar Dynasty', 'Pahlavi Dynasty',
+           'Islamic Republic of Iran'],
+    'us': ['United States of America'],
+    'am': ['Armenia', 'Republic of Armenia'],
+    'ge': ['Georgia', 'Democratic Republic of Georgia', 'Kingdom of Kakheti', 'Kingdom of Kartli', 'Kingdom of Kartli-Kakheti'],
+    'ci': ['Caucasian Imamate'],
+    'sy': ['French Mandate for Syria and Lebanon'],
+}
+# Possessions of those states, colored as theirs but under their own names
+COLONIES = {'German Africa': 'de', 'Ottoman Tripolitania': 'tr'}
+NAMED = {'ru', 'tr', 'de', 'us'}  # codes that story.json names
+# Empires whose possessions take the empire's code, with the empire's name for a note
+EMPIRES = {
+    '(British Empire)': ('gb', 'British Empire'), '(Kingdom of England)': ('gb', 'English colonial empire'),
+    '(Commonwealth of Nations)': ('gb', 'British overseas territories'),
+    '(Spanish Empire)': ('es', 'Spanish Empire'), '(Portuguese Empire)': ('pt', 'Portuguese Empire'),
+    '(Dutch Republic)': ('nl', 'Dutch Empire'), '(Batavian Republic)': ('nl', 'Dutch Empire'), '(Netherlands)': ('nl', 'Dutch Empire'),
+    '(Kingdom of France)': ('fr', 'French colonial empire'), '(French First Republic)': ('fr', 'French colonial empire'),
+    '(French Directory)': ('fr', 'French colonial empire'), '(French Consulate)': ('fr', 'French colonial empire'),
+    '(First French Empire)': ('fr', 'French colonial empire'), '(Bourbon Kingdom of France)': ('fr', 'French colonial empire'),
+    '(French Second Republic)': ('fr', 'French colonial empire'), '(Second French Empire)': ('fr', 'French colonial empire'),
+    '(French Third Republic)': ('fr', 'French colonial empire'), '(Vichy France)': ('fr', 'French colonial empire'),
+    '(French Fourth Republic)': ('fr', 'French colonial empire'),
+    '(Habsburg Monarchy)': ('at', 'Habsburg Monarchy'), '(Holy Roman Empire)': ('hre', 'Holy Roman Empire'),
+    '(Russian Federation)': ('ru', 'Russia'), '(Bahrain)': ('gb', 'British Empire'),
+}
+# The metropoles of those empires, which need no note
+HOMES = {'Kingdom of Great Britain', 'United Kingdom', 'Kingdom of England', 'Kingdom of Spain', 'Kingdom of Portugal',
+         'Dutch Republic', 'Batavian Republic', 'Netherlands', 'Kingdom of France', 'French First Republic',
+         'French Directory', 'French Consulate', 'First French Empire', 'Bourbon Kingdom of France', 'French Second Republic',
+         'Second French Empire', 'French Third Republic', 'Vichy France', 'French Fourth Republic', 'Habsburg Monarchy',
+         'Russian Federation', 'British Empire', 'Portuguese Empire', 'Spanish Empire'}
+
+
+def log(*args):
+    print(f'[{time.strftime("%H:%M:%S")}]', *args, flush=True)
+
+
+# ---- map.json's projection, from website/globe/js/geo.js (Snyder 1987, pp. 189-190)
+A, E2 = 6378.137, 0.00669437999014
+E = math.sqrt(E2)
+q = lambda s: (1 - E2) * (s / (1 - E2 * s * s) - math.log((1 - E * s) / (1 + E * s)) / (2 * E))
+QP, LAT0, LON0 = q(1), math.radians(52), 20
+RQ = A * math.sqrt(QP / 2)
+B1 = math.asin(q(math.sin(LAT0)) / QP)
+D = A * math.cos(LAT0) / math.sqrt(1 - E2 * math.sin(LAT0) ** 2) / (RQ * math.cos(B1))
+
+
+def unproject(points):
+    """map.json units (0.1 km, y up) to longitude and latitude"""
+    p = np.asarray(points, float) / 10
+    x, y = p[:, 0], p[:, 1]
+    rho = np.maximum(np.hypot(x / D, D * y), 1e-12)
+    c = 2 * np.arcsin(rho / (2 * RQ))
+    s, k = np.sin(c), np.cos(c)
+    b = np.arcsin(k * math.sin(B1) + D * y * s * math.cos(B1) / rho)
+    lat = (b + (E2 / 3 + 31 * E2 ** 2 / 180 + 517 * E2 ** 3 / 5040) * np.sin(2 * b)
+           + (23 * E2 ** 2 / 360 + 251 * E2 ** 3 / 3780) * np.sin(4 * b) + 761 * E2 ** 3 / 45360 * np.sin(6 * b))
+    lon = LON0 + np.degrees(np.arctan2(x * s, D * rho * math.cos(B1) * k - D * D * y * math.sin(B1) * s))
+    return np.column_stack([lon, np.degrees(lat)])
+
+
+def densify(points):
+    """Long steps split evenly, exactly as the page does before it turns them into longitude and latitude"""
+    out = [points[0]]
+    for (x0, y0), (x1, y1) in zip(points, points[1:]):
+        n = math.ceil(math.hypot(x1 - x0, y1 - y0) / DENSE)
+        for k in range(1, n):
+            out.append((x0 + (x1 - x0) * k / n, y0 + (y1 - y0) * k / n))
+        out.append((x1, y1))
+    return out
+
+
+def deltas(steps):
+    x = y = 0
+    out = []
+    for dx, dy in zip(steps[::2], steps[1::2]):
+        x, y = x + dx, y + dy
+        out.append((x, y))
+    return out
+
+
+def ring_shape(rings):
+    """Rings of one piece, even-odd, as in scripts/edit-borders.py"""
+    out = Polygon()
+    for ring in sorted((Polygon(r).buffer(0) for r in rings if len(r) > 2), key=lambda r: -r.area):
+        out = out.symmetric_difference(ring)
+    return out
+
+
+def polygons(g):
+    return [p for p in shapely.get_parts(g) if p.geom_type == 'Polygon' and not p.is_empty]
+
+
+def km2(g):
+    """Area in square kilometers, near enough for small pieces"""
+    if g.is_empty:
+        return 0
+    lat = g.centroid.y
+    return g.area * 111.32 ** 2 * math.cos(math.radians(lat))
+
+
+def europe():
+    """The land map.json covers, and the land inside its frame that it leaves to this file"""
+    data = json.loads(MAP.read_text())
+    arcs = [unproject(densify(deltas(a))) for a in data['arcs']]
+    pieces = []
+    for region in data['regions']:
+        rings = [np.vstack([arcs[i] if i >= 0 else arcs[~i][::-1] for i in ring]) for ring in region['r']]
+        pieces.append(ring_shape(rings))
+    covered = shapely.union_all(pieces)
+    x0, y0, x1, y1 = FRAME
+    frame = Polygon(unproject(densify([(x0, y0), (x1, y0), (x1, y1), (x0, y1), (x0, y0)])))
+    outside = shapely.union_all([Polygon(unproject(densify(deltas(o)))).buffer(0) for o in data['outside']])
+    return covered, frame, outside - covered
+
+
+def land():
+    base = json.loads(BASE.read_text())
+    cells = []
+    for rings in base['land']:
+        r = [np.asarray(deltas(ring), float) / base['unit'] for ring in rings]
+        cells.append(Polygon(r[0], r[1:]).buffer(0))
+    return shapely.union_all(cells)
+
+
+def download(folder):
+    folder.mkdir(parents=True, exist_ok=True)
+    archive = folder / 'cliopatria.geojson.zip'
+    log('downloading', SOURCE)
+    urllib.request.urlretrieve(SOURCE, archive)
+    with zipfile.ZipFile(archive) as z:
+        z.extract('cliopatria.geojson', folder)
+
+
+def code_of(name):
+    for code, names in SAME.items():
+        if name in names:
+            return code
+    slug = ''.join(c if c.isalnum() else '-' for c in name.lower()).strip('-')
+    return 'w-' + '-'.join(filter(None, slug.split('-')))
+
+
+def unit_of(props):
+    """The holder of the land: [code, title, overlord, note], as in map.json"""
+    member, own = props['MemberOf'], code_of(props['Name'])
+    # The common name, if the Wikipedia article's title is the formal one without the kind of state: Peru for
+    # Republic of Peru, but not Mujahideen for Afghanistan Mujahideen
+    wiki, name = (props['Wikipedia'] or '').strip(), props['Name']
+    if len(wiki) > 3 and wiki != name and wiki in name and set(name.replace(wiki, ' ').split()) <= FORMAL:
+        name = wiki
+    if props['Name'] in COLONIES:
+        return [COLONIES[props['Name']], name, 0, 0]
+    if not own.startswith('w-'):
+        # The same state as in map.json: story.json names it, except where map.json gives a title too
+        return [own, 0 if own in NAMED else name, 0, 0]
+    empire = EMPIRES.get(member.split(';')[0]) if member else None
+    if empire and props['Name'] in HOMES:
+        return [empire[0], name, 0, 0]
+    if empire:
+        code, label = empire
+        return [code, name, 0, 'A British overseas territory' if label.startswith('British overseas') else f'Part of the {label}']
+    return [own, name, 0, 0]
+
+
+FORMAL = {'of', 'the', 'Republic', 'Kingdom', 'Empire', 'Federal', 'Federated', 'Democratic', "People's", 'Islamic', 'Socialist',
+          'Commonwealth', 'Sultanate', 'Emirate', 'Principality', 'Grand', 'Duchy', 'State', 'Oriental', 'Dynasty', 'Union',
+          'United', 'Arab', 'Plurinational', 'Bolivarian', 'Co-operative', 'Hashemite', 'Free'}
+
+
+def core(title):
+    """A state's name without its kind, to tell one country under two names: Japan for Empire of Japan"""
+    words = [w for w in str(title).replace(',', ' ').split() if w not in FORMAL]
+    return ' '.join(words)
+
+
+COUNTRIES = {'gb': 'Britain', 'fr': 'France', 'es': 'Spain', 'pt': 'Portugal', 'nl': 'the Netherlands', 'at': 'Austria',
+             'us': 'the United States', 'de': 'Germany'}
+ARTICLE = ('Empire', 'Kingdom', 'Republic', 'United', 'Union', 'Islamic', 'Federal', 'Federated', 'Democratic', 'People',
+           'Socialist', 'State', 'Sultanate', 'Emirate', 'Khanate', 'Commonwealth', 'Duchy', 'Grand', 'First', 'Second', 'Third')
+
+
+def called(unit, year):
+    """The name of an occupier, for a note: the United States, the Soviet Union, the Empire of Japan"""
+    own, title = unit[0], unit[1]
+    if own == 'ru':
+        return 'the Soviet Union' if 1922 <= year <= 1991 else 'Russia'
+    if own == 'tr':
+        return 'the Ottoman Empire' if year < 1923 else 'Turkey'
+    if own in COUNTRIES:
+        return COUNTRIES[own]
+    return f'the {title}' if title.split()[0].startswith(ARTICLE) or title.endswith(('Empire', 'Dynasty', 'Republic')) else title
+
+
+def segments(lines, g):
+    """Each step of each ring of a shape, once, in integer units"""
+    for poly in polygons(g):
+        for ring in [poly.exterior, *poly.interiors]:
+            p = np.round(np.asarray(ring.coords)[:, :2] * UNIT).astype(np.int64)
+            for a, b in zip(map(tuple, p[:-1].tolist()), map(tuple, p[1:].tolist())):
+                if a != b:
+                    lines.add((a, b) if a < b else (b, a))
+
+
+def main():
+    folder = Path(sys.argv[1])
+    if '--download' in sys.argv:
+        download(folder)
+    log('reading map.json and base.json')
+    covered, frame, leftover = europe()
+    world = shapely.union_all([shapely.difference(land(), frame), leftover])
+    world = shapely.set_precision(world, GRID)
+    shapely.prepare(world)
+    log(f'land beyond map.json: {len(polygons(world))} pieces, {world.area:.0f} square degrees')
+
+    log('reading Cliopatria')
+    features = json.loads((folder / 'cliopatria.geojson').read_text())['features']
+    shapes, rows = {}, []
+    for f in features:
+        p = f['properties']
+        if p['Type'] != 'POLITY' or p['Components'] or p['ToYear'] < FIRST or p['FromYear'] > DATA_LAST:
+            continue
+        key = json.dumps(f['geometry'], sort_keys=True)
+        if key not in shapes:
+            g = shapely.union_all(polygons(shapely.set_precision(shapely.make_valid(shape(f['geometry'])), GRID)))
+            shapes[key] = g if not g.is_empty and world.intersects(g) else None
+        if shapes[key] is not None:
+            rows.append({'props': p, 'from': max(FIRST, p['FromYear']), 'to': p['ToYear'], 'geom': shapes[key]})
+    log(f'{len(rows)} rows of states reach the land beyond map.json')
+
+    # A part of a state that neither the years before nor those after have anywhere near, and that lies far from the
+    # parts they confirm, is a slip in the drawing. So is a short frame with nothing they confirm, like the Dutch East
+    # Indies drawn over Persia from 1895 to 1897
+    by_name = defaultdict(list)
+    for r in rows:
+        by_name[r['props']['Name']].append(r)
+    dropped, slips = 0, set()
+    for rs in by_name.values():
+        rs.sort(key=lambda r: r['from'])
+        originals = [r['geom'] for r in rs]
+        for i, r in enumerate(rs):
+            around = [originals[j] for j in (i - 1, i + 1) if 0 <= j < len(rs)]
+            if not around:
+                continue
+            parts = polygons(originals[i])
+            confirmed = [p for p in parts if any(p.distance(g) < .5 for g in around)]
+            if not confirmed:
+                if r['to'] - r['from'] < SLIP:
+                    slips.add(id(r))
+                continue
+            keep = [p for p in parts if any(p.distance(c) < 15 for c in confirmed)]
+            if len(keep) < len(parts):
+                dropped += len(parts) - len(keep)
+                r['geom'] = shapely.union_all(keep)
+    rows = [r for r in rows if id(r) not in slips]
+    log(f'dropped {dropped} stray parts and {len(slips)} frames drawn in the wrong place')
+
+    # The years in which anything changes. The last span runs on to 2026.
+    starts = sorted({FIRST} | {r['from'] for r in rows} | {r['to'] + 1 for r in rows if r['to'] < DATA_LAST})
+    spans = [(a, b - 1) for a, b in zip(starts, starts[1:])] + [(starts[-1], LAST)]
+    log(f'{len(spans)} spans of years')
+
+    # Every step of every outline and of the coast, once, cut where they cross: the pieces between them each lie
+    # wholly in or out of every state
+    unique = {shapely.to_wkb(r['geom']): r['geom'] for r in rows}
+    steps = set()
+    for g in [*unique.values(), world]:
+        segments(steps, g)
+    log(f'cutting {len(steps)} steps of {len(unique)} distinct outlines')
+    merged = shapely.line_merge(shapely.multilinestrings([np.array(s, float) / UNIT for s in steps]))
+    noded = shapely.union_all(shapely.get_parts(merged))
+    faces = polygons(shapely.polygonize(shapely.get_parts(noded)))
+    log(f'{len(faces)} faces')
+    keep = shapely.contains_xy(world, *np.array([shapely.point_on_surface(f).coords[0] for f in faces]).T)
+    faces = [f for f, k in zip(faces, keep) if k]
+    log(f'{len(faces)} faces on land, {sum(f.area for f in faces):.0f} square degrees')
+
+    # Who held each face in each span: a row of Cliopatria, or -1
+    geoms = [r['geom'] for r in rows]
+    rtree = shapely.STRtree(geoms)
+    points = [shapely.point_on_surface(f) for f in faces]
+    holder = np.full((len(faces), len(spans)), -1, np.int32)
+    span_of = {y: k for k, (a, b) in enumerate(spans) for y in range(a, b + 1)}
+    for fi, ri in zip(*rtree.query(points, predicate='intersects')):
+        r = rows[ri]
+        for k in range(span_of[r['from']], span_of[min(r['to'], DATA_LAST)] + 1):
+            if holder[fi, k] < 0 or geoms[ri].area < geoms[holder[fi, k]].area:
+                holder[fi, k] = ri
+    log(f'held: {np.mean(holder >= 0):.1%} of face-spans')
+
+    # Slivers of coast and islands left out by a coarse outline join the nearest state whose outline, widened by
+    # NEAR, covers them
+    buffered = {}
+    filled = 0
+    candidates = defaultdict(list)
+    for fi, ri in zip(*rtree.query(faces, predicate='dwithin', distance=NEAR)):
+        candidates[fi].append(ri)
+    for fi, options in candidates.items():
+        empty = np.nonzero(holder[fi] < 0)[0]
+        if not len(empty):
+            continue
+        face, near = faces[fi], []
+        for ri in options:
+            if ri not in buffered:
+                buffered[ri] = shapely.buffer(geoms[ri], NEAR, quad_segs=4)
+                shapely.prepare(buffered[ri])
+            if buffered[ri].contains(face):
+                near.append((face.distance(geoms[ri]), ri))
+        near.sort()
+        for k in empty:
+            a = spans[k][0]
+            for _, ri in near:
+                if rows[ri]['from'] <= a <= rows[ri]['to']:
+                    holder[fi, k] = ri
+                    filled += 1
+                    break
+    log(f'filled {filled} face-spans along coasts')
+
+    # From rows to units
+    units, unit_index = [], {}
+
+    def unit_id(u):
+        key = json.dumps(u)
+        if key not in unit_index:
+            unit_index[key] = len(units)
+            units.append(u)
+        return unit_index[key]
+
+    row_unit = np.array([unit_id(unit_of(r['props'])) for r in rows] + [-1])
+    held = row_unit[holder]
+    n = len(spans)
+
+    # Land that Cliopatria never covers, mostly where its coasts and lakes are coarse, as around Lake Ontario, takes
+    # the history of the neighbor it shares the most border with
+    ftree = shapely.STRtree(faces)
+
+    def neighbors(fi):
+        out = []
+        for ni in ftree.query(faces[fi], predicate='intersects'):
+            if ni != fi:
+                shared = shapely.intersection(faces[fi].boundary, faces[ni].boundary).length
+                if shared > 0:
+                    out.append((shared, ni))
+        return sorted(out, reverse=True)
+
+    never = np.all(held < 0, axis=1)
+    waiting = {fi: neighbors(fi) for fi in np.nonzero(never)[0]}
+    adopted = 0
+    while True:
+        done = [fi for fi, around in waiting.items() if any(not never[ni] for _, ni in around)]
+        if not done:
+            break
+        for fi in done:
+            ni = next(ni for _, ni in waiting.pop(fi) if not never[ni])
+            held[fi] = held[ni]
+            adopted += 1
+        for fi in done:
+            never[fi] = False
+    log(f'{adopted} pieces outside every outline took a neighbor’s history, {len(waiting)} stay without a state')
+
+    def runs(h):
+        out, k = [], 0
+        while k < n:
+            j = k
+            while j < n and h[j] == h[k]:
+                j += 1
+            out.append((k, j, int(h[k])))
+            k = j
+        return out
+
+    def same(u, v):
+        """One country, perhaps under another name or form of government"""
+        if u < 0 or v < 0:
+            return False
+        a, b = units[u], units[v]
+        if u == v or a[0] == b[0] and a[1] == b[1]:
+            return True
+        # Iraq and Iraqi Republic, Japan and Empire of Japan
+        x, y = sorted([core(a[1] or a[0]), core(b[1] or b[0])], key=len)
+        return len(x) >= 4 and y.startswith(x)
+
+    # Short gaps without a state close up: a few years between two spans of the same country, or a year or two
+    # between any two
+    gaps = 0
+    for fi in range(len(faces)):
+        h = held[fi]
+        r = runs(h)
+        for i, (k, j, u) in enumerate(r):
+            if u >= 0 or i == 0 or i == len(r) - 1:
+                continue
+            years = spans[j][0] - spans[k][0]
+            if same(r[i - 1][2], r[i + 1][2]) and years <= GAP or years <= BRIEF:
+                h[k:j] = r[i - 1][2]
+                gaps += 1
+    log(f'closed {gaps} short gaps')
+
+    # A brief hold by a country that goes on afterwards, after which the land returns to the country that held it
+    # before, is an occupation, as Japan's by the United States from 1945: the land keeps the state before it,
+    # striped in the occupier's color, as in Europe
+    present = [{units[u][0] for u in np.unique(held[:, k]) if u >= 0} for k in range(n)]
+    occupations = 0
+    for fi in range(len(faces)):
+        h = held[fi]
+        r = runs(h)
+        for i in range(1, len(r) - 1):
+            (k, j, b), p, after = r[i], r[i - 1][2], r[i + 1][2]
+            if b < 0 or p < 0 or after < 0 or spans[j][0] - spans[k][0] > OCCUPATION:
+                continue
+            own = units[b][0]
+            if own in (units[p][0], units[after][0]) or own not in present[j] or not same(p, after):
+                continue
+            h[k:j] = unit_id([units[p][0], units[p][1], own, f'Occupied by {called(units[b], spans[k][0])}'])
+            occupations += 1
+    log(f'{occupations} brief holds became occupations')
+
+    # Small pieces whose history differs from a neighbor's for only a few years are where Cliopatria drew a border
+    # a little differently from one year to another. They join that neighbor
+    areas = np.array([km2(f) for f in faces])
+    length = np.array([b - a + 1 for a, b in spans])
+    similar = 0
+    for fi in np.argsort(areas):
+        if areas[fi] >= SMALL:
+            break
+        best = None
+        for shared, ni in neighbors(fi):
+            differ = int(length[held[fi] != held[ni]].sum())
+            if 0 < differ <= JITTER and (best is None or (differ, -shared) < best[0]):
+                best = ((differ, -shared), ni)
+        if best:
+            held[fi] = held[best[1]]
+            similar += 1
+    log(f'{similar} small pieces took the history of a neighbor that differs by {JITTER} years or less')
+
+    # Tiny pieces join the neighbor they share the most border with
+    joined = 0
+    for fi in np.argsort(areas):
+        if areas[fi] >= SLIVER:
+            break
+        best = next(((s, ni) for s, ni in neighbors(fi) if areas[ni] >= SLIVER), None)
+        if best:
+            held[fi] = held[best[1]]
+            joined += 1
+    log(f'{joined} slivers joined a neighbor')
+
+    groups = defaultdict(list)
+    for fi in range(len(faces)):
+        h = []
+        for k, j, u in runs(held[fi]):
+            h += [spans[k][0] - FIRST, u, -1]
+        groups[tuple(h)].append(faces[fi])
+    log(f'{len(groups)} distinct histories')
+    regions = []
+    for h, parts in groups.items():
+        g = shapely.union_all(parts)
+        regions.append(([shapely.orient_polygons(p, exterior_cw=False) for p in polygons(g)], list(h)))
+    total = sum(p.area for ps, _ in regions for p in ps)
+    log(f'{len(regions)} regions, {total:.0f} square degrees')
+    assert abs(total - world.area) < .005 * world.area, 'land went missing'
+    # Units that no piece uses any more drop out
+    used = sorted({h[k] for _, h in regions for k in range(1, len(h), 3) if h[k] >= 0})
+    renumber = {u: i for i, u in enumerate(used)}
+    regions = [(parts, [renumber.get(v, -1) if k % 3 == 1 else v for k, v in enumerate(h)]) for parts, h in regions]
+    write(regions, [units[u] for u in used], covered)
+
+
+def write(regions, units, covered):
+    """Shared lines, as in map.json: each arc once, and each region as rings of arcs"""
+    beyond = shapely.buffer(covered.boundary, 3 * GRID)
+    shapely.prepare(beyond)
+    rings = []  # (region, points as integer tuples, closed without repeating the first)
+    for ri, (parts, _) in enumerate(regions):
+        for ring in [r for g in parts for r in (g.exterior, *g.interiors)]:
+            pts = [tuple(p) for p in np.round(np.asarray(ring.coords) * UNIT).astype(np.int64).tolist()]
+            if pts[0] == pts[-1]:
+                pts = pts[:-1]
+            # Rounding can repeat a point, or fold a ring back on itself in a spike of no width
+            changed = True
+            while changed and len(pts) >= 3:
+                changed = False
+                for i in range(len(pts)):
+                    n = len(pts)
+                    if pts[i] == pts[(i + 1) % n]:
+                        del pts[i]
+                        changed = True
+                        break
+                    if pts[i - 1] == pts[(i + 1) % n]:
+                        for k in sorted({i, (i + 1) % n}, reverse=True):
+                            del pts[k]
+                        changed = True
+                        break
+            if len(pts) >= 3:
+                rings.append((ri, pts))
+
+    # What lies beyond each step of a ring if no other ring runs along it: the date line or the pole, the edge
+    # of map.json, or else the sea. A line changes kind at a junction, so that each arc is of one kind.
+    def kinds(pts):
+        a = np.asarray(pts, float) / UNIT
+        b = np.roll(a, -1, axis=0)
+        mid = (a + b) / 2
+        out = np.where(shapely.contains_xy(beyond, mid[:, 0], mid[:, 1]), BEYOND, -1)
+        edge = ((np.abs(a[:, 0]) == 180) & (a[:, 0] == b[:, 0])) | ((a[:, 1] == -90) & (b[:, 1] == -90))
+        return np.where(edge, EDGE, out)
+
+    # A point is a junction where the rings through it don't run alongside each other
+    seen, junction = {}, set()
+    for _, pts in rings:
+        n = len(pts)
+        kind = kinds(pts)
+        for i, p in enumerate(pts):
+            pair = frozenset((pts[i - 1], pts[(i + 1) % n]))
+            if p in seen and seen[p] != pair or kind[i] != kind[i - 1]:
+                junction.add(p)
+            seen.setdefault(p, pair)
+    arcs, index, region_rings = [], {}, defaultdict(list)
+    for ri, pts in rings:
+        cut = [i for i, p in enumerate(pts) if p in junction]
+        if cut:
+            pts = pts[cut[0]:] + pts[:cut[0]]
+            cut = [i - cut[0] for i in cut]
+        else:
+            # A ring with no junction starts at its least point, so that both rings along it find the same arc
+            first = pts.index(min(pts))
+            pts = pts[first:] + pts[:first]
+        refs = []
+        bounds = (cut or [0]) + [len(pts)]
+        for a, b in zip(bounds, bounds[1:]):
+            arc = pts[a:b + 1] if b < len(pts) else pts[a:] + pts[:1]
+            key, back = tuple(arc), tuple(arc[::-1])
+            if key in index:
+                refs.append(index[key])
+            elif back in index:
+                refs.append(~index[back])
+            else:
+                index[key] = len(arcs)
+                arcs.append(arc)
+                refs.append(index[key])
+        region_rings[ri].append(refs)
+    sides = [[-1, -1] for _ in arcs]
+    for ri, ring_list in region_rings.items():
+        for refs in ring_list:
+            for ref in refs:
+                if ref >= 0:
+                    sides[ref][0] = ri
+                else:
+                    sides[~ref][1] = ri
+    # Arcs with land on one side: the date line, the pole, the edge of map.json, or the coast
+    counts = defaultdict(int)
+    for ai, arc in enumerate(arcs):
+        if -1 not in sides[ai]:
+            continue
+        kind = kinds(arc)[:-1]  # the last step would close the arc
+        majority = max(set(kind.tolist()), key=kind.tolist().count)
+        if majority == -1:
+            continue
+        counts[majority] += 1
+        sides[ai][sides[ai].index(-1)] = majority
+    log(f'arcs: {len(arcs)}, on the date line or pole: {counts[EDGE]}, along map.json: {counts[BEYOND]}')
+    # The states that meet map.json, for checking that each continues one of its own or borders it
+    meeting = defaultdict(float)
+    for ai, arc in enumerate(arcs):
+        if BEYOND not in sides[ai]:
+            continue
+        a = np.asarray(arc, float) / UNIT
+        km = float(np.sum(np.hypot(np.diff(a[:, 0]) * np.cos(np.radians(a[:-1, 1])), np.diff(a[:, 1])))) * 111.32
+        h = regions[max(sides[ai])][1]
+        for k in range(0, len(h), 3):
+            end = h[k + 3] - 1 + FIRST if k + 3 < len(h) else LAST
+            name = 'none' if h[k + 1] < 0 else units[h[k + 1]][1] or units[h[k + 1]][0]
+            meeting[(name, h[k] + FIRST, end)] += km
+    for (name, a, b), km in sorted(meeting.items(), key=lambda x: (x[0][1], -x[1])):
+        if km > 20:
+            log(f'  along map.json {a}-{b}: {name} {km:.0f} km')
+
+    def encode(arc):
+        out = list(arc[0])
+        for (x0, y0), (x1, y1) in zip(arc, arc[1:]):
+            out += [x1 - x0, y1 - y0]
+        return out
+
+    data = {
+        'about': f'Built by scripts/build-borders-world.py from Cliopatria {RELEASE} and the globe’s land; see docs/borders.md. '
+                 f'Longitude and latitude in 1/{UNIT} degree: the first point, then the step to each next one.',
+        'credit': 'Cliopatria, Seshat Global History Databank (J. S. Bennett et al., “Cliopatria – A geospatial database of '
+                  'world-wide political entities from 3400BCE to 2024CE”, Scientific Data 12, 247, 2025), release '
+                  f'{RELEASE}, https://github.com/Seshat-Global-History-Databank/cliopatria, CC BY 4.0. Simplified, '
+                  'cut to the land beyond the border map’s own area, and held at its 2024 borders to 2026.',
+        'unit': UNIT, 'years': [FIRST, LAST],
+        'units': units, 'territories': [],
+        'regions': [{'r': region_rings[ri], 'h': h} for ri, (_, h) in enumerate(regions)],
+        'arcs': [encode(a) for a in arcs],
+        'sides': [s for pair in sides for s in pair],
+    }
+    OUT.write_text(json.dumps(data, separators=(',', ':'), ensure_ascii=False) + '\n')
+    log(f'wrote {OUT.relative_to(ROOT)}: {OUT.stat().st_size / 1e6:.2f} MB, {len(data["regions"])} regions, '
+        f'{sum(len(a) for a in arcs)} points, {len(units)} units')
+
+
+if __name__ == '__main__':
+    main()
