@@ -411,7 +411,7 @@ export class Guide {
       p('Choose Photos, or a photographer in the street, to look through the lens. Drag across the picture to compare it with the town, or press and hold to see what’s behind it. Walk on from the tripod, or close the picture to go back.'),
       note('The camera positions are estimates from the maps and pictures. Some views switch to a different survey. With a photograph open, ← and → go to the previous and next one, or to the previous and next stop on the tour. Holding Space shows the town, W or ↑ walks on and Escape goes back.'),
       section('Moving around'),
-      p('Drag to move. Scroll or pinch to zoom. In 3D, right-drag or use two fingers to turn and tilt. Choose Walk to step into the street. Drag to look around and tap the ground to walk.'),
+      p('Drag to move. Scroll or pinch to zoom. In 3D, right-drag or use two fingers to turn and tilt. Choose Walk to step into the street. Drag to look around and tap the ground to walk. Press the setting sun to see the town in the evening.'),
       note('Arrow keys or W A S D move. Q and E turn, R and F tilt, + and − zoom. Use / to search and Escape to close. The corner brackets return to the starting view.'),
       section('Where the survey stops'),
       p('In the older years, diagonal lines mark ground outside the detailed fire maps near town. A street can continue there. The maps cannot tell us which buildings stood along it.'),

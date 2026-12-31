@@ -3,6 +3,10 @@ import { Terrain, Ground, paintMasks } from './ground.js';
 import { skins, noiseTexture, air, TownMaterial, stateTexture } from './materials.js';
 import { Sky } from './sky.js';
 import { Sun } from './light.js';
+import { Bounce } from './bounce.js';
+import { Grass } from './grass.js';
+import { leafSheet } from './foliage.js';
+import { Darkroom } from './darkroom.js';
 import { Town } from './town.js';
 import { Site } from './buildings.js';
 import { comparison } from './continuity.js';
@@ -39,7 +43,7 @@ function hint(text, duration = 5000) {
 
 async function start() {
   // The pictures of the walls and the ground take longest to arrive. Ask for them first, and build the town meanwhile.
-  const canvas = $('view'), drawable = canvas.getContext('webgl2', { antialias: true, powerPreference: 'high-performance' });
+  const canvas = $('view'), drawable = canvas.getContext('webgl2', { antialias: false, powerPreference: 'high-performance' });
   const surface = (name, rows, strength) => drawable && skins('/eureka/textures/' + name + (small ? '-small' : ''), 4, rows, small ? 256 : 512, small ? 4 : 8, strength);
   const walls = surface('walls', 4, 2.2), soil = surface('ground', 2, 1.25);
   const [index, townData, terrainData, looks, continuity, { places }, { sources }, { views }, { scenes }, stops] = await Promise.all(
@@ -54,8 +58,10 @@ async function start() {
   controls.view = startView(address.id ? null : +address.year || index.start);
   controls.goal = { ...controls.view };
   const scene = new THREE.Scene();
-  let renderer, ground, season, sun, transition, shown, target, hover, came;
+  let renderer, darkroom, ground, grass, season, sun, bounce, transition, shown, target, hover, came;
   let request = 0, links = 0;
+  let evening = false; // whether the visitor has let the sun go down
+  const moment = year => evening ? year + ' evening' : year;
 
   const guide = new Guide({ places, sources, controls, townData, select, go, walk, map, chooseYear, close, clearSelection, churchRide });
   const markers = new Markers(guide);
@@ -80,9 +86,17 @@ async function start() {
       came ??= shown.year; // the survey to compare with on leaving
       links++; // a place link still loading has been overtaken
       const year = [asked, shown.year].find(y => view.years.includes(y)) || view.years[0];
+      // The photographers worked by day.
+      if (evening && year === shown.year) {
+        finder.hold();
+        sunset(false, true);
+      }
       try {
         // Dissolve from the old town to the new one, however long it takes to build.
-        await show(year, () => finder.hold());
+        await show(year, () => {
+          dusk(false);
+          finder.hold();
+        });
       } catch (error) {
         mark(shown.year);
         $('status').hidden = true;
@@ -239,6 +253,7 @@ async function start() {
     $('map').setAttribute('aria-pressed', enabled);
     $('map').querySelector('span').textContent = enabled ? '3D' : 'Map';
     $('north').hidden = enabled;
+    $('sunset').hidden = enabled;
     $('walk').hidden = enabled;
     $('hint').hidden = true;
     if (enabled) atlas.load(guide.survey);
@@ -398,6 +413,7 @@ async function start() {
   };
   $('walk').onclick = () => walk(guide.page === 'place' ? target : null);
   $('map').onclick = () => map(!controls.map);
+  $('sunset').onclick = () => sunset(!evening);
   for (const [id, factor] of [['closer', .64], ['farther', 1.55]]) {
     $(id).onclick = () => {
       controls.stop();
@@ -436,8 +452,8 @@ async function start() {
 
   /** Have the graphics card prepare its programs while the town is still being built. A stand-in for each kind of thing in
    *  town will do. It also keeps the program when one year's town makes way for the next. */
-  function rehearse(year) {
-    season.set(year, year, 1);
+  function rehearse(now) {
+    season.set(now, now, 1);
     const shape = new THREE.PlaneGeometry(), state = stateTexture(0), cast = new THREE.Group();
     for (const moves of [null, 'gait', 'players']) {
       const material = new TownMaterial(walls, state, null, moves);
@@ -446,8 +462,59 @@ async function start() {
       cast.add(model);
     }
     scene.add(cast);
-    renderer.compile(scene, camera);
+    darkroom.rehearse(scene, camera);
     scene.remove(cast);
+  }
+
+  /** Have the graphics card follow the light through the town that now stands. */
+  function follow({ town, life, modern }, { page, mean, sun: from, light }) {
+    const seen = new Map([...scene.children, ...life.children].map(q => [q, q.visible])), land = modern?.ground || ground;
+    life.planted?.update?.(camera.position); // 2026 draws its trees by how near they are
+    bounce.trace({
+      scene, survey: town.survey, page, mean, sun: from, light: light.toArray(), plan: air.uPlan,
+      only(what) { for (const [q, shown] of seen) q.visible = what ? q === land || q === sun || what === 'all' && (q === town || q === life || q === life.planted) : shown; },
+    });
+    if (modern) return;
+    for (const q of seen.keys()) q.visible = q === ground || q === sun;
+    ground.photograph(renderer, scene, small);
+    for (const [q, shown] of seen) q.visible = shown;
+  }
+
+  function dusk(on) {
+    evening = on;
+    $('sunset').setAttribute('aria-pressed', on);
+  }
+  /** Let the sun go down over the town, or bring the afternoon back. Everything that shows the light has to be worked out
+   *  anew. `now` leaves out the few seconds in which the shadows grow. */
+  function sunset(on, now = controls.still) {
+    if (evening === on || !renderer || !shown) return;
+    dusk(on);
+    const from = shown.moment, to = shown.moment = moment(shown.year);
+    follow(shown, season.prepare(to, from));
+    if (!now) {
+      // Someone who changes their mind halfway sees the shadows turn back from where they are.
+      const back = transition?.from === to && transition.to === from ? transition.seconds - transition.elapsed : 0;
+      transition = { from, to, elapsed: back, seconds: 2.4 };
+    } else {
+      transition = null;
+      season.set(to, to, 1);
+      if (!controls.still && !finder.held) fade();
+    }
+  }
+  /** A phone may take the graphics card away from a page in the background. Once the page has it back, everything that was
+   *  worked out there is gone. */
+  function restore() {
+    if (!shown) return;
+    transition = null;
+    season.forget();
+    follow(shown, season.prepare(shown.moment));
+    season.set(shown.moment, shown.moment, 1);
+    sun.shadow.needsUpdate = true;
+  }
+  /** Soften a change that comes all at once. */
+  function fade() {
+    const el = controls.map ? $('atlas') : canvas;
+    el.animate([{ opacity: .45 }, { opacity: 1 }], { duration: 380, easing: 'ease-out' });
   }
 
   /** Change the survey. `ready` runs once it has loaded, just before the town changes. */
@@ -477,14 +544,14 @@ async function start() {
     if (token !== request) { modern?.dispose(); return; }
     const previous = shown, place = modern?.place || townData, yard = cemetery(year);
     ready?.();
-    const photos = views.filter(v => v.years.includes(year));
+    const photos = views.filter(v => v.years.includes(year)), now = moment(year);
     let town, life, masks;
     if (renderer) {
       riding.reset();
       others.leave();
       terrain.own = modern?.streets;
-      season.prepare(year);
-      if (!previous) rehearse(year);
+      season.prepare(now, previous?.moment);
+      if (!previous) rehearse(now);
       town = new Town(survey, place, terrain, walls, modern?.trades);
       masks = modern ? null : paintMasks(survey, townData, small ? .5 : 1);
       // The graphics card can take these in while people and wagons find their places.
@@ -493,7 +560,7 @@ async function start() {
       addPhotographers(life, photos);
       scene.add(town, life);
       if (modern) scene.add(modern.ground);
-      renderer.compile(scene, camera); // Before the old town goes, or its programs would go with it.
+      darkroom.rehearse(scene, camera); // Before the old town goes, or its programs would go with it.
       if (previous) {
         scene.remove(previous.town, previous.life);
         previous.town.dispose();
@@ -508,11 +575,12 @@ async function start() {
       riding.streets = place.streets.concat(yard?.roads || []);
       sun.cover(modern?.edges);
       $('coverage').hidden = controls.map || !!modern; // only the old years have hatched ground
-      transition = previous && !controls.still && !controls.map && !finder.held ? { from: previous.year, elapsed: 0 } : null;
-      season.set(year, year, 1);
-      sun.shadow.needsUpdate = true;
+      transition = previous && !controls.still && !controls.map && !finder.held ? { from: previous.moment, to: now, elapsed: 0, seconds: .65 } : null;
+      season.set(now, now, 1);
       others.visit(year, life);
       if (!previous) await Promise.all([walls.ready, soil.ready]); // Nobody can ask for another year yet.
+      follow({ town, life, modern }, season.known.get(now));
+      sun.shadow.needsUpdate = true;
     } else {
       for (const b of survey.buildings) {
         const [x, z] = centroid(b.parts[0].poly);
@@ -531,7 +599,7 @@ async function start() {
     clearHover();
     const old = target;
     target = null;
-    shown = { year, town, life, masks, modern, cemetery: yard };
+    shown = { year, moment: now, town, life, masks, modern, cemetery: yard };
     finder.town = town;
     guide.photos = photos;
     guide.townData = place;
@@ -554,25 +622,26 @@ async function start() {
     markers.build(target);
     permalink();
     $('status').hidden = true;
-    if (previous && !controls.still && !finder.held) {
-      const el = controls.map ? $('atlas') : canvas;
-      el.animate([{ opacity: .45 }, { opacity: 1 }], { duration: 380, easing: 'ease-out' });
-    }
+    if (previous && !controls.still && !finder.held) fade();
   }
 
   if (drawable) {
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFShadowMap;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    darkroom = new Darkroom(renderer, { small });
     air.uNoise.value = noiseTexture();
+    air.uLeaves.value = leafSheet(small ? 128 : 256);
     ground = new Ground(terrain, soil, townData.lake, townData.railway);
-    const sky = new Sky();
+    const sky = new Sky(renderer, { small });
+    bounce = new Bounce(renderer, { small });
     sun = new Sun(small ? 2048 : 4096);
-    scene.add(sky, ground, sun);
-    season = new Season(renderer, scene, sky, sun, ground);
-    Object.assign(finder, { renderer, sun });
+    grass = new Grass(ground, terrain, { small });
+    scene.add(sky, ground, grass, sun);
+    season = new Season(renderer, scene, sky, sun, ground, darkroom);
+    Object.assign(finder, { renderer, sun, darkroom });
+    canvas.addEventListener('webglcontextrestored', restore); // three.js has started over by then, because it listens first
   } else {
     document.body.classList.add('map-only');
     controls.setMap(true);
@@ -602,6 +671,7 @@ async function start() {
     }),
     fetch: year => { load(year).catch(() => {}); },
     clear() {
+      sunset(false, true);
       riding.leave();
       if (controls.map) map(false);
       close();
@@ -611,7 +681,7 @@ async function start() {
 
   let last = performance.now();
   function draw(now) {
-    const dt = clamp((now - last) / 1000, 0, .1);
+    const passed = now - last, dt = clamp(passed / 1000, 0, .1);
     last = now;
     // The visitor's own controls keep working while the camera is handed back.
     if (!album.dialog.open) riding.update(dt, shown.life, guide.page);
@@ -629,15 +699,24 @@ async function start() {
     } else {
       if (transition) {
         transition.elapsed += dt;
-        const t = Math.min(transition.elapsed / .65, 1);
-        season.set(transition.from, shown.year, t);
+        const t = Math.min(transition.elapsed / transition.seconds, 1);
+        season.set(transition.from, transition.to, t);
         if (t === 1) transition = null;
       }
-      const elapsed = controls.still ? 0 : dt, high = camera.position.y - terrain.height(camera.position.x, camera.position.z);
+      const elapsed = controls.still ? 0 : dt, floor = terrain.height(camera.position.x, camera.position.z), high = camera.position.y - floor;
+      if (!transition) {
+        season.blow(shown.moment, elapsed);
+        darkroom.level = darkroom.pace.tick(passed); // while the light changes, every frame takes longer
+      }
+      darkroom.ground = floor;
+      darkroom.ride = riding.model;
+      // A camera on its way leaves the shutter open for a ninetieth of a second. A visitor who only looks round gets no blur.
+      darkroom.shutter = elapsed && (controls.flight || controls.riding || finder.move) ? Math.min(.6, 1 / 90 / dt) : 0;
       air.uTime.value += elapsed;
       shown.life.update(elapsed, high, camera.position, finder.due, riding.motion);
       finder.stage(shown.life);
       ground.u.uAlt.value = high;
+      grass.update(camera.position, shown.modern ? Infinity : high);
       const f = finder.focus();
       sun.follow(f.x, f.z, f.reach);
       shown.life.prepare?.(renderer, camera, sun, f);

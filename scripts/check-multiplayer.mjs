@@ -31,7 +31,7 @@ await withScripts(async load => {
   const [{ Others }, { Motion }, { Life }, { MODELS }, { BufferGeometry, Group, MeshBasicMaterial }] =
     await Promise.all(['others.js', 'motion.js', 'modern/life.js', 'modern/cars.js', 'three.js'].map(load));
   const FRAME = 1000 / 60, ON_FOOT = {}, OPEN = () => true;
-  const town = (year, rest) => ({ survey: { year }, plain: new MeshBasicMaterial(), moving: new Group(), h: (x, z) => x * .01 + z * .02, add(...parts) { this.moving.add(...parts); }, ...rest });
+  const town = (year, rest) => ({ survey: { year }, plain: new MeshBasicMaterial(), moving: new Group(), h: (x, z) => x * .01 + z * .02, add(...parts) { this.moving.add(...parts); }, casting: [], casts(mesh) { this.casting.push(mesh); }, ...rest });
   const drive = (car = true) => ({ motion: new Motion({ x: 0, z: 0, dx: 1, dz: 0, car }), chosen: { actor: { name: car ? 'auto' : 'grain', own: 0x995435 } } });
   /** Let time pass, frame by frame. */
   function pass(seconds, frame) {
@@ -196,6 +196,7 @@ await withScripts(async load => {
   far.hear({ year: 1913, rides: [at(1, 'auto', 2000)], gone: [] });
   others.update(FRAME / 1000, clock, ON_FOOT);
   check(others.rides.size === 2 && parts() === 4 && others.rides.get(1).motion.x === 5, 'A car and a horse, each with its trail, also after two reports at once');
+  check(life.casting.length === 8, 'The bodies, the riders and four wheels throw a shadow');
   far.hear({ year: 1913, rides: [at(3)], gone: [1] });
   check([...others.rides.keys()].join() === '2,3' && parts() === 4, 'One sets off and one stops');
   pass(4, now => others.update(FRAME / 1000, now, ON_FOOT));
@@ -215,7 +216,7 @@ await withScripts(async load => {
   others.rides.get(3).update = () => { throw new Error('as a test'); };
   others.update(FRAME / 1000, clock, ON_FOOT);
   console.error = error;
-  check(!others.rides.size && !parts(), 'A ride that fails is taken out of the town, and the town goes on');
+  check(!others.rides.size && !parts() && !life.casting.length, 'A ride that fails is taken out of the town, its shadow too, and the town goes on');
   far.hear({ year: 1913, rides: [at(3)], gone: [] });
   const fleet = { kind: name => ({ spec: MODELS[name], body: new BufferGeometry(), wheel: new BufferGeometry(), material: new MeshBasicMaterial() }) };
   const modern = town(2026, { fleet, meet: Life.prototype.meet, paved: () => true });

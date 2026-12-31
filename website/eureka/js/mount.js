@@ -3,10 +3,11 @@
 import * as THREE from 'three';
 import { Figure, figure, wheelFigure, person, RIGS, loft } from './figures.js';
 import { clamp, smooth, LAYER, rgb } from './kit.js';
-import { air } from './materials.js';
+import { LiveShadow } from './light.js';
 
 const brass = rgb(0xb99050), leather = rgb(0x482d1d);
 const turn = Math.PI * 2;
+const dark = new THREE.MeshBasicMaterial({ colorWrite: false }); // for the shadow
 
 function mesh(m, material, color) {
   // Bake the instance tint into vertices marked for a coat or hide.
@@ -130,30 +131,16 @@ export class Mount extends THREE.Group {
       for (const s of [-1, 1]) reins.beam([.84, 6.07, s * .44], [3.56, 5.29, s * .23], .045, LAYER.paint, leather);
       this.body.add(mesh(reins, material));
     }
-    // Project the moving silhouette onto the local slope. This keeps the
-    // whole town's cached shadow maps out of the animation loop.
-    this.shadow = new THREE.ShaderMaterial({
-      uniforms: {
-        sun: air.uSun,
-        surface: { value: new THREE.Vector3() },
-        origin: { value: new THREE.Vector3() },
-      },
-      transparent: true, depthWrite: false,
-      vertexShader: `
-        uniform vec3 sun, surface, origin;
-        void main() {
-          vec3 p = (modelMatrix * vec4(position, 1.)).xyz;
-          p -= sun * dot(p - origin, surface) / max(.1, dot(sun, surface));
-          p.y += .09;
-          gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.);
-        }`,
-      fragmentShader: 'void main() { gl_FragColor = vec4(.055, .083, .114, .19); }',
-    });
-    for (const parent of [this.body, this.rider, ...(this.wheels || [])]) {
-      const shadow = new THREE.Mesh(parent.geometry, this.shadow);
+    // The town's still shadow maps can't show a ride under way, so it throws
+    // its shadow with the people who walk about.
+    this.shadows = [this.body, this.rider, ...(this.wheels || [])].map(part => {
+      const shadow = new THREE.Mesh(part.geometry, dark);
+      shadow.layers.set(LiveShadow.LAYER);
       shadow.frustumCulled = false;
-      parent.add(shadow);
-    }
+      part.add(shadow);
+      life.casts(shadow, dark);
+      return shadow;
+    });
     life.add(this);
   }
 
@@ -210,10 +197,7 @@ export class Mount extends THREE.Group {
     const front = h(half, 0), rear = h(-half, 0);
     this.slope = (front - rear) / (half * 2);
     this.position.set(x, (front + rear) / 2, z);
-    // Anchor the projected shadow to the ground even during a somersault.
-    this.shadow.uniforms.origin.value.copy(this.position);
     this.rotation.set(Math.atan2(h(0, -2) - h(0, 2), 4), yaw + Math.PI / 2, Math.atan(this.slope), 'YZX');
-    this.shadow.uniforms.surface.value.set(0, 1, 0).applyQuaternion(this.quaternion);
     this.rider.visible = !firstPerson;
     this.body.rotation.x = still ? 0 : roll;
     if (car) {
@@ -232,7 +216,7 @@ export class Mount extends THREE.Group {
 
   dispose() {
     this.removeFromParent();
-    this.shadow.dispose();
-    this.traverse(o => { if (o.geometry && o.material !== this.shadow) o.geometry.dispose(); });
+    this.life.casting = this.life.casting.filter(mesh => !this.shadows.includes(mesh));
+    this.traverse(o => o.geometry?.dispose());
   }
 }

@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import { bounced } from './bounce.js';
+import { air } from './materials.js';
 
 // One batch of fading dust or powder kicked up by the rear tyres or hooves.
 export class Trail extends THREE.Points {
@@ -8,23 +10,24 @@ export class Trail extends THREE.Points {
     g.setAttribute('age', new THREE.BufferAttribute(new Float32Array(n).fill(2), 1));
     const material = new THREE.ShaderMaterial({
       transparent: true, depthWrite: false,
-      uniforms: { size: { value: 0 }, color: { value: new THREE.Color(snow ? 0xe6eff4 : 0xc89e6b) } },
+      uniforms: { size: { value: 0 }, fine: air.uFine, color: { value: new THREE.Color(snow ? 0xe6eff4 : 0xc89e6b) }, sun: air.uSunlight, sky: bounced.uHeaven },
       vertexShader: `
         attribute float age;
-        uniform float size;
+        uniform float size, fine;
         varying float t;
         void main() {
           t = age;
           vec4 p = modelViewMatrix * vec4(position + vec3(age * 1.6, age * 2.7, 0.), 1.);
           gl_Position = projectionMatrix * p;
-          gl_PointSize = clamp(size * (0.8 + age * 4.5) / max(1., -p.z), 1., 180.);
+          gl_PointSize = clamp(size * fine * (0.8 + age * 4.5) / max(1., -p.z), 1., 180.);
         }`,
       fragmentShader: `
-        uniform vec3 color;
+        uniform vec3 color, sun, sky;
         varying float t;
         void main() {
           float d = length(gl_PointCoord - .5) * 2.;
-          gl_FragColor = vec4(color, .37 * (1. - smoothstep(.1, 1., d)) * (1. - smoothstep(.1, 1., t)));
+          gl_FragColor = vec4(color * (sun * .1 + sky * 2.), .37 * (1. - smoothstep(.1, 1., d)) * (1. - smoothstep(.1, 1., t)));
+          #include <tonemapping_fragment>
           #include <colorspace_fragment>
         }`,
     });

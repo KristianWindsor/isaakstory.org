@@ -1,6 +1,8 @@
 // The ground of 2026: lawns, walks, gravel and fields colored from the aerial photograph, and streets of asphalt with curbs.
 import * as THREE from 'three';
-import { air, HAZE, LOOK } from '../materials.js';
+import { air, CLOUDED, HAZE, LOOK } from '../materials.js';
+import { AROUND, bounced } from '../bounce.js';
+import { WATER } from '../water.js';
 import { bounds, clamp, smooth } from '../kit.js';
 import { FRAME, FIELD, along } from './streets.js';
 import { paintStrip, readStrip } from '../cemetery-plan.js';
@@ -18,8 +20,8 @@ const outline = (g, poly, k) => { g.beginPath(); poly.forEach(([x, z], i) => g[i
 
 const SHARED = /* glsl */`
   precision highp sampler2DArray; varying vec3 vWorld; uniform sampler2DArray uGround, uRelief; uniform vec3 uMean[8];
-  uniform sampler2D uCover, uLawn, uPave, uShade, uCountry, uWet, uNoise; uniform vec4 uFrame; uniform float uCloud, uTime; ${HAZE} ${LOOK}
-  vec2 gBump; float gAo, gShade, gRough, gWater;
+  uniform sampler2D uCover, uLawn, uPave, uShade, uCountry, uWet, uNoise; uniform vec4 uFrame; uniform float uCloud, uTime, uPlan; ${HAZE} ${LOOK} ${AROUND} ${CLOUDED} ${WATER}
+  vec2 gBump; float gAo, gShade, gRough, gWater, gShore, gOpen; vec4 gSlope;
   vec3 skin( float layer, vec2 uv, vec4 d, float w ) { if ( w > 0.0 ) gBump += ( look( uRelief, layer, uv, d ).rg * 2.0 - 1.0 ) * w; return look( uGround, layer, uv, d ).rgb / uMean[ int( layer ) ]; }
   float edgeOf( vec4 c ) { return ( c.b * 255.0 - 128.0 ) / 5.0; }
   // How much of a pixel px feet wide is covered by a line of a given half width at distance s.
@@ -51,21 +53,26 @@ const SHARED = /* glsl */`
     return mix( c, vec3( 0.028, 0.028, 0.030 ), clamp( tar * 0.86 + crack * 0.62, 0.0, 0.9 ) );
   }
   vec3 plain( vec3 c, float keep ) { return mix( vec3( dot( c, vec3( 0.3, 0.55, 0.15 ) ) ), c, keep ); }
-  void light( vec3 col ) { gShade = 1.0 - 0.32 * uCloud * smoothstep( 0.5, 0.72, texture2D( uNoise, vWorld.xz / 9000.0 + vec2( uTime * 0.0011, uTime * 0.0004 ) ).r ); }
 `;
 
-/** A lit surface whose color is worked out from its place on the plan. */
-function surface(name, uniforms, color, { head = '', finish = '', vertex = '' } = {}) {
+/** A lit surface whose color is worked out from its place on the plan. A `sheer` one lets the ground under it show through. */
+function surface(name, uniforms, color, { head = '', vertex = '', sheer = false } = {}) {
   const m = new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0, fog: false });
   m.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, air, uniforms);
+    Object.assign(s.uniforms, air, bounced, uniforms);
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWorld;' + (vertex ? vertex.split('//main')[0] : '')).replace('#include <project_vertex>', 'vWorld = transformed;' + (vertex.split('//main')[1] || '') + '\n#include <project_vertex>');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + SHARED + head)
-      .replace('#include <map_fragment>', `gBump = vec2( 0.0 ); gAo = 1.0; gRough = 1.0; gWater = 0.0; vec2 w = vWorld.xz; float far = length( vWorld - cameraPosition ); vec3 col; ${color}\nlight( col ); diffuseColor.rgb = col;`)
+      .replace('#include <map_fragment>', `gBump = vec2( 0.0 ); gAo = 1.0; gRough = 1.0; gWater = gShore = 0.0; vec2 w = vWorld.xz; gSlope = slopes( w ); float far = uPlan > 0.5 ? 300.0 : length( vWorld - cameraPosition ); vec3 col; ${color}\ngShade = clouded( w ); diffuseColor.rgb = col;`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = gRough;')
-      .replace('#include <normal_fragment_maps>', 'normal = normalize( normal + ( viewMatrix * vec4( gBump.x, 0.0, - gBump.y, 0.0 ) ).xyz * 0.75 );')
-      .replace('#include <aomap_fragment>', 'reflectedLight.indirectDiffuse *= gAo * vec3( 1.22, 1.06, 0.84 ); reflectedLight.indirectSpecular *= gAo * 0.6; reflectedLight.directDiffuse *= gShade; reflectedLight.directSpecular *= gShade;')
-      .replace('#include <tonemapping_fragment>', finish + '\ngl_FragColor.rgb = haze( gl_FragColor.rgb, vWorld );\n#include <tonemapping_fragment>');
+      .replace('#include <normal_fragment_maps>', 'normal = normalize( normal + ( viewMatrix * vec4( gBump.x, 0.0, gBump.y, 0.0 ) ).xyz * 0.75 );')
+      .replace('#include <lights_fragment_maps>', 'vec3 facing = normalize( ( vec4( normal, 0.0 ) * viewMatrix ).xyz ), lamp = glow( plot( vWorld, 1.0 ), facing, gOpen ); irradiance += PI * lamp; radiance += lamp;')
+      .replace('#include <aomap_fragment>', 'reflectedLight.indirectDiffuse *= mix( 1.0, gAo, 0.35 ); reflectedLight.indirectSpecular *= 0.6; reflectedLight.directDiffuse *= gShade; reflectedLight.directSpecular *= gShade;')
+      .replace('#include <tonemapping_fragment>', /* glsl */`
+      float around = clamp( dot( reflectedLight.indirectDiffuse, vec3( 0.3, 0.55, 0.15 ) ) / max( dot( totalDiffuse, vec3( 0.3, 0.55, 0.15 ) ), 1e-4 ), 0.0, 1.0 );
+      if ( gWater > 0.0 ) gl_FragColor.rgb = mix( gl_FragColor.rgb, water( vWorld, gSlope, gl_FragColor.rgb, gShore, reflectedLight.directDiffuse, far, gShade ), gWater );
+      gl_FragColor.rgb = haze( gl_FragColor.rgb, vWorld );
+      #include <tonemapping_fragment>
+      ${sheer ? 'if ( uPlan > 0.5 ) discard;' : 'gl_FragColor.a = mix( 1.0 - 0.75 * around, 0.0, gWater ); if ( uPlan > 0.5 ) gl_FragColor = vec4( max( diffuseColor.rgb, 0.0 ), vWorld.y );'}`);
   };
   m.customProgramCacheKey = () => 'modern-' + name;
   return m;
@@ -196,12 +203,10 @@ export class ModernGround extends THREE.Group {
         tar = mix( mix( tar, vec3( 0.62 ), mark * 0.75 ), vec3( 0.62, 0.40, 0.055 ), mid * 0.8 );
         col = mix( mix( col, vec3( 0.24, 0.215, 0.18 ) * grit, on * 0.7 * ( 1.0 - smoothstep( 14.0, 17.0, abs( o ) + ( n3.r - 0.5 ) * 4.0 ) ) ), tar, on * lane ); gRough = mix( 1.0, rt, on * lane );
       }
-      gWater = max( smoothstep( 0.42, 0.58, shade.g ), smoothstep( 0.45, 0.6, texture2D( uWet, wk ).r + ( n3.r - 0.5 ) * 0.12 ) * ( 1.0 - inTown ) );
-      col = mix( col, vec3( 0.022, 0.034, 0.028 ), gWater ); gBump *= ( 1.0 - gWater ) * bumpy; gRough = mix( gRough, 1.0, gWater );
+      float wet = texture2D( uWet, wk ).r; gWater = max( smoothstep( 0.42, 0.58, shade.g ), smoothstep( 0.45, 0.6, wet + ( n3.r - 0.5 ) * 0.12 ) * ( 1.0 - inTown ) );
+      gShore = 1.0 - smoothstep( 0.55, 0.95, max( shade.g, wet * step( inTown, 0.999 ) ) ); col = mix( col, vec3( 0.105, 0.09, 0.06 ) * ( 0.7 + 0.5 * n3.g ), gWater ); gBump *= ( 1.0 - gWater ) * bumpy; gRough = mix( gRough, 1.0, gWater );
       gAo = 1.0 - 0.62 * clamp( shade.r * 1.25, 0.0, 1.0 ) - 0.25 * shade.b; col *= 0.66 + 0.34 * gAo;`, {
       head: `uniform vec4 uRoads[ ${many} ]; uniform float uFresh[ ${many} ]; uniform sampler2D uZion;`,
-      finish: /* glsl */`if ( gWater > 0.0 ) { vec3 eye = normalize( vWorld - cameraPosition ); float dip = clamp( - eye.y + ( texture2D( uNoise, vWorld.xz / 90.0 + uTime * 0.004 ).r - 0.5 ) * 0.05, 0.0, 1.0 );
-        vec3 sky = uHaze * mix( vec3( 0.95 ), vec3( 0.40, 0.56, 0.78 ), smoothstep( 0.0, 0.55, dip ) ); gl_FragColor.rgb = mix( gl_FragColor.rgb, sky, gWater * ( 0.06 + 0.94 * pow( 1.0 - dip, 4.0 ) ) ); }`,
     });
     const mesh = new THREE.Mesh(g, m); mesh.receiveShadow = true; mesh.frustumCulled = false; mesh.renderOrder = 1; return mesh; // after the town, as in ../ground.js
   }
@@ -291,7 +296,7 @@ export class ModernGround extends THREE.Group {
     g.setAttribute('normal', new THREE.Float32BufferAttribute(pos.map((v, i) => (i % 3 === 1 ? 1 : 0)), 3));
     const m = surface('marks', this.u, /* glsl */`
       vec4 a = texture2D( uNoise, w * 0.7 ), b = texture2D( uNoise, w / 13.0 ), c = texture2D( uNoise, w * 2.9 ); float worn = smoothstep( 0.30, 0.52, a.r * 0.5 + b.g * 0.34 + c.b * 0.22 );
-      col = vPaint * ( 0.8 + 0.3 * a.g ); gRough = 0.75; float px = fwidth( vAcross.x ); diffuseColor.a = ( 0.34 + 0.5 * worn ) * ( 1.0 - smoothstep( 1.0 - px, 1.0, abs( vAcross.x ) ) * 0.6 ) * clamp( 2.4 / max( px, 0.001 ) * 0.5, 0.25, 1.0 ) * ( 1.0 - smoothstep( 1300.0, 3200.0, far ) );`, { head: 'varying vec2 vAcross; varying vec3 vPaint;', vertex: 'attribute vec2 across; attribute vec3 paint; varying vec2 vAcross; varying vec3 vPaint;//main vAcross = across; vPaint = paint;' });
+      col = vPaint * ( 0.8 + 0.3 * a.g ); gRough = 0.75; float px = fwidth( vAcross.x ); diffuseColor.a = ( 0.34 + 0.5 * worn ) * ( 1.0 - smoothstep( 1.0 - px, 1.0, abs( vAcross.x ) ) * 0.6 ) * clamp( 2.4 / max( px, 0.001 ) * 0.5, 0.25, 1.0 ) * ( 1.0 - smoothstep( 1300.0, 3200.0, far ) );`, { head: 'varying vec2 vAcross; varying vec3 vPaint;', vertex: 'attribute vec2 across; attribute vec3 paint; varying vec2 vAcross; varying vec3 vPaint;//main vAcross = across; vPaint = paint;', sheer: true });
     Object.assign(m, { transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, side: THREE.DoubleSide });
     const mesh = new THREE.Mesh(g, m); mesh.receiveShadow = true; mesh.renderOrder = 1; return mesh;
   }

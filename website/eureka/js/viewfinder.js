@@ -497,9 +497,9 @@ export class Viewfinder {
   paint() {
     const { renderer, scene, camera, view } = this, exposure = renderer.toneMappingExposure;
     // A room needs a longer exposure than the street outside.
-    if (view?.inside) renderer.toneMappingExposure = exposure * 2.25;
+    if (view?.inside) renderer.toneMappingExposure = exposure * 2.4;
     try {
-      renderer.render(scene, camera);
+      this.darkroom.develop(scene, camera, this.sun, view?.inside);
     } finally {
       renderer.toneMappingExposure = exposure;
     }

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { Figure, person } from './figures.js';
 import { lerp, seeded, smooth } from './kit.js';
+import { bounced } from './bounce.js';
 import { air } from './materials.js';
 
 // Trace routes out from the collision on open ground. A path ends next
@@ -114,7 +115,7 @@ export class Burst extends THREE.Mesh {
     g.setAttribute('velocity', new THREE.InstancedBufferAttribute(new Float32Array(velocity), 3));
     g.setAttribute('params', new THREE.InstancedBufferAttribute(new Float32Array(params), 4));
     const material = new THREE.ShaderMaterial({
-      uniforms: { clock: { value: 0 }, noiseMap: air.uNoise },
+      uniforms: { clock: { value: 0 }, noiseMap: air.uNoise, sun: air.uSunlight, sky: bounced.uHeaven },
       transparent: true, depthWrite: false,
       vertexShader: `
         attribute vec3 velocity;
@@ -139,6 +140,7 @@ export class Burst extends THREE.Mesh {
         }`,
       fragmentShader: `
         uniform sampler2D noiseMap;
+        uniform vec3 sun, sky;
         varying vec2 uv0;
         varying float age, hot, spark, seed;
         void main() {
@@ -150,7 +152,8 @@ export class Burst extends THREE.Mesh {
           vec3 smoke = mix(vec3(.033), vec3(.24), n);
           vec3 c = mix(fire, smoke, smoothstep(.19, .53, age + d * .16 - spark));
           vec3 dust = mix(vec3(.35,.21,.09), vec3(.86,.72,.48), n);
-          gl_FragColor = vec4(mix(dust, c, hot), alpha * mix(.42, .92, max(hot, spark)));
+          gl_FragColor = vec4(mix(dust * (sun * .09 + sky * 1.7), c * 1.6, hot), alpha * mix(.42, .92, max(hot, spark)));
+          #include <tonemapping_fragment>
           #include <colorspace_fragment>
         }`,
     });

@@ -102,7 +102,7 @@ export class Driver extends Car {
     g.add(new THREE.Mesh(shell.finish(40), material));
     // screens
     this.canvas = document.createElement('canvas'); this.canvas.width = 1024; this.canvas.height = 208; this.screen = new THREE.CanvasTexture(this.canvas); this.screen.colorSpace = THREE.SRGBColorSpace; this.screen.anisotropy = 4;
-    const glass = new THREE.Mesh(new THREE.PlaneGeometry(2.26, .42), new THREE.MeshBasicMaterial({ map: this.screen, fog: false, toneMapped: false })); glass.rotation.y = -Math.PI / 2; glass.position.set(face - .034, dash + .03, -c.side + .56); g.add(glass);
+    const glass = new THREE.Mesh(new THREE.PlaneGeometry(2.26, .42), new THREE.MeshBasicMaterial({ map: this.screen, fog: false })); glass.rotation.y = -Math.PI / 2; glass.position.set(face - .034, dash + .03, -c.side + .56); g.add(glass);
     // the wheel, with the driver's hands on it
     const rim = new Shell(), ring = (a, r, k) => Array.from({ length: 8 }, (_, i) => { const t = i / 8 * Math.PI * 2; return [Math.sin(t) * k, Math.cos(a) * (r + Math.cos(t) * k), Math.sin(a) * (r + Math.cos(t) * k)]; }), R = .62;
     rim.tube(Array.from({ length: 41 }, (_, i) => ring(-i / 40 * Math.PI * 2, R, .058)), black, { caps: false });
