@@ -45,15 +45,28 @@ export class Atlas {
             }
             return { path, box, history: h };
         });
+        // The regions whose boxes reach into each square of a grid, 2 degrees or 200 km wide, to find the one at a point
+        this.size = map.unit ? 2 : 200;
+        this.grid = new Map();
+        this.regions.forEach(({ box }, i) => {
+            for (let gx = Math.floor(box[0] / this.size); gx <= Math.floor(box[2] / this.size); gx++)
+                for (let gy = Math.floor(box[1] / this.size); gy <= Math.floor(box[3] / this.size); gy++) {
+                    const key = gx * 4096 + gy;
+                    if (!this.grid.has(key)) this.grid.set(key, []);
+                    this.grid.get(key).push(i);
+                }
+        });
         this.ctx = new OffscreenCanvas(1, 1).getContext('2d');
         this.cache = new Map();
     }
 
     /** The region at a point, in the units of the outlines, or -1 */
     at([x, y]) {
-        const { ctx } = this;
-        return this.regions.findIndex(({ box: b, path }) =>
-            x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3] && ctx.isPointInPath(path, x, y, 'evenodd'));
+        const { ctx } = this, near = this.grid.get(Math.floor(x / this.size) * 4096 + Math.floor(y / this.size)) ?? [];
+        return near.find(i => {
+            const { box: b, path } = this.regions[i];
+            return x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3] && ctx.isPointInPath(path, x, y, 'evenodd');
+        }) ?? -1;
     }
 
     // Every region's state in one year: [unit, territory] indexes, -1 for none

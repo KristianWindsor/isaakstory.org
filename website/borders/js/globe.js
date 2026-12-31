@@ -9,6 +9,7 @@ import { project } from './geo.js';
 import { COLORS, EDGES, NEUTRAL, NONE, GRAY, SHORE } from './map.js';
 
 const DENSE = 100; // map.json steps longer than 10 km are split, as in scripts/build-borders-world.py
+const SEA = '#d2dedb'; // the globe's
 const WIDE = 2048; // texels in a row of the color tables
 const LIMIT = 2 * Math.sin(1.5 * Math.PI / 180); // triangles are cut until no side is longer than 3°
 const EDGE = -2, BEYOND = -3; // sides of an arc in world.json: the date line or pole, and map.json beyond
@@ -197,6 +198,22 @@ export class Globe {
         names.frustumCulled = false;
         this.picture.add(names);
         this.target = new THREE.WebGLRenderTarget(1, 1, { depthBuffer: false });
+
+        // map.json's lakes, some of which the globe's own map lacks, such as Lake Van
+        const lakes = { points: [], area: [], index: [] }, lakeShores = [];
+        for (const deltas of europe.data.lakes) {
+            const ring = dense(deltas);
+            triangulate(nest([ring]), ([x, y]) => vector(unproject(x / 10, -y / 10)), 0, lakes);
+            const shore = ring[0][0] === ring.at(-1)[0] && ring[0][1] === ring.at(-1)[1] ? ring : [...ring, ring[0]];
+            lakeShores.push({ points: shore.map(([x, y]) => vector(unproject(x / 10, -y / 10))), width: .7 });
+        }
+        const water = new THREE.BufferGeometry();
+        water.setAttribute('position', new THREE.BufferAttribute(new Float32Array(lakes.points.flat()), 3));
+        water.setIndex(new THREE.BufferAttribute(new Uint32Array(lakes.index), 1));
+        const lake = new THREE.Mesh(water, this.ground.surface(SEA, 1));
+        lake.frustumCulled = false;
+        lake.renderOrder = 2;
+        this.scene.add(lake, new Lines(lakeShores, { order: 4, color: SHORE, opacity: .8 }));
 
         this.coast = new Lines(this.coastLines, { order: 4, color: SHORE, opacity: .9 });
         this.inner = new Lines([], { order: 5, color: '#3d2f22', opacity: .5, pattern: 1 });
