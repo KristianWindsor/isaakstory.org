@@ -4,35 +4,44 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#fbf7ee">
-    <title>Borders of Europe, 1700–2026 | IsaakStory.org</title>
-    <meta name="description" content="Move through the years and watch the borders of Prussia, Poland, Russia, Austria and their neighbors change, from 1700 to 2026. See who ruled the towns where the Isaak family lived.">
+    <title>Borders of the World, 1700–2026 | IsaakStory.org</title>
+    <meta name="description" content="Turn the globe and move through the years to watch the world’s borders change from 1700 to 2026, from Prussia, Poland and Russia to the Dakotas. See who ruled the towns where the Isaak family lived.">
     <link rel="canonical" href="https://isaakstory.org/borders/">
     <link rel="stylesheet" href="/borders/borders.css">
     <link rel="stylesheet" href="/history/links.css">
     <link rel="preload" href="/borders/data/map.json" as="fetch" crossorigin>
+    <link rel="preload" href="/borders/data/world.json" as="fetch" crossorigin>
     <link rel="preload" href="/borders/data/story.json" as="fetch" crossorigin>
+    <link rel="preload" href="/globe/data/base.json" as="fetch" crossorigin>
     <link rel="preload" href="/globe/data/journey.json" as="fetch" crossorigin>
     <link rel="preload" href="/globe/data/places.geojson" as="fetch" crossorigin>
     <!-- What the scripts ask for a little later. See docs/loading.md. -->
     <template>
+        <link rel="prefetch" href="/globe/data/sea-world.webp" as="image">
+        <link rel="prefetch" href="/globe/data/sea-europe.webp" as="image">
         <link rel="prefetch" href="/globe/data/relief-world.webp" as="image">
         <link rel="prefetch" href="/globe/data/relief-europe.webp" as="image">
+        <link rel="prefetch" href="/globe/data/relief-america.webp" as="image">
+        <link rel="prefetch" href="/globe/data/relief.json">
     </template>
     <script type="module" src="/borders/js/main.js"></script>
 </head>
 <body>
     <header>
         <a href="/">IsaakStory.org</a>
-        <h1>Borders of Europe, 1700–2026</h1>
+        <h1>Borders of the World, 1700–2026</h1>
     </header>
     <main>
         <div id="stage">
-            <canvas id="map" tabindex="0" role="application" aria-label="Map of Europe. Arrow keys move it, plus and minus zoom. The year slider and the place list below work without the map."></canvas>
+            <canvas id="map" tabindex="0" role="application" aria-label="Globe. Drag or use the arrow keys to turn it, and plus and minus to zoom. The year slider and the place list below work without it."></canvas>
+            <canvas id="names" aria-hidden="true"></canvas>
             <nav id="views" aria-label="Zoom to">
                 <button data-view="center">Poland<span class="long"> and Prussia</span></button>
                 <button data-view="bessarabia">Bessarabia</button>
                 <button data-view="ukraine">Ukraine</button>
                 <button data-view="europe">Europe</button>
+                <button data-view="dakota">Dakota</button>
+                <button data-view="world">World</button>
             </nav>
             <div id="zoom">
                 <button id="closer" aria-label="Zoom in" title="Zoom in">+</button>
@@ -85,12 +94,16 @@
                 <p>Poland, Prussia, Russia and Bessarabia were checked most closely, against treaties, old maps and published areas. The partition borders of 1772 and 1793 were redrawn from the treaties and from Russian atlas sheets of the 1820s. Expect errors of about 5 kilometers there, and up to 25 in the south of the 1793 line. Western and southern Europe had a lighter check.</p>
                 <p>The front lines of 1914–17 and 1940–44 are approximate, and so are the edges of the Ottoman districts in Bessarabia before 1812. Most other wartime occupations and the smallest states are left out. Coastlines and rivers are modern.</p>
                 <p>Since 2022 the front in Ukraine follows a daily record of who held each town and village, so it can be off by a few kilometers between them. The Debaltseve salient at the end of 2014 and the land Ukraine held in Russia’s Kursk region at the end of 2024 are drawn approximately. Occupied land keeps the color of the country it belongs to, with stripes for the occupier.</p>
+                <p>Beyond Europe, Turkey and Russia west of the Volga, the borders come from Cliopatria, a dataset of the whole world’s states. It draws the land each state controlled rather than what treaties gave it, so Australia, for example, fills in as its colonies grew. Its outlines are coarse and change only in certain years, so expect errors of tens of kilometers and dates a few years off. Colonies are grouped under one name, such as the British Colonial Empire, which takes in Canada until 1931. A brief occupation has stripes there too when the land afterwards returned to the country that held it before. Cliopatria ends in 2024, and its borders are kept to 2026.</p>
+                <p>The United States and its states and territories follow the treaties and laws that made them, from 1783. Zoom in to see the states. The land the Confederacy held during the Civil War has stripes.</p>
                 <p>The <a href="https://github.com/KristianWindsor/isaakstory.org/blob/main/research/dossiers/topics/changing-borders-1700-2000.md">research notes</a> list the sources, the corrections and the open questions.</p>
                 <p>Map data courtesy of the <a href="https://www.openhistoricalmap.org/copyright">OpenHistoricalMap</a> project, in the public domain unless otherwise noted, and <a href="https://www.naturalearthdata.com/">Natural Earth</a>. The front lines since 2022 contain information from <a href="https://github.com/zhukovyuri/VIINA">VIINA</a> (Yuri Zhukov and Natalie Ayers, Georgetown University, 2023, accessed 30 December 2026), which is made available here under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License</a>.</p>
+                <p>Borders beyond Europe from <a href="https://github.com/Seshat-Global-History-Databank/cliopatria">Cliopatria</a> by the Seshat Global History Databank (J. S. Bennett and others, <a href="https://doi.org/10.1038/s41597-025-04516-9">Scientific Data, 2025</a>), release 0.2.2, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. They are simplified, fitted to the coastline and joined to the European map, and some gaps and slips in them are filled. The states and territories of the United States come from OpenHistoricalMap, which took most of them from the Newberry Library’s <a href="https://digital.newberry.org/ahcb/">Atlas of Historical County Boundaries</a>.</p>
                 <details>
                     <summary>Other credits</summary>
                     <p>Some of OpenHistoricalMap’s lines come from these sources under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY</a>. They are simplified here: <a href="https://data.humdata.org/dataset/cod-ab-ukr">OCHA</a> (Ukraine), <a href="https://centrodedescargas.cnig.es/CentroDescargas/">IGN–CNIG</a> (Spain), <a href="https://www.kartverket.no/">Kartverket</a> (Norway), the Surveying and Mapping Authority of the Republic of Slovenia, the <a href="https://maps.nls.uk/">National Library of Scotland</a>, the <a href="https://www.geodaten.bayern.de/">Bayerische Vermessungsverwaltung</a> and the French cadastre. Others come from <a href="https://github.com/duckarchive/map">duckarchive/map</a> (MIT License).</p>
                     <p>The positions of the villages around Debaltseve and Sudzha come from © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, under the Open Database License.</p>
+                    <p>The globe’s shorelines, lakes and rivers come from <a href="https://www.naturalearthdata.com/">Natural Earth</a>, and its hills from NOAA’s ETOPO1 and, close up, from <a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a>. <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain credits</a> include Mapzen, NOAA and the U.S. Geological Survey (3DEP, GMTED2010 and SRTM). Mexican relief data from INEGI, Continental relief, 2016. European relief includes modified Copernicus EU-DEM data funded by the European Union. UK data © Environment Agency copyright and/or database right 2015. All rights reserved. <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">UK Open Government Licence</a>. Contains information licensed under the <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>.</p>
                 </details>
             </section>
         </aside>
