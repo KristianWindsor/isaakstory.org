@@ -50,13 +50,15 @@ These tools edit map.json only. Run build-borders-world.py again after a change 
 uv run scripts/build-borders-world.py FOLDER --download
 ```
 
-The land is the globe's, from `base.json`, without the land map.json covers. Cliopatria draws the land each state controlled rather than the borders of treaties, in frames a few years apart, with coarse outlines and some slips. The script
+The land is the globe's, from `base.json`, without its lakes, which the globe draws on top, and without the land map.json covers. Thin slivers that lie between map.json's outlines and the land it leaves out, along the edge where the two meet, come to world.json too. Cliopatria draws the land each state controlled rather than the borders of treaties, in frames a few years apart, with coarse outlines and some slips. The script
 
-- drops a part of a state that lies far from the rest of it in only one frame, like a piece of the Dutch East Indies in Persia,
+- drops a part of a state that lies far from the rest of it and that none of the state's other frames has, and a short frame drawn in the wrong place, like the Dutch East Indies over Persia,
 - gives land that a coarse outline leaves out, within about 20 km, to the state beside it, and land that no outline ever covers, as around Lake Ontario, the history of the neighbor it shares the most border with,
-- closes gaps without a state of up to 8 years between two spans of the same state, and of up to 3 years between any two,
-- shows a hold of up to 8 years between two others, by a country that goes on afterwards, as an occupation with stripes, like the American occupation of Japan,
-- and joins pieces under 1,500 km² whose history differs from a neighbor's by 15 years or less to that neighbor.
+- gives a stretch of land without a state that states and the sea enclose to the state beside it, if it is smaller than 25,000 km², and an island under 10,000 km² that no outline covers to the state of the nearest land within 2.5°,
+- closes gaps without a state of up to 8 years between two spans of the same country, perhaps under another name, and of up to 3 years between any two,
+- shows a hold of up to 8 years by a country that existed before and after it, when the land then returns to the country that held it before, as an occupation with stripes, like the American occupation of Japan,
+- names colonies after their empire where Cliopatria's regional name doesn't fit, so that Iraq in the 1920s isn't "British Africa",
+- and joins pieces under 3,000 km² whose history differs from a neighbor's by 20 years or less to that neighbor.
 
 A state that continues one of map.json, such as Russia or the Ottoman Empire, takes its code from `SAME`, so that no line is drawn where the two files meet and the color carries on. The other possessions of an empire take its code from `EMPIRES`, with a note. Labels use the title of the state's Wikipedia article when that is its formal name cut short, so Republic of Peru becomes Peru. The script lists the states along the edge of map.json in each period. Each should continue a state of map.json or border it there. Cliopatria ends in 2024, and its borders are kept to 2026.
 
@@ -73,7 +75,7 @@ The file was built from OpenHistoricalMap and Natural Earth. Coordinates are ten
 
 ## How world.json works
 
-It has the form of map.json, with these differences. Coordinates are longitude and latitude in 1/2500 of a degree. `territories` is empty. A region's history can name no state, −1, for land no state held. A side of −2 is the date line or the South Pole, which aren't coasts, and −3 is the edge of map.json: the page looks up the region of map.json across it. `credit` is the notice for Cliopatria. Keep it, and the credit on the page.
+It has the form of map.json, with these differences. Coordinates are longitude and latitude in parts of a degree, 1/1000 as given by `unit`. `territories` is empty. A region's history can name no state, −1, for land no state held. A side of −2 is the date line or the South Pole, which aren't coasts, and −3 is the edge of map.json: the page looks up the region of map.json across it. `credit` is the notice for Cliopatria. Keep it, and the credit on the page.
 
 ## Check it
 
