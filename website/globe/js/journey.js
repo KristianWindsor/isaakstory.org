@@ -10,7 +10,7 @@ export const MODES = {
     walk: 'On foot', handcart: 'Handcart', rider: 'Horseback', column: 'Wagons and handcarts',
     wagon: 'Horse wagon', oxwagon: 'Covered ox wagon', caravan: 'Wagon train',
     rail: 'Steam train', steamer: 'Steamer and barge', ferry: 'Ferry', tender: 'Harbor tender', ship: 'Mosel',
-    car: 'Automobile', streamliner: 'Passenger train', ferryboat: 'Ferryboat', van: 'Van', carferry: 'Car ferry',
+    car: 'Automobile', bus: 'Bus', streamliner: 'Passenger train', ferryboat: 'Ferryboat', van: 'Van', carferry: 'Car ferry',
 };
 
 /** Distances at which the traveler changes vehicles, measured along the same curve as the drawn line. */

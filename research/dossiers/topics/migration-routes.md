@@ -25,7 +25,7 @@ Last researched 2026-12-30.
 
 The [globe’s lines](../../../website/globe/data/routes.geojson) combine three kinds of evidence. The *Mosel* manifest identifies the family’s **ship**. Gottlieb Isaak (1834–1921) names the **Northern Pacific** from St. Paul to Hebron, though his obituary disputes who rode. Period guides, maps and other settlers’ accounts let us reconstruct several **possible** journeys. Early accounts describe the colonists’ carts in more detail than their road.[^ship][^memoir][^ledger][^kulm]
 
-The later moves of Albert and Allegra, from Eureka to Iowa, California and Newfoundland, have endpoints in the records and almost no evidence of the way. See [after Dakota](#after-dakota-1935-1970). The one firm piece is Newfoundland’s own 1964 guide to the car ferry and the road across the island.[^nl64]
+The later moves of Albert and Allegra, from Eureka to Iowa, California and Newfoundland, have endpoints in the records and almost no evidence of the way. See [after Dakota](#after-dakota). The one firm piece is Newfoundland’s own 1964 guide to the car ferry and the road across the island.[^nl64]
 
 The most useful checks are [the Bug crossing](#brandenburg-poland-and-bessarabia), [Baedeker’s three connecting routes](#a-way-from-cracow-to-bremen), [the train to Ipswich](#two-ways-north) and [the Mandan stage line](#crossing-the-missouri). No new through ticket turned up.
 
@@ -99,7 +99,7 @@ David decided on Eureka in fall 1889. Gottlieb dates his own arrival to 1892. Ne
 
 For **Tripp about 1915**, the obituary gives the last six years with Magdalena Sailer. Gottlieb’s last account of returning to Eureka is in 1913, after years of visits to his children. Even the origin of the last move is uncertain. A possible rail journey goes south to Roscoe, east to Aberdeen, then down the James valley to Mitchell and Tripp. The construction record establishes the links, not a single through service or a ticket.[^ledger][^memoir][^dakota][^rail]
 
-## After Dakota, 1935–1970
+## After Dakota
 
 The globe follows [Albert](../people/albert-isaak-1887.md) and [Allegra](../people/allegra-isaak-mcbirney-1927.md) after 1935. Every move below has dated endpoints. None has a ticket, letter or diary describing the way. The lines are therefore mostly **unknown**: dots between the two places, with a vehicle chosen to illustrate how people traveled at the time. Two stretches follow period infrastructure as **plausible** reconstructions.
 
@@ -114,23 +114,25 @@ The globe follows [Albert](../people/albert-isaak-1887.md) and [Allegra](../peop
 
 ### The Overland Route in 1946
 
-Nothing records how Allegra reached Stanford. The [Allegra dossier](../people/allegra-isaak-mcbirney-1927.md#the-journey-with-the-twins) already worked through the Southern Pacific folder of January 4, 1948 for a different, proposed journey. The globe follows the same railroad: the Union Pacific from Omaha by way of Cheyenne and Ogden, then the Southern Pacific across the Great Salt Lake, Nevada and Donner Pass to Oakland Pier. Westbound trains ended at the pier, and passengers crossed by ferry to San Francisco. The folder’s transfer note advertises buses and streetcars between the Ferry Building and the Peninsula trains at Third and Townsend. Its table 165 lists Palo Alto. The walk at the end stands for the last two kilometers to the campus.[^sp48]
+Nothing records how Allegra reached Stanford. The [Allegra dossier](../people/allegra-isaak-mcbirney-1927.md#the-journey-with-the-twins) already worked through the Southern Pacific folder of January 4, 1948 for a different, proposed journey. The globe follows the same railroad: the Union Pacific from Omaha by way of Cheyenne and Ogden, then the Southern Pacific across the Great Salt Lake, Nevada and Donner Pass to Oakland Pier. The westbound table includes the streamliner *City of San Francisco* as well as the *San Francisco Overland* and the *Gold Coast*. Westbound trains ended at the pier, and passengers crossed by ferry to San Francisco. The folder’s transfer note advertises buses and streetcars between the Ferry Building and the Peninsula trains at Third and Townsend, so the globe shows a bus. Its table 165 lists Palo Alto. Steam still pulled the Peninsula trains until 1957, so the globe shows a steam train there. The walk at the end stands for the last two kilometers to the campus.[^sp48][^peninsula]
 
 The Overland Route was one of several ways from Iowa to California. The Santa Fe through Kansas City and the line through Denver and Salt Lake were others. The line is “plausible” in the globe’s sense, one possible way, and the band shows only that it is a reconstruction. The Omaha junction stands for the start of the Union Pacific. The way from Cedar Falls to the Union Pacific is left as dots. See the [search notes](#search-notes-and-open-questions) for the Illinois Central lead.
 
 ### By van to Newfoundland in 1964
 
-**The van.** Three independent pieces put the family on the road in a van. Jack used the family van as a base for summer Bible classes around St. John’s. George F. C. Taylor of Massachusetts explained the children’s curiosity about the van by its license plates from a state 4,000 miles away. The archive’s search excerpts from *Decision*, August 1966, place seven travelers on the road in 1964, with the family dog. The excerpts are from limited text windows. The full article remains to be read.[^interview66][^taylor66][^decision66]
+**The van.** Three independent pieces put the family on the road in a van. Jack used the family van as a base for summer Bible classes around St. John’s. George F. C. Taylor of Massachusetts explained the children’s curiosity about “a large van” by its “licence plates from a State 4,000 miles away, particularly when said van had to be transported by boat to reach its distinction” [*sic*]. The archive’s search excerpts from *Decision*, August 1966, place seven travelers on the road in 1964, with the family dog. The excerpts are from limited text windows. The full article remains to be read.[^interview66][^taylor66][^decision66]
 
-**Why Amherst.** No record names the road across the continent, so the dots run to the isthmus of Chignecto at Amherst, Nova Scotia’s only land link with the rest of the continent. Any drive to the ferry had to cross it. A straight line from Santa Barbara crosses parts of Lake Michigan, Lake Huron and the St. Lawrence on its way. That is a property of the dots, not a route.
+**Why Amherst.** No record names the road across the continent, so the dots run to the isthmus of Chignecto at Amherst, Nova Scotia’s only land link with the rest of the continent. A drive to the ferry crossed it unless the car came part of the way by sea. A straight line from Santa Barbara crosses parts of Lake Michigan, Lake Huron and the St. Lawrence on its way. That is a property of the dots, not a route.
 
 **Nova Scotia.** The plausible line follows the main road through Truro, New Glasgow and Antigonish to the Canso Causeway, the road onto Cape Breton Island since 1955, then by Baddeck to North Sydney.[^canso] No 1964 Nova Scotia road map was consulted. The towns are the obvious ones on the way, not checked against a period map.
 
-**The ferry.** Newfoundland’s Tourist Development Office published a guide that lists one car ferry, the Canadian National Railways service from North Sydney to Port aux Basques. In summer the ferry left North Sydney daily at 11:55 p.m. Atlantic time and arrived at 6:55 a.m. Newfoundland time. A passenger-accompanied car cost $16.00 one way. The guide mentions no car ferry to Argentia. The *William Carson* was commissioned in 1955 for this crossing. She used Argentia for her first three years while the harbor at Port aux Basques was rebuilt, and she was still on the run in October 1971.[^nl64][^carson]
+**The ferry.** Newfoundland’s Tourist Development Office published a guide that lists one car ferry from the mainland, the Canadian National Railways service from North Sydney to Port aux Basques. In summer the ferry left North Sydney daily at 11:55 p.m. Atlantic time and arrived at 6:55 a.m. Newfoundland time. A passenger-accompanied car cost $16.00 one way. The guide mentions no car ferry to Argentia. The *William Carson* was commissioned in 1955 for this crossing. She used Argentia for her first three years while the harbor at Port aux Basques was rebuilt, and she was still on the run in October 1971.[^nl64][^carson]
 
 **The island.** The same guide gives route 1 as 587 miles from Port aux Basques to St. John’s, about 350 of them paved, and promises that “at no time will the route be entirely closed to traffic.” It warns of construction from Deer Lake past Birchy Lake to Grand Falls, and between Port Blandford and Whitbourne. Its distances are 135 miles to Corner Brook, 169 more to Grand Falls, 61 to Gander and 224 to St. John’s. The drawn line comes to 79–86 percent of each, as a smooth line should. The guide looks ahead to the summer of 1965, so it describes the road of 1964 and early 1965. It is undated apart from the archive’s file name.[^nl64]
 
-**The return.** Nothing says how the family left in 1970. The globe sends the van back the way it came, which by then was paved, as an illustration only. They may have flown, or shipped the van.
+**After 2011.** Allegra’s last documented home is Morgan Hill, where she and Jack lived when he died in 2011. Her letters of 2012–17 were written from home, and her place of death in 2020 is unknown. The globe keeps her in the Bay Area until 2020 and marks those years “about”, because no move is recorded. See the [Allegra dossier](../people/allegra-isaak-mcbirney-1927.md#chronology-and-itinerary).
+
+**The return.** Nothing says how the family left in 1970. The globe sends the van back the way it came, as an illustration only. They may have flown, or shipped the van.
 
 ## Source inventory
 
@@ -144,7 +146,7 @@ The Overland Route was one of several ways from Iowa to California. The Santa Fe
 | Comparison journeys and crossing practice[^rempel][^tenders][^stevenson][^ferry] | Other travelers and later accounts. Evidence of feasibility only. |
 | Albert’s reminiscences, censuses and directories, 1935–1952[^clip62][^census40][^dir50][^dir52][^polls46][^critics51][^alumni] | Endpoints of the moves after Dakota. No travel details. |
 | St. John’s newspapers, *Decision* and Peterson[^interview66][^conference64][^taylor66][^decision66][^tea70][^peterson][^sfhandbook] | The 1964 move and 1970 departure. The van rests on three pieces, one of them search excerpts. |
-| Southern Pacific folder of 1948, Newfoundland guide of 1964 and two Wikipedia articles[^sp48][^nl64][^carson][^canso] | Period railways, ferry and roads. Feasibility, not the family’s itinerary. |
+| Southern Pacific folder of 1948, Newfoundland guide of 1964 and three Wikipedia articles[^sp48][^peninsula][^nl64][^carson][^canso] | Period railways, ferry and roads. Feasibility, not the family’s itinerary. |
 
 ## Search notes and open questions
 
@@ -216,4 +218,5 @@ The Overland Route was one of several ways from Iowa to California. The Santa Fe
 [^sp48]: Southern Pacific, form A, January 4, 1948, [table 73, p. 22](https://streamlinermemories.info/SP/SP48-1TT.pdf#page=22), *San Francisco Overland* westbound, [table 165, p. 47](https://streamlinermemories.info/SP/SP48-1TT.pdf#page=47), Peninsula trains, and [p. 39](https://streamlinermemories.info/SP/SP48-1TT.pdf#page=39), the transfer note beginning “Bus and Street Car service.” The station order on the globe follows the line, not every stop in the table.
 [^nl64]: Newfoundland Tourist Development Office, [*Transportation Services*](https://dai.mun.ca/PDFs/annuals/NewfoundlandandLabradorTransportationServicesandRoadInformation1964.pdf) [1964], Memorial University Digital Archives Initiative, PDF pp. 3–8: “Warning to Motorists,” route 1, distances, “By Rail” and “By Car.” Read in the text layer and checked against the scanned pages, December 30, 2026.
 [^carson]: [MV *William Carson*](https://en.wikipedia.org/w/index.php?title=MV_William_Carson&oldid=1319289966), *Wikipedia*, revision of October 28, 2025, opening paragraphs and the 1971 photograph caption.
+[^peninsula]: [Peninsula Commute](https://en.wikipedia.org/w/index.php?title=Peninsula_Commute&oldid=1386359665), *Wikipedia*, revision of November 18, 2026, “Rolling stock,” on the last steam-hauled commute train of January 22, 1957.
 [^canso]: [Canso Causeway](https://en.wikipedia.org/w/index.php?title=Canso_Causeway&oldid=1389409704), *Wikipedia*, revision of December 3, 2026, opening paragraphs.

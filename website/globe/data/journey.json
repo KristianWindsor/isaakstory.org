@@ -37,7 +37,8 @@
     {"person": "c211", "place": "stanford", "from": 1946, "to": 1951, "text": "Studied English and wrote for the student newspaper."},
     {"person": "c211", "place": "santabarbara", "from": 1951, "to": 1964, "text": "Raised her children near her parents and wrote books.", "about": true},
     {"person": "c211", "place": "stjohns", "from": 1964, "to": 1970, "text": "Held Bible classes for children with Jack."},
-    {"person": "c211", "place": "bayarea", "from": 1971, "to": 2020, "text": "Wrote, broadcast and spoke while Jack led two Christian schools."}
+    {"person": "c211", "place": "bayarea", "from": 1971, "to": 2011, "text": "Wrote, broadcast and spoke. Jack founded two Christian schools."},
+    {"person": "c211", "place": "bayarea", "from": 2011, "to": 2020, "text": "Lived in Morgan Hill in 2011 and went on writing from home.", "about": true}
   ],
   "figures": {
     "tree": {"img": "family-tree-1952", "alt": "Hand-lettered note on a family tree beneath the name Johann Michel Isaak", "caption": "The foot of the family tree that [Richard A. Isaak](/family-tree/#person/c625) drew in Bismarck in 1952. His first Isaak is Johann Michel, born in Brandenburg.", "full": "https://github.com/KristianWindsor/isaakstory.org/blob/main/research/sources/dakota/isaak-family-tree-1952.md"},
@@ -411,7 +412,7 @@
       "next": "On to Iowa",
       "handoff": {"from": "c210", "to": "c211", "text": "Allegra, the younger daughter of Albert and Eva, was born in 1927."},
       "text": "“I grew up in that apartment over the store,” Allegra wrote. A German woman who had come to town looked after her upstairs and taught her to sew, and Allegra taught the woman English. On Sundays the family drove out to dinner at the [Roesch farm](/history/roesch-family).",
-      "why": ["Why they left", "Albert and Eva had been selling women’s clothing in the family store since 1930. In 1935, the year Allegra turned eight, they bought [a store of their own in Cedar Falls, Iowa](/history/apparel-art). She was the fourth generation of the family to live in Dakota."],
+      "why": ["Leaving Dakota", "Allegra was the fourth generation of the family to live in Dakota. Her parents had sold women’s clothing in the family store since 1930, and in 1935, the year she turned eight, they bought [a store of their own in Cedar Falls, Iowa](/history/apparel-art)."],
       "figures": ["allegra"],
       "view": [-99.62145, 45.768, 16, 56],
       "records": [
@@ -493,7 +494,7 @@
       "next": "On to Newfoundland",
       "legs": ["stanford-santabarbara"],
       "also": {"title": "Albert and Eva move west", "when": "1949", "legs": ["cedarfalls-santabarbara"]},
-      "text": "In Santa Barbara Albert looked for dealers to sell his patented plastic garment hangers, and Jack worked as a civil engineer. Allegra wrote for children and young people. Wartburg Press published her *A Compass for Prayer* in 1955, and Moody Press her *Little Stories from Mike’s House* in 1960. “They live within walking distance from us which is a real joy,” Albert wrote in 1962, when Allegra and Jack had three sons and a daughter. Albert died in 1975 and is buried in Santa Barbara.",
+      "text": "In Santa Barbara Albert looked for dealers to sell his patented plastic garment hangers, and Jack worked as a civil engineer. Allegra wrote for children and young people. Wartburg Press published her *A Compass for Prayer* in 1955, and Moody Press her *Little Stories from Mike’s House* in 1960. “They live within walking distance from us which is a real joy,” Albert wrote in 1962, when Allegra and Jack had three sons and a daughter. Albert died in 1975, and Eva applied for a marker for his grave in Santa Barbara Cemetery.",
       "why": ["Why Newfoundland", "About 1957 Allegra and Jack began praying for a chance to become missionaries, and they started a Bible class for children in a trailer court at the edge of town. In 1961 Jack took a year’s leave to study at the Child Evangelism Institute in Michigan. Letters from people in Newfoundland convinced him that children on the island needed Bible teachers, and the couple made a short visit in 1963."],
       "figures": ["mcbirneys"],
       "view": [-119.72, 34.43, 36, 52],

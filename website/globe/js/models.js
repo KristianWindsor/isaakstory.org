@@ -353,6 +353,21 @@ function van() {
     return g;
 }
 
+/** A city bus of the 1940s, rounded at the front, in two colors */
+function bus() {
+    const green = '#2f5d46', cream = '#e9dfc7', glass = '#61737d';
+    const g = group(
+        box(.3, .2, .86, green, 0, .2, -.04), box(.305, .1, .84, cream, 0, .35, -.05),
+        box(.29, .035, .86, green, 0, .418, -.05), oval(.3, .33, .16, green, 0, .27, .39),
+        box(.22, .08, .02, glass, 0, .36, .47), box(.32, .03, .04, '#3b3936', 0, .1, .46),
+    );
+    for (const s of both) {
+        for (let i = 0; i < 6; i++) g.add(box(.012, .065, .1, glass, s * .153, .355, -.4 + i * .13));
+        g.add(tyre(.075, s * .13, .28), tyre(.075, s * .13, -.3));
+    }
+    return g;
+}
+
 /** A hull drawn from a plan view, as for the Mosel: the outline's +y becomes the bow at +z */
 function hull(outline, h, color, y, k = 1) {
     const m = new THREE.Mesh(new THREE.ExtrudeGeometry(outline, { depth: h, bevelEnabled: false, curveSegments: 10 }), material(color));
@@ -421,7 +436,7 @@ function streamliner() {
 const builders = {
     ship: steamship, rail: train, wagon, oxwagon: () => wagon(true), rider,
     walk: walker, handcart: () => walker(true), tender, ferry: () => ferry(false), steamer: () => ferry(true), iceberg,
-    car, van, carferry, ferryboat, streamliner,
+    car, bus, van, carferry, ferryboat, streamliner,
 };
 
 export function model(kind) {

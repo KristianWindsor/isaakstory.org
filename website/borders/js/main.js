@@ -100,7 +100,7 @@ function write() {
     const followed = year >= journey?.people[0].years[0] && year <= STORY_END;
     $('family-note').replaceChildren(...!journey ? [] : here.length
         ? followed ? [el('a', { href: `/globe/#year/${year}`, textContent: `Follow them on the globe in ${year}` })] : []
-        : [year < 1751 ? 'The family’s story here begins about 1751, in Brandenburg.' : `The family’s story here ends in ${STORY_END}, in California.`]);
+        : [year < 1751 ? 'The family’s story here begins about 1751, in Brandenburg.' : `The family’s story here ends in ${STORY_END}.`]);
     for (const row of $('place').querySelectorAll('li button')) {
         const now = +row.dataset.from <= year && +row.dataset.to >= year;
         if (now) row.setAttribute('aria-current', 'true'); else row.removeAttribute('aria-current');

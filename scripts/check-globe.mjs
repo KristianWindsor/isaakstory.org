@@ -161,8 +161,8 @@ for (const id of ['hetzler-stanton', 'stanton-eureka', 'mercer-eureka']) {
 }
 // From the Union Pacific to the campus, and both ways across the Cabot Strait
 modeAt('omaha-stanford', 'Oakland Pier', 'ferryboat');
-modeAt('omaha-stanford', 'San Francisco', 'car');
-modeAt('omaha-stanford', 'Third and Townsend', 'streamliner');
+modeAt('omaha-stanford', 'San Francisco', 'bus');
+modeAt('omaha-stanford', 'Third and Townsend', 'rail');
 modeAt('omaha-stanford', 'Palo Alto', 'walk');
 modeAt('amherst-stjohns', 'North Sydney', 'carferry');
 modeAt('amherst-stjohns', 'Port aux Basques', 'van');

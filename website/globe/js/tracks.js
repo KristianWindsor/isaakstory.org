@@ -9,7 +9,7 @@ const STYLE = { // pattern and widths in pixels
 };
 // Screen sizes in pixels. A rider is modeled in the same units as a wagon horse.
 const LENGTH = { ship: 110, rail: 132, wagon: 115, oxwagon: 119, rider: 175, walk: 58, handcart: 79, steamer: 95, ferry: 95, tender: 92, iceberg: 46,
-    car: 92, van: 100, streamliner: 140, ferryboat: 100, carferry: 118 };
+    car: 92, bus: 98, van: 100, streamliner: 140, ferryboat: 100, carferry: 118 };
 const STACK = { ship: [.02, .35], rail: [.47, .2], steamer: [.15, .36], tender: [-.15, .36], ferryboat: [0, .44], carferry: [-.12, .37] };
 const PARTY = { column: ['wagon', 'handcart', 'wagon'], caravan: ['oxwagon', 'oxwagon', 'oxwagon'] };
 

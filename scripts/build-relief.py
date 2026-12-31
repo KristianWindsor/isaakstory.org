@@ -5,7 +5,7 @@
 # ///
 """Build the migration globe's closer relief sheets. See docs/globe.md.
 
-uv run scripts/build-relief.py FOLDER [--download] [--wider | --us]
+uv run scripts/build-relief.py FOLDER [--download] [--wider | --us | --only SHEET ...]
 FOLDER caches AWS Terrain Tiles (GeoTIFF, Web Mercator).
 """
 import argparse
