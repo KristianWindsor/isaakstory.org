@@ -85,7 +85,7 @@ foreach ($story['countries'] as $country) {
 }
 $years = array_column($story['events'], 'year');
 checkYears(array_map(fn($y) => [$y], $years), 'events', 1700);
-checkBorders(end($years) === 2000, 'The last event should be in 2000');
+checkBorders(end($years) === 2026, 'The last event should be in 2026');
 foreach ($story['events'] as $event) {
     checkBorders(trim($event['title']) !== '' && trim($event['text']) !== '', "Missing text for {$event['year']}");
 }
@@ -142,8 +142,8 @@ $expected = [
         1813 => 'Duchy of Warsaw < ru', 1815 => 'Kingdom of Poland < ru', 1867 => 'Russian Empire', 1914 => 'Russian Empire < de',
         1916 => 'Kingdom of Poland < de', 1918 => 'Poland', 1939 => 'Poland < de', 1945 => 'Poland'],
     'Kulm' => [1805 => 'Ottoman Empire', 1806 => 'Ottoman Empire < ru', 1812 => 'Russian Empire', 1856 => 'Russian Empire', 1918 => 'Romania',
-        1940 => 'Soviet Union', 1941 => 'Romania', 1944 => 'Soviet Union', 1991 => 'Ukraine'],
-    'Sofiental' => [1805 => 'Ottoman Empire', 1812 => 'Russian Empire', 1856 => 'Russian Empire', 1918 => 'Romania', 1944 => 'Soviet Union', 1991 => 'Ukraine'],
+        1940 => 'Soviet Union', 1941 => 'Romania', 1944 => 'Soviet Union', 1991 => 'Ukraine', 2026 => 'Ukraine'],
+    'Sofiental' => [1805 => 'Ottoman Empire', 1812 => 'Russian Empire', 1856 => 'Russian Empire', 1918 => 'Romania', 1944 => 'Soviet Union', 1991 => 'Ukraine', 2026 => 'Ukraine'],
     'Izmail' => [1812 => 'Russian Empire', 1856 => 'Principality of Moldavia < tr', 1878 => 'Russian Empire', 1918 => 'Romania'],
     'Chișinău' => [1805 => 'Principality of Moldavia < tr', 1812 => 'Russian Empire', 1918 => 'Romania', 1940 => 'Soviet Union', 1991 => 'Moldova'],
     'Odesa' => [1791 => 'Ottoman Empire', 1792 => 'Russian Empire', 1941 => 'Soviet Union < ro', 1991 => 'Ukraine'],
@@ -164,7 +164,26 @@ $expected = [
     'Minsk' => [1792 => 'Poland–Lithuania', 1793 => 'Russian Empire', 1941 => 'Soviet Union < de', 1991 => 'Belarus'],
     'Riga' => [1709 => 'Sweden', 1710 => 'Sweden < ru', 1721 => 'Russian Empire', 1920 => 'Latvia', 1940 => 'Soviet Union', 1991 => 'Latvia'],
     'Saint Petersburg' => [1700 => 'Sweden', 1703 => 'Sweden < ru', 1721 => 'Russian Empire'],
-    'Belgrade' => [1717 => 'Ottoman Empire', 1718 => 'Habsburg Monarchy', 1739 => 'Ottoman Empire'],
+    'Belgrade' => [1717 => 'Ottoman Empire', 1718 => 'Habsburg Monarchy', 1739 => 'Ottoman Empire', 2000 => 'Yugoslavia (Serbia and Montenegro)',
+        2003 => 'Serbia and Montenegro', 2006 => 'Serbia'],
+    // Since 2000, from the dated sources in the research notes
+    'Podgorica' => [2005 => 'Serbia and Montenegro', 2006 => 'Montenegro'],
+    'Pristina' => [2007 => 'Serbia', 2008 => 'Kosovo'],
+    'Sukhumi' => [2007 => 'Georgia', 2008 => 'Georgia < ru'],
+    'Tskhinvali' => [2007 => 'Georgia', 2008 => 'Georgia < ru'],
+    'Simferopol' => [2013 => 'Ukraine', 2014 => 'Ukraine < ru', 2026 => 'Ukraine < ru'],
+    'Sevastopol' => [2013 => 'Ukraine', 2014 => 'Ukraine < ru'],
+    'Donetsk' => [2013 => 'Ukraine', 2014 => 'Ukraine < ru', 2026 => 'Ukraine < ru'],
+    'Debaltseve' => [2014 => 'Ukraine', 2015 => 'Ukraine < ru'],
+    'Mariupol' => [2021 => 'Ukraine', 2022 => 'Ukraine < ru'],
+    'Melitopol' => [2021 => 'Ukraine', 2022 => 'Ukraine < ru'],
+    'Kherson' => [2022 => 'Ukraine', 2026 => 'Ukraine'],
+    'Kharkiv' => [2022 => 'Ukraine', 2026 => 'Ukraine'],
+    'Zaporizhzhia' => [2026 => 'Ukraine'],
+    'Bakhmut' => [2022 => 'Ukraine', 2023 => 'Ukraine < ru'],
+    'Avdiivka' => [2023 => 'Ukraine', 2024 => 'Ukraine < ru'],
+    'Pokrovsk' => [2024 => 'Ukraine', 2026 => 'Ukraine < ru'],
+    'Sudzha' => [2023 => 'Russia', 2024 => 'Russia < ua', 2025 => 'Russia'],
     'Berlin' => [1700 => 'Brandenburg-Prussia', 1871 => 'German Empire', 1949 => 'East Germany', 1990 => 'Germany'],
     'Grudziądz' => [1771 => 'Poland–Lithuania', 1772 => 'Kingdom of Prussia', 1807 => 'Kingdom of Prussia', 1920 => 'Poland'],
     'Marijampolė' => [1795 => 'Kingdom of Prussia', 1807 => 'Duchy of Warsaw', 1918 => 'Lithuania (war of independence)', 1920 => 'Lithuania'],
@@ -181,6 +200,19 @@ $spots = [
     'Azov' => ['lon' => 39.42, 'lat' => 47.11],
     'Kubey' => ['lon' => 28.7475, 'lat' => 45.7925],
     'Holytsia' => ['lon' => 28.9894, 'lat' => 45.7494],
+    'Podgorica' => ['lon' => 19.26, 'lat' => 42.441],
+    'Pristina' => ['lon' => 21.166, 'lat' => 42.663],
+    'Sukhumi' => ['lon' => 40.99, 'lat' => 43.0],
+    'Tskhinvali' => ['lon' => 43.964, 'lat' => 42.227],
+    'Simferopol' => ['lon' => 34.1, 'lat' => 44.952],
+    'Sevastopol' => ['lon' => 33.522, 'lat' => 44.6],
+    'Debaltseve' => ['lon' => 38.3999, 'lat' => 48.3397],
+    'Melitopol' => ['lon' => 35.365, 'lat' => 46.849],
+    'Zaporizhzhia' => ['lon' => 35.139, 'lat' => 47.838],
+    'Bakhmut' => ['lon' => 38.0, 'lat' => 48.595],
+    'Avdiivka' => ['lon' => 37.752, 'lat' => 48.139],
+    'Pokrovsk' => ['lon' => 37.181, 'lat' => 48.282],
+    'Sudzha' => ['lon' => 35.2709, 'lat' => 51.1906],
 ];
 $spots += array_column($story['places'], null, 'name');
 $ids = array_column([...$story['places'], ...$story['cities']], 'id');
@@ -204,6 +236,16 @@ checkBorders(array_diff_key($expected, $spots) === [], 'Unknown place in the lis
 preg_match_all('~blob/main/([^"#]+)~', file_get_contents('website/borders/index.html'), $links);
 foreach ($links[1] as $file) {
     checkBorders(is_file($file), "The page links to a missing file: $file");
+}
+
+// The relief comes from the globe's files, and must sit where the globe puts it
+$base = json_decode(file_get_contents('website/globe/data/base.json'), true, 512, JSON_THROW_ON_ERROR);
+preg_match_all("~file: 'relief-([a-z]+)', box: \[([^\]]+)\]~", file_get_contents('website/borders/js/relief.js'), $sheets, PREG_SET_ORDER);
+checkBorders(count($sheets) === 2, 'The relief needs its world and European sheets');
+foreach ($sheets as [, $name, $box]) {
+    checkBorders(is_file("website/globe/data/relief-$name.webp"), "Missing relief sheet: $name");
+    checkBorders(array_map('floatval', explode(',', $box)) === array_map('floatval', $base['relief'][$name] ?? []),
+        "The relief sheet $name has other bounds in website/globe/data/base.json");
 }
 
 echo count($map['regions']), ' regions, ', count($years), ' events and ', array_sum(array_map('count', $expected)), " known rulers checked\n";

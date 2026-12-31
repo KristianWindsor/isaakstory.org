@@ -112,7 +112,8 @@ if ($asked !== '' || preg_match($addresses, $uri, $match)) {
     $address = "/novel/$current" . ($match[2] ?? '');
     if ($current === null) {
         http_response_code(410);
-        echo '<!DOCTYPE html><html><head><title>Gone</title></head><body><h1>This chapter has been removed.</h1><p><a href="/">Return to home</a></p></body></html>';
+        echo '<!DOCTYPE html><html><head><title>Gone</title>', SITE_ICONS,
+            '</head><body><h1>This chapter has been removed.</h1><p><a href="/">Return to home</a></p></body></html>';
         exit;
     }
     if ($current !== false && $uri !== $address) {
@@ -217,6 +218,8 @@ if ($contentFile !== null) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= htmlspecialchars($pageTitle) ?></title>
+<?= SITE_ICONS ?>
+
 <?php if ($pageType !== 'missing'): ?>
     <link rel="canonical" href="https://isaakstory.org<?= $uri ?>">
 <?php endif; ?>
@@ -270,6 +273,10 @@ if ($contentFile !== null) {
             there begins in eighteenth-century Prussia and passes through Poland and the
             German colonies of Bessarabia. This site is my ongoing effort to reconstruct
             and preserve that history.</p>
+        <div class="signature">
+            <i>— Kristian Windsor</i>
+            <a href="/about/">About the project</a>
+        </div>
     </header>
     <main>
         <section class="entry">
@@ -322,7 +329,7 @@ if ($contentFile !== null) {
         </section>
         <section class="entry">
             <img src="/home/borders.webp" width="960" height="720" loading="lazy"
-                 alt="Map of central Europe in 1815 above a year slider. Pins mark Pabianice in the Kingdom of Poland and Kulm in the Russian Empire.">
+                 alt="Map of central Europe in 1805 above a year slider. Two members of the Isaak family stand over Pabianice, in the Kingdom of Prussia.">
             <div>
                 <h2><a href="/borders/">Europe’s Changing Borders</a></h2>
                 <p>In little more than twenty years, Pabianice passed from Poland to Prussia,
