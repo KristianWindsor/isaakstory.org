@@ -1,27 +1,25 @@
-// Draws one year of the atlas on a canvas and handles moving, zooming and picking.
-import { inYear, project } from './geo.js';
-import { CELL, Taken, USED, code, findRoom, readCells } from './labels.js';
+// The map's colors, and what is drawn over the globe: the names of states and provinces, towns, and the family.
+import { inYear } from './geo.js';
+import { vector } from '/globe/js/geo.js';
+import { CELL, Taken, USED, findRoom } from './labels.js';
 
-// Muted tints of six hues, as on an old hand-colored atlas. Neighbors differ in lightness as well as hue, so that
+// Muted tints of seven hues, as on an old hand-colored atlas. Neighbors differ in lightness as well as hue, so that
 // color-blind readers can tell them apart. Everyone else is neutral.
 export const COLORS = {
     de: '#ce8886', dd: '#b87376', pl: '#c5e1f3', cr: '#c5e1f3', ru: '#97c5b8',
-    at: '#dcc795', tr: '#ad9076', ro: '#a5a2cb',
+    at: '#dcc795', tr: '#ad9076', ro: '#a5a2cb', us: '#c1c896',
 };
 // Deeper shades of the same hues, for the band inside each border and for stripes
 export const EDGES = {
     de: '#9d5051', dd: '#8b4248', pl: '#78a1ba', cr: '#78a1ba', ru: '#4f8778',
-    at: '#a38e58', tr: '#7b5d40', ro: '#6b6996',
+    at: '#a38e58', tr: '#7b5d40', ro: '#6b6996', us: '#7d8648',
 };
-// The globe's paper, sea and shore
-const NEUTRAL = '#e9dfc8', OUTSIDE = '#f3ecdc', SEA = '#d2dedb', SHORE = '#4f6d70', RIVER = '#6f97a3';
+// Other states, land that no state held, the shore and stripes for any other country
+export const NEUTRAL = '#e9dfc8', NONE = '#f6eedd', SHORE = '#4f6d70', GRAY = '#8f8576';
 const INK = '#2f2820', BROWN = '#3d2f22', QUIET = '#6a5d4e', HALO = 'rgba(251, 247, 238, .78)';
-const GRAY = '#8f8576', RED = '#9b2c1a', DARK = '#4a2e10', PAPER = '#fffcf5';
+const RED = '#9b2c1a', DARK = '#4a2e10', PAPER = '#fffcf5';
 // Labels for groups of small states. An empty one leaves them unnamed
 const SHORT = { hre: 'Holy Roman Empire', ds: 'German states', is: '', ge: 'Georgia', ci: 'North Caucasus', ad: '', sm: '', li: '' };
-// The mapped area in map kilometers: west, north, east, south
-export const FRAME = [-2560, -2200, 2050, 1950];
-const SEA_MARGIN = 240; // pixels of sea drawn beyond each side of the view, for panning
 const FAMILIES = "Georgia, 'Times New Roman', serif";
 // Browsers without spacing between letters leave the capitals tight
 const SPACED = 'letterSpacing' in CanvasRenderingContext2D.prototype;
@@ -45,6 +43,17 @@ export function stripes(ctx, own, scale = 1) {
     }
     c.stroke();
     return ctx.createPattern(tile, 'repeat');
+}
+
+// A town's dot
+function town(ctx, x, y) {
+    ctx.beginPath();
+    ctx.arc(x, y, 2.5, 0, 7);
+    ctx.fillStyle = PAPER;
+    ctx.fill();
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = DARK;
+    ctx.stroke();
 }
 
 // Marks a family place with a ring of radius r, like the places on the globe
@@ -110,267 +119,173 @@ export function group(ctx, x, y, people, r, faces, stem = true) {
     return { head, half };
 }
 
-export class MapView {
-    constructor(canvas, atlas, story) {
-        Object.assign(this, { canvas, atlas, year: 1793, spot: null, flash: 0, patterns: new Map() });
+/** Everything written over the globe, on a canvas of its own the size of the globe's */
+export class Labels {
+    constructor(canvas, globe, story) {
+        Object.assign(this, { canvas, globe, spot: null, family: null, buttons: [] });
         this.ctx = canvas.getContext('2d');
-        this.small = new OffscreenCanvas(1, 1).getContext('2d', { willReadFrequently: true });
-        const place = item => ({ ...item, at: project(item.lon, item.lat) });
-        this.cities = story.cities.map(place).sort((a, b) => a.rank - b.rank);
-        this.places = story.places.map(place).map(p => ({ ...p, region: this.region(p.at) }));
-        this.x = 0;
-        this.y = 0;
-        this.scale = .4; // pixels per kilometer
-        this.controls();
-        new ResizeObserver(() => this.resize()).observe(canvas);
-        this.resize();
+        this.cities = story.cities.map(c => ({ ...c, at: [c.lon, c.lat] })).sort((a, b) => a.rank - b.rank);
+        this.places = story.places.map(p => ({ ...p, at: [p.lon, p.lat] }));
     }
 
-    resize() {
-        const { clientWidth: w, clientHeight: h } = this.canvas;
-        if (!w || !h) return;
-        this.w = w;
-        this.h = h;
+    resize(w, h, dpr) {
+        Object.assign(this, { w, h, dpr });
+        this.canvas.width = Math.round(w * dpr);
+        this.canvas.height = Math.round(h * dpr);
         const { left, top } = this.canvas.getBoundingClientRect();
         this.buttons = [...this.canvas.parentElement.querySelectorAll('button')].map(b => b.getBoundingClientRect())
-            .map(b => [b.left - left - 3, b.top - top - 3, b.right - left + 3, b.bottom - top + 3]);
-        this.dpr = Math.min(devicePixelRatio || 1, 2);
-        this.canvas.width = w * this.dpr;
-        this.canvas.height = h * this.dpr;
-        this.patterns.clear();
-        this.seaCache = null;
-        if (this.box) this.fit(this.box); else this.draw();
+            .filter(b => b.width).map(b => [b.left - left - 3, b.top - top - 3, b.right - left + 3, b.bottom - top + 3]);
     }
 
-    // Show an area given as [west, north, east, south] in map kilometers
-    fit(box) {
-        this.box = box;
-        const [x0, y0, x1, y1] = box;
-        this.scale = Math.min(this.w / (x1 - x0), this.h / (y1 - y0));
-        this.x = (x0 + x1) / 2;
-        this.y = (y0 + y1) / 2;
-        this.draw();
-    }
+    // Towns down to this rank are named at the current zoom, none on the whole globe
+    get rank() { const k = this.globe.view.scale; return k > 1 ? 3 : k > .42 ? 2 : k > .12 ? 1 : 0; }
 
-    move(dx, dy) {
-        this.look(this.x - dx / this.scale, this.y - dy / this.scale);
-    }
+    toScreen(at) { return this.globe.toScreen(at); }
 
-    zoom(by, sx = this.w / 2, sy = this.h / 2) {
-        const [x, y] = this.toMap(sx, sy), whole = Math.min(this.w / (FRAME[2] - FRAME[0]), this.h / (FRAME[3] - FRAME[1]));
-        this.scale = Math.min(8, Math.max(whole, this.scale * by));
-        this.look(x - (sx - this.w / 2) / this.scale, y - (sy - this.h / 2) / this.scale);
-    }
-
-    // Center the view on a point, which has to be on the map
-    look(x, y) {
-        this.box = null;
-        this.x = Math.min(FRAME[2], Math.max(FRAME[0], x));
-        this.y = Math.min(FRAME[3], Math.max(FRAME[1], y));
-        this.draw();
-    }
-
-    toMap(sx, sy) { return [this.x + (sx - this.w / 2) / this.scale, this.y + (sy - this.h / 2) / this.scale]; }
-    toScreen([x, y]) { return [(x - this.x) * this.scale + this.w / 2, (y - this.y) * this.scale + this.h / 2]; }
-
-    // Towns down to this rank are named at the current zoom
-    get rank() { return this.scale > 1 ? 3 : this.scale > .42 ? 2 : 1; }
-
-    region([x, y]) {
-        const { ctx } = this;
+    /**
+     * While the globe moves, the names stay where they were last placed and travel with the land: each is tied to
+     * the point of the globe under it. Once the globe stands still they are placed afresh.
+     */
+    draw(year, moving = false) {
+        const { ctx, globe, dpr } = this, units = globe.units;
         ctx.setTransform(1, 0, 0, 1, 0, 0);
-        return this.atlas.regions.findIndex(({ box: b, path }) =>
-            x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3] && ctx.isPointInPath(path, x, y, 'evenodd'));
-    }
-
-    show(year, flash) {
-        const before = this.year;
-        this.year = year;
-        if (flash && before !== year) this.startFlash();
-        this.draw();
-    }
-
-    // Briefly lighten the land that changed hands during the year
-    startFlash() {
-        cancelAnimationFrame(this.flashing);
-        const started = performance.now(), step = now => {
-            this.flash = Math.max(0, 1 - (now - started) / 1100);
-            this.draw();
-            if (this.flash) this.flashing = requestAnimationFrame(step);
-        };
-        this.flash = 1;
-        this.flashing = requestAnimationFrame(step);
-    }
-
-    draw() {
-        this.queued ??= requestAnimationFrame(() => {
-            this.queued = null;
-            this.paint();
-        });
-    }
-
-    paint() {
-        const { ctx, atlas, year, scale: k, dpr } = this, state = atlas.year(year), view = this.visible();
-        const matrix = new DOMMatrix([k * dpr, 0, 0, k * dpr, (this.w / 2 - this.x * k) * dpr, (this.h / 2 - this.y * k) * dpr]);
-        const onScreen = path => { const p = new Path2D(); p.addPath(path, matrix); return p; };
-        const px = 1 / k;
-        const line = (path, style, width, dash = []) => {
-            ctx.strokeStyle = style;
-            ctx.lineWidth = width * px;
-            ctx.setLineDash(dash.map(d => d * px));
-            ctx.stroke(path);
-        };
-
-        // Sort the lines first: the colored bands follow the borders
-        const coast = new Path2D(), border = new Path2D(), inner = new Path2D(), status = new Path2D(), bands = new Map();
-        const add = (map, key, path) => { if (!map.has(key)) map.set(key, new Path2D()); map.get(key).addPath(path); };
-        for (const { path, left, right } of atlas.arcs) {
-            if (left < 0 || right < 0) { coast.addPath(path); continue; }
-            const [a, ta] = state[left], [b, tb] = state[right];
-            if (a !== b) {
-                const u = atlas.units[a], v = atlas.units[b];
-                if (u && v && u.own === v.own && u.title === v.title) status.addPath(path);
-                else {
-                    border.addPath(path);
-                    for (const own of [u?.own, v?.own]) if (COLORS[own] && u?.own !== v?.own) add(bands, own, path);
-                }
-            } else if (ta !== tb) inner.addPath(path);
-        }
-
-        this.sea(coast);
-        ctx.setTransform(matrix);
-        ctx.lineJoin = ctx.lineCap = 'round';
-
-        const fills = new Map(), over = new Map(), changed = new Path2D();
-        const last = this.flash ? atlas.year(Math.max(1700, year - 1)) : null;
-        for (const i of view) {
-            const unit = atlas.units[state[i][0]], { path } = atlas.regions[i];
-            if (!unit) continue;
-            add(fills, COLORS[unit.own] ? unit.own : '', path);
-            if (unit.own === 'cz0') add(over, 'cz0', path);
-            if (unit.by) add(over, unit.by, path);
-            if (last && last[i][0] !== state[i][0]) {
-                const old = atlas.units[last[i][0]];
-                if (old && (old.own !== unit.own || old.by !== unit.by)) changed.addPath(path);
-            }
-        }
-        for (const [own, path] of fills) {
-            ctx.fillStyle = color(own);
-            ctx.fill(path, 'evenodd');
-        }
-        // A band of deeper color just inside each border
-        for (const [own, path] of bands) {
-            if (!fills.has(own)) continue;
-            ctx.save();
-            ctx.clip(fills.get(own), 'evenodd');
-            line(path, EDGES[own], 9);
-            ctx.restore();
-        }
-        ctx.setTransform(1, 0, 0, 1, 0, 0);
-        for (const [own, path] of over) {
-            if (!this.patterns.has(own)) this.patterns.set(own, stripes(ctx, own, dpr));
-            ctx.fillStyle = this.patterns.get(own);
-            ctx.fill(onScreen(path), 'evenodd');
-        }
-        ctx.setTransform(matrix);
-        // The relief is about 1.6 km to a pixel, so it fades when zoomed in further than that
-        ctx.globalAlpha = Math.max(.3, Math.min(1, 1 - (k - 1.5) / 4));
-        for (const { canvas, box: [x0, y0, x1, y1] } of this.relief ?? []) ctx.drawImage(canvas, x0, y0, x1 - x0, y1 - y0);
-        ctx.globalAlpha = 1;
-        if (this.flash) {
-            ctx.fillStyle = `rgba(255, 252, 245, ${.7 * this.flash})`;
-            ctx.fill(changed, 'evenodd');
-        }
-        ctx.fillStyle = SEA;
-        ctx.fill(atlas.lakes, 'evenodd');
-        line(atlas.lakes, SHORE, .6);
-        ctx.strokeStyle = RIVER;
-        ctx.globalAlpha = .85;
-        ctx.lineWidth = Math.min(1.5, .55 + k * .55) * px;
-        ctx.stroke(atlas.rivers);
-        ctx.globalAlpha = 1;
-
-        line(coast, SHORE, .9);
-        line(inner, 'rgba(61, 47, 34, .5)', .9, [3.5, 3]);
-        line(status, 'rgba(61, 47, 34, .7)', .9);
-        line(border, 'rgba(48, 36, 26, .92)', Math.min(1.7, .9 + k * .45));
-        ctx.setLineDash([]);
+        ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        this.label(state, view);
-        this.onpaint?.();
-    }
-
-    // The sea, with lines along the shore as on an engraved chart, and the land beyond the map. They don't
-    // change with the year, so they are drawn once for a larger area, which panning then moves around
-    sea(coast) {
-        const { ctx, dpr, scale: k } = this, old = this.seaCache;
-        const [x0, y0] = this.toMap(0, 0), [x1, y1] = this.toMap(this.w, this.h);
-        clearTimeout(this.seaTimer);
-        if (!old || old.dpr !== dpr || x0 < old.box[0] || y0 < old.box[1] || x1 > old.box[2] || y1 > old.box[3]) this.seaCache = this.drawSea(coast);
-        // While zooming in, stretch the old picture, and draw it afresh once the zoom stops
-        else if (old.scale !== k) this.seaTimer = setTimeout(() => { this.seaCache = null; this.draw(); }, 160);
-        const { canvas, box, scale } = this.seaCache, [left, top] = this.toScreen(box);
-        ctx.setTransform(1, 0, 0, 1, 0, 0);
-        if (scale === k) ctx.drawImage(canvas, Math.round(left * dpr), Math.round(top * dpr));
-        else ctx.drawImage(canvas, left * dpr, top * dpr, (box[2] - box[0]) * k * dpr, (box[3] - box[1]) * k * dpr);
-    }
-
-    drawSea(coast) {
-        const { dpr, scale: k } = this, w = Math.ceil((this.w + 2 * SEA_MARGIN) * dpr), h = Math.ceil((this.h + 2 * SEA_MARGIN) * dpr);
-        const [x0, y0] = this.toMap(-SEA_MARGIN, -SEA_MARGIN), box = [x0, y0, x0 + w / dpr / k, y0 + h / dpr / k];
-        const canvas = this.seaCache?.canvas.width === w && this.seaCache.canvas.height === h ? this.seaCache.canvas : new OffscreenCanvas(w, h);
-        const c = canvas.getContext('2d'), px = 1 / k;
-        c.setTransform(1, 0, 0, 1, 0, 0);
-        c.fillStyle = SEA;
-        c.fillRect(0, 0, w, h);
-        c.setTransform(k * dpr, 0, 0, k * dpr, -x0 * k * dpr, -y0 * k * dpr);
-        c.lineJoin = c.lineCap = 'round';
-        const shore = new Path2D();
-        shore.addPath(coast);
-        shore.addPath(this.atlas.outside);
-        for (const [gap, strength] of [[19, .1], [13, .16], [7.5, .24]]) {
-            for (const [style, width] of [[`rgba(79, 109, 112, ${strength})`, 2 * gap + 1], [SEA, 2 * gap - .8]]) {
-                c.strokeStyle = style;
-                c.lineWidth = width * px;
-                c.stroke(shore);
+        if (!units) return;
+        const follow = moving && this.placed;
+        this.recorded = follow ? null : [];
+        this.anchor = null;
+        const taken = new Taken();
+        const mark = (x, y, size, m, pad = 2) => taken.add(x - m.width * size / 2 - pad, y - m.height * size / 2 - pad,
+            x + m.width * size / 2 + pad, y + m.height * size / 2 + pad);
+        // Keep clear of the buttons over the map
+        for (const [x0, y0, x1, y1] of this.buttons) taken.add(x0, y0, x1, y1);
+        // A ring around the chosen spot. A name beside it moves out a little
+        const [sx, sy] = (this.spot && this.toScreen(this.spot)) ?? [-99, -99];
+        const gap = (x, y, usual) => Math.hypot(x - sx, y - sy) < 4 ? 15 : usual;
+        for (const [width, style] of [[5, HALO], [2.2, RED]]) {
+            ctx.beginPath();
+            ctx.arc(sx, sy, 11, 0, 7);
+            ctx.lineWidth = width;
+            ctx.strokeStyle = style;
+            ctx.stroke();
+        }
+        const within = ([x, y], edge) => x > -edge && y > -edge && x < this.w + edge && y < this.h + edge;
+        const scale = globe.view.scale;
+        // Where the family lived this year: their faces over the town. The family's other places get rings,
+        // a little smaller when zoomed out
+        const size = Math.min(1, Math.max(.8, .55 + scale * .8)), R = Math.round(Math.min(24, Math.max(16, 15 + scale * 8)));
+        const groups = new Map();
+        for (const { person, place } of this.family?.residents(year) ?? []) {
+            if (!groups.has(place.id)) groups.set(place.id, { place, people: [] });
+            groups.get(place.id).people.push(person);
+        }
+        const homes = [...groups.values()].map(({ place, people }) => {
+            const own = this.places.find(p => p.id === place.borders) ?? { name: place.name, at: place.at }, spot = this.toScreen(own.at);
+            return spot && { ...own, people, home: true, r: R, x: spot[0], y: spot[1] };
+        }).filter(m => m && within([m.x, m.y], 60));
+        const rings = this.places.filter(p => !homes.some(m => m.id === p.id)).map(place => {
+            const r = 8 * size, spot = this.toScreen(place.at);
+            return spot && { ...place, r, x: spot[0], y: spot[1], head: spot[1] };
+        }).filter(m => m && within([m.x, m.y], 40));
+        for (const { x, y, r } of rings) {
+            marker(ctx, x, y, r);
+            taken.add(x - r, y - r, x + r, y + r);
+        }
+        for (const m of homes) {
+            Object.assign(m, group(ctx, m.x, m.y, m.people, R, this.family.faces));
+            taken.add(m.x - m.half - 2, m.head - R - 3, m.x + m.half + 2, m.head + R + 3);
+            taken.add(m.x - 5, m.head, m.x + 5, m.y + 3);
+        }
+        this.markers = [...homes, ...rings];
+        if (follow) {
+            for (const item of this.placed) {
+                const spot = globe.screenOf(item.p);
+                if (!spot) continue;
+                if (item.dot) town(ctx, ...spot);
+                else this.write(item.lines, spot[0] + item.dx, spot[1] + item.dy, item.size, item.style, item.ink, item.spacing);
             }
+            return;
         }
-        c.fillStyle = OUTSIDE;
-        c.fill(this.atlas.outside, 'evenodd');
-        return { canvas, box, scale: k, dpr };
+        // A family place stands in for a town under its marker, as Brandenburg does for Berlin
+        const towns = this.cities.map(city => ({ rank: city.rank, name: inYear(city.names, year), at: city.at, spot: this.toScreen(city.at) }))
+            .filter(({ name, rank, spot }) => name && rank <= this.rank && spot && within(spot, 0)
+                && !this.markers.some(m => Math.hypot(m.x - spot[0], m.y - spot[1]) < m.r + 2));
+        // Country names keep clear of the main towns if the map is wide enough
+        const kept = towns.filter(({ rank }) => rank === 1 && this.w > 700);
+        for (const { spot: [x, y] } of kept) taken.add(x - 4, y - 4, x + 4, y + 4);
+        // Countries
+        const nameOf = i => {
+            const { unit, atlas } = units[i];
+            if (!unit) return null;
+            return (SHORT[unit.own] ?? atlas.name(unit, year).replace(/ \(.*\)$/, '')) || null;
+        };
+        const main = new Map();
+        units.forEach(({ unit }, i) => { const n = nameOf(i); if (n) main.set(n, Boolean(COLORS[unit.own]) || main.get(n)); });
+        // The main countries in spaced capitals, the rest smaller
+        const named = this.names(nameOf, name => main.get(name)
+            ? { max: 22, min: 9.5, style: '', caps: true, spacing: .14, ink: BROWN }
+            : { max: 14, min: 9.5, style: '', ink: '#4a3c2e' }, taken, mark);
+        for (const m of this.markers) {
+            const here = m.home ? globe.at(m.at) : null, land = here?.atlas ? nameOf(globe.pieceOf(here)) : null;
+            this.anchor = { p: vector(m.at), x: m.x, y: m.y };
+            this.nameMarker(m, gap(m.x, m.y, m.home ? 6 : m.r + 4), named.includes(land) ? null : land, taken);
+        }
+        // Towns, unless there is no room for the name
+        for (const place of towns) {
+            const { name, spot: [x, y], at } = place;
+            this.anchor = { p: vector(at), x, y };
+            if (!kept.includes(place) && !taken.free(x - 3, y - 3, x + 3, y + 3) || !this.beside(name, x, y, gap(x, y, 6), 12, '', taken)) continue;
+            town(ctx, x, y);
+            this.recorded.push({ p: vector(at), dot: true });
+            taken.add(x - 4, y - 4, x + 4, y + 4);
+        }
+        // Provinces, once they are big enough to read
+        this.anchor = null;
+        if (scale > .2) this.names(i => {
+            const { territory, atlas } = units[i], t = atlas.territories[territory];
+            return t ? t.replace(/ \(.*\)$/, '') : null;
+        }, () => ({ max: 12.5, min: 9.5, style: 'italic', ink: QUIET }), taken, mark);
+        this.placed = this.recorded;
     }
 
-    visible() {
-        const [x0, y0] = this.toMap(0, 0), [x1, y1] = this.toMap(this.w, this.h), list = [];
-        this.atlas.regions.forEach(({ box: b }, i) => { if (b[0] < x1 && b[2] > x0 && b[1] < y1 && b[3] > y0) list.push(i); });
-        return list;
-    }
-
-    // Cells of the small map, numbered by the given key for each region
-    cells(view, keyOf) {
-        const { small, scale: k } = this, w = Math.ceil(this.w / CELL), h = Math.ceil(this.h / CELL);
-        if (small.canvas.width !== w || small.canvas.height !== h) Object.assign(small.canvas, { width: w, height: h });
-        small.setTransform(1, 0, 0, 1, 0, 0);
-        small.clearRect(0, 0, w, h);
-        small.setTransform(k / CELL, 0, 0, k / CELL, (this.w / 2 - this.x * k) / CELL, (this.h / 2 - this.y * k) / CELL);
-        const paths = new Map();
-        for (const i of view) {
+    // Write the names of areas where they fit, and return those names
+    names(keyOf, looks, taken, mark) {
+        const keys = [], ids = new Map();
+        const perPiece = this.globe.pieces.map((_, i) => {
             const key = keyOf(i);
-            if (key === null) continue;
-            if (!paths.has(key)) paths.set(key, new Path2D());
-            paths.get(key).addPath(this.atlas.regions[i].path);
-        }
-        const keys = [...paths.keys()];
-        keys.forEach((key, id) => {
-            small.fillStyle = `rgb(${code(id)})`;
-            small.fill(paths.get(key), 'evenodd');
+            if (key == null) return 0;
+            if (!ids.has(key)) { ids.set(key, keys.length); keys.push(key); }
+            return ids.get(key) + 1;
         });
-        return { cells: readCells(small, w, h, keys.length), keys, w, h };
+        if (!keys.length) return [];
+        const { cells: raw, w, h } = this.globe.cells(i => perPiece[i], CELL), cells = new Int16Array(w * h), wanted = new Map();
+        for (let i = 0; i < cells.length; i++) cells[i] = raw[i] - 1;
+        // leave the space already used for other names free
+        for (const [x0, y0, x1, y1] of taken.boxes)
+            for (let y = Math.max(0, Math.floor(y0 / CELL)); y <= Math.min(h - 1, Math.floor(y1 / CELL)); y++)
+                for (let x = Math.max(0, Math.floor(x0 / CELL)); x <= Math.min(w - 1, Math.floor(x1 / CELL)); x++) cells[y * w + x] = USED;
+        keys.forEach((key, id) => {
+            const look = looks(key);
+            wanted.set(id, { ...this.measure(look.caps ? key.toUpperCase() : key, look.style, look.spacing), ...look });
+        });
+        const found = findRoom(cells, w, h, wanted);
+        for (const [id, { x, y, size }] of found) {
+            const m = wanted.get(id);
+            this.write(m.lines, x, y, size, m.style, m.ink, m.spacing);
+            mark(x, y, size, m);
+        }
+        return [...found.keys()].map(id => keys[id]);
     }
 
-    // `spacing` is the room between letters, in parts of the size
+    // `spacing` is the room between letters, in parts of the size. A name written while placing the names is kept,
+    // tied to the point of the globe it belongs to: `anchor`, or else the one under it
     write(lines, x, y, size, style = '', ink = INK, spacing = 0) {
         const { ctx } = this;
+        if (this.recorded) {
+            const tie = this.anchor ?? { p: this.globe.view.pick(x, y), x, y };
+            if (tie.p) this.recorded.push({ p: tie.p, dx: x - tie.x, dy: y - tie.y, lines, size, style, ink, spacing });
+        }
         ctx.font = `${style} ${size}px ${FAMILIES}`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
@@ -404,136 +319,6 @@ export class MapView {
         const width = Math.max(...lines.map(l => ctx.measureText(l).width)) / 20 + .3;
         if (SPACED) ctx.letterSpacing = '0px';
         return { lines, width, height: lines.length * 1.1 + .1 };
-    }
-
-    label(state, view) {
-        const { atlas, year } = this, taken = new Taken(), { ctx } = this;
-        const mark = (x, y, size, m, pad = 2) => taken.add(x - m.width * size / 2 - pad, y - m.height * size / 2 - pad,
-            x + m.width * size / 2 + pad, y + m.height * size / 2 + pad);
-
-        // Keep clear of the buttons over the map
-        for (const [x0, y0, x1, y1] of this.buttons) taken.add(x0, y0, x1, y1);
-        // A ring around the chosen spot. A name beside it moves out a little
-        const [sx, sy] = this.spot ? this.toScreen(this.spot) : [-99, -99];
-        const gap = (x, y, usual) => Math.hypot(x - sx, y - sy) < 4 ? 15 : usual;
-        for (const [width, style] of [[5, HALO], [2.2, RED]]) {
-            ctx.beginPath();
-            ctx.arc(sx, sy, 11, 0, 7);
-            ctx.lineWidth = width;
-            ctx.strokeStyle = style;
-            ctx.stroke();
-        }
-        const within = ([x, y], edge) => x > -edge && y > -edge && x < this.w + edge && y < this.h + edge;
-        // Where the family lived this year: their faces over the town. The family's other places get rings,
-        // a little smaller when zoomed out
-        const size = Math.min(1, Math.max(.8, .55 + this.scale * .8)), R = Math.round(Math.min(24, Math.max(16, 15 + this.scale * 8)));
-        const groups = new Map();
-        for (const { person, place } of this.family?.residents(year) ?? []) {
-            if (!groups.has(place.id)) groups.set(place.id, { place, people: [] });
-            groups.get(place.id).people.push(person);
-        }
-        const homes = [...groups.values()].filter(g => g.place.inside).map(({ place, people }) => {
-            const own = this.places.find(p => p.id === place.borders) ?? { name: place.name, at: place.spot }, [x, y] = this.toScreen(own.at);
-            return { ...own, region: own.region ?? this.region(own.at), people, home: true, r: R, x, y };
-        }).filter(({ x, y }) => within([x, y], 60));
-        const rings = this.places.filter(p => !homes.some(m => m.id === p.id)).map(place => {
-            const r = 8 * size, [x, y] = this.toScreen(place.at);
-            return { ...place, r, x, y, head: y };
-        }).filter(({ x, y }) => within([x, y], 40));
-        for (const { x, y, r } of rings) {
-            marker(ctx, x, y, r);
-            taken.add(x - r, y - r, x + r, y + r);
-        }
-        for (const m of homes) {
-            Object.assign(m, group(ctx, m.x, m.y, m.people, R, this.family.faces));
-            taken.add(m.x - m.half - 2, m.head - R - 3, m.x + m.half + 2, m.head + R + 3);
-            taken.add(m.x - 5, m.head, m.x + 5, m.y + 3);
-        }
-        // Family members far from the map stand at its west edge, toward America
-        const away = [...groups.values()].filter(g => !g.place.inside);
-        this.away = null;
-        if (away.length) {
-            const people = away.flatMap(g => g.people), r = R, half = (people.length - 1) * r * .81 + r + 1.5;
-            const x = 22 + half, y = Math.max(80, this.h * .5);
-            group(ctx, x, y, people, r, this.family.faces, false);
-            ctx.beginPath();
-            ctx.moveTo(6, y);
-            ctx.lineTo(15, y - 7);
-            ctx.lineTo(15, y + 7);
-            ctx.closePath();
-            ctx.fillStyle = DARK;
-            ctx.fill();
-            // Every American home of theirs was in Dakota, but say America if that ever changes
-            const title = away.every(g => /Dakota$/.test(g.place.today ?? '')) ? 'In Dakota' : 'In America', where = away.map(g => g.place.name).join(' and ');
-            ctx.font = `12px ${FAMILIES}`;
-            const wide = Math.max(half, ctx.measureText(where).width / 2 + 2, 45), tx = Math.max(x, wide + 8);
-            this.write([title], tx, y + r + 11, 14, 'bold', DARK);
-            this.write([where], tx, y + r + 27, 12, '', INK);
-            this.away = [Math.min(x - half, tx - wide) - 4, y - r - 4, Math.max(x + half, tx + wide) + 4, y + r + 34];
-            taken.add(...this.away);
-        }
-        this.markers = [...homes, ...rings];
-        // A family place stands in for a town under its marker, as Brandenburg does for Berlin
-        const towns = this.cities.map(city => ({ rank: city.rank, name: inYear(city.names, year), spot: this.toScreen(city.at) }))
-            .filter(({ name, rank, spot }) => name && rank <= this.rank && within(spot, 0)
-                && !this.markers.some(m => Math.hypot(m.x - spot[0], m.y - spot[1]) < m.r + 2));
-        // Country names keep clear of the main towns if the map is wide enough
-        const kept = towns.filter(({ rank }) => rank === 1 && this.w > 700);
-        for (const { spot: [x, y] } of kept) taken.add(x - 4, y - 4, x + 4, y + 4);
-        // Countries
-        const nameOf = i => {
-            const unit = atlas.units[state[i][0]];
-            if (!unit) return null;
-            return (SHORT[unit.own] ?? atlas.name(unit, year).replace(/ \(.*\)$/, '')) || null;
-        };
-        const main = new Map();
-        for (const i of view) { const n = nameOf(i); if (n) main.set(n, Boolean(COLORS[atlas.units[state[i][0]].own]) || main.get(n)); }
-        // The six main countries in spaced capitals, the rest smaller
-        const named = this.names(view, nameOf, name => main.get(name)
-            ? { max: 22, min: 9.5, style: '', caps: true, spacing: .14, ink: BROWN }
-            : { max: 14, min: 9.5, style: '', ink: '#4a3c2e' }, taken, mark);
-        for (const m of this.markers) {
-            const land = m.home ? nameOf(m.region) : null;
-            this.nameMarker(m, gap(m.x, m.y, m.home ? 6 : m.r + 4), named.includes(land) ? null : land, taken);
-        }
-        // Towns, unless there is no room for the name
-        for (const town of towns) {
-            const { name, spot: [x, y] } = town;
-            if (!kept.includes(town) && !taken.free(x - 3, y - 3, x + 3, y + 3) || !this.beside(name, x, y, gap(x, y, 6), 12, '', taken)) continue;
-            ctx.beginPath();
-            ctx.arc(x, y, 2.5, 0, 7);
-            ctx.fillStyle = PAPER;
-            ctx.fill();
-            ctx.lineWidth = 1.5;
-            ctx.strokeStyle = DARK;
-            ctx.stroke();
-            taken.add(x - 4, y - 4, x + 4, y + 4);
-        }
-        // Provinces
-        this.names(view, i => {
-            const t = atlas.territories[state[i][1]];
-            return t ? t.replace(/ \(.*\)$/, '') : null;
-        }, () => ({ max: 12.5, min: 9.5, style: 'italic', ink: QUIET }), taken, mark);
-    }
-
-    // Write the names of areas where they fit, and return those names
-    names(view, keyOf, looks, taken, mark) {
-        const { cells, keys, w, h } = this.cells(view, keyOf), wanted = new Map();
-        // leave the space already used for other names free
-        for (const [x0, y0, x1, y1] of taken.boxes)
-            for (let y = Math.max(0, Math.floor(y0 / CELL)); y <= Math.min(h - 1, Math.floor(y1 / CELL)); y++)
-                for (let x = Math.max(0, Math.floor(x0 / CELL)); x <= Math.min(w - 1, Math.floor(x1 / CELL)); x++) cells[y * w + x] = USED;
-        keys.forEach((key, id) => {
-            const look = looks(key);
-            wanted.set(id, { ...this.measure(look.caps ? key.toUpperCase() : key, look.style, look.spacing), ...look });
-        });
-        const found = findRoom(cells, w, h, wanted);
-        for (const [id, { x, y, size }] of found) {
-            const m = wanted.get(id);
-            this.write(m.lines, x, y, size, m.style, m.ink, m.spacing);
-            mark(x, y, size, m);
-        }
-        return [...found.keys()].map(id => keys[id]);
     }
 
     // Write a name next to its point. Returns false if there is no room
@@ -573,63 +358,10 @@ export class MapView {
         taken.add(cx - w - 2, cy - h, cx + w + 2, cy + h);
     }
 
-    // The family place whose marker is at a point on the screen, or { away: true } for the family in America
+    // The family place whose marker is at a point on the screen
     markerAt([px, py]) {
-        if (this.away && px >= this.away[0] && px <= this.away[2] && py >= this.away[1] && py <= this.away[3]) return { away: true };
         return this.markers?.find(({ x, y, head, r, half, home }) => home
             ? Math.abs(px - x) < half + 2 && py > head - r - 3 && py < Math.max(head + r + 3, y + 2)
             : Math.hypot(px - x, py - head) < r + 3);
-    }
-
-    controls() {
-        const { canvas } = this, down = new Map();
-        let moved = 0, spread = 0;
-        const at = e => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-        canvas.addEventListener('pointerdown', e => {
-            if (e.button) return;
-            canvas.setPointerCapture(e.pointerId);
-            if (!down.size) moved = 0;
-            down.set(e.pointerId, at(e));
-            spread = 0;
-            this.onhover?.(null);
-        });
-        canvas.addEventListener('pointermove', e => {
-            const p = at(e), old = down.get(e.pointerId);
-            if (!old) { if (e.pointerType === 'mouse') this.onhover?.(p); return; }
-            down.set(e.pointerId, p);
-            if (down.size === 1) {
-                moved += Math.hypot(p[0] - old[0], p[1] - old[1]);
-                if (moved > 5) { canvas.classList.add('dragging'); this.move(p[0] - old[0], p[1] - old[1]); }
-            } else {
-                moved = 99;
-                const [a, b] = [...down.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
-                if (spread) this.zoom(d / spread, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
-                this.move((p[0] - old[0]) / 2, (p[1] - old[1]) / 2);
-                spread = d;
-            }
-        });
-        const up = e => {
-            if (!down.delete(e.pointerId)) return;
-            spread = 0;
-            if (down.size) return;
-            canvas.classList.remove('dragging');
-            if (e.type === 'pointerup' && moved <= 5) this.onpick?.(at(e), e.pointerType);
-        };
-        canvas.addEventListener('pointerup', up);
-        canvas.addEventListener('pointercancel', up);
-        canvas.addEventListener('pointerleave', () => this.onhover?.(null));
-        canvas.addEventListener('wheel', e => {
-            e.preventDefault();
-            this.zoom(Math.exp(-e.deltaY * (e.deltaMode ? .05 : e.ctrlKey ? .01 : .0022)), ...at(e));
-        }, { passive: false });
-        canvas.addEventListener('keydown', e => {
-            if (e.ctrlKey || e.metaKey || e.altKey) return;
-            const step = { ArrowLeft: [60, 0], ArrowRight: [-60, 0], ArrowUp: [0, 60], ArrowDown: [0, -60] }[e.key];
-            if (step) this.move(...step);
-            else if (e.key === '+' || e.key === '=') this.zoom(1.3);
-            else if (e.key === '-') this.zoom(1 / 1.3);
-            else return;
-            e.preventDefault();
-        });
     }
 }

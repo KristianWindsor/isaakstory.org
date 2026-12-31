@@ -11,7 +11,7 @@ const PAPER = '#efe7d6', SEA = '#d2dedb', LAND = '#f6eedd', INK = '#5d5347';
 const COUNTRY = { de: '#5f97de', dd: '#5f97de', pl: '#e0708f', cr: '#e0708f', ru: '#349b78', at: '#c4a92c', tr: '#b06d2e', ro: '#8872bd' };
 
 // Every pixel finds its own spot on a perfect sphere, so the sea and the hills stay exact however large the triangles are
-const SPOT = /* glsl */`
+export const SPOT = /* glsl */`
     precision highp float;
     uniform vec3 uEye; uniform float uHeight, uPixel, uRatio; uniform vec2 uSize; uniform mat4 uFrame, uLens;
     const float PI = 3.141592653589793;
@@ -101,6 +101,16 @@ const landShader = /* glsl */`${SPOT}
         return mix(base, texture2D(image, t).r, amount * weight);
     }
     uniform sampler2D uWorld, uEurope, uAmerica; uniform vec4 uWorldBox, uEuropeBox, uAmericaBox; uniform vec3 uLand; uniform float uFlat; varying vec3 vAt;
+    #ifdef TINT
+        // The border map paints each piece of land in the color of its state, with stripes for an occupier
+        // (alpha 1) or a lattice for contested land (alpha 2), and lightens land that just changed hands.
+        varying vec4 vFill, vMark;
+        uniform float uFlash;
+        float stripe(float along, float half_) {
+            float d = (.5 - abs(fract(along / (10. * uRatio)) - .5)) * 10. * uRatio * .7071;
+            return clamp(half_ * uRatio + .5 - d, 0., 1.);
+        }
+    #endif
     void main() {
         vec3 p, ray; float miss;
         if (!spot(p, miss, ray) || distance(p, vAt) > .12) discard;
@@ -115,8 +125,19 @@ const landShader = /* glsl */`${SPOT}
                 `hill = finer(hill, xy, uSheets[${i}], uBounds[${i}], uBlend[${i}]);`).join('\n')}
         }
         float h = (hill - .5) * 2. * (1. - uFlat);
-        vec3 color = uLand * (1. + .05 * max(h, 0.));
+        #ifdef TINT
+            vec3 land = vFill.rgb;
+            float kind = floor(vMark.a * 255. + .5);
+            if (kind == 1.) land = mix(land, vMark.rgb, .72 * stripe(gl_FragCoord.x - gl_FragCoord.y, 1.3));
+            if (kind == 2.) land = mix(land, vMark.rgb, max(stripe(gl_FragCoord.x - gl_FragCoord.y, .5), stripe(gl_FragCoord.x + gl_FragCoord.y, .5)));
+        #else
+            vec3 land = uLand;
+        #endif
+        vec3 color = land * (1. + .05 * max(h, 0.));
         color = mix(color, vec3(.52, .42, .3), clamp(-h * .75, 0., .62));
+        #ifdef TINT
+            color = mix(color, vec3(1., .988, .961), .7 * uFlash * vFill.a);
+        #endif
         vec2 g = abs(fract(at / 10. + .5) - .5) * 10. * 111. * vec2(max(cos(at.y * PI / 180.), .02), 1.) / (uPixel * length(p - uEye) * 6371.);
         color = mix(color, vec3(.36, .33, .28), .07 * (1. - smoothstep(0., 1.1 * uRatio, min(g.x, g.y))));
         color *= mix(.74, 1., smoothstep(0., .75, -dot(normalize(p), ray)));
@@ -165,7 +186,21 @@ function mesh({ at, index }, material, order) {
 // The far side of the globe is dropped pixel by pixel: earcut doesn't promise which way a triangle faces.
 // A flat triangle runs a little below the sphere, so only a wide gap means that it belongs to the far side.
 const landVertex = `varying vec3 vAt;
-    void main() { vAt = position; gl_Position = projectionMatrix * viewMatrix * vec4(position, 1.); }`;
+    #ifdef TINT
+        // Each piece of land reads its colors from two rows of texels, one texel for each piece
+        attribute float area;
+        uniform sampler2D uFills, uMarks;
+        varying vec4 vFill, vMark;
+    #endif
+    void main() {
+        vAt = position;
+        #ifdef TINT
+            ivec2 texel = ivec2(int(area) % TINT, int(area) / TINT);
+            vFill = texelFetch(uFills, texel, 0);
+            vMark = texelFetch(uMarks, texel, 0);
+        #endif
+        gl_Position = projectionMatrix * viewMatrix * vec4(position, 1.);
+    }`;
 
 function thin(points, km) {
     let last = points[0];
@@ -441,7 +476,8 @@ class Water {
 }
 
 export class Ground {
-    constructor(scene, base, redraw) {
+    /** The border map paints its own land and coasts, and leaves out the close waterways, which would cover them */
+    constructor(scene, base, redraw, { land = true, coast = true, water = true, america = true } = {}) {
         this.scene = scene;
         this.redraw = redraw;
         const box = b => ({ value: new THREE.Vector4(...b) }), frame = { uFrame: { value: new THREE.Matrix4() }, uLens: { value: new THREE.Matrix4() } };
@@ -458,24 +494,27 @@ export class Ground {
         this.relief = new Relief(redraw);
         const relief = { ...this.relief.uniforms, uWorld: { value: image('relief-world', redraw) }, uEurope: { value: image('relief-europe', redraw) }, uAmerica: { value: image('relief-america', redraw) },
             uWorldBox: box(base.relief.world), uEuropeBox: box(base.relief.europe), uAmericaBox: box(base.relief.america) };
-        const surface = (color, flat, region = null) => new THREE.ShaderMaterial({
-            defines: region ? { LOCAL: 1 } : {}, transparent: !!region, forceSinglePass: true,
-            uniforms: { ...shared, ...frame, ...relief, uRegion: { value: region }, uOpacity: { value: 1 }, uLand: { value: rgb(color) }, uFlat: { value: flat } }, vertexShader: landVertex,
-            fragmentShader: landShader,
+        // `tint` gives the land the colors of the border map: { width, uniforms } with uFills, uMarks and uFlash
+        const surface = (color, flat, region = null, tint = null) => new THREE.ShaderMaterial({
+            defines: { ...region ? { LOCAL: 1 } : {}, ...tint ? { TINT: tint.width } : {} }, transparent: !!region, forceSinglePass: true,
+            uniforms: { ...shared, ...frame, ...relief, uRegion: { value: region }, uOpacity: { value: 1 }, uLand: { value: rgb(color) }, uFlat: { value: flat }, ...tint?.uniforms },
+            vertexShader: landVertex, fragmentShader: landShader,
             depthTest: false, depthWrite: false, side: THREE.DoubleSide,
         });
-        this.water = new Water(scene, surface, redraw);
+        this.surface = surface;
+        this.water = water ? new Water(scene, surface, redraw) : null;
         const line = list => decode(list, base.unit).map(vector);
-        scene.add(sea, mesh(triangles(base.land, base.unit), surface(LAND, 0), 1), mesh(triangles(base.lakes, base.unit), surface(SEA, 1), 2));
-        this.coast = new Lines(base.coast.map(l => ({ points: line(l), width: 1.1 })), { order: 4, color: INK });
-        scene.add(this.coast);
+        scene.add(sea, mesh(triangles(base.lakes, base.unit), surface(SEA, 1), 2));
+        if (land) scene.add(mesh(triangles(base.land, base.unit), surface(LAND, 0), 1));
+        this.coast = coast ? new Lines(base.coast.map(l => ({ points: line(l), width: 1.1 })), { order: 4, color: INK }) : null;
+        if (coast) scene.add(this.coast);
         scene.add(new Lines(base.shores.map(l => ({ points: line(l), width: .9 })), { order: 4, color: '#4f6d70', opacity: .8 }));
         this.rivers = base.rivers.map(({ width, lines }) => {
             const m = new Lines(lines.map(l => ({ points: line(l), width: [0, .9, 1.2, 1.7][width] })), { order: 3, color: '#6f97a3', opacity: .9 });
             scene.add(m);
             return m;
         });
-        this.america = base.america.map(({ from, lines }) => {
+        this.america = !america ? [] : base.america.map(({ from, lines }) => {
             const m = new Lines(lines.map(l => { const points = line(l); let d = 0; return { points, km: points.map((p, i) => i ? d += 6371 * Math.hypot(...p.map((v, k) => v - points[i - 1][k])) : 0), width: 1.1 }; }),
                 { order: 5, color: '#7b6a55', opacity: .8, pattern: 1 });
             scene.add(m);
@@ -532,11 +571,13 @@ export class Ground {
     update(view, time) {
         const { camera, now: { span }, scale } = view;
         this.relief.update(view, time);
-        this.osm = this.water.update(view, time);
-        this.detailed = this.relief.blend.some(weight => weight > 0) || this.water.regions.some(r => r.layer && !r.release);
+        this.osm = this.water?.update(view, time) ?? false;
+        this.detailed = this.relief.blend.some(weight => weight > 0) || Boolean(this.water?.regions.some(r => r.layer && !r.release));
         const far = smooth(Math.log(2500), Math.log(12000), Math.log(span));
-        this.coast.u.uWiden.value = -.55 * far;
-        this.coast.u.uOpacity.value = .85 - .3 * far;
+        if (this.coast) {
+            this.coast.u.uWiden.value = -.55 * far;
+            this.coast.u.uOpacity.value = .85 - .3 * far;
+        }
         // Leave the fine outline in place when the colored edges would
         // cover the ridge or river that forms the boundary.
         const close = 1 - smooth(35, 210, span);
