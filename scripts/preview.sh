@@ -88,12 +88,13 @@ loads / 2>/dev/null || { echo "FAIL: http://localhost:$port/ doesn't load" >&2; 
 # a page of its own, and otherwise the homepage
 pages=$(changed --diff-filter=d | while IFS= read -r -d '' file; do
     part=${file#website/} && part=${part%%/*}
+    # Bash 3.2 needs paired parentheses inside a command substitution.
     case $file in
-    website/history/*.md) echo "1 /history/$(basename "$file" .md)" ;;
-    website/novel/chapter*.md) echo "1 /novel/$(basename "$file" .md)" ;;
-    website/history/*) echo "2 /history/" ;;
-    website/*/*) if [[ -f website/$part/index.html ]]; then echo "2 /$part/"; else echo "3 /"; fi ;;
-    *) echo "3 /" ;;
+    (website/history/*.md) echo "1 /history/$(basename "$file" .md)" ;;
+    (website/novel/chapter*.md) echo "1 /novel/$(basename "$file" .md)" ;;
+    (website/history/*) echo "2 /history/" ;;
+    (website/*/*) if [[ -f website/$part/index.html ]]; then echo "2 /$part/"; else echo "3 /"; fi ;;
+    (*) echo "3 /" ;;
     esac
 done | sort -s -k1,1 | cut -d' ' -f2 | awk '!seen[$0]++')
 urls=()
