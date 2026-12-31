@@ -121,10 +121,10 @@ With WebGL, gusts travel east through the grass, lifting a few seeds. High cloud
 
 The whole tree has room for about fifteen names on a computer and nine on a phone, so it chooses. `namedFrom` and `claim` in [branches.js](../website/family-tree/js/branches.js) set the rules, and the tree tests use the same two functions.
 
-- Each person is named once the camera comes close enough. The overview names the root, the five sons, Allegra’s line, the heads of large families, the top generation and everyone with an encyclopedia article. Parents of smaller families, then spouses, then people without descendants follow as the view moves in.
-- When names compete for room, the root, the five sons, Allegra’s line and the people with an article go first, then everyone else. A photograph, a written `bio` and a large family each add a little.
+- Each person is named once the camera comes close enough. The overview names the root, the five sons, Allegra’s line, the heads of large families, the top generation, everyone with an encyclopedia article and all of a branch with only a few people, such as Ernst’s. Parents of smaller families, then spouses, then people without descendants follow as the view moves in. A family in focus can be named at any distance.
+- When names compete for room, the root, the five sons, Allegra’s line and the people with an article have the strongest claim. A photograph, a written `bio` and a large family each add a little. The view adds how squarely a name faces the reader and how near the middle it is, so an ordinary relative in the middle can still win over someone with an article at the edge.
 - A placeholder such as “Unnamed spouse” keeps its pin. It is named only in the close view of its family, on a connection or under the pointer. Begin such an entry’s `name` with “Unnamed”. A partial or doubtful name, such as “Edith” or “Gladys Sierwald?”, counts as a name.
-- The tree reads the articles from `/history/index.json` before it starts, so a new article changes the order without any edit here. An underline marks those names, and the help panel explains it.
+- The tree reads the articles from `/history/index.json` before it starts, so a new article changes the order without any edit here. If the list takes longer than one and a half seconds, the tree starts without it. An underline marks those names, and the help panel explains it.
 
 ## How names keep their places
 

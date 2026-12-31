@@ -505,8 +505,11 @@ function start(data, articles) {
 }
 
 try {
-    // The people with articles are named sooner. Their list is small and already on its way.
-    const [response, articles] = await Promise.all([fetch(import.meta.resolve('../data/family.json')), titlesById('tree')]);
+    // The people with articles are named sooner. Their list is built on request, so it can't be preloaded,
+    // but it is small and already on its way. If it's slow, the tree starts without it.
+    const late = new Promise(resolve => setTimeout(() => resolve(new Map()), 1500));
+    const [response, articles] = await Promise.all([fetch(import.meta.resolve('../data/family.json')),
+        Promise.race([titlesById('tree'), late])]);
     if (!response.ok) throw new Error('Chart unavailable');
     start(await response.json(), articles.keys());
     $('status').hidden = true;

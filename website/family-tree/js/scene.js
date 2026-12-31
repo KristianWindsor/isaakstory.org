@@ -313,9 +313,8 @@ export function scene(tree, onSelect, onBranch, onTurn) {
     function admits(p,up) {
         if (p.screen.label<0.08) return false;
         if (standing(p)) return true;
-        if (route || kin || p.unnamed) return false;
-        if (scope) return true;
-        return camera.zoom*p.screen.perspective*(up ? 1.18 : 1)>=namedFrom(tree,p,lastGeneration);
+        if (route || kin) return false;
+        return camera.zoom*p.screen.perspective*(up ? 1.18 : 1)>=namedFrom(tree,p,lastGeneration,scope);
     }
 
     // Tell namesakes apart by their dates, or by family when there are none.

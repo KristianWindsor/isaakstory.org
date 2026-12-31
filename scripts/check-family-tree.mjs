@@ -845,8 +845,8 @@ for (const start of [{},crowded]) {
     assert.ok(nudges<=(start.zoom ? 5 : 0),nudges+' changes from single-pixel turns');
     for (let i=0;i<100;i++) sweep+=hand.turn(i<50 ? 1 : -1);
     // When every frame placed the names afresh, a browser trace of two such
-    // sweeps in the crowded view counted over a thousand changes. The opening
-    // view names a dozen people, each of whom may step aside once or twice.
+    // sweeps in the crowded view counted over a thousand changes. Articles add
+    // a name or two to the opening view, and each may step aside once.
     assert.ok(sweep<=(start.zoom ? 40 : 8),sweep+' changes in a slow sweep');
     hand.names.refresh();
     hand.show();
@@ -906,10 +906,17 @@ for (const start of [{},crowded]) {
     // connection or under the pointer.
     const placeholders=tree.people.filter(p=>p.unnamed);
     assert.ok(placeholders.length>=20,'Too few placeholders to test');
-    for (const p of placeholders) assert.equal(namedFrom(tree,p,tree.generations),Infinity,p.id);
+    for (const p of placeholders) {
+        const branch=familyBranch(tree,p);
+        assert.ok(branch?.members.has(p),p.id+' belongs to no family in focus');
+        assert.equal(namedFrom(tree,p,tree.generations),Infinity,p.id);
+        assert.equal(namedFrom(tree,p,tree.generations,branch),Infinity,p.id+' is named in a family in focus');
+        assert.equal(namedFrom(tree,branch.root,tree.generations,branch),0,'Everyone else in focus can be named');
+    }
     assert.ok(!get('c931s').unnamed && !get('c194s').unnamed,'A partial or doubtful name is still a name');
-    // Everyone with an article can be named in the overview. Nobody but the
-    // root, the five sons and Allegra’s line can go before them.
+    // Everyone with an article can be named in the overview. Before the view
+    // adds its part, nobody but the root, the five sons and Allegra’s line
+    // has a stronger claim.
     const featured=articles.map(get);
     assert.ok(featured.every(Boolean),'An article names someone missing from the tree');
     assert.equal(tree.people.filter(p=>p.article).length,new Set(articles).size);
