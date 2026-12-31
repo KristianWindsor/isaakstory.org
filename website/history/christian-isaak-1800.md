@@ -29,7 +29,7 @@ Christian was also godfather to Johann, a son of his brother [Michel](johann-mic
 | Christine | May 20, 1836 | |
 | Johann Friedrich | September 4, 1839 | Died September 5, 1839 |
 
-The first four were born in Kulm[^births] and the youngest in Tarutino.[^tarutino] The two eldest died in Kulm.[^deaths]
+The first four were born in Kulm[^births] and the youngest in [Tarutino](tarutino-bessarabia.md).[^tarutino] The two eldest died in Kulm.[^deaths]
 
 ## Bucharest
 

@@ -22,7 +22,7 @@ On May 29, 1845, Christian married Wilhelmine Selcho.[^marriage] She was born in
 | Caroline | July 23, 1846 | Married Gottlieb Mueller in 1864. Died at Gnadenfeld in 1896 |
 | Johann | October 27, 1848 | Died November 24, 1848 |
 | Daniel | December 9, 1849 | Married Louise Hinz. Died in Kulm on May 1, 1879 |
-| [Johann (John)](johann-isaak-1852.md) | June 27, 1852 | Emigrated in 1880. Farmed near Parkston, South Dakota. Died January 13, 1907 |
+| [Johann (John)](johann-isaak-1852.md) | June 27, 1852 | Emigrated in 1880. Farmed near [Parkston, South Dakota](parkston-south-dakota.md). Died January 13, 1907 |
 | Christina | December 25, 1854 | Married Gottfried Steltzer in 1878 |
 | Christian | January 21, 1858 | Died May 30, 1862 |
 | [Gottlieb](gottlieb-isaak-1860.md) | June or July 1860 | Emigrated in 1886. Died at Kulm, North Dakota, in 1947 |

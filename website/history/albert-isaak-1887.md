@@ -30,7 +30,7 @@ In May 1911 Albert and Ed Maag, a fellow musician in Koch’s orchestra, rode to
 
 One of the brothers’ early cars was a single-seater they bought from Dr. Gerdes. It had no doors, roof or windshield. When its tires wore out, replacements in the right size were scarce. The brothers wound one-inch rope around the wooden rims and stapled the ends down.[^clipping]
 
-In January 1912 Albert left for Minneapolis to study violin and clarinet at the Northwestern Conservatory. Josephine joined him there to study piano.[^music] In May the Eureka Concert Band reorganized with Albert as manager and F. L. Sutherland as director. To recruit a cornet soloist, *Die Eureka Post* suggested that one of the town’s merchants hire a clerk who could play the part.[^band]
+In January 1912 Albert left for Minneapolis to study violin and clarinet at the Northwestern Conservatory. Josephine joined him there to study piano.[^music] In May the Eureka Concert Band reorganized with Albert as manager and F. L. Sutherland as director. To recruit a cornet soloist, [*Die Eureka Post*](die-eureka-post.md) suggested that one of the town’s merchants hire a clerk who could play the part.[^band]
 
 In 1914 Albert won a seat on the city council. The election notice had failed to say which of the second ward’s two seats carried the longer term. The two winners drew lots, and C. Pleissner got the long term.[^civic] Albert also served as secretary of the school board for the seven years before he entered the army in 1917.[^clipping]
 

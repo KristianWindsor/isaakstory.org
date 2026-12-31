@@ -10,11 +10,11 @@ facts:
 ---
 # Eureka Golden Jubilee
 
-In June 1937 the town of [Eureka, South Dakota](eureka-south-dakota.md), celebrated its fiftieth anniversary for three days. To get ready, men grew beards and women wore the headscarves of the first settlers. The organizers published a history of the town filled with the life stories of its pioneers. *Life* magazine printed pictures of the festival and of [Solomon Isaak](solomon-isaak-1865.md) and his wife.[^program][^life]
+In June 1937 the town of [Eureka, South Dakota](eureka-south-dakota.md), celebrated its fiftieth anniversary with a three-day festival. Men grew beards for a contest and women wore headscarves like those of the first settlers. The organizers published a history of the town filled with the life stories of its pioneers. *Life* magazine printed pictures of the festival and of [Solomon Isaak](solomon-isaak-1865.md) and his wife, Maria.[^program][^life]
 
 ## Whiskers and shawls
 
-The businessmen of the town began to organize in 1936. In the end 125 of them took part, divided into eighteen committees under Theodore Straub, an undertaker. Three of Solomon’s sons helped plan the entertainment. [Richard Henry Isaak](/family-tree/#person/c222) headed that committee and [Edwin](/family-tree/#person/c235) was on it. [Theodore](/family-tree/#person/c262) was in charge of modern dancing. Their cousin [Edward R. Isaak](edward-isaak-1889.md) was responsible for the decorations.[^program][^committees]
+In 1936 the Eureka Civic Club began planning the celebration. More than a hundred townspeople served on eighteen committees under Theodore Straub, an undertaker. Three of Solomon’s sons helped plan the entertainment. [Richard Henry Isaak](/family-tree/#person/c222) headed that committee and [Edwin](/family-tree/#person/c235) was on it. [Theodore](/family-tree/#person/c262) was in charge of modern dancing. Their cousin [Edward R. Isaak](edward-isaak-1889.md) was responsible for the decorations.[^program][^committees]
 
 It cost a dollar to join the whisker club and three dollars to get out of it. The best beards were to win $25, $15 and $10. Women could join a shawl club for fifty cents. Its members promised to wear the *Kopftuch*, the headscarf of the pioneer women, on certain days each week, and were fined if they didn’t. Leaving the shawl club cost two dollars.[^program] German women in Bessarabia had first worn straw hats in the fields. The steppe wind tore them off, and the women took to the light headscarves of their neighbors.[^scarf]
 
@@ -26,17 +26,17 @@ It cost a dollar to join the whisker club and three dollars to get out of it. Th
 
 The organizers wanted the pioneers’ hardships and joys on record for later generations. Volunteers collected the biographies and wrote short histories of the churches, schools, clubs and shops. Fred J. Homeyer edited the book with help from the Federal Writers’ Project. In the foreword he apologized for its grammar and warned that it was “based largely on hearsay.”[^foreword][^title]
 
-Advertisements paid for the printing of 4,000 copies, which were sold for a dollar each. People who had moved away ordered the book from almost every part of the country before it was finished.[^program] *Eureka 1887–1937* was printed again in 1985.[^title]
+By January 1937 the organizers had raised enough money for publication by selling advertising space. They ordered 4,000 copies and set the price at a dollar. Former residents from across the country placed orders before the book was finished.[^program] A second printing of *Eureka 1887–1937* appeared in 1985.[^title]
 
 ## Three days in June
 
 The churches set aside Sunday, June 13, for anniversary services.[^program] The celebration began on Wednesday, June 16, with a parade.[^life] The first day was devoted to the pioneers. Beds, places to rest and a banquet had been arranged for them.[^program]
 
-The second day was to be Governor’s Day. Leslie Jensen of South Dakota and William Langer of North Dakota were invited, and the line between the two states was to be symbolically taken down so that their people could meet. Horse races and a water carnival were planned. On the third day a special train was to bring a band, a school choir and a drum and bugle corps from Aberdeen. The program was to end that night with a parade of electric lights.[^program]
+The organizers called the second day Governor’s Day. Leslie Jensen of South Dakota and William Langer of North Dakota were invited to meet their constituents at a ceremony symbolically removing the state line. Horse races and a water carnival were planned. On the third day a special train was to bring a band, a school choir and a drum and bugle corps from Aberdeen. The program was to end that night with a parade of electric lights.[^program]
 
 ## In Life magazine
 
-The photographer William Vandivert came to Eureka for *Life*. The magazine gave the town four pages on August 2, 1937, as part of a story about wheat. They show the parade, women of the shawl club, the elevators beside the railroad and the town from the air. One picture is of Solomon Isaak at home, sitting up on the edge of his bed, with [Maria](/family-tree/#person/c220s) standing beside him.[^life]
+The photographer William Vandivert came to Eureka for *Life*. The magazine gave the town four pages on August 2, 1937, as part of a story about wheat. They show the parade, women of the shawl club, the elevators beside the railroad and the town from the air. One picture is of Solomon Isaak at home, sitting up in bed, with [Maria](/family-tree/#person/c220s) standing beside him.[^life]
 
 ![Solomon sits propped up in bed, looking up at Maria as she stands beside him.](../img/photos/1937-solomon-and-maria-isaak.jpg)
 

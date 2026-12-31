@@ -30,7 +30,7 @@ Gottlieb traced his desire to emigrate to the hearing. He also wrote that the ts
 
 ## Emigration to Dakota
 
-“In the year of 1878 this slavery ended,” Gottlieb wrote of his life as a tenant.[^memoir] He, Louise and nine of their children boarded the [*Mosel*](mosel.md#isaak-passengers) at Bremerhaven, the seaport of Bremen,[^family-1905] and arrived in New York on April 13.[^mosel] Louise’s parents, Johann Schulz and Christina Winter, and her brother [Wilhelm](wilhelm-schulz-1834.md) were [on the same ship](schulz-family.md#aboard-the-mosel). Her brother [Simon](simon-schulz-1846.md) had crossed on the *Vaderland* the year before.[^relatives][^vaderland]
+“In the year of 1878 this slavery ended,” Gottlieb wrote of his life as a tenant.[^memoir] He, Louise and nine of their children boarded the [*Mosel*](mosel.md#isaak-passengers) at Bremerhaven, the seaport of Bremen,[^family-1905] and arrived in New York on April 13.[^mosel] Louise’s parents, Johann Schulz and Christina Winter, and her brother [Wilhelm](wilhelm-schulz-1834.md) were [on the same ship](schulz-family.md#aboard-the-mosel). Her brother [Simon](simon-schulz-1846.md) had crossed on the [*Vaderland*](vaderland.md) the year before.[^relatives][^vaderland]
 
 Gottlieb’s younger brother [Johann](johann-isaak-1842.md), who had emigrated two years earlier,[^johann] met them in [Yankton, Dakota Territory](yankton-dakota-territory.md), and gave them shelter.[^memoir] On April 23, ten days after landing, Gottlieb and his daughter Regina filed papers in Hutchinson County declaring their intention to become American citizens.[^county]
 

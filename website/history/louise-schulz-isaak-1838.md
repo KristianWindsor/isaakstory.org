@@ -24,7 +24,7 @@ She was eight when a new schoolteacher arrived from Klöstitz. He had 250 pupils
 
 ## Marriage and loss
 
-She was sixteen when she married [Gottlieb Isaak](gottlieb-isaak-1834.md), a farmer’s son from the same village. The Tarutino parish index dates the marriage to November 26, 1854.[^marriage] Gottlieb gave December 17,[^memoir] the date the couple celebrated their golden wedding in 1904.[^golden]
+She was sixteen when she married [Gottlieb Isaak](gottlieb-isaak-1834.md), a farmer’s son from the same village. The [Tarutino](tarutino-bessarabia.md) parish index dates the marriage to November 26, 1854.[^marriage] Gottlieb gave December 17,[^memoir] the date the couple celebrated their golden wedding in 1904.[^golden]
 
 On Christmas Eve 1854, Louise’s younger sister Rosina died. An epidemic struck Kulm the next summer, and fifty-one people died in July alone. Louise’s sister Justina Hoffmann and her baby son died three days apart.[^deaths] Louise’s first child, Regina, was born on February 7, 1856.[^kulm-births]
 

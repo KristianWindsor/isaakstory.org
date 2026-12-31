@@ -24,13 +24,13 @@ dates:
 
 Last researched 2026-12-30.
 
-**A school that nearly died in its second year.** The Dakota district of the Lutheran Iowa Synod opened it on **14 September 1910** with 91 students. In the spring of 1912 there were 17. Under Bunge and Liefeld it grew to 114 by 1914. The synod made it a junior college in **1917**, and the American Lutheran Church merged it with St. Paul Luther College in **1933**.[^book][^wartburg]
+**A school that nearly died in its second year.** The Dakota district of the Lutheran Iowa Synod opened it on **14 September 1910** with 91 students. In the spring of 1912 there were 17. Under Bunge and Liefeld it grew to 114 by 1914. The synod made it a junior college in **1917**, and the American Lutheran Church merged it with St. Paul Luther College in **1933**.[^book][^wartburg] The dedication report identifies the first director as **C. Taubert** and distinguishes him from **Täuber** of Hosmer.[^dedication]
 
 **The family.** [Albert Isaak](../people/albert-isaak-1887.md) played for the meetings that brought it to Eureka. [Josephine](../people/josephine-isaak-1885.md) was secretary of a young people’s society that planned to meet in its hall. Maria Isaak’s Ladies Aid met in the girls’ dormitory. Richard Isaak (1894) studied there. No Isaak among the graduates has been found.[^albert][^josephine][^aid][^richard]
 
-**Biggest uncertainty.** Almost everything about the college’s inner life comes from one page of the 1937 jubilee book. The records themselves survive at Wartburg College and haven’t been read.
+**Biggest uncertainty.** The dedication is now well documented, but the enrollment figures and much of the later history still come from the 1937 jubilee book. The records themselves survive at Wartburg College and haven’t been read.
 
-**Resume here.** Ask the [Wartburg College Archives](https://knightguides.wartburg.edu/collegearchives/history/eureka) for box 3, folder 9 (enrollment) and for the report cards of 1913–14, to look for Isaaks, Keims, Kleins and Sailers. Then read *Die Eureka Post* for June to September 1910 for the dedication.
+**Resume here.** Ask the [Wartburg College Archives](https://knightguides.wartburg.edu/collegearchives/history/eureka) for box 3, folder 9 (enrollment) and for the report cards of 1913–14, to look for Isaaks, Keims, Kleins and Sailers. Look for the original minutes of Taubert’s appointment and resignation in the regents’ records.
 
 [Founding](#founding) · [Year by year](#year-by-year) · [Directors](#directors-and-teachers) · [Buildings](#the-buildings) · [Records](#where-the-records-are) · [Inventory](#source-inventory) · [Searches](#search-notes-and-open-questions)
 
@@ -44,12 +44,14 @@ Last researched 2026-12-30.
 | 14 October 1909 | Cornerstone. | Zion’s history of 1964[^zion] |
 | 28 October 1909 | Dierenfeldt advertises lots in the College Addition, “da Ihr noch eine Auswahl habt.” | *Die Eureka Post*, p. 3[^lots] |
 | 16 June 1910 | Articles of incorporation. | Wartburg finding aid, box 2, folder 2[^wartburg] |
-| 11 September 1910 | Dedication by District President Eisenberg. $465.06 collected. | Jubilee book, p. 241[^book] |
+| 11 September 1910 | Dedication by District President Eisenberg. Installation of C. Taubert and Professor Schäffer. The last collection brought in $465.06. | Contemporary report for the installation and jubilee book, p. 241, for the amount[^dedication][^book] |
 | 14 September 1910 | Classes begin. | Same[^book] |
 
 **The gift of land.** The book says four blocks of Dierenfeldt’s 37 acres. Albert remembered ten acres. Both can be right, depending on whether the streets are counted. Dierenfeldt sold lots beside the campus within weeks of the cornerstone, so the gift also served his own business. The article sets the two facts side by side without a motive.[^book][^albert][^lots]
 
 **Albert’s account** was written about 1962. He says the band met the delegates’ train and marched with them to the church, and that Reinhardt was on the “State Board of Regents”. That must be the college’s own board of regents.[^albert]
+
+**Sunday, 11 September.** The newspaper of Thursday the 15th calls the dedication “am letzten Sonntag”. Cold weather and a special train running two hours late forced a new program. The crowd of over 1,000 visitors and the 500 on the train are estimates. At 11 Eisenberg spoke and Theo. J. P. Giedt welcomed the visitors on behalf of the mayor. The school served lunch to all and supper to the Aberdeen and Leola visitors. At 2 p.m. the church and City Hall held simultaneous services. Richter went from the church to City Hall. In the evening Taubert spoke about the work of the college. The band’s part agrees with the book. Don’t conflate this Sunday with Albert’s earlier story of meeting the delegates.[^dedication][^book][^albert]
 
 ## Year by year
 
@@ -73,7 +75,9 @@ Everything in this table is from the jubilee book except the takeover of 1917, w
 
 ## Directors and teachers
 
-**The first director’s name.** The jubilee book prints “Reverend-Director Taubert” and “Dr. Taubert”. The finding aid lists a history of the college by **R. Taeuber**. A Rev. **Taeuber** of the Iowa Synod’s church at Tripp conducted [Gottlieb Isaak’s funeral](../people/gottlieb-isaak-1834.md) in January 1921. These are probably one man, and the book’s spelling is probably wrong. If so, the first head of the college buried Gottlieb. The article leaves the director unnamed until a record of 1910 or 1911 gives the spelling.[^book][^wartburg][^taeuber]
+**The two pastors.** The 1910 report puts “Pastor C. Taubert” at the installation and “Pastor Täuber aus Hosmer” at the close of the very same service, then names “Direktor Taubert” that evening. The 1937 book’s “Reverend-Director Taubert” agrees. This overturns the suggestion here that the director’s name was a misprint for Taeuber. Zion’s history gives his successor’s full name, Richard Bunge.[^dedication][^book][^zion]
+
+The Wartburg inventory lists a college history by **R. Taeuber**. A Rev. **Taeuber** of Tripp conducted [Gottlieb Isaak’s funeral](../people/gottlieb-isaak-1834.md) in 1921. Neither reference identifies the director. Whether the speaker from Hosmer, the author and the pastor at Tripp were one man would take a record of assignments.[^wartburg][^taeuber]
 
 - **Bunge**, 1912–16. Later pastor at Aberdeen, Archbold and Watertown. Died at San Antonio in 1920.[^bunge]
 - **Schaeffer**, 1916–18. A “Mr. Schaefer” taught from 1910. Possibly the same man.
@@ -111,6 +115,7 @@ Wartburg College Archives, eight boxes, 1887–2000. From the finding aid, opene
 
 | Source | What it adds | Limits | Access |
 |---|---|---|---|
+| *Die Eureka Post*, 15 September 1910[^dedication] | Train, crowd, services and two different pastors | Unsigned report four days later | [German](../../sources/dakota/newspapers/die-eureka-post-1910-09-15-college-de.md) · [Translation](../../sources/dakota/newspapers/die-eureka-post-1910-09-15-college.md) |
 | *Eureka 1887–1937*, p. 241[^book] | The only connected history | Unsigned, 1937. Affectionate | [Transcription](../../sources/dakota/eureka-1887-1937.md#the-eureka-lutheran-college) |
 | Wartburg finding aid[^wartburg] | Incorporation, 1917, archive | Summary | Free page |
 | State survey[^survey] | Buildings after 1933 | One visit, in 2000 | Free database |
@@ -120,7 +125,7 @@ Wartburg College Archives, eight boxes, 1887–2000. From the finding aid, opene
 ## Search notes and open questions
 
 - Searched the source folders for college, Dierenfeldt, Bunge, Liefeld, Sandrock, Taubert and Taeuber.
-- One web search on 30 December 2026 for Taeuber with Eureka and the Iowa Synod found nothing on him. It did confirm Bunge’s career.
+- One web search on 30 December 2026 for Taeuber with Eureka and the Iowa Synod found nothing on him. It did confirm Bunge’s career. On returning, checked the local pages for 8 and 15 September 1910 and the fourth page of the 15th. The account was on the local page of the 15th. Web searches on C. Taubert, Taubert and Täuber turned up no better identification.[^dedication]
 - **Picture.** The plate on p. 241 of the jubilee book is captioned 1910. It is small, 423 pixels across, but free of the seller’s mark on the colored postcard.
 - C. G. Eisenberg’s history of the Dakota district (1922, translated by Anton H. Richter, 1982) is said to cover the college. No open copy found.
 
@@ -141,3 +146,4 @@ Wartburg College Archives, eight boxes, 1887–2000. From the finding aid, opene
 [^nrhp]: [“National Register of Historic Places listings in McPherson County, South Dakota”](https://en.wikipedia.org/wiki/National_Register_of_Historic_Places_listings_in_McPherson_County,_South_Dakota), Wikipedia, table of former listings, read as search text on 30 December 2026.
 [^taeuber]: [*Tripp Ledger*, 27 January 1921](../../sources/dakota/gottlieb-isaak-1834-1921-obituary.md), “conducted by Rev. Taeuber”.
 [^bunge]: [Album of Iowa Synod pastors](https://journals.ku.edu/ygas/article/download/18817/16819), *Yearbook of German-American Studies*, read as search text on 30 December 2026.
+[^dedication]: [*Die Eureka Post*, 15 September 1910, p. 5](https://www.loc.gov/resource/sn99062854/1910-09-15/ed-1/?sp=5), col. 4, from “Glänzender Verlauf” through the paragraph before “Danksagung”. Checked on [reel 00279522849, frame 0736](https://tile.loc.gov/image-services/iiif/service:ndnp:sdhi:batch_sdhi_banana_ver02:data:sn99062854:00279522849:1910091501:0736/full/3500,/0/default.jpg) on 30 December 2026. Compare [8 September, p. 5](https://www.loc.gov/resource/sn99062854/1910-09-08/ed-1/?sp=5) and [15 September, p. 4](https://www.loc.gov/resource/sn99062854/1910-09-15/ed-1/?sp=4).

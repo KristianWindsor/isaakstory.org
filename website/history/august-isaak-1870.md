@@ -12,7 +12,7 @@ August Isaak Jr. (1870–1933) was a farmer, grain buyer and North Dakota legisl
 
 ## Childhood and marriage
 
-August was born on November 2, 1870, at Michaelsfeld in the Caucasus. His parents, [August Isaak Sr.](august-isaak-1833.md#marriage-and-migration) and Christine Ziegler, had moved there from Bessarabia two years earlier. As a boy he crossed the Atlantic with them and grew up on their homestead southwest of Parkston in Dakota Territory.[^manual][^cemetery][^chart][^census]
+August was born on November 2, 1870, at Michaelsfeld in the Caucasus. His parents, [August Isaak Sr.](august-isaak-1833.md#marriage-and-migration) and Christine Ziegler, had moved there from Bessarabia two years earlier. As a boy he crossed the Atlantic with them and grew up on their homestead southwest of [Parkston](parkston-south-dakota.md) in Dakota Territory.[^manual][^cemetery][^chart][^census]
 
 August recalled that his public school teacher knew no English. His father taught the children in German, and August learned English largely on his own. “I am writing this in my own hand,” he told readers of his 1926 autobiography.[^story]
 

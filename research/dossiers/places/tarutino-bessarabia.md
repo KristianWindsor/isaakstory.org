@@ -36,11 +36,11 @@ dates:
 
 Last researched 2026-12-30.
 
-**The parish town.** Tarutino was founded in **1814** and first called Elisabeth. It was renamed by an order of **16 October 1817**. The first Lutheran pastor of the Bessarabian colonies lived there from 1815, and Kulm belonged to his parish. A market ran every second week from about **1820**. In 1866 the Lutheran authorities called it the largest of the colonies. By 1909 it had a church school of 539 pupils and two secondary schools.[^parish][^kubyakin][^kurz-market][^aid][^boys][^girls-uniform]
+**The parish town.** Tarutino was settled in **1814–15** by families from the former Duchy of Warsaw and first called Elisabeth. It was renamed by an order of **16 October 1817**. The first Lutheran pastor of the Bessarabian colonies lived there from 1815, and Kulm belonged to his parish. In 1818 the village had 643 people, 135 dwellings and two mills.[^survey] A market ran every second week from about **1820**. In 1866 the Lutheran authorities called it the largest of the colonies. By 1909 it had a church school of 539 pupils and two secondary schools.[^parish][^kubyakin][^kurz-market][^aid][^boys][^girls-uniform]
 
 **For the Isaaks** it was the place of registration. At least eight Isaak weddings of 1850–69 are in the parish index, among them Gottlieb and Louise’s of November 1854. That puts a marriage in the *parish*. It doesn’t place anyone’s home, or prove which church the wedding was held in. The [older August Isaak](../people/august-isaak-1833.md) was born in the village itself in 1833.[^marriages][^august]
 
-**Biggest uncertainty.** The account of the town after 1878 rests on later German and Ukrainian summaries. Their figures for 1897 and 1904 can’t both be right, and the dates of the two secondary schools differ by source.[^verein][^council][^judaica]
+**Biggest uncertainty.** The dates and status of the secondary schools vary between sources. The 1897 census and the council’s account of 1904 may count different areas. The two 1897 figures previously compared here belonged to different years.[^verein][^council][^population]
 
 **Resume here.** Find Wilhelm Mutschall, *Geschichte der Gemeinde Tarutino von 1814 bis 1934* (Tarutino, 1934, reprinted 1966). It should settle the renaming, the charter for the market and fairs, the mills and cloth works and the opening of the schools. The Germans from Russia Heritage Society lists both printings.[^grhs]
 
@@ -54,9 +54,26 @@ Last researched 2026-12-30.
 | **Anchokrak** | A Turkic name for the stream and the spot. The compiler of the Russian documents prints “Tarutino (Anchokrak)”. The encyclopedia of Romanian Jewish communities says the town lay on both banks of the stream.[^names][^pinkas] |
 | **Tarutino** | Order of 16 October 1817, in Kubyakin after Bisle-Fandrich and Bisle. The Bessarabian colonies were named for battles of 1812–14. This one recalls the fight of 18 October 1812 in Kaluga province.[^kubyakin][^names][^verein] |
 | **Tarutyne** | The Ukrainian form, in use until 2024. |
-| **Bessarabske** | Renamed in September 2024. The law and its effective date weren’t opened.[^today] |
+| **Bessarabske** | Resolution 3984-IX, adopted 19 September 2024, effective 26 September according to the settlement council.[^council] |
 
-**Founders.** The Bessarabian German association gives 136 families and 8,182 hectares, after Albert Kern’s *Heimatbuch* of 1976, p. 13. It puts most of the settlers’ origins in Prussia and Prussian Poland, with some 90 from Mecklenburg and 70 from Württemberg.[^verein] The parish report of 1862 says only “founded 1814 by German colonists from Poland”. The report of 1909 calls them “Württembergers from Poland”, which fits few of the known families.[^parish]
+**The 1818 figures.** The introduction to the statistics of the Warsaw colonies says the settlers came from the former Duchy of Warsaw. That is where they came from immediately. The Tarutino entry distinguishes families by origin. It dates settlement to both 1814 and 1815. The 334 males and 309 females give **643**, exactly the sum of the origin rows. No family is named.[^survey]
+
+| Printed category | Families | Persons |
+|---|---:|---:|
+| Württembergers | 8 | 31 |
+| Prussians | 68 | 329 |
+| Bavarians | 2 | 7 |
+| Bohemians | 1 | 4 |
+| Hungarians | 1 | 10 |
+| Poles | 54 | 258 |
+| French | 1 | 4 |
+| Sum | 135 | 643 |
+
+“Семействъ по соединеніи” gives **124** families after combination, as distinct from the 135 in the table. [Kulm](../../sources/bessarabia/kulm-1818-survey-en.md) has the same distinction. The Tarutino count of 135 dwellings happens to match the sum of the origin rows. It doesn’t identify the occupants. One house of Lutheran worship, a tavern, two mills (one on the Anchokrak) and one rent-paying farmstead are also listed. The settlers had 299 horses, 1,290 cattle, 70 sheep and 373 pigs. The treasury had supplied 268 oxen and 139 cows.[^survey]
+
+**Land.** The usable area, 7,980 desyatinas and 1,969 square sazhens, divided by 124 at 2,400 square sazhens to the desyatina, gives exactly 64 desyatinas and 867 61/124 square sazhens per family. The figure for the excess over 60 repeats the fraction indistinctly. Adding unusable and church land gives 8,284 desyatinas and 169 square sazhens. The printed total has an indistinct second digit and repeats 1,969. Keep those readings in the transcription.[^survey]
+
+**Later accounts.** The association gives 136 founding families and 8,182 hectares after Kern, and about 500 people from Prussia, 250 from Prussian Poland, 90 from Mecklenburg and 70 from Württemberg. These differ from the breakdown and total of the near-contemporary survey. The 1862 parish report says “founded 1814 by German colonists from Poland”, the 1909 report “Württembergers from Poland”. The first fits the route. The second describes only a minority by origin. The 8,182 hectares are a later estimate of the original area. The 1818 survey records a different assessment in desyatinas. Kern’s summary also describes both Catholics and Protestants in the early years. The Lutheran meeting house alone tells us nothing about the denomination of every family.[^verein][^parish][^survey]
 
 **Rejected.** One page of the Germans from Russia Heritage Society gives a founding in 1818 by 98 families from Swabia as “village #12”. It contradicts the same page’s own heading (1814), both parish reports, Kurz and Kern. It looks like an entry for another colony.[^grhs]
 
@@ -66,19 +83,22 @@ Last researched 2026-12-30.
 
 | Year | People | Source and limits |
 |---|---:|---|
+| 1818 | 643 | Count by sex and by origin.[^survey] |
 | 1859 | 1,938 | Compiler’s note to the decree of 1866, which calls it the largest German colony in Bessarabia.[^aid] |
 | 1862 | 1,734 | “Souls” in the parish report, so Lutherans.[^parish] |
-| 1897 | about 5,200 | Worked out from 1,873 Jews as 36 percent. The census volume wasn’t seen. A gazetteer of Jewish population is reported to print 6,037.[^judaica] |
+| 1897 | 5,200 | Russian census as tabulated in the geographical dictionary and the Brockhaus and Efron entry, including 1,873 Jews.[^population][^judaica] |
 | 1904 | 4,270 | Settlement council: 3,000 Germans, 1,020 Jews.[^council] |
+| 1924 | 6,037 | Bessarabia business directory column. The adjacent 167 counts Jewish businesses.[^population] |
 | 1930 | 5,795 | The association’s 3,482 Germans and 2,313 others, added. The Jewish count of 1,546 as 26.7 percent gives nearly the same total.[^verein][^judaica] |
 | 1940 | 5,897 | 3,746 Germans and 2,151 others, added.[^verein] |
-| 2022 | 5,692 | Official estimate, from Wikipedia.[^today] |
+| 2022 | 5,692 | Estimate reported by Wikipedia.[^today] |
+| 2024 | 5,671 | Settlement council, 1 January, specifically for the settlement.[^council] |
 
-The council’s 1904 figures would mean that the town shrank by a thousand and lost almost half of its Jewish residents in seven years. No event explains that. The 1897 census should be preferred, and the 1904 row is left out of the article.
+The council’s 1904 count would imply a sharp fall after 1897. Its basis is unclear. Check the geographical limits before comparing. The 6,037 previously assigned here to 1897 is in the 1924 column. The original census volume remains to be checked.
 
 ## Market and trade
 
-Kurz, writing in 1857, says the colonists first had to go to the cities for everything, “until about 6 years after the settlement when a market was held every 2 weeks in the colony of Tarutino”. In 1840 Alt-Arzis got one too, “so that market was held one week in Tarutino and the next in Arzis, each a day long”. Six years after 1814 is **about 1820**. The German association is reported to give a weekly market from 1826, and the council bazaars of three days. Kurz lived nearby and wrote within forty years. The other statements may describe later rules.[^kurz-market][^verein][^council]
+Kurz, writing in 1857, says the colonists first had to go to the cities for everything, “until about 6 years after the settlement when a market was held every 2 weeks in the colony of Tarutino”. In 1840 Alt-Arzis got one too, “so that market was held one week in Tarutino and the next in Arzis, each a day long”. Six years after 1814 is **about 1820**. The German association gives a weekly market from 1826, and the council bazaars of three days. Kurz lived nearby and wrote within forty years. The other statements may describe later rules.[^kurz-market][^verein][^council]
 
 E. Selcho’s account of trade in Kulm names the markets of Tarutino and Romanowka as the best for horses, horned cattle, sheep and pigs, and good for poultry. Farmers took wool to the “cloth manufacturers…Steinke and Banasch” for cloth or yarn. The account runs from before the First World War into the 1920s and 1930s, without dating the cloth works.[^trade] In June 1908 a family’s stolen geese were expected to turn up at “market day in Tarutino”, a Monday.[^geese]
 
@@ -87,6 +107,7 @@ E. Selcho’s account of trade in Kulm names the markets of Tarutino and Romanow
 | Date | Event |
 |---|---|
 | 1815 | Pastor [Friedrich Schnabel](../events/tarutino-uprising-1815.md) settles in the colony. He serves all the Lutheran colonies until a second parish is formed at Arzis in 1818 or 1819.[^parish] |
+| 1818 | One house for Lutheran worship. The survey does not identify the building.[^survey] |
 | 1820 | School and prayer house. An old provisions store given by the authorities had “collapsed after 3 years”.[^parish] |
 | 1841 | The two parishes are divided again, with new ones at Klöstitz and Fère-Champenoise. Kurz reports disputes over the pastors’ doubled pay.[^kurz-parish] |
 | 1844 | Parsonage finished. A new one in 1894.[^parish] |
@@ -120,7 +141,7 @@ Georg Roloff, who married the widow of Johann Michael Isaak in 1831, also came f
 
 **Church school.** 376 pupils and one teacher at 250 rubles in 1862, 539 pupils in 1909.[^parish]
 
-**Secondary schools.** A former pupil’s record says the boys’ school was “newly opened in 1908”. The clothing study gives 1906 for the girls’ and 1908 for the boys’ school. The German association’s page is reported to give 1878 and 1906, and its timeline 1906 and 1908. The best reading is a private girls’ school from 1878 that became a higher school in 1906, and a boys’ gymnasium from 1908. All agree that both existed by 1908, which is all the article says.[^boys][^girls-uniform][^verein]
+**Secondary schools.** A former pupil’s record says the boys’ school was “newly opened in 1908”. The clothing study gives 1906 for the girls’ and 1908 for the boys’ school. The German association’s page is reported to give 1878 and 1906, and its timeline 1906 and 1908. The best reading is a private girls’ school from 1878 that became a higher school in 1906, and a boys’ gymnasium from 1908. Brilliant places the first German high school in 1912. The school-specific accounts carry more weight for the earlier dates. Names and grades may also have changed.[^brilliant][^boys][^girls-uniform][^verein]
 
 Johann Georg Bross taught in Kulm in 1890–93 and 1894–1908, then moved to Tarutino because “three of my sisters were already studying at the Tarutino Girls’ School”, his son or daughter wrote.[^bross]
 
@@ -128,7 +149,11 @@ Johann Georg Bross taught in Kulm in 1890–93 and 1894–1908, then moved to Ta
 
 ## The Jewish community
 
-*Encyclopaedia Judaica* (Eliyahu Feldman) says Jews began to settle in spite of a law of 1839 against living near the border, and gives 1,873 in 1897 (36 percent), mostly in business, and 1,546 in 1930. The Romanian volume of *Pinkas Hakehillot* prints 1,837 for 1897, probably a transposition, and 1,600 for 1914. A former resident dates official permission to 1870. The encyclopedia’s sentence is that “the community was destroyed in 1941”. A cemetery survey records an unmarked mass grave of 1941 on a hillside in the town. How many people died there wasn’t found.[^judaica][^pinkas][^brilliant][^grave]
+*Encyclopaedia Judaica* (Eliyahu Feldman) says Jews began to settle in spite of a law of 1839 against living near the border, and gives 1,873 in 1897 (36 percent), mostly in business, and 1,546 in 1930. The Romanian volume of *Pinkas Hakehillot* prints 1,837 for 1897, probably a transposition, and 1,600 for 1914. A former resident dates official permission to 1870. The encyclopedia’s sentence is that “the community was destroyed in 1941”. A cemetery survey records an unmarked mass grave of 1941 on a hillside in the town. The private school, library and Purim collection come from the same Pinkas entry.[^judaica][^pinkas][^brilliant][^grave]
+
+**Separate the local killings from the subsequent ghetto.** *Pinkas* describes a shooting after the occupation. Creangă’s note 2 explicitly says the details lack independent confirmation. The cemetery survey identifies a burial place, without a death count. Avoid the claim that every Jewish resident was killed there. Some had already left, been deported by the Soviets or entered the Red Army.[^pinkas][^grave][^ghetto]
+
+Creangă traces a further **1,200** arrivals on 7 August 1941 and convoys from southern Bessarabia in October. The **2,270** in the ghetto at the time of the order of 23 October include people brought in. They cannot be used as a total of local residents or of those killed here. The order specified two departures, 25 and 27 October, through Purcari-Iasca. Creangă reports that the convoys crossed the Dniester and were marched toward Bogdanovca. The ghetto closed in early November. A separate road labor detachment followed in 1942. Creangă also records a few survivors returning in 1944.[^ghetto]
 
 ## 1940 and after
 
@@ -138,6 +163,7 @@ Soviet troops took Bessarabia in June 1940. The Germans were resettled that fall
 
 | Source | What it adds | Limits | Access |
 |---|---|---|---|
+| Statistics of the Warsaw colonies, 1818[^survey] | Settlement, origins, households, land and stock | Printed in 1823, damaged land figures | [Russian](../../sources/bessarabia/tarutino-1818-survey-ru.md) · [English](../../sources/bessarabia/tarutino-1818-survey-en.md) |
 | Parish reports of 1862, 1867 and 1909[^parish] | Founding, buildings, pastors, people, schools | Translated in a book about Kulm, with a few doubtful figures marked by the translator | [Transcription](../../sources/bessarabia/kulm-community-homeland-book.md#tarutino-parish-report-1862-1867-and-1909) |
 | Kurz, 1857[^kurz-market][^kurz-office][^kurz-parish][^kurz-cholera] | Market, office, disputes, cholera | A clerk in the next colony, writing from memory for the authorities | [Transcription](../../sources/bessarabia/early-settlement-of-bessarabia.md) |
 | Decree of 16 September 1866[^aid] | Why the aid committee sat here | Project translation from Russian | [Translation](../../sources/bessarabia/russian-state-and-military-documents-trimmed-1800-1878.md) |
@@ -146,14 +172,14 @@ Soviet troops took Bessarabia in June 1940. The Germans were resettled that fall
 | Homeland book of Kulm[^trade][^boys][^bross][^geese] | Market, cloth, schools | Memories written in the 1960s | [Transcription](../../sources/bessarabia/kulm-community-homeland-book.md) |
 | Bessarabiendeutscher Verein, village page[^verein] | Families, land, 1930 and 1940 | Summary of Kern | Free page, opened 30 December 2026 |
 | Settlement council[^council] | Names, 1904, later history | Unsourced local history | Free page in Ukrainian, opened 30 December 2026 |
-| *Encyclopaedia Judaica*, *Pinkas Hakehillot*, Brilliant, cemetery survey[^judaica][^pinkas][^brilliant][^grave] | Jewish community | Read only as text returned by web searches on 30 December 2026 | Free pages |
+| Feldman, *Pinkas*, Brilliant, cemetery survey, geographical dictionary and Creangă[^judaica][^pinkas][^brilliant][^grave][^population][^ghetto] | Jewish schools, population, occupation and deportations | Creangă cites *Pinkas* for the shooting and archival records for the ghetto | Entries reopened 30 December 2026 |
 
 ## Search notes and open questions
 
-- Searched all four source folders for Tarutin-, Taratin-, Anchokrak- and Тарутин-. The early survey published in 1823 has a row for Tarutino beside Kulm’s that the project hasn’t transcribed. It should give houses, people and livestock for 1818. The [founding dossier](../events/founding-of-kulm-1815.md) links the scan.
-- **1897.** Look up the census volume for Bessarabia (*Населенные места*, 500 inhabitants and more) to replace the worked-out total.
+- Searched all four source folders for Tarutin-, Taratin-, Anchokrak- and Тарутин-. Followed the [founding dossier](../events/founding-of-kulm-1815.md) to the 1823 printing. Read the introduction and both pages of the Tarutino entry against the scan.[^survey]
+- **1897.** Look up the census volume for Bessarabia (*Населенные места*, 500 inhabitants and more) to verify the reported total.
 - **The secondary schools.** “Tarutino Girls’ School History,” *Bessarabischer Heimatkalender*, 1952, is translated on the [Black Sea German Research site](https://mail.blackseagr.org/pdfs/konrad/Tarutino-Girls-School-History.pdf). Only its opening was seen. It should settle 1878 and 1906.
-- **1941.** Ask the Yad Vashem and Romanian gendarmerie collections about Tarutino in July 1941.
+- **1941.** Check USHMMA RG-54.001M, reel 1, fond 706, opis 1, delo 22, pp. 64–68, orders and schedules. The digitized Romanian documentary volume returned an access challenge. For the local killings, compare Bronfman in the Akkerman memorial book, pp. 289–90, with *Pinkas*.[^ghetto]
 - **Leads, not used:** a Soviet training ground of about 23,000 hectares from 1946, the end of the church, and the settling of 800 Ukrainian families in the empty houses in August 1940.[^council][^leads]
 - **Pictures.** No image with clear rights was found. The clothing study reproduces photographs of the two schools’ pupils from a 1977 calendar.[^girls-uniform]
 
@@ -180,9 +206,12 @@ Soviet troops took Bessarabia in June 1940. The Germans were resettled that fall
 [^girls-uniform]: Ella Winkler-Lütze, [“On the Clothing of the Germans in Bessarabia”](../../sources/bessarabia/clothing-germans-bessarabia.md), 1977, passages on the girls’ school of 1906 and the boys’ high school of 1908.
 [^dzb]: ZBW, [*Deutsche Zeitung Bessarabiens*](https://www.econbiz.de/Record/deutsche-zeitung-bessarabiens-dzb/10000487120), catalog record, and [Wikipedia](https://en.wikipedia.org/wiki/Deutsche_Zeitung_Bessarabiens), which gives 1919–1940. Read as search text.
 [^kalender]: For example [*History of Hoffnungsfeld*](../../sources/bessarabia/history-of-hoffnungsfeld-1935.md) and [*History of Mannsburg*](../../sources/bessarabia/history-of-mannsburg-1938.md), title pages.
-[^judaica]: Eliyahu Feldman, “Tarutino,” *Encyclopaedia Judaica*, at [encyclopedia.com](https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/tarutino) and the [Jewish Virtual Library](https://www.jewishvirtuallibrary.org/tarutino). Read as search text. The figure of 6,037 is reported from JewishGen’s [geographical dictionary](https://www.jewishgen.org/bessarabia/files/misc/GeographicalDictionary_JewishPopulationinBessarabia082013.pdf).
-[^pinkas]: “Tarutino,” [*Pinkas Hakehillot Romania*](https://www.jewishgen.org/Yizkor/Pinkas_Romania/rom2_00357.html), vol. 2, pp. 357–59, translated by Ala Gamulka. Read as search text.
-[^brilliant]: Shmuel Brilliant, [“Our Town Tarutino”](https://www.jewishgen.org/yizkor/akkerman/akk272.html), translated by Ala Gamulka, p. 274. Read as search text.
-[^grave]: International Jewish Cemetery Project, [Tarutino](https://cdp.jewishgen.org/8y9). Read as search text.
+[^judaica]: Eliyahu Feldman, “Tarutino,” *Encyclopaedia Judaica*, at [encyclopedia.com](https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/tarutino) and the [Jewish Virtual Library](https://www.jewishvirtuallibrary.org/tarutino). Checked the encyclopedia.com text on 30 December 2026.
+[^pinkas]: “Tarutino,” [*Pinkas Hakehillot Romania*](https://www.jewishgen.org/Yizkor/Pinkas_Romania/rom2_00357.html), vol. 2, pp. 357–59, translated by Ala Gamulka. Read the section on community life and “The Holocaust” on 30 December 2026.
+[^brilliant]: Shmuel Brilliant, [“Our Town Tarutino”](https://www.jewishgen.org/yizkor/akkerman/akk272.html), translated by Ala Gamulka, pp. 272 ff., paragraphs beginning “In 1870” and “The first high school”, read 30 December 2026.
+[^grave]: International Jewish Cemetery Project, [Tarutino](https://cdp.jewishgen.org/8y9). Second site, mass grave on the urban hillside, read 30 December 2026.
 [^today]: [“Bessarabske”](https://en.wikipedia.org/wiki/Bessarabske), Wikipedia, read as search text on 30 December 2026. It cites law 3984-IX.
 [^leads]: Leads from search text of 30 December 2026: [museum-digital object 2096044](https://nat.museum-digital.de/object/2096044) on the church, [Tarutyne in the German Wikipedia](https://de.wikipedia.org/wiki/Tarutyne) on the resettlement, and [*ArmyInform*, 9 November 2021](https://armyinform.com.ua/2021/11/09/minoborony-povernuto-do-derzhavnoyi-vlasnosti-zemelni-dilyanky-tarutynskogo-poligonu-zagalnoyu-ploshheyu-15-tys-ga/) on the training ground.
+[^survey]: “Статистическія свѣдѣнія о Варшавскихъ колоніяхъ,” *Сынъ Отечества* 87, no. 33 (1823), [p. 293](https://upload.wikimedia.org/wikipedia/commons/0/0a/%D0%A1%D1%8B%D0%BD_%D0%9E%D1%82%D0%B5%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%B0_1823_%D0%A2%D0%BE%D0%BC_087_688_%D1%81..pdf#page=299) and [pp. 307–308](https://upload.wikimedia.org/wikipedia/commons/0/0a/%D0%A1%D1%8B%D0%BD_%D0%9E%D1%82%D0%B5%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%B0_1823_%D0%A2%D0%BE%D0%BC_087_688_%D1%81..pdf#page=313). PDF pp. 299, 313–14, checked 30 December 2026. [Russian](../../sources/bessarabia/tarutino-1818-survey-ru.md) and [English](../../sources/bessarabia/tarutino-1818-survey-en.md).
+[^population]: H. Kabaker, [*Jewish Population in Bessarabia and Transnistria*](https://www.jewishgen.org/bessarabia/files/misc/GeographicalDictionary_JewishPopulationinBessarabia082013.pdf#page=4), August 2013, PDF p. 4, row 191, headings on p. 1. Also [Brockhaus and Efron, “Тарутино”](https://kehilalinks.jewishgen.org/tarutyne/Tarutino_files/FromJewishEncyclopediaBroghauz.pdf), scan reproduced by JewishGen. Checked 30 December 2026.
+[^ghetto]: Ovidiu Creangă, [“Tarutino,”](https://polejeanmoulin.com/resources/USHMM-Encyclopedia-Camps-Ghettos-Vol-III-2.pdf#page=310) *United States Holocaust Memorial Museum Encyclopedia of Camps and Ghettos, 1933–1945*, vol. 3, pp. 784–85, esp. notes 2, 3 and 6. [Museum index](https://www.ushmm.org/m/pdfs/20170803-camps-ghettos-index-places-vol3.pdf#page=20). Entry checked 30 December 2026.

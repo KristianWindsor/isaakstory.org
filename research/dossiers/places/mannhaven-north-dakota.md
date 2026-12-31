@@ -1,7 +1,7 @@
 ---
 id: mannhaven-north-dakota
 type: place
-title: "Mannhaven, Mercer County, North Dakota (1896–about 1919)"
+title: "Mannhaven, Mercer County, North Dakota"
 aliases:
   - "Manhaven"
   - "Mannhaven Mercantile and Transportation Company"
@@ -15,18 +15,18 @@ related_ids:
 places:
   - "Mannhaven, Mercer County, North Dakota"
 dates:
-  - "1896–1919"
+  - "1896–1930s and later"
 ---
 
 # Mannhaven, North Dakota
 
 Last researched 2026-12-30.
 
-**A grain port that lived until the railroad came.** Henry Mann of New Salem and the Bohrers organized a stock company in **1896**. In 1897 it had a store, a warehouse and the steamboat *Bismarck*. The Northern Pacific’s line up the Knife River to Killdeer in **1914** ended the river trade, and little was left by 1919.[^albers][^zap][^ghost]
+**A grain port on the Missouri.** Henry Mann and the Bohrers organized a stock company in **1896**. In 1897 Mannhaven had a store, a warehouse and the steamboat *Bismarck*. A sandbar obstructed the elevator landing before the Northern Pacific reached Killdeer in **1914**. The post office lasted to **15 March 1928**. Twelve people still lived there in 1930.[^albers][^zap][^wick][^postal]
 
 **Isaaks and Sailers.** [Adam Sailer Sr.](../people/adam-sailer-1864.md), husband of Magdalena Isaak, was a merchant and the probable president of the bank there until his death in 1910. [August Isaak Jr.](../people/august-isaak-1870.md) lived there from 1900 and farmed to the northwest from 1904. Gottlieb visited for several months before April 1906.
 
-**Biggest uncertainty.** Every account of the town’s beginning goes back to local histories of 1932 and later. The company’s papers, the post office dates and the amount of grain shipped haven’t been found.
+**Biggest uncertainty.** Every account of the town’s beginning goes back to local histories of 1932 and later. The company’s papers and figures for grain shipments are still missing. The 1919 date formerly in the title described a decline, not the end of settlement.[^ghost][^wick]
 
 **Resume here.** The *Bismarck Daily Tribune* for 1896–1914 is on Chronicling America. Search it for Mannhaven with Mann, Bohrer, Baker, *Bismarck* and wheat. The six surviving issues of the *Mannhaven Journal*, 1902–04, are on film roll 11452.00003 at the State Historical Society of North Dakota.[^journal]
 
@@ -40,20 +40,20 @@ Albers, in the *Hazen Star* of 22 January 1981, writes that the town “was name
 |---|---|
 | 1896 | Company organized |
 | 1897 | Store, warehouse and the steamboat *Bismarck* |
-| 1898 | Henry Pfenning’s lumberyard and a warehouse for the Lyons, later Occident, Elevator Company. A gazetteer dates the post office to this year[^gazetteer] |
-| By 1902 | John Young’s weekly *Mannhaven Journal*. Its first year isn’t known. Six issues of 1902–04 survive[^journal] |
+| 1898 | Henry Pfenning’s lumberyard and a warehouse for the Lyons, later Occident, Elevator Company. Post office opens 15 January with Henry M. Pfenning.[^albers][^wick][^postal] |
+| By 1902 | John Young’s weekly *Mannhaven Journal*. Albers gives 1898, but the state catalog gives 1900–04, continuing the *Stanton Pilot*. Its first described number is already vol. 17. A Stanton history also dates the move to 1900.[^pilot][^albers][^journal] |
 | 1904 | Mercer County State Bank, by the directory’s column. Local histories say 1901.[^bank] |
 | 1907 | Slope Mercantile Company, chartered by Adam Sailer Sr., Fred Bohrer Jr., C. F. Kludt, Joseph Bohrer Jr. and John Sailer with $100,000 in stock.[^slope] |
 
 ## River trade
 
-Wheat was “first bagged and carried aboard by hand”. Machinery for loose grain came later.[^albers] The papers of I. P. Baker, who ran the Benton Packet Company from Bismarck, include “mercantile interests” at Mannhaven and a Mannhaven Elevator Company.[^baker] August Isaak Jr. says he bought grain for Baker. That connects the family with the river trade directly. No figures for bushels or trips have been found.
+Albers gives a four-day round trip to the railroad at New Salem, stopping both ways at his grandfather’s place at Hannover. Wheat was “at first bagged and carried on to the boat by hand”. He attributes Young’s feat of carrying a sack in either hand to his father. Machinery for loose grain came later.[^albers] The papers of I. P. Baker, who ran the Benton Packet Company from Bismarck, include “mercantile interests” at Mannhaven and a Mannhaven Elevator Company.[^baker] August Isaak Jr. says he bought grain for Baker. That connects the family with the river trade directly. No figures for bushels or trips have been found.
 
 ## Institutions
 
-- **Bank.** $59,120 in deposits in January 1910 and $60,350 in July. See [the Sailer dossier](../people/adam-sailer-1864.md#dakota-eureka-and-the-river) for its officers and for why the president was probably the elder Adam. The article says only that he helped start it, which the history of 1932 states of Adam Sailer Sr.[^bank]
+- **Bank.** The [older account](../people/adam-sailer-1864.md#dakota-eureka-and-the-river) spells the third organizer’s name H. L. Van Benschoten, “VanBenshoten” in the Albers transcription.[^history][^albers] $59,120 in deposits in January 1910 and $60,350 in July. See [the Sailer dossier](../people/adam-sailer-1864.md#dakota-eureka-and-the-river) for its officers and for why the president was probably the elder Adam. The article says only that he helped start it, which the history of 1932 states of Adam Sailer Sr.[^bank]
 - **Doctor.** L. G. Eastman, who arrived in 1900 or 1903 and later moved to Krem and Hazen.[^ghost][^history]
-- **Mail.** A photograph of 1912 shows the stage coach from Stanton.[^stage]
+- **Mail.** Albers and Wick agree on the opening and closing days. Patera and Gallagher confirm both years. A 1912 photograph identifies the stage from Stanton.[^albers][^wick][^postal][^stage]
 - **Stores.** The company’s store, The New Store and those of the two Adam Sailers. It isn’t known which Adam was the partner in The New Store.
 
 ## Where it stood
@@ -82,15 +82,17 @@ August’s sawmill partner was an Adam Sailer called “Pipe Adam”. Which of t
 
 ## Decline
 
-Albers calls the completion of the railroad in 1914 the “final death knell”. The Zap history says the town was “a flourishing port until the NPRR was constructed to Killdeer in 1914, when it declined rapidly”. Another page says that rumors of a county seat at Krem had drawn people away earlier.[^albers][^zap][^ghost] The wedding of December 1915 shows that it still had a church or hall in use. The state legislature still listed [August Isaak](../people/august-isaak-1870.md) as “of Mannhaven” in January 1918.
+Albers’s full text gives the order. A sandbar closed the landing, a second elevator went up farther south, and businesses began leaving for Krem. The 1914 railroad was the “final death knell”. Wick places the decline after the bypass, and the Zap history dates the Killdeer extension to 1914. The ghost-town account adds a rumor that Krem might become county seat. The family wedding in December 1915 gives a place but no venue.[^albers][^wick][^zap][^ghost][^double]
+
+Wick gives 40 residents in 1920 and 12 in 1930. The post office closed 15 March 1928 with mail to Krem. Both Wick and Albers identify Young as the last resident. Only Wick here dates his stay into the 1960s. No closing year for the town can be inferred from the date of the post office.[^wick][^albers][^postal]
 
 ## Source inventory
 
 | Source | What it adds | Limits | Access |
 |---|---|---|---|
 | Heinemeyer, 1932, and Heinemeyer and Janssen, 1960[^history] | Founding, stores, bank | Local memory. The later book repeats the earlier | Free scans, opened in earlier sessions |
-| Albers, 1981[^albers] | Fullest story of rise and fall | Newspaper feature. End read in an earlier session, the rest as search text on 30 December 2026 | Free page |
-| Zap jubilee book, 1988, and Wick[^zap][^wick] | Section number, site below the dam | Depend on the same histories. Read as search text | Free |
+| Albers, 1981[^albers] | Founding, sacks, sandbar, Young, bank and post office | Family stories and earlier histories. Entire article read 30 December 2026 | Free page |
+| Wick, Patera and Gallagher, Zap jubilee book[^wick][^postal][^zap] | Location, postal chronology, population | Wick checked against the printed entry. Zap still limited to search text | Free |
 | Bankers directories, 1909–11[^bank] | Deposits and officers | See the Sailer dossier | [Transcription](../../sources/dakota/adam-sailer-north-dakota-banks-1910.md) |
 | August Isaak Jr., 1926[^august] | A grain buyer’s own account | Looking back 26 years | Free page |
 | State archives inventories[^baker][^stage] | Baker’s interests, the mail stage | Descriptions only | Free pages |
@@ -99,18 +101,18 @@ Albers calls the completion of the railroad in 1914 the “final death knell”.
 ## Search notes and open questions
 
 - Searched the source folders and dossiers for Mannhaven, Manhaven, Bohrer, Sailer and Krem.
-- **Post office.** One gazetteer says 1898. The National Archives’ appointments of postmasters would settle it. A 1907 newspaper recommends an Adam Sailer as postmaster.
-- **Where the grain went.** No source read says where the boats unloaded. Bismarck, Baker’s home port with its railroad bridge, is the likely place. The article says only that the wheat went down the river.
-- **Population.** No census figure for the village has been looked up. The 1910 census of district 104 is on the Internet Archive.
+- **Post office.** The 1898 gazetteer date is confirmed. A 1907 newspaper recommends an Adam Sailer as postmaster. The appointment register could identify him.[^gazetteer][^albers][^postal]
+- **Where the grain went.** The ghost-town account names Bismarck, also Baker’s home port, but gives no shipping record and misplaces the site. Check the Baker correspondence before naming the destination.[^ghost][^baker]
+- **Population.** Verify Wick’s counts against enumeration schedules. Start with district 104 in 1910. A settlement’s reported population and a township total cover different ground.[^wick]
 - **Ellis Island.** Entries of about 1909 reportedly name “Adam Sailer, Mannhaven” as the contact for arriving relatives. The manifests haven’t been opened.
 
 ## Citations
 
-[^albers]: Erv Albers, [“Boom but Mostly Bust in Mannhaven”](https://ndgenweb.com/mercer/TownHistories/MannhavenND.htm), *Hazen Star*, 22 January 1981, Mercer County NDGenWeb.
+[^albers]: Erv Albers, [“Boom but Mostly Bust in Mannhaven”](https://ndgenweb.com/mercer/TownHistories/MannhavenND.htm), *Hazen Star*, 22 January 1981, Mercer County NDGenWeb. Read from “They came from as far as Bessarabia” through the closing paragraph on the post office, 30 December 2026.
 [^history]: C. B. Heinemeyer, [*Historical Data of Mercer County*](https://digitalhorizonsonline.org/digital/api/collection/ndsl-books/id/123879/download#page=48), 1932, PDF p. 48, and Heinemeyer and Mrs. Ben Janssen, [*History of Mercer County*](https://digitalhorizonsonline.org/digital/api/collection/ndsl-books/id/16207/download#page=34), 1960, pp. 33–34. For the doctor see *Hazen 1913–1988*, p. 22, as cited in the [Sailer dossier](../people/adam-sailer-1864.md).
 [^zap]: [*Zap City Diamond Jubilee, 1913–1988*](https://openpolar.no/Record/ftnorthdakotastu:oai:cdm16921.contentdm.oclc.org:ndsl-books%2F20099), list of old towns, “Mannhaven”, read as search text on 30 December 2026.
-[^wick]: Douglas A. Wick, [*North Dakota Place Names*](http://www.webfamilytree.com/North_Dakota_Place_Names/M/mannhaven_%28mercer_county%29.htm), “Mannhaven (Mercer County)”, read as search text on 30 December 2026.
-[^journal]: State Historical Society of North Dakota, [*Mannhaven Journal*](https://statemuseum.nd.gov/newspapers/details?RecID_Lib=23484&Assoc_id=1369), as cited in the [Sailer dossier](../people/adam-sailer-1864.md).
+[^wick]: Douglas A. Wick, [*North Dakota Place Names*](https://digitalhorizonsonline.org/digital/api/collection/uw-ndshs/id/16364/download), “Mannhaven (Mercer),” right column, Digital Horizons, checked 30 December 2026. [Web transcription](http://www.webfamilytree.com/North_Dakota_Place_Names/M/mannhaven_%28mercer_county%29.htm).
+[^journal]: State Historical Society of North Dakota, [*Mannhaven Journal*](https://statemuseum.nd.gov/newspapers/details?RecID_Lib=23484&Assoc_id=1369), record 23484, film 11452.00003, predecessor and description notes. Read 30 December 2026.
 [^gazetteer]: [“Mannhaven”](https://roadsidethoughts.com/nd/mannhaven-profile.htm), RoadsideThoughts, read as search text.
 [^ghost]: [“Mannhaven”](https://www.ghosttowns.com/states/nd/mannhaven.html), Ghosttowns.com, read as search text on 30 December 2026.
 [^bank]: *Rand McNally Bankers Directory*, January and July 1910. [Transcription](../../sources/dakota/adam-sailer-north-dakota-banks-1910.md).
@@ -124,3 +126,5 @@ Albers calls the completion of the railroad in 1914 the “final death knell”.
 [^double]: [Elizabeth and Reinhold Guenthner](https://ndgenweb.com/mercer/Isaak/ElizabethIsaakGuentherhistory.htm), 1955.
 [^chart]: [Isaak family tree](../../sources/dakota/isaak-family-tree-1952.md), 1952, note under Magdalene Sailer’s line.
 [^owners]: Note of 30 August 2003 to Gottlieb Isaak’s [autobiography](../../sources/dakota/gottlieb-isaak-1834-1921-autobiography.md).
+[^postal]: Alan H. Patera and John S. Gallagher, [*A Checklist of North Dakota Post Offices, 1850–1982*](https://digitalhorizonsonline.org/digital/api/collection/ndsl-books/id/153322/download#page=9), alphabetical list, PDF pp. 9–10, Kulm, Mannhaven and Merricourt. Checked 30 December 2026.
+[^pilot]: [Stanton history, p. 14](https://digitalhorizonsonline.org/digital/api/collection/ndsl-books/id/149976/download), top left, “In 1900 the paper was moved to Manhaven”. [*Bismarck Daily Tribune*, 1 November 1908, frame 0855](https://tile.loc.gov/storage-services/service/ndnp/ndhi/batch_ndhi_cathay_ver01/data/sn85042242/00212478428/1908110101/0855.pdf), Mannhaven dateline, H. L. Van Benschoten, state’s attorney. Both checked 30 December 2026.

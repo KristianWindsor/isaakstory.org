@@ -887,9 +887,10 @@ The [council reports in the German *Post*](../../sources/dakota/newspapers/die-e
 | III | 8 November 1905, p. 4 | The end of Hepperle’s life and the history of the Catholic church, with pictures of its outside and its altars |
 | V | 20 December 1905, image 8 | Attorney Theo. J. P. Giedt, **[Gottlieb and David Isaak](../../sources/dakota/newspapers/die-eureka-post-1905-12-20-isaak-family.md)**, with a picture of the store, and Fred W. Schamber |
 | VI | 10 January 1906, p. 4 | Julius, Emil and Philipp Schamber |
-| VII and VIII | 21 and 28 March 1906, p. 4 | The newspaper, its owner and its editor |
+| VI again | [14 March 1906, p. 4](https://www.loc.gov/resource/sn99062854/1906-03-14/ed-1/?sp=4) | The *Post* from its founding to Roe’s hiring of Martin, with the [printing office](../../../website/img/photos/1906-eureka-post-print-shop.jpg). See [the history of the paper](../topics/die-eureka-post.md#when-it-began). |
+| VII and VIII | 21 and 28 March 1906, p. 4 | Martin’s trip to Eureka and his life |
 
-Part IV hasn’t been found. It isn’t on any page of 11, 18 or 25 October, 1, 15 or 29 November or 13 December, so it may have been in the issue of 22 November or 6 December, which the film skips. Between 27 December and 28 March the machine-read text shows only parts VI to VIII, and no life of Solomon. The section on the Isaaks calls him only a businessman in Eureka.
+Part IV hasn’t been found. It isn’t on any page of 11, 18 or 25 October, 1, 15 or 29 November or 13 December, so it may have been in the issue of 22 November or 6 December, which the film skips. Between 27 December and 28 March the paper prints VI twice, then VII and VIII, and no life of Solomon. The section on the Isaaks calls him only a businessman in Eureka.
 
 ### News and radio
 

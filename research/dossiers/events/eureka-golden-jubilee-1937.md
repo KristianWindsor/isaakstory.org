@@ -61,7 +61,7 @@ Governor Jensen wrote a message for the book. That doesn’t show that he came.[
 - **Collected by volunteers**, edited by Fred J. Homeyer, with the Federal Writers’ Project of the Works Progress Administration under L. E. Falk.[^title]
 - **Homeyer’s warning.** “The material for this book is based largely on hearsay matter gathered from pioneers who recall the stories themselves, or have heard them told by others.” The committee “cannot vouch for the authenticity of the same”.[^foreword]
 - **Selection** by time of arrival, vividness, importance and general interest.
-- **Paid for by advertising.** 4,000 copies at one dollar.
+- **Printing and sales.** Advertising and initial donations covered the planned publication. The committee ordered 4,000 copies and announced a price of one dollar. The last paragraph on orders does not establish how many were sold.[^program]
 - **Second printing 1985**, from which our transcription was made. A bookseller describes a reprint of 1987 with a correction for p. 37. That page holds the sketch of O. J. Roe.[^title][^reprint]
 
 **Errors found so far** by comparing it with older records:
@@ -69,9 +69,10 @@ Governor Jensen wrote a message for the book. That doesn’t show that he came.[
 | Page | The book | Better evidence |
 |---|---|---|
 | 35 | Herreid governor 1901 to 1903 | To January 1905. See [his dossier](../people/charles-n-herreid-1857.md#offices) |
-| 272 | Warner bought the *Post* in 1911 | April 1907. See [the *Post*](../topics/die-eureka-post.md#owners) |
+| 272 | Warner bought the *Post* in 1911 | Roe announced the transfer on 27 March 1907. The English edition ended on 5 April. See [the *Post*](../topics/die-eureka-post.md#owners) |
 | 272 | Telephone exchange built in 1889, by investors three of whom then lived at Leola | About 1898. Page 21 of the same book has the council’s grant for the lines at the end of Mayor Reagan’s term, 1896–98 |
-| 241 | First director of the college “Taubert” | Probably Taeuber. See [the college](../topics/eureka-lutheran-college.md#directors-and-teachers) |
+
+**One suspected error was not an error.** On p. 241 “Taubert” agrees with the appointment reported in [*Die Eureka Post*, 15 September 1910, p. 5](../../sources/dakota/newspapers/die-eureka-post-1910-09-15-college.md). Director Taubert and Pastor Täuber of Hosmer both took part. See [the distinction](../topics/eureka-lutheran-college.md#directors-and-teachers).
 
 ## Life in Eureka
 
@@ -89,7 +90,7 @@ A parade picture in the museum’s collection (no. 26) is labeled 1920 in one co
 | Edward R. (1889–1978), David’s son | Chairman, decorating and signs |
 | Solomon and Maria | Photographed at home for *Life* |
 
-The places in the picture come from the printed rows of names. The front row and the back row each have eleven names and eleven people. The second row has twelve of each, with women in the sixth and eighth places, where the list has A. Dierenfeldt and C. Harr. So the rows are listed from back to front and from left to right.[^committees]
+The places in the picture come from the printed rows of names. The front row and the back row each have eleven names and eleven people. The second row has twelve of each, with women in the sixth and eighth places, where the list has A. Dierenfeldt and C. Harr. So the rows are listed from back to front and from left to right.[^committees] The committee list gives Alice Dierenfeldt a place on the historical committee. The caption identifies her by her position under A. Dierenfeldt.[^committees]
 
 ## Source inventory
 

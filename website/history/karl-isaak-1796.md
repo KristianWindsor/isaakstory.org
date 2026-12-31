@@ -24,7 +24,7 @@ On November 29, 1813, Tsar Alexander I invited the Germans of the Duchy of Warsa
 
 The settlers reached Bessarabia in the fall of 1814 and spent the winter in Moldavian villages. In the spring of 1815 the [founders of Kulm](founding-of-kulm-1815.md) moved onto the open steppe of the Kogilnik valley. A list from that September names the Isaaks with the Flegels, Hilles, Kisons and Bankos, all from the area of Pabianice.[^treichel] The new village was called Madar and Paulsberg before it was named [Kulm](kulm-bessarabia.md).[^names] It is now Pidhirne, Ukraine.
 
-Karl married Louise Struempske on February 4, 1816. He was nineteen and she was sixteen.[^book] Arthur Flegel’s genealogy of the Kulm families places the wedding in the colony of Tarutino.[^flegel]
+Karl married Louise Struempske on February 4, 1816. He was nineteen and she was sixteen.[^book] Arthur Flegel’s genealogy of the Kulm families places the wedding in the colony of [Tarutino](tarutino-bessarabia.md).[^flegel]
 
 ## Farm 93
 
@@ -46,7 +46,7 @@ Johann Leischner farmed no. 92 and Gottfried Graumann no. 94.[^farms] Both were 
 | Justine | January 30, 1837 | Died March 16, 1837 |
 | Louise | June 9, 1838 | Died July 4, 1838 |
 | [August](august-isaak-1839.md) | August 20, 1839 | Farmed next to Gottlieb in [Milltown Township](gottlieb-isaak-1834.md#emigration-to-dakota).[^milltown] Died at American Falls, Idaho, on October 23, 1922.[^august] |
-| [Johann](johann-isaak-1842.md) | April 17, 1842 | Emigrated in 1876, died at Parkston, South Dakota, in 1926 |
+| [Johann](johann-isaak-1842.md) | April 17, 1842 | Emigrated in 1876, died at [Parkston, South Dakota](parkston-south-dakota.md), in 1926 |
 | Daniel | October 24, 1844 | Married Anna Maria Schuler in 1865 |
 | Martin | August 9, 1847 | Settled at Anamoose, North Dakota |
 

@@ -18,7 +18,7 @@ August was born on August 20, 1839, in [Kulm](kulm-bessarabia.md) and baptized t
 
 ## Marriage and children
 
-August married Louise Wittchen on November 21, 1858, in the Lutheran parish of Tarutino. He was nineteen and she was twenty-one. Louise was the daughter of Johann Friedrich Wittchen and Regina Pommerink of Kulm.[^marriage][^kulm][^louise]
+August married Louise Wittchen on November 21, 1858, in the Lutheran parish of [Tarutino](tarutino-bessarabia.md). He was nineteen and she was twenty-one. Louise was the daughter of Johann Friedrich Wittchen and Regina Pommerink of Kulm.[^marriage][^kulm][^louise]
 
 Their daughter Wilhelmina was born in Kulm in 1859. Two years later Louise gave birth to another daughter, Louisa, in Josephsdorf. Both girls died there in 1862, Louisa in June and three-year-old Wilhelmina in December. The following June the couple had a son, Johann, known in America as John.[^girls][^john]
 
