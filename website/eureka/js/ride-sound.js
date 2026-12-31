@@ -1,3 +1,6 @@
+/** What a person hit by a ride cries out: the clip, its level and how often. */
+const SCREAMS = [['wilhelm', .52, .5], ['funny-1', .72, .25], ['funny-2', .5, .25]];
+
 // Decode only the recordings needed for this ride. Keep the buffers across
 // mounts, but never let a late download start playing after mute or exit.
 export class RideSound {
@@ -31,7 +34,7 @@ export class RideSound {
     this.lastCall = this.bump = this.lastLanding = -Infinity;
     this.beat = this.hoof = 0;
 
-    this.modern = car?.engine && new car.engine(ctx, this.out); // a car of 2026 brings its own sound
+    this.modern = car?.engine && new car.engine(this, car.voice); // a car of 2026 brings its own recordings
     if (!this.modern) this.load(car ? 'model-t' : 'gallop').then(buffer => {
       if (!buffer || this.ctx !== ctx) return;
       const loop = this.loop = ctx.createBufferSource();
@@ -48,7 +51,7 @@ export class RideSound {
       loop.connect(this.volume).connect(this.out);
       loop.start();
     });
-    for (const name of ['wilhelm', 'collapse', ...(this.modern ? ['crash'] : car ? ['crash', 'klaxon'] : ['hoof', 'whinny'])]) this.load(name);
+    for (const name of [...SCREAMS.map((s) => s[0]), 'collapse', ...(this.modern ? ['crash'] : car ? ['crash', 'klaxon'] : ['hoof', 'whinny'])]) this.load(name);
   }
 
   async play(name, level, destination = this.effects, offset = 0, duration) {
@@ -72,8 +75,11 @@ export class RideSound {
     else this.play(car ? 'klaxon' : 'whinny', car ? .32 : .44, this.out);
   }
 
+  /** Somebody is hit: half the time the Wilhelm scream, otherwise one of two shorter yelps. */
   scream() {
-    this.play('wilhelm', .52);
+    let pick = Math.random();
+    const [name, level] = SCREAMS.find(([, , share]) => (pick -= share) < 0) ?? SCREAMS[0];
+    this.play(name, level);
   }
 
   crash(car, short) {
@@ -134,8 +140,11 @@ export class RideSound {
     }
   }
 
-  stop() {
-    this.ctx?.close();
+  /** `gently` lets a car of 2026 shut off before the sound goes. */
+  stop(gently = false) {
+    const ctx = this.ctx, wait = gently && this.modern ? this.modern.stop() : 0;
+    if (wait) setTimeout(() => ctx.close(), wait * 1000);
+    else ctx?.close();
     this.ctx = this.loop = this.volume = this.out = this.effects = this.modern = null;
   }
 }
