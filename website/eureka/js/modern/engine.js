@@ -22,34 +22,37 @@ export class ModernEngine {
     const begin = ctx.currentTime;
     // The engine catches and settles, and only then do the loops take over.
     const started = voice.start ? sound.load(voice.start).then((buffer) => {
-      if (!buffer || this.stopped || ctx.currentTime - begin > 1.5) return 0; // too late to crank: just run
+      if (!buffer || this.stopped || ctx.state === 'closed' || ctx.currentTime - begin > 1.5) return 0; // too late to crank: just run
       this.starter = this.shot(buffer, .55 * this.loud, this.gain);
       return Math.max(0, buffer.duration - .55);
     }) : Promise.resolve(0);
     started.then((after) => {
-      this.idle = this.loop(voice.idle[0], after);
-      this.drive = this.loop(voice.drive[0], after);
-      this.skid = this.loop('skid', 0);
+      this.from = ctx.currentTime + after; // both loops take over together, however late either arrives
+      this.idle = this.loop(voice.idle[0]);
+      this.drive = this.loop(voice.drive[0]);
+      this.skid = this.loop('skid');
     });
   }
 
   /** Play a clip once on this car's own audio context, which may outlive the ride for a moment. */
   shot(buffer, level, to = this.out) {
-    const { ctx } = this, s = ctx.createBufferSource(), g = ctx.createGain();
+    const { ctx } = this;
+    if (ctx.state === 'closed') return null;
+    const s = ctx.createBufferSource(), g = ctx.createGain();
     s.buffer = buffer; g.gain.value = level; s.connect(g).connect(to); s.start();
     return s;
   }
 
   /** A recording that loops between its margins (see the clips' notes), silent until `update` turns it up. */
-  loop(name, after) {
+  loop(name) {
     const { ctx, sound } = this, layer = { gain: ctx.createGain(), source: null };
     layer.gain.gain.value = 0; layer.gain.connect(this.gain);
     sound.load(name).then((buffer) => {
       if (!buffer || this.stopped || ctx.state === 'closed') return;
       const s = layer.source = ctx.createBufferSource();
       s.buffer = buffer; s.loop = true; s.loopStart = .1; s.loopEnd = buffer.duration - .1;
-      s.connect(layer.gain); s.start(ctx.currentTime + after, .1);
-      layer.from = ctx.currentTime + after;
+      layer.from = Math.max(ctx.currentTime, this.from);
+      s.connect(layer.gain); s.start(layer.from, .1);
     });
     return layer;
   }

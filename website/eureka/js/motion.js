@@ -9,10 +9,12 @@ export const lock = v => .58 / (1 + (v / 37) ** 2);
 // How a car takes up room and handles, in feet and seconds. This is the
 // Model T of the older surveys: 38 mph without Shift and with it 44, about
 // as fast as its 20 horsepower would take it. It needs every bit of that
-// to knock a building loose. The cars of 2026 bring their own figures.
+// to knock the first building loose, and `again` of it for the next ones.
+// A slow ride's blow counts for more (`punch`, see town-physics.js), so its
+// buildings fly as high as ever. The cars of 2026 bring their own figures.
 export const FORD = {
   reach: 5.6, side: 2.9, step: [5.4, 2.7], discs: [-3.1, 0, 3.1], radius: 2.65, base: 8.3, rear: 4.15, track: 2.34, sway: 1,
-  cruise: 56, flat: 64.5, hit: 74, back: 15, power: 23, boost: 26, brake: 46, dial: 50, range: 25,
+  cruise: 56, flat: 64.5, hit: 74, again: .75, punch: 1.36, back: 15, power: 23, boost: 26, brake: 46, dial: 50, range: 25,
   seat: { left: .87, forward: -.32, height: 5.24, pitch: -.165 },
 };
 export const formOf = car => car ? (car.base ? car : FORD) : null;
@@ -94,7 +96,7 @@ export class Motion {
     // Only the first building requires a full-speed run. With reduced
     // motion everything but a person is as solid as a wall.
     const contact = {};
-    const launchSpeed = (car ? form.hit : 64) * (playing && drive > 0 ? .38 : .85);
+    const launchSpeed = (car ? form.hit : 64) * (playing && drive > 0 ? form?.again ?? .38 : .85);
     const open = clear(x, z, yaw, contact), { thing, mass, building } = contact;
     if (open) {
       this.x = x;

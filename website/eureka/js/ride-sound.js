@@ -142,9 +142,10 @@ export class RideSound {
 
   /** `gently` lets a car of 2026 shut off before the sound goes. */
   stop(gently = false) {
+    if (this.closing) { clearTimeout(this.closing.timer); this.closing.ctx.close().catch(() => {}); this.closing = null; } // muting silences a car still shutting off
     const ctx = this.ctx, wait = gently && this.modern ? this.modern.stop() : 0;
-    if (wait) setTimeout(() => ctx.close(), wait * 1000);
-    else ctx?.close();
+    if (wait) this.closing = { ctx, timer: setTimeout(() => { this.closing = null; ctx.close().catch(() => {}); }, wait * 1000) };
+    else ctx?.close().catch(() => {});
     this.ctx = this.loop = this.volume = this.out = this.effects = this.modern = null;
   }
 }

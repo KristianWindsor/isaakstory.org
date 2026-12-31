@@ -22,7 +22,7 @@ function sheet(m, path, z0, z1, crown, c, n = 5) {
       const a = path[Math.max(0, i - 1)], b = path[Math.min(path.length - 1, i + 1)], tx = b[0] - a[0], ty = b[1] - a[1], l = Math.hypot(tx, ty) || 1, nx = -ty / l, ny = tx / l;
       for (let k = 0; k <= n; k++) {
         const t = k / n, bulge = crown * (1 - (2 * t - 1) ** 2), slope = crown * 4 * (1 - 2 * t) / (z1 - z0);
-        const N = [nx * face, ny * face, slope * face], q = Math.hypot(...N);
+        const N = [nx * face, ny * face, -slope * face], q = Math.hypot(...N);
         m.v(x + nx * bulge, y + ny * bulge, z0 + (z1 - z0) * t, N[0] / q, N[1] / q, N[2] / q, i / 3, t, P, face > 0 ? c : shade(c, .6), KEEP);
       }
     });
@@ -113,8 +113,8 @@ export function modelT(m, year = 1921, still = true) {
     const lean = .22, face = [[back + .14, y], [back + .14 + lean * .3, (y + top) / 2], [back + .02 + lean, top - .08]];
     for (let k = 0; k + 1 < face.length; k++) {
       const [ax, ay] = face[k], [bx, by] = face[k + 1];
-      m.face([[ax, ay, 1.52], [bx, by, 1.52], [bx, by, -1.52], [ax, ay, -1.52]], [[0, 0], [1, 0], [1, 1], [0, 1]], P, shade(LEATHER, 1.18), KEEP);
-      m.face([[ax - .2, ay, -1.52], [bx - .2, by, -1.52], [bx - .2, by, 1.52], [ax - .2, ay, 1.52]], [[0, 0], [1, 0], [1, 1], [0, 1]], P, LEATHER, KEEP);
+      m.face([[ax, ay, -1.52], [bx, by, -1.52], [bx, by, 1.52], [ax, ay, 1.52]], [[0, 0], [1, 0], [1, 1], [0, 1]], P, shade(LEATHER, 1.18), KEEP);
+      m.face([[ax - .2, ay, 1.52], [bx - .2, by, 1.52], [bx - .2, by, -1.52], [ax - .2, ay, -1.52]], [[0, 0], [1, 0], [1, 1], [0, 1]], P, LEATHER, KEEP);
     }
     loft(m, [[face[2][0] - .1, top - .05, -1.52, .11, .1], [face[2][0] - .1, top - .05, 1.52, .11, .1]], 8, P, shade(LEATHER, 1.2), KEEP, { across: [1, 0, 0] });
     for (let k = -3; k <= 3; k++) bar(m, [back + .16, y + .05, k * .4], [face[2][0] + .01, top - .14, k * .4], .025, shade(LEATHER, .55), .02);

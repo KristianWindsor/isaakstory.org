@@ -115,7 +115,6 @@ function team(m, o) {
     const first = m.n, hide = rgb(HIDES[name]), z = i ? -1.55 : 1.55;
     animal(m, false, 9.4, z);
     for (let k = first; k < m.n; k++) if (m.col[k * 4 + 3] === 255) for (let j = 0; j < 3; j++) m.col[k * 4 + j] *= hide[j];
-    for (const s of [-1, 1]) loft(m, [[12.32, 6.3, z + s * .37, .05, .16], [12.36, 6.28, z + s * .39, .02, .14]], 6, P, LEATHER, KEEP, { across: [1, 0, 0] }); // blinkers
   });
 }
 

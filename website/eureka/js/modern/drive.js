@@ -14,7 +14,7 @@ const countryRoads = cemetery(2026).roads;
 
 /**
  * How each car goes, in feet and seconds. `top` is the top speed in mph that such a car is sold with. Without Shift a car cruises up to
- * 55 mph; with it, it pulls away at `pull` and runs on to its top speed. Every ride here pulls away livelier than in life, and a car of
+ * 55 mph, the supercar 70; with Shift it pulls away at `pull` and runs on to its top speed. Every ride here pulls away livelier than in life, and a car of
  * 2026 harder than a Model T. `voice` names its recordings (engine.js). The supercar has a seven-speed gearbox that revs to 8,500.
  */
 const GOES = {

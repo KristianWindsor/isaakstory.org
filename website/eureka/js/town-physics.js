@@ -247,7 +247,7 @@ export class TownPhysics {
     if (!this.loose.has(hit.building)) this.release(body);
     const { vx, vz } = hit;
     const speed = Math.hypot(vx, vz);
-    const power = Math.max(54, speed * (hit.car ? .76 : 1.36)) / Math.sqrt(body.mass);
+    const power = Math.max(54, speed * (hit.car ? hit.car.punch ?? .76 : 1.36)) / Math.sqrt(body.mass); // a horse and a Model T are slow, so their blows count for more
     // A strike away from the centre of mass produces angular momentum.
     // Apply most of the lift near the centre to keep narrow buildings playable.
     const lever = new Vec3(hit.x - body.position.x, -body.plan.h * .28, hit.z - body.position.z);

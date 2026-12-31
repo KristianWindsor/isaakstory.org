@@ -1,7 +1,7 @@
 // What moves and stands about in 2026: cars, trees, people and street signs. The trees are measured; the rest is made up.
 import * as THREE from 'three';
 import { LiveShadow } from '../light.js';
-import { Figure, RIGS } from '../figures.js';
+import { Figure, RIGS, detail } from '../figures.js';
 import { LAYER as L, Cuts, Mesher, Wall, clamp, distanceToEdge, inside, rgb, seeded } from '../kit.js';
 import { TownMaterial, stateTexture } from '../materials.js';
 import { MODELS } from './cars.js';
@@ -28,6 +28,7 @@ export class Life extends THREE.Group {
   constructor({ streets, ground, small }, survey, town, terrain, built, skins, { density = 1 } = {}) {
     super();
     Object.assign(this, { survey, terrain, streets, site: built.site, town: built, density, small, actors: [], movers: [], fixtures: [], people: [], placed: [], posts: [], clearings: [], walkers: [], staged: new THREE.Group(), photographers: new THREE.Group(), moving: new THREE.Group(), dress: resident });
+    Object.assign(detail, { coarse: density < 1 ? .7 : 0, year: 2026 }); // fewer sides on phones
     this.rnd = seeded('life2026'); this.state = stateTexture(0); this.signs = new ModernSigns(1024);
     this.material = new TownMaterial(skins, this.state, this.signs.texture, 'gait'); this.plain = new TownMaterial(skins, this.state, this.signs.texture);
     this.hard = hardness(ground.textures[0]); this.loose = hardness(ground.textures[0], 1);
@@ -66,8 +67,8 @@ export class Life extends THREE.Group {
     put({ x: -69.5, z: 34.2, dx: 1, dz: 0 }, 'k5', 0x8c0f18); // the new seal covers the lines west of 8th Street
     // A southbound car alongside Zion, also available through the cemetery panel.
     if (put({ x: -748, z: 176, dx: 0, dz: 1 }, 'sedan', 0x33506e)) this.churchCar = this.fleet.parked.at(-1);
-    // Somebody keeps a supercar out of sight behind Art's Body Shop on F Avenue. It is made up, for visitors to find.
-    if (put({ x: 400, z: -612, dx: 1, dz: 0 }, 'supercar', 0xf26a10)) this.supercar = this.fleet.parked.at(-1);
+    // A supercar waits on the gravel by the lakeside shelter, far out in the park west of town. It is made up, for visitors to find.
+    if (put({ x: -2530, z: -690, dx: 1, dz: 0 }, 'supercar', 0xf26a10)) this.supercar = this.fleet.parked.at(-1);
     by(159, -36, 'pickup', 0xe9eaea); by(250, -36, 'suv', 0x121417); by(261, 5, 'pickup', 0x8a1a1f); by(427, -5, 'suv', 0x54585d); by(488, -35, 'sedan', 0x9a1c22);
     for (const q of drives(this.survey, this.streets, this.site, this.hard)) if (rnd() < (q.garage ? .31 : .26) * density) put(rnd() < .15 ? { ...q, dx: -q.dx, dz: -q.dz } : q);
     for (const q of curbside(this.survey, this.streets)) if (rnd() < .025 * density) put(q);
@@ -125,7 +126,7 @@ export class Life extends THREE.Group {
     let left = Math.round(2 * this.density); const shops = this.survey.buildings.filter((b) => b.faces && /store|bank|office|hall|hotel/.test(b.kind) && Math.abs(b.spot.x) < 420 && Math.abs(b.spot.z) < 420), face = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] };
     for (let i = 0; i < 300 && left > 0; i++) { const b = rnd.pick(shops), n = face[b.faces], x = b.spot.x + n[0] * 60 + rnd.range(-26, 26), z = b.spot.z + n[1] * 60 + rnd.range(-8, 8), e = this.streets.edge(x, z), spot = { x, z, dx: 1, dz: 0, long: 2, wide: 2 }; if (e < 2 || e > 11 || !this.vacant(spot) || [...this.placed, ...STROLLS].some((p) => !apart(p, spot, 1))) continue; const a = rnd() * 6.283; put(rnd.pick(kinds), x, z, Math.cos(a), Math.sin(a)); left--; }
     for (const [name, list] of lists) {
-      const f = new Figure(); resident(f, { outfit: name }); f.fill(); const g = f.geometry(); g.setAttribute('gait', new THREE.BufferAttribute(new Float32Array(f.gait.slice(0, f.n * 3)), 3));
+      const f = new Figure(); f.coarse = detail.coarse; resident(f, { outfit: name }); f.fill(); const g = f.geometry(); g.setAttribute('gait', new THREE.BufferAttribute(new Float32Array(f.gait.slice(0, f.n * 3)), 3));
       g.setAttribute('stride', new THREE.InstancedBufferAttribute(new Float32Array(list.flatMap((q) => (q.path ? [5.6, rnd() * 6] : [0, 0]))), 2));
       const mesh = new THREE.InstancedMesh(g, this.material, list.length); mesh.castShadow = !list.some((q) => q.path); mesh.receiveShadow = true; mesh.frustumCulled = false;
       list.forEach((q, i) => { mesh.setColorAt(i, C.set(q.own)); Object.assign(q, { mesh, index: i }); this.stand(q); }); this.people.push(mesh); this.add(mesh);

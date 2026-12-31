@@ -213,7 +213,11 @@ function dress(m, o, hands) {
   loft(m, TORSO.filter(r => r[0] > 3.3).map(([y, w, d, x = 0]) => [x, y, 0, w, d]), 18, CLOTH, shirt, KEEP);
   loft(m, [[-.03, 4.72, 0, .19, .2], [0, 4.86, 0, .15, .16], [.03, 5.04, 0, .145, .16]], 12, P, shade(rgb(o.skin ?? SKIN), .93), KEEP);
   if (o.collar !== 'none') loft(m, [[-.02, 4.8, 0, .19, .2], [.005, 4.93, 0, .165, .18]], 12, P, shade(shirt, 1.05), KEEP);
-  if (legKind === 'skirt') {
+  if (legKind === 'skirt' && seat) { // over the lap and down from the knees, the shoes showing below
+    legs(m, o, rgb(COLORS.black), true);
+    loft(m, [[-.12, 3.02, 0, .6, .3], [.7, 3.06, 0, .63, .28], [1.42, 3.0, 0, .65, .26], [1.6, 2.82, 0, .65, .2]], 18, CLOTH, legColor, KEEP);
+    loft(m, [[1.58, 2.95, 0, .65, .2], [1.66, 2.25, 0, .67, .23], [1.7, 1.72, 0, .65, .22]], 18, CLOTH, legColor, KEEP);
+  } else if (legKind === 'skirt') {
     part(m, PART.hem);
     wrap(m, [[.95, .92, .86], [1.3, .84, .77], [2.1, .67, .6], [2.8, .55, .47], [3.3, .47, .37], [3.5, .43, .33]], legColor, { sides: 40, folds: .022 });
     for (const s of [-1, 1]) loft(m, [[-.02, 1.3, s * .2, .13, .14], [0, .5, s * .2, .105, .12], [0, .2, s * .2, .11, .15], [.32, .1, s * .22, .1, .08], [.5, .07, s * .23, .04, .04]], 9, P, rgb(COLORS.black), KEEP);

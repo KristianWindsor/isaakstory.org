@@ -197,8 +197,8 @@ const VAN = {
   parts(shell, c) { mirrors(shell, c, [3.0, 3.82, 3.45], [.26, .28, .32]); for (const x of [.55, -.55]) for (const s of [-1, 1]) shell.box([x, 3.14, s * 3.2], [.27, .035, .035], c.swatch('paint')); shell.box([-.1, 1.3, 0], [7.2, .62, 2.0], c.swatch('dark')); },
 };
 
-/** A mid-engined two-seater of the late 2010s, 15 by 6.4 by 3.9 feet on an 8.8-foot wheelbase, with no maker's badge. Somebody keeps one
- *  hidden behind the body shop on F Avenue; it is made up. Low nose, the cabin forward, the engine under a louvered deck behind the seats,
+/** A mid-engined two-seater of the late 2010s, 15 by 6.4 by 3.9 feet on an 8.8-foot wheelbase, with no maker's badge. One waits hidden by
+ *  the lakeside shelter in the park; it is made up. Low nose, the cabin forward, the engine under a louvered deck behind the seats,
  *  exhausts that leave through the deck, a fixed wing and a diffuser. */
 const SUPERCAR = {
   name: 'supercar', cab: { cowl: [2.4, 2.82], head: [.25, 3.8], eye: [-1.05, 3.3], side: 1.12 },

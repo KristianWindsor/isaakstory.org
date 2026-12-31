@@ -138,7 +138,7 @@ export function animal(m, ox, x, z, { yoke = false, phase = 0, saddle = false } 
   for (const s of [-1, 1]) {
     const low = Array.from({ length: 9 }, (_, i) => -1.15 - i / 8 * 1.62).map((u) => { const [yc, , h] = barrel(u); return [u, s * Math.acos(Math.max(-1, Math.min(1, (3.98 - yc) / h)))]; });
     strap(m, x, z, low, .14, LEATHER); // breeching round the quarters
-    strap(m, x, z, Array.from({ length: 7 }, (_, i) => [-1.85, s * i / 6 * low[4][1] * s * s]), .08, LEATHER); // hip strap
+    strap(m, x, z, Array.from({ length: 7 }, (_, i) => [-1.85, i / 6 * low[4][1]]), .08, LEATHER); // hip strap
   }
 }
 
