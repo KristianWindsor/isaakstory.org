@@ -6,13 +6,16 @@
 import * as THREE from '/eureka/vendor/three-0.188.0.min.js';
 import { smooth } from './geo.js';
 import { shared } from './lines.js';
-import { TILE, BIAS, Tiles, tileBox, mercator, sheet } from './relief.js';
+import { TILE, Tiles, tileBox, mercator, sheet } from './relief.js';
 
-export const WINDOW = 64, LEVELS = 8;
+export const WINDOW = 64, LEVELS = 10;
 const SLOT = TILE + 2; // one texel of the neighbors on each side, so that filtering shows no seams
 const NONE = 255;
 const SHEETS = 12; // sheets held on the GPU at once, about 7 MB each
-const KEEP = 4; // sheets kept after use, for a quick return
+const KEEP = 4; // of those, sheets kept after use for a quick return
+const ROOM = .7; // the share of the atlas that one view may fill
+const FINER = 3; // levels of finer tiles that stand in while coarser ones are baked
+const HURRY = .0015; // views per millisecond: moving faster, the globe downloads nothing new
 const LOADS = 6; // downloads at once
 const FADE = 250; // milliseconds in which a new tile fades in
 
@@ -30,8 +33,8 @@ export const BASE = /* glsl */`
 // latitude), where `merc` is the Mercator y and `px` the kilometers one pixel covers.
 export const TERRAIN = /* glsl */`
     // uLevels: the lowest and highest level a pixel may ask for, the last level of the table, and the
-    // width of the atlas, which is 0 while no tile has been baked
-    uniform sampler2D uAtlas, uPage; uniform vec4 uLevels; uniform vec2 uOrigin[${LEVELS}];
+    // width of the atlas, which is 0 while no tile has been baked. uBias as in Tiles.plan().
+    uniform sampler2D uAtlas, uPage; uniform vec4 uLevels; uniform vec2 uOrigin[${LEVELS}]; uniform float uBias;
     float tileShade(vec4 entry, vec2 n) {
         vec2 slot = floor(entry.rg * 255. + .5), local = fract(n * exp2(floor(entry.b * 255. + .5)));
         return texture2D(uAtlas, (slot * ${SLOT}. + 1. + local * ${TILE}.) / uLevels.w).r;
@@ -49,14 +52,18 @@ export const TERRAIN = /* glsl */`
         if (uLevels.w == 0. || abs(at.y) > 80.) return base(at);
         // The level whose texels match the pixel, as in Tiles.plan() in relief.js
         float size = px / (111.195 * cos(radians(at.y)));
-        float z = clamp(floor(log2(360. / (${TILE}. * size)) + ${BIAS} + .5), uLevels.x, uLevels.y);
+        float z = clamp(floor(log2(360. / (${TILE}. * size)) + uBias + .5), uLevels.x, uLevels.y);
         vec2 n = vec2(at.x + 180., merc + 180.) / 360.;
         ivec2 cell = cellAt(z, n);
         vec4 entry = cell.x < 0 ? vec4(1.) : texelFetch(uPage, cell, 0);
-        // Zooming out, the finer tiles stand in until the coarser ones are baked
-        if (entry.b == 1. && z < uLevels.z) {
-            cell = cellAt(z + 1., n);
-            entry = cell.x < 0 ? vec4(1.) : texelFetch(uPage, cell, 0);
+        // Zooming out, finer tiles stand in until the tiles of this level are baked
+        for (int k = 1; k <= ${FINER}; k++) {
+            float level = entry.b == 1. ? -1. : floor(entry.b * 255. + .5);
+            if (level >= z || z + float(k) > uLevels.z) break;
+            ivec2 finer = cellAt(z + float(k), n);
+            if (finer.x < 0) break;
+            vec4 other = texelFetch(uPage, finer, 0);
+            if (other.b < 1. && floor(other.b * 255. + .5) > level) { entry = other; cell = finer; }
         }
         if (entry.b == 1.) return base(at);
         float shade = tileShade(entry, n);
@@ -125,7 +132,7 @@ export class Terrain {
         this.page = new THREE.DataTexture(new Uint8Array(WINDOW * LEVELS * WINDOW * 2 * 4), WINDOW * LEVELS, WINDOW * 2);
         this.page.magFilter = this.page.minFilter = THREE.NearestFilter;
         this.uniforms = {
-            uAtlas: { value: null }, uPage: { value: this.page }, uLevels: { value: new THREE.Vector4() },
+            uAtlas: { value: null }, uPage: { value: this.page }, uLevels: { value: new THREE.Vector4() }, uBias: { value: 0 },
             uOrigin: { value: Array.from({ length: LEVELS }, () => new THREE.Vector2()) },
         };
         fetch(import.meta.resolve('/globe/data/relief.json')).then(r => {
@@ -173,14 +180,15 @@ export class Terrain {
     layer(i) {
         if (!this.layers[i]) {
             const mesh = quads(new THREE.ShaderMaterial({
-                uniforms: { uImage: { value: null }, uBox: { value: new THREE.Vector4() }, uFeather: { value: .13 } },
+                uniforms: { uImage: { value: null }, uBox: { value: new THREE.Vector4() }, uFeather: { value: .13 }, uFade: { value: new THREE.Vector4() } },
                 vertexShader: bakeVertex, transparent: true, depthTest: false, depthWrite: false,
                 // A sheet fades out toward its edges over the coarser ones beneath it, as the land shader did when
                 // it read the sheets itself. The image is stored as decoded, top row first.
                 fragmentShader: /* glsl */`precision highp float;
-                    varying vec2 vXY; uniform sampler2D uImage; uniform vec4 uBox; uniform float uFeather;
+                    varying vec2 vXY; uniform sampler2D uImage; uniform vec4 uBox, uFade; uniform float uFeather;
                     void main() {
-                        vec2 t = (vXY - uBox.xy) / (uBox.zw - uBox.xy), m = min(t, 1. - t);
+                        // uFade is 0 for an edge at the date line, which doesn't fade
+                        vec2 t = (vXY - uBox.xy) / (uBox.zw - uBox.xy), m = min(mix(vec2(1.), t, uFade.xy), mix(vec2(1.), 1. - t, uFade.zw));
                         gl_FragColor = vec4(texture2D(uImage, vec2(t.x, 1. - t.y)).r, 0., 0., smoothstep(0., uFeather, min(m.x, m.y)));
                     }`,
             }));
@@ -236,7 +244,12 @@ export class Terrain {
             const job = this.jobs.get(id);
             this.jobs.delete(id);
             if (!job) return;
-            if (error) return job.reject(new Error(error));
+            if (error) {
+                // A browser that can't decode in a worker decodes on the page from now on
+                console.warn('Relief decoded on the page:', error);
+                this.retire();
+                return this.decode(job.blob).then(job.resolve, job.reject);
+            }
             // DataTextures are stored as given, top row first
             const texture = new THREE.DataTexture(gray, width, height, THREE.RedFormat, THREE.UnsignedByteType);
             texture.unpackAlignment = 1;
@@ -245,13 +258,16 @@ export class Terrain {
             job.resolve(texture);
         };
         // A browser may block the worker: decode here instead
-        this.decoder.onerror = () => {
-            this.decoder.terminate();
-            this.decoder = null;
-            for (const job of this.jobs.values()) this.decode(job.blob).then(job.resolve, job.reject);
-            this.jobs.clear();
-        };
+        this.decoder.onerror = () => this.retire();
         return this.decoder;
+    }
+
+    retire() {
+        this.decoder?.terminate();
+        this.decoder = null;
+        const jobs = [...this.jobs.values()];
+        this.jobs.clear();
+        for (const job of jobs) this.decode(job.blob).then(job.resolve, job.reject);
     }
 
     /** A sheet's image as a texture of one channel, which keeps the GPU's copy small, top row first */
@@ -328,13 +344,17 @@ export class Terrain {
                 x + (c - box[0]) / (box[2] - box[0]) * SLOT, y + (d - box[1]) / (box[3] - box[1]) * SLOT];
             push(this.backdrop, [x, y, x + SLOT, y + SLOT], box);
             for (const item of sources) {
-                // Only the part over the tile, so that it stays inside the tile's place in the atlas
-                const b = item.box, area = [Math.max(b[0], box[0]), Math.max(b[1], box[1]), Math.min(b[2], box[2]), Math.min(b[3], box[3])];
+                // Only the part over the tile, so that it stays inside the tile's place in the atlas. At the date
+                // line the edge of the sheet carries on into the tile's border.
+                const b = item.box, west = item.fade[0] ? b[0] : -Infinity, east = item.fade[2] ? b[2] : Infinity;
+                const area = [Math.max(west, box[0]), Math.max(b[1], box[1]), Math.min(east, box[2]), Math.min(b[3], box[3])];
                 if (area[0] >= area[2] || area[1] >= area[3]) continue;
                 if (!sheets.has(item)) sheets.set(item, []);
                 sheets.get(item).push([texel(area), area]);
             }
-            this.resident.set(tile.key, { ...tile, slot, col, row, baked: time, used: this.frame });
+            // A tile fades in over coarser ones, but not over finer ones that stood in for it
+            const finer = [...this.resident.values()].some(r => r.z > tile.z && r.x >> (r.z - tile.z) === tile.x && r.y >> (r.z - tile.z) === tile.y);
+            this.resident.set(tile.key, { ...tile, slot, col, row, baked: finer ? -Infinity : time, used: this.frame });
         }
         finish(this.backdrop);
         // Every tile lists its sheets coarsest first, so one order for all of them keeps each tile's order
@@ -349,6 +369,7 @@ export class Terrain {
             u.uImage.value = item.texture;
             u.uBox.value.fromArray(item.box);
             u.uFeather.value = item.feather;
+            u.uFade.value.fromArray(item.fade);
         });
         const autoClear = renderer.autoClear, target = renderer.getRenderTarget();
         renderer.autoClear = false;
@@ -365,9 +386,18 @@ export class Terrain {
         this.attach(renderer);
         // The same view needs the same tiles
         const { lon, lat, span, tilt } = view.now, f = view.free, key = [lon, lat, span, tilt, f.x, f.y, f.width, f.height, shared.uPixel.value].join();
-        if (this.shown?.key !== key) this.shown = { key, ...this.tiles.plan(this.sample(view)) };
-        const { tiles, low, high } = this.shown;
+        if (this.shown?.key !== key) this.shown = { key, ...this.tiles.plan(this.sample(view), Math.floor(ROOM * this.columns ** 2)) };
+        const { tiles, low, high, bias } = this.shown;
         this.used = tiles.length > 0;
+        this.uniforms.uBias.value = bias;
+        // A flight or a fast swipe would download the sheets of every view on the way. Wait until it slows.
+        const last = this.last, moved = last ? Math.abs(Math.log(span / last.span)) + Math.hypot(((lon - last.lon + 540) % 360 - 180) * Math.cos(lat * Math.PI / 180), lat - last.lat) * 111.195 / span : 0;
+        const hurry = last && time > last.time && moved / (time - last.time) > HURRY;
+        this.last = { lon, lat, span, time };
+        if (hurry) {
+            clearTimeout(this.settle);
+            this.settle = setTimeout(this.redraw, 150);
+        }
         // The sheets that the most wanted tiles still need, up to what the GPU may hold
         const wanted = new Set(), waiting = [];
         for (const t of tiles) {
@@ -382,7 +412,7 @@ export class Terrain {
         }
         for (const item of wanted) {
             item.wanted = time;
-            if (!item.texture && !item.request && !item.failed && this.loading < LOADS) this.load(item);
+            if (!hurry && !item.texture && !item.request && !item.failed && this.loading < LOADS) this.load(item);
         }
         // Bake the most wanted tiles whose sheets have all arrived
         const batch = [];
@@ -398,17 +428,17 @@ export class Terrain {
             // Come back for the tiles that wait, once these have made room for their sheets
             if (tiles.some(t => !this.resident.has(t.key))) this.redraw();
         }
-        // Let go of the sheets that no tile waits for, keeping the few used last
+        // Let go of the sheets that no tile waits for, keeping the few used last if there is room
         const idle = this.tiles.sheets.filter(s => (s.texture || s.request) && !wanted.has(s));
         for (const item of idle) if (item.request) this.drop(item);
         const kept = idle.filter(s => s.texture).sort((a, b) => b.wanted - a.wanted);
-        for (const item of kept.slice(KEEP)) this.drop(item);
+        for (const item of kept.slice(Math.max(0, Math.min(KEEP, SHEETS - wanted.size)))) this.drop(item);
         this.table(view, low, high, time);
     }
 
     /** Fill the table: at each level, a cell names the finest baked tile of that level or coarser */
     table(view, low, high, time) {
-        const top = Math.min(high + 1, low + LEVELS - 1);
+        const top = Math.min(high + FINER, low + LEVELS - 1);
         const data = this.page.image.data, origins = this.uniforms.uOrigin.value, row = WINDOW * LEVELS * 4;
         const cx = (view.now.lon + 180) / 360, cy = (mercator(Math.max(-85, Math.min(85, view.now.lat))) + 180) / 360;
         const corner = Array.from({ length: LEVELS }, (_, w) => {

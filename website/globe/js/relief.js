@@ -6,21 +6,28 @@ import { smooth } from './geo.js';
 export const SLOTS = 6;
 export const mercator = lat => Math.asinh(Math.tan(lat * Math.PI / 180)) * 180 / Math.PI;
 
-// A sheet fades into the coarser ones beneath it over this part of its width at each edge.
+// A sheet fades into the coarser ones beneath it over this part of its width at each edge, but not at the
+// date line, where the sheet on the other side goes on.
 const FEATHER = .13;
 
 export function sheet(entry) {
     const { bounds: [w, s, e, n], width = 1, feather = FEATHER } = entry;
     const box = [w, mercator(s), e, mercator(n)];
-    const fx = feather * (e - w), fy = feather * (box[3] - box[1]);
-    return { ...entry, box, feather, inner: [w + fx, box[1] + fy, e - fx, box[3] - fy], resolution: (e - w) / width };
+    const fade = [w > -179.999 ? 1 : 0, 1, e < 179.999 ? 1 : 0, 1];
+    // Where the sheet shows at least at 95%, and at least at half strength
+    const within = share => {
+        const fx = share * feather * (e - w), fy = share * feather * (box[3] - box[1]);
+        return [w + fade[0] * fx, box[1] + fy, e - fade[2] * fx, box[3] - fy];
+    };
+    return { ...entry, box, feather, fade, inner: within(.87), half: within(.5), resolution: (e - w) / width };
 }
 
 // ---- Tiles. The relief in view is baked from the sheets into the tiles of a Web Mercator quadtree. Each
 // tile has TILE × TILE texels, chosen so that one texel covers about one pixel of the screen. Coordinates
 // are "mercator degrees": longitude, and the Mercator y of the latitude in the same units.
 export const TILE = 254, DEEPEST = 13;
-// Leans toward the finer level, so that hills stay sharp. The land shader uses the same rule.
+// Leans toward the finer level, so that hills stay sharp. A screen too large for the atlas gets coarser
+// tiles. The land shader gets the same number.
 export const BIAS = .2;
 /** Mercator degrees per texel of a tile at level z */
 export const texel = z => 360 / (TILE * 2 ** z);
@@ -76,8 +83,8 @@ export class Tiles {
         let best = Infinity;
         for (const item of this.near(x, y)) {
             if (item.failed || item.resolution >= best) continue;
-            const [w, s, e, n] = item.box, fx = (e - w) * item.feather / 2, fy = (n - s) * item.feather / 2;
-            if (x > w + fx && x < e - fx && y > s + fy && y < n - fy) best = item.resolution;
+            const [w, s, e, n] = item.half;
+            if (x > w && x < e && y > s && y < n) best = item.resolution;
         }
         return best;
     }
@@ -89,9 +96,10 @@ export class Tiles {
     }
 
     /**
-     * The sheets a tile is baked from, coarsest first, or null if no sheet reaches it. It takes the coarsest
-     * sheets that are still as fine as the tile, and the coarser ones beneath them, leaving out any sheet that
-     * finer ones hide completely, and the much finer sheets, whose detail the tile couldn't hold.
+     * The sheets a tile is baked from, coarsest first, or null if no sheet reaches it. Each part of the tile
+     * takes the coarsest sheet that is still as fine as the tile, or else the finest one there is, and the
+     * coarser ones beneath where it fades. A sheet that others hide, or one much finer than the tile, whose
+     * detail the tile couldn't hold, is left out.
      */
     sources(z, x, y) {
         const key = tileKey(z, x, y);
@@ -107,32 +115,44 @@ export class Tiles {
                 }
             }
         }
-        let fine = 0;
-        for (const item of candidates) if (item.resolution <= size * 1.05 && item.resolution > fine) fine = item.resolution;
+        // First the sheets as fine as the tile, the coarsest level first, the finer sheet of one level first,
+        // then the coarser sheets, finest first
+        const enough = item => item.resolution <= size * 1.05, level = item => Math.round(Math.log2(item.resolution));
+        const order = candidates.sort((a, b) => enough(b) - enough(a)
+            || (enough(a) && level(b) - level(a)) || a.resolution - b.resolution);
         const used = [];
         let open = [box];
-        for (const item of candidates.filter(c => c.resolution >= fine / 1.3).sort((a, b) => a.resolution - b.resolution)) {
+        for (const item of order) {
             if (!open.some(r => overlaps(r, item.box))) continue;
             used.push(item);
             open = subtract(open, item.inner);
             if (!open.length) break;
         }
-        const result = used.length ? used.reverse() : null;
+        // Drawn coarsest first, so that the finer sheets lie on top
+        const result = used.length ? used.sort((a, b) => b.resolution - a.resolution || (a.name < b.name ? -1 : 1)) : null;
         this.cache.set(key, result);
         return result;
     }
 
     /**
      * The tiles that a view needs, from points of the screen: `x` and `y` in mercator degrees, `size` the
-     * mercator degrees that one pixel covers there, and `weight` how much the point matters.
-     * Returns the tiles with their weights, and the range of levels the pixels ask for.
+     * mercator degrees that one pixel covers there, and `weight` how much the point matters. Coarser tiles
+     * if there are more than `room`. Returns the tiles, most wanted first, the range of levels the pixels ask
+     * for, and the bias that chose them.
      */
-    plan(points) {
+    plan(points, room = Infinity) {
+        for (let bias = BIAS; ; bias--) {
+            const result = this.planned(points, bias);
+            if (result.tiles.length <= room || bias < BIAS - 4) return result;
+        }
+    }
+
+    planned(points, bias) {
         const tiles = new Map();
         let low = DEEPEST, high = 0;
         for (const { x, y, size, weight } of points) {
             if (!(size > 0)) continue;
-            const want = Math.min(DEEPEST, Math.max(0, Math.floor(levelOf(size) + BIAS + .5)));
+            const want = Math.min(DEEPEST, Math.max(0, Math.floor(levelOf(size) + bias + .5)));
             low = Math.min(low, want);
             high = Math.max(high, want);
             const z = Math.min(want, this.deepest(x, y));
@@ -142,7 +162,7 @@ export class Tiles {
             if (tile) tile.weight += weight;
             else if (this.sources(z, tx, ty)) tiles.set(key, { key, z, x: tx, y: ty, weight });
         }
-        return { tiles: [...tiles.values()].sort((a, b) => b.weight - a.weight), low: Math.min(low, high), high };
+        return { tiles: [...tiles.values()].sort((a, b) => b.weight - a.weight), low: Math.min(low, high), high, bias };
     }
 
     /** Call when a sheet fails, so that tiles are planned without it */

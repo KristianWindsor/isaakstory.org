@@ -277,17 +277,17 @@ for (const p of journey.places) {
     check(near.length <= SLOTS && near.some(({ item, alpha }) => alpha > .9 && inside(item.bounds, p.at)), p.id + ': missing close-up map');
     check(near.every(({ item }, i) => !i || item.resolution <= near[i - 1].item.resolution), p.id + ': detail drawn behind coarse map');
 }
-// The relief is baked into tiles. Plan a view looking straight down, as the page samples it: a screen of
-// 1200 × 800 pixels at twice the density, so that `span` kilometers fill 1040 of its 1200 pixels.
-function plan({ lon, lat, span }) {
-    const points = [], km = span / 1040 / 2;
-    for (let j = 0; j <= 22; j++) for (let i = 0; i <= 33; i++) {
-        const dx = (i / 33 - .5) * 1200 * 2 * km, dy = (j / 22 - .5) * 800 * 2 * km;
+// The relief is baked into tiles. Plan a view looking straight down, as the page samples it: by default a
+// screen of 1200 × 800 pixels at twice the density, so that `span` kilometers fill 1040 of its 1200 pixels.
+function plan({ lon, lat, span }, { width = 1200, height = 800, room = Infinity } = {}) {
+    const points = [], km = span / Math.min(width, height * 1.3) / 2, nx = Math.ceil(width / 36), ny = Math.ceil(height / 36);
+    for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) {
+        const dx = (i / nx - .5) * width * 2 * km, dy = (j / ny - .5) * height * 2 * km;
         const y = lat + dy / 111.195, x = lon + dx / (111.195 * Math.cos(lat * Math.PI / 180));
         if (Math.abs(y) > 80 || Math.abs(x - lon) > 90) continue;
         points.push({ x, y: mercator(y), size: km / (111.195 * Math.cos(y * Math.PI / 180)), weight: 1 });
     }
-    return tiles.plan(points).tiles.map(t => ({ ...t, sources: tiles.sources(t.z, t.x, t.y) }));
+    return tiles.plan(points, room).tiles.map(t => ({ ...t, sources: tiles.sources(t.z, t.x, t.y) }));
 }
 /** The tile that a view bakes for a pixel at a point, with its sheets, or undefined */
 function tileAt({ span }, [lon, lat]) {
@@ -303,11 +303,27 @@ const covers = (item, [lon, lat]) => {
     return inside([w + fx, s + fy, e - fx, n - fy], [lon, y]);
 };
 check(plan({ lon: 29, lat: 46, span: 12600 }).every(t => t.sources.every(s => s.name.startsWith('world-4'))), 'the world view should use only the world sheets');
+// A view may fill 70% of the atlas: of 16 × 16 tiles, or 8 × 8 where the GPU can't make one 4,096 texels wide.
+// A large screen, such as a 5K display, gets coarser tiles.
 for (const view of [{ lon: -105.5, lat: 39, span: 600 }, { lon: 21, lat: 50.6, span: 1900 }, { lon: -25, lat: 38, span: 12600 }, { lon: -99, lat: 45, span: 75 }]) {
-    const planned = plan(view);
-    // Two screens' worth fits the atlas of 16 × 16 tiles, the smallest one the page makes, 2048 texels wide
-    check(planned.length <= 120, `${JSON.stringify(view)}: ${planned.length} tiles are too many`);
-    check(planned.every(t => t.sources.length <= 12), `${JSON.stringify(view)}: a tile needs more sheets than the GPU holds`);
+    for (const screen of [{}, { width: 2560, height: 1440 }]) for (const room of [179, 44]) {
+        const planned = plan(view, { ...screen, room });
+        check(planned.length && planned.length <= room, `${JSON.stringify(view)}: ${planned.length} tiles for an atlas with room for ${room}`);
+    }
+    check(plan(view).every(t => t.sources.length <= 12), `${JSON.stringify(view)}: a tile needs more sheets than the GPU holds`);
+}
+// Each part of a tile gets the coarsest sheet as fine as the tile, or else the finest there is
+for (const [lon, lat, span] of [[29, 46.5, 820], [-105.5, 39, 600], [-122, 47, 900], [-99.5, 45.8, 150]]) {
+    for (const t of plan({ lon, lat, span })) {
+        const size = 360 / (254 * 2 ** t.z);
+        for (let i = 1; i < 4; i++) for (let j = 1; j < 4; j++) {
+            const at = [(t.x + i / 4) * 360 / 2 ** t.z - 180, (t.y + j / 4) * 360 / 2 ** t.z - 180];
+            const shows = list => list.filter(item => inside(item.inner, at));
+            const best = shows(tiles.near(...at).filter(item => item.resolution >= size / 6)).reduce((a, b) => Math.min(a, b.resolution <= size * 1.05 ? Math.max(b.resolution, size / 1.05) : b.resolution), Infinity);
+            const got = Math.min(...shows(t.sources).map(item => item.resolution));
+            check(!(got > best * 1.3), `tile ${t.z}/${t.x}/${t.y} shows ${got.toFixed(5)}° at ${at.map(v => v.toFixed(2))} where ${best.toFixed(5)}° would do`);
+        }
+    }
 }
 for (const p of journey.places) {
     const tile = tileAt({ lon: p.at[0], lat: p.at[1], span: 75 }, p.at);
