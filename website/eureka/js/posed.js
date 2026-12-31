@@ -9,6 +9,8 @@ const COLORS = {
   black: 0x24211f, charcoal: 0x37363a, grey: 0x74706a, pale: 0xa9a294, white: 0xe6dfd0, cream: 0xd8c9a8,
   brown: 0x54402f, tan: 0x937a58, olive: 0x5b5640, navy: 0x2f3542, denim: 0x55657a, blue: 0x66788c,
   rust: 0x7c4a34, plum: 0x4d3a42, straw: 0xc3a468,
+  // Not a color: figures.js tints what is "own" for each person of a crowd, as their coat or dress.
+  own: 0xff00ff,
 };
 const SKIN = 0xc4926f, KEEP = .985, P = L.paint, CLOTH = L.stucco, TAU = Math.PI * 2;
 // Closest to the skin, from hip to collar: height, half-width, half-depth, forward.
@@ -109,7 +111,7 @@ function hat(m, text, hair) {
 
 /** Skull, features, hair and hat about the neck. `turn` is the head's turn toward its right. */
 function head(m, o) {
-  const skin = rgb(SKIN), hair = words((o.hair || 'brown') + ' hair')[1], dark = rgb(0x2b211b);
+  const skin = rgb(o.skin ?? SKIN), hair = words((o.hair || 'brown') + ' hair')[1], dark = rgb(0x2b211b);
   loft(m, [[.09, 4.9, 0, .09, .1], [.085, 4.945, 0, .145, .165], [.065, 5.05, 0, .19, .225], [.045, 5.18, 0, .222, .262],
     [.02, 5.36, 0, .24, .295], [0, 5.52, 0, .235, .295], [-.01, 5.64, 0, .185, .235], [-.015, 5.71, 0, .06, .07]], 16, P, skin, KEEP);
   loft(m, [[.305, 5.4, 0, .03, .02], [.335, 5.31, 0, .036, .035], [.36, 5.245, 0, .05, .04], [.32, 5.195, 0, .035, .025]], 7, P, shade(skin, 1.02), KEEP);
@@ -119,16 +121,20 @@ function head(m, o) {
     ball(m, -.02, 5.29, s * .243, .025, .075, .045, shade(skin, .92));
   }
   if (!m.coarse) bar(m, [.302, 5.098, -.062], [.302, 5.098, .062], .014, shade(skin, .58));
+  else if (m.eyes) for (const s of [-1, 1]) ball(m, .275, 5.37, s * .098, .03, .022, .02, dark); // the everyday town's people keep their eyes in less detail
   const beard = o.beard || '';
   if (/moustache|goatee|full/.test(beard)) for (const s of [-1, 1]) loft(m, [[.325, 5.155, 0, .032, .03], [.318, 5.148, s * .07, .032, .028],
     [.275, 5.115, s * .145, .012, .012]], 6, CLOTH, shade(hair, .8), KEEP, { across: [0, 1, 0] });
   if (beard === 'goatee') loft(m, [[.29, 5.05, 0, .06, .035], [.28, 4.95, 0, .075, .045], [.23, 4.84, 0, .03, .03]], 8, CLOTH, hair, KEEP);
   if (beard === 'full') wrap(m, [[4.8, .1, .14, .13, -1.9, 1.9], [4.92, .18, .205, .09, -1.9, 1.9], [5.06, .212, .25, .06, -1.8, 1.8],
     [5.17, .235, .275, .045, -1.7, 1.7]], shade(hair, .9), { sides: 14 });
+  // A woman pins her hair up in a bun unless `hairdo` says `long` (to the shoulders) or `tail` (a ponytail).
   if (o.woman) {
     wrap(m, [[5.02, .2, .19, -.08, .95, TAU - .95], [5.2, .262, .29, -.03, .85, TAU - .85], [5.42, .272, .325, -.01, .62, TAU - .62], [5.58, .25, .31, 0, .1, TAU - .1],
       [5.7, .16, .21, -.01], [5.75, .03, .04, -.01]], hair, { sides: 16 });
-    ball(m, -.33, 5.38, 0, .14, .13, .12, shade(hair, .9), CLOTH);
+    if (o.hairdo === 'long') wrap(m, [[4.62, .27, .14, -.16, 1.75, TAU - 1.75], [4.85, .3, .2, -.12, 1.5, TAU - 1.5], [5.1, .29, .27, -.08, 1.2, TAU - 1.2], [5.3, .28, .3, -.04, 1.1, TAU - 1.1]], hair, { sides: 12 });
+    else if (o.hairdo === 'tail') loft(m, [[-.27, 5.5, 0, .07], [-.38, 5.36, 0, .085], [-.4, 5.05, 0, .075], [-.34, 4.78, 0, .03]], 7, CLOTH, hair, KEEP);
+    else ball(m, -.33, 5.38, 0, .14, .13, .12, shade(hair, .9), CLOTH);
   } else wrap(m, [[5.06, .2, .2, -.05, 1.25, TAU - 1.25], [5.2, .238, .268, -.01, 1.35, TAU - 1.35], [5.4, .252, .306, 0, 1.12, TAU - 1.12], [5.54, .246, .305, 0, .75, TAU - .75],
     [5.66, .18, .235, -.01, .5, TAU - .5], [5.725, .05, .06, -.01]], hair, { sides: 16 });
   if (o.hat) hat(m, o.hat, hair);
@@ -149,17 +155,20 @@ const POSES = {
   folded: [[.52, 3.3, .2], [-.25, -.4, 1], [.15, -.1, -1]], chin: [[.44, 4.56, .2], [.25, -1, .55], [.05, .75, -.45]],
   lap: [[1, 3.42, .22], [-.3, -.4, 1], [.8, -.1, -.4]], reins: [[1.12, 3.78, .3], [-.3, -.6, .8], [.9, .1, -.25]],
 };
-function arm(m, s, pose, sleeve, cuff, width, bare) {
-  const skin = rgb(SKIN), shoulder = [-.02, 4.5, s * .6];
+function arm(m, s, pose, sleeve, cuff, width, bare, short = false, tone = SKIN) {
+  const skin = rgb(tone), shoulder = [-.02, 4.5, s * .6];
   let [wrist, pole, hand] = Array.isArray(pose) ? [pose, [-.35, -1, s * .5], null] : POSES[pose].map((q, i) => q && [q[0], q[1], q[2] * s]);
   let mid; [mid, wrist] = elbow(shoulder, wrist, pole);
   const along = wrist.map((q, i) => q - mid[i]), l = Math.hypot(...along);
   if (!hand && Array.isArray(pose)) hand = along;
   const at = (a, b, t) => a.map((q, i) => lerp(q, b[i], t)), across = Math.abs(along[2]) > l * .8 ? [1, 0, 0] : [0, 0, 1];
   const ring = (p, r, q = r) => [...p, r, q], w = width;
-  loft(m, [ring([shoulder[0], shoulder[1] + .1, shoulder[2] - s * .14], .12 + w, .15 + w), ring(shoulder, .185 + w, .2 + w), ring(at(shoulder, mid, .5), .165 + w, .175 + w),
+  if (short) {
+    loft(m, [ring([shoulder[0], shoulder[1] + .1, shoulder[2] - s * .14], .12 + w, .15 + w), ring(shoulder, .185 + w, .2 + w), ring(at(shoulder, mid, .45), .17 + w, .18 + w), ring(at(shoulder, mid, .5), .14, .15)], 10, CLOTH, sleeve, KEEP, { across });
+    loft(m, [ring(at(shoulder, mid, .4), .12, .13), ring(mid, .1, .105), ring(at(mid, wrist, .5), .09, .095), ring(at(mid, wrist, .93), .072, .076)], 8, P, skin, KEEP, { across });
+  } else loft(m, [ring([shoulder[0], shoulder[1] + .1, shoulder[2] - s * .14], .12 + w, .15 + w), ring(shoulder, .185 + w, .2 + w), ring(at(shoulder, mid, .5), .165 + w, .175 + w),
     ring(mid, .142 + w, .15 + w), ring(at(mid, wrist, .5), .128 + w, .135 + w), ring(at(mid, wrist, .93), .105 + w, .112 + w)], 10, CLOTH, sleeve, KEEP, { across });
-  if (cuff) loft(m, [ring(at(mid, wrist, .88), .098, .105), ring(wrist, .096, .102)], 9, P, cuff, KEEP, { across });
+  if (cuff && !short) loft(m, [ring(at(mid, wrist, .88), .098, .105), ring(wrist, .096, .102)], 9, P, cuff, KEEP, { across });
   // A hand in a pocket is still there, so that it can come out.
   const seen = hand ? 1 : .01;
   hand ??= [0, -1, 0];
@@ -169,19 +178,27 @@ function arm(m, s, pose, sleeve, cuff, width, bare) {
   loft(m, [skinned(tip(.05), .035), skinned(thumb, .036), skinned(thumb.map((q, i) => q + u[i] * .13 * seen), .022)], 6, P, c, KEEP, { across });
 }
 
-function legs(m, o, color, seat) {
-  const wide = o.feet ?? .27, shoe = rgb(COLORS[o.shoes] ?? COLORS.black);
+function legs(m, o, color, seat, shorts = false) {
+  const wide = o.feet ?? .27, shoe = rgb(COLORS[o.shoes] ?? COLORS.black), skin = rgb(o.skin ?? SKIN);
   loft(m, [[0, 2.74, 0, .3, .2], [0, 2.88, 0, .47, .335], [0, 3.2, 0, .5, .368], [0, 3.5, 0, .485, .36]], 18, CLOTH, color, KEEP);
   for (const s of [-1, 1]) {
     const step = s * (o.step || 0), z = s * wide;
     if (!seat) part(m, PART.leg + (s > 0));
+    if (o.astride) { // down the flanks of a horse, each foot in a stirrup
+      loft(m, [[0, 2.98, s * .3, .3, .28], [.28, 2.75, s * .83, .26, .24], [.74, 2.1, s * 1.06, .21, .2], [.5, 1.6, s * 1.12, .18, .17], [.33, .86, s * 1.1, .14, .14]], 10, CLOTH, color, KEEP);
+      loft(m, [[.19, .88, s * 1.1, .16, .16], [.43, .84, s * 1.1, .17, .15], [.88, .85, s * 1.1, .11, .08]], 8, P, shoe, KEEP);
+      continue;
+    }
     if (seat) {
       loft(m, [[-.05, 2.95, s * .25, .3, .27], [.75, 3.02, s * .32, .26, .24], [1.42, 3.02, s * .36, .2, .2], [1.52, 2.7, s * .36, .185, .19],
         [1.56, 1.72, s * .37, .15, .16]], 10, CLOTH, color, KEEP);
       loft(m, [[1.42, 1.7, s * .37, .13, .13], [1.6, 1.55, s * .37, .14, .12], [1.98, 1.5, s * .4, .13, .08], [2.12, 1.49, s * .4, .05, .04]], 9, P, shoe, KEEP);
       continue;
     }
-    loft(m, [[0, 3.08, s * .23, .27, .33], [0, 2.78, s * .245, .28, .345], [.02 + step * .4, 2.2, lerp(s * .25, z, .45), .24, .27], [.05 + step * .7, 1.55, lerp(s * .25, z, .75), .2, .215],
+    if (shorts) { // to the knee, and bare below
+      loft(m, [[0, 3.08, s * .23, .27, .33], [0, 2.78, s * .245, .28, .345], [.02 + step * .4, 2.2, lerp(s * .25, z, .45), .25, .28], [.04 + step * .6, 1.78, lerp(s * .25, z, .68), .23, .25]], 12, CLOTH, color, KEEP);
+      loft(m, [[.04 + step * .6, 1.85, lerp(s * .25, z, .68), .15, .16], [.05 + step * .7, 1.55, lerp(s * .25, z, .75), .14, .15], [step * .85, 1.05, lerp(s * .25, z, .92), .135, .15], [step * .9, .55, z, .095, .1], [step, .2, z * 1.02, .08, .09]], 9, P, skin, KEEP);
+    } else loft(m, [[0, 3.08, s * .23, .27, .33], [0, 2.78, s * .245, .28, .345], [.02 + step * .4, 2.2, lerp(s * .25, z, .45), .24, .27], [.05 + step * .7, 1.55, lerp(s * .25, z, .75), .2, .215],
       [step * .9, .8, z, .175, .195], [step, .2, z * 1.02, .165, .19]], 12, CLOTH, color, KEEP);
     loft(m, [[step - .2, .1, z, .1, .09], [step - .1, .16, z, .14, .15], [step + .14, .16, z + s * .02, .14, .145], [step + .4, .105, z + s * .06, .15, .095],
       [step + .6, .08, z + s * .08, .125, .07], [step + .69, .06, z + s * .085, .05, .04]], 10, P, shoe, KEEP);
@@ -194,14 +211,14 @@ function dress(m, o, hands) {
   const [legKind, legColor] = words(o.legs || 'charcoal trousers'), shirt = words((o.shirt || 'white') + ' shirt')[1];
   const [coatKind, coat] = o.coat ? words(o.coat) : [], seat = !!o.seated;
   loft(m, TORSO.filter(r => r[0] > 3.3).map(([y, w, d, x = 0]) => [x, y, 0, w, d]), 18, CLOTH, shirt, KEEP);
-  loft(m, [[-.03, 4.72, 0, .19, .2], [0, 4.86, 0, .15, .16], [.03, 5.04, 0, .145, .16]], 12, P, shade(rgb(SKIN), .93), KEEP);
+  loft(m, [[-.03, 4.72, 0, .19, .2], [0, 4.86, 0, .15, .16], [.03, 5.04, 0, .145, .16]], 12, P, shade(rgb(o.skin ?? SKIN), .93), KEEP);
   if (o.collar !== 'none') loft(m, [[-.02, 4.8, 0, .19, .2], [.005, 4.93, 0, .165, .18]], 12, P, shade(shirt, 1.05), KEEP);
   if (legKind === 'skirt') {
     part(m, PART.hem);
     wrap(m, [[.95, .92, .86], [1.3, .84, .77], [2.1, .67, .6], [2.8, .55, .47], [3.3, .47, .37], [3.5, .43, .33]], legColor, { sides: 40, folds: .022 });
     for (const s of [-1, 1]) loft(m, [[-.02, 1.3, s * .2, .13, .14], [0, .5, s * .2, .105, .12], [0, .2, s * .2, .11, .15], [.32, .1, s * .22, .1, .08], [.5, .07, s * .23, .04, .04]], 9, P, rgb(COLORS.black), KEEP);
     part(m, PART.body);
-  } else legs(m, o, legColor, seat);
+  } else legs(m, o, legColor, seat, legKind === 'shorts');
   if (legKind === 'overalls') {
     wrap(m, body(3.3, 4.32, .035).map(r => [r[0], r[1], r[2], r[3], -.95, .95]), legColor, { sides: 12 });
     wrap(m, body(3.3, 3.62, .035), legColor);
@@ -252,10 +269,10 @@ function dress(m, o, hands) {
   if (o.shawl) wrap(m, [[3.52, .72, .56, .02, .1, TAU - .1], [3.9, .78, .55, .02, .16, TAU - .16], [4.3, .76, .5, 0, .2, TAU - .2], [4.6, .6, .42, -.02, .28, TAU - .28], [4.78, .36, .32, -.03, .36, TAU - .36], [4.92, .22, .24, -.02, .5, TAU - .5]],
     words(o.shawl + ' shawl')[1], { sides: 26, folds: .012 });
   if (o.robe) loft(m, [[-.05, 3.2, 0, .62, .3], [.6, 3.28, 0, .7, .32], [1.4, 3.28, 0, .72, .3], [1.75, 2.9, 0, .72, .28], [1.85, 2.2, 0, .74, .2], [1.86, 1.75, 0, .72, .08]], 14, CLOTH, words(o.robe + ' robe')[1], KEEP);
-  const relaxed = m.limbs && !seat && new Figure();
+  const relaxed = m.limbs && !seat && !o.holds && new Figure();
   if (relaxed) relaxed.coarse = m.coarse;
   hands.forEach((pose, i) => {
-    const first = m.n, draw = (m, pose) => arm(m, i ? 1 : -1, pose, cloth, cuff, width, o.gloves ? rgb(COLORS[o.gloves]) : null);
+    const first = m.n, draw = (m, pose) => arm(m, i ? 1 : -1, pose, cloth, cuff, width, o.gloves ? rgb(COLORS[o.gloves]) : null, o.short && !coatKind, o.skin);
     part(m, o.pushes ? PART.body : PART.arm + i);
     draw(m, pose);
     // The same arm hanging down, or pushing a carriage, for whoever walks away from the photograph. Someone who holds on to something keeps hold of it.
