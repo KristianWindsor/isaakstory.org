@@ -227,7 +227,8 @@ await withScripts(async (load) => {
         check(Math.max(Math.abs(x), Math.abs(y)) < .85 && Math.abs(z) < 1, 'The shadow fits inside the map');
       },
     };
-    page.life.prepare(renderer, { position: model.position }, sun, { x: house.x - 200, z: house.z, reach: 150 });
+    const { x, z } = model.position;
+    page.life.prepare(renderer, { position: model.position }, sun, { x: x - 200, z, reach: 150 });
     check(passes === 1 && wall.material === paint, 'One moving shadow pass, then the usual paint');
   }
 
@@ -413,7 +414,7 @@ await withScripts(async (load) => {
   settle();
   park(ann, 1500, 1500);
   park(ben, 1500, 1700);
-  const upper = ann.riding.crash.houses.find((h) => h.body.plan.index === index).body, lower = ann.loose.get(second.index);
+  const top = ann.riding.crash.houses.find((h) => h.body.plan.index === index), upper = top.body, lower = ann.loose.get(second.index);
   for (const height of [22, 24, 26, 28]) {
     upper.wakeUp();
     upper.position.set(lower.at.x, lower.at.y + height, lower.at.z);
@@ -427,8 +428,15 @@ await withScripts(async (load) => {
     check(upper.sleepState === 2, 'What lies on another building trembles');
     const { y } = upper.position;
     ben.reset();
-    pass(4);
-    check(upper.position.y < y - 4, 'It hangs in the air');
+    // Catch the first fall. Four seconds later it may have bounced back up.
+    let fell = false;
+    pass(4, null, () => {
+      if (!fell && upper.position.y < y - 4) {
+        checkShadow(ann, top);
+        fell = true;
+      }
+    });
+    check(fell, 'It hangs in the air');
   }
   ben.reset();
   settle();
