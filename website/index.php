@@ -335,12 +335,12 @@ if ($contentFile !== null) {
         // Once this page has loaded, fetch in the background what the pages it leads to start with, in the order they are
         // listed here. If the mouse comes near a link first, its page goes first. See docs/loading.md.
         const links = [...document.querySelectorAll('.entry a')], fetched = new Map();
-        let stop = new AbortController();
-        const get = address => fetch(address, { priority: 'low', signal: stop.signal });
+        const get = (address, signal) => fetch(address, { priority: 'low', signal });
+        let leaving = false;
 
         /** The styles, scripts, data and pictures that a page's own HTML lists for a screen like this one. */
-        async function contents(address) {
-            const page = new DOMParser().parseFromString(await (await get(address)).text(), 'text/html');
+        async function contents(address, signal) {
+            const page = new DOMParser().parseFromString(await (await get(address, signal)).text(), 'text/html');
             const parts = [page, ...Array.from(page.querySelectorAll('template'), later => later.content)];
             const files = parts.flatMap(part => [...part.querySelectorAll('link[rel=stylesheet], link[rel$=preload], link[rel=prefetch], script[src]')]);
             const fitting = files.filter(({ media }) => !media || matchMedia(media).matches);
@@ -348,13 +348,19 @@ if ($contentFile !== null) {
         }
 
         /** Only a few files at a time, so that the pictures on this page can overtake them. */
-        async function fetchPage(address) {
-            const files = await contents(address);
+        async function fetchPage(address, signal) {
+            const files = await contents(address, signal);
             await Promise.all(Array.from({ length: 6 }, async () => {
-                while (files.length) await (await get(files.shift())).arrayBuffer();
+                while (files.length) await (await get(files.shift(), signal)).arrayBuffer();
             }));
         }
-        const ahead = ({ href }) => fetched.get(href) ?? fetched.set(href, fetchPage(href).catch(() => fetched.delete(href))).get(href);
+        function ahead({ href }) {
+            if (!fetched.has(href)) {
+                const stop = new AbortController();
+                fetched.set(href, { stop, done: fetchPage(href, stop.signal).catch(() => fetched.delete(href)) });
+            }
+            return fetched.get(href).done;
+        }
 
         // Not for a visitor who has asked the browser to save data
         if (!navigator.connection?.saveData) {
@@ -363,13 +369,18 @@ if ($contentFile !== null) {
             });
             // After loading, and again when the visitor comes back to this page
             addEventListener('pageshow', async () => {
-                stop = new AbortController();
+                leaving = false;
                 // The pictures further down this page come first.
                 await Promise.all(Array.from(document.images, picture => { picture.loading = 'eager'; return picture.decode().catch(() => {}); }));
-                for (const link of links) await ahead(link);
+                for (const link of links) if (!leaving) await ahead(link);
             });
             // Whoever clicks on a link needs the whole connection for that page.
-            addEventListener('click', ({ target }) => { if (target.closest('a')) stop.abort(); });
+            addEventListener('click', ({ target }) => {
+                const link = target.closest('a');
+                if (!link) return;
+                leaving = true;
+                for (const [address, { stop }] of fetched) if (address !== link.href) stop.abort();
+            });
         }
     </script>
 <?php elseif ($pageType === 'novel'): ?>

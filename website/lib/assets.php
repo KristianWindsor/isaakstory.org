@@ -24,10 +24,10 @@ function assetUrl(string $path): string
 function serveFile(string $file, string $type, string $otherwise = 'no-cache'): void
 {
     $hash = hash_file('xxh3', $file);
-    header("Content-Type: $type");
-    header("ETag: W/\"$hash\"");
-    header('Cache-Control: ' . (($_GET['v'] ?? '') === $hash ? 'public, max-age=31536000, immutable' : $otherwise));
     $text = !preg_match('~^(?:audio|image/(?!svg))~', $type);
+    header("Content-Type: $type");
+    header('ETag: ' . ($text ? 'W/' : '') . "\"$hash\"");
+    header('Cache-Control: ' . (($_GET['v'] ?? '') === $hash ? 'public, max-age=31536000, immutable' : $otherwise));
     if ($text) {
         header('Vary: Accept-Encoding');
     }
@@ -42,8 +42,23 @@ function serveFile(string $file, string $type, string $otherwise = 'no-cache'): 
         echo $contents;
         return;
     }
-    header('Content-Length: ' . filesize($file));
-    readfile($file);
+    $size = filesize($file);
+    if ($text) {
+        header("Content-Length: $size");
+        readfile($file);
+        return;
+    }
+    // If a click cuts off a picture, the browser keeps what it has and asks only for the rest
+    header('Accept-Ranges: bytes');
+    [$start, $end] = [0, $size - 1];
+    if (preg_match('~^bytes=(\d+)-(\d*)$~', $_SERVER['HTTP_RANGE'] ?? '', $range) && $range[1] < $size && ($_SERVER['HTTP_IF_RANGE'] ?? "\"$hash\"") === "\"$hash\"") {
+        $start = (int) $range[1];
+        $end = $range[2] === '' ? $end : max($start, min($end, (int) $range[2]));
+        http_response_code(206);
+        header("Content-Range: bytes $start-$end/$size");
+    }
+    header('Content-Length: ' . ($end - $start + 1));
+    echo file_get_contents($file, offset: $start, length: $end - $start + 1);
 }
 
 // Compressing three.js takes longer than everything else in a request, so do it once and keep the result
