@@ -3,7 +3,7 @@
 import * as THREE from '/eureka/vendor/three-0.188.0.min.js';
 import { View } from '/globe/js/view.js';
 import { Ground, SPOT } from '/globe/js/ground.js';
-import { Lines, bytes, shared } from '/globe/js/lines.js';
+import { Lines, bytes, shared, pixelStep } from '/globe/js/lines.js';
 import { vector, unproject, dot, RADIUS } from '/globe/js/geo.js';
 import { project } from './geo.js';
 import { COLORS, EDGES, NEUTRAL, NONE, GRAY, SHORE } from './map.js';
@@ -213,7 +213,8 @@ export class Globe {
         const lake = new THREE.Mesh(water, this.ground.surface(SEA, 1));
         lake.frustumCulled = false;
         lake.renderOrder = 2;
-        this.scene.add(lake, new Lines(lakeShores, { order: 4, color: SHORE, opacity: .8 }));
+        this.lakeShores = new Lines(lakeShores, { order: 4, color: SHORE, opacity: .8 });
+        this.scene.add(lake, this.lakeShores);
 
         this.coast = new Lines(this.coastLines, { order: 4, color: SHORE, opacity: .9 });
         this.inner = new Lines([], { order: 5, color: '#3d2f22', opacity: .5, pattern: 1 });
@@ -360,6 +361,8 @@ export class Globe {
         this.ground.update(view, time, this.renderer);
         const detail = 2 ** Math.round(Math.log2(8 / k));
         if (detail !== this.detail && this.year != null) this.lines(detail);
+        const step = pixelStep(view);
+        for (const m of [this.coast, this.lakeShores, this.inner, this.status, this.borders]) m.simplify(step);
         this.borders.u.uWiden.value = Math.min(.7, -.1 + k * .45);
         this.inner.u.uDash.value = 6.5 / k;
         const far = Math.min(1, Math.max(0, (Math.log(view.now.span) - Math.log(2500)) / (Math.log(12000) - Math.log(2500))));

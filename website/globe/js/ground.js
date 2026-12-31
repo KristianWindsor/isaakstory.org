@@ -4,7 +4,7 @@ import { vector, unproject, smooth } from './geo.js';
 import { sheet, select } from './relief.js';
 import { Terrain, TERRAIN, BASE } from './terrain.js';
 import { inYear } from '/borders/js/geo.js';
-import { Lines, bytes, rgb, shared } from './lines.js';
+import { Lines, bytes, rgb, shared, pixelStep } from './lines.js';
 import { decode, prepareChart, triangles } from './chart.js';
 
 const PAPER = '#efe7d6', SEA = '#d2dedb', LAND = '#f6eedd', INK = '#5d5347';
@@ -430,7 +430,8 @@ export class Ground {
         if (land) scene.add(mesh(triangles(base.land, base.unit), surface(LAND, 0), 1));
         this.coast = coast ? new Lines(base.coast.map(l => ({ points: line(l), width: 1.1 })), { order: 4, color: INK }) : null;
         if (coast) scene.add(this.coast);
-        scene.add(new Lines(base.shores.map(l => ({ points: line(l), width: .9 })), { order: 4, color: '#4f6d70', opacity: .8 }));
+        this.shores = new Lines(base.shores.map(l => ({ points: line(l), width: .9 })), { order: 4, color: '#4f6d70', opacity: .8 });
+        scene.add(this.shores);
         this.rivers = base.rivers.map(({ width, lines }) => {
             const m = new Lines(lines.map(l => ({ points: line(l), width: [0, .9, 1.2, 1.7][width] })), { order: 3, color: '#6f97a3', opacity: .9 });
             scene.add(m);
@@ -515,5 +516,7 @@ export class Ground {
         this.year(this.when, 2 ** Math.round(Math.log2(11 / scale)));
         this.rivers.forEach((m, i) => { m.visible = span < [900, 3200, 9000][i]; });
         for (const { mesh } of this.america) mesh.u.uDash.value = 2 ** Math.round(Math.log2(10 / scale));
+        const step = pixelStep(view);
+        for (const m of [this.coast, this.shores, this.borders, ...this.rivers, ...this.america.map(a => a.mesh)]) m?.simplify(step);
     }
 }
