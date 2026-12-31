@@ -13,6 +13,18 @@
     <link rel="preload" href="/globe/data/routes.geojson" as="fetch" crossorigin>
     <link rel="preload" href="/globe/data/labels.geojson" as="fetch" crossorigin>
     <link rel="preload" href="/globe/data/base.json" as="fetch" crossorigin>
+    <!-- What the scripts ask for a little later. See docs/loading.md. -->
+    <template>
+        <link rel="prefetch" href="/globe/data/sea-world.webp">
+        <link rel="prefetch" href="/globe/data/sea-europe.webp">
+        <link rel="prefetch" href="/globe/data/relief-world.webp">
+        <link rel="prefetch" href="/globe/data/relief-europe.webp">
+        <link rel="prefetch" href="/globe/data/relief-america.webp">
+        <link rel="prefetch" href="/globe/data/relief.json">
+        <link rel="prefetch" href="/globe/data/water.json">
+        <link rel="prefetch" href="/borders/data/map.json">
+        <link rel="prefetch" href="/borders/data/story.json">
+    </template>
     <script type="module" src="/globe/js/main.js"></script>
 </head>
 <body class="loading">

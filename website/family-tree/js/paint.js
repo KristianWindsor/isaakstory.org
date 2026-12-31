@@ -56,7 +56,7 @@ export function paintModel(canvas,model,tones,small,changed) {
     const lightFrom=sunlight();
     const clouds=new Image();
     clouds.onload=changed;
-    clouds.src=new URL(small ? '../img/clouds-small.webp' : '../img/clouds.webp',import.meta.url);
+    clouds.src=import.meta.resolve(small ? '../img/clouds-small.webp' : '../img/clouds.webp');
     let ratio=1, stars;
     // The hill doesn't narrow with the crown on a tall screen.
     const place=(lens,{x,y,z})=>lens.project({x:x/lens.radial,y,z:z/lens.radial});

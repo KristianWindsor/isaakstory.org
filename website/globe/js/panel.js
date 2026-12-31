@@ -1,10 +1,10 @@
 // The pages beside the globe. Each returns a list of elements.
-import { address, linked } from '/history/links.js';
+import { address, linked, published } from '/history/links.js';
 import { CERTAINTY, MODES, dates } from './journey.js';
 import { face } from './labels.js';
 
 /** The encyclopedia's published articles. A link to any other article is left out, or left as plain words. */
-export const published = fetch('/history/index.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));
+export { published };
 let articles = {};
 published.then(list => { articles = list; });
 

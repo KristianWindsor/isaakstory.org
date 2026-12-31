@@ -17,7 +17,7 @@ const smooth = t => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t
 const inside = (lon, lat, [w, s, e, n]) => smooth(Math.min(lon - w, e - lon, lat - s, n - lat) / FADE);
 
 async function pixels(file) {
-    const response = await fetch(`/globe/data/${file}.webp`);
+    const response = await fetch(import.meta.resolve(`/globe/data/${file}.webp`));
     if (!response.ok) throw new Error(`${file}: ${response.status}`);
     const image = await createImageBitmap(await response.blob());
     const canvas = new OffscreenCanvas(image.width, image.height), ctx = canvas.getContext('2d', { willReadFrequently: true });

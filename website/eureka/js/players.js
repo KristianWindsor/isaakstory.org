@@ -109,23 +109,26 @@ export class Players {
 
   /** Two places nearby that somebody can walk to from their mark and between, without bumping into anyone. */
   spots(p, people, taken, { solid = [], room } = {}) {
-    const { life } = this, { mark, random } = p, found = [], rooted = life.rooted.filter(q => Math.hypot(q.x - mark.x, q.z - mark.z) < SPREAD + 2 + (q.half || 1)), floor = p.building && room?.[p.building];
+    const { life } = this, { mark, random } = p, found = [], reach = p.stray ?? SPREAD, off = q => Math.hypot(q.x - mark.x, q.z - mark.z), floor = p.building && room?.[p.building];
     if (p.building && !floor) return found;
+    // Only what stands within reach can be in the way.
+    const rooted = life.rooted.filter(q => off(q) < SPREAD + 2 + (q.half || 1)), placed = life.placed.filter(q => off(q) < reach + 2 + Math.hypot(q.long, q.wide) / 2);
+    const others = people.filter(q => q !== p).map(q => ({ at: q.mark, from: off(q.mark) })).filter(q => q.from < reach + ROOM + 1);
     const free = (x, z) => !life.inTraffic(x, z) && (floor ? x > floor[0] && x < floor[2] && z > floor[1] && z < floor[3] : !life.site.at(x, z, true))
       && solid.every(q => Math.hypot(q.x - x, q.z - z) > q.r) && rooted.every(q => !hits(q, x, z, .8))
-      && life.placed.every(q => { const a = x - q.x, b = z - q.z; return Math.abs(a * q.dx + b * q.dz) > q.long / 2 + .8 || Math.abs(b * q.dx - a * q.dz) > q.wide / 2 + .3; });
+      && placed.every(q => { const a = x - q.x, b = z - q.z; return Math.abs(a * q.dx + b * q.dz) > q.long / 2 + .8 || Math.abs(b * q.dx - a * q.dz) > q.wide / 2 + .3; });
     const clear = (a, b) => {
       const n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / .7) || 1;
       for (let i = 0; i <= n; i++) {
         const x = lerp(a[0], b[0], i / n), z = lerp(a[1], b[1], i / n);
         // Someone may start out in a crowd, as long as every step leads out of it.
         if (i && !free(x, z)) return false;
-        for (const q of people) if (q !== p) { const d = Math.hypot(q.mark.x - x, q.mark.z - z); if (d < ROOM && d < Math.hypot(q.mark.x - mark.x, q.mark.z - mark.z) + .05 * i) return false; }
+        for (const { at, from } of others) { const d = Math.hypot(at.x - x, at.z - z); if (d < ROOM && d < from + .05 * i) return false; }
       }
       return taken.every(([q, c, d]) => q === p || apart(a, b, c, d) > ROOM);
     };
     for (let i = 0; i < 60 && found.length < 2; i++) {
-      const a = random() * TAU, d = random.range(3.2, p.stray ?? SPREAD), spot = [mark.x + Math.cos(a) * d, mark.z + Math.sin(a) * d];
+      const a = random() * TAU, d = random.range(3.2, reach), spot = [mark.x + Math.cos(a) * d, mark.z + Math.sin(a) * d];
       if (clear([mark.x, mark.z], spot) && (!found.length || Math.hypot(spot[0] - found[0][0], spot[1] - found[0][1]) > 3 && clear(found[0], spot))) found.push(spot);
     }
     return found;

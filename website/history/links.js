@@ -1,7 +1,7 @@
 // Links from the family tree, the 3D town and the border map to the encyclopedia. docs/history.md explains how to write them.
 // The list holds only published articles, so a link appears together with its article. Until then, or if the list can't
 // load, the words stay plain.
-const published = fetch('/history/index.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));
+export const published = fetch('/history/index.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));
 const LINK = /\[([^\]]+)\]\(([^)\s]+)\)/;
 
 /** Fill an element with text in which [words](address) are links. `place` also links the name of a place that has an

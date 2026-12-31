@@ -9,7 +9,7 @@ import { Strip } from './strip.js';
 import * as pages from './panel.js';
 
 const $ = id => document.getElementById(id);
-const json = path => fetch(path).then(r => { if (!r.ok) throw new Error(path + ' ' + r.status); return r.json(); });
+const json = path => fetch(import.meta.resolve(path)).then(r => { if (!r.ok) throw new Error(path + ' ' + r.status); return r.json(); });
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
 const [story, places, routes, names] = await Promise.all(['journey.json', 'places.geojson', 'routes.geojson', 'labels.geojson'].map(f => json('/globe/data/' + f))).catch(error => {
