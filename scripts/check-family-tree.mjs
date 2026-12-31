@@ -280,21 +280,41 @@ for (const p of tree.people) {
     globalThis.document={createElement:tag=>({tag,children:[],attributes:{},dataset:{},
         append(...items) {this.children.push(...items);},setAttribute(name,value) {this.attributes[name]=value;}})};
     const all=el=>[el,...el.children.flatMap(all)];
+    const peopleIn=el=>all(el).filter(item=>item.dataset.person);
+    function checkCount(group,relatives) {
+        const unsure=relatives.filter(k=>k.possible).length, known=relatives.length-unsure;
+        const heading=all(group).find(el=>el.tag==='h3');
+        assert.equal(heading.children[0].textContent,[known && known+' known',unsure && unsure+' possible'].filter(Boolean).join(', '));
+    }
     for (const p of tree.people) {
         const card=all(familyCard(p,{mode:'family'})), family=household(p);
-        const chips=card.filter(el=>el.dataset.person);
-        assert.deepEqual(sorted(chips.filter(el=>!el.attributes['aria-current']).map(el=>el.dataset.person)),
-            sorted(Object.values(family).flat().map(k=>k.person.id)),p.id+' panel');
-        assert.equal(chips.filter(el=>el.attributes['aria-current']).length,family.siblings.length ? 1 : 0,p.id+' in their own row');
-        for (const role of ['siblings','children']) {
-            const group=card.find(el=>el.className==='group '+{siblings:'sibling',children:'child'}[role]);
-            const unsure=family[role].filter(k=>k.possible).length, known=family[role].length-unsure;
-            if (!family[role].length) continue;
-            assert.equal(group.children[0].children[0].textContent,[known && known+' known',unsure && unsure+' possible'].filter(Boolean).join(', '),p.id+' '+role);
-            // Never name someone with two recorded parents, or a doubtful link, as having one.
-            const note=all(group).find(el=>el.tag==='p')?.textContent || '';
-            const single=family[role].filter(k=>k.person.parents.length===1);
-            assert.equal(!!note && role==='children',role==='children' && (single.length===family[role].length || single.some(k=>!k.possible)),p.id+' note on children');
+        const buttons=card.filter(el=>el.dataset.person), relatives=Object.values(family).flat();
+        assert.deepEqual(sorted(buttons.filter(el=>!el.attributes['aria-current']).map(el=>el.dataset.person)),
+            sorted(relatives.map(k=>k.person.id)),p.id+' panel');
+        for (const {person,possible} of relatives) {
+            const button=buttons.find(el=>el.dataset.person===person.id);
+            assert.equal(button.children[0].textContent,person.name+(possible ? '?' : ''));
+            assert.equal(button.children[1]?.textContent || '',years(person));
+        }
+        const siblings=card.find(el=>el.tag==='details' && el.className==='group sibling');
+        assert.equal(!!siblings,!!family.siblings.length,p.id+' foldable siblings');
+        if (siblings) {
+            assert.ok(!siblings.open && siblings.children[0].tag==='summary');
+            checkCount(siblings,family.siblings);
+            assert.deepEqual(peopleIn(siblings).filter(el=>el.attributes['aria-current']).map(el=>el.dataset.person),[p.id]);
+        }
+        // Check birth order within each marriage and keep unassigned children separate.
+        const pairs=card.filter(el=>el.className==='couple');
+        assert.equal(pairs.length,family.partners.length);
+        for (const parent of [...p.partners,null]) {
+            const container=parent ? pairs.find(el=>el.children[0].dataset.person===parent.id) : card[0];
+            const group=container.children.find(el=>el.className==='group child');
+            const children=family.children.filter(k=>(k.person.parents.find(q=>q!==p) || null)===parent);
+            assert.equal(!!group,!!children.length,p.id+' children with '+parent?.id);
+            if (!group) continue;
+            assert.deepEqual(peopleIn(group).map(el=>el.dataset.person),children.map(k=>k.person.id));
+            checkCount(group,children);
+            assert.equal(group.children.some(el=>el.textContent==='The other parent isn’t recorded here.'),!parent);
         }
         const silent=card.some(el=>el.tag==='p' && el.textContent==='The other parent isn’t recorded here.');
         if (p.parents.length===1) assert.ok(silent,p.id+' has one recorded parent');

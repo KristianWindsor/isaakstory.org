@@ -16,6 +16,33 @@
 - **Finding places for people** means trying thousands of spots. Whatever checks a spot, like `inTraffic` in [life.js](../website/eureka/js/life.js) and `spots` in [players.js](../website/eureka/js/players.js), should look only at what stands nearby.
 - **Drawing.** Three.js skips whatever is out of sight, but it can't tell where people and wagons have moved to. `muster` in life.js tells it every frame, for the meshes in `life.parties`. A new mesh of them belongs on that list, or it vanishes when they leave the place where they started. The ground is drawn after the town, because it takes the most work and buildings hide much of it.
 
+## Site icons
+
+[favicon.svg](../website/favicon.svg) is the original drawing. It changes color on dark tabs. The home screen icons use the rust version on cream, with extra room around the wheat in the maskable icon so a round crop keeps the tips.
+
+After editing the SVG, make the other sizes with Inkscape and ImageMagick from the repository root.
+
+```sh
+(
+set -eu
+cd website
+build=$(mktemp -d)
+inkscape favicon.svg -w 2048 -o "$build/wheat.png"
+magick "$build/wheat.png" -strip -depth 8 -define icon:auto-resize=48,32,16 favicon.ico
+magick "$build/wheat.png" -resize 96x96 -strip -depth 8 PNG32:favicon-96x96.png
+tile() {
+    magick "$build/wheat.png" -resize "$1x$1" -background '#fcefd6' -gravity center \
+        -extent "$2x$2" -alpha remove -alpha off -strip -depth 8 "PNG24:$3"
+}
+tile 144 180 apple-touch-icon.png
+tile 154 192 icons/icon-192.png
+tile 410 512 icons/icon-512.png
+tile 300 512 icons/maskable-512.png
+rm "$build/wheat.png"
+rmdir "$build"
+)
+```
+
 ## Photographs
 
 Articles and chapters show the copy in `website/img/screen/` of a photograph or map over 250 KB, and a click opens the full scan. The 3D town compares the full scans themselves. Run `scripts/shrink-photos.sh` after adding a picture. After replacing one, delete its old copy first, because nothing notices that it's out of date. Keep using the scan's address in Markdown.

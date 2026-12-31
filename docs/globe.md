@@ -4,6 +4,8 @@ The globe serves its own map files under `website/globe/data/`. A visit never ca
 
 [Relief selection](../website/globe/js/relief.js) compares the ground covered by the view with each local map. The renderer mixes up to six overlapping grayscale sheets, coarsest first, using the same paper and ink as the world map. The coordinates of the relief sheets are Web Mercator. The water vectors and labels use longitude and latitude. Detailed shorelines and channels replace the base map locally before the borders, routes and travelers are drawn. Small sheets fade away by a span of 1,900 km. Regional layers fade away by 3,000 km.
 
+The [border map](borders.md) shows the family's homes from `journey.json` and `places.geojson`, and their faces from `website/globe/img/`. It also draws `relief-world.webp` and `relief-europe.webp`, so a rebuild that changes their bounds must change them there too. `scripts/check.sh` compares the two.
+
 Close relief covers the contiguous United States, follows the journey in Europe and wraps around the Black Sea and Sea of Azov. The terrain grid continues into Mexico and Canada. Outside the US, river coverage varies. Open a particular view with `/globe/#view/LONGITUDE/LATITUDE/SPAN`, with the span in kilometers. Try `#view/-112.13/36.12/95` for the Grand Canyon, `#view/-122.49/47.62/155` for Puget Sound or `#view/41.73/41.7/92` for the eastern shore of the Black Sea.
 
 The US water grid has two levels. The regional maps show large lakes and major rivers. Below a 650 km span, smaller charts bring in tributaries, islands and finer shorelines. The regional charts drop out by 175 km. California has a single chart for both levels. Local journey charts such as the Hudson and the Dniester estuary take precedence over the wider maps.

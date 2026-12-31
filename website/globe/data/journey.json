@@ -9,8 +9,8 @@
     {"id": "c211", "name": "Allegra McBirney", "short": "Allegra", "born": "July 2, 1927", "died": "May 11, 2020", "years": [1927, 2020], "color": "#b8790a", "face": "face-allegra", "article": "allegra-mcbirney-1927", "parent": "c210", "about": "Allegra Isaak grew up in the apartment above the store. The family left for Iowa in 1935, the year she turned eight."}
   ],
   "stays": [
-    {"person": "c46", "place": "prussia", "from": 1751, "to": 1789, "text": "Born in Brandenburg. The year he left is unknown.", "about": true},
-    {"person": "c46", "place": "pabianice", "from": 1790, "to": 1814, "text": "Karl’s family came from this area. A register has an Andreas Isaak coming from Lublin.", "about": true},
+    {"person": "c46", "place": "prussia", "from": 1751, "to": 1795, "text": "Born in Brandenburg. The year he left is unknown.", "about": true},
+    {"person": "c46", "place": "pabianice", "from": 1796, "to": 1814, "text": "Karl’s family came from this area. A register has an Andreas Isaak coming from Lublin.", "about": true},
     {"person": "c46", "place": "kulm", "from": 1815, "to": 1835, "text": "The register brings Andreas here in 1815. An Andreas Isaak died here in 1835, aged 84."},
     {"person": "c117", "place": "pabianice", "from": 1796, "to": 1814, "text": "Grew up here. He was born here or in Brandenburg."},
     {"person": "c117", "place": "kulm", "from": 1815, "to": 1853, "text": "Held farm no. 93."},
