@@ -164,8 +164,8 @@ modeAt('omaha-stanford', 'Oakland Pier', 'ferryboat');
 modeAt('omaha-stanford', 'San Francisco', 'bus');
 modeAt('omaha-stanford', 'Third and Townsend', 'rail');
 modeAt('omaha-stanford', 'Palo Alto', 'walk');
-modeAt('amherst-stjohns', 'North Sydney', 'carferry');
-modeAt('amherst-stjohns', 'Port aux Basques', 'van');
+modeAt('santabarbara-stjohns', 'North Sydney', 'carferry');
+modeAt('santabarbara-stjohns', 'Port aux Basques', 'van');
 modeAt('stjohns-amherst', 'Port aux Basques', 'carferry');
 modeAt('stjohns-amherst', 'North Sydney', 'van');
 
