@@ -6,6 +6,11 @@ cd "$(dirname "$0")/.."
 
 git ls-files -z -- '*.md' | ruby scripts/check-front-matter.rb
 
+# What a change elsewhere has to keep in step: the agents' instructions, and the list of files that deploy the site
+php scripts/check-instructions.php
+php scripts/check-deploy.php
+scripts/check-preview.sh
+
 log=$(mktemp)
 php_errors() { grep -E 'PHP (Warning|Fatal error)' "$log"; }
 fail() { echo "FAIL: $1"; php_errors; exit 1; }
