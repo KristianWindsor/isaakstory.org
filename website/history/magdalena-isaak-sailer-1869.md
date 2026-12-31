@@ -18,7 +18,7 @@ About 1890 she married [Adam Sailer](adam-sailer-1864.md), an immigrant from Cri
 
 ## Mannhaven
 
-By 1900 the Sailers were back in Mercer County. Magdalena’s brother [Daniel Isaak](/family-tree/#person/c162), a mail carrier, lived with them.[^zero] In the spring of 1904 Magdalena and Adam, who was then the county treasurer, took their six children to Eureka to visit her father.[^spring]
+By 1900 the Sailers were back in Mercer County. Magdalena’s brother [Daniel Isaak](daniel-isaak-1862.md), a mail carrier, lived with them.[^zero] In the spring of 1904 Magdalena and Adam, who was then the county treasurer, took their six children to Eureka to visit her father.[^spring]
 
 When Louise died in May 1905, Magdalena set out from [Mannhaven](mannhaven-north-dakota.md) with two children. They reached Eureka on Friday, two days after the funeral. That weekend Magdalena and her brother Emanuel visited their sister Antonia and her husband, [Otto Bruntsch](otto-bruntsch-1874.md), in Jewell, North Dakota.[^visit]
 

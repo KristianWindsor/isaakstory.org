@@ -54,7 +54,7 @@ That September his company fired a machine-gun barrage at the start of the Saint
 
 ## The apartment above the store
 
-Albert’s cousin Hank Isaak was organizing a sleigh ride. When Albert said he had no partner, Hank suggested he invite [Eva Roesch](eva-roesch-isaak-1900.md), who worked at a bank in Eureka. “I called—she said she would be glad to go,” Albert recalled.[^clipping][^memoir]
+Albert’s cousin [Hank Isaak](richard-henry-isaak-1892.md) was organizing a sleigh ride. When Albert said he had no partner, Hank suggested he invite [Eva Roesch](eva-roesch-isaak-1900.md), who worked at a bank in Eureka. “I called—she said she would be glad to go,” Albert recalled.[^clipping][^memoir]
 
 Albert and Eva married in Hosmer on November 11, 1919, the first anniversary of the armistice.[^memoir][^marriage] Early in 1920 Albert was earning wages as a store clerk. In October he and Eva deeded his farmland to his mother.[^clerk][^land]
 

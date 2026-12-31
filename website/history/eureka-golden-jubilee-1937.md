@@ -14,7 +14,7 @@ In June 1937 the town of [Eureka, South Dakota](eureka-south-dakota.md), celebra
 
 ## Whiskers and shawls
 
-In 1936 the Eureka Civic Club began planning the celebration. More than a hundred townspeople served on eighteen committees under Theodore Straub, an undertaker. Three of Solomon’s sons helped plan the entertainment. [Richard Henry Isaak](/family-tree/#person/c222) headed that committee and [Edwin](/family-tree/#person/c235) was on it. [Theodore](/family-tree/#person/c262) was in charge of modern dancing. Their cousin [Edward R. Isaak](edward-isaak-1889.md) was responsible for the decorations.[^program][^committees]
+In 1936 the Eureka Civic Club began planning the celebration. More than a hundred townspeople served on eighteen committees under Theodore Straub, an undertaker. Three of Solomon’s sons helped plan the entertainment. [Richard Henry Isaak](richard-henry-isaak-1892.md) headed that committee and [Edwin](/family-tree/#person/c235) was on it. [Theodore](/family-tree/#person/c262) was in charge of modern dancing. Their cousin [Edward R. Isaak](edward-isaak-1889.md) was responsible for the decorations.[^program][^committees]
 
 It cost a dollar to join the whisker club and three dollars to get out of it. The best beards were to win $25, $15 and $10. Women could join a shawl club for fifty cents. Its members promised to wear the *Kopftuch*, the headscarf of the pioneer women, on certain days each week, and were fined if they didn’t. Leaving the shawl club cost two dollars.[^program] German women in Bessarabia had first worn straw hats in the fields. The steppe wind tore them off, and the women took to the light headscarves of their neighbors.[^scarf]
 

@@ -29,7 +29,7 @@ Eva was the first of seven children born in South Dakota who grew up on the farm
 
 In 1919 Albert Isaak returned from France to run the store his late father, [David](david-isaak-1860.md), had helped found.[^store-book] When Eva met Albert, she worked at one of Eureka’s two banks, the [German Bank](first-national-bank-eureka.md) or the [Farmers & Merchants State Bank](farmers-merchants-state-bank-eureka.md).[^store-memoir][^directory]
 
-Albert’s cousin Hank Isaak suggested he invite Eva on a group sleigh ride so “the new girl” at the bank could get to know the others. When Albert called, Eva accepted.[^clipping]
+Albert’s cousin [Hank Isaak](richard-henry-isaak-1892.md) suggested he invite Eva on a group sleigh ride so “the new girl” at the bank could get to know the others. When Albert called, Eva accepted.[^clipping]
 
 Eva and Albert married in Hosmer, South Dakota, on November 11, 1919, the first anniversary of the armistice. Eva was 19 and Albert 32.[^wedding] They moved into an apartment that he had built above the store.[^store-memoir]
 
