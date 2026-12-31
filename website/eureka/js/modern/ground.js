@@ -1,6 +1,6 @@
 // The ground of 2026: lawns, walks, gravel and fields colored from the aerial photograph, and streets of asphalt with curbs.
 import * as THREE from 'three';
-import { air, HAZE, LOOK } from '../materials.js';
+import { air, HAZE, LOOK, WATER } from '../materials.js';
 import { bounds, clamp, smooth } from '../kit.js';
 import { FRAME, FIELD, along } from './streets.js';
 import { paintStrip, readStrip } from '../cemetery-plan.js';
@@ -55,17 +55,17 @@ const SHARED = /* glsl */`
 `;
 
 /** A lit surface whose color is worked out from its place on the plan. */
-function surface(name, uniforms, color, { head = '', finish = '', vertex = '' } = {}) {
+function surface(name, uniforms, color, { head = '', vertex = '', water = false } = {}) {
   const m = new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0, fog: false });
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, air, uniforms);
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWorld;' + (vertex ? vertex.split('//main')[0] : '')).replace('#include <project_vertex>', 'vWorld = transformed;' + (vertex.split('//main')[1] || '') + '\n#include <project_vertex>');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + SHARED + head)
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + SHARED + head + (water ? WATER : ''))
       .replace('#include <map_fragment>', `gBump = vec2( 0.0 ); gAo = 1.0; gRough = 1.0; gWater = 0.0; vec2 w = vWorld.xz; float far = length( vWorld - cameraPosition ); vec3 col; ${color}\nlight( col ); diffuseColor.rgb = col;`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = gRough;')
-      .replace('#include <normal_fragment_maps>', 'normal = normalize( normal + ( viewMatrix * vec4( gBump.x, 0.0, - gBump.y, 0.0 ) ).xyz * 0.75 );')
-      .replace('#include <aomap_fragment>', 'reflectedLight.indirectDiffuse *= gAo * vec3( 1.22, 1.06, 0.84 ); reflectedLight.indirectSpecular *= gAo * 0.6; reflectedLight.directDiffuse *= gShade; reflectedLight.directSpecular *= gShade;')
-      .replace('#include <tonemapping_fragment>', finish + '\ngl_FragColor.rgb = haze( gl_FragColor.rgb, vWorld );\n#include <tonemapping_fragment>');
+      .replace('#include <normal_fragment_maps>', 'normal = normalize( normal + ( viewMatrix * vec4( gBump.x, 0.0, - gBump.y, 0.0 ) ).xyz * 0.75 );' + (water ? 'normal = lakeNormal( normal, w, n2.ba + n3.rg * 0.7, gWater );' : ''))
+      .replace('#include <aomap_fragment>', 'reflectedLight.indirectDiffuse *= gAo * vec3( 1.22, 1.06, 0.84 ); reflectedLight.indirectSpecular *= gAo * mix( 0.6, 1.0, gWater ); reflectedLight.directDiffuse *= gShade; reflectedLight.directSpecular *= gShade;')
+      .replace('#include <tonemapping_fragment>', 'gl_FragColor.rgb = haze( gl_FragColor.rgb, vWorld );\n#include <tonemapping_fragment>');
   };
   m.customProgramCacheKey = () => 'modern-' + name;
   return m;
@@ -197,11 +197,10 @@ export class ModernGround extends THREE.Group {
         col = mix( mix( col, vec3( 0.24, 0.215, 0.18 ) * grit, on * 0.7 * ( 1.0 - smoothstep( 14.0, 17.0, abs( o ) + ( n3.r - 0.5 ) * 4.0 ) ) ), tar, on * lane ); gRough = mix( 1.0, rt, on * lane );
       }
       gWater = max( smoothstep( 0.42, 0.58, shade.g ), smoothstep( 0.45, 0.6, texture2D( uWet, wk ).r + ( n3.r - 0.5 ) * 0.12 ) * ( 1.0 - inTown ) );
-      col = mix( col, vec3( 0.022, 0.034, 0.028 ), gWater ); gBump *= ( 1.0 - gWater ) * bumpy; gRough = mix( gRough, 1.0, gWater );
+      col = mix( col, vec3( 0.018, 0.058, 0.066 ), gWater ); gBump *= ( 1.0 - gWater ) * bumpy; gRough = mix( gRough, 0.14, gWater );
       gAo = 1.0 - 0.62 * clamp( shade.r * 1.25, 0.0, 1.0 ) - 0.25 * shade.b; col *= 0.66 + 0.34 * gAo;`, {
       head: `uniform vec4 uRoads[ ${many} ]; uniform float uFresh[ ${many} ]; uniform sampler2D uZion;`,
-      finish: /* glsl */`if ( gWater > 0.0 ) { vec3 eye = normalize( vWorld - cameraPosition ); float dip = clamp( - eye.y + ( texture2D( uNoise, vWorld.xz / 90.0 + uTime * 0.004 ).r - 0.5 ) * 0.05, 0.0, 1.0 );
-        vec3 sky = uHaze * mix( vec3( 0.95 ), vec3( 0.40, 0.56, 0.78 ), smoothstep( 0.0, 0.55, dip ) ); gl_FragColor.rgb = mix( gl_FragColor.rgb, sky, gWater * ( 0.06 + 0.94 * pow( 1.0 - dip, 4.0 ) ) ); }`,
+      water: true,
     });
     const mesh = new THREE.Mesh(g, m); mesh.receiveShadow = true; mesh.frustumCulled = false; mesh.renderOrder = 1; return mesh; // after the town, as in ../ground.js
   }

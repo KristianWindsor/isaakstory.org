@@ -11,8 +11,10 @@ export const air = {
 export const HAZE = /* glsl */`
 uniform vec3 uHaze, uHazeSun, uSun; uniform float uDensity;
 vec3 haze( vec3 c, vec3 world ) {
-  vec3 v = world - cameraPosition; float d = length( v ); v /= d;
-  float f = 1.0 - exp( - pow( d * uDensity, 1.25 ) ), s = pow( max( dot( v, uSun ), 0.0 ), 7.0 );
+  vec3 v = world - cameraPosition; float d = length( v ); v /= max( d, 0.001 );
+  // More light scatters into the line of sight when facing the sun.
+  float s = pow( max( dot( v, uSun ), 0.0 ), 7.0 );
+  float f = 1.0 - exp( -d * uDensity * ( 1.55 + 2.4 * s ) );
   return mix( c, mix( uHaze, uHazeSun, s ), f );
 }
 `;
@@ -23,6 +25,24 @@ export const LOOK = /* glsl */`
 vec4 slopes( vec2 p ) { return vec4( dFdx( p ), dFdy( p ) ); }
 vec4 look( sampler2D t, vec2 p, vec4 d ) { return textureGrad( t, p, d.xy, d.zw ); }
 vec4 look( sampler2DArray t, float layer, vec2 p, vec4 d ) { return textureGrad( t, vec3( p, layer ), d.xy, d.zw ); }
+`;
+
+/** Wind roughens the lake. Both grounds already sample the sky and the sun
+ *  for specular light, so ripple the normal before those lookups. */
+export const WATER = /* glsl */`
+vec3 lakeNormal( vec3 land, vec2 p, vec2 drift, float water ) {
+  vec4 dp = slopes( p );
+  if ( water <= 0.0 ) return land;
+  // Bend the short waves with long ones, so there are no rows of
+  // identical highlights when seen from above. All lengths are in feet.
+  vec2 swell = look( uNoise, p / 393.0 + uTime * vec2( 0.010, 0.004 ), dp / 393.0 ).rg - 0.5;
+  vec2 scale = vec2( 0.092, 0.031 );
+  vec2 phase = p * scale + drift + 0.68 * swell;
+  vec2 ripple = look( uNoise, phase + uTime * vec2( 0.089, -0.019 ), dp * scale.xyxy ).ba - 0.5;
+  vec2 tilt = swell * 0.12 + ripple * vec2( 0.31, 0.19 );
+  vec3 wave = mat3( viewMatrix ) * vec3( tilt.x, 1.0, tilt.y );
+  return normalize( mix( land, wave, water ) );
+}
 `;
 
 const MATTER = [ // roughness, metalness, relief, how well it holds snow
@@ -76,6 +96,8 @@ function patch(material, state) {
       #ifdef USE_GAIT
         tread( transformed, uTime );
       #endif
+      // Rise has been applied. Reuse that channel to flag a mapped building.
+      vState.x = step( 0.5, meta.y );
       vTint = vec4( pow( tint.rgb, vec3( 2.2 ) ), tint.a ); vSkin = uv; vLayer = meta.x;`)
       .replace('#include <project_vertex>', /* glsl */`
       vec4 wp = vec4( transformed, 1.0 ); vec3 wn = facing;
@@ -93,8 +115,9 @@ function patch(material, state) {
       .replace('#include <map_fragment>', /* glsl */`
       if (vState.z < 0.0) discard;
       gLayer = int( vLayer + 0.5 ); vec3 skin = vec3( vSkin, float( gLayer ) ); vec4 tex = texture( uWalls, skin ); gRelief = texture( uRelief, skin ); if ( gLayer == 16 ) { tex = texture2D( uSigns, vSkin ); if ( tex.a < 0.4 ) discard; tex.rgb /= tex.a; }
-      float grime = texture2D( uNoise, vWorld.xz * 0.011 + vWorld.y * 0.017 ).r;
-      diffuseColor.rgb = tex.rgb * vTint.rgb * ( gLayer == 15 ? 1.0 : 0.86 + 0.28 * grime );
+      vec2 grain = texture2D( uNoise, vWorld.xz * 0.011 + vWorld.y * 0.017 ).rg;
+      float grime = grain.r;
+      diffuseColor.rgb = tex.rgb * vTint.rgb * ( gLayer == 15 ? 0.78 : 0.79 + 0.42 * grime );
       gSnow = uSnow * uMatter[ gLayer ].w * smoothstep( 0.28, 0.62, normalize( vUp ).y + ( grime - 0.5 ) * 0.5 ) * smoothstep( 0.55, 0.8, vTint.a );
       diffuseColor.rgb = mix( diffuseColor.rgb, vec3( 0.86, 0.89, 0.95 ), gSnow );`)
       .replace('#include <color_fragment>', '')
@@ -104,10 +127,15 @@ function patch(material, state) {
       { vec3 q0 = dFdx( - vViewPosition ), q1 = dFdy( - vViewPosition ); vec2 s0 = dFdx( vSkin ), s1 = dFdy( vSkin );
         vec3 a = cross( q1, normal ), b = cross( normal, q0 ), T = a * s0.x + b * s1.x, B = a * s0.y + b * s1.y; float k = max( dot( T, T ), dot( B, B ) ); k = k == 0.0 ? 0.0 : inversesqrt( k );
         vec2 r = ( gRelief.rg * 2.0 - 1.0 ) * uMatter[ gLayer ].z * ( 1.0 - gSnow * 0.8 );
-        if ( gLayer == 15 ) r = ( texture2D( uNoise, vWorld.xz * 0.05 + vWorld.y * 0.03 ).rg - 0.5 ) * 0.025;
+        if ( gLayer == 15 ) r = ( grain - 0.5 ) * 0.07;
         normal = normalize( T * ( r.x * k ) + B * ( r.y * k ) + normal * sqrt( max( 0.05, 1.0 - dot( r, r ) ) ) ); }`)
       .replace('#include <aomap_fragment>', /* glsl */`
-      reflectedLight.indirectDiffuse *= vTint.a; reflectedLight.indirectSpecular *= vTint.a * vTint.a;
+      // Cut the sky fill in siding grooves and at the foot of a wall.
+      float contact = vState.x * ( 1.0 - smoothstep( 0.7, 5.0, vWorld.y - vState.w ) );
+      float relief = uMatter[ gLayer ].z * ( 1.0 - smoothstep( 0.18, 0.48, gRelief.b ) );
+      float ao = vTint.a * ( 1.0 - 0.46 * contact ) * ( 1.0 - 0.22 * relief );
+      reflectedLight.indirectDiffuse *= ao;
+      reflectedLight.indirectSpecular *= vTint.a * vTint.a * ( gLayer == 15 ? 2.2 : 1.0 );
       // Keep the gold highlight visible across town without washing out
       // the roof and dark glass when the camera comes down to the street.
       float glow = vState.y * mix( 0.11, 1.0, smoothstep( 260.0, 650.0, length( vViewPosition ) ) );
