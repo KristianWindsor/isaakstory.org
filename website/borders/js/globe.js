@@ -246,7 +246,7 @@ export class Globe {
         world.data.arcs.forEach((_, i) => {
             const left = wSides[2 * i], right = wSides[2 * i + 1], points = wArcs[i];
             if (left === EDGE || right === EDGE) return;
-            if (left >= 0 && right >= 0) return arcs.push({ ...line(points.map(vector)), left: offset + left, right: offset + right });
+            if (left >= 0 && right >= 0) return arcs.push({ ...line(points.map(vector)), left: offset + left, right: offset + right, inner: true });
             if (left === -1 || right === -1) return coast.push({ ...line(points.map(vector)), width: 1 });
             // The world's piece is on one side, and map.json's pieces follow each other along the other
             const own = offset + (left >= 0 ? left : right), out = left >= 0 ? 1 : -1;

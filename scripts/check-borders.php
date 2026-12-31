@@ -271,7 +271,7 @@ foreach ($world['regions'] as $n => $region) {
     $rulers = array_chunk($region['h'], 3);
     checkYears($rulers, "world region $n", 0);
     foreach ($rulers as [$from, $unit, $territory]) {
-        checkBorders($unit >= -1 && $unit < count($world['units']) && $territory === -1, "World region $n has an unknown ruler");
+        checkBorders($unit >= -1 && $unit < count($world['units']) && $territory >= -1 && $territory < count($world['territories']), "World region $n has an unknown ruler");
         if ($unit >= 0) {
             [$own, $title, $by] = $world['units'][$unit];
             checkBorders($title || inYear($story['names'][$own] ?? [], 1700 + $from) !== '', "No name for $own in " . 1700 + $from);
@@ -281,7 +281,8 @@ foreach ($world['regions'] as $n => $region) {
 checkBorders($uses === count(array_filter($world['sides'], fn($n) => $n >= 0)), 'An arc is missing from the outline of a world region beside it');
 checkBorders(str_contains($world['credit'], 'CC BY 4.0'), 'world.json needs its credit');
 
-function worldRulerAt(float $lon, float $lat, int $year): ?string {
+// The ruler of a place beyond Europe in a year, or with $province its American state or territory
+function worldRulerAt(float $lon, float $lat, int $year, bool $province = false): ?string {
     global $world, $worldShapes, $story;
     [$x, $y] = [$lon * $world['unit'], $lat * $world['unit']];
     foreach ($worldShapes as $n => $rings) {
@@ -297,11 +298,14 @@ function worldRulerAt(float $lon, float $lat, int $year): ?string {
         if (!$inside) {
             continue;
         }
-        $current = null;
-        foreach (array_chunk($world['regions'][$n]['h'], 3) as [$from, $unit]) {
+        $current = $territory = null;
+        foreach (array_chunk($world['regions'][$n]['h'], 3) as [$from, $unit, $t]) {
             if ($from <= $year - 1700) {
-                $current = $world['units'][$unit] ?? null;
+                [$current, $territory] = [$world['units'][$unit] ?? null, $world['territories'][$t] ?? 'none'];
             }
+        }
+        if ($province) {
+            return $territory;
         }
         if (!$current) {
             return 'no state';
@@ -327,12 +331,15 @@ $worldExpected = [
     'Tokyo' => [139.69, 35.69, [1800 => 'Tokugawa Shogunate', 1950 => 'Japan < us', 2000 => 'Japan']],
     'Kabul' => [69.17, 34.53, [1980 => 'Afghanistan < ru']],
     'Philadelphia' => [-75.16, 39.95, [1776 => 'United States']],
-    'Little Rock' => [-92.29, 34.75, [1862 => 'Confederate States of America', 1870 => 'United States']],
+    'Little Rock' => [-92.29, 34.75, [1862 => 'United States < w-confederate-states-of-america', 1870 => 'United States']],
+    'Santa Fe' => [-105.94, 35.69, [1840 => 'Centralist Republic of Mexico', 1848 => 'United States']],
+    'Lubbock' => [-101.85, 33.58, [1862 => 'United States < w-confederate-states-of-america', 1866 => 'United States']],
+    'Austin' => [-97.74, 30.27, [1864 => 'United States < w-confederate-states-of-america', 1865 => 'United States']],
     'Longyearbyen' => [15.63, 78.22, [1950 => 'Norway']],
     'Wrangel Island' => [-179.7, 71.2, [1950 => 'Soviet Union']],
     'Baghdad' => [44.4, 33.3, [1925 => 'British Empire', 1945 => 'Kingdom of Iraq < gb']],
     'Yakutsk' => [129.73, 62.03, [1800 => 'Russian Empire', 1950 => 'Soviet Union', 2000 => 'Russia']],
-    'Anchorage' => [-149.9, 61.22, [1800 => 'Russian Empire', 1900 => 'United States']],
+    'Anchorage' => [-149.9, 61.22, [1800 => 'Russian Empire', 1866 => 'Russian Empire', 1867 => 'United States']],
     'Delhi' => [77.21, 28.61, [1900 => 'British Raj', 1950 => 'India']],
     'Sydney' => [151.21, -33.87, [1700 => 'no state', 1950 => 'Australia']],
     'Kinshasa' => [15.31, -4.32, [1700 => 'no state', 1950 => 'Belgian Congo']],
@@ -346,6 +353,22 @@ foreach ($worldExpected as $name => [$lon, $lat, $rulers]) {
         checkBorders($got === $ruler, "$name in $year should be $ruler, not " . ($got ?? 'outside the mapped land'));
     }
 }
+// American states and territories, from the treaties and laws that made them
+$worldProvinces = [
+    'Eureka' => [-99.621, 45.77, [1803 => 'Louisiana Purchase', 1850 => 'Minnesota Territory', 1861 => 'Dakota Territory', 1878 => 'Dakota Territory', 1890 => 'South Dakota']],
+    'Milltown Township' => [-97.827, 43.353, [1878 => 'Dakota Territory', 1900 => 'South Dakota']],
+    'Mercer County' => [-101.6, 47.385, [1890 => 'North Dakota']],
+    'Santa Fe' => [-105.94, 35.69, [1850 => 'New Mexico Territory', 1920 => 'New Mexico']],
+    'Denver' => [-104.99, 39.74, [1870 => 'Colorado Territory', 1880 => 'Colorado']],
+    'Little Rock' => [-92.29, 34.75, [1862 => 'Arkansas']],
+];
+foreach ($worldProvinces as $name => [$lon, $lat, $provinces]) {
+    foreach ($provinces as $year => $province) {
+        $got = worldRulerAt($lon, $lat, $year, true);
+        checkBorders($got === $province, "$name in $year should be in $province, not " . ($got ?? 'outside the mapped land'));
+    }
+}
 
 echo count($map['regions']), ' regions in Europe and ', count($world['regions']), ' beyond, ', count($years), ' events and ',
-    array_sum(array_map('count', $expected)) + array_sum(array_map(fn($p) => count($p[2]), $worldExpected)), " known rulers checked\n";
+    array_sum(array_map('count', $expected)) + array_sum(array_map(fn($p) => count($p[2]), $worldExpected))
+    + array_sum(array_map(fn($p) => count($p[2]), $worldProvinces)), " known rulers checked\n";
