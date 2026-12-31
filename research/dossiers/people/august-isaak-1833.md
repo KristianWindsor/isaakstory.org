@@ -21,7 +21,7 @@ related_ids:
 
 # August Isaak Sr. and Christine Ziegler
 
-Last researched 29 December 2026.
+Last researched 31 December 2026. Johann now has [his own dossier](johann-isaak-1798.md), and so does [William](william-isaak-1876.md), whose two House terms are settled. Christine’s article is [Christine Ziegler](../../../website/history/christine-ziegler-1834.md).
 
 **Two different fathers.** August Sr. of Tarutino was Johann’s son. [Gottlieb](gottlieb-isaak-1834.md) and his brother August of Kulm were Karl’s sons. Richard’s chart would make August Sr. and Gottlieb paternal first cousins. The missing proof is one generation above them.[^parents][^marry][^kulm][^chart]
 
@@ -136,7 +136,7 @@ The party notice names **Mrs. Wudel of Roscoe**. That makes the damaged surname 
 
 Christine died at William’s home on **17 September 1926**. Her obituary’s 93 is again one year above the 92 implied by the March 1834 birth. Lambertus conducted her funeral on Monday. August died there **28 December 1927**, a Wednesday, and was buried the following Sunday, 1 January 1928, with the men’s choir singing. Both notices place burial at Eigenfeld. The precise contemporary date and chart outweigh December 29 in the GRHS index.[^christine][^death][^parents][^chart][^grhs]
 
-William’s obituary says he served two terms in the South Dakota House, served on the school board and headed the German Mutual Farmers Insurance Company for 36 years. A political directory has Wilhelm Jr. in 1905–06 and William in 1923–24. The *Advance* names Wm. Isaak **Jr.** for representative on 26 October 1922 and Wm. Isaak on 2 November, on the same ticket with the same running mate, H. F. Harnisch. That connects the two forms in one election. The anniversary notice calls him Jr. and his own obituary Sr. The two terms probably belong to the same man. Neither ad shows a result. Check the two House rosters before fixing both terms.[^election] His obituary places retirement six and a half years earlier, about 1943, against 1940 on the chart.[^will][^ann][^chart]
+William’s obituary says he served two terms in the South Dakota House, served on the school board and headed the German Mutual Farmers Insurance Company for 36 years. **The terms are settled.** The Legislature’s historical listing has one member, William Isaak Jr., born 6 February 1876, Parkston, with House service in 1905–06 (Republican) and 1923–24, and gives his birthplace as Anapa. See the [William dossier](william-isaak-1876.md#the-legislative-record).[^will][^election] His obituary places retirement six and a half years earlier, about 1943, against 1940 on the chart.[^will][^ann][^chart]
 
 The February 1929 visits include a Mrs. Ben Boeh[m?]er who came from Yankton for her uncle Fred’s funeral. Compare the chart’s Wilhelmina Boehmer, daughter of Fred’s sister Katharina Hildebrand. The chart places her in San Antonio and gives no husband’s first name. Check the marriage dated 26 November 1925 before identifying the visitor.[^frednews][^chart]
 
