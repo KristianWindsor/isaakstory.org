@@ -49,9 +49,9 @@ The [USGS National Hydrography Dataset service](https://hydro.nationalmap.gov/ar
 
 Each `water-REGION.json` contains water polygons, bank outlines and three groups of centerlines, from minor streams to major rivers. Coordinates are integers in 1/50,000 of a degree. The first pair is absolute, subsequent pairs are offsets. The matching bounds and OpenStreetMap credit flag are in `water.json`. The data derived from [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) are provided under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Keep the attribution on the map and the credit in each file. The map sources dialog lists the elevation credits too.
 
-### The drive of 1964
+### Drives on the roads of their year
 
-`uv run scripts/build-drive-1964.py` redraws Allegra McBirney’s drive from Santa Barbara to St. John’s, and the way back through Newfoundland and Nova Scotia, along today’s roads from the public OSRM server. Its waypoints follow the fastest route on Google Maps except where that road did not exist in 1964. The [routes dossier](../research/dossiers/topics/migration-routes.md#by-van-to-newfoundland-in-1964) gives the dates. OpenStreetMap updates can move the line slightly, so compare the result before committing it.
+`uv run scripts/build-drives.py` redraws the family’s drives of 1949, 1951 and 1964 along today’s roads from the public OSRM server: Albert and Eva’s from Cedar Falls and Allegra and Jack’s from Stanford to Santa Barbara, and the McBirneys’ to St. John’s with the way back through Newfoundland and Nova Scotia. Their waypoints follow the fastest route on Google Maps except where that road did not exist in the year of the drive. The [routes dossier](../research/dossiers/topics/migration-routes.md#after-dakota) gives the dates. A waypoint off the road makes a detour. The script cuts out a detour that runs out and back the same way, and names any other sharp turn at a waypoint, which means that waypoint should move onto the road. OpenStreetMap updates can move the lines slightly, so compare the result before committing it.
 
 ## Check
 
