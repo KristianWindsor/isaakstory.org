@@ -233,12 +233,7 @@ export class Life extends THREE.Group {
   /** Can everybody be on their marks in so many seconds? If not, some have to start from nearer by, and the picture has to dissolve. */
   punctual(scene, seconds) { return this.bustle.punctual(scene, seconds) && this.players.punctual(scene, seconds); }
   /** Draw the shadows of all that move, before the picture itself. */
-  prepare(renderer, camera, sun, focus) {
-    const high = camera.position.y - this.h(camera.position.x, camera.position.z), list = this.casting.filter(mesh => mesh.visible && mesh.parent.visible);
-    if (high > 420 || !list.length || !focus) { LiveShadow.off(); return; }
-    this.shadow ??= new LiveShadow(this.density < 1 ? 1024 : 2048);
-    this.shadow.draw(renderer, sun, { ...focus, y: this.h(focus.x, focus.z) }, list);
-  }
+  prepare(renderer, camera, sun, focus) { LiveShadow.prepare(this, renderer, camera, sun, focus); }
   // Illustrative plantings only. The early market photographs show very little
   // foliage. Keep planting to the later park and scattered residential yards.
   /** Trees, poles and lamps placed from photographs. town.json gives the source of each. */

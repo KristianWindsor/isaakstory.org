@@ -21,6 +21,7 @@ export class Town extends THREE.Group {
     const builder = new trades.Builder(null, survey, ground, signs, town.looks); builder.streets = town.streets.filter((s) => s.since <= survey.year).flatMap((s) => s.lines.map((line) => ({ line })));
     // Preserve the contiguous vertex range of each building in the batch.
     this.ranges = [];
+    this.flying = new Set(); // buildings casting a moving shadow instead of a fixed one
     survey.buildings.forEach((b, i) => {
       const look = town.looks[b.id], shared = comparison(b, survey.year, town.looks);
       const [x, z] = centroid(b.parts[0].poly); builder.m = mesher(x, z); builder.m.id = i + 1; builder.index = i;

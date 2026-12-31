@@ -10,21 +10,36 @@ export class Sky extends THREE.Mesh {
       vertexShader: 'varying vec3 vDir; void main() { vDir = position; vec4 p = projectionMatrix * mat4( mat3( viewMatrix ) ) * vec4( position * 100.0, 1.0 ); gl_Position = p.xyww; }',
       fragmentShader: /* glsl */`
       varying vec3 vDir; uniform vec3 uTop, uMid, uHaze, uHazeSun, uSun, uGlow, uLit, uShade; uniform float uCover, uWisps, uTime, uDisc; uniform sampler2D uNoise;
-      float puff( vec2 p ) { return texture2D( uNoise, p ).r * 0.56 + texture2D( uNoise, p * 2.7 + 0.31 ).g * 0.28 + texture2D( uNoise, p * 7.3 + 0.17 ).b * 0.16; }
+      // A bank of cloud seen from below. Sample a little way towards the sun
+      // to tell which folds face the light, with finer gaps along the edge.
+      float bank( vec2 p ) {
+        return texture2D( uNoise, p ).r * 0.55 + texture2D( uNoise, p * 2.7 + 0.31 ).g * 0.29
+             + texture2D( uNoise, p * 7.3 + 0.17 ).b * 0.16;
+      }
       void main() {
-        vec3 d = normalize( vDir ); float h = max( d.y, 0.0 ), s = max( dot( d, uSun ), 0.0 );
-        vec3 rim = mix( uHaze, uHazeSun, pow( s, 7.0 ) );
-        vec3 c = mix( rim, uMid, smoothstep( 0.0, 0.2, h ) ); c = mix( c, uTop, smoothstep( 0.1, 0.75, h ) );
-        c += uGlow * ( pow( s, 24.0 ) * 0.35 + pow( s, 260.0 ) * 0.9 );
-        vec2 p = d.xz / ( h + 0.11 ); vec2 wind = vec2( uTime * 0.0006, uTime * 0.00022 );
-        float wisp = texture2D( uNoise, p * vec2( 0.05, 0.16 ) + wind * 0.6 ).g * 0.6 + texture2D( uNoise, p * vec2( 0.13, 0.5 ) + wind ).a * 0.4;
-        c = mix( c, mix( uLit, vec3( 1.0 ), 0.2 ), smoothstep( 0.52, 0.95, wisp ) * uWisps * smoothstep( 0.03, 0.3, h ) );
-        vec2 q = p * 0.085 + wind; float a = puff( q ), edge = 1.0 - uCover, m = smoothstep( edge, edge + 0.16, a );
-        float toward = puff( q + uSun.xz * 0.012 ), lift = clamp( 0.62 + ( a - toward ) * 4.2 - ( a - edge ) * 0.9, 0.0, 1.0 );
-        vec3 cloud = mix( uShade, uLit, lift ) + uGlow * pow( s, 10.0 ) * 0.25 * ( 1.0 - m );
-        c = mix( c, mix( rim, cloud, smoothstep( 0.02, 0.24, h ) ), m * smoothstep( 0.015, 0.13, h ) );
-        c += uGlow * 14.0 * smoothstep( 0.99988, 0.99995, s ) * uDisc * ( 1.0 - m * 0.95 );
-        if ( d.y < 0.0 ) c = mix( rim, uHaze * 0.55, smoothstep( 0.0, - 0.4, d.y ) );
+        vec3 d = normalize( vDir );
+        float h = max( d.y, 0.0 ), s = clamp( dot( d, uSun ), 0.0, 1.0 ), sunward = pow( s, 7.0 );
+        vec3 rim = mix( uHaze, uHazeSun, sunward );
+        vec3 c = mix( rim, uMid, smoothstep( 0.0, 0.16, h ) );
+        c = mix( c, uTop, smoothstep( 0.06, 0.63, h ) );
+        vec2 p = d.xz / ( h + 0.065 ), wind = vec2( 0.0006, 0.00022 ) * uTime;
+        float veil = texture2D( uNoise, p * vec2( 0.043, 0.22 ) + wind * 0.6 ).g;
+        c = mix( c, uLit, smoothstep( 0.48, 0.95, veil ) * uWisps * smoothstep( 0.02, 0.28, h ) );
+        // Meet the terrain haze at the horizon, including from high above town.
+        c += uGlow * smoothstep( 0.0, 0.08, h ) * ( 0.46 * sunward + 1.3 * pow( s, 100.0 ) + 3.0 * pow( s, 1400.0 ) );
+
+        vec2 q = p * 0.105 + wind + vec2( 0.016, 0.032 );
+        float body = bank( q ), light = bank( q + uSun.xz * 0.024 );
+        float fringe = texture2D( uNoise, q * 19.0 ).a - 0.5;
+        float depth = body + 0.085 * fringe - ( 0.70 - 0.45 * uCover );
+        float cloud = smoothstep( -0.035, 0.075, depth ) * ( 1.0 - 0.78 * pow( s, 140.0 ) );
+        float face = clamp( 0.58 + 4.2 * ( body - light ) - 1.8 * depth, 0.0, 1.0 );
+        vec3 vapor = mix( uShade, uLit * 1.35, face );
+        // Light through thin edges, strongest when looking into the sun.
+        vapor += uGlow * ( 0.18 + 1.6 * sunward ) * ( 1.0 - smoothstep( 0.0, 0.13, depth ) );
+        c = mix( c, mix( rim, vapor, 0.48 + 0.52 * smoothstep( 0.0, 0.2, h ) ), cloud * smoothstep( 0.0, 0.06, h ) );
+        c += uGlow * 14.0 * smoothstep( 0.99994, 0.99998, s ) * uDisc * ( 1.0 - cloud * 0.96 );
+        if ( d.y < 0.0 ) c = mix( rim, uHaze * 0.55, smoothstep( 0.0, 0.4, -d.y ) );
         gl_FragColor = vec4( c, 1.0 );
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
@@ -36,7 +51,15 @@ export class Sky extends THREE.Mesh {
   environment(renderer, ground) {
     const scene = new THREE.Scene(), dome = new THREE.Mesh(this.geometry, this.material), disc = this.uniforms.uDisc.value;
     const floor = new THREE.Mesh(new THREE.CircleGeometry(90, 24).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: ground })); floor.position.y = -6;
+    floor.renderOrder = -1; // Its depth hides almost half the sky before the clouds are drawn.
     scene.add(dome, floor); this.uniforms.uDisc.value = 0;
-    const gen = new THREE.PMREMGenerator(renderer), map = gen.fromScene(scene, 0.02, 0.1, 200); gen.dispose(); floor.geometry.dispose(); floor.material.dispose(); this.uniforms.uDisc.value = disc; return map;
+    // The sun disk is absent and the sky is already soft. Use the roughness
+    // levels directly, without two extra passes to blur all six faces.
+    const gen = new THREE.PMREMGenerator(renderer);
+    try {
+      return gen.fromScene(scene, 0, 0.1, 200);
+    } finally {
+      gen.dispose(); floor.geometry.dispose(); floor.material.dispose(); this.uniforms.uDisc.value = disc;
+    }
   }
 }

@@ -35,13 +35,37 @@ export class FlyingBuilding extends FlyingMesh {
     const { index } = body.plan;
     super(town, body, town.ranges[index], town.survey.buildings[index].parts.map(p => p.poly));
     town.site.displaced.add(index);
+    this.quiet = 0;
+    this.movingShadow(true);
+  }
+
+  movingShadow(moving) {
+    const { flying } = this.parent;
+    if (flying.has(this) === moving) return false;
+    for (const mesh of this.children) mesh.castShadow = !moving;
+    if (moving) flying.add(this);
+    else flying.delete(this);
+    return true;
+  }
+
+  /** Follow the pose on this page, whoever owns the building. Return true
+   *  only when the fixed shadow needs adding or removing. A short pause
+   *  between reports or at the top of a bounce isn't a landing. */
+  move(dt) {
+    const { position, quaternion } = this.body;
+    const still = this.position.equals(position) && turn.copy(quaternion).equals(this.quaternion);
+    this.quiet = still ? this.quiet + dt : 0;
+    this.update();
+    return this.movingShadow(this.quiet < .25);
   }
 
   restore() {
+    this.parent.flying.delete(this);
     this.parent.site.displaced.delete(this.body.plan.index);
     super.restore();
   }
 }
+const turn = new THREE.Quaternion();
 
 /** What to report of a building: its number, center, rotation and velocity. */
 export function stateOf({ plan, position: p, quaternion: q, velocity: v }) {
@@ -166,7 +190,7 @@ export class Wreckage {
     this.mine = null;
     this.calm = false;
     this.returned = false;   // has a building come back that somebody may be standing in?
-    this.t = this.nextShadow = this.dustAt = 0;
+    this.t = this.dustAt = 0;
   }
 
   get plans() { return this.all ??= this.life.survey.buildings.map(collisionPlan); }
@@ -257,12 +281,10 @@ export class Wreckage {
       this.next.delete(index);
       this.take(index, stream, ride, notice);
     }
-    let moving = false;
     for (const house of this.houses.values()) {
       const blow = house.update(dt, rides.get(house.stream.owner)?.time), { position: p, model } = house;
       if (!model) continue;
-      if (model.position.distanceToSquared(p) > 1e-4) moving = true;
-      model.update();
+      if (model.move(dt)) this.changed = true;
       if (blow > 32 && this.t >= this.dustAt) {
         this.dustAt = this.t + .12;
         const ground = this.life.h(p.x, p.z);
@@ -270,10 +292,9 @@ export class Wreckage {
         notice('land', p.x, p.z);
       }
     }
-    if (this.changed || (moving && this.t >= this.nextShadow)) {
+    if (this.changed) {
       invalidateShadow();
       this.changed = false;
-      this.nextShadow = this.t + .1;
     }
     this.effects = this.effects.filter(effect => {
       effect.age = (effect.age || 0) + dt;
