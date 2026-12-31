@@ -1,6 +1,7 @@
 // The ground of 2026: lawns, walks, gravel and fields colored from the aerial photograph, and streets of asphalt with curbs.
 import * as THREE from 'three';
 import { air, HAZE, LOOK, WATER } from '../materials.js';
+import { live } from '../light.js';
 import { bounds, clamp, smooth } from '../kit.js';
 import { FRAME, FIELD, along } from './streets.js';
 import { paintStrip, readStrip } from '../cemetery-plan.js';
@@ -57,8 +58,9 @@ const SHARED = /* glsl */`
 /** A lit surface whose color is worked out from its place on the plan. */
 function surface(name, uniforms, color, { head = '', vertex = '', water = false } = {}) {
   const m = new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0, fog: false });
+  m.defines.USE_LIVE = 1;
   m.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, air, uniforms);
+    Object.assign(s.uniforms, air, live, uniforms);
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWorld;' + (vertex ? vertex.split('//main')[0] : '')).replace('#include <project_vertex>', 'vWorld = transformed;' + (vertex.split('//main')[1] || '') + '\n#include <project_vertex>');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + SHARED + head + (water ? WATER : ''))
       .replace('#include <map_fragment>', `gBump = vec2( 0.0 ); gAo = 1.0; gRough = 1.0; gWater = 0.0; vec2 w = vWorld.xz; float far = length( vWorld - cameraPosition ); vec3 col; ${color}\nlight( col ); diffuseColor.rgb = col;`)

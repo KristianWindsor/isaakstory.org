@@ -12,9 +12,10 @@ export const HAZE = /* glsl */`
 uniform vec3 uHaze, uHazeSun, uSun; uniform float uDensity;
 vec3 haze( vec3 c, vec3 world ) {
   vec3 v = world - cameraPosition; float d = length( v ); v /= max( d, 0.001 );
-  // More light scatters into the line of sight when facing the sun.
+  // Keep the town clear even at the widest zoom. Only the prairie beyond
+  // the first mile fades into the sky, a little faster toward the sun.
   float s = pow( max( dot( v, uSun ), 0.0 ), 7.0 );
-  float f = 1.0 - exp( -d * uDensity * ( 1.55 + 2.4 * s ) );
+  float f = 1.0 - exp( -max( d - 5280.0, 0.0 ) * uDensity * ( 1.25 + 1.15 * s ) );
   return mix( c, mix( uHaze, uHazeSun, s ), f );
 }
 `;

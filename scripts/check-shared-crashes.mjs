@@ -141,11 +141,11 @@ await withScripts(async (load) => {
       this.others.visit(1913, this.life);
     }
     record() { return this.town.children.filter((o) => o.geometry).map((o) => o.geometry.index.array.slice()); }
-    whole() { return !this.town.site.displaced.size && this.record().every((a, i) => a.every((v, k) => v === this.before[i][k])) && this.town.children.length === this.before.length; }
+    whole() { return !this.town.flying.size && !this.town.site.displaced.size && this.record().every((a, i) => a.every((v, k) => v === this.before[i][k])) && this.town.children.length === this.before.length; }
     connect() { this.others.next = 0; this.others.update(0, clock, this.riding); this.others.line.open(); }
     mount(x = 1500, z = 1500) {
       const motion = new Motion({ x, z, dx: 1, dz: 0, car: true });
-      this.riding = { motion, chosen: { actor: { name: 'auto', own: 0x995435 } }, life: this.life, land: Page.land, c: { box }, cameraYaw: 0, sound: calm, invalidateShadow() {} };
+      this.riding = { motion, chosen: { actor: { name: 'auto', own: 0x995435 } }, life: this.life, land: Page.land, c: { box }, cameraYaw: 0, sound: calm, invalidateShadow: () => { this.shadows++; } };
     }
     leave() { this.reset(); this.riding = {}; }
     reset() { this.riding.crash?.dispose(); this.riding.crash = null; }
@@ -210,6 +210,27 @@ await withScripts(async (load) => {
   const { plans } = ann.life.wreckage, alone = plans.filter((p) => p.mass > .9 && p.mass < 1.3 && plans.every((q) => q === p || Math.hypot(p.x - q.x, p.z - q.z) > p.radius + q.radius + 15));
   const [house, second, third] = [alone[0], ...alone.slice(1).filter((p) => Math.hypot(p.x - alone[0].x, p.z - alone[0].z) > 500)];
 
+  // Inspect the moving shadow pass before the main scene updates the meshes.
+  // Look a little way off, far enough to test the fit of the shadow camera.
+  const { Sun } = await load('light.js'), sun = new Sun(2048);
+  function checkShadow(page, model) {
+    const [wall] = model.children, paint = wall.material;
+    let passes = 0;
+    const renderer = {
+      setRenderTarget() {},
+      render(scene, camera) {
+        passes++;
+        check(model.children.every(m => !m.castShadow && scene.children.includes(m)), 'The whole building casts only a moving shadow');
+        const center = model.position.clone().setFromMatrixPosition(wall.matrixWorld);
+        check(center.equals(model.position), 'The shadow follows the building on this very frame');
+        const { x, y, z } = center.project(camera);
+        check(Math.max(Math.abs(x), Math.abs(y)) < .85 && Math.abs(z) < 1, 'The shadow fits inside the map');
+      },
+    };
+    page.life.prepare(renderer, { position: model.position }, sun, { x: house.x - 200, z: house.z, reach: 150 });
+    check(passes === 1 && wall.material === paint, 'One moving shadow pass, then the usual paint');
+  }
+
   // Ann knocks it loose. Ben, who rides as well, and Eve, who walks, see it fly just as it does.
   ann.mount();
   ben.mount(1500, 1700);
@@ -220,7 +241,9 @@ await withScripts(async (load) => {
   pass(6, null, (i) => {
     const own = ann.loose.get(index), copy = eve.loose.get(index);
     flown.push(own.at.clone());
+    if (i < 90) checkShadow(ann, ann.riding.crash.houses[0]);
     if (!copy) return;
+    if (i < 90) checkShadow(eve, eve.life.wreckage.houses.get(index).model);
     first ??= i;
     seen.push({ i, at: copy.at.clone() });
   });
@@ -239,9 +262,13 @@ await withScripts(async (load) => {
   check(off < 1.5, `Eve sees it up to ${off.toFixed(1)} ft beside its path`);
   check(behind < .45, `and up to ${behind.toFixed(2)} s late`);
   for (let k = 1; k < seen.length; k++) check(seen[k].at.distanceTo(seen[k - 1].at) < 200 * FRAME * 1.6 + .5, 'It leaps');
-  check(eve.shadows > 20 && eve.shadows < 100, 'Its shadow follows it, but isn’t drawn for every frame');
+  check([ann, eve].every(p => p.shadows > 0 && p.shadows < 6), 'The flight does not keep redrawing the town');
   settle();
   agree('At rest');
+  check(pages.every(page => !page.town.flying.size), 'The building leaves the moving shadow map at rest');
+  for (const model of [ann.riding.crash.houses[0], eve.life.wreckage.houses.get(index).model]) {
+    check(model.children.every(m => m.castShadow), 'The resting building casts a fixed shadow again');
+  }
 
   /** Put a ride somewhere without running anything over on the way. */
   function park(page, x, z) {
