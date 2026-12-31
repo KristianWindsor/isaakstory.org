@@ -19,7 +19,7 @@ import shapefile
 from PIL import Image, ImageDraw
 from scipy.ndimage import distance_transform_edt
 from shapely import STRtree, box, clip_by_rect, get_parts, line_merge, unary_union
-from shapely.geometry import shape
+from shapely.geometry import Polygon, shape
 
 DATA = Path(__file__).resolve().parents[1] / 'website/globe/data'
 UNIT = 50000
@@ -39,6 +39,8 @@ WINDOWS = {
     'knife': (-102.75, 46.45, -100.33, 47.81),
     'black-sea': (25.18, 39.1, 44.5, 48.6),
     'california': (-125.4, 31.65, -113.28, 42.83),
+    'newfoundland': (-61.6, 45.5, -52.3, 51.9),
+    'avalon': (-53.45, 47.1, -52.0, 48.1),
 }
 OSM = {
     'spree': ['berlin', 'brandenburg'], 'prut': ['ukraine'],
@@ -47,9 +49,13 @@ OSM = {
     'weser': ['bremen', 'niedersachsen'], 'solent': ['hampshire'],
     'black-sea': ['ukraine', 'moldova', 'romania', 'bulgaria', 'turkey', 'georgia',
                   'south-fed-district', 'crimean-fed-district'],
+    'newfoundland': ['newfoundland-and-labrador', 'nova-scotia'], 'avalon': ['newfoundland-and-labrador'],
 }
-REGIONAL = {'black-sea', 'california'}
-COAST = REGIONAL | {'budjak', 'weser', 'solent', 'hudson'}
+REGIONAL = {'black-sea', 'california', 'newfoundland'}
+COAST = REGIONAL | {'budjak', 'weser', 'solent', 'hudson', 'avalon'}
+# The island has tens of thousands of ponds and islets. Its regional chart
+# keeps the larger ones, and the chart around St. John's shows the rest up close.
+LAKES = {'newfoundland': .0004}
 USGS = {
     6: 'ftype IN (460,558) AND gnis_name IS NOT NULL',
     9: 'FTYPE=460',
@@ -196,7 +202,8 @@ def osm(folder, region, bounds):
                     elif tags.fclass == 'river':
                         rank = 2 if tags.name in ('Weser', 'Дністер', 'Когильник', 'Cogâlnic', 'Nistru',
                                                   'Дніпро', 'Дон', 'Кубань', 'Dunărea', 'Дунай', 'Kızılırmak',
-                                                  'Yeşilırmak', 'Sakarya Nehri', 'რიონი') else 1
+                                                  'Yeşilırmak', 'Sakarya Nehri', 'რიონი',
+                                                  'Exploits River', 'Humber River', 'Gander River') else 1
                     elif tags.fclass == 'stream':
                         rank = 0
                     else:
@@ -270,13 +277,18 @@ def write_chart(region, bounds, shapes, sea, overview=False):
         if g.is_empty:
             continue
         if rank < 0:
-            if g.area >= (.0018 if overview else .00008 if broad else .000006):
+            if g.area >= (.0018 if overview else LAKES.get(region, .00008) if broad else .000006):
                 lakes.append(g)
         else:
             channels[rank].append(g)
     # At regional scale let subpixel islets disappear. The close charts
     # preserve topology, including small channels separating islands.
-    water = unary_union(lakes).simplify(tolerance, preserve_topology=not overview)
+    water = unary_union(lakes)
+    if region in LAKES:
+        # Islets are holes in the water. Leave out those smaller than a lake the chart would keep.
+        water = unary_union([Polygon(p.exterior, [r for r in p.interiors if Polygon(r).area >= LAKES[region]])
+                             for p in get_parts(water) if p.geom_type == 'Polygon'])
+    water = water.simplify(tolerance, preserve_topology=not overview)
     assert 0 < water.area < area.area * (.995 if region in CHARTS else .8), region
     edge = area.buffer(-.0002)
     banks = [path for line in get_parts(water.boundary & edge)
