@@ -29,6 +29,11 @@
         <link rel="prefetch" href="/eureka/textures/walls-small-height.webp" media="(max-width: 800px), (pointer: coarse)">
         <link rel="prefetch" href="/eureka/textures/ground-small.webp" media="(max-width: 800px), (pointer: coarse)">
         <link rel="prefetch" href="/eureka/textures/ground-small-height.webp" media="(max-width: 800px), (pointer: coarse)">
+        <!-- The town fetches the other years once it is shown. "not all" keeps the homepage from fetching them. -->
+        <link rel="prefetch" href="/eureka/data/1898.json" media="not all">
+        <link rel="prefetch" href="/eureka/data/1904.json" media="not all">
+        <link rel="prefetch" href="/eureka/data/1913.json" media="not all">
+        <link rel="prefetch" href="/eureka/data/1921.json" media="not all">
     </template>
     <script type="importmap">{ "imports": { "three": "/eureka/vendor/three-0.188.0.min.js" } }</script>
     <script type="module" src="/eureka/js/main.js"></script>

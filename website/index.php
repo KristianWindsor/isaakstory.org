@@ -354,11 +354,14 @@ if ($contentFile !== null) {
             return [...new Set(fitting.map(file => new URL(file.getAttribute('href') ?? file.getAttribute('src'), address).href))];
         }
 
-        /** Everything that a page starts with, once this page has its own pictures */
+        /** Everything that a page starts with, once the pictures that this page is loading are there. Not all of it at once,
+            or a click on a slow connection would come before any file is complete. */
         async function fetchPage(address, signal) {
             const files = await contents(address, signal);
             await pictures;
-            await Promise.all(files.map(async file => (await get(file, signal)).arrayBuffer()));
+            await Promise.all(Array.from({ length: 16 }, async () => {
+                while (files.length) await (await get(files.shift(), signal)).arrayBuffer();
+            }));
         }
         function ahead({ href }) {
             if (!fetched.has(href)) {
@@ -368,6 +371,8 @@ if ($contentFile !== null) {
             return fetched.get(href).done;
         }
 
+        const load = images => Promise.all(images.map(image => { image.loading = 'eager'; return image.decode().catch(() => {}); }));
+
         // Not for a visitor who has asked the browser to save data
         if (!navigator.connection?.saveData) {
             addEventListener('load', () => {
@@ -376,14 +381,16 @@ if ($contentFile !== null) {
             // After loading, and again when the visitor comes back to this page
             addEventListener('pageshow', async () => {
                 leaving = false;
-                // Load the pictures further down this page now, not only when the visitor scrolls there.
-                pictures = Promise.all(Array.from(document.images, picture => { picture.loading = 'eager'; return picture.decode().catch(() => {}); }));
+                // The pictures that the visitor can soon scroll to come before the first page, and the others before the rest.
+                pictures = load([...document.images].filter(image => image.getBoundingClientRect().top < innerHeight + 1250));
+                await ahead(links[0]);
+                pictures = load([...document.images]);
                 for (const link of links) if (!leaving) await ahead(link);
             });
             // Whoever clicks on a link needs the whole connection for that page.
-            addEventListener('click', ({ target }) => {
+            addEventListener('click', ({ target, metaKey, ctrlKey, shiftKey }) => {
                 const link = target.closest('a');
-                if (!link) return;
+                if (!link || metaKey || ctrlKey || shiftKey) return; // or it opens elsewhere
                 leaving = true;
                 for (const [address, { stop }] of fetched) if (address !== link.href) stop.abort();
             });
