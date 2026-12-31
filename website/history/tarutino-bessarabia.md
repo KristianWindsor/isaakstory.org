@@ -10,7 +10,7 @@ facts:
 ---
 # Tarutino, Bessarabia
 
-Tarutino was a German colony in southern Bessarabia. Founded in 1814, it became the seat of the region’s first Lutheran parish the following year. People from [Kulm](kulm-bessarabia.md) went there to see the pastor, to marry and to sell livestock. In the twentieth century its schools and newspaper made it one of the centers of German life in Bessarabia. The town is now Bessarabske in southern Ukraine.[^survey][^parish][^wedding][^trade][^center][^today]
+Tarutino was a German colony in southern Bessarabia. Founded in 1814, it became the seat of the region’s first Lutheran parish the following year. People from [Kulm](kulm-bessarabia.md) went there to see the pastor, to marry and to sell livestock. In the twentieth century its schools and newspaper made it one of the centers of German life in Bessarabia. The town is now [Bessarabske](https://www.google.com/maps/search/?api=1&query=Bessarabske%2C+Odesa+Oblast%2C+Ukraine) in southern Ukraine.[^survey][^parish][^wedding][^trade][^center][^today]
 
 ## From Elisabeth to Tarutino
 
