@@ -276,12 +276,11 @@ export class Globe {
         this.coastLines = coast;
     }
 
-    /** The colors and lines of a year */
+    /** The colors and lines of a year. Land that changed hands during it can flash */
     show(year, flash = false) {
-        const before = this.year;
         this.year = year;
         const { pieces, europe, world } = this;
-        const e = europe.year(year), w = world.year(year), last = flash && before != null ? [europe.year(before), world.year(before)] : null;
+        const e = europe.year(year), w = world.year(year), before = Math.max(1700, year - 1), last = [europe.year(before), world.year(before)];
         const fills = this.fills.image.data, marks = this.marks.image.data;
         this.units = pieces.map(({ atlas, index }) => {
             const [u, t] = (atlas === europe ? e : w)[index];
@@ -290,17 +289,14 @@ export class Globe {
         this.units.forEach(({ unit }, i) => {
             const own = unit?.own, by = unit?.by, fill = !unit ? NONE : COLORS[own] ?? NEUTRAL;
             const [r, g, b] = bytes(fill);
-            let changed = 0;
-            if (last) {
-                const { atlas, index } = pieces[i], [u] = (atlas === europe ? last[0] : last[1])[index], old = atlas.units[u];
-                changed = (old?.own !== own || old?.by !== by) && unit ? 255 : 0;
-            }
+            const { atlas, index } = pieces[i], [u] = (atlas === europe ? last[0] : last[1])[index], old = atlas.units[u];
+            const changed = unit && (old?.own !== own || old?.by !== by) ? 255 : 0;
             fills.set([r, g, b, changed], i * 4);
             const mark = own === 'cz0' ? [...bytes(GRAY).slice(0, 3), 2] : by ? [...bytes(EDGES[by] ?? GRAY).slice(0, 3), 1] : [0, 0, 0, 0];
             marks.set(mark, i * 4);
         });
         this.fills.needsUpdate = this.marks.needsUpdate = true;
-        if (last) this.startFlash();
+        if (flash) this.startFlash();
         this.lines();
     }
 
