@@ -4,7 +4,7 @@ Run `php -S localhost:8000 -t website website/index.php` and open [the tree](htt
 
 ## Make a correction
 
-Edit [family.json](../website/family-tree/data/family.json). Search the page for a name or entry ID. The panel heading shows that ID. Keep existing IDs stable: `/family-tree/#person/c207` opens David, and an [encyclopedia article](history.md) with `tree: c207` gets a link in his panel and a mark in the search results. For new people use a unique descriptive ID such as `gottlieb1872`. Each entry is one object in `people`. Children follow the order of the file unless a family has an explicit list in `chartOrder`. The sheet sends several branches to separate sections in the transcription. These lists restore the order at the forks. A child who isn’t listed comes before the others. The place of an added child with a large family shifts the whole crown, so choose one that passes `scripts/check-family-tree.mjs`. The immediate family in the panel goes by year of birth instead, with undated people last in that same order.
+Edit [family.json](../website/family-tree/data/family.json). Search the page for a name or entry ID. The panel heading shows that ID. Keep existing IDs stable: `/family-tree/#person/c207` opens David, and an [encyclopedia article](history.md) with `tree: c207` gets a link in his panel and a mark in the search results, and his name appears early on the tree. For new people use a unique descriptive ID such as `gottlieb1872`. Each entry is one object in `people`. Children follow the order of the file unless a family has an explicit list in `chartOrder`. The sheet sends several branches to separate sections in the transcription. These lists restore the order at the forks. A child who isn’t listed comes before the others. The place of an added child with a large family shifts the whole crown, so choose one that passes `scripts/check-family-tree.mjs`. The immediate family in the panel goes by year of birth instead, with undated people last in that same order.
 
 - `name` gives the display name. Keep distinct entries for namesakes. Use `aliases` for other searchable forms. Preserve the uncertainty of a partial name.
 - `parents` lists the parents identified by the evidence. The first entry anchors the branch in space. List a spouse separately with `partner` referencing the other person. Add the spouse to a child’s parents only where the relationship is supported.
@@ -117,6 +117,15 @@ To review the landscape, open the page and use the arrows beside the branch name
 
 With WebGL, gusts travel east through the grass, lifting a few seeds. High clouds drift a little, and broad shadows cross the distant hills. The sun and the horizon stay put. Up close the grass loses contrast so the names stand out. The breeze starts to fade nine seconds after the last movement. About five seconds later the page stops drawing. Reduced motion and the Canvas fallback leave the scene still. A device that can’t keep up loses some of the individual stalks, then all of them.
 
+## Who is named first
+
+The whole tree has room for about fifteen names on a computer and nine on a phone, so it chooses. `namedFrom` and `claim` in [branches.js](../website/family-tree/js/branches.js) set the rules, and the tree tests use the same two functions.
+
+- Each person is named once the camera comes close enough. The overview names the root, the five sons, Allegra’s line, the heads of large families, the top generation and everyone with an encyclopedia article. Parents of smaller families, then spouses, then people without descendants follow as the view moves in.
+- When names compete for room, the root, the five sons, Allegra’s line and the people with an article go first, then everyone else. A photograph, a written `bio` and a large family each add a little.
+- A placeholder such as “Unnamed spouse” keeps its pin. It is named only in the close view of its family, on a connection or under the pointer. Begin such an entry’s `name` with “Unnamed”. A partial or doubtful name, such as “Edith” or “Gladys Sierwald?”, counts as a name.
+- The tree reads the articles from `/history/index.json` before it starts, so a new article changes the order without any edit here.
+
 ## How names keep their places
 
 [Name placement](../website/family-tree/js/labels.js) remembers where each name sits beside its pin. A name stays there while the tree turns and moves when it runs into another name, a named person’s pin, a control or the edge of the view. It then takes the nearest free spot. Once the view rests, a name may also step off an unrelated pin. Names that lose their space or go behind a limb fade out.
@@ -127,6 +136,6 @@ With WebGL, gusts travel east through the grass, lifting a few seeds. High cloud
 - A flight to a person or a set view ends with a fresh arrangement, so **Reset view** always returns the names to the same places.
 - Two people shown with the same name get their dates. Someone without dates gets a parent or spouse instead. If there is no room beside a name already up, only the new one gets them.
 
-[The scene](../website/family-tree/js/scene.js) decides who can be named, their rank and their wording. The placement code works from positions on screen and has no knowledge of the camera. The constants at the top of the file set the timing and margins.
+[The scene](../website/family-tree/js/scene.js) applies `namedFrom` and `claim` to each view and decides the wording. The placement code works from positions on screen and has no knowledge of the camera. The constants at the top of the file set the timing and margins.
 
 Run `scripts/check.sh` after changes. The [tree tests](../scripts/check-family-tree.mjs) cover the publication cutoff, reachability, heights, sector boundaries, occlusion, the viewing angle for every person, how often names change during a slow drag, and how the camera approaches, turns, backs out and flies. They also check that the roots meet the ground and the horizon stays below the names. Check both renderers, day and night, a complete turn, touch controls, branch isolation and search on desktop and phone layouts after changing the camera or geometry.

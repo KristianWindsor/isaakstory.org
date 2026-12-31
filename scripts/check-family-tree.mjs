@@ -1,11 +1,11 @@
-import {readFileSync} from 'node:fs';
+import {readdirSync, readFileSync} from 'node:fs';
 import {strict as assert} from 'node:assert';
 import {familyTree, connection, eldest, household, rootPath, kinship, searchFamily, years} from '../website/family-tree/js/family.js';
 import {connectionHash, describeConnection, evidence, groupConnection, parseConnection} from '../website/family-tree/js/connections.js';
 import {Ray, Vector3} from '../website/eureka/vendor/three-0.188.0.min.js';
 import {distance, initial, layout, levelHeight, projection, reachAt, turn, twigWidth, angleDelta, facing} from '../website/family-tree/js/layout.js';
 import {approach, closest, flight, hub, orbit, place, refocus} from '../website/family-tree/js/camera.js';
-import {allowedView, bearing, branchDepth, connectionRoute, exposure, familyBranch, frame} from '../website/family-tree/js/branches.js';
+import {allowedView, bearing, branchDepth, claim, connectionRoute, exposure, familyBranch, frame, namedFrom} from '../website/family-tree/js/branches.js';
 import {buildSurfaces, pacer} from '../website/family-tree/js/mesh.js';
 import {sightlines} from '../website/family-tree/js/sight.js';
 import {specimens} from '../website/family-tree/js/wood.js';
@@ -39,7 +39,12 @@ for (const p of data.people) {
     if (p.link==='record') assert.ok(p.sources?.length,p.id+' needs a citation');
 }
 
-const tree = familyTree(data);
+// The people with an article, as the tree reads them from /history/index.json
+const articles = readdirSync('website/history').filter(file=>file.endsWith('.md'))
+    .map(file=>readFileSync('website/history/'+file,'utf8').match(/^---\n(.*?)^---$/ms)?.[1].match(/^tree: *['"]?([^'"\s]+)/m)?.[1])
+    .filter(Boolean);
+assert.ok(articles.length>=30,'Too few articles about people on the tree');
+const tree = familyTree(data,articles);
 const get = id=>tree.byId.get(id);
 const route = (a,b)=>connection(get(a),get(b));
 assert.deepEqual(tree.line.map(p=>p.name),['Michael Andreas Isaak','Karl Isaak','Gottlieb Isaak','David Isaak','Albert Isaak','Allegra McBirney']);
@@ -789,8 +794,8 @@ function drag(start,path=new Set(),shape={},subject=tree.root) {
     let now=1000, eye, held=new Set(), last=new Map(), visible;
     const names=nameplates({
         landmark, standing:p=>path.has(p) ? 2 : 0,
-        admits:(p,up)=>p.screen.label>=0.08 && (path.size ? path.has(p) : target.zoom*p.screen.perspective*(up ? 1.18 : 1)>=
-            (landmark(p) || p.mass>=9 || p.generation===6 ? 0.44 : p.partner ? 1.52 : p.mass>1 ? 1.26 : 2.15)),
+        admits:(p,up)=>p.screen.label>=0.08 && (path.size ? path.has(p) :
+            target.zoom*p.screen.perspective*(up ? 1.18 : 1)>=namedFrom(tree,p,tree.generations)),
         text:(p,dated)=>({w:Math.ceil(p.name.length*6.9)+14,h:path.size && !dated ? 24 : 39,dated,roomy:p.mass>8 || p.generation===2,through:p.direct}),
         clear:p=>sight.around(eye,p,stage)>=3
     });
@@ -798,7 +803,7 @@ function drag(start,path=new Set(),shape={},subject=tree.root) {
         eye=projection(target,stage);
         const people=tree.people.filter(p=>{
             const s=p.screen=eye.project(p.pos), zone=exposure(tree,p,eye);
-            Object.assign(s,zone,{rank:(path.has(p) ? 100 : landmark(p) ? 11 : 0)+Math.log(p.mass+1)*2+zone.label*5+s.depth/160});
+            Object.assign(s,zone,{rank:(path.has(p) ? 100 : 0)+claim(tree,p)+zone.label*5+s.depth/160});
             return s.x>=0 && s.x<=stage.right && s.y>=0 && s.y<=900 && zone.pin &&
                 sight.pin(eye,p,stage,names.up(p) || held.has(p));
         });
@@ -840,8 +845,9 @@ for (const start of [{},crowded]) {
     assert.ok(nudges<=(start.zoom ? 5 : 0),nudges+' changes from single-pixel turns');
     for (let i=0;i<100;i++) sweep+=hand.turn(i<50 ? 1 : -1);
     // When every frame placed the names afresh, a browser trace of two such
-    // sweeps in the crowded view counted over a thousand changes.
-    assert.ok(sweep<=(start.zoom ? 40 : 6),sweep+' changes in a slow sweep');
+    // sweeps in the crowded view counted over a thousand changes. The opening
+    // view names a dozen people, each of whom may step aside once or twice.
+    assert.ok(sweep<=(start.zoom ? 40 : 8),sweep+' changes in a slow sweep');
     hand.names.refresh();
     hand.show();
     assert.deepEqual([...hand.shown].map(([p,box])=>p.id+box.spot).sort(),opening,'The same view should come out the same');
@@ -894,6 +900,24 @@ for (const start of [{},crowded]) {
         for (const p of orbit.shown.keys()) if (p!==tree.root) met.add(p.branch);
     }
     assert.equal(met.size,tree.sectors.length,'Every family should be named during a full turn');
+}
+{
+    // A placeholder is named only in the close view of their family, on a
+    // connection or under the pointer.
+    const placeholders=tree.people.filter(p=>p.unnamed);
+    assert.ok(placeholders.length>=20,'Too few placeholders to test');
+    for (const p of placeholders) assert.equal(namedFrom(tree,p,tree.generations),Infinity,p.id);
+    assert.ok(!get('c931s').unnamed && !get('c194s').unnamed,'A partial or doubtful name is still a name');
+    // Everyone with an article can be named in the overview. Nobody but the
+    // root, the five sons and Allegra’s line can go before them.
+    const featured=articles.map(get);
+    assert.ok(featured.every(Boolean),'An article names someone missing from the tree');
+    assert.equal(tree.people.filter(p=>p.article).length,new Set(articles).size);
+    for (const p of featured) assert.equal(namedFrom(tree,p,tree.generations),0.44,p.id+' waits for the camera');
+    const least=Math.min(...featured.map(p=>claim(tree,p)));
+    for (const p of tree.people.filter(p=>!p.article && !landmark(p) && p!==tree.root)) {
+        assert.ok(claim(tree,p)<least,p.id+' goes before someone with an article');
+    }
 }
 // The close view of an immediate family. From the opening side of each branch,
 // everyone in it stands within the view. The names go to the person selected,

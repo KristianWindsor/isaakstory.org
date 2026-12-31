@@ -4,7 +4,7 @@ import {connectionPanel} from './connection-panel.js';
 import {scene} from './scene.js';
 import {familyCard} from './card.js';
 import {relation} from './kin.js';
-import {articleOn, fill, readingLink} from '../../history/links.js';
+import {articleOn, fill, readingLink, titlesById} from '../../history/links.js';
 
 const $ = id => document.getElementById(id);
 const panel = $('panel'), content = $('content');
@@ -485,9 +485,9 @@ function showThrough(generation) {
     Array.from($('levels').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i+1===generation)));
 }
 
-function start(data) {
+function start(data, articles) {
     for (const [role,[,color]] of Object.entries(relation)) document.documentElement.style.setProperty('--'+role,color);
-    tree = familyTree(data);
+    tree = familyTree(data, articles);
     view = scene(tree,choose,isolate,onTurn);
     for (let g=1;g<=tree.generations;g++) {
         const level = button(String(g),()=>{
@@ -505,9 +505,10 @@ function start(data) {
 }
 
 try {
-    const response = await fetch(import.meta.resolve('../data/family.json'));
+    // The people with articles are named sooner. Their list is small and already on its way.
+    const [response, articles] = await Promise.all([fetch(import.meta.resolve('../data/family.json')), titlesById('tree')]);
     if (!response.ok) throw new Error('Chart unavailable');
-    start(await response.json());
+    start(await response.json(), articles.keys());
     $('status').hidden = true;
 } catch (error) {
     $('status').textContent = 'The tree could not load. Reload the page to try again.';

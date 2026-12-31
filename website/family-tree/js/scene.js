@@ -6,7 +6,7 @@ import {energy,routePoints} from './trail.js';
 import {specimens} from './wood.js';
 import {createModel, buildSurfaces} from './mesh.js';
 import {sightlines} from './sight.js';
-import {allowedView, branchDepth, connectionRoute, exposure, familyBranch, frame, illuminate, nearby, nearSide} from './branches.js';
+import {allowedView, branchDepth, claim, connectionRoute, exposure, familyBranch, frame, illuminate, namedFrom, nearby, nearSide} from './branches.js';
 import {paintModel} from './paint.js';
 import {nameplates} from './labels.js';
 import {closeFamily, gather, relation} from './kin.js';
@@ -313,14 +313,9 @@ export function scene(tree, onSelect, onBranch, onTurn) {
     function admits(p,up) {
         if (p.screen.label<0.08) return false;
         if (standing(p)) return true;
-        const detail=camera.zoom*p.screen.perspective*(up ? 1.18 : 1);
-        if (route || kin) return false;
+        if (route || kin || p.unnamed) return false;
         if (scope) return true;
-        const early=p===tree.root || tree.sectors[p.branch].person.mass<=4;
-        const threshold = early || (p.generation<=2 && !p.byMarriage) || p.direct || p.mass>=9 || p.generation===tree.generations ? 0.44 :
-            p.generation===lastGeneration && lastGeneration<tree.generations ? 0.65 :
-            p.partner ? 1.52 : p.mass>1 ? 1.26 : 2.15;
-        return detail>=threshold;
+        return camera.zoom*p.screen.perspective*(up ? 1.18 : 1)>=namedFrom(tree,p,lastGeneration);
     }
 
     // Tell namesakes apart by their dates, or by family when there are none.
@@ -494,8 +489,7 @@ export function scene(tree, onSelect, onBranch, onTurn) {
             const household = selected && (selected.children.includes(p) || selected.partners.includes(p));
             s.rank = compared ? 100+(route.numbers.has(p) ? 25 : 0)+(route.detail?.has(p) ? 40 : 0) :
                 role ? importance[role]+s.depth/160 : p===selected ? 120 : active.has(p) ? (p===tree.root ? 110 : 100) : household ? 90 : focus.has(p) ? 80 :
-                (p===tree.root ? 21 : p.generation===2 && !p.byMarriage ? 11 : p.direct ? 9 : 0)
-                + Math.log(p.mass+1)*2 + zone.label*5 + s.depth/160 - Math.hypot(s.x-cx,s.y-cy)/200;
+                claim(tree,p) + zone.label*5 + s.depth/160 - Math.hypot(s.x-cx,s.y-cy)/200;
         }
         tiers(lens,view);
         if (!visible.includes(hover)) hover=null;
