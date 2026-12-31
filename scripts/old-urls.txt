@@ -372,3 +372,8 @@
 /photo-gallery  /history/
 /map-gallery  /borders/
 /home/photographs.webp  missing
+
+# Johann Leischner’s family, taken off the family tree on December 31, 2026
+/family-tree/#person/leischnerelder  missing
+/family-tree/#person/charlottesidon  missing
+/family-tree/#person/johannleischner  missing

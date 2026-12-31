@@ -55,7 +55,7 @@ I read the base, legend and branch junctions on the reconstructed sheet, then co
 
 The full comparison counts 713 main entries, six further children from grouped or inline counts, and 82 spouse entries, including spouses indicated only by a marriage. The 81 passages mentioning a spouse include Emanuel’s two marriages at c276. Another 21 entries come from the comparisons below, including Andreas and Alice. These are **822 positions**, some unnamed or potentially duplicated. An empty descendant line adds nobody. I excluded the nephew mentioned only to identify Johann’s wife. There is no descent from an Isaak indicated for him.[^chart]
 
-The [interactive tree](../../../website/family-tree/data/family.json) now shows **464 entries in six generations**. The [name comparison](#checking-the-names-against-the-annotated-sheet) covers the first 296. The eight [Sailer children](../people/magdalena-isaak-sailer-1869.md) brought the tree to 304. Seventeen more extend Karl’s son [August of Milltown](../people/august-isaak-1839.md#children-and-the-count-of-eleven) beyond the chart’s “No records.” They comprise Louise, seven children with clear evidence, two probable children, two daughters-in-law and five grandchildren with matching census and county birth entries.[^milltown-family][^milltown-children] The dossiers on Michel, Christian, Johann, Gottfried and the Schulzes took it from 321 to 425. The [audit](#audit-of-29-december-2026) added 37 and the research on [Hanna’s parents](../people/henry-hetzler-1836.md) two.
+The [interactive tree](../../../website/family-tree/data/family.json) now shows **461 entries in six generations**. The [name comparison](#checking-the-names-against-the-annotated-sheet) covers the first 296. The eight [Sailer children](../people/magdalena-isaak-sailer-1869.md) brought the tree to 304. Seventeen more extend Karl’s son [August of Milltown](../people/august-isaak-1839.md#children-and-the-count-of-eleven) beyond the chart’s “No records.” They comprise Louise, seven children with clear evidence, two probable children, two daughters-in-law and five grandchildren with matching census and county birth entries.[^milltown-family][^milltown-children] The dossiers on Michel, Christian, Johann, Gottfried and the Schulzes took it from 321 to 425. The [audit](#audit-of-29-december-2026) added 37 and the research on [Hanna’s parents](../people/henry-hetzler-1836.md) two. Three Leischners came off [on 31 December](#audit-of-29-december-2026).
 
 The interactive tree groups the two proposed fathers into one root labeled Michael Andreas Isaak. The profile preserves the differing names, dates and places. A single entry is a display choice. The identification and parentage remain open.[^chart][^andreas][^younger]
 
@@ -127,7 +127,7 @@ I compared the names, dates, parents and spouses on the tree with the chart tran
 - Gottfried’s wife Christina Vogel and [seven of their daughters](../people/karl-isaak-1796.md#gottfrieds-daughters-in-the-obituary-index).
 - [Karl Ludwig](../people/karl-isaak-1796.md#who-is-missing), and the wives of Karl’s sons Andreas, Karl, Daniel and Martin.
 - [Karoline Hildebrand and seven children](../people/johann-isaak-1842.md#karoline-and-the-children), the family of Karl’s son Johann.
-- [Sophia Leischner](../people/august-isaak-1839.md#wilhelm-and-sophia-leischner), wife of August of Milltown’s son Wilhelm and daughter of the Johann Leischner already on the tree.
+- [Sophia Leischner](../people/august-isaak-1839.md#wilhelm-and-sophia-leischner), wife of August of Milltown’s son Wilhelm and daughter of the Johann Leischner then on the tree.
 - Jacob’s wife [Katharina Almer and their daughter Annette](../places/eureka-south-dakota.md#jacobs-family).
 - Solomon’s daughter [Pauline](../people/solomon-isaak-1865.md#how-many-can-we-name), and Richard Henry’s wife Lorchen Schamber and son Richard S.
 - [Six daughters](../people/august-isaak-1870.md#the-grandchildren-in-1953) of David and Rosalia.
@@ -143,6 +143,8 @@ I compared the names, dates, parents and spouses on the tree with the chart tran
 Emanuel’s four daughters, John J. and his sister, Daniel Jr., Salmon and Friederich still have only a father, although a wife of his is on the tree. The chart, their only source, doesn’t say who their mother was.
 
 Four people have a known mother who isn’t on the tree and could be added. Walter’s was [Elisabeth Lindemann](../people/johann-isaak-1852.md#children), Sophia Leischner’s was [Justina Hass](../people/august-isaak-1839.md#wilhelm-and-sophia-leischner), John C.’s was [Katharina Herrmann](#nathaniel-and-john-c), and that of the Johann born in 1869 was [Justina Fischer](../../sources/bessarabia/dennewitz-births-1850-1869.md).
+
+**Taken off on 31 December 2026.** Sophia’s father Johann Leischner, born 1835, and his parents Johann Leischner and Charlotte Sidon made a small tree of their own, hanging below Martin Leischner’s marriage to Maria Schulz. All three were removed. Martin and Sophia stay on the tree as the spouses of Maria Schulz and Wilhelm Isaak, without parents. Adding Sophia’s mother would bring such a tree back. The evidence for the family is in the [Schulz dossier](schulz-family.md#the-april-crossing).
 
 ### How the obituary indexes were used
 

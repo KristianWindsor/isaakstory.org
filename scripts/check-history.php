@@ -296,7 +296,7 @@ foreach (['town', '1699/kulm', '2001/kulm'] as $entry) {
 article('example.md', "---\neureka: 1898/market-229; 1893/market-229\nborders: 1873/warsaw\nnovel: $second; $first\n---\n# Example\n\nOpen.\n");
 check(json_decode(page('/history/index.json'), true)['example'] === ['title' => 'Example', 'summary' => 'Open.', 'kind' => 'place',
     'eureka' => ['1898/market-229', '1893/market-229'], 'borders' => 'warsaw'], 'Wrong preview of buildings and a city');
-contains('/history/example', 'href="/eureka/#1898/market-229">Bank of Eureka in 3D, 1898</a>', 'href="/borders/#1873/warsaw">Warsaw on the map of Europe, 1873</a>',
+contains('/history/example', 'href="/eureka/#1898/market-229">Bank of Eureka in 3D, 1898</a>', 'href="/borders/#1873/warsaw">Warsaw on the border map, 1873</a>',
     "In the novel</h2><p><a href=\"/novel/$one\">", "</a> · <a href=\"/novel/$two\">");
 contains("/novel/$two", 'The history behind this chapter</h2>', '<p><a href="/history/example">Example</a></p>');
 check(!str_contains(page("/novel/$three"), 'The history behind'), 'A chapter without articles has an empty list of them');
@@ -310,7 +310,7 @@ foreach (['store already belongs', 'eureka place: 1898/nowhere', 'eureka place: 
 // A city can be younger than the year in which the map opens
 foreach (['odesa' => '1795/odesa">Odessa', '1700/saintpetersburg' => '1700/saintpetersburg">Saint Petersburg'] as $city => $link) {
     article('example.md', "---\nborders: $city\n---\n# Example\n\nOpen.\n");
-    contains('/history/example', "href=\"/borders/#$link on the map of Europe, " . substr($link, 0, 4));
+    contains('/history/example', "href=\"/borders/#$link on the border map, " . substr($link, 0, 4));
 }
 article('example.md', null);
 
