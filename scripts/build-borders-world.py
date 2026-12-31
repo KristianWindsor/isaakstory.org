@@ -8,7 +8,9 @@
     uv run scripts/build-borders-world.py FOLDER [--download]
 
 FOLDER holds cliopatria.geojson, from Cliopatria release v0.2.2 by the Seshat Global History Databank
-(CC BY 4.0), https://github.com/Seshat-Global-History-Databank/cliopatria. --download fetches and unzips it.
+(CC BY 4.0), https://github.com/Seshat-Global-History-Databank/cliopatria, and ohm-us-states.json, the states and
+territories of the United States from OpenHistoricalMap (CC0), most of them from the Newberry Library's Atlas of
+Historical County Boundaries. --download fetches both, about 260 MB.
 
 The land comes from the globe's base.json, so the coasts match the globe's sea. map.json keeps the land it
 covers: this file starts where that one stops, along the same line. Cliopatria ends in 2024, and its borders
@@ -19,6 +21,7 @@ import json
 import math
 import sys
 import time
+import urllib.parse
 import urllib.request
 import zipfile
 from collections import defaultdict
@@ -34,6 +37,14 @@ BASE = ROOT / 'website/globe/data/base.json'
 OUT = ROOT / 'website/borders/data/world.json'
 RELEASE = 'v0.2.2'
 SOURCE = f'https://github.com/Seshat-Global-History-Databank/cliopatria/raw/{RELEASE}/cliopatria.geojson.zip'
+# The states and territories of the United States come from OpenHistoricalMap, which took most of them from the
+# Newberry Library's Atlas of Historical County Boundaries. A few came without its source tag. Some are left out:
+# land shared with Britain, an uncertain border, and Vermont before it joined
+OHM = 'https://overpass-api.openhistoricalmap.org/api/interpreter'
+STATES = 'ohm-us-states.json'
+STATES_ALSO = {'Nebraska', 'Nebraska Territory', 'Kentucky', 'Maine'}
+STATES_SKIP = {'Oregon Country', 'Uncertain Boundary Area', 'Vermont Republic'}
+STATE_NAMES = {'Unorganized Federal Territory 2': 'Unorganized Federal Territory', "Unattached No Man's Land": "No Man's Land"}
 UNIT = 1000  # 1/1000 of a degree, about 110 meters
 GRID = 1 / UNIT
 FIRST, LAST, DATA_LAST = 1700, 2026, 2024
@@ -48,6 +59,11 @@ OCCUPATION = 8  # years: a hold this short between two others by a country that 
 ENCLOSED = 25000  # square kilometers: land without a state enclosed by states and the sea joins them if it is smaller
 ISLAND, ISLE = 2.5, 10000  # degrees, square kilometers: a smaller island no outline covers goes to the state of the nearest land this close
 SEAM = 0.05  # degrees: slivers this close to the edge of map.json come here
+STATE_GAP = 2000  # square kilometers: a smaller gap between American states joins the state beside it
+CONFEDERACY = 'Confederate States of America'
+REBELLION = (1861, 1864)  # the years whose end found the Confederacy holding land
+SECEDED = {'South Carolina', 'Mississippi', 'Florida', 'Alabama', 'Georgia', 'Louisiana', 'Texas', 'Virginia',
+           'Arkansas', 'North Carolina', 'Tennessee'}
 SMALL, JITTER = 3000, 20  # square kilometers, years: smaller pieces whose history differs this little from a neighbor's join it
 EDGE, BEYOND = -2, -3  # sides of an arc on the date line or the pole, and on the edge of map.json
 
@@ -195,6 +211,12 @@ def cells(name):
     return shapely.union_all(pieces)
 
 
+def overpass(query):
+    request = urllib.request.Request(OHM, data=urllib.parse.urlencode({'data': query}).encode())
+    with urllib.request.urlopen(request, timeout=900) as response:
+        return json.load(response)
+
+
 def download(folder):
     folder.mkdir(parents=True, exist_ok=True)
     archive = folder / 'cliopatria.geojson.zip'
@@ -202,6 +224,51 @@ def download(folder):
     urllib.request.urlretrieve(SOURCE, archive)
     with zipfile.ZipFile(archive) as z:
         z.extract('cliopatria.geojson', folder)
+    log('downloading the states and territories of the United States from OpenHistoricalMap')
+    found = overpass('[out:json][timeout:280];relation["boundary"="administrative"]["admin_level"="4"](24,-170,72,-60);out tags;')
+    source = lambda e: e['tags'].get('source:name') or e['tags'].get('source') or ''
+    wanted = {e['tags'].get('name') for e in found['elements'] if 'Newberry' in source(e)} | STATES_ALSO
+    ids = [e['id'] for e in found['elements']
+           if e['tags'].get('name') in wanted and e['tags']['name'] not in STATES_SKIP and '[' not in e['tags']['name']]
+    (folder / STATES).write_text(json.dumps(overpass(f'[out:json][timeout:890];relation(id:{",".join(map(str, ids))});out geom;')))
+
+
+def years_of(start, end):
+    """The first and last years whose 31 December falls between two dates of OpenHistoricalMap"""
+    first = int(start[:4]) if start else FIRST
+    last = (int(end[:4]) if len(end) == 4 or end[5:] == '12-31' else int(end[:4]) - 1) if end else LAST
+    return max(first, FIRST), min(last, LAST)
+
+
+def us_states(folder, world):
+    """OpenHistoricalMap's states and territories of the United States, cut to the land"""
+    data = json.loads((folder / STATES).read_text())
+    pieces = polygons(world)
+    tree = shapely.STRtree(pieces)
+
+    def faces_of(lines):
+        if not lines:
+            return Polygon()
+        return shapely.union_all(polygons(shapely.polygonize(shapely.get_parts(shapely.union_all(lines)))))
+
+    states = []
+    for e in data['elements']:
+        outer, inner = [], []
+        for m in e.get('members', []):
+            line = [(p['lon'], p['lat']) for p in m.get('geometry') or [] if p]
+            if m['type'] == 'way' and len(line) >= 2:
+                (inner if m.get('role') == 'inner' else outer).append(LineString(line))
+        g = shapely.make_valid(shapely.simplify(shapely.difference(faces_of(outer), faces_of(inner)), .005))
+        g = shapely.set_precision(g, GRID)
+        near = [pieces[i] for i in tree.query(g, predicate='intersects')]
+        g = shapely.union_all(polygons(shapely.set_precision(shapely.union_all([shapely.intersection(g, n) for n in near]), GRID))) if near else Polygon()
+        tags = e['tags']
+        a, b = years_of(tags.get('start_date', ''), tags.get('end_date', ''))
+        if g.is_empty or a > b:
+            continue
+        name = STATE_NAMES.get(tags['name'], tags['name'])
+        states.append({'name': 'Unorganized Federal Territory' if name.endswith(' UFT') else name, 'years': (a, b), 'geom': g})
+    return states
 
 
 def code_of(name):
@@ -337,21 +404,26 @@ def main():
     rows = [r for r in rows if id(r) not in slips]
     log(f'dropped {dropped} stray parts and {len(slips)} frames drawn in the wrong place')
 
+    states = us_states(folder, world)
+    log(f'{len(states)} outlines of the states and territories of the United States')
+
     # The years in which anything changes. The last span runs on to 2026.
-    starts = sorted({FIRST} | {r['from'] for r in rows} | {r['to'] + 1 for r in rows if r['to'] < DATA_LAST})
+    starts = sorted({FIRST} | {r['from'] for r in rows} | {r['to'] + 1 for r in rows if r['to'] < DATA_LAST}
+                    | {s['years'][0] for s in states} | {s['years'][1] + 1 for s in states if s['years'][1] < LAST})
     spans = [(a, b - 1) for a, b in zip(starts, starts[1:])] + [(starts[-1], LAST)]
     n = len(spans)
     log(f'{n} spans of years')
 
     # Every step of every outline and of the coast, once, cut where they cross: the pieces between them each lie
     # wholly in or out of every state
-    unique = {shapely.to_wkb(r['geom']): r['geom'] for r in rows}
+    unique = {shapely.to_wkb(r['geom']): r['geom'] for r in [*rows, *states]}
     steps = set()
     for g in [*unique.values(), world]:
         segments(steps, g)
     log(f'cutting {len(steps)} steps of {len(unique)} distinct outlines')
     merged = shapely.line_merge(shapely.multilinestrings([np.array(s, float) / UNIT for s in steps]))
-    noded = shapely.union_all(shapely.get_parts(merged))
+    # Snap rounding puts every crossing on the grid too, so the rounding in write() can't fold a thin piece
+    noded = shapely.union_all(shapely.get_parts(merged), grid_size=GRID)
     faces = polygons(shapely.polygonize(shapely.get_parts(noded)))
     log(f'{len(faces)} faces')
     keep = shapely.contains_xy(world, *np.array([shapely.point_on_surface(f).coords[0] for f in faces]).T)
@@ -402,6 +474,14 @@ def main():
             if holder[fi, k] < 0 or geoms[ri].area < geoms[holder[fi, k]].area:
                 holder[fi, k] = ri
     log(f'held: {np.mean(holder >= 0):.1%} of face-spans')
+    # The American state or territory of each face in each span, if any
+    stree = shapely.STRtree([s['geom'] for s in states])
+    state_of = np.full((len(faces), n), -1, np.int32)
+    for fi, si in zip(*stree.query(points, predicate='intersects')):
+        a, b = states[si]['years']
+        for k in range(n):
+            if a <= spans[k][0] <= b and (state_of[fi, k] < 0 or states[si]['geom'].area < states[state_of[fi, k]]['geom'].area):
+                state_of[fi, k] = si
 
     # Slivers of coast left out by a coarse outline join the nearest state whose outline, widened by NEAR, covers them
     buffered = {}
@@ -582,6 +662,67 @@ def main():
             occupations += 1
     log(f'{occupations} brief holds became occupations')
 
+    # Within its states and territories the land belongs to the United States, as the treaties made it, and the
+    # state or territory is its province. The land the Confederacy held during the war has stripes. In the states
+    # that seceded, land that Cliopatria gives to no state, such as western Texas, went with its state. Cliopatria
+    # draws the Confederacy in 1865 too, but it had surrendered by the end of that year
+    territories, territory_index = [], {}
+    terr = np.full((len(faces), n), -1, np.int32)
+    us = unit_id(['us', 0, 0, 0])
+    rebel = next((unit[0] for unit in units if unit[1] == CONFEDERACY), None)
+    assert rebel, 'Cliopatria has no Confederate States'
+    held_by_rebels = unit_id(['us', 0, rebel, 'Held by the ' + CONFEDERACY])
+    for fi, k in zip(*np.nonzero(state_of >= 0)):
+        u, name = held[fi, k], states[state_of[fi, k]]['name']
+        war = REBELLION[0] <= spans[k][0] <= REBELLION[1]
+        if war and (u >= 0 and units[u][1] == CONFEDERACY or u < 0 and name in SECEDED):
+            held[fi, k] = held_by_rebels
+        elif u < 0 or units[u][0] != 'us':
+            held[fi, k] = us
+        if name not in territory_index:
+            territory_index[name] = len(territories)
+            territories.append(name)
+        terr[fi, k] = territory_index[name]
+    log(f'{len(territories)} American states and territories')
+    # Thin gaps between the outlines of two states, where Cliopatria has no state or the Confederacy, take the state or
+    # territory beside them when the whole gap is small and American land surrounds most of it. A gap can be several
+    # pieces side by side, each touching only one state. Land that Cliopatria gives to Mexico or Britain stays
+    rebels = {u for u, unit in enumerate(units) if unit[1] == CONFEDERACY}
+    candidates = [fi for fi in range(len(faces)) if areas[fi] < STATE_GAP and np.any(state_of[fi] < 0)
+                  and any(np.any(state_of[ni] >= 0) for _, ni in around[fi])]
+    closed = 0
+    for k in range(n):
+        gaps = {fi for fi in candidates if terr[fi, k] < 0
+                and (held[fi, k] < 0 or units[held[fi, k]][0] == 'us' or held[fi, k] in rebels)}
+        seen = set()
+        for start in sorted(gaps):
+            if start in seen:
+                continue
+            group, stack = [], [start]
+            seen.add(start)
+            while stack:
+                fi = stack.pop()
+                group.append(fi)
+                for _, ni in around[fi]:
+                    if ni in gaps and ni not in seen:
+                        seen.add(ni)
+                        stack.append(ni)
+            inside = set(group)
+            american = sum(d for fi in group for d, ni in around[fi] if ni not in inside and terr[ni, k] >= 0)
+            other = sum(d for fi in group for d, ni in around[fi] if ni not in inside and terr[ni, k] < 0)
+            if sum(areas[fi] for fi in group) >= STATE_GAP or not american or american < .6 * (american + other):
+                continue
+            while inside:
+                ready = [(fi, next(ni for _, ni in around[fi] if terr[ni, k] >= 0)) for fi in sorted(inside)
+                         if any(terr[ni, k] >= 0 for _, ni in around[fi])]
+                if not ready:
+                    break
+                for fi, ni in ready:
+                    held[fi, k], terr[fi, k] = held[ni, k], terr[ni, k]
+                    inside.discard(fi)
+                closed += len(ready)
+    log(f'{closed} face-spans in gaps between states joined the state beside them')
+
     # Cliopatria names some colonies after the region where most of them lay. Elsewhere they take the empire's name,
     # so that Iraq in the 1920s isn't called British Africa, nor Réunion French Indochina
     renamed = 0
@@ -606,11 +747,11 @@ def main():
             break
         best = None
         for shared, ni in around[fi]:
-            differ = int(length[held[fi] != held[ni]].sum())
+            differ = int(length[(held[fi] != held[ni]) | (terr[fi] != terr[ni])].sum())
             if 0 < differ <= JITTER and (best is None or (differ, -shared) < best[0]):
                 best = ((differ, -shared), ni)
         if best:
-            held[fi] = held[best[1]]
+            held[fi], terr[fi] = held[best[1]], terr[best[1]]
             similar += 1
     log(f'{similar} small pieces took the history of a neighbor that differs by {JITTER} years or less')
 
@@ -621,19 +762,20 @@ def main():
             break
         best = next(((s, ni) for s, ni in around[fi] if areas[ni] >= SLIVER), None)
         if best:
-            held[fi] = held[best[1]]
+            held[fi], terr[fi] = held[best[1]], terr[best[1]]
             joined += 1
     log(f'{joined} slivers joined a neighbor')
 
     groups = defaultdict(list)
     for fi in range(len(faces)):
         h = []
-        for k, j, u in runs(held[fi]):
-            h += [spans[k][0] - FIRST, u, -1]
+        for k, j, _ in runs(held[fi] * 4096 + terr[fi] + 1):
+            h += [spans[k][0] - FIRST, int(held[fi, k]), int(terr[fi, k])]
         groups[tuple(h)].append(faces[fi])
     log(f'{len(groups)} distinct histories')
     regions = []
     for h, parts in groups.items():
+        # The pieces already meet exactly on the grid. Rounding each region again on its own could part neighbors
         g = shapely.union_all(parts)
         regions.append(([shapely.orient_polygons(p, exterior_cw=False) for p in polygons(g)], list(h)))
     total = sum(p.area for ps, _ in regions for p in ps)
@@ -643,10 +785,10 @@ def main():
     used = sorted({h[k] for _, h in regions for k in range(1, len(h), 3) if h[k] >= 0})
     renumber = {u: i for i, u in enumerate(used)}
     regions = [(parts, [renumber.get(v, -1) if k % 3 == 1 else v for k, v in enumerate(h)]) for parts, h in regions]
-    write(regions, [units[u] for u in used], covered)
+    write(regions, [units[u] for u in used], territories, covered)
 
 
-def write(regions, units, covered):
+def write(regions, units, territories, covered):
     """Shared lines, as in map.json: each arc once, and each region as rings of arcs"""
     beyond = shapely.buffer(covered.boundary, 3 * GRID)
     shapely.prepare(beyond)
@@ -772,9 +914,11 @@ def write(regions, units, covered):
         'credit': 'Cliopatria, Seshat Global History Databank (J. S. Bennett et al., “Cliopatria – A geospatial database of '
                   'world-wide political entities from 3400BCE to 2024CE”, Scientific Data 12, 247, 2025), release '
                   f'{RELEASE}, https://github.com/Seshat-Global-History-Databank/cliopatria, CC BY 4.0. Simplified, '
-                  'cut to the land beyond the border map’s own area, and held at its 2024 borders to 2026.',
+                  'cut to the land beyond the border map’s own area, and held at its 2024 borders to 2026. The states and '
+                  'territories of the United States from OpenHistoricalMap (CC0), most of them from the Newberry Library’s '
+                  'Atlas of Historical County Boundaries.',
         'unit': UNIT, 'years': [FIRST, LAST],
-        'units': units, 'territories': [],
+        'units': units, 'territories': territories,
         'regions': [{'r': region_rings[ri], 'h': h} for ri, h in enumerate(histories)],
         'arcs': [encode(a) for a in arcs],
         'sides': [s for pair in sides for s in pair],
