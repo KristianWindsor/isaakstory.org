@@ -133,8 +133,10 @@ export class Crash {
         this.effects.push(new Burst(life, point.x, point.y, point.z, false, true));
       }
     }
+    for (const house of this.houses) if (house.move(dt)) this.nextShadow = 0;
+    // Only the smaller loose objects still need periodic updates of the fixed map.
     let moving = false;
-    for (const model of [...this.houses, ...this.models]) {
+    for (const model of this.models) {
       model.update();
       if (model.body.velocity.lengthSquared() > .01) moving = true;
     }

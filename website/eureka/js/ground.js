@@ -2,7 +2,7 @@
 // survey data; the shader turns the mask into dirt, grass, ballast and snow.
 import * as THREE from 'three';
 import { live } from './light.js';
-import { air, HAZE, LOOK } from './materials.js';
+import { air, HAZE, LOOK, WATER } from './materials.js';
 import { bounds, centroid, clamp, lerp, smooth, area } from './kit.js';
 import { paintStrip, readStrip, SOUTH } from './cemetery-plan.js';
 import { RAIL_FRAME, REACH, farLines, railStrip } from './railway.js';
@@ -133,8 +133,8 @@ export class Ground extends THREE.Mesh {
     k = 0; for (let j = 0; j + 1 < nz; j++) for (let i = 0; i + 1 < nx; i++) { const a = j * nx + i; idx[k++] = a; idx[k++] = a + nx; idx[k++] = a + 1; idx[k++] = a + 1; idx[k++] = a + nx; idx[k++] = a + nx + 1; }
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); geo.setIndex(new THREE.BufferAttribute(idx, 1));
     const blank = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); blank.needsUpdate = true;
-    const shore = paintLake(lake), strip = railStrip(railway), u = {
-      uLake: { value: shore.t }, uLakeBox: { value: new THREE.Vector4(...shore.box) }, uLakeFull: { value: 0 }, uZion: { value: blank },
+    const strip = railStrip(railway), u = {
+      uLake: { value: null }, uLakeBox: { value: new THREE.Vector4(0, 0, 1, 1) }, uLakeFull: { value: 0 }, uZion: { value: blank },
       uRail: { value: strip?.texture || blank }, uRailBox: { value: new THREE.Vector4(...(strip?.box || [0, 0, 1, 1])) }, uFar: { value: new THREE.Vector2() },
       uGround: { value: skins.color }, uMean: { value: skins.mean }, uRelief: { value: skins.relief }, uMainA: { value: blank }, uMainB: { value: blank }, uAuxA: { value: blank }, uAuxB: { value: blank }, uBlend: { value: 0 },
       uFrame: { value: new THREE.Vector4(MASK.x, MASK.z, MASK.w, MASK.d) }, uSection: { value: new THREE.Vector3(SECTION.x, SECTION.z, SECTION.mile) },
@@ -146,7 +146,7 @@ export class Ground extends THREE.Mesh {
       Object.assign(s.uniforms, air, live, u);
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWorld;').replace('#include <project_vertex>', 'vWorld = transformed;\n#include <project_vertex>');
       s.fragmentShader = s.fragmentShader.replace('#include <common>', /* glsl */`#include <common>
-        precision highp sampler2DArray; varying vec3 vWorld; uniform sampler2DArray uGround, uRelief; uniform vec3 uMean[8]; uniform sampler2D uMainA, uMainB, uAuxA, uAuxB, uNoise; uniform vec4 uFrame, uLakeBox; uniform float uLakeFull; uniform sampler2D uLake; uniform vec3 uSection, uGrassA, uGrassB, uStraw, uSoil, uDirt; uniform float uBlend, uGreen, uCrop, uSnow, uCloud, uTime, uVeil, uAlt; ${HAZE} ${LOOK}
+        precision highp sampler2DArray; varying vec3 vWorld; uniform sampler2DArray uGround, uRelief; uniform vec3 uMean[8]; uniform sampler2D uMainA, uMainB, uAuxA, uAuxB, uNoise; uniform vec4 uFrame, uLakeBox; uniform float uLakeFull; uniform sampler2D uLake; uniform vec3 uSection, uGrassA, uGrassB, uStraw, uSoil, uDirt; uniform float uBlend, uGreen, uCrop, uSnow, uCloud, uTime, uVeil, uAlt; ${HAZE} ${LOOK} ${WATER}
         uniform sampler2D uZion, uRail; uniform vec4 uRailBox; uniform vec2 uFar; ${RAIL_FRAME}
         float gAo; vec2 gBump; float gShade; float gWater; float gRow;
         // ballast on the railway beyond the town: d feet from the centre, f feet to a pixel
@@ -155,7 +155,10 @@ export class Ground extends THREE.Mesh {
         float gFar, gBumpy;
         // Most of the ground is one or two materials. Look each one up only where it shows, because this shader is most of the work of a frame.
         vec3 pick( float layer, vec2 a, vec4 da, vec2 b, vec4 db, float m, inout vec2 bump, float w ) {
-          vec3 mean = uMean[ int( layer ) ], c = mix( look( uGround, layer, a, da ).rgb, look( uGround, layer, b, db ).rgb, m );
+          vec3 mean = uMean[ int( layer ) ], c = mean;
+          if ( gFar >= 1.0 ) return vec3( 1.0 );
+          if ( m < 1.0 ) c = look( uGround, layer, a, da ).rgb;
+          if ( m > 0.0 ) c = mix( c, look( uGround, layer, b, db ).rgb, m );
           if ( gBumpy > 0.0 ) bump += ( look( uRelief, layer, a, da ).rg * 2.0 - 1.0 ) * w;
           return mix( c, mean, gFar ) / mean;
         }`)
@@ -178,7 +181,7 @@ export class Ground extends THREE.Mesh {
           gRow = max( kS * ( 1.0 - smoothstep( 44.0, 52.0, abs( dS ) ) ), kN * ( 1.0 - smoothstep( 44.0, 52.0, abs( dN ) ) ) );
         }
         vec4 n1 = texture2D( uNoise, w / 2300.0 ), n2 = texture2D( uNoise, w / 310.0 ), n3 = texture2D( uNoise, w / 37.0 );
-        gFar = smoothstep( 500.0, 2600.0, far ) * 0.92; gBumpy = 1.0 - smoothstep( 60.0, 900.0, far ); vec2 ta = w / 24.0, tb = mat2( 0.8, 0.6, -0.6, 0.8 ) * w / 57.0; float tm = smoothstep( 0.35, 0.65, n2.b ); vec4 da = slopes( ta ), db = slopes( tb );
+        gFar = smoothstep( 500.0, 2600.0, far ); gBumpy = 1.0 - smoothstep( 60.0, 900.0, far ); vec2 ta = w / 24.0, tb = mat2( 0.8, 0.6, -0.6, 0.8 ) * w / 57.0; float tm = smoothstep( 0.35, 0.65, n2.b ); vec4 da = slopes( ta ), db = slopes( tb );
         gBump = vec2( 0.0 );
         // open country: sod, stubble and plowed land in the quarter-sections of the federal survey
         vec2 sc = ( w - uSection.xy ) / uSection.z, q = sc * 4.0, cell = floor( q ), f = fract( q ); vec2 quarter = floor( sc * 2.0 );
@@ -194,12 +197,18 @@ export class Ground extends THREE.Mesh {
         // snow lies thinner where traffic wore it down, and hides everything where it's deep
         float cover = uSnow * smoothstep( 0.05, 0.5, 1.15 - dirt * 0.62 - cinder * 0.5 - yard * 0.12 - isPlow * tilled * 0.35 + ( n3.r - 0.5 ) * 1.0 + ( n2.a - 0.5 ) * 0.5 - aux.r * 0.5 );
         vec2 warp = 0.095 * ( n3.gb - 0.5 ); vec4 bend = slopes( warp ); vec3 col = vec3( 0.0 );
-        if ( cover < 1.0 ) {
+        // Eureka Lake, once it was made: open water, or ice under the winter's snow
+        vec2 lk = ( w - uLakeBox.xy ) / uLakeBox.zw; vec4 lake = vec4( 0.0 );
+        if ( uLakeFull > 0.0 ) lake = texture2D( uLake, lk ) * step( 0.0, min( min( lk.x, lk.y ), min( 1.0 - lk.x, 1.0 - lk.y ) ) );
+        gWater = smoothstep( 0.42, 0.58, lake.r + ( n3.r - 0.5 ) * 0.1 );
+        if ( cover < 1.0 && gWater < 1.0 ) {
           // grass
           float dry = clamp( 0.5 + ( n1.r - 0.5 ) * 0.9 + ( n2.g - 0.5 ) * 0.8 + ( n3.a - 0.5 ) * 0.35, 0.0, 1.0 );
-          vec3 sod = mix( uGrassA, uGrassB, dry );
-          if ( uGreen < 1.0 ) col += pick( 1.0, ta, da, tb, db, tm, gBump, 1.0 - uGreen ) * ( 1.0 - uGreen );
-          if ( uGreen > 0.0 ) col += pick( 7.0, ta, da, tb, db, tm, gBump, uGreen ) * uGreen;
+          vec3 sod = mix( uGrassA, uGrassB, dry ) * ( 0.78 + 0.44 * n1.a );
+          // Don't sample grass under a solid dirt road.
+          if ( dirt < 1.0 && uGreen < 1.0 ) col += pick( 1.0, ta, da, tb, db, tm, gBump, 1.0 - uGreen ) * ( 1.0 - uGreen );
+          if ( dirt < 1.0 && uGreen > 0.0 ) col += pick( 7.0, ta, da, tb, db, tm, gBump, uGreen ) * uGreen;
+          gBump *= 1.0 - dirt;
           col *= sod;
           if ( tilled > 0.0 ) {
             bool turned = hash( quarter + 3.1 ) < 0.5; vec2 rows = turned ? ta.yx : ta; vec4 dr = turned ? da.yxwz : da;
@@ -208,10 +217,10 @@ export class Ground extends THREE.Mesh {
           }
           if ( yard > 0.0 ) col = mix( col, pick( 2.0, ta, da, tb, db, tm, gBump, yard ) * mix( sod, uDirt, 0.45 ), yard * 0.8 );
           if ( dirt > 0.0 ) {
-            vec3 grit = pick( 0.0, ta + warp, da + bend, tb * 1.4 - warp, db * 1.4 - bend, tm, gBump, dirt * 0.38 );
-            vec3 earth = mix( vec3(1.0), grit, 0.48 ) * uDirt * vec3(1.08, 1.03, 0.97);
-            float ruts = mask.g * ( 1.0 - smoothstep( 110.0, 670.0, far ) );
-            earth *= ( 0.78 + 0.34 * n2.b + 0.13 * n3.a ) * ( 1.0 - 0.40 * ruts * (0.25 + n3.r) );
+            vec3 grit = pick( 0.0, ta + warp, da + bend, tb * 1.4 - warp, db * 1.4 - bend, tm, gBump, dirt * 1.3 );
+            vec3 earth = mix( vec3(1.0), grit, 0.72 ) * uDirt * vec3(1.08, 1.03, 0.97);
+            float ruts = mask.g * ( 1.0 - smoothstep( 180.0, 760.0, far ) );
+            earth *= ( 0.65 + 0.46 * n2.b + 0.19 * n3.a ) * ( 1.0 - 0.78 * ruts * (0.35 + n3.r * 0.65) );
             col = mix( col, earth, dirt );
           }
           if ( cinder > 0.0 ) col = mix( col, pick( 3.0, ta, da, tb, db, 0.3, gBump, cinder ) * vec3( 0.17, 0.145, 0.12 ), cinder );
@@ -221,44 +230,46 @@ export class Ground extends THREE.Mesh {
           if ( near > 0.0 ) {
             float k = dirt > 0.5 ? 0.0 : cinder > 0.5 ? 3.0 : uGreen > 0.5 ? 7.0 : yard > 0.5 ? 2.0 : 1.0;
             vec2 g = tb * 9.7 + 0.37 + warp; vec4 dg = db * 9.7 + bend;
-            col *= mix( vec3( 1.0 ), look( uGround, k, g, dg ).rgb / uMean[ int( k ) ], near * (0.72 - 0.49 * dirt) );
-            gBump += ( look( uRelief, k, g, dg ).rg * 2.0 - 1.0 ) * near * 0.4;
+            col *= mix( vec3( 1.0 ), look( uGround, k, g, dg ).rgb / uMean[ int( k ) ], near * (0.72 - 0.19 * dirt) );
+            gBump += ( look( uRelief, k, g, dg ).rg * 2.0 - 1.0 ) * near * ( 0.4 + 0.54 * dirt );
           }
         }
-        // Eureka Lake, once it was made: open water, or ice under the winter's snow
-        vec2 lk = ( w - uLakeBox.xy ) / uLakeBox.zw; vec4 lake = uLakeFull * texture2D( uLake, lk ) * step( 0.0, min( min( lk.x, lk.y ), min( 1.0 - lk.x, 1.0 - lk.y ) ) );
-        gWater = smoothstep( 0.42, 0.58, lake.r + ( n3.r - 0.5 ) * 0.1 );
         col = mix( col, uSoil * ( 0.7 + 0.5 * n3.g ), lake.g * 0.75 * ( 1.0 - gWater ) );
         // snow
         vec2 sb = vec2( 0.0 ); vec3 white = uSnow > 0.0 ? mix( vec3( 1.0 ), pick( 4.0, ta, da, tb, db, tm, sb, 1.0 ), 0.8 ) * vec3( 0.84, 0.88, 0.95 ) : vec3( 0.0 ); col = mix( col, white, cover ); gBump = mix( gBump, sb, cover );
         vec3 ice = mix( vec3( 0.34, 0.41, 0.46 ), white, smoothstep( 0.38, 0.66, n2.r * 0.6 + n3.g * 0.4 ) );
-        col = mix( col, mix( vec3( 0.035, 0.05, 0.05 ), ice, uSnow ), gWater ); gBump *= 1.0 - gWater; gWater *= 1.0 - uSnow;
+        vec3 water = mix( vec3( 0.018, 0.058, 0.066 ), vec3( 0.105, 0.13, 0.083 ), lake.g );
+        col = mix( col, mix( water, ice, uSnow ), gWater ); gBump *= 1.0 - gWater; gWater *= 1.0 - uSnow;
         // land outside the survey: hatched like a blank on the map, fading into open country
         float known = aux.g, plat = 1.0 - smoothstep( 0.0, 520.0, max( max( -1500.0 - w.x, w.x - 1700.0 ), max( -1320.0 - w.y, w.y - 1400.0 ) ) ), blank = ( 1.0 - smoothstep( 0.35, 0.65, known ) ) * plat * uVeil;
         // Use screen spacing so the marks stay legible without shimmering on the horizon.
         float stripe = mod( gl_FragCoord.x - gl_FragCoord.y, 12.0 );
         float hatch = 1.0 - smoothstep( 0.45, 1.55, abs( stripe - 6.0 ) );
         vec3 paper = dot( col, vec3( 0.34, 0.5, 0.16 ) ) * vec3( 1.05, 1.0, 0.9 );
-        float veil = blank * ( 1.0 - lake.r ) * ( 0.36 + 0.55 * smoothstep( 10.0, 220.0, uAlt ) );
-        col = mix( col, (paper * 0.68 + vec3(0.22, 0.20, 0.16)) * (1.0 - 0.27 * hatch), veil );
-        gShade = 1.0 - 0.32 * uCloud * smoothstep( 0.5, 0.72, texture2D( uNoise, w / 9000.0 + vec2( uTime * 0.0011, uTime * 0.0004 ) ).r );
+        float veil = blank * ( 1.0 - lake.r ) * ( 0.45 + 0.55 * smoothstep( 10.0, 220.0, uAlt ) );
+        col = mix( col, mix( col, paper + vec3( 0.06 ), 0.42 ) * ( 1.0 - 0.29 * hatch ), veil );
+        gShade = 1.0 - 0.58 * uCloud * smoothstep( 0.38, 0.69, texture2D( uNoise, w / 6200.0 + vec2( uTime * 0.0011, uTime * 0.0004 ) ).r );
         gAo = 1.0 - 0.72 * clamp( aux.r * 1.25, 0.0, 1.0 ); gBump *= gBumpy;
         diffuseColor.rgb = col * ( 0.6 + 0.4 * gAo );`)
-        .replace('#include <normal_fragment_maps>', 'normal = normalize( normal + ( viewMatrix * vec4( gBump.x, 0.0, - gBump.y, 0.0 ) ).xyz * 0.75 );')
-        .replace('#include <aomap_fragment>', 'reflectedLight.indirectDiffuse *= gAo; reflectedLight.indirectSpecular *= gAo * 0.5; reflectedLight.directDiffuse *= gShade;')
-        .replace('#include <tonemapping_fragment>', /* glsl */`
-        if ( gWater > 0.0 ) { // the lake mirrors the sky, more so at a low angle
-          vec3 eye = normalize( vWorld - cameraPosition ); float dip = clamp( - eye.y + ( texture2D( uNoise, vWorld.xz / 90.0 + uTime * 0.004 ).r - 0.5 ) * 0.05, 0.0, 1.0 );
-          vec3 sky = uHaze * mix( vec3( 0.95 ), vec3( 0.40, 0.56, 0.78 ), smoothstep( 0.0, 0.55, dip ) );
-          gl_FragColor.rgb = mix( gl_FragColor.rgb, sky, gWater * ( 0.06 + 0.94 * pow( 1.0 - dip, 4.0 ) ) );
-        }
-        gl_FragColor.rgb = haze( gl_FragColor.rgb, vWorld );
-        #include <tonemapping_fragment>`);
+        .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = mix( 1.0, 0.14, gWater );')
+        .replace('#include <normal_fragment_maps>', 'normal = lakeNormal( normalize( normal + ( viewMatrix * vec4( gBump.x, 0.0, -gBump.y, 0.0 ) ).xyz * 0.75 ), w, n2.ba + n3.rg * 0.7, gWater );')
+        .replace('#include <aomap_fragment>', 'reflectedLight.indirectDiffuse *= gAo; reflectedLight.indirectSpecular *= gAo * mix( 0.5, 1.0, gWater ); reflectedLight.directDiffuse *= gShade; reflectedLight.directSpecular *= gShade;')
+        .replace('#include <tonemapping_fragment>', 'gl_FragColor.rgb = haze( gl_FragColor.rgb, vWorld );\n#include <tonemapping_fragment>');
     };
     mat.customProgramCacheKey = () => 'ground';
-    super(geo, mat); this.receiveShadow = true; this.frustumCulled = false; this.u = u;
+    super(geo, mat); this.receiveShadow = true; this.frustumCulled = false; this.u = u; this.lake = lake;
     this.renderOrder = 1; // After the town, because it takes the most work. Where a building hides it, the graphics card can skip it.
   }
   /** Show one survey's streets and yards, or fade between two. */
-  show(a, b = a, blend = 0) { const u = this.u; u.uMainA.value = a.main; u.uAuxA.value = a.aux; u.uMainB.value = b.main; u.uAuxB.value = b.aux; u.uBlend.value = blend; u.uZion.value = a.zion; u.uLakeFull.value = a.lake; u.uFar.value.set(...a.far.map(Number)); }
+  show(a, b = a, blend = 0) {
+    const u = this.u;
+    // Wait to paint and upload the shore until a survey shows the lake.
+    if (a.lake && !u.uLake.value) {
+      const shore = paintLake(this.lake);
+      u.uLake.value = shore.t;
+      u.uLakeBox.value.set(...shore.box);
+    }
+    u.uMainA.value = a.main; u.uAuxA.value = a.aux; u.uMainB.value = b.main; u.uAuxB.value = b.aux;
+    u.uBlend.value = blend; u.uZion.value = a.zion; u.uLakeFull.value = a.lake; u.uFar.value.set(...a.far.map(Number));
+  }
 }

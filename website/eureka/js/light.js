@@ -48,7 +48,7 @@ float getSunShadow(
 }
 ` + chunk.slice(to);
 
-const X = new THREE.Vector3(), Y = new THREE.Vector3(), P = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
+const X = new THREE.Vector3(), Y = new THREE.Vector3(), P = new THREE.Vector3(), OFFSET = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
 
 class TownShadow extends THREE.LightShadow {
   constructor(size) {
@@ -96,8 +96,18 @@ export class Sun extends THREE.Light {
 /** What a surface needs to show the moving shadows. The matrix is empty while there are none. */
 export const live = { uLive: { value: null }, uToLive: { value: new THREE.Matrix4().multiplyScalar(0) }, uLiveTexel: { value: 1 / 2048 } };
 
-/** The shadows of the people and wagons that move, round the place the visitor looks at. */
+/** One shadow map for moving people, wagons and buildings. */
 export class LiveShadow {
+  static prepare(life, renderer, camera, sun, focus) {
+    const { flying } = life.town;
+    const close = life.casting && camera.position.y - life.h(camera.position.x, camera.position.z) <= 420;
+    if (!focus || (!close && !flying.size)) { LiveShadow.off(); return; }
+    const list = close ? life.casting.filter(mesh => mesh.visible && mesh.parent.visible) : [];
+    if (!list.length && !flying.size) { LiveShadow.off(); return; }
+    life.shadow ??= new LiveShadow(life.density < 1 ? 1024 : 2048);
+    life.shadow.draw(renderer, sun, { ...focus, y: life.h(focus.x, focus.z) }, list, flying);
+  }
+
   constructor(size) {
     this.size = size;
     this.map = new THREE.WebGLRenderTarget(size, size, { depthTexture: new THREE.DepthTexture(size, size) });
@@ -106,20 +116,37 @@ export class LiveShadow {
     this.dark = new THREE.Scene();
   }
 
-  /** `list` has meshes, and in `userData.dark` the material that each casts its shadow with. `y` is the height of the ground there. */
-  draw(renderer, sun, { x, y, z, reach }, list) {
-    const { camera, dark, map, size } = this, dir = P.copy(sun.position).normalize().clone(), half = Math.min(210, Math.max(75, reach * .62)), texel = 2 * half / size;
+  /** Fit nearby flights in the same pass. Measure in the sun's view so a
+   *  high roof and its shadow on the ground stay together at a low sun. */
+  draw(renderer, sun, { x, y, z, reach }, list, flying) {
+    const { camera, dark, map, size } = this, dir = P.copy(sun.position).normalize().clone();
+    let half = Math.min(210, Math.max(75, reach * .62)), depth = 400;
     X.crossVectors(UP, dir).normalize(); Y.crossVectors(dir, X);
     P.set(x, y, z);
+    for (const house of flying) {
+      if (!house.visible) continue;
+      const offset = OFFSET.subVectors(house.position, P);
+      const edge = Math.max(Math.abs(offset.dot(X)), Math.abs(offset.dot(Y))), radius = house.body.plan.radius;
+      // A distant visitor's crash shouldn't blur the shadows on this street.
+      if (edge - radius > Math.max(650, reach * 1.5)) continue;
+      half = Math.max(half, (edge + radius) / .85); // beyond .85 the shadow fades
+      depth = Math.max(depth, Math.abs(offset.dot(dir)) + radius + 2);
+      // The main scene hasn't updated the parent transform yet this frame.
+      house.updateWorldMatrix(true, true);
+      list.push(...house.children);
+    }
+    if (!list.length) { LiveShadow.off(); return; }
+    const texel = 2 * half / size;
     const u = Math.round(P.dot(X) / texel) * texel, v = Math.round(P.dot(Y) / texel) * texel;
-    Object.assign(camera, { left: -half, right: half, top: half, bottom: -half });
-    camera.position.copy(X).multiplyScalar(u).addScaledVector(Y, v).addScaledVector(dir, P.dot(dir) + 400);
+    Object.assign(camera, { left: -half, right: half, top: half, bottom: -half, far: depth * 2 });
+    camera.position.copy(X).multiplyScalar(u).addScaledVector(Y, v).addScaledVector(dir, P.dot(dir) + depth);
     camera.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, Y, dir));
     camera.updateProjectionMatrix(); camera.updateMatrixWorld(true);
     live.uToLive.value.makeTranslation(.5, .5, .5).scale(X.setScalar(.5)).multiply(camera.projectionMatrix).multiply(camera.matrixWorldInverse);
     live.uLive.value = map.depthTexture; live.uLiveTexel.value = 1 / size;
     const own = list.map(mesh => mesh.material);
-    list.forEach(mesh => { mesh.material = mesh.userData.dark; });
+    if (flying.size) this.solid ??= new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, colorWrite: false });
+    list.forEach(mesh => { mesh.material = mesh.userData.dark ?? this.solid; });
     dark.children = list;
     renderer.setRenderTarget(map); renderer.render(dark, camera); renderer.setRenderTarget(null);
     list.forEach((mesh, i) => { mesh.material = own[i]; });
@@ -128,7 +155,7 @@ export class LiveShadow {
 
   static off() { live.uToLive.value.multiplyScalar(0); }
 
-  dispose() { LiveShadow.off(); live.uLive.value = null; this.map.depthTexture.dispose(); this.map.dispose(); }
+  dispose() { LiveShadow.off(); live.uLive.value = null; this.solid?.dispose(); this.map.depthTexture.dispose(); this.map.dispose(); }
 }
 
 /** Direction to the sun at Eureka, 45.77 N, for a date and local solar time. x east, y up, z south. */

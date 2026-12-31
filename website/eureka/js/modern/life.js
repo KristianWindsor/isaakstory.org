@@ -1,5 +1,6 @@
 // What moves and stands about in 2026: cars, trees, people and street signs. The trees are measured; the rest is made up.
 import * as THREE from 'three';
+import { LiveShadow } from '../light.js';
 import { Figure, RIGS } from '../figures.js';
 import { LAYER as L, Cuts, Mesher, Wall, clamp, distanceToEdge, inside, rgb, seeded } from '../kit.js';
 import { TownMaterial, stateTexture } from '../materials.js';
@@ -143,7 +144,10 @@ export class Life extends THREE.Group {
   }
 
   /** What has to be drawn before the picture itself. */
-  prepare(renderer, camera, sun) { this.household?.prepare(renderer, camera, sun); }
+  prepare(renderer, camera, sun, focus) {
+    this.household?.prepare(renderer, camera, sun);
+    LiveShadow.prepare(this, renderer, camera, sun, focus);
+  }
 
   /** Is this spot paved, so that tires raise no dust? Gravel is hard but loose, and the highways run on past the ground picture. */
   paved(x, z) { return this.streets.edge(x, z) < 0 || (this.hard(x, z) > .6 && this.loose(x, z) < .5) || this.streets.list.some((s) => s.highway && distanceToEdge(s.line, x, z, false) < s.width / 2); }
@@ -155,7 +159,7 @@ export class Life extends THREE.Group {
   room(x, z) { return !this.site.at(x, z, true) && !this.clearings.some((p) => inside(p, x, z)); }
 
   dispose() {
-    this.trees.dispose(); this.fleet.dispose(); this.household?.dispose();
+    this.trees.dispose(); this.fleet.dispose(); this.household?.dispose(); this.shadow?.dispose();
     for (const p of this.people) { p.geometry.dispose(); p.dispose(); }
     this.furniture?.geometry.dispose(); this.material.dispose(); this.plain.dispose(); this.state.dispose(); this.signs.texture.dispose();
   }
