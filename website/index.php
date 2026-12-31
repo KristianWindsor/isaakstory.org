@@ -338,25 +338,63 @@ if ($contentFile !== null) {
             </div>
         </section>
     </main>
-    <template id="ahead">
-        <?= fetchAhead('eureka') ?>
+    <script type="module">
+        // Once this page has loaded, fetch in the background what the pages it leads to start with, in the order they are
+        // listed here. If the mouse comes near a link first, its page goes first. See docs/loading.md.
+        const links = [...document.querySelectorAll('.entry a')], fetched = new Map();
+        const get = (address, signal) => fetch(address, { priority: 'low', signal });
+        let leaving = false, pictures;
 
-<?php foreach (['-small' => '(max-width: 800px), (pointer: coarse)', '' => '(min-width: 801px) and (pointer: fine)'] as $size => $screen): ?>
-<?php foreach (['walls', 'ground'] as $texture): ?>
-        <link rel="prefetch" href="/eureka/textures/<?= $texture . $size ?>.webp" as="image" media="<?= $screen ?>">
-        <link rel="prefetch" href="/eureka/textures/<?= $texture . $size ?>-height.webp" as="image" media="<?= $screen ?>">
-<?php endforeach; ?>
-<?php endforeach; ?>
-    </template>
-    <script>
-        // Once this page has loaded, fetch the 3D town's files in the background, unless data is slow or being saved
-        addEventListener('load', () => {
-            const { saveData, effectiveType = '4g' } = navigator.connection ?? {};
-            if (saveData || effectiveType !== '4g') return;
-            for (const link of document.getElementById('ahead').content.querySelectorAll('link')) {
-                if (matchMedia(link.media).matches) document.head.append(link); // prefetching itself ignores media
+        /** The styles, scripts, data and pictures that a page's own HTML lists for a screen like this one. */
+        async function contents(address, signal) {
+            const page = new DOMParser().parseFromString(await (await get(address, signal)).text(), 'text/html');
+            const parts = [page, ...Array.from(page.querySelectorAll('template'), later => later.content)];
+            const files = parts.flatMap(part => [...part.querySelectorAll('link[rel=stylesheet], link[rel$=preload], link[rel=prefetch], script[src]')]);
+            const fitting = files.filter(({ media }) => !media || matchMedia(media).matches);
+            return [...new Set(fitting.map(file => new URL(file.getAttribute('href') ?? file.getAttribute('src'), address).href))];
+        }
+
+        /** Everything that a page starts with, once the pictures that this page is loading are there. Not all of it at once,
+            or a click on a slow connection would come before any file is complete. */
+        async function fetchPage(address, signal) {
+            const files = await contents(address, signal);
+            await pictures;
+            await Promise.all(Array.from({ length: 16 }, async () => {
+                while (files.length) await (await get(files.shift(), signal)).arrayBuffer();
+            }));
+        }
+        function ahead({ href }) {
+            if (!fetched.has(href)) {
+                const stop = new AbortController();
+                fetched.set(href, { stop, done: fetchPage(href, stop.signal).catch(() => fetched.delete(href)) });
             }
-        });
+            return fetched.get(href).done;
+        }
+
+        const load = images => Promise.all(images.map(image => { image.loading = 'eager'; return image.decode().catch(() => {}); }));
+
+        // Not for a visitor who has asked the browser to save data
+        if (!navigator.connection?.saveData) {
+            addEventListener('load', () => {
+                for (const link of links) for (const sign of ['mouseenter', 'focus']) link.addEventListener(sign, () => ahead(link));
+            });
+            // After loading, and again when the visitor comes back to this page
+            addEventListener('pageshow', async () => {
+                leaving = false;
+                // The pictures that the visitor can soon scroll to come before the first page, and the others before the rest.
+                pictures = load([...document.images].filter(image => image.getBoundingClientRect().top < innerHeight + 1250));
+                await ahead(links[0]);
+                pictures = load([...document.images]);
+                for (const link of links) if (!leaving) await ahead(link);
+            });
+            // Whoever clicks on a link needs the whole connection for that page.
+            addEventListener('click', ({ target, metaKey, ctrlKey, shiftKey }) => {
+                const link = target.closest('a');
+                if (!link || metaKey || ctrlKey || shiftKey) return; // or it opens elsewhere
+                leaving = true;
+                for (const [address, { stop }] of fetched) if (address !== link.href) stop.abort();
+            });
+        }
     </script>
 <?php elseif ($pageType === 'novel'): ?>
     <header class="site-header">

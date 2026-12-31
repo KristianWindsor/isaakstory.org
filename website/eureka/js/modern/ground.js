@@ -203,7 +203,7 @@ export class ModernGround extends THREE.Group {
       finish: /* glsl */`if ( gWater > 0.0 ) { vec3 eye = normalize( vWorld - cameraPosition ); float dip = clamp( - eye.y + ( texture2D( uNoise, vWorld.xz / 90.0 + uTime * 0.004 ).r - 0.5 ) * 0.05, 0.0, 1.0 );
         vec3 sky = uHaze * mix( vec3( 0.95 ), vec3( 0.40, 0.56, 0.78 ), smoothstep( 0.0, 0.55, dip ) ); gl_FragColor.rgb = mix( gl_FragColor.rgb, sky, gWater * ( 0.06 + 0.94 * pow( 1.0 - dip, 4.0 ) ) ); }`,
     });
-    const mesh = new THREE.Mesh(g, m); mesh.receiveShadow = true; mesh.frustumCulled = false; return mesh;
+    const mesh = new THREE.Mesh(g, m); mesh.receiveShadow = true; mesh.frustumCulled = false; mesh.renderOrder = 1; return mesh; // after the town, as in ../ground.js
   }
 
   /** The asphalt itself: a finer mesh that dips to the gutters. */
@@ -227,7 +227,7 @@ export class ModernGround extends THREE.Group {
     const curb = new Float32Array(pos.length / 3), fresh = new Float32Array(curb.length), on = (list, x, z) => list.some((s) => near(s, x, z) < s.width / 2 + 1), renewed = streets.list.filter((s) => s.renewed), old = streets.list.filter((s) => s.highway && !s.renewed);
     for (let i = 0; i < curb.length; i++) { const x = pos[i * 3], z = pos[i * 3 + 2]; curb[i] = streets.curbed(x, z); fresh[i] = on(renewed, x, z) && !on(old, x, z) ? 1 : 0; }
     g.setAttribute('curb', new THREE.BufferAttribute(curb, 1)); g.setAttribute('fresh', new THREE.BufferAttribute(fresh, 1));
-    const mesh = new THREE.Mesh(g, m); mesh.receiveShadow = true; return mesh;
+    const mesh = new THREE.Mesh(g, m); mesh.receiveShadow = true; mesh.renderOrder = 1; return mesh;
   }
 
   /** Curbs along the outline of the streets, lowered at driveways, with a ramp behind each cut. */

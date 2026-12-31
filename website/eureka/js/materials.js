@@ -160,26 +160,57 @@ export function stateTexture(count) {
   t.needsUpdate = true; return t;
 }
 
-const image = (url) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('Could not load ' + url)); i.src = url; });
-function pixels(img, w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0, w, h); return g.getImageData(0, 0, w, h).data; }
+/** Run a function away from the page, so that it holds nothing up. In there it can't use anything from outside itself. */
+const aside = (work, job) => new Promise((resolve, reject) => {
+  const here = () => work(job).then(resolve, reject);
+  try {
+    const script = URL.createObjectURL(new Blob([`onmessage = async ({ data }) => {
+      try { const made = await (${work})(data); postMessage({ made }, Object.values(made).flatMap((v) => v.buffer ?? [])); } catch (e) { postMessage({ error: e.message }); }
+    }`], { type: 'text/javascript' })), worker = new Worker(script), done = () => { worker.terminate(); URL.revokeObjectURL(script); };
+    worker.onmessage = ({ data }) => { done(); if (data.error) reject(new Error(data.error)); else resolve(data.made); };
+    worker.onerror = () => { done(); here(); }; // a browser may block workers like this one
+    worker.postMessage(job);
+  } catch { here(); }
+});
 
-/** Cut an atlas of cols x rows tiles into the layers of an array texture; build normals from the height sheet. */
-export async function skins(base, cols, rows, size, anisotropy, strength = 2) {
-  const [a, b] = await Promise.all([image(base + '.webp'), image(base + '-height.webp')]), W = cols * size, H = rows * size, ca = pixels(a, W, H), cb = pixels(b, W, H), n = cols * rows;
-  const color = new Uint8Array(size * size * 4 * n), relief = new Uint8Array(size * size * 4 * n), wrap = size - 1;
-  const mean = [], line = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }, lut = Float32Array.from({ length: 256 }, (_, i) => line(i));
+/** Cut a sheet of cols x rows tiles into layers, and build normals from the sheet of heights. */
+async function cut({ sheets, cols, rows, size, strength }) {
+  const W = cols * size, H = rows * size, n = cols * rows, wrap = size - 1;
+  const [ca, cb] = await Promise.all(sheets.map(async (url) => {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error('Could not load ' + url + ' (' + r.status + ')');
+    const picture = await createImageBitmap(await r.blob()), g = new OffscreenCanvas(W, H).getContext('2d', { willReadFrequently: true });
+    g.drawImage(picture, 0, 0, W, H); picture.close();
+    return g.getImageData(0, 0, W, H).data;
+  }));
+  const color = new Uint8Array(size * size * 4 * n), relief = new Uint8Array(size * size * 4 * n), mean = new Float64Array(n * 3);
+  const line = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }, lut = Float32Array.from({ length: 256 }, (_, i) => line(i));
   for (let k = 0; k < n; k++) {
-    const sum = [0, 0, 0], ox = (k % cols) * size, oy = Math.floor(k / cols) * size, h = (x, y) => cb[((oy + (y & wrap)) * W + ox + (x & wrap)) * 4];
-    for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
-      const v = size - 1 - y, o = (k * size * size + y * size + x) * 4, i = ((oy + v) * W + ox + x) * 4; // image rows run down, texture rows up
-      color[o] = ca[i]; color[o + 1] = ca[i + 1]; color[o + 2] = ca[i + 2]; color[o + 3] = 255; sum[0] += lut[ca[i]]; sum[1] += lut[ca[i + 1]]; sum[2] += lut[ca[i + 2]];
-      const dx = ((h(x - 1, v) - h(x + 1, v)) / 255) * strength, dy = ((h(x, v + 1) - h(x, v - 1)) / 255) * strength, l = 1 / Math.hypot(dx, dy, 1);
-      relief[o] = (dx * l * 0.5 + 0.5) * 255; relief[o + 1] = (dy * l * 0.5 + 0.5) * 255; relief[o + 2] = cb[i]; relief[o + 3] = 255;
+    const corner = (Math.floor(k / cols) * W + (k % cols)) * size; let red = 0, green = 0, blue = 0;
+    for (let y = 0; y < size; y++) {
+      const v = size - 1 - y, row = corner + v * W, up = corner + ((v - 1) & wrap) * W, down = corner + ((v + 1) & wrap) * W; // image rows run down, texture rows up
+      for (let x = 0; x < size; x++) {
+        const o = (k * size * size + y * size + x) * 4, i = (row + x) * 4;
+        color[o] = ca[i]; color[o + 1] = ca[i + 1]; color[o + 2] = ca[i + 2]; color[o + 3] = 255; red += lut[ca[i]]; green += lut[ca[i + 1]]; blue += lut[ca[i + 2]];
+        const dx = ((cb[(row + ((x - 1) & wrap)) * 4] - cb[(row + ((x + 1) & wrap)) * 4]) / 255) * strength, dy = ((cb[(down + x) * 4] - cb[(up + x) * 4]) / 255) * strength, l = 1 / Math.sqrt(dx * dx + dy * dy + 1);
+        relief[o] = (dx * l * 0.5 + 0.5) * 255; relief[o + 1] = (dy * l * 0.5 + 0.5) * 255; relief[o + 2] = cb[i]; relief[o + 3] = 255;
+      }
     }
-    mean.push(new THREE.Vector3(...sum.map((v) => v / (size * size))));
+    mean.set([red, green, blue].map((v) => v / (size * size)), k * 3);
   }
-  const make = (d, srgb) => { const t = new THREE.DataArrayTexture(d, size, size, n); t.format = THREE.RGBAFormat; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.anisotropy = anisotropy; if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; return t; };
-  return { color: make(color, true), relief: make(relief, false), mean };
+  return { color, relief, mean };
+}
+
+/** The surfaces of a town, as the layers of two array textures. A town can be built with them right away, but only be seen once `ready` says that their pictures are in. */
+export function skins(base, cols, rows, size, anisotropy, strength = 2) {
+  const n = cols * rows, mean = Array.from({ length: n }, () => new THREE.Vector3());
+  const [color, relief] = [THREE.SRGBColorSpace, THREE.NoColorSpace].map((space) => { const t = new THREE.DataArrayTexture(null, size, size, n); t.format = THREE.RGBAFormat; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.anisotropy = anisotropy; t.colorSpace = space; return t; });
+  const ready = aside(cut, { sheets: ['.webp', '-height.webp'].map((end) => import.meta.resolve(base + end)), cols, rows, size, strength }).then((made) => {
+    color.image.data = made.color; relief.image.data = made.relief; color.needsUpdate = relief.needsUpdate = true;
+    mean.forEach((v, i) => v.fromArray(made.mean, i * 3));
+  });
+  ready.catch(() => {}); // A failure is for whoever waits for the pictures, which may only be later.
+  return { color, relief, mean, ready };
 }
 
 /** Tileable smooth noise: four independent channels. */
@@ -190,9 +221,12 @@ export function noiseTexture(size = 256) {
     const sum = new Float32Array(size * size); let total = 0;
     for (let o = 0; o < 5; o++) {
       const cells = 4 << o, g = Float32Array.from({ length: cells * cells }, rnd), amp = 1 / Math.pow(1.85, o); total += amp;
-      for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
-        const u = (x / size) * cells, v = (y / size) * cells, i = Math.floor(u), j = Math.floor(v), s = (t) => t * t * t * (t * (t * 6 - 15) + 10), a = s(u - i), b = s(v - j), i1 = (i + 1) % cells, j1 = (j + 1) % cells;
-        sum[y * size + x] += amp * ((g[j * cells + i] * (1 - a) + g[j * cells + i1] * a) * (1 - b) + (g[j1 * cells + i] * (1 - a) + g[j1 * cells + i1] * a) * b);
+      // the cell of the grid that each row or column falls in, the next one, and how far it is between them
+      const at = new Uint8Array(size), next = new Uint8Array(size), part = new Float64Array(size);
+      for (let x = 0; x < size; x++) { const u = (x / size) * cells, i = Math.floor(u), t = u - i; at[x] = i; next[x] = (i + 1) % cells; part[x] = t * t * t * (t * (t * 6 - 15) + 10); }
+      for (let y = 0; y < size; y++) {
+        const j = at[y] * cells, j1 = next[y] * cells, b = part[y];
+        for (let x = 0; x < size; x++) { const i = at[x], i1 = next[x], a = part[x]; sum[y * size + x] += amp * ((g[j + i] * (1 - a) + g[j + i1] * a) * (1 - b) + (g[j1 + i] * (1 - a) + g[j1 + i1] * a) * b); }
       }
     }
     let lo = 1e9, hi = -1e9; for (const v of sum) { lo = Math.min(lo, v); hi = Math.max(hi, v); }

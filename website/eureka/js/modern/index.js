@@ -12,7 +12,7 @@ import { SOUTH } from '../cemetery-plan.js';
 
 export class Modern {
   static async load(survey, { townData, far, skins, small }) {
-    const [pics, walls] = await Promise.all([pictures(), cut('/eureka/textures/2026/walls', 4, 4, 512, 8)]);
+    const walls = cut('/eureka/textures/2026/walls', 4, 4, 512, 8), [pics] = await Promise.all([pictures(), walls.ready]);
     return new Modern(survey, { townData, far, skins, small, pics, walls });
   }
   constructor(survey, { townData, far, skins, small, pics, walls }) {
