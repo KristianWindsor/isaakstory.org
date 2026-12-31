@@ -329,7 +329,7 @@ if ($contentFile !== null) {
         </section>
         <section class="entry">
             <img src="/home/borders.webp" width="960" height="720" loading="lazy"
-                 alt="Map of central Europe in 1805 above a year slider. Two members of the Isaak family stand over Pabianice, in the Kingdom of Prussia.">
+                 alt="A globe in 1805 turned to Europe and the Atlantic, with Russia, Prussia, Austria and the Ottoman Empire in their colors. Two members of the Isaak family stand over Pabianice, in the Kingdom of Prussia.">
             <div>
                 <h2><a href="/borders/">The World’s Changing Borders</a></h2>
                 <p>In little more than twenty years, Pabianice passed from Poland to Prussia,

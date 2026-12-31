@@ -1,6 +1,7 @@
 import { Atlas, FIRST, LAST } from './atlas.js';
 import { inYear, project } from './geo.js';
 import { EDGES, Labels, color, group, marker, stripes } from './map.js';
+import { Globe } from './globe.js';
 import { Journey, LAST as STORY_END } from '/globe/js/journey.js';
 import { articleOn, fill, readingLink } from '../../history/links.js';
 
@@ -27,8 +28,10 @@ const wide = matchMedia('(min-width: 900px)'); // the panel is beside the map, a
 const family = Promise.all([load('/globe/data/journey.json'), load('/globe/data/places.geojson')])
     .then(([journey, places]) => new Journey(journey, places, { features: [] }))
     .catch(error => { console.warn('The family’s homes are unavailable.', error); return null; });
-const [europeData, worldData, story, journey] = await Promise.all([load('/borders/data/map.json'), load('/borders/data/world.json'),
-    load('/borders/data/story.json'), family]).catch(error => {
+// The globe's sea and hills. Without them the text, the years and the list of places still work
+const ground = load('/globe/data/base.json').catch(error => { console.warn('The globe’s map is unavailable.', error); return null; });
+const [europeData, worldData, story, journey, base] = await Promise.all([load('/borders/data/map.json'), load('/borders/data/world.json'),
+    load('/borders/data/story.json'), family, ground]).catch(error => {
     $('loading').textContent = 'The map could not be loaded. Reload the page to try again.';
     throw error;
 });
@@ -46,7 +49,7 @@ const redraw = () => { dirty = true; };
 const stage = $('stage'), canvas = $('map');
 let globe = null, labels = null;
 try {
-    const [{ Globe }, base] = await Promise.all([import('./globe.js'), load('/globe/data/base.json')]);
+    if (!base) throw new Error('No base map');
     globe = new Globe(stage, canvas, base, [europe, world], redraw);
     labels = new Labels($('names'), globe, story);
     labels.family = { residents, faces };
