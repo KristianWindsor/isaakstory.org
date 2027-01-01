@@ -31,6 +31,7 @@ Find what you are about to change. Read the sections of its guide that apply to 
 | **Photographs** and how files reach the browser | `website/img/`, `website/lib/assets.php` | [How the site loads quickly](docs/loading.md) |
 | **Checks and deployment** | `scripts/`, `Dockerfile`, `.github/workflows/`, `k8s/` | [Checks and deployment](docs/deployment.md) |
 | **Tasks and worktrees** | `.claude/worktrees/<task>/` | [Tasks and worktrees](docs/tasks.md) |
+| **Pull requests.** Their titles and descriptions | On GitHub | [PR guide](docs/pull-requests.md), in full, before you open or update one |
 | **These instructions** | `AGENTS.md`, `docs/`, skills, rules and hooks | [Changing the instructions](docs/instructions.md) |
 
 - To run the site locally: `php -S localhost:8000 -t website website/index.php`.
@@ -53,7 +54,7 @@ An explicit assignment (to implement something, write a new chapter, conduct res
 5. Stage only the changes that belong to the assignment.
 6. Make meaningful commits.
 7. Push the task branch.
-8. If the task already has a PR, update its description and review comment. Otherwise, open one against `main` and post its review comment.
+8. Read the [PR guide](docs/pull-requests.md) in full. If the task already has a PR, update its title and description. Otherwise, open one against `main`.
 9. If anything on the site changed, however small, run `scripts/preview.sh` to [start a local preview](#previewing-a-change).
 10. Reply with the preview link first, then the PR link and a concise summary. A reply about a site change is incomplete without a preview link that the user can click, and that includes every follow-up.
 
@@ -66,7 +67,7 @@ The user merges. Never push to `main`, force-push, merge a pull request, enable 
 **Review the full diff once per PR**, including new files. Start as soon as the assignment is complete and finish before opening the PR.
 
 - Use one fresh subagent who hasn't seen your reasoning for historical research, a new photograph or scene, changes to the 3D town's engine or camera, new tools that rewrite files, and anything else that could lose or corrupt data. Keep testing and drafting the PR while the review runs.
-- Review everything else yourself, including routine changes to the tour (its order, years, crossings and connecting text). Do the same if no subagent is available. Mention self-review in the review guide.
+- Review everything else yourself, including routine changes to the tour (its order, years, crossings and connecting text). Do the same if no subagent is available.
 - **Review follow-ups yourself**, including fixes before the PR opens, responses to feedback and merges from `main`. Check only what changed since the last review. Compare conflict resolutions with both sides. Request another independent review only if a follow-up adds substantial new research or introduces a significant risk of data loss or corruption. Limit it to those changes.
 - Give each new or revised encyclopedia article a separate [editorial review](docs/history.md#editorial-review) before opening or updating the PR. Do this yourself or include it in the same reviewer's assignment. Only repeat it for articles changed since that pass.
 
@@ -98,16 +99,11 @@ After every change to the site, however small, run `scripts/preview.sh` in the t
 
 ## Commits and pull requests
 
-- Choose one good message yourself; don't offer alternatives. The title is a concise imperative of at most 50 characters, like `Add 1880 census with August and Gottlieb Isaak`. The body is two to five bullets on the significant changes.
+- Choose one good commit message yourself; don't offer alternatives. The title is a concise imperative of at most 50 characters, like `Add 1880 census with August and Gottlieb Isaak`. The body is two to five bullets on the significant changes.
 - Use several commits when that helps the review, such as a raw transcription first and its corrections second.
-- Write the PR title and description as the final squash commit message for `main`: same rules, nothing extra.
+- The PR's title and description are for the user's review, not for Git. Write them as the [PR guide](docs/pull-requests.md) says: a title that names the part of the project and the result, and one description that takes the place of a review comment.
 - Commits and PR descriptions must look written by the user alone. Never add a `Co-Authored-By` line or any other mention of Claude or AI.
-- Everything else the user needs goes in one PR comment headed `## Review guide`. Keep it short enough to read in a few minutes, with long tables folded into `<details>`. It covers:
-  - what changed and why, and what to open first
-  - important decisions, assumptions and historical inferences, and anything that deserves particular attention
-  - the tests and checks you actually ran, and any that failed or are incomplete
-  - what the user needs to decide before merging
-- When the PR changes, update its description and edit that same comment. Find it by its heading, not with `gh pr comment --edit-last`: you post from the user's account, so the last comment may be the user's own. Link files by full GitHub URL, because relative links break in comments.
+- When the PR changes, update its title and description. Link files by full GitHub URL, because relative links break there.
 - Never invent test results, provenance or review findings.
 - The repository is public, and so is everything you push or post: every commit, PR description, comment, research report, screenshot and attachment. Before each push or post, check all of it (for commits, `git log -p origin/main..HEAD`) for unrelated changes, credentials, private details (especially about living people), local file paths and anything that may not be published. Keep sensitive findings, local paths and any mention of the user's uncommitted or git-ignored files in the private conversation.
 

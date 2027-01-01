@@ -1,1 +1,1 @@
-<!-- Write the title and this description as the squash commit message for main. Replace this note with two to five bullets. Review notes go in a separate comment (see AGENTS.md). -->
+<!-- Replace this note with a description for the review, as docs/pull-requests.md says: what the PR does in a sentence or two, what it touches, then whichever of Impact, Why, Preview, What changed and Worth a look have something to say. No separate review comment. -->

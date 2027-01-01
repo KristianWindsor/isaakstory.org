@@ -15,7 +15,7 @@ Follow the [root workflow](../AGENTS.md#workflow). Match the request to the work
 
 The burden of proof is on the correction. When the user asks for one, identify the exact claim and the record and passage that rule it out. Plausible scenes, dialogue and gestures need no documentary proof. If the records are silent, disagree or suggest another possibility, keep the author's words without adding hedges. Flag material doubts outside the novel.
 
-Make the smallest correction that works. If a marriage record gives a different town, change the town and keep the prayer house, the weather and the dialogue unless the evidence rules them out too. Follow the correction into other lines only where leaving them would create a contradiction. In a PR, compare the result with `main`, undo incidental rewrites from the task and point to the evidence in the review guide. Save broader revisions for an explicit writing request.
+Make the smallest correction that works. If a marriage record gives a different town, change the town and keep the prayer house, the weather and the dialogue unless the evidence rules them out too. Follow the correction into other lines only where leaving them would create a contradiction. In a PR, compare the result with `main`, undo incidental rewrites from the task and point to the evidence in the PR's description. Save broader revisions for an explicit writing request.
 
 ## Write a new chapter
 
@@ -24,7 +24,7 @@ Make the smallest correction that works. If a marriage record gives a different 
 1. **Choose the chapter.** Use the conversation, the user's brief, any matching outline and the surrounding chapters to infer the subject and placement. Choose a title, viewpoint, span and length. For a new chapter between two others, plan an insertion that preserves both. Append a continuation at the end.
 2. **[Prepare](#prepare-a-chapter) and plan.** Check the evidence. If there is no outline, sketch the scenes yourself. Settle open questions using the user's preferences, the records and your judgment. If the user requested an outline too, [save it privately](#outline-a-chapter). Continue straight to prose.
 3. **[Write and revise](#draft-or-revise) the complete chapter.** Carry the story through its ending. Check it against the records, adjacent chapters and [revision guide](revising-chapters.md). Keep the decisions and working notes private.
-4. **[Finalize](#finalize-a-chapter) in the same assignment.** Put the finished chapter in the tracked book, check the site and review the diff. Commit, push the task branch and open or update the PR against `main` with its review guide. Explain significant editorial choices and uncertainties safe to share there. Return the PR link. The user reviews and merges.
+4. **[Finalize](#finalize-a-chapter) in the same assignment.** Put the finished chapter in the tracked book, check the site and review the diff. Commit, push the task branch and open or update the PR against `main`. Explain significant editorial choices and uncertainties safe to share in its description. Return the PR link. The user reviews and merges.
 
 Make routine decisions yourself, including when several creative choices would work. Ask only if a [genuine ambiguity](../AGENTS.md#workflow) remains after checking the context and you cannot safely proceed, such as which of two real people the chapter is about.
 
