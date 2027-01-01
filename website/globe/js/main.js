@@ -97,7 +97,7 @@ function frame(time) {
     dirty = false;
     const { renderer, scene, tracks, ground } = world, { span } = view.now;
     if (!ground) return;
-    ground.update(view, time);
+    ground.update(view, time, renderer);
     const hideCredits = !ground.detailed, hideOsm = !ground.osm;
     if (credits.hidden !== hideCredits || osm.hidden !== hideOsm) {
         credits.hidden = hideCredits;

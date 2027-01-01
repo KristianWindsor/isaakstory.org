@@ -112,11 +112,12 @@ foreach (glob('website/*/index.html') as $file) {
     preg_match('~<script type="module" src="([^"]+)">~', $html, $main);
     check(in_array($main[1], $preloads[1], true) && !array_diff($preloads[1], $imports), "$page preloads scripts under other addresses than it imports");
 
-    // Everything in the page's folder of scripts is there, apart from what its worker loads for itself
+    // Everything in the page's folder of scripts is there, apart from its workers, which a script starts by
+    // their own address
     $scripts = glob("website{$page}js/{*,*/*}.js", GLOB_BRACE);
     foreach ($scripts as $script) {
         $path = substr($script, strlen('website'));
-        check(isset($imports[$path]) || $path === '/globe/js/water-worker.js', "the import map of $page lacks $path");
+        check(isset($imports[$path]) || str_ends_with($path, '-worker.js'), "the import map of $page lacks $path");
     }
 
     // The data and pictures that the page lists, for itself and for the homepage to fetch ahead
