@@ -1,29 +1,40 @@
 #!/usr/bin/env bash
 # Checks PHP syntax, navigation, every chapter, and every redirect.
-# Every pull request runs this too.
+# Every pull request runs this too. Once the site is up, the parts at the end run side by side,
+# as many at a time as the computer has processors. CHECK_JOBS=1 runs them one after another.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-git ls-files -z -- '*.md' | ruby scripts/check-front-matter.rb
+for file in $(git ls-files '*.php'); do php -l "$file"; done
 
-# What a change elsewhere has to keep in step: the agents' instructions, and the list of files that deploy the site
-php scripts/check-instructions.php
-php scripts/check-deploy.php
-scripts/check-preview.sh
-
-log=$(mktemp)
+# The server's log and the output of each part below
+tmp=$(mktemp -d)
+log=$tmp/server.log
 php_errors() { grep -E 'PHP (Warning|Fatal error)' "$log"; }
 fail() { echo "FAIL: $1"; php_errors; exit 1; }
 
-for file in $(git ls-files '*.php'); do php -l "$file"; done
+# A process and everything it started, children first
+descendants() {
+    local child
+    for child in $(pgrep -P "$1"); do descendants "$child"; done
+    echo "$1"
+}
+server='' pids=()
+stop_all() {
+    set +eu
+    kill $(for pid in $server ${pids[*]}; do descendants "$pid"; done) 2>/dev/null
+    rm -f "$tmp"/*.log
+    rmdir "$tmp"
+}
+trap stop_all EXIT
+trap 'exit 131' QUIT # the one signal that skips the EXIT trap
 
 # The Dockerfile's command, on a free local port. Its workers would outlive it.
 PHP_CLI_SERVER_WORKERS=4 php -d display_errors=0 -d log_errors=1 -S 127.0.0.1:0 -t website website/index.php >"$log" 2>&1 &
+server=$!
 disown # so that Bash doesn't report the kill below
-trap 'rm "$log"; pkill -P $!; kill $! 2>/dev/null' EXIT
-trap 'exit 131' QUIT # the one signal that skips the EXIT trap
 until url=$(grep -om1 'http://[0-9.:]*' "$log"); do
-    kill -0 $! 2>/dev/null || fail "the server didn't start: $(cat "$log")"
+    kill -0 $server 2>/dev/null || fail "the server didn't start: $(cat "$log")"
     sleep 0.1
 done
 
@@ -57,110 +68,109 @@ done
 
 check_redirect novel novel/
 
-# How files reach a browser, and what each interactive page lists in advance
-php scripts/check-loading.php "$url"
-scripts/shrink-photos.sh --check
+# What a change elsewhere has to keep in step: the agents' instructions, and the list of files that deploy the site
+in_step() {
+    git ls-files -z -- '*.md' | ruby scripts/check-front-matter.rb
+    php scripts/check-instructions.php
+    php scripts/check-deploy.php
+    scripts/check-preview.sh
+}
 
-[[ $home == *'href="/eureka/"'* ]] || fail "the home page doesn't link to /eureka/"
-check_redirect eureka eureka/
-php scripts/check-eureka.php
-php scripts/check-multiplayer.php
+# How files reach a browser, and what each interactive page lists in advance
+loading() {
+    php scripts/check-loading.php "$url"
+    scripts/shrink-photos.sh --check
+}
+
+# JavaScript checks run under Deno with the permissions before --, or under Node, which needs none
 if command -v deno >/dev/null; then
-    deno run --no-config --no-lock --allow-read --allow-write --allow-env scripts/match-buildings.mjs --check
-    deno run --no-config --no-lock --allow-read --allow-write --allow-env scripts/check-rides.mjs
-    deno run --no-config --no-lock --allow-read --allow-write --allow-env scripts/check-multiplayer.mjs
-    deno run --no-config --no-lock --allow-read --allow-write --allow-env scripts/check-shared-crashes.mjs
-    deno run --no-config --no-lock --allow-read --allow-write --allow-env scripts/check-crashes.mjs
-    deno run --no-config --no-lock --allow-read --allow-write --allow-env scripts/tour.mjs check
-    deno run --no-config --no-lock --allow-read --allow-write --allow-env scripts/check-people.mjs
-    deno run --no-config --no-lock --allow-read --allow-write --allow-env scripts/check-modern-town.mjs
-    deno run --no-config --no-lock --allow-read=website/eureka/data scripts/check-photographs.mjs
-    deno run --no-config --no-lock --allow-read=website/family-tree,website/history scripts/check-family-tree.mjs
-    deno run --no-config --no-lock --allow-read=website/dakota scripts/check-dakota.mjs
-    deno run --no-config --no-lock --allow-read=website/history scripts/check-links.mjs
-    deno run --no-config --no-lock --allow-read=website,research scripts/check-globe.mjs
+    runtime=deno
 elif command -v node >/dev/null && [[ $(node -p 'parseInt(process.versions.node)') -ge 23 ]]; then
-    node scripts/match-buildings.mjs --check
-    node scripts/check-rides.mjs
-    node scripts/check-multiplayer.mjs
-    node scripts/check-shared-crashes.mjs
-    node scripts/check-crashes.mjs
-    node scripts/tour.mjs check
-    node scripts/check-people.mjs
-    node scripts/check-modern-town.mjs
-    node scripts/check-photographs.mjs
-    node scripts/check-family-tree.mjs
-    node scripts/check-dakota.mjs
-    node scripts/check-links.mjs
-    node scripts/check-globe.mjs
+    runtime=node
 elif command -v node >/dev/null && node --experimental-default-type=module --version >/dev/null 2>&1; then
-    node --experimental-default-type=module scripts/match-buildings.mjs --check
-    node --experimental-default-type=module scripts/check-rides.mjs
-    node --experimental-default-type=module scripts/check-multiplayer.mjs
-    node --experimental-default-type=module scripts/check-shared-crashes.mjs
-    node --experimental-default-type=module scripts/check-crashes.mjs
-    node --experimental-default-type=module scripts/tour.mjs check
-    node --experimental-default-type=module scripts/check-people.mjs
-    node --experimental-default-type=module scripts/check-modern-town.mjs
-    node --experimental-default-type=module scripts/check-photographs.mjs
-    node --experimental-default-type=module scripts/check-family-tree.mjs
-    node --experimental-default-type=module scripts/check-dakota.mjs
-    node --experimental-default-type=module scripts/check-links.mjs
-    node --experimental-default-type=module scripts/check-globe.mjs
+    runtime=old-node
 else
+    runtime=''
     echo "Skipping ride motion, multiplayer page, 2026 traffic, tour, photograph, family tree, 1880 map, link and globe tests (requires Deno or Node with ES module support)"
 fi
-for file in website/eureka/{js/*.js,js/modern/*.js,data/*.json,vendor/*.js,audio/*.mp3,textures/{,2026/}*.webp}; do
-    curl --compressed -fsS "$url/${file#website/}" | cmp -s - "$file" || fail "incorrect response for $file"
-done
-for file in research/sources/dakota/img/eureka-sanborn-fire-insurance-maps-1893-1921/*.jpg \
-    research/dossiers/places/img/zion-lutheran-cemetery-aerial-2022.jpg \
-    research/sources/dakota/img/eureka-aerial-photograph-2025/*.jpg \
-    research/sources/dakota/img/eureka-views/*.jpg \
-    research/sources/dakota/img/eureka-1887-1937/{p011-edward-isaak,p012-golden-jubilee-organization,p097-johann-harr,p129-john-keim,p143-jacob-keim,p197-lutheran-ladies-aid}.jpg \
-    research/sources/dakota/img/eureka-1887-1937/{p022-main-street-west,p033-pioneer-fire-department,p034-straub-store,p071-knickerbocker-hotel,p113-bank-of-eureka,p113-roller-mill,p170-creamery,p182-pioneer-school,p193-first-lutheran,p195-pioneer-zion,p199-reformed-church,p200-baptist-church,p203-congregational-church,p204-catholic-church,p241-lutheran-college,p245-eureka-lake}.jpg \
-    research/sources/dakota/img/eureka-south-dakota-northwestern-miller-1900/{p393-farmers-unloading-wheat,p393-street-scene-in-the-fall,p425-grain-warehouses}.jpg; do
-    curl -fsS "$url/eureka/archive/${file##*/}" | cmp -s - "$file" || fail "missing Eureka image $file"
-done
-[[ $(curl -sS -o /dev/null -w '%{http_code}' "$url/eureka/archive/1898-sheet-6.jpg") == 404 ]] || fail "unknown survey sheet should return 404"
+js() {
+    local allow=()
+    while [[ $1 != -- ]]; do allow+=("$1"); shift; done
+    shift
+    case $runtime in
+        deno) deno run --no-config --no-lock "${allow[@]}" "$@" ;;
+        node) node "$@" ;;
+        old-node) node --experimental-default-type=module "$@" ;;
+    esac
+}
+# What the checks of the town may do under Deno
+full=(--allow-read --allow-write --allow-env)
 
-[[ $home == *'href="/borders/"'* ]] || fail "the home page doesn't link to /borders/"
-check_redirect borders borders/
-php scripts/check-borders.php
-for file in website/borders/{borders.css,js/*.js,data/*.json}; do
-    curl --compressed -fsS "$url/${file#website/}" | cmp -s - "$file" || fail "incorrect response for $file"
-done
+town() {
+    [[ $home == *'href="/eureka/"'* ]] || fail "the home page doesn't link to /eureka/"
+    check_redirect eureka eureka/
+    php scripts/check-eureka.php
+    for file in website/eureka/{js/*.js,js/modern/*.js,data/*.json,vendor/*.js,audio/*.mp3,textures/{,2026/}*.webp}; do
+        curl --compressed -fsS "$url/${file#website/}" | cmp -s - "$file" || fail "incorrect response for $file"
+    done
+    for file in research/sources/dakota/img/eureka-sanborn-fire-insurance-maps-1893-1921/*.jpg \
+        research/dossiers/places/img/zion-lutheran-cemetery-aerial-2022.jpg \
+        research/sources/dakota/img/eureka-aerial-photograph-2025/*.jpg \
+        research/sources/dakota/img/eureka-views/*.jpg \
+        research/sources/dakota/img/eureka-1887-1937/{p011-edward-isaak,p012-golden-jubilee-organization,p097-johann-harr,p129-john-keim,p143-jacob-keim,p197-lutheran-ladies-aid}.jpg \
+        research/sources/dakota/img/eureka-1887-1937/{p022-main-street-west,p033-pioneer-fire-department,p034-straub-store,p071-knickerbocker-hotel,p113-bank-of-eureka,p113-roller-mill,p170-creamery,p182-pioneer-school,p193-first-lutheran,p195-pioneer-zion,p199-reformed-church,p200-baptist-church,p203-congregational-church,p204-catholic-church,p241-lutheran-college,p245-eureka-lake}.jpg \
+        research/sources/dakota/img/eureka-south-dakota-northwestern-miller-1900/{p393-farmers-unloading-wheat,p393-street-scene-in-the-fall,p425-grain-warehouses}.jpg; do
+        curl -fsS "$url/eureka/archive/${file##*/}" | cmp -s - "$file" || fail "missing Eureka image $file"
+    done
+    [[ $(curl -sS -o /dev/null -w '%{http_code}' "$url/eureka/archive/1898-sheet-6.jpg") == 404 ]] || fail "unknown survey sheet should return 404"
+}
 
-check_redirect dakota dakota/
-php scripts/check-dakota.php
-for file in website/dakota/{dakota.css,js/*.js,data/*.{json,webp}}; do
-    curl --compressed -fsS "$url/${file#website/}" | cmp -s - "$file" || fail "incorrect response for $file"
-done
+borders() {
+    [[ $home == *'href="/borders/"'* ]] || fail "the home page doesn't link to /borders/"
+    check_redirect borders borders/
+    php scripts/check-borders.php
+    for file in website/borders/{borders.css,js/*.js,data/*.json}; do
+        curl --compressed -fsS "$url/${file#website/}" | cmp -s - "$file" || fail "incorrect response for $file"
+    done
+}
 
-[[ $home == *'href="/family-tree/"'* ]] || fail "the home page doesn't link to /family-tree/"
-check_redirect family-tree family-tree/
-for file in website/family-tree/{tree.css,js/*.js,data/*.json,img/*.webp}; do
-    curl --compressed -fsS "$url/${file#website/}" | cmp -s - "$file" || fail "incorrect response for $file"
-done
+county_map() {
+    check_redirect dakota dakota/
+    php scripts/check-dakota.php
+    for file in website/dakota/{dakota.css,js/*.js,data/*.{json,webp}}; do
+        curl --compressed -fsS "$url/${file#website/}" | cmp -s - "$file" || fail "incorrect response for $file"
+    done
+}
 
-check_redirect globe globe/
-for file in website/globe/{globe.css,js/*.js,data/*,img/*.webp}; do
-    curl --compressed -fsS "$url/${file#website/}" | cmp -s - "$file" || fail "incorrect response for $file"
-done
+family_tree() {
+    [[ $home == *'href="/family-tree/"'* ]] || fail "the home page doesn't link to /family-tree/"
+    check_redirect family-tree family-tree/
+    for file in website/family-tree/{tree.css,js/*.js,data/*.json,img/*.webp}; do
+        curl --compressed -fsS "$url/${file#website/}" | cmp -s - "$file" || fail "incorrect response for $file"
+    done
+}
 
-# The encyclopedia: this site's articles, then every feature with invented ones
-[[ $home == *'href="/history/"'* ]] || fail "the home page doesn't link to the encyclopedia"
-check_redirect history history/
-index=$(curl -fsS "$url/history/") && previews=$(curl -fsS "$url/history/index.json") || fail "the encyclopedia isn't served"
-for file in website/history/*.md; do
-    slug=$(basename "$file" .md)
-    curl -fsS "$url/history/$slug" >/dev/null && [[ $index == *"/history/$slug\""* && $previews == *"\"$slug\":"* ]] || fail "$slug isn't published"
-done
-php scripts/check-articles.php
-php scripts/check-history.php
-for file in website/history/{history.css,search.js,links.js,links.css}; do
-    curl -fsS "$url/${file#website/}" | cmp -s - "$file" || fail "incorrect response for $file"
-done
+globe() {
+    check_redirect globe globe/
+    for file in website/globe/{globe.css,js/*.js,data/*,img/*.webp}; do
+        curl --compressed -fsS "$url/${file#website/}" | cmp -s - "$file" || fail "incorrect response for $file"
+    done
+}
+
+# The encyclopedia: this site's articles. check-history.php tries every feature with invented ones.
+encyclopedia() {
+    [[ $home == *'href="/history/"'* ]] || fail "the home page doesn't link to the encyclopedia"
+    check_redirect history history/
+    index=$(curl -fsS "$url/history/") && previews=$(curl -fsS "$url/history/index.json") || fail "the encyclopedia isn't served"
+    for file in website/history/*.md; do
+        slug=$(basename "$file" .md)
+        curl -fsS "$url/history/$slug" >/dev/null && [[ $index == *"/history/$slug\""* && $previews == *"\"$slug\":"* ]] || fail "$slug isn't published"
+    done
+    php scripts/check-articles.php
+    for file in website/history/{history.css,search.js,links.js,links.css}; do
+        curl -fsS "$url/${file#website/}" | cmp -s - "$file" || fail "incorrect response for $file"
+    done
+}
 
 # Each page must hold exactly its file's text, as HTML. The class that marks
 # the drop cap is left out, and so is what lib/assets.php and index.php add to a picture.
@@ -175,27 +185,92 @@ check_page() {
 }
 
 # Check the index and both directions of chapter navigation in chapter order.
-previous=''
-for file in $(git ls-files 'website/novel/chapter*.md' | sort -V); do
-    name=$(basename "$file" .md)
-    path=/novel/$name
-    check_redirect "$name" "novel/$name"
-    check_redirect "story/$name.md" "novel/$name.md"
-    curl -fsS "$url$path.md" | cmp -s - "$file" || fail "$path.md doesn't serve the original Markdown"
-    check_page "$file" "$path"
-    [[ $novel == *"href=\"$path\""* ]] || fail "the novel index doesn't link to $path"
-    [[ $page == *'href="/novel/"'* ]] || fail "$path doesn't link to the novel index"
-    if [[ -n $previous ]]; then
-        [[ $novel == *"href=\"$previous\""*"href=\"$path\""* ]] || fail "$previous should precede $path"
-        [[ $previous_page == *"href=\"$path\""* ]] || fail "$previous doesn't link forward to $path"
-        [[ $page == *"href=\"$previous\""* ]] || fail "$path doesn't link back to $previous"
-    fi
-    previous=$path
-    previous_page=$page
-done
+chapters() {
+    previous=''
+    for file in $(git ls-files 'website/novel/chapter*.md' | sort -V); do
+        name=$(basename "$file" .md)
+        path=/novel/$name
+        check_redirect "$name" "novel/$name"
+        check_redirect "story/$name.md" "novel/$name.md"
+        curl -fsS "$url$path.md" | cmp -s - "$file" || fail "$path.md doesn't serve the original Markdown"
+        check_page "$file" "$path"
+        [[ $novel == *"href=\"$path\""* ]] || fail "the novel index doesn't link to $path"
+        [[ $page == *'href="/novel/"'* ]] || fail "$path doesn't link to the novel index"
+        if [[ -n $previous ]]; then
+            [[ $novel == *"href=\"$previous\""*"href=\"$path\""* ]] || fail "$previous should precede $path"
+            [[ $previous_page == *"href=\"$path\""* ]] || fail "$previous doesn't link forward to $path"
+            [[ $page == *"href=\"$previous\""* ]] || fail "$path doesn't link back to $previous"
+        fi
+        previous=$path
+        previous_page=$page
+    done
+}
 
+# Starts a part once fewer than $slots are running. Its output waits in a file until it ends.
+slots=${CHECK_JOBS:-$(getconf _NPROCESSORS_ONLN)}
+[[ $slots =~ ^[1-9][0-9]*$ ]] || fail "CHECK_JOBS should be how many parts may run at a time, such as 1"
+names=() starts=() failed=() times=''
+run() {
+    local i=${#names[@]} name=$*
+    [[ $1 != js ]] || name=${name##* -- }
+    finish_while "$slots"
+    "$@" >"$tmp/$i.log" 2>&1 &
+    pids[i]=$!
+    names[i]=$name
+    starts[i]=$SECONDS
+}
+# Prints the output of each part that has ended, until fewer than $1 are running
+finish_while() {
+    local i status
+    while :; do
+        for i in ${!pids[@]}; do
+            if kill -0 "${pids[i]}" 2>/dev/null; then continue; fi
+            if wait "${pids[i]}"; then status=0; else status=$?; fi
+            cat "$tmp/$i.log"
+            if ((status)); then
+                echo "FAIL: ${names[i]} (exit status $status)"
+                failed+=("${names[i]}")
+            fi
+            times+="$((SECONDS - starts[i])) s ${names[i]}"$'\n'
+            unset "pids[i]"
+        done
+        if ((${#pids[@]} < $1)); then return; fi
+        sleep 0.1
+    done
+}
+js_part() { if [[ -n $runtime ]]; then run js "$@"; fi; }
+
+# The slowest first, so that the last to start end soon after
+js_part --allow-read=website/family-tree,website/history -- scripts/check-family-tree.mjs
+js_part "${full[@]}" -- scripts/check-modern-town.mjs
+js_part "${full[@]}" -- scripts/check-people.mjs
+run encyclopedia
+run php scripts/check-multiplayer.php
+js_part "${full[@]}" -- scripts/check-crashes.mjs
 # Every address the site has had, the sitemap, canonical links and unknown addresses
-php scripts/check-urls.php "$url"
+run php scripts/check-urls.php "$url"
+js_part "${full[@]}" -- scripts/match-buildings.mjs --check
+js_part "${full[@]}" -- scripts/check-shared-crashes.mjs
+run php scripts/check-history.php
+run in_step
+js_part --allow-read=website,research -- scripts/check-globe.mjs
+run borders
+run town
+js_part "${full[@]}" -- scripts/tour.mjs check
+run loading
+run county_map
+run family_tree
+run globe
+run chapters
+js_part "${full[@]}" -- scripts/check-rides.mjs
+js_part "${full[@]}" -- scripts/check-multiplayer.mjs
+js_part --allow-read=website/eureka/data -- scripts/check-photographs.mjs
+js_part --allow-read=website/dakota -- scripts/check-dakota.mjs
+js_part --allow-read=website/history -- scripts/check-links.mjs
+finish_while 1
 
+list() { paste -sd, - | sed 's/,/, /g'; }
+echo "Slowest: $(sort -rn <<<"$times" | head -3 | list)"
+((${#failed[@]} == 0)) || fail "${#failed[@]} of ${#names[@]} parts failed: $(printf '%s\n' "${failed[@]}" | list)"
 ! php_errors >/dev/null || fail "PHP errors while serving the pages above"
-echo "All checks passed"
+echo "All checks passed in $SECONDS s"
